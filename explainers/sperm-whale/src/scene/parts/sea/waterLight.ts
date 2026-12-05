@@ -5,7 +5,7 @@ import type { SeaMood } from './mood';
 
 const WATER_INDEX = 1.333;
 const SUN_AZIMUTH = new Vector3(0.55, 0, 0.5).normalize();
-const SUN_AIR_ELEVATION_RAD = 0.7;
+const SUN_AIR_ELEVATION_RAD = 0.42;
 const GRAVITY = 9.81;
 
 interface SwellWave {
@@ -41,17 +41,19 @@ const SUN_GAIN = 2.6;
 const SUN_EXPOSURE_POWER = 0.35;
 const RED_KEEPS = { red: 0.12, green: 0.72 } as const;
 const LIGHT_FALLOFF_PER_M = 0.035;
-const LAMP = { reachM: 18, color: '#a9c8ff', gain: 2.4, riseM: 4, aheadM: 5 } as const;
-const SKY = { zenith: '#2f74c8', horizon: '#b9d3ea', haze: '#c9dcea' } as const;
+const LAMP = { reachM: 55, color: '#b4cdf5', gain: 2.4, riseM: 4, aheadM: 5 } as const;
+const SKY = { zenith: '#3478c6', horizon: '#bcd5ea', haze: '#d3dfe6', warm: '#f6dcbd' } as const;
 const ABOVE_BLEND_M = 0.25;
 
 export const WATER_LIGHT_GLSL = /* glsl */ `
 uniform vec3 uSunDir;
 uniform vec3 uSunAir;
 uniform vec3 uSunColor;
+uniform vec3 uTopLight;
 uniform vec3 uSkyZenith;
 uniform vec3 uSkyHorizon;
 uniform vec3 uSkyHaze;
+uniform vec3 uSkyWarm;
 uniform vec3 uWaterUp;
 uniform vec3 uWaterSide;
 uniform vec3 uWaterDown;
@@ -71,8 +73,15 @@ uniform vec3 uLampPos;
 uniform float uLampReach;
 
 const float AIR_EXTINCTION = 0.0006;
-const vec3 ABSORPTION = vec3(0.12, 0.035, 0.015);
-const float SEEN_FROM_AIR = 3.0;
+const vec3 ABSORPTION = vec3(0.05, 0.016, 0.008);
+const float ABSORPTION_SOFT_M = 6.0;
+const float AIR_TRANSMISSION = 0.5;
+const float AIR_TINT = 0.3;
+const float AIR_VIEW_EXTINCTION = 0.1;
+const float AIR_DEEP = 0.7;
+const vec3 AIR_ABSORPTION = vec3(0.35, 0.08, 0.05);
+const float FOG_SOFT_M = 40.0;
+const vec3 SURFACE_TEAL = vec3(0.02, 0.13, 0.15);
 const float HAZE_CEILING = 0.12;
 const float GRAVITY = ${glslNumber(GRAVITY)};
 
@@ -91,11 +100,16 @@ vec3 waterColor(vec3 dir) {
   return mix(low, uWaterUp, smoothstep(0.05, 0.95, dir.y));
 }
 
-vec3 skyColor(vec3 dir) {
+vec3 skyBase(vec3 dir) {
   float rise = clamp(dir.y, 0.0, 1.0);
   vec3 sky = mix(uSkyHorizon, uSkyZenith, pow(rise, 0.45));
   float sun = max(dot(dir, uSunAir), 0.0);
-  return sky + uSunColor * (pow(sun, 900.0) * 6.0 + pow(sun, 40.0) * 0.18 + pow(sun, 6.0) * 0.06);
+  return sky + uSunColor * (pow(sun, 900.0) * 6.0 + pow(sun, 40.0) * 0.3 + pow(sun, 5.0) * 0.14);
+}
+
+vec3 skyColor(vec3 dir) {
+  float band = exp(-clamp(dir.y, 0.0, 1.0) * 12.0) * (0.575 + 0.275 * dot(dir, uSunAir));
+  return mix(skyBase(dir), uSkyWarm, band);
 }
 
 float lightAt(float y) {
@@ -148,20 +162,33 @@ vec3 lampLight(vec3 worldPos, vec3 normal, out float falloff) {
   return uLampColor * falloff * wrap;
 }
 
-vec3 throughWaterAt(vec3 color, vec3 worldPos, float thickness, float level) {
+vec3 throughWaterSoft(vec3 color, vec3 worldPos, float thickness, float level, float softM) {
   vec3 ray = worldPos - cameraPosition;
   float reach = length(ray);
   vec3 dir = ray / max(reach, 1e-4);
   float wet = reach * underwaterShare(cameraPosition.y - level, worldPos.y - level);
-  wet *= cameraPosition.y > level ? mix(1.0, SEEN_FROM_AIR, smoothstep(0.05, 0.4, uCameraLift)) : 1.0;
-  float fog = 1.0 - exp(-wet * uExtinction * thickness);
-  vec3 sink = cameraPosition.y > level ? refract(dir, vec3(0.0, 1.0, 0.0), 0.75) : dir;
+  float fromAir = step(0.0, uCameraLift) * smoothstep(0.05, 0.4, uCameraLift);
+  float depthFog = wet * wet / max(wet + softM, 1e-3) * uExtinction;
+  vec3 absorbed = ABSORPTION * wet * wet / (wet + ABSORPTION_SOFT_M);
+  vec3 sink = uCameraLift > 0.0 ? refract(dir, vec3(0.0, 1.0, 0.0), 0.75) : dir;
   vec3 haze = waterColor(normalize(vec3(sink.x, min(sink.y, HAZE_CEILING), sink.z)));
-  color *= exp(-ABSORPTION * wet * thickness);
+  if (fromAir > 0.0) {
+    float tinted = step(1e-3, wet);
+    depthFog = mix(depthFog, wet * AIR_VIEW_EXTINCTION + AIR_TINT * tinted, fromAir);
+    absorbed = mix(absorbed, AIR_ABSORPTION * wet, fromAir);
+    haze = mix(haze, mix(haze * AIR_DEEP, SURFACE_TEAL, 0.6), fromAir);
+    color *= mix(1.0, AIR_TRANSMISSION, fromAir * tinted);
+  }
+  float fog = 1.0 - exp(-depthFog * thickness);
+  color *= exp(-absorbed * thickness);
   if (uShafts > 0.0) haze += uSunColor * shaftPattern(dir) * uShafts * 0.3;
   vec3 seen = mix(color, haze, fog);
   if (uAbove > 0.0) seen = mix(seen, uSkyHaze, (1.0 - exp(-(reach - wet) * AIR_EXTINCTION)) * uAbove);
   return seen * vignetteAt(dir);
+}
+
+vec3 throughWaterAt(vec3 color, vec3 worldPos, float thickness, float level) {
+  return throughWaterSoft(color, worldPos, thickness, level, FOG_SOFT_M);
 }
 
 vec3 throughWater(vec3 color, vec3 worldPos) {
@@ -173,9 +200,11 @@ export interface WaterLightUniforms {
   readonly uSunDir: IUniform<Vector3>;
   readonly uSunAir: IUniform<Vector3>;
   readonly uSunColor: IUniform<Color>;
+  readonly uTopLight: IUniform<Color>;
   readonly uSkyZenith: IUniform<Color>;
   readonly uSkyHorizon: IUniform<Color>;
   readonly uSkyHaze: IUniform<Color>;
+  readonly uSkyWarm: IUniform<Color>;
   readonly uWaterUp: IUniform<Color>;
   readonly uWaterSide: IUniform<Color>;
   readonly uWaterDown: IUniform<Color>;
@@ -236,9 +265,11 @@ export class WaterLight {
       uSunDir: { value: sunInWater(air) },
       uSunAir: { value: air },
       uSunColor: { value: new Color() },
+      uTopLight: { value: new Color() },
       uSkyZenith: { value: new Color(SKY.zenith) },
       uSkyHorizon: { value: new Color(SKY.horizon) },
       uSkyHaze: { value: new Color(SKY.haze) },
+      uSkyWarm: { value: new Color(SKY.warm) },
       uWaterUp: { value: new Color() },
       uWaterSide: { value: new Color() },
       uWaterDown: { value: new Color() },
@@ -272,6 +303,7 @@ export class WaterLight {
           1,
         ),
       );
+    u.uTopLight.value.copy(mood.top);
     u.uWaterUp.value.copy(mood.up);
     u.uWaterSide.value.copy(mood.side);
     u.uWaterDown.value.copy(mood.down);
