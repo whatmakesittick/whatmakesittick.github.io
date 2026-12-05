@@ -25,35 +25,37 @@ export interface PulseInput {
   readonly targetPresence: number;
 }
 
-const CAPACITY = 64;
+const CAPACITY = 128;
 const CAP_SEGMENTS = { around: 48, along: 10 } as const;
 const CLICK_ORDER = 9;
 const ECHO_ORDER = 10;
 const FORWARD = new Vector3(1, 0, 0);
 
 const CLICK: PulseLook = {
-  color: '#b4ecff',
-  halfAngleRad: toRadians(36),
-  fill: 0.045,
-  rim: 1.9,
-  ring: 0.42,
-  speck: 1.8,
+  color: '#bdf0ff',
+  halfAngleRad: toRadians(27),
+  arc: 2.6,
+  arcPower: 6,
+  rim: 1.4,
+  speck: 0.9,
 };
 
 const ECHO: PulseLook = {
-  color: '#a6f5dc',
-  halfAngleRad: toRadians(46),
-  fill: 0.035,
-  rim: 1.2,
-  ring: 0.26,
-  speck: 0.9,
+  color: '#ffe6b8',
+  halfAngleRad: toRadians(38),
+  arc: 1.5,
+  arcPower: 5,
+  rim: 0.7,
+  speck: 0.35,
 };
+
+const TRAIL = { gap: 0.045, gain: 0.3 } as const;
 
 const FADE = {
   inS: 0.06,
   power: 1.6,
   buzzLifeS: 0.9,
-  buzzGain: 0.32,
+  buzzGain: 0.5,
   echoGain: 0.55,
   echoArrive: 0.85,
   minimum: 0.004,
@@ -121,7 +123,13 @@ class Rings {
   }
 
   add(position: Vector3, rotation: Quaternion, radius: number, fade: number): void {
-    if (fade < FADE.minimum || radius <= 0 || this.count >= CAPACITY) return;
+    if (fade < FADE.minimum || radius <= 0) return;
+    this.put(position, rotation, radius, fade);
+    this.put(position, rotation, radius * (1 - TRAIL.gap), fade * TRAIL.gain);
+  }
+
+  private put(position: Vector3, rotation: Quaternion, radius: number, fade: number): void {
+    if (this.count >= CAPACITY) return;
     this.matrix.compose(position, rotation, this.scale.setScalar(radius));
     this.mesh.setMatrixAt(this.count, this.matrix);
     this.fades.setX(this.count, fade);

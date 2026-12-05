@@ -4,9 +4,9 @@ import { glslFloat } from '@core/scene/shaderPatch';
 export interface PulseLook {
   readonly color: string;
   readonly halfAngleRad: number;
-  readonly fill: number;
+  readonly arc: number;
+  readonly arcPower: number;
   readonly rim: number;
-  readonly ring: number;
   readonly speck: number;
 }
 
@@ -21,10 +21,13 @@ varying float vFade;
 varying float vAxial;
 varying vec3 vWorld;
 varying vec3 vNormalW;
+varying vec3 vAxisW;
 void main() {
   vec4 world = modelMatrix * instanceMatrix * vec4(position, 1.0);
   vWorld = world.xyz;
-  vNormalW = normalize(mat3(modelMatrix) * mat3(instanceMatrix) * position);
+  mat3 turn = mat3(modelMatrix) * mat3(instanceMatrix);
+  vNormalW = normalize(turn * position);
+  vAxisW = normalize(turn * vec3(1.0, 0.0, 0.0));
   vAxial = position.x;
   vFade = aFade;
   gl_Position = projectionMatrix * viewMatrix * world;
@@ -34,14 +37,15 @@ void main() {
 const FRAGMENT = /* glsl */ `
 uniform vec3 uColor;
 uniform float uEdgeCos;
-uniform float uFill;
+uniform float uArc;
+uniform float uArcPower;
 uniform float uRim;
-uniform float uRing;
 uniform float uSpeck;
 varying float vFade;
 varying float vAxial;
 varying vec3 vWorld;
 varying vec3 vNormalW;
+varying vec3 vAxisW;
 
 const float SPECK_CELL = ${glslFloat(SPECK_CELL_M, DIGITS)};
 const float SPECK_RADIUS = ${glslFloat(SPECK_CELL_M * SPECK_RADIUS_SHARE, DIGITS)};
@@ -65,10 +69,11 @@ void main() {
   vec3 view = normalize(cameraPosition - vWorld);
   float facing = abs(dot(normalize(vNormalW), view));
   float spread = clamp((1.0 - vAxial) / max(1.0 - uEdgeCos, 1e-4), 0.0, 1.0);
-  float beam = exp(-spread * spread * 3.0) * (1.0 - smoothstep(0.6, 1.0, spread));
-  float edge = smoothstep(0.35, 0.8, spread) * (1.0 - smoothstep(0.8, 1.0, spread));
-  float crest = pow(1.0 - facing, 3.0);
-  float glow = beam * (uFill + uRim * crest) + uRing * edge * (0.45 + crest) + uSpeck * beam * speckAt(vWorld);
+  float inside = 1.0 - smoothstep(0.78, 1.0, spread);
+  float arc = pow(1.0 - facing, uArcPower) * inside;
+  float headOn = smoothstep(0.45, 0.9, abs(dot(normalize(vAxisW), view)));
+  float rim = headOn * smoothstep(0.55, 0.88, spread) * (1.0 - smoothstep(0.88, 1.0, spread));
+  float glow = uArc * arc + uRim * rim + uSpeck * inside * speckAt(vWorld);
   float alpha = clamp(vFade * glow, 0.0, 1.0);
   gl_FragColor = vec4(uColor * alpha, alpha);
 }
@@ -80,9 +85,9 @@ export class PulseMaterial extends ShaderMaterial {
       uniforms: {
         uColor: { value: new Color(look.color) },
         uEdgeCos: { value: Math.cos(look.halfAngleRad) },
-        uFill: { value: look.fill },
+        uArc: { value: look.arc },
+        uArcPower: { value: look.arcPower },
         uRim: { value: look.rim },
-        uRing: { value: look.ring },
         uSpeck: { value: look.speck },
       },
       vertexShader: VERTEX,
