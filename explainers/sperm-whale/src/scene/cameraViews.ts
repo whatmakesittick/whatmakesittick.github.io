@@ -18,12 +18,12 @@ interface ViewSpec {
   regions: readonly RegionId[];
   frame: Frame;
   margin: number;
-  groupAboveM?: number;
-  family?: boolean;
+  familyAboveM?: number;
   aheadM?: number;
 }
 
 const NEAR_SURFACE_M = 12;
+const REUNION_M = 30;
 const MEMBER_HALF_HEIGHT_M = 1;
 const AHEAD_REACH_M = 2;
 const MEMBER_SHOWN_SHARE = 0.4;
@@ -32,11 +32,15 @@ const MEMBERS = [
   { ...GROUP_LAYOUT.babysitter, lengthM: BABYSITTER_LENGTH_M },
 ] as const;
 
-const BELOW_GROUP_REACH_M = 80;
 const FOLLOWS_HEAD: ReadonlySet<CameraView> = new Set<CameraView>(['head']);
 
 export const VIEW_SPECS: Readonly<Record<CameraView, ViewSpec>> = {
-  surface: { regions: ['whale'], frame: [0.8, 0.12, -1], margin: 0.85, family: true },
+  surface: {
+    regions: ['whale'],
+    frame: [0.8, 0.12, -1],
+    margin: 0.85,
+    familyAboveM: NEAR_SURFACE_M,
+  },
   chase: { regions: ['chest'], frame: [-1, 0.35, 0.55], margin: 1.1 },
   wide: { regions: ['whale'], frame: [0.05, 0.06, -1], margin: 1.4 },
   head: { regions: ['head'], frame: [0.2, 0.08, -1], margin: 0.9 },
@@ -45,7 +49,7 @@ export const VIEW_SPECS: Readonly<Record<CameraView, ViewSpec>> = {
     regions: ['whale'],
     frame: [-0.5, -0.85, 0.2],
     margin: 0.6,
-    groupAboveM: BELOW_GROUP_REACH_M,
+    familyAboveM: REUNION_M,
   },
 };
 
@@ -54,12 +58,6 @@ export function worldDirection(frame: Frame, headingRad: number): Vector3 {
   const cos = Math.cos(headingRad);
   const sin = Math.sin(headingRad);
   return new Vector3(forward * cos - right * sin, up, forward * sin + right * cos).normalize();
-}
-
-function regionsFor(view: CameraView, depthM: number): readonly RegionId[] {
-  const spec = VIEW_SPECS[view];
-  const nearSurface = spec.groupAboveM !== undefined && depthM < spec.groupAboveM;
-  return nearSurface ? [...spec.regions, 'group'] : spec.regions;
 }
 
 function unionOf(source: ViewSource, ids: readonly RegionId[]): Box3 | null {
@@ -79,7 +77,7 @@ function withAhead(box: Box3, source: ViewSource, aheadM: number): Box3 {
 
 function withFamily(box: Box3, source: ViewSource): Box3 {
   const group = source.anchor('group');
-  if (!group || source.depthM() >= NEAR_SURFACE_M) return box;
+  if (!group) return box;
   const corner = new Vector3();
   for (const member of MEMBERS) {
     for (const end of [-1, 1]) {
@@ -93,6 +91,11 @@ function withFamily(box: Box3, source: ViewSource): Box3 {
   return box;
 }
 
+export function framesGroup(view: CameraView, depthM: number): boolean {
+  const { familyAboveM } = VIEW_SPECS[view];
+  return familyAboveM !== undefined && depthM < familyAboveM;
+}
+
 export function isHeadView(view: CameraView): boolean {
   return FOLLOWS_HEAD.has(view);
 }
@@ -103,9 +106,9 @@ export function createCameraViews(source: ViewSource): Record<CameraView, Custom
     const custom: CustomView = {
       follow: 'heading',
       pose: (slopes) => {
-        const regions = unionOf(source, regionsFor(view, source.depthM()));
+        const regions = unionOf(source, spec.regions);
         if (!regions) return null;
-        const box = spec.family ? withFamily(regions, source) : regions;
+        const box = framesGroup(view, source.depthM()) ? withFamily(regions, source) : regions;
         if (spec.aheadM) withAhead(box, source, spec.aheadM);
         const direction = worldDirection(spec.frame, source.headingRad());
         return frameBox(box, direction, slopes, spec.margin);

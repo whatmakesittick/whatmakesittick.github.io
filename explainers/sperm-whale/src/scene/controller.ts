@@ -7,7 +7,7 @@ import { whenIdle } from '@core/scene/warmUp';
 import type { AnchorId, AssemblyState, CameraView } from '../ids';
 import { createAssembly } from './assembly';
 import type { AnatomyLoader, Assembly } from './assembly';
-import { createCameraViews, isHeadView } from './cameraViews';
+import { createCameraViews, framesGroup, isHeadView } from './cameraViews';
 import { loadWhaleMesh } from './parts/whale/loadWhaleMesh';
 import type { WhaleMeshSet } from './parts/whale/meshData';
 
@@ -33,6 +33,7 @@ export class WhaleController {
   private assembly: Assembly | null = null;
   private state: AssemblyState | null = null;
   private followed: AnchorId = 'whale';
+  private framed: { view: CameraView; group: boolean } | null = null;
   private cancelWarmUp: () => void = () => {};
   private generation = 0;
   private readonly mesh: Promise<WhaleMeshSet>;
@@ -54,6 +55,7 @@ export class WhaleController {
     this.views = {
       frame: (view, animate) => {
         this.followed = isHeadView(view) ? 'head' : 'whale';
+        this.framed = { view, group: framesGroup(view, this.state?.dive.depthM ?? 0) };
         this.cameraViews.frame(view, animate);
       },
     };
@@ -86,6 +88,13 @@ export class WhaleController {
   setState(state: AssemblyState): void {
     this.state = state;
     this.assembly?.setState(state);
+    this.reframeForGroup(state.dive.depthM);
+  }
+
+  private reframeForGroup(depthM: number): void {
+    if (!this.framed || framesGroup(this.framed.view, depthM) === this.framed.group) return;
+    this.framed = { view: this.framed.view, group: !this.framed.group };
+    this.cameraViews.frame(this.framed.view, true);
   }
 
   update(deltaSeconds: number): boolean {
