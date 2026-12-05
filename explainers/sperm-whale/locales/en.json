@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "title": "How a sperm whale dives deep and hunts in the dark",
+    "eyebrow": "Biology, sound and physics",
+    "tagline": "One mother, one 45 minute dive: crushing pressure, no light and the loudest click any animal makes.",
+    "description": "Follow one 54 minute dive of a mother sperm whale: how she holds her breath, copes with pressure and hunts squid by sound in the dark.",
+    "summary": "The last breaths, the slant down, the squeeze of pressure, the dark, the click in her nose, the hunt by echo and the quiet way up.",
+    "socialAlt": "A sperm whale seen from the side in dark blue water, her calf near the bright surface above, next to the title How a sperm whale dives deep and hunts in the dark"
+  },
+  "stage": {
+    "label": "Interactive sperm whale model",
+    "gauge": "Live depth, pressure and sound"
+  },
+  "timeline": {
+    "label": "Dive clock",
+    "phases": "Jump to a part of the dive",
+    "value": "{{clock}}",
+    "during": "{{clock}} on the dive clock: {{phase}}",
+    "speed": "Playback speed",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "The whole dive in {{minutes}} minutes",
+    "phase": {
+      "breathe": "At the surface",
+      "descend": "Going down",
+      "hunt": "Hunting",
+      "ascend": "Coming up"
+    },
+    "jump": {
+      "breathe": "Jump to her last breaths at the surface",
+      "descend": "Jump to the fluke-up and the slant down",
+      "hunt": "Jump to the start of the hunt",
+      "ascend": "Jump to the way up"
+    }
+  },
+  "controls": {
+    "label": "Model controls",
+    "body": "Body view",
+    "groups": {
+      "body": "Body view",
+      "oxygen": "Compare oxygen stores"
+    },
+    "bodyOptions": {
+      "skin": "Skin",
+      "organs": "Organs",
+      "bones": "Bones"
+    },
+    "oxygenOptions": {
+      "whale": "Sperm whale",
+      "human": "Person"
+    },
+    "views": {
+      "labels": {
+        "name": "Labels",
+        "short": "Labels",
+        "hint": "Part labels (L)"
+      },
+      "pulses": {
+        "name": "Sound pulses",
+        "short": "Pulses",
+        "hint": "Draw clicks and echoes as rings (P)"
+      },
+      "sound": {
+        "name": "Sound",
+        "short": "Sound",
+        "hint": "Play real clicks, a buzz and a blow (S)"
+      }
+    }
+  },
+  "readouts": {
+    "depth": "Depth",
+    "pressure": "Pressure",
+    "air": "Air in her lungs, from Boyle's law",
+    "diveTime": "Time into the dive",
+    "sound": "Her sound"
+  },
+  "soundStates": {
+    "silent": "Silent",
+    "clicks": "Clicking",
+    "buzz": "Buzz"
+  },
+  "units": {
+    "meters": "{{value}} m",
+    "atm": "{{value}} atm",
+    "percent": "{{value}} %",
+    "mlPerKg": "{{value}} ml per kg",
+    "minutesSeconds": "{{minutes}}:{{seconds}}",
+    "seconds": "{{value}} s",
+    "milliseconds": "{{value}} ms"
+  },
+  "profile": {
+    "label": "Dive profile: she is at {{depth}} m, {{minutes}} minutes into the cycle",
+    "zones": {
+      "sunlight": "Sunlight",
+      "twilight": "Twilight",
+      "midnight": "Midnight"
+    },
+    "axisDepth": "Depth (m)",
+    "axisTime": "Minutes"
+  },
+  "parts": {
+    "flukes": "Flukes",
+    "flippers": "Flippers",
+    "blowhole": "Blowhole",
+    "lowerJaw": "Lower jaw",
+    "eye": "Eye",
+    "spermacetiOrgan": "Spermaceti organ",
+    "junk": "Junk",
+    "phonicLips": "Phonic lips",
+    "airSacs": "Air sacs",
+    "skull": "Skull",
+    "lungs": "Lungs",
+    "ribcage": "Ribcage",
+    "heart": "Heart",
+    "spine": "Spine",
+    "calf": "Calf",
+    "babysitter": "Babysitter",
+    "squid": "Squid"
+  },
+  "chapters": {
+    "breath": {
+      "groupLabel": "Compare oxygen stores",
+      "lungs": "In the lungs",
+      "blood": "In the blood",
+      "muscle": "In the muscles",
+      "perKg": "Oxygen per kg of body weight"
+    },
+    "descent": {
+      "probeLabel": "Depth to check",
+      "pressure": "Pressure",
+      "air": "Air left in her lungs",
+      "light": "Daylight left"
+    },
+    "dark": {
+      "groupLabel": "Pick a depth",
+      "depth": "Depth",
+      "pressure": "Pressure",
+      "air": "Air left in her lungs",
+      "marks": {
+        "freediver": "Record free dive, 253 m",
+        "tower": "Burj Khalifa, 828 m",
+        "deepest": "Her deepest point, about 850 m"
+      }
+    },
+    "nose": {
+      "groupLabel": "Follow one click",
+      "steps": {
+        "lips": "1. Lips",
+        "back": "2. Back",
+        "bounce": "3. Bounce",
+        "forward": "4. Forward",
+        "out": "5. Out"
+      },
+      "captions": {
+        "lips": "Step 1. Air is pushed past the phonic lips, at the front of the spermaceti organ. This makes a short pulse of sound.",
+        "back": "Step 2. The pulse runs back through the oil of the spermaceti organ, toward her skull.",
+        "bounce": "Step 3. At the back, the air sac against her skull works like a mirror. The pulse bounces and turns around.",
+        "forward": "Step 4. It runs forward again, this time through the junk, the oil compartments below the organ.",
+        "out": "Step 5. It leaves her head as one sharp click, aimed ahead. From the side you hear a short row of pulses, {{ms}} ms apart, as the click echoes inside her head."
+      }
+    },
+    "hunt": {
+      "rangeLabel": "Distance to the squid",
+      "delay": "Echo comes back after",
+      "gap": "Gap before the next click",
+      "mode": "Clicking style",
+      "modeUsual": "Usual clicks",
+      "modeBuzz": "Buzz"
+    }
+  },
+  "sections": {
+    "breath": {
+      "title": "The last breaths",
+      "p1": "Meet a mother sperm whale, about 12 m long and about 15 tonnes. She floats at the surface with her back just out of the water. Beside her are her young calf and another adult of her family, the <strong>babysitter</strong>. Soon she will leave on a dive of about 45 minutes, and the calf will stay up here.",
+      "p2": "Young calves are often watched at the surface by other members of the family while the mothers dive. Researchers think this is a main reason why the females of a family stay together. It is the leading idea, not a proven rule. The calf is not helpless, and you will meet it again at the end.",
+      "p3": "She breathes out through her <strong>blowhole</strong>, a single nostril at the front of her head, on the left side. The <strong>blow</strong> is a bushy puff of spray. It goes forward and to the left, about 2 to 5 m high. In one study area, whales made about 40 blows in about 9 minutes, one every 13 seconds or so. She can even click while she breathes.",
+      "p4": "Where does she keep her air? Her lungs hold only about a tenth of the oxygen she carries. Most of it is in her blood, about 58 percent, and in her muscles, about 34 percent. Per kilogram of body weight she holds about 4 times as much as a person. These shares are calculated, not measured in a diving whale, and whether she starts a dive on full lungs is still debated. Press the buttons to compare.",
+      "p5": "This is one made-up dive that fits what tags on real whales have measured. The dive clock is sped up, but her strokes are not: they keep their true pace. The group drifts on while she is down, and she surfaces beside it. The model draws the calf about 4 m long, the length of a newborn."
+    },
+    "descent": {
+      "title": "Going down",
+      "p1": "Her last blow is done. She arches and lifts her <strong>flukes</strong>, the two broad halves of her tail, out of the water, and slides under. This is the fluke-up, and her dive clock starts here. She does not drop straight down. She slants nose first at about 50 to 60 degrees, and the trip down takes about 9 minutes.",
+      "p2": "She gains about 1.2 m of depth every second, and swims about 1.45 m every second along her slanted path. She strokes almost without a rest, and only about 5 percent of the way down is spent gliding. Near the surface the air in her body floats her up, so she has to keep pushing. From open tag data, one stroke takes about 5 seconds, about 12 strokes a minute. The body nods about 10 degrees, and the tag moves about 15 cm up and down.",
+      "p3": "Water is heavy. Every 10 m down adds one <strong>atmosphere</strong> of pressure, the push that the whole sky puts on you at the surface. At 500 m the pressure is about 50 atmospheres, and at 1,000 m about 100. Her body is mostly water and oil, and these squeeze very little. Her air does not.",
+      "p4": "The air gets squeezed to fit. At 10 m only half of the air in her lungs is left, and at 100 m only 1/11. So her lungs are not empty down there, but small. Her ribs join her spine with flexible cartilage, so her ribcage can fold in. One leading idea is that the air is pushed out of the lung sacs into stiff airways, which keeps nitrogen out of her blood.",
+      "p5": "At what depth does the fold start? Nobody has measured it in a sperm whale. Old models say the lungs collapse somewhere between 30 and 100 m, and a newer review says deeper than 100 m. The model folds the ribs between 30 and 100 m, which is a drawing choice. It also draws the lungs and the heart where whales of her build usually keep them, because their place in a sperm whale is not documented.",
+      "p6": "Drag the slider through the first 100 m. The pressure climbs, the air shrinks fast and the daylight fades. The light is for clear tropical water, so the slider stops at 100 m. The lungs in the picture follow the slider."
+    },
+    "dark": {
+      "title": "Into the dark",
+      "p1": "Now the light goes. The <strong>sunlight zone</strong> reaches down to about 200 m. The <strong>twilight zone</strong> runs from 200 to 1,000 m, and the <strong>midnight zone</strong> lies below it. At 100 m about 1 percent of the daylight is left in clear tropical water, and at 200 m almost none. At 1,000 m there is no light you could see.",
+      "p2": "Colours go in order. Red is absorbed first and is nearly all gone by 40 m, so a red fish looks black there. Blue goes deepest. In the model the water turns from blue to blue-black, and small cool flashes of living light appear. Most animals in the twilight zone make light of their own.",
+      "p3": "There is almost no light left for her eyes. Within a minute or two of the fluke-up she starts to click, and from then on she finds her way by sound. She will not breathe again for about 40 minutes. She runs on stored oxygen, and about 9 tenths of it is in her blood and muscles. There is no published figure for how long it would last her.",
+      "p4": "The heart is a gap in what we know. Nobody has ever recorded the heart of a diving sperm whale. In one blue whale with a tag, the heart beat only 4 to 8 times a minute on dives, and as low as 2. Whales like her may do something similar. This model shows no heart rate for her, because there is no measurement.",
+      "p5": "Pressure leaves marks. Scientists studied 16 sperm whale skeletons, from calves to adults, over 111 years. They found bone damage in joints and other places, worse in larger whales, and judged that the most likely cause was decompression sickness, the bends. Only the calves looked normal. So a folding ribcage helps, but it is no full shield. Use the buttons to try three depths."
+    },
+    "nose": {
+      "title": "A voice in her nose",
+      "p1": "Look at her head with the body view set to Organs. Most of it is nose. The parts that make her sound fill about a quarter to a third of her length. At the front sits one pair of <strong>phonic lips</strong>, where other toothed whales have two. Her right nasal passage makes the sound and is closed off from her lungs. The left one is her airway, and it ends in the blowhole. Why it is this way round is not known.",
+      "p2": "Behind the lips lies the <strong>spermaceti organ</strong>, a long case of oil. At its back, against her skull, is an <strong>air sac</strong>. Below it lies the <strong>junk</strong>, oil in small compartments split by cartilage. A second air sac sits at the very front.",
+      "p3": "Press the five steps to follow one click through her head. This is one leading account of its path, built from models and recordings. Not every detail is proven.",
+      "p4": "Straight ahead, a click is one sharp pulse that lasts about a ten thousandth of a second. It is the loudest sound any animal makes, up to 236 decibels on the water scale. Do not compare that number with any sound in the air, because the two scales start from different zeros. From the side you hear not one pulse but a short row, 2 to 8 milliseconds apart. That is the click bouncing around inside her head.",
+      "p5": "What else is the oil for? Some scientists argued that it works as a buoyancy tank, or as a battering ram in fights between males. Both ideas are challenged, and neither is settled. The sound job is the better supported one."
+    },
+    "hunt": {
+      "title": "The hunt",
+      "p1": "The hunt takes about 28 minutes, 6 in 10 of her dive. She clicks about once every second, sometimes twice. Each click flies out, hits whatever is ahead and comes back as an <strong>echo</strong>. Finding things by their echoes is called <strong>echolocation</strong>. Sound in sea water moves about 1,500 m every second. So the echo from a squid 500 m away takes 0.67 seconds to come back.",
+      "p2": "Slide the distance down and watch the delay shrink: 0.13 seconds at 100 m, 13 milliseconds at 10 m. How far she can hear a squid has never been measured. A few hundred metres is the best guess. In the model the gap between clicks stays about a second until she is close. Switch on Sound for real recordings of clicks, and on Sound pulses to see the rings.",
+      "p3": "As she closes in, the clicks speed up into a <strong>buzz</strong>. It starts about 9 m from the squid, with gaps of about 20 milliseconds: 50 to 100 clicks a second. That is close to the 12 milliseconds an echo needs from 9 m. A typical buzz lasts about 9 seconds, and they range from 2 to 114 seconds. The buzz clicks are 20 to 40 decibels quieter than the usual ones, so she does not stun the squid with sound.",
+      "p4": "She often rolls onto her side, up to about 110 degrees, but she does not hang upside down. At the end her head jerks and her lower jaw drops, and the squid is gone. Nobody has seen how she grabs it. Swallowed squid show no tooth marks, and whether she sucks it in has not been shown, so the model does not draw it. The squid are mostly under 1 m long and a few kilograms, from hand length to arm length. She needs about 3 percent of her weight a day, roughly 450 kg for a 15 tonne female.",
+      "p5": "The model draws all 18 chases the same way: a 45 m approach, a buzz from 9 m, a roll and a catch. Real dives hold about 15 to 25 buzzes, and no two chases are alike. The squid is drawn about 0.5 m long. Her hunting strokes are the model's choice, because the stroke data come almost all from the way up. The rings are drawn slow so you can see them. The dive is sped up, her strokes are not."
+    },
+    "ascent": {
+      "title": "The way up",
+      "p1": "The last chase is over, and she turns upward. The way up takes about 8 minutes, at about 1.4 m every second, a little faster than the way down. As the pressure falls, the air in her lungs swells and lifts her. So she strokes, then glides. About 4 in 10 of the way up is gliding, against almost none on the way down.",
+      "p2": "The clicks stop. For about the last 6 minutes of the dive she is silent. The tags show the silence, not the reason, so the model does not guess. Switch on Sound and hear the water go quiet around her.",
+      "p3": "Now look up. The bright patch is the surface, and the two shapes in it are her calf and the babysitter. The calf has not been sitting still all this time. Tagged first-year calves have dived to 285, 337 and 662 m, and they clicked. The model keeps the calf at the surface to tell one story.",
+      "p4": "She breaks the surface and blows. With Sound on, you also hear a <strong>coda</strong>, a short pattern of clicks. Whales use codas as signals of who they are, and families share their own. Then comes about 9 minutes of breathing, about 40 blows, one every 13 seconds or so.",
+      "p5": "That was one dive. She makes about 20 of them a day, and spends more than 7 in 10 of her time in these cycles. The International Union for Conservation of Nature rates sperm whales as Vulnerable. Much of her dive has never been measured: her heart, where her lungs fold and how far she hears a squid. Scrub back to the start to watch it again."
+    }
+  },
+  "scene": {
+    "alt": "Sperm whale model. {{phase}}. Depth {{depth}} m."
+  }
+}
