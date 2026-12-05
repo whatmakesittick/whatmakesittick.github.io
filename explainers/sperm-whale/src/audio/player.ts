@@ -1,6 +1,8 @@
 import { lerp } from '@core/math';
 import { loadBuffer } from './assets';
 import type { BufferLoader } from './assets';
+import { TEARDOWN_S, createMusic } from './music';
+import type { MusicBed, MusicFactory, MusicInput } from './music';
 import { BUZZ_FADE_S, BUZZ_SECONDS, SLICE_SECONDS, sliceAt, sliceOffsetS } from './sprite';
 import type { SoundFile } from './sprite';
 
@@ -20,6 +22,7 @@ export const BED_NOISE_SECONDS = 2;
 export const BED_SHALLOW = { cutoffHz: 900, gain: 0.1 } as const;
 export const BED_DEEP = { cutoffHz: 160, gain: 0.3 } as const;
 export const BED_STOP_DELAY_S = 0.3;
+export const SUSPEND_DELAY_S = TEARDOWN_S + 0.2;
 export const BLOW_SECONDS = 0.5;
 export const BLOW_ATTACK_S = 0.08;
 export const BLOW_DECAY_CONSTANT_S = 0.12;
@@ -45,6 +48,7 @@ export interface Mix {
   active: boolean;
   buzz: boolean;
   daylight: number;
+  music: MusicInput | null;
 }
 
 export interface WhalePlayer {
@@ -62,6 +66,7 @@ export interface PlayerOptions {
   createContext?: () => AudioContext;
   root?: SoundDocument;
   load?: BufferLoader;
+  createMusicBed?: MusicFactory;
 }
 
 interface Graph {
@@ -143,22 +148,30 @@ class WhalePlayerImpl implements WhalePlayer {
   private readonly createContext: () => AudioContext;
   private readonly root: SoundDocument;
   private readonly load: BufferLoader;
+  private readonly createMusicBed: MusicFactory;
   private graph: Graph | undefined;
   private buffers: Buffers = {};
   private bed: Layer | undefined;
   private bedFilter: BiquadFilterNode | undefined;
   private loop: Layer | undefined;
-  private mix: Mix = { active: false, buzz: false, daylight: 1 };
+  private mix: Mix = { active: false, buzz: false, daylight: 1, music: null };
+  private music: MusicBed | undefined;
   private wanted = false;
   private gestureArmed = false;
   private loading = false;
   private position = 0;
   private suspendTimer: ReturnType<typeof setTimeout> | undefined;
 
-  constructor(createContext: () => AudioContext, root: SoundDocument, load: BufferLoader) {
+  constructor(
+    createContext: () => AudioContext,
+    root: SoundDocument,
+    load: BufferLoader,
+    createMusicBed: MusicFactory,
+  ) {
     this.createContext = createContext;
     this.root = root;
     this.load = load;
+    this.createMusicBed = createMusicBed;
   }
 
   on(): void {
@@ -175,7 +188,7 @@ class WhalePlayerImpl implements WhalePlayer {
     this.apply();
     if (!this.graph) return;
     this.cancelSuspend();
-    this.suspendTimer = setTimeout(() => this.suspendIfOff(), BED_STOP_DELAY_S * MS_PER_SECOND);
+    this.suspendTimer = setTimeout(() => this.suspendIfOff(), SUSPEND_DELAY_S * MS_PER_SECOND);
   }
 
   follow(mix: Mix): void {
@@ -226,6 +239,8 @@ class WhalePlayerImpl implements WhalePlayer {
     this.root.removeEventListener('visibilitychange', this.onVisibility);
     if (this.bed) endLayer(this.bed, 0, 0);
     if (this.loop) endLayer(this.loop, 0, 0);
+    this.music?.dispose();
+    this.music = undefined;
     this.bed = undefined;
     this.loop = undefined;
     this.graph?.master.disconnect();
@@ -276,6 +291,16 @@ class WhalePlayerImpl implements WhalePlayer {
     const running = this.wanted && this.mix.active;
     this.syncBed(this.graph, running);
     this.syncLoop(this.graph, running && this.mix.buzz && this.buffers.buzz !== undefined);
+    this.syncMusic(this.graph, running ? this.mix.music : null);
+  }
+
+  private syncMusic({ context, master }: Graph, input: MusicInput | null): void {
+    if (!input) {
+      this.music?.stop();
+      return;
+    }
+    this.music ??= this.createMusicBed(context, master);
+    this.music.follow(input);
   }
 
   private syncBed(graph: Graph, running: boolean): void {
@@ -383,6 +408,11 @@ class WhalePlayerImpl implements WhalePlayer {
 }
 
 export function createWhalePlayer(options: PlayerOptions = {}): WhalePlayer {
-  const { createContext = createAudioContext, root = document, load = loadBuffer } = options;
-  return new WhalePlayerImpl(createContext, root, load);
+  const {
+    createContext = createAudioContext,
+    root = document,
+    load = loadBuffer,
+    createMusicBed = createMusic,
+  } = options;
+  return new WhalePlayerImpl(createContext, root, load, createMusicBed);
 }

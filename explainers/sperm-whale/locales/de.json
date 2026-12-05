@@ -59,6 +59,11 @@
         "name": "Ton",
         "short": "Ton",
         "hint": "Aufgenommene Klicks, einen Buzz und eine Coda hören, dazu ein am Computer erzeugtes Blasen und Wasser (S)"
+      },
+      "music": {
+        "name": "Musik",
+        "short": "Musik",
+        "hint": "Sanfte, am Computer erzeugte Musik, die dem Tauchgang folgt (M)"
       }
     }
   },

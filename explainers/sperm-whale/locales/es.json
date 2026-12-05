@@ -59,6 +59,11 @@
         "name": "Sonido",
         "short": "Sonido",
         "hint": "Oír clics, un zumbido y una coda grabados, y un soplo y agua hechos por ordenador (S)"
+      },
+      "music": {
+        "name": "Música",
+        "short": "Música",
+        "hint": "Música suave hecha por ordenador que sigue la inmersión (M)"
       }
     }
   },
