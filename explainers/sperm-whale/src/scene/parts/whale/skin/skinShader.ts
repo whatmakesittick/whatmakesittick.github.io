@@ -241,6 +241,10 @@ const float AIR_DEEP_SHARE = 0.7;
 const float SUBMERGED_BODY_SHARE = 0.55;
 const vec3 LUMA = vec3(0.3, 0.5, 0.2);
 const float FIN_AIR_SUN = 0.15;
+const float AIR_SUN_SIDE = 0.25;
+const float OVERHEAD_WET = 0.25;
+const float OVERHEAD_SHEEN = 0.45;
+const float TOP_SHEEN = 0.12;
 const float FIN_AIR_SHEEN = 0.85;
 const vec3 GLASS_RIM_COLOR = vec3(0.7, 0.86, 1.0);
 
@@ -303,6 +307,7 @@ vec3 shade(vec3 albedo, vec3 n, float gloss, float eye, float level, float fin) 
   float light = mix(lightAt(vWorld.y), 1.0, above);
   float wrap = pow(clamp((dot(n, sunDir) + WRAP) / (1.0 + WRAP), 0.0, 1.0), 1.5);
   wrap *= mix(1.0, FIN_AIR_SUN, fin * above);
+  wrap *= mix(1.0, AIR_SUN_SIDE, smoothstep(0.0, 0.6, dot(n, sunDir)) * above * (1.0 - fin));
   float hemi = pow(0.5 + 0.5 * n.y, TOP_POWER);
   vec2 sunPlane = vWorld.xz - uSunDir.xz / max(uSunDir.y, 0.2) * vWorld.y;
   float caustic = causticAt(sunPlane * 0.9) * uCaustics * max(dot(n, lightDir), 0.0) * (1.0 - above);
@@ -315,7 +320,8 @@ vec3 shade(vec3 albedo, vec3 n, float gloss, float eye, float level, float fin) 
   vec3 lamp = lampLight(vWorld, n, lampFall);
   vec3 sun = uSunColor * light;
   vec3 incident = sun * (wrap * KEY_GAIN * keyShare + caustic * CAUSTIC_GAIN) + uTopLight * hemi * (1.0 - above) + fill + lamp;
-  vec3 lit = albedo * incident * mix(1.0, WET_DIFFUSE, above);
+  float overhead = smoothstep(0.35, 0.85, view.y) * above;
+  vec3 lit = albedo * incident * mix(1.0, WET_DIFFUSE * mix(1.0, OVERHEAD_WET, overhead), above);
   gloss = mix(gloss, 1.0, above * 0.6);
   float shine = mix(30.0, 140.0, gloss) * mix(1.0, 3.0, eye) * mix(1.0, 0.3, above);
   float specGain = mix(0.05, 0.3, gloss) * mix(1.0, 4.0, eye) * mix(1.0, 0.8, above);
@@ -326,8 +332,12 @@ vec3 shade(vec3 albedo, vec3 n, float gloss, float eye, float level, float fin) 
   float fresnel = pow(1.0 - facing, 4.0);
   vec3 bounce = reflect(-view, n);
   vec3 mirrored = min(waterColor(bounce), vec3(WATER_SHEEN_CAP));
-  if (above > 0.0) mirrored = mix(mirrored, skyColor(bounce), above);
-  lit += mirrored * mix(fresnel, 0.12 * (1.0 - FIN_AIR_SHEEN * fin) + 0.88 * fresnel, above) * mix(0.05, 0.22, gloss) * mix(1.0, 1.4, above);
+  if (above > 0.0) {
+    vec3 seaFromAir = waterColor(refract(bounce, vec3(0.0, 1.0, 0.0), 0.75)) * AIR_DEEP_SHARE;
+    mirrored = mix(mirrored, mix(seaFromAir, skyColor(bounce), smoothstep(-0.05, 0.05, bounce.y)), above);
+  }
+  lit += mirrored * mix(fresnel, 0.12 * (1.0 - FIN_AIR_SHEEN * fin) + 0.88 * fresnel, above) * mix(0.05, 0.22, gloss) * mix(1.0, 1.4, above) * mix(1.0, OVERHEAD_SHEEN, overhead);
+  lit += skyColor(bounce) * smoothstep(0.985, 0.998, n.y) * overhead * TOP_SHEEN;
   float rim = pow(1.0 - facing, 3.0) * smoothstep(-0.1, 0.8, n.y) * (1.0 - 0.5 * keyShare) * (1.0 - FLAT_RIM * fin);
   lit += (uTopLight * RIM_TOP + uWaterUp) * rim * RIM_GAIN;
   lit += uLampColor * lampFall * fresnel * 0.25;
