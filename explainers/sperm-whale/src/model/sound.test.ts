@@ -52,7 +52,18 @@ describe('sound state', () => {
     expect(pulseAges('buzz', 0.01).length).toBeGreaterThan(ages.length);
   });
 
-  it('sends an echo back only after the pulse reached the squid', () => {
-    expect(echoAges([0.1, 2.5], 6)).toEqual([expect.closeTo(2.5 - 6 / PULSE_SPEED_MS, 6)]);
+  it('sends an echo back once each pulse reaches the squid, even after the pulse faded', () => {
+    const distanceM = 12;
+    const delay = distanceM / PULSE_SPEED_MS;
+    const echoes = echoAges('clicks', 0.1, distanceM);
+    expect(delay).toBeGreaterThan(PULSE_LIFE_S - delay);
+    expect(echoes.length).toBeGreaterThanOrEqual(3);
+    echoes.forEach((age) => {
+      expect(age).toBeGreaterThanOrEqual(0);
+      expect(age).toBeLessThan(PULSE_LIFE_S);
+      const sent = age + delay - 0.1;
+      expect(sent - Math.round(sent)).toBeCloseTo(0, 6);
+    });
+    expect(echoAges('silent', 0.1, distanceM)).toEqual([]);
   });
 });

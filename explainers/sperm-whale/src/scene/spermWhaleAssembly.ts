@@ -358,6 +358,7 @@ class SpermWhaleAssembly implements Assembly {
         shown: view.pulses && dive.sound !== 'silent',
         sound: dive.sound,
         ages: pulseAges(dive.sound, this.pulseClock),
+        clockS: this.pulseClock,
         target,
         targetPresence: hunting ? (chase?.presence ?? 0) : held ? 1 : 0,
       },

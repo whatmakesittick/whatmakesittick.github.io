@@ -21,6 +21,7 @@ export interface PulseInput {
   readonly shown: boolean;
   readonly sound: SoundId;
   readonly ages: readonly number[];
+  readonly clockS: number;
   readonly target: Vector3 | null;
   readonly targetPresence: number;
 }
@@ -176,7 +177,7 @@ export class Pulses {
     if (!target || input.targetPresence <= 0) return 0;
     const local = this.toLocal(target);
     const distance = local.distanceTo(this.origin);
-    const echoes = echoAges(input.ages, distance);
+    const echoes = echoAges(input.sound, input.clockS, distance);
     this.back.setFromUnitVectors(FORWARD, this.toward.subVectors(this.origin, local).normalize());
     echoes.forEach((age) =>
       this.echoes.add(

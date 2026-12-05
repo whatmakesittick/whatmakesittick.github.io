@@ -9,7 +9,7 @@ export const FIRST_CLICK_S = SURFACE_S + FIRST_CLICK_AFTER_FLUKE_UP_S;
 export const LAST_CLICK_S = PHASE_SECONDS.ascend.start + ASCENT_S - SILENT_BEFORE_SURFACE_S;
 
 export const PULSE_LIFE_S = 3.6;
-export const PULSE_RANGE_M = 10.8;
+export const PULSE_RANGE_M = 12.6;
 export const PULSE_SPEED_MS = PULSE_RANGE_M / PULSE_LIFE_S;
 export const BUZZ_PULSE_GAP_S = 0.08;
 
@@ -28,17 +28,17 @@ export function pulseGapS(sound: SoundId): number | null {
   return sound === 'buzz' ? BUZZ_PULSE_GAP_S : USUAL_CLICK_GAP_S;
 }
 
-export function pulseAges(sound: SoundId, clockS: number): number[] {
+export function pulseAges(sound: SoundId, clockS: number, lifeS = PULSE_LIFE_S): number[] {
   const gap = pulseGapS(sound);
   if (gap === null) return [];
-  const count = Math.ceil(PULSE_LIFE_S / gap);
+  const count = Math.ceil(lifeS / gap);
   const newest = ((clockS % gap) + gap) % gap;
-  return Array.from({ length: count }, (_, k) => newest + k * gap).filter(
-    (age) => age < PULSE_LIFE_S,
-  );
+  return Array.from({ length: count }, (_, k) => newest + k * gap).filter((age) => age < lifeS);
 }
 
-export function echoAges(ages: readonly number[], distanceM: number): number[] {
+export function echoAges(sound: SoundId, clockS: number, distanceM: number): number[] {
   const delay = distanceM / PULSE_SPEED_MS;
-  return ages.map((age) => age - delay).filter((age) => age >= 0 && age < PULSE_LIFE_S);
+  return pulseAges(sound, clockS, delay + PULSE_LIFE_S)
+    .map((age) => age - delay)
+    .filter((age) => age >= 0);
 }
