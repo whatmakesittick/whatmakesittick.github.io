@@ -3,7 +3,7 @@
     "title": "How a sperm whale dives deep and hunts in the dark",
     "eyebrow": "Biology, sound and physics",
     "tagline": "One mother, one 45-minute dive: heavy pressure, no light and the loudest sound an animal is known to make.",
-    "description": "Follow one 45 minute dive of a mother sperm whale: how she holds her breath, copes with pressure and hunts squid by sound in the dark.",
+    "description": "Follow one 45-minute dive of a mother sperm whale: how she holds her breath, copes with pressure and hunts squid by sound in the dark.",
     "summary": "The last breaths, the slant down, the squeeze of pressure, the dark, the click in her nose, the hunt by echo and the quiet way up.",
     "socialAlt": "A sperm whale seen from the side in dark blue water, her calf near the bright surface above, next to the title How a sperm whale dives deep and hunts in the dark"
   },
@@ -12,7 +12,7 @@
     "gauge": "Live depth, pressure and sound"
   },
   "timeline": {
-    "label": "Clock",
+    "label": "Dive clock",
     "phases": "Jump to a part of the dive",
     "value": "{{clock}}",
     "during": "{{clock}} on the dive clock: {{phase}}",
@@ -35,10 +35,6 @@
   "controls": {
     "label": "Model controls",
     "body": "Body view",
-    "groups": {
-      "body": "Body view",
-      "oxygen": "Compare oxygen stores"
-    },
     "bodyOptions": {
       "skin": "Skin",
       "organs": "Organs",
@@ -62,16 +58,16 @@
       "sound": {
         "name": "Sound",
         "short": "Sound",
-        "hint": "Hear recorded clicks, a buzz and a coda, plus a made blow and water (S)"
+        "hint": "Hear recorded clicks, a buzz and a coda, with a computer-made blow and water (S)"
       }
     }
   },
   "readouts": {
     "depth": "Depth",
     "pressure": "Pressure",
-    "air": "Lung air",
+    "air": "Lung air volume",
     "diveTime": "Dive time",
-    "sound": "Her clicks"
+    "sound": "Her sound"
   },
   "soundStates": {
     "silent": "Quiet",
@@ -122,23 +118,23 @@
       "lungs": "In the lungs",
       "blood": "In the blood",
       "muscle": "In the muscles",
-      "perKg": "Oxygen per kg"
+      "perKg": "Oxygen stored"
     },
     "descent": {
       "probeLabel": "Test depth",
       "pressure": "Pressure",
-      "air": "Lung air left",
+      "air": "Lung air volume",
       "light": "Daylight left"
     },
     "dark": {
       "groupLabel": "Pick a depth",
       "depth": "Depth",
       "pressure": "Pressure",
-      "air": "Lung air left",
+      "air": "Lung air volume",
       "marks": {
-        "freediver": "Human record, 253 m",
-        "tower": "Burj Khalifa 828 m",
-        "deepest": "Her deepest, 850 m"
+        "freediver": "Human free-dive record, 253 m",
+        "tower": "Burj Khalifa, 828 m",
+        "deepest": "Her deepest, about 850 m"
       }
     },
     "nose": {
@@ -180,13 +176,13 @@
       "title": "Going down",
       "p1": "The last breath is taken. She arches and lifts her <strong>flukes</strong>, the two broad halves of her tail, out of the water, and slides under. This is the <strong>fluke-up</strong>, and her dive begins. She does not drop straight down. She slants nose first at about 50 to 60 degrees, and the trip down takes about 9 minutes.",
       "p2": "If you have Sound on, you hear a <strong>coda</strong> now. A coda is a short pattern of clicks, and whales of one clan share their patterns. Codas have been recorded at the start of deep dives and when whales gather at the surface. The page plays one here, and one when she is back.",
-      "p3": "Most sperm whales reach 650 to 1,000 m, and this dive goes to about 850 m. She gains about 1.2 m of depth every second, and swims about 1.45 m every second along her slanted path. She strokes almost without a rest and glides for only about 5 percent of the way down. In the top 100 m the air in her body floats her up, so she has to keep pushing. From open tag data, one stroke takes about 5 seconds.",
-      "p4": "Every 10 m down adds one <strong>atmosphere</strong> of pressure, the push that the whole sky puts on you at the surface. At 500 m the pressure is about 50 atmospheres, and at 1,000 m about 100. The air in her lungs is squeezed to fit: half is left at 10 m, and 1/11 at 100 m. Down there her lungs are not empty. They are squeezed small.",
-      "p5": "Her ribcage may fold in as the air shrinks. In other diving mammals the air is pushed out of the lung sacs into stiff airways, which keeps nitrogen out of the blood. Nobody has measured this in a sperm whale, or the depth where her lungs start to fold. Drag the slider through the first 100 m. The light is for clear tropical water."
+      "p3": "Most sperm whales reach 650 to 1,000 m, and this dive goes to about 850 m. She gains about 1.2 m of depth every second, and swims about 1.45 m every second along her slanted path. She strokes almost without a rest and glides for only about 5 percent of the way down. In the top 100 m the air in her body floats her up, so she has to keep pushing. From open tag data, measured mostly on the way up, one stroke takes about 5 seconds.",
+      "p4": "Every 10 m down adds one <strong>atmosphere</strong> of pressure, the push that the whole sky puts on you at the surface. At 500 m the pressure is about 50 atmospheres, and at 1,000 m about 100. The air in her lungs is squeezed to fit: its volume is half at 10 m, and 1/11 at 100 m. Down there her lungs are not empty. They are squeezed small.",
+      "p5": "Her ribcage may fold in as the air shrinks. In other diving mammals the air is pushed out of the lung sacs into stiff airways, which probably keeps most nitrogen out of the blood. Nobody has measured this in a sperm whale, or the depth where her lungs start to fold. Drag the slider through the first 100 m. The light is for clear tropical water."
     },
     "dark": {
       "title": "Into the dark",
-      "p1": "Now the light goes. The <strong>sunlight zone</strong> reaches down to about 200 m, the <strong>twilight zone</strong> runs from 200 to 1,000 m, and the <strong>midnight zone</strong> lies below. At 100 m about 1 percent of the daylight is left, in clear tropical water, at 200 m almost none, and at 1,000 m none you could see. Red goes first and blue goes deepest. Down here, most of the light is made by animals.",
+      "p1": "Now the light goes. The <strong>sunlight zone</strong> reaches down to about 200 m, the <strong>twilight zone</strong> runs from 200 to 1,000 m, and the <strong>midnight zone</strong> lies below. At 100 m about 1 percent of the daylight is left, in clear tropical water, at 200 m almost none, and at 1,000 m none you could see. Red goes first and blue goes deepest. Down here, most animals make their own light.",
       "p2": "There is almost no light left for her eyes. Within a minute or two of the fluke-up she starts to click, and she scans the dark with sound. She will stay down about 45 minutes in all. She runs on stored oxygen, and about nine tenths of it is in her blood and muscles.",
       "p3": "Nobody has ever recorded the heart of a diving sperm whale. One tagged blue whale's heart slowed to 4 to 8 beats a minute on dives, and as low as 2. Whales like her may do something similar.",
       "p4": "Scientists studied 16 sperm whale skeletons, from calves to adults. They found bone damage, worse in larger whales, and judged that the most likely cause was decompression sickness, the bends. Only the calves looked normal. So a folding ribcage may help, but it is no full shield. Use the buttons to try three depths."
@@ -209,11 +205,11 @@
     },
     "ascent": {
       "title": "The way up",
-      "p1": "The last chase ended four minutes ago, and the clicks stopped two minutes ago. She is about 330 m down and half way up. Going up takes about 8 minutes, at about 1.4 m every second. In the top 100 m the air in her lungs swells and lifts her, so she strokes, then glides. About 4 in 10 of the way up is gliding, against almost none on the way down.",
-      "p2": "Listen. For about the last 6 minutes of the dive she makes no sound at all. Nobody knows why she goes quiet, because the tags show the silence and not the reason. Then the light grows above her, until two shapes appear in the bright patch of the surface. They are her calf and the babysitter.",
-      "p3": "This calf is small, a newborn's length, so it stays near the surface. Older first-year calves have dived to 285, 337 and 662 m, and they clicked. When she surfaces you hear another coda, and then she blows. Her family has drifted about 2.4 km while she was down.",
+      "p1": "The last chase ended more than four minutes ago, and the clicks stopped two minutes ago. She is about 330 m down and halfway up. Going up takes about 8 minutes, at about 1.4 m every second. In the top 100 m the air in her lungs swells and lifts her, so she strokes, then glides. About 4 in 10 of the way up is gliding, against almost none on the way down.",
+      "p2": "Listen. For about the last 6 minutes of the dive she makes no sound at all. The tags show the silence, not the reason. Then the light grows above her, until two shapes appear in the bright patch of the surface. They are her calf and the babysitter.",
+      "p3": "This calf is drawn at a newborn's size, about 4 m, and a calf that young stays near the surface. Calves in their first year have dived to 285, 337 and 662 m, and they clicked. When she surfaces you hear another coda, and then she blows. Her family has drifted about 2.4 km while she was down.",
       "p4": "That was one dive. She makes about 20 a day and spends more than 7 in 10 of her time in these cycles. Whaling cut sperm whale numbers until it was banned in 1986, and the International Union for Conservation of Nature still rates them as Vulnerable. Much of a dive has never been measured: her heart, where her lungs fold, how far she hears a squid.",
-      "p5": "A few things here are drawn, not measured. All 18 chases are drawn alike, and the ribs fold between 30 and 100 m. Her hunting strokes are the model's choice, since the stroke data come almost all from the way up. The heart and the lungs are drawn where whales of her build usually keep them. The rings are drawn slow, the squid is drawn about 1 m long with its arms, and the calf is drawn at a newborn's size."
+      "p5": "A few things here are drawn, not measured. All 18 chases are drawn alike, and the ribs fold between 30 and 100 m. Her hunting strokes are the model's choice, since the stroke data come almost all from the way up. The heart and the lungs are drawn where whales of her build usually keep them. The rings are drawn slow, and the squid is drawn about 1 m long with its arms. The daylight readout and the gap between her clicks follow drawn curves between the measured points. The clock also runs at different speeds: fastest in the hunt, slowest at the fluke-up and in the last metres before the surface."
     }
   }
 }

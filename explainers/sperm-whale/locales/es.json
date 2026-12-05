@@ -12,7 +12,7 @@
     "gauge": "Profundidad, presión y sonido en vivo"
   },
   "timeline": {
-    "label": "Reloj",
+    "label": "Reloj de la inmersión",
     "phases": "Ir a una parte de la inmersión",
     "value": "{{clock}}",
     "during": "{{clock}} en el reloj de la inmersión: {{phase}}",
@@ -35,10 +35,6 @@
   "controls": {
     "label": "Controles del modelo",
     "body": "Vista del cuerpo",
-    "groups": {
-      "body": "Vista del cuerpo",
-      "oxygen": "Comparar reservas de oxígeno"
-    },
     "bodyOptions": {
       "skin": "Piel",
       "organs": "Órganos",
@@ -62,16 +58,16 @@
       "sound": {
         "name": "Sonido",
         "short": "Sonido",
-        "hint": "Oír clics, un zumbido y una coda grabados, y un soplo y agua creados por ordenador (S)"
+        "hint": "Oír clics, un zumbido y una coda grabados, y un soplo y agua hechos por ordenador (S)"
       }
     }
   },
   "readouts": {
     "depth": "Profundidad",
     "pressure": "Presión",
-    "air": "Aire en los pulmones",
+    "air": "Volumen de aire en los pulmones",
     "diveTime": "Tiempo bajo el agua",
-    "sound": "Sus clics"
+    "sound": "Su sonido"
   },
   "soundStates": {
     "silent": "Silencio",
@@ -122,23 +118,23 @@
       "lungs": "En los pulmones",
       "blood": "En la sangre",
       "muscle": "En los músculos",
-      "perKg": "Oxígeno por kg"
+      "perKg": "Oxígeno almacenado"
     },
     "descent": {
       "probeLabel": "Profundidad de prueba",
       "pressure": "Presión",
-      "air": "Aire que queda en los pulmones",
+      "air": "Volumen de aire en los pulmones",
       "light": "Luz del día que queda"
     },
     "dark": {
       "groupLabel": "Elige una profundidad",
       "depth": "Profundidad",
       "pressure": "Presión",
-      "air": "Aire que queda en los pulmones",
+      "air": "Volumen de aire en los pulmones",
       "marks": {
-        "freediver": "Récord humano, 253 m",
+        "freediver": "Récord humano de apnea, 253 m",
         "tower": "Burj Khalifa, 828 m",
-        "deepest": "Su máximo, 850 m"
+        "deepest": "Su mayor profundidad, unos 850 m"
       }
     },
     "nose": {
@@ -179,16 +175,16 @@
     "descent": {
       "title": "Bajando",
       "p1": "Ha tomado su último aliento. Arquea el cuerpo, saca del agua la <strong>aleta caudal</strong> (las dos mitades anchas de su cola) y se desliza bajo la superficie. Es el gesto de <strong>alzar la cola</strong>, y con él empieza la inmersión. No cae en vertical: baja en diagonal, con el morro por delante, inclinada unos 50 a 60 grados, y el descenso dura unos 9 minutos.",
-      "p2": "Si tienes el sonido activado, ahora oyes una <strong>coda</strong>. Una coda es un patrón corto de clics, y las ballenas de un mismo clan comparten sus patrones. Se han grabado codas al comienzo de inmersiones profundas y cuando las ballenas se reúnen en la superficie. La página reproduce una aquí, y otra cuando vuelve.",
-      "p3": "La mayoría de los cachalotes bajan de 650 a 1000 m, y esta inmersión llega a unos 850 m. Gana unos 1,2 m de profundidad por segundo, y por su trayectoria inclinada avanza unos 1,45 m por segundo. Mueve la cola casi sin descanso y planea solo durante un 5 % del descenso, más o menos. En los primeros 100 m, el aire de su cuerpo la empuja hacia arriba, así que tiene que seguir nadando con fuerza. Según datos abiertos de dispositivos de seguimiento, cada aletazo dura unos 5 segundos.",
-      "p4": "Cada 10 m de bajada suman una <strong>atmósfera</strong> de presión, el peso de todo el aire que tienes encima en la superficie. A 500 m la presión es de unas 50 atmósferas, y a 1000 m, de unas 100. El aire de sus pulmones se comprime para caber: a 10 m queda la mitad, y a 100 m, una undécima parte. Allí abajo sus pulmones no están vacíos. Están apretados.",
-      "p5": "Es posible que su caja torácica se pliegue hacia dentro al encogerse el aire. En otros mamíferos buceadores, el aire sale de los sacos del pulmón hacia vías respiratorias rígidas, y así el nitrógeno no pasa a la sangre. Nadie lo ha medido en un cachalote, ni tampoco la profundidad a la que sus pulmones empiezan a plegarse. Mueve el control a lo largo de los primeros 100 m. La luz corresponde a aguas tropicales claras."
+      "p2": "Si tienes el sonido activado, ahora oyes una <strong>coda</strong>. Una coda es un patrón corto de clics, y los cachalotes de un mismo clan comparten sus patrones. Se han grabado codas al comienzo de inmersiones profundas y cuando los cachalotes se reúnen en la superficie. La página reproduce una aquí, y otra cuando vuelve.",
+      "p3": "La mayoría de los cachalotes bajan de 650 a 1000 m, y esta inmersión llega a unos 850 m. Gana unos 1,2 m de profundidad por segundo, y por su trayectoria inclinada avanza unos 1,45 m por segundo. Mueve la cola casi sin descanso y planea solo durante un 5 % del descenso, más o menos. En los primeros 100 m, el aire de su cuerpo la empuja hacia arriba, así que tiene que seguir nadando con fuerza. Según datos abiertos de dispositivos de seguimiento, medidos sobre todo en la subida, cada aletazo dura unos 5 segundos.",
+      "p4": "Cada 10 m de bajada suman una <strong>atmósfera</strong> de presión, el peso de todo el aire que tienes encima en la superficie. A 500 m la presión es de unas 50 atmósferas, y a 1000 m, de unas 100. El aire de sus pulmones se comprime para caber: a 10 m su volumen es la mitad, y a 100 m, una undécima parte. Allí abajo sus pulmones no están vacíos. Están apretados.",
+      "p5": "Es posible que su caja torácica se pliegue hacia dentro al encogerse el aire. En otros mamíferos buceadores, el aire sale de los sacos del pulmón hacia vías respiratorias rígidas, y así, probablemente, la mayor parte del nitrógeno no pasa a la sangre. Nadie lo ha medido en un cachalote, ni tampoco la profundidad a la que sus pulmones empiezan a plegarse. Mueve el control a lo largo de los primeros 100 m. La luz corresponde a aguas tropicales claras."
     },
     "dark": {
       "title": "Hacia la oscuridad",
-      "p1": "Ahora se va la luz. La <strong>zona de luz solar</strong> llega hasta unos 200 m, la <strong>zona crepuscular</strong> va de 200 a 1000 m, y la <strong>zona de medianoche</strong> está más abajo. En aguas tropicales claras, a 100 m queda alrededor del 1 % de la luz del día; a 200 m, casi nada, y a 1000 m, ninguna que se pueda ver. El rojo desaparece primero y el azul llega más hondo. Aquí abajo, casi toda la luz la fabrican los animales.",
+      "p1": "Ahora se va la luz. La <strong>zona de luz solar</strong> llega hasta unos 200 m, la <strong>zona crepuscular</strong> va de 200 a 1000 m, y la <strong>zona de medianoche</strong> está más abajo. En aguas tropicales claras, a 100 m queda alrededor del 1 % de la luz del día; a 200 m, casi nada, y a 1000 m, ninguna que se pueda ver. El rojo desaparece primero y el azul llega más hondo. Aquí abajo, casi todos los animales fabrican su propia luz.",
       "p2": "A sus ojos casi no llega luz. Uno o dos minutos después de alzar la cola empieza a hacer clics: explora la oscuridad con sonido. Pasará bajo el agua unos 45 minutos con el oxígeno que lleva almacenado, y unas nueve décimas partes de él están en la sangre y los músculos.",
-      "p3": "Nadie ha registrado nunca los latidos de un cachalote durante una inmersión. En una ballena azul con un dispositivo de seguimiento, el corazón bajó a entre 4 y 8 latidos por minuto al bucear, e incluso a 2. Un cachalote podría hacer algo parecido.",
+      "p3": "Nadie ha registrado nunca los latidos de un cachalote durante una inmersión. En una ballena azul con un dispositivo de seguimiento, el corazón bajó a entre 4 y 8 latidos por minuto al bucear, e incluso a 2. Las ballenas como ella podrían hacer algo parecido.",
       "p4": "Unos científicos estudiaron 16 esqueletos de cachalote, de crías a adultos. Encontraron daños en los huesos, peores en los cachalotes más grandes, y concluyeron que la causa más probable era la enfermedad por descompresión. Solo las crías tenían un aspecto normal. Así que una caja torácica que se pliega puede ayudar, pero no protege del todo. Usa los botones para probar tres profundidades."
     },
     "nose": {
@@ -209,11 +205,11 @@
     },
     "ascent": {
       "title": "La subida",
-      "p1": "La última persecución terminó hace cuatro minutos, y los clics pararon hace dos. Está a unos 330 m de profundidad, a mitad de camino hacia arriba. La subida dura unos 8 minutos, a unos 1,4 m por segundo. En los primeros 100 m, el aire de sus pulmones se expande y la empuja hacia arriba, así que nada y luego planea. Cerca del 40 % de la subida lo hace planeando, frente a casi nada en el descenso.",
-      "p2": "Escucha. Durante los últimos 6 minutos de la inmersión, más o menos, no emite ningún sonido. Nadie sabe por qué guarda silencio: los dispositivos de seguimiento muestran el silencio, pero no el motivo. Luego la luz crece sobre ella y aparecen dos siluetas en el círculo brillante de la superficie. Son su cría y la cuidadora.",
-      "p3": "Esta cría es pequeña, del largo de un recién nacido, así que se queda cerca de la superficie. Crías mayores, de su primer año, han bajado hasta 285, 337 y 662 m, y en esas inmersiones hacían clics. Cuando sale a la superficie se oye otra coda, y después sopla. Su familia se ha movido unos 2,4 km mientras ella estaba abajo.",
+      "p1": "La última persecución terminó hace más de cuatro minutos, y los clics pararon hace dos. Está a unos 330 m de profundidad, a mitad de camino hacia arriba. La subida dura unos 8 minutos, a unos 1,4 m por segundo. En los primeros 100 m, el aire de sus pulmones se expande y la empuja hacia arriba, así que nada y luego planea. Cerca del 40 % de la subida lo hace planeando, frente a casi nada en el descenso.",
+      "p2": "Escucha. Durante los últimos 6 minutos de la inmersión, más o menos, no emite ningún sonido. Los dispositivos de seguimiento muestran el silencio, no el motivo. Luego la luz crece sobre ella y aparecen dos siluetas en el círculo brillante de la superficie. Son su cría y la cuidadora.",
+      "p3": "Esta cría está dibujada con el tamaño de un recién nacido, unos 4 m, y una cría tan pequeña se queda cerca de la superficie. Crías de su primer año han bajado hasta 285, 337 y 662 m, y hacían clics. Cuando sale a la superficie se oye otra coda, y después sopla. Su familia se ha movido unos 2,4 km mientras ella estaba abajo.",
       "p4": "Esa fue una inmersión. Hace unas 20 al día y pasa más del 70 % de su tiempo en estos ciclos. La caza de ballenas redujo la población de cachalotes hasta que se prohibió en 1986, y la Unión Internacional para la Conservación de la Naturaleza aún los clasifica como Vulnerables. Hay mucho de una inmersión que nadie ha medido: el corazón, dónde se pliegan los pulmones, a qué distancia oye a un calamar.",
-      "p5": "Algunas cosas de aquí están dibujadas, no medidas. Las 18 persecuciones son idénticas, y las costillas se pliegan entre los 30 y los 100 m. Los aletazos durante la caza los eligió el modelo, porque casi todos los datos de aletazos vienen de la subida. El corazón y los pulmones están donde suelen tenerlos las ballenas de su tamaño. Los anillos van más lentos de lo real, el calamar mide 1 m de largo con sus brazos y la cría tiene el tamaño de un recién nacido."
+      "p5": "Algunas cosas de aquí están dibujadas, no medidas. Las 18 persecuciones son idénticas, y las costillas se pliegan entre los 30 y los 100 m. Los aletazos durante la caza los eligió el modelo, porque casi todos los datos de aletazos vienen de la subida. El corazón y los pulmones están donde suelen tenerlos los cachalotes de su tamaño. Los anillos están dibujados lentos, y el calamar, de alrededor de 1 m de largo con sus brazos. La lectura de la luz del día y el intervalo entre sus clics siguen curvas dibujadas entre los puntos medidos. El reloj también corre a distintas velocidades: más rápido durante la caza, y más lento cuando levanta la cola para bajar y en los últimos metros antes de la superficie."
     }
   }
 }

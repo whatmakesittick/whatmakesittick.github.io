@@ -12,7 +12,7 @@
     "gauge": "Profondeur, pression et son en direct"
   },
   "timeline": {
-    "label": "Horloge",
+    "label": "Horloge de plongée",
     "phases": "Aller à un moment de la plongée",
     "value": "{{clock}}",
     "during": "{{clock}} sur l’horloge de la plongée : {{phase}}",
@@ -35,10 +35,6 @@
   "controls": {
     "label": "Réglages du modèle",
     "body": "Vue du corps",
-    "groups": {
-      "body": "Vue du corps",
-      "oxygen": "Comparer les réserves d’oxygène"
-    },
     "bodyOptions": {
       "skin": "Peau",
       "organs": "Organes",
@@ -62,16 +58,16 @@
       "sound": {
         "name": "Son",
         "short": "Son",
-        "hint": "Écouter des clics, une rafale et une coda enregistrés, ainsi qu’un souffle et de l’eau recréés (S)"
+        "hint": "Écouter des clics, une rafale et une coda enregistrés, ainsi qu’un souffle et de l’eau créés par ordinateur (S)"
       }
     }
   },
   "readouts": {
     "depth": "Profondeur",
     "pressure": "Pression",
-    "air": "Air dans les poumons",
+    "air": "Volume d’air des poumons",
     "diveTime": "Temps de plongée",
-    "sound": "Ses clics"
+    "sound": "Ses sons"
   },
   "soundStates": {
     "silent": "Silence",
@@ -122,23 +118,23 @@
       "lungs": "Dans les poumons",
       "blood": "Dans le sang",
       "muscle": "Dans les muscles",
-      "perKg": "Oxygène par kg"
+      "perKg": "Oxygène stocké"
     },
     "descent": {
       "probeLabel": "Profondeur d’essai",
       "pressure": "Pression",
-      "air": "Air restant dans les poumons",
+      "air": "Volume d’air des poumons",
       "light": "Lumière du jour restante"
     },
     "dark": {
       "groupLabel": "Choisir une profondeur",
       "depth": "Profondeur",
       "pressure": "Pression",
-      "air": "Air restant dans les poumons",
+      "air": "Volume d’air des poumons",
       "marks": {
-        "freediver": "Record humain, 253 m",
-        "tower": "Burj Khalifa 828 m",
-        "deepest": "Sa profondeur, 850 m"
+        "freediver": "Record humain de plongée libre, 253 m",
+        "tower": "Burj Khalifa, 828 m",
+        "deepest": "Sa plus grande profondeur, environ 850 m"
       }
     },
     "nose": {
@@ -180,15 +176,15 @@
       "title": "La descente",
       "p1": "Elle a pris sa dernière inspiration. Elle se cambre, sort de l’eau sa <strong>queue</strong>, les deux larges lobes à l’arrière du corps, puis glisse sous la surface. C’est le moment où <strong>elle lève la queue</strong>, et la plongée commence. Elle ne tombe pas à la verticale : elle descend en pente, le nez en avant, avec un angle d’environ 50 à 60 degrés. La descente dure environ 9 minutes.",
       "p2": "Si le son est activé, vous entendez maintenant une <strong>coda</strong>, un court motif de clics. Les cachalots d’un même clan en partagent certains. On a enregistré des codas au début de plongées profondes et quand des cachalots se retrouvent en surface. La page en joue une ici, et une autre à son retour.",
-      "p3": "La plupart des cachalots descendent entre 650 et 1 000 m ; cette plongée va jusqu’à environ 850 m. Elle gagne environ 1,2 m de profondeur par seconde et parcourt environ 1,45 m par seconde le long de sa pente. Elle bat de la queue presque sans arrêt et ne glisse que sur environ 5 % de la descente. Dans les 100 premiers mètres, l’air de son corps la pousse vers le haut : elle doit donc nager sans relâche. Selon des données de balises en accès libre, un coup de queue dure environ 5 secondes.",
-      "p4": "Chaque tranche de 10 m de descente ajoute une <strong>atmosphère</strong> de pression, la poussée que tout le ciel exerce sur vous à la surface. À 500 m, la pression est d’environ 50 atmosphères, et à 1 000 m d’environ 100. L’air de ses poumons se comprime : il n’en reste que la moitié à 10 m, et un onzième à 100 m. Là-bas, ses poumons ne sont pas vides, mais écrasés.",
-      "p5": "Sa cage thoracique peut se replier à mesure que l’air diminue. Chez d’autres mammifères plongeurs, l’air est chassé des alvéoles vers des voies aériennes rigides, ce qui empêche l’azote de passer dans le sang. Personne ne l’a mesuré chez un cachalot, pas plus que la profondeur à laquelle ses poumons commencent à se replier. Faites glisser le curseur sur les 100 premiers mètres. La lumière montrée est celle d’une eau tropicale claire."
+      "p3": "La plupart des cachalots descendent entre 650 et 1 000 m ; cette plongée va jusqu’à environ 850 m. Elle gagne environ 1,2 m de profondeur par seconde et parcourt environ 1,45 m par seconde le long de sa pente. Elle bat de la queue presque sans arrêt et ne glisse que sur environ 5 % de la descente. Dans les 100 premiers mètres, l’air de son corps la pousse vers le haut : elle doit donc nager sans relâche. D’après des données de balises en accès libre, mesurées surtout pendant la remontée, un coup de queue dure environ 5 secondes.",
+      "p4": "Chaque tranche de 10 m de descente ajoute une <strong>atmosphère</strong> de pression, la poussée que tout le ciel exerce sur vous à la surface. À 500 m, la pression est d’environ 50 atmosphères, et à 1 000 m d’environ 100. L’air de ses poumons se comprime : son volume est réduit de moitié à 10 m, et à un onzième à 100 m. Là-bas, ses poumons ne sont pas vides, mais écrasés.",
+      "p5": "Sa cage thoracique peut se replier à mesure que l’air diminue. Chez d’autres mammifères plongeurs, l’air est chassé des alvéoles vers des voies aériennes rigides, ce qui empêche probablement la plus grande partie de l’azote de passer dans le sang. Personne ne l’a mesuré chez un cachalot, pas plus que la profondeur à laquelle ses poumons commencent à se replier. Faites glisser le curseur sur les 100 premiers mètres. La lumière montrée est celle d’une eau tropicale claire."
     },
     "dark": {
       "title": "Dans le noir",
-      "p1": "Maintenant, la lumière disparaît. La <strong>zone ensoleillée</strong> descend jusqu’à environ 200 m, la <strong>zone crépusculaire</strong> va de 200 à 1 000 m et la <strong>zone de minuit</strong> s’étend en dessous. Dans une eau tropicale claire, il reste environ 1 % de la lumière du jour à 100 m, presque rien à 200 m, et à 1 000 m rien que l’on puisse voir. Le rouge disparaît en premier, le bleu va le plus loin. Ici, l’essentiel de la lumière est produit par des animaux.",
+      "p1": "Maintenant, la lumière disparaît. La <strong>zone ensoleillée</strong> descend jusqu’à environ 200 m, la <strong>zone crépusculaire</strong> va de 200 à 1 000 m et la <strong>zone de minuit</strong> s’étend en dessous. Dans une eau tropicale claire, il reste environ 1 % de la lumière du jour à 100 m, presque rien à 200 m, et à 1 000 m rien que l’on puisse voir. Le rouge disparaît en premier, le bleu va le plus loin. Ici, la plupart des animaux fabriquent leur propre lumière.",
       "p2": "Il ne reste presque plus de lumière pour ses yeux. Une minute ou deux après avoir levé la queue, elle se met à cliquer et explore le noir avec le son. Elle restera sous l’eau environ 45 minutes en tout, en vivant sur ses réserves d’oxygène, dont environ 90 % sont dans le sang et les muscles.",
-      "p3": "Personne n’a jamais enregistré le rythme cardiaque d’un cachalot en plongée. Chez une baleine bleue munie d’une balise, le cœur est tombé entre 4 et 8 battements par minute, voire à 2. Les cachalots font peut-être la même chose.",
+      "p3": "Personne n’a jamais enregistré le rythme cardiaque d’un cachalot en plongée. Chez une baleine bleue munie d’une balise, le cœur est tombé entre 4 et 8 battements par minute, voire à 2. Les baleines comme elle font peut-être la même chose.",
       "p4": "Des scientifiques ont étudié 16 squelettes de cachalots, de baleineaux à adultes. Ils y ont trouvé des lésions des os, plus graves chez les grands animaux, et jugent que la cause la plus probable est la maladie de décompression, l’accident de plongée. Seuls les baleineaux avaient des os d’apparence normale. Une cage thoracique qui se replie aide donc peut-être, mais elle ne protège pas complètement. Utilisez les boutons pour essayer trois profondeurs."
     },
     "nose": {
@@ -209,11 +205,11 @@
     },
     "ascent": {
       "title": "La remontée",
-      "p1": "La dernière poursuite s’est terminée il y a quatre minutes, et les clics se sont arrêtés il y a deux minutes. Elle se trouve à environ 330 m de profondeur, à mi-chemin de la surface. La remontée dure environ 8 minutes, à environ 1,4 m par seconde. Sur les 100 derniers mètres, l’air de ses poumons se dilate et la porte vers le haut : elle bat de la queue, puis se laisse glisser. Près de 40 % de la remontée se fait en glissant, contre presque rien à la descente.",
-      "p2": "Écoutez. Pendant les 6 dernières minutes environ, elle ne fait aucun bruit. Personne ne sait pourquoi elle se tait : les balises montrent le silence, pas sa raison. Puis la lumière grandit au-dessus d’elle, jusqu’à ce que deux formes se dessinent dans la tache claire de la surface. Ce sont son baleineau et la nounou.",
-      "p3": "Ce baleineau est tout petit, de la taille d’un nouveau-né, et reste donc près de la surface. Des baleineaux plus âgés, dans leur première année, ont plongé à 285, 337 et 662 m, en cliquant. Quand elle émerge, vous entendez une autre coda, puis elle souffle. Pendant qu’elle était sous l’eau, sa famille a dérivé d’environ 2,4 km.",
+      "p1": "La dernière poursuite s’est terminée il y a plus de quatre minutes, et les clics se sont arrêtés il y a deux minutes. Elle se trouve à environ 330 m de profondeur, à mi-chemin de la surface. La remontée dure environ 8 minutes, à environ 1,4 m par seconde. Sur les 100 derniers mètres, l’air de ses poumons se dilate et la porte vers le haut : elle bat de la queue, puis se laisse glisser. Près de 40 % de la remontée se fait en glissant, contre presque rien à la descente.",
+      "p2": "Écoutez. Pendant les 6 dernières minutes environ, elle ne fait aucun bruit. Les balises montrent le silence, pas sa raison. Puis la lumière grandit au-dessus d’elle, jusqu’à ce que deux formes se dessinent dans la tache claire de la surface. Ce sont son baleineau et la nounou.",
+      "p3": "Ce baleineau est dessiné à la taille d’un nouveau-né, environ 4 m, et un baleineau aussi jeune reste près de la surface. Des baleineaux dans leur première année ont plongé à 285, 337 et 662 m, et ils ont émis des clics. Quand elle émerge, vous entendez une autre coda, puis elle souffle. Pendant qu’elle était sous l’eau, sa famille a dérivé d’environ 2,4 km.",
       "p4": "Voilà pour une plongée. Elle en fait environ 20 par jour et passe plus de 70 % de son temps dans ces cycles. La chasse a fait chuter le nombre de cachalots jusqu’à son interdiction en 1986, et l’Union internationale pour la conservation de la nature les classe toujours parmi les espèces vulnérables. Une grande partie de la plongée n’a jamais été mesurée : le cœur, l’endroit où les poumons se replient, la distance à laquelle elle entend un calmar.",
-      "p5": "Quelques éléments sont dessinés, pas mesurés. Les 18 poursuites se déroulent toutes de la même façon, et les côtes se replient entre 30 et 100 m. Les coups de queue pendant la chasse sont un choix du modèle, car les données sur les coups de queue viennent presque toutes de la remontée. Le cœur et les poumons sont placés là où les baleines de cette taille les ont en général. Les anneaux sont volontairement lents, le calmar mesure environ 1 m avec ses bras, et le baleineau a la taille d’un nouveau-né."
+      "p5": "Quelques éléments sont dessinés, pas mesurés. Les 18 poursuites se déroulent toutes de la même façon, et les côtes se replient entre 30 et 100 m. Les coups de queue pendant la chasse sont un choix du modèle, car les données sur les coups de queue viennent presque toutes de la remontée. Le cœur et les poumons sont placés là où les cachalots de sa corpulence les ont en général. Les anneaux sont dessinés lents, et le calmar est dessiné d’environ 1 m de long avec ses bras. L’indicateur de lumière du jour et l’intervalle entre ses clics suivent des courbes dessinées entre les points mesurés. L’horloge change aussi de vitesse : la plus rapide pendant la chasse, la plus lente au moment où elle sort la queue et sur les derniers mètres avant la surface."
     }
   }
 }
