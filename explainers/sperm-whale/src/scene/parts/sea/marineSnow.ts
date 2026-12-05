@@ -1,152 +1,222 @@
-import { AdditiveBlending, Color, Vector3 } from 'three';
-import type { Camera, Object3D } from 'three';
-import { FULL_TURN, smoothstep } from '@core/math';
+import {
+  AdditiveBlending,
+  BufferAttribute,
+  BufferGeometry,
+  Color,
+  NormalBlending,
+  Points,
+  ShaderMaterial,
+  Vector2,
+  Vector3,
+} from 'three';
+import type { Blending, WebGLRenderer } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
-import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import { registered } from '../context';
 import type { PartContext } from '../context';
 import type { SeaMood } from './mood';
+import { WATER_LIGHT_GLSL } from './waterLight';
+import type { WaterLight } from './waterLight';
 
-const SNOW = {
-  count: 2400,
-  boxM: 16,
-  edgeShare: 0.7,
-  sizeM: 0.07,
-  sinkMps: 0.04,
-  wobbleM: 0.15,
-  ambientAlpha: 0.5,
-  lampAlpha: 0.95,
-  lampReachM: 9,
-  tint: '#cfe3ff',
-  order: 5,
-} as const;
-
-const SPARKS = {
-  count: 60,
-  boxM: 24,
-  sizeM: 0.16,
-  flashRate: 0.35,
-  flashSharpness: 10,
-  tint: '#6dffd8',
-  order: 6,
-} as const;
-
-const SEEDS = 4;
-
-function wrap(value: number, centre: number, size: number): number {
-  const half = size / 2;
-  return ((((value - centre + half) % size) + size) % size) - half + centre;
+interface Layer {
+  readonly count: number;
+  readonly boxM: number;
+  readonly sizeM: number;
+  readonly gain: number;
+  readonly tint: string;
+  readonly flash: number;
+  readonly follow: number;
+  readonly blending: Blending;
 }
 
-class Field {
-  readonly cloud: PointCloud;
-  readonly seeds: Float32Array;
-  readonly base: Float32Array;
+const SNOW_LAYERS: readonly Layer[] = [
+  {
+    count: 2600,
+    boxM: 7,
+    sizeM: 0.02,
+    gain: 1,
+    tint: '#d8e8ff',
+    flash: 0,
+    follow: 1,
+    blending: NormalBlending,
+  },
+  {
+    count: 3200,
+    boxM: 22,
+    sizeM: 0.045,
+    gain: 0.85,
+    tint: '#cfe0ff',
+    flash: 0,
+    follow: 1,
+    blending: NormalBlending,
+  },
+  {
+    count: 2600,
+    boxM: 60,
+    sizeM: 0.11,
+    gain: 0.6,
+    tint: '#c4d8ff',
+    flash: 0,
+    follow: 1,
+    blending: NormalBlending,
+  },
+];
 
-  constructor(count: number, cloud: PointCloud, size: number) {
-    this.cloud = cloud;
-    this.seeds = Float32Array.from({ length: count * SEEDS }, () => Math.random());
-    this.base = Float32Array.from({ length: count * 3 }, () => (Math.random() - 0.5) * size);
-  }
+const SPARKS: Layer = {
+  count: 160,
+  boxM: 90,
+  sizeM: 0.4,
+  gain: 1,
+  tint: '#5fd8ff',
+  flash: 1,
+  follow: 0.3,
+  blending: AdditiveBlending,
+};
+
+const SINK_MPS = 0.03;
+const SEED_CHANNELS = 4;
+const PARTICLE_ORDER = 5;
+const DEFAULT_FOCUS_AHEAD_M = 14;
+
+const VERTEX = /* glsl */ `
+${WATER_LIGHT_GLSL}
+attribute vec4 aSeed;
+uniform float uBox;
+uniform float uSize;
+uniform float uGain;
+uniform float uFlash;
+uniform float uGlow;
+uniform float uPixelScale;
+uniform vec3 uDrift;
+uniform vec3 uFocus;
+varying float vAlpha;
+
+const float FOCUS_REACH = 9.0;
+const float EDGE_FADE = 0.7;
+const float SMALLEST_PX = 1.4;
+const float AHEAD_SHARE = 0.42;
+
+float flashAt(float seed, float rate) {
+  float pulse = sin((uSeaTime * (0.08 + 0.12 * rate) + seed) * 6.28318);
+  return pow(max(pulse, 0.0), 14.0);
+}
+
+void main() {
+  vec3 base = aSeed.xyz * uBox + uDrift;
+  vec3 centre = cameraPosition + cameraForward() * uBox * AHEAD_SHARE;
+  vec3 p = mod(base - centre, uBox) - 0.5 * uBox + centre;
+  p.x += sin(uSeaTime * (0.3 + aSeed.w) + aSeed.w * 6.28) * 0.08 * (1.0 - uFlash);
+  vec4 view = viewMatrix * vec4(p, 1.0);
+  float reach = max(-view.z, 0.1);
+  float pixels = uSize * uPixelScale / reach;
+  gl_PointSize = max(pixels, SMALLEST_PX);
+  float lamp;
+  lampLight(p, normalize(cameraPosition - p), lamp);
+  float focus = 1.0 / (1.0 + pow(length(p - uFocus) / FOCUS_REACH, 2.0));
+  float lit = uAmbient * 0.6 + length(uLampColor) * (lamp + focus * 0.8);
+  vec3 offset = abs(p - centre) / (0.5 * uBox);
+  float edge = 1.0 - smoothstep(EDGE_FADE, 1.0, max(offset.x, max(offset.y, offset.z)));
+  float wet = step(p.y, seaSwell(p.xz).x - 0.05);
+  float shine = mix(lit * uGlow, flashAt(aSeed.w * 7.0, aSeed.x) * uGlow * (0.4 + 0.6 * aSeed.y), uFlash);
+  float fog = exp(-reach * uExtinction * mix(1.0, 0.35, uFlash));
+  vAlpha = clamp(shine * uGain * edge * wet * fog * min(pixels / SMALLEST_PX, 1.0), 0.0, 1.0);
+  gl_Position = projectionMatrix * view;
+}
+`;
+
+const FRAGMENT = /* glsl */ `
+uniform vec3 uTint;
+varying float vAlpha;
+void main() {
+  float r = length(gl_PointCoord * 2.0 - 1.0);
+  float alpha = vAlpha * (1.0 - smoothstep(0.15, 1.0, r));
+  if (alpha < 0.004) discard;
+  gl_FragColor = vec4(uTint, alpha);
+  #include <colorspace_fragment>
+}
+`;
+
+function wrap(value: number, size: number): number {
+  return ((value % size) + size) % size;
+}
+
+function seededGeometry(count: number): BufferGeometry {
+  const geometry = new BufferGeometry();
+  const seeds = Float32Array.from({ length: count * SEED_CHANNELS }, () => Math.random());
+  geometry.setAttribute('aSeed', new BufferAttribute(seeds, SEED_CHANNELS));
+  geometry.setAttribute('position', new BufferAttribute(new Float32Array(count * 3), 3));
+  return geometry;
 }
 
 export class MarineSnow {
-  readonly object: Object3D;
-  readonly sparkObject: Object3D;
-  private readonly snow: Field;
-  private readonly sparks: Field;
-  private readonly drift = new Vector3();
-  private readonly snowTint = new Color(SNOW.tint);
-  private readonly sparkTint = new Color(SPARKS.tint);
-  private readonly point = new Vector3();
-  private time = 0;
+  readonly objects: Points[];
+  private readonly materials: ShaderMaterial[];
+  private readonly layers: readonly Layer[] = [...SNOW_LAYERS, SPARKS];
+  private readonly drifts = this.layers.map(() => new Vector3());
+  private readonly focus = new Vector3();
+  private readonly buffer = new Vector2();
+  private focused = false;
 
-  constructor(context: PartContext) {
-    const snowMaterial = registered(
-      context,
-      UNDIMMED_GROUP,
-      createPointMaterial(context.textures.dot, SNOW.sizeM),
+  constructor(context: PartContext, light: WaterLight) {
+    const layers = this.layers;
+    this.materials = layers.map((layer, k) =>
+      registered(
+        context,
+        UNDIMMED_GROUP,
+        new ShaderMaterial({
+          uniforms: {
+            ...light.uniforms,
+            uBox: { value: layer.boxM },
+            uSize: { value: layer.sizeM },
+            uGain: { value: layer.gain },
+            uFlash: { value: layer.flash },
+            uGlow: { value: 0 },
+            uPixelScale: { value: 1 },
+            uDrift: { value: this.drifts[k] },
+            uFocus: { value: this.focus },
+            uTint: { value: new Color(layer.tint) },
+          },
+          vertexShader: VERTEX,
+          fragmentShader: FRAGMENT,
+          transparent: true,
+          depthWrite: false,
+          blending: layer.blending,
+        }),
+      ),
     );
-    const sparkMaterial = registered(
-      context,
-      UNDIMMED_GROUP,
-      createPointMaterial(context.textures.glow, SPARKS.sizeM, AdditiveBlending),
-    );
-    this.snow = new Field(
-      SNOW.count,
-      new PointCloud(SNOW.count, snowMaterial, SNOW.order),
-      SNOW.boxM,
-    );
-    this.sparks = new Field(
-      SPARKS.count,
-      new PointCloud(SPARKS.count, sparkMaterial, SPARKS.order),
-      SPARKS.boxM,
-    );
-    context.tracker.track({ dispose: () => this.snow.cloud.dispose() });
-    context.tracker.track({ dispose: () => this.sparks.cloud.dispose() });
-    this.object = this.snow.cloud.points;
-    this.sparkObject = this.sparks.cloud.points;
-  }
-
-  update(seconds: number, flow: Vector3, camera: Camera, mood: SeaMood): void {
-    this.time += seconds;
-    this.drift.addScaledVector(flow, -seconds);
-    this.drift.y -= SNOW.sinkMps * seconds;
-    this.writeSnow(camera.position, mood);
-    this.writeSparks(camera.position, mood);
-  }
-
-  private writeSnow(eye: Vector3, mood: SeaMood): void {
-    const { snow, point, drift, snowTint } = this;
-    const fade = mood.extinctionPerM;
-    for (let k = 0; k < SNOW.count; k++) {
-      const seed = snow.seeds[k * SEEDS];
-      const wobble = Math.sin(this.time * (0.3 + seed) + seed * FULL_TURN) * SNOW.wobbleM;
-      point.set(
-        wrap(snow.base[k * 3] + drift.x + wobble, eye.x, SNOW.boxM),
-        wrap(snow.base[k * 3 + 1] + drift.y, eye.y, SNOW.boxM),
-        wrap(snow.base[k * 3 + 2] + drift.z - wobble, eye.z, SNOW.boxM),
+    this.objects = layers.map((layer, k) => {
+      const points = new Points(
+        context.tracker.track(seededGeometry(layer.count)),
+        this.materials[k],
       );
-      snow.cloud.setPoint(k, point.x, point.y, point.z);
-      const reach = point.distanceTo(eye);
-      const lamp = mood.lamp / (1 + (reach / SNOW.lampReachM) ** 2);
-      const glow = mood.snow * (SNOW.ambientAlpha * mood.ambient + SNOW.lampAlpha * lamp);
-      const edge =
-        1 - smoothstep(SNOW.edgeShare, 1, (2 * this.farthestAxis(point, eye)) / SNOW.boxM);
-      const alpha = glow * edge * Math.exp(-reach * fade) * (0.4 + 0.6 * snow.seeds[k * SEEDS + 1]);
-      snow.cloud.setColor(k, snowTint.r, snowTint.g, snowTint.b, Math.min(alpha, 1));
-    }
-    snow.cloud.commit();
+      points.frustumCulled = false;
+      points.renderOrder = PARTICLE_ORDER;
+      points.onBeforeRender = (renderer: WebGLRenderer) => this.measure(renderer);
+      return points;
+    });
   }
 
-  private farthestAxis(point: Vector3, eye: Vector3): number {
-    return Math.max(
-      Math.abs(point.x - eye.x),
-      Math.abs(point.y - eye.y),
-      Math.abs(point.z - eye.z),
-    );
+  setFocus(point: Vector3): void {
+    this.focus.copy(point);
+    this.focused = true;
   }
 
-  private writeSparks(eye: Vector3, mood: SeaMood): void {
-    const { sparks, point, drift, sparkTint } = this;
-    for (let k = 0; k < SPARKS.count; k++) {
-      const [seed, rate, offset] = [
-        sparks.seeds[k * SEEDS],
-        sparks.seeds[k * SEEDS + 1],
-        sparks.seeds[k * SEEDS + 2],
-      ];
-      point.set(
-        wrap(sparks.base[k * 3] + drift.x, eye.x, SPARKS.boxM),
-        wrap(sparks.base[k * 3 + 1] + drift.y * 0.3, eye.y, SPARKS.boxM),
-        wrap(sparks.base[k * 3 + 2] + drift.z, eye.z, SPARKS.boxM),
-      );
-      sparks.cloud.setPoint(k, point.x, point.y, point.z);
-      const pulse = Math.sin((this.time * SPARKS.flashRate * (0.5 + rate) + offset) * FULL_TURN);
-      const flash = Math.max(0, pulse) ** SPARKS.flashSharpness * (0.4 + 0.6 * seed);
-      const alpha =
-        flash * mood.sparks * Math.exp(-point.distanceTo(eye) * mood.extinctionPerM * 0.6);
-      sparks.cloud.setColor(k, sparkTint.r, sparkTint.g, sparkTint.b, alpha);
-    }
-    sparks.cloud.commit();
+  aimFocus(eye: Vector3, forward: Vector3): void {
+    if (!this.focused) this.focus.copy(eye).addScaledVector(forward, DEFAULT_FOCUS_AHEAD_M);
+  }
+
+  update(seconds: number, flow: Vector3, mood: SeaMood): void {
+    this.layers.forEach((layer, k) => {
+      const drift = this.drifts[k].addScaledVector(flow, -seconds * layer.follow);
+      drift.y -= SINK_MPS * seconds * layer.follow;
+      drift.set(wrap(drift.x, layer.boxM), wrap(drift.y, layer.boxM), wrap(drift.z, layer.boxM));
+      this.materials[k].uniforms.uGlow.value = layer.flash ? mood.sparks : mood.snow;
+    });
+  }
+
+  private measure(renderer: WebGLRenderer): void {
+    const scale = renderer.getDrawingBufferSize(this.buffer).y / 2;
+    this.materials.forEach((material) => {
+      material.uniforms.uPixelScale.value = scale;
+    });
   }
 }

@@ -7,7 +7,6 @@ export interface MoodStop {
   readonly side: string;
   readonly down: string;
   readonly sun: string;
-  readonly sunGain: number;
   readonly ambient: number;
   readonly visibilityM: number;
   readonly caustics: number;
@@ -16,6 +15,7 @@ export interface MoodStop {
   readonly snow: number;
   readonly lamp: number;
   readonly sparks: number;
+  readonly vignette: number;
 }
 
 export const MOOD_STOPS: readonly MoodStop[] = [
@@ -25,7 +25,6 @@ export const MOOD_STOPS: readonly MoodStop[] = [
     side: '#2a86c0',
     down: '#0d4f86',
     sun: '#fff6e2',
-    sunGain: 2.4,
     ambient: 1,
     visibilityM: 95,
     caustics: 1,
@@ -34,6 +33,7 @@ export const MOOD_STOPS: readonly MoodStop[] = [
     snow: 0.35,
     lamp: 0,
     sparks: 0,
+    vignette: 0,
   },
   {
     depthM: 12,
@@ -41,7 +41,6 @@ export const MOOD_STOPS: readonly MoodStop[] = [
     side: '#1667a3',
     down: '#073a6a',
     sun: '#e9f6ff',
-    sunGain: 1.7,
     ambient: 0.8,
     visibilityM: 90,
     caustics: 0.75,
@@ -50,6 +49,7 @@ export const MOOD_STOPS: readonly MoodStop[] = [
     snow: 0.4,
     lamp: 0,
     sparks: 0,
+    vignette: 0,
   },
   {
     depthM: 40,
@@ -57,7 +57,6 @@ export const MOOD_STOPS: readonly MoodStop[] = [
     side: '#0c4c84',
     down: '#03264a',
     sun: '#cfe8ff',
-    sunGain: 1.1,
     ambient: 0.55,
     visibilityM: 80,
     caustics: 0.2,
@@ -66,6 +65,7 @@ export const MOOD_STOPS: readonly MoodStop[] = [
     snow: 0.45,
     lamp: 0,
     sparks: 0,
+    vignette: 0.05,
   },
   {
     depthM: 120,
@@ -73,7 +73,6 @@ export const MOOD_STOPS: readonly MoodStop[] = [
     side: '#052c56',
     down: '#011329',
     sun: '#a9d2ff',
-    sunGain: 0.55,
     ambient: 0.32,
     visibilityM: 70,
     caustics: 0,
@@ -82,6 +81,7 @@ export const MOOD_STOPS: readonly MoodStop[] = [
     snow: 0.5,
     lamp: 0.15,
     sparks: 0,
+    vignette: 0.15,
   },
   {
     depthM: 220,
@@ -89,7 +89,6 @@ export const MOOD_STOPS: readonly MoodStop[] = [
     side: '#03203f',
     down: '#000812',
     sun: '#8fc3ff',
-    sunGain: 0.28,
     ambient: 0.2,
     visibilityM: 60,
     caustics: 0,
@@ -98,30 +97,30 @@ export const MOOD_STOPS: readonly MoodStop[] = [
     snow: 0.55,
     lamp: 0.35,
     sparks: 0.1,
+    vignette: 0.25,
   },
   {
     depthM: 500,
-    up: '#021022',
-    side: '#010812',
-    down: '#000306',
+    up: '#10305c',
+    side: '#061833',
+    down: '#020914',
     sun: '#6aa6ff',
-    sunGain: 0.08,
     ambient: 0.09,
     visibilityM: 50,
     caustics: 0,
     shafts: 0,
     surface: 0,
     snow: 0.7,
-    lamp: 0.75,
+    lamp: 0.9,
     sparks: 0.5,
+    vignette: 0.32,
   },
   {
     depthM: 850,
-    up: '#01050b',
-    side: '#000307',
-    down: '#000103',
+    up: '#0f2c55',
+    side: '#06152c',
+    down: '#020812',
     sun: '#4f8fff',
-    sunGain: 0,
     ambient: 0.04,
     visibilityM: 45,
     caustics: 0,
@@ -130,6 +129,7 @@ export const MOOD_STOPS: readonly MoodStop[] = [
     snow: 0.85,
     lamp: 1,
     sparks: 1,
+    vignette: 0.38,
   },
 ];
 
@@ -146,6 +146,7 @@ export interface SeaMood {
   snow: number;
   lamp: number;
   sparks: number;
+  vignette: number;
 }
 
 const NUMERIC_KEYS = [
@@ -156,9 +157,9 @@ const NUMERIC_KEYS = [
   'snow',
   'lamp',
   'sparks',
+  'vignette',
 ] as const;
 const EXTINCTION_AT_VISIBILITY = 2;
-const NIGHT_KEEPS = { sun: 0, ambient: 0.12, caustics: 0, shafts: 0, surface: 0.1 } as const;
 
 export function createMood(): SeaMood {
   return {
@@ -174,6 +175,7 @@ export function createMood(): SeaMood {
     snow: 0,
     lamp: 0,
     sparks: 0,
+    vignette: 0,
   };
 }
 
@@ -196,26 +198,15 @@ function mixColor(out: Color, from: string, to: string, share: number): Color {
   return out.set(from).lerp(scratch.set(to), share);
 }
 
-export function moodAt(depthM: number, daylight: number, out: SeaMood = createMood()): SeaMood {
+export function moodAt(depthM: number, out: SeaMood = createMood()): SeaMood {
   const [from, to, share] = bracket(depthM);
-  const day = clamp(daylight, 0, 1);
   mixColor(out.up, from.up, to.up, share);
   mixColor(out.side, from.side, to.side, share);
   mixColor(out.down, from.down, to.down, share);
-  mixColor(out.sun, from.sun, to.sun, share).multiplyScalar(
-    lerp(from.sunGain, to.sunGain, share) * lerp(NIGHT_KEEPS.sun, 1, day),
-  );
+  mixColor(out.sun, from.sun, to.sun, share);
   NUMERIC_KEYS.forEach((key) => {
     out[key] = lerp(from[key], to[key], share);
   });
-  out.ambient *= lerp(NIGHT_KEEPS.ambient, 1, day);
-  out.caustics *= lerp(NIGHT_KEEPS.caustics, 1, day);
-  out.shafts *= lerp(NIGHT_KEEPS.shafts, 1, day);
-  out.surface *= lerp(NIGHT_KEEPS.surface, 1, day);
-  const waterLight = lerp(NIGHT_KEEPS.ambient, 1, day);
-  out.up.multiplyScalar(waterLight);
-  out.side.multiplyScalar(waterLight);
-  out.down.multiplyScalar(waterLight);
   out.extinctionPerM = EXTINCTION_AT_VISIBILITY / lerp(from.visibilityM, to.visibilityM, share);
   return out;
 }
