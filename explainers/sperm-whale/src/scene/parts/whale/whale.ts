@@ -8,6 +8,8 @@ import {
   Vector3,
 } from 'three';
 import type { Material } from 'three';
+import type { BodyId } from '../../../ids';
+import type { WhaleBody, WhaleBodyPose } from '../contracts';
 import type { PartContext } from '../context';
 import { registered } from '../context';
 import type { WaterLight } from '../sea/waterLight';
@@ -37,9 +39,13 @@ interface SkinnedPart {
   readonly mesh: Mesh;
 }
 
-export class Whale {
+const ROCK_PIVOT_SHARE = 0.42;
+
+export class Whale implements WhaleBody {
   readonly root = new Group();
   readonly lengthM: number;
+  readonly rockPivotShare = ROCK_PIVOT_SHARE;
+  private readonly skins: SkinMaterial[];
   private readonly chain: SpineChain;
   private readonly stroke: StrokePose;
   private readonly parts: SkinnedPart[];
@@ -66,6 +72,7 @@ export class Whale {
       variant.id,
       new SkinMaterial(light.uniforms, variant.skin, true),
     );
+    this.skins = [skin, eye];
     this.parts = Object.entries(mesh.parts).map(([id, part]) =>
       this.skinnedPart(id, part, id === 'eyes' ? eye : skin),
     );
@@ -82,6 +89,18 @@ export class Whale {
     this.parts.push(...added);
     this.skinParts();
     return added.map((part) => part.mesh);
+  }
+
+  setBodyPose(pose: WhaleBodyPose): void {
+    this.setPose(pose.strokePhase, 0);
+  }
+
+  setSkinView(view: BodyId): void {
+    this.skins.forEach((skin) => skin.setView(view));
+  }
+
+  bodyPoint(restPoint: Vector3, target: Vector3): Vector3 {
+    return target.copy(restPoint);
   }
 
   setPose(swimPhase: number, pitchRad: number): void {

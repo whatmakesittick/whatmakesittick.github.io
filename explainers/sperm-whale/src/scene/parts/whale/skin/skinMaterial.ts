@@ -1,4 +1,5 @@
 import { Color, ShaderMaterial } from 'three';
+import type { BodyId } from '../../../../ids';
 import type { WaterLightUniforms } from '../../sea/waterLight';
 import { SKIN_FRAGMENT, SKIN_VERTEX } from './skinShader';
 
@@ -56,5 +57,9 @@ export class SkinMaterial extends ShaderMaterial {
       fragmentShader: SKIN_FRAGMENT,
     });
     this.color = tint;
+  }
+
+  setView(view: BodyId): void {
+    this.visible = view !== 'bones';
   }
 }
