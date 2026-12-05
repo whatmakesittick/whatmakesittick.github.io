@@ -1,7 +1,11 @@
 import { base64Bytes, varintReader } from '@core/figure/bytes';
 import { computeNormals } from '@core/figure/normals';
+import { centrelineHeight } from './bodyShape';
 
 export type PackedKind = 'u8' | 'u16';
+export type TriangleCodec = 'varint' | 'meshopt';
+export type TriangleDecoder = (bytes: Uint8Array, count: number) => Uint16Array;
+export type MeshPoints = Readonly<Record<string, readonly number[]>>;
 
 export interface WhaleMeshSummary {
   readonly id: string;
@@ -18,6 +22,8 @@ export interface WhaleMeshData {
   readonly jointShares: readonly number[];
   readonly joints: readonly (readonly number[])[];
   readonly meshes: readonly WhaleMeshSummary[];
+  readonly triangleCodec?: TriangleCodec;
+  readonly points?: MeshPoints;
   readonly arrays: Readonly<Record<string, readonly (PackedKind | number)[]>>;
   readonly bytes: string;
 }
@@ -38,11 +44,13 @@ export interface WhaleMeshSet {
   readonly headShare: number;
   readonly jointShares: readonly number[];
   readonly joints: Float32Array;
+  readonly points: MeshPoints;
   readonly parts: Readonly<Record<string, BodyGeometry>>;
 }
 
 const AXES = 3;
 const COORDS = 2;
+const REGION_CHANNELS = 2;
 const FULL_TURN = Math.PI * 2;
 
 class PackedArrays {
@@ -62,6 +70,10 @@ class PackedArrays {
   u16(name: string): Uint16Array {
     const [offset, count] = this.entry(name, 'u16');
     return new Uint16Array(this.bytes.buffer, offset, count);
+  }
+
+  has(name: string): boolean {
+    return name in this.data.arrays;
   }
 
   private entry(name: string, kind: PackedKind): [number, number] {
@@ -84,7 +96,7 @@ function decodePositions(bytes: Uint8Array, count: number, step: number): Float3
   return out;
 }
 
-function decodeTriangles(bytes: Uint8Array, count: number): Uint16Array {
+export function decodeVarintTriangles(bytes: Uint8Array, count: number): Uint16Array {
   const reader = varintReader(bytes);
   const out = new Uint16Array(count * AXES);
   let corner = 0;
@@ -104,42 +116,73 @@ function decodeCoordinates(packed: Uint16Array, one: number): Float32Array {
   return out;
 }
 
-function decodePart(
-  data: WhaleMeshData,
-  arrays: PackedArrays,
-  summary: WhaleMeshSummary,
-): BodyGeometry {
+export function coordinatesFromPositions(
+  positions: Float32Array,
+  joints: Float32Array,
+  lengthM: number,
+): Float32Array {
+  const count = positions.length / AXES;
+  const out = new Float32Array(count * COORDS);
+  for (let v = 0; v < count; v++) {
+    const share = Math.min(1, Math.max(0, (lengthM / 2 - positions[v * AXES]) / lengthM));
+    const height = positions[v * AXES + 1] - centrelineHeight(joints, lengthM, share);
+    out[v * COORDS] = share;
+    out[v * COORDS + 1] = Math.atan2(positions[v * AXES + 2], height);
+  }
+  return out;
+}
+
+interface DecodeContext {
+  readonly data: WhaleMeshData;
+  readonly arrays: PackedArrays;
+  readonly joints: Float32Array;
+  readonly triangles: TriangleDecoder;
+}
+
+function decodePart(context: DecodeContext, summary: WhaleMeshSummary): BodyGeometry {
+  const { data, arrays } = context;
   const name = (field: string) => `${summary.id}.${field}`;
   const positions = decodePositions(
     arrays.u8(name('positions')),
     summary.vertexCount,
     data.positionStep,
   );
-  const indices = decodeTriangles(arrays.u8(name('triangles')), summary.triangleCount);
+  const indices = context.triangles(arrays.u8(name('triangles')), summary.triangleCount);
   const normals = new Float32Array(positions.length);
   computeNormals(positions, indices, normals);
   const weights = Float32Array.from(arrays.u8(name('weights')), (value) => value / data.weightOne);
+  const coordinates = arrays.has(name('coordinates'))
+    ? decodeCoordinates(arrays.u16(name('coordinates')), data.coordOne)
+    : coordinatesFromPositions(positions, context.joints, data.lengthM);
+  const regions = arrays.has(name('regions'))
+    ? arrays.u8(name('regions')).slice()
+    : new Uint8Array(summary.vertexCount * REGION_CHANNELS);
   return {
     vertexCount: summary.vertexCount,
     positions,
     normals,
     indices,
-    coordinates: decodeCoordinates(arrays.u16(name('coordinates')), data.coordOne),
+    coordinates,
     bones: arrays.u8(name('bones')).slice(),
     weights,
-    regions: arrays.u8(name('regions')).slice(),
+    regions,
   };
 }
 
-export function decodeWhaleMesh(data: WhaleMeshData): WhaleMeshSet {
-  const arrays = new PackedArrays(data);
+export function decodeWhaleMesh(
+  data: WhaleMeshData,
+  triangles: TriangleDecoder = decodeVarintTriangles,
+): WhaleMeshSet {
+  const joints = Float32Array.from(data.joints.flat());
+  const context: DecodeContext = { data, arrays: new PackedArrays(data), joints, triangles };
   return {
     lengthM: data.lengthM,
     headShare: data.headShare,
     jointShares: data.jointShares,
-    joints: Float32Array.from(data.joints.flat()),
+    joints,
+    points: data.points ?? {},
     parts: Object.fromEntries(
-      data.meshes.map((summary) => [summary.id, decodePart(data, arrays, summary)]),
+      data.meshes.map((summary) => [summary.id, decodePart(context, summary)]),
     ),
   };
 }
