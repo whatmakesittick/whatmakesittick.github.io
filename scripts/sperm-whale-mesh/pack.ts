@@ -1,4 +1,5 @@
 import { writeFileSync } from 'node:fs';
+import { MeshoptEncoder } from 'meshoptimizer';
 import { format, resolveConfig } from 'prettier';
 
 const AXES = 3;
@@ -99,6 +100,14 @@ export function encodeTriangles(indices: Uint32Array): Uint8Array {
     }
   }
   return Uint8Array.from(out);
+}
+
+const INDEX_BYTES = 4;
+
+export async function encodeTrianglesMeshopt(indices: Uint32Array): Promise<Uint8Array> {
+  await MeshoptEncoder.ready;
+  const bytes = new Uint8Array(indices.buffer, indices.byteOffset, indices.byteLength);
+  return MeshoptEncoder.encodeIndexBuffer(bytes, indices.length, INDEX_BYTES);
 }
 
 export async function writeModule(
