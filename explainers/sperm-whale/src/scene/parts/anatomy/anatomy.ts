@@ -16,6 +16,8 @@ import { registered } from '../context';
 import type { WaterLight } from '../sea/waterLight';
 import type { BodyGeometry, WhaleMeshSet } from '../whale/meshData';
 import type { LocalFollow } from '../whale/motion/localRig';
+import type { Steps } from '@core/scene/pacing';
+import { runNow, runPaced, yieldToMain } from '@core/scene/pacing';
 import {
   AnatomyMaterial,
   GLOW_RENDER_ORDER,
@@ -128,6 +130,51 @@ function shiftAttributes(
   return [shift, bend];
 }
 
+interface Prepared {
+  readonly nose: NoseBuild;
+  readonly ribRig: RibRig;
+  readonly lungLeftCentre: Vector3;
+  readonly rests: Record<AnchorPart, Vector3>;
+}
+
+function* prepareAnatomy(mesh: WhaleMeshSet): Steps<Prepared> {
+  const { parts } = mesh;
+  const nose = buildNose(mesh);
+  yield;
+  const ribs = parts.ribs;
+  const ribRig = createRibRig(ribs.positions, ribs.normals, ribs.regions);
+  yield;
+  const lungs = parts.lungs;
+  const lungLeftCentre = centroid(lungs.positions, (v) => lungs.positions[v * AXES + 2] < 0);
+  yield;
+  const spine = parts.spine;
+  const shareOf = (x: number) => (mesh.lengthM / 2 - x) / mesh.lengthM;
+  const rests = {} as Record<AnchorPart, Vector3>;
+  const centroids: [AnchorPart, () => Vector3][] = [
+    ['spermacetiOrgan', () => centroid(parts.spermacetiOrgan.positions)],
+    ['junk', () => centroid(parts.junk.positions)],
+    ['phonicLips', () => nose.lips.clone()],
+    ['airSacs', () => nose.frontalSac.clone()],
+    ['skull', () => centroid(parts.skull.positions)],
+    ['lungs', () => lungLeftCentre.clone()],
+    ['ribcage', () => centroid(ribs.positions, (v) => ribs.positions[v * AXES + 2] < 0)],
+    ['heart', () => centroid(parts.heart.positions)],
+    [
+      'spine',
+      () =>
+        centroid(spine.positions, (v) => {
+          const share = shareOf(spine.positions[v * AXES]);
+          return share > SPINE_LABEL_SHARES[0] && share < SPINE_LABEL_SHARES[1];
+        }),
+    ],
+  ];
+  for (const [part, compute] of centroids) {
+    rests[part] = compute();
+    yield;
+  }
+  return { nose, ribRig, lungLeftCentre, rests };
+}
+
 export class WhaleAnatomy implements Anatomy {
   readonly group = new Group();
   private readonly whale: AttachableWhale;
@@ -146,6 +193,7 @@ export class WhaleAnatomy implements Anatomy {
   private readonly ring: Mesh;
   private readonly ringMaterial: RingMaterial;
   private readonly meshSet: WhaleMeshSet;
+  private readonly anchorRests: Record<AnchorPart, Vector3>;
   private view: BodyId = 'skin';
   private step: NoseStepId | null = null;
   private cycle = PAUSED_CYCLE;
@@ -156,11 +204,18 @@ export class WhaleAnatomy implements Anatomy {
   private readonly ringA = new Vector3();
   private readonly ringB = new Vector3();
 
-  constructor(context: PartContext, whale: AttachableWhale, light: WaterLight, mesh: WhaleMeshSet) {
+  constructor(
+    context: PartContext,
+    whale: AttachableWhale,
+    light: WaterLight,
+    mesh: WhaleMeshSet,
+    prepared: Prepared = runNow(prepareAnatomy(mesh)),
+  ) {
     this.whale = whale;
     this.meshSet = mesh;
     this.group.name = 'anatomy';
-    this.nose = buildNose(mesh);
+    this.nose = prepared.nose;
+    this.anchorRests = prepared.rests;
     const track = <T extends Material>(material: T) => registered(context, GROUP, material);
     const materials = new Map<string, { solid?: AnatomyMaterial; faint?: AnatomyMaterial }>();
     for (const [id, spec] of Object.entries(PART_SPECS)) {
@@ -198,9 +253,9 @@ export class WhaleAnatomy implements Anatomy {
       this.parts.get('lungs')!.mesh.geometry,
       lungs.vertexCount,
     );
-    this.lungLeftCentre = centroid(lungs.positions, (v) => lungs.positions[v * AXES + 2] < 0);
+    this.lungLeftCentre = prepared.lungLeftCentre;
     const ribs = mesh.parts.ribs;
-    this.ribRig = createRibRig(ribs.positions, ribs.normals, ribs.regions);
+    this.ribRig = prepared.ribRig;
     this.ribAttributes = shiftAttributes(this.parts.get('ribs')!.mesh.geometry, ribs.vertexCount);
 
     this.haloMaterial = track(new HaloMaterial());
@@ -292,25 +347,7 @@ export class WhaleAnatomy implements Anatomy {
   }
 
   private createAnchors(): void {
-    const { parts } = this.meshSet;
-    const spine = parts.spine;
-    const lengthM = this.meshSet.lengthM;
-    const shareOf = (x: number) => (lengthM / 2 - x) / lengthM;
-    const rests: Record<AnchorPart, Vector3> = {
-      spermacetiOrgan: centroid(parts.spermacetiOrgan.positions),
-      junk: centroid(parts.junk.positions),
-      phonicLips: this.nose.lips.clone(),
-      airSacs: this.nose.frontalSac.clone(),
-      skull: centroid(parts.skull.positions),
-      lungs: this.lungLeftCentre.clone(),
-      ribcage: centroid(parts.ribs.positions, (v) => parts.ribs.positions[v * AXES + 2] < 0),
-      heart: centroid(parts.heart.positions),
-      spine: centroid(spine.positions, (v) => {
-        const share = shareOf(spine.positions[v * AXES]);
-        return share > SPINE_LABEL_SHARES[0] && share < SPINE_LABEL_SHARES[1];
-      }),
-    };
-    for (const [part, rest] of Object.entries(rests) as [AnchorPart, Vector3][]) {
+    for (const [part, rest] of Object.entries(this.anchorRests) as [AnchorPart, Vector3][]) {
       const object = new Object3D();
       object.name = `anchor-${part}`;
       this.group.add(object);
@@ -392,11 +429,22 @@ export class WhaleAnatomy implements Anatomy {
   }
 }
 
+function* buildAnatomy(
+  context: PartContext,
+  whale: AttachableWhale,
+  light: WaterLight,
+  mesh: WhaleMeshSet,
+): Steps<WhaleAnatomy> {
+  const prepared = yield* prepareAnatomy(mesh);
+  return new WhaleAnatomy(context, whale, light, mesh, prepared);
+}
+
 export async function createAnatomy(
   context: PartContext,
   whale: AttachableWhale,
   light: WaterLight,
 ): Promise<Anatomy> {
   const mesh = await loadAnatomyMesh();
-  return new WhaleAnatomy(context, whale, light, mesh);
+  await yieldToMain();
+  return runPaced(buildAnatomy(context, whale, light, mesh));
 }
