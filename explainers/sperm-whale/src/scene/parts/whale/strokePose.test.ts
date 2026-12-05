@@ -1,48 +1,104 @@
 import { describe, expect, it } from 'vitest';
-import { toDegrees } from '@core/math';
-import { ADULT_STROKE, StrokePose } from './strokePose';
+import { FULL_TURN, toDegrees } from '@core/math';
+import { rockingAt } from '../../../model/motion';
+import { NEUTRAL_BODY_POSE } from '../contracts';
+import { decodeWhaleMesh } from './meshData';
+import { BodyRig } from './motion/bodyRig';
+import { rockedHeight } from './motion/rocking';
+import { flukeTipVertex } from './motion/strokeCalibration';
+import { MOTHER } from './variants';
+import { ROCK_PIVOT_SHARE } from './whale';
+import { whaleMeshData } from './whaleMesh.data';
 
-const SHARES = [0.25, 0.25, 0.36, 0.45, 0.54, 0.61, 0.67, 0.72, 0.77, 0.82, 0.86, 0.9, 0.94];
-const LENGTH_M = 12;
-const SAMPLES = 64;
+const AXES = 3;
+const STEPS = 96;
+const TIP_SPAN_TOLERANCE = 0.003;
+const QUARTER_TURN_DEG = 90;
+const LEAD_TOLERANCE_DEG = 15;
 
-function span(values: readonly number[]): number {
-  return Math.max(...values) - Math.min(...values);
+const mesh = decodeWhaleMesh(whaleMeshData);
+const skin = mesh.parts.skin;
+const lengthM = mesh.lengthM;
+const pivotX = lengthM / 2 - ROCK_PIVOT_SHARE * lengthM;
+const rig = new BodyRig({
+  joints: mesh.joints,
+  jointShares: mesh.jointShares,
+  lengthM,
+  skin,
+  stroke: MOTHER.stroke,
+  jawHingeShare: MOTHER.jawHingeShare,
+  rockPivotShare: ROCK_PIVOT_SHARE,
+});
+const tip = flukeTipVertex(skin, lengthM);
+const out = new Float32Array(AXES);
+
+function tipAt(phase: number, amplitude: number): Float32Array {
+  rig.pose({ ...NEUTRAL_BODY_POSE, strokePhase: phase, strokeAmplitude: amplitude });
+  const at = tip * AXES;
+  rig.point(skin.positions[at], skin.positions[at + 1], skin.positions[at + 2], out);
+  return out;
 }
 
-function sampled<T>(read: (phase: number) => T): T[] {
-  return Array.from({ length: SAMPLES }, (_, k) => read(k / SAMPLES));
+function firstHarmonicPhase(values: readonly number[]): number {
+  let re = 0;
+  let im = 0;
+  values.forEach((value, k) => {
+    re += value * Math.cos((FULL_TURN * k) / values.length);
+    im -= value * Math.sin((FULL_TURN * k) / values.length);
+  });
+  return Math.atan2(im, re);
 }
+
+const phases = Array.from({ length: STEPS }, (_, k) => k / STEPS);
 
 describe('stroke pose', () => {
-  const pose = new StrokePose(ADULT_STROKE, SHARES, LENGTH_M);
-
-  it('swings the fluke tips about a fifth of the body length', () => {
-    const tips = sampled((phase) => pose.height(ADULT_STROKE.tipShare, phase));
-    expect(span(tips) / LENGTH_M).toBeCloseTo(ADULT_STROKE.tipPeakToPeakShare, 3);
+  it('sweeps the fluke tips a fifth of the length once the rocking is added', () => {
+    const heights = phases.map((phase) => {
+      const point = tipAt(phase, 1);
+      return rockedHeight(point[0], point[1], phase, 1, pivotX);
+    });
+    const span = Math.max(...heights) - Math.min(...heights);
+    expect(Math.abs(span / lengthM - MOTHER.stroke.tipPeakToPeakShare)).toBeLessThan(
+      TIP_SPAN_TOLERANCE,
+    );
   });
 
-  it('rocks the front of the trunk about ten degrees peak to peak, nose up at phase zero', () => {
-    const fronts = sampled((phase) => toDegrees(pose.apply(phase).angles[1]));
-    expect(span(fronts)).toBeGreaterThan(8);
-    expect(span(fronts)).toBeLessThan(12);
-    expect(fronts.indexOf(Math.max(...fronts))).toBeLessThan(SAMPLES / 8);
+  it('lies straight with level flukes in a glide', () => {
+    const angles = new Float32Array(mesh.jointShares.length);
+    phases.forEach((phase) => {
+      rig.stroke.angles(phase, 0, angles);
+      angles.forEach((angle) => expect(Math.abs(angle)).toBeLessThan(1e-9));
+    });
   });
 
-  it('keeps the tail in counter-phase with the nose', () => {
-    const nose = pose.height(0, 0);
-    const tip = pose.height(ADULT_STROKE.tipShare, 0);
-    expect(nose).toBeGreaterThan(0);
-    expect(tip).toBeLessThan(0);
+  it('keeps the front of the body still', () => {
+    const angles = new Float32Array(mesh.jointShares.length);
+    phases.forEach((phase) => {
+      rig.stroke.angles(phase, 1, angles);
+      expect(Math.abs(angles[0])).toBe(0);
+      expect(Math.abs(angles[1])).toBe(0);
+    });
   });
 
-  it('bends the rear more than the front', () => {
-    const front = span(sampled((phase) => pose.apply(phase).angles[2]));
-    const rear = span(sampled((phase) => pose.apply(phase).angles[11]));
-    expect(rear).toBeGreaterThan(front * 2);
+  it('pitches the flukes a quarter cycle ahead of their heave', () => {
+    const angles = new Float32Array(mesh.jointShares.length);
+    const plate = phases.map((phase) => {
+      rig.stroke.angles(phase, 1, angles);
+      return angles[rig.stroke.flukeBone] + rockingAt(phase, 1).pitchRad;
+    });
+    const heave = phases.map((phase) => {
+      rig.pose({ ...NEUTRAL_BODY_POSE, strokePhase: phase, strokeAmplitude: 1 });
+      rig.chain.jointPosition(rig.stroke.flukeBone, out);
+      return rockedHeight(out[0], out[1], phase, 1, pivotX);
+    });
+    const lead = toDegrees(firstHarmonicPhase(plate) - firstHarmonicPhase(heave));
+    const wrapped = ((lead % 360) + 360) % 360;
+    expect(Math.abs(wrapped - QUARTER_TURN_DEG)).toBeLessThan(LEAD_TOLERANCE_DEG);
   });
 
-  it('repeats every stroke', () => {
-    expect(pose.height(0.8, 0.1)).toBeCloseTo(pose.height(0.8, 1.1), 9);
+  it('eases in with the amplitude without a jump', () => {
+    const small = tipAt(0.3, 0.01)[1];
+    const rest = tipAt(0.3, 0)[1];
+    expect(Math.abs(small - rest)).toBeLessThan(0.02);
   });
 });
