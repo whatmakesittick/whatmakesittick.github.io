@@ -155,7 +155,7 @@
         "back": "The pulse runs back through the oil of the spermaceti organ, toward her skull.",
         "bounce": "At the back, the air sac against her skull works like a mirror. The pulse bounces and turns around.",
         "forward": "It runs forward again, this time through the junk, the oil compartments below the organ.",
-        "out": "It leaves her head as one sharp click, aimed ahead. From the side you hear a short row of pulses, {{ms}} ms apart, as the click echoes inside her head."
+        "out": "It leaves her head as one sharp click, aimed ahead. From the side you hear a short row of pulses, 2 to 8 milliseconds apart, as the click echoes inside her head."
       }
     },
     "hunt": {
@@ -174,7 +174,7 @@
       "p2": "Sperm whales live in family groups of about 7 to 12 animals. While the mothers dive, other family members often watch the young at the surface. Researchers think this may be a main reason the females stay together. A calf drinks its mother's milk for at least two years.",
       "p3": "She breathes out through her <strong>blowhole</strong>, a single nostril at the front of her head, on the left. The <strong>blow</strong> is a bushy puff of spray. It goes forward and to the left, about 2 to 5 m high. In one study area, whales made about 40 blows in about 9 minutes, one every 13 seconds or so.",
       "p4": "Her lungs hold only about a tenth of her oxygen. Most of it is in her blood, about 58 percent, and in her muscles, about 34 percent. Per kilogram, she holds about 4 times as much as a person. These shares are modelled, and the person's are rough. Press the buttons to compare.",
-      "p5": "In a moment she will leave on a dive of about 45 minutes. The calf stays up here. Then she takes her last breath."
+      "p5": "In a moment she will leave on a dive of about 45 minutes. The calf stays up here. She takes one last breath."
     },
     "descent": {
       "title": "Going down",
@@ -187,7 +187,7 @@
     "dark": {
       "title": "Into the dark",
       "p1": "Now the light goes. The <strong>sunlight zone</strong> reaches down to about 200 m, the <strong>twilight zone</strong> runs from 200 to 1,000 m, and the <strong>midnight zone</strong> lies below. At 100 m about 1 percent of the daylight is left, in clear tropical water, at 200 m almost none, and at 1,000 m none you could see. Red goes first and blue goes deepest. Down here, most of the light is made by animals.",
-      "p2": "There is almost no light left for her eyes. Within a minute or two of the fluke-up she starts to click, and she scans the dark with sound. She will stay down about 45 minutes in all. She runs on stored oxygen, and about 9 tenths of it is in her blood and muscles.",
+      "p2": "There is almost no light left for her eyes. Within a minute or two of the fluke-up she starts to click, and she scans the dark with sound. She will stay down about 45 minutes in all. She runs on stored oxygen, and about nine tenths of it is in her blood and muscles.",
       "p3": "Nobody has ever recorded the heart of a diving sperm whale. One tagged blue whale's heart slowed to 4 to 8 beats a minute on dives, and as low as 2. Whales like her may do something similar.",
       "p4": "Scientists studied 16 sperm whale skeletons, from calves to adults. They found bone damage, worse in larger whales, and judged that the most likely cause was decompression sickness, the bends. Only the calves looked normal. So a folding ribcage may help, but it is no full shield. Use the buttons to try three depths."
     },
