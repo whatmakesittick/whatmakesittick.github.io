@@ -1,0 +1,87 @@
+import { toRadians } from '@core/math';
+import { CHASE_ROLL_DEG } from '../model/chases';
+
+export const PULSE_CLOCK_RESET_S = 0.4;
+export const AMPLITUDE_EASE_PER_S = 0.5;
+export const GROUP_HIDDEN_BELOW_M = 160;
+
+export const FLUKE_UP = {
+  archRiseS: [1, 9],
+  archFallS: [12, 19],
+} as const;
+
+export const SURFACE_REST = {
+  leaveS: [-20, 2],
+  arriveBeforeEndS: 25,
+} as const;
+
+export const JAW = {
+  openLeadS: 0.5,
+  holdS: 0.3,
+  closeS: 1,
+} as const;
+
+export const TURN = {
+  fullRateRadPerS: 0.2,
+  derivativeStepUnits: 0.5,
+  homing: 0.35,
+  homingFullRad: toRadians(18),
+  jerk: 0.45,
+  jerkS: 0.4,
+} as const;
+
+export const FLIPPER = {
+  brakeFullMs2: 0.12,
+  derivativeStepS: 0.5,
+  rollFullRad: toRadians(CHASE_ROLL_DEG),
+} as const;
+
+export const CALF_LOOK = {
+  leaveS: [-40, -5, 60, 110],
+  returnBeforeEndS: [110, 40],
+  returnAfterStartS: [20, 70],
+} as const;
+
+export interface RestingMember {
+  readonly floatM: number;
+  readonly idlePeriodS: number;
+  readonly idleOffset: number;
+  readonly heaveM: number;
+  readonly pitchRad: number;
+  readonly rollRad: number;
+  readonly strokeAmplitude: number;
+  readonly strokePeriodS: number;
+  readonly lookYawRad: number;
+  readonly lookTurn: number;
+}
+
+export const CALF_REST: RestingMember = {
+  floatM: 0.26,
+  idlePeriodS: 5.4,
+  idleOffset: 0.31,
+  heaveM: 0.05,
+  pitchRad: toRadians(1.2),
+  rollRad: toRadians(1.5),
+  strokeAmplitude: 0.14,
+  strokePeriodS: 4.5,
+  lookYawRad: toRadians(-9),
+  lookTurn: -0.35,
+};
+
+export const BABYSITTER_REST: RestingMember = {
+  floatM: 0.03,
+  idlePeriodS: 8.1,
+  idleOffset: 0.73,
+  heaveM: 0.06,
+  pitchRad: toRadians(0.7),
+  rollRad: toRadians(1),
+  strokeAmplitude: 0.05,
+  strokePeriodS: 6.75,
+  lookYawRad: 0,
+  lookTurn: 0,
+};
+
+export const GROUP_BLOWS = {
+  calf: { periodUnits: 40, offsetUnits: 11, lengthUnits: 7, scale: 0.42 },
+  babysitter: { periodUnits: 50, offsetUnits: 31, lengthUnits: 7, scale: 0.85 },
+} as const;
