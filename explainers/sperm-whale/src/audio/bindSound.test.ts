@@ -126,6 +126,15 @@ describe('mountSound', () => {
     expect(scrubbed.player.coda).not.toHaveBeenCalled();
   });
 
+  it('plays the coda across the fluke-up too, only while playing', () => {
+    const playing = mounted(MOMENTS.flukeUp - 1);
+    playing.store.setState({ phase: MOMENTS.flukeUp + 1 });
+    expect(playing.player.coda).toHaveBeenCalledTimes(1);
+    const scrubbed = mounted(MOMENTS.flukeUp - 1, { playing: false });
+    scrubbed.store.setState({ phase: MOMENTS.flukeUp + 1 });
+    expect(scrubbed.player.coda).not.toHaveBeenCalled();
+  });
+
   it('registers the qa hook and cleans everything up on dispose', () => {
     const { player, store, dispose, stopFrames } = mounted(CLICKS_PHASE);
     expect(typeof Reflect.get(globalThis, '__whaleAudioState')).toBe('function');

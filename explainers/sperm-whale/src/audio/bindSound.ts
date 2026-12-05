@@ -7,6 +7,8 @@ import { PulseClock } from './pulses';
 import { audioGraphState, createWhalePlayer } from './player';
 import type { WhalePlayer } from './player';
 
+const CODA_MOMENTS = [MOMENTS.flukeUp, MOMENTS.firstBlow];
+
 export type FrameHook = (callback: (deltaSeconds: number) => void) => () => void;
 export type PlayerFactory = () => WhalePlayer;
 
@@ -76,7 +78,7 @@ class SoundBinding {
     const blow = diveAt(state.phase).blow;
     if (blow && blow.index !== this.lastBlow) this.player.blow();
     if (blow) this.lastBlow = blow.index;
-    const crossed = prev.phase < MOMENTS.firstBlow && state.phase >= MOMENTS.firstBlow;
+    const crossed = CODA_MOMENTS.some((moment) => prev.phase < moment && state.phase >= moment);
     if (crossed && prev.playing) this.player.coda();
   }
 }
