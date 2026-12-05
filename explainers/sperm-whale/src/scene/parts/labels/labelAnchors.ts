@@ -5,7 +5,12 @@ import { BODY_ANCHORS, anchorPosition, partShown } from '../../../model/layout';
 import type { BodyPartId } from '../../../model/layout';
 import type { Anatomy, WhaleBody } from '../contracts';
 import type { BodyGeometry } from '../whale/meshData';
-import { hiddenFromAbove } from '../whale/skin/submergedFade';
+import {
+  coveredFromAbove,
+  hiddenFromAbove,
+  seeThroughFade,
+  submergedFade,
+} from '../whale/skin/submergedFade';
 
 type Region = 'flipper' | 'fluke';
 
@@ -92,6 +97,7 @@ export class LabelAnchors {
   private readonly world = new Vector3();
   private readonly camera = new Vector3(0, -1, 0);
   private view: BodyId = 'skin';
+  private readonly inside = new Set<BodyPartId>();
 
   constructor(frame: Object3D, rest: Record<BodyPartId, Vector3>, others: OtherAnchors) {
     this.frame = frame;
@@ -116,8 +122,13 @@ export class LabelAnchors {
       anchor.visible = partShown(id, view);
       if (!anchor.visible) return;
       const inner = anatomy?.anchor(id) ?? null;
-      if (inner) this.followInner(anchor, inner);
-      else whale.bodyPoint(this.rest[id], anchor.position);
+      if (inner) {
+        this.inside.add(id);
+        this.followInner(anchor, inner);
+      } else {
+        this.inside.delete(id);
+        whale.bodyPoint(this.rest[id], anchor.position);
+      }
     });
     this.hideSunk();
   }
@@ -128,11 +139,14 @@ export class LabelAnchors {
   }
 
   private hideSunk(): void {
-    if (this.view !== 'skin') return;
+    const seeThrough = this.view !== 'skin';
+    const fade = seeThrough ? seeThroughFade : submergedFade;
     BODY_PARTS.forEach((id) => {
       if (!partShown(id, this.view)) return;
       const anchor = this.anchors.get(id) as Object3D;
-      anchor.visible = !hiddenFromAbove(anchor.getWorldPosition(this.world), this.camera);
+      const point = anchor.getWorldPosition(this.world);
+      const covered = seeThrough && this.inside.has(id) && coveredFromAbove(point, this.camera);
+      anchor.visible = !covered && !hiddenFromAbove(point, this.camera, fade);
     });
   }
 

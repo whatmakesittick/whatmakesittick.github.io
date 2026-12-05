@@ -73,6 +73,10 @@ export class SkinMaterial extends ShaderMaterial {
     this.depthWrite = glass === 0;
   }
 
+  override onBeforeRender(): void {
+    this.depthWrite = this.uniforms.uGlass.value === 0 || this.uniforms.uAbove.value > 0;
+  }
+
   setEyeSpot(alongM: number, aroundM: number): void {
     this.uniforms.uEyeSpot.value.set(alongM, aroundM);
   }

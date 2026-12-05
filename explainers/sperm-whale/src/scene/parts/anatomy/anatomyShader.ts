@@ -1,4 +1,5 @@
 import { WATER_LIGHT_GLSL } from '../sea/waterLight';
+import { FROM_AIR_GLSL } from '../whale/skin/submergedFade';
 
 export const ANATOMY_VERTEX = /* glsl */ `
 attribute vec2 aBody;
@@ -28,6 +29,7 @@ void main() {
 
 export const ANATOMY_FRAGMENT = /* glsl */ `
 ${WATER_LIGHT_GLSL}
+${FROM_AIR_GLSL}
 uniform vec3 uTint;
 uniform vec3 uColor;
 uniform vec3 uShade;
@@ -94,7 +96,15 @@ void main() {
 #ifdef FAINT
   alpha *= 0.35 + 0.65 * pow(1.0 - facing, 1.4);
 #endif
-  gl_FragColor = vec4(throughWater(lit, vWorld) * uTint, alpha);
+  float level = seaSwell(vWorld.xz).x;
+  vec3 seen = throughWaterAt(lit, vWorld, 1.0, level);
+  float sunk = uAbove * (1.0 - smoothstep(-SEE_THROUGH_WATERLINE_M, SEE_THROUGH_WATERLINE_M, vWorld.y - level));
+  if (sunk > 0.0) {
+    vec3 ray = normalize(vWorld - cameraPosition);
+    float clear = seeThroughClear(pathFromAir(ray, level - vWorld.y));
+    seen = mix(seen, mix(waterFromAir(ray), lit, clear) * vignetteAt(ray), sunk);
+  }
+  gl_FragColor = vec4(seen * uTint, alpha);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }

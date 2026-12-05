@@ -1,5 +1,5 @@
 import { WATER_LIGHT_GLSL } from '../../sea/waterLight';
-import { SUBMERGED_FADE_PER_M, SUBMERGED_MIN_RISE } from './submergedFade';
+import { FROM_AIR_GLSL } from './submergedFade';
 
 export const SKIN_VERTEX = /* glsl */ `
 attribute vec2 aBody;
@@ -190,6 +190,7 @@ float scarring(vec2 p, vec2 body, float head, float mouthZone) {
 
 export const SKIN_FRAGMENT = /* glsl */ `
 ${WATER_LIGHT_GLSL}
+${FROM_AIR_GLSL}
 ${NOISE_GLSL}
 ${RELIEF_GLSL}
 ${MARKS_GLSL}
@@ -235,10 +236,9 @@ const float GLASS_EDGE = 0.95;
 const float GLASS_RIM = 1.3;
 const float GLASS_LINE = 0.9;
 const float BONES_GLASS = 0.75;
-const float SUBMERGED_FADE_PER_M = ${SUBMERGED_FADE_PER_M.toFixed(2)};
-const float SUBMERGED_MIN_RISE = ${SUBMERGED_MIN_RISE.toFixed(2)};
-const float AIR_DEEP_SHARE = 0.7;
 const float SUBMERGED_BODY_SHARE = 0.55;
+const float GLASS_WATER_SHARE = 0.85;
+const float SKIN_WATERLINE_M = 0.04;
 const vec3 LUMA = vec3(0.3, 0.5, 0.2);
 const float FIN_AIR_SUN = 0.15;
 const float AIR_SUN_SIDE = 0.25;
@@ -264,7 +264,7 @@ float eyeDistance(vec2 p) {
   return length(vec2(p.x - uEyeSpot.x, abs(p.y) - uEyeSpot.y));
 }
 
-Skin skinAt(vec2 body, vec2 p, float fin) {
+Skin skinAt(vec2 body, vec2 p, float fin, float glass) {
   float share = body.x;
   float around = abs(body.y);
   float head = headMask(body, p) * (1.0 - fin);
@@ -289,7 +289,7 @@ Skin skinAt(vec2 body, vec2 p, float fin) {
   float ring = smoothstep(EYE_LID_M, EYE_LID_M + 0.02, eye) * (1.0 - smoothstep(EYE_RING_M * 0.7, EYE_RING_M, eye));
   color = mix(color, uPale, ring * 0.3) * (1.0 - lid * 0.35);
   color *= 1.0 - 0.15 * fin;
-  float glassFade = 1.0 - 0.75 * step(0.5, uGlass);
+  float glassFade = 1.0 - 0.75 * glass;
   float wrinkleAmount = rear * (1.0 - belly * 0.7) * (1.0 - fin) * uWrinkles * glassFade;
   vec3 relief = wrinkles(p, wrinkleAmount) + microRelief(p, (1.0 - 0.6 * fin) * glassFade);
   float lidSlope = (eye - EYE_LID_M) * exp(-pow((eye - EYE_LID_M) / 0.02, 2.0));
@@ -334,7 +334,7 @@ vec3 shade(vec3 albedo, vec3 n, float gloss, float eye, float level, float fin) 
   vec3 bounce = reflect(-view, n);
   vec3 mirrored = min(waterColor(bounce), vec3(WATER_SHEEN_CAP));
   if (above > 0.0) {
-    vec3 seaFromAir = waterColor(refract(bounce, vec3(0.0, 1.0, 0.0), 0.75)) * AIR_DEEP_SHARE;
+    vec3 seaFromAir = waterFromAir(bounce);
     vec3 skyLit = skyColor(bounce) * mix(1.0, SUNWARD_SHEEN, smoothstep(0.0, 0.8, dot(bounce, uSunAir)));
     mirrored = mix(mirrored, mix(seaFromAir, skyLit, smoothstep(-0.05, 0.05, bounce.y)), above);
   }
@@ -351,10 +351,14 @@ void main() {
   if (!gl_FrontFacing) normal = -normal;
   float fin = max(vRegion.x, vRegion.y);
   float eye = step(0.5, uEye);
-  Skin skin = Skin(vec3(0.01, 0.009, 0.011) * uTint, 1.0, vec3(0.0));
-  if (eye < 0.5) skin = skinAt(vBody, vSurface, fin);
-  vec3 n = eye > 0.5 ? normal : perturb(normal, vWorld, vSurface, skin.relief.yz);
   float level = seaSwell(vWorld.xz).x;
+  float glassView = step(0.5, uGlass);
+  float waterline = mix(SKIN_WATERLINE_M, SEE_THROUGH_WATERLINE_M, glassView);
+  float afloat = smoothstep(-waterline, waterline, vWorld.y - level);
+  float glass = glassView * (1.0 - uAbove * afloat);
+  Skin skin = Skin(vec3(0.01, 0.009, 0.011) * uTint, 1.0, vec3(0.0));
+  if (eye < 0.5) skin = skinAt(vBody, vSurface, fin, glass);
+  vec3 n = eye > 0.5 ? normal : perturb(normal, vWorld, vSurface, skin.relief.yz);
   vec3 lit = shade(skin.albedo, n, skin.gloss, eye, level, fin);
   float band = abs(vWorld.y - level);
   if (band < FOAM_M) {
@@ -363,18 +367,19 @@ void main() {
   }
   float facing = max(dot(n, normalize(cameraPosition - vWorld)), 0.0);
   float edge = 1.0 - facing;
-  float glass = mix(GLASS_CORE, GLASS_EDGE, pow(edge, 2.0)) * mix(1.0, BONES_GLASS, step(1.5, uGlass));
-  float alpha = uGlass > 0.5 ? glass : 1.0;
+  float clearGlass = mix(GLASS_CORE, GLASS_EDGE, pow(edge, 2.0)) * mix(1.0, BONES_GLASS, step(1.5, uGlass));
+  float alpha = mix(1.0, clearGlass, glass);
   float outline = pow(edge, 3.0) * GLASS_RIM + smoothstep(0.8, 0.97, edge) * GLASS_LINE;
-  lit += GLASS_RIM_COLOR * outline * step(0.5, uGlass);
+  lit += GLASS_RIM_COLOR * outline * glass;
   vec3 seen = throughWaterAt(lit, vWorld, 1.0, level);
-  float sunk = uAbove * (1.0 - step(0.5, uGlass)) * (1.0 - smoothstep(-0.04, 0.04, vWorld.y - level));
+  float sunk = uAbove * (1.0 - afloat);
   if (sunk > 0.0) {
     vec3 ray = normalize(vWorld - cameraPosition);
-    float path = (level - vWorld.y) / max(-ray.y, SUBMERGED_MIN_RISE);
-    float clear = exp(-max(path, 0.0) * SUBMERGED_FADE_PER_M);
-    vec3 deep = waterColor(refract(ray, vec3(0.0, 1.0, 0.0), 0.75)) * AIR_DEEP_SHARE;
-    vec3 body = lit * min(1.0, dot(deep, LUMA) * SUBMERGED_BODY_SHARE / max(dot(lit, LUMA), 1e-4));
+    float path = pathFromAir(ray, level - vWorld.y);
+    float clear = mix(exp(-path * SUBMERGED_FADE_PER_M), seeThroughClear(path), glassView);
+    vec3 deep = waterFromAir(ray);
+    float share = mix(SUBMERGED_BODY_SHARE, GLASS_WATER_SHARE, glassView);
+    vec3 body = lit * min(1.0, dot(deep, LUMA) * share / max(dot(lit, LUMA), 1e-4));
     seen = mix(seen, mix(deep, body, clear) * vignetteAt(ray), sunk);
   }
   gl_FragColor = vec4(seen, alpha);
