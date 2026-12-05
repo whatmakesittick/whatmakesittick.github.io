@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Euler, Vector3 } from 'three';
 import { toRadians } from '@core/math';
-import { CHASES, CHASE_ROLL_DEG } from '../../../model/chases';
+import { CHASES, CHASE_ROLL_DEG, buzzDistanceM } from '../../../model/chases';
 import { BLOW_DURATION_S, BLOW_INTERVAL_S, blowAt, blowTimes, diveAt } from '../../../model/dive';
 import { REST_SINK_M } from '../../../model/layout';
 import { MOMENT_SECONDS, MOMENTS } from '../../../model/moments';
@@ -11,11 +11,14 @@ import { CYCLE_S, PHASE_SECONDS, unitsAtSeconds } from '../../../model/timeMap';
 import { BREATH, FLUKE_UP, GROUP_BLOWS, JAW } from '../../constants';
 import { EULER_ORDER } from '../../pose';
 import {
+  advanceAge,
   archAt,
   breathLiftAt,
   calfLookAt,
   flipperAt,
   groupBlowAt,
+  gulping,
+  heldSquidM,
   jawAt,
   playingBlow,
   playingGulp,
@@ -23,13 +26,14 @@ import {
   restingBlow,
   restingGulp,
   shownBlow,
-  swallowing,
 } from './choreography';
 
 const DESCENT_START_S = PHASE_SECONDS.descend.start;
 const FINE_STEP_S = 0.05;
 const MAX_STEP_CHANGE = 0.02;
 const MAX_LIFT_STEP_M = 0.04;
+const FRAME_S = 1 / 60;
+const FAST_DIVE_PER_SCREEN_S = 56;
 
 function largestJump(curve: (seconds: number) => number, from: number, to: number): number {
   let largest = 0;
@@ -81,24 +85,44 @@ describe('resting at the surface', () => {
 describe('the capture', () => {
   const chase = CHASES[3];
 
-  it('snaps the jaw open in the last half second of the buzz and closes it over a second', () => {
-    expect(jawAt(restingGulp(chase.buzzStartS + 1))).toBe(0);
-    expect(jawAt(restingGulp(chase.captureS - 1e-3))).toBeGreaterThan(0.99);
+  function secondsAtDistance(distanceM: number): number {
+    let seconds = chase.buzzStartS;
+    while (buzzDistanceM(chase, seconds) > distanceM) seconds += 1e-3;
+    return seconds;
+  }
+
+  it('opens the jaw as the squid closes in and shuts it soon after the catch', () => {
+    expect(jawAt(restingGulp(secondsAtDistance(5)))).toBe(0);
+    const partOpen = jawAt(restingGulp(secondsAtDistance(2)));
+    expect(partOpen).toBeGreaterThan(0.2);
+    expect(partOpen).toBeLessThan(0.8);
+    expect(jawAt(restingGulp(secondsAtDistance(0.5)))).toBeCloseTo(1, 2);
     expect(jawAt(restingGulp(chase.captureS + 0.2))).toBe(1);
     expect(jawAt(restingGulp(chase.captureS + 2))).toBe(0);
   });
 
-  it('holds the squid in her mouth until the jaw starts to close', () => {
-    expect(swallowing(restingGulp(chase.captureS - 1))).toBe(false);
-    expect(swallowing(restingGulp(chase.captureS + 0.1))).toBe(true);
-    expect(swallowing(restingGulp(chase.captureS + JAW.holdS + 0.01))).toBe(false);
+  it('keeps the paused squid where the chase puts it, then takes it in before the jaw shuts', () => {
+    expect(heldSquidM(restingGulp(secondsAtDistance(5)))).toBeNull();
+    expect(heldSquidM(restingGulp(secondsAtDistance(2)))).toBeCloseTo(2, 2);
+    expect(heldSquidM(restingGulp(chase.captureS + 0.1))).toBeLessThan(0);
+    expect(heldSquidM(restingGulp(chase.captureS + JAW.wideS + 0.01))).toBeNull();
   });
 
-  it('starts the gulp on the display clock when playback crosses a capture', () => {
-    const before = restingGulp(chase.captureS - 1);
-    const after = playingGulp(before, chase.captureS + 0.4);
-    expect(after).toEqual({ index: chase.index, ageS: -JAW.openLeadS });
-    expect(playingGulp(after, chase.captureS + 0.6)).toBe(after);
+  it('plays one catch over about two and a half seconds on screen at any speed', () => {
+    const start = secondsAtDistance(2.9);
+    let gulp = playingGulp(restingGulp(secondsAtDistance(4)), start);
+    expect(gulp).toEqual({ index: chase.index, ageS: -JAW.openS });
+    let screenS = 0;
+    while (gulp?.index === chase.index && gulping(gulp)) {
+      screenS += FRAME_S;
+      gulp = playingGulp(advanceAge(gulp, FRAME_S), start + FAST_DIVE_PER_SCREEN_S * screenS);
+    }
+    expect(screenS).toBeGreaterThan(2.3);
+    expect(screenS).toBeLessThan(2.7);
+  });
+
+  it('does not restart a catch that playback crossed long ago', () => {
+    const before = restingGulp(secondsAtDistance(5));
     const far = playingGulp(before, chase.captureS + 30);
     expect(far?.ageS).toBeCloseTo(30, 6);
   });

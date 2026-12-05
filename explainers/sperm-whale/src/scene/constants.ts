@@ -31,9 +31,12 @@ export const SURFACE_REST = {
 } as const;
 
 export const JAW = {
-  openLeadS: 0.5,
-  holdS: 0.3,
-  closeS: 1,
+  gapeFromM: 3,
+  wideAtM: 0.5,
+  openS: 1.2,
+  wideS: 0.4,
+  closeS: 0.9,
+  swallowM: 0.6,
 } as const;
 
 export const TURN = {

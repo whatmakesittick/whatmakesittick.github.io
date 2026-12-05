@@ -60,6 +60,11 @@ function easeTo(from: number, to: number, share: number): number {
   return from + (to - from) * smoothstep(share);
 }
 
+export function buzzDistanceM(chase: ChaseSchedule, seconds: number): number {
+  const progress = (seconds - chase.buzzStartS) / (chase.captureS - chase.buzzStartS);
+  return easeTo(BUZZ_START_RANGE_M, 0, progress);
+}
+
 export function chaseAt(seconds: number): ChaseReading | null {
   const chase = CHASES.find(
     (item) => seconds >= item.approachStartS && seconds < item.captureS + CAPTURE_FADE_S,
@@ -83,7 +88,7 @@ export function chaseAt(seconds: number): ChaseReading | null {
       ...base,
       stage: 'buzz',
       presence: 1,
-      distanceM: easeTo(BUZZ_START_RANGE_M, 0, progress),
+      distanceM: buzzDistanceM(chase, seconds),
       buzzProgress: progress,
     };
   }

@@ -7,13 +7,13 @@ import { ResourceTracker } from '@core/scene/resources';
 import type { AnchorId, AssemblyState, ChaseReading, PartId, RegionId } from '../ids';
 import { rockingAt } from '../model/motion';
 import { redLightShare } from '../model/physics';
-import { SNOUT_X, bodyX } from '../model/scale';
+import { SHARE_FROM_SNOUT, SNOUT_X, bodyX } from '../model/scale';
 import { squidBearing } from '../model/chases';
 import { pulseAges } from '../model/sound';
 import { realSeconds } from '../model/timeMap';
 import type { Assembly, AssemblyResources, Compile } from './assembly';
 import { PAUSED_RESET_CLOCK_S } from '../audio/pulses';
-import { AMPLITUDE_EASE_PER_S, ARCH_EASE, ROLL_EASE } from './constants';
+import { AMPLITUDE_EASE_PER_S, ARCH_EASE, JAW, ROLL_EASE } from './constants';
 import { Blow } from './parts/blow/blow';
 import type { PartContext } from './parts/context';
 import type { Anatomy, WhaleBody } from './parts/contracts';
@@ -23,11 +23,12 @@ import {
   breathLiftAt,
   motherBodyPose,
   playingBlow,
+  gulping,
+  heldSquidM,
   playingGulp,
   restingBlow,
   restingGulp,
   shownBlow,
-  swallowing,
 } from './parts/group/choreography';
 import type { BlowClock, Gulp } from './parts/group/choreography';
 import { HeldEase } from './parts/group/displayEase';
@@ -48,8 +49,7 @@ type Drawable = Mesh | Line | Points | Sprite;
 const LOCAL_ORDER = 'ZYX';
 const HEAD_ANCHOR_SHARE = 0.12;
 const EMITTER = { x: SNOUT_X - 0.15, y: -0.25 } as const;
-const MOUTH = { x: SNOUT_X - 1.4, y: -0.75 } as const;
-const MOUTH_BLEND_RANGE_M = 4;
+const MOUTH = { x: bodyX(SHARE_FROM_SNOUT.lowerJaw), y: -0.75 } as const;
 const MOTHER_BLOW_PARTICLES = 720;
 const SQUID_SWAY = { rad: 0.14, perS: 0.7 } as const;
 const FORWARD = new Vector3(1, 0, 0);
@@ -358,12 +358,14 @@ class SpermWhaleAssembly implements Assembly {
   private showChase(): number {
     const { chase, view, dive } = this.state;
     const { squid, pulses } = this.parts;
-    const hunting = chase !== null && chase.stage !== 'recover' && chase.presence > 0;
-    const held = !hunting && swallowing(this.gulp);
+    const heldM = heldSquidM(this.gulp);
+    const held = heldM !== null;
+    const hunting =
+      !gulping(this.gulp) && chase !== null && chase.stage !== 'recover' && chase.presence > 0;
     const visible = hunting || held;
     squid.root.visible = visible;
-    if (hunting) this.placeSquid(chase);
-    else if (held && this.gulp) this.holdSquid(this.gulp.index);
+    if (heldM !== null && this.gulp) this.holdSquid(this.gulp.index, heldM);
+    else if (hunting) this.placeSquid(chase);
     const target = visible ? squid.root.getWorldPosition(this.target) : null;
     return pulses.show(
       {
@@ -382,9 +384,9 @@ class SpermWhaleAssembly implements Assembly {
     this.positionSquid(chase.azimuthRad, chase.elevationRad, chase.distanceM);
   }
 
-  private holdSquid(index: number): void {
+  private holdSquid(index: number, distanceM: number): void {
     const { azimuthRad, elevationRad } = squidBearing(index);
-    this.positionSquid(azimuthRad, elevationRad, 0);
+    this.positionSquid(azimuthRad, elevationRad, distanceM);
   }
 
   private positionSquid(azimuthRad: number, elevationRad: number, distanceM: number): void {
@@ -392,7 +394,7 @@ class SpermWhaleAssembly implements Assembly {
     const root = this.parts.squid.root;
     const direction = bearing(azimuthRad, elevationRad, this.target);
     const mouth = steady.worldToLocal(body.localToWorld(this.scratch.set(MOUTH.x, MOUTH.y, 0)));
-    const toMouth = 1 - smoothstep(distanceM, 0, MOUTH_BLEND_RANGE_M);
+    const toMouth = 1 - smoothstep(distanceM, 0, JAW.gapeFromM);
     root.position.set(SNOUT_X, 0, 0).lerp(mouth, toMouth).addScaledVector(direction, distanceM);
     root.quaternion.setFromUnitVectors(FORWARD, direction);
     const sway = SQUID_SWAY.rad * Math.sin(this.lifeSeconds * SQUID_SWAY.perS);

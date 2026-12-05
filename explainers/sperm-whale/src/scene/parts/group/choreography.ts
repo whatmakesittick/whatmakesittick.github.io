@@ -1,6 +1,7 @@
 import { FULL_TURN, clamp, smoothstep, wrapInto } from '@core/math';
 import type { AssemblyState, BlowReading } from '../../../ids';
-import { CHASES, squidBearing } from '../../../model/chases';
+import { CHASES, buzzDistanceM, squidBearing } from '../../../model/chases';
+import type { ChaseSchedule } from '../../../model/chases';
 import { BLOW_DURATION_S } from '../../../model/dive';
 import { CYCLE_UNITS, SPEED_RANGE, unitsPerSecond, wrapUnits } from '../../../model/playback';
 import { headingAt, speedAt } from '../../../model/profile';
@@ -37,7 +38,8 @@ export interface GroupBlowSchedule {
 }
 
 const DESCENT_START_S = PHASE_SECONDS.descend.start;
-const GULP_S = JAW.holdS + JAW.closeS;
+const GULP_END_S = JAW.wideS + JAW.closeS;
+const WIDE_AT_S = (-JAW.openS * JAW.wideAtM) / JAW.gapeFromM;
 const DISPLAY_UNITS_PER_S = unitsPerSecond(SPEED_RANGE.default);
 const PITCH_LAG_RAD = Math.PI / 3;
 const ROLL_LAG_RAD = 2;
@@ -64,20 +66,30 @@ export function restAt(seconds: number): number {
   return Math.max(leaving, arriving);
 }
 
+function gulpAge(chase: ChaseSchedule, seconds: number): number | null {
+  if (seconds >= chase.captureS) return seconds - chase.captureS;
+  if (seconds < chase.buzzStartS) return null;
+  const distanceM = buzzDistanceM(chase, seconds);
+  return distanceM < JAW.gapeFromM ? (-JAW.openS * distanceM) / JAW.gapeFromM : null;
+}
+
 export function restingGulp(seconds: number): Gulp | null {
   let found: Gulp | null = null;
   for (const chase of CHASES) {
-    if (chase.captureS - JAW.openLeadS <= seconds) {
-      found = { index: chase.index, ageS: seconds - chase.captureS };
-    }
+    const ageS = gulpAge(chase, seconds);
+    if (ageS !== null) found = { index: chase.index, ageS };
   }
   return found;
 }
 
+export function gulping(gulp: Gulp | null): boolean {
+  return gulp !== null && gulp.ageS >= -JAW.openS && gulp.ageS < GULP_END_S;
+}
+
 export function playingGulp(previous: Gulp | null, seconds: number): Gulp | null {
   const latest = restingGulp(seconds);
-  if (!latest || latest.index === previous?.index) return previous;
-  return latest.ageS < GULP_S ? { index: latest.index, ageS: -JAW.openLeadS } : latest;
+  if (!latest || latest.index === previous?.index || gulping(previous)) return previous;
+  return latest.ageS < GULP_END_S ? { index: latest.index, ageS: -JAW.openS } : latest;
 }
 
 export function advanceAge(clock: Gulp | null, deltaSeconds: number): Gulp | null {
@@ -86,12 +98,14 @@ export function advanceAge(clock: Gulp | null, deltaSeconds: number): Gulp | nul
 
 export function jawAt(gulp: Gulp | null): number {
   if (!gulp) return 0;
-  const opening = smoothstep(gulp.ageS, -JAW.openLeadS, 0);
-  return opening * (1 - smoothstep(gulp.ageS, JAW.holdS, GULP_S));
+  const opening = smoothstep(gulp.ageS, -JAW.openS, WIDE_AT_S);
+  return opening * (1 - smoothstep(gulp.ageS, JAW.wideS, GULP_END_S));
 }
 
-export function swallowing(gulp: Gulp | null): boolean {
-  return gulp !== null && gulp.ageS >= -JAW.openLeadS && gulp.ageS < JAW.holdS;
+export function heldSquidM(gulp: Gulp | null): number | null {
+  if (!gulp || gulp.ageS < -JAW.openS || gulp.ageS >= JAW.wideS) return null;
+  if (gulp.ageS < 0) return (-JAW.gapeFromM * gulp.ageS) / JAW.openS;
+  return (-JAW.swallowM * gulp.ageS) / JAW.wideS;
 }
 
 export function restingBlow(reading: BlowReading | null): BlowClock | null {
@@ -145,9 +159,10 @@ function homing(state: AssemblyState): number {
 }
 
 function captureJerk(gulp: Gulp | null): number {
-  if (!gulp || gulp.ageS < 0 || gulp.ageS > TURN.jerkS) return 0;
+  const sinceClose = gulp ? gulp.ageS - JAW.wideS : -1;
+  if (!gulp || sinceClose < 0 || sinceClose > TURN.jerkS) return 0;
   const side = Math.sign(squidBearing(gulp.index).azimuthRad);
-  return side * TURN.jerk * Math.sin((Math.PI * gulp.ageS) / TURN.jerkS);
+  return side * TURN.jerk * Math.sin((Math.PI * sinceClose) / TURN.jerkS);
 }
 
 export function turnAt(state: AssemblyState, gulp: Gulp | null): number {
