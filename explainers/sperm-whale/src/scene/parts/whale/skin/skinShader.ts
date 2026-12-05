@@ -71,6 +71,7 @@ vec3 crease(float q, vec2 dq) {
 }
 
 vec3 wrinkles(vec2 p, float amount) {
+  if (amount <= 0.0) return vec3(0.0);
   vec3 a = noised(p * vec2(0.6, 1.6));
   vec3 b = noised(p * vec2(2.2, 5.0) + 3.0);
   float wave = p.x * 1.1 + p.y * 0.8;
@@ -119,7 +120,8 @@ const float SCRATCH_WIDTH_M = 0.0022;
 const float RAKE_SPACING_M = 0.028;
 const float HEAD_RAKE_CELL_M = 0.42;
 const float SUCKER_CELL_M = 0.11;
-const float SCAR_PALE = 0.4;
+const float SCAR_PALE = 0.8;
+const float SCAR_FAR_M = 0.012;
 
 float stroke(vec2 p, vec2 a, vec2 b, float width) {
   vec2 pa = p - a;
@@ -175,7 +177,8 @@ float suckerScars(vec2 p, float cluster) {
 }
 
 float scarring(vec2 p, vec2 body, float head, float mouthZone) {
-  if (head + mouthZone < 0.01) return 0.0;
+  float pixelM = length(fwidth(p));
+  if (head + mouthZone < 0.01 || pixelM > SCAR_FAR_M) return 0.0;
   float rakes = rakeMarks(p, HEAD_RAKE_CELL_M, 0.45) * max(head, mouthZone);
   float front = 1.0 - smoothstep(0.08, 0.14, body.x);
   float jaw = smoothstep(1.4, 2.0, abs(body.y)) * (1.0 - smoothstep(0.22, 0.3, body.x));
@@ -213,13 +216,25 @@ const float EYE_RING_M = 0.16;
 const float WRAP = 0.6;
 const float KEY_GAIN = 0.85;
 const float CAUSTIC_GAIN = 1.3;
-const float FILL_GAIN = 3.6;
-const float FILL_SATURATION = 0.6;
-const float WET_DIFFUSE = 0.55;
+const float FILL_GAIN = 2.4;
+const float FILL_SATURATION = 0.35;
+const float WET_DIFFUSE = 0.85;
+const float SKY_FILL = 1.1;
+const float WATER_SHEEN_CAP = 0.35;
+const float FOAM_M = 0.05;
+const float FOAM_SHARE = 0.55;
 const float BOUNCE_GAIN = 0.35;
-const float RIM_GAIN = 0.55;
-const float GLASS_CORE = 0.12;
-const float GLASS_RIM = 0.7;
+const float RIM_GAIN = 0.9;
+const float RIM_TOP = 0.5;
+const float FLAT_RIM = 0.8;
+const float KEY_DEPTH_M = 10.0;
+const float TOP_POWER = 1.4;
+const float GLASS_CORE = 0.2;
+const float GLASS_EDGE = 0.95;
+const float GLASS_RIM = 1.3;
+const float GLASS_LINE = 0.9;
+const float BONES_GLASS = 0.75;
+const vec3 GLASS_RIM_COLOR = vec3(0.7, 0.86, 1.0);
 
 struct Skin {
   vec3 albedo;
@@ -242,11 +257,11 @@ Skin skinAt(vec2 body, vec2 p, float fin) {
   float head = headMask(body, p) * (1.0 - fin);
   float rear = smoothstep(uHeadEnd + 0.02, uHeadEnd + 0.16, share) * (1.0 - smoothstep(0.9, 0.95, share));
   float belly = smoothstep(2.35, 2.75, around);
-  float mottling = valueNoise(p * 0.9) * 0.6 + valueNoise(p * 3.1) * 0.4;
-  vec3 color = mix(uSlate, uBrown, 0.25 + 0.5 * mottling);
+  float mottling = valueNoise(p * 0.9) * 0.5 + valueNoise(p * 3.1) * 0.3 + valueNoise(p * 8.3) * 0.2;
+  vec3 color = mix(uSlate, uBrown, 0.15 + 0.7 * mottling) * (0.85 + 0.3 * mottling);
   float shed = smoothstep(0.42, 0.68, valueNoise(p * 0.55 + 5.0) * 0.7 + valueNoise(p * 2.2) * 0.3);
   float paleHead = head * (0.35 + 0.45 * shed + 0.2 * (1.0 - share / max(uHeadEnd, 0.01)));
-  color = mix(color, uPale, paleHead * 0.42 * uScars);
+  color = mix(color, uPale, paleHead * 0.3 * uScars);
   float jawLine = smoothstep(MOUTH_START_SHARE, MOUTH_START_SHARE + 0.02, share);
   float mouth = jawLine * (1.0 - smoothstep(uMouthEnd, uMouthEnd + 0.04, share)) * smoothstep(2.2, 2.6, around);
   float mouthZone = jawLine * (1.0 - smoothstep(uMouthEnd + 0.02, uMouthEnd + 0.1, share)) * smoothstep(1.6, 2.2, around);
@@ -267,41 +282,45 @@ Skin skinAt(vec2 body, vec2 p, float fin) {
   float lidSlope = (eye - EYE_LID_M) * exp(-pow((eye - EYE_LID_M) / 0.02, 2.0));
   vec2 eyeDir = vec2(p.x - uEyeSpot.x, sign(p.y) * (abs(p.y) - uEyeSpot.y)) / max(eye, 1e-4);
   relief.yz += eyeDir * lidSlope * 0.6 * (1.0 - fin);
-  return Skin(color * uTint, mix(0.4 + 0.6 * head, 0.75, fin), relief);
+  return Skin(color * uTint, mix(0.4 + 0.6 * head, 0.45, fin), relief);
 }
 
-vec3 environment(vec3 dir, float above) {
-  return mix(waterColor(dir), skyColor(dir), above);
-}
-
-vec3 shade(vec3 albedo, vec3 n, float gloss, float eye, float level) {
+vec3 shade(vec3 albedo, vec3 n, float gloss, float eye, float level, float fin) {
   float above = smoothstep(-0.04, 0.08, vWorld.y - level);
+  float keyShare = max(1.0 - smoothstep(1.0, KEY_DEPTH_M, level - vWorld.y), above);
   vec3 view = normalize(cameraPosition - vWorld);
   float facing = max(dot(n, view), 0.0);
   vec3 sunDir = normalize(mix(uSunDir, uSunAir, above));
+  vec3 lightDir = normalize(mix(vec3(0.0, 1.0, 0.0), sunDir, keyShare));
   float light = mix(lightAt(vWorld.y), 1.0, above);
   float wrap = pow(clamp((dot(n, sunDir) + WRAP) / (1.0 + WRAP), 0.0, 1.0), 1.5);
+  float hemi = pow(0.5 + 0.5 * n.y, TOP_POWER);
   vec2 sunPlane = vWorld.xz - uSunDir.xz / max(uSunDir.y, 0.2) * vWorld.y;
-  float caustic = causticAt(sunPlane * 0.9) * uCaustics * max(dot(n, uSunDir), 0.0) * (1.0 - above);
+  float caustic = causticAt(sunPlane * 0.9) * uCaustics * max(dot(n, lightDir), 0.0) * (1.0 - above);
   vec3 around = mix(uWaterDown * BOUNCE_GAIN, uWaterSide, smoothstep(-0.9, 0.1, n.y));
   around = mix(around, uWaterUp, smoothstep(0.1, 1.0, n.y)) * uAmbient * FILL_GAIN;
-  vec3 sky = mix(uSkyHorizon, uSkyZenith, clamp(n.y, 0.0, 1.0)) * 0.55;
+  vec3 sky = mix(uSkyHorizon, uSkyZenith, clamp(n.y, 0.0, 1.0)) * SKY_FILL;
   vec3 fill = mix(around, sky, above);
   fill = mix(vec3(dot(fill, vec3(0.3, 0.5, 0.2))), fill, FILL_SATURATION);
   float lampFall;
   vec3 lamp = lampLight(vWorld, n, lampFall);
-  vec3 lit = albedo * (uSunColor * light * (wrap * KEY_GAIN + caustic * CAUSTIC_GAIN) + fill + lamp);
-  lit *= mix(1.0, WET_DIFFUSE, above);
+  vec3 sun = uSunColor * light;
+  vec3 incident = sun * (wrap * KEY_GAIN * keyShare + caustic * CAUSTIC_GAIN) + uTopLight * hemi * (1.0 - above) + fill + lamp;
+  vec3 lit = albedo * incident * mix(1.0, WET_DIFFUSE, above);
   gloss = mix(gloss, 1.0, above * 0.6);
-  float shine = mix(30.0, 140.0, gloss) * mix(1.0, 3.0, eye);
-  float specGain = mix(0.05, 0.3, gloss) * mix(1.0, 4.0, eye) * mix(1.0, 3.0, above);
-  vec3 halfway = normalize(sunDir + view);
-  lit += uSunColor * light * pow(max(dot(n, halfway), 0.0), shine) * specGain;
+  float shine = mix(30.0, 140.0, gloss) * mix(1.0, 3.0, eye) * mix(1.0, 0.3, above);
+  float specGain = mix(0.05, 0.3, gloss) * mix(1.0, 4.0, eye) * mix(1.0, 0.8, above);
+  vec3 specColor = mix(uTopLight, sun, keyShare);
+  lit += specColor * pow(max(dot(n, normalize(lightDir + view)), 0.0), shine) * specGain;
   vec3 lampHalf = normalize(normalize(uLampPos - vWorld) + view);
   lit += uLampColor * lampFall * pow(max(dot(n, lampHalf), 0.0), shine) * specGain;
   float fresnel = pow(1.0 - facing, 4.0);
-  lit += environment(reflect(-view, n), above) * mix(fresnel, 0.1 + 0.9 * fresnel, above) * mix(0.05, 0.22, gloss) * mix(1.0, 1.6, above);
-  lit += uWaterUp * fresnel * smoothstep(-0.2, 0.9, n.y) * RIM_GAIN * (1.0 - above);
+  vec3 bounce = reflect(-view, n);
+  vec3 mirrored = min(waterColor(bounce), vec3(WATER_SHEEN_CAP));
+  if (above > 0.0) mirrored = mix(mirrored, skyColor(bounce), above);
+  lit += mirrored * mix(fresnel, 0.12 + 0.88 * fresnel, above) * mix(0.05, 0.22, gloss) * mix(1.0, 1.4, above);
+  float rim = pow(1.0 - facing, 3.0) * smoothstep(-0.1, 0.8, n.y) * (1.0 - 0.5 * keyShare) * (1.0 - FLAT_RIM * fin);
+  lit += (uTopLight * RIM_TOP + uWaterUp) * rim * RIM_GAIN;
   lit += uLampColor * lampFall * fresnel * 0.25;
   return lit;
 }
@@ -315,11 +334,18 @@ void main() {
   if (eye < 0.5) skin = skinAt(vBody, vSurface, fin);
   vec3 n = eye > 0.5 ? normal : perturb(normal, vWorld, vSurface, skin.relief.yz);
   float level = seaSwell(vWorld.xz).x;
-  vec3 lit = shade(skin.albedo, n, skin.gloss, eye, level);
+  vec3 lit = shade(skin.albedo, n, skin.gloss, eye, level, fin);
+  float band = abs(vWorld.y - level);
+  if (band < FOAM_M) {
+    float foam = (1.0 - smoothstep(0.0, FOAM_M, band)) * smoothstep(0.3, 0.7, valueNoise(vSurface * vec2(3.0, 9.0) + uSeaTime * 0.6));
+    lit = mix(lit, uSkyHaze * 0.85, foam * FOAM_SHARE);
+  }
   float facing = max(dot(n, normalize(cameraPosition - vWorld)), 0.0);
-  float glass = mix(GLASS_CORE, 1.0, pow(1.0 - facing, 2.5)) * mix(1.0, 0.55, step(1.5, uGlass));
+  float edge = 1.0 - facing;
+  float glass = mix(GLASS_CORE, GLASS_EDGE, pow(edge, 2.0)) * mix(1.0, BONES_GLASS, step(1.5, uGlass));
   float alpha = uGlass > 0.5 ? glass : 1.0;
-  lit += uWaterUp * pow(1.0 - facing, 2.0) * GLASS_RIM * step(0.5, uGlass);
+  float outline = pow(edge, 3.0) * GLASS_RIM + smoothstep(0.8, 0.97, edge) * GLASS_LINE;
+  lit += GLASS_RIM_COLOR * outline * step(0.5, uGlass);
   gl_FragColor = vec4(throughWaterAt(lit, vWorld, 1.0, level), alpha);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>

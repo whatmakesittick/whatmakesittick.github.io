@@ -9,6 +9,8 @@ export interface MoodStop {
   readonly sun: string;
   readonly ambient: number;
   readonly visibilityM: number;
+  readonly topLight: string;
+  readonly topGain: number;
   readonly caustics: number;
   readonly shafts: number;
   readonly surface: number;
@@ -27,6 +29,8 @@ export const MOOD_STOPS: readonly MoodStop[] = [
     sun: '#fff6e2',
     ambient: 1,
     visibilityM: 95,
+    topLight: '#dcebf5',
+    topGain: 0.5,
     caustics: 1,
     shafts: 1,
     surface: 1,
@@ -43,6 +47,8 @@ export const MOOD_STOPS: readonly MoodStop[] = [
     sun: '#e9f6ff',
     ambient: 0.8,
     visibilityM: 90,
+    topLight: '#bcd6ec',
+    topGain: 1.1,
     caustics: 0.75,
     shafts: 1,
     surface: 0.85,
@@ -58,7 +64,9 @@ export const MOOD_STOPS: readonly MoodStop[] = [
     down: '#03264a',
     sun: '#cfe8ff',
     ambient: 0.55,
-    visibilityM: 80,
+    visibilityM: 90,
+    topLight: '#adc9e6',
+    topGain: 2.0,
     caustics: 0.2,
     shafts: 0.65,
     surface: 0.35,
@@ -69,12 +77,14 @@ export const MOOD_STOPS: readonly MoodStop[] = [
   },
   {
     depthM: 120,
-    up: '#0f4f8a',
-    side: '#052c56',
-    down: '#011329',
+    up: '#16609e',
+    side: '#08376a',
+    down: '#021a36',
     sun: '#a9d2ff',
     ambient: 0.32,
-    visibilityM: 70,
+    visibilityM: 90,
+    topLight: '#9fbde4',
+    topGain: 2.4,
     caustics: 0,
     shafts: 0,
     surface: 0,
@@ -90,12 +100,14 @@ export const MOOD_STOPS: readonly MoodStop[] = [
     down: '#000812',
     sun: '#8fc3ff',
     ambient: 0.2,
-    visibilityM: 60,
+    visibilityM: 90,
+    topLight: '#93b3e2',
+    topGain: 2.2,
     caustics: 0,
     shafts: 0,
     surface: 0,
     snow: 0.55,
-    lamp: 0.35,
+    lamp: 0.1,
     sparks: 0.1,
     vignette: 0.25,
   },
@@ -106,12 +118,14 @@ export const MOOD_STOPS: readonly MoodStop[] = [
     down: '#020914',
     sun: '#6aa6ff',
     ambient: 0.09,
-    visibilityM: 50,
+    visibilityM: 90,
+    topLight: '#86a8de',
+    topGain: 2.1,
     caustics: 0,
     shafts: 0,
     surface: 0,
     snow: 0.7,
-    lamp: 0.9,
+    lamp: 0.6,
     sparks: 0.5,
     vignette: 0.32,
   },
@@ -122,7 +136,9 @@ export const MOOD_STOPS: readonly MoodStop[] = [
     down: '#020812',
     sun: '#4f8fff',
     ambient: 0.04,
-    visibilityM: 45,
+    visibilityM: 90,
+    topLight: '#6a8bcc',
+    topGain: 1.0,
     caustics: 0,
     shafts: 0,
     surface: 0,
@@ -138,6 +154,7 @@ export interface SeaMood {
   readonly side: Color;
   readonly down: Color;
   readonly sun: Color;
+  readonly top: Color;
   ambient: number;
   extinctionPerM: number;
   caustics: number;
@@ -167,6 +184,7 @@ export function createMood(): SeaMood {
     side: new Color(),
     down: new Color(),
     sun: new Color(),
+    top: new Color(),
     ambient: 0,
     extinctionPerM: 0,
     caustics: 0,
@@ -204,6 +222,9 @@ export function moodAt(depthM: number, out: SeaMood = createMood()): SeaMood {
   mixColor(out.side, from.side, to.side, share);
   mixColor(out.down, from.down, to.down, share);
   mixColor(out.sun, from.sun, to.sun, share);
+  mixColor(out.top, from.topLight, to.topLight, share).multiplyScalar(
+    lerp(from.topGain, to.topGain, share),
+  );
   NUMERIC_KEYS.forEach((key) => {
     out[key] = lerp(from[key], to[key], share);
   });

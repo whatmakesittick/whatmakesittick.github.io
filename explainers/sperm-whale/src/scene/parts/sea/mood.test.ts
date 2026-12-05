@@ -31,6 +31,14 @@ describe('sea mood', () => {
     expect(deep.vignette).toBeGreaterThan(moodAt(10).vignette);
   });
 
+  it('keeps an adapted light from above at every depth', () => {
+    [20, 60, 400, 900].forEach((depthM) => {
+      const top = moodAt(depthM).top;
+      expect(top.b).toBeGreaterThan(0.4);
+      expect(top.b).toBeGreaterThan(top.r);
+    });
+  });
+
   it('clamps depths outside the table', () => {
     expect(moodAt(-5).shafts).toBe(moodAt(0).shafts);
     expect(moodAt(5000).lamp).toBe(1);

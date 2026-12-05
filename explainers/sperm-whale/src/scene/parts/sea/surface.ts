@@ -12,13 +12,35 @@ const HIDDEN_BELOW_M = 220;
 const AXES = 3;
 const FULL_TURN = Math.PI * 2;
 
+const PATCH_GLSL = /* glsl */ `
+float rippleHash(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
+}
+
+float patchNoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  float a = rippleHash(i);
+  float b = rippleHash(i + vec2(1.0, 0.0));
+  float c = rippleHash(i + vec2(0.0, 1.0));
+  float d = rippleHash(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+`;
+
 const VERTEX = /* glsl */ `
 ${WATER_LIGHT_GLSL}
+${PATCH_GLSL}
 varying vec3 vWorld;
+varying float vRough;
 varying float vNear;
 varying vec2 vSwellSlope;
 const float SWELL_FADE_NEAR = 250.0;
 const float SWELL_FADE_FAR = 900.0;
+const float PATCH_SCALE = 0.035;
 void main() {
   vec4 world = modelMatrix * vec4(position, 1.0);
   float reach = length(world.xz - cameraPosition.xz);
@@ -26,6 +48,8 @@ void main() {
   vec3 swell = seaSwell(world.xz) * vNear;
   world.y += swell.x;
   vSwellSlope = swell.yz;
+  float rough = patchNoise(world.xz * PATCH_SCALE + uSeaTime * 0.02) * 0.65 + patchNoise(world.xz * PATCH_SCALE * 1.7) * 0.35;
+  vRough = smoothstep(0.25, 0.75, rough);
   vWorld = world.xyz;
   gl_Position = projectionMatrix * viewMatrix * world;
 }
@@ -33,7 +57,9 @@ void main() {
 
 const FRAGMENT = /* glsl */ `
 ${WATER_LIGHT_GLSL}
+${PATCH_GLSL}
 varying vec3 vWorld;
+varying float vRough;
 varying float vNear;
 varying vec2 vSwellSlope;
 
@@ -48,12 +74,8 @@ const float RIPPLE_STEEPNESS = 0.13;
 const float WATERLINE_CLEAR_M = 0.05;
 const float WATERLINE_OPAQUE_M = 0.4;
 const float WINDOW_FOG = 0.45;
-
-float rippleHash(vec2 p) {
-  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
-  p3 += dot(p3, p3.yzx + 33.33);
-  return fract((p3.x + p3.y) * p3.z);
-}
+const float SWELL_RELIEF = 3.0;
+const float GLITTER_TILT = 4.0;
 
 vec2 rippleGradient(vec2 p) {
   vec2 i = floor(p);
@@ -81,13 +103,14 @@ vec2 rippleSlope(vec2 xz, float footprint) {
   return slope;
 }
 
-vec3 surfaceNormal() {
+vec2 surfaceSlope() {
   float footprint = length(fwidth(vWorld.xz));
-  vec2 slope = vSwellSlope + rippleSlope(vWorld.xz, footprint);
-  return normalize(vec3(-slope.x, 1.0, -slope.y));
+  float air = step(vWorld.y, cameraPosition.y);
+  float patches = mix(1.0, mix(0.35, 1.4, vRough), air);
+  return vSwellSlope * mix(1.0, SWELL_RELIEF, air) + rippleSlope(vWorld.xz, footprint) * patches;
 }
 
-vec4 fromAbove(vec3 n) {
+vec4 fromAbove(vec3 n, vec2 slope) {
   vec3 view = normalize(cameraPosition - vWorld);
   float facing = max(dot(n, view), 0.0);
   float fresnel = 0.02 + 0.98 * pow(1.0 - facing, 5.0);
@@ -95,7 +118,9 @@ vec4 fromAbove(vec3 n) {
   bounce.y = abs(bounce.y);
   vec3 body = uWaterDown * 0.5 + uWaterSide * 0.1 * max(dot(n, uSunAir), 0.0);
   float glint = max(dot(bounce, uSunAir), 0.0);
-  float sparkle = pow(glint, 1800.0) * 26.0 + pow(glint, 180.0) * 0.45;
+  vec3 facet = normalize(vec3(-slope.x * GLITTER_TILT, 1.0, -slope.y * GLITTER_TILT));
+  float glitter = max(dot(reflect(-view, facet), uSunAir), 0.0);
+  float sparkle = pow(glint, 1800.0) * 26.0 + pow(glint, 160.0) * 0.4 + pow(glitter, 700.0) * 9.0;
   float reach = length(vWorld - cameraPosition);
   float alpha = max(max(fresnel, CLEAR_ALPHA), smoothstep(OPAQUE_FROM_M, OPAQUE_AT_M, reach));
   vec3 color = (skyColor(bounce) * REFLECT_GAIN * fresnel + body * (alpha - fresnel)) / alpha;
@@ -109,18 +134,20 @@ vec4 fromBelow(vec3 n) {
   vec3 exit = refract(ray, -n, 1.333);
   float sine = length(cross(ray, n));
   float transmit = (1.0 - smoothstep(0.55, 0.8, sine)) * step(0.001, dot(exit, exit));
-  vec3 sky = skyColor(normalize(exit + vec3(0.0, 1e-3, 0.0))) * WINDOW_GAIN;
+  vec3 sky = skyBase(normalize(exit + vec3(0.0, 1e-3, 0.0))) * WINDOW_GAIN;
   sky *= 0.82 + 0.3 * causticAt(vWorld.xz * 0.45);
   sky += uSunColor * pow(max(dot(exit, uSunAir), 0.0), 160.0) * SPOT_GAIN;
   vec3 mirror = waterColor(reflect(ray, -n)) * MIRROR_GAIN;
-  return vec4(mix(mirror, sky * uSurface, transmit), 1.0 - uAbove);
+  float graze = mix(1.0, smoothstep(0.02, 0.25, vWorld.y - cameraPosition.y), smoothstep(-0.6, -0.2, uCameraLift));
+  return vec4(mix(mirror, sky * uSurface, transmit), (1.0 - uAbove) * graze);
 }
 
 void main() {
-  vec3 n = surfaceNormal();
-  vec4 color = cameraPosition.y > vWorld.y ? fromAbove(n) : fromBelow(n);
+  vec2 slope = surfaceSlope();
+  vec3 n = normalize(vec3(-slope.x, 1.0, -slope.y));
+  vec4 color = cameraPosition.y > vWorld.y ? fromAbove(n, slope) : fromBelow(n);
   float thickness = cameraPosition.y > vWorld.y ? 1.0 : WINDOW_FOG;
-  gl_FragColor = vec4(throughWaterAt(color.rgb, vWorld, thickness, vWorld.y), color.a);
+  gl_FragColor = vec4(throughWaterSoft(color.rgb, vWorld, thickness, vWorld.y, 0.0), color.a);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }
