@@ -1,16 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import type { Points } from 'three';
-import { Texture } from 'three';
+import type { InstancedMesh } from 'three';
+import { Texture, Vector3 } from 'three';
 import { MaterialLibrary } from '@core/scene/materials';
 import { ResourceTracker } from '@core/scene/resources';
 import type { SceneTextures } from '@core/scene/textures';
 import type { PartContext } from '../context';
 import { Blow } from './blow';
+import { makeParticles } from './blowParticles';
+import type { BlowSample } from './blow';
+import { sampleParticle } from './blow';
 
 const COUNT = 600;
 const VISIBLE_ALPHA = 0.02;
 const XYZ = 3;
-const RGBA = 4;
+const FAST_EARLY_PROGRESS = 0.08;
+const LATE_PROGRESS = 0.85;
+const STRETCH_RATIO = 1.5;
+const ROUND_RATIO = 0.5;
+const SAMPLE_SCALE = 1;
 
 function context(): PartContext {
   const texture = new Texture();
@@ -24,12 +31,10 @@ function context(): PartContext {
 function plume(progress: number, index = 3) {
   const blow = new Blow(context(), 'blow', COUNT, 1);
   blow.show({ index, progress }, -0.4);
-  const points = blow.root.children[0] as Points;
-  const positions = points.geometry.getAttribute('position').array as Float32Array;
-  const colors = points.geometry.getAttribute('color').array as Float32Array;
-  const seen = Array.from({ length: COUNT }, (_, k) => k).filter(
-    (k) => colors[k * RGBA + 3] > VISIBLE_ALPHA,
-  );
+  const mesh = blow.root.children[0] as InstancedMesh;
+  const positions = mesh.geometry.getAttribute('aCentre').array as Float32Array;
+  const colors = mesh.geometry.getAttribute('aAlpha').array as Float32Array;
+  const seen = Array.from({ length: COUNT }, (_, k) => k).filter((k) => colors[k] > VISIBLE_ALPHA);
   const axis = (k: number, offset: number) => positions[k * XYZ + offset];
   const mean = (offset: number) => seen.reduce((sum, k) => sum + axis(k, offset), 0) / seen.length;
   const top = Math.max(...seen.map((k) => axis(k, 1)));
@@ -52,5 +57,28 @@ describe('the blow', () => {
 
   it('thins out by the end of the breath', () => {
     expect(plume(0.99).seen).toBeLessThan(plume(0.4).seen / 4);
+  });
+
+  it('stretches early fast puffs along their motion and keeps late ones round', () => {
+    const sample: BlowSample = {
+      position: new Vector3(),
+      stretch: new Vector3(),
+      width: 0,
+      alpha: 0,
+    };
+    const early = makeParticles(COUNT)
+      .filter((particle) => particle.emit < 0.05 && particle.speed > 0.8)
+      .map((particle) =>
+        sampleParticle(particle, { index: 3, progress: FAST_EARLY_PROGRESS }, SAMPLE_SCALE, sample),
+      )
+      .map((result) => result.stretch.length() / result.width);
+    const late = makeParticles(COUNT)
+      .filter((particle) => particle.emit < 0.5)
+      .map((particle) =>
+        sampleParticle(particle, { index: 3, progress: LATE_PROGRESS }, SAMPLE_SCALE, sample),
+      )
+      .map((result) => result.stretch.length() / result.width);
+    expect(Math.min(...early)).toBeGreaterThan(STRETCH_RATIO);
+    expect(Math.max(...late)).toBeLessThan(ROUND_RATIO);
   });
 });
