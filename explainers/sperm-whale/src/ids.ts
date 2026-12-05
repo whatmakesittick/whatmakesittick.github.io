@@ -69,7 +69,7 @@ export const VIEW_IDS = ['labels', 'pulses', 'sound', 'music'] as const;
 
 export type ViewId = (typeof VIEW_IDS)[number];
 
-export type ViewOptions = Record<Exclude<ViewId, 'music'>, boolean> & { music?: boolean };
+export type ViewOptions = Record<ViewId, boolean>;
 
 export const CAMERA_VIEW_IDS = ['surface', 'chase', 'wide', 'head', 'hunt', 'below'] as const;
 

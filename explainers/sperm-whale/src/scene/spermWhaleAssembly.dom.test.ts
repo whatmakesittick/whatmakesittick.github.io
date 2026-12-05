@@ -21,7 +21,7 @@ import { Whale } from './parts/whale/whale';
 import { whaleMeshData } from './parts/whale/whaleMesh.data';
 import { createSpermWhaleAssembly } from './spermWhaleAssembly';
 
-const VIEW: ViewOptions = { labels: true, pulses: false, sound: false };
+const VIEW: ViewOptions = { labels: true, pulses: false, sound: false, music: false };
 const MESH = decodeWhaleMesh(whaleMeshData);
 const JUST_BEFORE_WRAP = CYCLE_UNITS - 1e-7;
 const WRAP_POSE_DIGITS = 2;
