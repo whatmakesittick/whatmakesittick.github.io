@@ -4,6 +4,7 @@ import {
   FIRST_CLICK_S,
   LAST_CLICK_S,
   PULSE_LIFE_S,
+  PULSE_SPEED_MS,
   SILENT_BEFORE_SURFACE_S,
   clickGapAt,
   echoAges,
@@ -52,6 +53,6 @@ describe('sound state', () => {
   });
 
   it('sends an echo back only after the pulse reached the squid', () => {
-    expect(echoAges([0.1, 1.5], 30)).toEqual([expect.closeTo(1.5 - 30 / 28, 6)]);
+    expect(echoAges([0.1, 2.5], 6)).toEqual([expect.closeTo(2.5 - 6 / PULSE_SPEED_MS, 6)]);
   });
 });

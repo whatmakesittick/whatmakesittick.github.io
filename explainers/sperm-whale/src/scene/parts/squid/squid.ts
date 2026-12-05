@@ -7,9 +7,9 @@ import { SquidMaterial } from './squidMaterial';
 
 const HALO = {
   color: '#9fdcff',
-  sizeM: 2.4,
+  sizeM: 3.2,
   centreX: 0.1,
-  restOpacity: 0.05,
+  restOpacity: 0.22,
   flashOpacity: 0.55,
   order: 11,
 } as const;

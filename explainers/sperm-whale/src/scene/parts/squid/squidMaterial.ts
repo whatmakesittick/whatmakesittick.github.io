@@ -6,7 +6,7 @@ const LOOK = {
   bodyDeep: '#3a120c',
   bodyWarm: '#5a1f14',
   gleam: '#f0d9cf',
-  self: '#6a1f2a',
+  self: '#a8404e',
   flash: '#bfe0ff',
 } as const;
 
@@ -40,11 +40,11 @@ const SHADING = {
   gleamTopEnd: 0.95,
   gleamGain: 0.8,
   gleamShine: 48,
-  selfGain: 0.05,
+  selfGain: 0.4,
   selfRimGain: 0.3,
   selfRimPower: 2,
   glowFogShare: 0.45,
-  flashGain: 0.5,
+  flashGain: 1.3,
   flashMantleShare: 0.6,
   eyeColor: 0.012,
   eyeGlintShine: 160,

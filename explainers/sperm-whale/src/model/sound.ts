@@ -8,10 +8,10 @@ export const SILENT_BEFORE_SURFACE_S = 360;
 export const FIRST_CLICK_S = SURFACE_S + FIRST_CLICK_AFTER_FLUKE_UP_S;
 export const LAST_CLICK_S = PHASE_SECONDS.ascend.start + ASCENT_S - SILENT_BEFORE_SURFACE_S;
 
-export const PULSE_LIFE_S = 2.5;
-export const PULSE_RANGE_M = 70;
+export const PULSE_LIFE_S = 3.6;
+export const PULSE_RANGE_M = 10.8;
 export const PULSE_SPEED_MS = PULSE_RANGE_M / PULSE_LIFE_S;
-export const BUZZ_PULSE_GAP_S = 0.05;
+export const BUZZ_PULSE_GAP_S = 0.08;
 
 export function soundAt(seconds: number): SoundId {
   if (seconds < FIRST_CLICK_S || seconds >= LAST_CLICK_S) return 'silent';

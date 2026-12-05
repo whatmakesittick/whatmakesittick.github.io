@@ -34,27 +34,25 @@ const FORWARD = new Vector3(1, 0, 0);
 const CLICK: PulseLook = {
   color: '#bdf0ff',
   halfAngleRad: toRadians(27),
-  arc: 2.6,
+  arc: 1,
   arcPower: 6,
-  rim: 1.4,
-  speck: 0.9,
+  edge: 2.6,
+  fill: 0.26,
 };
 
 const ECHO: PulseLook = {
   color: '#ffe6b8',
   halfAngleRad: toRadians(38),
-  arc: 1.5,
+  arc: 1,
   arcPower: 5,
-  rim: 0.7,
-  speck: 0.35,
+  edge: 1.5,
+  fill: 0.15,
 };
-
-const TRAIL = { gap: 0.045, gain: 0.3 } as const;
 
 const FADE = {
   inS: 0.06,
   power: 1.6,
-  buzzLifeS: 0.9,
+  buzzLifeS: 1.2,
   buzzGain: 0.5,
   echoGain: 0.55,
   echoArrive: 0.85,
@@ -124,11 +122,6 @@ class Rings {
 
   add(position: Vector3, rotation: Quaternion, radius: number, fade: number): void {
     if (fade < FADE.minimum || radius <= 0) return;
-    this.put(position, rotation, radius, fade);
-    this.put(position, rotation, radius * (1 - TRAIL.gap), fade * TRAIL.gain);
-  }
-
-  private put(position: Vector3, rotation: Quaternion, radius: number, fade: number): void {
     if (this.count >= CAPACITY) return;
     this.matrix.compose(position, rotation, this.scale.setScalar(radius));
     this.mesh.setMatrixAt(this.count, this.matrix);
