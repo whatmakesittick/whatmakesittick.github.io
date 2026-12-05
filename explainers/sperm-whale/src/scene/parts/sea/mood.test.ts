@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { moodAt } from './mood';
+import { MOOD_STOPS, moodAt } from './mood';
 
 function brightness(depthM: number): number {
   const mood = moodAt(depthM);
@@ -41,6 +41,6 @@ describe('sea mood', () => {
 
   it('clamps depths outside the table', () => {
     expect(moodAt(-5).shafts).toBe(moodAt(0).shafts);
-    expect(moodAt(5000).lamp).toBe(1);
+    expect(moodAt(5000).lamp).toBe(MOOD_STOPS[MOOD_STOPS.length - 1].lamp);
   });
 });
