@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "title": "Comment un cachalot plonge en profondeur et chasse dans le noir",
+    "eyebrow": "Biologie, son et physique",
+    "tagline": "Une mère, une plongée de 45 minutes : une forte pression, aucune lumière et le son le plus fort que l’on connaisse chez un animal.",
+    "description": "Suivez une plongée de 45 minutes d’une femelle cachalot : comment elle retient son souffle, supporte la pression et chasse les calmars au son.",
+    "summary": "Les dernières respirations, la descente en pente, l’étau de la pression, le noir, le clic dans son nez, la chasse à l’écho et la remontée silencieuse.",
+    "socialAlt": "Un cachalot vu de côté dans une eau bleu sombre, son baleineau près de la surface claire au-dessus, à côté du titre Comment un cachalot plonge en profondeur et chasse dans le noir"
+  },
+  "stage": {
+    "label": "Modèle interactif du cachalot",
+    "gauge": "Profondeur, pression et son en direct"
+  },
+  "timeline": {
+    "label": "Horloge",
+    "phases": "Aller à un moment de la plongée",
+    "value": "{{clock}}",
+    "during": "{{clock}} sur l’horloge de la plongée : {{phase}}",
+    "speed": "Vitesse de lecture",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "Les 54 minutes entières en {{minutes}} minutes",
+    "phase": {
+      "breathe": "En surface",
+      "descend": "La descente",
+      "hunt": "La chasse",
+      "ascend": "La remontée"
+    },
+    "jump": {
+      "breathe": "Aller à ses dernières respirations en surface",
+      "descend": "Aller au moment où elle lève la queue et plonge",
+      "hunt": "Aller au début de la chasse",
+      "ascend": "Aller à la remontée"
+    }
+  },
+  "controls": {
+    "label": "Réglages du modèle",
+    "body": "Vue du corps",
+    "groups": {
+      "body": "Vue du corps",
+      "oxygen": "Comparer les réserves d’oxygène"
+    },
+    "bodyOptions": {
+      "skin": "Peau",
+      "organs": "Organes",
+      "bones": "Os"
+    },
+    "oxygenOptions": {
+      "whale": "Cachalot",
+      "human": "Humain"
+    },
+    "views": {
+      "labels": {
+        "name": "Étiquettes",
+        "short": "Étiquettes",
+        "hint": "Noms des parties du corps (L)"
+      },
+      "pulses": {
+        "name": "Anneaux de clics",
+        "short": "Anneaux",
+        "hint": "Dessiner les clics et leurs échos en anneaux (P)"
+      },
+      "sound": {
+        "name": "Son",
+        "short": "Son",
+        "hint": "Écouter des clics, une rafale et une coda enregistrés, ainsi qu’un souffle et de l’eau recréés (S)"
+      }
+    }
+  },
+  "readouts": {
+    "depth": "Profondeur",
+    "pressure": "Pression",
+    "air": "Air dans les poumons",
+    "diveTime": "Temps de plongée",
+    "sound": "Ses clics"
+  },
+  "soundStates": {
+    "silent": "Silence",
+    "clicks": "Clics",
+    "buzz": "Rafale"
+  },
+  "units": {
+    "meters": "{{value}} m",
+    "atm": "{{value}} atm",
+    "percent": "{{value}} %",
+    "mlPerKg": "{{value}} ml par kg",
+    "minutesSeconds": "{{minutes}}:{{seconds}}",
+    "seconds": "{{value}} s",
+    "milliseconds": "{{value}} ms"
+  },
+  "profile": {
+    "label": "Profil de la plongée : elle est à {{depth}} m, {{minutes}} minutes après le début du cycle",
+    "zones": {
+      "sunlight": "Ensoleillée",
+      "twilight": "Crépusculaire",
+      "midnight": "Minuit"
+    },
+    "axisDepth": "Profondeur (m)",
+    "axisTime": "Minutes depuis le début du cycle"
+  },
+  "parts": {
+    "flukes": "Queue",
+    "flippers": "Nageoires",
+    "blowhole": "Évent",
+    "lowerJaw": "Mâchoire inférieure",
+    "eye": "Œil",
+    "spermacetiOrgan": "Organe à spermaceti",
+    "junk": "Junk",
+    "phonicLips": "Lèvres phoniques",
+    "airSacs": "Sacs d’air",
+    "skull": "Crâne",
+    "lungs": "Poumons",
+    "ribcage": "Cage thoracique",
+    "heart": "Cœur",
+    "spine": "Colonne vertébrale",
+    "calf": "Baleineau",
+    "babysitter": "Nounou",
+    "squid": "Calmar"
+  },
+  "chapters": {
+    "breath": {
+      "groupLabel": "Comparer les réserves d’oxygène",
+      "lungs": "Dans les poumons",
+      "blood": "Dans le sang",
+      "muscle": "Dans les muscles",
+      "perKg": "Oxygène par kg"
+    },
+    "descent": {
+      "probeLabel": "Profondeur d’essai",
+      "pressure": "Pression",
+      "air": "Air restant dans les poumons",
+      "light": "Lumière du jour restante"
+    },
+    "dark": {
+      "groupLabel": "Choisir une profondeur",
+      "depth": "Profondeur",
+      "pressure": "Pression",
+      "air": "Air restant dans les poumons",
+      "marks": {
+        "freediver": "Record humain, 253 m",
+        "tower": "Burj Khalifa 828 m",
+        "deepest": "Sa profondeur, 850 m"
+      }
+    },
+    "nose": {
+      "groupLabel": "Suivre un clic",
+      "steps": {
+        "lips": "1. Lèvres",
+        "back": "2. Retour",
+        "bounce": "3. Rebond",
+        "forward": "4. Avant",
+        "out": "5. Sortie"
+      },
+      "captions": {
+        "lips": "L’air passe de force entre les lèvres phoniques, à l’avant de l’organe à spermaceti. Cela produit une brève impulsion sonore.",
+        "back": "L’impulsion traverse l’huile de l’organe à spermaceti, vers l’arrière, en direction du crâne.",
+        "bounce": "Tout au fond, le sac d’air contre son crâne joue le rôle de miroir. L’impulsion rebondit et repart en sens inverse.",
+        "forward": "L’impulsion repart vers l’avant, cette fois à travers le junk, ces compartiments d’huile sous l’organe.",
+        "out": "Elle sort de la tête en un clic net, dirigé droit devant. Sur le côté, on entend une courte série d’impulsions espacées de 2 à 8 millisecondes, car le clic résonne à l’intérieur de la tête."
+      }
+    },
+    "hunt": {
+      "rangeLabel": "Distance du calmar",
+      "delay": "L’écho revient en",
+      "gap": "Prochain clic dans",
+      "mode": "Rythme des clics",
+      "modeUsual": "Régulier",
+      "modeBuzz": "Rafale"
+    }
+  },
+  "sections": {
+    "breath": {
+      "title": "Les dernières respirations",
+      "p1": "Voici une femelle cachalot, une mère, longue d’environ 12 m pour environ 15 tonnes. Elle flotte à la surface, le dos juste hors de l’eau. Près d’elle se tiennent son jeune baleineau et un autre adulte de la famille, la <strong>nounou</strong>. Cette plongée est imaginée, mais elle repose sur les mesures que des balises ont faites sur de vrais cachalots. La lecture est accélérée, sauf les coups de queue, qui gardent leur vrai rythme.",
+      "p2": "Les cachalots vivent en groupes familiaux d’environ 7 à 12 animaux. Quand les mères plongent, d’autres membres de la famille surveillent souvent les petits en surface. Selon les chercheurs, c’est peut-être l’une des principales raisons qui poussent les femelles à rester ensemble. Un baleineau boit le lait de sa mère pendant au moins deux ans.",
+      "p3": "Elle expire par l’<strong>évent</strong>, une narine unique placée à l’avant de la tête, sur la gauche. Le <strong>souffle</strong> est un panache touffu de gouttelettes, qui part vers l’avant et vers la gauche, sur environ 2 à 5 m de haut. Dans une zone d’étude, des cachalots ont soufflé environ 40 fois en environ 9 minutes, soit à peu près toutes les 13 secondes.",
+      "p4": "Ses poumons ne contiennent qu’environ un dixième de son oxygène. L’essentiel se trouve dans le sang, environ 58 %, et dans les muscles, environ 34 %. Par kilo de poids, elle stocke environ 4 fois plus d’oxygène qu’un humain. Ces parts viennent d’un modèle, et celles de l’humain sont approximatives. Appuyez sur les boutons pour comparer.",
+      "p5": "Dans un instant, elle va partir pour une plongée d’environ 45 minutes. Le baleineau reste en surface. Elle prend une dernière inspiration."
+    },
+    "descent": {
+      "title": "La descente",
+      "p1": "Elle a pris sa dernière inspiration. Elle se cambre, sort de l’eau sa <strong>queue</strong>, les deux larges lobes à l’arrière du corps, puis glisse sous la surface. C’est le moment où <strong>elle lève la queue</strong>, et la plongée commence. Elle ne tombe pas à la verticale : elle descend en pente, le nez en avant, avec un angle d’environ 50 à 60 degrés. La descente dure environ 9 minutes.",
+      "p2": "Si le son est activé, vous entendez maintenant une <strong>coda</strong>, un court motif de clics. Les cachalots d’un même clan en partagent certains. On a enregistré des codas au début de plongées profondes et quand des cachalots se retrouvent en surface. La page en joue une ici, et une autre à son retour.",
+      "p3": "La plupart des cachalots descendent entre 650 et 1 000 m ; cette plongée va jusqu’à environ 850 m. Elle gagne environ 1,2 m de profondeur par seconde et parcourt environ 1,45 m par seconde le long de sa pente. Elle bat de la queue presque sans arrêt et ne glisse que sur environ 5 % de la descente. Dans les 100 premiers mètres, l’air de son corps la pousse vers le haut : elle doit donc nager sans relâche. Selon des données de balises en accès libre, un coup de queue dure environ 5 secondes.",
+      "p4": "Chaque tranche de 10 m de descente ajoute une <strong>atmosphère</strong> de pression, la poussée que tout le ciel exerce sur vous à la surface. À 500 m, la pression est d’environ 50 atmosphères, et à 1 000 m d’environ 100. L’air de ses poumons se comprime : il n’en reste que la moitié à 10 m, et un onzième à 100 m. Là-bas, ses poumons ne sont pas vides, mais écrasés.",
+      "p5": "Sa cage thoracique peut se replier à mesure que l’air diminue. Chez d’autres mammifères plongeurs, l’air est chassé des alvéoles vers des voies aériennes rigides, ce qui empêche l’azote de passer dans le sang. Personne ne l’a mesuré chez un cachalot, pas plus que la profondeur à laquelle ses poumons commencent à se replier. Faites glisser le curseur sur les 100 premiers mètres. La lumière montrée est celle d’une eau tropicale claire."
+    },
+    "dark": {
+      "title": "Dans le noir",
+      "p1": "Maintenant, la lumière disparaît. La <strong>zone ensoleillée</strong> descend jusqu’à environ 200 m, la <strong>zone crépusculaire</strong> va de 200 à 1 000 m et la <strong>zone de minuit</strong> s’étend en dessous. Dans une eau tropicale claire, il reste environ 1 % de la lumière du jour à 100 m, presque rien à 200 m, et à 1 000 m rien que l’on puisse voir. Le rouge disparaît en premier, le bleu va le plus loin. Ici, l’essentiel de la lumière est produit par des animaux.",
+      "p2": "Il ne reste presque plus de lumière pour ses yeux. Une minute ou deux après avoir levé la queue, elle se met à cliquer et explore le noir avec le son. Elle restera sous l’eau environ 45 minutes en tout, en vivant sur ses réserves d’oxygène, dont environ 90 % sont dans le sang et les muscles.",
+      "p3": "Personne n’a jamais enregistré le rythme cardiaque d’un cachalot en plongée. Chez une baleine bleue munie d’une balise, le cœur est tombé entre 4 et 8 battements par minute, voire à 2. Les cachalots font peut-être la même chose.",
+      "p4": "Des scientifiques ont étudié 16 squelettes de cachalots, de baleineaux à adultes. Ils y ont trouvé des lésions des os, plus graves chez les grands animaux, et jugent que la cause la plus probable est la maladie de décompression, l’accident de plongée. Seuls les baleineaux avaient des os d’apparence normale. Une cage thoracique qui se replie aide donc peut-être, mais elle ne protège pas complètement. Utilisez les boutons pour essayer trois profondeurs."
+    },
+    "nose": {
+      "title": "Une voix dans le nez",
+      "p1": "Passez la vue du corps sur Organes. Une grande partie de sa tête est en fait un nez : les parties qui produisent le son occupent environ un quart à un tiers de sa longueur. Le conduit nasal droit sert à produire le son et se ferme du côté des poumons. Le gauche est la voie respiratoire et débouche sur l’évent. On ne sait pas pourquoi les rôles sont répartis ainsi.",
+      "p2": "À l’avant se trouve une seule paire de <strong>lèvres phoniques</strong>, aussi appelées « museau de singe ». Ce sont elles qui produisent le son, alors que les autres baleines à dents en ont deux paires. Derrière elles vient l’<strong>organe à spermaceti</strong>, un long réservoir d’huile. Tout au fond, contre le crâne, il y a un <strong>sac d’air</strong>. Sous l’organe, le <strong>junk</strong> est de l’huile répartie en petits compartiments séparés par du cartilage. Un second sac d’air se trouve tout à l’avant.",
+      "p3": "Appuyez sur les étapes pour suivre un clic dans sa tête. Les chercheurs pensent que le clic suit ce trajet, mais tous les détails ne sont pas prouvés. Sur le côté, on n’entend pas une seule impulsion mais une courte série, espacée de 2 à 8 millisecondes, car le clic rebondit à l’intérieur de la tête.",
+      "p4": "Le clic est le son le plus fort que l’on connaisse chez un animal, jusqu’à 236 décibels sur l’échelle utilisée pour les sons sous l’eau. Ne comparez pas ce nombre à un son dans l’air : les deux échelles n’ont pas le même point de départ. Droit devant, le clic est une seule impulsion nette, qui dure environ un dix-millième de seconde.",
+      "p5": "À quoi d’autre sert cette huile ? Certains scientifiques ont avancé qu’elle servirait de réservoir de flottaison, ou de bélier dans les combats entre mâles. Ces deux idées sont contestées et aucune n’est tranchée. Son rôle dans le son est le mieux établi."
+    },
+    "hunt": {
+      "title": "La chasse",
+      "p1": "Elle clique depuis le début de la descente, environ une fois par seconde, parfois deux. Chaque clic part, heurte ce qui se trouve devant et revient sous forme d’<strong>écho</strong>. Repérer les choses grâce à leurs échos, c’est ce qu’on appelle l’<strong>écholocation</strong>. Dans l’eau de mer, le son file à environ 1 500 m par seconde. L’écho d’un calmar situé à 500 m met donc 0,67 seconde à revenir.",
+      "p2": "Elle chasse ici pendant environ 28 minutes, soit environ 60 % de sa plongée. Faites glisser la distance vers le bas : le délai de l’écho raccourcit, 0,13 seconde à 100 m, 13 millisecondes à 10 m. Personne n’a jamais mesuré à quelle distance elle entend un calmar. Quelques centaines de mètres, c’est la meilleure estimation.",
+      "p3": "En se rapprochant, elle accélère ses clics jusqu’à former une <strong>rafale</strong>. Faites glisser le curseur vers le bas pour voir où elle commence : à environ 9 m du calmar. L’intervalle entre deux clics tombe entre 10 et 20 millisecondes, soit de 50 à 100 clics par seconde, ce qui se rapproche des 12 millisecondes qu’un écho met à revenir de 9 m. Une rafale typique dure environ 9 secondes. Ses clics sont de 20 à 40 décibels plus faibles que les clics habituels : elle n’assomme donc pas le calmar avec le son.",
+      "p4": "De temps en temps, elle roule sur le côté, jusqu’à environ 110 degrés, sans aller jusqu’à se mettre sur le dos. À la fin, sa tête a un sursaut, probablement quand la mâchoire se referme, et le calmar a disparu. Personne n’a vu comment elle l’attrape, et les calmars avalés ne portent le plus souvent aucune trace de dents. La plupart mesurent moins de 1 m et pèsent quelques kilos.",
+      "p5": "Elle a besoin d’environ 3 % de son poids par jour, soit à peu près 450 kg pour une femelle de 15 tonnes. Une plongée compte environ 15 à 25 rafales, et elle fait environ 20 plongées par jour : cela représente des centaines de calmars. Activez le son pour entendre des clics enregistrés, un pour chaque anneau qui sort de sa tête, au rythme du modèle, ainsi qu’une rafale enregistrée. Le souffle et l’eau sont recréés par ordinateur."
+    },
+    "ascent": {
+      "title": "La remontée",
+      "p1": "La dernière poursuite s’est terminée il y a quatre minutes, et les clics se sont arrêtés il y a deux minutes. Elle se trouve à environ 330 m de profondeur, à mi-chemin de la surface. La remontée dure environ 8 minutes, à environ 1,4 m par seconde. Sur les 100 derniers mètres, l’air de ses poumons se dilate et la porte vers le haut : elle bat de la queue, puis se laisse glisser. Près de 40 % de la remontée se fait en glissant, contre presque rien à la descente.",
+      "p2": "Écoutez. Pendant les 6 dernières minutes environ, elle ne fait aucun bruit. Personne ne sait pourquoi elle se tait : les balises montrent le silence, pas sa raison. Puis la lumière grandit au-dessus d’elle, jusqu’à ce que deux formes se dessinent dans la tache claire de la surface. Ce sont son baleineau et la nounou.",
+      "p3": "Ce baleineau est tout petit, de la taille d’un nouveau-né, et reste donc près de la surface. Des baleineaux plus âgés, dans leur première année, ont plongé à 285, 337 et 662 m, en cliquant. Quand elle émerge, vous entendez une autre coda, puis elle souffle. Pendant qu’elle était sous l’eau, sa famille a dérivé d’environ 2,4 km.",
+      "p4": "Voilà pour une plongée. Elle en fait environ 20 par jour et passe plus de 70 % de son temps dans ces cycles. La chasse a fait chuter le nombre de cachalots jusqu’à son interdiction en 1986, et l’Union internationale pour la conservation de la nature les classe toujours parmi les espèces vulnérables. Une grande partie de la plongée n’a jamais été mesurée : le cœur, l’endroit où les poumons se replient, la distance à laquelle elle entend un calmar.",
+      "p5": "Quelques éléments sont dessinés, pas mesurés. Les 18 poursuites se déroulent toutes de la même façon, et les côtes se replient entre 30 et 100 m. Les coups de queue pendant la chasse sont un choix du modèle, car les données sur les coups de queue viennent presque toutes de la remontée. Le cœur et les poumons sont placés là où les baleines de cette taille les ont en général. Les anneaux sont volontairement lents, le calmar mesure environ 1 m avec ses bras, et le baleineau a la taille d’un nouveau-né."
+    }
+  }
+}

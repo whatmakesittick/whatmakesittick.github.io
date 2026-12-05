@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "title": "Como o cachalote mergulha fundo e caça no escuro",
+    "eyebrow": "Biologia, som e física",
+    "tagline": "Uma mãe, um mergulho de 45 minutos: pressão enorme, nenhuma luz e o som mais forte que um animal já produziu, até onde se sabe.",
+    "description": "Acompanhe um mergulho de 45 minutos de uma fêmea de cachalote: como ela segura o fôlego, aguenta a pressão e caça lulas pelo som no escuro.",
+    "summary": "As últimas respirações, a descida inclinada, o aperto da pressão, o escuro, o estalo no nariz, a caça pelo eco e a subida em silêncio.",
+    "socialAlt": "Um cachalote visto de lado em águas azul-escuras, com o filhote perto da superfície clara, ao lado do título Como o cachalote mergulha fundo e caça no escuro"
+  },
+  "stage": {
+    "label": "Modelo interativo do cachalote",
+    "gauge": "Profundidade, pressão e som em tempo real"
+  },
+  "timeline": {
+    "label": "Relógio",
+    "phases": "Ir para uma parte do mergulho",
+    "value": "{{clock}}",
+    "during": "{{clock}} no relógio do mergulho: {{phase}}",
+    "speed": "Reprodução",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "Os 54 minutos inteiros em {{minutes}} minutos",
+    "phase": {
+      "breathe": "Na superfície",
+      "descend": "Descendo",
+      "hunt": "Caçando",
+      "ascend": "Subindo"
+    },
+    "jump": {
+      "breathe": "Ir para as últimas respirações na superfície",
+      "descend": "Ir para a cauda no ar e a descida inclinada",
+      "hunt": "Ir para o começo da caça",
+      "ascend": "Ir para a subida"
+    }
+  },
+  "controls": {
+    "label": "Controles do modelo",
+    "body": "Vista do corpo",
+    "groups": {
+      "body": "Vista do corpo",
+      "oxygen": "Comparar as reservas de oxigênio"
+    },
+    "bodyOptions": {
+      "skin": "Pele",
+      "organs": "Órgãos",
+      "bones": "Ossos"
+    },
+    "oxygenOptions": {
+      "whale": "Cachalote",
+      "human": "Pessoa"
+    },
+    "views": {
+      "labels": {
+        "name": "Rótulos",
+        "short": "Rótulos",
+        "hint": "Rótulos das partes (L)"
+      },
+      "pulses": {
+        "name": "Anéis de estalos",
+        "short": "Anéis",
+        "hint": "Mostrar estalos e ecos como anéis (P)"
+      },
+      "sound": {
+        "name": "Som",
+        "short": "Som",
+        "hint": "Ouvir estalos gravados, um zumbido e uma coda, além de um sopro e da água feitos no computador (S)"
+      }
+    }
+  },
+  "readouts": {
+    "depth": "Profundidade",
+    "pressure": "Pressão",
+    "air": "Ar nos pulmões",
+    "diveTime": "Tempo de mergulho",
+    "sound": "Estalos"
+  },
+  "soundStates": {
+    "silent": "Silêncio",
+    "clicks": "Estalos",
+    "buzz": "Zumbido"
+  },
+  "units": {
+    "meters": "{{value}} m",
+    "atm": "{{value}} atm",
+    "percent": "{{value}} %",
+    "mlPerKg": "{{value}} ml por kg",
+    "minutesSeconds": "{{minutes}}:{{seconds}}",
+    "seconds": "{{value}} s",
+    "milliseconds": "{{value}} ms"
+  },
+  "profile": {
+    "label": "Perfil do mergulho: ela está a {{depth}} m, {{minutes}} minutos depois do início do ciclo",
+    "zones": {
+      "sunlight": "Zona fótica",
+      "twilight": "Zona crepuscular",
+      "midnight": "Zona da meia-noite"
+    },
+    "axisDepth": "Profundidade (m)",
+    "axisTime": "Minutos desde o início do ciclo"
+  },
+  "parts": {
+    "flukes": "Nadadeira caudal",
+    "flippers": "Nadadeiras",
+    "blowhole": "Espiráculo",
+    "lowerJaw": "Mandíbula",
+    "eye": "Olho",
+    "spermacetiOrgan": "Órgão do espermacete",
+    "junk": "Junk",
+    "phonicLips": "Lábios fônicos",
+    "airSacs": "Sacos de ar",
+    "skull": "Crânio",
+    "lungs": "Pulmões",
+    "ribcage": "Caixa torácica",
+    "heart": "Coração",
+    "spine": "Coluna",
+    "calf": "Filhote",
+    "babysitter": "Babá",
+    "squid": "Lula"
+  },
+  "chapters": {
+    "breath": {
+      "groupLabel": "Comparar as reservas de oxigênio",
+      "lungs": "Nos pulmões",
+      "blood": "No sangue",
+      "muscle": "Nos músculos",
+      "perKg": "Oxigênio por kg"
+    },
+    "descent": {
+      "probeLabel": "Testar a profundidade",
+      "pressure": "Pressão",
+      "air": "Ar que sobra nos pulmões",
+      "light": "Luz do dia que sobra"
+    },
+    "dark": {
+      "groupLabel": "Escolha uma profundidade",
+      "depth": "Profundidade",
+      "pressure": "Pressão",
+      "air": "Ar que sobra nos pulmões",
+      "marks": {
+        "freediver": "Recorde humano, 253 m",
+        "tower": "Burj Khalifa, 828 m",
+        "deepest": "O ponto mais fundo, 850 m"
+      }
+    },
+    "nose": {
+      "groupLabel": "Siga um estalo",
+      "steps": {
+        "lips": "1. Lábios",
+        "back": "2. Para trás",
+        "bounce": "3. Reflexo",
+        "forward": "4. Para a frente",
+        "out": "5. Saída"
+      },
+      "captions": {
+        "lips": "O ar é empurrado através dos lábios fônicos, na frente do órgão do espermacete. Isso cria um pulso curto de som.",
+        "back": "O pulso corre para trás, pelo óleo do órgão do espermacete, em direção ao crânio.",
+        "bounce": "Lá no fundo, o saco de ar encostado no crânio funciona como um espelho. O pulso bate nele e volta.",
+        "forward": "Ele corre para a frente de novo, agora pelo junk, as câmaras de óleo abaixo do órgão.",
+        "out": "Ele sai da cabeça como um único estalo seco, apontado para a frente. De lado, você ouve uma fileira curta de pulsos, de 2 a 8 milissegundos de distância um do outro, porque o estalo ecoa dentro da cabeça dela."
+      }
+    },
+    "hunt": {
+      "rangeLabel": "Distância até a lula",
+      "delay": "O eco volta em",
+      "gap": "Próximo estalo em",
+      "mode": "Padrão de estalos",
+      "modeUsual": "Constante",
+      "modeBuzz": "Zumbido"
+    }
+  },
+  "sections": {
+    "breath": {
+      "title": "As últimas respirações",
+      "p1": "Conheça uma fêmea de cachalote, com cerca de 12 m de comprimento e cerca de 15 toneladas. Ela flutua na superfície, com o dorso um pouco para fora da água. Perto dela estão o filhote pequeno e outra adulta da família, a <strong>babá</strong>. Este mergulho é inventado, montado com o que as etiquetas em cachalotes de verdade já mediram. A reprodução está acelerada, mas as batidas de cauda mantêm o ritmo real.",
+      "p2": "Os cachalotes vivem em grupos de família de cerca de 7 a 12 animais. Enquanto as mães mergulham, outros membros da família costumam ficar de olho nos filhotes na superfície. Os pesquisadores acham que esse pode ser um dos principais motivos de as fêmeas andarem juntas. O filhote mama por pelo menos dois anos.",
+      "p3": "Ela solta o ar pelo <strong>espiráculo</strong>, uma única narina na frente da cabeça, do lado esquerdo. O <strong>sopro</strong> é um jato de borrifos em forma de arbusto, que sai inclinado para a frente e para a esquerda, com cerca de 2 a 5 m de altura. Em uma área de estudo, os cachalotes soltaram cerca de 40 sopros em cerca de 9 minutos, um a cada 13 segundos, mais ou menos.",
+      "p4": "Os pulmões guardam só cerca de um décimo do oxigênio. A maior parte está no sangue, cerca de 58 %, e nos músculos, cerca de 34 %. Por quilo, o cachalote guarda cerca de 4 vezes mais que uma pessoa. Esses valores vêm de um modelo, e os da pessoa são aproximados. Aperte os botões para comparar.",
+      "p5": "Daqui a pouco ela sai para um mergulho de cerca de 45 minutos. O filhote fica aqui em cima. Ela respira uma última vez."
+    },
+    "descent": {
+      "title": "Descendo",
+      "p1": "Depois da última respirada, ela arqueia o corpo, ergue a <strong>nadadeira caudal</strong> (as duas metades largas da cauda) para fora da água e desliza para baixo. É a <strong>cauda no ar</strong>, e o mergulho começa. Ela não cai reto: desce inclinada, de cabeça, em um ângulo de cerca de 50 a 60 graus. A descida leva cerca de 9 minutos.",
+      "p2": "Se o Som estiver ligado, você ouve agora uma <strong>coda</strong>: um padrão curto de estalos. As baleias de um mesmo clã têm os mesmos padrões. Já se gravaram codas no começo de mergulhos fundos e quando as baleias se encontram na superfície. A página toca uma aqui e outra quando ela volta.",
+      "p3": "A maioria dos cachalotes chega a 650 a 1000 m, e este mergulho vai a cerca de 850 m. Ela ganha cerca de 1,2 m de profundidade por segundo e nada cerca de 1,45 m por segundo ao longo do caminho inclinado. Bate a cauda quase sem parar e só desliza em cerca de 5 % da descida. Nos 100 m de cima, o ar no corpo a empurra para cima, e por isso ela tem de continuar remando. Segundo dados abertos de etiquetas, cada batida de cauda dura cerca de 5 segundos.",
+      "p4": "A cada 10 m de descida, a pressão sobe uma <strong>atmosfera</strong>, o peso de todo o ar sobre a sua cabeça na superfície. A 500 m a pressão é de cerca de 50 atmosferas, e a 1000 m, de cerca de 100. O ar dos pulmões é espremido: sobra metade a 10 m e 1/11 a 100 m. Lá embaixo os pulmões não estão vazios. Estão espremidos.",
+      "p5": "A caixa torácica pode se dobrar para dentro conforme o ar diminui. Em outros mamíferos mergulhadores, o ar é empurrado dos alvéolos para vias aéreas rígidas, o que mantém o nitrogênio longe do sangue. Ninguém mediu isso em um cachalote, nem a profundidade em que os pulmões começam a se dobrar. Arraste o controle pelos primeiros 100 m. A luz mostrada é a de águas tropicais claras."
+    },
+    "dark": {
+      "title": "Para dentro do escuro",
+      "p1": "Agora a luz some. A <strong>zona fótica</strong>, a das águas com luz do sol, vai até cerca de 200 m. A <strong>zona crepuscular</strong> vai de 200 a 1000 m, e a <strong>zona da meia-noite</strong> fica abaixo. A 100 m sobra cerca de 1 % da luz do dia, em águas tropicais claras. A 200 m sobra quase nada, e a 1000 m nenhuma que você consiga ver. O vermelho some primeiro, e o azul chega mais fundo. Aqui embaixo, quase toda a luz vem dos próprios animais.",
+      "p2": "Quase não sobra luz para os olhos. Um ou dois minutos depois da cauda no ar, ela começa a estalar e explora o escuro com o som. Ao todo, fica cerca de 45 minutos lá embaixo, vivendo do oxigênio guardado, do qual cerca de nove décimos estão no sangue e nos músculos.",
+      "p3": "Ninguém nunca registrou o coração de um cachalote mergulhando. O coração de uma baleia-azul com etiqueta desacelerou para 4 a 8 batidas por minuto nos mergulhos, e chegou a 2. Baleias do porte dela podem fazer algo parecido.",
+      "p4": "Cientistas estudaram 16 esqueletos de cachalote, de filhotes a adultos. Acharam danos nos ossos, piores nas baleias maiores, e concluíram que a causa mais provável era a doença da descompressão. Só os filhotes pareciam normais. Ou seja, uma caixa torácica que se dobra pode ajudar, mas não protege por completo. Use os botões para testar três profundidades."
+    },
+    "nose": {
+      "title": "Uma voz no nariz",
+      "p1": "Mude a vista do corpo para Órgãos. Boa parte da cabeça é nariz: as partes que fazem o som ocupam de um quarto a um terço do comprimento do corpo. A passagem nasal direita faz o som e é fechada para os pulmões, enquanto a esquerda é a via aérea e termina no espiráculo. Não se sabe por que é assim, e não ao contrário.",
+      "p2": "Na frente fica um único par de <strong>lábios fônicos</strong>, os lábios que fazem o som. As outras baleias com dentes têm dois pares. Atrás deles fica o <strong>órgão do espermacete</strong>, uma longa caixa de óleo. Encostado no crânio, lá no fundo, está um <strong>saco de ar</strong>. Abaixo do órgão fica o <strong>junk</strong>, óleo em pequenas câmaras separadas por cartilagem. Um segundo saco de ar fica bem na frente.",
+      "p3": "Aperte os passos para seguir um estalo pela cabeça. Os pesquisadores acham que o caminho é este, mas nem todo detalhe está provado. De lado, você ouve não um pulso, mas uma fileira curta, com 2 a 8 milissegundos entre um pulso e outro, porque o estalo vai e volta dentro da cabeça.",
+      "p4": "O estalo é o som mais forte que um animal já produziu, até onde se sabe: até 236 decibéis, na escala usada para o som na água. Não compare esse número com nenhum som no ar, porque as duas escalas partem de pontos diferentes. Bem na frente, o estalo é um único pulso seco, que dura cerca de um décimo de milésimo de segundo.",
+      "p5": "Para que mais serve esse óleo? Alguns cientistas propuseram que ele funciona como um tanque de flutuação, ou como aríete nas brigas entre machos. As duas ideias são contestadas, e nenhuma está resolvida. A função no som é a mais bem apoiada pelas provas."
+    },
+    "hunt": {
+      "title": "A caça",
+      "p1": "Ela estala desde a descida, cerca de uma vez por segundo, às vezes duas. Cada estalo sai disparado, bate no que estiver à frente e volta como um <strong>eco</strong>. Achar as coisas pelos ecos se chama <strong>ecolocalização</strong>. O som viaja na água do mar a cerca de 1500 m por segundo. Por isso, o eco de uma lula a 500 m leva 0,67 segundo para voltar.",
+      "p2": "Aqui ela caça por cerca de 28 minutos, ou cerca de 60 % do mergulho. Diminua a distância e veja o atraso do eco encolher: 0,13 segundo a 100 m, 13 milissegundos a 10 m. Ninguém nunca mediu até onde ela consegue ouvir uma lula. Algumas centenas de metros é o melhor palpite.",
+      "p3": "Quando ela se aproxima, os estalos aceleram e viram um <strong>zumbido</strong>. Diminua a distância para ver onde ele começa: a cerca de 9 m da lula. O intervalo encolhe para algo entre 10 e 20 milissegundos, ou seja, de 50 a 100 estalos por segundo, perto dos 12 milissegundos que o eco leva para voltar de 9 m. Um zumbido típico dura cerca de 9 segundos. Os estalos do zumbido são de 20 a 40 decibéis mais fracos que os comuns, então ela não atordoa a lula com o som.",
+      "p4": "De vez em quando ela rola de lado, até cerca de 110 graus, sem ficar de cabeça para baixo. No fim, a cabeça dá um tranco, provavelmente quando a mandíbula se fecha, e a lula some. Ninguém viu como ela a pega, e as lulas engolidas quase nunca têm marca de dente. A maioria das lulas tem menos de 1 m e pesa alguns quilos.",
+      "p5": "Ela precisa de cerca de 3 % do próprio peso por dia, mais ou menos 450 kg para uma fêmea de 15 toneladas. Cada mergulho tem de 15 a 25 zumbidos, e ela faz cerca de 20 mergulhos por dia. São centenas de lulas. Ligue o Som para ouvir estalos gravados, um para cada anel que sai da cabeça, no ritmo do modelo, e um zumbido gravado. O sopro e a água são feitos pelo computador."
+    },
+    "ascent": {
+      "title": "A subida",
+      "p1": "A última perseguição terminou há quatro minutos, e os estalos pararam há dois. Ela está a cerca de 330 m, na metade da subida, que leva cerca de 8 minutos, a cerca de 1,4 m por segundo. Nos 100 m de cima, o ar dos pulmões se expande e a empurra para cima, então ela bate a cauda e depois desliza. Cerca de 40 % da subida é de deslize, contra quase nada na descida.",
+      "p2": "Escute. Nos últimos 6 minutos do mergulho, mais ou menos, ela não faz som nenhum. Ninguém sabe por que fica em silêncio: as etiquetas mostram o silêncio, não o motivo. Depois a luz cresce lá em cima, até que duas formas aparecem na mancha clara da superfície. São o filhote e a babá.",
+      "p3": "Este filhote é pequeno, do tamanho de um recém-nascido, e por isso fica perto da superfície. Filhotes mais velhos, no primeiro ano, já mergulharam a 285, 337 e 662 m, e estalaram. Quando ela chega à superfície, você ouve outra coda, e depois ela sopra. Enquanto ela estava lá embaixo, o grupo se deslocou cerca de 2,4 km.",
+      "p4": "Esse foi um mergulho. Ela faz cerca de 20 por dia e passa mais de 70 % do tempo nesses ciclos. A caça às baleias reduziu o número de cachalotes até ser proibida em 1986, e a União Internacional para a Conservação da Natureza ainda os classifica como Vulneráveis. Muito de um mergulho nunca foi medido: o coração, o ponto em que os pulmões se dobram, a distância a que ela ouve uma lula.",
+      "p5": "Algumas coisas aqui são desenhadas, não medidas. Todas as 18 perseguições são desenhadas iguais, e as costelas se dobram entre 30 e 100 m. As batidas de cauda durante a caça são escolha do modelo, já que os dados vêm quase todos da subida. O coração e os pulmões ficam onde costumam ficar nas baleias do mesmo porte. Os anéis são desenhados lentos, a lula tem cerca de 1 m, contando os braços, e o filhote tem o tamanho de um recém-nascido."
+    }
+  }
+}
