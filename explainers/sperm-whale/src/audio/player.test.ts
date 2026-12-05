@@ -3,9 +3,11 @@ import {
   BED_DEEP,
   BED_SHALLOW,
   BUZZ_LOOP_PERIOD_S,
+  SUSPEND_DELAY_S,
   bedSettings,
   createWhalePlayer,
 } from './player';
+import type { MusicInput } from './music';
 import type { Mix, SoundDocument } from './player';
 import { SLICE_SECONDS } from './sprite';
 
@@ -104,10 +106,17 @@ function fakeRoot(): SoundDocument {
 }
 
 const FILE_BUFFERS = { clicks: { id: 'clicks' }, coda: { id: 'coda' }, buzz: { id: 'buzz' } };
-const RUNNING: Mix = { active: true, buzz: false, daylight: 1 };
+const RUNNING: Mix = { active: true, buzz: false, daylight: 1, music: null };
+
+const INPUT: MusicInput = { phase: 'hunt', depthM: 800, sound: 'clicks' };
+
+function fakeBed() {
+  return { follow: vi.fn(), stop: vi.fn(), dispose: vi.fn() };
+}
 
 async function ready(
   load = async (_: unknown, file: keyof typeof FILE_BUFFERS) => FILE_BUFFERS[file],
+  bed = fakeBed(),
 ) {
   const context = new FakeContext();
   const root = fakeRoot();
@@ -115,6 +124,7 @@ async function ready(
     createContext: () => context as unknown as AudioContext,
     root,
     load: load as never,
+    createMusicBed: () => bed,
   });
   player.on();
   await vi.waitFor(() => expect(load).toBeDefined());
@@ -202,6 +212,19 @@ describe('whale player', () => {
     expect(segments()).toHaveLength(count);
   });
 
+  it('plays the music only while active and disposes it', async () => {
+    const bed = fakeBed();
+    const { player } = await ready(undefined, bed);
+    player.follow({ ...RUNNING, music: INPUT });
+    expect(bed.follow).toHaveBeenCalledWith(INPUT);
+    player.follow({ ...RUNNING, active: false, music: INPUT });
+    expect(bed.stop).toHaveBeenCalledTimes(1);
+    player.follow(RUNNING);
+    expect(bed.follow).toHaveBeenCalledTimes(1);
+    player.dispose();
+    expect(bed.dispose).toHaveBeenCalledTimes(1);
+  });
+
   it('fires a blow only while wanted', async () => {
     const { context, player } = await ready();
     const before = context.sources.length;
@@ -217,7 +240,7 @@ describe('whale player', () => {
     const { context, root, player } = await ready();
     player.follow(RUNNING);
     player.off();
-    await vi.advanceTimersByTimeAsync(500);
+    await vi.advanceTimersByTimeAsync(SUSPEND_DELAY_S * 1000);
     expect(context.suspend).toHaveBeenCalled();
     player.dispose();
     expect(context.close).toHaveBeenCalled();
