@@ -245,6 +245,7 @@ const float AIR_SUN_SIDE = 0.25;
 const float OVERHEAD_WET = 0.25;
 const float OVERHEAD_SHEEN = 0.45;
 const float TOP_SHEEN = 0.12;
+const float SUNWARD_SHEEN = 0.45;
 const float FIN_AIR_SHEEN = 0.85;
 const vec3 GLASS_RIM_COLOR = vec3(0.7, 0.86, 1.0);
 
@@ -334,7 +335,8 @@ vec3 shade(vec3 albedo, vec3 n, float gloss, float eye, float level, float fin) 
   vec3 mirrored = min(waterColor(bounce), vec3(WATER_SHEEN_CAP));
   if (above > 0.0) {
     vec3 seaFromAir = waterColor(refract(bounce, vec3(0.0, 1.0, 0.0), 0.75)) * AIR_DEEP_SHARE;
-    mirrored = mix(mirrored, mix(seaFromAir, skyColor(bounce), smoothstep(-0.05, 0.05, bounce.y)), above);
+    vec3 skyLit = skyColor(bounce) * mix(1.0, SUNWARD_SHEEN, smoothstep(0.0, 0.8, dot(bounce, uSunAir)));
+    mirrored = mix(mirrored, mix(seaFromAir, skyLit, smoothstep(-0.05, 0.05, bounce.y)), above);
   }
   lit += mirrored * mix(fresnel, 0.12 * (1.0 - FIN_AIR_SHEEN * fin) + 0.88 * fresnel, above) * mix(0.05, 0.22, gloss) * mix(1.0, 1.4, above) * mix(1.0, OVERHEAD_SHEEN, overhead);
   lit += skyColor(bounce) * smoothstep(0.985, 0.998, n.y) * overhead * TOP_SHEEN;
