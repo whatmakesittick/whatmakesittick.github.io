@@ -137,7 +137,7 @@ function radiusGrid(
 ): RadiusGrid {
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new BufferAttribute(positions, AXES));
-  geometry.setIndex(new BufferAttribute(indices, 1));
+  geometry.setIndex(new BufferAttribute(indices.slice(), 1));
   const margin = KERNEL_SIGMAS * settings.humpSigmaM;
   const xs = spaced(
     lengthM / 2 - settings.endShare * lengthM - margin,
