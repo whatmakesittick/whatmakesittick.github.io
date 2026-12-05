@@ -1,4 +1,4 @@
-import { Color, ShaderMaterial } from 'three';
+import { Color, ShaderMaterial, Vector2 } from 'three';
 import type { BodyId } from '../../../../ids';
 import type { WaterLightUniforms } from '../../sea/waterLight';
 import { SKIN_FRAGMENT, SKIN_VERTEX } from './skinShader';
@@ -12,17 +12,21 @@ export interface SkinLook {
   readonly wrinkles: number;
   readonly headEndShare: number;
   readonly mouthEndShare: number;
+  readonly eyeSpotM: readonly [along: number, around: number];
 }
 
+const GLASS_LEVELS: Record<BodyId, number> = { skin: 0, organs: 1, bones: 2 };
+
 export const ADULT_SKIN: SkinLook = {
-  slate: '#3b3d40',
-  brown: '#54473b',
-  pale: '#a9adad',
+  slate: '#47494d',
+  brown: '#5c4e42',
+  pale: '#959b9c',
   white: '#e8e6df',
   scars: 1,
   wrinkles: 1,
   headEndShare: 0.274,
   mouthEndShare: 0.162,
+  eyeSpotM: [2.58, 0.9],
 };
 
 export const CALF_SKIN: SkinLook = {
@@ -32,6 +36,7 @@ export const CALF_SKIN: SkinLook = {
   wrinkles: 0.8,
   headEndShare: 0.255,
   mouthEndShare: 0.15,
+  eyeSpotM: [0.86, 0.3],
 };
 
 export class SkinMaterial extends ShaderMaterial {
@@ -52,6 +57,8 @@ export class SkinMaterial extends ShaderMaterial {
         uHeadEnd: { value: look.headEndShare },
         uMouthEnd: { value: look.mouthEndShare },
         uEye: { value: eye ? 1 : 0 },
+        uEyeSpot: { value: new Vector2(...look.eyeSpotM) },
+        uGlass: { value: 0 },
       },
       vertexShader: SKIN_VERTEX,
       fragmentShader: SKIN_FRAGMENT,
@@ -60,6 +67,13 @@ export class SkinMaterial extends ShaderMaterial {
   }
 
   setView(view: BodyId): void {
-    this.visible = view !== 'bones';
+    const glass = GLASS_LEVELS[view];
+    this.uniforms.uGlass.value = glass;
+    this.transparent = glass > 0;
+    this.depthWrite = glass === 0;
+  }
+
+  setEyeSpot(alongM: number, aroundM: number): void {
+    this.uniforms.uEyeSpot.value.set(alongM, aroundM);
   }
 }
