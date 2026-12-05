@@ -20,3 +20,14 @@ licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
 `explainers/running-form/src/model/gaitData.ts` is generated from this data by `scripts/running-form/gait-data.ts`. The
 curves were changed: they were averaged over the runners, refitted with six harmonics and rounded.
+
+## Sperm whale interior model
+
+"sperm whale interior" by Exmoor beast, https://sketchfab.com/3d-models/sperm-whale-interior-1361795d2b7d4338a253bb91d6d77b14,
+licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+`explainers/sperm-whale/src/scene/parts/whale/whaleMesh.data.ts` is generated from the skin and eye meshes of this model
+by `scripts/sperm-whale-mesh/build.ts`. The meshes were changed: duplicate vertices were welded, the body was straightened
+to the calmest frame of its swim cycle, scaled to a 12 m female, the head was shortened toward 27.4 % of the length with the
+eye moved forward, the body sections were slimmed to a 14.6 m3 volume, spine chain weights were fitted to the swim cycle,
+and the positions were quantised to 1 mm. The swim cycle itself is not shipped.
