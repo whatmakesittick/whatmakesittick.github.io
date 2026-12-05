@@ -17,11 +17,15 @@ interface Lead {
   upM: number;
 }
 
-interface ViewSpec {
+interface Framing {
   regions: readonly RegionId[];
   frame: Frame;
   margin: number;
   lead?: Lead;
+}
+
+interface ViewSpec extends Framing {
+  tall?: Partial<Framing>;
   nearSurfaceM?: number;
   nearSurfaceFrame?: Frame;
   nearSurfaceMargin?: number;
@@ -36,6 +40,7 @@ export const VIEW_SPECS: Readonly<Record<CameraView, ViewSpec>> = {
     frame: [0.35, 0.2, -1],
     margin: 0.9,
     lead: { forwardM: 3, upM: 4 },
+    tall: { margin: 1.05 },
   },
   chase: { regions: ['chest'], frame: [-1, 0.35, 0.55], margin: 1.1 },
   wide: { regions: ['whale'], frame: [0.1, -0.25, -1], margin: 1.05 },
@@ -45,6 +50,7 @@ export const VIEW_SPECS: Readonly<Record<CameraView, ViewSpec>> = {
     frame: [0.1, 0.35, -1],
     margin: 0.9,
     lead: { forwardM: 11, upM: 0 },
+    tall: { regions: ['head'], frame: [-0.8, 0.3, -1], margin: 0.9, lead: { forwardM: 7, upM: 0 } },
   },
   below: {
     regions: ['whale'],
@@ -96,12 +102,13 @@ export function createCameraViews(source: ViewSource): Record<CameraView, Custom
     const custom: CustomView = {
       follow: 'heading',
       pose: (slopes) => {
-        const regions = unionOf(source, spec.regions);
+        const framing = slopes.horizontal < slopes.vertical ? { ...spec, ...spec.tall } : spec;
+        const regions = unionOf(source, framing.regions);
         if (!regions) return null;
-        const box = spec.lead ? withLead(regions, source, spec.lead) : regions;
+        const box = framing.lead ? withLead(regions, source, framing.lead) : regions;
         const near = nearSurface(view, source.depthM());
-        const frame = near ? (spec.nearSurfaceFrame ?? spec.frame) : spec.frame;
-        const margin = near ? (spec.nearSurfaceMargin ?? spec.margin) : spec.margin;
+        const frame = near ? (spec.nearSurfaceFrame ?? framing.frame) : framing.frame;
+        const margin = near ? (spec.nearSurfaceMargin ?? framing.margin) : framing.margin;
         return frameBox(box, worldDirection(frame, source.headingRad()), slopes, margin);
       },
     };
