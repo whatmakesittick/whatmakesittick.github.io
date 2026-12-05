@@ -37,7 +37,7 @@ import {
   WEIGHT_ONE,
 } from './config.ts';
 import { chordTilt, rotateSagittal, translateSagittal } from './level.ts';
-import { centroidShare, measureProportions, shareRange, trunkMask } from './measure.ts';
+import { centroidShare, measureProportions, regionsOf, shareRange, trunkMask } from './measure.ts';
 import {
   Blob,
   decodePositionsForCheck,
@@ -159,13 +159,17 @@ async function main(): Promise<void> {
   const chain = createChain(TRUNK_JOINT_SHARES, neutralLine);
   const neutralOf = (mesh: MeshFrames) => mesh.frames[neutral];
   const skinShares = sharesOf(neutralOf(skin), lengthM / 2, lengthM);
-  report('proportions', measureProportions(neutralOf(skin), skinShares, lengthM));
+  report('proportions', measureProportions(neutralOf(skin), skin.indices, skinShares, lengthM));
   meshes.forEach((mesh) => {
     report(`${mesh.id} share range`, shareRange(neutralOf(mesh), lengthM / 2, lengthM));
     report(`${mesh.id} centroid share`, centroidShare(neutralOf(mesh), lengthM / 2, lengthM));
   });
 
-  const members = segmentMembers(chain, skinShares, trunkMask(neutralOf(skin), skinShares));
+  const members = segmentMembers(
+    chain,
+    skinShares,
+    trunkMask(neutralOf(skin), skin.indices, skinShares),
+  );
   const cycle = skin.frames.slice(1).map((frame, k) => ({ frame, line: lines[k + 1] }));
   const skinFits: FrameFit[] = cycle.map(({ frame }) => {
     const pose = fitPose(chain, neutralOf(skin), frame, members);
@@ -220,7 +224,10 @@ async function main(): Promise<void> {
   report('volume m3 before, section factor', [volume, sectionFactor]);
   fitted.forEach(({ positions }) => scaleSections(positions, remappedLine, sectionFactor, lengthM));
   const finalShares = sharesOf(skinFit.positions, lengthM / 2, lengthM);
-  report('reshaped proportions', measureProportions(skinFit.positions, finalShares, lengthM));
+  report(
+    'reshaped proportions',
+    measureProportions(skinFit.positions, skin.indices, finalShares, lengthM),
+  );
   report('reshaped volume m3', meshVolume(skinFit.positions, skin.indices));
   report(
     'reshaped eye share',
@@ -242,6 +249,11 @@ async function main(): Promise<void> {
     blob.add(`${mesh.id}.positions`, 'u8', encoded);
     blob.add(`${mesh.id}.triangles`, 'u8', encodeTriangles(mesh.indices));
     blob.add(`${mesh.id}.coordinates`, 'u16', bodyCoordinates(positions, remappedLine, lengthM));
+    blob.add(
+      `${mesh.id}.regions`,
+      'u8',
+      regionsOf(positions, mesh.indices, sharesOf(positions, lengthM / 2, lengthM)),
+    );
     blob.add(`${mesh.id}.bones`, 'u8', bones);
     blob.add(`${mesh.id}.weights`, 'u8', weights);
     return {

@@ -30,6 +30,7 @@ export interface BodyGeometry {
   readonly coordinates: Float32Array;
   readonly bones: Uint8Array;
   readonly weights: Float32Array;
+  readonly regions: Uint8Array;
 }
 
 export interface WhaleMeshSet {
@@ -126,6 +127,7 @@ function decodePart(
     coordinates: decodeCoordinates(arrays.u16(name('coordinates')), data.coordOne),
     bones: arrays.u8(name('bones')).slice(),
     weights,
+    regions: arrays.u8(name('regions')).slice(),
   };
 }
 
