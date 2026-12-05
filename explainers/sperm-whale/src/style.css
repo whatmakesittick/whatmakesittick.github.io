@@ -1,0 +1,39 @@
+.whale-profile__figure {
+  width: 15rem;
+}
+
+.whale-profile {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  border-radius: 0.25rem;
+}
+
+.whale-profile__curve {
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.whale-profile__dot {
+  fill: var(--text);
+  stroke: var(--bg, #02060c);
+  stroke-width: 1;
+}
+
+.whale-profile__zone {
+  stroke: none;
+}
+
+.whale-profile__label {
+  fill: var(--text);
+  font-size: 6px;
+  opacity: 0.8;
+}
+
+.whale-profile__caption {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
