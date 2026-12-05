@@ -1,4 +1,5 @@
 import { WATER_LIGHT_GLSL } from '../../sea/waterLight';
+import { SUBMERGED_FADE_PER_M, SUBMERGED_MIN_RISE } from './submergedFade';
 
 export const SKIN_VERTEX = /* glsl */ `
 attribute vec2 aBody;
@@ -234,6 +235,11 @@ const float GLASS_EDGE = 0.95;
 const float GLASS_RIM = 1.3;
 const float GLASS_LINE = 0.9;
 const float BONES_GLASS = 0.75;
+const float SUBMERGED_FADE_PER_M = ${SUBMERGED_FADE_PER_M.toFixed(2)};
+const float SUBMERGED_MIN_RISE = ${SUBMERGED_MIN_RISE.toFixed(2)};
+const float AIR_DEEP_SHARE = 0.7;
+const float FIN_AIR_SUN = 0.15;
+const float FIN_AIR_SHEEN = 0.85;
 const vec3 GLASS_RIM_COLOR = vec3(0.7, 0.86, 1.0);
 
 struct Skin {
@@ -294,6 +300,7 @@ vec3 shade(vec3 albedo, vec3 n, float gloss, float eye, float level, float fin) 
   vec3 lightDir = normalize(mix(vec3(0.0, 1.0, 0.0), sunDir, keyShare));
   float light = mix(lightAt(vWorld.y), 1.0, above);
   float wrap = pow(clamp((dot(n, sunDir) + WRAP) / (1.0 + WRAP), 0.0, 1.0), 1.5);
+  wrap *= mix(1.0, FIN_AIR_SUN, fin * above);
   float hemi = pow(0.5 + 0.5 * n.y, TOP_POWER);
   vec2 sunPlane = vWorld.xz - uSunDir.xz / max(uSunDir.y, 0.2) * vWorld.y;
   float caustic = causticAt(sunPlane * 0.9) * uCaustics * max(dot(n, lightDir), 0.0) * (1.0 - above);
@@ -318,7 +325,7 @@ vec3 shade(vec3 albedo, vec3 n, float gloss, float eye, float level, float fin) 
   vec3 bounce = reflect(-view, n);
   vec3 mirrored = min(waterColor(bounce), vec3(WATER_SHEEN_CAP));
   if (above > 0.0) mirrored = mix(mirrored, skyColor(bounce), above);
-  lit += mirrored * mix(fresnel, 0.12 + 0.88 * fresnel, above) * mix(0.05, 0.22, gloss) * mix(1.0, 1.4, above);
+  lit += mirrored * mix(fresnel, 0.12 * (1.0 - FIN_AIR_SHEEN * fin) + 0.88 * fresnel, above) * mix(0.05, 0.22, gloss) * mix(1.0, 1.4, above);
   float rim = pow(1.0 - facing, 3.0) * smoothstep(-0.1, 0.8, n.y) * (1.0 - 0.5 * keyShare) * (1.0 - FLAT_RIM * fin);
   lit += (uTopLight * RIM_TOP + uWaterUp) * rim * RIM_GAIN;
   lit += uLampColor * lampFall * fresnel * 0.25;
@@ -346,7 +353,16 @@ void main() {
   float alpha = uGlass > 0.5 ? glass : 1.0;
   float outline = pow(edge, 3.0) * GLASS_RIM + smoothstep(0.8, 0.97, edge) * GLASS_LINE;
   lit += GLASS_RIM_COLOR * outline * step(0.5, uGlass);
-  gl_FragColor = vec4(throughWaterAt(lit, vWorld, 1.0, level), alpha);
+  vec3 seen = throughWaterAt(lit, vWorld, 1.0, level);
+  float sunk = uAbove * (1.0 - smoothstep(-0.04, 0.04, vWorld.y - level));
+  if (sunk > 0.0) {
+    vec3 ray = normalize(vWorld - cameraPosition);
+    float path = (level - vWorld.y) / max(-ray.y, SUBMERGED_MIN_RISE);
+    float clear = exp(-max(path, 0.0) * SUBMERGED_FADE_PER_M);
+    vec3 deep = waterColor(refract(ray, vec3(0.0, 1.0, 0.0), 0.75)) * AIR_DEEP_SHARE;
+    seen = mix(seen, mix(deep, lit, clear) * vignetteAt(ray), sunk);
+  }
+  gl_FragColor = vec4(seen, alpha);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }
