@@ -7,6 +7,7 @@ import {
   Sphere,
   Vector3,
 } from 'three';
+import type { Material } from 'three';
 import type { PartContext } from '../context';
 import { registered } from '../context';
 import type { WaterLight } from '../sea/waterLight';
@@ -42,38 +43,66 @@ export class Whale {
   private readonly chain: SpineChain;
   private readonly stroke: StrokePose;
   private readonly parts: SkinnedPart[];
+  private readonly context: PartContext;
+  private readonly body = new Group();
+  private readonly joints: Float32Array;
+  private readonly map: (share: number) => number;
+  private readonly sourceLengthM: number;
 
   constructor(context: PartContext, light: WaterLight, mesh: WhaleMeshSet, variant: WhaleVariant) {
     this.root.name = variant.id;
     this.lengthM = variant.lengthM;
-    const map = headRemap(mesh.headShare, variant.headShare);
-    const joints = remapJoints(mesh, map);
-    this.chain = new SpineChain(joints);
-    this.stroke = new StrokePose(variant.stroke, mesh.jointShares.map(map), mesh.lengthM);
-    const scale = variant.lengthM / mesh.lengthM;
-    const body = new Group();
-    body.scale.setScalar(scale);
-    this.root.add(body);
+    this.context = context;
+    this.sourceLengthM = mesh.lengthM;
+    this.map = headRemap(mesh.headShare, variant.headShare);
+    this.joints = remapJoints(mesh, this.map);
+    this.chain = new SpineChain(this.joints);
+    this.stroke = new StrokePose(variant.stroke, mesh.jointShares.map(this.map), mesh.lengthM);
+    this.body.scale.setScalar(variant.lengthM / mesh.lengthM);
+    this.root.add(this.body);
     const skin = registered(context, variant.id, new SkinMaterial(light.uniforms, variant.skin));
     const eye = registered(
       context,
       variant.id,
       new SkinMaterial(light.uniforms, variant.skin, true),
     );
-    this.parts = Object.entries(mesh.parts).map(([id, part]) => {
-      const source = remapGeometry(part, map, mesh.lengthM);
-      const geometry = context.tracker.track(createGeometry(source, joints, mesh.lengthM, scale));
-      const skinned = new Mesh(geometry, id === 'eyes' ? eye : skin);
-      skinned.name = `${variant.id}-${id}`;
-      body.add(skinned);
-      return { source, geometry, mesh: skinned };
-    });
+    this.parts = Object.entries(mesh.parts).map(([id, part]) =>
+      this.skinnedPart(id, part, id === 'eyes' ? eye : skin),
+    );
     this.setPose(0, 0);
+  }
+
+  attach(
+    parts: Readonly<Record<string, BodyGeometry>>,
+    materialOf: (id: string) => Material,
+  ): Mesh[] {
+    const added = Object.entries(parts).map(([id, part]) =>
+      this.skinnedPart(id, part, materialOf(id)),
+    );
+    this.parts.push(...added);
+    this.skinParts();
+    return added.map((part) => part.mesh);
   }
 
   setPose(swimPhase: number, pitchRad: number): void {
     const frame = this.stroke.apply(swimPhase);
     this.chain.pose(frame);
+    this.skinParts();
+    this.root.rotation.z = pitchRad;
+  }
+
+  private skinnedPart(id: string, part: BodyGeometry, material: Material): SkinnedPart {
+    const source = remapGeometry(part, this.map, this.sourceLengthM);
+    const geometry = this.context.tracker.track(
+      createGeometry(source, this.joints, this.sourceLengthM, this.body.scale.x),
+    );
+    const mesh = new Mesh(geometry, material);
+    mesh.name = `${this.root.name}-${id}`;
+    this.body.add(mesh);
+    return { source, geometry, mesh };
+  }
+
+  private skinParts(): void {
     this.parts.forEach(({ source, geometry }) => {
       const position = geometry.getAttribute('position') as BufferAttribute;
       const normal = geometry.getAttribute('normal') as BufferAttribute;
@@ -81,7 +110,6 @@ export class Whale {
       position.needsUpdate = true;
       normal.needsUpdate = true;
     });
-    this.root.rotation.z = pitchRad;
   }
 }
 
