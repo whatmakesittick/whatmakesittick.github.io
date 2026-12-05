@@ -366,7 +366,7 @@ void main() {
   float outline = pow(edge, 3.0) * GLASS_RIM + smoothstep(0.8, 0.97, edge) * GLASS_LINE;
   lit += GLASS_RIM_COLOR * outline * step(0.5, uGlass);
   vec3 seen = throughWaterAt(lit, vWorld, 1.0, level);
-  float sunk = uAbove * (1.0 - smoothstep(-0.04, 0.04, vWorld.y - level));
+  float sunk = uAbove * (1.0 - step(0.5, uGlass)) * (1.0 - smoothstep(-0.04, 0.04, vWorld.y - level));
   if (sunk > 0.0) {
     vec3 ray = normalize(vWorld - cameraPosition);
     float path = (level - vWorld.y) / max(-ray.y, SUBMERGED_MIN_RISE);

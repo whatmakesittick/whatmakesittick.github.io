@@ -307,6 +307,15 @@ describe('sperm whale assembly', () => {
     assembly.dispose();
   });
 
+  it('keeps every label in the see-through views, where her body never fades', () => {
+    const assembly = build(500);
+    assembly.setState(stateAt(500, false, 'organs'));
+    const blowhole = assembly.labelAnchors().get('blowhole') as Object3D;
+    assembly.update(0, CAMERA_ABOVE);
+    expect(blowhole.visible).toBe(true);
+    assembly.dispose();
+  });
+
   it('keeps a label at the surface seen from above', () => {
     const assembly = build(0);
     const blowhole = assembly.labelAnchors().get('blowhole') as Object3D;

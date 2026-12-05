@@ -128,6 +128,7 @@ export class LabelAnchors {
   }
 
   private hideSunk(): void {
+    if (this.view !== 'skin') return;
     BODY_PARTS.forEach((id) => {
       if (!partShown(id, this.view)) return;
       const anchor = this.anchors.get(id) as Object3D;
