@@ -96,6 +96,7 @@ class SpermWhaleAssembly implements Assembly {
   private readonly flow = new Vector3();
   private readonly scratch = new Vector3();
   private readonly target = new Vector3();
+  private readonly focus = new Vector3();
   private readonly turn = new Quaternion();
   private state: AssemblyState;
   private clocks: StrokeClocks;
@@ -251,6 +252,7 @@ class SpermWhaleAssembly implements Assembly {
       this.lifeSeconds,
     );
     this.root.updateMatrixWorld(true);
+    parts.sea.setFocus(this.frames.steady.getWorldPosition(this.focus));
     this.showBody();
     this.showBlow();
     const flash = this.showChase();
