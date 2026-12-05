@@ -42,7 +42,7 @@ function poseAll(
 function skinTree(positions: Float32Array, indices: Uint16Array): MeshBVH {
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new BufferAttribute(positions, AXES));
-  geometry.setIndex(new BufferAttribute(indices, 1));
+  geometry.setIndex(new BufferAttribute(indices.slice(), 1));
   return new MeshBVH(geometry);
 }
 
