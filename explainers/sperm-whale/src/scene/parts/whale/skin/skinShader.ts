@@ -238,6 +238,8 @@ const float BONES_GLASS = 0.75;
 const float SUBMERGED_FADE_PER_M = ${SUBMERGED_FADE_PER_M.toFixed(2)};
 const float SUBMERGED_MIN_RISE = ${SUBMERGED_MIN_RISE.toFixed(2)};
 const float AIR_DEEP_SHARE = 0.7;
+const float SUBMERGED_BODY_SHARE = 0.55;
+const vec3 LUMA = vec3(0.3, 0.5, 0.2);
 const float FIN_AIR_SUN = 0.15;
 const float FIN_AIR_SHEEN = 0.85;
 const vec3 GLASS_RIM_COLOR = vec3(0.7, 0.86, 1.0);
@@ -308,7 +310,7 @@ vec3 shade(vec3 albedo, vec3 n, float gloss, float eye, float level, float fin) 
   around = mix(around, uWaterUp, smoothstep(0.1, 1.0, n.y)) * uAmbient * FILL_GAIN;
   vec3 sky = mix(uSkyHorizon, uSkyZenith, clamp(n.y, 0.0, 1.0)) * SKY_FILL;
   vec3 fill = mix(around, sky, above);
-  fill = mix(vec3(dot(fill, vec3(0.3, 0.5, 0.2))), fill, FILL_SATURATION);
+  fill = mix(vec3(dot(fill, LUMA)), fill, FILL_SATURATION);
   float lampFall;
   vec3 lamp = lampLight(vWorld, n, lampFall);
   vec3 sun = uSunColor * light;
@@ -360,7 +362,8 @@ void main() {
     float path = (level - vWorld.y) / max(-ray.y, SUBMERGED_MIN_RISE);
     float clear = exp(-max(path, 0.0) * SUBMERGED_FADE_PER_M);
     vec3 deep = waterColor(refract(ray, vec3(0.0, 1.0, 0.0), 0.75)) * AIR_DEEP_SHARE;
-    seen = mix(seen, mix(deep, lit, clear) * vignetteAt(ray), sunk);
+    vec3 body = lit * min(1.0, dot(deep, LUMA) * SUBMERGED_BODY_SHARE / max(dot(lit, LUMA), 1e-4));
+    seen = mix(seen, mix(deep, body, clear) * vignetteAt(ray), sunk);
   }
   gl_FragColor = vec4(seen, alpha);
   #include <tonemapping_fragment>
