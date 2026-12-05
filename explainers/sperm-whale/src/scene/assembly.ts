@@ -16,6 +16,8 @@ export type AnatomyLoader = (
   light: WaterLight,
 ) => Promise<Anatomy>;
 
+export type Compile = (object: Object3D) => Promise<unknown>;
+
 export interface AssemblyResources {
   materials: MaterialLibrary;
   textures: SceneTextures;
@@ -32,7 +34,7 @@ export interface Assembly {
   anchor(id: AnchorId): Object3D;
   region(id: RegionId): Box3;
   chaseTarget(): Object3D | null;
-  warmUp?(compile: (object: Object3D) => void): void;
+  warmUp?(compile: Compile): void;
   dispose(): void;
 }
 

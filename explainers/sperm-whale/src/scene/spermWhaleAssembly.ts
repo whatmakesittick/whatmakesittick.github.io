@@ -11,7 +11,7 @@ import { SNOUT_X, bodyX } from '../model/scale';
 import { squidBearing } from '../model/chases';
 import { pulseAges } from '../model/sound';
 import { realSeconds } from '../model/timeMap';
-import type { Assembly, AssemblyResources } from './assembly';
+import type { Assembly, AssemblyResources, Compile } from './assembly';
 import { PAUSED_RESET_CLOCK_S } from '../audio/pulses';
 import { AMPLITUDE_EASE_PER_S, ARCH_EASE, ROLL_EASE } from './constants';
 import { Blow } from './parts/blow/blow';
@@ -124,7 +124,7 @@ class SpermWhaleAssembly implements Assembly {
   private readonly arch: HeldEase;
   private anatomy: Anatomy | null = null;
   private anatomyLoading = false;
-  private compile: ((object: Object3D) => void) | null = null;
+  private compile: Compile | null = null;
   private disposed = false;
 
   constructor(resources: AssemblyResources, parts: Parts, state: AssemblyState) {
@@ -209,13 +209,13 @@ class SpermWhaleAssembly implements Assembly {
     return this.parts.squid.root.visible ? this.parts.squid.root : null;
   }
 
-  warmUp(compile: (object: Object3D) => void): void {
+  warmUp(compile: Compile): void {
     this.compile = compile;
     const seen = new Set<Material | Material[]>();
     this.root.traverse((object) => {
       if (!isDrawable(object) || isShown(object) || seen.has(object.material)) return;
       seen.add(object.material);
-      compile(object);
+      void compile(object);
     });
   }
 
@@ -396,12 +396,13 @@ class SpermWhaleAssembly implements Assembly {
     this.anatomyLoading = true;
     const { context, mother, sea } = this.parts;
     loadAnatomy(context, mother, sea.light)
-      .then((anatomy) => {
+      .then(async (anatomy) => {
+        await this.precompile(anatomy);
         if (this.disposed) {
           anatomy.dispose();
           return;
         }
-        this.attachAnatomy(anatomy);
+        this.anatomy = anatomy;
         this.apply();
         this.resources.invalidate?.();
       })
@@ -410,9 +411,11 @@ class SpermWhaleAssembly implements Assembly {
       });
   }
 
-  private attachAnatomy(anatomy: Anatomy): void {
-    this.anatomy = anatomy;
-    this.compile?.(this.parts.mother.root);
+  private async precompile(anatomy: Anatomy): Promise<void> {
+    anatomy.setView(this.state.body);
+    const compiled = this.compile?.(this.parts.mother.root);
+    anatomy.setView('skin');
+    await compiled;
   }
 }
 

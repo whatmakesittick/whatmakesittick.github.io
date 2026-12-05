@@ -116,11 +116,12 @@ export class WhaleController {
     this.dependencies.rig.setBounds(bounds, NO_FLOOR);
   }
 
-  private compileHidden(object: Object3D): void {
+  private compileHidden(object: Object3D): Promise<unknown> {
     const { viewport, rig, scene } = this.dependencies;
     const shown = object.visible;
     object.visible = true;
-    void viewport.renderer.compileAsync(object, rig.camera, scene);
+    const compiled = viewport.renderer.compileAsync(object, rig.camera, scene);
     object.visible = shown;
+    return compiled;
   }
 }
