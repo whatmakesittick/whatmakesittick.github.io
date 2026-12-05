@@ -3,7 +3,8 @@ import { FULL_TURN, toDegrees } from '@core/math';
 import { rockingAt } from '../../../model/motion';
 import { NEUTRAL_BODY_POSE } from '../contracts';
 import { decodeWhaleMesh } from './meshData';
-import { BodyRig } from './motion/bodyRig';
+import { buildBodyRig } from './motion/bodyRig';
+import { runNow } from '@core/scene/pacing';
 import { rockedHeight } from './motion/rocking';
 import { flukeTipVertex } from './motion/strokeCalibration';
 import { MOTHER } from './variants';
@@ -20,15 +21,17 @@ const mesh = decodeWhaleMesh(whaleMeshData);
 const skin = mesh.parts.skin;
 const lengthM = mesh.lengthM;
 const pivotX = lengthM / 2 - ROCK_PIVOT_SHARE * lengthM;
-const rig = new BodyRig({
-  joints: mesh.joints,
-  jointShares: mesh.jointShares,
-  lengthM,
-  skin,
-  stroke: MOTHER.stroke,
-  jawHingeShare: MOTHER.jawHingeShare,
-  rockPivotShare: ROCK_PIVOT_SHARE,
-});
+const rig = runNow(
+  buildBodyRig({
+    joints: mesh.joints,
+    jointShares: mesh.jointShares,
+    lengthM,
+    skin,
+    stroke: MOTHER.stroke,
+    jawHingeShare: MOTHER.jawHingeShare,
+    rockPivotShare: ROCK_PIVOT_SHARE,
+  }),
+);
 const tip = flukeTipVertex(skin, lengthM);
 const out = new Float32Array(AXES);
 

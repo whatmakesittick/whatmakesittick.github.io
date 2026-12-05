@@ -10,7 +10,9 @@ import { WaterLight } from '../sea/waterLight';
 import { ADULT_SKIN, CALF_SKIN } from './skin/skinMaterial';
 import { decodeWhaleMesh } from './meshData';
 import { CALF, MOTHER } from './variants';
-import { Whale } from './whale';
+import { buildWhale } from './whale';
+import type { Whale } from './whale';
+import { runNow } from '@core/scene/pacing';
 import { whaleMeshData } from './whaleMesh.data';
 
 const MESH = decodeWhaleMesh(whaleMeshData);
@@ -35,14 +37,14 @@ describe('whale', () => {
       [MOTHER, ADULT_SKIN],
       [CALF, CALF_SKIN],
     ] as const) {
-      const spot = eyeSpotOf(new Whale(context(), new WaterLight(), MESH, variant));
+      const spot = eyeSpotOf(runNow(buildWhale(context(), new WaterLight(), MESH, variant)));
       expect(Math.abs(spot.x - look.eyeSpotM[0])).toBeLessThan(EYE_SPOT_TOLERANCE_M);
       expect(Math.abs(spot.y - look.eyeSpotM[1])).toBeLessThan(EYE_SPOT_TOLERANCE_M);
     }
   });
 
   it('skins a hidden attached part only once it is shown, and lets it go', () => {
-    const whale = new Whale(context(), new WaterLight(), MESH, MOTHER);
+    const whale = runNow(buildWhale(context(), new WaterLight(), MESH, MOTHER));
     const skin = whale.root.getObjectByName('mother-skin') as Mesh;
     const [copy] = whale.attach(
       { copy: MESH.parts.skin },

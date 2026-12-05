@@ -35,12 +35,10 @@ import { Family } from './parts/group/family';
 import { LabelAnchors, restAnchorPoints } from './parts/labels/labelAnchors';
 import { Pulses } from './parts/pulses/pulses';
 import { Squid } from './parts/squid/squid';
-import type { WhaleMeshSet } from './parts/whale/meshData';
 import { BABYSITTER, CALF, MOTHER } from './parts/whale/variants';
-import { Whale } from './parts/whale/whale';
-import type { WhaleVariant } from './parts/whale/whale';
+import { buildWhale } from './parts/whale/whale';
+import type { Whale } from './parts/whale/whale';
 import { Sea } from './parts/sea/sea';
-import type { WaterLight } from './parts/sea/waterLight';
 import { EULER_ORDER, advanceClocks, restingClocks, strokeInputs, whalePose } from './pose';
 import type { StrokeClocks } from './pose';
 import { regionBox } from './regions';
@@ -436,17 +434,6 @@ class SpermWhaleAssembly implements Assembly {
       anatomy.setView('skin');
     }
   }
-}
-
-function* buildWhale(
-  context: PartContext,
-  light: WaterLight,
-  mesh: WhaleMeshSet,
-  variant: WhaleVariant,
-): Steps<Whale> {
-  yield;
-  const whale = new Whale(context, light, mesh, variant);
-  return whale;
 }
 
 export function* createSpermWhaleAssembly(

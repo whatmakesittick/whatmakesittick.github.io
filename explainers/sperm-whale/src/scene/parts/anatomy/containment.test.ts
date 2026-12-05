@@ -5,7 +5,8 @@ import { headRemap, remapGeometry, remapJoints } from '../whale/bodyShape';
 import { NEUTRAL_BODY_POSE } from '../contracts';
 import { decodeWhaleMesh } from '../whale/meshData';
 import type { BodyGeometry, WhaleMeshSet } from '../whale/meshData';
-import { BodyRig } from '../whale/motion/bodyRig';
+import { buildBodyRig } from '../whale/motion/bodyRig';
+import { runNow } from '@core/scene/pacing';
 import { MOTHER } from '../whale/variants';
 import { ROCK_PIVOT_SHARE } from '../whale/whale';
 import { whaleMeshData } from '../whale/whaleMesh.data';
@@ -29,15 +30,17 @@ function createPoser(
   const sources = Object.entries(parts).map(
     ([id, part]) => [id, remapGeometry(part, map, body.lengthM)] as const,
   );
-  const rig = new BodyRig({
-    joints: remapJoints(body, map),
-    jointShares: body.jointShares.map(map),
-    lengthM: body.lengthM,
-    skin: remapGeometry(body.parts.skin, map, body.lengthM),
-    stroke: MOTHER.stroke,
-    jawHingeShare: MOTHER.jawHingeShare,
-    rockPivotShare: ROCK_PIVOT_SHARE,
-  });
+  const rig = runNow(
+    buildBodyRig({
+      joints: remapJoints(body, map),
+      jointShares: body.jointShares.map(map),
+      lengthM: body.lengthM,
+      skin: remapGeometry(body.parts.skin, map, body.lengthM),
+      stroke: MOTHER.stroke,
+      jawHingeShare: MOTHER.jawHingeShare,
+      rockPivotShare: ROCK_PIVOT_SHARE,
+    }),
+  );
   const prepared = sources.map(
     ([id, source]) => [id, rig.prepare(source, id === 'skin' ? 'skin' : boneFollow(id))] as const,
   );

@@ -8,6 +8,7 @@ import {
   Vector3,
 } from 'three';
 import type { Material } from 'three';
+import type { Steps } from '@core/scene/pacing';
 import type { BodyId } from '../../../ids';
 import type { WhaleBody, WhaleBodyPose } from '../contracts';
 import { NEUTRAL_BODY_POSE } from '../contracts';
@@ -16,7 +17,8 @@ import { registered } from '../context';
 import type { WaterLight } from '../sea/waterLight';
 import { headRemap, remapGeometry, remapJoints, surfaceCoordinates } from './bodyShape';
 import type { BodyGeometry, WhaleMeshSet } from './meshData';
-import { BodyRig } from './motion/bodyRig';
+import { buildBodyRig } from './motion/bodyRig';
+import type { BodyRig } from './motion/bodyRig';
 import type { LocalFollow, RigPart } from './motion/localRig';
 import { SkinMaterial } from './skin/skinMaterial';
 import type { SkinLook } from './skin/skinMaterial';
@@ -61,6 +63,45 @@ function eyeSpot(geometry: BufferGeometry): [along: number, around: number] {
 
 export const ROCK_PIVOT_SHARE = 0.42;
 
+interface WhaleRigging {
+  readonly sourceLengthM: number;
+  readonly map: (share: number) => number;
+  readonly joints: Float32Array;
+  readonly sources: Readonly<Record<string, BodyGeometry>>;
+  readonly rig: BodyRig;
+}
+
+export function* buildWhale(
+  context: PartContext,
+  light: WaterLight,
+  mesh: WhaleMeshSet,
+  variant: WhaleVariant,
+): Steps<Whale> {
+  const map = headRemap(mesh.headShare, variant.headShare);
+  const joints = remapJoints(mesh, map);
+  const sources = Object.fromEntries(
+    Object.entries(mesh.parts).map(([id, part]) => [id, remapGeometry(part, map, mesh.lengthM)]),
+  );
+  yield;
+  const rig = yield* buildBodyRig({
+    joints,
+    jointShares: mesh.jointShares.map(map),
+    lengthM: mesh.lengthM,
+    skin: sources[SKIN_PART],
+    stroke: variant.stroke,
+    jawHingeShare: variant.jawHingeShare,
+    rockPivotShare: ROCK_PIVOT_SHARE,
+  });
+  yield;
+  return new Whale(context, light, variant, {
+    sourceLengthM: mesh.lengthM,
+    map,
+    joints,
+    sources,
+    rig,
+  });
+}
+
 export class Whale implements WhaleBody {
   readonly root = new Group();
   readonly lengthM: number;
@@ -78,30 +119,22 @@ export class Whale implements WhaleBody {
   private readonly scale: number;
   private readonly point = new Float32Array(AXES);
 
-  constructor(context: PartContext, light: WaterLight, mesh: WhaleMeshSet, variant: WhaleVariant) {
+  constructor(
+    context: PartContext,
+    light: WaterLight,
+    variant: WhaleVariant,
+    rigging: WhaleRigging,
+  ) {
     this.root.name = variant.id;
     this.lengthM = variant.lengthM;
     this.strokePeriodScale = variant.strokePeriodScale;
     this.context = context;
-    this.sourceLengthM = mesh.lengthM;
-    this.scale = variant.lengthM / mesh.lengthM;
-    this.map = headRemap(mesh.headShare, variant.headShare);
-    this.joints = remapJoints(mesh, this.map);
-    const sources = Object.fromEntries(
-      Object.entries(mesh.parts).map(([id, part]) => [
-        id,
-        remapGeometry(part, this.map, mesh.lengthM),
-      ]),
-    );
-    this.rig = new BodyRig({
-      joints: this.joints,
-      jointShares: mesh.jointShares.map(this.map),
-      lengthM: mesh.lengthM,
-      skin: sources[SKIN_PART],
-      stroke: variant.stroke,
-      jawHingeShare: variant.jawHingeShare,
-      rockPivotShare: this.rockPivotShare,
-    });
+    this.sourceLengthM = rigging.sourceLengthM;
+    this.scale = variant.lengthM / rigging.sourceLengthM;
+    this.map = rigging.map;
+    this.joints = rigging.joints;
+    this.rig = rigging.rig;
+    const { sources } = rigging;
     this.body.scale.setScalar(this.scale);
     this.root.add(this.body);
     const skin = registered(context, variant.id, new SkinMaterial(light.uniforms, variant.skin));

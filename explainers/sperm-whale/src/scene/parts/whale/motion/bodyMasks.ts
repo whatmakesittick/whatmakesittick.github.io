@@ -1,4 +1,5 @@
 import { smoothstep } from '@core/math';
+import type { Steps } from '@core/scene/pacing';
 import type { BodyGeometry } from '../meshData';
 import { MeshGraph } from './meshGraph';
 import { WeightField } from './weightField';
@@ -21,6 +22,7 @@ const FLIPPER_ROOT_DEPTH_M = 0.15;
 const FLIPPER_RAMP_M = 0.3;
 const FLIPPER_SEARCH_REACH = 3;
 const FIELD_MARGIN_M = 0.08;
+const FLIPPER_SIDES = [1, -1] as const;
 
 export interface JawMask {
   readonly weights: Float32Array;
@@ -51,12 +53,12 @@ function verticesWhere(count: number, test: (v: number) => boolean): number[] {
   return out;
 }
 
-export function jawMask(
+function* jawMask(
   skin: BodyGeometry,
   graph: MeshGraph,
   lengthM: number,
   hingeShare: number,
-): JawMask {
+): Steps<JawMask> {
   const p = skin.positions;
   const share = (v: number) => shareOf(p, v, lengthM);
   const jawSeeds = verticesWhere(
@@ -75,6 +77,7 @@ export function jawMask(
   const free = hingeShare + JAW_FREE_AFTER_HINGE;
   const inHead = (v: number) => share(v) < free + JAW_SEARCH_MARGIN_SHARE;
   const fromJaw = graph.distancesFrom(jawSeeds, inHead);
+  yield;
   const fromHead = graph.distancesFrom(headSeeds, inHead);
   const weights = new Float32Array(skin.vertexCount);
   let hingeY = -Infinity;
@@ -89,10 +92,6 @@ export function jawMask(
     field: new WeightField(p, weights, FIELD_MARGIN_M),
     hinge: [lengthM / 2 - hingeShare * lengthM, hingeY],
   };
-}
-
-export function flipperMasks(skin: BodyGeometry, graph: MeshGraph): FlipperMask[] {
-  return ([1, -1] as const).map((sign) => flipperMask(skin, graph, sign));
 }
 
 function flipperMask(skin: BodyGeometry, graph: MeshGraph, sign: 1 | -1): FlipperMask {
@@ -140,10 +139,18 @@ function distanceTo(p: Float32Array, v: number, point: readonly number[]): numbe
   return Math.hypot(p[v * AXES] - point[0], p[v * AXES + 1] - point[1], p[v * AXES + 2] - point[2]);
 }
 
-export function bodyMasks(skin: BodyGeometry, lengthM: number, hingeShare: number): BodyMasks {
+export function* buildBodyMasks(
+  skin: BodyGeometry,
+  lengthM: number,
+  hingeShare: number,
+): Steps<BodyMasks> {
   const graph = new MeshGraph(skin.positions, skin.indices);
-  return {
-    jaw: jawMask(skin, graph, lengthM, hingeShare),
-    flippers: flipperMasks(skin, graph),
-  };
+  yield;
+  const jaw = yield* jawMask(skin, graph, lengthM, hingeShare);
+  const flippers: FlipperMask[] = [];
+  for (const sign of FLIPPER_SIDES) {
+    yield;
+    flippers.push(flipperMask(skin, graph, sign));
+  }
+  return { jaw, flippers };
 }

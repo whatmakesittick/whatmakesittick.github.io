@@ -1,11 +1,13 @@
 import { clamp, toRadians } from '@core/math';
+import type { Steps } from '@core/scene/pacing';
 import type { WhaleBodyPose } from '../../contracts';
 import type { BodyGeometry } from '../meshData';
 import { SpineChain } from '../spineChain';
 import { StrokePose } from '../strokePose';
 import type { StrokeShape } from '../strokePose';
 import { archPitch, restPitch, restYaw, turnYaw } from './bendShapes';
-import { bodyMasks } from './bodyMasks';
+import { buildBodyMasks } from './bodyMasks';
+import type { BodyMasks } from './bodyMasks';
 import { flipperTurn } from './flipperPose';
 import { LocalRig } from './localRig';
 import { ShareBlend } from './shareBlend';
@@ -34,7 +36,7 @@ export class BodyRig {
   private readonly lengthM: number;
   private readonly point3 = new Float32Array(3);
 
-  constructor(spec: RigSpec) {
+  constructor(spec: RigSpec, masks: BodyMasks) {
     const { joints, jointShares, lengthM } = spec;
     this.lengthM = lengthM;
     this.blend = new ShareBlend(jointShares);
@@ -42,7 +44,7 @@ export class BodyRig {
     this.stroke = new StrokePose(spec.stroke, jointShares, lengthM);
     this.pitch = new Float32Array(jointShares.length);
     this.yaw = new Float32Array(jointShares.length);
-    this.local = new LocalRig(bodyMasks(spec.skin, lengthM, spec.jawHingeShare));
+    this.local = new LocalRig(masks);
     calibrateStroke(this, spec);
   }
 
@@ -90,4 +92,10 @@ export class BodyRig {
       out,
     );
   }
+}
+
+export function* buildBodyRig(spec: RigSpec): Steps<BodyRig> {
+  const masks = yield* buildBodyMasks(spec.skin, spec.lengthM, spec.jawHingeShare);
+  yield;
+  return new BodyRig(spec, masks);
 }

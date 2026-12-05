@@ -6,7 +6,8 @@ import { decodeWhaleMesh } from '../meshData';
 import { MOTHER } from '../variants';
 import { ROCK_PIVOT_SHARE } from '../whale';
 import { whaleMeshData } from '../whaleMesh.data';
-import { BodyRig } from './bodyRig';
+import { buildBodyRig } from './bodyRig';
+import { runNow } from '@core/scene/pacing';
 import { rockedHeight } from './rocking';
 import { flukeTipVertex } from './strokeCalibration';
 
@@ -27,15 +28,17 @@ const UNDERSIDE_NORMAL_Y = -0.9;
 const mesh = decodeWhaleMesh(whaleMeshData);
 const skin = mesh.parts.skin;
 const lengthM = mesh.lengthM;
-const rig = new BodyRig({
-  joints: mesh.joints,
-  jointShares: mesh.jointShares,
-  lengthM,
-  skin,
-  stroke: MOTHER.stroke,
-  jawHingeShare: MOTHER.jawHingeShare,
-  rockPivotShare: ROCK_PIVOT_SHARE,
-});
+const rig = runNow(
+  buildBodyRig({
+    joints: mesh.joints,
+    jointShares: mesh.jointShares,
+    lengthM,
+    skin,
+    stroke: MOTHER.stroke,
+    jawHingeShare: MOTHER.jawHingeShare,
+    rockPivotShare: ROCK_PIVOT_SHARE,
+  }),
+);
 const part = rig.prepare(skin, 'skin');
 const positions = new Float32Array(skin.positions.length);
 const normals = new Float32Array(skin.normals.length);
