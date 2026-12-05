@@ -30,7 +30,6 @@ import {
 } from './format';
 
 const FIRST_NOSE_STEP = NOSE_STEP_IDS[0];
-const ECHO_MS_PER_PULSE = '2–8';
 
 function markDepthM(state: WhaleStoreState): number {
   return state.depthMark ? depthMarkM(state.depthMark) : diveAt(state.phase).depthM;
@@ -77,8 +76,7 @@ function mountDark(root: Document, store: WhaleStore): Disposer {
 
 function mountNose(root: Document, store: WhaleStore): Disposer {
   return mountLiveReadouts(chapterOf(root, 'nose'), store, {
-    noseCaption: (state) =>
-      t(`chapters.nose.captions.${state.noseStep ?? FIRST_NOSE_STEP}`, { ms: ECHO_MS_PER_PULSE }),
+    noseCaption: (state) => t(`chapters.nose.captions.${state.noseStep ?? FIRST_NOSE_STEP}`),
   });
 }
 
