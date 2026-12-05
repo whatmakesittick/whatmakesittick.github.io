@@ -7,8 +7,8 @@ export const AMPLITUDE_EASE_PER_S = 0.5;
 export const GROUP_HIDDEN_BELOW_M = 160;
 
 export const FLUKE_UP = {
-  archRiseS: [1, 9],
-  archFallS: [16, 22],
+  archRiseS: [0.5, 6],
+  archFallS: [16, 20],
 } as const;
 
 export const ROLL_EASE: EaseSpec = {
