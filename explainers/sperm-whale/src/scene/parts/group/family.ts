@@ -24,7 +24,7 @@ const MEMBERS: Readonly<Record<MemberId, MemberLook>> = {
 };
 
 const MEMBER_IDS = Object.keys(MEMBERS) as MemberId[];
-const BLOW_PARTICLES = 220;
+const BLOW_PARTICLES = 420;
 const LABEL_SHARE = 0.35;
 
 export interface FamilyState {

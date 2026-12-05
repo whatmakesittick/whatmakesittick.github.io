@@ -65,10 +65,10 @@ void main() {
   vec3 view = normalize(cameraPosition - vWorld);
   float facing = abs(dot(normalize(vNormalW), view));
   float spread = clamp((1.0 - vAxial) / max(1.0 - uEdgeCos, 1e-4), 0.0, 1.0);
-  float beam = 1.0 - smoothstep(0.45, 1.0, spread);
-  float ring = smoothstep(0.55, 0.82, spread) * (1.0 - smoothstep(0.82, 1.0, spread));
-  float rim = pow(1.0 - facing, 2.5);
-  float glow = beam * (uFill + uRim * rim) + uRing * ring + uSpeck * beam * speckAt(vWorld);
+  float beam = exp(-spread * spread * 3.0) * (1.0 - smoothstep(0.6, 1.0, spread));
+  float edge = smoothstep(0.35, 0.8, spread) * (1.0 - smoothstep(0.8, 1.0, spread));
+  float crest = pow(1.0 - facing, 3.0);
+  float glow = beam * (uFill + uRim * crest) + uRing * edge * (0.45 + crest) + uSpeck * beam * speckAt(vWorld);
   float alpha = clamp(vFade * glow, 0.0, 1.0);
   gl_FragColor = vec4(uColor * alpha, alpha);
 }

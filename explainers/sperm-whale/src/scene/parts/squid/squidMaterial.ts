@@ -6,7 +6,7 @@ const LOOK = {
   bodyDeep: '#3a120c',
   bodyWarm: '#5a1f14',
   gleam: '#f0d9cf',
-  self: '#a03c60',
+  self: '#6a1f2a',
   flash: '#bfe0ff',
 } as const;
 
@@ -40,8 +40,11 @@ const SHADING = {
   gleamTopEnd: 0.95,
   gleamGain: 0.8,
   gleamShine: 48,
-  selfGain: 0.1,
-  flashGain: 0.9,
+  selfGain: 0.05,
+  selfRimGain: 0.3,
+  selfRimPower: 2,
+  glowFogShare: 0.45,
+  flashGain: 0.5,
   flashMantleShare: 0.6,
   eyeColor: 0.012,
   eyeGlintShine: 160,
@@ -181,11 +184,13 @@ void main() {
     + pow(facing, lampGlintShine) * lampFall;
   lit += uSunColor * glint * eyeGlintGain * eye;
 
-  lit += uSelf * selfGain * (1.0 - eye);
+  float rim = pow(1.0 - facing, selfRimPower) * selfRimGain;
+  vec3 selfGlow = uSelf * (selfGain + rim) * (1.0 - eye);
   float glow = uFlash * flashGain * (1.0 - flashMantleShare + flashMantleShare * mantle) * (0.55 + 0.45 * facing);
-  lit += uFlashColor * glow * (1.0 - eye * 0.7);
+  selfGlow += uFlashColor * glow * (1.0 - eye * 0.7);
+  float glowFog = exp(-viewDistance * uExtinction * glowFogShare);
 
-  gl_FragColor = vec4(throughWater(lit, vWorld), uPresence);
+  gl_FragColor = vec4(throughWater(lit, vWorld) + selfGlow * glowFog, uPresence);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }

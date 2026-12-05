@@ -10,9 +10,9 @@ import { SizedPointCloud, createSizedPointMaterial } from './sizedPoints';
 
 const JET = {
   elevationRad: toRadians(48),
-  leftwardRad: toRadians(28),
-  speedMs: 8.5,
-  spreadRad: toRadians(16),
+  leftwardRad: toRadians(38),
+  speedMs: 10,
+  spreadRad: toRadians(13),
   dragPerS: 2.1,
   emitS: 0.9,
   emitPower: 1.7,
@@ -20,16 +20,16 @@ const JET = {
 } as const;
 
 const PLUME = {
-  diffuseM: 0.55,
+  diffuseM: 0.45,
   riseMs: 0.22,
   sagMs2: 0.9,
   heavyShare: 0.35,
   lifeS: [1.5, 3.4],
   fadeInS: 0.08,
   endFade: [0.82, 1],
-  sizeM: 0.55,
-  growPerS: 1.5,
-  alpha: 0.42,
+  sizeM: 0.85,
+  growPerS: 1.9,
+  alpha: 0.09,
   shadeLow: 0.74,
   shadeHeightM: 3,
 } as const;

@@ -32,21 +32,21 @@ const ECHO_ORDER = 10;
 const FORWARD = new Vector3(1, 0, 0);
 
 const CLICK: PulseLook = {
-  color: '#a9e4ff',
-  halfAngleRad: toRadians(24),
-  fill: 0.05,
-  rim: 0.85,
-  ring: 0.5,
-  speck: 1.6,
+  color: '#b4ecff',
+  halfAngleRad: toRadians(36),
+  fill: 0.045,
+  rim: 1.9,
+  ring: 0.42,
+  speck: 1.8,
 };
 
 const ECHO: PulseLook = {
-  color: '#9ff2d6',
-  halfAngleRad: toRadians(34),
-  fill: 0.04,
-  rim: 0.5,
-  ring: 0.35,
-  speck: 0.8,
+  color: '#a6f5dc',
+  halfAngleRad: toRadians(46),
+  fill: 0.035,
+  rim: 1.2,
+  ring: 0.26,
+  speck: 0.9,
 };
 
 const FADE = {
@@ -59,7 +59,7 @@ const FADE = {
   minimum: 0.004,
 } as const;
 
-const FLASH = { widthS: 0.16, buzzGain: 0.45 } as const;
+const FLASH = { riseS: 0.03, decayS: 0.45, buzzGain: 0.07 } as const;
 
 function capGeometry(halfAngleRad: number): SphereGeometry {
   const geometry = new SphereGeometry(
@@ -91,7 +91,10 @@ export function echoFade(age: number, distanceM: number, buzz: boolean): number 
 }
 
 export function flashFrom(echoes: readonly number[], buzz: boolean): number {
-  const total = echoes.reduce((sum, age) => sum + Math.exp(-((age / FLASH.widthS) ** 2)), 0);
+  const total = echoes.reduce(
+    (sum, age) => sum + smoothstep(age, 0, FLASH.riseS) * Math.exp(-age / FLASH.decayS),
+    0,
+  );
   return Math.min(1, total * (buzz ? FLASH.buzzGain : 1));
 }
 
