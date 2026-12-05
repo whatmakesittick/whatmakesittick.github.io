@@ -19,6 +19,7 @@ import { ECHO_STEPS, echoMetresAt, echoStepOf } from '../state/echoScale';
 import { PROBE_DEPTH_RANGE } from '../state';
 import type { WhaleStore, WhaleStoreState } from '../state';
 import { chapterOf } from './chapters';
+import { mountMusicToggle } from './musicToggle';
 import {
   formatSmallShare,
   formatAtm,
@@ -111,5 +112,6 @@ export function mountWhaleUi(root: Document, store: WhaleStore): Disposer {
     mountDark(root, store),
     mountNose(root, store),
     mountHunt(root, store),
+    mountMusicToggle(root, store),
   ]);
 }

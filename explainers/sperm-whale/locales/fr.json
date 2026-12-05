@@ -59,6 +59,11 @@
         "name": "Son",
         "short": "Son",
         "hint": "Écouter des clics, une rafale et une coda enregistrés, ainsi qu’un souffle et de l’eau créés par ordinateur (S)"
+      },
+      "music": {
+        "name": "Musique",
+        "short": "Musique",
+        "hint": "Une musique douce créée par ordinateur, qui suit la plongée (M)"
       }
     }
   },

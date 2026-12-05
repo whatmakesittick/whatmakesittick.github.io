@@ -59,6 +59,11 @@
         "name": "Sound",
         "short": "Sound",
         "hint": "Hear recorded clicks, a buzz and a coda, with a computer-made blow and water (S)"
+      },
+      "music": {
+        "name": "Music",
+        "short": "Music",
+        "hint": "Soft computer-made music that follows the dive (M)"
       }
     }
   },

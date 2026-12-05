@@ -59,6 +59,11 @@
         "name": "Som",
         "short": "Som",
         "hint": "Ouvir estalos gravados, um zumbido e uma coda, com um sopro e água feitos no computador (S)"
+      },
+      "music": {
+        "name": "Música",
+        "short": "Música",
+        "hint": "Música suave feita no computador que acompanha o mergulho (M)"
       }
     }
   },

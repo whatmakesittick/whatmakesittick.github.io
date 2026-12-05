@@ -37,3 +37,8 @@
   color: var(--muted);
   font-size: 0.7rem;
 }
+
+.toggle[data-view='music']:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
