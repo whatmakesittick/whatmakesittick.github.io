@@ -2,28 +2,34 @@ import { describe, expect, it } from 'vitest';
 import { Euler, Vector3 } from 'three';
 import { toRadians } from '@core/math';
 import { CHASES, CHASE_ROLL_DEG } from '../../../model/chases';
-import { diveAt } from '../../../model/dive';
+import { BLOW_DURATION_S, BLOW_INTERVAL_S, blowAt, blowTimes, diveAt } from '../../../model/dive';
 import { REST_SINK_M } from '../../../model/layout';
 import { MOMENT_SECONDS, MOMENTS } from '../../../model/moments';
 import { CYCLE_UNITS } from '../../../model/playback';
 import { SHARE_FROM_SNOUT, bodyX } from '../../../model/scale';
 import { CYCLE_S, PHASE_SECONDS, unitsAtSeconds } from '../../../model/timeMap';
-import { GROUP_BLOWS } from '../../constants';
+import { BREATH, FLUKE_UP, GROUP_BLOWS, JAW } from '../../constants';
 import { EULER_ORDER } from '../../pose';
 import {
   archAt,
+  breathLiftAt,
   calfLookAt,
   flipperAt,
   groupBlowAt,
   jawAt,
+  playingBlow,
   playingGulp,
   restAt,
+  restingBlow,
   restingGulp,
+  shownBlow,
+  swallowing,
 } from './choreography';
 
 const DESCENT_START_S = PHASE_SECONDS.descend.start;
 const FINE_STEP_S = 0.05;
 const MAX_STEP_CHANGE = 0.02;
+const MAX_LIFT_STEP_M = 0.04;
 
 function largestJump(curve: (seconds: number) => number, from: number, to: number): number {
   let largest = 0;
@@ -53,8 +59,8 @@ describe('the fluke-up', () => {
   it('holds the arch while the flukes stand out of the water at the fluke-up moment', () => {
     expect(rigidFlukeHeight(MOMENT_SECONDS.flukeUp)).toBeGreaterThan(1);
     expect(archAt(MOMENT_SECONDS.flukeUp)).toBeGreaterThan(0.9);
-    expect(rigidFlukeHeight(DESCENT_START_S + 20)).toBeLessThan(0);
-    expect(archAt(DESCENT_START_S + 20)).toBe(0);
+    expect(rigidFlukeHeight(DESCENT_START_S + FLUKE_UP.archFallS[0])).toBeLessThan(0);
+    expect(archAt(DESCENT_START_S + FLUKE_UP.archFallS[1])).toBe(0);
     expect(MOMENTS.flukeUp).toBeGreaterThan(150);
   });
 });
@@ -76,16 +82,22 @@ describe('the capture', () => {
   const chase = CHASES[3];
 
   it('snaps the jaw open in the last half second of the buzz and closes it over a second', () => {
-    expect(jawAt(chase.buzzStartS + 1, restingGulp(chase.buzzStartS + 1))).toBe(0);
-    expect(jawAt(chase.captureS - 1e-3, restingGulp(chase.captureS - 1e-3))).toBeGreaterThan(0.99);
-    expect(jawAt(chase.captureS + 0.2, restingGulp(chase.captureS + 0.2))).toBe(1);
-    expect(jawAt(chase.captureS + 2, restingGulp(chase.captureS + 2))).toBe(0);
+    expect(jawAt(restingGulp(chase.buzzStartS + 1))).toBe(0);
+    expect(jawAt(restingGulp(chase.captureS - 1e-3))).toBeGreaterThan(0.99);
+    expect(jawAt(restingGulp(chase.captureS + 0.2))).toBe(1);
+    expect(jawAt(restingGulp(chase.captureS + 2))).toBe(0);
+  });
+
+  it('holds the squid in her mouth until the jaw starts to close', () => {
+    expect(swallowing(restingGulp(chase.captureS - 1))).toBe(false);
+    expect(swallowing(restingGulp(chase.captureS + 0.1))).toBe(true);
+    expect(swallowing(restingGulp(chase.captureS + JAW.holdS + 0.01))).toBe(false);
   });
 
   it('starts the gulp on the display clock when playback crosses a capture', () => {
-    const before = restingGulp(chase.captureS - 0.3);
+    const before = restingGulp(chase.captureS - 1);
     const after = playingGulp(before, chase.captureS + 0.4);
-    expect(after).toEqual({ index: chase.index, ageS: 0 });
+    expect(after).toEqual({ index: chase.index, ageS: -JAW.openLeadS });
     expect(playingGulp(after, chase.captureS + 0.6)).toBe(after);
     const far = playingGulp(before, chase.captureS + 30);
     expect(far?.ageS).toBeCloseTo(30, 6);
@@ -94,6 +106,29 @@ describe('the capture', () => {
   it('spreads the flippers with the roll', () => {
     expect(flipperAt(2000, toRadians(CHASE_ROLL_DEG))).toBe(1);
     expect(flipperAt(300, 0)).toBe(0);
+  });
+});
+
+describe('the breaths at the surface', () => {
+  const first = blowTimes()[3];
+
+  it('lifts her a little for each breath and lets her settle between them', () => {
+    expect(breathLiftAt(blowAt(first + 1))).toBeCloseTo(BREATH.liftM, 6);
+    expect(breathLiftAt(blowAt(first + BLOW_DURATION_S + 1))).toBe(0);
+    expect(largestJump((s) => breathLiftAt(blowAt(s)), first - 1, first + 6)).toBeLessThan(
+      MAX_LIFT_STEP_M,
+    );
+  });
+
+  it('plays a whole breath on the display clock before it takes the next one', () => {
+    const playing = playingBlow(null, blowAt(first + 1));
+    expect(playing).toEqual({ index: 3, ageS: 0 });
+    const later = { index: 3, ageS: BLOW_DURATION_S / 2 };
+    expect(playingBlow(later, blowAt(first + BLOW_INTERVAL_S + 1))).toBe(later);
+    const done = { index: 3, ageS: BLOW_DURATION_S };
+    expect(playingBlow(done, blowAt(first + BLOW_INTERVAL_S + 1))?.index).toBe(4);
+    expect(shownBlow(done)).toBeNull();
+    expect(shownBlow(restingBlow(blowAt(first + 1)))?.progress).toBeCloseTo(1 / BLOW_DURATION_S);
   });
 });
 

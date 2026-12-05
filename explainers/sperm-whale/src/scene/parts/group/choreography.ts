@@ -1,11 +1,11 @@
 import { FULL_TURN, clamp, smoothstep, wrapInto } from '@core/math';
 import type { AssemblyState, BlowReading } from '../../../ids';
 import { CHASES, squidBearing } from '../../../model/chases';
-import type { ChaseSchedule } from '../../../model/chases';
+import { BLOW_DURATION_S } from '../../../model/dive';
 import { CYCLE_UNITS, SPEED_RANGE, unitsPerSecond, wrapUnits } from '../../../model/playback';
 import { headingAt, speedAt } from '../../../model/profile';
 import { CYCLE_S, PHASE_SECONDS, realSeconds } from '../../../model/timeMap';
-import { CALF_LOOK, FLIPPER, FLUKE_UP, JAW, SURFACE_REST, TURN } from '../../constants';
+import { BREATH, CALF_LOOK, FLIPPER, FLUKE_UP, JAW, SURFACE_REST, TURN } from '../../constants';
 import type { RestingMember } from '../../constants';
 import type { StrokeInputs } from '../../pose';
 import type { WhaleBodyPose } from '../contracts';
@@ -13,6 +13,13 @@ import type { WhaleBodyPose } from '../contracts';
 export interface Gulp {
   readonly index: number;
   readonly ageS: number;
+}
+
+export type BlowClock = Gulp;
+
+export interface ShownMotion {
+  readonly rollRad: number;
+  readonly arch: number;
 }
 
 export interface RestingPose {
@@ -57,40 +64,59 @@ export function restAt(seconds: number): number {
   return Math.max(leaving, arriving);
 }
 
-export function lastCapture(seconds: number): ChaseSchedule | null {
-  let found: ChaseSchedule | null = null;
-  for (const chase of CHASES) if (chase.captureS <= seconds) found = chase;
-  return found;
-}
-
 export function restingGulp(seconds: number): Gulp | null {
-  const chase = lastCapture(seconds);
-  return chase ? { index: chase.index, ageS: seconds - chase.captureS } : null;
+  let found: Gulp | null = null;
+  for (const chase of CHASES) {
+    if (chase.captureS - JAW.openLeadS <= seconds) {
+      found = { index: chase.index, ageS: seconds - chase.captureS };
+    }
+  }
+  return found;
 }
 
 export function playingGulp(previous: Gulp | null, seconds: number): Gulp | null {
   const latest = restingGulp(seconds);
   if (!latest || latest.index === previous?.index) return previous;
-  return latest.ageS < GULP_S ? { index: latest.index, ageS: 0 } : latest;
+  return latest.ageS < GULP_S ? { index: latest.index, ageS: -JAW.openLeadS } : latest;
 }
 
-export function advanceGulp(gulp: Gulp | null, deltaSeconds: number): Gulp | null {
-  return gulp ? { index: gulp.index, ageS: gulp.ageS + deltaSeconds } : null;
+export function advanceAge(clock: Gulp | null, deltaSeconds: number): Gulp | null {
+  return clock ? { index: clock.index, ageS: clock.ageS + deltaSeconds } : null;
 }
 
-function biteOpening(seconds: number): number {
-  const chase = CHASES.find((item) => seconds >= item.buzzStartS && seconds < item.captureS);
-  if (!chase) return 0;
-  return smoothstep(seconds, chase.captureS - JAW.openLeadS, chase.captureS);
+export function jawAt(gulp: Gulp | null): number {
+  if (!gulp) return 0;
+  const opening = smoothstep(gulp.ageS, -JAW.openLeadS, 0);
+  return opening * (1 - smoothstep(gulp.ageS, JAW.holdS, GULP_S));
 }
 
-function gulpOpening(gulp: Gulp | null): number {
-  if (!gulp || gulp.ageS < 0) return 0;
-  return 1 - smoothstep(gulp.ageS, JAW.holdS, GULP_S);
+export function swallowing(gulp: Gulp | null): boolean {
+  return gulp !== null && gulp.ageS >= -JAW.openLeadS && gulp.ageS < JAW.holdS;
 }
 
-export function jawAt(seconds: number, gulp: Gulp | null): number {
-  return Math.max(biteOpening(seconds), gulpOpening(gulp));
+export function restingBlow(reading: BlowReading | null): BlowClock | null {
+  return reading ? { index: reading.index, ageS: reading.progress * BLOW_DURATION_S } : null;
+}
+
+export function playingBlow(
+  previous: BlowClock | null,
+  reading: BlowReading | null,
+): BlowClock | null {
+  if (previous && previous.ageS < BLOW_DURATION_S) return previous;
+  if (reading && reading.index !== previous?.index) return { index: reading.index, ageS: 0 };
+  return previous;
+}
+
+export function shownBlow(clock: BlowClock | null): BlowReading | null {
+  if (!clock || clock.ageS >= BLOW_DURATION_S) return null;
+  return { index: clock.index, progress: clock.ageS / BLOW_DURATION_S };
+}
+
+export function breathLiftAt(reading: BlowReading | null): number {
+  if (!reading) return 0;
+  const { progress } = reading;
+  const rising = smoothstep(progress, 0, BREATH.riseTo);
+  return BREATH.liftM * rising * (1 - smoothstep(progress, BREATH.fallFrom, BREATH.fallTo));
 }
 
 export function brakingAt(seconds: number): number {
@@ -126,23 +152,25 @@ function captureJerk(gulp: Gulp | null): number {
 
 export function turnAt(state: AssemblyState, gulp: Gulp | null): number {
   const steering = headingRateAt(state.phase) / TURN.fullRateRadPerS;
-  return clamp(steering + homing(state) + captureJerk(gulp), -1, 1);
+  const towardRight = steering + homing(state) + captureJerk(gulp);
+  return clamp(-towardRight, -1, 1);
 }
 
 export function motherBodyPose(
   state: AssemblyState,
   stroke: StrokeInputs,
   gulp: Gulp | null,
+  shown: ShownMotion,
 ): WhaleBodyPose {
-  const { seconds, rollRad } = state.dive;
+  const { seconds } = state.dive;
   return {
     strokePhase: stroke.phase,
     strokeAmplitude: stroke.amplitude,
-    arch: archAt(seconds),
+    arch: shown.arch,
     rest: restAt(seconds),
-    jawOpen: jawAt(seconds, gulp),
+    jawOpen: jawAt(gulp),
     turn: turnAt(state, gulp),
-    flipper: flipperAt(seconds, rollRad),
+    flipper: flipperAt(seconds, shown.rollRad),
   };
 }
 

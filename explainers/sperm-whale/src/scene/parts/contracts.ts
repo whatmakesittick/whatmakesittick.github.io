@@ -50,6 +50,7 @@ export interface Anatomy {
   setView(view: BodyId): void;
   setSqueeze(lungShare: number, ribFold: number): void;
   setNoseStep(step: NoseStepId | null): void;
+  setPlaying(playing: boolean): void;
   update(deltaSeconds: number): boolean;
   anchor(part: PartId): Object3D | null;
   dispose(): void;

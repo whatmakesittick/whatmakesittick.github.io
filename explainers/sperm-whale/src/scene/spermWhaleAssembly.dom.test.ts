@@ -8,7 +8,7 @@ import type { SceneTextures } from '@core/scene/textures';
 import { ANCHOR_IDS, PART_IDS, REGION_IDS } from '../ids';
 import type { AssemblyState, BodyId, ViewOptions } from '../ids';
 import { CHASES } from '../model/chases';
-import { exitPoint } from '../model/dive';
+import { blowTimes, exitPoint } from '../model/dive';
 import { MOMENTS } from '../model/moments';
 import { CYCLE_UNITS } from '../model/playback';
 import { unitsAtSeconds } from '../model/timeMap';
@@ -25,6 +25,7 @@ const VIEW: ViewOptions = { labels: true, pulses: false, sound: false };
 const MESH = decodeWhaleMesh(whaleMeshData);
 const JUST_BEFORE_WRAP = CYCLE_UNITS - 1e-7;
 const WRAP_POSE_DIGITS = 2;
+const BREATH_PEAK_S = 1.2;
 
 function stateAt(
   phase: number,
@@ -121,8 +122,8 @@ describe('sperm whale assembly', () => {
     assembly.dispose();
   });
 
-  it('puts the blowhole on her left and the jaw under her head', () => {
-    const assembly = build(50);
+  it('puts the blowhole on her left, clear of the water when she blows, and the jaw below', () => {
+    const assembly = build(unitsAtSeconds(blowTimes()[5] + BREATH_PEAK_S));
     assembly.root.updateMatrixWorld(true);
     const whale = assembly.anchor('whale').getWorldPosition(new Vector3());
     const blowhole = assembly.labelAnchors().get('blowhole')?.getWorldPosition(new Vector3());

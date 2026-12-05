@@ -149,6 +149,7 @@ export class WhaleAnatomy implements Anatomy {
   private view: BodyId = 'skin';
   private step: NoseStepId | null = null;
   private cycle = PAUSED_CYCLE;
+  private playing = false;
   private squeeze: [number, number] = [-1, -1];
   private readonly scratch = new Vector3();
   private readonly posed = new Vector3();
@@ -261,6 +262,14 @@ export class WhaleAnatomy implements Anatomy {
   setNoseStep(step: NoseStepId | null): void {
     if (step !== this.step) this.cycle = PAUSED_CYCLE;
     this.step = step;
+    this.applyPulse();
+  }
+
+  setPlaying(playing: boolean): void {
+    if (playing === this.playing) return;
+    this.playing = playing;
+    if (playing) return;
+    this.cycle = PAUSED_CYCLE;
     this.applyPulse();
   }
 

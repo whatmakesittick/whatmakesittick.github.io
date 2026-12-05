@@ -3,7 +3,7 @@ import type { BodyId, PartId, RegionId } from '../ids';
 import { SHARE_FROM_SNOUT, bodyX } from './scale';
 import type { ShareId } from './scale';
 
-export const REST_SINK_M = 0.4;
+export const REST_SINK_M = 0.9;
 export const WATERLINE_Y = 0;
 export const SEA_FLOOR_M = 3000;
 

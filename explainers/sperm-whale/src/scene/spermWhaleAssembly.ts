@@ -4,19 +4,32 @@ import { smoothstep } from '@core/math';
 import { isShown } from '@core/scene/parts';
 import type { Steps } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
-import type { AnchorId, AssemblyState, PartId, RegionId } from '../ids';
+import type { AnchorId, AssemblyState, ChaseReading, PartId, RegionId } from '../ids';
 import { rockingAt } from '../model/motion';
 import { redLightShare } from '../model/physics';
 import { SNOUT_X, bodyX } from '../model/scale';
+import { squidBearing } from '../model/chases';
 import { pulseAges } from '../model/sound';
 import { realSeconds } from '../model/timeMap';
 import type { Assembly, AssemblyResources } from './assembly';
-import { AMPLITUDE_EASE_PER_S, PULSE_CLOCK_RESET_S } from './constants';
+import { AMPLITUDE_EASE_PER_S, ARCH_EASE, PULSE_CLOCK_RESET_S, ROLL_EASE } from './constants';
 import { Blow } from './parts/blow/blow';
 import type { PartContext } from './parts/context';
 import type { Anatomy, WhaleBody } from './parts/contracts';
-import { advanceGulp, motherBodyPose, playingGulp, restingGulp } from './parts/group/choreography';
-import type { Gulp } from './parts/group/choreography';
+import {
+  advanceAge,
+  archAt,
+  breathLiftAt,
+  motherBodyPose,
+  playingBlow,
+  playingGulp,
+  restingBlow,
+  restingGulp,
+  shownBlow,
+  swallowing,
+} from './parts/group/choreography';
+import type { BlowClock, Gulp } from './parts/group/choreography';
+import { HeldEase } from './parts/group/displayEase';
 import { Family } from './parts/group/family';
 import { LabelAnchors, restAnchorPoints } from './parts/labels/labelAnchors';
 import { Pulses } from './parts/pulses/pulses';
@@ -104,6 +117,10 @@ class SpermWhaleAssembly implements Assembly {
   private pulseClock = PULSE_CLOCK_RESET_S;
   private lifeSeconds: number;
   private gulp: Gulp | null;
+  private blowClock: BlowClock | null;
+  private anchoredBlow: number | null = null;
+  private readonly roll: HeldEase;
+  private readonly arch: HeldEase;
   private anatomy: Anatomy | null = null;
   private anatomyLoading = false;
   private compile: ((object: Object3D) => void) | null = null;
@@ -117,6 +134,9 @@ class SpermWhaleAssembly implements Assembly {
     this.amplitude = strokeTarget(this.clocks, state);
     this.lifeSeconds = realSeconds(state.phase);
     this.gulp = restingGulp(state.dive.seconds);
+    this.blowClock = restingBlow(state.dive.blow);
+    this.roll = new HeldEase(ROLL_EASE, state.dive.rollRad);
+    this.arch = new HeldEase(ARCH_EASE, archAt(state.dive.seconds));
     this.root.name = 'spermWhale';
     this.frames = this.buildFrames();
     const rest = restAnchorPoints(resources.mesh.parts.skin);
@@ -139,8 +159,9 @@ class SpermWhaleAssembly implements Assembly {
   setState(state: AssemblyState): void {
     const moved = state.phase !== this.state.phase;
     if (moved && !state.playing) this.rest(state);
-    else if (moved) this.gulp = playingGulp(this.gulp, state.dive.seconds);
+    else if (moved) this.follow(state);
     this.state = state;
+    this.anatomy?.setPlaying(state.playing);
     if (state.body !== 'skin') this.ensureAnatomy();
     this.apply();
   }
@@ -156,7 +177,10 @@ class SpermWhaleAssembly implements Assembly {
     );
     this.pulseClock += deltaSeconds;
     this.lifeSeconds += deltaSeconds;
-    this.gulp = advanceGulp(this.gulp, deltaSeconds);
+    this.gulp = advanceAge(this.gulp, deltaSeconds);
+    this.blowClock = advanceAge(this.blowClock, deltaSeconds);
+    this.roll.step(dive.rollRad, deltaSeconds);
+    this.arch.step(archAt(dive.seconds), deltaSeconds);
     this.parts.sea.advance(deltaSeconds, this.velocity());
     this.apply(deltaSeconds);
     return true;
@@ -227,6 +251,14 @@ class SpermWhaleAssembly implements Assembly {
     this.pulseClock = PULSE_CLOCK_RESET_S;
     this.lifeSeconds = realSeconds(state.phase);
     this.gulp = restingGulp(state.dive.seconds);
+    this.blowClock = restingBlow(state.dive.blow);
+    this.roll.snap(state.dive.rollRad);
+    this.arch.snap(archAt(state.dive.seconds));
+  }
+
+  private follow(state: AssemblyState): void {
+    this.gulp = playingGulp(this.gulp, state.dive.seconds);
+    this.blowClock = playingBlow(this.blowClock, state.dive.blow);
   }
 
   private velocity(): Vector3 {
@@ -267,8 +299,9 @@ class SpermWhaleAssembly implements Assembly {
     const pose = whalePose(dive, this.clocks);
     const rocking = rockingAt(pose.stroke.phase, this.amplitude);
     steady.position.set(...pose.position);
+    steady.position.y += breathLiftAt(shownBlow(this.blowClock));
     steady.rotation.set(0, -pose.yaw, dive.pitchRad, EULER_ORDER);
-    body.rotation.set(pose.roll, 0, rocking.pitchRad, LOCAL_ORDER);
+    body.rotation.set(this.roll.value, 0, rocking.pitchRad, LOCAL_ORDER);
     const pivot = this.scratch.set(bodyX(mother.rockPivotShare, mother.lengthM), 0, 0);
     body.position
       .set(rocking.surgeM, rocking.heaveM, 0)
@@ -280,6 +313,7 @@ class SpermWhaleAssembly implements Assembly {
         this.state,
         { phase: pose.stroke.phase, amplitude: this.amplitude },
         this.gulp,
+        { rollRad: this.roll.value, arch: this.arch.value },
       ),
     );
   }
@@ -298,21 +332,26 @@ class SpermWhaleAssembly implements Assembly {
 
   private showBlow(): void {
     const { blow } = this.parts;
-    const reading = this.state.dive.blow;
-    if (reading) {
+    const reading = shownBlow(this.blowClock);
+    const anchored = this.state.playing && reading?.index === this.anchoredBlow;
+    if (reading && !anchored) {
       blow.root.position.copy(this.frames.body.localToWorld(this.scratch.copy(this.blowhole)));
       blow.root.rotation.set(0, -this.state.dive.headingRad, 0);
       blow.root.updateMatrixWorld();
     }
+    this.anchoredBlow = reading?.index ?? null;
     blow.show(reading, -blow.root.position.y);
   }
 
   private showChase(): number {
     const { chase, view, dive } = this.state;
     const { squid, pulses } = this.parts;
-    const visible = chase !== null && chase.stage !== 'recover' && chase.presence > 0;
+    const hunting = chase !== null && chase.stage !== 'recover' && chase.presence > 0;
+    const held = !hunting && swallowing(this.gulp);
+    const visible = hunting || held;
     squid.root.visible = visible;
-    if (visible) this.placeSquid();
+    if (hunting) this.placeSquid(chase);
+    else if (held && this.gulp) this.holdSquid(this.gulp.index);
     const target = visible ? squid.root.getWorldPosition(this.target) : null;
     return pulses.show(
       {
@@ -320,24 +359,28 @@ class SpermWhaleAssembly implements Assembly {
         sound: dive.sound,
         ages: pulseAges(dive.sound, this.pulseClock),
         target,
-        targetPresence: visible ? (chase?.presence ?? 0) : 0,
+        targetPresence: hunting ? (chase?.presence ?? 0) : held ? 1 : 0,
       },
       this.frames.emitter,
     );
   }
 
-  private placeSquid(): void {
-    const chase = this.state.chase;
-    if (!chase) return;
+  private placeSquid(chase: ChaseReading): void {
+    this.positionSquid(chase.azimuthRad, chase.elevationRad, chase.distanceM);
+  }
+
+  private holdSquid(index: number): void {
+    const { azimuthRad, elevationRad } = squidBearing(index);
+    this.positionSquid(azimuthRad, elevationRad, 0);
+  }
+
+  private positionSquid(azimuthRad: number, elevationRad: number, distanceM: number): void {
     const { steady, body } = this.frames;
     const root = this.parts.squid.root;
-    const direction = bearing(chase.azimuthRad, chase.elevationRad, this.target);
+    const direction = bearing(azimuthRad, elevationRad, this.target);
     const mouth = steady.worldToLocal(body.localToWorld(this.scratch.set(MOUTH.x, MOUTH.y, 0)));
-    const toMouth = 1 - smoothstep(chase.distanceM, 0, MOUTH_BLEND_RANGE_M);
-    root.position
-      .set(SNOUT_X, 0, 0)
-      .lerp(mouth, toMouth)
-      .addScaledVector(direction, chase.distanceM);
+    const toMouth = 1 - smoothstep(distanceM, 0, MOUTH_BLEND_RANGE_M);
+    root.position.set(SNOUT_X, 0, 0).lerp(mouth, toMouth).addScaledVector(direction, distanceM);
     root.quaternion.setFromUnitVectors(FORWARD, direction);
     const sway = SQUID_SWAY.rad * Math.sin(this.lifeSeconds * SQUID_SWAY.perS);
     root.quaternion.multiply(this.turn.setFromAxisAngle(UP, sway));

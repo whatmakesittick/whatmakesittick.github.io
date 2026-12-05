@@ -1,5 +1,6 @@
 import { toRadians } from '@core/math';
 import { CHASE_ROLL_DEG } from '../model/chases';
+import type { EaseSpec } from './parts/group/displayEase';
 
 export const PULSE_CLOCK_RESET_S = 0.4;
 export const AMPLITUDE_EASE_PER_S = 0.5;
@@ -7,7 +8,22 @@ export const GROUP_HIDDEN_BELOW_M = 160;
 
 export const FLUKE_UP = {
   archRiseS: [1, 9],
-  archFallS: [12, 19],
+  archFallS: [16, 22],
+} as const;
+
+export const ROLL_EASE: EaseSpec = {
+  ratePerS: toRadians(CHASE_ROLL_DEG) / 1.2,
+  holdS: 1.3,
+  softenS: 0.12,
+};
+
+export const ARCH_EASE: EaseSpec = { ratePerS: 2.5, holdS: 0, softenS: 0.08 };
+
+export const BREATH = {
+  liftM: 0.3,
+  riseTo: 0.2,
+  fallFrom: 0.4,
+  fallTo: 0.9,
 } as const;
 
 export const SURFACE_REST = {
@@ -56,7 +72,7 @@ export interface RestingMember {
 }
 
 export const CALF_REST: RestingMember = {
-  floatM: 0.26,
+  floatM: 0.62,
   idlePeriodS: 5.4,
   idleOffset: 0.31,
   heaveM: 0.05,
@@ -65,7 +81,7 @@ export const CALF_REST: RestingMember = {
   strokeAmplitude: 0.14,
   strokePeriodS: 4.5,
   lookYawRad: toRadians(-9),
-  lookTurn: -0.35,
+  lookTurn: 0.35,
 };
 
 export const BABYSITTER_REST: RestingMember = {
