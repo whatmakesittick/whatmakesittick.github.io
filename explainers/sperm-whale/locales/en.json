@@ -203,7 +203,7 @@
       "title": "The hunt",
       "p1": "She has clicked since the way down, about once a second, sometimes twice. Each click flies out, hits whatever is ahead and comes back as an <strong>echo</strong>. Finding things by their echoes is called <strong>echolocation</strong>. Sound in sea water moves about 1,500 m every second. So the echo from a squid 500 m away takes 0.67 seconds to come back.",
       "p2": "Here, for about 28 minutes, 6 in 10 of her dive, she hunts. Slide the distance down and watch the echo delay shrink: 0.13 seconds at 100 m, 13 milliseconds at 10 m. How far she can hear a squid has never been measured. A few hundred metres is the best guess.",
-      "p3": "As she closes in, the clicks speed up into a <strong>buzz</strong>. Slide down to find where it starts: about 9 m from the squid. The gaps shrink to about 20 milliseconds, 50 to 100 clicks a second, close to the 12 milliseconds an echo needs from 9 m. A typical buzz lasts about 9 seconds. Buzz clicks are 20 to 40 decibels quieter than usual ones, so she does not stun the squid with sound.",
+      "p3": "As she closes in, the clicks speed up into a <strong>buzz</strong>. Slide down to find where it starts: about 9 m from the squid. The gaps shrink to 10 to 20 milliseconds. That is 50 to 100 clicks a second, and close to the 12 milliseconds an echo needs from 9 m. A typical buzz lasts about 9 seconds. Buzz clicks are 20 to 40 decibels quieter than usual ones, so she does not stun the squid with sound.",
       "p4": "Now and then she rolls onto her side, up to about 110 degrees. She does not hang upside down. At the end her head jerks, probably as her jaw snaps, and the squid is gone. Nobody has seen how she takes it, and swallowed squid mostly show no tooth marks. Most squid are under 1 m long and weigh a few kilograms.",
       "p5": "She needs about 3 percent of her weight a day, roughly 450 kg for a 15 tonne female. A dive holds about 15 to 25 buzzes, and she makes about 20 dives a day. That is hundreds of squid. Switch on Sound to hear recorded clicks, one for each ring that leaves her head, at the model's rhythm, and a recorded buzz. The blow and the water are made by the computer."
     },
@@ -215,8 +215,5 @@
       "p4": "That was one dive. She makes about 20 a day and spends more than 7 in 10 of her time in these cycles. Whaling cut sperm whale numbers until it was banned in 1986, and the International Union for Conservation of Nature still rates them as Vulnerable. Much of a dive has never been measured: her heart, where her lungs fold, how far she hears a squid.",
       "p5": "A few things here are drawn, not measured. All 18 chases are drawn alike, and the ribs fold between 30 and 100 m. Her hunting strokes are the model's choice, since the stroke data come almost all from the way up. The heart and the lungs are drawn where whales of her build usually keep them. The rings are drawn slow, the squid is drawn about 1 m long with its arms, and the calf is drawn at a newborn's size."
     }
-  },
-  "scene": {
-    "alt": "Sperm whale model. {{phase}}. Depth {{depth}} m."
   }
 }
