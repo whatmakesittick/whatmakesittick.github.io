@@ -34,6 +34,7 @@ function sourceAt(units: number) {
   return {
     headingRad: () => dive.headingRad,
     depthM: () => dive.depthM,
+    anchor: () => centre.clone(),
     box: (id: keyof typeof REGION_SPECS) => regionFromSpec(REGION_SPECS[id]).translate(centre),
   };
 }

@@ -1,4 +1,4 @@
-import { Box3 } from 'three';
+import { Box3, Vector3 } from 'three';
 import type { Object3D } from 'three';
 import { CameraViews } from '@core/scene/cameraViews';
 import { runPaced, yieldToMain } from '@core/scene/pacing';
@@ -46,6 +46,7 @@ export class WhaleController {
         headingRad: () => this.state?.dive.headingRad ?? 0,
         depthM: () => this.state?.dive.depthM ?? 0,
         box: (id) => this.assembly?.region(id).clone() ?? null,
+        anchor: (id) => this.assembly?.anchor(id).getWorldPosition(new Vector3()) ?? null,
       }),
       region: () => null,
       anchor: () => this.assembly?.anchor(this.followed) ?? null,
