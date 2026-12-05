@@ -13,7 +13,7 @@ export type { BlowSample };
 
 const BLOW_ORDER = 8;
 const SPRAY_TINT = '#f3f7fa';
-const SHADE_LOW = 0.74;
+const SHADE_LOW = 0.55;
 const SHADE_HEIGHT_M = 3;
 const VECTOR_SIZE = 3;
 

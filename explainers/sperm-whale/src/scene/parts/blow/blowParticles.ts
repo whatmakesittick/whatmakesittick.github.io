@@ -27,14 +27,14 @@ const PLUME = {
 } as const;
 
 const PUFF = {
-  baseWidthM: [0.16, 0.3],
-  growth: 2.0,
-  alpha: [0.35, 0.6],
+  baseWidthM: [0.4, 0.7],
+  growth: 1.2,
+  alpha: [0.65, 0.95],
   edgeThinning: 0.65,
-  coreBoost: 0.6,
+  coreBoost: 0.9,
   ageThinning: 0.55,
-  coreReachM: 1.2,
-  stretchS: 0.4,
+  coreReachM: 1.8,
+  stretchS: 0.3,
   maxStretchM: 3.5,
 } as const;
 
