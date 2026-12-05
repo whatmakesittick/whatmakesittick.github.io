@@ -55,7 +55,13 @@ export const OXYGEN_SUBJECT_IDS = ['whale', 'human'] as const;
 
 export type OxygenSubjectId = (typeof OXYGEN_SUBJECT_IDS)[number];
 
-export const CHAPTER_ACTION_IDS = ['oxygen', 'probeDepth', 'noseStep', 'echoRange'] as const;
+export const CHAPTER_ACTION_IDS = [
+  'oxygen',
+  'probeDepth',
+  'noseStep',
+  'echoRange',
+  'depthMark',
+] as const;
 
 export type ChapterActionId = (typeof CHAPTER_ACTION_IDS)[number];
 

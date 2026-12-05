@@ -20,10 +20,9 @@ import { PROBE_DEPTH_RANGE } from '../state';
 import type { WhaleStore, WhaleStoreState } from '../state';
 import { chapterOf } from './chapters';
 import {
-  formatAirShare,
+  formatSmallShare,
   formatAtm,
   formatDuration,
-  formatLight,
   formatMeters,
   formatMlPerKg,
   formatShare,
@@ -59,9 +58,10 @@ function mountDescent(root: Document, store: WhaleStore): Disposer {
     mountLiveReadouts(chapter, store, {
       probePressure: (state) =>
         formatAtm(pressureAtm(state.probeDepthM ?? PROBE_DEPTH_RANGE.default)),
-      probeAir: (state) => formatAirShare(airShare(state.probeDepthM ?? PROBE_DEPTH_RANGE.default)),
+      probeAir: (state) =>
+        formatSmallShare(airShare(state.probeDepthM ?? PROBE_DEPTH_RANGE.default)),
       probeLight: (state) =>
-        formatLight(daylightShare(state.probeDepthM ?? PROBE_DEPTH_RANGE.default)),
+        formatSmallShare(daylightShare(state.probeDepthM ?? PROBE_DEPTH_RANGE.default)),
     }),
   ]);
 }
@@ -70,7 +70,7 @@ function mountDark(root: Document, store: WhaleStore): Disposer {
   return mountLiveReadouts(chapterOf(root, 'dark'), store, {
     markDepth: (state) => formatMeters(markDepthM(state)),
     markPressure: (state) => formatAtm(pressureAtm(markDepthM(state))),
-    markAir: (state) => formatAirShare(airShare(markDepthM(state))),
+    markAir: (state) => formatSmallShare(airShare(markDepthM(state))),
   });
 }
 

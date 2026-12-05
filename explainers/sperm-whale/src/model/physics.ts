@@ -1,8 +1,7 @@
-import { clamp, smoothstep } from '@core/math';
+import { smoothstep } from '@core/math';
 
 export const PRESSURE_STEP_M = 10.06;
 export const SOUND_SPEED_MS = 1500;
-export const LUNG_AIR_SURFACE_L = 400;
 export const RIB_FOLD_RANGE_M = { start: 30, end: 100 } as const;
 export const RED_LIGHT_FOLD_M = 10;
 export const BUZZ_START_RANGE_M = 9;
@@ -57,10 +56,6 @@ export function echoDelayS(rangeM: number): number {
 export function clickGapS(rangeM: number): number {
   if (rangeM > BUZZ_START_RANGE_M) return Math.max(USUAL_CLICK_GAP_S, echoDelayS(rangeM));
   return Math.max(BUZZ_CLICK_GAP_S, echoDelayS(rangeM));
-}
-
-export function clicksPerSecond(gapS: number): number {
-  return 1 / clamp(gapS, BUZZ_CLICK_GAP_S, Number.POSITIVE_INFINITY);
 }
 
 export function oxygenTotalLitres(subject: keyof typeof OXYGEN_STORES, massKg: number): number {

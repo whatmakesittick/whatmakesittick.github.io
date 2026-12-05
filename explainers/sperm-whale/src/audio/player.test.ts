@@ -3,8 +3,6 @@ import {
   BED_DEEP,
   BED_SHALLOW,
   BUZZ_LOOP_PERIOD_S,
-  MASTER_GAIN,
-  audioGraphState,
   bedSettings,
   createWhalePlayer,
 } from './player';
@@ -142,7 +140,6 @@ describe('whale player', () => {
     const createContext = vi.fn();
     createWhalePlayer({ createContext, root: fakeRoot() });
     expect(createContext).not.toHaveBeenCalled();
-    expect(audioGraphState().contextState).toBe('none');
   });
 
   it('loads each file once on first on()', async () => {
@@ -171,15 +168,16 @@ describe('whale player', () => {
     player.coda();
     player.follow({ ...RUNNING, buzz: true });
     expect(context.sources.length).toBe(before + 1);
-    expect(audioGraphState().loopActive).toBe(false);
   });
 
   it('runs the bed while active and stops it when paused', async () => {
-    const { player } = await ready();
+    const { context, player } = await ready();
     player.follow(RUNNING);
-    expect(audioGraphState()).toMatchObject({ bedActive: true, masterGain: MASTER_GAIN });
+    const bed = context.sources.find((source) => source.loop);
+    expect(bed?.starts).toHaveLength(1);
+    expect(bed?.stops).toHaveLength(0);
     player.follow({ ...RUNNING, active: false });
-    expect(audioGraphState().bedActive).toBe(false);
+    expect(bed?.stops).toHaveLength(1);
   });
 
   it('moves the bed filter with depth', async () => {
@@ -193,14 +191,15 @@ describe('whale player', () => {
     vi.useFakeTimers();
     const { context, player } = await ready();
     player.follow({ ...RUNNING, buzz: true });
-    expect(audioGraphState().loopActive).toBe(true);
     const segments = () => context.sources.filter((source) => source.buffer === FILE_BUFFERS.buzz);
     expect(segments()).toHaveLength(1);
     await vi.advanceTimersByTimeAsync(BUZZ_LOOP_PERIOD_S * 1000);
     expect(segments().length).toBeGreaterThan(1);
     expect(segments()[1].starts[0][0]).toBeCloseTo(BUZZ_LOOP_PERIOD_S);
     player.follow(RUNNING);
-    expect(audioGraphState().loopActive).toBe(false);
+    const count = segments().length;
+    await vi.advanceTimersByTimeAsync(BUZZ_LOOP_PERIOD_S * 2000);
+    expect(segments()).toHaveLength(count);
   });
 
   it('fires a blow only while wanted', async () => {
@@ -223,6 +222,5 @@ describe('whale player', () => {
     player.dispose();
     expect(context.close).toHaveBeenCalled();
     expect(root.removeEventListener).toHaveBeenCalledWith('visibilitychange', expect.any(Function));
-    expect(audioGraphState().contextState).toBe('none');
   });
 });

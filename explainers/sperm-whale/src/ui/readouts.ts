@@ -5,9 +5,9 @@ import { diveAt } from '../model/dive';
 import { airShare, pressureAtm } from '../model/physics';
 import type { WhaleStoreState } from '../state';
 import { THEME } from '../theme';
-import { formatAirShare, formatAtm, formatDiveTime, formatMeters } from './format';
+import { formatSmallShare, formatAtm, formatDiveTime, formatMeters } from './format';
 
-export const DEPTH_METER_MAX_M = 850;
+const DEPTH_METER_MAX_M = 850;
 export const PRESSURE_METER_RANGE_ATM = 85;
 
 const reading = (state: WhaleStoreState) => diveAt(state.phase);
@@ -38,7 +38,7 @@ export const WHALE_READOUTS: readonly Readout<WhaleStoreState>[] = [
     id: 'air',
     labelKey: 'readouts.air',
     numeric: true,
-    value: (state) => formatAirShare(airShare(reading(state).depthM)),
+    value: (state) => formatSmallShare(airShare(reading(state).depthM)),
   },
   {
     id: 'diveTime',

@@ -6,8 +6,6 @@ import { DEPTH_MARK_IDS } from '../model/marks';
 import { PROBE_DEPTH_RANGE } from '../state';
 import type { WhaleStoreState } from '../state';
 
-export type WhaleActionId = ChapterActionId | 'depthMark';
-
 const FIRST_NOSE_STEP = NOSE_STEP_IDS[0];
 
 function parseNumber(value: string): number {
@@ -16,7 +14,7 @@ function parseNumber(value: string): number {
   return parsed;
 }
 
-export const CHAPTER_ACTIONS: Record<WhaleActionId, ChapterAction<WhaleStoreState>> = {
+export const CHAPTER_ACTIONS: Record<ChapterActionId, ChapterAction<WhaleStoreState>> = {
   oxygen: {
     run: (state, value) => state.setOxygenFor(parseOption(value, OXYGEN_SUBJECT_IDS)),
     current: (state) => state.oxygenFor,

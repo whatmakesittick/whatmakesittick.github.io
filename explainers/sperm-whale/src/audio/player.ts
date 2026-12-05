@@ -4,8 +4,8 @@ import type { BufferLoader } from './assets';
 import { BUZZ_FADE_S, BUZZ_SECONDS, SLICE_SECONDS, sliceAt, sliceOffsetS } from './sprite';
 import type { SoundFile } from './sprite';
 
-export const MASTER_GAIN = 0.25;
-export const SOUND_OFF_FADE_S = 0.05;
+const MASTER_GAIN = 0.25;
+const MS_PER_SECOND = 1000;
 export const FADE_TIME_CONSTANT_S = 0.04;
 export const DEPTH_TIME_CONSTANT_S = 0.4;
 export const LIMITER_SETTINGS = {
@@ -64,13 +64,6 @@ export interface PlayerOptions {
   load?: BufferLoader;
 }
 
-export interface AudioGraphState {
-  contextState: string;
-  bedActive: boolean;
-  loopActive: boolean;
-  masterGain: number;
-}
-
 interface Graph {
   context: AudioContext;
   master: GainNode;
@@ -87,19 +80,6 @@ interface Layer {
 type Buffers = Partial<Record<SoundFile, AudioBuffer>>;
 
 const FILES: readonly SoundFile[] = ['clicks', 'coda', 'buzz'];
-
-let currentState: (() => AudioGraphState) | undefined;
-
-const IDLE_STATE: AudioGraphState = {
-  contextState: 'none',
-  bedActive: false,
-  loopActive: false,
-  masterGain: 0,
-};
-
-export function audioGraphState(): AudioGraphState {
-  return currentState?.() ?? IDLE_STATE;
-}
 
 export function bedSettings(daylight: number): { cutoffHz: number; gain: number } {
   return {
@@ -174,21 +154,11 @@ class WhalePlayerImpl implements WhalePlayer {
   private loading = false;
   private position = 0;
   private suspendTimer: ReturnType<typeof setTimeout> | undefined;
-  private stateReport: (() => AudioGraphState) | undefined;
 
   constructor(createContext: () => AudioContext, root: SoundDocument, load: BufferLoader) {
     this.createContext = createContext;
     this.root = root;
     this.load = load;
-  }
-
-  graphState(): AudioGraphState {
-    return {
-      contextState: this.graph?.context.state ?? 'none',
-      bedActive: this.bed !== undefined,
-      loopActive: this.loop !== undefined,
-      masterGain: this.graph?.master.gain.value ?? 0,
-    };
   }
 
   on(): void {
@@ -205,7 +175,7 @@ class WhalePlayerImpl implements WhalePlayer {
     this.apply();
     if (!this.graph) return;
     this.cancelSuspend();
-    this.suspendTimer = setTimeout(() => this.suspendIfOff(), BED_STOP_DELAY_S * 1000);
+    this.suspendTimer = setTimeout(() => this.suspendIfOff(), BED_STOP_DELAY_S * MS_PER_SECOND);
   }
 
   follow(mix: Mix): void {
@@ -261,16 +231,12 @@ class WhalePlayerImpl implements WhalePlayer {
     this.graph?.master.disconnect();
     this.graph?.context.close().catch(ignore);
     this.graph = undefined;
-    if (currentState === this.stateReport) currentState = undefined;
   }
 
   private ensureGraph(): Graph {
     if (this.graph) return this.graph;
     this.graph = createGraph(this.createContext());
     this.root.addEventListener('visibilitychange', this.onVisibility);
-    const report = () => this.graphState();
-    currentState = report;
-    this.stateReport = report;
     return this.graph;
   }
 
@@ -371,7 +337,7 @@ class WhalePlayerImpl implements WhalePlayer {
     layer.nodes.push(source);
     const next = when + BUZZ_LOOP_PERIOD_S;
     const wait = Math.max(0, next - BUZZ_LOOKAHEAD_S - context.currentTime);
-    layer.timer = setTimeout(() => this.scheduleSegment(layer, next), wait * 1000);
+    layer.timer = setTimeout(() => this.scheduleSegment(layer, next), wait * MS_PER_SECOND);
   }
 
   private resume(context: AudioContext): void {

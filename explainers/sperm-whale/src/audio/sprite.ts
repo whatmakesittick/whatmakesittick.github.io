@@ -1,6 +1,5 @@
 export const SLICE_SECONDS = 0.3;
 export const SLICE_COUNT = 4;
-export const SLICE_PEAK_S = 0.06;
 export const SLICE_ROTATION: readonly number[] = [0, 1, 2, 3, 2, 1];
 
 export const BUZZ_SECONDS = 5.2;

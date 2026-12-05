@@ -9,7 +9,6 @@ import type {
   ViewOptions,
 } from '../ids';
 import { CHASES } from '../model/chases';
-import { DEPTH_MARK_IDS } from '../model/marks';
 import type { DepthMarkId } from '../model/marks';
 import { PHASE_RANGES, PHASE_SECONDS, unitsAtSeconds } from '../model/timeMap';
 
@@ -37,8 +36,6 @@ export const CHAPTER_CONTROL_DEFAULTS: ChapterControls = {
   echoRangeM: ECHO_RANGE_M.default,
   depthMark: null,
 };
-
-export { DEPTH_MARK_IDS };
 
 const SLOW_SPEED = 1;
 const HALF_SPEED = 2;

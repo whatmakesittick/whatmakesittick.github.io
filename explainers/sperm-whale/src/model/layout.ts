@@ -4,8 +4,6 @@ import { SHARE_FROM_SNOUT, bodyX } from './scale';
 import type { ShareId } from './scale';
 
 export const REST_SINK_M = 0.9;
-export const WATERLINE_Y = 0;
-export const SEA_FLOOR_M = 3000;
 
 export const GROUP_LAYOUT = {
   calf: { x: 4, z: 3.4 },
@@ -58,14 +56,3 @@ export const REGION_SPECS: Readonly<Record<RegionId, RegionSpec>> = {
   chase: { x: [-6.5, 20], y: [-6, 6], z: [-10, 10] },
   water: { x: [-45, 45], y: [-45, 10], z: [-45, 45] },
 };
-
-export const WORLD_REGIONS: readonly RegionId[] = ['group'];
-
-export const PHONE_FRAMING = {
-  surface: 'whale, calf, babysitter and a blow in one portrait frame',
-  chase: 'whale from behind, lungs and ribcage readable',
-  wide: 'whale as a small shape in a big dim column of water',
-  head: 'whole head, nose organs readable',
-  hunt: 'whale, squid and pulses',
-  below: 'whale from below, the surface and the group above',
-} as const;

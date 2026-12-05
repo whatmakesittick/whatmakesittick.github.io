@@ -4,19 +4,13 @@ import { diveAt } from '../model/dive';
 import { daylightShare } from '../model/physics';
 import type { WhaleStore } from '../state';
 import { PulseClock } from './pulses';
-import { audioGraphState, createWhalePlayer } from './player';
+import { createWhalePlayer } from './player';
 import type { WhalePlayer } from './player';
 
 const CODA_MOMENTS = [MOMENTS.flukeUp, MOMENTS.firstBlow];
 
 export type FrameHook = (callback: (deltaSeconds: number) => void) => () => void;
 export type PlayerFactory = () => WhalePlayer;
-
-const QA_QUERY = 'qa';
-
-function qaEnabled(): boolean {
-  return import.meta.env.DEV || new URLSearchParams(globalThis.location?.search).has(QA_QUERY);
-}
 
 type Snapshot = ReturnType<WhaleStore['getState']>;
 
@@ -93,11 +87,9 @@ export function mountSound(
   binding.start();
   const unsubscribe = store.subscribe(binding.change);
   const stopFrames = onFrame(binding.frame);
-  if (qaEnabled()) Object.assign(globalThis, { __whaleAudioState: audioGraphState });
   return () => {
     unsubscribe();
     stopFrames();
     player.dispose();
-    Reflect.deleteProperty(globalThis, '__whaleAudioState');
   };
 }
