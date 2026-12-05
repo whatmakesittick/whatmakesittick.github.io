@@ -12,8 +12,8 @@ describe('timeline', () => {
   });
 
   it('scales the speed and the whole-dive time', () => {
-    expect(formatSpeed(3)).toBe('1x');
-    expect(formatSpeed(1)).toBe('0.25x');
+    expect(formatSpeed(3)).toBe('1×');
+    expect(formatSpeed(1)).toBe('0.25×');
     expect(describeSpeed(3)).toContain('2.5');
   });
 

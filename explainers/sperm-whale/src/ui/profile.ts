@@ -10,7 +10,6 @@ import type { PhaseId } from '../ids';
 import { CYCLE_S, PHASE_SECONDS, depthAt, diveAt, realSeconds } from '../model';
 import type { WhaleStore } from '../state';
 import { PHASE_TONES, THEME } from '../theme';
-import { formatMeters } from './format';
 
 export interface Point {
   x: number;
@@ -128,7 +127,7 @@ function caption(key: string): HTMLElement {
 
 function describe(units: number): string {
   return t('profile.label', {
-    depth: formatMeters(diveAt(units).depthM),
+    depth: formatNumber(Math.round(diveAt(units).depthM)),
     minutes: formatNumber(cycleMinutes(units)),
   });
 }
