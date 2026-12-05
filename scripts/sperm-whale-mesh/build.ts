@@ -29,6 +29,8 @@ import {
 } from './pack.ts';
 import { report, round, shapeWhale, sharesOf } from './pipeline.ts';
 import type { ShapedPart, ShapedWhale } from './pipeline.ts';
+import { softenRidge } from './ridge.ts';
+import type { RidgeProfile, RidgeSoftening } from './ridge.ts';
 import { ribMarks } from './ribs.ts';
 import { smoothSnout } from './snout.ts';
 import type { SnoutSmoothing } from './snout.ts';
@@ -41,6 +43,22 @@ const SNOUT: SnoutSmoothing = {
   passes: 160,
   keepRadiusM: 0.15,
   keepFadeM: 0.15,
+};
+
+const RIDGE: RidgeSoftening = {
+  startShare: 0.63,
+  fullShare: 0.665,
+  fullEndShare: 0.9,
+  endShare: 0.94,
+  sectorRad: 0.7,
+  sectorFadeRad: 0.4,
+  cellM: 0.01,
+  angleStepRad: 0.02,
+  roundSigmaM: 0.035,
+  humpSigmaM: 0.3,
+  keepKnuckles: 0.75,
+  keepTail: 0.3,
+  tailFadeShare: [0.77, 0.85],
 };
 
 interface PackedPart {
@@ -121,6 +139,10 @@ function openEdgeCentres(positions: Float32Array, indices: Uint32Array): Record<
   return { lungLeft: centre(sides.left), lungRight: centre(sides.right) };
 }
 
+function reportRidge(profile: RidgeProfile): void {
+  report('ridge largest move m', profile.largestMoveM);
+}
+
 function bodyParts(whale: ShapedWhale): PackedPart[] {
   const blowhole = frontPoint(partOf(whale, AIRWAY_ID).positions, whale.lengthM);
   report('blowhole point', blowhole);
@@ -131,7 +153,10 @@ function bodyParts(whale: ShapedWhale): PackedPart[] {
       const coordinates = bodyCoordinates(positions, whale.line, whale.lengthM);
       const regions = regionsOf(positions, indices, shares);
       const shaped = positions.slice();
-      if (entry.id === SKIN_ID) smoothSnout(shaped, indices, shares, blowhole, SNOUT);
+      if (entry.id === SKIN_ID) {
+        smoothSnout(shaped, indices, shares, blowhole, SNOUT);
+        reportRidge(softenRidge(shaped, indices, whale.line, whale.lengthM, RIDGE));
+      }
       return { id: entry.id, positions: shaped, indices, influence, coordinates, regions };
     });
 }
@@ -217,7 +242,11 @@ const USAGE = `usage: node scripts/sperm-whale-mesh/build.ts [source glb] [body 
 
 Reads the CC BY 4.0 "sperm whale interior" model (kept outside the repository, default ${SOURCE_FILE})
 and writes two lazy data modules: the skin and eyes (default ${BODY_OUTPUT_FILE}) and the
-skeleton and organs (default ${ANATOMY_OUTPUT_FILE}). Run from the repository root.`;
+skeleton and organs (default ${ANATOMY_OUTPUT_FILE}). Run from the repository root.
+
+The skin keeps the source vertex order, body coordinates and region marks. Two shape fixes run
+after those are measured: the lumpy snout front is smoothed around the blowhole, and the
+knuckles behind the dorsal hump are rounded to about half their height.`;
 
 async function main(): Promise<void> {
   if (process.argv.includes('--help')) {
