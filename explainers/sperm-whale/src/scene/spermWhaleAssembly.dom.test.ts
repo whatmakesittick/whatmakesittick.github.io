@@ -12,10 +12,10 @@ import { blowTimes, exitPoint } from '../model/dive';
 import { MOMENTS } from '../model/moments';
 import { CYCLE_UNITS } from '../model/playback';
 import { unitsAtSeconds } from '../model/timeMap';
-import type { Assembly, AssemblyResources } from './assembly';
+import type { Assembly, AnatomyLoader, AssemblyResources } from './assembly';
 import { deriveAssemblyState } from './assemblyState';
 import { EULER_ORDER } from './pose';
-import type { WhaleBodyPose } from './parts/contracts';
+import type { Anatomy, WhaleBodyPose } from './parts/contracts';
 import { decodeWhaleMesh } from './parts/whale/meshData';
 import { Whale } from './parts/whale/whale';
 import { whaleMeshData } from './parts/whale/whaleMesh.data';
@@ -26,6 +26,7 @@ const MESH = decodeWhaleMesh(whaleMeshData);
 const JUST_BEFORE_WRAP = CYCLE_UNITS - 1e-7;
 const WRAP_POSE_DIGITS = 2;
 const BREATH_PEAK_S = 1.2;
+const PRECOMPILE_LIMIT_MS = 1500;
 
 function stateAt(
   phase: number,
@@ -54,6 +55,31 @@ function resources(): AssemblyResources {
     } as SceneTextures,
     mesh: MESH,
   };
+}
+
+function fakeAnatomy() {
+  return {
+    group: new Group(),
+    setView: vi.fn<(view: BodyId) => void>(),
+    setSqueeze: () => {},
+    setNoseStep: () => {},
+    setPlaying: () => {},
+    update: () => false,
+    anchor: () => null,
+    dispose: () => {},
+  } satisfies Anatomy;
+}
+
+function withAnatomy(compile?: (object: Object3D) => Promise<unknown>) {
+  const anatomy = fakeAnatomy();
+  const invalidate = vi.fn();
+  const loadAnatomy: AnatomyLoader = () => Promise.resolve(anatomy);
+  const assembly = runNow(
+    createSpermWhaleAssembly({ ...resources(), loadAnatomy, invalidate }, stateAt(500)),
+  );
+  if (compile) assembly.warmUp?.(compile);
+  assembly.setState(stateAt(500, false, 'organs'));
+  return { assembly, anatomy, invalidate };
 }
 
 function build(phase = 0): Assembly {
@@ -238,6 +264,35 @@ describe('sperm whale assembly', () => {
     assembly.setState(stateAt(500, false, 'bones'));
     expect(skull?.visible).toBe(true);
     assembly.dispose();
+  });
+
+  it('shows the anatomy once it is built, even without a shader compile', async () => {
+    const { assembly, anatomy, invalidate } = withAnatomy();
+    await vi.waitFor(() => expect(invalidate).toHaveBeenCalled());
+    expect(anatomy.setView).toHaveBeenLastCalledWith('organs');
+    assembly.dispose();
+  });
+
+  it('shows the anatomy when the shader compile fails', async () => {
+    const { assembly, anatomy, invalidate } = withAnatomy(() => Promise.reject(new Error('lost')));
+    await vi.waitFor(() => expect(invalidate).toHaveBeenCalled());
+    expect(anatomy.setView).toHaveBeenLastCalledWith('organs');
+    assembly.dispose();
+  });
+
+  it('stops waiting for a shader compile that never ends', async () => {
+    vi.useFakeTimers();
+    try {
+      const { assembly, anatomy, invalidate } = withAnatomy(() => new Promise(() => {}));
+      await vi.advanceTimersByTimeAsync(PRECOMPILE_LIMIT_MS - 1);
+      expect(invalidate).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(1);
+      expect(invalidate).toHaveBeenCalled();
+      expect(anatomy.setView).toHaveBeenLastCalledWith('organs');
+      assembly.dispose();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('draws a blow from the scrubber alone', () => {

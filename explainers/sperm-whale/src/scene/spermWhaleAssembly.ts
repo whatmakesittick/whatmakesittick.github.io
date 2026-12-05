@@ -56,6 +56,7 @@ const MOTHER_BLOW_PARTICLES = 720;
 const SQUID_SWAY = { rad: 0.14, perS: 0.7 } as const;
 const FORWARD = new Vector3(1, 0, 0);
 const UP = new Vector3(0, 1, 0);
+const PRECOMPILE_LIMIT_MS = 1500;
 
 interface Frames {
   readonly steady: Group;
@@ -94,6 +95,17 @@ function bearing(azimuthRad: number, elevationRad: number, out: Vector3): Vector
 
 function strokeTarget(clocks: StrokeClocks, state: AssemblyState): number {
   return strokeInputs(clocks, state.dive).amplitude;
+}
+
+function settledWithin(work: Promise<unknown>, limitMs: number): Promise<void> {
+  return new Promise((resolve) => {
+    const timer = setTimeout(resolve, limitMs);
+    const done = () => {
+      clearTimeout(timer);
+      resolve();
+    };
+    work.then(done, done);
+  });
 }
 
 function easeToward(value: number, target: number, step: number): number {
@@ -215,7 +227,7 @@ class SpermWhaleAssembly implements Assembly {
     this.root.traverse((object) => {
       if (!isDrawable(object) || isShown(object) || seen.has(object.material)) return;
       seen.add(object.material);
-      void compile(object);
+      compile(object).catch(() => undefined);
     });
   }
 
@@ -411,11 +423,17 @@ class SpermWhaleAssembly implements Assembly {
       });
   }
 
-  private async precompile(anatomy: Anatomy): Promise<void> {
+  private precompile(anatomy: Anatomy): Promise<void> {
+    const { compile } = this;
+    if (!compile) return Promise.resolve();
     anatomy.setView(this.state.body);
-    const compiled = this.compile?.(this.parts.mother.root);
-    anatomy.setView('skin');
-    await compiled;
+    try {
+      return settledWithin(compile(this.parts.mother.root), PRECOMPILE_LIMIT_MS);
+    } catch {
+      return Promise.resolve();
+    } finally {
+      anatomy.setView('skin');
+    }
   }
 }
 
