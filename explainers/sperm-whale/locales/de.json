@@ -12,7 +12,7 @@
     "gauge": "Live: Tiefe, Druck und Schall"
   },
   "timeline": {
-    "label": "Uhr",
+    "label": "Tauchuhr",
     "phases": "Zu einem Teil des Tauchgangs springen",
     "value": "{{clock}}",
     "during": "{{clock}} auf der Tauchuhr: {{phase}}",
@@ -35,10 +35,6 @@
   "controls": {
     "label": "Steuerung des Modells",
     "body": "Körperansicht",
-    "groups": {
-      "body": "Körperansicht",
-      "oxygen": "Sauerstoffvorrat vergleichen"
-    },
     "bodyOptions": {
       "skin": "Haut",
       "organs": "Organe",
@@ -62,16 +58,16 @@
       "sound": {
         "name": "Ton",
         "short": "Ton",
-        "hint": "Aufgenommene Klicks, einen Buzz und eine Coda hören, dazu ein künstliches Blasen und Wasser (S)"
+        "hint": "Aufgenommene Klicks, einen Buzz und eine Coda hören, dazu ein am Computer erzeugtes Blasen und Wasser (S)"
       }
     }
   },
   "readouts": {
     "depth": "Tiefe",
     "pressure": "Druck",
-    "air": "Luft in der Lunge",
+    "air": "Luftvolumen der Lunge",
     "diveTime": "Tauchzeit",
-    "sound": "Ihre Klicks"
+    "sound": "Ihr Schall"
   },
   "soundStates": {
     "silent": "Still",
@@ -105,7 +101,7 @@
     "eye": "Auge",
     "spermacetiOrgan": "Spermaceti-Organ",
     "junk": "Junk",
-    "phonicLips": "Phonetische Lippen",
+    "phonicLips": "Phonische Lippen",
     "airSacs": "Luftsäcke",
     "skull": "Schädel",
     "lungs": "Lunge",
@@ -122,23 +118,23 @@
       "lungs": "In der Lunge",
       "blood": "Im Blut",
       "muscle": "In den Muskeln",
-      "perKg": "Sauerstoff pro kg"
+      "perKg": "Gespeicherter Sauerstoff"
     },
     "descent": {
       "probeLabel": "Testtiefe",
       "pressure": "Druck",
-      "air": "Restluft in der Lunge",
+      "air": "Luftvolumen der Lunge",
       "light": "Restlicht vom Tag"
     },
     "dark": {
       "groupLabel": "Tiefe wählen",
       "depth": "Tiefe",
       "pressure": "Druck",
-      "air": "Restluft in der Lunge",
+      "air": "Luftvolumen der Lunge",
       "marks": {
-        "freediver": "Menschenrekord, 253 m",
+        "freediver": "Freitauchrekord Mensch, 253 m",
         "tower": "Burj Khalifa, 828 m",
-        "deepest": "Ihr tiefster Tauchgang, 850 m"
+        "deepest": "Ihr tiefster Punkt, etwa 850 m"
       }
     },
     "nose": {
@@ -151,7 +147,7 @@
         "out": "5. Hinaus"
       },
       "captions": {
-        "lips": "Luft wird an den phonetischen Lippen vorbeigedrückt, vorn am Spermaceti-Organ. So entsteht ein kurzer Schallimpuls.",
+        "lips": "Luft wird an den phonischen Lippen vorbeigedrückt, vorn am Spermaceti-Organ. So entsteht ein kurzer Schallimpuls.",
         "back": "Der Impuls läuft durch das Öl im Spermaceti-Organ nach hinten, auf ihren Schädel zu.",
         "bounce": "Hinten, am Schädel, wirkt der Luftsack wie ein Spiegel. Der Impuls prallt ab und kehrt um.",
         "forward": "Er läuft wieder nach vorn, diesmal durch den Junk, die Ölkammern unter dem Organ.",
@@ -180,13 +176,13 @@
       "title": "Abwärts",
       "p1": "Der letzte Atemzug ist getan. Sie wölbt den Rücken, hebt die <strong>Fluke</strong> aus dem Wasser, die beiden breiten Hälften ihrer Schwanzflosse, und gleitet hinab. Das ist das <strong>Fluke-Zeigen</strong>, und damit beginnt ihr Tauchgang. Sie fällt nicht senkrecht in die Tiefe. Sie taucht mit der Nase voran schräg ab, in einem Winkel von etwa 50 bis 60 Grad, und der Weg nach unten dauert etwa 9 Minuten.",
       "p2": "Wenn der Ton an ist, hörst du jetzt eine <strong>Coda</strong>. Eine Coda ist ein kurzes Muster aus Klicks, und die Wale eines Clans teilen ihre Muster. Codas wurden zu Beginn tiefer Tauchgänge aufgenommen und wenn Wale sich an der Oberfläche treffen. Die Seite spielt hier eine ab und noch eine, wenn sie zurück ist.",
-      "p3": "Die meisten Pottwale erreichen 650 bis 1000 m, und dieser Tauchgang geht bis etwa 850 m. Sie sinkt etwa 1,2 m pro Sekunde. Auf ihrem schrägen Weg schwimmt sie etwa 1,45 m pro Sekunde. Sie schlägt fast ohne Pause mit der Fluke und gleitet nur auf etwa 5 Prozent des Weges. In den obersten 100 m trägt die Luft in ihrem Körper sie nach oben, deshalb muss sie ständig gegenhalten. Nach öffentlich zugänglichen Sendedaten dauert ein Schlag etwa 5 Sekunden.",
-      "p4": "Alle 10 m abwärts kommt eine <strong>Atmosphäre</strong> Druck dazu, so viel, wie die ganze Luft über dir an der Oberfläche auf dich drückt. Bei 500 m beträgt der Druck etwa 50 Atmosphären, bei 1000 m etwa 100. Die Luft in ihrer Lunge wird zusammengedrückt: Bei 10 m bleibt die Hälfte, bei 100 m noch 1/11. Ihre Lunge ist dort unten nicht leer. Sie ist klein zusammengepresst.",
-      "p5": "Ihr Brustkorb faltet sich vielleicht ein, wenn die Luft schrumpft. Bei anderen tauchenden Säugetieren wird die Luft aus den Lungenbläschen in steife Atemwege gedrückt, das hält Stickstoff aus dem Blut fern. Bei einem Pottwal hat das noch niemand gemessen. Auch nicht, ab welcher Tiefe sich ihre Lunge faltet. Zieh den Regler durch die ersten 100 m. Das Licht gilt für klares tropisches Wasser."
+      "p3": "Die meisten Pottwale erreichen 650 bis 1000 m, und dieser Tauchgang geht bis etwa 850 m. Sie sinkt etwa 1,2 m pro Sekunde. Auf ihrem schrägen Weg schwimmt sie etwa 1,45 m pro Sekunde. Sie schlägt fast ohne Pause mit der Fluke und gleitet nur auf etwa 5 Prozent des Weges. In den obersten 100 m trägt die Luft in ihrem Körper sie nach oben, deshalb muss sie ständig gegenhalten. Nach offenen Sendedaten, die meist vom Aufstieg stammen, dauert ein Schlag etwa 5 Sekunden.",
+      "p4": "Alle 10 m abwärts kommt eine <strong>Atmosphäre</strong> Druck dazu, so viel, wie die ganze Luft über dir an der Oberfläche auf dich drückt. Bei 500 m beträgt der Druck etwa 50 Atmosphären, bei 1000 m etwa 100. Die Luft in ihrer Lunge wird zusammengedrückt: Ihr Volumen ist bei 10 m die Hälfte, bei 100 m nur noch 1/11. Ihre Lunge ist dort unten nicht leer. Sie ist klein zusammengepresst.",
+      "p5": "Ihr Brustkorb faltet sich vielleicht ein, wenn die Luft schrumpft. Bei anderen tauchenden Säugetieren wird die Luft aus den Lungenbläschen in steife Atemwege gedrückt, das hält wahrscheinlich das meiste Stickstoff aus dem Blut fern. Bei einem Pottwal hat das noch niemand gemessen. Auch nicht, ab welcher Tiefe sich ihre Lunge faltet. Zieh den Regler durch die ersten 100 m. Das Licht gilt für klares tropisches Wasser."
     },
     "dark": {
       "title": "In die Dunkelheit",
-      "p1": "Jetzt verschwindet das Licht. Die <strong>Sonnenlichtzone</strong> reicht bis etwa 200 m, die <strong>Dämmerzone</strong> geht von 200 bis 1000 m, darunter liegt die <strong>Mitternachtszone</strong>. Bei 100 m ist in klarem tropischem Wasser noch etwa 1 Prozent des Tageslichts übrig, bei 200 m fast keins und bei 1000 m keins, das du sehen könntest. Rot verschwindet zuerst, Blau reicht am tiefsten. Hier unten stammt das meiste Licht von Tieren.",
+      "p1": "Jetzt verschwindet das Licht. Die <strong>Sonnenlichtzone</strong> reicht bis etwa 200 m, die <strong>Dämmerzone</strong> geht von 200 bis 1000 m, darunter liegt die <strong>Mitternachtszone</strong>. Bei 100 m ist in klarem tropischem Wasser noch etwa 1 Prozent des Tageslichts übrig, bei 200 m fast keins und bei 1000 m keins, das du sehen könntest. Rot verschwindet zuerst, Blau reicht am tiefsten. Hier unten machen die meisten Tiere ihr eigenes Licht.",
       "p2": "Für ihre Augen bleibt kaum Licht. Ein, zwei Minuten nach dem Abtauchen beginnt sie zu klicken und tastet das Dunkel mit Schall ab. Insgesamt bleibt sie etwa 45 Minuten unten. Sie lebt von ihrem Sauerstoffvorrat, und etwa 90 Prozent davon stecken in Blut und Muskeln.",
       "p3": "Niemand hat je das Herz eines tauchenden Pottwals aufgezeichnet. Bei einem Blauwal mit Sender sank der Herzschlag beim Tauchen auf 4 bis 8 Schläge pro Minute, zeitweise auf 2. Wale wie sie machen vielleicht etwas Ähnliches.",
       "p4": "Forscher haben 16 Pottwalskelette untersucht, von Kälbern bis zu erwachsenen Tieren. Sie fanden Knochenschäden, schlimmer bei größeren Walen, und hielten die Dekompressionskrankheit, die Taucherkrankheit, für die wahrscheinlichste Ursache. Nur die Kälber sahen normal aus. Ein sich faltender Brustkorb hilft also vielleicht, schützt aber nicht vollständig. Probiere mit den Knöpfen drei Tiefen aus."
@@ -194,10 +190,10 @@
     "nose": {
       "title": "Eine Stimme in der Nase",
       "p1": "Stell die Körperansicht auf Organe. Ein großer Teil ihres Kopfes ist Nase: Die Teile, die den Schall erzeugen, machen etwa ein Viertel bis ein Drittel ihrer Länge aus. Der rechte Nasengang erzeugt den Schall und hat keine Verbindung zur Lunge, der linke dient als Atemweg und endet im Blasloch. Warum es so herum ist, weiß niemand.",
-      "p2": "Vorn sitzt ein einziges Paar <strong>phonetische Lippen</strong>. Mit ihnen erzeugt sie den Schall. Andere Zahnwale haben zwei Paare. Dahinter liegt das <strong>Spermaceti-Organ</strong>, ein langes Gehäuse voller Öl. Am Schädel, an seinem hinteren Ende, sitzt ein <strong>Luftsack</strong>. Unter dem Organ liegt der <strong>Junk</strong>, Öl in kleinen Kammern, die durch Knorpel getrennt sind. Ein zweiter Luftsack sitzt ganz vorn.",
+      "p2": "Vorn sitzt ein einziges Paar <strong>phonische Lippen</strong>. Mit ihnen erzeugt sie den Schall. Andere Zahnwale haben zwei Paare. Dahinter liegt das <strong>Spermaceti-Organ</strong>, ein langes Gehäuse voller Öl. Am Schädel, an seinem hinteren Ende, sitzt ein <strong>Luftsack</strong>. Unter dem Organ liegt der <strong>Junk</strong>, Öl in kleinen Kammern, die durch Knorpel getrennt sind. Ein zweiter Luftsack sitzt ganz vorn.",
       "p3": "Geh die Schritte durch, um einem Klick durch ihren Kopf zu folgen. Forscher glauben, dass das der Weg ist, doch nicht jede Einzelheit ist bewiesen. Von der Seite hörst du nicht einen Impuls, sondern eine kurze Reihe, 2 bis 8 Millisekunden auseinander, weil der Klick im Kopf hin und her springt.",
       "p4": "Der Klick ist der lauteste Laut, den ein Tier bekanntermaßen macht, bis zu 236 Dezibel auf der Skala für Schall im Wasser. Vergleiche diese Zahl nicht mit Geräuschen in der Luft, denn die beiden Skalen haben verschiedene Nullpunkte. Direkt vor ihr ist ihr Klick ein einziger scharfer Impuls. Er dauert etwa ein Zehntausendstel einer Sekunde.",
-      "p5": "Wozu ist das Öl sonst gut? Manche Forscher meinten, es wirke als Auftriebstank oder als Rammbock bei Kämpfen zwischen Männchen. Beide Ideen werden angezweifelt, und keine ist geklärt. Dass es für den Schall da ist, ist besser belegt."
+      "p5": "Wozu ist das Öl sonst gut? Manche Forscher meinten, es wirke als Auftriebstank oder als Rammbock bei Kämpfen zwischen Männchen. Beide Ideen werden angezweifelt, und keine ist geklärt. Dass es dem Schall dient, ist besser belegt."
     },
     "hunt": {
       "title": "Die Jagd",
@@ -205,15 +201,15 @@
       "p2": "Hier jagt sie etwa 28 Minuten lang, rund 60 Prozent ihres Tauchgangs. Zieh den Abstand nach unten und sieh, wie die Wartezeit auf das Echo schrumpft: 0,13 Sekunden bei 100 m, 13 Millisekunden bei 10 m. Wie weit sie einen Tintenfisch hören kann, wurde nie gemessen. Einige hundert Meter sind die beste Schätzung.",
       "p3": "Wenn sie näher kommt, werden die Klicks schneller und gehen in einen <strong>Buzz</strong> über, eine sehr schnelle Klickfolge. Zieh weiter nach unten, um zu sehen, wo er beginnt: etwa 9 m vom Tintenfisch. Die Pausen schrumpfen auf 10 bis 20 Millisekunden, das sind 50 bis 100 Klicks pro Sekunde, nahe an den 12 Millisekunden, die ein Echo aus 9 m braucht. Ein typischer Buzz dauert etwa 9 Sekunden. Die Klicks im Buzz sind 20 bis 40 Dezibel leiser als sonst. Sie betäubt den Tintenfisch also nicht mit Schall.",
       "p4": "Ab und zu rollt sie sich auf die Seite, um bis zu etwa 110 Grad. Sie hängt dabei nicht auf dem Kopf. Am Ende ruckt ihr Kopf, wahrscheinlich weil ihr Kiefer zuschnappt, und der Tintenfisch ist weg. Niemand hat gesehen, wie sie ihn fängt, und verschluckte Tintenfische zeigen meist keine Zahnspuren. Die meisten Tintenfische sind unter 1 m lang und wiegen ein paar Kilogramm.",
-      "p5": "Sie frisst am Tag etwa 3 Prozent ihres Gewichts, grob 450 kg bei einem Weibchen von 15 Tonnen. In einem Tauchgang hört man etwa 15 bis 25 Buzz, und sie taucht etwa 20-mal am Tag. Das sind Hunderte Tintenfische. Schalte den Ton ein, um aufgenommene Klicks zu hören, einen für jeden Ring, der ihren Kopf verlässt, im Rhythmus des Modells, dazu einen aufgenommenen Buzz. Das Blasen und das Wasser kommen vom Computer."
+      "p5": "Sie frisst am Tag etwa 3 Prozent ihres Gewichts, grob 450 kg bei einem Weibchen von 15 Tonnen. Ein Tauchgang enthält etwa 15 bis 25 Buzzes, und sie taucht etwa 20-mal am Tag. Das sind Hunderte Tintenfische. Schalte den Ton ein, um aufgenommene Klicks zu hören, einen für jeden Ring, der ihren Kopf verlässt, im Rhythmus des Modells, dazu einen aufgenommenen Buzz. Das Blasen und das Wasser kommen vom Computer."
     },
     "ascent": {
       "title": "Der Weg nach oben",
-      "p1": "Die letzte Jagd endete vor vier Minuten, und die Klicks sind seit zwei Minuten verstummt. Sie ist etwa 330 m tief, also halb oben. Der Aufstieg dauert etwa 8 Minuten, mit etwa 1,4 m pro Sekunde. In den obersten 100 m dehnt sich die Luft in ihrer Lunge aus und trägt sie, also schlägt sie erst und gleitet dann. Auf rund 40 Prozent des Weges nach oben gleitet sie, beim Abstieg fast nie.",
-      "p2": "Hör zu. In den letzten etwa 6 Minuten des Tauchgangs macht sie keinen Laut. Niemand weiß, warum sie still wird: Die Sender zeigen die Stille, aber nicht den Grund. Dann wird es über ihr heller, bis im hellen Fleck der Oberfläche zwei Umrisse auftauchen. Es sind ihr Kalb und der Babysitter.",
-      "p3": "Dieses Kalb ist so klein wie ein Neugeborenes und bleibt deshalb nahe an der Oberfläche. Ältere Kälber im ersten Lebensjahr sind schon bis 285, 337 und 662 m getaucht und haben dabei geklickt. Wenn sie auftaucht, hörst du noch eine Coda, und dann bläst sie. Während sie unten war, ist ihre Familie etwa 2,4 km weitergetrieben.",
+      "p1": "Die letzte Jagd endete vor mehr als vier Minuten, und die Klicks sind seit zwei Minuten verstummt. Sie ist etwa 330 m tief, also halb oben. Der Aufstieg dauert etwa 8 Minuten, mit etwa 1,4 m pro Sekunde. In den obersten 100 m dehnt sich die Luft in ihrer Lunge aus und trägt sie, also schlägt sie erst und gleitet dann. Auf rund 40 Prozent des Weges nach oben gleitet sie, beim Abstieg fast nie.",
+      "p2": "Hör zu. In den letzten etwa 6 Minuten des Tauchgangs macht sie keinen Laut. Die Sender zeigen die Stille, nicht den Grund. Dann wird es über ihr heller, bis im hellen Fleck der Oberfläche zwei Umrisse auftauchen. Es sind ihr Kalb und der Babysitter.",
+      "p3": "Dieses Kalb ist in der Größe eines Neugeborenen gezeichnet, etwa 4 m, und ein so junges Kalb bleibt nahe an der Oberfläche. Kälber im ersten Lebensjahr sind schon bis 285, 337 und 662 m getaucht, und sie haben geklickt. Wenn sie auftaucht, hörst du noch eine Coda, und dann bläst sie. Während sie unten war, ist ihre Familie etwa 2,4 km weitergetrieben.",
       "p4": "Das war ein Tauchgang. Sie macht etwa 20 am Tag und verbringt mehr als 70 Prozent ihrer Zeit in solchen Zyklen. Der Walfang ließ die Zahl der Pottwale sinken, bis er 1986 verboten wurde. Die Weltnaturschutzunion stuft sie noch immer als gefährdet ein. Vieles an einem Tauchgang wurde nie gemessen: ihr Herz, wo ihre Lunge sich faltet, wie weit sie einen Tintenfisch hört.",
-      "p5": "Einiges hier ist gezeichnet, nicht gemessen. Alle 18 Jagden sind gleich gezeichnet, und die Rippen falten sich zwischen 30 und 100 m. Ihre Schläge bei der Jagd sind ausgedacht, denn die Daten zu den Schlägen stammen fast alle vom Weg nach oben. Herz und Lunge sind dort gezeichnet, wo Wale ihrer Bauart sie meist haben. Die Ringe sind langsamer gezeichnet als in Wirklichkeit, der Tintenfisch ist etwa 1 m lang mit Armen, und das Kalb hat die Größe eines Neugeborenen."
+      "p5": "Einiges hier ist gezeichnet, nicht gemessen. Alle 18 Jagden sind gleich gezeichnet, und die Rippen falten sich zwischen 30 und 100 m. Ihre Schläge bei der Jagd sind ausgedacht, denn die Daten zu den Schlägen stammen fast alle vom Weg nach oben. Herz und Lunge sind dort gezeichnet, wo Wale ihrer Bauart sie meist haben. Die Ringe sind langsam gezeichnet, und der Tintenfisch ist etwa 1 m lang mit seinen Armen. Die Anzeige des Tageslichts und der Abstand zwischen ihren Klicks folgen gezeichneten Kurven zwischen den gemessenen Punkten. Auch die Uhr läuft unterschiedlich schnell: am schnellsten bei der Jagd, am langsamsten beim Fluke-Hochwerfen und auf den letzten Metern vor der Oberfläche."
     }
   }
 }
