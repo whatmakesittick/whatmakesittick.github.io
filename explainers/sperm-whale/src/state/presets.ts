@@ -11,8 +11,7 @@ import type {
 import { CHASES } from '../model/chases';
 import { DEPTH_MARK_IDS } from '../model/marks';
 import type { DepthMarkId } from '../model/marks';
-import { MOMENTS } from '../model/moments';
-import { unitsAtSeconds } from '../model/timeMap';
+import { PHASE_RANGES, PHASE_SECONDS, unitsAtSeconds } from '../model/timeMap';
 
 export interface ChapterControls {
   oxygenFor: OxygenSubjectId;
@@ -44,11 +43,10 @@ export { DEPTH_MARK_IDS };
 const SLOW_SPEED = 1;
 const HALF_SPEED = 2;
 const BREATH_START_UNITS = 100;
-const DARK_START_UNITS = 260;
-const FLUKE_UP_LEAD_UNITS = 4;
+const DARK_AFTER_DESCENT_START_S = 238;
 const CLICK_AFTER_APPROACH_S = 10;
 const BUZZ_LEAD_S = 8;
-const ASCENT_START_UNITS = 900;
+const ASCENT_AFTER_START_S = 240;
 const NOSE_CHASE = 0;
 const HUNT_CHASE = 3;
 const NO_HIGHLIGHT: readonly PartId[] = [];
@@ -72,7 +70,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     camera: 'chase',
     speed: HALF_SPEED,
     view: view({}),
-    startAt: MOMENTS.flukeUp + FLUKE_UP_LEAD_UNITS,
+    startAt: PHASE_RANGES.descend.start,
     body: 'organs',
     start: {},
     labels: ['lungs', 'ribcage', 'flukes', 'heart'],
@@ -82,7 +80,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     camera: 'wide',
     speed: HALF_SPEED,
     view: view({}),
-    startAt: DARK_START_UNITS,
+    startAt: unitsAtSeconds(PHASE_SECONDS.descend.start + DARK_AFTER_DESCENT_START_S),
     body: 'skin',
     start: {},
     labels: ['flukes', 'eye'],
@@ -112,7 +110,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     camera: 'below',
     speed: HALF_SPEED,
     view: view({}),
-    startAt: ASCENT_START_UNITS,
+    startAt: unitsAtSeconds(PHASE_SECONDS.ascend.start + ASCENT_AFTER_START_S),
     body: 'skin',
     start: {},
     labels: ['flukes', 'calf', 'babysitter'],

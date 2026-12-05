@@ -46,6 +46,49 @@ describe('time map', () => {
     });
   });
 
+  it('round trips through every segment including the joins', () => {
+    for (let units = 0; units < CYCLE_UNITS; units += 2.5) {
+      expect(unitsAtSeconds(realSeconds(units))).toBeCloseTo(units, 6);
+    }
+    for (let seconds = 0; seconds < CYCLE_S; seconds += 7.3) {
+      expect(realSeconds(unitsAtSeconds(seconds))).toBeCloseTo(seconds, 6);
+    }
+    [150, 180, 400, 800, 970].forEach((units) => {
+      expect(unitsAtSeconds(realSeconds(units))).toBeCloseTo(units, 9);
+    });
+  });
+
+  it('is continuous at the segment joins and the loop wrap', () => {
+    [150, 180, 400, 800, 970].forEach((units) => {
+      expect(realSeconds(units - 1e-6)).toBeCloseTo(realSeconds(units), 3);
+      expect(realSeconds(units + 1e-6)).toBeCloseTo(realSeconds(units), 3);
+    });
+    expect(realSeconds(1000 - 1e-6)).toBeCloseTo(CYCLE_S, 3);
+    expect(realSeconds(1000)).toBe(0);
+    expect(unitsAtSeconds(CYCLE_S - 1e-6)).toBeCloseTo(CYCLE_UNITS, 3);
+  });
+
+  it('gives the fluke-up and the first blow their own slow stretch', () => {
+    expect(realSeconds(180) - realSeconds(150)).toBeCloseTo(20, 9);
+    expect(realSeconds(400) - realSeconds(180)).toBeCloseTo(520, 9);
+    expect(realSeconds(970) - realSeconds(800)).toBeCloseTo(450, 9);
+    expect(CYCLE_S - realSeconds(970)).toBeCloseTo(30, 9);
+  });
+
+  it('has a constant time-lapse factor inside each segment', () => {
+    const expected: [number[], number][] = [
+      [[0, 75, 149.9, 1000, 1075], 540 / 150],
+      [[150, 165, 179.9], 20 / 30],
+      [[180, 300, 399.9], 520 / 220],
+      [[400, 600, 799.9], 1680 / 400],
+      [[800, 900, 969.9], 450 / 170],
+      [[970, 985, 999.9], 1],
+    ];
+    expected.forEach(([points, factor]) => {
+      points.forEach((units) => expect(timeLapseFactor(units)).toBeCloseTo(factor, 9));
+    });
+  });
+
   it('finds the phase of a position', () => {
     expect(phaseAt(0)).toBe('breathe');
     expect(phaseAt(399.9)).toBe('descend');
@@ -54,7 +97,7 @@ describe('time map', () => {
   });
 
   it('keeps the hunt from swallowing the scrubber', () => {
-    expect(timeLapseFactor('hunt')).toBeGreaterThan(timeLapseFactor('descend'));
+    expect(timeLapseFactor(600)).toBeGreaterThan(timeLapseFactor(300));
     expect(PHASE_RANGES.hunt.end - PHASE_RANGES.hunt.start).toBeLessThanOrEqual(CYCLE_UNITS * 0.4);
   });
 

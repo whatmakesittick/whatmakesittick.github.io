@@ -28,26 +28,70 @@ export function phaseAt(units: number): PhaseId {
   return ORDER.find((id) => wrapped < PHASE_RANGES[id].end) ?? 'ascend';
 }
 
+interface Segment {
+  units: { start: number; end: number };
+  seconds: { start: number; end: number };
+}
+
+const FLUKE_UP_SEGMENT = { seconds: 20, unitsEnd: 180 } as const;
+const FIRST_BLOW_SEGMENT = { seconds: 30, unitsStart: 970 } as const;
+
+const SEGMENTS: readonly Segment[] = ORDER.flatMap((id): Segment[] => {
+  const units = PHASE_RANGES[id];
+  const seconds = PHASE_SECONDS[id];
+  if (id === 'descend') {
+    const split = seconds.start + FLUKE_UP_SEGMENT.seconds;
+    return [
+      {
+        units: { start: units.start, end: FLUKE_UP_SEGMENT.unitsEnd },
+        seconds: { start: seconds.start, end: split },
+      },
+      {
+        units: { start: FLUKE_UP_SEGMENT.unitsEnd, end: units.end },
+        seconds: { start: split, end: seconds.end },
+      },
+    ];
+  }
+  if (id === 'ascend') {
+    const split = seconds.end - FIRST_BLOW_SEGMENT.seconds;
+    return [
+      {
+        units: { start: units.start, end: FIRST_BLOW_SEGMENT.unitsStart },
+        seconds: { start: seconds.start, end: split },
+      },
+      {
+        units: { start: FIRST_BLOW_SEGMENT.unitsStart, end: units.end },
+        seconds: { start: split, end: seconds.end },
+      },
+    ];
+  }
+  return [{ units, seconds }];
+});
+
+function segmentAtUnits(units: number): Segment {
+  return SEGMENTS.find((segment) => units < segment.units.end) ?? SEGMENTS[SEGMENTS.length - 1];
+}
+
+function segmentAtSeconds(seconds: number): Segment {
+  return SEGMENTS.find((segment) => seconds < segment.seconds.end) ?? SEGMENTS[SEGMENTS.length - 1];
+}
+
+function secondsPerUnit({ units, seconds }: Segment): number {
+  return (seconds.end - seconds.start) / (units.end - units.start);
+}
+
 export function realSeconds(units: number): number {
   const wrapped = wrapUnits(units);
-  const id = phaseAt(wrapped);
-  const units_ = PHASE_RANGES[id];
-  const seconds = PHASE_SECONDS[id];
-  const share = (wrapped - units_.start) / (units_.end - units_.start);
-  return seconds.start + share * (seconds.end - seconds.start);
+  const segment = segmentAtUnits(wrapped);
+  return segment.seconds.start + (wrapped - segment.units.start) * secondsPerUnit(segment);
 }
 
 export function unitsAtSeconds(seconds: number): number {
   const wrapped = ((seconds % CYCLE_S) + CYCLE_S) % CYCLE_S;
-  const id = ORDER.find((phase) => wrapped < PHASE_SECONDS[phase].end) ?? 'ascend';
-  const units = PHASE_RANGES[id];
-  const real = PHASE_SECONDS[id];
-  const share = (wrapped - real.start) / (real.end - real.start);
-  return units.start + share * (units.end - units.start);
+  const segment = segmentAtSeconds(wrapped);
+  return segment.units.start + (wrapped - segment.seconds.start) / secondsPerUnit(segment);
 }
 
-export function timeLapseFactor(id: PhaseId): number {
-  const units = PHASE_RANGES[id];
-  const real = PHASE_SECONDS[id];
-  return (real.end - real.start) / (units.end - units.start);
+export function timeLapseFactor(units: number): number {
+  return secondsPerUnit(segmentAtUnits(wrapUnits(units)));
 }
