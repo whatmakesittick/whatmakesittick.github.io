@@ -2,8 +2,6 @@ import { Box3, Vector3 } from 'three';
 import type { CustomView } from '@core/scene/cameraViews';
 import { frameBox } from '@core/scene/frameBox';
 import type { AnchorId, CameraView, RegionId } from '../ids';
-import { GROUP_LAYOUT } from '../model/layout';
-import { BABYSITTER_LENGTH_M, CALF_LENGTH_M } from '../model/scale';
 
 export type Frame = readonly [forward: number, up: number, right: number];
 
@@ -14,42 +12,47 @@ export interface ViewSource {
   depthM(): number;
 }
 
+interface Lead {
+  forwardM: number;
+  upM: number;
+}
+
 interface ViewSpec {
   regions: readonly RegionId[];
   frame: Frame;
   margin: number;
-  familyAboveM?: number;
-  aheadM?: number;
+  lead?: Lead;
+  nearSurfaceM?: number;
+  nearSurfaceFrame?: Frame;
+  nearSurfaceMargin?: number;
 }
 
-const NEAR_SURFACE_M = 12;
-const REUNION_M = 30;
-const MEMBER_HALF_HEIGHT_M = 1;
-const AHEAD_REACH_M = 2;
-const MEMBER_SHOWN_SHARE = 0.4;
-const MEMBERS = [
-  { ...GROUP_LAYOUT.calf, lengthM: CALF_LENGTH_M },
-  { ...GROUP_LAYOUT.babysitter, lengthM: BABYSITTER_LENGTH_M },
-] as const;
-
+const LEAD_REACH_M = 2;
 const FOLLOWS_HEAD: ReadonlySet<CameraView> = new Set<CameraView>(['head']);
 
 export const VIEW_SPECS: Readonly<Record<CameraView, ViewSpec>> = {
   surface: {
     regions: ['whale'],
-    frame: [0.8, 0.12, -1],
-    margin: 0.85,
-    familyAboveM: NEAR_SURFACE_M,
+    frame: [0.35, 0.2, -1],
+    margin: 0.9,
+    lead: { forwardM: 3, upM: 4 },
   },
   chase: { regions: ['chest'], frame: [-1, 0.35, 0.55], margin: 1.1 },
-  wide: { regions: ['whale'], frame: [0.05, 0.06, -1], margin: 1.4 },
+  wide: { regions: ['whale'], frame: [0.1, -0.25, -1], margin: 1.05 },
   head: { regions: ['head'], frame: [0.2, 0.08, -1], margin: 0.9 },
-  hunt: { regions: ['chest', 'head'], frame: [-0.6, 0.4, -1], margin: 0.9, aheadM: 10 },
+  hunt: {
+    regions: ['chest', 'head'],
+    frame: [0.1, 0.35, -1],
+    margin: 0.9,
+    lead: { forwardM: 11, upM: 0 },
+  },
   below: {
     regions: ['whale'],
-    frame: [-0.5, -0.85, 0.2],
-    margin: 0.6,
-    familyAboveM: REUNION_M,
+    frame: [-0.3, -0.6, -1],
+    margin: 0.9,
+    nearSurfaceM: 40,
+    nearSurfaceFrame: [-0.25, -1, 0.1],
+    nearSurfaceMargin: 0.9,
   },
 };
 
@@ -66,34 +69,21 @@ function unionOf(source: ViewSource, ids: readonly RegionId[]): Box3 | null {
   return boxes.reduce<Box3>((all, box) => all.union(box as Box3), new Box3());
 }
 
-function withAhead(box: Box3, source: ViewSource, aheadM: number): Box3 {
+function withLead(box: Box3, source: ViewSource, lead: Lead): Box3 {
   const head = source.anchor('head');
   if (!head) return box;
-  const point = worldDirection([1, 0, 0], source.headingRad()).multiplyScalar(aheadM).add(head);
+  const point = worldDirection([1, 0, 0], source.headingRad())
+    .multiplyScalar(lead.forwardM)
+    .add(head);
+  point.y += lead.upM;
   return box.union(
-    new Box3().setFromCenterAndSize(point, new Vector3().setScalar(AHEAD_REACH_M * 2)),
+    new Box3().setFromCenterAndSize(point, new Vector3().setScalar(LEAD_REACH_M * 2)),
   );
 }
 
-function withFamily(box: Box3, source: ViewSource): Box3 {
-  const group = source.anchor('group');
-  if (!group) return box;
-  const corner = new Vector3();
-  for (const member of MEMBERS) {
-    for (const end of [-1, 1]) {
-      for (const level of [-1, 1]) {
-        const along = (end * member.lengthM * MEMBER_SHOWN_SHARE) / 2;
-        corner.set(member.x + along, level * MEMBER_HALF_HEIGHT_M, member.z);
-        box.expandByPoint(corner.add(group));
-      }
-    }
-  }
-  return box;
-}
-
-export function framesGroup(view: CameraView, depthM: number): boolean {
-  const { familyAboveM } = VIEW_SPECS[view];
-  return familyAboveM !== undefined && depthM < familyAboveM;
+export function nearSurface(view: CameraView, depthM: number): boolean {
+  const { nearSurfaceM } = VIEW_SPECS[view];
+  return nearSurfaceM !== undefined && depthM < nearSurfaceM;
 }
 
 export function isHeadView(view: CameraView): boolean {
@@ -108,10 +98,11 @@ export function createCameraViews(source: ViewSource): Record<CameraView, Custom
       pose: (slopes) => {
         const regions = unionOf(source, spec.regions);
         if (!regions) return null;
-        const box = framesGroup(view, source.depthM()) ? withFamily(regions, source) : regions;
-        if (spec.aheadM) withAhead(box, source, spec.aheadM);
-        const direction = worldDirection(spec.frame, source.headingRad());
-        return frameBox(box, direction, slopes, spec.margin);
+        const box = spec.lead ? withLead(regions, source, spec.lead) : regions;
+        const near = nearSurface(view, source.depthM());
+        const frame = near ? (spec.nearSurfaceFrame ?? spec.frame) : spec.frame;
+        const margin = near ? (spec.nearSurfaceMargin ?? spec.margin) : spec.margin;
+        return frameBox(box, worldDirection(frame, source.headingRad()), slopes, margin);
       },
     };
     return [view, custom] as const;

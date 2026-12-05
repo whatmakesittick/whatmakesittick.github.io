@@ -4,6 +4,7 @@ import { THEME } from '../theme';
 const WHALE_DIM = { saturation: 0.75, brightness: 0.8, emissive: 0.25 } as const;
 
 export const SEA_LIMITS = {
+  cameraFov: 40,
   cameraNear: 0.3,
   cameraFar: 4000,
   fogNear: 6,
@@ -18,6 +19,7 @@ export const SCENE_OPTIONS: SceneOptions = {
   fog: { color: THEME.seaShallow, near: SEA_LIMITS.fogNear, far: SEA_LIMITS.fogFar },
   stage: false,
   camera: {
+    fov: SEA_LIMITS.cameraFov,
     near: SEA_LIMITS.cameraNear,
     far: SEA_LIMITS.cameraFar,
     maxPolarAngle: SEA_LIMITS.maxPolarAngle,

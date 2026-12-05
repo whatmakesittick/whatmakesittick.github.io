@@ -8,7 +8,7 @@ import { MOMENTS } from '../model/moments';
 import { unitsAtSeconds } from '../model/timeMap';
 import { REGION_SPECS } from '../model/layout';
 import { regionFromSpec } from '@core/scene/regions';
-import { createCameraViews, framesGroup, worldDirection } from './cameraViews';
+import { createCameraViews, nearSurface, worldDirection } from './cameraViews';
 
 const SLOPES = { vertical: 0.5, horizontal: 0.3 };
 const LAST_UNITS = 999;
@@ -51,10 +51,10 @@ describe('camera views', () => {
     }
   });
 
-  it('brings the family into the view from below only near the surface', () => {
-    expect(framesGroup('below', 300)).toBe(false);
-    expect(framesGroup('below', 20)).toBe(true);
-    expect(framesGroup('hunt', 20)).toBe(false);
+  it('swings the view from below under her only near the surface', () => {
+    expect(nearSurface('below', 300)).toBe(false);
+    expect(nearSurface('below', 20)).toBe(true);
+    expect(nearSurface('hunt', 20)).toBe(false);
   });
 
   it('turns the side direction with her heading', () => {

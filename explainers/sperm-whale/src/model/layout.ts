@@ -8,8 +8,8 @@ export const WATERLINE_Y = 0;
 export const SEA_FLOOR_M = 3000;
 
 export const GROUP_LAYOUT = {
-  calf: { x: 1.5, z: 5.5 },
-  babysitter: { x: 3, z: 12 },
+  calf: { x: 4, z: 3.4 },
+  babysitter: { x: -5, z: 8 },
 } as const;
 
 export interface BodyAnchor {
