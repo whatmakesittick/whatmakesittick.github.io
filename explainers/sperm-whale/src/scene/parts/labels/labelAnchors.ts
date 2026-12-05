@@ -5,6 +5,7 @@ import { BODY_ANCHORS, anchorPosition, partShown } from '../../../model/layout';
 import type { BodyPartId } from '../../../model/layout';
 import type { Anatomy, WhaleBody } from '../contracts';
 import type { BodyGeometry } from '../whale/meshData';
+import { hiddenFromAbove } from '../whale/skin/submergedFade';
 
 type Region = 'flipper' | 'fluke';
 
@@ -89,6 +90,8 @@ export class LabelAnchors {
   private readonly frame: Object3D;
   private readonly rest: Readonly<Record<BodyPartId, Vector3>>;
   private readonly world = new Vector3();
+  private readonly camera = new Vector3(0, -1, 0);
+  private view: BodyId = 'skin';
 
   constructor(frame: Object3D, rest: Record<BodyPartId, Vector3>, others: OtherAnchors) {
     this.frame = frame;
@@ -107,6 +110,7 @@ export class LabelAnchors {
   }
 
   follow(whale: WhaleBody, view: BodyId, anatomy: Anatomy | null): void {
+    this.view = view;
     BODY_PARTS.forEach((id) => {
       const anchor = this.anchors.get(id) as Object3D;
       anchor.visible = partShown(id, view);
@@ -114,6 +118,20 @@ export class LabelAnchors {
       const inner = anatomy?.anchor(id) ?? null;
       if (inner) this.followInner(anchor, inner);
       else whale.bodyPoint(this.rest[id], anchor.position);
+    });
+    this.hideSunk();
+  }
+
+  watch(camera: Vector3): void {
+    this.camera.copy(camera);
+    this.hideSunk();
+  }
+
+  private hideSunk(): void {
+    BODY_PARTS.forEach((id) => {
+      if (!partShown(id, this.view)) return;
+      const anchor = this.anchors.get(id) as Object3D;
+      anchor.visible = !hiddenFromAbove(anchor.getWorldPosition(this.world), this.camera);
     });
   }
 

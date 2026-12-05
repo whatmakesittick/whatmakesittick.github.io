@@ -26,6 +26,8 @@ const MESH = decodeWhaleMesh(whaleMeshData);
 const JUST_BEFORE_WRAP = CYCLE_UNITS - 1e-7;
 const WRAP_POSE_DIGITS = 2;
 const BREATH_PEAK_S = 1.2;
+const CAMERA_ABOVE = new Vector3(0, 30, 0);
+const CAMERA_BELOW = new Vector3(0, -30, 0);
 const PRECOMPILE_LIMIT_MS = 1500;
 
 function stateAt(
@@ -162,11 +164,11 @@ describe('sperm whale assembly', () => {
 
   it('moves on its own exactly while playing', () => {
     const assembly = build(300);
-    expect(assembly.update(0.1, 10)).toBe(false);
+    expect(assembly.update(0.1, CAMERA_BELOW)).toBe(false);
     assembly.setState(stateAt(300, true));
-    expect(assembly.update(0.1, 10)).toBe(true);
+    expect(assembly.update(0.1, CAMERA_BELOW)).toBe(true);
     assembly.setState(stateAt(300, false));
-    expect(assembly.update(0.1, 10)).toBe(false);
+    expect(assembly.update(0.1, CAMERA_BELOW)).toBe(false);
     assembly.dispose();
   });
 
@@ -174,8 +176,8 @@ describe('sperm whale assembly', () => {
     const assembly = build(500);
     const before = worldPoints(assembly);
     const skin = skinPositions(assembly);
-    assembly.update(0.5, 10);
-    assembly.update(0.5, 10);
+    assembly.update(0.5, CAMERA_BELOW);
+    assembly.update(0.5, CAMERA_BELOW);
     expectSamePoints(before, worldPoints(assembly));
     expect(skinPositions(assembly)).toEqual(skin);
     assembly.dispose();
@@ -185,8 +187,8 @@ describe('sperm whale assembly', () => {
     const a = build(300);
     const b = build(300);
     a.setState(stateAt(300, true, 'skin', { pulses: true }));
-    a.update(1.7, 10);
-    a.update(0.9, 10);
+    a.update(1.7, CAMERA_BELOW);
+    a.update(0.9, CAMERA_BELOW);
     a.setState(stateAt(300, false, 'skin', { pulses: true }));
     const hunt = unitsAtSeconds(CHASES[5].buzzStartS + 2);
     a.setState(stateAt(hunt, false, 'skin', { pulses: true }));
@@ -200,7 +202,7 @@ describe('sperm whale assembly', () => {
   it('keeps her still across a pause', () => {
     const assembly = build(300);
     assembly.setState(stateAt(300, true));
-    assembly.update(1.7, 10);
+    assembly.update(1.7, CAMERA_BELOW);
     const before = worldPoints(assembly);
     assembly.setState(stateAt(300, false));
     expectSamePoints(before, worldPoints(assembly));
@@ -293,6 +295,24 @@ describe('sperm whale assembly', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it('hides a label from above once her body there has faded, never from below', () => {
+    const assembly = build(500);
+    const blowhole = assembly.labelAnchors().get('blowhole') as Object3D;
+    assembly.update(0, CAMERA_ABOVE);
+    expect(blowhole.visible).toBe(false);
+    assembly.update(0, CAMERA_BELOW);
+    expect(blowhole.visible).toBe(true);
+    assembly.dispose();
+  });
+
+  it('keeps a label at the surface seen from above', () => {
+    const assembly = build(0);
+    const blowhole = assembly.labelAnchors().get('blowhole') as Object3D;
+    assembly.update(0, CAMERA_ABOVE);
+    expect(blowhole.visible).toBe(true);
+    assembly.dispose();
   });
 
   it('draws a blow from the scrubber alone', () => {

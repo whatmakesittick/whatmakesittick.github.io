@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { submergedFade, submergedPathM } from './submergedFade';
+import { Vector3 } from 'three';
+import { hiddenFromAbove, submergedFade, submergedPathM } from './submergedFade';
 
 describe('submergedFade', () => {
   it('is fully visible at the surface', () => {
@@ -15,5 +16,17 @@ describe('submergedFade', () => {
   it('lengthens the path for a slanted view and caps grazing rays', () => {
     expect(submergedPathM(1, 0.5)).toBe(2);
     expect(submergedPathM(1, 0.001)).toBeCloseTo(1 / 0.12);
+  });
+
+  it('hides a point from above once the body there has faded', () => {
+    const above = new Vector3(0, 20, 0);
+    expect(hiddenFromAbove(new Vector3(0, -1, 0), above)).toBe(false);
+    expect(hiddenFromAbove(new Vector3(0, -4, 0), above)).toBe(true);
+    expect(hiddenFromAbove(new Vector3(60, -1, 0), above)).toBe(true);
+    expect(hiddenFromAbove(new Vector3(0, 0.5, 0), above)).toBe(false);
+  });
+
+  it('never hides a point seen from under the surface', () => {
+    expect(hiddenFromAbove(new Vector3(0, -40, 0), new Vector3(0, -2, 0))).toBe(false);
   });
 });

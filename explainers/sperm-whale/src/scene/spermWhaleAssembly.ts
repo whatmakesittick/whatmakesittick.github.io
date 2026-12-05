@@ -179,7 +179,8 @@ class SpermWhaleAssembly implements Assembly {
     this.apply();
   }
 
-  update(deltaSeconds: number): boolean {
+  update(deltaSeconds: number, camera: Vector3): boolean {
+    this.labels.watch(camera);
     if (!this.state.playing) return false;
     const { dive } = this.state;
     this.clocks = advanceClocks(this.clocks, deltaSeconds, dive.gait.periodS);

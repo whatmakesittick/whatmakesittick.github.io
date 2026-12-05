@@ -98,9 +98,7 @@ export class WhaleController {
   }
 
   update(deltaSeconds: number): boolean {
-    const { rig } = this.dependencies;
-    const cameraDistance = rig.camera.position.distanceTo(rig.controls.target);
-    return this.assembly?.update(deltaSeconds, cameraDistance) ?? false;
+    return this.assembly?.update(deltaSeconds, this.dependencies.rig.camera.position) ?? false;
   }
 
   dispose(): void {
