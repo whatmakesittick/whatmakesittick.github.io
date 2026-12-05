@@ -172,6 +172,7 @@ interface SceneOptions {
   fog?: { color: string; near: number; far: number };
   stage?: boolean; // grid floor and contact shadow, true by default
   camera?: {
+    fov?: number; // vertical field of view in degrees, 32 by default
     near?: number; // camera planes
     far?: number;
     maxPolarAngle?: number; // orbit limit in radians

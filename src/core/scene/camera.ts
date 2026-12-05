@@ -12,7 +12,7 @@ import {
 } from './constants';
 import { CameraTween } from './cameraTween';
 import type { CameraPose } from './frameBox';
-import { NO_SAFE_AREA, applyLens, framingSlopes } from './lens';
+import { NO_SAFE_AREA, applyLens, framingSlopes, lensSlope } from './lens';
 import type { FramingSlopes, ViewportSize } from './lens';
 import { Listeners } from './listeners';
 
@@ -32,6 +32,7 @@ export interface CameraDistance {
 }
 
 export interface CameraOptions {
+  fov?: number;
   near?: number;
   far?: number;
   maxPolarAngle?: number;
@@ -58,6 +59,7 @@ export class CameraRig {
   private distanceOverride: CameraDistance = {};
   private viewport: ViewportSize = { width: 1, height: 1, safe: NO_SAFE_AREA };
   private readonly changes = new Listeners<[]>();
+  private readonly baseSlope: number;
 
   constructor(domElement: HTMLElement, options: CameraOptions = {}) {
     const {
@@ -68,7 +70,9 @@ export class CameraRig {
     } = options;
     this.sceneDistance = options.distance ?? {};
     this.floorMargin = floorMargin;
-    this.camera = new PerspectiveCamera(CAMERA_FOV, 1, near, far);
+    const fov = options.fov ?? CAMERA_FOV;
+    this.baseSlope = lensSlope(fov);
+    this.camera = new PerspectiveCamera(fov, 1, near, far);
     this.controls = new OrbitControls(this.camera, domElement);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = CAMERA_DAMPING;
@@ -84,12 +88,12 @@ export class CameraRig {
 
   setViewport(size: ViewportSize): void {
     this.viewport = size;
-    applyLens(this.camera, size);
+    applyLens(this.camera, size, this.baseSlope);
     this.updateDistanceLimits();
   }
 
   framing(): FramingSlopes {
-    return framingSlopes(this.viewport);
+    return framingSlopes(this.viewport, this.baseSlope);
   }
 
   setBounds(bounds: Box3, floorHeight: number): void {

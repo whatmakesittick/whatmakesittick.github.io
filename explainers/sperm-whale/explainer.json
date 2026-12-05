@@ -1,0 +1,13 @@
+{
+  "slug": "sperm-whale",
+  "tags": ["biology", "sound", "physics"],
+  "topic": "sperm whale deep dive",
+  "cover": "cover.webp",
+  "entry": "src/index.ts",
+  "chapters": "chapters.html",
+  "locales": ["en", "zh", "es", "uk", "pt", "fr", "de", "ja"],
+  "social": {
+    "image": "social/og-image.png",
+    "alt": "A sperm whale seen from the left in dark blue water, a thin ring of sound ahead of her head, next to the title How a sperm whale dives deep and hunts in the dark"
+  }
+}

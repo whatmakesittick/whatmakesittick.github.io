@@ -1,0 +1,215 @@
+{
+  "meta": {
+    "title": "Cómo bucea un cachalote a gran profundidad y caza en la oscuridad",
+    "eyebrow": "Biología, sonido y física",
+    "tagline": "Una madre, una inmersión de 45 minutos: mucha presión, nada de luz y el sonido más fuerte que se sabe que produce un animal.",
+    "description": "Sigue una inmersión de 45 minutos de una madre cachalote: cómo aguanta la respiración, resiste la presión y caza calamares con sonido en la oscuridad.",
+    "summary": "Las últimas respiraciones, el descenso en diagonal, el apretón de la presión, la oscuridad, el clic en su nariz, la caza por eco y la subida en silencio.",
+    "socialAlt": "Un cachalote visto de lado en agua azul oscura, con su cría cerca de la superficie luminosa, junto al título Cómo bucea un cachalote a gran profundidad y caza en la oscuridad"
+  },
+  "stage": {
+    "label": "Modelo interactivo de un cachalote",
+    "gauge": "Profundidad, presión y sonido en vivo"
+  },
+  "timeline": {
+    "label": "Reloj de la inmersión",
+    "phases": "Ir a una parte de la inmersión",
+    "value": "{{clock}}",
+    "during": "{{clock}} en el reloj de la inmersión: {{phase}}",
+    "speed": "Velocidad",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "Los 54 minutos completos en {{minutes}} minutos",
+    "phase": {
+      "breathe": "En la superficie",
+      "descend": "Bajando",
+      "hunt": "De caza",
+      "ascend": "Subiendo"
+    },
+    "jump": {
+      "breathe": "Ir a sus últimas respiraciones en la superficie",
+      "descend": "Ir al momento en que alza la cola y baja en diagonal",
+      "hunt": "Ir al comienzo de la caza",
+      "ascend": "Ir a la subida"
+    }
+  },
+  "controls": {
+    "label": "Controles del modelo",
+    "body": "Vista del cuerpo",
+    "bodyOptions": {
+      "skin": "Piel",
+      "organs": "Órganos",
+      "bones": "Huesos"
+    },
+    "oxygenOptions": {
+      "whale": "Cachalote",
+      "human": "Persona"
+    },
+    "views": {
+      "labels": {
+        "name": "Etiquetas",
+        "short": "Etiquetas",
+        "hint": "Nombres de las partes (L)"
+      },
+      "pulses": {
+        "name": "Anillos de clics",
+        "short": "Anillos",
+        "hint": "Dibujar los clics y sus ecos como anillos (P)"
+      },
+      "sound": {
+        "name": "Sonido",
+        "short": "Sonido",
+        "hint": "Oír clics, un zumbido y una coda grabados, y un soplo y agua hechos por ordenador (S)"
+      }
+    }
+  },
+  "readouts": {
+    "depth": "Profundidad",
+    "pressure": "Presión",
+    "air": "Volumen de aire en los pulmones",
+    "diveTime": "Tiempo bajo el agua",
+    "sound": "Su sonido"
+  },
+  "soundStates": {
+    "silent": "Silencio",
+    "clicks": "Clics",
+    "buzz": "Zumbido"
+  },
+  "units": {
+    "meters": "{{value}} m",
+    "atm": "{{value}} atm",
+    "percent": "{{value}} %",
+    "mlPerKg": "{{value}} ml por kg",
+    "minutesSeconds": "{{minutes}}:{{seconds}}",
+    "seconds": "{{value}} s",
+    "milliseconds": "{{value}} ms"
+  },
+  "profile": {
+    "label": "Perfil de la inmersión: está a {{depth}} m, {{minutes}} minutos después de empezar el ciclo",
+    "zones": {
+      "sunlight": "Luz solar",
+      "twilight": "Crepúsculo",
+      "midnight": "Medianoche"
+    },
+    "axisDepth": "Profundidad (m)",
+    "axisTime": "Minutos desde el inicio del ciclo"
+  },
+  "parts": {
+    "flukes": "Aleta caudal",
+    "flippers": "Aletas",
+    "blowhole": "Espiráculo",
+    "lowerJaw": "Mandíbula inferior",
+    "eye": "Ojo",
+    "spermacetiOrgan": "Órgano del espermaceti",
+    "junk": "Junk",
+    "phonicLips": "Labios fónicos",
+    "airSacs": "Sacos de aire",
+    "skull": "Cráneo",
+    "lungs": "Pulmones",
+    "ribcage": "Caja torácica",
+    "heart": "Corazón",
+    "spine": "Columna",
+    "calf": "Cría",
+    "babysitter": "Cuidadora",
+    "squid": "Calamar"
+  },
+  "chapters": {
+    "breath": {
+      "groupLabel": "Comparar reservas de oxígeno",
+      "lungs": "En los pulmones",
+      "blood": "En la sangre",
+      "muscle": "En los músculos",
+      "perKg": "Oxígeno almacenado"
+    },
+    "descent": {
+      "probeLabel": "Profundidad de prueba",
+      "pressure": "Presión",
+      "air": "Volumen de aire en los pulmones",
+      "light": "Luz del día que queda"
+    },
+    "dark": {
+      "groupLabel": "Elige una profundidad",
+      "depth": "Profundidad",
+      "pressure": "Presión",
+      "air": "Volumen de aire en los pulmones",
+      "marks": {
+        "freediver": "Récord humano de apnea, 253 m",
+        "tower": "Burj Khalifa, 828 m",
+        "deepest": "Su mayor profundidad, unos 850 m"
+      }
+    },
+    "nose": {
+      "groupLabel": "Sigue un clic",
+      "steps": {
+        "lips": "1. Labios",
+        "back": "2. Atrás",
+        "bounce": "3. Rebote",
+        "forward": "4. Adelante",
+        "out": "5. Fuera"
+      },
+      "captions": {
+        "lips": "El aire pasa a presión entre los labios fónicos, en la parte delantera del órgano del espermaceti. Así se crea un pulso de sonido muy corto.",
+        "back": "El pulso viaja hacia atrás por el aceite del órgano del espermaceti, hacia el cráneo.",
+        "bounce": "Al fondo, el saco de aire que está contra el cráneo hace de espejo. El pulso rebota y da la vuelta.",
+        "forward": "Vuelve a avanzar, esta vez por el junk, los compartimentos de aceite que hay debajo del órgano.",
+        "out": "Sale de su cabeza como un clic seco, dirigido hacia delante. Desde un lado se oye una breve fila de pulsos, con 2 a 8 milisegundos entre uno y otro, porque el clic rebota dentro de su cabeza."
+      }
+    },
+    "hunt": {
+      "rangeLabel": "Distancia al calamar",
+      "delay": "El eco vuelve en",
+      "gap": "Próximo clic en",
+      "mode": "Patrón de clics",
+      "modeUsual": "Constante",
+      "modeBuzz": "Zumbido"
+    }
+  },
+  "sections": {
+    "breath": {
+      "title": "Las últimas respiraciones",
+      "p1": "Esta es una madre cachalote, de unos 12 m de largo y unas 15 toneladas. Flota en la superficie, con el lomo apenas fuera del agua. A su lado están su cría pequeña y otro adulto de la familia, la <strong>cuidadora</strong>. Esta inmersión es inventada, pero se basa en lo que han medido los dispositivos de seguimiento puestos a cachalotes reales. La reproducción va acelerada, pero los aletazos mantienen su ritmo real.",
+      "p2": "Los cachalotes viven en grupos familiares de unos 7 a 12 animales. Mientras las madres bucean, otros miembros de la familia suelen vigilar a las crías en la superficie. Los investigadores creen que esta puede ser una de las razones principales por las que las hembras se mantienen unidas. Una cría toma la leche de su madre durante al menos dos años.",
+      "p3": "Suelta el aire por el <strong>espiráculo</strong>, una sola fosa nasal en la parte delantera de la cabeza, a la izquierda. El <strong>soplo</strong> es una nube espesa de gotas que sale hacia delante y a la izquierda, a unos 2 a 5 m de altura. En una zona de estudio, los cachalotes hicieron unos 40 soplos en unos 9 minutos, uno cada 13 segundos más o menos.",
+      "p4": "Sus pulmones guardan solo una décima parte de su oxígeno, más o menos. El resto está sobre todo en la sangre (un 58 %, aproximadamente) y en los músculos (un 34 %, aproximadamente). Por cada kilogramo de cuerpo, almacena unas 4 veces más oxígeno que una persona. Estos porcentajes salen de un modelo, y los de la persona son aproximados. Pulsa los botones para compararlos.",
+      "p5": "Dentro de un momento empezará una inmersión de unos 45 minutos. La cría se queda aquí arriba. Toma una última bocanada de aire."
+    },
+    "descent": {
+      "title": "Bajando",
+      "p1": "Ha tomado su último aliento. Arquea el cuerpo, saca del agua la <strong>aleta caudal</strong> (las dos mitades anchas de su cola) y se desliza bajo la superficie. Es el gesto de <strong>alzar la cola</strong>, y con él empieza la inmersión. No cae en vertical: baja en diagonal, con el morro por delante, inclinada unos 50 a 60 grados, y el descenso dura unos 9 minutos.",
+      "p2": "Si tienes el sonido activado, ahora oyes una <strong>coda</strong>. Una coda es un patrón corto de clics, y los cachalotes de un mismo clan comparten sus patrones. Se han grabado codas al comienzo de inmersiones profundas y cuando los cachalotes se reúnen en la superficie. La página reproduce una aquí, y otra cuando vuelve.",
+      "p3": "La mayoría de los cachalotes bajan de 650 a 1000 m, y esta inmersión llega a unos 850 m. Gana unos 1,2 m de profundidad por segundo, y por su trayectoria inclinada avanza unos 1,45 m por segundo. Mueve la cola casi sin descanso y planea solo durante un 5 % del descenso, más o menos. En los primeros 100 m, el aire de su cuerpo la empuja hacia arriba, así que tiene que seguir nadando con fuerza. Según datos abiertos de dispositivos de seguimiento, medidos sobre todo en la subida, cada aletazo dura unos 5 segundos.",
+      "p4": "Cada 10 m de bajada suman una <strong>atmósfera</strong> de presión, el peso de todo el aire que tienes encima en la superficie. A 500 m la presión es de unas 50 atmósferas, y a 1000 m, de unas 100. El aire de sus pulmones se comprime para caber: a 10 m su volumen es la mitad, y a 100 m, una undécima parte. Allí abajo sus pulmones no están vacíos. Están apretados.",
+      "p5": "Es posible que su caja torácica se pliegue hacia dentro al encogerse el aire. En otros mamíferos buceadores, el aire sale de los sacos del pulmón hacia vías respiratorias rígidas, y así, probablemente, la mayor parte del nitrógeno no pasa a la sangre. Nadie lo ha medido en un cachalote, ni tampoco la profundidad a la que sus pulmones empiezan a plegarse. Mueve el control a lo largo de los primeros 100 m. La luz corresponde a aguas tropicales claras."
+    },
+    "dark": {
+      "title": "Hacia la oscuridad",
+      "p1": "Ahora se va la luz. La <strong>zona de luz solar</strong> llega hasta unos 200 m, la <strong>zona crepuscular</strong> va de 200 a 1000 m, y la <strong>zona de medianoche</strong> está más abajo. En aguas tropicales claras, a 100 m queda alrededor del 1 % de la luz del día; a 200 m, casi nada, y a 1000 m, ninguna que se pueda ver. El rojo desaparece primero y el azul llega más hondo. Aquí abajo, casi todos los animales fabrican su propia luz.",
+      "p2": "A sus ojos casi no llega luz. Uno o dos minutos después de alzar la cola empieza a hacer clics: explora la oscuridad con sonido. Pasará bajo el agua unos 45 minutos con el oxígeno que lleva almacenado, y unas nueve décimas partes de él están en la sangre y los músculos.",
+      "p3": "Nadie ha registrado nunca los latidos de un cachalote durante una inmersión. En una ballena azul con un dispositivo de seguimiento, el corazón bajó a entre 4 y 8 latidos por minuto al bucear, e incluso a 2. Las ballenas como ella podrían hacer algo parecido.",
+      "p4": "Unos científicos estudiaron 16 esqueletos de cachalote, de crías a adultos. Encontraron daños en los huesos, peores en los cachalotes más grandes, y concluyeron que la causa más probable era la enfermedad por descompresión. Solo las crías tenían un aspecto normal. Así que una caja torácica que se pliega puede ayudar, pero no protege del todo. Usa los botones para probar tres profundidades."
+    },
+    "nose": {
+      "title": "Una voz en la nariz",
+      "p1": "Cambia la vista del cuerpo a «Órganos». Buena parte de su cabeza es nariz: las piezas que producen su sonido ocupan entre una cuarta parte y un tercio de su largo. El conducto nasal derecho produce el sonido y no comunica con los pulmones; el izquierdo es su vía respiratoria y termina en el espiráculo. No se sabe por qué es así y no al revés.",
+      "p2": "Delante hay un par de <strong>labios fónicos</strong>, los labios que producen el sonido, mientras que otros cetáceos con dientes tienen dos pares. Detrás está el <strong>órgano del espermaceti</strong>, una larga caja llena de aceite. Contra el cráneo, al fondo, hay un <strong>saco de aire</strong>. Debajo del órgano está el <strong>junk</strong>, aceite repartido en pequeños compartimentos separados por cartílago. Otro saco de aire está justo en la punta delantera.",
+      "p3": "Pulsa los pasos para seguir un clic por su cabeza. Los investigadores creen que este es el camino, aunque no todos los detalles están comprobados. Desde un lado no se oye un solo pulso, sino una breve fila de pulsos, con 2 a 8 milisegundos entre uno y otro, porque el clic rebota dentro de su cabeza.",
+      "p4": "El clic es el sonido más fuerte que se sabe que produce un animal, hasta 236 decibelios en la escala que se usa para el sonido en el agua. No compares esa cifra con ningún sonido del aire, porque las dos escalas parten de puntos distintos. De frente, su clic es un solo pulso seco. Dura una diezmilésima de segundo, más o menos.",
+      "p5": "¿Para qué más sirve el aceite? Algunos científicos han defendido que el aceite actúa como tanque de flotación, o como ariete en las peleas entre machos. Las dos ideas se discuten y ninguna está resuelta. La que tiene más apoyo es la función del sonido."
+    },
+    "hunt": {
+      "title": "La caza",
+      "p1": "Hace clics desde el descenso, más o menos uno por segundo, y a veces dos. Cada clic sale disparado, choca con lo que tiene delante y vuelve como un <strong>eco</strong>. Localizar cosas por sus ecos se llama <strong>ecolocalización</strong>. El sonido avanza en el agua de mar unos 1500 m por segundo, por eso el eco de un calamar a 500 m tarda 0,67 segundos en volver.",
+      "p2": "Aquí caza durante unos 28 minutos, alrededor del 60 % de la inmersión. Mueve el control para acercar el calamar y mira cómo se acorta el retraso del eco: 0,13 segundos a 100 m, 13 milisegundos a 10 m. Nadie ha medido a qué distancia puede oír a un calamar. La mejor estimación es de unos cientos de metros.",
+      "p3": "Al acercarse, los clics se aceleran hasta formar un <strong>zumbido</strong>. Acerca el calamar con el control para ver dónde empieza: a unos 9 m. Los intervalos se acortan hasta quedar entre 10 y 20 milisegundos, es decir, de 50 a 100 clics por segundo, cerca de los 12 milisegundos que tarda en volver un eco desde 9 m. Un zumbido típico dura unos 9 segundos. Los clics del zumbido son de 20 a 40 decibelios más suaves que los normales, así que no aturde al calamar con el sonido.",
+      "p4": "De vez en cuando gira sobre un costado, hasta unos 110 grados. No se pone boca abajo. Al final sacude la cabeza, probablemente porque cierra la mandíbula de golpe, y el calamar desaparece. Nadie ha visto cómo lo atrapa, y los calamares que traga casi nunca muestran marcas de dientes. La mayoría de los calamares que come miden menos de 1 m y pesan unos pocos kilos.",
+      "p5": "Necesita comer alrededor del 3 % de su peso al día, unos 450 kg para una hembra de 15 toneladas. En cada inmersión hace de 15 a 25 zumbidos, más o menos, y bucea unas 20 veces al día: son cientos de calamares. Activa el sonido para oír clics grabados, uno por cada anillo que sale de su cabeza y al ritmo del modelo, y un zumbido grabado. El ordenador crea el soplo y el agua."
+    },
+    "ascent": {
+      "title": "La subida",
+      "p1": "La última persecución terminó hace más de cuatro minutos, y los clics pararon hace dos. Está a unos 330 m de profundidad, a mitad de camino hacia arriba. La subida dura unos 8 minutos, a unos 1,4 m por segundo. En los primeros 100 m, el aire de sus pulmones se expande y la empuja hacia arriba, así que nada y luego planea. Cerca del 40 % de la subida lo hace planeando, frente a casi nada en el descenso.",
+      "p2": "Escucha. Durante los últimos 6 minutos de la inmersión, más o menos, no emite ningún sonido. Los dispositivos de seguimiento muestran el silencio, no el motivo. Luego la luz crece sobre ella y aparecen dos siluetas en el círculo brillante de la superficie. Son su cría y la cuidadora.",
+      "p3": "Esta cría está dibujada con el tamaño de un recién nacido, unos 4 m, y una cría tan pequeña se queda cerca de la superficie. Crías de su primer año han bajado hasta 285, 337 y 662 m, y hacían clics. Cuando sale a la superficie se oye otra coda, y después sopla. Su familia se ha movido unos 2,4 km mientras ella estaba abajo.",
+      "p4": "Esa fue una inmersión. Hace unas 20 al día y pasa más del 70 % de su tiempo en estos ciclos. La caza de ballenas redujo la población de cachalotes hasta que se prohibió en 1986, y la Unión Internacional para la Conservación de la Naturaleza aún los clasifica como Vulnerables. Hay mucho de una inmersión que nadie ha medido: el corazón, dónde se pliegan los pulmones, a qué distancia oye a un calamar.",
+      "p5": "Algunas cosas de aquí están dibujadas, no medidas. Las 18 persecuciones son idénticas, y las costillas se pliegan entre los 30 y los 100 m. Los aletazos durante la caza los eligió el modelo, porque casi todos los datos de aletazos vienen de la subida. El corazón y los pulmones están donde suelen tenerlos los cachalotes de su tamaño. Los anillos están dibujados lentos, y el calamar, de alrededor de 1 m de largo con sus brazos. La lectura de la luz del día y el intervalo entre sus clics siguen curvas dibujadas entre los puntos medidos. El reloj también corre a distintas velocidades: más rápido durante la caza, y más lento cuando levanta la cola para bajar y en los últimos metros antes de la superficie."
+    }
+  }
+}

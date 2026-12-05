@@ -345,7 +345,7 @@ describe('list_explainers', () => {
     }
   });
 
-  it('biology lists atp-synthase, cherry-flavor, freestyle-swim, heart, mri-scanner and running-form', async () => {
+  it('biology lists atp-synthase, cherry-flavor, freestyle-swim, heart, mri-scanner, running-form and sperm-whale', async () => {
     const client = await connect();
     const res = await client.callTool({ name: 'list_explainers', arguments: { tag: 'biology' } });
     const got = (res.structuredContent as unknown as ListExplainersResult).explainers
@@ -358,6 +358,7 @@ describe('list_explainers', () => {
       'heart',
       'mri-scanner',
       'running-form',
+      'sperm-whale',
     ]);
   });
 

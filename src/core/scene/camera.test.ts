@@ -2,7 +2,14 @@ import { Box3, Object3D, Vector3 } from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import { CameraRig } from './camera';
 import type { CameraOptions } from './camera';
-import { CAMERA_FAR, CAMERA_MAX_POLAR, CAMERA_NEAR, CAMERA_TWEEN_SECONDS } from './constants';
+import { toRadians } from '../math';
+import {
+  CAMERA_FAR,
+  CAMERA_FOV,
+  CAMERA_MAX_POLAR,
+  CAMERA_NEAR,
+  CAMERA_TWEEN_SECONDS,
+} from './constants';
 import type { CameraPose } from './frameBox';
 import { NO_SAFE_AREA } from './lens';
 import type { ViewportSize } from './lens';
@@ -87,6 +94,21 @@ describe('CameraRig', () => {
     expect(rig.camera.far).toBe(9000);
     expect(rig.controls.maxPolarAngle).toBe(2);
     rig.dispose();
+  });
+
+  it('widens the lens and the framing when an explainer asks for a field of view', () => {
+    const standard = new CameraRig(fakeCanvas());
+    const wide = new CameraRig(fakeCanvas(), { fov: 40 });
+    standard.setViewport(VIEWPORT);
+    wide.setViewport(VIEWPORT);
+    expect(standard.camera.fov).toBeCloseTo(CAMERA_FOV);
+    expect(wide.camera.fov).toBeCloseTo(40);
+    expect(wide.framing().vertical).toBeCloseTo(Math.tan(toRadians(20)));
+    expect(wide.framing().horizontal / standard.framing().horizontal).toBeCloseTo(
+      Math.tan(toRadians(20)) / Math.tan(toRadians(CAMERA_FOV / 2)),
+    );
+    standard.dispose();
+    wide.dispose();
   });
 
   it('lets explicit distance limits win over the ones derived from the bounds', () => {
