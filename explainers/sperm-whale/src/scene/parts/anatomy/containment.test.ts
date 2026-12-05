@@ -102,7 +102,6 @@ describe('anatomy stays inside the skin', () => {
         (report[id] ??= []).push(outsideCount(tree, posed[id].positions));
       }
     }
-    console.log('anatomy vertices outside the skin per phase', JSON.stringify(report));
     for (const id of organsView) expect(Math.max(...report[id]), id).toBe(0);
   });
 });

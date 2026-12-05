@@ -12,7 +12,8 @@ import { squidBearing } from '../model/chases';
 import { pulseAges } from '../model/sound';
 import { realSeconds } from '../model/timeMap';
 import type { Assembly, AssemblyResources } from './assembly';
-import { AMPLITUDE_EASE_PER_S, ARCH_EASE, PULSE_CLOCK_RESET_S, ROLL_EASE } from './constants';
+import { PAUSED_RESET_CLOCK_S } from '../audio/pulses';
+import { AMPLITUDE_EASE_PER_S, ARCH_EASE, ROLL_EASE } from './constants';
 import { Blow } from './parts/blow/blow';
 import type { PartContext } from './parts/context';
 import type { Anatomy, WhaleBody } from './parts/contracts';
@@ -114,7 +115,7 @@ class SpermWhaleAssembly implements Assembly {
   private state: AssemblyState;
   private clocks: StrokeClocks;
   private amplitude: number;
-  private pulseClock = PULSE_CLOCK_RESET_S;
+  private pulseClock = PAUSED_RESET_CLOCK_S;
   private lifeSeconds: number;
   private gulp: Gulp | null;
   private blowClock: BlowClock | null;
@@ -248,7 +249,7 @@ class SpermWhaleAssembly implements Assembly {
   private rest(state: AssemblyState): void {
     this.clocks = restingClocks(state.phase);
     this.amplitude = strokeTarget(this.clocks, state);
-    this.pulseClock = PULSE_CLOCK_RESET_S;
+    this.pulseClock = PAUSED_RESET_CLOCK_S;
     this.lifeSeconds = realSeconds(state.phase);
     this.gulp = restingGulp(state.dive.seconds);
     this.blowClock = restingBlow(state.dive.blow);

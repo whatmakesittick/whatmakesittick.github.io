@@ -50,7 +50,6 @@ export const PATH_SIDES = 8;
 const SPHERE_WIDTH = 24;
 const SPHERE_HEIGHT = 16;
 
-export const NOSE_PARTS = ['phonicLips', 'frontalSac', 'distalSac'] as const;
 export const CLICK_PATH = 'clickPath';
 const WEIGHT_SOURCES = ['spermacetiOrgan', 'junk', 'skull'] as const;
 

@@ -2,7 +2,6 @@ import { toRadians } from '@core/math';
 import { CHASE_ROLL_DEG } from '../model/chases';
 import type { EaseSpec } from './parts/group/displayEase';
 
-export const PULSE_CLOCK_RESET_S = 0.4;
 export const AMPLITUDE_EASE_PER_S = 0.5;
 export const GROUP_HIDDEN_BELOW_M = 160;
 
