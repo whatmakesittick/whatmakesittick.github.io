@@ -29,6 +29,8 @@ const DOT_RADIUS = 3;
 const LABEL_INSET_X = 6;
 const LABEL_INSET_Y = 9;
 const ZONE_OPACITY = 0.55;
+const COORDINATE_PRECISION = 100;
+const LANGUAGE_ONLY = () => null;
 
 const ZONES = [
   { id: 'sunlight', fromM: 0, toM: 200, fill: THEME.seaShallow },
@@ -49,7 +51,7 @@ function pointAt(seconds: number): Point {
 }
 
 function round(value: number): string {
-  return String(Math.round(value * 100) / 100);
+  return String(Math.round(value * COORDINATE_PRECISION) / COORDINATE_PRECISION);
 }
 
 function sampleTimes(phase: PhaseId): number[] {
@@ -90,7 +92,7 @@ function zoneBand({ id, fromM, toM, fill }: (typeof ZONES)[number]): SVGElement[
     x: 0,
     y: top,
     width: VIEW_WIDTH,
-    height: yAt(toM) - top + (id === 'midnight' ? VIEW_HEIGHT - PLOT_BOTTOM : 0),
+    height: yAt(toM) - top + (toM === MAX_DEPTH_M ? VIEW_HEIGHT - PLOT_BOTTOM : 0),
     fill,
     'fill-opacity': ZONE_OPACITY,
   });
@@ -149,11 +151,7 @@ export function mountProfile(gauge: HTMLElement, store: WhaleStore): Disposer {
         setAttributes(dot, { cx: round(x), cy: round(y) });
       },
     ),
-    watchLocalized(
-      store,
-      () => null,
-      () => translateDom(figure),
-    ),
+    watchLocalized(store, LANGUAGE_ONLY, () => translateDom(figure)),
     watchLocalized(
       store,
       (state) => describe(state.phase),

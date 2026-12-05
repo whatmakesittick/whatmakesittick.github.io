@@ -64,6 +64,16 @@ describe('whale store', () => {
     expect(store.getState().phase).toBeGreaterThan(MOMENTS.flukeUp);
   });
 
+  it('releases the depth mark when the dive moves away from it', () => {
+    const store = createWhaleStore();
+    store.getState().setDepthMark('tower');
+    expect(store.getState().depthMark).toBe('tower');
+    store.getState().setPhase(store.getState().phase + 1);
+    expect(store.getState().depthMark).toBe('tower');
+    store.getState().setPhase(store.getState().phase + 20);
+    expect(store.getState().depthMark).toBeNull();
+  });
+
   it('uses the shared timeline', () => {
     expect(WHALE_TIMELINE.cycle).toBe(1000);
     expect(WHALE_TIMELINE.phases.map((phase) => phase.id)).toEqual([

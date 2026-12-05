@@ -39,3 +39,22 @@ heart, spermaceti organ, junk, liver, spleen, kidneys, intestines, pancreas, gal
 as the skin, and also: the airway mesh was split into the airway, the lungs and the stomachs, the larger meshes were
 simplified, the ribs were numbered and marked along their length, and the positions were quantised to 2 mm. The phonic
 lips, the air sacs and the click path are not in the model: they are drawn in code.
+
+## Sperm whale recordings
+
+Three clips in `explainers/sperm-whale/public/sound/` are cut from recordings by the U.S. National Oceanic and
+Atmospheric Administration, which are in the public domain as works of the U.S. federal government. They were taken from
+Wikimedia Commons: `Sperm_Whale_Normal_Clicks.ogg`, `Sperm_Whale_Rapid_Clicks_and_Coda.ogg` and `Sperm_Whale_Creak_2.ogg`,
+each at `https://commons.wikimedia.org/wiki/File:<name>`.
+
+The clips were changed: single clicks, one five-click coda and 5.2 s of one creak were cut, band-limited to 400 Hz to
+10 kHz, levelled and faded. See `scripts/sperm-whale-sound/README.md`.
+
+## Sperm whale stroke data
+
+Martín López LM, Aguilar de Soto N, Madsen PT, Johnson M (2021), Data from: Overall dynamic body acceleration measures
+activity differently on large vs small aquatic animals, Dryad, doi:10.5061/dryad.ns1rn8prc, released under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/).
+
+The stroke period, body nod, heave and surge constants in `explainers/sperm-whale/src/model/motion.ts` were measured from
+the tag data of six sperm whales (1,195 strokes). The data itself is not shipped.

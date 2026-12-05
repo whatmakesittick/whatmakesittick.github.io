@@ -31,6 +31,8 @@ export type WhaleStore = ExplainerStore<WhaleStoreState>;
 
 export const DEFAULT_VIEW: ViewState = { labels: true, pulses: false, sound: false };
 
+const MARK_RELEASE_UNITS = 3;
+
 const START_PRESET: PresetId = 'breath';
 const START = PRESETS[START_PRESET];
 const START_VIEW: ViewState = { ...DEFAULT_VIEW, ...START.view };
@@ -49,7 +51,8 @@ export function createWhaleStore(
   overrides: Partial<WhaleStoreState> = {},
   timeline: Timeline = WHALE_TIMELINE,
 ): WhaleStore {
-  return createExplainerStore<WhaleFields & WhaleOwnActions, Preset>(
+  let markPhase = 0;
+  const store = createExplainerStore<WhaleFields & WhaleOwnActions, Preset>(
     {
       timeline,
       presets: PRESETS,
@@ -66,12 +69,22 @@ export function createWhaleStore(
         setEchoRange: (rangeM) =>
           set({ echoRangeM: clamp(Math.round(rangeM), ECHO_RANGE_M.min, ECHO_RANGE_M.max) }),
         setDepthMark: (depthMark) => {
+          markPhase = unitsAtDepth(depthMarkM(depthMark));
+          get().setPhase(markPhase);
           set({ depthMark });
-          get().setPhase(unitsAtDepth(depthMarkM(depthMark)));
         },
       }),
       presetState: presetFields,
     },
     { phase: START_PHASE, ...overrides },
   );
+  store.subscribe(
+    (state) => state.phase,
+    (phase) => {
+      if (store.getState().depthMark && Math.abs(phase - markPhase) > MARK_RELEASE_UNITS) {
+        store.setState({ depthMark: null });
+      }
+    },
+  );
+  return store;
 }

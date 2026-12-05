@@ -123,7 +123,7 @@ class SpermWhaleAssembly implements Assembly {
   private readonly roll: HeldEase;
   private readonly arch: HeldEase;
   private anatomy: Anatomy | null = null;
-  private anatomyLoading = false;
+  private anatomyRequested = false;
   private compile: Compile | null = null;
   private disposed = false;
 
@@ -390,10 +390,10 @@ class SpermWhaleAssembly implements Assembly {
   }
 
   private ensureAnatomy(): void {
-    if (this.anatomy || this.anatomyLoading) return;
+    if (this.anatomy || this.anatomyRequested) return;
     const { loadAnatomy } = this.resources;
     if (!loadAnatomy) return;
-    this.anatomyLoading = true;
+    this.anatomyRequested = true;
     const { context, mother, sea } = this.parts;
     loadAnatomy(context, mother, sea.light)
       .then(async (anatomy) => {
@@ -406,8 +406,8 @@ class SpermWhaleAssembly implements Assembly {
         this.apply();
         this.resources.invalidate?.();
       })
-      .catch(() => {
-        this.anatomyLoading = false;
+      .catch((error: unknown) => {
+        console.warn('The anatomy did not load, the skin view stays.', error);
       });
   }
 

@@ -135,13 +135,11 @@ describe('mountSound', () => {
     expect(scrubbed.player.coda).not.toHaveBeenCalled();
   });
 
-  it('registers the qa hook and cleans everything up on dispose', () => {
+  it('cleans everything up on dispose', () => {
     const { player, store, dispose, stopFrames } = mounted(CLICKS_PHASE);
-    expect(typeof Reflect.get(globalThis, '__whaleAudioState')).toBe('function');
     dispose();
     expect(stopFrames).toHaveBeenCalled();
     expect(player.dispose).toHaveBeenCalled();
-    expect(Reflect.get(globalThis, '__whaleAudioState')).toBeUndefined();
     store.setState({ phase: CLICKS_PHASE + 1 });
     expect(player.follow).toHaveBeenCalledTimes(1);
   });

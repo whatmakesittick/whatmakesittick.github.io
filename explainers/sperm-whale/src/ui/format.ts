@@ -34,12 +34,7 @@ export function formatShare(share: number): string {
   return formatPercent(share * 100);
 }
 
-export function formatAirShare(share: number): string {
-  const percent = share * 100;
-  return formatPercent(percent, percent < PERCENT_DECIMAL_LIMIT ? 1 : 0);
-}
-
-export function formatLight(share: number): string {
+export function formatSmallShare(share: number): string {
   const percent = share * 100;
   return formatPercent(percent, percent < PERCENT_DECIMAL_LIMIT ? 1 : 0);
 }
