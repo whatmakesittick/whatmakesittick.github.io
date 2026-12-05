@@ -24,7 +24,11 @@ export interface FramingSlopes {
 
 export const NO_SAFE_AREA: SafeArea = { top: 0, right: 0, bottom: 0, left: 0 };
 
-const BASE_SLOPE = Math.tan(toRadians(CAMERA_FOV / 2));
+export function lensSlope(fovDegrees: number = CAMERA_FOV): number {
+  return Math.tan(toRadians(fovDegrees / 2));
+}
+
+const BASE_SLOPE = lensSlope();
 
 function safeWidth({ width, safe }: ViewportSize): number {
   return width - safe.left - safe.right;
@@ -34,13 +38,17 @@ function safeHeight({ height, safe }: ViewportSize): number {
   return height - safe.top - safe.bottom;
 }
 
-export function applyLens(camera: PerspectiveCamera, size: ViewportSize): void {
+export function applyLens(
+  camera: PerspectiveCamera,
+  size: ViewportSize,
+  baseSlope: number = BASE_SLOPE,
+): void {
   const { width, height, safe } = size;
   const shiftX = (safe.left - safe.right) / 2;
   const shiftY = (safe.top - safe.bottom) / 2;
   const fullWidth = width + 2 * Math.abs(shiftX);
   const fullHeight = height + 2 * Math.abs(shiftY);
-  camera.fov = toDegrees(2 * Math.atan((BASE_SLOPE * fullHeight) / height));
+  camera.fov = toDegrees(2 * Math.atan((baseSlope * fullHeight) / height));
   camera.aspect = fullWidth / fullHeight;
   if (shiftX === 0 && shiftY === 0) {
     camera.clearViewOffset();
@@ -52,9 +60,9 @@ export function applyLens(camera: PerspectiveCamera, size: ViewportSize): void {
   camera.updateProjectionMatrix();
 }
 
-export function framingSlopes(size: ViewportSize): FramingSlopes {
+export function framingSlopes(size: ViewportSize, baseSlope: number = BASE_SLOPE): FramingSlopes {
   return {
-    vertical: (BASE_SLOPE * safeHeight(size)) / size.height,
-    horizontal: (BASE_SLOPE * safeWidth(size)) / size.height,
+    vertical: (baseSlope * safeHeight(size)) / size.height,
+    horizontal: (baseSlope * safeWidth(size)) / size.height,
   };
 }
