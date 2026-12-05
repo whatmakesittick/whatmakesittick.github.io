@@ -36,7 +36,7 @@ const rig = new BodyRig({
   jawHingeShare: MOTHER.jawHingeShare,
   rockPivotShare: ROCK_PIVOT_SHARE,
 });
-const part = rig.prepare(skin, true);
+const part = rig.prepare(skin, 'skin');
 const positions = new Float32Array(skin.positions.length);
 const normals = new Float32Array(skin.normals.length);
 const out = new Float32Array(AXES);
@@ -194,7 +194,7 @@ describe('body rig', () => {
   });
 
   it('moves an attached copy of the skin exactly with the skin', () => {
-    const copy = rig.prepare({ ...skin }, false);
+    const copy = rig.prepare({ ...skin }, 'surface');
     const copied = new Float32Array(positions.length);
     const copiedNormals = new Float32Array(normals.length);
     const pose = { strokePhase: 0.4, strokeAmplitude: 1, jawOpen: 0.8, flipper: 0.7, turn: 0.4 };

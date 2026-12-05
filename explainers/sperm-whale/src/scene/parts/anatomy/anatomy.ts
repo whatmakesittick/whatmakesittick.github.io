@@ -15,6 +15,7 @@ import type { PartContext } from '../context';
 import { registered } from '../context';
 import type { WaterLight } from '../sea/waterLight';
 import type { BodyGeometry, WhaleMeshSet } from '../whale/meshData';
+import type { LocalFollow } from '../whale/motion/localRig';
 import {
   AnatomyMaterial,
   GLOW_RENDER_ORDER,
@@ -53,7 +54,16 @@ export interface AttachableWhale extends WhaleBody {
   attach(
     parts: Readonly<Record<string, BodyGeometry>>,
     materialOf: (id: string) => Material,
+    followOf: (id: string) => LocalFollow,
   ): Mesh[];
+  detach(meshes: readonly Mesh[]): void;
+  skinShown(): void;
+}
+
+const BONE_FOLLOW: Readonly<Record<string, LocalFollow>> = { jaw: 'jaw', flipperBones: 'flipper' };
+
+export function boneFollow(id: string): LocalFollow {
+  return BONE_FOLLOW[id] ?? 'none';
 }
 
 type AnchorPart = Extract<
@@ -160,13 +170,17 @@ export class WhaleAnatomy implements Anatomy {
     }
     this.pathGlow = track(new PathGlowMaterial());
     const geometries = { ...mesh.parts, ...this.nose.parts };
-    const attached = whale.attach(geometries, (id) => {
-      if (id === CLICK_PATH) return this.pathGlow;
-      const pair = materials.get(id);
-      const material = pair?.solid ?? pair?.faint;
-      if (!material) throw new Error(`No anatomy look for ${id}`);
-      return material;
-    });
+    const attached = whale.attach(
+      geometries,
+      (id) => {
+        if (id === CLICK_PATH) return this.pathGlow;
+        const pair = materials.get(id);
+        const material = pair?.solid ?? pair?.faint;
+        if (!material) throw new Error(`No anatomy look for ${id}`);
+        return material;
+      },
+      boneFollow,
+    );
     Object.keys(geometries).forEach((id, k) => {
       const shown = { mesh: attached[k], ...materials.get(id) };
       this.parts.set(id, shown);
@@ -264,7 +278,7 @@ export class WhaleAnatomy implements Anatomy {
 
   dispose(): void {
     this.group.removeFromParent();
-    for (const part of this.parts.values()) part.mesh.removeFromParent();
+    this.whale.detach([...this.parts.values()].map((part) => part.mesh));
     this.parts.clear();
   }
 
@@ -334,6 +348,7 @@ export class WhaleAnatomy implements Anatomy {
     if (pathMesh) pathMesh.visible = active;
     this.halo.visible = active;
     this.ring.visible = active && this.step === 'out';
+    this.whale.skinShown();
     const frame = active ? pulseFrame(this.step!, this.cycle, this.shareAt) : null;
     this.applyOrganGlow(frame);
     if (!frame) return;

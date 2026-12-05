@@ -17,7 +17,7 @@ import type { WaterLight } from '../sea/waterLight';
 import { headRemap, remapGeometry, remapJoints, surfaceCoordinates } from './bodyShape';
 import type { BodyGeometry, WhaleMeshSet } from './meshData';
 import { BodyRig } from './motion/bodyRig';
-import type { RigPart } from './motion/localRig';
+import type { LocalFollow, RigPart } from './motion/localRig';
 import { SkinMaterial } from './skin/skinMaterial';
 import type { SkinLook } from './skin/skinMaterial';
 import type { StrokeShape } from './strokePose';
@@ -27,6 +27,7 @@ const COORDS = 2;
 const BOUNDS_MARGIN = 1.25;
 const SKIN_PART = 'skin';
 const EYE_PART = 'eyes';
+const GLASS_SKIN_ORDER = 1;
 
 export interface WhaleVariant {
   readonly id: string;
@@ -39,9 +40,23 @@ export interface WhaleVariant {
 }
 
 interface SkinnedPart {
+  readonly id: string;
   readonly rig: RigPart;
   readonly geometry: BufferGeometry;
   readonly mesh: Mesh;
+  posedVersion: number;
+}
+
+function eyeSpot(geometry: BufferGeometry): [along: number, around: number] {
+  const surface = geometry.getAttribute('aSurface').array;
+  const count = surface.length / COORDS;
+  let along = 0;
+  let around = 0;
+  for (let v = 0; v < count; v++) {
+    along += surface[v * COORDS];
+    around += Math.abs(surface[v * COORDS + 1]);
+  }
+  return [along / count, around / count];
 }
 
 export const ROCK_PIVOT_SHARE = 0.42;
@@ -53,7 +68,8 @@ export class Whale implements WhaleBody {
   readonly strokePeriodScale: number;
   private readonly skins: SkinMaterial[];
   private readonly rig: BodyRig;
-  private readonly parts: SkinnedPart[];
+  private parts: SkinnedPart[];
+  private poseVersion = 0;
   private readonly context: PartContext;
   private readonly body = new Group();
   private readonly joints: Float32Array;
@@ -96,31 +112,53 @@ export class Whale implements WhaleBody {
     );
     this.skins = [skin, eye];
     this.parts = Object.entries(sources).map(([id, source]) =>
-      this.skinnedPart(id, source, id === EYE_PART ? eye : skin, id === SKIN_PART),
+      this.skinnedPart(id, source, id === EYE_PART ? eye : skin, ownFollow(id)),
     );
+    this.parts.forEach((part) => (part.mesh.renderOrder = GLASS_SKIN_ORDER));
+    const eyes = this.parts.find((part) => part.id === EYE_PART);
+    if (eyes) this.skins.forEach((material) => material.setEyeSpot(...eyeSpot(eyes.geometry)));
     this.setBodyPose(NEUTRAL_BODY_POSE);
   }
 
   attach(
     parts: Readonly<Record<string, BodyGeometry>>,
     materialOf: (id: string) => Material,
+    followOf: (id: string) => LocalFollow,
   ): Mesh[] {
     const added = Object.entries(parts).map(([id, part]) =>
       this.skinnedPart(
         id,
         remapGeometry(part, this.map, this.sourceLengthM),
         materialOf(id),
-        false,
+        followOf(id),
       ),
     );
+    added.forEach((part) => (part.mesh.visible = false));
     this.parts.push(...added);
-    added.forEach((part) => this.skinPart(part));
     return added.map((part) => part.mesh);
+  }
+
+  detach(meshes: readonly Mesh[]): void {
+    const leaving = new Set(meshes);
+    this.parts
+      .filter((part) => leaving.has(part.mesh))
+      .forEach((part) => {
+        part.mesh.removeFromParent();
+        part.geometry.dispose();
+      });
+    this.parts = this.parts.filter((part) => !leaving.has(part.mesh));
   }
 
   setBodyPose(pose: WhaleBodyPose): void {
     this.rig.pose(pose);
-    this.parts.forEach((part) => this.skinPart(part));
+    this.poseVersion += 1;
+    this.skinShown();
+  }
+
+  skinShown(): void {
+    this.parts.forEach((part) => {
+      if (part.mesh.visible && part.posedVersion !== this.poseVersion) this.skinPart(part);
+    });
   }
 
   setSkinView(view: BodyId): void {
@@ -137,7 +175,7 @@ export class Whale implements WhaleBody {
     id: string,
     source: BodyGeometry,
     material: Material,
-    ownMasks: boolean,
+    follow: LocalFollow,
   ): SkinnedPart {
     const geometry = this.context.tracker.track(
       createGeometry(source, this.joints, this.sourceLengthM, this.scale),
@@ -145,16 +183,22 @@ export class Whale implements WhaleBody {
     const mesh = new Mesh(geometry, material);
     mesh.name = `${this.root.name}-${id}`;
     this.body.add(mesh);
-    return { rig: this.rig.prepare(source, ownMasks), geometry, mesh };
+    return { id, rig: this.rig.prepare(source, follow), geometry, mesh, posedVersion: -1 };
   }
 
-  private skinPart({ rig, geometry }: SkinnedPart): void {
+  private skinPart(part: SkinnedPart): void {
+    const { rig, geometry } = part;
     const position = geometry.getAttribute('position') as BufferAttribute;
     const normal = geometry.getAttribute('normal') as BufferAttribute;
     this.rig.skin(rig, position.array as Float32Array, normal.array as Float32Array);
     position.needsUpdate = true;
     normal.needsUpdate = true;
+    part.posedVersion = this.poseVersion;
   }
+}
+
+function ownFollow(id: string): LocalFollow {
+  return id === SKIN_PART ? 'skin' : 'surface';
 }
 
 function createGeometry(

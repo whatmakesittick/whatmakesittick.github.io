@@ -42,6 +42,12 @@ class FakeWhale implements AttachableWhale {
 
   setSkinView(): void {}
 
+  detach(meshes: readonly Mesh[]): void {
+    meshes.forEach((mesh) => mesh.removeFromParent());
+  }
+
+  skinShown(): void {}
+
   bodyPoint(restPoint: Vector3, target: Vector3): Vector3 {
     return target.copy(restPoint);
   }

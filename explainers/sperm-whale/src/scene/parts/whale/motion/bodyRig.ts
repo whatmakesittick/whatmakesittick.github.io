@@ -9,7 +9,7 @@ import { bodyMasks } from './bodyMasks';
 import { flipperTurn } from './flipperPose';
 import { LocalRig } from './localRig';
 import { ShareBlend } from './shareBlend';
-import type { RigPart } from './localRig';
+import type { LocalFollow, RigPart } from './localRig';
 import { calibrateStroke } from './strokeCalibration';
 
 const JAW_OPEN_RAD = toRadians(30);
@@ -66,10 +66,10 @@ export class BodyRig {
     );
   }
 
-  prepare(source: BodyGeometry, ownMasks: boolean): RigPart {
+  prepare(source: BodyGeometry, follow: LocalFollow): RigPart {
     return this.local.prepare(
       source,
-      ownMasks,
+      follow,
       this.blend.skinSource(source.positions, this.lengthM),
     );
   }

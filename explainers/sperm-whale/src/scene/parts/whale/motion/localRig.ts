@@ -6,6 +6,8 @@ import type { AxisTurn } from './flipperPose';
 
 const AXES = 3;
 
+export type LocalFollow = 'skin' | 'surface' | 'jaw' | 'flipper' | 'none';
+
 export interface RigPart {
   readonly source: BodyGeometry;
   readonly spine: SkinSource;
@@ -47,10 +49,9 @@ export class LocalRig {
     }));
   }
 
-  prepare(source: BodyGeometry, ownMasks: boolean, spine: SkinSource): RigPart {
-    const { masks } = this;
-    const jaw = ownMasks ? masks.jaw.weights : masks.jaw.field.sampleAll(source.positions);
-    const flipper = ownMasks ? combined(masks) : sampled(masks, source.positions);
+  prepare(source: BodyGeometry, follow: LocalFollow, spine: SkinSource): RigPart {
+    const jaw = this.jawWeights(source, follow);
+    const flipper = this.flipperWeights(source, follow);
     return {
       source,
       spine,
@@ -61,6 +62,19 @@ export class LocalRig {
       local: source.positions.slice(),
       localNormals: source.normals.slice(),
     };
+  }
+
+  private jawWeights(source: BodyGeometry, follow: LocalFollow): Float32Array {
+    const { jaw } = this.masks;
+    if (follow === 'skin') return jaw.weights;
+    if (follow === 'surface') return jaw.field.sampleAll(source.positions);
+    return new Float32Array(source.vertexCount).fill(follow === 'jaw' ? 1 : 0);
+  }
+
+  private flipperWeights(source: BodyGeometry, follow: LocalFollow): Float32Array {
+    if (follow === 'skin') return combined(this.masks);
+    if (follow === 'surface' || follow === 'flipper') return sampled(this.masks, source.positions);
+    return new Float32Array(source.vertexCount);
   }
 
   deform(part: RigPart): void {

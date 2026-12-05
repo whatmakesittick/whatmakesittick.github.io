@@ -9,6 +9,7 @@ import { BodyRig } from '../whale/motion/bodyRig';
 import { MOTHER } from '../whale/variants';
 import { ROCK_PIVOT_SHARE } from '../whale/whale';
 import { whaleMeshData } from '../whale/whaleMesh.data';
+import { boneFollow } from './anatomy';
 import { PART_SPECS } from './catalog';
 import { loadAnatomyMesh } from './loadAnatomyMesh';
 
@@ -37,7 +38,9 @@ function createPoser(
     jawHingeShare: MOTHER.jawHingeShare,
     rockPivotShare: ROCK_PIVOT_SHARE,
   });
-  const prepared = sources.map(([id, source]) => [id, rig.prepare(source, id === 'skin')] as const);
+  const prepared = sources.map(
+    ([id, source]) => [id, rig.prepare(source, id === 'skin' ? 'skin' : boneFollow(id))] as const,
+  );
   return (phase) => {
     rig.pose({ ...NEUTRAL_BODY_POSE, strokePhase: phase, strokeAmplitude: 1 });
     return Object.fromEntries(
