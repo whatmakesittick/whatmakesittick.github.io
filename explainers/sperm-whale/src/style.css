@@ -89,8 +89,3 @@
     grid-column: auto;
   }
 }
-
-.toggle[data-view='music']:disabled {
-  opacity: 0.4;
-  pointer-events: none;
-}

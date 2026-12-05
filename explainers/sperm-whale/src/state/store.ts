@@ -29,7 +29,7 @@ export type WhaleState = PlaybackState & WhaleFields;
 export type WhaleStoreState = Playback & WhaleFields & WhaleOwnActions;
 export type WhaleStore = ExplainerStore<WhaleStoreState>;
 
-export const DEFAULT_VIEW: ViewState = { labels: true, pulses: false, sound: false, music: true };
+export const DEFAULT_VIEW: ViewState = { labels: true, pulses: false, sound: false };
 
 const MARK_RELEASE_UNITS = 3;
 

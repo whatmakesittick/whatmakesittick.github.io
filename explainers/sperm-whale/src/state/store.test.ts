@@ -19,7 +19,7 @@ describe('whale store', () => {
       noseStep: null,
       echoRangeM: 100,
       depthMark: null,
-      view: { labels: true, pulses: false, sound: false, music: true },
+      view: { labels: true, pulses: false, sound: false },
     });
   });
 

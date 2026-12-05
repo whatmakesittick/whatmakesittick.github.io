@@ -65,9 +65,6 @@ class SoundBinding {
       active: state.view.sound && state.playing,
       buzz: dive.sound === 'buzz',
       daylight: daylightShare(dive.depthM),
-      music: state.view.music
-        ? { phase: dive.phase, depthM: dive.depthM, sound: dive.sound }
-        : null,
     });
   }
 

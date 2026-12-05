@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { deriveAssemblyState } from './assemblyState';
 
-const VIEW = { labels: true, pulses: false, sound: false, music: false };
+const VIEW = { labels: true, pulses: false, sound: false };
 const BASE = {
   playing: false,
   body: 'skin',

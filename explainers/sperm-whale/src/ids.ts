@@ -65,7 +65,7 @@ export const CHAPTER_ACTION_IDS = [
 
 export type ChapterActionId = (typeof CHAPTER_ACTION_IDS)[number];
 
-export const VIEW_IDS = ['labels', 'pulses', 'sound', 'music'] as const;
+export const VIEW_IDS = ['labels', 'pulses', 'sound'] as const;
 
 export type ViewId = (typeof VIEW_IDS)[number];
 

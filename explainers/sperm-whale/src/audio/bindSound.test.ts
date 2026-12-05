@@ -52,24 +52,6 @@ function mounted(phase: number, { sound = true, playing = true } = {}) {
   return { player, store, dispose, stopFrames, tick: (delta: number) => frame(delta) };
 }
 
-describe('music input', () => {
-  it('follows the dive while the music view is on', () => {
-    const { player } = mounted(BUZZ_PHASE);
-    const dive = diveAt(BUZZ_PHASE);
-    expect(player.follow).toHaveBeenLastCalledWith(
-      expect.objectContaining({
-        music: { phase: dive.phase, depthM: dive.depthM, sound: 'buzz' },
-      }),
-    );
-  });
-
-  it('sends none when the music view is off', () => {
-    const { player, store } = mounted(BUZZ_PHASE);
-    store.getState().setView({ music: false });
-    expect(player.follow).toHaveBeenLastCalledWith(expect.objectContaining({ music: null }));
-  });
-});
-
 describe('mountSound', () => {
   it('turns the player on and off with view.sound', () => {
     const { player, store } = mounted(CLICKS_PHASE, { sound: false });
