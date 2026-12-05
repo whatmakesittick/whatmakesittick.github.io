@@ -1,5 +1,6 @@
 import type { Group, Object3D, Vector3 } from 'three';
 import type { BodyId, NoseStepId, PartId } from '../../ids';
+import type { WaterLight } from './sea/waterLight';
 
 export interface WhaleBodyPose {
   strokePhase: number;
@@ -38,8 +39,10 @@ export interface SeaState {
 
 export interface SeaScene {
   readonly root: Group;
+  readonly light: WaterLight;
   setState(state: SeaState): void;
   advance(deltaSeconds: number, flow: Vector3): void;
+  setFocus(point: Vector3): void;
 }
 
 export interface Anatomy {

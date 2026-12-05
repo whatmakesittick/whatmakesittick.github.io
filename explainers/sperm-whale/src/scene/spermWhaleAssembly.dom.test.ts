@@ -12,7 +12,7 @@ import { exitPoint } from '../model/dive';
 import { MOMENTS } from '../model/moments';
 import { CYCLE_UNITS } from '../model/playback';
 import { unitsAtSeconds } from '../model/timeMap';
-import type { Assembly } from './assembly';
+import type { Assembly, AssemblyResources } from './assembly';
 import { deriveAssemblyState } from './assemblyState';
 import { EULER_ORDER } from './pose';
 import type { WhaleBodyPose } from './parts/contracts';
@@ -20,7 +20,6 @@ import { decodeWhaleMesh } from './parts/whale/meshData';
 import { Whale } from './parts/whale/whale';
 import { whaleMeshData } from './parts/whale/whaleMesh.data';
 import { createSpermWhaleAssembly } from './spermWhaleAssembly';
-import type { SpermWhaleResources } from './spermWhaleAssembly';
 
 const VIEW: ViewOptions = { labels: true, pulses: false, sound: false };
 const MESH = decodeWhaleMesh(whaleMeshData);
@@ -43,7 +42,7 @@ function stateAt(
   });
 }
 
-function resources(): SpermWhaleResources {
+function resources(): AssemblyResources {
   return {
     materials: new MaterialLibrary(),
     textures: {
@@ -90,7 +89,7 @@ function expectSamePoints(a: Vector3[], b: Vector3[], shift = new Vector3()): vo
 
 describe('sperm whale assembly', () => {
   it('keeps the frozen assembly shape', () => {
-    const factory: (resources: SpermWhaleResources, state: AssemblyState) => Steps<Assembly> =
+    const factory: (resources: AssemblyResources, state: AssemblyState) => Steps<Assembly> =
       createSpermWhaleAssembly;
     const assembly = runNow(factory(resources(), stateAt(0)));
     expect(assembly.root).toBeInstanceOf(Group);
@@ -182,19 +181,20 @@ describe('sperm whale assembly', () => {
   });
 
   it('jumps everything by the drift at the loop cut and changes nothing else', () => {
-    const poses: WhaleBodyPose[] = [];
+    let latest: WhaleBodyPose | null = null;
     const spy = vi.spyOn(Whale.prototype, 'setBodyPose').mockImplementation(function (
       this: Whale,
       pose: WhaleBodyPose,
     ) {
-      if (this.root.name === 'mother') poses.push(pose);
+      if (this.root.name === 'mother') latest = pose;
     });
     const before = build(JUST_BEFORE_WRAP);
+    const last = latest as unknown as WhaleBodyPose;
     const after = build(0);
+    const first = latest as unknown as WhaleBodyPose;
     spy.mockRestore();
     const exit = exitPoint();
     expectSamePoints(worldPoints(before), worldPoints(after), new Vector3(-exit.x, 0, -exit.z));
-    const [last, first] = [poses[poses.length - 2], poses[poses.length - 1]];
     (Object.keys(first) as (keyof WhaleBodyPose)[])
       .filter((key) => key !== 'strokePhase')
       .forEach((key) => expect(last[key]).toBeCloseTo(first[key], WRAP_POSE_DIGITS));

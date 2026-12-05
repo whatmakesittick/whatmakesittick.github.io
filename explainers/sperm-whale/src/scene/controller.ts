@@ -1,23 +1,30 @@
 import { Box3 } from 'three';
 import type { Object3D } from 'three';
 import { CameraViews } from '@core/scene/cameraViews';
-import { runPaced } from '@core/scene/pacing';
+import { runPaced, yieldToMain } from '@core/scene/pacing';
 import type { SceneShell } from '@core/scene/shell';
 import { whenIdle } from '@core/scene/warmUp';
 import type { AnchorId, AssemblyState, CameraView } from '../ids';
 import { createAssembly } from './assembly';
-import type { Assembly } from './assembly';
+import type { AnatomyLoader, Assembly } from './assembly';
 import { createCameraViews, isHeadView } from './cameraViews';
+import { loadWhaleMesh } from './parts/whale/loadWhaleMesh';
+import type { WhaleMeshSet } from './parts/whale/meshData';
 
 export type WhaleControllerDependencies = Pick<
   SceneShell,
-  'scene' | 'materials' | 'labels' | 'rig' | 'viewport'
+  'scene' | 'materials' | 'textures' | 'labels' | 'rig' | 'viewport' | 'invalidate'
 >;
 
 export type ViewFramer = Pick<CameraViews<CameraView>, 'frame'>;
 
 const BOUNDS_REGIONS = ['whale', 'water'] as const;
 const NO_FLOOR = -Infinity;
+
+const loadAnatomy: AnatomyLoader = async (context, whale, light) => {
+  const { createAnatomy } = await import('./parts/anatomy/anatomy');
+  return createAnatomy(context, whale, light);
+};
 
 export class WhaleController {
   readonly views: ViewFramer;
@@ -28,9 +35,12 @@ export class WhaleController {
   private followed: AnchorId = 'whale';
   private cancelWarmUp: () => void = () => {};
   private generation = 0;
+  private readonly mesh: Promise<WhaleMeshSet>;
 
   constructor(dependencies: WhaleControllerDependencies) {
     this.dependencies = dependencies;
+    this.mesh = loadWhaleMesh();
+    this.mesh.catch(() => {});
     this.cameraViews = new CameraViews<CameraView>(dependencies.rig, {
       views: createCameraViews({
         headingRad: () => this.state?.dive.headingRad ?? 0,
@@ -49,10 +59,17 @@ export class WhaleController {
   }
 
   async build(state: AssemblyState): Promise<void> {
-    const { scene, materials, labels } = this.dependencies;
+    const { scene, materials, textures, labels } = this.dependencies;
     this.dispose();
     const generation = this.generation;
-    const assembly = await runPaced(createAssembly({ materials }, state));
+    const mesh = await this.mesh;
+    if (generation !== this.generation) return;
+    await yieldToMain();
+    if (generation !== this.generation) return;
+    const invalidate = () => this.dependencies.invalidate();
+    const assembly = await runPaced(
+      createAssembly({ materials, textures, mesh, loadAnatomy, invalidate }, state),
+    );
     if (generation !== this.generation) {
       assembly.dispose();
       return;

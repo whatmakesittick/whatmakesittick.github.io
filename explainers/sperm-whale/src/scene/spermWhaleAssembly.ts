@@ -4,7 +4,6 @@ import { smoothstep } from '@core/math';
 import { isShown } from '@core/scene/parts';
 import type { Steps } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
-import type { SceneTextures } from '@core/scene/textures';
 import type { AnchorId, AssemblyState, PartId, RegionId } from '../ids';
 import { rockingAt } from '../model/motion';
 import { redLightShare } from '../model/physics';
@@ -13,8 +12,6 @@ import { pulseAges } from '../model/sound';
 import { realSeconds } from '../model/timeMap';
 import type { Assembly, AssemblyResources } from './assembly';
 import { AMPLITUDE_EASE_PER_S, PULSE_CLOCK_RESET_S } from './constants';
-import { BABYSITTER, createNullAnatomy, createSea } from './partAdapters';
-import type { LitSea } from './partAdapters';
 import { Blow } from './parts/blow/blow';
 import type { PartContext } from './parts/context';
 import type { Anatomy, WhaleBody } from './parts/contracts';
@@ -25,22 +22,14 @@ import { LabelAnchors, restAnchorPoints } from './parts/labels/labelAnchors';
 import { Pulses } from './parts/pulses/pulses';
 import { Squid } from './parts/squid/squid';
 import type { WhaleMeshSet } from './parts/whale/meshData';
-import { CALF, MOTHER } from './parts/whale/variants';
+import { BABYSITTER, CALF, MOTHER } from './parts/whale/variants';
 import { Whale } from './parts/whale/whale';
+import type { WhaleVariant } from './parts/whale/whale';
+import { Sea } from './parts/sea/sea';
 import type { WaterLight } from './parts/sea/waterLight';
 import { EULER_ORDER, advanceClocks, restingClocks, strokeInputs, whalePose } from './pose';
 import type { StrokeClocks } from './pose';
 import { regionBox } from './regions';
-
-export type AnatomyFactory = (context: PartContext, whale: Whale, light: WaterLight) => Anatomy;
-export type AnatomyLoader = () => Promise<AnatomyFactory>;
-
-export interface SpermWhaleResources extends AssemblyResources {
-  readonly textures: SceneTextures;
-  readonly mesh: WhaleMeshSet;
-  readonly loadAnatomy?: AnatomyLoader;
-  readonly invalidate?: () => void;
-}
 
 type Drawable = Mesh | Line | Points | Sprite;
 
@@ -63,7 +52,7 @@ interface Frames {
 
 interface Parts {
   readonly context: PartContext;
-  readonly sea: LitSea;
+  readonly sea: Sea;
   readonly mother: Whale;
   readonly family: Family;
   readonly blow: Blow;
@@ -99,7 +88,7 @@ function easeToward(value: number, target: number, step: number): number {
 
 class SpermWhaleAssembly implements Assembly {
   readonly root = new Group();
-  private readonly resources: SpermWhaleResources;
+  private readonly resources: AssemblyResources;
   private readonly parts: Parts;
   private readonly frames: Frames;
   private readonly labels: LabelAnchors;
@@ -119,7 +108,7 @@ class SpermWhaleAssembly implements Assembly {
   private compile: ((object: Object3D) => void) | null = null;
   private disposed = false;
 
-  constructor(resources: SpermWhaleResources, parts: Parts, state: AssemblyState) {
+  constructor(resources: AssemblyResources, parts: Parts, state: AssemblyState) {
     this.resources = resources;
     this.parts = parts;
     this.state = state;
@@ -168,8 +157,7 @@ class SpermWhaleAssembly implements Assembly {
     this.lifeSeconds += deltaSeconds;
     this.gulp = advanceGulp(this.gulp, deltaSeconds);
     this.parts.sea.advance(deltaSeconds, this.velocity());
-    this.anatomy?.update(deltaSeconds);
-    this.apply();
+    this.apply(deltaSeconds);
     return true;
   }
 
@@ -248,7 +236,7 @@ class SpermWhaleAssembly implements Assembly {
       .multiplyScalar(speedMs);
   }
 
-  private apply(): void {
+  private apply(deltaSeconds = 0): void {
     const { state, parts } = this;
     const { dive } = state;
     parts.sea.setState({
@@ -257,6 +245,7 @@ class SpermWhaleAssembly implements Assembly {
       redLight: redLightShare(dive.depthM),
     });
     this.placeMother();
+    this.anatomy?.update(deltaSeconds);
     parts.family.show(
       { units: state.phase, seconds: dive.seconds, depthM: dive.depthM, group: dive.group },
       this.lifeSeconds,
@@ -356,16 +345,16 @@ class SpermWhaleAssembly implements Assembly {
   private ensureAnatomy(): void {
     if (this.anatomy || this.anatomyLoading) return;
     const { loadAnatomy } = this.resources;
-    if (!loadAnatomy) {
-      this.attachAnatomy(createNullAnatomy());
-      return;
-    }
+    if (!loadAnatomy) return;
     this.anatomyLoading = true;
-    loadAnatomy()
-      .then((factory) => {
-        if (this.disposed) return;
-        const { context, mother, sea } = this.parts;
-        this.attachAnatomy(factory(context, mother, sea.light));
+    const { context, mother, sea } = this.parts;
+    loadAnatomy(context, mother, sea.light)
+      .then((anatomy) => {
+        if (this.disposed) {
+          anatomy.dispose();
+          return;
+        }
+        this.attachAnatomy(anatomy);
         this.apply();
         this.resources.invalidate?.();
       })
@@ -376,8 +365,7 @@ class SpermWhaleAssembly implements Assembly {
 
   private attachAnatomy(anatomy: Anatomy): void {
     this.anatomy = anatomy;
-    this.frames.body.add(anatomy.group);
-    this.compile?.(anatomy.group);
+    this.compile?.(this.parts.mother.root);
   }
 }
 
@@ -385,7 +373,7 @@ function* buildWhale(
   context: PartContext,
   light: WaterLight,
   mesh: WhaleMeshSet,
-  variant: typeof MOTHER,
+  variant: WhaleVariant,
 ): Steps<Whale> {
   yield;
   const whale = new Whale(context, light, mesh, variant);
@@ -393,7 +381,7 @@ function* buildWhale(
 }
 
 export function* createSpermWhaleAssembly(
-  resources: SpermWhaleResources,
+  resources: AssemblyResources,
   state: AssemblyState,
 ): Steps<Assembly> {
   const context: PartContext = {
@@ -401,7 +389,7 @@ export function* createSpermWhaleAssembly(
     textures: resources.textures,
     tracker: new ResourceTracker(),
   };
-  const sea = createSea(context);
+  const sea = new Sea(context);
   const mother = yield* buildWhale(context, sea.light, resources.mesh, MOTHER);
   const calf: WhaleBody = yield* buildWhale(context, sea.light, resources.mesh, CALF);
   const babysitter: WhaleBody = yield* buildWhale(context, sea.light, resources.mesh, BABYSITTER);

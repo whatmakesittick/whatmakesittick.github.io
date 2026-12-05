@@ -1,11 +1,27 @@
 import type { Box3, Group, Object3D } from 'three';
 import type { MaterialLibrary } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
+import type { SceneTextures } from '@core/scene/textures';
 import type { AnchorId, AssemblyState, PartId, RegionId } from '../ids';
-import { createPlaceholderAssembly } from './placeholderAssembly';
+import type { AttachableWhale } from './parts/anatomy/anatomy';
+import type { PartContext } from './parts/context';
+import type { Anatomy } from './parts/contracts';
+import type { WaterLight } from './parts/sea/waterLight';
+import type { WhaleMeshSet } from './parts/whale/meshData';
+import { createSpermWhaleAssembly } from './spermWhaleAssembly';
+
+export type AnatomyLoader = (
+  context: PartContext,
+  whale: AttachableWhale,
+  light: WaterLight,
+) => Promise<Anatomy>;
 
 export interface AssemblyResources {
   materials: MaterialLibrary;
+  textures: SceneTextures;
+  mesh: WhaleMeshSet;
+  loadAnatomy?: AnatomyLoader;
+  invalidate?: () => void;
 }
 
 export interface Assembly {
@@ -24,5 +40,5 @@ export function createAssembly(
   resources: AssemblyResources,
   state: AssemblyState,
 ): Steps<Assembly> {
-  return createPlaceholderAssembly(resources, state);
+  return createSpermWhaleAssembly(resources, state);
 }

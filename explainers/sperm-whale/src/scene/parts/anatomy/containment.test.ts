@@ -2,11 +2,12 @@ import { BufferAttribute, BufferGeometry, DoubleSide, Ray, Vector3 } from 'three
 import { MeshBVH } from 'three-mesh-bvh';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { headRemap, remapGeometry, remapJoints } from '../whale/bodyShape';
+import { NEUTRAL_BODY_POSE } from '../contracts';
 import { decodeWhaleMesh } from '../whale/meshData';
 import type { BodyGeometry, WhaleMeshSet } from '../whale/meshData';
-import { SpineChain } from '../whale/spineChain';
-import { StrokePose } from '../whale/strokePose';
+import { BodyRig } from '../whale/motion/bodyRig';
 import { MOTHER } from '../whale/variants';
+import { ROCK_PIVOT_SHARE } from '../whale/whale';
 import { whaleMeshData } from '../whale/whaleMesh.data';
 import { PART_SPECS } from './catalog';
 import { loadAnatomyMesh } from './loadAnatomyMesh';
@@ -19,24 +20,35 @@ interface Posed {
   readonly normals: Float32Array;
 }
 
-function poseAll(
+function createPoser(
   body: WhaleMeshSet,
   parts: Readonly<Record<string, BodyGeometry>>,
-  phase: number,
-): Record<string, Posed> {
+): (phase: number) => Record<string, Posed> {
   const map = headRemap(body.headShare, MOTHER.headShare);
-  const chain = new SpineChain(remapJoints(body, map));
-  const stroke = new StrokePose(MOTHER.stroke, body.jointShares.map(map), body.lengthM);
-  chain.pose(stroke.apply(phase));
-  return Object.fromEntries(
-    Object.entries(parts).map(([id, part]) => {
-      const source = remapGeometry(part, map, body.lengthM);
-      const positions = new Float32Array(source.positions.length);
-      const normals = new Float32Array(source.normals.length);
-      chain.skin(source, positions, normals);
-      return [id, { positions, normals }];
-    }),
+  const sources = Object.entries(parts).map(
+    ([id, part]) => [id, remapGeometry(part, map, body.lengthM)] as const,
   );
+  const rig = new BodyRig({
+    joints: remapJoints(body, map),
+    jointShares: body.jointShares.map(map),
+    lengthM: body.lengthM,
+    skin: remapGeometry(body.parts.skin, map, body.lengthM),
+    stroke: MOTHER.stroke,
+    jawHingeShare: MOTHER.jawHingeShare,
+    rockPivotShare: ROCK_PIVOT_SHARE,
+  });
+  const prepared = sources.map(([id, source]) => [id, rig.prepare(source, id === 'skin')] as const);
+  return (phase) => {
+    rig.pose({ ...NEUTRAL_BODY_POSE, strokePhase: phase, strokeAmplitude: 1 });
+    return Object.fromEntries(
+      prepared.map(([id, part]) => {
+        const positions = new Float32Array(part.source.positions.length);
+        const normals = new Float32Array(part.source.normals.length);
+        rig.skin(part, positions, normals);
+        return [id, { positions, normals }];
+      }),
+    );
+  };
 }
 
 function skinTree(positions: Float32Array, indices: Uint16Array): MeshBVH {
@@ -78,8 +90,9 @@ describe('anatomy stays inside the skin', () => {
   it('keeps every organs view part inside the skin through the stroke', () => {
     const organsView = Object.keys(anatomy.parts).filter((id) => PART_SPECS[id]?.views.organs);
     const report: Record<string, number[]> = {};
+    const pose = createPoser(body, { skin: body.parts.skin, ...anatomy.parts });
     for (let step = 0; step < PHASES; step++) {
-      const posed = poseAll(body, { skin: body.parts.skin, ...anatomy.parts }, step / PHASES);
+      const posed = pose(step / PHASES);
       const skin = posed.skin.positions;
       const tree = skinTree(skin, body.parts.skin.indices);
       for (const id of Object.keys(anatomy.parts)) {
