@@ -79,7 +79,7 @@ const MOKA_START_UNITS = 200;
 const DRIP_START_UNITS = 240;
 const ESPRESSO_START_UNITS = 160;
 const PUCK_START_UNITS = 470;
-const CUP_PAUSE_UNITS = 880;
+const CUP_PAUSE_UNITS = 990;
 const NO_HIGHLIGHT: readonly PartId[] = [];
 const ESPRESSO_PATH_PARTS: readonly PartId[] = [
   'espressoTank',

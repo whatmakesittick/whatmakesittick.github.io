@@ -20,7 +20,7 @@ describe('presets', () => {
   });
 
   it('pauses the cup chapter and seeks the others', () => {
-    expect(PRESETS.cup.pauseAt).toBe(880);
+    expect(PRESETS.cup.pauseAt).toBe(990);
     expect(PRESETS.cup.startAt).toBeUndefined();
     for (const [id, units] of Object.entries(START_AT)) {
       expect(PRESETS[id as keyof typeof START_AT].startAt).toBe(units);
