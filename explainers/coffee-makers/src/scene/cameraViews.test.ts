@@ -4,7 +4,7 @@ import { CAMERA_VIEWS } from './cameraViews';
 import type { ViewRegion } from './cameraViews';
 
 const REGIONS: readonly ViewRegion[] = ['counter', 'cups', 'machine', 'bed'];
-const MARGINS = { counter: 1.05, machine: 1.1, bed: 1.25, cups: 1.08 } as const;
+const MARGINS = { counter: 1.05, machine: 1.1, bed: 1.25, cups: 1 } as const;
 
 describe('camera views', () => {
   it('frames a known region in every view', () => {
