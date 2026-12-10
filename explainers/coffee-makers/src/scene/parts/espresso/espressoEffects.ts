@@ -1,32 +1,65 @@
-import { Vector3 } from 'three';
-import type { Group, Object3D } from 'three';
+import { Color, Vector3 } from 'three';
+import type { BufferGeometry, ColorRepresentation, Group, Material, Object3D } from 'three';
+import { lerp, smoothstep } from '@core/math';
 import type { EspressoPose } from '../../../ids';
 import { ESPRESSO_GEOMETRY } from '../../../model/layout';
+import { ESPRESSO_RECIPE } from '../../../model/recipes';
+import { FINISHES } from '../../finishes';
+import { levelAtVolume, levelTable } from '../../geometry/levels';
+import type { Vec3 } from '../../geometry/meshBuilder';
+import { mergeGeometries } from '../../geometry/merge';
 import { bentPath } from '../../geometry/sweep';
 import { cycleShare, hash } from '../effects/clock';
 import { Droplets } from '../effects/droplets';
 import { Steam, vapourTexture } from '../effects/steam';
+import { Liquid } from '../liquid';
+import type { LiquidKind } from '../liquid';
 import type { PartContext } from '../context';
-import { SPRAY } from './espressoFinishes';
-import { BEND, PIPE_RUNS } from './plumbing';
-import { PUCK_Y, SCREEN_Y } from './profiles';
+import { SPRAY, mottleCrema, toneLiquid } from './espressoLooks';
+import { BEND, PIPE_RUNS, tube } from './plumbing';
+import { CUP_FLOOR_Y, CUP_WALL, PUCK_Y, SCREEN_Y, SPOUT_BAR, SPOUT_NOZZLE } from './profiles';
 
 const TRICKLE = { count: 7, period: 1, pipeShare: 0.8, size: 0.0019, fallM: 0.031 } as const;
 const BURST = { count: 10, period: 0.5, pipeShare: 0.65, size: 0.0024, spread: 0.034 } as const;
 const PUFF = { count: 14, period: 1, sizeM: 0.026, rise: 0.07, drift: 0.03, alpha: 0.7 } as const;
-const JETS = {
-  columns: 7,
-  pitch: 0.0078,
-  drops: 3,
-  period: 0.32,
-  z: 0.0008,
-  width: 0.00045,
-  length: 0.0016,
-  minCloseness: 0.05,
-} as const;
+const JETS = { columns: 7, pitch: 0.0078, drops: 3, period: 0.32, minCloseness: 0.05 } as const;
+const JET_DROP = { z: 8e-4, width: 4.5e-4, length: 0.0016 } as const;
+const JET_COUNT = JETS.columns * JETS.drops;
 const TRAY_FLOOR_Y = 0.009;
 const GROUP_X = ESPRESSO_GEOMETRY.basket.x;
 const point = new Vector3();
+
+const CUP_X = ESPRESSO_GEOMETRY.cup.x;
+const NO_LEVEL = -1;
+const NO_LIMIT = 10;
+const CREMA_SHARE = 0.13;
+const NOZZLE_Y = SPOUT_NOZZLE[0][1];
+const STREAM = { radius: 0.0017, minWidth: 0.3, top: 0.1405, z: 0.011, landZ: 0.006 } as const;
+const STREAM_FLOW = { rate: -6, stripes: 0.6 } as const;
+const DROPS = { below: 0.4, period: 0.4, lengthM: 0.004, width: 0.7 } as const;
+const COFFEE = new Color(FINISHES.coffee.color);
+const FIRST_TONE = ratio('#26130a');
+const LAST_TONE = ratio('#c08b52');
+const CREMA_COVER = ratio(FINISHES.crema.color);
+const STEAM = { count: 8, sizeM: 0.022, period: 3, rise: 0.028, gap: 0.009, spread: 0.014 };
+const STEAM_ALPHA = { peak: 0.42, full: 0.6 } as const;
+
+type LiquidShape = Readonly<Record<'half' | 'full', BufferGeometry>>;
+
+function ratio(color?: ColorRepresentation): Color {
+  const { r, g, b } = new Color(color);
+  return new Color(r / COFFEE.r, g / COFFEE.g, b / COFFEE.b);
+}
+
+function streamPath(side: number): Vec3[] {
+  return [
+    [0, STREAM.top, 0],
+    [0, SPOUT_BAR.y + 0.001, 0],
+    [0, NOZZLE_Y + 0.004, side * STREAM.z],
+    [0, NOZZLE_Y, side * STREAM.z],
+    [0, CUP_FLOOR_Y, side * STREAM.landZ],
+  ];
+}
 
 export class EspressoEffects {
   readonly objects: readonly Object3D[];
@@ -40,14 +73,9 @@ export class EspressoEffects {
 
   constructor(context: PartContext, root: Group) {
     this.drops = new Droplets(context, 'espressoMachine', 'water', TRICKLE.count + BURST.count);
-    this.spray = new Droplets(context, 'espressoShowerScreen', SPRAY, JETS.columns * JETS.drops);
-    this.puff = new Steam(
-      context,
-      'espressoMachine',
-      PUFF.count,
-      PUFF.sizeM,
-      vapourTexture(context),
-    );
+    this.spray = new Droplets(context, 'espressoShowerScreen', SPRAY, JET_COUNT);
+    const vapour = vapourTexture(context);
+    this.puff = new Steam(context, 'espressoMachine', PUFF.count, PUFF.sizeM, vapour);
     this.objects = [this.drops.mesh, this.spray.mesh, this.puff.points];
     root.add(...this.objects);
   }
@@ -64,16 +92,12 @@ export class EspressoEffects {
   private setSpray(shown: boolean, seconds: number): void {
     this.spray.begin();
     const fall = SCREEN_Y[0] - PUCK_Y[1];
-    for (let index = 0; shown && index < JETS.columns * JETS.drops; index += 1) {
+    for (let index = 0; shown && index < JET_COUNT; index += 1) {
       const column = index % JETS.columns;
-      const share = cycleShare(
-        seconds,
-        JETS.period,
-        hash(column) + index / JETS.columns / JETS.drops,
-      );
+      const share = cycleShare(seconds, JETS.period, hash(column) + index / JET_COUNT);
       const x = GROUP_X + (column - (JETS.columns - 1) / 2) * JETS.pitch;
       const y = SCREEN_Y[0] - fall * share * share;
-      this.spray.add(x, y, JETS.z, JETS.width, JETS.length, JETS.width);
+      this.spray.add(x, y, JET_DROP.z, JET_DROP.width, JET_DROP.length, JET_DROP.width);
     }
     this.spray.end();
   }
@@ -118,5 +142,86 @@ export class EspressoEffects {
       this.puff.add(x, TRAY_FLOOR_Y + 0.01 + PUFF.rise * share, z, alpha);
     }
     this.puff.end();
+  }
+}
+
+export class EspressoShot {
+  readonly hidden: Object3D[] = [];
+  private readonly context: PartContext;
+  private readonly root: Group;
+  private readonly cupTable = levelTable(CUP_WALL, (radius) => Math.PI * radius * radius);
+  private readonly tone = { value: new Color() };
+  private readonly stream: Liquid;
+  private readonly cupCoffee: Liquid;
+  private readonly crema: Liquid;
+  private readonly steam: Steam;
+
+  constructor(context: PartContext, root: Group, cup: LiquidShape) {
+    this.context = context;
+    this.root = root;
+    const back = tube(streamPath(-1), STREAM.radius);
+    const both = mergeGeometries([back, tube(streamPath(1), STREAM.radius)]);
+    this.stream = this.liquid('coffee', { half: back, full: both }, STREAM_FLOW.rate);
+    this.stream.meshes.forEach((mesh) => (mesh.position.x = GROUP_X));
+    toneLiquid(this.stream.half.material as Material, this.tone);
+    this.cupCoffee = this.liquid('coffee', cup);
+    this.crema = this.liquid('crema', { half: cup.half.clone(), full: cup.full.clone() });
+    mottleCrema(this.crema.half.material as Material);
+    mottleCrema(this.cupCoffee.half.material as Material, CREMA_COVER);
+    const vapour = vapourTexture(context);
+    this.steam = new Steam(context, 'espressoCup', STEAM.count, STEAM.sizeM, vapour);
+    root.add(this.steam.points);
+    this.hidden.push(this.stream.half, this.steam.points);
+  }
+
+  setState(pose: EspressoPose, seconds: number): void {
+    const filled = pose.cupCoffee > 0;
+    const level = filled
+      ? levelAtVolume(this.cupTable, pose.cupCoffee * ESPRESSO_RECIPE.yieldG)
+      : NO_LEVEL;
+    const coffeeTop = lerp(CUP_FLOOR_Y, level, 1 - CREMA_SHARE);
+    this.cupCoffee.setLevel(filled ? coffeeTop : NO_LEVEL);
+    this.crema.setFloor(coffeeTop).setLevel(level);
+    this.setStream(pose, seconds, filled ? level : CUP_FLOOR_Y);
+    this.setSteam(pose.cupCoffee, level, seconds);
+  }
+
+  setSection(open: boolean): void {
+    [this.stream, this.cupCoffee, this.crema].forEach((liquid) => liquid.setSection(open));
+  }
+
+  private liquid(kind: LiquidKind, shape: LiquidShape, flowRate = 0): Liquid {
+    const created = new Liquid(this.context, { part: 'espressoCup', kind, ...shape, flowRate });
+    this.root.add(...created.meshes);
+    if (created.full) this.hidden.push(created.full);
+    return created;
+  }
+
+  private setStream(pose: EspressoPose, seconds: number, surface: number): void {
+    this.tone.value.lerpColors(FIRST_TONE, LAST_TONE, smoothstep(pose.cupCoffee, 0, 1));
+    const dripping = pose.streamFlow < DROPS.below;
+    const width = dripping ? DROPS.width : lerp(STREAM.minWidth, 1, pose.streamFlow);
+    this.stream.setShown(pose.streamFlow > 0).setFlow(STREAM_FLOW.stripes, seconds);
+    this.stream.meshes.forEach((mesh) => mesh.scale.setX(width));
+    if (!dripping) {
+      this.stream.setLevel(NO_LIMIT).setFloor(surface);
+      return;
+    }
+    const top = NOZZLE_Y - cycleShare(seconds, DROPS.period) ** 2 * (NOZZLE_Y - surface);
+    this.stream.setLevel(top).setFloor(Math.max(top - DROPS.lengthM, surface));
+  }
+
+  private setSteam(cupShare: number, level: number, seconds: number): void {
+    const strength = STEAM_ALPHA.peak * smoothstep(cupShare, 0, STEAM_ALPHA.full);
+    this.steam.begin();
+    for (let index = 0; strength > 0 && index < STEAM.count; index += 1) {
+      const share = cycleShare(seconds, STEAM.period, hash(index + 31));
+      const side = index % 2 === 0 ? -1 : 1;
+      const x = CUP_X + side * (STEAM.gap + (hash(index + 37) + share) * STEAM.spread);
+      const z = -hash(index + 41) * STEAM.spread;
+      const alpha = strength * Math.sin(Math.PI * share);
+      this.steam.add(x, level + STEAM.rise * share, z, alpha);
+    }
+    this.steam.end();
   }
 }

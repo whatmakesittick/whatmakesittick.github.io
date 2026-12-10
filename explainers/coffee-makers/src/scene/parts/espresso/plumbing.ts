@@ -4,6 +4,7 @@ import { clamp, lerp } from '@core/math';
 import { mergeGeometries } from '../../geometry/merge';
 import type { Vec3 } from '../../geometry/meshBuilder';
 import { bentPath, halfStream, pipeShell, rod } from '../../geometry/sweep';
+import { flat } from './profiles';
 
 interface Knot {
   readonly curve: Curve<Vector3>;
@@ -17,78 +18,28 @@ const MIN_LENGTH = 1e-6;
 export const PIPE = { outer: 0.0042, inner: 0.003, water: 0.0028, radial: 8 } as const;
 
 export const PIPE_RUNS = {
-  supplyIn: [
-    [0.1, 0.054, 0],
-    [0.1, 0.0135, 0],
-    [0.045, 0.0135, 0],
-    [0.045, 0.021, 0],
-  ],
-  pumpToOpv: [
-    [0.045, 0.1415, 0],
-    [0.045, 0.1475, 0],
-    [0.06, 0.1475, 0],
-    [0.06, 0.1555, 0],
-  ],
-  opvToBoiler: [
-    [0.0505, 0.168, 0],
-    [0.028, 0.168, 0],
-    [0.028, 0.29, 0],
-    [-0.075, 0.29, 0],
-    [-0.075, 0.2435, 0],
-  ],
-  opvReturn: [
-    [0.06, 0.1945, 0],
-    [0.06, 0.33, 0],
-    [0.1, 0.33, 0],
-    [0.1, 0.29, 0],
-  ],
-  boilerToValve: [
-    [-0.026, 0.219, 0],
-    [-0.0034, 0.219, 0],
-  ],
-  valveToGroup: [
-    [0, 0.2045, 0],
-    [0, 0.193, 0],
-    [-0.0345, 0.193, 0],
-  ],
-  exhaust: [
-    [0.003, 0.213, 0],
-    [0.011, 0.213, 0],
-    [0.011, 0.022, 0],
-    [-0.012, 0.022, 0],
-  ],
-} as const satisfies Record<string, readonly Vec3[]>;
+  supplyIn: flat([0.1, 0.054, 0.1, 0.0135, 0.045, 0.0135, 0.045, 0.021]),
+  pumpToOpv: flat([0.045, 0.1415, 0.045, 0.1475, 0.06, 0.1475, 0.06, 0.1555]),
+  opvToBoiler: flat([0.0505, 0.168, 0.028, 0.168, 0.028, 0.29, -0.075, 0.29, -0.075, 0.2435]),
+  opvReturn: flat([0.06, 0.1945, 0.06, 0.33, 0.1, 0.33, 0.1, 0.29]),
+  boilerToValve: flat([-0.026, 0.219, -0.0034, 0.219]),
+  valveToGroup: flat([0, 0.2045, 0, 0.193, -0.0345, 0.193]),
+  exhaust: flat([0.003, 0.213, 0.011, 0.213, 0.011, 0.022, -0.012, 0.022]),
+} satisfies Record<string, readonly Vec3[]>;
 
-export const GROUP_PASSAGE: readonly Vec3[] = [
-  [-0.0345, 0.193, 0],
-  [-0.07, 0.193, 0],
-  [-0.07, 0.1772, 0],
-];
+export const GROUP_PASSAGE = flat([-0.0345, 0.193, -0.07, 0.193, -0.07, 0.1772]);
 
 export const WATER_RUNS = {
   supply: [
     PIPE_RUNS.supplyIn,
-    [
-      [0.045, 0.1415, 0],
-      [0.045, 0.1475, 0],
-      [0.06, 0.1475, 0],
-      [0.06, 0.168, 0],
-      [0.028, 0.168, 0],
-      [0.028, 0.29, 0],
-      [-0.075, 0.29, 0],
-      [-0.075, 0.2425, 0],
-    ],
+    flat([
+      0.045, 0.1415, 0.045, 0.1475, 0.06, 0.1475, 0.06, 0.168, 0.028, 0.168, 0.028, 0.29, -0.075,
+      0.29, -0.075, 0.2425,
+    ]),
   ],
   fitting: [PIPE_RUNS.boilerToValve],
-  groupLine: [
-    [
-      [0, 0.2215, 0],
-      [0, 0.193, 0],
-      [-0.07, 0.193, 0],
-      [-0.07, 0.1772, 0],
-    ],
-  ],
-} as const satisfies Record<string, readonly (readonly Vec3[])[]>;
+  groupLine: [flat([0, 0.2215, 0, 0.193, -0.07, 0.193, -0.07, 0.1772])],
+} satisfies Record<string, readonly (readonly Vec3[])[]>;
 
 export const GROUP_LINE_TOP = 0.2245;
 

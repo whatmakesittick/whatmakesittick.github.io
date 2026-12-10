@@ -10,7 +10,7 @@ import type { AssemblyState } from '../../../ids';
 import { posesAt } from '../../../model/brew';
 import { buildEspresso } from './espressoMachine';
 
-const TRIANGLE_BUDGET = 30_000;
+const TRIANGLE_BUDGET = 28_000;
 const DRAW_BUDGET = 37;
 
 function stateAt(phase: number): AssemblyState {

@@ -6,21 +6,18 @@ import { anchorAt } from '@core/scene/parts';
 import { ESPRESSO_PART_IDS } from '../../../ids';
 import type { AssemblyState, EspressoPose, PartId } from '../../../ids';
 import { ESPRESSO_GEOMETRY, MACHINE_ORIGINS, PART_POSITIONS } from '../../../model/layout';
-import type { Vec3 } from '../../geometry/meshBuilder';
 import { mergeGeometries } from '../../geometry/merge';
-import { revolve } from '../../geometry/revolve';
+import { halfSolid, revolve } from '../../geometry/revolve';
+import type { Profile, RevolveOptions } from '../../geometry/revolve';
 import { cycleShare, effectClock } from '../effects/clock';
 import { HeatHalo, applyHeat } from '../effects/heat';
 import { Grounds } from '../grounds';
 import { Liquid } from '../liquid';
 import { StaticParts, partMaterial, trackedMesh } from '../context';
-import type { MachineBuild, PartContext } from '../context';
-import { EspressoEffects } from './espressoEffects';
-import { LAMP_FINISH, PLATED, PORCELAIN, platedMaterial } from './espressoFinishes';
-import { pressurePuck } from './espressoShaders';
-import { EspressoShot } from './espressoShot';
-import { LAMP_Z, addHousing, addTank, unlitParts, rocker, tankWater } from './housing';
-import { interiorMesh } from './interior';
+import type { Look, MachineBuild, PartContext } from '../context';
+import { EspressoEffects, EspressoShot } from './espressoEffects';
+import { LAMP, PLATED, PORCELAIN, platedMaterial, pressurePuck } from './espressoLooks';
+import { LAMP_Z, addHousing, addTank, interior, rocker, tankWater } from './housing';
 import {
   GROUP_LINE_TOP,
   GROUP_PASSAGE,
@@ -40,6 +37,7 @@ import {
   BOILER_OUTSIDE,
   BOILER_WATER,
   CAVITY_WATER,
+  CUP_COFFEE,
   CUP_HANDLE,
   CUP_HANDLE_TURN,
   CUP_SHELL,
@@ -71,8 +69,12 @@ import {
   VALVE_BODY,
   VALVE_COIL,
   VALVE_FRAME,
+  ROUND_SIDES,
+  SMALL_SIDES,
+  BAND_SIDES,
+  COIL_SIDES,
 } from './profiles';
-import { BANDS, HEX, SMALL, around, coil, halfAround, perforated, ring } from './solids';
+import type { Band, CoilSpec, Span } from './profiles';
 
 const AXES = {
   boiler: ESPRESSO_GEOMETRY.boiler.x,
@@ -83,9 +85,8 @@ const AXES = {
   opv: ESPRESSO_GEOMETRY.opv.x,
 } as const;
 
-const HEATER = { radius: 0.0021, gain: 0.9, closeGain: 0.5, haloM: 0.03 } as const;
+const HEATER = { radius: 0.0021, gain: 0.9, closeGain: 0.5, haloM: 0.042 } as const;
 const HEAT = { idle: 0.3, pumping: 0.55, peak: 0.82, released: 0.7, lampOn: 0.5, lampGlow: 1.6 };
-const HALO_X = [-0.09, -0.067, -0.044] as const;
 const PISTON_MOTION = { stroke: 0.003, period: 0.25 } as const;
 const PLUNGER_LIFT = 0.005;
 const FLOW = { up: 3, down: -3, stripes: 0.9 } as const;
@@ -96,15 +97,54 @@ const GROUP_WATER_BOTTOM = HEADSPACE_WATER[0][1];
 const HANDLE_TILT = toRadians(ESPRESSO_GEOMETRY.handle.tiltDeg);
 const CUP_HANDLE_RADIUS = 0.0032;
 
+type Batch = readonly [PartId, Parameters<StaticParts['add']>[1], readonly BufferGeometry[], Look?];
+
+const ROUND: RevolveOptions = { sides: ROUND_SIDES };
+const SMALL: RevolveOptions = { sides: SMALL_SIDES };
+const BANDS: RevolveOptions = { sides: BAND_SIDES };
+const COIL: RevolveOptions = { sides: COIL_SIDES };
+const HEX: RevolveOptions = { sides: 6, facets: true };
+
+function around(profile: Profile, axis: number, options: RevolveOptions = ROUND): BufferGeometry {
+  return revolve(profile, options).translate(axis, 0, 0);
+}
+
+function ring(profile: Profile, axis: number, options: RevolveOptions = ROUND): BufferGeometry {
+  return around(profile, axis, { ...options, closed: true });
+}
+
+function halfAround(profile: Profile, axis: number, options = ROUND): BufferGeometry {
+  return halfSolid(profile, options).translate(axis, 0, 0);
+}
+
+function disc(inner: number, outer: number, [bottom, top]: Span): Profile {
+  return [
+    [inner, bottom],
+    [outer, bottom],
+    [outer, top],
+    [inner, top],
+  ];
+}
+
+function coil({ radii, span, turns, gap }: CoilSpec, axis: number): BufferGeometry[] {
+  const pitch = (span[1] - span[0]) / turns;
+  return Array.from({ length: turns }, (_, turn) => {
+    const bottom = span[0] + turn * pitch;
+    return ring(disc(radii[0], radii[1], [bottom, bottom + pitch - gap]), axis, COIL);
+  });
+}
+
+function perforated(bands: readonly Band[], span: Span, axis: number): BufferGeometry[] {
+  return bands.map(([inner, outer]) =>
+    inner === 0
+      ? around(disc(0, outer, span), axis, SMALL)
+      : ring(disc(inner, outer, span), axis, BANDS),
+  );
+}
+
 function heaterShare(pose: EspressoPose): number {
   if (pose.pumpOn) return lerp(HEAT.pumping, HEAT.peak, pose.pressureShare);
   return lerp(HEAT.idle, HEAT.released, pose.venting);
-}
-
-function haloSpots(): Vec3[] {
-  return HEATER_LOOP.filter((_, index) => index % 3 === 0).flatMap(([, y]) =>
-    HALO_X.map((x): Vec3 => [x, y, 0]),
-  );
 }
 
 class EspressoMachine implements MachineBuild {
@@ -138,7 +178,7 @@ class EspressoMachine implements MachineBuild {
 
   *build(): Steps<MachineBuild> {
     this.flush(addHousing, addTank);
-    this.root.add(interiorMesh(this.context, 'espressoMachine', unlitParts()));
+    this.root.add(interior(this.context));
     yield;
     this.addHydraulics();
     yield;
@@ -147,7 +187,8 @@ class EspressoMachine implements MachineBuild {
     this.addBrew();
     yield;
     this.addLiquids();
-    this.shot = new EspressoShot(this.context, this.root);
+    const cup = { half: halfAround(CUP_COFFEE, AXES.cup), full: around(CUP_COFFEE, AXES.cup) };
+    this.shot = new EspressoShot(this.context, this.root, cup);
     this.effects = new EspressoEffects(this.context, this.root);
     this.hidden.push(...this.shot.hidden, ...this.effects.objects);
     ESPRESSO_PART_IDS.forEach((part) =>
@@ -207,89 +248,87 @@ class EspressoMachine implements MachineBuild {
       .setFlow(pose.groupOpen ? FLOW.stripes : 0, seconds);
   }
 
+  private addBatches(batches: readonly Batch[]): void {
+    this.flush((parts) =>
+      batches.forEach(([part, finish, solids, look]) =>
+        solids.forEach((solid) => parts.add(part, finish, solid, look)),
+      ),
+    );
+  }
+
   private flush(...adders: ((parts: StaticParts) => void)[]): void {
     const parts = new StaticParts(this.context);
     adders.forEach((add) => add(parts));
     parts.flush(this.root);
   }
 
-  private moving(part: PartId, geometry: BufferGeometry, finish: 'steel' | 'chrome'): Mesh {
-    const mesh = trackedMesh(this.context, geometry, partMaterial(this.context, part, finish));
+  private moving(part: PartId, geometry: BufferGeometry): Mesh {
+    const mesh = trackedMesh(this.context, geometry, partMaterial(this.context, part, 'steel'));
     this.root.add(mesh);
     return mesh;
   }
 
   private addHydraulics(): void {
-    this.flush((parts) => {
-      [PUMP_TUBE, PUMP_CAN, PUMP_HEAD].forEach((profile) =>
-        parts.add('espressoPump', 'plasticDark', ring(profile, AXES.pump)),
-      );
-      coil(PUMP_COIL, AXES.pump).forEach((turn) => parts.add('espressoPump', 'coil', turn));
-      parts.add('espressoOpv', 'brass', ring(OPV_BODY, AXES.opv, SMALL));
-      parts.add('espressoOpv', 'brass', ring(OPV_NUT, AXES.opv, HEX));
-      Object.values(PIPE_RUNS).forEach((points) =>
-        parts.add('espressoMachine', 'copper', pipe(points)),
-      );
-    });
-    this.piston = this.moving('espressoPump', around(PISTON, AXES.pump, SMALL), 'steel');
+    this.addBatches([
+      [
+        'espressoPump',
+        'plasticDark',
+        [PUMP_TUBE, PUMP_CAN, PUMP_HEAD].map((p) => ring(p, AXES.pump)),
+      ],
+      ['espressoPump', 'coil', coil(PUMP_COIL, AXES.pump)],
+      ['espressoOpv', 'brass', [ring(OPV_BODY, AXES.opv, SMALL), ring(OPV_NUT, AXES.opv, HEX)]],
+      ['espressoMachine', 'copper', Object.values(PIPE_RUNS).map((points) => pipe(points))],
+    ]);
+    this.piston = this.moving('espressoPump', around(PISTON, AXES.pump, SMALL));
   }
 
   private addHead(): void {
-    this.flush((parts) => {
-      parts.add('espressoBoiler', 'brass', around(BOILER_OUTSIDE, AXES.boiler));
-      parts.add('espressoBoiler', 'brass', around(BOILER_CAVITY, AXES.boiler, BANDS));
-      BOILER_FITTINGS.boss.forEach((x) =>
-        parts.add('espressoBoiler', 'brass', ring(BOILER_BOSS, x, HEX)),
-      );
-      BOILER_FITTINGS.thermostats.forEach((x) =>
-        parts.add('espressoBoiler', 'brass', around(THERMOSTAT, x, SMALL)),
-      );
-      parts.add('espressoBoiler', 'heaterRing', tube(HEATER_LOOP, HEATER.radius), 'plain');
-      [VALVE_BODY, ...VALVE_FRAME].forEach((profile) =>
-        parts.add('espressoValve', 'plasticDark', ring(profile, AXES.valve, SMALL)),
-      );
-      coil(VALVE_COIL, AXES.valve).forEach((turn) => parts.add('espressoValve', 'coil', turn));
-      parts.add('espressoGroup', PLATED, ring(GROUP_COLLAR, AXES.group));
-      parts.add('espressoGroup', PLATED, ring(GROUP_BLOCK, AXES.group));
-      parts.add('espressoGroup', PLATED, pipe(GROUP_PASSAGE));
-      parts.add('espressoGroup', 'rubber', ring(GASKET, AXES.group));
-      perforated(SCREEN_BANDS, SCREEN_Y, AXES.group).forEach((band) =>
-        parts.add('espressoShowerScreen', 'steel', band),
-      );
-      parts.add('espressoShowerScreen', 'steel', around(SCREEN_SCREW, AXES.group, SMALL));
-    });
+    const { boss, thermostats } = BOILER_FITTINGS;
+    this.addBatches([
+      [
+        'espressoBoiler',
+        'brass',
+        [
+          around(BOILER_OUTSIDE, AXES.boiler),
+          around(BOILER_CAVITY, AXES.boiler, BANDS),
+          ...boss.map((x) => ring(BOILER_BOSS, x, HEX)),
+          ...thermostats.map((x) => around(THERMOSTAT, x, SMALL)),
+        ],
+      ],
+      ['espressoBoiler', 'heaterRing', [tube(HEATER_LOOP, HEATER.radius)], 'plain'],
+      [
+        'espressoValve',
+        'plasticDark',
+        [VALVE_BODY, ...VALVE_FRAME].map((p) => ring(p, AXES.valve, SMALL)),
+      ],
+      ['espressoValve', 'coil', coil(VALVE_COIL, AXES.valve)],
+      ['espressoGroup', PLATED, [GROUP_COLLAR, GROUP_BLOCK].map((p) => ring(p, AXES.group))],
+      ['espressoGroup', PLATED, [pipe(GROUP_PASSAGE)]],
+      ['espressoGroup', 'rubber', [ring(GASKET, AXES.group)]],
+      ['espressoShowerScreen', 'steel', perforated(SCREEN_BANDS, SCREEN_Y, AXES.group)],
+      ['espressoShowerScreen', 'steel', [around(SCREEN_SCREW, AXES.group, SMALL)]],
+    ]);
     platedMaterial(this.context, 'espressoGroup');
     this.heater = partMaterial(this.context, 'espressoBoiler', 'heaterRing');
-    this.halo = new HeatHalo(this.context, 'espressoBoiler', haloSpots(), HEATER.haloM);
+    this.halo = new HeatHalo(this.context, 'espressoBoiler', HEATER_LOOP, HEATER.haloM);
     this.root.add(this.halo.points);
-    this.lamp = partMaterial(this.context, 'espressoMachine', LAMP_FINISH, 'shell');
+    this.lamp = partMaterial(this.context, 'espressoMachine', LAMP, 'shell');
     this.root.add(trackedMesh(this.context, rocker(LAMP_Z), this.lamp));
-    this.plunger = this.moving('espressoValve', around(PLUNGER, AXES.valve, SMALL), 'chrome');
+    this.plunger = this.moving('espressoValve', around(PLUNGER, AXES.valve, SMALL));
   }
 
   private addBrew(): void {
-    this.flush((parts) => {
-      parts.add('espressoBasket', 'steel', ring(BASKET_WALL, AXES.group));
-      perforated(BASKET_BANDS, BASKET_FLOOR_Y, AXES.group).forEach((band) =>
-        parts.add('espressoBasket', 'steel', band),
-      );
-      parts.add('espressoPortafilter', PLATED, ring(PORTAFILTER, AXES.group));
-      parts.add('espressoPortafilter', PLATED, this.spoutBar());
-      [-1, 1].forEach((side) =>
-        parts.add(
-          'espressoPortafilter',
-          PLATED,
-          ring(SPOUT_NOZZLE, 0, SMALL).translate(AXES.group, 0, side * SPOUT_BAR.nozzleZ),
-        ),
-      );
-      parts.add('espressoPortafilter', 'bakelite', this.handle(), 'plain');
-      parts.add('espressoCup', PORCELAIN, around(CUP_SHELL, AXES.cup));
-      parts.add(
-        'espressoCup',
-        PORCELAIN,
-        tube(CUP_HANDLE, CUP_HANDLE_RADIUS).rotateY(CUP_HANDLE_TURN).translate(AXES.cup, 0, 0),
-      );
-    });
+    const nozzle = (side: number) =>
+      ring(SPOUT_NOZZLE, 0, SMALL).translate(AXES.group, 0, side * SPOUT_BAR.nozzleZ);
+    const handle = tube(CUP_HANDLE, CUP_HANDLE_RADIUS).rotateY(CUP_HANDLE_TURN);
+    this.addBatches([
+      ['espressoBasket', 'steel', [ring(BASKET_WALL, AXES.group)]],
+      ['espressoBasket', 'steel', perforated(BASKET_BANDS, BASKET_FLOOR_Y, AXES.group)],
+      ['espressoPortafilter', PLATED, [ring(PORTAFILTER, AXES.group), this.spoutBar()]],
+      ['espressoPortafilter', PLATED, [nozzle(-1), nozzle(1)]],
+      ['espressoPortafilter', 'bakelite', [this.handle()], 'plain'],
+      ['espressoCup', PORCELAIN, [around(CUP_SHELL, AXES.cup), handle.translate(AXES.cup, 0, 0)]],
+    ]);
     platedMaterial(this.context, 'espressoPortafilter');
     this.grounds = new Grounds(
       this.context,
@@ -315,12 +354,7 @@ class EspressoMachine implements MachineBuild {
   }
 
   private liquid(part: PartId, half: BufferGeometry, full?: BufferGeometry, flowRate = 0): Liquid {
-    const created = new Liquid(
-      this.context,
-      full
-        ? { part, kind: 'water', half, full, flowRate }
-        : { part, kind: 'water', half, flowRate },
-    );
+    const created = new Liquid(this.context, { part, kind: 'water', half, full, flowRate });
     this.root.add(...created.meshes);
     if (created.full) this.hidden.push(created.full);
     return created;

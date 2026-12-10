@@ -44,13 +44,8 @@ export function outline(corners: readonly Corner[]): Vector2[] {
   return corners.flatMap((_, index) => roundCorner(corners, index));
 }
 
-export function rectangle([x0, x1]: Span, [y0, y1]: Span, radius = 0): Vector2[] {
-  return outline([
-    [x0, y0, radius],
-    [x1, y0, radius],
-    [x1, y1, radius],
-    [x0, y1, radius],
-  ]);
+export function rectangle([x0, x1]: Span, [y0, y1]: Span): Vector2[] {
+  return [new Vector2(x0, y0), new Vector2(x1, y0), new Vector2(x1, y1), new Vector2(x0, y1)];
 }
 
 function smooth(own: Vector2, other: Vector2): Vector2 {
