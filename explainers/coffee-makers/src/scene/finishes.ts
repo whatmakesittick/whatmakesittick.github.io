@@ -102,7 +102,7 @@ function veil(color: string, opacity: number, roughness: number): MaterialFinish
 
 function finishesFor(palette: Palette, colors: CoffeeColors) {
   return {
-    aluminium: solid(palette.aluminium, 0.42, 0.85),
+    aluminium: solid(palette.aluminium, 0.38, 0.65),
     steel: solid(palette.steel, 0.3, 0.9),
     chrome: solid(palette.chrome, 0.12, 1),
     inside: solid(palette.inside, 0.7, 0.3),
