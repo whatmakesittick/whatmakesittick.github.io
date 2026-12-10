@@ -12,6 +12,7 @@ import { buildMoka } from './mokaPot';
 
 const TRIANGLE_BUDGET = 25_000;
 const DRAW_CALL_BUDGET = 33;
+const MATRIX_SIZE = 16;
 const PHASES = [0, 120, 240, 470, 600, 860, 900, 999];
 
 function stateAt(phase: number, cutaway = true): AssemblyState {
@@ -46,7 +47,10 @@ function triangles(object: Object3D): number {
 function instanceSnapshot(moka: ReturnType<typeof build>): number[] {
   return drawn(moka)
     .filter((object) => object instanceof InstancedMesh)
-    .flatMap((object) => [...(object as InstancedMesh).instanceMatrix.array]);
+    .flatMap((object) => {
+      const { count, instanceMatrix } = object as InstancedMesh;
+      return [count, ...instanceMatrix.array.slice(0, count * MATRIX_SIZE)];
+    });
 }
 
 describe('moka pot', () => {

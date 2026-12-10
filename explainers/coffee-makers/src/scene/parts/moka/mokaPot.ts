@@ -18,7 +18,7 @@ import { Grounds } from '../grounds';
 import { Liquid } from '../liquid';
 import { StaticParts, partMaterial } from '../context';
 import type { MachineBuild, PartContext } from '../context';
-import { MokaEffects } from './mokaEffects';
+import { MokaEffects, lidTilt } from './mokaEffects';
 import { MOKA_FINISHES } from './mokaFinishes';
 import {
   AIR_SPACE,
@@ -66,10 +66,17 @@ const ROUND: RevolveOptions = { sides: ROUND_SIDES };
 const SMALL_ROUND: RevolveOptions = { sides: 20 };
 const HEX: RevolveOptions = { sides: 6, facets: true };
 const WINDOW_HALF_WIDTH = toRadians(32);
-const COIL = { gain: 1.15, peak: 0.85, warmS: 60, haloSpots: 18, haloM: 0.034 } as const;
+const COIL = {
+  gain: 1.15,
+  peak: 0.85,
+  warmS: 60,
+  haloSpots: 64,
+  haloM: 0.024,
+  haloShare: 0.6,
+} as const;
 const PATH_STAGES = 3;
 const NO_LEVEL = -1;
-const FLOW_STRIPES = 0.6;
+const CLIMB_FLOW = 0.7;
 
 const VALVE = { angle: toRadians(-45), wallApothem: 0.0397, innerApothem: 0.0366 } as const;
 const HANDLE = { depth: 0.016, bevel: 0.003, segments: 4 } as const;
@@ -191,6 +198,7 @@ class MokaPot implements MachineBuild {
   readonly anchors = new Map<PartId, Object3D>();
   readonly hidden: Object3D[] = [];
   private readonly context: PartContext;
+  private readonly lid = new Group();
   private readonly topTable = levelTable(
     CHAMBER_WALL,
     (apothem) => polygonArea(apothem, MOKA_SIDES) - Math.PI * COLUMN_RADII.outer ** 2,
@@ -235,10 +243,11 @@ class MokaPot implements MachineBuild {
     this.boilerWater.setLevel(boiler).setTint(pose.waterTint);
     this.airSpace.setFloor(boiler).setGas(pose.pressureShare);
     this.setPath(pose, boiler, seconds);
-    this.topCoffee.setLevel(
-      pose.topCoffee > 0 ? levelAtVolume(this.topTable, pose.topCoffee * MOKA_FINAL_ML) : NO_LEVEL,
-    );
-    this.effects.setState(pose, seconds);
+    const coffee =
+      pose.topCoffee > 0 ? levelAtVolume(this.topTable, pose.topCoffee * MOKA_FINAL_ML) : NO_LEVEL;
+    this.topCoffee.setLevel(coffee);
+    this.effects.setState(pose, seconds, { boiler, coffee });
+    this.lid.rotation.z = lidTilt(pose.sputter, seconds);
     this.setHeat(COIL.peak * smoothstep(machineSeconds('moka', state.phase), 0, COIL.warmS));
   }
 
@@ -248,20 +257,21 @@ class MokaPot implements MachineBuild {
 
   private setHeat(share: number): void {
     applyHeat(this.ring, share, COIL.gain);
-    this.halo.set(share);
+    this.halo.set(share * COIL.haloShare);
   }
 
   private setPath(pose: MokaPose, boiler: number, seconds: number): void {
     const rise = stage(pose.pathFill, 0);
     const tubeTop = boiler < MOKA_GEOMETRY.tubeEndY ? NO_LEVEL : lerp(boiler, BASKET_FLOOR_Y, rise);
-    const flowing = pose.columnFlow > 0 ? FLOW_STRIPES : 0;
+    const climbing = pose.pathFill > 0 ? CLIMB_FLOW : 0;
+    const flowing = pose.columnFlow > 0 ? pose.columnFlow : climbing;
     this.tubeWater.setLevel(tubeTop).setTint(pose.waterTint).setFlow(flowing, seconds);
     this.grounds.setWet(stage(pose.pathFill, 1));
     const climb = stage(pose.pathFill, 2);
     this.columnCoffee
       .setLevel(climb > 0 ? lerp(COLUMN_FOOT_Y, COLUMN_WINDOW[1], climb) : NO_LEVEL)
       .setFlow(flowing, seconds);
-    this.columnFilm.setShown(pose.columnFlow > 0).setFlow(FLOW_STRIPES * pose.columnFlow, seconds);
+    this.columnFilm.setShown(pose.columnFlow > 0).setFlow(pose.columnFlow, seconds);
   }
 
   private addBurner(): void {
@@ -295,18 +305,12 @@ class MokaPot implements MachineBuild {
     parts.add('mokaTopChamber', cast, revolve(CHAMBER_INSIDE, FACETED));
     parts.add('mokaTopChamber', cast, revolve(WAIST_SEAM, { ...FACETED, closed: true }));
     parts.add('mokaTopChamber', cast, revolve(WAIST_THREAD, { ...FACETED, closed: true }));
-    parts.add('mokaPot', body, revolve(LID, FACETED));
-    parts.add('mokaPot', bakelite, revolve(KNOB, FACETED), 'plain');
     parts.add(
       'mokaPot',
       bakelite,
       extrudeCentred(handleShape(), HANDLE.depth, HANDLE.bevel),
       'plain',
     );
-    const hinge = new CylinderGeometry(HINGE.radius, HINGE.radius, HINGE.length, 12)
-      .rotateX(Math.PI / 2)
-      .translate(HINGE.x, HINGE.y, 0);
-    parts.add('mokaPot', 'aluminium', hinge, 'plain');
     parts.add('mokaValve', 'brass', valveGeometry(VALVE_BODY, VALVE.wallApothem, HEX), 'plain');
     parts.add(
       'mokaValve',
@@ -315,6 +319,23 @@ class MokaPot implements MachineBuild {
       'plain',
     );
     parts.flush(this.root);
+    this.addLid();
+  }
+
+  private addLid(): void {
+    const parts = new StaticParts(this.context);
+    const hinge = new CylinderGeometry(HINGE.radius, HINGE.radius, HINGE.length, 12)
+      .rotateX(Math.PI / 2)
+      .translate(HINGE.x, HINGE.y, 0);
+    parts.add('mokaPot', MOKA_FINISHES.body, revolve(LID, FACETED));
+    parts.add('mokaPot', MOKA_FINISHES.bakelite, revolve(KNOB, FACETED), 'plain');
+    parts.add('mokaPot', 'aluminium', hinge, 'plain');
+    const hinged = new Group();
+    hinged.position.set(-HINGE.x, -HINGE.y, 0);
+    parts.flush(hinged);
+    this.lid.position.set(HINGE.x, HINGE.y, 0);
+    this.lid.add(hinged);
+    this.root.add(this.lid);
   }
 
   private addInternals(): void {
