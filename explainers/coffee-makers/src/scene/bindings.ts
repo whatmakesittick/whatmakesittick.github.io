@@ -45,11 +45,19 @@ export function createMachineLabels(
   return machineLabelPolicy(createLabelVisibility(shell, priority), store);
 }
 
+function machineChangedInChapter(state: CoffeeStoreState, previous: CoffeeStoreState): boolean {
+  return state.machine !== previous.machine && state.preset === previous.preset;
+}
+
 export async function bindStore(store: CoffeeStore, targets: SceneTargets): Promise<() => void> {
   const { coffee, labelVisibility, highlighter } = targets;
   const push = (state: CoffeeStoreState) => coffee.setState(assemblyStateOf(state));
   const highlight = (state: CoffeeStoreState) =>
     highlighter.setHighlight(focusParts(PRESETS[state.preset], state));
+  const reframe = (state: CoffeeStoreState, previous: CoffeeStoreState) => {
+    if (!machineChangedInChapter(state, previous)) return;
+    coffee.views.frame(PRESETS[state.preset].camera, true, state.machine);
+  };
   await coffee.build(assemblyStateOf(store.getState()));
   push(store.getState());
   const unsubscribers = [
@@ -68,6 +76,7 @@ export async function bindStore(store: CoffeeStore, targets: SceneTargets): Prom
       prepare: push,
       onView: (_view, state) => push(state),
     }),
+    store.subscribe(reframe),
   ];
   return () => unsubscribers.forEach((unsubscribe) => unsubscribe());
 }

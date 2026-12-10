@@ -430,7 +430,7 @@ is off.
 | `presets`   | The explainer's `ScenePreset` records                                   |
 | `views`     | The controller's `CameraViews`                                          |
 | `labels`    | Optional label policy; by default the label layer shows the wanted ones |
-| `variant`   | Optional variant of the view directions; a change frames the view again |
+| `variant`   | Optional variant of the view directions, the engine's layout            |
 | `prepare`   | Optional step before framing, so a `startAt` preset frames a fresh pose |
 | `onView`    | Applies the view toggles to the scene                                   |
 | `highlight` | Optional parts to highlight in place of the preset's                    |

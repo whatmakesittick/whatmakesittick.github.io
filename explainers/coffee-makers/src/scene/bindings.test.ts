@@ -2,10 +2,22 @@ import { describe, expect, it, vi } from 'vitest';
 import { MACHINE_NAME_PARTS } from '../ids';
 import type { PartId } from '../ids';
 import { createCoffeeStore } from '../state';
-import { machineLabelPolicy } from './bindings';
+import { bindStore, machineLabelPolicy } from './bindings';
+import type { SceneTargets } from './bindings';
 
 function fakeInner() {
   return { setWanted: vi.fn(), dispose: vi.fn() };
+}
+
+function fakeTargets() {
+  const frame = vi.fn();
+  const targets: SceneTargets = {
+    coffee: { build: async () => undefined, setState: vi.fn(), views: { frame } },
+    labelVisibility: { setWanted: vi.fn() },
+    highlighter: { setHighlight: vi.fn() },
+    labels: { show: vi.fn() },
+  };
+  return { frame, targets };
 }
 
 const SHARED: readonly PartId[] = ['mokaBoiler', 'dripHeater', 'espressoPump'];
@@ -46,5 +58,27 @@ describe('machineLabelPolicy', () => {
     store.getState().setMachine('drip');
     expect(inner.setWanted).not.toHaveBeenCalled();
     expect(inner.dispose).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('coffee makers scene bindings', () => {
+  it('frames the chosen machine again when it changes inside a chapter', async () => {
+    const { frame, targets } = fakeTargets();
+    const store = createCoffeeStore();
+    await bindStore(store, targets);
+    store.getState().applyPreset('cup');
+    frame.mockClear();
+    store.getState().setMachine('drip');
+    expect(frame.mock.calls).toEqual([['cups', true, 'drip']]);
+  });
+
+  it('frames a chapter that also changes the machine only once', async () => {
+    const { frame, targets } = fakeTargets();
+    const store = createCoffeeStore();
+    await bindStore(store, targets);
+    store.getState().setMachine('drip');
+    frame.mockClear();
+    store.getState().applyPreset('cup');
+    expect(frame.mock.calls).toEqual([['cups', true, 'espresso']]);
   });
 });

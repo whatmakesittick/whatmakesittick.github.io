@@ -148,13 +148,6 @@ describe('bindPresets', () => {
     ]);
   });
 
-  it('reframes the current preset when the variant changes', () => {
-    const { store, next } = bind({ variant: (state) => state.layout });
-    next();
-    store.setState({ layout: 'split' });
-    expect(next()).toEqual([['frame', 'wide', true, 'split']]);
-  });
-
   it('lets the explainer choose what to highlight', () => {
     const { store, next } = bind({ highlight: (preset) => [...preset.highlight, 'hub'] });
     next();
