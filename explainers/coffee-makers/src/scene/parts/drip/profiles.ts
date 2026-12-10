@@ -37,7 +37,7 @@ export const HOUSING: SlabSpec = {
   ],
   halfWidth: 0.12,
   wall: 0.002,
-  bevel: 0.004,
+  bevel: 0.008,
   windows: [WINDOW],
 };
 
@@ -51,7 +51,7 @@ export const LID: SlabSpec = {
   ],
   halfWidth: 0.121,
   wall: 0.002,
-  bevel: 0.003,
+  bevel: 0.005,
 };
 
 export const TANK: SlabSpec = {
@@ -100,8 +100,6 @@ export const HOT_PLATE: Profile = [
   [0.0638, 0.064],
   [0, 0.064],
 ];
-
-export const PLATE_TOP_Y = HOT_PLATE[HOT_PLATE.length - 1][1];
 
 export const PLATE_RIB: Profile = [
   [0.05, 0.053],
@@ -355,11 +353,7 @@ export const SWITCH = {
   tiltDeg: 8,
 } as const;
 export const TRIM = { x: [0.1295, 0.1315], y: [0.306, 0.314], z: 0.112 } as const;
-export const VENTS = {
-  x: [0.005, 0.105],
-  y: [0.018, 0.044],
-  count: 4,
-  height: 0.0028,
-  depth: 0.0005,
-} as const;
+export const RIBS = { x: [0.005, 0.105], y: [0.016, 0.042], z: 0.05, count: 5, radius: 0.0012 };
+export const SEAM = { y: 0.05, radius: 0.0011 } as const;
+export const SIDE_WINDOW = { half: 0.013, frame: 0.002, proud: 0.0014, headroom: 0.025 } as const;
 export const FEET = { radius: 0.009, height: 0.0045, x: 0.105, z: 0.095 } as const;

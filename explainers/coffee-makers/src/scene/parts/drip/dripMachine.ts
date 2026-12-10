@@ -1,6 +1,6 @@
 import { CatmullRomCurve3, CylinderGeometry, Group, LineCurve3, Vector3 } from 'three';
 import type { BufferGeometry, Curve, CurvePath, MeshStandardMaterial, Object3D } from 'three';
-import { toRadians } from '@core/math';
+import { lerp, toRadians } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 import type { Steps } from '@core/scene/pacing';
 import { anchorAt } from '@core/scene/parts';
@@ -16,7 +16,6 @@ import type { Profile, RevolveOptions } from '../../geometry/revolve';
 import { bentPath, halfStream, pipeShell, rod } from '../../geometry/sweep';
 import { effectClock } from '../effects/clock';
 import { HeatHalo, applyHeat } from '../effects/heat';
-import { shadowGeometry, shadowMaterial } from '../effects/shadow';
 import { Grounds } from '../grounds';
 import { Liquid } from '../liquid';
 import type { LiquidKind } from '../liquid';
@@ -65,7 +64,6 @@ import {
   PAPER,
   PLATE_RIB,
   PLATE_RIM,
-  PLATE_TOP_Y,
   PLEATS,
   POOL,
   RISER,
@@ -87,7 +85,9 @@ import {
   VALVE_PIPE,
   VALVE_WATER,
   VALVE_X,
-  VENTS,
+  RIBS,
+  SEAM,
+  SIDE_WINDOW,
   WINDOW,
 } from './profiles';
 import { hollowSlab } from './slab';
@@ -110,16 +110,17 @@ const ML_PER_CUBIC_METRE = 1e6;
 const FLOW_RATE = { stream: 0.18, water: 0.06 } as const;
 const GLOW = { element: 1.1, plate: 0.3, plateShare: 0.45, halo: 0.034, spots: 6 } as const;
 const SWELL = { rise: 0.5, settle: 0.4 } as const;
-const SHADOW = 0.13;
-const PLATE_SHADOW_OPACITY = 0.6;
 const PAPER_PLEAT_DEPTH = 0.0012;
 const TICK = { length: 0.007, depth: 0.0004, front: -0.0001 } as const;
+const RIB_SIDES = 6;
 
 const { reservoir, carafe } = DRIP_GEOMETRY;
 const RESERVOIR_AREA = (reservoir.x[1] - reservoir.x[0]) * (reservoir.z[1] - reservoir.z[0]);
 const RESERVOIR_RISE = DRIP_RECIPE.waterG / ML_PER_CUBIC_METRE / RESERVOIR_AREA;
 const CARAFE_FLOOR_Y = CARAFE_COFFEE[0][1];
 const PUMP_START_S = effectClock(unitsAtSeconds('drip', DRIP_RECIPE.warmUpS));
+const FACE_X = HOUSING.outline[0][0];
+const SIDE_Y = [reservoir.y[0], reservoir.y[0] + RESERVOIR_RISE + SIDE_WINDOW.headroom];
 
 function revolveAt(profile: Profile, x: number, options: RevolveOptions): BufferGeometry {
   return revolve(profile, options).translate(x, 0, 0);
@@ -132,6 +133,20 @@ function boxOf(x: readonly number[], y: readonly number[], z: readonly number[])
 function bounds(outline: Outline, axis: 0 | 1, grow: number): [number, number] {
   const values = outline.map((corner) => corner[axis]);
   return [Math.min(...values) - grow, Math.max(...values) + grow];
+}
+
+function band(height: number, radius: number, x: readonly number[], z: number) {
+  const bar = (length: number) => new CylinderGeometry(radius, radius, length, RIB_SIDES, 1, true);
+  return [
+    ...[-1, 1].map((sign) =>
+      bar(x[1] - x[0])
+        .rotateZ(Math.PI / 2)
+        .translate((x[0] + x[1]) / 2, height, sign * HOUSING.halfWidth),
+    ),
+    bar(2 * z)
+      .rotateX(Math.PI / 2)
+      .translate(FACE_X, height, 0),
+  ];
 }
 
 function merged(...geometries: BufferGeometry[]): BufferGeometry {
@@ -184,7 +199,7 @@ class DripMachine implements MachineBuild {
     this.element = partMaterial(this.context, 'dripHeater', 'heaterRing', 'shell');
     glassRim(partMaterial(this.context, 'dripCarafe', CARAFE_GLASS_FINISH, 'glass'));
     this.addLevelTicks();
-    this.addGlowAndShadow();
+    this.addHalo();
     yield;
     this.addLiquids();
     this.effects = new DripEffects(this.context, this.root, this.riser);
@@ -279,9 +294,39 @@ class DripMachine implements MachineBuild {
       .add('dripMachine', 'chrome', boxOf(SWITCH.bezel.x, SWITCH.bezel.y, SWITCH.bezel.z))
       .add('dripHeater', 'heaterRing', this.rocker())
       .add('dripHeater', 'heaterRing', boxOf(SWITCH.lamp.x, SWITCH.lamp.y, SWITCH.lamp.z));
-    this.feet().forEach((foot) => parts.add('dripMachine', BODY, foot));
-    this.windowPanes().forEach((pane) => parts.add('dripReservoir', TANK_FINISH, pane, 'glass'));
-    this.vents().forEach((vent) => parts.add('dripMachine', BODY, vent));
+    const { x, y, z, count, radius } = RIBS;
+    const ribs = Array.from({ length: count }, (_, index) =>
+      band(lerp(y[0], y[1], index / (count - 1)), radius, x, z),
+    );
+    const { bevel, halfWidth } = HOUSING;
+    const seam = band(SEAM.y, SEAM.radius, [FACE_X + bevel, -FACE_X - bevel], halfWidth - bevel);
+    [...this.feet(), ...ribs.flat()].forEach((part) => parts.add('dripMachine', BODY, part));
+    [...seam, ...this.sideFrame()].forEach((bar) => parts.add('dripMachine', 'chrome', bar));
+    this.panes().forEach((pane) => parts.add('dripReservoir', TANK_FINISH, pane, 'glass'));
+  }
+
+  private sideFrame(): BufferGeometry[] {
+    const { half, frame, proud } = SIDE_WINDOW;
+    const x = [FACE_X - proud - PANE_DEPTH, FACE_X];
+    const [bottom, top] = SIDE_Y;
+    const across = [-half - frame, half + frame];
+    return [
+      boxOf(x, [bottom - frame, bottom], across),
+      boxOf(x, [top, top + frame], across),
+      ...[-1, 1].map((sign) => boxOf(x, SIDE_Y, [sign * half, sign * (half + frame)])),
+    ];
+  }
+
+  private panes(): BufferGeometry[] {
+    const depth = HOUSING.halfWidth - HOUSING.wall / 2;
+    const { half, proud } = SIDE_WINDOW;
+    return [
+      boxOf(bounds(WINDOW, 0, 0.001), bounds(WINDOW, 1, 0.001), [
+        depth - PANE_DEPTH / 2,
+        depth + PANE_DEPTH / 2,
+      ]),
+      boxOf([FACE_X - proud, FACE_X - proud + PANE_DEPTH], SIDE_Y, [-half, half]),
+    ];
   }
 
   private rocker(): BufferGeometry {
@@ -305,62 +350,33 @@ class DripMachine implements MachineBuild {
     );
   }
 
-  private windowPanes(): BufferGeometry[] {
-    const x = bounds(WINDOW, 0, 0.001);
-    const y = bounds(WINDOW, 1, 0.001);
-    const depth = HOUSING.halfWidth - HOUSING.wall / 2;
-    return [boxOf(x, y, [depth - PANE_DEPTH / 2, depth + PANE_DEPTH / 2])];
-  }
-
-  private levelMarks(left: number, z: readonly number[], length: number): BufferGeometry[] {
-    return MARK.ml.map((ml, index) => {
-      const y = reservoir.y[0] + ml / ML_PER_CUBIC_METRE / RESERVOIR_AREA;
-      const scale = index === MARK.ml.length - 1 ? MARK.fullScale : 1;
-      return boxOf([left, left + length * scale], [y, y + MARK.height], z);
-    });
-  }
-
   private addLevelTicks(): void {
     const face = HOUSING.halfWidth - HOUSING.wall / 2 + PANE_DEPTH / 2;
-    const window = this.levelMarks(
-      bounds(WINDOW, 0, 0)[0] + MARK.width / 4,
-      [face, face + MARK.depth],
-      MARK.width,
-    );
-    const section = this.levelMarks(
-      reservoir.x[0],
-      [TICK.front - TICK.depth, TICK.front],
-      TICK.length,
-    );
+    const left = bounds(WINDOW, 0, 0)[0] + MARK.width / 4;
+    const side = -SIDE_WINDOW.half - SIDE_WINDOW.frame;
+    const ticks = MARK.ml.flatMap((ml, index) => {
+      const y = [0, MARK.height].map(
+        (lift) => reservoir.y[0] + ml / ML_PER_CUBIC_METRE / RESERVOIR_AREA + lift,
+      );
+      const scale = index === MARK.ml.length - 1 ? MARK.fullScale : 1;
+      const [mark, tick] = [MARK.width * scale, TICK.length * scale];
+      return [
+        boxOf([left, left + mark], y, [face, face + MARK.depth]),
+        boxOf([reservoir.x[0], reservoir.x[0] + tick], y, [TICK.front - TICK.depth, TICK.front]),
+        boxOf([FACE_X - TICK.depth, FACE_X], y, [side - tick, side]),
+      ];
+    });
     const material = partMaterial(this.context, 'dripReservoir', 'ceramic', 'shell');
-    this.root.add(trackedMesh(this.context, merged(...window, ...section), material));
+    this.root.add(trackedMesh(this.context, merged(...ticks), material));
   }
 
-  private addGlowAndShadow(): void {
+  private addHalo(): void {
     const spots = Array.from({ length: GLOW.spots }, (_, index) => {
       const { point } = heaterFrame((HEATER_VISIBLE * (index + 0.5)) / GLOW.spots);
       return [point.x, HEATER_ELEMENT_Y, point.z] as const;
     });
     this.halo = new HeatHalo(this.context, 'dripHeater', spots, GLOW.halo);
-    const shadow = trackedMesh(
-      this.context,
-      shadowGeometry({ x: carafe.x, z: 0, y: PLATE_TOP_Y, width: SHADOW, depth: SHADOW }),
-      shadowMaterial(this.context, 'dripHotPlate', PLATE_SHADOW_OPACITY),
-    );
-    shadow.renderOrder = -1;
-    this.root.add(this.halo.points, shadow);
-  }
-
-  private vents(): BufferGeometry[] {
-    const { x, y, count, height, depth } = VENTS;
-    const side = HOUSING.halfWidth;
-    return [-1, 1].flatMap((sign) =>
-      Array.from({ length: count }, (_, index) => {
-        const bottom = y[0] + ((y[1] - y[0] - height) * index) / (count - 1);
-        const z = sign > 0 ? [side - depth, side + depth] : [-side - depth, -side + depth];
-        return boxOf(x, [bottom, bottom + height], z);
-      }),
-    );
+    this.root.add(this.halo.points);
   }
 
   private addWaterPath(): void {
@@ -378,7 +394,7 @@ class DripMachine implements MachineBuild {
       .add(
         'dripRiser',
         'rubber',
-        this.alongRiser((piece, segments) =>
+        this.alongPath(this.riser, (piece, segments) =>
           pipeShell(piece, RISER.outer, RISER.inner, { segments }),
         ),
       )
@@ -457,8 +473,8 @@ class DripMachine implements MachineBuild {
     this.coldWater = this.liquid(
       'dripReservoir',
       'water',
-      merged(this.reservoirBox(TICK.front - TICK.depth - WATER_GAP), ...this.inletWater()),
-      merged(this.reservoirBox(reservoir.z[1]), ...this.inletWater()),
+      merged(this.reservoirBox(TICK.front - TICK.depth - WATER_GAP), ...this.inletWater(0)),
+      merged(this.reservoirBox(reservoir.z[1]), ...this.inletWater(SIDE_WINDOW.half)),
     );
     this.heaterWater = this.liquid(
       'dripHeater',
@@ -470,7 +486,11 @@ class DripMachine implements MachineBuild {
     this.column = this.liquid(
       'dripRiser',
       'water',
-      this.alongRiser((piece, segments) => halfStream(piece, RISER.water, { segments }), true),
+      this.alongPath(
+        this.riser,
+        (piece, segments) => halfStream(piece, RISER.water, { segments }),
+        true,
+      ),
       undefined,
       FLOW_RATE.water,
     );
@@ -504,13 +524,14 @@ class DripMachine implements MachineBuild {
     this.hidden.push(this.pool.half, this.stream.half);
   }
 
-  private alongRiser(
+  private alongPath(
+    path: CurvePath<Vector3>,
     build: (piece: Curve<Vector3>, segments: number) => BufferGeometry,
     continuous = false,
   ): BufferGeometry {
-    const starts = [0, ...this.riser.getCurveLengths()];
+    const starts = [0, ...path.getCurveLengths()];
     return merged(
-      ...this.riser.curves.map((piece, index) => {
+      ...path.curves.map((piece, index) => {
         const geometry = build(piece, piece instanceof LineCurve3 ? 1 : BEND_SEGMENTS);
         return continuous ? shiftAlong(geometry, starts[index]) : geometry;
       }),
@@ -527,10 +548,15 @@ class DripMachine implements MachineBuild {
     );
   }
 
-  private inletWater(): BufferGeometry[] {
+  private inletWater(sideFront: number): BufferGeometry[] {
+    const side = boxOf([FACE_X - SIDE_WINDOW.proud + PANE_DEPTH, FACE_X], SIDE_Y, [
+      -SIDE_WINDOW.half,
+      sideFront,
+    ]);
     return [
       halfSolid(VALVE_WATER, SMALL).translate(VALVE_X, 0, 0),
       tube(this.hose, HOSE.water, HOSE_SEGMENTS),
+      side,
     ];
   }
 }

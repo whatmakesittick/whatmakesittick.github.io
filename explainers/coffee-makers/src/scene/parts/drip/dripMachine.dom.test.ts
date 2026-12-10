@@ -10,7 +10,7 @@ import { posesAt } from '../../../model/brew';
 import { buildDrip } from './dripMachine';
 
 const TRIANGLE_BUDGET = 25_000;
-const DRAW_CALL_BUDGET = 31;
+const DRAW_CALL_BUDGET = 30;
 const PHASES = [0, 120, 240, 470, 600, 860, 900, 999];
 const MATRIX_SIZE = 16;
 

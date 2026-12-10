@@ -13,6 +13,10 @@ const RIM = { innerPx: 1.2, outerPx: 3.2, light: 0.85, opacity: 0.9 } as const;
 const EDGE = { shade: LIGHT ? 0.85 : 0, tone: '0.32, 0.37, 0.4' } as const;
 const STREAK = { from: 0.5, peak: 0.62, to: 0.78, floor: 0.4, light: 0.4, opacity: 0.35 } as const;
 
+function glsl(value: number): string {
+  return value.toFixed(2);
+}
+
 function gloss(color: string, roughness: number): MaterialFinish {
   return { color, roughness, metalness: 0, envMapIntensity: BODY_REFLECTION };
 }
@@ -34,14 +38,14 @@ export const FOAM_FINISH: MaterialFinish = { color: THEME.crema, roughness: 0.45
 
 const RIM_FRAGMENT = /* glsl */ `
 float rimPx = (uCutZ - vCutZ) / max(fwidth(vCutZ), 1e-6);
-float rimLine = 1.0 - smoothstep(${RIM.innerPx.toFixed(2)}, ${RIM.outerPx.toFixed(2)}, rimPx);
-outgoingLight = mix(outgoingLight, vec3(1.0), ${RIM.light.toFixed(2)} * rimLine);
-diffuseColor.a = mix(diffuseColor.a, ${RIM.opacity.toFixed(2)}, rimLine);
+float rimLine = 1.0 - smoothstep(${glsl(RIM.innerPx)}, ${glsl(RIM.outerPx)}, rimPx);
+outgoingLight = mix(outgoingLight, vec3(1.0), ${glsl(RIM.light)} * rimLine);
+diffuseColor.a = mix(diffuseColor.a, ${glsl(RIM.opacity)}, rimLine);
 float streakSide = abs(normal.x);
-float streak = smoothstep(${STREAK.from.toFixed(2)}, ${STREAK.peak.toFixed(2)}, streakSide) * (1.0 - smoothstep(${STREAK.peak.toFixed(2)}, ${STREAK.to.toFixed(2)}, streakSide)) * step(0.0, normal.y + ${STREAK.floor.toFixed(2)});
-outgoingLight = mix(outgoingLight, vec3(${EDGE.tone}), ${EDGE.shade.toFixed(2)} * glassEdge);
-outgoingLight += ${STREAK.light.toFixed(2)} * streak;
-diffuseColor.a = mix(diffuseColor.a, ${STREAK.opacity.toFixed(2)}, streak);
+float streak = smoothstep(${glsl(STREAK.from)}, ${glsl(STREAK.peak)}, streakSide) * (1.0 - smoothstep(${glsl(STREAK.peak)}, ${glsl(STREAK.to)}, streakSide)) * step(0.0, normal.y + ${glsl(STREAK.floor)});
+outgoingLight = mix(outgoingLight, vec3(${EDGE.tone}), ${glsl(EDGE.shade)} * glassEdge);
+outgoingLight += ${glsl(STREAK.light)} * streak;
+diffuseColor.a = mix(diffuseColor.a, ${glsl(STREAK.opacity)}, streak);
 `;
 
 export function glassRim<M extends Material>(material: M): M {

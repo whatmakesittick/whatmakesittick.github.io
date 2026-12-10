@@ -32,7 +32,7 @@ interface Row {
 }
 
 const ARC_STEPS = 5;
-const BEVEL_STEPS = 3;
+const BEVEL_STEPS = 4;
 const MIN_RADIUS = 0.0004;
 const QUARTER_TURN = Math.PI / 2;
 

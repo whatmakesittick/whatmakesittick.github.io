@@ -1,5 +1,5 @@
-import { Color, IcosahedronGeometry, InstancedMesh, Matrix4, Quaternion, Vector3 } from 'three';
-import type { BufferGeometry, CurvePath, Group, LineCurve3, Material, Mesh, Object3D } from 'three';
+import { Color, IcosahedronGeometry, Vector3 } from 'three';
+import type { CurvePath, Group, LineCurve3, Mesh, Object3D } from 'three';
 import { clamp, lerp, smoothstep } from '@core/math';
 import type { MaterialFinish } from '@core/scene/materials';
 import type { DripPose } from '../../../ids';
@@ -22,35 +22,31 @@ import {
   VALVE_X,
 } from './profiles';
 import { HEATER_VISIBLE, heaterFrame } from './heaterPath';
-import { halfCapsule } from './sweeps';
 
 const SPURT_PERIOD = 0.5;
 const STEP_SHARE = 0.45;
 const LIQUID_GLOW = 0.3;
+const BUBBLE_GLOW = 0.45;
 const SLUG = { radius: 0.0038, length: 0.02, spacing: 0.05, count: 8, lead: 0.004 } as const;
 const POCKET = { radius: 0.0034, gap: 0.0012 } as const;
-const RISE = { spacing: 0.028, count: 10, size: 0.0026, wobble: 0.0008 } as const;
 const HEAT_BUBBLE = { count: 10, size: [0.0012, 0.0034], stretch: 1.7, drift: 0.6 } as const;
-const BOIL_FROM_TINT = 0.7;
 const DROP = { period: 0.25, perHole: 2, size: 0.0015, stretch: 1.8 } as const;
 const STREAM = { width: 0.0006, reach: 0.6, pulse: 0.3 } as const;
 const FOAM = { count: 18, size: 0.0022, period: 0.9, spread: 0.85, pool: 0.35 } as const;
+const BLOOM = { rise: 0.3, fade: [0.6, 1], pace: 0.6, least: 0.5 } as const;
 const BALL_MOVE = { lift: 0.12, hold: 0.38, drop: 0.55 } as const;
-const BUBBLE_CAPACITY = HEAT_BUBBLE.count + RISE.count + SLUG.count;
-const DROP_CAPACITY = SHOWER_HOLES.length * (DROP.perHole + 1);
-const Y_AXIS = new Vector3(0, 1, 0);
-const Z_AXIS = new Vector3(0, 0, 1);
+const BOIL_FROM_TINT = 0.7;
 
-function hotFinish(color: string): MaterialFinish {
-  return { ...FINISHES.water, color, emissive: new Color(color).multiplyScalar(LIQUID_GLOW) };
-}
-
-const HOT_WATER = hotFinish(THEME.hotWater);
+const HOT_WATER: MaterialFinish = {
+  ...FINISHES.water,
+  color: THEME.hotWater,
+  emissive: new Color(THEME.hotWater).multiplyScalar(LIQUID_GLOW),
+};
 const STEAM_BUBBLE: MaterialFinish = {
   color: THEME.steam,
   roughness: 0.2,
   metalness: 0,
-  emissive: new Color(THEME.steam).multiplyScalar(0.45),
+  emissive: new Color(THEME.steam).multiplyScalar(BUBBLE_GLOW),
 };
 
 function stepShare(share: number): number {
@@ -58,40 +54,9 @@ function stepShare(share: number): number {
   return 1 - (1 - eased) ** 3;
 }
 
-class Oriented {
-  readonly mesh: InstancedMesh;
-  private count = 0;
-  private readonly matrix = new Matrix4();
-  private readonly turn = new Quaternion();
-  private readonly size = new Vector3();
-
-  constructor(geometry: BufferGeometry, material: Material, capacity: number) {
-    this.mesh = new InstancedMesh(geometry, material, capacity);
-    this.mesh.frustumCulled = false;
-    this.mesh.count = 0;
-  }
-
-  begin(): this {
-    this.count = 0;
-    return this;
-  }
-
-  add(at: Vector3, axis: Vector3, angle: number, sx: number, sy = sx, sz = sx): this {
-    if (this.count >= this.mesh.instanceMatrix.count) return this;
-    this.turn.setFromAxisAngle(axis, angle);
-    this.mesh.setMatrixAt(
-      this.count,
-      this.matrix.compose(at, this.turn, this.size.set(sx, sy, sz)),
-    );
-    this.count += 1;
-    return this;
-  }
-
-  end(): void {
-    this.mesh.count = this.count;
-    this.mesh.visible = this.count > 0;
-    this.mesh.instanceMatrix.needsUpdate = true;
-  }
+function stretch(drops: Droplets, at: Vector3, lengthwise: boolean, long: number, short: number) {
+  if (lengthwise) drops.add(at.x, at.y, at.z, short, long, short);
+  else drops.add(at.x, at.y, at.z, long, short, short);
 }
 
 export interface DripLevels {
@@ -104,8 +69,8 @@ export interface DripLevels {
 export class DripEffects {
   readonly objects: readonly Object3D[];
   private readonly ball: Mesh;
-  private readonly slugs: Oriented;
-  private readonly bubbles: Oriented;
+  private readonly slugs: Droplets;
+  private readonly bubbles: Droplets;
   private readonly drops: Droplets;
   private readonly foam: Droplets;
   private readonly riser: CurvePath<Vector3>;
@@ -123,18 +88,11 @@ export class DripEffects {
     const ballMaterial = partMaterial(context, 'dripCheckValve', 'steel');
     this.ball = trackedMesh(context, new IcosahedronGeometry(BALL.radius, 2), ballMaterial);
     this.ball.position.set(VALVE_X, BALL.restY, 0);
-    const track = <T extends BufferGeometry>(geometry: T) => context.tracker.track(geometry);
-    this.slugs = new Oriented(
-      track(halfCapsule(SLUG.radius, SLUG.length)),
-      partMaterial(context, 'dripRiser', HOT_WATER),
-      SLUG.count,
-    );
-    this.bubbles = new Oriented(
-      track(new IcosahedronGeometry(1, 1)),
-      partMaterial(context, 'dripHeater', STEAM_BUBBLE),
-      BUBBLE_CAPACITY,
-    );
-    this.drops = new Droplets(context, 'dripShowerhead', HOT_WATER, DROP_CAPACITY);
+    this.slugs = new Droplets(context, 'dripRiser', HOT_WATER, SLUG.count);
+    const capacity = HEAT_BUBBLE.count + SLUG.count;
+    this.bubbles = new Droplets(context, 'dripHeater', STEAM_BUBBLE, capacity);
+    const drops = SHOWER_HOLES.length * (DROP.perHole + 1);
+    this.drops = new Droplets(context, 'dripShowerhead', HOT_WATER, drops);
     this.foam = new Droplets(context, 'dripGrounds', FOAM_FINISH, FOAM.count);
     this.objects = [this.slugs.mesh, this.bubbles.mesh, this.drops.mesh, this.foam.mesh];
     root.add(this.ball, ...this.objects);
@@ -142,7 +100,6 @@ export class DripEffects {
 
   setState(pose: DripPose, seconds: number, levels: DripLevels): void {
     const share = cycleShare(seconds, SPURT_PERIOD);
-    const step = stepShare(share);
     const spurting = pose.spurting > 0;
     const standing = this.verticalStart + levels.standing - this.verticalY;
     const front = Math.min(
@@ -154,10 +111,7 @@ export class DripEffects {
     this.slugs.begin();
     this.bubbles.begin();
     this.addHeaterBubbles(seconds, boil);
-    if (spurting) {
-      this.addSlugs(standing, front, step);
-      this.addRisingBubbles(standing, step);
-    }
+    if (spurting) this.addSlugs(standing, front, stepShare(share));
     this.slugs.end();
     this.bubbles.end();
     this.setDrops(pose.showerFlow, seconds, levels.pool, share);
@@ -171,11 +125,11 @@ export class DripEffects {
     this.ball.position.y = lerp(BALL.restY, BALL.seatY, seated);
   }
 
-  private riserAt(along: number): number {
+  private riserAt(along: number): boolean {
     const share = clamp(along / this.riserLength, 0, 1);
     this.riser.getPointAt(share, this.at);
     this.riser.getTangentAt(share, this.tangent);
-    return Math.atan2(this.tangent.y, this.tangent.x) - Math.PI / 2;
+    return Math.abs(this.tangent.y) > Math.abs(this.tangent.x);
   }
 
   private addSlugs(standing: number, front: number, step: number): void {
@@ -183,12 +137,12 @@ export class DripEffects {
     for (let index = 0; index < SLUG.count; index += 1) {
       const along = standing + SLUG.lead + SLUG.spacing * (index + step);
       if (along > front - half) break;
-      this.slugs.add(this.at, Z_AXIS, this.riserAt(along), 1);
+      stretch(this.slugs, this.at, this.riserAt(along), half, SLUG.radius);
       const top = along - half - POCKET.gap;
       const bottom = Math.max(standing, top - SLUG.spacing + SLUG.length + 2 * POCKET.gap);
       if (top - bottom < POCKET.radius) continue;
-      const turn = this.riserAt((top + bottom) / 2);
-      this.bubbles.add(this.at, Z_AXIS, turn, POCKET.radius, (top - bottom) / 2);
+      const upright = this.riserAt((top + bottom) / 2);
+      stretch(this.bubbles, this.at, upright, (top - bottom) / 2, POCKET.radius);
     }
   }
 
@@ -202,21 +156,10 @@ export class DripEffects {
       const size = lerp(small, large, along / HEATER_VISIBLE) * Math.sqrt(share) * boil;
       if (along + size * HEAT_BUBBLE.stretch > HEATER_VISIBLE) continue;
       const { point, out } = heaterFrame(along);
-      const lift = HEATER_BORE_RADIUS - size;
-      this.at.set(point.x, BORE_Y + lift, point.z);
-      const heading = Math.atan2(-out.x, -out.z);
-      this.bubbles.add(this.at, Y_AXIS, heading, size * HEAT_BUBBLE.stretch, size, size);
-    }
-  }
-
-  private addRisingBubbles(standing: number, step: number): void {
-    for (let index = 0; index < RISE.count; index += 1) {
-      const along = RISE.spacing * (index + step);
-      if (along > standing - RISE.size) break;
-      this.riser.getPointAt(along / this.riserLength, this.at);
-      this.at.x += RISE.wobble * (hash(index) - 0.5);
-      this.at.z = -RISE.wobble;
-      this.bubbles.add(this.at, Y_AXIS, 0, RISE.size);
+      this.at.set(point.x, BORE_Y + HEATER_BORE_RADIUS - size, point.z);
+      const sideways = Math.abs(out.z) > Math.abs(out.x);
+      const [sx, sz] = sideways ? [HEAT_BUBBLE.stretch, 1] : [1, HEAT_BUBBLE.stretch];
+      this.bubbles.add(this.at.x, this.at.y, this.at.z, size * sx, size, size * sz);
     }
   }
 
@@ -225,15 +168,21 @@ export class DripEffects {
     const fall = SHOWER_FACE_Y - poolY;
     const width = STREAM.width * Math.sqrt(flow);
     const reach = fall * STREAM.reach * (1 - STREAM.pulse * spurt);
+    const size = DROP.size * Math.sqrt(flow);
     for (let hole = 0; flow > 0 && hole < SHOWER_HOLES.length; hole += 1) {
       const [dx, dz] = SHOWER_HOLES[hole];
       const x = BASKET_X + dx;
       this.drops.add(x, SHOWER_FACE_Y - reach / 2, dz, width, reach / 2, width);
       for (let drop = 0; drop < DROP.perHole; drop += 1) {
         const share = cycleShare(seconds, DROP.period, drop / DROP.perHole + hash(hole));
-        const size = DROP.size * Math.sqrt(flow);
-        const y = SHOWER_FACE_Y - fall * share * share;
-        this.drops.add(x, y, dz, size, size * DROP.stretch, size);
+        this.drops.add(
+          x,
+          SHOWER_FACE_Y - fall * share * share,
+          dz,
+          size,
+          size * DROP.stretch,
+          size,
+        );
       }
     }
     this.drops.end();
@@ -241,21 +190,20 @@ export class DripEffects {
 
   private setFoam(pose: DripPose, seconds: number, levels: DripLevels): void {
     this.foam.begin();
-    const blooming = smoothstep(pose.bedWet, 0, 0.3) * (1 - smoothstep(pose.bedWet, 0.6, 1));
+    const [fadeFrom, fadeTo] = BLOOM.fade;
+    const blooming =
+      smoothstep(pose.bedWet, 0, BLOOM.rise) * (1 - smoothstep(pose.bedWet, fadeFrom, fadeTo));
     const active = Math.round(FOAM.count * Math.max(blooming, FOAM.pool * pose.basketPool));
     for (let index = 0; index < active; index += 1) {
       const reach = FOAM.spread * Math.sqrt(hash(index + FOAM.count));
       const angle = Math.PI * (1 + hash(index + 2 * FOAM.count));
-      const share = cycleShare(seconds, FOAM.period * (0.6 + hash(index)), hash(index));
+      const period = FOAM.period * (BLOOM.pace + hash(index));
+      const share = cycleShare(seconds, period, hash(index));
       const bed = BED_DOME.top + domeHeight(BED_DOME, reach) * levels.swell;
-      const size = FOAM.size * Math.sin(Math.PI * share) * (0.5 + hash(index + 1));
+      const size = FOAM.size * Math.sin(Math.PI * share) * (BLOOM.least + hash(index + 1));
       const radius = BED_DOME.radius * reach;
-      this.foam.add(
-        BASKET_X + radius * Math.cos(angle),
-        Math.max(bed, levels.pool),
-        radius * Math.sin(angle),
-        size,
-      );
+      const [x, z] = [radius * Math.cos(angle), radius * Math.sin(angle)];
+      this.foam.add(BASKET_X + x, Math.max(bed, levels.pool), z, size);
     }
     this.foam.end();
   }
