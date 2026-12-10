@@ -1,0 +1,118 @@
+.coffee-chart__figure {
+  width: 15rem;
+}
+
+.coffee-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  border-radius: 0.25rem;
+}
+
+.coffee-chart__grid {
+  stroke: var(--muted);
+  stroke-width: 0.5;
+  stroke-dasharray: 2 2;
+  opacity: 0.5;
+}
+
+.coffee-chart__tick {
+  fill: var(--muted);
+  font-size: 6px;
+}
+
+.coffee-chart__curve {
+  stroke-width: 1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+
+.coffee-chart__curve--chosen {
+  stroke-width: 2;
+  opacity: 1;
+}
+
+.coffee-chart__dot {
+  stroke: var(--bg, #1a1714);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.coffee-chart__dot--chosen {
+  opacity: 1;
+}
+
+.coffee-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0.375rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text);
+  font-size: 0.7rem;
+}
+
+.coffee-chart__legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.coffee-chart__swatch {
+  width: 0.6rem;
+  height: 0.2rem;
+  border-radius: 0.1rem;
+}
+
+.coffee-chart__caption {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.chapter .readouts {
+  --readout-min-width: 8rem;
+  margin-block: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+
+.chapter .readouts > div,
+.chapter .readouts :is(dt, dd) {
+  min-width: 0;
+}
+
+.chapter .readouts :is(dt, dd) {
+  margin: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.chapter .readouts dt {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.range-widget__header {
+  flex-wrap: wrap;
+}
+
+.range-widget__header label {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+@media (pointer: coarse) {
+  .chip[data-action] {
+    height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chapter .readouts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
