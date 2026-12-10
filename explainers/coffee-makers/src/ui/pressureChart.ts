@@ -1,5 +1,5 @@
 import { formatFixed } from '@core/format';
-import { t } from '@core/i18n';
+import { onLanguageChanged, t } from '@core/i18n';
 import { translateDom } from '@core/i18n/dom';
 import { html, setAttributes, svg } from '@core/ui/dom';
 import { disposeAll } from '@core/ui/disposers';
@@ -32,7 +32,6 @@ const BAND_OPACITY = 0.14;
 const TICK_INSET_X = 2;
 const TICK_INSET_Y = 1.5;
 const COORDINATE_PRECISION = 100;
-const LANGUAGE_ONLY = () => null;
 
 function xAt(units: number): number {
   return PLOT_LEFT + (units / CYCLE_UNITS) * (PLOT_RIGHT - PLOT_LEFT);
@@ -168,6 +167,8 @@ export function mountPressureChart(gauge: HTMLElement, store: CoffeeStore): Disp
   gauge.append(figure);
   const chosen = (machine: MachineId) => (element: Element) =>
     element.getAttribute('data-machine') === machine;
+  const refreshLabel = () => graphic.setAttribute('aria-label', describe(store.getState().phase));
+  translateDom(figure);
   return disposeAll([
     watch(
       store,
@@ -188,16 +189,11 @@ export function mountPressureChart(gauge: HTMLElement, store: CoffeeStore): Disp
         dots.forEach((dot) =>
           dot.classList.toggle('coffee-chart__dot--chosen', chosen(machine)(dot)),
         );
+        refreshLabel();
       },
     ),
-    watchLocalized(store, LANGUAGE_ONLY, () => translateDom(figure)),
-    watchLocalized(
-      store,
-      (state) => describe(state.phase),
-      (label) => {
-        if (graphic.getAttribute('aria-label') !== label) graphic.setAttribute('aria-label', label);
-      },
-    ),
+    onLanguageChanged(() => translateDom(figure)),
+    watchLocalized(store, (state) => (state.playing ? null : state.phase), refreshLabel),
     () => figure.remove(),
   ]);
 }

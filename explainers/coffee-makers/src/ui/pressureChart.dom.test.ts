@@ -66,6 +66,25 @@ describe('pressure chart', () => {
     expect(attribute('.coffee-chart', 'role')).toBe('img');
   });
 
+  it('keeps the label still while playing and refreshes it on pause, machine change and scrub', () => {
+    const label = () => attribute('.coffee-chart', 'aria-label');
+    store.getState().setPhase(0);
+    store.getState().play();
+    const before = label();
+    store.getState().setPhase(LATE);
+    expect(label()).toBe(before);
+    store.getState().pause();
+    expect(label()).not.toBe(before);
+    const paused = label();
+    store.getState().setPhase(0);
+    expect(label()).not.toBe(paused);
+    store.getState().play();
+    const playing = label();
+    store.getState().setPhase(LATE);
+    store.getState().setMachine('drip');
+    expect(label()).not.toBe(playing);
+  });
+
   it('removes itself on dispose', () => {
     dispose();
     expect(document.querySelector('[data-coffee-chart]')).toBeNull();
