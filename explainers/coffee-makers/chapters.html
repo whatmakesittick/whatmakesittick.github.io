@@ -15,15 +15,15 @@
   </p>
   <p data-i18n-html="sections.job.p3">
     A <strong>bar</strong> is roughly the push of the air around you. The gauge counts the push on
-    top of that. A car tyre holds about 2 bar, so 9 bar is about four times a tyre. The moka pot
-    reaches about 1.5 bar, and the drip machine almost none.
+    top of that. A car tyre holds a little over 2 bar. The espresso machine pushes at about 9 bar,
+    roughly four times that. The moka pot reaches about 1.5 bar, and the drip machine almost none.
   </p>
   <p data-i18n-html="sections.job.p4">
     The scrubber plays one brew of all three machines at once. Each machine keeps its own clock, so
     one spot on the scrubber is the same stage for all three. The espresso machine needs about half
     a minute, the moka pot about five minutes and the drip machine about eight. Pick a machine and
-    the gauge and labels follow it. Water is tinted by temperature: pale when cold, warm when hot
-    and brown as coffee.
+    the gauge and labels follow it. The water is coloured by its temperature: pale when cold, amber
+    when hot, and brown once it is coffee.
   </p>
   <div class="chip-row" role="group" data-i18n-attr="aria-label:chapters.job.groupLabel">
     <button
@@ -65,26 +65,27 @@
     gets too high. The pot is sealed, so that air has nowhere to go.
   </p>
   <p data-i18n-html="sections.moka.p2">
-    Sitting in the water is the <strong>funnel</strong>, a metal basket that holds 15 g of coffee
-    and has a tube dipping into the water. Above it sit a rubber <strong>gasket</strong> that seals
-    the pot, a <strong>filter plate</strong> with tiny holes and the <strong>top chamber</strong>.
-    Water goes up the tube, through the coffee and the plate, and out of the thin
-    <strong>column</strong> in the middle of the top chamber. Never press the coffee down, because a
-    packed bed holds the water back.
+    The <strong>funnel</strong> sits inside the boiler. It is a metal basket that holds 15 g of
+    coffee, with a tube that dips into the water. Above it sit a rubber <strong>gasket</strong> that
+    seals the pot, a <strong>filter plate</strong> with tiny holes and the
+    <strong>top chamber</strong>. Water goes up the tube, through the coffee and the plate, and out
+    of the thin <strong>column</strong> in the middle of the top chamber. Never press the coffee
+    down, because a packed bed holds the water back.
   </p>
   <p data-i18n-html="sections.moka.p3">
     The water starts to climb at only about 70 °C, long before it boils. Much of the early push
-    comes from warm trapped air: as it heats up, it pushes harder. Once water leaves the boiler, the
-    air has more room and its push fades. Steam, from a gas space cooler than the water, takes over
-    near the end. In a measured run, the pressure stayed near the outside air for about 200 s, then
-    climbed to about 1.5 bar.
+    comes from the trapped air: as it warms, it pushes harder. Once water leaves the boiler, the air
+    has more room and its push fades. Near the end, steam takes over. In a measured run on a 400 W
+    burner, the pressure stayed close to the outside air for about 200 s, then climbed to about 1.5
+    bar.
   </p>
   <p data-i18n-html="sections.moka.p4">
     The coffee leaves the grounds cooler than the water that made it: about 62 °C at first and about
     97 °C at the end. The temperature row on the gauge follows the boiler water instead, which
     passes 100 °C by the end because the pot is sealed. Near the end, the water level drops to the
-    bottom of the tube. Steam and air then rush up it and the pot sputters, which is the bitter last
-    part of the brew. Bialetti says to take the pot off the heat when the top chamber is full.
+    bottom of the tube. Steam then rushes up the tube with the last of the water, and the pot
+    sputters. That is the bitter last part of the brew. Bialetti says to take the pot off the heat
+    when the top chamber is full.
   </p>
   <p data-i18n-html="sections.moka.p5">
     Slide the temperature to see how much push warm gas could give. This is a best case: the widget
@@ -126,7 +127,7 @@
         <dd class="number" data-readout="mokaTotal">1.47 bar</dd>
       </div>
       <div>
-        <dt data-i18n="chapters.moka.push">Push above outside air</dt>
+        <dt data-i18n="chapters.moka.push">Push above the outside air</dt>
         <dd class="number" data-readout="mokaPush">0.46 bar</dd>
       </div>
     </dl>
@@ -141,7 +142,7 @@
     it, a <strong>one-way valve</strong> lets water out and never back. The
     <strong>heater tube</strong>, a bent aluminium tube with a heating element beside it, runs under
     the <strong>hot plate</strong>. From there a thin <strong>riser</strong> tube climbs to the
-    <strong>showerhead</strong>, a spray plate above the filter basket and the glass jug, the
+    <strong>showerhead</strong>, a spray plate above the filter basket. The glass jug below is the
     <strong>carafe</strong>.
   </p>
   <p data-i18n-html="sections.drip.p2">
@@ -151,9 +152,9 @@
   </p>
   <p data-i18n-html="sections.drip.p3">
     By the time the water reaches the showerhead it is just under boiling, at about 92 to 96 °C. The
-    showerhead spreads it in drops over the grounds. Nothing pushes it through the coffee: it only
-    weighs on the grounds, with about 0.004 bar, so the pressure row on the gauge reads 0.0 for the
-    whole brew. The spurts on screen are drawn slowed down so you can follow them.
+    showerhead spreads it in drops over the grounds. Nothing pushes it through the coffee. Its own
+    weight is all that presses on the grounds, about 0.004 bar, so the pressure row on the gauge
+    reads 0.0 for the whole brew. The spurts on screen are drawn slowed down so you can follow them.
   </p>
   <p data-i18n-html="sections.drip.p4">
     The heater also keeps the pot warm. In most machines the same tube under the plate does both
@@ -343,7 +344,7 @@
   </p>
   <div class="range-widget">
     <div class="range-widget__header">
-      <label for="grind" data-i18n="chapters.puck.grindLabel">Grind size (most common)</label
+      <label for="grind" data-i18n="chapters.puck.grindLabel">Grind size</label
       ><output class="number" for="grind">400 µm</output>
     </div>
     <input
@@ -435,7 +436,7 @@
   </div>
   <dl class="readouts">
     <div>
-      <dt data-i18n="chapters.cup.rows.pressure">Push on the coffee</dt>
+      <dt data-i18n="chapters.cup.rows.pressure">Pressure on the coffee</dt>
       <dd class="number" data-readout="comparePressure">about 1.5 bar</dd>
     </div>
     <div>
