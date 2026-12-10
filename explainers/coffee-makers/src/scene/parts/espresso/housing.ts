@@ -26,7 +26,7 @@ const INTERIOR: MaterialFinish = {
 };
 
 const TRAY = { top: 0.032, width: 0.097 } as const;
-const GRID = { x: [-0.152, -0.003], z: 0.092, holeRadius: 0.0026, pitch: 0.0128 } as const;
+const GRID = { x: [-0.152, -0.003], z: 0.092, holeRadius: 0.0028, pitch: 0.014 } as const;
 const HOLE_SEGMENTS = 8;
 const HOLES = { x: [-0.142, -0.016], z: 0.08 } as const;
 const PLINTH = { x: [-0.0008, DEPTH + 0.0008], y: [0, 0.016], z: WIDTH + 0.0008 } as const;

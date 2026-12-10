@@ -7,8 +7,9 @@ export type Span = readonly [bottom: number, top: number];
 export const ROUND_SIDES = 40;
 export const SMALL_SIDES = 20;
 export const BAND_SIDES = 24;
+export const COIL_SIDES = 16;
 
-export const BOILER_SECTION: Profile = [
+export const BOILER_OUTSIDE: Profile = [
   [0, 0.2015],
   [0.046, 0.2015],
   [0.047, 0.2025],
@@ -17,6 +18,9 @@ export const BOILER_SECTION: Profile = [
   [0.045, 0.2565],
   [0.0415, 0.26],
   [0, 0.26],
+];
+
+export const BOILER_CAVITY: Profile = [
   [0, 0.242],
   [0.034, 0.242],
   [0.036, 0.24],
@@ -26,12 +30,12 @@ export const BOILER_SECTION: Profile = [
 ];
 
 export const BOILER_WATER: Profile = [
-  [0, 0.2141],
-  [0.0339, 0.2141],
-  [0.0359, 0.2161],
-  [0.0359, 0.2399],
-  [0.0339, 0.2419],
-  [0, 0.2419],
+  [0, 0.2152],
+  [0.0333, 0.2152],
+  [0.0348, 0.2167],
+  [0.0348, 0.2393],
+  [0.0333, 0.2408],
+  [0, 0.2408],
 ];
 
 export const BOILER_BOSS: Profile = [
@@ -76,6 +80,10 @@ export const GROUP_BLOCK: Profile = [
   [0.0304, 0.172],
   [0.0304, 0.2005],
   [0, 0.2005],
+  [0, 0.1975],
+  [0.0262, 0.1975],
+  [0.0262, 0.1812],
+  [0, 0.1812],
 ];
 
 export const GASKET: Profile = [
@@ -173,16 +181,16 @@ export const PUCK: Profile = [
 
 export const HEADSPACE_WATER: Profile = [
   [0, 0.1561],
-  [0.0289, 0.1561],
-  [0.0289, 0.1671],
-  [0, 0.1671],
+  [0.0282, 0.1561],
+  [0.0282, 0.1664],
+  [0, 0.1664],
 ];
 
 export const CAVITY_WATER: Profile = [
   [0, 0.1681],
-  [0.0263, 0.1681],
-  [0.0263, 0.1769],
-  [0, 0.1769],
+  [0.0257, 0.1681],
+  [0.0257, 0.1764],
+  [0, 0.1764],
 ];
 
 export const CUP_SHELL: Profile = [
@@ -239,22 +247,36 @@ export const CUP_HANDLE: readonly Vec3[] = [
 
 export const CUP_HANDLE_TURN = (Math.PI * 3) / 4;
 
-export const PUMP_BODY: Profile = [
+export const PUMP_TUBE: Profile = [
   [0.0032, 0.02],
   [0.0048, 0.02],
   [0.0048, 0.03],
-  [0.0062, 0.031],
-  [0.0062, 0.044],
+  [0.0058, 0.031],
+  [0.0058, 0.133],
+  [0.0048, 0.133],
+  [0.0048, 0.142],
+  [0.0032, 0.142],
+];
+
+export const PUMP_CAN: Profile = [
+  [0.0058, 0.044],
   [0.0262, 0.044],
   [0.0275, 0.0455],
   [0.0275, 0.1015],
   [0.0262, 0.103],
+  [0.0058, 0.103],
+  [0.0058, 0.1012],
+  [0.0257, 0.1012],
+  [0.0257, 0.0458],
+  [0.0058, 0.0458],
+];
+
+export const PUMP_HEAD: Profile = [
+  [0.0058, 0.103],
   [0.0125, 0.103],
   [0.0125, 0.131],
   [0.0105, 0.133],
-  [0.0048, 0.133],
-  [0.0048, 0.142],
-  [0.0032, 0.142],
+  [0.0058, 0.133],
 ];
 
 export interface CoilSpec {
@@ -265,10 +287,10 @@ export interface CoilSpec {
 }
 
 export const PUMP_COIL: CoilSpec = {
-  radii: [0.0095, 0.0255],
-  span: [0.047, 0.1],
+  radii: [0.0095, 0.0238],
+  span: [0.048, 0.099],
   turns: 9,
-  gap: 0.0011,
+  gap: 0.0016,
 };
 
 export const PISTON: Profile = [
@@ -338,7 +360,7 @@ export const VALVE_COIL: CoilSpec = {
   radii: [0.0049, 0.0118],
   span: [0.2286, 0.2644],
   turns: 6,
-  gap: 0.0009,
+  gap: 0.0014,
 };
 
 export const PLUNGER: Profile = [

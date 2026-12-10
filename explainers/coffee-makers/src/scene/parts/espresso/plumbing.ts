@@ -11,7 +11,7 @@ interface Knot {
 }
 
 export const BEND = 0.006;
-const BEND_STEPS = 6;
+const BEND_STEPS = 4;
 const MIN_LENGTH = 1e-6;
 
 export const PIPE = { outer: 0.0042, inner: 0.003, water: 0.0028, radial: 8 } as const;
@@ -58,6 +58,12 @@ export const PIPE_RUNS = {
     [-0.012, 0.022, 0],
   ],
 } as const satisfies Record<string, readonly Vec3[]>;
+
+export const GROUP_PASSAGE: readonly Vec3[] = [
+  [-0.0345, 0.193, 0],
+  [-0.07, 0.193, 0],
+  [-0.07, 0.1772, 0],
+];
 
 export const WATER_RUNS = {
   supply: [

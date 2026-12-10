@@ -10,7 +10,7 @@ import { BEND, PIPE_RUNS } from './plumbing';
 
 const TRICKLE = { count: 7, period: 1, pipeShare: 0.8, size: 0.0019, fallM: 0.031 } as const;
 const BURST = { count: 10, period: 0.5, pipeShare: 0.65, size: 0.0024, spread: 0.034 } as const;
-const PUFF = { count: 12, period: 1, sizeM: 0.018, rise: 0.07, drift: 0.03, alpha: 0.65 } as const;
+const PUFF = { count: 14, period: 1, sizeM: 0.022, rise: 0.07, drift: 0.03, alpha: 0.8 } as const;
 const TRAY_FLOOR_Y = 0.005;
 const point = new Vector3();
 
