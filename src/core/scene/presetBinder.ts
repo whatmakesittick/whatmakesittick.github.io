@@ -126,6 +126,10 @@ export function bindPresets<S extends Playback, P extends ScenePreset>(
       (state) => state.cameraResetToken,
       () => presenter.frame(true),
     ),
+    store.subscribe(
+      (state) => options.variant?.(state),
+      () => presenter.frame(true),
+    ),
   ];
   return () => unsubscribers.forEach((unsubscribe) => unsubscribe());
 }
