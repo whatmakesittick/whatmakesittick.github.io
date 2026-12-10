@@ -59,10 +59,10 @@
   <p class="chapter-index">02</p>
   <h2 id="moka-title" data-i18n="sections.moka.title">Moka pot: warm air and steam push</h2>
   <p data-i18n-html="sections.moka.p1">
-    This is a 3-cup moka pot, cut open, on a small 400 W burner. The <strong>boiler</strong> at the
-    bottom holds 150 g of water and about 20 ml of air above it. The water comes up to the
-    <strong>safety valve</strong>, which doubles as the fill mark and opens if the pressure ever
-    gets too high. The pot is sealed, so that air has nowhere to go.
+    This is a 3-cup moka pot, cut open, on a small 400 W electric burner. The
+    <strong>boiler</strong> at the bottom holds 150 g of water and about 20 ml of air above it. The
+    water comes up to the <strong>safety valve</strong>, which doubles as the fill mark and opens if
+    the pressure ever gets too high. The pot is sealed, so that air has nowhere to go.
   </p>
   <p data-i18n-html="sections.moka.p2">
     The <strong>funnel</strong> sits inside the boiler. It is a metal basket that holds 15 g of
@@ -88,11 +88,11 @@
     Bialetti says.
   </p>
   <p data-i18n-html="sections.moka.p5">
-    Slide the temperature to see how much push warm gas could give. This is a best case: the widget
-    treats the gas as hot as the water and keeps every drop inside. In a real pot the gas runs
-    cooler, and water starts to leave as soon as the push can lift it, so the pressure stays far
-    lower until the end. At 70 °C the widget already shows almost half a bar, which the real pot
-    never has that early, and its hot end reads higher than any real pot.
+    Slide the temperature to see how much push warm gas could give. This is a best case: the slider
+    assumes the gas is as hot as the water and that no water leaves the boiler. In a real pot the
+    gas runs cooler, and water starts to leave as soon as the push can lift it, so the pressure
+    stays far lower until the end. At 70 °C the slider already shows almost half a bar, which the
+    real pot never has that early. At its hot end, it shows more pressure than any real pot reaches.
   </p>
   <div class="range-widget">
     <div class="range-widget__header">
@@ -167,9 +167,10 @@
   <p data-i18n-html="sections.drip.p5">
     Slide the heater power to see why watts matter. At 1,000 W the heater makes about 3 g of hot
     water a second, so the whole pot takes about 6.5 min. A 1,475 W heater, as in a US Moccamaster,
-    needs about 4.4 min. That fits the 4 to 6 min that the European Coffee Brewing Centre asks for.
-    This is the best case, with all the power going into the water, while a real machine also warms
-    its case and plate. The slider changes only the numbers, not the machine on screen.
+    needs about 4.4 min, which fits the 4 to 6 min that the European Coffee Brewing Centre asks for.
+    The slider shows the best case, where all the power goes into the water. A real machine also
+    warms its own case and plate, so it is a little slower, and the slider does not change the
+    machine on screen.
   </p>
   <div class="range-widget">
     <div class="range-widget__header">
@@ -192,7 +193,7 @@
     </div>
     <dl class="range-widget__readouts">
       <div>
-        <dt data-i18n="chapters.drip.flow">Hot water out</dt>
+        <dt data-i18n="chapters.drip.flow">Hot water flow</dt>
         <dd class="number" data-readout="dripFlow">3.2 g/s</dd>
       </div>
       <div>
@@ -225,14 +226,14 @@
     The pump sends the water into a small <strong>boiler</strong> of roughly 100 to 140 ml, which
     heats it for the shot. A sensor on the boiler decides when the heater is on. The water that
     reaches the coffee is cooler than that sensor reads, by 8 to 10 °C in one test. The screen shows
-    it at 93 °C, inside the usual 92 to 95 °C.
+    it at 93 °C, inside the 92 to 95 °C that is usual for espresso.
   </p>
   <p data-i18n-html="sections.espresso.p4">
     From the boiler the water goes to the <strong>three-way valve</strong> and the
     <strong>group head</strong>, where the portafilter, the handle that holds the coffee, locks in.
     While the shot runs, the valve joins the boiler to the group. When the pump stops, it opens the
-    group to a drain tube instead, and the pressure vents into the drip tray. That leaves the used
-    coffee damp and firm, not dry.
+    group to a drain tube instead, and the pressure vents into the drip tray. The water above the
+    coffee drains away, and the used puck is left firm and damp.
   </p>
   <p data-i18n-html="sections.espresso.p5">
     The pressure does not jump. A vibration pump builds it slowly: in one test it reached about 2
@@ -321,14 +322,14 @@
   <p data-i18n-html="sections.puck.p2">
     The model brews a modern double: 18 g of coffee in and about 36 g out, in about 30 seconds. That
     is today's specialty practice. The classic Italian shot is smaller, with 7 g of coffee and 25 ml
-    in the cup. The other two beds feel far less: up to 1.5 bar in the moka pot, and only a shallow
-    pool of water in the drip machine.
+    in the cup. The coffee in the other two machines feels far less push: up to 1.5 bar in the moka
+    pot, and only the weight of a shallow pool of water in the drip machine.
   </p>
   <p data-i18n-html="sections.puck.p3">
     At 9 bar, the water leans on the puck with about 2.4 kN, like the weight of about 240 kg. That
-    is 90 newtons on every square centimetre of a basket 58 mm across. It is a load on the whole
-    portafilter, not on each grain. Inside the puck, the pressure falls from 9 bar at the top to
-    almost nothing at the basket floor.
+    is 90 newtons on every square centimetre of a basket 58 mm across. That load is spread over the
+    whole portafilter. No single grain carries it. Inside the puck, the pressure falls from 9 bar at
+    the top to almost nothing at the basket floor.
   </p>
   <p data-i18n-html="sections.puck.p4">
     The golden foam on top of an espresso is <strong>crema</strong>. Its gas is carbon dioxide, made
@@ -338,10 +339,11 @@
   </p>
   <p data-i18n-html="sections.puck.p5">
     The puck has to resist the water, so the grounds are tiny. In one lab test the most common grain
-    was about 400 µm across for espresso, which is 0.4 mm, and about 1 mm for filter coffee. By a
-    textbook rule, half the grain size gives a quarter of the flow. Grind too fine, and the water
-    cuts thin paths called <strong>channels</strong> and flows unevenly. The slider is a simple
-    model of that rule. It counts the flow after the first 8 seconds, which only wet the puck.
+    was about 400 µm across for espresso, which is 0.4 mm, and about 1 mm for filter coffee. A
+    textbook rule says that grounds half as large let only a quarter as much water through. Grind
+    too fine, and the water cuts thin paths called <strong>channels</strong> and flows unevenly. The
+    slider is a simple model of that rule. It counts the flow after the first 8 seconds, which only
+    wet the puck.
   </p>
   <div class="range-widget">
     <div class="range-widget__header">
@@ -386,7 +388,7 @@
     in the carafe and 36 ml in the espresso cup. Pick a machine to read six facts about its brew.
     The push runs from almost nothing in the drip machine to about 9 bar in the espresso machine. A
     shot takes about half a minute, the moka pot about five minutes and the drip machine about
-    eight. A drip machine with a stronger heater brews the same pot in 4 to 6 min.
+    eight. With a stronger heater, a drip machine brews the same pot in 4 to 6 min.
   </p>
   <p data-i18n-html="sections.cup.p2">
     Strength is how much of the drink is dissolved coffee. A measured espresso holds about 4 to 9
@@ -445,7 +447,7 @@
       <dd class="number" data-readout="compareTime">about 5 min</dd>
     </div>
     <div>
-      <dt data-i18n="chapters.cup.rows.ratio">Coffee to water</dt>
+      <dt data-i18n="chapters.cup.rows.ratio">Coffee to water ratio</dt>
       <dd class="number" data-readout="compareRatio">1 : 10</dd>
     </div>
     <div>
