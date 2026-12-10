@@ -7,6 +7,7 @@ import { COFFEE_TIMELINE_BASE } from '../timeline';
 import {
   BOILER_TEMP_RANGE,
   CHAPTER_CONTROL_DEFAULTS,
+  DEFAULT_VIEW,
   GRIND_RANGE,
   HEATER_POWER_RANGE,
   PRESETS,
@@ -30,8 +31,6 @@ export interface CoffeeOwnActions {
 export type CoffeeState = PlaybackState & CoffeeFields;
 export type CoffeeStoreState = Playback & CoffeeFields & CoffeeOwnActions;
 export type CoffeeStore = ExplainerStore<CoffeeStoreState>;
-
-export const DEFAULT_VIEW: ViewOptions = { cutaway: true, labels: true };
 
 const START_PRESET: PresetId = 'job';
 const START = PRESETS[START_PRESET];

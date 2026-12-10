@@ -94,14 +94,14 @@ function labelsOf(camera: CameraView): readonly PartId[] {
   return MACHINE_IDS.flatMap((machine) => VIEW_LABELS[camera][machine]);
 }
 
-const DEFAULT_VIEW: ViewOptions = { cutaway: true, labels: true };
+export const DEFAULT_VIEW: ViewOptions = { cutaway: true, labels: true };
 
 export const PRESETS: Record<PresetId, Preset> = {
   job: {
     camera: 'counter',
     machine: 'moka',
     speed: NORMAL_SPEED,
-    view: DEFAULT_VIEW,
+    view: { ...DEFAULT_VIEW },
     startAt: JOB_START_UNITS,
     start: {},
     labels: labelsOf('counter'),
@@ -111,7 +111,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     camera: 'machine',
     machine: 'moka',
     speed: NORMAL_SPEED,
-    view: DEFAULT_VIEW,
+    view: { ...DEFAULT_VIEW },
     startAt: MOKA_START_UNITS,
     start: {},
     labels: labelsOf('machine'),
@@ -121,7 +121,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     camera: 'machine',
     machine: 'drip',
     speed: NORMAL_SPEED,
-    view: DEFAULT_VIEW,
+    view: { ...DEFAULT_VIEW },
     startAt: DRIP_START_UNITS,
     start: {},
     labels: labelsOf('machine'),
@@ -131,7 +131,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     camera: 'machine',
     machine: 'espresso',
     speed: HALF_SPEED,
-    view: DEFAULT_VIEW,
+    view: { ...DEFAULT_VIEW },
     startAt: ESPRESSO_START_UNITS,
     start: {},
     labels: labelsOf('machine'),
@@ -141,7 +141,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     camera: 'bed',
     machine: 'espresso',
     speed: HALF_SPEED,
-    view: DEFAULT_VIEW,
+    view: { ...DEFAULT_VIEW },
     startAt: PUCK_START_UNITS,
     start: {},
     labels: labelsOf('bed'),
@@ -151,7 +151,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     camera: 'cups',
     machine: 'drip',
     speed: NORMAL_SPEED,
-    view: DEFAULT_VIEW,
+    view: { ...DEFAULT_VIEW },
     pauseAt: CUP_PAUSE_UNITS,
     start: {},
     labels: labelsOf('cups'),

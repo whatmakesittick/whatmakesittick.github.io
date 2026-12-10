@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CAMERA_VIEW_IDS, PART_IDS, PRESET_IDS } from '../ids';
 import { BED_PARTS, CUP_PARTS } from '../model/layout';
-import { PRESETS, VIEW_LABELS } from './presets';
+import { DEFAULT_VIEW, PRESETS, VIEW_LABELS } from './presets';
 
 const START_AT = { job: 40, moka: 200, drip: 240, espresso: 160, puck: 470 } as const;
 
@@ -25,6 +25,15 @@ describe('presets', () => {
     for (const [id, units] of Object.entries(START_AT)) {
       expect(PRESETS[id as keyof typeof START_AT].startAt).toBe(units);
     }
+  });
+
+  it('gives every preset its own copy of the default view', () => {
+    const views = Object.values(PRESETS).map((preset) => preset.view);
+    expect(new Set(views).size).toBe(views.length);
+    views.forEach((view) => {
+      expect(view).toEqual(DEFAULT_VIEW);
+      expect(view).not.toBe(DEFAULT_VIEW);
+    });
   });
 
   it('shows the cutaway and the labels in every chapter', () => {
