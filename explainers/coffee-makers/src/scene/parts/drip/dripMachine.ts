@@ -443,7 +443,11 @@ class DripMachine implements MachineBuild {
   private reservoirBox(front: number): BufferGeometry {
     const [left, right] = reservoir.x;
     const z = [reservoir.z[0] + WATER_GAP, front > 0 ? front - WATER_GAP : front];
-    return boxOf([left + WATER_GAP, right - WATER_GAP], reservoir.y, z);
+    return boxOf(
+      [left + WATER_GAP, right - WATER_GAP],
+      [reservoir.y[0] + WATER_GAP, reservoir.y[1]],
+      z,
+    );
   }
 
   private inletWater(): BufferGeometry[] {
