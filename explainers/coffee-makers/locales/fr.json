@@ -1,0 +1,266 @@
+{
+  "meta": {
+    "title": "Comment fonctionnent les cafetières : moka, filtre, espresso",
+    "eyebrow": "Maison, physique et mécanique",
+    "tagline": "Trois façons de faire passer l’eau chaude à travers le café : air chaud emprisonné, bulles de vapeur ou pompe à environ 9 bar.",
+    "description": "Trois cafetières ouvertes en coupe : italienne, filtre et espresso. Air chaud, vapeur ou pompe, voyez ce qui pousse l’eau.",
+    "summary": "Une cafetière italienne, une cafetière filtre et une machine à espresso, ouvertes en coupe côte à côte : la pression, la mouture, la durée de l’infusion et ce qui finit dans la tasse.",
+    "socialAlt": "Trois cafetières ouvertes en coupe, une cafetière italienne, une cafetière filtre et une machine à espresso, posées sur un plan de travail de cuisine à côté du titre Comment fonctionnent les cafetières : moka, filtre, espresso"
+  },
+  "stage": {
+    "label": "Modèle interactif de trois cafetières",
+    "gauge": "Pression, température et café en direct pour la machine choisie"
+  },
+  "timeline": {
+    "label": "Infusion",
+    "phases": "Aller à un moment de l’infusion",
+    "value": "{{clock}}",
+    "during": "{{machine}}, {{clock}}. {{note}}",
+    "speed": "Vitesse de lecture",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "Une infusion en {{seconds}} secondes",
+    "phase": {
+      "build": "La pression monte",
+      "rise": "L’eau arrive",
+      "brew": "Le café coule",
+      "end": "Fin"
+    },
+    "jump": {
+      "build": "Aller au départ à froid",
+      "rise": "Aller au moment où l’eau arrive sur le café",
+      "brew": "Aller au café qui coule",
+      "end": "Aller à la fin de l’infusion"
+    }
+  },
+  "machines": {
+    "moka": "Cafetière italienne",
+    "drip": "Cafetière filtre",
+    "espresso": "Machine à espresso"
+  },
+  "phaseNotes": {
+    "moka": {
+      "build": "Air et eau chauffent",
+      "rise": "L’eau monte",
+      "brew": "Le café monte",
+      "end": "Ça crachote"
+    },
+    "drip": {
+      "build": "Ça chauffe",
+      "rise": "Bulles : l’eau monte",
+      "brew": "Le café goutte",
+      "end": "Dernières gouttes"
+    },
+    "espresso": {
+      "build": "La pompe démarre",
+      "rise": "La pression monte",
+      "brew": "Le café coule",
+      "end": "Pression relâchée"
+    }
+  },
+  "controls": {
+    "label": "Réglages du modèle",
+    "machine": "Machine",
+    "machineOptions": {
+      "moka": "Moka",
+      "drip": "Filtre",
+      "espresso": "Espresso"
+    },
+    "views": {
+      "cutaway": {
+        "name": "Coupe",
+        "short": "Coupe",
+        "hint": "Ouvrir les machines en coupe (C)"
+      },
+      "labels": {
+        "name": "Étiquettes",
+        "short": "Étiquettes",
+        "hint": "Afficher le nom des pièces (L)"
+      }
+    }
+  },
+  "readouts": {
+    "pressure": "Pression sur le café",
+    "waterTemp": "Température de l’eau",
+    "coffee": "Café obtenu",
+    "brewClock": "Durée d’infusion",
+    "now": "Maintenant"
+  },
+  "format": {
+    "bar": "{{bar}} bar",
+    "barTwo": "{{bar}} bar",
+    "celsius": "{{celsius}} °C",
+    "ml": "{{ml}} ml",
+    "gramsPerSecond": "{{grams}} g/s",
+    "seconds": "{{seconds}} s",
+    "minutes": "{{minutes}} min",
+    "watts": "{{watts}} W",
+    "micrometres": "{{um}} µm"
+  },
+  "pressureChart": {
+    "label": "Pression sur le café pendant une infusion. Maintenant : cafetière italienne {{moka}} bar, cafetière filtre {{drip}} bar, machine à espresso {{espresso}} bar",
+    "axisPressure": "Pression, en bar au-dessus de l’air",
+    "axisTime": "Une infusion, chaque machine à son rythme"
+  },
+  "parts": {
+    "mokaPot": "Cafetière italienne",
+    "mokaBurner": "Plaque électrique",
+    "mokaBoiler": "Chaudière",
+    "mokaAirSpace": "Air emprisonné",
+    "mokaValve": "Soupape de sécurité",
+    "mokaFunnel": "Filtre entonnoir",
+    "mokaGrounds": "Café moulu",
+    "mokaGasket": "Joint",
+    "mokaFilterPlate": "Plaque filtrante",
+    "mokaColumn": "Colonne centrale",
+    "mokaTopChamber": "Partie haute",
+    "dripMachine": "Cafetière filtre",
+    "dripReservoir": "Réservoir d’eau",
+    "dripCheckValve": "Clapet anti-retour",
+    "dripHeater": "Tube chauffant",
+    "dripThermostat": "Thermostat",
+    "dripRiser": "Tube de montée",
+    "dripShowerhead": "Douchette",
+    "dripBasket": "Panier filtre",
+    "dripGrounds": "Café moulu",
+    "dripCarafe": "Verseuse",
+    "dripHotPlate": "Plaque chauffante",
+    "espressoMachine": "Machine à espresso",
+    "espressoTank": "Réservoir d’eau",
+    "espressoPump": "Pompe vibrante",
+    "espressoOpv": "Soupape de surpression",
+    "espressoBoiler": "Chaudière",
+    "espressoValve": "Électrovanne 3 voies",
+    "espressoGroup": "Groupe",
+    "espressoShowerScreen": "Douchette",
+    "espressoBasket": "Panier",
+    "espressoPuck": "Galette",
+    "espressoPortafilter": "Porte-filtre",
+    "espressoCup": "Tasse"
+  },
+  "chapters": {
+    "job": {
+      "groupLabel": "Choisir une machine"
+    },
+    "moka": {
+      "tempLabel": "Eau de la chaudière",
+      "scaleLow": "20 °C",
+      "scaleHigh": "120 °C",
+      "vapour": "Vapeur d’eau",
+      "air": "Air emprisonné",
+      "total": "Les deux ensemble",
+      "push": "Pression au-dessus de l’air"
+    },
+    "drip": {
+      "powerLabel": "Puissance du chauffage",
+      "scaleLow": "600 W",
+      "scaleHigh": "1 600 W",
+      "flow": "Débit d’eau chaude",
+      "potTime": "Durée pour 1,25 L"
+    },
+    "espresso": {
+      "groupLabel": "Suivre l’eau",
+      "steps": {
+        "tank": "1. Réservoir",
+        "pump": "2. Pompe",
+        "opv": "3. Soupape",
+        "boiler": "4. Chaudière",
+        "valve": "5. Électrovanne",
+        "group": "6. Groupe",
+        "cup": "7. Tasse"
+      },
+      "captions": {
+        "none": "Appuyez sur une étape pour suivre l’eau du réservoir à la tasse.",
+        "tank": "L’eau froide attend dans le réservoir. Celui d’une Gaggia contient environ 2 L et se retire pour le remplir.",
+        "pump": "La pompe aspire l’eau du réservoir. Une bobine fait aller et venir un petit piston environ 50 fois par seconde, dessiné ici bien plus lentement. La pompe ne consomme que 48 W.",
+        "opv": "La pompe fournit bien plus d’eau que le café n’en prend. Au-dessus de la pression réglée, la soupape de surpression s’ouvre et laisse partir le surplus. À l’écran, il retourne dans le réservoir.",
+        "boiler": "Une petite chaudière, d’environ 100 à 140 ml, chauffe l’eau. Lors d’un essai, l’eau arrivant au café était plus fraîche de 8 à 10 °C que ce qu’indiquait la sonde de la chaudière. L’écran affiche 93 °C.",
+        "valve": "Pendant l’extraction, l’électrovanne trois voies relie la chaudière au groupe. Quand la pompe s’arrête, elle ouvre le groupe sur un tuyau d’évacuation et la pression s’échappe.",
+        "group": "Le groupe reçoit le porte-filtre, la poignée qui contient le café. Une douchette projette l’eau sur le café, à environ 9 bar.",
+        "cup": "Le café coule par deux becs dans la tasse. Un double moderne pèse environ 36 g pour 18 g de café, en 30 s environ."
+      }
+    },
+    "puck": {
+      "grindLabel": "Finesse de la mouture",
+      "scaleCoarse": "Grossière",
+      "scaleFine": "Fine",
+      "flow": "Débit",
+      "shotTime": "Temps pour 36 g",
+      "verdict": "Verdict",
+      "verdicts": {
+        "tooCoarse": "Trop grosse, ça file",
+        "good": "À peu près juste",
+        "tooFine": "Trop fine, ça traîne"
+      }
+    },
+    "cup": {
+      "groupLabel": "Comparer les tasses",
+      "rows": {
+        "pressure": "Pression sur le café",
+        "time": "Durée d’infusion",
+        "ratio": "Rapport café/eau",
+        "strength": "Force (café dissous)",
+        "yield": "Part du café dissoute",
+        "caffeine": "Caféine par portion"
+      },
+      "formats": {
+        "barAbout": "environ {{bar}} bar",
+        "minutesAbout": "environ {{minutes}} min",
+        "secondsRange": "de {{min}} à {{max}} s",
+        "ratio": "1 : {{water}}",
+        "ratioRange": "1 : {{min}} à {{max}}",
+        "percentRange": "de {{min}} à {{max}} %",
+        "percentAbout": "environ {{percent}} %",
+        "percentGuide": "de {{min}} à {{max}} % (repère)",
+        "caffeine": "environ {{mg}} mg dans {{ml}} ml"
+      }
+    }
+  },
+  "sections": {
+    "job": {
+      "title": "Un seul travail, trois machines",
+      "p1": "Sur ce plan de travail, trois cafetières, chacune ouverte en coupe pour que vous voyiez l’intérieur. La cafetière filtre et la machine à espresso sont tournées de côté : on voit leur face coupée. Toutes font le même travail : faire passer de l’eau chaude à travers du café moulu. Elles diffèrent par ce qui pousse l’eau, et c’est cela qui décide de la mouture, de la durée de l’infusion et de ce qui arrive dans votre tasse.",
+      "p2": "La <strong>cafetière italienne</strong> (ou moka), au milieu, pousse l’eau avec de l’air chaud emprisonné et un peu de vapeur, dans une chaudière fermée. La <strong>cafetière filtre</strong>, à gauche, n’a pas de pompe du tout : des bulles de vapeur soulèvent l’eau jusqu’en haut, puis la gravité fait le reste. La <strong>machine à espresso</strong>, à droite, a une pompe qui pousse à environ 9 bar.",
+      "p3": "Un <strong>bar</strong>, c’est à peu près la pression de l’air qui vous entoure. L’indicateur compte ce qui s’ajoute à cette pression. Un pneu de voiture est gonflé à un peu plus de 2 bar. La machine à espresso monte à environ 9 bar, soit à peu près quatre fois plus. La cafetière italienne atteint environ 1,5 bar, et la cafetière filtre presque rien.",
+      "p4": "Le curseur de temps joue une infusion des trois machines à la fois. Chaque machine suit sa propre horloge : une même position du curseur correspond donc à la même étape pour les trois. Dans ce modèle, un espresso dure environ une demi-minute, la cafetière italienne environ cinq minutes et la cafetière filtre environ huit, chauffe et dernières gouttes comprises. Choisissez une machine : l’indicateur et les étiquettes la suivent. La couleur de l’eau suit sa température : pâle quand elle est froide, ambrée quand elle est chaude, brune une fois devenue café."
+    },
+    "moka": {
+      "title": "Cafetière italienne : l’air chaud et la vapeur poussent",
+      "p1": "Voici une cafetière italienne 3 tasses, ouverte en coupe, sur une petite plaque électrique de 400 W. La <strong>chaudière</strong>, en bas, contient 150 g d’eau, avec environ 20 ml d’air au-dessus. L’eau arrive jusqu’à la <strong>soupape de sécurité</strong>, qui sert aussi de repère de remplissage et s’ouvre si la pression devient trop forte. La cafetière est fermée : cet air n’a nulle part où aller.",
+      "p2": "Le <strong>filtre entonnoir</strong> se place dans la chaudière. C’est un panier en métal qui contient 15 g de café, prolongé par un tube qui plonge dans l’eau. Au-dessus viennent un <strong>joint</strong> en caoutchouc qui ferme la cafetière, une <strong>plaque filtrante</strong> percée de petits trous et la <strong>partie haute</strong>. L’eau monte par le tube, traverse le café et la plaque, puis sort par la fine <strong>colonne</strong> au milieu de la partie haute. Ne tassez jamais le café : un café tassé retient l’eau.",
+      "p3": "L’eau commence à monter dès environ 70 °C, bien avant l’ébullition. Au début, la pression vient surtout de l’air emprisonné : plus il chauffe, plus il pousse. Quand l’eau quitte la chaudière, l’air a plus de place et sa pression baisse. La vapeur compense largement quand l’eau devient plus chaude : la pression continue donc de monter. Lors d’une mesure sur une plaque de 400 W, elle est restée proche de la pression de l’air extérieur pendant environ 200 s, puis a grimpé jusqu’à environ 1,5 bar.",
+      "p4": "Le café qui sort du moulu est plus frais que l’eau qui l’a produit : environ 62 °C au début et environ 97 °C à la fin. La ligne de température de l’eau, sur l’indicateur, suit plutôt l’eau de la chaudière, qui dépasse 100 °C parce que la cafetière est fermée. Vers la fin, le niveau d’eau tombe au bas du tube. La vapeur jaillit alors avec les dernières gouttes et la cafetière crachote, ce qui donne la fin amère du café. Retirez donc la cafetière de la plaque dès que la partie haute est pleine, comme le conseille Bialetti.",
+      "p5": "Faites glisser la température pour voir quelle pression un gaz chaud pourrait donner. C’est un cas idéal : le curseur suppose que le gaz est aussi chaud que l’eau et qu’aucune eau ne quitte la chaudière. Dans une vraie cafetière, le gaz est plus frais et l’eau commence à partir dès que la pression peut la soulever : la pression reste donc bien plus basse jusqu’à la fin. À 70 °C, le curseur montre déjà près d’un demi-bar, ce qu’une vraie cafetière n’atteint jamais si tôt. À son extrémité chaude, il affiche plus de pression que n’importe quelle vraie cafetière."
+    },
+    "drip": {
+      "title": "Cafetière filtre : c’est l’ébullition qui soulève l’eau",
+      "p1": "Voici une cafetière filtre simple, tournée de côté et ouverte en coupe. L’eau froide attend dans le <strong>réservoir</strong>, tout à gauche : 1,25 L, de quoi remplir une dizaine de petites tasses. En dessous, un <strong>clapet anti-retour</strong> laisse sortir l’eau sans jamais la laisser revenir. Le <strong>tube chauffant</strong>, un tube d’aluminium coudé avec une résistance à côté, passe sous la <strong>plaque chauffante</strong>. De là, un fin <strong>tube de montée</strong> grimpe jusqu’à la <strong>douchette</strong>, une plaque percée au-dessus du panier filtre. La cruche en verre en dessous est la <strong>verseuse</strong>.",
+      "p2": "Où est la pompe ? Il n’y en a pas. L’eau bout dans le tube chauffant, et les bulles de vapeur chassent de petits paquets d’eau dans le tube de montée. Pendant ce temps, le clapet anti-retour se ferme : l’eau ne peut pas refluer vers le réservoir. Cela fonctionne un peu comme un petit geyser.",
+      "p3": "Quand l’eau arrive à la douchette, elle est juste sous l’ébullition. Une machine certifiée la sert à environ 92 à 96 °C, et l’indicateur affiche ici 93 °C. La douchette la répartit en gouttes sur le café moulu. Rien ne la pousse à travers le café : seul son propre poids pèse sur lui, soit environ 0,004 bar. La ligne de pression de l’indicateur reste donc à 0,0 pendant toute l’infusion. Les jets à l’écran sont ralentis pour que vous puissiez les suivre.",
+      "p4": "Le chauffage garde aussi la verseuse au chaud. Dans la plupart des machines, le même tube sous la plaque fait les deux. Un thermostat sur le tube protège contre le fonctionnement à vide, et un fusible à usage unique sert de secours. Une machine certifiée par la Specialty Coffee Association doit garder le café de la verseuse entre 80 et 85 °C pendant une demi-heure. Le modèle prépare 75 g de café avec 1,25 L d’eau, dans une machine de 1 000 W.",
+      "p5": "Faites glisser la puissance du chauffage pour voir pourquoi les watts comptent. À 1 000 W, le chauffage produit environ 3 g d’eau chaude par seconde : la verseuse entière met donc environ 6,5 min. Un chauffage de 1 475 W, comme sur un Moccamaster vendu aux États-Unis, en demande environ 4,4, ce qui rejoint les 4 à 6 min que demande l’European Coffee Brewing Centre. C’est le meilleur cas, où toute la puissance va dans l’eau. Une vraie machine chauffe aussi son boîtier et sa plaque : elle est un peu plus lente, et le curseur ne change pas la machine à l’écran."
+    },
+    "espresso": {
+      "title": "Machine à espresso : une pompe fait le travail",
+      "p1": "À droite, la machine à espresso, ouverte en coupe, de la taille d’une Gaggia Classic Pro. L’eau froide attend dans le <strong>réservoir</strong>. La <strong>pompe</strong> l’aspire avec une bobine et un petit piston : la bobine tire le piston dans un sens, un ressort le repousse. Cela se produit à chaque période du courant du secteur, soit 50 fois par seconde sur du 50 Hz. L’écran le dessine bien plus lentement.",
+      "p2": "La pompe est donnée pour 15 bar au maximum, mais c’est la pression à laquelle elle ne pousse plus du tout d’eau. À 9 bar, elle déplace encore environ 255 ml par minute, bien plus que ce que prend le café, soit environ 1 à 2 g par seconde. Une <strong>soupape de surpression</strong> à ressort s’ouvre donc au-dessus de sa pression réglée et laisse partir le surplus. À l’écran, il retourne dans le réservoir, et la soupape maintient la pression à environ 9 bar.",
+      "p3": "La pompe envoie l’eau dans une petite <strong>chaudière</strong> d’environ 100 à 140 ml, qui la chauffe pour l’extraction. Une sonde sur la chaudière décide quand la résistance chauffe. L’eau qui arrive au café est plus fraîche que ce que la sonde indique : de 8 à 10 °C de moins lors d’un essai. L’écran l’affiche à 93 °C, dans la plage de 92 à 95 °C habituelle pour l’espresso.",
+      "p4": "De la chaudière, l’eau passe par l’<strong>électrovanne trois voies</strong> et le <strong>groupe</strong>, où se verrouille le porte-filtre, la poignée qui contient le café. Pendant l’extraction, la vanne relie la chaudière au groupe. Quand la pompe s’arrête, elle ouvre à la place le groupe sur un tuyau d’évacuation, et la pression part dans le bac d’égouttage. L’eau au-dessus du café s’écoule, et la galette usagée reste ferme et humide.",
+      "p5": "La pression ne saute pas d’un coup. Une pompe vibrante la fait monter lentement : lors d’un essai, elle atteignait environ 2 bar après 2 secondes. À l’écran, elle atteint 9 bar vers 7 secondes. Pourquoi 9 bar ? Les sources font remonter ce chiffre aux ressorts des premières machines à levier, et non à un optimum prouvé. Appuyez sur les étapes pour suivre l’eau du réservoir à la tasse."
+    },
+    "puck": {
+      "title": "Dans la galette d’espresso",
+      "p1": "Regardons de près sous le groupe. L’eau passe par la <strong>douchette</strong> et tombe sur la <strong>galette</strong>, le café tassé à plat dans le panier. Une galette comme celle-ci fait environ 14 mm d’épaisseur. Le fond du panier est percé de petits trous : dans un panier, ils ne représentent qu’environ 2 % du fond.",
+      "p2": "Le modèle prépare un double moderne : 18 g de café en entrée et environ 36 g en sortie, en 30 secondes environ. C’est la pratique actuelle des cafés de spécialité. L’espresso italien classique est plus petit : 7 g de café et 25 ml dans la tasse. Dans les deux autres machines, le café moulu subit bien moins de pression : jusqu’à 1,5 bar dans la cafetière italienne, et seulement le poids d’une mince nappe d’eau dans la cafetière filtre.",
+      "p3": "À 9 bar, l’eau presse sur la galette avec une force d’environ 2,4 kN, soit le poids de 240 kg environ. Cela fait 90 newtons sur chaque centimètre carré d’un panier de 58 mm de diamètre. Cette charge s’étale sur tout le porte-filtre : aucun grain ne la porte seul. Dans la galette, la pression passe de 9 bar en haut à presque rien au fond du panier.",
+      "p4": "La mousse dorée sur un espresso, c’est la <strong>crema</strong>. Son gaz est du dioxyde de carbone, formé à la torréfaction et resté piégé dans les grains. On pense que ce gaz se dissout dans l’eau chaude sous pression et mousse quand la pression retombe. Cette idée n’est pas encore vérifiée, mais la mousse augmente bien avec la pression de l’eau. La crema représente au moins un dixième de la boisson.",
+      "p5": "La galette doit résister à l’eau : le café est donc moulu très fin. Lors d’un essai en laboratoire, le grain le plus fréquent mesurait environ 400 µm pour l’espresso, soit 0,4 mm, et environ 1 mm pour le café filtre. Selon une règle de manuel, des grains deux fois plus petits laissent passer quatre fois moins d’eau. Si la mouture est trop fine, l’eau se creuse de fins passages appelés <strong>canaux</strong> et coule de façon inégale. Le curseur est un modèle simple de cette règle. Il compte le débit après les 8 premières secondes, qui servent seulement à mouiller la galette."
+    },
+    "cup": {
+      "title": "Dans la tasse : trois cafés comparés",
+      "p1": "L’eau a fini de passer et les tasses sont pleines : environ 90 ml dans la partie haute de la cafetière italienne, environ 1,1 L dans la verseuse et 36 ml dans la tasse d’espresso. Choisissez une machine pour lire six faits sur son infusion. La pression va de presque rien pour la cafetière filtre à environ 9 bar pour la machine à espresso. Un espresso prend environ une demi-minute, la cafetière italienne environ cinq minutes et la cafetière filtre environ huit. Avec un chauffage plus puissant, une cafetière filtre prépare la même verseuse en 4 à 6 min.",
+      "p2": "La force, c’est la part de la boisson qui est du café dissous. Un espresso mesuré en contient de 4 à 9 % environ, un café filtre de 1,0 à 1,5 % : l’espresso est donc environ 3 à 5 fois plus fort. La cafetière italienne se place entre les deux, avec 2 à 3,5 % environ. La force suit le rapport entre le café et l’eau : un rapport de 1 : 10 veut dire 1 g de café pour 10 g d’eau. Plus il y a d’eau pour chaque gramme, plus la tasse est faible.",
+      "p3": "La cafetière italienne tire le plus de son café. Lors d’essais en laboratoire, de 29 à 31 % du café environ s’est dissous, contre environ 19 % pour le filtre. Le repère habituel, de 18 à 22 %, vaut pour le filtre et l’espresso. C’est une règle d’usage, pas une loi, et la cafetière italienne la dépasse.",
+      "p4": "Au millilitre, l’espresso est bien plus fort, mais par tasse, c’est la taille qui compte. Un grand mug de café filtre, 237 ml, contient environ 95 mg de caféine. Un espresso simple en contient environ 63 mg et un double environ 126 mg : le mug dépasse le simple, mais pas le double. Une petite tasse de cafetière italienne en a environ 50 mg dans une étude. L’Autorité européenne de sécurité des aliments estime que jusqu’à 400 mg par jour, toutes sources confondues, ne pose pas de problème aux adultes."
+    }
+  }
+}

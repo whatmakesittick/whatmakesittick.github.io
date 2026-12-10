@@ -1,0 +1,266 @@
+{
+  "meta": {
+    "title": "Cómo funcionan las cafeteras: italiana, de goteo y espresso",
+    "eyebrow": "Hogar, física y mecánica",
+    "tagline": "Tres formas de empujar agua caliente a través del café: aire caliente atrapado, burbujas de vapor y una bomba de unos 9 bar.",
+    "description": "Mira por dentro una cafetera italiana, una de goteo y una espresso, y descubre cómo el aire caliente, el vapor y una bomba empujan el agua por el café.",
+    "summary": "Una cafetera italiana, una de goteo y una espresso, abiertas en corte y colocadas una junto a otra: la presión, la molienda, el tiempo de preparación y lo que acaba en la taza.",
+    "socialAlt": "Tres cafeteras abiertas en corte, una italiana, una de goteo y una espresso, sobre una encimera de cocina, junto al título Cómo funcionan las cafeteras: italiana, de goteo y espresso"
+  },
+  "stage": {
+    "label": "Modelo interactivo de tres cafeteras",
+    "gauge": "Datos en vivo de la cafetera elegida: presión, temperatura y café"
+  },
+  "timeline": {
+    "label": "Preparación",
+    "phases": "Ir a un momento de la preparación",
+    "value": "{{clock}}",
+    "during": "{{machine}}, {{clock}}. {{note}}",
+    "speed": "Velocidad",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "Una preparación en {{seconds}} segundos",
+    "phase": {
+      "build": "Sube la presión",
+      "rise": "Llega el agua",
+      "brew": "Sale el café",
+      "end": "Termina"
+    },
+    "jump": {
+      "build": "Ir al arranque en frío",
+      "rise": "Ir al momento en que el agua llega al café",
+      "brew": "Ir al momento en que sale el café",
+      "end": "Ir al final de la preparación"
+    }
+  },
+  "machines": {
+    "moka": "Cafetera italiana",
+    "drip": "Cafetera de goteo",
+    "espresso": "Cafetera espresso"
+  },
+  "phaseNotes": {
+    "moka": {
+      "build": "Se calienta todo",
+      "rise": "El agua sube",
+      "brew": "Sube el café",
+      "end": "Borbotea"
+    },
+    "drip": {
+      "build": "Se calienta el tubo",
+      "rise": "El vapor empuja agua",
+      "brew": "Gotea el café",
+      "end": "Últimas gotas"
+    },
+    "espresso": {
+      "build": "Arranca la bomba",
+      "rise": "Sube la presión",
+      "brew": "Sale el café",
+      "end": "Se libera la presión"
+    }
+  },
+  "controls": {
+    "label": "Controles del modelo",
+    "machine": "Cafetera",
+    "machineOptions": {
+      "moka": "Italiana",
+      "drip": "Goteo",
+      "espresso": "Espresso"
+    },
+    "views": {
+      "cutaway": {
+        "name": "Corte",
+        "short": "Corte",
+        "hint": "Abrir las cafeteras en corte (C)"
+      },
+      "labels": {
+        "name": "Etiquetas",
+        "short": "Etiquetas",
+        "hint": "Mostrar los nombres de las piezas (L)"
+      }
+    }
+  },
+  "readouts": {
+    "pressure": "Presión sobre el café",
+    "waterTemp": "Temperatura del agua",
+    "coffee": "Café preparado",
+    "brewClock": "Tiempo de preparación",
+    "now": "Ahora"
+  },
+  "format": {
+    "bar": "{{bar}} bar",
+    "barTwo": "{{bar}} bar",
+    "celsius": "{{celsius}} °C",
+    "ml": "{{ml}} ml",
+    "gramsPerSecond": "{{grams}} g/s",
+    "seconds": "{{seconds}} s",
+    "minutes": "{{minutes}} min",
+    "watts": "{{watts}} W",
+    "micrometres": "{{um}} µm"
+  },
+  "pressureChart": {
+    "label": "Presión sobre el café durante una preparación. Ahora: la italiana {{moka}} bar, la de goteo {{drip}} bar, la espresso {{espresso}} bar",
+    "axisPressure": "Presión sobre el aire exterior, en bar",
+    "axisTime": "Una preparación, cada cafetera a su ritmo"
+  },
+  "parts": {
+    "mokaPot": "Cafetera italiana",
+    "mokaBurner": "Placa eléctrica",
+    "mokaBoiler": "Caldera",
+    "mokaAirSpace": "Aire atrapado",
+    "mokaValve": "Válvula de seguridad",
+    "mokaFunnel": "Embudo",
+    "mokaGrounds": "Café molido",
+    "mokaGasket": "Junta",
+    "mokaFilterPlate": "Placa filtrante",
+    "mokaColumn": "Columna central",
+    "mokaTopChamber": "Cámara superior",
+    "dripMachine": "Cafetera de goteo",
+    "dripReservoir": "Depósito de agua",
+    "dripCheckValve": "Válvula antirretorno",
+    "dripHeater": "Tubo calentador",
+    "dripThermostat": "Termostato",
+    "dripRiser": "Tubo ascendente",
+    "dripShowerhead": "Ducha",
+    "dripBasket": "Cesto del filtro",
+    "dripGrounds": "Café molido",
+    "dripCarafe": "Jarra",
+    "dripHotPlate": "Placa calefactora",
+    "espressoMachine": "Cafetera espresso",
+    "espressoTank": "Depósito de agua",
+    "espressoPump": "Bomba vibratoria",
+    "espressoOpv": "Válvula de sobrepresión",
+    "espressoBoiler": "Caldera",
+    "espressoValve": "Electroválvula 3 vías",
+    "espressoGroup": "Grupo",
+    "espressoShowerScreen": "Ducha",
+    "espressoBasket": "Cesta del café",
+    "espressoPuck": "Disco de café",
+    "espressoPortafilter": "Portafiltro",
+    "espressoCup": "Taza"
+  },
+  "chapters": {
+    "job": {
+      "groupLabel": "Elige una cafetera"
+    },
+    "moka": {
+      "tempLabel": "Temperatura de la caldera",
+      "scaleLow": "20 °C",
+      "scaleHigh": "120 °C",
+      "vapour": "Vapor de agua",
+      "air": "Aire atrapado",
+      "total": "Los dos juntos",
+      "push": "Presión sobre el exterior"
+    },
+    "drip": {
+      "powerLabel": "Potencia de la resistencia",
+      "scaleLow": "600 W",
+      "scaleHigh": "1600 W",
+      "flow": "Caudal de agua caliente",
+      "potTime": "Tiempo para 1,25 L"
+    },
+    "espresso": {
+      "groupLabel": "Sigue el agua",
+      "steps": {
+        "tank": "1. Depósito",
+        "pump": "2. Bomba",
+        "opv": "3. Sobrepresión",
+        "boiler": "4. Caldera",
+        "valve": "5. Electroválvula",
+        "group": "6. Grupo",
+        "cup": "7. Taza"
+      },
+      "captions": {
+        "none": "Pulsa un paso para seguir el agua desde el depósito hasta la taza.",
+        "tank": "El agua fría espera en el depósito. El de una Gaggia guarda unos 2 L y se saca para llenarlo.",
+        "pump": "La bomba saca el agua del depósito. Una bobina mueve un pistón pequeño unas 50 veces por segundo; aquí se dibuja mucho más lento. La bomba solo necesita 48 W.",
+        "opv": "La bomba da mucha más agua de la que el café admite. Cuando la presión supera la que tiene fijada, la válvula de sobrepresión se abre y deja salir lo que sobra. En pantalla vuelve al depósito.",
+        "boiler": "Una caldera pequeña, de unos 100 a 140 ml, calienta el agua. En una prueba, el agua que llegaba al café estaba entre 8 y 10 °C más fría de lo que marcaba el sensor de la caldera. En pantalla se ven 93 °C.",
+        "valve": "Mientras sale el café, la electroválvula de tres vías conecta la caldera con el grupo. Cuando la bomba se para, abre el grupo hacia un tubo de desagüe y la presión se escapa.",
+        "group": "El grupo sujeta el portafiltro, el mango con el café. Una ducha reparte el agua sobre el café a unos 9 bar.",
+        "cup": "El café cae en la taza por dos picos. Un doble moderno da unos 36 g con 18 g de café, en unos 30 s."
+      }
+    },
+    "puck": {
+      "grindLabel": "Tamaño de la molienda",
+      "scaleCoarse": "Gruesa",
+      "scaleFine": "Fina",
+      "flow": "Caudal",
+      "shotTime": "Tiempo hasta 36 g",
+      "verdict": "Resultado",
+      "verdicts": {
+        "tooCoarse": "Muy gruesa: muy rápido",
+        "good": "En su punto",
+        "tooFine": "Muy fina: muy lento"
+      }
+    },
+    "cup": {
+      "groupLabel": "Compara las tazas",
+      "rows": {
+        "pressure": "Presión sobre el café",
+        "time": "Tiempo de preparación",
+        "ratio": "Relación café-agua",
+        "strength": "Concentración (café disuelto)",
+        "yield": "Extracción del café molido",
+        "caffeine": "Cafeína por taza"
+      },
+      "formats": {
+        "barAbout": "unos {{bar}} bar",
+        "minutesAbout": "unos {{minutes}} min",
+        "secondsRange": "de {{min}} a {{max}} s",
+        "ratio": "1 : {{water}}",
+        "ratioRange": "1 : {{min}} a {{max}}",
+        "percentRange": "de {{min}} a {{max}} %",
+        "percentAbout": "cerca del {{percent}} %",
+        "percentGuide": "de {{min}} a {{max}} % (guía)",
+        "caffeine": "unos {{mg}} mg en {{ml}} ml"
+      }
+    }
+  },
+  "sections": {
+    "job": {
+      "title": "Un trabajo, tres cafeteras",
+      "p1": "En esta encimera hay tres cafeteras, cada una abierta en corte para que veas el interior. La de goteo y la espresso están giradas de lado, así que ves su cara cortada. Las tres hacen lo mismo: pasan agua caliente por café molido. Lo que cambia es cómo empujan el agua, y ese empuje decide la molienda, el tiempo de preparación y lo que acaba en tu taza.",
+      "p2": "La <strong>cafetera italiana</strong>, la del centro, empuja el agua con aire caliente atrapado y algo de vapor dentro de una caldera cerrada. La <strong>cafetera de goteo</strong>, a la izquierda, no tiene bomba. Unas burbujas de vapor suben el agua hasta arriba y de ahí la gravedad hace el resto. La <strong>cafetera espresso</strong>, a la derecha, tiene una bomba que impulsa el agua a unos 9 bar.",
+      "p3": "Un <strong>bar</strong> es, más o menos, la presión del aire que te rodea. El medidor cuenta la presión que se suma a esa. La rueda de un coche aguanta algo más de 2 bar. La espresso trabaja a unos 9 bar, casi cuatro veces más. La italiana llega a unos 1,5 bar y la de goteo, a casi nada.",
+      "p4": "La barra de tiempo reproduce a la vez una preparación de las tres. Cada cafetera lleva su propio reloj, así que un punto de la barra es la misma etapa para las tres. En este modelo, la espresso tarda cerca de medio minuto, la italiana unos cinco minutos y la de goteo unos ocho, contando el calentamiento y las últimas gotas. Si eliges una cafetera, el medidor y las etiquetas se ajustan a ella. El agua cambia de color según su temperatura: pálida si está fría, ámbar si está caliente y marrón cuando ya es café."
+    },
+    "moka": {
+      "title": "Cafetera italiana: aire caliente y vapor empujan el agua",
+      "p1": "Esta es una cafetera italiana de 3 tazas, abierta en corte, sobre una pequeña placa eléctrica de 400 W. La <strong>caldera</strong>, abajo, tiene 150 g de agua y unos 20 ml de aire encima. El agua llega hasta la <strong>válvula de seguridad</strong>, que además marca el nivel de llenado y se abre si la presión sube demasiado. La cafetera está cerrada, así que ese aire no tiene por dónde salir.",
+      "p2": "El <strong>embudo</strong> va dentro de la caldera. Es un cestillo metálico con 15 g de café y un tubito que se hunde en el agua. Encima van una <strong>junta</strong> de goma que cierra la cafetera, una <strong>placa filtrante</strong> con agujeritos y la <strong>cámara superior</strong>. El agua sube por el tubo, atraviesa el café y la placa, y sale por la <strong>columna</strong> fina del centro de la cámara superior. No aprietes nunca el café: si queda muy compacto, frena el agua.",
+      "p3": "El agua empieza a subir a solo unos 70 °C, mucho antes de hervir. Gran parte de la presión del principio la pone el aire atrapado: al calentarse, aprieta más. Cuando el agua sale de la caldera, el aire tiene más sitio y su presión baja. El vapor lo compensa de sobra a medida que el agua se calienta, y por eso la presión sigue subiendo. En una medición con una placa de 400 W, se mantuvo cerca de la del aire exterior durante unos 200 s y luego subió hasta unos 1,5 bar.",
+      "p4": "El café sale más frío que el agua que lo preparó: unos 62 °C al principio y unos 97 °C al final. La fila de temperatura del agua del medidor sigue, en cambio, el agua de la caldera, que pasa de 100 °C porque la cafetera está cerrada. Hacia el final, el nivel del agua baja hasta el fondo del tubo. Entonces el vapor sube de golpe con las últimas gotas y la cafetera borbotea, lo que da la parte amarga del final. Por eso conviene retirarla de la placa cuando la cámara superior se llena, como indica Bialetti.",
+      "p5": "Mueve la temperatura para ver cuánta presión daría el gas caliente. Es el mejor caso posible: el control supone que el gas está tan caliente como el agua y que no sale ni una gota de la caldera. En una cafetera real el gas está más frío y el agua empieza a salir en cuanto la presión puede levantarla, así que la presión se queda mucho más baja hasta el final. A 70 °C el control ya marca casi medio bar, algo que una cafetera real no alcanza tan pronto, y en el extremo caliente muestra más presión de la que llega a tener ninguna."
+    },
+    "drip": {
+      "title": "Cafetera de goteo: el hervor sube el agua",
+      "p1": "Esta es una cafetera de goteo sencilla, girada de lado y abierta en corte. El agua fría espera en el <strong>depósito</strong>, a la izquierda del todo: un tanque de 1,25 L que llena unas diez tazas pequeñas. Debajo hay una <strong>válvula antirretorno</strong>, que deja salir el agua pero no volver. El <strong>tubo calentador</strong>, un tubo de aluminio doblado con una resistencia pegada, pasa bajo la <strong>placa calefactora</strong>. De ahí sale un <strong>tubo ascendente</strong> fino que sube hasta la <strong>ducha</strong>, una placa con agujeros sobre el cesto del filtro. La <strong>jarra</strong> de cristal de abajo recoge el café.",
+      "p2": "¿Dónde está la bomba? No hay. El agua hierve dentro del tubo calentador y las burbujas de vapor empujan tramos cortos de agua por el tubo ascendente. Mientras tanto, la válvula antirretorno se cierra y el agua no puede volver al depósito. Funciona un poco como un géiser pequeño.",
+      "p3": "Cuando el agua llega a la ducha, está justo por debajo del punto de ebullición. Una cafetera certificada la entrega a entre 92 y 96 °C, y el medidor de aquí marca 93 °C. La ducha la reparte en gotas sobre el café molido. Nada la empuja a través del café: solo la presiona su propio peso, unos 0,004 bar, y por eso la fila de presión del medidor marca 0,0 durante toda la preparación. Los chorritos de la pantalla van dibujados más lentos para que puedas seguirlos.",
+      "p4": "La resistencia también mantiene caliente el café. En casi todas las cafeteras, el mismo tubo que hay bajo la placa hace las dos cosas. Un termostato en el tubo evita que funcione sin agua, y un fusible de un solo uso lo respalda. Una cafetera certificada por la Specialty Coffee Association tiene que mantener el café de la jarra entre 80 y 85 °C durante media hora. El modelo prepara 75 g de café con 1,25 L de agua en una cafetera de 1000 W.",
+      "p5": "Mueve la potencia de la resistencia para ver por qué importan los vatios. Con 1000 W, la resistencia calienta unos 3 g de agua por segundo, así que la jarra entera tarda unos 6,5 min. Con 1475 W, como en una Moccamaster de Estados Unidos, bastan unos 4,4 min, y eso encaja con los 4 a 6 min que pide el European Coffee Brewing Centre. El control muestra el mejor caso, con toda la potencia yendo al agua. Una cafetera real también calienta su carcasa y su placa, así que tarda un poco más. Además, el control no cambia la cafetera de la pantalla."
+    },
+    "espresso": {
+      "title": "Cafetera espresso: la presión la pone una bomba",
+      "p1": "A la derecha está la cafetera espresso, abierta en corte y del tamaño de una Gaggia Classic Pro. El agua fría espera en el <strong>depósito</strong>. La <strong>bomba</strong> la saca con una bobina y un pistón pequeño: la bobina tira del pistón hacia un lado y un muelle lo devuelve. Esto ocurre una vez por cada ciclo de la corriente, o sea, 50 veces por segundo en una red de 50 Hz. En pantalla se dibuja mucho más lento.",
+      "p2": "La bomba está pensada para hasta 15 bar, pero esa es la presión a la que ya no puede mover nada de agua. A 9 bar todavía mueve unos 255 ml por minuto, mucho más de lo que admite el café, que son de 1 a 2 g por segundo. Por eso una <strong>válvula de sobrepresión</strong> con muelle se abre cuando se supera la presión fijada y deja salir el agua que sobra. En pantalla vuelve al depósito, y la válvula mantiene la presión en unos 9 bar.",
+      "p3": "La bomba manda el agua a una pequeña <strong>caldera</strong> de entre 100 y 140 ml, más o menos, que la calienta para el café. Un sensor de la caldera decide cuándo se enciende la resistencia. El agua que llega al café está más fría de lo que marca ese sensor: de 8 a 10 °C menos en una prueba. En pantalla se ve a 93 °C, dentro de los 92 a 95 °C habituales para el espresso.",
+      "p4": "De la caldera, el agua pasa a la <strong>electroválvula de tres vías</strong> y al <strong>grupo</strong>, donde se encaja el portafiltro, el mango que lleva el café. Mientras sale el café, la válvula conecta la caldera con el grupo. Cuando la bomba se para, abre el grupo hacia un tubo de desagüe y la presión se libera hacia la bandeja. El agua que queda sobre el café se escurre, y el disco usado queda firme y húmedo.",
+      "p5": "La presión no salta de golpe. Una bomba vibratoria la sube poco a poco: en una prueba llegó a unos 2 bar a los 2 segundos. En pantalla llega a 9 bar a los 7 segundos más o menos. ¿Por qué 9 bar? Las fuentes lo vinculan con los muelles de las primeras cafeteras de palanca, no con que se haya demostrado que sea lo mejor. Pulsa los pasos para seguir el agua del depósito a la taza."
+    },
+    "puck": {
+      "title": "Dentro del disco de espresso",
+      "p1": "Ahora mira de cerca bajo el grupo. El agua cae por la <strong>ducha</strong> sobre el <strong>disco</strong> de café, prensado y plano en la cesta. Un disco así tiene unos 14 mm de grosor. El fondo de la cesta está lleno de agujeritos, pero en una cesta todos juntos suman solo un 2 % del fondo.",
+      "p2": "El modelo prepara un doble moderno: 18 g de café y unos 36 g en la taza, en unos 30 segundos. Así se trabaja hoy en las cafeterías de especialidad. El espresso clásico italiano es más pequeño, con 7 g de café y 25 ml en la taza. En las otras dos cafeteras el café recibe mucha menos presión: hasta 1,5 bar en la italiana y solo el peso de un charquito de agua en la de goteo.",
+      "p3": "A 9 bar, el agua presiona el disco con unos 2,4 kN, como el peso de unos 240 kg. Son 90 newtons por cada centímetro cuadrado en una cesta de 58 mm de ancho. Esa carga se reparte por todo el portafiltro y ningún grano la soporta solo. Dentro del disco, la presión baja de 9 bar arriba a casi nada en el fondo de la cesta.",
+      "p4": "La espuma dorada de encima de un espresso es la <strong>crema</strong>. Su gas es dióxido de carbono, que se formó al tostar los granos y quedó atrapado dentro. Una explicación probable es que el gas se disuelve en el agua caliente bajo presión y hace espuma cuando la presión baja. Nadie lo ha comprobado aún, pero la espuma sí crece con la presión del agua. La crema supone al menos una décima parte de la bebida.",
+      "p5": "El disco tiene que resistir al agua, por eso el café se muele muy fino. En una prueba de laboratorio, el grano más común medía unos 400 µm para espresso, es decir, 0,4 mm, y unos 1 mm para café de filtro. Según una regla de los libros de texto, con granos de la mitad de tamaño pasa solo una cuarta parte del agua. Si la molienda es demasiado fina, el agua abre caminos estrechos y fluye de forma desigual: es la <strong>canalización</strong>. El control es un modelo sencillo de esa regla y cuenta el caudal a partir de los primeros 8 segundos, que solo sirven para mojar el disco."
+    },
+    "cup": {
+      "title": "En la taza: tres cafés frente a frente",
+      "p1": "La presión ya terminó y las tazas están llenas: unos 90 ml en la cámara superior de la italiana, unos 1,1 L en la jarra y 36 ml en la taza de espresso. Elige una cafetera para ver seis datos de su café. La presión va de casi nada en la de goteo a unos 9 bar en la espresso. Un espresso tarda medio minuto más o menos, la italiana unos cinco minutos y la de goteo unos ocho. Con una resistencia más potente, una cafetera de goteo prepara la misma jarra en 4 a 6 min.",
+      "p2": "La concentración es la parte de la bebida que es café disuelto. Un espresso medido tiene entre un 4 y un 9 %, y un café de goteo entre un 1,0 y un 1,5 %, así que el espresso es de 3 a 5 veces más concentrado. La italiana queda en medio, con entre un 2 y un 3,5 %. La concentración sigue la relación entre café y agua: 1 : 10 significa 1 g de café por cada 10 g de agua. Cuanta más agua por gramo, más flojo sale el café.",
+      "p3": "La italiana es la que más saca de su café. En pruebas de laboratorio se disolvió entre un 29 y un 31 % del café, frente a un 19 % en el de goteo. La guía habitual, de un 18 a un 22 % de extracción, vale para el goteo y el espresso. Es una regla práctica, no una ley, y la italiana queda por encima.",
+      "p4": "Por mililitro, el espresso es mucho más fuerte, pero por taza manda el tamaño. Una taza grande de café de goteo, de 237 ml, tiene unos 95 mg de cafeína. Un espresso tiene unos 63 mg y un doble unos 126 mg: la taza grande gana al sencillo, pero no al doble. Una taza pequeña de italiana tiene unos 50 mg en un estudio. La agencia europea de seguridad alimentaria dice que hasta 400 mg al día, sumando todas las fuentes, no es motivo de preocupación para los adultos."
+    }
+  }
+}
