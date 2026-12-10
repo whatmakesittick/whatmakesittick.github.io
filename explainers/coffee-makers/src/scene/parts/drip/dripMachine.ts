@@ -108,7 +108,7 @@ const WATER_GAP = 0.0003;
 const NO_LEVEL = -1;
 const ML_PER_CUBIC_METRE = 1e6;
 const FLOW_RATE = { stream: 0.18, water: 0.06 } as const;
-const GLOW = { element: 1.1, plate: 0.3, plateShare: 0.45, halo: 0.034, spots: 6 } as const;
+const GLOW = { element: 1.1, halo: 0.034, spots: 6 } as const;
 const SWELL = { rise: 0.5, settle: 0.4 } as const;
 const PAPER_PLEAT_DEPTH = 0.0012;
 const TICK = { length: 0.007, depth: 0.0004, front: -0.0001 } as const;
@@ -165,7 +165,6 @@ class DripMachine implements MachineBuild {
   private readonly hose = new CatmullRomCurve3(INLET_HOSE.map((point) => new Vector3(...point)));
   private readonly carafeTable = levelTable(CARAFE_WALL, (radius) => Math.PI * radius * radius);
   private readonly parts: StaticParts;
-  private plate!: MeshStandardMaterial;
   private element!: MeshStandardMaterial;
   private coldWater!: Liquid;
   private heaterWater!: Liquid;
@@ -195,7 +194,6 @@ class DripMachine implements MachineBuild {
     yield;
     this.addBrewParts();
     this.parts.flush(this.root);
-    this.plate = partMaterial(this.context, 'dripHotPlate', PLATE_FINISH, 'shell');
     this.element = partMaterial(this.context, 'dripHeater', 'heaterRing', 'shell');
     glassRim(partMaterial(this.context, 'dripCarafe', CARAFE_GLASS_FINISH, 'glass'));
     this.addLevelTicks();
@@ -255,7 +253,6 @@ class DripMachine implements MachineBuild {
   }
 
   private applyGlow(): void {
-    applyHeat(this.plate, this.heat * GLOW.plateShare, GLOW.plate * this.closeUp);
     applyHeat(this.element, this.heat, GLOW.element * this.closeUp);
     this.halo.set(this.heat * this.closeUp);
     this.halo.points.visible &&= this.open;
