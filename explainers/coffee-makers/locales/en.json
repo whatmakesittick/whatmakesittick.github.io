@@ -34,7 +34,7 @@
   },
   "machines": {
     "moka": "Moka pot",
-    "drip": "Drip coffee maker",
+    "drip": "Drip machine",
     "espresso": "Espresso machine"
   },
   "phaseNotes": {
@@ -51,10 +51,10 @@
       "end": "Last drops"
     },
     "espresso": {
-      "build": "Pump fills the group",
+      "build": "Pump gets going",
       "rise": "Pressure climbs",
       "brew": "Shot flows",
-      "end": "Valve lets go"
+      "end": "Pressure released"
     }
   },
   "controls": {
@@ -74,13 +74,13 @@
       "labels": {
         "name": "Labels",
         "short": "Labels",
-        "hint": "Part labels (L)"
+        "hint": "Show part labels (L)"
       }
     }
   },
   "readouts": {
     "pressure": "Pressure on the coffee",
-    "waterTemp": "Water at the coffee",
+    "waterTemp": "Water temperature",
     "coffee": "Coffee made",
     "brewClock": "Brew time",
     "now": "Now"
@@ -98,7 +98,7 @@
   },
   "pressureChart": {
     "label": "Pressure on the coffee over one brew. Now: moka pot {{moka}} bar, drip machine {{drip}} bar, espresso machine {{espresso}} bar",
-    "axisPressure": "Bar above the air",
+    "axisPressure": "Pressure, bar above the air",
     "axisTime": "One brew, each machine at its own pace"
   },
   "parts": {
@@ -111,10 +111,10 @@
     "mokaGrounds": "Coffee grounds",
     "mokaGasket": "Gasket",
     "mokaFilterPlate": "Filter plate",
-    "mokaColumn": "Column",
+    "mokaColumn": "Central column",
     "mokaTopChamber": "Top chamber",
-    "dripMachine": "Drip coffee maker",
-    "dripReservoir": "Reservoir",
+    "dripMachine": "Drip machine",
+    "dripReservoir": "Water reservoir",
     "dripCheckValve": "One-way valve",
     "dripHeater": "Heater tube",
     "dripThermostat": "Thermostat",
@@ -132,7 +132,7 @@
     "espressoValve": "Three-way valve",
     "espressoGroup": "Group head",
     "espressoShowerScreen": "Shower screen",
-    "espressoBasket": "Basket",
+    "espressoBasket": "Coffee basket",
     "espressoPuck": "Puck",
     "espressoPortafilter": "Portafilter",
     "espressoCup": "Cup"
@@ -147,8 +147,8 @@
       "scaleHigh": "120 °C",
       "vapour": "Water vapour",
       "air": "Trapped air",
-      "total": "Together",
-      "push": "Push above the air"
+      "total": "Both together",
+      "push": "Push above outside air"
     },
     "drip": {
       "powerLabel": "Heater power",
@@ -162,25 +162,25 @@
       "steps": {
         "tank": "1. Tank",
         "pump": "2. Pump",
-        "opv": "3. Valve",
+        "opv": "3. Pressure valve",
         "boiler": "4. Boiler",
-        "valve": "5. Three-way",
-        "group": "6. Group",
+        "valve": "5. Three-way valve",
+        "group": "6. Group head",
         "cup": "7. Cup"
       },
       "captions": {
         "none": "Press a step to follow the water from the tank to the cup.",
-        "tank": "Cold water waits in the tank. In a Gaggia it holds about 2 L, and the tank lifts out for filling.",
-        "pump": "The pump draws water from the tank. A coil moves a small piston about 50 times a second, drawn much slower here. It needs only 48 W.",
-        "opv": "The pump gives far more water than the coffee takes. The over-pressure valve opens above its set pressure and lets the extra run back to the tank.",
-        "boiler": "A small boiler, about 100 ml, heats the water. The brew water is cooler than the boiler's own sensor reads, by 8 to 10 °C in one test, so the model fixes it at 93 °C.",
-        "valve": "While the shot runs, the three-way valve joins the boiler to the group. When the pump stops, it opens the group to a drain tube and the pressure vents.",
-        "group": "The group head holds the portafilter and sprays the water over the coffee through a shower screen, at about 9 bar.",
+        "tank": "Cold water waits in the tank. A Gaggia tank holds about 2 L and lifts out for filling.",
+        "pump": "The pump draws water from the tank. A coil moves a small piston about 50 times a second, drawn far slower here. The pump needs only 48 W.",
+        "opv": "The pump gives far more water than the coffee takes. Above its set pressure, the over-pressure valve opens and lets the extra out. On screen, it runs back to the tank.",
+        "boiler": "A small boiler, about 100 ml, heats the water. In one test, the water at the coffee was 8 to 10 °C cooler than the boiler's sensor read. The screen shows 93 °C.",
+        "valve": "While the shot runs, the three-way valve joins the boiler to the group head. When the pump stops, it opens the group to a drain tube and the pressure vents.",
+        "group": "The group head holds the portafilter, the handle with the coffee. A shower screen sprays the water over the coffee at about 9 bar.",
         "cup": "Coffee runs out of two spouts into the cup. A modern double is about 36 g from 18 g of coffee in about 30 s."
       }
     },
     "puck": {
-      "grindLabel": "Grind size (measured peak)",
+      "grindLabel": "Grind size (most common)",
       "scaleCoarse": "Coarse",
       "scaleFine": "Fine",
       "flow": "Flow",
@@ -189,7 +189,7 @@
       "verdicts": {
         "tooCoarse": "Too fast",
         "good": "In the usual 25 to 32 s",
-        "tooFine": "Too slow, may channel"
+        "tooFine": "Too slow, may flow unevenly"
       }
     },
     "cup": {
@@ -198,7 +198,7 @@
         "pressure": "Push on the coffee",
         "time": "Brew time",
         "ratio": "Coffee to water",
-        "strength": "Dissolved coffee",
+        "strength": "Strength (dissolved coffee)",
         "yield": "Share of the grounds dissolved",
         "caffeine": "Caffeine per serving"
       },
@@ -218,49 +218,49 @@
   "sections": {
     "job": {
       "title": "One job, three machines",
-      "p1": "This is a kitchen counter with three coffee makers, each cut in half so you can see inside. The drip and espresso machines are turned side-on, so their cut faces you. All three do the same job: get hot water through ground coffee. What differs is the push, and the push decides the grind, the brew time and what lands in your cup.",
-      "p2": "The <strong>moka pot</strong> in the middle pushes with warm trapped air and steam in a sealed boiler. The <strong>drip machine</strong> on the left has no pump at all. Steam bubbles lift the water once, and then gravity does the rest. The <strong>espresso machine</strong> on the right uses a pump that pushes at about 9 bar.",
-      "p3": "A <strong>bar</strong> is about the push of the air all around you. The gauge counts the push on top of that. A car tyre holds about 2 bar, so 9 bar is about four times a tyre. The moka pot reaches about 1.5 bar, and the drip machine almost none.",
-      "p4": "The scrubber plays one brew of all three machines at once. The espresso machine needs about half a minute, the moka pot about five minutes and the drip machine a few more. So one spot on the scrubber is the same stage for all three, each on its own clock. The gauge shows the clock of the machine you pick below. Water is tinted by temperature: pale when cold, warm when hot and brown as coffee."
+      "p1": "On this counter stand three coffee makers, each cut open so you can see inside. The drip and espresso machines are turned side-on, so their cut faces you. All three do the same job: they get hot water through ground coffee. What differs is how they push the water, and the push decides the grind, the brew time and what lands in your cup.",
+      "p2": "The <strong>moka pot</strong> in the middle pushes with warm trapped air and some steam inside a sealed boiler. The <strong>drip machine</strong> on the left has no pump at all. Steam bubbles lift the water once, and then gravity does the rest. The <strong>espresso machine</strong> on the right has a pump that pushes at about 9 bar.",
+      "p3": "A <strong>bar</strong> is roughly the push of the air around you. The gauge counts the push on top of that. A car tyre holds about 2 bar, so 9 bar is about four times a tyre. The moka pot reaches about 1.5 bar, and the drip machine almost none.",
+      "p4": "The scrubber plays one brew of all three machines at once. Each machine keeps its own clock, so one spot on the scrubber is the same stage for all three. The espresso machine needs about half a minute, the moka pot about five minutes and the drip machine about eight. Pick a machine and the gauge and labels follow it. Water is tinted by temperature: pale when cold, warm when hot and brown as coffee."
     },
     "moka": {
-      "title": "Trapped air and steam push",
-      "p1": "This is a 3-cup moka pot, cut open, on a small burner. The <strong>boiler</strong> at the bottom holds 150 g of water and about 20 ml of air above it. The water is filled up to the <strong>safety valve</strong>, which doubles as the fill mark and opens if the pressure ever gets too high. The pot is sealed, so that air has nowhere to go.",
-      "p2": "In the water hangs the <strong>funnel</strong>, a basket with 15 g of coffee and a tube that dips into the water. Above it sit a rubber <strong>gasket</strong>, a <strong>filter plate</strong> with tiny holes and the <strong>top chamber</strong>. A thin <strong>column</strong> rises through the middle of the chamber. Water goes up the tube, through the coffee and the plate, and out of the column into the top chamber. Never press the coffee down, because a packed bed holds the water back.",
-      "p3": "Here is the surprise: the water starts to climb at only about 70 °C, long before it boils. What pushes it is mostly warm trapped air. The air heats up and pushes harder, and it is squeezed smaller as water leaves. Steam joins in later, from a gas space that stays cooler than the water. In a measured run on a 400 W burner, the pressure stayed near the outside air for about 200 s, then climbed to about 1.5 bar.",
-      "p4": "The water reaches the grounds hot, but the coffee leaves them cooler: about 62 °C at first and about 97 °C at the end. The temperature row on the gauge shows the water on its way to the grounds. Near the end, the water level falls to the bottom of the tube. Steam and air then rush up it and the pot sputters, which is the bitter end of the brew. Bialetti says to take the pot off the heat when the top chamber is full.",
-      "p5": "Slide the temperature to see how much push warm gas could give. It is a best case: the widget treats the gas as hot as the water and keeps every drop inside. In the real pot the gas runs cooler, and water starts to leave as soon as the push can lift it, so the pressure stays far lower until the end. At 70 °C the widget already shows almost half a bar, which the real pot never has that early. The model's own guesses are the pressure curve between measured points and the length of the sputter."
+      "title": "Moka pot: warm air and steam push",
+      "p1": "This is a 3-cup moka pot, cut open, on a small 400 W burner. The <strong>boiler</strong> at the bottom holds 150 g of water and about 20 ml of air above it. The water comes up to the <strong>safety valve</strong>, which doubles as the fill mark and opens if the pressure ever gets too high. The pot is sealed, so that air has nowhere to go.",
+      "p2": "Sitting in the water is the <strong>funnel</strong>, a metal basket that holds 15 g of coffee and has a tube dipping into the water. Above it sit a rubber <strong>gasket</strong> that seals the pot, a <strong>filter plate</strong> with tiny holes and the <strong>top chamber</strong>. Water goes up the tube, through the coffee and the plate, and out of the thin <strong>column</strong> in the middle of the top chamber. Never press the coffee down, because a packed bed holds the water back.",
+      "p3": "The water starts to climb at only about 70 °C, long before it boils. Much of the early push comes from warm trapped air: as it heats up, it pushes harder. Once water leaves the boiler, the air has more room and its push fades. Steam, from a gas space cooler than the water, takes over near the end. In a measured run, the pressure stayed near the outside air for about 200 s, then climbed to about 1.5 bar.",
+      "p4": "The coffee leaves the grounds cooler than the water that made it: about 62 °C at first and about 97 °C at the end. The temperature row on the gauge follows the boiler water instead, which passes 100 °C by the end because the pot is sealed. Near the end, the water level drops to the bottom of the tube. Steam and air then rush up it and the pot sputters, which is the bitter last part of the brew. Bialetti says to take the pot off the heat when the top chamber is full.",
+      "p5": "Slide the temperature to see how much push warm gas could give. This is a best case: the widget treats the gas as hot as the water and keeps every drop inside. In a real pot the gas runs cooler, and water starts to leave as soon as the push can lift it, so the pressure stays far lower until the end. At 70 °C the widget already shows almost half a bar, which the real pot never has that early."
     },
     "drip": {
-      "title": "Boiling does the lifting",
-      "p1": "This is a simple drip machine, turned side-on and cut open. Cold water waits in the <strong>reservoir</strong> at the far left, 1.25 L, enough for about ten small cups. Below it, a <strong>one-way valve</strong> lets water out and never back. Under the <strong>hot plate</strong> runs the <strong>heater tube</strong>, a bent aluminium tube with a heating element beside it. From the tube a thin <strong>riser</strong> climbs to the <strong>showerhead</strong>, which sits above the filter basket and the glass <strong>carafe</strong>.",
-      "p2": "Where is the pump? There is none. In the heater tube the water boils, and the steam bubbles shove short slugs of water up the riser. The one-way valve shuts while that happens, so the water cannot flow back to the tank. It works like a small geyser, and the valve is like the one in a bicycle pump.",
-      "p3": "The water boils at the bottom of the tube, but it arrives just under boiling, at about 92 to 96 °C. The showerhead spreads it in drops over the grounds. Nothing pushes it through the coffee. It only weighs on the grounds, about 0.004 bar, so the pressure row on the gauge reads 0.0 for the whole brew. The spurts on screen are drawn slowed down so you can follow them.",
-      "p4": "The heater also keeps the pot warm. In most machines the same tube under the plate does both jobs. A thermostat on the tube guards against running dry, and a one-shot fuse backs it up. A certified machine must keep the coffee at 80 to 85 °C for half an hour. The recipe here is 75 g of coffee for 1.25 L, and the warm-up and last drain times are the model's own.",
-      "p5": "Slide the heater power to see why watts matter. Heating 1 L of water from 20 to 95 °C takes about 87 Wh, so a 1,000 W heater makes about 3 g of hot water a second. That fills a 1.25 L pot in about 6.5 min, and a 1,475 W heater, like a US Moccamaster, in about 4.4 min, inside the 4 to 6 min of a certified machine. This is the best case: all the power goes into the water, while a real machine also warms its case and plate. The slider changes only the numbers, not the machine on the counter."
+      "title": "Drip machine: boiling does the lifting",
+      "p1": "This is a simple drip machine, turned side-on and cut open. Cold water waits in the <strong>reservoir</strong> at the far left, a 1.25 L tank that fills about ten small cups. Below it, a <strong>one-way valve</strong> lets water out and never back. The <strong>heater tube</strong>, a bent aluminium tube with a heating element beside it, runs under the <strong>hot plate</strong>. From there a thin <strong>riser</strong> tube climbs to the <strong>showerhead</strong>, a spray plate above the filter basket and the glass jug, the <strong>carafe</strong>.",
+      "p2": "Where is the pump? There is none. The water boils inside the heater tube, and the steam bubbles shove short slugs of water up the riser. The one-way valve shuts while that happens, so the water cannot flow back to the tank. It works a bit like a small geyser.",
+      "p3": "By the time the water reaches the showerhead it is just under boiling, at about 92 to 96 °C. The showerhead spreads it in drops over the grounds. Nothing pushes it through the coffee: it only weighs on the grounds, with about 0.004 bar, so the pressure row on the gauge reads 0.0 for the whole brew. The spurts on screen are drawn slowed down so you can follow them.",
+      "p4": "The heater also keeps the pot warm. In most machines the same tube under the plate does both jobs. A thermostat on the tube guards against running dry, and a one-shot fuse backs it up. A machine certified by the Specialty Coffee Association must keep the coffee in the carafe at 80 to 85 °C for half an hour. The model brews 75 g of coffee with 1.25 L of water in a 1,000 W machine.",
+      "p5": "Slide the heater power to see why watts matter. At 1,000 W the heater makes about 3 g of hot water a second, so the whole pot takes about 6.5 min. A 1,475 W heater, as in a US Moccamaster, needs about 4.4 min, inside the 4 to 6 min of a certified machine. This is the best case, with all the power going into the water, while a real machine also warms its case and plate. The slider changes only the numbers, not the machine on screen."
     },
     "espresso": {
-      "title": "A pump does the pushing",
-      "p1": "On the right is the espresso machine, cut open and sized like a Gaggia Classic Pro. Cold water waits in the <strong>tank</strong>. The <strong>pump</strong> draws it out with a coil and a small piston. The coil pulls the piston one way and a spring pushes it back, once for every cycle of the mains power. That is 50 strokes a second on 50 Hz power, and the screen draws it far slower.",
-      "p2": "The pump is rated up to 15 bar, but that is the pressure at which it can no longer push any water. At 9 bar it still moves about 255 ml a minute. That is far more than the coffee takes, about 1 to 2 g a second. A spring-loaded <strong>over-pressure valve</strong> opens above its set pressure and lets the extra water run back. It holds the push at about 9 bar.",
-      "p3": "The pump sends the water into a small <strong>boiler</strong> of about 100 ml, hot and ready for the shot. A sensor on the boiler decides when the heater is on. The brew water is cooler than that sensor reads, by 8 to 10 °C in one test. The model fixes the brew water at 93 °C, inside the usual 92 to 95 °C.",
-      "p4": "From the boiler the water goes to the <strong>three-way valve</strong> and the <strong>group head</strong>, where the portafilter locks in. While the shot runs, the valve joins the boiler to the group. When the pump stops, it opens the group to a drain tube instead. The pressure vents with a small puff into the drip tray. That leaves the used coffee damp and firm, not dry.",
-      "p5": "The pressure does not jump. A vibration pump builds it slowly: in one test it reached about 2 bar after 2 seconds. In this model it reaches 9 bar at about 7 seconds, and the ramp and release times are the model's own. Sources trace the figure of 9 bar to the springs of the first lever machines, not to a proven best. Press the steps to follow the water from tank to cup."
+      "title": "Espresso machine: a pump does the pushing",
+      "p1": "On the right is the espresso machine, cut open and sized like a Gaggia Classic Pro. Cold water waits in the <strong>tank</strong>. The <strong>pump</strong> draws it out with a coil and a small piston: the coil pulls the piston one way and a spring pushes it back. That happens once for every cycle of the mains power, so 50 times a second on 50 Hz power. The screen draws it far slower.",
+      "p2": "The pump is rated up to 15 bar, but that is the pressure at which it can no longer push any water. At 9 bar it still moves about 255 ml a minute. That is far more than the coffee takes, about 1 to 2 g a second. So a spring-loaded <strong>over-pressure valve</strong> opens above its set pressure and lets the extra water out. On screen it runs back to the tank, and the valve holds the push at about 9 bar.",
+      "p3": "The pump sends the water into a small <strong>boiler</strong> of about 100 ml, which heats it for the shot. A sensor on the boiler decides when the heater is on. The water that reaches the coffee is cooler than that sensor reads, by 8 to 10 °C in one test. The screen shows it at 93 °C, inside the usual 92 to 95 °C.",
+      "p4": "From the boiler the water goes to the <strong>three-way valve</strong> and the <strong>group head</strong>, where the portafilter, the handle that holds the coffee, locks in. While the shot runs, the valve joins the boiler to the group. When the pump stops, it opens the group to a drain tube instead, and the pressure vents into the drip tray. That leaves the used coffee damp and firm, not dry.",
+      "p5": "The pressure does not jump. A vibration pump builds it slowly: in one test it reached about 2 bar after 2 seconds. On screen it reaches 9 bar at about 7 seconds. Why 9 bar? Sources trace it to the springs of the first lever machines, not to a proven best. Press the steps to follow the water from tank to cup."
     },
     "puck": {
-      "title": "Inside the puck",
-      "p1": "Zoom in under the group head. Water sprays through the <strong>shower screen</strong> onto the <strong>puck</strong>, the coffee pressed flat in the basket. For 18.5 g of coffee the puck is about 14 mm thick. The basket floor is full of tiny holes, and in one common basket they add up to under 2 percent of the floor.",
-      "p2": "The model brews a modern double: 18 g of coffee in and about 36 g out, in about 30 seconds. That is today's specialty practice. The classic Italian shot is smaller, with 7 g of coffee and 25 ml in the cup. On average the coffee flows at about 1.2 g a second. The other two beds feel far less: up to 1.5 bar in the moka pot, and only a shallow pool of water in the drip machine.",
-      "p3": "Here is the surprise: at 9 bar the water leans on the puck with about 2.4 kN. That is the weight of about 240 kg. One bar is 10 newtons on every square centimetre, and a 58 mm basket has about 26 of them. This is a load on the whole portafilter, not on each grain: the pressure falls from 9 bar at the top of the puck to almost nothing at the basket.",
+      "title": "Inside the espresso puck",
+      "p1": "Now look closely under the group head. Water sprays through the <strong>shower screen</strong> onto the <strong>puck</strong>, the coffee pressed flat in the basket. For 18.5 g of coffee the puck is about 14 mm thick. The basket floor is full of tiny holes, which add up to under 2 percent of the floor in one common basket.",
+      "p2": "The model brews a modern double: 18 g of coffee in and about 36 g out, in about 30 seconds. That is today's specialty practice, and the coffee flows at about 1.2 g a second. The classic Italian shot is smaller, with 7 g of coffee and 25 ml in the cup. The other two beds feel far less: up to 1.5 bar in the moka pot, and only a shallow pool of water in the drip machine.",
+      "p3": "At 9 bar, the water leans on the puck with about 2.4 kN, like the weight of about 240 kg. One bar is 10 newtons on every square centimetre, and a 58 mm basket has about 26 of them. This is a load on the whole portafilter, not on each grain. Inside the puck, the pressure falls from 9 bar at the top to almost nothing at the basket.",
       "p4": "The golden foam on top of an espresso is <strong>crema</strong>. Its gas is carbon dioxide, made when the beans were roasted and trapped inside them. A likely story is that the gas dissolves in the hot water under pressure and foams out when the pressure drops. That idea is still untested, but foam does grow with water pressure. Crema makes up at least a tenth of the drink.",
-      "p5": "The puck has to resist the water, so the grounds are tiny, with a peak near 400 µm for espresso and near 1,000 µm for a filter grind in one lab test. By a textbook rule, half the grain size gives a quarter of the flow. Too fine, and the water flows unevenly and cuts <strong>channels</strong> through the puck. This is a simple model. Real beds swell, pack and channel, but the trend holds: finer grounds, slower shot."
+      "p5": "The puck has to resist the water, so the grounds are tiny. In one lab test, the most common size was near 400 µm (0.4 mm) for espresso and near 1,000 µm (1 mm) for a filter grind. By a textbook rule, half the grain size gives a quarter of the flow. Too fine, and the water flows unevenly and cuts <strong>channels</strong>, thin paths, through the puck. The slider is a simple model: real beds swell, pack and channel, but the trend holds, finer grounds and a slower shot."
     },
     "cup": {
-      "title": "In the cup",
-      "p1": "The push has stopped, and the cups are full: about 90 ml in the moka pot's top chamber, about 1.1 L in the carafe and 36 ml in the espresso cup. Press a machine below to read six facts about its brew. The first is the push, from about 0.004 bar to about 9 bar. Brew times run from 25 to 32 s for a shot to about 7 min for the drip machine. That drip time is for this model's 1,000 W machine and 1.25 L pot, and a certified machine with a stronger heater brews the same pot in 4 to 6 minutes.",
+      "title": "In the cup: three coffees compared",
+      "p1": "The push has stopped and the cups are full: about 90 ml in the moka pot's top chamber, about 1.1 L in the carafe and 36 ml in the espresso cup. Pick a machine to read six facts about its brew. The push runs from almost nothing in the drip machine to about 9 bar in the espresso machine. A shot takes about half a minute, the moka pot about five minutes and the drip machine about eight. A certified drip machine with a stronger heater brews the same pot in 4 to 6 min.",
       "p2": "Strength is how much of the drink is dissolved coffee. A measured espresso holds about 4 to 9 percent and a drip coffee about 1.0 to 1.5 percent, so espresso is roughly 3 to 5 times stronger. The moka pot sits between, at about 2 to 3.5 percent. Strength follows the ratio of coffee to water, and a ratio of 1 : 10 means 1 g of coffee for 10 g of water. The more water for each gram, the weaker the cup.",
-      "p3": "The moka pot pulls the most out of its grounds. In lab tests about 29 to 31 percent of the coffee dissolved, against a guide of 18 to 22 percent for drip and espresso. That guide is a rule of thumb, not a law, and about 30 percent is the most that experiments reach. The drip machine in the same tests dissolved about 19 percent.",
-      "p4": "Per millilitre espresso is much stronger, but per cup, size decides. A big mug of drip, 237 ml, has about 95 mg of caffeine. One espresso shot has about 63 mg and a double about 126 mg, so the mug beats the shot but not the double. A small moka cup has about 50 mg in one study. Europe's food safety agency says up to 400 mg a day from all sources is no concern for adults."
+      "p3": "The moka pot pulls the most out of its grounds. In lab tests about 29 to 31 percent of the coffee dissolved, against about 19 percent for drip. The usual guide of 18 to 22 percent is for drip and espresso. It is a rule of thumb, not a law, and the moka pot sits above it.",
+      "p4": "Per millilitre, espresso is much stronger, but per cup, size decides. A big mug of drip, 237 ml, has about 95 mg of caffeine. One espresso shot has about 63 mg and a double about 126 mg, so the mug beats the shot but not the double. A small moka cup has about 50 mg in one study. Europe's food safety agency says up to 400 mg a day from all sources is no concern for adults."
     }
   }
 }
