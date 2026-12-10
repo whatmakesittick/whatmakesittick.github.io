@@ -1,4 +1,4 @@
-import type { Profile } from '../../geometry/revolve';
+import type { Profile, ProfilePoint } from '../../geometry/revolve';
 
 export const MOKA_SIDES = 8;
 export const ROUND_SIDES = 40;
@@ -240,3 +240,27 @@ export const VALVE_SEAT: Profile = [
   [0.0042, 0.0005],
   [0.0022, 0.0005],
 ];
+
+export const WAIST_SEAM: Profile = [
+  [0.0379, 0.1128],
+  [0.0389, 0.1128],
+  [0.0389, 0.1138],
+  [0.0379, 0.1138],
+];
+
+const THREAD = { inner: 0.0366, depth: 0.0009, line: 0.0004, bottom: 0.114, pitch: 0.001 } as const;
+const THREAD_STEPS = Array.from({ length: 8 }, (_, index) => index);
+
+function threadPoint(step: number, shift: number): ProfilePoint {
+  return [
+    THREAD.inner + (step % 2) * THREAD.depth + shift,
+    THREAD.bottom + (step * THREAD.pitch) / 2,
+  ];
+}
+
+export const WAIST_THREAD: Profile = [
+  ...THREAD_STEPS.map((step) => threadPoint(step, 0)),
+  ...[...THREAD_STEPS].reverse().map((step) => threadPoint(step, -THREAD.line)),
+];
+
+export const COIL_RING = { radius: 0.0505, y: 0.0502 } as const;

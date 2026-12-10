@@ -1,21 +1,25 @@
 import { CylinderGeometry, ExtrudeGeometry, Group, Shape } from 'three';
 import type { BufferGeometry, MeshStandardMaterial, Object3D } from 'three';
-import { clamp, lerp, toRadians } from '@core/math';
+import { FULL_TURN, clamp, lerp, smoothstep, toRadians } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
 import { anchorAt } from '@core/scene/parts';
 import { MOKA_PART_IDS } from '../../../ids';
 import type { AssemblyState, MokaPose, PartId } from '../../../ids';
 import { MACHINE_ORIGINS, MOKA_GEOMETRY, PART_POSITIONS } from '../../../model/layout';
 import { MOKA_FINAL_ML, MOKA_TUBE_END_SHARE } from '../../../model/recipes';
+import { machineSeconds } from '../../../model/timeMap';
 import { levelAtVolume, levelTable } from '../../geometry/levels';
+import type { Vec3 } from '../../geometry/meshBuilder';
 import { halfRing, halfSolid, polygonArea, revolve } from '../../geometry/revolve';
 import type { Profile, RevolveOptions } from '../../geometry/revolve';
 import { effectClock } from '../effects/clock';
+import { HeatHalo, applyHeat } from '../effects/heat';
 import { Grounds } from '../grounds';
 import { Liquid } from '../liquid';
 import { StaticParts, partMaterial } from '../context';
 import type { MachineBuild, PartContext } from '../context';
 import { MokaEffects } from './mokaEffects';
+import { MOKA_FINISHES } from './mokaFinishes';
 import {
   AIR_SPACE,
   BASKET_FLOOR_Y,
@@ -32,6 +36,7 @@ import {
   CHAMBER_INSIDE,
   CHAMBER_OUTSIDE,
   CHAMBER_WALL,
+  COIL_RING,
   COLUMN_CAP,
   COLUMN_COFFEE,
   COLUMN_FILM,
@@ -52,6 +57,8 @@ import {
   TUBE_WATER,
   VALVE_BODY,
   VALVE_SEAT,
+  WAIST_SEAM,
+  WAIST_THREAD,
 } from './profiles';
 
 const FACETED: RevolveOptions = { sides: MOKA_SIDES, facets: true };
@@ -59,13 +66,13 @@ const ROUND: RevolveOptions = { sides: ROUND_SIDES };
 const SMALL_ROUND: RevolveOptions = { sides: 20 };
 const HEX: RevolveOptions = { sides: 6, facets: true };
 const WINDOW_HALF_WIDTH = toRadians(32);
-const RING_GLOW = 1.4;
+const COIL = { gain: 1.15, peak: 0.85, warmS: 60, haloSpots: 18, haloM: 0.034 } as const;
 const PATH_STAGES = 3;
 const NO_LEVEL = -1;
 const FLOW_STRIPES = 0.6;
 
 const VALVE = { angle: toRadians(-45), wallApothem: 0.0397, innerApothem: 0.0366 } as const;
-const HANDLE = { depth: 0.016, bevel: 0.0025, segments: 3 } as const;
+const HANDLE = { depth: 0.016, bevel: 0.003, segments: 4 } as const;
 const SPOUT = { depth: 0.014, bevel: 0.0015 } as const;
 const HINGE = { x: -0.0475, y: 0.1932, radius: 0.0022, length: 0.014 } as const;
 const BURNER_KNOB = { radius: 0.009, depth: 0.012, y: 0.024, z: 0.09 } as const;
@@ -119,6 +126,13 @@ function extrudeCentred(shape: Shape, depth: number, bevel: number): BufferGeome
   });
   geometry.translate(0, 0, -depth / 2);
   return geometry;
+}
+
+function coilSpots(): Vec3[] {
+  return Array.from({ length: COIL.haloSpots }, (_, index) => {
+    const angle = (index / COIL.haloSpots) * FULL_TURN;
+    return [COIL_RING.radius * Math.cos(angle), COIL_RING.y, COIL_RING.radius * Math.sin(angle)];
+  });
 }
 
 function plateGeometry(): BufferGeometry[] {
@@ -190,7 +204,7 @@ class MokaPot implements MachineBuild {
   private topCoffee!: Liquid;
   private grounds!: Grounds;
   private effects!: MokaEffects;
-  private closeUp = 1;
+  private halo!: HeatHalo;
 
   constructor(context: PartContext) {
     this.context = context;
@@ -225,14 +239,16 @@ class MokaPot implements MachineBuild {
       pose.topCoffee > 0 ? levelAtVolume(this.topTable, pose.topCoffee * MOKA_FINAL_ML) : NO_LEVEL,
     );
     this.effects.setState(pose, seconds);
-    this.ring.emissiveIntensity = RING_GLOW * this.closeUp;
+    this.setHeat(COIL.peak * smoothstep(machineSeconds('moka', state.phase), 0, COIL.warmS));
   }
 
   setSection(): void {}
 
-  setCloseUp(factor: number): void {
-    this.closeUp = factor;
-    this.ring.emissiveIntensity = RING_GLOW * factor;
+  setCloseUp(): void {}
+
+  private setHeat(share: number): void {
+    applyHeat(this.ring, share, COIL.gain);
+    this.halo.set(share);
   }
 
   private setPath(pose: MokaPose, boiler: number, seconds: number): void {
@@ -265,20 +281,25 @@ class MokaPot implements MachineBuild {
     );
     parts.flush(this.root);
     this.ring = partMaterial(this.context, 'mokaBurner', 'heaterRing');
+    this.halo = new HeatHalo(this.context, 'mokaBurner', coilSpots(), COIL.haloM);
+    this.root.add(this.halo.points);
   }
 
   private addBody(): void {
     const parts = new StaticParts(this.context);
-    parts.add('mokaBoiler', 'aluminium', revolve(BOILER_OUTSIDE, FACETED));
-    parts.add('mokaBoiler', 'inside', revolve(BOILER_INSIDE, FACETED));
-    parts.add('mokaTopChamber', 'aluminium', revolve(CHAMBER_OUTSIDE, FACETED));
-    parts.add('mokaTopChamber', 'inside', revolve(CHAMBER_INSIDE, FACETED));
-    parts.add('mokaPot', 'aluminium', revolve(LID, FACETED));
-    parts.add('mokaPot', 'aluminium', extrudeCentred(spoutShape(), SPOUT.depth, SPOUT.bevel));
-    parts.add('mokaPot', 'bakelite', revolve(KNOB, FACETED));
+    const { body, cast, bakelite } = MOKA_FINISHES;
+    parts.add('mokaBoiler', body, revolve(BOILER_OUTSIDE, FACETED));
+    parts.add('mokaBoiler', cast, revolve(BOILER_INSIDE, FACETED));
+    parts.add('mokaTopChamber', body, revolve(CHAMBER_OUTSIDE, FACETED));
+    parts.add('mokaTopChamber', body, extrudeCentred(spoutShape(), SPOUT.depth, SPOUT.bevel));
+    parts.add('mokaTopChamber', cast, revolve(CHAMBER_INSIDE, FACETED));
+    parts.add('mokaTopChamber', cast, revolve(WAIST_SEAM, { ...FACETED, closed: true }));
+    parts.add('mokaTopChamber', cast, revolve(WAIST_THREAD, { ...FACETED, closed: true }));
+    parts.add('mokaPot', body, revolve(LID, FACETED));
+    parts.add('mokaPot', bakelite, revolve(KNOB, FACETED), 'plain');
     parts.add(
       'mokaPot',
-      'bakelite',
+      bakelite,
       extrudeCentred(handleShape(), HANDLE.depth, HANDLE.bevel),
       'plain',
     );
