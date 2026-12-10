@@ -17,8 +17,8 @@ const SPURT = {
   depth: 0.004,
 } as const;
 
-const PUFF = { count: 10, period: 1, sizeM: 0.011, rise: 0.026, alpha: 0.55 } as const;
-const WISP = { count: 8, period: 2, sizeM: 0.024, rise: 0.06, drift: 0.012, alpha: 0.45 } as const;
+const PUFF = { count: 10, period: 1, sizeM: 0.018, rise: 0.026, alpha: 0.4 } as const;
+const WISP = { count: 12, period: 2, sizeM: 0.05, rise: 0.07, drift: 0.016, alpha: 0.28 } as const;
 const WISP_SOURCES = [
   [0.057, 0.194],
   [0.03, 0.2],

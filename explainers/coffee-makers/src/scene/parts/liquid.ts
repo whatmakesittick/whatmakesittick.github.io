@@ -36,7 +36,10 @@ export interface LiquidSpec {
 const NO_LIMIT = 10;
 const NO_FLOOR = -10;
 const FLOW_STRIPES_PER_M = 260;
-const GAS_OPACITY = { rest: 0.12, full: 0.42 } as const;
+const DEPTH_SHADE = { reachM: 0.05, amount: 0.3 } as const;
+const TINT_SATURATION = 3.6;
+const MENISCUS = { bandM: 0.0007, gain: 1.3 } as const;
+const GAS_OPACITY = { rest: 0.06, full: 0.3 } as const;
 const GAS_FINISH = {
   color: THEME.steam,
   roughness: 0.4,
@@ -70,8 +73,13 @@ if (vLiquidY > uLevel || vLiquidY < uFloor) discard;
 
 const FRAGMENT_COLOR = /* glsl */ `
 diffuseColor.rgb *= mix(vec3(1.0), uTintRatio, uTint);
+vec3 tintGrey = vec3(dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)));
+diffuseColor.rgb = max(mix(tintGrey, diffuseColor.rgb, 1.0 + ${TINT_SATURATION.toFixed(2)} * uTint * (1.0 - uTint)), 0.0);
 float flowBand = 0.5 + 0.5 * sin(6.2831853 * (vLiquidY * ${FLOW_STRIPES_PER_M.toFixed(1)} - uFlowTime));
 diffuseColor.rgb *= 1.0 + uFlow * (flowBand - 0.5);
+float liquidDepth = uLevel - vLiquidY;
+diffuseColor.rgb *= 1.0 - ${DEPTH_SHADE.amount.toFixed(2)} * clamp(liquidDepth / ${DEPTH_SHADE.reachM.toFixed(3)}, 0.0, 1.0);
+diffuseColor.rgb *= liquidDepth < ${MENISCUS.bandM.toFixed(4)} ? ${MENISCUS.gain.toFixed(2)} : 1.0;
 `;
 
 const FRAGMENT_SURFACE = /* glsl */ `

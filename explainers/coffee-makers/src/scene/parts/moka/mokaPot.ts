@@ -25,6 +25,7 @@ import {
   BOILER_OUTSIDE,
   BOILER_WATER,
   BURNER_BODY,
+  BURNER_COIL,
   BURNER_PLATE,
   BURNER_TRIM,
   CHAMBER_FLOOR_Y,
@@ -58,7 +59,7 @@ const ROUND: RevolveOptions = { sides: ROUND_SIDES };
 const SMALL_ROUND: RevolveOptions = { sides: 20 };
 const HEX: RevolveOptions = { sides: 6, facets: true };
 const WINDOW_HALF_WIDTH = toRadians(32);
-const RING_GLOW = 0.45;
+const RING_GLOW = 1.4;
 const PATH_STAGES = 3;
 const NO_LEVEL = -1;
 const FLOW_STRIPES = 0.6;
@@ -255,7 +256,13 @@ class MokaPot implements MachineBuild {
       .rotateX(Math.PI / 2)
       .translate(0, BURNER_KNOB.y, BURNER_KNOB.z);
     parts.add('mokaBurner', 'bakelite', knob, 'plain');
-    parts.add('mokaBurner', 'heaterRing', revolve(BURNER_PLATE, ROUND), 'plain');
+    parts.add('mokaBurner', 'burner', revolve(BURNER_PLATE, ROUND), 'plain');
+    parts.add(
+      'mokaBurner',
+      'heaterRing',
+      revolve(BURNER_COIL, { ...ROUND, closed: true }),
+      'plain',
+    );
     parts.flush(this.root);
     this.ring = partMaterial(this.context, 'mokaBurner', 'heaterRing');
   }
