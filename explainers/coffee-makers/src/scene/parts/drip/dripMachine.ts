@@ -306,26 +306,27 @@ class DripMachine implements MachineBuild {
   }
 
   private sideFrame(): BufferGeometry[] {
-    const { half, frame, proud } = SIDE_WINDOW;
+    const { z, frame, proud } = SIDE_WINDOW;
     const x = [FACE_X - proud - PANE_DEPTH, FACE_X];
     const [bottom, top] = SIDE_Y;
-    const across = [-half - frame, half + frame];
+    const across = [z[0] - frame, z[1] + frame];
     return [
       boxOf(x, [bottom - frame, bottom], across),
       boxOf(x, [top, top + frame], across),
-      ...[-1, 1].map((sign) => boxOf(x, SIDE_Y, [sign * half, sign * (half + frame)])),
+      boxOf(x, SIDE_Y, [across[0], z[0]]),
+      boxOf(x, SIDE_Y, [z[1], across[1]]),
     ];
   }
 
   private panes(): BufferGeometry[] {
     const depth = HOUSING.halfWidth - HOUSING.wall / 2;
-    const { half, proud } = SIDE_WINDOW;
+    const { z, proud } = SIDE_WINDOW;
     return [
       boxOf(bounds(WINDOW, 0, 0.001), bounds(WINDOW, 1, 0.001), [
         depth - PANE_DEPTH / 2,
         depth + PANE_DEPTH / 2,
       ]),
-      boxOf([FACE_X - proud, FACE_X - proud + PANE_DEPTH], SIDE_Y, [-half, half]),
+      boxOf([FACE_X - proud, FACE_X - proud + PANE_DEPTH], SIDE_Y, z),
     ];
   }
 
@@ -353,7 +354,7 @@ class DripMachine implements MachineBuild {
   private addLevelTicks(): void {
     const face = HOUSING.halfWidth - HOUSING.wall / 2 + PANE_DEPTH / 2;
     const left = bounds(WINDOW, 0, 0)[0] + MARK.width / 4;
-    const side = -SIDE_WINDOW.half - SIDE_WINDOW.frame;
+    const side = SIDE_WINDOW.z[0] - SIDE_WINDOW.frame;
     const ticks = MARK.ml.flatMap((ml, index) => {
       const y = [0, MARK.height].map(
         (lift) => reservoir.y[0] + ml / ML_PER_CUBIC_METRE / RESERVOIR_AREA + lift,
@@ -473,8 +474,8 @@ class DripMachine implements MachineBuild {
     this.coldWater = this.liquid(
       'dripReservoir',
       'water',
-      merged(this.reservoirBox(TICK.front - TICK.depth - WATER_GAP), ...this.inletWater(0)),
-      merged(this.reservoirBox(reservoir.z[1]), ...this.inletWater(SIDE_WINDOW.half)),
+      merged(this.reservoirBox(TICK.front - TICK.depth - WATER_GAP), ...this.inletWater()),
+      merged(this.reservoirBox(reservoir.z[1]), ...this.inletWater()),
     );
     this.heaterWater = this.liquid(
       'dripHeater',
@@ -548,15 +549,12 @@ class DripMachine implements MachineBuild {
     );
   }
 
-  private inletWater(sideFront: number): BufferGeometry[] {
-    const side = boxOf([FACE_X - SIDE_WINDOW.proud + PANE_DEPTH, FACE_X], SIDE_Y, [
-      -SIDE_WINDOW.half,
-      sideFront,
-    ]);
+  private inletWater(): BufferGeometry[] {
+    const { z, proud } = SIDE_WINDOW;
     return [
       halfSolid(VALVE_WATER, SMALL).translate(VALVE_X, 0, 0),
       tube(this.hose, HOSE.water, HOSE_SEGMENTS),
-      side,
+      boxOf([FACE_X - proud + PANE_DEPTH, FACE_X], SIDE_Y, z),
     ];
   }
 }
