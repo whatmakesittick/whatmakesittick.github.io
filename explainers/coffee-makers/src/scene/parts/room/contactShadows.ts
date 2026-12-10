@@ -1,4 +1,4 @@
-import { Float32BufferAttribute, MeshBasicMaterial, PlaneGeometry } from 'three';
+import { MeshBasicMaterial, PlaneGeometry } from 'three';
 import type { BufferGeometry, Mesh } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import {
@@ -13,117 +13,98 @@ import { applyCut } from '../cut';
 import { registered, trackedMesh } from '../context';
 import type { PartContext } from '../context';
 import { SHADOW_PAINT, paintShadow, paintedTexture } from './canvasTexture';
+import { ROOM_LOOK } from './roomLook';
 
-export interface ContactSpot {
-  readonly x: number;
-  readonly z: number;
-  readonly width: number;
-  readonly depth: number;
-  readonly height: number;
-}
-
-export interface ShadowLayer {
-  readonly blur: number;
-  readonly opacity: number;
-  readonly lean: number;
-}
+export type ContactSpot = readonly [
+  x: number,
+  z: number,
+  width: number,
+  depth: number,
+  height: number,
+  round?: boolean,
+];
+type Span = readonly number[];
+export type ShadowLayer = readonly [blur: number, opacity: number, lean: number];
 
 const SLICE_UV = [0, 0.5, 0.5, 1] as const;
-const SLICE_HALF = 0.5;
 const SHADOW_PX = 128;
 const GRID = 3;
-const RGBA = 4;
 const LIFT_M = 0.0004;
-const RING_BEADS = 28;
+const BEADS = 28;
 const BEAD_M = 0.012;
 const [lightX, lightY, lightZ] = COFFEE_LIGHTS.key.direction;
 
 function slices(centre: number, size: number, blur: number): number[] {
-  const reach = (blur * SLICE_HALF) / SHADOW_PAINT.blur;
-  const outer = (reach * SHADOW_PAINT.inset) / SLICE_HALF;
+  const reach = blur / SHADOW_PAINT.blur / 2;
+  const outer = 2 * reach * SHADOW_PAINT.inset;
   const half = size / 2;
   const inner = Math.min(reach - outer, half);
-  return [-half - outer, -half + inner, half - inner, half + outer].map((at) => centre + at);
+  return [-half - outer, inner - half, half - inner, half + outer].map((at) => centre + at);
 }
 
-function slicedSpot(spot: ContactSpot, layer: ShadowLayer): BufferGeometry {
-  const shift = spot.height * layer.lean;
-  const xs = slices(spot.x - (shift * lightX) / lightY, spot.width, layer.blur);
-  const zs = slices(spot.z - (shift * lightZ) / lightY, spot.depth, layer.blur);
+function spotGeometry(spot: ContactSpot, [blur, , lean]: ShadowLayer): BufferGeometry {
+  const [x, z, width, depth, height] = spot;
+  const shift = (height * lean) / lightY;
+  const xs = slices(x - shift * lightX, width, blur);
+  const zs = slices(z - shift * lightZ, depth, blur);
   const geometry = new PlaneGeometry(1, 1, GRID, GRID).rotateX(-Math.PI / 2);
-  const position = geometry.getAttribute('position');
-  const uv = geometry.getAttribute('uv');
-  for (let row = 0; row <= GRID; row += 1) {
-    for (let column = 0; column <= GRID; column += 1) {
-      const at = row * (GRID + 1) + column;
-      position.setXYZ(at, xs[column], LIFT_M, zs[row]);
-      uv.setXY(at, SLICE_UV[column], SLICE_UV[row]);
-    }
+  const { position, uv } = geometry.attributes;
+  for (let at = 0; at < position.count; at += 1) {
+    const [row, column] = [Math.floor(at / (GRID + 1)), at % (GRID + 1)];
+    position.setXYZ(at, xs[column], LIFT_M, zs[row]);
+    uv.setXY(at, SLICE_UV[column], SLICE_UV[row]);
   }
-  const alpha = new Float32Array(position.count * RGBA).fill(1);
-  for (let at = 0; at < position.count; at += 1) alpha[at * RGBA + RGBA - 1] = layer.opacity;
-  geometry.setAttribute('color', new Float32BufferAttribute(alpha, RGBA));
   return geometry;
 }
 
-function box(minX: number, maxX: number, depth: number, height: number): ContactSpot {
-  return { x: (minX + maxX) / 2, z: 0, width: maxX - minX, depth, height };
-}
-
-export interface SpotSet {
-  readonly wide: readonly ContactSpot[];
-  readonly tight: readonly ContactSpot[];
-}
-
-export function ringSpots(x: number, z: number, diameter: number, height: number): ContactSpot[] {
-  const radius = (diameter - BEAD_M) / 2;
-  return Array.from({ length: RING_BEADS }, (_, bead) => {
-    const angle = (bead / RING_BEADS) * Math.PI * 2;
-    const at = { x: x + Math.cos(angle) * radius, z: z + Math.sin(angle) * radius };
-    return { ...at, width: BEAD_M, depth: BEAD_M, height };
+function beads([x, z, size, , height]: ContactSpot): ContactSpot[] {
+  const radius = (size - BEAD_M) / 2;
+  return Array.from({ length: BEADS }, (_, bead) => {
+    const angle = (bead / BEADS) * Math.PI * 2;
+    return [x + Math.cos(angle) * radius, z + Math.sin(angle) * radius, BEAD_M, BEAD_M, height];
   });
 }
 
-export function machineSpots(): SpotSet {
-  const drip = worldFootprint('drip');
+export function spanSpot([x0, x1]: Span, [z0, z1]: Span, height: number, round = false) {
+  return [(x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0, height, round] as const;
+}
+
+export function machineSpots(): ContactSpot[] {
+  const [drip, espresso, moka] = (['drip', 'espresso', 'moka'] as const).map(worldFootprint);
   const { footprint, dripTray } = ESPRESSO_GEOMETRY;
-  const espresso = MACHINE_ORIGINS.espresso;
-  const moka = MACHINE_ORIGINS.moka;
-  const { diameter } = MOKA_GEOMETRY.burner;
-  const bases = [
-    box(drip.x[0], drip.x[1], drip.z[1] - drip.z[0], drip.y[1]),
-    box(
-      espresso + dripTray.x[0],
-      espresso + footprint.depth / 2,
-      footprint.width,
-      footprint.height,
+  const origin = MACHINE_ORIGINS.espresso;
+  const burner = MOKA_GEOMETRY.burner.diameter / 2;
+  return [
+    spanSpot(drip.x, drip.z, drip.y[1]),
+    spanSpot([origin + dripTray.x[0], origin + footprint.depth / 2], espresso.z, espresso.y[1]),
+    spanSpot(
+      [-burner, burner].map((at) => at + MACHINE_ORIGINS.moka),
+      moka.z,
+      moka.y[1],
+      true,
     ),
   ];
-  const burner = box(moka - diameter / 2, moka + diameter / 2, diameter, MOKA_GEOMETRY.knobTopY);
-  return {
-    wide: [...bases, burner],
-    tight: [...bases, ...ringSpots(moka, 0, diameter, burner.height)],
-  };
 }
 
-export function contactShadows(
-  context: PartContext,
-  spots: readonly (readonly [ContactSpot, ShadowLayer])[],
-): Mesh {
+export function contactShadows(context: PartContext, spots: readonly ContactSpot[]): Mesh[] {
   const alphaMap = context.tracker.track(paintedTexture(SHADOW_PX, paintShadow, [1, 1], false));
-  const material = new MeshBasicMaterial({
-    color: 0x000000,
-    alphaMap,
-    vertexColors: true,
-    transparent: true,
-    depthWrite: false,
+  const tight = spots.flatMap((spot) => (spot[5] ? beads(spot) : [spot]));
+  const layers = [
+    [spots, ROOM_LOOK.wideShadow],
+    [tight, ROOM_LOOK.tightShadow],
+  ] as const;
+  return layers.map(([layerSpots, layer]) => {
+    const material = new MeshBasicMaterial({
+      color: 0,
+      alphaMap,
+      transparent: true,
+      depthWrite: false,
+    });
+    material.opacity = layer[1];
+    applyCut(registered(context, UNDIMMED_GROUP, material), 'clip');
+    const geometry = mergeGeometries(layerSpots.map((spot) => spotGeometry(spot, layer)));
+    const mesh = trackedMesh(context, geometry, material);
+    mesh.renderOrder = -1;
+    return mesh;
   });
-  applyCut(registered(context, UNDIMMED_GROUP, material), 'clip');
-  const mesh = trackedMesh(
-    context,
-    mergeGeometries(spots.map(([spot, layer]) => slicedSpot(spot, layer))),
-    material,
-  );
-  mesh.renderOrder = -1;
-  return mesh;
 }
