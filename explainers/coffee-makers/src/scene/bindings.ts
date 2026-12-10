@@ -1,6 +1,5 @@
 import { bindPresets, createLabelVisibility } from '@core/scene/presetBinder';
 import type { LabelPolicy, PresetTargets, SceneLabelVisibility } from '@core/scene/presetBinder';
-import type { AssemblyState } from '../ids';
 import { PRESETS, assemblyStateOf, focusParts, labelsFor } from '../state';
 import type { CoffeeStore, CoffeeStoreState, Preset } from '../state';
 import type { CoffeeController } from './controller';
@@ -8,23 +7,6 @@ import type { CoffeeController } from './controller';
 export interface SceneTargets extends PresetTargets {
   coffee: Pick<CoffeeController, 'build' | 'setState' | 'views'>;
   labelVisibility: LabelPolicy;
-}
-
-export class DoubleBufferedAssemblyState {
-  private heldByAssembly: AssemblyState;
-  private free: AssemblyState;
-
-  constructor(source: CoffeeStoreState) {
-    this.heldByAssembly = assemblyStateOf(source);
-    this.free = assemblyStateOf(source);
-  }
-
-  handOver(state: CoffeeStoreState): AssemblyState {
-    const next = Object.assign(this.free, assemblyStateOf(state));
-    this.free = this.heldByAssembly;
-    this.heldByAssembly = next;
-    return next;
-  }
 }
 
 type LabelShell = Parameters<typeof createLabelVisibility>[0];
@@ -65,11 +47,10 @@ export function createMachineLabels(
 
 export async function bindStore(store: CoffeeStore, targets: SceneTargets): Promise<() => void> {
   const { coffee, labelVisibility, highlighter } = targets;
-  const assemblyState = new DoubleBufferedAssemblyState(store.getState());
-  const push = (state: CoffeeStoreState) => coffee.setState(assemblyState.handOver(state));
+  const push = (state: CoffeeStoreState) => coffee.setState(assemblyStateOf(state));
   const highlight = (state: CoffeeStoreState) =>
     highlighter.setHighlight(focusParts(PRESETS[state.preset], state));
-  await coffee.build(assemblyState.handOver(store.getState()));
+  await coffee.build(assemblyStateOf(store.getState()));
   push(store.getState());
   const unsubscribers = [
     store.subscribe(push),

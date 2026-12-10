@@ -1,30 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
 import { MACHINE_NAME_PARTS } from '../ids';
 import type { PartId } from '../ids';
-import { posesAt } from '../model/brew';
 import { createCoffeeStore } from '../state';
-import { DoubleBufferedAssemblyState, machineLabelPolicy } from './bindings';
+import { machineLabelPolicy } from './bindings';
 
 function fakeInner() {
   return { setWanted: vi.fn(), dispose: vi.fn() };
 }
 
 const SHARED: readonly PartId[] = ['mokaBoiler', 'dripHeater', 'espressoPump'];
-
-describe('DoubleBufferedAssemblyState', () => {
-  it('hands over alternating objects carrying the machine and phase', () => {
-    const store = createCoffeeStore({ phase: 100 });
-    const buffers = new DoubleBufferedAssemblyState(store.getState());
-    const first = buffers.handOver({ ...store.getState(), machine: 'drip', phase: 200 });
-    const second = buffers.handOver({ ...store.getState(), machine: 'espresso', phase: 300 });
-    const third = buffers.handOver({ ...store.getState(), machine: 'moka', phase: 400 });
-    expect(second).not.toBe(first);
-    expect(third).toBe(first);
-    expect([first.machine, first.phase]).toEqual(['moka', 400]);
-    expect([second.machine, second.phase]).toEqual(['espresso', 300]);
-    expect(second.espresso).toEqual(posesAt(300).espresso);
-  });
-});
 
 describe('machineLabelPolicy', () => {
   it('passes only the chosen machine parts and the machine names', () => {
