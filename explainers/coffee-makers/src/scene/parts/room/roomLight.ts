@@ -3,7 +3,7 @@ import type { Material, WebGLProgramParametersWithUniforms } from 'three';
 import { chainShaderPatch } from '@core/scene/shaderPatch';
 import { COUNTER } from '../../../model/layout';
 import { inject } from '../shaderChunks';
-import { ROOM_LOOK } from './roomLook';
+import { FLOOR_Y, ROOM_LOOK, RUN } from './roomLook';
 
 export type RoomLightLook = readonly [
   window: string,
@@ -16,7 +16,7 @@ export type RoomLightLook = readonly [
 const SUN = new Vector3(-0.62, 0.62, 0.48).normalize();
 const WINDOW = { x: -1.2, z: [0.3, 0.72], y: [1.25, 1.95], bar: 0.012 } as const;
 const SOFT = { base: 0.004, growth: 0.012 } as const;
-const REACH = { corner: 0.05, lip: 0.025 } as const;
+const REACH = { corner: 0.05, lip: 0.025, base: 0.12 } as const;
 const FALL = { centreY: 0.15, squash: 1.6, near: 0.35, far: 1.15 } as const;
 const [windowColour, gain, corner, lip, falloff] = ROOM_LOOK.light;
 
@@ -43,11 +43,14 @@ float roomWindow(vec3 p) {
     * smoothstep(${glsl(WINDOW.bar)}, ${glsl(WINDOW.bar)} + soft, min(bar.x, bar.y));
 }
 float roomShade(vec3 p) {
-  float nook = max(p.y - ${glsl(COUNTER.topY)}, 0.0) + max(p.z - ${glsl(COUNTER.wallZ)}, 0.0);
+  float worktop = max(p.y - ${glsl(COUNTER.topY)}, 0.0) + max(abs(p.x) - ${glsl(COUNTER.x[1])}, 0.0);
+  float nook = min(worktop, p.y - ${glsl(FLOOR_Y)}) + max(p.z - ${glsl(COUNTER.wallZ)}, 0.0);
   float under = ${glsl(COUNTER.topY - COUNTER.thickness)} - p.y;
+  vec2 rim = max(abs(p.xz - vec2(0.0, ${glsl((COUNTER.wallZ + RUN.front) / 2)})) - vec2(${glsl(RUN.half, (RUN.front - COUNTER.wallZ) / 2)}), 0.0);
   vec3 away = vec3(p.x, (p.y - ${glsl(FALL.centreY)}) * ${glsl(FALL.squash)}, p.z);
   return (1.0 - ${glsl(corner)} * exp(-nook / ${glsl(REACH.corner)}))
     * (1.0 - ${glsl(lip)} * step(0.0, under) * exp(-max(under, 0.0) / ${glsl(REACH.lip)}))
+    * (1.0 - ${glsl(corner)} * step(p.y, ${glsl(FLOOR_Y + REACH.lip)}) * exp(-length(rim) / ${glsl(REACH.base)}))
     * (1.0 - ${glsl(falloff)} * smoothstep(${glsl(FALL.near)}, ${glsl(FALL.far)}, length(away)));
 }
 `;

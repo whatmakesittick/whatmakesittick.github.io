@@ -1,88 +1,160 @@
-import { Group } from 'three';
+import { Group, PlaneGeometry } from 'three';
 import type { BufferGeometry } from 'three';
 import { box } from '@core/scene/geometry/box';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import type { MaterialFinish } from '@core/scene/materials';
 import { COUNTER } from '../../../model/layout';
+import { FINISHES } from '../../finishes';
 import { StaticParts, partMaterial } from '../context';
 import type { PartContext } from '../context';
 import { paintedTexture, stonePainter, tilePainter } from './canvasTexture';
+import type { Painter } from './canvasTexture';
 import { contactShadows, machineSpots } from './contactShadows';
 import { addProps, propSpots } from './props';
 import { withRoomLight } from './roomLight';
-import { ROOM_LOOK } from './roomLook';
+import { FLOOR_Y, ROOM_LOOK, RUN } from './roomLook';
 
-type Span = readonly number[];
+type Box = readonly [x0: number, x1: number, y0: number, y1: number, z0: number, z1: number];
+type Sheen = Pick<MaterialFinish, 'roughness' | 'envMapIntensity'>;
 
 const STONE_PX = [1024, 512] as const;
 const TILE_PX = 512;
-const TILE_SPAN_M = 0.3;
-const TILE_PROUD = 0.006;
-const WALL_DEPTH = 0.04;
+const TILE_M = 0.3;
+const FLOOR_TILE_M = 1.2;
+const BAND_M = 0.6;
+const PLANE_M = 16;
+const TILE_PROUD = 0.002;
+const BEVEL = 0.004;
 const WHITE = '#ffffff';
-const CABINET = { depth: 0.02, topGap: 0.002, doors: 4, seam: 0.003, seamDepth: 0.002 } as const;
-const HANDLE = { width: 0.12, height: 0.012, depth: 0.014, below: 0.06 } as const;
-const [LEFT, RIGHT] = COUNTER.x;
+const KICK = { height: 0.1, depth: 0.06 } as const;
+const HANDLE = { width: 0.16, height: 0.01, depth: 0.014, below: 0.035 } as const;
+const UNITS = [
+  [0.22, 0.78],
+  [0.22, 0.34, 0.44],
+  [0.22, 0.34, 0.44],
+  [0.22, 0.78],
+];
+const FLOOR_SHEEN = { roughness: 0.8, envMapIntensity: 0.3 } as const;
+const TOP = COUNTER.topY - COUNTER.thickness;
+const LENGTH = COUNTER.x[1] - COUNTER.x[0];
+const { wallZ } = COUNTER;
 
-function slab(x: Span, y: Span, z: Span): BufferGeometry {
-  return box({ minX: x[0], maxX: x[1], minY: y[0], maxY: y[1], minZ: z[0], maxZ: z[1] });
+function slab([x0, x1, y0, y1, z0, z1]: Box): BufferGeometry {
+  return box({ minX: x0, maxX: x1, minY: y0, maxY: y1, minZ: z0, maxZ: z1 });
 }
 
-function around(centre: number, size: number): Span {
-  return [centre - size / 2, centre + size / 2];
+function cabinetRun(): Record<'fronts' | 'body' | 'handles', Box[]> {
+  const { half, front, panel, gap } = RUN;
+  const [inner, base, door] = [half - panel, FLOOR_Y + KICK.height, front - panel];
+  const fronts: Box[] = [
+    [-half, -inner, FLOOR_Y, TOP, wallZ, front],
+    [inner, half, FLOOR_Y, TOP, wallZ, front],
+  ];
+  const body: Box[] = [
+    [-inner, inner, base, TOP, wallZ, door],
+    [-inner, inner, FLOOR_Y, base, wallZ, front - KICK.depth],
+  ];
+  const handles: Box[] = [];
+  const width = (2 * inner) / UNITS.length;
+  UNITS.forEach((shares, unit) => {
+    const [left, centre] = [unit * width - inner, (unit + 0.5) * width - inner];
+    let top = TOP;
+    shares.forEach((share) => {
+      const bottom = top - share * (TOP - base);
+      fronts.push([left + gap, left + width - gap, bottom + gap, top - gap, door, front]);
+      const y = top - HANDLE.below;
+      const grip = [centre - HANDLE.width / 2, centre + HANDLE.width / 2] as const;
+      handles.push([...grip, y - HANDLE.height, y, front, front + HANDLE.depth]);
+      top = bottom;
+    });
+  });
+  return { fronts, body, handles };
 }
 
-function lit(context: PartContext, finish: MaterialFinish): MaterialFinish {
+function worktop(): BufferGeometry[] {
+  const [[x0, x1], [z0, z1], top] = [COUNTER.x, COUNTER.z, COUNTER.topY];
+  const [edge, slope] = [top - BEVEL / 2, BEVEL * Math.SQRT2];
+  return [
+    slab([x0, x1, TOP, top - BEVEL, z0, z1]),
+    slab([x0 + BEVEL, x1 - BEVEL, top - BEVEL, top, z0, z1 - BEVEL]),
+    new PlaneGeometry(x1 - x0, slope).rotateX(-Math.PI / 4).translate(0, edge, z1 - BEVEL / 2),
+    ...[x0, x1].map((x) =>
+      new PlaneGeometry(slope, z1 - z0)
+        .rotateX(-Math.PI / 2)
+        .rotateZ((Math.sign(x) * -Math.PI) / 4)
+        .translate(x - (Math.sign(x) * BEVEL) / 2, edge, (z0 + z1) / 2),
+    ),
+  ];
+}
+
+function textured(
+  context: PartContext,
+  paint: Painter,
+  size: number | readonly [number, number],
+  repeat: readonly [number, number],
+  sheen: Sheen,
+): MaterialFinish {
+  const map = context.tracker.track(paintedTexture(size, paint, repeat));
+  return { color: WHITE, metalness: 0, ...sheen, map };
+}
+
+function addLit(
+  context: PartContext,
+  parts: StaticParts,
+  finish: MaterialFinish,
+  geometry: BufferGeometry,
+) {
   withRoomLight(partMaterial(context, UNDIMMED_GROUP, finish, 'plain'));
-  return finish;
+  parts.add(UNDIMMED_GROUP, finish, geometry, 'plain');
 }
 
-function cabinetParts(context: PartContext, parts: StaticParts): void {
-  const top = COUNTER.topY - COUNTER.thickness - CABINET.topGap;
-  const front = COUNTER.cabinetZ;
-  const height = [COUNTER.cabinetBottomY, top];
+function furniture(context: PartContext, parts: StaticParts): void {
+  const tiles = [LENGTH / TILE_M, BAND_M / TILE_M] as const;
+  const floorRepeat = PLANE_M / FLOOR_TILE_M;
+  const run = cabinetRun();
+  const stone = textured(
+    context,
+    stonePainter(ROOM_LOOK.stone),
+    STONE_PX,
+    [1, 1],
+    ROOM_LOOK.counter,
+  );
   const cabinet = { color: ROOM_LOOK.cabinet, roughness: 0.6, metalness: 0, envMapIntensity: 0.5 };
-  const seam = { color: ROOM_LOOK.seam, roughness: 0.8, metalness: 0 };
-  const body = slab(COUNTER.x, height, [front - CABINET.depth, front]);
-  parts.add(UNDIMMED_GROUP, lit(context, cabinet), body, 'plain');
-  const width = (RIGHT - LEFT) / CABINET.doors;
-  const handleY = [top - HANDLE.below - HANDLE.height, top - HANDLE.below];
-  for (let door = 0; door < CABINET.doors; door += 1) {
-    const handle = slab(around(LEFT + (door + 0.5) * width, HANDLE.width), handleY, [
-      front,
-      front + HANDLE.depth,
-    ]);
-    parts.add(UNDIMMED_GROUP, 'steel', handle, 'plain');
-    if (door === 0) continue;
-    const gap = around(LEFT + door * width, CABINET.seam);
-    parts.add(UNDIMMED_GROUP, seam, slab(gap, height, [front, front + CABINET.seamDepth]), 'plain');
-  }
-}
-
-function stoneFinish(context: PartContext): MaterialFinish {
-  const map = paintedTexture(STONE_PX, stonePainter(ROOM_LOOK.stone), [1, 1]);
-  return { color: WHITE, metalness: 0, ...ROOM_LOOK.counter, map: context.tracker.track(map) };
-}
-
-function tileFinish(context: PartContext): MaterialFinish {
-  const height = COUNTER.wallTopY - COUNTER.topY;
-  const repeat = [(RIGHT - LEFT) / TILE_SPAN_M, height / TILE_SPAN_M] as const;
-  const map = paintedTexture(TILE_PX, tilePainter(ROOM_LOOK.tile), repeat);
-  return { color: WHITE, metalness: 0, ...ROOM_LOOK.tiles, map: context.tracker.track(map) };
+  const surfaces = [
+    ...worktop().map((part) => [stone, part] as const),
+    [
+      textured(context, tilePainter(ROOM_LOOK.tile), TILE_PX, tiles, ROOM_LOOK.tiles),
+      new PlaneGeometry(LENGTH, BAND_M).translate(0, BAND_M / 2, wallZ + TILE_PROUD),
+    ],
+    [
+      textured(
+        context,
+        tilePainter(ROOM_LOOK.floor),
+        TILE_PX,
+        [floorRepeat, floorRepeat],
+        FLOOR_SHEEN,
+      ),
+      new PlaneGeometry(PLANE_M, PLANE_M)
+        .rotateX(-Math.PI / 2)
+        .translate(0, FLOOR_Y, wallZ + PLANE_M / 2),
+    ],
+    [
+      FINISHES.wall,
+      new PlaneGeometry(PLANE_M, PLANE_M / 2).translate(0, FLOOR_Y + PLANE_M / 4, wallZ),
+    ],
+    ...run.fronts.map((front) => [cabinet, slab(front)] as const),
+  ] as const;
+  surfaces.forEach(([finish, geometry]) => addLit(context, parts, finish, geometry));
+  const shadowGap = { color: ROOM_LOOK.seam, roughness: 0.8, metalness: 0 };
+  run.body.forEach((part) => parts.add(UNDIMMED_GROUP, shadowGap, slab(part), 'plain'));
+  run.handles.forEach((part) => parts.add(UNDIMMED_GROUP, 'steel', slab(part), 'plain'));
 }
 
 export function buildRoom(context: PartContext): Group {
   const root = new Group();
   root.name = 'room';
   const parts = new StaticParts(context);
-  const { topY, wallZ, wallTopY } = COUNTER;
-  const counter = slab(COUNTER.x, [topY - COUNTER.thickness, topY], COUNTER.z);
-  parts.add(UNDIMMED_GROUP, lit(context, stoneFinish(context)), counter, 'plain');
-  const wall = slab(COUNTER.x, [topY, wallTopY], [wallZ - WALL_DEPTH, wallZ]);
-  parts.add(UNDIMMED_GROUP, 'wall', wall, 'plain');
-  const tiles = slab(COUNTER.x, [topY, wallTopY], [wallZ, wallZ + TILE_PROUD]);
-  parts.add(UNDIMMED_GROUP, lit(context, tileFinish(context)), tiles, 'plain');
-  cabinetParts(context, parts);
+  furniture(context, parts);
   addProps(parts);
   parts.flush(root);
   root.add(...contactShadows(context, [...machineSpots(), ...propSpots()]));
