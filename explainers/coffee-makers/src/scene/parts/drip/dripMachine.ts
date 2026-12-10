@@ -1,5 +1,6 @@
-import { CatmullRomCurve3, CylinderGeometry, Group, Vector3 } from 'three';
-import type { BufferGeometry, CurvePath, MeshStandardMaterial, Object3D } from 'three';
+import { CatmullRomCurve3, CylinderGeometry, Group, LineCurve3, Vector3 } from 'three';
+import type { BufferGeometry, Curve, CurvePath, MeshStandardMaterial, Object3D } from 'three';
+import type { MaterialFinish } from '@core/scene/materials';
 import { toRadians } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 import type { Steps } from '@core/scene/pacing';
@@ -10,6 +11,7 @@ import { DRIP_GEOMETRY, MACHINE_ORIGINS, PART_POSITIONS } from '../../../model/l
 import { DRIP_FINAL_ML, DRIP_RECIPE } from '../../../model/recipes';
 import { levelAtVolume, levelTable } from '../../geometry/levels';
 import { mergeGeometries } from '../../geometry/merge';
+import { FINISHES } from '../../finishes';
 import { halfSolid, revolve } from '../../geometry/revolve';
 import type { Profile, RevolveOptions } from '../../geometry/revolve';
 import { bentPath, halfStream, pipeShell, rod } from '../../geometry/sweep';
@@ -70,6 +72,7 @@ import {
   VALVE_PIPE,
   VALVE_WATER,
   VALVE_X,
+  VENTS,
   WINDOW,
 } from './profiles';
 import { hollowSlab } from './slab';
@@ -79,14 +82,19 @@ import { sweepSection, tube } from './sweeps';
 const ROUND: RevolveOptions = { sides: ROUND_SIDES };
 const RING: RevolveOptions = { sides: ROUND_SIDES, closed: true };
 const SMALL: RevolveOptions = { sides: SMALL_SIDES };
-const HEATER_STEPS = 64;
-const PIPE_SEGMENTS = 120;
+const HEATER_STEPS = 48;
+const WATER_STEPS = 32;
+const BEND_SEGMENTS = 8;
+const HOSE_SEGMENTS = 24;
+const LINK_SEGMENTS = 12;
 const LINK_BEND = 0.008;
 const PLATE_GLOW = 0.22;
 const ELEMENT_GLOW = 0.6;
 const NO_LEVEL = -1;
 const STREAM_FLOW_RATE = -20;
 const ML_PER_CUBIC_METRE = 1e6;
+const TANK_FINISH: MaterialFinish = { ...FINISHES.tank, opacity: 0.14 };
+const PLATE_FINISH: MaterialFinish = { ...FINISHES.hotPlate, roughness: 0.55, metalness: 0.35 };
 
 const { reservoir, carafe } = DRIP_GEOMETRY;
 const RESERVOIR_AREA = (reservoir.x[1] - reservoir.x[0]) * (reservoir.z[1] - reservoir.z[0]);
@@ -121,6 +129,7 @@ class DripMachine implements MachineBuild {
   private readonly riser: CurvePath<Vector3> = bentPath(RISER_PATH, RISER.bend);
   private readonly hose = new CatmullRomCurve3(INLET_HOSE.map((point) => new Vector3(...point)));
   private readonly carafeTable = levelTable(CARAFE_WALL, (radius) => Math.PI * radius * radius);
+  private readonly parts: StaticParts;
   private plate!: MeshStandardMaterial;
   private element!: MeshStandardMaterial;
   private coldWater!: Liquid;
@@ -136,6 +145,7 @@ class DripMachine implements MachineBuild {
 
   constructor(context: PartContext) {
     this.context = context;
+    this.parts = new StaticParts(context);
     this.root.name = 'drip';
     this.root.position.x = MACHINE_ORIGINS.drip;
   }
@@ -146,6 +156,9 @@ class DripMachine implements MachineBuild {
     this.addWaterPath();
     yield;
     this.addBrewParts();
+    this.parts.flush(this.root);
+    this.plate = partMaterial(this.context, 'dripHotPlate', PLATE_FINISH, 'shell');
+    this.element = partMaterial(this.context, 'dripHeater', 'heaterRing', 'shell');
     yield;
     this.addLiquids();
     this.effects = new DripEffects(this.context, this.root, this.riser);
@@ -206,7 +219,7 @@ class DripMachine implements MachineBuild {
   }
 
   private addHousing(): void {
-    const parts = new StaticParts(this.context);
+    const { parts } = this;
     const housing = hollowSlab(HOUSING);
     const lid = hollowSlab(LID);
     parts
@@ -221,9 +234,9 @@ class DripMachine implements MachineBuild {
       .add('dripMachine', 'plasticMid', this.rocker())
       .add('dripHeater', 'heaterRing', boxOf(SWITCH.lamp.x, SWITCH.lamp.y, SWITCH.lamp.z));
     this.feet().forEach((foot) => parts.add('dripMachine', 'plasticDark', foot));
-    this.windowPanes().forEach((pane) => parts.add('dripReservoir', 'tank', pane, 'glass'));
+    this.windowPanes().forEach((pane) => parts.add('dripReservoir', TANK_FINISH, pane, 'glass'));
     this.levelMarks().forEach((mark) => parts.add('dripMachine', 'plasticMid', mark));
-    parts.flush(this.root);
+    this.vents().forEach((vent) => parts.add('dripMachine', 'rubber', vent));
   }
 
   private rocker(): BufferGeometry {
@@ -251,47 +264,58 @@ class DripMachine implements MachineBuild {
     const x = bounds(WINDOW, 0, 0.001);
     const y = bounds(WINDOW, 1, 0.001);
     const depth = HOUSING.halfWidth - HOUSING.wall / 2;
-    return [-1, 1].map((sign) =>
-      boxOf(x, y, [sign * depth - PANE_DEPTH / 2, sign * depth + PANE_DEPTH / 2]),
-    );
+    return [boxOf(x, y, [depth - PANE_DEPTH / 2, depth + PANE_DEPTH / 2])];
   }
 
   private levelMarks(): BufferGeometry[] {
     const left = bounds(WINDOW, 0, 0)[0] + MARK.width / 4;
     const face = HOUSING.halfWidth - HOUSING.wall / 2 + PANE_DEPTH / 2;
+    return MARK.ml.map((ml, index) => {
+      const y = reservoir.y[0] + ml / ML_PER_CUBIC_METRE / RESERVOIR_AREA;
+      const width = index === MARK.ml.length - 1 ? MARK.width * MARK.fullScale : MARK.width;
+      return boxOf([left, left + width], [y, y + MARK.height], [face, face + MARK.depth]);
+    });
+  }
+
+  private vents(): BufferGeometry[] {
+    const { x, y, count, height, depth } = VENTS;
+    const side = HOUSING.halfWidth;
     return [-1, 1].flatMap((sign) =>
-      MARK.ml.map((ml, index) => {
-        const y = reservoir.y[0] + ml / ML_PER_CUBIC_METRE / RESERVOIR_AREA;
-        const width = index === MARK.ml.length - 1 ? MARK.width * 1.6 : MARK.width;
-        const z = sign * face;
-        return boxOf([left, left + width], [y, y + MARK.height], [z - 0.0002, z + 0.0002]);
+      Array.from({ length: count }, (_, index) => {
+        const bottom = y[0] + ((y[1] - y[0] - height) * index) / (count - 1);
+        const z = sign > 0 ? [side - depth, side + depth] : [-side - depth, -side + depth];
+        return boxOf(x, [bottom, bottom + height], z);
       }),
     );
   }
 
   private addWaterPath(): void {
-    const parts = new StaticParts(this.context);
+    const { parts } = this;
     const frames = heaterFrames(0, HEATER_LENGTH, HEATER_STEPS);
     parts
       .add('dripHeater', 'aluminium', sweepSection(frames, HEATER_SECTION))
       .add('dripHeater', 'aluminium', sweepSection(frames, HEATER_BORE))
       .add('dripHeater', 'heaterRing', sweepSection(frames, HEATER_ELEMENT))
-      .add('dripHeater', 'aluminium', tube(bentPath(RISER_LINK, LINK_BEND), RISER.outer))
+      .add(
+        'dripHeater',
+        'aluminium',
+        tube(bentPath(RISER_LINK, LINK_BEND), RISER.outer, LINK_SEGMENTS),
+      )
       .add(
         'dripRiser',
-        'aluminium',
-        pipeShell(this.riser, RISER.outer, RISER.inner, { segments: PIPE_SEGMENTS }),
+        'rubber',
+        this.alongRiser((piece, segments) =>
+          pipeShell(piece, RISER.outer, RISER.inner, { segments }),
+        ),
       )
       .add('dripThermostat', 'steel', revolveAt(THERMOSTAT_CUP, THERMOSTAT_X, SMALL))
       .add('dripThermostat', 'steel', revolveAt(THERMOSTAT_DISC, THERMOSTAT_X, SMALL))
       .add('dripCheckValve', 'ceramic', revolveAt(VALVE_BODY, VALVE_X, SMALL))
       .add('dripCheckValve', 'ceramic', this.valvePipe())
       .add('dripCheckValve', 'ceramic', this.valveNipple())
-      .add('dripReservoir', 'tank', tube(this.hose, HOSE.outer), 'glass');
+      .add('dripReservoir', TANK_FINISH, tube(this.hose, HOSE.outer, HOSE_SEGMENTS), 'glass');
     const tank = hollowSlab(TANK);
-    parts.add('dripReservoir', 'tank', merged(tank.outer, tank.inner), 'glass');
-    parts.flush(this.root);
-    this.element = partMaterial(this.context, 'dripHeater', 'heaterRing', 'shell');
+    parts.add('dripReservoir', TANK_FINISH, merged(tank.outer, tank.inner), 'glass');
   }
 
   private valvePipe(): BufferGeometry {
@@ -314,11 +338,11 @@ class DripMachine implements MachineBuild {
   }
 
   private addBrewParts(): void {
-    const parts = new StaticParts(this.context);
+    const { parts } = this;
     const handle = hollowSlab(HANDLE);
     parts
-      .add('dripHotPlate', 'hotPlate', revolveAt(HOT_PLATE, carafe.x, ROUND))
-      .add('dripHotPlate', 'hotPlate', revolveAt(PLATE_RIB, carafe.x, RING))
+      .add('dripHotPlate', PLATE_FINISH, revolveAt(HOT_PLATE, carafe.x, ROUND))
+      .add('dripHotPlate', PLATE_FINISH, revolveAt(PLATE_RIB, carafe.x, RING))
       .add('dripMachine', 'chrome', revolveAt(PLATE_RIM, carafe.x, RING))
       .add('dripBasket', 'plasticDark', revolveAt(BASKET, BASKET_X, RING))
       .add('dripBasket', 'plasticDark', revolveAt(DRIP_STOP, BASKET_X, SMALL))
@@ -328,8 +352,6 @@ class DripMachine implements MachineBuild {
       .add('dripCarafe', 'bakelite', revolveAt(CARAFE_COLLAR, carafe.x, RING))
       .add('dripCarafe', 'bakelite', revolveAt(CARAFE_LID, carafe.x, RING))
       .add('dripCarafe', 'bakelite', merged(handle.outer, handle.inner));
-    parts.flush(this.root);
-    this.plate = partMaterial(this.context, 'dripHotPlate', 'hotPlate', 'shell');
     this.grounds = new Grounds(
       this.context,
       'dripGrounds',
@@ -363,12 +385,12 @@ class DripMachine implements MachineBuild {
     this.heaterWater = this.liquid(
       'dripHeater',
       'water',
-      sweepSection(heaterFrames(0, HEATER_VISIBLE, HEATER_STEPS), HEATER_WATER, true),
+      sweepSection(heaterFrames(0, HEATER_VISIBLE, WATER_STEPS), HEATER_WATER, true),
     );
     this.column = this.liquid(
       'dripRiser',
       'water',
-      halfStream(this.riser, RISER.water, { segments: PIPE_SEGMENTS }),
+      this.alongRiser((piece, segments) => halfStream(piece, RISER.water, { segments })),
     );
     this.pool = this.liquid(
       'dripBasket',
@@ -400,12 +422,25 @@ class DripMachine implements MachineBuild {
     this.hidden.push(this.pool.half, this.stream.half);
   }
 
+  private alongRiser(
+    build: (piece: Curve<Vector3>, segments: number) => BufferGeometry,
+  ): BufferGeometry {
+    return merged(
+      ...this.riser.curves.map((piece) =>
+        build(piece, piece instanceof LineCurve3 ? 1 : BEND_SEGMENTS),
+      ),
+    );
+  }
+
   private reservoirBox(front: number): BufferGeometry {
     return boxOf(reservoir.x, reservoir.y, [reservoir.z[0], front]);
   }
 
   private inletWater(): BufferGeometry[] {
-    return [halfSolid(VALVE_WATER, SMALL).translate(VALVE_X, 0, 0), tube(this.hose, HOSE.water)];
+    return [
+      halfSolid(VALVE_WATER, SMALL).translate(VALVE_X, 0, 0),
+      tube(this.hose, HOSE.water, HOSE_SEGMENTS),
+    ];
   }
 }
 

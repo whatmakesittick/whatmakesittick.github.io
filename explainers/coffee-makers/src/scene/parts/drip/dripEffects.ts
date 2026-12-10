@@ -15,7 +15,7 @@ import { halfCapsule } from './sweeps';
 
 const SPURT_PERIOD = 0.5;
 const STEP_SHARE = 0.45;
-const LIQUID_GLOW = 0.1;
+const LIQUID_GLOW = 0.22;
 const SLUG = { radius: 0.0038, length: 0.022, spacing: 0.052, count: 8, lead: 0.004 } as const;
 const RISE = { spacing: 0.03, count: 10, size: 0.0026, wobble: 0.0008 } as const;
 const HEAT_BUBBLE = {

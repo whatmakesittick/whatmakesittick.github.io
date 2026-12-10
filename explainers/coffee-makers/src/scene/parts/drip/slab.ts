@@ -128,27 +128,25 @@ function flatRows(ring: Ring, halfWidth: number): Row[] {
 export function hollowSlab(spec: SlabSpec): Slab {
   const { outline, halfWidth, wall, bevel } = spec;
   const holes = (spec.windows ?? []).map((window) => roundedRing(window, 0));
+  const holesOn = (sign: number) => (sign > 0 ? holes.map((hole) => hole.points) : []);
   const outer = new MeshBuilder();
   addBand(outer, bevelRows(outline, halfWidth, bevel));
   const capRing = roundedRing(outline, bevel).points;
-  const holePoints = holes.map((hole) => hole.points);
-  [-1, 1].forEach((sign) => {
-    addCap(outer, capRing, holePoints, sign * halfWidth, sign);
-    holes.forEach((hole) => {
-      const rows = [halfWidth, halfWidth - wall].map((depth) => ({
-        ring: hole,
-        z: sign * depth,
-        lateral: 1,
-        depth: 0,
-      }));
-      addBand(outer, rows, -1);
-    });
+  [-1, 1].forEach((sign) => addCap(outer, capRing, holesOn(sign), sign * halfWidth, sign));
+  holes.forEach((hole) => {
+    const rows = [halfWidth, halfWidth - wall].map((z) => ({
+      ring: hole,
+      z,
+      lateral: 1,
+      depth: 0,
+    }));
+    addBand(outer, rows, -1);
   });
   const inner = new MeshBuilder();
   const innerRing = roundedRing(outline, wall);
   addBand(inner, flatRows(innerRing, halfWidth - wall), -1);
   [-1, 1].forEach((sign) =>
-    addCap(inner, innerRing.points, holePoints, sign * (halfWidth - wall), -sign),
+    addCap(inner, innerRing.points, holesOn(sign), sign * (halfWidth - wall), -sign),
   );
   return { outer: outer.build(), inner: inner.build() };
 }

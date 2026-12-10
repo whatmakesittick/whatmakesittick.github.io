@@ -2,11 +2,11 @@ import type { Profile, ProfilePoint } from '../../geometry/revolve';
 import type { Vec3 } from '../../geometry/meshBuilder';
 import type { Outline, SlabSpec } from './slab';
 
-export const ROUND_SIDES = 48;
+export const ROUND_SIDES = 40;
 export const SMALL_SIDES = 20;
 export const PLEATS = 24;
 
-const ARC_STEPS = 8;
+const ARC_STEPS = 6;
 
 function semicircle(centreY: number, radius: number, from: number, to: number): ProfilePoint[] {
   return Array.from({ length: ARC_STEPS + 1 }, (_, step) => {
@@ -84,7 +84,13 @@ export const HANDLE: SlabSpec = {
 
 export const SHELF = { x: [-0.128, -0.032], y: [0.0645, 0.0675], z: 0.118 } as const;
 export const PANE_DEPTH = 0.0008;
-export const MARK = { width: 0.012, height: 0.0012, ml: [250, 500, 750, 1000, 1250] } as const;
+export const MARK = {
+  width: 0.012,
+  height: 0.0012,
+  depth: 0.0003,
+  fullScale: 1.6,
+  ml: [250, 500, 750, 1000, 1250],
+} as const;
 
 export const HOT_PLATE: Profile = [
   [0, 0.0585],
@@ -338,4 +344,11 @@ export const SWITCH = {
   tiltDeg: 8,
 } as const;
 export const TRIM = { x: [0.1295, 0.1315], y: [0.306, 0.314], z: 0.112 } as const;
+export const VENTS = {
+  x: [0.005, 0.105],
+  y: [0.018, 0.044],
+  count: 4,
+  height: 0.0028,
+  depth: 0.0005,
+} as const;
 export const FEET = { radius: 0.009, height: 0.0045, x: 0.105, z: 0.095 } as const;
