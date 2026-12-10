@@ -36,6 +36,7 @@ const START_PRESET: PresetId = 'job';
 const START = PRESETS[START_PRESET];
 export const START_PHASE = START.startAt ?? 0;
 
+const ESPRESSO: MachineId = 'espresso';
 const MACHINE_VIEWS: ReadonlySet<CameraView> = new Set<CameraView>(['machine', 'bed']);
 
 function snap(value: number, { min, max, step }: { min: number; max: number; step: number }) {
@@ -62,7 +63,7 @@ export function createCoffeeStore(
         machine: START.machine,
         setMachine: (machine) => {
           if (!MACHINE_IDS.includes(machine) || machine === get().machine) return;
-          set({ machine });
+          set(machine === ESPRESSO ? { machine } : { machine, pathStep: null });
           if (MACHINE_VIEWS.has(PRESETS[get().preset].camera)) get().resetCamera();
         },
         setBoilerTemp: (tempC) => set({ boilerTempC: snap(tempC, BOILER_TEMP_RANGE) }),

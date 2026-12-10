@@ -74,4 +74,12 @@ describe('coffee store', () => {
     store.getState().applyPreset('espresso');
     expect(store.getState()).toMatchObject({ grindUm: 600, pathStep: 'valve' });
   });
+
+  it('clears the path step when another machine is chosen', () => {
+    const store = createCoffeeStore();
+    store.getState().setMachine('espresso');
+    store.getState().setPathStep('valve');
+    store.getState().setMachine('moka');
+    expect(store.getState().pathStep).toBeNull();
+  });
 });

@@ -20,6 +20,16 @@ describe('chapter actions', () => {
     expect(CHAPTER_ACTIONS.pathStep.current?.(state)).toBe('opv');
   });
 
+  it('clears the step when the pressed step is pressed again', () => {
+    const store = createCoffeeStore({ playing: true });
+    CHAPTER_ACTIONS.pathStep.run?.(store.getState(), 'opv');
+    CHAPTER_ACTIONS.pathStep.run?.(store.getState(), 'opv');
+    expect(store.getState().pathStep).toBeNull();
+    CHAPTER_ACTIONS.pathStep.run?.(store.getState(), 'opv');
+    CHAPTER_ACTIONS.pathStep.run?.(store.getState(), 'pump');
+    expect(store.getState().pathStep).toBe('pump');
+  });
+
   it('reports an empty current value without a path step', () => {
     const store = createCoffeeStore();
     expect(CHAPTER_ACTIONS.pathStep.current?.({ ...store.getState(), pathStep: null })).toBe('');

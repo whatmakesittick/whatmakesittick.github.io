@@ -11,8 +11,10 @@ export const CHAPTER_ACTIONS: Record<ChapterActionId, ChapterAction<CoffeeStoreS
   },
   pathStep: {
     run: (state, value) => {
+      const step = parseOption(value, PATH_STEP_IDS);
+      if (state.pathStep === step) return state.setPathStep(null);
       state.setMachine('espresso');
-      state.setPathStep(parseOption(value, PATH_STEP_IDS));
+      state.setPathStep(step);
       state.pause();
     },
     current: (state) => state.pathStep ?? '',
