@@ -1,5 +1,5 @@
 import { IcosahedronGeometry, InstancedMesh, Matrix4, Quaternion, Vector3 } from 'three';
-import type { BufferGeometry, Material } from 'three';
+import type { BufferGeometry, Material, Object3D } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
 import type { PartId } from '../../../ids';
 import type { FinishName } from '../../finishes';
@@ -11,6 +11,7 @@ const matrix = new Matrix4();
 const position = new Vector3();
 const scale = new Vector3();
 const rotation = new Quaternion();
+const registry = new WeakMap<Object3D, Droplets>();
 
 export function dropletGeometry(): BufferGeometry {
   return new IcosahedronGeometry(1, SPHERE_DETAIL);
@@ -19,6 +20,7 @@ export function dropletGeometry(): BufferGeometry {
 export class Droplets {
   readonly mesh: InstancedMesh;
   private count = 0;
+  private shown = true;
 
   constructor(
     context: PartContext,
@@ -31,6 +33,12 @@ export class Droplets {
     this.mesh = new InstancedMesh(context.tracker.track(geometry), material, capacity);
     this.mesh.count = 0;
     this.mesh.frustumCulled = false;
+    registry.set(this.mesh, this);
+  }
+
+  setShown(shown: boolean): void {
+    this.shown = shown;
+    this.mesh.visible = shown && this.count > 0;
   }
 
   begin(): this {
@@ -48,7 +56,11 @@ export class Droplets {
 
   end(): void {
     this.mesh.count = this.count;
-    this.mesh.visible = this.count > 0;
+    this.mesh.visible = this.shown && this.count > 0;
     this.mesh.instanceMatrix.needsUpdate = true;
   }
+}
+
+export function showDroplets(root: Object3D, shown: boolean): void {
+  root.traverse((object) => registry.get(object)?.setShown(shown));
 }

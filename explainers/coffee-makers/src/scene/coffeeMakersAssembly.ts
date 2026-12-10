@@ -5,11 +5,12 @@ import type { Steps } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
 import type { AssemblyState, MachineId, PartId, RegionId } from '../ids';
 import type { Assembly, AssemblyResources, Compile } from './assembly';
-import { CUT, OPENING } from './constants';
+import { CUT, DETAIL, OPENING } from './constants';
 import { closeUpFactor } from './parts/closeUp';
 import type { MachineBuild, PartContext } from './parts/context';
 import { setCutGlow, setCutShare } from './parts/cut';
 import { buildDrip } from './parts/drip/dripMachine';
+import { showDroplets } from './parts/effects/droplets';
 import { buildEspresso } from './parts/espresso/espressoMachine';
 import { buildMoka } from './parts/moka/mokaPot';
 import { buildRoom } from './parts/room/room';
@@ -53,6 +54,7 @@ class CoffeeMakersAssembly implements Assembly {
   private placed = false;
   private chosen: MachineId = 'moka';
   private closeUp = 1;
+  private readonly detailed = new Map<MachineId, boolean>();
   private opening: Opening | null = wantsOpening() ? new Opening() : null;
 
   constructor(resources: AssemblyResources) {
@@ -141,6 +143,12 @@ class CoffeeMakersAssembly implements Assembly {
   }
 
   private followCamera(camera: Vector3): void {
+    this.machines.forEach(({ id, root }) => {
+      const shown = camera.distanceTo(machineCentre(id)) < DETAIL.farM;
+      if (this.detailed.get(id) === shown) return;
+      this.detailed.set(id, shown);
+      showDroplets(root, shown);
+    });
     const factor = closeUpFactor(camera.distanceTo(machineCentre(this.chosen)));
     if (Math.abs(factor - this.closeUp) < CLOSE_UP_STEP) return;
     this.closeUp = factor;

@@ -9,11 +9,14 @@ import type { AssemblyState, MachineId } from '../ids';
 import { posesAt } from '../model/brew';
 import { createCoffeeMakersAssembly } from './coffeeMakersAssembly';
 import { cutPlaneZ, isCutMaterial } from './parts/cut';
+import { machineCentre } from './regions';
 
 const CAMERA = new Vector3(0, 0.4, 1.5);
 const FRAME_SECONDS = 1 / 60;
 const EASE_FRAMES = 120;
 const OPENING_FRAMES = 240;
+const FAR_CAMERA = new Vector3(0, 0.4, 3);
+const BUSY_PHASE = 300;
 
 function preferReducedMotion(reduce: boolean): void {
   vi.stubGlobal('matchMedia', (query: string) => ({ matches: reduce, media: query }));
@@ -48,6 +51,14 @@ function cutMeshCount(assembly: Built): number {
   let count = 0;
   assembly.root.traverse((object) => {
     if (object instanceof Mesh && isCutMaterial(object.material as Material)) count += 1;
+  });
+  return count;
+}
+
+function shownDroplets(assembly: Built): number {
+  let count = 0;
+  assembly.root.traverseVisible((object) => {
+    if (object instanceof InstancedMesh && object.count > 0) count += 1;
   });
   return count;
 }
@@ -103,6 +114,19 @@ describe('coffee makers assembly', () => {
     assembly.setState(stateAt(300));
     assembly.setState(stateAt(900));
     expect(instanceSnapshot(assembly)).toEqual(first);
+    assembly.dispose();
+  });
+
+  it('skips droplets on machines far from the camera', () => {
+    preferReducedMotion(true);
+    const assembly = build(BUSY_PHASE);
+    const near = machineCentre('moka')
+      .clone()
+      .add(new Vector3(0, 0, 0.5));
+    assembly.update(FRAME_SECONDS, near);
+    const close = shownDroplets(assembly);
+    assembly.update(FRAME_SECONDS, FAR_CAMERA);
+    expect(shownDroplets(assembly)).toBeLessThan(close);
     assembly.dispose();
   });
 
