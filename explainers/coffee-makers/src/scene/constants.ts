@@ -8,6 +8,6 @@ export const CUT = {
   glowColor: [2.4, 1.8, 1.1],
 } as const;
 
-export const OPENING = { holdSeconds: 0.5, sweepSeconds: 1.2 } as const;
+export const OPENING = { holdSeconds: 0.5, sweepSeconds: 1.2, maxStepSeconds: 0.25 } as const;
 
 export const CLOSE_UP = { nearM: 0.15, farM: 1.2, floor: 0.1 } as const;

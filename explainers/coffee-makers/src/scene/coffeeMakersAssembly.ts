@@ -30,15 +30,15 @@ function wantsOpening(): boolean {
 }
 
 class Opening {
-  private sceneSeconds = 0;
-  private startedAt = -1;
+  private elapsed = 0;
+  private lastWall = -1;
 
   progress(deltaSeconds: number): number {
     const now = performance.now();
-    if (this.startedAt < 0) this.startedAt = now;
-    this.sceneSeconds += deltaSeconds;
-    const elapsed = Math.max(this.sceneSeconds, (now - this.startedAt) / MS_PER_SECOND);
-    return clamp((elapsed - OPENING.holdSeconds) / OPENING.sweepSeconds, SHUT, OPEN);
+    const wallSeconds = this.lastWall < 0 ? 0 : (now - this.lastWall) / MS_PER_SECOND;
+    this.lastWall = now;
+    this.elapsed += Math.max(deltaSeconds, Math.min(wallSeconds, OPENING.maxStepSeconds));
+    return clamp((this.elapsed - OPENING.holdSeconds) / OPENING.sweepSeconds, SHUT, OPEN);
   }
 }
 
