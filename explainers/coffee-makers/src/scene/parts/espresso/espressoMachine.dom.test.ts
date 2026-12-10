@@ -11,7 +11,7 @@ import { posesAt } from '../../../model/brew';
 import { buildEspresso } from './espressoMachine';
 
 const TRIANGLE_BUDGET = 30_000;
-const DRAW_BUDGET = 39;
+const DRAW_BUDGET = 37;
 
 function stateAt(phase: number): AssemblyState {
   return { phase, machine: 'espresso', view: { cutaway: true, labels: true }, ...posesAt(phase) };

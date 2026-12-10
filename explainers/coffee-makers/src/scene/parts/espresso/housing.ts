@@ -1,10 +1,10 @@
 import { CircleGeometry, CylinderGeometry, SphereGeometry, Vector2 } from 'three';
 import type { BufferGeometry } from 'three';
-import type { MaterialFinish } from '@core/scene/materials';
 import { ESPRESSO_GEOMETRY } from '../../../model/layout';
-import { FINISHES } from '../../finishes';
+import { PALETTE } from '../../finishes';
+import { mergeGeometries } from '../../geometry/merge';
 import type { StaticParts } from '../context';
-import { INTERIOR } from './espressoFinishes';
+import { bakedShade } from './interior';
 import { tube } from './plumbing';
 import { outline, prism, rectangle } from './prism';
 import type { Corner } from './prism';
@@ -84,19 +84,35 @@ function trayCorners(inset: number): Corner[] {
   ];
 }
 
-function shell(
-  parts: StaticParts,
-  corners: (inset: number) => Corner[],
-  width: number,
-  bevel: number,
-  [outside, inside]: readonly [MaterialFinish, MaterialFinish],
-): void {
-  parts.add(MACHINE, outside, prism(outline(corners(0)), [-width, width], { bevel }));
+interface Skin {
+  readonly corners: (inset: number) => Corner[];
+  readonly width: number;
+  readonly bevel: number;
+  readonly finish: 'steel' | 'plasticDark';
+}
+
+const INNER_TONES = { steel: 'steel', plasticDark: 'plasticMid' } as const;
+
+const SKINS: readonly Skin[] = [
+  { corners: housingCorners, width: WIDTH, bevel: BEVEL.housing, finish: 'steel' },
+  { corners: trayCorners, width: TRAY.width, bevel: BEVEL.tray, finish: 'plasticDark' },
+];
+
+function outerSkin({ corners, width, bevel }: Skin): BufferGeometry {
+  return prism(outline(corners(0)), [-width, width], { bevel });
+}
+
+function innerSkin({ corners, width, bevel, finish }: Skin): BufferGeometry {
   const inner = prism(outline(corners(WALL)), [-width + WALL, width - WALL], {
     inward: true,
     bevel: bevel - WALL,
   });
-  parts.add(MACHINE, inside, inner);
+  return bakedShade(inner, PALETTE[INNER_TONES[finish]], HEIGHT);
+}
+
+export function unlitParts(): BufferGeometry {
+  const rubber = feet().map((foot) => bakedShade(foot, PALETTE.rubber, HEIGHT));
+  return mergeGeometries([...SKINS.map(innerSkin), ...rubber]);
 }
 
 function slab(x: Span, y: Span, halfWidth: number, bevel: number = BEVEL.plate): BufferGeometry {
@@ -171,20 +187,24 @@ function knob(): BufferGeometry[] {
 }
 
 export function addHousing(parts: StaticParts): void {
-  const dark = FINISHES.plasticDark;
-  shell(parts, housingCorners, WIDTH, BEVEL.housing, [FINISHES.steel, INTERIOR]);
-  shell(parts, trayCorners, TRAY.width, BEVEL.tray, [dark, dark]);
-  parts.add(MACHINE, 'steel', slab(GRID.x, [TRAY.top, dripTray.topY], GRID.z));
-  holes().forEach((hole) => parts.add(MACHINE, 'plasticDark', hole));
-  feet().forEach((foot) => parts.add(MACHINE, 'rubber', foot));
-  parts.add(MACHINE, 'steel', slab(WARMER.x, WARMER.y, WARMER.z));
-  warmerSlots().forEach((slot) => parts.add(MACHINE, 'plasticDark', slot));
-  parts.add(MACHINE, 'plasticDark', slab(LID.x, LID.y, LID.z));
-  parts.add(MACHINE, 'chrome', slab(BADGE.x, BADGE.y, BADGE.z));
-  bezels().forEach((part) => parts.add(MACHINE, 'plasticDark', part));
-  SWITCH_Z.slice(1).forEach((z) => parts.add(MACHINE, 'plasticDark', rocker(z)));
+  const steel = [
+    slab(GRID.x, [TRAY.top, dripTray.topY], GRID.z),
+    slab(WARMER.x, WARMER.y, WARMER.z),
+  ];
   const [body, cap] = knob();
-  parts.add(MACHINE, 'plasticDark', body);
+  const dark = [
+    ...holes(),
+    ...warmerSlots(),
+    slab(LID.x, LID.y, LID.z),
+    ...bezels(),
+    ...SWITCH_Z.slice(1).map(rocker),
+    body,
+    tube(WAND_GRIP, GRIP_RADIUS),
+  ];
+  SKINS.forEach((skin) => parts.add(MACHINE, skin.finish, outerSkin(skin), 'glass'));
+  steel.forEach((part) => parts.add(MACHINE, 'steel', part, 'glass'));
+  dark.forEach((part) => parts.add(MACHINE, 'plasticDark', part, 'glass'));
+  parts.add(MACHINE, 'chrome', slab(BADGE.x, BADGE.y, BADGE.z));
   parts.add(MACHINE, 'chrome', cap);
   addWand(parts);
 }
@@ -197,7 +217,6 @@ function addWand(parts: StaticParts): void {
   parts.add(MACHINE, 'chrome', ball);
   parts.add(MACHINE, 'chrome', stub);
   parts.add(MACHINE, 'chrome', tube(WAND_PATH, WAND.radius, WAND_BEND));
-  parts.add(MACHINE, 'plasticDark', tube(WAND_GRIP, GRIP_RADIUS));
 }
 
 function tankBox(inset: number, z: Span, top = tank.y[1] - inset, inward = false) {

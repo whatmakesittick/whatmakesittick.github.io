@@ -1,27 +1,26 @@
 import { CapsuleGeometry, Group } from 'three';
-import type { BufferGeometry, Mesh, MeshStandardMaterial, Object3D } from 'three';
-import { FULL_TURN, clamp, lerp, toRadians } from '@core/math';
+import type { BufferGeometry, Material, Mesh, MeshStandardMaterial, Object3D } from 'three';
+import { FULL_TURN, clamp, lerp, smoothstep, toRadians } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
 import { anchorAt } from '@core/scene/parts';
 import { ESPRESSO_PART_IDS } from '../../../ids';
 import type { AssemblyState, EspressoPose, PartId } from '../../../ids';
 import { ESPRESSO_GEOMETRY, MACHINE_ORIGINS, PART_POSITIONS } from '../../../model/layout';
-import { ESPRESSO_RECIPE } from '../../../model/recipes';
-import { levelAtVolume, levelTable } from '../../geometry/levels';
 import type { Vec3 } from '../../geometry/meshBuilder';
 import { mergeGeometries } from '../../geometry/merge';
-import { halfSolid, revolve } from '../../geometry/revolve';
-import type { Profile, RevolveOptions } from '../../geometry/revolve';
+import { revolve } from '../../geometry/revolve';
 import { cycleShare, effectClock } from '../effects/clock';
 import { HeatHalo, applyHeat } from '../effects/heat';
 import { Grounds } from '../grounds';
 import { Liquid } from '../liquid';
-import type { LiquidKind } from '../liquid';
 import { StaticParts, partMaterial, trackedMesh } from '../context';
 import type { MachineBuild, PartContext } from '../context';
 import { EspressoEffects } from './espressoEffects';
 import { LAMP_FINISH, PLATED, PORCELAIN, platedMaterial } from './espressoFinishes';
-import { LAMP_Z, addHousing, addTank, rocker, tankWater } from './housing';
+import { pressurePuck } from './espressoShaders';
+import { EspressoShot } from './espressoShot';
+import { LAMP_Z, addHousing, addTank, unlitParts, rocker, tankWater } from './housing';
+import { interiorMesh } from './interior';
 import {
   GROUP_LINE_TOP,
   GROUP_PASSAGE,
@@ -41,12 +40,9 @@ import {
   BOILER_OUTSIDE,
   BOILER_WATER,
   CAVITY_WATER,
-  CUP_COFFEE,
-  CUP_FLOOR_Y,
   CUP_HANDLE,
   CUP_HANDLE_TURN,
   CUP_SHELL,
-  CUP_WALL,
   GASKET,
   GROUP_BLOCK,
   GROUP_COLLAR,
@@ -66,13 +62,9 @@ import {
   PUMP_TUBE,
   PUMP_COIL,
   PUMP_WATER,
-  ROUND_SIDES,
   SCREEN_BANDS,
   SCREEN_SCREW,
   SCREEN_Y,
-  SMALL_SIDES,
-  BAND_SIDES,
-  COIL_SIDES,
   SPOUT_BAR,
   SPOUT_NOZZLE,
   THERMOSTAT,
@@ -80,13 +72,8 @@ import {
   VALVE_COIL,
   VALVE_FRAME,
 } from './profiles';
-import type { Band, CoilSpec, Span } from './profiles';
+import { BANDS, HEX, SMALL, around, coil, halfAround, perforated, ring } from './solids';
 
-const ROUND: RevolveOptions = { sides: ROUND_SIDES };
-const SMALL: RevolveOptions = { sides: SMALL_SIDES };
-const BANDS: RevolveOptions = { sides: BAND_SIDES };
-const COIL: RevolveOptions = { sides: COIL_SIDES };
-const HEX: RevolveOptions = { sides: 6, facets: true };
 const AXES = {
   boiler: ESPRESSO_GEOMETRY.boiler.x,
   group: ESPRESSO_GEOMETRY.basket.x,
@@ -96,64 +83,18 @@ const AXES = {
   opv: ESPRESSO_GEOMETRY.opv.x,
 } as const;
 
-const NO_LEVEL = -1;
 const HEATER = { radius: 0.0021, gain: 0.9, closeGain: 0.5, haloM: 0.03 } as const;
-const HEAT = {
-  idle: 0.3,
-  pumping: 0.55,
-  peak: 0.82,
-  released: 0.7,
-  lampOn: 0.5,
-  lampGlow: 1.6,
-} as const;
+const HEAT = { idle: 0.3, pumping: 0.55, peak: 0.82, released: 0.7, lampOn: 0.5, lampGlow: 1.6 };
 const HALO_X = [-0.09, -0.067, -0.044] as const;
 const PISTON_MOTION = { stroke: 0.003, period: 0.25 } as const;
-const PLUNGER_LIFT = 0.0035;
-const FLOW = { up: 3, down: -3, stream: -6, stripes: 0.6 } as const;
+const PLUNGER_LIFT = 0.005;
+const FLOW = { up: 3, down: -3, stripes: 0.9 } as const;
 const PRESSURE_WARMTH = 0.15;
 const FILL_PRESSURE_SHARE = 0.12;
-const CREMA_SHARE = 0.12;
-const STREAM = { radius: 0.0017, minWidth: 0.35, top: 0.1405, z: 0.011, landZ: 0.005 } as const;
+const PRESSURE_VIEW = { near: 0.35, far: 0.6 } as const;
 const GROUP_WATER_BOTTOM = HEADSPACE_WATER[0][1];
 const HANDLE_TILT = toRadians(ESPRESSO_GEOMETRY.handle.tiltDeg);
 const CUP_HANDLE_RADIUS = 0.0032;
-
-function around(profile: Profile, axis: number, options: RevolveOptions = ROUND): BufferGeometry {
-  return revolve(profile, options).translate(axis, 0, 0);
-}
-
-function ring(profile: Profile, axis: number, options: RevolveOptions = ROUND): BufferGeometry {
-  return around(profile, axis, { ...options, closed: true });
-}
-
-function halfAround(profile: Profile, axis: number, options = ROUND): BufferGeometry {
-  return halfSolid(profile, options).translate(axis, 0, 0);
-}
-
-function coil({ radii, span, turns, gap }: CoilSpec, axis: number): BufferGeometry[] {
-  const pitch = (span[1] - span[0]) / turns;
-  return Array.from({ length: turns }, (_, turn) => {
-    const bottom = span[0] + turn * pitch;
-    return ring(disc(radii[0], radii[1], [bottom, bottom + pitch - gap]), axis, COIL);
-  });
-}
-
-function disc(inner: number, outer: number, [bottom, top]: Span): Profile {
-  return [
-    [inner, bottom],
-    [outer, bottom],
-    [outer, top],
-    [inner, top],
-  ];
-}
-
-function perforated(bands: readonly Band[], span: Span, axis: number): BufferGeometry[] {
-  return bands.map(([inner, outer]) =>
-    inner === 0
-      ? around(disc(0, outer, span), axis, SMALL)
-      : ring(disc(inner, outer, span), axis, BANDS),
-  );
-}
 
 function heaterShare(pose: EspressoPose): number {
   if (pose.pumpOn) return lerp(HEAT.pumping, HEAT.peak, pose.pressureShare);
@@ -166,23 +107,13 @@ function haloSpots(): Vec3[] {
   );
 }
 
-function streamPath(side: number): Vec3[] {
-  return [
-    [0, STREAM.top, 0],
-    [0, SPOUT_BAR.y + 0.001, 0],
-    [0, SPOUT_NOZZLE[0][1] + 0.004, side * STREAM.z],
-    [0, SPOUT_NOZZLE[0][1], side * STREAM.z],
-    [0, CUP_FLOOR_Y, side * STREAM.landZ],
-  ];
-}
-
 class EspressoMachine implements MachineBuild {
   readonly id = 'espresso' as const;
   readonly root = new Group();
   readonly anchors = new Map<PartId, Object3D>();
   readonly hidden: Object3D[] = [];
   private readonly context: PartContext;
-  private readonly cupTable = levelTable(CUP_WALL, (radius) => Math.PI * radius * radius);
+  private readonly puckPressure = { value: 0 };
   private heater!: MeshStandardMaterial;
   private halo!: HeatHalo;
   private lamp!: MeshStandardMaterial;
@@ -193,12 +124,11 @@ class EspressoMachine implements MachineBuild {
   private tankWater!: Liquid;
   private boilerWater!: Liquid;
   private groupWater!: Liquid;
-  private stream!: Liquid;
-  private cupCoffee!: Liquid;
-  private crema!: Liquid;
   private grounds!: Grounds;
+  private shot!: EspressoShot;
   private effects!: EspressoEffects;
   private closeUp = 1;
+  private state: AssemblyState | null = null;
 
   constructor(context: PartContext) {
     this.context = context;
@@ -208,6 +138,7 @@ class EspressoMachine implements MachineBuild {
 
   *build(): Steps<MachineBuild> {
     this.flush(addHousing, addTank);
+    this.root.add(interiorMesh(this.context, 'espressoMachine', unlitParts()));
     yield;
     this.addHydraulics();
     yield;
@@ -216,8 +147,9 @@ class EspressoMachine implements MachineBuild {
     this.addBrew();
     yield;
     this.addLiquids();
+    this.shot = new EspressoShot(this.context, this.root);
     this.effects = new EspressoEffects(this.context, this.root);
-    this.hidden.push(...this.effects.objects);
+    this.hidden.push(...this.shot.hidden, ...this.effects.objects);
     ESPRESSO_PART_IDS.forEach((part) =>
       this.anchors.set(part, anchorAt(this.root, ...PART_POSITIONS[part])),
     );
@@ -225,6 +157,7 @@ class EspressoMachine implements MachineBuild {
   }
 
   setState(state: AssemblyState): void {
+    this.state = state;
     const pose = state.espresso;
     const seconds = effectClock(state.phase);
     const pumping = pose.pumpOn ? FLOW.stripes : 0;
@@ -234,22 +167,27 @@ class EspressoMachine implements MachineBuild {
     this.boilerWater.setTint(warmth);
     this.setGroup(pose, warmth, seconds);
     this.grounds.setWet(pose.puckWet);
-    this.setCup(pose, seconds);
+    this.puckPressure.value = pose.pressureShare * this.closeness();
+    this.shot.setState(pose, seconds);
     const stroke = Math.sin(FULL_TURN * cycleShare(seconds, PISTON_MOTION.period));
     this.piston.position.y = pose.pumpOn ? PISTON_MOTION.stroke * stroke : 0;
     this.plunger.position.y = pose.groupOpen ? PLUNGER_LIFT : 0;
-    this.effects.setState(pose, seconds);
+    this.effects.setState(pose, seconds, this.closeness());
     this.setHeat(heaterShare(pose));
   }
 
   setSection(open: boolean): void {
-    [this.tankWater, this.stream, this.cupCoffee, this.crema].forEach((liquid) =>
-      liquid.setSection(open),
-    );
+    this.tankWater.setSection(open);
+    this.shot.setSection(open);
   }
 
   setCloseUp(factor: number): void {
     this.closeUp = factor;
+    if (this.state) this.setState(this.state);
+  }
+
+  private closeness(): number {
+    return 1 - smoothstep(this.closeUp, PRESSURE_VIEW.near, PRESSURE_VIEW.far);
   }
 
   private setHeat(share: number): void {
@@ -269,30 +207,14 @@ class EspressoMachine implements MachineBuild {
       .setFlow(pose.groupOpen ? FLOW.stripes : 0, seconds);
   }
 
-  private setCup(pose: EspressoPose, seconds: number): void {
-    const filled = pose.cupCoffee > 0;
-    const level = filled
-      ? levelAtVolume(this.cupTable, pose.cupCoffee * ESPRESSO_RECIPE.yieldG)
-      : NO_LEVEL;
-    const coffeeTop = lerp(CUP_FLOOR_Y, level, 1 - CREMA_SHARE);
-    this.cupCoffee.setLevel(filled ? coffeeTop : NO_LEVEL);
-    this.crema.setFloor(coffeeTop).setLevel(level);
-    const width = lerp(STREAM.minWidth, 1, pose.streamFlow);
-    this.stream
-      .setShown(pose.streamFlow > 0)
-      .setFloor(filled ? level : CUP_FLOOR_Y)
-      .setFlow(FLOW.stripes, seconds);
-    this.stream.meshes.forEach((mesh) => mesh.scale.setX(width));
-  }
-
   private flush(...adders: ((parts: StaticParts) => void)[]): void {
     const parts = new StaticParts(this.context);
     adders.forEach((add) => add(parts));
     parts.flush(this.root);
   }
 
-  private moving(part: PartId, geometry: BufferGeometry): Mesh {
-    const mesh = trackedMesh(this.context, geometry, partMaterial(this.context, part, 'steel'));
+  private moving(part: PartId, geometry: BufferGeometry, finish: 'steel' | 'chrome'): Mesh {
+    const mesh = trackedMesh(this.context, geometry, partMaterial(this.context, part, finish));
     this.root.add(mesh);
     return mesh;
   }
@@ -309,7 +231,7 @@ class EspressoMachine implements MachineBuild {
         parts.add('espressoMachine', 'copper', pipe(points)),
       );
     });
-    this.piston = this.moving('espressoPump', around(PISTON, AXES.pump, SMALL));
+    this.piston = this.moving('espressoPump', around(PISTON, AXES.pump, SMALL), 'steel');
   }
 
   private addHead(): void {
@@ -342,7 +264,7 @@ class EspressoMachine implements MachineBuild {
     this.root.add(this.halo.points);
     this.lamp = partMaterial(this.context, 'espressoMachine', LAMP_FINISH, 'shell');
     this.root.add(trackedMesh(this.context, rocker(LAMP_Z), this.lamp));
-    this.plunger = this.moving('espressoValve', around(PLUNGER, AXES.valve, SMALL));
+    this.plunger = this.moving('espressoValve', around(PLUNGER, AXES.valve, SMALL), 'chrome');
   }
 
   private addBrew(): void {
@@ -376,6 +298,7 @@ class EspressoMachine implements MachineBuild {
       PUCK_Y,
       'above',
     );
+    pressurePuck(this.grounds.mesh.material as Material, this.puckPressure);
     this.root.add(this.grounds.mesh);
   }
 
@@ -391,16 +314,12 @@ class EspressoMachine implements MachineBuild {
       .translate(HANDLE_ROOT.x, HANDLE_ROOT.y, 0);
   }
 
-  private liquid(
-    part: PartId,
-    kind: LiquidKind,
-    half: BufferGeometry,
-    full?: BufferGeometry,
-    flowRate = 0,
-  ): Liquid {
+  private liquid(part: PartId, half: BufferGeometry, full?: BufferGeometry, flowRate = 0): Liquid {
     const created = new Liquid(
       this.context,
-      full ? { part, kind, half, full, flowRate } : { part, kind, half, flowRate },
+      full
+        ? { part, kind: 'water', half, full, flowRate }
+        : { part, kind: 'water', half, flowRate },
     );
     this.root.add(...created.meshes);
     if (created.full) this.hidden.push(created.full);
@@ -408,29 +327,20 @@ class EspressoMachine implements MachineBuild {
   }
 
   private addLiquids(): void {
-    this.tankWater = this.liquid('espressoTank', 'water', tankWater(false), tankWater(true));
+    this.tankWater = this.liquid('espressoTank', tankWater(false), tankWater(true));
     this.pumpWater = this.liquid(
       'espressoPump',
-      'water',
       halfAround(PUMP_WATER, AXES.pump, SMALL),
       undefined,
       FLOW.up,
     );
-    this.supply = this.liquid(
-      'espressoMachine',
-      'water',
-      waterIn(WATER_RUNS.supply),
-      undefined,
-      FLOW.up,
-    );
+    this.supply = this.liquid('espressoMachine', waterIn(WATER_RUNS.supply), undefined, FLOW.up);
     this.boilerWater = this.liquid(
       'espressoBoiler',
-      'water',
       mergeGeometries([halfAround(BOILER_WATER, AXES.boiler), waterIn(WATER_RUNS.fitting)]),
     );
     this.groupWater = this.liquid(
       'espressoGroup',
-      'water',
       mergeGeometries([
         halfAround(HEADSPACE_WATER, AXES.group),
         halfAround(CAVITY_WATER, AXES.group),
@@ -439,20 +349,7 @@ class EspressoMachine implements MachineBuild {
       undefined,
       FLOW.down,
     );
-    const back = tube(streamPath(-1), STREAM.radius);
-    this.stream = this.liquid(
-      'espressoCup',
-      'coffee',
-      back,
-      mergeGeometries([back, tube(streamPath(1), STREAM.radius)]),
-      FLOW.stream,
-    );
-    this.stream.meshes.forEach((mesh) => (mesh.position.x = AXES.group));
-    const cupHalf = halfAround(CUP_COFFEE, AXES.cup);
-    const cupFull = around(CUP_COFFEE, AXES.cup);
-    this.cupCoffee = this.liquid('espressoCup', 'coffee', cupHalf, cupFull);
-    this.crema = this.liquid('espressoCup', 'crema', cupHalf.clone(), cupFull.clone());
-    this.hidden.push(this.groupWater.half, this.stream.half);
+    this.hidden.push(this.groupWater.half);
   }
 }
 
