@@ -73,7 +73,9 @@ if (vLiquidY > uLevel || vLiquidY < uFloor) discard;
 `;
 
 const FRAGMENT_COLOR = /* glsl */ `
-diffuseColor.rgb *= mix(vec3(1.0), uTintRatio, uTint);
+vec3 coldTint = sqrt(diffuseColor.rgb);
+vec3 hotTint = sqrt(diffuseColor.rgb * uTintRatio);
+diffuseColor.rgb = pow(mix(coldTint, hotTint, uTint), vec3(2.0));
 vec3 tintGrey = vec3(dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)));
 diffuseColor.rgb = max(mix(tintGrey, diffuseColor.rgb, 1.0 + ${HOT_SATURATION.toFixed(2)} * uTint + ${TINT_SATURATION.toFixed(2)} * uTint * (1.0 - uTint)), 0.0);
 float flowBand = 0.5 + 0.5 * sin(6.2831853 * (vLiquidY * ${FLOW_STRIPES_PER_M.toFixed(1)} - uFlowTime));
