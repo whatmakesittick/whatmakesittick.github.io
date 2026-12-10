@@ -38,9 +38,11 @@ export const BURNER_COIL: Profile = [
   [0.0477, 0.0497],
 ];
 
+const BOILER_BASE_Y = 0.0503;
+
 export const BOILER_OUTSIDE: Profile = [
-  [0, 0.05],
-  [0.0418, 0.05],
+  [0, BOILER_BASE_Y],
+  [0.0418, BOILER_BASE_Y],
   [0.044, 0.0525],
   [0.0378, 0.111],
   [0.0378, 0.113],
