@@ -1,6 +1,6 @@
 import { InstancedMesh, Mesh, Vector3 } from 'three';
 import type { Material } from 'three';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MaterialLibrary } from '@core/scene/materials';
 import { runNow } from '@core/scene/pacing';
 import { createSceneTextures } from '@core/scene/textures';
@@ -8,11 +8,16 @@ import { PART_IDS, REGION_IDS } from '../ids';
 import type { AssemblyState, MachineId } from '../ids';
 import { posesAt } from '../model/brew';
 import { createCoffeeMakersAssembly } from './coffeeMakersAssembly';
-import { isCutMaterial } from './parts/cut';
+import { cutPlaneZ, isCutMaterial } from './parts/cut';
 
 const CAMERA = new Vector3(0, 0.4, 1.5);
 const FRAME_SECONDS = 1 / 60;
 const EASE_FRAMES = 120;
+const OPENING_FRAMES = 240;
+
+function preferReducedMotion(reduce: boolean): void {
+  vi.stubGlobal('matchMedia', (query: string) => ({ matches: reduce, media: query }));
+}
 
 function stateAt(phase: number, cutaway = true, machine: MachineId = 'moka'): AssemblyState {
   return { phase, machine, view: { cutaway, labels: true }, ...posesAt(phase) };
@@ -54,6 +59,8 @@ function easeFrames(assembly: Built): number {
 }
 
 describe('coffee makers assembly', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
   it('has an anchor for every part and a box for every region', () => {
     const assembly = build();
     PART_IDS.forEach((id) => expect(assembly.labelAnchors().has(id)).toBe(true));
@@ -67,7 +74,21 @@ describe('coffee makers assembly', () => {
     assembly.dispose();
   });
 
+  it('stands whole, then sweeps the cut open once', () => {
+    preferReducedMotion(false);
+    const assembly = build(500);
+    const closedZ = cutPlaneZ();
+    expect(assembly.update(FRAME_SECONDS, CAMERA)).toBe(true);
+    expect(cutPlaneZ()).toBe(closedZ);
+    let frames = 1;
+    while (assembly.update(FRAME_SECONDS, CAMERA) && frames < OPENING_FRAMES) frames += 1;
+    expect(frames).toBeLessThan(OPENING_FRAMES);
+    expect(cutPlaneZ()).toBeLessThan(closedZ);
+    assembly.dispose();
+  });
+
   it('eases only while the cut opens or closes', () => {
+    preferReducedMotion(true);
     const assembly = build(500);
     expect(assembly.update(FRAME_SECONDS, CAMERA)).toBe(false);
     assembly.setState(stateAt(500, false));

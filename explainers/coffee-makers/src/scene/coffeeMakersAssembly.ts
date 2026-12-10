@@ -1,14 +1,14 @@
 import { Group } from 'three';
 import type { Box3, Object3D, Vector3 } from 'three';
-import { clamp } from '@core/math';
+import { clamp, smoothstep } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
 import type { AssemblyState, MachineId, PartId, RegionId } from '../ids';
 import type { Assembly, AssemblyResources, Compile } from './assembly';
-import { CUT } from './constants';
+import { CUT, OPENING } from './constants';
 import { closeUpFactor } from './parts/closeUp';
 import type { MachineBuild, PartContext } from './parts/context';
-import { setCutShare } from './parts/cut';
+import { setCutGlow, setCutShare } from './parts/cut';
 import { buildDrip } from './parts/drip/dripMachine';
 import { buildEspresso } from './parts/espresso/espressoMachine';
 import { buildMoka } from './parts/moka/mokaPot';
@@ -21,6 +21,26 @@ const MACHINE_BUILDERS: readonly MachineBuilder[] = [buildMoka, buildDrip, build
 const CLOSE_UP_STEP = 0.002;
 const SHUT = 0;
 const OPEN = 1;
+const MS_PER_SECOND = 1000;
+const GLOW_FADE_FROM = 0.8;
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+
+function wantsOpening(): boolean {
+  return typeof matchMedia === 'function' && !matchMedia(REDUCED_MOTION).matches;
+}
+
+class Opening {
+  private sceneSeconds = 0;
+  private startedAt = -1;
+
+  progress(deltaSeconds: number): number {
+    const now = performance.now();
+    if (this.startedAt < 0) this.startedAt = now;
+    this.sceneSeconds += deltaSeconds;
+    const elapsed = Math.max(this.sceneSeconds, (now - this.startedAt) / MS_PER_SECOND);
+    return clamp((elapsed - OPENING.holdSeconds) / OPENING.sweepSeconds, SHUT, OPEN);
+  }
+}
 
 class CoffeeMakersAssembly implements Assembly {
   readonly root = new Group();
@@ -33,6 +53,7 @@ class CoffeeMakersAssembly implements Assembly {
   private placed = false;
   private chosen: MachineId = 'moka';
   private closeUp = 1;
+  private opening: Opening | null = wantsOpening() ? new Opening() : null;
 
   constructor(resources: AssemblyResources) {
     this.context = { ...resources, tracker: this.tracker };
@@ -57,6 +78,7 @@ class CoffeeMakersAssembly implements Assembly {
 
   update(deltaSeconds: number, camera: Vector3): boolean {
     this.followCamera(camera);
+    if (this.opening) return this.open(this.opening.progress(deltaSeconds));
     return this.easeCut(deltaSeconds);
   }
 
@@ -91,7 +113,16 @@ class CoffeeMakersAssembly implements Assembly {
     this.cutTarget = cutaway ? OPEN : SHUT;
     if (this.placed) return;
     this.placed = true;
-    this.applyCut(this.cutTarget);
+    this.applyCut(this.opening ? SHUT : this.cutTarget);
+  }
+
+  private open(progress: number): boolean {
+    const done = this.cutTarget === SHUT || progress >= OPEN;
+    const sweeping = !done && progress > SHUT;
+    setCutGlow(sweeping ? 1 - smoothstep(progress, GLOW_FADE_FROM, OPEN) : 0);
+    this.applyCut(this.cutTarget === SHUT ? this.cutShare : progress);
+    if (done) this.opening = null;
+    return true;
   }
 
   private easeCut(deltaSeconds: number): boolean {
