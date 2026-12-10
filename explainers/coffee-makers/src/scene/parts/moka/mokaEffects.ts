@@ -2,7 +2,7 @@ import type { Group, Object3D } from 'three';
 import type { MokaPose } from '../../../ids';
 import { cycleShare, hash } from '../effects/clock';
 import { Droplets } from '../effects/droplets';
-import { Steam } from '../effects/steam';
+import { Steam, vapourTexture } from '../effects/steam';
 import type { PartContext } from '../context';
 import { COLUMN_RADII, COLUMN_WINDOW } from './profiles';
 
@@ -18,7 +18,7 @@ const SPURT = {
 } as const;
 
 const PUFF = { count: 10, period: 1, sizeM: 0.018, rise: 0.026, alpha: 0.4 } as const;
-const WISP = { count: 12, period: 2, sizeM: 0.05, rise: 0.07, drift: 0.016, alpha: 0.28 } as const;
+const WISP = { count: 24, period: 2, sizeM: 0.12, rise: 0.07, drift: 0.016, alpha: 0.3 } as const;
 const WISP_SOURCES = [
   [0.057, 0.194],
   [0.03, 0.2],
@@ -40,7 +40,7 @@ export class MokaEffects {
   constructor(context: PartContext, root: Group) {
     this.spurts = new Droplets(context, 'mokaColumn', 'coffee', SPURT.count);
     this.puffs = new Steam(context, 'mokaColumn', PUFF.count, PUFF.sizeM);
-    this.wisps = new Steam(context, 'mokaPot', WISP.count, WISP.sizeM);
+    this.wisps = new Steam(context, 'mokaPot', WISP.count, WISP.sizeM, vapourTexture(context));
     this.objects = [this.spurts.mesh, this.puffs.points, this.wisps.points];
     root.add(...this.objects);
   }
