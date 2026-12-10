@@ -8,6 +8,7 @@ import { FINISHES } from '../finishes';
 import type { FinishName } from '../finishes';
 import { mergeGeometries } from '../geometry/merge';
 import { applyCut, cutFinish } from './cut';
+import { applySurface } from './surfaces';
 
 export type Look = 'plain' | 'shell' | 'glass';
 
@@ -38,8 +39,8 @@ export function partMaterial(
   look: Look = 'plain',
 ): MeshStandardMaterial {
   const base = finishOf(finish);
-  if (look === 'plain') return context.materials.get(group, base);
-  return applyCut(context.materials.get(group, cutFinish(base, look)), look);
+  if (look === 'plain') return applySurface(context.materials.get(group, base), base);
+  return applySurface(applyCut(context.materials.get(group, cutFinish(base, look)), look), base);
 }
 
 export function registered<T extends Material>(
