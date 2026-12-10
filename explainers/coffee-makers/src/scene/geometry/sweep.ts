@@ -15,6 +15,7 @@ interface Frame {
   readonly point: Vector3;
   readonly tangent: Vector3;
   readonly side: Vector3;
+  readonly along: number;
 }
 
 const DEPTH_AXIS = new Vector3(0, 0, 1);
@@ -43,12 +44,13 @@ export function bentPath(points: readonly Vec3[], bendRadius: number): CurvePath
 }
 
 function frames(curve: Curve<Vector3>, segments: number): Frame[] {
+  const length = curve.getLength();
   return Array.from({ length: segments + 1 }, (_, index) => {
     const share = index / segments;
     const point = curve.getPointAt(share);
     const tangent = curve.getTangentAt(share).normalize();
     const side = new Vector3(-tangent.y, tangent.x, 0).normalize();
-    return { point, tangent, side };
+    return { point, tangent, side, along: share * length };
   });
 }
 
@@ -75,7 +77,8 @@ function addTube(
   const rows = path.map((frame) =>
     Array.from({ length: steps + 1 }, (_, index) => {
       const { position, normal } = ring(frame, radius, first + ((last - first) * index) / steps);
-      return builder.vertex(position, [normal[0] * sign, normal[1] * sign, normal[2] * sign]);
+      const facing: Vec3 = [normal[0] * sign, normal[1] * sign, normal[2] * sign];
+      return builder.vertex(position, facing, frame.along);
     }),
   );
   rows.slice(1).forEach((upper, row) => {
@@ -140,10 +143,15 @@ export function halfStream(
   const builder = new MeshBuilder();
   const path = frames(curve, options.segments ?? DEFAULT_SEGMENTS);
   addTube(builder, path, radius, options.radial ?? DEFAULT_RADIAL, 'back', false);
-  const face = path.map((frame) => [
-    builder.vertex(frame.point.clone().addScaledVector(frame.side, radius).toArray(), [0, 0, 1]),
-    builder.vertex(frame.point.clone().addScaledVector(frame.side, -radius).toArray(), [0, 0, 1]),
-  ]);
+  const face = path.map((frame) =>
+    [radius, -radius].map((offset) =>
+      builder.vertex(
+        frame.point.clone().addScaledVector(frame.side, offset).toArray(),
+        [0, 0, 1],
+        frame.along,
+      ),
+    ),
+  );
   face.slice(1).forEach(([left, right], index) => {
     builder.quad(face[index][0], face[index][1], right, left);
   });

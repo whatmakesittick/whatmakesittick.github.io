@@ -14,15 +14,17 @@ const scratch = {
 export class MeshBuilder {
   private readonly positions: number[] = [];
   private readonly normals: number[] = [];
+  private readonly alongs: number[] = [];
   private readonly indices: number[] = [];
 
   get vertexCount(): number {
     return this.positions.length / 3;
   }
 
-  vertex(position: Vec3, normal: Vec3): number {
+  vertex(position: Vec3, normal: Vec3, along = position[1]): number {
     this.positions.push(...position);
     this.normals.push(...normal);
+    this.alongs.push(along);
     return this.vertexCount - 1;
   }
 
@@ -51,6 +53,7 @@ export class MeshBuilder {
     const geometry = new BufferGeometry();
     geometry.setAttribute('position', new Float32BufferAttribute(this.positions, 3));
     geometry.setAttribute('normal', new Float32BufferAttribute(this.normals, 3));
+    geometry.setAttribute('along', new Float32BufferAttribute(this.alongs, 1));
     geometry.setIndex(this.indices);
     geometry.computeBoundingSphere();
     return geometry;
