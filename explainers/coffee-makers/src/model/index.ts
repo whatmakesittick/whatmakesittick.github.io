@@ -5,7 +5,6 @@ export * from './dripPower';
 export * from './grind';
 export * from './layout';
 export * from './mokaGas';
-export * from './moments';
 export * from './path';
 export * from './playback';
 export * from './recipes';

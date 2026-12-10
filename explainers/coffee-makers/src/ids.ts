@@ -69,18 +69,6 @@ export const PHASE_IDS = ['build', 'rise', 'brew', 'end'] as const;
 
 export type PhaseId = (typeof PHASE_IDS)[number];
 
-export const MOMENT_IDS = [
-  'flowStart',
-  'espressoPeak',
-  'firstDrop',
-  'mokaPeak',
-  'mokaSputter',
-  'dripLastSlug',
-  'espressoRelease',
-] as const;
-
-export type MomentId = (typeof MOMENT_IDS)[number];
-
 export const PRESET_IDS = ['job', 'moka', 'drip', 'espresso', 'puck', 'cup'] as const;
 
 export type PresetId = (typeof PRESET_IDS)[number];
