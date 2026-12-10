@@ -6,8 +6,9 @@ export type Span = readonly [bottom: number, top: number];
 
 export const ROUND_SIDES = 40;
 export const SMALL_SIDES = 20;
+export const BAND_SIDES = 24;
 
-export const BOILER_OUTSIDE: Profile = [
+export const BOILER_SECTION: Profile = [
   [0, 0.2015],
   [0.046, 0.2015],
   [0.047, 0.2025],
@@ -16,9 +17,6 @@ export const BOILER_OUTSIDE: Profile = [
   [0.045, 0.2565],
   [0.0415, 0.26],
   [0, 0.26],
-];
-
-export const BOILER_CAVITY: Profile = [
   [0, 0.242],
   [0.034, 0.242],
   [0.036, 0.24],
@@ -60,16 +58,23 @@ export const HEATER_LOOP: readonly Vec3[] = [
   [-0.1, 0.2345, 0],
 ];
 
-export const GROUP_BODY: Profile = [
-  [0, 0.1772],
-  [0.0265, 0.1772],
-  [0.0265, 0.172],
+export const GROUP_COLLAR: Profile = [
+  [0.0305, 0.172],
   [0.0336, 0.172],
   [0.0336, 0.1635],
   [0.0352, 0.1635],
   [0.0358, 0.1648],
   [0.0358, 0.1985],
   [0.0345, 0.2005],
+  [0.0305, 0.2005],
+];
+
+export const GROUP_BLOCK: Profile = [
+  [0, 0.1772],
+  [0.0265, 0.1772],
+  [0.0265, 0.172],
+  [0.0304, 0.172],
+  [0.0304, 0.2005],
   [0, 0.2005],
 ];
 
@@ -252,12 +257,19 @@ export const PUMP_BODY: Profile = [
   [0.0032, 0.142],
 ];
 
-export const PUMP_COIL: Profile = [
-  [0.0095, 0.047],
-  [0.0255, 0.047],
-  [0.0255, 0.1],
-  [0.0095, 0.1],
-];
+export interface CoilSpec {
+  readonly radii: Band;
+  readonly span: Span;
+  readonly turns: number;
+  readonly gap: number;
+}
+
+export const PUMP_COIL: CoilSpec = {
+  radii: [0.0095, 0.0255],
+  span: [0.047, 0.1],
+  turns: 9,
+  gap: 0.0011,
+};
 
 export const PISTON: Profile = [
   [0, 0.054],
@@ -322,12 +334,12 @@ export const VALVE_FRAME: readonly Profile[] = [
   ],
 ];
 
-export const VALVE_COIL: Profile = [
-  [0.0049, 0.2286],
-  [0.0118, 0.2286],
-  [0.0118, 0.2644],
-  [0.0049, 0.2644],
-];
+export const VALVE_COIL: CoilSpec = {
+  radii: [0.0049, 0.0118],
+  span: [0.2286, 0.2644],
+  turns: 6,
+  gap: 0.0009,
+};
 
 export const PLUNGER: Profile = [
   [0, 0.2085],

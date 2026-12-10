@@ -6,7 +6,20 @@ import type { Span } from './profiles';
 
 export type Corner = readonly [x: number, y: number, radius?: number];
 
+export interface PrismOptions {
+  readonly inward?: boolean;
+  readonly bevel?: number;
+}
+
+interface Ring {
+  readonly inset: number;
+  readonly z: number;
+  readonly side: number;
+  readonly depth: number;
+}
+
 const CORNER_STEPS = 5;
+const BEVEL_STEPS = 3;
 const CREASE = Math.cos(toRadians(35));
 
 function roundCorner(corners: readonly Corner[], index: number): Vector2[] {
@@ -44,33 +57,79 @@ function smooth(own: Vector2, other: Vector2): Vector2 {
   return own.dot(other) >= CREASE ? own.clone().add(other).normalize() : own.clone();
 }
 
-export function prism(points: readonly Vector2[], [z0, z1]: Span, inward = false): BufferGeometry {
+function bevelRings([z0, z1]: Span, bevel: number): Ring[] {
+  if (bevel === 0) {
+    return [
+      { inset: 0, z: z0, side: 1, depth: 0 },
+      { inset: 0, z: z1, side: 1, depth: 0 },
+    ];
+  }
+  const quarter = Array.from({ length: BEVEL_STEPS + 1 }, (_, step) => {
+    const angle = (step / BEVEL_STEPS) * (Math.PI / 2);
+    return { inset: bevel * (1 - Math.cos(angle)), rise: Math.sin(angle), side: Math.cos(angle) };
+  });
+  return [
+    ...[...quarter].reverse().map(({ inset, rise, side }) => ({
+      inset,
+      z: z0 + bevel * (1 - rise),
+      side,
+      depth: -rise,
+    })),
+    ...quarter.map(({ inset, rise, side }) => ({
+      inset,
+      z: z1 - bevel * (1 - rise),
+      side,
+      depth: rise,
+    })),
+  ];
+}
+
+export function prism(
+  points: readonly Vector2[],
+  span: Span,
+  { inward = false, bevel = 0 }: PrismOptions = {},
+): BufferGeometry {
   const builder = new MeshBuilder();
   const sign = inward ? -1 : 1;
   const count = points.length;
-  const next = (index: number) => points[(index + 1) % count];
-  const normals = points.map((point, index) =>
-    new Vector2(next(index).y - point.y, point.x - next(index).x).normalize(),
-  );
-  points.forEach((point, index) => {
-    const own = normals[index];
-    const start = smooth(own, normals[(index + count - 1) % count]).multiplyScalar(sign);
-    const end = smooth(own, normals[(index + 1) % count]).multiplyScalar(sign);
-    const to = next(index);
-    builder.quad(
-      builder.vertex([point.x, point.y, z0], [start.x, start.y, 0]),
-      builder.vertex([to.x, to.y, z0], [end.x, end.y, 0]),
-      builder.vertex([to.x, to.y, z1], [end.x, end.y, 0]),
-      builder.vertex([point.x, point.y, z1], [start.x, start.y, 0]),
-    );
+  const at = (index: number) => (index + count) % count;
+  const normals = points.map((point, index) => {
+    const next = points[at(index + 1)];
+    return new Vector2(next.y - point.y, point.x - next.x).normalize();
   });
-  const triangles = ShapeUtils.triangulateShape([...points], []);
+  const offsets = points.map((_, index) => {
+    const miter = normals[at(index - 1)].clone().add(normals[index]).normalize();
+    return miter.divideScalar(Math.max(miter.dot(normals[index]), 0.5));
+  });
+  const inset = (index: number, by: number) =>
+    points[at(index)].clone().addScaledVector(offsets[at(index)], -by);
+  const vertex = (corner: number, normal: Vector2, ring: Ring) => {
+    const point = inset(corner, ring.inset);
+    const facing = normal.clone().multiplyScalar(ring.side * sign);
+    return builder.vertex([point.x, point.y, ring.z], [facing.x, facing.y, ring.depth * sign]);
+  };
+  const rings = bevelRings(span, bevel);
+  points.forEach((_, index) => {
+    const start = smooth(normals[index], normals[at(index - 1)]);
+    const end = smooth(normals[index], normals[at(index + 1)]);
+    rings.slice(1).forEach((ring, step) => {
+      const below = rings[step];
+      builder.quad(
+        vertex(index, start, below),
+        vertex(index + 1, end, below),
+        vertex(index + 1, end, ring),
+        vertex(index, start, ring),
+      );
+    });
+  });
+  const cap = points.map((_, index) => inset(index, bevel));
+  const triangles = ShapeUtils.triangulateShape([...cap], []);
   [
-    [z1, sign],
-    [z0, -sign],
+    [span[1], sign],
+    [span[0], -sign],
   ].forEach(([z, facing]) => {
     const first = builder.vertexCount;
-    points.forEach((point) => builder.vertex([point.x, point.y, z], [0, 0, facing]));
+    cap.forEach((point) => builder.vertex([point.x, point.y, z], [0, 0, facing]));
     triangles.forEach(([a, b, c]) => builder.triangle(first + a, first + b, first + c));
   });
   return builder.build();
