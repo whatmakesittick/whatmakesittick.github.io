@@ -11,8 +11,6 @@ export const COUNTER = {
   z: [-0.32, 0.3],
   topY: 0,
   thickness: 0.04,
-  cabinetZ: 0.29,
-  cabinetBottomY: -0.6,
   wallZ: -0.32,
   wallTopY: 0.9,
   backsplashHeight: 0.12,
