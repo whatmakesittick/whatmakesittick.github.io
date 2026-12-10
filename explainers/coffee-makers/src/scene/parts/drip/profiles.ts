@@ -262,8 +262,8 @@ export const BED_DOME = {
   bottom: GROUNDS_BED[0][1],
   top: BED_TOP_Y,
   radius: GROUNDS_BED[2][0],
-  edge: 0.0012,
-  crown: 0.0042,
+  edge: 0.0015,
+  crown: 0.0065,
 } as const;
 
 export const SHOWERHEAD: Profile = [

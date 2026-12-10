@@ -15,17 +15,19 @@ export function heaterFrame(along: number): SectionFrame {
     return {
       point: new Vector3(centreX - HEATER_LEG + along, 0, -arcRadius),
       out: new Vector3(0, 0, -1),
+      along,
     };
   }
   if (along >= HEATER_LEG + ARC) {
     return {
       point: new Vector3(centreX - (along - HEATER_LEG - ARC), 0, arcRadius),
       out: new Vector3(0, 0, 1),
+      along,
     };
   }
   const angle = (along - HEATER_LEG) / arcRadius - Math.PI / 2;
   const out = new Vector3(Math.cos(angle), 0, Math.sin(angle));
-  return { point: new Vector3(centreX, 0, 0).addScaledVector(out, arcRadius), out };
+  return { point: new Vector3(centreX, 0, 0).addScaledVector(out, arcRadius), out, along };
 }
 
 export function heaterFrames(from: number, to: number, steps: number): SectionFrame[] {

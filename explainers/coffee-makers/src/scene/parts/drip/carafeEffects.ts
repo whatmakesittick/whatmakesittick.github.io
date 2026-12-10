@@ -13,7 +13,7 @@ import { CARAFE_COFFEE, CARAFE_LID } from './profiles';
 const RING = { inner: 0.92, segments: 40, lift: 0.0004 } as const;
 const RIPPLE = { count: 4, period: 0.7, from: 0.003, to: 0.034, fade: 0.85 } as const;
 const WALL_RING = { inset: 0.0006, tone: 0.45 } as const;
-const WISP = { count: 12, sizeM: 0.045, period: 2.4, reach: 0.04, alpha: 0.32, heat: 1.5 };
+const WISP = { count: 12, sizeM: 0.05, period: 2.4, reach: 0.04, alpha: 0.6, heat: 1.5 };
 const MIN_COFFEE = 0.02;
 const LIGHT = new Color(THEME.crema);
 const DARK = new Color(THEME.coffee);

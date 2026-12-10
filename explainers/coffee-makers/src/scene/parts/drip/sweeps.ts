@@ -8,6 +8,7 @@ import type { Profile, ProfilePoint } from '../../geometry/revolve';
 export interface SectionFrame {
   readonly point: Vector3;
   readonly out: Vector3;
+  readonly along?: number;
 }
 
 const CREASE = Math.cos(toRadians(35));
@@ -73,6 +74,7 @@ export function sweepSection(
     builder.vertex(
       [frame.point.x + frame.out.x * u, y, frame.point.z + frame.out.z * u],
       [frame.out.x * normal.x, normal.y, frame.out.z * normal.x],
+      frame.along,
     );
   normals.forEach(([start, end], index) => {
     const from = profile[index];

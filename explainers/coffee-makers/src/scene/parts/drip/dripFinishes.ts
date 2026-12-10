@@ -10,7 +10,7 @@ import { withSurface } from '../surfaces';
 const LIGHT = activeScheme() === 'light';
 const BODY_REFLECTION = LIGHT ? 2.6 : 1.8;
 const RIM = { innerPx: 1.2, outerPx: 3.2, light: 0.85, opacity: 0.9 } as const;
-const EDGE = { shade: LIGHT ? 0.55 : 0, tone: '0.3, 0.36, 0.4' } as const;
+const EDGE = { shade: LIGHT ? 0.85 : 0, tone: '0.32, 0.37, 0.4' } as const;
 const STREAK = { from: 0.5, peak: 0.62, to: 0.78, floor: 0.4, light: 0.4, opacity: 0.35 } as const;
 
 function gloss(color: string, roughness: number): MaterialFinish {

@@ -255,7 +255,8 @@ class DripMachine implements MachineBuild {
     const rising = Math.min(1, pose.bedWet / SWELL.rise);
     const held = Math.max(pose.showerFlow, pose.basketPool);
     const swell = rising * (SWELL.settle + (1 - SWELL.settle) * held);
-    this.grounds.mesh.morphTargetInfluences![0] = swell;
+    const influences = this.grounds.mesh.morphTargetInfluences;
+    if (influences) influences[0] = swell;
     return swell;
   }
 
