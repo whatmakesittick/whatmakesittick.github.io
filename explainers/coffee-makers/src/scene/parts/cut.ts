@@ -39,13 +39,20 @@ const FRAGMENT_FACE = /* glsl */ `
 if (!gl_FrontFacing) outgoingLight = mix(diffuseColor.rgb, vec3(1.0), ${CUT.capLift.toFixed(2)});
 `;
 
-const FRAGMENT_EDGE = /* glsl */ `
+const EDGE_TONE: Readonly<Record<'shell' | 'glass', string>> = {
+  shell: `diffuseColor.rgb * ${CUT.edgeShade.toFixed(2)}`,
+  glass: `mix(diffuseColor.rgb, vec3(1.0), ${CUT.glassEdgeLift.toFixed(2)})`,
+};
+
+function edgeChunk(mode: 'shell' | 'glass'): string {
+  return /* glsl */ `
 float cutGap = uCutZ - vCutZ;
 float cutGapPx = cutGap / max(fwidth(vCutZ), 0.000001);
 float cutEdge = step(${CUT.edgeMinGapM.toExponential(1)}, cutGap) * (1.0 - smoothstep(${CUT.edgePx.toFixed(2)}, ${(CUT.edgePx + 1).toFixed(2)}, cutGapPx));
-vec3 cutLine = mix(diffuseColor.rgb * ${CUT.edgeShade.toFixed(2)}, vec3(${CUT.glowColor.join(', ')}), uCutGlow);
+vec3 cutLine = mix(${EDGE_TONE[mode]}, vec3(${CUT.glowColor.join(', ')}), uCutGlow);
 outgoingLight = mix(outgoingLight, cutLine, cutEdge);
 `;
+}
 
 const patched = new WeakSet<Material>();
 const variants = new WeakMap<MaterialFinish, Record<CutMode, MaterialFinish>>();
@@ -62,7 +69,7 @@ function patchShader(shader: WebGLProgramParametersWithUniforms, mode: CutMode):
     FRAGMENT_DISCARD,
   );
   if (mode === 'clip') return;
-  const surface = mode === 'shell' ? FRAGMENT_FACE + FRAGMENT_EDGE : FRAGMENT_EDGE;
+  const surface = mode === 'shell' ? FRAGMENT_FACE + edgeChunk(mode) : edgeChunk(mode);
   shader.fragmentShader = inject(
     shader.fragmentShader,
     '#include <opaque_fragment>',

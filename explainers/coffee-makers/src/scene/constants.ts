@@ -5,6 +5,7 @@ export const CUT = {
   edgePx: 0.8,
   edgeMinGapM: 1e-5,
   edgeShade: 0.3,
+  glassEdgeLift: 0.7,
   glowColor: [2.4, 1.8, 1.1],
 } as const;
 

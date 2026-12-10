@@ -44,7 +44,7 @@ const DEPTH_SHADE = { reachM: 0.05, amount: 0.3 } as const;
 const TINT_SATURATION = 1.6;
 const HOT_SATURATION = 0.35;
 const MENISCUS = { innerPx: 1.2, outerPx: 2.6, lift: 0.55 } as const;
-const SHEEN = { power: 3, amount: 0.35 } as const;
+const SHEEN = { power: 3, amount: 0.25, tint: 0.5 } as const;
 const GAS_OPACITY = { rest: 0.06, full: 0.3 } as const;
 const GAS_FINISH = {
   color: THEME.steam,
@@ -113,7 +113,7 @@ const FRAGMENT_SURFACE = /* glsl */ `
 if (!gl_FrontFacing) {
   vec3 upView = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
   float sheen = pow(1.0 - abs(dot(normalize(vViewPosition), upView)), ${SHEEN.power.toFixed(1)});
-  outgoingLight = diffuseColor.rgb * 0.92 + totalEmissiveRadiance + ${SHEEN.amount.toFixed(2)} * sheen;
+  outgoingLight = diffuseColor.rgb * 0.92 + totalEmissiveRadiance + ${SHEEN.amount.toFixed(2)} * sheen * mix(diffuseColor.rgb, vec3(1.0), ${SHEEN.tint.toFixed(2)});
 }
 `;
 
