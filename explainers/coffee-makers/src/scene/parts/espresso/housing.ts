@@ -1,9 +1,10 @@
-import { CircleGeometry, Color, CylinderGeometry, SphereGeometry } from 'three';
+import { CircleGeometry, CylinderGeometry, SphereGeometry, Vector2 } from 'three';
 import type { BufferGeometry } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
 import { ESPRESSO_GEOMETRY } from '../../../model/layout';
 import { FINISHES } from '../../finishes';
 import type { StaticParts } from '../context';
+import { INTERIOR } from './espressoFinishes';
 import { tube } from './plumbing';
 import { outline, prism, rectangle } from './prism';
 import type { Corner } from './prism';
@@ -18,26 +19,35 @@ const HEAD_Y = ESPRESSO_GEOMETRY.group.topY;
 const WALL = 0.002;
 const ROUNDING = { top: 0.012, head: 0.005, foot: 0.003, tray: 0.009 } as const;
 const BEVEL = { housing: 0.005, tray: 0.004, plate: 0.0012 } as const;
-const INTERIOR_SHADE = 0.55;
-
-const INTERIOR: MaterialFinish = {
-  ...FINISHES.inside,
-  color: new Color(FINISHES.inside.color).multiplyScalar(INTERIOR_SHADE),
-};
+const FOOT = { height: 0.006, radius: 0.0075, inset: 0.014, sides: 16 } as const;
+const FLAT = -Math.PI / 2;
 
 const TRAY = { top: 0.032, width: 0.097 } as const;
-const GRID = { x: [-0.152, -0.003], z: 0.092, holeRadius: 0.0028, pitch: 0.014 } as const;
+const GRID = { x: [-0.152, -0.003], z: 0.092, holeRadius: 0.0026, pitch: 0.0105 } as const;
 const HOLE_SEGMENTS = 8;
-const HOLES = { x: [-0.142, -0.016], z: 0.08 } as const;
-const PLINTH = { x: [-0.0008, DEPTH + 0.0008], y: [0, 0.016], z: WIDTH + 0.0008 } as const;
+const HOLES = { x: [-0.145, -0.012], z: 0.084 } as const;
 const WARMER = { x: [-0.127, 0.066], y: [HEIGHT - 0.001, HEIGHT + 0.003], z: 0.09 } as const;
+const SLOTS = {
+  x: [-0.114, 0.054],
+  width: 0.0036,
+  pitch: 0.0118,
+  count: 13,
+  depth: 0.0003,
+} as const;
 const LID = { x: [0.072, 0.13], y: [HEIGHT - 0.001, HEIGHT + 0.0025], z: 0.078 } as const;
 const BADGE = { x: [-0.1362, -0.134], y: [0.262, 0.274], z: 0.024 } as const;
 
-const SWITCH = { x: [-0.1405, -0.1345], y: [0.301, 0.321], halfWidth: 0.0085 } as const;
+const SWITCH = { x: [-0.1372, -0.1345], y: [0.301, 0.321], halfWidth: 0.0085 } as const;
 const SWITCH_Z = [-0.03, 0, 0.03] as const;
+const ROCKER = {
+  back: -0.1368,
+  low: [-0.1379, 0.3032],
+  high: [-0.1405, 0.3188],
+  halfWidth: 0.0068,
+};
 
-const KNOB = { x: -0.103, y: 0.31, radius: 0.0115, depth: 0.017 } as const;
+const KNOB = { x: -0.103, y: 0.31, radius: 0.0115, depth: 0.017, taper: 0.92, sides: 24 } as const;
+const KNOB_CAP = { radius: 0.0072, depth: 0.0016 } as const;
 const WAND = { x: -0.112, y: 0.224, z: 0.109, ball: 0.0068, radius: 0.0038 } as const;
 const WAND_PATH = [
   [WAND.x, WAND.y, WAND.z],
@@ -53,9 +63,10 @@ const GRIP_RADIUS = 0.0066;
 const WAND_BEND = 0.03;
 
 function housingCorners(inset: number): Corner[] {
+  const bottom = FOOT.height + inset;
   return [
-    [inset, inset],
-    [DEPTH - inset, inset, ROUNDING.foot - inset],
+    [inset, bottom],
+    [DEPTH - inset, bottom, ROUNDING.foot - inset],
     [DEPTH - inset, HEIGHT - inset, ROUNDING.top - inset],
     [-DEPTH + inset, HEIGHT - inset, ROUNDING.top - inset],
     [-DEPTH + inset, HEAD_Y + inset, ROUNDING.head - inset],
@@ -64,9 +75,10 @@ function housingCorners(inset: number): Corner[] {
 }
 
 function trayCorners(inset: number): Corner[] {
+  const bottom = FOOT.height + inset;
   return [
-    [dripTray.x[0] + inset, inset, ROUNDING.tray - inset],
-    [dripTray.x[1] - inset, inset],
+    [dripTray.x[0] + inset, bottom, ROUNDING.tray - inset],
+    [dripTray.x[1] - inset, bottom],
     [dripTray.x[1] - inset, TRAY.top - inset],
     [dripTray.x[0] + inset, TRAY.top - inset, ROUNDING.tray - inset],
   ];
@@ -96,13 +108,23 @@ function holes(): BufferGeometry[] {
   for (let x = HOLES.x[0]; x <= HOLES.x[1]; x += GRID.pitch) {
     for (let z = -HOLES.z; z <= HOLES.z + 1e-6; z += GRID.pitch) {
       const hole = new CircleGeometry(GRID.holeRadius, HOLE_SEGMENTS);
-      geometries.push(hole.rotateX(-Math.PI / 2).translate(x, dripTray.topY + 0.0002, z));
+      geometries.push(hole.rotateX(FLAT).translate(x, dripTray.topY + 0.0002, z));
     }
   }
   return geometries;
 }
 
-function switches(): BufferGeometry[] {
+function warmerSlots(): BufferGeometry[] {
+  const first = (-(SLOTS.count - 1) / 2) * SLOTS.pitch;
+  const half = SLOTS.width / 2;
+  return Array.from({ length: SLOTS.count }, (_, index) => {
+    const z = first + index * SLOTS.pitch;
+    const top = WARMER.y[1];
+    return prism(rectangle(SLOTS.x, [z - half, z + half]), [top, top + SLOTS.depth]).rotateX(FLAT);
+  });
+}
+
+function bezels(): BufferGeometry[] {
   return SWITCH_Z.map((z) =>
     prism(rectangle(SWITCH.x, SWITCH.y), [z - SWITCH.halfWidth, z + SWITCH.halfWidth], {
       bevel: BEVEL.plate,
@@ -110,10 +132,42 @@ function switches(): BufferGeometry[] {
   );
 }
 
-function knob(): BufferGeometry {
-  return new CylinderGeometry(KNOB.radius * 0.92, KNOB.radius, KNOB.depth, 24)
+export function rocker(z: number): BufferGeometry {
+  const [lowX, lowY] = ROCKER.low;
+  const [highX, highY] = ROCKER.high;
+  const side = [
+    new Vector2(lowX, lowY),
+    new Vector2(ROCKER.back, lowY),
+    new Vector2(ROCKER.back, highY),
+    new Vector2(highX, highY),
+  ];
+  return prism(side, [z - ROCKER.halfWidth, z + ROCKER.halfWidth]);
+}
+
+export const LAMP_Z = SWITCH_Z[0];
+
+function feet(): BufferGeometry[] {
+  const xs = [dripTray.x[0] + FOOT.inset, DEPTH - FOOT.inset];
+  const zs = [-WIDTH + FOOT.inset, WIDTH - FOOT.inset];
+  return xs.flatMap((x) =>
+    zs.map((z) =>
+      new CylinderGeometry(FOOT.radius, FOOT.radius * 1.1, FOOT.height, FOOT.sides).translate(
+        x,
+        FOOT.height / 2,
+        z,
+      ),
+    ),
+  );
+}
+
+function knob(): BufferGeometry[] {
+  const body = new CylinderGeometry(KNOB.radius * KNOB.taper, KNOB.radius, KNOB.depth, KNOB.sides)
     .rotateX(Math.PI / 2)
     .translate(KNOB.x, KNOB.y, WIDTH + KNOB.depth / 2);
+  const cap = new CylinderGeometry(KNOB_CAP.radius, KNOB_CAP.radius, KNOB_CAP.depth, KNOB.sides)
+    .rotateX(Math.PI / 2)
+    .translate(KNOB.x, KNOB.y, WIDTH + KNOB.depth + KNOB_CAP.depth / 2);
+  return [body, cap];
 }
 
 export function addHousing(parts: StaticParts): void {
@@ -122,12 +176,16 @@ export function addHousing(parts: StaticParts): void {
   shell(parts, trayCorners, TRAY.width, BEVEL.tray, [dark, dark]);
   parts.add(MACHINE, 'steel', slab(GRID.x, [TRAY.top, dripTray.topY], GRID.z));
   holes().forEach((hole) => parts.add(MACHINE, 'plasticDark', hole));
-  parts.add(MACHINE, 'plasticDark', slab(PLINTH.x, PLINTH.y, PLINTH.z, BEVEL.tray));
-  parts.add(MACHINE, 'aluminium', slab(WARMER.x, WARMER.y, WARMER.z));
+  feet().forEach((foot) => parts.add(MACHINE, 'rubber', foot));
+  parts.add(MACHINE, 'steel', slab(WARMER.x, WARMER.y, WARMER.z));
+  warmerSlots().forEach((slot) => parts.add(MACHINE, 'plasticDark', slot));
   parts.add(MACHINE, 'plasticDark', slab(LID.x, LID.y, LID.z));
-  parts.add(MACHINE, 'aluminium', slab(BADGE.x, BADGE.y, BADGE.z));
-  switches().forEach((part) => parts.add(MACHINE, 'plasticDark', part));
-  parts.add(MACHINE, 'plasticDark', knob());
+  parts.add(MACHINE, 'chrome', slab(BADGE.x, BADGE.y, BADGE.z));
+  bezels().forEach((part) => parts.add(MACHINE, 'plasticDark', part));
+  SWITCH_Z.slice(1).forEach((z) => parts.add(MACHINE, 'plasticDark', rocker(z)));
+  const [body, cap] = knob();
+  parts.add(MACHINE, 'plasticDark', body);
+  parts.add(MACHINE, 'chrome', cap);
   addWand(parts);
 }
 
@@ -136,9 +194,9 @@ function addWand(parts: StaticParts): void {
   const stub = new CylinderGeometry(WAND.radius, WAND.radius, WAND.z - WIDTH, 12)
     .rotateX(Math.PI / 2)
     .translate(WAND.x, WAND.y, (WAND.z + WIDTH) / 2);
-  parts.add(MACHINE, 'steel', ball);
-  parts.add(MACHINE, 'steel', stub);
-  parts.add(MACHINE, 'steel', tube(WAND_PATH, WAND.radius, WAND_BEND));
+  parts.add(MACHINE, 'chrome', ball);
+  parts.add(MACHINE, 'chrome', stub);
+  parts.add(MACHINE, 'chrome', tube(WAND_PATH, WAND.radius, WAND_BEND));
   parts.add(MACHINE, 'plasticDark', tube(WAND_GRIP, GRIP_RADIUS));
 }
 

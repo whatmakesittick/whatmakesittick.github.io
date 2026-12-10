@@ -13,13 +13,15 @@ import { mergeGeometries } from '../../geometry/merge';
 import { halfSolid, revolve } from '../../geometry/revolve';
 import type { Profile, RevolveOptions } from '../../geometry/revolve';
 import { cycleShare, effectClock } from '../effects/clock';
+import { HeatHalo, applyHeat } from '../effects/heat';
 import { Grounds } from '../grounds';
 import { Liquid } from '../liquid';
 import type { LiquidKind } from '../liquid';
 import { StaticParts, partMaterial, trackedMesh } from '../context';
 import type { MachineBuild, PartContext } from '../context';
 import { EspressoEffects } from './espressoEffects';
-import { addHousing, addTank, tankWater } from './housing';
+import { LAMP_FINISH, PLATED, PORCELAIN, platedMaterial } from './espressoFinishes';
+import { LAMP_Z, addHousing, addTank, rocker, tankWater } from './housing';
 import {
   GROUP_LINE_TOP,
   GROUP_PASSAGE,
@@ -95,7 +97,16 @@ const AXES = {
 } as const;
 
 const NO_LEVEL = -1;
-const HEATER = { radius: 0.0021, glow: 0.35 } as const;
+const HEATER = { radius: 0.0021, gain: 0.9, closeGain: 0.5, haloM: 0.03 } as const;
+const HEAT = {
+  idle: 0.3,
+  pumping: 0.55,
+  peak: 0.82,
+  released: 0.7,
+  lampOn: 0.5,
+  lampGlow: 1.6,
+} as const;
+const HALO_X = [-0.09, -0.067, -0.044] as const;
 const PISTON_MOTION = { stroke: 0.003, period: 0.25 } as const;
 const PLUNGER_LIFT = 0.0035;
 const FLOW = { up: 3, down: -3, stream: -6, stripes: 0.6 } as const;
@@ -144,6 +155,17 @@ function perforated(bands: readonly Band[], span: Span, axis: number): BufferGeo
   );
 }
 
+function heaterShare(pose: EspressoPose): number {
+  if (pose.pumpOn) return lerp(HEAT.pumping, HEAT.peak, pose.pressureShare);
+  return lerp(HEAT.idle, HEAT.released, pose.venting);
+}
+
+function haloSpots(): Vec3[] {
+  return HEATER_LOOP.filter((_, index) => index % 3 === 0).flatMap(([, y]) =>
+    HALO_X.map((x): Vec3 => [x, y, 0]),
+  );
+}
+
 function streamPath(side: number): Vec3[] {
   return [
     [0, STREAM.top, 0],
@@ -162,6 +184,8 @@ class EspressoMachine implements MachineBuild {
   private readonly context: PartContext;
   private readonly cupTable = levelTable(CUP_WALL, (radius) => Math.PI * radius * radius);
   private heater!: MeshStandardMaterial;
+  private halo!: HeatHalo;
+  private lamp!: MeshStandardMaterial;
   private piston!: Mesh;
   private plunger!: Mesh;
   private supply!: Liquid;
@@ -215,7 +239,7 @@ class EspressoMachine implements MachineBuild {
     this.piston.position.y = pose.pumpOn ? PISTON_MOTION.stroke * stroke : 0;
     this.plunger.position.y = pose.groupOpen ? PLUNGER_LIFT : 0;
     this.effects.setState(pose, seconds);
-    this.heater.emissiveIntensity = HEATER.glow * this.closeUp;
+    this.setHeat(heaterShare(pose));
   }
 
   setSection(open: boolean): void {
@@ -226,7 +250,12 @@ class EspressoMachine implements MachineBuild {
 
   setCloseUp(factor: number): void {
     this.closeUp = factor;
-    this.heater.emissiveIntensity = HEATER.glow * factor;
+  }
+
+  private setHeat(share: number): void {
+    applyHeat(this.heater, share, HEATER.gain * lerp(HEATER.closeGain, 1, this.closeUp));
+    this.halo.set(share);
+    this.lamp.emissiveIntensity = share >= HEAT.lampOn ? HEAT.lampGlow : 0;
   }
 
   private setGroup(pose: EspressoPose, warmth: number, seconds: number): void {
@@ -298,16 +327,21 @@ class EspressoMachine implements MachineBuild {
         parts.add('espressoValve', 'plasticDark', ring(profile, AXES.valve, SMALL)),
       );
       coil(VALVE_COIL, AXES.valve).forEach((turn) => parts.add('espressoValve', 'coil', turn));
-      parts.add('espressoGroup', 'chrome', ring(GROUP_COLLAR, AXES.group));
-      parts.add('espressoGroup', 'chrome', ring(GROUP_BLOCK, AXES.group));
-      parts.add('espressoGroup', 'chrome', pipe(GROUP_PASSAGE));
+      parts.add('espressoGroup', PLATED, ring(GROUP_COLLAR, AXES.group));
+      parts.add('espressoGroup', PLATED, ring(GROUP_BLOCK, AXES.group));
+      parts.add('espressoGroup', PLATED, pipe(GROUP_PASSAGE));
       parts.add('espressoGroup', 'rubber', ring(GASKET, AXES.group));
       perforated(SCREEN_BANDS, SCREEN_Y, AXES.group).forEach((band) =>
         parts.add('espressoShowerScreen', 'steel', band),
       );
       parts.add('espressoShowerScreen', 'steel', around(SCREEN_SCREW, AXES.group, SMALL));
     });
+    platedMaterial(this.context, 'espressoGroup');
     this.heater = partMaterial(this.context, 'espressoBoiler', 'heaterRing');
+    this.halo = new HeatHalo(this.context, 'espressoBoiler', haloSpots(), HEATER.haloM);
+    this.root.add(this.halo.points);
+    this.lamp = partMaterial(this.context, 'espressoMachine', LAMP_FINISH, 'shell');
+    this.root.add(trackedMesh(this.context, rocker(LAMP_Z), this.lamp));
     this.plunger = this.moving('espressoValve', around(PLUNGER, AXES.valve, SMALL));
   }
 
@@ -317,23 +351,24 @@ class EspressoMachine implements MachineBuild {
       perforated(BASKET_BANDS, BASKET_FLOOR_Y, AXES.group).forEach((band) =>
         parts.add('espressoBasket', 'steel', band),
       );
-      parts.add('espressoPortafilter', 'chrome', ring(PORTAFILTER, AXES.group));
-      parts.add('espressoPortafilter', 'chrome', this.spoutBar());
+      parts.add('espressoPortafilter', PLATED, ring(PORTAFILTER, AXES.group));
+      parts.add('espressoPortafilter', PLATED, this.spoutBar());
       [-1, 1].forEach((side) =>
         parts.add(
           'espressoPortafilter',
-          'chrome',
+          PLATED,
           ring(SPOUT_NOZZLE, 0, SMALL).translate(AXES.group, 0, side * SPOUT_BAR.nozzleZ),
         ),
       );
       parts.add('espressoPortafilter', 'bakelite', this.handle(), 'plain');
-      parts.add('espressoCup', 'ceramic', around(CUP_SHELL, AXES.cup));
+      parts.add('espressoCup', PORCELAIN, around(CUP_SHELL, AXES.cup));
       parts.add(
         'espressoCup',
-        'ceramic',
+        PORCELAIN,
         tube(CUP_HANDLE, CUP_HANDLE_RADIUS).rotateY(CUP_HANDLE_TURN).translate(AXES.cup, 0, 0),
       );
     });
+    platedMaterial(this.context, 'espressoPortafilter');
     this.grounds = new Grounds(
       this.context,
       'espressoPuck',

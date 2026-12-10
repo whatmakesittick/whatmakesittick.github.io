@@ -1,4 +1,4 @@
-import { InstancedMesh, Mesh } from 'three';
+import { InstancedMesh, Mesh, Points } from 'three';
 import type { Object3D } from 'three';
 import { describe, expect, it } from 'vitest';
 import { MaterialLibrary } from '@core/scene/materials';
@@ -10,8 +10,8 @@ import type { AssemblyState } from '../../../ids';
 import { posesAt } from '../../../model/brew';
 import { buildEspresso } from './espressoMachine';
 
-const TRIANGLE_BUDGET = 25_000;
-const DRAW_BUDGET = 34;
+const TRIANGLE_BUDGET = 30_000;
+const DRAW_BUDGET = 39;
 
 function stateAt(phase: number): AssemblyState {
   return { phase, machine: 'espresso', view: { cutaway: true, labels: true }, ...posesAt(phase) };
@@ -37,6 +37,7 @@ function drawn(root: Object3D) {
   let meshes = 0;
   let triangles = 0;
   root.traverse((object) => {
+    if (object instanceof Points && isShown(object)) meshes += 1;
     if (!(object instanceof Mesh) || !isShown(object)) return;
     const index = object.geometry.getIndex();
     const vertices = index ? index.count : object.geometry.getAttribute('position').count;
@@ -53,7 +54,7 @@ describe('espresso machine', () => {
     expect([...machine.anchors.keys()].sort()).toEqual([...ESPRESSO_PART_IDS].sort());
   });
 
-  it.each([100, 600, 900])('stays inside the draw budget at phase %i', (phase) => {
+  it.each([0, 100, 300, 600, 900])('stays inside the draw budget at phase %i', (phase) => {
     const machine = build();
     machine.setState(stateAt(phase));
     machine.setSection(true);

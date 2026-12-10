@@ -19,8 +19,8 @@ export const PIPE = { outer: 0.0042, inner: 0.003, water: 0.0028, radial: 8 } as
 export const PIPE_RUNS = {
   supplyIn: [
     [0.1, 0.054, 0],
-    [0.1, 0.009, 0],
-    [0.045, 0.009, 0],
+    [0.1, 0.0135, 0],
+    [0.045, 0.0135, 0],
     [0.045, 0.021, 0],
   ],
   pumpToOpv: [
