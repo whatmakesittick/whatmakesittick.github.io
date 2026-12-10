@@ -1,6 +1,5 @@
 import { CatmullRomCurve3, CylinderGeometry, Group, LineCurve3, Vector3 } from 'three';
 import type { BufferGeometry, Curve, CurvePath, MeshStandardMaterial, Object3D } from 'three';
-import type { MaterialFinish } from '@core/scene/materials';
 import { toRadians } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 import type { Steps } from '@core/scene/pacing';
@@ -12,22 +11,35 @@ import { DRIP_FINAL_ML, DRIP_RECIPE } from '../../../model/recipes';
 import { unitsAtSeconds } from '../../../model/timeMap';
 import { levelAtVolume, levelTable } from '../../geometry/levels';
 import { mergeGeometries } from '../../geometry/merge';
-import { FINISHES } from '../../finishes';
 import { halfSolid, revolve } from '../../geometry/revolve';
 import type { Profile, RevolveOptions } from '../../geometry/revolve';
 import { bentPath, halfStream, pipeShell, rod } from '../../geometry/sweep';
 import { effectClock } from '../effects/clock';
+import { HeatHalo, applyHeat } from '../effects/heat';
+import { shadowGeometry, shadowMaterial } from '../effects/shadow';
 import { Grounds } from '../grounds';
 import { Liquid } from '../liquid';
 import type { LiquidKind } from '../liquid';
-import { StaticParts, partMaterial } from '../context';
+import { StaticParts, partMaterial, trackedMesh } from '../context';
 import type { MachineBuild, PartContext } from '../context';
+import { CarafeEffects } from './carafeEffects';
 import { DripEffects } from './dripEffects';
-import { HEATER_LENGTH, HEATER_VISIBLE, heaterFrames } from './heaterPath';
+import {
+  BODY,
+  CARAFE_GLASS_FINISH,
+  LID as LID_FINISH,
+  PAPER_FINISH,
+  PLATE_FINISH,
+  TANK_FINISH,
+  glassRim,
+} from './dripFinishes';
+import { pleated, shiftAlong, withDome } from './dripShapes';
+import { HEATER_LENGTH, HEATER_VISIBLE, heaterFrame, heaterFrames } from './heaterPath';
 import {
   BASKET,
   BASKET_HOLDER,
   BASKET_X,
+  BED_DOME,
   BED_TOP_Y,
   CARAFE_COFFEE,
   CARAFE_COLLAR,
@@ -40,6 +52,7 @@ import {
   HANDLE,
   HEATER_BORE,
   HEATER_ELEMENT,
+  HEATER_ELEMENT_Y,
   HEATER_SECTION,
   HEATER_WATER,
   HOSE,
@@ -52,6 +65,7 @@ import {
   PAPER,
   PLATE_RIB,
   PLATE_RIM,
+  PLATE_TOP_Y,
   PLEATS,
   POOL,
   RISER,
@@ -89,15 +103,17 @@ const BEND_SEGMENTS = 8;
 const HOSE_SEGMENTS = 24;
 const LINK_SEGMENTS = 12;
 const LINK_BEND = 0.008;
-const PLATE_GLOW = 0.12;
 const EMPTY_DROP = 0.0012;
 const WATER_GAP = 0.0003;
-const ELEMENT_GLOW = 0.6;
 const NO_LEVEL = -1;
-const STREAM_FLOW_RATE = -20;
 const ML_PER_CUBIC_METRE = 1e6;
-const TANK_FINISH: MaterialFinish = { ...FINISHES.tank, opacity: 0.14 };
-const PLATE_FINISH: MaterialFinish = { ...FINISHES.hotPlate, roughness: 0.55, metalness: 0.35 };
+const FLOW_RATE = { stream: 0.18, water: 0.06 } as const;
+const GLOW = { element: 1.1, plate: 0.3, plateShare: 0.45, halo: 0.034, spots: 6 } as const;
+const SWELL = { rise: 0.5, settle: 0.4 } as const;
+const SHADOW = 0.13;
+const PLATE_SHADOW_OPACITY = 0.6;
+const PAPER_PLEAT_DEPTH = 0.0012;
+const TICK = { length: 0.007, depth: 0.0004, front: -0.0001 } as const;
 
 const { reservoir, carafe } = DRIP_GEOMETRY;
 const RESERVOIR_AREA = (reservoir.x[1] - reservoir.x[0]) * (reservoir.z[1] - reservoir.z[0]);
@@ -144,8 +160,11 @@ class DripMachine implements MachineBuild {
   private stream!: Liquid;
   private grounds!: Grounds;
   private effects!: DripEffects;
+  private carafeEffects!: CarafeEffects;
+  private halo!: HeatHalo;
   private heat = 0;
   private closeUp = 1;
+  private open = true;
 
   constructor(context: PartContext) {
     this.context = context;
@@ -163,10 +182,14 @@ class DripMachine implements MachineBuild {
     this.parts.flush(this.root);
     this.plate = partMaterial(this.context, 'dripHotPlate', PLATE_FINISH, 'shell');
     this.element = partMaterial(this.context, 'dripHeater', 'heaterRing', 'shell');
+    glassRim(partMaterial(this.context, 'dripCarafe', CARAFE_GLASS_FINISH, 'glass'));
+    this.addLevelTicks();
+    this.addGlowAndShadow();
     yield;
     this.addLiquids();
     this.effects = new DripEffects(this.context, this.root, this.riser);
-    this.hidden.push(...this.effects.objects);
+    this.carafeEffects = new CarafeEffects(this.context, this.root, carafe.x);
+    this.hidden.push(...this.effects.objects, ...this.carafeEffects.objects, this.halo.points);
     DRIP_PART_IDS.forEach((part) =>
       this.anchors.set(part, anchorAt(this.root, ...PART_POSITIONS[part])),
     );
@@ -181,9 +204,10 @@ class DripMachine implements MachineBuild {
         ? reservoir.y[0] + pose.reservoirWater * RESERVOIR_RISE
         : reservoir.y[0] - EMPTY_DROP;
     this.coldWater.setLevel(water);
-    this.heaterWater.setTint(pose.waterTint);
-    this.column.setLevel(water).setTint(pose.waterTint);
+    this.heaterWater.setTint(pose.waterTint).setFlow(pose.spurting, seconds);
+    this.column.setLevel(water).setTint(pose.waterTint).setFlow(pose.spurting, seconds);
     this.grounds.setWet(pose.bedWet);
+    const swell = this.setSwell(pose);
     const poolTop = BED_TOP_Y + DRIP_GEOMETRY.poolDepth * pose.basketPool;
     this.pool
       .setShown(pose.basketPool > 0)
@@ -198,13 +222,21 @@ class DripMachine implements MachineBuild {
     this.heat = pose.heat;
     this.applyGlow();
     const pumping = seconds - PUMP_START_S;
-    this.effects.setState(pose, seconds, { standing: water, bed: poolTop, pumping });
+    this.effects.setState(pose, seconds, { standing: water, pool: poolTop, swell, pumping });
+    this.carafeEffects.setState(seconds, {
+      level: coffee,
+      flow: pose.carafeFlow,
+      coffee: pose.carafeCoffee,
+      heat: pose.heat,
+    });
   }
 
   setSection(open: boolean): void {
     [this.coldWater, this.pool, this.coffee, this.stream].forEach((liquid) =>
       liquid.setSection(open),
     );
+    this.open = open;
+    this.applyGlow();
   }
 
   setCloseUp(factor: number): void {
@@ -213,8 +245,18 @@ class DripMachine implements MachineBuild {
   }
 
   private applyGlow(): void {
-    this.plate.emissiveIntensity = PLATE_GLOW * this.heat * this.closeUp;
-    this.element.emissiveIntensity = ELEMENT_GLOW * this.heat * this.closeUp;
+    applyHeat(this.plate, this.heat * GLOW.plateShare, GLOW.plate * this.closeUp);
+    applyHeat(this.element, this.heat, GLOW.element * this.closeUp);
+    this.halo.set(this.heat * this.closeUp);
+    this.halo.points.visible &&= this.open;
+  }
+
+  private setSwell(pose: AssemblyState['drip']): number {
+    const rising = Math.min(1, pose.bedWet / SWELL.rise);
+    const held = Math.max(pose.showerFlow, pose.basketPool);
+    const swell = rising * (SWELL.settle + (1 - SWELL.settle) * held);
+    this.grounds.mesh.morphTargetInfluences![0] = swell;
+    return swell;
   }
 
   private setStream(flow: number, floor: number, seconds: number): void {
@@ -231,20 +273,19 @@ class DripMachine implements MachineBuild {
     const housing = hollowSlab(HOUSING);
     const lid = hollowSlab(LID);
     parts
-      .add('dripMachine', 'plasticDark', housing.outer)
-      .add('dripMachine', 'rubber', housing.inner)
-      .add('dripMachine', 'plasticMid', lid.outer)
-      .add('dripMachine', 'rubber', lid.inner)
-      .add('dripMachine', 'rubber', boxOf(SHELF.x, SHELF.y, [-SHELF.z, SHELF.z]))
-      .add('dripMachine', 'plasticDark', revolveAt(BASKET_HOLDER, BASKET_X, RING))
+      .add('dripMachine', BODY, housing.outer)
+      .add('dripMachine', 'inside', housing.inner)
+      .add('dripMachine', LID_FINISH, lid.outer)
+      .add('dripMachine', 'inside', lid.inner)
+      .add('dripMachine', 'inside', boxOf(SHELF.x, SHELF.y, [-SHELF.z, SHELF.z]))
+      .add('dripMachine', BODY, revolveAt(BASKET_HOLDER, BASKET_X, RING))
       .add('dripMachine', 'chrome', boxOf(TRIM.x, TRIM.y, [-TRIM.z, TRIM.z]))
       .add('dripMachine', 'chrome', boxOf(SWITCH.bezel.x, SWITCH.bezel.y, SWITCH.bezel.z))
-      .add('dripMachine', 'plasticMid', this.rocker())
+      .add('dripHeater', 'heaterRing', this.rocker())
       .add('dripHeater', 'heaterRing', boxOf(SWITCH.lamp.x, SWITCH.lamp.y, SWITCH.lamp.z));
-    this.feet().forEach((foot) => parts.add('dripMachine', 'plasticDark', foot));
+    this.feet().forEach((foot) => parts.add('dripMachine', BODY, foot));
     this.windowPanes().forEach((pane) => parts.add('dripReservoir', TANK_FINISH, pane, 'glass'));
-    this.levelMarks().forEach((mark) => parts.add('dripMachine', 'plasticMid', mark));
-    this.vents().forEach((vent) => parts.add('dripMachine', 'rubber', vent));
+    this.vents().forEach((vent) => parts.add('dripMachine', BODY, vent));
   }
 
   private rocker(): BufferGeometry {
@@ -275,14 +316,43 @@ class DripMachine implements MachineBuild {
     return [boxOf(x, y, [depth - PANE_DEPTH / 2, depth + PANE_DEPTH / 2])];
   }
 
-  private levelMarks(): BufferGeometry[] {
-    const left = bounds(WINDOW, 0, 0)[0] + MARK.width / 4;
-    const face = HOUSING.halfWidth - HOUSING.wall / 2 + PANE_DEPTH / 2;
+  private levelMarks(left: number, z: readonly number[], length: number): BufferGeometry[] {
     return MARK.ml.map((ml, index) => {
       const y = reservoir.y[0] + ml / ML_PER_CUBIC_METRE / RESERVOIR_AREA;
-      const width = index === MARK.ml.length - 1 ? MARK.width * MARK.fullScale : MARK.width;
-      return boxOf([left, left + width], [y, y + MARK.height], [face, face + MARK.depth]);
+      const scale = index === MARK.ml.length - 1 ? MARK.fullScale : 1;
+      return boxOf([left, left + length * scale], [y, y + MARK.height], z);
     });
+  }
+
+  private addLevelTicks(): void {
+    const face = HOUSING.halfWidth - HOUSING.wall / 2 + PANE_DEPTH / 2;
+    const window = this.levelMarks(
+      bounds(WINDOW, 0, 0)[0] + MARK.width / 4,
+      [face, face + MARK.depth],
+      MARK.width,
+    );
+    const section = this.levelMarks(
+      reservoir.x[0],
+      [TICK.front - TICK.depth, TICK.front],
+      TICK.length,
+    );
+    const material = partMaterial(this.context, 'dripReservoir', 'ceramic', 'shell');
+    this.root.add(trackedMesh(this.context, merged(...window, ...section), material));
+  }
+
+  private addGlowAndShadow(): void {
+    const spots = Array.from({ length: GLOW.spots }, (_, index) => {
+      const { point } = heaterFrame((HEATER_VISIBLE * (index + 0.5)) / GLOW.spots);
+      return [point.x, HEATER_ELEMENT_Y, point.z] as const;
+    });
+    this.halo = new HeatHalo(this.context, 'dripHeater', spots, GLOW.halo);
+    const shadow = trackedMesh(
+      this.context,
+      shadowGeometry({ x: carafe.x, z: 0, y: PLATE_TOP_Y, width: SHADOW, depth: SHADOW }),
+      shadowMaterial(this.context, 'dripHotPlate', PLATE_SHADOW_OPACITY),
+    );
+    shadow.renderOrder = -1;
+    this.root.add(this.halo.points, shadow);
   }
 
   private vents(): BufferGeometry[] {
@@ -352,18 +422,22 @@ class DripMachine implements MachineBuild {
       .add('dripHotPlate', PLATE_FINISH, revolveAt(HOT_PLATE, carafe.x, ROUND))
       .add('dripHotPlate', PLATE_FINISH, revolveAt(PLATE_RIB, carafe.x, RING))
       .add('dripMachine', 'chrome', revolveAt(PLATE_RIM, carafe.x, RING))
-      .add('dripBasket', 'plasticDark', revolveAt(BASKET, BASKET_X, RING))
-      .add('dripBasket', 'plasticDark', revolveAt(DRIP_STOP, BASKET_X, SMALL))
-      .add('dripBasket', 'paper', revolveAt(PAPER, BASKET_X, { sides: PLEATS, facets: true }))
-      .add('dripShowerhead', 'plasticMid', revolveAt(SHOWERHEAD, BASKET_X, RING))
-      .add('dripCarafe', 'glass', revolveAt(CARAFE_GLASS, carafe.x, ROUND), 'glass')
+      .add('dripBasket', BODY, revolveAt(BASKET, BASKET_X, RING))
+      .add('dripBasket', BODY, revolveAt(DRIP_STOP, BASKET_X, SMALL))
+      .add(
+        'dripBasket',
+        PAPER_FINISH,
+        pleated(PAPER, PLEATS, PAPER_PLEAT_DEPTH).translate(BASKET_X, 0, 0),
+      )
+      .add('dripShowerhead', LID_FINISH, revolveAt(SHOWERHEAD, BASKET_X, RING))
+      .add('dripCarafe', CARAFE_GLASS_FINISH, revolveAt(CARAFE_GLASS, carafe.x, ROUND), 'glass')
       .add('dripCarafe', 'bakelite', revolveAt(CARAFE_COLLAR, carafe.x, RING))
       .add('dripCarafe', 'bakelite', revolveAt(CARAFE_LID, carafe.x, RING))
       .add('dripCarafe', 'bakelite', merged(handle.outer, handle.inner));
     this.grounds = new Grounds(
       this.context,
       'dripGrounds',
-      halfSolid(GROUNDS_BED, ROUND).translate(BASKET_X, 0, 0),
+      withDome(halfSolid(GROUNDS_BED, ROUND).translate(BASKET_X, 0, 0), BED_DOME, BASKET_X),
       [GROUNDS_BED[0][1], BED_TOP_Y],
       'above',
     );
@@ -387,18 +461,22 @@ class DripMachine implements MachineBuild {
     this.coldWater = this.liquid(
       'dripReservoir',
       'water',
-      merged(this.reservoirBox(0), ...this.inletWater()),
+      merged(this.reservoirBox(TICK.front - TICK.depth - WATER_GAP), ...this.inletWater()),
       merged(this.reservoirBox(reservoir.z[1]), ...this.inletWater()),
     );
     this.heaterWater = this.liquid(
       'dripHeater',
       'water',
       sweepSection(heaterFrames(0, HEATER_VISIBLE, WATER_STEPS), HEATER_WATER, true),
+      undefined,
+      FLOW_RATE.water,
     );
     this.column = this.liquid(
       'dripRiser',
       'water',
-      this.alongRiser((piece, segments) => halfStream(piece, RISER.water, { segments })),
+      this.alongRiser((piece, segments) => halfStream(piece, RISER.water, { segments }), true),
+      undefined,
+      FLOW_RATE.water,
     );
     this.pool = this.liquid(
       'dripBasket',
@@ -424,7 +502,7 @@ class DripMachine implements MachineBuild {
       'coffee',
       halfStream(fall, STREAM.radius, { segments: 1 }),
       rod(fall, STREAM.radius, { segments: 1 }),
-      STREAM_FLOW_RATE,
+      FLOW_RATE.stream,
     );
     this.stream.meshes.forEach((mesh) => (mesh.position.x = BASKET_X));
     this.hidden.push(this.pool.half, this.stream.half);
@@ -432,11 +510,14 @@ class DripMachine implements MachineBuild {
 
   private alongRiser(
     build: (piece: Curve<Vector3>, segments: number) => BufferGeometry,
+    continuous = false,
   ): BufferGeometry {
+    const starts = [0, ...this.riser.getCurveLengths()];
     return merged(
-      ...this.riser.curves.map((piece) =>
-        build(piece, piece instanceof LineCurve3 ? 1 : BEND_SEGMENTS),
-      ),
+      ...this.riser.curves.map((piece, index) => {
+        const geometry = build(piece, piece instanceof LineCurve3 ? 1 : BEND_SEGMENTS);
+        return continuous ? shiftAlong(geometry, starts[index]) : geometry;
+      }),
     );
   }
 

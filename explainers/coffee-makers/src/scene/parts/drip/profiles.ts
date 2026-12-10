@@ -101,6 +101,8 @@ export const HOT_PLATE: Profile = [
   [0, 0.064],
 ];
 
+export const PLATE_TOP_Y = HOT_PLATE[HOT_PLATE.length - 1][1];
+
 export const PLATE_RIB: Profile = [
   [0.05, 0.053],
   [0.058, 0.053],
@@ -118,6 +120,7 @@ export const PLATE_RIM: Profile = [
 
 export const HEATER_LEG = 0.05;
 export const BORE_Y = 0.042;
+export const HEATER_BORE_RADIUS = 0.004;
 
 export const HEATER_SECTION: Profile = [
   [0, 0.037],
@@ -128,8 +131,9 @@ export const HEATER_SECTION: Profile = [
   [0, 0.053],
 ];
 
-export const HEATER_BORE: Profile = semicircle(BORE_Y, 0.004, UP, -UP);
-export const HEATER_ELEMENT: Profile = semicircle(0.0495, 0.00225, UP, -UP);
+export const HEATER_BORE: Profile = semicircle(BORE_Y, HEATER_BORE_RADIUS, UP, -UP);
+export const HEATER_ELEMENT_Y = 0.0495;
+export const HEATER_ELEMENT: Profile = semicircle(HEATER_ELEMENT_Y, 0.00225, UP, -UP);
 export const HEATER_WATER: Profile = semicircle(BORE_Y, 0.0037, -UP, UP);
 
 export const VALVE_X = -0.08;
@@ -254,6 +258,13 @@ export const POOL: Profile = [
   [0, 0.2502],
 ];
 export const BED_TOP_Y = 0.24;
+export const BED_DOME = {
+  bottom: GROUNDS_BED[0][1],
+  top: BED_TOP_Y,
+  radius: GROUNDS_BED[2][0],
+  edge: 0.0012,
+  crown: 0.0042,
+} as const;
 
 export const SHOWERHEAD: Profile = [
   [0.0035, 0.296],

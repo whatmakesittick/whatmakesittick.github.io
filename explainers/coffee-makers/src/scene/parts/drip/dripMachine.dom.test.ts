@@ -10,8 +10,9 @@ import { posesAt } from '../../../model/brew';
 import { buildDrip } from './dripMachine';
 
 const TRIANGLE_BUDGET = 25_000;
-const DRAW_CALL_BUDGET = 28;
+const DRAW_CALL_BUDGET = 31;
 const PHASES = [0, 120, 240, 470, 600, 860, 900, 999];
+const MATRIX_SIZE = 16;
 
 function stateAt(phase: number, cutaway = true): AssemblyState {
   return { phase, machine: 'drip', view: { cutaway, labels: true }, ...posesAt(phase) };
@@ -73,7 +74,10 @@ describe('drip machine', () => {
     const snapshot = () =>
       shownMeshes(drip)
         .filter((mesh) => mesh instanceof InstancedMesh)
-        .flatMap((mesh) => [...(mesh as InstancedMesh).instanceMatrix.array]);
+        .flatMap((mesh) => {
+          const instances = mesh as InstancedMesh;
+          return [...instances.instanceMatrix.array.slice(0, instances.count * MATRIX_SIZE)];
+        });
     drip.setState(stateAt(600));
     const first = snapshot();
     drip.setState(stateAt(240));
