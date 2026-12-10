@@ -47,6 +47,12 @@ function stepShare(share: number): number {
   return 1 - (1 - eased) ** 3;
 }
 
+export interface DripLevels {
+  readonly standing: number;
+  readonly bed: number;
+  readonly pumping: number;
+}
+
 export class DripEffects {
   readonly objects: readonly Object3D[];
   private readonly ball: Mesh;
@@ -86,20 +92,21 @@ export class DripEffects {
     root.add(this.ball, ...this.objects);
   }
 
-  setState(pose: DripPose, seconds: number, standingY: number, bedY: number): void {
+  setState(pose: DripPose, seconds: number, levels: DripLevels): void {
     const share = cycleShare(seconds, SPURT_PERIOD);
     const step = stepShare(share);
     const spurting = pose.spurting > 0;
-    const standing = this.verticalStart + standingY - this.verticalY;
+    const standing = this.verticalStart + levels.standing - this.verticalY;
+    const front = standing + (levels.pumping * SLUG.spacing) / SPURT_PERIOD;
     this.setBall(spurting ? share : 1);
-    this.setSlugs(spurting, standing, step);
+    this.setSlugs(spurting, standing, Math.min(front, this.riserLength), step);
     this.bubbles.begin();
     if (spurting) {
       this.addHeaterBubbles(step);
       this.addRisingBubbles(standing, step);
     }
     this.bubbles.end();
-    this.setDrops(pose.showerFlow, seconds, bedY);
+    this.setDrops(pose.showerFlow, seconds, levels.bed);
   }
 
   private setBall(share: number): void {
@@ -109,11 +116,11 @@ export class DripEffects {
     this.ball.position.y = lerp(BALL.restY, BALL.seatY, seated);
   }
 
-  private setSlugs(spurting: boolean, standing: number, step: number): void {
+  private setSlugs(spurting: boolean, standing: number, front: number, step: number): void {
     let count = 0;
     for (let index = 0; spurting && index < SLUG.count; index += 1) {
       const along = standing + SLUG.lead + SLUG.spacing * (index + step);
-      if (along > this.riserLength - SLUG.length / 2) break;
+      if (along > front - SLUG.length / 2) break;
       const share = along / this.riserLength;
       this.riser.getPointAt(share, this.at);
       this.riser.getTangentAt(share, this.tangent);

@@ -9,6 +9,7 @@ import { DRIP_PART_IDS } from '../../../ids';
 import type { AssemblyState, PartId } from '../../../ids';
 import { DRIP_GEOMETRY, MACHINE_ORIGINS, PART_POSITIONS } from '../../../model/layout';
 import { DRIP_FINAL_ML, DRIP_RECIPE } from '../../../model/recipes';
+import { unitsAtSeconds } from '../../../model/timeMap';
 import { levelAtVolume, levelTable } from '../../geometry/levels';
 import { mergeGeometries } from '../../geometry/merge';
 import { FINISHES } from '../../finishes';
@@ -88,7 +89,9 @@ const BEND_SEGMENTS = 8;
 const HOSE_SEGMENTS = 24;
 const LINK_SEGMENTS = 12;
 const LINK_BEND = 0.008;
-const PLATE_GLOW = 0.22;
+const PLATE_GLOW = 0.12;
+const EMPTY_DROP = 0.0012;
+const WATER_GAP = 0.0003;
 const ELEMENT_GLOW = 0.6;
 const NO_LEVEL = -1;
 const STREAM_FLOW_RATE = -20;
@@ -100,6 +103,7 @@ const { reservoir, carafe } = DRIP_GEOMETRY;
 const RESERVOIR_AREA = (reservoir.x[1] - reservoir.x[0]) * (reservoir.z[1] - reservoir.z[0]);
 const RESERVOIR_RISE = DRIP_RECIPE.waterG / ML_PER_CUBIC_METRE / RESERVOIR_AREA;
 const CARAFE_FLOOR_Y = CARAFE_COFFEE[0][1];
+const PUMP_START_S = effectClock(unitsAtSeconds('drip', DRIP_RECIPE.warmUpS));
 
 function revolveAt(profile: Profile, x: number, options: RevolveOptions): BufferGeometry {
   return revolve(profile, options).translate(x, 0, 0);
@@ -172,7 +176,10 @@ class DripMachine implements MachineBuild {
   setState(state: AssemblyState): void {
     const pose = state.drip;
     const seconds = effectClock(state.phase);
-    const water = reservoir.y[0] + pose.reservoirWater * RESERVOIR_RISE;
+    const water =
+      pose.reservoirWater > 0
+        ? reservoir.y[0] + pose.reservoirWater * RESERVOIR_RISE
+        : reservoir.y[0] - EMPTY_DROP;
     this.coldWater.setLevel(water);
     this.heaterWater.setTint(pose.waterTint);
     this.column.setLevel(water).setTint(pose.waterTint);
@@ -190,7 +197,8 @@ class DripMachine implements MachineBuild {
     this.setStream(pose.carafeFlow, Math.max(coffee, CARAFE_FLOOR_Y), seconds);
     this.heat = pose.heat;
     this.applyGlow();
-    this.effects.setState(pose, seconds, water, poolTop);
+    const pumping = seconds - PUMP_START_S;
+    this.effects.setState(pose, seconds, { standing: water, bed: poolTop, pumping });
   }
 
   setSection(open: boolean): void {
@@ -433,7 +441,9 @@ class DripMachine implements MachineBuild {
   }
 
   private reservoirBox(front: number): BufferGeometry {
-    return boxOf(reservoir.x, reservoir.y, [reservoir.z[0], front]);
+    const [left, right] = reservoir.x;
+    const z = [reservoir.z[0] + WATER_GAP, front > 0 ? front - WATER_GAP : front];
+    return boxOf([left + WATER_GAP, right - WATER_GAP], reservoir.y, z);
   }
 
   private inletWater(): BufferGeometry[] {
