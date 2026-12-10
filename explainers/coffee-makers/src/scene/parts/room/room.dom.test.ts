@@ -6,7 +6,7 @@ import { createSceneTextures } from '@core/scene/textures';
 import { buildRoom } from './room';
 
 const DRAW_CALL_BUDGET = 12;
-const TRIANGLE_BUDGET = 8_000;
+const TRIANGLE_BUDGET = 9_000;
 
 function meshes(): Mesh[] {
   const root = buildRoom({

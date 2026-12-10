@@ -13,6 +13,7 @@ import { contactShadows, machineSpots } from './contactShadows';
 import { addProps, propSpots } from './props';
 import { withRoomLight } from './roomLight';
 import { FLOOR_Y, ROOM_LOOK, RUN } from './roomLook';
+import { withVertexLight } from './vertexLight';
 
 type Box = readonly [x0: number, x1: number, y0: number, y1: number, z0: number, z1: number];
 type Sheen = Pick<MaterialFinish, 'roughness' | 'envMapIntensity'>;
@@ -23,6 +24,9 @@ const TILE_M = 0.3;
 const FLOOR_TILE_M = 1.2;
 const BAND_M = 0.6;
 const PLANE_M = 16;
+const PLANE_CELL_M = 1;
+const BAND_CELL_M = 0.075;
+const TOP_CELL_M = 0.075;
 const TILE_PROUD = 0.002;
 const BEVEL = 0.004;
 const WHITE = '#ffffff';
@@ -71,12 +75,23 @@ function cabinetRun(): Record<'fronts' | 'body' | 'handles', Box[]> {
   return { fronts, body, handles };
 }
 
+function cells(lengthM: number, cellM: number): number {
+  return Math.ceil(lengthM / cellM);
+}
+
 function worktop(): BufferGeometry[] {
   const [[x0, x1], [z0, z1], top] = [COUNTER.x, COUNTER.z, COUNTER.topY];
   const [edge, slope] = [top - BEVEL / 2, BEVEL * Math.SQRT2];
   return [
     slab([x0, x1, TOP, top - BEVEL, z0, z1]),
-    slab([x0 + BEVEL, x1 - BEVEL, top - BEVEL, top, z0, z1 - BEVEL]),
+    new PlaneGeometry(
+      x1 - x0 - 2 * BEVEL,
+      z1 - z0 - BEVEL,
+      cells(x1 - x0, TOP_CELL_M),
+      cells(z1 - z0, TOP_CELL_M),
+    )
+      .rotateX(-Math.PI / 2)
+      .translate((x0 + x1) / 2, top, (z0 + z1 - BEVEL) / 2),
     new PlaneGeometry(x1 - x0, slope).rotateX(-Math.PI / 4).translate(0, edge, z1 - BEVEL / 2),
     ...[x0, x1].map((x) =>
       new PlaneGeometry(slope, z1 - z0)
@@ -101,10 +116,10 @@ function textured(
 function addLit(
   context: PartContext,
   parts: StaticParts,
-  finish: MaterialFinish,
-  geometry: BufferGeometry,
+  [finish, geometry]: readonly [MaterialFinish, BufferGeometry],
 ) {
-  withRoomLight(partMaterial(context, UNDIMMED_GROUP, finish, 'plain'));
+  const material = partMaterial(context, UNDIMMED_GROUP, finish, 'plain');
+  withVertexLight(withRoomLight(material));
   parts.add(UNDIMMED_GROUP, finish, geometry, 'plain');
 }
 
@@ -124,7 +139,12 @@ function furniture(context: PartContext, parts: StaticParts): void {
     ...worktop().map((part) => [stone, part] as const),
     [
       textured(context, tilePainter(ROOM_LOOK.tile), TILE_PX, tiles, ROOM_LOOK.tiles),
-      new PlaneGeometry(LENGTH, BAND_M).translate(0, BAND_M / 2, wallZ + TILE_PROUD),
+      new PlaneGeometry(
+        LENGTH,
+        BAND_M,
+        cells(LENGTH, BAND_CELL_M),
+        cells(BAND_M, BAND_CELL_M),
+      ).translate(0, BAND_M / 2, wallZ + TILE_PROUD),
     ],
     [
       textured(
@@ -134,17 +154,27 @@ function furniture(context: PartContext, parts: StaticParts): void {
         [floorRepeat, floorRepeat],
         FLOOR_SHEEN,
       ),
-      new PlaneGeometry(PLANE_M, PLANE_M)
+      new PlaneGeometry(
+        PLANE_M,
+        PLANE_M,
+        cells(PLANE_M, PLANE_CELL_M),
+        cells(PLANE_M, PLANE_CELL_M),
+      )
         .rotateX(-Math.PI / 2)
         .translate(0, FLOOR_Y, wallZ + PLANE_M / 2),
     ],
     [
       FINISHES.wall,
-      new PlaneGeometry(PLANE_M, PLANE_M / 2).translate(0, FLOOR_Y + PLANE_M / 4, wallZ),
+      new PlaneGeometry(
+        PLANE_M,
+        PLANE_M / 2,
+        cells(PLANE_M, PLANE_CELL_M),
+        cells(PLANE_M / 2, PLANE_CELL_M),
+      ).translate(0, FLOOR_Y + PLANE_M / 4, wallZ),
     ],
     ...run.fronts.map((front) => [cabinet, slab(front)] as const),
   ] as const;
-  surfaces.forEach(([finish, geometry]) => addLit(context, parts, finish, geometry));
+  surfaces.forEach((surface) => addLit(context, parts, surface));
   const shadowGap = { color: ROOM_LOOK.seam, roughness: 0.8, metalness: 0 };
   run.body.forEach((part) => parts.add(UNDIMMED_GROUP, shadowGap, slab(part), 'plain'));
   run.handles.forEach((part) => parts.add(UNDIMMED_GROUP, 'steel', slab(part), 'plain'));
