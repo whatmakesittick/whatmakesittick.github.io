@@ -13,8 +13,13 @@ describe('resolveRegion', () => {
     expect(resolveRegion('bed', { machine: 'espresso' })).toBe('espressoBed');
   });
 
-  it('passes the counter and the cups through', () => {
+  it('maps the cups view to the vessel of the chosen machine', () => {
+    expect(resolveRegion('cups', { machine: 'moka' })).toBe('mokaCup');
+    expect(resolveRegion('cups', { machine: 'drip' })).toBe('dripCup');
+    expect(resolveRegion('cups', { machine: 'espresso' })).toBe('espressoCup');
+  });
+
+  it('passes the counter through', () => {
     expect(resolveRegion('counter', { machine: 'drip' })).toBe('counter');
-    expect(resolveRegion('cups', { machine: 'moka' })).toBe('cups');
   });
 });

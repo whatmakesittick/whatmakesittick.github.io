@@ -146,13 +146,15 @@ export const CUP_PARTS: Readonly<Record<MachineId, readonly PartId[]>> = {
 
 export const REGION_SPECS: Readonly<Record<RegionId, RegionSpec>> = {
   counter: { x: [-0.55, 0.57], y: [0, 0.36], z: [-0.13, 0.13] },
-  cups: { x: [-0.43, 0.39], y: [0.03, 0.21], z: [-0.08, 0.08] },
   moka: { x: [-0.11, 0.09], y: [0, 0.21], z: [-0.09, 0.09] },
   drip: { x: [-0.53, -0.24], y: [0, 0.34], z: [-0.12, 0.12] },
   espresso: { x: [0.15, 0.555], y: [0, 0.355], z: [-0.1, 0.1] },
   mokaBed: { x: [-0.04, 0.04], y: [0.085, 0.14], z: [-0.04, 0.04] },
   dripBed: { x: [-0.43, -0.27], y: [0.2, 0.3], z: [-0.08, 0.08] },
   espressoBed: { x: [0.3, 0.4], y: [0.07, 0.2], z: [-0.04, 0.04] },
+  mokaCup: { x: [-0.06, 0.06], y: [0.11, 0.21], z: [-0.05, 0.05] },
+  dripCup: { x: [-0.44, -0.26], y: [0.05, 0.215], z: [-0.08, 0.08] },
+  espressoCup: { x: [0.3, 0.4], y: [0.03, 0.14], z: [-0.045, 0.045] },
 };
 
 export function worldPoint(machine: MachineId, [x, y, z]: Point3): Point3 {

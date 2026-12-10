@@ -3,7 +3,7 @@ import { CameraViews } from '@core/scene/cameraViews';
 import { runPaced, yieldToMain } from '@core/scene/pacing';
 import type { SceneShell } from '@core/scene/shell';
 import { whenIdle } from '@core/scene/warmUp';
-import { BED_REGIONS } from '../ids';
+import { BED_REGIONS, CUP_REGIONS } from '../ids';
 import type { AssemblyState, CameraView, RegionId } from '../ids';
 import { COUNTER } from '../model/layout';
 import { createAssembly } from './assembly';
@@ -23,6 +23,7 @@ const BOUNDS_REGION: RegionId = 'counter';
 export function resolveRegion(id: ViewRegion, state: Pick<AssemblyState, 'machine'>): RegionId {
   if (id === 'machine') return state.machine;
   if (id === 'bed') return BED_REGIONS[state.machine];
+  if (id === 'cups') return CUP_REGIONS[state.machine];
   return id;
 }
 

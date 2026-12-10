@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   BED_REGIONS,
+  CUP_REGIONS,
   CAMERA_VIEW_IDS,
   CHAPTER_ACTION_IDS,
   MACHINE_IDS,
@@ -36,10 +37,11 @@ describe('ids', () => {
     PART_IDS.forEach((part) => expect(MACHINE_PARTS[PART_MACHINE[part]]).toContain(part));
   });
 
-  it('names each machine with one of its own parts and a bed region', () => {
+  it('names each machine with one of its own parts, a bed region and a cup region', () => {
     MACHINE_IDS.forEach((machine) => {
       expect(PART_MACHINE[MACHINE_NAME_PARTS[machine]]).toBe(machine);
       expect(REGION_IDS).toContain(BED_REGIONS[machine]);
+      expect(REGION_IDS).toContain(CUP_REGIONS[machine]);
       expect(REGION_IDS).toContain(machine);
     });
   });

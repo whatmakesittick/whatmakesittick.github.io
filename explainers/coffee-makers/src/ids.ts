@@ -93,13 +93,15 @@ export type CameraView = (typeof CAMERA_VIEW_IDS)[number];
 
 export const REGION_IDS = [
   'counter',
-  'cups',
   'moka',
   'drip',
   'espresso',
   'mokaBed',
   'dripBed',
   'espressoBed',
+  'mokaCup',
+  'dripCup',
+  'espressoCup',
 ] as const;
 
 export type RegionId = (typeof REGION_IDS)[number];
@@ -108,6 +110,12 @@ export const BED_REGIONS: Readonly<Record<MachineId, RegionId>> = {
   moka: 'mokaBed',
   drip: 'dripBed',
   espresso: 'espressoBed',
+};
+
+export const CUP_REGIONS: Readonly<Record<MachineId, RegionId>> = {
+  moka: 'mokaCup',
+  drip: 'dripCup',
+  espresso: 'espressoCup',
 };
 
 export interface BrewReading {

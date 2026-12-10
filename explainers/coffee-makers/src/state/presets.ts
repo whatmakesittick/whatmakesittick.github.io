@@ -149,7 +149,7 @@ export const PRESETS: Record<PresetId, Preset> = {
   },
   cup: {
     camera: 'cups',
-    machine: 'drip',
+    machine: 'espresso',
     speed: NORMAL_SPEED,
     view: { ...DEFAULT_VIEW },
     pauseAt: CUP_PAUSE_UNITS,

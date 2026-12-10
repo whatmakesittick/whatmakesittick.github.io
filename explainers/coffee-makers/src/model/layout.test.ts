@@ -2,7 +2,7 @@ import { Vector3 } from 'three';
 import type { Box3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { regionFromSpec } from '@core/scene/regions';
-import { BED_REGIONS, MACHINE_IDS, MACHINE_PARTS } from '../ids';
+import { BED_REGIONS, CUP_REGIONS, MACHINE_IDS, MACHINE_PARTS } from '../ids';
 import type { MachineId, PartId, RegionId } from '../ids';
 import {
   BED_PARTS,
@@ -36,13 +36,13 @@ describe('layout', () => {
     });
   });
 
-  it('encloses the bed parts in the bed regions and the vessels in the cups region', () => {
+  it('encloses the bed parts in the bed regions and the vessels in the cup regions', () => {
     MACHINE_IDS.forEach((machine) => {
       BED_PARTS[machine].forEach((part) =>
         expect(region(BED_REGIONS[machine]).containsPoint(partPoint(machine, part))).toBe(true),
       );
       CUP_PARTS[machine].forEach((part) =>
-        expect(region('cups').containsPoint(partPoint(machine, part))).toBe(true),
+        expect(region(CUP_REGIONS[machine]).containsPoint(partPoint(machine, part))).toBe(true),
       );
     });
   });
