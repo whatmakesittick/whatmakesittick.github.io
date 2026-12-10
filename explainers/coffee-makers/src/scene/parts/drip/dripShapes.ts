@@ -3,14 +3,9 @@ import type { BufferGeometry } from 'three';
 import { FULL_TURN, lerp } from '@core/math';
 import { revolve } from '../../geometry/revolve';
 import type { Profile } from '../../geometry/revolve';
+import type { BED_DOME } from './profiles';
 
-export interface Dome {
-  readonly bottom: number;
-  readonly top: number;
-  readonly radius: number;
-  readonly edge: number;
-  readonly crown: number;
-}
+type Dome = typeof BED_DOME;
 
 export function pleated(profile: Profile, pleats: number, depth: number): BufferGeometry {
   const geometry = revolve(profile, { sides: pleats * 2 });

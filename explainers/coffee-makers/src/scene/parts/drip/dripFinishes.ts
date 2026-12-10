@@ -31,12 +31,6 @@ export const PLATE_FINISH: MaterialFinish = {
   metalness: 0.4,
 };
 export const FOAM_FINISH: MaterialFinish = { color: THEME.crema, roughness: 0.45, metalness: 0 };
-export const RING_FINISH: MaterialFinish = {
-  color: '#ffffff',
-  roughness: 0.3,
-  metalness: 0,
-  envMapIntensity: 0.5,
-};
 
 const RIM_FRAGMENT = /* glsl */ `
 float rimPx = (uCutZ - vCutZ) / max(fwidth(vCutZ), 1e-6);

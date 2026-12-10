@@ -223,12 +223,7 @@ class DripMachine implements MachineBuild {
     this.applyGlow();
     const pumping = seconds - PUMP_START_S;
     this.effects.setState(pose, seconds, { standing: water, pool: poolTop, swell, pumping });
-    this.carafeEffects.setState(seconds, {
-      level: coffee,
-      flow: pose.carafeFlow,
-      coffee: pose.carafeCoffee,
-      heat: pose.heat,
-    });
+    this.carafeEffects.setState(seconds, coffee, pose);
   }
 
   setSection(open: boolean): void {
