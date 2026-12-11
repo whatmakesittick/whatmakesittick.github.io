@@ -11,7 +11,15 @@ const matrix = new Matrix4();
 const position = new Vector3();
 const scale = new Vector3();
 const rotation = new Quaternion();
-const registry = new WeakMap<Object3D, Droplets>();
+const registry = new WeakMap<Object3D, FarHidden>();
+
+interface FarHidden {
+  setShown(shown: boolean): void;
+}
+
+export function hideWhenFar(object: Object3D, owner: FarHidden): void {
+  registry.set(object, owner);
+}
 
 export function dropletGeometry(): BufferGeometry {
   return new IcosahedronGeometry(1, SPHERE_DETAIL);
@@ -33,7 +41,7 @@ export class Droplets {
     this.mesh = new InstancedMesh(context.tracker.track(geometry), material, capacity);
     this.mesh.count = 0;
     this.mesh.frustumCulled = false;
-    registry.set(this.mesh, this);
+    hideWhenFar(this.mesh, this);
   }
 
   setShown(shown: boolean): void {
