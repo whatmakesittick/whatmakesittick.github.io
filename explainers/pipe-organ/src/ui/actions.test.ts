@@ -46,6 +46,36 @@ describe('chapter actions', () => {
     expect(store.getState().playing).toBe(false);
   });
 
+  it('plays the release once and then stays still', () => {
+    const { store, run } = setup();
+    run('key', 'hold');
+    run('key', 'release');
+    for (let frame = 0; frame < 200; frame += 1) store.getState().tick(0.1);
+    expect(store.getState()).toMatchObject({ phase: 940, playing: false });
+    store.getState().applyPreset('action');
+    expect(store.getState().playing).toBe(true);
+  });
+
+  it('stops at the end of the release even after a long frame', () => {
+    const { store, run } = setup();
+    run('key', 'release');
+    store.getState().tick(5);
+    expect(store.getState()).toMatchObject({ phase: 940, playing: false });
+  });
+
+  it('plays on as usual after letting go when asked to', () => {
+    const { store, run } = setup();
+    run('key', 'release');
+    store.getState().tick(5);
+    store.getState().play();
+    store.getState().tick(5);
+    expect(store.getState().playing).toBe(true);
+    run('key', 'release');
+    store.getState().applyPreset('action');
+    store.getState().tick(20);
+    expect(store.getState().playing).toBe(true);
+  });
+
   it('switches the sound and the blower', () => {
     const { store, run, current } = setup();
     expect(current('sound')).toBe('off');

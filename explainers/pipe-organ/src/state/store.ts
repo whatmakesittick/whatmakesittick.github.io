@@ -12,7 +12,12 @@ import type { ChapterControls, Preset } from './presets';
 
 export const DEFAULT_NOTE = 48;
 
+export interface LetGo {
+  resumes: boolean;
+}
+
 export interface PipeOrganFields extends ChapterControls {
+  letGo: LetGo | null;
   note: number;
   view: ViewOptions;
   preset: PresetId;
@@ -25,6 +30,7 @@ export interface PipeOrganOwnActions {
   setBlower(on: boolean): void;
   setWindMm(windMm: number): void;
   holdKey(): void;
+  releaseKey(): void;
 }
 
 export type PipeOrganState = PlaybackState & PipeOrganFields;
@@ -48,11 +54,34 @@ function presetFields(preset: Preset, state: PipeOrganFields): Partial<PipeOrgan
   return { ...CHAPTER_CONTROL_DEFAULTS, ...preset.start };
 }
 
+function isReleasing(phase: number): boolean {
+  return phase >= MOMENTS.keyUp && phase < MOMENTS.silent;
+}
+
+function afterRelease(from: number, to: number, { resumes }: LetGo): Partial<PipeOrganStoreState> {
+  if (!isReleasing(from)) return { letGo: null };
+  if (to >= from && to < MOMENTS.silent) return {};
+  return { phase: MOMENTS.silent, playing: false, pausedByPreset: resumes, letGo: null };
+}
+
+function stopAfterRelease(store: PipeOrganStore): PipeOrganStore {
+  const { tick: advance } = store.getState();
+  store.setState({
+    tick: (deltaSeconds) => {
+      const before = store.getState();
+      advance(deltaSeconds);
+      if (!before.playing || !before.letGo) return;
+      store.setState(afterRelease(before.phase, store.getState().phase, before.letGo));
+    },
+  });
+  return store;
+}
+
 export function createPipeOrganStore(
   overrides: Partial<PipeOrganStoreState> = {},
   timeline: Timeline = PIPE_ORGAN_TIMELINE,
 ): PipeOrganStore {
-  return createExplainerStore<PipeOrganFields & PipeOrganOwnActions, Preset>(
+  const store = createExplainerStore<PipeOrganFields & PipeOrganOwnActions, Preset>(
     {
       timeline,
       presets: PRESETS,
@@ -61,16 +90,30 @@ export function createPipeOrganStore(
         ...CHAPTER_CONTROL_DEFAULTS,
         ...START.start,
         note: DEFAULT_NOTE,
+        letGo: null,
         setNote: (note) => set({ note: clamp(Math.round(note), NOTE_RANGE.min, NOTE_RANGE.max) }),
         setStops: (stops) => set({ stops: orderedStops(stops) }),
         toggleStop: (stop) => set((state) => ({ stops: toggledStops(state.stops, stop) })),
         setBlower: (blower) => set({ blower }),
         setWindMm: (windMm) => set({ windMm: snapWind(windMm) }),
         holdKey: () =>
-          set({ phase: MOMENTS.held, playing: false, pausedByPreset: pauseResumes(get()) }),
+          set({
+            phase: MOMENTS.held,
+            playing: false,
+            pausedByPreset: pauseResumes(get()),
+            letGo: null,
+          }),
+        releaseKey: () =>
+          set({
+            phase: MOMENTS.keyUp,
+            playing: true,
+            pausedByPreset: false,
+            letGo: { resumes: pauseResumes(get()) },
+          }),
       }),
       presetState: presetFields,
     },
     { phase: START.startAt ?? 0, ...overrides },
   );
+  return stopAfterRelease(store);
 }

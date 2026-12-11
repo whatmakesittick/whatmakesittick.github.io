@@ -8,7 +8,7 @@ import {
   SWITCH_OPTION_IDS,
 } from '../ids';
 import type { ChapterActionId, StopId, SwitchOptionId } from '../ids';
-import { MOMENTS, keyHeld } from '../model/note';
+import { keyHeld } from '../model/note';
 import { registrationOf } from '../model/stops';
 import type { PipeOrganStoreState } from '../state';
 
@@ -24,12 +24,8 @@ function switchValue(on: boolean): SwitchOptionId {
 
 const KEY_ACTION: Action = {
   run: (state, value) => {
-    if (parseOption(value, KEY_OPTION_IDS) === 'hold') {
-      state.holdKey();
-      return;
-    }
-    state.setPhase(MOMENTS.keyUp);
-    state.play();
+    if (parseOption(value, KEY_OPTION_IDS) === 'hold') state.holdKey();
+    else state.releaseKey();
   },
   current: ({ playing, phase }) => (!playing && keyHeld(phase) ? 'hold' : ''),
 };
