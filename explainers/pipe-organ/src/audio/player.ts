@@ -319,10 +319,20 @@ class WebAudioOrganPlayer implements OrganPlayer {
   }
 
   private readonly onGesture = () => {
-    this.disarmGestureResume();
     const context = this.graph?.context;
-    if (this.wanted && context?.state === 'suspended') context.resume().catch(ignore);
+    if (!this.wanted || !context || context.state === 'running') {
+      this.disarmGestureResume();
+      return;
+    }
+    context
+      .resume()
+      .then(() => this.disarmIfRunning())
+      .catch(ignore);
   };
+
+  private disarmIfRunning(): void {
+    if (this.graph?.context.state === 'running') this.disarmGestureResume();
+  }
 
   private readonly onVisibility = () => {
     const context = this.graph?.context;

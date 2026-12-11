@@ -312,6 +312,17 @@ describe('organ player', () => {
     expect(new Set(offsets).size).toBe(offsets.length);
   });
 
+  it('keeps waiting for a gesture until the context really runs', async () => {
+    const { player, context, root } = setup('suspended');
+    player.on();
+    root.dispatchEvent(new Event('pointerdown'));
+    await Promise.resolve();
+    context.state = 'interrupted' as AudioContextState;
+    context.blocked = false;
+    root.dispatchEvent(new Event('keydown'));
+    expect(context.state).toBe('running');
+  });
+
   it('closes the context when disposed', () => {
     const { player, context } = setup();
     player.on();
