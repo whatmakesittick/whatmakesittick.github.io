@@ -138,9 +138,7 @@ class FakeContext {
   createDynamicsCompressor() {
     return this.track(this.compressors, new FakeCompressor());
   }
-  createPeriodicWave() {
-    return {};
-  }
+  readonly createPeriodicWave = vi.fn(() => ({}));
   createBuffer(_channels: number, length: number) {
     const samples = new Float32Array(length);
     return { getChannelData: () => samples };
@@ -281,6 +279,14 @@ describe('organ player', () => {
     context.blocked = false;
     root.dispatchEvent(new Event('pointerdown'));
     expect(context.state).toBe('running');
+  });
+
+  it('builds one wave for each family and partial count', () => {
+    const { player, context } = setup();
+    player.on();
+    player.set([spec('a'), spec('b'), spec('c', 'reed')]);
+    player.set([spec('d')]);
+    expect(context.createPeriodicWave).toHaveBeenCalledTimes(2);
   });
 
   it('closes the context when disposed', () => {

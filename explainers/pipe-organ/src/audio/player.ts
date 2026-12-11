@@ -48,6 +48,7 @@ interface Graph {
   context: AudioContext;
   master: GainNode;
   noise: AudioBuffer;
+  waves: Map<string, PeriodicWave>;
 }
 
 interface Voice {
@@ -80,7 +81,7 @@ function createGraph(context: AudioContext): Graph {
   const master = context.createGain();
   master.gain.value = MASTER_GAIN;
   master.connect(limiter);
-  return { context, master, noise: noiseBuffer(context) };
+  return { context, master, noise: noiseBuffer(context), waves: new Map() };
 }
 
 export function upperPartials(spec: Pick<VoiceSpec, 'family' | 'hz'>): number[] {
@@ -89,10 +90,19 @@ export function upperPartials(spec: Pick<VoiceSpec, 'family' | 'hz'>): number[] 
   return levels.slice(1, Math.max(1, audible));
 }
 
-function upperWave(context: AudioContext, upper: readonly number[]): PeriodicWave {
+function upperWave(
+  { context, waves }: Graph,
+  family: VoiceSpec['family'],
+  upper: readonly number[],
+): PeriodicWave {
+  const key = `${family}:${upper.length}`;
+  const cached = waves.get(key);
+  if (cached) return cached;
   const imag = new Float32Array([0, 0, ...upper]);
   const real = new Float32Array(imag.length);
-  return context.createPeriodicWave(real, imag, { disableNormalization: true });
+  const wave = context.createPeriodicWave(real, imag, { disableNormalization: true });
+  waves.set(key, wave);
+  return wave;
 }
 
 function rise(param: AudioParam, peak: number, now: number, seconds: number): void {
@@ -113,7 +123,8 @@ function connectSource(
   voice.nodes.push(source, ...chain);
 }
 
-function startTone({ context }: Graph, voice: Voice, spec: VoiceSpec, now: number): void {
+function startTone(graph: Graph, voice: Voice, spec: VoiceSpec, now: number): void {
+  const { context } = graph;
   const fundamental = context.createOscillator();
   fundamental.frequency.value = spec.hz;
   const level = context.createGain();
@@ -122,7 +133,7 @@ function startTone({ context }: Graph, voice: Voice, spec: VoiceSpec, now: numbe
   const upper = upperPartials(spec);
   if (upper.length === 0) return;
   const overtones = context.createOscillator();
-  overtones.setPeriodicWave(upperWave(context, upper));
+  overtones.setPeriodicWave(upperWave(graph, spec.family, upper));
   overtones.frequency.value = spec.hz;
   const gain = context.createGain();
   rise(gain.gain, 1, now, spec.attackSeconds * UPPER_ATTACK_SHARE);
