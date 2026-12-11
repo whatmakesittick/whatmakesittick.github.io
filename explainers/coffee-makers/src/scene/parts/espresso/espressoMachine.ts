@@ -12,7 +12,7 @@ import type { Profile, RevolveOptions } from '../../geometry/revolve';
 import { cycleShare, effectClock } from '../effects/clock';
 import { HeatHalo, applyHeat } from '../effects/heat';
 import { Grounds } from '../grounds';
-import { Liquid } from '../liquid';
+import { Liquid, flowingDown } from '../liquid';
 import { StaticParts, partMaterial, trackedMesh } from '../context';
 import type { Look, MachineBuild, PartContext } from '../context';
 import { EspressoEffects, EspressoShot } from './espressoEffects';
@@ -89,7 +89,7 @@ const HEATER = { radius: 0.0021, gain: 0.9, closeGain: 0.5, haloM: 0.042 } as co
 const HEAT = { idle: 0.3, pumping: 0.55, peak: 0.82, released: 0.7, lampOn: 0.5, lampGlow: 1.6 };
 const PISTON_MOTION = { stroke: 0.003, period: 0.25 } as const;
 const PLUNGER_LIFT = 0.005;
-const FLOW = { up: 3, down: -3, stripes: 0.9 } as const;
+const FLOW = { rate: 3, stripes: 0.9 } as const;
 const PRESSURE_WARMTH = 0.15;
 const FILL_PRESSURE_SHARE = 0.12;
 const PRESSURE_VIEW = { near: 0.35, far: 0.6 } as const;
@@ -366,9 +366,9 @@ class EspressoMachine implements MachineBuild {
       'espressoPump',
       halfAround(PUMP_WATER, AXES.pump, SMALL),
       undefined,
-      FLOW.up,
+      FLOW.rate,
     );
-    this.supply = this.liquid('espressoMachine', waterIn(WATER_RUNS.supply), undefined, FLOW.up);
+    this.supply = this.liquid('espressoMachine', waterIn(WATER_RUNS.supply), undefined, FLOW.rate);
     this.boilerWater = this.liquid(
       'espressoBoiler',
       mergeGeometries([halfAround(BOILER_WATER, AXES.boiler), waterIn(WATER_RUNS.fitting)]),
@@ -376,12 +376,12 @@ class EspressoMachine implements MachineBuild {
     this.groupWater = this.liquid(
       'espressoGroup',
       mergeGeometries([
-        halfAround(HEADSPACE_WATER, AXES.group),
-        halfAround(CAVITY_WATER, AXES.group),
+        flowingDown(halfAround(HEADSPACE_WATER, AXES.group)),
+        flowingDown(halfAround(CAVITY_WATER, AXES.group)),
         waterIn(WATER_RUNS.groupLine),
       ]),
       undefined,
-      FLOW.down,
+      FLOW.rate,
     );
     this.hidden.push(this.groupWater.half);
   }

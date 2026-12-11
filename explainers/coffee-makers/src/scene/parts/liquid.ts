@@ -130,6 +130,12 @@ function ensureAlong(geometry: BufferGeometry): BufferGeometry {
   return geometry;
 }
 
+export function flowingDown(geometry: BufferGeometry): BufferGeometry {
+  const along = ensureAlong(geometry).getAttribute(ALONG);
+  for (let index = 0; index < along.count; index += 1) along.setX(index, -along.getX(index));
+  return geometry;
+}
+
 function patchLiquid(shader: WebGLProgramParametersWithUniforms, uniforms: LiquidUniforms): void {
   shader.uniforms.uLevel = uniforms.level;
   shader.uniforms.uFloor = uniforms.floor;
