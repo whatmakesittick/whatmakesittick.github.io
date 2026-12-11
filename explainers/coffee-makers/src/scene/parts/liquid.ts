@@ -40,6 +40,8 @@ const ALONG = 'along';
 const FLOW_DASHES_PER_M = 140;
 const FLOW_DASH = { start: 0.6, peak: 0.78, end: 0.95, lift: 0.45 } as const;
 const FLOW_SPEED_BASE = 0.5;
+const STREAK = { scale: 0.5, fine: 2.7, twist: 0.6, dark: 0.68, light: 1.85, from: 0.3, to: 0.78 };
+const THIN_EDGE = { power: 1.5, gain: '2.0, 1.7, 1.3' } as const;
 const DEPTH_SHADE = { reachM: 0.05, amount: 0.3 } as const;
 const TINT_SATURATION = 1.6;
 const HOT_SATURATION = 0.35;
@@ -79,11 +81,19 @@ varying float vAlong;
 const vec3 LIQUID_LUMA = vec3(0.2126, 0.7152, 0.0722);
 `;
 
+const STREAK_HEAD = /* glsl */ `
+float liquidStreak(float at) {
+  float cell = floor(at);
+  vec2 corner = fract(sin(vec2(cell, cell + 1.0) * 12.9898) * 43758.5453);
+  return mix(corner.x, corner.y, smoothstep(0.0, 1.0, at - cell));
+}
+`;
+
 const FRAGMENT_CLIP = /* glsl */ `
 if (vLiquidY > uLevel || vLiquidY < uFloor) discard;
 `;
 
-const FRAGMENT_COLOR = /* glsl */ `
+const FRAGMENT_TONE = /* glsl */ `
 vec3 shownTone = pow(max(diffuseColor.rgb, 0.0), vec3(0.4545));
 float baseGrey = max(dot(uBase, LIQUID_LUMA), 0.001);
 float shownGrey = dot(shownTone, LIQUID_LUMA);
@@ -94,9 +104,25 @@ float warmGrey = dot(warmTone, LIQUID_LUMA);
 float boost = 1.0 + ${HOT_SATURATION.toFixed(2)} * uTint + ${TINT_SATURATION.toFixed(2)} * uTint * (1.0 - uTint);
 warmTone = (warmGrey + (warmTone - warmGrey) * boost * dimSaturation) * dimLight;
 diffuseColor.rgb = pow(max(warmTone, 0.0), vec3(2.2));
-float dashCycle = fract(vAlong * ${FLOW_DASHES_PER_M.toFixed(1)} - uFlowTime);
+float flowAt = vAlong * ${FLOW_DASHES_PER_M.toFixed(1)} - uFlowTime;
+`;
+
+const FRAGMENT_DASHES = /* glsl */ `
+float dashCycle = fract(flowAt);
 float dash = smoothstep(${FLOW_DASH.start.toFixed(2)}, ${FLOW_DASH.peak.toFixed(2)}, dashCycle) * (1.0 - smoothstep(${FLOW_DASH.peak.toFixed(2)}, ${FLOW_DASH.end.toFixed(2)}, dashCycle));
 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0), ${FLOW_DASH.lift.toFixed(2)} * uFlow * dash);
+`;
+
+const FRAGMENT_STREAKS = /* glsl */ `
+float streakAt = flowAt * ${STREAK.scale.toFixed(2)} + ${STREAK.twist.toFixed(2)} * vNormal.x;
+float streak = 0.65 * liquidStreak(streakAt) + 0.35 * liquidStreak(streakAt * ${STREAK.fine.toFixed(2)} + 7.0);
+float streakGain = mix(${STREAK.dark.toFixed(2)}, ${STREAK.light.toFixed(2)}, smoothstep(${STREAK.from.toFixed(2)}, ${STREAK.to.toFixed(2)}, streak));
+diffuseColor.rgb *= mix(1.0, streakGain, uFlow);
+float thinEdge = pow(1.0 - abs(normalize(vNormal).z), ${THIN_EDGE.power.toFixed(1)});
+diffuseColor.rgb *= mix(vec3(1.0), vec3(${THIN_EDGE.gain}), thinEdge);
+`;
+
+const FRAGMENT_DEPTH = /* glsl */ `
 float liquidDepth = uLevel - vLiquidY;
 diffuseColor.rgb *= 1.0 - ${DEPTH_SHADE.amount.toFixed(2)} * clamp(liquidDepth / ${DEPTH_SHADE.reachM.toFixed(3)}, 0.0, 1.0);
 float depthPixel = max(fwidth(vLiquidY), 0.00001);
@@ -136,7 +162,11 @@ export function flowingDown(geometry: BufferGeometry): BufferGeometry {
   return geometry;
 }
 
-function patchLiquid(shader: WebGLProgramParametersWithUniforms, uniforms: LiquidUniforms): void {
+function patchLiquid(
+  shader: WebGLProgramParametersWithUniforms,
+  uniforms: LiquidUniforms,
+  streaked: boolean,
+): void {
   shader.uniforms.uLevel = uniforms.level;
   shader.uniforms.uFloor = uniforms.floor;
   shader.uniforms.uTint = uniforms.tint;
@@ -146,7 +176,9 @@ function patchLiquid(shader: WebGLProgramParametersWithUniforms, uniforms: Liqui
   shader.uniforms.uFlowTime = uniforms.flowTime;
   shader.vertexShader = inject(shader.vertexShader, '#include <common>', VERTEX_HEAD);
   shader.vertexShader = inject(shader.vertexShader, '#include <project_vertex>', VERTEX_BODY);
-  shader.fragmentShader = inject(shader.fragmentShader, '#include <common>', FRAGMENT_HEAD);
+  const head = streaked ? FRAGMENT_HEAD + STREAK_HEAD : FRAGMENT_HEAD;
+  const flow = streaked ? FRAGMENT_STREAKS : FRAGMENT_DASHES;
+  shader.fragmentShader = inject(shader.fragmentShader, '#include <common>', head);
   shader.fragmentShader = inject(
     shader.fragmentShader,
     '#include <clipping_planes_fragment>',
@@ -155,7 +187,7 @@ function patchLiquid(shader: WebGLProgramParametersWithUniforms, uniforms: Liqui
   shader.fragmentShader = inject(
     shader.fragmentShader,
     '#include <color_fragment>',
-    FRAGMENT_COLOR,
+    FRAGMENT_TONE + flow + FRAGMENT_DEPTH,
   );
   shader.fragmentShader = inject(
     shader.fragmentShader,
@@ -189,7 +221,10 @@ function createUniforms(kind: LiquidKind): LiquidUniforms {
 
 function liquidMaterial(context: PartContext, spec: LiquidSpec, uniforms: LiquidUniforms) {
   const material = partMaterial(context, spec.part, { ...baseFinish(spec.kind) });
-  return chainShaderPatch(material, 'coffee-liquid', (shader) => patchLiquid(shader, uniforms));
+  const streaked = spec.kind === 'coffee' && Boolean(spec.flowRate);
+  return chainShaderPatch(material, streaked ? 'coffee-streaks' : 'coffee-liquid', (shader) =>
+    patchLiquid(shader, uniforms, streaked),
+  );
 }
 
 export class Liquid {

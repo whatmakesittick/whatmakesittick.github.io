@@ -1,4 +1,4 @@
-import { Color, Vector3 } from 'three';
+import { Color, LineCurve3, Vector3 } from 'three';
 import type { BufferGeometry, ColorRepresentation, Group, Material, Object3D } from 'three';
 import { lerp, smoothstep } from '@core/math';
 import type { EspressoPose } from '../../../ids';
@@ -8,7 +8,7 @@ import { FINISHES } from '../../finishes';
 import { levelAtVolume, levelTable } from '../../geometry/levels';
 import type { Vec3 } from '../../geometry/meshBuilder';
 import { mergeGeometries } from '../../geometry/merge';
-import { bentPath } from '../../geometry/sweep';
+import { bentPath, rod, thinning } from '../../geometry/sweep';
 import { cycleShare, hash } from '../effects/clock';
 import { Droplets } from '../effects/droplets';
 import { Steam, vapourTexture } from '../effects/steam';
@@ -16,7 +16,7 @@ import { Liquid } from '../liquid';
 import type { LiquidKind } from '../liquid';
 import type { PartContext } from '../context';
 import { SPRAY, mottleCrema, toneLiquid } from './espressoLooks';
-import { BEND, PIPE_RUNS, tube } from './plumbing';
+import { BEND, PIPE, PIPE_RUNS, tube } from './plumbing';
 import { CUP_FLOOR_Y, CUP_WALL, PUCK_Y, SCREEN_Y, SPOUT_BAR, SPOUT_NOZZLE } from './profiles';
 
 const TRICKLE = { count: 7, period: 1, pipeShare: 0.8, size: 0.0019, fallM: 0.031 } as const;
@@ -36,9 +36,10 @@ const CREMA_SHARE = 0.13;
 const NOZZLE_Y = SPOUT_NOZZLE[0][1];
 const STREAM = { radius: 0.0017, minWidth: 0.3, top: 0.1405, z: 0.011, landZ: 0.006 } as const;
 const STREAM_FLOW = { rate: 6, stripes: 0.6 } as const;
+const POUR = { steps: 6, tail: 0.5, power: 3 } as const;
 const DROPS = { below: 0.4, period: 0.4, lengthM: 0.004, width: 0.7 } as const;
 const COFFEE = new Color(FINISHES.coffee.color);
-const FIRST_TONE = ratio('#26130a');
+const FIRST_TONE = ratio('#3d1e0d');
 const LAST_TONE = ratio('#c08b52');
 const CREMA_COVER = ratio(FINISHES.crema.color);
 const STEAM = { count: 8, sizeM: 0.022, period: 3, rise: 0.028, gap: 0.009, spread: 0.014 };
@@ -51,14 +52,28 @@ function ratio(color?: ColorRepresentation): Color {
   return new Color(r / COFFEE.r, g / COFFEE.g, b / COFFEE.b);
 }
 
-function streamPath(side: number): Vec3[] {
+function spoutPath(side: number): Vec3[] {
   return [
     [0, STREAM.top, 0],
     [0, SPOUT_BAR.y + 0.001, 0],
     [0, NOZZLE_Y + 0.004, side * STREAM.z],
     [0, NOZZLE_Y, side * STREAM.z],
-    [0, CUP_FLOOR_Y, side * STREAM.landZ],
   ];
+}
+
+function streamShape(side: number): BufferGeometry {
+  const pour = new LineCurve3(
+    new Vector3(0, NOZZLE_Y, side * STREAM.z),
+    new Vector3(0, CUP_FLOOR_Y, side * STREAM.landZ),
+  );
+  return mergeGeometries([
+    tube(spoutPath(side), STREAM.radius),
+    rod(pour, STREAM.radius, {
+      segments: POUR.steps,
+      radial: PIPE.radial * 2,
+      taper: thinning(POUR.tail, POUR.power),
+    }),
+  ]);
 }
 
 export class EspressoEffects {
@@ -159,8 +174,8 @@ export class EspressoShot {
   constructor(context: PartContext, root: Group, cup: LiquidShape) {
     this.context = context;
     this.root = root;
-    const back = tube(streamPath(-1), STREAM.radius);
-    const both = mergeGeometries([back, tube(streamPath(1), STREAM.radius)]);
+    const back = streamShape(-1);
+    const both = mergeGeometries([back, streamShape(1)]);
     this.stream = this.liquid('coffee', { half: back, full: both }, STREAM_FLOW.rate);
     this.stream.meshes.forEach((mesh) => (mesh.position.x = GROUP_X));
     toneLiquid(this.stream.half.material as Material, this.tone);

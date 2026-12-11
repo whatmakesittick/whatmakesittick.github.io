@@ -6,9 +6,12 @@ import type { Vec3 } from './meshBuilder';
 import { arcRange } from './revolve';
 import type { Arc } from './revolve';
 
+export type Taper = (share: number) => number;
+
 export interface SweepOptions {
   readonly segments?: number;
   readonly radial?: number;
+  readonly taper?: Taper;
 }
 
 interface Frame {
@@ -16,6 +19,7 @@ interface Frame {
   readonly tangent: Vector3;
   readonly side: Vector3;
   readonly along: number;
+  readonly width: number;
 }
 
 const DEPTH_AXIS = new Vector3(0, 0, 1);
@@ -43,7 +47,11 @@ export function bentPath(points: readonly Vec3[], bendRadius: number): CurvePath
   return path;
 }
 
-function frames(curve: Curve<Vector3>, segments: number): Frame[] {
+export function thinning(tail: number, power: number): Taper {
+  return (share) => tail + (1 - tail) * (1 - share) ** power;
+}
+
+function frames(curve: Curve<Vector3>, segments: number, taper?: Taper): Frame[] {
   let along = 0;
   let previous: Vector3 | undefined;
   return Array.from({ length: segments + 1 }, (_, index) => {
@@ -53,7 +61,7 @@ function frames(curve: Curve<Vector3>, segments: number): Frame[] {
     const side = new Vector3(-tangent.y, tangent.x, 0).normalize();
     if (previous) along += point.distanceTo(previous);
     previous = point;
-    return { point, tangent, side, along };
+    return { point, tangent, side, along, width: taper ? taper(share) : 1 };
   });
 }
 
@@ -79,7 +87,8 @@ function addTube(
   const sign = inward ? -1 : 1;
   const rows = path.map((frame) =>
     Array.from({ length: steps + 1 }, (_, index) => {
-      const { position, normal } = ring(frame, radius, first + ((last - first) * index) / steps);
+      const angle = first + ((last - first) * index) / steps;
+      const { position, normal } = ring(frame, radius * frame.width, angle);
       const facing: Vec3 = [normal[0] * sign, normal[1] * sign, normal[2] * sign];
       return builder.vertex(position, facing, frame.along);
     }),
@@ -133,7 +142,7 @@ export function rod(
   options: SweepOptions = {},
 ): BufferGeometry {
   const builder = new MeshBuilder();
-  const path = frames(curve, options.segments ?? DEFAULT_SEGMENTS);
+  const path = frames(curve, options.segments ?? DEFAULT_SEGMENTS, options.taper);
   addTube(builder, path, radius, options.radial ?? DEFAULT_RADIAL, 'full', false);
   return builder.build();
 }
@@ -144,12 +153,15 @@ export function halfStream(
   options: SweepOptions = {},
 ): BufferGeometry {
   const builder = new MeshBuilder();
-  const path = frames(curve, options.segments ?? DEFAULT_SEGMENTS);
+  const path = frames(curve, options.segments ?? DEFAULT_SEGMENTS, options.taper);
   addTube(builder, path, radius, options.radial ?? DEFAULT_RADIAL, 'back', false);
   const face = path.map((frame) =>
     [radius, -radius].map((offset) =>
       builder.vertex(
-        frame.point.clone().addScaledVector(frame.side, offset).toArray(),
+        frame.point
+          .clone()
+          .addScaledVector(frame.side, offset * frame.width)
+          .toArray(),
         [0, 0, 1],
         frame.along,
       ),

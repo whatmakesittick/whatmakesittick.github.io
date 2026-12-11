@@ -1,10 +1,10 @@
-import { Vector3 } from 'three';
+import { LineCurve3, Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
 import { describe, expect, it } from 'vitest';
 import { levelAtVolume, levelTable } from './levels';
 import { halfSolid, polygonArea, revolve } from './revolve';
 import type { Profile } from './revolve';
-import { bentPath, pipeShell } from './sweep';
+import { bentPath, pipeShell, rod, thinning } from './sweep';
 
 const CUP: Profile = [
   [0, 0],
@@ -55,6 +55,22 @@ describe('scene geometry', () => {
       0.02,
     );
     expect(facesPointAlongNormals(pipeShell(path, 0.004, 0.003))).toBe(true);
+  });
+
+  it('thins a tapered rod from its full width down to the tail', () => {
+    const fall = new LineCurve3(new Vector3(0, 0.1, 0), new Vector3(0, 0, 0));
+    const stream = rod(fall, 0.002, { segments: 4, taper: thinning(0.5, 3) });
+    const position = stream.getAttribute('position');
+    const widthAt = (height: number) =>
+      Math.max(
+        ...Array.from({ length: position.count }, (_, index) => index)
+          .filter((index) => Math.abs(position.getY(index) - height) < 1e-6)
+          .map((index) => Math.hypot(position.getX(index), position.getZ(index))),
+      );
+    expect(widthAt(0.1)).toBeCloseTo(0.002, 6);
+    expect(widthAt(0)).toBeCloseTo(0.001, 6);
+    expect(widthAt(0.05)).toBeLessThan(0.0012);
+    expect(facesPointAlongNormals(stream)).toBe(true);
   });
 
   it('turns a volume into the height that holds it', () => {

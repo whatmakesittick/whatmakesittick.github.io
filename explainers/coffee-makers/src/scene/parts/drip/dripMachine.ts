@@ -13,7 +13,7 @@ import { levelAtVolume, levelTable } from '../../geometry/levels';
 import { mergeGeometries } from '../../geometry/merge';
 import { halfSolid, revolve } from '../../geometry/revolve';
 import type { Profile, RevolveOptions } from '../../geometry/revolve';
-import { bentPath, halfStream, pipeShell, rod } from '../../geometry/sweep';
+import { bentPath, halfStream, pipeShell, rod, thinning } from '../../geometry/sweep';
 import { effectClock } from '../effects/clock';
 import { HeatHalo, applyHeat } from '../effects/heat';
 import { Grounds } from '../grounds';
@@ -107,7 +107,8 @@ const EMPTY_DROP = 0.0012;
 const WATER_GAP = 0.0003;
 const NO_LEVEL = -1;
 const ML_PER_CUBIC_METRE = 1e6;
-const FLOW_RATE = { stream: 0.18, water: 0.06 } as const;
+const FLOW_RATE = { stream: 4, water: 0.06 } as const;
+const POUR = { segments: 6, taper: thinning(0.6, 3) } as const;
 const GLOW = { element: 1.1, halo: 0.034, spots: 6 } as const;
 const SWELL = { rise: 0.5, settle: 0.4 } as const;
 const PAPER_PLEAT_DEPTH = 0.0012;
@@ -514,8 +515,8 @@ class DripMachine implements MachineBuild {
     this.stream = this.liquid(
       'dripCarafe',
       'coffee',
-      halfStream(fall, STREAM.radius, { segments: 1 }),
-      rod(fall, STREAM.radius, { segments: 1 }),
+      halfStream(fall, STREAM.radius, POUR),
+      rod(fall, STREAM.radius, POUR),
       FLOW_RATE.stream,
     );
     this.stream.meshes.forEach((mesh) => (mesh.position.x = BASKET_X));
