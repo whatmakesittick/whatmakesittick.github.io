@@ -279,7 +279,7 @@
       "p1": "Organists name pitch in feet. On an <strong>8′ stop</strong>, said as eight foot, the lowest open pipe is about 2.5 m long, and the others are shorter. That lowest pipe vibrates about 65 times a second, or 65 <strong>Hz</strong>. Halve a pipe, and its note rises about an <strong>octave</strong>, to twice the pitch.",
       "p2": "An <strong>open pipe</strong> holds about half a sound wave. A <strong>stopped pipe</strong> has a plug on top and holds about a quarter. So it needs only half the length for the same note. It sounds different too, with strong odd <strong>harmonics</strong>: extra tones at 3 and 5 times the pitch.",
       "p3": "A <strong>reed pipe</strong> works another way. A curved brass <strong>tongue</strong> slaps against the <strong>shallot</strong>, a small tube with one open side, and chops the wind into puffs. The free length of the tongue mostly sets the pitch, and a <strong>tuning wire</strong> adjusts it. The flared <strong>resonator</strong> on top shapes the tone.",
-      "p4": "Move the slider and watch the three sample pipes beside the organ. They are drawn wider than real ones, but their lengths are true. Those lengths are estimates, a little shorter than the simple formula gives, because the air acts longer than the pipe."
+      "p4": "Move the slider and watch the three sample pipes beside the organ. They are drawn wider than real ones, but not longer. Their lengths are estimates, a little shorter than the simple formula gives, because the air acts longer than the pipe."
     },
     "stops": {
       "title": "Stops: stacking up the pipes",
