@@ -1,0 +1,266 @@
+{
+  "meta": {
+    "title": "So funktionieren Kaffeemaschinen: Moka, Filter, Espresso",
+    "eyebrow": "Haushalt, Physik und Technik",
+    "tagline": "Drei Wege, heißes Wasser durch Kaffee zu drücken: eingeschlossene warme Luft, Dampfblasen und eine Pumpe mit etwa 9 bar.",
+    "description": "Schau in einen Espressokocher, eine Filter- und eine Siebträgermaschine: Warme Luft, Dampfblasen und eine Pumpe drücken das Wasser durch deinen Kaffee.",
+    "summary": "Espressokocher, Filterkaffeemaschine und Siebträgermaschine, nebeneinander aufgeschnitten: Druck, Mahlgrad, Brühzeit und was am Ende in der Tasse landet.",
+    "socialAlt": "Drei aufgeschnittene Kaffeemaschinen, ein Espressokocher, eine Filterkaffeemaschine und eine Siebträgermaschine, stehen auf einer Küchenarbeitsplatte, daneben der Titel So funktionieren Kaffeemaschinen: Moka, Filter, Espresso"
+  },
+  "stage": {
+    "label": "Interaktives Modell von drei Kaffeemaschinen",
+    "gauge": "Live-Werte zu Druck, Temperatur und Kaffee der gewählten Maschine"
+  },
+  "timeline": {
+    "label": "Brühvorgang",
+    "phases": "Zu einer Phase des Brühvorgangs springen",
+    "value": "{{clock}}",
+    "during": "{{machine}}, {{clock}}. {{note}}",
+    "speed": "Wiedergabetempo",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "Ein Brühvorgang in {{seconds}} Sekunden",
+    "phase": {
+      "build": "Druck steigt",
+      "rise": "Wasser kommt an",
+      "brew": "Kaffee fließt",
+      "end": "Ende"
+    },
+    "jump": {
+      "build": "Direkt zum Kaltstart",
+      "rise": "Direkt zum Wasser am Kaffee",
+      "brew": "Direkt zum fließenden Kaffee",
+      "end": "Direkt zum Ende des Brühens"
+    }
+  },
+  "machines": {
+    "moka": "Espressokocher",
+    "drip": "Filterkaffeemaschine",
+    "espresso": "Siebträgermaschine"
+  },
+  "phaseNotes": {
+    "moka": {
+      "build": "Luft und Wasser warm",
+      "rise": "Wasser steigt",
+      "brew": "Kaffee steigt",
+      "end": "Es spuckt"
+    },
+    "drip": {
+      "build": "Heizung startet",
+      "rise": "Blasen heben Wasser",
+      "brew": "Kaffee tropft",
+      "end": "Letzte Tropfen"
+    },
+    "espresso": {
+      "build": "Pumpe startet",
+      "rise": "Druck steigt",
+      "brew": "Espresso fließt",
+      "end": "Druck entweicht"
+    }
+  },
+  "controls": {
+    "label": "Steuerung des Modells",
+    "machine": "Maschine",
+    "machineOptions": {
+      "moka": "Moka",
+      "drip": "Filter",
+      "espresso": "Espresso"
+    },
+    "views": {
+      "cutaway": {
+        "name": "Schnittmodell",
+        "short": "Schnitt",
+        "hint": "Maschinen aufschneiden (C)"
+      },
+      "labels": {
+        "name": "Teilenamen",
+        "short": "Namen",
+        "hint": "Teilenamen anzeigen (L)"
+      }
+    }
+  },
+  "readouts": {
+    "pressure": "Druck auf dem Kaffee",
+    "waterTemp": "Wassertemperatur",
+    "coffee": "Fertiger Kaffee",
+    "brewClock": "Brühzeit",
+    "now": "Jetzt"
+  },
+  "format": {
+    "bar": "{{bar}} bar",
+    "barTwo": "{{bar}} bar",
+    "celsius": "{{celsius}} °C",
+    "ml": "{{ml}} ml",
+    "gramsPerSecond": "{{grams}} g/s",
+    "seconds": "{{seconds}} s",
+    "minutes": "{{minutes}} min",
+    "watts": "{{watts}} W",
+    "micrometres": "{{um}} µm"
+  },
+  "pressureChart": {
+    "label": "Druck auf dem Kaffee während eines Brühvorgangs. Jetzt: Espressokocher {{moka}} bar, Filterkaffeemaschine {{drip}} bar, Siebträgermaschine {{espresso}} bar",
+    "axisPressure": "Überdruck gegenüber der Außenluft, bar",
+    "axisTime": "Ein Brühvorgang, jede Maschine in ihrem Tempo"
+  },
+  "parts": {
+    "mokaPot": "Espressokocher",
+    "mokaBurner": "Elektrokochplatte",
+    "mokaBoiler": "Kessel",
+    "mokaAirSpace": "Eingeschlossene Luft",
+    "mokaValve": "Sicherheitsventil",
+    "mokaFunnel": "Filtertrichter",
+    "mokaGrounds": "Kaffeemehl",
+    "mokaGasket": "Dichtung",
+    "mokaFilterPlate": "Filterplatte",
+    "mokaColumn": "Mittelsäule",
+    "mokaTopChamber": "Oberteil",
+    "dripMachine": "Filterkaffeemaschine",
+    "dripReservoir": "Wassertank",
+    "dripCheckValve": "Rückschlagventil",
+    "dripHeater": "Heizrohr",
+    "dripThermostat": "Thermostat",
+    "dripRiser": "Steigrohr",
+    "dripShowerhead": "Sprühkopf",
+    "dripBasket": "Filterkorb",
+    "dripGrounds": "Kaffeemehl",
+    "dripCarafe": "Glaskanne",
+    "dripHotPlate": "Warmhalteplatte",
+    "espressoMachine": "Siebträgermaschine",
+    "espressoTank": "Wassertank",
+    "espressoPump": "Vibrationspumpe",
+    "espressoOpv": "Überdruckventil",
+    "espressoBoiler": "Boiler",
+    "espressoValve": "Dreiwegeventil",
+    "espressoGroup": "Brühgruppe",
+    "espressoShowerScreen": "Duschsieb",
+    "espressoBasket": "Siebkorb",
+    "espressoPuck": "Puck",
+    "espressoPortafilter": "Siebträger",
+    "espressoCup": "Tasse"
+  },
+  "chapters": {
+    "job": {
+      "groupLabel": "Maschine wählen"
+    },
+    "moka": {
+      "tempLabel": "Wassertemperatur im Kessel",
+      "scaleLow": "20 °C",
+      "scaleHigh": "120 °C",
+      "vapour": "Wasserdampf",
+      "air": "Eingeschlossene Luft",
+      "total": "Beides zusammen",
+      "push": "Überdruck zur Außenluft"
+    },
+    "drip": {
+      "powerLabel": "Heizleistung",
+      "scaleLow": "600 W",
+      "scaleHigh": "1.600 W",
+      "flow": "Heißwasserfluss",
+      "potTime": "Zeit für 1,25 l"
+    },
+    "espresso": {
+      "groupLabel": "Dem Wasser folgen",
+      "steps": {
+        "tank": "1. Tank",
+        "pump": "2. Pumpe",
+        "opv": "3. Überdruckventil",
+        "boiler": "4. Boiler",
+        "valve": "5. Dreiwegeventil",
+        "group": "6. Brühgruppe",
+        "cup": "7. Tasse"
+      },
+      "captions": {
+        "none": "Tippe auf einen Schritt und folge dem Wasser vom Tank bis in die Tasse.",
+        "tank": "Kaltes Wasser wartet im Tank. Der Tank einer Gaggia fasst etwa 2 l und lässt sich zum Füllen herausheben.",
+        "pump": "Die Pumpe saugt das Wasser aus dem Tank. Eine Spule bewegt dafür einen kleinen Kolben, etwa 50-mal pro Sekunde. Hier ist das viel langsamer gezeichnet. Die Pumpe braucht nur 48 W.",
+        "opv": "Die Pumpe fördert viel mehr Wasser, als der Kaffee aufnimmt. Über dem eingestellten Druck öffnet das Überdruckventil und lässt den Rest ab. Auf dem Bildschirm fließt er zurück in den Tank.",
+        "boiler": "Ein kleiner Boiler mit etwa 100 bis 140 ml erhitzt das Wasser. In einem Test war das Wasser am Kaffee 8 bis 10 °C kühler, als der Fühler des Boilers anzeigte. Auf dem Bildschirm sind es 93 °C.",
+        "valve": "Solange der Espresso läuft, verbindet das Dreiwegeventil den Boiler mit der Brühgruppe. Steht die Pumpe still, öffnet es die Gruppe zu einem Ablaufschlauch, und der Druck entweicht.",
+        "group": "Die Brühgruppe hält den Siebträger, den Griff mit dem Kaffee. Ein Duschsieb sprüht das Wasser mit etwa 9 bar auf den Kaffee.",
+        "cup": "Der Kaffee läuft aus zwei Ausläufen in die Tasse. Ein moderner Doppelter bringt etwa 36 g aus 18 g Kaffee in etwa 30 s."
+      }
+    },
+    "puck": {
+      "grindLabel": "Mahlgrad",
+      "scaleCoarse": "Grob",
+      "scaleFine": "Fein",
+      "flow": "Durchfluss",
+      "shotTime": "Zeit bis 36 g",
+      "verdict": "Bewertung",
+      "verdicts": {
+        "tooCoarse": "Zu grob: zu schnell",
+        "good": "Passt",
+        "tooFine": "Zu fein: zu langsam"
+      }
+    },
+    "cup": {
+      "groupLabel": "Die Tassen vergleichen",
+      "rows": {
+        "pressure": "Druck auf dem Kaffee",
+        "time": "Brühzeit",
+        "ratio": "Verhältnis Kaffee zu Wasser",
+        "strength": "Stärke (gelöster Kaffee)",
+        "yield": "Extraktion (Ausbeute)",
+        "caffeine": "Koffein pro Portion"
+      },
+      "formats": {
+        "barAbout": "etwa {{bar}} bar",
+        "minutesAbout": "etwa {{minutes}} min",
+        "secondsRange": "{{min}} bis {{max}} s",
+        "ratio": "1 : {{water}}",
+        "ratioRange": "1 : {{min}} bis {{max}}",
+        "percentRange": "{{min}} bis {{max}} %",
+        "percentAbout": "etwa {{percent}} %",
+        "percentGuide": "{{min}} bis {{max}} % (Richtwert)",
+        "caffeine": "etwa {{mg}} mg in {{ml}} ml"
+      }
+    }
+  },
+  "sections": {
+    "job": {
+      "title": "Eine Aufgabe, drei Maschinen",
+      "p1": "Auf dieser Arbeitsplatte stehen drei Kaffeemaschinen, alle aufgeschnitten, damit du hineinsehen kannst. Filter- und Siebträgermaschine sind seitlich gedreht, du siehst also ihre Schnittseite. Alle drei machen dasselbe: Sie bringen heißes Wasser durch gemahlenen Kaffee. Sie unterscheiden sich darin, wie sie das Wasser antreiben. Davon hängen Mahlgrad und Brühzeit ab und auch, was in deiner Tasse landet.",
+      "p2": "Der <strong>Espressokocher</strong> in der Mitte, auch Moka-Kanne genannt, treibt das Wasser in einem dichten Kessel mit warmer, eingeschlossener Luft und etwas Dampf an. Die <strong>Filterkaffeemaschine</strong> links hat gar keine Pumpe. Dampfblasen heben das Wasser nach oben, den Rest erledigt die Schwerkraft. Die <strong>Siebträgermaschine</strong> rechts hat eine Pumpe, die mit etwa 9 bar drückt.",
+      "p3": "Ein <strong>bar</strong> ist ungefähr der Druck der Luft um dich herum. Die Anzeige zählt nur den Druck, der darüber liegt. Ein Autoreifen hält etwas mehr als 2 bar. Die Siebträgermaschine drückt mit etwa 9 bar, also rund viermal so stark. Der Espressokocher kommt auf etwa 1,5 bar, die Filterkaffeemaschine fast auf null.",
+      "p4": "Die Zeitleiste spielt einen Brühvorgang aller drei Maschinen gleichzeitig ab. Jede Maschine hat ihre eigene Uhr, darum ist ein Punkt auf der Zeitleiste für alle drei dieselbe Phase. In diesem Modell dauert der Espresso etwa eine halbe Minute, der Espressokocher etwa fünf Minuten und die Filtermaschine etwa acht, mit Aufheizen und letzten Tropfen. Wähle eine Maschine, dann folgen ihr Anzeige und Beschriftungen. Die Farbe zeigt die Temperatur des Wassers: blass, wenn es kalt ist, bernsteinfarben, wenn es heiß ist, und braun, sobald es Kaffee ist."
+    },
+    "moka": {
+      "title": "Espressokocher: Warme Luft und Dampf drücken",
+      "p1": "Das ist ein Espressokocher für 3 Tassen, aufgeschnitten, auf einer kleinen Elektrokochplatte mit 400 W. Im <strong>Kessel</strong> unten sind 150 g Wasser und darüber etwa 20 ml Luft. Das Wasser reicht bis zum <strong>Sicherheitsventil</strong>. Es dient zugleich als Füllmarke und öffnet sich, falls der Druck je zu hoch wird. Die Kanne ist dicht, die Luft kann also nirgends hin.",
+      "p2": "Der <strong>Filtertrichter</strong> sitzt im Kessel. Das ist ein Metallsieb für 15 g Kaffee, mit einem Rohr, das ins Wasser taucht. Darüber liegen eine <strong>Dichtung</strong> aus Gummi, die die Kanne abdichtet, eine <strong>Filterplatte</strong> mit winzigen Löchern und das <strong>Oberteil</strong>. Das Wasser steigt durch das Rohr, durch den Kaffee und die Platte und kommt aus der dünnen <strong>Mittelsäule</strong> im Oberteil wieder heraus. Drück den Kaffee nie fest, denn ein dichtes Kaffeebett hält das Wasser zurück.",
+      "p3": "Das Wasser steigt schon bei nur etwa 70 °C, lange bevor es kocht. Ein großer Teil des frühen Drucks kommt von der eingeschlossenen Luft: Wird sie warm, drückt sie stärker. Sobald Wasser den Kessel verlässt, hat die Luft mehr Platz, und ihr Druck lässt nach. Der Dampf macht das mehr als wett, je heißer das Wasser wird, deshalb steigt der Druck weiter. In einer Messung auf einer 400-W-Kochplatte blieb er etwa 200 s lang nahe am Außendruck und stieg dann auf etwa 1,5 bar.",
+      "p4": "Der Kaffee verlässt das Kaffeemehl kühler als das Wasser, das ihn gelöst hat: zuerst mit etwa 62 °C, am Ende mit etwa 97 °C. Die Wassertemperatur in der Anzeige folgt dagegen dem Wasser im Kessel. Es wird über 100 °C heiß, weil die Kanne dicht ist. Gegen Ende sinkt der Wasserspiegel bis zum Fuß des Rohrs. Dann schießt Dampf mit den letzten Resten Wasser nach oben, und die Kanne spuckt. Daraus entsteht der bittere letzte Teil des Kaffees. Nimm die Kanne also von der Platte, sobald das Oberteil voll ist, wie es auch Bialetti rät.",
+      "p5": "Stell mit dem Regler die Temperatur ein und sieh, wie viel Druck warmes Gas liefern könnte. Das ist der günstigste Fall: Das Modell nimmt an, das Gas sei so heiß wie das Wasser und kein Tropfen verlasse den Kessel. In einer echten Kanne ist das Gas kühler, und das Wasser steigt schon, sobald der Druck es heben kann. Darum bleibt der Druck bis zum Ende viel niedriger. Bei 70 °C zeigt der Regler schon fast ein halbes bar, so früh erreicht das keine echte Kanne. Am heißen Ende zeigt er mehr Druck, als je eine echte Kanne schafft."
+    },
+    "drip": {
+      "title": "Filterkaffeemaschine: Das Sieden hebt das Wasser",
+      "p1": "Das ist eine einfache Filterkaffeemaschine, seitlich gedreht und aufgeschnitten. Ganz links wartet kaltes Wasser im <strong>Wassertank</strong>, der 1,25 l fasst und für etwa zehn kleine Tassen reicht. Darunter lässt ein <strong>Rückschlagventil</strong> das Wasser hinaus, aber nie zurück. Das <strong>Heizrohr</strong>, ein gebogenes Aluminiumrohr mit einem Heizelement daneben, verläuft unter der <strong>Warmhalteplatte</strong>. Von dort steigt ein dünnes <strong>Steigrohr</strong> zum <strong>Sprühkopf</strong>, einer Platte über dem Filterkorb, die das Wasser versprüht. Darunter steht die <strong>Glaskanne</strong>.",
+      "p2": "Wo ist die Pumpe? Es gibt keine. Das Wasser kocht im Heizrohr, und die Dampfblasen schieben kurze Wasserpfropfen das Steigrohr hinauf. Dabei schließt das Rückschlagventil, damit das Wasser nicht zum Tank zurückfließt. Das funktioniert ähnlich wie ein kleiner Geysir.",
+      "p3": "Wenn das Wasser am Sprühkopf ankommt, ist es knapp unter dem Siedepunkt. Eine zertifizierte Maschine liefert es mit etwa 92 bis 96 °C, und die Anzeige zeigt hier 93 °C. Der Sprühkopf verteilt es in Tropfen über dem Kaffeemehl. Nichts drückt es durch den Kaffee. Auf dem Mehl lastet nur das Gewicht des Wassers selbst, etwa 0,004 bar. Darum steht die Druckzeile der Anzeige den ganzen Brühvorgang über auf 0,0. Die Schübe auf dem Bildschirm sind verlangsamt gezeichnet, damit du ihnen folgen kannst.",
+      "p4": "Die Heizung hält auch die Kanne warm. In den meisten Maschinen erledigt dasselbe Rohr unter der Platte beides. Ein Thermostat am Rohr schützt vor dem Trockenlaufen, und als Reserve sitzt dahinter eine Schmelzsicherung, die nur einmal auslöst. Eine Maschine mit Zertifikat der Specialty Coffee Association muss den Kaffee in der Kanne eine halbe Stunde lang bei 80 bis 85 °C halten. Das Modell brüht 75 g Kaffee mit 1,25 l Wasser in einer Maschine mit 1.000 W.",
+      "p5": "Stell mit dem Regler die Heizleistung ein, dann siehst du, warum die Watt zählen. Bei 1.000 W erhitzt die Heizung etwa 3 g Wasser pro Sekunde, die ganze Kanne dauert also etwa 6,5 min. Eine Heizung mit 1.475 W, wie in einem US-Moccamaster, braucht etwa 4,4 min. Das passt zu den 4 bis 6 min, die das European Coffee Brewing Centre verlangt. Der Regler zeigt den besten Fall, in dem die ganze Leistung ins Wasser geht. Eine echte Maschine erwärmt auch ihr Gehäuse und die Platte und ist deshalb etwas langsamer. Die Maschine auf dem Bildschirm ändert der Regler nicht."
+    },
+    "espresso": {
+      "title": "Siebträgermaschine: Eine Pumpe sorgt für den Druck",
+      "p1": "Rechts steht die Siebträgermaschine, aufgeschnitten und so groß wie eine Gaggia Classic Pro. Kaltes Wasser wartet im <strong>Tank</strong>. Die <strong>Pumpe</strong> saugt es mit einer Spule und einem kleinen Kolben an: Die Spule zieht den Kolben in die eine Richtung, eine Feder drückt ihn zurück. Das geschieht bei jedem Zyklus des Netzstroms einmal, bei 50 Hz also 50-mal pro Sekunde. Auf dem Bildschirm läuft es viel langsamer.",
+      "p2": "Die Pumpe ist für bis zu 15 bar ausgelegt. Das ist aber der Druck, bei dem sie kein Wasser mehr fördern kann. Bei 9 bar schafft sie noch etwa 255 ml pro Minute. Das ist weit mehr, als der Kaffee aufnimmt, nämlich etwa 1 bis 2 g pro Sekunde. Darum öffnet ein <strong>Überdruckventil</strong> mit Feder oberhalb seines eingestellten Drucks und lässt das überschüssige Wasser ab. Auf dem Bildschirm fließt es zurück in den Tank, und das Ventil hält den Druck bei etwa 9 bar.",
+      "p3": "Die Pumpe schickt das Wasser in einen kleinen <strong>Boiler</strong> mit etwa 100 bis 140 ml, der es für den Espresso erhitzt. Ein Fühler am Boiler entscheidet, wann die Heizung läuft. Das Wasser, das den Kaffee erreicht, ist kühler, als der Fühler anzeigt, in einem Test um 8 bis 10 °C. Auf dem Bildschirm sind es 93 °C, innerhalb der 92 bis 95 °C, die für Espresso üblich sind.",
+      "p4": "Vom Boiler fließt das Wasser zum <strong>Dreiwegeventil</strong> und zur <strong>Brühgruppe</strong>. In ihr rastet der Siebträger ein, der Griff, der den Kaffee hält. Solange der Espresso läuft, verbindet das Ventil den Boiler mit der Gruppe. Steht die Pumpe still, öffnet es die Gruppe stattdessen zu einem Ablaufschlauch, und der Druck entweicht in die Abtropfschale. Das Wasser über dem Kaffee läuft ab, und der benutzte Puck bleibt fest und feucht.",
+      "p5": "Der Druck springt nicht sofort an. Eine Vibrationspumpe baut ihn langsam auf: In einem Test lag er nach 2 Sekunden bei etwa 2 bar. Auf dem Bildschirm sind es nach etwa 7 Sekunden 9 bar. Warum 9 bar? Quellen führen das auf die Federn der ersten Hebelmaschinen zurück, nicht auf einen belegten Bestwert. Tippe auf die Schritte, um dem Wasser vom Tank bis zur Tasse zu folgen."
+    },
+    "puck": {
+      "title": "Im Espresso-Puck",
+      "p1": "Sieh jetzt genau unter die Brühgruppe. Das Wasser sprüht durch das <strong>Duschsieb</strong> auf den <strong>Puck</strong>, den flach gepressten Kaffee im Siebkorb. So ein Puck ist etwa 14 mm dick. Der Boden des Siebkorbs ist voller winziger Löcher. In einem Siebkorb machen sie zusammen nur etwa 2 Prozent der Bodenfläche aus.",
+      "p2": "Das Modell brüht einen modernen Doppelten: 18 g Kaffee hinein und etwa 36 g heraus, in etwa 30 Sekunden. So arbeitet heute die Specialty-Coffee-Szene. Der klassische italienische Espresso ist kleiner, mit 7 g Kaffee und 25 ml in der Tasse. Der Kaffee in den anderen beiden Maschinen steht unter viel weniger Druck: bis zu 1,5 bar im Espressokocher und in der Filterkaffeemaschine nur das Gewicht einer flachen Wasserschicht.",
+      "p3": "Bei 9 bar drückt das Wasser mit etwa 2,4 kN auf den Puck, das entspricht dem Gewicht von etwa 240 kg. Das sind 90 Newton auf jedem Quadratzentimeter eines Siebkorbs mit 58 mm Durchmesser. Diese Last verteilt sich auf den ganzen Siebträger, kein einzelnes Korn trägt sie allein. Im Puck fällt der Druck von 9 bar oben auf fast null am Boden des Siebkorbs.",
+      "p4": "Der goldene Schaum auf einem Espresso heißt <strong>Crema</strong>. Sein Gas ist Kohlendioxid, das beim Rösten der Bohnen entstanden ist und in ihnen eingeschlossen bleibt. Wahrscheinlich löst sich das Gas unter Druck im heißen Wasser und schäumt aus, wenn der Druck sinkt. Das ist noch nicht bestätigt, aber der Schaum nimmt mit dem Wasserdruck zu. Die Crema macht mindestens ein Zehntel des Getränks aus.",
+      "p5": "Der Puck muss dem Wasser standhalten, deshalb ist das Kaffeemehl so fein. In einem Labortest war das häufigste Korn beim Espresso etwa 400 µm groß, also 0,4 mm, beim Filterkaffee etwa 1 mm. Nach einer Lehrbuchregel lässt halb so großes Mahlgut nur ein Viertel so viel Wasser durch. Mahlst du zu fein, schneidet sich das Wasser dünne Wege, sogenannte <strong>Kanäle</strong>, und fließt ungleichmäßig. Der Regler ist ein einfaches Modell dieser Regel. Er rechnet den Durchfluss erst nach den ersten 8 Sekunden, in denen der Puck nur nass wird."
+    },
+    "cup": {
+      "title": "In der Tasse: drei Kaffees im Vergleich",
+      "p1": "Das Drücken ist vorbei, und die Tassen sind voll: etwa 90 ml im Oberteil des Espressokochers, etwa 1,1 l in der Glaskanne und 36 ml in der Espressotasse. Wähle eine Maschine, dann kannst du sechs Fakten zu ihrem Kaffee ablesen. Der Druck reicht von fast nichts bei der Filterkaffeemaschine bis zu etwa 9 bar bei der Siebträgermaschine. Ein Espresso dauert etwa eine halbe Minute, der Espressokocher etwa fünf Minuten und die Filtermaschine etwa acht. Mit stärkerer Heizung brüht eine Filtermaschine dieselbe Kanne in 4 bis 6 min.",
+      "p2": "Die Stärke sagt, wie viel vom Getränk gelöster Kaffee ist. Ein gemessener Espresso enthält etwa 4 bis 9 Prozent, ein Filterkaffee etwa 1,0 bis 1,5 Prozent, der Espresso ist also etwa 3- bis 5-mal stärker. Der Espressokocher liegt dazwischen, bei etwa 2 bis 3,5 Prozent. Die Stärke folgt dem Verhältnis von Kaffee zu Wasser. 1 : 10 heißt: 1 g Kaffee auf 10 g Wasser. Je mehr Wasser auf jedes Gramm kommt, desto schwächer wird die Tasse.",
+      "p3": "Der Espressokocher holt am meisten aus seinem Kaffeemehl heraus. In Labortests lösten sich etwa 29 bis 31 Prozent des Kaffees, beim Filterkaffee etwa 19 Prozent. Der übliche Richtwert von 18 bis 22 Prozent gilt für Filterkaffee und Espresso. Er ist eine Faustregel, kein Gesetz, und der Espressokocher liegt darüber.",
+      "p4": "Pro Milliliter ist Espresso viel stärker, doch pro Tasse entscheidet die Größe. Ein großer Becher Filterkaffee, 237 ml, hat etwa 95 mg Koffein. Ein einfacher Espresso hat etwa 63 mg, ein Doppelter etwa 126 mg. Der Becher schlägt also den einfachen, aber nicht den Doppelten. Ein kleines Tässchen aus dem Espressokocher hat in einer Studie etwa 50 mg. Die europäische Lebensmittelbehörde sagt, dass bis zu 400 mg am Tag aus allen Quellen für Erwachsene unbedenklich sind."
+    }
+  }
+}
