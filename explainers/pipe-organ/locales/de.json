@@ -2,9 +2,9 @@
   "meta": {
     "title": "So funktioniert eine Orgel",
     "eyebrow": "Klang, Physik und Mechanik",
-    "tagline": "Halte eine Taste gedrückt und die Pfeife singt immer weiter, denn eine Orgel ist eine Windmaschine.",
-    "description": "Schau in eine Orgel: Eine Taste öffnet ein Ventil, Wind bringt eine Pfeife zum Singen und Register bündeln viele Pfeifen zu vollem Klang. Hör selbst.",
-    "summary": "Eine kleine Orgel, aufgeschnitten: Folge einem Ton vom Finger bis zur Pfeife, zieh dann Register und hör, wie sich die Klänge stapeln.",
+    "tagline": "Halten Sie eine Taste gedrückt und die Pfeife singt immer weiter, denn eine Orgel ist eine Windmaschine.",
+    "description": "Blick in eine Orgel: Eine Taste öffnet ein Ventil, Wind bringt eine Pfeife zum Singen und Register bündeln viele Pfeifen zu vollem Klang. Hören Sie rein.",
+    "summary": "Eine kleine Orgel, aufgeschnitten: Folgen Sie einem Ton vom Finger bis zur Pfeife, ziehen Sie dann Register und hören Sie, wie sich die Klänge stapeln.",
     "socialAlt": "Eine aufgeschnittene Orgel mit Reihen von Metallpfeifen, Klaviatur, Windlade und Balg mit Gewichten, daneben der Titel So funktioniert eine Orgel"
   },
   "stage": {
@@ -37,7 +37,7 @@
       "press": "die Taste öffnet das Tonventil",
       "wind": "Wind füllt die Tonkanzelle und den Pfeifenfuß",
       "speak": "der Ton baut sich auf",
-      "hold": "die Pfeife singt, solange du die Taste hältst",
+      "hold": "die Pfeife singt, solange Sie die Taste halten",
       "release": "das Tonventil schließt und der Ton verstummt"
     }
   },
@@ -217,7 +217,7 @@
       }
     },
     "length": {
-      "pipeGroup": "Wähle eine Pfeife",
+      "pipeGroup": "Pfeife wählen",
       "noteLabel": "Ton",
       "scaleLow": "C2",
       "scaleHigh": "C7",
@@ -233,7 +233,7 @@
         "principal8": "Offene Pfeife: Oben ist sie offen, und etwa eine halbe Schallwelle passt hinein.",
         "gedackt8": "Gedackte Pfeife: Ein Spund verschließt sie oben, deshalb reicht ihr die halbe Länge.",
         "trumpet8": "Zungenpfeife: Eine Messingzunge zerhackt den Wind, und der Trichter darüber formt den Klang.",
-        "other": "Wähle eine der drei Pfeifen und sieh, wie sie ihren Ton erzeugt."
+        "other": "Wählen Sie eine der drei Pfeifen und sehen Sie, wie sie ihren Ton erzeugt."
       }
     },
     "stops": {
@@ -248,44 +248,44 @@
   "sections": {
     "instrument": {
       "title": "Eine Windmaschine zum Spielen",
-      "p1": "Das ist eine kleine Orgel, aufgeschnitten, damit du hineinschauen kannst. Im Grunde ist sie eine Windmaschine, und die Tasten bedienen ihre Ventile. Jede Pfeife spielt nur einen Ton. Wenn du eine Taste drückst, lässt dein Finger nur den Wind durch.",
-      "p2": "Folge dem Wind. Ein <strong>Gebläse</strong>, also ein elektrischer Ventilator, drückt Luft in den <strong>Magazinbalg</strong>. Das ist ein faltbarer Balg mit Gewichten obendrauf. Von dort strömt die Luft in die <strong>Windlade</strong>, einen langen Kasten unter den Pfeifen. Drückst du eine Taste auf der <strong>Klaviatur</strong>, geht in diesem Kasten ein Ventil auf.",
-      "p3": "Hältst du eine Taste gedrückt, klingt der Ton so lange, wie das Gebläse läuft. Probier es mit den Knöpfen am Ende dieses Kapitels aus. Das Bild läuft verlangsamt, der Ton aber in echtem Tempo. Echten Wind sieht man nicht, deshalb zeichnet das Modell ihn für dich ein.",
-      "p4": "Diese Orgel hat 61 Tasten, sechs <strong>Register</strong> und 488 Pfeifen. Ein Register ist ein Satz Pfeifen, den du ein- und ausschalten kannst. Hier stehen die Pfeifen in Reihen von tief nach hoch. Echte Orgeln stellen sie aber oft anders auf. Die Idee ist alt: Schon im 3. Jahrhundert v. Chr. soll Ktesibios von Alexandria eine frühe Orgel gebaut haben. Die große Orgel im Opernhaus von Sydney hat heute mehr als 10.000 Pfeifen."
+      "p1": "Das ist eine kleine Orgel, aufgeschnitten, damit Sie hineinschauen können. Im Grunde ist sie eine Windmaschine, und die Tasten bedienen ihre Ventile. Jede Pfeife spielt nur einen Ton. Wenn Sie eine Taste drücken, lässt Ihr Finger nur den Wind durch.",
+      "p2": "Folgen Sie dem Wind. Ein <strong>Gebläse</strong>, also ein elektrischer Ventilator, drückt Luft in den <strong>Magazinbalg</strong>. Das ist ein faltbarer Balg mit Gewichten obendrauf. Von dort strömt die Luft in die <strong>Windlade</strong>, einen langen Kasten unter den Pfeifen. Drücken Sie eine Taste auf der <strong>Klaviatur</strong>, geht in diesem Kasten ein Ventil auf.",
+      "p3": "Halten Sie eine Taste gedrückt, klingt der Ton so lange, wie das Gebläse läuft. Probieren Sie es mit den Knöpfen am Ende dieses Kapitels aus. Das Bild läuft verlangsamt, der Ton aber in echtem Tempo. Echten Wind sieht man nicht, deshalb zeichnet das Modell ihn für Sie ein.",
+      "p4": "Diese Orgel hat 61 Tasten, sechs <strong>Register</strong> und 488 Pfeifen. Ein Register ist ein Satz Pfeifen, den Sie ein- und ausschalten können. Hier stehen die Pfeifen in Reihen von tief nach hoch. Echte Orgeln stellen sie aber oft anders auf. Die Idee ist alt: Schon im 3. Jahrhundert v. Chr. soll Ktesibios von Alexandria eine frühe Orgel gebaut haben. Die große Orgel im Opernhaus von Sydney hat heute mehr als 10.000 Pfeifen."
     },
     "wind": {
       "title": "Der Wind: gleichmäßig und sanft",
       "p1": "Orgelbauer nennen die strömende Luft <strong>Wind</strong>. Eine Leitung, der <strong>Windkanal</strong>, führt ihn vom Gebläse zum Balg und weiter zur Windlade. Der Balg speichert etwas Luft, damit die Pfeifen immer gleichmäßig Wind bekommen. Bevor es elektrische Gebläse gab, mussten Helfer die Bälge treten, solange die Orgel spielte.",
       "p2": "Was bestimmt, wie stark der Wind drückt? Nicht das Gebläse, das liefert nur die Luft. Den Druck bestimmen die <strong>Gewichte</strong> auf dem Balg: Je schwerer sie sind, desto stärker drückt der Wind. Ist der Balg voll, hält ein <strong>Regelventil</strong> die Luft vom Gebläse zurück.",
-      "p3": "Der Druck ist sanft. Orgelbauer messen ihn daran, wie hoch der Wind Wasser in einem dünnen Rohr heben kann: bei vielen Orgeln etwa 70 bis 100 mm. Steck einen Strohhalm 7 cm tief in ein Glas Wasser und puste. Für Blubberblasen brauchst du ungefähr denselben Druck. Das ist weniger als 1 Prozent des Luftdrucks um dich herum.",
-      "p4": "Verschieb den Regler, um das Gewicht zu ändern. Bei 70 mm trägt dieser Balg etwa 42 kg. Der Regler ändert das Bild und die Zahlen, aber nicht den Klang. Schaltest du das Gebläse aus, verstummt die Pfeife sofort. Ein echter Balg würde den Wind noch einen Moment länger halten."
+      "p3": "Der Druck ist sanft. Orgelbauer messen ihn daran, wie hoch der Wind Wasser in einem dünnen Rohr heben kann: bei vielen Orgeln etwa 70 bis 100 mm. Stecken Sie einen Strohhalm 7 cm tief in ein Glas Wasser und pusten Sie. Für Blubberblasen brauchen Sie ungefähr denselben Druck. Das ist weniger als 1 Prozent des Luftdrucks um Sie herum.",
+      "p4": "Verschieben Sie den Regler, um das Gewicht zu ändern. Bei 70 mm trägt dieser Balg etwa 42 kg. Der Regler ändert das Bild und die Zahlen, aber nicht den Klang. Schalten Sie das Gebläse aus, verstummt die Pfeife sofort. Ein echter Balg würde den Wind noch einen Moment länger halten."
     },
     "action": {
       "title": "Vom Finger bis zum Ventil",
-      "p1": "Eine Taste bewegt sich weniger als 1 cm. Drückst du sie, zieht sie an einer <strong>Abstrakte</strong>, einer dünnen Leiste aus Holz, Metall oder Kunststoff. Nichts davon ist elektrisch. Diese rein mechanische Verbindung heißt <strong>mechanische Traktur</strong>.",
+      "p1": "Eine Taste bewegt sich weniger als 1 cm. Beim Drücken zieht sie an einer <strong>Abstrakte</strong>, einer dünnen Leiste aus Holz, Metall oder Kunststoff. Nichts davon ist elektrisch. Diese rein mechanische Verbindung heißt <strong>mechanische Traktur</strong>.",
       "p2": "Die Tasten liegen dicht beieinander, die Pfeifen aber viel weiter auseinander. Deshalb dreht die Abstrakte eine <strong>Welle</strong>, eine lange Stange auf dem <strong>Wellenbrett</strong>. Die Welle lenkt die Bewegung zur Seite um. Dort zieht sie an einer zweiten Abstrakte, direkt unter den Pfeifen.",
-      "p3": "Diese Abstrakte zieht das <strong>Tonventil</strong> nach unten, eine lange Klappe in einem Kasten voller Wind. Eine <strong>Feder</strong> und der Wind selbst halten es zu. Geht es auf, schießt Wind in die <strong>Tonkanzelle</strong>, einen schmalen Gang nur für diese Taste. Lässt du los, schließt sich das Ventil wieder.",
-      "p4": "Erst hält die Taste dagegen, dann gibt sie nach. Diesen kleinen Widerstand nennt man <strong>Druckpunkt</strong>. Mit etwa 100 bis 300 g Kraft bricht das Ventil auf, und viel weniger braucht es, um die Taste unten zu halten. Fester zu drücken macht den Ton nicht lauter, denn dein Finger öffnet nur ein Ventil. Wie schnell du drückst und loslässt, kann Anfang und Ende des Tons aber ein wenig formen."
+      "p3": "Diese Abstrakte zieht das <strong>Tonventil</strong> nach unten, eine lange Klappe in einem Kasten voller Wind. Eine <strong>Feder</strong> und der Wind selbst halten es zu. Geht es auf, schießt Wind in die <strong>Tonkanzelle</strong>, einen schmalen Gang nur für diese Taste. Lassen Sie los, schließt sich das Ventil wieder.",
+      "p4": "Erst hält die Taste dagegen, dann gibt sie nach. Diesen kleinen Widerstand nennt man <strong>Druckpunkt</strong>. Mit etwa 100 bis 300 g Kraft bricht das Ventil auf, und viel weniger braucht es, um die Taste unten zu halten. Fester zu drücken macht den Ton nicht lauter, denn Ihr Finger öffnet nur ein Ventil. Wie schnell Sie drücken und loslassen, kann Anfang und Ende des Tons aber ein wenig formen."
     },
     "pipe": {
       "title": "Wie eine Pfeife zu singen beginnt",
       "p1": "Das große Modell neben der Orgel zeigt den Mund einer Pfeife, vergrößert und nicht maßstabsgetreu. Die meisten Orgelpfeifen sind <strong>Labialpfeifen</strong>. Sie funktionieren wie eine Blockflöte. Der Wind strömt unten durch das <strong>Fußloch</strong> in den <strong>Fuß</strong>. Eine flache Platte, der <strong>Kern</strong>, versperrt den Weg nach oben, bis auf einen schmalen Spalt.",
       "p2": "Dieser Spalt ist die <strong>Kernspalte</strong>, bei kleinen und mittleren Pfeifen unter 1 mm breit. Der Wind schießt als hauchdünne Luftschicht heraus, das <strong>Luftblatt</strong>, mit ungefähr 30 m/s. Es überquert den offenen Mund vom <strong>Unterlabium</strong> zum scharfen <strong>Oberlabium</strong>. Darüber steht der <strong>Pfeifenkörper</strong>, ein langes Rohr voller Luft.",
       "p3": "Anfangs zischt und flattert das Luftblatt nur. Bald beginnt die Luft im Pfeifenkörper zu schwingen und übernimmt das Kommando. Sie schubst das Luftblatt am Oberlabium hinein und hinaus. Jeder Ausschlag stößt die Schwingung genau im richtigen Moment an. Den Klang macht die Luft, nicht die Metallwand.",
-      "p4": "Der Ton braucht zwischen ein paar Hundertstelsekunden und etwa einer Sekunde, bis er voll da ist, tiefe Töne länger. Ein <strong>Intonateur</strong> stimmt den Klang jeder Pfeife von Hand ab. Dazu gehört auch das <strong>Spucken</strong>, ein kurzes Anblasgeräusch ganz am Anfang des Tons. Beim C3, mit dem du startest, schwingt das echte Luftblatt etwa 131-mal pro Sekunde. Das Modell zeichnet es viel langsamer."
+      "p4": "Der Ton braucht zwischen ein paar Hundertstelsekunden und etwa einer Sekunde, bis er voll da ist, tiefe Töne länger. Ein <strong>Intonateur</strong> stimmt den Klang jeder Pfeife von Hand ab. Dazu gehört auch das <strong>Spucken</strong>, ein kurzes Anblasgeräusch ganz am Anfang des Tons. Beim C3, mit dem Sie starten, schwingt das echte Luftblatt etwa 131-mal pro Sekunde. Das Modell zeichnet es viel langsamer."
     },
     "length": {
       "title": "Länge, Tonhöhe und die Zunge",
-      "p1": "Orgelregister sind nach einer Länge in Fuß benannt. In einem <strong>8′-Register</strong>, gesprochen Achtfuß, ist die tiefste offene Pfeife etwa 2,5 m lang, alle anderen sind kürzer. Diese tiefste Pfeife schwingt etwa 65-mal pro Sekunde, also mit 65 <strong>Hz</strong>. Halbierst du die Länge einer Pfeife, steigt ihr Ton um etwa eine <strong>Oktave</strong>, auf die doppelte Frequenz.",
+      "p1": "Orgelregister sind nach einer Länge in Fuß benannt. In einem <strong>8′-Register</strong>, gesprochen Achtfuß, ist die tiefste offene Pfeife etwa 2,5 m lang, alle anderen sind kürzer. Diese tiefste Pfeife schwingt etwa 65-mal pro Sekunde, also mit 65 <strong>Hz</strong>. Halbieren Sie die Länge einer Pfeife, steigt ihr Ton um etwa eine <strong>Oktave</strong>, auf die doppelte Frequenz.",
       "p2": "In eine <strong>offene Pfeife</strong> passt etwa eine halbe Schallwelle. Eine <strong>gedackte Pfeife</strong> ist oben mit einem Spund verschlossen und fasst etwa eine Viertelwelle. Für denselben Ton reicht ihr also die halbe Länge. Sie klingt auch anders, mit kräftigen ungeraden <strong>Obertönen</strong>. Das sind Zusatztöne beim 3- und 5-Fachen der Tonhöhe.",
       "p3": "Eine <strong>Zungenpfeife</strong> funktioniert anders. Eine gebogene <strong>Zunge</strong> aus Messing schlägt gegen die <strong>Kehle</strong>, ein kleines, an einer Seite offenes Röhrchen. So zerhackt sie den Wind in kurze Stöße. Die Tonhöhe hängt vor allem davon ab, wie lang das frei schwingende Stück der Zunge ist. Ein Draht, die <strong>Stimmkrücke</strong>, stellt es ein. Der trichterförmige <strong>Becher</strong> obendrauf formt den Klang.",
-      "p4": "Verschieb den Regler und beobachte die drei Beispielpfeifen neben der Orgel. Sie sind dicker gezeichnet als in Wirklichkeit, aber nicht länger. Die Längen sind Schätzwerte: Sie fallen etwas kürzer aus, als die einfache Formel sagt, denn die schwingende Luft reicht ein Stück über die Pfeifenenden hinaus."
+      "p4": "Verschieben Sie den Regler und beobachten Sie die drei Beispielpfeifen neben der Orgel. Sie sind dicker gezeichnet als in Wirklichkeit, aber nicht länger. Die Längen sind Schätzwerte: Sie fallen etwas kürzer aus, als die einfache Formel sagt, denn die schwingende Luft reicht ein Stück über die Pfeifenenden hinaus."
     },
     "stops": {
       "title": "Register: Pfeifen stapeln",
-      "p1": "Ein Tonventil versorgt eine ganze Tonkanzelle, und darauf stehen mehrere Pfeifen. Welche davon singen also? Unter jedem Pfeifensatz liegt eine <strong>Schleife</strong>, eine lange Leiste mit einem Loch für jede Pfeife. Ziehst du ihren <strong>Registerzug</strong>, rutschen die Löcher unter die Pfeifen. Schiebst du ihn zurück, versperrt die Leiste den Weg.",
+      "p1": "Ein Tonventil versorgt eine ganze Tonkanzelle, und darauf stehen mehrere Pfeifen. Welche davon singen also? Unter jedem Pfeifensatz liegt eine <strong>Schleife</strong>, eine lange Leiste mit einem Loch für jede Pfeife. Ziehen Sie ihren <strong>Registerzug</strong>, rutschen die Löcher unter die Pfeifen. Schieben Sie ihn zurück, versperrt die Leiste den Weg.",
       "p2": "Eine <strong>Pfeifenreihe</strong> ist ein Satz gleichartiger Pfeifen, eine für jede Taste. Ein Register schaltet eine Reihe oder mehrere ein. Der <strong>Prinzipal 8′</strong> ist die Grundstimme der Orgel. Die <strong>Oktave 4′</strong> und die <strong>Superoktave 2′</strong> klingen eine und zwei Oktaven höher. Das <strong>Gedackt</strong>, ein altes Wort für „gedeckt“, ist eine Flöte mit verschlossenen Pfeifen. Die <strong>Trompete</strong> ist ein Zungenregister.",
-      "p3": "Die <strong>Mixtur</strong> gibt jeder Taste drei hohe Pfeifen, für mehr Glanz. Pfeifen können nicht endlos klein werden: Die höchste Pfeife einer 2′-Reihe ist nur etwa 2 cm lang. Deshalb springt die Mixtur weiter oben auf der Klaviatur wieder zu tieferen Tönen zurück. Das nennt man <strong>Repetition</strong>, und die hier verwendete Anordnung ist nur ein Beispiel. Ziehst du alle sechs Register, erklingen pro Taste acht Pfeifen.",
+      "p3": "Die <strong>Mixtur</strong> gibt jeder Taste drei hohe Pfeifen, für mehr Glanz. Pfeifen können nicht endlos klein werden: Die höchste Pfeife einer 2′-Reihe ist nur etwa 2 cm lang. Deshalb springt die Mixtur weiter oben auf der Klaviatur wieder zu tieferen Tönen zurück. Das nennt man <strong>Repetition</strong>, und die hier verwendete Anordnung ist nur ein Beispiel. Ziehen Sie alle sechs Register, erklingen pro Taste acht Pfeifen.",
       "p4": "Größere Orgeln haben noch weitere Klaviaturen, ein <strong>Pedal</strong> für die Füße und einen <strong>Schwellkasten</strong>. Seine Jalousien machen die Pfeifen darin lauter oder leiser. Dieses Modell hat nichts davon. Seinen Klang baut ein Computer auf, Pfeife für Pfeife. Kirchenhall gibt es nicht, und kleine Lautsprecher schaffen die tiefsten Töne kaum."
     }
   }
