@@ -289,6 +289,17 @@ describe('organ player', () => {
     expect(context.createPeriodicWave).toHaveBeenCalledTimes(2);
   });
 
+  it('also mutes the voices still dying away when turned off', () => {
+    const { player, context } = setup();
+    player.on();
+    player.set([spec('a')]);
+    player.set([]);
+    context.currentTime = 0.1;
+    player.off();
+    expect(context.oscillators[0].stopAt).toBe(0.1 + SOUND_OFF_FADE_S);
+    expect(outputs(context)[0].gain.calls.at(-1)).toMatchObject({ method: 'linear', value: 0 });
+  });
+
   it('closes the context when disposed', () => {
     const { player, context } = setup();
     player.on();

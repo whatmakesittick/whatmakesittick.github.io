@@ -183,18 +183,21 @@ function startVoice(graph: Graph, spec: VoiceSpec): Voice {
   return voice;
 }
 
-function stopVoice(voice: Voice, when: number): void {
+function stopVoice(voice: Voice, when: number, onStopped: () => void = ignore): void {
   voice.sources.forEach((source) => source.stop(when));
   const [last] = voice.sources;
-  last.onended = () => voice.nodes.forEach((node) => node.disconnect());
+  last.onended = () => {
+    voice.nodes.forEach((node) => node.disconnect());
+    onStopped();
+  };
 }
 
-function releaseVoice(voice: Voice, now: number): void {
+function releaseVoice(voice: Voice, now: number, onStopped: () => void): void {
   const gain = voice.output.gain;
   gain.cancelScheduledValues(now);
   gain.setValueAtTime(gain.value, now);
   gain.setTargetAtTime(SILENT, now, RELEASE_TIME_CONSTANT_S);
-  stopVoice(voice, now + STOP_DELAY_S);
+  stopVoice(voice, now + STOP_DELAY_S, onStopped);
 }
 
 function muteVoice(voice: Voice, now: number): void {
@@ -210,6 +213,7 @@ class WebAudioOrganPlayer implements OrganPlayer {
   private readonly root: SoundDocument;
   private graph: Graph | undefined;
   private readonly voices = new Map<string, Voice>();
+  private readonly releasing = new Set<Voice>();
   private wanted = false;
   private gestureArmed = false;
   private suspendTimer: ReturnType<typeof setTimeout> | undefined;
@@ -229,8 +233,9 @@ class WebAudioOrganPlayer implements OrganPlayer {
     this.wanted = false;
     if (!this.graph) return;
     const now = this.graph.context.currentTime;
-    this.voices.forEach((voice) => muteVoice(voice, now));
+    [...this.voices.values(), ...this.releasing].forEach((voice) => muteVoice(voice, now));
     this.voices.clear();
+    this.releasing.clear();
     this.cancelSuspend();
     this.suspendTimer = setTimeout(() => this.suspendIfOff(), SOUND_OFF_FADE_S * MS_PER_SECOND);
   }
@@ -250,6 +255,7 @@ class WebAudioOrganPlayer implements OrganPlayer {
     this.disarmGestureResume();
     this.root.removeEventListener('visibilitychange', this.onVisibility);
     this.voices.clear();
+    this.releasing.clear();
     this.graph?.context.close().catch(ignore);
     this.graph = undefined;
   }
@@ -258,7 +264,8 @@ class WebAudioOrganPlayer implements OrganPlayer {
     const now = graph.context.currentTime;
     this.voices.forEach((voice, id) => {
       if (kept.has(id)) return;
-      releaseVoice(voice, now);
+      this.releasing.add(voice);
+      releaseVoice(voice, now, () => this.releasing.delete(voice));
       this.voices.delete(id);
     });
   }
