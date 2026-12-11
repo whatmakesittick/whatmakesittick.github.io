@@ -1,0 +1,68 @@
+import type { ExplainerStore, Playback, PlaybackState, Timeline } from '@core/explainer';
+import { clamp } from '@core/math';
+import { createExplainerStore } from '@core/store';
+import type { PresetId, StopId, ViewOptions } from '../ids';
+import { NOTE_RANGE } from '../model/scale';
+import { orderedStops, toggledStops } from '../model/stops';
+import { WIND_RANGE } from '../model/wind';
+import { PIPE_ORGAN_TIMELINE } from '../timeline';
+import { CHAPTER_CONTROL_DEFAULTS, DEFAULT_VIEW, PRESETS } from './presets';
+import type { ChapterControls, Preset } from './presets';
+
+export const DEFAULT_NOTE = 48;
+
+export interface PipeOrganFields extends ChapterControls {
+  note: number;
+  view: ViewOptions;
+  preset: PresetId;
+}
+
+export interface PipeOrganOwnActions {
+  setNote(note: number): void;
+  setStops(stops: readonly StopId[]): void;
+  toggleStop(stop: StopId): void;
+  setBlower(on: boolean): void;
+  setWindMm(windMm: number): void;
+}
+
+export type PipeOrganState = PlaybackState & PipeOrganFields;
+export type PipeOrganStoreState = Playback & PipeOrganFields & PipeOrganOwnActions;
+export type PipeOrganStore = ExplainerStore<PipeOrganStoreState>;
+
+const START_PRESET: PresetId = 'instrument';
+const START = PRESETS[START_PRESET];
+
+function snapWind(windMm: number): number {
+  const { min, max, step } = WIND_RANGE;
+  return clamp(min + Math.round((windMm - min) / step) * step, min, max);
+}
+
+function presetFields(preset: Preset, state: PipeOrganFields): Partial<PipeOrganFields> {
+  if (PRESETS[state.preset] === preset) return {};
+  return { ...CHAPTER_CONTROL_DEFAULTS, ...preset.start };
+}
+
+export function createPipeOrganStore(
+  overrides: Partial<PipeOrganStoreState> = {},
+  timeline: Timeline = PIPE_ORGAN_TIMELINE,
+): PipeOrganStore {
+  return createExplainerStore<PipeOrganFields & PipeOrganOwnActions, Preset>(
+    {
+      timeline,
+      presets: PRESETS,
+      defaults: { preset: START_PRESET, speed: START.speed ?? 1, view: { ...DEFAULT_VIEW } },
+      extend: (set) => ({
+        ...CHAPTER_CONTROL_DEFAULTS,
+        ...START.start,
+        note: DEFAULT_NOTE,
+        setNote: (note) => set({ note: clamp(Math.round(note), NOTE_RANGE.min, NOTE_RANGE.max) }),
+        setStops: (stops) => set({ stops: orderedStops(stops) }),
+        toggleStop: (stop) => set((state) => ({ stops: toggledStops(state.stops, stop) })),
+        setBlower: (blower) => set({ blower }),
+        setWindMm: (windMm) => set({ windMm: snapWind(windMm) }),
+      }),
+      presetState: presetFields,
+    },
+    { phase: START.startAt ?? 0, ...overrides },
+  );
+}
