@@ -9,14 +9,14 @@
   },
   "stage": {
     "label": "Modelo interativo de um órgão de tubos",
-    "gauge": "Nota, pressão do vento, tubos soando e som ao vivo"
+    "gauge": "Ao vivo: nota, pressão do vento, tubos soando e som formado"
   },
   "timeline": {
     "label": "Uma nota",
     "phases": "Ir para uma etapa da nota",
     "value": "Etapa {{step}} de {{total}}",
     "during": "Etapa {{step}} de {{total}}: {{detail}}",
-    "speed": "Reprodução",
+    "speed": "Velocidade",
     "speedValue": "{{seconds}} s",
     "speedDescribe": "Uma nota em {{seconds}} segundos",
     "phase": {
@@ -248,17 +248,17 @@
   "sections": {
     "instrument": {
       "title": "Uma máquina de vento que se toca",
-      "p1": "Este é um pequeno órgão de tubos, aberto para você ver o que há dentro. Pense nele como uma máquina de vento que se toca com válvulas. Cada tubo dá uma nota só, mais ou menos como um apito. Seu dedo na tecla apenas deixa o vento chegar até ele.",
+      "p1": "Este é um pequeno órgão de tubos, aberto para você ver o que há dentro. Pense nele como uma máquina de vento que se toca com válvulas. Cada tubo dá uma nota só, mais ou menos como um apito. Seu dedo na tecla apenas deixa o vento chegar até ele. A ideia é antiga: atribui-se a Ctesíbio de Alexandria um dos primeiros órgãos, no século III a.C.",
       "p2": "Siga o vento. Um <strong>ventilador</strong> elétrico empurra o ar para o <strong>reservatório</strong>, um fole que se dobra e leva pesos em cima. Dali o ar enche o <strong>someiro</strong>, a caixa comprida que fica embaixo dos tubos. Aperte uma tecla do <strong>teclado</strong>, e uma válvula se abre nessa caixa para um tubo cantar.",
       "p3": "Segure a tecla, e a nota continua enquanto o ventilador mantiver o reservatório abastecido. Use os botões no fim deste capítulo para segurar a tecla e ligar o som. A imagem está em câmera lenta e mostra uma etapa depois da outra, mas o som toca na velocidade real. O vento de verdade é invisível, por isso o desenhamos para você.",
-      "p4": "Este órgão tem 61 teclas e seis <strong>registros</strong>, que são conjuntos de tubos que você pode ligar ou desligar. São 488 tubos ao todo, desenhados em fileiras bem arrumadas, com os graves à esquerda, embora os órgãos de verdade muitas vezes os distribuam de outro jeito. O grande órgão da Ópera de Sydney, também totalmente mecânico da tecla à válvula, tem 10.244 tubos, que vão de 9,7 m de comprimento até 5 mm. A ideia é antiga: atribui-se a Ctesíbio de Alexandria um dos primeiros órgãos, no século III a.C."
+      "p4": "Este órgão tem 61 teclas, seis <strong>registros</strong> e 488 tubos. Um registro é um conjunto de tubos que você pode ligar ou desligar. Aqui os tubos formam fileiras bem arrumadas, com os graves à esquerda, embora os órgãos de verdade muitas vezes os distribuam de outro jeito. Tiras finas de madeira ligam cada tecla à sua válvula, sem eletricidade. O grande órgão da Ópera de Sydney também funciona assim, e tem 10.244 tubos, que vão de 9,7 m de comprimento até 5 mm."
     },
     "wind": {
       "title": "O vento: firme e suave",
-      "p1": "Quem constrói órgãos chama o ar em movimento de <strong>vento</strong>. O ventilador o produz, e um duto chamado <strong>porta-vento</strong> o leva até o reservatório e depois ao someiro. O reservatório guarda um pouco de ar e mantém o empurrão sempre igual. Assim, os tubos recebem ar de forma constante enquanto você toca.",
+      "p1": "Quem constrói órgãos chama o ar em movimento de <strong>vento</strong>. O ventilador o produz, e um duto chamado <strong>porta-vento</strong> o leva até o reservatório e depois ao someiro. O reservatório guarda um pouco de ar e mantém o empurrão sempre igual. Assim, os tubos recebem ar de forma constante enquanto você toca. Antes dos ventiladores elétricos, outras pessoas bombeavam os foles para o organista poder tocar.",
       "p2": "O que define a força desse empurrão? Não é o ventilador, que só fornece o ar. São os <strong>pesos</strong> sobre o reservatório, simplesmente fazendo força para baixo. Quando o reservatório está cheio, uma <strong>válvula reguladora</strong> segura o ar que vem do ventilador e volta a abrir à medida que os tubos gastam vento.",
       "p3": "O empurrão é suave. Os construtores o medem pela altura de água que ele conseguiria sustentar, em geral cerca de 70 a 100 mm. Mergulhe um canudo 7 cm num copo d’água e sopre: fazer bolhas exige mais ou menos a mesma força. Isso é menos de 1% da pressão do ar à sua volta.",
-      "p4": "Mova o controle deslizante para mudar a pressão. Cada metro quadrado da tampa do reservatório precisa de cerca de 70 kg para gerar 70 mm de pressão. Por isso, a tampa de 0,6 m² daqui carrega cerca de 42 kg. O controle muda os pesos e os números, mas não o som. Desligue o ventilador e, aqui, o tubo se cala na hora, mas um reservatório de verdade ainda daria um pouco de vento. Antes dos ventiladores elétricos, outras pessoas tinham que bombear os foles para o organista poder tocar."
+      "p4": "Mova o controle deslizante para mudar a pressão. Com 70 mm, a tampa de 0,6 m² daqui carrega cerca de 42 kg. Isso dá cerca de 70 kg por metro quadrado. O controle muda os pesos e os números, mas não o som. Desligue o ventilador e, aqui, o tubo se cala na hora, mas um reservatório de verdade ainda daria um pouco de vento."
     },
     "action": {
       "title": "Do seu dedo até a válvula",
@@ -276,7 +276,7 @@
     },
     "length": {
       "title": "Comprimento, altura e palheta",
-      "p1": "Os organistas indicam a altura das notas em pés. Num <strong>registro de 8′</strong>, que se lê oito pés, o tubo aberto mais grave tem cerca de 2,4 m e vibra cerca de 65 vezes por segundo, ou 65 <strong>Hz</strong>. O número indica a altura do registro inteiro, não o comprimento de cada tubo. Notas mais agudas pedem tubos mais curtos: corte o comprimento pela metade e a nota sobe cerca de uma <strong>oitava</strong>, com o dobro da frequência.",
+      "p1": "Os organistas indicam a altura das notas em pés. Num <strong>registro de 8′</strong>, que se lê oito pés, o tubo aberto mais grave tem cerca de 2,5 m e vibra cerca de 65 vezes por segundo, ou 65 <strong>Hz</strong>. O número indica a altura do registro inteiro, não o comprimento de cada tubo. Notas mais agudas pedem tubos mais curtos: corte o comprimento pela metade e a nota sobe cerca de uma <strong>oitava</strong>, com o dobro da frequência.",
       "p2": "Um <strong>tubo aberto</strong> comporta cerca de meia onda sonora. Um <strong>tubo tapado</strong> tem uma tampa no topo e comporta cerca de um quarto de onda, então precisa de só metade do comprimento para a mesma nota. O som também é diferente, porque ele favorece os <strong>harmônicos</strong> ímpares. Harmônicos são os sons extras dentro de uma nota, aqui com 3 e 5 vezes a frequência dela.",
       "p3": "O <strong>tubo de palheta</strong> funciona de outro jeito. Uma <strong>lingueta</strong> curva de latão bate contra a <strong>canaleta</strong>, um pequeno tubo aberto de um lado, e picota o vento em sopros. O que mais define a nota é o comprimento livre da lingueta, ajustado por um <strong>arame de afinação</strong>. O <strong>ressonador</strong> em forma de funil, no topo, molda o som, aqui como o de um trompete.",
       "p4": "Mova o controle deslizante e observe os três tubos de demonstração ao lado do órgão. O ar vibra como se o tubo fosse um pouco mais comprido do que é. Por isso, os tubos reais são mais curtos do que diz a fórmula simples, e os comprimentos daqui são estimativas. O calor também conta: um tubo labial sobe cerca de 3 <strong>cents</strong> a cada grau Celsius, e um cent é um centésimo de semitom. As palhetas variam menos, então uma mudança de temperatura pode desafinar um tipo em relação ao outro."
