@@ -18,7 +18,7 @@ describe('gauge rows', () => {
   });
 
   it('shows the note, the wind and a silent organ at the start', () => {
-    expect(values({ phase: 0 })).toEqual(['C3 · 131 Hz', '70 mm', '0', '0 %']);
+    expect(values({ phase: 0 })).toEqual(['C3, 131 Hz', '70 mm', '0', '0 %']);
   });
 
   it('counts the pipes and the tone while the key is held', () => {
