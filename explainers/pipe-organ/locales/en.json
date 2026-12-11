@@ -1,0 +1,292 @@
+{
+  "meta": {
+    "title": "How a pipe organ works",
+    "eyebrow": "Sound, physics and mechanics",
+    "tagline": "Hold one key and the pipe keeps singing, because an organ is a wind machine.",
+    "description": "Cut open a pipe organ: one key opens a valve, wind makes a pipe sing, and stops stack many pipes into one big sound. Hear it for yourself.",
+    "summary": "A small pipe organ cut open: follow one note from your finger to the pipe, then pull stops and hear them stack up.",
+    "socialAlt": "A cut-open pipe organ with rows of metal pipes, its keyboard, wind chest and weighted bellows, beside the title How a pipe organ works"
+  },
+  "stage": {
+    "label": "Interactive model of a pipe organ",
+    "gauge": "Live note, wind pressure, sounding pipes and tone"
+  },
+  "timeline": {
+    "label": "One note",
+    "phases": "Jump to a step of the note",
+    "value": "Step {{step}} of {{total}}",
+    "during": "Step {{step}} of {{total}}: {{detail}}",
+    "speed": "Playback speed",
+    "speedValue": "{{seconds}} s",
+    "speedDescribe": "One note in {{seconds}} seconds",
+    "phase": {
+      "press": "Key down",
+      "wind": "Wind in",
+      "speak": "Pipe speaks",
+      "hold": "Held",
+      "release": "Key up"
+    },
+    "jump": {
+      "press": "Jump to the key going down",
+      "wind": "Jump to the wind reaching the pipe",
+      "speak": "Jump to the tone building",
+      "hold": "Jump to the held note",
+      "release": "Jump to the key coming up"
+    },
+    "detail": {
+      "press": "the key opens the pallet",
+      "wind": "wind fills the channel and the pipe foot",
+      "speak": "the tone builds up",
+      "hold": "the pipe sings while you hold the key",
+      "release": "the pallet shuts and the note stops"
+    }
+  },
+  "controls": {
+    "label": "Model controls",
+    "note": "Note",
+    "noteOptions": {
+      "c2": "C2",
+      "c3": "C3",
+      "c4": "C4",
+      "c5": "C5",
+      "c6": "C6"
+    },
+    "stops": "Stops",
+    "stopOptions": {
+      "principal8": "Principal",
+      "gedackt8": "Gedackt",
+      "trumpet8": "Trumpet",
+      "full": "All"
+    },
+    "keyOptions": {
+      "hold": "Hold the key",
+      "release": "Let go"
+    },
+    "soundOptions": {
+      "on": "Sound on",
+      "off": "Sound off"
+    },
+    "blowerOptions": {
+      "on": "Blower on",
+      "off": "Blower off"
+    },
+    "views": {
+      "sound": {
+        "name": "Sound",
+        "short": "Sound",
+        "hint": "Hear the pipes while the key is down (S)"
+      },
+      "wind": {
+        "name": "Wind",
+        "short": "Wind",
+        "hint": "Show the moving air (W)"
+      },
+      "cutaway": {
+        "name": "Cutaway",
+        "short": "Cut",
+        "hint": "Cut the organ open (C)"
+      },
+      "labels": {
+        "name": "Labels",
+        "short": "Labels",
+        "hint": "Show part labels (L)"
+      }
+    }
+  },
+  "readouts": {
+    "note": "Note",
+    "pressure": "Wind pressure",
+    "pipes": "Pipes sounding",
+    "tone": "Tone built up"
+  },
+  "notes": {
+    "c": "C",
+    "cSharp": "C♯",
+    "d": "D",
+    "dSharp": "D♯",
+    "e": "E",
+    "f": "F",
+    "fSharp": "F♯",
+    "g": "G",
+    "gSharp": "G♯",
+    "a": "A",
+    "aSharp": "A♯",
+    "b": "B"
+  },
+  "stops": {
+    "principal8": "Principal 8′",
+    "octave4": "Octave 4′",
+    "fifteenth2": "Fifteenth 2′",
+    "mixture": "Mixture",
+    "gedackt8": "Gedackt 8′",
+    "trumpet8": "Trumpet 8′"
+  },
+  "footage": {
+    "r2": "4′",
+    "r3": "2⅔′",
+    "r4": "2′",
+    "r6": "1⅓′",
+    "r8": "1′",
+    "r12": "⅔′"
+  },
+  "format": {
+    "note": "{{name}}{{octave}}",
+    "noteHz": "{{note}}, {{hz}} Hz",
+    "hz": "{{hz}} Hz",
+    "hzList": "{{values}} Hz",
+    "mm": "{{mm}} mm",
+    "pascals": "{{pascals}} Pa",
+    "kg": "{{kg}} kg",
+    "jetSpeed": "up to about {{speed}} m/s",
+    "grams": "about {{grams}} g",
+    "milliseconds": "about {{ms}} ms",
+    "percent": "{{percent}} %",
+    "metres": "{{metres}} m",
+    "cm": "{{cm}} cm"
+  },
+  "parts": {
+    "case": "Case",
+    "keyboard": "Keyboard",
+    "drawknobs": "Drawknobs",
+    "trackers": "Trackers",
+    "rollerboard": "Rollerboard",
+    "windChest": "Wind chest",
+    "pallet": "Pallet",
+    "spring": "Pallet spring",
+    "channel": "Note channel",
+    "slider": "Slider",
+    "principal8": "Principal 8′",
+    "octave4": "Octave 4′",
+    "fifteenth2": "Fifteenth 2′",
+    "mixture": "Mixture",
+    "gedackt8": "Gedackt 8′",
+    "trumpet8": "Trumpet 8′",
+    "blower": "Blower",
+    "reservoir": "Reservoir",
+    "weights": "Weights",
+    "regulator": "Regulator valve",
+    "trunk": "Wind trunk",
+    "foot": "Foot",
+    "languid": "Languid",
+    "flueSlit": "Flue slit",
+    "jet": "Air jet",
+    "upperLip": "Upper lip",
+    "lowerLip": "Lower lip",
+    "mouthBody": "Pipe body",
+    "openPipe": "Open pipe",
+    "stoppedPipe": "Stopped pipe",
+    "stopper": "Stopper",
+    "reedPipe": "Reed pipe",
+    "tongue": "Reed tongue",
+    "shallot": "Shallot",
+    "tuningWire": "Tuning wire"
+  },
+  "chapters": {
+    "instrument": {
+      "keyGroup": "Hold or release the key",
+      "soundGroup": "Sound"
+    },
+    "wind": {
+      "blowerGroup": "Blower",
+      "pressureLabel": "Wind pressure",
+      "scaleLow": "60 mm",
+      "scaleHigh": "130 mm",
+      "pascals": "In pascals",
+      "load": "Weight on the reservoir",
+      "jet": "Air jet speed"
+    },
+    "action": {
+      "keyTravel": "Key travel",
+      "palletGap": "Pallet opening",
+      "force": "Finger force"
+    },
+    "pipe": {
+      "stage": "What the pipe is doing",
+      "buildTime": "Time to build the tone",
+      "tone": "Tone built up",
+      "noFlue": "No flue stop is on",
+      "stages": {
+        "noFlue": "No flue stop is on",
+        "noWind": "No wind: the blower is off",
+        "waiting": "Waiting for wind",
+        "filling": "Wind fills the foot",
+        "noisy": "Noisy start",
+        "building": "The tone is building",
+        "steady": "Singing steadily",
+        "ending": "Dying away"
+      }
+    },
+    "length": {
+      "pipeGroup": "Choose a pipe",
+      "noteLabel": "Note",
+      "scaleLow": "C2",
+      "scaleHigh": "C7",
+      "pitch": "Pitch",
+      "openLength": "Open pipe length",
+      "stoppedLength": "Stopped pipe length",
+      "pipes": {
+        "principal8": "Open pipe",
+        "gedackt8": "Stopped pipe",
+        "trumpet8": "Reed pipe"
+      },
+      "captions": {
+        "principal8": "Open pipe: the top is open, and about half a sound wave fits inside.",
+        "gedackt8": "Stopped pipe: a plug closes the top, so the pipe needs only half the length.",
+        "trumpet8": "Reed pipe: a brass tongue chops the wind, and the flared tube shapes the tone.",
+        "other": "Choose one of the three pipes to see how it makes its sound."
+      }
+    },
+    "stops": {
+      "stopGroup": "Pull or push a stop",
+      "keyGroup": "Key and sound",
+      "count": "Pipes for this key",
+      "pitches": "Their pitches",
+      "mixture": "Mixture on this key",
+      "none": "No stop is on"
+    }
+  },
+  "sections": {
+    "instrument": {
+      "title": "A wind machine you play",
+      "p1": "This is a small pipe organ, cut open so you can see inside. Think of it as a wind machine that you play with valves. Each pipe plays just one note, a bit like a whistle. Your finger on a key only lets the wind reach it.",
+      "p2": "Follow the wind. A <strong>blower</strong>, an electric fan, pushes air into the <strong>reservoir</strong>, a folding bellows with weights on top. From there the air fills the <strong>wind chest</strong>, the long box under the pipes. Press a key on the <strong>keyboard</strong>, and a valve opens in that box so a pipe can sing.",
+      "p3": "Hold the key, and the note goes on and on, as long as the blower keeps the reservoir supplied. Use the buttons below to hold the key and turn the sound on. The picture is slowed down and shows one step after another, but the sound plays at real speed. Real wind is invisible, so we have drawn it for you.",
+      "p4": "This organ has 61 keys and six <strong>stops</strong>, which are sets of pipes you can switch on or off. That adds up to 488 pipes, drawn in neat rows with the low notes on the left, though real organs often arrange them differently. The Grand Organ in the Sydney Opera House, also fully mechanical from key to valve, has 10,244 pipes, from 9.7 m long down to 5 mm. The idea is old: Ctesibius of Alexandria is credited with an early organ in the 3rd century BC."
+    },
+    "wind": {
+      "title": "The wind: steady and gentle",
+      "p1": "Organ builders call the moving air <strong>wind</strong>. The blower makes it, and a duct called the <strong>wind trunk</strong> carries it to the reservoir and on to the wind chest. The reservoir stores some air and keeps the push even. That way the pipes get a steady supply while you play.",
+      "p2": "What sets the strength of the push? Not the blower, which only supplies air. The <strong>weights</strong> on the reservoir set it, just by pressing down. When the reservoir is full, a <strong>regulator valve</strong> holds back the air from the blower, and it opens again as the pipes use wind.",
+      "p3": "The push is gentle. Builders measure it by how high it could hold up water, usually about 70 to 100 mm. Dip a straw 7 cm into a glass and blow: making bubbles takes about the same push. That is less than 1 percent of the air pressure around you.",
+      "p4": "Move the slider to change the pressure. Each square metre of reservoir lid needs about 70 kg to make 70 mm of pressure, so the 0.6 m² lid here carries about 42 kg. The slider changes the weights and the numbers, but not the sound. Switch the blower off and the pipe falls silent at once here, though a real reservoir would give a little wind first. Before electric blowers, other people had to pump bellows so the organist could play."
+    },
+    "action": {
+      "title": "From your finger to the valve",
+      "p1": "A key is a small lever, and it moves less than 1 cm. As you press it, it pulls a <strong>tracker</strong>, a thin strip of wood, metal or plastic. A chain of such parts, with no electricity in between, is called <strong>tracker action</strong>. Organs have worked this way for centuries, and some are still built like this today.",
+      "p2": "Keys sit close together, but the pipes are spread much wider. So the tracker turns a <strong>roller</strong>, a long rod on the <strong>rollerboard</strong>. The roller carries the motion sideways, and its far end pulls a second tracker right under the pipes. Real organs also use <strong>squares</strong>, small corner pieces that turn a pull through 90 degrees.",
+      "p3": "The second tracker pulls down the <strong>pallet</strong>, a long valve inside a box full of wind. A <strong>spring</strong> and the wind itself hold it shut. Once it opens, wind rushes into the <strong>note channel</strong> above, a narrow passage that belongs to this key alone. Let go, and the spring and the wind close the pallet again.",
+      "p4": "As the key starts down you feel a small catch, called <strong>pluck</strong>. It takes about 100 to 300 g of force to crack the pallet open against the wind. Then the pressure on both sides evens out and the key feels lighter. Your finger only opens a valve, so pressing harder does not make the note louder, though your speed may shape its start and end a little."
+    },
+    "pipe": {
+      "title": "How a pipe starts to sing",
+      "p1": "The large model beside the organ shows the mouth of a pipe, enlarged and not to scale. About 80 percent of organ pipes are like this: <strong>flue pipes</strong>, which work like a recorder. Wind enters the <strong>foot</strong> through the <strong>toe hole</strong> at its tip. Inside, a flat plate called the <strong>languid</strong> blocks the way up, except for one narrow gap.",
+      "p2": "That gap is the <strong>flue slit</strong>, under 1 mm wide in small and medium pipes. The wind shoots out of it as a thin sheet of air, the <strong>jet</strong>, at roughly 30 m/s. The jet crosses the open mouth, from the <strong>lower lip</strong> towards the sharp <strong>upper lip</strong>. Above it stands the <strong>body</strong>, a long tube full of air.",
+      "p3": "At first the jet is noisy and flutters against the upper lip. That flutter alone cannot keep a note going. Soon the air in the body starts to vibrate and takes charge. It pushes the jet in and out at the lip, and each swing feeds the vibration at just the right moment. The air makes the sound, not the metal wall.",
+      "p4": "The tone takes from a few hundredths of a second to about a second to build, longer for low notes. A <strong>voicer</strong> adjusts every pipe by hand. Small nicks in the languid soften the start, while few or none give a little spit of sound called <strong>chiff</strong>. For the C3 you start with, the real jet swings about 131 times a second, so here it is drawn far slower."
+    },
+    "length": {
+      "title": "Length, pitch and the reed",
+      "p1": "Organists name pitch in feet. On an <strong>8′ stop</strong>, said as eight foot, the lowest open pipe is about 2.4 m long and vibrates about 65 times a second, or 65 <strong>Hz</strong>. The number names the pitch of the whole stop, not the length of every pipe. Higher notes need shorter pipes: halve the length and the note rises by about an <strong>octave</strong>, to twice the pitch.",
+      "p2": "An <strong>open pipe</strong> holds about half a sound wave. A <strong>stopped pipe</strong> has a plug on top and holds about a quarter, so it needs only half the length for the same note. It sounds different too, because it favours the odd <strong>harmonics</strong>. Those are the extra tones inside a note, here at 3 and 5 times its pitch.",
+      "p3": "A <strong>reed pipe</strong> works another way. A curved brass <strong>tongue</strong> slaps against the <strong>shallot</strong>, a small tube with one open side, and chops the wind into puffs. The free length of the tongue mostly sets the pitch, and a <strong>tuning wire</strong> adjusts it. The flared <strong>resonator</strong> on top shapes the tone, here like a trumpet.",
+      "p4": "Move the slider and watch the three practice pipes beside the organ. The air in a pipe acts a little longer than the pipe itself, so real pipes are shorter than the simple formula says, and the lengths here are estimates. Warm air matters too: a flue pipe goes about 3 <strong>cents</strong> sharp for each degree Celsius, and a cent is a hundredth of a semitone. Reeds drift less, so a change in temperature can pull the two kinds out of tune with each other."
+    },
+    "stops": {
+      "title": "Stops: stacking up the pipes",
+      "p1": "One pallet feeds a whole note channel, and several pipes stand on it. So what decides which of them sing? Under each set of pipes lies a <strong>slider</strong>, a long strip with one hole for each pipe. Pull its <strong>drawknob</strong> and the holes line up with the pipes. Push it back and the strip blocks the way.",
+      "p2": "A <strong>rank</strong> is one set of pipes, one for each key, all with the same kind of sound, and a stop switches on one rank or several. The <strong>Principal 8′</strong> is the basic voice of the organ. The <strong>Octave 4′</strong> sounds one octave higher, and the <strong>Fifteenth 2′</strong> two octaves higher. The <strong>Gedackt</strong>, German for covered, is a stopped flute, and the <strong>Trumpet</strong> is a reed.",
+      "p3": "The <strong>Mixture</strong> gives each key three high pipes for extra sparkle. Pipes cannot get endlessly small, and the top pipe of a 2′ rank is already only about 2 cm long. So as you go up the keyboard, the mixture jumps back to lower pitches, which is called <strong>breaking back</strong>. Its recipe here is just one example. Pull all six stops and one key sounds eight pipes at once.",
+      "p4": "Larger organs add more keyboards, <strong>pedals</strong> for the feet and a <strong>swell box</strong>, whose shutters make the pipes inside louder or softer. This model has none of those. Its sound is built by computer from harmonics measured on single real pipes. There is no church echo, and small speakers can barely play the lowest notes."
+    }
+  }
+}

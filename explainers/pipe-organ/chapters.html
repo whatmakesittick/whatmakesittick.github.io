@@ -1,0 +1,469 @@
+<section class="chapter" data-preset="instrument" aria-labelledby="instrument-title">
+  <p class="chapter-index">01</p>
+  <h2 id="instrument-title" data-i18n="sections.instrument.title">A wind machine you play</h2>
+  <p data-i18n-html="sections.instrument.p1">
+    This is a small pipe organ, cut open so you can see inside. Think of it as a wind machine that
+    you play with valves. Each pipe plays just one note, a bit like a whistle. Your finger on a key
+    only lets the wind reach it.
+  </p>
+  <p data-i18n-html="sections.instrument.p2">
+    Follow the wind. A <strong>blower</strong>, an electric fan, pushes air into the
+    <strong>reservoir</strong>, a folding bellows with weights on top. From there the air fills the
+    <strong>wind chest</strong>, the long box under the pipes. Press a key on the
+    <strong>keyboard</strong>, and a valve opens in that box so a pipe can sing.
+  </p>
+  <p data-i18n-html="sections.instrument.p3">
+    Hold the key, and the note goes on and on, as long as the blower keeps the reservoir supplied.
+    Use the buttons below to hold the key and turn the sound on. The picture is slowed down and
+    shows one step after another, but the sound plays at real speed. Real wind is invisible, so we
+    have drawn it for you.
+  </p>
+  <p data-i18n-html="sections.instrument.p4">
+    This organ has 61 keys and six <strong>stops</strong>, which are sets of pipes you can switch on
+    or off. That adds up to 488 pipes, drawn in neat rows with the low notes on the left, though
+    real organs often arrange them differently. The Grand Organ in the Sydney Opera House, also
+    fully mechanical from key to valve, has 10,244 pipes, from 9.7 m long down to 5 mm. The idea is
+    old: Ctesibius of Alexandria is credited with an early organ in the 3rd century BC.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:chapters.instrument.keyGroup">
+    <button
+      type="button"
+      class="chip"
+      data-action="key"
+      data-value="hold"
+      data-i18n="controls.keyOptions.hold"
+    >
+      Hold the key
+    </button>
+    <button
+      type="button"
+      class="chip"
+      data-action="key"
+      data-value="release"
+      data-i18n="controls.keyOptions.release"
+    >
+      Let go
+    </button>
+  </div>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:chapters.instrument.soundGroup">
+    <button
+      type="button"
+      class="chip"
+      data-action="sound"
+      data-value="on"
+      data-i18n="controls.soundOptions.on"
+    >
+      Sound on
+    </button>
+    <button
+      type="button"
+      class="chip"
+      data-action="sound"
+      data-value="off"
+      data-i18n="controls.soundOptions.off"
+    >
+      Sound off
+    </button>
+  </div>
+</section>
+<section class="chapter" data-preset="wind" aria-labelledby="wind-title">
+  <p class="chapter-index">02</p>
+  <h2 id="wind-title" data-i18n="sections.wind.title">The wind: steady and gentle</h2>
+  <p data-i18n-html="sections.wind.p1">
+    Organ builders call the moving air <strong>wind</strong>. The blower makes it, and a duct called
+    the <strong>wind trunk</strong> carries it to the reservoir and on to the wind chest. The
+    reservoir stores some air and keeps the push even. That way the pipes get a steady supply while
+    you play.
+  </p>
+  <p data-i18n-html="sections.wind.p2">
+    What sets the strength of the push? Not the blower, which only supplies air. The
+    <strong>weights</strong> on the reservoir set it, just by pressing down. When the reservoir is
+    full, a <strong>regulator valve</strong> holds back the air from the blower, and it opens again
+    as the pipes use wind.
+  </p>
+  <p data-i18n-html="sections.wind.p3">
+    The push is gentle. Builders measure it by how high it could hold up water, usually about 70 to
+    100 mm. Dip a straw 7 cm into a glass and blow: making bubbles takes about the same push. That
+    is less than 1 percent of the air pressure around you.
+  </p>
+  <p data-i18n-html="sections.wind.p4">
+    Move the slider to change the pressure. Each square metre of reservoir lid needs about 70 kg to
+    make 70 mm of pressure, so the 0.6 m² lid here carries about 42 kg. The slider changes the
+    weights and the numbers, but not the sound. Switch the blower off and the pipe falls silent at
+    once here, though a real reservoir would give a little wind first. Before electric blowers,
+    other people had to pump bellows so the organist could play.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:chapters.wind.blowerGroup">
+    <button
+      type="button"
+      class="chip"
+      data-action="blower"
+      data-value="on"
+      data-i18n="controls.blowerOptions.on"
+    >
+      Blower on
+    </button>
+    <button
+      type="button"
+      class="chip"
+      data-action="blower"
+      data-value="off"
+      data-i18n="controls.blowerOptions.off"
+    >
+      Blower off
+    </button>
+  </div>
+  <div class="range-widget">
+    <div class="range-widget__header">
+      <label for="wind-pressure" data-i18n="chapters.wind.pressureLabel">Wind pressure</label
+      ><output class="number" for="wind-pressure">70 mm</output>
+    </div>
+    <input
+      id="wind-pressure"
+      type="range"
+      class="range"
+      data-control="wind-pressure"
+      min="60"
+      max="130"
+      step="5"
+      value="70"
+    />
+    <div class="range-widget__scale" aria-hidden="true">
+      <span data-i18n="chapters.wind.scaleLow">60 mm</span
+      ><span data-i18n="chapters.wind.scaleHigh">130 mm</span>
+    </div>
+    <dl class="range-widget__readouts">
+      <div>
+        <dt data-i18n="chapters.wind.pascals">In pascals</dt>
+        <dd class="number" data-readout="windPascals">690 Pa</dd>
+      </div>
+      <div>
+        <dt data-i18n="chapters.wind.load">Weight on the reservoir</dt>
+        <dd class="number" data-readout="bellowsLoad">42 kg</dd>
+      </div>
+      <div>
+        <dt data-i18n="chapters.wind.jet">Air jet speed</dt>
+        <dd class="number" data-readout="jetSpeed">up to about 34 m/s</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+<section class="chapter" data-preset="action" aria-labelledby="action-title">
+  <p class="chapter-index">03</p>
+  <h2 id="action-title" data-i18n="sections.action.title">From your finger to the valve</h2>
+  <p data-i18n-html="sections.action.p1">
+    A key is a small lever, and it moves less than 1 cm. As you press it, it pulls a
+    <strong>tracker</strong>, a thin strip of wood, metal or plastic. A chain of such parts, with no
+    electricity in between, is called <strong>tracker action</strong>. Organs have worked this way
+    for centuries, and some are still built like this today.
+  </p>
+  <p data-i18n-html="sections.action.p2">
+    Keys sit close together, but the pipes are spread much wider. So the tracker turns a
+    <strong>roller</strong>, a long rod on the <strong>rollerboard</strong>. The roller carries the
+    motion sideways, and its far end pulls a second tracker right under the pipes. Real organs also
+    use <strong>squares</strong>, small corner pieces that turn a pull through 90 degrees.
+  </p>
+  <p data-i18n-html="sections.action.p3">
+    The second tracker pulls down the <strong>pallet</strong>, a long valve inside a box full of
+    wind. A <strong>spring</strong> and the wind itself hold it shut. Once it opens, wind rushes
+    into the <strong>note channel</strong> above, a narrow passage that belongs to this key alone.
+    Let go, and the spring and the wind close the pallet again.
+  </p>
+  <p data-i18n-html="sections.action.p4">
+    As the key starts down you feel a small catch, called <strong>pluck</strong>. It takes about 100
+    to 300 g of force to crack the pallet open against the wind. Then the pressure on both sides
+    evens out and the key feels lighter. Your finger only opens a valve, so pressing harder does not
+    make the note louder, though your speed may shape its start and end a little.
+  </p>
+  <dl class="readouts">
+    <div>
+      <dt data-i18n="chapters.action.keyTravel">Key travel</dt>
+      <dd class="number" data-readout="keyTravel">0 mm</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.action.palletGap">Pallet opening</dt>
+      <dd class="number" data-readout="palletGap">0 mm</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.action.force">Finger force</dt>
+      <dd class="number" data-readout="fingerForce">about 0 g</dd>
+    </div>
+  </dl>
+</section>
+<section class="chapter" data-preset="pipe" aria-labelledby="pipe-title">
+  <p class="chapter-index">04</p>
+  <h2 id="pipe-title" data-i18n="sections.pipe.title">How a pipe starts to sing</h2>
+  <p data-i18n-html="sections.pipe.p1">
+    The large model beside the organ shows the mouth of a pipe, enlarged and not to scale. About 80
+    percent of organ pipes are like this: <strong>flue pipes</strong>, which work like a recorder.
+    Wind enters the <strong>foot</strong> through the <strong>toe hole</strong> at its tip. Inside,
+    a flat plate called the <strong>languid</strong> blocks the way up, except for one narrow gap.
+  </p>
+  <p data-i18n-html="sections.pipe.p2">
+    That gap is the <strong>flue slit</strong>, under 1 mm wide in small and medium pipes. The wind
+    shoots out of it as a thin sheet of air, the <strong>jet</strong>, at roughly 30 m/s. The jet
+    crosses the open mouth, from the <strong>lower lip</strong> towards the sharp
+    <strong>upper lip</strong>. Above it stands the <strong>body</strong>, a long tube full of air.
+  </p>
+  <p data-i18n-html="sections.pipe.p3">
+    At first the jet is noisy and flutters against the upper lip. That flutter alone cannot keep a
+    note going. Soon the air in the body starts to vibrate and takes charge. It pushes the jet in
+    and out at the lip, and each swing feeds the vibration at just the right moment. The air makes
+    the sound, not the metal wall.
+  </p>
+  <p data-i18n-html="sections.pipe.p4">
+    The tone takes from a few hundredths of a second to about a second to build, longer for low
+    notes. A <strong>voicer</strong> adjusts every pipe by hand. Small nicks in the languid soften
+    the start, while few or none give a little spit of sound called <strong>chiff</strong>. For the
+    C3 you start with, the real jet swings about 131 times a second, so here it is drawn far slower.
+  </p>
+  <dl class="readouts">
+    <div>
+      <dt data-i18n="chapters.pipe.stage">What the pipe is doing</dt>
+      <dd data-readout="pipeStage">Waiting for wind</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.pipe.buildTime">Time to build the tone</dt>
+      <dd class="number" data-readout="buildTime">about 380 ms</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.pipe.tone">Tone built up</dt>
+      <dd class="number" data-readout="toneShare">0 %</dd>
+    </div>
+  </dl>
+</section>
+<section class="chapter" data-preset="length" aria-labelledby="length-title">
+  <p class="chapter-index">05</p>
+  <h2 id="length-title" data-i18n="sections.length.title">Length, pitch and the reed</h2>
+  <p data-i18n-html="sections.length.p1">
+    Organists name pitch in feet. On an <strong>8′ stop</strong>, said as eight foot, the lowest
+    open pipe is about 2.4 m long and vibrates about 65 times a second, or 65 <strong>Hz</strong>.
+    The number names the pitch of the whole stop, not the length of every pipe. Higher notes need
+    shorter pipes: halve the length and the note rises by about an <strong>octave</strong>, to twice
+    the pitch.
+  </p>
+  <p data-i18n-html="sections.length.p2">
+    An <strong>open pipe</strong> holds about half a sound wave. A <strong>stopped pipe</strong> has
+    a plug on top and holds about a quarter, so it needs only half the length for the same note. It
+    sounds different too, because it favours the odd <strong>harmonics</strong>. Those are the extra
+    tones inside a note, here at 3 and 5 times its pitch.
+  </p>
+  <p data-i18n-html="sections.length.p3">
+    A <strong>reed pipe</strong> works another way. A curved brass <strong>tongue</strong> slaps
+    against the <strong>shallot</strong>, a small tube with one open side, and chops the wind into
+    puffs. The free length of the tongue mostly sets the pitch, and a
+    <strong>tuning wire</strong> adjusts it. The flared <strong>resonator</strong> on top shapes the
+    tone, here like a trumpet.
+  </p>
+  <p data-i18n-html="sections.length.p4">
+    Move the slider and watch the three practice pipes beside the organ. The air in a pipe acts a
+    little longer than the pipe itself, so real pipes are shorter than the simple formula says, and
+    the lengths here are estimates. Warm air matters too: a flue pipe goes about 3
+    <strong>cents</strong> sharp for each degree Celsius, and a cent is a hundredth of a semitone.
+    Reeds drift less, so a change in temperature can pull the two kinds out of tune with each other.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:chapters.length.pipeGroup">
+    <button
+      type="button"
+      class="chip"
+      data-action="pipe"
+      data-value="principal8"
+      data-i18n="chapters.length.pipes.principal8"
+    >
+      Open pipe
+    </button>
+    <button
+      type="button"
+      class="chip"
+      data-action="pipe"
+      data-value="gedackt8"
+      data-i18n="chapters.length.pipes.gedackt8"
+    >
+      Stopped pipe
+    </button>
+    <button
+      type="button"
+      class="chip"
+      data-action="pipe"
+      data-value="trumpet8"
+      data-i18n="chapters.length.pipes.trumpet8"
+    >
+      Reed pipe
+    </button>
+  </div>
+  <p class="caption" data-readout="pipeCaption">
+    Open pipe: the top is open, and about half a sound wave fits inside.
+  </p>
+  <div class="range-widget">
+    <div class="range-widget__header">
+      <label for="organ-note" data-i18n="chapters.length.noteLabel">Note</label
+      ><output class="number" for="organ-note">C3</output>
+    </div>
+    <input
+      id="organ-note"
+      type="range"
+      class="range"
+      data-control="organ-note"
+      min="36"
+      max="96"
+      step="1"
+      value="48"
+    />
+    <div class="range-widget__scale" aria-hidden="true">
+      <span data-i18n="chapters.length.scaleLow">C2</span
+      ><span data-i18n="chapters.length.scaleHigh">C7</span>
+    </div>
+    <dl class="range-widget__readouts">
+      <div>
+        <dt data-i18n="chapters.length.pitch">Pitch</dt>
+        <dd class="number" data-readout="notePitch">131 Hz</dd>
+      </div>
+      <div>
+        <dt data-i18n="chapters.length.openLength">Open pipe length</dt>
+        <dd class="number" data-readout="openLength">1.2 m</dd>
+      </div>
+      <div>
+        <dt data-i18n="chapters.length.stoppedLength">Stopped pipe length</dt>
+        <dd class="number" data-readout="stoppedLength">59 cm</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+<section class="chapter" data-preset="stops" aria-labelledby="stops-title">
+  <p class="chapter-index">06</p>
+  <h2 id="stops-title" data-i18n="sections.stops.title">Stops: stacking up the pipes</h2>
+  <p data-i18n-html="sections.stops.p1">
+    One pallet feeds a whole note channel, and several pipes stand on it. So what decides which of
+    them sing? Under each set of pipes lies a <strong>slider</strong>, a long strip with one hole
+    for each pipe. Pull its <strong>drawknob</strong> and the holes line up with the pipes. Push it
+    back and the strip blocks the way.
+  </p>
+  <p data-i18n-html="sections.stops.p2">
+    A <strong>rank</strong> is one set of pipes, one for each key, all with the same kind of sound,
+    and a stop switches on one rank or several. The <strong>Principal 8′</strong> is the basic voice
+    of the organ. The <strong>Octave 4′</strong> sounds one octave higher, and the
+    <strong>Fifteenth 2′</strong> two octaves higher. The <strong>Gedackt</strong>, German for
+    covered, is a stopped flute, and the <strong>Trumpet</strong> is a reed.
+  </p>
+  <p data-i18n-html="sections.stops.p3">
+    The <strong>Mixture</strong> gives each key three high pipes for extra sparkle. Pipes cannot get
+    endlessly small, and the top pipe of a 2′ rank is already only about 2 cm long. So as you go up
+    the keyboard, the mixture jumps back to lower pitches, which is called
+    <strong>breaking back</strong>. Its recipe here is just one example. Pull all six stops and one
+    key sounds eight pipes at once.
+  </p>
+  <p data-i18n-html="sections.stops.p4">
+    Larger organs add more keyboards, <strong>pedals</strong> for the feet and a
+    <strong>swell box</strong>, whose shutters make the pipes inside louder or softer. This model
+    has none of those. Its sound is built by computer from harmonics measured on single real pipes.
+    There is no church echo, and small speakers can barely play the lowest notes.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:chapters.stops.stopGroup">
+    <button
+      type="button"
+      class="chip"
+      data-action="stopPrincipal8"
+      data-value="principal8"
+      data-i18n="stops.principal8"
+    >
+      Principal 8′
+    </button>
+    <button
+      type="button"
+      class="chip"
+      data-action="stopOctave4"
+      data-value="octave4"
+      data-i18n="stops.octave4"
+    >
+      Octave 4′
+    </button>
+    <button
+      type="button"
+      class="chip"
+      data-action="stopFifteenth2"
+      data-value="fifteenth2"
+      data-i18n="stops.fifteenth2"
+    >
+      Fifteenth 2′
+    </button>
+    <button
+      type="button"
+      class="chip"
+      data-action="stopMixture"
+      data-value="mixture"
+      data-i18n="stops.mixture"
+    >
+      Mixture
+    </button>
+    <button
+      type="button"
+      class="chip"
+      data-action="stopGedackt8"
+      data-value="gedackt8"
+      data-i18n="stops.gedackt8"
+    >
+      Gedackt 8′
+    </button>
+    <button
+      type="button"
+      class="chip"
+      data-action="stopTrumpet8"
+      data-value="trumpet8"
+      data-i18n="stops.trumpet8"
+    >
+      Trumpet 8′
+    </button>
+  </div>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:chapters.stops.keyGroup">
+    <button
+      type="button"
+      class="chip"
+      data-action="key"
+      data-value="hold"
+      data-i18n="controls.keyOptions.hold"
+    >
+      Hold the key
+    </button>
+    <button
+      type="button"
+      class="chip"
+      data-action="key"
+      data-value="release"
+      data-i18n="controls.keyOptions.release"
+    >
+      Let go
+    </button>
+    <button
+      type="button"
+      class="chip"
+      data-action="sound"
+      data-value="on"
+      data-i18n="controls.soundOptions.on"
+    >
+      Sound on
+    </button>
+    <button
+      type="button"
+      class="chip"
+      data-action="sound"
+      data-value="off"
+      data-i18n="controls.soundOptions.off"
+    >
+      Sound off
+    </button>
+  </div>
+  <dl class="readouts">
+    <div>
+      <dt data-i18n="chapters.stops.count">Pipes for this key</dt>
+      <dd class="number" data-readout="stopPipeCount">1</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.stops.pitches">Their pitches</dt>
+      <dd class="number" data-readout="stopPitches">131 Hz</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.stops.mixture">Mixture on this key</dt>
+      <dd class="number" data-readout="mixtureRanks">2′ + 1⅓′ + 1′</dd>
+    </div>
+  </dl>
+</section>
