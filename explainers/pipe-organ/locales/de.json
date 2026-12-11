@@ -1,0 +1,292 @@
+{
+  "meta": {
+    "title": "So funktioniert eine Orgel",
+    "eyebrow": "Klang, Physik und Mechanik",
+    "tagline": "Halte eine Taste gedrückt und die Pfeife singt immer weiter, denn eine Orgel ist eine Windmaschine.",
+    "description": "Schau in eine Orgel: Eine Taste öffnet ein Ventil, Wind bringt eine Pfeife zum Singen und Register bündeln viele Pfeifen zu vollem Klang. Hör selbst.",
+    "summary": "Eine kleine Orgel, aufgeschnitten: Folge einem Ton vom Finger bis zur Pfeife, zieh dann Register und hör, wie sich die Klänge stapeln.",
+    "socialAlt": "Eine aufgeschnittene Orgel mit Reihen von Metallpfeifen, Klaviatur, Windlade und Balg mit Gewichten, daneben der Titel So funktioniert eine Orgel"
+  },
+  "stage": {
+    "label": "Interaktives Modell einer Orgel",
+    "gauge": "Live-Werte zu Ton, Winddruck, klingenden Pfeifen und Tonaufbau"
+  },
+  "timeline": {
+    "label": "Ein Ton",
+    "phases": "Zu einem Schritt des Tons springen",
+    "value": "Schritt {{step}} von {{total}}",
+    "during": "Schritt {{step}} von {{total}}: {{detail}}",
+    "speed": "Wiedergabetempo",
+    "speedValue": "{{seconds}} s",
+    "speedDescribe": "Ein Ton in {{seconds}} Sekunden",
+    "phase": {
+      "press": "Taste runter",
+      "wind": "Wind kommt",
+      "speak": "Ansprache",
+      "hold": "Gehalten",
+      "release": "Taste hoch"
+    },
+    "jump": {
+      "press": "Direkt zum Drücken der Taste",
+      "wind": "Direkt zum Wind, der die Pfeife erreicht",
+      "speak": "Direkt zum Aufbau des Tons",
+      "hold": "Direkt zum gehaltenen Ton",
+      "release": "Direkt zum Loslassen der Taste"
+    },
+    "detail": {
+      "press": "die Taste öffnet das Tonventil",
+      "wind": "Wind füllt die Tonkanzelle und den Pfeifenfuß",
+      "speak": "der Ton baut sich auf",
+      "hold": "die Pfeife singt, solange du die Taste hältst",
+      "release": "das Tonventil schließt und der Ton verstummt"
+    }
+  },
+  "controls": {
+    "label": "Steuerung des Modells",
+    "note": "Ton",
+    "noteOptions": {
+      "c2": "C2",
+      "c3": "C3",
+      "c4": "C4",
+      "c5": "C5",
+      "c6": "C6"
+    },
+    "stops": "Register",
+    "stopOptions": {
+      "principal8": "Prinzipal",
+      "gedackt8": "Gedackt",
+      "trumpet8": "Trompete",
+      "full": "Alle"
+    },
+    "keyOptions": {
+      "hold": "Taste halten",
+      "release": "Loslassen"
+    },
+    "soundOptions": {
+      "on": "Ton an",
+      "off": "Ton aus"
+    },
+    "blowerOptions": {
+      "on": "Gebläse an",
+      "off": "Gebläse aus"
+    },
+    "views": {
+      "sound": {
+        "name": "Klang",
+        "short": "Klang",
+        "hint": "Pfeifen hören, solange die Taste gedrückt ist (S)"
+      },
+      "wind": {
+        "name": "Wind",
+        "short": "Wind",
+        "hint": "Strömende Luft zeigen (W)"
+      },
+      "cutaway": {
+        "name": "Schnittmodell",
+        "short": "Schnitt",
+        "hint": "Orgel aufschneiden (C)"
+      },
+      "labels": {
+        "name": "Teilenamen",
+        "short": "Namen",
+        "hint": "Teilenamen anzeigen (L)"
+      }
+    }
+  },
+  "readouts": {
+    "note": "Ton",
+    "pressure": "Winddruck",
+    "pipes": "Klingende Pfeifen",
+    "tone": "Tonaufbau"
+  },
+  "notes": {
+    "c": "C",
+    "cSharp": "Cis",
+    "d": "D",
+    "dSharp": "Dis",
+    "e": "E",
+    "f": "F",
+    "fSharp": "Fis",
+    "g": "G",
+    "gSharp": "Gis",
+    "a": "A",
+    "aSharp": "Ais",
+    "b": "H"
+  },
+  "stops": {
+    "principal8": "Prinzipal 8′",
+    "octave4": "Oktave 4′",
+    "fifteenth2": "Superoktave 2′",
+    "mixture": "Mixtur",
+    "gedackt8": "Gedackt 8′",
+    "trumpet8": "Trompete 8′"
+  },
+  "footage": {
+    "r2": "4′",
+    "r3": "2⅔′",
+    "r4": "2′",
+    "r6": "1⅓′",
+    "r8": "1′",
+    "r12": "⅔′"
+  },
+  "format": {
+    "note": "{{name}}{{octave}}",
+    "noteHz": "{{note}}, {{hz}} Hz",
+    "hz": "{{hz}} Hz",
+    "hzList": "{{values}} Hz",
+    "mm": "{{mm}} mm",
+    "pascals": "{{pascals}} Pa",
+    "kg": "{{kg}} kg",
+    "jetSpeed": "bis etwa {{speed}} m/s",
+    "grams": "etwa {{grams}} g",
+    "milliseconds": "etwa {{ms}} ms",
+    "percent": "{{percent}} %",
+    "metres": "{{metres}} m",
+    "cm": "{{cm}} cm"
+  },
+  "parts": {
+    "case": "Gehäuse",
+    "keyboard": "Klaviatur",
+    "drawknobs": "Registerzüge",
+    "trackers": "Abstrakten",
+    "rollerboard": "Wellenbrett",
+    "windChest": "Windlade",
+    "pallet": "Tonventil",
+    "spring": "Ventilfeder",
+    "channel": "Tonkanzelle",
+    "slider": "Schleife",
+    "principal8": "Prinzipal 8′",
+    "octave4": "Oktave 4′",
+    "fifteenth2": "Superoktave 2′",
+    "mixture": "Mixtur",
+    "gedackt8": "Gedackt 8′",
+    "trumpet8": "Trompete 8′",
+    "blower": "Gebläse",
+    "reservoir": "Magazinbalg",
+    "weights": "Gewichte",
+    "regulator": "Regelventil",
+    "trunk": "Windkanal",
+    "foot": "Pfeifenfuß",
+    "languid": "Kern",
+    "flueSlit": "Kernspalte",
+    "jet": "Luftblatt",
+    "upperLip": "Oberlabium",
+    "lowerLip": "Unterlabium",
+    "mouthBody": "Pfeifenkörper",
+    "openPipe": "Offene Pfeife",
+    "stoppedPipe": "Gedackte Pfeife",
+    "stopper": "Spund",
+    "reedPipe": "Zungenpfeife",
+    "tongue": "Zunge",
+    "shallot": "Kehle",
+    "tuningWire": "Stimmkrücke"
+  },
+  "chapters": {
+    "instrument": {
+      "keyGroup": "Taste halten oder loslassen",
+      "soundGroup": "Ton"
+    },
+    "wind": {
+      "blowerGroup": "Gebläse",
+      "pressureLabel": "Winddruck",
+      "scaleLow": "60 mm",
+      "scaleHigh": "130 mm",
+      "pascals": "In Pascal",
+      "load": "Gewicht auf dem Balg",
+      "jet": "Tempo des Luftblatts"
+    },
+    "action": {
+      "keyTravel": "Tastenweg",
+      "palletGap": "Ventilöffnung",
+      "force": "Fingerkraft"
+    },
+    "pipe": {
+      "stage": "Was die Pfeife gerade macht",
+      "buildTime": "Zeit für den Tonaufbau",
+      "tone": "Tonaufbau",
+      "noFlue": "Kein Labialregister gezogen",
+      "stages": {
+        "noFlue": "Kein Labialregister gezogen",
+        "noWind": "Kein Wind: Das Gebläse ist aus",
+        "waiting": "Wartet auf Wind",
+        "filling": "Wind füllt den Fuß",
+        "noisy": "Geräuschvoller Anfang",
+        "building": "Der Ton baut sich auf",
+        "steady": "Singt gleichmäßig",
+        "ending": "Klingt aus"
+      }
+    },
+    "length": {
+      "pipeGroup": "Wähle eine Pfeife",
+      "noteLabel": "Ton",
+      "scaleLow": "C2",
+      "scaleHigh": "C7",
+      "pitch": "Tonhöhe",
+      "openLength": "Länge der offenen Pfeife",
+      "stoppedLength": "Länge der gedackten Pfeife",
+      "pipes": {
+        "principal8": "Offene Pfeife",
+        "gedackt8": "Gedackte Pfeife",
+        "trumpet8": "Zungenpfeife"
+      },
+      "captions": {
+        "principal8": "Offene Pfeife: Oben ist sie offen, und etwa eine halbe Schallwelle passt hinein.",
+        "gedackt8": "Gedackte Pfeife: Ein Spund verschließt sie oben, deshalb reicht ihr die halbe Länge.",
+        "trumpet8": "Zungenpfeife: Eine Messingzunge zerhackt den Wind, und der Trichter darüber formt den Klang.",
+        "other": "Wähle eine der drei Pfeifen und sieh, wie sie ihren Ton erzeugt."
+      }
+    },
+    "stops": {
+      "stopGroup": "Register ziehen oder abstoßen",
+      "keyGroup": "Taste und Ton",
+      "count": "Pfeifen für diese Taste",
+      "pitches": "Ihre Tonhöhen",
+      "mixture": "Mixtur auf dieser Taste",
+      "none": "Kein Register gezogen"
+    }
+  },
+  "sections": {
+    "instrument": {
+      "title": "Eine Windmaschine zum Spielen",
+      "p1": "Das hier ist eine kleine Orgel, aufgeschnitten, damit du hineinsehen kannst. Stell sie dir als Windmaschine vor, die du über Ventile spielst. Jede Pfeife spielt nur einen einzigen Ton, ein bisschen wie eine Trillerpfeife. Dein Finger auf der Taste lässt bloß den Wind zu ihr.",
+      "p2": "Folge dem Wind. Ein <strong>Gebläse</strong>, ein elektrischer Ventilator, drückt Luft in den <strong>Magazinbalg</strong>, einen faltbaren Balg mit Gewichten obendrauf. Von dort füllt die Luft die <strong>Windlade</strong>, den langen Kasten unter den Pfeifen. Drückst du eine Taste auf der <strong>Klaviatur</strong>, öffnet sich in diesem Kasten ein Ventil, und eine Pfeife kann singen.",
+      "p3": "Halte die Taste, und der Ton klingt immer weiter, solange das Gebläse den Balg versorgt. Mit den Knöpfen unten hältst du die Taste und schaltest den Ton ein. Das Bild läuft verlangsamt und zeigt einen Schritt nach dem anderen, der Ton aber erklingt in echtem Tempo. Echten Wind kann man nicht sehen, deshalb haben wir ihn für dich eingezeichnet.",
+      "p4": "Diese Orgel hat 61 Tasten und sechs <strong>Register</strong>, das sind Pfeifensätze, die du ein- und ausschalten kannst. Zusammen ergibt das 488 Pfeifen. Hier stehen sie in ordentlichen Reihen mit den tiefen Tönen links, echte Orgeln ordnen sie aber oft anders an. Die große Orgel im Opernhaus von Sydney, ebenfalls rein mechanisch von der Taste bis zum Ventil, hat 10.244 Pfeifen, von 9,7 m Länge bis hinunter zu 5 mm. Die Idee ist alt: Ktesibios von Alexandria wird eine frühe Orgel im 3. Jahrhundert v. Chr. zugeschrieben."
+    },
+    "wind": {
+      "title": "Der Wind: gleichmäßig und sanft",
+      "p1": "Orgelbauer nennen die strömende Luft <strong>Wind</strong>. Das Gebläse erzeugt ihn, und eine Leitung, der <strong>Windkanal</strong>, führt ihn zum Balg und weiter zur Windlade. Der Balg speichert etwas Luft und hält den Druck gleichmäßig. So bekommen die Pfeifen beim Spielen einen stetigen Nachschub.",
+      "p2": "Was bestimmt, wie stark der Druck ist? Nicht das Gebläse, das liefert nur die Luft. Das tun die <strong>Gewichte</strong> auf dem Balg, einfach indem sie nach unten drücken. Ist der Balg voll, hält ein <strong>Regelventil</strong> die Luft vom Gebläse zurück. Es öffnet sich wieder, sobald die Pfeifen Wind verbrauchen.",
+      "p3": "Der Druck ist sanft. Orgelbauer messen ihn daran, wie hoch er eine Wassersäule halten könnte, meist etwa 70 bis 100 mm. Steck einen Strohhalm 7 cm tief in ein Glas Wasser und puste: Für die Blubberblasen brauchst du etwa denselben Druck. Das ist weniger als 1 Prozent des Luftdrucks um dich herum.",
+      "p4": "Verschieb den Regler, um den Druck zu ändern. Jeder Quadratmeter Balgdeckel braucht etwa 70 kg, um 70 mm Druck zu erzeugen. Der 0,6 m² große Deckel hier trägt also etwa 42 kg. Der Regler ändert die Gewichte und die Zahlen, aber nicht den Klang. Schaltest du das Gebläse aus, verstummt die Pfeife hier sofort. Ein echter Balg würde noch kurz etwas Wind liefern. Vor den elektrischen Gebläsen mussten andere Leute Bälge treten, damit der Organist spielen konnte."
+    },
+    "action": {
+      "title": "Vom Finger bis zum Ventil",
+      "p1": "Eine Taste ist ein kleiner Hebel und bewegt sich weniger als 1 cm. Wenn du sie drückst, zieht sie an einer <strong>Abstrakte</strong>, einer dünnen Leiste aus Holz, Metall oder Kunststoff. Eine Kette solcher Teile, ganz ohne Strom dazwischen, heißt <strong>mechanische Traktur</strong>. So arbeiten Orgeln seit Jahrhunderten, und manche werden noch heute so gebaut.",
+      "p2": "Die Tasten liegen dicht beieinander, die Pfeifen stehen aber viel weiter auseinander. Deshalb dreht die Abstrakte eine <strong>Welle</strong>, eine lange Stange auf dem <strong>Wellenbrett</strong>. Die Welle leitet die Bewegung zur Seite, und ihr anderes Ende zieht an einer zweiten Abstrakte direkt unter den Pfeifen. Echte Orgeln nutzen außerdem <strong>Winkel</strong>, kleine Eckstücke, die einen Zug um 90 Grad umlenken.",
+      "p3": "Die zweite Abstrakte zieht das <strong>Tonventil</strong> nach unten, eine längliche Klappe in einem Kasten voller Wind. Eine <strong>Feder</strong> und der Wind selbst halten es geschlossen. Sobald es aufgeht, strömt Wind in die <strong>Tonkanzelle</strong> darüber, einen schmalen Gang, der nur zu dieser Taste gehört. Lässt du los, schließen Feder und Wind das Ventil wieder.",
+      "p4": "Gleich zu Beginn des Tastenwegs spürst du einen kleinen Widerstand, den <strong>Druckpunkt</strong>. Etwa 100 bis 300 g Kraft braucht es, um das Ventil gegen den Wind aufzubrechen. Dann gleicht sich der Druck auf beiden Seiten aus, und die Taste fühlt sich leichter an. Dein Finger öffnet nur ein Ventil. Festeres Drücken macht den Ton also nicht lauter, dein Tempo kann aber seinen Anfang und sein Ende ein wenig formen."
+    },
+    "pipe": {
+      "title": "Wie eine Pfeife zu singen beginnt",
+      "p1": "Das große Modell neben der Orgel zeigt den Mund einer Pfeife, vergrößert und nicht maßstabsgetreu. Etwa 80 Prozent der Orgelpfeifen sind so gebaut: Es sind <strong>Labialpfeifen</strong>, die wie eine Blockflöte funktionieren. Der Wind strömt durch das <strong>Fußloch</strong> an der Spitze in den <strong>Fuß</strong>. Darin versperrt eine flache Platte, der <strong>Kern</strong>, den Weg nach oben, bis auf einen schmalen Spalt.",
+      "p2": "Dieser Spalt ist die <strong>Kernspalte</strong>, bei kleinen und mittleren Pfeifen unter 1 mm breit. Der Wind schießt als dünner Luftfilm heraus, als <strong>Luftblatt</strong>, mit ungefähr 30 m/s. Das Luftblatt überquert den offenen Mund, vom <strong>Unterlabium</strong> hin zum scharfkantigen <strong>Oberlabium</strong>. Darüber steht der <strong>Pfeifenkörper</strong>, ein langes Rohr voller Luft.",
+      "p3": "Anfangs rauscht das Luftblatt und flattert gegen das Oberlabium. Dieses Flattern allein kann keinen Ton am Leben halten. Bald beginnt die Luft im Pfeifenkörper zu schwingen und übernimmt das Kommando. Sie schubst das Luftblatt an der Kante hinein und hinaus, und jeder Ausschlag befeuert die Schwingung genau im richtigen Moment. Den Klang macht die Luft, nicht die Metallwand.",
+      "p4": "Bis der Ton aufgebaut ist, vergehen zwischen ein paar Hundertstelsekunden und etwa einer Sekunde, bei tiefen Tönen länger. Ein <strong>Intonateur</strong> stellt jede Pfeife von Hand ein. Kleine Kerben im Kern, die Kernstiche, machen den Anfang weicher. Gibt es nur wenige oder keine, hört man ein kurzes <strong>Spucken</strong>, auch Chiff genannt. Beim C3, mit dem du startest, schwingt das echte Luftblatt etwa 131-mal pro Sekunde. Hier ist es deshalb viel langsamer gezeichnet."
+    },
+    "length": {
+      "title": "Länge, Tonhöhe und die Zunge",
+      "p1": "Organisten geben die Tonhöhe in Fuß an. In einem <strong>8′-Register</strong>, gesprochen Achtfuß, ist die tiefste offene Pfeife etwa 2,4 m lang und schwingt etwa 65-mal pro Sekunde, also mit 65 <strong>Hz</strong>. Die Zahl benennt die Tonlage des ganzen Registers, nicht die Länge jeder Pfeife. Höhere Töne brauchen kürzere Pfeifen: Halbierst du die Länge, steigt der Ton um etwa eine <strong>Oktave</strong>, auf die doppelte Frequenz.",
+      "p2": "In eine <strong>offene Pfeife</strong> passt etwa eine halbe Schallwelle. Eine <strong>gedackte Pfeife</strong> ist oben verschlossen und fasst etwa eine Viertelwelle. Für denselben Ton braucht sie also nur die halbe Länge. Sie klingt auch anders, weil sie die ungeraden <strong>Obertöne</strong> bevorzugt. Das sind die Zusatztöne, die in einem Ton mitschwingen, hier beim 3- und 5-Fachen seiner Frequenz.",
+      "p3": "Eine <strong>Zungenpfeife</strong> arbeitet anders. Eine gebogene <strong>Zunge</strong> aus Messing schlägt gegen die <strong>Kehle</strong>, ein kleines, an einer Seite offenes Röhrchen, und zerhackt den Wind in einzelne Stöße. Vor allem die frei schwingende Länge der Zunge bestimmt die Tonhöhe, und mit der <strong>Stimmkrücke</strong>, einem Draht, wird sie eingestellt. Der trichterförmige <strong>Becher</strong> obendrauf formt den Klang, hier wie bei einer Trompete.",
+      "p4": "Verschieb den Regler und beobachte die drei Übungspfeifen neben der Orgel. Die Luft in einer Pfeife verhält sich, als wäre die Pfeife etwas länger. Echte Pfeifen sind deshalb kürzer, als die einfache Formel sagt, und die Längen hier sind Schätzwerte. Auch warme Luft spielt eine Rolle: Eine Labialpfeife wird pro Grad Celsius etwa 3 <strong>Cent</strong> höher, und ein Cent ist ein Hundertstel eines Halbtons. Zungenpfeifen ändern sich weniger. Ein Temperaturwechsel kann die beiden Bauarten also gegeneinander verstimmen."
+    },
+    "stops": {
+      "title": "Register: Pfeifen stapeln",
+      "p1": "Ein Tonventil versorgt eine ganze Tonkanzelle, und darauf stehen mehrere Pfeifen. Was entscheidet also, welche davon singen? Unter jedem Pfeifensatz liegt eine <strong>Schleife</strong>, eine lange Leiste mit einem Loch für jede Pfeife. Ziehst du den passenden <strong>Registerzug</strong>, liegen die Löcher genau unter den Pfeifen. Schiebst du ihn zurück, versperrt die Leiste den Weg.",
+      "p2": "Eine <strong>Pfeifenreihe</strong> ist ein Satz Pfeifen, eine für jede Taste, alle mit derselben Klangart. Ein Register schaltet eine Reihe oder gleich mehrere ein. Der <strong>Prinzipal 8′</strong> ist die Grundstimme der Orgel. Die <strong>Oktave 4′</strong> klingt eine Oktave höher, die <strong>Superoktave 2′</strong> zwei Oktaven höher. Das <strong>Gedackt</strong>, ein altes Wort für „gedeckt“, ist eine Flöte mit verschlossenen Pfeifen, und die <strong>Trompete</strong> ist ein Zungenregister.",
+      "p3": "Die <strong>Mixtur</strong> gibt jeder Taste drei hohe Pfeifen für zusätzlichen Glanz. Pfeifen können nicht endlos klein werden, und schon die höchste Pfeife einer 2′-Reihe ist nur etwa 2 cm lang. Deshalb springt die Mixtur, je höher du auf der Klaviatur kommst, wieder auf tiefere Töne zurück. Das nennt man <strong>Repetieren</strong>. Ihre Zusammensetzung hier ist nur ein Beispiel. Ziehst du alle sechs Register, erklingen bei einer Taste acht Pfeifen auf einmal.",
+      "p4": "Größere Orgeln haben zusätzlich weitere Klaviaturen, ein <strong>Pedal</strong> für die Füße und einen <strong>Schwellkasten</strong>, dessen Jalousien die Pfeifen darin lauter oder leiser machen. Dieses Modell hat nichts davon. Sein Klang entsteht im Computer aus Obertönen, die an einzelnen echten Pfeifen gemessen wurden. Es gibt keinen Kirchenhall, und kleine Lautsprecher können die tiefsten Töne kaum wiedergeben."
+    }
+  }
+}
