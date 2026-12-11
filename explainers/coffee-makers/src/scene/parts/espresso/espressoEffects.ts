@@ -1,6 +1,6 @@
-import { Color, LineCurve3, Vector3 } from 'three';
+import { Color, LineCurve3, Vector2, Vector3, Vector4 } from 'three';
 import type { BufferGeometry, ColorRepresentation, Group, Material, Object3D } from 'three';
-import { lerp, smoothstep } from '@core/math';
+import { FULL_TURN, lerp, smoothstep } from '@core/math';
 import type { EspressoPose } from '../../../ids';
 import { ESPRESSO_GEOMETRY } from '../../../model/layout';
 import { ESPRESSO_RECIPE } from '../../../model/recipes';
@@ -37,6 +37,7 @@ const NOZZLE_Y = SPOUT_NOZZLE[0][1];
 const STREAM = { radius: 0.0017, minWidth: 0.3, top: 0.1405, z: 0.011, landZ: 0.006 } as const;
 const STREAM_FLOW = { rate: 6, stripes: 0.6 } as const;
 const POUR = { steps: 6, tail: 0.5, power: 3 } as const;
+const RIPPLE = { perSecond: 2.5, fullFlow: 0.5 } as const;
 const DROPS = { below: 0.4, period: 0.4, lengthM: 0.004, width: 0.7 } as const;
 const COFFEE = new Color(FINISHES.coffee.color);
 const FIRST_TONE = ratio('#3d1e0d');
@@ -166,6 +167,7 @@ export class EspressoShot {
   private readonly root: Group;
   private readonly cupTable = levelTable(CUP_WALL, (radius) => Math.PI * radius * radius);
   private readonly tone = { value: new Color() };
+  private readonly pour = { landings: { value: new Vector4() }, wave: { value: new Vector2() } };
   private readonly stream: Liquid;
   private readonly cupCoffee: Liquid;
   private readonly crema: Liquid;
@@ -181,8 +183,8 @@ export class EspressoShot {
     toneLiquid(this.stream.half.material as Material, this.tone);
     this.cupCoffee = this.liquid('coffee', cup);
     this.crema = this.liquid('crema', { half: cup.half.clone(), full: cup.full.clone() });
-    mottleCrema(this.crema.half.material as Material);
-    mottleCrema(this.cupCoffee.half.material as Material, CREMA_COVER);
+    mottleCrema(this.crema.half.material as Material, this.pour);
+    mottleCrema(this.cupCoffee.half.material as Material, this.pour, CREMA_COVER);
     const vapour = vapourTexture(context);
     this.steam = new Steam(context, 'espressoCup', STEAM.count, STEAM.sizeM, vapour);
     root.add(this.steam.points);
@@ -217,6 +219,7 @@ export class EspressoShot {
     const dripping = pose.streamFlow < DROPS.below;
     const width = dripping ? DROPS.width : lerp(STREAM.minWidth, 1, pose.streamFlow);
     this.stream.setShown(pose.streamFlow > 0).setFlow(STREAM_FLOW.stripes, seconds);
+    this.setRipples(pose.streamFlow, seconds);
     this.stream.meshes.forEach((mesh) => mesh.scale.setX(width));
     if (!dripping) {
       this.stream.setLevel(NO_LIMIT).setFloor(surface);
@@ -224,6 +227,16 @@ export class EspressoShot {
     }
     const top = NOZZLE_Y - cycleShare(seconds, DROPS.period) ** 2 * (NOZZLE_Y - surface);
     this.stream.setLevel(top).setFloor(Math.max(top - DROPS.lengthM, surface));
+  }
+
+  private setRipples(flow: number, seconds: number): void {
+    const { landings, wave } = this.pour;
+    this.root.updateWorldMatrix(true, false);
+    this.root.localToWorld(point.set(GROUP_X, 0, -STREAM.landZ));
+    landings.value.setX(point.x).setY(point.z);
+    this.root.localToWorld(point.set(GROUP_X, 0, STREAM.landZ));
+    landings.value.setZ(point.x).setW(point.z);
+    wave.value.set(FULL_TURN * RIPPLE.perSecond * seconds, smoothstep(flow, 0, RIPPLE.fullFlow));
   }
 
   private setSteam(cupShare: number, level: number, seconds: number): void {

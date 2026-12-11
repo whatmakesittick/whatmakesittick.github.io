@@ -1,5 +1,11 @@
 import { Color } from 'three';
-import type { IUniform, Material, WebGLProgramParametersWithUniforms } from 'three';
+import type {
+  IUniform,
+  Material,
+  Vector2,
+  Vector4,
+  WebGLProgramParametersWithUniforms,
+} from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
 import { chainShaderPatch } from '@core/scene/shaderPatch';
 import { THEME } from '../../../theme';
@@ -16,7 +22,19 @@ const EMISSIVE = '#include <emissivemap_fragment>';
 const OPAQUE = '#include <opaque_fragment>';
 const BRASS_CAP = new Color('#c79a4e');
 const CHROME_LUMA = linearLuma(new Color(FINISHES.chrome.color));
-const CREMA = { coarse: 700, fine: 2300, dark: '0.66, 0.52, 0.42', light: '1.12, 1.08, 1.0' };
+const CREMA = {
+  warp: { perM: 130, reachM: 0.004 },
+  stripe: '240.0, 950.0',
+  speckle: 2100,
+  dark: '0.62, 0.44, 0.32',
+  light: '1.12, 1.06, 0.96',
+};
+const RIPPLE = { perM: 1600, fadeM: 0.008, gain: 0.35, dipM: 0.004, dip: 0.5 } as const;
+
+export interface PourUniforms {
+  readonly landings: IUniform<Vector4>;
+  readonly wave: IUniform<Vector2>;
+}
 const PUCK = { faceM: 0.0004, fill: 1.1 } as const;
 
 export const PLATED: MaterialFinish = { ...FINISHES.chrome };
@@ -76,22 +94,45 @@ float cremaNoise(vec2 p) {
 `;
 
 const CREMA_SHADE = /* glsl */ `
-vec2 cremaSpot = vCremaWorld.xy;
-float cremaMottle = 0.65 * cremaNoise(cremaSpot * ${CREMA.coarse.toFixed(1)}) + 0.35 * cremaNoise(cremaSpot * ${CREMA.fine.toFixed(1)});
-vec3 cremaShade = mix(vec3(${CREMA.dark}), vec3(${CREMA.light}), smoothstep(0.3, 0.72, cremaMottle));
+vec3 cremaEye = vCremaWorld - cameraPosition;
+float cremaReach = clamp((uLevel - cameraPosition.y) / min(cremaEye.y, -0.00001), 0.0, 1.0);
+vec2 cremaTop = (cameraPosition + cremaEye * cremaReach).xz;
+vec2 cremaSpot = gl_FrontFacing ? vCremaWorld.xy : cremaTop;
+vec2 cremaWarp = cremaSpot * ${CREMA.warp.perM.toFixed(1)};
+vec2 cremaAt = cremaSpot + ${CREMA.warp.reachM.toFixed(4)} * vec2(cremaNoise(cremaWarp), cremaNoise(cremaWarp + 17.0));
+float cremaMottle = 0.7 * cremaNoise(cremaAt * vec2(${CREMA.stripe})) + 0.3 * cremaNoise(cremaSpot * ${CREMA.speckle.toFixed(1)});
+vec3 cremaShade = mix(vec3(${CREMA.dark}), vec3(${CREMA.light}), smoothstep(0.25, 0.8, cremaMottle));
 `;
 
-export function mottleCrema(material: Material, cover?: Color): void {
+const RIPPLE_HEAD = /* glsl */ `
+uniform vec4 uPourLandings;
+uniform vec2 uPourWave;
+float pourRipple(vec2 spot, vec2 landing) {
+  float reach = distance(spot, landing);
+  float ring = sin(reach * ${RIPPLE.perM.toFixed(1)} - uPourWave.x) * exp(-reach / ${RIPPLE.fadeM.toFixed(4)});
+  float dip = ${RIPPLE.dip.toFixed(2)} * (1.0 - smoothstep(0.0, ${RIPPLE.dipM.toFixed(4)}, reach));
+  return ${RIPPLE.gain.toFixed(2)} * ring - dip;
+}
+`;
+
+const RIPPLE_SHADE = /* glsl */ `
+if (!gl_FrontFacing) cremaShade *= 1.0 + uPourWave.y * (pourRipple(cremaTop, uPourLandings.xy) + pourRipple(cremaTop, uPourLandings.zw));
+`;
+
+export function mottleCrema(material: Material, pour: PourUniforms, cover?: Color): void {
   chainShaderPatch(material, 'espresso-crema', (shader) => {
+    shader.uniforms.uPourLandings = pour.landings;
+    shader.uniforms.uPourWave = pour.wave;
     shader.vertexShader = inject(shader.vertexShader, COMMON, 'varying vec3 vCremaWorld;');
     shader.vertexShader = inject(
       shader.vertexShader,
       '#include <project_vertex>',
       'vCremaWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;',
     );
-    fragment(shader, COMMON, CREMA_HEAD);
+    fragment(shader, COMMON, CREMA_HEAD + RIPPLE_HEAD);
     const top = cover ? 'if (!gl_FrontFacing) ' : '';
-    fragment(shader, OPAQUE, `${CREMA_SHADE}${top}outgoingLight *= cremaShade;`, true);
+    const shade = `${CREMA_SHADE}${RIPPLE_SHADE}${top}outgoingLight *= cremaShade;`;
+    fragment(shader, OPAQUE, shade, true);
     if (cover)
       fragment(shader, EMISSIVE, `if (!gl_FrontFacing) diffuseColor.rgb *= ${glsl(cover)};`);
   });
