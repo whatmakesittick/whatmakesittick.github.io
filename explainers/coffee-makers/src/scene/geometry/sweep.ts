@@ -44,13 +44,16 @@ export function bentPath(points: readonly Vec3[], bendRadius: number): CurvePath
 }
 
 function frames(curve: Curve<Vector3>, segments: number): Frame[] {
-  const length = curve.getLength();
+  let along = 0;
+  let previous: Vector3 | undefined;
   return Array.from({ length: segments + 1 }, (_, index) => {
     const share = index / segments;
     const point = curve.getPointAt(share);
     const tangent = curve.getTangentAt(share).normalize();
     const side = new Vector3(-tangent.y, tangent.x, 0).normalize();
-    return { point, tangent, side, along: share * length };
+    if (previous) along += point.distanceTo(previous);
+    previous = point;
+    return { point, tangent, side, along };
   });
 }
 
