@@ -9,7 +9,7 @@ const PASCAL_STEP = 10;
 const GRAM_STEP = 5;
 const MS_STEP = 10;
 const METRE_DIGITS = 1;
-const LIST_SEPARATOR = ', ';
+const LIST_SEPARATOR = ' · ';
 const RANK_SEPARATOR = ' + ';
 
 function roundTo(value: number, step: number): number {

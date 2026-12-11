@@ -103,7 +103,7 @@ describe('chapter widgets', () => {
     click('stopOctave4', 'octave4');
     click('stopGedackt8', 'gedackt8');
     expect(readout('stopPipeCount')).toBe('3');
-    expect(readout('stopPitches')).toBe('131, 262 Hz');
+    expect(readout('stopPitches')).toBe('131 · 262 Hz');
     store.getState().setStops([]);
     expect(readout('stopPipeCount')).toBe(chapters.stops.none);
     expect(readout('stopPitches')).toBe(chapters.stops.none);

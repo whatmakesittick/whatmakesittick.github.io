@@ -31,7 +31,8 @@ describe('formats', () => {
   });
 
   it('lists pitches and mixture ranks', () => {
-    expect(formatHzList([130.8, 261.6])).toBe('131, 262 Hz');
+    expect(formatHzList([130.8, 261.6])).toBe('131 · 262 Hz');
+    expect(formatHzList([784.9, 1046.5])).toBe('785 · 1,047 Hz');
     expect(formatRanks([4, 6, 8])).toBe('2′ + 1⅓′ + 1′');
   });
 });
