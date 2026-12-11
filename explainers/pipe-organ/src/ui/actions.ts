@@ -25,8 +25,7 @@ function switchValue(on: boolean): SwitchOptionId {
 const KEY_ACTION: Action = {
   run: (state, value) => {
     if (parseOption(value, KEY_OPTION_IDS) === 'hold') {
-      state.setPhase(MOMENTS.held);
-      state.pause();
+      state.holdKey();
       return;
     }
     state.setPhase(MOMENTS.keyUp);

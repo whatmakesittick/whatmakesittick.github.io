@@ -2,6 +2,7 @@ import type { ExplainerStore, Playback, PlaybackState, Timeline } from '@core/ex
 import { clamp } from '@core/math';
 import { createExplainerStore } from '@core/store';
 import type { PresetId, StopId, ViewOptions } from '../ids';
+import { MOMENTS } from '../model/note';
 import { NOTE_RANGE } from '../model/scale';
 import { orderedStops, toggledStops } from '../model/stops';
 import { WIND_RANGE } from '../model/wind';
@@ -23,6 +24,7 @@ export interface PipeOrganOwnActions {
   toggleStop(stop: StopId): void;
   setBlower(on: boolean): void;
   setWindMm(windMm: number): void;
+  holdKey(): void;
 }
 
 export type PipeOrganState = PlaybackState & PipeOrganFields;
@@ -35,6 +37,10 @@ const START = PRESETS[START_PRESET];
 function snapWind(windMm: number): number {
   const { min, max, step } = WIND_RANGE;
   return clamp(min + Math.round((windMm - min) / step) * step, min, max);
+}
+
+function pauseResumes({ playing, pausedByPreset }: PlaybackState): boolean {
+  return playing || pausedByPreset;
 }
 
 function presetFields(preset: Preset, state: PipeOrganFields): Partial<PipeOrganFields> {
@@ -51,7 +57,7 @@ export function createPipeOrganStore(
       timeline,
       presets: PRESETS,
       defaults: { preset: START_PRESET, speed: START.speed ?? 1, view: { ...DEFAULT_VIEW } },
-      extend: (set) => ({
+      extend: (set, get) => ({
         ...CHAPTER_CONTROL_DEFAULTS,
         ...START.start,
         note: DEFAULT_NOTE,
@@ -60,6 +66,8 @@ export function createPipeOrganStore(
         toggleStop: (stop) => set((state) => ({ stops: toggledStops(state.stops, stop) })),
         setBlower: (blower) => set({ blower }),
         setWindMm: (windMm) => set({ windMm: snapWind(windMm) }),
+        holdKey: () =>
+          set({ phase: MOMENTS.held, playing: false, pausedByPreset: pauseResumes(get()) }),
       }),
       presetState: presetFields,
     },

@@ -27,6 +27,25 @@ describe('chapter actions', () => {
     expect(current('key')).toBe('');
   });
 
+  it('holds the key without stopping the next chapter', () => {
+    const { store, run } = setup();
+    run('key', 'hold');
+    store.getState().applyPreset('action');
+    expect(store.getState().playing).toBe(true);
+    run('key', 'hold');
+    store.getState().applyPreset('stops');
+    store.getState().applyPreset('pipe');
+    expect(store.getState().playing).toBe(true);
+  });
+
+  it('keeps a pause made by hand after holding the key', () => {
+    const { store, run } = setup();
+    store.getState().pause();
+    run('key', 'hold');
+    store.getState().applyPreset('action');
+    expect(store.getState().playing).toBe(false);
+  });
+
   it('switches the sound and the blower', () => {
     const { store, run, current } = setup();
     expect(current('sound')).toBe('off');
