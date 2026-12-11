@@ -1,5 +1,5 @@
 import { formatFixed, formatNumber } from '@core/format';
-import { t } from '@core/i18n';
+import { currentLanguage, t } from '@core/i18n';
 import { noteName } from '../model/scale';
 
 const CM_PER_M = 100;
@@ -51,6 +51,14 @@ export function formatKg(kg: number): string {
 
 export function formatJetSpeed(metresPerSecond: number): string {
   return t('format.jetSpeed', { speed: whole(metresPerSecond) });
+}
+
+export function formatStillAir(): string {
+  const speed = new Intl.NumberFormat(currentLanguage(), {
+    style: 'unit',
+    unit: 'meter-per-second',
+  });
+  return speed.format(0);
 }
 
 export function formatGrams(grams: number): string {

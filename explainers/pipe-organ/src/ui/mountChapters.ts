@@ -25,6 +25,7 @@ import {
   formatPascals,
   formatPercent,
   formatRanks,
+  formatStillAir,
 } from './format';
 import { pipeStage } from './pipeReadouts';
 
@@ -42,7 +43,8 @@ function mountWind(root: Document, store: PipeOrganStore): Disposer {
     readouts: {
       windPascals: ([windMm]) => formatPascals(pascals(windMm)),
       bellowsLoad: ([windMm]) => formatKg(loadKg(windMm)),
-      jetSpeed: ([windMm, blower]) => formatJetSpeed(blower ? jetSpeed(windMm) : 0),
+      jetSpeed: ([windMm, blower]) =>
+        blower ? formatJetSpeed(jetSpeed(windMm)) : formatStillAir(),
     },
   });
 }

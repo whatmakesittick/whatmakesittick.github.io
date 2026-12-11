@@ -59,7 +59,7 @@ describe('chapter widgets', () => {
     expect(readout('bellowsLoad')).toBe('78 kg');
     expect(text('output[for="wind-pressure"]')).toBe('130 mm');
     click('blower', 'off');
-    expect(readout('jetSpeed')).toBe('up to about 0 m/s');
+    expect(readout('jetSpeed')).toBe('0 m/s');
   });
 
   it('follows the key through the action', () => {
