@@ -65,7 +65,7 @@ class FakeGain extends FakeNode {
 class FakeSource extends FakeNode {
   stopAt: number | undefined;
   onended: (() => void) | null = null;
-  start() {}
+  start(_when?: number, _offset?: number) {}
   stop(when: number) {
     this.stopAt = when;
   }
@@ -82,6 +82,10 @@ class FakeOscillator extends FakeSource {
 class FakeBufferSource extends FakeSource {
   buffer: object | null = null;
   loop = false;
+  offset: number | undefined;
+  override start(_when?: number, offset?: number) {
+    this.offset = offset;
+  }
 }
 
 class FakeFilter extends FakeNode {
@@ -298,6 +302,14 @@ describe('organ player', () => {
     player.off();
     expect(context.oscillators[0].stopAt).toBe(0.1 + SOUND_OFF_FADE_S);
     expect(outputs(context)[0].gain.calls.at(-1)).toMatchObject({ method: 'linear', value: 0 });
+  });
+
+  it('starts each noise at its own place in the buffer', () => {
+    const { player, context } = setup();
+    player.on();
+    player.set([spec('a'), spec('b')]);
+    const offsets = context.bufferSources.map((source) => source.offset);
+    expect(new Set(offsets).size).toBe(offsets.length);
   });
 
   it('closes the context when disposed', () => {

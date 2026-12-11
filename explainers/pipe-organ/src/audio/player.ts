@@ -9,7 +9,13 @@ export const RELEASE_TIME_CONSTANT_S = 0.05;
 export const STOP_DELAY_S = 0.3;
 export const MAX_PARTIAL_HZ = 16000;
 export const UPPER_ATTACK_SHARE = 0.6;
-export const CHIFF = { gain: 0.12, maxSeconds: 0.12, riseSeconds: 0.005, harmonic: 4 } as const;
+export const CHIFF = {
+  gain: 0.12,
+  maxSeconds: 0.12,
+  riseSeconds: 0.005,
+  harmonic: 4,
+  q: 1.5,
+} as const;
 export const BREATH = { gain: 0.012, harmonic: 2, q: 1.5 } as const;
 export const LIMITER_SETTINGS = {
   thresholdDb: -6,
@@ -114,11 +120,9 @@ function connectSource(
   voice: Voice,
   source: AudioScheduledSourceNode,
   chain: readonly AudioNode[],
-  now: number,
 ): void {
   const path = [source, ...chain, voice.output];
   path.slice(1).forEach((node, index) => path[index].connect(node));
-  source.start(now);
   voice.sources.push(source);
   voice.nodes.push(source, ...chain);
 }
@@ -129,7 +133,8 @@ function startTone(graph: Graph, voice: Voice, spec: VoiceSpec, now: number): vo
   fundamental.frequency.value = spec.hz;
   const level = context.createGain();
   rise(level.gain, amplitudes(spec.family)[0], now, spec.attackSeconds);
-  connectSource(voice, fundamental, [level], now);
+  connectSource(voice, fundamental, [level]);
+  fundamental.start(now);
   const upper = upperPartials(spec);
   if (upper.length === 0) return;
   const overtones = context.createOscillator();
@@ -137,36 +142,44 @@ function startTone(graph: Graph, voice: Voice, spec: VoiceSpec, now: number): vo
   overtones.frequency.value = spec.hz;
   const gain = context.createGain();
   rise(gain.gain, 1, now, spec.attackSeconds * UPPER_ATTACK_SHARE);
-  connectSource(voice, overtones, [gain], now);
+  connectSource(voice, overtones, [gain]);
+  overtones.start(now);
 }
 
 function noisePath(
   { context, noise }: Graph,
-  centreHz: number,
+  hz: number,
+  { harmonic, q }: { harmonic: number; q: number },
 ): { source: AudioBufferSourceNode; filter: BiquadFilterNode; gain: GainNode } {
   const source = context.createBufferSource();
   source.buffer = noise;
   source.loop = true;
   const filter = context.createBiquadFilter();
   filter.type = 'bandpass';
-  filter.frequency.value = Math.min(centreHz, MAX_PARTIAL_HZ);
-  filter.Q.value = BREATH.q;
+  filter.frequency.value = Math.min(hz * harmonic, MAX_PARTIAL_HZ);
+  filter.Q.value = q;
   return { source, filter, gain: context.createGain() };
 }
 
+function startNoise(source: AudioBufferSourceNode, now: number): void {
+  source.start(now, Math.random() * NOISE_SECONDS);
+}
+
 function startChiff(graph: Graph, voice: Voice, spec: VoiceSpec, now: number): void {
-  const { source, filter, gain } = noisePath(graph, spec.hz * CHIFF.harmonic);
+  const { source, filter, gain } = noisePath(graph, spec.hz, CHIFF);
   const seconds = Math.min(spec.attackSeconds, CHIFF.maxSeconds);
   rise(gain.gain, CHIFF.gain, now, CHIFF.riseSeconds);
   gain.gain.exponentialRampToValueAtTime(FLOOR_GAIN, now + CHIFF.riseSeconds + seconds);
-  connectSource(voice, source, [filter, gain], now);
+  connectSource(voice, source, [filter, gain]);
+  startNoise(source, now);
   source.stop(now + CHIFF.riseSeconds + seconds);
 }
 
 function startBreath(graph: Graph, voice: Voice, spec: VoiceSpec, now: number): void {
-  const { source, filter, gain } = noisePath(graph, spec.hz * BREATH.harmonic);
+  const { source, filter, gain } = noisePath(graph, spec.hz, BREATH);
   rise(gain.gain, BREATH.gain, now, spec.attackSeconds);
-  connectSource(voice, source, [filter, gain], now);
+  connectSource(voice, source, [filter, gain]);
+  startNoise(source, now);
 }
 
 function startVoice(graph: Graph, spec: VoiceSpec): Voice {
