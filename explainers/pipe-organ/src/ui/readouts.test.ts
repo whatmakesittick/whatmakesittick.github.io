@@ -26,6 +26,14 @@ describe('gauge rows', () => {
     expect(values({ phase: 700, stops: STOP_IDS }).slice(2)).toEqual(['8', '100 %']);
   });
 
+  it('counts a pipe for as long as its tone is heard dying', () => {
+    for (let phase = 0; phase < 1000; phase += 5) {
+      const [pipes, tone] = values({ phase }).slice(2);
+      if (pipes === '0') expect(tone, String(phase)).toBe('0 %');
+    }
+    expect(values({ phase: 900 })[2]).toBe('1');
+  });
+
   it('reads no wind and no pipes with the blower off', () => {
     expect(values({ phase: 700, blower: false }).slice(1)).toEqual(['0 mm', '0', '0 %']);
   });

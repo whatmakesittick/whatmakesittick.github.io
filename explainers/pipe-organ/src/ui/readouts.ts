@@ -2,15 +2,18 @@ import type { Readout } from '@core/explainer';
 import { formatNumber } from '@core/format';
 import { noteHz } from '../model/scale';
 import { speechAt } from '../model/speech';
-import { soundingPipes } from '../model/voices';
 import type { PipeOrganStoreState } from '../state';
 import { THEME } from '../theme';
 import { formatMm, formatNoteHz, formatPercent } from './format';
 
+function speakingPipes(state: PipeOrganStoreState) {
+  return speechAt(state).pipes.filter((pipe) => pipe.level > 0);
+}
+
 export function toneShare(state: PipeOrganStoreState): number {
-  const fed = speechAt(state).pipes.filter((pipe) => pipe.fed > 0);
-  if (fed.length === 0) return 0;
-  return fed.reduce((sum, pipe) => sum + pipe.level, 0) / fed.length;
+  const speaking = speakingPipes(state);
+  if (speaking.length === 0) return 0;
+  return speaking.reduce((sum, pipe) => sum + pipe.level, 0) / speaking.length;
 }
 
 export const PIPE_ORGAN_READOUTS: readonly Readout<PipeOrganStoreState>[] = [
@@ -30,7 +33,7 @@ export const PIPE_ORGAN_READOUTS: readonly Readout<PipeOrganStoreState>[] = [
     id: 'pipes',
     labelKey: 'readouts.pipes',
     numeric: true,
-    value: (state) => formatNumber(soundingPipes(state).length),
+    value: (state) => formatNumber(speakingPipes(state).length),
   },
   {
     id: 'tone',
