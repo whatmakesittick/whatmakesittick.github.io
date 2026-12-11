@@ -3,13 +3,13 @@
     "title": "Comment fonctionne un orgue à tuyaux",
     "eyebrow": "Son, physique et mécanique",
     "tagline": "Gardez une touche enfoncée et le tuyau continue de chanter, car un orgue est une machine à vent.",
-    "description": "Ouvrez un orgue à tuyaux : la touche ouvre une soupape, le vent fait chanter un tuyau, les jeux empilent les sons. Écoutez par vous-même.",
+    "description": "Ouvrez un orgue à tuyaux : la touche ouvre une soupape, le vent fait chanter un tuyau, les jeux empilent les sons. Écoutez vous-même.",
     "summary": "Un petit orgue à tuyaux ouvert en coupe : suivez une note de votre doigt jusqu’au tuyau, puis tirez les jeux et écoutez-les s’additionner.",
     "socialAlt": "Un orgue à tuyaux ouvert en coupe, avec ses rangées de tuyaux en métal, son clavier, son sommier et son soufflet chargé de poids, à côté du titre Comment fonctionne un orgue à tuyaux"
   },
   "stage": {
     "label": "Modèle interactif d’un orgue à tuyaux",
-    "gauge": "En direct : note, pression du vent, tuyaux qui sonnent et son établi"
+    "gauge": "En direct : note, pression du vent, tuyaux qui sonnent et son formé"
   },
   "timeline": {
     "label": "Une note",
@@ -21,10 +21,10 @@
     "speedDescribe": "Une note en {{seconds}} secondes",
     "phase": {
       "press": "Appui",
-      "wind": "Le vent",
+      "wind": "Vent",
       "speak": "Attaque",
       "hold": "Tenue",
-      "release": "Relâché"
+      "release": "Retour"
     },
     "jump": {
       "press": "Aller à la descente de la touche",
@@ -36,7 +36,7 @@
     "detail": {
       "press": "la touche ouvre la soupape",
       "wind": "le vent remplit la gravure et le pied du tuyau",
-      "speak": "le son s’établit",
+      "speak": "le son se forme",
       "hold": "le tuyau chante tant que vous tenez la touche",
       "release": "la soupape se ferme et la note s’arrête"
     }
@@ -97,7 +97,7 @@
     "note": "Note",
     "pressure": "Pression du vent",
     "pipes": "Tuyaux qui sonnent",
-    "tone": "Son établi"
+    "tone": "Formation du son"
   },
   "notes": {
     "c": "C",
@@ -202,8 +202,8 @@
     },
     "pipe": {
       "stage": "Ce que fait le tuyau",
-      "buildTime": "Temps pour établir le son",
-      "tone": "Son établi",
+      "buildTime": "Durée de formation du son",
+      "tone": "Formation du son",
       "noFlue": "Aucun jeu à bouche tiré",
       "stages": {
         "noFlue": "Aucun jeu à bouche tiré",
@@ -211,8 +211,8 @@
         "waiting": "En attente du vent",
         "filling": "Le vent remplit le pied",
         "noisy": "Attaque bruyante",
-        "building": "Le son s’établit",
-        "steady": "Il chante, bien stable",
+        "building": "Le son se forme",
+        "steady": "Chant régulier",
         "ending": "Le son s’éteint"
       }
     },
@@ -230,7 +230,7 @@
         "trumpet8": "Tuyau à anche"
       },
       "captions": {
-        "principal8": "Tuyau ouvert : le haut est libre, et environ la moitié d’une onde sonore tient à l’intérieur.",
+        "principal8": "Tuyau ouvert : le haut est libre, et environ une demi-onde sonore tient à l’intérieur.",
         "gedackt8": "Tuyau bouché : un tampon ferme le haut, et la moitié de la longueur suffit.",
         "trumpet8": "Tuyau à anche : une languette de laiton hache le vent, et le tube évasé façonne le timbre.",
         "other": "Choisissez l’un des trois tuyaux pour découvrir comment il chante."
@@ -248,45 +248,45 @@
   "sections": {
     "instrument": {
       "title": "Une machine à vent dont on joue",
-      "p1": "Voici un petit orgue à tuyaux, ouvert pour que vous voyiez dedans. C’est une machine à vent, et vous en jouez avec des soupapes. Chaque tuyau ne donne qu’une seule note. Votre doigt sur la touche ne fait que laisser le vent arriver jusqu’à lui.",
-      "p2": "Suivez le vent. Un <strong>ventilateur</strong> électrique pousse l’air dans le <strong>réservoir</strong>, un soufflet pliant avec des poids posés dessus. L’air passe ensuite dans le <strong>sommier</strong>, une longue caisse sous les tuyaux. Appuyez sur une touche du <strong>clavier</strong>, et une soupape s’ouvre dans cette caisse.",
-      "p3": "Gardez la touche enfoncée : la note dure tant que le ventilateur tourne. Essayez avec les boutons à la fin de ce chapitre. L’image est au ralenti, mais le son est à vitesse réelle. Ici, les notes portent leur nom anglais : C veut dire do, et C4 est le do central. Le vrai vent est invisible, alors nous l’avons dessiné pour vous.",
-      "p4": "Cet orgue a 61 touches, six <strong>jeux</strong> et 488 tuyaux. Un jeu est une série de tuyaux que l’on peut activer ou couper. Ici, les tuyaux sont rangés du grave à l’aigu, mais les vrais orgues les placent souvent autrement. L’idée est ancienne : on attribue à Ctésibios d’Alexandrie l’un des premiers orgues, au IIIe siècle avant J.-C. Aujourd’hui, le grand orgue de l’Opéra de Sydney compte 10 244 tuyaux, de 9,7 m de long à seulement 5 mm."
+      "p1": "Voici un petit orgue à tuyaux, ouvert en coupe pour que vous voyiez l’intérieur. Au fond, c’est une machine à vent, et les touches en commandent les soupapes. Chaque tuyau ne joue qu’une seule note. Quand vous appuyez sur une touche, votre doigt ne fait que laisser passer le vent.",
+      "p2": "Suivez le vent. Un <strong>ventilateur</strong> électrique pousse l’air dans le <strong>réservoir</strong>, un soufflet plissé chargé de poids. De là, l’air passe dans le <strong>sommier</strong>, une longue caisse sous les tuyaux. Appuyez sur une touche du <strong>clavier</strong> : une soupape s’ouvre dans cette caisse.",
+      "p3": "Gardez la touche enfoncée : la note dure tant que le ventilateur tourne. Essayez avec les boutons à la fin de ce chapitre. L’image est au ralenti, mais le son, lui, est à vitesse réelle. Ici, les notes portent leur nom anglais : C veut dire do, et C4 est le do central. Le vent réel est invisible, alors le modèle le dessine pour vous.",
+      "p4": "Cet orgue a 61 touches, six <strong>jeux</strong> et 488 tuyaux. Un jeu est une série de tuyaux que l’on peut mettre en marche ou couper. Ici, les tuyaux sont rangés du grave à l’aigu. Les vrais orgues les placent souvent autrement. L’idée est très ancienne : on attribue à Ctésibios d’Alexandrie un des premiers orgues, au IIIe siècle avant J.-C. Aujourd’hui, le grand orgue de l’Opéra de Sydney compte plus de 10 000 tuyaux."
     },
     "wind": {
       "title": "Le vent : régulier et doux",
-      "p1": "Les facteurs d’orgues, ceux qui les construisent, appellent l’air en mouvement le <strong>vent</strong>. Un conduit, le <strong>porte-vent</strong>, le mène du ventilateur au réservoir et au sommier. Le réservoir garde un peu d’air d’avance, pour que les tuyaux soient servis régulièrement. Avant les ventilateurs électriques, des gens devaient actionner les soufflets pour l’organiste.",
-      "p2": "Qu’est-ce qui décide avec quelle force le vent pousse ? Pas le ventilateur, qui ne fait que fournir l’air. Ce sont les <strong>poids</strong> posés sur le réservoir. Quand le réservoir est plein, une <strong>soupape régulatrice</strong> retient l’air du ventilateur.",
-      "p3": "La poussée est douce. Les facteurs la mesurent à la hauteur d’eau qu’elle peut soutenir : environ 70 à 100 mm. Plongez une paille à 7 cm de profondeur dans un verre d’eau et soufflez. Pour faire des bulles, il faut à peu près la même poussée. C’est moins de 1 % de la pression de l’air autour de vous.",
-      "p4": "Déplacez le curseur pour changer le poids. À 70 mm, ce réservoir porte environ 42 kg. Le curseur change l’image et les chiffres, pas le son. Arrêtez le ventilateur, et le tuyau se tait aussitôt. Un vrai réservoir donnerait d’abord encore un peu de vent."
+      "p1": "Dans l’orgue, l’air en mouvement s’appelle le <strong>vent</strong>. Un conduit, le <strong>porte-vent</strong>, le mène du ventilateur au réservoir, puis au sommier. Le réservoir garde un peu d’air en réserve : les tuyaux reçoivent ainsi un vent régulier. Avant les ventilateurs électriques, des aides actionnaient les soufflets pendant que l’organiste jouait.",
+      "p2": "Qu’est-ce qui décide de la force du vent ? Pas le ventilateur : il ne fait que fournir l’air. Ce sont les <strong>poids</strong> posés sur le réservoir : plus ils sont lourds, plus le vent pousse fort. Quand le réservoir est plein, une <strong>soupape régulatrice</strong> retient l’air venu du ventilateur.",
+      "p3": "La poussée est douce. Les facteurs la mesurent à la hauteur d’eau que le vent peut soulever dans un tube fin : environ 70 à 100 mm dans beaucoup d’orgues. Plongez une paille à 7 cm de profondeur dans un verre d’eau et soufflez. Pour faire des bulles, il faut à peu près la même poussée. C’est moins de 1 % de la pression de l’air autour de vous.",
+      "p4": "Déplacez le curseur pour changer le poids. À 70 mm, ce réservoir porte environ 42 kg. Le curseur change l’image et les chiffres, pas le son. Arrêtez le ventilateur, et le tuyau se tait aussitôt. Un vrai réservoir garderait le vent un instant de plus."
     },
     "action": {
       "title": "De votre doigt à la soupape",
-      "p1": "Une touche bouge de moins de 1 cm. En descendant, elle tire une <strong>vergette</strong>, une fine baguette de bois, de métal ou de plastique. Aucune électricité n’intervient. Cette liaison entièrement mécanique s’appelle la <strong>traction mécanique</strong>.",
-      "p2": "Les touches sont serrées, mais les tuyaux s’étalent beaucoup plus. La vergette fait donc tourner un <strong>rouleau</strong>, une longue tringle de l’<strong>abrégé</strong>. Le rouleau reporte le mouvement sur le côté. Là, il tire une seconde vergette, juste sous les tuyaux.",
+      "p1": "Une touche descend de moins de 1 cm. En descendant, elle tire une <strong>vergette</strong>, une fine baguette de bois, de métal ou de plastique. Ici, rien n’est électrique. Cette liaison purement mécanique s’appelle la <strong>traction mécanique</strong>.",
+      "p2": "Les touches sont serrées, mais les tuyaux sont répartis bien plus largement. La vergette fait donc tourner un <strong>rouleau</strong>, une longue tige de l’<strong>abrégé</strong>. Le rouleau porte le mouvement sur le côté. Là, il tire une seconde vergette, juste sous les tuyaux.",
       "p3": "Cette vergette tire vers le bas la <strong>soupape</strong>, un long clapet placé dans une caisse pleine de vent. Un <strong>ressort</strong> et le vent lui-même la tiennent fermée. Dès qu’elle s’ouvre, le vent s’engouffre dans la <strong>gravure</strong>, un couloir étroit réservé à cette touche. Lâchez, et la soupape se referme.",
-      "p4": "Au début, la touche résiste, puis elle cède. C’est le <strong>point dur</strong>. Il faut environ 100 à 300 g de force pour décoller la soupape. Appuyer plus fort ne rend pas la note plus forte, car votre doigt ne fait qu’ouvrir une soupape. La vitesse de votre geste peut tout de même modeler un peu le début et la fin de la note."
+      "p4": "Au début, la touche résiste, puis elle cède d’un coup. Ce moment où elle cède s’appelle le <strong>point dur</strong>. Il faut environ 100 à 300 g de force pour décoller la soupape, et bien moins pour garder la touche enfoncée. Appuyer plus fort ne rend pas la note plus forte : votre doigt ne fait qu’ouvrir une soupape. La vitesse à laquelle vous appuyez et relâchez peut tout de même modeler un peu le début et la fin de la note."
     },
     "pipe": {
       "title": "Comment un tuyau se met à chanter",
-      "p1": "Le grand modèle à côté de l’orgue montre la bouche d’un tuyau, agrandie et pas à l’échelle. Environ 80 % des tuyaux d’orgue sont des <strong>tuyaux à bouche</strong>, qui marchent comme une flûte à bec. Le vent entre dans le <strong>pied</strong> par le <strong>trou du pied</strong>, tout en bas. Une plaque, le <strong>biseau</strong>, lui barre la route vers le haut, sauf par une fente étroite.",
-      "p2": "Cette fente est la <strong>lumière</strong>, large de moins de 1 mm dans les petits et moyens tuyaux. Le vent en jaillit en une mince <strong>lame d’air</strong>, à environ 30 m/s. Elle traverse la bouche ouverte, de la <strong>lèvre inférieure</strong> à la <strong>lèvre supérieure</strong>, bien affûtée. Au-dessus se dresse le <strong>corps</strong>, un long tube plein d’air.",
-      "p3": "Au début, la lame d’air ne fait que siffler et trembloter. Bientôt, l’air du corps se met à vibrer et prend les commandes. Il pousse la lame d’un côté puis de l’autre de la lèvre supérieure. Chaque va-et-vient relance la vibration juste au bon moment. C’est l’air qui fait le son, pas la paroi de métal.",
-      "p4": "Le son met de quelques centièmes de seconde à environ une seconde à s’établir, plus longtemps dans les graves. Un <strong>harmoniste</strong> règle chaque tuyau à la main, y compris son <strong>chiff</strong>, un petit crachement au début du son. Pour le C3 du départ, la vraie lame oscille environ 131 fois par seconde. Nous la dessinons bien plus lente."
+      "p1": "Le grand modèle à côté de l’orgue montre la bouche d’un tuyau, agrandie, donc pas à l’échelle. La plupart des tuyaux d’orgue sont des <strong>tuyaux à bouche</strong>, qui marchent comme une flûte à bec. Le vent entre dans le <strong>pied</strong> par le <strong>trou du pied</strong>, tout en bas. Une plaque, le <strong>biseau</strong>, lui barre le chemin vers le haut et ne laisse qu’une fente étroite.",
+      "p2": "Cette fente est la <strong>lumière</strong>, large de moins de 1 mm dans les petits et moyens tuyaux. Le vent en jaillit en une mince nappe d’air, la <strong>lame d’air</strong>, à environ 30 m/s. Elle traverse la bouche ouverte, de la <strong>lèvre inférieure</strong> à la <strong>lèvre supérieure</strong>, tranchante. Au-dessus se dresse le <strong>corps</strong>, un long tube plein d’air.",
+      "p3": "Au début, la lame d’air ne fait que siffler et trembler. Bientôt, l’air du corps se met à vibrer et prend le relais. Il envoie la lame tantôt dedans, tantôt dehors, au niveau de la lèvre supérieure. Chaque va-et-vient relance la vibration juste au bon moment. C’est l’air qui fait le son, pas la paroi de métal.",
+      "p4": "Un son met de quelques centièmes de seconde à environ une seconde pour se former, et plus longtemps dans les graves. Un <strong>harmoniste</strong> règle chaque tuyau à la main, jusqu’au <strong>chiff</strong>, ce petit souffle qui précède le son. Pour le C3 du départ, la vraie lame oscille environ 131 fois par seconde. Le modèle la dessine bien plus lente."
     },
     "length": {
       "title": "Longueur, hauteur et anche",
-      "p1": "Les organistes comptent la hauteur des sons en pieds. Dans un <strong>jeu de 8′</strong>, dit « huit pieds », le tuyau ouvert le plus grave mesure environ 2,5 m, et les autres sont plus courts. Ce grand tuyau vibre environ 65 fois par seconde, soit 65 <strong>Hz</strong>. Coupez un tuyau en deux, et sa note monte d’environ une <strong>octave</strong> : la fréquence double.",
-      "p2": "Un <strong>tuyau ouvert</strong> contient environ la moitié d’une onde sonore. Un <strong>tuyau bouché</strong>, fermé en haut par un tampon, en contient environ le quart. La moitié de la longueur lui suffit donc pour la même note. Il sonne aussi autrement, avec de forts <strong>harmoniques</strong> impairs : des sons en plus, à 3 et 5 fois la fréquence de la note.",
-      "p3": "Un <strong>tuyau à anche</strong> marche autrement. Une <strong>languette</strong> de laiton courbée claque contre la <strong>rigole</strong>, un petit tube ouvert sur un côté, et hache le vent en bouffées. La longueur libre de la languette fixe l’essentiel de la hauteur, et une tige, la <strong>rasette</strong>, permet de l’ajuster. Au-dessus, le <strong>résonateur</strong> évasé façonne le timbre.",
-      "p4": "Déplacez le curseur et observez les trois tuyaux témoins à côté de l’orgue. Ils sont dessinés plus larges que les vrais, mais pas plus longs. Leurs longueurs sont des estimations, un peu plus courtes que ne le dit la formule simple, car l’air agit sur une longueur plus grande que le tuyau."
+      "p1": "Les jeux d’orgue portent le nom d’une longueur en pieds. Dans un <strong>jeu de 8′</strong>, qu’on lit « huit pieds », le tuyau ouvert le plus grave mesure environ 2,5 m, et tous les autres sont plus courts. Ce tuyau vibre environ 65 fois par seconde, soit 65 <strong>Hz</strong>. Coupez un tuyau en deux, et sa note monte d’environ une <strong>octave</strong> : elle est deux fois plus aiguë.",
+      "p2": "Un <strong>tuyau ouvert</strong> contient environ la moitié d’une onde sonore. Un <strong>tuyau bouché</strong> a un tampon en haut et n’en contient qu’environ le quart : la moitié de la longueur lui suffit donc pour la même note. Il sonne aussi autrement, avec de forts <strong>harmoniques</strong> impairs : des sons en plus, à 3 et 5 fois la fréquence de la note.",
+      "p3": "Un <strong>tuyau à anche</strong> marche autrement. Une <strong>languette</strong> de laiton courbée claque contre la <strong>rigole</strong>, un petit tube ouvert d’un côté, et hache le vent en bouffées. C’est surtout la longueur libre de la languette qui fixe la hauteur, et une tige, la <strong>rasette</strong>, permet de la régler. Le <strong>résonateur</strong> évasé, au-dessus, façonne le timbre.",
+      "p4": "Déplacez le curseur et observez les trois tuyaux témoins à côté de l’orgue. Ils sont dessinés plus larges que les vrais, mais pas plus longs. Les longueurs sont des estimations. Elles sont un peu plus courtes que ne le dit la formule simple, car l’air qui vibre dépasse un peu les extrémités du tuyau."
     },
     "stops": {
       "title": "Les jeux : empiler les tuyaux",
-      "p1": "Une seule soupape alimente toute une gravure, et plusieurs tuyaux sont posés dessus. Alors, lesquels vont chanter ? Sous chaque série de tuyaux se trouve un <strong>registre</strong>, une longue réglette percée d’un trou par tuyau. Tirez son <strong>tirant de jeu</strong>, et les trous se placent sous les tuyaux. Repoussez-le, et la réglette barre le passage.",
+      "p1": "Une seule soupape alimente toute une gravure, et plusieurs tuyaux reposent dessus. Alors, lesquels chantent ? Sous chaque série de tuyaux se trouve un <strong>registre</strong>, une longue réglette percée d’un trou par tuyau. Tirez son <strong>tirant de jeu</strong>, et les trous se placent sous les tuyaux. Repoussez-le, et la réglette barre le passage.",
       "p2": "Un <strong>rang</strong> est une série de tuyaux semblables, un par touche, et un jeu commande un ou plusieurs rangs. La <strong>Montre 8′</strong> est la voix de base de l’orgue. Le <strong>Prestant 4′</strong> et la <strong>Doublette 2′</strong> sonnent une et deux octaves plus haut. Le <strong>Bourdon</strong>, en allemand Gedackt (« couvert »), est une flûte bouchée. La <strong>Trompette</strong> est un jeu d’anche.",
-      "p3": "La <strong>Fourniture</strong>, de la famille des mixtures, donne à chaque touche trois tuyaux aigus, pour l’éclat. Les tuyaux ne peuvent pas rapetisser sans fin : le plus aigu d’un rang de 2′ ne mesure qu’environ 2 cm. Plus haut sur le clavier, la Fourniture redescend donc par sauts vers des sons moins aigus. C’est la <strong>reprise</strong>, et la composition choisie ici n’est qu’un exemple. Tirez les six jeux, et une seule touche fait sonner huit tuyaux.",
-      "p4": "Les orgues plus grands ajoutent des claviers, un <strong>pédalier</strong> pour les pieds et une <strong>boîte expressive</strong>, dont les volets rendent ses tuyaux plus forts ou plus doux. Ce modèle n’a rien de tout cela. Son timbre est fabriqué par ordinateur à partir de mesures prises sur de vrais tuyaux, un par un. Il n’y a pas d’écho d’église, et les petits haut-parleurs peinent à jouer les notes les plus graves."
+      "p3": "La <strong>Fourniture</strong> donne à chaque touche trois tuyaux aigus, qui ajoutent de l’éclat. Mais les tuyaux ne peuvent pas rapetisser sans fin : le plus aigu d’un rang de 2′ ne mesure qu’environ 2 cm. Plus haut sur le clavier, la Fourniture repasse donc à des sons moins aigus. C’est la <strong>reprise</strong>, et la composition choisie ici n’est qu’un exemple. Tirez les six jeux, et une seule touche fait sonner huit tuyaux.",
+      "p4": "Les orgues plus grands ajoutent des claviers, un <strong>pédalier</strong> pour les pieds et une <strong>boîte expressive</strong>, dont les volets rendent ses tuyaux plus forts ou plus doux. Ce modèle n’a rien de tout cela. Un ordinateur construit le son tuyau par tuyau. Il n’y a pas d’écho d’église, et les petits haut-parleurs peinent à jouer les notes les plus graves."
     }
   }
 }
