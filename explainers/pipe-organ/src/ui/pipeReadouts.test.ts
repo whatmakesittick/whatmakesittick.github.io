@@ -6,12 +6,15 @@ const HELD: SpeechInputs = { phase: 700, note: 48, stops: ['principal8'], blower
 
 describe('pipe stage', () => {
   it('walks through the life of the note', () => {
-    const stages = [0, 200, 305, 380, 700, 850, 960].map((phase) => pipeStage({ ...HELD, phase }));
+    const phases = [0, 150, 250, 305, 380, 700, 850, 880, 960];
+    const stages = phases.map((phase) => pipeStage({ ...HELD, phase }));
     expect(stages).toEqual([
+      'waiting',
       'waiting',
       'filling',
       'noisy',
       'building',
+      'steady',
       'steady',
       'ending',
       'waiting',

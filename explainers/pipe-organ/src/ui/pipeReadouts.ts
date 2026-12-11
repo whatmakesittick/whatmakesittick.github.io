@@ -1,5 +1,5 @@
 import type { PipeSpeech, PipeStageId } from '../ids';
-import { MOMENTS, phaseAt } from '../model/note';
+import { MOMENTS, footWind, phaseAt } from '../model/note';
 import { speechAt } from '../model/speech';
 import type { SpeechInputs } from '../model/speech';
 
@@ -16,8 +16,8 @@ export function pipeStage(state: SpeechInputs): PipeStageId {
   const { mouth } = speechAt(state);
   if (!mouth) return 'noFlue';
   if (!blower) return 'noWind';
-  if (phase < MOMENTS.pluck || phase >= MOMENTS.silent) return 'waiting';
-  if (phase < MOMENTS.jet) return 'filling';
-  if (phase >= MOMENTS.keyUp) return 'ending';
+  if (phase >= MOMENTS.silent) return 'waiting';
+  if (phase >= MOMENTS.palletShut) return 'ending';
+  if (phase < MOMENTS.jet) return footWind(phase) > 0 ? 'filling' : 'waiting';
   return singingStage(phase, mouth);
 }
