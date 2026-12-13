@@ -622,7 +622,9 @@ build and the runtime. A page is rendered in two steps:
    On an explainer page `{{sources}}` holds the "Sources" section that `vite/sources.ts`
    renders from the explainer's `sources.json`, one link with its publisher per source, and
    nothing when the explainer has no such file. A source without a title, a publisher or an
-   http(s) link, or a link listed twice, fails the build.
+   http(s) link, or a link listed twice, fails the build. `.github/workflows/sources.yml`
+   checks every listed link each Monday with lychee and reports the dead ones in one issue,
+   "Broken source links"; a 403 or 429 counts as alive, since many publishers block scripts.
    The head's `{{languageRedirect}}` holds the inline language redirect on an English page
    (see "Translations") and nothing elsewhere. `{{analytics}}` holds the GoatCounter script
    tag built by `analyticsTag` in `vite/head.ts` from `ANALYTICS` in `vite/site.ts`; the 404
