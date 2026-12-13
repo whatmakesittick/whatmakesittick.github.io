@@ -12,7 +12,7 @@ export interface Source {
 }
 
 const SOURCE_KEYS = ['title', 'publisher', 'url'] as const;
-const WEB_PROTOCOLS: ReadonlySet<string> = new Set(['http:', 'https:']);
+const SECURE_PROTOCOL = 'https:';
 const TITLE_KEY = 'page.sources';
 const TITLE_ID = 'sources-title';
 const HOST_PREFIX = /^www\./;
@@ -22,8 +22,8 @@ function fail(folder: string, message: string): never {
   throw new Error(`${EXPLAINERS_DIRECTORY}/${folder}/${SOURCES_FILE}: ${message}`);
 }
 
-function isWebUrl(value: string): boolean {
-  return URL.canParse(value) && WEB_PROTOCOLS.has(new URL(value).protocol);
+function isSecureUrl(value: string): boolean {
+  return URL.canParse(value) && new URL(value).protocol === SECURE_PROTOCOL;
 }
 
 function parseSource(value: unknown, position: number, folder: string): Source {
@@ -35,7 +35,7 @@ function parseSource(value: unknown, position: number, folder: string): Source {
       fail(folder, `source ${position} "${key}" must be a string`);
     return field;
   });
-  if (!isWebUrl(url)) fail(folder, `source ${position} "url" must be an http or https link`);
+  if (!isSecureUrl(url)) fail(folder, `source ${position} "url" must be an https link`);
   return { title, publisher, url };
 }
 
