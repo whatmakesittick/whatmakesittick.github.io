@@ -21,6 +21,7 @@ function explainer(slug: string, modified: string): LoadedExplainer {
     metas: { en: meta },
     dictionaries: {},
     chapters: '',
+    sources: [],
     dates: { published: '2026-01-01T09:00:00+02:00', modified },
   };
 }

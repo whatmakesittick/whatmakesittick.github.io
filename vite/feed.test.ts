@@ -33,6 +33,7 @@ function explainer(
     metas: { en: meta, uk: { ...meta, title: 'Як працює річ', summary: 'Шестерні' } },
     dictionaries: {},
     chapters: '',
+    sources: [],
     dates: { published, modified: published },
   };
 }

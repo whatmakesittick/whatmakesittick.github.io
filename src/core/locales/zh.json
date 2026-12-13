@@ -2,7 +2,8 @@
   "page": {
     "skipLink": "跳到讲解部分",
     "metaTitle": "{{title}}｜What makes it tick",
-    "moreExplainers": "更多图解"
+    "moreExplainers": "更多图解",
+    "sources": "资料来源"
   },
   "header": {
     "language": "语言",

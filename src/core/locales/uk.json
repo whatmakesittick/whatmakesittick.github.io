@@ -2,7 +2,8 @@
   "page": {
     "skipLink": "Перейти до пояснення",
     "metaTitle": "{{title}} · What makes it tick",
-    "moreExplainers": "Інші пояснення"
+    "moreExplainers": "Інші пояснення",
+    "sources": "Джерела"
   },
   "header": {
     "language": "Мова",

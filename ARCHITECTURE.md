@@ -46,6 +46,7 @@ pages), so a language folder or the about page never clashes with an explainer.
 explainers/engine/
   explainer.json      slug, tags, topic, cover, entry, chapters, locales, social, formerSlugs
   chapters.html       the prose column: <section class="chapter" data-preset="…"> blocks
+  sources.json        optional: the sources behind the copy, [{ title, publisher, url }]
   locales/en.json …   everything the explainer says, including meta.title, meta.eyebrow,
                       meta.tagline, meta.description, meta.summary and the optional
                       meta.socialAlt
@@ -585,7 +586,7 @@ never grows in front of the reader.
 `config` hook, writes the generated pages (`vite/sitePages.ts`) and registers them,
 with the root `index.html`, as Rollup inputs. In dev it serves each explainer's
 `public/` under `/<slug>/` with `sirv`, redirects a page path without its trailing
-slash and regenerates the pages when a manifest, chapters, locale, template, partial
+slash and regenerates the pages when a manifest, chapters, sources, locale, template, partial
 or the root `index.html` is added, changed or removed. A failed regeneration is
 logged and shown in the error overlay, and the next change retries it. At build it
 emits the same files into `dist/<slug>/`. It also serves
@@ -618,6 +619,10 @@ build and the runtime. A page is rendered in two steps:
    native language names from `src/core/i18n/languages.ts` and `aria-current="page"` on the
    page's own language, so the HTML links every language version without scripts.
    On a catalogue page the grid itself is prerendered too (see "Catalogue").
+   On an explainer page `{{sources}}` holds the "Sources" section that `vite/sources.ts`
+   renders from the explainer's `sources.json`, one link with its publisher per source, and
+   nothing when the explainer has no such file. A source without a title, a publisher or an
+   http(s) link, or a link listed twice, fails the build.
    The head's `{{languageRedirect}}` holds the inline language redirect on an English page
    (see "Translations") and nothing elsewhere. `{{analytics}}` holds the GoatCounter script
    tag built by `analyticsTag` in `vite/head.ts` from `ANALYTICS` in `vite/site.ts`; the 404

@@ -88,13 +88,18 @@
 
 /* More explainers */
 
-.more-explainers {
-  container: more-explainers / inline-size;
+.more-explainers,
+.sources {
   padding-top: 32px;
   border-top: 1px solid var(--line);
 }
 
-.more-explainers-title {
+.more-explainers {
+  container: more-explainers / inline-size;
+}
+
+.more-explainers-title,
+.sources-title {
   margin: 0 0 18px;
   color: var(--text);
   font-family: var(--font-display);
@@ -183,6 +188,32 @@
   .more-explainer-title {
     padding: 12px 14px 14px;
   }
+}
+
+/* Sources */
+
+.sources {
+  margin-top: 40px;
+}
+
+.sources-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.source-title {
+  overflow-wrap: anywhere;
+}
+
+.source-publisher {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8125rem;
 }
 
 .aside {

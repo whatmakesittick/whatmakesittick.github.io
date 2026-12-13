@@ -51,6 +51,7 @@ const explainer: LoadedExplainer = {
   dates: { published: '2026-01-10T09:00:00+02:00', modified: '2026-03-10T09:00:00+02:00' },
   chapters:
     '<section class="chapter" data-preset="intro">\n  <h2 data-i18n="sections.intro">Intro</h2>\n</section>',
+  sources: [],
 };
 
 const articleTags = [
@@ -96,6 +97,7 @@ const partials = {
 
 const english: Record<string, string> = {
   'page.metaTitle': '{{title}} · What makes it tick',
+  'page.sources': 'Sources',
   'catalogue.metaTitle': 'What makes it tick: how things work',
   'catalogue.title': 'What makes it tick',
   'about.title': 'How the explainers are made',
@@ -105,6 +107,7 @@ const english: Record<string, string> = {
 const translations: Record<string, string> = {
   'sections.intro': 'Вступ',
   'page.metaTitle': '{{title}} · Що змушує цокати',
+  'page.sources': 'Джерела',
   'stage.coverAlt': '{{title}}: знімок моделі',
   'catalogue.title': 'Що змушує цокати',
   'catalogue.metaTitle': 'Що змушує цокати: як усе працює',
@@ -156,6 +159,8 @@ const kettle: LoadedExplainer = {
   metas: { en: { ...meta, title: 'How a kettle works' } },
 };
 
+const CITED = `${template}\n{{sources}}`;
+
 describe('renderPage', () => {
   const more = catalogueCards([pump, kettle]);
   const metas = catalogueMetas([pump, kettle]);
@@ -189,6 +194,27 @@ describe('renderPage', () => {
 
   it('falls back to the manifest alt text when the locale has none', () => {
     expect(html).toContain('<meta property="og:image:alt" content="A thing"');
+  });
+
+  it('lists the sources under a heading in the language of the page', () => {
+    const handbook = {
+      title: 'Pump handbook',
+      publisher: 'Pump Institute',
+      url: 'https://pumps.example/handbook',
+    };
+    const cited = { ...explainer, sources: [handbook] };
+    const page = renderPage(CITED, partials, cited, language('uk'), more, metas);
+    expect(page).toContain(
+      '<h2 id="sources-title" class="sources-title" data-i18n="page.sources">Джерела</h2>',
+    );
+    expect(page).toContain(
+      '<a class="source-title" href="https://pumps.example/handbook">Pump handbook</a>',
+    );
+  });
+
+  it('leaves the sources out when the explainer lists none', () => {
+    const page = renderPage(CITED, partials, explainer, language('en'), more, metas);
+    expect(page).not.toContain('sources');
   });
 
   it('shows the cover in place of the model without scripts', () => {

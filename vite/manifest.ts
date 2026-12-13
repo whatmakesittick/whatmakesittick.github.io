@@ -15,6 +15,8 @@ import {
   parseManifest,
   parseMeta,
 } from './manifestSchema.ts';
+import { SOURCES_FILE, parseSources } from './sources.ts';
+import type { Source } from './sources.ts';
 
 export { EXPLAINERS_DIRECTORY, LOCALES_DIRECTORY, MANIFEST_FILE, parseManifest, parseMeta };
 
@@ -41,6 +43,7 @@ export interface LoadedExplainer {
   metas: Partial<Record<LanguageCode, ExplainerMeta>>;
   dictionaries: Partial<Record<LanguageCode, Dictionary>>;
   chapters: string;
+  sources: Source[];
   dates: PageDates;
 }
 
@@ -75,6 +78,11 @@ function requiredFiles(manifest: ExplainerManifest, directory: string): string[]
   ];
 }
 
+function readSources(directory: string, folder: string): Source[] {
+  const file = join(directory, SOURCES_FILE);
+  return existsSync(file) ? parseSources(readJson(file), folder) : [];
+}
+
 function loadExplainer(
   root: string,
   folder: string,
@@ -98,6 +106,7 @@ function loadExplainer(
     metas,
     dictionaries,
     chapters: readFileSync(join(directory, manifest.chapters), 'utf8'),
+    sources: readSources(directory, folder),
     dates: readPageDates(directory),
   };
 }
