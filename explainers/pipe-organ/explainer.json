@@ -1,0 +1,13 @@
+{
+  "slug": "pipe-organ",
+  "tags": ["sound", "physics", "mechanics"],
+  "topic": "pipe organ",
+  "cover": "cover.webp",
+  "entry": "src/index.ts",
+  "chapters": "chapters.html",
+  "locales": ["en", "zh", "es", "uk", "pt", "fr", "de", "ja"],
+  "social": {
+    "image": "social/og-image.png",
+    "alt": "A cut-open pipe organ with rows of metal pipes, its keyboard, wind chest and weighted bellows, beside the title How a pipe organ works"
+  }
+}

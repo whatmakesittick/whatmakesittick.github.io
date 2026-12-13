@@ -1,0 +1,292 @@
+{
+  "meta": {
+    "title": "Como funciona o órgão de tubos",
+    "eyebrow": "Som, física e mecânica",
+    "tagline": "Segure uma tecla e o tubo continua cantando, porque o órgão é uma máquina de vento.",
+    "description": "Veja um órgão de tubos por dentro: a tecla abre uma válvula, o vento faz o tubo cantar e os registros somam muitos tubos num som só. Ouça você mesmo.",
+    "summary": "Um pequeno órgão de tubos aberto ao meio: siga uma nota do seu dedo até o tubo, depois puxe os registros e ouça os sons se somarem.",
+    "socialAlt": "Um órgão de tubos cortado ao meio, com fileiras de tubos de metal, o teclado, o someiro e o fole com pesos, ao lado do título Como funciona o órgão de tubos"
+  },
+  "stage": {
+    "label": "Modelo interativo de um órgão de tubos",
+    "gauge": "Ao vivo: nota, pressão do vento, tubos soando e formação do som"
+  },
+  "timeline": {
+    "label": "Uma nota",
+    "phases": "Ir para uma etapa da nota",
+    "value": "Etapa {{step}} de {{total}}",
+    "during": "Etapa {{step}} de {{total}}: {{detail}}",
+    "speed": "Velocidade",
+    "speedValue": "{{seconds}} s",
+    "speedDescribe": "Uma nota em {{seconds}} segundos",
+    "phase": {
+      "press": "Descida",
+      "wind": "Entrada",
+      "speak": "Ataque",
+      "hold": "Sustentação",
+      "release": "Retorno"
+    },
+    "jump": {
+      "press": "Ir para a descida da tecla",
+      "wind": "Ir para o vento chegando ao tubo",
+      "speak": "Ir para o som se formando",
+      "hold": "Ir para a nota sustentada",
+      "release": "Ir para a subida da tecla"
+    },
+    "detail": {
+      "press": "a tecla abre a válvula",
+      "wind": "o vento enche o canal e o pé do tubo",
+      "speak": "o som vai se formando",
+      "hold": "o tubo canta enquanto você segura a tecla",
+      "release": "a válvula fecha e a nota para"
+    }
+  },
+  "controls": {
+    "label": "Controles do modelo",
+    "note": "Nota",
+    "noteOptions": {
+      "c2": "Dó2",
+      "c3": "Dó3",
+      "c4": "Dó4",
+      "c5": "Dó5",
+      "c6": "Dó6"
+    },
+    "stops": "Registros",
+    "stopOptions": {
+      "principal8": "Principal",
+      "gedackt8": "Gedackt",
+      "trumpet8": "Trombeta",
+      "full": "Todos"
+    },
+    "keyOptions": {
+      "hold": "Segurar a tecla",
+      "release": "Soltar"
+    },
+    "soundOptions": {
+      "on": "Som ligado",
+      "off": "Som desligado"
+    },
+    "blowerOptions": {
+      "on": "Ventilador ligado",
+      "off": "Ventilador desligado"
+    },
+    "views": {
+      "sound": {
+        "name": "Som",
+        "short": "Som",
+        "hint": "Ouvir os tubos com a tecla apertada (S)"
+      },
+      "wind": {
+        "name": "Vento",
+        "short": "Vento",
+        "hint": "Mostrar o ar em movimento (W)"
+      },
+      "cutaway": {
+        "name": "Corte",
+        "short": "Corte",
+        "hint": "Abrir o órgão ao meio (C)"
+      },
+      "labels": {
+        "name": "Nomes das peças",
+        "short": "Nomes",
+        "hint": "Mostrar os nomes das peças (L)"
+      }
+    }
+  },
+  "readouts": {
+    "note": "Nota",
+    "pressure": "Pressão do vento",
+    "pipes": "Tubos soando",
+    "tone": "Som formado"
+  },
+  "notes": {
+    "c": "Dó",
+    "cSharp": "Dó♯",
+    "d": "Ré",
+    "dSharp": "Ré♯",
+    "e": "Mi",
+    "f": "Fá",
+    "fSharp": "Fá♯",
+    "g": "Sol",
+    "gSharp": "Sol♯",
+    "a": "Lá",
+    "aSharp": "Lá♯",
+    "b": "Si"
+  },
+  "stops": {
+    "principal8": "Principal 8′",
+    "octave4": "Oitava 4′",
+    "fifteenth2": "Quinzena 2′",
+    "mixture": "Mistura",
+    "gedackt8": "Gedackt 8′",
+    "trumpet8": "Trombeta 8′"
+  },
+  "footage": {
+    "r2": "4′",
+    "r3": "2⅔′",
+    "r4": "2′",
+    "r6": "1⅓′",
+    "r8": "1′",
+    "r12": "⅔′"
+  },
+  "format": {
+    "note": "{{name}}{{octave}}",
+    "noteHz": "{{note}}, {{hz}} Hz",
+    "hz": "{{hz}} Hz",
+    "hzList": "{{values}} Hz",
+    "mm": "{{mm}} mm",
+    "pascals": "{{pascals}} Pa",
+    "kg": "{{kg}} kg",
+    "jetSpeed": "até cerca de {{speed}} m/s",
+    "grams": "cerca de {{grams}} g",
+    "milliseconds": "cerca de {{ms}} ms",
+    "percent": "{{percent}}%",
+    "metres": "{{metres}} m",
+    "cm": "{{cm}} cm"
+  },
+  "parts": {
+    "case": "Caixa",
+    "keyboard": "Teclado",
+    "drawknobs": "Puxadores",
+    "trackers": "Varetas",
+    "rollerboard": "Tábua de redução",
+    "windChest": "Someiro",
+    "pallet": "Válvula",
+    "spring": "Mola da válvula",
+    "channel": "Canal da nota",
+    "slider": "Régua",
+    "principal8": "Principal 8′",
+    "octave4": "Oitava 4′",
+    "fifteenth2": "Quinzena 2′",
+    "mixture": "Mistura",
+    "gedackt8": "Gedackt 8′",
+    "trumpet8": "Trombeta 8′",
+    "blower": "Ventilador",
+    "reservoir": "Reservatório",
+    "weights": "Pesos",
+    "regulator": "Válvula reguladora",
+    "trunk": "Porta-vento",
+    "foot": "Pé",
+    "languid": "Alma",
+    "flueSlit": "Fenda",
+    "jet": "Jato de ar",
+    "upperLip": "Lábio superior",
+    "lowerLip": "Lábio inferior",
+    "mouthBody": "Corpo do tubo",
+    "openPipe": "Tubo aberto",
+    "stoppedPipe": "Tubo tapado",
+    "stopper": "Tampa",
+    "reedPipe": "Tubo de lingueta",
+    "tongue": "Lingueta",
+    "shallot": "Cânula",
+    "tuningWire": "Haste de afinação"
+  },
+  "chapters": {
+    "instrument": {
+      "keyGroup": "Segurar ou soltar a tecla",
+      "soundGroup": "Som"
+    },
+    "wind": {
+      "blowerGroup": "Ventilador",
+      "pressureLabel": "Pressão do vento",
+      "scaleLow": "60 mm",
+      "scaleHigh": "130 mm",
+      "pascals": "Em pascals",
+      "load": "Peso sobre o reservatório",
+      "jet": "Velocidade do jato de ar"
+    },
+    "action": {
+      "keyTravel": "Curso da tecla",
+      "palletGap": "Abertura da válvula",
+      "force": "Força do dedo"
+    },
+    "pipe": {
+      "stage": "O que o tubo está fazendo",
+      "buildTime": "Tempo para o som se formar",
+      "tone": "Som formado",
+      "noFlue": "Nenhum registro labial ligado",
+      "stages": {
+        "noFlue": "Nenhum registro labial ligado",
+        "noWind": "Sem vento: o ventilador está desligado",
+        "waiting": "Esperando o vento",
+        "filling": "O vento enche o pé",
+        "noisy": "Começo ruidoso",
+        "building": "O som está se formando",
+        "steady": "Cantando firme",
+        "ending": "O som está sumindo"
+      }
+    },
+    "length": {
+      "pipeGroup": "Escolha um tubo",
+      "noteLabel": "Nota",
+      "scaleLow": "Dó2",
+      "scaleHigh": "Dó7",
+      "pitch": "Frequência",
+      "openLength": "Comprimento do tubo aberto",
+      "stoppedLength": "Comprimento do tubo tapado",
+      "pipes": {
+        "principal8": "Tubo aberto",
+        "gedackt8": "Tubo tapado",
+        "trumpet8": "Tubo de lingueta"
+      },
+      "captions": {
+        "principal8": "Tubo aberto: o topo é aberto, e cabe cerca de meia onda sonora dentro dele.",
+        "gedackt8": "Tubo tapado: uma tampa fecha o topo, então basta metade do comprimento.",
+        "trumpet8": "Tubo de lingueta: uma lingueta de latão corta o vento em sopros, e o pavilhão em forma de funil molda o som.",
+        "other": "Escolha um dos três tubos para ver como ele produz o som."
+      }
+    },
+    "stops": {
+      "stopGroup": "Puxe ou empurre um registro",
+      "keyGroup": "Tecla e som",
+      "count": "Tubos desta tecla",
+      "pitches": "Suas frequências",
+      "mixture": "Mistura nesta tecla",
+      "none": "Nenhum registro ligado"
+    }
+  },
+  "sections": {
+    "instrument": {
+      "title": "Uma máquina de vento que se toca",
+      "p1": "Este é um pequeno órgão de tubos, aberto ao meio para você ver por dentro. No fundo, ele é uma máquina de vento, e as teclas comandam as válvulas. Cada tubo toca uma nota só. Quando você aperta uma tecla, o dedo só deixa o vento passar.",
+      "p2": "Siga o vento. Um <strong>ventilador</strong> elétrico empurra o ar para o <strong>reservatório</strong>, um fole dobrável com pesos em cima. Dali o ar vai para o <strong>someiro</strong>, uma caixa comprida embaixo dos tubos. Aperte uma tecla do <strong>teclado</strong>, e uma válvula se abre nessa caixa.",
+      "p3": "Segure a tecla, e a nota continua soando enquanto o ventilador estiver ligado. Experimente com os botões no fim deste capítulo. A imagem está em câmera lenta, mas o som toca em velocidade real. O vento de verdade é invisível, então o modelo o desenha para você.",
+      "p4": "Este órgão tem 61 teclas, seis <strong>registros</strong> e 488 tubos. Um registro é um conjunto de tubos que você liga ou desliga. Aqui os tubos ficam em fileiras, do grave ao agudo. Órgãos de verdade costumam arrumá-los de outro jeito. A ideia é antiga: atribui-se a Ctesíbio de Alexandria um dos primeiros órgãos, no século III a.C. Hoje, o grande órgão da Ópera de Sydney tem mais de 10.000 tubos."
+    },
+    "wind": {
+      "title": "O vento: firme e suave",
+      "p1": "Quem constrói órgãos chama o ar em movimento de <strong>vento</strong>. Um duto, o <strong>porta-vento</strong>, leva esse ar do ventilador ao reservatório e dali ao someiro. O reservatório guarda um pouco de ar, e por isso os tubos sempre recebem um fluxo constante. Antes dos ventiladores elétricos, ajudantes tinham de bombear os foles enquanto o organista tocava.",
+      "p2": "O que define a força do vento? Não é o ventilador, que só fornece o ar. São os <strong>pesos</strong> sobre o reservatório: quanto mais pesados, mais forte o vento empurra. Quando o reservatório está cheio, uma <strong>válvula reguladora</strong> segura o ar que vem do ventilador.",
+      "p3": "Essa força é suave. Os construtores a medem pela altura até onde ela levanta a água num tubo fino: cerca de 70 a 100 mm em muitos órgãos. Mergulhe 7 cm de um canudo num copo d’água e sopre. Fazer bolhas pede quase a mesma força. É menos de 1% da pressão do ar à sua volta.",
+      "p4": "Mova o controle deslizante para mudar o peso. Com 70 mm, este reservatório carrega cerca de 42 kg. O controle muda a imagem e os números, mas não o som. Desligue o ventilador, e o tubo se cala na hora. Num reservatório de verdade, o vento duraria um instante a mais."
+    },
+    "action": {
+      "title": "Do seu dedo até a válvula",
+      "p1": "A tecla se move menos de 1 cm. Ao descer, ela puxa uma <strong>vareta</strong>, uma tira fina de madeira, metal ou plástico. Aqui nada é elétrico. Os construtores chamam essa ligação puramente mecânica de <strong>tração mecânica</strong>.",
+      "p2": "As teclas ficam bem juntas, mas os tubos se espalham muito mais. Por isso a vareta gira um <strong>rolo</strong>, uma haste comprida na <strong>tábua de redução</strong>. O rolo leva o movimento para o lado. Ali ele puxa uma segunda vareta, bem embaixo dos tubos.",
+      "p3": "Essa vareta puxa para baixo a <strong>válvula</strong>, uma peça comprida dentro de uma caixa cheia de vento. Uma <strong>mola</strong> e o próprio vento a mantêm fechada. Quando ela abre, o vento corre para o <strong>canal da nota</strong>, uma passagem estreita só desta tecla. Solte, e a válvula fecha de novo.",
+      "p4": "No começo a tecla resiste, depois cede de repente. Esse <strong>pequeno tranco</strong> é o instante em que a válvula se solta. São precisos cerca de 100 a 300 g de força para abrir a válvula e muito menos para manter a tecla apertada. Apertar mais forte não deixa o som mais forte, porque o dedo só abre uma válvula. A rapidez com que você aperta e solta pode moldar um pouco o começo e o fim da nota."
+    },
+    "pipe": {
+      "title": "Como um tubo começa a cantar",
+      "p1": "O modelo grande ao lado do órgão mostra a boca de um tubo, ampliada e fora de escala. A maioria dos tubos de órgão é de <strong>tubos labiais</strong>, que funcionam como uma flauta doce. O vento entra no <strong>pé</strong> pelo <strong>orifício</strong> lá embaixo. Uma placa plana, a <strong>alma</strong>, fecha o caminho para cima e deixa só uma abertura estreita.",
+      "p2": "Essa abertura é a <strong>fenda</strong>, com menos de 1 mm de largura nos tubos pequenos e médios. O vento sai por ela numa fina lâmina de ar, o <strong>jato</strong>, a cerca de 30 m/s. Ele atravessa a boca aberta, do <strong>lábio inferior</strong> até o <strong>lábio superior</strong>, que é afiado. Acima fica o <strong>corpo</strong>, um tubo comprido cheio de ar.",
+      "p3": "No começo, o jato só chia e tremula. Logo o ar no corpo começa a vibrar e assume o comando. Ele empurra o jato para dentro e para fora no lábio superior. Cada vaivém alimenta a vibração bem na hora certa. Quem faz o som é o ar, não a parede de metal.",
+      "p4": "O som leva de alguns centésimos de segundo a cerca de um segundo para se formar, e mais tempo nas notas graves. Um <strong>harmonizador</strong>, o profissional que acerta o timbre, ajusta cada tubo à mão, inclusive o <strong>sopro inicial</strong>, aquele chiadinho bem no começo da nota. No Dó3 que aparece no início, o jato real oscila cerca de 131 vezes por segundo. O modelo o desenha bem mais devagar."
+    },
+    "length": {
+      "title": "Comprimento, altura e lingueta",
+      "p1": "Os registros do órgão levam o nome de um comprimento em pés. Num <strong>registro de 8′</strong>, que se lê oito pés, o tubo aberto mais grave tem cerca de 2,5 m, e os outros são mais curtos. Esse tubo vibra cerca de 65 vezes por segundo, ou 65 <strong>Hz</strong>. Corte um tubo pela metade, e a nota sobe cerca de uma <strong>oitava</strong>, com o dobro da frequência.",
+      "p2": "Num <strong>tubo aberto</strong> cabe cerca de meia onda sonora. Um <strong>tubo tapado</strong> tem uma tampa em cima, e nele cabe cerca de um quarto de onda. Por isso, para a mesma nota, basta metade do comprimento. O som também muda, com <strong>harmônicos</strong> ímpares fortes: sons extras com 3 e 5 vezes a frequência da nota.",
+      "p3": "O <strong>tubo de lingueta</strong> funciona de outro jeito. Uma <strong>lingueta</strong> curva de latão bate na <strong>cânula</strong>, um pequeno tubo com um lado aberto, e corta o vento em sopros curtos. O que mais define a nota é o comprimento livre da lingueta, que uma <strong>haste de afinação</strong> ajusta. Em cima, o <strong>pavilhão</strong> em forma de funil molda o som.",
+      "p4": "Mova o controle deslizante e observe os três tubos de exemplo ao lado do órgão. Eles estão desenhados mais largos que os de verdade, mas não mais compridos. Os comprimentos são estimativas. Ficam um pouco menores do que a fórmula simples indica, porque o ar que vibra vai um pouco além das pontas do tubo."
+    },
+    "stops": {
+      "title": "Registros: somando os tubos",
+      "p1": "Uma válvula alimenta um canal inteiro, e vários tubos ficam em cima dele. Então quais deles cantam? Embaixo de cada conjunto de tubos corre uma <strong>régua</strong>, uma tira comprida com um furo para cada tubo. Puxe o <strong>puxador</strong> dela, e os furos se alinham com os tubos. Empurre de volta, e a régua fecha a passagem.",
+      "p2": "Uma <strong>fileira</strong> é um conjunto de tubos iguais, um para cada tecla. Um registro liga uma fileira ou várias de uma vez. O <strong>Principal 8′</strong> é a voz básica do órgão. A <strong>Oitava 4′</strong> e a <strong>Quinzena 2′</strong> soam uma e duas oitavas acima. O <strong>Gedackt</strong>, que em alemão quer dizer coberto, é uma flauta de tubos tapados. A <strong>Trombeta</strong> é um registro de lingueta.",
+      "p3": "A <strong>Mistura</strong> dá a cada tecla três tubos agudos, que dão brilho. Mas os tubos não podem encolher sem limite: o mais agudo de uma fileira de 2′ tem só cerca de 2 cm. Por isso, mais para o alto do teclado, a mistura <strong>volta para sons mais graves</strong>. O desenho usado aqui é só um exemplo. Puxe os seis registros, e uma tecla faz soar oito tubos.",
+      "p4": "Órgãos maiores têm mais teclados, uma <strong>pedaleira</strong> para os pés e uma <strong>caixa expressiva</strong>, cujas persianas deixam os tubos mais fortes ou mais suaves. Este modelo não tem nada disso. Um computador monta o som, um tubo de cada vez. Não há eco de igreja, e alto-falantes pequenos mal tocam as notas mais graves."
+    }
+  }
+}
