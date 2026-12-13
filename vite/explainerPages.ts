@@ -43,7 +43,7 @@ import { slugAliases } from './slugAliases.ts';
 import type { SiteContent } from './siteFiles.ts';
 
 const WATCHED_DIRECTORIES = [EXPLAINERS_DIRECTORY, CORE_DIRECTORY, SITE_DIRECTORY];
-const PAGE_SOURCES = /(?:explainer\.json|\.html|locales[\\/]\w+\.json)$/;
+const PAGE_SOURCES = /(?:explainer\.json|sources\.json|\.html|locales[\\/]\w+\.json)$/;
 const MOVED_PERMANENTLY = 301;
 const PAGE_ENTRY_NAME = /index\.html$/;
 const PLUGIN_NAME = 'explainer-pages';

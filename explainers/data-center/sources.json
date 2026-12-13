@@ -1,0 +1,62 @@
+[
+  {
+    "title": "A closer look at Nvidia's 120kW DGX GB200 NVL72 rack system",
+    "publisher": "The Register",
+    "url": "https://www.theregister.com/2024/03/21/nvidia_dgx_gb200_nvk72"
+  },
+  {
+    "title": "GB200 NVL72",
+    "publisher": "NVIDIA",
+    "url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/"
+  },
+  {
+    "title": "NVIDIA Contributes NVIDIA GB200 NVL72 Designs to Open Compute Project",
+    "publisher": "NVIDIA Technical Blog",
+    "url": "https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/"
+  },
+  {
+    "title": "Energy demand from AI",
+    "publisher": "International Energy Agency",
+    "url": "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai"
+  },
+  {
+    "title": "2024 United States Data Center Energy Usage Report",
+    "publisher": "Lawrence Berkeley National Laboratory",
+    "url": "https://escholarship.org/uc/item/32d6m0d1"
+  },
+  {
+    "title": "Power usage effectiveness",
+    "publisher": "Google Data Centers",
+    "url": "https://datacenters.google/efficiency/"
+  },
+  {
+    "title": "Annual Outage Analysis 2026",
+    "publisher": "Uptime Institute",
+    "url": "https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2026.AnnualOutageAnalysis.pdf"
+  },
+  {
+    "title": "Uptime Institute Tier Classification System",
+    "publisher": "Uptime Institute",
+    "url": "https://uptimeinstitute.com/tiers"
+  },
+  {
+    "title": "Hyperscale Data Center Count Hits 1,136; Average Size Increases; US Accounts for 54% of Total Capacity",
+    "publisher": "Synergy Research Group",
+    "url": "https://www.srgresearch.com/articles/hyperscale-data-center-count-hits-1136-average-size-increases-us-accounts-for-54-of-total-capacity"
+  },
+  {
+    "title": "Cat 3516C 60 Hz Prime DCP 1825 ekW spec sheet",
+    "publisher": "Caterpillar",
+    "url": "https://penncatenergy.com/wp-content/uploads/2025/12/3516C-60-Hz-Prime-DCP-1825-ekW-Spec-Sheet.pdf"
+  },
+  {
+    "title": "CHx2000 Row-Based CDU for AI Clusters",
+    "publisher": "CoolIT Systems",
+    "url": "https://www.coolitsystems.com/cdu-product/chx2000/"
+  },
+  {
+    "title": "How much electricity does an American home use?",
+    "publisher": "U.S. Energy Information Administration",
+    "url": "https://www.eia.gov/tools/faqs/faq.php?id=97&t=3"
+  }
+]

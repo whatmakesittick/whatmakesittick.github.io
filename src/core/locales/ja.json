@@ -2,7 +2,8 @@
   "page": {
     "skipLink": "解説へ移動",
     "metaTitle": "{{title}}｜What makes it tick",
-    "moreExplainers": "ほかの解説"
+    "moreExplainers": "ほかの解説",
+    "sources": "出典"
   },
   "header": {
     "language": "言語",

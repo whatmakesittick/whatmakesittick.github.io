@@ -2,7 +2,8 @@
   "page": {
     "skipLink": "Skip to the explanation",
     "metaTitle": "{{title}} · What makes it tick",
-    "moreExplainers": "More explainers"
+    "moreExplainers": "More explainers",
+    "sources": "Sources"
   },
   "header": {
     "language": "Language",

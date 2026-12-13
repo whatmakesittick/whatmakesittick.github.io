@@ -10,6 +10,7 @@ import { alternateLinks, analyticsTag, imageType, jsonLd, localeTags, schemeTags
 import type { PageLanguage } from './i18n.ts';
 import type { LoadedExplainer } from './manifest.ts';
 import { renderMoreExplainers } from './moreExplainers.ts';
+import { renderSources } from './sources.ts';
 import type { LoadedAbout } from './about.ts';
 import { ABOUT_ENTRY } from './about.ts';
 import { ABOUT_ROUTE, CATALOGUE_ROUTE, explainerRoute } from './routes.ts';
@@ -206,6 +207,7 @@ export function renderPage(
     chapters: explainer.chapters,
     entry: `/${manifest.slug}/${PAGE_ENTRY}`,
     moreExplainers: renderMoreExplainers(moreExplainers, metas, { code, base: ROOT_PATH }),
+    sources: renderSources(explainer.sources),
   });
   return translateHtml(html, translate);
 }

@@ -1,0 +1,57 @@
+[
+  {
+    "title": "Configuration Tab",
+    "publisher": "Betaflight",
+    "url": "https://betaflight.com/docs/wiki/app/configuration-tab"
+  },
+  {
+    "title": "Signal Health",
+    "publisher": "ExpressLRS",
+    "url": "https://www.expresslrs.org/info/signal-health/"
+  },
+  {
+    "title": "DSHOT",
+    "publisher": "Betaflight",
+    "url": "https://betaflight.com/docs/wiki/guides/current/Dshot"
+  },
+  {
+    "title": "Modes",
+    "publisher": "Betaflight",
+    "url": "https://betaflight.com/docs/wiki/guides/current/Modes"
+  },
+  {
+    "title": "Chimera7 Pro V2 6S",
+    "publisher": "iFlight",
+    "url": "https://shop.iflight.com/Chimera7-Pro-V2-6S-Pro1947"
+  },
+  {
+    "title": "FAQ",
+    "publisher": "ExpressLRS",
+    "url": "https://www.expresslrs.org/faq/"
+  },
+  {
+    "title": "Failsafe",
+    "publisher": "Betaflight",
+    "url": "https://betaflight.com/docs/wiki/guides/current/Failsafe"
+  },
+  {
+    "title": "DJI O4 Air Unit Series - Specs",
+    "publisher": "DJI",
+    "url": "https://www.dji.com/o4-air-unit/specs"
+  },
+  {
+    "title": "Fastest ground speed by a battery-powered remote-controlled (RC) quadcopter",
+    "publisher": "Guinness World Records",
+    "url": "https://www.guinnessworldrecords.com/world-records/464800-fastest-ground-speed-by-a-battery-powered-remote-controlled-quadcopter"
+  },
+  {
+    "title": "Ukraine announces plan to boost FPV drone arsenal",
+    "publisher": "Al Jazeera",
+    "url": "https://www.aljazeera.com/news/2025/3/10/ukraine-announces-plan-to-boost-fpv-drone-arsenal"
+  },
+  {
+    "title": "Fibre-optic drones reshape Ukraine's technological war",
+    "publisher": "Lowy Institute",
+    "url": "https://www.lowyinstitute.org/the-interpreter/fibre-optic-drones-reshape-ukraine-s-technological-war"
+  }
+]
