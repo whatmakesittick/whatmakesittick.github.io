@@ -622,7 +622,7 @@ build and the runtime. A page is rendered in two steps:
    On an explainer page `{{sources}}` holds the "Sources" section that `vite/sources.ts`
    renders from the explainer's `sources.json`, a numbered list of links, each with its publisher
    and the host it leads to. A missing file, a source without a title, a publisher or an
-   http(s) link, or a link listed twice, fails the build. `.github/workflows/sources.yml`
+   https link, or a link listed twice, fails the build. `.github/workflows/sources.yml`
    checks every listed link each Saturday with lychee and reports the dead ones in one issue,
    "Broken source links"; on a pull request that changes the workflow or `.lycheeignore` it fails
    the check instead. A 403 or 429 counts as alive, since many publishers block scripts, and

@@ -4,7 +4,7 @@ import { parseSources, renderSources } from './sources.ts';
 const guideway = {
   title: 'Guideway & track data',
   publisher: 'Shanghai Maglev Transportation Development',
-  url: 'http://www.smtdc.com/en/gycf3.html',
+  url: 'https://www.smtdc.com/en/gycf3.html',
 };
 const motor = {
   title: 'Long stator linear motor',
@@ -28,6 +28,11 @@ describe('parseSources', () => {
     ['a title that is no string', [{ ...guideway, title: 7 }], 'source 1 "title"'],
     ['a link that is no address', [{ ...guideway, url: 'smtdc.com' }], 'source 1 "url"'],
     ['a link that is no web page', [{ ...guideway, url: 'ftp://smtdc.com/a' }], 'source 1 "url"'],
+    [
+      'a link without encryption',
+      [{ ...guideway, url: 'http://smtdc.com/a' }],
+      'source 1 "url" must be an https',
+    ],
     ['a repeated link', [guideway, motor, guideway], `lists "${guideway.url}" more than once`],
   ])('rejects %s', (_case, value, reason) => {
     expect(() => parseSources(value, 'maglev-train')).toThrow(
@@ -43,7 +48,7 @@ describe('renderSources', () => {
         '<h2 id="sources-title" class="sources-title" data-i18n="page.sources"></h2>' +
         '<ol class="sources-list">' +
         '<li class="source">' +
-        '<a class="source-title" href="http://www.smtdc.com/en/gycf3.html">Guideway &amp; track data</a>' +
+        '<a class="source-title" href="https://www.smtdc.com/en/gycf3.html">Guideway &amp; track data</a>' +
         '<span class="source-origin">Shanghai Maglev Transportation Development · smtdc.com</span>' +
         '</li>' +
         '<li class="source">' +
