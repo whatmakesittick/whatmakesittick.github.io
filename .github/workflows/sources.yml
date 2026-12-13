@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - explainers/*/sources.json
       - .github/workflows/sources.yml
+      - .lycheeignore
 
 permissions:
   contents: read
