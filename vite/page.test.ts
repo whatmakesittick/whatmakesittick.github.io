@@ -212,11 +212,6 @@ describe('renderPage', () => {
     );
   });
 
-  it('leaves the sources out when the explainer lists none', () => {
-    const page = renderPage(CITED, partials, explainer, language('en'), more, metas);
-    expect(page).not.toContain('sources');
-  });
-
   it('shows the cover in place of the model without scripts', () => {
     expect(ukrainian).toContain(
       '<noscript><img src="/thing/cover.webp" width="932" height="699" alt="Як працює річ: знімок моделі" /></noscript>',

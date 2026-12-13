@@ -74,13 +74,9 @@ function requiredFiles(manifest: ExplainerManifest, directory: string): string[]
     join(directory, manifest.chapters),
     join(publicDirectory, manifest.cover),
     join(publicDirectory, manifest.social.image),
+    join(directory, SOURCES_FILE),
     ...manifest.locales.map((code) => localeFile(directory, code)),
   ];
-}
-
-function readSources(directory: string, folder: string): Source[] {
-  const file = join(directory, SOURCES_FILE);
-  return existsSync(file) ? parseSources(readJson(file), folder) : [];
 }
 
 function loadExplainer(
@@ -106,7 +102,7 @@ function loadExplainer(
     metas,
     dictionaries,
     chapters: readFileSync(join(directory, manifest.chapters), 'utf8'),
-    sources: readSources(directory, folder),
+    sources: parseSources(readJson(join(directory, SOURCES_FILE)), folder),
     dates: readPageDates(directory),
   };
 }

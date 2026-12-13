@@ -46,7 +46,7 @@ pages), so a language folder or the about page never clashes with an explainer.
 explainers/engine/
   explainer.json      slug, tags, topic, cover, entry, chapters, locales, social, formerSlugs
   chapters.html       the prose column: <section class="chapter" data-preset="…"> blocks
-  sources.json        optional: the sources behind the copy, [{ title, publisher, url }]
+  sources.json        the sources behind the copy, [{ title, publisher, url }]
   locales/en.json …   everything the explainer says, including meta.title, meta.eyebrow,
                       meta.tagline, meta.description, meta.summary and the optional
                       meta.socialAlt
@@ -621,8 +621,7 @@ build and the runtime. A page is rendered in two steps:
    On a catalogue page the grid itself is prerendered too (see "Catalogue").
    On an explainer page `{{sources}}` holds the "Sources" section that `vite/sources.ts`
    renders from the explainer's `sources.json`, a numbered list of links, each with its publisher
-   and the host it leads to, and
-   nothing when the explainer has no such file. A source without a title, a publisher or an
+   and the host it leads to. A missing file, a source without a title, a publisher or an
    http(s) link, or a link listed twice, fails the build. `.github/workflows/sources.yml`
    checks every listed link each Monday with lychee and reports the dead ones in one issue,
    "Broken source links"; a 403 or 429 counts as alive, since many publishers block scripts.

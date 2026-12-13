@@ -62,7 +62,6 @@ function sourceItem({ title, publisher, url }: Source): Markup {
 }
 
 export function renderSources(sources: readonly Source[]): string {
-  if (sources.length === 0) return '';
   return element('section', { class: 'sources', 'aria-labelledby': TITLE_ID }, [
     element('h2', { id: TITLE_ID, class: 'sources-title', [TEXT_ATTRIBUTE]: TITLE_KEY }),
     element('ol', { class: 'sources-list' }, sources.map(sourceItem)),

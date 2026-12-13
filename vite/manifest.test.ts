@@ -1,6 +1,6 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { loadExplainers, parseManifest, parseMeta, reservedSlugs } from './manifest.ts';
 import { checkFormerSlugs } from './manifestSchema.ts';
@@ -160,5 +160,22 @@ describe('loadExplainers', () => {
     mkdirSync(directory, { recursive: true });
     writeFileSync(join(directory, 'explainer.json'), '{ "slug": ');
     expect(() => loadExplainers(root)).toThrow(`${join(directory, 'explainer.json')}: `);
+  });
+
+  it('asks every explainer for its sources', () => {
+    const root = createRoot();
+    const directory = join(root, 'explainers', valid.slug);
+    const files = [
+      valid.entry,
+      valid.chapters,
+      `public/${valid.cover}`,
+      `public/${valid.social.image}`,
+    ];
+    for (const file of files) {
+      mkdirSync(dirname(join(directory, file)), { recursive: true });
+      writeFileSync(join(directory, file), '');
+    }
+    writeFileSync(join(directory, 'explainer.json'), JSON.stringify(valid));
+    expect(() => loadExplainers(root)).toThrow(`missing file ${join(directory, 'sources.json')}`);
   });
 });

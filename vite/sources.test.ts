@@ -37,10 +37,6 @@ describe('parseSources', () => {
 });
 
 describe('renderSources', () => {
-  it('renders nothing for an explainer without sources', () => {
-    expect(renderSources([])).toBe('');
-  });
-
   it('renders a titled list with one escaped link, its publisher and its host per source', () => {
     expect(renderSources([guideway, motor])).toBe(
       '<section class="sources" aria-labelledby="sources-title">' +
