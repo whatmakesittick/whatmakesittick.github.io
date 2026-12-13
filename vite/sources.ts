@@ -15,6 +15,8 @@ const SOURCE_KEYS = ['title', 'publisher', 'url'] as const;
 const WEB_PROTOCOLS: ReadonlySet<string> = new Set(['http:', 'https:']);
 const TITLE_KEY = 'page.sources';
 const TITLE_ID = 'sources-title';
+const HOST_PREFIX = /^www\./;
+const ORIGIN_SEPARATOR = ' · ';
 
 function fail(folder: string, message: string): never {
   throw new Error(`${EXPLAINERS_DIRECTORY}/${folder}/${SOURCES_FILE}: ${message}`);
@@ -46,10 +48,16 @@ export function parseSources(value: unknown, folder: string): Source[] {
   return sources;
 }
 
+function sourceHost(url: string): string {
+  return new URL(url).hostname.replace(HOST_PREFIX, '');
+}
+
 function sourceItem({ title, publisher, url }: Source): Markup {
   return element('li', { class: 'source' }, [
     element('a', { class: 'source-title', href: url }, [title]),
-    element('span', { class: 'source-publisher' }, [publisher]),
+    element('span', { class: 'source-origin' }, [
+      `${publisher}${ORIGIN_SEPARATOR}${sourceHost(url)}`,
+    ]),
   ]);
 }
 
@@ -57,6 +65,6 @@ export function renderSources(sources: readonly Source[]): string {
   if (sources.length === 0) return '';
   return element('section', { class: 'sources', 'aria-labelledby': TITLE_ID }, [
     element('h2', { id: TITLE_ID, class: 'sources-title', [TEXT_ATTRIBUTE]: TITLE_KEY }),
-    element('ul', { class: 'sources-list' }, sources.map(sourceItem)),
+    element('ol', { class: 'sources-list' }, sources.map(sourceItem)),
   ]).html;
 }

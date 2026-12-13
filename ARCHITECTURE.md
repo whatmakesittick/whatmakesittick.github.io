@@ -620,7 +620,8 @@ build and the runtime. A page is rendered in two steps:
    page's own language, so the HTML links every language version without scripts.
    On a catalogue page the grid itself is prerendered too (see "Catalogue").
    On an explainer page `{{sources}}` holds the "Sources" section that `vite/sources.ts`
-   renders from the explainer's `sources.json`, one link with its publisher per source, and
+   renders from the explainer's `sources.json`, a numbered list of links, each with its publisher
+   and the host it leads to, and
    nothing when the explainer has no such file. A source without a title, a publisher or an
    http(s) link, or a link listed twice, fails the build. `.github/workflows/sources.yml`
    checks every listed link each Monday with lychee and reports the dead ones in one issue,

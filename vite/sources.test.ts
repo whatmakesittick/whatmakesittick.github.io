@@ -41,20 +41,20 @@ describe('renderSources', () => {
     expect(renderSources([])).toBe('');
   });
 
-  it('renders a titled list with one escaped link per source', () => {
+  it('renders a titled list with one escaped link, its publisher and its host per source', () => {
     expect(renderSources([guideway, motor])).toBe(
       '<section class="sources" aria-labelledby="sources-title">' +
         '<h2 id="sources-title" class="sources-title" data-i18n="page.sources"></h2>' +
-        '<ul class="sources-list">' +
+        '<ol class="sources-list">' +
         '<li class="source">' +
         '<a class="source-title" href="http://www.smtdc.com/en/gycf3.html">Guideway &amp; track data</a>' +
-        '<span class="source-publisher">Shanghai Maglev Transportation Development</span>' +
+        '<span class="source-origin">Shanghai Maglev Transportation Development · smtdc.com</span>' +
         '</li>' +
         '<li class="source">' +
         '<a class="source-title" href="https://www.thyssenkrupp.com/motor?part=1&amp;view=&quot;side&quot;">Long stator linear motor</a>' +
-        '<span class="source-publisher">thyssenkrupp</span>' +
+        '<span class="source-origin">thyssenkrupp · thyssenkrupp.com</span>' +
         '</li>' +
-        '</ul>' +
+        '</ol>' +
         '</section>',
     );
   });
