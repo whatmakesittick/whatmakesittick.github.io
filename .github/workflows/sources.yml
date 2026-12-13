@@ -4,13 +4,17 @@ on:
   schedule:
     - cron: '0 6 * * 6'
   workflow_dispatch:
+  pull_request:
+    paths:
+      - explainers/*/sources.json
+      - .github/workflows/sources.yml
 
 permissions:
   contents: read
   issues: write
 
 concurrency:
-  group: sources
+  group: sources-${{ github.ref }}
   cancel-in-progress: true
 
 env:
@@ -25,7 +29,7 @@ jobs:
       - id: lychee
         uses: lycheeverse/lychee-action@v2
         with:
-          fail: false
+          fail: ${{ github.event_name == 'pull_request' }}
           output: ${{ env.REPORT }}
           args: >-
             --no-progress
@@ -35,7 +39,7 @@ jobs:
             --user-agent 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
             'explainers/*/sources.json'
       - name: Report the broken links in one open issue
-        if: steps.lychee.outputs.exit_code != 0
+        if: github.event_name != 'pull_request' && steps.lychee.outputs.exit_code != 0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
