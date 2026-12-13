@@ -623,7 +623,7 @@ build and the runtime. A page is rendered in two steps:
    renders from the explainer's `sources.json`, a numbered list of links, each with its publisher
    and the host it leads to. A missing file, a source without a title, a publisher or an
    http(s) link, or a link listed twice, fails the build. `.github/workflows/sources.yml`
-   checks every listed link each Monday with lychee and reports the dead ones in one issue,
+   checks every listed link each Friday and Saturday with lychee and reports the dead ones in one issue,
    "Broken source links"; a 403 or 429 counts as alive, since many publishers block scripts.
    The head's `{{languageRedirect}}` holds the inline language redirect on an English page
    (see "Translations") and nothing elsewhere. `{{analytics}}` holds the GoatCounter script
