@@ -1,10 +1,18 @@
-![What makes it tick](https://raw.githubusercontent.com/whatmakesittick/.github/main/brand/readme-hero.png)
+<a href="https://whatmakesittick.github.io/ge9x-turbofan/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset=".github/readme/hero-light.webp">
+    <img src=".github/readme/hero-light.webp" alt="The GE9X turbofan explainer: a 3D model of the engine with labelled parts and a time bar, and the text that walks through it on the right">
+  </picture>
+</a>
 
 # What makes it tick
 
 Interactive 3D explainers of how things work, all in one site. Each explainer
 takes a machine or a natural phenomenon apart, slows it down and lets you turn it
 around while the text walks through how it works. Eight languages.
+
+Live at https://whatmakesittick.github.io/
 
 ## Develop
 
@@ -27,6 +35,10 @@ the engine.
 `scripts/social-images.sh` renders the icons and the link preview cards from
 `scripts/cards/*.html`. It needs `rsvg-convert`, `pngquant`, `oxipng` and
 Playwright Chromium. Pass a card name, such as `engine`, to render only that one.
+
+`scripts/readme-hero.sh` renders the picture at the top of this file, once in the
+dark and once in the light scheme, into `.github/readme/`. It needs `cwebp`,
+Playwright Chromium and the site served on port 5180: `npm run dev -- --port 5180`.
 
 ## Add an explainer
 
