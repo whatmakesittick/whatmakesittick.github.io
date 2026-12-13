@@ -36,10 +36,6 @@ the engine.
 `scripts/cards/*.html`. It needs `rsvg-convert`, `pngquant`, `oxipng` and
 Playwright Chromium. Pass a card name, such as `engine`, to render only that one.
 
-`scripts/readme-hero.sh` renders the picture at the top of this file, once in the
-dark and once in the light scheme, into `.github/readme/`. It needs `cwebp`,
-Playwright Chromium and the site served on port 5180: `npm run dev -- --port 5180`.
-
 ## Add an explainer
 
 An explainer is a folder under `explainers/<slug>/`: an `explainer.json` with the
