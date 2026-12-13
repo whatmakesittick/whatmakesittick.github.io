@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Light sources for high-volume manufacturing EUV lithography: technology, performance, and power scaling",
+    "publisher": "Advanced Optical Technologies",
+    "url": "https://escholarship.org/uc/item/2nw3x8dm"
+  },
+  {
+    "title": "EUV Industrialization",
+    "publisher": "ASML, EUVL Workshop 2023",
+    "url": "https://euvlitho.com/2023/P62.pdf"
+  },
+  {
+    "title": "High NA EUV exposure tool",
+    "publisher": "ASML, EUVL Workshop 2023",
+    "url": "https://euvlitho.com/2023/P1.pdf"
+  },
+  {
+    "title": "Optics for EUV Lithography",
+    "publisher": "Zeiss, EUVL Workshop 2018",
+    "url": "https://www.euvlitho.com/2018/P22.pdf"
+  },
+  {
+    "title": "High NA EUV optics",
+    "publisher": "Zeiss and ASML, EUVL Workshop 2021",
+    "url": "https://euvlitho.com/2021/P52.pdf"
+  },
+  {
+    "title": "Light of the future: EUV lithography by ZEISS SMT",
+    "publisher": "Zeiss SMT",
+    "url": "https://www.zeiss.com/semiconductor-manufacturing-technology/smt-magazine/so-does-euv-lithography-work.html"
+  },
+  {
+    "title": "TWINSCAN NXE:3800E – EUV lithography systems",
+    "publisher": "ASML",
+    "url": "https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe-3800e"
+  },
+  {
+    "title": "TWINSCAN EXE:5000 - EUV lithography systems",
+    "publisher": "ASML",
+    "url": "https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5000"
+  },
+  {
+    "title": "Lenses & mirrors - Lithography principles",
+    "publisher": "ASML",
+    "url": "https://www.asml.com/technology/lithography-principles/lenses-and-mirrors"
+  },
+  {
+    "title": "Mechanics & mechatronics - Lithography principles",
+    "publisher": "ASML",
+    "url": "https://asml.com/technology/lithography-principles/mechanics-and-mechatronics"
+  },
+  {
+    "title": "Filter Transmission",
+    "publisher": "Center for X-Ray Optics, Lawrence Berkeley National Laboratory",
+    "url": "https://henke.lbl.gov/optical_constants/filter2.html"
+  },
+  {
+    "title": "EUV drive laser",
+    "publisher": "TRUMPF",
+    "url": "https://www.trumpf.com/en_US/products/lasers/euv-drive-laser"
+  }
+]
