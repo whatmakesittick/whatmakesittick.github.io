@@ -222,8 +222,30 @@ export function installStage(layout: StageLayout): void {
     );
   };
 
+  const carried = (pose: Pose, from: Pose, to: Pose): Pose => {
+    const before = orbitOf(from);
+    const after = orbitOf(to);
+    const orbit = orbitOf(pose);
+    const swing = after.azimuth - before.azimuth;
+    const x = pose.target.x - from.target.x;
+    const z = pose.target.z - from.target.z;
+    return poseOf(
+      {
+        radius: (orbit.radius * after.radius) / before.radius,
+        polar: Math.max(MIN_POLAR, orbit.polar + after.polar - before.polar),
+        azimuth: orbit.azimuth + swing,
+      },
+      {
+        x: to.target.x + x * Math.cos(swing) + z * Math.sin(swing),
+        y: to.target.y + pose.target.y - from.target.y,
+        z: to.target.z + z * Math.cos(swing) - x * Math.sin(swing),
+      },
+    );
+  };
+
   let previous = currentPose();
   let base = currentPose();
+  let placed = currentPose();
 
   window.wmitVideo = {
     beginShot(setup) {
@@ -235,12 +257,14 @@ export function installStage(layout: StageLayout): void {
         action(...args);
       }
       state().setView(setup.view);
+      if (setup.phase) state().setPhase(setup.phase[0]);
       state().resetCamera();
       if (setup.highlight) highlighter.setHighlight(setup.highlight);
       rig.update(SETTLE_SECONDS);
       rig.setDistanceLimits(FREE_DISTANCE);
       base = currentPose();
       rig.jumpTo(previous);
+      placed = currentPose();
       if (setup.phase) state().pause();
       if (setup.speed !== undefined) {
         state().setSpeed(setup.speed);
@@ -249,7 +273,11 @@ export function installStage(layout: StageLayout): void {
       showTitle(setup.title);
     },
     apply(frame) {
+      const followed = currentPose();
+      base = carried(base, placed, followed);
+      previous = carried(previous, placed, followed);
       rig.jumpTo(blended(previous, drifted(base, frame), frame.blend));
+      placed = currentPose();
       if (frame.phase !== null) state().setPhase(frame.phase);
       showCaption(frame.caption);
       director.shell.invalidate();
