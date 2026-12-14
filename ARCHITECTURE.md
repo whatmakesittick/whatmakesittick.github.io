@@ -629,7 +629,7 @@ build and the runtime. A page is rendered in two steps:
    `.lycheeignore` lists the hosts that refuse the connection from GitHub's servers.
    That check shows only that a server answers. `node e2e/tools/sources.ts <out dir> [slug]...`
    opens each link in Chromium as a reader would, saves a screenshot of the page, and names the
-   links that fail, show an error status or a bot check, take over 10 s, hold little text or
+   links that fail, show an error status, take over 10 s, hold little text or
    carry another title.
    The head's `{{languageRedirect}}` holds the inline language redirect on an English page
    (see "Translations") and nothing elsewhere. `{{analytics}}` holds the GoatCounter script
