@@ -27,6 +27,10 @@ export function smoothstep(value: number, start = 0, end = 1): number {
   return share * share * (3 - 2 * share);
 }
 
+export function easeInOutCubic(share: number): number {
+  return share < 0.5 ? 4 * share * share * share : 1 - Math.pow(-2 * share + 2, 3) / 2;
+}
+
 export function wrapInto(value: number, period: number): number {
   return ((value % period) + period) % period;
 }
