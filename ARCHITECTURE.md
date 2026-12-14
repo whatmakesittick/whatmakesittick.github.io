@@ -627,6 +627,10 @@ build and the runtime. A page is rendered in two steps:
    "Broken source links"; on a pull request that changes the workflow or `.lycheeignore` it fails
    the check instead. A 403 or 429 counts as alive, since many publishers block scripts, and
    `.lycheeignore` lists the hosts that refuse the connection from GitHub's servers.
+   That check shows only that a server answers. `node e2e/tools/sources.ts <out dir> [slug]...`
+   opens each link in Chromium as a reader would, saves a screenshot of the page, and names the
+   links that fail, show an error status, take over 10 s, hold little text or
+   carry another title.
    The head's `{{languageRedirect}}` holds the inline language redirect on an English page
    (see "Translations") and nothing elsewhere. `{{analytics}}` holds the GoatCounter script
    tag built by `analyticsTag` in `vite/head.ts` from `ANALYTICS` in `vite/site.ts`; the 404
