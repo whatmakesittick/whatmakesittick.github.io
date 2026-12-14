@@ -1,0 +1,45 @@
+{
+  "slug": "<slug>",
+  "format": "short",
+  "language": "en",
+  "voice": {
+    "provider": "elevenlabs",
+    "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+    "model": "eleven_v3"
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "preset": "<preset that shows the whole subject>",
+      "speed": "<speed at which the motion reads>",
+      "title": "<the hook in a few words>",
+      "say": "<the hook, then what the Short will show>",
+      "camera": {
+        "orbit": [-20, 14],
+        "zoom": [1.1, 1.2]
+      }
+    },
+    {
+      "id": "<one word for this step>",
+      "preset": "<preset that shows this step>",
+      "move": 0.9,
+      "phase": ["<where the step starts>", "<where it ends>"],
+      "say": "<what the picture shows now>",
+      "camera": {
+        "zoom": [1, 1.06]
+      }
+    },
+    {
+      "id": "payoff",
+      "preset": "<preset that shows the answer>",
+      "move": 0.9,
+      "speed": "<speed at which the motion reads>",
+      "title": "Try it yourself: whatmakesittick.github.io",
+      "say": "<the line that pays off the hook>",
+      "camera": {
+        "orbit": [-30, 20],
+        "zoom": [1.1, 1.2]
+      }
+    }
+  ]
+}
