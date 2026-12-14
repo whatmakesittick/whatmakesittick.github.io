@@ -119,8 +119,23 @@ function synthesize(text: string, voice: Voice, take: Take): Promise<void> {
   return voice.provider === 'say' ? say(text, voice, take) : elevenlabs(text, voice, take);
 }
 
-function takeFor(text: string, voice: Voice, cacheDir: string): Take {
-  const key = createHash('sha256').update(JSON.stringify({ voice, text })).digest('hex');
+function spokenWith(voice: Voice): Record<string, unknown> {
+  if (voice.provider === 'say') {
+    return { provider: voice.provider, name: voice.name, rate: voice.rate };
+  }
+  return {
+    provider: voice.provider,
+    voiceId: voice.voiceId,
+    model: voice.model,
+    speed: voice.speed,
+    languageCode: voice.languageCode,
+  };
+}
+
+export function takeFor(text: string, voice: Voice, cacheDir: string): Take {
+  const key = createHash('sha256')
+    .update(JSON.stringify({ voice: spokenWith(voice), text }))
+    .digest('hex');
   const stem = `${cacheDir}/${key.slice(0, 16)}`;
   return { audio: `${stem}.${EXTENSIONS[voice.provider]}`, words: `${stem}.json` };
 }

@@ -1,3 +1,4 @@
+import { MILLISECONDS_PER_SECOND } from './storyboard.ts';
 import type { Cue, Storyboard, Word } from './storyboard.ts';
 
 const MAX_CAPTION_CHARACTERS = 84;
@@ -6,7 +7,6 @@ const MAX_PHRASE_CHARACTERS = 18;
 export const PHRASE_END = /[.,:;!?]$/;
 const SECONDS_PER_MINUTE = 60;
 const MINUTES_PER_HOUR = 60;
-const MILLISECONDS_PER_SECOND = 1000;
 
 function pad(value: number, width: number): string {
   return String(value).padStart(width, '0');

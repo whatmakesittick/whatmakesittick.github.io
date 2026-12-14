@@ -9,6 +9,19 @@ export interface Pose {
   target: Point;
 }
 
+export interface DirectedState {
+  preset: string;
+  phase: number;
+  view: Readonly<Record<string, boolean>>;
+  applyPreset(id: string): void;
+  setView(view: Record<string, boolean>): void;
+  setPhase(phase: number): void;
+  resetCamera(): void;
+  setSpeed(speed: number): void;
+  play(): void;
+  pause(): void;
+}
+
 export interface Director {
   shell: {
     rig: {
@@ -21,7 +34,7 @@ export interface Director {
     highlighter: { setHighlight(parts: readonly string[]): void };
     invalidate(): void;
   };
-  store: { getState(): unknown };
+  store: { getState(): DirectedState };
 }
 
 declare global {

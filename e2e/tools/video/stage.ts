@@ -21,7 +21,7 @@ interface VideoStage {
 
 declare global {
   interface Window {
-    wmitVideo?: VideoStage;
+    wmitVideo: VideoStage;
   }
 }
 
@@ -31,17 +31,6 @@ export function installStage(layout: StageLayout): void {
     polar: number;
     azimuth: number;
   }
-  type State = Record<string, unknown> & {
-    preset: string;
-    applyPreset(id: string): void;
-    setView(view: Record<string, boolean>): void;
-    setPhase(phase: number): void;
-    resetCamera(): void;
-    setSpeed(speed: number): void;
-    play(): void;
-    pause(): void;
-  };
-
   const SETTLE_SECONDS = 10;
   const STATUS_GAP = 11;
   const OUTLINE_EM = 0.085;
@@ -49,11 +38,13 @@ export function installStage(layout: StageLayout): void {
   const FREE_DISTANCE = { min: 1e-3, max: 1e6 };
   const MIN_POLAR = 1e-3;
   const RADIANS = Math.PI / 180;
+  const START_PHASE = 0;
 
   const director = window.wmitDirector;
   if (!director) throw new Error('the page has no director, is this the dev server?');
   const { rig, highlighter } = director.shell;
-  const state = () => director.store.getState() as State;
+  const state = () => director.store.getState();
+  const pageView = { ...state().view };
 
   const pending = new Map<number, FrameRequestCallback>();
   let nextHandle = 1;
@@ -246,13 +237,20 @@ export function installStage(layout: StageLayout): void {
   let previous = currentPose();
   let base = currentPose();
   let placed = currentPose();
+  state().setPhase(START_PHASE);
 
   window.wmitVideo = {
     beginShot(setup) {
       previous = currentPose();
-      if (setup.preset && setup.preset !== state().preset) state().applyPreset(setup.preset);
+      const unknownView = Object.keys(setup.view).find((key) => !(key in pageView));
+      if (unknownView) throw new Error(`the explainer has no view "${unknownView}"`);
+      const { preset, phase } = state();
+      state().setView(pageView);
+      state().applyPreset(setup.preset ?? preset);
+      if (setup.preset === undefined || setup.preset === preset) state().setPhase(phase);
+      const actions: Record<string, unknown> = { ...state() };
       for (const [name, ...args] of setup.calls) {
-        const action = state()[name];
+        const action = actions[name];
         if (typeof action !== 'function') throw new Error(`the store has no action "${name}"`);
         action(...args);
       }

@@ -34,6 +34,28 @@ describe('parseScript', () => {
     expect(() => script([{ id: 'open' }])).toThrow('needs seconds or a line');
   });
 
+  it('rejects a shot that both scrubs and plays', () => {
+    expect(() => script([{ id: 'open', seconds: 1, phase: [0, 90], speed: 30 }])).toThrow(
+      'a phase and a speed',
+    );
+  });
+
+  it('rejects a shot that would inherit the highlight of the shot before', () => {
+    const lit = { id: 'lit', seconds: 1, preset: 'strokes', highlight: ['piston'] };
+    expect(() => script([lit, { id: 'next', seconds: 1, preset: 'strokes' }])).toThrow(
+      'give it a highlight too',
+    );
+    expect(() => script([lit, { id: 'next', seconds: 1 }])).toThrow('give it a highlight too');
+  });
+
+  it('lets the highlight change with the preset or be given again', () => {
+    const lit = { id: 'lit', seconds: 1, preset: 'strokes', highlight: ['piston'] };
+    expect(() => script([lit, { id: 'next', seconds: 1, preset: 'crank' }])).not.toThrow();
+    expect(() =>
+      script([lit, { id: 'next', seconds: 1, preset: 'strokes', highlight: [] }]),
+    ).not.toThrow();
+  });
+
   it('rejects a language the site does not ship', () => {
     expect(() => parseScript({ slug: 'engine', language: 'xx', shots: [] })).toThrow();
   });

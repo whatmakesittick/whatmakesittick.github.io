@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { DEFAULT_LANGUAGE, LANGUAGE_CODES } from '../../../src/core/i18n/languages.ts';
 import { easeInOutCubic, lerp } from '../../../src/core/math.ts';
 
+export const MILLISECONDS_PER_SECOND = 1000;
 const NO_DRIFT = 0;
 const NO_ZOOM = 1;
 
@@ -16,7 +17,7 @@ export interface Layout {
   width: number;
   height: number;
   scale: number;
-  hidden: string;
+  hidden: string[];
   safe: Insets;
   captions: Insets | null;
   lead: number;
@@ -28,7 +29,7 @@ const FORMATS = {
     width: 1920,
     height: 1080,
     scale: 1,
-    hidden: '.stage-expand, [data-dock]',
+    hidden: ['.stage-expand', '[data-dock]'],
     safe: { top: 0, right: 0, bottom: 0, left: 0 },
     captions: null,
     lead: 0.3,
@@ -38,7 +39,7 @@ const FORMATS = {
     width: 540,
     height: 960,
     scale: 2,
-    hidden: '.stage-expand, [data-dock], [data-gauge]',
+    hidden: ['.stage-expand', '[data-dock]', '[data-gauge]'],
     safe: { top: 130, right: 0, bottom: 350, left: 0 },
     captions: { top: 655, right: 56, bottom: 185, left: 56 },
     lead: 0.12,
@@ -146,6 +147,18 @@ export function parseScript(source: unknown): Script {
   if (repeated) throw new Error(`shot id "${repeated}" is used twice`);
   const untimed = script.shots.find((shot) => shot.seconds === undefined && !shot.say);
   if (untimed) throw new Error(`shot "${untimed.id}" needs seconds or a line to say`);
+  const torn = script.shots.find((shot) => shot.phase && shot.speed !== undefined);
+  if (torn) throw new Error(`shot "${torn.id}" has a phase and a speed, give it one of them`);
+  const inherited = script.shots.find((shot, index) => {
+    const before = script.shots[index - 1];
+    const samePreset = shot.preset === undefined || shot.preset === before?.preset;
+    return before?.highlight !== undefined && samePreset && shot.highlight === undefined;
+  });
+  if (inherited) {
+    throw new Error(
+      `shot "${inherited.id}" keeps the preset of a shot that changed the highlight, give it a highlight too`,
+    );
+  }
   return script;
 }
 

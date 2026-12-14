@@ -1,7 +1,7 @@
 import { ffmpeg, SAMPLE_RATE } from './ffmpeg.ts';
+import { MILLISECONDS_PER_SECOND } from './storyboard.ts';
 import type { Cue } from './storyboard.ts';
 
-const MILLISECONDS_PER_SECOND = 1000;
 const AUDIO_BITRATE = '192k';
 
 export async function addSoundtrack(

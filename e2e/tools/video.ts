@@ -10,7 +10,14 @@ import { startEncoder } from './video/encoder.ts';
 import { narrate } from './video/narration.ts';
 import { addSoundtrack } from './video/soundtrack.ts';
 import { installStage } from './video/stage.ts';
-import { cameraState, cuesOf, parseScript, timeShots, totalFrames } from './video/storyboard.ts';
+import {
+  cameraState,
+  cuesOf,
+  MILLISECONDS_PER_SECOND,
+  parseScript,
+  timeShots,
+  totalFrames,
+} from './video/storyboard.ts';
 import type { Layout, Storyboard } from './video/storyboard.ts';
 
 const DEV_PORT = process.env.QA_PORT ?? '5180';
@@ -20,7 +27,6 @@ const BROWSER_FLAGS = [
   '--enable-gpu',
   '--disable-frame-rate-limit',
 ];
-const MILLISECONDS_PER_SECOND = 1000;
 const WARM_UP_MS = 3000;
 const DRAIN_MS = 1000;
 const FINAL = { fps: 60, shrink: 1, quality: 16, preset: 'slow', image: 'png' } as const;
@@ -29,6 +35,8 @@ const SCHEME = 'dark';
 const PROGRESS_EVERY = 120;
 const VOICE_FOLDER = 'voice';
 const VIDEO_SUFFIX = '.mp4';
+const SCENE_SELECTOR = '#scene';
+const EXPAND_SELECTOR = '[data-control="expand"]';
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
@@ -44,7 +52,15 @@ function stageCss({ hidden, safe }: Layout): string {
   const insets = Object.entries(safe)
     .filter(([, inset]) => inset > 0)
     .map(([side, inset]) => `--scene-safe-${side}: ${inset}px !important;`);
-  return `${hidden} { display: none !important } #scene { ${insets.join(' ')} }`;
+  return `${hidden.join(', ')} { display: none !important } ${SCENE_SELECTOR} { ${insets.join(' ')} }`;
+}
+
+async function requireOnPage(page: Page, selectors: readonly string[]): Promise<void> {
+  const missing = await page.evaluate(
+    (wanted) => wanted.filter((selector) => !document.querySelector(selector)),
+    selectors,
+  );
+  if (missing.length > 0) throw new Error(`the page has no ${missing.join(', ')}`);
 }
 
 async function openStage(page: Page, storyboard: Storyboard): Promise<void> {
@@ -58,7 +74,8 @@ async function openStage(page: Page, storyboard: Storyboard): Promise<void> {
   });
   await page.waitForFunction(() => window.wmitDirector !== undefined);
   await page.evaluate(() => document.fonts.ready);
-  await page.locator('[data-control="expand"]').click();
+  await requireOnPage(page, [...layout.hidden, SCENE_SELECTOR, EXPAND_SELECTOR]);
+  await page.locator(EXPAND_SELECTOR).click();
   await page.addStyleTag({ content: stageCss(layout) });
   await page.waitForTimeout(WARM_UP_MS);
   await page.clock.pauseAt(Date.now() + DRAIN_MS);
@@ -81,49 +98,66 @@ const cues = cuesOf(storyboard);
 const silentFile = outFile.replace(VIDEO_SUFFIX, `.silent${VIDEO_SUFFIX}`);
 const frameMilliseconds = MILLISECONDS_PER_SECOND / fps;
 
-const { width, height, scale } = storyboard.layout;
 const phrases = phrasesOf(cues);
-const browser = await chromium.launch({ args: BROWSER_FLAGS });
-const page = await browser.newPage({
-  viewport: { width, height },
-  deviceScaleFactor: scale,
-  colorScheme: SCHEME,
-});
-page.on('pageerror', (error) => console.error('pageerror', error.message));
-await openStage(page, storyboard);
-const cdp = await page.context().newCDPSession(page);
-const encoder = startEncoder({
-  outFile: silentFile,
-  fps,
-  width: Math.round(width * scale * shrink),
-  height: Math.round(height * scale * shrink),
-  quality,
-  preset,
-});
-
 const total = totalFrames(storyboard);
-const started = Date.now();
-let done = 0;
-for (const shot of storyboard.shots) {
-  await page.evaluate((setup) => window.wmitVideo?.beginShot(setup), shot);
-  for (let index = 0; index < shot.frames; index += 1) {
-    const frame = {
-      ...cameraState(shot, index, fps),
-      caption: captionAt(phrases, shot.start + index / fps),
-    };
-    await page.evaluate((state) => window.wmitVideo?.apply(state), frame);
-    await page.clock.runFor(frameMilliseconds);
-    await page.evaluate((step) => window.wmitVideo?.flush(step), frameMilliseconds);
-    await encoder.write(await capture(cdp, storyboard.layout));
-    done += 1;
-    if (done % PROGRESS_EVERY === 0) {
-      const rate = (Date.now() - started) / done;
-      console.log(`${done}/${total} frames, ${Math.round(rate)} ms each, shot ${shot.id}`);
+
+async function record(page: Page, pageErrors: readonly Error[]): Promise<void> {
+  const { width, height, scale } = storyboard.layout;
+  const cdp = await page.context().newCDPSession(page);
+  const encoder = startEncoder({
+    outFile: silentFile,
+    fps,
+    width: Math.round(width * scale * shrink),
+    height: Math.round(height * scale * shrink),
+    quality,
+    preset,
+  });
+  const started = Date.now();
+  let done = 0;
+  try {
+    for (const shot of storyboard.shots) {
+      await page.evaluate((setup) => window.wmitVideo.beginShot(setup), shot);
+      for (let index = 0; index < shot.frames; index += 1) {
+        const frame = {
+          ...cameraState(shot, index, fps),
+          caption: captionAt(phrases, shot.start + index / fps),
+        };
+        await page.evaluate((state) => window.wmitVideo.apply(state), frame);
+        await page.clock.runFor(frameMilliseconds);
+        await page.evaluate((step) => window.wmitVideo.flush(step), frameMilliseconds);
+        const [failure] = pageErrors;
+        if (failure) throw new Error(`the page failed in shot ${shot.id}: ${failure.message}`);
+        await encoder.write(await capture(cdp, storyboard.layout));
+        done += 1;
+        if (done % PROGRESS_EVERY === 0) {
+          const rate = (Date.now() - started) / done;
+          console.log(`${done}/${total} frames, ${Math.round(rate)} ms each, shot ${shot.id}`);
+        }
+      }
     }
+    await encoder.finish();
+  } catch (error) {
+    await encoder.abort();
+    rmSync(silentFile, { force: true });
+    throw error;
   }
 }
-await encoder.finish();
-await browser.close();
+
+const browser = await chromium.launch({ args: BROWSER_FLAGS });
+try {
+  const { width, height, scale } = storyboard.layout;
+  const page = await browser.newPage({
+    viewport: { width, height },
+    deviceScaleFactor: scale,
+    colorScheme: SCHEME,
+  });
+  const pageErrors: Error[] = [];
+  page.on('pageerror', (error) => pageErrors.push(error));
+  await openStage(page, storyboard);
+  await record(page, pageErrors);
+} finally {
+  await browser.close();
+}
 if (cues.length > 0) {
   await addSoundtrack(silentFile, cues, outFile);
   rmSync(silentFile);

@@ -73,4 +73,6 @@ A shot:
 | `view`, `highlight`  | View toggles and highlighted parts that differ from the preset                                                                 |
 | `chapter`            | Landscape only: starts a chapter in the `.chapters.txt` list                                                                   |
 
+Every shot starts from its preset's own view, so a `view` lasts for that shot only. A `highlight` stays until the preset changes: the next shot on the same preset needs its own. What `calls` change stays for the rest of the video. A shot that plays carries on from where the shot before left the timeline, and the first one starts at zero.
+
 `rise` moves the aim up by that share of the camera distance, which moves the subject down in the frame. In a Short a preset frames its subject into the upper part, with the chip under it, the captions under the chip, and the bottom strip clear for the app's own title and buttons. In a landscape video the page looks as it does on a desktop screen. The measurements are in `FORMATS` in `e2e/tools/video/storyboard.ts`.

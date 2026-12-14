@@ -14,6 +14,7 @@ interface EncoderOptions {
 interface Encoder {
   write(frame: Buffer): Promise<void>;
   finish(): Promise<void>;
+  abort(): Promise<void>;
 }
 
 export function startEncoder(options: EncoderOptions): Encoder {
@@ -58,6 +59,11 @@ export function startEncoder(options: EncoderOptions): Encoder {
       ffmpeg.stdin.end();
       const [code] = await closed;
       if (code !== 0) throw new Error(`ffmpeg exited with ${code}`);
+    },
+    async abort() {
+      ffmpeg.stdin.destroy();
+      ffmpeg.kill('SIGKILL');
+      await closed;
     },
   };
 }
