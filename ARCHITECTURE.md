@@ -889,16 +889,12 @@ hand, from the Smoke test workflow, and keeps the report when it fails.
 ## Video
 
 `node e2e/tools/video.ts <storyboard.json> <out.mp4> [--draft]` renders an explainer into a
-narrated video, a vertical Short or a landscape one; the `explainer-short` skill in
-`.claude/skills/` describes the storyboard and the steps. The tool drives the page through
-`window.wmitDirector`, the scene shell and the store, which `mountExplainer` exposes in the dev
-server only; the production build drops it, so the tool runs against `npx vite`.
-`src/core/scene/director.ts` declares the part of the shell the tool relies on, so a change to
-that part fails the type check. It installs Playwright's clock, replaces `requestAnimationFrame` with a queue
-and steps both one frame at a time, steps the page's CSS animations by the same amount, and pipes
-each screenshot to `ffmpeg`, so the timing and the framing of a render do not depend on how
-fast the scene draws. The pure parts (timing, camera drift, captions, word timing) live in
-`e2e/tools/video/` with unit tests.
+narrated video; the `explainer-short` skill in `.claude/skills/` describes the storyboard and
+the steps.
+
+The tool drives the page through `window.wmitDirector`, which `src/core/scene/director.ts` sets
+in the dev server only, so it runs against `npx vite`. That file declares the part of the scene
+shell the tool uses: changing that part fails the type check.
 
 ## Embed
 
