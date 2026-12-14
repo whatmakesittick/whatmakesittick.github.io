@@ -13,7 +13,7 @@
       "preset": "<preset that shows the whole subject>",
       "speed": "<speed at which the motion reads>",
       "title": "<the hook in a few words>",
-      "say": "<the hook, then what the Short will show>",
+      "say": "<the hook, then what the video will show>",
       "camera": {
         "orbit": [-20, 14],
         "zoom": [1.1, 1.2]

@@ -889,7 +889,7 @@ hand, from the Smoke test workflow, and keeps the report when it fails.
 ## Video
 
 `node e2e/tools/video.ts <storyboard.json> <out.mp4> [--draft]` renders an explainer into a
-narrated video; the `explainer-short` skill in `.claude/skills/` describes the storyboard and
+narrated video; the `explainer-video` skill in `.claude/skills/` describes the storyboard and
 the steps.
 
 The tool drives the page through `window.wmitDirector`, which `src/core/scene/director.ts` sets
