@@ -4,6 +4,7 @@ import type { Explainer, ExplainerStore, Playback } from './explainer';
 import { initI18n, shippedLanguages } from './i18n';
 import type { LocaleLoaders } from './i18n';
 import { runPaced, yieldToMain } from './scene/pacing';
+import { exposeDirector } from './scene/director';
 import { createSceneHost } from './scene/shell';
 import { activeScheme } from './theme';
 import { mountActions } from './ui/actions';
@@ -48,6 +49,7 @@ async function mountScene<S extends Playback>(
     throw error;
   }
   host.start(store);
+  if (import.meta.env.DEV) exposeDirector(host.shell, store);
   return () => {
     unmount();
     host.dispose();

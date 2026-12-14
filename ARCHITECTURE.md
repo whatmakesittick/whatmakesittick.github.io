@@ -886,6 +886,16 @@ fails on page or console errors, untranslated copy, overflow, empty readouts, la
 over the dock or broken cards. A run takes about three minutes; CI runs it only by
 hand, from the Smoke test workflow, and keeps the report when it fails.
 
+## Video
+
+`node e2e/tools/video.ts <storyboard.json> <out.mp4> [--draft]` renders an explainer into a
+narrated video; the `explainer-video` skill in `.claude/skills/` describes the storyboard and
+the steps.
+
+The tool drives the page through `window.wmitDirector`, which `src/core/scene/director.ts` sets
+in the dev server only, so it runs against `npx vite`. That file declares the part of the scene
+shell the tool uses: changing that part fails the type check.
+
 ## Embed
 
 The site build also emits every explainer as an ES module, `/embed/v1/<slug>.js`, for pages

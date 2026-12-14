@@ -1,11 +1,8 @@
 import { Spherical, Vector3 } from 'three';
 import type { Quaternion } from 'three';
+import { easeInOutCubic } from '../math';
 import { CAMERA_TWEEN_SECONDS } from './constants';
 import type { CameraPose } from './frameBox';
-
-function easeInOutCubic(t: number): number {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-}
 
 function shortestAngle(from: number, to: number): number {
   const delta = to - from;
