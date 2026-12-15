@@ -3,7 +3,7 @@ import type { PresetId } from '../ids';
 import { MOMENTS, RUN_STARTS } from '../model';
 import { createStarshipCatchStore } from '../state';
 import { CHAPTER_ACTIONS, settledPhase } from './actions';
-import { IN_FRAME_STARTS, STARSHIP_CATCH_CHOICES } from './dock';
+import { CLOSE_STARTS, STARSHIP_CATCH_CHOICES, WIDE_STARTS } from './dock';
 
 const [vehicleChoice] = STARSHIP_CATCH_CHOICES;
 const GAP_PHASE = 69.5;
@@ -48,12 +48,20 @@ describe('starship catch actions and dock', () => {
     FIXED_VIEW_PRESETS.forEach((preset) => {
       const store = pausedIn(preset);
       vehicleChoice.apply(store.getState(), 'ship');
-      expect(store.getState().phase, preset).toBe(IN_FRAME_STARTS.ship);
+      expect(store.getState().phase, preset).toBe(WIDE_STARTS.ship);
       expect(vehicleChoice.select(store.getState())).toBe('ship');
       act(store, 'vehicle', 'booster');
-      expect(store.getState(), preset).toMatchObject({ phase: IN_FRAME_STARTS.booster });
+      expect(store.getState(), preset).toMatchObject({ phase: WIDE_STARTS.booster });
       expect(vehicleChoice.select(store.getState())).toBe('booster');
     });
+  });
+
+  it('seeks to where each vehicle comes into the catch close-up', () => {
+    const store = pausedIn('weight');
+    vehicleChoice.apply(store.getState(), 'ship');
+    expect(store.getState().phase).toBe(CLOSE_STARTS.ship);
+    vehicleChoice.apply(store.getState(), 'booster');
+    expect(store.getState().phase).toBe(CLOSE_STARTS.booster);
   });
 
   it('starts a run from the chapter chip', () => {

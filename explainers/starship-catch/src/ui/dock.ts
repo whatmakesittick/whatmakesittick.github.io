@@ -15,17 +15,24 @@ const ARMS_ICON =
 const LABELS_ICON =
   '<path d="M3.5 11.5V4.5a1 1 0 0 1 1-1h7l9 9-8 8Z" /><circle cx="8" cy="8" r="1.6" />';
 
-const FIXED_CAMERAS: readonly CameraView[] = ['towerWide', 'armsWide'];
+type RunStarts = Readonly<Record<VehicleId, number>>;
 
-export const IN_FRAME_STARTS: Readonly<Record<VehicleId, number>> = { booster: 44, ship: 87.5 };
+export const WIDE_STARTS: RunStarts = { booster: 44, ship: 87.5 };
+export const CLOSE_STARTS: RunStarts = { booster: 48.5, ship: 93 };
+
+const IN_FRAME_STARTS: Readonly<Partial<Record<CameraView, RunStarts>>> = {
+  towerWide: WIDE_STARTS,
+  armsWide: WIDE_STARTS,
+  catchClose: CLOSE_STARTS,
+};
 
 export function vehicleOf(state: StarshipCatchStoreState): string {
   return vehicleAt(state.phase);
 }
 
 function runStart(preset: PresetId, vehicle: VehicleId): number {
-  const fixed = FIXED_CAMERAS.includes(PRESETS[preset].camera);
-  return fixed ? IN_FRAME_STARTS[vehicle] : RUN_STARTS[vehicle];
+  const starts = IN_FRAME_STARTS[PRESETS[preset].camera] ?? RUN_STARTS;
+  return starts[vehicle];
 }
 
 export function applyVehicleChoice(state: StarshipCatchStoreState, value: string): void {
