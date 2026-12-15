@@ -8,8 +8,8 @@ export const SCENE_LIMITS = {
   cameraMaxDistance: 400,
   maxPolarAngle: toRadians(150),
   floorMargin: 0.5,
-  fogNear: 250,
-  fogFar: 1600,
+  fogNear: 90,
+  fogFar: 1400,
 } as const;
 
 export const UNDIMMED_PARTS: readonly PartId[] = ['gorge', 'takeOffPad', 'landingPlatform', 'wake'];
