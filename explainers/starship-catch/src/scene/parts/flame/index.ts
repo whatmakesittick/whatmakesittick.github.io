@@ -1,5 +1,6 @@
 import { PointLight } from 'three';
 import type { Object3D } from 'three';
+import { lerp, smoothstep } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
 import type { AssemblyState, PartId } from '../../../ids';
 import { THEME } from '../../../theme';
@@ -58,7 +59,11 @@ class Flame implements SceneUnit {
     const [x, y, z] = jet.root;
     const drop = Math.min(LIGHTS.plume.drop, jet.gap / 2);
     plume.position.set(x + Math.sin(jet.tilt) * drop, y - Math.cos(jet.tilt) * drop, z);
-    plume.intensity = burning ? LIGHTS.plume.intensity * jet.thrust ** LIGHTS.plume.power : 0;
+    const [close, open] = LIGHTS.plume.nearGap;
+    const near = lerp(LIGHTS.plume.nearShare, 1, smoothstep(jet.gap, close, open));
+    plume.intensity = burning
+      ? LIGHTS.plume.intensity * jet.thrust ** LIGHTS.plume.power * near
+      : 0;
     impact.position.set(jet.hit[0], jet.hit[1] + LIGHTS.impact.rise, jet.hit[2]);
     impact.intensity = burning ? LIGHTS.impact.intensity * jet.strength : 0;
   }

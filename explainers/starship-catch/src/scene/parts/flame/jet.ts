@@ -55,7 +55,7 @@ export function readJet(vehicle: VehicleReading): Jet {
   const hitY = surfaceHeightAt(hitX, root[2]);
   const reach = flameReach(thrust);
   const share = Math.min(1, thrust / DUST.jetEngines) ** SHARE_POWER;
-  const near = Number.isFinite(along) ? clamp(1 - gap / DUST.reach, 0, 1) : 0;
+  const near = Number.isFinite(along) ? clamp(1 - gap / DUST.reach, 0, 1) ** DUST.nearPower : 0;
   const [slow, fast] = FLAME.pushSpeed;
   return {
     thrust,

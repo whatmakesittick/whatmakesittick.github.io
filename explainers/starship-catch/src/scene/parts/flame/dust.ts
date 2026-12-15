@@ -4,6 +4,7 @@ import { lerp, smoothstep } from '@core/math';
 import { THEME } from '../../../theme';
 import { instancedOf } from '../context';
 import type { PartContext } from '../context';
+import { MOUNT_LOOK } from '../../constants';
 import { DUST, RENDER_ORDER, WISPS } from './constants';
 import type { Jet } from './jet';
 import { glowMaterial } from './materials';
@@ -23,8 +24,8 @@ interface Puff {
 
 const VEC4 = 4;
 const SOURCE_FIELDS = 4;
-const FADE_IN = 0.12;
-const FADE_POWER = 1.5;
+const FADE_IN = 0.08;
+const FADE_POWER = 0.8;
 const SCALE_JITTER = [0.7, 1.3] as const;
 const WARM_GAIN = 2.2;
 const FLAME_TONE = new Color(THEME.flame).multiplyScalar(WARM_GAIN);
@@ -43,6 +44,11 @@ function write(
   array[offset + 1] = y;
   array[offset + 2] = z;
   array[offset + 3] = w;
+}
+
+function deckHeight(x: number, z: number): number {
+  const beyond = Math.max(Math.abs(x), Math.abs(z)) - MOUNT_LOOK.deckHalf;
+  return MOUNT_LOOK.deckTop * (1 - smoothstep(beyond, 0, DUST.fallRun));
 }
 
 function seeded(index: number, salt: number): number {
@@ -158,16 +164,15 @@ export class Dust {
     const strength = this.source(age, 3);
     if (strength <= DUST.shown) return this.hide(offset);
     const radius = kind.start + kind.reach * Math.sqrt(strength) * (1 - Math.exp(-age * kind.rate));
-    const size = lerp(kind.size[0], kind.size[1], Math.sqrt(share)) * puff.scale;
-    write(
-      this.place,
-      offset,
-      this.source(age, 0) + puff.cos * radius,
-      this.source(age, 1) + size * kind.lift + kind.rise * age,
-      this.source(age, 2) + puff.sin * radius + DUST.windZ * kind.wind * age,
-      size,
-    );
-    const warmth = Math.min(1, this.warm * DUST.warmGain * Math.exp(-radius / DUST.warmFade));
+    const grown = lerp(DUST.sizeFloor, 1, strength) * puff.scale;
+    const size = lerp(kind.size[0], kind.size[1], Math.sqrt(share)) * grown;
+    const x = this.source(age, 0) + puff.cos * radius;
+    const z = this.source(age, 2) + puff.sin * radius + DUST.windZ * kind.wind * age;
+    const deck = this.source(age, 1) / MOUNT_LOOK.deckTop;
+    const rise = deck * deckHeight(x, z) + size * kind.lift + kind.rise * age;
+    write(this.place, offset, x, Math.min(rise, DUST.ceiling - size / 2), z, size);
+    const reach = Math.hypot(radius, rise - this.source(0, 1));
+    const warmth = Math.min(1, this.warm * DUST.warmGain * Math.exp(-reach / DUST.warmFade));
     this.shade(offset, puff.tone, warmth, kind.alpha * strength * fade);
   }
 

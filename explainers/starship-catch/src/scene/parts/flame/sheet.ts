@@ -13,7 +13,6 @@ import { SHEET_FRAGMENT, SHEET_VERTEX } from './shaders';
 export class Sheet {
   readonly mesh: Mesh;
   private readonly gain = value(0);
-  private readonly clip = value<number>(SHEET.unclipped);
   private readonly centre = value(new Vector3());
 
   constructor(context: PartContext, time: IUniform<number>) {
@@ -26,8 +25,6 @@ export class Sheet {
         {
           uTime: time,
           uGain: this.gain,
-          uClip: this.clip,
-          uSoft: value(SHEET.edgeSoftness),
           uCentre: this.centre,
           uFlame: value(new Color(THEME.flame)),
           uHot: value(new Color(FLAME_COLOURS.hot)),
@@ -49,7 +46,7 @@ export class Sheet {
     if (!this.mesh.visible) return;
     const [x, y, z] = jet.hit;
     const room = jet.onDeck
-      ? MOUNT_LOOK.deckHalf + SHEET.deckSpill - Math.max(Math.abs(x), Math.abs(z))
+      ? (MOUNT_LOOK.deckHalf - Math.max(Math.abs(x), Math.abs(z))) * SHEET.deckShare
       : SHEET.maxRadius;
     const radius = clamp(
       SHEET.minRadius + depth * SHEET.growth,
@@ -59,7 +56,6 @@ export class Sheet {
     this.mesh.position.set(x, y + SHEET.lift, z);
     this.mesh.scale.set(radius, radius * SHEET.height, radius);
     this.centre.value.set(x, y, z);
-    this.clip.value = jet.onDeck ? MOUNT_LOOK.deckHalf : SHEET.unclipped;
     this.gain.value = SHEET.gain * contact * Math.min(1, jet.thrust);
   }
 }

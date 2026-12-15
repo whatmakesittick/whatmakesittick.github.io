@@ -255,7 +255,8 @@ ${NOISE}
 void main() {
   float billow = fbm(vPlace * 2.2 + vec2(vSeed, vSeed * 0.37 + uTime * 0.08));
   float cover = smoothstep(1.0, 0.25, length(vPlace) + (billow - 0.5) * 0.6);
-  gl_FragColor = vec4(vTone.rgb * (0.75 + 0.5 * billow), vTone.a * cover);
+  float top = smoothstep(-1.0, 1.0, vPlace.y + (billow - 0.5) * 0.8);
+  gl_FragColor = vec4(vTone.rgb * (0.55 + 0.35 * top + 0.4 * billow), vTone.a * cover);
   ${OUTPUT}
 }
 `;
@@ -274,8 +275,6 @@ void main() {
 export const SHEET_FRAGMENT = /* glsl */ `
 uniform float uTime;
 uniform float uGain;
-uniform float uClip;
-uniform float uSoft;
 uniform vec3 uCentre;
 uniform vec3 uFlame;
 uniform vec3 uHot;
@@ -289,10 +288,10 @@ void main() {
   float flow = fbm(direction * 7.0 + vec2(radial * 0.3 - uTime * 5.0));
   float tongues = smoothstep(0.35, 0.75, fbm(direction * 2.5 + vec2(radial * 0.12 - uTime * 2.5)));
   float lip = vShare.y;
-  float edge = smoothstep(uClip, uClip - uSoft, max(abs(vWorld.x), abs(vWorld.z)));
+  float tear = fbm(direction * 2.0 + vec2(uTime * 0.7, radial * 0.05));
   vec3 colour = mix(uHot, uFlame, smoothstep(0.1, 0.8, lip + 0.3 * flow));
-  float ring = smoothstep(0.0, 0.35, lip) * (1.0 - smoothstep(0.55, 1.0, lip));
-  float glow = (0.15 + 0.85 * tongues) * (0.3 + flow) * ring * edge;
+  float ring = smoothstep(0.0, 0.3, lip) * (1.0 - smoothstep(0.3 + 0.35 * tear, 0.85, lip));
+  float glow = (0.15 + 0.85 * tongues) * (0.3 + flow) * ring;
   gl_FragColor = vec4(colour * glow * uGain, 1.0);
   ${OUTPUT}
 }
