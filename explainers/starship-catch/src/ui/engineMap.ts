@@ -13,7 +13,7 @@ import type { StarshipCatchStore } from '../state';
 import { THEME } from '../theme';
 import { ENGINE_TOTALS } from './format';
 
-export interface EngineSpot {
+interface EngineSpot {
   x: number;
   y: number;
 }
@@ -28,10 +28,16 @@ const BELL_RADIUS: Readonly<Record<VehicleId, number>> = {
   ship: SHIP.nozzleExitRadius * SCALE * BELL_SHARE,
 };
 const COORDINATE_PRECISION = 100;
+const NOT_DRAWN = 'none';
 
 const CAPTION_KEYS: Readonly<Record<VehicleId, string>> = {
   booster: 'gauge.engineMap',
   ship: 'gauge.shipEngineMap',
+};
+
+const LABEL_KEYS: Readonly<Record<VehicleId, string>> = {
+  booster: 'gauge.engineMapLabel',
+  ship: 'gauge.shipEngineMapLabel',
 };
 
 function round(value: number): number {
@@ -85,14 +91,16 @@ function createGraphic() {
 }
 
 function showThrottles(groups: Record<VehicleId, SVGGElement>, vehicle: VehicleReading): void {
-  VEHICLE_IDS.forEach((id) => setAttributes(groups[id], { hidden: id !== vehicle.id }));
+  VEHICLE_IDS.forEach((id) =>
+    setAttributes(groups[id], { display: id === vehicle.id ? undefined : NOT_DRAWN }),
+  );
   Array.from(groups[vehicle.id].children).forEach((bell, index) =>
     setAttributes(bell, { 'fill-opacity': round(vehicle.throttles[index] ?? 0) }),
   );
 }
 
-export function describeEngines(vehicle: VehicleReading): string {
-  return t('gauge.engineMapLabel', {
+function describeEngines(vehicle: VehicleReading): string {
+  return t(LABEL_KEYS[vehicle.id], {
     count: formatNumber(vehicle.enginesLit),
     total: formatNumber(ENGINE_TOTALS[vehicle.id]),
   });

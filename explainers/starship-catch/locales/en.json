@@ -133,7 +133,8 @@
   "gauge": {
     "engineMap": "Engines, seen from below",
     "shipEngineMap": "Sea-level engines, seen from below",
-    "engineMapLabel": "{{count}} of {{total}} engines lit, seen from below"
+    "engineMapLabel": "{{count}} of {{total}} engines lit, seen from below",
+    "shipEngineMapLabel": "{{count}} of {{total}} sea-level engines lit, seen from below"
   },
   "units": {
     "metres": "{{value}} m",

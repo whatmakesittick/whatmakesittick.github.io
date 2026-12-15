@@ -1,4 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { t } from '@core/i18n';
 import { BOOSTER_ENGINE_SETS, LIT_THROTTLE, MOMENTS, runAt } from '../model';
 import { createStarshipCatchStore } from '../state';
 import { ENGINE_SPOTS, mountEngineMap } from './engineMap';
@@ -6,9 +7,16 @@ import { TEST_LOCALE, initTestLocale } from './testing';
 
 const { gauge: gaugeText } = TEST_LOCALE;
 const SETTLED_S = 1;
+const DRAWN_GROUP = 'g[data-vehicle]:not([display="none"])';
+
+function drawnVehicles(gauge: HTMLElement): (string | null)[] {
+  return [...gauge.querySelectorAll(DRAWN_GROUP)].map((group) =>
+    group.getAttribute('data-vehicle'),
+  );
+}
 
 function litBells(gauge: HTMLElement): number[] {
-  const shown = gauge.querySelector('g:not([hidden])');
+  const shown = gauge.querySelector(DRAWN_GROUP);
   return [...(shown?.children ?? [])].flatMap((bell, index) =>
     Number(bell.getAttribute('fill-opacity')) >= LIT_THROTTLE ? [index] : [],
   );
@@ -44,6 +52,13 @@ describe('engine map', () => {
     expect(third.y + eighth.y).toBeCloseTo(100, 1);
   });
 
+  it('draws only the bells of the vehicle in flight', () => {
+    const { store, gauge } = mount(0);
+    expect(drawnVehicles(gauge)).toEqual(['booster']);
+    store.getState().setPhase(MOMENTS.flipStart);
+    expect(drawnVehicles(gauge)).toEqual(['ship']);
+  });
+
   it('lights exactly the engines the model lights', () => {
     const { store, gauge } = mount(0);
     const phases = [
@@ -66,11 +81,15 @@ describe('engine map', () => {
 
   it('names the vehicle and the lit count', () => {
     const { store, gauge } = mount(MOMENTS.threeEngines + SETTLED_S);
-    expect(gauge.querySelector('svg')?.getAttribute('aria-label')).toBe('3 of 33 engines lit');
+    expect(gauge.querySelector('svg')?.getAttribute('aria-label')).toBe(
+      t('gauge.engineMapLabel', { count: '3', total: '33' }),
+    );
     expect(gauge.textContent).toContain(gaugeText.engineMap);
     store.getState().setPhase(MOMENTS.flipStart);
     expect(gauge.textContent).toContain(gaugeText.shipEngineMap);
-    expect(gauge.querySelector('svg')?.getAttribute('aria-label')).toBe('3 of 3 engines lit');
+    expect(gauge.querySelector('svg')?.getAttribute('aria-label')).toBe(
+      t('gauge.shipEngineMapLabel', { count: '3', total: '3' }),
+    );
   });
 
   it('removes itself on unmount', () => {

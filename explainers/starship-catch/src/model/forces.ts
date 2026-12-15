@@ -2,7 +2,7 @@ import type { ForceReading } from '../ids';
 import { BOOSTER_STEPS, boosterDecelAt, boosterPathAngleAt, boosterSpeedAt } from './booster';
 import { G } from './constants';
 import { ORBIT, boosterTime, inOrbit, shipTime } from './phases';
-import { SHIP_FLOP_KMH, SHIP_STEPS, shipDecelAt, shipSpeedAt } from './ship';
+import { SHIP_FLOP_KMH, SHIP_PROFILE, SHIP_STEPS, shipDecelAt, shipSpeedAt } from './ship';
 import { fromKmh } from './scale';
 
 const WEIGHT = 1;
@@ -12,8 +12,12 @@ const BEFORE_RELIGHT_S = 1e-3;
 const NONE: ForceReading = { weight: WEIGHT, air: 0, engines: 0, arms: 0 };
 const HANGING: ForceReading = { weight: WEIGHT, air: 0, engines: 0, arms: ARM_SHARE };
 
+function totalAlongPath(decel: number, pathAngle: number): number {
+  return (decel + G * Math.cos(pathAngle)) / G;
+}
+
 function boosterTotal(time: number): number {
-  return (boosterDecelAt(time) + G * Math.cos(boosterPathAngleAt(time))) / G;
+  return totalAlongPath(boosterDecelAt(time), boosterPathAngleAt(time));
 }
 
 const RELIGHT_TIME = BOOSTER_STEPS.relight - BEFORE_RELIGHT_S;
@@ -34,7 +38,7 @@ function boosterForces(time: number): ForceReading {
 
 function shipForces(time: number): ForceReading {
   if (time >= 0) return HANGING;
-  const total = (shipDecelAt(time) + G) / G;
+  const total = totalAlongPath(shipDecelAt(time), SHIP_PROFILE.angleAt(time));
   if (time < SHIP_STEPS.burn) return { ...NONE, air: total };
   return split(total, (shipSpeedAt(time) / FLOP_SPEED) ** 2);
 }

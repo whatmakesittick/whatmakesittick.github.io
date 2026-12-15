@@ -1,11 +1,21 @@
 import { describe, expect, it } from 'vitest';
+import type { PresetId } from '../ids';
 import { MOMENTS, RUN_STARTS } from '../model';
 import { createStarshipCatchStore } from '../state';
-import { CHAPTER_ACTIONS } from './actions';
-import { STARSHIP_CATCH_CHOICES } from './dock';
+import { CHAPTER_ACTIONS, settledPhase } from './actions';
+import { IN_FRAME_STARTS, STARSHIP_CATCH_CHOICES } from './dock';
 
 const [vehicleChoice] = STARSHIP_CATCH_CHOICES;
 const GAP_PHASE = 69.5;
+const FIXED_VIEW_PRESETS: readonly PresetId[] = ['why', 'arms'];
+const STEP_SETTLE_S = 0.3;
+
+function pausedIn(preset: PresetId) {
+  const store = createStarshipCatchStore();
+  store.getState().applyPreset(preset);
+  store.getState().pause();
+  return store;
+}
 
 function act(
   store: ReturnType<typeof createStarshipCatchStore>,
@@ -24,9 +34,8 @@ describe('starship catch actions and dock', () => {
     expect(CHAPTER_ACTIONS.vehicle.current?.(store.getState())).toBe('ship');
   });
 
-  it('seeks to each run from the dock and keeps the playing state, also from the gap', () => {
-    const store = createStarshipCatchStore();
-    store.getState().pause();
+  it('seeks to each run from the dock in a chase view and keeps the playing state', () => {
+    const store = pausedIn('fall');
     store.getState().setPhase(GAP_PHASE);
     vehicleChoice.apply(store.getState(), 'ship');
     expect(store.getState()).toMatchObject({ phase: RUN_STARTS.ship, playing: false });
@@ -35,20 +44,35 @@ describe('starship catch actions and dock', () => {
     expect(store.getState()).toMatchObject({ phase: RUN_STARTS.booster, playing: false });
   });
 
+  it('seeks to where each vehicle comes into a fixed view', () => {
+    FIXED_VIEW_PRESETS.forEach((preset) => {
+      const store = pausedIn(preset);
+      vehicleChoice.apply(store.getState(), 'ship');
+      expect(store.getState().phase, preset).toBe(IN_FRAME_STARTS.ship);
+      expect(vehicleChoice.select(store.getState())).toBe('ship');
+      act(store, 'vehicle', 'booster');
+      expect(store.getState(), preset).toMatchObject({ phase: IN_FRAME_STARTS.booster });
+      expect(vehicleChoice.select(store.getState())).toBe('booster');
+    });
+  });
+
   it('starts a run from the chapter chip', () => {
-    const store = createStarshipCatchStore();
-    store.getState().pause();
+    const store = pausedIn('ship');
     act(store, 'vehicle', 'ship');
     expect(store.getState()).toMatchObject({ phase: RUN_STARTS.ship, playing: true });
   });
 
-  it('pauses on a moment and marks it current', () => {
+  it('pauses just after a moment, once the step has settled, and marks it current', () => {
     const store = createStarshipCatchStore();
     act(store, 'moment', 'fiveEngines');
-    expect(store.getState()).toMatchObject({ phase: MOMENTS.fiveEngines, playing: false });
+    expect(store.getState()).toMatchObject({ playing: false });
+    expect(store.getState().phase).toBeCloseTo(MOMENTS.fiveEngines + STEP_SETTLE_S, 9);
     expect(CHAPTER_ACTIONS.moment.current?.(store.getState())).toBe('fiveEngines');
-    store.getState().setPhase(MOMENTS.fiveEngines + 0.2);
+    store.getState().setPhase(MOMENTS.fiveEngines);
     expect(CHAPTER_ACTIONS.moment.current?.(store.getState())).toBe('');
+    store.getState().setPhase(settledPhase('caught'));
+    expect(store.getState().phase).toBeGreaterThan(MOMENTS.caught);
+    expect(CHAPTER_ACTIONS.moment.current?.(store.getState())).toBe('caught');
   });
 
   it('picks the engine count for the burn readouts', () => {
