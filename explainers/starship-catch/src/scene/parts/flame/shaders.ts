@@ -1,0 +1,297 @@
+import { glslFloat } from '@core/scene/shaderPatch';
+import { FLAME, GLOW } from './constants';
+
+const DIGITS = 3;
+const DIAMOND = { spacing: 1.9, first: 0.7 } as const;
+const BOWL = { spread: 10, dip: 13, sweep: 24, path: 45 } as const;
+
+const SHARED = /* glsl */ `
+const float PI = 3.14159265;
+const float SPACING = ${glslFloat(DIAMOND.spacing, DIGITS)};
+const float FIRST = ${glslFloat(DIAMOND.first, DIGITS)};
+const float COVER = ${glslFloat(FLAME.cover, DIGITS)};
+`;
+
+const NOISE = /* glsl */ `
+float hash(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+float fbm(vec2 p) {
+  float value = 0.0;
+  float amplitude = 0.5;
+  for (int octave = 0; octave < 3; octave++) {
+    value += amplitude * noise(p);
+    p *= 2.03;
+    amplitude *= 0.5;
+  }
+  return value;
+}
+`;
+
+const OUTPUT = /* glsl */ `
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+`;
+
+const BILLBOARD = /* glsl */ `
+vec3 billboard(vec3 centre, float size) {
+  vec3 right = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]);
+  vec3 up = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]);
+  return centre + (right * position.x + up * position.y) * size;
+}
+`;
+
+const FLOW_VARYINGS = /* glsl */ `
+varying vec3 vView;
+varying vec3 vNormal;
+varying vec3 vAxis;
+varying vec2 vRing;
+varying float vDistance;
+varying float vShare;
+`;
+
+export const CORE_VERTEX = /* glsl */ `
+uniform float uLength;
+uniform float uExit;
+uniform float uSpread;
+uniform float uPush;
+uniform float uBend;
+varying float vHeat;
+${FLOW_VARYINGS}
+${SHARED}
+void main() {
+  vec3 base = instanceMatrix[3].xyz;
+  vHeat = instanceColor.r;
+  float share = pow(max(-position.y, 0.0), 1.5);
+  float distance = share * uLength * vHeat;
+  float cell = distance / SPACING - FIRST;
+  float pinch = 1.0 - 0.3 * pow(cos(PI * cell), 2.0) * step(-0.5, cell) * (1.0 - smoothstep(6.0, 14.0, distance));
+  float radius = uExit * pinch + distance * uSpread;
+  float swing = distance * share * 0.5;
+  vec3 local = vec3(base.x + position.x * radius, base.y - distance, base.z + position.z * radius);
+  local.xz += base.xz / max(length(base.xz), 0.5) * uPush * swing;
+  local.y += uPush * swing * 0.9;
+  local.x += uBend * swing;
+  vec4 view = modelViewMatrix * vec4(local, 1.0);
+  vView = -view.xyz;
+  vNormal = normalMatrix * vec3(position.x, 0.0, position.z);
+  vAxis = normalMatrix * vec3(0.0, 1.0, 0.0);
+  vRing = position.xz;
+  vDistance = distance;
+  vShare = share;
+  gl_Position = projectionMatrix * view;
+}
+`;
+
+export const CORE_FRAGMENT = /* glsl */ `
+uniform float uTime;
+uniform float uGain;
+uniform float uSee;
+uniform vec3 uThroat;
+uniform vec3 uCore;
+uniform vec3 uTail;
+varying float vHeat;
+${FLOW_VARYINGS}
+${SHARED}
+${NOISE}
+void main() {
+  vec3 toward = normalize(vView);
+  float axial = abs(dot(normalize(vAxis), toward));
+  float facing = max(abs(dot(normalize(vNormal), toward)), axial);
+  float body = facing * facing;
+  float cell = vDistance / SPACING - FIRST;
+  float throat = exp(-vDistance * 0.9);
+  float diamond = pow(0.5 + 0.5 * cos(2.0 * PI * cell), 8.0) * step(-0.5, cell) * (1.0 - smoothstep(5.0, 13.0, vDistance)) * body * (1.0 - smoothstep(0.4, 0.8, axial));
+  float flicker = 0.75 + 0.5 * fbm(vRing * 2.0 + vec2(vDistance * 0.15 - uTime * 12.0));
+  vec3 colour = mix(uTail, uCore, exp(-vShare * 7.0));
+  colour = mix(colour, uThroat, clamp(throat + diamond, 0.0, 1.0));
+  float glow = (0.07 + 0.5 * throat + 0.9 * diamond + 0.2 * exp(-vShare * 2.0)) * body * (1.0 - smoothstep(0.5, 1.0, vShare)) * flicker;
+  float light = glow * uGain * vHeat * mix(uSee, 1.0, clamp(throat + diamond, 0.0, 1.0));
+  gl_FragColor = vec4(colour * light, min(1.0, light * COVER));
+  ${OUTPUT}
+}
+`;
+
+export const ENVELOPE_VERTEX = /* glsl */ `
+uniform float uLength;
+uniform float uRadius;
+uniform float uPush;
+uniform float uBend;
+uniform float uTime;
+varying vec3 vWorld;
+${FLOW_VARYINGS}
+${SHARED}
+vec2 profile(float share) {
+  float plain = uRadius * (1.0 + 0.35 * sin(PI * min(share * 1.6, 1.0))) + share * uLength * 0.07;
+  float bowl = uRadius + ${glslFloat(BOWL.spread, DIGITS)} * pow(share, 0.6);
+  float rise = ${glslFloat(BOWL.sweep, DIGITS)} * share * share - ${glslFloat(BOWL.dip, DIGITS)} * 4.0 * share * (1.0 - share);
+  return vec2(mix(plain, bowl, uPush), mix(-share * uLength, rise, uPush));
+}
+void main() {
+  float share = max(-position.y, 0.0);
+  vec2 here = profile(share);
+  vec2 slope = profile(share + 0.01) - here;
+  vec2 across = normalize(vec2(-slope.y, slope.x));
+  float angle = atan(position.z, position.x);
+  float wobble = sin(angle * 5.0 + share * 9.0 - uTime * 4.0) * sin(angle * 3.0 - share * 6.0 + uTime * 3.0);
+  float radius = here.x * (1.0 + (0.06 + 0.2 * uPush) * wobble * smoothstep(0.0, 0.2, share));
+  vec3 local = vec3(position.x * radius, here.y, position.z * radius);
+  local.x += uBend * share * share * uLength * 0.6;
+  vec4 world = modelMatrix * vec4(local, 1.0);
+  vWorld = world.xyz;
+  vec4 view = viewMatrix * world;
+  vView = -view.xyz;
+  vNormal = normalMatrix * vec3(position.x * across.x, across.y, position.z * across.x);
+  vAxis = normalMatrix * vec3(0.0, 1.0, 0.0);
+  vRing = position.xz;
+  vDistance = mix(-here.y, share * ${glslFloat(BOWL.path, DIGITS)}, uPush);
+  vShare = share;
+  gl_Position = projectionMatrix * view;
+}
+`;
+
+export const ENVELOPE_FRAGMENT = /* glsl */ `
+uniform float uTime;
+uniform float uGain;
+uniform float uPush;
+uniform float uSee;
+uniform vec3 uFlame;
+uniform vec3 uPink;
+uniform vec3 uHot;
+varying vec3 vWorld;
+${FLOW_VARYINGS}
+${SHARED}
+${NOISE}
+void main() {
+  vec3 toward = normalize(vView);
+  float facing = max(abs(dot(normalize(vNormal), toward)), abs(dot(normalize(vAxis), toward)));
+  float rim = pow(1.0 - facing, 1.5);
+  float turbulence = fbm(vRing * (1.5 + 2.5 * uPush) + vec2(vDistance * (0.07 + 0.08 * uPush) - uTime * 6.0));
+  float streaks = fbm(vRing * 5.0 + vec2(vDistance * 0.025 - uTime * 9.0));
+  float tongues = smoothstep(0.25 + 0.2 * uPush, 0.75, turbulence);
+  vec3 colour = mix(uHot, uFlame, smoothstep(0.0, 0.3, vShare + 0.2 * (turbulence - 0.5) - 0.2 * uPush));
+  colour = mix(colour, uPink, smoothstep(0.5, 1.0, vShare));
+  float near = mix(0.15, 1.0, smoothstep(15.0, 60.0, length(vWorld - cameraPosition)));
+  float shape = smoothstep(0.0, 0.03 + 0.25 * uPush, vShare) * (1.0 - smoothstep(0.3 - 0.15 * uPush, 1.0, vShare));
+  float edge = smoothstep(0.0, 0.5, facing + 0.4 * (turbulence - 0.5));
+  float glow = (0.24 * pow(facing, 0.8) + 0.16 * rim * streaks) * (0.3 + 1.2 * tongues) * edge * shape * near;
+  float light = glow * uGain * uSee;
+  gl_FragColor = vec4(colour * light, min(1.0, light * COVER));
+  ${OUTPUT}
+}
+`;
+
+export const GLOW_VERTEX = /* glsl */ `
+varying vec2 vPlace;
+varying float vHeat;
+varying float vAfter;
+varying float vFar;
+${BILLBOARD}
+void main() {
+  vec3 centre = (modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+  float distance = length(cameraPosition - centre);
+  vHeat = instanceColor.r;
+  vAfter = instanceColor.g;
+  float reach = clamp(${glslFloat(GLOW.perMetre, DIGITS)} * distance, ${glslFloat(GLOW.min, DIGITS)}, ${glslFloat(GLOW.max, DIGITS)});
+  float size = mix(${glslFloat(GLOW.afterSize, DIGITS)}, reach, vHeat);
+  vFar = smoothstep(${glslFloat(GLOW.near, DIGITS)}, ${glslFloat(GLOW.far, DIGITS)}, distance);
+  vPlace = position.xy * 2.0;
+  gl_Position = projectionMatrix * viewMatrix * vec4(billboard(centre, size), 1.0);
+}
+`;
+
+export const GLOW_FRAGMENT = /* glsl */ `
+uniform float uShare;
+uniform float uSee;
+uniform vec3 uFlame;
+uniform vec3 uHot;
+varying vec2 vPlace;
+varying float vHeat;
+varying float vAfter;
+varying float vFar;
+void main() {
+  float spread = dot(vPlace, vPlace);
+  float halo = exp(-spread * 5.0) * (1.0 - smoothstep(0.6, 1.0, spread));
+  float core = exp(-spread * 30.0);
+  vec3 colour = mix(uFlame, uHot, core * vHeat);
+  float strength = vHeat * mix(0.05, 0.9, vFar) * uShare * uSee + vAfter * (1.0 - vHeat) * 0.6;
+  gl_FragColor = vec4(colour * (0.6 * halo + 0.6 * core) * strength, 1.0);
+  ${OUTPUT}
+}
+`;
+
+export const PUFF_VERTEX = /* glsl */ `
+attribute vec4 aPuff;
+attribute vec4 aTone;
+varying vec2 vPlace;
+varying vec4 vTone;
+varying float vSeed;
+${BILLBOARD}
+void main() {
+  vPlace = position.xy * 2.0;
+  vTone = aTone;
+  vSeed = float(gl_InstanceID) * 7.31;
+  vec3 centre = (modelMatrix * vec4(aPuff.xyz, 1.0)).xyz;
+  gl_Position = projectionMatrix * viewMatrix * vec4(billboard(centre, aPuff.w), 1.0);
+}
+`;
+
+export const PUFF_FRAGMENT = /* glsl */ `
+uniform float uTime;
+varying vec2 vPlace;
+varying vec4 vTone;
+varying float vSeed;
+${NOISE}
+void main() {
+  float billow = fbm(vPlace * 2.2 + vec2(vSeed, vSeed * 0.37 + uTime * 0.08));
+  float cover = smoothstep(1.0, 0.25, length(vPlace) + (billow - 0.5) * 0.6);
+  gl_FragColor = vec4(vTone.rgb * (0.75 + 0.5 * billow), vTone.a * cover);
+  ${OUTPUT}
+}
+`;
+
+export const SHEET_VERTEX = /* glsl */ `
+varying vec2 vShare;
+varying vec3 vWorld;
+void main() {
+  vShare = uv;
+  vec4 world = modelMatrix * vec4(position, 1.0);
+  vWorld = world.xyz;
+  gl_Position = projectionMatrix * viewMatrix * world;
+}
+`;
+
+export const SHEET_FRAGMENT = /* glsl */ `
+uniform float uTime;
+uniform float uGain;
+uniform float uClip;
+uniform float uSoft;
+uniform vec3 uCentre;
+uniform vec3 uFlame;
+uniform vec3 uHot;
+varying vec2 vShare;
+varying vec3 vWorld;
+${NOISE}
+void main() {
+  vec2 offset = vWorld.xz - uCentre.xz;
+  float radial = length(offset);
+  vec2 direction = offset / max(radial, 0.001);
+  float flow = fbm(direction * 7.0 + vec2(radial * 0.3 - uTime * 5.0));
+  float tongues = smoothstep(0.35, 0.75, fbm(direction * 2.5 + vec2(radial * 0.12 - uTime * 2.5)));
+  float lip = vShare.y;
+  float edge = smoothstep(uClip, uClip - uSoft, max(abs(vWorld.x), abs(vWorld.z)));
+  vec3 colour = mix(uHot, uFlame, smoothstep(0.1, 0.8, lip + 0.3 * flow));
+  float ring = smoothstep(0.0, 0.35, lip) * (1.0 - smoothstep(0.55, 1.0, lip));
+  float glow = (0.15 + 0.85 * tongues) * (0.3 + flow) * ring * edge;
+  gl_FragColor = vec4(colour * glow * uGain, 1.0);
+  ${OUTPUT}
+}
+`;
