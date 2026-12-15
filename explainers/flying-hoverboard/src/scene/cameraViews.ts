@@ -9,7 +9,6 @@ import { VIEW_ANGLES, viewDirection } from './pose';
 export interface FollowSpec {
   anchor: AnchorId;
   spans: number;
-  portraitSpans?: number;
   aimDown: number;
   distance: Required<CameraDistance>;
 }
@@ -22,24 +21,13 @@ export interface FollowSources {
 const CENTRE_ANCHOR: AnchorId = 'board';
 
 export const FOLLOW_VIEWS: Readonly<Record<CameraView, FollowSpec>> = {
-  boardWide: { anchor: CENTRE_ANCHOR, spans: 3.6, aimDown: 0, distance: { min: 4, max: 60 } },
+  boardWide: { anchor: CENTRE_ANCHOR, spans: 3, aimDown: 0, distance: { min: 4, max: 60 } },
   liftLow: { anchor: CENTRE_ANCHOR, spans: 3.2, aimDown: 0.6, distance: { min: 4, max: 40 } },
   motorClose: { anchor: 'sideMotorsToe', spans: 1.4, aimDown: 0, distance: { min: 2, max: 20 } },
-  gorgeChase: {
-    anchor: CENTRE_ANCHOR,
-    spans: 9,
-    portraitSpans: 4,
-    aimDown: 0,
-    distance: { min: 8, max: 200 },
-  },
+  gorgeChase: { anchor: CENTRE_ANCHOR, spans: 4.5, aimDown: 0, distance: { min: 8, max: 200 } },
   discsAbove: { anchor: CENTRE_ANCHOR, spans: 2.4, aimDown: 0, distance: { min: 4, max: 40 } },
   failureClose: { anchor: 'stoppedMotor', spans: 2.2, aimDown: 0, distance: { min: 3, max: 30 } },
 };
-
-function spansFor(spec: FollowSpec, slopes: FramingSlopes): number {
-  const portrait = slopes.horizontal < slopes.vertical;
-  return portrait ? (spec.portraitSpans ?? spec.spans) : spec.spans;
-}
 
 export function fitDistance(size: number, slopes: FramingSlopes): number {
   return size / (2 * Math.min(slopes.horizontal, slopes.vertical));
@@ -59,7 +47,7 @@ export function followPose(
 ): CameraPose {
   const spec = FOLLOW_VIEWS[view];
   const target = aimOf(spec, chase, sources);
-  const distance = fitDistance(spansFor(spec, slopes) * chase.span, slopes);
+  const distance = fitDistance(spec.spans * chase.span, slopes);
   const offset = new Vector3(...viewDirection(VIEW_ANGLES[view])).multiplyScalar(distance);
   return { position: target.clone().add(offset), target };
 }
