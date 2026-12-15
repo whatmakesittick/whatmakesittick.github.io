@@ -9,7 +9,6 @@ import { COLUMNS, ROWS, arcLengths, cliffRelief, gridIndex, profileHeight } from
 import { LOOK, PALETTE } from './look';
 import { fieldNoise } from './noise';
 import { TERRAIN_TILE_M } from './paint/layouts';
-import { band } from './paint/texel';
 import { worldMaterial } from './shading';
 
 type Weights = readonly [rock: number, foliage: number];
@@ -57,7 +56,7 @@ const VARIETY = {
   near: [180, 260],
 } as const;
 const CRAG = { scale: 0.11, reach: 0.5 } as const;
-const EDGE = { at: -68.5, width: 3.5 } as const;
+const EDGE = { low: 112, high: 134, steep: [0.08, 0.45], lip: 0.5, power: 8 } as const;
 const RELIEF_SHADE = { gain: 0.16, range: [0.6, 1.35] } as const;
 const ROWS_PER_STEP = 40;
 const DETAIL = {
@@ -86,7 +85,6 @@ const TINTS = {
   dark: new Color(PALETTE.darkForest),
   meadow: new Color(PALETTE.meadow),
   rock: new Color(PALETTE.rock),
-  edge: new Color(LOOK.sky.band),
 };
 
 function stopAt(offset: number): readonly [Stop, Stop, number] {
@@ -193,7 +191,6 @@ function* terrainGeometry(): Steps<BufferGeometry> {
       const z = centre + offset + shift;
       const [rock, foliage] = vary(x, y, z, baseSurface(offset, colour), colour);
       colour.multiplyScalar(clamp(1 + RELIEF_SHADE.gain * shift, ...RELIEF_SHADE.range));
-      colour.lerp(TINTS.edge, LOOK.edgeLight * band(offset, EDGE.at, EDGE.width));
       positions.set([x, y, z], index * 3);
       colours.set([colour.r, colour.g, colour.b], index * 3);
       surfaces.set([rock, foliage, Math.max(0, 1 - rock - foliage)], index * 3);
@@ -250,6 +247,20 @@ const RELIEF_FRAGMENT = /* glsl */ `
 normal = reliefNormal(-vViewPosition, normal, vec2(dFdx(terrainRelief), dFdy(terrainRelief)) * ${f(DETAIL.relief)}, faceDirection);
 `;
 
+const EDGE_COLOUR = new Color(LOOK.sky.band)
+  .multiplyScalar(LOOK.edgeLight)
+  .toArray()
+  .map(f)
+  .join(', ');
+
+const EDGE_FRAGMENT = /* glsl */ `
+#include <emissivemap_fragment>
+float edgeSteep = 1.0 - inverseTransformDirection(nonPerturbedNormal, viewMatrix).y;
+float edgeLip = smoothstep(${f(EDGE.low)}, ${f(EDGE.high)}, vMistWorld.y) * smoothstep(${EDGE.steep.map(f).join(', ')}, edgeSteep) * ${f(EDGE.lip)};
+float edgeGraze = pow(1.0 - abs(dot(nonPerturbedNormal, normalize(vViewPosition))), ${f(EDGE.power)});
+totalEmissiveRadiance += vec3(${EDGE_COLOUR}) * (edgeLip + edgeGraze) * vSurface.x;
+`;
+
 export function terrainMaterial(
   materials: MaterialLibrary,
   detail: DataTexture,
@@ -277,7 +288,8 @@ export function terrainMaterial(
       SURFACE_FRAGMENT +
       shader.fragmentShader
         .replace('#include <map_fragment>', DETAIL_FRAGMENT)
-        .replace('#include <normal_fragment_maps>', RELIEF_FRAGMENT);
+        .replace('#include <normal_fragment_maps>', RELIEF_FRAGMENT)
+        .replace('#include <emissivemap_fragment>', EDGE_FRAGMENT);
   });
 }
 
