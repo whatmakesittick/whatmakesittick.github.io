@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { createHoverboardStore } from '../state';
 import type { HoverboardStoreState } from '../state';
 import { HOVERBOARD_READOUTS } from './readouts';
-import { TEST_LOCALE, initTestLocale } from './testing';
+import { TEST_LOCALE, initTestLocale, thrustText } from './testing';
 
 const SCRUB_PHASES = [0, 2, 6.5, 13, 19.5, 37, 53.5, 61, 66];
 
@@ -31,7 +31,7 @@ describe('gauge rows', () => {
 
   it('reads the hover and the cruise of the check table', () => {
     expect(values(13)).toEqual([
-      '130 kgf of 300',
+      thrustText(130, 300),
       '28 kW',
       '98 %, 9.2 min of hover',
       TEST_LOCALE.readouts.level,
@@ -39,7 +39,7 @@ describe('gauge rows', () => {
       '0 km/h',
     ]);
     expect(values(37)).toEqual([
-      '130 kgf of 300',
+      thrustText(130, 300),
       '28 kW',
       '94 %, 8.8 min of hover',
       '1.8° nose down',
@@ -57,8 +57,8 @@ describe('gauge rows', () => {
   });
 
   it('follows the rider and the stopped motor at the same phase', () => {
-    expect(values(13, { riderKg: 100 })[0]).toBe('155 kgf of 300');
-    expect(values(13, { motors: 'oneOut' })[0]).toBe('130 kgf of 270');
+    expect(values(13, { riderKg: 100 })[0]).toBe(thrustText(155, 300));
+    expect(values(13, { motors: 'oneOut' })[0]).toBe(thrustText(130, 270));
     expect(values(13, { motors: 'oneOut' })[1]).not.toBe(values(13)[1]);
   });
 

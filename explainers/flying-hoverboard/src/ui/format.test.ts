@@ -14,7 +14,7 @@ import {
   formatTilt,
   formatTimesWeight,
 } from './format';
-import { TEST_LOCALE, initTestLocale } from './testing';
+import { TEST_LOCALE, initTestLocale, thrustText } from './testing';
 
 const { units, readouts } = TEST_LOCALE;
 
@@ -26,8 +26,8 @@ describe('formats', () => {
   beforeAll(() => initTestLocale());
 
   it('gives thrust in whole kgf of the full thrust', () => {
-    expect(formatThrust(130.4 * G, 300 * G)).toBe('130 kgf of 300');
-    expect(formatThrust(129.6 * G, 270 * G)).toBe('130 kgf of 270');
+    expect(formatThrust(130.4 * G, 300 * G)).toBe(thrustText(130, 300));
+    expect(formatThrust(129.6 * G, 270 * G)).toBe(thrustText(130, 270));
     expect(formatKgf(12.6)).toBe(unit(units.kgf, '13'));
     expect(formatSpread(5.66)).toBe(unit(units.kgf, '5.7'));
   });

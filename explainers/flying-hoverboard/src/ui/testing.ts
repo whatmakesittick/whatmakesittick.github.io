@@ -9,6 +9,12 @@ export function initTestLocale(): Promise<void> {
 
 const PLACEHOLDER = /\{\{|\}\}/;
 
+export function thrustText(value: number, max: number): string {
+  return TEST_LOCALE.units.thrustOf
+    .replace('{{value}}', String(value))
+    .replace('{{max}}', String(max));
+}
+
 export function isFilled(text: string | null | undefined): boolean {
   return Boolean(text?.trim()) && !PLACEHOLDER.test(text ?? '');
 }
