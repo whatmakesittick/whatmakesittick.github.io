@@ -151,9 +151,10 @@ export function riderFields(figure: Figure, frame: RestFrame): RiderFields {
     garments[at] = jacket;
     const waist = limbless ? TROUSERS.waistY - point.y : OUTSIDE;
     garments[at + 1] = limbless ? Math.min(waist, shin) : OUTSIDE;
-    garments[at + 2] =
+    const glove =
       share.arm > HALF ? along(point, wrist.origin, wrist.axis, scratch) + GLOVES.cuffM : OUTSIDE;
-    garments[at + 3] = Math.max(waist, jacket - JACKET.hideInsideM);
+    garments[at + 2] = glove;
+    garments[at + 3] = Math.max(waist, jacket - JACKET.hideInsideM, glove - GLOVES.hideM);
   }
   return fields;
 }

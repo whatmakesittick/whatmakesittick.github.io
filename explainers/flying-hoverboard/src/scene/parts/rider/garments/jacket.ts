@@ -141,7 +141,7 @@ function settleEdge(patch: Patch, v: number, jacket: JacketFrame, fields: RiderF
   const anchor = vec(patch, v, R.anchor, new Vector3());
   const edge = edgeOf(patch, v, jacket);
   if (edge === 'hem') point.y = jacket.hemY;
-  if (edge === 'collar') point.y = anchor.y;
+  if (edge === 'collar') point.y = anchor.y + JACKET.collarRiseM;
   if (edge === 'cuff') {
     const wrist = wristOf(patch, v, fields);
     const scratch = new Vector3();

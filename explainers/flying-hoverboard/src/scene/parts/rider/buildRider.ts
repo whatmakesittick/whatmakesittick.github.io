@@ -10,20 +10,21 @@ import type { Steps } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
 import type { AssemblyResources } from '../../assembly';
 import { decodeRider } from './figure/decode';
-import { clothLift } from './garments/cloth';
 import { CHANNELS, riderFields, sharesAt } from './garments/fields';
 import { jacketMesh, jacketSteps } from './garments/jacket';
 import { applyJacketPaint } from './garments/jacketShader';
 import { trouserMesh, trouserSteps } from './garments/trousers';
-import { GARMENT_COLORS, RIDER_ATTRIBUTES, applyCloth, applyGarments } from './garments/paint';
+import { RIDER_GARMENTS, applyCloth } from './garments/paint';
 import { RIDER_FINISHES } from './finishes';
 import type { RiderFinish } from './finishes';
 import type { Rider } from './index';
 import { Boot } from './gear/boot';
-import { HelmetShape, goggleGeometries, shellGeometry } from './gear/helmet';
+import { gloveSteps } from './gear/glove';
+import { HelmetShape, helmetGeometries } from './gear/helmet';
+import { applyMirror } from './gear/lens';
 import { RiderFigure } from './rider';
 import { stanceAt } from '../../../model/flight';
-import { SIDES } from './stance/measure';
+import { PREFIX, SIDES } from './stance/measure';
 import type { StancePose } from './stance/pose';
 import { RiderRig } from './stance/riderRig';
 
@@ -56,24 +57,15 @@ function* build(data: FigureData, resources: AssemblyResources): Steps<Rider> {
   );
   const helmet = new HelmetShape(figure, headShare, headCentre);
   yield;
-  const lift = clothLift(figure, fields);
-  yield;
   const root = new Group();
   root.name = RIDER_PART;
   const body = new FigureBody({
     figure,
     toRig: rig.toBoard,
     partRules: PART_RULES,
-    attributes: [
-      { name: RIDER_ATTRIBUTES.distances, data: fields.garments, itemSize: CHANNELS },
-      { name: RIDER_ATTRIBUTES.lift, data: lift, itemSize: 1 },
-    ],
+    attributes: [{ name: RIDER_GARMENTS, data: fields.garments, itemSize: CHANNELS }],
     track: (item) => builder.track(item),
-    materialOf: () =>
-      applyGarments(
-        applyCloth(builder.material(RIDER_PART, 'body')),
-        builder.swatches(RIDER_PART, GARMENT_COLORS),
-      ),
+    materialOf: () => applyCloth(builder.material(RIDER_PART, 'body')),
   });
   root.add(body.mesh);
   yield;
@@ -90,6 +82,15 @@ function* build(data: FigureData, resources: AssemblyResources): Steps<Rider> {
   const trousers = trouserMesh(figure, yield* trouserSteps(figure, fields), fields);
   builder.mesh(trousers.geometry, RIDER_PART, 'trousers', root);
   yield;
+  const gloves = yield* gloveSteps(figure, fields);
+  builder.mesh(gloves.cuffs.geometry, RIDER_PART, 'gloves', root);
+  const hands = SIDES.map((side) => {
+    const hand = new Group();
+    builder.mesh(gloves.hands[side], RIDER_PART, 'gloves', hand);
+    root.add(hand);
+    return attachToJoint(figure, frame, `${PREFIX[side]}_wrist`, hand, rig.toBoard);
+  });
+  yield;
   const first = rig.pose(REST_STANCE);
   const meshes = {
     upper: (geometry: BufferGeometry, parent: Group) =>
@@ -105,16 +106,18 @@ function* build(data: FigureData, resources: AssemblyResources): Steps<Rider> {
   const headAnchor = new Object3D();
   headAnchor.position.copy(helmet.centre);
   head.add(headAnchor);
-  builder.mesh(shellGeometry(helmet), RIDER_PART, 'helmet', head);
-  const goggles = goggleGeometries(helmet);
-  builder.mesh(goggles.strap, RIDER_PART, 'strap', head);
-  builder.mesh(goggles.frame, RIDER_PART, 'goggleFrame', head);
-  builder.mesh(goggles.lens, RIDER_PART, 'lens', head);
+  const gear = helmetGeometries(helmet);
+  builder.mesh(gear.helmet, RIDER_PART, 'helmet', head);
+  builder.mesh(gear.strap, RIDER_PART, 'strap', head);
+  builder.mesh(gear.trim, RIDER_PART, 'goggleFrame', head);
+  head.add(new Mesh(builder.track(gear.lens), applyMirror(builder.material(RIDER_PART, 'lens'))));
   root.add(head);
   const followers = [
     attachToJoint(figure, frame, HEAD_JOINT, head, rig.toBoard),
     () => jacket.update(),
     () => trousers.update(),
+    () => gloves.cuffs.update(),
+    ...hands,
   ];
   const rider = new RiderFigure({
     root,

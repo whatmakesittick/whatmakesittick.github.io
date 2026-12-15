@@ -5,6 +5,7 @@ export const JACKET = {
   sleeveBeyondWristM: 0,
   collarFrontY: 1.53,
   collarBackY: 1.6,
+  collarRiseM: 0.045,
   collarFrontM: 0.04,
   collarBaseY: 1.43,
   collarBlendM: 0.03,
@@ -83,11 +84,6 @@ export const TROUSERS = {
 
 export const ANKLE_FOLLOW = { fromM: -0.01, toM: 0.11 } as const;
 
-export const GLOVES = { cuffM: 0.075, bandM: 0.014 } as const;
+export const GLOVES = { cuffM: 0.075, hideM: 0.03 } as const;
 
-export const LIFT = {
-  glove: 0.004,
-  cuff: 0.024,
-  liner: 0.002,
-  edgeM: 0.004,
-} as const;
+export const LINER_M = 0.002;
