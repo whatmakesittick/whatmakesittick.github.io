@@ -32,10 +32,10 @@ describe('camera views', () => {
     expect(pose.position.x).toBeLessThan(CHASE.position[0]);
   });
 
-  it('aims the close views at their motors and the low view under the centre of mass', () => {
-    expect(followPose('motorClose', CHASE, SOURCES, SLOPES).target.toArray()).toEqual([
-      ...MOTOR_POINT,
-    ]);
+  it('aims just above the side motors and the low view under the centre of mass', () => {
+    const [x, y, z] = followPose('motorClose', CHASE, SOURCES, SLOPES).target.toArray();
+    expect([x, z]).toEqual([MOTOR_POINT[0], MOTOR_POINT[2]]);
+    expect(y - MOTOR_POINT[1]).toBeCloseTo(0.45, 5);
     expect(followPose('liftLow', CHASE, SOURCES, SLOPES).target.y).toBeCloseTo(2.6, 5);
     expect(FOLLOW_VIEWS.failureClose.anchor).toBe('stoppedMotor');
   });
