@@ -43,7 +43,8 @@ export interface Board {
 }
 
 const BREATH = { periodS: 3.6, depth: 0.16 };
-const LABEL_MOTORS = { cornerMotors: 2, sideMotors: 4, centreMotors: 8, controllers: 6 };
+const LABEL_MOTORS = { cornerMotors: 2, sideMotors: 4, centreMotors: 8, controllers: 4 };
+const LABEL_X = { deck: -0.62, lightRim: 0.7 };
 const CAN_MIDDLE = (BOARD.motor.canTop + BOARD.motor.canBottom) / 2;
 const LEG_LABEL = { index: 2, y: 0.25 };
 const HALF_WIDTH = BOARD.deck.width / 2;
@@ -60,8 +61,8 @@ function placeAnchors(roots: Readonly<Record<BoardPartId, Group>>): Record<Board
   const side = MOTORS[LABEL_MOTORS.sideMotors];
   const [legX, legZ] = LEG_POSITIONS[LEG_LABEL.index];
   return {
-    deck: anchorAt(roots.deck, 0.55, BOARD.deck.top, HALF_WIDTH - BOARD.deck.rim / 2),
-    lightRim: anchorAt(roots.lightRim, -0.55, STRIP_Y, HALF_WIDTH + 0.004),
+    deck: anchorAt(roots.deck, LABEL_X.deck, BOARD.deck.top, HALF_WIDTH - BOARD.deck.rim / 2),
+    lightRim: anchorAt(roots.lightRim, LABEL_X.lightRim, STRIP_Y, HALF_WIDTH + 0.004),
     bindings: anchorAt(roots.bindings, ...bindingPoint(0, [0.08, RIDER.soleY + 0.06, -0.03])),
     battery: anchorAt(roots.battery, 0, BATTERY_TOP - 0.05, BATTERY_FACE_Z),
     cornerMotors: canAnchor(roots.cornerMotors, LABEL_MOTORS.cornerMotors),
