@@ -1,4 +1,4 @@
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { Mesh, Vector3 } from 'three';
 import type { Object3D } from 'three';
 import { MaterialLibrary } from '@core/scene/materials';
@@ -38,6 +38,8 @@ function isUnder(object: Object3D, root: Object3D): boolean {
 const materials = new MaterialLibrary();
 const textures = createSceneTextures();
 const assembly = runNow(createFlyingHoverboardAssembly({ materials, textures }, stateAt(6)));
+
+beforeAll(() => vi.dynamicImportSettled());
 
 afterAll(() => {
   assembly.dispose();

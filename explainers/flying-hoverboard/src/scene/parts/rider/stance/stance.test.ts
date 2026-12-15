@@ -12,7 +12,7 @@ import { BOOT_SOLE_M } from './legs';
 import { PREFIX, SIDES } from './measure';
 import { RiderRig } from './riderRig';
 
-const STEP_S = 0.25;
+const STEP_S = 1;
 const FOOT_JOINTS = ['foot', 'ball'];
 const MAX_DRIFT_MM = 2;
 const MAX_TARGET_MM = 3;
