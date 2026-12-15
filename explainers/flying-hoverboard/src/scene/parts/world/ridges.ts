@@ -1,6 +1,6 @@
 import { BufferAttribute, BufferGeometry, Color, Mesh } from 'three';
 import type { Material } from 'three';
-import { FULL_TURN, smoothstep } from '@core/math';
+import { FULL_TURN, smoothstep, toRadians } from '@core/math';
 import { riverCentreZ } from '../../../model/layout';
 import { profileHeight } from './grid';
 import { PALETTE } from './look';
@@ -8,37 +8,40 @@ import { fieldNoise } from './noise';
 
 interface Layer {
   radius: number;
-  rise: readonly [number, number];
+  lift: readonly [number, number];
 }
 
-const CENTRE_X = 130;
-const SEGMENTS = 96;
+const CENTRE_X = 60;
+const SEGMENTS = 160;
+const ROWS = 3;
 const LAYERS: readonly Layer[] = [
-  { radius: 560, rise: [30, 130] },
-  { radius: 820, rise: [80, 210] },
-  { radius: 1100, rise: [140, 310] },
-  { radius: 1400, rise: [210, 420] },
+  { radius: 650, lift: [1.5, 5] },
+  { radius: 950, lift: [2.5, 7] },
+  { radius: 1300, lift: [3.5, 8.5] },
 ];
 const SHAPE = {
-  wavelength: 170,
-  octaves: 3,
+  wavelength: 120,
+  octaves: 4,
+  sharpness: 1.4,
   seed: 83,
   sink: 12,
   slope: 1.3,
   shoulder: 0.55,
 } as const;
-const GATE = [110, 320] as const;
-const TINT = { foot: 0.7, top: 0.35 } as const;
+const GATE = [60, 420] as const;
+const TINT = { foot: 0.7, top: 0.35, haze: 0.22 } as const;
 
 function rise(layer: Layer, index: number, angle: number): number {
-  const along = (angle * layer.radius) / SHAPE.wavelength;
-  const ridge =
-    1 - Math.abs(2 * fieldNoise(along, index * SHAPE.seed, SHAPE.octaves, SHAPE.seed) - 1);
-  return layer.rise[0] + (layer.rise[1] - layer.rise[0]) * ridge;
+  const reach = layer.radius / SHAPE.wavelength;
+  const x = Math.cos(angle) * reach + index * SHAPE.seed;
+  const crest =
+    1 - Math.abs(2 * fieldNoise(x, Math.sin(angle) * reach, SHAPE.octaves, SHAPE.seed) - 1);
+  const lift = layer.lift[0] + (layer.lift[1] - layer.lift[0]) * crest ** SHAPE.sharpness;
+  return layer.radius * Math.tan(toRadians(lift));
 }
 
 function ring(layer: Layer, index: number, positions: number[], colours: number[]): void {
-  const forest = new Color(PALETTE.darkForest);
+  const forest = new Color(PALETTE.darkForest).lerp(new Color(PALETTE.horizon), index * TINT.haze);
   const rock = new Color(PALETTE.rock);
   const tint = (share: number) => forest.clone().lerp(rock, share);
   for (let segment = 0; segment <= SEGMENTS; segment += 1) {
@@ -72,13 +75,12 @@ function ring(layer: Layer, index: number, positions: number[], colours: number[
 
 function ridgeIndex(layers: number): number[] {
   const index: number[] = [];
-  const rows = 3;
-  const perLayer = (SEGMENTS + 1) * rows;
+  const perLayer = (SEGMENTS + 1) * ROWS;
   for (let layer = 0; layer < layers; layer += 1) {
     for (let segment = 0; segment < SEGMENTS; segment += 1) {
-      for (let row = 0; row < rows - 1; row += 1) {
-        const a = layer * perLayer + segment * rows + row;
-        const b = a + rows;
+      for (let row = 0; row < ROWS - 1; row += 1) {
+        const a = layer * perLayer + segment * ROWS + row;
+        const b = a + ROWS;
         index.push(a, b, a + 1, b, b + 1, a + 1);
       }
     }

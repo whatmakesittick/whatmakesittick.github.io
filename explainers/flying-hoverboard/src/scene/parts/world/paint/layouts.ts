@@ -7,7 +7,7 @@ export interface Layout {
 }
 
 export const TERRAIN_TILE_M = 24;
-export const STONE_TILE_M = 1.6;
+export const STONE_TILE_M = 1.2;
 export const TREAD_TILE_M = 0.5;
 export const ROAD_TILE = { across: 6, along: 24 } as const;
 

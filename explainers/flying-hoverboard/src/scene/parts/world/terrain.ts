@@ -46,14 +46,13 @@ const STOPS: readonly Stop[] = [
 ];
 
 const VARIETY = {
-  zones: { scale: [1 / 60, 1 / 45], share: 0.55 },
+  zones: { scale: [1 / 60, 1 / 45], share: 0.3 },
   ochre: { scale: [1 / 34, 1 / 26], from: 0.58, to: 0.74, share: 0.6 },
-  streaks: { scale: [1 / 7, 1 / 110], from: 0.52, to: 0.72, share: 0.75 },
-  ledges: { spacing: 17, sway: 0.35, from: 0.82, to: 0.93, gate: [0.42, 0.6], share: 0.85 },
+  streaks: { scale: [1 / 7, 1 / 110], from: 0.56, to: 0.74, share: 0.45 },
   foot: { height: 4, share: 0.35 },
   forest: { scale: 1 / 80, share: 0.6 },
-  meadow: { scale: 1 / 170, from: 0.6, to: 0.74, share: 0.7, thin: 0.6 },
-  outcrop: { scale: 1 / 33, from: 0.68, to: 0.8, share: 0.7, above: 10 },
+  meadow: { scale: 1 / 170, from: 0.62, to: 0.76, share: 0.45, thin: 0.6 },
+  outcrop: { scale: 1 / 33, from: 0.72, to: 0.84, share: 0.35, above: 10 },
   shade: { scale: 1 / 20, gain: 0.24 },
   near: [180, 260],
 } as const;
@@ -64,17 +63,15 @@ const ROWS_PER_STEP = 40;
 const DETAIL = {
   base: 0.3,
   gain: 1.4,
-  broadTile: 61,
-  broadBase: 0.6,
-  broadGain: 0.8,
-  broadRelief: 1.6,
-  relief: 1.4,
+  second: 0.577,
+  shift: [0.31, 0.17],
+  contrast: 1.5,
+  relief: 2.2,
 } as const;
 const SEEDS = {
   zones: 3,
   ochre: 5,
   streaks: 7,
-  ledges: 9,
   forest: 11,
   meadow: 13,
   outcrop: 17,
@@ -114,30 +111,21 @@ function noiseAt(x: number, y: number, scale: readonly [number, number], seed: n
   return fieldNoise(x * scale[0], y * scale[1], 3, seed);
 }
 
-function cliffColour(x: number, y: number, rock: number, colour: Color): number {
-  const { zones, ochre, streaks, ledges, foot } = VARIETY;
+function cliffColour(x: number, y: number, rock: number, colour: Color): void {
+  const { zones, ochre, streaks, foot } = VARIETY;
   colour.lerp(TINTS.rock, rock * zones.share * noiseAt(x, y, zones.scale, SEEDS.zones));
   const rust = smoothstep(noiseAt(x, y, ochre.scale, SEEDS.ochre), ochre.from, ochre.to);
   colour.lerp(TINTS.ochre, rock * rust * ochre.share);
   const streak = smoothstep(noiseAt(x, y, streaks.scale, SEEDS.streaks), streaks.from, streaks.to);
   colour.lerp(TINTS.stain, rock * streak * streaks.share);
   colour.lerp(TINTS.stain, rock * foot.share * (1 - smoothstep(y, 0, foot.height)));
-  const sway = ledges.sway * fieldNoise(x / ledges.spacing, 0, 2, SEEDS.ledges);
-  const level = y / ledges.spacing + sway;
-  const gate = smoothstep(
-    fieldNoise(x / ledges.spacing, level, 2, SEEDS.ledges + 1),
-    ...ledges.gate,
-  );
-  const ledge = smoothstep(level - Math.floor(level), ledges.from, ledges.to) * gate * rock;
-  colour.lerp(TINTS.dark, ledge * ledges.share);
-  return ledge * ledges.share;
 }
 
 function vary(x: number, y: number, z: number, weights: Weights, colour: Color): Weights {
   const [rock, foliage] = weights;
   const { forest, meadow, outcrop, shade, near } = VARIETY;
   const close = 1 - smoothstep(Math.abs(z - riverCentreZ(x)), ...near);
-  const ledge = rock > 0 ? cliffColour(x, y, rock, colour) : 0;
+  if (rock > 0) cliffColour(x, y, rock, colour);
   const dense = fieldNoise(x * forest.scale, z * forest.scale, 3, SEEDS.forest);
   const open =
     close *
@@ -166,10 +154,7 @@ function vary(x: number, y: number, z: number, weights: Weights, colour: Color):
         2) *
       LOOK.albedo,
   );
-  return [
-    Math.max(0, Math.min(1, rock + bare - ledge)),
-    Math.min(1, foliage * (1 - open * meadow.thin) * (1 - bare) + ledge),
-  ];
+  return [Math.min(1, rock + bare), foliage * (1 - open * meadow.thin) * (1 - bare)];
 }
 
 function craggy(normals: BufferAttribute, positions: BufferAttribute, surfaces: BufferAttribute) {
@@ -254,11 +239,11 @@ vec3 reliefNormal(vec3 position, vec3 normal, vec2 slope, float facing) {
 
 const DETAIL_FRAGMENT = /* glsl */ `
 vec4 detail = texture2D(map, vMapUv);
-vec4 broad = texture2D(map, vec2(vMistWorld.x, vMistWorld.y + vMistWorld.z) * ${f(1 / DETAIL.broadTile)});
-float grain = dot(detail.rgb, vSurface);
-float coarse = dot(broad.rgb, vSurface);
-terrainRelief = (detail.a + broad.a * ${f(DETAIL.broadRelief)}) * vSurface.x;
-diffuseColor.rgb *= (${f(DETAIL.base)} + ${f(DETAIL.gain)} * grain) * (${f(DETAIL.broadBase)} + ${f(DETAIL.broadGain)} * coarse);
+vec4 other = texture2D(map, vMapUv * ${f(DETAIL.second)} + vec2(${DETAIL.shift.map(f).join(', ')}));
+vec4 mixed = 0.5 + (detail + other - 1.0) * ${f(DETAIL.contrast / 2)};
+float grain = dot(mixed.rgb, vSurface);
+terrainRelief = mixed.a * vSurface.x;
+diffuseColor.rgb *= ${f(DETAIL.base)} + ${f(DETAIL.gain)} * grain;
 `;
 
 const RELIEF_FRAGMENT = /* glsl */ `

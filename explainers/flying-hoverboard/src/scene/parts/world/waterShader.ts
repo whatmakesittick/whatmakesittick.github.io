@@ -2,6 +2,7 @@ import { glslFloat } from '@core/scene/shaderPatch';
 import { lampSpots } from './platform';
 import { CENTRE, PLATFORM, TERRACE_Y } from './site';
 import { RIM_GLSL } from './rim';
+import { SKY_DOME } from './sky';
 import { MIST_GLSL } from './shading';
 
 const f = (value: number) => glslFloat(value, 4);
@@ -72,6 +73,8 @@ uniform vec2 uHeading;
 uniform vec3 uBody;
 uniform vec3 uZenith;
 uniform vec3 uHorizon;
+uniform vec4 uBand;
+uniform vec4 uLine;
 uniform vec3 uHeel;
 uniform vec3 uToe;
 uniform vec3 uFoam;
@@ -82,7 +85,10 @@ varying vec2 vRiver;
 varying float vOffset;
 
 vec3 sky(vec3 ray) {
-  return mix(uHorizon, uZenith, pow(clamp(ray.y, 0.0, 1.0), ${f(WATER.skyCurve)}));
+  float up = clamp(ray.y, 0.0, 1.0);
+  vec3 colour = mix(uHorizon, uZenith, pow(up, ${f(WATER.skyCurve)}));
+  colour = mix(colour, uBand.rgb, exp(-up * ${f(SKY_DOME.bandFalloff)}) * uBand.a);
+  return mix(colour, uLine.rgb, exp(-up * ${f(SKY_DOME.lineFalloff)}) * uLine.a);
 }
 
 vec3 wall(vec3 colour, vec3 ray, float face, float top, float soft, vec3 rock) {
