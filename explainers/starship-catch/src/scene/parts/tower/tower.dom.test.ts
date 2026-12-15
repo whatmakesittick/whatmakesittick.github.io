@@ -66,11 +66,11 @@ describe('tower unit', () => {
 
   it('draws still frames unless playing or swapping the far tower', () => {
     unit.setState(stateAt(HANG_PHASE, false, true));
-    expect(unit.update?.(FRAME, viewInfo(200, NEAR, 1))).toBe(false);
-    expect(unit.update?.(FRAME, viewInfo(20000, FAR, 1))).toBe(true);
-    expect(unit.update?.(FRAME, viewInfo(20000, FAR, 1))).toBe(false);
+    expect(unit.update?.(FRAME, viewInfo(200, NEAR, 1, false))).toBe(false);
+    expect(unit.update?.(FRAME, viewInfo(20000, FAR, 1, false))).toBe(true);
+    expect(unit.update?.(FRAME, viewInfo(20000, FAR, 1, false))).toBe(false);
     unit.setState(stateAt(HANG_PHASE, true));
-    expect(unit.update?.(FRAME, viewInfo(200, NEAR, 1))).toBe(true);
+    expect(unit.update?.(FRAME, viewInfo(200, NEAR, 1, false))).toBe(true);
     tracker.dispose();
   });
 });

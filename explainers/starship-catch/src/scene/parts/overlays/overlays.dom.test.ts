@@ -96,9 +96,9 @@ describe('overlays', () => {
   it('settles after the camera stops', () => {
     const overlays = build();
     overlays.setState(stateAt(FALLING_S));
-    overlays.update?.(1 / 60, viewInfo(600, CAMERA, 0));
-    expect(overlays.update?.(1 / 60, viewInfo(600, CAMERA, 1))).toBe(false);
+    overlays.update?.(1 / 60, viewInfo(600, CAMERA, 0, false));
+    expect(overlays.update?.(1 / 60, viewInfo(600, CAMERA, 1, false))).toBe(false);
     overlays.setState(stateAt(FALLING_S, { ...ALL_ON, forces: false }));
-    expect(overlays.update?.(1 / 60, viewInfo(600, new Vector3(1, 2, 3), 2))).toBe(false);
+    expect(overlays.update?.(1 / 60, viewInfo(600, new Vector3(1, 2, 3), 2, false))).toBe(false);
   });
 });
