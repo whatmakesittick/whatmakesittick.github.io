@@ -12,7 +12,7 @@ describe('forces', () => {
 
   it('draws motor differences three times larger and nothing on the stopped motor', () => {
     expect(motorArrowScale(10, 10)).toBe(1);
-    expect(motorArrowScale(11, 10)).toBeCloseTo(1.3, 9);
+    expect(motorArrowScale(11, 10)).toBeCloseTo(1.2, 9);
     const flight = flightAt(20, 75, 'oneOut');
     expect(motorArrowScale(flight.motorThrustsN[0], workingMean(flight))).toBe(0);
   });

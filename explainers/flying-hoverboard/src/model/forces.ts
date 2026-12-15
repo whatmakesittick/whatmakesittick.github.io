@@ -3,7 +3,7 @@ import { DRAG_AREA_M2, G, RHO } from './constants';
 import { totalMassKg } from './hover';
 
 export const WEIGHT_ARROW_M = 1.2;
-export const MOTOR_ARROW_GAIN = 3;
+export const MOTOR_ARROW_GAIN = 2;
 export const SIDEWAYS_ARROW_GAIN = 10;
 
 export interface ForceReading {

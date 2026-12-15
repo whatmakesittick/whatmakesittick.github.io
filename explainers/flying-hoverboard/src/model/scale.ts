@@ -1,3 +1,4 @@
+import { unshiftedZ } from './cliff';
 import { G } from './constants';
 import { WATER_Y, terrainHeightAt } from './layout';
 
@@ -17,5 +18,5 @@ export function fromKgf(kgf: number): number {
 }
 
 export function cameraFloor(x: number, z: number): number {
-  return Math.max(terrainHeightAt(x, z), WATER_Y) + MIN_CAMERA_CLEARANCE_M;
+  return Math.max(terrainHeightAt(x, unshiftedZ(x, z)), WATER_Y) + MIN_CAMERA_CLEARANCE_M;
 }

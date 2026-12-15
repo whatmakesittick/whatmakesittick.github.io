@@ -1,4 +1,5 @@
-import { FULL_TURN, clamp, smoothstep } from '@core/math';
+import { clamp } from '@core/math';
+import { cliffFace, heelShift } from '../../../model/cliff';
 import { riverCentreZ, terrainHeightAt } from '../../../model/layout';
 import { fieldNoise } from './noise';
 
@@ -115,35 +116,15 @@ export function profileHeight(offset: number): number {
   return terrainHeightAt(0, riverCentreZ(0) + offset);
 }
 
-const BUTTRESSES = {
-  broad: { amplitude: 2.4, wavelength: 53, phase: 1.3 },
-  ribs: { amplitude: 1.5, wavelength: 23, phase: 0.4 },
-  swell: { wavelength: 97, floor: 0.35 },
-} as const;
 const RELIEF = {
-  lip: [-69, -63],
-  foot: [-40, -35],
   knobs: { size: 10, depth: 0.5 },
   limit: 1,
   seed: 29,
 } as const;
 
-function wave(x: number, wavelength: number, phase = 0): number {
-  return Math.sin((x / wavelength) * FULL_TURN + phase);
-}
-
-export function heelShift(x: number): number {
-  const { broad, ribs, swell } = BUTTRESSES;
-  const swelling = swell.floor + (1 - swell.floor) * Math.abs(wave(x, swell.wavelength));
-  return (
-    broad.amplitude * wave(x, broad.wavelength, broad.phase) +
-    ribs.amplitude * swelling * wave(x, ribs.wavelength, ribs.phase)
-  );
-}
-
 export function cliffRelief(x: number, y: number, offset: number): number {
-  const { lip, foot, knobs, limit, seed } = RELIEF;
-  const gate = smoothstep(offset, ...lip) * (1 - smoothstep(offset, ...foot));
+  const { knobs, limit, seed } = RELIEF;
+  const gate = cliffFace(offset);
   if (gate <= 0) return 0;
   const knob = fieldNoise(x / knobs.size, y / knobs.size, 2, seed + 2) - 0.5;
   const detail = clamp(2 * knobs.depth * knob, -limit, limit);

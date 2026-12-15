@@ -302,7 +302,6 @@ export const ARROW_STYLES = {
 
 export const FORCES = {
   motorMeanM: 0.42,
-  motorGain: 2,
   motorBaseY: 0.6,
   dash: 0.07,
   gap: 0.045,

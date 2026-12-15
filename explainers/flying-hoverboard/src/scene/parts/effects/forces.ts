@@ -9,7 +9,13 @@ import {
 } from 'three';
 import { clamp } from '@core/math';
 import type { AssemblyState, FlightReading, Point } from '../../../ids';
-import { SIDEWAYS_ARROW_GAIN, WEIGHT_ARROW_M, forcesAt, workingMean } from '../../../model/forces';
+import {
+  SIDEWAYS_ARROW_GAIN,
+  WEIGHT_ARROW_M,
+  forcesAt,
+  motorArrowScale,
+  workingMean,
+} from '../../../model/forces';
 import { PROP_RADIUS_M } from '../../../model/constants';
 import { totalMassKg } from '../../../model/hover';
 import { MOTORS, PROP_Y } from '../../../model/layout';
@@ -68,10 +74,6 @@ function plan(
   dashed = false,
 ): ForcePlan {
   return { origin, direction, length, tone, style, dashed };
-}
-
-export function motorArrowScale(thrustN: number, meanN: number): number {
-  return 1 + FORCES.motorGain * (thrustN / meanN - 1);
 }
 
 function motorPlans(flight: FlightReading): ForcePlan[] {
