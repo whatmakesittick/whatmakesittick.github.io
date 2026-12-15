@@ -38,9 +38,9 @@ export const CHAPTER_CONTROL_DEFAULTS: Readonly<ChapterControls> = {
   catchMassT: LANDING_MASS_T.mid,
 };
 
-export const START_PRESET: PresetId = 'why';
+const START_PRESET: PresetId = 'why';
 const START = PRESETS[START_PRESET];
-export const START_PHASE = START.startAt ?? 0;
+const START_PHASE = START.startAt ?? 0;
 
 export function snapCatchMass(tonnes: number): number {
   const { min, max, step } = CATCH_MASS_RANGE;

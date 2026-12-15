@@ -83,12 +83,20 @@ describe('starship catch camera views', () => {
     });
   });
 
-  it('starts every chase view above the ground', () => {
-    const slopes = framingSlopes(STAGES.phone, FOV_SLOPE);
-    [0, 30, 50, 56, 79, 99].forEach((phase) => {
-      const chase = chaseTargetAt(phase, runAt(phase).vehicle);
+  it('opens every chase view at its own angle, with no lift off the ground', () => {
+    Object.values(STAGES).forEach((stage) => {
+      const slopes = framingSlopes(stage, FOV_SLOPE);
       (Object.keys(CHASE_VIEWS) as ChaseView[]).forEach((view) => {
-        expect(chasePose(chase, CHASE_VIEWS[view], slopes).position.y).toBeGreaterThan(2.99);
+        const start = startOf(view);
+        const { position, target } = chasePose(
+          chaseTargetAt(start, runAt(start).vehicle),
+          CHASE_VIEWS[view],
+          slopes,
+        );
+        const offset = position.sub(target);
+        const { bearing, elevation } = CHASE_VIEWS[view];
+        expect(Math.atan2(offset.z, offset.x), view).toBeCloseTo(bearing, 6);
+        expect(Math.asin(offset.y / offset.length()), view).toBeCloseTo(elevation, 6);
       });
     });
   });

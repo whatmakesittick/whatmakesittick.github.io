@@ -50,11 +50,6 @@
   font-size: 0.8125rem;
 }
 
-.chapter .caption {
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
 .range-widget__header {
   flex-wrap: wrap;
 }

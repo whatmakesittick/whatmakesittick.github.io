@@ -27,17 +27,17 @@ export function speedText(run: RunReading): string {
   return run.inOrbit ? t('readouts.inOrbit') : formatKmh(toKmh(run.vehicle.speed));
 }
 
-export function enginesText({ vehicle }: RunReading): string {
+function enginesText({ vehicle }: RunReading): string {
   return formatEngines(vehicle.id, vehicle.enginesLit);
 }
 
-export function toCatchText({ inOrbit, vehicle }: RunReading): string {
+function toCatchText({ inOrbit, vehicle }: RunReading): string {
   if (inOrbit) return formatHoursMinutes(vehicle.timeToCatch);
   if (vehicle.caught) return t('readouts.caught');
   return formatSeconds(vehicle.timeToCatch);
 }
 
-export function loadText({ load }: RunReading): string {
+function loadText({ load }: RunReading): string {
   if (load.highT <= NO_LOAD_T) return formatTonnes(NO_LOAD_T);
   return formatTonnesRange(load.lowT, load.highT);
 }

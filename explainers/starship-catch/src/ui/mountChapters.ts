@@ -15,7 +15,7 @@ import {
 } from '../model';
 import { CATCH_MASS_RANGE, liveReading } from '../state';
 import type { StarshipCatchStore } from '../state';
-import { chapterOf } from './chapters';
+import { chapterElement } from './chapters';
 import {
   formatGees,
   formatLoadForce,
@@ -34,7 +34,7 @@ export function fallBraking(phase: number): number {
 }
 
 function mountFall(root: Document, store: StarshipCatchStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'fall'), store, {
+  return mountLiveReadouts(chapterElement(root, 'fall'), store, {
     fallHeight: (state) => heightText(liveReading(state)),
     fallSpeed: (state) => speedText(liveReading(state)),
     fallBraking: ({ phase }) => formatGees(fallBraking(phase)),
@@ -42,14 +42,14 @@ function mountFall(root: Document, store: StarshipCatchStore): Disposer {
 }
 
 function mountBurn(root: Document, store: StarshipCatchStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'burn'), store, {
+  return mountLiveReadouts(chapterElement(root, 'burn'), store, {
     burnThrust: ({ burnEngines }) => formatThrust(thrustMn(Number(burnEngines))),
     burnRatio: ({ burnEngines }) => formatTimesWeight(thrustToWeight(Number(burnEngines))),
   });
 }
 
 function mountWeight(root: Document, store: StarshipCatchStore): Disposer {
-  return mountRangeWidget(chapterOf(root, 'weight'), store, {
+  return mountRangeWidget(chapterElement(root, 'weight'), store, {
     control: 'catchMass',
     range: CATCH_MASS_RANGE,
     select: (state) => [state.catchMassT] as const,

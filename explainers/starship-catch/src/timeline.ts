@@ -17,7 +17,7 @@ const SCRUBBER_STEP_S = 0.1;
 const FINE_STEP_S = 0.5;
 const COARSE_STEP_S = 5;
 
-export function formatClock(seconds: number): string {
+function formatClock(seconds: number): string {
   const { hours, minutes, seconds: rest } = clockParts(seconds);
   if (hours === 0) {
     return t('timeline.clockMinutes', {
@@ -47,7 +47,7 @@ export function formatSpeed(speed: number): string {
   return t('timeline.speedValue', { factor: formatNumber(speed) });
 }
 
-export function describeSpeed(speed: number): string {
+function describeSpeed(speed: number): string {
   return t('timeline.speedDescribe', { factor: formatNumber(speed) });
 }
 

@@ -20,7 +20,7 @@ export interface ViewFramer {
 }
 
 const BOUNDS_REGION: RegionId = 'site';
-export const FLOOR_Y = 0;
+const FLOOR_Y = 0;
 
 export class StarshipCatchController {
   readonly views: ViewFramer;

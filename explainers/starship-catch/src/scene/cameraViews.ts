@@ -18,7 +18,7 @@ export interface ChaseSpec {
   spans: number;
 }
 
-export const FOLLOW_MODE: FollowMode = 'position';
+const FOLLOW_MODE: FollowMode = 'position';
 
 export const VIEW_DISTANCE: Readonly<Record<CameraView, Required<CameraDistance>>> = {
   towerWide: { min: 30, max: 2500 },
@@ -63,7 +63,7 @@ export const FOLLOWED_ANCHORS: Readonly<Partial<Record<CameraView, AnchorId>>> =
   catchClose: 'beam',
 };
 
-export function chaseDirection(bearing: number, elevation: number): Vector3 {
+function chaseDirection(bearing: number, elevation: number): Vector3 {
   const level = Math.cos(elevation);
   return new Vector3(level * Math.cos(bearing), Math.sin(elevation), level * Math.sin(bearing));
 }
