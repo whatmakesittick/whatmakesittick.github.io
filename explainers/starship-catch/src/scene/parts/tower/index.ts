@@ -99,7 +99,10 @@ class TowerUnit implements SceneUnit {
 export function* buildTower(context: PartContext): Steps<SceneUnit> {
   const lattice = yield* new Lattice().build(context);
   yield;
-  const arms = SIDES.map(armGeometry);
+  const arms = [armGeometry(SIDES[0])];
+  yield;
+  arms.push(armGeometry(SIDES[1]));
+  yield;
   const carriage = carriageGeometry();
   const rig = new Rig(context, carriage, arms);
   yield;
@@ -111,6 +114,7 @@ export function* buildTower(context: PartContext): Steps<SceneUnit> {
   );
   yield;
   const pad = padOne(context, lattice, carriage, arms, mount);
+  yield;
   const guides = new Guides(context, rig);
   const unit = new TowerUnit(lattice, rig, guides, {
     near: [lattice.near, ...pad.near],
