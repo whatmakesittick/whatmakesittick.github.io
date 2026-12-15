@@ -10,7 +10,7 @@ function matte(color: string, roughness: number, metalness = 0): MaterialFinish 
 export const KIT = {
   jacket: '#d45f2a',
   zip: '#3a2a22',
-  trousers: '#323b47',
+  trousers: '#4a515c',
   gloves: '#23262b',
   cuffBand: '#3b3f46',
   liner: '#2b2e34',
@@ -26,6 +26,7 @@ export const KIT = {
 export const RIDER_FINISHES = {
   body: matte(KIT.liner, 0.9),
   jacket: { ...matte(KIT.jacket, 0.78), side: DoubleSide },
+  trousers: { ...matte('#ffffff', 0.86), vertexColors: true, side: DoubleSide },
   bootUpper: { ...matte('#ffffff', 0.74), vertexColors: true },
   bootSole: matte(KIT.bootSole, 0.92),
   bootStrap: matte(KIT.bootStrap, 0.6),

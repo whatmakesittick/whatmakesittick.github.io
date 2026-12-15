@@ -7,14 +7,13 @@ import type { RestFrame } from '@core/figure/body/restFrame';
 import type { Side } from '@core/figure/retarget';
 import { smoothstep } from '@core/math';
 import { AXES, PREFIX } from '../stance/measure';
-import { FOLDS, GLOVES, JACKET, TROUSERS } from './cut';
+import { GLOVES, JACKET, TROUSERS } from './cut';
 
 export const CHANNELS = 4;
 export const OUTSIDE = -1;
 const CROTCH_BAND_M = 0.012;
 const CROTCH_FLOOR_Y = 0.5;
 export const HALF = 0.5;
-const FULL_TURN = Math.PI * 2;
 
 const REGION_RULES: readonly PartRule[] = [
   [/_(foot|talocrural|subtalar|transversetarsal|ball)$/, 'leg'],
@@ -39,7 +38,6 @@ export interface Landmarks {
 
 export interface RiderFields {
   readonly garments: Float32Array;
-  readonly extents: Float32Array;
   readonly shares: Float32Array;
   readonly regions: readonly string[];
   readonly marks: Landmarks;
@@ -134,44 +132,12 @@ export function shinReach(point: Vector3, marks: Landmarks, scratch: Vector3): n
   return along(point, ankle.origin, ankle.axis, scratch) - TROUSERS.hemAboveAnkleM;
 }
 
-function fold(reach: number, wave: number, azimuth: number, amount: number): [number, number] {
-  const base = (reach / wave) * FULL_TURN;
-  const phase =
-    base +
-    FOLDS.twist * azimuth +
-    FOLDS.wobble * Math.sin(base * FOLDS.wobbleRate + FOLDS.wobbleTurn * azimuth);
-  const patch = 0.5 + 0.5 * Math.sin(azimuth * FOLDS.patchTurn + base * FOLDS.patchRate);
-  return [phase, amount * (FOLDS.patchy + (1 - FOLDS.patchy) * patch)];
-}
-
-function foldAt(
-  point: Vector3,
-  share: VertexShares,
-  marks: Landmarks,
-  scratch: Vector3,
-): [number, number] {
-  const side = sideOf(point);
-  if (share.leg > HALF) {
-    const knee = marks.knee[side];
-    const fromKnee = along(point, knee.origin, knee.axis, scratch);
-    const azimuth = limbAzimuth(point, knee, scratch);
-    const back = 1 + (FOLDS.kneeBack - 1) * smoothstep(azimuth, Math.PI / 2, Math.PI);
-    const kneeFold = (1 - smoothstep(Math.abs(fromKnee), 0, FOLDS.kneeReachM)) * back;
-    const hem = Math.max(shinReach(point, marks, scratch), 0);
-    const hemFold = 1 - smoothstep(hem, 0, FOLDS.hemReachM);
-    if (kneeFold > hemFold) return fold(fromKnee, FOLDS.kneeWaveM, azimuth, kneeFold);
-    return fold(hem, FOLDS.hemWaveM, azimuth, hemFold);
-  }
-  return [0, 0];
-}
-
 export function riderFields(figure: Figure, frame: RestFrame): RiderFields {
   const regions = partsOf(REGION_RULES);
   const shares = partWeights(figure, REGION_RULES);
   const marks = landmarks(figure, frame);
   const garments = new Float32Array(figure.vertexCount * CHANNELS);
-  const extents = new Float32Array(figure.vertexCount * CHANNELS);
-  const fields: RiderFields = { garments, extents, shares, regions, marks };
+  const fields: RiderFields = { garments, shares, regions, marks };
   const point = new Vector3();
   const scratch = new Vector3();
   for (let v = 0; v < figure.vertexCount; v++) {
@@ -183,13 +149,11 @@ export function riderFields(figure: Figure, frame: RestFrame): RiderFields {
     const wrist = marks.wrist[sideOf(point)];
     const jacket = share.head > HALF ? OUTSIDE : jacketGap(point, share, marks, scratch);
     garments[at] = jacket;
-    garments[at + 1] = limbless ? Math.min(TROUSERS.waistY - point.y, shin) : OUTSIDE;
+    const waist = limbless ? TROUSERS.waistY - point.y : OUTSIDE;
+    garments[at + 1] = limbless ? Math.min(waist, shin) : OUTSIDE;
     garments[at + 2] =
       share.arm > HALF ? along(point, wrist.origin, wrist.axis, scratch) + GLOVES.cuffM : OUTSIDE;
-    garments[at + 3] = Math.max(share.leg > HALF ? -shin : OUTSIDE, jacket - JACKET.hideInsideM);
-    const [phase, amplitude] = foldAt(point, share, marks, scratch);
-    extents[at + 2] = phase;
-    extents[at + 3] = amplitude;
+    garments[at + 3] = Math.max(waist, jacket - JACKET.hideInsideM);
   }
   return fields;
 }

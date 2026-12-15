@@ -10,11 +10,11 @@ import type { Steps } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
 import type { AssemblyResources } from '../../assembly';
 import { decodeRider } from './figure/decode';
-import { clothFields } from './garments/cloth';
+import { clothLift } from './garments/cloth';
 import { CHANNELS, riderFields, sharesAt } from './garments/fields';
-import { ClothSmoother } from './garments/smooth';
-import { Jacket, jacketPaint, jacketSteps } from './garments/jacket';
+import { jacketMesh, jacketSteps } from './garments/jacket';
 import { applyJacketPaint } from './garments/jacketShader';
+import { trouserMesh, trouserSteps } from './garments/trousers';
 import { GARMENT_COLORS, RIDER_ATTRIBUTES, applyCloth, applyGarments } from './garments/paint';
 import { RIDER_FINISHES } from './finishes';
 import type { RiderFinish } from './finishes';
@@ -56,9 +56,7 @@ function* build(data: FigureData, resources: AssemblyResources): Steps<Rider> {
   );
   const helmet = new HelmetShape(figure, headShare, headCentre);
   yield;
-  const cloth = clothFields(figure, fields);
-  yield;
-  const smoother = new ClothSmoother(figure, cloth.smooth);
+  const lift = clothLift(figure, fields);
   yield;
   const root = new Group();
   root.name = RIDER_PART;
@@ -68,8 +66,7 @@ function* build(data: FigureData, resources: AssemblyResources): Steps<Rider> {
     partRules: PART_RULES,
     attributes: [
       { name: RIDER_ATTRIBUTES.distances, data: fields.garments, itemSize: CHANNELS },
-      { name: RIDER_ATTRIBUTES.extents, data: fields.extents, itemSize: CHANNELS },
-      { name: RIDER_ATTRIBUTES.lift, data: cloth.lift, itemSize: 1 },
+      { name: RIDER_ATTRIBUTES.lift, data: lift, itemSize: 1 },
     ],
     track: (item) => builder.track(item),
     materialOf: () =>
@@ -82,18 +79,16 @@ function* build(data: FigureData, resources: AssemblyResources): Steps<Rider> {
   yield;
   const shell = yield* jacketSteps(figure, frame, fields);
   yield;
-  const jacket = new Jacket(
-    figure,
-    shell.patch,
-    shell.joints,
-    jacketPaint(shell.patch, fields, shell.jacket),
-  );
+  const jacket = jacketMesh(figure, shell, fields);
   root.add(
     new Mesh(
       builder.track(jacket.geometry),
       applyJacketPaint(builder.material(RIDER_PART, 'jacket')),
     ),
   );
+  yield;
+  const trousers = trouserMesh(figure, yield* trouserSteps(figure, fields), fields);
+  builder.mesh(trousers.geometry, RIDER_PART, 'trousers', root);
   yield;
   const first = rig.pose(REST_STANCE);
   const meshes = {
@@ -119,13 +114,13 @@ function* build(data: FigureData, resources: AssemblyResources): Steps<Rider> {
   const followers = [
     attachToJoint(figure, frame, HEAD_JOINT, head, rig.toBoard),
     () => jacket.update(),
+    () => trousers.update(),
   ];
   const rider = new RiderFigure({
     root,
     headAnchor,
     rig,
     body,
-    smoother,
     followers,
     fitters: boots.map((boot) => (pose: StancePose) => boot.fit(pose)),
     tracker,

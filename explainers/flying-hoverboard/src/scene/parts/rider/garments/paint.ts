@@ -11,28 +11,22 @@ export const RIDER_ATTRIBUTES = {
 } as const;
 
 const TONES: readonly (readonly [color: string, roughness: number])[] = [
-  [KIT.trousers, 0.88],
   [KIT.gloves, 0.72],
   [KIT.cuffBand, 0.6],
 ];
 
 export const GARMENT_COLORS = TONES.map(([color]) => color);
-const GARMENT = { trousers: 0, gloves: 1, cuffBand: 2 } as const;
-const FOLD_SHADE = 0.5;
+const GARMENT = { gloves: 0, cuffBand: 1 } as const;
 const GLSL_DIGITS = 4;
 
 function glsl(value: number): string {
   return glslFloat(value, GLSL_DIGITS);
 }
 
-const TROUSERS = 'vGarments.y';
 const GLOVE = 'vGarments.z';
 const CUT = 'vGarments.w';
-const FOLD_PHASE = 'vGarmentExtents.z';
-const FOLD_AMOUNT = 'vGarmentExtents.w';
 
 const PAINT = [
-  paintCall(GARMENT.trousers, TROUSERS),
   paintCall(GARMENT.gloves, GLOVE),
   paintCall(GARMENT.cuffBand, `min(${GLOVE}, ${glsl(GLOVES.bandM)} - ${GLOVE})`),
 ].join('\n');
@@ -47,17 +41,7 @@ export const applyGarments = createGarmentPatcher({
 const VERTEX_HEAD = `attribute float ${RIDER_ATTRIBUTES.lift};`;
 const VERTEX_BODY = `transformed += objectNormal * ${RIDER_ATTRIBUTES.lift};`;
 
-const FRAGMENT_HEAD = /* glsl */ `
-float riderCloth() {
-  return garmentCover(${TROUSERS}) * (1.0 - garmentCover(${GLOVE}));
-}
-`;
-
 const FRAGMENT_CUT = `if (${CUT} > 0.0) discard;`;
-
-const FRAGMENT_SHADE = /* glsl */ `
-diffuseColor.rgb *= 1.0 - ${glsl(FOLD_SHADE)} * ${FOLD_AMOUNT} * riderCloth() * (0.5 - 0.5 * sin(${FOLD_PHASE}));
-`;
 
 function inject(source: string, anchor: string, addition: string): string {
   if (!source.includes(anchor)) throw new Error(`Shader anchor missing: ${anchor}`);
@@ -67,16 +51,10 @@ function inject(source: string, anchor: string, addition: string): string {
 function patch(shader: WebGLProgramParametersWithUniforms): void {
   shader.vertexShader = inject(shader.vertexShader, '#include <common>', VERTEX_HEAD);
   shader.vertexShader = inject(shader.vertexShader, '#include <begin_vertex>', VERTEX_BODY);
-  shader.fragmentShader = inject(shader.fragmentShader, '#include <common>', FRAGMENT_HEAD);
   shader.fragmentShader = inject(
     shader.fragmentShader,
     '#include <clipping_planes_fragment>',
     FRAGMENT_CUT,
-  );
-  shader.fragmentShader = inject(
-    shader.fragmentShader,
-    '#include <color_fragment>',
-    FRAGMENT_SHADE,
   );
 }
 

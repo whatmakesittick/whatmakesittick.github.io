@@ -2,7 +2,6 @@ import type { Group, Object3D } from 'three';
 import type { FigureBody } from '@core/figure/body/figureBody';
 import type { ResourceTracker } from '@core/scene/resources';
 import type { RiderStance } from '../../../ids';
-import type { ClothSmoother } from './garments/smooth';
 import type { Rider } from './index';
 import type { StancePose } from './stance/pose';
 import type { RiderRig } from './stance/riderRig';
@@ -12,7 +11,6 @@ export interface RiderParts {
   readonly headAnchor: Object3D;
   readonly rig: RiderRig;
   readonly body: FigureBody;
-  readonly smoother: ClothSmoother;
   readonly followers: readonly (() => void)[];
   readonly fitters: readonly ((pose: StancePose) => void)[];
   readonly tracker: ResourceTracker;
@@ -47,9 +45,8 @@ export class RiderFigure implements Rider {
   setStance(stance: RiderStance): void {
     if (sameStance(this.applied, stance)) return;
     this.applied = stance;
-    const { rig, body, smoother, followers, fitters } = this.parts;
+    const { rig, body, followers, fitters } = this.parts;
     const pose = rig.pose(stance);
-    smoother.apply();
     body.update();
     followers.forEach((follow) => follow());
     fitters.forEach((fit) => fit(pose));

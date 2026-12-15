@@ -18,8 +18,8 @@ export const JACKET = {
   hemFlareReachM: 0.12,
   hangBlendM: 0.08,
   minClearM: 0.012,
-  relax: 0.5,
-  relaxPasses: 4,
+  relax: 0.6,
+  relaxPasses: 6,
   weightPasses: 8,
   foldM: 0.0045,
   elbowReachM: 0.1,
@@ -39,41 +39,55 @@ export const JACKET = {
   sideSeamFromX: 0.1,
 } as const;
 
-export const TROUSERS = { waistY: 1.02, hemAboveAnkleM: 0.085 } as const;
+export const TROUSERS = {
+  waistY: 1.02,
+  hemAboveAnkleM: 0.03,
+  waistM: 0.012,
+  thighM: 0.034,
+  underBlendM: 0.06,
+  crotchReachM: 0.1,
+  crotchFloor: 0.35,
+  legM: 0.094,
+  legFromM: 0.12,
+  legFullM: 0.3,
+  kneeAboveM: 0.06,
+  hangBlendM: 0.16,
+  minClearM: 0.01,
+  relax: 0.6,
+  relaxPasses: 6,
+  weightPasses: 8,
+  dropM: 0.05,
+  dropReachM: 0.12,
+  flareM: 0.006,
+  foldM: 0.009,
+  kneeFoldM: 0.003,
+  breakOnsetM: 0.015,
+  breakM: 0.15,
+  breakWaveM: 0.042,
+  breakPatch: 0.45,
+  breakPatchTurns: 3,
+  breakBack: 0.5,
+  kneeReachM: 0.08,
+  kneeWaveM: 0.05,
+  kneeFront: 0,
+  twist: 0.8,
+  rimM: 0.005,
+  facingM: 0.03,
+  tuckBelowM: 0.01,
+  tuckAboveM: 0.05,
+  tuckShade: 0.55,
+  bandM: 0.035,
+  bandEdgeM: 0.012,
+  bandShade: 0.22,
+} as const;
+
+export const ANKLE_FOLLOW = { fromM: -0.01, toM: 0.11 } as const;
 
 export const GLOVES = { cuffM: 0.075, bandM: 0.014 } as const;
 
 export const LIFT = {
-  trousers: 0.019,
-  trouserHem: 0.03,
-  trouserHemReachM: 0.12,
-  hemCarryM: 0.05,
   glove: 0.004,
   cuff: 0.024,
   liner: 0.002,
   edgeM: 0.004,
-} as const;
-
-export const SMOOTH = { trousers: 0.7 } as const;
-
-export const TAPER = {
-  crotchReachM: 0.09,
-  crotchFloor: 0.25,
-  kneeReachM: 0.09,
-  kneeFloor: 0.3,
-} as const;
-
-export const FOLDS = {
-  kneeReachM: 0.13,
-  kneeWaveM: 0.05,
-  kneeBack: 1.6,
-  hemReachM: 0.14,
-  hemWaveM: 0.04,
-  twist: 0.9,
-  wobble: 1.3,
-  wobbleRate: 0.37,
-  wobbleTurn: 2.1,
-  patchy: 0.35,
-  patchTurn: 3,
-  patchRate: 0.21,
 } as const;

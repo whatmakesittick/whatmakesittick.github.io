@@ -1,3 +1,4 @@
+import { BufferAttribute, BufferGeometry, Vector3 } from 'three';
 import type { Figure } from '@core/figure';
 import { MATRIX, multiplyInto } from '@core/figure/matrix';
 import { computeNormals } from '@core/figure/normals';
@@ -5,6 +6,12 @@ import { AXES } from '../stance/measure';
 
 const TRIANGLE = 3;
 const STRIDE = MATRIX + AXES;
+const WELD_DIGITS = 5;
+const BINS = { rowM: 0.015, columns: 40 } as const;
+const FULL_TURN = Math.PI * 2;
+const SPREAD_PASSES = 2;
+
+export const BODY = { normal: 3, anchor: 6, extras: 9 } as const;
 
 export interface Patch {
   readonly stride: number;
@@ -14,6 +21,153 @@ export interface Patch {
 
 export function recordCount(patch: Patch): number {
   return patch.records.length / patch.stride;
+}
+
+export function vec(patch: Patch, v: number, at: number, out: Vector3): Vector3 {
+  return out.fromArray(patch.records, v * patch.stride + at);
+}
+
+function welded(positions: Float32Array, indices: Uint16Array): number[] {
+  const first = new Map<string, number>();
+  const target = Array.from({ length: positions.length / AXES }, (_, v) => {
+    const key = Array.from(positions.subarray(v * AXES, v * AXES + AXES), (x) =>
+      x.toFixed(WELD_DIGITS),
+    ).join();
+    const known = first.get(key);
+    if (known !== undefined) return known;
+    first.set(key, v);
+    return v;
+  });
+  return Array.from(indices, (v) => target[v]);
+}
+
+export function bodyPatch(
+  figure: Figure,
+  influence: ShellInfluence,
+  extras: (v: number) => readonly number[],
+): Patch {
+  const records: number[] = [];
+  for (let v = 0; v < figure.vertexCount; v++) {
+    const point = figure.positions.subarray(v * AXES, v * AXES + AXES);
+    records.push(...point, ...figure.normals.subarray(v * AXES, v * AXES + AXES), ...point);
+    records.push(...extras(v));
+    bodyWeights(figure, influence, v, records);
+  }
+  return {
+    stride: records.length / figure.vertexCount,
+    records,
+    indices: welded(figure.positions, figure.indices),
+  };
+}
+
+export function isCut(patch: Patch, v: number, field: number): boolean {
+  return patch.records[v * patch.stride + field] === 0;
+}
+
+export function keepClear(patch: Patch, v: number, goal: number): void {
+  const point = vec(patch, v, 0, new Vector3());
+  const anchor = vec(patch, v, BODY.anchor, new Vector3());
+  const normal = vec(patch, v, BODY.normal, new Vector3());
+  const lift = point.clone().sub(anchor).dot(normal);
+  if (lift >= goal) return;
+  point.addScaledVector(normal, goal - lift).toArray(patch.records, v * patch.stride);
+}
+
+export function relaxPatch(
+  patch: Patch,
+  links: readonly number[][],
+  [passes, amount]: readonly [number, number],
+  field: number,
+  fix: (v: number, edge: boolean) => void,
+): void {
+  const edges = new Set(
+    boundaryEdges(patch.indices)
+      .flat()
+      .filter((v) => isCut(patch, v, field)),
+  );
+  for (let pass = 0; pass < passes; pass++) {
+    smoothChannel(patch, links, 0, AXES, 1, () => amount);
+    for (let v = 0; v < recordCount(patch); v++) fix(v, edges.has(v));
+  }
+}
+
+export function towardAxis(point: Vector3, origin: Vector3, axis: Vector3): Vector3 {
+  const offset = point.clone().sub(origin);
+  return offset.addScaledVector(axis, -offset.dot(axis)).normalize().negate();
+}
+
+export interface ShellAxis {
+  readonly origin: Vector3;
+  readonly up: Vector3;
+  readonly front: Vector3;
+  readonly side: Vector3;
+}
+
+export class RadiusMap {
+  private readonly rows: number;
+  private readonly radii: Float32Array;
+  private readonly floor: number;
+  private readonly axis: ShellAxis;
+  private readonly radial = new Vector3();
+
+  constructor(floor: number, ceiling: number, axis: ShellAxis, least?: (height: number) => number) {
+    this.floor = floor;
+    this.axis = axis;
+    this.rows = Math.ceil((ceiling - floor) / BINS.rowM) + 1;
+    this.radii = new Float32Array(this.rows * BINS.columns);
+    for (let r = 0; least && r < this.rows; r++) {
+      this.radii.fill(least(floor + r * BINS.rowM), r * BINS.columns, (r + 1) * BINS.columns);
+    }
+  }
+
+  private cell(point: Vector3): [number, number] {
+    const { origin, up, front, side } = this.axis;
+    const height = this.radial.copy(point).sub(origin).dot(up);
+    this.radial.addScaledVector(up, -height);
+    const row = Math.min(Math.max((height - this.floor) / BINS.rowM, 0), this.rows - 1);
+    const turn = Math.atan2(this.radial.dot(side), this.radial.dot(front));
+    return [row, ((turn + Math.PI) / FULL_TURN) * BINS.columns];
+  }
+
+  add(point: Vector3): void {
+    const [row, column] = this.cell(point);
+    const at = Math.round(row) * BINS.columns + (Math.floor(column) % BINS.columns);
+    this.radii[at] = Math.max(this.radii[at], this.radial.length());
+  }
+
+  hang(): void {
+    const { radii, rows } = this;
+    for (let r = rows - 2; r >= 0; r--) {
+      for (let c = 0; c < BINS.columns; c++) {
+        radii[r * BINS.columns + c] = Math.max(
+          radii[r * BINS.columns + c],
+          radii[(r + 1) * BINS.columns + c],
+        );
+      }
+    }
+    for (let pass = 0; pass < SPREAD_PASSES; pass++) {
+      const source = radii.slice();
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < BINS.columns; c++) {
+          const at = (cc: number): number =>
+            source[r * BINS.columns + ((cc + BINS.columns) % BINS.columns)];
+          radii[r * BINS.columns + c] = Math.max(at(c), (at(c - 1) + at(c + 1)) / 2);
+        }
+      }
+    }
+  }
+
+  pushOut(point: Vector3, amount: number): void {
+    const [row, column] = this.cell(point);
+    const c0 = Math.floor(column - 0.5);
+    const t = column - 0.5 - c0;
+    const at = (c: number): number =>
+      this.radii[Math.round(row) * BINS.columns + ((c + BINS.columns) % BINS.columns)];
+    const goal = at(c0) * (1 - t) + at(c0 + 1) * t;
+    const radius = this.radial.length();
+    if (radius >= goal || radius === 0) return;
+    point.addScaledVector(this.radial, ((goal - radius) / radius) * amount);
+  }
 }
 
 function mix(patch: Patch, out: number[], a: number, b: number, t: number): number {
@@ -343,5 +497,25 @@ export class ShellSkin {
               rotations[r + 2] * bindTranslations[joint * AXES + 2]);
       }
     });
+  }
+}
+
+export class ShellMesh {
+  readonly geometry = new BufferGeometry();
+  private readonly skin: ShellSkin;
+
+  constructor(figure: Figure, patch: Patch, joints: readonly number[], weightsAt: number) {
+    this.skin = new ShellSkin(figure, patch, joints, weightsAt);
+    this.geometry.setAttribute('position', new BufferAttribute(this.skin.positions, AXES));
+    this.geometry.setAttribute('normal', new BufferAttribute(this.skin.normals, AXES));
+    this.geometry.setIndex(new BufferAttribute(this.skin.indices, 1));
+  }
+
+  update(): void {
+    this.skin.update();
+    computeNormals(this.skin.positions, this.skin.indices, this.skin.normals);
+    this.geometry.getAttribute('position').needsUpdate = true;
+    this.geometry.getAttribute('normal').needsUpdate = true;
+    this.geometry.computeBoundingSphere();
   }
 }
