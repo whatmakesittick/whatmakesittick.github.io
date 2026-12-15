@@ -1,12 +1,13 @@
 import type { SceneOptions } from '@core/scene/shell';
 import { THEME } from '../theme';
-import { SCENE_LIMITS, UNDIMMED_PARTS } from './constants';
+import { HIGHLIGHT_DIM, SCENE_LIMITS, UNDIMMED_PARTS } from './constants';
 
 export const SCENE_OPTIONS: SceneOptions = {
   background: THEME.haze,
   fog: { color: THEME.haze, near: SCENE_LIMITS.fogNear, far: SCENE_LIMITS.fogFar },
   stage: false,
   camera: {
+    fov: SCENE_LIMITS.cameraFov,
     near: SCENE_LIMITS.cameraNear,
     far: SCENE_LIMITS.cameraFar,
     maxPolarAngle: SCENE_LIMITS.maxPolarAngle,
@@ -14,5 +15,5 @@ export const SCENE_OPTIONS: SceneOptions = {
     floorMargin: SCENE_LIMITS.floorMargin,
   },
   gaugeSide: 'right',
-  highlight: { undimmed: UNDIMMED_PARTS },
+  highlight: { dim: HIGHLIGHT_DIM, undimmed: UNDIMMED_PARTS },
 };
