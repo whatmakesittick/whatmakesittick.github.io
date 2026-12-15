@@ -25,6 +25,7 @@ function pauseAt(state: HoverboardStoreState, phase: number): void {
 }
 
 function showMotorStop(state: HoverboardStoreState): void {
+  state.setMotors('oneOut');
   if (prefersReducedMotion()) {
     pauseAt(state, MOTOR_STOP_WINDOW.end);
     return;

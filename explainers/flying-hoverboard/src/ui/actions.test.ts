@@ -54,6 +54,15 @@ describe('chapter actions', () => {
     expect(current('moment')).toBe('motorStops');
   });
 
+  it('takes one motor out when the reader had all ten running', () => {
+    const { store, run, current } = setup();
+    store.getState().applyPreset('failure');
+    store.getState().setMotors('all');
+    run('moment', 'motorStops');
+    expect(store.getState()).toMatchObject({ motors: 'oneOut', phase: 10.5 });
+    expect(current('moment')).toBe('motorStops');
+  });
+
   it('rests after the motor stop with reduced motion', () => {
     prefersReducedMotion(true);
     const { store, run, current } = setup();
