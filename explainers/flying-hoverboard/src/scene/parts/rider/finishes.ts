@@ -10,7 +10,7 @@ function matte(color: string, roughness: number, metalness = 0): MaterialFinish 
 export const KIT = {
   jacket: '#d45f2a',
   zip: '#3a2a22',
-  trousers: '#2f3742',
+  trousers: '#323b47',
   gloves: '#23262b',
   cuffBand: '#3b3f46',
   liner: '#2b2e34',
@@ -19,7 +19,7 @@ export const KIT = {
   bootStrap: '#2a2a2b',
   helmet: '#e6e8eb',
   goggleFrame: '#1b1c1f',
-  lens: '#c9742e',
+  lens: '#e8913f',
   strap: '#30343a',
 } as const;
 
@@ -30,7 +30,7 @@ export const RIDER_FINISHES = {
   bootStrap: matte(KIT.bootStrap, 0.6),
   helmet: matte(KIT.helmet, 0.42),
   goggleFrame: matte(KIT.goggleFrame, 0.55),
-  lens: { ...matte(KIT.lens, 0.1, 0.75), side: DoubleSide },
+  lens: { ...matte(KIT.lens, 0.15, 0.35), side: DoubleSide },
   strap: matte(KIT.strap, 0.85),
 } as const satisfies Record<string, MaterialFinish>;
 

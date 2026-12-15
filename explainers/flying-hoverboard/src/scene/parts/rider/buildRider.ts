@@ -98,7 +98,6 @@ function* build(data: FigureData, resources: AssemblyResources): Steps<Rider> {
   builder.mesh(goggles.strap, RIDER_PART, 'strap', head);
   builder.mesh(goggles.frame, RIDER_PART, 'goggleFrame', head);
   builder.mesh(goggles.lens, RIDER_PART, 'lens', head);
-  builder.mesh(goggles.vent, RIDER_PART, 'goggleFrame', head);
   root.add(head);
   const followers = [attachToJoint(figure, frame, HEAD_JOINT, head, rig.toBoard)];
   const rider = new RiderFigure({

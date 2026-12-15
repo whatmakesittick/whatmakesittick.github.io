@@ -1,6 +1,6 @@
 export const JACKET = {
   hemFrontAboveCrotchM: 0.075,
-  hemBackAboveCrotchM: 0.005,
+  hemBackAboveCrotchM: 0.04,
   sleeveBeyondWristM: 0.012,
   collarFrontY: 1.5,
   collarBackY: 1.555,
@@ -8,7 +8,7 @@ export const JACKET = {
   zipFromY: 0.86,
 } as const;
 
-export const TROUSERS = { waistY: 1.02, hemAboveAnkleM: 0.1 } as const;
+export const TROUSERS = { waistY: 1.02, hemAboveAnkleM: 0.085 } as const;
 
 export const GLOVES = { cuffM: 0.075, bandM: 0.014 } as const;
 
@@ -18,9 +18,10 @@ export const LIFT = {
   collar: 0.016,
   jacketHem: 0.006,
   jacketHemReachM: 0.07,
-  trousers: 0.013,
-  trouserHem: 0.024,
+  trousers: 0.019,
+  trouserHem: 0.03,
   trouserHemReachM: 0.12,
+  hemCarryM: 0.05,
   glove: 0.004,
   cuff: 0.024,
   cuffSleeve: 0.009,
@@ -43,14 +44,14 @@ export const TAPER = {
 
 export const FOLDS = {
   kneeReachM: 0.13,
-  kneeWaveM: 0.032,
+  kneeWaveM: 0.05,
   kneeBack: 1.6,
   hemReachM: 0.14,
-  hemWaveM: 0.026,
+  hemWaveM: 0.04,
   elbowReachM: 0.11,
-  elbowWaveM: 0.03,
+  elbowWaveM: 0.045,
   cuffReachM: 0.09,
-  cuffWaveM: 0.022,
+  cuffWaveM: 0.035,
   twist: 0.9,
   wobble: 1.3,
   wobbleRate: 0.37,

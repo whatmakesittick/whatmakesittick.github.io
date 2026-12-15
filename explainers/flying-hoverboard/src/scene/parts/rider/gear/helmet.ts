@@ -27,10 +27,6 @@ export const HELMET = {
   lensM: 0.009,
   strapHalfRad: toRadians(5),
   strapM: 0.003,
-  ventFromRad: toRadians(122),
-  ventToRad: toRadians(134),
-  ventHalfRad: toRadians(24),
-  ventM: 0.002,
   surfaceRows: 22,
   patchRows: 6,
   patchColumns: 40,
@@ -183,7 +179,7 @@ function lensBottom(azimuth: number, grow: number): number {
 
 export function goggleGeometries(
   shape: HelmetShape,
-): Record<'frame' | 'lens' | 'strap' | 'vent', BufferGeometry> {
+): Record<'frame' | 'lens' | 'strap', BufferGeometry> {
   const top =
     (grow: number): Bound =>
     () =>
@@ -209,13 +205,6 @@ export function goggleGeometries(
       strapHalf,
       HELMET.strapM,
       Math.PI,
-    ),
-    vent: patchGeometry(
-      shape,
-      () => HELMET.ventFromRad,
-      () => HELMET.ventToRad,
-      HELMET.ventHalfRad,
-      HELMET.ventM,
     ),
   };
 }

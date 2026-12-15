@@ -20,7 +20,7 @@ const TONES: readonly (readonly [color: string, roughness: number])[] = [
 
 export const GARMENT_COLORS = TONES.map(([color]) => color);
 const GARMENT = { trousers: 0, jacket: 1, zip: 2, gloves: 3, cuffBand: 4 } as const;
-const FOLD = { depthM: 0.0035, shade: 0.22 } as const;
+const FOLD_SHADE = 0.5;
 const GLSL_DIGITS = 4;
 
 function glsl(value: number): string {
@@ -57,28 +57,12 @@ const FRAGMENT_HEAD = /* glsl */ `
 float riderCloth() {
   return max(garmentCover(${JACKET}), garmentCover(${TROUSERS})) * (1.0 - garmentCover(${GLOVE}));
 }
-float riderFold() {
-  return ${FOLD_AMOUNT} * riderCloth() * sin(${FOLD_PHASE});
-}
-vec3 riderFoldNormal(vec3 position, vec3 normal, float height) {
-  vec3 dx = dFdx(position);
-  vec3 dy = dFdy(position);
-  vec3 r1 = cross(dy, normal);
-  vec3 r2 = cross(normal, dx);
-  float det = dot(dx, r1);
-  vec3 grad = sign(det) * (dFdx(height) * r1 + dFdy(height) * r2);
-  return normalize(abs(det) * normal - grad);
-}
 `;
 
 const FRAGMENT_CUT = `if (${CUT} > 0.0) discard;`;
 
 const FRAGMENT_SHADE = /* glsl */ `
-diffuseColor.rgb *= 1.0 - ${glsl(FOLD.shade)} * ${FOLD_AMOUNT} * riderCloth() * (0.5 - 0.5 * sin(${FOLD_PHASE}));
-`;
-
-const FRAGMENT_NORMAL = /* glsl */ `
-normal = riderFoldNormal(-vViewPosition, normal, ${glsl(FOLD.depthM)} * riderFold());
+diffuseColor.rgb *= 1.0 - ${glsl(FOLD_SHADE)} * ${FOLD_AMOUNT} * riderCloth() * (0.5 - 0.5 * sin(${FOLD_PHASE}));
 `;
 
 function inject(source: string, anchor: string, addition: string): string {
@@ -99,11 +83,6 @@ function patch(shader: WebGLProgramParametersWithUniforms): void {
     shader.fragmentShader,
     '#include <color_fragment>',
     FRAGMENT_SHADE,
-  );
-  shader.fragmentShader = inject(
-    shader.fragmentShader,
-    '#include <normal_fragment_maps>',
-    FRAGMENT_NORMAL,
   );
 }
 

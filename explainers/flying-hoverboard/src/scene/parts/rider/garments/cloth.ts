@@ -4,8 +4,8 @@ import { along } from '@core/figure/body/hems';
 import type { RestFrame } from '@core/figure/body/restFrame';
 import { smoothstep } from '@core/math';
 import { AXES, PREFIX } from '../stance/measure';
-import { GLOVES, LIFT, SMOOTH, TAPER } from './cut';
-import { CHANNELS, jacketHemY, limbAzimuth, sharesAt, sideOf } from './fields';
+import { GLOVES, LIFT, SMOOTH, TAPER, TROUSERS } from './cut';
+import { CHANNELS, OUTSIDE, jacketHemY, limbAzimuth, sharesAt, sideOf } from './fields';
 import type { RiderFields } from './fields';
 
 const COVER_ONSET = 0.25;
@@ -77,7 +77,9 @@ export function clothFields(figure: Figure, frame: RestFrame, fields: RiderField
     const trousersGap = garments[at + CHANNEL.trousers];
     const hem = 1 - smoothstep(-garments[at + 3], 0, LIFT.trouserHemReachM);
     const trousers =
-      cover(trousersGap) * (LIFT.trousers * crotch * kneeTaper + LIFT.trouserHem * hem);
+      (trousersGap > OUTSIDE ? 1 : 0) *
+      cover(Math.min(TROUSERS.waistY - point.y, LIFT.hemCarryM - garments[at + 3])) *
+      (LIFT.trousers * crotch * kneeTaper + LIFT.trouserHem * hem);
     const gloveGap = garments[at + CHANNEL.gloves];
     const gauntlet = 1 - smoothstep(gloveGap, GLOVES.bandM, GLOVES.cuffM + GLOVES.bandM);
     const gloves = cover(gloveGap) * (LIFT.glove + (LIFT.cuff - LIFT.glove) * gauntlet);
