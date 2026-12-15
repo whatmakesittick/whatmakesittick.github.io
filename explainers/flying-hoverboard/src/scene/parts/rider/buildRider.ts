@@ -11,13 +11,14 @@ import { ResourceTracker } from '@core/scene/resources';
 import type { AssemblyResources } from '../../assembly';
 import { decodeRider } from './figure/decode';
 import { clothFields } from './garments/cloth';
-import { CHANNELS, riderFields } from './garments/fields';
+import { CHANNELS, riderFields, sharesAt } from './garments/fields';
 import { ClothSmoother } from './garments/smooth';
 import { GARMENT_COLORS, RIDER_ATTRIBUTES, applyCloth, applyGarments } from './garments/paint';
 import { RIDER_FINISHES } from './finishes';
 import type { RiderFinish } from './finishes';
 import type { Rider } from './index';
 import { Boot } from './gear/boot';
+import { HelmetShape, goggleGeometries, shellGeometry } from './gear/helmet';
 import { RiderFigure } from './rider';
 import { stanceAt } from '../../../model/flight';
 import { SIDES } from './stance/measure';
@@ -45,6 +46,13 @@ function* build(data: FigureData, resources: AssemblyResources): Steps<Rider> {
   const rig = new RiderRig(figure, frame);
   yield;
   const fields = riderFields(figure, frame);
+  yield;
+  const headCentre = frame.joint(HEAD_JOINT).lerp(frame.joint(HEAD_TOP), 0.5);
+  const headShare = Float32Array.from(
+    { length: figure.vertexCount },
+    (_, v) => sharesAt(fields, v).head,
+  );
+  const helmet = new HelmetShape(figure, headShare, headCentre);
   yield;
   const cloth = clothFields(figure, frame, fields);
   yield;
@@ -83,8 +91,14 @@ function* build(data: FigureData, resources: AssemblyResources): Steps<Rider> {
   const head = new Group();
   head.name = 'head';
   const headAnchor = new Object3D();
-  headAnchor.position.copy(frame.joint(HEAD_JOINT).lerp(frame.joint(HEAD_TOP), 0.5));
+  headAnchor.position.copy(helmet.centre);
   head.add(headAnchor);
+  builder.mesh(shellGeometry(helmet), RIDER_PART, 'helmet', head);
+  const goggles = goggleGeometries(helmet);
+  builder.mesh(goggles.strap, RIDER_PART, 'strap', head);
+  builder.mesh(goggles.frame, RIDER_PART, 'goggleFrame', head);
+  builder.mesh(goggles.lens, RIDER_PART, 'lens', head);
+  builder.mesh(goggles.vent, RIDER_PART, 'goggleFrame', head);
   root.add(head);
   const followers = [attachToJoint(figure, frame, HEAD_JOINT, head, rig.toBoard)];
   const rider = new RiderFigure({
