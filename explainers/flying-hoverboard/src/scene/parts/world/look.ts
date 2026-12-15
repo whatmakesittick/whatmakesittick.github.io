@@ -26,6 +26,7 @@ export interface SkyLook {
 
 export interface WetLook {
   roughness: number;
+  sheen: number;
   tone: string;
   spread: number;
 }
@@ -67,7 +68,7 @@ const LOOKS: Readonly<Record<Scheme, WorldLook>> = {
     rimGlow: 1.35,
     albedo: 0.62,
     edgeLight: 0.7,
-    wet: { roughness: 0.48, tone: '#7b7975', spread: 0.03 },
+    wet: { roughness: 0.62, sheen: 0.1, tone: '#7b7975', spread: 0.03 },
   },
   light: {
     mist: { color: '#e3e8ec', strength: 0.62, low: 10, high: 85, near: 20, far: 260 },
@@ -91,7 +92,7 @@ const LOOKS: Readonly<Record<Scheme, WorldLook>> = {
     rimGlow: 0.75,
     albedo: 0.86,
     edgeLight: 0.15,
-    wet: { roughness: 0.6, tone: '#c4c2bd', spread: 0.06 },
+    wet: { roughness: 0.6, sheen: 0.35, tone: '#c4c2bd', spread: 0.06 },
   },
 };
 
