@@ -31,15 +31,16 @@ const FINISHES = {
 const BODY = {
   hipY: 0.92,
   hipHalf: 0.11,
-  shoulderY: 1.43,
   shoulderHalf: 0.2,
-  headY: 1.62,
+  neck: 0.08,
   headRadius: 0.13,
   thigh: 0.075,
   shin: 0.06,
   torso: 0.17,
   arm: 0.05,
   armLength: 0.6,
+  legSegment: 0.44,
+  torsoLength: 0.5,
 } as const;
 const BOOT = { length: 0.3, height: 0.12, width: 0.12 } as const;
 const SEGMENTS = 10;
@@ -55,21 +56,26 @@ function place(mesh: Mesh, from: Vector3, to: Vector3): void {
   mesh.quaternion.setFromUnitVectors(UP, span.normalize());
 }
 
+function kneeOf(ankle: Vector3, hip: Vector3, bendSign: number): Vector3 {
+  const reach = hip.clone().sub(ankle);
+  const distance = Math.min(reach.length(), 2 * BODY.legSegment - 1e-3);
+  const rise = Math.sqrt(BODY.legSegment ** 2 - (distance / 2) ** 2);
+  const middle = ankle.clone().addScaledVector(reach, 0.5);
+  const side = new Vector3(0, 0, bendSign).projectOnPlane(reach.normalize()).normalize();
+  return middle.addScaledVector(side, rise);
+}
+
 export function createRider(resources: AssemblyResources): Promise<Rider> {
   const geometries: BufferGeometry[] = [];
   const material = (finish: keyof typeof FINISHES): MeshStandardMaterial =>
     resources.materials.get('rider', FINISHES[finish]);
   const root = new Group();
-  const limb = (radius: number, finish: keyof typeof FINISHES): Mesh => {
-    const geometry = new CapsuleGeometry(radius, 1, 4, SEGMENTS);
+  const limb = (radius: number, length: number, finish: keyof typeof FINISHES): Mesh => {
+    const geometry = new CapsuleGeometry(radius, length - 2 * radius, 4, SEGMENTS);
     geometries.push(geometry);
     const mesh = new Mesh(geometry, material(finish));
     root.add(mesh);
     return mesh;
-  };
-  const stretch = (mesh: Mesh, radius: number, from: Vector3, to: Vector3): void => {
-    place(mesh, from, to);
-    mesh.scale.set(1, Math.max(from.distanceTo(to) - 2 * radius, 0.01), 1);
   };
   const bootGeometry = new BoxGeometry(BOOT.width, BOOT.height, BOOT.length);
   const headGeometry = new SphereGeometry(BODY.headRadius, SEGMENTS * 2, SEGMENTS);
@@ -80,10 +86,10 @@ export function createRider(resources: AssemblyResources): Promise<Rider> {
     boot.rotation.y = toRadians(angle);
     root.add(boot);
   });
-  const thighs = FEET.map(() => limb(BODY.thigh, 'trousers'));
-  const shins = FEET.map(() => limb(BODY.shin, 'trousers'));
-  const torso = limb(BODY.torso, 'jacket');
-  const arms = [1, -1].map(() => limb(BODY.arm, 'jacket'));
+  const thighs = FEET.map(() => limb(BODY.thigh, BODY.legSegment, 'trousers'));
+  const shins = FEET.map(() => limb(BODY.shin, BODY.legSegment, 'trousers'));
+  const torso = limb(BODY.torso, BODY.torsoLength, 'jacket');
+  const arms = [1, -1].map(() => limb(BODY.arm, BODY.armLength, 'jacket'));
   const head = new Mesh(headGeometry, material('helmet'));
   const headAnchor = new Object3D();
   headAnchor.position.y = BODY.headRadius;
@@ -93,28 +99,28 @@ export function createRider(resources: AssemblyResources): Promise<Rider> {
 
   function setStance(stance: RiderStance): void {
     const [sx, sz] = stance.shift;
-    const drop = BODY.hipY * (1 - Math.cos(stance.knee) * 0.5 - 0.5);
-    const knee = Math.sin(stance.knee) * 0.22;
+    const hipY = BODY.hipY - BODY.legSegment * (1 - Math.cos(stance.knee));
+    const pelvis = at([sx, hipY, sz]);
     FEET.forEach(({ x }, index) => {
       const ankle = at([x, BOOT.height, 0]);
-      const hip = at([Math.sign(x) * BODY.hipHalf + sx, BODY.hipY - drop, sz]);
-      const kneePoint = ankle
-        .clone()
-        .lerp(hip, 0.5)
-        .add(new Vector3(0, 0, knee));
-      stretch(shins[index], BODY.shin, ankle, kneePoint);
-      stretch(thighs[index], BODY.thigh, kneePoint, hip);
+      const hip = pelvis.clone().add(new Vector3(Math.sign(x) * BODY.hipHalf, 0, 0));
+      const knee = kneeOf(ankle, hip, 1);
+      place(shins[index], ankle, knee);
+      place(thighs[index], knee, hip);
     });
-    const pelvis = at([sx, BODY.hipY - drop, sz]);
-    const chest = at([sx, BODY.shoulderY - drop, sz + Math.sin(stance.hip) * 0.15]);
-    stretch(torso, BODY.torso, pelvis, chest);
-    head.position.copy(chest).add(new Vector3(0, BODY.headY - BODY.shoulderY, 0.03));
+    const lean = new Vector3(0, Math.cos(stance.hip), Math.sin(stance.hip) * 0.3).normalize();
+    const chest = pelvis.clone().addScaledVector(lean, BODY.torsoLength);
+    place(torso, pelvis, chest);
+    head.position.copy(chest).addScaledVector(lean, BODY.headRadius + BODY.neck);
     head.rotation.y = -stance.headYaw;
     arms.forEach((arm, index) => {
       const side = index === 0 ? 1 : -1;
-      const shoulder = chest.clone().add(new Vector3(side * BODY.shoulderHalf, 0, 0));
+      const shoulder = chest
+        .clone()
+        .addScaledVector(lean, -BODY.neck)
+        .add(new Vector3(side * BODY.shoulderHalf, 0, 0));
       const reach = new Vector3(side * Math.sin(stance.armsOut), -Math.cos(stance.armsOut), 0);
-      stretch(arm, BODY.arm, shoulder, shoulder.clone().addScaledVector(reach, BODY.armLength));
+      place(arm, shoulder, shoulder.clone().addScaledVector(reach, BODY.armLength));
     });
   }
 
