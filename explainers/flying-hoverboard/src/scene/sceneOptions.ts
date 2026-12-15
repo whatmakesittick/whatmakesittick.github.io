@@ -3,8 +3,8 @@ import { THEME } from '../theme';
 import { HIGHLIGHT_DIM, SCENE_LIMITS, UNDIMMED_PARTS } from './constants';
 
 export const SCENE_OPTIONS: SceneOptions = {
-  background: THEME.haze,
-  fog: { color: THEME.haze, near: SCENE_LIMITS.fogNear, far: SCENE_LIMITS.fogFar },
+  background: THEME.skyHorizon,
+  fog: { color: THEME.skyHorizon, near: SCENE_LIMITS.fogNear, far: SCENE_LIMITS.fogFar },
   stage: false,
   camera: {
     fov: SCENE_LIMITS.cameraFov,

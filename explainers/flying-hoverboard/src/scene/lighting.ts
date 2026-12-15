@@ -31,7 +31,7 @@ const SCHEME_LIGHT: Readonly<Record<Scheme, SchemeLight>> = {
         direction: sunDirection(SUN_POSITIONS.dark),
       },
       fill: { color: '#c9d7ef', intensity: 1.0, direction: [0.25, 1, 0.45] },
-      rim: { color: '#d2def7', intensity: 1.7, direction: [-0.5, 0.45, -0.9] },
+      rim: { color: '#d2def7', intensity: 2.4, direction: [-0.5, 0.45, -0.9] },
     },
     hemisphere: { sky: '#8ea7cf', ground: '#26323c', intensity: 1.5 },
   },
