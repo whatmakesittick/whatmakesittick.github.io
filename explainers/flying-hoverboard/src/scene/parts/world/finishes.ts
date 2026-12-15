@@ -24,7 +24,7 @@ export function siteFinishes(textures: WorldTextures, envMap: Texture): SiteFini
       color: LOOK.wet.tone,
       map: textures.concrete,
       roughness: LOOK.wet.roughness,
-      envMapIntensity: 1,
+      envMapIntensity: 0.6,
     },
     stone: {
       color: '#d2cabb',

@@ -50,15 +50,15 @@ interface TreeZone extends Zone {
 const RUN_X: Span = [-150, 450];
 const MAX_TRIES = 40;
 const SINK = 0.25;
-const ROCK_SINK = 0.35;
+const ROCK_SINK = 0.5;
 const CLEARANCE = 2;
 const SEEDS = { rocks: 7, trees: 19 } as const;
 
 const ROCK_ZONES: readonly RockZone[] = [
   {
     x: RUN_X,
-    o: [-31.5, -26.5],
-    count: 18,
+    o: [-32.5, -27],
+    count: 30,
     size: [0.5, 1.7],
     squash: [0.5, 0.8],
     wet: [-0.6, 0.1],
@@ -73,7 +73,6 @@ const ROCK_ZONES: readonly RockZone[] = [
   },
   { x: RUN_X, o: [16, 23], count: 3, size: [0.8, 1.4], squash: [0.5, 0.7], wet: [-0.5, -0.1] },
   { x: RUN_X, o: [-22, -16], count: 3, size: [0.8, 1.4], squash: [0.5, 0.7], wet: [-0.5, -0.1] },
-  { x: [-200, 500], o: [-37, -31.5], count: 24, size: [1, 2.6], squash: [0.55, 0.85] },
   { x: RUN_X, o: [31.5, 37], count: 14, size: [0.3, 0.9], squash: [0.5, 0.8] },
 ];
 
@@ -82,31 +81,31 @@ const TREE_ZONES: readonly TreeZone[] = [
     x: [-260, 560],
     o: [-71, -112],
     count: 115,
-    size: [12, 22],
+    size: [9, 16],
     conifers: 0.75,
-    slender: [0.24, 0.32],
+    slender: [0.22, 0.28],
     edgeBias: 1.6,
   },
   {
     x: [-230, 530],
     o: [72, 165],
     count: 165,
-    size: [10, 19],
-    conifers: 0.5,
-    slender: [0.26, 0.36],
+    size: [8, 14],
+    conifers: 0.55,
+    slender: [0.24, 0.32],
   },
   {
     x: [-230, 530],
     o: [165, 240],
     count: 35,
-    size: [12, 20],
-    conifers: 0.6,
-    slender: [0.26, 0.34],
+    size: [9, 15],
+    conifers: 0.65,
+    slender: [0.24, 0.3],
   },
-  { x: [-150, 460], o: [41.5, 60], count: 24, size: [7, 11], conifers: 0.2, slender: [0.42, 0.52] },
+  { x: [-150, 460], o: [41.5, 60], count: 24, size: [6, 9], conifers: 0.3, slender: [0.38, 0.48] },
   { x: RUN_X, o: [-66, -38], count: 36, size: [1.2, 2.8], conifers: 0.15, slender: [0.55, 0.75] },
-  { x: RUN_X, o: [-35, -32.6], count: 10, size: [1.5, 3], conifers: 0, slender: [0.6, 0.8] },
-  { x: RUN_X, o: [36, 38.4], count: 15, size: [5, 8], conifers: 0, slender: [0.45, 0.6] },
+  { x: RUN_X, o: [-36, -33], count: 10, size: [1.5, 3], conifers: 0, slender: [0.6, 0.8] },
+  { x: RUN_X, o: [36, 38.4], count: 15, size: [4, 7], conifers: 0.2, slender: [0.45, 0.6] },
 ];
 
 const KEEP_OUT: readonly { x: Span; o: Span }[] = [

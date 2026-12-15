@@ -1,4 +1,4 @@
-import { smoothstep } from '@core/math';
+import { FULL_TURN, clamp, smoothstep } from '@core/math';
 import { riverCentreZ, terrainHeightAt } from '../../../model/layout';
 import { fieldNoise } from './noise';
 
@@ -115,24 +115,37 @@ export function profileHeight(offset: number): number {
   return terrainHeightAt(0, riverCentreZ(0) + offset);
 }
 
+const BUTTRESSES: readonly (readonly [amplitude: number, wavelength: number, phase: number])[] = [
+  [2.2, 41, 1.3],
+  [1.3, 17, 0.4],
+  [0.7, 7.3, 2.1],
+];
 const RELIEF = {
   lip: [-69, -63],
   foot: [-40, -35],
-  buttress: { wavelength: 38, depth: 2.6 },
-  beds: { height: 11, sway: 0.4, from: 0.7, to: 0.92, depth: 1.1 },
-  knobs: { size: 7, depth: 1.3 },
+  beds: { height: 11, sway: 0.4, from: 0.7, to: 0.92, depth: 0.4 },
+  knobs: { size: 6, depth: 0.6 },
+  limit: 1,
   seed: 29,
 } as const;
 
+export function heelShift(x: number): number {
+  return BUTTRESSES.reduce(
+    (sum, [amplitude, wavelength, phase]) =>
+      sum + amplitude * Math.sin((x / wavelength) * FULL_TURN + phase),
+    0,
+  );
+}
+
 export function cliffRelief(x: number, y: number, offset: number): number {
-  const { lip, foot, buttress, beds, knobs, seed } = RELIEF;
+  const { lip, foot, beds, knobs, limit, seed } = RELIEF;
   const gate = smoothstep(offset, ...lip) * (1 - smoothstep(offset, ...foot));
   if (gate <= 0) return 0;
-  const column = fieldNoise(x / buttress.wavelength, y / (buttress.wavelength * 3), 3, seed) - 0.5;
   const level = y / beds.height + beds.sway * fieldNoise(x / beds.height / 4, 0, 2, seed + 1);
-  const bed = smoothstep(level - Math.floor(level), beds.from, beds.to);
+  const bed = smoothstep(level - Math.floor(level), beds.from, beds.to) - 0.5;
   const knob = fieldNoise(x / knobs.size, y / knobs.size, 2, seed + 2) - 0.5;
-  return gate * (2 * buttress.depth * column + beds.depth * bed + 2 * knobs.depth * knob);
+  const detail = clamp(2 * beds.depth * bed + 2 * knobs.depth * knob, -limit, limit);
+  return gate * (heelShift(x) + detail);
 }
 
 export function arcLengths(offsets: readonly number[]): number[] {

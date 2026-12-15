@@ -1,4 +1,6 @@
 import { glslFloat } from '@core/scene/shaderPatch';
+import { lampSpots } from './platform';
+import { CENTRE, PLATFORM, TERRACE_Y } from './site';
 import { RIM_GLSL } from './rim';
 import { MIST_GLSL } from './shading';
 
@@ -28,9 +30,17 @@ export const WATER = {
     start: [0.3, 1.6],
   },
   rim: { wide: 0.012, sharp: 0.0015, glow: 0.8, sparkle: 1.3, pool: 0.35 },
+  warm: { windows: [23, 35], wide: 0.006, sharp: 0.001, glow: 0.5, sparkle: 0.9 },
 } as const;
 
-const { ripples, streaks, fresnel, heel, toe, foam, wake, rim } = WATER;
+const { ripples, streaks, fresnel, heel, toe, foam, wake, rim, warm } = WATER;
+
+const WINDOW_Y = TERRACE_Y + CENTRE.plinth + (CENTRE.glass.from + CENTRE.glass.to) / 2;
+const WARM_POINTS: readonly (readonly [number, number, number])[] = [
+  ...warm.windows.map((x) => [x, WINDOW_Y, CENTRE.z[0]] as const),
+  ...lampSpots().map(([x, z]) => [x, PLATFORM.lamps.height, z] as const),
+];
+const WARM_GLSL = WARM_POINTS.map((point) => `vec3(${point.map(f).join(', ')})`).join(', ');
 
 export const WATER_VERTEX = /* glsl */ `
 #include <fog_pars_vertex>
@@ -65,6 +75,8 @@ uniform vec3 uHorizon;
 uniform vec3 uHeel;
 uniform vec3 uToe;
 uniform vec3 uFoam;
+uniform vec3 uWarm;
+const vec3 warmPoints[${WARM_POINTS.length}] = vec3[](${WARM_GLSL});
 varying vec3 vWorld;
 varying vec2 vRiver;
 varying float vOffset;
@@ -131,6 +143,10 @@ void main() {
   vec2 glow = rimLight(vWorld, vec3(0.0, 1.0, 0.0), view, ${f(rim.wide)});
   vec2 spark = rimLight(vWorld, normal, view, ${f(rim.sharp)});
   colour += uRimColour * (glow.x * ${f(rim.glow)} + spark.x * ${f(rim.sparkle)} + glow.y * ${f(rim.pool)});
+  for (int index = 0; index < ${WARM_POINTS.length}; index++) {
+    vec3 toLamp = warmPoints[index] - vWorld;
+    colour += uWarm * (glint(toLamp, vec3(0.0, 1.0, 0.0), view, ${f(warm.wide)}) * ${f(warm.glow)} + glint(toLamp, normal, view, ${f(warm.sharp)}) * ${f(warm.sparkle)});
+  }
   gl_FragColor = vec4(colour, 1.0);
   #include <colorspace_fragment>
   gl_FragColor.rgb = applyMist(gl_FragColor.rgb, vWorld);

@@ -1,5 +1,5 @@
+import type { TextureId } from './layouts';
 import { paintPixels } from './recipes';
-import type { TextureId } from './recipes';
 
 export interface PixelResponse {
   id: TextureId;

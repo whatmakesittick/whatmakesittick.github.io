@@ -4,7 +4,7 @@ import type { ResourceTracker } from '@core/scene/resources';
 import { riverCentreZ } from '../../../model/layout';
 import type { SiteFinishes } from './finishes';
 import { ROWS, gridIndex } from './grid';
-import { ROAD_TILE, STONE_TILE_M } from './paint/surfaces';
+import { ROAD_TILE, STONE_TILE_M } from './paint/layouts';
 import { bar, meshOf, metreUvs, post, railRun, slab, steps, tinted } from './shapes';
 import type { Triple } from './shapes';
 import { worldMaterial } from './shading';

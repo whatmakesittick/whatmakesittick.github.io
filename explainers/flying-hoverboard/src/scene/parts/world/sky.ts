@@ -20,6 +20,7 @@ export const SKY_DOME = {
   renderOrder: -1000,
   hazeBand: 0.07,
   glowFalloff: 2.2,
+  bandFalloff: 7,
   cloud: { lift: 0.12, scale: [1.3, 3.1], cover: [0.48, 0.86], band: [0.02, 0.18] },
 } as const;
 
@@ -43,6 +44,7 @@ uniform vec3 uGlow;
 uniform vec3 uCloud;
 uniform vec3 uSun;
 uniform vec4 uShape;
+uniform vec4 uBand;
 varying vec3 vDirection;
 
 float hash(vec2 p) {
@@ -60,6 +62,7 @@ void main() {
   vec3 direction = normalize(vDirection);
   float up = max(direction.y, 0.0);
   vec3 sky = mix(uHorizon, uZenith, pow(up, uShape.x));
+  sky = mix(sky, uBand.rgb, exp(-up * ${f(SKY_DOME.bandFalloff)}) * uBand.a);
   vec2 bearing = normalize(direction.xz + vec2(0.00001));
   float toward = max(dot(bearing, normalize(uSun.xz)), 0.0);
   sky = mix(sky, uGlow, pow(toward, uShape.z) * exp(-up * ${f(SKY_DOME.glowFalloff)}) * uShape.y);
@@ -87,6 +90,7 @@ export function createSkyDome(materials: MaterialLibrary, tracker: ResourceTrack
         uCloud: { value: new Color(sky.cloudTint) },
         uSun: { value: new Vector3(...SUN_DIRECTION) },
         uShape: { value: new Vector4(sky.curve, sky.glowStrength, sky.glowSpread, sky.clouds) },
+        uBand: { value: new Vector4(...new Color(sky.band).toArray(), sky.bandStrength) },
       },
       vertexShader: VERTEX,
       fragmentShader: FRAGMENT,

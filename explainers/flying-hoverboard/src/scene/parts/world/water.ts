@@ -85,6 +85,7 @@ function waterUniforms(textures: WorldTextures, rim: RimUniforms) {
     uHeel: { value: lit(PALETTE.rock, LOOK.wallLight) },
     uToe: { value: lit(PALETTE.forest, LOOK.wallLight) },
     uFoam: { value: new Color(LOOK.foam) },
+    uWarm: { value: new Color(LOOK.windows).multiplyScalar(LOOK.windowGlow) },
   };
 }
 

@@ -8,7 +8,8 @@ import { riverCentreZ } from '../../../model/layout';
 import { COLUMNS, ROWS, arcLengths, cliffRelief, gridIndex, profileHeight } from './grid';
 import { LOOK, PALETTE } from './look';
 import { fieldNoise } from './noise';
-import { TERRAIN_TILE_M } from './paint/terrain';
+import { TERRAIN_TILE_M } from './paint/layouts';
+import { band } from './paint/texel';
 import { worldMaterial } from './shading';
 
 type Weights = readonly [rock: number, foliage: number];
@@ -54,8 +55,10 @@ const VARIETY = {
   meadow: { scale: 1 / 170, from: 0.6, to: 0.74, share: 0.7, thin: 0.6 },
   outcrop: { scale: 1 / 33, from: 0.68, to: 0.8, share: 0.7, above: 10 },
   shade: { scale: 1 / 20, gain: 0.24 },
+  near: [180, 260],
 } as const;
 const CRAG = { scale: 0.11, reach: 0.5 } as const;
+const EDGE = { at: -68.5, width: 3.5 } as const;
 const RELIEF_SHADE = { gain: 0.16, range: [0.6, 1.35] } as const;
 const ROWS_PER_STEP = 40;
 const DETAIL = {
@@ -86,6 +89,7 @@ const TINTS = {
   dark: new Color(PALETTE.darkForest),
   meadow: new Color(PALETTE.meadow),
   rock: new Color(PALETTE.rock),
+  edge: new Color(LOOK.sky.band),
 };
 
 function stopAt(offset: number): readonly [Stop, Stop, number] {
@@ -131,27 +135,35 @@ function cliffColour(x: number, y: number, rock: number, colour: Color): number 
 
 function vary(x: number, y: number, z: number, weights: Weights, colour: Color): Weights {
   const [rock, foliage] = weights;
-  const { forest, meadow, outcrop, shade } = VARIETY;
+  const { forest, meadow, outcrop, shade, near } = VARIETY;
+  const close = 1 - smoothstep(Math.abs(z - riverCentreZ(x)), ...near);
   const ledge = rock > 0 ? cliffColour(x, y, rock, colour) : 0;
   const dense = fieldNoise(x * forest.scale, z * forest.scale, 3, SEEDS.forest);
-  const open = smoothstep(
-    fieldNoise(x * meadow.scale, z * meadow.scale, 2, SEEDS.meadow),
-    meadow.from,
-    meadow.to,
-  );
+  const open =
+    close *
+    smoothstep(
+      fieldNoise(x * meadow.scale, z * meadow.scale, 2, SEEDS.meadow),
+      meadow.from,
+      meadow.to,
+    );
   colour
-    .lerp(TINTS.dark, foliage * dense * forest.share)
+    .lerp(TINTS.dark, foliage * (close * dense + (1 - close) / 2) * forest.share)
     .lerp(TINTS.meadow, foliage * open * meadow.share);
-  const crag = smoothstep(
-    fieldNoise(x * outcrop.scale, z * outcrop.scale, 2, SEEDS.outcrop),
-    outcrop.from,
-    outcrop.to,
-  );
+  const crag =
+    close *
+    smoothstep(
+      fieldNoise(x * outcrop.scale, z * outcrop.scale, 2, SEEDS.outcrop),
+      outcrop.from,
+      outcrop.to,
+    );
   const bare = foliage * crag * (y > outcrop.above ? outcrop.share : 0);
   colour.lerp(TINTS.rock, bare);
   colour.multiplyScalar(
     (1 +
-      shade.gain * (fieldNoise(x * shade.scale, (y + z) * shade.scale, 2, SEEDS.shade) - 0.5) * 2) *
+      close *
+        shade.gain *
+        (fieldNoise(x * shade.scale, (y + z) * shade.scale, 2, SEEDS.shade) - 0.5) *
+        2) *
       LOOK.albedo,
   );
   return [
@@ -196,6 +208,7 @@ function* terrainGeometry(): Steps<BufferGeometry> {
       const z = centre + offset + shift;
       const [rock, foliage] = vary(x, y, z, baseSurface(offset, colour), colour);
       colour.multiplyScalar(clamp(1 + RELIEF_SHADE.gain * shift, ...RELIEF_SHADE.range));
+      colour.lerp(TINTS.edge, LOOK.edgeLight * band(offset, EDGE.at, EDGE.width));
       positions.set([x, y, z], index * 3);
       colours.set([colour.r, colour.g, colour.b], index * 3);
       surfaces.set([rock, foliage, Math.max(0, 1 - rock - foliage)], index * 3);

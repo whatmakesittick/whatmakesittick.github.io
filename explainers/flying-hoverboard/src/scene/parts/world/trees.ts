@@ -25,16 +25,31 @@ export interface Placement {
   colour: Color;
 }
 
-const CONIFER = { sides: 7, tiers: 4, base: 0.1, inset: 0.55, droop: 0.05, shrink: 0.78 } as const;
-const BROADLEAF = { centre: 0.6, radius: [0.5, 0.38, 0.5], lump: 0.14, seed: 23 } as const;
+const CONIFER = { sides: 5, tiers: 3, base: 0.12, inset: 0.5, droop: 0.06, shrink: 0.72 } as const;
+const BROADLEAF = { radius: [0.36, 0.3, 0.36], lump: 0.22, seed: 23 } as const;
+type Member = readonly [x: number, z: number, size: number];
+const STANDS: Readonly<Record<TreeKind, readonly Member[]>> = {
+  conifer: [
+    [0, 0, 1],
+    [0.95, 0.35, 0.72],
+    [-0.45, -0.9, 0.58],
+  ],
+  broadleaf: [
+    [0, 0.62, 1],
+    [0.3, 0.5, 0.8],
+    [-0.28, 0.46, 0.85],
+    [0.05, 0.78, 0.7],
+  ],
+};
 const TRUNK = { top: 0.025, bottom: 0.045, sides: 5 } as const;
 const TRUNK_HEIGHT: Readonly<Record<TreeKind, number>> = { conifer: 0.2, broadleaf: 0.42 };
 const CROWN_WHITE = new Color(1, 1, 1);
 const TRUNK_TINT = new Color(PALETTE.trunk).multiplyScalar(1.6);
 const LIGHTNESS = [0.82, 1.12] as const;
+const LIGHTNESS_SPREAD = 7.31;
 const TINTS: Readonly<Record<TreeKind, readonly string[]>> = {
-  conifer: ['#2c4636', '#34503b', '#3b5a40', '#2a3f33', '#41573c'],
-  broadleaf: ['#4b6a3c', '#56743f', '#5f7a43', '#476139', '#6b7d45', '#7d7a46'],
+  conifer: ['#1f3328', '#263b2e', '#2c4433', '#22362a', '#30442f'],
+  broadleaf: ['#3d5233', '#465a35', '#4f5f38', '#3a4a30', '#58603a', '#5d5a38'],
 };
 const UP = new Vector3(0, 1, 0);
 
@@ -64,16 +79,11 @@ function coniferCrown(): BufferGeometry {
     points.push(new Vector2(reach, bottom + droop), new Vector2(reach * inset, bottom + span));
   }
   points.push(new Vector2(0, 1));
-  const geometry = new LatheGeometry(points, sides);
-  geometry.deleteAttribute('uv');
-  geometry.computeVertexNormals();
-  return painted(geometry, CROWN_WHITE);
+  return new LatheGeometry(points, sides);
 }
 
-function broadleafCrown(): BufferGeometry {
-  const { centre, radius, lump, seed } = BROADLEAF;
-  const random = seeded(seed);
-  const shell = new IcosahedronGeometry(1, 1);
+function lump(random: () => number): BufferGeometry {
+  const shell = new IcosahedronGeometry(1, 0);
   shell.deleteAttribute('uv');
   shell.deleteAttribute('normal');
   const geometry = mergeVertices(shell);
@@ -84,16 +94,36 @@ function broadleafCrown(): BufferGeometry {
   for (let index = 0; index < position.count; index += 1) {
     point.fromBufferAttribute(position, index);
     point.toArray(normals, index * 3);
-    point.multiplyScalar(1 + (random() * 2 - 1) * lump);
-    position.setXYZ(index, point.x * radius[0], point.y * radius[1] + centre, point.z * radius[2]);
+    point.multiplyScalar(1 + (random() * 2 - 1) * BROADLEAF.lump);
+    position.setXYZ(index, point.x, point.y, point.z);
   }
   geometry.setAttribute('normal', new BufferAttribute(normals, 3));
-  return painted(geometry.toNonIndexed(), CROWN_WHITE);
+  return geometry;
+}
+
+function member(kind: TreeKind, random: () => number): BufferGeometry {
+  if (kind === 'conifer') return coniferCrown();
+  const [x, y, z] = BROADLEAF.radius;
+  return lump(random).scale(x, y, z);
 }
 
 function treeGeometry(kind: TreeKind): BufferGeometry {
-  const crown = kind === 'conifer' ? coniferCrown() : broadleafCrown();
-  const parts = [crown.index ? crown.toNonIndexed() : crown, trunk(kind).toNonIndexed()];
+  const random = seeded(BROADLEAF.seed);
+  const parts = STANDS[kind].flatMap(([x, z, size], index) => {
+    const crown = member(kind, random);
+    const conifer = kind === 'conifer';
+    crown.scale(size, size, size).translate(x, conifer ? 0 : z, conifer ? z : 0);
+    if (conifer) {
+      crown.deleteAttribute('uv');
+      crown.computeVertexNormals();
+    }
+    const leaves = painted(crown.toNonIndexed(), CROWN_WHITE);
+    if (index > 0 && !conifer) return [leaves];
+    const stem = trunk(kind)
+      .scale(size, size, size)
+      .translate(x, 0, conifer ? z : 0);
+    return [leaves, stem.toNonIndexed()];
+  });
   const merged = mergeGeometries(parts);
   parts.forEach((part) => part.dispose());
   return merged;
@@ -118,7 +148,8 @@ export function instanced(
 function treePlacement(spot: TreeSpot): Placement {
   const tints = TINTS[spot.kind];
   const pick = tints[Math.floor(spot.shade * tints.length) % tints.length];
-  const lightness = LIGHTNESS[0] + (LIGHTNESS[1] - LIGHTNESS[0]) * ((spot.shade * 7.31) % 1);
+  const lightness =
+    LIGHTNESS[0] + (LIGHTNESS[1] - LIGHTNESS[0]) * ((spot.shade * LIGHTNESS_SPREAD) % 1);
   return {
     position: new Vector3(spot.x, spot.y, spot.z),
     scale: new Vector3(spot.width, spot.height, spot.width),

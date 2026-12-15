@@ -5,7 +5,7 @@ import type { MaterialLibrary } from '@core/scene/materials';
 import type { ResourceTracker } from '@core/scene/resources';
 import { chainShaderPatch, glslFloat } from '@core/scene/shaderPatch';
 import type { SiteFinishes } from './finishes';
-import { STONE_TILE_M } from './paint/surfaces';
+import { STONE_TILE_M } from './paint/layouts';
 import { meshOf, metreUvs, post, slab } from './shapes';
 import { LOOK } from './look';
 import { withRimLight } from './rim';
@@ -70,6 +70,8 @@ function lightSpots(): (readonly [number, number])[] {
   return xs.flatMap((x) => zs.map((z) => [x, z] as const));
 }
 
+const PAD_GLINT = 0.55;
+
 const PUDDLES = /* glsl */ `
 float roughnessFactor = roughness * mix(${glslFloat(LOOK.wet.dry, 2)}, 1.0, texture2D(map, vMapUv).a);
 `;
@@ -91,7 +93,7 @@ export function buildTakeOffPad(
 ): Group {
   const material = (finish: keyof SiteFinishes) =>
     worldMaterial(materials, 'takeOffPad', finishes[finish]);
-  const wet = withRimLight(puddled(material('concrete')), rim, LOOK.wet.spread);
+  const wet = withRimLight(puddled(material('concrete')), rim, LOOK.wet.spread, PAD_GLINT);
   const { bollards, top, kerb } = JETTY;
   const bollardTop = top + kerb.height + bollards.height;
   const { radius, height } = APRON.lights;

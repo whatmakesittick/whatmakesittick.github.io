@@ -1,9 +1,7 @@
 import { hash2, seeded, tileNoise } from '../noise';
+import { LAYOUTS } from './layouts';
 import { band, crowns, pixelHash, ramp } from './texel';
 import type { Rgba } from './texel';
-
-export const TERRAIN_TILE_M = 24;
-export const TERRAIN_SIZE = 512;
 
 const SEEDS = {
   warp: 3,
@@ -117,7 +115,7 @@ function canopy(u: number, v: number): number {
 
 function ground(u: number, v: number): number {
   const pebble = crowns(u, v, GROUND.pebbles, SEEDS.ground);
-  const grain = pixelHash(u, v, TERRAIN_SIZE, SEEDS.ground) - 0.5;
+  const grain = pixelHash(u, v, LAYOUTS.terrain.width, SEEDS.ground) - 0.5;
   const cloud = tileNoise(u, v, 12, 12, 3, SEEDS.ground + 3) - 0.5;
   return GROUND.base + GROUND.pebble * pebble + GROUND.grain * grain + GROUND.cloud * cloud;
 }

@@ -3,7 +3,7 @@ import type { BufferGeometry } from 'three';
 import type { MaterialLibrary } from '@core/scene/materials';
 import type { ResourceTracker } from '@core/scene/resources';
 import type { SiteFinishes } from './finishes';
-import { TREAD_TILE_M } from './paint/surfaces';
+import { TREAD_TILE_M } from './paint/layouts';
 import { meshOf, metreUvs, post, railRun, slab, steps, tinted } from './shapes';
 import type { Triple } from './shapes';
 import { withRimLight } from './rim';
@@ -14,7 +14,7 @@ import type { Span } from './site';
 
 const PAINT = { steel: '#8d9399', pile: '#26292d', safety: '#d4a22c' } as const;
 const POST_SIDES = 8;
-const DECK_SPREAD = 0.06;
+const DECK = { spread: 0.06, glint: 0.45 } as const;
 const TRIM_LIFT = 0.015;
 const GUIDE = { band: 0.45, inset: 3, out: 0.38 } as const;
 const WALK_RAIL_SPACING = 2.5;
@@ -119,7 +119,7 @@ function walkwayFrame(): BufferGeometry[] {
   return [...paint(piles, PAINT.pile), ...paint(stringers, PAINT.steel)];
 }
 
-function lampSpots(): (readonly [number, number])[] {
+export function lampSpots(): (readonly [number, number])[] {
   const { inset } = PLATFORM.rail;
   return [
     [PLATFORM.x[1] - inset, PLATFORM.z[1] - inset],
@@ -170,7 +170,7 @@ export function buildLandingPlatform(
       [slab(PLATFORM.x, [UNDER, 0], PLATFORM.z), slab(walk.x, [-walk.deck, 0], walk.z)].map(
         (part) => metreUvs(part, TREAD_TILE_M),
       ),
-      withRimLight(material('steel'), rim, DECK_SPREAD),
+      withRimLight(material('steel'), rim, DECK.spread, DECK.glint),
     ),
     meshOf(
       tracker,

@@ -1,13 +1,10 @@
 import { hash2, tileNoise } from '../noise';
 import { APRON } from '../site';
+import { STONE_TILE_M } from './layouts';
 import { band, grey, pixelHash, ramp } from './texel';
 import type { Rgba } from './texel';
 
 type Rgb = readonly [number, number, number];
-
-export const STONE_TILE_M = 2;
-export const TREAD_TILE_M = 0.5;
-export const ROAD_TILE = { across: 6, along: 24 } as const;
 
 const CONCRETE = {
   size: 512,
@@ -20,7 +17,7 @@ const CONCRETE = {
   stain: { from: 0.62, to: 0.78, depth: 0.22 },
   swept: { radius: 3.6, light: 0.06 },
   edge: { reach: 0.3, depth: 0.12 },
-  puddles: { cells: [5, 4], from: 0.5, to: 0.62, darken: 0.3 },
+  puddles: { cells: [9, 7], from: 0.6, to: 0.68, darken: 0.25 },
   mottle: 0.18,
   grain: 0.08,
   seed: 61,
@@ -36,8 +33,8 @@ const TREAD = {
   grain: 0.06,
 } as const;
 const STONE = {
-  courses: 5,
-  blocks: 2,
+  courses: 4,
+  blocks: 3,
   joint: 0.018,
   chamfer: 0.05,
   tone: 0.24,
