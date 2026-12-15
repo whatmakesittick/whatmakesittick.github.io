@@ -51,6 +51,13 @@ const MOTION: Readonly<Record<VehicleId, [DescentProfile, (phase: number) => num
   ship: [SHIP_PROFILE, shipTime],
 };
 
+const ARM_ARROW_SCALE = 0.45;
+
+const CATCH_LIFT: Readonly<Record<VehicleId, number>> = {
+  booster: BOOSTER.finHinge + BOOSTER.finDepth * HALF - BOOSTER.catchHeight,
+  ship: SHIP.fitting.width,
+};
+
 const CATCH_REACH: Readonly<Record<VehicleId, number>> = {
   booster: (BOOSTER.catchBlock.inner + BOOSTER.catchBlock.outer) * HALF,
   ship: (SHIP.fitting.inner + SHIP.fitting.outer) * HALF,
@@ -143,9 +150,10 @@ export class ForceArrows {
     this.place(1, beside(-1), this.air, forces.air * perWeight, unit);
     this.place(2, beside(1), this.axis, forces.engines * perWeight, unit);
     CATCH_SIDES.forEach((sign, index) => {
-      this.point.set(...vehicleAxisPoint(vehicle, VEHICLE_CATCH_HEIGHT[vehicle.id]));
+      const lifted = VEHICLE_CATCH_HEIGHT[vehicle.id] + CATCH_LIFT[vehicle.id];
+      this.point.set(...vehicleAxisPoint(vehicle, lifted));
       this.point.z += sign * CATCH_REACH[vehicle.id];
-      this.place(3 + index, this.point, UP, forces.arms * perWeight, unit);
+      this.place(3 + index, this.point, UP, forces.arms * perWeight, unit * ARM_ARROW_SCALE);
     });
     this.anchor.position.copy(this.base).addScaledVector(DOWN, forces.weight * perWeight);
     this.shafts.instanceMatrix.needsUpdate = true;
