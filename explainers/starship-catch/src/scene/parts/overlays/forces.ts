@@ -51,7 +51,7 @@ const MOTION: Readonly<Record<VehicleId, [DescentProfile, (phase: number) => num
   ship: [SHIP_PROFILE, shipTime],
 };
 
-const ARM_ARROW_SCALE = 0.45;
+const ARM_ARROW_SCALE = 0.3;
 
 const CATCH_LIFT: Readonly<Record<VehicleId, number>> = {
   booster: BOOSTER.finHinge + BOOSTER.finDepth * HALF - BOOSTER.catchHeight,
