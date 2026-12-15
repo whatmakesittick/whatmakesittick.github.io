@@ -16,11 +16,12 @@ import { siteObjects } from './objects';
 import type { PaintId } from './plan';
 import { poseShadows, shadowUniforms } from './shadows';
 import { skyDome } from './sky';
+import { skyClouds } from './clouds';
 
 const SIZES = { detail: 256, preview: 192, full: 2048 } as const;
 const PAINTED_SHADE = { dark: 0.5, light: 0.58 } as const;
 const LAND_EXPOSURE = { dark: 1, light: 0.9 } as const;
-const HEMISPHERE = { dark: 0.9, light: 1.1, skyShare: 0.45 } as const;
+const HEMISPHERE = { dark: 0.4, light: 0.8, skyShare: 0.45 } as const;
 const ANCHOR_LIFT = 34;
 const NEUTRAL = 0x80;
 const BYTE = 0xff;
@@ -29,7 +30,8 @@ function job(id: PaintId, size: number): PaintJob {
   const scheme = activeScheme();
   const shade = PAINTED_SHADE[scheme];
   const land = LAND_EXPOSURE[scheme];
-  return { id, size, ground: THEME.ground, sea: THEME.sea, sun: sunDirection(SUN), shade, land };
+  const sun = sunDirection(SUN);
+  return { id, size, ground: THEME.ground, sea: THEME.sea, sun, shade, land, scheme };
 }
 
 function hemisphere(): HemisphereLight {
@@ -60,6 +62,7 @@ export function* buildSite(context: PartContext): Steps<SceneUnit> {
   yield;
   const { farm, halls, details } = siteObjects(context);
   root.add(skyDome(context), ...ground.meshes, hemisphere(), farm, halls, details);
+  root.add(skyClouds(context));
   const anchors = new Map<PartId, Object3D>([
     ['site', anchorAt(farm, SITE.tankFarm[0], ANCHOR_LIFT, SITE.tankFarm[2])],
   ]);

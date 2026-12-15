@@ -50,7 +50,7 @@ export type Ship = readonly [x: number, z: number, heading: number, length: numb
 
 export const SHIPS: readonly Ship[] = [
   [5600, -4200, 0.4, 140, 0],
-  [8400, 3100, 1.3, 190, 0],
+  [8400, 3100, 1.3, 190, 1],
   [12800, -7600, -0.5, 110, 1],
   [15600, 5900, 2.1, 230, 0],
   [21000, -1800, 0.8, 150, 1],

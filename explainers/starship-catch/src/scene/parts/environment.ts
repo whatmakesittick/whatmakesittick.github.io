@@ -1,4 +1,4 @@
-import { CanvasTexture, EquirectangularReflectionMapping, SRGBColorSpace } from 'three';
+import { CanvasTexture, Color, EquirectangularReflectionMapping, SRGBColorSpace } from 'three';
 import type { Texture } from 'three';
 import { FULL_TURN } from '@core/math';
 import type { ResourceTracker } from '@core/scene/resources';
@@ -12,24 +12,33 @@ interface Stop {
 
 const SIZE = { width: 512, height: 256 } as const;
 const HORIZON_Y = SIZE.height / 2;
+const CLEAR = 'rgba(0, 0, 0, 0)';
+
+function blend(from: string, to: string, share: number): string {
+  return new Color(from).lerp(new Color(to), share).getStyle();
+}
+
+const AWAY_HORIZON = THEME.skyHorizon;
 const SKY: readonly Stop[] = [
   { at: 0, color: THEME.skyZenith },
-  { at: 0.7, color: THEME.skyHorizon },
+  { at: 0.55, color: blend(THEME.skyZenith, AWAY_HORIZON, 0.5) },
+  { at: 0.9, color: AWAY_HORIZON },
   { at: 1, color: THEME.haze },
 ];
 const LAND: readonly Stop[] = [
   { at: 0, color: THEME.haze },
-  { at: 0.12, color: THEME.ground },
-  { at: 1, color: '#2b2620' },
+  { at: 0.1, color: THEME.ground },
+  { at: 1, color: '#1d2119' },
 ];
 const SEA: readonly Stop[] = [
   { at: 0, color: THEME.haze },
-  { at: 0.1, color: THEME.sea },
-  { at: 1, color: '#0d1a24' },
+  { at: 0.08, color: THEME.sea },
+  { at: 1, color: '#0a1620' },
 ];
 const SEA_SPAN = 0.5;
-const GLOW = { width: 0.4, height: 0.3, alpha: 0.6 } as const;
-const SUN_DISC = { radius: 18, haloStop: 0.25 } as const;
+const DAWN = { width: 0.32, height: 0.11, alpha: 0.95 } as const;
+const GLOW = { width: 0.22, height: 0.2, alpha: 0.7 } as const;
+const SUN_DISC = { radius: 14, haloStop: 0.25 } as const;
 const WRAP = [-1, 0, 1] as const;
 
 export function equirectSpot(direction: Point): readonly [x: number, y: number] {
@@ -76,22 +85,36 @@ function radial(
   context.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
 }
 
-function sunGlow(context: CanvasRenderingContext2D, x: number, y: number): void {
-  const radius = GLOW.width * SIZE.width;
+function flatGlow(
+  context: CanvasRenderingContext2D,
+  [x, y]: readonly [number, number],
+  shape: { width: number; height: number; alpha: number },
+  stops: readonly Stop[],
+): void {
+  const radius = shape.width * SIZE.width;
   context.save();
-  context.globalAlpha = GLOW.alpha;
+  context.globalAlpha = shape.alpha;
   context.translate(x, y);
-  context.scale(1, (GLOW.height * SIZE.height) / radius);
+  context.scale(1, (shape.height * SIZE.height) / radius);
   context.translate(-x, -y);
-  radial(context, x, y, radius, [
-    { at: 0, color: THEME.sun },
-    { at: 1, color: 'rgba(0, 0, 0, 0)' },
-  ]);
+  radial(context, x, y, radius, stops);
   context.restore();
+}
+
+function sunGlow(context: CanvasRenderingContext2D, x: number, y: number): void {
+  flatGlow(context, [x, HORIZON_Y], DAWN, [
+    { at: 0, color: THEME.sun },
+    { at: 0.55, color: blend(THEME.sun, AWAY_HORIZON, 0.6) },
+    { at: 1, color: CLEAR },
+  ]);
+  flatGlow(context, [x, y], GLOW, [
+    { at: 0, color: THEME.sun },
+    { at: 1, color: CLEAR },
+  ]);
   radial(context, x, y, SUN_DISC.radius, [
     { at: 0, color: '#ffffff' },
     { at: SUN_DISC.haloStop, color: THEME.sun },
-    { at: 1, color: 'rgba(0, 0, 0, 0)' },
+    { at: 1, color: CLEAR },
   ]);
 }
 
@@ -99,10 +122,10 @@ function paint(canvas: HTMLCanvasElement): void {
   const context = canvas.getContext('2d');
   if (!context) return;
   band(context, 0, HORIZON_Y, SKY);
-  band(context, HORIZON_Y, SIZE.height, LAND);
-  seaBand(context);
   const [sunX, sunY] = equirectSpot(sunDirection(SUN));
   WRAP.forEach((turn) => sunGlow(context, sunX + turn * SIZE.width, sunY));
+  band(context, HORIZON_Y, SIZE.height, LAND);
+  seaBand(context);
 }
 
 export function skyEnvironment(tracker: ResourceTracker): Texture {

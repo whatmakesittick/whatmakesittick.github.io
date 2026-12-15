@@ -27,18 +27,18 @@ interface SchemeLook {
 }
 
 const FILL_LIFT = 1.6;
-const RIM_LIFT = 0.35;
+const RIM_LIFT = 0.15;
 
 const LOOKS: Readonly<Record<Scheme, SchemeLook>> = {
   dark: {
-    key: 3.2,
-    fill: { color: '#9db8e8', intensity: 1.1 },
-    rim: { color: '#c4d8ff', intensity: 1.4 },
+    key: 2.8,
+    fill: { color: '#86a6d8', intensity: 0.18 },
+    rim: { color: '#b0c8f0', intensity: 0.7 },
   },
   light: {
-    key: 3.0,
-    fill: { color: '#d4e3f5', intensity: 0.9 },
-    rim: { color: '#eef4ff', intensity: 0.6 },
+    key: 2.3,
+    fill: { color: '#c9dcf4', intensity: 0.25 },
+    rim: { color: '#eef4ff', intensity: 0.5 },
   },
 };
 

@@ -11,6 +11,7 @@ const LOOK = {
   sun: [-0.56, 0.19, 0.8],
   shade: 0.5,
   land: 1,
+  scheme: 'dark',
 } as const;
 const JOBS: readonly PaintJob[] = [
   { id: 'detail', size: 16, ...LOOK },

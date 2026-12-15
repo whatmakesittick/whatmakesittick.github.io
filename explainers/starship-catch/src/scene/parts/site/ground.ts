@@ -36,15 +36,37 @@ const LOOK = {
   capFar: [300, 2500],
   capWhite: 0.85,
   capShare: 0.6,
+  farCaps: 0.015,
+  farStreak: 0.05,
+  capSpread: [0.4, 1.2],
+  streak: [1 / 12000, 1 / 900],
+  streakCut: [0.6, 0.74],
+  midShare: 0.08,
   grain: 1 / 23,
-  grainWide: 1 / 170,
-  grainLow: 0.78,
-  grainSpan: 0.44,
+  shrub: 1 / 150,
+  broad: 1 / 1400,
+  grainShare: 0.12,
+  shrubShare: 0.34,
+  wideShare: 0.08,
+  speckFloor: 0.25,
+  speckLum: [0.62, 0.32],
+  luma: [0.3, 0.59, 0.11],
+  wet: [0.5, 0.85],
+  foam: [0.6, 0.85],
+  foamRough: 0.85,
+  wetBoost: 2.5,
+  wind: 0.42,
+  slickScale: [1 / 5200, 1 / 420],
+  slickRough: [0.7, 1.25],
+  swellC: [1 / 1100, 1 / 1300],
+  turnC: 1.2,
+  slopeFar: 0.12,
+  tileFade: [12000, 35000],
   slab: 9,
   joint: 0.07,
   jointDark: 0.32,
   seaNear: 0.07,
-  seaFar: 0.3,
+  seaFar: 0.4,
   roughFrom: 40,
   roughTo: 5000,
   swellA: [1 / 150, 1 / 460],
@@ -73,7 +95,14 @@ const LOOK = {
   leg: 1.6,
 } as const;
 
+export const SEA_HAZE = { share: 0.5, high: [2500, 6000] } as const;
+
+export function seaHaze(): Color {
+  return new Color(THEME.haze).lerp(new Color(THEME.sea), SEA_HAZE.share);
+}
+
 const f = (value: number) => glslFloat(value, 6);
+const vec3 = (point: readonly number[]) => `vec3(${point.map(f).join(', ')})`;
 const v2 = ([x, y]: readonly [number, number]) => `vec2(${f(x)}, ${f(y)})`;
 const turn = (angle: number) =>
   `mat2(${f(Math.cos(angle))}, ${f(Math.sin(angle))}, ${f(-Math.sin(angle))}, ${f(Math.cos(angle))})`;
@@ -169,6 +198,7 @@ uniform sampler2D uDetail;
 uniform vec2 uWarp;
 uniform float uTime;
 uniform vec3 uHaze;
+uniform vec3 uSeaHaze;
 vec4 seaDetail(vec2 p, mat2 turn, vec2 scale, vec2 drift) {
   vec2 uv = turn * p * scale + uTime * drift;
   vec2 foot = fwidth(uv);
@@ -185,11 +215,22 @@ float siteFar = distance(vSite, cameraPosition);
 vec4 siteTone = texture2D(uMap, asinh(vSite.xz * uWarp.x) * uWarp.y + 0.5);
 float water = siteTone.a;
 float open = smoothstep(${f(LOOK.openWater[0])}, ${f(LOOK.openWater[1])}, water);
-float grain = texture2D(uDetail, vSite.xz * ${f(LOOK.grain)}).b * 0.6 + texture2D(uDetail, vSite.xz * ${f(LOOK.grainWide)}).a * 0.4;
-diffuseColor.rgb *= siteTone.rgb * mix(1.0, ${f(LOOK.grainLow)} + ${f(LOOK.grainSpan)} * grain, 1.0 - water);
+float foam = smoothstep(${f(LOOK.foam[0])}, ${f(LOOK.foam[1])}, dot(siteTone.rgb, ${vec3(LOOK.luma)})) * open;
+float wetLand = smoothstep(${f(LOOK.wet[0])}, ${f(LOOK.wet[1])}, water) * (1.0 - open);
+float speck = mix(${f(LOOK.speckFloor)}, 1.0, smoothstep(${f(LOOK.speckLum[0])}, ${f(LOOK.speckLum[1])}, dot(siteTone.rgb, ${vec3(LOOK.luma)})));
+float broad = texture2D(uDetail, vSite.xz * ${f(LOOK.broad)}).a;
+float grain = (texture2D(uDetail, vSite.xz * ${f(LOOK.grain)}).b - 0.5) * ${f(LOOK.grainShare)}
+  + (texture2D(uDetail, vSite.xz * ${f(LOOK.shrub)}).b - 0.5) * ${f(LOOK.shrubShare)} * speck
+  + (broad - 0.5) * ${f(LOOK.wideShare)};
+diffuseColor.rgb *= siteTone.rgb * (1.0 + 2.0 * grain * (1.0 - water));
 float caps = smoothstep(${f(LOOK.caps[0])}, ${f(LOOK.caps[1])}, seaDetail(vSite.xz, ${turn(LOOK.turnCaps)}, ${v2(LOOK.capScale)}, ${v2(LOOK.capDrift)}).b);
 caps *= open * (1.0 - smoothstep(${f(LOOK.capFar[0])}, ${f(LOOK.capFar[1])}, siteFar));
 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(${f(LOOK.capWhite)}), caps * ${f(LOOK.capShare)});
+float tiled = 1.0 - smoothstep(${f(LOOK.tileFade[0])}, ${f(LOOK.tileFade[1])}, siteFar);
+float seaStreak = smoothstep(${f(LOOK.streakCut[0])}, ${f(LOOK.streakCut[1])}, texture2D(uDetail, ${turn(LOOK.wind)} * vSite.xz * ${v2(LOOK.streak)}).b);
+float farCaps = open * smoothstep(${f(LOOK.capFar[0])}, ${f(LOOK.capFar[1])}, siteFar) * (${f(LOOK.farCaps)} + ${f(LOOK.farStreak)} * seaStreak * tiled) * (${f(LOOK.capSpread[0])} + ${f(LOOK.capSpread[1])} * broad);
+diffuseColor.rgb *= 1.0 + 2.0 * ${f(LOOK.midShare)} * open * (broad - 0.5);
+diffuseColor.rgb = mix(diffuseColor.rgb, vec3(${f(LOOK.capWhite)}), farCaps);
 ${
   shadows
     ? `vec2 slab = abs(fract(vSite.xz / ${f(LOOK.slab)}) - 0.5) * ${f(LOOK.slab)};
@@ -202,17 +243,20 @@ diffuseColor.rgb *= 1.0 - ${f(LOOK.jointDark)} * joint * onPad;`
 }
 
 const ROUGH_BODY = /* glsl */ `
-roughnessFactor = mix(roughnessFactor, mix(${f(LOOK.seaNear)}, ${f(LOOK.seaFar)}, smoothstep(${f(LOOK.roughFrom)}, ${f(LOOK.roughTo)}, siteFar)), water);
+float slick = mix(0.5, texture2D(uDetail, ${turn(LOOK.wind)} * vSite.xz * ${v2(LOOK.slickScale)}).a, open * tiled);
+float seaRough = mix(${f(LOOK.seaNear)}, ${f(LOOK.seaFar)}, smoothstep(${f(LOOK.roughFrom)}, ${f(LOOK.roughTo)}, siteFar));
+roughnessFactor = mix(roughnessFactor, seaRough * mix(${f(LOOK.slickRough[0])}, ${f(LOOK.slickRough[1])}, slick), water);
+roughnessFactor = mix(roughnessFactor, ${f(LOOK.foamRough)}, foam);
 `;
 
 const NORMAL_BODY = /* glsl */ `
 vec2 swell = (seaDetail(vSite.xz, ${turn(LOOK.turnA)}, ${v2(LOOK.swellA)}, ${v2(LOOK.driftA)}).rg - 0.5) * ${turn(LOOK.turnA)}
   + (seaDetail(vSite.xz, ${turn(LOOK.turnB)}, ${v2(LOOK.swellB)}, ${v2(LOOK.driftB)}).rg - 0.5) * ${turn(LOOK.turnB)};
-swell *= ${f(LOOK.slope)} * mix(${f(LOOK.calm)}, 1.0, open) * (1.0 - smoothstep(${f(LOOK.flatFrom)}, ${f(LOOK.flatTo)}, siteFar));
+swell *= ${f(LOOK.slope)} * (1.0 - smoothstep(${f(LOOK.flatFrom)}, ${f(LOOK.flatTo)}, siteFar));
+swell += (seaDetail(vSite.xz, ${turn(LOOK.turnC)}, ${v2(LOOK.swellC)}, vec2(0.0)).rg - 0.5) * ${turn(LOOK.turnC)} * ${f(LOOK.slopeFar)} * tiled;
+swell *= mix(${f(LOOK.calm)}, 1.0, open);
 normal = normalize(mix(normal, normalize((viewMatrix * vec4(-swell.x, 1.0, -swell.y, 0.0)).xyz), water));
 `;
-
-const vec3 = (point: readonly number[]) => `vec3(${point.map(f).join(', ')})`;
 
 const LIGHT_BODY = /* glsl */ `
 float footprint = length(fwidth(vSite.xz));
@@ -226,10 +270,15 @@ reflectedLight.directDiffuse *= sunLit;
 reflectedLight.directSpecular *= sunLit;
 `;
 
+const WET_BODY = /* glsl */ `
+reflectedLight.indirectSpecular *= 1.0 + ${f(LOOK.wetBoost)} * wetLand;
+`;
+
 const AIR_BODY = /* glsl */ `
 float air = (1.0 - exp(-siteFar / ${f(LOOK.airReach)})) * ${f(LOOK.airShare)} * exp(-max(cameraPosition.y, 0.0) / ${f(LOOK.airThin)});
 air = max(air, smoothstep(${f(LOOK.rimFrom)}, ${f(LOOK.rimTo)}, length(vSite.xz)));
-gl_FragColor.rgb = mix(gl_FragColor.rgb, uHaze, air);
+float airHigh = smoothstep(${f(SEA_HAZE.high[0])}, ${f(SEA_HAZE.high[1])}, cameraPosition.y);
+gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(uHaze, uSeaHaze, airHigh), air);
 `;
 
 function inject(source: string, anchor: string, addition: string, replace = false): string {
@@ -248,6 +297,7 @@ function patchGround(shader: WebGLProgramParametersWithUniforms, shadows: boolea
   fragment = inject(fragment, '#include <map_fragment>', mapBody(shadows), true);
   fragment = inject(fragment, '#include <roughnessmap_fragment>', ROUGH_BODY);
   fragment = inject(fragment, '#include <normal_fragment_maps>', NORMAL_BODY);
+  fragment = inject(fragment, '#include <lights_fragment_end>', WET_BODY);
   if (shadows) fragment = inject(fragment, '#include <lights_fragment_end>', LIGHT_BODY);
   shader.vertexShader = vertex;
   shader.fragmentShader = before(fragment, '#include <fog_fragment>', AIR_BODY);
@@ -257,6 +307,7 @@ export interface GroundUniforms {
   uDetail: { value: Texture };
   uTime: { value: number };
   uHaze: { value: Color };
+  uSeaHaze: { value: Color };
 }
 
 export function groundUniforms(detail: Texture): GroundUniforms {
@@ -264,6 +315,7 @@ export function groundUniforms(detail: Texture): GroundUniforms {
     uDetail: { value: detail },
     uTime: { value: 0 },
     uHaze: { value: new Color(THEME.haze).convertLinearToSRGB() },
+    uSeaHaze: { value: seaHaze().convertLinearToSRGB() },
   };
 }
 

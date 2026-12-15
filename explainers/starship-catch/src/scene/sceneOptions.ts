@@ -13,14 +13,14 @@ const CAMERA = {
   floorMargin: 2,
 } as const;
 
-const FOG = { near: 1500, far: 70000 } as const;
+export const FOG = { near: 1500, far: 90000 } as const;
 
 const HIGHLIGHT_DIM = { saturation: 0.35, brightness: 0.5, emissive: 0.3 } as const;
 
 const UNDIMMED_PARTS: readonly PartId[] = ['site', 'launchMount', 'plume'];
 
 export const SCENE_OPTIONS: SceneOptions = {
-  background: THEME.skyHorizon,
+  background: THEME.haze,
   fog: { color: THEME.haze, near: FOG.near, far: FOG.far },
   stage: false,
   camera: {

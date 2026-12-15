@@ -55,14 +55,14 @@ export const SCHEME_COLORS: Readonly<Record<Scheme, CatchColors>> = {
     armForce: '#7fd18a',
     weight: '#cfc8bb',
     path: '#f2d27a',
-    skyZenith: '#1d3f73',
-    skyHorizon: '#f0b273',
-    haze: '#c9a27e',
-    ground: '#8a7a5c',
-    sea: '#2f5670',
+    skyZenith: '#1a4284',
+    skyHorizon: '#8aaad6',
+    haze: '#8b9db6',
+    ground: '#7c805c',
+    sea: '#1c4a6e',
     steel: '#c9ccd1',
     tile: '#17181b',
-    sun: '#ffd29a',
+    sun: '#ffd994',
   },
   light: {
     fall: '#2f74b5',
@@ -82,11 +82,11 @@ export const SCHEME_COLORS: Readonly<Record<Scheme, CatchColors>> = {
     armForce: '#2f9a46',
     weight: '#5b5f66',
     path: '#b8860b',
-    skyZenith: '#3d7cc9',
-    skyHorizon: '#cfe0ee',
-    haze: '#d8e2ea',
-    ground: '#b3a27c',
-    sea: '#3c7a9a',
+    skyZenith: '#2668c4',
+    skyHorizon: '#c6def4',
+    haze: '#b9d2ea',
+    ground: '#a3a47c',
+    sea: '#22809a',
     steel: '#d4d7dc',
     tile: '#141518',
     sun: '#fff4e0',
@@ -94,8 +94,8 @@ export const SCHEME_COLORS: Readonly<Record<Scheme, CatchColors>> = {
 };
 
 export const SUN_POSITIONS: Readonly<Record<Scheme, SunPosition>> = {
-  dark: { azimuthDeg: 125, elevationDeg: 11 },
-  light: { azimuthDeg: 110, elevationDeg: 38 },
+  dark: { azimuthDeg: 18, elevationDeg: 9 },
+  light: { azimuthDeg: 38, elevationDeg: 35 },
 };
 
 export function sunDirection({ azimuthDeg, elevationDeg }: SunPosition): Point {
