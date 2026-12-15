@@ -27,6 +27,8 @@ export const RING_M = 1.8;
 const CHANNELS = 4;
 const BYTE = 255;
 const ANISOTROPY = 4;
+const GRAIN_PRIME = 2654435761;
+const UINT_RANGE = 2 ** 32;
 const DETAIL = {
   size: 256,
   rings: 4,
@@ -38,7 +40,7 @@ const DETAIL = {
   zone: 3,
 } as const;
 const ROUGH = { base: 0.34, ring: 0.1, streak: 0.12, grain: 0.04, weld: 0.16 } as const;
-const TONE = { width: 64, height: 256, ring: 0.1, warm: 0.04 } as const;
+const TONE = { width: 32, height: 256, ring: 0.1, warm: 0.04 } as const;
 const HEAT: readonly (readonly [number, number, number])[] = [
   [1, 1, 1],
   [0.93, 0.84, 0.62],
@@ -52,10 +54,10 @@ const STEEL = {
   normal: 0.6,
 } as const;
 export const MACHINED: MeshStandardMaterialParameters = {
-  color: '#eef3f8',
-  metalness: 0.25,
-  roughness: 0.3,
-  envMapIntensity: 0.8,
+  color: '#ffffff',
+  metalness: 0.5,
+  roughness: 0.2,
+  envMapIntensity: 1.3,
 };
 export const PAD: MeshStandardMaterialParameters = {
   color: '#151618',
@@ -104,33 +106,36 @@ function streaks(size: number): number[] {
   );
 }
 
+function grain(index: number): number {
+  return (Math.imul(index, GRAIN_PRIME) >>> 0) / UINT_RANGE - 1 / 2;
+}
+
 export function detailPixels(size: number = DETAIL.size): readonly [Uint8Array, Uint8Array] {
   const ringPixels = size / DETAIL.rings;
   const rough = new Uint8Array(size * size * CHANNELS);
   const normal = new Uint8Array(size * size * CHANNELS);
   const streak = streaks(size);
+  const offsets = Array.from({ length: size }, (_, column) => column - size / 2);
+  const seamSlope = offsets.map((offset) => -ridgeSlope(offset, DETAIL.weld) * DETAIL.seamDepth);
+  const seamHeat = offsets.map((offset) => ridge(offset, DETAIL.zone));
   for (let row = 0; row < size; row += 1) {
     const ring = Math.floor(row / ringPixels);
     const along = (row + 1 / 2) / ringPixels;
     const weld = (along - Math.round(along)) * ringPixels;
+    const weldSlope = -ridgeSlope(weld, DETAIL.weld) * DETAIL.weldDepth;
+    const weldHeat = ridge(weld, DETAIL.zone);
     const seam = Math.floor(hash(ring + DETAIL.rings) * size);
     const ringRough = ROUGH.base + (hash(ring + 2 * DETAIL.rings) - 1 / 2) * ROUGH.ring;
     for (let column = 0; column < size; column += 1) {
       const index = (row * size + column) * CHANNELS;
-      const across = ((column - seam + (3 * size) / 2) % size) - size / 2;
+      const across = (column - seam + (3 * size) / 2) % size;
       const slope = streak[(column + 1) % size] - streak[column];
-      writeNormal(
-        normal,
-        index,
-        -ridgeSlope(across, DETAIL.weld) * DETAIL.seamDepth + slope * DETAIL.streak,
-        -ridgeSlope(weld, DETAIL.weld) * DETAIL.weldDepth,
-      );
-      const heat = Math.max(ridge(weld, DETAIL.zone), ridge(across, DETAIL.zone));
+      writeNormal(normal, index, seamSlope[across] + slope * DETAIL.streak, weldSlope);
       const level =
         ringRough +
         streak[column] * ROUGH.streak +
-        (hash(index) - 1 / 2) * ROUGH.grain +
-        heat * ROUGH.weld;
+        grain(index) * ROUGH.grain +
+        Math.max(weldHeat, seamHeat[across]) * ROUGH.weld;
       rough.fill(clamp(level, 0, 1) * BYTE, index, index + CHANNELS);
     }
   }
@@ -154,11 +159,11 @@ export function tonePixels(height: number, heat: HeatAt, seed: number): Uint8Arr
     const tone = 1 - TONE.ring * hash(ring);
     const warm = (hash(ring + seed) - 1 / 2) * TONE.warm;
     for (let column = 0; column < TONE.width; column += 1) {
-      const tint = heatTint(heat(((column + 1 / 2) / TONE.width) * FULL_TURN, y));
+      const [red, green, blue] = heatTint(heat(((column + 1 / 2) / TONE.width) * FULL_TURN, y));
       const index = (row * TONE.width + column) * CHANNELS;
-      [warm, 0, -warm].forEach((shift, channel) => {
-        pixels[index + channel] = clamp(tint[channel] * (tone + shift), 0, 1) * BYTE;
-      });
+      pixels[index] = clamp(red * (tone + warm), 0, 1) * BYTE;
+      pixels[index + 1] = clamp(green * tone, 0, 1) * BYTE;
+      pixels[index + 2] = clamp(blue * (tone - warm), 0, 1) * BYTE;
       pixels[index + 3] = BYTE;
     }
   }

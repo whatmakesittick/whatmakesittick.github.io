@@ -48,7 +48,8 @@ function glowOf(root: Object3D, name: string): number[] {
   return values;
 }
 
-const view = viewInfo(200, new Vector3(), 1);
+const view = viewInfo(200, new Vector3(), 1, true);
+const paused = viewInfo(200, new Vector3(), 1, false);
 
 describe('vehicles', () => {
   const unit = build();
@@ -67,6 +68,7 @@ describe('vehicles', () => {
     expect(glow[0]).toBeGreaterThan(0);
     expect(glow[13 * 3]).toBe(0);
     expect(unit.update?.(FRAME, view)).toBe(true);
+    expect(unit.update?.(FRAME, paused)).toBe(false);
   });
 
   it('keeps an afterglow in the centre bells just after the catch', () => {

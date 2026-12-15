@@ -53,8 +53,8 @@ const FLAP = { bevel: 0.07, tileLift: 0.03, knuckle: 0.16, knuckleLength: 0.55 }
 const KNUCKLES = [0.12, 0.5, 0.88] as const;
 const SIDES = [1, -1] as const;
 const FAIRING_SEGMENTS = { cap: 4, radial: 16 } as const;
-const FAIRING_INSET = 0.25;
-const PAD_HEIGHT = 0.08;
+const FAIRING = { inset: 0.32, wide: 1.7, flat: 0.85 } as const;
+const PAD_HEIGHT = 0.12;
 const FITTING_TOP = 40.32;
 const FITTING_ROUND = 0.05;
 const ANCHOR = {
@@ -104,6 +104,8 @@ const BAY: BaySpec = {
   ],
   plate: 2.75,
   skirt: SKIRT,
+  rings: [2.02],
+  ribs: { count: 3, offset: 0, from: 2.18 },
   extra: {
     bell: { exit: SHIP.vacuumExitRadius, length: 2.9, throat: 0.26, lift: 0.35 },
     points: SHIP_VACUUM_POINTS,
@@ -197,7 +199,7 @@ function flapTiles(spec: FlapSpec, length: number): BufferGeometry {
 function fairings(): BufferGeometry[] {
   return FLAPS.flatMap((spec) =>
     SIDES.map((side) => {
-      const { bottom, top, low, high } = hingeEnds(spec, FAIRING_INSET);
+      const { bottom, top, low, high } = hingeEnds(spec, FAIRING.inset);
       const from = onRing(low, side * QUARTER, bottom + spec.fairing);
       const to = onRing(high, side * QUARTER, top - spec.fairing);
       const capsule = new CapsuleGeometry(
@@ -205,7 +207,7 @@ function fairings(): BufferGeometry[] {
         from.distanceTo(to),
         FAIRING_SEGMENTS.cap,
         FAIRING_SEGMENTS.radial,
-      );
+      ).scale(FAIRING.wide, 1, FAIRING.flat);
       return alongAxis(capsule, from, to);
     }),
   );
@@ -264,12 +266,9 @@ function fittings(kind: 'block' | 'pad'): BufferGeometry[] {
 export function* buildShip(context: PartContext, maps: SteelMaps): Steps<VehicleBody> {
   const root = namedGroup('ship');
   const batch = new Batch(context);
-  const hullSteel = steel(
-    context,
-    'ship',
-    maps,
-    toneMap(context, SHIP.height, shipHeat, HEAT.seed),
-  );
+  const tone = toneMap(context, SHIP.height, shipHeat, HEAT.seed);
+  yield;
+  const hullSteel = steel(context, 'ship', maps, tone);
   batch.addWith(hullSteel, shell(0, QUARTER - TILES.band, Math.PI + 2 * TILES.band));
   batch.addWith(
     tileMaterial(context, 'heatShield', true),
@@ -281,6 +280,7 @@ export function* buildShip(context: PartContext, maps: SteelMaps): Steps<Vehicle
   fittings('pad').forEach((piece) => batch.addWith(pad, piece));
   const flapSteel = steel(context, 'shipFlaps', maps, null);
   fairings().forEach((piece) => batch.addWith(flapSteel, piece));
+  yield;
   batch.flush(root);
   yield;
   const flapTile = tileMaterial(context, 'shipFlaps', false);
@@ -289,7 +289,7 @@ export function* buildShip(context: PartContext, maps: SteelMaps): Steps<Vehicle
   );
   flaps.forEach(({ frame }) => root.add(frame));
   yield;
-  const bay = buildBay(context, BAY, R);
+  const bay = yield* buildBay(context, BAY, R);
   root.add(bay.root);
   const forward = flaps[0];
   const forwardLength = SHIP.forwardFlaps.top - SHIP.forwardFlaps.bottom;
@@ -310,6 +310,6 @@ export function* buildShip(context: PartContext, maps: SteelMaps): Steps<Vehicle
       });
       bay.set(vehicle.throttles, time);
     },
-    tick: (seconds) => bay.tick(seconds),
+    lit: () => bay.lit(),
   };
 }

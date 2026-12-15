@@ -1,4 +1,4 @@
-import { BoxGeometry } from 'three';
+import { BoxGeometry, CapsuleGeometry } from 'three';
 import type { BufferGeometry } from 'three';
 import { anchorAt } from '@core/scene/parts';
 import type { Steps } from '@core/scene/pacing';
@@ -12,7 +12,7 @@ import { Batch, namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { buildBay } from './bay';
 import type { BaySpec, VehicleBody } from './bay';
-import { facets, lathe, onRing, slab } from './shapes';
+import { facets, lathe, onRing, slab, wrapUv } from './shapes';
 import type { Slab } from './shapes';
 import { MACHINED, PAD, finish, steel, toneMap } from './steel';
 import type { SteelMaps } from './steel';
@@ -41,9 +41,8 @@ const FIN = {
   pitch: 0.45,
 } as const;
 const FIN_BOTTOM = BOOSTER.finHinge - BOOSTER.finDepth / 2;
-const FAIRING: Slab = { inner: 4.3, outer: 5.02, bottom: 62.9, top: 65.3, half: 0.85 };
-const ACTUATOR: Slab = { inner: 4.35, outer: 4.85, bottom: 65.3, top: 66.4, half: 0.52 };
-const PAD_HEIGHT = 0.08;
+const POD = { radius: 0.75, length: 1.4, y: 64.6, out: 0.05, flat: 0.6, wide: 1.1 } as const;
+const PAD_HEIGHT = 0.12;
 const { catchBlock } = BOOSTER;
 const BLOCK: Slab = {
   inner: R - 0.1,
@@ -59,7 +58,7 @@ const PAD_SLAB: Slab = {
   top: BOOSTER.catchHeight + PAD_HEIGHT + 0.02,
   half: catchBlock.width / 2 - 0.04,
 };
-const ROUND = { fairing: 0.18, actuator: 0.12, block: 0.05 } as const;
+const ROUND = { block: 0.05 } as const;
 const HEAT = { aft: 12, vent: 70.6, ventHalf: 3.4, ventLevel: 0.5, seed: 11 } as const;
 const DARK = { color: '#3a3c40', metalness: 0.8, roughness: 0.5, envMapIntensity: 0.7 } as const;
 const FIN_FINISH = {
@@ -87,6 +86,8 @@ const BAY: BaySpec = {
   ],
   plate: BOOSTER.bellLength + 1,
   skirt: SKIRT,
+  rings: [1.72, 3.08],
+  ribs: { count: 20, offset: Math.PI / 20, from: 3.24 },
 };
 
 function boosterHeat(_azimuth: number, y: number): number {
@@ -135,8 +136,9 @@ function raceways(): BufferGeometry[] {
   ]);
 }
 
-function finRoot(azimuth: number): BufferGeometry[] {
-  return [slab(FAIRING, azimuth, ROUND.fairing), slab(ACTUATOR, azimuth, ROUND.actuator)];
+function finRoot(azimuth: number): BufferGeometry {
+  const pod = new CapsuleGeometry(POD.radius, POD.length, 4, 16).scale(POD.flat, 1, POD.wide);
+  return wrapUv(pod.translate(R + POD.out, POD.y, 0).rotateY(-azimuth));
 }
 
 function dome(): BufferGeometry {
@@ -197,12 +199,9 @@ function blocks(side: 'block' | 'pad'): BufferGeometry[] {
 export function* buildBooster(context: PartContext, maps: SteelMaps): Steps<VehicleBody> {
   const root = namedGroup('booster');
   const batch = new Batch(context);
-  const hullSteel = steel(
-    context,
-    'booster',
-    maps,
-    toneMap(context, BOOSTER.height, boosterHeat, HEAT.seed),
-  );
+  const tone = toneMap(context, BOOSTER.height, boosterHeat, HEAT.seed);
+  yield;
+  const hullSteel = steel(context, 'booster', maps, tone);
   hull().forEach((piece) => batch.addWith(hullSteel, piece));
   batch.addWith(finish(context, 'booster', DARK), dome());
   yield;
@@ -212,9 +211,10 @@ export function* buildBooster(context: PartContext, maps: SteelMaps): Steps<Vehi
   blocks('block').forEach((piece) => batch.addWith(machined, piece));
   const pad = finish(context, 'boosterCatchPoints', PAD);
   blocks('pad').forEach((piece) => batch.addWith(pad, piece));
+  yield;
   batch.flush(root);
   yield;
-  const bay = buildBay(context, BAY, R);
+  const bay = yield* buildBay(context, BAY, R);
   root.add(bay.root);
   const at = (radius: number, azimuth: number, y: number) =>
     anchorAt(root, ...onRing(radius, azimuth, y).toArray());
@@ -227,6 +227,6 @@ export function* buildBooster(context: PartContext, maps: SteelMaps): Steps<Vehi
       ['boosterEngines', anchorAt(bay.root, 0, ANCHOR.below, 0)],
     ],
     set: (vehicle, time) => bay.set(vehicle.throttles, time),
-    tick: (seconds) => bay.tick(seconds),
+    lit: () => bay.lit(),
   };
 }

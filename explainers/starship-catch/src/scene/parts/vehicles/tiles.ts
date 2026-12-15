@@ -12,11 +12,11 @@ const TILE = {
   spare: 0.997,
   spareGrey: 0.16,
   grooveShade: 0.3,
-  shade: 3.6,
-  variation: 1.4,
+  shade: 2.8,
+  variation: 1,
   grooveRough: 0.35,
-  roughness: 0.36,
-  reflection: 1.4,
+  roughness: 0.4,
+  reflection: 1.1,
   lift: -1,
 } as const;
 const DIGITS = 3;

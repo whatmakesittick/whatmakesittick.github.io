@@ -10,11 +10,12 @@ import {
 } from 'three';
 import type { BufferGeometry, InstancedMesh, Material, Object3D } from 'three';
 import { smoothstep } from '@core/math';
+import type { Steps } from '@core/scene/pacing';
 import type { PartId, VehicleReading } from '../../../ids';
 import type { PlanPoint } from '../../geometry/engines';
 import { Batch, instancedOf, namedGroup, owned } from '../context';
 import type { PartContext } from '../context';
-import { facets, lathe, onRing, strut } from './shapes';
+import { facets, lathe, onRing, slab, strut } from './shapes';
 import type { Profile } from './shapes';
 import { finish } from './steel';
 
@@ -38,6 +39,8 @@ export interface BaySpec {
   burns: readonly Burn[];
   plate: number;
   skirt: number;
+  rings: readonly number[];
+  ribs: { count: number; offset: number; from: number };
   extra?: { bell: Bell; points: readonly PlanPoint[] };
 }
 
@@ -45,13 +48,13 @@ export interface VehicleBody {
   root: Object3D;
   anchors: readonly (readonly [PartId, Object3D])[];
   set(vehicle: VehicleReading, time: number): void;
-  tick(seconds: number): boolean;
+  lit(): boolean;
 }
 
 export interface Bay {
   root: Object3D;
   set(throttles: readonly number[], time: number): void;
-  tick(seconds: number): boolean;
+  lit(): boolean;
 }
 
 const SKIN = 0.03;
@@ -78,8 +81,8 @@ const HARDWARE = {
   feed: 0.11,
   reach: 0.5,
   grip: 0.35,
-  ringWidth: 0.18,
-  ringDepth: 0.24,
+  width: 0.16,
+  depth: 0.26,
 } as const;
 const HARDWARE_FINISH = {
   color: '#5d6066',
@@ -224,21 +227,27 @@ function hardware(spec: BaySpec, wall: number): BufferGeometry[] {
   return pieces;
 }
 
-function ringBeam(spec: BaySpec, wall: number): BufferGeometry | null {
-  if (spec.points.length < spec.gimballed + 2) return null;
-  const outer = Math.hypot(...spec.points[spec.points.length - 1]) - spec.bell.exit;
-  const radius = outer - HARDWARE.ringWidth;
-  const top = plateAt(spec, wall, radius) + SHIELD.sink;
-  const bottom = top - HARDWARE.ringDepth;
-  return facets(
-    [
-      [radius, top],
-      [radius, bottom],
-      [radius + HARDWARE.ringWidth, bottom],
-      [radius + HARDWARE.ringWidth, top],
-    ],
-    BELL_SEGMENTS * 2,
-  );
+function frame(spec: BaySpec, wall: number): BufferGeometry[] {
+  const { width, depth } = HARDWARE;
+  const rings = spec.rings.map((radius) => {
+    const top = plateAt(spec, wall, radius) + SHIELD.sink;
+    return facets(
+      [
+        [radius, top],
+        [radius, top - depth],
+        [radius + width, top - depth],
+        [radius + width, top],
+      ],
+      BELL_SEGMENTS * 2,
+    );
+  });
+  const { count, offset, from } = spec.ribs;
+  const ribs = Array.from({ length: count }, (_, index) => {
+    const top = plateAt(spec, wall, from) + SHIELD.sink;
+    const bounds = { inner: from, outer: wall, bottom: top - depth, top, half: width / 2 };
+    return slab(bounds, offset + (index * Math.PI * 2) / count);
+  });
+  return [...rings, ...ribs];
 }
 
 function shield(spec: BaySpec, wall: number): BufferGeometry {
@@ -289,7 +298,7 @@ function bellMesh(
   );
 }
 
-export function buildBay(context: PartContext, spec: BaySpec, radius: number): Bay {
+export function* buildBay(context: PartContext, spec: BaySpec, radius: number): Steps<Bay> {
   const root = namedGroup(spec.part);
   const bellMaterial = finish(context, spec.part, BELL_FINISH);
   root.add(bellMesh(context, bellMaterial, spec.bell, spec.points));
@@ -301,30 +310,28 @@ export function buildBay(context: PartContext, spec: BaySpec, radius: number): B
   const heat = new Color();
   spec.points.forEach((_, index) => glow.setColorAt(index, heat));
   root.add(glow);
+  yield;
   const batch = new Batch(context);
   const wall = radius - WALL_GAP;
   const metal = finish(context, spec.part, HARDWARE_FINISH);
-  [...hardware(spec, wall), ringBeam(spec, wall)].forEach(
-    (piece) => piece && batch.addWith(metal, piece),
-  );
+  [...hardware(spec, wall), ...frame(spec, wall)].forEach((piece) => batch.addWith(metal, piece));
   batch.addWith(finish(context, spec.part, SHIELD_FINISH), shield(spec, wall));
+  yield;
   batch.flush(root);
   const offs = spec.points.map((_, index) => offTime(spec.burns, index));
-  let lit = false;
+  let burning = false;
   return {
     root,
     set(throttles, time) {
-      lit = false;
+      burning = false;
+      clock.value = time;
       offs.forEach((off, index) => {
         const throttle = throttles[index] ?? 0;
-        if (throttle > 0) lit = true;
+        if (throttle > 0) burning = true;
         glow.setColorAt(index, heat.setRGB(throttle, afterglow(time, off), 0));
       });
       if (glow.instanceColor) glow.instanceColor.needsUpdate = true;
     },
-    tick(seconds) {
-      clock.value = seconds;
-      return lit;
-    },
+    lit: () => burning,
   };
 }

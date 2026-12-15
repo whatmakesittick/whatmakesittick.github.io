@@ -27,6 +27,6 @@ export function* buildVehicles(context: PartContext): Steps<SceneUnit> {
       body.set(vehicle, isBooster ? boosterTime(phase) : shipTime(phase));
       active = vehicle.visible ? body : null;
     },
-    update: (_delta, view) => active?.tick(view.seconds) ?? false,
+    update: (_delta, view) => view.playing && (active?.lit() ?? false),
   };
 }
