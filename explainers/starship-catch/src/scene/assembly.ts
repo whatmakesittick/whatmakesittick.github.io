@@ -3,7 +3,7 @@ import type { MaterialLibrary } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
 import type { SceneTextures } from '@core/scene/textures';
 import type { AnchorId, AssemblyState, ChaseTarget, PartId, RegionId } from '../ids';
-import { createPlaceholderAssembly } from './placeholderAssembly';
+import { createStarshipCatchAssembly } from './starshipCatchAssembly';
 
 export type { ChaseTarget } from '../ids';
 
@@ -31,5 +31,5 @@ export function createAssembly(
   resources: AssemblyResources,
   state: AssemblyState,
 ): Steps<Assembly> {
-  return createPlaceholderAssembly(resources, state);
+  return createStarshipCatchAssembly(resources, state);
 }
