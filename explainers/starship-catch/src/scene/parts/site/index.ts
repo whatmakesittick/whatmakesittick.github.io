@@ -1,5 +1,5 @@
 import { Color, HemisphereLight } from 'three';
-import type { Object3D } from 'three';
+import type { Object3D, Texture } from 'three';
 import { activeScheme } from '@core/theme';
 import type { Steps } from '@core/scene/pacing';
 import { anchorAt } from '@core/scene/parts';
@@ -10,22 +10,26 @@ import { DISTANCES } from '../../constants';
 import { namedGroup } from '../context';
 import type { PartContext, SceneUnit, ViewInfo } from '../context';
 import { createGround, groundUniforms } from './ground';
-import { paintSteps } from './paint';
-import type { PaintId, PaintJob, Painted } from './paint';
+import type { PaintJob, Painted } from './paint';
 import { paintAway, pixelTexture } from './pixels';
 import { siteObjects } from './objects';
-import type { GroundId } from './plan';
+import type { PaintId } from './plan';
 import { poseShadows, shadowUniforms } from './shadows';
 import { skyDome } from './sky';
 
 const SIZES = { detail: 256, preview: 192, full: 2048 } as const;
 const PAINTED_SHADE = { dark: 0.5, light: 0.58 } as const;
+const LAND_EXPOSURE = { dark: 1, light: 0.9 } as const;
 const HEMISPHERE = { dark: 0.9, light: 1.1, skyShare: 0.45 } as const;
 const ANCHOR_LIFT = 34;
+const NEUTRAL = 0x80;
+const BYTE = 0xff;
 
 function job(id: PaintId, size: number): PaintJob {
-  const shade = PAINTED_SHADE[activeScheme()];
-  return { id, size, ground: THEME.ground, sea: THEME.sea, sun: sunDirection(SUN), shade };
+  const scheme = activeScheme();
+  const shade = PAINTED_SHADE[scheme];
+  const land = LAND_EXPOSURE[scheme];
+  return { id, size, ground: THEME.ground, sea: THEME.sea, sun: sunDirection(SUN), shade, land };
 }
 
 function hemisphere(): HemisphereLight {
@@ -33,38 +37,49 @@ function hemisphere(): HemisphereLight {
   return new HemisphereLight(sky, new Color(THEME.ground), HEMISPHERE[activeScheme()]);
 }
 
-function* previewMaps(
-  context: PartContext,
-): Steps<Record<GroundId, ReturnType<typeof pixelTexture>>> {
-  const tile = yield* paintSteps(job('tile', SIZES.preview));
-  const disc = yield* paintSteps(job('disc', SIZES.preview));
-  return {
-    tile: context.tracker.track(pixelTexture(SIZES.preview, tile, true)),
-    disc: context.tracker.track(pixelTexture(SIZES.preview, disc, true)),
-  };
+function blank(id: PaintId): Texture {
+  const hex = new Color(THEME.ground).getHex();
+  const pixels =
+    id === 'detail'
+      ? Uint8Array.of(NEUTRAL, NEUTRAL, NEUTRAL, NEUTRAL)
+      : Uint8Array.of(hex >> 16, (hex >> 8) & BYTE, hex & BYTE, 0);
+  return pixelTexture(1, pixels, id !== 'detail');
 }
 
 export function* buildSite(context: PartContext): Steps<SceneUnit> {
   const root = namedGroup('site');
-  const shared = groundUniforms();
+  const maps = new Map<PaintId, Texture>(
+    (['detail', 'tile', 'disc'] as const).map((id) => [id, context.tracker.track(blank(id))]),
+  );
+  const shared = groundUniforms(maps.get('detail') as Texture);
   const shadows = shadowUniforms();
-  const detail = yield* paintSteps(job('detail', SIZES.detail));
-  shared.uDetail.value = context.tracker.track(pixelTexture(SIZES.detail, detail, false));
-  const previews = yield* previewMaps(context);
-  const ground = createGround(context, shared, shadows, previews);
+  const ground = createGround(context, shared, shadows, {
+    tile: maps.get('tile') as Texture,
+    disc: maps.get('disc') as Texture,
+  });
   yield;
   const { farm, halls, details } = siteObjects(context);
   root.add(skyDome(context), ...ground.meshes, hemisphere(), farm, halls, details);
   const anchors = new Map<PartId, Object3D>([
     ['site', anchorAt(farm, SITE.tankFarm[0], ANCHOR_LIFT, SITE.tankFarm[2])],
   ]);
-  const deliver = ({ id, pixels }: Painted) => {
-    if (id === 'detail') return;
-    ground.setMap(id, context.tracker.track(pixelTexture(SIZES.full, pixels, true)));
-    previews[id].dispose();
+  const deliver = ({ id, size, pixels }: Painted) => {
+    const texture = context.tracker.track(pixelTexture(size, pixels, id !== 'detail'));
+    ground.setMap(id, texture);
+    maps.get(id)?.dispose();
+    maps.set(id, texture);
     context.invalidate();
   };
-  const stop = paintAway([job('tile', SIZES.full), job('disc', SIZES.full)], deliver);
+  const stop = paintAway(
+    [
+      job('detail', SIZES.detail),
+      job('tile', SIZES.preview),
+      job('disc', SIZES.preview),
+      job('tile', SIZES.full),
+      job('disc', SIZES.full),
+    ],
+    deliver,
+  );
   return {
     root,
     anchors,

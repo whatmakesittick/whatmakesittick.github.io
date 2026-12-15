@@ -1,6 +1,7 @@
 import { SITE } from '../../../model/layout';
 
 export type GroundId = 'tile' | 'disc';
+export type PaintId = GroundId | 'detail';
 
 export interface Warp {
   half: number;

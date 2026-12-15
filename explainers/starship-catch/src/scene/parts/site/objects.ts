@@ -1,5 +1,7 @@
 import {
   BoxGeometry,
+  Color,
+  Float32BufferAttribute,
   CylinderGeometry,
   LatheGeometry,
   Matrix4,
@@ -31,11 +33,17 @@ const POLE = {
   edge: SITE.padHalf + 6,
 } as const;
 const KERB = { width: 0.6, rise: 0.5, sink: 0.3, gap: 36 } as const;
-const HALL_SINK = 0.5;
+const HALL = {
+  sink: 0.5,
+  roof: 0.8,
+  inset: 1.5,
+  door: { depth: 0.6, height: 0.62, width: 0.45 },
+  tones: { wall: '#dcdedf', roof: '#8f959b', door: '#565c63' },
+} as const;
 
 const FINISH = {
   tank: { color: '#e6e4df', roughness: 0.32, metalness: 0.55 },
-  hall: { color: '#d4d6d7', roughness: 0.7, metalness: 0.15 },
+  hall: { color: '#ffffff', vertexColors: true, roughness: 0.7, metalness: 0.15 },
   pole: { color: '#9a9ea3', roughness: 0.5, metalness: 0.6 },
   kerb: { color: '#b9b4a8', roughness: 0.9, metalness: 0 },
 } as const satisfies Record<string, MeshStandardMaterialParameters>;
@@ -99,12 +107,41 @@ function tankFarm(context: PartContext, finish: MeshStandardMaterialParameters):
   return namedGroup('tankFarm', tanks, balls);
 }
 
+function tinted(geometry: BufferGeometry, hex: string): BufferGeometry {
+  const { r, g, b } = new Color(hex);
+  const count = geometry.getAttribute('position').count;
+  const colours = Array.from({ length: count }, () => [r, g, b]).flat();
+  geometry.setAttribute('color', new Float32BufferAttribute(colours, 3));
+  return geometry;
+}
+
+function hall([x, z, width, depth, height]: (typeof HALLS)[number]): BufferGeometry[] {
+  const { sink, roof, inset, door, tones } = HALL;
+  const doorHeight = height * door.height;
+  return [
+    tinted(
+      placed(new BoxGeometry(width, height + sink, depth), x, (height - sink) / 2, z),
+      tones.wall,
+    ),
+    tinted(
+      placed(new BoxGeometry(width - 2 * inset, roof, depth - 2 * inset), x, height + roof / 2, z),
+      tones.roof,
+    ),
+    tinted(
+      placed(
+        new BoxGeometry(door.depth, doorHeight, depth * door.width),
+        x + width / 2 + door.depth / 2,
+        doorHeight / 2,
+        z,
+      ),
+      tones.door,
+    ),
+  ];
+}
+
 function halls(context: PartContext): Group {
-  const boxes = HALLS.map(([x, z, width, depth, height]) =>
-    placed(new BoxGeometry(width, height + HALL_SINK, depth), x, (height - HALL_SINK) / 2, z),
-  );
   return new Batch(context)
-    .add('site', FINISH.hall, merged(boxes))
+    .add('site', FINISH.hall, merged(HALLS.flatMap(hall)))
     .flush(namedGroup('halls')) as Group;
 }
 

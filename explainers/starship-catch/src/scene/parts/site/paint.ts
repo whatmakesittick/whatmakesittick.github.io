@@ -14,9 +14,7 @@ import {
   highwayZ,
   warpAt,
 } from './plan';
-import type { GroundId } from './plan';
-
-export type PaintId = GroundId | 'detail';
+import type { GroundId, PaintId } from './plan';
 
 export interface PaintJob {
   readonly id: PaintId;
@@ -25,10 +23,12 @@ export interface PaintJob {
   readonly sea: string;
   readonly sun: Point;
   readonly shade: number;
+  readonly land: number;
 }
 
 export interface Painted {
   readonly id: PaintId;
+  readonly size: number;
   readonly pixels: Uint8Array;
 }
 
@@ -58,46 +58,78 @@ const HASH = {
 const TONES = {
   sand: '#d6c49c',
   wet: '#978a71',
-  flat: '#bdb29a',
-  pool: '#4c5e63',
-  marsh: '#5f6440',
-  shallow: '#4a8a86',
+  flat: '#c3baa6',
+  mud: '#9c9483',
+  salt: '#d2cdc0',
+  olive: '#6e6c4f',
+  shallow: '#56807a',
   foam: '#eceee8',
-  concrete: '#bdb8ad',
-  old: '#a29c91',
-  gravel: '#a99d87',
+  concrete: '#d8d5cd',
+  old: '#bcb7ad',
+  gravel: '#b4ab98',
   asphalt: '#3c3b38',
   shoulder: '#8e8679',
   soot: '#2b2826',
-  river: '#5a6650',
-  lagoon: '#538079',
+  river: '#61705f',
+  lagoon: '#6f9196',
+  pond: '#86a0a1',
   hull: '#d8d8d2',
-  green: '#4f5f38',
-  brush: '#4a5133',
+  green: '#5c6346',
+  brush: '#4a4b35',
   urban: '#8a8780',
   line: '#e8e4d8',
   stripe: '#d4ae48',
 } as const;
 
-const FIELD_TONES = ['#6c7642', '#7d6a4b', '#a29169', '#55633a', '#8e8a5c', '#9a7f58'] as const;
+const FIELD_TONES = ['#727650', '#7f6f55', '#a2947a', '#5f6648', '#8e8b68', '#978466'] as const;
 
-type Palette = Record<keyof typeof TONES | 'scrub' | 'sea' | 'deep', Rgb> & {
+type Palette = Record<keyof typeof TONES | 'scrub' | 'sea' | 'deep' | 'fieldMean', Rgb> & {
   fields: readonly Rgb[];
 };
 
+const CALM_WATER = 0.9;
 const LAND = {
   coarse: 1100,
   fine: 150,
-  brush: [0.46, 0.34],
-  marsh: [0.5, 0.64],
-  flat: [0.56, 0.66],
-  flatFine: [0.42, 0.55],
-  pool: [0.38, 0.3],
-  poolFine: [0.44, 0.34],
+  grain: 40,
+  grainShare: 0.1,
+  warp: 900,
+  warpReach: 600,
+  region: 2600,
+  lomas: [0.55, 0.68],
+  mud: 1300,
+  mudSpread: [0.36, 0.7],
+  salt: [0.36, 0.26],
+  saltShare: 0.6,
+  dune: [-500, -150],
+  duneShare: 0.5,
+  cover: 420,
+  coverCut: [0.53, 0.65],
+  patchBase: 0.3,
+  widen: 0.12,
+  widenFrom: [15, 250],
+  patchFill: [0.4, 0.62],
+  lomaLift: 0.12,
+  mottle: 16,
+  speck: [0.66, 0.76],
+  speckShare: 0.6,
+  dense: [0.55, 0.7],
+  denseShare: 0.35,
+  site: [-90, 0],
+  siteClear: [800, 1400],
+  north: [-1200, -3400],
+  south: [1800, 3300],
+  channel: 700,
+  channelHalf: 4,
+  channelZone: [0.52, 0.42],
+  basin: 2300,
+  basinCut: [0.31, 0.27],
+  basinFringe: [0.37, 0.31],
+  pondWater: 0.85,
 } as const;
 const FARM = {
-  start: -5500,
-  fade: 3000,
+  start: -11000,
+  fade: 4000,
   angle: 0.14,
   width: 420,
   depth: 260,
@@ -117,17 +149,16 @@ const SHORE = {
   wave: 2600,
 } as const;
 const SEA = {
-  shallow: 600,
+  shallow: 350,
   deep: [2500, 30000],
   darken: 0.55,
   foamWater: 0.3,
   breakup: 60,
 } as const;
-const SURF: readonly (readonly [at: number, half: number])[] = [
-  [4, 6],
-  [45, 4],
-  [95, 5],
-  [160, 4],
+const SURF: readonly (readonly [at: number, half: number, strength: number])[] = [
+  [4, 5, 1],
+  [40, 3, 0.7],
+  [85, 3, 0.45],
 ];
 const LAGOON = {
   start: -3600,
@@ -141,7 +172,8 @@ const LAGOON = {
   westWave: 9000,
   soft: 20,
   depth: 1500,
-  isles: [0.62, 0.57],
+  seaShare: 0.45,
+  isles: [0.67, 0.63],
   isleWave: 1500,
   fringe: 160,
 } as const;
@@ -215,13 +247,14 @@ export function noise(x: number, y: number, mask = MASK): number {
   return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
 }
 
-export function fbm(x: number, y: number, octaves: number, mask = MASK): number {
+export function fbm(x: number, y: number, octaves: number, mask = MASK, soft = 0): number {
   let total = 0;
   let weight = 1;
   let norm = 0;
   let cells = mask;
-  for (let octave = 0, px = x, py = y; octave < octaves; octave += 1) {
-    total += weight * noise(px, py, cells);
+  for (let octave = 0, px = x, py = y, cell = 1; octave < octaves; octave += 1, cell /= 2) {
+    const keep = soft > 0 ? clamp(cell / soft - 1, 0, 1) : 1;
+    total += weight * (keep > 0 ? 0.5 + (noise(px, py, cells) - 0.5) * keep : 0.5);
     norm += weight;
     weight /= 2;
     px = px * 2 + OCTAVE_SHIFT;
@@ -235,6 +268,10 @@ export function band(distance: number, half: number, soft: number): number {
   return clamp(Math.min(half + soft / 2 - distance, 2 * half) / soft, 0, 1);
 }
 
+function field(x: number, z: number, scale: number, octaves: number, soft: number): number {
+  return fbm(x / scale, z / scale + OCTAVE_SHIFT, octaves, MASK, soft / scale);
+}
+
 function rgb(hex: string): Rgb {
   const value = parseInt(hex.slice(1), 16);
   return Float64Array.of((value >> 16) / BYTE, ((value >> 8) & BYTE) / BYTE, (value & BYTE) / BYTE);
@@ -245,7 +282,16 @@ function paletteOf(job: PaintJob): Palette {
   const sea = rgb(job.sea);
   const deep = mixRgb(sea, BLACK, 1 - SEA.darken);
   const fields = FIELD_TONES.map(rgb);
-  return { ...Object.fromEntries(tones), scrub: rgb(job.ground), sea, deep, fields } as Palette;
+  const fieldMean = new Float64Array(3);
+  fields.forEach((field) => field.forEach((value, k) => (fieldMean[k] += value / fields.length)));
+  return {
+    ...Object.fromEntries(tones),
+    scrub: rgb(job.ground),
+    sea,
+    deep,
+    fields,
+    fieldMean,
+  } as Palette;
 }
 
 function ramp(value: number, range: readonly [number, number]): number {
@@ -273,19 +319,58 @@ function shoreAt(z: number): number {
   return SHORE.toe + wobble * (fbm(z / SHORE.wave, 3.3, 3) * 2 - 1);
 }
 
-function riverAt(x: number): number {
+export function riverAt(x: number): number {
   const { z, swing, wave, wiggle, wiggleWave, phase } = RIVER;
   return z + swing * Math.sin(x / wave) + wiggle * Math.sin(x / wiggleWave + phase);
 }
 
-function land(x: number, z: number, palette: Palette): number {
-  const coarse = fbm(x / LAND.coarse, z / LAND.coarse, 4);
-  const fine = fbm(x / LAND.fine + OCTAVE_SHIFT, z / LAND.fine, 3);
-  setTone(palette.scrub, 0.78 + 0.4 * fine, 0);
-  blend(palette.brush, ramp(coarse, LAND.brush) * 0.7, 0);
-  blend(palette.marsh, ramp(fine, LAND.marsh) * 0.65, 0);
-  blend(palette.flat, ramp(coarse, LAND.flat) * ramp(fine, LAND.flatFine), 0);
-  blend(palette.pool, ramp(coarse, LAND.pool) * ramp(fine, LAND.poolFine), 0.85);
+function scrubOn(
+  x: number,
+  z: number,
+  wx: number,
+  wz: number,
+  soft: number,
+  lomas: number,
+  palette: Palette,
+) {
+  const cover = field(wx, wz, LAND.cover, 5, soft) + LAND.lomaLift * lomas;
+  const mottle = field(x, z, LAND.mottle, 3, soft);
+  const fill = LAND.patchBase + (1 - LAND.patchBase) * ramp(mottle, LAND.patchFill);
+  const widen = LAND.widen * smoothstep(soft, LAND.widenFrom[0], LAND.widenFrom[1]);
+  const patch = smoothstep(cover, LAND.coverCut[0] - widen, LAND.coverCut[1] + widen);
+  const scrub = Math.max(patch * fill, ramp(mottle, LAND.speck) * LAND.speckShare);
+  blend(mixRgb(palette.scrub, palette.olive, 0.5, scratch), scrub, 0);
+  blend(palette.brush, scrub * ramp(mottle + lomas * 0.1, LAND.dense) * LAND.denseShare, 0);
+}
+
+function tidal(x: number, z: number, region: number, soft: number): number {
+  const zone =
+    Math.max(ramp(z, LAND.north), ramp(z, LAND.south)) *
+    ramp(Math.hypot(x - LAND.site[0], z - LAND.site[1]), LAND.siteClear);
+  return zone * ramp(region, LAND.channelZone) * (soft > 0 ? 1 : 0);
+}
+
+function wetlands(wx: number, wz: number, zone: number, soft: number, palette: Palette): void {
+  if (zone <= 0) return;
+  const basin = field(wz, wx, LAND.basin, 3, soft);
+  blend(palette.mud, ramp(basin, LAND.basinFringe) * zone, 0.2);
+  blend(palette.pond, ramp(basin, LAND.basinCut) * zone, LAND.pondWater);
+  const ridge = Math.abs(field(wx, wz, LAND.channel, 3, soft) - 0.5) * LAND.channel;
+  blend(palette.lagoon, band(ridge, LAND.channelHalf, soft) * zone, CALM_WATER);
+}
+
+function land(x: number, z: number, u: number, soft: number, palette: Palette): number {
+  const wx = x + LAND.warpReach * (fbm(x / LAND.warp, z / LAND.warp, 2) * 2 - 1);
+  const wz = z + LAND.warpReach * (fbm(x / LAND.warp + OCTAVE_SHIFT, z / LAND.warp, 2) * 2 - 1);
+  const region = field(wx, wz, LAND.region, 3, soft);
+  const mud = field(wz, wx, LAND.mud, 4, soft);
+  const fine = field(x, z, LAND.fine, 3, soft);
+  const grain = 1 + LAND.grainShare * (field(z, x, LAND.grain, 2, soft) * 2 - 1);
+  setTone(mixRgb(palette.flat, palette.mud, ramp(mud, LAND.mudSpread), scratch), grain, 0);
+  blend(palette.salt, ramp(mud, LAND.salt) * LAND.saltShare, 0);
+  blend(palette.sand, ramp(u, LAND.dune) * LAND.duneShare, 0);
+  scrubOn(x, z, wx, wz, soft, ramp(region, LAND.lomas), palette);
+  wetlands(wx, wz, tidal(x, z, region, soft), soft, palette);
   return fine;
 }
 
@@ -294,6 +379,8 @@ function farmland(x: number, z: number, soft: number, palette: Palette): void {
   const fallow = 1 - ramp(coarse, FARM.fallow);
   const share = smoothstep(x, FARM.start, FARM.start - FARM.fade) * fallow * (1 - tone[3]);
   if (share <= 0) return;
+  const visible = 1 - smoothstep(soft, FARM.depth / 4, FARM.depth);
+  blend(palette.fieldMean, share * (1 - visible), 0);
   const cos = Math.cos(FARM.angle);
   const sin = Math.sin(FARM.angle);
   const across = (x * cos - z * sin) / FARM.width;
@@ -301,10 +388,14 @@ function farmland(x: number, z: number, soft: number, palette: Palette): void {
   const cellX = Math.floor(across);
   const cellZ = Math.floor(along);
   const pick = hashIndex((cellX & MASK) * GRID + (cellZ & MASK));
-  blend(palette.fields[Math.floor(pick * palette.fields.length)], share, 0);
+  blend(palette.fields[Math.floor(pick * palette.fields.length)], share * visible, 0);
   const edgeX = Math.min(across - cellX, 1 + cellX - across) * FARM.width;
   const edgeZ = Math.min(along - cellZ, 1 + cellZ - along) * FARM.depth;
-  blend(palette.brush, band(Math.min(edgeX, edgeZ), FARM.lane, soft) * share * FARM.laneShare, 0);
+  blend(
+    palette.brush,
+    band(Math.min(edgeX, edgeZ), FARM.lane, soft) * share * visible * FARM.laneShare,
+    0,
+  );
   const town = smoothstep(Math.hypot(x - TOWN.x, z - TOWN.z), TOWN.radius, TOWN.radius - TOWN.edge);
   blend(palette.urban, town * TOWN.share * (0.6 + 0.4 * coarse), 0);
 }
@@ -317,7 +408,11 @@ function lagoon(x: number, z: number, soft: number, edge: number, shore: number,
   const isle = fbm(x / LAGOON.isleWave, z / LAGOON.isleWave, 3);
   const water = clamp(inside / Math.max(soft, LAGOON.soft), 0, 1) * ramp(isle, LAGOON.isles);
   blend(palette.flat, clamp(1 + inside / LAGOON.fringe, 0, 1) * 0.6, 0.2);
-  blend(mixRgb(palette.lagoon, palette.sea, clamp(inside / LAGOON.depth, 0, 1), scratch), water, 1);
+  blend(
+    mixRgb(palette.lagoon, palette.sea, clamp(inside / LAGOON.depth, 0, LAGOON.seaShare), scratch),
+    water,
+    CALM_WATER,
+  );
 }
 
 function shoreline(u: number, fine: number, palette: Palette): void {
@@ -340,16 +435,16 @@ function river(
   const gap = Math.abs(z - centre);
   if (gap > half + RIVER.bank + RIVER.bankSoft + soft) return;
   blend(palette.green, band(gap, half + RIVER.bank, RIVER.bankSoft + soft) * 0.6, 0);
-  blend(palette.river, band(gap, half, soft), 1);
+  blend(palette.river, band(gap, half, soft), CALM_WATER);
 }
 
 function surf(depth: number, z: number, soft: number): number {
   let foam = 0;
   for (let index = 0; index < SURF.length; index += 1) {
-    const reach = band(Math.abs(depth - SURF[index][0]), SURF[index][1], soft);
+    const reach = band(Math.abs(depth - SURF[index][0]), SURF[index][1], soft) * SURF[index][2];
     if (reach <= 0) continue;
     const breakup =
-      index === 0 ? 1 : smoothstep(noise(z / SEA.breakup, index * 7.1 + depth / 200), 0.35, 0.65);
+      index === 0 ? 1 : smoothstep(noise(z / SEA.breakup, index * 7.1 + depth / 200), 0.45, 0.7);
     foam = Math.max(foam, reach * breakup);
   }
   return foam;
@@ -544,7 +639,7 @@ interface Column {
 }
 
 function columnAt(x: number): Column {
-  const lagoonEdge = LAGOON.start - LAGOON.reach * fbm(x / LAGOON.wave, 9.1, 3);
+  const lagoonEdge = LAGOON.start - LAGOON.reach * fbm(x / LAGOON.wave, 9.1, 5);
   return { x, river: riverAt(x), lagoon: lagoonEdge, road: highwayZ(x) };
 }
 
@@ -558,9 +653,9 @@ function surface(
 ): void {
   const { x, river: centre, lagoon: edge, road: roadZ } = column;
   const { z, shore } = row;
-  const fine = land(x, z, palette);
-  if (z < LAGOON.start + LAGOON.fringe) lagoon(x, z, soft, edge, shore, palette);
   const u = x - shore;
+  const fine = land(x, z, u, soft, palette);
+  if (z < LAGOON.start + LAGOON.fringe) lagoon(x, z, soft, edge, shore, palette);
   shoreline(u, fine, palette);
   river(x, z, soft, centre, shore, palette);
   if (u > SHORE.beach - soft) return sea(u, z, x, soft, palette);
@@ -573,6 +668,10 @@ function surface(
     padStripe(x, z, soft, palette);
   }
   shadow(x, z, soft, casters, shade);
+}
+
+function expose(land: number): void {
+  for (let k = 0; k < 3; k += 1) tone[k] *= land + (1 - land) * tone[3];
 }
 
 function write(pixels: Uint8Array, offset: number): void {
@@ -599,6 +698,7 @@ function groundRows(job: PaintJob & { id: GroundId }, pixels: Uint8Array): (row:
         casters,
         job.shade,
       );
+      expose(job.land);
       write(pixels, (index * size + column) * CHANNELS);
     }
   };

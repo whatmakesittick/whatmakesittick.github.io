@@ -13,7 +13,7 @@ import { SUN, THEME, sunDirection } from '../../../theme';
 import { owned } from '../context';
 import type { PartContext } from '../context';
 import { WARPS } from './plan';
-import type { GroundId, Warp } from './plan';
+import type { GroundId, PaintId, Warp } from './plan';
 import { LATTICE, PANEL_COUNT, PANEL_KIND, SHADOW_GROUPS } from './shadows';
 import type { ShadowUniforms } from './shadows';
 
@@ -29,6 +29,8 @@ const LOOK = {
   roughness: 0.95,
   envMap: 0.6,
   caps: [0.7, 0.82],
+  openWater: [0.93, 0.98],
+  calm: 0.2,
   capScale: [1 / 31, 1 / 37],
   capDrift: [-0.004, 0.0015],
   capFar: [300, 2500],
@@ -53,7 +55,7 @@ const LOOK = {
   flatFrom: 600,
   flatTo: 9000,
   airReach: 9000,
-  airShare: 0.5,
+  airShare: 0.4,
   airThin: 2500,
   rimFrom: 0.72 * SITE.groundRadius,
   rimTo: 0.96 * SITE.groundRadius,
@@ -170,10 +172,11 @@ function mapBody(shadows: boolean): string {
 float siteFar = distance(vSite, cameraPosition);
 vec4 siteTone = texture2D(uMap, asinh(vSite.xz * uWarp.x) * uWarp.y + 0.5);
 float water = siteTone.a;
+float open = smoothstep(${f(LOOK.openWater[0])}, ${f(LOOK.openWater[1])}, water);
 float grain = texture2D(uDetail, vSite.xz * ${f(LOOK.grain)}).b * 0.6 + texture2D(uDetail, vSite.xz * ${f(LOOK.grainWide)}).a * 0.4;
 diffuseColor.rgb *= siteTone.rgb * mix(1.0, ${f(LOOK.grainLow)} + ${f(LOOK.grainSpan)} * grain, 1.0 - water);
 float caps = smoothstep(${f(LOOK.caps[0])}, ${f(LOOK.caps[1])}, texture2D(uDetail, vSite.xz * ${v2(LOOK.capScale)} + uTime * ${v2(LOOK.capDrift)}).b);
-caps *= water * (1.0 - smoothstep(${f(LOOK.capFar[0])}, ${f(LOOK.capFar[1])}, siteFar));
+caps *= open * (1.0 - smoothstep(${f(LOOK.capFar[0])}, ${f(LOOK.capFar[1])}, siteFar));
 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(${f(LOOK.capWhite)}), caps * ${f(LOOK.capShare)});
 ${
   shadows
@@ -193,7 +196,7 @@ roughnessFactor = mix(roughnessFactor, mix(${f(LOOK.seaNear)}, ${f(LOOK.seaFar)}
 const NORMAL_BODY = /* glsl */ `
 vec2 swell = texture2D(uDetail, vSite.xz * ${v2(LOOK.swellA)} + uTime * ${v2(LOOK.driftA)}).rg
   + texture2D(uDetail, vSite.xz * ${v2(LOOK.swellB)} + uTime * ${v2(LOOK.driftB)}).rg - 1.0;
-swell *= ${f(LOOK.slope)} * (1.0 - smoothstep(${f(LOOK.flatFrom)}, ${f(LOOK.flatTo)}, siteFar));
+swell *= ${f(LOOK.slope)} * mix(${f(LOOK.calm)}, 1.0, open) * (1.0 - smoothstep(${f(LOOK.flatFrom)}, ${f(LOOK.flatTo)}, siteFar));
 normal = normalize(mix(normal, normalize((viewMatrix * vec4(-swell.x, 1.0, -swell.y, 0.0)).xyz), water));
 `;
 
@@ -239,14 +242,14 @@ function patchGround(shader: WebGLProgramParametersWithUniforms, shadows: boolea
 }
 
 export interface GroundUniforms {
-  uDetail: { value: Texture | null };
+  uDetail: { value: Texture };
   uTime: { value: number };
   uHaze: { value: Color };
 }
 
-export function groundUniforms(): GroundUniforms {
+export function groundUniforms(detail: Texture): GroundUniforms {
   return {
-    uDetail: { value: null },
+    uDetail: { value: detail },
     uTime: { value: 0 },
     uHaze: { value: new Color(THEME.haze).convertLinearToSRGB() },
   };
@@ -318,7 +321,7 @@ export function discGeometry(): BufferGeometry {
 
 export interface Ground {
   readonly meshes: readonly Mesh[];
-  setMap(id: GroundId, texture: Texture): void;
+  setMap(id: PaintId, texture: Texture): void;
 }
 
 export function createGround(
@@ -357,7 +360,7 @@ export function createGround(
   return {
     meshes,
     setMap(id, texture) {
-      slots[id].value = texture;
+      (id === 'detail' ? shared.uDetail : slots[id]).value = texture;
     },
   };
 }
