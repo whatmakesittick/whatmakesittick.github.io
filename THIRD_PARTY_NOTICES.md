@@ -12,6 +12,11 @@ are derived from the MHR assets. They were changed: one body shape was chosen, t
 1.88 m and converted to metres, the skinning weights were repacked, and the pose correctives were reduced to the poses
 the explainer uses and quantised. See `scripts/human-body/README.md`.
 
+`explainers/flying-hoverboard/src/scene/parts/rider/figure/rider.data.ts` is a copy of the running-form runner body, derived
+from the MHR assets in the same way: one body shape was chosen, the model was scaled to a stature of 1.76 m and converted
+to metres, the skinning weights were repacked, and the pose correctives were reduced and quantised. The explainer also
+drops the head and neck correctives when it decodes the body.
+
 ## Running kinematics dataset
 
 Fukuchi RK, Fukuchi CA, Duarte M (2017), A public dataset of running biomechanics and the effects of running speed on
