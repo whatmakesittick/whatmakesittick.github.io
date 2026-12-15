@@ -14,6 +14,16 @@ describe('scale', () => {
     expect(cameraFloor(100, -70)).toBeGreaterThan(140);
   });
 
+  it('never folds the cliff face over itself', () => {
+    for (let x = -60; x <= 320; x += 3) {
+      for (let offset = -75; offset < -30; offset += 0.5) {
+        const here = offset + heelShift(x) * cliffFace(offset);
+        const next = offset + 0.5 + heelShift(x) * cliffFace(offset + 0.5);
+        expect(next).toBeGreaterThan(here);
+      }
+    }
+  });
+
   it('follows the buttresses of the cliff face', () => {
     for (let x = -60; x <= 320; x += 7) {
       for (let offset = -62; offset <= -41; offset += 3) {

@@ -7,7 +7,7 @@ const BUTTRESSES = {
   swell: { wavelength: 97, floor: 0.35 },
 } as const;
 const UNSHIFT_STEPS = 12;
-const FACE = { lip: [-69, -63], foot: [-40, -35] } as const;
+const FACE = { lip: [-70, -59], foot: [-46, -35] } as const;
 
 function wave(x: number, wavelength: number, phase = 0): number {
   return Math.sin((x / wavelength) * FULL_TURN + phase);
