@@ -11,12 +11,12 @@ export interface ViewAngles {
 }
 
 export const VIEW_ANGLES: Readonly<Record<CameraView, ViewAngles>> = {
-  boardWide: { bearingDeg: 60, elevationDeg: 8 },
-  liftLow: { bearingDeg: 90, elevationDeg: 3 },
-  motorClose: { bearingDeg: 75, elevationDeg: 18 },
-  gorgeChase: { bearingDeg: 150, elevationDeg: 5 },
+  boardWide: { bearingDeg: 157, elevationDeg: 12 },
+  liftLow: { bearingDeg: 170, elevationDeg: 2.5 },
+  motorClose: { bearingDeg: 108, elevationDeg: 9 },
+  gorgeChase: { bearingDeg: 172, elevationDeg: 4 },
   discsAbove: { bearingDeg: 90, elevationDeg: 70 },
-  failureClose: { bearingDeg: 40, elevationDeg: 22 },
+  failureClose: { bearingDeg: 28, elevationDeg: 15 },
 };
 
 const X_AXIS = new Vector3(1, 0, 0);

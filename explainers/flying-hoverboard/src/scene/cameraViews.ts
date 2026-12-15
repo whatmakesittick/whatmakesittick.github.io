@@ -21,12 +21,12 @@ export interface FollowSources {
 const CENTRE_ANCHOR: AnchorId = 'board';
 
 export const FOLLOW_VIEWS: Readonly<Record<CameraView, FollowSpec>> = {
-  boardWide: { anchor: CENTRE_ANCHOR, spans: 3, aimDown: 0, distance: { min: 4, max: 60 } },
-  liftLow: { anchor: CENTRE_ANCHOR, spans: 3.2, aimDown: 0.6, distance: { min: 4, max: 40 } },
+  boardWide: { anchor: CENTRE_ANCHOR, spans: 1.8, aimDown: 0, distance: { min: 4, max: 60 } },
+  liftLow: { anchor: CENTRE_ANCHOR, spans: 2.2, aimDown: 0.6, distance: { min: 4, max: 40 } },
   motorClose: { anchor: 'sideMotorsToe', spans: 1.4, aimDown: 0, distance: { min: 2, max: 20 } },
-  gorgeChase: { anchor: CENTRE_ANCHOR, spans: 3, aimDown: 0, distance: { min: 8, max: 200 } },
+  gorgeChase: { anchor: CENTRE_ANCHOR, spans: 2.2, aimDown: 0, distance: { min: 8, max: 200 } },
   discsAbove: { anchor: CENTRE_ANCHOR, spans: 2.4, aimDown: 0, distance: { min: 4, max: 40 } },
-  failureClose: { anchor: 'stoppedMotor', spans: 2.2, aimDown: 0, distance: { min: 3, max: 30 } },
+  failureClose: { anchor: 'stoppedMotor', spans: 1.7, aimDown: 0, distance: { min: 3, max: 30 } },
 };
 
 export function fitDistance(size: number, slopes: FramingSlopes): number {
