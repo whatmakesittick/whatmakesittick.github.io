@@ -40,6 +40,11 @@
     "url": "https://www.metoffice.gov.uk/weather/guides/coast-and-sea/beaufort-scale"
   },
   {
+    "title": "Quadrocopter failsafe algorithm: Recovery after propeller loss",
+    "publisher": "Robohub",
+    "url": "https://robohub.org/quadrocopter-failsafe-algorithm-recovery-after-propeller-loss/"
+  },
+  {
     "title": "Controllability Analysis for Multirotor Helicopter Rotor Degradation and Failure",
     "publisher": "Journal of Guidance, Control, and Dynamics (arXiv)",
     "url": "https://arxiv.org/abs/1403.5986"
@@ -58,5 +63,15 @@
     "title": "Video: Watch incredible footage of farthest flight by a hoverboard record set by Canada's Catalin Alexandru Duru",
     "publisher": "Guinness World Records",
     "url": "https://www.guinnessworldrecords.com/news/2015/5/video-watch-incredible-footage-of-farthest-flight-by-a-hoverboard-record-set-by-379420"
+  },
+  {
+    "title": "Wind Tunnel and Hover Performance Test Results for Multicopter UAS Vehicles",
+    "publisher": "NASA Ames Research Center",
+    "url": "https://ntrs.nasa.gov/citations/20160007399"
+  },
+  {
+    "title": "Fluid-Dynamic Drag",
+    "publisher": "Sighard F. Hoerner, Internet Archive",
+    "url": "https://archive.org/details/FluidDynamicDragHoerner1965"
   }
 ]
