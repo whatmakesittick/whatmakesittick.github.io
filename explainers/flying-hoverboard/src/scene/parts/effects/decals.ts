@@ -1,17 +1,15 @@
 import {
-  AdditiveBlending,
   Box3,
   Color,
   Matrix4,
   Mesh,
-  NormalBlending,
   PlaneGeometry,
   ShaderMaterial,
   Vector2,
   Vector3,
   Vector4,
 } from 'three';
-import type { Blending, BufferGeometry, IUniform } from 'three';
+import type { BufferGeometry, IUniform } from 'three';
 import { smoothstep } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import type { FlightReading } from '../../../ids';
@@ -107,7 +105,6 @@ function decalMesh(
   group: string,
   fragmentShader: string,
   uniforms: Uniforms,
-  blending: Blending,
   defines: Record<string, number> = {},
 ): Mesh {
   const material = context.tracker.track(
@@ -118,7 +115,6 @@ function decalMesh(
       fragmentShader,
       transparent: true,
       depthWrite: false,
-      blending,
       polygonOffset: true,
       polygonOffsetFactor: -1,
       polygonOffsetUnits: -4,
@@ -183,26 +179,11 @@ export class SurfaceDecals {
       uColour: { value: new Color(rim) },
       uGlow: { value: new Vector4() },
     };
-    this.shadow = decalMesh(
-      context,
-      quad,
-      UNDIMMED_GROUP,
-      SHADOW_FRAGMENT,
-      this.shadowUniforms,
-      NormalBlending,
-      {
-        SEGMENTS: segments,
-      },
-    );
+    this.shadow = decalMesh(context, quad, UNDIMMED_GROUP, SHADOW_FRAGMENT, this.shadowUniforms, {
+      SEGMENTS: segments,
+    });
     this.shadow.renderOrder = RENDER_ORDER.shadow;
-    this.glow = decalMesh(
-      context,
-      quad,
-      'lightRim',
-      GLOW_FRAGMENT,
-      this.glowUniforms,
-      AdditiveBlending,
-    );
+    this.glow = decalMesh(context, quad, 'lightRim', GLOW_FRAGMENT, this.glowUniforms);
     this.glow.renderOrder = RENDER_ORDER.glow;
   }
 

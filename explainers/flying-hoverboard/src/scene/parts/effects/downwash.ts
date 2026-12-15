@@ -20,10 +20,34 @@ import type { Emitter, Particle } from './particles';
 import { seededRandom } from './random';
 
 const SCALE_ATTRIBUTE = 'aScale';
+const STREAK_ATTRIBUTE = 'aStreak';
 const SIZE_LINE = 'gl_PointSize = size;';
 const DEPTH_INCLUDE = '#include <logdepthbuf_vertex>';
 const PROJECT_INCLUDE = '#include <project_vertex>';
-const LIFT_TOWARD_EYE = `${PROJECT_INCLUDE}\nmvPosition.xyz *= 1.0 - min(0.5 * ${SCALE_ATTRIBUTE} / length(mvPosition.xyz), 0.5);\ngl_Position = projectionMatrix * mvPosition;`;
+const MAP_INCLUDE = '#include <map_particle_fragment>';
+const OPACITY_LINE = 'uniform float opacity;';
+const XYZ = 3;
+
+const VERTEX_HEADER = /* glsl */ `uniform float size;
+attribute float aScale;
+attribute vec3 aStreak;
+varying vec3 vStreak;`;
+
+const LIFT_TOWARD_EYE = /* glsl */ `${PROJECT_INCLUDE}
+mvPosition.xyz *= 1.0 - min(0.5 * aScale / length(mvPosition.xyz), 0.5);
+gl_Position = projectionMatrix * mvPosition;`;
+
+const STRETCH = /* glsl */ `vec2 streak = (modelViewMatrix * vec4(aStreak, 0.0)).xy * gl_PointSize / max(aScale, 1e-4);
+float reach = length(streak);
+vStreak = vec3(reach > 0.0 ? streak / reach : vec2(1.0, 0.0), gl_PointSize / max(gl_PointSize, reach));
+gl_PointSize = min(max(gl_PointSize, reach), scale * ${DOWNWASH.maxPointShare.toFixed(2)});
+${DEPTH_INCLUDE}`;
+
+const STREAK_FRAGMENT = /* glsl */ `vec2 offset = vec2(gl_PointCoord.x - 0.5, 0.5 - gl_PointCoord.y);
+vec2 local = vec2(dot(offset, vStreak.xy), dot(offset, vec2(-vStreak.y, vStreak.x)) / vStreak.z);
+diffuseColor *= texture2D(map, clamp(local + 0.5, 0.0, 1.0));
+diffuseColor.a *= mix(1.0, local.x + 0.6, 1.0 - vStreak.z);`;
+
 const CACHE_KEY = 'hoverboardDownwash';
 const MIN_WAKE_SPEED = 1;
 
@@ -43,13 +67,13 @@ function downwashMaterial(context: BuildContext): PointsMaterial {
   const material = createPointMaterial(context.textures.dot, POINT_SIZE_PER_METRE);
   material.onBeforeCompile = (shader) => {
     shader.vertexShader = shader.vertexShader
-      .replace('uniform float size;', `uniform float size;\nattribute float ${SCALE_ATTRIBUTE};`)
+      .replace('uniform float size;', VERTEX_HEADER)
       .replace(PROJECT_INCLUDE, LIFT_TOWARD_EYE)
       .replace(SIZE_LINE, `gl_PointSize = size * ${SCALE_ATTRIBUTE};`)
-      .replace(
-        DEPTH_INCLUDE,
-        `gl_PointSize = min(gl_PointSize, scale * ${DOWNWASH.maxPointShare.toFixed(2)});\n${DEPTH_INCLUDE}`,
-      );
+      .replace(DEPTH_INCLUDE, STRETCH);
+    shader.fragmentShader = shader.fragmentShader
+      .replace(OPACITY_LINE, `${OPACITY_LINE}\nvarying vec3 vStreak;`)
+      .replace(MAP_INCLUDE, STREAK_FRAGMENT);
   };
   material.customProgramCacheKey = () => CACHE_KEY;
   context.materials.register('wake', material);
@@ -71,6 +95,8 @@ export class Downwash {
   private readonly cloud: PointCloud;
   private readonly scales: Float32Array;
   private readonly scaleAttribute: BufferAttribute;
+  private readonly streaks: Float32Array;
+  private readonly streakAttribute: BufferAttribute;
   private readonly ranges = kindRanges();
   private readonly particles: Particle[];
   private readonly random = seededRandom(DOWNWASH.seed);
@@ -106,7 +132,10 @@ export class Downwash {
     );
     this.scales = new Float32Array(count);
     this.scaleAttribute = new BufferAttribute(this.scales, 1);
+    this.streaks = new Float32Array(count * XYZ);
+    this.streakAttribute = new BufferAttribute(this.streaks, XYZ);
     this.cloud.points.geometry.setAttribute(SCALE_ATTRIBUTE, this.scaleAttribute);
+    this.cloud.points.geometry.setAttribute(STREAK_ATTRIBUTE, this.streakAttribute);
     this.points = this.cloud.points;
     this.points.visible = false;
     this.points.add(this.anchor);
@@ -208,6 +237,7 @@ export class Downwash {
     });
     this.points.visible = alive;
     this.scaleAttribute.needsUpdate = true;
+    this.streakAttribute.needsUpdate = true;
     this.cloud.commit();
     return alive;
   }
@@ -231,6 +261,10 @@ export class Downwash {
       z += Math.cos(particle.age * rate * sway + turn) * amplitude;
     }
     this.scales[index] = lerp(spec.size[0], spec.size[1], share) * particle.size;
+    const offset = index * XYZ;
+    this.streaks[offset] = (particle.vx + spec.wind - this.frameSpeed) * spec.streak;
+    this.streaks[offset + 1] = particle.vy * spec.streak;
+    this.streaks[offset + 2] = particle.vz * spec.streak;
     this.cloud.setPoint(index, x, particle.y, z);
     const reach = Math.hypot(particle.x, particle.z);
     const tint = this.rimGlow * this.look.rimTint * (1 - smoothstep(reach, ...DOWNWASH.rimReach));

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { G } from '../../../model/constants';
-import { flightAt } from '../../../model/flight';
+import { MOTORS_CHOICES, RIDER_KGS } from '../../../ids';
+import { CYCLE_SECONDS, flightAt } from '../../../model/flight';
 import { dragN } from '../../../model/forces';
 import { totalMassKg } from '../../../model/hover';
 import { WEIGHT_ARROW_M } from '../../../model/forces';
@@ -10,6 +11,7 @@ import { shaftPieces } from './arrows';
 import { forcePlans, ringLoads, systemCentre } from './forces';
 
 const RIDER_KG = 75;
+const SAMPLE_S = 0.1;
 
 function plansAt(phase: number, motors: 'all' | 'oneOut' = 'all') {
   const flight = flightAt(phase, RIDER_KG, motors);
@@ -27,7 +29,7 @@ describe('force arrows', () => {
     expect(Math.abs(weight.origin[2])).toBeGreaterThan(0);
   });
 
-  it('scales the motor arrows three times the difference from the mean', () => {
+  it('scales the motor arrows two times the difference from the mean', () => {
     const { flight, plans } = plansAt(13, 'oneOut');
     const motors = plans.filter((plan) => plan.style === 'motor');
     expect(motors).toHaveLength(9);
@@ -35,9 +37,29 @@ describe('force arrows', () => {
     const mean = working.reduce((sum, value) => sum + value, 0) / working.length;
     const busiest = Math.max(...working);
     const longest = Math.max(...motors.map((plan) => plan.length));
-    expect(longest).toBeCloseTo(FORCES.motorMeanM * (1 + 3 * (busiest / mean - 1)), 6);
+    expect(longest).toBeCloseTo(FORCES.motorMeanM * (1 + 2 * (busiest / mean - 1)), 6);
     expect(Math.min(...motors.map((plan) => plan.length))).toBeGreaterThan(0);
   });
+
+  it.each(
+    RIDER_KGS.flatMap((riderKg) => MOTORS_CHOICES.map((motors) => [riderKg, motors] as const)),
+  )(
+    'never draws a working motor arrow of zero or negative length for %i kg with %s',
+    (riderKg, motors) => {
+      for (let phase = 0; phase <= CYCLE_SECONDS; phase += SAMPLE_S) {
+        const flight = flightAt(phase, riderKg, motors);
+        const inverse = boardQuaternion(flight).invert();
+        const arrows = forcePlans(flight, riderKg, inverse).filter(
+          (plan) => plan.style === 'motor',
+        );
+        const working = flight.motorThrustsN.filter(
+          (thrust, index) => index !== flight.stopped && thrust > 0,
+        );
+        expect(arrows).toHaveLength(working.length);
+        arrows.forEach((arrow) => expect(arrow.length).toBeGreaterThan(0));
+      }
+    },
+  );
 
   it('dashes horizontal thrust and drag ten times longer in the cruise', () => {
     const { flight, plans } = plansAt(30);

@@ -15,7 +15,7 @@ export const RENDER_ORDER = {
   overlay: 12,
 } as const;
 
-export const PARTICLE_KINDS = ['mist', 'dust', 'spray', 'grit', 'leaf'] as const;
+export const PARTICLE_KINDS = ['mist', 'dust', 'spray', 'foam', 'grit', 'leaf'] as const;
 
 export type ParticleKind = (typeof PARTICLE_KINDS)[number];
 
@@ -37,25 +37,27 @@ export interface KindSpec {
   opacity: number;
   dim: number;
   sheets: number;
+  streak: number;
 }
 
 export const KIND_SPECS: Readonly<Record<ParticleKind, KindSpec>> = {
   mist: {
-    count: 170,
-    rate: 42,
-    life: [2.6, 3.8],
-    outward: [1.1, 2.3],
-    rise: [0.25, 0.6],
-    lift: [0.1, 0.5],
-    gravity: -0.12,
+    count: 200,
+    rate: 70,
+    life: [1.8, 2.8],
+    outward: [2.4, 4.2],
+    rise: [0.05, 0.3],
+    lift: [0.05, 0.3],
+    gravity: -0.05,
     curl: 0,
-    drag: 0.32,
+    drag: 0.45,
     wind: 0.3,
     bounce: 0,
-    size: [0.8, 3.2],
+    size: [0.5, 1.6],
     opacity: 0.2,
     dim: 1,
-    sheets: 0,
+    sheets: 15,
+    streak: 0.9,
   },
   dust: {
     count: 520,
@@ -69,10 +71,11 @@ export const KIND_SPECS: Readonly<Record<ParticleKind, KindSpec>> = {
     drag: 1.5,
     wind: 0,
     bounce: 0,
-    size: [0.06, 0.34],
-    opacity: 0.34,
+    size: [0.05, 0.16],
+    opacity: 0.4,
     dim: 1,
     sheets: 0,
+    streak: 0.09,
   },
   spray: {
     count: 1250,
@@ -86,10 +89,29 @@ export const KIND_SPECS: Readonly<Record<ParticleKind, KindSpec>> = {
     drag: 0.5,
     wind: 0,
     bounce: -1,
-    size: [0.07, 0.12],
-    opacity: 0.85,
+    size: [0.05, 0.08],
+    opacity: 0.75,
     dim: 0.3,
     sheets: 15,
+    streak: 0.06,
+  },
+  foam: {
+    count: 420,
+    rate: 1100,
+    life: [0.2, 0.38],
+    outward: [0.6, 1.8],
+    rise: [0, 0.2],
+    lift: [0, 0.04],
+    gravity: 0,
+    curl: 0,
+    drag: 2,
+    wind: 0,
+    bounce: 0,
+    size: [0.1, 0.16],
+    opacity: 0.9,
+    dim: 0.5,
+    sheets: 22,
+    streak: 0.18,
   },
   grit: {
     count: 260,
@@ -107,6 +129,7 @@ export const KIND_SPECS: Readonly<Record<ParticleKind, KindSpec>> = {
     opacity: 1,
     dim: 0,
     sheets: 0,
+    streak: 0.025,
   },
   leaf: {
     count: 18,
@@ -124,12 +147,13 @@ export const KIND_SPECS: Readonly<Record<ParticleKind, KindSpec>> = {
     opacity: 0.95,
     dim: 0,
     sheets: 0,
+    streak: 0,
   },
 };
 
 export const SURFACE_RATES: Readonly<Record<SurfaceKind, Partial<Record<ParticleKind, number>>>> = {
   pad: { dust: 1, grit: 1 },
-  water: { spray: 1, mist: 1 },
+  water: { spray: 1, foam: 1, mist: 1 },
   platform: { dust: 0.75, grit: 0.55, leaf: 1 },
 };
 
@@ -187,6 +211,7 @@ export interface EffectsLook {
   spray: string;
   mist: string;
   leaf: string;
+  foam: string;
   shadow: string;
   shadowOpacity: number;
   shadowSoft: Span;
@@ -206,6 +231,7 @@ export const EFFECTS_LOOKS: Readonly<Record<Scheme, EffectsLook>> = {
     spray: '#c4d8e4',
     mist: '#9fb6c6',
     leaf: '#6e5a34',
+    foam: '#eef7fb',
     shadow: '#05080f',
     shadowOpacity: 0.55,
     shadowSoft: [0.035, 0.13],
@@ -218,11 +244,12 @@ export const EFFECTS_LOOKS: Readonly<Record<Scheme, EffectsLook>> = {
     ringIdle: '#5d6670',
   },
   light: {
-    dust: '#bdb29f',
+    dust: '#a3967e',
     grit: '#4a453e',
     spray: '#fbfdff',
     mist: '#f1f5f8',
     leaf: '#6b5a2c',
+    foam: '#ffffff',
     shadow: '#1d2430',
     shadowOpacity: 0.42,
     shadowSoft: [0.03, 0.1],
@@ -275,7 +302,7 @@ export const ARROW_STYLES = {
 
 export const FORCES = {
   motorMeanM: 0.42,
-  motorMinScale: 0.08,
+  motorGain: 2,
   motorBaseY: 0.6,
   dash: 0.07,
   gap: 0.045,

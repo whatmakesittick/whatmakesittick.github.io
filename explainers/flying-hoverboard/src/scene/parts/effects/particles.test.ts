@@ -37,14 +37,14 @@ function reachOf(kind: ParticleKind, frameSpeed: number, source: Emitter, seed: 
 }
 
 describe('downwash particles', () => {
-  it.each(['dust', 'spray', 'grit', 'mist'] as const)(
+  it.each(['dust', 'spray', 'foam', 'grit', 'mist'] as const)(
     'moves %s away from the wake spot frame after frame',
     (kind) => {
       for (let seed = 1; seed <= 40; seed++) {
         const { reaches } = reachOf(
           kind,
           0,
-          emitter({ surfaceY: kind === 'spray' ? WATER : 0 }),
+          emitter({ surfaceY: kind === 'spray' || kind === 'foam' ? WATER : 0 }),
           seed,
         );
         reaches.slice(1).forEach((reach, index) => expect(reach).toBeGreaterThan(reaches[index]));
