@@ -1,6 +1,6 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { mountActions } from '@core/ui/actions';
-import { MOMENTS } from '../model';
+import { CYCLE_SECONDS, MOMENTS } from '../model';
 import { createHoverboardStore } from '../state';
 import type { HoverboardStore } from '../state';
 import { CHAPTER_ACTIONS, MOTORS_REPLAY_S, MOTOR_STOP_WINDOW } from './actions';
@@ -13,6 +13,8 @@ const ON_PAD_S = 2;
 const SHIFTED_S = 9.875;
 const MID_BRAKE_S = 53.5;
 const LIVE_READOUT_COUNT = 14;
+const HEAVIEST_BATTERY_KG = 150;
+const NO_GROUND_EFFECT = TEST_LOCALE.units.percentMore.replace('{{value}}', '0');
 
 function text(selector: string): string | undefined {
   return document.querySelector(selector)?.textContent?.trim();
@@ -58,13 +60,20 @@ describe('chapter widgets', () => {
     expect([readout('liftEach'), readout('liftWake'), readout('liftGround')]).toEqual([
       '13 kgf',
       '27 m/s',
-      TEST_LOCALE.units.percentMore.replace('{{value}}', '0'),
+      NO_GROUND_EFFECT,
     ]);
     store.getState().setPhase(ON_PAD_S);
-    expect(readout('liftGround')).not.toBe(TEST_LOCALE.units.percentMore.replace('{{value}}', '0'));
+    expect(readout('liftGround')).not.toBe(NO_GROUND_EFFECT);
     expect(readout('liftEach')).not.toBe('13 kgf');
     click('moment', 'liftOff');
     expect(store.getState()).toMatchObject({ phase: MOMENTS.liftOff, playing: false });
+  });
+
+  it('reads no ground effect while the propellers give no thrust', () => {
+    store.getState().setPhase(0);
+    expect(readout('liftGround')).toBe(NO_GROUND_EFFECT);
+    store.getState().setPhase(CYCLE_SECONDS);
+    expect(readout('liftGround')).toBe(NO_GROUND_EFFECT);
   });
 
   it('follows the rider shift and the spread of the motors', () => {
@@ -111,6 +120,19 @@ describe('chapter widgets', () => {
     store.getState().setMotors('oneOut');
     expect(readout('energyMinutes')).not.toBe(minutes);
     expect(readout('energyRatio')).toBe('1.5 times the weight');
+  });
+
+  it('calls a board too heavy when its busiest motor would need more than full thrust', () => {
+    slide('battery-mass', HEAVIEST_BATTERY_KG);
+    expect(readout('energyMinutes')).not.toBe(TEST_LOCALE.units.tooHeavy);
+    store.getState().setMotors('oneOut');
+    expect([readout('energyPower'), readout('energyMinutes')]).toEqual([
+      TEST_LOCALE.units.tooHeavy,
+      TEST_LOCALE.units.tooHeavy,
+    ]);
+    expect(readout('energyRatio')).toBe('1.1 times the weight');
+    slide('battery-mass', 60);
+    expect(readout('energyMinutes')).not.toBe(TEST_LOCALE.units.tooHeavy);
   });
 
   it('replays the hover with one motor out', () => {

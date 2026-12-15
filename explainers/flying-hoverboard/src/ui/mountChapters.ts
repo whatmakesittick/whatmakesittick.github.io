@@ -1,8 +1,9 @@
+import { t } from '@core/i18n';
 import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { mountLiveReadouts } from '@core/ui/liveReadouts';
 import { mountRangeWidget } from '@core/ui/rangeWidget';
-import type { MotorsChoice } from '../ids';
+import type { FlightReading, MotorsChoice } from '../ids';
 import {
   BATTERY_RANGE_KG,
   MOTOR_COUNT,
@@ -10,6 +11,7 @@ import {
   dragN,
   hoverMinutes,
   hoverPowerKw,
+  hoverThrusts,
   toKgf,
   totalMassKg,
   workingMean,
@@ -42,11 +44,15 @@ function flightOf(state: HoverboardStoreState) {
   return liveReading(state).flight;
 }
 
+function groundEffectPercent({ thrustN, groundEffect }: FlightReading): number {
+  return thrustN > 0 ? (groundEffect - 1) * PERCENT : 0;
+}
+
 function mountLift(root: Document, store: HoverboardStore): Disposer {
   return mountLiveReadouts(chapterOf(root, 'lift'), store, {
     liftEach: (state) => formatKgf(toKgf(workingMean(flightOf(state)))),
     liftWake: (state) => formatMetresPerSecond(flightOf(state).wakeSpeed),
-    liftGround: (state) => formatPercentMore((flightOf(state).groundEffect - 1) * PERCENT),
+    liftGround: (state) => formatPercentMore(groundEffectPercent(flightOf(state))),
   });
 }
 
@@ -74,6 +80,16 @@ function massOf({ riderKg, batteryKg }: HoverboardStoreState): number {
   return totalMassKg(riderKg, batteryKg);
 }
 
+function canHover(massKg: number, motors: MotorsChoice): boolean {
+  return toKgf(Math.max(...hoverThrusts(massKg, motors))) <= MOTOR_MAX_KGF;
+}
+
+type ChapterText = (state: HoverboardStoreState) => string;
+
+function unlessTooHeavy(format: ChapterText): ChapterText {
+  return (state) => (canHover(massOf(state), state.motors) ? format(state) : t('units.tooHeavy'));
+}
+
 function mountEnergy(root: Document, store: HoverboardStore): Disposer {
   const chapter = chapterOf(root, 'energy');
   return disposeAll([
@@ -87,9 +103,12 @@ function mountEnergy(root: Document, store: HoverboardStore): Disposer {
     }),
     mountLiveReadouts(chapter, store, {
       energyMass: (state) => formatKilograms(massOf(state)),
-      energyPower: (state) => formatKilowatts(hoverPowerKw(massOf(state), state.motors)),
-      energyMinutes: (state) =>
+      energyPower: unlessTooHeavy((state) =>
+        formatKilowatts(hoverPowerKw(massOf(state), state.motors)),
+      ),
+      energyMinutes: unlessTooHeavy((state) =>
         formatMinutes(hoverMinutes(massOf(state), state.batteryKg, state.motors)),
+      ),
       energyRatio: (state) => formatTimesWeight(fullThrustKgf(state.motors) / massOf(state)),
     }),
   ]);
