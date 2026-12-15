@@ -13,6 +13,6 @@ export const SCENE_LIMITS = {
   fogFar: 1400,
 } as const;
 
-export const HIGHLIGHT_DIM = { saturation: 0.4, brightness: 0.55, emissive: 0.25 } as const;
+export const HIGHLIGHT_DIM = { saturation: 0.8, brightness: 0.8, emissive: 0.7 } as const;
 
 export const UNDIMMED_PARTS: readonly PartId[] = ['gorge', 'takeOffPad', 'landingPlatform', 'wake'];
