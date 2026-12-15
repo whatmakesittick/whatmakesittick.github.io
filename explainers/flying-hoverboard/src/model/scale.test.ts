@@ -1,0 +1,15 @@
+import { describe, expect, it } from 'vitest';
+import { WATER_Y } from './layout';
+import { MIN_CAMERA_CLEARANCE_M, cameraFloor, fromKgf, toKgf, toKmh } from './scale';
+
+describe('scale', () => {
+  it('converts units', () => {
+    expect(toKmh(8)).toBeCloseTo(28.8, 9);
+    expect(toKgf(fromKgf(30))).toBeCloseTo(30, 9);
+  });
+
+  it('keeps the camera above the water and rides up over the cliff', () => {
+    expect(cameraFloor(100, 0)).toBeCloseTo(WATER_Y + MIN_CAMERA_CLEARANCE_M, 9);
+    expect(cameraFloor(100, -70)).toBeGreaterThan(140);
+  });
+});
