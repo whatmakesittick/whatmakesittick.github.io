@@ -11,10 +11,10 @@ export interface ViewAngles {
 }
 
 export const VIEW_ANGLES: Readonly<Record<CameraView, ViewAngles>> = {
-  boardWide: { bearingDeg: 60, elevationDeg: 14 },
+  boardWide: { bearingDeg: 60, elevationDeg: 8 },
   liftLow: { bearingDeg: 90, elevationDeg: 3 },
   motorClose: { bearingDeg: 75, elevationDeg: 18 },
-  gorgeChase: { bearingDeg: 150, elevationDeg: 12 },
+  gorgeChase: { bearingDeg: 150, elevationDeg: 5 },
   discsAbove: { bearingDeg: 90, elevationDeg: 70 },
   failureClose: { bearingDeg: 40, elevationDeg: 22 },
 };
