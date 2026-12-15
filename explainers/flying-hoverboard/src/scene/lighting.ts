@@ -30,10 +30,10 @@ const SCHEME_LIGHT: Readonly<Record<Scheme, SchemeLight>> = {
         intensity: 1.1,
         direction: sunDirection(SUN_POSITIONS.dark),
       },
-      fill: { color: '#8fa8d0', intensity: 0.45, direction: [0.3, 1, 0.6] },
-      rim: { color: '#b8c8f0', intensity: 0.9, direction: [-0.6, 0.5, -0.8] },
+      fill: { color: '#c9d7ef', intensity: 1.0, direction: [0.25, 1, 0.45] },
+      rim: { color: '#d2def7', intensity: 1.7, direction: [-0.5, 0.45, -0.9] },
     },
-    hemisphere: { sky: '#5a78a8', ground: '#1e2a33', intensity: 1.1 },
+    hemisphere: { sky: '#8ea7cf', ground: '#26323c', intensity: 1.5 },
   },
   light: {
     lights: {
