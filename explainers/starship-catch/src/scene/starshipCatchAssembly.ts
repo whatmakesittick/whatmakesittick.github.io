@@ -75,7 +75,6 @@ class StarshipCatchAssembly implements Assembly {
   private readonly camera = new Vector3();
   private readonly resources: AssemblyResources;
   private state: AssemblyState;
-  private seconds = 0;
 
   constructor(resources: AssemblyResources, state: AssemblyState) {
     this.resources = resources;
@@ -115,8 +114,8 @@ class StarshipCatchAssembly implements Assembly {
   }
 
   update(deltaSeconds: number, cameraDistance: number): boolean {
-    this.seconds += deltaSeconds;
-    const view = viewInfo(cameraDistance, this.camera, this.seconds);
+    const { phase, playing } = this.state;
+    const view = viewInfo(cameraDistance, this.camera, phase, playing);
     let moving = false;
     this.units.forEach((unit) => {
       if (unit.update?.(deltaSeconds, view)) moving = true;

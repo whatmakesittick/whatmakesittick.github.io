@@ -50,7 +50,7 @@ class Flame implements SceneUnit {
     this.plume.time.value = view.seconds % FLAME.timeWrap;
     this.plume.look(view.camera);
     const drifting = this.dust.layout(view.seconds);
-    return this.plume.burning || drifting;
+    return view.playing && (this.plume.burning || drifting);
   }
 
   private light(jet: Jet, burning: boolean): void {

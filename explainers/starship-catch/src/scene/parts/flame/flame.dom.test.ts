@@ -57,7 +57,8 @@ describe('flame unit', () => {
   };
   const unit = runNow(buildFlame(context));
   const camera = new Vector3(200, 100, 200);
-  const step = (seconds: number) => unit.update?.(FRAME, viewInfo(300, camera, seconds));
+  const step = (seconds: number, playing = true) =>
+    unit.update?.(FRAME, viewInfo(300, camera, seconds, playing));
 
   afterAll(() => tracker.dispose());
 
@@ -95,6 +96,7 @@ describe('flame unit', () => {
   it('animates while burning and rests once the dust settles', () => {
     unit.setState(stateAt(STEER_PHASE));
     expect(step(1)).toBe(true);
+    expect(step(1, false)).toBe(false);
     unit.setState(stateAt(MOMENTS.caught + 1));
     expect(step(2)).toBe(true);
     unit.setState(stateAt(MOMENTS.caught + DUST_GONE_SECONDS));

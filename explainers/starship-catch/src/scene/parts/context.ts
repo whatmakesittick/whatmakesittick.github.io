@@ -26,6 +26,7 @@ export interface ViewInfo {
   readonly cameraDistance: number;
   readonly camera: Vector3;
   readonly seconds: number;
+  readonly playing: boolean;
 }
 
 export interface SceneUnit {
@@ -117,6 +118,11 @@ export function emptyUnit(name: string): SceneUnit {
   return { root: namedGroup(name), anchors: new Map(), setState: () => {} };
 }
 
-export function viewInfo(cameraDistance: number, camera: Vector3, seconds: number): ViewInfo {
-  return { cameraDistance, camera, seconds };
+export function viewInfo(
+  cameraDistance: number,
+  camera: Vector3,
+  seconds: number,
+  playing: boolean,
+): ViewInfo {
+  return { cameraDistance, camera, seconds, playing };
 }
