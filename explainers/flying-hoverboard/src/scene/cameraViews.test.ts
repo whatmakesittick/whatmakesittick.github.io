@@ -40,6 +40,12 @@ describe('camera views', () => {
     expect(FOLLOW_VIEWS.failureClose.anchor).toBe('stoppedMotor');
   });
 
+  it('comes closer in the gorge on a portrait screen', () => {
+    const portrait = { vertical: 0.29, horizontal: 0.25 };
+    const chase = followPose('gorgeChase', CHASE, SOURCES, portrait);
+    expect(chase.position.distanceTo(chase.target)).toBeCloseTo(fitDistance(12, portrait), 5);
+  });
+
   it('fits a size to the narrower slope', () => {
     expect(fitDistance(2, SLOPES)).toBeCloseTo(1 / 0.29, 5);
   });
