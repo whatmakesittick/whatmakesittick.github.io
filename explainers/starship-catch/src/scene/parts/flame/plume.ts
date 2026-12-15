@@ -1,17 +1,19 @@
 import { Color, CylinderGeometry, Matrix4, Object3D, PlaneGeometry, Vector3 } from 'three';
 import type { BufferGeometry, InstancedMesh, Mesh } from 'three';
 import { lerp, smoothstep } from '@core/math';
-import type { VehicleReading } from '../../../ids';
+import type { VehicleId, VehicleReading } from '../../../ids';
 import { THEME } from '../../../theme';
 import { BELL_EXIT_Y } from '../../constants';
 import { applyVehiclePose } from '../../pose';
 import { instancedOf, meshOf, namedGroup } from '../context';
 import type { PartContext } from '../context';
-import { AFTERGLOW, DUST, FLAME, FLAME_COLOURS, GLOW, RENDER_ORDER } from './constants';
+import { FLAME, FLAME_COLOURS, GLOW, RENDER_ORDER } from './constants';
 import { ENGINE_POINTS, EXIT_RADIUS } from './jet';
 import type { Jet } from './jet';
 import { glowMaterial, value } from './materials';
 import type { Uniforms } from './materials';
+import { afterglowAt } from './schedule';
+import type { Schedule } from './schedule';
 import {
   CORE_FRAGMENT,
   CORE_VERTEX,
@@ -34,20 +36,27 @@ function shown(mesh: Object3D): Object3D {
   return mesh;
 }
 
-function afterglow(past: readonly VehicleReading[], index: number): number {
-  let heat = 0;
-  for (let lag = 1; lag <= AFTERGLOW.lags && lag < past.length; lag++) {
-    const fade = 1 - (lag * DUST.lagStep) / AFTERGLOW.seconds;
-    heat = Math.max(heat, (past[lag].throttles[index] ?? 0) * fade);
-  }
-  return heat;
+export interface Fire {
+  time: number;
+  schedule: Schedule;
+  flash: number;
+  rate: number;
 }
+
+const CORE_TONES: Readonly<Record<VehicleId, Color>> = {
+  booster: new Color(FLAME_COLOURS.core),
+  ship: new Color(FLAME_COLOURS.methane),
+};
 
 export class Plume {
   readonly root = namedGroup('plume');
   readonly anchor = new Object3D();
   readonly time = value(0);
+  ember = 0;
   private readonly push = value(0);
+  private readonly flash = value(0);
+  private readonly methane = value(0);
+  private readonly coreTone = value(new Color(FLAME_COLOURS.core));
   private readonly bend = value(0);
   private readonly see = value(1);
   private readonly spot = new Vector3();
@@ -80,7 +89,14 @@ export class Plume {
   constructor(context: PartContext) {
     const flame = value(new Color(THEME.flame));
     const hot = value(new Color(FLAME_COLOURS.hot));
-    const motion = { uTime: this.time, uPush: this.push, uBend: this.bend, uSee: this.see };
+    const motion = {
+      uTime: this.time,
+      uPush: this.push,
+      uBend: this.bend,
+      uSee: this.see,
+      uFlash: this.flash,
+      uMethane: this.methane,
+    };
     this.cores = instancedOf(
       context,
       cone(segments.coreRadial, segments.coreLength),
@@ -90,7 +106,7 @@ export class Plume {
           ...motion,
           ...this.core,
           uThroat: value(new Color(FLAME_COLOURS.throat)),
-          uCore: value(new Color(FLAME_COLOURS.core)),
+          uCore: this.coreTone,
           uTail: value(new Color(FLAME_COLOURS.tail)),
         },
         CORE_VERTEX,
@@ -119,11 +135,18 @@ export class Plume {
       new PlaneGeometry(1, 1),
       glowMaterial(
         context,
-        { uShare: this.share, uSee: this.see, uFlame: flame, uHot: hot },
+        {
+          uShare: this.share,
+          uSee: this.see,
+          uFlash: this.flash,
+          uFlame: flame,
+          uHot: hot,
+          uEmber: value(new Color(FLAME_COLOURS.ember)),
+        },
         GLOW_VERTEX,
         GLOW_FRAGMENT,
       ),
-      MAX_ENGINES,
+      MAX_ENGINES + 1,
     );
     [this.cores, this.glows].forEach((mesh) => mesh.setColorAt(0, this.heat));
     this.cores.renderOrder = RENDER_ORDER.flame;
@@ -146,37 +169,60 @@ export class Plume {
     this.see.value = 1 - FLAME.seeThrough * smoothstep(along, from, full);
   }
 
-  setState(vehicle: VehicleReading, jet: Jet, past: readonly VehicleReading[]): void {
+  setState(vehicle: VehicleReading, jet: Jet, fire: Fire): void {
     applyVehiclePose(this.root, vehicle);
-    const lit = this.placeEngines(vehicle, past);
+    const lit = this.placeEngines(vehicle, fire);
     this.root.visible = vehicle.visible && this.glows.count > 0;
     this.cores.visible = lit > 0;
     this.sheath.visible = lit > 0;
     this.column.visible = lit > 0 && jet.push > FLAME.column.shown;
+    this.flash.value = fire.flash;
     if (lit === 0) return;
     const push = jet.push;
+    const methane = vehicle.id === 'ship' ? 1 : 0;
+    const [few, many] = FLAME.mergeFrom;
+    const merge = smoothstep(lit, few, many);
     this.push.value = push;
-    this.bend.value = jet.bend;
+    this.methane.value = methane;
+    this.bend.value = Math.max(-1, Math.min(1, jet.bend - fire.rate * FLAME.sweep));
     this.core.uLength.value = Math.min(
       jet.length,
-      jet.reach * FLAME.coreShare * lerp(1, FLAME.pushCoreShare, push),
+      jet.reach *
+        lerp(FLAME.coreShare, FLAME.methaneCore, methane) *
+        lerp(1, FLAME.pushCoreShare, push),
     );
     this.core.uExit.value = EXIT_RADIUS[vehicle.id];
     this.core.uSpread.value = lerp(FLAME.coreSpread, FLAME.pushSpread, push);
     this.core.uGain.value =
       FLAME.coreGain * Math.sqrt(FLAME.referenceEngines / Math.max(lit, FLAME.referenceEngines));
+    this.coreTone.value.copy(CORE_TONES[vehicle.id]);
     this.envelope.uLength.value = jet.length;
-    const gain = FLAME.envelopeGain * Math.min(1, jet.thrust);
+    const gain =
+      FLAME.envelopeGain *
+      Math.min(1, jet.thrust) *
+      Math.max(1, jet.thrust / FLAME.referenceEngines) ** FLAME.thrustPower;
     this.envelope.uGain.value = gain * (1 + push);
-    this.envelope.uHead.value = FLAME.headShare + FLAME.pushHead * push;
+    this.envelope.uHead.value =
+      FLAME.headShare + FLAME.pushHead * push + FLAME.split * (1 - merge) * (1 - push);
+    this.envelope.uRadius.value *= lerp(FLAME.splitWidth, 1, merge);
     this.trail.uLength.value = jet.length;
     this.trail.uGain.value = gain * push * FLAME.column.gain;
     this.share.value = 1 / Math.sqrt(lit);
     this.anchor.position.y = lerp(-jet.length * FLAME.anchorShare, -FLAME.bowlAnchor, push);
+    this.addHalo(jet, gain);
   }
 
-  private placeEngines(vehicle: VehicleReading, past: readonly VehicleReading[]): number {
+  private addHalo(jet: Jet, gain: number): void {
+    const { x, z } = this.sheath.position;
+    this.matrix.makeTranslation(x, this.anchor.position.y, z);
+    this.glows.setMatrixAt(this.glows.count, this.matrix);
+    const size = jet.length * GLOW.halo * Math.sqrt(gain);
+    this.glows.setColorAt(this.glows.count++, this.heat.setRGB(Math.min(1, jet.thrust), 0, size));
+  }
+
+  private placeEngines(vehicle: VehicleReading, fire: Fire): number {
     const points = ENGINE_POINTS[vehicle.id];
+    this.ember = 0;
     let lit = 0;
     let glowing = 0;
     let thrust = 0;
@@ -184,7 +230,8 @@ export class Plume {
     let centreZ = 0;
     points.forEach(([x, z], index) => {
       const heat = vehicle.throttles[index] ?? 0;
-      const after = afterglow(past, index);
+      const after = afterglowAt(fire.schedule, index, fire.time);
+      this.ember = Math.max(this.ember, after);
       if (heat > FLAME.lit) {
         this.matrix.makeTranslation(x, BELL_EXIT_Y, z);
         this.cores.setMatrixAt(lit, this.matrix);

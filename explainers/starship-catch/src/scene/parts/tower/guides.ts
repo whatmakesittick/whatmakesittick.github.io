@@ -1,5 +1,6 @@
 import { ConeGeometry, CylinderGeometry, MeshBasicMaterial } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { chainShaderPatch } from '@core/scene/shaderPatch';
 import { ARMS, CATCH } from '../../../model/layout';
 import { THEME } from '../../../theme';
 import { meshOf, merged, owned } from '../context';
@@ -11,6 +12,15 @@ const DASH = { length: 1.1, gap: 0.8, size: 0.24, lift: 0.6 } as const;
 const ARROW = { radius: 0.14, head: 0.9, headRadius: 0.42, segments: 10 } as const;
 const PUSH = { length: 2.6, x: ARMS.length - 1.3, y: 0.3, from: ARMS.width / 2 + 0.2 } as const;
 const TRAVEL = { x: -15.4, z: 0, radius: 0.28, head: 2, headRadius: 0.9 } as const;
+const ARCS_HIDDEN_WITHIN_M = 60;
+
+function hideNear(shader: { vertexShader: string }): void {
+  shader.vertexShader = shader.vertexShader.replace(
+    '#include <project_vertex>',
+    `#include <project_vertex>
+if (distance(cameraPosition, (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz) < ${ARCS_HIDDEN_WITHIN_M.toFixed(1)}) gl_Position = vec4(0.0, 0.0, 2.0, 1.0);`,
+  );
+}
 
 function arrow(length: number, radius: number, head: number, headRadius: number, both = false) {
   const parts: BufferGeometry[] = [
@@ -52,7 +62,11 @@ export class Guides {
     const tone = (group: 'arms' | 'carriage') =>
       owned(context, group, new MeshBasicMaterial({ color: THEME.armForce }));
     const arms = tone('arms');
-    const arcs = arcDashes().instanced(context, unitBox(), arms);
+    const arcs = arcDashes().instanced(
+      context,
+      unitBox(),
+      chainShaderPatch(tone('arms'), 'hideNear', hideNear),
+    );
     rig.carriage.add(arcs);
     const pushers = rig.pivots.map((pivot, index) => {
       const side = index === 0 ? 1 : -1;
@@ -67,9 +81,10 @@ export class Guides {
     const travel = arrow(span, TRAVEL.radius, TRAVEL.head, TRAVEL.headRadius, true);
     this.travel = meshOf(
       context,
-      travel.translate(TRAVEL.x, CATCH.shipBeamTop + TRAVEL.head, TRAVEL.z),
-      tone('carriage'),
+      travel.translate(0, -span / 2, 0),
+      chainShaderPatch(tone('carriage'), 'hideNear', hideNear),
     );
+    this.travel.position.set(TRAVEL.x, CATCH.shipBeamTop + TRAVEL.head + span / 2, TRAVEL.z);
     this.items = [arcs, ...pushers, this.travel];
     this.show(false);
   }

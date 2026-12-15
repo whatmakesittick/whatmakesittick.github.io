@@ -11,9 +11,8 @@ const LEFT_PARTS: ReadonlySet<PartId> = new Set<PartId>([
   'launchMount',
   'path',
   'site',
-  'heatShield',
   'shipFlaps',
-  'booster',
+  'forceArrows',
 ]);
 
 function labelSide(id: PartId): LabelSide {

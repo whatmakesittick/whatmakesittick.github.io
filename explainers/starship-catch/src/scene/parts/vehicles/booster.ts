@@ -2,7 +2,7 @@ import { BoxGeometry, CapsuleGeometry } from 'three';
 import type { BufferGeometry } from 'three';
 import { anchorAt } from '@core/scene/parts';
 import type { Steps } from '@core/scene/pacing';
-import { smoothstep } from '@core/math';
+import { FULL_TURN, smoothstep } from '@core/math';
 import { BOOSTER } from '../../../model/layout';
 import { BOOSTER_STEPS } from '../../../model/booster';
 import { BOOSTER_ENGINE_SETS } from '../../../model/engines';
@@ -12,7 +12,7 @@ import { Batch, namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { buildBay } from './bay';
 import type { BaySpec, VehicleBody } from './bay';
-import { facets, lathe, onRing, slab, wrapUv } from './shapes';
+import { facets, hash, lathe, onRing, slab, wrapUv } from './shapes';
 import type { Slab } from './shapes';
 import { MACHINED, PAD, finish, steel, toneMap } from './steel';
 import type { SteelMaps } from './steel';
@@ -60,12 +60,13 @@ const PAD_SLAB: Slab = {
 };
 const ROUND = { block: 0.05 } as const;
 const HEAT = { aft: 12, vent: 70.6, ventHalf: 3.4, ventLevel: 0.5, seed: 11 } as const;
+const SOOT = { aft: 8, reach: 0.8, level: 0.8, bins: 28, seed: 31, vent: 0.45, rise: 1.6 } as const;
 const DARK = { color: '#3a3c40', metalness: 0.8, roughness: 0.5, envMapIntensity: 0.7 } as const;
 const FIN_FINISH = {
-  color: '#55585e',
-  metalness: 0.65,
-  roughness: 0.55,
-  envMapIntensity: 0.8,
+  color: '#303237',
+  metalness: 0.6,
+  roughness: 0.62,
+  envMapIntensity: 0.7,
 } as const;
 const ANCHOR = { hull: Math.PI / 4, below: -1, padInset: 0.55 } as const;
 
@@ -93,6 +94,20 @@ const BAY: BaySpec = {
 function boosterHeat(_azimuth: number, y: number): number {
   const vent = HEAT.ventLevel * smoothstep(Math.abs(y - HEAT.vent), HEAT.ventHalf, 0);
   return Math.max(smoothstep(y, HEAT.aft, 0), vent);
+}
+
+function wobble(azimuth: number): number {
+  const at = (azimuth / FULL_TURN) * SOOT.bins;
+  const low = Math.floor(at);
+  const share = smoothstep(at - low, 0, 1);
+  const pick = (bin: number) => hash(SOOT.seed + (bin % SOOT.bins));
+  return pick(low) * (1 - share) + pick(low + 1) * share;
+}
+
+function boosterSoot(azimuth: number, y: number): number {
+  const reach = SOOT.aft * (1 - SOOT.reach / 2 + SOOT.reach * wobble(azimuth));
+  const vent = SOOT.vent * smoothstep(y, VENT.bottom - SOOT.rise, VENT.bottom);
+  return Math.max(SOOT.level * smoothstep(y, reach, 0), vent);
 }
 
 function hull(): BufferGeometry[] {
@@ -199,7 +214,7 @@ function blocks(side: 'block' | 'pad'): BufferGeometry[] {
 export function* buildBooster(context: PartContext, maps: SteelMaps): Steps<VehicleBody> {
   const root = namedGroup('booster');
   const batch = new Batch(context);
-  const tone = toneMap(context, BOOSTER.height, boosterHeat, HEAT.seed);
+  const tone = toneMap(context, BOOSTER.height, boosterHeat, HEAT.seed, boosterSoot);
   yield;
   const hullSteel = steel(context, 'booster', maps, tone);
   hull().forEach((piece) => batch.addWith(hullSteel, piece));

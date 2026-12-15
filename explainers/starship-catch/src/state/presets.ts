@@ -17,7 +17,7 @@ const QUARTER_SPEED = 0.25;
 const OPENING_S = 48;
 const FALL_START_S = 0;
 const BEFORE_RELIGHT_S = 30;
-const SLIDING_IN_S = 46;
+const SLIDING_IN_S = 48;
 const BEFORE_CONTACT_S = 54.5;
 const BELLY_FLOP_S = 79;
 
@@ -31,7 +31,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     speed: REAL_TIME,
     view: viewWith(),
     startAt: OPENING_S,
-    labels: ['booster', 'gridFins', 'arms', 'carriage', 'tower', 'launchMount'],
+    labels: ['arms', 'booster', 'tower', 'carriage'],
     highlight: ['booster', 'arms', 'carriage', 'launchMount'],
   },
   fall: {
@@ -39,7 +39,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     speed: REAL_TIME,
     view: viewWith('forces', 'path'),
     startAt: FALL_START_S,
-    labels: ['gridFins', 'forceArrows', 'path', 'booster'],
+    labels: ['forceArrows', 'gridFins', 'path', 'booster'],
     highlight: ['booster', 'gridFins', 'forceArrows', 'path'],
   },
   burn: {
@@ -47,7 +47,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     speed: HALF_SPEED,
     view: viewWith('forces'),
     startAt: BEFORE_RELIGHT_S,
-    labels: ['plume', 'forceArrows', 'gridFins', 'tower', 'site'],
+    labels: ['plume', 'forceArrows', 'gridFins', 'tower'],
     highlight: ['booster', 'plume', 'forceArrows', 'tower'],
   },
   burnBay: {
@@ -62,7 +62,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     speed: HALF_SPEED,
     view: viewWith('path', 'arms'),
     startAt: SLIDING_IN_S,
-    labels: ['arms', 'carriage', 'catchBeams', 'gridFins', 'plume'],
+    labels: ['arms', 'catchBeams', 'carriage', 'plume'],
     highlight: ['arms', 'carriage', 'catchBeams', 'booster', 'plume', 'path'],
   },
   weight: {
@@ -70,7 +70,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     speed: QUARTER_SPEED,
     view: viewWith('forces', 'arms'),
     startAt: BEFORE_CONTACT_S,
-    labels: ['boosterCatchPoints', 'catchBeams', 'arms', 'gridFins', 'forceArrows'],
+    labels: ['boosterCatchPoints', 'catchBeams', 'forceArrows', 'gridFins'],
     highlight: ['boosterCatchPoints', 'catchBeams', 'arms', 'gridFins', 'forceArrows', 'booster'],
   },
   ship: {
@@ -78,7 +78,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     speed: HALF_SPEED,
     view: viewWith('forces', 'path'),
     startAt: BELLY_FLOP_S,
-    labels: ['shipFlaps', 'heatShield', 'shipEngines', 'shipCatchPoints', 'plume'],
+    labels: ['heatShield', 'shipFlaps', 'shipEngines', 'shipCatchPoints'],
     highlight: ['ship', 'shipFlaps', 'heatShield', 'shipEngines', 'shipCatchPoints', 'plume'],
   },
 };

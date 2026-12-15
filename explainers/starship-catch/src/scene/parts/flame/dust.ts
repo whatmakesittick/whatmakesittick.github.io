@@ -1,19 +1,20 @@
-import { Color, DynamicDrawUsage, InstancedBufferAttribute, PlaneGeometry } from 'three';
+import { Color, DynamicDrawUsage, InstancedBufferAttribute, PlaneGeometry, Vector3 } from 'three';
 import type { IUniform, InstancedMesh } from 'three';
+import type { VehicleReading } from '../../../ids';
 import { lerp, smoothstep } from '@core/math';
 import { THEME } from '../../../theme';
 import { instancedOf } from '../context';
 import type { PartContext } from '../context';
 import { MOUNT_LOOK } from '../../constants';
-import { DUST, RENDER_ORDER, WISPS } from './constants';
+import { DUST, FROST, RENDER_ORDER, WISPS } from './constants';
 import type { Jet } from './jet';
-import { glowMaterial } from './materials';
+import { glowMaterial, value } from './materials';
 import { PUFF_FRAGMENT, PUFF_VERTEX } from './shaders';
 
 type Kind = (typeof DUST.kinds)[number];
 
 interface Puff {
-  kind?: Kind;
+  kind?: Kind | typeof FROST;
   tone: Color;
   life: number;
   phase: number;
@@ -28,9 +29,8 @@ const FADE_IN = 0.08;
 const FADE_POWER = 0.8;
 const SCALE_JITTER = [0.7, 1.3] as const;
 const WARM_GAIN = 2.2;
-const FLAME_TONE = new Color(THEME.flame).multiplyScalar(WARM_GAIN);
 const RISE_POWER = 1.2;
-const COOL_POWER = 0.6;
+const FROST_FADE = 1.5;
 
 function write(
   array: Float32Array,
@@ -62,7 +62,7 @@ interface PuffSpec {
   life: readonly [number, number];
 }
 
-function seededPuff(key: number, spec: PuffSpec, kind?: Kind): Puff {
+function seededPuff(key: number, spec: PuffSpec, kind?: Puff['kind']): Puff {
   const angle = seeded(key, 1) * Math.PI * 2;
   return {
     kind,
@@ -76,9 +76,10 @@ function seededPuff(key: number, spec: PuffSpec, kind?: Kind): Puff {
 }
 
 function puffsOf(): Puff[] {
-  const specs: readonly (readonly [PuffSpec, Kind?])[] = [
+  const specs: readonly (readonly [PuffSpec, Puff['kind']?])[] = [
     ...DUST.kinds.map((kind) => [kind, kind] as const),
     [WISPS],
+    [FROST, FROST],
   ];
   let key = 0;
   return specs.flatMap(([spec, kind]) =>
@@ -93,9 +94,12 @@ export class Dust {
   private readonly place = new Float32Array(this.puffs.length * VEC4);
   private readonly tone = new Float32Array(this.puffs.length * VEC4);
   private readonly attributes: InstancedBufferAttribute[];
-  private readonly colour = new Color();
-  private warm = 0;
+  private readonly hit = value(new Vector3());
+  private readonly root = value(new Vector3());
+  private readonly warm = value(0);
+  private readonly contact = new Vector3();
   private wisps = 0;
+  private frost = -1;
   private rider: Jet | undefined;
 
   constructor(context: PartContext, time: IUniform<number>) {
@@ -105,7 +109,14 @@ export class Dust {
     );
     geometry.setAttribute('aPuff', this.attributes[0]);
     geometry.setAttribute('aTone', this.attributes[1]);
-    const material = glowMaterial(context, { uTime: time }, PUFF_VERTEX, PUFF_FRAGMENT, 'smoke');
+    const uniforms = {
+      uTime: time,
+      uHit: this.hit,
+      uRoot: this.root,
+      uWarm: this.warm,
+      uFlame: value(new Color(THEME.flame).multiplyScalar(WARM_GAIN)),
+    };
+    const material = glowMaterial(context, uniforms, PUFF_VERTEX, PUFF_FRAGMENT, 'smoke');
     this.mesh = instancedOf(context, geometry, material, this.puffs.length);
     this.mesh.frustumCulled = false;
     this.mesh.raycast = () => {};
@@ -120,13 +131,18 @@ export class Dust {
       write(this.sources, index * SOURCE_FIELDS, hit[0], hit[1], hit[2], strength);
       strongest = Math.max(strongest, strength);
     });
-    this.warm = warm;
+    this.warm.value = warm;
     this.rider = jets[0];
-    this.wisps =
-      warm > 0 && this.rider
-        ? this.rider.push * Math.min(1, this.rider.thrust / DUST.jetEngines)
-        : 0;
+    this.hit.value.fromArray(this.rider.hit);
+    this.root.value.fromArray(this.rider.root);
+    this.wisps = warm > 0 ? this.rider.push * Math.min(1, this.rider.thrust / DUST.jetEngines) : 0;
     this.mesh.visible = strongest > DUST.shown || this.wisps > WISPS.shown;
+  }
+
+  setCatch(vehicle: VehicleReading, age: number): void {
+    this.contact.fromArray(vehicle.catchCentre);
+    this.frost = age < FROST.life[1] ? age : -1;
+    if (this.frost >= 0) this.mesh.visible = true;
   }
 
   layout(seconds: number): boolean {
@@ -149,9 +165,8 @@ export class Dust {
     this.tone[offset + 3] = 0;
   }
 
-  private shade(offset: number, tone: Color, warmth: number, alpha: number): void {
-    const { r, g, b } = this.colour.copy(tone).lerp(FLAME_TONE, warmth);
-    write(this.tone, offset, r, g, b, alpha);
+  private shade(offset: number, tone: Color, alpha: number): void {
+    write(this.tone, offset, tone.r, tone.g, tone.b, alpha);
   }
 
   private placePuff(puff: Puff, index: number, seconds: number): void {
@@ -160,6 +175,7 @@ export class Dust {
     const offset = index * VEC4;
     const fade = smoothstep(share, 0, FADE_IN) * (1 - share) ** FADE_POWER;
     if (!kind) return this.placeWisp(puff, offset, share, fade);
+    if (!('reach' in kind)) return this.placeFrost(puff, offset);
     const age = share * life;
     const strength = this.source(age, 3);
     if (strength <= DUST.shown) return this.hide(offset);
@@ -171,9 +187,25 @@ export class Dust {
     const deck = this.source(age, 1) / MOUNT_LOOK.deckTop;
     const rise = deck * deckHeight(x, z) + size * kind.lift + kind.rise * age;
     write(this.place, offset, x, Math.min(rise, DUST.ceiling - size / 2), z, size);
-    const reach = Math.hypot(radius, rise - this.source(0, 1));
-    const warmth = Math.min(1, this.warm * DUST.warmGain * Math.exp(-reach / DUST.warmFade));
-    this.shade(offset, puff.tone, warmth, kind.alpha * strength * fade);
+    this.shade(offset, puff.tone, kind.alpha * strength * fade);
+  }
+
+  private placeFrost(puff: Puff, offset: number): void {
+    const share = this.frost / puff.life;
+    if (this.frost < 0 || share >= 1) return this.hide(offset);
+    const side = puff.phase < 1 / 2 ? 1 : -1;
+    const spread = lerp(FROST.spread[0], FROST.spread[1], Math.sqrt(share)) * puff.scale;
+    const size = lerp(FROST.size[0], FROST.size[1], Math.sqrt(share)) * puff.scale;
+    write(
+      this.place,
+      offset,
+      this.contact.x + puff.cos * spread,
+      this.contact.y - FROST.drop * this.frost * this.frost + puff.sin * spread * puff.phase,
+      this.contact.z + side * (FROST.block + Math.abs(puff.sin) * spread),
+      size,
+    );
+    const fade = smoothstep(share, 0, FADE_IN) * (1 - share) ** FROST_FADE;
+    this.shade(offset, puff.tone, FROST.alpha * fade);
   }
 
   private placeWisp(puff: Puff, offset: number, share: number, fade: number): void {
@@ -194,6 +226,6 @@ export class Dust {
       z + puff.sin * radial,
       size,
     );
-    this.shade(offset, puff.tone, 1 - share ** COOL_POWER, WISPS.alpha * this.wisps * fade);
+    this.shade(offset, puff.tone, WISPS.alpha * this.wisps * fade);
   }
 }

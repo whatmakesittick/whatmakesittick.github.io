@@ -27,9 +27,10 @@ import { instancedOf, materialOf, namedGroup } from '../context';
 import type { PartContext } from '../context';
 
 const SPAN_PER_WEIGHT = 0.3;
-const ARROW = { shaft: 1.3, head: 3.4, headLength: 10, segments: 16 } as const;
-const CLEARANCE = BOOSTER.radius + BOOSTER.finSpan + 1;
-const SIDE_GAP = 2.8;
+const ARROW = { shaft: 1, head: 2.6, headLength: 8, segments: 16 } as const;
+const BODY_GAP = 1;
+const LANE_GAP = 2 * ARROW.head + 1;
+const OUTWARD = 0.25;
 const SHORTEST_FULL = 2 * ARROW.headLength;
 const TURN_EPSILON = 1e-4;
 const HALF = 0.5;
@@ -51,11 +52,17 @@ const MOTION: Readonly<Record<VehicleId, [DescentProfile, (phase: number) => num
   ship: [SHIP_PROFILE, shipTime],
 };
 
-const ARM_ARROW_SCALE = 0.3;
+const ARM_ARROW_SCALE = 0.12;
+const ARM_SIDE_GAP = 0.6;
 
-const CATCH_LIFT: Readonly<Record<VehicleId, number>> = {
-  booster: BOOSTER.finHinge + BOOSTER.finDepth * HALF - BOOSTER.catchHeight,
-  ship: SHIP.fitting.width,
+const CLEARANCE: Readonly<Record<VehicleId, number>> = {
+  booster: BOOSTER.radius + BOOSTER.finSpan + BODY_GAP,
+  ship: SHIP.radius + SHIP.aftFlaps.span + BODY_GAP,
+};
+
+const ARM_OFFSET: Readonly<Record<VehicleId, number>> = {
+  booster: BOOSTER.finWidth * HALF + ARM_SIDE_GAP,
+  ship: SHIP.fitting.width * HALF + ARM_SIDE_GAP,
 };
 
 const CATCH_REACH: Readonly<Record<VehicleId, number>> = {
@@ -80,7 +87,9 @@ export class ForceArrows {
   private readonly toward = new Vector3();
   private readonly camera = new Vector3();
   private readonly side = new Vector3();
-  private readonly base = new Vector3();
+  private readonly radial = new Vector3();
+  private readonly tangent = new Vector3();
+  private readonly lanes = { left: 0, right: 0 };
   private readonly air = new Vector3();
   private readonly point = new Vector3();
   private readonly tip = new Vector3();
@@ -143,19 +152,23 @@ export class ForceArrows {
     this.axis.set(-Math.sin(vehicle.tilt), Math.cos(vehicle.tilt), 0);
     this.air.set(Math.sin(angle), Math.cos(angle), 0);
     this.aimAtCamera();
-    this.base.copy(this.centre).addScaledVector(this.toward, CLEARANCE * unit);
-    const beside = (sign: number) =>
-      this.point.copy(this.base).addScaledVector(this.side, sign * SIDE_GAP * unit);
-    this.place(0, this.base, DOWN, forces.weight * perWeight, unit);
-    this.place(1, beside(-1), this.air, forces.air * perWeight, unit);
-    this.place(2, beside(1), this.axis, forces.engines * perWeight, unit);
+    this.lanes.left = 0;
+    this.lanes.right = 0;
+    const clearance = CLEARANCE[vehicle.id];
+    const weight = forces.weight * perWeight;
+    this.besideBody(0, DOWN, weight, unit, clearance);
+    this.anchor.position.copy(this.point).addScaledVector(DOWN, weight);
+    this.besideBody(1, this.air, forces.air * perWeight, unit, clearance);
+    this.besideBody(2, this.axis, forces.engines * perWeight, unit, clearance);
+    this.tangent.set(Math.cos(vehicle.tilt), Math.sin(vehicle.tilt), 0);
     CATCH_SIDES.forEach((sign, index) => {
-      const lifted = VEHICLE_CATCH_HEIGHT[vehicle.id] + CATCH_LIFT[vehicle.id];
-      this.point.set(...vehicleAxisPoint(vehicle, lifted));
-      this.point.z += sign * CATCH_REACH[vehicle.id];
+      this.radial.set(0, 0, sign);
+      const outward = this.radial.dot(this.side) * this.tangent.dot(this.side) < 0 ? -1 : 1;
+      this.point.set(...vehicleAxisPoint(vehicle, VEHICLE_CATCH_HEIGHT[vehicle.id]));
+      this.point.addScaledVector(this.radial, CATCH_REACH[vehicle.id]);
+      this.point.addScaledVector(this.tangent, outward * ARM_OFFSET[vehicle.id]);
       this.place(3 + index, this.point, UP, forces.arms * perWeight, unit * ARM_ARROW_SCALE);
     });
-    this.anchor.position.copy(this.base).addScaledVector(DOWN, forces.weight * perWeight);
     this.shafts.instanceMatrix.needsUpdate = true;
     this.heads.instanceMatrix.needsUpdate = true;
   }
@@ -166,6 +179,24 @@ export class ForceArrows {
     if (this.toward.lengthSq() < TURN_EPSILON) this.toward.copy(SOUTH);
     this.toward.normalize();
     this.side.crossVectors(this.axis, this.toward).normalize();
+  }
+
+  private besideBody(
+    index: number,
+    direction: Vector3,
+    length: number,
+    unit: number,
+    clearance: number,
+  ): void {
+    const sign = direction.dot(this.side) > OUTWARD ? 1 : -1;
+    const lane = sign > 0 ? this.lanes.right : this.lanes.left;
+    if (length > 0) {
+      if (sign > 0) this.lanes.right += 1;
+      else this.lanes.left += 1;
+    }
+    const offset = sign * (clearance + lane * LANE_GAP * unit);
+    this.point.copy(this.centre).addScaledVector(this.side, offset);
+    this.place(index, this.point, direction, length, unit);
   }
 
   private place(index: number, origin: Vector3, direction: Vector3, length: number, unit: number) {

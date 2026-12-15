@@ -13,7 +13,8 @@ import { Guides } from './guides';
 import { Lattice, farBox, latticeCopy } from './lattice';
 import { mountGeometry } from './mount';
 import type { MountGeometry } from './mount';
-import { CARRIAGE_LOOK, Rig, armGeometry, armMatrix, carriageGeometry } from './rig';
+import { tinted } from './members';
+import { ARM_TONE, CARRIAGE_LOOK, Rig, armGeometry, armMatrix, carriageGeometry } from './rig';
 import type { ArmGeometry } from './rig';
 
 interface Distant {
@@ -46,9 +47,10 @@ function padOne(
   SIDES.forEach((side, index) => {
     const matrix = armMatrix(side, PAD_ONE.beamTop, PAD_ONE.angle, PAD_ONE.stretch);
     const { truss, beam } = arms[index];
-    [truss, beam].forEach((part) => batch.addWith(steel, part.clone().applyMatrix4(matrix)));
+    batch.addWith(steel, truss.clone().applyMatrix4(matrix));
+    batch.addWith(steel, tinted(beam.clone().applyMatrix4(matrix), ARM_TONE.beam));
   });
-  batch.addWith(steel, carriage.clone().translate(0, PAD_ONE.beamTop, 0));
+  batch.addWith(steel, tinted(carriage.clone().translate(0, PAD_ONE.beamTop, 0), ARM_TONE.frame));
   batch.addWith(paint(context, 'site', FINISH.frame), mount.steel.clone());
   batch.addWith(paint(context, 'site', FINISH.concrete), mount.concrete.clone());
   root.add(tower);

@@ -1,4 +1,4 @@
-import { PointLight } from 'three';
+import { Color, PointLight, Vector3 } from 'three';
 import type { Object3D } from 'three';
 import { lerp, smoothstep } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
@@ -6,14 +6,17 @@ import type { AssemblyState, PartId } from '../../../ids';
 import { THEME } from '../../../theme';
 import { namedGroup } from '../context';
 import type { PartContext, SceneUnit, ViewInfo } from '../context';
-import { FLAME, LIGHTS } from './constants';
+import { DUST, FLAME, FLAME_COLOURS, IGNITION, LIGHTS } from './constants';
 import { Dust } from './dust';
-import { pastReadings, readJet } from './jet';
+import { pastReadings, readJet, runTime } from './jet';
 import type { Jet } from './jet';
 import { Plume } from './plume';
+import type { Fire } from './plume';
+import { flashAt, schedules } from './schedule';
 import { Sheet } from './sheet';
+import { Vapour } from './vapour';
 
-function light(name: keyof typeof LIGHTS): PointLight {
+function light(name: 'plume' | 'impact'): PointLight {
   const lamp = new PointLight(THEME.flame, 0, LIGHTS[name].distance, LIGHTS[name].decay);
   lamp.name = `${name}Light`;
   return lamp;
@@ -25,14 +28,28 @@ class Flame implements SceneUnit {
   private readonly plume: Plume;
   private readonly sheet: Sheet;
   private readonly dust: Dust;
+  private readonly vapour: Vapour;
   private readonly lamps = { plume: light('plume'), impact: light('impact') };
+  private readonly schedules = schedules();
+  private readonly fire: Fire = { time: 0, schedule: this.schedules.booster, flash: 0, rate: 0 };
+  private readonly base = new Vector3();
+  private readonly toward = new Vector3();
+  private readonly tones = { flame: new Color(THEME.flame), ember: new Color(FLAME_COLOURS.ember) };
 
-  constructor(plume: Plume, sheet: Sheet, dust: Dust) {
+  constructor(plume: Plume, sheet: Sheet, dust: Dust, vapour: Vapour) {
     this.plume = plume;
     this.sheet = sheet;
     this.dust = dust;
+    this.vapour = vapour;
     this.anchors = new Map([['plume', plume.anchor]]);
-    this.root.add(plume.root, sheet.mesh, dust.mesh, this.lamps.plume, this.lamps.impact);
+    this.root.add(
+      plume.root,
+      sheet.mesh,
+      dust.mesh,
+      vapour.root,
+      this.lamps.plume,
+      this.lamps.impact,
+    );
   }
 
   setState(state: AssemblyState): void {
@@ -40,32 +57,50 @@ class Flame implements SceneUnit {
     const past = vehicle.visible ? pastReadings(state) : [vehicle];
     const jets = past.map(readJet);
     const [jet] = jets;
-    this.plume.setState(vehicle, jet, past);
+    const { fire } = this;
+    fire.time = runTime(state);
+    fire.schedule = this.schedules[vehicle.id];
+    fire.flash = flashAt(fire.schedule, fire.time);
+    fire.rate = past.length > 1 ? (vehicle.tilt - past[1].tilt) / DUST.lagStep : 0;
+    this.plume.setState(vehicle, jet, fire);
     const burning = this.plume.burning;
     this.sheet.setState(jet, burning);
     this.dust.setSources(jets, burning ? jet.strength : 0);
+    this.dust.setCatch(vehicle, vehicle.visible && vehicle.caught ? fire.time : -1);
+    this.vapour.setState(past);
     this.light(jet, burning);
   }
 
   update(_deltaSeconds: number, view: ViewInfo): boolean {
     this.plume.time.value = view.seconds % FLAME.timeWrap;
     this.plume.look(view.camera);
+    this.place(view.camera);
     const drifting = this.dust.layout(view.seconds);
-    return view.playing && (this.plume.burning || drifting);
+    return view.playing && (this.plume.burning || drifting || this.vapour.shown);
+  }
+
+  private place(camera: Vector3): void {
+    const toward = this.toward.copy(camera).sub(this.base).setY(0);
+    const reach = toward.length();
+    const lamp = this.lamps.plume.position.copy(this.base);
+    if (reach > 0) lamp.addScaledVector(toward, LIGHTS.plume.side / reach);
   }
 
   private light(jet: Jet, burning: boolean): void {
     const { plume, impact } = this.lamps;
     const [x, y, z] = jet.root;
     const drop = Math.min(LIGHTS.plume.drop, jet.gap / 2);
-    plume.position.set(x + Math.sin(jet.tilt) * drop, y - Math.cos(jet.tilt) * drop, z);
+    this.base.set(x + Math.sin(jet.tilt) * drop, y - Math.cos(jet.tilt) * drop, z);
     const [close, open] = LIGHTS.plume.nearGap;
     const near = lerp(LIGHTS.plume.nearShare, 1, smoothstep(jet.gap, close, open));
+    const boost = 1 + IGNITION.light * this.fire.flash;
+    const ember = this.plume.ember;
     plume.intensity = burning
-      ? LIGHTS.plume.intensity * jet.thrust ** LIGHTS.plume.power * near
-      : 0;
+      ? LIGHTS.plume.intensity * jet.thrust ** LIGHTS.plume.power * near * boost
+      : LIGHTS.plume.intensity * LIGHTS.plume.after * ember * ember;
+    plume.color.copy(this.tones.flame).lerp(this.tones.ember, burning ? 0 : 1 - ember);
     impact.position.set(jet.hit[0], jet.hit[1] + LIGHTS.impact.rise, jet.hit[2]);
-    impact.intensity = burning ? LIGHTS.impact.intensity * jet.strength : 0;
+    impact.intensity = burning ? LIGHTS.impact.intensity * jet.strength * boost : 0;
   }
 }
 
@@ -74,5 +109,6 @@ export function* buildFlame(context: PartContext): Steps<SceneUnit> {
   yield;
   const sheet = new Sheet(context, plume.time);
   const dust = new Dust(context, plume.time);
-  return new Flame(plume, sheet, dust);
+  const vapour = new Vapour(context, plume.time);
+  return new Flame(plume, sheet, dust, vapour);
 }

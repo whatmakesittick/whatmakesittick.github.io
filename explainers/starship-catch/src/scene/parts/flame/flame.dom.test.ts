@@ -11,6 +11,8 @@ import { runAt } from '../../../model/run';
 import { viewInfo } from '../context';
 import type { PartContext } from '../context';
 import { buildFlame } from '.';
+import { VAPOUR } from './constants';
+import { vapourAt } from './vapour';
 
 const FALL_PHASE = 10;
 const STEER_PHASE = 52;
@@ -18,6 +20,12 @@ const ORBIT_PHASE = 69;
 const SETTLED_PHASE = 68.8;
 const DUST_GONE_SECONDS = 10.5;
 const FRAME = 1 / 60;
+const FLASH_PHASE = 0.15;
+const SETTLED_BURN = 3;
+const EMBER_SECONDS = 0.5;
+const THIN_AIR_PHASE = 15;
+const TRANSONIC_PHASE = 30;
+const SLOW_PHASE = 40;
 
 function stateAt(phase: number): AssemblyState {
   return {
@@ -105,5 +113,26 @@ describe('flame unit', () => {
     expect(step(4)).toBe(false);
     unit.setState(stateAt(ORBIT_PHASE));
     expect(step(5)).toBe(false);
+  });
+
+  it('flashes at ignition and leaves an ember glow after the catch', () => {
+    const plumeLight = () => lights(unit.root)[0].intensity;
+    unit.setState(stateAt(MOMENTS.relight + FLASH_PHASE));
+    const flash = plumeLight();
+    unit.setState(stateAt(MOMENTS.relight + SETTLED_BURN));
+    expect(flash).toBeGreaterThan(plumeLight());
+    unit.setState(stateAt(MOMENTS.caught + EMBER_SECONDS));
+    expect(plumeLight()).toBeGreaterThan(0);
+    unit.setState(stateAt(MOMENTS.caught + DUST_GONE_SECONDS));
+    expect(plumeLight()).toBe(0);
+  });
+
+  it('condenses vapour most around the speed of sound', () => {
+    const [thinCone, thinTrail] = vapourAt(runAt(THIN_AIR_PHASE).vehicle);
+    const [cone, trail] = vapourAt(runAt(TRANSONIC_PHASE).vehicle);
+    expect(thinTrail).toBeGreaterThan(VAPOUR.shown);
+    expect(cone).toBeGreaterThan(thinCone);
+    expect(trail).toBeGreaterThan(thinTrail);
+    expect(Math.max(...vapourAt(runAt(SLOW_PHASE).vehicle))).toBeLessThan(VAPOUR.shown);
   });
 });

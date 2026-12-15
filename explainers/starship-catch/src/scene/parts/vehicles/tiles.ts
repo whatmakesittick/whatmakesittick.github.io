@@ -9,14 +9,15 @@ const TILE = {
   groove: 0.05,
   jitter: 0.5,
   jitterRadius: 3,
-  spare: 0.997,
-  spareGrey: 0.16,
+  spare: 0.994,
+  spareGrey: 0.13,
+  spareFar: 0.85,
   grooveShade: 0.3,
   shade: 2.8,
   variation: 1,
   grooveRough: 0.35,
-  roughness: 0.4,
-  reflection: 1.1,
+  roughness: 0.34,
+  reflection: 1.2,
   lift: -1,
 } as const;
 const DIGITS = 3;
@@ -50,7 +51,7 @@ vec3 tileAt(vec3 at) {
   float groove = smoothstep(${f(TILE.groove)} - blur, ${f(TILE.groove)} + blur, edge);
   groove = mix(groove, 0.85, clamp(blur * 2.0 - 0.5, 0.0, 1.0));
   float pick = tileHash(id);
-  float spare = step(${f(TILE.spare)}, pick) * (1.0 - clamp(blur * 4.0 - 1.0, 0.0, 1.0));
+  float spare = step(${f(TILE.spare)}, pick) * (1.0 - ${f(TILE.spareFar)} * clamp(blur * 4.0 - 1.0, 0.0, 1.0));
   return vec3(${f(TILE.shade)} + ${f(TILE.variation)} * pick, groove, spare);
 }`;
 

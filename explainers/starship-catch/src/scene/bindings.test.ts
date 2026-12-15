@@ -17,6 +17,7 @@ function targets() {
     labelVisibility,
     highlighter: { setHighlight: vi.fn() },
     labels: { show: vi.fn() },
+    viewport: { onResize: vi.fn(() => () => {}) },
   };
   return { scene: scene as unknown as SceneTargets, starship, labelVisibility, states };
 }

@@ -27,7 +27,15 @@ const MEMBER = { post: 0.4, brace: 0.36, lace: 0.24, inset: 0.2 } as const;
 const PANELS = 8;
 const SLED_X = -ARMS.hingeX;
 const SLED = { half: 1.5, inner: -1.05, outer: -0.15, depth: 0.7, pad: 0.16, lip: 0.06 } as const;
-const TONE = { sled: '#dfe2e5', pad: '#161718', rod: '#c3c7cb', head: '#e2a92c' } as const;
+const TONE = { sled: '#8a8f95', pad: '#161718', rod: '#d5d8db', head: '#e2a92c' } as const;
+export const ARM_TONE = {
+  paint: '#ffffff',
+  rail: '#3a3e42',
+  gusset: '#e4e4f0',
+  beam: '#2c3035',
+  frame: '#d8d8d6',
+} as const;
+const GUSSET = { half: 0.42, height: 0.84, thick: 0.05, sink: 0.02 } as const;
 const POCKET = { half: 1.6, floor: -0.9 } as const;
 const RAIL_Y = [0.05, 0.12] as const;
 const BODY = {
@@ -46,9 +54,23 @@ export const CARRIAGE_LOOK = {
   centre: [-18, -CARRIAGE.height / 2, 0],
 } as const;
 
+function gussets(plates: Members, xs: readonly number[], z: (value: number) => number): void {
+  const { half, height, thick, sink } = GUSSET;
+  const plane = W - MEMBER.inset;
+  xs.forEach((x) =>
+    [plane, -plane].forEach((face) => {
+      const [z0, z1] = [z(face - thick / 2), z(face + thick / 2)];
+      plates.slab([x - half, BOTTOM + CHORD - sink, z0], [x + half, BOTTOM + CHORD + height, z1]);
+      plates.slab([x - half, TOP - height, z0], [x + half, TOP - sink, z1]);
+    }),
+  );
+}
+
 function truss(side: number): BufferGeometry {
   const z = (value: number) => side * value;
   const m = new Members();
+  const rails = new Members();
+  const plates = new Members();
   const step = (L - ROOT) / PANELS;
   const xs = Array.from({ length: PANELS + 1 }, (_, i) => ROOT + i * step);
   m.slab([ROOT, BOTTOM, z(-W)], [L, BOTTOM + CHORD, z(CHORD - W)]);
@@ -57,8 +79,8 @@ function truss(side: number): BufferGeometry {
   m.slab([0, BOTTOM, z(-W)], [ROOT, TOP + 0.1, z(W)]);
   m.slab([L - 0.4, BOTTOM, z(-W)], [L, TOP, z(W)]);
   m.slab([ROOT, TOP, z(0.02)], [L - 0.4, TOP + 0.08, z(W)]);
-  m.slab([ROOT, RAIL_Y[0], z(W - 0.1)], [L - 0.4, RAIL_Y[1], z(W - 0.02)]);
-  m.slab([ROOT, -0.45, z(W - 0.1)], [L - 0.4, -0.39, z(W - 0.02)]);
+  rails.slab([ROOT, RAIL_Y[0], z(W - 0.1)], [L - 0.4, RAIL_Y[1], z(W - 0.02)]);
+  rails.slab([ROOT, -0.45, z(W - 0.1)], [L - 0.4, -0.39, z(W - 0.02)]);
   xs.forEach((x, i) => {
     const up = i % 2 === 0;
     [MEMBER.inset - W, W - MEMBER.inset].forEach((face) => {
@@ -78,9 +100,14 @@ function truss(side: number): BufferGeometry {
         MEMBER.lace,
       );
     m.bar([x, TOP - 0.2, z(0)], [x, TOP - 0.2, z(W - CHORD)], MEMBER.lace);
-    m.slab([x - 0.04, TOP + 0.08, z(W - 0.1)], [x + 0.04, RAIL_Y[1], z(W - 0.02)]);
+    rails.slab([x - 0.04, TOP + 0.08, z(W - 0.1)], [x + 0.04, RAIL_Y[1], z(W - 0.02)]);
   });
-  return m.merge(unitBox());
+  gussets(plates, xs.slice(1, -1), z);
+  return merged([
+    tinted(m.merge(unitBox()), ARM_TONE.paint),
+    tinted(rails.merge(unitBox()), ARM_TONE.rail),
+    tinted(plates.merge(unitBox()), ARM_TONE.gusset),
+  ]);
 }
 
 function beam(side: number): BufferGeometry {

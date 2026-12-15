@@ -1,21 +1,41 @@
+import type { Box3 } from 'three';
 import { Vector3 } from 'three';
+import { frameBox } from '@core/scene/frameBox';
 import { toRadians } from '@core/math';
 import type { CameraDistance, FollowMode } from '@core/scene/camera';
-import type { CustomView, FramedView, ViewSpec } from '@core/scene/cameraViews';
+import type { CustomView, ViewSpec } from '@core/scene/cameraViews';
 import type { CameraPose } from '@core/scene/frameBox';
 import type { FramingSlopes } from '@core/scene/lens';
+import { regionFromSpec } from '@core/scene/regions';
+import type { RegionSpec } from '@core/scene/regions';
 import type { AnchorId, CameraView, ChaseTarget, RegionId } from '../ids';
 import { liftAboveGround } from './ground';
 
 export type ChaseSource = () => ChaseTarget | null;
+export type HeightSource = () => number | null;
+
+export interface ViewSources {
+  chase: ChaseSource;
+  beamTop: HeightSource;
+}
 
 export type ChaseView = Extract<CameraView, 'fallChase' | 'burnChase' | 'bayLow' | 'flipChase'>;
-export type RegionView = Exclude<CameraView, ChaseView>;
+export type FixedView = Exclude<CameraView, ChaseView>;
 
-export interface ChaseSpec {
+interface Heading {
   bearing: number;
   elevation: number;
+}
+
+export interface ChaseSpec extends Heading {
   spans: number;
+  drop?: number;
+}
+
+export interface FixedSpec extends Heading {
+  box: RegionSpec;
+  margin: number;
+  onBeam?: boolean;
 }
 
 const FOLLOW_MODE: FollowMode = 'position';
@@ -24,38 +44,32 @@ export const VIEW_DISTANCE: Readonly<Record<CameraView, Required<CameraDistance>
   towerWide: { min: 30, max: 2500 },
   fallChase: { min: 25, max: 4000 },
   burnChase: { min: 25, max: 3000 },
-  bayLow: { min: 25, max: 1500 },
+  bayLow: { min: 15, max: 1500 },
   armsWide: { min: 30, max: 1500 },
-  catchClose: { min: 12, max: 400 },
+  catchClose: { min: 8, max: 400 },
   flipChase: { min: 20, max: 2500 },
 };
 
 export const CHASE_VIEWS: Readonly<Record<ChaseView, ChaseSpec>> = {
-  fallChase: { bearing: toRadians(55), elevation: toRadians(22), spans: 2.6 },
-  burnChase: { bearing: toRadians(20), elevation: toRadians(58), spans: 3.6 },
-  bayLow: { bearing: toRadians(30), elevation: toRadians(-35), spans: 2.4 },
-  flipChase: { bearing: toRadians(90), elevation: toRadians(6), spans: 2.6 },
+  fallChase: { bearing: toRadians(100), elevation: toRadians(8), spans: 1.6 },
+  burnChase: { bearing: toRadians(125), elevation: toRadians(9), spans: 1.3, drop: 0.2 },
+  bayLow: { bearing: toRadians(30), elevation: toRadians(-78), spans: 0.9 },
+  flipChase: { bearing: toRadians(80), elevation: toRadians(4), spans: 1.4, drop: 0.1 },
 };
 
-export const REGION_VIEWS: Readonly<Record<RegionView, FramedView<RegionId>>> = {
-  towerWide: {
-    region: 'tower',
-    direction: [1, 0.18, 0.55],
-    margin: 1.08,
-    distance: VIEW_DISTANCE.towerWide,
-  },
-  armsWide: {
-    region: 'catchZone',
-    direction: [1, 0.05, 0.9],
-    margin: 1.05,
-    distance: VIEW_DISTANCE.armsWide,
-  },
+const CATCH_COLUMN: RegionSpec = { x: [-22, 8], y: [18, 162], z: [-22, 22] };
+const ARMS_STAGE: RegionSpec = { x: [-22, 10], y: [18, 150], z: [-24, 24] };
+const CONTACT: RegionSpec = { x: [-4, 4], y: [-4, 4], z: [2, 9] };
+
+export const FIXED_VIEWS: Readonly<Record<FixedView, FixedSpec>> = {
+  towerWide: { box: CATCH_COLUMN, bearing: toRadians(12), elevation: toRadians(12), margin: 1.04 },
+  armsWide: { box: ARMS_STAGE, bearing: toRadians(4), elevation: toRadians(-14), margin: 0.9 },
   catchClose: {
-    region: 'catchPoint',
-    direction: [0.5, 0.06, 1],
+    box: CONTACT,
+    bearing: toRadians(55),
+    elevation: toRadians(-2),
     margin: 1.1,
-    follow: FOLLOW_MODE,
-    distance: VIEW_DISTANCE.catchClose,
+    onBeam: true,
   },
 };
 
@@ -63,7 +77,7 @@ export const FOLLOWED_ANCHORS: Readonly<Partial<Record<CameraView, AnchorId>>> =
   catchClose: 'beam',
 };
 
-function chaseDirection(bearing: number, elevation: number): Vector3 {
+export function viewDirection({ bearing, elevation }: Heading): Vector3 {
   const level = Math.cos(elevation);
   return new Vector3(level * Math.cos(bearing), Math.sin(elevation), level * Math.sin(bearing));
 }
@@ -74,10 +88,19 @@ export function chaseDistance(spec: ChaseSpec, span: number, slopes: FramingSlop
 
 export function chasePose(chase: ChaseTarget, spec: ChaseSpec, slopes: FramingSlopes): CameraPose {
   const target = new Vector3(...chase.position);
-  const offset = chaseDirection(spec.bearing, spec.elevation).multiplyScalar(
-    chaseDistance(spec, chase.span, slopes),
-  );
+  target.y -= (spec.drop ?? 0) * chase.span;
+  const offset = viewDirection(spec).multiplyScalar(chaseDistance(spec, chase.span, slopes));
   return liftAboveGround({ position: target.clone().add(offset), target });
+}
+
+export function fixedBox(spec: FixedSpec, beamTop: number): Box3 {
+  const box = regionFromSpec(spec.box);
+  return spec.onBeam ? box.translate(new Vector3(0, beamTop, 0)) : box;
+}
+
+export function fixedPose(spec: FixedSpec, slopes: FramingSlopes, beamTop: number): CameraPose {
+  const box = fixedBox(spec, beamTop);
+  return liftAboveGround(frameBox(box, viewDirection(spec), slopes, spec.margin));
 }
 
 function chaseView(source: ChaseSource, view: ChaseView): CustomView {
@@ -92,12 +115,29 @@ function chaseView(source: ChaseSource, view: ChaseView): CustomView {
   };
 }
 
-export function cameraViews(source: ChaseSource): Record<CameraView, ViewSpec<RegionId>> {
+function fixedView(beamTop: HeightSource, view: FixedView): CustomView {
+  const spec = FIXED_VIEWS[view];
   return {
-    ...REGION_VIEWS,
-    fallChase: chaseView(source, 'fallChase'),
-    burnChase: chaseView(source, 'burnChase'),
-    bayLow: chaseView(source, 'bayLow'),
-    flipChase: chaseView(source, 'flipChase'),
+    pose: (slopes) => {
+      const top = beamTop();
+      return top === null ? null : fixedPose(spec, slopes, top);
+    },
+    follow: FOLLOWED_ANCHORS[view] ? FOLLOW_MODE : undefined,
+    distance: VIEW_DISTANCE[view],
+  };
+}
+
+export function cameraViews({
+  chase,
+  beamTop,
+}: ViewSources): Record<CameraView, ViewSpec<RegionId>> {
+  return {
+    towerWide: fixedView(beamTop, 'towerWide'),
+    armsWide: fixedView(beamTop, 'armsWide'),
+    catchClose: fixedView(beamTop, 'catchClose'),
+    fallChase: chaseView(chase, 'fallChase'),
+    burnChase: chaseView(chase, 'burnChase'),
+    bayLow: chaseView(chase, 'bayLow'),
+    flipChase: chaseView(chase, 'flipChase'),
   };
 }

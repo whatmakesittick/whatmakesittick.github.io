@@ -1,33 +1,68 @@
 import type { MeshStandardMaterial } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
+import { TOWER } from '../../../model/layout';
 import { materialOf } from '../context';
 import type { MaterialGroup, PartContext } from '../context';
+import { weathered } from './weathering';
+import type { Weather } from './weathering';
 
-const PAINT = { roughness: 0.6, metalness: 0.1, envMapIntensity: 1 } as const;
+const PAINT = { roughness: 0.62, metalness: 0.12, envMapIntensity: 0.9 } as const;
+const STEEL = { roughness: 0.36, metalness: 0.78, envMapIntensity: 1.1 } as const;
 const GHOST = { transparent: true, opacity: 0.25, depthWrite: false } as const;
 
 export const FINISH = {
-  lattice: { ...PAINT, color: '#7a7f86' },
-  cladding: { color: '#575d65', roughness: 0.42, metalness: 0.4, envMapIntensity: 2 },
-  bright: { color: '#b9bdc2', roughness: 0.32, metalness: 0.85, envMapIntensity: 1.3 },
-  arm: { ...PAINT, color: '#8a8f96' },
-  beam: { color: '#4a5d73', roughness: 0.5, metalness: 0.2, envMapIntensity: 1.1 },
+  lattice: { ...PAINT, color: '#aeb2b4' },
+  column: { ...PAINT, color: '#a9adaf' },
+  cladding: { color: '#1f2124', roughness: 0.46, metalness: 0.32, envMapIntensity: 1.2 },
+  bright: { ...STEEL, color: '#8e9297' },
+  arm: { ...PAINT, color: '#bcc1c4', vertexColors: true },
+  beam: { ...STEEL, color: '#666c72', metalness: 0.62 },
   machine: {
     color: '#ffffff',
     vertexColors: true,
-    roughness: 0.4,
-    metalness: 0.35,
+    roughness: 0.32,
+    metalness: 0.7,
     envMapIntensity: 1.2,
   },
   concrete: { color: '#a8a398', roughness: 0.92, metalness: 0, envMapIntensity: 0.4 },
-  frame: { ...PAINT, color: '#6b7077' },
+  frame: { ...PAINT, color: '#b4b8ba' },
 } as const satisfies Record<string, MaterialFinish>;
 
+const LATTICE_WEATHER: Weather = {
+  mottle: 0.22,
+  streak: 0.45,
+  under: 0.25,
+  base: 0.45,
+  scuff: 0.08,
+  grain: 0.15,
+};
+const STEEL_WEATHER: Weather = {
+  mottle: 0.14,
+  streak: 0.25,
+  under: 0.4,
+  base: 0.3,
+  scuff: 0,
+  grain: 0.2,
+};
+
+const WEATHER = new Map<MaterialFinish, Weather>([
+  [FINISH.lattice, LATTICE_WEATHER],
+  [FINISH.column, { ...LATTICE_WEATHER, splice: TOWER.height / TOWER.modules }],
+  [FINISH.frame, { ...LATTICE_WEATHER, under: 0.5, base: 0 }],
+  [FINISH.arm, { ...LATTICE_WEATHER, under: 0.75, base: 0, scuff: 0.1, tip: true }],
+  [FINISH.cladding, { ...LATTICE_WEATHER, mottle: 0.15, streak: 0.3, under: 0, ribs: 0.35 }],
+  [FINISH.bright, STEEL_WEATHER],
+  [FINISH.beam, { ...STEEL_WEATHER, under: 0.6, base: 0, tip: true }],
+  [FINISH.concrete, { ...LATTICE_WEATHER, mottle: 0.3, under: 0, base: 0.5 }],
+]);
+
 export const GHOSTS = new Map<MaterialFinish, MaterialFinish>(
-  [FINISH.lattice, FINISH.cladding, FINISH.bright].map((finish) => [
-    finish,
-    { ...finish, ...GHOST },
-  ]),
+  [FINISH.lattice, FINISH.column, FINISH.cladding, FINISH.bright].map((finish) => {
+    const ghost = { ...finish, ...GHOST };
+    const weather = WEATHER.get(finish);
+    if (weather) WEATHER.set(ghost, weather);
+    return [finish, ghost];
+  }),
 );
 
 export function paint(
@@ -37,5 +72,6 @@ export function paint(
 ): MeshStandardMaterial {
   const material = materialOf(context, group, finish);
   material.envMap = context.environment;
-  return material;
+  const weather = WEATHER.get(finish);
+  return weather ? weathered(material, weather) : material;
 }

@@ -62,7 +62,7 @@ const CROWN = { x: 7.8, min: [6.1, 139.4, -2.4], max: [9.4, 142.2, 2.4], sheave:
 export const ROPE = { x: CROWN.x, top: 138.8, strands: 6, pitch: 0.55, radius: 0.08 } as const;
 const QD = { y: TOWER.quickDisconnectHeight, z: [-6.6, -7.9], x: [6.4, -9.6], panels: 8 } as const;
 const LIGHT = { color: '#ff2a1a', size: 3, lift: 0.25 } as const;
-const FAR_CANVAS = { width: 32, height: 512, paint: '#868a90', line: '#3d4146', clad: '#26292d' };
+const FAR_CANVAS = { width: 32, height: 512, paint: '#a4a6a3', line: '#53575b', clad: '#1d1f22' };
 const RING_EVERY = 4;
 const JITTER = { lattice: 0.12, cladding: 0.25 } as const;
 const PLAN_EVERY = 2;
@@ -307,7 +307,7 @@ export class Lattice {
       this.near.add(mesh);
       this.shared.push({ mesh, core: count, finish });
     };
-    share(tubes, unitTube(), FINISH.lattice, tubes.list.length);
+    share(tubes, unitTube(), FINISH.column, tubes.list.length);
     share(boxes, unitBox(), FINISH.lattice, core);
     share(panels, unitBox(), FINISH.cladding, cladCore);
     yield;
@@ -339,7 +339,7 @@ export class Lattice {
   private ghostable(context: PartContext, object: unknown): void {
     if (!(object instanceof Mesh)) return;
     const solid = object.material as MeshStandardMaterial;
-    const finish = [FINISH.lattice, FINISH.cladding, FINISH.bright].find(
+    const finish = [FINISH.lattice, FINISH.column, FINISH.cladding, FINISH.bright].find(
       (candidate) => paint(context, 'tower', candidate) === solid,
     );
     const ghost = finish && GHOSTS.get(finish);

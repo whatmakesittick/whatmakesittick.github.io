@@ -1,14 +1,18 @@
 import { Box3, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
-import { frameBox } from '@core/scene/frameBox';
 import { framingSlopes, lensSlope } from '@core/scene/lens';
-import type { FramingSlopes } from '@core/scene/lens';
-import { regionFromSpec } from '@core/scene/regions';
 import type { CameraView, VehicleId } from '../ids';
-import { CATCH, PHASE_RANGES, REGION_SPECS, VEHICLE_HEIGHT, catchPointSpec, runAt } from '../model';
+import { CATCH, MIN_CAMERA_HEIGHT_M, PHASE_RANGES, VEHICLE_HEIGHT, runAt } from '../model';
 import { PRESETS } from '../state';
-import { CHASE_VIEWS, REGION_VIEWS, VIEW_DISTANCE, chaseDistance, chasePose } from './cameraViews';
-import type { ChaseView, RegionView } from './cameraViews';
+import {
+  CHASE_VIEWS,
+  FIXED_VIEWS,
+  VIEW_DISTANCE,
+  chaseDistance,
+  chasePose,
+  fixedPose,
+} from './cameraViews';
+import type { ChaseView, FixedView } from './cameraViews';
 import { chaseTargetAt } from './follow';
 
 const FOV_SLOPE = lensSlope(32);
@@ -29,19 +33,7 @@ const CHASED: Readonly<Record<ChaseView, VehicleId>> = {
 const TOWER_KEEP_OUT = new Box3(new Vector3(-34, 0, -8), new Vector3(-18, 151, 8));
 const CUT = { from: PHASE_RANGES.hang.start, to: PHASE_RANGES.bellyFlop.end, step: 0.02 };
 
-function regionOf(view: RegionView): Box3 {
-  const { region } = REGION_VIEWS[view];
-  if (region === 'catchPoint') return regionFromSpec(catchPointSpec(CATCH.boosterBeamTop));
-  if (region === 'vehicle' || region === 'site') throw new Error(`No fixed box for ${region}`);
-  return regionFromSpec(REGION_SPECS[region]);
-}
-
-function framedDistance(view: RegionView, slopes: FramingSlopes): number {
-  const spec = REGION_VIEWS[view];
-  const direction = new Vector3(...(spec.direction as readonly [number, number, number]));
-  const pose = frameBox(regionOf(view), direction.normalize(), slopes, spec.margin);
-  return pose.position.distanceTo(pose.target);
-}
+const ARMS_SWEEP = new Box3(new Vector3(-26, 84, -27), new Vector3(8, 92, 27));
 
 function startOf(view: CameraView): number {
   const preset = Object.values(PRESETS).find((candidate) => candidate.camera === view);
@@ -53,8 +45,9 @@ describe('starship catch camera views', () => {
     const slopes = framingSlopes(stage, FOV_SLOPE);
 
     it(`fits every view inside its zoom limits on the ${name} stage`, () => {
-      (Object.keys(REGION_VIEWS) as RegionView[]).forEach((view) => {
-        const distance = framedDistance(view, slopes);
+      (Object.keys(FIXED_VIEWS) as FixedView[]).forEach((view) => {
+        const pose = fixedPose(FIXED_VIEWS[view], slopes, CATCH.boosterBeamTop);
+        const distance = pose.position.distanceTo(pose.target);
         expect(distance, view).toBeLessThan(VIEW_DISTANCE[view].max);
         expect(distance, view).toBeGreaterThan(VIEW_DISTANCE[view].min);
       });
@@ -97,6 +90,18 @@ describe('starship catch camera views', () => {
         const { bearing, elevation } = CHASE_VIEWS[view];
         expect(Math.atan2(offset.z, offset.x), view).toBeCloseTo(bearing, 6);
         expect(Math.asin(offset.y / offset.length()), view).toBeCloseTo(elevation, 6);
+      });
+    });
+  });
+
+  it('keeps every fixed camera above the ground and clear of the tower and the arms', () => {
+    Object.values(STAGES).forEach((stage) => {
+      const slopes = framingSlopes(stage, FOV_SLOPE);
+      (Object.keys(FIXED_VIEWS) as FixedView[]).forEach((view) => {
+        const { position } = fixedPose(FIXED_VIEWS[view], slopes, CATCH.boosterBeamTop);
+        expect(position.y, view).toBeGreaterThanOrEqual(MIN_CAMERA_HEIGHT_M - 1e-6);
+        expect(TOWER_KEEP_OUT.containsPoint(position), view).toBe(false);
+        expect(ARMS_SWEEP.containsPoint(position), view).toBe(false);
       });
     });
   });

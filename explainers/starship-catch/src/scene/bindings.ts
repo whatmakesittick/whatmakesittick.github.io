@@ -1,14 +1,16 @@
 import { bindPresets } from '@core/scene/presetBinder';
 import type { LabelPolicy, PresetTargets } from '@core/scene/presetBinder';
+import type { Viewport } from '@core/scene/viewport';
 import type { AssemblyState } from '../ids';
 import { PRESETS, createAssemblyState, writeAssemblyState } from '../state';
 import type { AssemblySource, Preset, StarshipCatchStore, StarshipCatchStoreState } from '../state';
 import type { StarshipCatchController } from './controller';
-import { RunLabels } from './runLabels';
+import { RunLabels, labelLimit } from './runLabels';
 
 export interface SceneTargets extends PresetTargets {
   starship: Pick<StarshipCatchController, 'build' | 'setState' | 'views'>;
   labelVisibility: LabelPolicy;
+  viewport: Pick<Viewport, 'onResize'>;
 }
 
 class DoubleBufferedAssemblyState {
@@ -36,7 +38,7 @@ export async function bindStore(
   store: StarshipCatchStore,
   targets: SceneTargets,
 ): Promise<() => void> {
-  const { starship, labelVisibility } = targets;
+  const { starship, labelVisibility, viewport } = targets;
   const assemblyState = new DoubleBufferedAssemblyState(store.getState());
   const runLabels = new RunLabels(labelVisibility);
   const push = (state: AssemblySource) => {
@@ -47,6 +49,7 @@ export async function bindStore(
   await starship.build(assemblyState.current);
   push(store.getState());
   const unsubscribers = [
+    viewport.onResize(({ width }) => runLabels.setLimit(labelLimit(width))),
     store.subscribe(push),
     bindPresets<StarshipCatchStoreState, Preset>(targets, store, {
       presets: PRESETS,

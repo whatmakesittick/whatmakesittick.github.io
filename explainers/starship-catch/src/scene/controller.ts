@@ -4,6 +4,7 @@ import { runPaced, yieldToMain } from '@core/scene/pacing';
 import type { SceneShell } from '@core/scene/shell';
 import { whenIdle } from '@core/scene/warmUp';
 import type { AssemblyState, CameraView, ChaseTarget, RegionId } from '../ids';
+import { CATCH } from '../model';
 import { createAssembly } from './assembly';
 import type { Assembly } from './assembly';
 import { FOLLOWED_ANCHORS, cameraViews } from './cameraViews';
@@ -26,11 +27,15 @@ export class StarshipCatchController {
   readonly views: ViewFramer;
   private readonly dependencies: StarshipCatchControllerDependencies;
   private readonly cameraViews: CameraViews<CameraView, RegionId>;
-  private readonly specs = cameraViews(() => this.chase);
+  private readonly specs = cameraViews({
+    chase: () => this.chase,
+    beamTop: () => (this.assembly ? this.beamTop : null),
+  });
   private readonly ground: GroundGuard;
   private readonly chaseAnchor = new Object3D();
   private assembly: Assembly | null = null;
   private chase: ChaseTarget | null = null;
+  private beamTop: number = CATCH.boosterBeamTop;
   private view: CameraView | null = null;
   private cancelWarmUp: () => void = () => {};
   private generation = 0;
@@ -93,6 +98,7 @@ export class StarshipCatchController {
 
   private setChase(state: AssemblyState): void {
     this.chase = chaseTargetAt(state.phase, state.run.vehicle);
+    this.beamTop = state.run.arms.beamTop;
     this.chaseAnchor.position.set(...this.chase.position);
     this.chaseAnchor.updateMatrixWorld();
   }

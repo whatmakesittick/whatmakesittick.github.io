@@ -41,6 +41,7 @@ import { buildOverlays } from './parts/overlays';
 import { buildSite } from './parts/site';
 import { buildTower } from './parts/tower';
 import { buildVehicles } from './parts/vehicles';
+import { EdgeAnchors } from './edgeAnchors';
 import { chaseTargetOf, vehicleAxisPoint } from './pose';
 
 type Builder = (context: PartContext) => Steps<SceneUnit>;
@@ -73,6 +74,7 @@ class StarshipCatchAssembly implements Assembly {
   private readonly points = new Map<AnchorId, Object3D>();
   private readonly units: SceneUnit[] = [];
   private readonly camera = new Vector3();
+  private readonly edges = new EdgeAnchors(this.root);
   private readonly resources: AssemblyResources;
   private state: AssemblyState;
 
@@ -111,12 +113,14 @@ class StarshipCatchAssembly implements Assembly {
     this.state = state;
     this.units.forEach((unit) => unit.setState(state));
     this.placeAnchors(state);
+    this.edges.setVehicle(state.run.vehicle);
+    this.edges.update(this.camera);
   }
 
   update(deltaSeconds: number, cameraDistance: number): boolean {
     const { phase, playing } = this.state;
     const view = viewInfo(cameraDistance, this.camera, phase, playing);
-    let moving = false;
+    let moving = this.edges.update(this.camera);
     this.units.forEach((unit) => {
       if (unit.update?.(deltaSeconds, view)) moving = true;
     });
@@ -124,7 +128,9 @@ class StarshipCatchAssembly implements Assembly {
   }
 
   labelAnchors(): ReadonlyMap<PartId, Object3D> {
-    return new Map(PART_IDS.map((id) => [id, this.anchors.get(id) ?? this.root]));
+    return new Map(
+      PART_IDS.map((id) => [id, this.edges.anchors.get(id) ?? this.anchors.get(id) ?? this.root]),
+    );
   }
 
   anchor(id: AnchorId): Object3D {

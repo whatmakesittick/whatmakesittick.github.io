@@ -40,7 +40,8 @@ const DETAIL = {
   zone: 3,
 } as const;
 const ROUGH = { base: 0.34, ring: 0.1, streak: 0.12, grain: 0.04, weld: 0.16 } as const;
-const TONE = { width: 32, height: 256, ring: 0.1, warm: 0.04 } as const;
+const TONE = { width: 64, height: 256, ring: 0.1, warm: 0.04 } as const;
+const SOOT: readonly [number, number, number] = [0.16, 0.13, 0.11];
 const HEAT: readonly (readonly [number, number, number])[] = [
   [1, 1, 1],
   [0.93, 0.84, 0.62],
@@ -49,15 +50,15 @@ const HEAT: readonly (readonly [number, number, number])[] = [
   [0.3, 0.42, 0.64],
 ];
 const STEEL = {
-  metalness: 0.72,
-  reflection: 1,
+  metalness: 0.82,
+  reflection: 1.1,
   normal: 0.6,
 } as const;
 export const MACHINED: MeshStandardMaterialParameters = {
-  color: '#ffffff',
-  metalness: 0.5,
-  roughness: 0.2,
-  envMapIntensity: 1.3,
+  color: '#aeb2b6',
+  metalness: 0.85,
+  roughness: 0.3,
+  envMapIntensity: 1.2,
 };
 export const PAD: MeshStandardMaterialParameters = {
   color: '#151618',
@@ -151,7 +152,19 @@ export function heatTint(level: number): readonly [number, number, number] {
   return [mix(0), mix(1), mix(2)];
 }
 
-export function tonePixels(height: number, heat: HeatAt, seed: number): Uint8Array {
+const noSoot: HeatAt = () => 0;
+
+function sooted(tint: readonly [number, number, number], level: number) {
+  const share = clamp(level, 0, 1);
+  return tint.map((channel, index) => channel * (1 - share) + SOOT[index] * share);
+}
+
+export function tonePixels(
+  height: number,
+  heat: HeatAt,
+  seed: number,
+  soot: HeatAt = noSoot,
+): Uint8Array {
   const pixels = new Uint8Array(TONE.width * TONE.height * CHANNELS);
   for (let row = 0; row < TONE.height; row += 1) {
     const y = ((row + 1 / 2) / TONE.height) * height;
@@ -159,7 +172,8 @@ export function tonePixels(height: number, heat: HeatAt, seed: number): Uint8Arr
     const tone = 1 - TONE.ring * hash(ring);
     const warm = (hash(ring + seed) - 1 / 2) * TONE.warm;
     for (let column = 0; column < TONE.width; column += 1) {
-      const [red, green, blue] = heatTint(heat(((column + 1 / 2) / TONE.width) * FULL_TURN, y));
+      const azimuth = ((column + 1 / 2) / TONE.width) * FULL_TURN;
+      const [red, green, blue] = sooted(heatTint(heat(azimuth, y)), soot(azimuth, y));
       const index = (row * TONE.width + column) * CHANNELS;
       pixels[index] = clamp(red * (tone + warm), 0, 1) * BYTE;
       pixels[index + 1] = clamp(green * tone, 0, 1) * BYTE;
@@ -179,8 +193,14 @@ export function steelMaps(context: PartContext): SteelMaps {
   };
 }
 
-export function toneMap(context: PartContext, height: number, heat: HeatAt, seed: number) {
-  const pixels = tonePixels(height, heat, seed);
+export function toneMap(
+  context: PartContext,
+  height: number,
+  heat: HeatAt,
+  seed: number,
+  soot?: HeatAt,
+) {
+  const pixels = tonePixels(height, heat, seed, soot);
   const size = [TONE.width, TONE.height] as const;
   const texture = dataTexture(pixels, size, [1, 1 / height], ClampToEdgeWrapping);
   texture.colorSpace = SRGBColorSpace;
