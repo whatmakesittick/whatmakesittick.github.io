@@ -20,14 +20,35 @@ function opposite([x, , z]: Point, lift: number): Point {
   return [-x, lift, -z];
 }
 
+interface SchemeLook {
+  readonly key: number;
+  readonly fill: Omit<LightSetting, 'direction'>;
+  readonly rim: Omit<LightSetting, 'direction'>;
+}
+
+const FILL_LIFT = 1.6;
+const RIM_LIFT = 0.35;
+
+const LOOKS: Readonly<Record<Scheme, SchemeLook>> = {
+  dark: {
+    key: 3.2,
+    fill: { color: '#9db8e8', intensity: 1.1 },
+    rim: { color: '#c4d8ff', intensity: 1.4 },
+  },
+  light: {
+    key: 3.0,
+    fill: { color: '#d4e3f5', intensity: 0.9 },
+    rim: { color: '#eef4ff', intensity: 0.6 },
+  },
+};
+
 function schemeLights(scheme: Scheme): Readonly<Record<LightName, LightSetting>> {
   const sun = sunDirection(SUN_POSITIONS[scheme]);
-  const tone = SCHEME_COLORS[scheme];
-  const dark = scheme === 'dark';
+  const look = LOOKS[scheme];
   return {
-    key: { color: tone.sun, intensity: dark ? 3.2 : 3.0, direction: sun },
-    fill: { color: tone.skyZenith, intensity: dark ? 0.35 : 0.6, direction: opposite(sun, 0.8) },
-    rim: { color: tone.skyHorizon, intensity: dark ? 0.9 : 0.5, direction: opposite(sun, 0.25) },
+    key: { color: SCHEME_COLORS[scheme].sun, intensity: look.key, direction: sun },
+    fill: { ...look.fill, direction: opposite(sun, FILL_LIFT) },
+    rim: { ...look.rim, direction: opposite(sun, RIM_LIFT) },
   };
 }
 
