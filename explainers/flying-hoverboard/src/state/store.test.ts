@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest';
+import { PRESET_IDS } from '../ids';
+import { CYCLE_SECONDS } from '../model';
+import { PRESETS } from './presets';
 import { createHoverboardStore } from './store';
+import type { HoverboardStore } from './store';
+
+const NEAR_END_S = CYCLE_SECONDS - 1;
+const FRAME_S = 0.25;
+const MID_CRUISE_S = 30;
+
+function playToEnd(store: HoverboardStore): void {
+  while (store.getState().playing) store.getState().tick(FRAME_S);
+}
 
 describe('hoverboard store', () => {
   it('opens on the board chapter, playing at six seconds', () => {
@@ -54,5 +66,65 @@ describe('hoverboard store', () => {
     store.getState().setBatteryKg(60);
     store.getState().applyPreset('energy');
     expect(store.getState().batteryKg).toBe(60);
+  });
+
+  it('plays the next chapter once the run has ended by itself', () => {
+    const store = createHoverboardStore({ phase: NEAR_END_S });
+    playToEnd(store);
+    expect(store.getState()).toMatchObject({ phase: CYCLE_SECONDS, playing: false });
+    store.getState().applyPreset('lift');
+    expect(store.getState()).toMatchObject({ phase: PRESETS.lift.startAt, playing: true });
+  });
+
+  it('keeps a reader who paused paused in the next chapter', () => {
+    const store = createHoverboardStore({ phase: MID_CRUISE_S });
+    store.getState().togglePlaying();
+    store.getState().applyPreset('lift');
+    expect(store.getState().playing).toBe(false);
+    store.getState().setPhase(CYCLE_SECONDS);
+    store.getState().applyPreset('energy');
+    expect(store.getState().playing).toBe(false);
+  });
+
+  it('never starts a chapter on its own after a pause at mount', () => {
+    const store = createHoverboardStore();
+    store.getState().pause();
+    PRESET_IDS.forEach((id) => {
+      store.getState().applyPreset(id);
+      expect(store.getState()).toMatchObject({ preset: id, playing: false });
+    });
+  });
+
+  it('rests a chapter that opens without playing on its still frame', () => {
+    const store = createHoverboardStore();
+    store.getState().pause();
+    store.getState().applyPreset('moving');
+    expect(store.getState().phase).toBe(19.5);
+    store.getState().applyPreset('failure');
+    expect(store.getState().phase).toBe(13);
+    store.getState().applyPreset('lift');
+    expect(store.getState().phase).toBe(PRESETS.lift.startAt);
+  });
+
+  it('opens a playing chapter at its start', () => {
+    const store = createHoverboardStore();
+    store.getState().applyPreset('moving');
+    expect(store.getState()).toMatchObject({ phase: PRESETS.moving.startAt, playing: true });
+  });
+
+  it('moves to the still frame when playback stops as the chapter opens', () => {
+    const store = createHoverboardStore();
+    store.getState().applyPreset('failure');
+    store.getState().pause();
+    expect(store.getState()).toMatchObject({ phase: PRESETS.failure.stillAt, playing: false });
+  });
+
+  it('keeps the phase when the reader pauses inside a chapter', () => {
+    const store = createHoverboardStore();
+    store.getState().applyPreset('moving');
+    store.getState().tick(FRAME_S);
+    const { phase } = store.getState();
+    store.getState().pause();
+    expect(store.getState()).toMatchObject({ phase, playing: false });
   });
 });

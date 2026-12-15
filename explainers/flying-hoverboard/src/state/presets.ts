@@ -12,6 +12,7 @@ export type ChapterView = Omit<ViewOptions, 'labels'>;
 export interface Preset extends ScenePreset<PartId, CameraView> {
   view: ChapterView;
   motors: MotorsChoice;
+  stillAt: number;
 }
 
 export const DEFAULT_VIEW: ViewOptions = {
@@ -38,6 +39,12 @@ const CHAPTER_START_S: Readonly<Record<PresetId, number>> = {
   failure: 9.5,
 };
 
+const CHAPTER_STILL_S: Readonly<Record<PresetId, number>> = {
+  ...CHAPTER_START_S,
+  moving: 19.5,
+  failure: 13,
+};
+
 const MOTOR_GROUPS: readonly PartId[] = ['cornerMotors', 'sideMotors', 'centreMotors'];
 
 export const PRESETS: Record<PresetId, Preset> = {
@@ -47,6 +54,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     view: { airflow: false, forces: false, centreOfMass: false },
     motors: 'all',
     startAt: CHAPTER_START_S.board,
+    stillAt: CHAPTER_STILL_S.board,
     labels: ['deck', 'lightRim', 'bindings', 'battery', ...MOTOR_GROUPS, 'rider'],
     highlight: ['deck', 'lightRim', 'bindings', 'battery', ...MOTOR_GROUPS, 'propellers', 'rider'],
   },
@@ -56,6 +64,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     view: { airflow: true, forces: true, centreOfMass: false },
     motors: 'all',
     startAt: CHAPTER_START_S.lift,
+    stillAt: CHAPTER_STILL_S.lift,
     labels: ['propellers', 'wake', 'forceArrows', 'takeOffPad'],
     highlight: ['propellers', 'wake', 'forceArrows', ...MOTOR_GROUPS],
   },
@@ -65,6 +74,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     view: { airflow: false, forces: true, centreOfMass: true },
     motors: 'all',
     startAt: CHAPTER_START_S.balance,
+    stillAt: CHAPTER_STILL_S.balance,
     labels: ['sideMotors', 'controllers', 'centreOfMass', 'rider', 'bindings'],
     highlight: ['sideMotors', 'controllers', 'centreOfMass', 'propellers', 'rider'],
   },
@@ -74,6 +84,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     view: { airflow: false, forces: true, centreOfMass: false },
     motors: 'all',
     startAt: CHAPTER_START_S.moving,
+    stillAt: CHAPTER_STILL_S.moving,
     labels: ['forceArrows', 'wake', 'landingPlatform', 'gorge'],
     highlight: ['forceArrows', 'wake', 'deck', 'propellers', 'rider'],
   },
@@ -83,6 +94,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     view: { airflow: true, forces: false, centreOfMass: false },
     motors: 'all',
     startAt: CHAPTER_START_S.energy,
+    stillAt: CHAPTER_STILL_S.energy,
     labels: ['propellers', 'battery', 'controllers', 'wake'],
     highlight: ['propellers', 'battery', 'controllers'],
   },
@@ -92,6 +104,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     view: { airflow: false, forces: true, centreOfMass: false },
     motors: 'oneOut',
     startAt: CHAPTER_START_S.failure,
+    stillAt: CHAPTER_STILL_S.failure,
     labels: ['stoppedMotor', ...MOTOR_GROUPS, 'forceArrows'],
     highlight: ['stoppedMotor', ...MOTOR_GROUPS, 'propellers', 'forceArrows'],
   },

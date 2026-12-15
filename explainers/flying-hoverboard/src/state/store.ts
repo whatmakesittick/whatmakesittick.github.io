@@ -36,11 +36,42 @@ function presetFields(preset: Preset, state: HoverboardFields): Partial<Hoverboa
   return { ...CHAPTER_CONTROL_DEFAULTS, motors: preset.motors };
 }
 
+function isOpening({ playing, phase, preset }: HoverboardStoreState): boolean {
+  return playing && phase === PRESETS[preset].startAt;
+}
+
+function restOnStill(state: HoverboardStoreState): void {
+  const { stillAt } = PRESETS[state.preset];
+  if (!state.playing && state.phase !== stillAt) state.setPhase(stillAt);
+}
+
+function followChapters(store: HoverboardStore): HoverboardStore {
+  const { tick, applyPreset, pause } = store.getState();
+  const current = () => store.getState();
+  store.setState({
+    tick: (deltaSeconds) => {
+      const wasPlaying = current().playing;
+      tick(deltaSeconds);
+      if (wasPlaying && !current().playing) store.setState({ pausedByPreset: true });
+    },
+    applyPreset: (id) => {
+      applyPreset(id);
+      restOnStill(current());
+    },
+    pause: () => {
+      const opening = isOpening(current());
+      pause();
+      if (opening) restOnStill(current());
+    },
+  });
+  return store;
+}
+
 export function createHoverboardStore(
   overrides: Partial<HoverboardStoreState> = {},
   timeline: Timeline = HOVERBOARD_TIMELINE,
 ): HoverboardStore {
-  return createExplainerStore<HoverboardFields & HoverboardOwnActions, Preset>(
+  const store = createExplainerStore<HoverboardFields & HoverboardOwnActions, Preset>(
     {
       timeline,
       presets: PRESETS,
@@ -57,4 +88,5 @@ export function createHoverboardStore(
     },
     { phase: START.startAt ?? 0, ...overrides },
   );
+  return followChapters(store);
 }

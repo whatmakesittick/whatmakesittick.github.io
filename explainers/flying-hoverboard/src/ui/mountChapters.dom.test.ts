@@ -3,7 +3,7 @@ import { mountActions } from '@core/ui/actions';
 import { MOMENTS } from '../model';
 import { createHoverboardStore } from '../state';
 import type { HoverboardStore } from '../state';
-import { CHAPTER_ACTIONS, MOTORS_REPLAY_S } from './actions';
+import { CHAPTER_ACTIONS, MOTORS_REPLAY_S, MOTOR_STOP_WINDOW } from './actions';
 import { mountHoverboardUi } from './mountChapters';
 import { TEST_LOCALE, initTestLocale, isFilled } from './testing';
 import PAGE from '../../chapters.html?raw';
@@ -125,7 +125,10 @@ describe('chapter widgets', () => {
     store.getState().setPhase(HOVER_S);
     expect([readout('failureBusiest'), readout('failurePower')]).not.toEqual(all);
     click('moment', 'motorStops');
-    expect(store.getState()).toMatchObject({ phase: MOMENTS.motorStops, playing: false });
+    expect(store.getState()).toMatchObject({ phase: MOTOR_STOP_WINDOW.start, playing: true });
+    expect(document.querySelector('[data-value="motorStops"]')?.getAttribute('aria-pressed')).toBe(
+      'true',
+    );
   });
 
   it('marks the pressed chips', () => {

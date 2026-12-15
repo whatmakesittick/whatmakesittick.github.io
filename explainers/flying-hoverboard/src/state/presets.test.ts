@@ -9,7 +9,13 @@ describe('presets', () => {
     PRESET_IDS.forEach((id) => {
       expect(PRESETS[id].startAt).toBeGreaterThanOrEqual(0);
       expect(PRESETS[id].startAt).toBeLessThan(CYCLE_SECONDS);
+      expect(PRESETS[id].stillAt).toBeGreaterThanOrEqual(0);
+      expect(PRESETS[id].stillAt).toBeLessThanOrEqual(CYCLE_SECONDS);
     });
+  });
+
+  it('rests the moving and failure chapters on their subject', () => {
+    expect([PRESETS.moving.stillAt, PRESETS.failure.stillAt]).toEqual([19.5, 13]);
   });
 
   it('labels and highlights only known parts', () => {
