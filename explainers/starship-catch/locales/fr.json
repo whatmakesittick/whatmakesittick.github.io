@@ -1,0 +1,285 @@
+{
+  "meta": {
+    "title": "Comment une tour rattrape une fusée",
+    "eyebrow": "Capture du Starship",
+    "tagline": "Les bras de la tour n’attrapent jamais une fusée en pleine chute. Le propulseur du Starship ralentit d’abord jusqu’à l’allure d’un piéton, puis les bras se referment pour porter son poids.",
+    "description": "En 3D, le propulseur et le vaisseau du Starship regagnent la tour de Starbase : la chute, le freinage, les bras qui se ferment et le poids qu’ils portent.",
+    "summary": "La chute depuis près de 100 km, un freinage d’atterrissage qui passe de 13 moteurs à 5, puis à 3, les bras qui se referment, le poids qu’ils portent et la bascule du vaisseau.",
+    "socialAlt": "Un propulseur de fusée en acier suspendu entre les deux bras d’une haute tour sombre en treillis, sur la côte du Texas, à côté du titre « Comment une tour rattrape une fusée »"
+  },
+  "stage": {
+    "label": "Modèle interactif de la capture d’une fusée",
+    "gauge": "Descente en direct"
+  },
+  "timeline": {
+    "label": "Temps depuis le décollage",
+    "phases": "Aller à une étape de la descente",
+    "speed": "Vitesse de lecture",
+    "value": "T+{{clock}}",
+    "during": "T+{{clock}}, {{phase}}",
+    "clockMinutes": "{{minutes}} min {{seconds}} s",
+    "clockHours": "{{hours}} h {{minutes}} min {{seconds}} s",
+    "speedValue": "×{{factor}}",
+    "speedDescribe": "{{factor}} fois la vitesse réelle",
+    "phase": {
+      "fall": "Chute",
+      "brake": "Freinage",
+      "trim": "Ajustement",
+      "steer": "Guidage",
+      "close": "Capture du propulseur",
+      "hang": "Suspendu",
+      "orbit": "En orbite",
+      "bellyFlop": "Chute à plat",
+      "flip": "Bascule",
+      "approach": "Approche",
+      "shipClose": "Capture du vaisseau",
+      "shipHang": "Vaisseau suspendu"
+    },
+    "jump": {
+      "fall": "Aller à la chute",
+      "brake": "Aller au freinage brutal",
+      "trim": "Aller à l’ajustement de trajectoire sur cinq moteurs",
+      "steer": "Aller au guidage entre les bras",
+      "close": "Aller à la capture du propulseur",
+      "hang": "Aller au moment où le propulseur est suspendu aux bras",
+      "orbit": "Aller aux heures en orbite",
+      "bellyFlop": "Aller à la chute à plat",
+      "flip": "Aller à la bascule",
+      "approach": "Aller à l’approche entre les bras",
+      "shipClose": "Aller à la capture du vaisseau",
+      "shipHang": "Aller au moment où le vaisseau est suspendu aux bras"
+    },
+    "detail": {
+      "fall": "moteurs éteints, l’air ralentit le propulseur d’environ 4 400 à 1 200 km/h",
+      "brake": "13 moteurs se rallument et freinent brutalement",
+      "trim": "5 moteurs affinent la trajectoire",
+      "steer": "les 3 moteurs du centre guident le propulseur entre les bras ouverts",
+      "close": "les bras se referment et le propulseur vient se poser dessus",
+      "hang": "le propulseur est suspendu par ses deux points de capture, moteurs éteints",
+      "orbit": "les bras se rouvrent et attendent pendant que le vaisseau tourne autour de la Terre",
+      "bellyFlop": "le vaisseau tombe à plat, ventre vers le sol, à environ 340 km/h",
+      "flip": "3 moteurs s’allument et redressent le vaisseau à la verticale",
+      "approach": "2 moteurs amènent le vaisseau entre les bras",
+      "shipClose": "le vaisseau ralentit jusqu’à presque s’immobiliser en l’air et passe à 1 moteur pendant que les bras se referment",
+      "shipHang": "le vaisseau est suspendu par ses deux points d’accroche, moteurs éteints"
+    },
+    "moment": {
+      "relight": "Rallumage",
+      "fiveEngines": "Passage à 5 moteurs",
+      "threeEngines": "Passage à 3 moteurs",
+      "armsClose": "Fermeture des bras",
+      "caught": "Propulseur capturé",
+      "flipStart": "Début de la bascule",
+      "upright": "À la verticale",
+      "twoEngines": "Passage à 2 moteurs",
+      "shipArmsClose": "Fermeture des bras sur le vaisseau",
+      "shipCaught": "Vaisseau capturé"
+    }
+  },
+  "controls": {
+    "label": "Commandes du modèle",
+    "vehicle": "Propulseur ou vaisseau",
+    "vehicleOptions": {
+      "booster": "Propulseur",
+      "ship": "Vaisseau"
+    },
+    "engineOptions": {
+      "13": "13 moteurs",
+      "5": "5 moteurs",
+      "3": "3 moteurs"
+    },
+    "framingOptions": {
+      "plume": "Flamme vue d’en haut",
+      "bay": "Moteurs vus d’en bas"
+    },
+    "groups": {
+      "vehicle": "Suivre le propulseur ou le vaisseau",
+      "moment": "Aller à un moment",
+      "engines": "Nombre de moteurs",
+      "framing": "Angle de vue"
+    },
+    "views": {
+      "forces": {
+        "name": "Forces",
+        "short": "Forces",
+        "hint": "Afficher les forces (F)"
+      },
+      "path": {
+        "name": "Trajectoire",
+        "short": "Trajectoire",
+        "hint": "Afficher la trajectoire (P)"
+      },
+      "arms": {
+        "name": "Bras de capture",
+        "short": "Bras",
+        "hint": "Estomper la tour pour voir les bras (A)"
+      },
+      "labels": {
+        "name": "Étiquettes",
+        "short": "Étiquettes",
+        "hint": "Afficher le nom des pièces (L)"
+      }
+    }
+  },
+  "readouts": {
+    "height": "Au-dessus des bras",
+    "speed": "Vitesse",
+    "engines": "Moteurs allumés",
+    "toCatch": "Avant la capture",
+    "load": "Charge estimée par bras",
+    "inOrbit": "En orbite",
+    "caught": "Capturé"
+  },
+  "gauge": {
+    "engineMap": "Moteurs, vus d’en bas",
+    "shipEngineMap": "Moteurs atmosphériques, vus d’en bas",
+    "engineMapLabel": "{{count}} moteurs allumés sur {{total}}, vus d’en bas",
+    "shipEngineMapLabel": "{{count}} moteurs atmosphériques allumés sur {{total}}, vus d’en bas"
+  },
+  "units": {
+    "metres": "{{value}} m",
+    "kilometres": "{{value}} km",
+    "kmh": "{{value}} km/h",
+    "seconds": "{{value}} s",
+    "hoursMinutes": "{{hours}} h {{minutes}} min",
+    "enginesOf": "{{count}} sur {{total}}",
+    "seaLevelOf": "{{count}} sur {{total}} atmosphériques",
+    "tonnes": "{{value}} t",
+    "tonnesRange": "{{low}} à {{high}} t",
+    "meganewtons": "{{value}} MN",
+    "gees": "{{value}} g",
+    "timesWeight": "{{low}} à {{high}} fois",
+    "whales": "{{value}} baleine bleue"
+  },
+  "chapters": {
+    "why": {
+      "tower": "Hauteur de la tour",
+      "towerValue": "environ 146 m, plus un paratonnerre de 3 m",
+      "legs": "Pieds d’atterrissage de Falcon 9",
+      "legsValue": "quatre, sur environ 18 m de large",
+      "saved": "Masse économisée sans pieds",
+      "savedValue": "24 à 36 t, selon l’estimation d’un ingénieur"
+    },
+    "fall": {
+      "height": "Hauteur au-dessus des bras",
+      "speed": "Vitesse",
+      "braking": "Freinage actuel",
+      "peak": "Point culminant",
+      "peakValue": "environ 96 km, vol 5",
+      "fastest": "Vitesse de chute maximale",
+      "fastestValue": "environ 4 400 km/h",
+      "average": "Freinage par l’air",
+      "averageValue": "environ 3,4 g en moyenne, moteurs éteints"
+    },
+    "burn": {
+      "thrust": "Poussée à pleine puissance",
+      "ratio": "Poussée rapportée au poids du propulseur",
+      "steps": "Moteurs du freinage d’atterrissage",
+      "stepsValue": "13, puis 5, puis 3",
+      "relight": "Du rallumage à la capture",
+      "relightValue": "environ 25 s",
+      "raptor": "Un moteur Raptor",
+      "raptorValue": "environ 250 t de poussée"
+    },
+    "arms": {
+      "drive": "Motorisation des bras",
+      "driveValue": "électrique, contre hydraulique au Pad 1",
+      "shorter": "Longueur des bras",
+      "shorterValue": "environ 10 m de moins que les premiers bras du Pad 1",
+      "lift": "Le chariot peut soulever",
+      "liftValue": "environ 635 t",
+      "model": "Les bras du modèle",
+      "modelValue": "26 m de long, ouverture de 35 degrés, fermeture en 2,5 s"
+    },
+    "weight": {
+      "mass": "Masse du propulseur à la capture",
+      "each": "Sur chaque point de capture",
+      "force": "Force correspondante",
+      "whales": "En baleines bleues",
+      "estimate": "Propulseur suspendu, immobile",
+      "estimateValue": "à peu près 100 à 175 t sur chaque point de capture",
+      "ship": "Vaisseau suspendu, immobile",
+      "shipValue": "environ 43 à 66 t sur chaque point d’accroche"
+    },
+    "ship": {
+      "burn": "Freinage d’atterrissage",
+      "burnValue": "environ 18 s : 3 moteurs, puis 2, puis 1",
+      "flop": "Vitesse en chute à plat",
+      "flopValue": "environ 340 km/h, vaisseau du vol 5",
+      "first": "Premier vaisseau capturé",
+      "firstValue": "vol 15, 14 novembre 2026",
+      "next": "Deuxième tentative de double capture",
+      "nextValue": "vol 16, au plus tôt le 20 décembre 2026"
+    }
+  },
+  "parts": {
+    "booster": "Propulseur Super Heavy",
+    "gridFins": "Grilles de guidage",
+    "boosterCatchPoints": "Points de capture",
+    "boosterEngines": "Moteurs",
+    "ship": "Vaisseau",
+    "shipFlaps": "Volets",
+    "heatShield": "Bouclier thermique",
+    "shipCatchPoints": "Points d’accroche",
+    "shipEngines": "Moteurs atmosphériques",
+    "tower": "Tour",
+    "carriage": "Chariot",
+    "arms": "Bras de capture",
+    "catchBeams": "Rails de réception",
+    "launchMount": "Table de lancement",
+    "plume": "Flamme des moteurs",
+    "forceArrows": "Flèches des forces",
+    "path": "Trajectoire",
+    "site": "Starbase"
+  },
+  "sections": {
+    "why": {
+      "title": "Pourquoi rattraper une fusée ?",
+      "p1": "Quand on vous dit qu’une tour rattrape une fusée, vous imaginez peut-être des bras qui happent l’engin en pleine chute. Il n’en est rien. La fusée freine d’elle-même, d’abord grâce à l’air, puis avec ses moteurs, jusqu’à venir se glisser au pas entre deux <strong>bras de capture</strong> grands ouverts. Alors seulement, les bras se referment. Ils n’arrêtent pas une chute : ils se contentent de porter une fusée qui s’est déjà arrêtée toute seule.",
+      "p2": "La fusée dont il est question ici est le Starship de SpaceX, qui se compose de deux parties. En bas, le <strong>propulseur Super Heavy</strong>, haut d’environ 72 m ; au-dessus, le vaisseau, qui mesure environ 52 m. Tous deux font 9 m de diamètre et doivent revenir à Starbase, le site de SpaceX sur la côte du Texas, pour être rattrapés par la <strong>tour</strong> d’où ils ont décollé. Le propulseur est suspendu aux bras par ses <strong>grilles de guidage</strong>, des panneaux en treillis fixés près de son sommet.",
+      "p3": "Pourquoi ne pas se poser sur des pieds ? C’est ce que fait Falcon 9, une fusée de SpaceX plus petite que le Starship : quatre pieds se déplient de ses flancs et s’écartent sur environ 18 m. Mais des pieds, c’est lourd, et la fusée doit les emporter jusqu’en haut avant de les redescendre. Un ingénieur a estimé que ceux d’un propulseur de ce gabarit pèseraient de 24 à 36 tonnes. Autre avantage : sans pieds, les bras peuvent reposer le propulseur directement sur la <strong>table de lancement</strong>, le socle d’où il décolle.",
+      "p4": "Cette tour se dresse sur le Pad 2, l’un des deux pas de tir de Starbase. Haute d’environ 146 m, elle fait 1,6 fois la hauteur de la statue de la Liberté. Les bras sont suspendus à un <strong>chariot</strong> qui monte et descend le long de sa face avant. D’octobre 2024 à mars 2025, la tour du Pad 1, le plus ancien des deux, a rattrapé trois propulseurs, tous de la première version. Celui de cette page appartient à la troisième, la V3, dont les nouvelles grilles ont été conçues pour la capture.",
+      "p5": "Le vol 15, en novembre 2026, était le premier à prévoir la capture des deux parties de la fusée. Son vaisseau est devenu le tout premier à être rattrapé, mais son propulseur, qui manquait de carburant sur le chemin du retour, a été envoyé se poser en mer. Le vol 16, prévu au plus tôt le 20 décembre 2026, est la deuxième tentative. Cette page montre comment fonctionne une capture, pas comment s’est déroulé tel ou tel vol. Le curseur du temps couvre deux captures : celle du propulseur d’abord, puis celle du vaisseau, environ 22 heures et demie après le lancement."
+    },
+    "fall": {
+      "title": "L’air fait l’essentiel du freinage",
+      "p1": "Un peu plus de deux minutes après le décollage, le vaisseau se sépare et continue vers l’orbite. Le propulseur, lui, se retourne et rallume ses moteurs pour repartir vers la côte : c’est la manœuvre de retour, que l’on appelle « boostback ». Puis il poursuit son ascension sur sa lancée, moteurs coupés. Lors du vol 5, il est ainsi monté jusqu’à environ 96 km avant de commencer à retomber.",
+      "p2": "Dans un premier temps, la trajectoire du propulseur s’achève dans le golfe du Mexique, juste au large de la côte. Il ne met le cap sur la tour qu’après avoir reçu le feu vert. Pour le vol 5, SpaceX avait expliqué que des milliers de vérifications devaient être concluantes, sur le propulseur comme sur la tour. Le directeur de vol, qui dirige la mission depuis le sol, devait aussi envoyer un ordre avant la fin de la manœuvre de retour. Sans ce feu vert, le propulseur poursuit sa route vers la mer et s’y pose en douceur.",
+      "p3": "En retombant dans un air de plus en plus dense, le propulseur atteint environ 4 400 km/h vers 23 km d’altitude. À partir de là, c’est l’air qui freine cette masse d’acier en pleine chute. Pendant une vingtaine de secondes, il lui impose une décélération d’environ 3,4 g en moyenne. Un g, c’est la pesanteur que vous ressentez quand vous êtes debout, immobile. Avant même l’allumage du premier moteur, l’air à lui seul a ramené la vitesse à environ 1 200 km/h.",
+      "p4": "Moteurs éteints, le propulseur se dirige grâce à trois <strong>grilles de guidage</strong> placées près de son sommet. Chacune est un treillis d’alvéoles carrées et profondes, comme une gaufre, qui fait saillie dans le flux d’air. En inclinant ses grilles, le propulseur modifie la façon dont l’air appuie sur lui et peut ainsi viser sa base. La <strong>trajectoire</strong> montre où il va, et les <strong>flèches des forces</strong> montrent l’air à l’œuvre.",
+      "p5": "Le modèle reprend les vitesses du vol 5, qui utilisait un propulseur plus ancien, et le minutage prévu par SpaceX pour le vol 16. Deux passionnés ont relevé ces vitesses seconde par seconde sur la retransmission de SpaceX. Comme celle-ci n’affichait l’altitude qu’en kilomètres entiers, les hauteurs que vous voyez sont celles du modèle, qui ne s’en écartent jamais de plus d’un kilomètre environ. Il en va de même pour la trajectoire inclinée : elle démarre à environ 10 km au large, au-dessus du golfe, descend avec une inclinaison allant jusqu’à 30 degrés par rapport à la verticale, puis se redresse avant l’allumage des moteurs."
+    },
+    "burn": {
+      "title": "Le freinage d’atterrissage : 13, puis 5, puis 3",
+      "p1": "Environ 25 secondes avant la capture, le propulseur rallume ses moteurs pour le freinage d’atterrissage. Sa base porte 33 moteurs Raptor répartis en trois cercles : 3 au centre, 10 autour et 20 sur le pourtour. Les 13 moteurs intérieurs s’allument, et le propulseur freine brutalement. Les boutons ci-dessous vous permettent de regarder la <strong>flamme des moteurs</strong> d’en haut, ou les moteurs allumés vus d’en bas.",
+      "p2": "Lors du vol 5, le propulseur est passé d’environ 1 200 km/h à quelque 250 km/h en 6 secondes environ. Sa décélération est montée jusqu’à 5 g environ, puis il est descendu d’un coup à 3 moteurs. Ce propulseur plus récent, lui, procède en deux temps : de 13 moteurs à 5, puis aux 3 du centre. Pourquoi se priver de toute cette poussée ?",
+      "p3": "Parce qu’il en a bien plus qu’il ne lui en faut. Chaque moteur fournit environ 250 tonnes de poussée. SpaceX n’a pas publié la masse d’un propulseur sur le chemin du retour, mais les estimations ne la situent qu’entre 200 et 344 tonnes environ. Treize moteurs poussent donc environ 9 à 16 fois son poids : idéal pour freiner brutalement, bien trop pour s’arrêter en douceur.",
+      "p4": "Essayez les boutons des moteurs : même 3 moteurs à pleine puissance poussent environ deux à quatre fois le poids du propulseur, si bien qu’ils fonctionnent en dessous de leur puissance maximale. Moins il y a de moteurs, plus le contrôle est fin, et SpaceX indique que les 5 moteurs servent à affiner la trajectoire. Les valeurs affichées donnent la poussée en méganewtons (MN) : un méganewton correspond à peu près au poids de 100 tonnes.",
+      "p5": "Les 13 moteurs intérieurs peuvent pivoter pour orienter la poussée, et les 3 derniers font glisser le propulseur de côté, entre les bras ouverts. Les <strong>flèches des forces</strong> montrent les moteurs et l’air qui poussent vers le haut, contre le poids du propulseur. Le plan de vol de SpaceX donne l’heure du freinage et celle de la capture, mais pas celle de chaque étape : c’est donc le modèle qui les fixe. Il allume les moteurs 26 secondes avant la capture, comme lors du vol 5, passe à 5 moteurs à 20 secondes de la fin, puis à 3 quand il en reste 15. Le choix des 5 moteurs qui restent allumés lui revient aussi. Pour découvrir ce qui se passe à l’intérieur d’un Raptor, ouvrez « Comment fonctionne un moteur-fusée » sur ce site."
+    },
+    "arms": {
+      "title": "Deux bras sur un même chariot",
+      "p1": "Les deux <strong>bras de capture</strong> sont suspendus à un même <strong>chariot</strong>, qui monte et descend sur des rails le long de la face avant de la <strong>tour</strong>. Un gros treuil, comme ceux des plateformes de forage, le hisse au bout d’un câble d’acier. Les bras ont hérité du surnom de « baguettes » (chopsticks en anglais), et la tour tout entière de celui de « Mechazilla ».",
+      "p2": "Comparés aux bras qui ont rattrapé les premiers propulseurs au Pad 1, ceux-ci sont plus courts d’environ 10 m et plus rigides : ils peuvent donc bouger plus vite et suivre la fusée de plus près. Et là où les bras du Pad 1 fonctionnaient à l’hydraulique, ceux-ci s’ouvrent et se ferment grâce à des moteurs électriques. Selon SpaceX, ce changement les rend plus rapides et plus fiables, avec des systèmes de secours en cas de panne.",
+      "p3": "Sur le dessus de chaque bras court un <strong>rail de réception</strong>, une poutre sur laquelle la fusée vient se poser. Selon la presse spécialisée, chaque rail porte un patin coulissant, et un poussoir sort à l’extrémité de chaque bras. Ensemble, ils ramènent doucement la fusée au centre, entre les deux bras.",
+      "p4": "Les bras attendent grands ouverts pendant que le propulseur vient se glisser entre eux. Ils ne se referment que dans les toutes dernières secondes, quand le propulseur ne va plus qu’au pas, à quelques km/h. La tour, elle aussi, fait d’abord ses propres vérifications : lors du vol 6, ses contrôles automatiques ont annulé la capture, et le propulseur a amerri à la place.",
+      "p5": "SpaceX n’a publié les dimensions ni des bras, ni des grilles, ni des points de capture : le modèle a donc choisi les siennes. Ses bras mesurent 26 m de long, s’ouvrent de 35 degrés et se referment en 2,5 secondes. Le glissement d’environ 55 m sur le côté, pour venir entre les bras, est lui aussi un choix du modèle, tout comme l’éclairage et la côte simplifiée autour de la tour. Dans ce chapitre, la tour s’estompe pour laisser voir ce qui bouge."
+    },
+    "weight": {
+      "title": "Où se répartit le poids",
+      "p1": "Une fois les bras refermés, le propulseur est suspendu par deux <strong>points de capture</strong> intégrés à ses <strong>grilles de guidage</strong>. Vues d’en haut, les trois grilles dessinent un T : deux font face aux bras, et la troisième pointe à l’opposé de la tour. Ce sont donc deux grilles qui portent tout le poids. Les propulseurs plus anciens, eux, étaient suspendus par des ergots distincts, placés sous leurs grilles.",
+      "p2": "SpaceX a agrandi les nouvelles grilles de 50 % et les a nettement renforcées. Les pièces qui les tiennent et les font pivoter ont été déplacées à l’intérieur du réservoir principal de carburant. Quel poids ces deux grilles portent-elles ? SpaceX n’a pas dit combien pèse le propulseur à son retour. Les estimations vont d’environ 200 tonnes, presque à vide, à environ 344 tonnes s’il lui reste du carburant. Une fois réparti sur deux points, ce poids représente à peu près 100 à 175 tonnes sur chacun.",
+      "p3": "C’est à peu près comme si une grande baleine bleue pendait à chaque grille. Déplacez le curseur pour donner au propulseur une autre masse. Chaque point de capture en supporte la moitié, et les valeurs affichées donnent cette charge en tonnes, la force correspondante en méganewtons, et son équivalent en baleines bleues.",
+      "p4": "Ces chiffres sont une estimation propre à cette page, pour un propulseur suspendu et immobile, et non une mesure. Au moment même de la capture s’y ajoute un bref pic, dont SpaceX n’a pas publié la valeur. Pour donner un ordre de grandeur, le chariot peut soulever environ 635 tonnes, plus que le propulseur et le vaisseau vides réunis. Il a été testé en 2025 avec des sacs remplis d’eau.",
+      "p5": "Les nouveaux points de capture sont conçus pour supporter cette charge, mais aucun propulseur n’y avait encore été suspendu avant le vol 16 : celui du vol 15 n’est jamais revenu jusqu’à la tour. Au Pad 1, les rails sur lesquels se posait le propulseur faisaient office d’amortisseurs ; pour le Pad 2, la façon d’adoucir l’arrêt n’a pas été rendue publique. Dans le modèle, le propulseur s’affaisse d’environ 15 cm en moins d’une seconde, puis se balance doucement."
+    },
+    "ship": {
+      "title": "Rattraper le vaisseau",
+      "p1": "Le vaisseau, lui, poursuit sa route jusqu’en orbite et ne revient que bien plus tard. Lors du vol 15, il a fait environ 14 fois le tour de la Terre avant d’être rattrapé, quelque 22 heures et demie après le lancement. Sur le curseur du temps, ces heures défilent en quelques secondes.",
+      "p2": "Encore faut-il que tout se passe bien jusque-là. Pendant les heures en orbite, les contrôleurs de vol vérifient les moteurs du vaisseau, son alimentation électrique, ses liaisons radio, ses ordinateurs, ses réservoirs et son système de pilotage. Le vaisseau ne met le cap sur la tour que si tout ce dont il a besoin pour la rentrée atmosphérique, le freinage d’atterrissage et la capture est en bon état. Sinon, il peut amerrir dans le Pacifique, près d’Hawaï ou au large du Chili. Et même tard dans la descente, il peut encore être dérouté vers le golfe.",
+      "p3": "Environ 21 heures et demie après le lancement, l’un de ses moteurs s’allume pendant environ 10 secondes. Cette manœuvre de désorbitation infléchit la trajectoire du vaisseau vers le bas, au-dessus du Pacifique, à des milliers de kilomètres de Starbase. Il plonge alors dans l’atmosphère à environ 27 000 km/h, ventre en avant, pour que les tuiles noires de son <strong>bouclier thermique</strong> encaissent la chaleur. Ses <strong>volets</strong> le pilotent ensuite au-dessus du nord du Mexique et du sud du Texas, puis au large, au-dessus du golfe, avant de le ramener vers la tour. Sur la fin, il tombe à plat, ventre vers le sol, à environ 340 km/h, comme un parachutiste en chute libre.",
+      "p4": "Environ 18 secondes avant la capture, le vaisseau allume ses trois <strong>moteurs atmosphériques</strong>, ceux qui sont faits pour l’air dense, et bascule à la verticale en rabattant ses volets. Il passe ensuite à deux moteurs et vient se placer entre les bras ouverts, en ralentissant jusqu’à presque s’immobiliser en l’air. Dans les derniers instants, un seul moteur tourne encore. Les bras se referment vivement sur deux <strong>points d’accroche</strong>, situés juste sous les volets avant du vaisseau. Ce n’est qu’en sentant le contact des bras qu’il coupe son dernier moteur. Estimée de la même façon que pour le propulseur, la charge sur chaque point d’accroche est alors d’environ 43 à 66 tonnes.",
+      "p5": "Le modèle cale chaque étape sur le plan de vol de SpaceX pour le vol 16, et reprend les vitesses du vaisseau du vol 5, qui avait amerri. La hauteur du vaisseau à chaque instant, la durée de la bascule et le moment où les bras commencent à se refermer sont des choix du modèle. Le vol 16 vise à rattraper les deux parties de la fusée lors d’un seul et même vol. Selon SpaceX, ce serait la première récupération complète d’une fusée orbitale."
+    }
+  }
+}

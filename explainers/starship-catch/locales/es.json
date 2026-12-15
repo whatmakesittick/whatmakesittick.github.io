@@ -1,0 +1,285 @@
+{
+  "meta": {
+    "title": "Cómo una torre atrapa un cohete",
+    "eyebrow": "Captura de Starship",
+    "tagline": "Los brazos de una torre nunca agarran un cohete que cae. Primero, el propulsor de Starship frena por sí solo hasta ir a paso de hombre; luego, los brazos se cierran y sostienen su peso.",
+    "description": "Mira en 3D cómo vuelven a la torre de Starbase el propulsor y la nave de Starship: la caída, el encendido de aterrizaje, los brazos y su carga.",
+    "summary": "La caída desde casi 100 km, un encendido de aterrizaje que pasa de 13 motores a 5 y luego a 3, los brazos que se cierran, el peso que sostienen y el giro de la nave.",
+    "socialAlt": "El propulsor de acero de un cohete, colgado entre los dos brazos de una torre de celosía alta y oscura en la costa de Texas, junto al título «Cómo una torre atrapa un cohete»"
+  },
+  "stage": {
+    "label": "Modelo interactivo de la captura de un cohete",
+    "gauge": "Descenso en tiempo real"
+  },
+  "timeline": {
+    "label": "Tiempo desde el despegue",
+    "phases": "Saltar a una fase del descenso",
+    "speed": "Reproducción",
+    "value": "T+{{clock}}",
+    "during": "T+{{clock}}, {{phase}}",
+    "clockMinutes": "{{minutes}} min {{seconds}} s",
+    "clockHours": "{{hours}} h {{minutes}} min {{seconds}} s",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}} veces la velocidad real",
+    "phase": {
+      "fall": "Caída",
+      "brake": "Frenado",
+      "trim": "Ajuste fino",
+      "steer": "Hacia la torre",
+      "close": "Propulsor atrapado",
+      "hang": "Propulsor colgado",
+      "orbit": "En órbita",
+      "bellyFlop": "Caída de panza",
+      "flip": "Giro",
+      "approach": "Aproximación",
+      "shipClose": "Nave atrapada",
+      "shipHang": "Nave colgada"
+    },
+    "jump": {
+      "fall": "Saltar a la caída",
+      "brake": "Saltar al frenado fuerte",
+      "trim": "Saltar al ajuste fino con cinco motores",
+      "steer": "Saltar a la entrada entre los brazos",
+      "close": "Saltar a la captura del propulsor",
+      "hang": "Saltar al propulsor colgado",
+      "orbit": "Saltar a las horas en órbita",
+      "bellyFlop": "Saltar a la caída de panza",
+      "flip": "Saltar al giro",
+      "approach": "Saltar a la aproximación entre los brazos",
+      "shipClose": "Saltar a la captura de la nave",
+      "shipHang": "Saltar a la nave colgada"
+    },
+    "detail": {
+      "fall": "con los motores apagados, el aire frena el propulsor de unos 4400 a 1200 km/h",
+      "brake": "13 motores vuelven a encenderse y frenan con fuerza",
+      "trim": "5 motores afinan la trayectoria",
+      "steer": "los 3 motores centrales guían el propulsor hasta meterlo entre los brazos abiertos",
+      "close": "los brazos se cierran y el propulsor se asienta sobre ellos",
+      "hang": "el propulsor cuelga de sus dos puntos de agarre, con los motores apagados",
+      "orbit": "los brazos se vuelven a abrir y esperan mientras la nave da vueltas a la Tierra",
+      "bellyFlop": "la nave cae de panza a unos 340 km/h",
+      "flip": "se encienden 3 motores y ponen la nave en vertical",
+      "approach": "2 motores llevan la nave hasta meterla entre los brazos",
+      "shipClose": "la nave frena hasta quedar suspendida y se queda con 1 motor mientras los brazos se cierran",
+      "shipHang": "la nave cuelga de sus dos piezas de agarre, con los motores apagados"
+    },
+    "moment": {
+      "relight": "Reencendido",
+      "fiveEngines": "Quedan 5 motores",
+      "threeEngines": "Quedan 3 motores",
+      "armsClose": "Cierre de los brazos",
+      "caught": "Propulsor sujeto",
+      "flipStart": "Empieza el giro",
+      "upright": "En vertical",
+      "twoEngines": "Quedan 2 motores",
+      "shipArmsClose": "Cierre sobre la nave",
+      "shipCaught": "Nave sujeta"
+    }
+  },
+  "controls": {
+    "label": "Controles del modelo",
+    "vehicle": "Propulsor o nave",
+    "vehicleOptions": {
+      "booster": "Propulsor",
+      "ship": "Nave"
+    },
+    "engineOptions": {
+      "13": "13 motores",
+      "5": "5 motores",
+      "3": "3 motores"
+    },
+    "framingOptions": {
+      "plume": "Llama desde arriba",
+      "bay": "Motores desde abajo"
+    },
+    "groups": {
+      "vehicle": "Ver el propulsor o la nave",
+      "moment": "Saltar a un momento",
+      "engines": "Número de motores",
+      "framing": "Vista de la cámara"
+    },
+    "views": {
+      "forces": {
+        "name": "Fuerzas",
+        "short": "Fuerzas",
+        "hint": "Mostrar las fuerzas (F)"
+      },
+      "path": {
+        "name": "Trayectoria",
+        "short": "Ruta",
+        "hint": "Mostrar la trayectoria (P)"
+      },
+      "arms": {
+        "name": "Brazos de captura",
+        "short": "Brazos",
+        "hint": "Atenuar la torre para ver los brazos (A)"
+      },
+      "labels": {
+        "name": "Etiquetas",
+        "short": "Etiquetas",
+        "hint": "Mostrar los nombres de las piezas (L)"
+      }
+    }
+  },
+  "readouts": {
+    "height": "Sobre los brazos",
+    "speed": "Velocidad",
+    "engines": "Motores encendidos",
+    "toCatch": "Hasta la captura",
+    "load": "Carga estimada por brazo",
+    "inOrbit": "En órbita",
+    "caught": "En los brazos"
+  },
+  "gauge": {
+    "engineMap": "Motores vistos desde abajo",
+    "shipEngineMap": "Motores de nivel del mar, vistos desde abajo",
+    "engineMapLabel": "{{count}} de {{total}} motores encendidos, vistos desde abajo",
+    "shipEngineMapLabel": "{{count}} de {{total}} motores de nivel del mar encendidos, vistos desde abajo"
+  },
+  "units": {
+    "metres": "{{value}} m",
+    "kilometres": "{{value}} km",
+    "kmh": "{{value}} km/h",
+    "seconds": "{{value}} s",
+    "hoursMinutes": "{{hours}} h {{minutes}} min",
+    "enginesOf": "{{count}} de {{total}}",
+    "seaLevelOf": "{{count}} de {{total}} (nivel del mar)",
+    "tonnes": "{{value}} t",
+    "tonnesRange": "de {{low}} a {{high}} t",
+    "meganewtons": "{{value}} MN",
+    "gees": "{{value}} g",
+    "timesWeight": "de {{low}} a {{high}} veces",
+    "whales": "{{value}} ballenas azules"
+  },
+  "chapters": {
+    "why": {
+      "tower": "Altura de la torre",
+      "towerValue": "unos 146 m, más un pararrayos de 3 m",
+      "legs": "Patas de aterrizaje del Falcon 9",
+      "legsValue": "cuatro, unos 18 m de punta a punta",
+      "saved": "Peso que se ahorra sin patas",
+      "savedValue": "de 24 a 36 t, según la estimación de un ingeniero"
+    },
+    "fall": {
+      "height": "Altura sobre los brazos",
+      "speed": "Velocidad",
+      "braking": "Frenado actual",
+      "peak": "Punto más alto",
+      "peakValue": "unos 96 km, vuelo 5",
+      "fastest": "Máxima velocidad de caída",
+      "fastestValue": "unos 4400 km/h",
+      "average": "Frenado por el aire",
+      "averageValue": "unos 3,4 g en promedio, con los motores apagados"
+    },
+    "burn": {
+      "thrust": "Empuje a plena potencia",
+      "ratio": "Empuje frente al peso del propulsor",
+      "steps": "Motores en el encendido de aterrizaje",
+      "stepsValue": "13, luego 5 y luego 3",
+      "relight": "Del reencendido a la captura",
+      "relightValue": "unos 25 s",
+      "raptor": "Un motor Raptor",
+      "raptorValue": "unas 250 t de empuje"
+    },
+    "arms": {
+      "drive": "Accionamiento de los brazos",
+      "driveValue": "eléctrico, frente al hidráulico de la plataforma 1",
+      "shorter": "Longitud de los brazos",
+      "shorterValue": "unos 10 m menos que los primeros brazos de la plataforma 1",
+      "lift": "El carro puede levantar",
+      "liftValue": "unas 635 t",
+      "model": "Los brazos del modelo",
+      "modelValue": "26 m de largo, se abren 35 grados y se cierran en 2,5 s"
+    },
+    "weight": {
+      "mass": "Masa del propulsor en la captura",
+      "each": "En cada punto de agarre",
+      "force": "Como fuerza",
+      "whales": "En ballenas azules",
+      "estimate": "Propulsor colgado y quieto",
+      "estimateValue": "más o menos de 100 a 175 t en cada punto de agarre",
+      "ship": "Nave colgada y quieta",
+      "shipValue": "de unas 43 a 66 t en cada pieza de agarre"
+    },
+    "ship": {
+      "burn": "Encendido de aterrizaje",
+      "burnValue": "unos 18 s: 3 motores, luego 2 y luego 1",
+      "flop": "Velocidad en la caída de panza",
+      "flopValue": "unos 340 km/h, nave del vuelo 5",
+      "first": "Primera nave atrapada",
+      "firstValue": "vuelo 15, 14 de noviembre de 2026",
+      "next": "Segundo intento de doble captura",
+      "nextValue": "vuelo 16, a partir del 20 de diciembre de 2026"
+    }
+  },
+  "parts": {
+    "booster": "Propulsor Super Heavy",
+    "gridFins": "Aletas de rejilla",
+    "boosterCatchPoints": "Puntos de agarre",
+    "boosterEngines": "Motores",
+    "ship": "Nave",
+    "shipFlaps": "Flaps",
+    "heatShield": "Escudo térmico",
+    "shipCatchPoints": "Piezas de agarre",
+    "shipEngines": "Motores de nivel del mar",
+    "tower": "Torre",
+    "carriage": "Carro de los brazos",
+    "arms": "Brazos de captura",
+    "catchBeams": "Vigas de captura",
+    "launchMount": "Mesa de lanzamiento",
+    "plume": "Llama de los motores",
+    "forceArrows": "Flechas de fuerza",
+    "path": "Trayectoria",
+    "site": "Starbase"
+  },
+  "sections": {
+    "why": {
+      "title": "¿Por qué atrapar un cohete?",
+      "p1": "Si te cuentan que una torre atrapa un cohete, quizá te imagines unos brazos que lo agarran en plena caída. No es así. El cohete se frena solo, primero con el aire y luego con sus motores, hasta que entra a paso de hombre entre dos <strong>brazos de captura</strong> abiertos. Solo entonces se cierran los brazos. No detienen ninguna caída: sostienen el peso de un cohete que ya se ha parado por sí mismo.",
+      "p2": "El cohete de esta página es Starship, de SpaceX, que vuela en dos partes. Abajo va el <strong>propulsor Super Heavy</strong>, de unos 72 m de altura. Encima va la nave, de unos 52 m. Ambos miden 9 m de ancho y están pensados para volver a Starbase, la base de SpaceX en la costa de Texas, y que los atrape la misma <strong>torre</strong> desde la que despegaron. El propulsor queda colgado de los brazos por sus <strong>aletas de rejilla</strong>, unos paneles enrejados que sobresalen cerca de su parte superior.",
+      "p3": "¿Y por qué no aterrizar sobre patas? El Falcon 9, un cohete más pequeño de SpaceX, lo hace así: despliega desde los costados cuatro patas que, abiertas, miden unos 18 m de punta a punta. Pero las patas pesan, y el cohete tiene que llevarlas hasta arriba y volver a bajarlas. Un ingeniero estimó que unas patas para un propulsor como este pesarían de 24 a 36 t. Sin ellas, además, los brazos pueden volver a colocar el propulsor directamente sobre la <strong>mesa de lanzamiento</strong>, la base desde la que despega.",
+      "p4": "Esta torre está en la plataforma 2, una de las dos plataformas de lanzamiento de Starbase. Mide unos 146 m, 1,6 veces la altura de la Estatua de la Libertad. Los brazos cuelgan de un <strong>carro</strong> que sube y baja por la cara delantera de la torre. Entre octubre de 2024 y marzo de 2025, la torre de la plataforma 1, más antigua, atrapó tres propulsores, todos de la primera versión. El de esta página es de la tercera versión, la V3, y lleva aletas nuevas pensadas para la captura.",
+      "p5": "El vuelo 15, en noviembre de 2026, fue el primero en el que se planeó atrapar las dos mitades. Su nave fue la primera de la historia en ser atrapada, pero el propulsor se quedó corto de combustible en el viaje de vuelta y lo desviaron al mar. El vuelo 16, previsto a partir del 20 de diciembre de 2026, es el segundo intento. Esta página explica cómo funciona una captura, no cómo salió un vuelo concreto. La línea de tiempo recoge dos capturas: primero la del propulsor y luego la de la nave, unas 22 horas y media después del despegue."
+    },
+    "fall": {
+      "title": "El aire hace la mayor parte del frenado",
+      "p1": "Poco más de dos minutos después del despegue, la nave se separa y sigue rumbo a la órbita. El propulsor da media vuelta y vuelve a encender los motores para regresar hacia la costa: es el encendido de regreso. Después sigue subiendo por inercia, con los motores apagados. En el vuelo 5 llegó a unos 96 km antes de empezar a caer.",
+      "p2": "Al principio, la trayectoria del propulsor acaba en el golfo de México, a poca distancia de la costa. Solo pone rumbo a la torre si recibe luz verde. En el vuelo 5, según SpaceX, el propulsor y la torre tenían que superar miles de comprobaciones. Además, el director de vuelo, que está al mando de la misión desde tierra, tenía que enviar una orden antes de que terminara el encendido de regreso. Sin esa luz verde, el propulsor sigue de largo y ameriza con suavidad.",
+      "p3": "Cuando vuelve a entrar en el aire más denso, el propulsor alcanza unos 4400 km/h cerca de los 23 km de altura. A partir de ahí toma el relevo el aire, que empuja contra el acero en caída. Durante unos 20 segundos lo frena con unos 3,4 g en promedio. Un g es la fuerza con la que te atrae la gravedad cuando estás de pie sin moverte. Antes de que se encienda ningún motor, el aire por sí solo ya ha bajado la velocidad a unos 1200 km/h.",
+      "p4": "Con los motores apagados, el propulsor se guía con tres <strong>aletas de rejilla</strong> situadas cerca de su parte superior. Cada una es un enrejado de celdas cuadradas y hondas que sobresale hacia la corriente de aire. Inclinando las aletas, el propulsor cambia cómo lo empuja el aire, y así puede poner rumbo a casa. La <strong>trayectoria</strong> muestra por dónde va, y las <strong>flechas de fuerza</strong>, cómo trabaja el aire.",
+      "p5": "Las velocidades del modelo salen del vuelo 5, que llevaba un propulsor más antiguo, y sus tiempos, del plan de SpaceX para el vuelo 16. Dos aficionados anotaron segundo a segundo las velocidades que daba la transmisión de SpaceX. La altura solo aparecía en kilómetros enteros, así que las alturas que ves las calcula el modelo, y nunca se alejan de las reales más de un kilómetro, aproximadamente. También es del modelo la trayectoria inclinada: empieza a unos 10 km mar adentro, sobre el golfo, llega con una inclinación de hasta 30 grados respecto a la vertical y se endereza antes de que se enciendan los motores."
+    },
+    "burn": {
+      "title": "El encendido de aterrizaje: 13, luego 5 y luego 3",
+      "p1": "Unos 25 segundos antes de la captura llega el encendido de aterrizaje: el propulsor vuelve a arrancar sus motores. En la base lleva 33 motores Raptor repartidos en tres anillos: 3 en el centro, 10 a su alrededor y 20 en el borde exterior. Se encienden los 13 interiores y el propulsor frena con fuerza. Con los botones de abajo puedes ver la <strong>llama de los motores</strong> desde arriba, o los motores encendidos desde abajo.",
+      "p2": "En el vuelo 5, el propulsor pasó de unos 1200 a unos 250 km/h en unos 6 segundos. Llegó a frenar con unos 5 g y luego bajó directamente a 3 motores. Este propulsor, más moderno, lo hace en dos pasos: de 13 motores a 5 y después a los 3 del centro. ¿Por qué renunciar a tanto empuje?",
+      "p3": "Porque le sobra muchísimo. Cada motor da unas 250 t de empuje. SpaceX no ha publicado cuánto pesa un propulsor en el viaje de vuelta, pero se estima que pesa solo entre unas 200 y 344 t. Así que, con 13 motores, el propulsor recibe un empuje de unas 9 a 16 veces su peso: justo lo que hace falta para frenar fuerte, pero muchísimo más de lo necesario para una parada suave.",
+      "p4": "Prueba los botones de motores: incluso 3 motores a plena potencia empujan con una fuerza de unas dos a cuatro veces el peso del propulsor, así que trabajan por debajo de su potencia máxima. Con menos motores el control es más fino, y SpaceX dice que los 5 sirven para afinar la trayectoria. Los datos dan el empuje en meganewtons (MN): un meganewton equivale, más o menos, al peso de 100 t.",
+      "p5": "Los 13 motores interiores pueden inclinarse para dirigir el propulsor, y los 3 últimos lo desplazan de lado hasta meterlo entre los brazos abiertos. Las <strong>flechas de fuerza</strong> muestran cómo los motores y el aire empujan hacia arriba contra el peso del propulsor. El plan de SpaceX da los tiempos del encendido y de la captura, pero no los de cada paso, así que el modelo elige los suyos. Enciende los motores 26 segundos antes de la captura, como en el vuelo 5, pasa a 5 motores cuando faltan 20 segundos y a 3 cuando faltan 15. Los 5 que siguen encendidos también los elige el modelo. Para ver qué pasa dentro de un Raptor, abre «Cómo funciona un motor de cohete» en este mismo sitio."
+    },
+    "arms": {
+      "title": "Dos brazos en un mismo carro",
+      "p1": "Los dos <strong>brazos de captura</strong> cuelgan de un mismo <strong>carro</strong>, que sube y baja por unos rieles en la cara delantera de la <strong>torre</strong>. Un gran cabrestante, como los de los equipos de perforación, lo eleva con un cable de acero. A los brazos los llaman «palillos», y a la torre entera, Mechazilla.",
+      "p2": "Comparados con los brazos que atraparon los primeros propulsores en la plataforma 1, estos son unos 10 m más cortos y más rígidos, así que pueden moverse más rápido y seguir el cohete más de cerca. Además, mientras que los de la plataforma 1 funcionaban con sistemas hidráulicos, estos se abren y se cierran con motores eléctricos. Según SpaceX, con el cambio son más rápidos y más fiables, y tienen sistemas de respaldo por si falla alguna pieza.",
+      "p3": "Sobre cada brazo va una <strong>viga de captura</strong>, el riel en el que acaba apoyado el cohete. Según algunos medios, cada viga lleva un patín, y en la punta de cada brazo asoma un empujador que se desliza hacia fuera. Entre patines y empujadores, van moviendo el cohete poco a poco hasta dejarlo centrado entre los brazos.",
+      "p4": "Los brazos esperan abiertos de par en par mientras el propulsor se mete entre ellos. Solo se cierran en los últimos segundos, cuando el propulsor ya va a paso de hombre, a unos pocos km/h. Antes, la torre también se revisa a sí misma: en el vuelo 6, sus comprobaciones automáticas anularon la captura y el propulsor tuvo que amerizar.",
+      "p5": "SpaceX no ha publicado las medidas de los brazos, de las aletas ni de los puntos de agarre, así que el modelo usa las suyas. Sus brazos miden 26 m, se abren 35 grados y se cierran en 2,5 segundos. También son del modelo el desplazamiento lateral de unos 55 m hasta los brazos, la iluminación y la costa simplificada que rodea la torre. En este capítulo la torre se atenúa para que veas qué se mueve."
+    },
+    "weight": {
+      "title": "Dónde recae el peso",
+      "p1": "En cuanto se cierran los brazos, el propulsor queda colgado de dos <strong>puntos de agarre</strong> integrados en sus <strong>aletas de rejilla</strong>. Vistas desde arriba, las tres aletas forman una T: dos miran hacia los brazos y la tercera apunta en dirección opuesta a la torre. Así que todo el peso recae en dos aletas. Los propulsores anteriores colgaban de unos pasadores aparte, situados bajo las aletas.",
+      "p2": "SpaceX hizo las aletas nuevas un 50 por ciento más grandes y mucho más resistentes, y metió dentro del tanque principal de combustible las piezas que las sujetan y las hacen girar. ¿Cuánto peso cargan esas dos aletas? SpaceX no ha dicho cuánto pesa el propulsor cuando vuelve. Las estimaciones van desde unas 200 t, casi vacío, hasta unas 344 t si le sobra combustible. Repartido entre los dos puntos, salen más o menos de 100 a 175 t en cada uno.",
+      "p3": "Viene a ser una ballena azul grande colgada de cada aleta. Mueve el control para darle otra masa al propulsor. Cada punto de agarre carga con la mitad, y los datos muestran esa carga en toneladas, como fuerza en meganewtons y en ballenas azules.",
+      "p4": "Estas cifras son una estimación de esta página para un propulsor colgado y quieto, no una medición. La propia captura añade un pico breve por encima de esas cifras, y SpaceX no ha publicado su valor. Para que te hagas una idea, el carro puede levantar unas 635 t, más que el propulsor y la nave vacíos juntos. Se probó con bolsas de agua en 2025.",
+      "p5": "Los nuevos puntos de agarre están diseñados para soportar esta carga, pero antes del vuelo 16 todavía no habían sostenido ningún propulsor: el del vuelo 15 nunca llegó a volver a la torre. En la plataforma 1, los rieles en los que se posaba el propulsor hacían de amortiguadores, pero no se ha hecho público cómo lo resuelve la plataforma 2. En el modelo, el propulsor baja unos 15 cm en menos de un segundo y luego se balancea suavemente."
+    },
+    "ship": {
+      "title": "La captura de la nave",
+      "p1": "La nave sigue hasta la órbita y vuelve mucho más tarde. En el vuelo 15 dio unas 14 vueltas a la Tierra y la atraparon unas 22 horas y media después del despegue. En la línea de tiempo, esas horas pasan en unos pocos segundos.",
+      "p2": "Antes tienen que salir bien muchas cosas. Durante las horas en órbita, los controladores de vuelo revisan los motores de la nave, la energía, las comunicaciones por radio, los sistemas informáticos, los tanques y el guiado. La nave solo pone rumbo a la torre si está en buen estado todo lo que necesita para la reentrada, el encendido de aterrizaje y la captura. Si no, puede amerizar en el Pacífico, cerca de Hawái o frente a Chile. E incluso con el descenso muy avanzado, todavía pueden desviarla hacia el golfo de México.",
+      "p3": "Unas 21 horas y media después del despegue, un motor se enciende durante unos 10 segundos. Este encendido de reentrada inclina hacia abajo la trayectoria de la nave, que entra en el aire sobre el Pacífico, a miles de kilómetros de Starbase. La nave choca con el aire a unos 27 000 km/h, de panza, para que el calor lo soporten las losetas negras de su <strong>escudo térmico</strong>. Después, sus <strong>flaps</strong> la dirigen por encima del norte de México y del sur de Texas hasta salir sobre el golfo, y desde allí la hacen volver hacia la torre. Cerca del final cae de panza a unos 340 km/h, como un paracaidista con el cuerpo en horizontal.",
+      "p4": "Unos 18 segundos antes de la captura, la nave enciende sus tres <strong>motores de nivel del mar</strong>, los pensados para el aire denso, y gira hasta ponerse en vertical mientras recoge los flaps. Luego se queda con dos motores y se mete entre los brazos abiertos. Frena hasta quedar casi suspendida en el aire, y en el último instante solo funciona un motor. Los brazos se cierran rápido sobre dos <strong>piezas de agarre</strong> situadas justo debajo de los flaps delanteros. Solo cuando nota los brazos apaga su último motor. Calculada igual que la del propulsor, la carga sobre cada pieza es entonces, más o menos, de 43 a 66 t.",
+      "p5": "Los tiempos de cada paso salen del plan de SpaceX para el vuelo 16, y las velocidades, de la nave del vuelo 5, que amerizó. La altura de la nave en cada momento, la duración del giro y el instante en que los brazos empiezan a cerrarse los elige el propio modelo. El objetivo del vuelo 16 es atrapar las dos mitades en un mismo vuelo. Según SpaceX, sería la primera recuperación completa de un cohete orbital."
+    }
+  }
+}

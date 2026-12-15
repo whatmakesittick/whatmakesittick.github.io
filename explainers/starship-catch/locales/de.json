@@ -1,0 +1,285 @@
+{
+  "meta": {
+    "title": "So fängt ein Turm eine Rakete",
+    "eyebrow": "SpaceX Starship",
+    "tagline": "Die Arme am Turm greifen nie nach einer fallenden Rakete. Der Starship-Booster bremst sich zuerst selbst bis auf Schritttempo ab, dann schließen sich die Arme und nehmen sein Gewicht auf.",
+    "description": "Sehen Sie in 3D, wie Booster und Raumschiff von Starship zum Turm in Starbase heimkehren: Fall, Landezündung, Fangarme und das Gewicht, das sie halten.",
+    "summary": "Der Fall aus fast 100 km Höhe, die Landezündung mit erst 13, dann 5 und zuletzt 3 Triebwerken, das Schließen der Arme, das Gewicht, das sie halten, und der Flip des Raumschiffs.",
+    "socialAlt": "Ein stählerner Raketenbooster hängt zwischen zwei Armen eines hohen, dunklen Gitterturms an der Küste von Texas, daneben der Titel „So fängt ein Turm eine Rakete“"
+  },
+  "stage": {
+    "label": "Interaktives Modell: So fängt ein Turm eine Rakete",
+    "gauge": "Abstieg live"
+  },
+  "timeline": {
+    "label": "Zeit seit dem Start",
+    "phases": "Zu einem Abschnitt des Abstiegs springen",
+    "speed": "Wiedergabetempo",
+    "value": "T+{{clock}}",
+    "during": "T+{{clock}}, {{phase}}",
+    "clockMinutes": "{{minutes}} min {{seconds}} s",
+    "clockHours": "{{hours}} h {{minutes}} min {{seconds}} s",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}}-fache Echtzeit",
+    "phase": {
+      "fall": "Fall",
+      "brake": "Vollbremsung",
+      "trim": "Feinsteuerung",
+      "steer": "Endanflug",
+      "close": "Fang des Boosters",
+      "hang": "Booster hängt",
+      "orbit": "Im Orbit",
+      "bellyFlop": "Bauchlage",
+      "flip": "Flip",
+      "approach": "Anflug",
+      "shipClose": "Fang des Schiffs",
+      "shipHang": "Schiff hängt"
+    },
+    "jump": {
+      "fall": "Zum Fall springen",
+      "brake": "Zur Vollbremsung springen",
+      "trim": "Zur Feinsteuerung mit fünf Triebwerken springen",
+      "steer": "Zum Endanflug zwischen die Arme springen",
+      "close": "Zum Fang des Boosters springen",
+      "hang": "Zum hängenden Booster springen",
+      "orbit": "Zu den Stunden im Orbit springen",
+      "bellyFlop": "Zur Bauchlage springen",
+      "flip": "Zum Flip springen",
+      "approach": "Zum Anflug zwischen die Arme springen",
+      "shipClose": "Zum Fang des Raumschiffs springen",
+      "shipHang": "Zum hängenden Raumschiff springen"
+    },
+    "detail": {
+      "fall": "Triebwerke aus, die Luft bremst den Booster von etwa 4.400 auf 1.200 km/h",
+      "brake": "13 Triebwerke zünden erneut und bremsen hart",
+      "trim": "5 Triebwerke korrigieren die Bahn fein",
+      "steer": "die 3 mittleren Triebwerke lenken den Booster zwischen die geöffneten Arme",
+      "close": "die Arme schließen sich, und der Booster kommt auf ihnen zur Ruhe",
+      "hang": "der Booster hängt an seinen zwei Haltepunkten, Triebwerke aus",
+      "orbit": "die Arme öffnen sich wieder und warten, während das Raumschiff die Erde umrundet",
+      "bellyFlop": "das Raumschiff fällt mit etwa 340 km/h in Bauchlage",
+      "flip": "3 Triebwerke zünden und richten das Schiff auf",
+      "approach": "2 Triebwerke tragen das Schiff zwischen die Arme",
+      "shipClose": "das Schiff bremst bis zum Schweben ab und schaltet auf 1 Triebwerk herunter, während sich die Arme schließen",
+      "shipHang": "das Schiff hängt an seinen zwei Haltepunkten, Triebwerke aus"
+    },
+    "moment": {
+      "relight": "Wiederzündung",
+      "fiveEngines": "Noch 5 Triebwerke",
+      "threeEngines": "Noch 3 Triebwerke",
+      "armsClose": "Arme schließen sich",
+      "caught": "Booster gefangen",
+      "flipStart": "Flip beginnt",
+      "upright": "Aufrecht",
+      "twoEngines": "Noch 2 Triebwerke",
+      "shipArmsClose": "Arme greifen das Raumschiff",
+      "shipCaught": "Raumschiff gefangen"
+    }
+  },
+  "controls": {
+    "label": "Steuerung des Modells",
+    "vehicle": "Booster oder Raumschiff",
+    "vehicleOptions": {
+      "booster": "Booster",
+      "ship": "Raumschiff"
+    },
+    "engineOptions": {
+      "3": "3 Triebwerke",
+      "5": "5 Triebwerke",
+      "13": "13 Triebwerke"
+    },
+    "framingOptions": {
+      "plume": "Flamme von oben",
+      "bay": "Triebwerke von unten"
+    },
+    "groups": {
+      "vehicle": "Booster oder Raumschiff ansehen",
+      "moment": "Zu einem Moment springen",
+      "engines": "Anzahl der Triebwerke",
+      "framing": "Blickwinkel der Kamera"
+    },
+    "views": {
+      "forces": {
+        "name": "Kräfte",
+        "short": "Kräfte",
+        "hint": "Kräfte anzeigen (F)"
+      },
+      "path": {
+        "name": "Flugbahn",
+        "short": "Bahn",
+        "hint": "Flugbahn anzeigen (P)"
+      },
+      "arms": {
+        "name": "Fangarme",
+        "short": "Arme",
+        "hint": "Turm transparent machen, um die Arme zu sehen (A)"
+      },
+      "labels": {
+        "name": "Beschriftungen",
+        "short": "Namen",
+        "hint": "Namen der Teile anzeigen (L)"
+      }
+    }
+  },
+  "readouts": {
+    "height": "Über den Armen",
+    "speed": "Geschwindigkeit",
+    "engines": "Aktive Triebwerke",
+    "toCatch": "Bis zum Fang",
+    "load": "Last je Arm, geschätzt",
+    "inOrbit": "Im Orbit",
+    "caught": "Gefangen"
+  },
+  "gauge": {
+    "engineMap": "Triebwerke von unten",
+    "shipEngineMap": "Meereshöhen-Triebwerke von unten",
+    "engineMapLabel": "{{count}} von {{total}} Triebwerken in Betrieb, von unten gesehen",
+    "shipEngineMapLabel": "{{count}} von {{total}} Meereshöhen-Triebwerken in Betrieb, von unten gesehen"
+  },
+  "units": {
+    "metres": "{{value}} m",
+    "kilometres": "{{value}} km",
+    "kmh": "{{value}} km/h",
+    "seconds": "{{value}} s",
+    "hoursMinutes": "{{hours}} h {{minutes}} min",
+    "enginesOf": "{{count}} von {{total}}",
+    "seaLevelOf": "{{count}} von {{total}} für Meereshöhe",
+    "tonnes": "{{value}} t",
+    "tonnesRange": "{{low}} bis {{high}} t",
+    "meganewtons": "{{value}} MN",
+    "gees": "{{value}} g",
+    "timesWeight": "{{low}}- bis {{high}}-fach",
+    "whales": "{{value}} Blauwale"
+  },
+  "chapters": {
+    "why": {
+      "tower": "Turmhöhe",
+      "towerValue": "etwa 146 m, dazu ein 3 m langer Blitzableiter",
+      "legs": "Landebeine der Falcon 9",
+      "legsValue": "vier, mit etwa 18 m Spannweite",
+      "saved": "Gewichtsersparnis ohne Beine",
+      "savedValue": "24 bis 36 t, Schätzung eines Ingenieurs"
+    },
+    "fall": {
+      "height": "Höhe über den Armen",
+      "speed": "Geschwindigkeit",
+      "braking": "Bremswirkung jetzt",
+      "peak": "Höchster Punkt",
+      "peakValue": "etwa 96 km, Flug 5",
+      "fastest": "Höchste Fallgeschwindigkeit",
+      "fastestValue": "etwa 4.400 km/h",
+      "average": "Bremswirkung der Luft",
+      "averageValue": "im Mittel etwa 3,4 g, Triebwerke aus"
+    },
+    "burn": {
+      "thrust": "Schub bei voller Leistung",
+      "ratio": "Schub im Verhältnis zum Gewicht des Boosters",
+      "steps": "Triebwerke bei der Landezündung",
+      "stepsValue": "13, dann 5, dann 3",
+      "relight": "Von der Wiederzündung bis zum Fang",
+      "relightValue": "etwa 25 s",
+      "raptor": "Ein Raptor-Triebwerk",
+      "raptorValue": "etwa 250 t Schub"
+    },
+    "arms": {
+      "drive": "Antrieb der Arme",
+      "driveValue": "elektrisch, an Pad 1 noch hydraulisch",
+      "shorter": "Länge der Arme",
+      "shorterValue": "etwa 10 m kürzer als die ersten Arme an Pad 1",
+      "lift": "Tragkraft des Schlittens",
+      "liftValue": "etwa 635 t",
+      "model": "Arme im Modell",
+      "modelValue": "26 m lang, öffnen um 35 Grad, schließen in 2,5 s"
+    },
+    "weight": {
+      "mass": "Masse des Boosters beim Fang",
+      "each": "Je Haltepunkt",
+      "force": "Als Kraft",
+      "whales": "In Blauwalen",
+      "estimate": "Booster, ruhig hängend",
+      "estimateValue": "rund 100 bis 175 t je Haltepunkt",
+      "ship": "Raumschiff, ruhig hängend",
+      "shipValue": "etwa 43 bis 66 t je Haltepunkt"
+    },
+    "ship": {
+      "burn": "Landezündung",
+      "burnValue": "etwa 18 s: 3 Triebwerke, dann 2, dann 1",
+      "flop": "Fallgeschwindigkeit in Bauchlage",
+      "flopValue": "etwa 340 km/h, Raumschiff von Flug 5",
+      "first": "Erstes gefangenes Raumschiff",
+      "firstValue": "Flug 15, 14. November 2026",
+      "next": "Zweiter Versuch, beide Stufen zu fangen",
+      "nextValue": "Flug 16, ab dem 20. Dezember 2026"
+    }
+  },
+  "parts": {
+    "booster": "Super-Heavy-Booster",
+    "gridFins": "Gitterflossen",
+    "boosterCatchPoints": "Haltepunkte",
+    "boosterEngines": "Triebwerke",
+    "ship": "Raumschiff",
+    "shipFlaps": "Steuerklappen",
+    "heatShield": "Hitzeschild",
+    "shipCatchPoints": "Haltepunkte",
+    "shipEngines": "Meereshöhen-Triebwerke",
+    "tower": "Startturm",
+    "carriage": "Schlitten",
+    "arms": "Fangarme",
+    "catchBeams": "Fangschienen",
+    "launchMount": "Starttisch",
+    "plume": "Triebwerksflamme",
+    "forceArrows": "Kraftpfeile",
+    "path": "Flugbahn",
+    "site": "Starbase"
+  },
+  "sections": {
+    "why": {
+      "title": "Warum eine Rakete fangen?",
+      "p1": "Wenn Sie hören, dass ein Turm eine Rakete fängt, sehen Sie vielleicht Arme vor sich, die nach der fallenden Rakete greifen. So läuft es aber nicht. Die Rakete bremst sich selbst ab, zuerst mithilfe der Luft, dann mit ihren Triebwerken, bis sie im Schritttempo zwischen zwei geöffnete <strong>Fangarme</strong> gleitet. Erst dann schwenken die Arme zu. Einen Sturz fangen sie also gar nicht ab. Sie nehmen nur das Gewicht einer Rakete auf, die sich schon selbst zum Stehen gebracht hat.",
+      "p2": "Die Rakete hier ist Starship von SpaceX. Sie besteht aus zwei Teilen. Unten sitzt der <strong>Super-Heavy-Booster</strong>, etwa 72 m hoch. Der obere Teil, das Raumschiff, misst etwa 52 m. Beide sind 9 m breit, und beide sollen nach Starbase zurückfliegen, zum Gelände von SpaceX an der Küste von Texas. Dort soll sie derselbe <strong>Startturm</strong> auffangen, von dem sie abgehoben haben. Den Booster halten die Arme an seinen <strong>Gitterflossen</strong>, den durchbrochenen Platten nahe seiner Spitze.",
+      "p3": "Warum landet die Rakete nicht einfach auf Beinen? Die kleinere Falcon 9 von SpaceX tut genau das: Vier Beine klappen seitlich aus und spannen sich über etwa 18 m. Doch Beine sind schwer, und die Rakete muss sie den ganzen Weg hinauf und wieder hinunter mitschleppen. Ein Ingenieur hat geschätzt, dass Landebeine für einen Booster dieser Art 24 bis 36 t wiegen würden. Ohne Beine können die Arme den Booster außerdem direkt zurück auf den <strong>Starttisch</strong> setzen, das Gestell, von dem er abhebt.",
+      "p4": "Dieser Turm steht an Pad 2, einer der beiden Startrampen von Starbase. Er ist etwa 146 m hoch, 1,6-mal so hoch wie die Freiheitsstatue. Die Arme hängen an einem <strong>Schlitten</strong>, der an der Vorderseite des Turms auf und ab fährt. Zwischen Oktober 2024 und März 2025 fing der Turm am älteren Pad 1 drei Booster, alle aus der ersten Version. Der Booster auf dieser Seite gehört zur dritten Version, V3, und hat neue Flossen, die für den Fang gebaut sind.",
+      "p5": "Flug 15 im November 2026 war der erste Flug, bei dem beide Hälften gefangen werden sollten. Sein Raumschiff war das erste, das je gefangen wurde. Dem Booster aber ging auf dem Rückweg der Treibstoff zur Neige, deshalb wurde er zu einer Landung im Meer umgeleitet. Flug 16, geplant ab dem 20. Dezember 2026, ist der zweite Versuch. Diese Seite zeigt, wie ein Fang funktioniert, nicht, wie ein bestimmter Flug verlaufen ist. Auf der Zeitleiste wird zuerst der Booster gefangen, dann, etwa 22,5 Stunden nach dem Start, das Raumschiff."
+    },
+    "fall": {
+      "title": "Die meiste Bremsarbeit leistet die Luft",
+      "p1": "Gut zwei Minuten nach dem Abheben trennt sich das Raumschiff und fliegt weiter in Richtung Orbit. Der Booster dreht sich um und zündet seine Triebwerke erneut, um wieder Kurs auf die Küste zu nehmen. Fachleute nennen das die Boostback-Zündung. Danach steigt er ohne Antrieb noch weiter. Bei Flug 5 erreichte er so etwa 96 km Höhe, bevor er zu fallen begann.",
+      "p2": "Zunächst zielt die Bahn des Boosters auf den Golf von Mexiko, knapp vor der Küste. Den Turm steuert er erst an, wenn er die Freigabe bekommt. Für Flug 5 mussten Booster und Turm laut SpaceX Tausende Prüfungen bestehen. Außerdem musste der Flugdirektor, der den Flug vom Boden aus leitet, noch vor dem Ende der Boostback-Zündung einen Befehl senden. Ohne diese Freigabe bleibt der Booster auf seiner Bahn und landet sanft im Meer.",
+      "p3": "Beim Fall zurück in dichtere Luft erreicht der Booster in rund 23 km Höhe etwa 4.400 km/h. Dann übernimmt die Luft und stemmt sich gegen den fallenden Stahl. Etwa 20 Sekunden lang bremst sie den Booster im Mittel mit etwa 3,4 g. Ein g ist die Schwerkraft, die Sie spüren, wenn Sie ruhig stehen. Bis das erste Triebwerk zündet, hat die Luft allein das Tempo auf etwa 1.200 km/h gedrückt.",
+      "p4": "Solange die Triebwerke aus sind, lenkt der Booster mit drei <strong>Gitterflossen</strong> nahe seiner Spitze. Jede ist ein Gitter aus tiefen, quadratischen Zellen, ähnlich einer Waffel, und ragt in den Luftstrom hinein. Kippt er die Flossen, drückt die Luft anders auf den Booster, und er kann auf sein Ziel zuhalten. Die <strong>Flugbahn</strong> zeigt, wohin er fliegt, und die <strong>Kraftpfeile</strong> zeigen, wie die Luft wirkt.",
+      "p5": "Die Geschwindigkeiten im Modell stammen von Flug 5, bei dem noch ein älterer Booster flog, die Zeiten aus dem Plan von SpaceX für Flug 16. Zwei Fans haben die Geschwindigkeiten Sekunde für Sekunde aus dem Livestream von SpaceX abgelesen. Die Höhe zeigte der Livestream nur in ganzen Kilometern. Die Höhen, die Sie sehen, legt deshalb das Modell selbst fest. Sie weichen höchstens um etwa einen Kilometer ab. Auch die schräge Bahn stammt vom Modell: Sie beginnt über dem Golf, etwa 10 km vor der Küste, weicht beim Anflug um bis zu 30 Grad von der Senkrechten ab und ist wieder senkrecht, bevor die Triebwerke zünden."
+    },
+    "burn": {
+      "title": "Die Landezündung: 13, dann 5, dann 3",
+      "p1": "Etwa 25 Sekunden vor dem Fang springen die Triebwerke des Boosters wieder an: Die Landezündung beginnt. In seinem Heck sitzen 33 Raptor-Triebwerke in drei Ringen: 3 in der Mitte, 10 darum herum und 20 außen. Die 13 inneren zünden, und der Booster bremst hart ab. Mit den Schaltflächen unten können Sie die <strong>Triebwerksflamme</strong> von oben oder die brennenden Triebwerke von unten ansehen.",
+      "p2": "Bei Flug 5 bremste der Booster in etwa 6 Sekunden von rund 1.200 auf rund 250 km/h ab, mit bis zu etwa 5 g. Danach schaltete er direkt auf 3 Triebwerke herunter. Der neuere Booster hier schaltet in zwei Stufen zurück, von 13 Triebwerken auf 5 und dann auf die 3 in der Mitte. Warum verzichtet er auf so viel Schub?",
+      "p3": "Weil er weit mehr davon hat, als er braucht. Jedes Triebwerk erzeugt etwa 250 t Schub. Wie viel ein Booster auf dem Heimweg wiegt, hat SpaceX nicht veröffentlicht, Schätzungen kommen aber nur auf etwa 200 bis 344 t. Die 13 Triebwerke liefern also etwa das 9- bis 16-Fache seines Gewichts. Das passt zu einer Vollbremsung, ist aber viel zu viel für einen sanften Halt.",
+      "p4": "Probieren Sie die Schaltflächen für die Triebwerke aus: Selbst 3 Triebwerke liefern bei voller Leistung etwa das Zwei- bis Vierfache des Boostergewichts. Deshalb laufen sie gedrosselt. Mit weniger Triebwerken lässt sich feiner steuern, und laut SpaceX sind die 5 dazu da, die Bahn fein zu korrigieren. Die Anzeigen geben den Schub in Meganewton (MN) an: Ein Meganewton entspricht ungefähr dem Gewicht von 100 t.",
+      "p5": "Die 13 inneren Triebwerke lassen sich zum Lenken schwenken, und die letzten 3 tragen den Booster seitlich zwischen die geöffneten Arme. Die <strong>Kraftpfeile</strong> zeigen, wie Triebwerke und Luft gegen das Gewicht des Boosters nach oben drücken. Der Plan von SpaceX nennt Zeiten für die Landezündung und den Fang, aber nicht für jeden einzelnen Schritt. Die übrigen Zeiten legt das Modell selbst fest: Es zündet die Triebwerke 26 Sekunden vor dem Fang, wie bei Flug 5, schaltet 20 Sekunden vorher auf 5 Triebwerke und 15 Sekunden vorher auf 3 herunter. Auch welche 5 weiterbrennen, hat das Modell bestimmt. Was im Inneren eines Raptor-Triebwerks vor sich geht, erfahren Sie in „So funktioniert ein Raketentriebwerk“ auf dieser Website."
+    },
+    "arms": {
+      "title": "Zwei Arme an einem Schlitten",
+      "p1": "Die beiden <strong>Fangarme</strong> hängen an einem gemeinsamen <strong>Schlitten</strong>, der an der Vorderseite des <strong>Startturms</strong> auf Schienen auf und ab fährt. Eine große Seilwinde, wie man sie von Bohranlagen kennt, zieht ihn an einem Stahlseil nach oben. Die Arme tragen den Spitznamen „Chopsticks“, also Essstäbchen, und der ganze Turm heißt „Mechazilla“.",
+      "p2": "Verglichen mit den Armen, die an Pad 1 die ersten Booster fingen, sind diese etwa 10 m kürzer und steifer. So können sie sich schneller bewegen und der Rakete genauer folgen. Und während die Arme an Pad 1 hydraulisch arbeiteten, öffnen und schließen sich diese mit Elektromotoren. Laut SpaceX macht der Wechsel sie schneller und zuverlässiger, und fällt ein Teil aus, springt ein Ersatz ein.",
+      "p3": "Oben auf jedem Arm verläuft eine <strong>Fangschiene</strong>, auf der die Rakete am Ende aufliegt. Berichten zufolge sitzt auf jeder Schiene ein verschiebbares Gleitstück, und an jeder Armspitze fährt ein Schieber aus. Gemeinsam rücken sie die Rakete mittig zwischen die Arme.",
+      "p4": "Weit geöffnet warten die Arme, während der Booster zwischen sie gleitet. Erst in den letzten Sekunden schließen sie sich, wenn der Booster nur noch im Schritttempo unterwegs ist, mit wenigen km/h. Auch der Turm prüft sich vorher selbst: Bei Flug 6 brachen seine automatischen Prüfungen den Fang ab, und der Booster landete stattdessen im Meer.",
+      "p5": "Maße für die Arme, die Flossen oder die Haltepunkte hat SpaceX nicht veröffentlicht, deshalb verwendet das Modell eigene. Seine Arme sind 26 m lang, öffnen sich um 35 Grad und schließen sich in 2,5 Sekunden. Auch die etwa 55 m, die der Booster seitwärts zwischen die Arme gleitet, stammen vom Modell, ebenso die Beleuchtung und die vereinfachte Küste rund um den Turm. In diesem Kapitel verblasst der Turm, damit Sie sehen, was sich bewegt."
+    },
+    "weight": {
+      "title": "Wer die Last trägt",
+      "p1": "Sobald die Arme geschlossen sind, hängt der Booster an zwei <strong>Haltepunkten</strong>, die in seine <strong>Gitterflossen</strong> eingebaut sind. Von oben gesehen bilden die drei Flossen ein T: Zwei zeigen zu den Armen, die dritte weist vom Turm weg. Das ganze Gewicht tragen also zwei Flossen. Ältere Booster hingen an eigenen Bolzen unterhalb ihrer Flossen.",
+      "p2": "SpaceX hat die neuen Flossen um 50 Prozent vergrößert und deutlich verstärkt. Die Teile, die sie halten und drehen, sitzen jetzt im Inneren des großen Brennstofftanks. Wie viel tragen diese beiden Flossen? Was der Booster bei der Rückkehr wiegt, hat SpaceX nicht gesagt. Die Schätzungen reichen von etwa 200 t, fast leergeflogen, bis zu etwa 344 t mit Treibstoffresten. Auf zwei Punkte verteilt, sind das rund 100 bis 175 t je Punkt.",
+      "p3": "Das entspricht etwa einem großen Blauwal an jeder Flosse. Verschieben Sie den Regler, um eine andere Masse für den Booster auszuprobieren. Jeder Haltepunkt trägt die Hälfte davon. Die Anzeigen nennen diese Last in Tonnen, als Kraft in Meganewton und in Blauwalen.",
+      "p4": "Diese Zahlen sind keine Messwerte, sondern eine eigene Schätzung für einen ruhig hängenden Booster. Beim Fang selbst kommt kurzzeitig eine Lastspitze hinzu. Wie hoch sie ist, hat SpaceX nicht veröffentlicht. Zum Vergleich: Der Schlitten kann etwa 635 t heben, mehr als leerer Booster und leeres Raumschiff zusammen. Getestet wurde er 2025 mit Säcken voller Wasser.",
+      "p5": "Die neuen Haltepunkte sind für diese Last ausgelegt, hatten vor Flug 16 aber noch keinen Booster getragen: Der Booster von Flug 15 kam nie am Turm an. An Pad 1 wirkten die Schienen, auf denen der Booster aufsetzte, als Stoßdämpfer. Wie Pad 2 den Stoß abfedert, ist nicht öffentlich bekannt. Im Modell sackt der Booster in weniger als einer Sekunde um etwa 15 cm ein und pendelt dann sanft hin und her."
+    },
+    "ship": {
+      "title": "Der Fang des Raumschiffs",
+      "p1": "Das Raumschiff fliegt weiter in den Orbit und kehrt erst viel später zurück. Bei Flug 15 umrundete es die Erde etwa 14-mal und wurde etwa 22,5 Stunden nach dem Start gefangen. Auf der Zeitleiste vergehen diese Stunden in wenigen Sekunden.",
+      "p2": "Bis dahin muss vieles klappen. Während der Stunden im Orbit prüfen die Fachleute in der Flugkontrolle Triebwerke, Stromversorgung, Funkverbindungen, Computer, Tanks und Steuerung des Schiffs. Den Turm steuert es nur an, wenn alles einwandfrei funktioniert, was es für Wiedereintritt, Landezündung und Fang braucht. Andernfalls kann es im Pazifik bei Hawaii oder vor Chile wassern. Selbst spät im Abstieg lässt es sich noch in den Golf umleiten.",
+      "p3": "Etwa 21,5 Stunden nach dem Start zündet ein Triebwerk für rund 10 Sekunden. Diese Bremszündung lenkt die Bahn des Schiffs nach unten in die Atmosphäre, über dem Pazifik und Tausende Kilometer von Starbase entfernt. Mit etwa 27.000 km/h trifft es auf die Luft, mit dem Bauch voran, damit die schwarzen Kacheln seines <strong>Hitzeschilds</strong> die Hitze abbekommen. Danach lenken es seine <strong>Steuerklappen</strong> über Nordmexiko und Südtexas, hinaus über den Golf und zurück zum Turm. Gegen Ende fällt es mit etwa 340 km/h flach in Bauchlage, wie ein Fallschirmspringer.",
+      "p4": "Etwa 18 Sekunden vor dem Fang zündet das Schiff seine drei <strong>Meereshöhen-Triebwerke</strong>, die für dichte Luft gebaut sind, und kippt in die Senkrechte. Bei diesem Flip legt es seine Klappen an. Dann schaltet es auf zwei Triebwerke herunter und fliegt zwischen die geöffneten Arme. Es bremst ab, bis es fast schwebt, und im letzten Moment läuft nur noch ein Triebwerk. Die Arme schließen sich schnell und fangen das Schiff an zwei <strong>Haltepunkten</strong> knapp unterhalb der vorderen Klappen. Erst wenn das Schiff die Arme spürt, schaltet es sein letztes Triebwerk ab. Nach derselben Schätzung wie beim Booster lasten dann auf jedem Haltepunkt rund 43 bis 66 t.",
+      "p5": "Die Zeiten der einzelnen Schritte stammen aus dem Plan von SpaceX für Flug 16, die Geschwindigkeiten vom Raumschiff aus Flug 5, das im Meer wasserte. Wie hoch das Schiff in jedem Moment ist, wie lange der Flip dauert und wann sich die Arme zu schließen beginnen, hat das Modell selbst gewählt. Bei Flug 16 sollen Booster und Raumschiff desselben Starts gefangen werden. Laut SpaceX wäre das die erste vollständige Bergung einer Orbitalrakete."
+    }
+  }
+}
