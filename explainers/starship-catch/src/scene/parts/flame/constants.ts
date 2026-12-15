@@ -9,7 +9,7 @@ export const FLAME = {
   coreShare: 0.45,
   coreSpread: 0.035,
   pushSpread: 0.22,
-  pushCoreShare: 0.4,
+  pushCoreShare: 0.6,
   bowlAnchor: 8,
   seeThrough: 0.7,
   seeFrom: [0.75, 0.95],
