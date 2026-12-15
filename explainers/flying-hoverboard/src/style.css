@@ -160,3 +160,7 @@
     grid-column: auto;
   }
 }
+
+.chapter .chip-row {
+  margin-bottom: 18px;
+}
