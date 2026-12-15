@@ -24,7 +24,6 @@ export interface SkyLook {
 
 export interface WetLook {
   roughness: number;
-  dry: number;
   tone: string;
   spread: number;
 }
@@ -45,7 +44,7 @@ export interface WorldLook {
 
 const LOOKS: Readonly<Record<Scheme, WorldLook>> = {
   dark: {
-    mist: { color: '#4a6383', strength: 0.42, low: 8, high: 70, near: 90, far: 900 },
+    mist: { color: '#5a7396', strength: 0.55, low: 10, high: 90, near: 10, far: 130 },
     sky: {
       glow: '#d9ab92',
       glowStrength: 0.8,
@@ -53,8 +52,8 @@ const LOOKS: Readonly<Record<Scheme, WorldLook>> = {
       curve: 0.55,
       clouds: 0.18,
       cloudTint: '#6c7fa6',
-      band: '#a8bad6',
-      bandStrength: 0.75,
+      band: '#bdb7d3',
+      bandStrength: 0.85,
     },
     lamps: 2.4,
     windows: '#ffc57a',
@@ -63,11 +62,11 @@ const LOOKS: Readonly<Record<Scheme, WorldLook>> = {
     foam: '#9fb3c4',
     rimGlow: 1.35,
     albedo: 0.62,
-    edgeLight: 0.45,
-    wet: { roughness: 0.52, dry: 1.5, tone: '#83817d', spread: 0.03 },
+    edgeLight: 0.7,
+    wet: { roughness: 0.48, tone: '#7b7975', spread: 0.03 },
   },
   light: {
-    mist: { color: '#e3e8ec', strength: 0.62, low: 10, high: 85, near: 70, far: 750 },
+    mist: { color: '#e3e8ec', strength: 0.62, low: 10, high: 85, near: 20, far: 260 },
     sky: {
       glow: '#f6f7f6',
       glowStrength: 0.35,
@@ -86,7 +85,7 @@ const LOOKS: Readonly<Record<Scheme, WorldLook>> = {
     rimGlow: 0.75,
     albedo: 0.86,
     edgeLight: 0.15,
-    wet: { roughness: 0.55, dry: 1.5, tone: '#c4c2bd', spread: 0.06 },
+    wet: { roughness: 0.6, tone: '#c4c2bd', spread: 0.06 },
   },
 };
 

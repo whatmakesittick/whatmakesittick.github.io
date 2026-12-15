@@ -20,7 +20,7 @@ export const SKY_DOME = {
   renderOrder: -1000,
   hazeBand: 0.07,
   glowFalloff: 2.2,
-  bandFalloff: 7,
+  bandFalloff: 4,
   cloud: { lift: 0.12, scale: [1.3, 3.1], cover: [0.48, 0.86], band: [0.02, 0.18] },
 } as const;
 

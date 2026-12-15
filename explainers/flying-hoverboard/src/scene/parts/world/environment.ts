@@ -19,7 +19,7 @@ const WALLS = { heel: 2.6, toe: 0.45, floor: 0.1 } as const;
 const GLOW = { width: 0.4, height: 0.3 } as const;
 const SHADE = { top: 1.15, foot: 0.55, water: 0.7, deep: 0.35 } as const;
 const BYTE = 255;
-const BAND_FALLOFF = 7;
+const BAND_FALLOFF = 4;
 
 function style(hex: string, scale = 1): string {
   return new Color(hex).multiplyScalar(scale).getStyle();

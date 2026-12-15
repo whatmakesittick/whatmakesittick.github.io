@@ -19,7 +19,7 @@ const { mist } = LOOK;
 export const MIST_GLSL = /* glsl */ `
 vec3 applyMist(vec3 colour, vec3 world) {
   float low = 1.0 - smoothstep(${glslFloat(mist.low, 1)}, ${glslFloat(mist.high, 1)}, world.y);
-  float far = smoothstep(${glslFloat(mist.near, 1)}, ${glslFloat(mist.far, 1)}, distance(world, cameraPosition));
+  float far = 1.0 - exp(-max(distance(world, cameraPosition) - ${glslFloat(mist.near, 1)}, 0.0) / ${glslFloat(mist.far, 1)});
   return mix(colour, ${glslColor(mist.color)}, ${glslFloat(mist.strength, DIGITS)} * low * far);
 }
 `;

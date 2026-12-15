@@ -17,7 +17,7 @@ const CONCRETE = {
   stain: { from: 0.62, to: 0.78, depth: 0.22 },
   swept: { radius: 3.6, light: 0.06 },
   edge: { reach: 0.3, depth: 0.12 },
-  puddles: { cells: [9, 7], from: 0.6, to: 0.68, darken: 0.25 },
+  damp: { cells: [7, 5], depth: 0.18 },
   mottle: 0.18,
   grain: 0.08,
   seed: 61,
@@ -33,7 +33,7 @@ const TREAD = {
   grain: 0.06,
 } as const;
 const STONE = {
-  courses: 4,
+  courses: 3,
   blocks: 3,
   joint: 0.018,
   chamfer: 0.05,
@@ -103,11 +103,10 @@ export function concreteTexel(u: number, v: number): Rgba {
     (1 - stain.depth * ramp(blot, stain.from, stain.to)) *
     (1 + swept.light * (1 - ramp(Math.hypot(x, z), 0, swept.radius))) *
     (1 - edge.depth * (1 - ramp(toEdge, 0, edge.reach)) * wear);
-  const { puddles } = CONCRETE;
-  const puddle = ramp(tileNoise(u, v, ...puddles.cells, 3, seed + 3), puddles.from, puddles.to);
+  const { damp } = CONCRETE;
   const colour = mixRgb(CONCRETE.base, CONCRETE.paint, paintShare(x, z, wear));
-  const wet = level * (1 - puddles.darken * puddle);
-  return [colour[0] * wet, colour[1] * wet, colour[2] * wet, puddle];
+  const wet = level * (1 - damp.depth * tileNoise(u, v, ...damp.cells, 3, seed + 3));
+  return [colour[0] * wet, colour[1] * wet, colour[2] * wet, 1];
 }
 
 export function treadTexel(u: number, v: number): Rgba {

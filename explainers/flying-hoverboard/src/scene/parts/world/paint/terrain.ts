@@ -24,7 +24,7 @@ const BEDDING = {
   recessShare: 0.7,
   breakCells: 9,
 } as const;
-const STREAK = { cellsU: 12, cellsV: 2, from: 0.52, to: 0.8, depth: 0.32 } as const;
+const STREAK = { cellsU: 12, cellsV: 2, from: 0.55, to: 0.8, depth: 0.2 } as const;
 const JOINT = { cells: 4, jitter: 0.6, width: 0.003, sway: 0.02, depth: 0.45, show: 0.56 } as const;
 const MOTTLE = { cells: 10, octaves: 4, base: 0.62, gain: 0.76 } as const;
 const PITS = { cells: 34, from: 0.62, depth: 0.45 } as const;
