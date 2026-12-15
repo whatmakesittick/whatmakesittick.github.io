@@ -12,14 +12,12 @@ export const RIDER_ATTRIBUTES = {
 
 const TONES: readonly (readonly [color: string, roughness: number])[] = [
   [KIT.trousers, 0.88],
-  [KIT.jacket, 0.8],
-  [KIT.zip, 0.6],
   [KIT.gloves, 0.72],
   [KIT.cuffBand, 0.6],
 ];
 
 export const GARMENT_COLORS = TONES.map(([color]) => color);
-const GARMENT = { trousers: 0, jacket: 1, zip: 2, gloves: 3, cuffBand: 4 } as const;
+const GARMENT = { trousers: 0, gloves: 1, cuffBand: 2 } as const;
 const FOLD_SHADE = 0.5;
 const GLSL_DIGITS = 4;
 
@@ -27,18 +25,14 @@ function glsl(value: number): string {
   return glslFloat(value, GLSL_DIGITS);
 }
 
-const JACKET = 'vGarments.x';
 const TROUSERS = 'vGarments.y';
 const GLOVE = 'vGarments.z';
 const CUT = 'vGarments.w';
-const ZIP = 'vGarmentExtents.x';
 const FOLD_PHASE = 'vGarmentExtents.z';
 const FOLD_AMOUNT = 'vGarmentExtents.w';
 
 const PAINT = [
   paintCall(GARMENT.trousers, TROUSERS),
-  paintCall(GARMENT.jacket, JACKET),
-  paintCall(GARMENT.zip, `min(${JACKET}, ${ZIP})`),
   paintCall(GARMENT.gloves, GLOVE),
   paintCall(GARMENT.cuffBand, `min(${GLOVE}, ${glsl(GLOVES.bandM)} - ${GLOVE})`),
 ].join('\n');
@@ -55,7 +49,7 @@ const VERTEX_BODY = `transformed += objectNormal * ${RIDER_ATTRIBUTES.lift};`;
 
 const FRAGMENT_HEAD = /* glsl */ `
 float riderCloth() {
-  return max(garmentCover(${JACKET}), garmentCover(${TROUSERS})) * (1.0 - garmentCover(${GLOVE}));
+  return garmentCover(${TROUSERS}) * (1.0 - garmentCover(${GLOVE}));
 }
 `;
 

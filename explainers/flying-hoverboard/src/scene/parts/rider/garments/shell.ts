@@ -1,0 +1,347 @@
+import type { Figure } from '@core/figure';
+import { MATRIX, multiplyInto } from '@core/figure/matrix';
+import { computeNormals } from '@core/figure/normals';
+import { AXES } from '../stance/measure';
+
+const TRIANGLE = 3;
+const STRIDE = MATRIX + AXES;
+
+export interface Patch {
+  readonly stride: number;
+  readonly records: number[];
+  readonly indices: number[];
+}
+
+export function recordCount(patch: Patch): number {
+  return patch.records.length / patch.stride;
+}
+
+function mix(patch: Patch, out: number[], a: number, b: number, t: number): number {
+  const { stride, records } = patch;
+  for (let k = 0; k < stride; k++) {
+    out.push(records[a * stride + k] + (records[b * stride + k] - records[a * stride + k]) * t);
+  }
+  return out.length / stride - 1;
+}
+
+export function clipPatch(patch: Patch, field: number): Patch {
+  const { stride, records, indices } = patch;
+  const out: number[] = records.slice();
+  const cuts = new Map<number, number>();
+  const count = recordCount(patch);
+  const value = (v: number): number => records[v * stride + field];
+  const cut = (a: number, b: number): number => {
+    const key = Math.min(a, b) * count + Math.max(a, b);
+    let at = cuts.get(key);
+    if (at === undefined) {
+      at = mix(patch, out, a, b, value(a) / (value(a) - value(b)));
+      out[at * stride + field] = 0;
+      cuts.set(key, at);
+    }
+    return at;
+  };
+  const kept: number[] = [];
+  for (let t = 0; t < indices.length; t += TRIANGLE) {
+    const corners = [indices[t], indices[t + 1], indices[t + 2]];
+    const polygon: number[] = [];
+    corners.forEach((a, k) => {
+      const b = corners[(k + 1) % TRIANGLE];
+      if (value(a) >= 0) polygon.push(a);
+      if (value(a) >= 0 !== value(b) >= 0) polygon.push(cut(a, b));
+    });
+    for (let k = 1; k + 1 < polygon.length; k++) kept.push(polygon[0], polygon[k], polygon[k + 1]);
+  }
+  return compact({ stride, records: out, indices: kept });
+}
+
+export function compact(patch: Patch): Patch {
+  const { stride, records, indices } = patch;
+  const map = new Map<number, number>();
+  const out: number[] = [];
+  const kept = indices.map((v) => {
+    let at = map.get(v);
+    if (at === undefined) {
+      at = map.size;
+      map.set(v, at);
+      for (let k = 0; k < stride; k++) out.push(records[v * stride + k]);
+    }
+    return at;
+  });
+  return { stride, records: out, indices: kept };
+}
+
+export function subdivide(patch: Patch): Patch {
+  const { stride, indices } = patch;
+  const out = patch.records.slice();
+  const count = recordCount(patch);
+  const mids = new Map<number, number>();
+  const mid = (a: number, b: number): number => {
+    const key = Math.min(a, b) * count + Math.max(a, b);
+    let at = mids.get(key);
+    if (at === undefined) {
+      at = mix(patch, out, a, b, 0.5);
+      mids.set(key, at);
+    }
+    return at;
+  };
+  const split: number[] = [];
+  for (let t = 0; t < indices.length; t += TRIANGLE) {
+    const [a, b, c] = [indices[t], indices[t + 1], indices[t + 2]];
+    const [ab, bc, ca] = [mid(a, b), mid(b, c), mid(c, a)];
+    split.push(a, ab, ca, ab, b, bc, ca, bc, c, ab, bc, ca);
+  }
+  return { stride, records: out, indices: split };
+}
+
+export function neighbours(count: number, indices: readonly number[]): number[][] {
+  const sets = Array.from({ length: count }, () => new Set<number>());
+  for (let t = 0; t < indices.length; t += TRIANGLE) {
+    for (let k = 0; k < TRIANGLE; k++) {
+      const a = indices[t + k];
+      sets[a].add(indices[t + ((k + 1) % TRIANGLE)]);
+      sets[a].add(indices[t + ((k + 2) % TRIANGLE)]);
+    }
+  }
+  return sets.map((set) => [...set]);
+}
+
+export function boundaryEdges(indices: readonly number[]): [number, number][] {
+  const seen = new Map<string, [number, number]>();
+  for (let t = 0; t < indices.length; t += TRIANGLE) {
+    for (let k = 0; k < TRIANGLE; k++) {
+      const a = indices[t + k];
+      const b = indices[t + ((k + 1) % TRIANGLE)];
+      const reverse = `${b},${a}`;
+      if (seen.has(reverse)) seen.delete(reverse);
+      else seen.set(`${a},${b}`, [a, b]);
+    }
+  }
+  return [...seen.values()];
+}
+
+export function patchNormals(patch: Patch): Float32Array {
+  const count = recordCount(patch);
+  const positions = new Float32Array(count * AXES);
+  for (let v = 0; v < count; v++) {
+    for (let a = 0; a < AXES; a++) positions[v * AXES + a] = patch.records[v * patch.stride + a];
+  }
+  const normals = new Float32Array(count * AXES);
+  computeNormals(positions, Uint16Array.from(patch.indices), normals);
+  return normals;
+}
+
+interface Direction {
+  readonly x: number;
+  readonly y: number;
+  readonly z: number;
+}
+
+export type RimOf = (v: number) => readonly [sink: Direction, along: Direction] | null;
+
+export function addRims(patch: Patch, thickness: number, depth: number, rimOf: RimOf): Patch {
+  const { stride } = patch;
+  const records = patch.records.slice();
+  const indices = patch.indices.slice();
+  const rims = new Map<number, [number, number]>();
+  const copy = (v: number, offset: readonly number[]): number => {
+    for (let k = 0; k < stride; k++)
+      records.push(records[v * stride + k] + (k < AXES ? offset[k] : 0));
+    return records.length / stride - 1;
+  };
+  const rim = (v: number, sink: Direction, along: Direction): [number, number] => {
+    const known = rims.get(v);
+    if (known) return known;
+    const inner = [sink.x * thickness, sink.y * thickness, sink.z * thickness];
+    const made: [number, number] = [
+      copy(v, inner),
+      copy(v, [inner[0] + along.x * depth, inner[1] + along.y * depth, inner[2] + along.z * depth]),
+    ];
+    rims.set(v, made);
+    return made;
+  };
+  boundaryEdges(indices).forEach(([a, b]) => {
+    const atA = rimOf(a);
+    const atB = rimOf(b);
+    if (!atA || !atB) return;
+    const [a1, a2] = rim(a, ...atA);
+    const [b1, b2] = rim(b, ...atB);
+    indices.push(b, a, a1, b, a1, b1, b1, a1, a2, b1, a2, b2);
+  });
+  return { stride, records, indices };
+}
+
+export function smoothChannel(
+  patch: Patch,
+  links: readonly number[][],
+  from: number,
+  width: number,
+  passes: number,
+  weight: (v: number) => number,
+): void {
+  const { stride, records } = patch;
+  for (let pass = 0; pass < passes; pass++) {
+    const source = records.slice();
+    links.forEach((near, v) => {
+      const w = weight(v);
+      if (w === 0 || near.length === 0) return;
+      for (let k = from; k < from + width; k++) {
+        let sum = 0;
+        near.forEach((n) => (sum += source[n * stride + k]));
+        records[v * stride + k] += w * (sum / near.length - source[v * stride + k]);
+      }
+    });
+  }
+}
+
+export interface ShellInfluence {
+  readonly joints: readonly number[];
+  readonly slot: Int32Array;
+}
+
+export function shellInfluence(figure: Figure, remap: (name: string) => string): ShellInfluence {
+  const slot = new Int32Array(figure.jointCount).fill(-1);
+  const joints: number[] = [];
+  figure.jointNames.forEach((name, j) => {
+    const target = figure.jointIndex(remap(name));
+    if (!joints.includes(target)) joints.push(target);
+    slot[j] = joints.indexOf(target);
+  });
+  return { joints, slot };
+}
+
+export function bodyWeights(
+  figure: Figure,
+  influence: ShellInfluence,
+  v: number,
+  out: number[],
+): void {
+  const { start, joints, weights } = figure.skin;
+  const at = out.length;
+  influence.joints.forEach(() => out.push(0));
+  for (let i = start[v]; i < start[v + 1]; i++) out[at + influence.slot[joints[i]]] += weights[i];
+}
+
+const MAX_INFLUENCES = 4;
+const COMPOSED = new Float64Array(STRIDE);
+
+function invertInto(source: Float64Array, out: Float64Array, at: number): void {
+  const [a, b, c, d, e, f, g, h, i] = source.subarray(at, at + MATRIX);
+  const det = a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g);
+  const inv = [
+    e * i - f * h,
+    c * h - b * i,
+    b * f - c * e,
+    f * g - d * i,
+    a * i - c * g,
+    c * d - a * f,
+    d * h - e * g,
+    b * g - a * h,
+    a * e - b * d,
+  ].map((x) => x / det);
+  out.set(inv, at);
+  for (let r = 0; r < AXES; r++) {
+    out[at + MATRIX + r] = -(
+      inv[r * AXES] * source[at + MATRIX] +
+      inv[r * AXES + 1] * source[at + MATRIX + 1] +
+      inv[r * AXES + 2] * source[at + MATRIX + 2]
+    );
+  }
+}
+
+function composeInto(transforms: Float64Array, inverse: Float64Array, at: number): void {
+  multiplyInto(COMPOSED, 0, transforms, at, inverse, at);
+  for (let r = 0; r < AXES; r++) {
+    COMPOSED[MATRIX + r] = transforms[at + MATRIX + r];
+    for (let k = 0; k < AXES; k++)
+      COMPOSED[MATRIX + r] += transforms[at + r * AXES + k] * inverse[at + MATRIX + k];
+  }
+  transforms.set(COMPOSED, at);
+}
+
+export class ShellSkin {
+  readonly positions: Float32Array;
+  readonly normals: Float32Array;
+  readonly indices: Uint16Array;
+  private readonly rest: Float32Array;
+  private readonly joints: Uint8Array;
+  private readonly weights: Float32Array;
+  private readonly figureJoints: readonly number[];
+  private readonly transforms: Float64Array;
+  private readonly inverse: Float64Array;
+  private readonly figure: Figure;
+
+  constructor(figure: Figure, patch: Patch, joints: readonly number[], weightsAt: number) {
+    const count = recordCount(patch);
+    const { stride, records } = patch;
+    this.figure = figure;
+    this.figureJoints = joints;
+    this.rest = new Float32Array(count * AXES);
+    this.positions = new Float32Array(count * AXES);
+    this.normals = new Float32Array(count * AXES);
+    this.indices = Uint16Array.from(patch.indices);
+    this.joints = new Uint8Array(count * MAX_INFLUENCES);
+    this.weights = new Float32Array(count * MAX_INFLUENCES);
+    this.transforms = new Float64Array(joints.length * STRIDE);
+    this.inverse = new Float64Array(joints.length * STRIDE);
+    this.solveTransforms();
+    for (let k = 0; k < joints.length; k++) invertInto(this.transforms, this.inverse, k * STRIDE);
+    const order = joints.map((_, k) => k);
+    for (let v = 0; v < count; v++) {
+      for (let a = 0; a < AXES; a++) this.rest[v * AXES + a] = records[v * stride + a];
+      const w = (k: number): number => Math.max(records[v * stride + weightsAt + k], 0);
+      const top = order.sort((a, b) => w(b) - w(a)).slice(0, MAX_INFLUENCES);
+      const total = top.reduce((sum, k) => sum + w(k), 0) || 1;
+      top.forEach((k, i) => {
+        this.joints[v * MAX_INFLUENCES + i] = k;
+        this.weights[v * MAX_INFLUENCES + i] = w(k) / total;
+      });
+    }
+  }
+
+  update(): void {
+    this.solveTransforms();
+    for (let k = 0; k < this.figureJoints.length; k++)
+      composeInto(this.transforms, this.inverse, k * STRIDE);
+    const { rest, positions, joints, weights, transforms: m } = this;
+    for (let v = 0; v < rest.length / AXES; v++) {
+      const x = rest[v * AXES];
+      const y = rest[v * AXES + 1];
+      const z = rest[v * AXES + 2];
+      let ox = 0;
+      let oy = 0;
+      let oz = 0;
+      for (let i = v * MAX_INFLUENCES; i < (v + 1) * MAX_INFLUENCES; i++) {
+        const w = weights[i];
+        if (w === 0) continue;
+        const at = joints[i] * STRIDE;
+        ox += w * (m[at] * x + m[at + 1] * y + m[at + 2] * z + m[at + MATRIX]);
+        oy += w * (m[at + 3] * x + m[at + 4] * y + m[at + 5] * z + m[at + MATRIX + 1]);
+        oz += w * (m[at + 6] * x + m[at + 7] * y + m[at + 8] * z + m[at + MATRIX + 2]);
+      }
+      positions[v * AXES] = ox;
+      positions[v * AXES + 1] = oy;
+      positions[v * AXES + 2] = oz;
+    }
+  }
+
+  private solveTransforms(): void {
+    const { bindRotations, bindTranslations, bindScales } = this.figure.skeleton;
+    const rotations = this.figure.jointMatrices;
+    const { jointPositions, jointScales } = this.figure;
+    this.figureJoints.forEach((joint, k) => {
+      const at = k * STRIDE;
+      multiplyInto(this.transforms, at, rotations, joint * MATRIX, bindRotations, joint * MATRIX);
+      const scale = jointScales[joint] * bindScales[joint];
+      for (let i = 0; i < MATRIX; i++) this.transforms[at + i] *= scale;
+      for (let a = 0; a < AXES; a++) {
+        const r = joint * MATRIX + a * AXES;
+        this.transforms[at + MATRIX + a] =
+          jointPositions[joint * AXES + a] +
+          jointScales[joint] *
+            (rotations[r] * bindTranslations[joint * AXES] +
+              rotations[r + 1] * bindTranslations[joint * AXES + 1] +
+              rotations[r + 2] * bindTranslations[joint * AXES + 2]);
+      }
+    });
+  }
+}

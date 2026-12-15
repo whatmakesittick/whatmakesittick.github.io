@@ -13,9 +13,7 @@ export const CHANNELS = 4;
 export const OUTSIDE = -1;
 const CROTCH_BAND_M = 0.012;
 const CROTCH_FLOOR_Y = 0.5;
-const HALF = 0.5;
-const ZIP_FRONT_M = 0.03;
-const HEAD_RAMP_M = 0.1;
+export const HALF = 0.5;
 const FULL_TURN = Math.PI * 2;
 
 const REGION_RULES: readonly PartRule[] = [
@@ -107,14 +105,12 @@ export function sharesAt(fields: RiderFields, v: number): VertexShares {
 }
 
 function collarTop(point: Vector3): number {
-  const front = smoothstep(point.z, -ZIP_FRONT_M, ZIP_FRONT_M);
+  const front = smoothstep(point.z, -JACKET.collarFrontM, JACKET.collarFrontM);
   return JACKET.collarBackY + (JACKET.collarFrontY - JACKET.collarBackY) * front;
 }
 
-export function jacketHemY(point: Vector3, crotch: Vector3): number {
-  const front = smoothstep(point.z, crotch.z - ZIP_FRONT_M, crotch.z + 2 * ZIP_FRONT_M);
-  const { hemBackAboveCrotchM: back, hemFrontAboveCrotchM: ahead } = JACKET;
-  return crotch.y + back + (ahead - back) * front;
+export function jacketHemY(crotch: Vector3): number {
+  return crotch.y + JACKET.hemAboveCrotchM;
 }
 
 function jacketGap(
@@ -123,17 +119,17 @@ function jacketGap(
   marks: Landmarks,
   scratch: Vector3,
 ): number {
-  const hem = point.y - jacketHemY(point, marks.crotch);
+  const hem = point.y - jacketHemY(marks.crotch);
   if (share.arm > HALF) {
     const wrist = marks.wrist[sideOf(point)];
     return JACKET.sleeveBeyondWristM - along(point, wrist.origin, wrist.axis, scratch);
   }
   if (share.leg > HALF) return hem;
-  const collar = Math.min(collarTop(point) - point.y, (HALF - share.head) * HEAD_RAMP_M);
+  const collar = Math.min(collarTop(point) - point.y, (HALF - share.head) * JACKET.headRampM);
   return Math.min(hem, collar);
 }
 
-function shinReach(point: Vector3, marks: Landmarks, scratch: Vector3): number {
+export function shinReach(point: Vector3, marks: Landmarks, scratch: Vector3): number {
   const ankle = marks.ankle[sideOf(point)];
   return along(point, ankle.origin, ankle.axis, scratch) - TROUSERS.hemAboveAnkleM;
 }
@@ -166,17 +162,6 @@ function foldAt(
     if (kneeFold > hemFold) return fold(fromKnee, FOLDS.kneeWaveM, azimuth, kneeFold);
     return fold(hem, FOLDS.hemWaveM, azimuth, hemFold);
   }
-  if (share.arm > HALF) {
-    const elbow = marks.elbow[side];
-    const wrist = marks.wrist[side];
-    const fromElbow = along(point, elbow.origin, elbow.axis, scratch);
-    const azimuth = limbAzimuth(point, elbow, scratch);
-    const elbowFold = 1 - smoothstep(Math.abs(fromElbow), 0, FOLDS.elbowReachM);
-    const aboveCuff = -along(point, wrist.origin, wrist.axis, scratch) - GLOVES.cuffM;
-    const cuffFold = aboveCuff < 0 ? 0 : 1 - smoothstep(aboveCuff, 0, FOLDS.cuffReachM);
-    if (elbowFold > cuffFold) return fold(fromElbow, FOLDS.elbowWaveM, azimuth, elbowFold);
-    return fold(aboveCuff, FOLDS.cuffWaveM, azimuth, cuffFold);
-  }
   return [0, 0];
 }
 
@@ -196,17 +181,13 @@ export function riderFields(figure: Figure, frame: RestFrame): RiderFields {
     const limbless = share.arm <= HALF && share.head <= HALF;
     const shin = shinReach(point, marks, scratch);
     const wrist = marks.wrist[sideOf(point)];
-    garments[at] = share.head > HALF ? OUTSIDE : jacketGap(point, share, marks, scratch);
+    const jacket = share.head > HALF ? OUTSIDE : jacketGap(point, share, marks, scratch);
+    garments[at] = jacket;
     garments[at + 1] = limbless ? Math.min(TROUSERS.waistY - point.y, shin) : OUTSIDE;
     garments[at + 2] =
       share.arm > HALF ? along(point, wrist.origin, wrist.axis, scratch) + GLOVES.cuffM : OUTSIDE;
-    garments[at + 3] = share.leg > HALF ? -shin : OUTSIDE;
+    garments[at + 3] = Math.max(share.leg > HALF ? -shin : OUTSIDE, jacket - JACKET.hideInsideM);
     const [phase, amplitude] = foldAt(point, share, marks, scratch);
-    extents[at] = Math.min(
-      JACKET.zipHalfM - Math.abs(point.x),
-      point.z - ZIP_FRONT_M,
-      point.y - JACKET.zipFromY,
-    );
     extents[at + 2] = phase;
     extents[at + 3] = amplitude;
   }

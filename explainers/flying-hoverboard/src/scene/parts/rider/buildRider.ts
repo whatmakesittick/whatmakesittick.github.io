@@ -1,4 +1,4 @@
-import { Group, Object3D } from 'three';
+import { Group, Mesh, Object3D } from 'three';
 import type { BufferGeometry } from 'three';
 import type { FigureData } from '@core/figure';
 import { FigureBody } from '@core/figure/body/figureBody';
@@ -13,6 +13,8 @@ import { decodeRider } from './figure/decode';
 import { clothFields } from './garments/cloth';
 import { CHANNELS, riderFields, sharesAt } from './garments/fields';
 import { ClothSmoother } from './garments/smooth';
+import { Jacket, jacketPaint, jacketSteps } from './garments/jacket';
+import { applyJacketPaint } from './garments/jacketShader';
 import { GARMENT_COLORS, RIDER_ATTRIBUTES, applyCloth, applyGarments } from './garments/paint';
 import { RIDER_FINISHES } from './finishes';
 import type { RiderFinish } from './finishes';
@@ -54,7 +56,7 @@ function* build(data: FigureData, resources: AssemblyResources): Steps<Rider> {
   );
   const helmet = new HelmetShape(figure, headShare, headCentre);
   yield;
-  const cloth = clothFields(figure, frame, fields);
+  const cloth = clothFields(figure, fields);
   yield;
   const smoother = new ClothSmoother(figure, cloth.smooth);
   yield;
@@ -78,6 +80,21 @@ function* build(data: FigureData, resources: AssemblyResources): Steps<Rider> {
   });
   root.add(body.mesh);
   yield;
+  const shell = yield* jacketSteps(figure, frame, fields);
+  yield;
+  const jacket = new Jacket(
+    figure,
+    shell.patch,
+    shell.joints,
+    jacketPaint(shell.patch, fields, shell.jacket),
+  );
+  root.add(
+    new Mesh(
+      builder.track(jacket.geometry),
+      applyJacketPaint(builder.material(RIDER_PART, 'jacket')),
+    ),
+  );
+  yield;
   const first = rig.pose(REST_STANCE);
   const meshes = {
     upper: (geometry: BufferGeometry, parent: Group) =>
@@ -99,7 +116,10 @@ function* build(data: FigureData, resources: AssemblyResources): Steps<Rider> {
   builder.mesh(goggles.frame, RIDER_PART, 'goggleFrame', head);
   builder.mesh(goggles.lens, RIDER_PART, 'lens', head);
   root.add(head);
-  const followers = [attachToJoint(figure, frame, HEAD_JOINT, head, rig.toBoard)];
+  const followers = [
+    attachToJoint(figure, frame, HEAD_JOINT, head, rig.toBoard),
+    () => jacket.update(),
+  ];
   const rider = new RiderFigure({
     root,
     headAnchor,

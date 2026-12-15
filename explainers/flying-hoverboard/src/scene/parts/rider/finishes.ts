@@ -25,6 +25,7 @@ export const KIT = {
 
 export const RIDER_FINISHES = {
   body: matte(KIT.liner, 0.9),
+  jacket: { ...matte(KIT.jacket, 0.78), side: DoubleSide },
   bootUpper: { ...matte('#ffffff', 0.74), vertexColors: true },
   bootSole: matte(KIT.bootSole, 0.92),
   bootStrap: matte(KIT.bootStrap, 0.6),
