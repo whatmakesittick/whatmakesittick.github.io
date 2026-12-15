@@ -77,9 +77,9 @@ const SHIFT_ORIGIN_S = PHASE_RANGES.hover.start;
 const SHIFT_RAMP_S = 2;
 const HOVER_BLEND_S = 1;
 const STANCE = {
-  knee: toRadians(30),
+  knee: toRadians(44),
   kneePerLoad: toRadians(3) / 0.05,
-  hip: toRadians(22),
+  hip: toRadians(36),
   ankle: toRadians(12),
   armsOut: toRadians(35),
   armsOutReach: toRadians(7),

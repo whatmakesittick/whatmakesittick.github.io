@@ -27,8 +27,6 @@ export const STANCE_RIG = {
   armShiftZ: 3,
   headDown: toRadians(10),
   curl: 0.75,
-  kneeExtra: toRadians(14),
-  hipExtra: toRadians(14),
 } as const;
 
 export interface StancePose {
@@ -114,7 +112,7 @@ export function stancePose(body: BodyMeasure, stance: RiderStance): StancePose {
   const pelvisYaw = rig.pelvisYawShare * stance.torsoYaw;
   const leanGoal = body.shankLean + stance.ankle;
   const place = placePelvis(body, bindings, {
-    knee: stance.knee + rig.kneeExtra,
+    knee: stance.knee,
     lean: leanGoal,
     yaw: pelvisYaw,
   });
@@ -131,7 +129,7 @@ export function stancePose(body: BodyMeasure, stance: RiderStance): StancePose {
   };
   const thighLean =
     SIDES.reduce((sum, side) => sum + thighLeanOf(legs[side], bindings[side]), 0) / SIDES.length;
-  const trunkLean = stance.hip + rig.hipExtra - thighLean;
+  const trunkLean = stance.hip - thighLean;
   const chest = turned(stance.torsoYaw, trunkLean);
   const centre = body.chord
     .clone()
