@@ -20,7 +20,8 @@ import { RIDER_FINISHES } from './finishes';
 import type { RiderFinish } from './finishes';
 import type { Rider } from './index';
 import { Boot } from './gear/boot';
-import { HelmetShape, goggleGeometries, shellGeometry } from './gear/helmet';
+import { HelmetShape, helmetGeometries } from './gear/helmet';
+import { applyMirror } from './gear/lens';
 import { RiderFigure } from './rider';
 import { stanceAt } from '../../../model/flight';
 import { SIDES } from './stance/measure';
@@ -105,11 +106,11 @@ function* build(data: FigureData, resources: AssemblyResources): Steps<Rider> {
   const headAnchor = new Object3D();
   headAnchor.position.copy(helmet.centre);
   head.add(headAnchor);
-  builder.mesh(shellGeometry(helmet), RIDER_PART, 'helmet', head);
-  const goggles = goggleGeometries(helmet);
-  builder.mesh(goggles.strap, RIDER_PART, 'strap', head);
-  builder.mesh(goggles.frame, RIDER_PART, 'goggleFrame', head);
-  builder.mesh(goggles.lens, RIDER_PART, 'lens', head);
+  const gear = helmetGeometries(helmet);
+  builder.mesh(gear.helmet, RIDER_PART, 'helmet', head);
+  builder.mesh(gear.strap, RIDER_PART, 'strap', head);
+  builder.mesh(gear.trim, RIDER_PART, 'goggleFrame', head);
+  head.add(new Mesh(builder.track(gear.lens), applyMirror(builder.material(RIDER_PART, 'lens'))));
   root.add(head);
   const followers = [
     attachToJoint(figure, frame, HEAD_JOINT, head, rig.toBoard),

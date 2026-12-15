@@ -5,6 +5,7 @@ export const JACKET = {
   sleeveBeyondWristM: 0,
   collarFrontY: 1.53,
   collarBackY: 1.6,
+  collarRiseM: 0.045,
   collarFrontM: 0.04,
   collarBaseY: 1.43,
   collarBlendM: 0.03,

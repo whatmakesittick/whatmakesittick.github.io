@@ -36,7 +36,7 @@ export const RIDER_FINISHES = {
   bootStrap: matte(KIT.bootStrap, 0.6),
   helmet: matte(KIT.helmet, 0.42),
   goggleFrame: matte(KIT.goggleFrame, 0.55),
-  lens: { ...matte(KIT.lens, 0.15, 0.35), side: DoubleSide },
+  lens: { ...matte(KIT.lens, 0.12, 0.5), side: DoubleSide },
   strap: matte(KIT.strap, 0.85),
 } as const satisfies Record<string, MaterialFinish>;
 
