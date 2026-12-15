@@ -14,10 +14,9 @@ interface Layer {
 const CENTRE_X = 130;
 const SEGMENTS = 96;
 const LAYERS: readonly Layer[] = [
-  { radius: 560, rise: [30, 130] },
-  { radius: 820, rise: [80, 210] },
-  { radius: 1100, rise: [140, 310] },
-  { radius: 1400, rise: [210, 420] },
+  { radius: 600, rise: [8, 38] },
+  { radius: 900, rise: [20, 80] },
+  { radius: 1250, rise: [35, 125] },
 ];
 const SHAPE = {
   wavelength: 170,

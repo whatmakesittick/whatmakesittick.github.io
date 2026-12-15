@@ -20,6 +20,8 @@ export interface SkyLook {
   cloudTint: string;
   band: string;
   bandStrength: number;
+  line: string;
+  lineStrength: number;
 }
 
 export interface WetLook {
@@ -52,8 +54,10 @@ const LOOKS: Readonly<Record<Scheme, WorldLook>> = {
       curve: 0.55,
       clouds: 0.18,
       cloudTint: '#6c7fa6',
-      band: '#bdb7d3',
-      bandStrength: 0.85,
+      band: '#9ba7c8',
+      bandStrength: 0.8,
+      line: '#e8c4a6',
+      lineStrength: 0.75,
     },
     lamps: 2.4,
     windows: '#ffc57a',
@@ -76,6 +80,8 @@ const LOOKS: Readonly<Record<Scheme, WorldLook>> = {
       cloudTint: '#a9b5c1',
       band: '#f2f4f5',
       bandStrength: 0.6,
+      line: '#f6f3ec',
+      lineStrength: 0.4,
     },
     lamps: 0.25,
     windows: '#3c4650',

@@ -18,6 +18,7 @@ import type { WorldTextures } from './paint/textures';
 import { placeRim } from './rim';
 import type { RimUniforms } from './rim';
 import { RIVER_MAP, WATER_EDGE } from './site';
+import { tone } from './sky';
 import { WATER_FRAGMENT, WATER_VERTEX } from './waterShader';
 
 export interface WakeInput {
@@ -82,6 +83,8 @@ function waterUniforms(textures: WorldTextures, rim: RimUniforms) {
     uBody: { value: lit(PALETTE.water, BODY_LIFT) },
     uZenith: { value: new Color(PALETTE.zenith) },
     uHorizon: { value: new Color(PALETTE.horizon) },
+    uBand: { value: tone(LOOK.sky.band, LOOK.sky.bandStrength) },
+    uLine: { value: tone(LOOK.sky.line, LOOK.sky.lineStrength) },
     uHeel: { value: lit(PALETTE.rock, LOOK.wallLight) },
     uToe: { value: lit(PALETTE.forest, LOOK.wallLight) },
     uFoam: { value: new Color(LOOK.foam) },

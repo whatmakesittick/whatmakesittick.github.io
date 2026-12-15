@@ -10,16 +10,16 @@ import type { Texture } from 'three';
 import { FULL_TURN } from '@core/math';
 import type { ResourceTracker } from '@core/scene/resources';
 import { LOOK, PALETTE, SUN_DIRECTION } from './look';
+import { SKY_DOME } from './sky';
 
 const SIZE = { width: 512, height: 256 } as const;
 const HORIZON = SIZE.height / 2;
-const SKY_STOPS = 8;
+const SKY_STOPS = 16;
 const COLUMN = 4;
 const WALLS = { heel: 2.6, toe: 0.45, floor: 0.1 } as const;
 const GLOW = { width: 0.4, height: 0.3 } as const;
 const SHADE = { top: 1.15, foot: 0.55, water: 0.7, deep: 0.35 } as const;
 const BYTE = 255;
-const BAND_FALLOFF = 4;
 
 function style(hex: string, scale = 1): string {
   return new Color(hex).multiplyScalar(scale).getStyle();
@@ -30,6 +30,7 @@ function skyBand(context: CanvasRenderingContext2D): void {
   const zenith = new Color(PALETTE.zenith);
   const horizon = new Color(PALETTE.horizon);
   const band = new Color(LOOK.sky.band);
+  const line = new Color(LOOK.sky.line);
   for (let stop = 0; stop <= SKY_STOPS; stop += 1) {
     const share = stop / SKY_STOPS;
     const up = Math.cos((share * Math.PI) / 2);
@@ -38,7 +39,8 @@ function skyBand(context: CanvasRenderingContext2D): void {
       horizon
         .clone()
         .lerp(zenith, up ** LOOK.sky.curve)
-        .lerp(band, Math.exp(-up * BAND_FALLOFF) * LOOK.sky.bandStrength)
+        .lerp(band, Math.exp(-up * SKY_DOME.bandFalloff) * LOOK.sky.bandStrength)
+        .lerp(line, Math.exp(-up * SKY_DOME.lineFalloff) * LOOK.sky.lineStrength)
         .getStyle(),
     );
   }
