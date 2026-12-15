@@ -16,6 +16,7 @@ const JOB: PaintJob = {
 };
 const WATER = 3;
 const OPEN_SEA = 0.95;
+const STEPPED_SIZE = 256;
 
 function brightness(sample: readonly number[]): number {
   return (sample[0] + sample[1] + sample[2]) / 3;
@@ -60,7 +61,7 @@ describe('site painter', () => {
   });
 
   it('paints every texture in small steps', () => {
-    const steps = paintSteps({ ...JOB, id: 'detail' });
+    const steps = paintSteps({ ...JOB, id: 'detail', size: STEPPED_SIZE });
     let count = 0;
     let step = steps.next();
     while (!step.done) {
@@ -68,7 +69,7 @@ describe('site painter', () => {
       step = steps.next();
     }
     expect(count).toBeGreaterThan(1);
-    expect(step.value.length).toBe(JOB.size * JOB.size * 4);
+    expect(step.value.length).toBe(STEPPED_SIZE * STEPPED_SIZE * 4);
     expect(runNow(paintSteps({ ...JOB, id: 'disc' })).length).toBe(JOB.size * JOB.size * 4);
   });
 });

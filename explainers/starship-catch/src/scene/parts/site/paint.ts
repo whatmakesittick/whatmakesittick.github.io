@@ -42,7 +42,7 @@ interface Caster {
 
 const CHANNELS = 4;
 const BYTE = 255;
-const BAND_ROWS = 8;
+const STEP_PIXELS = 4096;
 const GRID = 256;
 const MASK = GRID - 1;
 const OCTAVE_SHIFT = 37;
@@ -734,9 +734,10 @@ export function* paintSteps(job: PaintJob): Steps<Uint8Array> {
   const pixels = new Uint8Array(job.size * job.size * CHANNELS);
   const paintRow =
     job.id === 'detail' ? detailRows(job.size, pixels) : groundRows({ ...job, id: job.id }, pixels);
+  const rows = Math.max(1, Math.floor(STEP_PIXELS / job.size));
   for (let row = 0; row < job.size; row += 1) {
     paintRow(row);
-    if (row % BAND_ROWS === BAND_ROWS - 1) yield;
+    if (row % rows === rows - 1) yield;
   }
   return pixels;
 }

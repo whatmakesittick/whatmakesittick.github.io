@@ -51,6 +51,10 @@ const LOOK = {
   swellB: [1 / 41, 1 / 57],
   driftA: [-0.0021, 0.0004],
   driftB: [0.0012, 0.0031],
+  turnA: 0.52,
+  turnB: -0.87,
+  turnCaps: 1.9,
+  seaFade: [0.012, 0.05],
   slope: 0.55,
   flatFrom: 600,
   flatTo: 9000,
@@ -71,6 +75,8 @@ const LOOK = {
 
 const f = (value: number) => glslFloat(value, 6);
 const v2 = ([x, y]: readonly [number, number]) => `vec2(${f(x)}, ${f(y)})`;
+const turn = (angle: number) =>
+  `mat2(${f(Math.cos(angle))}, ${f(Math.sin(angle))}, ${f(-Math.sin(angle))}, ${f(Math.cos(angle))})`;
 
 const VERTEX_HEAD = 'varying vec3 vSite;';
 const VERTEX_BODY = 'vSite = (modelMatrix * vec4(transformed, 1.0)).xyz;';
@@ -163,6 +169,12 @@ uniform sampler2D uDetail;
 uniform vec2 uWarp;
 uniform float uTime;
 uniform vec3 uHaze;
+vec4 seaDetail(vec2 p, mat2 turn, vec2 scale, vec2 drift) {
+  vec2 uv = turn * p * scale + uTime * drift;
+  vec2 foot = fwidth(uv);
+  float keep = 1.0 - smoothstep(${f(LOOK.seaFade[0])}, ${f(LOOK.seaFade[1])}, max(foot.x, foot.y));
+  return mix(vec4(0.5), texture2D(uDetail, uv), keep);
+}
 ${shadows ? shadowGlsl() : ''}
 `;
 }
@@ -175,7 +187,7 @@ float water = siteTone.a;
 float open = smoothstep(${f(LOOK.openWater[0])}, ${f(LOOK.openWater[1])}, water);
 float grain = texture2D(uDetail, vSite.xz * ${f(LOOK.grain)}).b * 0.6 + texture2D(uDetail, vSite.xz * ${f(LOOK.grainWide)}).a * 0.4;
 diffuseColor.rgb *= siteTone.rgb * mix(1.0, ${f(LOOK.grainLow)} + ${f(LOOK.grainSpan)} * grain, 1.0 - water);
-float caps = smoothstep(${f(LOOK.caps[0])}, ${f(LOOK.caps[1])}, texture2D(uDetail, vSite.xz * ${v2(LOOK.capScale)} + uTime * ${v2(LOOK.capDrift)}).b);
+float caps = smoothstep(${f(LOOK.caps[0])}, ${f(LOOK.caps[1])}, seaDetail(vSite.xz, ${turn(LOOK.turnCaps)}, ${v2(LOOK.capScale)}, ${v2(LOOK.capDrift)}).b);
 caps *= open * (1.0 - smoothstep(${f(LOOK.capFar[0])}, ${f(LOOK.capFar[1])}, siteFar));
 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(${f(LOOK.capWhite)}), caps * ${f(LOOK.capShare)});
 ${
@@ -194,8 +206,8 @@ roughnessFactor = mix(roughnessFactor, mix(${f(LOOK.seaNear)}, ${f(LOOK.seaFar)}
 `;
 
 const NORMAL_BODY = /* glsl */ `
-vec2 swell = texture2D(uDetail, vSite.xz * ${v2(LOOK.swellA)} + uTime * ${v2(LOOK.driftA)}).rg
-  + texture2D(uDetail, vSite.xz * ${v2(LOOK.swellB)} + uTime * ${v2(LOOK.driftB)}).rg - 1.0;
+vec2 swell = (seaDetail(vSite.xz, ${turn(LOOK.turnA)}, ${v2(LOOK.swellA)}, ${v2(LOOK.driftA)}).rg - 0.5) * ${turn(LOOK.turnA)}
+  + (seaDetail(vSite.xz, ${turn(LOOK.turnB)}, ${v2(LOOK.swellB)}, ${v2(LOOK.driftB)}).rg - 0.5) * ${turn(LOOK.turnB)};
 swell *= ${f(LOOK.slope)} * mix(${f(LOOK.calm)}, 1.0, open) * (1.0 - smoothstep(${f(LOOK.flatFrom)}, ${f(LOOK.flatTo)}, siteFar));
 normal = normalize(mix(normal, normalize((viewMatrix * vec4(-swell.x, 1.0, -swell.y, 0.0)).xyz), water));
 `;
