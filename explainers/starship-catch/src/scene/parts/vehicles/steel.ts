@@ -1,0 +1,218 @@
+import {
+  ClampToEdgeWrapping,
+  DataTexture,
+  LinearFilter,
+  LinearMipmapLinearFilter,
+  MeshPhysicalMaterial,
+  MeshStandardMaterial,
+  RepeatWrapping,
+  SRGBColorSpace,
+  Vector2,
+} from 'three';
+import type { MeshStandardMaterialParameters, Texture } from 'three';
+import { FULL_TURN, clamp } from '@core/math';
+import { THEME } from '../../../theme';
+import type { MaterialGroup, PartContext } from '../context';
+import { owned } from '../context';
+import { hash } from './shapes';
+
+export type HeatAt = (azimuth: number, y: number) => number;
+
+export interface SteelMaps {
+  rough: Texture;
+  normal: Texture;
+}
+
+export const RING_M = 1.8;
+const CHANNELS = 4;
+const BYTE = 255;
+const ANISOTROPY = 4;
+const DETAIL = {
+  size: 256,
+  rings: 4,
+  around: 4,
+  weld: 1.6,
+  weldDepth: 0.6,
+  seamDepth: 0.45,
+  streak: 0.3,
+  zone: 3,
+} as const;
+const ROUGH = { base: 0.34, ring: 0.1, streak: 0.12, grain: 0.04, weld: 0.16 } as const;
+const TONE = { width: 64, height: 256, ring: 0.1, warm: 0.04 } as const;
+const HEAT: readonly (readonly [number, number, number])[] = [
+  [1, 1, 1],
+  [0.93, 0.84, 0.62],
+  [0.8, 0.6, 0.36],
+  [0.56, 0.38, 0.5],
+  [0.3, 0.42, 0.64],
+];
+const STEEL = {
+  metalness: 0.72,
+  reflection: 1,
+  normal: 0.6,
+} as const;
+export const MACHINED: MeshStandardMaterialParameters = {
+  color: '#eef3f8',
+  metalness: 0.25,
+  roughness: 0.3,
+  envMapIntensity: 0.8,
+};
+export const PAD: MeshStandardMaterialParameters = {
+  color: '#151618',
+  metalness: 0.1,
+  roughness: 0.85,
+};
+
+function dataTexture(
+  pixels: Uint8Array,
+  size: readonly [number, number],
+  repeat: readonly [number, number],
+  wrapT: Texture['wrapT'] = RepeatWrapping,
+): DataTexture {
+  const texture = new DataTexture(pixels, ...size);
+  texture.wrapS = RepeatWrapping;
+  texture.wrapT = wrapT;
+  texture.magFilter = LinearFilter;
+  texture.minFilter = LinearMipmapLinearFilter;
+  texture.generateMipmaps = true;
+  texture.anisotropy = ANISOTROPY;
+  texture.repeat.set(...repeat);
+  texture.needsUpdate = true;
+  return texture;
+}
+
+function ridge(offset: number, width: number): number {
+  return Math.exp(-(offset * offset) / (width * width));
+}
+
+function ridgeSlope(offset: number, width: number): number {
+  return ((-2 * offset) / (width * width)) * ridge(offset, width);
+}
+
+function writeNormal(pixels: Uint8Array, index: number, x: number, y: number): void {
+  const length = Math.hypot(x, y, 1);
+  pixels[index] = ((x / length + 1) * BYTE) / 2;
+  pixels[index + 1] = ((y / length + 1) * BYTE) / 2;
+  pixels[index + 2] = ((1 / length + 1) * BYTE) / 2;
+  pixels[index + 3] = BYTE;
+}
+
+function streaks(size: number): number[] {
+  const raw = Array.from({ length: size }, (_, column) => hash(column) - 1 / 2);
+  return raw.map(
+    (value, column) => (value + raw[(column + 1) % size] + raw[(column + size - 1) % size]) / 3,
+  );
+}
+
+export function detailPixels(size: number = DETAIL.size): readonly [Uint8Array, Uint8Array] {
+  const ringPixels = size / DETAIL.rings;
+  const rough = new Uint8Array(size * size * CHANNELS);
+  const normal = new Uint8Array(size * size * CHANNELS);
+  const streak = streaks(size);
+  for (let row = 0; row < size; row += 1) {
+    const ring = Math.floor(row / ringPixels);
+    const along = (row + 1 / 2) / ringPixels;
+    const weld = (along - Math.round(along)) * ringPixels;
+    const seam = Math.floor(hash(ring + DETAIL.rings) * size);
+    const ringRough = ROUGH.base + (hash(ring + 2 * DETAIL.rings) - 1 / 2) * ROUGH.ring;
+    for (let column = 0; column < size; column += 1) {
+      const index = (row * size + column) * CHANNELS;
+      const across = ((column - seam + (3 * size) / 2) % size) - size / 2;
+      const slope = streak[(column + 1) % size] - streak[column];
+      writeNormal(
+        normal,
+        index,
+        -ridgeSlope(across, DETAIL.weld) * DETAIL.seamDepth + slope * DETAIL.streak,
+        -ridgeSlope(weld, DETAIL.weld) * DETAIL.weldDepth,
+      );
+      const heat = Math.max(ridge(weld, DETAIL.zone), ridge(across, DETAIL.zone));
+      const level =
+        ringRough +
+        streak[column] * ROUGH.streak +
+        (hash(index) - 1 / 2) * ROUGH.grain +
+        heat * ROUGH.weld;
+      rough.fill(clamp(level, 0, 1) * BYTE, index, index + CHANNELS);
+    }
+  }
+  return [rough, normal];
+}
+
+export function heatTint(level: number): readonly [number, number, number] {
+  const at = clamp(level, 0, 1) * (HEAT.length - 1);
+  const low = Math.min(Math.floor(at), HEAT.length - 2);
+  const share = at - low;
+  const mix = (channel: number) =>
+    HEAT[low][channel] * (1 - share) + HEAT[low + 1][channel] * share;
+  return [mix(0), mix(1), mix(2)];
+}
+
+export function tonePixels(height: number, heat: HeatAt, seed: number): Uint8Array {
+  const pixels = new Uint8Array(TONE.width * TONE.height * CHANNELS);
+  for (let row = 0; row < TONE.height; row += 1) {
+    const y = ((row + 1 / 2) / TONE.height) * height;
+    const ring = Math.floor(y / RING_M) + seed;
+    const tone = 1 - TONE.ring * hash(ring);
+    const warm = (hash(ring + seed) - 1 / 2) * TONE.warm;
+    for (let column = 0; column < TONE.width; column += 1) {
+      const tint = heatTint(heat(((column + 1 / 2) / TONE.width) * FULL_TURN, y));
+      const index = (row * TONE.width + column) * CHANNELS;
+      [warm, 0, -warm].forEach((shift, channel) => {
+        pixels[index + channel] = clamp(tint[channel] * (tone + shift), 0, 1) * BYTE;
+      });
+      pixels[index + 3] = BYTE;
+    }
+  }
+  return pixels;
+}
+
+export function steelMaps(context: PartContext): SteelMaps {
+  const [rough, normal] = detailPixels();
+  const repeat = [DETAIL.around, 1 / (DETAIL.rings * RING_M)] as const;
+  return {
+    rough: context.tracker.track(dataTexture(rough, [DETAIL.size, DETAIL.size], repeat)),
+    normal: context.tracker.track(dataTexture(normal, [DETAIL.size, DETAIL.size], repeat)),
+  };
+}
+
+export function toneMap(context: PartContext, height: number, heat: HeatAt, seed: number) {
+  const pixels = tonePixels(height, heat, seed);
+  const size = [TONE.width, TONE.height] as const;
+  const texture = dataTexture(pixels, size, [1, 1 / height], ClampToEdgeWrapping);
+  texture.colorSpace = SRGBColorSpace;
+  return context.tracker.track(texture);
+}
+
+export function steel(
+  context: PartContext,
+  group: MaterialGroup,
+  maps: SteelMaps,
+  tone: Texture | null,
+): MeshPhysicalMaterial {
+  return owned(
+    context,
+    group,
+    new MeshPhysicalMaterial({
+      color: THEME.steel,
+      map: tone,
+      metalness: STEEL.metalness,
+      roughness: 1,
+      roughnessMap: maps.rough,
+      normalMap: maps.normal,
+      normalScale: new Vector2(STEEL.normal, STEEL.normal),
+      envMap: context.environment,
+      envMapIntensity: STEEL.reflection,
+    }),
+  );
+}
+
+export function finish(
+  context: PartContext,
+  group: MaterialGroup,
+  parameters: MeshStandardMaterialParameters,
+): MeshStandardMaterial {
+  return owned(
+    context,
+    group,
+    new MeshStandardMaterial({ envMap: context.environment, ...parameters }),
+  );
+}

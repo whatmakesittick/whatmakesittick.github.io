@@ -1,0 +1,232 @@
+import { BoxGeometry } from 'three';
+import type { BufferGeometry } from 'three';
+import { anchorAt } from '@core/scene/parts';
+import type { Steps } from '@core/scene/pacing';
+import { smoothstep } from '@core/math';
+import { BOOSTER } from '../../../model/layout';
+import { BOOSTER_STEPS } from '../../../model/booster';
+import { BOOSTER_ENGINE_SETS } from '../../../model/engines';
+import { BELL_EXIT_Y } from '../../constants';
+import { BOOSTER_ENGINE_POINTS } from '../../geometry/engines';
+import { Batch, namedGroup } from '../context';
+import type { PartContext } from '../context';
+import { buildBay } from './bay';
+import type { BaySpec, VehicleBody } from './bay';
+import { facets, lathe, onRing, slab } from './shapes';
+import type { Slab } from './shapes';
+import { MACHINED, PAD, finish, steel, toneMap } from './steel';
+import type { SteelMaps } from './steel';
+
+const R = BOOSTER.radius;
+const SKIRT = 0.55;
+const WALL_GAP = 0.08;
+const SEGMENTS = 72;
+const CATCH_S = 0;
+const QUARTER = Math.PI / 2;
+const VENT = { bottom: 69.4, top: 71.5, inner: 4.28, ribs: 40, half: 0.1 } as const;
+const RIM = { inner: 4.32, depth: 0.5 } as const;
+const DOME = { peak: 72, steps: 8 } as const;
+const RACEWAY = {
+  azimuths: [Math.PI - 0.13, Math.PI + 0.13],
+  cover: { inner: R - 0.05, outer: R + 0.26, bottom: 2.4, top: 68.9, half: 0.3 },
+  clamp: { inner: R - 0.05, outer: R + 0.34, half: 0.37, height: 0.14 },
+  every: 3.6,
+  round: 0.08,
+} as const;
+const FIN = {
+  azimuths: [0, QUARTER, -QUARTER],
+  root: 4.95,
+  frame: 0.14,
+  web: 0.035,
+  pitch: 0.45,
+} as const;
+const FIN_BOTTOM = BOOSTER.finHinge - BOOSTER.finDepth / 2;
+const FAIRING: Slab = { inner: 4.3, outer: 5.02, bottom: 62.9, top: 65.3, half: 0.85 };
+const ACTUATOR: Slab = { inner: 4.35, outer: 4.85, bottom: 65.3, top: 66.4, half: 0.52 };
+const PAD_HEIGHT = 0.08;
+const { catchBlock } = BOOSTER;
+const BLOCK: Slab = {
+  inner: R - 0.1,
+  outer: catchBlock.outer,
+  bottom: BOOSTER.catchHeight + PAD_HEIGHT,
+  top: FIN_BOTTOM,
+  half: catchBlock.width / 2,
+};
+const PAD_SLAB: Slab = {
+  inner: catchBlock.inner,
+  outer: catchBlock.outer - 0.04,
+  bottom: BOOSTER.catchHeight,
+  top: BOOSTER.catchHeight + PAD_HEIGHT + 0.02,
+  half: catchBlock.width / 2 - 0.04,
+};
+const ROUND = { fairing: 0.18, actuator: 0.12, block: 0.05 } as const;
+const HEAT = { aft: 12, vent: 70.6, ventHalf: 3.4, ventLevel: 0.5, seed: 11 } as const;
+const DARK = { color: '#3a3c40', metalness: 0.8, roughness: 0.5, envMapIntensity: 0.7 } as const;
+const FIN_FINISH = {
+  color: '#55585e',
+  metalness: 0.65,
+  roughness: 0.55,
+  envMapIntensity: 0.8,
+} as const;
+const ANCHOR = { hull: Math.PI / 4, below: -1, padInset: 0.55 } as const;
+
+const BAY: BaySpec = {
+  part: 'boosterEngines',
+  bell: {
+    exit: BOOSTER.nozzleExitRadius,
+    length: BOOSTER.bellLength,
+    throat: 0.24,
+    lift: BELL_EXIT_Y,
+  },
+  points: BOOSTER_ENGINE_POINTS,
+  gimballed: BOOSTER_ENGINE_SETS.thirteen.length,
+  burns: [
+    { set: BOOSTER_ENGINE_SETS.three, off: CATCH_S },
+    { set: BOOSTER_ENGINE_SETS.five, off: BOOSTER_STEPS.three },
+    { set: BOOSTER_ENGINE_SETS.thirteen, off: BOOSTER_STEPS.five },
+  ],
+  plate: BOOSTER.bellLength + 1,
+  skirt: SKIRT,
+};
+
+function boosterHeat(_azimuth: number, y: number): number {
+  const vent = HEAT.ventLevel * smoothstep(Math.abs(y - HEAT.vent), HEAT.ventHalf, 0);
+  return Math.max(smoothstep(y, HEAT.aft, 0), vent);
+}
+
+function hull(): BufferGeometry[] {
+  const crown = facets(
+    [
+      [VENT.inner, VENT.top],
+      [R, VENT.top],
+      [R, BOOSTER.height],
+      [RIM.inner, BOOSTER.height],
+      [RIM.inner, BOOSTER.height - RIM.depth],
+    ],
+    SEGMENTS,
+  );
+  const wall = facets(
+    [
+      [R - WALL_GAP, SKIRT],
+      [R, SKIRT],
+      [R, VENT.bottom],
+      [VENT.inner, VENT.bottom],
+    ],
+    SEGMENTS,
+  );
+  const ribs = Array.from({ length: VENT.ribs }, (_, index) =>
+    slab(
+      { inner: VENT.inner - 0.02, outer: R, bottom: VENT.bottom, top: VENT.top, half: VENT.half },
+      (index * 2 * Math.PI) / VENT.ribs,
+    ),
+  );
+  return [wall, crown, ...ribs, ...raceways(), ...FIN.azimuths.flatMap(finRoot)];
+}
+
+function raceways(): BufferGeometry[] {
+  const { cover, clamp, every, round } = RACEWAY;
+  const clamps = Math.floor((cover.top - cover.bottom) / every);
+  return RACEWAY.azimuths.flatMap((azimuth) => [
+    slab(cover, azimuth, round),
+    ...Array.from({ length: clamps }, (_, index) => {
+      const y = cover.bottom + every * (index + 1 / 2);
+      return slab({ ...clamp, bottom: y, top: y + clamp.height }, azimuth);
+    }),
+  ]);
+}
+
+function finRoot(azimuth: number): BufferGeometry[] {
+  return [slab(FAIRING, azimuth, ROUND.fairing), slab(ACTUATOR, azimuth, ROUND.actuator)];
+}
+
+function dome(): BufferGeometry {
+  const steps = Array.from({ length: DOME.steps + 1 }, (_, step) => (step / DOME.steps) * QUARTER);
+  const rise = DOME.peak - VENT.bottom;
+  return lathe(
+    steps.map((angle) => [VENT.inner * Math.cos(angle), VENT.bottom + rise * Math.sin(angle)]),
+    SEGMENTS,
+  );
+}
+
+function bar(length: number, x: number, z: number, turn: number, width: number) {
+  const geometry = new BoxGeometry(length, BOOSTER.finDepth, width).rotateY(turn);
+  return geometry.translate(x, BOOSTER.finHinge, z);
+}
+
+function lattice(): BufferGeometry[] {
+  const inner = FIN.root;
+  const outer = R + BOOSTER.finSpan;
+  const half = BOOSTER.finWidth / 2;
+  const span = outer - inner;
+  const middle = (inner + outer) / 2;
+  const frame = [
+    bar(FIN.frame, inner + FIN.frame / 2, 0, 0, 2 * half),
+    bar(FIN.frame, outer - FIN.frame / 2, 0, 0, 2 * half),
+    bar(span, middle, half - FIN.frame / 2, 0, FIN.frame),
+    bar(span, middle, FIN.frame / 2 - half, 0, FIN.frame),
+  ];
+  const low = inner + FIN.frame / 2;
+  const high = outer - FIN.frame / 2;
+  const edge = half - FIN.frame / 2;
+  const step = FIN.pitch * Math.SQRT2;
+  const webs: BufferGeometry[] = [];
+  [1, -1].forEach((sign) => {
+    for (let offset = low - edge + step / 2; offset < high + edge; offset += step) {
+      const from = Math.max(-edge, sign > 0 ? low - offset : offset - high);
+      const to = Math.min(edge, sign > 0 ? high - offset : offset - low);
+      if (to - from < FIN.web) continue;
+      const z = (from + to) / 2;
+      const turn = sign > 0 ? -Math.PI / 4 : (-3 * Math.PI) / 4;
+      webs.push(bar((to - from) * Math.SQRT2, offset + sign * z, z, turn, FIN.web));
+    }
+  });
+  return [...frame, ...webs];
+}
+
+function fins(): BufferGeometry[] {
+  const shape = lattice();
+  return FIN.azimuths.flatMap((azimuth) => shape.map((piece) => piece.clone().rotateY(-azimuth)));
+}
+
+function blocks(side: 'block' | 'pad'): BufferGeometry[] {
+  return [QUARTER, -QUARTER].map((azimuth) =>
+    side === 'block' ? slab(BLOCK, azimuth, ROUND.block) : slab(PAD_SLAB, azimuth),
+  );
+}
+
+export function* buildBooster(context: PartContext, maps: SteelMaps): Steps<VehicleBody> {
+  const root = namedGroup('booster');
+  const batch = new Batch(context);
+  const hullSteel = steel(
+    context,
+    'booster',
+    maps,
+    toneMap(context, BOOSTER.height, boosterHeat, HEAT.seed),
+  );
+  hull().forEach((piece) => batch.addWith(hullSteel, piece));
+  batch.addWith(finish(context, 'booster', DARK), dome());
+  yield;
+  const finMetal = finish(context, 'gridFins', FIN_FINISH);
+  fins().forEach((piece) => batch.addWith(finMetal, piece));
+  const machined = finish(context, 'boosterCatchPoints', MACHINED);
+  blocks('block').forEach((piece) => batch.addWith(machined, piece));
+  const pad = finish(context, 'boosterCatchPoints', PAD);
+  blocks('pad').forEach((piece) => batch.addWith(pad, piece));
+  batch.flush(root);
+  yield;
+  const bay = buildBay(context, BAY, R);
+  root.add(bay.root);
+  const at = (radius: number, azimuth: number, y: number) =>
+    anchorAt(root, ...onRing(radius, azimuth, y).toArray());
+  return {
+    root,
+    anchors: [
+      ['booster', at(R, ANCHOR.hull, BOOSTER.height / 2)],
+      ['gridFins', at(R + BOOSTER.finSpan, QUARTER, BOOSTER.finHinge)],
+      ['boosterCatchPoints', at(catchBlock.outer - ANCHOR.padInset, QUARTER, BOOSTER.catchHeight)],
+      ['boosterEngines', anchorAt(bay.root, 0, ANCHOR.below, 0)],
+    ],
+    set: (vehicle, time) => bay.set(vehicle.throttles, time),
+    tick: (seconds) => bay.tick(seconds),
+  };
+}
