@@ -5,11 +5,14 @@ const LIGHT_SCHEME = activeScheme() === 'light';
 export const FLAME = {
   lengthM: 60,
   referenceEngines: 3,
-  lengthPower: 0.3,
+  lengthPower: 0.4,
   coreShare: 0.45,
   coreSpread: 0.035,
   pushSpread: 0.22,
   pushCoreShare: 0.6,
+  headShare: 0.03,
+  pushHead: 0.25,
+  column: { gain: 0.75, head: 0.12, shown: 0.02 },
   bowlAnchor: 8,
   seeThrough: 0.7,
   seeFrom: [0.75, 0.95],
@@ -21,7 +24,7 @@ export const FLAME = {
   coreGain: LIGHT_SCHEME ? 1.4 : 1,
   cover: 0.7,
   anchorShare: 1 / 3,
-  timeWrap: 50,
+  timeWrap: 120,
   segments: { coreRadial: 12, coreLength: 28, envelopeRadial: 36, envelopeLength: 44 },
 } as const;
 

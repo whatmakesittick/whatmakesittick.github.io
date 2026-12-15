@@ -163,6 +163,7 @@ uniform float uTime;
 uniform float uGain;
 uniform float uPush;
 uniform float uSee;
+uniform float uHead;
 uniform vec3 uFlame;
 uniform vec3 uPink;
 uniform vec3 uHot;
@@ -180,9 +181,10 @@ void main() {
   vec3 colour = mix(uHot, uFlame, smoothstep(0.0, 0.3, vShare + 0.2 * (turbulence - 0.5) - 0.2 * uPush));
   colour = mix(colour, uPink, smoothstep(0.5, 1.0, vShare));
   float near = mix(0.15, 1.0, smoothstep(15.0, 60.0, length(vWorld - cameraPosition)));
-  float shape = smoothstep(0.0, 0.03 + 0.25 * uPush, vShare) * (1.0 - smoothstep(0.3 - 0.15 * uPush, 1.0, vShare));
+  float shape = smoothstep(0.0, uHead, vShare) * (1.0 - smoothstep(0.3 - 0.15 * uPush, 1.0, vShare));
+  float pulse = 0.6 + 0.8 * noise(vec2(vDistance * 0.05 - uTime * 2.5, vShare * 3.0));
   float edge = smoothstep(0.0, 0.5, facing + 0.4 * (turbulence - 0.5));
-  float glow = (0.24 * pow(facing, 0.8) + 0.16 * rim * streaks) * (0.3 + 1.2 * tongues) * edge * shape * near;
+  float glow = (0.24 * pow(facing, 0.8) + 0.16 * rim * streaks) * (0.3 + 1.2 * tongues) * edge * shape * near * pulse;
   float light = glow * uGain * uSee;
   gl_FragColor = vec4(colour * light, min(1.0, light * COVER));
   ${OUTPUT}

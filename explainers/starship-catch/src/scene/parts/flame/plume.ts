@@ -11,6 +11,7 @@ import { AFTERGLOW, DUST, FLAME, FLAME_COLOURS, GLOW, RENDER_ORDER } from './con
 import { ENGINE_POINTS, EXIT_RADIUS } from './jet';
 import type { Jet } from './jet';
 import { glowMaterial, value } from './materials';
+import type { Uniforms } from './materials';
 import {
   CORE_FRAGMENT,
   CORE_VERTEX,
@@ -56,11 +57,23 @@ export class Plume {
     uSpread: value(0),
     uGain: value<number>(FLAME.coreGain),
   };
-  private readonly envelope = { uLength: value(0), uRadius: value(0), uGain: value(0) };
+  private readonly envelope = {
+    uLength: value(0),
+    uRadius: value(0),
+    uGain: value(0),
+    uHead: value<number>(FLAME.headShare),
+  };
+  private readonly trail = {
+    uLength: value(0),
+    uGain: value(0),
+    uHead: value<number>(FLAME.column.head),
+    uPush: value(0),
+  };
   private readonly share = value(1);
   private readonly cores: InstancedMesh;
   private readonly glows: InstancedMesh;
   private readonly sheath: Mesh;
+  private readonly column: Mesh;
   private readonly matrix = new Matrix4();
   private readonly heat = new Color();
 
@@ -86,23 +99,21 @@ export class Plume {
       ),
       MAX_ENGINES,
     );
-    this.sheath = meshOf(
-      context,
-      cone(segments.envelopeRadial, segments.envelopeLength),
-      glowMaterial(
+    const tones = { uFlame: flame, uPink: value(new Color(FLAME_COLOURS.pink)), uHot: hot };
+    const sheath = (uniforms: Uniforms) =>
+      meshOf(
         context,
-        {
-          ...motion,
-          ...this.envelope,
-          uFlame: flame,
-          uPink: value(new Color(FLAME_COLOURS.pink)),
-          uHot: hot,
-        },
-        ENVELOPE_VERTEX,
-        ENVELOPE_FRAGMENT,
-        'cover',
-      ),
-    );
+        cone(segments.envelopeRadial, segments.envelopeLength),
+        glowMaterial(
+          context,
+          { ...motion, ...tones, ...uniforms },
+          ENVELOPE_VERTEX,
+          ENVELOPE_FRAGMENT,
+          'cover',
+        ),
+      );
+    this.sheath = sheath(this.envelope);
+    this.column = sheath({ ...this.envelope, ...this.trail });
     this.glows = instancedOf(
       context,
       new PlaneGeometry(1, 1),
@@ -117,9 +128,10 @@ export class Plume {
     [this.cores, this.glows].forEach((mesh) => mesh.setColorAt(0, this.heat));
     this.cores.renderOrder = RENDER_ORDER.flame;
     this.sheath.renderOrder = RENDER_ORDER.flame;
+    this.column.renderOrder = RENDER_ORDER.flame;
     this.glows.renderOrder = RENDER_ORDER.glow;
     this.sheath.add(this.anchor);
-    this.root.add(...[this.cores, this.sheath, this.glows].map(shown));
+    this.root.add(...[this.cores, this.sheath, this.column, this.glows].map(shown));
   }
 
   get burning(): boolean {
@@ -140,6 +152,7 @@ export class Plume {
     this.root.visible = vehicle.visible && this.glows.count > 0;
     this.cores.visible = lit > 0;
     this.sheath.visible = lit > 0;
+    this.column.visible = lit > 0 && jet.push > FLAME.column.shown;
     if (lit === 0) return;
     const push = jet.push;
     this.push.value = push;
@@ -153,7 +166,11 @@ export class Plume {
     this.core.uGain.value =
       FLAME.coreGain * Math.sqrt(FLAME.referenceEngines / Math.max(lit, FLAME.referenceEngines));
     this.envelope.uLength.value = jet.length;
-    this.envelope.uGain.value = FLAME.envelopeGain * Math.min(1, jet.thrust) * (1 + push);
+    const gain = FLAME.envelopeGain * Math.min(1, jet.thrust);
+    this.envelope.uGain.value = gain * (1 + push);
+    this.envelope.uHead.value = FLAME.headShare + FLAME.pushHead * push;
+    this.trail.uLength.value = jet.length;
+    this.trail.uGain.value = gain * push * FLAME.column.gain;
     this.share.value = 1 / Math.sqrt(lit);
     this.anchor.position.y = lerp(-jet.length * FLAME.anchorShare, -FLAME.bowlAnchor, push);
   }
@@ -203,6 +220,7 @@ export class Plume {
         radius = Math.max(radius, Math.hypot(x - centreX, z - centreZ));
     });
     this.sheath.position.set(centreX, BELL_EXIT_Y, centreZ);
+    this.column.position.copy(this.sheath.position);
     this.envelope.uRadius.value = radius + EXIT_RADIUS[vehicle.id];
   }
 }
