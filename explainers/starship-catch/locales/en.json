@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "How a tower catches a rocket",
+    "title": "How a tower catches SpaceX's Starship",
     "eyebrow": "Starship catch",
     "tagline": "A tower's arms never grab a falling rocket. Starship's booster first slows itself to walking pace, then the arms close and take its weight.",
-    "description": "Watch Starship's booster and ship come home to the tower at Starbase in 3D: the fall, the landing burn, the closing arms and the weight they hold.",
+    "description": "See in 3D how SpaceX's Mechazilla tower catches Starship: the Super Heavy booster's fall and landing burn, the closing chopstick arms, then the ship.",
     "summary": "The fall from almost 100 km, a landing burn that steps down from 13 engines to 5 and then 3, the closing arms, the weight they hold, and the ship's flip.",
-    "socialAlt": "A steel rocket booster coming down on its engine flame between two open arms of a tall dark lattice tower, beside the title How a tower catches a rocket"
+    "socialAlt": "A steel rocket booster coming down on its engine flame between two open arms of a tall dark lattice tower, beside the title How a tower catches SpaceX's Starship"
   },
   "stage": {
     "label": "Interactive rocket catch model",
