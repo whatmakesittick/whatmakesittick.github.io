@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "title": "Cómo se mantiene en el aire una tabla voladora",
+    "eyebrow": "Hoverboard volador",
+    "tagline": "Diez hélices sostienen a una persona: lanzan el aire hacia abajo más rápido que el viento de un temporal, mientras una pequeña placa electrónica corrige el equilibrio cientos de veces por segundo.",
+    "description": "Mira en 3D cómo un hoverboard volador de diez hélices levanta a una persona, guarda el equilibrio, avanza, gasta su batería y aguanta si falla un motor.",
+    "summary": "Una tabla con diez hélices y una persona encima: cómo se eleva, se mantiene nivelada, avanza, vacía su batería y aguanta cuando se para un motor.",
+    "socialAlt": "Una tabla blanca hexagonal, con un borde de luz cian y diez hélices girando, suspendida a poca altura sobre un río en el fondo de un cañón; encima va una persona con casco, de pie y de lado. Al lado, el título «Cómo se mantiene en el aire una tabla voladora»"
+  },
+  "stage": {
+    "label": "Modelo interactivo de una tabla voladora",
+    "gauge": "Vuelo en tiempo real"
+  },
+  "timeline": {
+    "label": "Tiempo de vuelo",
+    "phases": "Ir a una parte del vuelo",
+    "speed": "Velocidad de reproducción",
+    "value": "{{seconds}} s",
+    "during": "{{seconds}} s, {{phase}}",
+    "speedValue": "{{factor}}x",
+    "speedDescribe": "{{factor}} veces la velocidad real",
+    "phase": {
+      "spinUp": "Arranque",
+      "liftOff": "Despegue",
+      "hover": "Estacionario",
+      "lean": "Inclinación al frente",
+      "cruise": "Crucero",
+      "brake": "Frenado",
+      "landing": "Aterrizaje"
+    },
+    "jump": {
+      "spinUp": "Ir al arranque",
+      "liftOff": "Ir al despegue",
+      "hover": "Ir al vuelo estacionario",
+      "lean": "Ir al momento en que la tabla se inclina hacia adelante",
+      "cruise": "Ir al vuelo de crucero",
+      "brake": "Ir al frenado",
+      "landing": "Ir al aterrizaje"
+    },
+    "detail": {
+      "spinUp": "las hélices arrancan mientras la tabla sigue apoyada en sus patas",
+      "liftOff": "la tabla deja la plataforma y sube hasta 3 m",
+      "hover": "la tabla se mantiene a 3 m mientras los motores compensan el balanceo de la persona",
+      "lean": "la tabla se inclina hacia adelante y acelera hasta 29 km/h",
+      "cruise": "la tabla vuela bajo sobre el río a 29 km/h",
+      "brake": "la tabla se inclina hacia atrás y frena hasta detenerse",
+      "landing": "la tabla se posa en la plataforma y las hélices se detienen"
+    },
+    "moment": {
+      "liftOff": "Despegue",
+      "motorStops": "Se para el motor",
+      "leanStart": "Inclinación al frente",
+      "cruising": "En crucero",
+      "brakeStart": "Frenado"
+    }
+  },
+  "controls": {
+    "label": "Controles del modelo",
+    "rider": "Peso de la persona",
+    "riderOptions": {
+      "60": "60 kg",
+      "75": "75 kg",
+      "100": "100 kg"
+    },
+    "motors": "Motores",
+    "motorsOptions": {
+      "all": "Los diez",
+      "oneOut": "Uno parado"
+    },
+    "groups": {
+      "moment": "Ir a un momento",
+      "motors": "Motores en marcha"
+    },
+    "views": {
+      "airflow": {
+        "name": "Flujo de aire",
+        "short": "Aire",
+        "hint": "El aire que pasa por las hélices (A)"
+      },
+      "forces": {
+        "name": "Fuerzas",
+        "short": "Fuerzas",
+        "hint": "Peso, empuje y resistencia del aire (F)"
+      },
+      "centreOfMass": {
+        "name": "Centro de masas",
+        "short": "Equilibrio",
+        "hint": "Punto de equilibrio de la tabla y la persona (C)"
+      },
+      "labels": {
+        "name": "Etiquetas",
+        "short": "Etiquetas",
+        "hint": "Nombres de las piezas (L)"
+      }
+    }
+  },
+  "readouts": {
+    "thrust": "Empuje",
+    "power": "Potencia",
+    "battery": "Batería restante",
+    "tilt": "Inclinación",
+    "height": "Altura",
+    "speed": "Velocidad",
+    "level": "Nivelada"
+  },
+  "gauge": {
+    "motorMap": "Carga de los motores, vista desde arriba",
+    "busiest": "Motor más cargado: {{percent}} %",
+    "motorMapLabel": "Plano de los diez motores visto desde arriba, con cada motor sombreado según la fuerza con que empuja. El más cargado trabaja al {{busiest}} % de su empuje máximo.",
+    "motorMapStopped": "Plano de los motores visto desde arriba, con cada uno sombreado según la fuerza con que empuja. El motor de la esquina delantera del lado de puntas está parado. El más cargado de los otros nueve trabaja al {{busiest}} % de su empuje máximo."
+  },
+  "units": {
+    "thrustOf": "{{value}} de {{max}} kgf",
+    "kgf": "{{value}} kgf",
+    "kilowatts": "{{value}} kW",
+    "batteryLeft": "{{percent}} %, {{minutes}} min en estacionario",
+    "noseDown": "{{value}}° hacia adelante",
+    "noseUp": "{{value}}° hacia atrás",
+    "metres": "{{value}} m",
+    "kmh": "{{value}} km/h",
+    "metresPerSecond": "{{value}} m/s",
+    "percentMore": "{{value}} % más de empuje",
+    "centimetres": "{{value}} cm",
+    "newtons": "{{value}} N",
+    "kilograms": "{{value}} kg",
+    "minutes": "{{value}} min",
+    "timesWeight": "{{value}} veces el peso",
+    "percent": "{{value}} %",
+    "tooHeavy": "demasiado pesada para mantenerse en el aire"
+  },
+  "chapters": {
+    "board": {
+      "motors": "Motores",
+      "motorsValue": "diez, cada uno con su hélice al descubierto",
+      "thrust": "Empuje",
+      "thrustValue": "más de 30 kgf cada motor, unos 300 kgf en total, según su creador",
+      "rider": "Peso de la persona",
+      "riderValue": "unos 70 kg, según su creador",
+      "model": "Nuestro modelo",
+      "modelValue": "hélices de 24 pulgadas y 130 kg en total con una persona de 75 kg, según nuestra estimación"
+    },
+    "lift": {
+      "each": "Empuje de cada motor",
+      "wake": "Velocidad del aire bajo la tabla",
+      "ground": "Efecto suelo",
+      "area": "Superficie que barren las hélices",
+      "areaValue": "unos 2,9 m² entre las diez, según nuestra estimación",
+      "gale": "Un temporal",
+      "galeValue": "de unos 17 a 21 m/s, más lento que el aire bajo nuestra tabla"
+    },
+    "balance": {
+      "shift": "Balanceo de la persona",
+      "spread": "Diferencia entre el motor más cargado y el menos cargado",
+      "loop": "Controladora de vuelo",
+      "loopValue": "hasta 400 correcciones por segundo con ArduPilot, un programa muy usado en drones",
+      "tip": "Sin ninguna corrección",
+      "tipValue": "un desplazamiento de 5 cm inclinaría la tabla 10° en unos 0,7 s, según nuestro modelo",
+      "lean": "Un desplazamiento de 5 cm",
+      "leanValue": "unos 6 kgf más en total en ese lado, con una persona de 75 kg, según nuestro modelo"
+    },
+    "moving": {
+      "tilt": "Inclinación",
+      "speed": "Velocidad",
+      "drag": "Resistencia del aire",
+      "maker": "Quién dirige la tabla, según su creador",
+      "makerValue": "él mismo, con pequeñas inclinaciones del cuerpo; según la prensa, un anillo en el dedo regula la potencia",
+      "critic": "Quién dirige la tabla, según una voz crítica",
+      "criticValue": "probablemente un piloto desde tierra, por control remoto",
+      "run": "El vuelo real por el cañón",
+      "runValue": "unos 2 minutos y 300 m el 6 de octubre de 2026, según la prensa"
+    },
+    "energy": {
+      "battery": "Peso de la batería",
+      "mass": "Peso total",
+      "power": "Potencia en estacionario",
+      "minutes": "Tiempo en estacionario",
+      "ratio": "Empuje máximo",
+      "pack": "Energía almacenada",
+      "packValue": "unos 180 Wh por kilo de batería de polímero de litio",
+      "flight": "Este vuelo",
+      "flightValue": "alrededor de una décima parte de la batería con una persona de 75 kg, según nuestro modelo",
+      "share": "Parte útil de la potencia",
+      "shareValue": "alrededor del 60 % se emplea en empujar el aire hacia abajo"
+    },
+    "failure": {
+      "busiest": "Motor más cargado",
+      "power": "Potencia",
+      "quad": "Cuatro motores, uno parado",
+      "quadValue": "solo puede seguir volando si gira sobre sí mismo",
+      "ring": "Diez motores en círculo, uno parado",
+      "ringValue": "empuje máximo al menos un 25 % superior al peso",
+      "hiller": "Plataforma voladora Hiller",
+      "hillerValue": "plataforma de hélices carenadas de los años cincuenta, con una velocidad máxima de unos 26 km/h",
+      "jet": "Récord en tabla a reacción",
+      "jetValue": "2252 m, Franky Zapata, 2016"
+    }
+  },
+  "parts": {
+    "deck": "Chasis",
+    "lightRim": "Borde luminoso",
+    "bindings": "Fijaciones",
+    "battery": "Batería",
+    "cornerMotors": "Motores de esquina",
+    "sideMotors": "Motores laterales",
+    "centreMotors": "Motores centrales",
+    "propellers": "Hélices",
+    "controllers": "Variadores de velocidad",
+    "legs": "Patas",
+    "rider": "Persona",
+    "stoppedMotor": "Motor parado",
+    "wake": "Flujo descendente",
+    "forceArrows": "Flechas de fuerza",
+    "centreOfMass": "Centro de masas",
+    "takeOffPad": "Plataforma de despegue",
+    "landingPlatform": "Plataforma de aterrizaje",
+    "gorge": "Cañón del río"
+  },
+  "sections": {
+    "board": {
+      "title": "Diez hélices bajo tus pies",
+      "p1": "Quizá hayas visto el vídeo: una persona de pie en una tabla blanca y luminosa vuela a poca altura sobre un río, entre paredes de roca casi verticales. No hay alas ni motor a reacción, solo hélices que zumban bajo sus pies. ¿Cómo pueden unas hélices sostener a alguien en el aire? ¿Y qué mantiene nivelada la tabla? En esta página reconstruimos en 3D una tabla parecida y la hacemos volar, para que veas qué hace el aire, cómo se guarda el equilibrio y cómo se gasta la batería.",
+      "p2": "La tabla del vídeo es obra de Song Xingyu, un inventor autodidacta del condado de Badong, en la provincia china de Hubei. El 6 de octubre de 2026 recorrió con ella el cañón de un río en la zona turística de Barenhe, en Badong. Según la prensa, el vuelo duró unos 2 minutos y cubrió unos 300 m. Su vídeo apareció en internet a mediados de octubre y se hizo viral. New Atlas publicó un artículo sobre ella el 13 de diciembre.",
+      "p3": "El <strong>chasis</strong> blanco es una estructura abierta con forma de hexágono alargado, rodeada por un <strong>borde luminoso</strong> de color cian. La <strong>persona</strong> va de pie y de lado, como en una tabla de snowboard, con las dos botas sujetas en las <strong>fijaciones</strong>. Entre sus pies va la <strong>batería</strong>, un bloque de módulos colocados en vertical. Debajo cuelgan diez motores: cuatro <strong>motores de esquina</strong> y cuatro <strong>motores laterales</strong> en el extremo de unos brazos, y dos <strong>motores centrales</strong> bajo el chasis. Cada uno hace girar una hélice al descubierto, justo debajo de él. Cuatro <strong>patas</strong> finas sostienen la tabla cuando está en el suelo.",
+      "p4": "Song asegura que cada motor empuja con más de 30 kgf, unos 300 kgf en total. Un kgf, o kilogramo-fuerza, es el empuje que hace falta para sostener 1 kg. También dice que pesa unos 70 kg. No ha publicado cuánto pesa la tabla, qué tamaño tienen las hélices ni cuánto tiempo puede volar, así que nuestro modelo rellena esos huecos con estimaciones: hélices de 24 pulgadas, es decir, de 61 cm de diámetro, y 130 kg en total con una persona de 75 kg.",
+      "p5": "Nuestro modelo hace un solo vuelo inventado, de 68 segundos: despega de una plataforma junto al río, se queda un rato en vuelo estacionario, recorre un cañón y aterriza a 272 m de distancia. La ruta, las velocidades y todas las cifras de vuelo de esta página son nuestras, no de la tabla real. La persona que va encima es un doble, no Song, y el cañón tampoco es el de verdad. Hubo quien dijo que el vídeo estaba hecho con inteligencia artificial. Song lo negó, y alguien que trabaja en la zona turística le contó a un periodista dónde despegó y aterrizó el equipo aquel día. Queda abierta otra pregunta: ¿quién dirige la tabla? El capítulo 4 recoge las dos versiones."
+    },
+    "lift": {
+      "title": "Sustentación: lanzar aire hacia abajo",
+      "p1": "Mira cómo arrancan las <strong>hélices</strong>. Cada pala es una pequeña ala que gira: toma aire de arriba y lo lanza hacia abajo, y el aire responde empujando la pala hacia arriba. Esa fuerza hacia arriba se llama empuje. Cuando el empuje de las diez iguala lo que pesan la tabla y la persona, la tabla puede separarse de la <strong>plataforma de despegue</strong>.",
+      "p2": "Para que la tabla se quede quieta en el aire, en lo que se llama vuelo estacionario, el empuje tiene que igualar el peso, ni más ni menos. Las <strong>flechas de fuerza</strong> muestran cómo se oponen: el peso tira hacia abajo y el empuje, hacia arriba. Con una persona de 75 kg, nuestra tabla pesa 130 kg en total, así que cada motor empuja con 13 kgf: solo el 43 % de los 30 kgf que puede dar. Prueba con alguien más ligero o más pesado: la figura no cambia, pero sí todas las cifras.",
+      "p3": "¿Para qué tanto empuje de sobra? Para subir, la tabla necesita un empuje algo mayor que su peso. Para inclinarse, cambiar de rumbo y compensar el balanceo de la persona, unos motores tienen que empujar más que otros. Y si un motor se para, los demás tienen que cubrir su parte. Con una persona de 75 kg, nuestra tabla puede empujar con 2,3 veces su peso, así que tiene margen de sobra. Cada motor tiene su propia flecha fina. Las diferencias entre estas flechas están dibujadas al doble de su tamaño real, para que se note incluso un cambio de unos pocos por ciento.",
+      "p4": "Activa la vista «Flujo de aire» para ver el aire en movimiento. Entre las diez, nuestras hélices barren unos 2,9 m². Para sostener 130 kg con tan poca superficie, tienen que lanzar el aire hacia abajo muy rápido: a unos 27 m/s bajo la tabla, casi 100 km/h. Es más rápido que el viento de un temporal. Se nota en el <strong>flujo descendente</strong>: el polvo y el agua pulverizada salen disparados de debajo de la tabla.",
+      "p5": "Cerca del suelo, el aire no puede seguir bajando y se escapa hacia los lados. La presión bajo las hélices sube un poco, y con la misma potencia se consigue algo más de empuje. Es el llamado efecto suelo, y se desvanece en cuanto la tabla se aleja del suelo más o menos un diámetro de hélice. El dato de efecto suelo que ves abajo llega a su máximo mientras las patas aún tocan la plataforma."
+    },
+    "balance": {
+      "title": "Equilibrio: una tabla que no puede nivelarse sola",
+      "p1": "Mucha gente cree que, con una persona de pie muy por encima de las hélices, la tabla lleva demasiado peso arriba y tiende a volcar. Otros piensan lo contrario: que un peso colgado por debajo de las hélices mantiene derecho el aparato, como un péndulo. Ninguna de las dos ideas es cierta. Ya lo descubrieron los pioneros de los cohetes: un cohete con el motor arriba no es más estable que uno con el motor abajo. El error tiene hasta nombre en inglés: «pendulum rocket fallacy», la falacia del cohete péndulo.",
+      "p2": "¿Por qué? El empuje va unido a la tabla, así que, cuando la tabla se inclina, el empuje se inclina con ella y sigue pasando por el <strong>centro de masas</strong>, el punto de equilibrio del conjunto de tabla, batería y persona. Un empuje que pasa por el punto de equilibrio no puede hacer girar nada, así que nada devuelve la tabla a la horizontal. Si un pequeño empujón, como un cambio de postura de la persona, la hace empezar a girar, ya no para, y la tabla acaba escapándose hacia un lado. Les pasa a todos los drones de varias hélices, lleven lo que lleven encima o debajo.",
+      "p3": "Mantenerla nivelada es tarea de la controladora de vuelo, una pequeña placa electrónica con sensores de movimiento. Un giroscopio le dice a qué velocidad gira la tabla, y un acelerómetro la ayuda a calcular la inclinación. Con esa información, acelera unos motores y frena otros. Cada motor tiene su propio <strong>variador de velocidad</strong>, la caja con aletas de su brazo, que lo hace girar a la velocidad que le marca la controladora. ArduPilot, un programa gratuito de piloto automático que llevan muchos drones, puede medir y corregir así hasta 400 veces por segundo.",
+      "p4": "Imagínate encima de la tabla. Vas de lado, así que uno de los lados largos te queda bajo las puntas de los pies y el otro, bajo los talones. En snowboard se habla de canto de puntas y canto de talones; aquí diremos lado de puntas y lado de talones. Nadie se queda del todo quieto, y en nuestro modelo la persona se balancea hasta unos 4 cm. Si una persona de 75 kg desplaza su peso 5 cm hacia las puntas, los motores del lado de puntas tienen que empujar, entre los cuatro, unos 6 kgf más que los cuatro del lado de talones. Sin ninguna corrección, ese desplazamiento inclinaría la tabla 10° en unos 0,7 s.",
+      "p5": "La estatura sí importa, aunque no para que la tabla se mantenga derecha. Con alguien alto encima, la tabla tarda más en inclinarse. Pero cuando una persona alta se inclina, su peso también se desplaza más hacia un lado, así que los motores tienen más que compensar. Fíjate en los <strong>motores laterales</strong> del lado de puntas cuando la persona se balancea: aceleran y frenan un poco, y sus flechas finas se alargan y se acortan con ellos."
+    },
+    "moving": {
+      "title": "Movimiento: inclinarse para avanzar",
+      "p1": "Una tabla quieta en el aire no tiene ruedas para rodar ni alas para planear. Para moverse, se inclina. Cuando la tabla baja la parte delantera, el empuje se inclina hacia adelante con ella. Casi todo el empuje sigue sosteniéndola, y una pequeña parte la impulsa ahora hacia adelante. Los drones se mueven exactamente igual.",
+      "p2": "En nuestro vuelo, la tabla se inclina unos 10° hacia adelante y pasa de 0 a 29 km/h en 7 segundos. Mientras se inclina, los motores empujan un poco más, para que la parte del empuje que apunta hacia arriba siga igualando el peso. Una vez lanzada, solo la frena la resistencia del aire, es decir, la fuerza con la que el aire se opone al avance de la persona y la tabla. A 29 km/h, esa resistencia es de unos 39 newtons (N), lo que pesan unos 4 kg. Con una persona de 75 kg, basta una inclinación de solo 1,8° para mantener esa velocidad.",
+      "p3": "Para parar, la tabla se inclina al revés, unos 13° hacia atrás. Ahora parte del empuje apunta hacia atrás, y la tabla se detiene en menos de 20 m. Después se posa en la <strong>plataforma de aterrizaje</strong>. Las <strong>flechas de fuerza</strong> discontinuas muestran la parte del empuje que apunta hacia adelante o hacia atrás, y la resistencia del aire. Están dibujadas diez veces más largas que las demás, porque si no apenas se verían.",
+      "p4": "Estas velocidades y este recorrido por el <strong>cañón del río</strong> son nuestros. Hemos estimado cuánto frena el aire a la persona y a la tabla, y no hemos tenido en cuenta la resistencia de las propias hélices. Por eso, una tabla real tendría que inclinarse algo más. Además, el vuelo real por el cañón fue más lento que el nuestro: según la prensa, recorrió unos 300 m en unos 2 minutos, a una media de unos 9 km/h.",
+      "p5": "¿Y quién inclina la tabla real? Song dice que la dirige él, con pequeñas inclinaciones del cuerpo. En su vídeo, un teléfono montado en la tabla mide la inclinación, y una voz en los auriculares le dice hacia qué lado se está inclinando. Según la prensa, un anillo que lleva en el dedo regula la fuerza con la que empujan los motores. Una voz crítica que analizó el vídeo reconoce que la tabla puede levantar a una persona, pero dice que las fijaciones no tienen sensores que detecten una inclinación. A su juicio, lo más probable es que un piloto la maneje a distancia desde tierra. Ninguna de las dos partes ha mostrado el cableado, y no hemos encontrado ninguna prueba independiente. La física es la misma en los dos casos. En nuestro modelo, la tabla se limita a seguir un plan de vuelo que hemos escrito nosotros."
+    },
+    "energy": {
+      "title": "Energía: por qué minutos y no horas",
+      "p1": "Generar empuje suficiente para levantar a una persona es lo fácil. Lo difícil es mantenerse arriba, porque eso agota la batería enseguida. La potencia necesaria depende de lo rápido que las hélices tengan que lanzar el aire hacia abajo. Mandar mucho aire hacia abajo con suavidad sale barato; mandar poco aire muy rápido sale caro.",
+      "p2": "Así que lo que cuenta es la superficie total que barren las hélices, no cuántas hay. En teoría, un solo rotor grande necesitaría exactamente la misma potencia que diez hélices pequeñas con la misma superficie total. Pero bajo alguien que va de pie no cabe mucha superficie: unos 2,9 m² para nuestras diez <strong>hélices</strong>. El aire tiene que salir rápido, y con una persona de 75 kg nuestra tabla necesita unos 28 kilovatios (kW) solo para mantenerse en estacionario.",
+      "p3": "La <strong>batería</strong> de nuestro modelo pesa 30 kg y es de polímero de litio (LiPo), el tipo ligero y potente que usan los drones grandes. Estas baterías guardan unos 180 vatios hora (Wh) por kilo, así que 30 kg almacenan unos 5,5 kilovatios hora (kWh). El modelo aprovecha la mayor parte y deja algo de reserva. Con una persona de 75 kg, eso da para unos 9 minutos de vuelo estacionario. El vuelo completo de 68 segundos gasta solo una décima parte, más o menos.",
+      "p4": "No toda esa potencia acaba en el aire. En nuestro modelo, alrededor del 60 % de la electricidad hace el trabajo útil de empujar el aire hacia abajo. Las hélices pierden una parte en remolinos y en el roce del aire con sus palas. Los motores y sus <strong>variadores de velocidad</strong> convierten en calor entre 3 y 6 kW, aproximadamente. Es más calor del que desprende la propia batería. Además, los motores de dron rinden mejor bastante por debajo de su límite, así que el empuje de sobra también ahorra energía.",
+      "p5": "¿Y por qué no llevar una batería más grande? Prueba el control deslizante. Cada kilo extra de batería es más peso que levantar, así que cada uno añade menos tiempo que el anterior. Con una persona de 75 kg, 10 kg de batería dan unos 4 minutos de vuelo estacionario; 30 kg, unos 9, y 150 kg, unos 17,5. Con tanta batería, el empuje máximo ya es solo 1,2 veces el peso, demasiado poco para mantener la tabla nivelada si se parara un motor."
+    },
+    "failure": {
+      "title": "Cuando se para un motor",
+      "p1": "¿Y si un motor falla en pleno vuelo? En este capítulo, eso es justo lo que pasa. A los dos segundos de vuelo estacionario se para el motor de la esquina delantera del lado de puntas. La tabla se hunde un poco y se tambalea unos 1,5°, y luego los otros nueve la llevan hasta la plataforma. Qué motor se para, el tambaleo y el sentido en que gira cada hélice son decisiones de nuestro modelo.",
+      "p2": "Fíjate en las flechas finas de los motores. Los vecinos del <strong>motor parado</strong> aceleran y sus flechas se alargan, mientras que los dos motores de las esquinas traseras giran más despacio. Con una persona de 75 kg, el motor más cargado trabaja ahora casi a dos tercios de su empuje máximo, cuando con los diez no llegaba a la mitad. La potencia sube alrededor de un 8 %. Con diez motores repartidos por igual en un círculo, el empuje máximo tiene que superar el peso al menos en un 25 % para que la tabla siga nivelada con uno parado. La nuestra puede empujar con 2,3 veces su peso.",
+      "p3": "Con menos motores, la cosa iría peor. Cada hélice retuerce un poco la tabla en sentido contrario a su giro, y en nuestro modelo cinco giran en cada sentido, así que esas torsiones se anulan. Un cuadricóptero solo tiene cuatro motores. Si pierde uno, ya no puede anular la torsión, y solo puede seguir volando si gira sobre sí mismo sin parar. La mayoría de los drones de seis motores tampoco pueden mantenerse del todo bajo control cuando se les para uno.",
+      "p4": "Volar de pie sobre una plataforma es una idea antigua. A finales de los años cuarenta, el ingeniero Charles Zimmerman propuso que una persona podría mantener en equilibrio una pequeña plataforma por instinto, como quien va en bicicleta. La plataforma voladora Hiller, de los años cincuenta, con dos hélices dentro de un carenado en forma de anillo, puso la idea a prueba. Las primeras plataformas, ligeras, eran fáciles de manejar así, pero las más pesadas necesitaban la ayuda de un sistema con giroscopio. Una versión posterior llevaba un tercer motor por si fallaba alguno de los otros dos, y pesaba tanto que ya no había manera de manejarla inclinando el cuerpo.",
+      "p5": "En 2015, Guinness World Records confirmó que Catalin Alexandru Duru había volado 275,9 m sobre un lago de Quebec con una tabla de hélices. En 2016, Franky Zapata recorrió 2252 m sobre una tabla sostenida por pequeños motores a reacción. La tabla eléctrica de diez hélices de Song se suma ahora a esa historia. No hemos encontrado ninguna prueba independiente de ella, así que las cifras de vuelo de esta página son de nuestro modelo. La física, eso sí, vale para cualquier tabla parecida."
+    }
+  }
+}

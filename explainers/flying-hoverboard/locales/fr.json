@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "title": "Comment une planche volante tient en l’air",
+    "eyebrow": "Planche volante",
+    "tagline": "Dix hélices portent une personne debout en chassant l’air vers le bas plus vite qu’un coup de vent, tandis qu’un petit ordinateur corrige l’équilibre des centaines de fois par seconde.",
+    "description": "En 3D, une planche volante à dix hélices : comment elle soulève une personne, garde l’équilibre, avance, vide sa batterie et s’en sort si un moteur lâche.",
+    "summary": "Une planche à dix hélices, un surfeur dessus : comment elle décolle, reste à plat, avance, vide sa batterie et s’en sort quand un moteur s’arrête.",
+    "socialAlt": "Au fond d’une gorge, une planche hexagonale blanche bordée d’un liseré lumineux cyan plane au ras d’une rivière, ses dix hélices en rotation. Un surfeur casqué s’y tient debout, de profil. À côté, le titre Comment une planche volante tient en l’air"
+  },
+  "stage": {
+    "label": "Modèle interactif de planche volante",
+    "gauge": "Vol en direct"
+  },
+  "timeline": {
+    "label": "Temps de vol",
+    "phases": "Aller à une étape du vol",
+    "speed": "Vitesse de lecture",
+    "value": "{{seconds}} s",
+    "during": "{{seconds}} s, {{phase}}",
+    "speedValue": "×{{factor}}",
+    "speedDescribe": "{{factor}} fois la vitesse réelle",
+    "phase": {
+      "spinUp": "Démarrage",
+      "liftOff": "Décollage",
+      "hover": "Vol stationnaire",
+      "lean": "Bascule en avant",
+      "cruise": "Croisière",
+      "brake": "Freinage",
+      "landing": "Atterrissage"
+    },
+    "jump": {
+      "spinUp": "Aller au démarrage",
+      "liftOff": "Aller au décollage",
+      "hover": "Aller au vol stationnaire",
+      "lean": "Aller au moment où la planche bascule en avant",
+      "cruise": "Aller à la croisière",
+      "brake": "Aller au freinage",
+      "landing": "Aller à l’atterrissage"
+    },
+    "detail": {
+      "spinUp": "les hélices se lancent, la planche encore posée sur ses pieds",
+      "liftOff": "la planche quitte l’aire de décollage et monte à 3 m",
+      "hover": "la planche se maintient à 3 m pendant que les moteurs compensent les balancements du surfeur",
+      "lean": "la planche pique du nez et accélère jusqu’à 29 km/h",
+      "cruise": "la planche file au ras de la rivière à 29 km/h",
+      "brake": "la planche se cabre, ralentit et s’immobilise",
+      "landing": "la planche se pose sur la plateforme et les hélices s’arrêtent"
+    },
+    "moment": {
+      "liftOff": "Décollage",
+      "motorStops": "Un moteur s’arrête",
+      "leanStart": "Bascule en avant",
+      "cruising": "Croisière",
+      "brakeStart": "Freinage"
+    }
+  },
+  "controls": {
+    "label": "Commandes du modèle",
+    "rider": "Masse du surfeur",
+    "riderOptions": {
+      "60": "60 kg",
+      "75": "75 kg",
+      "100": "100 kg"
+    },
+    "motors": "Moteurs",
+    "motorsOptions": {
+      "all": "Les dix",
+      "oneOut": "Un en panne"
+    },
+    "groups": {
+      "moment": "Aller à un moment",
+      "motors": "Moteurs en marche"
+    },
+    "views": {
+      "airflow": {
+        "name": "Flux d’air",
+        "short": "Air",
+        "hint": "L’air qui traverse les hélices (A)"
+      },
+      "forces": {
+        "name": "Forces",
+        "short": "Forces",
+        "hint": "Poids, poussée et traînée (F)"
+      },
+      "centreOfMass": {
+        "name": "Centre de gravité",
+        "short": "Équilibre",
+        "hint": "Point d’équilibre de la planche et du surfeur (C)"
+      },
+      "labels": {
+        "name": "Étiquettes",
+        "short": "Étiquettes",
+        "hint": "Noms des pièces (L)"
+      }
+    }
+  },
+  "readouts": {
+    "thrust": "Poussée",
+    "power": "Puissance",
+    "battery": "Batterie restante",
+    "tilt": "Inclinaison",
+    "height": "Hauteur",
+    "speed": "Vitesse",
+    "level": "À plat"
+  },
+  "gauge": {
+    "motorMap": "Charge des moteurs, vue de dessus",
+    "busiest": "Moteur le plus chargé : {{percent}} %",
+    "motorMapLabel": "Plan des dix moteurs vus de dessus, chacun coloré selon sa poussée. Le plus chargé fournit {{busiest}} % de sa poussée maximale.",
+    "motorMapStopped": "Plan des moteurs vus de dessus, chacun coloré selon sa poussée. Le moteur d’angle avant, côté orteils, est arrêté. Parmi les neuf autres, le plus chargé fournit {{busiest}} % de sa poussée maximale."
+  },
+  "units": {
+    "thrustOf": "{{value}} sur {{max}} kgf",
+    "kgf": "{{value}} kgf",
+    "kilowatts": "{{value}} kW",
+    "batteryLeft": "{{percent}} %, {{minutes}} min de vol stationnaire",
+    "noseDown": "{{value}}° vers l’avant",
+    "noseUp": "{{value}}° vers l’arrière",
+    "metres": "{{value}} m",
+    "kmh": "{{value}} km/h",
+    "metresPerSecond": "{{value}} m/s",
+    "percentMore": "{{value}} % de poussée en plus",
+    "centimetres": "{{value}} cm",
+    "newtons": "{{value}} N",
+    "kilograms": "{{value}} kg",
+    "minutes": "{{value}} min",
+    "timesWeight": "{{value}} fois le poids",
+    "percent": "{{value}} %",
+    "tooHeavy": "trop lourde pour tenir en l’air"
+  },
+  "chapters": {
+    "board": {
+      "motors": "Moteurs",
+      "motorsValue": "dix, chacun avec une hélice non carénée",
+      "thrust": "Poussée",
+      "thrustValue": "plus de 30 kgf par moteur, environ 300 kgf au total, selon l’inventeur",
+      "rider": "Poids de Song",
+      "riderValue": "environ 70 kg, selon lui",
+      "model": "Notre modèle",
+      "modelValue": "hélices de 24 pouces, 130 kg au total avec un surfeur de 75 kg, selon notre estimation"
+    },
+    "lift": {
+      "each": "Poussée par moteur",
+      "wake": "Vitesse de l’air sous la planche",
+      "ground": "Effet de sol",
+      "area": "Surface balayée par les hélices",
+      "areaValue": "environ 2,9 m² pour les dix, selon notre estimation",
+      "gale": "Un coup de vent",
+      "galeValue": "environ 17 à 21 m/s, moins vite que l’air sous notre planche"
+    },
+    "balance": {
+      "shift": "Balancement du surfeur",
+      "spread": "Écart entre le moteur le plus chargé et le moins chargé",
+      "loop": "Contrôleur de vol",
+      "loopValue": "jusqu’à 400 corrections par seconde avec ArduPilot, un logiciel courant sur les drones",
+      "tip": "Sans correction",
+      "tipValue": "un décalage de 5 cm ferait pencher la planche de 10° en 0,7 s environ, selon notre modèle",
+      "lean": "Un décalage de 5 cm",
+      "leanValue": "environ 6 kgf de plus au total de ce côté, avec un surfeur de 75 kg, selon notre modèle"
+    },
+    "moving": {
+      "tilt": "Inclinaison",
+      "speed": "Vitesse",
+      "drag": "Traînée",
+      "maker": "Qui pilote, selon l’inventeur",
+      "makerValue": "lui-même, par de petits mouvements du corps ; une bague au doigt règle la puissance, selon la presse",
+      "critic": "Qui pilote, selon un critique",
+      "criticValue": "sans doute un télépilote resté au sol",
+      "run": "Le vrai vol dans les gorges",
+      "runValue": "environ 2 minutes et 300 m, le 6 octobre 2026, selon la presse"
+    },
+    "energy": {
+      "battery": "Masse de la batterie",
+      "mass": "Masse totale",
+      "power": "Puissance en vol stationnaire",
+      "minutes": "Autonomie en vol stationnaire",
+      "ratio": "Poussée maximale",
+      "pack": "Énergie stockée",
+      "packValue": "environ 180 Wh par kg de batterie lithium-polymère",
+      "flight": "Ce vol",
+      "flightValue": "environ un dixième de la batterie avec un surfeur de 75 kg, selon notre modèle",
+      "share": "Part utile de la puissance",
+      "shareValue": "environ 60 % servent à pousser l’air vers le bas"
+    },
+    "failure": {
+      "busiest": "Moteur le plus chargé",
+      "power": "Puissance",
+      "quad": "Quatre moteurs, un en panne",
+      "quadValue": "le drone ne vole plus qu’en tournoyant sur lui-même",
+      "ring": "Dix moteurs en cercle, un en panne",
+      "ringValue": "il faut une poussée maximale supérieure d’au moins 25 % au poids",
+      "hiller": "Plateforme volante Hiller",
+      "hillerValue": "engin des années 1950 à hélices carénées, vitesse de pointe d’environ 26 km/h",
+      "jet": "Record en planche à réaction",
+      "jetValue": "2 252 m, Franky Zapata, 2016"
+    }
+  },
+  "parts": {
+    "deck": "Plateau",
+    "lightRim": "Liseré lumineux",
+    "bindings": "Fixations",
+    "battery": "Batterie",
+    "cornerMotors": "Moteurs d’angle",
+    "sideMotors": "Moteurs latéraux",
+    "centreMotors": "Moteurs centraux",
+    "propellers": "Hélices",
+    "controllers": "Variateurs",
+    "legs": "Pieds",
+    "rider": "Surfeur",
+    "stoppedMotor": "Moteur arrêté",
+    "wake": "Souffle des hélices",
+    "forceArrows": "Flèches des forces",
+    "centreOfMass": "Centre de gravité",
+    "takeOffPad": "Aire de décollage",
+    "landingPlatform": "Plateforme d’atterrissage",
+    "gorge": "Gorges"
+  },
+  "sections": {
+    "board": {
+      "title": "Dix hélices sous vos pieds",
+      "p1": "Vous avez peut-être vu la vidéo : debout sur une planche blanche lumineuse, un homme file au ras d’une rivière, entre deux falaises abruptes. Pas d’ailes, pas de réacteur, seulement des hélices qui vrombissent sous ses pieds. Comment peuvent-elles porter une personne, et qu’est-ce qui garde la planche à l’horizontale ? Cette page reconstruit en 3D une planche de ce genre et la fait voler : vous verrez l’air, l’équilibre et la batterie à l’œuvre.",
+      "p2": "Son créateur, Song Xingyu, est un inventeur autodidacte du district de Badong, dans la province du Hubei, en Chine. Le 6 octobre 2026, il a traversé sur sa planche les gorges d’une rivière, dans la zone touristique de Barenhe, à Badong. Selon la presse, le vol a duré environ 2 minutes, sur une distance d’environ 300 m. Mise en ligne mi-octobre, sa vidéo a beaucoup circulé. Le site New Atlas en a parlé le 13 décembre.",
+      "p3": "Le <strong>plateau</strong> blanc est un cadre ajouré en forme d’hexagone allongé, bordé d’un <strong>liseré lumineux</strong> cyan. Le <strong>surfeur</strong> se tient de profil, comme sur un snowboard, les deux chaussures prises dans des <strong>fixations</strong>. Entre les deux se dresse la <strong>batterie</strong>, un bloc de packs posés debout. Dix moteurs sont suspendus sous la planche : quatre <strong>moteurs d’angle</strong> et quatre <strong>moteurs latéraux</strong> au bout de bras, plus deux <strong>moteurs centraux</strong> sous le plateau. Chacun entraîne, juste en dessous, une hélice non carénée. Au sol, la planche repose sur quatre <strong>pieds</strong> fins.",
+      "p4": "D’après Song, chaque moteur fournit plus de 30 kgf de poussée, soit environ 300 kgf au total. Un kgf, ou kilogramme-force, c’est la poussée qu’il faut pour soutenir 1 kg. Song dit peser environ 70 kg. Il n’a publié ni le poids de la planche seule, ni la taille de ses hélices, ni son autonomie. Notre modèle comble donc ces lacunes par des estimations : des hélices de 24 pouces, soit 61 cm de diamètre, et 130 kg au total avec un surfeur de 75 kg.",
+      "p5": "Notre modèle accomplit un vol imaginaire de 68 secondes : décollage depuis une aire au bord de la rivière, vol stationnaire, passage dans les gorges, puis atterrissage 272 m plus loin. Le trajet, les vitesses et tous les chiffres de vol de cette page sont les nôtres, pas ceux de la vraie planche. Le surfeur est une doublure, pas Song, et les gorges ne sont pas les vraies. Certains internautes ont affirmé que la vidéo avait été générée par l’IA. Song a démenti, et un membre du personnel de la zone touristique a indiqué à un journaliste où l’équipe avait décollé et atterri ce jour-là. Une autre question reste ouverte : qui pilote la planche ? Le chapitre 4 présente les deux versions."
+    },
+    "lift": {
+      "title": "S’élever : chasser l’air vers le bas",
+      "p1": "Regardez les <strong>hélices</strong> se lancer. Chaque pale est une petite aile qui tourne. Elle aspire l’air au-dessus d’elle et le rejette vers le bas ; en retour, l’air la repousse vers le haut. C’est cette force qu’on appelle la poussée. Quand la poussée des dix hélices réunies égale le poids de la planche et du surfeur, la planche peut quitter l’<strong>aire de décollage</strong>.",
+      "p2": "En vol stationnaire, la poussée doit égaler le poids, ni plus ni moins. Les <strong>flèches des forces</strong> les montrent face à face : le poids tire vers le bas, la poussée vers le haut. Avec un surfeur de 75 kg, notre planche pèse 130 kg en tout, et chaque moteur fournit donc 13 kgf. C’est à peine 43 % des 30 kgf dont un moteur est capable. Essayez un surfeur plus léger ou plus lourd : la silhouette reste la même, mais tous les chiffres changent.",
+      "p3": "Pourquoi garder autant de poussée en réserve ? Pour monter, la planche a besoin d’un peu plus que son poids. Pour basculer, se diriger et rattraper les balancements du surfeur, certains moteurs doivent pousser plus fort que d’autres. Et si un moteur s’arrête, les autres doivent prendre le relais. Avec le surfeur de 75 kg, la poussée maximale de notre planche atteint 2,3 fois son poids : la marge est confortable. Chaque moteur a sa propre flèche fine. Les écarts entre ces flèches sont dessinés deux fois plus grands qu’en réalité, pour qu’une variation de quelques pour cent reste visible.",
+      "p4": "La vue « Flux d’air » montre l’air en mouvement. Nos dix hélices balaient environ 2,9 m² en tout. Pour soutenir 130 kg avec une surface aussi réduite, elles doivent chasser l’air très vite vers le bas : environ 27 m/s sous la planche, près de 100 km/h. C’est plus rapide qu’un coup de vent. Le <strong>souffle des hélices</strong> le montre bien : poussière et gerbes d’eau jaillissent de sous la planche.",
+      "p5": "Près du sol, l’air ne peut plus descendre : il s’étale sur les côtés. La pression monte un peu sous les hélices, et la même puissance donne un peu plus de poussée. C’est l’effet de sol. Il s’estompe dès que la planche s’élève d’environ une largeur d’hélice. Le gain dû à l’effet de sol, affiché ci-dessous, est maximal tant que les pieds touchent encore l’aire."
+    },
+    "balance": {
+      "title": "Équilibre : une planche qui ne tient pas toute seule",
+      "p1": "Beaucoup pensent qu’avec un surfeur juché bien au-dessus des hélices, la planche est trop lourde du haut et cherche à se retourner. D’autres croient l’inverse : un poids suspendu sous les hélices garderait l’engin droit, comme un pendule. Les deux idées sont fausses. Les premiers constructeurs de fusées l’ont constaté : une fusée dont le moteur est en haut n’est pas plus stable qu’une fusée dont le moteur est en bas. L’erreur a même un nom en anglais, « pendulum rocket fallacy » : le sophisme de la fusée pendule.",
+      "p2": "Voici pourquoi. La poussée est solidaire de la planche : quand la planche penche, la poussée penche avec elle. Elle continue de passer par le <strong>centre de gravité</strong>, le point d’équilibre de l’ensemble planche, batterie et surfeur. Une poussée qui passe par ce point ne peut rien faire tourner, donc rien ne ramène la planche à l’horizontale. Qu’une petite perturbation, un mouvement du surfeur par exemple, la fasse basculer, et la planche continue sur sa lancée : elle part en glissade sur le côté. Tous les drones à plusieurs hélices sont dans ce cas, quoi qu’on place au-dessus ou en dessous.",
+      "p3": "Rattraper ces écarts, c’est le travail du contrôleur de vol, un petit ordinateur doté de capteurs de mouvement. Un gyroscope lui indique à quelle vitesse la planche tourne, et un accéléromètre l’aide à calculer son inclinaison. Il réagit en accélérant certains moteurs et en ralentissant d’autres. Chaque moteur a son propre <strong>variateur</strong>, le boîtier à ailettes fixé sur son bras, qui le fait tourner à la vitesse demandée. ArduPilot, un logiciel libre de pilote automatique utilisé sur de nombreux drones, peut ainsi mesurer et corriger jusqu’à 400 fois par seconde.",
+      "p4": "Imaginez-vous sur la planche. Vous vous tenez de profil : l’un des grands côtés est devant vos orteils, l’autre derrière vos talons. En snowboard, on parle de côté orteils et de côté talons. Personne ne reste parfaitement immobile, et dans notre modèle le surfeur oscille jusqu’à 4 cm environ. Si un surfeur de 75 kg se décale de 5 cm vers les orteils, les quatre moteurs côté orteils doivent fournir ensemble environ 6 kgf de plus que les quatre côté talons. Sans correction, ce décalage ferait pencher la planche de 10° en 0,7 s environ.",
+      "p5": "La taille du surfeur compte quand même, mais pas pour rester à l’endroit. Un surfeur de grande taille rend la planche plus lente à basculer. En revanche, quand il se penche, son poids se déporte aussi plus loin sur le côté, et les moteurs ont davantage à compenser. Observez les <strong>moteurs latéraux</strong> côté orteils pendant que le surfeur se balance : ils accélèrent et ralentissent légèrement, et leurs flèches fines s’allongent et raccourcissent avec eux."
+    },
+    "moving": {
+      "title": "Avancer : il faut pencher",
+      "p1": "Une planche en vol stationnaire n’a ni roues pour rouler, ni ailes pour planer. Pour avancer, elle penche. Quand elle pique du nez, la poussée bascule vers l’avant avec elle. L’essentiel de cette poussée continue de porter la planche, tandis qu’une petite partie la propulse désormais vers l’avant. Les drones avancent exactement de la même façon.",
+      "p2": "Dans notre vol, la planche pique du nez d’environ 10° et passe de 0 à 29 km/h en 7 secondes. Pendant la bascule, les moteurs poussent un peu plus fort, pour que la part verticale de la poussée égale toujours le poids. Une fois la planche lancée, seule la traînée la freine : la résistance de l’air sur le surfeur et la planche. À 29 km/h, la traînée vaut environ 39 newtons (N), soit le poids d’environ 4 kg. Avec le surfeur de 75 kg, une inclinaison de 1,8° seulement suffit à tenir cette vitesse.",
+      "p3": "Pour s’arrêter, la planche bascule dans l’autre sens et se cabre d’environ 13°. Une partie de la poussée pointe alors vers l’arrière, et la planche s’immobilise en moins de 20 m. Elle se pose ensuite sur la <strong>plateforme d’atterrissage</strong>. Les <strong>flèches des forces</strong> en pointillés montrent la part de la poussée dirigée vers l’avant ou vers l’arrière, ainsi que la traînée. Elles sont dessinées dix fois plus longues que les autres, sinon on les verrait à peine.",
+      "p4": "Ces vitesses et ce trajet dans les <strong>gorges</strong> sont de notre invention. Nous avons estimé la résistance que l’air oppose au surfeur et à la planche, sans compter la traînée des hélices elles-mêmes. Une vraie planche devrait donc pencher un peu plus. Le vrai vol dans les gorges était d’ailleurs plus lent que le nôtre : la presse parle d’environ 300 m parcourus en 2 minutes à peu près, soit une moyenne d’environ 9 km/h.",
+      "p5": "Qui fait pencher la vraie planche ? Song affirme la diriger lui-même, par de petits mouvements du corps. Dans sa vidéo, un téléphone posé sur la planche en mesure l’inclinaison, et une voix dans son casque lui dit de quel côté il penche. D’après la presse, une bague qu’il porte au doigt règle la poussée des moteurs. Un critique qui a étudié la vidéo admet que la planche peut soulever une personne, mais affirme que les fixations n’ont aucun capteur pour sentir une inclinaison. Selon ce critique, la planche est sans doute pilotée à distance, depuis le sol. Aucun des deux camps n’a montré le câblage, et nous n’avons trouvé aucun essai indépendant. La physique, elle, est la même dans les deux cas. Dans notre modèle, la planche suit simplement un plan de vol que nous avons écrit."
+    },
+    "energy": {
+      "title": "Énergie : des minutes, pas des heures",
+      "p1": "Produire assez de poussée pour soulever une personne, c’est le plus facile. Le plus dur, c’est de rester en l’air, car la batterie se vide vite. La puissance nécessaire dépend de la vitesse à laquelle les hélices doivent chasser l’air vers le bas. Envoyer beaucoup d’air doucement vers le bas coûte peu ; en envoyer peu, mais très vite, coûte cher.",
+      "p2": "Ce qui compte, c’est donc la surface totale balayée par les hélices, pas leur nombre. En théorie, un seul grand rotor demanderait exactement la même puissance que dix petites hélices de même surface totale. Mais sous un surfeur debout, la place manque : environ 2,9 m² pour nos dix <strong>hélices</strong>. L’air doit donc sortir vite, et avec le surfeur de 75 kg, notre planche a besoin d’environ 28 kilowatts (kW) rien que pour rester en vol stationnaire.",
+      "p3": "Notre <strong>batterie</strong>, ce sont 30 kg de packs lithium-polymère, légers et puissants, comme ceux des gros drones. Ces packs stockent environ 180 wattheures (Wh) par kilogramme, soit environ 5,5 kilowattheures (kWh) pour 30 kg. Notre modèle en utilise l’essentiel et en garde une partie en réserve. Avec le surfeur de 75 kg, cela donne environ 9 minutes de vol stationnaire. Le vol complet de 68 secondes n’en consomme qu’environ un dixième.",
+      "p4": "Cette puissance ne passe pas tout entière dans l’air. Dans notre modèle, environ 60 % de l’électricité fait le travail utile : pousser l’air vers le bas. Les hélices en perdent une partie dans les tourbillons qu’elles créent et dans la traînée de leurs pales. Les moteurs et leurs <strong>variateurs</strong> transforment environ 3 à 6 kW en chaleur, plus que la batterie elle-même n’en dégage. Les moteurs de drone ont d’ailleurs leur meilleur rendement bien en deçà de leur limite : la réserve de poussée fait donc aussi économiser de l’énergie.",
+      "p5": "Pourquoi ne pas emporter une plus grosse batterie ? Essayez le curseur. Chaque kilogramme de batterie en plus, c’est du poids en plus à soulever : chacun fait donc gagner moins de temps que le précédent. Avec le surfeur de 75 kg, 10 kg de batterie donnent environ 4 minutes de vol stationnaire, 30 kg environ 9, et 150 kg environ 17,5. À ce stade, la poussée maximale ne vaut plus que 1,2 fois le poids : trop peu pour garder la planche à plat si un moteur s’arrêtait."
+    },
+    "failure": {
+      "title": "Quand un moteur s’arrête",
+      "p1": "Et si un moteur tombait en panne en plein vol ? Dans ce chapitre, c’est ce qui arrive. Deux secondes après le début du vol stationnaire, le moteur d’angle avant, côté orteils, s’arrête. La planche s’affaisse et tangue d’environ 1,5°, puis les neuf autres moteurs la portent jusqu’à la plateforme. Quel moteur s’arrête, l’ampleur de l’oscillation, le sens de rotation de chaque hélice : ce sont des choix de notre modèle.",
+      "p2": "Observez les flèches fines des moteurs. Les voisins du <strong>moteur arrêté</strong> accélèrent et leurs flèches s’allongent, tandis que les deux moteurs d’angle arrière ralentissent. Avec le surfeur de 75 kg, le moteur le plus chargé travaille maintenant à près des deux tiers de sa poussée maximale, contre moins de la moitié avec les dix. La puissance augmente d’environ 8 %. Pour rester à plat avec un moteur en moins, dix moteurs répartis régulièrement sur un cercle ont besoin d’une poussée maximale supérieure d’au moins 25 % au poids. Notre planche, elle, peut fournir 2,3 fois son poids.",
+      "p3": "Avec moins de moteurs, ce serait pire. Chaque hélice tend à faire pivoter légèrement la planche en sens inverse de sa rotation. Dans notre modèle, cinq hélices tournent dans chaque sens, si bien que ces effets s’annulent. Un quadricoptère, lui, n’a que quatre moteurs. S’il en perd un, il ne peut plus compenser cet effet : il ne vole plus qu’en tournoyant sur lui-même. La plupart des drones à six moteurs ne restent pas non plus entièrement maîtrisables quand l’un d’eux s’arrête.",
+      "p4": "Se tenir debout sur une plateforme volante, l’idée ne date pas d’hier. À la fin des années 1940, l’ingénieur Charles Zimmerman a suggéré qu’on pourrait garder une petite plateforme en équilibre d’instinct, comme on tient sur un vélo. La plateforme volante Hiller des années 1950, avec deux hélices dans un carénage en anneau, a mis l’idée à l’épreuve. Les premières plateformes, légères, se pilotaient facilement de cette façon, mais les plus lourdes avaient besoin de l’aide d’un système gyroscopique. Une version ultérieure emportait un troisième moteur, au cas où l’un des deux autres tomberait en panne. Elle était si lourde qu’il devenait impossible de la diriger en se penchant.",
+      "p5": "En 2015, le Guinness des records a homologué le vol de Catalin Alexandru Duru : 275,9 m sur une planche à hélices, au-dessus d’un lac du Québec. En 2016, Franky Zapata a parcouru 2 252 m sur une planche portée par de petits réacteurs. La planche électrique à dix hélices de Song s’inscrit désormais dans cette lignée. Nous n’avons trouvé aucun essai indépendant de cette planche : les chiffres de vol de cette page sont donc ceux de notre modèle. La physique, elle, vaut pour toute planche de ce genre."
+    }
+  }
+}

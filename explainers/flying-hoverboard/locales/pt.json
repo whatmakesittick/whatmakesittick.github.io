@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "title": "Como uma prancha voadora se mantém no ar",
+    "eyebrow": "Prancha voadora",
+    "tagline": "Dez hélices jogam o ar para baixo mais rápido que uma ventania e sustentam uma pessoa, enquanto um pequeno computador corrige o equilíbrio centenas de vezes por segundo.",
+    "description": "Veja em 3D como uma prancha voadora de dez hélices levanta uma pessoa, se equilibra, se desloca, gasta a bateria e reage quando um motor para.",
+    "summary": "Uma prancha com dez hélices e uma pessoa em cima: como ela sobe, se mantém nivelada, se desloca e descarrega a bateria, e o que faz quando um motor para.",
+    "socialAlt": "Uma prancha hexagonal branca, com borda iluminada ciano e dez hélices girando, paira baixo sobre um rio no fundo de um cânion, com uma pessoa de capacete em pé, de lado, sobre ela. Ao lado, o título Como uma prancha voadora se mantém no ar"
+  },
+  "stage": {
+    "label": "Modelo interativo de uma prancha voadora",
+    "gauge": "Voo ao vivo"
+  },
+  "timeline": {
+    "label": "Tempo de voo",
+    "phases": "Ir para uma parte do voo",
+    "speed": "Velocidade de reprodução",
+    "value": "{{seconds}} s",
+    "during": "{{seconds}} s, {{phase}}",
+    "speedValue": "{{factor}}x",
+    "speedDescribe": "{{factor}} vezes a velocidade real",
+    "phase": {
+      "spinUp": "Partida",
+      "liftOff": "Decolagem",
+      "hover": "Voo pairado",
+      "lean": "Inclinação à frente",
+      "cruise": "Cruzeiro",
+      "brake": "Frenagem",
+      "landing": "Pouso"
+    },
+    "jump": {
+      "spinUp": "Ir para a partida dos motores",
+      "liftOff": "Ir para a decolagem",
+      "hover": "Ir para o voo pairado",
+      "lean": "Ir para o momento em que a prancha se inclina para a frente",
+      "cruise": "Ir para o cruzeiro",
+      "brake": "Ir para a frenagem",
+      "landing": "Ir para o pouso"
+    },
+    "detail": {
+      "spinUp": "as hélices ganham velocidade enquanto a prancha continua apoiada nas pernas",
+      "liftOff": "a prancha sai da plataforma e sobe até 3 m",
+      "hover": "a prancha se mantém a 3 m, e os motores compensam o balanço da pessoa",
+      "lean": "a prancha abaixa o bico e acelera até 29 km/h",
+      "cruise": "a prancha voa baixo sobre o rio a 29 km/h",
+      "brake": "a prancha levanta o bico e freia até parar",
+      "landing": "a prancha pousa na plataforma e as hélices param"
+    },
+    "moment": {
+      "liftOff": "Decolagem",
+      "motorStops": "Um motor para",
+      "leanStart": "Inclinação à frente",
+      "cruising": "Cruzeiro",
+      "brakeStart": "Frenagem"
+    }
+  },
+  "controls": {
+    "label": "Controles do modelo",
+    "rider": "Massa da pessoa",
+    "riderOptions": {
+      "60": "60 kg",
+      "75": "75 kg",
+      "100": "100 kg"
+    },
+    "motors": "Motores",
+    "motorsOptions": {
+      "all": "Os dez",
+      "oneOut": "Um parado"
+    },
+    "groups": {
+      "moment": "Ir para um momento",
+      "motors": "Motores ligados"
+    },
+    "views": {
+      "airflow": {
+        "name": "Fluxo de ar",
+        "short": "Ar",
+        "hint": "O ar que passa pelas hélices (A)"
+      },
+      "forces": {
+        "name": "Forças",
+        "short": "Forças",
+        "hint": "Peso, empuxo e arrasto (F)"
+      },
+      "centreOfMass": {
+        "name": "Centro de massa",
+        "short": "Equilíbrio",
+        "hint": "Ponto de equilíbrio da prancha com a pessoa (C)"
+      },
+      "labels": {
+        "name": "Rótulos",
+        "short": "Rótulos",
+        "hint": "Nomes das peças (L)"
+      }
+    }
+  },
+  "readouts": {
+    "thrust": "Empuxo",
+    "power": "Potência",
+    "battery": "Bateria restante",
+    "tilt": "Inclinação",
+    "height": "Altura",
+    "speed": "Velocidade",
+    "level": "Nivelada"
+  },
+  "gauge": {
+    "motorMap": "Carga dos motores, vista de cima",
+    "busiest": "Motor mais exigido: {{percent}} %",
+    "motorMapLabel": "Esquema dos dez motores vistos de cima, cada um num tom mais forte quanto mais empurra. O mais exigido trabalha a {{busiest}} % do empuxo máximo.",
+    "motorMapStopped": "Esquema dos motores vistos de cima, cada um num tom mais forte quanto mais empurra, com o motor do canto dianteiro, no lado dos dedos, parado. O mais exigido dos outros nove trabalha a {{busiest}} % do empuxo máximo."
+  },
+  "units": {
+    "thrustOf": "{{value}} de {{max}} kgf",
+    "kgf": "{{value}} kgf",
+    "kilowatts": "{{value}} kW",
+    "batteryLeft": "{{percent}} %, {{minutes}} min de voo pairado",
+    "noseDown": "{{value}}° para a frente",
+    "noseUp": "{{value}}° para trás",
+    "metres": "{{value}} m",
+    "kmh": "{{value}} km/h",
+    "metresPerSecond": "{{value}} m/s",
+    "percentMore": "{{value}} % mais empuxo",
+    "centimetres": "{{value}} cm",
+    "newtons": "{{value}} N",
+    "kilograms": "{{value}} kg",
+    "minutes": "{{value}} min",
+    "timesWeight": "{{value}} vezes o peso",
+    "percent": "{{value}} %",
+    "tooHeavy": "peso demais para pairar"
+  },
+  "chapters": {
+    "board": {
+      "motors": "Motores",
+      "motorsValue": "dez, cada um com uma hélice exposta",
+      "thrust": "Empuxo",
+      "thrustValue": "mais de 30 kgf cada, cerca de 300 kgf no total, segundo o inventor",
+      "rider": "Pessoa a bordo",
+      "riderValue": "cerca de 70 kg, segundo o inventor",
+      "model": "Nosso modelo",
+      "modelValue": "hélices de 24 polegadas e 130 kg no total com uma pessoa de 75 kg, estimativa nossa"
+    },
+    "lift": {
+      "each": "Empuxo por motor",
+      "wake": "Velocidade do ar sob a prancha",
+      "ground": "Efeito solo",
+      "area": "Área varrida pelas hélices",
+      "areaValue": "cerca de 2,9 m² somando as dez, estimativa nossa",
+      "gale": "Uma ventania",
+      "galeValue": "cerca de 17 a 21 m/s, mais lenta que o ar sob a nossa prancha"
+    },
+    "balance": {
+      "shift": "Balanço da pessoa",
+      "spread": "Diferença entre o motor mais e o menos exigido",
+      "loop": "Controladora de voo",
+      "loopValue": "até 400 correções por segundo no ArduPilot, um programa comum em drones",
+      "tip": "Sem correção",
+      "tipValue": "um deslocamento de 5 cm inclinaria a prancha 10° em cerca de 0,7 s, pelo nosso modelo",
+      "lean": "Um deslocamento de 5 cm",
+      "leanValue": "cerca de 6 kgf a mais, no total, nos motores desse lado, com uma pessoa de 75 kg, pelo nosso modelo"
+    },
+    "moving": {
+      "tilt": "Inclinação",
+      "speed": "Velocidade",
+      "drag": "Arrasto do ar",
+      "maker": "Quem pilota, segundo o inventor",
+      "makerValue": "ele mesmo, com pequenas inclinações do corpo; um anel no dedo regula a potência, segundo relatos",
+      "critic": "Quem pilota, segundo um crítico",
+      "criticValue": "provavelmente alguém em terra, por controle remoto",
+      "run": "O voo real no cânion",
+      "runValue": "cerca de 2 minutos e 300 m em 6 de outubro de 2026, segundo relatos"
+    },
+    "energy": {
+      "battery": "Massa da bateria",
+      "mass": "Massa total",
+      "power": "Potência para pairar",
+      "minutes": "Tempo de voo pairado",
+      "ratio": "Empuxo máximo",
+      "pack": "Energia nas baterias",
+      "packValue": "cerca de 180 Wh por kg nas baterias de polímero de lítio",
+      "flight": "Este voo",
+      "flightValue": "cerca de um décimo da bateria com uma pessoa de 75 kg, pelo nosso modelo",
+      "share": "Parte útil da potência",
+      "shareValue": "cerca de 60 % vai para empurrar o ar para baixo"
+    },
+    "failure": {
+      "busiest": "Motor mais exigido",
+      "power": "Potência",
+      "quad": "Quatro motores, um parado",
+      "quadValue": "só consegue continuar no ar se girar sem parar",
+      "ring": "Dez motores em círculo, um parado",
+      "ringValue": "empuxo máximo pelo menos 25 % acima do peso",
+      "hiller": "Plataforma voadora Hiller",
+      "hillerValue": "plataforma dos anos 1950 com hélices em duto, velocidade máxima de cerca de 26 km/h",
+      "jet": "Recorde em prancha a jato",
+      "jetValue": "2.252 m, Franky Zapata, 2016"
+    }
+  },
+  "parts": {
+    "deck": "Prancha",
+    "lightRim": "Borda iluminada",
+    "bindings": "Fixações",
+    "battery": "Bateria",
+    "cornerMotors": "Motores de canto",
+    "sideMotors": "Motores laterais",
+    "centreMotors": "Motores centrais",
+    "propellers": "Hélices",
+    "controllers": "Controladores de motor",
+    "legs": "Pernas",
+    "rider": "Pessoa",
+    "stoppedMotor": "Motor parado",
+    "wake": "Vento das hélices",
+    "forceArrows": "Setas de força",
+    "centreOfMass": "Centro de massa",
+    "takeOffPad": "Plataforma de decolagem",
+    "landingPlatform": "Plataforma de pouso",
+    "gorge": "Cânion"
+  },
+  "sections": {
+    "board": {
+      "title": "Dez hélices debaixo dos seus pés",
+      "p1": "Talvez você já tenha visto o vídeo: alguém em pé numa prancha branca e luminosa voa rente a um rio, entre paredões de pedra. Não há asas nem motor a jato, só hélices zunindo sob os pés. Como algo assim consegue sustentar uma pessoa? E o que mantém a prancha nivelada? Esta página reconstrói em 3D uma prancha parecida e a põe para voar, para você ver o ar, o equilíbrio e a bateria em ação.",
+      "p2": "Quem construiu a prancha foi Song Xingyu, um inventor autodidata do condado de Badong, na província de Hubei, na China. Em 6 de outubro de 2026, ele voou com a prancha pelo cânion de um rio na área turística de Barenhe, em Badong. Segundo a imprensa, o voo durou cerca de 2 minutos e percorreu uns 300 m. O vídeo foi publicado em meados de outubro e viralizou. O site New Atlas publicou uma matéria sobre o caso em 13 de dezembro.",
+      "p3": "A <strong>prancha</strong> branca é uma armação vazada em forma de hexágono alongado, com uma <strong>borda iluminada</strong> ciano em toda a volta. A <strong>pessoa</strong> fica de lado, como num snowboard, com as duas botas presas nas <strong>fixações</strong>. Entre os pés fica a <strong>bateria</strong>, um bloco de módulos na vertical. Dez motores ficam pendurados embaixo da prancha: quatro <strong>motores de canto</strong> e quatro <strong>motores laterais</strong> na ponta de braços, e dois <strong>motores centrais</strong> bem embaixo da armação. Cada um gira uma hélice exposta, logo abaixo dele. Quatro <strong>pernas</strong> finas apoiam o conjunto no chão.",
+      "p4": "Song diz que cada motor gera mais de 30 kgf de empuxo, cerca de 300 kgf no total. Um kgf, ou quilograma-força, é a força necessária para sustentar 1 kg. Ele diz também que pesa cerca de 70 kg. Mas não divulgou o peso da prancha em si, o tamanho das hélices nem quanto tempo ela consegue voar. Por isso, nosso modelo preenche essas lacunas com estimativas: hélices de 24 polegadas, ou 61 cm de diâmetro, e 130 kg no total com uma pessoa de 75 kg a bordo.",
+      "p5": "Nosso modelo faz uma única viagem inventada, de 68 segundos: decolagem de uma plataforma na beira do rio, um voo pairado, um trecho pelo cânion e o pouso a 272 m dali. O trajeto, as velocidades e todos os números de voo desta página são nossos, não da prancha real. A pessoa na prancha é um figurante, não Song, e o cânion não é o verdadeiro. Alguns internautas disseram que o vídeo foi feito com IA. Song negou, e alguém que trabalha na área turística de Barenhe contou a um repórter onde a equipe decolou e pousou naquele dia. Outra questão continua em aberto: quem pilota a prancha? O capítulo 4 traz os dois lados."
+    },
+    "lift": {
+      "title": "Sustentação: jogar ar para baixo",
+      "p1": "Veja as <strong>hélices</strong> ganharem velocidade. Cada pá é uma pequena asa que gira. Ela puxa o ar de cima e o joga para baixo, e o ar reage empurrando a pá para cima. Esse empurrão para cima se chama empuxo. Quando o empuxo somado das dez hélices chega ao peso da prancha com a pessoa, a prancha consegue sair da <strong>plataforma de decolagem</strong>.",
+      "p2": "Para pairar, o empuxo precisa ser igual ao peso, nem mais nem menos. As <strong>setas de força</strong> mostram os dois em disputa: o peso puxa para baixo, o empuxo empurra para cima. Com uma pessoa de 75 kg, o conjunto pesa 130 kg, então cada motor gera 13 kgf. Isso é só 43 % dos 30 kgf que um motor consegue dar. Escolha uma pessoa mais leve ou mais pesada: a cena parece igual, mas todos os números mudam.",
+      "p3": "Por que levar tanto empuxo de sobra? Para subir, a prancha precisa de um pouco mais que o próprio peso. Para inclinar, manobrar e compensar o balanço da pessoa, alguns motores têm de empurrar mais que outros. E, se um motor parar, os outros precisam cobrir a falta dele. Com a pessoa de 75 kg, o empuxo máximo da nossa prancha chega a 2,3 vezes o peso, então sobra bastante. Cada motor tem a sua seta fina. As diferenças entre essas setas foram desenhadas com o dobro do tamanho real, para que uma variação de poucos por cento fique visível.",
+      "p4": "Com o botão Fluxo de ar, você vê o ar em movimento. Nossas dez hélices varrem cerca de 2,9 m² no total. Para sustentar 130 kg com uma área tão pequena, elas precisam jogar o ar para baixo bem rápido: cerca de 27 m/s embaixo da prancha, perto de 100 km/h. É mais rápido que uma ventania. Dá para ver isso no <strong>vento das hélices</strong>: poeira e respingos saem em disparada de baixo da prancha.",
+      "p5": "Perto do chão, o ar não tem como continuar descendo, então se espalha para os lados. A pressão embaixo das hélices sobe um pouco, e a mesma potência rende um pouco mais de empuxo. É o chamado efeito solo, que enfraquece com a altura e quase desaparece a cerca de um diâmetro de hélice do chão. O indicador de efeito solo, logo abaixo, marca o valor mais alto enquanto as pernas ainda estão na plataforma."
+    },
+    "balance": {
+      "title": "Equilíbrio: uma prancha que não fica estável sozinha",
+      "p1": "Muita gente acha que uma pessoa em pé bem acima das hélices deixa a prancha pesada em cima, e que por isso ela tende a tombar. Outros pensam o contrário: que um peso pendurado abaixo das hélices mantém um aparelho voador aprumado, como um pêndulo. Nenhuma das duas ideias está certa. Os primeiros construtores de foguetes descobriram isso: um foguete com o motor em cima não é mais estável que um com o motor embaixo. Em inglês, o erro tem até nome: pendulum rocket fallacy, a falácia do foguete pendular.",
+      "p2": "Veja por quê. As hélices estão presas à prancha, então, quando ela se inclina, o empuxo se inclina junto. Ele continua passando pelo <strong>centro de massa</strong>, o ponto de equilíbrio do conjunto: prancha, bateria e pessoa. Um empurrão que passa pelo ponto de equilíbrio não faz nada girar, então nada traz a prancha de volta ao nível. Basta um pequeno tranco, como a pessoa mudar o peso de lugar, para a prancha começar a girar. Depois que começa, ela continua girando e escorrega para o lado. Todo drone de várias hélices é assim, não importa o que vá em cima ou embaixo delas.",
+      "p3": "É aí que entra a controladora de voo, um pequeno computador com sensores de movimento. Um giroscópio informa com que rapidez a prancha está girando, e um acelerômetro ajuda a calcular a inclinação. Para corrigir, a controladora acelera alguns motores e desacelera outros. Cada motor tem um <strong>controlador de motor</strong> só para ele, a caixinha com aletas presa ao braço, que o faz girar na velocidade pedida. O ArduPilot, um programa gratuito de piloto automático usado em muitos drones, consegue medir e corrigir assim até 400 vezes por segundo.",
+      "p4": "Imagine-se em cima da prancha. Como você fica de lado, uma das bordas compridas fica sob a ponta dos seus pés, e a outra, sob os calcanhares. No snowboard, elas se chamam toeside e heelside; aqui, vamos falar em lado dos dedos e lado dos calcanhares. Ninguém fica perfeitamente parado, e no nosso modelo a pessoa balança até cerca de 4 cm. Se uma pessoa de 75 kg deslocar o peso 5 cm na direção dos dedos, os quatro motores do lado dos dedos precisam, juntos, empurrar cerca de 6 kgf a mais que os quatro do lado dos calcanhares. Sem correção, esse deslocamento inclinaria a prancha 10° em cerca de 0,7 s.",
+      "p5": "A altura da pessoa ainda faz diferença, só que não para manter a prancha aprumada. Uma pessoa alta faz a prancha tombar mais devagar. Mas, quando uma pessoa alta se inclina, o peso também vai mais longe para o lado, e os motores têm mais trabalho para compensar. Observe os <strong>motores laterais</strong> do lado dos dedos enquanto a pessoa balança. Eles aceleram e desaceleram um pouco, e as setas finas deles crescem e encolhem junto."
+    },
+    "moving": {
+      "title": "Movimento: inclinar para avançar",
+      "p1": "Uma prancha parada no ar não tem rodas para rolar nem asas para planar. Para se mover, ela se inclina. Quando abaixa o bico, o empuxo se inclina para a frente junto com ela. A maior parte do empurrão continua sustentando a prancha, e uma pequena parte agora a leva para a frente. Os drones se movem exatamente assim.",
+      "p2": "No nosso voo, a prancha abaixa o bico cerca de 10° e acelera de 0 a 29 km/h em 7 segundos. Enquanto ela se inclina, os motores empurram um pouco mais, para que a parte do empuxo que aponta para cima continue igual ao peso. Depois que a prancha pega velocidade, só o arrasto a segura: a força do ar contra a pessoa e a prancha. A 29 km/h, o arrasto fica em cerca de 39 newtons (N), o peso de uns 4 kg. Com a pessoa de 75 kg, basta uma inclinação de 1,8° para manter essa velocidade.",
+      "p3": "Na hora de frear, a prancha se inclina para o outro lado e levanta o bico cerca de 13°. Agora parte do empuxo aponta para trás, e a prancha para em menos de 20 m. Depois, ela desce até a <strong>plataforma de pouso</strong>. As <strong>setas de força</strong> tracejadas mostram a parte do empuxo que aponta para a frente ou para trás, e também o arrasto. Elas estão desenhadas dez vezes mais compridas que as outras; senão, mal daria para vê-las.",
+      "p4": "Essas velocidades e este trajeto pelo <strong>cânion</strong> são nossos. Estimamos quanto o ar freia a pessoa e a prancha e deixamos de fora o arrasto das próprias hélices. Por isso, uma prancha de verdade precisaria se inclinar um pouco mais. O voo real no cânion também foi mais lento que o nosso: segundo a imprensa, foram uns 300 m em cerca de 2 minutos, uma média de uns 9 km/h.",
+      "p5": "Mas quem faz a prancha real se inclinar? Song diz que controla a prancha com pequenas inclinações do corpo. No vídeo dele, um celular na prancha mede a inclinação, e uma voz no fone de ouvido diz para que lado ele está inclinado. Segundo relatos, um anel que ele usa no dedo regula a força dos motores. Um crítico que estudou o vídeo concorda que a prancha consegue levantar uma pessoa, mas diz que as fixações não têm sensores para perceber uma inclinação. Para esse crítico, o mais provável é que alguém em terra pilote a prancha por controle remoto. Nenhum dos lados mostrou a fiação, e não encontramos nenhum teste independente. A física é a mesma nos dois casos. No nosso modelo, a prancha simplesmente segue um plano de voo que nós escrevemos."
+    },
+    "energy": {
+      "title": "Energia: por que minutos, e não horas",
+      "p1": "Gerar empuxo suficiente para levantar uma pessoa é a parte fácil. O difícil é continuar no ar, porque isso descarrega a bateria rápido. A potência necessária depende da velocidade com que as hélices precisam jogar o ar para baixo. Jogar muito ar para baixo devagar sai barato; jogar pouco ar bem rápido sai caro.",
+      "p2": "Por isso, o que conta é a área total que as hélices varrem, não quantas elas são. Em teoria, um único rotor grande precisaria exatamente da mesma potência que dez hélices pequenas com a mesma área total. Mas embaixo de uma pessoa em pé só cabe uma área pequena: cerca de 2,9 m² para as nossas dez <strong>hélices</strong>. O ar tem de sair rápido, e com a pessoa de 75 kg nossa prancha gasta cerca de 28 quilowatts (kW) só para pairar.",
+      "p3": "Nossa <strong>bateria</strong> pesa 30 kg e é de polímero de lítio, o tipo leve e potente que os drones grandes usam. Baterias assim guardam cerca de 180 watts-hora (Wh) por quilo, então 30 kg armazenam cerca de 5,5 quilowatts-hora (kWh). Nosso modelo usa a maior parte dessa energia e guarda o resto como reserva. Com a pessoa de 75 kg, isso dá cerca de 9 minutos de voo pairado. O voo inteiro, de 68 segundos, gasta só cerca de um décimo.",
+      "p4": "Nem toda essa potência vai parar no ar. No nosso modelo, cerca de 60 % da eletricidade faz o trabalho útil de empurrar o ar para baixo. As hélices perdem uma parte fazendo o ar rodopiar e outra no arrasto das próprias pás. Os motores e os <strong>controladores de motor</strong> transformam cerca de 3 a 6 kW em calor, mais do que a própria bateria solta. Além disso, motores de drone rendem mais quando trabalham bem abaixo do limite, então o empuxo de sobra também poupa energia.",
+      "p5": "Por que não levar uma bateria maior? Mexa no controle deslizante. Cada quilo a mais de bateria é mais peso para levantar, então cada um acrescenta menos tempo que o anterior. Com a pessoa de 75 kg, 10 kg de bateria dão cerca de 4 minutos de voo pairado, 30 kg dão cerca de 9, e 150 kg, cerca de 17,5. Nesse ponto, o empuxo máximo é só 1,2 vez o peso, pouco demais para manter a prancha nivelada se um motor parasse."
+    },
+    "failure": {
+      "title": "Quando um motor para",
+      "p1": "E se um motor falhar em pleno voo? Neste capítulo, um falha. Dois segundos depois do início do voo pairado, o motor do canto dianteiro, no lado dos dedos, para. A prancha perde um pouco de altura e balança cerca de 1,5°, e depois os outros nove a levam até a plataforma. Qual motor para, a oscilação e o sentido em que cada hélice gira são escolhas do nosso modelo.",
+      "p2": "Repare nas setas finas dos motores. Os vizinhos do <strong>motor parado</strong> aceleram, e as setas deles crescem; já os dois motores dos cantos traseiros desaceleram. Com a pessoa de 75 kg, o motor mais exigido passa a trabalhar a quase dois terços do empuxo máximo, contra menos da metade com os dez funcionando. A potência sobe cerca de 8 %. Com dez motores distribuídos por igual num círculo, o empuxo máximo precisa ficar pelo menos 25 % acima do peso para a prancha continuar nivelada com um deles parado. A nossa chega a 2,3 vezes o peso.",
+      "p3": "Com menos motores, a situação seria pior. Cada hélice tende a girar a prancha de leve no sentido contrário ao da própria rotação, e no nosso modelo cinco giram em cada sentido, então esses efeitos se anulam. Um quadricóptero tem só quatro motores. Se perder um, não consegue mais anular esse efeito, e a única forma de continuar no ar é girar sem parar em torno do próprio eixo. A maioria dos drones de seis motores também não consegue se manter totalmente sob controle quando um deles para.",
+      "p4": "Voar em pé sobre uma plataforma é uma ideia antiga. No fim dos anos 1940, o engenheiro Charles Zimmerman sugeriu que uma pessoa conseguiria equilibrar uma pequena plataforma por instinto, como numa bicicleta. A plataforma voadora Hiller, dos anos 1950, com duas hélices dentro de um duto em forma de anel, pôs a ideia à prova. As primeiras plataformas, leves, eram fáceis de pilotar assim, mas as mais pesadas precisavam da ajuda de um sistema giroscópico. Uma versão posterior levava um terceiro motor, para o caso de um dos outros dois falhar, e ficou pesada demais para ser controlada com o corpo.",
+      "p5": "Em 2015, o Guinness World Records confirmou que Catalin Alexandru Duru tinha voado 275,9 m numa prancha de hélices sobre um lago no Quebec. Em 2016, Franky Zapata voou 2.252 m numa prancha erguida por pequenos motores a jato. A prancha elétrica de Song, com dez hélices, agora se junta a essa linhagem. Não encontramos nenhum teste independente dela, então os números de voo desta página são do nosso modelo. Mas a física vale para qualquer prancha parecida."
+    }
+  }
+}

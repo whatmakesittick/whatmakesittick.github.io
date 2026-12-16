@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "title": "So hält sich ein fliegendes Hoverboard in der Luft",
+    "eyebrow": "Fliegendes Hoverboard",
+    "tagline": "Zehn Propeller tragen einen Menschen, indem sie Luft schneller nach unten schleudern als stürmischer Wind. Ein kleiner Computer hält das Board dabei im Gleichgewicht und korrigiert Hunderte Male pro Sekunde.",
+    "description": "In 3D: Wie ein fliegendes Hoverboard mit zehn Propellern einen Menschen trägt, balanciert, vorankommt, den Akku leert und einen Motorausfall übersteht.",
+    "summary": "Ein Board mit zehn Propellern und einem Menschen darauf: wie es abhebt, waagerecht bleibt, vorankommt, seinen Akku leert und einen Motorausfall verkraftet.",
+    "socialAlt": "Ein weißes sechseckiges Board mit türkis leuchtendem Rand und zehn drehenden Propellern schwebt tief über einem Fluss in einer Schlucht, darauf steht quer eine Person mit Helm, daneben der Titel „So hält sich ein fliegendes Hoverboard in der Luft“"
+  },
+  "stage": {
+    "label": "Interaktives Modell eines fliegenden Hoverboards",
+    "gauge": "Live-Flugdaten"
+  },
+  "timeline": {
+    "label": "Flugzeit",
+    "phases": "Zu einem Abschnitt des Flugs springen",
+    "speed": "Wiedergabetempo",
+    "value": "{{seconds}} s",
+    "during": "{{seconds}} s, {{phase}}",
+    "speedValue": "{{factor}}x",
+    "speedDescribe": "{{factor}}-fache Echtzeit",
+    "phase": {
+      "spinUp": "Anlaufen",
+      "liftOff": "Abheben",
+      "hover": "Schweben",
+      "lean": "Kippen nach vorn",
+      "cruise": "Reiseflug",
+      "brake": "Bremsen",
+      "landing": "Landung"
+    },
+    "jump": {
+      "spinUp": "Zum Anlaufen springen",
+      "liftOff": "Zum Abheben springen",
+      "hover": "Zum Schweben springen",
+      "lean": "Zur Stelle springen, an der das Board nach vorn kippt",
+      "cruise": "Zum Reiseflug springen",
+      "brake": "Zum Bremsen springen",
+      "landing": "Zur Landung springen"
+    },
+    "detail": {
+      "spinUp": "die Propeller laufen an, während das Board noch auf seinen Landebeinen steht",
+      "liftOff": "das Board steigt vom Startplatz auf 3 m Höhe",
+      "hover": "das Board hält 3 m Höhe, und die Motoren gleichen das Schwanken der Person aus",
+      "lean": "das Board senkt die Nase und beschleunigt auf 29 km/h",
+      "cruise": "das Board fliegt mit 29 km/h dicht über dem Fluss",
+      "brake": "das Board hebt die Nase und bremst bis zum Stillstand ab",
+      "landing": "das Board setzt auf der Plattform auf, und die Propeller bleiben stehen"
+    },
+    "moment": {
+      "liftOff": "Abheben",
+      "motorStops": "Motor fällt aus",
+      "leanStart": "Board kippt nach vorn",
+      "cruising": "Reiseflug",
+      "brakeStart": "Bremsen"
+    }
+  },
+  "controls": {
+    "label": "Steuerung des Modells",
+    "rider": "Körpergewicht",
+    "riderOptions": {
+      "60": "60 kg",
+      "75": "75 kg",
+      "100": "100 kg"
+    },
+    "motors": "Motoren",
+    "motorsOptions": {
+      "all": "Alle zehn",
+      "oneOut": "Einer fällt aus"
+    },
+    "groups": {
+      "moment": "Zu einem Moment springen",
+      "motors": "Laufende Motoren"
+    },
+    "views": {
+      "airflow": {
+        "name": "Luftströmung",
+        "short": "Luft",
+        "hint": "Luft durch die Propeller (A)"
+      },
+      "forces": {
+        "name": "Kräfte",
+        "short": "Kräfte",
+        "hint": "Gewicht, Schub und Luftwiderstand (F)"
+      },
+      "centreOfMass": {
+        "name": "Schwerpunkt",
+        "short": "Balance",
+        "hint": "Schwerpunkt von Board und Person (C)"
+      },
+      "labels": {
+        "name": "Teilenamen",
+        "short": "Namen",
+        "hint": "Teilenamen (L)"
+      }
+    }
+  },
+  "readouts": {
+    "thrust": "Schub",
+    "power": "Leistung",
+    "battery": "Akkustand",
+    "tilt": "Neigung",
+    "height": "Höhe",
+    "speed": "Tempo",
+    "level": "Waagerecht"
+  },
+  "gauge": {
+    "motorMap": "Motorlast, von oben gesehen",
+    "busiest": "Höchste Last {{percent}} %",
+    "motorMapLabel": "Die zehn Motoren von oben gesehen. Die Farbe zeigt, wie stark jeder drückt. Der am stärksten belastete arbeitet mit {{busiest}} % seines vollen Schubs.",
+    "motorMapStopped": "Die Motoren von oben gesehen. Die Farbe zeigt, wie stark jeder drückt. Der vordere Eckmotor an der Zehenkante steht still. Der am stärksten belastete der übrigen neun arbeitet mit {{busiest}} % seines vollen Schubs."
+  },
+  "units": {
+    "thrustOf": "{{value}} von {{max}} kg",
+    "kgf": "{{value}} kg Schub",
+    "kilowatts": "{{value}} kW",
+    "batteryLeft": "{{percent}} %, noch {{minutes}} min Schwebeflug",
+    "noseDown": "{{value}}° nach vorn",
+    "noseUp": "{{value}}° nach hinten",
+    "metres": "{{value}} m",
+    "kmh": "{{value}} km/h",
+    "metresPerSecond": "{{value}} m/s",
+    "percentMore": "{{value}} % mehr Schub",
+    "centimetres": "{{value}} cm",
+    "newtons": "{{value}} N",
+    "kilograms": "{{value}} kg",
+    "minutes": "{{value}} min",
+    "timesWeight": "{{value}}-faches Gewicht",
+    "percent": "{{value}} %",
+    "tooHeavy": "zu schwer zum Schweben"
+  },
+  "chapters": {
+    "board": {
+      "motors": "Motoren",
+      "motorsValue": "zehn, jeder mit einem offenen Propeller",
+      "thrust": "Schub",
+      "thrustValue": "je über 30 kg, zusammen etwa 300 kg, sagt der Erbauer",
+      "rider": "Person an Bord",
+      "riderValue": "etwa 70 kg, sagt der Erbauer",
+      "model": "Unser Modell",
+      "modelValue": "24-Zoll-Propeller und 130 kg insgesamt bei 75 kg Körpergewicht, unsere Schätzung"
+    },
+    "lift": {
+      "each": "Pro Motor",
+      "wake": "Tempo der Luft unter dem Board",
+      "ground": "Bodeneffekt",
+      "area": "Kreisfläche der Propeller",
+      "areaValue": "etwa 2,9 m² für alle zehn, unsere Schätzung",
+      "gale": "Stürmischer Wind",
+      "galeValue": "etwa 17 bis 21 m/s, langsamer als die Luft unter unserem Board"
+    },
+    "balance": {
+      "shift": "Schwanken auf dem Board",
+      "spread": "Unterschied zwischen höchster und niedrigster Motorlast",
+      "loop": "Flugcontroller",
+      "loopValue": "bis zu 400 Korrekturen pro Sekunde mit ArduPilot, einer verbreiteten Drohnensoftware",
+      "tip": "Ohne Korrektur",
+      "tipValue": "bei 5 cm Verlagerung kippt das Board in etwa 0,7 s um 10°, laut unserem Modell",
+      "lean": "Gewicht um 5 cm verlagert",
+      "leanValue": "auf dieser Seite zusammen etwa 6 kg mehr Schub, bei 75 kg Körpergewicht, laut unserem Modell"
+    },
+    "moving": {
+      "tilt": "Neigung",
+      "speed": "Tempo",
+      "drag": "Luftwiderstand",
+      "maker": "Wer steuert, laut Erbauer",
+      "makerValue": "er selbst, durch leichte Gewichtsverlagerung; die Leistung regelt laut Berichten ein Ring am Finger",
+      "critic": "Wer steuert, laut einer kritischen Stimme",
+      "criticValue": "wahrscheinlich ein Pilot am Boden, per Fernsteuerung",
+      "run": "Der echte Flug durch die Schlucht",
+      "runValue": "etwa 2 Minuten und 300 m am 6. Oktober 2026, laut Berichten"
+    },
+    "energy": {
+      "battery": "Akkugewicht",
+      "mass": "Gesamtgewicht",
+      "power": "Leistung zum Schweben",
+      "minutes": "Schwebezeit",
+      "ratio": "Voller Schub",
+      "pack": "Energie in den Akkus",
+      "packValue": "etwa 180 Wh pro kg Lithium-Polymer-Akku",
+      "flight": "Dieser Flug",
+      "flightValue": "etwa ein Zehntel des Akkus bei 75 kg Körpergewicht, laut unserem Modell",
+      "share": "Nutzbarer Anteil der Leistung",
+      "shareValue": "etwa 60 % gehen in den Luftstrom nach unten"
+    },
+    "failure": {
+      "busiest": "Höchste Motorlast",
+      "power": "Leistung",
+      "quad": "Vier Motoren, einer fällt aus",
+      "quadValue": "die Drohne fliegt nur weiter, wenn sie sich ständig um sich selbst dreht",
+      "ring": "Zehn Motoren im Kreis, einer fällt aus",
+      "ringValue": "der volle Schub muss mindestens 25 % über dem Gewicht liegen",
+      "hiller": "Hillers fliegende Plattform",
+      "hillerValue": "Plattform mit ummantelten Propellern aus den 1950er-Jahren, Höchsttempo etwa 26 km/h",
+      "jet": "Rekord mit Düsenantrieb",
+      "jetValue": "2.252 m, Franky Zapata, 2016"
+    }
+  },
+  "parts": {
+    "deck": "Deck",
+    "lightRim": "Leuchtrand",
+    "bindings": "Bindungen",
+    "battery": "Akku",
+    "cornerMotors": "Eckmotoren",
+    "sideMotors": "Seitenmotoren",
+    "centreMotors": "Mittelmotoren",
+    "propellers": "Propeller",
+    "controllers": "Motorregler",
+    "legs": "Landebeine",
+    "rider": "Person",
+    "stoppedMotor": "Ausgefallener Motor",
+    "wake": "Abwind",
+    "forceArrows": "Kraftpfeile",
+    "centreOfMass": "Schwerpunkt",
+    "takeOffPad": "Startplatz",
+    "landingPlatform": "Landeplattform",
+    "gorge": "Flussschlucht"
+  },
+  "sections": {
+    "board": {
+      "title": "Zehn Propeller unter den Füßen",
+      "p1": "Vielleicht kennen Sie das Video: Ein Mann steht auf einem leuchtend weißen Board und fliegt zwischen steilen Felswänden dicht über einen Fluss. Keine Flügel, kein Düsentriebwerk, nur Propeller, die unter seinen Füßen surren. Wie kann das einen Menschen tragen, und was hält das Ganze waagerecht? Auf dieser Seite bauen wir so ein Board in 3D nach und lassen es fliegen. So sehen Sie, wie Luft, Gleichgewicht und Akku zusammenspielen.",
+      "p2": "Gebaut hat es Song Xingyu, ein Tüftler und Autodidakt aus dem Kreis Badong in der chinesischen Provinz Hubei. Am 6. Oktober 2026 flog er damit durch eine Flussschlucht im Ausflugsgebiet Barenhe in Badong. Laut Medienberichten dauerte der Flug etwa 2 Minuten und führte über rund 300 m. Mitte Oktober tauchte sein Video im Netz auf und verbreitete sich schnell. Am 13. Dezember berichtete auch New Atlas darüber.",
+      "p3": "Das weiße <strong>Deck</strong> ist ein offener Rahmen in Form eines langgezogenen Sechsecks, rundum eingefasst von einem türkisfarbenen <strong>Leuchtrand</strong>. Die <strong>Person</strong> darauf steht quer wie auf einem Snowboard, beide Füße stecken in <strong>Bindungen</strong>. Zwischen den Füßen sitzt der <strong>Akku</strong>, ein Block aus hochkant gestellten Packs. Unter dem Board hängen zehn Motoren: vier <strong>Eckmotoren</strong> und vier <strong>Seitenmotoren</strong> außen an Armen und zwei <strong>Mittelmotoren</strong> unter dem Deck. Jeder treibt direkt unter sich einen offenen Propeller an. Am Boden steht das Board auf vier dünnen <strong>Landebeinen</strong>.",
+      "p4": "Nach Songs Angaben liefert jeder Motor mehr als 30 kg Schub, alle zusammen also etwa 300 kg. Gemeint ist eine Kraft: 1 kg Schub, auch Kilogramm-Kraft genannt, hält eine Masse von 1 kg in der Schwebe. Sein eigenes Gewicht gibt Song mit etwa 70 kg an. Wie schwer das Board selbst ist, wie groß seine Propeller sind und wie lange es fliegen kann, hat er nicht veröffentlicht. Diese Lücken füllt unser Modell mit Schätzungen: 24-Zoll-Propeller mit 61 cm Durchmesser und 130 kg Gesamtgewicht bei einer 75 kg schweren Person.",
+      "p5": "Unser Modell zeigt einen erfundenen Flug von 68 Sekunden: Start von einem Platz am Flussufer, Schweben, Flug die Schlucht hinab und Landung 272 m weiter. Flugbahn, Tempo und alle Flugdaten auf dieser Seite stammen von uns, nicht vom echten Board. Die Figur auf dem Board ist ein Platzhalter, nicht Song, und auch die Schlucht ist nicht die echte. Manche Zuschauer meinten, das Video sei mit KI erzeugt. Song bestritt das, und jemand vom Personal des Ausflugsgebiets nannte der Presse die Stellen, an denen das Team an diesem Tag gestartet und gelandet war. Eine andere Frage ist noch offen: Wer steuert das Board? Kapitel 4 stellt beide Seiten vor."
+    },
+    "lift": {
+      "title": "Auftrieb: Luft nach unten werfen",
+      "p1": "Sehen Sie zu, wie die <strong>Propeller</strong> anlaufen. Jedes Blatt ist ein kleiner Flügel, der sich im Kreis dreht. Es schaufelt Luft von oben heran und wirft sie nach unten, und die Luft drückt im Gegenzug das Blatt nach oben. Diese Kraft nach oben heißt Schub. Sobald der Schub aller zehn Propeller zusammen das Gewicht von Board und Person erreicht, kann das Board vom <strong>Startplatz</strong> abheben.",
+      "p2": "Zum Schweben muss der Schub genau so groß sein wie das Gewicht, nicht mehr und nicht weniger. Die <strong>Kraftpfeile</strong> zeigen, wie beide gegeneinander arbeiten: Das Gewicht zieht nach unten, der Schub drückt nach oben. Mit einer 75 kg schweren Person an Bord wiegt unser Board insgesamt 130 kg, also muss jeder Motor 13 kg Schub liefern. Das sind nur 43 % der 30 kg, die ein Motor schafft. Stellen Sie ein anderes Körpergewicht ein: Die Figur sieht gleich aus, aber alle Zahlen ändern sich.",
+      "p3": "Wozu so viel Reserve? Zum Steigen braucht das Board etwas mehr Schub, als es wiegt. Um sich zu neigen, Kurven zu fliegen und das Schwanken der Person abzufangen, müssen manche Motoren stärker drücken als andere. Und fällt ein Motor aus, müssen die übrigen für ihn einspringen. Bei 75 kg Körpergewicht schafft unser Board mit vollem Schub das 2,3-Fache seines Gewichts, Reserve ist also reichlich da. Jeder Motor hat seinen eigenen dünnen Pfeil. Die Unterschiede zwischen diesen Pfeilen sind doppelt so groß gezeichnet, wie sie wirklich sind. So sehen Sie auch Änderungen von wenigen Prozent.",
+      "p4": "Die Ansicht „Luftströmung“ zeigt die bewegte Luft. Die Kreise unserer zehn Propeller bedecken zusammen nur etwa 2,9 m². Um mit so wenig Fläche 130 kg zu tragen, müssen sie die Luft schnell nach unten werfen: Unter dem Board strömt sie mit etwa 27 m/s, knapp 100 km/h. Das ist schneller als stürmischer Wind. Sie sehen es am <strong>Abwind</strong>: Staub und Gischt schießen unter dem Board hervor.",
+      "p5": "Dicht über dem Boden kann die Luft nicht weiter nach unten, also weicht sie zur Seite aus. Unter den Propellern steigt der Druck ein wenig, und dieselbe Leistung bringt etwas mehr Schub. Das nennt man Bodeneffekt. Schon etwa einen Propellerdurchmesser über dem Boden ist er fast verschwunden. Die Anzeige „Bodeneffekt“ weiter unten zeigt den höchsten Wert, solange die Landebeine noch auf dem Startplatz stehen."
+    },
+    "balance": {
+      "title": "Gleichgewicht: Von allein bleibt das Board nicht waagerecht",
+      "p1": "Viele glauben, ein Mensch hoch über den Propellern mache das Board kopflastig, sodass es umkippen will. Andere meinen das Gegenteil: Gewicht, das unter den Propellern hängt, halte ein Fluggerät aufrecht wie ein Pendel. Beides stimmt nicht. Das mussten schon die frühen Raketenbauer lernen: Eine Rakete mit dem Triebwerk oben ist nicht stabiler als eine mit dem Triebwerk unten. Der Denkfehler hat sogar einen Namen, allerdings nur auf Englisch: „pendulum rocket fallacy“, sinngemäß der Pendelraketen-Irrtum.",
+      "p2": "Der Grund: Der Schub ist fest mit dem Board verbunden. Kippt das Board, kippt der Schub mit. Er drückt weiter durch den <strong>Schwerpunkt</strong>, also den Punkt, an dem sich Board, Akku und Person zusammen ausbalancieren ließen. Eine Kraft durch diesen Punkt kann nichts drehen, also bringt auch nichts das Board zurück in die Waagerechte. Hat ein kleiner Stoß es einmal ins Drehen gebracht, etwa weil die Person ihr Gewicht verlagert, dreht es sich weiter und rutscht seitlich weg. Das gilt für jede Drohne mit mehreren Propellern, ganz gleich, was über oder unter ihnen sitzt.",
+      "p3": "Dafür ist der Flugcontroller da, ein kleiner Computer mit Bewegungssensoren. Ein Gyroskop meldet ihm, wie schnell sich das Board dreht, und ein Beschleunigungssensor hilft ihm, die Neigung zu bestimmen. Er reagiert, indem er manche Motoren schneller und andere langsamer drehen lässt. Jeder Motor hat seinen eigenen <strong>Motorregler</strong>, das Kästchen mit Kühlrippen auf seinem Arm. Der Regler treibt den Motor genau mit der Drehzahl an, die der Flugcontroller verlangt. ArduPilot, eine freie Autopilot-Software, die in vielen Drohnen steckt, kann auf diese Weise bis zu 400-mal pro Sekunde messen und nachregeln.",
+      "p4": "Stellen Sie sich vor, Sie stehen auf dem Board: quer, die eine Längsseite unter den Zehen, die andere unter den Fersen. Snowboarder sprechen von Zehenkante und Fersenkante. Niemand steht völlig still, und in unserem Modell schwankt die Person um bis zu etwa 4 cm. Verlagert eine 75 kg schwere Person ihr Gewicht um 5 cm zu den Zehen, müssen die vier Motoren an der Zehenkante zusammen etwa 6 kg mehr Schub liefern als die vier an der Fersenkante. Ohne Korrektur würde das Board dadurch in etwa 0,7 s um 10° kippen.",
+      "p5": "Die Körpergröße spielt trotzdem eine Rolle, nur nicht dafür, ob das Board aufrecht bleibt. Mit einem großen Menschen darauf kippt das Board langsamer. Lehnt sich ein großer Mensch aber zur Seite, wandert sein Gewicht auch weiter nach außen, und die Motoren müssen mehr ausgleichen. Achten Sie auf die <strong>Seitenmotoren</strong> an der Zehenkante, während die Person schwankt. Diese Motoren drehen ein wenig schneller und wieder langsamer, und ihre dünnen Pfeile wachsen und schrumpfen mit."
+    },
+    "moving": {
+      "title": "Unterwegs: Ohne Kippen kein Vorankommen",
+      "p1": "Ein schwebendes Board hat keine Räder, auf denen es rollen, und keine Flügel, mit denen es gleiten könnte. Um sich fortzubewegen, kippt es. Senkt es die Nase, neigt sich der Schub mit nach vorn. Der größte Teil hält das Board weiter in der Luft, ein kleiner Teil treibt es nun vorwärts. Drohnen bewegen sich genauso.",
+      "p2": "Auf unserem Flug neigt sich das Board um etwa 10° nach vorn und beschleunigt in 7 Sekunden von 0 auf 29 km/h. Solange es geneigt ist, drücken die Motoren etwas stärker, damit der Anteil des Schubs nach oben weiter dem Gewicht entspricht. Hat das Board sein Tempo erreicht, bremst es nur noch der Luftwiderstand: der Druck der Luft gegen Board und Person. Bei 29 km/h sind das etwa 39 Newton (N), so viel, wie 4 kg wiegen. Bei 75 kg Körpergewicht reicht schon eine Neigung von 1,8°, um dieses Tempo zu halten.",
+      "p3": "Zum Anhalten kippt das Board in die andere Richtung, etwa 13° mit der Nase nach oben. Jetzt zeigt ein Teil des Schubs nach hinten, und das Board kommt innerhalb von 20 m zum Stehen. Dann setzt es auf der <strong>Landeplattform</strong> auf. Die gestrichelten <strong>Kraftpfeile</strong> zeigen den Luftwiderstand und den Teil des Schubs, der nach vorn oder hinten wirkt. Diese Pfeile sind zehnmal so lang gezeichnet wie die anderen, sonst wären sie kaum zu sehen.",
+      "p4": "Die Geschwindigkeiten und die Route durch die <strong>Flussschlucht</strong> haben wir festgelegt. Wie stark die Luft Board und Person bremst, haben wir geschätzt, und den Luftwiderstand der Propeller selbst haben wir weggelassen. Ein echtes Board müsste sich also etwas stärker neigen. Der echte Flug durch die Schlucht war außerdem langsamer als unserer: Laut Medienberichten ging es in etwa 2 Minuten über rund 300 m, im Schnitt also mit etwa 9 km/h.",
+      "p5": "Und wer kippt das echte Board? Song sagt, er steuere durch leichte Gewichtsverlagerung. In seinem Video misst ein Handy auf dem Board die Neigung, und eine Stimme im Headset sagt ihm, wohin er sich gerade lehnt. Laut Berichten legt ein Ring an seinem Finger fest, wie stark die Motoren drücken. Eine kritische Stimme, die das Video genau untersucht hat, räumt ein, dass das Board einen Menschen heben kann. In den Bindungen gebe es aber keine Sensoren, die eine Gewichtsverlagerung spüren könnten. Nach dieser Einschätzung fliegt es wahrscheinlich ein Pilot am Boden per Fernsteuerung. Keine der beiden Seiten hat die Verkabelung gezeigt, und einen unabhängigen Test haben wir nicht gefunden. Die Physik ist in beiden Fällen dieselbe. In unserem Modell folgt das Board einfach einem Flugplan, den wir geschrieben haben."
+    },
+    "energy": {
+      "title": "Energie: Warum Minuten und nicht Stunden",
+      "p1": "Genug Schub für einen Menschen zu erzeugen, ist gar nicht so schwer. Schwierig ist es, in der Luft zu bleiben, denn das leert den Akku schnell. Wie viel Leistung dafür nötig ist, hängt davon ab, wie schnell die Propeller die Luft nach unten werfen müssen. Viel Luft gemächlich nach unten zu schieben kostet wenig, wenig Luft schnell nach unten zu jagen kostet viel.",
+      "p2": "Entscheidend ist deshalb die gesamte Kreisfläche der Propeller, nicht ihre Anzahl. Theoretisch bräuchte ein einziger großer Rotor genauso viel Leistung wie zehn kleine Propeller mit derselben Gesamtfläche. Unter einem stehenden Menschen ist aber nur Platz für eine kleine Fläche: etwa 2,9 m² für unsere zehn <strong>Propeller</strong>. Die Luft muss also schnell abströmen, und bei 75 kg Körpergewicht braucht unser Board etwa 28 Kilowatt (kW), nur um zu schweben.",
+      "p3": "Unser <strong>Akku</strong> wiegt 30 kg und besteht aus Lithium-Polymer-Packs, der leichten und kräftigen Sorte, die auch in großen Drohnen steckt. Solche Akkus speichern etwa 180 Wattstunden (Wh) pro Kilogramm, 30 kg fassen also etwa 5,5 Kilowattstunden (kWh). Unser Modell nutzt den Großteil davon und hält den Rest als Reserve zurück. Bei 75 kg Körpergewicht reicht das für etwa 9 Minuten Schwebeflug. Der ganze Flug von 68 Sekunden verbraucht nur etwa ein Zehntel.",
+      "p4": "Nicht die ganze Leistung landet in der Luft. In unserem Modell fließen etwa 60 % des Stroms in die eigentliche Arbeit: Luft nach unten drücken. Die Propeller verlieren etwas durch Verwirbelung und durch den Luftwiderstand ihrer Blätter. Die Motoren und ihre <strong>Motorregler</strong> verwandeln etwa 3 bis 6 kW in Wärme. Das ist mehr Wärme, als der Akku selbst abgibt. Außerdem arbeiten Drohnenmotoren am besten deutlich unterhalb ihrer Höchstlast, also spart die Schubreserve auch Energie.",
+      "p5": "Warum nicht einfach einen größeren Akku einbauen? Probieren Sie den Schieberegler aus. Jedes zusätzliche Kilogramm Akku muss selbst mit in die Luft, also bringt jedes etwas weniger Zeit als das vorige. Bei 75 kg Körpergewicht reichen 10 kg Akku für etwa 4 Minuten Schwebeflug, 30 kg für etwa 9 und 150 kg für etwa 17,5. Dann liegt der volle Schub aber nur noch beim 1,2-Fachen des Gewichts. Das ist zu wenig, um das Board waagerecht zu halten, wenn ein Motor ausfällt."
+    },
+    "failure": {
+      "title": "Wenn ein Motor ausfällt",
+      "p1": "Was passiert, wenn im Flug ein Motor ausfällt? In diesem Kapitel geschieht genau das. Zwei Sekunden nach Beginn des Schwebeflugs bleibt der vordere Eckmotor an der Zehenkante stehen. Das Board sackt kurz ab und schaukelt um etwa 1,5°, dann tragen die anderen neun es weiter bis zur Plattform. Welcher Motor ausfällt, wie das Board wackelt und in welche Richtung sich jeder Propeller dreht, haben wir für unser Modell festgelegt.",
+      "p2": "Achten Sie auf die dünnen Pfeile an den Motoren. Die Nachbarn des <strong>ausgefallenen Motors</strong> drehen schneller, und ihre Pfeile werden länger. Die beiden hinteren Eckmotoren drehen langsamer. Bei 75 kg Körpergewicht arbeitet der am stärksten belastete Motor jetzt mit fast zwei Dritteln seines vollen Schubs, mit allen zehn war es weniger als die Hälfte. Die Leistung steigt um etwa 8 %. Sind zehn Motoren gleichmäßig im Kreis verteilt, muss der volle Schub mindestens 25 % über dem Gewicht liegen, damit das Board bei einem Ausfall waagerecht bleibt. Unser Board schafft mit vollem Schub das 2,3-Fache seines Gewichts.",
+      "p3": "Mit weniger Motoren wäre es schwieriger. Jeder Propeller dreht das Board ein wenig gegen seine eigene Drehrichtung. In unserem Modell drehen fünf in jede Richtung, sodass sich diese Drehmomente aufheben. Ein Quadrocopter hat nur vier Motoren. Fällt dort einer aus, lassen sich die Drehmomente nicht mehr ausgleichen, und er kann nur noch weiterfliegen, indem er sich ständig um sich selbst dreht. Auch die meisten Drohnen mit sechs Motoren bleiben nicht voll steuerbar, wenn einer ausfällt.",
+      "p4": "Auf einer fliegenden Plattform zu stehen ist eine alte Idee. Ende der 1940er-Jahre schlug der Ingenieur Charles Zimmerman vor, ein Mensch könne eine kleine Plattform instinktiv im Gleichgewicht halten, so wie auf dem Fahrrad. Erprobt wurde das in den 1950er-Jahren mit Hillers fliegender Plattform: zwei Propeller in einem ringförmigen Mantel. Die leichten frühen Plattformen ließen sich auf diese Weise gut fliegen, die schwereren brauchten die Hilfe eines Kreiselsystems. Eine spätere Version trug einen dritten Motor für den Fall, dass einer der beiden anderen ausfiel. Damit war sie zu schwer, um sie überhaupt noch per Gewichtsverlagerung zu fliegen.",
+      "p5": "2015 bestätigte Guinness World Records, dass Catalin Alexandru Duru mit einem Propeller-Board 275,9 m weit über einen See in Quebec geflogen war. 2016 flog Franky Zapata 2.252 m weit auf einem Board, das von kleinen Düsentriebwerken getragen wurde. In diese Reihe gehört jetzt auch Songs elektrisches Board mit zehn Propellern. Einen unabhängigen Test dazu haben wir nicht gefunden, die Flugdaten auf dieser Seite stammen also aus unserem Modell. Die Physik dahinter gilt aber für jedes Board dieser Art."
+    }
+  }
+}

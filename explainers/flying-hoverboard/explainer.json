@@ -1,0 +1,13 @@
+{
+  "slug": "flying-hoverboard",
+  "tags": ["flight", "aircraft", "physics"],
+  "topic": "flying hoverboard",
+  "cover": "cover.webp",
+  "entry": "src/index.ts",
+  "chapters": "chapters.html",
+  "locales": ["en", "zh", "es", "uk", "pt", "fr", "de", "ja"],
+  "social": {
+    "image": "social/og-image.png",
+    "alt": "A white hexagonal board with a cyan light rim and ten spinning propellers hovering low over a river in a gorge, a rider in a helmet standing sideways on it, beside the title How a flying hoverboard stays up"
+  }
+}
