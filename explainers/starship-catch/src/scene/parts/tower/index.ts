@@ -43,7 +43,7 @@ function padOne(
   const tower = namedGroup('padOneTower', ...copies, far);
   tower.position.set(...TOWER.centre);
   const batch = new Batch(context);
-  const steel = paint(context, 'site', FINISH.arm);
+  const steel = paint(context, 'site', FINISH.padOneArm);
   SIDES.forEach((side, index) => {
     const matrix = armMatrix(side, PAD_ONE.beamTop, PAD_ONE.angle, PAD_ONE.stretch);
     const { truss, beam } = arms[index];

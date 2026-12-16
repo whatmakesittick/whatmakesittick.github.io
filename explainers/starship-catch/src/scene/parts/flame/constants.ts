@@ -64,12 +64,12 @@ export const IGNITION = { rise: 0.08, decay: 0.7, light: 2.5 } as const;
 
 export const FROST = {
   count: 36,
-  life: [1.4, 2.6],
+  life: [0.5, 1.1],
   block: 5.2,
-  spread: [1.5, 7],
+  spread: [1.2, 4.5],
   drop: 2.2,
-  size: [1.2, 6.5],
-  alpha: 0.75,
+  size: [1, 4.5],
+  alpha: 0.6,
   tone: '#eef1f2',
 } as const;
 
@@ -158,9 +158,9 @@ export const SHEET = {
 
 export const LIGHTS = {
   plume: {
-    intensity: 420,
+    intensity: 2200,
     distance: 600,
-    decay: 1.2,
+    decay: 2,
     drop: 5,
     power: 0.6,
     nearGap: [8, 40],

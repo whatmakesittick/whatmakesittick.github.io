@@ -28,9 +28,12 @@ function dependencies() {
     scene: new Scene(),
     materials: new MaterialLibrary(),
     textures: createSceneTextures(),
-    labels: { attach: vi.fn() },
+    labels: { attach: vi.fn(), setObstacles: vi.fn() },
     rig,
-    viewport: { renderer: { compileAsync: vi.fn(async () => undefined) } },
+    viewport: {
+      renderer: { compileAsync: vi.fn(async () => undefined) },
+      onResize: vi.fn(() => () => undefined),
+    },
     invalidate: vi.fn(),
   };
   return { fake, rig, controller: fake as unknown as StarshipCatchControllerDependencies };

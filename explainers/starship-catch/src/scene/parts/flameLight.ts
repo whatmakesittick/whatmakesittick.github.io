@@ -7,7 +7,13 @@ const REACH_M = { root: 13, tip: 22 } as const;
 const FACING = 0.65;
 const FLOOR = 0.22;
 
-export const FLAME_GAIN = { steel: 1.3, paint: 3.2, ground: 1.4, hardware: 1.2 } as const;
+export const FLAME_GAIN = {
+  steel: 1.3,
+  paint: 3.2,
+  darkPaint: 0.8,
+  ground: 1.4,
+  hardware: 1.2,
+} as const;
 
 export const FLAME_LIGHT = {
   uFlameRoot: { value: new Vector4() },

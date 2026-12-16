@@ -30,6 +30,7 @@ interface Heading {
 export interface ChaseSpec extends Heading {
   spans: number;
   drop?: number;
+  subjectRight?: number;
 }
 
 export interface FixedSpec extends Heading {
@@ -39,6 +40,7 @@ export interface FixedSpec extends Heading {
 }
 
 const FOLLOW_MODE: FollowMode = 'position';
+const UP = new Vector3(0, 1, 0);
 
 export const VIEW_DISTANCE: Readonly<Record<CameraView, Required<CameraDistance>>> = {
   towerWide: { min: 30, max: 2500 },
@@ -52,22 +54,28 @@ export const VIEW_DISTANCE: Readonly<Record<CameraView, Required<CameraDistance>
 
 export const CHASE_VIEWS: Readonly<Record<ChaseView, ChaseSpec>> = {
   fallChase: { bearing: toRadians(100), elevation: toRadians(8), spans: 1.6 },
-  burnChase: { bearing: toRadians(125), elevation: toRadians(9), spans: 1.3, drop: 0.2 },
+  burnChase: { bearing: toRadians(125), elevation: toRadians(9), spans: 1.45, drop: 0.14 },
   bayLow: { bearing: toRadians(30), elevation: toRadians(-78), spans: 0.9 },
-  flipChase: { bearing: toRadians(80), elevation: toRadians(4), spans: 1.12, drop: 0.1 },
+  flipChase: {
+    bearing: toRadians(80),
+    elevation: toRadians(4),
+    spans: 1.4,
+    drop: 0.22,
+    subjectRight: 0.24,
+  },
 };
 
-const OPENING_STAGE: RegionSpec = { x: [-22, 6], y: [20, 140], z: [-21, 21] };
-const ARMS_STAGE: RegionSpec = { x: [-22, 10], y: [24, 118], z: [-22, 22] };
+const OPENING_STAGE: RegionSpec = { x: [-22, 6], y: [20, 152], z: [-29, 13] };
+const ARMS_STAGE: RegionSpec = { x: [-22, 10], y: [24, 118], z: [-30, 14] };
 const CONTACT: RegionSpec = { x: [-2.5, 2.5], y: [-1.5, 2.5], z: [4, 7] };
 
 export const FIXED_VIEWS: Readonly<Record<FixedView, FixedSpec>> = {
-  towerWide: { box: OPENING_STAGE, bearing: toRadians(350), elevation: toRadians(16), margin: 1 },
+  towerWide: { box: OPENING_STAGE, bearing: toRadians(15), elevation: toRadians(3), margin: 1 },
   armsWide: { box: ARMS_STAGE, bearing: toRadians(8), elevation: toRadians(-22), margin: 0.85 },
   catchClose: {
     box: CONTACT,
-    bearing: toRadians(80),
-    elevation: toRadians(0),
+    bearing: toRadians(78),
+    elevation: toRadians(3),
     margin: 2.2,
     onBeam: true,
   },
@@ -89,7 +97,10 @@ export function chaseDistance(spec: ChaseSpec, span: number, slopes: FramingSlop
 export function chasePose(chase: ChaseTarget, spec: ChaseSpec, slopes: FramingSlopes): CameraPose {
   const target = new Vector3(...chase.position);
   target.y -= (spec.drop ?? 0) * chase.span;
-  const offset = viewDirection(spec).multiplyScalar(chaseDistance(spec, chase.span, slopes));
+  const direction = viewDirection(spec);
+  const screenRight = new Vector3().crossVectors(direction, UP).negate().normalize();
+  target.addScaledVector(screenRight, -(spec.subjectRight ?? 0) * chase.span);
+  const offset = direction.multiplyScalar(chaseDistance(spec, chase.span, slopes));
   return liftAboveGround({ position: target.clone().add(offset), target });
 }
 

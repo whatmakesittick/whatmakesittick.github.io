@@ -3,13 +3,15 @@ import { CameraViews } from '@core/scene/cameraViews';
 import { runPaced, yieldToMain } from '@core/scene/pacing';
 import type { SceneShell } from '@core/scene/shell';
 import { whenIdle } from '@core/scene/warmUp';
-import type { AssemblyState, CameraView, ChaseTarget, RegionId } from '../ids';
+import type { AssemblyState, CameraView, ChaseTarget, RegionId, VehicleReading } from '../ids';
 import { CATCH } from '../model';
 import { createAssembly } from './assembly';
 import type { Assembly } from './assembly';
 import { FOLLOWED_ANCHORS, cameraViews } from './cameraViews';
 import { chaseTargetAt } from './follow';
 import { GroundGuard } from './ground';
+import { useViewSides } from './partInfo';
+import { HullRoom, isPhoneStage } from './runLabels';
 
 export type StarshipCatchControllerDependencies = Pick<
   SceneShell,
@@ -23,6 +25,7 @@ export interface ViewFramer {
 const BOUNDS_REGION: RegionId = 'site';
 const FLOOR_Y = 0;
 const CUT_BEYOND_M = 600;
+const HULL_BACKDROP_VIEWS: ReadonlySet<CameraView> = new Set<CameraView>(['catchClose', 'bayLow']);
 
 export class StarshipCatchController {
   readonly views: ViewFramer;
@@ -38,12 +41,20 @@ export class StarshipCatchController {
   private chase: ChaseTarget | null = null;
   private beamTop: number = CATCH.boosterBeamTop;
   private view: CameraView | null = null;
+  private vehicle: VehicleReading | null = null;
+  private stage = { width: 1, height: 1 };
+  private readonly hullRoom: HullRoom;
+  private readonly stopSizing: () => void;
   private cancelWarmUp: () => void = () => {};
   private generation = 0;
 
   constructor(dependencies: StarshipCatchControllerDependencies) {
     this.dependencies = dependencies;
     this.ground = new GroundGuard(dependencies.rig);
+    this.hullRoom = new HullRoom(dependencies.labels);
+    this.stopSizing = dependencies.viewport.onResize(({ width, height }) => {
+      this.stage = { width, height };
+    });
     this.cameraViews = new CameraViews<CameraView, RegionId>(dependencies.rig, {
       views: this.specs,
       region: (id) => this.assembly?.region(id).clone() ?? null,
@@ -81,10 +92,13 @@ export class StarshipCatchController {
     this.ground.update();
     const { camera, controls } = this.dependencies.rig;
     const distance = camera.position.distanceTo(controls.target);
-    return this.assembly?.update(deltaSeconds, distance) ?? false;
+    const moving = this.assembly?.update(deltaSeconds, distance) ?? false;
+    this.hullRoom.update(this.roomyVehicle(), camera, this.stage);
+    return moving;
   }
 
   dispose(): void {
+    this.stopSizing();
     this.clear();
     this.ground.dispose();
   }
@@ -97,7 +111,13 @@ export class StarshipCatchController {
     this.assembly = null;
   }
 
+  private roomyVehicle(): VehicleReading | null {
+    const backdrop = this.view !== null && HULL_BACKDROP_VIEWS.has(this.view);
+    return isPhoneStage(this.stage.width) && !backdrop ? this.vehicle : null;
+  }
+
   private setChase(state: AssemblyState): void {
+    this.vehicle = state.run.vehicle;
     this.chase = chaseTargetAt(state.phase, state.run.vehicle);
     this.beamTop = state.run.arms.beamTop;
     this.chaseAnchor.position.set(...this.chase.position);
@@ -112,6 +132,7 @@ export class StarshipCatchController {
 
   private frame(view: CameraView, animate: boolean, variant?: string): void {
     this.view = view;
+    useViewSides(view);
     this.ground.release();
     this.cameraViews.frame(view, animate && !this.farFrom(view, variant), variant);
     this.ground.track(this.specs[view].follow ? this.followedAnchor() : null);

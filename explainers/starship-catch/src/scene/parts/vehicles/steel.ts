@@ -68,15 +68,16 @@ const STEEL = {
   normal: 0.6,
 } as const;
 export const MACHINED: MeshStandardMaterialParameters = {
-  color: '#aeb2b6',
-  metalness: 0.85,
-  roughness: 0.3,
-  envMapIntensity: 1.2,
+  color: '#d9dcdf',
+  metalness: 0.9,
+  roughness: 0.26,
+  envMapIntensity: 1.45,
 };
 export const PAD: MeshStandardMaterialParameters = {
-  color: '#151618',
-  metalness: 0.1,
-  roughness: 0.85,
+  color: '#08090a',
+  metalness: 0,
+  roughness: 0.92,
+  envMapIntensity: 0.2,
 };
 
 function dataTexture(

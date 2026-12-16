@@ -12,6 +12,9 @@ export interface Weather {
   readonly ribs?: number;
   readonly tip?: boolean;
   readonly splice?: number;
+  readonly bare?: number;
+  readonly flame?: number;
+  readonly neutral?: number;
 }
 
 const DIGITS = 3;
@@ -83,6 +86,9 @@ function colorChunk(weather: Weather): string {
 #ifdef USE_COLOR
   float wTint = max(vColor.r, max(vColor.g, vColor.b));
   wBare = 1.0 - smoothstep(${f(BARE.low)}, ${f(BARE.high)}, wTint);
+#ifdef WEATHER_BARE
+  diffuseColor.rgb = mix(diffuseColor.rgb, vColor.rgb / max(wTint, 0.01) * WEATHER_BARE, wBare);
+#endif
   if (vColor.b - vColor.r > ${f(BOLT.flag)}) {
     vec2 wCell = vWeatherUv * ${f(BOLT.cells)};
     vec2 wEdge = min(wCell, ${f(BOLT.cells)} - wCell);
@@ -119,6 +125,13 @@ const RIBS = `
   normal = normalize(normal + vWeatherRib * cos(wRibPhase) * RIBS_AMP * wRibFade);
 #endif`;
 
+const NEUTRAL = `
+#ifdef WEATHER_NEUTRAL
+  vec3 wLit = outgoingLight - totalEmissiveRadiance;
+  wLit = mix(wLit, vec3(dot(wLit, vec3(0.2126, 0.7152, 0.0722))), WEATHER_NEUTRAL);
+  outgoingLight = wLit + totalEmissiveRadiance;
+#endif`;
+
 function cacheName(weather: Weather): string {
   return `weather-${Object.values(weather).join('-')}`;
 }
@@ -129,8 +142,10 @@ export function weathered(material: MeshStandardMaterial, weather: Weather): Mes
   if (weather.ribs) defines.RIBS_AMP = f(weather.ribs);
   if (weather.tip) defines.WEATHER_TIP = '';
   if (weather.splice) defines.WEATHER_SPLICE = f(weather.splice);
+  if (weather.bare) defines.WEATHER_BARE = f(weather.bare);
+  if (weather.neutral) defines.WEATHER_NEUTRAL = f(weather.neutral);
   material.defines = { ...material.defines, ...defines };
-  flameLit(material, FLAME_GAIN.paint);
+  flameLit(material, weather.flame ?? FLAME_GAIN.paint);
   return chainShaderPatch(material, cacheName(weather), (shader) => {
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>${VERTEX_HEAD}`)
@@ -140,6 +155,11 @@ export function weathered(material: MeshStandardMaterial, weather: Weather): Mes
       .replace('#include <color_fragment>', `#include <color_fragment>${colorChunk(weather)}`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>${ROUGHNESS}`)
       .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>${METALNESS}`)
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>${RIBS}`);
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>${RIBS}`)
+      .replace(
+        '#include <opaque_fragment>',
+        `${NEUTRAL}
+#include <opaque_fragment>`,
+      );
   });
 }

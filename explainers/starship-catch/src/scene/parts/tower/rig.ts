@@ -27,7 +27,7 @@ const MEMBER = { post: 0.4, brace: 0.36, lace: 0.24, inset: 0.2 } as const;
 const PANELS = 8;
 const SLED_X = -ARMS.hingeX;
 const SLED = { half: 1.5, inner: -1.05, outer: -0.15, depth: 0.7, pad: 0.16, lip: 0.06 } as const;
-const TONE = { sled: '#8a8f95', pad: '#161718', rod: '#d5d8db', head: '#e2a92c' } as const;
+const TONE = { sled: '#43484e', pad: '#0c0d0e', rod: '#d5d8db', head: '#e2a92c' } as const;
 export const ARM_TONE = {
   paint: '#ffffff',
   rail: '#3a3e42',
@@ -181,7 +181,10 @@ export function carriageGeometry(): BufferGeometry {
     tubes.bar([ARMS.hingeX, POST.top, hinge], [ARMS.hingeX, POST.drumTop, hinge], POST.drum);
     tubes.bar([-19, 0.65, z(6.4)], [-17.9, 0.65, z(6.4)], 0.6);
   });
-  return merged([boxes.merge(unitBox()), tubes.merge(unitTube(16, false))]);
+  return merged([
+    tinted(boxes.merge(unitBox()), ARM_TONE.paint),
+    tinted(tubes.merge(unitTube(16, false)), ARM_TONE.joint),
+  ]);
 }
 
 export class Rig {
@@ -191,7 +194,7 @@ export class Rig {
   private readonly rams: Mesh[] = [];
 
   constructor(context: PartContext, carriage: BufferGeometry, arms: readonly ArmGeometry[]) {
-    this.carriage.add(meshOf(context, carriage, paint(context, 'carriage', FINISH.frame)));
+    this.carriage.add(meshOf(context, carriage, paint(context, 'carriage', FINISH.carriage)));
     SIDES.forEach((side, index) => {
       const parts = arms[index];
       const pivot = namedGroup(`arm${side}`);

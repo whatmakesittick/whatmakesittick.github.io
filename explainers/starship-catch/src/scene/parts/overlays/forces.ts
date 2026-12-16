@@ -11,6 +11,7 @@ import type { BufferGeometry, InstancedMesh } from 'three';
 import { chainShaderPatch } from '@core/scene/shaderPatch';
 import type { AssemblyState, VehicleId } from '../../../ids';
 import {
+  ARMS,
   BOOSTER,
   BOOSTER_PROFILE,
   SHIP,
@@ -26,8 +27,8 @@ import { vehicleAxisPoint } from '../../pose';
 import { instancedOf, materialOf, namedGroup } from '../context';
 import type { PartContext } from '../context';
 
-const SPAN_PER_WEIGHT = 0.3;
-const ARROW = { shaft: 1, head: 2.6, headLength: 8, segments: 16 } as const;
+const SPAN_PER_WEIGHT = 0.2;
+const ARROW = { shaft: 0.5, head: 1.3, headLength: 4.5, segments: 16 } as const;
 const BODY_GAP = 1;
 const LANE_GAP = 2 * ARROW.head + 1;
 const OUTWARD = 0.25;
@@ -52,22 +53,16 @@ const MOTION: Readonly<Record<VehicleId, [DescentProfile, (phase: number) => num
   ship: [SHIP_PROFILE, shipTime],
 };
 
-const ARM_ARROW_SCALE = 0.12;
-const ARM_SIDE_GAP = 0.6;
+const ARM_ARROW_SCALE = 0.15;
+const ARM_GAP = 0.6;
+const ARM_ARROW_REACH = ARMS.hingeZ + ARMS.width * HALF + ARM_GAP;
+const ARM_ARROW_ASIDE = BOOSTER.catchBlock.width + ARM_GAP;
+const TOWER_WARD = new Vector3(-1, 0, 0);
+const FAR_SIDE = -0.5;
 
 const CLEARANCE: Readonly<Record<VehicleId, number>> = {
   booster: BOOSTER.radius + BOOSTER.finSpan + BODY_GAP,
   ship: SHIP.radius + SHIP.aftFlaps.span + BODY_GAP,
-};
-
-const ARM_OFFSET: Readonly<Record<VehicleId, number>> = {
-  booster: BOOSTER.finWidth * HALF + ARM_SIDE_GAP,
-  ship: SHIP.fitting.width * HALF + ARM_SIDE_GAP,
-};
-
-const CATCH_REACH: Readonly<Record<VehicleId, number>> = {
-  booster: (BOOSTER.catchBlock.inner + BOOSTER.catchBlock.outer) * HALF,
-  ship: (SHIP.fitting.inner + SHIP.fitting.outer) * HALF,
 };
 
 function tintGlow(shader: { fragmentShader: string }): void {
@@ -88,7 +83,6 @@ export class ForceArrows {
   private readonly camera = new Vector3();
   private readonly side = new Vector3();
   private readonly radial = new Vector3();
-  private readonly tangent = new Vector3();
   private readonly lanes = { left: 0, right: 0 };
   private readonly air = new Vector3();
   private readonly point = new Vector3();
@@ -160,14 +154,14 @@ export class ForceArrows {
     this.anchor.position.copy(this.point).addScaledVector(DOWN, weight);
     this.besideBody(1, this.air, forces.air * perWeight, unit, clearance);
     this.besideBody(2, this.axis, forces.engines * perWeight, unit, clearance);
-    this.tangent.set(Math.cos(vehicle.tilt), Math.sin(vehicle.tilt), 0);
     CATCH_SIDES.forEach((sign, index) => {
       this.radial.set(0, 0, sign);
-      const outward = this.radial.dot(this.side) * this.tangent.dot(this.side) < 0 ? -1 : 1;
+      const hidden = this.radial.dot(this.toward) < FAR_SIDE;
+      const length = hidden ? 0 : forces.arms * perWeight;
       this.point.set(...vehicleAxisPoint(vehicle, VEHICLE_CATCH_HEIGHT[vehicle.id]));
-      this.point.addScaledVector(this.radial, CATCH_REACH[vehicle.id]);
-      this.point.addScaledVector(this.tangent, outward * ARM_OFFSET[vehicle.id]);
-      this.place(3 + index, this.point, UP, forces.arms * perWeight, unit * ARM_ARROW_SCALE);
+      this.point.addScaledVector(this.radial, ARM_ARROW_REACH).addScaledVector(UP, -length);
+      this.point.addScaledVector(TOWER_WARD, ARM_ARROW_ASIDE);
+      this.place(3 + index, this.point, UP, length, unit * ARM_ARROW_SCALE);
     });
     this.shafts.instanceMatrix.needsUpdate = true;
     this.heads.instanceMatrix.needsUpdate = true;

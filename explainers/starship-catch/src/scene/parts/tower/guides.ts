@@ -61,12 +61,8 @@ export class Guides {
   constructor(context: PartContext, rig: Rig) {
     const tone = (group: 'arms' | 'carriage') =>
       owned(context, group, new MeshBasicMaterial({ color: THEME.armForce }));
-    const arms = tone('arms');
-    const arcs = arcDashes().instanced(
-      context,
-      unitBox(),
-      chainShaderPatch(tone('arms'), 'hideNear', hideNear),
-    );
+    const arms = chainShaderPatch(tone('arms'), 'hideNear', hideNear);
+    const arcs = arcDashes().instanced(context, unitBox(), arms);
     rig.carriage.add(arcs);
     const pushers = rig.pivots.map((pivot, index) => {
       const side = index === 0 ? 1 : -1;

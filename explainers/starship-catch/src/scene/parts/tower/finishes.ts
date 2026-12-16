@@ -9,6 +9,13 @@ import type { Weather } from './weathering';
 
 const PAINT = { roughness: 0.62, metalness: 0.12, envMapIntensity: 0.9 } as const;
 const STEEL = { roughness: 0.36, metalness: 0.78, envMapIntensity: 1.1 } as const;
+const ARM_PAINT = {
+  ...PAINT,
+  color: '#4f565f',
+  roughness: 0.56,
+  envMapIntensity: 0.95,
+  vertexColors: true,
+} as const;
 const GHOST = { transparent: true, opacity: 0.25, depthWrite: false } as const;
 
 export const FINISH = {
@@ -16,8 +23,16 @@ export const FINISH = {
   column: { ...PAINT, color: '#a9adaf' },
   cladding: { color: '#1f2124', roughness: 0.46, metalness: 0.32, envMapIntensity: 1.2 },
   bright: { ...STEEL, color: '#8e9297' },
-  arm: { ...PAINT, color: '#a7acb0', roughness: 0.55, envMapIntensity: 0.65, vertexColors: true },
-  beam: { ...STEEL, color: '#666c72', metalness: 0.62 },
+  arm: { ...ARM_PAINT },
+  carriage: { ...ARM_PAINT, color: '#434950' },
+  padOneArm: {
+    ...PAINT,
+    color: '#a7acb0',
+    roughness: 0.55,
+    envMapIntensity: 0.65,
+    vertexColors: true,
+  },
+  beam: { ...STEEL, color: '#353a3f', metalness: 0.74, roughness: 0.34 },
   machine: {
     color: '#ffffff',
     vertexColors: true,
@@ -46,11 +61,23 @@ const STEEL_WEATHER: Weather = {
   grain: 0.2,
 };
 
+const ARM_WEATHER: Weather = {
+  ...LATTICE_WEATHER,
+  under: 0.8,
+  base: 0,
+  scuff: 0.14,
+  bare: 0.075,
+  flame: FLAME_GAIN.darkPaint,
+  neutral: 0.55,
+};
+
 const WEATHER = new Map<MaterialFinish, Weather>([
   [FINISH.lattice, LATTICE_WEATHER],
   [FINISH.column, { ...LATTICE_WEATHER, splice: TOWER.height / TOWER.modules }],
   [FINISH.frame, { ...LATTICE_WEATHER, under: 0.5, base: 0 }],
-  [FINISH.arm, { ...LATTICE_WEATHER, under: 0.75, base: 0, scuff: 0.1, tip: true }],
+  [FINISH.arm, { ...ARM_WEATHER, tip: true }],
+  [FINISH.carriage, ARM_WEATHER],
+  [FINISH.padOneArm, { ...LATTICE_WEATHER, under: 0.75, base: 0, scuff: 0.1, tip: true }],
   [FINISH.cladding, { ...LATTICE_WEATHER, mottle: 0.15, streak: 0.3, under: 0, ribs: 0.35 }],
   [FINISH.bright, STEEL_WEATHER],
   [FINISH.beam, { ...STEEL_WEATHER, under: 0.6, base: 0, tip: true }],

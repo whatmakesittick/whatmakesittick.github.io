@@ -37,16 +37,18 @@ const RACEWAY = {
 const FIN = {
   azimuths: [0, QUARTER, -QUARTER],
   root: 4.95,
-  frame: 0.16,
+  frame: 0.1,
   web: 0.07,
   pitch: 0.75,
-  tones: { frame: '#4b4e53', web: '#b9bdc1' },
-  deep: 0.3,
+  tones: { frame: '#a4a8ad', web: '#c4c8cc' },
+  deep: 0.42,
   rows: 2,
+  lip: { rows: 4, share: 0.06, wall: 0.62, middle: 0.5 },
 } as const;
 const FIN_BOTTOM = BOOSTER.finHinge - BOOSTER.finDepth / 2;
 const POD = { radius: 0.75, length: 1.4, y: 64.6, out: 0.05, flat: 0.6, wide: 1.1 } as const;
-const PAD_HEIGHT = 0.12;
+const PAD_HEIGHT = 0.2;
+const PAD_INSET = 0.09;
 const { catchBlock } = BOOSTER;
 const BLOCK: Slab = {
   inner: R - 0.1,
@@ -57,10 +59,10 @@ const BLOCK: Slab = {
 };
 const PAD_SLAB: Slab = {
   inner: catchBlock.inner,
-  outer: catchBlock.outer - 0.04,
+  outer: catchBlock.outer - PAD_INSET,
   bottom: BOOSTER.catchHeight,
   top: BOOSTER.catchHeight + PAD_HEIGHT + 0.02,
-  half: catchBlock.width / 2 - 0.04,
+  half: catchBlock.width / 2 - PAD_INSET,
 };
 const ROUND = { block: 0.05 } as const;
 const HEAT = { aft: 12, vent: 70.6, ventHalf: 3.4, ventLevel: 0.5, seed: 11 } as const;
@@ -69,8 +71,8 @@ const DARK = { color: '#3a3c40', metalness: 0.8, roughness: 0.5, envMapIntensity
 const FIN_FINISH = {
   color: '#ffffff',
   vertexColors: true,
-  metalness: 0.5,
-  roughness: 0.42,
+  metalness: 0.62,
+  roughness: 0.46,
   envMapIntensity: 1,
 } as const;
 const ANCHOR = { hull: Math.PI / 4, below: -1, padInset: 0.55 } as const;
@@ -181,11 +183,12 @@ function lattice(): BufferGeometry[] {
   const half = BOOSTER.finWidth / 2;
   const span = outer - inner;
   const middle = (inner + outer) / 2;
+  const rows = FIN.lip.rows;
   const frame = [
-    bar(FIN.frame, inner + FIN.frame / 2, 0, 0, 2 * half),
-    bar(FIN.frame, outer - FIN.frame / 2, 0, 0, 2 * half),
-    bar(span, middle, half - FIN.frame / 2, 0, FIN.frame),
-    bar(span, middle, FIN.frame / 2 - half, 0, FIN.frame),
+    bar(FIN.frame, inner + FIN.frame / 2, 0, 0, 2 * half, rows),
+    bar(FIN.frame, outer - FIN.frame / 2, 0, 0, 2 * half, rows),
+    bar(span, middle, half - FIN.frame / 2, 0, FIN.frame, rows),
+    bar(span, middle, FIN.frame / 2 - half, 0, FIN.frame, rows),
   ];
   const low = inner + FIN.frame / 2;
   const high = outer - FIN.frame / 2;
@@ -203,9 +206,30 @@ function lattice(): BufferGeometry[] {
     }
   });
   return [
-    ...frame.map((piece) => tinted(piece, FIN.tones.frame)),
+    ...frame.map((piece) => lipShade(tinted(piece, FIN.tones.frame))),
     ...webs.map((piece) => cellShade(tinted(piece, FIN.tones.web))),
   ];
+}
+
+function lipShade(geometry: BufferGeometry): BufferGeometry {
+  const { share: lip, wall, middle } = FIN.lip;
+  const position = geometry.getAttribute('position');
+  const color = geometry.getAttribute('color');
+  for (let index = 0; index < position.count; index += 1) {
+    const share = (position.getY(index) - FIN_BOTTOM) / BOOSTER.finDepth;
+    const edge = Math.min(share, 1 - share);
+    const inner = edge > lip / 2 && edge < 1 / 2 - lip;
+    if (inner)
+      position.setY(index, FIN_BOTTOM + BOOSTER.finDepth * (share < 1 / 2 ? lip : 1 - lip));
+    const shade = edge < lip / 2 ? 1 : inner ? wall : middle;
+    color.setXYZ(
+      index,
+      color.getX(index) * shade,
+      color.getY(index) * shade,
+      color.getZ(index) * shade,
+    );
+  }
+  return geometry;
 }
 
 function cellShade(geometry: BufferGeometry): BufferGeometry {
