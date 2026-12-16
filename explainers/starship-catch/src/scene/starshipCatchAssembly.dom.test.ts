@@ -6,7 +6,6 @@ import { runNow } from '@core/scene/pacing';
 import { createSceneTextures } from '@core/scene/textures';
 import { BOOSTER_PART_IDS, PART_IDS, SHIP_PART_IDS } from '../ids';
 import type { AssemblyState, PartId } from '../ids';
-import { CATCH } from '../model/layout';
 import { runAt } from '../model/run';
 import { createStarshipCatchAssembly } from './starshipCatchAssembly';
 
@@ -47,13 +46,6 @@ describe('starship catch assembly', () => {
   it('anchors every part within its bounds', () => {
     PART_IDS.forEach((id) => expect(assembly.labelAnchors().has(id)).toBe(true));
     expect(assembly.bounds.isEmpty()).toBe(false);
-  });
-
-  it('keeps the beam anchor on the beam while the booster hangs', () => {
-    assembly.setState(stateAt(HANG_PHASE));
-    assembly.root.updateMatrixWorld(true);
-    const beam = assembly.beam.getWorldPosition(new Vector3());
-    expect(beam.y).toBeCloseTo(CATCH.boosterBeamTop - 0.15, 2);
   });
 
   it('hides the labels of the vehicle that is not flying', () => {

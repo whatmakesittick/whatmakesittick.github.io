@@ -92,7 +92,7 @@ export function createExplainerStore<E extends object, P extends Preset>(
         tick: (deltaSeconds) => {
           const { playing, speed, phase } = get();
           if (!playing) return;
-          const next = place(phase + timeline.rate(speed) * deltaSeconds);
+          const next = place(phase + timeline.rate(speed, phase) * deltaSeconds);
           patch({ phase: next, playing: !hasEnded(next) });
         },
         setPhase: (phase) => patch({ phase: place(phase) }),

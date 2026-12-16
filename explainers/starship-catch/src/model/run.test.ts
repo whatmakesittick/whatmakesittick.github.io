@@ -170,4 +170,12 @@ describe('readouts along the run', () => {
     expect(runAt(69.5).vehicle.visible).toBe(false);
     expect(runAt(69.5).vehicle.timeToCatch).toBeGreaterThan(3600);
   });
+
+  it('leaves the booster on closed arms as the orbit begins and shows the ship before it ends', () => {
+    const leaving = runAt(ORBIT.start + 0.9);
+    expect(leaving.vehicle).toMatchObject({ id: 'booster', visible: true, caught: true });
+    expect(leaving.arms.open).toBe(0);
+    expect(leaving.vehicle.catchCentre).toEqual(runAt(ORBIT.start - 0.1).vehicle.catchCentre);
+    expect(runAt(ORBIT_END_S - 0.9).vehicle).toMatchObject({ id: 'ship', visible: true });
+  });
 });

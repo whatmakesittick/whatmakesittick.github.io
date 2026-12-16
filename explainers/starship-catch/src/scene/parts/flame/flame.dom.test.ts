@@ -15,7 +15,7 @@ import { vapourAt } from './vapour';
 
 const FALL_PHASE = 10;
 const STEER_PHASE = 52;
-const ORBIT_PHASE = 69;
+const ORBIT_PHASE = 69.5;
 const SETTLED_PHASE = 68.8;
 const DUST_GONE_SECONDS = 10.5;
 const FRAME = 1 / 60;

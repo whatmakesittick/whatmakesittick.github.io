@@ -9,11 +9,10 @@ import {
   SETTLE_TRAVEL_M,
 } from './constants';
 import { CATCH } from './layout';
-import { ORBIT, boosterTime, orbitShare, shipTime } from './phases';
+import { ORBIT, ORBIT_GAP, boosterTime, orbitShare, shipTime } from './phases';
 
-const REOPEN_END = 0.4;
-const RETRACT_END = 0.3;
-const CARRIAGE_START = 0.3;
+const REOPEN_END = 0.65;
+const RETRACT_END = 0.5;
 
 export function settleAt(time: number): number {
   return SETTLE_TRAVEL_M * smoothstep(time, 0, SETTLE_S);
@@ -30,10 +29,10 @@ function catchArms(time: number, beamTop: number): ArmsReading {
 
 function orbitArms(share: number): ArmsReading {
   return {
-    beamTop: lerp(CATCH.boosterBeamTop, CATCH.shipBeamTop, smoothstep(share, CARRIAGE_START, 1)),
-    open: smoothstep(share, 0, REOPEN_END),
-    pusher: 1 - smoothstep(share, 0, RETRACT_END),
-    sled: SETTLE_TRAVEL_M * (1 - smoothstep(share, 0, RETRACT_END)),
+    beamTop: lerp(CATCH.boosterBeamTop, CATCH.shipBeamTop, smoothstep(share, ORBIT_GAP.from, 1)),
+    open: smoothstep(share, ORBIT_GAP.from, REOPEN_END),
+    pusher: 1 - smoothstep(share, ORBIT_GAP.from, RETRACT_END),
+    sled: SETTLE_TRAVEL_M * (1 - smoothstep(share, ORBIT_GAP.from, RETRACT_END)),
   };
 }
 

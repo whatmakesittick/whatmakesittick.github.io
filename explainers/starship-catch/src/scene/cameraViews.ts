@@ -1,23 +1,22 @@
-import type { Box3 } from 'three';
 import { Vector3 } from 'three';
 import { frameBox } from '@core/scene/frameBox';
-import { toRadians } from '@core/math';
+import { smoothstep, toRadians } from '@core/math';
 import type { CameraDistance, FollowMode } from '@core/scene/camera';
 import type { CustomView } from '@core/scene/cameraViews';
 import type { CameraPose } from '@core/scene/frameBox';
 import type { FramingSlopes } from '@core/scene/lens';
 import { regionFromSpec } from '@core/scene/regions';
 import type { RegionSpec } from '@core/scene/regions';
+import { CAMERA_VIEW_IDS } from '../ids';
 import type { CameraView, ChaseTarget } from '../ids';
 import { liftAboveGround } from './ground';
 
-export type ChaseSource = () => ChaseTarget | null;
-export type HeightSource = () => number | null;
-
-export interface ViewSources {
-  chase: ChaseSource;
-  beamTop: HeightSource;
+export interface Subject {
+  chase: ChaseTarget;
+  beamTop: number;
 }
+
+export type SubjectSource = () => Subject | null;
 
 export type ChaseView = Extract<CameraView, 'fallChase' | 'burnChase' | 'bayLow' | 'flipChase'>;
 export type FixedView = Exclude<CameraView, ChaseView>;
@@ -33,9 +32,16 @@ export interface ChaseSpec extends Heading {
   subjectRight?: number;
 }
 
+export interface Hold {
+  rest: number;
+  stillBelow: number;
+  followAbove: number;
+}
+
 export interface FixedSpec extends Heading {
   box: RegionSpec;
   margin: number;
+  hold: Hold;
   onBeam?: boolean;
 }
 
@@ -68,15 +74,31 @@ export const CHASE_VIEWS: Readonly<Record<ChaseView, ChaseSpec>> = {
 const OPENING_STAGE: RegionSpec = { x: [-22, 6], y: [20, 152], z: [-29, 13] };
 const ARMS_STAGE: RegionSpec = { x: [-22, 10], y: [24, 118], z: [-30, 14] };
 const CONTACT: RegionSpec = { x: [-2.5, 2.5], y: [-1.5, 2.5], z: [4, 7] };
+const TOWER_HOLD: Hold = { rest: 80, stillBelow: 90, followAbove: 220 };
+const ARMS_HOLD: Hold = { rest: 72, stillBelow: 95, followAbove: 220 };
+const BEAM_HOLD: Hold = { rest: 0, stillBelow: 2, followAbove: 24 };
 
 export const FIXED_VIEWS: Readonly<Record<FixedView, FixedSpec>> = {
-  towerWide: { box: OPENING_STAGE, bearing: toRadians(15), elevation: toRadians(3), margin: 1 },
-  armsWide: { box: ARMS_STAGE, bearing: toRadians(8), elevation: toRadians(-22), margin: 0.85 },
+  towerWide: {
+    box: OPENING_STAGE,
+    bearing: toRadians(15),
+    elevation: toRadians(3),
+    margin: 1,
+    hold: TOWER_HOLD,
+  },
+  armsWide: {
+    box: ARMS_STAGE,
+    bearing: toRadians(8),
+    elevation: toRadians(-22),
+    margin: 0.85,
+    hold: ARMS_HOLD,
+  },
   catchClose: {
     box: CONTACT,
     bearing: toRadians(78),
     elevation: toRadians(3),
     margin: 2.2,
+    hold: BEAM_HOLD,
     onBeam: true,
   },
 };
@@ -100,48 +122,42 @@ export function chasePose(chase: ChaseTarget, spec: ChaseSpec, slopes: FramingSl
   return liftAboveGround({ position: target.clone().add(offset), target });
 }
 
-export function fixedBox(spec: FixedSpec, beamTop: number): Box3 {
-  const box = regionFromSpec(spec.box);
-  return spec.onBeam ? box.translate(new Vector3(0, beamTop, 0)) : box;
+export function stageAnchor({ hold, onBeam }: FixedSpec, { chase, beamTop }: Subject): Vector3 {
+  const [x, y, z] = onBeam ? chase.grip : chase.position;
+  const base = onBeam ? beamTop : 0;
+  const share = smoothstep(y - base, hold.stillBelow, hold.followAbove);
+  return new Vector3(x * share, base + (y - base - hold.rest) * share, z * share);
 }
 
-export function fixedPose(spec: FixedSpec, slopes: FramingSlopes, beamTop: number): CameraPose {
-  const box = fixedBox(spec, beamTop);
+export function viewAnchor(view: CameraView, subject: Subject): Vector3 {
+  return view in FIXED_VIEWS
+    ? stageAnchor(FIXED_VIEWS[view as FixedView], subject)
+    : new Vector3(...subject.chase.position);
+}
+
+export function fixedPose(spec: FixedSpec, slopes: FramingSlopes, subject: Subject): CameraPose {
+  const box = regionFromSpec(spec.box).translate(stageAnchor(spec, subject));
   return liftAboveGround(frameBox(box, viewDirection(spec), slopes, spec.margin));
 }
 
-function chaseView(source: ChaseSource, view: ChaseView): CustomView {
-  const spec = CHASE_VIEWS[view];
+function viewOf(view: CameraView, subject: SubjectSource): CustomView {
+  const pose = (slopes: FramingSlopes, found: Subject) =>
+    view in FIXED_VIEWS
+      ? fixedPose(FIXED_VIEWS[view as FixedView], slopes, found)
+      : chasePose(found.chase, CHASE_VIEWS[view as ChaseView], slopes);
   return {
     pose: (slopes) => {
-      const chase = source();
-      return chase ? chasePose(chase, spec, slopes) : null;
+      const found = subject();
+      return found && pose(slopes, found);
     },
     follow: FOLLOW_MODE,
     distance: VIEW_DISTANCE[view],
   };
 }
 
-function fixedView(beamTop: HeightSource, view: FixedView): CustomView {
-  const spec = FIXED_VIEWS[view];
-  return {
-    pose: (slopes) => {
-      const top = beamTop();
-      return top === null ? null : fixedPose(spec, slopes, top);
-    },
-    follow: spec.onBeam ? FOLLOW_MODE : undefined,
-    distance: VIEW_DISTANCE[view],
-  };
-}
-
-export function cameraViews({ chase, beamTop }: ViewSources): Record<CameraView, CustomView> {
-  return {
-    towerWide: fixedView(beamTop, 'towerWide'),
-    armsWide: fixedView(beamTop, 'armsWide'),
-    catchClose: fixedView(beamTop, 'catchClose'),
-    fallChase: chaseView(chase, 'fallChase'),
-    burnChase: chaseView(chase, 'burnChase'),
-    bayLow: chaseView(chase, 'bayLow'),
-    flipChase: chaseView(chase, 'flipChase'),
-  };
+export function cameraViews(subject: SubjectSource): Record<CameraView, CustomView> {
+  return Object.fromEntries(CAMERA_VIEW_IDS.map((view) => [view, viewOf(view, subject)])) as Record<
+    CameraView,
+    CustomView
+  >;
 }

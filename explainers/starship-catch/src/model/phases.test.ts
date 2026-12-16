@@ -33,8 +33,8 @@ describe('phases', () => {
 
   it('derives the vehicle from the phase', () => {
     expect(vehicleAt(RUN_STARTS.booster)).toBe('booster');
-    expect(vehicleAt(67.9)).toBe('booster');
-    expect(vehicleAt(68)).toBe('ship');
+    expect(vehicleAt(68.9)).toBe('booster');
+    expect(vehicleAt(69.2)).toBe('ship');
     expect(vehicleAt(RUN_STARTS.ship)).toBe('ship');
   });
 });

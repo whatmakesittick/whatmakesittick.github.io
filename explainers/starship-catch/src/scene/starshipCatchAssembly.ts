@@ -1,10 +1,11 @@
-import { Group, Object3D } from 'three';
+import type { Object3D } from 'three';
+import { Group } from 'three';
 import type { Steps } from '@core/scene/pacing';
 import { regionFromSpec } from '@core/scene/regions';
 import { ResourceTracker } from '@core/scene/resources';
 import { PART_IDS } from '../ids';
 import type { AssemblyState, PartId } from '../ids';
-import { BEAM_STRIP, SITE_BOUNDS } from '../model/layout';
+import { SITE_BOUNDS } from '../model/layout';
 import type { Assembly, AssemblyResources, Compile } from './assembly';
 import type { PartContext, SceneUnit } from './parts/context';
 import { skyEnvironment } from './parts/environment';
@@ -24,11 +25,9 @@ const BUILDERS: readonly Builder[] = [
   buildFlame,
   buildOverlays,
 ];
-const BEAM_CENTRE_Z = (BEAM_STRIP.inner + BEAM_STRIP.outer) / 2;
 
 class StarshipCatchAssembly implements Assembly {
   readonly root = new Group();
-  readonly beam = new Object3D();
   readonly bounds = regionFromSpec(SITE_BOUNDS);
   private readonly tracker = new ResourceTracker();
   private readonly anchors = new Map<PartId, Object3D>();
@@ -50,7 +49,6 @@ class StarshipCatchAssembly implements Assembly {
       environment: skyEnvironment(this.tracker),
       invalidate: () => this.resources.invalidate?.(),
     };
-    this.root.add(this.beam);
     for (const builder of BUILDERS) {
       yield;
       this.add(yield* builder(context));
@@ -64,7 +62,6 @@ class StarshipCatchAssembly implements Assembly {
     this.state = state;
     this.units.forEach((unit) => unit.setState(state));
     const { vehicle, arms } = state.run;
-    this.beam.position.set(0, arms.beamTop - arms.sled, BEAM_CENTRE_Z);
     this.edges.setVehicle(vehicle);
     this.edges.setArms(arms);
     this.edges.update(this.resources.camera);

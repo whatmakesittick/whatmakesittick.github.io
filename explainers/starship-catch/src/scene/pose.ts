@@ -27,6 +27,7 @@ export function applyVehiclePose(object: Object3D, vehicle: VehicleReading): voi
 export function chaseTargetOf(vehicle: VehicleReading): ChaseTarget {
   return {
     position: vehicleCentre(vehicle),
+    grip: vehicle.catchCentre,
     span: VEHICLE_HEIGHT[vehicle.id],
   };
 }

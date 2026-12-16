@@ -15,11 +15,11 @@ describe('run labels', () => {
     labels.follow(stateAt(40));
     labels.setWanted(wanted, wanted);
     expect(shown).toEqual(['booster', 'gridFins', 'tower']);
-    labels.follow(stateAt(69));
+    labels.follow(stateAt(69.5));
     expect(shown).toEqual(['tower']);
     labels.follow(stateAt(90));
     expect(shown).toEqual(['ship', 'shipFlaps', 'tower']);
-    expect(runAt(69).vehicle.visible).toBe(false);
+    expect(runAt(69.5).vehicle.visible).toBe(false);
   });
 
   it('keeps the first labels of the preset, fewer on a phone', () => {

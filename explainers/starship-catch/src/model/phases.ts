@@ -11,6 +11,7 @@ export interface PhaseRange {
 
 export const BOOSTER_CATCH_S = -BOOSTER_RUN.start;
 export const ORBIT = { start: BOOSTER_CATCH_S + BOOSTER_RUN.end, seconds: 3 } as const;
+export const ORBIT_GAP = { from: 0.35, to: 0.65 } as const;
 export const ORBIT_END_S = ORBIT.start + ORBIT.seconds;
 export const SHIP_CATCH_S = ORBIT_END_S - SHIP_RUN.start;
 export const CYCLE_SECONDS = SHIP_CATCH_S + SHIP_RUN.end;
@@ -78,7 +79,7 @@ export function inOrbit(phase: number): boolean {
 }
 
 export function vehicleAt(phase: number): VehicleId {
-  return phase < ORBIT.start ? 'booster' : 'ship';
+  return orbitShare(phase) < ORBIT_GAP.from ? 'booster' : 'ship';
 }
 
 export function phaseAt(phase: number): PhaseId {

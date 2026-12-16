@@ -8,7 +8,15 @@ import { boosterThrottlesAt, litCount, shipThrottlesAt } from './engines';
 import { forcesAt } from './forces';
 import { CATCH } from './layout';
 import { loadAt } from './load';
-import { ORBIT, boosterTime, inOrbit, phaseAt, shipTime } from './phases';
+import {
+  ORBIT_GAP,
+  boosterTime,
+  inOrbit,
+  orbitShare,
+  phaseAt,
+  shipTime,
+  vehicleAt,
+} from './phases';
 import { SHIP_DESCENT, SHIP_RUN, flapsAt, shipSpeedAt, shipTiltAt } from './ship';
 
 interface Motion {
@@ -68,11 +76,13 @@ export function vehicleReading(
 const SHIP_START = vehicleReading('ship', SHIP_RUN.start, CATCH.shipBeamTop);
 
 function currentVehicle(phase: number, clock: number, arms: ArmsReading): VehicleReading {
-  if (phase < ORBIT.start)
-    return vehicleReading('booster', boosterTime(phase), arms.beamTop, arms.sled);
-  if (inOrbit(phase))
-    return { ...SHIP_START, visible: false, timeToCatch: SHIP_CATCH_CLOCK_S - clock };
-  return vehicleReading('ship', shipTime(phase), arms.beamTop, arms.sled);
+  const id = vehicleAt(phase);
+  const time = id === 'booster' ? boosterTime(phase) : shipTime(phase);
+  if (!inOrbit(phase)) return vehicleReading(id, time, arms.beamTop, arms.sled);
+  const timeToCatch = SHIP_CATCH_CLOCK_S - clock;
+  if (id === 'ship')
+    return { ...SHIP_START, visible: orbitShare(phase) >= ORBIT_GAP.to, timeToCatch };
+  return { ...vehicleReading(id, time, arms.beamTop, arms.sled), timeToCatch };
 }
 
 export function runAt(phase: number): RunReading {

@@ -1,9 +1,8 @@
 import type { Choice, ViewToggle } from '@core/explainer';
 import { parseOption } from '@core/ui/parse';
 import { VEHICLE_IDS } from '../ids';
-import type { CameraView, PresetId, VehicleId, ViewId } from '../ids';
+import type { ViewId } from '../ids';
 import { RUN_STARTS, vehicleAt } from '../model';
-import { PRESETS } from '../state';
 import type { StarshipCatchStoreState } from '../state';
 
 const FORCES_ICON =
@@ -15,28 +14,12 @@ const ARMS_ICON =
 const LABELS_ICON =
   '<path d="M3.5 11.5V4.5a1 1 0 0 1 1-1h7l9 9-8 8Z" /><circle cx="8" cy="8" r="1.6" />';
 
-type RunStarts = Readonly<Record<VehicleId, number>>;
-
-export const WIDE_STARTS: RunStarts = { booster: 44, ship: 87.5 };
-export const CLOSE_STARTS: RunStarts = { booster: 48.5, ship: 93 };
-
-const IN_FRAME_STARTS: Readonly<Partial<Record<CameraView, RunStarts>>> = {
-  towerWide: WIDE_STARTS,
-  armsWide: WIDE_STARTS,
-  catchClose: CLOSE_STARTS,
-};
-
 export function vehicleOf(state: StarshipCatchStoreState): string {
   return vehicleAt(state.phase);
 }
 
-function runStart(preset: PresetId, vehicle: VehicleId): number {
-  const starts = IN_FRAME_STARTS[PRESETS[preset].camera] ?? RUN_STARTS;
-  return starts[vehicle];
-}
-
 export function applyVehicleChoice(state: StarshipCatchStoreState, value: string): void {
-  state.setPhase(runStart(state.preset, parseOption(value, VEHICLE_IDS)));
+  state.setPhase(RUN_STARTS[parseOption(value, VEHICLE_IDS)]);
 }
 
 export const STARSHIP_CATCH_CHOICES: readonly Choice<StarshipCatchStoreState>[] = [

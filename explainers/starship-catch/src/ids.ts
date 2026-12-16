@@ -176,6 +176,7 @@ export interface RunReading {
 
 export interface ChaseTarget {
   position: Point;
+  grip: Point;
   span: number;
 }
 

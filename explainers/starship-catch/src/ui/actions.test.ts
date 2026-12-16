@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
+import { PRESET_IDS } from '../ids';
 import type { PresetId } from '../ids';
 import { MOMENTS, RUN_STARTS } from '../model';
 import { createStarshipCatchStore } from '../state';
 import { CHAPTER_ACTIONS, settledPhase } from './actions';
-import { CLOSE_STARTS, STARSHIP_CATCH_CHOICES, WIDE_STARTS } from './dock';
+import { STARSHIP_CATCH_CHOICES } from './dock';
 
 const [vehicleChoice] = STARSHIP_CATCH_CHOICES;
 const GAP_PHASE = 69.5;
-const FIXED_VIEW_PRESETS: readonly PresetId[] = ['why', 'arms'];
 const STEP_SETTLE_S = 0.3;
 
 function pausedIn(preset: PresetId) {
@@ -26,7 +26,7 @@ function act(
 }
 
 describe('starship catch actions and dock', () => {
-  it('follows the scrubber with the vehicle choice, the gap counting as the ship', () => {
+  it('follows the scrubber with the vehicle choice, the middle of the orbit counting as the ship', () => {
     const store = createStarshipCatchStore();
     expect(vehicleChoice.select(store.getState())).toBe('booster');
     store.getState().setPhase(GAP_PHASE);
@@ -44,24 +44,16 @@ describe('starship catch actions and dock', () => {
     expect(store.getState()).toMatchObject({ phase: RUN_STARTS.booster, playing: false });
   });
 
-  it('seeks to where each vehicle comes into a fixed view', () => {
-    FIXED_VIEW_PRESETS.forEach((preset) => {
+  it('seeks to the start of each run in every chapter', () => {
+    PRESET_IDS.forEach((preset) => {
       const store = pausedIn(preset);
       vehicleChoice.apply(store.getState(), 'ship');
-      expect(store.getState().phase, preset).toBe(WIDE_STARTS.ship);
+      expect(store.getState().phase, preset).toBe(RUN_STARTS.ship);
       expect(vehicleChoice.select(store.getState())).toBe('ship');
       act(store, 'vehicle', 'booster');
-      expect(store.getState(), preset).toMatchObject({ phase: WIDE_STARTS.booster });
+      expect(store.getState().phase, preset).toBe(RUN_STARTS.booster);
       expect(vehicleChoice.select(store.getState())).toBe('booster');
     });
-  });
-
-  it('seeks to where each vehicle comes into the catch close-up', () => {
-    const store = pausedIn('weight');
-    vehicleChoice.apply(store.getState(), 'ship');
-    expect(store.getState().phase).toBe(CLOSE_STARTS.ship);
-    vehicleChoice.apply(store.getState(), 'booster');
-    expect(store.getState().phase).toBe(CLOSE_STARTS.booster);
   });
 
   it('starts a run from the chapter chip', () => {

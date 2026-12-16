@@ -16,7 +16,6 @@ export interface AssemblyResources {
 
 export interface Assembly {
   readonly root: Group;
-  readonly beam: Object3D;
   readonly bounds: Box3;
   setState(state: AssemblyState): void;
   update(deltaSeconds: number): boolean;

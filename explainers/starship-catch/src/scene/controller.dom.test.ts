@@ -1,4 +1,4 @@
-import { PerspectiveCamera, Scene, Vector3 } from 'three';
+import { Object3D, PerspectiveCamera, Scene, Vector3 } from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import { MaterialLibrary } from '@core/scene/materials';
 import { createSceneTextures } from '@core/scene/textures';
@@ -52,7 +52,7 @@ describe('starship catch controller', () => {
     await starship.build(assemblyState(48));
     starship.views.frame('towerWide', false);
     expect(rig.jumpTo).toHaveBeenCalledTimes(1);
-    expect(rig.follow).toHaveBeenLastCalledWith(null, undefined);
+    expect(rig.follow).toHaveBeenLastCalledWith(expect.any(Object3D), 'position');
     expect(fake.labels.attach).toHaveBeenCalled();
     expect(fake.scene.children).toHaveLength(1);
     starship.dispose();
@@ -62,8 +62,9 @@ describe('starship catch controller', () => {
   it('cuts to a view far from the camera and tweens to a near one', async () => {
     const { rig, controller } = dependencies();
     const starship = new StarshipCatchController(controller);
-    await starship.build(assemblyState(30));
+    await starship.build(assemblyState(58));
     starship.views.frame('towerWide', false);
+    starship.setState(assemblyState(30));
     starship.views.frame('burnChase', true);
     expect(rig.tweenTo).not.toHaveBeenCalled();
     expect(rig.jumpTo).toHaveBeenCalledTimes(2);

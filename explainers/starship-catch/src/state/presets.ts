@@ -11,10 +11,10 @@ export interface Preset extends ScenePreset<PartId, CameraView> {
 export const DEFAULT_VIEW: ViewOptions = { forces: false, path: false, arms: false, labels: true };
 
 const REAL_TIME = SPEED_RANGE.default;
+const DOUBLE_SPEED = 2;
 const HALF_SPEED = 0.5;
 const QUARTER_SPEED = 0.25;
 
-const OPENING_S = 50.5;
 const FALL_START_S = 0;
 const BEFORE_RELIGHT_S = 30;
 const SLIDING_IN_S = 48;
@@ -28,11 +28,11 @@ function viewWith(...on: readonly Exclude<ViewId, 'labels'>[]): ChapterView {
 export const PRESETS: Record<PresetId, Preset> = {
   why: {
     camera: 'towerWide',
-    speed: REAL_TIME,
+    speed: DOUBLE_SPEED,
     view: viewWith(),
-    startAt: OPENING_S,
-    labels: ['booster', 'arms', 'tower'],
-    highlight: ['booster', 'arms', 'carriage', 'launchMount'],
+    startAt: FALL_START_S,
+    labels: ['booster', 'ship', 'arms', 'tower'],
+    highlight: ['booster', 'ship', 'arms', 'carriage', 'launchMount'],
   },
   fall: {
     camera: 'fallChase',

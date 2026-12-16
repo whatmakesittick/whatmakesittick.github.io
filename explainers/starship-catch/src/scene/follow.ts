@@ -25,6 +25,7 @@ export function chaseTargetAt(phase: number, vehicle: VehicleReading): ChaseTarg
   const share = smoothstep(orbitShare(phase), 0, 1);
   return {
     position: lerpPoint(BOOSTER_END.position, SHIP_START.position, share),
+    grip: lerpPoint(BOOSTER_END.grip, SHIP_START.grip, share),
     span: lerp(BOOSTER_END.span, SHIP_START.span, share),
   };
 }
