@@ -156,6 +156,7 @@ export class Downwash {
 
   update(deltaSeconds: number): boolean {
     const step = Math.min(deltaSeconds, DOWNWASH.maxStep);
+    if (!this.points.visible && !this.emitting()) return false;
     if (step > 0) this.advance(step);
     return this.layout() || this.emitting();
   }

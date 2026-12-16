@@ -56,7 +56,10 @@ export class HoverboardController {
     this.dispose();
     const generation = this.generation;
     const invalidate = () => this.dependencies.invalidate();
-    const assembly = await runPaced(createAssembly({ materials, textures, invalidate }, state));
+    const compile = (object: Object3D) => this.compileHidden(object);
+    const assembly = await runPaced(
+      createAssembly({ materials, textures, invalidate, compile }, state),
+    );
     if (generation !== this.generation) {
       assembly.dispose();
       return;
@@ -65,7 +68,7 @@ export class HoverboardController {
     scene.add(assembly.root);
     labels.attach(assembly.labelAnchors());
     rig.setBounds(regionFromSpec(GORGE_BOUNDS), WATER_Y);
-    this.cancelWarmUp = whenIdle(() => assembly.warmUp?.((object) => this.compileHidden(object)));
+    this.cancelWarmUp = whenIdle(() => assembly.warmUp?.(compile));
   }
 
   setState(state: AssemblyState): void {

@@ -17,7 +17,7 @@ import { LOOK, PALETTE, SUN_DIRECTION } from './look';
 
 export const SKY_DOME = {
   segments: [32, 16],
-  renderOrder: -1000,
+  renderOrder: 1000,
   hazeBand: 0.01,
   glowFalloff: 2.2,
   bandFalloff: 3.5,
@@ -103,7 +103,6 @@ export function createSkyDome(materials: MaterialLibrary, tracker: ResourceTrack
       vertexShader: VERTEX,
       fragmentShader: FRAGMENT,
       side: BackSide,
-      depthTest: false,
       depthWrite: false,
       fog: true,
       toneMapped: false,

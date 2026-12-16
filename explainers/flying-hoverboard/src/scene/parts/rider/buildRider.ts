@@ -12,7 +12,7 @@ import { limbBlockers } from './garments/blockers';
 import { riderFields, sharesAt } from './garments/fields';
 import { jacketMesh, jacketSteps } from './garments/jacket';
 import { applyJacketPaint } from './garments/jacketShader';
-import { linerMesh } from './garments/liner';
+import { linerSteps } from './garments/liner';
 import { trouserMesh, trouserSteps } from './garments/trousers';
 import { RIDER_FINISHES } from './finishes';
 import type { RiderFinish } from './finishes';
@@ -58,7 +58,7 @@ function* build(data: FigureData, resources: AssemblyResources): Steps<Rider> {
   const root = new Group();
   root.name = RIDER_PART;
   const moving: Mesh[] = [];
-  const liner = linerMesh(figure, fields);
+  const liner = yield* linerSteps(figure, fields);
   moving.push(builder.mesh(liner.geometry, RIDER_PART, 'body', root));
   yield;
   const shell = yield* jacketSteps(figure, frame, fields);

@@ -87,7 +87,8 @@ export function* createFlyingHoverboardAssembly(
     ANCHOR_IDS.forEach((id) => anchors[id].position.set(...ANCHOR_PLACES[id](flight)));
   }
 
-  void createRider(resources).then((made) => {
+  void createRider(resources).then(async (made) => {
+    await resources.compile?.(made.root);
     if (disposed) return made.dispose();
     rider = made;
     board.riderMount.add(made.root);

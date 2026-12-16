@@ -10,6 +10,7 @@ const STRIDE = MATRIX + AXES;
 const WELD_DIGITS = 5;
 const BINS = { rowM: 0.015, columns: 40 } as const;
 const SPREAD_PASSES = 2;
+const EDGE_KEY = 65536;
 
 export const BODY = { normal: 3, anchor: 6, extras: 9 } as const;
 
@@ -260,14 +261,12 @@ export function neighbours(count: number, indices: readonly number[]): number[][
 }
 
 export function boundaryEdges(indices: readonly number[]): [number, number][] {
-  const seen = new Map<string, [number, number]>();
+  const seen = new Map<number, [number, number]>();
   for (let t = 0; t < indices.length; t += TRIANGLE) {
     for (let k = 0; k < TRIANGLE; k++) {
       const a = indices[t + k];
       const b = indices[t + ((k + 1) % TRIANGLE)];
-      const reverse = `${b},${a}`;
-      if (seen.has(reverse)) seen.delete(reverse);
-      else seen.set(`${a},${b}`, [a, b]);
+      if (!seen.delete(b * EDGE_KEY + a)) seen.set(a * EDGE_KEY + b, [a, b]);
     }
   }
   return [...seen.values()];
@@ -333,17 +332,21 @@ export function smoothChannel(
   weight: (v: number) => number,
 ): void {
   const { stride, records } = patch;
+  const source = new Float64Array(links.length * width);
   for (let pass = 0; pass < passes; pass++) {
-    const source = records.slice();
-    links.forEach((near, v) => {
+    for (let v = 0; v < links.length; v++) {
+      for (let k = 0; k < width; k++) source[v * width + k] = records[v * stride + from + k];
+    }
+    for (let v = 0; v < links.length; v++) {
+      const near = links[v];
       const w = weight(v);
-      if (w === 0 || near.length === 0) return;
-      for (let k = from; k < from + width; k++) {
+      if (w === 0 || near.length === 0) continue;
+      for (let k = 0; k < width; k++) {
         let sum = 0;
-        near.forEach((n) => (sum += source[n * stride + k]));
-        records[v * stride + k] += w * (sum / near.length - source[v * stride + k]);
+        for (let n = 0; n < near.length; n++) sum += source[near[n] * width + k];
+        records[v * stride + from + k] += w * (sum / near.length - source[v * width + k]);
       }
-    });
+    }
   }
 }
 
@@ -445,7 +448,10 @@ export class ShellSkin {
     for (let v = 0; v < count; v++) {
       for (let a = 0; a < AXES; a++) this.rest[v * AXES + a] = records[v * stride + a];
       const w = (k: number): number => Math.max(records[v * stride + weightsAt + k], 0);
-      const top = order.sort((a, b) => w(b) - w(a)).slice(0, MAX_INFLUENCES);
+      const top = order
+        .filter((k) => w(k) > 0)
+        .sort((a, b) => w(b) - w(a))
+        .slice(0, MAX_INFLUENCES);
       const total = top.reduce((sum, k) => sum + w(k), 0) || 1;
       top.forEach((k, i) => {
         this.joints[v * MAX_INFLUENCES + i] = k;

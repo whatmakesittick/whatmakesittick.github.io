@@ -11,6 +11,7 @@ export interface AssemblyResources {
   materials: MaterialLibrary;
   textures: SceneTextures;
   invalidate?: () => void;
+  compile?: Compile;
 }
 
 export interface Assembly {

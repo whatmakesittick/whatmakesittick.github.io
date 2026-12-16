@@ -91,10 +91,10 @@ function lineAngle(motor: number, line: number): number {
   return ((line + (motor % 2) / 2) / FLOW.linesPerProp + motor * PROP_OFFSET) * FULL_TURN;
 }
 
-function lineFade(sample: number): number {
+const LINE_FADE = Float32Array.from({ length: LINE_SAMPLES }, (_, sample) => {
   const share = sample / (LINE_SAMPLES - 1);
   return smoothstep(share, 0, FLOW.fadeIn) * (1 - smoothstep(share, 1 - FLOW.fadeOut, 1));
-}
+});
 
 export class Airflow {
   readonly mesh: Mesh;
@@ -184,27 +184,28 @@ export class Airflow {
 
   private writeLine(lineIndex: number, fastest: number, active: number): void {
     const { positions, speeds, times } = this.line;
+    const points = this.position.array;
+    const along = this.along.array;
+    const flow = this.flow.array;
     for (let sample = 0; sample < LINE_SAMPLES; sample++) {
-      const next = Math.min(sample + 1, LINE_SAMPLES - 1);
-      const back = Math.max(sample - 1, 0);
-      const alpha = lineFade(sample) * active;
+      const here = sample * XYZ;
+      const next = Math.min(sample + 1, LINE_SAMPLES - 1) * XYZ;
+      const back = Math.max(sample - 1, 0) * XYZ;
       const share = clamp(speeds[sample] / fastest, 0, 1);
-      SIDES.forEach((side, sideIndex) => {
-        const vertex = (lineIndex * LINE_SAMPLES + sample) * SIDES.length + sideIndex;
-        this.position.setXYZ(
-          vertex,
-          positions[sample * XYZ],
-          positions[sample * XYZ + 1],
-          positions[sample * XYZ + 2],
-        );
-        this.along.setXYZ(
-          vertex,
-          positions[next * XYZ] - positions[back * XYZ],
-          positions[next * XYZ + 1] - positions[back * XYZ + 1],
-          positions[next * XYZ + 2] - positions[back * XYZ + 2],
-        );
-        this.flow.setXYZW(vertex, times[sample], share, alpha, side);
-      });
+      const alpha = LINE_FADE[sample] * active;
+      const first = (lineIndex * LINE_SAMPLES + sample) * SIDES.length;
+      for (let side = 0; side < SIDES.length; side++) {
+        const vertex = first + side;
+        for (let axis = 0; axis < XYZ; axis++) {
+          points[vertex * XYZ + axis] = positions[here + axis];
+          along[vertex * XYZ + axis] = positions[next + axis] - positions[back + axis];
+        }
+        const at = vertex * FLOW_SIZE;
+        flow[at] = times[sample];
+        flow[at + 1] = share;
+        flow[at + 2] = alpha;
+        flow[at + 3] = SIDES[side];
+      }
     }
   }
 }
