@@ -20,7 +20,7 @@
     "clockMinutes": "{{minutes}} хв {{seconds}} с",
     "clockHours": "{{hours}} год {{minutes}} хв {{seconds}} с",
     "speedValue": "{{factor}}×",
-    "speedDescribe": "{{factor}} від реальної швидкості",
+    "speedDescribe": "{{factor}} від реальної",
     "phase": {
       "fall": "Падіння",
       "brake": "Гальмування",
