@@ -1,13 +1,13 @@
 {
   "slug": "starship-catch",
   "tags": ["space", "vehicles", "physics"],
-  "topic": "rocket tower catch",
+  "topic": "SpaceX Starship tower catch",
   "cover": "cover.webp",
   "entry": "src/index.ts",
   "chapters": "chapters.html",
   "locales": ["en", "zh", "es", "uk", "pt", "fr", "de", "ja"],
   "social": {
     "image": "social/og-image.png",
-    "alt": "A steel rocket booster hanging between two arms of a tall dark lattice tower on the Texas coast, beside the title How a tower catches a rocket"
+    "alt": "A steel rocket booster coming down on its engine flame between two open arms of a tall dark lattice tower, beside the title How a tower catches SpaceX's Starship"
   }
 }
