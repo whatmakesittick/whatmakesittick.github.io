@@ -52,6 +52,7 @@ export class RiderRig {
     this.figure = figure;
     this.body = measureBody(figure, frame);
     this.rig = new FigureRig(figure, new Matrix4());
+    figure.pose(figure.createParameters());
   }
 
   pose(stance: RiderStance): StancePose {

@@ -33,6 +33,7 @@ export const JACKET = {
   waistBack: 0.25,
   rimM: 0.006,
   facingM: 0.025,
+  cuffFacingLean: 0.4,
   zipHalfM: 0.0045,
   bandM: 0.04,
   seamM: 0.0018,

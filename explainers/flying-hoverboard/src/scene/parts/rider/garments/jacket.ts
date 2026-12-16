@@ -180,7 +180,8 @@ function rimOf(
     return [towardAxis(point, jacket.neckBase, neck), DOWN];
   }
   const wrist = wristOf(patch, v, fields);
-  return [towardAxis(point, wrist.origin, wrist.axis), wrist.axis.clone().negate()];
+  const sink = towardAxis(point, wrist.origin, wrist.axis);
+  return [sink, wrist.axis.clone().negate().addScaledVector(sink, JACKET.cuffFacingLean)];
 }
 
 function folds(patch: Patch, fields: RiderFields, jacket: JacketFrame): void {
