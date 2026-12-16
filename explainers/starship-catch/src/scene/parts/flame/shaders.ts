@@ -179,7 +179,7 @@ ${SHARED}
 ${NOISE}
 void main() {
   vec3 toward = normalize(vView);
-  float facing = max(abs(dot(normalize(vNormal), toward)), abs(dot(normalize(vAxis), toward)));
+  float facing = max(abs(dot(normalize(vNormal), toward)), abs(dot(normalize(vAxis), toward)) * (1.0 - 0.85 * uPush));
   float rim = pow(1.0 - facing, 1.5);
   float turbulence = fbm(vRing * (1.5 + 2.5 * uPush) + vec2(vDistance * (0.07 + 0.08 * uPush) - uTime * 6.0));
   float streaks = fbm(vRing * 5.0 + vec2(vDistance * 0.025 - uTime * 9.0));
@@ -190,9 +190,10 @@ void main() {
   float near = mix(0.15, 1.0, smoothstep(15.0, 60.0, length(vWorld - cameraPosition)));
   float shape = smoothstep(0.0, uHead, vShare) * (1.0 - smoothstep(0.3 - 0.15 * uPush, 1.0, vShare));
   float pulse = 0.6 + 0.8 * noise(vec2(vDistance * 0.05 - uTime * 2.5, vShare * 3.0));
-  float edge = smoothstep(0.0, 0.5, facing + 0.4 * (turbulence - 0.5));
+  float edge = smoothstep(0.0, 0.5 + 0.3 * uPush, facing + 0.4 * (turbulence - 0.5));
+  float lip = 1.0 - uPush * smoothstep(0.3, 0.75, vShare + 1.1 * (0.5 - fbm(vRing * 3.5 + vec2(-uTime * 3.0, vShare))));
   float fade = mix(1.0, ${glslFloat(FLAME.tailShare, DIGITS)}, smoothstep(0.2, 1.0, vShare));
-  float glow = (0.24 * pow(facing, 0.8) + 0.16 * rim * streaks) * (0.3 + 1.2 * tongues) * edge * shape * near * pulse * fade;
+  float glow = (0.24 * pow(facing, 0.8) + 0.16 * rim * streaks) * (0.3 + 1.2 * tongues) * edge * lip * shape * near * pulse * fade;
   float torn = mix(1.0, 2.4 * smoothstep(0.4, 0.65, turbulence), uFlash);
   float light = glow * uGain * uSee * torn * (1.0 + 1.5 * uFlash) * (1.0 - 0.35 * uMethane);
   gl_FragColor = vec4(colour * light, min(1.0, light * COVER * fade));

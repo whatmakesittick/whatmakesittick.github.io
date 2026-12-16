@@ -32,7 +32,7 @@ export const FLAME = {
   methaneCore: 0.62,
   anchorShare: 1 / 3,
   timeWrap: 120,
-  segments: { coreRadial: 12, coreLength: 28, envelopeRadial: 36, envelopeLength: 44 },
+  segments: { coreRadial: 12, coreLength: 28, envelopeRadial: 96, envelopeLength: 44 },
 } as const;
 
 export const GLOW = {
