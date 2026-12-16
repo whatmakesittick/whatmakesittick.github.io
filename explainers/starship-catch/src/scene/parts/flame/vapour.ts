@@ -7,6 +7,7 @@ import { instancedOf, meshOf, namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { RENDER_ORDER, VAPOUR } from './constants';
 import { glowMaterial, value } from './materials';
+import type { Flow } from './materials';
 import { COLLAR_VERTEX, STREAK_VERTEX, VAPOUR_FRAGMENT } from './shaders';
 
 const { collar, streak } = VAPOUR;
@@ -40,8 +41,8 @@ export class Vapour {
   private readonly trail = value(0);
   private readonly wind = value(new Vector3(0, 1, 0));
 
-  constructor(context: PartContext, time: IUniform<number>) {
-    const shared = { uTime: time, uWind: this.wind, uTone: value(new Color(VAPOUR.tone)) };
+  constructor(context: PartContext, flow: Flow) {
+    const shared = { ...flow, uWind: this.wind, uTone: value(new Color(VAPOUR.tone)) };
     const shell = new CylinderGeometry(1, 1, 1, collar.radial, collar.rings, true).translate(
       0,
       0.5,

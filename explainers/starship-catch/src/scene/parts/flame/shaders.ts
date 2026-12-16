@@ -1,5 +1,6 @@
 import { glslFloat } from '@core/scene/shaderPatch';
 import { DUST, FLAME, GLOW, VAPOUR } from './constants';
+import { NOISE } from './noise';
 
 const DIGITS = 3;
 const DIAMOND = { spacing: 1.9, first: 0.7 } as const;
@@ -10,30 +11,6 @@ const float PI = 3.14159265;
 const float SPACING = ${glslFloat(DIAMOND.spacing, DIGITS)};
 const float FIRST = ${glslFloat(DIAMOND.first, DIGITS)};
 const float COVER = ${glslFloat(FLAME.cover, DIGITS)};
-`;
-
-const NOISE = /* glsl */ `
-float hash(vec2 p) {
-  p = fract(p * vec2(123.34, 456.21));
-  p += dot(p, p + 45.32);
-  return fract(p.x * p.y);
-}
-float noise(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
-}
-float fbm(vec2 p) {
-  float value = 0.0;
-  float amplitude = 0.5;
-  for (int octave = 0; octave < 3; octave++) {
-    value += amplitude * noise(p);
-    p *= 2.03;
-    amplitude *= 0.5;
-  }
-  return value;
-}
 `;
 
 const OUTPUT = /* glsl */ `
@@ -296,6 +273,7 @@ void main() {
   float lobes = noise(vPlace * 1.3 + vSeed * 1.7);
   float spread = length(vPlace);
   float cover = smoothstep(0.95, 0.45, spread + (billow - 0.5) * 1.2 + (lobes - 0.5) * 0.5) * smoothstep(1.0, 0.6, spread);
+  if (cover * vTone.a < ${glslFloat(DUST.faint, DIGITS)}) discard;
   float relief = billow - fbm(p - vSun * 0.35);
   float sunlit = clamp(0.45 + 0.45 * dot(vPlace, vSun) + relief * 3.0, 0.0, 1.0);
   float facing = clamp(0.5 + 0.5 * dot(vPlace, vLight) + (billow - fbm(p - vLight * 0.3)) * 2.5, 0.0, 1.0);

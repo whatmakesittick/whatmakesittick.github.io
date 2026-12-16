@@ -11,6 +11,9 @@ import { DUST, FLAME, FLAME_COLOURS, IGNITION, LIGHTS, WORLD_LIGHT } from './con
 import { Dust } from './dust';
 import { pastReadings, readJet, runTime } from './jet';
 import type { Jet } from './jet';
+import { value } from './materials';
+import type { Flow } from './materials';
+import { noiseTexture } from './noise';
 import { Plume } from './plume';
 import type { Fire } from './plume';
 import { flashAt, schedules } from './schedule';
@@ -26,6 +29,7 @@ function light(name: 'plume' | 'impact'): PointLight {
 class Flame implements SceneUnit {
   readonly root = namedGroup('flame');
   readonly anchors: ReadonlyMap<PartId, Object3D>;
+  private readonly flow: Flow;
   private readonly plume: Plume;
   private readonly sheet: Sheet;
   private readonly dust: Dust;
@@ -41,7 +45,8 @@ class Flame implements SceneUnit {
     world: new Color(WORLD_LIGHT.tone),
   };
 
-  constructor(plume: Plume, sheet: Sheet, dust: Dust, vapour: Vapour) {
+  constructor(flow: Flow, plume: Plume, sheet: Sheet, dust: Dust, vapour: Vapour) {
+    this.flow = flow;
     this.plume = plume;
     this.sheet = sheet;
     this.dust = dust;
@@ -77,7 +82,7 @@ class Flame implements SceneUnit {
   }
 
   update(_deltaSeconds: number, view: ViewInfo): boolean {
-    this.plume.time.value = view.seconds % FLAME.timeWrap;
+    this.flow.uTime.value = view.seconds % FLAME.timeWrap;
     this.plume.look(view.camera);
     this.place(view.camera);
     const drifting = this.dust.layout(view.seconds);
@@ -129,10 +134,12 @@ class Flame implements SceneUnit {
 }
 
 export function* buildFlame(context: PartContext): Steps<SceneUnit> {
-  const plume = new Plume(context);
+  const flow: Flow = { uTime: value(0), uNoise: value(noiseTexture(context)) };
   yield;
-  const sheet = new Sheet(context, plume.time);
-  const dust = new Dust(context, plume.time);
-  const vapour = new Vapour(context, plume.time);
-  return new Flame(plume, sheet, dust, vapour);
+  const plume = new Plume(context, flow);
+  yield;
+  const sheet = new Sheet(context, flow);
+  const dust = new Dust(context, flow);
+  const vapour = new Vapour(context, flow);
+  return new Flame(flow, plume, sheet, dust, vapour);
 }

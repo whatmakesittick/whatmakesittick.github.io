@@ -1,5 +1,5 @@
 import { Color, LatheGeometry, Vector2, Vector3 } from 'three';
-import type { IUniform, Mesh } from 'three';
+import type { Mesh } from 'three';
 import { clamp } from '@core/math';
 import { THEME } from '../../../theme';
 import { MOUNT_LOOK } from '../../constants';
@@ -8,6 +8,7 @@ import type { PartContext } from '../context';
 import { FLAME_COLOURS, RENDER_ORDER, SHEET } from './constants';
 import type { Jet } from './jet';
 import { glowMaterial, value } from './materials';
+import type { Flow } from './materials';
 import { SHEET_FRAGMENT, SHEET_VERTEX } from './shaders';
 
 export class Sheet {
@@ -15,7 +16,7 @@ export class Sheet {
   private readonly gain = value(0);
   private readonly centre = value(new Vector3());
 
-  constructor(context: PartContext, time: IUniform<number>) {
+  constructor(context: PartContext, flow: Flow) {
     const profile = SHEET.profile.map(([radius, height]) => new Vector2(radius, height));
     this.mesh = meshOf(
       context,
@@ -23,7 +24,7 @@ export class Sheet {
       glowMaterial(
         context,
         {
-          uTime: time,
+          ...flow,
           uGain: this.gain,
           uCentre: this.centre,
           uFlame: value(new Color(THEME.flame)),

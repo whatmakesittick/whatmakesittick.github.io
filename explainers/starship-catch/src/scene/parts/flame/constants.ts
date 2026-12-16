@@ -98,6 +98,7 @@ export const DUST = {
   lagStep: 0.75,
   lags: 14,
   shown: 0.01,
+  faint: 0.002,
   nearPower: 0.6,
   ceiling: 58,
   fallRun: 16,

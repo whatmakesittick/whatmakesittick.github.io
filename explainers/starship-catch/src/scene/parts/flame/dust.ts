@@ -1,5 +1,5 @@
 import { Color, DynamicDrawUsage, InstancedBufferAttribute, PlaneGeometry, Vector3 } from 'three';
-import type { IUniform, InstancedMesh } from 'three';
+import type { InstancedMesh } from 'three';
 import type { VehicleReading } from '../../../ids';
 import { lerp, smoothstep } from '@core/math';
 import { SUN, sunDirection } from '../../../theme';
@@ -9,6 +9,7 @@ import { MOUNT_LOOK } from '../../constants';
 import { DUST, FROST, RENDER_ORDER, WISPS, WORLD_LIGHT } from './constants';
 import type { Jet } from './jet';
 import { glowMaterial, value } from './materials';
+import type { Flow } from './materials';
 import { PUFF_FRAGMENT, PUFF_VERTEX } from './shaders';
 
 type Kind = (typeof DUST.kinds)[number];
@@ -102,7 +103,7 @@ export class Dust {
   private frost = -1;
   private rider: Jet | undefined;
 
-  constructor(context: PartContext, time: IUniform<number>) {
+  constructor(context: PartContext, flow: Flow) {
     const geometry = new PlaneGeometry(1, 1);
     this.attributes = [this.place, this.tone].map((array) =>
       new InstancedBufferAttribute(array, VEC4).setUsage(DynamicDrawUsage),
@@ -110,7 +111,7 @@ export class Dust {
     geometry.setAttribute('aPuff', this.attributes[0]);
     geometry.setAttribute('aTone', this.attributes[1]);
     const uniforms = {
-      uTime: time,
+      ...flow,
       uHit: this.hit,
       uRoot: this.root,
       uWarm: this.warm,

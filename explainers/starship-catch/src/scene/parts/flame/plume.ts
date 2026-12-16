@@ -11,7 +11,7 @@ import { FLAME, FLAME_COLOURS, GLOW, RENDER_ORDER } from './constants';
 import { ENGINE_POINTS, EXIT_RADIUS } from './jet';
 import type { Jet } from './jet';
 import { glowMaterial, value } from './materials';
-import type { Uniforms } from './materials';
+import type { Flow, Uniforms } from './materials';
 import { afterglowAt } from './schedule';
 import type { Schedule } from './schedule';
 import {
@@ -51,7 +51,6 @@ const CORE_TONES: Readonly<Record<VehicleId, Color>> = {
 export class Plume {
   readonly root = namedGroup('plume');
   readonly anchor = new Object3D();
-  readonly time = value(0);
   ember = 0;
   private readonly push = value(0);
   private readonly flash = value(0);
@@ -86,11 +85,11 @@ export class Plume {
   private readonly matrix = new Matrix4();
   private readonly heat = new Color();
 
-  constructor(context: PartContext) {
+  constructor(context: PartContext, flow: Flow) {
     const flame = value(new Color(THEME.flame));
     const hot = value(new Color(FLAME_COLOURS.hot));
     const motion = {
-      uTime: this.time,
+      ...flow,
       uPush: this.push,
       uBend: this.bend,
       uSee: this.see,
