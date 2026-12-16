@@ -10,7 +10,7 @@ describe('forces', () => {
     expect(cruise.sideways).toBeCloseTo(cruise.drag, 6);
   });
 
-  it('draws motor differences three times larger and nothing on the stopped motor', () => {
+  it('draws motor differences twice as large and nothing on the stopped motor', () => {
     expect(motorArrowScale(10, 10)).toBe(1);
     expect(motorArrowScale(11, 10)).toBeCloseTo(1.2, 9);
     const flight = flightAt(20, 75, 'oneOut');

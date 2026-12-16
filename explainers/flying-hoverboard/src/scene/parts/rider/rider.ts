@@ -16,20 +16,6 @@ export interface RiderParts {
   readonly tracker: ResourceTracker;
 }
 
-function sameStance(a: RiderStance | null, b: RiderStance): boolean {
-  if (!a) return false;
-  return (
-    a.shift[0] === b.shift[0] &&
-    a.shift[1] === b.shift[1] &&
-    a.knee === b.knee &&
-    a.hip === b.hip &&
-    a.ankle === b.ankle &&
-    a.armsOut === b.armsOut &&
-    a.torsoYaw === b.torsoYaw &&
-    a.headYaw === b.headYaw
-  );
-}
-
 export class RiderFigure implements Rider {
   readonly root: Group;
   readonly headAnchor: Object3D;
@@ -43,7 +29,7 @@ export class RiderFigure implements Rider {
   }
 
   setStance(stance: RiderStance): void {
-    if (sameStance(this.applied, stance)) return;
+    if (this.applied === stance) return;
     this.applied = stance;
     const { rig, body, followers, fitters } = this.parts;
     const pose = rig.pose(stance);

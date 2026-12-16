@@ -1,13 +1,6 @@
-import { clamp, smoothstep, toRadians } from '@core/math';
+import { clamp, smoothstep } from '@core/math';
 import { PHASE_IDS } from '../ids';
-import type {
-  FlightReading,
-  MomentId,
-  MotorsChoice,
-  PhaseId,
-  PlanOffset,
-  RiderStance,
-} from '../ids';
+import type { FlightReading, MomentId, MotorsChoice, PhaseId, PlanOffset } from '../ids';
 import { allocate, blendThrusts } from './allocate';
 import {
   CRUISE_M,
@@ -32,6 +25,7 @@ import {
 } from './constants';
 import { electricPowerW, groundEffect, totalMassKg, wakeSpeed } from './hover';
 import { MOTORS, PROP_Y, WATER_Y, comHeight, surfaceAt } from './layout';
+import { TILT_LAG_S, stanceAt } from './stance';
 
 export interface PhaseRange {
   start: number;
@@ -76,16 +70,6 @@ const SHIFT_WAVES: Readonly<Record<'x' | 'z', ShiftWave>> = {
 const SHIFT_ORIGIN_S = PHASE_RANGES.hover.start;
 const SHIFT_RAMP_S = 2;
 const HOVER_BLEND_S = 1;
-const STANCE = {
-  knee: toRadians(44),
-  kneePerLoad: toRadians(3) / 0.05,
-  hip: toRadians(36),
-  ankle: toRadians(12),
-  armsOut: toRadians(35),
-  armsOutReach: toRadians(7),
-  torsoYaw: toRadians(20),
-  headYaw: toRadians(50),
-} as const;
 const FULL_TURN = Math.PI * 2;
 const WOBBLE_PEAK_S = WOBBLE_SETTLE_S / 4;
 const REFERENCE_THRUST_N = REV_REFERENCE_KGF * G;
@@ -288,17 +272,10 @@ function propRates(
   });
 }
 
-export function stanceAt(loadFactor: number, shift: PlanOffset): RiderStance {
-  const reach = clamp(Math.hypot(shift[0], shift[1]) / SHIFT_WAVES.z.hover, 0, 1);
-  return {
-    shift,
-    knee: STANCE.knee + STANCE.kneePerLoad * Math.max(loadFactor - 1, 0),
-    hip: STANCE.hip,
-    ankle: STANCE.ankle,
-    armsOut: STANCE.armsOut + STANCE.armsOutReach * reach,
-    torsoYaw: STANCE.torsoYaw,
-    headYaw: STANCE.headYaw,
-  };
+function boardTiltAt(seconds: number, massKg: number, motors: MotorsChoice): number {
+  const time = clampSeconds(seconds);
+  const wobble = (WOBBLE_RAD * wobbleAt(time, motors) * STOPPED_PLAN.x) / STOPPED_REACH;
+  return thrustTotalN(time, massKg).tilt + wobble;
 }
 
 export function flightAt(seconds: number, riderKg: number, motors: MotorsChoice): FlightReading {
@@ -306,13 +283,16 @@ export function flightAt(seconds: number, riderKg: number, motors: MotorsChoice)
   const massKg = totalMassKg(riderKg);
   const weight = massKg * G;
   const onGround = isOnGround(time);
-  const { thrust, tilt: pathTilt } = thrustTotalN(time, massKg);
+  const { thrust } = thrustTotalN(time, massKg);
+  const tilt = boardTiltAt(time, massKg, motors);
   const shift = riderShiftAt(time);
   const share = riderKg / massKg;
   const com: PlanOffset = [shift[0] * share, shift[1] * share];
   const stopped = stoppedAt(time, motors);
   const thrusts = motorThrusts(time, thrust, com, motors);
   const wobble = wobbleAt(time, motors);
+  const roll = (WOBBLE_RAD * wobble * STOPPED_PLAN.z) / STOPPED_REACH;
+  const speed = speedAt(time);
   const distance = distanceAt(time);
   const surface = surfaceAt(distance);
   const height = heightAt(time) - WOBBLE_DIP_M * wobble;
@@ -325,10 +305,10 @@ export function flightAt(seconds: number, riderKg: number, motors: MotorsChoice)
     phase: phaseAt(time),
     position: [distance, height + centre, 0],
     comHeight: centre,
-    tilt: pathTilt + (WOBBLE_RAD * wobble * STOPPED_PLAN.x) / STOPPED_REACH,
-    roll: (WOBBLE_RAD * wobble * STOPPED_PLAN.z) / STOPPED_REACH,
+    tilt,
+    roll,
     height,
-    speed: speedAt(time),
+    speed,
     distance,
     onGround,
     thrustN: thrust,
@@ -347,6 +327,17 @@ export function flightAt(seconds: number, riderKg: number, motors: MotorsChoice)
       : 0,
     groundEffect: effect,
     riderShift: shift,
-    stance: stanceAt(onGround ? 1 : thrust / weight, shift),
+    stance: stanceAt({
+      time,
+      shift,
+      load: onGround ? 1 : thrust / weight,
+      speed,
+      tilt,
+      earlierTilt: boardTiltAt(time - TILT_LAG_S, massKg, motors),
+      roll,
+      motorStopped: stopped !== null,
+      liftOff: LIFT.start,
+      touchdown: TOUCHDOWN_S,
+    }),
   };
 }

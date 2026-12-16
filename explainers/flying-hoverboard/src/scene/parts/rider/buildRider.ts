@@ -23,7 +23,7 @@ import { gloveSteps } from './gear/glove';
 import { HelmetShape, helmetGeometries } from './gear/helmet';
 import { applyMirror } from './gear/lens';
 import { RiderFigure } from './rider';
-import { stanceAt } from '../../../model/flight';
+import { flightAt } from '../../../model/flight';
 import { PREFIX, SIDES } from './stance/measure';
 import type { StancePose } from './stance/pose';
 import { RiderRig } from './stance/riderRig';
@@ -32,7 +32,7 @@ export const RIDER_PART = 'rider';
 const PART_RULES: readonly PartRule[] = [[/./, RIDER_PART]];
 const HEAD_JOINT = 'c_head';
 const HEAD_TOP = 'c_head_null';
-const REST_STANCE = stanceAt(1, [0, 0]);
+const REST_STANCE = flightAt(0, 75, 'all').stance;
 
 type RiderBuilder = PartBuilder<typeof RIDER_PART, RiderFinish>;
 

@@ -10,6 +10,7 @@ import type { Binding, LegTargets } from './legs';
 
 const X_AXIS = new Vector3(1, 0, 0);
 const Y_AXIS = new Vector3(0, 1, 0);
+const Z_AXIS = new Vector3(0, 0, 1);
 const DOWN = new Vector3(0, -1, 0);
 
 export const STANCE_RIG = {
@@ -17,15 +18,12 @@ export const STANCE_RIG = {
   pelvisTiltShare: 0.5,
   pelvisShift: 1,
   trunkShift: 0.8,
-  armFlex: toRadians(26),
-  elbowBend: toRadians(42),
   forearmLift: 0.2,
   wristDrop: toRadians(6),
   palmBack: 0.1,
   palmIn: 0.45,
   armShiftX: 3,
   armShiftZ: 3,
-  headDown: toRadians(10),
   curl: 0.75,
 } as const;
 
@@ -60,8 +58,9 @@ function rigArm(body: BodyMeasure, frame: ArmFrame, side: Side, stance: RiderSta
   const up = Y_AXIS.clone().applyQuaternion(frame.chest);
   const forward = new Vector3(0, 0, 1).applyQuaternion(frame.chest);
   const shoulder = frame.centre.clone().addScaledVector(lateral, sign * frame.halfWidth);
-  const spread = stance.armsOut - sign * rig.armShiftX * stance.shift[0];
-  const flex = rig.armFlex - rig.armShiftZ * stance.shift[1];
+  const arm = stance.arms[side];
+  const spread = arm.out - sign * rig.armShiftX * stance.shift[0];
+  const flex = arm.flex - rig.armShiftZ * stance.shift[1];
   const upper = lateral
     .clone()
     .multiplyScalar(sign * Math.sin(spread))
@@ -72,8 +71,8 @@ function rigArm(body: BodyMeasure, frame: ArmFrame, side: Side, stance: RiderSta
   const lift = orthogonal(forward.clone().addScaledVector(up, rig.forearmLift), upper);
   const fore = upper
     .clone()
-    .multiplyScalar(Math.cos(rig.elbowBend))
-    .addScaledVector(lift, Math.sin(rig.elbowBend));
+    .multiplyScalar(Math.cos(arm.bend))
+    .addScaledVector(lift, Math.sin(arm.bend));
   const wrist = elbow.clone().addScaledVector(fore, body.forearm);
   const drop = orthogonal(DOWN, fore);
   const handAxis = fore
@@ -106,6 +105,12 @@ function rigLeg(body: BodyMeasure, leg: LegTargets, binding: Binding, side: Side
   };
 }
 
+function headTurn({ torsoYaw, head }: RiderStance): Quaternion {
+  return about(X_AXIS, -head.levelRoll)
+    .multiply(about(Z_AXIS, head.levelTilt))
+    .multiply(turned(torsoYaw + head.yaw, head.down));
+}
+
 export function stancePose(body: BodyMeasure, stance: RiderStance): StancePose {
   const rig = STANCE_RIG;
   const bindings = { right: bindingOf(body, 'right'), left: bindingOf(body, 'left') };
@@ -130,7 +135,8 @@ export function stancePose(body: BodyMeasure, stance: RiderStance): StancePose {
   const thighLean =
     SIDES.reduce((sum, side) => sum + thighLeanOf(legs[side], bindings[side]), 0) / SIDES.length;
   const trunkLean = stance.hip - thighLean;
-  const chest = turned(stance.torsoYaw, trunkLean);
+  const sway = about(Z_AXIS, -stance.lean);
+  const chest = sway.clone().multiply(turned(stance.torsoYaw, trunkLean));
   const centre = body.chord
     .clone()
     .applyQuaternion(chest)
@@ -140,7 +146,8 @@ export function stancePose(body: BodyMeasure, stance: RiderStance): StancePose {
   const pelvisUp = body.chord
     .clone()
     .normalize()
-    .applyQuaternion(turned(pelvisYaw, rig.pelvisTiltShare * trunkLean));
+    .applyQuaternion(turned(pelvisYaw, rig.pelvisTiltShare * trunkLean))
+    .applyAxisAngle(Z_AXIS, -rig.pelvisTiltShare * stance.lean);
   return {
     rig: {
       arms: {
@@ -151,7 +158,7 @@ export function stancePose(body: BodyMeasure, stance: RiderStance): StancePose {
         right: rigLeg(body, legs.right, bindings.right, 'right'),
         left: rigLeg(body, legs.left, bindings.left, 'left'),
       },
-      head: turned(stance.torsoYaw + stance.headYaw, rig.headDown),
+      head: headTurn(stance),
       pelvisUp,
     },
     legs,

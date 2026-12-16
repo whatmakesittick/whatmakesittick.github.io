@@ -153,14 +153,28 @@ export type Point = readonly [x: number, y: number, z: number];
 
 export type PlanOffset = readonly [x: number, z: number];
 
+export interface ArmStance {
+  out: number;
+  flex: number;
+  bend: number;
+}
+
+export interface HeadStance {
+  yaw: number;
+  down: number;
+  levelTilt: number;
+  levelRoll: number;
+}
+
 export interface RiderStance {
   shift: PlanOffset;
   knee: number;
   hip: number;
   ankle: number;
-  armsOut: number;
+  lean: number;
   torsoYaw: number;
-  headYaw: number;
+  arms: Readonly<Record<'left' | 'right', ArmStance>>;
+  head: HeadStance;
 }
 
 export interface FlightReading {

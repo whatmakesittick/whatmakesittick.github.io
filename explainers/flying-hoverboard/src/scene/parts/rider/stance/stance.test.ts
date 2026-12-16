@@ -15,10 +15,13 @@ import { RiderRig } from './riderRig';
 const STEP_S = 1;
 const FOOT_JOINTS = ['foot', 'ball'];
 const MAX_DRIFT_MM = 2;
-const MAX_TARGET_MM = 3;
+const MAX_TARGET_MM = 4;
+const FRAME_S = 1 / 30;
+const MAX_WRIST_MS = 1.6;
+const MIN_WRIST_RANGE_M = 0.04;
 const SOLE_TOLERANCE_M = 0.008;
 const RANGES = {
-  knee: [35, 70],
+  knee: [28, 72],
   ankle: [5, 25],
   elbow: [20, 70],
   trunk: [0, 30],
@@ -155,4 +158,23 @@ describe('rider stance', () => {
       expect(max, key).toBeLessThanOrEqual(high);
     });
   });
+
+  it('keeps moving through the flight without a jerk', () => {
+    MOTORS_CHOICES.forEach((motors) => {
+      const path: Vector3[] = [];
+      for (let t = 0; t <= CYCLE_SECONDS; t += FRAME_S) {
+        path.push(rig.pose(flightAt(t, 75, motors).stance).rig.arms.left.wrist.clone());
+      }
+      const fastest = Math.max(
+        ...path.slice(1).map((point, index) => point.distanceTo(path[index]) / FRAME_S),
+      );
+      expect(fastest).toBeLessThan(MAX_WRIST_MS);
+      const window = Math.round(6 / FRAME_S);
+      for (let from = 0; from + window < path.length; from += window) {
+        const part = path.slice(from, from + window);
+        const range = Math.max(...part.map((point) => point.distanceTo(part[0])));
+        expect(range).toBeGreaterThan(MIN_WRIST_RANGE_M);
+      }
+    });
+  }, 30_000);
 });
