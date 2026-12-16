@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Cómo una torre atrapa un cohete",
+    "title": "Cómo una torre atrapa el cohete Starship de SpaceX",
     "eyebrow": "Captura de Starship",
     "tagline": "Los brazos de una torre nunca agarran un cohete que cae. Primero, el propulsor de Starship frena por sí solo hasta ir a paso de hombre; luego, los brazos se cierran y sostienen su peso.",
-    "description": "Mira en 3D cómo vuelven a la torre de Starbase el propulsor y la nave de Starship: la caída, el encendido de aterrizaje, los brazos y su carga.",
+    "description": "Mira en 3D cómo la torre Mechazilla atrapa el cohete Starship de SpaceX: la caída y el frenado del propulsor Super Heavy, los brazos y luego la nave.",
     "summary": "La caída desde casi 100 km, un encendido de aterrizaje que pasa de 13 motores a 5 y luego a 3, los brazos que se cierran, el peso que sostienen y el giro de la nave.",
-    "socialAlt": "El propulsor de acero de un cohete desciende sobre la llama de sus motores entre los dos brazos abiertos de una torre de celosía alta y oscura, junto al título «Cómo una torre atrapa un cohete»"
+    "socialAlt": "El propulsor de acero de un cohete desciende sobre la llama de sus motores entre los dos brazos abiertos de una torre de celosía alta y oscura, junto al título «Cómo una torre atrapa el cohete Starship de SpaceX»"
   },
   "stage": {
     "label": "Modelo interactivo de la captura de un cohete",
