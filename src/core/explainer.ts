@@ -64,7 +64,7 @@ export interface Timeline {
   formatPhase(phase: number): string;
   describePhase(phase: number): string;
   formatInputs?(): readonly unknown[];
-  rate(speed: number): number;
+  rate(speed: number, phase?: number): number;
   phases: readonly Phase[];
   speed: SpeedScale;
 }

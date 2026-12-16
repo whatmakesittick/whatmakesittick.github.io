@@ -1,0 +1,285 @@
+{
+  "meta": {
+    "title": "How a tower catches a rocket",
+    "eyebrow": "Starship catch",
+    "tagline": "A tower's arms never grab a falling rocket. Starship's booster first slows itself to walking pace, then the arms close and take its weight.",
+    "description": "Watch Starship's booster and ship come home to the tower at Starbase in 3D: the fall, the landing burn, the closing arms and the weight they hold.",
+    "summary": "The fall from almost 100 km, a landing burn that steps down from 13 engines to 5 and then 3, the closing arms, the weight they hold, and the ship's flip.",
+    "socialAlt": "A steel rocket booster coming down on its engine flame between two open arms of a tall dark lattice tower, beside the title How a tower catches a rocket"
+  },
+  "stage": {
+    "label": "Interactive rocket catch model",
+    "gauge": "Live descent"
+  },
+  "timeline": {
+    "label": "Time after liftoff",
+    "phases": "Jump to a part of the descent",
+    "speed": "Playback speed",
+    "value": "T+{{clock}}",
+    "during": "T+{{clock}}, {{phase}}",
+    "clockMinutes": "{{minutes}} min {{seconds}} s",
+    "clockHours": "{{hours}} h {{minutes}} min {{seconds}} s",
+    "speedValue": "{{factor}}x",
+    "speedDescribe": "{{factor}} times real time",
+    "phase": {
+      "fall": "Fall",
+      "brake": "Braking",
+      "trim": "Fine-tuning",
+      "steer": "Steering in",
+      "close": "Booster catch",
+      "hang": "Booster hangs",
+      "orbit": "In orbit",
+      "bellyFlop": "Belly flop",
+      "flip": "Flip",
+      "approach": "Moving in",
+      "shipClose": "Ship catch",
+      "shipHang": "Ship hangs"
+    },
+    "jump": {
+      "fall": "Jump to the fall",
+      "brake": "Jump to the hard braking",
+      "trim": "Jump to the fine-tuning on five engines",
+      "steer": "Jump to steering into the arms",
+      "close": "Jump to the booster catch",
+      "hang": "Jump to the booster hanging",
+      "orbit": "Jump to the hours in orbit",
+      "bellyFlop": "Jump to the belly flop",
+      "flip": "Jump to the flip",
+      "approach": "Jump to moving in between the arms",
+      "shipClose": "Jump to the ship catch",
+      "shipHang": "Jump to the ship hanging"
+    },
+    "detail": {
+      "fall": "engines off, the air slows the booster from about 4,400 to 1,200 km/h",
+      "brake": "13 engines relight and brake hard",
+      "trim": "5 engines fine-tune the path",
+      "steer": "the 3 middle engines steer the booster in between the open arms",
+      "close": "the arms close and the booster settles onto them",
+      "hang": "the booster hangs on its two catch points, engines off",
+      "orbit": "the arms open again and wait while the ship circles Earth",
+      "bellyFlop": "the ship falls belly first at about 340 km/h",
+      "flip": "3 engines light and swing the ship upright",
+      "approach": "2 engines carry the ship in between the arms",
+      "shipClose": "the ship slows to a hover and drops to 1 engine as the arms close",
+      "shipHang": "the ship hangs on its two catch fittings, engines off"
+    },
+    "moment": {
+      "relight": "Engines relight",
+      "fiveEngines": "Down to 5 engines",
+      "threeEngines": "Down to 3 engines",
+      "armsClose": "Arms close",
+      "caught": "Booster caught",
+      "flipStart": "Flip starts",
+      "upright": "Upright",
+      "twoEngines": "Down to 2 engines",
+      "shipArmsClose": "Arms close on the ship",
+      "shipCaught": "Ship caught"
+    }
+  },
+  "controls": {
+    "label": "Model controls",
+    "vehicle": "Booster or ship",
+    "vehicleOptions": {
+      "booster": "Booster",
+      "ship": "Ship"
+    },
+    "engineOptions": {
+      "13": "13 engines",
+      "5": "5 engines",
+      "3": "3 engines"
+    },
+    "framingOptions": {
+      "plume": "Flame from the side",
+      "bay": "Engines from below"
+    },
+    "groups": {
+      "vehicle": "Watch the booster or the ship",
+      "moment": "Jump to a moment",
+      "engines": "Number of engines",
+      "framing": "Camera view"
+    },
+    "views": {
+      "forces": {
+        "name": "Forces",
+        "short": "Forces",
+        "hint": "Show the forces (F)"
+      },
+      "path": {
+        "name": "Flight path",
+        "short": "Path",
+        "hint": "Show the flight path (P)"
+      },
+      "arms": {
+        "name": "Catch arms",
+        "short": "Arms",
+        "hint": "Fade the tower to show the arms (A)"
+      },
+      "labels": {
+        "name": "Labels",
+        "short": "Labels",
+        "hint": "Show part labels (L)"
+      }
+    }
+  },
+  "readouts": {
+    "height": "Above the arms",
+    "speed": "Speed",
+    "engines": "Engines lit",
+    "toCatch": "Time to catch",
+    "load": "Load on each arm, estimated",
+    "inOrbit": "In orbit",
+    "caught": "Caught"
+  },
+  "gauge": {
+    "engineMap": "Engines, seen from below",
+    "shipEngineMap": "Sea-level engines, seen from below",
+    "engineMapLabel": "{{count}} of {{total}} engines lit, seen from below",
+    "shipEngineMapLabel": "{{count}} of {{total}} sea-level engines lit, seen from below"
+  },
+  "units": {
+    "metres": "{{value}} m",
+    "kilometres": "{{value}} km",
+    "kmh": "{{value}} km/h",
+    "seconds": "{{value}} s",
+    "hoursMinutes": "{{hours}} h {{minutes}} min",
+    "enginesOf": "{{count}} of {{total}}",
+    "seaLevelOf": "{{count}} of {{total}} sea-level",
+    "tonnes": "{{value}} t",
+    "tonnesRange": "{{low}} to {{high}} t",
+    "meganewtons": "{{value}} MN",
+    "gees": "{{value}} g",
+    "timesWeight": "{{low}} to {{high}} times",
+    "whales": "{{value}} blue whales"
+  },
+  "chapters": {
+    "why": {
+      "tower": "Tower height",
+      "towerValue": "about 146 m, plus a 3 m lightning rod",
+      "legs": "Falcon 9's landing legs",
+      "legsValue": "four, about 18 m across",
+      "saved": "Weight saved without legs",
+      "savedValue": "24 to 36 t, one engineer's estimate"
+    },
+    "fall": {
+      "height": "Height above the arms",
+      "speed": "Speed",
+      "braking": "Braking now",
+      "peak": "Highest point",
+      "peakValue": "about 96 km, Flight 5",
+      "fastest": "Fastest fall",
+      "fastestValue": "about 4,400 km/h",
+      "average": "Air braking",
+      "averageValue": "about 3.4 g on average, engines off"
+    },
+    "burn": {
+      "thrust": "Thrust at full power",
+      "ratio": "Thrust against the booster's weight",
+      "steps": "Landing burn engines",
+      "stepsValue": "13, then 5, then 3",
+      "relight": "From relight to catch",
+      "relightValue": "about 25 s",
+      "raptor": "One Raptor engine",
+      "raptorValue": "about 250 t of thrust"
+    },
+    "arms": {
+      "drive": "Arm drive",
+      "driveValue": "electric, where Pad 1's were hydraulic",
+      "shorter": "Arm length",
+      "shorterValue": "about 10 m shorter than Pad 1's first arms",
+      "lift": "Carriage can lift",
+      "liftValue": "about 635 t",
+      "model": "The model's arms",
+      "modelValue": "26 m long, open 35 degrees, close in 2.5 s"
+    },
+    "weight": {
+      "mass": "Booster mass at the catch",
+      "each": "On each catch point",
+      "force": "As a force",
+      "whales": "In blue whales",
+      "estimate": "Booster, hanging still",
+      "estimateValue": "roughly 100 to 175 t on each catch point",
+      "ship": "Ship, hanging still",
+      "shipValue": "about 43 to 66 t on each fitting"
+    },
+    "ship": {
+      "burn": "Landing burn",
+      "burnValue": "about 18 s: 3 engines, then 2, then 1",
+      "flop": "Belly flop speed",
+      "flopValue": "about 340 km/h, Flight 5's ship",
+      "first": "First ship caught",
+      "firstValue": "Flight 15, 14 November 2026",
+      "next": "Second try at catching both",
+      "nextValue": "Flight 16, from 20 December 2026"
+    }
+  },
+  "parts": {
+    "booster": "Super Heavy booster",
+    "gridFins": "Grid fins",
+    "boosterCatchPoints": "Catch points",
+    "boosterEngines": "Engines",
+    "ship": "Ship",
+    "shipFlaps": "Flaps",
+    "heatShield": "Heat shield",
+    "shipCatchPoints": "Catch fittings",
+    "shipEngines": "Sea-level engines",
+    "tower": "Tower",
+    "carriage": "Carriage",
+    "arms": "Catch arms",
+    "catchBeams": "Catch beams",
+    "launchMount": "Launch mount",
+    "plume": "Engine flame",
+    "forceArrows": "Force arrows",
+    "path": "Flight path",
+    "site": "Starbase"
+  },
+  "sections": {
+    "why": {
+      "title": "Why catch a rocket?",
+      "p1": "When you hear that a tower catches a rocket, you may picture its arms grabbing the rocket as it falls. That is not what happens. The rocket slows itself, first with the air and then with its engines, until it drifts in between two open <strong>catch arms</strong> at walking pace. Only then do the arms swing shut. They do not stop a fall: they take the weight of a rocket that has already stopped itself.",
+      "p2": "The rocket here is SpaceX's Starship, which flies in two parts. The lower part is the <strong>Super Heavy booster</strong>, about 72 m tall. The upper part, the ship, is about 52 m tall. Both are 9 m wide, and both are meant to fly back to Starbase, SpaceX's site on the Texas coast, to be caught by the <strong>tower</strong> they launched from. The booster hangs on the arms by its <strong>grid fins</strong>, the lattice panels near its top.",
+      "p3": "Why not land on legs? Falcon 9, SpaceX's smaller rocket, does: four legs fold out from its sides and stand about 18 m across. But legs are heavy, and the rocket has to carry them all the way up and back down. One engineer estimated that legs for a booster like this would weigh 24 to 36 t. Without them, the arms can also set the booster straight back onto the <strong>launch mount</strong>, the stand it takes off from.",
+      "p4": "This tower stands at Pad 2, one of two launch pads at Starbase. It is about 146 m tall, 1.6 times the height of the Statue of Liberty. The arms hang from a <strong>carriage</strong> that rides up and down its front. From October 2024 to March 2025, the tower at the older Pad 1 caught three boosters, all of the first version. The booster on this page is the third version, V3, with new fins built for the catch.",
+      "p5": "Flight 15, in November 2026, was the first flight planned to catch both halves. Its ship became the first ever caught, but its booster ran low on fuel on the way back and was sent to land in the sea instead. Flight 16, planned from 20 December 2026, is the second try. This page shows how a catch works, not how a given flight went. The timeline covers two catches: first the booster's, then the ship's, about 22 and a half hours after launch."
+    },
+    "fall": {
+      "title": "The air does most of the braking",
+      "p1": "A little over two minutes after liftoff, the ship separates and flies on toward orbit. The booster flips around and fires its engines again to head back toward the coast, a push called the boostback burn. Then it coasts upward with its engines off. On Flight 5 it climbed to about 96 km before it began to fall.",
+      "p2": "At first, the booster's path ends in the Gulf, just off the coast. It heads for the tower only after a go-ahead. For Flight 5, SpaceX said thousands of checks on the booster and the tower had to pass. The flight director, who runs the flight from the ground, also had to send a command before the boostback burn ended. Without that go-ahead, the booster carries on to a soft landing in the sea.",
+      "p3": "Falling back into thicker air, the booster reaches about 4,400 km/h near 23 km up. Then the air takes over and pushes back on the falling steel. For about 20 seconds it slows the booster at about 3.4 g on average. One g is the pull of gravity you feel when you stand still. By the time any engine lights, the air alone has cut the speed to about 1,200 km/h.",
+      "p4": "With its engines off, the booster steers with three <strong>grid fins</strong> near its top. Each is a lattice of deep square cells, like a waffle, that sticks out into the airflow. Tilting the fins changes how the air pushes on the booster, so it can aim for home. The <strong>flight path</strong> shows where it goes, and the <strong>force arrows</strong> show the air at work.",
+      "p5": "The model borrows its speeds from Flight 5, which flew an older booster, and its clock from SpaceX's plan for Flight 16. Two fans read the speeds off SpaceX's webcast, second by second. The webcast showed height only in whole kilometres, so the heights you see are the model's own, never more than about a kilometre off. So is the slanted path: it starts about 10 km out over the Gulf, comes in at up to 30 degrees from vertical, and straightens out before the engines light."
+    },
+    "burn": {
+      "title": "The landing burn: 13, then 5, then 3",
+      "p1": "About 25 seconds before the catch, the booster lights its engines again for the landing burn. Its base holds 33 Raptor engines in three rings: 3 in the middle, 10 around them and 20 on the outside. The 13 inner ones light, and the booster brakes hard. Use the buttons below to watch the <strong>engine flame</strong> from the side, or the burning engines from below.",
+      "p2": "On Flight 5, the booster slowed from about 1,200 to about 250 km/h in about 6 seconds. It braked at up to about 5 g, then cut straight to 3 engines. This newer booster steps down twice, from 13 engines to 5, then to the 3 in the middle. Why give up all that thrust?",
+      "p3": "Because it has far more than it needs. Each engine pushes with about 250 t of thrust. SpaceX has not published what a booster weighs on the way home, but estimates put it at only about 200 to 344 t. So 13 engines push about 9 to 16 times its weight: right for braking hard, far too much for a gentle stop.",
+      "p4": "Try the engine buttons: even 3 engines at full power push about two to four times the booster's weight, so they run below full power. Fewer engines give finer control, and SpaceX says the 5 are there to fine-tune the path. The readouts give thrust in meganewtons (MN): one meganewton is about the weight of 100 t.",
+      "p5": "The inner 13 engines can swivel to steer, and the last 3 carry the booster sideways into the open arms. The <strong>force arrows</strong> show the engines and the air pushing up against the booster's weight. SpaceX's plan gives times for the burn and the catch, but not for each step, so the model picks its own. It lights the engines 26 seconds before the catch, as on Flight 5, then drops to 5 engines with 20 seconds to go and to 3 with 15 left. Which 5 stay lit is its choice too. To see what goes on inside one Raptor, open How a rocket engine works on this site."
+    },
+    "arms": {
+      "title": "Two arms on one carriage",
+      "p1": "The two <strong>catch arms</strong> hang from one <strong>carriage</strong>, which rides up and down rails on the front of the <strong>tower</strong>. A big winch, the kind used on drilling rigs, lifts the carriage on a steel rope. The arms are nicknamed chopsticks, and the whole tower Mechazilla.",
+      "p2": "Compared with the arms that caught the first boosters at Pad 1, these are about 10 m shorter and stiffer, so they can move faster and follow the rocket more closely. And where Pad 1's arms used hydraulics, these open and close with electric motors. SpaceX says the switch makes them faster and more reliable, with backups if a part fails.",
+      "p3": "On top of each arm runs a <strong>catch beam</strong>, the rail the rocket comes to rest on. Reports describe a sled on each beam and a pusher that slides out at each arm tip. Together they nudge the rocket into the centre between the arms.",
+      "p4": "The arms wait wide open while the booster slides in between them. They close only in the last few seconds, when the booster is down to walking pace, a few km/h. The tower checks itself first, too: on Flight 6 its automatic checks called off the catch, and the booster landed in the sea instead.",
+      "p5": "SpaceX has not published sizes for the arms, the fins or the catch points, so the model draws its own. Its arms are 26 m long, open 35 degrees and close in 2.5 seconds. The sideways slide of about 55 m into the arms is the model's too, as are the lighting and the simplified coast around the tower. In this chapter the tower fades, so you can see what moves."
+    },
+    "weight": {
+      "title": "Where the weight goes",
+      "p1": "Once the arms close, the booster hangs on two <strong>catch points</strong>, built into its <strong>grid fins</strong>. Seen from above, the three fins form a T: two face the arms, and the third points away from the tower. So two fins carry the whole weight. Older boosters hung on separate pins below their fins.",
+      "p2": "SpaceX made the new fins 50 percent larger and much stronger, and moved the parts that hold and turn them inside the main fuel tank. How much do those two fins carry? SpaceX has not said what the booster weighs when it comes home. Estimates run from about 200 t, nearly empty, to about 344 t with fuel left over. Shared between two points, that is roughly 100 to 175 t on each.",
+      "p3": "That is about one large blue whale hanging from each fin. Move the slider to try another mass for the booster. Each catch point takes half of it, and the readouts show that load in tonnes, as a force in meganewtons, and in blue whales.",
+      "p4": "These numbers are this page's estimate for a booster hanging still, not a measurement. The catch itself adds a short peak on top, which SpaceX has not published. For scale, the carriage can lift about 635 t, more than the empty booster and ship together. It was tested with bags of water in 2025.",
+      "p5": "The new catch points are designed to take this load, but they had not held a booster before Flight 16: Flight 15's booster never made it back to the tower. At Pad 1, the rails the booster landed on worked as shock absorbers, but how Pad 2 softens the stop is not public. In the model, the booster settles about 15 cm in under a second, then sways gently."
+    },
+    "ship": {
+      "title": "Catching the ship",
+      "p1": "The ship flies on into orbit and comes back much later. On Flight 15 it circled Earth about 14 times and was caught about 22 and a half hours after launch. On the timeline, those hours pass in a few seconds.",
+      "p2": "Plenty has to go right first. Through the hours in orbit, flight controllers check the ship's engines, power, radio links, computers, tanks and steering. It heads for the tower only if everything it needs for re-entry, the landing burn and the catch is healthy. If not, it can splash down in the Pacific near Hawaii or off Chile. Even late in the descent, it can still be sent into the Gulf instead.",
+      "p3": "About 21 and a half hours after launch, one engine fires for about 10 seconds. This deorbit burn bends the ship's path down into the air over the Pacific, thousands of kilometres from Starbase. It hits the air at about 27,000 km/h, belly first, so the black tiles of its <strong>heat shield</strong> take the heat. Its <strong>flaps</strong> then steer it over northern Mexico and southern Texas, out over the Gulf and back toward the tower. Near the end it falls belly first at about 340 km/h, like a skydiver lying flat.",
+      "p4": "About 18 seconds before the catch, the ship lights its three <strong>sea-level engines</strong>, the ones built for thick air, and flips upright as it folds its flaps in. Then it drops to two engines and moves in between the open arms. It slows to a near hover, and for the last moment only one engine is running. The arms close fast on two <strong>catch fittings</strong> just below the ship's front flaps. Only when it feels the arms does it shut its last engine down. Estimated the same way as for the booster, the load on each fitting is then roughly 43 to 66 t.",
+      "p5": "The model times each step by SpaceX's plan for Flight 16, and borrows its speeds from Flight 5's ship, which splashed down at sea. The ship's height at each moment, the length of the flip and when the arms start to close are the model's own choices. Flight 16 aims to catch both halves on one flight. SpaceX says that would be the first full recovery of an orbital rocket."
+    }
+  }
+}
