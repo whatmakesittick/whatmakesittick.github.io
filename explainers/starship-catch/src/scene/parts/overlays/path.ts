@@ -2,20 +2,19 @@ import { BufferGeometry, Float32BufferAttribute, Object3D, Points, PointsMateria
 import { Line2 } from 'three/addons/lines/Line2.js';
 import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
-import { clamp, lerp } from '@core/math';
+import { clamp } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
 import { VEHICLE_IDS } from '../../../ids';
 import type { AssemblyState, MomentId, Point, VehicleId } from '../../../ids';
-import { MOMENTS, RUN_STARTS, VEHICLE_HEIGHT, runAt } from '../../../model';
+import { MOMENTS, RUN_STARTS, VEHICLE_HEIGHT, runAt, tableAt } from '../../../model';
 import { THEME } from '../../../theme';
-import { vehicleAxisPoint } from '../../pose';
+import { vehicleCentre } from '../../pose';
 import { namedGroup, owned } from '../context';
 import type { PartContext } from '../context';
 
 const STEP_S = 0.1;
 const STEPS_PER_YIELD = 150;
 const XYZ = 3;
-const HALF = 0.5;
 const MIN_SPEED = 4;
 const LINE = { pixels: 2.5, dash: 8, gap: 5, opacity: 0.95, ahead: 0.35, reach: 600 } as const;
 const TICK_PIXELS = 9;
@@ -45,8 +44,7 @@ interface Track {
 }
 
 function centreAt(phase: number): Point {
-  const { vehicle } = runAt(phase);
-  return vehicleAxisPoint(vehicle, VEHICLE_HEIGHT[vehicle.id] * HALF);
+  return vehicleCentre(runAt(phase).vehicle);
 }
 
 function pathMaterial(context: PartContext): LineMaterial {
@@ -116,11 +114,6 @@ function ticks(context: PartContext, id: VehicleId, material: PointsMaterial): P
   return new Points(geometry, material);
 }
 
-function interpolate(values: readonly number[], at: number, stride: number, offset = 0): number {
-  const index = Math.min(Math.floor(at), values.length / stride - 2);
-  return lerp(values[index * stride + offset], values[(index + 1) * stride + offset], at - index);
-}
-
 export class TrackPath {
   readonly root = namedGroup('path');
   readonly anchor = new Object3D();
@@ -153,10 +146,10 @@ export class TrackPath {
     if (!this.root.visible || !track) return;
     const last = track.arcs.length - 1;
     const at = clamp((phase - RUN_STARTS[track.id]) / STEP_S, 0, last);
-    this.material.uniforms.split.value = interpolate(track.arcs, at, 1);
+    this.material.uniforms.split.value = tableAt(track.arcs, at);
     const lag = VEHICLE_HEIGHT[vehicle.id] / Math.max(vehicle.speed, MIN_SPEED) / STEP_S;
     const label = at - lag >= 0 ? at - lag : Math.min(at + lag, last);
-    const coordinate = (axis: number) => interpolate(track.positions, label, XYZ, axis);
+    const coordinate = (axis: number) => tableAt(track.positions, label, XYZ, axis);
     this.anchor.position.set(coordinate(0), coordinate(1), coordinate(2));
   }
 }

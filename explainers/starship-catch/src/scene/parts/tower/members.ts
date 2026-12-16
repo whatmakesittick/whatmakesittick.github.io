@@ -8,6 +8,7 @@ import {
   Vector3,
 } from 'three';
 import type { BufferGeometry, InstancedMesh, Material } from 'three';
+import { scatter } from '../scatter';
 import { instancedOf, merged } from '../context';
 import type { PartContext } from '../context';
 
@@ -15,11 +16,9 @@ export type Vec = readonly [number, number, number];
 
 const UP = new Vector3(0, 1, 0);
 const TUBE_SEGMENTS = 12;
-const HASH = { a: 12.9898, b: 43758.5453 } as const;
 
 function shade(index: number, jitter: number): number {
-  const noise = Math.sin(index * HASH.a) * HASH.b;
-  return 1 - jitter * (noise - Math.floor(noise));
+  return 1 - jitter * scatter(index);
 }
 
 export function unitBox(): BufferGeometry {

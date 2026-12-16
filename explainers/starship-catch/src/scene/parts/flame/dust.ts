@@ -3,6 +3,8 @@ import type { InstancedMesh } from 'three';
 import type { VehicleReading } from '../../../ids';
 import { lerp, smoothstep } from '@core/math';
 import { SUN, sunDirection } from '../../../theme';
+import { tableAt } from '../../../model/curve';
+import { scatter } from '../scatter';
 import { instancedOf } from '../context';
 import type { PartContext } from '../context';
 import { MOUNT_LOOK } from '../../constants';
@@ -52,11 +54,6 @@ function deckHeight(x: number, z: number): number {
   return MOUNT_LOOK.deckTop * (1 - smoothstep(beyond, 0, DUST.fallRun));
 }
 
-function seeded(index: number, salt: number): number {
-  const wave = Math.sin(index * 12.9898 + salt * 78.233) * 43758.5453;
-  return wave - Math.floor(wave);
-}
-
 interface PuffSpec {
   count: number;
   tone: string;
@@ -64,15 +61,15 @@ interface PuffSpec {
 }
 
 function seededPuff(key: number, spec: PuffSpec, kind?: Puff['kind']): Puff {
-  const angle = seeded(key, 1) * Math.PI * 2;
+  const angle = scatter(key, 1) * Math.PI * 2;
   return {
     kind,
     tone: new Color(spec.tone).multiplyScalar(DUST.lightShare),
-    life: lerp(spec.life[0], spec.life[1], seeded(key, 2)),
-    phase: seeded(key, 3),
+    life: lerp(spec.life[0], spec.life[1], scatter(key, 2)),
+    phase: scatter(key, 3),
     cos: Math.cos(angle),
     sin: Math.sin(angle),
-    scale: lerp(SCALE_JITTER[0], SCALE_JITTER[1], seeded(key, 4)),
+    scale: lerp(SCALE_JITTER[0], SCALE_JITTER[1], scatter(key, 4)),
   };
 }
 
@@ -102,6 +99,7 @@ export class Dust {
   private wisps = 0;
   private frost = -1;
   private rider: Jet | undefined;
+  private laidOut = NaN;
 
   constructor(context: PartContext, flow: Flow) {
     const geometry = new PlaneGeometry(1, 1);
@@ -128,6 +126,7 @@ export class Dust {
 
   setSources(jets: readonly Jet[], warm: number): void {
     let strongest = 0;
+    this.laidOut = NaN;
     this.sources.fill(0);
     jets.forEach(({ hit, strength }, index) => {
       write(this.sources, index * SOURCE_FIELDS, hit[0], hit[1], hit[2], strength);
@@ -149,17 +148,15 @@ export class Dust {
 
   layout(seconds: number): boolean {
     if (!this.mesh.visible) return false;
+    if (seconds === this.laidOut) return true;
+    this.laidOut = seconds;
     this.puffs.forEach((puff, index) => this.placePuff(puff, index, seconds));
     this.attributes.forEach((attribute) => (attribute.needsUpdate = true));
     return true;
   }
 
   private source(age: number, field: number): number {
-    const position = Math.min(age / DUST.lagStep, DUST.lags - 1);
-    const index = Math.min(Math.floor(position), DUST.lags - 2);
-    const from = this.sources[index * SOURCE_FIELDS + field];
-    const to = this.sources[(index + 1) * SOURCE_FIELDS + field];
-    return lerp(from, to, position - index);
+    return tableAt(this.sources, Math.min(age / DUST.lagStep, DUST.lags - 1), SOURCE_FIELDS, field);
   }
 
   private hide(offset: number): void {

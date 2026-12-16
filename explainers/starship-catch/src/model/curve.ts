@@ -1,3 +1,5 @@
+import { lerp } from '@core/math';
+
 export type Sample = readonly [time: number, value: number];
 
 export interface Curve {
@@ -68,4 +70,15 @@ export function monotoneCubic(samples: readonly Sample[]): Curve {
       );
     },
   };
+}
+
+export function tableAt(
+  values: ArrayLike<number>,
+  position: number,
+  stride = 1,
+  offset = 0,
+): number {
+  const index = Math.min(Math.floor(position), values.length / stride - 2);
+  const at = index * stride + offset;
+  return lerp(values[at], values[at + stride], position - index);
 }

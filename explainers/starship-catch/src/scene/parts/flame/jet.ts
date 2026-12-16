@@ -1,11 +1,9 @@
 import { clamp, smoothstep } from '@core/math';
 import type { AssemblyState, Point, VehicleId, VehicleReading } from '../../../ids';
 import { BOOSTER, SHIP } from '../../../model/layout';
-import { boosterTime, shipTime } from '../../../model/phases';
 import { vehicleReading } from '../../../model/run';
 import { BELL_EXIT_Y } from '../../constants';
-import { BOOSTER_ENGINE_POINTS, SHIP_ENGINE_POINTS, surfaceHeightAt } from '../../geometry/engines';
-import type { PlanPoint } from '../../geometry/engines';
+import { surfaceHeightAt } from '../../geometry/surface';
 import { vehicleAxisPoint } from '../../pose';
 import { DUST, FLAME } from './constants';
 
@@ -25,11 +23,6 @@ export interface Jet {
 
 const DOWNWARD = 0.3;
 const SHARE_POWER = 0.5;
-
-export const ENGINE_POINTS: Readonly<Record<VehicleId, readonly PlanPoint[]>> = {
-  booster: BOOSTER_ENGINE_POINTS,
-  ship: SHIP_ENGINE_POINTS,
-};
 
 export const EXIT_RADIUS: Readonly<Record<VehicleId, number>> = {
   booster: BOOSTER.nozzleExitRadius,
@@ -72,16 +65,14 @@ export function readJet(vehicle: VehicleReading): Jet {
   };
 }
 
-export function runTime(state: AssemblyState): number {
-  return state.run.vehicle.id === 'booster' ? boosterTime(state.phase) : shipTime(state.phase);
-}
-
-export function pastReadings(state: AssemblyState): VehicleReading[] {
-  const { vehicle, arms } = state.run;
-  const time = runTime(state);
-  return Array.from({ length: DUST.lags }, (_, index) =>
-    index === 0
-      ? vehicle
-      : vehicleReading(vehicle.id, time - index * DUST.lagStep, arms.beamTop, arms.sled),
-  );
+export function pastReadings(
+  { vehicle, arms }: AssemblyState['run'],
+  count: number,
+): VehicleReading[] {
+  const past = [vehicle];
+  for (let index = 1; index < count; index += 1) {
+    const time = vehicle.time - index * DUST.lagStep;
+    past.push(vehicleReading(vehicle.id, time, arms.beamTop, arms.sled));
+  }
+  return past;
 }

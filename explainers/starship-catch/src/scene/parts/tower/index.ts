@@ -26,8 +26,6 @@ const SIDES = [1, -1] as const;
 const PAD_ONE = { beamTop: 74, angle: toRadians(48), stretch: (ARMS.length + 10) / ARMS.length };
 const BLINK = { period: 2, on: 1 } as const;
 const TOWER_MIDDLE = new Vector3(TOWER.centre[0], TOWER.height / 2, TOWER.centre[2]);
-const FRONT = TOWER.frontX - TOWER.centre[0];
-const TOWER_LABEL_Y = 45;
 
 function padOne(
   context: PartContext,
@@ -123,12 +121,8 @@ export function* buildTower(context: PartContext): Steps<SceneUnit> {
     far: [lattice.far, ...pad.far],
   });
   unit.root.add(lattice.root, rig.carriage, launchMount, pad.root, guides.travel);
-  const [plus] = rig.pivots;
   const anchors: readonly [PartId, Object3D][] = [
-    ['tower', anchorAt(lattice.root, FRONT, TOWER_LABEL_Y, 0)],
     ['carriage', anchorAt(rig.carriage, ...CARRIAGE_LOOK.centre)],
-    ['arms', anchorAt(plus, ARMS.length / 2, -ARMS.depth / 2, 0)],
-    ['catchBeams', anchorAt(plus, -ARMS.hingeX - 3, 0, -ARMS.beamWidth / 2)],
     ['launchMount', anchorAt(launchMount, MOUNT_LOOK.deckHalf, MOUNT_LOOK.deckTop - 1.5, 0)],
   ];
   anchors.forEach(([id, anchor]) => unit.anchors.set(id, anchor));

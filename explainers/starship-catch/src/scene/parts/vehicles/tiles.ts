@@ -3,6 +3,7 @@ import { chainShaderPatch, glslFloat } from '@core/scene/shaderPatch';
 import { THEME } from '../../../theme';
 import type { MaterialGroup, PartContext } from '../context';
 import { owned } from '../context';
+import { inject } from '../inject';
 
 const TILE = {
   pitch: 0.3,
@@ -57,6 +58,14 @@ vec3 tileAt(vec3 at) {
 
 const VARYING = 'varying vec3 vTile;';
 
+const TILE_COLOUR = /* glsl */ `
+  vec3 tile = tileAt(vTile);
+  diffuseColor.rgb = mix(diffuseColor.rgb * tile.x, vec3(${f(TILE.spareGrey)}), tile.z);
+  diffuseColor.rgb *= mix(${f(TILE.grooveShade)}, 1.0, tile.y);`;
+
+const TILE_ROUGHNESS = /* glsl */ `
+  roughnessFactor = min(1.0, roughnessFactor + (1.0 - tile.y) * ${f(TILE.grooveRough)});`;
+
 export function tileMaterial(
   context: PartContext,
   group: MaterialGroup,
@@ -74,23 +83,11 @@ export function tileMaterial(
   });
   if (hull) material.defines = { TILE_HULL: '' };
   chainShaderPatch(material, hull ? 'tileHull' : 'tileFlap', (shader) => {
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\n${VARYING}`)
-      .replace('#include <begin_vertex>', `#include <begin_vertex>${VERTEX}`);
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>${FRAGMENT_HEAD}`)
-      .replace(
-        '#include <color_fragment>',
-        `#include <color_fragment>
-  vec3 tile = tileAt(vTile);
-  diffuseColor.rgb = mix(diffuseColor.rgb * tile.x, vec3(${f(TILE.spareGrey)}), tile.z);
-  diffuseColor.rgb *= mix(${f(TILE.grooveShade)}, 1.0, tile.y);`,
-      )
-      .replace(
-        '#include <roughnessmap_fragment>',
-        `#include <roughnessmap_fragment>
-  roughnessFactor = min(1.0, roughnessFactor + (1.0 - tile.y) * ${f(TILE.grooveRough)});`,
-      );
+    const vertex = inject(shader.vertexShader, '#include <common>', VARYING);
+    shader.vertexShader = inject(vertex, '#include <begin_vertex>', VERTEX);
+    let fragment = inject(shader.fragmentShader, '#include <common>', FRAGMENT_HEAD);
+    fragment = inject(fragment, '#include <color_fragment>', TILE_COLOUR);
+    shader.fragmentShader = inject(fragment, '#include <roughnessmap_fragment>', TILE_ROUGHNESS);
   });
   return owned(context, group, material);
 }

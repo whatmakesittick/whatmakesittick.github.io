@@ -5,7 +5,7 @@ import type { LabelLayer } from '@core/scene/labels';
 import type { LabelPolicy } from '@core/scene/presetBinder';
 import { BOOSTER_PART_IDS, SHIP_PART_IDS } from '../ids';
 import type { AssemblyState, PartId, VehicleId, VehicleReading } from '../ids';
-import { BOOSTER, SHIP, VEHICLE_HEIGHT } from '../model';
+import { VEHICLE_HEIGHT, VEHICLE_RADIUS } from '../model';
 import { vehicleAxisPoint } from './pose';
 
 const VEHICLE_PARTS: Readonly<Record<VehicleId, ReadonlySet<string>>> = {
@@ -18,10 +18,6 @@ const PHONE_STAGE_WIDTH_PX = 600;
 const LABEL_LIMIT = { phone: 3, desktop: 4 } as const;
 const HULL_SEGMENTS = 24;
 const SAME_PX = 1;
-const HULL_RADIUS: Readonly<Record<VehicleId, number>> = {
-  booster: BOOSTER.radius,
-  ship: SHIP.radius,
-};
 
 interface StageSize {
   width: number;
@@ -101,7 +97,10 @@ export class HullRoom {
     stage: StageSize,
   ): HullPoint | null {
     this.axis.set(...vehicleAxisPoint(vehicle, above));
-    this.edge.copy(this.axis).addScaledVector(this.right, HULL_RADIUS[vehicle.id]).project(camera);
+    this.edge
+      .copy(this.axis)
+      .addScaledVector(this.right, VEHICLE_RADIUS[vehicle.id])
+      .project(camera);
     this.axis.project(camera);
     if (this.axis.z > 1) return null;
     const half = { x: stage.width / 2, y: stage.height / 2 };

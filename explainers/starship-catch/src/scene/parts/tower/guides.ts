@@ -7,6 +7,7 @@ import { meshOf, merged, owned } from '../context';
 import type { PartContext } from '../context';
 import { Members, unitBox } from './members';
 import type { Rig } from './rig';
+import { inject } from '../inject';
 
 const DASH = { length: 1.1, gap: 0.8, size: 0.24, lift: 0.6 } as const;
 const ARROW = { radius: 0.07, head: 0.7, headRadius: 0.22, segments: 10 } as const;
@@ -15,10 +16,10 @@ const TRAVEL = { x: -15.4, z: 0, radius: 0.28, head: 2, headRadius: 0.9 } as con
 const ARCS_HIDDEN_WITHIN_M = 60;
 
 function hideNear(shader: { vertexShader: string }): void {
-  shader.vertexShader = shader.vertexShader.replace(
+  shader.vertexShader = inject(
+    shader.vertexShader,
     '#include <project_vertex>',
-    `#include <project_vertex>
-if (distance(cameraPosition, (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz) < ${ARCS_HIDDEN_WITHIN_M.toFixed(1)}) gl_Position = vec4(0.0, 0.0, 2.0, 1.0);`,
+    `if (distance(cameraPosition, (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz) < ${ARCS_HIDDEN_WITHIN_M.toFixed(1)}) gl_Position = vec4(0.0, 0.0, 2.0, 1.0);`,
   );
 }
 

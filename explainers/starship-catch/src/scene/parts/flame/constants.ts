@@ -58,7 +58,7 @@ export const WISPS = {
   tone: '#8f857b',
 } as const;
 
-export const AFTERGLOW = { seconds: 2.4, power: 1.6, scan: 0.02 } as const;
+export const AFTERGLOW = { seconds: 2.4, power: 1.6 } as const;
 
 export const IGNITION = { rise: 0.08, decay: 0.7, light: 2.5 } as const;
 

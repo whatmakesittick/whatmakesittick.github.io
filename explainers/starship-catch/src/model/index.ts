@@ -7,6 +7,7 @@ export * from './booster';
 export * from './ship';
 export * from './phases';
 export * from './engines';
+export * from './enginePoints';
 export * from './arms';
 export * from './clock';
 export * from './forces';

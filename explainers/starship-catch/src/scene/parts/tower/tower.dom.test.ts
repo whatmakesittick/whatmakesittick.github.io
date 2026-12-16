@@ -7,7 +7,6 @@ import type { SceneTextures } from '@core/scene/textures';
 import type { AssemblyState } from '../../../ids';
 import { ARMS, CATCH } from '../../../model/layout';
 import { runAt } from '../../../model/run';
-import { viewInfo } from '../context';
 import type { PartContext } from '../context';
 import { buildTower } from '.';
 
@@ -46,10 +45,8 @@ describe('tower unit', () => {
     return object;
   };
 
-  it('anchors its five parts', () => {
-    ['tower', 'carriage', 'arms', 'catchBeams', 'launchMount'].forEach((id) =>
-      expect(unit.anchors.has(id as never)).toBe(true),
-    );
+  it('anchors the parts without an edge of their own', () => {
+    ['carriage', 'launchMount'].forEach((id) => expect(unit.anchors.has(id as never)).toBe(true));
   });
 
   it('opens the arms before the catch and closes them on the beam', () => {
@@ -66,11 +63,11 @@ describe('tower unit', () => {
 
   it('draws still frames unless playing or swapping the far tower', () => {
     unit.setState(stateAt(HANG_PHASE, false, true));
-    expect(unit.update?.(FRAME, viewInfo(200, NEAR, 1, false))).toBe(false);
-    expect(unit.update?.(FRAME, viewInfo(20000, FAR, 1, false))).toBe(true);
-    expect(unit.update?.(FRAME, viewInfo(20000, FAR, 1, false))).toBe(false);
+    expect(unit.update?.(FRAME, { camera: NEAR, seconds: 1, playing: false })).toBe(false);
+    expect(unit.update?.(FRAME, { camera: FAR, seconds: 1, playing: false })).toBe(true);
+    expect(unit.update?.(FRAME, { camera: FAR, seconds: 1, playing: false })).toBe(false);
     unit.setState(stateAt(HANG_PHASE, true));
-    expect(unit.update?.(FRAME, viewInfo(200, NEAR, 1, false))).toBe(true);
+    expect(unit.update?.(FRAME, { camera: NEAR, seconds: 1, playing: false })).toBe(true);
     tracker.dispose();
   });
 });

@@ -1,4 +1,5 @@
 import { clamp } from '@core/math';
+import type { VehicleId } from '../ids';
 import { BOOSTER_STEPS } from './booster';
 import {
   BOOSTER_ENGINES,
@@ -9,9 +10,9 @@ import {
 } from './constants';
 import { SHIP_STEPS } from './ship';
 
-interface Burn {
-  on: number;
-  off: number;
+export interface Burn {
+  readonly on: number;
+  readonly off: number;
 }
 
 const CENTRE_COUNT = 3;
@@ -28,8 +29,6 @@ export const BOOSTER_ENGINE_SETS = {
   five: [...range(CENTRE_COUNT), ...KEPT_MIDDLE],
   three: range(CENTRE_COUNT),
 } as const;
-
-export const SHIP_ENGINE_SETS = { three: [0, 1, 2], two: [0, 1], one: [0] } as const;
 
 function boosterBurn(index: number): Burn | null {
   if (index < CENTRE_COUNT) return { on: BOOSTER_STEPS.relight, off: CATCH_TIME };
@@ -52,12 +51,21 @@ function throttle(burn: Burn | null, time: number): number {
   return rise * fall;
 }
 
+export const ENGINE_BURNS: Readonly<Record<VehicleId, readonly (Burn | null)[]>> = {
+  booster: range(BOOSTER_ENGINES).map(boosterBurn),
+  ship: range(SHIP_SEA_LEVEL_ENGINES).map(shipBurn),
+};
+
+function throttlesAt(vehicle: VehicleId, time: number): number[] {
+  return ENGINE_BURNS[vehicle].map((burn) => throttle(burn, time));
+}
+
 export function boosterThrottlesAt(time: number): number[] {
-  return range(BOOSTER_ENGINES).map((index) => throttle(boosterBurn(index), time));
+  return throttlesAt('booster', time);
 }
 
 export function shipThrottlesAt(time: number): number[] {
-  return range(SHIP_SEA_LEVEL_ENGINES).map((index) => throttle(shipBurn(index), time));
+  return throttlesAt('ship', time);
 }
 
 export function litCount(throttles: readonly number[]): number {

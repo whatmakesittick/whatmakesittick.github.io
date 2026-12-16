@@ -1,8 +1,6 @@
 import {
   BoxGeometry,
-  Color,
   CylinderGeometry,
-  Float32BufferAttribute,
   LatheGeometry,
   Matrix4,
   Quaternion,
@@ -16,7 +14,7 @@ import type { MaterialFinish } from '@core/scene/materials';
 import { SITE } from '../../../model/layout';
 import { Batch, instancedOf, materialOf, meshOf, merged, namedGroup } from '../context';
 import type { PartContext } from '../context';
-import { Members, unitBox, unitTube } from '../tower/members';
+import { Members, tinted, unitBox, unitTube } from '../tower/members';
 import type { Vec } from '../tower/members';
 import { weathered } from '../tower/weathering';
 import type { Weather } from '../tower/weathering';
@@ -125,14 +123,6 @@ function matrix(x: number, y: number, z: number, sx: number, sy: number, sz: num
 
 function placed(geometry: BufferGeometry, x: number, y: number, z: number): BufferGeometry {
   return geometry.translate(x, y, z);
-}
-
-function tinted(geometry: BufferGeometry, hex: string): BufferGeometry {
-  const { r, g, b } = new Color(hex);
-  const count = geometry.getAttribute('position').count;
-  const colours = Array.from({ length: count }, () => [r, g, b]).flat();
-  geometry.setAttribute('color', new Float32BufferAttribute(colours, 3));
-  return geometry;
 }
 
 function finished(context: PartContext, finish: MaterialFinish, weather: Weather) {

@@ -1,6 +1,7 @@
 import { Color, Vector4 } from 'three';
 import type { Material } from 'three';
 import { chainShaderPatch, glslFloat } from '@core/scene/shaderPatch';
+import { inject } from './inject';
 
 const DIGITS = 3;
 const REACH_M = { root: 13, tip: 22 } as const;
@@ -49,8 +50,7 @@ function body(gain: number): string {
 export function flameLit<M extends Material>(material: M, gain: number): M {
   return chainShaderPatch(material, `flameLight-${gain}`, (shader) => {
     Object.assign(shader.uniforms, FLAME_LIGHT);
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>${HEAD}`)
-      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>${body(gain)}`);
+    const fragment = inject(shader.fragmentShader, '#include <common>', HEAD);
+    shader.fragmentShader = inject(fragment, '#include <emissivemap_fragment>', body(gain));
   });
 }

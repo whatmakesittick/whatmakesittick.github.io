@@ -18,14 +18,13 @@ import {
   SHIP_PROFILE,
   VEHICLE_CATCH_HEIGHT,
   VEHICLE_HEIGHT,
-  boosterTime,
-  shipTime,
 } from '../../../model';
 import type { DescentProfile } from '../../../model';
 import { THEME } from '../../../theme';
-import { vehicleAxisPoint } from '../../pose';
+import { vehicleAxisPoint, vehicleCentre } from '../../pose';
 import { instancedOf, materialOf, namedGroup } from '../context';
 import type { PartContext } from '../context';
+import { inject } from '../inject';
 
 const SPAN_PER_WEIGHT = 0.2;
 const ARROW = { shaft: 0.5, head: 1.3, headLength: 4.5, segments: 16 } as const;
@@ -48,9 +47,9 @@ const UP = new Vector3(0, 1, 0);
 const DOWN = new Vector3(0, -1, 0);
 const SOUTH = new Vector3(0, 0, 1);
 
-const MOTION: Readonly<Record<VehicleId, [DescentProfile, (phase: number) => number]>> = {
-  booster: [BOOSTER_PROFILE, boosterTime],
-  ship: [SHIP_PROFILE, shipTime],
+const PROFILES: Readonly<Record<VehicleId, DescentProfile>> = {
+  booster: BOOSTER_PROFILE,
+  ship: SHIP_PROFILE,
 };
 
 const ARM_ARROW_SCALE = 0.15;
@@ -66,9 +65,10 @@ const CLEARANCE: Readonly<Record<VehicleId, number>> = {
 };
 
 function tintGlow(shader: { fragmentShader: string }): void {
-  shader.fragmentShader = shader.fragmentShader.replace(
+  shader.fragmentShader = inject(
+    shader.fragmentShader,
     '#include <emissivemap_fragment>',
-    '#include <emissivemap_fragment>\ntotalEmissiveRadiance *= vColor.rgb;',
+    'totalEmissiveRadiance *= vColor.rgb;',
   );
 }
 
@@ -133,16 +133,15 @@ export class ForceArrows {
 
   private layout(): void {
     if (!this.state) return;
-    const { phase, run, view } = this.state;
+    const { run, view } = this.state;
     const { vehicle, forces } = run;
     this.root.visible = view.forces && vehicle.visible;
     if (!this.root.visible) return;
     const height = VEHICLE_HEIGHT[vehicle.id];
     const unit = height / BOOSTER.height;
     const perWeight = SPAN_PER_WEIGHT * height;
-    const [profile, runTime] = MOTION[vehicle.id];
-    const angle = profile.angleAt(runTime(phase));
-    this.centre.set(...vehicleAxisPoint(vehicle, height * HALF));
+    const angle = PROFILES[vehicle.id].angleAt(vehicle.time);
+    this.centre.set(...vehicleCentre(vehicle));
     this.axis.set(-Math.sin(vehicle.tilt), Math.cos(vehicle.tilt), 0);
     this.air.set(Math.sin(angle), Math.cos(angle), 0);
     this.aimAtCamera();

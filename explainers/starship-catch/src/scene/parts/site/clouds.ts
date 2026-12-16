@@ -14,6 +14,7 @@ import type { Scheme } from '@core/theme';
 import { glslFloat } from '@core/scene/shaderPatch';
 import type { Point } from '../../../ids';
 import { SUN, THEME, sunDirection } from '../../../theme';
+import { scatter } from '../scatter';
 import { instancedOf, owned } from '../context';
 import type { PartContext } from '../context';
 
@@ -146,11 +147,6 @@ void main() {
 }
 `;
 
-function hash(index: number, salt: number): number {
-  const wave = Math.sin(index * 12.9898 + salt * 78.233) * 43758.5453;
-  return wave - Math.floor(wave);
-}
-
 interface Cloud {
   readonly at: Point;
   readonly size: readonly [number, number];
@@ -158,34 +154,38 @@ interface Cloud {
 }
 
 function heapAt(index: number): Point {
-  const x = lerp(FIELD.west, FIELD.east, hash(index, SALT.field));
-  const z = lerp(FIELD.north, FIELD.south, hash(index, SALT.field + SALT.z));
+  const x = lerp(FIELD.west, FIELD.east, scatter(index, SALT.field));
+  const z = lerp(FIELD.north, FIELD.south, scatter(index, SALT.field + SALT.z));
   const out = Math.max(1, FIELD.clear / Math.hypot(x, z));
-  return [x * out, lerp(FIELD.base[0], FIELD.base[1], hash(index, SALT.field + SALT.y)), z * out];
+  return [
+    x * out,
+    lerp(FIELD.base[0], FIELD.base[1], scatter(index, SALT.field + SALT.y)),
+    z * out,
+  ];
 }
 
 function heapPuffs(at: Point, heap: number): Cloud[] {
   const [x, y, z] = at;
   return Array.from({ length: HEAP.puffs }, (_, puff) => {
     const key = heap * HEAP.puffs + puff;
-    const lift = hash(key, SALT.y);
+    const lift = scatter(key, SALT.y);
     const radius =
-      lerp(HEAP.radius[0], HEAP.radius[1], hash(key, SALT.size)) * (1 - HEAP.tops * lift);
+      lerp(HEAP.radius[0], HEAP.radius[1], scatter(key, SALT.size)) * (1 - HEAP.tops * lift);
     const at: Point = [
-      x + (hash(key, SALT.x) - 0.5) * 2 * HEAP.spread,
+      x + (scatter(key, SALT.x) - 0.5) * 2 * HEAP.spread,
       y + lift * HEAP.rise + radius / 2,
-      z + (hash(key, SALT.z) - 0.5) * 2 * HEAP.spread,
+      z + (scatter(key, SALT.z) - 0.5) * 2 * HEAP.spread,
     ];
-    return { at, size: [radius, radius], look: [0, 0, hash(key, SALT.seed), OPACITY.heap] };
+    return { at, size: [radius, radius], look: [0, 0, scatter(key, SALT.seed), OPACITY.heap] };
   });
 }
 
 function streak(at: Point, index: number): Cloud {
-  const length = lerp(STREAK.length[0], STREAK.length[1], hash(index, SALT.size));
-  const width = lerp(STREAK.width[0], STREAK.width[1], hash(index, SALT.width));
-  const turn = STREAK.wind + (hash(index, SALT.turn) - 0.5) * STREAK.veer;
-  const opacity = lerp(OPACITY.streak[0], OPACITY.streak[1], hash(index, SALT.seed));
-  return { at, size: [length, width], look: [1, turn, hash(index, SALT.x), opacity] };
+  const length = lerp(STREAK.length[0], STREAK.length[1], scatter(index, SALT.size));
+  const width = lerp(STREAK.width[0], STREAK.width[1], scatter(index, SALT.width));
+  const turn = STREAK.wind + (scatter(index, SALT.turn) - 0.5) * STREAK.veer;
+  const opacity = lerp(OPACITY.streak[0], OPACITY.streak[1], scatter(index, SALT.seed));
+  return { at, size: [length, width], look: [1, turn, scatter(index, SALT.x), opacity] };
 }
 
 function material(): ShaderMaterial {

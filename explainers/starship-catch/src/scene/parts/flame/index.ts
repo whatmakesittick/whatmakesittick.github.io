@@ -9,14 +9,14 @@ import { FLAME_LIGHT } from '../flameLight';
 import type { PartContext, SceneUnit, ViewInfo } from '../context';
 import { DUST, FLAME, FLAME_COLOURS, IGNITION, LIGHTS, WORLD_LIGHT } from './constants';
 import { Dust } from './dust';
-import { pastReadings, readJet, runTime } from './jet';
+import { pastReadings, readJet } from './jet';
 import type { Jet } from './jet';
 import { value } from './materials';
 import type { Flow } from './materials';
 import { noiseTexture } from './noise';
 import { Plume } from './plume';
 import type { Fire } from './plume';
-import { flashAt, schedules } from './schedule';
+import { SCHEDULES, flashAt, raisesDust } from './schedule';
 import { Sheet } from './sheet';
 import { Vapour } from './vapour';
 
@@ -35,8 +35,7 @@ class Flame implements SceneUnit {
   private readonly dust: Dust;
   private readonly vapour: Vapour;
   private readonly lamps = { plume: light('plume'), impact: light('impact') };
-  private readonly schedules = schedules();
-  private readonly fire: Fire = { time: 0, schedule: this.schedules.booster, flash: 0, rate: 0 };
+  private readonly fire: Fire = { time: 0, schedule: SCHEDULES.booster, flash: 0, rate: 0 };
   private readonly base = new Vector3();
   private readonly toward = new Vector3();
   private readonly tones = {
@@ -64,12 +63,14 @@ class Flame implements SceneUnit {
 
   setState(state: AssemblyState): void {
     const { vehicle } = state.run;
-    const past = vehicle.visible ? pastReadings(state) : [vehicle];
+    const schedule = SCHEDULES[vehicle.id];
+    const count = raisesDust(schedule, vehicle.time) ? DUST.lags : 2;
+    const past = vehicle.visible ? pastReadings(state.run, count) : [vehicle];
     const jets = past.map(readJet);
     const [jet] = jets;
     const { fire } = this;
-    fire.time = runTime(state);
-    fire.schedule = this.schedules[vehicle.id];
+    fire.time = vehicle.time;
+    fire.schedule = schedule;
     fire.flash = flashAt(fire.schedule, fire.time);
     fire.rate = past.length > 1 ? (vehicle.tilt - past[1].tilt) / DUST.lagStep : 0;
     this.plume.setState(vehicle, jet, fire);

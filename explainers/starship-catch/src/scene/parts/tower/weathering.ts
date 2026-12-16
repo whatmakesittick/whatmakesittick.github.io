@@ -1,6 +1,7 @@
 import type { MeshStandardMaterial } from 'three';
 import { chainShaderPatch, glslFloat } from '@core/scene/shaderPatch';
 import { FLAME_GAIN, flameLit } from '../flameLight';
+import { before, inject } from '../inject';
 
 export interface Weather {
   readonly mottle: number;
@@ -147,19 +148,13 @@ export function weathered(material: MeshStandardMaterial, weather: Weather): Mes
   material.defines = { ...material.defines, ...defines };
   flameLit(material, weather.flame ?? FLAME_GAIN.paint);
   return chainShaderPatch(material, cacheName(weather), (shader) => {
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>${VERTEX_HEAD}`)
-      .replace('#include <begin_vertex>', `#include <begin_vertex>${VERTEX}`);
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>${FRAGMENT_HEAD}`)
-      .replace('#include <color_fragment>', `#include <color_fragment>${colorChunk(weather)}`)
-      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>${ROUGHNESS}`)
-      .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>${METALNESS}`)
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>${RIBS}`)
-      .replace(
-        '#include <opaque_fragment>',
-        `${NEUTRAL}
-#include <opaque_fragment>`,
-      );
+    const vertex = inject(shader.vertexShader, '#include <common>', VERTEX_HEAD);
+    shader.vertexShader = inject(vertex, '#include <begin_vertex>', VERTEX);
+    let fragment = inject(shader.fragmentShader, '#include <common>', FRAGMENT_HEAD);
+    fragment = inject(fragment, '#include <color_fragment>', colorChunk(weather));
+    fragment = inject(fragment, '#include <roughnessmap_fragment>', ROUGHNESS);
+    fragment = inject(fragment, '#include <metalnessmap_fragment>', METALNESS);
+    fragment = inject(fragment, '#include <normal_fragment_maps>', RIBS);
+    shader.fragmentShader = before(fragment, '#include <opaque_fragment>', NEUTRAL);
   });
 }

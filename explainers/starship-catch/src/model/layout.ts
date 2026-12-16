@@ -1,6 +1,6 @@
 import { toRadians } from '@core/math';
 import type { RegionSpec } from '@core/scene/regions';
-import type { Point, RegionId, VehicleId } from '../ids';
+import type { Point, VehicleId } from '../ids';
 
 export type PlanPoint = readonly [x: number, z: number];
 
@@ -30,7 +30,7 @@ export const ARMS = {
 
 export const CATCH = { boosterBeamTop: 90.5, shipBeamTop: 69.5 } as const;
 
-export const MOUNT = { deckTop: 20, ringDiameter: 10 } as const;
+export const MOUNT = { deckTop: 20 } as const;
 
 export const ENGINE_RINGS = [
   { count: 3, radius: 1.0 },
@@ -76,28 +76,21 @@ export const VEHICLE_HEIGHT: Readonly<Record<VehicleId, number>> = {
   ship: SHIP.height,
 };
 
+export const VEHICLE_RADIUS: Readonly<Record<VehicleId, number>> = {
+  booster: BOOSTER.radius,
+  ship: SHIP.radius,
+};
+
 export const SITE = {
   padHalf: 80,
   padOneTower: [-26, 0, -260] as Point,
   tankFarm: [-150, 0, -120] as Point,
-  beachX: 700,
   dunes: [620, 700] as const,
-  buildSiteX: -3000,
   groundRadius: 80000,
   siteTile: 3000,
 } as const;
 
-export const REGION_SPECS: Readonly<
-  Record<Exclude<RegionId, 'vehicle' | 'catchPoint'>, RegionSpec>
-> = {
-  site: { x: [-400, 900], y: [0, 160], z: [-400, 400] },
-  tower: { x: [-40, 60], y: [0, 180], z: [-32, 32] },
-  catchZone: { x: [-30, 70], y: [10, 200], z: [-40, 40] },
-};
-
-export function catchPointSpec(beamTop: number): RegionSpec {
-  return { x: [-5, 5], y: [beamTop - 5, beamTop + 9], z: [3, 11] };
-}
+export const SITE_BOUNDS: RegionSpec = { x: [-400, 900], y: [0, 160], z: [-400, 400] };
 
 export function armAngle(open: number): number {
   return open * ARMS.openAngle;

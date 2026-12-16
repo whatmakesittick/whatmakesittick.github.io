@@ -1,19 +1,17 @@
 import { BoxGeometry, CapsuleGeometry } from 'three';
 import type { BufferGeometry } from 'three';
-import { anchorAt } from '@core/scene/parts';
 import type { Steps } from '@core/scene/pacing';
 import { FULL_TURN, smoothstep } from '@core/math';
 import { BOOSTER } from '../../../model/layout';
-import { BOOSTER_STEPS } from '../../../model/booster';
-import { BOOSTER_ENGINE_SETS } from '../../../model/engines';
+import { BOOSTER_ENGINE_SETS, ENGINE_BURNS } from '../../../model/engines';
 import { BELL_EXIT_Y } from '../../constants';
-import { BOOSTER_ENGINE_POINTS } from '../../geometry/engines';
+import { ENGINE_POINTS } from '../../../model/enginePoints';
 import { Batch, namedGroup } from '../context';
 import { tinted } from '../tower/members';
 import type { PartContext } from '../context';
 import { buildBay } from './bay';
 import type { BaySpec, VehicleBody } from './bay';
-import { facets, hash, lathe, onRing, slab, wrapUv } from './shapes';
+import { facets, hash, lathe, slab, wrapUv } from './shapes';
 import type { Slab } from './shapes';
 import { MACHINED, PAD, finish, steel, toneMap } from './steel';
 import type { SteelMaps } from './steel';
@@ -22,7 +20,6 @@ const R = BOOSTER.radius;
 const SKIRT = 0.55;
 const WALL_GAP = 0.08;
 const SEGMENTS = 72;
-const CATCH_S = 0;
 const QUARTER = Math.PI / 2;
 const VENT = { bottom: 69.4, top: 71.5, inner: 4.28, ribs: 40, half: 0.1 } as const;
 const RIM = { inner: 4.32, depth: 0.5 } as const;
@@ -75,7 +72,6 @@ const FIN_FINISH = {
   roughness: 0.46,
   envMapIntensity: 1,
 } as const;
-const ANCHOR = { hull: Math.PI / 4, below: -1, padInset: 0.55 } as const;
 
 const BAY: BaySpec = {
   part: 'boosterEngines',
@@ -85,13 +81,9 @@ const BAY: BaySpec = {
     throat: 0.24,
     lift: BELL_EXIT_Y,
   },
-  points: BOOSTER_ENGINE_POINTS,
+  points: ENGINE_POINTS.booster,
   gimballed: BOOSTER_ENGINE_SETS.thirteen.length,
-  burns: [
-    { set: BOOSTER_ENGINE_SETS.three, off: CATCH_S },
-    { set: BOOSTER_ENGINE_SETS.five, off: BOOSTER_STEPS.three },
-    { set: BOOSTER_ENGINE_SETS.thirteen, off: BOOSTER_STEPS.five },
-  ],
+  burns: ENGINE_BURNS.booster,
   plate: BOOSTER.bellLength + 1,
   skirt: SKIRT,
   rings: [1.72, 3.08],
@@ -279,17 +271,9 @@ export function* buildBooster(context: PartContext, maps: SteelMaps): Steps<Vehi
   yield;
   const bay = yield* buildBay(context, BAY, R);
   root.add(bay.root);
-  const at = (radius: number, azimuth: number, y: number) =>
-    anchorAt(root, ...onRing(radius, azimuth, y).toArray());
   return {
     root,
-    anchors: [
-      ['booster', at(R, ANCHOR.hull, BOOSTER.height / 2)],
-      ['gridFins', at(R + BOOSTER.finSpan, QUARTER, BOOSTER.finHinge)],
-      ['boosterCatchPoints', at(catchBlock.outer - ANCHOR.padInset, QUARTER, BOOSTER.catchHeight)],
-      ['boosterEngines', anchorAt(bay.root, 0, ANCHOR.below, 0)],
-    ],
-    set: (vehicle, time) => bay.set(vehicle.throttles, time),
+    set: (vehicle) => bay.set(vehicle),
     lit: () => bay.lit(),
   };
 }

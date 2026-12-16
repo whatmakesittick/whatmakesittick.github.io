@@ -23,7 +23,6 @@ export interface PartContext {
 }
 
 export interface ViewInfo {
-  readonly cameraDistance: number;
   readonly camera: Vector3;
   readonly seconds: number;
   readonly playing: boolean;
@@ -112,17 +111,4 @@ export class Batch {
     this.pending.clear();
     return parent;
   }
-}
-
-export function emptyUnit(name: string): SceneUnit {
-  return { root: namedGroup(name), anchors: new Map(), setState: () => {} };
-}
-
-export function viewInfo(
-  cameraDistance: number,
-  camera: Vector3,
-  seconds: number,
-  playing: boolean,
-): ViewInfo {
-  return { cameraDistance, camera, seconds, playing };
 }

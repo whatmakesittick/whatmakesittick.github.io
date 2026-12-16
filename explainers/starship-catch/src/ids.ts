@@ -127,21 +127,6 @@ export const CAMERA_VIEW_IDS = [
 
 export type CameraView = (typeof CAMERA_VIEW_IDS)[number];
 
-export const REGION_IDS = ['site', 'tower', 'catchZone', 'catchPoint', 'vehicle'] as const;
-
-export type RegionId = (typeof REGION_IDS)[number];
-
-export const ANCHOR_IDS = [
-  'vehicle',
-  'engines',
-  'catchPoint',
-  'beam',
-  'towerTop',
-  'mount',
-] as const;
-
-export type AnchorId = (typeof ANCHOR_IDS)[number];
-
 export type Point = readonly [x: number, y: number, z: number];
 
 export interface ArmsReading {
@@ -166,6 +151,7 @@ export interface LoadReading {
 
 export interface VehicleReading {
   id: VehicleId;
+  time: number;
   visible: boolean;
   catchCentre: Point;
   tilt: number;
@@ -190,9 +176,6 @@ export interface RunReading {
 
 export interface ChaseTarget {
   position: Point;
-  heading: number;
-  pitch: number;
-  roll: number;
   span: number;
 }
 

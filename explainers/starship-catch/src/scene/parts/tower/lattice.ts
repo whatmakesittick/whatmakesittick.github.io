@@ -319,7 +319,7 @@ export class Lattice {
     batch.flush(this.near);
     this.ropes = ropes(context);
     this.near.add(this.ropes);
-    this.near.traverse((object) => this.ghostable(context, object));
+    this.findGhosts(context);
     this.map = farTexture(context);
     this.far = farBox(context, 'tower', this.map);
     this.light = obstructionLight(context);
@@ -336,14 +336,17 @@ export class Lattice {
     this.swaps.forEach(({ mesh, solid, ghost }) => (mesh.material = on ? ghost : solid));
   }
 
-  private ghostable(context: PartContext, object: unknown): void {
-    if (!(object instanceof Mesh)) return;
-    const solid = object.material as MeshStandardMaterial;
-    const finish = [FINISH.lattice, FINISH.column, FINISH.cladding, FINISH.bright].find(
-      (candidate) => paint(context, 'tower', candidate) === solid,
+  private findGhosts(context: PartContext): void {
+    const ghosts = new Map<unknown, MaterialFinish>(
+      [...GHOSTS].map(([finish, ghost]) => [paint(context, 'tower', finish), ghost]),
     );
-    const ghost = finish && GHOSTS.get(finish);
-    if (ghost) this.swaps.push({ mesh: object, solid, ghost: paint(context, 'tower', ghost) });
+    this.near.traverse((object) => {
+      if (!(object instanceof Mesh)) return;
+      const ghost = ghosts.get(object.material);
+      if (!ghost) return;
+      const solid = object.material as MeshStandardMaterial;
+      this.swaps.push({ mesh: object, solid, ghost: paint(context, 'tower', ghost) });
+    });
   }
 }
 

@@ -7,7 +7,6 @@ import { ResourceTracker } from '@core/scene/resources';
 import type { SceneTextures } from '@core/scene/textures';
 import type { AssemblyState, ViewOptions } from '../../../ids';
 import { runAt } from '../../../model';
-import { viewInfo } from '../context';
 import { buildOverlays } from '.';
 
 const FALLING_S = 20;
@@ -96,9 +95,11 @@ describe('overlays', () => {
   it('settles after the camera stops', () => {
     const overlays = build();
     overlays.setState(stateAt(FALLING_S));
-    overlays.update?.(1 / 60, viewInfo(600, CAMERA, 0, false));
-    expect(overlays.update?.(1 / 60, viewInfo(600, CAMERA, 1, false))).toBe(false);
+    overlays.update?.(1 / 60, { camera: CAMERA, seconds: 0, playing: false });
+    expect(overlays.update?.(1 / 60, { camera: CAMERA, seconds: 1, playing: false })).toBe(false);
     overlays.setState(stateAt(FALLING_S, { ...ALL_ON, forces: false }));
-    expect(overlays.update?.(1 / 60, viewInfo(600, new Vector3(1, 2, 3), 2, false))).toBe(false);
+    expect(
+      overlays.update?.(1 / 60, { camera: new Vector3(1, 2, 3), seconds: 2, playing: false }),
+    ).toBe(false);
   });
 });

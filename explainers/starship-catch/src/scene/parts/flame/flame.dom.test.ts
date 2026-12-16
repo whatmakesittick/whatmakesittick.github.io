@@ -8,7 +8,6 @@ import type { SceneTextures } from '@core/scene/textures';
 import type { AssemblyState } from '../../../ids';
 import { MOMENTS } from '../../../model/phases';
 import { runAt } from '../../../model/run';
-import { viewInfo } from '../context';
 import type { PartContext } from '../context';
 import { buildFlame } from '.';
 import { VAPOUR } from './constants';
@@ -66,7 +65,7 @@ describe('flame unit', () => {
   const unit = runNow(buildFlame(context));
   const camera = new Vector3(200, 100, 200);
   const step = (seconds: number, playing = true) =>
-    unit.update?.(FRAME, viewInfo(300, camera, seconds, playing));
+    unit.update?.(FRAME, { camera: camera, seconds: seconds, playing: playing });
 
   afterAll(() => tracker.dispose());
 

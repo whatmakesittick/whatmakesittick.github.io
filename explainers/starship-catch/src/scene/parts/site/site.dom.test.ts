@@ -8,7 +8,6 @@ import type { SceneTextures } from '@core/scene/textures';
 import type { AssemblyState } from '../../../ids';
 import { BOOSTER, CATCH, SITE } from '../../../model/layout';
 import { runAt } from '../../../model/run';
-import { viewInfo } from '../context';
 import type { PartContext } from '../context';
 import { poseShadows, shadowUniforms } from './shadows';
 import { buildSite } from '.';
@@ -90,11 +89,11 @@ describe('site unit', () => {
   it('hides the small details far away and rests otherwise', () => {
     unit.setState(stateAt(OPEN_PHASE));
     const details = unit.root.getObjectByName('details');
-    unit.update?.(FRAME, viewInfo(100, NEAR, OPEN_PHASE, false));
-    expect(unit.update?.(FRAME, viewInfo(100, NEAR, OPEN_PHASE, false))).toBe(false);
+    unit.update?.(FRAME, { camera: NEAR, seconds: OPEN_PHASE, playing: false });
+    expect(unit.update?.(FRAME, { camera: NEAR, seconds: OPEN_PHASE, playing: false })).toBe(false);
     expect(details?.visible).toBe(true);
-    expect(unit.update?.(FRAME, viewInfo(6000, FAR, OPEN_PHASE, false))).toBe(true);
+    expect(unit.update?.(FRAME, { camera: FAR, seconds: OPEN_PHASE, playing: false })).toBe(true);
     expect(details?.visible).toBe(false);
-    expect(unit.update?.(FRAME, viewInfo(6000, FAR, OPEN_PHASE, false))).toBe(false);
+    expect(unit.update?.(FRAME, { camera: FAR, seconds: OPEN_PHASE, playing: false })).toBe(false);
   });
 });

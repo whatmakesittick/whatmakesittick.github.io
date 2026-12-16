@@ -3,11 +3,11 @@ import { CameraViews } from '@core/scene/cameraViews';
 import { runPaced, yieldToMain } from '@core/scene/pacing';
 import type { SceneShell } from '@core/scene/shell';
 import { whenIdle } from '@core/scene/warmUp';
-import type { AssemblyState, CameraView, ChaseTarget, RegionId, VehicleReading } from '../ids';
+import type { AssemblyState, CameraView, ChaseTarget, VehicleReading } from '../ids';
 import { CATCH } from '../model';
 import { createAssembly } from './assembly';
 import type { Assembly } from './assembly';
-import { FOLLOWED_ANCHORS, cameraViews } from './cameraViews';
+import { cameraViews } from './cameraViews';
 import { chaseTargetAt } from './follow';
 import { GroundGuard } from './ground';
 import { useViewSides } from './partInfo';
@@ -22,7 +22,6 @@ export interface ViewFramer {
   frame(view: CameraView, animate: boolean, variant?: string): void;
 }
 
-const BOUNDS_REGION: RegionId = 'site';
 const FLOOR_Y = 0;
 const CUT_BEYOND_M = 600;
 const HULL_BACKDROP_VIEWS: ReadonlySet<CameraView> = new Set<CameraView>(['catchClose', 'bayLow']);
@@ -30,7 +29,7 @@ const HULL_BACKDROP_VIEWS: ReadonlySet<CameraView> = new Set<CameraView>(['catch
 export class StarshipCatchController {
   readonly views: ViewFramer;
   private readonly dependencies: StarshipCatchControllerDependencies;
-  private readonly cameraViews: CameraViews<CameraView, RegionId>;
+  private readonly cameraViews: CameraViews<CameraView, never>;
   private readonly specs = cameraViews({
     chase: () => this.chase,
     beamTop: () => (this.assembly ? this.beamTop : null),
@@ -55,9 +54,9 @@ export class StarshipCatchController {
     this.stopSizing = dependencies.viewport.onResize(({ width, height }) => {
       this.stage = { width, height };
     });
-    this.cameraViews = new CameraViews<CameraView, RegionId>(dependencies.rig, {
+    this.cameraViews = new CameraViews<CameraView, never>(dependencies.rig, {
       views: this.specs,
-      region: (id) => this.assembly?.region(id).clone() ?? null,
+      region: () => null,
       anchor: () => this.followedAnchor(),
     });
     this.views = { frame: (view, animate, variant) => this.frame(view, animate, variant) };
@@ -70,7 +69,9 @@ export class StarshipCatchController {
     await yieldToMain();
     if (generation !== this.generation) return;
     const invalidate = () => this.dependencies.invalidate();
-    const assembly = await runPaced(createAssembly({ materials, textures, invalidate }, state));
+    const camera = rig.camera.position;
+    const resources = { materials, textures, camera, invalidate };
+    const assembly = await runPaced(createAssembly(resources, state));
     if (generation !== this.generation) {
       assembly.dispose();
       return;
@@ -79,7 +80,7 @@ export class StarshipCatchController {
     this.setChase(state);
     scene.add(assembly.root);
     labels.attach(assembly.labelAnchors());
-    rig.setBounds(assembly.region(BOUNDS_REGION), FLOOR_Y);
+    rig.setBounds(assembly.bounds, FLOOR_Y);
     this.cancelWarmUp = whenIdle(() => assembly.warmUp?.((object) => this.compileHidden(object)));
   }
 
@@ -90,10 +91,8 @@ export class StarshipCatchController {
 
   update(deltaSeconds: number): boolean {
     this.ground.update();
-    const { camera, controls } = this.dependencies.rig;
-    const distance = camera.position.distanceTo(controls.target);
-    const moving = this.assembly?.update(deltaSeconds, distance) ?? false;
-    this.hullRoom.update(this.roomyVehicle(), camera, this.stage);
+    const moving = this.assembly?.update(deltaSeconds) ?? false;
+    this.hullRoom.update(this.roomyVehicle(), this.dependencies.rig.camera, this.stage);
     return moving;
   }
 
@@ -125,9 +124,8 @@ export class StarshipCatchController {
   }
 
   private followedAnchor(): Object3D | null {
-    const anchor = this.view ? FOLLOWED_ANCHORS[this.view] : undefined;
-    if (!anchor) return this.chaseAnchor;
-    return this.assembly?.anchor(anchor) ?? null;
+    const onBeam = this.view === 'catchClose';
+    return onBeam ? (this.assembly?.beam ?? null) : this.chaseAnchor;
   }
 
   private frame(view: CameraView, animate: boolean, variant?: string): void {

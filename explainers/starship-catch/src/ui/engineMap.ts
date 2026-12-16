@@ -1,13 +1,12 @@
 import { formatNumber } from '@core/format';
 import { t } from '@core/i18n';
-import { FULL_TURN } from '@core/math';
 import { html, setAttributes, setText, svg } from '@core/ui/dom';
 import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { watch, watchLocalized } from '@core/ui/subscribe';
 import { VEHICLE_IDS } from '../ids';
 import type { VehicleId, VehicleReading } from '../ids';
-import { BOOSTER, ENGINE_RINGS, SHIP } from '../model';
+import { BOOSTER, ENGINE_POINTS, SHIP } from '../model';
 import { liveReading } from '../state';
 import type { StarshipCatchStore } from '../state';
 import { THEME } from '../theme';
@@ -44,19 +43,16 @@ function round(value: number): number {
   return Math.round(value * COORDINATE_PRECISION) / COORDINATE_PRECISION;
 }
 
-function ring(count: number, radius: number): EngineSpot[] {
-  return Array.from({ length: count }, (_, index) => {
-    const azimuth = (index * FULL_TURN) / count;
-    return {
-      x: round(CENTRE + radius * SCALE * Math.cos(azimuth)),
-      y: round(CENTRE - radius * SCALE * Math.sin(azimuth)),
-    };
-  });
+function spots(vehicle: VehicleId): EngineSpot[] {
+  return ENGINE_POINTS[vehicle].map(([x, z]) => ({
+    x: round(CENTRE + x * SCALE),
+    y: round(CENTRE - z * SCALE),
+  }));
 }
 
 export const ENGINE_SPOTS: Readonly<Record<VehicleId, readonly EngineSpot[]>> = {
-  booster: ENGINE_RINGS.flatMap(({ count, radius }) => ring(count, radius)),
-  ship: ring(ENGINE_TOTALS.ship, SHIP.seaLevelRadius),
+  booster: spots('booster'),
+  ship: spots('ship'),
 };
 
 function bells(vehicle: VehicleId): SVGCircleElement[] {

@@ -12,7 +12,8 @@ import type { BufferGeometry, InstancedMesh, Material, Object3D } from 'three';
 import { smoothstep } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
 import type { PartId, VehicleReading } from '../../../ids';
-import type { PlanPoint } from '../../geometry/engines';
+import type { Burn } from '../../../model/engines';
+import type { PlanPoint } from '../../../model/layout';
 import { Batch, instancedOf, namedGroup, owned } from '../context';
 import type { PartContext } from '../context';
 import { facets, lathe, onRing, slab, strut } from './shapes';
@@ -26,17 +27,12 @@ export interface Bell {
   lift: number;
 }
 
-export interface Burn {
-  set: readonly number[];
-  off: number;
-}
-
 export interface BaySpec {
   part: PartId;
   bell: Bell;
   points: readonly PlanPoint[];
   gimballed: number;
-  burns: readonly Burn[];
+  burns: readonly (Burn | null)[];
   plate: number;
   skirt: number;
   rings: readonly number[];
@@ -46,14 +42,13 @@ export interface BaySpec {
 
 export interface VehicleBody {
   root: Object3D;
-  anchors: readonly (readonly [PartId, Object3D])[];
-  set(vehicle: VehicleReading, time: number): void;
+  set(vehicle: VehicleReading): void;
   lit(): boolean;
 }
 
 export interface Bay {
   root: Object3D;
-  set(throttles: readonly number[], time: number): void;
+  set(vehicle: VehicleReading): void;
   lit(): boolean;
 }
 
@@ -281,10 +276,6 @@ export function afterglow(time: number, off: number | null): number {
   return off === null || time < off ? 0 : smoothstep(time, off + AFTERGLOW_S, off);
 }
 
-export function offTime(burns: readonly Burn[], index: number): number | null {
-  return burns.find(({ set }) => set.includes(index))?.off ?? null;
-}
-
 function bellMesh(
   context: PartContext,
   material: Material,
@@ -318,18 +309,19 @@ export function* buildBay(context: PartContext, spec: BaySpec, radius: number): 
   batch.addWith(finish(context, spec.part, SHIELD_FINISH), shield(spec, wall));
   yield;
   batch.flush(root);
-  const offs = spec.points.map((_, index) => offTime(spec.burns, index));
+  const offs = spec.burns.map((burn) => burn?.off ?? null);
   let burning = false;
   return {
     root,
-    set(throttles, time) {
-      burning = false;
+    set({ throttles, time }) {
+      burning = throttles.some((throttle) => throttle > 0);
+      const after = offs.map((off) => afterglow(time, off));
+      glow.visible = burning || after.some((level) => level > 0);
+      if (!glow.visible) return;
       clock.value = time;
-      offs.forEach((off, index) => {
-        const throttle = throttles[index] ?? 0;
-        if (throttle > 0) burning = true;
-        glow.setColorAt(index, heat.setRGB(throttle, afterglow(time, off), 0));
-      });
+      after.forEach((level, index) =>
+        glow.setColorAt(index, heat.setRGB(throttles[index] ?? 0, level, 0)),
+      );
       if (glow.instanceColor) glow.instanceColor.needsUpdate = true;
     },
     lit: () => burning,

@@ -3,12 +3,12 @@ import { Vector3 } from 'three';
 import { frameBox } from '@core/scene/frameBox';
 import { toRadians } from '@core/math';
 import type { CameraDistance, FollowMode } from '@core/scene/camera';
-import type { CustomView, ViewSpec } from '@core/scene/cameraViews';
+import type { CustomView } from '@core/scene/cameraViews';
 import type { CameraPose } from '@core/scene/frameBox';
 import type { FramingSlopes } from '@core/scene/lens';
 import { regionFromSpec } from '@core/scene/regions';
 import type { RegionSpec } from '@core/scene/regions';
-import type { AnchorId, CameraView, ChaseTarget, RegionId } from '../ids';
+import type { CameraView, ChaseTarget } from '../ids';
 import { liftAboveGround } from './ground';
 
 export type ChaseSource = () => ChaseTarget | null;
@@ -81,10 +81,6 @@ export const FIXED_VIEWS: Readonly<Record<FixedView, FixedSpec>> = {
   },
 };
 
-export const FOLLOWED_ANCHORS: Readonly<Partial<Record<CameraView, AnchorId>>> = {
-  catchClose: 'beam',
-};
-
 export function viewDirection({ bearing, elevation }: Heading): Vector3 {
   const level = Math.cos(elevation);
   return new Vector3(level * Math.cos(bearing), Math.sin(elevation), level * Math.sin(bearing));
@@ -133,15 +129,12 @@ function fixedView(beamTop: HeightSource, view: FixedView): CustomView {
       const top = beamTop();
       return top === null ? null : fixedPose(spec, slopes, top);
     },
-    follow: FOLLOWED_ANCHORS[view] ? FOLLOW_MODE : undefined,
+    follow: spec.onBeam ? FOLLOW_MODE : undefined,
     distance: VIEW_DISTANCE[view],
   };
 }
 
-export function cameraViews({
-  chase,
-  beamTop,
-}: ViewSources): Record<CameraView, ViewSpec<RegionId>> {
+export function cameraViews({ chase, beamTop }: ViewSources): Record<CameraView, CustomView> {
   return {
     towerWide: fixedView(beamTop, 'towerWide'),
     armsWide: fixedView(beamTop, 'armsWide'),

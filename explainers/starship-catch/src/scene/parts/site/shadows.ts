@@ -3,12 +3,11 @@ import { smoothstep } from '@core/math';
 import type { AssemblyState, Point } from '../../../ids';
 import {
   ARMS,
-  BOOSTER,
   CARRIAGE,
-  SHIP,
   SITE,
   TOWER,
   VEHICLE_HEIGHT,
+  VEHICLE_RADIUS,
   armAngle,
 } from '../../../model/layout';
 import { MOUNT_LOOK } from '../../constants';
@@ -29,7 +28,6 @@ const CLAD = { back: 13, side: 15, cover: 0.9 } as const;
 const TABLE_COVER = 1;
 const TRUSS_COVER = 0.85;
 const VEHICLE_FADE = [300, 150] as const;
-const RADIUS = { booster: BOOSTER.radius, ship: SHIP.radius } as const;
 
 interface Panel {
   origin: readonly [x: number, z: number];
@@ -153,6 +151,8 @@ export interface ShadowUniforms {
 
 export function shadowUniforms(): ShadowUniforms {
   const panels = Array.from({ length: PANEL_COUNT * VECTORS_PER_PANEL }, () => new Vector4());
+  pack(MAIN, panels, 0);
+  pack(PAD_ONE, panels, MAIN_COUNT);
   return {
     uPanels: { value: panels },
     uCapA: { value: new Vector3() },
@@ -161,9 +161,9 @@ export function shadowUniforms(): ShadowUniforms {
   };
 }
 
-function pack(panels: readonly Panel[], into: Vector4[]): void {
+function pack(panels: readonly Panel[], into: Vector4[], from: number): void {
   panels.forEach(({ origin, along, length, bottom, top, kind, clad, cover }, index) => {
-    const at = index * VECTORS_PER_PANEL;
+    const at = (from + index) * VECTORS_PER_PANEL;
     into[at].set(origin[0], origin[1], along[0], along[1]);
     into[at + 1].set(length, bottom, top, kind);
     into[at + 2].set(clad, cover, 0, 0);
@@ -176,9 +176,9 @@ export function vehicleShadowFade(base: Point, visible: boolean): number {
 
 export function poseShadows(uniforms: ShadowUniforms, { run }: AssemblyState): void {
   const { vehicle, arms } = run;
-  pack([...MAIN, ...moving(arms.beamTop, arms.open), ...PAD_ONE], uniforms.uPanels.value);
+  pack(moving(arms.beamTop, arms.open), uniforms.uPanels.value, MAIN.length);
   const base = vehicleAxisPoint(vehicle, 0);
   uniforms.uCapA.value.set(...base);
   uniforms.uCapB.value.set(...vehicleAxisPoint(vehicle, VEHICLE_HEIGHT[vehicle.id]));
-  uniforms.uCap.value.set(RADIUS[vehicle.id], vehicleShadowFade(base, vehicle.visible));
+  uniforms.uCap.value.set(VEHICLE_RADIUS[vehicle.id], vehicleShadowFade(base, vehicle.visible));
 }

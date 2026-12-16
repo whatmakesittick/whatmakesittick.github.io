@@ -5,7 +5,6 @@ export const SHIP_SEA_LEVEL_ENGINES = 3;
 export const LANDING_MASS_T = { low: 200, mid: 270, high: 344 } as const;
 export const BOOSTER_LOAD_T = { low: 100, high: 175 } as const;
 export const SHIP_LOAD_T = { low: 43, high: 66 } as const;
-export const ARM_LIFT_T = 635;
 export const BLUE_WHALE_T = 150;
 export const BOOSTER_CATCH_CLOCK_S = 389;
 export const SHIP_CATCH_CLOCK_S = 81129;

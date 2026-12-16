@@ -23,31 +23,6 @@ export const RUN_STARTS: Readonly<Record<VehicleId, number>> = {
 const booster = (time: number) => BOOSTER_CATCH_S + time;
 const ship = (time: number) => SHIP_CATCH_S + time;
 
-const PHASE_STARTS: Readonly<Record<PhaseId, number>> = {
-  fall: 0,
-  brake: booster(BOOSTER_STEPS.relight),
-  trim: booster(BOOSTER_STEPS.five),
-  steer: booster(BOOSTER_STEPS.three),
-  close: booster(ARM_CLOSE_START_S),
-  hang: BOOSTER_CATCH_S,
-  orbit: ORBIT.start,
-  bellyFlop: ORBIT_END_S,
-  flip: ship(SHIP_STEPS.burn),
-  approach: ship(SHIP_STEPS.two),
-  shipClose: ship(ARM_CLOSE_START_S),
-  shipHang: SHIP_CATCH_S,
-};
-
-export const PHASE_RANGES = Object.fromEntries(
-  PHASE_IDS.map((id, index) => [
-    id,
-    {
-      start: PHASE_STARTS[id],
-      end: index < PHASE_IDS.length - 1 ? PHASE_STARTS[PHASE_IDS[index + 1]] : CYCLE_SECONDS,
-    },
-  ]),
-) as Readonly<Record<PhaseId, PhaseRange>>;
-
 export const MOMENTS: Readonly<Record<MomentId, number>> = {
   relight: booster(BOOSTER_STEPS.relight),
   fiveEngines: booster(BOOSTER_STEPS.five),
@@ -60,6 +35,31 @@ export const MOMENTS: Readonly<Record<MomentId, number>> = {
   shipArmsClose: ship(ARM_CLOSE_START_S),
   shipCaught: SHIP_CATCH_S,
 };
+
+const PHASE_STARTS: Readonly<Record<PhaseId, number>> = {
+  fall: 0,
+  brake: MOMENTS.relight,
+  trim: MOMENTS.fiveEngines,
+  steer: MOMENTS.threeEngines,
+  close: MOMENTS.armsClose,
+  hang: MOMENTS.caught,
+  orbit: ORBIT.start,
+  bellyFlop: ORBIT_END_S,
+  flip: ship(SHIP_STEPS.burn),
+  approach: MOMENTS.twoEngines,
+  shipClose: MOMENTS.shipArmsClose,
+  shipHang: MOMENTS.shipCaught,
+};
+
+export const PHASE_RANGES = Object.fromEntries(
+  PHASE_IDS.map((id, index) => [
+    id,
+    {
+      start: PHASE_STARTS[id],
+      end: index < PHASE_IDS.length - 1 ? PHASE_STARTS[PHASE_IDS[index + 1]] : CYCLE_SECONDS,
+    },
+  ]),
+) as Readonly<Record<PhaseId, PhaseRange>>;
 
 export function boosterTime(phase: number): number {
   return phase - BOOSTER_CATCH_S;

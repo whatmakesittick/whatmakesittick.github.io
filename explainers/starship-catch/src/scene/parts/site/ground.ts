@@ -17,6 +17,7 @@ import { WARPS } from './plan';
 import type { GroundId, PaintId, Warp } from './plan';
 import { LATTICE, PANEL_COUNT, PANEL_KIND, SHADOW_GROUPS } from './shadows';
 import type { ShadowUniforms } from './shadows';
+import { before, inject } from '../inject';
 
 const RIM = { side: 16, rings: 24 } as const;
 const CORNERS = [
@@ -281,15 +282,6 @@ air = max(air, smoothstep(${f(LOOK.rimFrom)}, ${f(LOOK.rimTo)}, length(vSite.xz)
 float airHigh = smoothstep(${f(SEA_HAZE.high[0])}, ${f(SEA_HAZE.high[1])}, cameraPosition.y);
 gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(uHaze, uSeaHaze, airHigh), air);
 `;
-
-function inject(source: string, anchor: string, addition: string, replace = false): string {
-  if (!source.includes(anchor)) throw new Error(`shader anchor missing: ${anchor}`);
-  return source.replace(anchor, replace ? addition : `${anchor}\n${addition}`);
-}
-
-function before(source: string, anchor: string, addition: string): string {
-  return inject(source, anchor, `${addition}\n${anchor}`, true);
-}
 
 function patchGround(shader: WebGLProgramParametersWithUniforms, shadows: boolean): void {
   let vertex = inject(shader.vertexShader, '#include <common>', VERTEX_HEAD);

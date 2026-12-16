@@ -1,7 +1,6 @@
-import { lerp, smoothstep } from '@core/math';
-import type { Point, RunReading, VehicleId, VehicleReading } from '../ids';
+import type { ArmsReading, Point, RunReading, VehicleId, VehicleReading } from '../ids';
 import { armsAt } from './arms';
-import { BOOSTER_DESCENT, BOOSTER_RUN, boosterSpeedAt, boosterTiltAt } from './booster';
+import { BOOSTER_DESCENT, boosterSpeedAt, boosterTiltAt } from './booster';
 import { clockAt } from './clock';
 import { SHIP_CATCH_CLOCK_S } from './constants';
 import type { Descent } from './descent';
@@ -9,7 +8,7 @@ import { boosterThrottlesAt, litCount, shipThrottlesAt } from './engines';
 import { forcesAt } from './forces';
 import { CATCH } from './layout';
 import { loadAt } from './load';
-import { ORBIT, boosterTime, inOrbit, orbitShare, phaseAt, shipTime } from './phases';
+import { ORBIT, boosterTime, inOrbit, phaseAt, shipTime } from './phases';
 import { SHIP_DESCENT, SHIP_RUN, flapsAt, shipSpeedAt, shipTiltAt } from './ship';
 
 interface Motion {
@@ -52,6 +51,7 @@ export function vehicleReading(
   const throttles = motion.throttlesAt(time);
   return {
     id,
+    time,
     visible: true,
     catchCentre: catchCentre(motion, time, beamTop, sled),
     tilt: motion.tiltAt(time),
@@ -65,37 +65,25 @@ export function vehicleReading(
   };
 }
 
-const BOOSTER_HANG = vehicleReading('booster', BOOSTER_RUN.end, CATCH.boosterBeamTop);
 const SHIP_START = vehicleReading('ship', SHIP_RUN.start, CATCH.shipBeamTop);
 
-function orbitVehicle(phase: number, clock: number): VehicleReading {
-  const share = smoothstep(orbitShare(phase), 0, 1);
-  const [fromX, fromY] = BOOSTER_HANG.catchCentre;
-  const [toX, toY] = SHIP_START.catchCentre;
-  return {
-    ...SHIP_START,
-    visible: false,
-    catchCentre: [lerp(fromX, toX, share), lerp(fromY, toY, share), 0],
-    timeToCatch: SHIP_CATCH_CLOCK_S - clock,
-  };
-}
-
-function currentVehicle(phase: number, clock: number): VehicleReading {
-  const arms = armsAt(phase);
+function currentVehicle(phase: number, clock: number, arms: ArmsReading): VehicleReading {
   if (phase < ORBIT.start)
     return vehicleReading('booster', boosterTime(phase), arms.beamTop, arms.sled);
-  if (inOrbit(phase)) return orbitVehicle(phase, clock);
+  if (inOrbit(phase))
+    return { ...SHIP_START, visible: false, timeToCatch: SHIP_CATCH_CLOCK_S - clock };
   return vehicleReading('ship', shipTime(phase), arms.beamTop, arms.sled);
 }
 
 export function runAt(phase: number): RunReading {
   const clock = clockAt(phase);
+  const arms = armsAt(phase);
   return {
     phase: phaseAt(phase),
     clock,
     inOrbit: inOrbit(phase),
-    vehicle: currentVehicle(phase, clock),
-    arms: armsAt(phase),
+    vehicle: currentVehicle(phase, clock, arms),
+    arms,
     forces: forcesAt(phase),
     load: loadAt(phase),
   };
