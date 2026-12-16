@@ -51,6 +51,7 @@ const RUN_X: Span = [-150, 450];
 const MAX_TRIES = 40;
 const SINK = 0.25;
 const ROCK_SINK = 0.5;
+const CLIFF_REST_M = 0.4;
 const CLEARANCE = 2;
 const SEEDS = { rocks: 7, trees: 19 } as const;
 
@@ -187,8 +188,12 @@ function treeAt(x: number, o: number, zone: Zone, random: Random): TreeSpot {
   };
 }
 
+function hangsOnCliff({ x, y, z }: RockSpot): boolean {
+  return z < riverCentreZ(x) && y > WATER_Y + CLIFF_REST_M;
+}
+
 export function rockSpots(): RockSpot[] {
-  return scatter(ROCK_ZONES, SEEDS.rocks, rockAt);
+  return scatter(ROCK_ZONES, SEEDS.rocks, rockAt).filter((rock) => !hangsOnCliff(rock));
 }
 
 export function wetRocks(): RockSpot[] {
