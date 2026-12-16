@@ -118,7 +118,7 @@ void main() {
   float dip = sqrt(height * (2.0 * ${f(AIR.earth)} + height)) / (${f(AIR.earth)} + height);
   float up = d.y + dip;
   float lift = max(up, 0.0);
-  float sunward = pow(dot(normalize(d.xz + 1e-5), normalize(uSun.xz)) * 0.5 + 0.5, ${f(look.sunward)});
+  float sunward = pow(max(dot(normalize(d.xz + 1e-5), normalize(uSun.xz)) * 0.5 + 0.5, 0.0), ${f(look.sunward)});
   float toward = max(dot(d, uSun), 0.0);
   vec3 zenith = mix(uZenith * ${f(look.deep)}, uZenith, thin);
   vec3 horizon = mix(uHorizon, uTint * ${f(look.gold)}, sunward);
