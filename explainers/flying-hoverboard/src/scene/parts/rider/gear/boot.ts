@@ -1,7 +1,6 @@
 import { BufferAttribute, Color, Group, Matrix4, Quaternion, Vector3 } from 'three';
 import type { BufferGeometry, Mesh } from 'three';
 import type { Side } from '@core/figure/retarget';
-import { computeNormals } from '@core/figure/normals';
 import { clamp, lerp, smoothstep } from '@core/math';
 import { KIT } from '../finishes';
 import { ankleFollow } from '../garments/trousers';
@@ -193,9 +192,9 @@ export class Boot {
   readonly group = new Group();
   private readonly side: Side;
   private readonly rest: Float32Array;
+  private readonly restNormals: Float32Array;
   private readonly follow: Float32Array;
   private readonly geometry: BufferGeometry;
-  private readonly indices: Uint16Array;
   private readonly ankle: Vector3;
   private readonly toLocal = new Matrix4();
   private readonly shin = new Vector3();
@@ -215,8 +214,9 @@ export class Boot {
     const rings = upperRings(last, this.ankle);
     this.geometry = loftGeometry(rings, false);
     trimUpper(this.geometry, rings);
-    this.indices = this.geometry.index?.array as Uint16Array;
+    this.geometry.computeVertexNormals();
     this.rest = (this.geometry.getAttribute('position').array as Float32Array).slice();
+    this.restNormals = (this.geometry.getAttribute('normal').array as Float32Array).slice();
     this.follow = Float32Array.from(rings, (ring) => ankleFollow(ring.y - this.ankle.y));
     meshes.upper(this.geometry, this.group);
     const sole = loftGeometry(soleRings(last), true);
@@ -234,7 +234,8 @@ export class Boot {
     const position = this.geometry.getAttribute('position');
     const normal = this.geometry.getAttribute('normal');
     const positions = position.array as Float32Array;
-    const { rest, ankle, point } = this;
+    const normals = normal.array as Float32Array;
+    const { rest, restNormals, ankle, point } = this;
     for (let v = 0; v < rest.length / AXES; v++) {
       const follow = this.follow[Math.floor(v / SEGMENTS)];
       const at = v * AXES;
@@ -242,10 +243,11 @@ export class Boot {
       point.fromArray(rest, at).sub(ankle).applyQuaternion(this.turn).add(ankle);
       for (let a = 0; a < AXES; a++)
         positions[at + a] = lerp(rest[at + a], point.getComponent(a), follow);
+      point.fromArray(restNormals, at).applyQuaternion(this.turn);
+      for (let a = 0; a < AXES; a++)
+        normals[at + a] = lerp(restNormals[at + a], point.getComponent(a), follow);
     }
-    computeNormals(positions, this.indices, normal.array as Float32Array);
     position.needsUpdate = true;
     normal.needsUpdate = true;
-    this.geometry.computeBoundingSphere();
   }
 }

@@ -2,13 +2,13 @@ import { BufferAttribute, BufferGeometry, Vector3 } from 'three';
 import type { Figure } from '@core/figure';
 import { MATRIX, multiplyInto } from '@core/figure/matrix';
 import { computeNormals } from '@core/figure/normals';
+import { FULL_TURN } from '@core/math';
 import { AXES } from '../stance/measure';
 
 const TRIANGLE = 3;
 const STRIDE = MATRIX + AXES;
 const WELD_DIGITS = 5;
 const BINS = { rowM: 0.015, columns: 40 } as const;
-const FULL_TURN = Math.PI * 2;
 const SPREAD_PASSES = 2;
 
 export const BODY = { normal: 3, anchor: 6, extras: 9 } as const;
@@ -417,11 +417,13 @@ export class ShellSkin {
   readonly normals: Float32Array;
   readonly indices: Uint16Array;
   private readonly rest: Float32Array;
+  private readonly restNormals: Float32Array;
   private readonly joints: Uint8Array;
   private readonly weights: Float32Array;
   private readonly figureJoints: readonly number[];
   private readonly transforms: Float64Array;
   private readonly inverse: Float64Array;
+  private readonly blend = new Float64Array(STRIDE);
   private readonly figure: Figure;
 
   constructor(figure: Figure, patch: Patch, joints: readonly number[], weightsAt: number) {
@@ -450,31 +452,38 @@ export class ShellSkin {
         this.weights[v * MAX_INFLUENCES + i] = w(k) / total;
       });
     }
+    this.restNormals = patchNormals(patch);
   }
 
   update(): void {
     this.solveTransforms();
     for (let k = 0; k < this.figureJoints.length; k++)
       composeInto(this.transforms, this.inverse, k * STRIDE);
-    const { rest, positions, joints, weights, transforms: m } = this;
+    const { rest, restNormals, positions, normals, joints, weights, transforms: m } = this;
+    const blend = this.blend;
     for (let v = 0; v < rest.length / AXES; v++) {
-      const x = rest[v * AXES];
-      const y = rest[v * AXES + 1];
-      const z = rest[v * AXES + 2];
-      let ox = 0;
-      let oy = 0;
-      let oz = 0;
-      for (let i = v * MAX_INFLUENCES; i < (v + 1) * MAX_INFLUENCES; i++) {
-        const w = weights[i];
-        if (w === 0) continue;
-        const at = joints[i] * STRIDE;
-        ox += w * (m[at] * x + m[at + 1] * y + m[at + 2] * z + m[at + MATRIX]);
-        oy += w * (m[at + 3] * x + m[at + 4] * y + m[at + 5] * z + m[at + MATRIX + 1]);
-        oz += w * (m[at + 6] * x + m[at + 7] * y + m[at + 8] * z + m[at + MATRIX + 2]);
+      const first = v * MAX_INFLUENCES;
+      const lead = joints[first] * STRIDE;
+      let from = m;
+      let at = lead;
+      if (weights[first + 1] > 0) {
+        for (let k = 0; k < STRIDE; k++) blend[k] = weights[first] * m[lead + k];
+        for (let i = first + 1; i < first + MAX_INFLUENCES && weights[i] > 0; i++) {
+          const other = joints[i] * STRIDE;
+          for (let k = 0; k < STRIDE; k++) blend[k] += weights[i] * m[other + k];
+        }
+        from = blend;
+        at = 0;
       }
-      positions[v * AXES] = ox;
-      positions[v * AXES + 1] = oy;
-      positions[v * AXES + 2] = oz;
+      const i = v * AXES;
+      const [x, y, z] = [rest[i], rest[i + 1], rest[i + 2]];
+      const [u, n, p] = [restNormals[i], restNormals[i + 1], restNormals[i + 2]];
+      for (let r = 0; r < AXES; r++) {
+        const row = at + r * AXES;
+        positions[i + r] =
+          from[row] * x + from[row + 1] * y + from[row + 2] * z + from[at + MATRIX + r];
+        normals[i + r] = from[row] * u + from[row + 1] * n + from[row + 2] * p;
+      }
     }
   }
 
@@ -513,9 +522,7 @@ export class ShellMesh {
 
   update(): void {
     this.skin.update();
-    computeNormals(this.skin.positions, this.skin.indices, this.skin.normals);
     this.geometry.getAttribute('position').needsUpdate = true;
     this.geometry.getAttribute('normal').needsUpdate = true;
-    this.geometry.computeBoundingSphere();
   }
 }

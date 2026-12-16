@@ -2,7 +2,7 @@ import { BufferAttribute, Vector3 } from 'three';
 import type { Figure } from '@core/figure';
 import { along } from '@core/figure/body/hems';
 import type { RestFrame } from '@core/figure/body/restFrame';
-import { smoothstep } from '@core/math';
+import { FULL_TURN, smoothstep } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
 import { AXES } from '../stance/measure';
 import { JACKET } from './cut';
@@ -32,7 +32,6 @@ import { JACKET_PAINT } from './jacketShader';
 
 const R = { ...BODY, field: 9, arm: 10, neck: 11, weights: 12 } as const;
 const PAINT_CHANNELS = 4;
-const FULL_TURN = Math.PI * 2;
 const NECK_JOINTS = /^c_(head|jaw|teeth|tongue)|_eye/;
 const LEG_JOINTS = /_(upleg|lowleg|foot|talocrural|subtalar|transversetarsal|ball)/;
 const HAND_JOINTS = /^([lr])_(pinky|ring|middle|index|thumb)/;

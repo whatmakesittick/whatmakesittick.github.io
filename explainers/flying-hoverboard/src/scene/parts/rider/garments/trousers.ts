@@ -2,7 +2,7 @@ import { BufferAttribute, Color, Vector3 } from 'three';
 import type { Figure } from '@core/figure';
 import { along } from '@core/figure/body/hems';
 import type { Side } from '@core/figure/retarget';
-import { smoothstep } from '@core/math';
+import { FULL_TURN, smoothstep } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
 import { KIT } from '../finishes';
 import { AXES, PREFIX, SIDES } from '../stance/measure';
@@ -32,7 +32,6 @@ import type { Patch, ShellAxis, ShellInfluence } from './shell';
 
 const R = { ...BODY, field: 9, weights: 10 } as const;
 const TROUSER_CHANNEL = 1;
-const FULL_TURN = Math.PI * 2;
 const FOOT_PARTS = /^([lr])_(foot|talocrural|subtalar|transversetarsal|ball)$/;
 const FOOT = 'transversetarsal';
 const KEPT = /^(root|c_spine\d|[lr]_(upleg|lowleg))/;

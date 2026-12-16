@@ -41,6 +41,7 @@ export const RIDER_FINISHES = {
   goggleFrame: matte(KIT.goggleFrame, 0.55),
   lens: { ...matte(KIT.lens, 0.12, 0.5), side: DoubleSide },
   strap: matte(KIT.strap, 0.85),
+  blocker: matte(BLACK, 1),
 } as const satisfies Record<string, MaterialFinish>;
 
 export type RiderFinish = keyof typeof RIDER_FINISHES;

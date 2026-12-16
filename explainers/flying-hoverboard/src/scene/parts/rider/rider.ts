@@ -1,5 +1,4 @@
 import type { Group, Object3D } from 'three';
-import type { FigureBody } from '@core/figure/body/figureBody';
 import type { ResourceTracker } from '@core/scene/resources';
 import type { RiderStance } from '../../../ids';
 import type { Rider } from './index';
@@ -10,7 +9,6 @@ export interface RiderParts {
   readonly root: Group;
   readonly headAnchor: Object3D;
   readonly rig: RiderRig;
-  readonly body: FigureBody;
   readonly followers: readonly (() => void)[];
   readonly fitters: readonly ((pose: StancePose) => void)[];
   readonly tracker: ResourceTracker;
@@ -31,9 +29,8 @@ export class RiderFigure implements Rider {
   setStance(stance: RiderStance): void {
     if (this.applied === stance) return;
     this.applied = stance;
-    const { rig, body, followers, fitters } = this.parts;
+    const { rig, followers, fitters } = this.parts;
     const pose = rig.pose(stance);
-    body.update();
     followers.forEach((follow) => follow());
     fitters.forEach((fit) => fit(pose));
   }

@@ -134,9 +134,7 @@ describe('rider stance', () => {
 
   it('stands the soles on the bindings', () => {
     rig.pose(all[0]);
-    const { positions, vertexCount } = rig.figure;
-    let lowest = Infinity;
-    for (let v = 0; v < vertexCount; v++) lowest = Math.min(lowest, positions[v * 3 + 1]);
+    const lowest = joint(rig, 'l_foot').y - rig.body.foot.ankleAboveSole;
     expect(Math.abs(lowest - RIDER.soleY - BOOT_SOLE_M)).toBeLessThan(SOLE_TOLERANCE_M);
   });
 

@@ -10,8 +10,6 @@ import type { BodyMeasure } from './measure';
 import { stancePose } from './pose';
 import type { StancePose } from './pose';
 
-const BOARD_FROM_FIGURE = new Matrix4();
-
 function local(point: Vector3, origin: Vector3): Vector3 {
   return point.clone().sub(origin);
 }
@@ -45,19 +43,18 @@ function localPose(pose: RigPose, origin: Vector3): RigPose {
 export class RiderRig {
   readonly figure: Figure;
   readonly body: BodyMeasure;
-  readonly toBoard = BOARD_FROM_FIGURE;
   private readonly rig: FigureRig;
 
   constructor(figure: Figure, frame: RestFrame) {
     this.figure = figure;
     this.body = measureBody(figure, frame);
     this.rig = new FigureRig(figure, new Matrix4());
-    figure.pose(figure.createParameters());
+    figure.solveSkeleton(figure.createParameters());
   }
 
   pose(stance: RiderStance): StancePose {
     const pose = stancePose(this.body, stance);
-    this.rig.pose(localPose(pose.rig, this.body.origin));
+    this.figure.solveSkeleton(this.rig.retarget(localPose(pose.rig, this.body.origin)));
     return pose;
   }
 }
