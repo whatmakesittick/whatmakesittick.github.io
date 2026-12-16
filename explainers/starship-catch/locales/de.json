@@ -3,7 +3,7 @@
     "title": "So fängt ein Turm die SpaceX-Rakete Starship",
     "eyebrow": "SpaceX Starship",
     "tagline": "Die Arme am Turm greifen nie nach einer fallenden Rakete. Der Starship-Booster bremst sich zuerst selbst bis auf Schritttempo ab, dann schließen sich die Arme und nehmen sein Gewicht auf.",
-    "description": "Sehen Sie in 3D, wie der Turm Mechazilla die SpaceX-Rakete Starship fängt: Fall und Landezündung des Super-Heavy-Boosters, Fangarme und Raumschiff.",
+    "description": "Sehen Sie in 3D, wie der Turm Mechazilla die SpaceX-Rakete Starship fängt: Fall und Landezündung des Super-Heavy-Boosters, mechanische Arme und Raumschiff.",
     "summary": "Der Fall aus fast 100 km Höhe, die Landezündung mit erst 13, dann 5 und zuletzt 3 Triebwerken, das Schließen der Arme, das Gewicht, das sie halten, und der Flip des Raumschiffs.",
     "socialAlt": "Ein stählerner Raketenbooster sinkt auf seiner Triebwerksflamme zwischen die zwei offenen Arme eines hohen, dunklen Gitterturms, daneben der Titel „So fängt ein Turm die SpaceX-Rakete Starship“"
   },
@@ -72,7 +72,7 @@
       "flipStart": "Flip beginnt",
       "upright": "Aufrecht",
       "twoEngines": "Noch 2 Triebwerke",
-      "shipArmsClose": "Arme greifen das Raumschiff",
+      "shipArmsClose": "Arme schließen sich um das Raumschiff",
       "shipCaught": "Raumschiff gefangen"
     }
   },
@@ -110,7 +110,7 @@
         "hint": "Flugbahn anzeigen (P)"
       },
       "arms": {
-        "name": "Fangarme",
+        "name": "Mechanische Arme",
         "short": "Arme",
         "hint": "Turm transparent machen, um die Arme zu sehen (A)"
       },
@@ -224,7 +224,7 @@
     "shipEngines": "Meereshöhen-Triebwerke",
     "tower": "Startturm",
     "carriage": "Schlitten",
-    "arms": "Fangarme",
+    "arms": "Mechanische Arme",
     "catchBeams": "Fangschienen",
     "launchMount": "Starttisch",
     "plume": "Triebwerksflamme",
@@ -235,7 +235,7 @@
   "sections": {
     "why": {
       "title": "Warum eine Rakete fangen?",
-      "p1": "Wenn Sie hören, dass ein Turm eine Rakete fängt, sehen Sie vielleicht Arme vor sich, die nach der fallenden Rakete greifen. So läuft es aber nicht. Die Rakete bremst sich selbst ab, zuerst mithilfe der Luft, dann mit ihren Triebwerken, bis sie im Schritttempo zwischen zwei geöffnete <strong>Fangarme</strong> gleitet. Erst dann schwenken die Arme zu. Einen Sturz fangen sie also gar nicht ab. Sie nehmen nur das Gewicht einer Rakete auf, die sich schon selbst zum Stehen gebracht hat.",
+      "p1": "Wenn Sie hören, dass ein Turm eine Rakete fängt, sehen Sie vielleicht Arme vor sich, die nach der fallenden Rakete greifen. So läuft es aber nicht. Die Rakete bremst sich selbst ab, zuerst mithilfe der Luft, dann mit ihren Triebwerken, bis sie im Schritttempo zwischen zwei geöffnete <strong>mechanische Arme</strong> gleitet. Erst dann schwenken die Arme zu. Einen Sturz fangen sie also gar nicht ab. Sie nehmen nur das Gewicht einer Rakete auf, die sich schon selbst zum Stehen gebracht hat.",
       "p2": "Die Rakete hier ist Starship von SpaceX. Sie besteht aus zwei Teilen. Unten sitzt der <strong>Super-Heavy-Booster</strong>, etwa 72 m hoch. Der obere Teil, das Raumschiff, misst etwa 52 m. Beide sind 9 m breit, und beide sollen nach Starbase zurückfliegen, zum Gelände von SpaceX an der Küste von Texas. Dort soll sie derselbe <strong>Startturm</strong> auffangen, von dem sie abgehoben haben. Den Booster halten die Arme an seinen <strong>Gitterflossen</strong>, den durchbrochenen Platten nahe seiner Spitze.",
       "p3": "Warum landet die Rakete nicht einfach auf Beinen? Die kleinere Falcon 9 von SpaceX tut genau das: Vier Beine klappen seitlich aus und spannen sich über etwa 18 m. Doch Beine sind schwer, und die Rakete muss sie den ganzen Weg hinauf und wieder hinunter mitschleppen. Ein Ingenieur hat geschätzt, dass Landebeine für einen Booster dieser Art 24 bis 36 t wiegen würden. Ohne Beine können die Arme den Booster außerdem direkt zurück auf den <strong>Starttisch</strong> setzen, das Gestell, von dem er abhebt.",
       "p4": "Dieser Turm steht an Pad 2, einer der beiden Startrampen von Starbase. Er ist etwa 146 m hoch, 1,6-mal so hoch wie die Freiheitsstatue. Die Arme hängen an einem <strong>Schlitten</strong>, der an der Vorderseite des Turms auf und ab fährt. Zwischen Oktober 2024 und März 2025 fing der Turm am älteren Pad 1 drei Booster, alle aus der ersten Version. Der Booster auf dieser Seite gehört zur dritten Version, V3, und hat neue Flossen, die für den Fang gebaut sind.",
@@ -259,7 +259,7 @@
     },
     "arms": {
       "title": "Zwei Arme an einem Schlitten",
-      "p1": "Die beiden <strong>Fangarme</strong> hängen an einem gemeinsamen <strong>Schlitten</strong>, der an der Vorderseite des <strong>Startturms</strong> auf Schienen auf und ab fährt. Eine große Seilwinde, wie man sie von Bohranlagen kennt, zieht ihn an einem Stahlseil nach oben. Die Arme tragen den Spitznamen „Chopsticks“, also Essstäbchen, und der ganze Turm heißt „Mechazilla“.",
+      "p1": "Die beiden <strong>mechanischen Arme</strong> hängen an einem gemeinsamen <strong>Schlitten</strong>, der an der Vorderseite des <strong>Startturms</strong> auf Schienen auf und ab fährt. Eine große Seilwinde, wie man sie von Bohranlagen kennt, zieht ihn an einem Stahlseil nach oben. Die Arme tragen den Spitznamen „Chopsticks“, also Essstäbchen, und der ganze Turm heißt „Mechazilla“.",
       "p2": "Verglichen mit den Armen, die an Pad 1 die ersten Booster fingen, sind diese etwa 10 m kürzer und steifer. So können sie sich schneller bewegen und der Rakete genauer folgen. Und während die Arme an Pad 1 hydraulisch arbeiteten, öffnen und schließen sich diese mit Elektromotoren. Laut SpaceX macht der Wechsel sie schneller und zuverlässiger, und fällt ein Teil aus, springt ein Ersatz ein.",
       "p3": "Oben auf jedem Arm verläuft eine <strong>Fangschiene</strong>, auf der die Rakete am Ende aufliegt. Berichten zufolge sitzt auf jeder Schiene ein verschiebbares Gleitstück, und an jeder Armspitze fährt ein Schieber aus. Gemeinsam rücken sie die Rakete mittig zwischen die Arme.",
       "p4": "Weit geöffnet warten die Arme, während der Booster zwischen sie gleitet. Erst in den letzten Sekunden schließen sie sich, wenn der Booster nur noch im Schritttempo unterwegs ist, mit wenigen km/h. Auch der Turm prüft sich vorher selbst: Bei Flug 6 brachen seine automatischen Prüfungen den Fang ab, und der Booster landete stattdessen im Meer.",

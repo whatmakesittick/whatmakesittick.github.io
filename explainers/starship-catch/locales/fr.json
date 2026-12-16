@@ -110,7 +110,7 @@
         "hint": "Afficher la trajectoire (P)"
       },
       "arms": {
-        "name": "Bras de capture",
+        "name": "Bras mécaniques",
         "short": "Bras",
         "hint": "Estomper la tour pour voir les bras (A)"
       },
@@ -224,7 +224,7 @@
     "shipEngines": "Moteurs atmosphériques",
     "tower": "Tour",
     "carriage": "Chariot",
-    "arms": "Bras de capture",
+    "arms": "Bras mécaniques",
     "catchBeams": "Rails de réception",
     "launchMount": "Table de lancement",
     "plume": "Flamme des moteurs",
@@ -235,7 +235,7 @@
   "sections": {
     "why": {
       "title": "Pourquoi rattraper une fusée ?",
-      "p1": "Quand on vous dit qu’une tour rattrape une fusée, vous imaginez peut-être des bras qui happent l’engin en pleine chute. Il n’en est rien. La fusée freine d’elle-même, d’abord grâce à l’air, puis avec ses moteurs, jusqu’à venir se glisser au pas entre deux <strong>bras de capture</strong> grands ouverts. Alors seulement, les bras se referment. Ils n’arrêtent pas une chute : ils se contentent de porter une fusée qui s’est déjà arrêtée toute seule.",
+      "p1": "Quand on vous dit qu’une tour rattrape une fusée, vous imaginez peut-être des bras qui happent l’engin en pleine chute. Il n’en est rien. La fusée freine d’elle-même, d’abord grâce à l’air, puis avec ses moteurs, jusqu’à venir se glisser au pas entre deux <strong>bras mécaniques</strong> grands ouverts. Alors seulement, les bras se referment. Ils n’arrêtent pas une chute : ils se contentent de porter une fusée qui s’est déjà arrêtée toute seule.",
       "p2": "La fusée dont il est question ici est le Starship de SpaceX, qui se compose de deux parties. En bas, le <strong>propulseur Super Heavy</strong>, haut d’environ 72 m ; au-dessus, le vaisseau, qui mesure environ 52 m. Tous deux font 9 m de diamètre et doivent revenir à Starbase, le site de SpaceX sur la côte du Texas, pour être rattrapés par la <strong>tour</strong> d’où ils ont décollé. Le propulseur est suspendu aux bras par ses <strong>grilles de guidage</strong>, des panneaux en treillis fixés près de son sommet.",
       "p3": "Pourquoi ne pas se poser sur des pieds ? C’est ce que fait Falcon 9, une fusée de SpaceX plus petite que le Starship : quatre pieds se déplient de ses flancs et s’écartent sur environ 18 m. Mais des pieds, c’est lourd, et la fusée doit les emporter jusqu’en haut avant de les redescendre. Un ingénieur a estimé que ceux d’un propulseur de ce gabarit pèseraient de 24 à 36 tonnes. Autre avantage : sans pieds, les bras peuvent reposer le propulseur directement sur la <strong>table de lancement</strong>, le socle d’où il décolle.",
       "p4": "Cette tour se dresse sur le Pad 2, l’un des deux pas de tir de Starbase. Haute d’environ 146 m, elle fait 1,6 fois la hauteur de la statue de la Liberté. Les bras sont suspendus à un <strong>chariot</strong> qui monte et descend le long de sa face avant. D’octobre 2024 à mars 2025, la tour du Pad 1, le plus ancien des deux, a rattrapé trois propulseurs, tous de la première version. Celui de cette page appartient à la troisième, la V3, dont les nouvelles grilles ont été conçues pour la capture.",
@@ -259,7 +259,7 @@
     },
     "arms": {
       "title": "Deux bras sur un même chariot",
-      "p1": "Les deux <strong>bras de capture</strong> sont suspendus à un même <strong>chariot</strong>, qui monte et descend sur des rails le long de la face avant de la <strong>tour</strong>. Un gros treuil, comme ceux des plateformes de forage, le hisse au bout d’un câble d’acier. Les bras ont hérité du surnom de « baguettes » (chopsticks en anglais), et la tour tout entière de celui de « Mechazilla ».",
+      "p1": "Les deux <strong>bras mécaniques</strong> sont suspendus à un même <strong>chariot</strong>, qui monte et descend sur des rails le long de la face avant de la <strong>tour</strong>. Un gros treuil, comme ceux des plateformes de forage, le hisse au bout d’un câble d’acier. Les bras ont hérité du surnom de « baguettes » (chopsticks en anglais), et la tour tout entière de celui de « Mechazilla ».",
       "p2": "Comparés aux bras qui ont rattrapé les premiers propulseurs au Pad 1, ceux-ci sont plus courts d’environ 10 m et plus rigides : ils peuvent donc bouger plus vite et suivre la fusée de plus près. Et là où les bras du Pad 1 fonctionnaient à l’hydraulique, ceux-ci s’ouvrent et se ferment grâce à des moteurs électriques. Selon SpaceX, ce changement les rend plus rapides et plus fiables, avec des systèmes de secours en cas de panne.",
       "p3": "Sur le dessus de chaque bras court un <strong>rail de réception</strong>, une poutre sur laquelle la fusée vient se poser. Selon la presse spécialisée, chaque rail porte un patin coulissant, et un poussoir sort à l’extrémité de chaque bras. Ensemble, ils ramènent doucement la fusée au centre, entre les deux bras.",
       "p4": "Les bras attendent grands ouverts pendant que le propulseur vient se glisser entre eux. Ils ne se referment que dans les toutes dernières secondes, quand le propulseur ne va plus qu’au pas, à quelques km/h. La tour, elle aussi, fait d’abord ses propres vérifications : lors du vol 6, ses contrôles automatiques ont annulé la capture, et le propulseur a amerri à la place.",

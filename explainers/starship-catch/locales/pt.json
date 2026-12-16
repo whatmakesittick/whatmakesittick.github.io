@@ -110,7 +110,7 @@
         "hint": "Mostrar a trajetória (P)"
       },
       "arms": {
-        "name": "Braços de captura",
+        "name": "Braços mecânicos",
         "short": "Braços",
         "hint": "Deixar a torre translúcida para ver os braços (A)"
       },
@@ -224,7 +224,7 @@
     "shipEngines": "Motores de nível do mar",
     "tower": "Torre",
     "carriage": "Carro dos braços",
-    "arms": "Braços de captura",
+    "arms": "Braços mecânicos",
     "catchBeams": "Vigas de captura",
     "launchMount": "Mesa de lançamento",
     "plume": "Chama dos motores",
@@ -235,7 +235,7 @@
   "sections": {
     "why": {
       "title": "Por que capturar um foguete?",
-      "p1": "Quando alguém diz que uma torre captura um foguete, você talvez imagine os braços dela agarrando o foguete em plena queda. Mas não é isso que acontece. O foguete freia sozinho, primeiro com a ajuda do ar e depois com os motores. Quando ele entra no meio dos dois <strong>braços de captura</strong> abertos, já vem devagar, no passo de quem caminha. Só aí os braços se fecham. Eles não seguram uma queda: recebem o peso de um foguete que já parou por conta própria.",
+      "p1": "Quando alguém diz que uma torre captura um foguete, você talvez imagine os braços dela agarrando o foguete em plena queda. Mas não é isso que acontece. O foguete freia sozinho, primeiro com a ajuda do ar e depois com os motores. Quando ele entra no meio dos dois <strong>braços mecânicos</strong> abertos, já vem devagar, no passo de quem caminha. Só aí os braços se fecham. Eles não seguram uma queda: recebem o peso de um foguete que já parou por conta própria.",
       "p2": "O foguete desta página é a Starship, da SpaceX, que voa em duas partes. Embaixo vai o <strong>propulsor Super Heavy</strong>, com cerca de 72 m de altura. Em cima vai a nave, com cerca de 52 m. Os dois têm 9 m de diâmetro, e a ideia é que ambos voltem voando à Starbase, a base da SpaceX no litoral do Texas, para serem capturados pela mesma <strong>torre</strong> de onde partiram. O propulsor fica pendurado nos braços pelas <strong>aletas de grade</strong>, os painéis vazados perto do topo dele.",
       "p3": "E por que não pousar sobre pernas? O Falcon 9, o foguete menor da SpaceX, faz exatamente isso: quatro pernas se abrem nas laterais e chegam a cerca de 18 m de ponta a ponta. Só que pernas pesam, e o foguete tem que levá-las até lá em cima e trazê-las de volta. Um engenheiro estimou que pernas para um propulsor desse porte pesariam de 24 a 36 t. E, sem pernas, os braços também podem pôr o propulsor de volta direto na <strong>mesa de lançamento</strong>, a estrutura de onde ele decola.",
       "p4": "Esta torre fica na Pad 2, uma das duas plataformas de lançamento da Starbase. Ela tem cerca de 146 m de altura, 1,6 vez a altura da Estátua da Liberdade. Os braços ficam pendurados num <strong>carro</strong> que sobe e desce pela frente da torre. Entre outubro de 2024 e março de 2025, a torre da Pad 1, mais antiga, capturou três propulsores, todos da primeira versão. O propulsor desta página já é da terceira versão, a V3, com aletas novas, feitas para a captura.",
@@ -259,7 +259,7 @@
     },
     "arms": {
       "title": "Dois braços num só carro",
-      "p1": "Os dois <strong>braços de captura</strong> ficam presos a um único <strong>carro</strong>, que sobe e desce por trilhos na frente da <strong>torre</strong>. Um guincho enorme, do tipo usado em sondas de perfuração, ergue o carro com um cabo de aço. Os braços ganharam o apelido de hashis, e a torre inteira, de Mechazilla.",
+      "p1": "Os dois <strong>braços mecânicos</strong> ficam presos a um único <strong>carro</strong>, que sobe e desce por trilhos na frente da <strong>torre</strong>. Um guincho enorme, do tipo usado em sondas de perfuração, ergue o carro com um cabo de aço. Os braços ganharam o apelido de hashis, e a torre inteira, de Mechazilla.",
       "p2": "Em comparação com os braços que pegaram os primeiros propulsores na Pad 1, estes são uns 10 m mais curtos e mais rígidos, por isso conseguem se mover mais rápido e acompanhar o foguete de mais perto. E os braços da Pad 1 eram hidráulicos, enquanto estes abrem e fecham com motores elétricos. Segundo a SpaceX, a troca os deixa mais rápidos e mais confiáveis, com sistemas de reserva para o caso de alguma peça falhar.",
       "p3": "Por cima de cada braço corre uma <strong>viga de captura</strong>, o trilho onde o foguete fica apoiado. Reportagens descrevem uma peça deslizante em cada viga e um empurrador que sai da ponta de cada braço. Juntos, eles ajeitam o foguete no centro, entre os dois braços.",
       "p4": "Os braços esperam bem abertos enquanto o propulsor desliza para o meio deles. Só se fecham nos últimos segundos, quando o propulsor já está tão lento quanto uma pessoa andando, a poucos km/h. A torre também faz as próprias checagens antes: no voo 6, essas verificações automáticas cancelaram a captura, e o propulsor acabou pousando no mar.",
