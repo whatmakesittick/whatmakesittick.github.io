@@ -59,9 +59,9 @@ export const CHASE_VIEWS: Readonly<Record<ChaseView, ChaseSpec>> = {
   flipChase: {
     bearing: toRadians(80),
     elevation: toRadians(4),
-    spans: 1.4,
+    spans: 1.5,
     drop: 0.22,
-    subjectRight: 0.24,
+    subjectRight: 0.16,
   },
 };
 

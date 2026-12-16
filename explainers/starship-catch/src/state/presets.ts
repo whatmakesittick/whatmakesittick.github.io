@@ -60,10 +60,10 @@ export const PRESETS: Record<PresetId, Preset> = {
   arms: {
     camera: 'armsWide',
     speed: HALF_SPEED,
-    view: viewWith('path', 'arms'),
+    view: viewWith('arms'),
     startAt: SLIDING_IN_S,
     labels: ['arms', 'catchBeams', 'plume'],
-    highlight: ['arms', 'carriage', 'catchBeams', 'booster', 'plume', 'path'],
+    highlight: ['arms', 'carriage', 'catchBeams', 'booster', 'plume'],
   },
   weight: {
     camera: 'catchClose',

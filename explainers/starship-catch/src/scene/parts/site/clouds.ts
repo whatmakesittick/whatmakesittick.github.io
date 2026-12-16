@@ -31,17 +31,17 @@ const STREAKS: readonly Point[] = [
 ];
 
 const FIELD = {
-  heaps: 28,
+  heaps: 14,
   west: -1800,
   east: 9000,
   north: -6500,
   south: 6500,
   base: [1650, 2100],
-  clear: 1400,
+  clear: 2600,
 } as const;
-const HEAP = { puffs: 6, spread: 150, rise: 110, radius: [55, 125], tops: 0.4 } as const;
+const HEAP = { puffs: 16, spread: 330, rise: 170, radius: [220, 420], tops: 0.45 } as const;
 const STREAK = { length: [1800, 4200], width: [260, 560], wind: -0.35, veer: 0.5 } as const;
-const OPACITY = { heap: 0.92, streak: [0.35, 0.6] } as const;
+const OPACITY = { heap: 0.6, streak: [0.35, 0.6] } as const;
 const SALT = { x: 1, y: 2, z: 3, size: 4, seed: 5, width: 6, turn: 7, field: 8 } as const;
 
 const LOOK = {

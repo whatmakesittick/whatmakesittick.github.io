@@ -117,7 +117,6 @@ const SPOTS: readonly (readonly [number, number])[] = [
   [-1, -1],
   [0, 1],
   [0, -1],
-  [1, 0],
 ].map(([a, b]) => [a * POLE.edge, b * POLE.edge] as const);
 
 function matrix(x: number, y: number, z: number, sx: number, sy: number, sz: number): Matrix4 {
