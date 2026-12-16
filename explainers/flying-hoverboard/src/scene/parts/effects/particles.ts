@@ -1,8 +1,8 @@
 import { FULL_TURN, lerp } from '@core/math';
+import { between, signed } from '../world/noise';
+import type { Random } from '../world/noise';
 import { DOWNWASH } from './constants';
 import type { KindSpec } from './constants';
-import { between, signed } from './random';
-import type { Random } from './random';
 
 const SHEET_MIDDLE = 0.5;
 
@@ -75,18 +75,18 @@ export function emitParticle(
   const ringX = Math.cos(angle) * emitter.radiusX;
   const ringZ = Math.sin(angle) * emitter.radiusZ;
   const reach = Math.hypot(ringX, ringZ);
-  const spread = between(random, DOWNWASH.spread);
-  const speed = between(random, spec.outward) * lerp(DOWNWASH.speedFloor, 1, emitter.strength);
+  const spread = between(random, ...DOWNWASH.spread);
+  const speed = between(random, ...spec.outward) * lerp(DOWNWASH.speedFloor, 1, emitter.strength);
   particle.x = emitter.centreX + ringX * spread;
   particle.z = emitter.centreZ + ringZ * spread;
-  particle.y = emitter.surfaceY + between(random, spec.lift);
+  particle.y = emitter.surfaceY + between(random, ...spec.lift);
   particle.vx = (ringX / reach) * speed + emitter.lean;
   particle.vz = (ringZ / reach) * speed;
-  particle.vy = between(random, spec.rise) * lerp(DOWNWASH.speedFloor, 1, emitter.strength);
+  particle.vy = between(random, ...spec.rise) * lerp(DOWNWASH.speedFloor, 1, emitter.strength);
   particle.age = 0;
-  particle.life = between(random, spec.life);
+  particle.life = between(random, ...spec.life);
   particle.strength = emitter.strength;
-  particle.size = between(random, DOWNWASH.sizeJitter);
+  particle.size = between(random, ...DOWNWASH.sizeJitter);
   particle.floor = emitter.surfaceY;
   particle.seed = random();
 }

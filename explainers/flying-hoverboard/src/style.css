@@ -135,18 +135,12 @@
   grid-column: 1 / -1;
 }
 
-.range-widget__header {
-  flex-wrap: wrap;
-}
-
 .range-widget__header label {
-  min-width: 0;
   overflow-wrap: break-word;
 }
 
 @media (pointer: coarse) {
   .chip[data-action] {
-    height: auto;
     min-height: 44px;
   }
 }

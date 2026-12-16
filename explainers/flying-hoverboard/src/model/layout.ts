@@ -1,14 +1,7 @@
 import { smoothstep } from '@core/math';
 import type { Extent, RegionSpec } from '@core/scene/regions';
 import { MOTOR_IDS } from '../ids';
-import type {
-  MotorGroupPartId,
-  MotorId,
-  PlanOffset,
-  RegionId,
-  SpinDirection,
-  SurfaceKind,
-} from '../ids';
+import type { MotorGroupPartId, MotorId, PlanOffset, SpinDirection, SurfaceKind } from '../ids';
 import { BATTERY_KG, BOARD_KG } from './constants';
 
 export interface PadSpec {
@@ -42,8 +35,9 @@ export const GORGE = {
   toeSlopeEnd: 160,
   toeSlopeTop: 60,
   bend: 0.003,
-  terrainRadius: 1500,
 } as const;
+
+export const GORGE_BOUNDS: RegionSpec = { x: GORGE.extent, y: [-1, 140], z: [-70, 70] };
 
 export function riverCentreZ(x: number): number {
   const below = Math.max(0, GORGE.extent[0] - x);
@@ -102,13 +96,25 @@ export function surfaceAt(x: number): SurfaceKind {
   return 'water';
 }
 
+export function surfaceY(kind: SurfaceKind): number {
+  return kind === 'water' ? WATER_Y : 0;
+}
+
 export const BOARD = {
-  deck: { length: 2.1, width: 0.72, endWidth: 0.4, underside: 0.5, top: 0.56, rim: 0.07 },
+  deck: {
+    length: 2.1,
+    width: 0.72,
+    endWidth: 0.4,
+    shoulderX: 0.75,
+    underside: 0.5,
+    top: 0.56,
+    rim: 0.07,
+  },
   centrePlate: { length: 0.7, width: 0.5 },
   lightRim: { height: 0.02, belowTop: 0.01 },
   legs: { x: 0.75, z: 0.3, radius: 0.015 },
   arms: { y: 0.47, radius: 0.02, cornerRoot: [0.95, 0.2] as PlanOffset },
-  motor: { tubeTop: 0.47, canTop: 0.4, canBottom: 0.26, canRadius: 0.05 },
+  motor: { canTop: 0.4, canBottom: 0.26, canRadius: 0.05 },
   propY: 0.22,
   propChord: 0.055,
   controller: { length: 0.11, width: 0.06, height: 0.08, bottom: 0.49 },
@@ -117,6 +123,22 @@ export const BOARD = {
 } as const;
 
 export const PROP_Y = BOARD.propY;
+
+const DECK_HALF_LENGTH = BOARD.deck.length / 2;
+const DECK_HALF_WIDTH = BOARD.deck.width / 2;
+const DECK_END_HALF = BOARD.deck.endWidth / 2;
+const DECK_SHOULDER_X = BOARD.deck.shoulderX;
+
+export const DECK_OUTLINE: readonly PlanOffset[] = [
+  [DECK_HALF_LENGTH, -DECK_END_HALF],
+  [DECK_HALF_LENGTH, DECK_END_HALF],
+  [DECK_SHOULDER_X, DECK_HALF_WIDTH],
+  [-DECK_SHOULDER_X, DECK_HALF_WIDTH],
+  [-DECK_HALF_LENGTH, DECK_END_HALF],
+  [-DECK_HALF_LENGTH, -DECK_END_HALF],
+  [-DECK_SHOULDER_X, -DECK_HALF_WIDTH],
+  [DECK_SHOULDER_X, -DECK_HALF_WIDTH],
+];
 
 export interface MotorSpec {
   id: MotorId;
@@ -149,21 +171,12 @@ export const LEG_POSITIONS: readonly PlanOffset[] = [1, -1].flatMap((sx) =>
 
 export const RIDER = { stature: 1.77, soleY: 0.59, comY: 1.54 } as const;
 
-const PART_HEIGHTS = { board: 0.45, battery: 0.8 } as const;
+export const MASS_HEIGHTS = { board: 0.45, battery: 0.8 } as const;
 
 export function comHeight(riderKg: number): number {
   const total = riderKg + BOARD_KG + BATTERY_KG;
   return (
-    (BOARD_KG * PART_HEIGHTS.board + BATTERY_KG * PART_HEIGHTS.battery + riderKg * RIDER.comY) /
+    (BOARD_KG * MASS_HEIGHTS.board + BATTERY_KG * MASS_HEIGHTS.battery + riderKg * RIDER.comY) /
     total
   );
 }
-
-export const MASS_HEIGHTS = PART_HEIGHTS;
-
-export const REGION_SPECS: Readonly<Record<Exclude<RegionId, 'board'>, RegionSpec>> = {
-  pad: { x: [-5, 5], y: [0, 6], z: [-4, 4] },
-  platform: { x: [267, 277], y: [0, 6], z: [-4, 4] },
-  run: { x: [-10, 285], y: [-1, 8], z: [-12, 12] },
-  gorge: { x: [GORGE.extent[0], GORGE.extent[1]], y: [-1, 140], z: [-70, 70] },
-};

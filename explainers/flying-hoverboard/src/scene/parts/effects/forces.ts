@@ -100,7 +100,7 @@ export function forcePlans(
   const behind: Point = [-ahead[0], -ahead[1], -ahead[2]];
   const along = forces.sideways < 0 ? behind : ahead;
   return [
-    plan(centre, inBoard(DOWN, inverse), WEIGHT_ARROW_M * forces.weight, 'weight'),
+    plan(centre, inBoard(DOWN, inverse), WEIGHT_ARROW_M, 'weight'),
     plan([0, PROP_Y, 0], UP, WEIGHT_ARROW_M * forces.thrust, 'thrust'),
     plan(centre, along, sideways * Math.abs(forces.sideways), 'thrust', 'side', true),
     plan(centre, behind, sideways * forces.drag, 'drag', 'side', true),

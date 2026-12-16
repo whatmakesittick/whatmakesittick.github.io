@@ -4,7 +4,8 @@ import { toRadians } from '@core/math';
 import { CAMERA_VIEW_IDS } from '../ids';
 import type { FlightReading } from '../ids';
 import { flightAt } from '../model';
-import { VIEW_ANGLES, applyBoardPose, boardPoint, chaseTargetOf, viewDirection } from './pose';
+import { directionOf } from '../theme';
+import { VIEW_ANGLES, applyBoardPose, boardPoint } from './pose';
 
 function tilted(tilt: number, roll: number): FlightReading {
   return { ...flightAt(13, 75, 'all'), tilt, roll };
@@ -36,17 +37,11 @@ describe('pose', () => {
     expect(board.position.toArray()).toEqual(origin);
   });
 
-  it('chases with the nose-up pitch and a 3 m span', () => {
-    const chase = chaseTargetOf(flightAt(19.5, 75, 'all'));
-    expect(chase.pitch).toBeLessThan(0);
-    expect(chase.span).toBe(3);
-  });
-
   it('places the gorge chase behind the board on the toe side', () => {
-    const [x, y, z] = viewDirection(VIEW_ANGLES.gorgeChase);
+    const [x, y, z] = directionOf(VIEW_ANGLES.gorgeChase);
     expect(x).toBeLessThan(0);
     expect(z).toBeGreaterThan(0);
     expect(y).toBeGreaterThan(0);
-    CAMERA_VIEW_IDS.forEach((id) => expect(viewDirection(VIEW_ANGLES[id])[2]).toBeGreaterThan(0));
+    CAMERA_VIEW_IDS.forEach((id) => expect(directionOf(VIEW_ANGLES[id])[2]).toBeGreaterThan(0));
   });
 });

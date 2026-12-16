@@ -51,8 +51,7 @@
       "motorStops": "Відмова мотора",
       "leanStart": "Нахил уперед",
       "cruising": "Рівний політ",
-      "brakeStart": "Гальмування",
-      "touchdown": "Приземлення"
+      "brakeStart": "Гальмування"
     }
   },
   "controls": {

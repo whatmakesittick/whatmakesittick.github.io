@@ -51,8 +51,7 @@
       "motorStops": "Motor fällt aus",
       "leanStart": "Board kippt nach vorn",
       "cruising": "Reiseflug",
-      "brakeStart": "Bremsen",
-      "touchdown": "Aufsetzen"
+      "brakeStart": "Bremsen"
     }
   },
   "controls": {

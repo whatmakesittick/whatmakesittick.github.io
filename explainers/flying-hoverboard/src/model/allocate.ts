@@ -1,8 +1,6 @@
 import { MOTORS, SPIN_SIGNS } from './layout';
 import type { PlanOffset } from '../ids';
 
-const CONSTRAINTS = 4;
-
 function solve(matrix: number[][], vector: number[]): number[] {
   const size = vector.length;
   const rows = matrix.map((row, index) => [...row, vector[index]]);
@@ -50,7 +48,7 @@ export function allocate(
   const gram = rows.map((left) =>
     rows.map((right) => left.reduce((sum, value, index) => sum + value * right[index], 0)),
   );
-  const target = [totalN, 0, 0, 0].slice(0, CONSTRAINTS);
+  const target = [totalN, 0, 0, 0];
   const weights = solve(gram, target);
   const thrusts = new Array<number>(MOTORS.length).fill(0);
   active.forEach((motor, column) => {

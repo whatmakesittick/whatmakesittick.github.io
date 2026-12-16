@@ -4,7 +4,15 @@ import { anchorAt } from '@core/scene/parts';
 import type { Steps } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
 import type { AssemblyState, PartId } from '../../../ids';
-import { BOARD, LEG_POSITIONS, MOTORS, PROP_RADIUS_M, PROP_Y, RIDER } from '../../../model';
+import {
+  BOARD,
+  LEG_POSITIONS,
+  MOTORS,
+  PROP_RADIUS_M,
+  PROP_Y,
+  RIDER,
+  STOPPED_MOTOR,
+} from '../../../model';
 import { boardFinishes } from '../../finishes';
 import type { BuildContext } from '../context';
 import { BATTERY_FACE_Z, BATTERY_TOP, buildBattery } from './battery';
@@ -57,7 +65,7 @@ function canAnchor(root: Object3D, index: number): Object3D {
 }
 
 function placeAnchors(roots: Readonly<Record<BoardPartId, Group>>): Record<BoardPartId, Object3D> {
-  const stopped = MOTORS[0];
+  const stopped = MOTORS[STOPPED_MOTOR];
   const side = MOTORS[LABEL_MOTORS.sideMotors];
   const [legX, legZ] = LEG_POSITIONS[LEG_LABEL.index];
   return {

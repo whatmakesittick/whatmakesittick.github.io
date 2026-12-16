@@ -2,7 +2,7 @@ import { Color, Vector2, Vector3 } from 'three';
 import type { Material } from 'three';
 import { smoothstep } from '@core/math';
 import { chainShaderPatch, glslFloat } from '@core/scene/shaderPatch';
-import { WATER_Y, surfaceAt } from '../../../model/layout';
+import { surfaceAt, surfaceY } from '../../../model/layout';
 import { LOOK, PALETTE } from './look';
 
 export interface RimUniforms {
@@ -23,7 +23,6 @@ const RIM = {
   gone: [4, 8],
   far: 99,
 } as const;
-const PAD_TOP = 0;
 const f = (value: number) => glslFloat(value, 4);
 
 export const RIM_GLSL = /* glsl */ `
@@ -54,8 +53,7 @@ export function createRimUniforms(): RimUniforms {
 }
 
 export function placeRim(uniforms: RimUniforms, [x, z, height]: readonly number[]): void {
-  const surface = surfaceAt(x) === 'water' ? WATER_Y : PAD_TOP;
-  uniforms.uRimPoint.value.set(x, surface + height, z);
+  uniforms.uRimPoint.value.set(x, surfaceY(surfaceAt(x)) + height, z);
   uniforms.uRimLevel.value.set(
     (1 - (1 - RIM.floor) * smoothstep(height, ...RIM.weaken)) *
       (1 - smoothstep(height, ...RIM.gone)),

@@ -6,13 +6,11 @@ import { runNow } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
 import { createSceneTextures } from '@core/scene/textures';
 import type { AssemblyState, MotorsChoice, ViewOptions } from '../../../ids';
-import { batteryAt } from '../../../model/battery';
 import { CYCLE_SECONDS, flightAt } from '../../../model/flight';
 import { buildEffects } from '.';
 
 const FRAME = 1 / 60;
 const SETTLE_FRAMES = 600;
-const CAMERA_DISTANCE = 10;
 const MAX_DRAWS = 20;
 const FADE_FRAMES = 60;
 const ALL_ON: ViewOptions = { airflow: true, forces: true, centreOfMass: true, labels: true };
@@ -23,7 +21,6 @@ function stateAt(phase: number, view = ALL_ON, motors: MotorsChoice = 'all'): As
     phase,
     playing: false,
     flight: flightAt(phase, 75, motors),
-    battery: batteryAt(phase, 75, motors),
     riderKg: 75,
     motors,
     view,
@@ -71,7 +68,7 @@ afterAll(() => {
 describe('hoverboard effects', () => {
   it('keeps every overlay within the draw budget and every material in the library', () => {
     effects.setState(stateAt(5));
-    effects.update(FRAME, CAMERA_DISTANCE);
+    effects.update(FRAME);
     expect(drawCalls(scene)).toBeLessThanOrEqual(MAX_DRAWS);
     scene.traverse((object) => {
       if (object instanceof Mesh || object instanceof Points) {
@@ -86,16 +83,16 @@ describe('hoverboard effects', () => {
     expect(shown(effects.anchors.centreOfMass)).toBe(true);
     expect(shown(effects.anchors.wake)).toBe(true);
     effects.setState(stateAt(12, ALL_OFF));
-    for (let frame = 0; frame < FADE_FRAMES; frame++) effects.update(FRAME, CAMERA_DISTANCE);
+    for (let frame = 0; frame < FADE_FRAMES; frame++) effects.update(FRAME);
     expect(shown(effects.anchors.forceArrows)).toBe(false);
     expect(shown(effects.anchors.centreOfMass)).toBe(false);
   });
 
   it('keeps moving while the downwash blows and rests after spin-down', () => {
     effects.setState(stateAt(30, ALL_ON, 'oneOut'));
-    expect(effects.update(FRAME, CAMERA_DISTANCE)).toBe(true);
+    expect(effects.update(FRAME)).toBe(true);
     effects.setState(stateAt(CYCLE_SECONDS));
-    expect(settle((delta) => effects.update(delta, CAMERA_DISTANCE))).toBe(false);
+    expect(settle((delta) => effects.update(delta))).toBe(false);
     expect(shown(effects.anchors.wake)).toBe(false);
   });
 

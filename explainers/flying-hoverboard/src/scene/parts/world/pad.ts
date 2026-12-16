@@ -4,7 +4,7 @@ import type { MaterialLibrary } from '@core/scene/materials';
 import type { ResourceTracker } from '@core/scene/resources';
 import type { SiteFinishes } from './finishes';
 import { STONE_TILE_M } from './paint/layouts';
-import { meshOf, metreUvs, post, slab } from './shapes';
+import { meshOf, metreUvs, post, slab, widen } from './shapes';
 import { LOOK } from './look';
 import { withRimLight } from './rim';
 import type { RimUniforms } from './rim';
@@ -32,10 +32,6 @@ function apronGeometry() {
     (APRON.z[0] + APRON.z[1]) / 2,
   );
   return geometry;
-}
-
-function widen([from, to]: Span, by: number): Span {
-  return [from - by, to + by];
 }
 
 function stoneParts() {

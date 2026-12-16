@@ -4,9 +4,9 @@ import type { Object3D } from 'three';
 import { MaterialLibrary } from '@core/scene/materials';
 import { runNow } from '@core/scene/pacing';
 import { createSceneTextures } from '@core/scene/textures';
-import { ANCHOR_IDS, PART_IDS, REGION_IDS } from '../ids';
+import { ANCHOR_IDS, PART_IDS } from '../ids';
 import type { AssemblyState, MotorsChoice } from '../ids';
-import { CYCLE_SECONDS, batteryAt, flightAt } from '../model';
+import { CYCLE_SECONDS, flightAt } from '../model';
 import { createFlyingHoverboardAssembly } from './flyingHoverboardAssembly';
 
 const FRAME = 1 / 60;
@@ -19,7 +19,6 @@ function stateAt(phase: number, motors: MotorsChoice = 'all'): AssemblyState {
     phase,
     playing: false,
     flight: flightAt(phase, 75, motors),
-    battery: batteryAt(phase, 75, motors),
     riderKg: 75,
     motors,
     view: VIEW,
@@ -48,12 +47,11 @@ afterAll(() => {
 });
 
 describe('flying hoverboard assembly', () => {
-  it('anchors every part, anchor and region inside the scene', () => {
+  it('anchors every part and anchor inside the scene', () => {
     PART_IDS.forEach((id) =>
       expect(isUnder(assembly.labelAnchors().get(id)!, assembly.root)).toBe(true),
     );
     ANCHOR_IDS.forEach((id) => expect(isUnder(assembly.anchor(id), assembly.root)).toBe(true));
-    REGION_IDS.forEach((id) => expect(assembly.region(id).isEmpty()).toBe(false));
   });
 
   it('gives every mesh a material from the library', () => {
@@ -62,14 +60,12 @@ describe('flying hoverboard assembly', () => {
     });
   });
 
-  it('carries the board, its anchors and its region down the gorge', () => {
+  it('carries the board and its anchors down the gorge', () => {
     [0, 13, 37, 53.5, CYCLE_SECONDS].forEach((phase) => {
       const state = stateAt(phase, 'oneOut');
       assembly.setState(state);
       const centre = new Vector3(...state.flight.position);
       expect(assembly.anchor('board').position.distanceTo(centre)).toBeLessThan(1e-6);
-      expect(assembly.region('board').containsPoint(centre)).toBe(true);
-      expect(assembly.chaseTarget().position).toEqual(state.flight.position);
     });
   });
 

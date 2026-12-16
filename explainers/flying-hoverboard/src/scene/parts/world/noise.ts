@@ -33,6 +33,10 @@ export function between(random: Random, from: number, to: number): number {
   return from + (to - from) * random();
 }
 
+export function signed(random: Random): number {
+  return random() * 2 - 1;
+}
+
 function fade(t: number): number {
   return t * t * (3 - 2 * t);
 }

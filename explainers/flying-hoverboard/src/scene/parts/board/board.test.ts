@@ -5,7 +5,7 @@ import { MaterialLibrary } from '@core/scene/materials';
 import { runNow } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
 import type { AssemblyState, MotorsChoice } from '../../../ids';
-import { batteryAt, flightAt } from '../../../model';
+import { flightAt } from '../../../model';
 import { BOARD_PART_IDS, buildBoard } from './index';
 
 const MAX_DRAW_CALLS = 45;
@@ -18,7 +18,6 @@ function stateAt(phase: number, motors: MotorsChoice = 'all'): AssemblyState {
     phase,
     playing: false,
     flight: flightAt(phase, 75, motors),
-    battery: batteryAt(phase, 75, motors),
     riderKg: 75,
     motors,
     view: { airflow: false, forces: false, centreOfMass: false, labels: true },

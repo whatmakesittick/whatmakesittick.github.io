@@ -58,7 +58,7 @@ describe('flight timeline', () => {
       expect(PHASE_RANGES[id].start).toBe(PHASE_RANGES[PHASE_IDS[index]].end),
     );
     expect(phaseAt(MOMENTS.motorStops)).toBe('hover');
-    expect(phaseAt(MOMENTS.touchdown)).toBe('landing');
+    expect(phaseAt(TOUCHDOWN_S)).toBe('landing');
     expect(phaseAt(CYCLE_SECONDS)).toBe('landing');
   });
 
@@ -83,7 +83,7 @@ describe('flight timeline', () => {
     table.forEach(([s, x, height, kmh, tilt, kgf, kw, battery, minutes]) => {
       const flight = flightAt(s, 75, 'all');
       const reading = batteryAt(s, 75, 'all');
-      expect(flight.distance).toBeCloseTo(x, 0);
+      expect(flight.position[0]).toBeCloseTo(x, 0);
       expect(flight.height).toBeCloseTo(height, 2);
       expect(Math.abs(toKmh(flight.speed) - kmh)).toBeLessThan(0.1);
       expect(Math.abs(toDegrees(flight.tilt) - tilt)).toBeLessThan(0.06);

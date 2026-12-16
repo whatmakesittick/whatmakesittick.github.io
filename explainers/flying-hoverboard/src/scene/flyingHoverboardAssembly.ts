@@ -2,43 +2,30 @@ import { Group, Object3D } from 'three';
 import type { Steps } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
 import { ANCHOR_IDS, PART_IDS } from '../ids';
-import type { AnchorId, AssemblyState, PartId, Point } from '../ids';
-import { BOARD, MOTORS, RIDER, STOPPED_MOTOR, WATER_Y } from '../model';
+import type { AnchorId, AssemblyState, FlightReading, PartId, Point } from '../ids';
+import { BOARD, MOTORS, RIDER, STOPPED_MOTOR, surfaceY } from '../model';
 import type { Assembly, AssemblyResources, Compile } from './assembly';
 import { buildBoard } from './parts/board';
 import type { BuildContext } from './parts/context';
 import { buildEffects } from './parts/effects';
 import { createRider } from './parts/rider';
 import type { Rider } from './parts/rider';
-import { buildWorld, skyEnvironment } from './parts/world';
-import { applyBoardPose, boardPoint, chaseTargetOf } from './pose';
-import { boardRegion, fixedRegion } from './regions';
+import { buildWorld } from './parts/world';
+import { gorgeEnvironment } from './parts/world/environment';
+import { applyBoardPose, boardPoint } from './pose';
 
 const HEAD_HEIGHT = RIDER.soleY + RIDER.stature - 0.1;
 const SIDE_TOE_Z = Math.max(...MOTORS.map((motor) => motor.z));
-const BATTERY_CENTRE_Y = BOARD.deck.top + BOARD.battery.size[1] / 2;
-const PLATFORM_TOP = 0;
 
-type AnchorPlacer = (state: AssemblyState) => Point;
+type AnchorPlacer = (flight: FlightReading) => Point;
 
 const STOPPED = MOTORS[STOPPED_MOTOR];
 
 const ANCHOR_PLACES: Readonly<Record<AnchorId, AnchorPlacer>> = {
-  board: ({ flight }) => flight.position,
-  rider: ({ flight }) => boardPoint(flight, [0, HEAD_HEIGHT, 0]),
-  sideMotorsToe: ({ flight }) => boardPoint(flight, [0, BOARD.propY, SIDE_TOE_Z]),
-  stoppedMotor: ({ flight }) => boardPoint(flight, [STOPPED.x, BOARD.propY, STOPPED.z]),
-  battery: ({ flight }) => boardPoint(flight, [0, BATTERY_CENTRE_Y, 0]),
-  wakeSpot: ({ flight }) => [
-    flight.position[0],
-    flight.surface === 'water' ? WATER_Y : PLATFORM_TOP,
-    flight.position[2],
-  ],
+  board: (flight) => flight.position,
+  sideMotorsToe: (flight) => boardPoint(flight, [0, BOARD.propY, SIDE_TOE_Z]),
+  stoppedMotor: (flight) => boardPoint(flight, [STOPPED.x, BOARD.propY, STOPPED.z]),
 };
-
-function boardVelocity(state: AssemblyState): readonly [number, number] {
-  return [state.flight.speed, 0];
-}
 
 function hiddenObjects(root: Object3D): Object3D[] {
   const hidden: Object3D[] = [];
@@ -57,7 +44,7 @@ export function* createFlyingHoverboardAssembly(
     materials: resources.materials,
     textures: resources.textures,
     tracker,
-    environment: skyEnvironment({ tracker }),
+    environment: gorgeEnvironment(tracker),
     invalidate: resources.invalidate ?? (() => {}),
   };
   const root = new Group();
@@ -73,8 +60,12 @@ export function* createFlyingHoverboardAssembly(
   const riderLabel = new Object3D();
   riderLabel.position.y = HEAD_HEIGHT;
   board.riderMount.add(riderLabel);
-  const anchors = new Map<AnchorId, Object3D>(ANCHOR_IDS.map((id) => [id, new Object3D()]));
-  anchors.forEach((anchor) => root.add(anchor));
+  const anchors: Readonly<Record<AnchorId, Object3D>> = {
+    board: new Object3D(),
+    sideMotorsToe: new Object3D(),
+    stoppedMotor: new Object3D(),
+  };
+  root.add(...Object.values(anchors));
   let state = initial;
   let rider: Rider | null = null;
   let disposed = false;
@@ -86,15 +77,14 @@ export function* createFlyingHoverboardAssembly(
     board.setState(next);
     effects.setState(next);
     rider?.setStance(flight.stance);
-    const surfaceY = flight.surface === 'water' ? WATER_Y : PLATFORM_TOP;
     const rim = boardPoint(flight, [0, BOARD.deck.top, 0]);
     world.setWake({
       spot: [flight.position[0], flight.position[2]],
       strength: flight.wakeOnSurface,
-      velocity: boardVelocity(next),
-      rim: [rim[0], rim[2], rim[1] - surfaceY],
+      velocity: [flight.speed, 0],
+      rim: [rim[0], rim[2], rim[1] - surfaceY(flight.surface)],
     });
-    anchors.forEach((anchor, id) => anchor.position.set(...ANCHOR_PLACES[id](next)));
+    ANCHOR_IDS.forEach((id) => anchors[id].position.set(...ANCHOR_PLACES[id](flight)));
   }
 
   void createRider(resources).then((made) => {
@@ -108,14 +98,14 @@ export function* createFlyingHoverboardAssembly(
   });
 
   apply(initial);
-  const parts: Partial<Record<PartId, Object3D>> = {
+  const parts: Readonly<Record<PartId, Object3D>> = {
     ...board.anchors,
     ...world.anchors,
     ...effects.anchors,
     rider: riderLabel,
   };
   const labelAnchors: ReadonlyMap<PartId, Object3D> = new Map(
-    PART_IDS.map((id) => [id, parts[id] ?? root]),
+    PART_IDS.map((id) => [id, parts[id]]),
   );
 
   return {
@@ -124,17 +114,11 @@ export function* createFlyingHoverboardAssembly(
     update(deltaSeconds, cameraDistance) {
       world.update(deltaSeconds);
       const boardMoving = board.update(deltaSeconds, cameraDistance);
-      const effectsMoving = effects.update(deltaSeconds, cameraDistance);
+      const effectsMoving = effects.update(deltaSeconds);
       return boardMoving || effectsMoving;
     },
     labelAnchors: () => labelAnchors,
-    anchor: (id) => anchors.get(id) ?? root,
-    region(id) {
-      if (id !== 'board') return fixedRegion(id);
-      board.root.updateMatrix();
-      return boardRegion(board.root.matrix);
-    },
-    chaseTarget: () => chaseTargetOf(state.flight),
+    anchor: (id) => anchors[id],
     warmUp(compile: Compile) {
       hiddenObjects(root).forEach((object) => void compile(object));
     },

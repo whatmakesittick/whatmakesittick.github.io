@@ -5,7 +5,8 @@ import { MaterialLibrary } from '@core/scene/materials';
 import { runNow } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
 import { riverCentreZ, terrainHeightAt } from '../../../model/layout';
-import { buildWorld, skyEnvironment } from './index';
+import { gorgeEnvironment } from './environment';
+import { buildWorld } from './index';
 import type { World } from './index';
 
 const DRAW_CALLS = 25;
@@ -20,7 +21,7 @@ function build(): World {
       materials: new MaterialLibrary(),
       textures: null as never,
       tracker,
-      environment: skyEnvironment({ tracker }),
+      environment: gorgeEnvironment(tracker),
       invalidate: () => {},
     }),
   );

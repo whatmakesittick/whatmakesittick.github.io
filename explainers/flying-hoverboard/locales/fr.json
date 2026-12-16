@@ -51,8 +51,7 @@
       "motorStops": "Un moteur s’arrête",
       "leanStart": "Bascule en avant",
       "cruising": "Croisière",
-      "brakeStart": "Freinage",
-      "touchdown": "Atterrissage"
+      "brakeStart": "Freinage"
     }
   },
   "controls": {

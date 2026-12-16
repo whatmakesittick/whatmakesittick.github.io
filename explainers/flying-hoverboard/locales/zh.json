@@ -51,8 +51,7 @@
       "motorStops": "电机停转",
       "leanStart": "板身前倾",
       "cruising": "巡航",
-      "brakeStart": "刹车",
-      "touchdown": "落地"
+      "brakeStart": "刹车"
     }
   },
   "controls": {

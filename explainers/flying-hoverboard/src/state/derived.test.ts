@@ -8,7 +8,7 @@ const CRUISE = { phase: 37, riderKg: 75, motors: 'all' } as const;
 describe('live reading', () => {
   it('reads the check table in the cruise', () => {
     const { flight, battery } = liveReading(CRUISE);
-    expect(flight.distance).toBeCloseTo(140, 0);
+    expect(flight.position[0]).toBeCloseTo(140, 0);
     expect(toKgf(flight.thrustN)).toBeCloseTo(130, 0);
     expect(battery.share).toBeCloseTo(0.94, 2);
   });

@@ -3,6 +3,7 @@ import type { Object3D } from 'three';
 import { activeScheme } from '@core/theme';
 import type { Steps } from '@core/scene/pacing';
 import type { AssemblyState } from '../../../ids';
+import { surfaceY } from '../../../model/layout';
 import { SCHEME_COLORS } from '../../../theme';
 import type { BuildContext } from '../context';
 import { Airflow } from './airflow';
@@ -10,7 +11,7 @@ import { PlaybackClock } from './clock';
 import { CentreOfMassOverlay } from './centreOfMass';
 import { EFFECTS_LOOKS } from './constants';
 import { SurfaceDecals } from './decals';
-import { Downwash, surfaceY } from './downwash';
+import { Downwash } from './downwash';
 import { ForceOverlay } from './forces';
 import { boardFrame, emptyFrame } from './frame';
 
@@ -19,7 +20,7 @@ export interface Effects {
   boardRoot: Group;
   anchors: Readonly<Record<'wake' | 'forceArrows' | 'centreOfMass', Object3D>>;
   setState(state: AssemblyState): void;
-  update(deltaSeconds: number, cameraDistance: number): boolean;
+  update(deltaSeconds: number): boolean;
   dispose(): void;
 }
 
@@ -52,7 +53,7 @@ export function* buildEffects(context: BuildContext): Steps<Effects> {
       clock.observe(state);
       boardFrame(flight, frame);
       downwash.setState(flight, decals.setState(flight, frame));
-      airflow.setState(state, frame, downwash.centre, surfaceY(flight));
+      airflow.setState(state, frame, downwash.centre, surfaceY(flight.surface));
       forces.setState(state, frame);
       centre.setState(state, frame);
     },

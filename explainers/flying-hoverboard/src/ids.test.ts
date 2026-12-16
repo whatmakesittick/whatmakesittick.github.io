@@ -9,7 +9,6 @@ import {
   PART_IDS,
   PHASE_IDS,
   PRESET_IDS,
-  REGION_IDS,
 } from './ids';
 
 function unique(values: readonly string[]): boolean {
@@ -17,17 +16,10 @@ function unique(values: readonly string[]): boolean {
 }
 
 describe('ids', () => {
-  it('names every part, motor, phase, moment, preset, view, region and anchor once', () => {
-    [
-      PART_IDS,
-      MOTOR_IDS,
-      PHASE_IDS,
-      MOMENT_IDS,
-      PRESET_IDS,
-      CAMERA_VIEW_IDS,
-      REGION_IDS,
-      ANCHOR_IDS,
-    ].forEach((ids) => expect(unique(ids)).toBe(true));
+  it('names every part, motor, phase, moment, preset, view and anchor once', () => {
+    [PART_IDS, MOTOR_IDS, PHASE_IDS, MOMENT_IDS, PRESET_IDS, CAMERA_VIEW_IDS, ANCHOR_IDS].forEach(
+      (ids) => expect(unique(ids)).toBe(true),
+    );
   });
 
   it('ranks every part for labels exactly once', () => {

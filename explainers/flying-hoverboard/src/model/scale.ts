@@ -13,10 +13,6 @@ export function toKgf(newtons: number): number {
   return newtons / G;
 }
 
-export function fromKgf(kgf: number): number {
-  return kgf * G;
-}
-
 export function cameraFloor(x: number, z: number): number {
   return Math.max(terrainHeightAt(x, unshiftedZ(x, z)), WATER_Y) + MIN_CAMERA_CLEARANCE_M;
 }

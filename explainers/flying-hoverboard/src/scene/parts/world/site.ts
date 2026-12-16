@@ -22,7 +22,6 @@ export const JETTY = {
   base: -3.4,
   kerb: { width: 0.32, height: 0.24, from: 6.5 },
   bollards: { from: 9, to: 31, spacing: 5.5, radius: 0.09, height: 0.8, cap: 0.1 },
-  cutwater: { length: 1.6, width: 1.2 },
 } as const;
 
 export const PLATFORM = {

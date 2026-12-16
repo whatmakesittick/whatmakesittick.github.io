@@ -13,12 +13,12 @@ import type { BufferGeometry, IUniform } from 'three';
 import { smoothstep } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import type { FlightReading } from '../../../ids';
-import { SUN_POSITIONS, sunDirection } from '../../../theme';
+import { surfaceY } from '../../../model/layout';
+import { SUN_POSITIONS, directionOf } from '../../../theme';
 import type { Scheme } from '@core/theme';
 import type { BuildContext } from '../context';
 import { RENDER_ORDER, RIM_GLOW, SHADOW, SHADOW_LIGHT } from './constants';
 import type { EffectsLook } from './constants';
-import { surfaceY } from './downwash';
 import type { BoardFrame } from './frame';
 import { deckOutline, planEdges, planeProjection, shiftedPoint, silhouette } from './silhouette';
 import type { PlanEdge } from './silhouette';
@@ -145,7 +145,7 @@ function cover(mesh: Mesh, reach: number, y: number): void {
 export function shadowLight(scheme: Scheme): Vector3 {
   const sun = SUN_POSITIONS[scheme];
   const elevationDeg = Math.max(sun.elevationDeg, SHADOW_LIGHT.minElevationDeg);
-  return new Vector3(...sunDirection({ ...sun, elevationDeg }));
+  return new Vector3(...directionOf({ ...sun, elevationDeg }));
 }
 
 export class SurfaceDecals {
@@ -188,7 +188,7 @@ export class SurfaceDecals {
   }
 
   setState(flight: FlightReading, frame: BoardFrame): number {
-    const ground = surfaceY(flight);
+    const ground = surfaceY(flight.surface);
     const height = point.setFromMatrixPosition(frame.matrix).y - ground;
     const fade = 1 - smoothstep(height, ...SHADOW.fade);
     this.shadow.visible = fade > 0;

@@ -1,5 +1,5 @@
 import { BufferAttribute, Color, CylinderGeometry, Mesh, Quaternion, Vector3 } from 'three';
-import type { BufferGeometry, Material } from 'three';
+import type { BufferGeometry, ColorRepresentation, Material } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { box } from '@core/scene/geometry/box';
 import type { ResourceTracker } from '@core/scene/resources';
@@ -9,6 +9,10 @@ export type Triple = readonly [number, number, number];
 
 const CYLINDER_SIDES = 10;
 const UP = new Vector3(0, 1, 0);
+
+export function widen([from, to]: Span, by: number): Span {
+  return [from - by, to + by];
+}
 
 export function slab(x: Span, y: Span, z: Span): BufferGeometry {
   return box({ minX: x[0], maxX: x[1], minY: y[0], maxY: y[1], minZ: z[0], maxZ: z[1] });
@@ -55,8 +59,8 @@ export function metreUvs(geometry: BufferGeometry, tile: number): BufferGeometry
   return geometry;
 }
 
-export function tinted(geometry: BufferGeometry, hex: string): BufferGeometry {
-  const colour = new Color(hex);
+export function tinted(geometry: BufferGeometry, tint: ColorRepresentation): BufferGeometry {
+  const colour = new Color(tint);
   const count = geometry.getAttribute('position').count;
   const colours = new Float32Array(count * 3);
   for (let index = 0; index < count; index += 1) colour.toArray(colours, index * 3);

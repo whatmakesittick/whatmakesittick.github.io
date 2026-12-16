@@ -42,6 +42,5 @@ export type AssemblySource = ReadingSource & Pick<HoverboardState, 'playing' | '
 
 export function assemblyStateOf(state: AssemblySource): AssemblyState {
   const { phase, playing, riderKg, motors, view } = state;
-  const { flight, battery } = liveReading(state);
-  return { phase, playing, flight, battery, riderKg, motors, view };
+  return { phase, playing, flight: liveReading(state).flight, riderKg, motors, view };
 }

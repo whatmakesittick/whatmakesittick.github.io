@@ -51,8 +51,7 @@
       "motorStops": "Se para el motor",
       "leanStart": "Inclinación al frente",
       "cruising": "En crucero",
-      "brakeStart": "Frenado",
-      "touchdown": "Toca tierra"
+      "brakeStart": "Frenado"
     }
   },
   "controls": {

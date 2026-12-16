@@ -1,6 +1,6 @@
 import { AdditiveBlending, Color, DoubleSide, Mesh, ShaderMaterial } from 'three';
 import type { MeshStandardMaterial } from 'three';
-import { BOARD } from '../../../model';
+import { BOARD, DECK_OUTLINE } from '../../../model';
 import { LOOK } from '../../finishes';
 import {
   extrudeBevelled,
@@ -18,8 +18,6 @@ import type { BoardKit } from './kit';
 const { deck, centrePlate, lightRim } = BOARD;
 const HALF_LENGTH = deck.length / 2;
 const HALF_WIDTH = deck.width / 2;
-const END_HALF = deck.endWidth / 2;
-const CHAMFER_X = 0.75;
 const END_RADIUS = 0.1;
 const JUNCTION_RADIUS = 0.17;
 const CORNER_SAMPLES = 7;
@@ -41,17 +39,6 @@ const HALO = {
   underGap: 0.0015,
 };
 const HALO_STRENGTH = 0.6;
-
-const RAW_OUTLINE: readonly Plan[] = [
-  [HALF_LENGTH, -END_HALF],
-  [HALF_LENGTH, END_HALF],
-  [CHAMFER_X, HALF_WIDTH],
-  [-CHAMFER_X, HALF_WIDTH],
-  [-HALF_LENGTH, END_HALF],
-  [-HALF_LENGTH, -END_HALF],
-  [-CHAMFER_X, -HALF_WIDTH],
-  [CHAMFER_X, -HALF_WIDTH],
-];
 
 const HALO_VERTEX = `
 varying vec2 vUv;
@@ -79,19 +66,19 @@ export interface DeckLights {
 }
 
 function isEnd(point: Plan): boolean {
-  return Math.abs(point[0]) > (CHAMFER_X + HALF_LENGTH) / 2;
+  return Math.abs(point[0]) > (deck.shoulderX + HALF_LENGTH) / 2;
 }
 
 export function deckOutline(inset = 0): Plan[] {
-  const polygon = inset === 0 ? [...RAW_OUTLINE] : offsetConvex(RAW_OUTLINE, -inset);
+  const polygon = inset === 0 ? [...DECK_OUTLINE] : offsetConvex(DECK_OUTLINE, -inset);
   const radii = polygon.map((point) => (isEnd(point) ? END_RADIUS : JUNCTION_RADIUS) - inset);
   return fillet(polygon, radii, CORNER_SAMPLES);
 }
 
 function innerCorners(): { junctionX: number; endZ: number } {
-  const inner = offsetConvex(RAW_OUTLINE, -deck.rim);
-  const junction = inner.find((point) => !isEnd(point) && point[0] > 0) ?? RAW_OUTLINE[2];
-  const end = inner.find((point) => isEnd(point) && point[0] > 0) ?? RAW_OUTLINE[1];
+  const inner = offsetConvex(DECK_OUTLINE, -deck.rim);
+  const junction = inner.find((point) => !isEnd(point) && point[0] > 0) ?? DECK_OUTLINE[2];
+  const end = inner.find((point) => isEnd(point) && point[0] > 0) ?? DECK_OUTLINE[1];
   return { junctionX: junction[0], endZ: Math.abs(end[1]) };
 }
 

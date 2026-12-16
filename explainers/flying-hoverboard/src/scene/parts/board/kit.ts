@@ -66,13 +66,11 @@ export class BoardKit {
     return mesh;
   }
 
-  flush(): number {
+  flush(): void {
     this.batches.forEach(({ group, parts }, material) => {
       const mesh = new Mesh(this.tracker.track(merge(parts)), material);
       this.roots[group].add(mesh);
     });
-    const count = this.batches.size;
     this.batches.clear();
-    return count;
   }
 }

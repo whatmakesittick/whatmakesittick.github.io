@@ -17,7 +17,6 @@ export interface FlowLine {
   positions: Float32Array;
   speeds: Float32Array;
   times: Float32Array;
-  discIndex: number;
 }
 
 const { inflow, wake, turn, wall } = FLOW.samples;
@@ -40,7 +39,6 @@ export function flowLine(): FlowLine {
     positions: new Float32Array(LINE_SAMPLES * XYZ),
     speeds: new Float32Array(LINE_SAMPLES),
     times: new Float32Array(LINE_SAMPLES),
-    discIndex: inflow,
   };
 }
 
@@ -73,7 +71,7 @@ class Tracer {
 }
 
 function lagBehind(line: FlowLine, speed: number): void {
-  const discTime = line.times[line.discIndex];
+  const discTime = line.times[inflow];
   for (let index = 0; index < LINE_SAMPLES; index++) {
     const lag = (line.times[index] - discTime) * speed;
     line.positions[index * XYZ] -= Math.max(lag, -FLOW.inflowLeanMax);

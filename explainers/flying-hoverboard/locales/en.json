@@ -51,8 +51,7 @@
       "motorStops": "The motor stops",
       "leanStart": "Tipping forward",
       "cruising": "Cruising",
-      "brakeStart": "Braking",
-      "touchdown": "Touchdown"
+      "brakeStart": "Braking"
     }
   },
   "controls": {

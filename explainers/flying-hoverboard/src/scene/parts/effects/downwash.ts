@@ -4,8 +4,9 @@ import { FULL_TURN, clamp, lerp, smoothstep } from '@core/math';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { FlightReading } from '../../../ids';
 import { CRUISE_MS } from '../../../model/constants';
-import { WATER_Y } from '../../../model/layout';
+import { surfaceY } from '../../../model/layout';
 import type { BuildContext } from '../context';
+import { seeded } from '../world/noise';
 import {
   DOWNWASH,
   KIND_SPECS,
@@ -17,7 +18,6 @@ import {
 import type { EffectsLook, ParticleKind } from './constants';
 import { deadParticle, emitParticle, isAlive, stepParticle } from './particles';
 import type { Emitter, Particle } from './particles';
-import { seededRandom } from './random';
 
 const SCALE_ATTRIBUTE = 'aScale';
 const STREAK_ATTRIBUTE = 'aStreak';
@@ -59,10 +59,6 @@ interface KindRange {
   carry: number;
 }
 
-export function surfaceY(flight: Pick<FlightReading, 'surface'>): number {
-  return flight.surface === 'water' ? WATER_Y : 0;
-}
-
 function downwashMaterial(context: BuildContext): PointsMaterial {
   const material = createPointMaterial(context.textures.dot, POINT_SIZE_PER_METRE);
   material.onBeforeCompile = (shader) => {
@@ -99,7 +95,7 @@ export class Downwash {
   private readonly streakAttribute: BufferAttribute;
   private readonly ranges = kindRanges();
   private readonly particles: Particle[];
-  private readonly random = seededRandom(DOWNWASH.seed);
+  private readonly random = seeded(DOWNWASH.seed);
   private readonly tones: Readonly<Record<ParticleKind, Color>>;
   private readonly rim: Color;
   private readonly look: EffectsLook;
@@ -173,7 +169,7 @@ export class Downwash {
     emitter.centreX = -gap * lag;
     emitter.radiusX = ring.x + grow;
     emitter.radiusZ = ring.z + grow;
-    emitter.surfaceY = surfaceY(flight);
+    emitter.surfaceY = surfaceY(flight.surface);
     emitter.strength = flight.wakeOnSurface;
     emitter.lean = -(
       flight.wakeSpeed * Math.sin(flight.tilt) * DOWNWASH.wakeLean +

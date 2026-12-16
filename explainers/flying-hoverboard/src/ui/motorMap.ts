@@ -7,7 +7,7 @@ import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { watchLocalized, watchShallow } from '@core/ui/subscribe';
 import type { FlightReading, PlanOffset } from '../ids';
-import { BOARD, MOTORS, PROP_RADIUS_M, SPIN_SIGNS } from '../model';
+import { BOARD, DECK_OUTLINE, MOTORS, PROP_RADIUS_M, SPIN_SIGNS } from '../model';
 import type { MotorSpec } from '../model';
 import { liveReading } from '../state';
 import type { HoverboardStore, HoverboardStoreState } from '../state';
@@ -19,7 +19,6 @@ type Point2 = readonly [x: number, y: number];
 
 const UNITS_PER_M = 100;
 const MARGIN_M = 0.06;
-const DECK_TAPER_M = 0.3;
 const HUB_RADIUS_M = 0.04;
 const CROSS_HALF_M = 0.15;
 const ARROW = { radiusM: 0.14, spanDeg: 280, headM: 0.075, halfWidthM: 0.055 } as const;
@@ -31,10 +30,7 @@ const COORDINATE_PRECISION = 100;
 const OPACITY_PRECISION = 100;
 const LANGUAGE_ONLY = () => null;
 
-const HALF_LENGTH = BOARD.deck.length / 2;
 const HALF_WIDTH = BOARD.deck.width / 2;
-const HALF_END = BOARD.deck.endWidth / 2;
-const SHOULDER = HALF_LENGTH - DECK_TAPER_M;
 
 interface MotorMark {
   group: SVGGElement;
@@ -69,17 +65,6 @@ export function planViewBox(): string {
   const halfHeight = extent((motor) => motor.x);
   return [-halfWidth, -halfHeight, 2 * halfWidth, 2 * halfHeight].map(round).join(' ');
 }
-
-const DECK_OUTLINE: readonly PlanOffset[] = [
-  [HALF_LENGTH, HALF_END],
-  [SHOULDER, HALF_WIDTH],
-  [-SHOULDER, HALF_WIDTH],
-  [-HALF_LENGTH, HALF_END],
-  [-HALF_LENGTH, -HALF_END],
-  [-SHOULDER, -HALF_WIDTH],
-  [SHOULDER, -HALF_WIDTH],
-  [HALF_LENGTH, -HALF_END],
-];
 
 function armRoot({ x, z, group }: MotorSpec): PlanOffset | null {
   const [rootX, rootZ] = BOARD.arms.cornerRoot;

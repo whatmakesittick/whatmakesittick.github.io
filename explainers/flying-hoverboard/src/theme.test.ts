@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PHASE_IDS } from './ids';
-import { PHASE_TONES, SCHEME_COLORS, SUN_POSITIONS, sunDirection } from './theme';
+import { SCHEME_COLORS, SUN_POSITIONS, THEME, directionOf } from './theme';
 
 const HEX = /^#[0-9a-f]{6}$/;
 
@@ -13,12 +13,12 @@ describe('theme', () => {
   });
 
   it('tones every phase', () => {
-    PHASE_IDS.forEach((id) => expect(PHASE_TONES[id]).toMatch(HEX));
+    PHASE_IDS.forEach((id) => expect(THEME[id]).toMatch(HEX));
   });
 
   it('points the sun above the horizon with a unit vector', () => {
     Object.values(SUN_POSITIONS).forEach((position) => {
-      const [x, y, z] = sunDirection(position);
+      const [x, y, z] = directionOf(position);
       expect(Math.hypot(x, y, z)).toBeCloseTo(1, 9);
       expect(y).toBeGreaterThan(0);
     });

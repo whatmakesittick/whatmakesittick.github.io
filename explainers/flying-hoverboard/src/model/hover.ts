@@ -13,14 +13,11 @@ import {
   WH_PER_KG,
 } from './constants';
 import { allocate } from './allocate';
-import { BOARD, MASS_HEIGHTS, RIDER, comHeight } from './layout';
 
 const SECONDS_PER_HOUR = 3600;
 const SECONDS_PER_MINUTE = 60;
 const WATTS_PER_KILOWATT = 1000;
 const GROUND_EFFECT_FLOOR = PROP_RADIUS_M / 2;
-const ROD_INERTIA_DIVISOR = 12;
-const BOARD_GYRATION_M = 0.5;
 
 export function idealPowerW(thrustN: number, areaM2: number): number {
   return thrustN ** 1.5 / Math.sqrt(2 * RHO * areaM2);
@@ -65,23 +62,4 @@ export function minutesOn(wattHours: number, powerKw: number): number {
 
 export function hoverMinutes(massKg: number, batteryKg: number, motors: MotorsChoice): number {
   return minutesOn(usableWh(batteryKg), hoverPowerKw(massKg, motors));
-}
-
-export function rollInertia(riderKg: number): number {
-  const centre = comHeight(riderKg);
-  const [, height, width] = BOARD.battery.size;
-  const rider =
-    (riderKg * RIDER.stature * RIDER.stature) / ROD_INERTIA_DIVISOR +
-    riderKg * (RIDER.comY - centre) ** 2;
-  const battery =
-    (BATTERY_KG * (height * height + width * width)) / ROD_INERTIA_DIVISOR +
-    BATTERY_KG * (MASS_HEIGHTS.battery - centre) ** 2;
-  const board =
-    BOARD_KG * BOARD_GYRATION_M * BOARD_GYRATION_M + BOARD_KG * (MASS_HEIGHTS.board - centre) ** 2;
-  return rider + battery + board;
-}
-
-export function tipSeconds(riderKg: number, shiftM: number, angleRad: number): number {
-  const moment = riderKg * G * shiftM;
-  return Math.sqrt((2 * angleRad * rollInertia(riderKg)) / moment);
 }

@@ -1,14 +1,14 @@
 import type { LabelPolicy } from '@core/scene/presetBinder';
 import type { AssemblyState, PartId } from '../ids';
 
-export type DrawnSource = Pick<AssemblyState, 'flight' | 'view' | 'motors'>;
+export type DrawnSource = Pick<AssemblyState, 'flight' | 'view'>;
 
 type DrawnTest = (state: DrawnSource) => boolean;
 
 const NO_PARTS: ReadonlySet<string> = new Set();
 
 const DRAWN_WHEN: Readonly<Partial<Record<PartId, DrawnTest>>> = {
-  stoppedMotor: ({ motors, flight }) => motors === 'oneOut' && flight.stopped !== null,
+  stoppedMotor: ({ flight }) => flight.stopped !== null,
   forceArrows: ({ view }) => view.forces,
   centreOfMass: ({ view }) => view.centreOfMass,
   wake: ({ flight }) => flight.wakeOnSurface > 0,

@@ -1,11 +1,10 @@
 import { Group } from 'three';
-import type { Texture, Object3D } from 'three';
+import type { Object3D } from 'three';
 import type { Steps } from '@core/scene/pacing';
 import { anchorAt } from '@core/scene/parts';
 import { ResourceTracker } from '@core/scene/resources';
 import type { BuildContext } from '../context';
 import { buildVisitorSite } from './centre';
-import { gorgeEnvironment } from './environment';
 import { siteFinishes } from './finishes';
 import { buildTakeOffPad } from './pad';
 import { createWorldTextures, paintWorldTextures } from './paint/textures';
@@ -21,8 +20,6 @@ import { buildTrees } from './trees';
 import { createWater } from './water';
 import type { WakeInput } from './water';
 
-export type { WakeInput } from './water';
-
 export interface World {
   root: Group;
   anchors: Readonly<Record<'gorge' | 'takeOffPad' | 'landingPlatform', Object3D>>;
@@ -36,10 +33,6 @@ const ANCHORS = {
   takeOffPad: [APRON.x[0] + 1.5, 0.05, APRON.z[1]],
   landingPlatform: [PLATFORM.x[0], 0.05, PLATFORM.z[1] - 1.5],
 } as const;
-
-export function skyEnvironment(context: Pick<BuildContext, 'tracker'>): Texture {
-  return gorgeEnvironment(context.tracker);
-}
 
 export function* buildWorld(context: BuildContext): Steps<World> {
   const { materials } = context;

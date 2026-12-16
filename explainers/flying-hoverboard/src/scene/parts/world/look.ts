@@ -1,6 +1,6 @@
 import { activeScheme } from '@core/theme';
 import type { Scheme } from '@core/theme';
-import { SUN_POSITIONS, THEME, sunDirection } from '../../../theme';
+import { SUN_POSITIONS, THEME, directionOf } from '../../../theme';
 
 export interface MistLook {
   color: string;
@@ -98,7 +98,7 @@ const LOOKS: Readonly<Record<Scheme, WorldLook>> = {
 
 export const LOOK = LOOKS[activeScheme()];
 
-export const SUN_DIRECTION = sunDirection(SUN_POSITIONS[activeScheme()]);
+export const SUN_DIRECTION = directionOf(SUN_POSITIONS[activeScheme()]);
 
 export const PALETTE = {
   rock: THEME.rock,

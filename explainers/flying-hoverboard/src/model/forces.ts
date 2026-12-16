@@ -7,11 +7,9 @@ export const MOTOR_ARROW_GAIN = 2;
 export const SIDEWAYS_ARROW_GAIN = 10;
 
 export interface ForceReading {
-  weight: number;
   thrust: number;
   drag: number;
   sideways: number;
-  motors: readonly number[];
 }
 
 export function dragN(speed: number): number {
@@ -21,11 +19,9 @@ export function dragN(speed: number): number {
 export function forcesAt(flight: FlightReading, riderKg: number): ForceReading {
   const weight = totalMassKg(riderKg) * G;
   return {
-    weight: 1,
     thrust: flight.thrustN / weight,
     drag: dragN(flight.speed) / weight,
     sideways: (flight.thrustN * Math.sin(flight.tilt)) / weight,
-    motors: flight.motorThrustsN.map((value) => value / weight),
   };
 }
 

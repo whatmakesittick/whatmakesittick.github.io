@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { cliffFace, heelShift } from './cliff';
+import { G } from './constants';
 import { WATER_Y, riverCentreZ, terrainHeightAt } from './layout';
-import { MIN_CAMERA_CLEARANCE_M, cameraFloor, fromKgf, toKgf, toKmh } from './scale';
+import { MIN_CAMERA_CLEARANCE_M, cameraFloor, toKgf, toKmh } from './scale';
 
 describe('scale', () => {
   it('converts units', () => {
     expect(toKmh(8)).toBeCloseTo(28.8, 9);
-    expect(toKgf(fromKgf(30))).toBeCloseTo(30, 9);
+    expect(toKgf(30 * G)).toBeCloseTo(30, 9);
   });
 
   it('keeps the camera above the water and rides up over the cliff', () => {

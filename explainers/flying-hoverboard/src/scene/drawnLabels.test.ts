@@ -15,17 +15,9 @@ describe('drawn labels', () => {
     const labels = new DrawnLabels(policy);
     labels.setWanted(WANTED, new Set());
     const view = { ...DEFAULT_VIEW, forces: true };
-    labels.follow({
-      view,
-      motors: 'oneOut',
-      ...liveReading({ phase: 9.5, riderKg: 75, motors: 'oneOut' }),
-    });
+    labels.follow({ view, ...liveReading({ phase: 9.5, riderKg: 75, motors: 'oneOut' }) });
     expect(policy.calls.at(-1)).toEqual(['forceArrows', 'deck']);
-    labels.follow({
-      view,
-      motors: 'oneOut',
-      ...liveReading({ phase: 12, riderKg: 75, motors: 'oneOut' }),
-    });
+    labels.follow({ view, ...liveReading({ phase: 12, riderKg: 75, motors: 'oneOut' }) });
     expect(policy.calls.at(-1)).toEqual(['stoppedMotor', 'forceArrows', 'deck']);
   });
 
@@ -34,7 +26,7 @@ describe('drawn labels', () => {
     const labels = new DrawnLabels(policy);
     labels.setWanted(WANTED, new Set());
     const reading = liveReading({ phase: 12, riderKg: 75, motors: 'all' });
-    labels.follow({ view: DEFAULT_VIEW, motors: 'all', ...reading });
+    labels.follow({ view: DEFAULT_VIEW, ...reading });
     expect(policy.calls.at(-1)).toEqual(['deck']);
   });
 });

@@ -1,4 +1,4 @@
-import { clamp, smoothstep } from '@core/math';
+import { FULL_TURN, clamp, smoothstep } from '@core/math';
 import { PHASE_IDS } from '../ids';
 import type { FlightReading, MomentId, MotorsChoice, PhaseId, PlanOffset } from '../ids';
 import { allocate, blendThrusts } from './allocate';
@@ -24,7 +24,7 @@ import {
   WOBBLE_SETTLE_S,
 } from './constants';
 import { electricPowerW, groundEffect, totalMassKg, wakeSpeed } from './hover';
-import { MOTORS, PROP_Y, WATER_Y, comHeight, surfaceAt } from './layout';
+import { MOTORS, PROP_Y, comHeight, surfaceAt, surfaceY } from './layout';
 import { TILT_LAG_S, stanceAt } from './stance';
 
 export interface PhaseRange {
@@ -54,7 +54,6 @@ export const MOMENTS: Readonly<Record<MomentId, number>> = {
   leanStart: PHASE_RANGES.lean.start,
   cruising: PHASE_RANGES.cruise.start,
   brakeStart: PHASE_RANGES.brake.start,
-  touchdown: TOUCHDOWN_S,
 };
 
 interface ShiftWave {
@@ -70,7 +69,6 @@ const SHIFT_WAVES: Readonly<Record<'x' | 'z', ShiftWave>> = {
 const SHIFT_ORIGIN_S = PHASE_RANGES.hover.start;
 const SHIFT_RAMP_S = 2;
 const HOVER_BLEND_S = 1;
-const FULL_TURN = Math.PI * 2;
 const WOBBLE_PEAK_S = WOBBLE_SETTLE_S / 4;
 const REFERENCE_THRUST_N = REV_REFERENCE_KGF * G;
 const WAKE_GAP_START_M = 0.5;
@@ -88,11 +86,6 @@ export function phaseAt(seconds: number): PhaseId {
 function smootherstep(share: number): number {
   const u = clamp(share, 0, 1);
   return u * u * u * (10 - 15 * u + 6 * u * u);
-}
-
-function smootherSlope(share: number): number {
-  if (share <= 0 || share >= 1) return 0;
-  return 30 * share * share * (1 - share) * (1 - share);
 }
 
 function smootherCurve(share: number): number {
@@ -164,17 +157,6 @@ export function heightAt(seconds: number): number {
   if (time < LEAN.end) return HOVER_M - (HOVER_M - CRUISE_M) * smootherstep(shareIn(time, LEAN));
   if (time < DESCENT.start) return CRUISE_M;
   if (time < DESCENT.end) return CRUISE_M * (1 - smootherstep(shareIn(time, DESCENT)));
-  return 0;
-}
-
-export function climbRateAt(seconds: number): number {
-  const time = clampSeconds(seconds);
-  if (time > LIFT.start && time < LIFT.end)
-    return (HOVER_M * smootherSlope(shareIn(time, LIFT))) / LIFT_SECONDS;
-  if (time > LEAN.start && time < LEAN.end)
-    return (-(HOVER_M - CRUISE_M) * smootherSlope(shareIn(time, LEAN))) / LEAN_SECONDS;
-  if (time > DESCENT.start && time < DESCENT.end)
-    return (-CRUISE_M * smootherSlope(shareIn(time, DESCENT))) / DESCENT_SECONDS;
   return 0;
 }
 
@@ -296,21 +278,18 @@ export function flightAt(seconds: number, riderKg: number, motors: MotorsChoice)
   const distance = distanceAt(time);
   const surface = surfaceAt(distance);
   const height = heightAt(time) - WOBBLE_DIP_M * wobble;
-  const surfaceGap = heightAt(time) + PROP_Y - (surface === 'water' ? WATER_Y : 0);
+  const surfaceGap = heightAt(time) + PROP_Y - surfaceY(surface);
   const effect = groundEffect(surfaceGap);
   const centre = comHeight(riderKg);
   const spinning = thrust > 0;
   const activeArea = DISC_AREA_M2 - (stopped === null ? 0 : PROP_AREA_M2);
   return {
-    phase: phaseAt(time),
     position: [distance, height + centre, 0],
     comHeight: centre,
     tilt,
     roll,
     height,
     speed,
-    distance,
-    onGround,
     thrustN: thrust,
     maxThrustN: (MOTOR_COUNT - (stopped === null ? 0 : 1)) * MOTOR_MAX_KGF * G,
     motorThrustsN: thrusts,

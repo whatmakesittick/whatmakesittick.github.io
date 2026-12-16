@@ -51,8 +51,7 @@
       "motorStops": "モーター停止",
       "leanStart": "機首下げ",
       "cruising": "巡航",
-      "brakeStart": "減速",
-      "touchdown": "接地"
+      "brakeStart": "減速"
     }
   },
   "controls": {

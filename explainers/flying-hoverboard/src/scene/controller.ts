@@ -2,10 +2,11 @@ import { Vector3 } from 'three';
 import type { Object3D } from 'three';
 import { CameraViews } from '@core/scene/cameraViews';
 import { runPaced } from '@core/scene/pacing';
+import { regionFromSpec } from '@core/scene/regions';
 import type { SceneShell } from '@core/scene/shell';
 import { whenIdle } from '@core/scene/warmUp';
-import type { AnchorId, AssemblyState, CameraView, Point, RegionId } from '../ids';
-import { WATER_Y, cameraFloor } from '../model';
+import type { AnchorId, AssemblyState, CameraView, Point } from '../ids';
+import { GORGE_BOUNDS, WATER_Y, cameraFloor } from '../model';
 import { createAssembly } from './assembly';
 import type { Assembly } from './assembly';
 import { FOLLOW_VIEWS, cameraViews } from './cameraViews';
@@ -15,9 +16,7 @@ export type HoverboardControllerDependencies = Pick<
   'scene' | 'materials' | 'textures' | 'labels' | 'rig' | 'viewport' | 'invalidate'
 >;
 
-export type ViewFramer = Pick<CameraViews<CameraView, RegionId>, 'frame'>;
-
-const BOUNDS_REGION: RegionId = 'gorge';
+export type ViewFramer = Pick<CameraViews<CameraView>, 'frame'>;
 
 export function liftAboveFloor(position: Vector3): boolean {
   const floor = cameraFloor(position.x, position.z);
@@ -29,7 +28,7 @@ export function liftAboveFloor(position: Vector3): boolean {
 export class HoverboardController {
   readonly views: ViewFramer;
   private readonly dependencies: HoverboardControllerDependencies;
-  private readonly cameraViews: CameraViews<CameraView, RegionId>;
+  private readonly cameraViews: CameraViews<CameraView>;
   private assembly: Assembly | null = null;
   private followed: AnchorId = 'board';
   private cancelWarmUp: () => void = () => {};
@@ -38,12 +37,9 @@ export class HoverboardController {
 
   constructor(dependencies: HoverboardControllerDependencies) {
     this.dependencies = dependencies;
-    this.cameraViews = new CameraViews<CameraView, RegionId>(dependencies.rig, {
-      views: cameraViews({
-        chase: () => this.assembly?.chaseTarget() ?? null,
-        anchor: (id) => this.anchorPoint(id),
-      }),
-      region: (id) => this.assembly?.region(id) ?? null,
+    this.cameraViews = new CameraViews<CameraView>(dependencies.rig, {
+      views: cameraViews((id) => this.anchorPoint(id)),
+      region: () => null,
       anchor: () => this.assembly?.anchor(this.followed) ?? null,
     });
     this.views = {
@@ -68,7 +64,7 @@ export class HoverboardController {
     this.assembly = assembly;
     scene.add(assembly.root);
     labels.attach(assembly.labelAnchors());
-    rig.setBounds(assembly.region(BOUNDS_REGION), WATER_Y);
+    rig.setBounds(regionFromSpec(GORGE_BOUNDS), WATER_Y);
     this.cancelWarmUp = whenIdle(() => assembly.warmUp?.((object) => this.compileHidden(object)));
   }
 

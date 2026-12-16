@@ -3,7 +3,7 @@ import { formatFixed, formatNumber } from '@core/format';
 import { t } from '@core/i18n';
 import { PHASE_IDS } from './ids';
 import { CYCLE_SECONDS, PHASE_RANGES, SPEED_RANGE, phaseAt, rate } from './model';
-import { PHASE_TONES } from './theme';
+import { THEME } from './theme';
 
 const SCRUBBER_STEP_S = 0.1;
 const FINE_STEP_S = 0.5;
@@ -39,7 +39,7 @@ const PHASES: readonly Phase[] = PHASE_IDS.map((id) => ({
   end: PHASE_RANGES[id].end,
   labelKey: `timeline.phase.${id}`,
   jumpLabelKey: `timeline.jump.${id}`,
-  tone: PHASE_TONES[id],
+  tone: THEME[id],
 }));
 
 export const HOVERBOARD_TIMELINE: Timeline = {

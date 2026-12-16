@@ -5,7 +5,7 @@ import { riverCentreZ } from '../../../model/layout';
 import type { SiteFinishes } from './finishes';
 import { ROWS, gridIndex } from './grid';
 import { ROAD_TILE, STONE_TILE_M } from './paint/layouts';
-import { bar, meshOf, metreUvs, post, railRun, slab, steps, tinted } from './shapes';
+import { bar, meshOf, metreUvs, post, railRun, slab, steps, tinted, widen } from './shapes';
 import type { Triple } from './shapes';
 import { worldMaterial } from './shading';
 import { CENTRE, LAMPS, PAVING, ROAD, STAIR, TERRACE_Y } from './site';
@@ -29,10 +29,6 @@ const CAR_PARK_U: Span = [0.14, 0.42];
 
 const GROUND = TERRACE_Y;
 const PAVE: Span = [GROUND, GROUND + PAVE_LIFT];
-
-function widen([from, to]: Span, by: number): Span {
-  return [from - by, to + by];
-}
 
 function roadStrip(): BufferGeometry {
   const positions: number[] = [];

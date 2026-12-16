@@ -86,14 +86,7 @@ export const PHASE_IDS = [
 
 export type PhaseId = (typeof PHASE_IDS)[number];
 
-export const MOMENT_IDS = [
-  'liftOff',
-  'motorStops',
-  'leanStart',
-  'cruising',
-  'brakeStart',
-  'touchdown',
-] as const;
+export const MOMENT_IDS = ['liftOff', 'motorStops', 'leanStart', 'cruising', 'brakeStart'] as const;
 
 export type MomentId = (typeof MOMENT_IDS)[number];
 
@@ -130,18 +123,7 @@ export const CAMERA_VIEW_IDS = [
 
 export type CameraView = (typeof CAMERA_VIEW_IDS)[number];
 
-export const REGION_IDS = ['board', 'pad', 'platform', 'run', 'gorge'] as const;
-
-export type RegionId = (typeof REGION_IDS)[number];
-
-export const ANCHOR_IDS = [
-  'board',
-  'rider',
-  'sideMotorsToe',
-  'stoppedMotor',
-  'battery',
-  'wakeSpot',
-] as const;
+export const ANCHOR_IDS = ['board', 'sideMotorsToe', 'stoppedMotor'] as const;
 
 export type AnchorId = (typeof ANCHOR_IDS)[number];
 
@@ -178,15 +160,12 @@ export interface RiderStance {
 }
 
 export interface FlightReading {
-  phase: PhaseId;
   position: Point;
   comHeight: number;
   tilt: number;
   roll: number;
   height: number;
   speed: number;
-  distance: number;
-  onGround: boolean;
   thrustN: number;
   maxThrustN: number;
   motorThrustsN: readonly number[];
@@ -208,19 +187,10 @@ export interface BatteryReading {
   hoverMinutesLeft: number;
 }
 
-export interface ChaseTarget {
-  position: Point;
-  heading: number;
-  pitch: number;
-  roll: number;
-  span: number;
-}
-
 export interface AssemblyState {
   phase: number;
   playing: boolean;
   flight: FlightReading;
-  battery: BatteryReading;
   riderKg: RiderKg;
   motors: MotorsChoice;
   view: ViewOptions;

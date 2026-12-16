@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { Vector3 } from 'three';
 import { BOARD } from '../../../model/layout';
-import { deckOutline, planDistance, planEdges, planeProjection, silhouette } from './silhouette';
+import { deckOutline, planEdges, planeProjection, silhouette } from './silhouette';
 import type { PlanEdge } from './silhouette';
 
 const PLANE_Y = 0.02;
+
+function planDistance(edges: readonly PlanEdge[], x: number, z: number): number {
+  return Math.max(...edges.map((edge) => edge.nx * x + edge.nz * z - edge.offset));
+}
 
 describe('shadow silhouette', () => {
   it('projects points onto the plane along the light', () => {

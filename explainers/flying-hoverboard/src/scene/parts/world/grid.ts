@@ -30,12 +30,10 @@ export const COLUMNS: readonly number[] = [
   -71.5,
   -70,
   -68,
-  -66,
   ...Array.from(
     { length: (CLIFF.to - CLIFF.from) / CLIFF.step },
     (_, index) => CLIFF.from + index * CLIFF.step,
   ),
-  -38,
   -36,
   -34.5,
   -33,

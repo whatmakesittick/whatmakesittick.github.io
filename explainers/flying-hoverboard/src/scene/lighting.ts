@@ -3,7 +3,7 @@ import type { DirectionalLight } from 'three';
 import { activeScheme } from '@core/theme';
 import type { Scheme } from '@core/theme';
 import type { Lighting } from '@core/scene/lighting';
-import { SCHEME_COLORS, SUN_POSITIONS, sunDirection } from '../theme';
+import { SCHEME_COLORS, SUN_POSITIONS, directionOf } from '../theme';
 import type { Point } from '../ids';
 
 type LightName = 'key' | 'fill' | 'rim';
@@ -28,7 +28,7 @@ const SCHEME_LIGHT: Readonly<Record<Scheme, SchemeLight>> = {
       key: {
         color: SCHEME_COLORS.dark.sun,
         intensity: 1.1,
-        direction: sunDirection(SUN_POSITIONS.dark),
+        direction: directionOf(SUN_POSITIONS.dark),
       },
       fill: { color: '#c9d7ef', intensity: 1.0, direction: [0.25, 1, 0.45] },
       rim: { color: '#e6dcd2', intensity: 2.4, direction: [0.75, 0.4, -0.5] },
@@ -40,7 +40,7 @@ const SCHEME_LIGHT: Readonly<Record<Scheme, SchemeLight>> = {
       key: {
         color: SCHEME_COLORS.light.sun,
         intensity: 2.1,
-        direction: sunDirection(SUN_POSITIONS.light),
+        direction: directionOf(SUN_POSITIONS.light),
       },
       fill: { color: '#e6edf3', intensity: 0.6, direction: [0.4, 1, 0.5] },
       rim: { color: '#dfe7ef', intensity: 0.9, direction: [0.75, 0.4, -0.5] },

@@ -17,6 +17,7 @@ import { PALETTE } from './look';
 import { seeded } from './noise';
 import { treeSpots } from './scatter';
 import type { TreeKind, TreeSpot } from './scatter';
+import { tinted } from './shapes';
 
 export interface Placement {
   position: Vector3;
@@ -53,20 +54,12 @@ const TINTS: Readonly<Record<TreeKind, readonly string[]>> = {
 };
 const UP = new Vector3(0, 1, 0);
 
-function painted(geometry: BufferGeometry, colour: Color): BufferGeometry {
-  const count = geometry.getAttribute('position').count;
-  const colours = new Float32Array(count * 3);
-  for (let index = 0; index < count; index += 1) colour.toArray(colours, index * 3);
-  geometry.setAttribute('color', new BufferAttribute(colours, 3));
-  return geometry;
-}
-
 function trunk(kind: TreeKind): BufferGeometry {
   const height = TRUNK_HEIGHT[kind];
   const geometry = new CylinderGeometry(TRUNK.top, TRUNK.bottom, height, TRUNK.sides, 1, true);
   geometry.translate(0, height / 2, 0);
   geometry.deleteAttribute('uv');
-  return painted(geometry, TRUNK_TINT);
+  return tinted(geometry, TRUNK_TINT);
 }
 
 function coniferCrown(): BufferGeometry {
@@ -117,7 +110,7 @@ function treeGeometry(kind: TreeKind): BufferGeometry {
       crown.deleteAttribute('uv');
       crown.computeVertexNormals();
     }
-    const leaves = painted(crown.toNonIndexed(), CROWN_WHITE);
+    const leaves = tinted(crown.toNonIndexed(), CROWN_WHITE);
     if (index > 0 && !conifer) return [leaves];
     const stem = trunk(kind)
       .scale(size, size, size)

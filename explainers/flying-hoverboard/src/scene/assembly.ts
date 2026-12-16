@@ -1,11 +1,9 @@
-import type { Box3, Group, Object3D } from 'three';
+import type { Group, Object3D } from 'three';
 import type { MaterialLibrary } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
 import type { SceneTextures } from '@core/scene/textures';
-import type { AnchorId, AssemblyState, ChaseTarget, PartId, RegionId } from '../ids';
+import type { AnchorId, AssemblyState, PartId } from '../ids';
 import { createFlyingHoverboardAssembly } from './flyingHoverboardAssembly';
-
-export type { ChaseTarget } from '../ids';
 
 export type Compile = (object: Object3D) => Promise<unknown>;
 
@@ -21,8 +19,6 @@ export interface Assembly {
   update(deltaSeconds: number, cameraDistance: number): boolean;
   labelAnchors(): ReadonlyMap<PartId, Object3D>;
   anchor(id: AnchorId): Object3D;
-  region(id: RegionId): Box3;
-  chaseTarget(): ChaseTarget;
   warmUp?(compile: Compile): void;
   dispose(): void;
 }

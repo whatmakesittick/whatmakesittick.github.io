@@ -182,7 +182,3 @@ export function planEdges(corners: readonly Vector3[], target: PlanEdge[]): Plan
   });
   return target;
 }
-
-export function planDistance(edges: readonly PlanEdge[], x: number, z: number): number {
-  return Math.max(...edges.map((edge) => edge.nx * x + edge.nz * z - edge.offset));
-}

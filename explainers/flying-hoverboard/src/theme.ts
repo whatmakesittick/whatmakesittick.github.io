@@ -1,7 +1,7 @@
 import { THEME as CORE_THEME, activeScheme } from '@core/theme';
 import type { Scheme } from '@core/theme';
 import { toRadians } from '@core/math';
-import type { PhaseId, Point } from './ids';
+import type { Point } from './ids';
 
 export interface HoverboardColors {
   spinUp: string;
@@ -29,7 +29,7 @@ export interface HoverboardColors {
   sun: string;
 }
 
-export interface SunPosition {
+export interface DirectionAngles {
   azimuthDeg: number;
   elevationDeg: number;
 }
@@ -87,12 +87,12 @@ export const SCHEME_COLORS: Readonly<Record<Scheme, HoverboardColors>> = {
   },
 };
 
-export const SUN_POSITIONS: Readonly<Record<Scheme, SunPosition>> = {
+export const SUN_POSITIONS: Readonly<Record<Scheme, DirectionAngles>> = {
   dark: { azimuthDeg: 235, elevationDeg: 4 },
   light: { azimuthDeg: 150, elevationDeg: 52 },
 };
 
-export function sunDirection({ azimuthDeg, elevationDeg }: SunPosition): Point {
+export function directionOf({ azimuthDeg, elevationDeg }: DirectionAngles): Point {
   const azimuth = toRadians(azimuthDeg);
   const elevation = toRadians(elevationDeg);
   const level = Math.cos(elevation);
@@ -100,15 +100,3 @@ export function sunDirection({ azimuthDeg, elevationDeg }: SunPosition): Point {
 }
 
 export const THEME = { ...CORE_THEME, ...SCHEME_COLORS[activeScheme()] };
-
-export const SUN = SUN_POSITIONS[activeScheme()];
-
-export const PHASE_TONES: Readonly<Record<PhaseId, string>> = {
-  spinUp: THEME.spinUp,
-  liftOff: THEME.liftOff,
-  hover: THEME.hover,
-  lean: THEME.lean,
-  cruise: THEME.cruise,
-  brake: THEME.brake,
-  landing: THEME.landing,
-};

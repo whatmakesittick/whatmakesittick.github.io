@@ -1,18 +1,38 @@
 import { describe, expect, it } from 'vitest';
 import { toRadians } from '@core/math';
-import { DISC_AREA_M2, G } from './constants';
+import { BATTERY_KG, BOARD_KG, DISC_AREA_M2, G } from './constants';
 import {
   groundEffect,
   hoverMinutes,
   hoverPowerKw,
   idealPowerW,
-  rollInertia,
-  tipSeconds,
   totalMassKg,
   wakeSpeed,
 } from './hover';
+import { BOARD, MASS_HEIGHTS, RIDER, comHeight } from './layout';
 
 const KW = 1000;
+const ROD_INERTIA_DIVISOR = 12;
+const BOARD_GYRATION_M = 0.5;
+
+function rollInertia(riderKg: number): number {
+  const centre = comHeight(riderKg);
+  const [, height, width] = BOARD.battery.size;
+  const rider =
+    (riderKg * RIDER.stature * RIDER.stature) / ROD_INERTIA_DIVISOR +
+    riderKg * (RIDER.comY - centre) ** 2;
+  const battery =
+    (BATTERY_KG * (height * height + width * width)) / ROD_INERTIA_DIVISOR +
+    BATTERY_KG * (MASS_HEIGHTS.battery - centre) ** 2;
+  const board =
+    BOARD_KG * BOARD_GYRATION_M * BOARD_GYRATION_M + BOARD_KG * (MASS_HEIGHTS.board - centre) ** 2;
+  return rider + battery + board;
+}
+
+function tipSeconds(riderKg: number, shiftM: number, angleRad: number): number {
+  const moment = riderKg * G * shiftM;
+  return Math.sqrt((2 * angleRad * rollInertia(riderKg)) / moment);
+}
 
 describe('hover', () => {
   it('needs about 17 kW ideal and 28.4 kW of electricity for 130 kg', () => {
