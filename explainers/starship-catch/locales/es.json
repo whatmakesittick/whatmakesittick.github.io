@@ -89,7 +89,7 @@
       "3": "3 motores"
     },
     "framingOptions": {
-      "plume": "Llama desde arriba",
+      "plume": "Llama de lado",
       "bay": "Motores desde abajo"
     },
     "groups": {
@@ -251,7 +251,7 @@
     },
     "burn": {
       "title": "El encendido de aterrizaje: 13, luego 5 y luego 3",
-      "p1": "Unos 25 segundos antes de la captura llega el encendido de aterrizaje: el propulsor vuelve a arrancar sus motores. En la base lleva 33 motores Raptor repartidos en tres anillos: 3 en el centro, 10 a su alrededor y 20 en el borde exterior. Se encienden los 13 interiores y el propulsor frena con fuerza. Con los botones de abajo puedes ver la <strong>llama de los motores</strong> desde arriba, o los motores encendidos desde abajo.",
+      "p1": "Unos 25 segundos antes de la captura llega el encendido de aterrizaje: el propulsor vuelve a arrancar sus motores. En la base lleva 33 motores Raptor repartidos en tres anillos: 3 en el centro, 10 a su alrededor y 20 en el borde exterior. Se encienden los 13 interiores y el propulsor frena con fuerza. Con los botones de abajo puedes ver la <strong>llama de los motores</strong> de lado, o los motores encendidos desde abajo.",
       "p2": "En el vuelo 5, el propulsor pasó de unos 1200 a unos 250 km/h en unos 6 segundos. Llegó a frenar con unos 5 g y luego bajó directamente a 3 motores. Este propulsor, más moderno, lo hace en dos pasos: de 13 motores a 5 y después a los 3 del centro. ¿Por qué renunciar a tanto empuje?",
       "p3": "Porque le sobra muchísimo. Cada motor da unas 250 t de empuje. SpaceX no ha publicado cuánto pesa un propulsor en el viaje de vuelta, pero se estima que pesa solo entre unas 200 y 344 t. Así que, con 13 motores, el propulsor recibe un empuje de unas 9 a 16 veces su peso: justo lo que hace falta para frenar fuerte, pero muchísimo más de lo necesario para una parada suave.",
       "p4": "Prueba los botones de motores: incluso 3 motores a plena potencia empujan con una fuerza de unas dos a cuatro veces el peso del propulsor, así que trabajan por debajo de su potencia máxima. Con menos motores el control es más fino, y SpaceX dice que los 5 sirven para afinar la trayectoria. Los datos dan el empuje en meganewtons (MN): un meganewton equivale, más o menos, al peso de 100 t.",

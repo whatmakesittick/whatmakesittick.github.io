@@ -89,7 +89,7 @@
       "3": "3 moteurs"
     },
     "framingOptions": {
-      "plume": "Flamme vue d’en haut",
+      "plume": "Flamme vue de côté",
       "bay": "Moteurs vus d’en bas"
     },
     "groups": {
@@ -251,7 +251,7 @@
     },
     "burn": {
       "title": "Le freinage d’atterrissage : 13, puis 5, puis 3",
-      "p1": "Environ 25 secondes avant la capture, le propulseur rallume ses moteurs pour le freinage d’atterrissage. Sa base porte 33 moteurs Raptor répartis en trois cercles : 3 au centre, 10 autour et 20 sur le pourtour. Les 13 moteurs intérieurs s’allument, et le propulseur freine brutalement. Les boutons ci-dessous vous permettent de regarder la <strong>flamme des moteurs</strong> d’en haut, ou les moteurs allumés vus d’en bas.",
+      "p1": "Environ 25 secondes avant la capture, le propulseur rallume ses moteurs pour le freinage d’atterrissage. Sa base porte 33 moteurs Raptor répartis en trois cercles : 3 au centre, 10 autour et 20 sur le pourtour. Les 13 moteurs intérieurs s’allument, et le propulseur freine brutalement. Les boutons ci-dessous vous permettent de regarder la <strong>flamme des moteurs</strong> de côté, ou les moteurs allumés vus d’en bas.",
       "p2": "Lors du vol 5, le propulseur est passé d’environ 1 200 km/h à quelque 250 km/h en 6 secondes environ. Sa décélération est montée jusqu’à 5 g environ, puis il est descendu d’un coup à 3 moteurs. Ce propulseur plus récent, lui, procède en deux temps : de 13 moteurs à 5, puis aux 3 du centre. Pourquoi se priver de toute cette poussée ?",
       "p3": "Parce qu’il en a bien plus qu’il ne lui en faut. Chaque moteur fournit environ 250 tonnes de poussée. SpaceX n’a pas publié la masse d’un propulseur sur le chemin du retour, mais les estimations ne la situent qu’entre 200 et 344 tonnes environ. Treize moteurs poussent donc environ 9 à 16 fois son poids : idéal pour freiner brutalement, bien trop pour s’arrêter en douceur.",
       "p4": "Essayez les boutons des moteurs : même 3 moteurs à pleine puissance poussent environ deux à quatre fois le poids du propulseur, si bien qu’ils fonctionnent en dessous de leur puissance maximale. Moins il y a de moteurs, plus le contrôle est fin, et SpaceX indique que les 5 moteurs servent à affiner la trajectoire. Les valeurs affichées donnent la poussée en méganewtons (MN) : un méganewton correspond à peu près au poids de 100 tonnes.",

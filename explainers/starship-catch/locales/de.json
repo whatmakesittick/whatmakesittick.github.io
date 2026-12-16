@@ -89,7 +89,7 @@
       "13": "13 Triebwerke"
     },
     "framingOptions": {
-      "plume": "Flamme von oben",
+      "plume": "Flamme von der Seite",
       "bay": "Triebwerke von unten"
     },
     "groups": {
@@ -251,7 +251,7 @@
     },
     "burn": {
       "title": "Die Landezündung: 13, dann 5, dann 3",
-      "p1": "Etwa 25 Sekunden vor dem Fang springen die Triebwerke des Boosters wieder an: Die Landezündung beginnt. In seinem Heck sitzen 33 Raptor-Triebwerke in drei Ringen: 3 in der Mitte, 10 darum herum und 20 außen. Die 13 inneren zünden, und der Booster bremst hart ab. Mit den Schaltflächen unten können Sie die <strong>Triebwerksflamme</strong> von oben oder die brennenden Triebwerke von unten ansehen.",
+      "p1": "Etwa 25 Sekunden vor dem Fang springen die Triebwerke des Boosters wieder an: Die Landezündung beginnt. In seinem Heck sitzen 33 Raptor-Triebwerke in drei Ringen: 3 in der Mitte, 10 darum herum und 20 außen. Die 13 inneren zünden, und der Booster bremst hart ab. Mit den Schaltflächen unten können Sie die <strong>Triebwerksflamme</strong> von der Seite oder die brennenden Triebwerke von unten ansehen.",
       "p2": "Bei Flug 5 bremste der Booster in etwa 6 Sekunden von rund 1.200 auf rund 250 km/h ab, mit bis zu etwa 5 g. Danach schaltete er direkt auf 3 Triebwerke herunter. Der neuere Booster hier schaltet in zwei Stufen zurück, von 13 Triebwerken auf 5 und dann auf die 3 in der Mitte. Warum verzichtet er auf so viel Schub?",
       "p3": "Weil er weit mehr davon hat, als er braucht. Jedes Triebwerk erzeugt etwa 250 t Schub. Wie viel ein Booster auf dem Heimweg wiegt, hat SpaceX nicht veröffentlicht, Schätzungen kommen aber nur auf etwa 200 bis 344 t. Die 13 Triebwerke liefern also etwa das 9- bis 16-Fache seines Gewichts. Das passt zu einer Vollbremsung, ist aber viel zu viel für einen sanften Halt.",
       "p4": "Probieren Sie die Schaltflächen für die Triebwerke aus: Selbst 3 Triebwerke liefern bei voller Leistung etwa das Zwei- bis Vierfache des Boostergewichts. Deshalb laufen sie gedrosselt. Mit weniger Triebwerken lässt sich feiner steuern, und laut SpaceX sind die 5 dazu da, die Bahn fein zu korrigieren. Die Anzeigen geben den Schub in Meganewton (MN) an: Ein Meganewton entspricht ungefähr dem Gewicht von 100 t.",

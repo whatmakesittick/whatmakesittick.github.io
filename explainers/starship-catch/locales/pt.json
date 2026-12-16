@@ -89,7 +89,7 @@
       "3": "3 motores"
     },
     "framingOptions": {
-      "plume": "Chama vista de cima",
+      "plume": "Chama vista de lado",
       "bay": "Motores vistos de baixo"
     },
     "groups": {
@@ -251,7 +251,7 @@
     },
     "burn": {
       "title": "A queima de pouso: 13, depois 5, depois 3",
-      "p1": "Cerca de 25 segundos antes da captura, o propulsor acende os motores mais uma vez para a queima de pouso. Na base, ele tem 33 motores Raptor dispostos em três anéis: 3 no centro, 10 em volta deles e 20 na borda. Os 13 de dentro acendem, e o propulsor freia com força. Use os botões abaixo para ver a <strong>chama dos motores</strong> de cima ou os motores acesos de baixo.",
+      "p1": "Cerca de 25 segundos antes da captura, o propulsor acende os motores mais uma vez para a queima de pouso. Na base, ele tem 33 motores Raptor dispostos em três anéis: 3 no centro, 10 em volta deles e 20 na borda. Os 13 de dentro acendem, e o propulsor freia com força. Use os botões abaixo para ver a <strong>chama dos motores</strong> de lado ou os motores acesos de baixo.",
       "p2": "No voo 5, o propulsor freou de cerca de 1.200 para cerca de 250 km/h em uns 6 segundos. A desaceleração chegou a cerca de 5 g, e depois ele passou direto para 3 motores. Este propulsor mais novo desliga motores em duas etapas: passa de 13 para 5 e, em seguida, para os 3 do centro. Por que abrir mão de todo esse empuxo?",
       "p3": "Porque ele tem muito mais do que precisa. Cada motor gera cerca de 250 t de empuxo. A SpaceX não divulgou quanto pesa um propulsor na volta, mas as estimativas ficam em apenas uns 200 a 344 t. Ou seja, 13 motores empurram com cerca de 9 a 16 vezes o peso dele: na medida para frear com força, e demais para uma parada suave.",
       "p4": "Experimente os botões de motores: mesmo 3 motores a toda potência empurram cerca de duas a quatro vezes o peso do propulsor, por isso eles funcionam abaixo da potência máxima. Com menos motores, o controle fica mais fino, e a SpaceX diz que os 5 estão ali justamente para ajustar a trajetória. As leituras mostram o empuxo em meganewtons (MN): um meganewton é mais ou menos o peso de 100 t.",
