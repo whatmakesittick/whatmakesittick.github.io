@@ -57,6 +57,7 @@ const FAIRING = { inset: 0.32, wide: 1.7, flat: 0.85 } as const;
 const PAD_HEIGHT = 0.12;
 const FITTING_TOP = 40.32;
 const FITTING_ROUND = 0.05;
+const DOUBLER = { proud: 0.1, sink: 0.12, half: 0.75, below: 0.3, top: 40.42 } as const;
 const ANCHOR = {
   hull: 0.75 * Math.PI,
   hullY: 22,
@@ -235,6 +236,18 @@ function buildFlap(
   return { frame, pivot, stowed: Math.acos(spec.root.stowedReach / spec.root.span) };
 }
 
+function doublers(): BufferGeometry[] {
+  const { proud, sink, half, below, top } = DOUBLER;
+  const bottom = SHIP.catchHeight - below;
+  return SIDES.map((side) =>
+    slab(
+      { inner: noseRadius(top) - sink, outer: noseRadius(bottom) + proud, bottom, top, half },
+      side * QUARTER,
+      FITTING_ROUND,
+    ),
+  );
+}
+
 function fittings(kind: 'block' | 'pad'): BufferGeometry[] {
   const { fitting, catchHeight } = SHIP;
   return SIDES.map((side) =>
@@ -275,7 +288,7 @@ export function* buildShip(context: PartContext, maps: SteelMaps): Steps<Vehicle
     shell(TILES.lift, -QUARTER - TILES.margin, Math.PI + 2 * TILES.margin),
   );
   const machined = finish(context, 'shipCatchPoints', MACHINED);
-  fittings('block').forEach((piece) => batch.addWith(machined, piece));
+  [...fittings('block'), ...doublers()].forEach((piece) => batch.addWith(machined, piece));
   const pad = finish(context, 'shipCatchPoints', PAD);
   fittings('pad').forEach((piece) => batch.addWith(pad, piece));
   const flapSteel = steel(context, 'shipFlaps', maps, null);

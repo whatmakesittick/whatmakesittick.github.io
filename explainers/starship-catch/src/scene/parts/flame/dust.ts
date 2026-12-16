@@ -2,11 +2,11 @@ import { Color, DynamicDrawUsage, InstancedBufferAttribute, PlaneGeometry, Vecto
 import type { IUniform, InstancedMesh } from 'three';
 import type { VehicleReading } from '../../../ids';
 import { lerp, smoothstep } from '@core/math';
-import { THEME } from '../../../theme';
+import { SUN, sunDirection } from '../../../theme';
 import { instancedOf } from '../context';
 import type { PartContext } from '../context';
 import { MOUNT_LOOK } from '../../constants';
-import { DUST, FROST, RENDER_ORDER, WISPS } from './constants';
+import { DUST, FROST, RENDER_ORDER, WISPS, WORLD_LIGHT } from './constants';
 import type { Jet } from './jet';
 import { glowMaterial, value } from './materials';
 import { PUFF_FRAGMENT, PUFF_VERTEX } from './shaders';
@@ -28,7 +28,7 @@ const SOURCE_FIELDS = 4;
 const FADE_IN = 0.08;
 const FADE_POWER = 0.8;
 const SCALE_JITTER = [0.7, 1.3] as const;
-const WARM_GAIN = 2.2;
+const WARM_GAIN = 3.2;
 const RISE_POWER = 1.2;
 const FROST_FADE = 1.5;
 
@@ -114,7 +114,8 @@ export class Dust {
       uHit: this.hit,
       uRoot: this.root,
       uWarm: this.warm,
-      uFlame: value(new Color(THEME.flame).multiplyScalar(WARM_GAIN)),
+      uFlame: value(new Color(WORLD_LIGHT.tone).multiplyScalar(WARM_GAIN)),
+      uSun: value(new Vector3(...sunDirection(SUN))),
     };
     const material = glowMaterial(context, uniforms, PUFF_VERTEX, PUFF_FRAGMENT, 'smoke');
     this.mesh = instancedOf(context, geometry, material, this.puffs.length);

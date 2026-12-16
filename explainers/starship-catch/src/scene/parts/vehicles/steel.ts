@@ -14,6 +14,7 @@ import { FULL_TURN, clamp } from '@core/math';
 import { THEME } from '../../../theme';
 import type { MaterialGroup, PartContext } from '../context';
 import { owned } from '../context';
+import { FLAME_GAIN, flameLit } from '../flameLight';
 import { hash } from './shapes';
 
 export type HeatAt = (azimuth: number, y: number) => number;
@@ -35,12 +36,24 @@ const DETAIL = {
   around: 4,
   weld: 1.6,
   weldDepth: 0.6,
-  seamDepth: 0.45,
+  seamDepth: 0.12,
+  seamRough: 0.3,
   streak: 0.3,
   zone: 3,
 } as const;
-const ROUGH = { base: 0.34, ring: 0.1, streak: 0.12, grain: 0.04, weld: 0.16 } as const;
-const TONE = { width: 64, height: 256, ring: 0.1, warm: 0.04 } as const;
+const ROUGH = { base: 0.34, ring: 0.03, streak: 0.14, grain: 0.04, weld: 0.16 } as const;
+const TONE = {
+  width: 128,
+  height: 512,
+  ring: 0.05,
+  warm: 0.03,
+  weld: 0.09,
+  weldM: 0.09,
+  streak: 0.1,
+  run: 7,
+  soot: 0.5,
+  blur: 4,
+} as const;
 const SOOT: readonly [number, number, number] = [0.16, 0.13, 0.11];
 const HEAT: readonly (readonly [number, number, number])[] = [
   [1, 1, 1],
@@ -136,7 +149,7 @@ export function detailPixels(size: number = DETAIL.size): readonly [Uint8Array, 
         ringRough +
         streak[column] * ROUGH.streak +
         grain(index) * ROUGH.grain +
-        Math.max(weldHeat, seamHeat[across]) * ROUGH.weld;
+        Math.max(weldHeat, seamHeat[across] * DETAIL.seamRough) * ROUGH.weld;
       rough.fill(clamp(level, 0, 1) * BYTE, index, index + CHANNELS);
     }
   }
@@ -159,6 +172,34 @@ function sooted(tint: readonly [number, number, number], level: number) {
   return tint.map((channel, index) => channel * (1 - share) + SOOT[index] * share);
 }
 
+function streakAt(fine: readonly number[], broad: readonly number[], column: number, y: number) {
+  const run = Math.floor(y / TONE.run);
+  const share = y / TONE.run - run;
+  const fade = (value: number) => hash(value * TONE.width + column);
+  const length = fade(run) * (1 - share) + fade(run + 1) * share;
+  return ((fine[column] + broad[column]) / 2) * length;
+}
+
+function weldAt(y: number): number {
+  const off = y - Math.round(y / RING_M) * RING_M;
+  return ridge(off, TONE.weldM);
+}
+
+function normalised(values: readonly number[]): number[] {
+  const peak = Math.max(...values.map(Math.abs));
+  return values.map((value) => value / peak);
+}
+
+function broadStreaks(fine: readonly number[]): number[] {
+  const size = fine.length;
+  const span = Array.from({ length: 2 * TONE.blur + 1 }, (_, step) => step - TONE.blur);
+  return normalised(
+    fine.map((_, column) =>
+      span.reduce((sum, step) => sum + fine[(column + step + size) % size], 0),
+    ),
+  );
+}
+
 export function tonePixels(
   height: number,
   heat: HeatAt,
@@ -166,18 +207,24 @@ export function tonePixels(
   soot: HeatAt = noSoot,
 ): Uint8Array {
   const pixels = new Uint8Array(TONE.width * TONE.height * CHANNELS);
+  const fine = normalised(streaks(TONE.width));
+  const broad = broadStreaks(fine);
   for (let row = 0; row < TONE.height; row += 1) {
     const y = ((row + 1 / 2) / TONE.height) * height;
     const ring = Math.floor(y / RING_M) + seed;
-    const tone = 1 - TONE.ring * hash(ring);
+    const weld = 1 - TONE.weld * weldAt(y);
+    const tone = (1 - TONE.ring * hash(ring)) * weld;
     const warm = (hash(ring + seed) - 1 / 2) * TONE.warm;
     for (let column = 0; column < TONE.width; column += 1) {
       const azimuth = ((column + 1 / 2) / TONE.width) * FULL_TURN;
-      const [red, green, blue] = sooted(heatTint(heat(azimuth, y)), soot(azimuth, y));
+      const streak = streakAt(fine, broad, column, y);
+      const grime = soot(azimuth, y) * (1 + TONE.soot * streak);
+      const [red, green, blue] = sooted(heatTint(heat(azimuth, y)), grime);
+      const shade = tone * (1 - TONE.streak * streak);
       const index = (row * TONE.width + column) * CHANNELS;
-      pixels[index] = clamp(red * (tone + warm), 0, 1) * BYTE;
-      pixels[index + 1] = clamp(green * tone, 0, 1) * BYTE;
-      pixels[index + 2] = clamp(blue * (tone - warm), 0, 1) * BYTE;
+      pixels[index] = clamp(red * (shade + warm), 0, 1) * BYTE;
+      pixels[index + 1] = clamp(green * shade, 0, 1) * BYTE;
+      pixels[index + 2] = clamp(blue * (shade - warm), 0, 1) * BYTE;
       pixels[index + 3] = BYTE;
     }
   }
@@ -213,21 +260,18 @@ export function steel(
   maps: SteelMaps,
   tone: Texture | null,
 ): MeshPhysicalMaterial {
-  return owned(
-    context,
-    group,
-    new MeshPhysicalMaterial({
-      color: THEME.steel,
-      map: tone,
-      metalness: STEEL.metalness,
-      roughness: 1,
-      roughnessMap: maps.rough,
-      normalMap: maps.normal,
-      normalScale: new Vector2(STEEL.normal, STEEL.normal),
-      envMap: context.environment,
-      envMapIntensity: STEEL.reflection,
-    }),
-  );
+  const material = new MeshPhysicalMaterial({
+    color: THEME.steel,
+    map: tone,
+    metalness: STEEL.metalness,
+    roughness: 1,
+    roughnessMap: maps.rough,
+    normalMap: maps.normal,
+    normalScale: new Vector2(STEEL.normal, STEEL.normal),
+    envMap: context.environment,
+    envMapIntensity: STEEL.reflection,
+  });
+  return owned(context, group, flameLit(material, FLAME_GAIN.steel));
 }
 
 export function finish(
@@ -235,9 +279,6 @@ export function finish(
   group: MaterialGroup,
   parameters: MeshStandardMaterialParameters,
 ): MeshStandardMaterial {
-  return owned(
-    context,
-    group,
-    new MeshStandardMaterial({ envMap: context.environment, ...parameters }),
-  );
+  const material = new MeshStandardMaterial({ envMap: context.environment, ...parameters });
+  return owned(context, group, flameLit(material, FLAME_GAIN.hardware));
 }

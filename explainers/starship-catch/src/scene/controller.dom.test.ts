@@ -56,6 +56,19 @@ describe('starship catch controller', () => {
     expect(fake.scene.children).toHaveLength(0);
   });
 
+  it('cuts to a view far from the camera and tweens to a near one', async () => {
+    const { rig, controller } = dependencies();
+    const starship = new StarshipCatchController(controller);
+    await starship.build(assemblyState(30));
+    starship.views.frame('towerWide', false);
+    starship.views.frame('burnChase', true);
+    expect(rig.tweenTo).not.toHaveBeenCalled();
+    expect(rig.jumpTo).toHaveBeenCalledTimes(2);
+    starship.views.frame('bayLow', true);
+    expect(rig.tweenTo).toHaveBeenCalledTimes(1);
+    starship.dispose();
+  });
+
   it('follows the vehicle in a chase view and sets the orbit limit from the camera height', async () => {
     const { rig, controller } = dependencies();
     const starship = new StarshipCatchController(controller);

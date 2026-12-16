@@ -5,8 +5,9 @@ import type { Steps } from '@core/scene/pacing';
 import type { AssemblyState, PartId } from '../../../ids';
 import { THEME } from '../../../theme';
 import { namedGroup } from '../context';
+import { FLAME_LIGHT } from '../flameLight';
 import type { PartContext, SceneUnit, ViewInfo } from '../context';
-import { DUST, FLAME, FLAME_COLOURS, IGNITION, LIGHTS } from './constants';
+import { DUST, FLAME, FLAME_COLOURS, IGNITION, LIGHTS, WORLD_LIGHT } from './constants';
 import { Dust } from './dust';
 import { pastReadings, readJet, runTime } from './jet';
 import type { Jet } from './jet';
@@ -34,7 +35,11 @@ class Flame implements SceneUnit {
   private readonly fire: Fire = { time: 0, schedule: this.schedules.booster, flash: 0, rate: 0 };
   private readonly base = new Vector3();
   private readonly toward = new Vector3();
-  private readonly tones = { flame: new Color(THEME.flame), ember: new Color(FLAME_COLOURS.ember) };
+  private readonly tones = {
+    flame: new Color(THEME.flame),
+    ember: new Color(FLAME_COLOURS.ember),
+    world: new Color(WORLD_LIGHT.tone),
+  };
 
   constructor(plume: Plume, sheet: Sheet, dust: Dust, vapour: Vapour) {
     this.plume = plume;
@@ -101,6 +106,25 @@ class Flame implements SceneUnit {
     plume.color.copy(this.tones.flame).lerp(this.tones.ember, burning ? 0 : 1 - ember);
     impact.position.set(jet.hit[0], jet.hit[1] + LIGHTS.impact.rise, jet.hit[2]);
     impact.intensity = burning ? LIGHTS.impact.intensity * jet.strength * boost : 0;
+    this.lightWorld(jet, burning);
+  }
+
+  private lightWorld(jet: Jet, burning: boolean): void {
+    const { uFlameRoot, uFlameTip, uFlameTone } = FLAME_LIGHT;
+    const [x, y, z] = jet.root;
+    const glow = this.lamps.plume.intensity / LIGHTS.plume.intensity;
+    const splash = this.lamps.impact.intensity / LIGHTS.impact.intensity;
+    const reach = burning ? jet.length : 0;
+    uFlameRoot.value.set(x, y, z, glow * WORLD_LIGHT.root);
+    uFlameTip.value.set(
+      x + Math.sin(jet.tilt) * reach,
+      y - Math.cos(jet.tilt) * reach + (burning ? WORLD_LIGHT.lift : 0),
+      z,
+      burning ? glow * WORLD_LIGHT.tip + splash * WORLD_LIGHT.splash : 0,
+    );
+    uFlameTone.value
+      .copy(this.tones.world)
+      .lerp(this.tones.ember, burning ? 0 : 1 - this.plume.ember);
   }
 }
 

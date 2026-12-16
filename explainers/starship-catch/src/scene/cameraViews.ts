@@ -54,21 +54,21 @@ export const CHASE_VIEWS: Readonly<Record<ChaseView, ChaseSpec>> = {
   fallChase: { bearing: toRadians(100), elevation: toRadians(8), spans: 1.6 },
   burnChase: { bearing: toRadians(125), elevation: toRadians(9), spans: 1.3, drop: 0.2 },
   bayLow: { bearing: toRadians(30), elevation: toRadians(-78), spans: 0.9 },
-  flipChase: { bearing: toRadians(80), elevation: toRadians(4), spans: 1.4, drop: 0.1 },
+  flipChase: { bearing: toRadians(80), elevation: toRadians(4), spans: 1.12, drop: 0.1 },
 };
 
-const CATCH_COLUMN: RegionSpec = { x: [-22, 8], y: [18, 162], z: [-22, 22] };
-const ARMS_STAGE: RegionSpec = { x: [-22, 10], y: [18, 150], z: [-24, 24] };
-const CONTACT: RegionSpec = { x: [-4, 4], y: [-4, 4], z: [2, 9] };
+const OPENING_STAGE: RegionSpec = { x: [-22, 6], y: [20, 140], z: [-21, 21] };
+const ARMS_STAGE: RegionSpec = { x: [-22, 10], y: [24, 118], z: [-22, 22] };
+const CONTACT: RegionSpec = { x: [-2.5, 2.5], y: [-1.5, 2.5], z: [4, 7] };
 
 export const FIXED_VIEWS: Readonly<Record<FixedView, FixedSpec>> = {
-  towerWide: { box: CATCH_COLUMN, bearing: toRadians(12), elevation: toRadians(12), margin: 1.04 },
-  armsWide: { box: ARMS_STAGE, bearing: toRadians(4), elevation: toRadians(-14), margin: 0.9 },
+  towerWide: { box: OPENING_STAGE, bearing: toRadians(350), elevation: toRadians(16), margin: 1 },
+  armsWide: { box: ARMS_STAGE, bearing: toRadians(8), elevation: toRadians(-22), margin: 0.85 },
   catchClose: {
     box: CONTACT,
-    bearing: toRadians(55),
-    elevation: toRadians(-2),
-    margin: 1.1,
+    bearing: toRadians(80),
+    elevation: toRadians(0),
+    margin: 2.2,
     onBeam: true,
   },
 };

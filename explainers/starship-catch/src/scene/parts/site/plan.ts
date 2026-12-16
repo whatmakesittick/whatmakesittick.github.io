@@ -23,22 +23,39 @@ export function footprintAt({ half, bend }: Warp, at: number, size: number): num
 
 const [FARM_X, , FARM_Z] = SITE.tankFarm;
 
-export type Tank = readonly [x: number, z: number, radius: number, height: number, sphere: number];
+export type Tank = readonly [
+  x: number,
+  z: number,
+  radius: number,
+  height: number,
+  sphere: number,
+  bare: number,
+];
 
 export const TANKS: readonly Tank[] = [
-  ...[-30, -18, -6, 6].map((dx): Tank => [FARM_X + dx, FARM_Z - 14, 4.5, 30, 0]),
-  ...[-30, -22, -14, -6].map((dx): Tank => [FARM_X + dx, FARM_Z + 6, 3, 20, 0]),
-  [FARM_X + 18, FARM_Z - 12, 5.5, 14, 1],
-  [FARM_X + 32, FARM_Z - 12, 5.5, 14, 1],
-  [FARM_X + 25, FARM_Z + 8, 5, 13, 1],
+  ...[-30, -18, -6, 6].map((dx, index): Tank => [FARM_X + dx, FARM_Z - 14, 4.5, 30, 0, index % 2]),
+  ...[-30, -22, -14, -6].map((dx): Tank => [FARM_X + dx, FARM_Z + 6, 3, 20, 0, 0]),
+  [FARM_X + 18, FARM_Z - 12, 5.5, 14, 1, 0],
+  [FARM_X + 32, FARM_Z - 12, 5.5, 14, 1, 0],
+  [FARM_X + 25, FARM_Z + 8, 5, 13, 1, 0],
 ];
+
+export const PIPE_RACK = {
+  z: FARM_Z - 3,
+  from: FARM_X - 38,
+  to: FARM_X + 38,
+  height: 3.2,
+} as const;
 
 export type Hall = readonly [x: number, z: number, width: number, depth: number, height: number];
 
 export const HALLS: readonly Hall[] = [
   [-3060, -140, 240, 80, 32],
-  [-2900, -10, 170, 60, 24],
-  [-3150, 130, 130, 90, 18],
+  [-2930, 0, 62, 48, 88],
+  [-2860, 0, 62, 48, 88],
+  [-2895, 40, 132, 26, 22],
+  [-3150, 130, 40, 34, 81],
+  [-3150, 175, 70, 50, 26],
   [-2860, 170, 90, 60, 14],
   [-3300, -10, 80, 140, 40],
   [-2780, -110, 60, 40, 12],

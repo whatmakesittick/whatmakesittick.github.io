@@ -1,5 +1,6 @@
 import type { MeshStandardMaterial } from 'three';
 import { chainShaderPatch, glslFloat } from '@core/scene/shaderPatch';
+import { FLAME_GAIN, flameLit } from '../flameLight';
 
 export interface Weather {
   readonly mottle: number;
@@ -129,6 +130,7 @@ export function weathered(material: MeshStandardMaterial, weather: Weather): Mes
   if (weather.tip) defines.WEATHER_TIP = '';
   if (weather.splice) defines.WEATHER_SPLICE = f(weather.splice);
   material.defines = { ...material.defines, ...defines };
+  flameLit(material, FLAME_GAIN.paint);
   return chainShaderPatch(material, cacheName(weather), (shader) => {
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>${VERTEX_HEAD}`)

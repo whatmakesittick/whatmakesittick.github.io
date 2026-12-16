@@ -22,6 +22,7 @@ export interface ViewFramer {
 
 const BOUNDS_REGION: RegionId = 'site';
 const FLOOR_Y = 0;
+const CUT_BEYOND_M = 600;
 
 export class StarshipCatchController {
   readonly views: ViewFramer;
@@ -112,8 +113,14 @@ export class StarshipCatchController {
   private frame(view: CameraView, animate: boolean, variant?: string): void {
     this.view = view;
     this.ground.release();
-    this.cameraViews.frame(view, animate, variant);
+    this.cameraViews.frame(view, animate && !this.farFrom(view, variant), variant);
     this.ground.track(this.specs[view].follow ? this.followedAnchor() : null);
+  }
+
+  private farFrom(view: CameraView, variant?: string): boolean {
+    const pose = this.cameraViews.pose(view, variant);
+    const { target } = this.dependencies.rig.controls;
+    return pose !== null && pose.target.distanceTo(target) > CUT_BEYOND_M;
   }
 
   private compileHidden(object: Object3D): Promise<unknown> {

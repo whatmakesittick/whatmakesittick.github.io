@@ -9,6 +9,7 @@ import { BOOSTER_ENGINE_SETS } from '../../../model/engines';
 import { BELL_EXIT_Y } from '../../constants';
 import { BOOSTER_ENGINE_POINTS } from '../../geometry/engines';
 import { Batch, namedGroup } from '../context';
+import { tinted } from '../tower/members';
 import type { PartContext } from '../context';
 import { buildBay } from './bay';
 import type { BaySpec, VehicleBody } from './bay';
@@ -36,9 +37,12 @@ const RACEWAY = {
 const FIN = {
   azimuths: [0, QUARTER, -QUARTER],
   root: 4.95,
-  frame: 0.14,
-  web: 0.035,
-  pitch: 0.45,
+  frame: 0.16,
+  web: 0.07,
+  pitch: 0.75,
+  tones: { frame: '#4b4e53', web: '#b9bdc1' },
+  deep: 0.3,
+  rows: 2,
 } as const;
 const FIN_BOTTOM = BOOSTER.finHinge - BOOSTER.finDepth / 2;
 const POD = { radius: 0.75, length: 1.4, y: 64.6, out: 0.05, flat: 0.6, wide: 1.1 } as const;
@@ -63,10 +67,11 @@ const HEAT = { aft: 12, vent: 70.6, ventHalf: 3.4, ventLevel: 0.5, seed: 11 } as
 const SOOT = { aft: 8, reach: 0.8, level: 0.8, bins: 28, seed: 31, vent: 0.45, rise: 1.6 } as const;
 const DARK = { color: '#3a3c40', metalness: 0.8, roughness: 0.5, envMapIntensity: 0.7 } as const;
 const FIN_FINISH = {
-  color: '#303237',
-  metalness: 0.6,
-  roughness: 0.62,
-  envMapIntensity: 0.7,
+  color: '#ffffff',
+  vertexColors: true,
+  metalness: 0.5,
+  roughness: 0.42,
+  envMapIntensity: 1,
 } as const;
 const ANCHOR = { hull: Math.PI / 4, below: -1, padInset: 0.55 } as const;
 
@@ -165,8 +170,8 @@ function dome(): BufferGeometry {
   );
 }
 
-function bar(length: number, x: number, z: number, turn: number, width: number) {
-  const geometry = new BoxGeometry(length, BOOSTER.finDepth, width).rotateY(turn);
+function bar(length: number, x: number, z: number, turn: number, width: number, rows = 1) {
+  const geometry = new BoxGeometry(length, BOOSTER.finDepth, width, 1, rows).rotateY(turn);
   return geometry.translate(x, BOOSTER.finHinge, z);
 }
 
@@ -194,10 +199,29 @@ function lattice(): BufferGeometry[] {
       if (to - from < FIN.web) continue;
       const z = (from + to) / 2;
       const turn = sign > 0 ? -Math.PI / 4 : (-3 * Math.PI) / 4;
-      webs.push(bar((to - from) * Math.SQRT2, offset + sign * z, z, turn, FIN.web));
+      webs.push(bar((to - from) * Math.SQRT2, offset + sign * z, z, turn, FIN.web, FIN.rows));
     }
   });
-  return [...frame, ...webs];
+  return [
+    ...frame.map((piece) => tinted(piece, FIN.tones.frame)),
+    ...webs.map((piece) => cellShade(tinted(piece, FIN.tones.web))),
+  ];
+}
+
+function cellShade(geometry: BufferGeometry): BufferGeometry {
+  const position = geometry.getAttribute('position');
+  const color = geometry.getAttribute('color');
+  for (let index = 0; index < position.count; index += 1) {
+    const share = (position.getY(index) - FIN_BOTTOM) / BOOSTER.finDepth;
+    const shade = FIN.deep + (1 - FIN.deep) * Math.abs(2 * share - 1);
+    color.setXYZ(
+      index,
+      color.getX(index) * shade,
+      color.getY(index) * shade,
+      color.getZ(index) * shade,
+    );
+  }
+  return geometry;
 }
 
 function fins(): BufferGeometry[] {

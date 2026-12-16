@@ -9,7 +9,7 @@ import { Members, unitBox } from './members';
 import type { Rig } from './rig';
 
 const DASH = { length: 1.1, gap: 0.8, size: 0.24, lift: 0.6 } as const;
-const ARROW = { radius: 0.14, head: 0.9, headRadius: 0.42, segments: 10 } as const;
+const ARROW = { radius: 0.07, head: 0.7, headRadius: 0.22, segments: 10 } as const;
 const PUSH = { length: 2.6, x: ARMS.length - 1.3, y: 0.3, from: ARMS.width / 2 + 0.2 } as const;
 const TRAVEL = { x: -15.4, z: 0, radius: 0.28, head: 2, headRadius: 0.9 } as const;
 const ARCS_HIDDEN_WITHIN_M = 60;

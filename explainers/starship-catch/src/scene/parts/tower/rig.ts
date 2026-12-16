@@ -31,7 +31,8 @@ const TONE = { sled: '#8a8f95', pad: '#161718', rod: '#d5d8db', head: '#e2a92c' 
 export const ARM_TONE = {
   paint: '#ffffff',
   rail: '#3a3e42',
-  gusset: '#e4e4f0',
+  gusset: '#5a5f68',
+  joint: '#6f6f6e',
   beam: '#2c3035',
   frame: '#d8d8d6',
 } as const;
@@ -71,13 +72,14 @@ function truss(side: number): BufferGeometry {
   const m = new Members();
   const rails = new Members();
   const plates = new Members();
+  const joints = new Members();
   const step = (L - ROOT) / PANELS;
   const xs = Array.from({ length: PANELS + 1 }, (_, i) => ROOT + i * step);
   m.slab([ROOT, BOTTOM, z(-W)], [L, BOTTOM + CHORD, z(CHORD - W)]);
   m.slab([ROOT, BOTTOM, z(W - CHORD)], [L, BOTTOM + CHORD, z(W)]);
   m.slab([ROOT, TOP - CHORD, z(W - CHORD)], [L, TOP, z(W)]);
-  m.slab([0, BOTTOM, z(-W)], [ROOT, TOP + 0.1, z(W)]);
-  m.slab([L - 0.4, BOTTOM, z(-W)], [L, TOP, z(W)]);
+  joints.slab([0, BOTTOM, z(-W)], [ROOT, TOP + 0.1, z(W)]);
+  joints.slab([L - 0.4, BOTTOM, z(-W)], [L, TOP, z(W)]);
   m.slab([ROOT, TOP, z(0.02)], [L - 0.4, TOP + 0.08, z(W)]);
   rails.slab([ROOT, RAIL_Y[0], z(W - 0.1)], [L - 0.4, RAIL_Y[1], z(W - 0.02)]);
   rails.slab([ROOT, -0.45, z(W - 0.1)], [L - 0.4, -0.39, z(W - 0.02)]);
@@ -107,6 +109,7 @@ function truss(side: number): BufferGeometry {
     tinted(m.merge(unitBox()), ARM_TONE.paint),
     tinted(rails.merge(unitBox()), ARM_TONE.rail),
     tinted(plates.merge(unitBox()), ARM_TONE.gusset),
+    tinted(joints.merge(unitBox()), ARM_TONE.joint),
   ]);
 }
 

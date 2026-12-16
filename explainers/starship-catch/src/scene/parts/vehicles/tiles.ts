@@ -7,7 +7,7 @@ import { owned } from '../context';
 const TILE = {
   pitch: 0.3,
   groove: 0.05,
-  jitter: 0.5,
+  jitter: 0.2,
   jitterRadius: 3,
   spare: 0.994,
   spareGrey: 0.13,

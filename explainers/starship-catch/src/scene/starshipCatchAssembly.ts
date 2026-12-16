@@ -114,6 +114,7 @@ class StarshipCatchAssembly implements Assembly {
     this.units.forEach((unit) => unit.setState(state));
     this.placeAnchors(state);
     this.edges.setVehicle(state.run.vehicle);
+    this.edges.setArms(state.run.arms);
     this.edges.update(this.camera);
   }
 

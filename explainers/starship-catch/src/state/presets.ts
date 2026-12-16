@@ -14,7 +14,7 @@ const REAL_TIME = SPEED_RANGE.default;
 const HALF_SPEED = 0.5;
 const QUARTER_SPEED = 0.25;
 
-const OPENING_S = 48;
+const OPENING_S = 50.5;
 const FALL_START_S = 0;
 const BEFORE_RELIGHT_S = 30;
 const SLIDING_IN_S = 48;
@@ -31,7 +31,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     speed: REAL_TIME,
     view: viewWith(),
     startAt: OPENING_S,
-    labels: ['arms', 'booster', 'tower', 'carriage'],
+    labels: ['booster', 'arms', 'tower'],
     highlight: ['booster', 'arms', 'carriage', 'launchMount'],
   },
   fall: {
@@ -62,7 +62,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     speed: HALF_SPEED,
     view: viewWith('path', 'arms'),
     startAt: SLIDING_IN_S,
-    labels: ['arms', 'catchBeams', 'carriage', 'plume'],
+    labels: ['arms', 'catchBeams', 'plume'],
     highlight: ['arms', 'carriage', 'catchBeams', 'booster', 'plume', 'path'],
   },
   weight: {

@@ -2,6 +2,7 @@ import type { MeshStandardMaterial } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
 import { TOWER } from '../../../model/layout';
 import { materialOf } from '../context';
+import { FLAME_GAIN, flameLit } from '../flameLight';
 import type { MaterialGroup, PartContext } from '../context';
 import { weathered } from './weathering';
 import type { Weather } from './weathering';
@@ -15,7 +16,7 @@ export const FINISH = {
   column: { ...PAINT, color: '#a9adaf' },
   cladding: { color: '#1f2124', roughness: 0.46, metalness: 0.32, envMapIntensity: 1.2 },
   bright: { ...STEEL, color: '#8e9297' },
-  arm: { ...PAINT, color: '#bcc1c4', vertexColors: true },
+  arm: { ...PAINT, color: '#a7acb0', roughness: 0.55, envMapIntensity: 0.65, vertexColors: true },
   beam: { ...STEEL, color: '#666c72', metalness: 0.62 },
   machine: {
     color: '#ffffff',
@@ -73,5 +74,5 @@ export function paint(
   const material = materialOf(context, group, finish);
   material.envMap = context.environment;
   const weather = WEATHER.get(finish);
-  return weather ? weathered(material, weather) : material;
+  return weather ? weathered(material, weather) : flameLit(material, FLAME_GAIN.paint);
 }

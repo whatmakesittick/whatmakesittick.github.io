@@ -6,7 +6,8 @@ import type { PartId } from '../ids';
 export { LABEL_PRIORITY } from '../ids';
 
 const LEFT_PARTS: ReadonlySet<PartId> = new Set<PartId>([
-  'tower',
+  'booster',
+  'arms',
   'carriage',
   'launchMount',
   'path',

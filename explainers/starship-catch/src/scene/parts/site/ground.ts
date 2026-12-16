@@ -12,6 +12,7 @@ import { SITE } from '../../../model/layout';
 import { SUN, THEME, sunDirection } from '../../../theme';
 import { owned } from '../context';
 import type { PartContext } from '../context';
+import { FLAME_GAIN, flameLit } from '../flameLight';
 import { WARPS } from './plan';
 import type { GroundId, PaintId, Warp } from './plan';
 import { LATTICE, PANEL_COUNT, PANEL_KIND, SHADOW_GROUPS } from './shadows';
@@ -414,6 +415,7 @@ export function createGround(
       Object.assign(shader.uniforms, uniforms);
       patchGround(shader, withShadows);
     });
+    flameLit(material, FLAME_GAIN.ground);
     const geometry = context.tracker.track(withShadows ? tileGeometry() : discGeometry());
     const mesh = new Mesh(geometry, owned(context, 'site', material));
     mesh.name = `ground-${id}`;

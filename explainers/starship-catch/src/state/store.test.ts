@@ -5,7 +5,7 @@ import { CHAPTER_CONTROL_DEFAULTS, createStarshipCatchStore, snapCatchMass } fro
 describe('starship catch store', () => {
   it('opens on the booster sliding in, playing, with labels on', () => {
     const state = createStarshipCatchStore().getState();
-    expect(state).toMatchObject({ phase: 48, playing: true, preset: 'why', speed: 1 });
+    expect(state).toMatchObject({ phase: 50.5, playing: true, preset: 'why', speed: 1 });
     expect(state.view).toEqual({ forces: false, path: false, arms: false, labels: true });
     expect(state).toMatchObject(CHAPTER_CONTROL_DEFAULTS);
   });

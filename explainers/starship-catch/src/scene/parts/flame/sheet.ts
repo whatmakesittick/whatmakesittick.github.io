@@ -28,6 +28,7 @@ export class Sheet {
           uCentre: this.centre,
           uFlame: value(new Color(THEME.flame)),
           uHot: value(new Color(FLAME_COLOURS.hot)),
+          uEmber: value(new Color(FLAME_COLOURS.ember)),
         },
         SHEET_VERTEX,
         SHEET_FRAGMENT,

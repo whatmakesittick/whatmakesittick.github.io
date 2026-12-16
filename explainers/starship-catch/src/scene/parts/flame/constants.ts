@@ -24,7 +24,8 @@ export const FLAME = {
   coreGain: LIGHT_SCHEME ? 1.4 : 1,
   cover: 0.7,
   thrustPower: 0.4,
-  split: 0.12,
+  split: 0.3,
+  tailShare: 0.45,
   splitWidth: 0.7,
   mergeFrom: [5, 13],
   sweep: 1.4,
@@ -102,8 +103,8 @@ export const DUST = {
   fallRun: 16,
   sizeFloor: 0.6,
   windZ: -1,
-  warmFade: 45,
-  warmGain: 2,
+  warmFade: 20,
+  warmGain: 2.2,
   lightShare: LIGHT_SCHEME ? 1.15 : 0.85,
   kinds: [
     {
@@ -117,7 +118,7 @@ export const DUST = {
       size: [6, 24],
       alpha: 1,
       wind: 2.2,
-      tone: '#c2b29c',
+      tone: '#bab3a7',
     },
     {
       count: 70,
@@ -146,12 +147,12 @@ export const SHEET = {
   lift: 0.4,
   segments: 56,
   profile: [
-    [0.08, 0.02],
-    [0.4, 0.05],
-    [0.72, 0.14],
-    [0.9, 0.38],
-    [1, 0.72],
-    [0.93, 1],
+    [0.05, 0.01],
+    [0.3, 0.03],
+    [0.55, 0.06],
+    [0.78, 0.11],
+    [0.93, 0.2],
+    [1, 0.32],
   ],
 } as const;
 
@@ -169,6 +170,8 @@ export const LIGHTS = {
   },
   impact: { intensity: 520, distance: 260, decay: 1.7, rise: 6 },
 } as const;
+
+export const WORLD_LIGHT = { tone: '#ff8a3c', root: 2.6, tip: 0.8, splash: 4.5, lift: 5 } as const;
 
 export const FLAME_COLOURS = {
   throat: '#f6f3ff',
