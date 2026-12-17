@@ -1,0 +1,267 @@
+{
+  "meta": {
+    "title": "So wird ein Flugtaxi vom Hubschrauber zum Flugzeug",
+    "eyebrow": "Flugtaxi",
+    "tagline": "Jobys elektrisches Flugtaxi hebt ab wie ein Hubschrauber. Dann schwenkt es seine sechs Propeller nach vorn, bis der Flügel sein Gewicht übernimmt und es wie ein Flugzeug fliegt.",
+    "description": "Sehen Sie in 3D, wie Jobys eVTOL-Flugtaxi 10 Minuten über Dubai fliegt: Sechs Propeller heben es an und schwenken nach vorn, bis der Flügel trägt.",
+    "summary": "Das Abheben mit sechs Propellern, das Schwenken und der Moment, in dem der Flügel das Gewicht übernimmt. Dazu die langsamen, leisen Propeller im Reiseflug, der Anflug zur Landung und ein Flug mit zwei stillstehenden Propellern.",
+    "socialAlt": "Ein weißes Flugtaxi mit sechs Propellern und blauem V-Leitwerk hebt in der Abenddämmerung von einem Landeplatz auf einem Dach ab, dahinter die Skyline von Dubai, daneben der Titel „So wird ein Flugtaxi vom Hubschrauber zum Flugzeug“"
+  },
+  "stage": {
+    "label": "Interaktives Modell eines Flugtaxis",
+    "gauge": "Live-Flugdaten"
+  },
+  "timeline": {
+    "label": "Flugzeit",
+    "phases": "Zu einem Abschnitt des Flugs springen",
+    "speed": "Wiedergabetempo",
+    "value": "{{clock}}",
+    "onPad": "Am Boden",
+    "during": "{{clock}}, {{phase}}",
+    "timeLapse": "Zeitraffer, {{factor}}-mal schneller",
+    "clock": "{{minutes}}:{{seconds}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}}-fache Echtzeit",
+    "phase": {
+      "spinUp": "Anlaufen",
+      "hover": "Schweben",
+      "tilt": "Schwenken",
+      "handover": "Übergabe",
+      "wing": "Flächenflug",
+      "cruise": "Reiseflug",
+      "slowDown": "Abbremsen",
+      "approach": "Anflug",
+      "landing": "Landung"
+    },
+    "jump": {
+      "spinUp": "Zum Anlaufen der Propeller springen",
+      "hover": "Zum Abheben und Schweben springen",
+      "tilt": "Zum Schwenken springen",
+      "handover": "Zur Übergabe an den Flügel springen",
+      "wing": "Zum Flächenflug springen",
+      "cruise": "Zum Reiseflug springen",
+      "slowDown": "Zum Abbremsen springen",
+      "approach": "Zum Anflug springen",
+      "landing": "Zur Landung springen"
+    },
+    "detail": {
+      "spinUp": "die sechs Propeller laufen an",
+      "hover": "das Flugtaxi hebt ab und schwebt knapp über dem Landeplatz",
+      "tilt": "die Propeller schwenken nach vorn, während das Flugtaxi schneller wird und steigt",
+      "handover": "der Flügel übernimmt das Gewicht, und die Propeller schwenken ganz nach vorn",
+      "wing": "der Flügel trägt, und die Propeller drehen langsamer",
+      "cruise": "das Flugtaxi fliegt in etwa 450 m Höhe über die Stadt",
+      "slowDown": "das Flugtaxi bremst ab, und die Propeller schwenken wieder nach oben",
+      "approach": "im Sinkflug übernehmen die Propeller wieder das Gewicht",
+      "landing": "das Flugtaxi setzt auf dem Landeplatz an der Marina auf"
+    },
+    "moment": {
+      "liftOff": "Abheben",
+      "tiltStart": "Schwenk beginnt",
+      "halfOnWing": "Flügel trägt die Hälfte",
+      "propsForward": "Propeller zeigen nach vorn",
+      "propsSlow": "Propeller gedrosselt",
+      "timeLapse": "Zeitraffer beginnt",
+      "tiltBack": "Propeller schwenken zurück",
+      "approachStart": "Anflug",
+      "hoverAgain": "Wieder im Schwebeflug",
+      "touchdown": "Aufsetzen"
+    }
+  },
+  "controls": {
+    "label": "Steuerung des Modells",
+    "propellers": "Propeller",
+    "propellerOptions": {
+      "allSix": "Alle sechs",
+      "twoStopped": "Zwei stehen still"
+    },
+    "framingOptions": {
+      "side": "Von der Seite",
+      "linkage": "Gestänge aus der Nähe",
+      "pod": "Außengondel aus der Nähe",
+      "chase": "Von hinten"
+    },
+    "groups": {
+      "moment": "Zu einem Moment springen",
+      "framing": "Kameraansicht",
+      "propellers": "Laufende Propeller"
+    },
+    "views": {
+      "forces": {
+        "name": "Kräfte",
+        "short": "Kräfte",
+        "hint": "Pfeile für Auftrieb und Gewicht zeigen (F)"
+      },
+      "airflow": {
+        "name": "Luftströmung",
+        "short": "Luft",
+        "hint": "Luft durch die Propeller und über den Flügel zeigen (A)"
+      },
+      "cutaway": {
+        "name": "Blick ins Innere",
+        "short": "Innen",
+        "hint": "Motoren, Batterien und Gestänge im Inneren zeigen (C)"
+      },
+      "labels": {
+        "name": "Beschriftungen",
+        "short": "Namen",
+        "hint": "Namen der Teile zeigen (L)"
+      }
+    }
+  },
+  "readouts": {
+    "speed": "Tempo",
+    "tilt": "Schwenkwinkel",
+    "rpm": "Drehzahl",
+    "height": "Über dem Landeplatz",
+    "wingShare": "Flügel trägt, geschätzt"
+  },
+  "gauge": {
+    "propellerMap": "Propeller von oben",
+    "propellerMapLabel": "Propeller von oben gesehen: {{working}} von 6 drehen sich und tragen {{up}} % des Gewichts"
+  },
+  "units": {
+    "kmh": "{{value}} km/h",
+    "degrees": "{{value}}°",
+    "tiltUp": "90°, senkrecht nach oben",
+    "tiltForward": "0°, nach vorn",
+    "rpm": "{{value}} U/min",
+    "rpmOfFour": "{{value}} U/min, Mittel der vier",
+    "metres": "{{value}} m",
+    "percent": "{{value}} %",
+    "percentOfWeight": "{{value}} % des Gewichts",
+    "degreesEarly": "{{value}}° weiter nach vorn"
+  },
+  "chapters": {
+    "hover": {
+      "rpm": "Drehzahl",
+      "height": "Über dem Landeplatz",
+      "weight": "Maximales Startgewicht",
+      "weightValue": "etwas über zwei Tonnen",
+      "each": "Jeder Propeller trägt",
+      "eachValue": "ein Sechstel des Gewichts, etwa 360 bis 400 kg",
+      "discs": "Propeller",
+      "discsValue": "sechs, je etwa 2,9 m Durchmesser"
+    },
+    "tilt": {
+      "angle": "Schwenkwinkel",
+      "up": "Schub nach oben",
+      "forward": "Schub nach vorn",
+      "range": "Schwenkbereich",
+      "rangeValue": "0 bis 90 Grad",
+      "pods": "Gondeln",
+      "podsValue": "vier schwenken ganz, zwei über ein Gestänge",
+      "measured": "Schwenk von oben nach vorn",
+      "measuredValue": "etwa 44 s und 0,9 km im Test von 2021"
+    },
+    "handover": {
+      "early": "Propeller früher schwenken",
+      "notReal": "Ein Experiment im Modell: Im echten Flugtaxi bestimmt der Flugcomputer den Schwenkwinkel.",
+      "heldUp": "Insgesamt getragen",
+      "wing": "Flügel trägt",
+      "props": "Propeller tragen",
+      "square": "Auftrieb am Flügel",
+      "squareValue": "bei gleichem Winkel: doppeltes Tempo, vierfacher Auftrieb",
+      "full": "Flügel trägt alles",
+      "fullValue": "ab etwa 130 km/h, unsere Schätzung"
+    },
+    "wing": {
+      "rpm": "Drehzahl",
+      "tip": "Tempo der Blattspitzen",
+      "test": "Test mit niedriger Drehzahl, 2021",
+      "testValue": "253 U/min bei 191 km/h (103 Knoten)",
+      "pilot": "Vom Testpiloten abgelesen, 2025",
+      "pilotValue": "etwa 280 U/min bei 185 km/h (100 Knoten)",
+      "noise": "Lärm im Reiseflug",
+      "noiseValue": "etwa 45 dBA in 500 m Abstand"
+    },
+    "back": {
+      "speed": "Tempo",
+      "wing": "Flügel trägt",
+      "measured": "Anflug im Test von 2021",
+      "measuredValue": "etwa 57 s und 1,1 km ab 110 km/h",
+      "tilt": "Schwenk über den Mikrofonen",
+      "tiltValue": "etwa 20°, beim Abflug dagegen 65°",
+      "noise": "Fläche über 65 dBA",
+      "noiseValue": "etwa doppelt so groß wie beim Abflug"
+    },
+    "failure": {
+      "heaviest": "Größte Last auf einem Propeller",
+      "rpm": "Drehzahl dieses Propellers",
+      "tested": "Tests in Edwards, 2025",
+      "testedValue": "mit vier von sechs senkrecht gelandet, Ausfälle simuliert",
+      "pair": "Stillstehendes Paar",
+      "pairValue": "innen links und Heck rechts, vom Modell gewählt",
+      "windings": "Motorwicklungen",
+      "windingsValue": "zwei unabhängige Sätze in jedem Motor",
+      "packs": "Batteriepacks",
+      "packsValue": "vier"
+    }
+  },
+  "parts": {
+    "cabin": "Kabine",
+    "wing": "Flügel",
+    "vTail": "V-Leitwerk",
+    "wingtipPod": "Außengondel",
+    "inboardPod": "Innengondel",
+    "tailPod": "Heckgondel",
+    "linkage": "Gestänge",
+    "propeller": "Propeller",
+    "motor": "Motor",
+    "battery": "Batteriepacks",
+    "gear": "Fahrwerk",
+    "liftArrows": "Kraftpfeile",
+    "airflow": "Luftströmung",
+    "vertiport": "Vertiport"
+  },
+  "sections": {
+    "hover": {
+      "title": "Mit sechs Propellern in die Luft",
+      "p1": "Am 14. Dezember 2026 meldete das US-Unternehmen Joby Aviation die ersten Flüge zwischen zwei Vertiports in Dubai. Ein Vertiport ist ein Flughafen für Fluggeräte, die senkrecht starten und landen. Mit einem Piloten an Bord flog Jobys Flugtaxi in etwa 10 Minuten vom internationalen Flughafen Dubai zur Dubai Marina. Mit dem Auto kann dieselbe Strecke im Berufsverkehr 45 Minuten dauern. Dubais Verkehrsbehörde peilt Flüge mit Passagieren im Lauf des Jahres 2027 an, sobald die Aufsichtsbehörden sie genehmigen.",
+      "p2": "Das Flugtaxi heißt Joby S4. Es bietet Platz für einen Piloten und vier Passagiere. Seine sechs <strong>Propeller</strong> haben je fünf Blätter und etwa 2,9 m Durchmesser. Es startet wie ein Hubschrauber und fliegt im Reiseflug wie ein Flugzeug. Solche Fluggeräte nennt man eVTOL, kurz für „electric vertical take-off and landing“, also elektrisch senkrecht starten und landen. Diese Seite begleitet einen solchen Flug. Achten Sie dabei darauf, wer das Gewicht trägt: Es wandert von den Propellern zum Flügel und wieder zurück.",
+      "p3": "Auf dem Landeplatz laufen alle sechs gemeinsam an. Beim Abheben tragen sie das ganze Fluggerät, etwas über zwei Tonnen, jeder etwa ein Sechstel. Dabei drehen sie sich mit etwa 650 bis 700 Umdrehungen pro Minute, kurz U/min. Das Schweben ist die schwerste Arbeit des ganzen Flugs: Nach unserer Schätzung braucht es zwei- bis dreimal so viel Leistung wie der Reiseflug. Deshalb sind die Propeller so groß: Für denselben Schub braucht es weniger Leistung, viel Luft langsam nach unten zu drücken als wenig Luft schnell.",
+      "p4": "Jeder Propeller dreht sich an der Spitze einer Gondel. So heißt das schlanke Gehäuse, in dem sein Motor steckt. Sehen Sie genau hin: Die sechs sitzen auf drei Höhen. Am höchsten liegen die zwei <strong>Heckgondeln</strong>, am tiefsten die zwei <strong>Innengondeln</strong> nahe der Kabine und dazwischen die zwei <strong>Außengondeln</strong> an den Flügelspitzen. Von oben gesehen bilden sie einen Ring um den Schwerpunkt. So können sie sich das Gewicht gleichmäßig teilen.",
+      "p5": "Dieser Flug beruht teils auf Messungen, teils auf Annahmen des Modells. Das Schwenken beim Steigen und beim Sinken spielt einen Lärmtest nach, den die NASA und Joby 2021 in Kalifornien geflogen haben. Dabei flog ein früherer, leichterer Prototyp, vom Boden aus gesteuert und ohne Menschen an Bord. Flugweg, Höhen und Geschwindigkeiten der Flüge in Dubai hat Joby nicht veröffentlicht, deshalb legt das Modell sie selbst fest. Den Reiseflug in der Mitte zeigt es im Zeitraffer."
+    },
+    "tilt": {
+      "title": "So schwenken die Propeller",
+      "p1": "Um vorwärts zu fliegen, kippt das Flugtaxi seine Propeller. In den nächsten 44 Sekunden schwenken alle sechs gemeinsam von senkrecht nach oben bis ganz nach vorn. Bei vier von ihnen ist das ganz einfach gelöst: Die ganze Gondel schwenkt an einem Gelenk, mitsamt Motor und Propeller. Das sind die zwei <strong>Außengondeln</strong> und die zwei <strong>Heckgondeln</strong>.",
+      "p2": "Die zwei <strong>Innengondeln</strong> nahe der Kabine funktionieren anders. Die Gondel selbst bleibt fest am Flügel. Nur ihr vorderes Ende hebt sich ab: der <strong>Motor</strong> mit seinem Propeller. Er sitzt auf zwei kurzen Armen, die zusammen ein <strong>Gestänge</strong> bilden, und wandert beim Schwenken nach oben und nach vorn. Ein Patent von Joby nennt die Gründe: Sitzen die inneren Propeller weiter vorn, schließen sie beim Schweben den gleichmäßigen Ring und blasen weniger Luft auf den Flügel. Außerdem bleibt die Gondel im Reiseflug kurz.",
+      "p3": "Beim Schwenken teilt sich der Schub auf. Ein Propeller drückt immer in die Richtung, in die er zeigt. Zeigt er senkrecht nach oben, geht sein ganzer Schub nach oben. Auf halbem Weg, bei 45°, drückt er gleich stark nach oben und nach vorn, jeweils mit etwa 70 % des ganzen Schubs. Zusammen sind das mehr als 100 %, weil die beiden Teile in verschiedene Richtungen zeigen. Genauso kommen Sie mit 7 Schritten nach Norden und 7 Schritten nach Osten nur etwa 10 Schritte von Ihrem Startpunkt weg. Die <strong>Kraftpfeile</strong> an der rechten Außengondel zeigen den Schub eines Propellers und seine zwei Teile. Die Pfeile sind vergrößert gezeichnet, damit Sie sie gut sehen.",
+      "p4": "Den Schwenkwinkel stellt der Pilot nie selbst ein. Mit einem Steuerknüppel rechts gibt er vor, ob das Flugtaxi steigen, sinken oder eine Kurve fliegen soll, mit einem Hebel links, ob es schneller oder langsamer werden soll. Den Rest rechnet der Flugcomputer aus: wie weit jeder Propeller schwenkt, wie schnell er sich dreht und wie steil seine Blätter in die Luft greifen. Die Idee stammt von Düsenjets, die schweben können: dem Harrier und der F-35.",
+      "p5": "Dieser Abflug beruht auf Messungen. Im Test von 2021 flog der Prototyp vom Schweben aus etwa 0,9 km weit, bis seine Propeller ganz nach vorn zeigten. Dabei stieg er auf etwa 70 m und erreichte etwa 150 km/h. Das Modell spielt das in Echtzeit nach. Die Form des Gestänges und die Drehrichtung der einzelnen Propeller hat das Modell geschätzt, denn veröffentlicht ist nur die Drehrichtung eines einzigen Propellers."
+    },
+    "handover": {
+      "title": "Der Flügel übernimmt",
+      "p1": "Wer hält das Flugtaxi eigentlich in der Luft? Beim Abheben tragen die Propeller sein ganzes Gewicht. Im Reiseflug trägt es der Flügel allein. Dazwischen teilen sich beide die Last und reichen sie mit wachsendem Tempo vom einen zum anderen weiter. Diese Übergabe ist das Herzstück des Flugs.",
+      "p2": "Ein Flügel trägt nur, wenn Luft an ihm vorbeiströmt. Trifft er die Luft immer im gleichen Winkel, wächst sein Auftrieb mit dem Quadrat der Geschwindigkeit: Doppelt so schnell bedeutet viermal so viel Auftrieb. Im Schritttempo leistet der <strong>Flügel</strong> fast nichts. Nach unserer Schätzung trägt er bei etwa 95 km/h die Hälfte des Gewichts und bei etwa 130 km/h alles. Wird das Flugtaxi noch schneller, trifft der Flügel etwas flacher auf die Luft und liefert gerade so viel Auftrieb, wie das Flugtaxi wiegt.",
+      "p3": "Die <strong>Kraftpfeile</strong> zeigen die Übergabe. Der Pfeil nach unten ist das Gewicht. Die Säule nach oben zeigt, wer es trägt: blau der Flügel, orange die <strong>Propeller</strong>. Mit wachsendem Tempo wird der blaue Teil länger und der orangefarbene kürzer, doch zusammen reichen sie immer bis zu dem Ring, der das Gewicht markiert. Dieses Kapitel läuft in halber Geschwindigkeit.",
+      "p4": "Warum kippt das Flugtaxi die Propeller nicht sofort nach vorn und rast los? Probieren Sie es mit dem Regler aus. Er schwenkt die Propeller weiter nach vorn als im echten Flug. Dann schwindet ihr Auftrieb, bevor der Flügel schnell genug ist, um das auszugleichen. Unter dem Ring öffnet sich eine rote Lücke, und das Modell sinkt. Vor dem Schwenken und sobald der Flügel alles trägt, entsteht keine Lücke.",
+      "p5": "Das Experiment behält das Tempo des echten Flugs bei, obwohl die Propeller jetzt stärker nach vorn schieben. So sehen Sie nur, wie sich der Auftrieb ändert. Beim echten Flugtaxi verlangt die US-Luftfahrtbehörde von Joby, für jeden Abschnitt des Flugs eine sichere Mindestgeschwindigkeit festzulegen. Den Anteil des Flügels haben wir aus dem Test von 2021 geschätzt. Dabei nehmen wir an, dass die Kabine während der Übergabe waagerecht bleibt."
+    },
+    "wing": {
+      "title": "Warum die Propeller langsamer drehen",
+      "p1": "Trägt der Flügel das Gewicht, ist das Flugtaxi im Flächenflug, und die Propeller haben es leichter. Tragen müssen sie nichts mehr, nur noch das Flugtaxi gegen den Luftwiderstand nach vorn schieben, also gegen die Luft, die es bremst. Dafür reicht nach unserer Schätzung etwa ein Zehntel des Schubs, den das Schweben braucht. Deshalb drosselt der Computer sie von etwa 700 U/min auf unter 300.",
+      "p2": "Bald strömt die Luft mit etwa 180 km/h auf die Propeller zu. Ein Blatt, das sich so schnell dreht wie beim Schweben, träfe sie in einem ungünstigen Winkel. Deshalb lässt der Computer den Propeller langsamer drehen und stellt seine Blätter steiler. Dann packt jede Umdrehung mehr Luft, und wenige große Griffe erledigen die Arbeit sparsamer als viele kleine. Dabei löst sich die verwischte Scheibe jedes <strong>Propellers</strong> wieder in fünf Blätter auf. Am besten sehen Sie das in der Ansicht „Außengondel aus der Nähe“.",
+      "p3": "Langsame Propeller sind außerdem leiser. Im Test der NASA flog der Prototyp im Reiseflug mit 191 km/h und war dabei im lautesten Moment um mehr als 6 Dezibel leiser als mit 113 km/h. Das lag vor allem daran, dass sich seine Propeller etwa 2,5-mal langsamer drehten. Rechnet man Messungen aus geringerem Abstand auf 500 m um, kommt ein Überflug im Reiseflug in der Spitze auf etwa 45 dBA. Das sind Dezibel, die so bewertet sind, wie unser Ohr hört.",
+      "p4": "Im April 2025 schaffte Joby den ganzen Wechsel vom Schweben in den Flächenflug zum ersten Mal mit einem Piloten an Bord. Am Steuer saß der Cheftestpilot des Unternehmens. Er sah, wie die Propeller bis auf 280 U/min herunterdrehten. „Man hört nur noch den Wind rauschen“, sagte er.",
+      "p5": "Ab hier rast die Uhr. Den Reiseflug zeigt das Modell im Zeitraffer, bis zu etwa 56-mal schneller als in Wirklichkeit. Damit die Strecke ins Modell passt, ist die Stadt in Flugrichtung etwa auf ein Sechstel gestaucht, doch jedes Gebäude behält seine Größe. Das Modell steigt auf etwa 450 m, ungefähr die Höhe, die Joby für sein Flugtaxi nennt, und fliegt mit 192 km/h. Dieses Tempo hat das Modell so gewählt, dass seine 27 km lange Strecke genau 10 Minuten dauert."
+    },
+    "back": {
+      "title": "Die Propeller übernehmen wieder",
+      "p1": "Nahe der Marina läuft die Übergabe rückwärts. Während das Flugtaxi langsamer wird, verliert sein Flügel Auftrieb, und die Propeller schwenken wieder nach oben, um das Gewicht zurückzunehmen. Bei den <strong>Kraftpfeilen</strong> wird der blaue Teil kürzer und der orangefarbene länger. Am Ende tragen wieder die Propeller alles.",
+      "p2": "Im Test von 2021 wurde der Anflug erst ab dem Moment gemessen, als das Fluggerät auf etwa 110 km/h (60 Knoten) abgebremst hatte und die Propeller schon etwa zur Hälfte nach oben geschwenkt waren. Das Stück davor schätzt deshalb das Modell: das Abbremsen von etwa 150 km/h und das Schwenken bis zur Hälfte.",
+      "p3": "Von 110 km/h bis zum Schweben brauchte das Fluggerät im Test etwa 57 s und 1,1 km, länger als beim Abflug. Über den Mikrofonen der NASA schwenkten die Propeller beim Anflug nur um etwa 20°, beim Abflug dagegen um etwa 65°. Das Fluggerät bremst sanfter ab, als es beschleunigt hat. Deshalb gibt der Flügel das Gewicht langsam ab, und die Propeller nehmen es Stück für Stück zurück.",
+      "p4": "Die sanfte Rückkehr hat ihren Preis. Im Test war Lärm über 65 dBA bei Anflügen auf einer etwa doppelt so großen Fläche am Boden zu hören wie bei Abflügen. Die Autoren der NASA vermuten vorsichtig, dass ein schnellerer Wechsel zwischen Flügel und Propellern helfen könnte, den Lärm zu senken.",
+      "p5": "Etwa 4 m über dem <strong>Vertiport</strong> an der Marina zeigen die Propeller wieder fast senkrecht nach oben und tragen das ganze Gewicht. Das Flugtaxi setzt sanft auf, und die Uhr zeigt 10:00. Dann laufen die Propeller aus."
+    },
+    "failure": {
+      "title": "Was, wenn zwei Propeller stehen bleiben?",
+      "p1": "Sechs Propeller sind mehr, als das Flugtaxi unbedingt braucht. 2025 steuerten Piloten Jobys Fluggerät auf der Edwards Air Force Base in Kalifornien vom Boden aus durch simulierte Ausfälle von Motoren und Batterien. Jedes Mal konnte es sicher weiterfliegen und senkrecht landen, selbst mit nur vier seiner sechs Propeller. Welche zwei abgeschaltet waren, hat Joby nicht genannt.",
+      "p2": "Das Modell wählt deshalb ein Paar an gegenüberliegenden Ecken: die linke <strong>Innengondel</strong> und die rechte <strong>Heckgondel</strong>. Dort stehen die Blätter still, mit der Kante in den Wind gedreht. Die anderen vier teilen sich das Gewicht fast gleichmäßig, deshalb bleibt das Flugtaxi waagerecht. Jeder drehende Propeller verdreht das Fluggerät in die Gegenrichtung. Im Modell drehen sich aber zwei der vier in die eine Richtung und zwei in die andere, sodass sich das größtenteils aufhebt.",
+      "p3": "Jeder der vier trägt jetzt zwischen einem Fünftel und einem Viertel des Gewichts, mit allen sechs war es höchstens ein Sechstel. Dafür lässt das Modell sie 20 bis 25 % schneller drehen. Die Grafik „Propeller von oben“ in den Live-Flugdaten zeigt jeden Anteil, die zwei stehenden Propeller bleiben dort leer.",
+      "p4": "Reserven gibt es nicht nur bei den Propellern. Jeder <strong>Motor</strong> hat zwei unabhängige Wicklungen, also Spulen, die ihn antreiben, und jede hängt an einer anderen Batterie. Der Strom kommt aus vier getrennten <strong>Batteriepacks</strong>, und den Flugcomputer gibt es dreifach. Wo die Batteriepacks sitzen, sagt Joby nicht. Das Modell setzt sie deshalb in den inneren Teil des Flügels, an eine Stelle, die ein Patent von Joby nahelegt.",
+      "p5": "Sie können an jeder Stelle des Flugs zwischen sechs und vier Propellern wechseln. Im Flächenflug schieben die vier einfach gegen den Luftwiderstand, denn das Gewicht trägt weiter der Flügel. Das stillstehende Paar, die Anteile und die Drehzahlen hat das Modell selbst gewählt: Joby veröffentlicht nichts davon. Einen Rotor oder einen Flügel für sich allein sehen Sie in „So fliegt ein Hubschrauber“ und „So fliegt ein Segelflugzeug“ auf dieser Website."
+    }
+  }
+}

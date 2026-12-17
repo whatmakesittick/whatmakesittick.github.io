@@ -1,0 +1,267 @@
+{
+  "meta": {
+    "title": "Cómo pasa un taxi aéreo de helicóptero a avión",
+    "eyebrow": "Taxi aéreo",
+    "tagline": "El taxi aéreo eléctrico de Joby despega como un helicóptero y luego inclina sus seis hélices hacia delante hasta que el ala carga con todo el peso. Entonces vuela como un avión.",
+    "description": "Mira en 3D cómo vuela el taxi aéreo eVTOL de Joby: seis hélices lo elevan, se inclinan y pasan su peso al ala en un vuelo de 10 minutos en Dubái.",
+    "summary": "El despegue con seis hélices, la inclinación, el momento en que el ala carga con el peso, las hélices lentas y silenciosas del crucero, la bajada y dos hélices paradas.",
+    "socialAlt": "Un taxi aéreo blanco de seis hélices y cola en V azul despega de una plataforma en una azotea al atardecer, con los rascacielos de Dubái detrás, junto al título «Cómo pasa un taxi aéreo de helicóptero a avión»"
+  },
+  "stage": {
+    "label": "Modelo interactivo del taxi aéreo",
+    "gauge": "Vuelo en directo"
+  },
+  "timeline": {
+    "label": "Tiempo de vuelo",
+    "phases": "Ir a una parte del vuelo",
+    "speed": "Velocidad de reproducción",
+    "value": "{{clock}}",
+    "onPad": "En la plataforma",
+    "during": "{{clock}}, {{phase}}",
+    "timeLapse": "en cámara rápida, {{factor}} veces más deprisa",
+    "clock": "{{minutes}}:{{seconds}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}} veces la velocidad real",
+    "phase": {
+      "spinUp": "Arranque",
+      "hover": "Estacionario",
+      "tilt": "Inclinación",
+      "handover": "Relevo",
+      "wing": "Modo avión",
+      "cruise": "Crucero",
+      "slowDown": "Frenado",
+      "approach": "Aproximación",
+      "landing": "Aterrizaje"
+    },
+    "jump": {
+      "spinUp": "Ir al arranque de las hélices",
+      "hover": "Ir al despegue y al vuelo estacionario",
+      "tilt": "Ir a la inclinación",
+      "handover": "Ir al momento en que el ala toma el relevo",
+      "wing": "Ir al vuelo en modo avión",
+      "cruise": "Ir al crucero",
+      "slowDown": "Ir al frenado",
+      "approach": "Ir a la aproximación",
+      "landing": "Ir al aterrizaje"
+    },
+    "detail": {
+      "spinUp": "las seis hélices empiezan a girar",
+      "hover": "despega y se queda suspendido justo encima de la plataforma",
+      "tilt": "las hélices se inclinan hacia delante mientras el taxi aéreo acelera y sube",
+      "handover": "el ala se va quedando con el peso mientras las hélices pasan a mirar hacia delante",
+      "wing": "vuela sostenido por el ala mientras las hélices giran cada vez más despacio",
+      "cruise": "en crucero sobre la ciudad, a unos 450 m de altura",
+      "slowDown": "frena mientras las hélices vuelven a inclinarse hacia arriba",
+      "approach": "las hélices recuperan el peso durante la bajada",
+      "landing": "se posa en la plataforma de Dubai Marina"
+    },
+    "moment": {
+      "liftOff": "Despegue",
+      "tiltStart": "Empieza la inclinación",
+      "halfOnWing": "Medio peso en el ala",
+      "propsForward": "Hélices hacia delante",
+      "propsSlow": "Hélices más lentas",
+      "timeLapse": "Empieza la cámara rápida",
+      "tiltBack": "Vuelta a la vertical",
+      "approachStart": "Aproximación",
+      "hoverAgain": "De nuevo en estacionario",
+      "touchdown": "Toca tierra"
+    }
+  },
+  "controls": {
+    "label": "Controles del modelo",
+    "propellers": "Hélices",
+    "propellerOptions": {
+      "allSix": "Las seis",
+      "twoStopped": "Dos paradas"
+    },
+    "framingOptions": {
+      "side": "Desde un lado",
+      "linkage": "Mecanismo de cerca",
+      "pod": "Punta del ala de cerca",
+      "chase": "Desde atrás"
+    },
+    "groups": {
+      "moment": "Ir a un momento",
+      "framing": "Vista de cámara",
+      "propellers": "Hélices en marcha"
+    },
+    "views": {
+      "forces": {
+        "name": "Fuerzas",
+        "short": "Fuerzas",
+        "hint": "Mostrar las flechas de sustentación y peso (F)"
+      },
+      "airflow": {
+        "name": "Flujo de aire",
+        "short": "Aire",
+        "hint": "Mostrar el aire que atraviesa las hélices y pasa sobre el ala (A)"
+      },
+      "cutaway": {
+        "name": "Vista en corte",
+        "short": "Corte",
+        "hint": "Ver por dentro los motores, las baterías y el mecanismo articulado (C)"
+      },
+      "labels": {
+        "name": "Etiquetas",
+        "short": "Etiquetas",
+        "hint": "Mostrar los nombres de las piezas (L)"
+      }
+    }
+  },
+  "readouts": {
+    "speed": "Velocidad",
+    "tilt": "Inclinación de las hélices",
+    "rpm": "Velocidad de las hélices",
+    "height": "Sobre la plataforma",
+    "wingShare": "Peso en el ala (estimado)"
+  },
+  "gauge": {
+    "propellerMap": "Hélices desde arriba",
+    "propellerMapLabel": "Hélices vistas desde arriba: {{working}} de 6 girando, que sostienen el {{up}} % del peso"
+  },
+  "units": {
+    "kmh": "{{value}} km/h",
+    "degrees": "{{value}}°",
+    "tiltUp": "90°, hacia arriba",
+    "tiltForward": "0°, hacia delante",
+    "rpm": "{{value}} rpm",
+    "rpmOfFour": "{{value}} rpm, media de las cuatro",
+    "metres": "{{value}} m",
+    "percent": "{{value}} %",
+    "percentOfWeight": "{{value}} % del peso",
+    "degreesEarly": "{{value}}° más hacia delante"
+  },
+  "chapters": {
+    "hover": {
+      "rpm": "Velocidad de las hélices",
+      "height": "Sobre la plataforma",
+      "weight": "Peso máximo al despegue",
+      "weightValue": "algo más de dos toneladas",
+      "each": "Cada hélice lleva",
+      "eachValue": "una sexta parte del peso, entre unos 360 y 400 kg",
+      "discs": "Hélices",
+      "discsValue": "seis, de unos 2,9 m de diámetro"
+    },
+    "tilt": {
+      "angle": "Inclinación de las hélices",
+      "up": "Empuje hacia arriba",
+      "forward": "Empuje hacia delante",
+      "range": "Margen de inclinación",
+      "rangeValue": "de 0 a 90 grados",
+      "pods": "Góndolas",
+      "podsValue": "cuatro giran enteras, dos con un mecanismo articulado",
+      "measured": "Inclinación completa",
+      "measuredValue": "unos 44 s y 0,9 km en una prueba de 2021"
+    },
+    "handover": {
+      "early": "Inclina antes las hélices",
+      "notReal": "Es un experimento del modelo: en la aeronave real, la inclinación la decide el sistema de control de vuelo.",
+      "heldUp": "Peso sostenido",
+      "wing": "Peso en el ala",
+      "props": "Peso en las hélices",
+      "square": "Sustentación del ala",
+      "squareValue": "con el mismo ángulo, el doble de velocidad da cuatro veces más sustentación",
+      "full": "El ala lo sostiene todo desde",
+      "fullValue": "unos 130 km/h, según nuestra estimación"
+    },
+    "wing": {
+      "rpm": "Velocidad de las hélices",
+      "tip": "Velocidad en la punta de la pala",
+      "test": "Prueba a bajas revoluciones, 2021",
+      "testValue": "253 rpm a 191 km/h (103 nudos)",
+      "pilot": "Lo que vio un piloto de pruebas, 2025",
+      "pilotValue": "unas 280 rpm a 185 km/h (100 nudos)",
+      "noise": "Ruido en crucero",
+      "noiseValue": "unos 45 dBA a 500 m"
+    },
+    "back": {
+      "speed": "Velocidad",
+      "wing": "Peso en el ala",
+      "measured": "Aproximación en una prueba de 2021",
+      "measuredValue": "unos 57 s y 1,1 km desde 110 km/h",
+      "tilt": "Giro de las hélices sobre los micrófonos",
+      "tiltValue": "unos 20°, frente a unos 65° en la salida",
+      "noise": "Terreno con más de 65 dBA",
+      "noiseValue": "más o menos el doble que en una salida"
+    },
+    "failure": {
+      "heaviest": "Mayor carga en una hélice",
+      "rpm": "Velocidad de esa hélice",
+      "tested": "Pruebas en Edwards, 2025",
+      "testedValue": "aterrizó en vertical con cuatro de las seis, con fallos simulados",
+      "pair": "Las dos paradas",
+      "pairValue": "la interior izquierda y la de cola derecha, elegidas por el modelo",
+      "windings": "Devanados del motor",
+      "windingsValue": "dos juegos independientes en cada motor",
+      "packs": "Baterías",
+      "packsValue": "cuatro"
+    }
+  },
+  "parts": {
+    "cabin": "Cabina",
+    "wing": "Ala",
+    "vTail": "Cola en V",
+    "wingtipPod": "Góndola de punta de ala",
+    "inboardPod": "Góndola interior",
+    "tailPod": "Góndola de cola",
+    "linkage": "Mecanismo articulado",
+    "propeller": "Hélice",
+    "motor": "Motor",
+    "battery": "Baterías",
+    "gear": "Tren de aterrizaje",
+    "liftArrows": "Flechas de fuerza",
+    "airflow": "Flujo de aire",
+    "vertiport": "Vertipuerto"
+  },
+  "sections": {
+    "hover": {
+      "title": "Despegar con seis hélices",
+      "p1": "El 14 de diciembre de 2026, la empresa estadounidense Joby Aviation anunció los primeros vuelos entre dos vertipuertos de Dubái. Un vertipuerto es un aeropuerto para aeronaves que despegan y aterrizan en vertical. Con un piloto a bordo, el taxi aéreo de Joby voló del Aeropuerto Internacional de Dubái a Dubai Marina en unos 10 minutos. Por carretera, el mismo trayecto puede llevar 45 minutos en las horas de más tráfico. La autoridad de transporte de Dubái aspira a empezar los vuelos con pasajeros más adelante, en 2027, cuando los autoricen los reguladores.",
+      "p2": "El aparato es el S4 de Joby. Tiene sitio para un piloto y cuatro pasajeros, y lleva seis <strong>hélices</strong> de cinco palas y unos 2,9 m de diámetro. Despega como un helicóptero y vuela en crucero como un avión. A las aeronaves de este tipo se las llama eVTOL, siglas en inglés de despegue y aterrizaje vertical eléctrico. Esta página sigue uno de esos vuelos. Fíjate en el peso: pasa de las hélices al ala, y luego vuelve a las hélices.",
+      "p3": "Las seis hélices arrancan a la vez sobre la plataforma. Al despegar sostienen el aparato entero, algo más de dos toneladas, más o menos una sexta parte cada una. Dan entre unas 650 y 700 revoluciones por minuto (rpm). Quedarse suspendido en el aire es lo que más cuesta de todo el vuelo: según nuestra estimación, necesita entre dos y tres veces la potencia del crucero. Por eso las hélices son tan grandes. Para el mismo empuje, mover mucho aire hacia abajo despacio gasta menos potencia que mover poco aire deprisa.",
+      "p4": "Cada hélice gira en el extremo de una góndola, una carcasa estrecha que guarda su motor. Si te fijas bien, las seis están a tres alturas distintas. Las más altas van en las dos <strong>góndolas de cola</strong>; las más bajas, en las dos <strong>góndolas interiores</strong>, junto a la cabina; y las de en medio, en las dos <strong>góndolas de punta de ala</strong>. Vistas desde arriba, forman un anillo alrededor del punto de equilibrio del aparato, así que pueden repartirse su peso a partes iguales.",
+      "p5": "Una parte de este vuelo sale de mediciones y otra la pone el modelo. La inclinación al subir y al bajar reproduce una prueba de ruido que hicieron la NASA y Joby en California en 2021. El aparato de esa prueba era un prototipo anterior y más ligero, pilotado desde tierra y sin nadie a bordo. Joby no ha publicado la ruta, las alturas ni las velocidades de los vuelos de Dubái, así que el modelo elige las suyas. El crucero, en la parte central, se ve en cámara rápida."
+    },
+    "tilt": {
+      "title": "Cómo se inclinan las hélices",
+      "p1": "Para avanzar, el taxi aéreo inclina sus hélices. Durante los 44 segundos siguientes, las seis pasan a la vez de apuntar hacia arriba a apuntar hacia delante. Cuatro lo hacen de la forma más sencilla: la góndola entera gira sobre una bisagra, con motor, hélice y todo. Son las dos <strong>góndolas de punta de ala</strong> y las dos <strong>góndolas de cola</strong>.",
+      "p2": "Las dos <strong>góndolas interiores</strong>, las más cercanas a la cabina, funcionan de otra manera. La góndola en sí se queda fija al ala. Solo se mueve la parte delantera, el <strong>motor</strong> con su hélice. Va montado sobre dos brazos cortos que forman un <strong>mecanismo articulado</strong>, y al girar se separa de la góndola: sube y avanza. Una patente de Joby da los motivos: así adelantadas, las hélices interiores cierran un anillo regular en vuelo estacionario y soplan menos aire sobre el ala, y en crucero la góndola se mantiene corta.",
+      "p3": "Al inclinar una hélice, su empuje se divide en dos. Una hélice siempre empuja hacia donde apunta, así que, mirando hacia arriba, todo su empuje sirve para sostener el aparato. A mitad de camino, a 45°, sostiene y empuja hacia delante por igual, cada parte con cerca del 70 % del total. Las dos partes suman más del 100 % porque apuntan en direcciones distintas, igual que 7 pasos al norte y 7 al este te dejan a solo unos 10 pasos de donde empezaste. Las <strong>flechas de fuerza</strong> de la góndola de la punta del ala derecha muestran el empuje de una hélice y sus dos partes, dibujadas más grandes para que se vean bien.",
+      "p4": "El piloto nunca decide la inclinación. Con la palanca de la derecha le pide al aparato que suba, baje o gire, y con la de la izquierda, que acelere o frene. El sistema de control de vuelo se encarga del resto: cuánto se inclina cada hélice, a qué velocidad gira y con qué ángulo muerden el aire sus palas. La idea viene de los aviones a reacción que pueden quedarse suspendidos en el aire, el Harrier y el F-35.",
+      "p5": "Esta salida se basa en mediciones. En la prueba de 2021, el prototipo recorrió unos 0,9 km desde el vuelo estacionario hasta tener las hélices mirando hacia delante, subió a unos 70 m y llegó a unos 150 km/h. El modelo la reproduce en tiempo real. La forma del mecanismo articulado y el sentido de giro de cada hélice son suposiciones del modelo, porque solo se ha publicado el de una de ellas."
+    },
+    "handover": {
+      "title": "El ala toma el relevo",
+      "p1": "¿Quién sostiene el taxi aéreo? Al despegar, las hélices cargan con todo su peso. En crucero, todo el peso recae en el ala. Entre una fase y otra, se lo reparten y se lo van pasando a medida que el aparato gana velocidad. Este relevo es el corazón del vuelo.",
+      "p2": "Un ala solo sustenta si el aire corre a su alrededor. Con el mismo ángulo respecto al aire, su sustentación crece con el cuadrado de la velocidad: al doble de velocidad, cuatro veces más sustentación. A paso de peatón, el <strong>ala</strong> casi no hace nada. Según nuestra estimación, sostiene la mitad del peso a unos 95 km/h, y todo el peso a unos 130 km/h. Más rápido aún, recibe el aire con un ángulo algo más plano y sostiene justo el peso, ni más ni menos.",
+      "p3": "Las <strong>flechas de fuerza</strong> muestran el relevo. La flecha que apunta hacia abajo es el peso. La columna que apunta hacia arriba es lo que lo sostiene: azul para el ala, ámbar para las <strong>hélices</strong>. A medida que sube la velocidad, el azul crece y el ámbar mengua, pero juntos siempre llegan hasta el anillo que marca el peso. Este capítulo se reproduce a mitad de velocidad.",
+      "p4": "¿Por qué no inclinar las hélices hacia delante de golpe y salir disparado? Pruébalo con el control deslizante, que las inclina más hacia delante que en el vuelo real. La sustentación de las hélices cae antes de que el ala vaya lo bastante rápido para compensar la pérdida. Bajo el anillo se abre un hueco rojo y el modelo se hunde. Antes de que empiece la inclinación, y una vez que el ala lo sostiene todo, no se abre ningún hueco.",
+      "p5": "El experimento mantiene la velocidad del vuelo real, aunque ahora las hélices empujan más hacia delante, para que solo veas cómo cambia la sustentación. Para la aeronave real, la autoridad de aviación de Estados Unidos exige a Joby fijar una velocidad mínima segura para cada fase del vuelo. La parte del peso que lleva el ala es una estimación nuestra, calculada a partir de la prueba de 2021 y suponiendo que la cabina se mantiene horizontal durante el relevo."
+    },
+    "wing": {
+      "title": "Por qué giran más despacio las hélices",
+      "p1": "Ahora que el ala sostiene el peso, las hélices lo tienen más fácil. Ya no levantan el aparato. Solo lo empujan hacia delante contra la resistencia, el aire que lo frena, y según nuestra estimación eso exige alrededor de una décima parte del empuje necesario para el vuelo estacionario. Así que el sistema de control las frena de unas 700 rpm a menos de 300.",
+      "p2": "Pronto el aire llega a las hélices a unos 180 km/h. Una pala que girara tan rápido como en vuelo estacionario recibiría ese aire con un mal ángulo, así que el sistema frena la hélice y les da más ángulo a sus palas. Así, en cada vuelta se llevan un bocado de aire más grande, y pocos bocados grandes hacen el trabajo con menos derroche. Al frenar, el disco borroso de cada <strong>hélice</strong> vuelve a separarse en cinco palas. Se ve mejor de cerca, en la punta del ala.",
+      "p3": "Las hélices lentas también hacen menos ruido. En la prueba de la NASA, el pico de ruido del prototipo en crucero a 191 km/h quedó más de 6 decibelios por debajo del que tenía a 113 km/h, sobre todo porque sus hélices giraban unas 2,5 veces más despacio. A 500 m, según un cálculo hecho con mediciones más cercanas, un sobrevuelo en crucero alcanza como máximo unos 45 dBA, decibelios con ponderación A, que tienen en cuenta cómo oímos.",
+      "p4": "En abril de 2025, el jefe de pilotos de pruebas de Joby hizo la primera transición completa de la empresa con piloto a bordo, del vuelo estacionario al modo avión. Vio cómo las hélices bajaban hasta 280 rpm. «Lo único que se oye es el viento», contó.",
+      "p5": "A partir de aquí, el reloj se acelera. El crucero se ve en cámara rápida, hasta unas 56 veces más deprisa que en la realidad. Para que quepa, la ciudad se comprime unas seis veces a lo largo de la ruta, pero cada edificio conserva su tamaño. El modelo sube a unos 450 m, más o menos la altura a la que Joby dice que vuela su taxi aéreo, y va en crucero a 192 km/h. Esa velocidad la eligió el modelo para que su ruta de 27 km dure exactamente 10 minutos."
+    },
+    "back": {
+      "title": "El peso vuelve a las hélices",
+      "p1": "Cerca de Dubai Marina, el relevo se hace al revés. Mientras el taxi aéreo frena, su ala pierde sustentación y las hélices vuelven a inclinarse hacia arriba para recuperar el peso. En las <strong>flechas de fuerza</strong>, el azul mengua y el ámbar crece. Al final, las hélices vuelven a cargar con todo.",
+      "p2": "La prueba de 2021 solo midió la aproximación desde que el aparato había frenado a unos 110 km/h (60 nudos), con las hélices ya a medio camino hacia arriba. Así que el tramo anterior, en el que frena desde unos 150 km/h e inclina las hélices hasta la mitad, es una suposición del modelo.",
+      "p3": "En la prueba, pasar de 110 km/h al vuelo estacionario llevó unos 57 s y 1,1 km, más tiempo y más distancia que la salida. Sobre los micrófonos de la NASA, las hélices giraron solo unos 20° a la llegada, frente a unos 65° a la salida. El aparato frena más suavemente de lo que aceleró, así que el ala va soltando el peso despacio y las hélices lo recuperan poco a poco.",
+      "p4": "Volver tan poco a poco tiene un precio. En la prueba, durante las aproximaciones el ruido superó los 65 dBA en cerca del doble de terreno que durante las salidas. Los autores de la NASA sugieren con cautela que un cambio más rápido entre ala y hélices podría ayudar a reducir el ruido.",
+      "p5": "A unos 4 m sobre el <strong>vertipuerto</strong> de Dubai Marina, las hélices vuelven a apuntar casi en vertical y sostienen todo el peso. El taxi aéreo se posa en la plataforma y el reloj marca 10:00. Después, las hélices se van parando."
+    },
+    "failure": {
+      "title": "¿Y si se paran dos hélices?",
+      "p1": "Con seis hélices, el taxi aéreo tiene algunas de reserva. En 2025, en la Base de la Fuerza Aérea Edwards, en California, el aparato de Joby voló pilotado desde tierra mientras se simulaban fallos de motores y baterías. En todos los casos pudo seguir volando con seguridad y aterrizar en vertical, incluso con solo cuatro de sus seis hélices. Joby no ha dicho cuáles eran las dos apagadas.",
+      "p2": "Así que el modelo elige una pareja en esquinas opuestas: la <strong>góndola interior</strong> izquierda y la <strong>góndola de cola</strong> derecha. Sus palas se detienen de canto frente al aire. Las otras cuatro se reparten el peso casi a partes iguales, así que el aparato se mantiene nivelado. Cada hélice en marcha tiende a hacer girar el aparato en sentido contrario, pero en el modelo dos de las cuatro giran en un sentido y dos en el otro, así que esos giros se anulan en gran parte.",
+      "p3": "Ahora cada una de las cuatro lleva entre una quinta y una cuarta parte del peso, frente a una sexta parte como mucho cuando giran las seis. Para levantar esa carga, el modelo las hace girar entre un 20 y un 25 % más rápido. En el panel Vuelo en directo, el apartado Hélices desde arriba muestra lo que lleva cada una, y las dos paradas aparecen vacías.",
+      "p4": "Las reservas no acaban ahí. Cada <strong>motor</strong> tiene dos juegos independientes de devanados, las bobinas que lo hacen girar, y cada juego se alimenta de una batería distinta. La energía sale de cuatro <strong>baterías</strong> separadas, y el sistema de control de vuelo está por triplicado. Joby no dice dónde van las baterías, así que el modelo las pone en la parte interior del ala, uno de los sitios que sugiere una patente de Joby.",
+      "p5": "Cambia entre seis y cuatro hélices en cualquier momento del vuelo. En modo avión, a las cuatro les basta con empujar contra la resistencia, porque el ala sigue sosteniendo el peso. La pareja parada, el reparto del peso y la velocidad de cada hélice los elige el propio modelo: Joby no publica ninguno de esos datos. Para ver un rotor o un ala por separado, abre Cómo vuela un helicóptero o Cómo vuela un planeador en este sitio."
+    }
+  }
+}
