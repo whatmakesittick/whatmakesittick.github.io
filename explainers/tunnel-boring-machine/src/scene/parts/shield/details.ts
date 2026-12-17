@@ -48,7 +48,9 @@ function bolts(arm: number): BufferGeometry[] {
     [edge, -edge].forEach((t) => {
       const at = onArm(arm, r, t, z);
       const bolt = new CylinderGeometry(BOLT.radius, BOLT.radius, BOLT.height, 6);
-      pieces.push(tint(bolt.rotateX(Math.PI / 2).translate(at.x, at.y, at.z), flat(0.75, 0.8, 0.4)));
+      pieces.push(
+        tint(bolt.rotateX(Math.PI / 2).translate(at.x, at.y, at.z), flat(0.75, 0.8, 0.4)),
+      );
     });
   }
   return pieces;
@@ -119,7 +121,10 @@ export function growLumps(mesh: InstancedMesh, list: readonly Lump[], mud: numbe
   const matrix = new Matrix4();
   const size = new Vector3();
   list.forEach((lump, i) => {
-    mesh.setMatrixAt(i, matrix.compose(lump.at, lump.turn, size.copy(lump.size).multiplyScalar(grow)));
+    mesh.setMatrixAt(
+      i,
+      matrix.compose(lump.at, lump.turn, size.copy(lump.size).multiplyScalar(grow)),
+    );
   });
   mesh.instanceMatrix.needsUpdate = true;
 }

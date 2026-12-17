@@ -65,7 +65,7 @@ const CORNER = `
   float armK = floor(armA + 0.5);
   float armR = length(vMudAt.xy);
   float armSide = abs(armA - armK) * ${ARM_STEP.toFixed(5)} * armR - (mod(armK, 2.0) < 0.5 ? 0.5 : 0.3);
-  float corner = step(vMudAt.z, -0.33) * max(1.0 - smoothstep(0.0, 0.32, abs(armSide)),
+  float corner = step(vMudAt.z, -0.33) * max(1.0 - smoothstep(0.0, 0.26, abs(armSide)),
     smoothstep(6.3, 6.9, armR) * step(armR, 6.97));
   vec2 chipP = mat2(0.8, -0.6, 0.6, 0.8) * mudP;
   float chip = smoothstep(0.7, 0.78, mudNoise(chipP * 9.0) * 0.7 + mudNoise(chipP * 23.0) * 0.3)
@@ -86,7 +86,7 @@ function colourChunk(baseHex: string, head: boolean): string {
   float grime = smoothstep(0.25, 0.75, mudNoise(mudP * 0.7 + 3.0));
   ${head ? CORNER : NO_CORNER}
   float dimK = dot(diffuse, vec3(${LUMA})) / ${baseLuma.toFixed(4)};
-  vec3 steelC = ${vec3Of(THEME.bareSteel)} * dimK * (0.85 + 0.3 * mudN);
+  vec3 steelC = ${vec3Of(THEME.bareSteel)} * dimK * (0.95 + 0.3 * mudN);
   float wear = clamp(vColor.g * (0.75 + 0.6 * mudN) + chip, 0.0, 1.0);
   vec3 paintC = diffuse * vColor.r * (0.8 + 0.3 * mudN) * mix(vec3(0.72, 0.6, 0.46), vec3(1.0), grime);
   diffuseColor.rgb = mix(paintC, steelC * vColor.r, wear);
@@ -96,7 +96,7 @@ function colourChunk(baseHex: string, head: boolean): string {
   coat = max(coat, smoothstep(0.93, 1.0, vColor.b));
   float dry = smoothstep(0.5, 0.95, uMud) * (1.0 - 0.4 * smoothstep(0.85, 1.0, vColor.b))
     * smoothstep(0.18, 0.42, lump);
-  vec3 wetC = ${vec3Of(THEME.slurry, 0.6)} * (0.75 + 0.5 * lump);
+  vec3 wetC = ${vec3Of(THEME.slurry, 0.7)} * (0.75 + 0.5 * lump);
   vec3 cakedC = ${vec3Of(THEME.mud, 1.12)} * vec3(1.05, 1.0, 0.9) * (0.78 + 0.4 * lump) * relief * (1.0 - 0.4 * crack);
   diffuseColor.rgb = mix(diffuseColor.rgb, mix(wetC, cakedC, dry) * dimK, coat);
   float mudH = coat * (0.05 * lump + 0.04 * uMud * mudN - 0.025 * crack * dry);`;
@@ -105,7 +105,7 @@ function colourChunk(baseHex: string, head: boolean): string {
 const ROUGHNESS = `
   roughnessFactor = mix(mix(roughnessFactor, 0.3, wear), mix(0.16, 0.95, dry), coat);`;
 const METALNESS = `
-  metalnessFactor = mix(mix(metalnessFactor, 0.6, wear), 0.0, coat);`;
+  metalnessFactor = mix(mix(metalnessFactor, 0.45, wear), 0.0, coat);`;
 const SKIN_METALNESS = `${METALNESS}
   metalnessFactor *= ${SKIN_POOL.metal};`;
 const DAYLIGHT = `
@@ -144,9 +144,18 @@ export function mudded(
     const vertex = replace(shader.vertexShader, '#include <common>', VERTEX_HEAD);
     shader.vertexShader = replace(vertex, '#include <begin_vertex>', VERTEX);
     let fragment = replace(shader.fragmentShader, '#include <common>', FRAGMENT_HEAD);
-    fragment = replace(fragment, '#include <color_fragment>', colourChunk(baseHex, variant === 'head'), true);
+    fragment = replace(
+      fragment,
+      '#include <color_fragment>',
+      colourChunk(baseHex, variant === 'head'),
+      true,
+    );
     fragment = replace(fragment, '#include <roughnessmap_fragment>', ROUGHNESS);
-    fragment = replace(fragment, '#include <metalnessmap_fragment>', skin ? SKIN_METALNESS : METALNESS);
+    fragment = replace(
+      fragment,
+      '#include <metalnessmap_fragment>',
+      skin ? SKIN_METALNESS : METALNESS,
+    );
     fragment = replace(fragment, '#include <normal_fragment_maps>', BUMP);
     const glow = skin ? SKIN_POOLS : DAYLIGHT;
     shader.fragmentShader = replace(fragment, '#include <emissivemap_fragment>', glow);
@@ -159,11 +168,11 @@ const CHURN = `
   float churn = mudNoise(churnP * vec2(2.2, 0.6)) * 0.6 + mudNoise(churnP * vec2(6.0, 1.8) + 4.0) * 0.4;
   float slurryTop = smoothstep(0.8, 0.95, vMudN.y) * step(${CUT.floorY + 0.1}, vMudAt.y);
   float slurryCut = max(smoothstep(0.8, 0.95, vMudN.x), smoothstep(0.8, 0.95, vMudN.y) - slurryTop);
-  diffuseColor.rgb *= (0.55 + 0.95 * churn * churn) * (1.0 + 0.5 * slurryTop + 0.4 * slurryCut);`;
+  diffuseColor.rgb *= (0.55 + 0.95 * churn * churn) * (1.0 + 0.6 * slurryTop + 0.9 * slurryCut);`;
 const CHURN_ROUGHNESS = `
   roughnessFactor = mix(clamp(roughnessFactor + (0.5 - churn) * 0.3, 0.08, 1.0), 0.05, slurryTop);`;
 const CHURN_GLOW = `
-  totalEmissiveRadiance += diffuseColor.rgb * (0.25 * slurryCut + 0.06 * slurryTop);`;
+  totalEmissiveRadiance += ${vec3Of(THEME.lampWarm)} * diffuseColor.rgb * (0.7 * slurryCut + 0.15 * slurryTop);`;
 
 export function churned(
   material: MeshStandardMaterial,
