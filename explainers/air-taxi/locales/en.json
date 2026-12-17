@@ -114,7 +114,7 @@
     "tilt": "Propeller tilt",
     "rpm": "Propeller speed",
     "height": "Above the pad",
-    "wingShare": "On the wing, our estimate"
+    "wingShare": "Wing's share (estimate)"
   },
   "gauge": {
     "propellerMap": "Propellers from above",
@@ -136,7 +136,7 @@
     "hover": {
       "rpm": "Propeller speed",
       "height": "Above the pad",
-      "weight": "Weight at take-off",
+      "weight": "Maximum take-off weight",
       "weightValue": "a little over two tonnes",
       "each": "Each propeller carries",
       "eachValue": "a sixth of the weight, about 360 to 400 kg",
@@ -151,17 +151,17 @@
       "rangeValue": "0 to 90 degrees",
       "pods": "Pods",
       "podsValue": "four turn whole, two on a linkage",
-      "measured": "Up to forward",
+      "measured": "Tilt from up to forward",
       "measuredValue": "about 44 s and 0.9 km in a 2021 test"
     },
     "handover": {
       "early": "Tilt the propellers early",
       "notReal": "The model's experiment: on the real aircraft, the flight computer sets the tilt.",
-      "heldUp": "Held up",
+      "heldUp": "Weight held up",
       "wing": "On the wing",
       "props": "On the propellers",
       "square": "Wing lift",
-      "squareValue": "twice the speed, four times the lift",
+      "squareValue": "at the same angle, twice the speed gives four times the lift",
       "full": "Wing carries it all from",
       "fullValue": "about 130 km/h, our estimate"
     },
@@ -180,10 +180,10 @@
       "wing": "On the wing",
       "measured": "Approach in a 2021 test",
       "measuredValue": "about 57 s and 1.1 km from 110 km/h",
-      "tilt": "Tilt change over the same ground",
+      "tilt": "Tilt change over the microphones",
       "tiltValue": "about 20°, against 65° on departure",
-      "noise": "Ground louder than 65 dBA",
-      "noiseValue": "about twice the departure's"
+      "noise": "Area above 65 dBA",
+      "noiseValue": "about twice a departure's"
     },
     "failure": {
       "heaviest": "Heaviest load on one propeller",
@@ -217,51 +217,51 @@
   "sections": {
     "hover": {
       "title": "Lifting off on six propellers",
-      "p1": "On 14 December 2026, the American company Joby Aviation announced the first flights between two vertiports in Dubai. A vertiport is an airport for aircraft that take off and land straight up. With a pilot on board, Joby's air taxi flew from Dubai International Airport to Dubai Marina in about 10 minutes. The same trip by car can take 45 minutes at rush hour. Passenger flights are planned for 2027.",
-      "p2": "The aircraft is Joby's S4. It seats a pilot and four passengers and has six <strong>propellers</strong>, each with five blades and about 2.9 m across. It takes off like a helicopter and cruises like a plane, all on electric power. Aircraft like this are called eVTOLs, short for electric vertical take-off and landing. This page follows one such flight, and the thing to watch is the weight: it passes from the propellers to the wing, and back again.",
-      "p3": "On the pad, all six propellers spin up together. At lift-off they carry the whole aircraft, a little over two tonnes, about a sixth each. They turn at about 700 revolutions per minute, written rpm. Hovering is the hardest work of the flight: by our estimate it takes two to three times the power of cruising. That is why the propellers are so big: pushing a lot of air down slowly takes less energy than pushing a little air down fast.",
+      "p1": "On 14 December 2026, the American company Joby Aviation announced the first flights between two vertiports in Dubai. A vertiport is an airport for aircraft that take off and land vertically. With a pilot on board, Joby's air taxi flew from Dubai International Airport to Dubai Marina in about 10 minutes. The same trip by car can take 45 minutes at rush hour. Dubai's transport authority aims for passenger flights later in 2027, once regulators approve them.",
+      "p2": "The aircraft is Joby's S4. It seats a pilot and four passengers and has six <strong>propellers</strong>, each with five blades and about 2.9 m across. It takes off like a helicopter and cruises like a plane. Aircraft like this are called eVTOLs, short for electric vertical take-off and landing. This page follows one such flight. Watch the weight: it passes from the propellers to the wing, and back again.",
+      "p3": "All six spin up together on the pad. At lift-off they carry the whole aircraft, a little over two tonnes, about a sixth each. They turn at about 650 to 700 revolutions per minute, or rpm for short. Hovering is the hardest work of the flight: by our estimate it takes two to three times the power of cruising. That is why the propellers are so big: for the same push, moving a lot of air down slowly takes less power than moving a little air down fast.",
       "p4": "Each propeller turns at the end of a pod, a slim case that holds its motor. Look closely and the six sit at three heights: highest on the two <strong>tail pods</strong>, lowest on the two <strong>inboard pods</strong> near the cabin, and in between on the two <strong>wingtip pods</strong>. Seen from above, they form a ring around the point where the aircraft balances, so they can share its weight evenly.",
-      "p5": "Part of this flight is measured and part is modelled. The tilting on the way up and on the way down replays a 2021 noise test by NASA and Joby in California. The aircraft in that test was an earlier, lighter prototype, flown from the ground with nobody on board. Joby has not published the route, heights or speeds of the Dubai flights, so those are the model's own. The cruise in the middle passes as a time-lapse."
+      "p5": "Part of this flight is measured and part is modelled. The tilting on the way up and down replays a 2021 noise test by NASA and Joby in California. The test aircraft was an earlier, lighter prototype, flown from the ground with nobody on board. Joby has not published the path, heights or speeds of the Dubai flights, so the model picks its own. The cruise in the middle passes as a time-lapse."
     },
     "tilt": {
       "title": "How the propellers tilt",
       "p1": "To fly forward, the air taxi tips its propellers. Over the next 44 seconds, all six turn together from pointing up to pointing forward. Four of them do it the simple way: the whole pod swings on a hinge, motor, propeller and all. Those are the two <strong>wingtip pods</strong> and the two <strong>tail pods</strong>.",
-      "p2": "The two <strong>inboard pods</strong>, nearest the cabin, work differently. The pod itself stays fixed to the wing. Only the front end, the <strong>motor</strong> and its propeller, lifts away on two short arms called a <strong>linkage</strong>, rising and moving forward as it turns. Joby's patent explains why. In hover, the six propellers end up in an even ring and blow less air onto the wing. In cruise, the pod stays short and smooth.",
+      "p2": "The two <strong>inboard pods</strong>, nearest the cabin, work differently. The pod itself stays fixed to the wing. Only the front end, the <strong>motor</strong> and its propeller, lifts away on two short arms called a <strong>linkage</strong>, rising and moving forward as it turns. A Joby patent gives the reasons: moved forward, the inboard propellers complete an even ring in hover and blow less air onto the wing, and the pod stays short in cruise.",
       "p3": "Tilting splits the push. A propeller always pushes in the direction it points, so pointing up, all of its push lifts. Halfway over, at 45°, it lifts and pushes forward equally, each part about 70 % of the whole. The parts add up to more than 100 % because they point different ways, just as 7 steps north and 7 steps east take you only about 10 steps from where you started. The <strong>force arrows</strong> on the right wingtip pod show one propeller's push and its two parts, drawn larger so you can see them.",
       "p4": "The pilot never sets the tilt. A stick on the right asks the aircraft to climb, descend or turn, and a lever on the left asks it to speed up or slow down. The flight computer works out the rest: how far each propeller tilts, how fast it spins and how steeply its blades bite the air. The idea comes from jets that can hover, the Harrier and the F-35.",
-      "p5": "This part of the flight is measured. In the 2021 test, the prototype covered about 0.9 km from hover to propellers pointing forward, climbing to about 70 m and reaching about 150 km/h. The model replays it in real time. The shape of the linkage and the direction each propeller spins are the model's guesses, since only one propeller's direction has been published."
+      "p5": "This departure is measured. In the 2021 test, the prototype covered about 0.9 km from hover to propellers pointing forward, climbing to about 70 m and reaching about 150 km/h. The model replays it in real time. The shape of the linkage and the direction each propeller spins are the model's guesses, since only one propeller's direction has been published."
     },
     "handover": {
       "title": "The weight changes hands",
-      "p1": "Who holds the air taxi up? At lift-off, the propellers carry all of its weight. In cruise, the wing carries all of it. In between, they share it, and the weight passes from one to the other as the speed builds. This handover is the heart of the flight.",
-      "p2": "A wing lifts only when air flows past it, and the faster the air, the more it lifts. Lift grows with the square of the speed: twice as fast gives four times the lift. At walking pace the <strong>wing</strong> does almost nothing. By our estimate it carries half the weight at about 95 km/h, and all of it at about 130 km/h.",
-      "p3": "The <strong>force arrows</strong> show the handover. The arrow pointing down is the weight. The column pointing up is what holds it: blue for the wing, amber for the <strong>propellers</strong>. As the speed builds, blue grows and amber shrinks, but together they always reach the ring that marks the weight. This chapter plays at half speed so you can watch it happen.",
-      "p4": "Why not tip the propellers forward at once and speed off? Try it with the slider, which tilts them further forward than the real flight did. The propellers' lift shrinks before the wing is fast enough to make up for it. A red gap opens under the ring, and the model sinks. Before the tilt starts, and once the wing carries everything, the slider changes nothing.",
-      "p5": "The experiment keeps the speed of the real flight, so only the lift changes. For the real aircraft, the US aviation authority requires Joby to set a safe minimum speed for every stage of flight. The wing's share is our estimate, since Joby and NASA have not published it. We worked it out from the 2021 test, assuming the cabin stays level so the wing always meets the air at the same angle."
+      "p1": "Who holds the air taxi up? At lift-off, the propellers carry all of its weight. In cruise, the wing carries all of it. In between, they share it, passing it from one to the other as the speed builds. This handover is the heart of the flight.",
+      "p2": "A wing lifts only when air flows past it. At the same angle to the air, its lift grows with the square of the speed: twice as fast gives four times the lift. At walking pace the <strong>wing</strong> does almost nothing. By our estimate it carries half the weight at about 95 km/h, and all of it at about 130 km/h. Faster still, it meets the air at a slightly flatter angle and lifts just the weight.",
+      "p3": "The <strong>force arrows</strong> show the handover. The arrow pointing down is the weight. The column pointing up is what holds it: blue for the wing, amber for the <strong>propellers</strong>. As the speed builds, blue grows and amber shrinks, but together they always reach the ring that marks the weight. This chapter plays at half speed.",
+      "p4": "Why not tip the propellers forward at once and speed off? Try it with the slider, which tilts them further forward than the real flight did. The propellers' lift shrinks before the wing is fast enough to make up for it. A red gap opens under the ring, and the model sinks. Before the tilt starts, and once the wing carries everything, no gap opens.",
+      "p5": "The experiment keeps the real flight's speed, though the propellers now push forward harder, so you see only the lift change. For the real aircraft, the US aviation authority requires Joby to set a safe minimum speed for every stage of flight. The wing's share is our estimate, worked out from the 2021 test, assuming the cabin stays level during the handover."
     },
     "wing": {
       "title": "Why the propellers slow down",
       "p1": "With the wing holding the weight, the propellers get an easier job. They no longer lift. They only push the air taxi forward against drag, the air holding it back, and by our estimate that takes about a tenth of the push needed to hover. So the computer slows them from about 700 rpm to under 300.",
-      "p2": "The air now rushes at the propellers at about 190 km/h. A blade spinning as fast as in hover would meet it at a poor angle, so the computer slows the propeller down and sets its blades steeper. Every turn then takes a bigger bite of air, and fewer, bigger bites do the job with less waste. As they slow, watch the blur of each <strong>propeller</strong> break back into five blades. It shows best with the wingtip pod up close.",
-      "p3": "Slow propellers are also quieter. In NASA's test, the prototype cruising at 191 km/h was more than 6 decibels quieter at its loudest than at 113 km/h, mostly because its propellers turned about 2.5 times slower. From 500 m away, a cruising flyover measures about 45 dBA, on the decibel scale weighted the way our ears hear.",
+      "p2": "Soon the air rushes at the propellers at about 180 km/h. A blade spinning as fast as in hover would meet it at a poor angle, so the computer slows the propeller down and sets its blades steeper. Every turn then takes a bigger bite of air, and fewer, bigger bites do the job with less waste. As they slow, the blur of each <strong>propeller</strong> breaks back into five blades, best seen with the wingtip pod up close.",
+      "p3": "Slow propellers are also quieter. In NASA's test, the prototype cruising at 191 km/h was more than 6 decibels quieter at its loudest than at 113 km/h, mostly because its propellers turned about 2.5 times slower. Scaled to 500 m from closer measurements, a cruising flyover peaks at about 45 dBA, decibels weighted the way our ears hear.",
       "p4": "In April 2025, Joby's chief test pilot flew the company's first full change from hover to wing with a pilot on board. He watched the propellers spin down to 280 rpm. \"All you hear is the wind rush,\" he said.",
-      "p5": "From here the clock races. The cruise runs as a time-lapse, up to about 56 times faster than real life. To fit, the city is squeezed about six times along the route, but every building keeps its size. The model climbs to about 450 m, the height Joby gave for this route, and cruises at 192 km/h. That speed is the model's choice, so that its 27 km route takes exactly 10 minutes."
+      "p5": "From here the clock races. The cruise runs as a time-lapse, up to about 56 times faster than real life. To fit, the city is squeezed about six times along the route, but every building keeps its size. The model climbs to about 450 m, roughly the height Joby says its air taxi flies at, and cruises at 192 km/h. The model picked that speed so its 27 km route takes exactly 10 minutes."
     },
     "back": {
       "title": "Handing the weight back",
-      "p1": "Near the Marina, the handover runs in reverse. As the air taxi slows, its wing loses lift, and the propellers tilt back up to take the weight again. In the <strong>force arrows</strong>, blue shrinks and amber grows. By the end, the propellers carry everything, just as they did at lift-off.",
-      "p2": "The 2021 test measured the approach only once the aircraft had slowed to about 110 km/h (60 knots), with the propellers already about halfway up. So the stretch before it, slowing from about 150 km/h and tilting halfway, is the model's own guess.",
-      "p3": "From 110 km/h to a hover, the test took about 57 s and 1.1 km, longer and gentler than the departure. Over the same stretch of ground, the propellers turned only about 20° on the way in, against about 65° on the way out. The aircraft has to lose speed while it comes down, so the propellers take the weight back a little at a time.",
-      "p4": "A slow return has a price. In the test, approaches spread sound louder than 65 dBA over about twice as much ground as departures. The NASA authors suggest that a quicker change from wing to propellers could cut the noise.",
-      "p5": "About 4 m above the Marina <strong>vertiport</strong>, the propellers point straight up again and hold the whole weight. The air taxi settles onto the pad, and the clock reads 10:00. Then the propellers spin down."
+      "p1": "Near the Marina, the handover runs in reverse. As the air taxi slows, its wing loses lift, and the propellers tilt back up to take the weight again. In the <strong>force arrows</strong>, blue shrinks and amber grows. By the end, the propellers carry everything again.",
+      "p2": "The 2021 test measured the approach only once the aircraft had slowed to about 110 km/h (60 knots), with the propellers already about halfway up. So the stretch before it, slowing from about 150 km/h and tilting halfway, is the model's guess.",
+      "p3": "From 110 km/h to a hover, the test took about 57 s and 1.1 km, longer than the departure. Over NASA's microphones, the propellers turned only about 20° on the way in, against about 65° on the way out. The aircraft slows more gently than it sped up, so the wing lets go of the weight slowly, and the propellers take it back a little at a time.",
+      "p4": "A gradual return has a price. In the test, approaches spread sound louder than 65 dBA over about twice as much ground as departures. The NASA authors cautiously suggest that a quicker change between wing and propellers could help cut the noise.",
+      "p5": "About 4 m above the Marina <strong>vertiport</strong>, the propellers point almost straight up again and hold the whole weight. The air taxi settles onto the pad, and the clock reads 10:00. Then the propellers spin down."
     },
     "failure": {
       "title": "What if two propellers stop?",
       "p1": "Six propellers give the air taxi spares. In 2025, at Edwards Air Force Base in California, pilots on the ground flew Joby's aircraft through simulated failures of motors and batteries. Each time it could fly on safely and land vertically, even on just four of its six propellers. Joby has not said which two were off.",
-      "p2": "So the model picks a pair at opposite corners: the left <strong>inboard pod</strong> and the right <strong>tail pod</strong>. Their blades stop, turned edge-on to the air. The other four share the weight almost evenly, so the aircraft stays level. Each spinning propeller tries to twist the aircraft the other way, but two of the four turn each way, so the twists mostly cancel.",
-      "p3": "Each of the four now carries about a quarter of the weight instead of a sixth, half as much again. To lift that, the model spins each one about 25 % faster. The propeller map in the live panel shows every share, with the stopped pair left hollow.",
+      "p2": "So the model picks a pair at opposite corners: the left <strong>inboard pod</strong> and the right <strong>tail pod</strong>. Their blades stop, turned edge-on to the air. The other four share the weight almost evenly, so the aircraft stays level. Each spinning propeller twists the aircraft the other way, but in the model two of the four turn each way, so the twists mostly cancel.",
+      "p3": "Each of the four now carries between a fifth and a quarter of the weight, against a sixth at most with all six. To lift that, the model spins them 20 to 25 % faster. The propeller map in the Live flight panel shows every share, with the stopped pair left hollow.",
       "p4": "The spares go deeper. Every <strong>motor</strong> has two independent sets of windings, the coils that make it turn, each fed from a different battery. Power comes from four separate <strong>battery packs</strong>, and the flight computer is built three times over. Joby does not say where the packs sit, so the model puts them in the inner wing, one place a Joby patent suggests.",
-      "p5": "You can switch between six and four at any point in the flight. On the wing, the four simply push against drag, since the wing still holds the weight. The stopped pair, the shares and the propeller speeds are the model's own, because Joby publishes none of them. To see a rotor or a wing on its own, open How a helicopter flies or How a glider flies on this site."
+      "p5": "Switch between six and four anywhere in the flight. On the wing, the four simply push against drag, since the wing still holds the weight. The stopped pair, the shares and the propeller speeds are the model's own: Joby publishes none of them. To see a rotor or a wing on its own, open How a helicopter flies or How a glider flies on this site."
     }
   }
 }
