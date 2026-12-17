@@ -70,11 +70,9 @@ describe('force layout', () => {
     expect(push.opacity).toBe(1);
   });
 
-  it('reads the pad share when the model gives one and none before', () => {
-    const flight = flightAt(3, 'allSix', 0);
-    expect(groundShare(flight)).toBe(0);
-    const forces = { ...flight.forces, ground: 0.4 };
-    expect(groundShare({ ...flight, forces })).toBe(0.4);
+  it('reads the share the pad carries while the propellers spin up', () => {
+    expect(groundShare(flightAt(3, 'allSix', 0))).toBeGreaterThan(0);
+    expect(groundShare(flightAt(12, 'allSix', 0))).toBe(0);
   });
 
   it('hides the push arrow in hover, where the column says it all', () => {

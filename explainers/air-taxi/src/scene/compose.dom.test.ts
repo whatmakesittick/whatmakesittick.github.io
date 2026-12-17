@@ -24,7 +24,7 @@ function build() {
   );
 }
 
-describe('placeholder assembly', () => {
+describe('air taxi assembly', () => {
   it('offers every anchor, region and part label', () => {
     const assembly = build();
     ANCHOR_IDS.forEach((id) => expect(assembly.anchor(id)).toBeDefined());

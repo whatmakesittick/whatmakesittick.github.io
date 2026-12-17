@@ -1,7 +1,7 @@
 import { Group, Object3D, Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
 import { smoothstep } from '@core/math';
-import type { FlightReading, ForceReading } from '../../../ids';
+import type { FlightReading } from '../../../ids';
 import { FORCE_M_PER_WEIGHT } from '../../../model/forces';
 import type { PartContext } from '../context';
 import type { DiscFrame } from '../types';
@@ -31,12 +31,8 @@ const FORWARD = new Vector3(1, 0, 0);
 const COMPONENT_FADE_M = { from: 0.04, to: 0.16 } as const;
 const MIN_SHORTFALL = 0.004;
 
-interface PadForces extends ForceReading {
-  readonly ground?: number;
-}
-
 export function groundShare(flight: FlightReading): number {
-  return (flight.forces as PadForces).ground ?? 0;
+  return flight.forces.ground;
 }
 
 export interface PushLayout {

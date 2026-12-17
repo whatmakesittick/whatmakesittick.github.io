@@ -5,7 +5,6 @@ import type { SceneTextures } from '@core/scene/textures';
 import type { AnchorId, AssemblyState, ChaseTarget, PartId, RegionId } from '../ids';
 import { ACTIVE_BUILDERS } from './parts/active';
 import { composeAssembly } from './compose';
-import { PLACEHOLDER_BUILDERS } from './placeholderAssembly';
 
 export type Compile = (object: Object3D) => Promise<unknown>;
 
@@ -34,5 +33,5 @@ export function createAssembly(
   resources: AssemblyResources,
   state: AssemblyState,
 ): Steps<Assembly> {
-  return composeAssembly(resources, state, { ...PLACEHOLDER_BUILDERS, ...ACTIVE_BUILDERS });
+  return composeAssembly(resources, state, ACTIVE_BUILDERS);
 }
