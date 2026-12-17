@@ -7,6 +7,8 @@ import { BACKUP, KEY_INDEX, anchorPoint, segmentCentre } from '../model/layout';
 import type { Assembly, AssemblyResources, Compile } from './assembly';
 import { buildBuild } from './parts/build';
 import type { PartContext, SceneUnit } from './parts/context';
+import { applyEnvironment, tunnelEnvironment } from './parts/environment';
+import { buildLights } from './parts/lights';
 import { buildShaft } from './parts/shaft';
 import { buildShield } from './parts/shield';
 import { buildWorld } from './parts/world';
@@ -14,7 +16,7 @@ import { regionOf } from './regions';
 
 type Builder = (context: PartContext) => Steps<SceneUnit>;
 
-const BUILDERS: readonly Builder[] = [buildShield, buildBuild, buildWorld, buildShaft];
+const BUILDERS: readonly Builder[] = [buildShield, buildBuild, buildWorld, buildShaft, buildLights];
 const MACHINE_HALF_WIDTH_M = 8;
 const MACHINE_FRONT_M = 1;
 
@@ -48,7 +50,7 @@ class TunnelBoringMachineAssembly implements Assembly {
     const context: PartContext = {
       ...this.resources,
       tracker: this.tracker,
-      environment: null,
+      environment: tunnelEnvironment(this.tracker),
       invalidate: () => this.resources.invalidate?.(),
     };
     for (const builder of BUILDERS) {
@@ -56,6 +58,7 @@ class TunnelBoringMachineAssembly implements Assembly {
       this.add(yield* builder(context));
     }
     yield;
+    applyEnvironment(this.root, context.environment);
     this.setState(this.state);
     return this;
   }
