@@ -3,6 +3,7 @@ import { toRadians } from '@core/math';
 export const WING_FULL_KT = 72;
 export const CRUISE_DRAG_SHARE = 0.1;
 export const MIN_SPLIT_TILT_DEG = 1;
+export const FORCE_M_PER_WEIGHT = 4;
 
 export interface PropellerPush {
   readonly up: number;
