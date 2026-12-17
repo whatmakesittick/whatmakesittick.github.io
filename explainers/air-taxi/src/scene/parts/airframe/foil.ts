@@ -9,6 +9,7 @@ const CAMBER_AT = 0.4;
 const FIT_MARGIN_M = 0.006;
 const FIT_SAMPLES = 64;
 const TIP_ROUND_M = 0.06;
+const GULL_BLEND_M = 0.3;
 const TAIL_THICKNESS_RATIO = 0.1;
 const TAIL_ROOT_TRIM_M = 0.14;
 
@@ -61,6 +62,20 @@ export function tipRounding(span: number, tip: number): number {
   return Math.sqrt(1 - share * share);
 }
 
+function softMin(a: number, b: number, blend: number): number {
+  const h = Math.max(blend - Math.abs(a - b), 0) / blend;
+  return Math.min(a, b) - (h * h * blend) / 4;
+}
+
+export function gullY(absZ: number): number {
+  const inner = softMin(absZ, WING.breakZ, GULL_BLEND_M);
+  return (
+    WING.rootY +
+    inner * Math.tan(toRadians(WING.innerDihedralDeg)) +
+    (absZ - inner) * Math.tan(toRadians(WING.outerDihedralDeg))
+  );
+}
+
 export interface WingStation {
   readonly leadingEdge: number;
   readonly chord: number;
@@ -76,9 +91,11 @@ export function wingStation(absZ: number): WingStation {
   const chord = leadingEdge - WING.trailingEdge;
   const ratio = lerp(WING.rootThickness, WING.tipThickness, Math.min(share, 1));
   const [low, high] = foilExtremes(ratio);
-  const scale = (ratio - (2 * FIT_MARGIN_M) / chord) / (high - low);
+  const y = gullY(absZ);
+  const sag = wingChordY(absZ) - y;
+  const scale = (ratio - (2 * (FIT_MARGIN_M + sag)) / chord) / (high - low);
   const shift = (-(high + low) / 2) * scale;
-  return { leadingEdge, chord, y: wingChordY(absZ), ratio, scale, shift };
+  return { leadingEdge, chord, y, ratio, scale, shift };
 }
 
 function stationOffset(station: WingStation, chord: number, side: number): number {

@@ -1,26 +1,65 @@
-import { CylinderGeometry, SphereGeometry, TorusGeometry } from 'three';
+import { CylinderGeometry, SphereGeometry, TorusGeometry, Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
 import type { Point } from '../../../ids';
 import { GEAR_SEGMENTS, WHEEL_RADIUS_M } from '../../../model/layout';
-import { alongSegment, merged, placed, tinted } from './tint';
+import { lerp } from '@core/math';
+import { runNow } from '@core/scene/pacing';
+import { chordAround, halfThickness } from './foil';
+import { surfaceGeometry } from './surface';
+import type { SurfaceSpec } from './surface';
+import { merged, placed, tinted } from './tint';
 
 const TYRE_TUBE_M = 0.055;
 const HUB = { radius: 0.09, width: 0.075 } as const;
-const SPAT = { length: 0.27, height: 0.16, width: 0.085, lift: 0.05 } as const;
-const STRUT = { chord: 0.13, thickness: 0.065, segments: 20 } as const;
-const MAIN_ROOT_INSET_M = 0.1;
-const BLISTER = { length: 0.28, height: 0.1, width: 0.1, inset: 0.08 } as const;
+const MAIN_SPAT: Point = [0.27, 0.16, 0.085];
+const NOSE_SPAT: Point = [0.23, 0.13, 0.075];
+const SPAT_LIFT_M = 0.05;
+const STRUT = {
+  rows: 3,
+  columns: 24,
+  pitch: 0.3,
+  ratio: 0.26,
+  main: [0.24, 0.15],
+  nose: [0.17, 0.13],
+} as const;
+const ROOT_INSET = { main: 0.15, nose: 0 } as const;
 const COLORS = { dark: '#17191d', tyre: '#101112', hub: '#8d939a' } as const;
 
 export interface GearPaints {
   readonly white: string;
 }
 
-function strut(from: Point, to: Point, color: string): BufferGeometry {
-  const length = Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]);
-  const geometry = new CylinderGeometry(0.5, 0.5, length, STRUT.segments, 1, true);
-  geometry.scale(STRUT.chord, 1, STRUT.thickness);
-  return tinted(alongSegment(geometry, from, to), color);
+function strutSpec(from: Point, to: Point, [root, foot]: readonly [number, number]): SurfaceSpec {
+  const start = new Vector3(...from);
+  const axis = new Vector3(...to).sub(start);
+  const along = axis.clone().normalize();
+  const forward = new Vector3(1, 0, 0).addScaledVector(along, -along.x).normalize();
+  const across = new Vector3().crossVectors(along, forward);
+  const at = new Vector3();
+  return {
+    rows: STRUT.rows,
+    columns: STRUT.columns,
+    point(u, v) {
+      const { chord, side } = chordAround(v);
+      const length = lerp(root, foot, u);
+      at.copy(start)
+        .addScaledVector(axis, u)
+        .addScaledVector(forward, (STRUT.pitch - chord) * length)
+        .addScaledVector(across, side * STRUT.ratio * halfThickness(chord) * length);
+      return [at.x, at.y, at.z];
+    },
+    chart: () => [0, 0],
+    shade: () => 1,
+  };
+}
+
+function strut(
+  from: Point,
+  to: Point,
+  chords: readonly [number, number],
+  color: string,
+): BufferGeometry {
+  return tinted(runNow(surfaceGeometry(strutSpec(from, to, chords))), color);
 }
 
 function ellipsoid(centre: Point, [x, y, z]: Point, color: string): BufferGeometry {
@@ -29,7 +68,7 @@ function ellipsoid(centre: Point, [x, y, z]: Point, color: string): BufferGeomet
   return tinted(placed(geometry, centre), color);
 }
 
-function wheel(axle: Point, spat: string): BufferGeometry[] {
+function wheel(axle: Point, spat: string, size: Point): BufferGeometry[] {
   const hub = new CylinderGeometry(HUB.radius, HUB.radius, HUB.width, 20);
   hub.rotateX(Math.PI / 2);
   return [
@@ -38,11 +77,7 @@ function wheel(axle: Point, spat: string): BufferGeometry[] {
       COLORS.tyre,
     ),
     tinted(placed(hub, axle), COLORS.hub),
-    ellipsoid(
-      [axle[0], axle[1] + SPAT.lift, axle[2]],
-      [SPAT.length, SPAT.height, SPAT.width],
-      spat,
-    ),
+    ellipsoid([axle[0], axle[1] + SPAT_LIFT_M, axle[2]], size, spat),
   ];
 }
 
@@ -55,14 +90,14 @@ function inward(from: Point, to: Point, distance: number): Point {
 
 export function gearGeometry(paints: GearPaints): BufferGeometry {
   const [nose, ...mains] = GEAR_SEGMENTS;
-  const parts = [strut(nose.from, nose.to, COLORS.dark), ...wheel(nose.to, COLORS.dark)];
+  const parts = [
+    strut(inward(nose.from, nose.to, ROOT_INSET.nose), nose.to, STRUT.nose, COLORS.dark),
+    ...wheel(nose.to, COLORS.dark, NOSE_SPAT),
+  ];
   mains.forEach(({ from, to }) => {
-    const side = Math.sign(from[2]);
-    const blister: Point = [from[0], from[1] + BLISTER.inset, from[2] - side * BLISTER.inset];
     parts.push(
-      strut(inward(from, to, MAIN_ROOT_INSET_M), to, paints.white),
-      ellipsoid(blister, [BLISTER.length, BLISTER.height, BLISTER.width], paints.white),
-      ...wheel(to, paints.white),
+      strut(inward(from, to, ROOT_INSET.main), to, STRUT.main, paints.white),
+      ...wheel(to, paints.white, MAIN_SPAT),
     );
   });
   return merged(parts);

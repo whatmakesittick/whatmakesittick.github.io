@@ -4,7 +4,8 @@ import { FUSELAGE_STATIONS, WING, fuselageSectionAt } from '../../../model/layou
 import { wingStation, wingSurfaceY } from './foil';
 
 const SMOOTH_SIGMA_M = 0.11;
-const SMOOTH_TAPS = 4;
+const SMOOTH_TAPS = 6;
+const AFT_FLOW = { start: 1.2, full: 0.1, fade: -1.6, end: -2.6, sigma: 0.42 } as const;
 const INSET_M = 0.015;
 const TOP_EXPONENT = 2.15;
 const BOTTOM_EXPONENT = 2.5;
@@ -40,15 +41,22 @@ function outlineAt(x: number): Extent {
 }
 
 const TAPS = Array.from({ length: SMOOTH_TAPS * 2 + 1 }, (_, i) => {
-  const offset = ((i - SMOOTH_TAPS) / SMOOTH_TAPS) * 2 * SMOOTH_SIGMA_M;
-  return { offset, weight: Math.exp(-((offset / SMOOTH_SIGMA_M) ** 2) / 2) };
+  const offset = ((i - SMOOTH_TAPS) / SMOOTH_TAPS) * 2;
+  return { offset, weight: Math.exp(-(offset ** 2) / 2) };
 });
 const TAP_TOTAL = TAPS.reduce((sum, { weight }) => sum + weight, 0);
 
+function sigmaAt(x: number): number {
+  const afterCabin = smoothstep(x, AFT_FLOW.start, AFT_FLOW.full);
+  const beforeTail = 1 - smoothstep(x, AFT_FLOW.fade, AFT_FLOW.end);
+  return lerp(SMOOTH_SIGMA_M, AFT_FLOW.sigma, afterCabin * beforeTail);
+}
+
 function smoothedAt(x: number): Extent {
   const sum: Extent = { halfWidth: 0, roof: 0, belly: 0 };
+  const sigma = sigmaAt(x);
   TAPS.forEach(({ offset, weight }) => {
-    const at = outlineAt(x + offset);
+    const at = outlineAt(x + offset * sigma);
     sum.halfWidth += (at.halfWidth * weight) / TAP_TOTAL;
     sum.roof += (at.roof * weight) / TAP_TOTAL;
     sum.belly += (at.belly * weight) / TAP_TOTAL;

@@ -47,7 +47,7 @@ if(glassD(c)>.006)discard;
 float a=abs(c.y);
 darkMask=edge(max(capD(c),winD(c)));
 float door=min(min(-capD(c)-.085,c.x+.3),min((.9-a)*2.2,(a-.15)*2.2));
-float m=seam(door)*seam(door>0.?c.x-.9:1.)*seam(c.x+.62);
+float m=seam(door)*seam(door>0.?c.x-.9:1.);
 float hatch=min(min(c.x+1.6,-1.1-c.x),min((a-.42)*2.2,(.62-a)*2.2));
 m*=seam(hatch);
 col=mix(col,uBlue*k*.82,edge(-2.3-1.15*a-c.x));

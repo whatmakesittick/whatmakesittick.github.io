@@ -55,8 +55,8 @@ const NACELLE_SHADE = { near: 0.16, far: 0.38, depth: 0.25 } as const;
 const TAIL_ROOT = { near: 0.15, far: 0.55, depth: 0.35 } as const;
 
 function bodyX(u: number): number {
-  const share = u - (BODY_DENSITY * Math.sin(2 * Math.PI * u)) / (2 * Math.PI);
-  return lerp(TAIL_CAP.end, NOSE_CAP.end, share);
+  const ends = (1 - Math.cos(Math.PI * u)) / 2;
+  return lerp(TAIL_CAP.end, NOSE_CAP.end, lerp(u, ends, BODY_DENSITY));
 }
 
 function angleOf(v: number): number {
