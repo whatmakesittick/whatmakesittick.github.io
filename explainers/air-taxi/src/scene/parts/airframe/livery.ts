@@ -17,8 +17,8 @@ export interface Paints {
 
 const PAINT = { roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.1 };
 const GLASS = { roughness: 0.03, metalness: 0, envMapIntensity: 1.6, transparent: true };
-const GLASS_NEAR_OPACITY = 0.3;
-const GLASS_FAR_OPACITY = 0.86;
+const GLASS_NEAR_OPACITY = 0.5;
+const GLASS_FAR_OPACITY = 0.95;
 
 const CHART_VERTEX = `#include <common>
 attribute vec2 chart;
@@ -30,11 +30,11 @@ uniform vec3 uDark,uBlue,uLining,uPaint;
 float sMin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
 float edge(float d){float w=fwidth(d);return smoothstep(-w,w,d);}
 float seam(float d){return 1.-.55*(1.-smoothstep(.0025,.0025+1.5*fwidth(d),abs(d)));}
-float capX(float a){return 1.47+.44*smoothstep(.0,.45,a)+.3*a;}
+float capX(float a){return .8+smoothstep(.0,.42,a)+.4*a;}
 float capD(vec2 c){float a=abs(c.y);float g=(capX(a+.01)-capX(a-.01))*22.7;return (c.x-capX(a))/sqrt(1.+g*g);}
-float sBot(float x){return .82-.17*smoothstep(1.6,-.5,x);}
-float winD(vec2 c){float a=abs(c.y);float f=-capD(c)-.085;float t=(a-.19-.025*(1.9-c.x))*2.2;
-return sMin(sMin(f,t,.1),sMin(c.x+.42,(sBot(c.x)-a)*2.2,.5),.22);}
+float sBot(float x){return .82-.2*smoothstep(1.5,-.55,x);}
+float winD(vec2 c){float a=abs(c.y);float f=-capD(c)-.085;float t=(a-.25-.1*smoothstep(1.,-.55,c.x))*2.2;
+return sMin(sMin(f,t,.1),sMin(c.x+.5,(sBot(c.x)-a)*2.2,.6),.3);}
 float glassD(vec2 c){float a=abs(c.y);
 float s=sMin(sMin(capD(c),2.6-c.x,.12),(.6-.3*smoothstep(2.05,2.6,c.x)-a)*2.2,.16);
 return max(s,min(winD(c),abs(c.x-.9)-.04))-.03;}`;
@@ -74,7 +74,7 @@ if(glassEdge<-.01)discard;`;
 
 const GLASS_OPACITY = `float clear=smoothstep(.012,.012+fwidth(glassEdge)*2.,glassEdge);
 float facing=pow(1.-abs(dot(normal,normalize(vViewPosition))),3.);
-float far=mix(${GLASS_NEAR_OPACITY.toFixed(2)},${GLASS_FAR_OPACITY.toFixed(2)},smoothstep(4.,40.,length(vViewPosition)));
+float far=mix(${GLASS_NEAR_OPACITY.toFixed(2)},${GLASS_FAR_OPACITY.toFixed(2)},smoothstep(3.,12.,length(vViewPosition)));
 outgoingLight=mix(uDark*.2,outgoingLight,clear);
 diffuseColor.a=edge(glassEdge)*mix(1.,mix(far,1.,facing),clear);
 #include <opaque_fragment>`;

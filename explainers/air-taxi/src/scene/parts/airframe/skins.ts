@@ -25,8 +25,8 @@ export interface Detail {
 }
 
 export const FULL_DETAIL: Detail = {
-  bodyRows: 168,
-  bodyColumns: 112,
+  bodyRows: 184,
+  bodyColumns: 104,
   wingRows: 64,
   wingColumns: 56,
   tailRows: 64,
@@ -40,7 +40,7 @@ export const SOFT_DETAIL: Detail = {
   tailRows: 32,
 };
 
-const BODY_DENSITY = 0.55;
+const BODY_DENSITY = 0.7;
 const GLASS = { back: -0.55, front: 2.66, around: 0.08, offset: 0.0025 } as const;
 const UNDER_WING = { reach: 0.5, depth: 0.5 } as const;
 const CREASE = { reach: 0.12, depth: 0.32 } as const;
@@ -51,7 +51,7 @@ const WING_ROOT = {
   lowerDepth: 0.5,
   start: 0.45,
 } as const;
-const NACELLE_SHADE = { near: 0.2, far: 0.55, depth: 0.32 } as const;
+const NACELLE_SHADE = { near: 0.16, far: 0.38, depth: 0.25 } as const;
 const TAIL_ROOT = { near: 0.15, far: 0.55, depth: 0.35 } as const;
 
 function bodyX(u: number): number {

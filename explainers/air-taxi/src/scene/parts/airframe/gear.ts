@@ -9,7 +9,7 @@ const HUB = { radius: 0.09, width: 0.075 } as const;
 const SPAT = { length: 0.27, height: 0.16, width: 0.085, lift: 0.05 } as const;
 const STRUT = { chord: 0.13, thickness: 0.065, segments: 20 } as const;
 const MAIN_ROOT_INSET_M = 0.1;
-const BLISTER = { length: 0.34, height: 0.13, width: 0.12, inset: 0.07 } as const;
+const BLISTER = { length: 0.28, height: 0.1, width: 0.1, inset: 0.08 } as const;
 const COLORS = { dark: '#17191d', tyre: '#101112', hub: '#8d939a' } as const;
 
 export interface GearPaints {

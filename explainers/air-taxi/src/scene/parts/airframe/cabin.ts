@@ -13,12 +13,12 @@ const SEATS: readonly Point[] = [
 ];
 const BACK_LEAN_RAD = 0.24;
 const COLORS = {
-  fabric: '#5f656d',
+  fabric: '#4f555d',
   shell: '#25282d',
   floor: '#34373c',
   panel: '#17191c',
   console: '#8a8883',
-  lining: '#c7beb0',
+  lining: '#8f877b',
   stick: '#101114',
 } as const;
 const SCREEN_TILT_RAD = 0.3;

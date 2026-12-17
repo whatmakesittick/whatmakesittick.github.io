@@ -9,13 +9,14 @@ const INSET_M = 0.015;
 const TOP_EXPONENT = 2.15;
 const BOTTOM_EXPONENT = 2.5;
 const EXPONENT_BLEND = 0.35;
+const ROUND_ENDS_M = 0.3;
 const FILLET_DEPTH_M = 0.025;
 const FILLET_AHEAD_M = 0.45;
 const FILLET_BEHIND_M = 0.55;
 const FILLET_LOW = 0.1;
 const FILLET_HIGH = 0.85;
 
-export const NOSE_CAP = { start: 2.58, end: 2.94 } as const;
+export const NOSE_CAP = { start: 2.64, end: 2.85 } as const;
 export const TAIL_CAP = { start: -3.3, end: -3.49 } as const;
 
 const NOSE_X = FUSELAGE_STATIONS[0].x;
@@ -89,8 +90,16 @@ function signedPower(value: number, power: number): number {
   return Math.sign(value) * Math.abs(value) ** power;
 }
 
-export function sectionExponent(cosine: number): number {
-  return lerp(BOTTOM_EXPONENT, TOP_EXPONENT, smoothstep(cosine, -EXPONENT_BLEND, EXPONENT_BLEND));
+export function sectionExponent(x: number, cosine: number): number {
+  const full = lerp(
+    BOTTOM_EXPONENT,
+    TOP_EXPONENT,
+    smoothstep(cosine, -EXPONENT_BLEND, EXPONENT_BLEND),
+  );
+  const ends =
+    smoothstep(x, NOSE_CAP.start - ROUND_ENDS_M, NOSE_CAP.end) +
+    smoothstep(x, TAIL_CAP.start + ROUND_ENDS_M, TAIL_CAP.end);
+  return lerp(full, 2, Math.min(1, ends));
 }
 
 export function filletWeight(x: number, absZ: number): number {
@@ -114,7 +123,7 @@ export function bodyPoint(x: number, angle: number): Point {
   const section = bodySection(x);
   const sine = Math.sin(angle);
   const cosine = Math.cos(angle);
-  const power = 2 / sectionExponent(cosine);
+  const power = 2 / sectionExponent(x, cosine);
   const z = section.halfWidth * signedPower(sine, power);
   const y = section.centre + section.halfHeight * signedPower(cosine, power);
   return [x, filleted(x, Math.abs(z), y, section), z];

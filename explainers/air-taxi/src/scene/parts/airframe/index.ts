@@ -18,7 +18,7 @@ import type { Paints } from './livery';
 import { FULL_DETAIL, SOFT_DETAIL, buildSkins } from './skins';
 
 const DARK_PAINT = '#0a0d12';
-const LINING = '#cbc2b4';
+const LINING = '#8f877b';
 const INTERIOR = { vertexColors: true, roughness: 0.8, metalness: 0 } as const;
 const GEAR_FINISH = { vertexColors: true, roughness: 0.38, metalness: 0.05 } as const;
 const CUTAWAY: Readonly<Record<Scheme, CutawayLook>> = {
