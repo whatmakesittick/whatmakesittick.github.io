@@ -76,8 +76,11 @@ export function* buildAirframe(context: PartContext): Steps<AirframePart> {
   glass.renderOrder = 1;
   yield;
   skin(cabinGeometry(), materialOf(context, 'cabin', INTERIOR));
+  yield;
   skin(screenGeometry(), owned(context, 'cabin', new MeshBasicMaterial({ vertexColors: true })));
+  yield;
   skin(gearGeometry({ white: paints.paint }), materialOf(context, 'gear', GEAR_FINISH));
+  yield;
   const lights = buildNavLights(context);
   group.add(lights.group);
   yield;

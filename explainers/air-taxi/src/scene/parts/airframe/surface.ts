@@ -4,7 +4,6 @@ import type { Point } from '../../../ids';
 
 const STEP = 1e-3;
 const EDGE = 1e-3;
-const ROWS_PER_SLICE = 24;
 
 export interface SurfaceSpec {
   readonly rows: number;
@@ -74,7 +73,7 @@ export function* surfaceGeometry(spec: SurfaceSpec): Steps<BufferGeometry> {
       shades.fill(spec.shade(u, v, point), i * 3, i * 3 + 3);
       i += 1;
     }
-    if (r % ROWS_PER_SLICE === 0) yield;
+    yield;
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new BufferAttribute(positions, 3));
