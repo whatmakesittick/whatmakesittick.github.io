@@ -207,7 +207,7 @@
       "tools": "Cutting tools",
       "toolsValue": "more than 300",
       "turn": "One turn",
-      "turnValue": "about once every 33 s"
+      "turnValue": "about 33 s"
     },
     "pressure": {
       "setting": "Set the slurry pressure",
@@ -263,7 +263,7 @@
       "portal": "Portal ring",
       "portalValue": "15.7 m across, for a 15.4 m head",
       "drive": "Whole drive",
-      "driveValue": "13.2 km: 11.3 under the river, 1.9 under land",
+      "driveValue": "13.2 km, 11.3 of it under the river and 1.9 under land",
       "date": "Breakthrough",
       "dateValue": "10 December 2026",
       "out": "Pushing the body out",
