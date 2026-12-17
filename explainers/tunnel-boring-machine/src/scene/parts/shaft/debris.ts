@@ -1,4 +1,13 @@
-import { DynamicDrawUsage, Euler, Group, IcosahedronGeometry, Matrix4, PlaneGeometry, Quaternion, Vector3 } from 'three';
+import {
+  DynamicDrawUsage,
+  Euler,
+  Group,
+  IcosahedronGeometry,
+  Matrix4,
+  PlaneGeometry,
+  Quaternion,
+  Vector3,
+} from 'three';
 import type { BufferGeometry, Material } from 'three';
 import type { AssemblyState, Lump } from '../../../ids';
 import { HEAP_CLEAR_S, LUMP_SEEDS } from '../../../model/breakthrough';
@@ -43,7 +52,10 @@ function rockGeometry(): BufferGeometry {
   const point = new Vector3();
   for (let i = 0; i < position.count; i++) {
     point.fromBufferAttribute(position, i);
-    const key = Math.round(point.x * 97) * 1.3 + Math.round(point.y * 89) * 2.9 + Math.round(point.z * 83) * 4.7;
+    const key =
+      Math.round(point.x * 97) * 1.3 +
+      Math.round(point.y * 89) * 2.9 +
+      Math.round(point.z * 83) * 4.7;
     point.multiplyScalar(0.78 + 0.34 * hash(key));
     position.setXYZ(i, point.x, point.y * 0.8, point.z);
   }
@@ -62,7 +74,9 @@ function heapGeometry(): BufferGeometry {
     position.setY(i, heapShape(x, z) - 0.06 + 0.05 * hash(x * 3.1 + z * 7.7));
   }
   geometry.computeVertexNormals();
-  const tinted = tint(geometry, (p) => shade(WHITE, 0.62 + 0.18 * smooth(0, 1.2, p.y) + 0.14 * hash(p.x * 5 + p.z * 11)));
+  const tinted = tint(geometry, (p) =>
+    shade(WHITE, 0.62 + 0.18 * smooth(0, 1.2, p.y) + 0.14 * hash(p.x * 5 + p.z * 11)),
+  );
   return metreUv(tinted, 3);
 }
 
@@ -104,7 +118,11 @@ export interface DebrisUnit {
   update(state: AssemblyState): void;
 }
 
-export function buildDebris(context: PartContext, material: Material, cells: readonly Cell[]): DebrisUnit {
+export function buildDebris(
+  context: PartContext,
+  material: Material,
+  cells: readonly Cell[],
+): DebrisUnit {
   const debris = debrisRocks(cells);
   const count = LUMP_SEEDS.length + debris.length + HEAP_ROCKS;
   const rocks = instancedOf(context, rockGeometry(), material, count);
@@ -121,8 +139,19 @@ export function buildDebris(context: PartContext, material: Material, cells: rea
   const scale = new Vector3();
   let slot = 0;
 
-  const place = (seed: number, x: number, y: number, z: number, size: number, turn: number): void => {
-    euler.set(hash(seed) * 6 + turn * (1 + hash(seed + 1)), hash(seed + 2) * 6 + turn * 0.7, hash(seed + 3) * 6);
+  const place = (
+    seed: number,
+    x: number,
+    y: number,
+    z: number,
+    size: number,
+    turn: number,
+  ): void => {
+    euler.set(
+      hash(seed) * 6 + turn * (1 + hash(seed + 1)),
+      hash(seed + 2) * 6 + turn * 0.7,
+      hash(seed + 3) * 6,
+    );
     rotation.setFromEuler(euler);
     const stretch = 0.8 + 0.5 * hash(seed + 4);
     scale.set(size * stretch, size * (0.7 + 0.3 * hash(seed + 5)), size / stretch);
@@ -163,7 +192,10 @@ export function buildDebris(context: PartContext, material: Material, cells: rea
       const slide = rock.slide * smooth(0, 0.7, since - fall);
       const x = rock.x + rock.vx * flight;
       const z = rock.z + rock.vz * flight + slide;
-      const y = Math.max(rock.y - 0.5 * GRAVITY * flight * flight, heapTop(heapNow, x, z) + rock.size * 0.3);
+      const y = Math.max(
+        rock.y - 0.5 * GRAVITY * flight * flight,
+        heapTop(heapNow, x, z) + rock.size * 0.3,
+      );
       place(i + 3000, x, y, z, rock.size * shrink, Math.min(since, fall + 0.7) * 4);
     });
     for (let i = 0; i < HEAP_ROCKS; i++) {

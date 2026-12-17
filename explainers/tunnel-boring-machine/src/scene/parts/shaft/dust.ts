@@ -1,4 +1,15 @@
-import { AdditiveBlending, BufferGeometry, Color, DoubleSide, Float32BufferAttribute, Mesh, MeshBasicMaterial, Points, ShaderMaterial, Vector3 } from 'three';
+import {
+  AdditiveBlending,
+  BufferGeometry,
+  Color,
+  DoubleSide,
+  Float32BufferAttribute,
+  Mesh,
+  MeshBasicMaterial,
+  Points,
+  ShaderMaterial,
+  Vector3,
+} from 'three';
 import type { Camera, WebGLRenderer } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import type { AssemblyState } from '../../../ids';
@@ -11,7 +22,7 @@ import { owned } from '../context';
 import type { PartContext } from '../context';
 import { hash, rgb } from './geometry';
 import { heapScale, heapTop } from './debris';
-import { FLOOR, OPENING, TOP } from './pieces';
+import { FLOOR, OPENING } from './pieces';
 import type { Cell } from './plug';
 
 const FACE_Z = -PORTAL.plugRecess + 0.05;
@@ -34,9 +45,9 @@ void main() {
   p.y = max(p.y, uFloor + aLook.x * 0.35);
   float alive = step(0.0, age) * step(age, life);
   float fade = smoothstep(0.0, mix(0.02, 0.2, dust) * life, t) * (1.0 - smoothstep(0.6 * life, life, t));
-  vAlpha = alive * fade * mix(1.0, 0.2, dust) * mix(1.0, uDust, step(1.5, aLook.w));
+  vAlpha = alive * fade * mix(1.0, 0.3, dust) * mix(1.0, uDust, step(1.5, aLook.w));
   vKind = dust;
-  vLight = 0.75 + 0.35 * smoothstep(-8.5, 8.0, p.y);
+  vLight = 0.7 + 0.25 * smoothstep(-8.5, 8.0, p.y);
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mv;
   float size = mix(aLook.x, aLook.y, sqrt(clamp(t / life, 0.0, 1.0)));
@@ -57,7 +68,12 @@ void main() {
 class Emitter {
   readonly values: number[][] = [[], [], [], []];
 
-  add(origin: readonly number[], velocity: readonly number[], time: readonly number[], look: readonly number[]): void {
+  add(
+    origin: readonly number[],
+    velocity: readonly number[],
+    time: readonly number[],
+    look: readonly number[],
+  ): void {
     [origin, velocity, time, look].forEach((list, i) => this.values[i].push(...list));
   }
 }
@@ -70,7 +86,12 @@ function faceRain(emitter: Emitter): void {
     const period = Math.sqrt((2 * (y - FLOOR)) / GRAVITY) + 0.3;
     for (let k = 0; k < 22; k++) {
       const jitter = (hash(stream * 40 + k) - 0.5) * 0.25;
-      emitter.add([x + jitter, y, FACE_Z], [jitter * 0.2, 0, 0.12 + 0.2 * hash(k + stream)], [start + (k / 22) * period, period, period, MOMENTS.groundGone + 2], [0.07 + 0.06 * hash(k * 3 + stream), 0.07, 1, KIND.crumb]);
+      emitter.add(
+        [x + jitter, y, FACE_Z],
+        [jitter * 0.2, 0, 0.12 + 0.2 * hash(k + stream)],
+        [start + (k / 22) * period, period, period, MOMENTS.groundGone + 2],
+        [0.07 + 0.06 * hash(k * 3 + stream), 0.07, 1, KIND.crumb],
+      );
     }
   }
   for (let puff = 0; puff < 16; puff++) {
@@ -78,8 +99,17 @@ function faceRain(emitter: Emitter): void {
     const radius = OPENING * (0.45 + 0.5 * hash(puff + 60));
     const start = MOMENTS.firstDust + 0.5 + 13 * Math.sqrt(hash(puff + 70));
     for (let k = 0; k < 9; k++) {
-      const spread = [(hash(puff * 9 + k) - 0.5) * 0.8, -0.2 * hash(k + puff), 0.4 + 0.5 * hash(k * 7 + puff)];
-      emitter.add([radius * Math.cos(angle), radius * Math.sin(angle), FACE_Z], spread, [start + 0.15 * k, 4, 0, 0], [0.4, 1.8, 0.03, KIND.dust]);
+      const spread = [
+        (hash(puff * 9 + k) - 0.5) * 0.8,
+        -0.2 * hash(k + puff),
+        0.4 + 0.5 * hash(k * 7 + puff),
+      ];
+      emitter.add(
+        [radius * Math.cos(angle), radius * Math.sin(angle), FACE_Z],
+        spread,
+        [start + 0.15 * k, 4, 0, 0],
+        [0.4, 1.8, 0.03, KIND.dust],
+      );
     }
   }
 }
@@ -90,33 +120,65 @@ function fragments(emitter: Emitter, cells: readonly Cell[]): void {
     for (let k = 0; k < 26; k++) {
       const corner = cell.points[Math.floor(hash(cell.index * 50 + k) * cell.points.length)];
       const t = hash(cell.index * 70 + k);
-      const origin = [cell.centre[0] + (corner[0] - cell.centre[0]) * t, cell.centre[1] + (corner[1] - cell.centre[1]) * t, FACE_Z];
+      const origin = [
+        cell.centre[0] + (corner[0] - cell.centre[0]) * t,
+        cell.centre[1] + (corner[1] - cell.centre[1]) * t,
+        FACE_Z,
+      ];
       const fall = Math.sqrt((2 * Math.max(0.2, origin[1] - FLOOR)) / GRAVITY);
-      const velocity = [(hash(k + 3) - 0.5) * 0.8, 0.3 * (hash(k + 5) - 0.5), 0.5 + 1.1 * hash(cell.index + k * 13)];
-      emitter.add(origin, velocity, [cell.release + 0.15 * hash(k + cell.index), fall + 1.5, 0, 0], [0.05 + 0.08 * hash(k * 11), 0.06, 1, KIND.crumb]);
+      const velocity = [
+        (hash(k + 3) - 0.5) * 0.8,
+        0.3 * (hash(k + 5) - 0.5),
+        0.5 + 1.1 * hash(cell.index + k * 13),
+      ];
+      emitter.add(
+        origin,
+        velocity,
+        [cell.release + 0.15 * hash(k + cell.index), fall + 1.5, 0, 0],
+        [0.05 + 0.08 * hash(k * 11), 0.06, 1, KIND.crumb],
+      );
     }
     for (let k = 0; k < 5; k++) {
       const velocity = [(hash(k + cell.index * 5) - 0.5) * 1.2, -0.6, 0.5 + 0.6 * hash(k)];
-      emitter.add([cell.centre[0], cell.centre[1], FACE_Z], velocity, [cell.release + 0.1 * k, 5, 0, 0], [0.6, 2.6, 0.08, KIND.dust]);
+      emitter.add(
+        [cell.centre[0], cell.centre[1], FACE_Z],
+        velocity,
+        [cell.release + 0.1 * k, 5, 0, 0],
+        [0.6, 2.6, 0.08, KIND.dust],
+      );
     }
     const fall = Math.sqrt((2 * (seed.y - FLOOR - seed.size / 2)) / GRAVITY);
     const land = seed.release + fall;
     const x = seed.x;
     const z = -PORTAL.plugRecess + 0.8 * fall;
     const y = heapTop(heapScale(plugAt(land).heap), x, z);
-    for (let k = 0; k < 11; k++) {
+    for (let k = 0; k < 14; k++) {
       const angle = Math.PI * 2 * hash(cell.index * 11 + k);
       const speed = (1.5 + 2.5 * hash(k * 17 + cell.index)) * (0.5 + seed.size);
-      const up = k % 3 === 0 ? 1.8 : 0.3;
-      emitter.add([x, y + 0.2, z], [speed * Math.cos(angle), up * hash(k), Math.abs(speed * Math.sin(angle))], [land + 0.04 * k, 7 + 3 * hash(k), 0, 0], [0.8 * seed.size + 0.4, 3.2, 0, KIND.dust]);
+      const up = k % 3 === 0 ? 3 : 0.5;
+      emitter.add(
+        [x, y + 0.2, z],
+        [speed * Math.cos(angle), up * hash(k), Math.abs(speed * Math.sin(angle))],
+        [land + 0.04 * k, 7 + 3 * hash(k), 0, 0],
+        [0.8 * seed.size + 0.4, 3.2, 0, KIND.dust],
+      );
     }
   });
 }
 
 function haze(emitter: Emitter): void {
   for (let k = 0; k < 34; k++) {
-    const origin = [(hash(k + 800) - 0.5) * 16, FLOOR + 0.6 + 3 * hash(k + 810) ** 2, 1 + 12 * hash(k + 820)];
-    emitter.add(origin, [0, 0.2, 0.3], [MOMENTS.groundGone + 5 * hash(k + 830), 18, 0, 0], [4, 7, 0, KIND.haze]);
+    const origin = [
+      (hash(k + 800) - 0.5) * 16,
+      FLOOR + 0.6 + 3 * hash(k + 810) ** 2,
+      1 + 12 * hash(k + 820),
+    ];
+    emitter.add(
+      origin,
+      [0, 0.2, 0.3],
+      [MOMENTS.groundGone + 5 * hash(k + 830), 18, 0, 0],
+      [4, 7, 0, KIND.haze],
+    );
   }
 }
 
@@ -131,15 +193,34 @@ function lightShafts(context: PartContext): { mesh: Mesh; weights: number[]; bas
   const base: number[] = [];
   const weights: number[] = [];
   const light = rgb(THEME.daylight, 0.22);
-  const beam = (start: Vector3, end: Vector3, w0: number, w1: number, across: Vector3, group: number): void => {
-    const rows = [0, 0.18, 1].map((t) => [start.clone().lerp(end, t), w0 + (w1 - w0) * t, t === 0.18 ? 1 : 0] as const);
+  const beam = (
+    start: Vector3,
+    end: Vector3,
+    w0: number,
+    w1: number,
+    across: Vector3,
+    group: number,
+  ): void => {
+    const rows = [0, 0.18, 1].map(
+      (t) => [start.clone().lerp(end, t), w0 + (w1 - w0) * t, t === 0.18 ? 1 : 0] as const,
+    );
     const point = (row: number, col: number): number[] => {
       const [centre, width] = rows[row];
-      return centre.clone().addScaledVector(across, (col - 1) * width).toArray();
+      return centre
+        .clone()
+        .addScaledVector(across, (col - 1) * width)
+        .toArray();
     };
     for (let row = 0; row < 2; row++) {
       for (let col = 0; col < 2; col++) {
-        [[row, col], [row + 1, col], [row + 1, col + 1], [row, col], [row + 1, col + 1], [row, col + 1]].forEach(([r, c]) => {
+        [
+          [row, col],
+          [row + 1, col],
+          [row + 1, col + 1],
+          [row, col],
+          [row + 1, col + 1],
+          [row, col + 1],
+        ].forEach(([r, c]) => {
           positions.push(...point(r, c));
           const factor = rows[r][2] * (c === 1 ? 1 : 0);
           base.push(light[0] * factor, light[1] * factor, light[2] * factor);
@@ -156,13 +237,20 @@ function lightShafts(context: PartContext): { mesh: Mesh; weights: number[]; bas
     beam(start, end, 0.9, 2.4, new Vector3(1, 0, 0), 0);
     beam(start, end, 0.9, 2.4, side, 0);
   });
-  [-7, -2, 4].forEach((x, i) => {
-    beam(new Vector3(x, TOP, 6 + 4 * i), new Vector3(x * 0.3, FLOOR + 1, 2.5), 2, 3.5, new Vector3(1, 0, 0), 1);
-  });
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
   geometry.setAttribute('color', new Float32BufferAttribute(base.slice(), 3));
-  const material = owned(context, UNDIMMED_GROUP, new MeshBasicMaterial({ vertexColors: true, transparent: true, blending: AdditiveBlending, depthWrite: false, side: DoubleSide }));
+  const material = owned(
+    context,
+    UNDIMMED_GROUP,
+    new MeshBasicMaterial({
+      vertexColors: true,
+      transparent: true,
+      blending: AdditiveBlending,
+      depthWrite: false,
+      side: DoubleSide,
+    }),
+  );
   return { mesh: new Mesh(context.tracker.track(geometry), material), weights, base };
 }
 
@@ -180,14 +268,25 @@ export function buildDust(context: PartContext, cells: readonly Cell[]): DustUni
     uScale: { value: 400 },
     uDust: { value: 0 },
     uFloor: { value: FLOOR + 0.02 },
-    uDustColor: { value: new Color(THEME.shaftConcrete).lerp(new Color(THEME.daylight), 0.35) },
+    uDustColor: { value: new Color(THEME.strengthened).lerp(new Color(THEME.shaftConcrete), 0.5) },
     uCrumbColor: { value: new Color(THEME.strengthened).multiplyScalar(0.7) },
   };
-  const material = owned(context, UNDIMMED_GROUP, new ShaderMaterial({ uniforms, vertexShader: VERTEX, fragmentShader: FRAGMENT, transparent: true, depthWrite: false }));
+  const material = owned(
+    context,
+    UNDIMMED_GROUP,
+    new ShaderMaterial({
+      uniforms,
+      vertexShader: VERTEX,
+      fragmentShader: FRAGMENT,
+      transparent: true,
+      depthWrite: false,
+    }),
+  );
   const points = new Points(context.tracker.track(geometry), material);
   points.frustumCulled = false;
   points.onBeforeRender = (renderer: WebGLRenderer, _scene, camera: Camera) => {
-    uniforms.uScale.value = renderer.getContext().drawingBufferHeight * 0.5 * camera.projectionMatrix.elements[5];
+    uniforms.uScale.value =
+      renderer.getContext().drawingBufferHeight * 0.5 * camera.projectionMatrix.elements[5];
   };
   const shafts = lightShafts(context);
   const colors = shafts.mesh.geometry.attributes.color;
@@ -198,11 +297,16 @@ export function buildDust(context: PartContext, cells: readonly Cell[]): DustUni
       const { plug, daylight } = state.run;
       uniforms.uPhase.value = state.phase;
       uniforms.uDust.value = plug.dust;
-      const weight = [plug.fallen * (1 - 0.6 * plug.heap * 0) * daylight, plug.dust * 0.5 * daylight];
-      shafts.mesh.visible = weight[0] + weight[1] > 0.01;
+      const weight = [plug.fallen * daylight];
+      shafts.mesh.visible = weight[0] > 0.01;
       shafts.weights.forEach((group, i) => {
         const w = weight[group];
-        colors.setXYZ(i, shafts.base[i * 3] * w, shafts.base[i * 3 + 1] * w, shafts.base[i * 3 + 2] * w);
+        colors.setXYZ(
+          i,
+          shafts.base[i * 3] * w,
+          shafts.base[i * 3 + 1] * w,
+          shafts.base[i * 3 + 2] * w,
+        );
       });
       colors.needsUpdate = true;
     },

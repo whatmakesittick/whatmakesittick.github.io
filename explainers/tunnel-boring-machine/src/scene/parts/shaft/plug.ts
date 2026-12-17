@@ -115,10 +115,15 @@ export interface PlugMesh {
   update(state: AssemblyState): void;
 }
 
-export function plugMesh(context: PartContext, material: Material, cells: readonly Cell[], section: boolean): PlugMesh {
-  const pieces = (section ? sectionPieces(cells) : cells.map((cell) => ({ cell, points: cell.points }))).sort(
-    (a, b) => b.cell.release - a.cell.release,
-  );
+export function plugMesh(
+  context: PartContext,
+  material: Material,
+  cells: readonly Cell[],
+  section: boolean,
+): PlugMesh {
+  const pieces = (
+    section ? sectionPieces(cells) : cells.map((cell) => ({ cell, points: cell.points }))
+  ).sort((a, b) => b.cell.release - a.cell.release);
   const total = pieces.reduce((sum, piece) => sum + piece.points.length * VERTS_PER_EDGE, 0);
   const base = new Float32Array(total * 4);
   const kind = new Uint8Array(total);
@@ -126,7 +131,13 @@ export function plugMesh(context: PartContext, material: Material, cells: readon
   const normal = new Float32Array(total * 3);
   const ends: number[] = [];
   let v = 0;
-  const push = (p: Point2, target: Point2, k: number, n: readonly [number, number, number], cell: number): void => {
+  const push = (
+    p: Point2,
+    target: Point2,
+    k: number,
+    n: readonly [number, number, number],
+    cell: number,
+  ): void => {
     base.set([p[0], p[1], target[0], target[1]], v * 4);
     normal.set(n, v * 3);
     kind[v] = k;
@@ -146,12 +157,25 @@ export function plugMesh(context: PartContext, material: Material, cells: readon
       const side = [(q[1] - o[1]) / length, -(q[0] - o[0]) / length, 0] as const;
       const id = cell.index;
       const front: [Point2, number][] = [
-        [o, 0], [q, 0], [inner[j], 1],
-        [o, 0], [inner[j], 1], [inner[i], 1],
-        [c, 2], [inner[i], 1], [inner[j], 1],
+        [o, 0],
+        [q, 0],
+        [inner[j], 1],
+        [o, 0],
+        [inner[j], 1],
+        [inner[i], 1],
+        [c, 2],
+        [inner[i], 1],
+        [inner[j], 1],
       ];
       front.forEach(([p, k]) => push(p, c, k, FRONT, id));
-      const walls: [Point2, number][] = [[o, 4], [o, 3], [q, 3], [o, 4], [q, 3], [q, 4]];
+      const walls: [Point2, number][] = [
+        [o, 4],
+        [o, 3],
+        [q, 3],
+        [o, 4],
+        [q, 3],
+        [q, 4],
+      ];
       walls.forEach(([p, k]) => push(p, c, k, side, id));
       [c, q, o].forEach((p) => push(p, c, 3, BACK, id));
     });
@@ -162,7 +186,8 @@ export function plugMesh(context: PartContext, material: Material, cells: readon
   const color = new BufferAttribute(new Float32Array(total * 3), 3).setUsage(DynamicDrawUsage);
   const normals = new BufferAttribute(normal, 3).setUsage(DynamicDrawUsage);
   const uv = new Float32Array(total * 2);
-  for (let i = 0; i < total; i++) uv.set([base[i * 4] / SILT_TILE_M, base[i * 4 + 1] / SILT_TILE_M], i * 2);
+  for (let i = 0; i < total; i++)
+    uv.set([base[i * 4] / SILT_TILE_M, base[i * 4 + 1] / SILT_TILE_M], i * 2);
   geometry.setAttribute('position', position);
   geometry.setAttribute('normal', normals);
   geometry.setAttribute('color', color);
@@ -171,11 +196,11 @@ export function plugMesh(context: PartContext, material: Material, cells: readon
   mesh.frustumCulled = false;
 
   function update(state: AssemblyState): void {
-    const { plug, distance } = state.run;
+    const { plug } = state.run;
     const s = state.phase;
     const reach = plug.crack * CRACK_SPREAD * OPENING;
     const tension = plug.bulge / BULGE_M;
-    const backZ = -Math.min(Math.max(distance, PORTAL.plugRecess + 0.05), DEEPEST_BACK_M);
+    const backZ = -DEEPEST_BACK_M;
     const visible = pieces.findIndex((piece) => piece.cell.release <= s);
     geometry.setDrawRange(0, visible < 0 ? total : visible === 0 ? 0 : ends[visible - 1]);
     for (let i = 0; i < total; i++) {
@@ -189,7 +214,8 @@ export function plugMesh(context: PartContext, material: Material, cells: readon
       const x = bx + ((cx - bx) / toward) * inset;
       const y = by + ((cy - by) / toward) * inset - 0.1 * sag;
       const dome = Math.max(0, 1 - (r * r) / (OPENING * OPENING));
-      const spall = (hash(cell.index + 900) * SPALL_M * plug.crack + 0.14 * sag) * (kind[i] !== 3 ? 1 : 0);
+      const spall =
+        (hash(cell.index + 900) * SPALL_M * plug.crack + 0.14 * sag) * (kind[i] !== 3 ? 1 : 0);
       const front = kind[i] !== 3;
       const z = front ? -PORTAL.plugRecess + plug.bulge * dome + spall : backZ;
       position.setXYZ(i, x, y, z);

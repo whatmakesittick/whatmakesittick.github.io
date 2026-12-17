@@ -32,11 +32,17 @@ function canvasTexture(context: PartContext, size: number, painter: Painter): Ca
   return texture;
 }
 
-function speckle(g: CanvasRenderingContext2D, size: number, count: number, seed: number): void {
+function speckle(
+  g: CanvasRenderingContext2D,
+  size: number,
+  count: number,
+  seed: number,
+  grain = 7,
+): void {
   for (let i = 0; i < count; i++) {
     const tone = hash(seed + i * 3) > 0.5 ? 255 : 0;
     g.fillStyle = `rgba(${tone},${tone},${tone},${0.03 + 0.09 * hash(seed + i * 5)})`;
-    const r = 1 + 7 * hash(seed + i * 7) ** 3;
+    const r = 1 + grain * hash(seed + i * 7) ** 3;
     g.fillRect(hash(seed + i * 11) * size, hash(seed + i * 13) * size, r, r);
   }
 }
@@ -68,15 +74,9 @@ const paintConcrete: Painter = (g, size) => {
 };
 
 const paintSilt: Painter = (g, size) => {
-  g.fillStyle = '#d8d6d0';
+  g.fillStyle = '#e6e4df';
   g.fillRect(0, 0, size, size);
-  for (let i = 0; i < 40; i++) {
-    g.fillStyle = `rgba(40,38,34,${0.05 + 0.1 * hash(i + 300)})`;
-    g.beginPath();
-    g.arc(hash(i + 310) * size, hash(i + 320) * size, 4 + 16 * hash(i + 330), 0, Math.PI * 2);
-    g.fill();
-  }
-  speckle(g, size, 1800, 500);
+  speckle(g, size, 3200, 500, 2);
 };
 
 function bandTexture(context: PartContext): DataTexture {

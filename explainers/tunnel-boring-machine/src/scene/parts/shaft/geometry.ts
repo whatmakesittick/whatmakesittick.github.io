@@ -1,4 +1,11 @@
-import { BoxGeometry, Color, CylinderGeometry, Float32BufferAttribute, Quaternion, Vector3 } from 'three';
+import {
+  BoxGeometry,
+  Color,
+  CylinderGeometry,
+  Float32BufferAttribute,
+  Quaternion,
+  Vector3,
+} from 'three';
 import type { BufferGeometry } from 'three';
 
 export type Rgb = readonly [number, number, number];
