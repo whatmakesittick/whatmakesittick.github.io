@@ -148,7 +148,7 @@ varying vec2 vLocal;
 varying float vMpp;
 varying vec2 vRadius;
 void main() {
-  if ((vLocal.y < 0.0 ? 1.0 : 0.0) != uFront) discard;
+  if (uFront >= 0.0 && (vLocal.y < 0.0 ? 1.0 : 0.0) != uFront) discard;
   vec2 q = vLocal / vRadius;
   float size = max(length(q), 1e-4);
   float gradient = max(length(q / vRadius) / size, 1e-4);
@@ -162,32 +162,6 @@ void main() {
   if (total < 0.003) discard;
   vec3 mixed = (color * alpha + uColor * glow * (1.0 - alpha)) / total;
   gl_FragColor = vec4(mixed, total * uOpacity);
-  #include <colorspace_fragment>
-}
-`;
-
-export const CENTRE_FRAGMENT = /* glsl */ `
-uniform vec3 uColor;
-uniform vec4 uOutline;
-uniform float uOutlinePx;
-uniform float uGlow;
-uniform float uGlowPx;
-uniform float uOpacity;
-varying vec2 vLocal;
-varying float vMpp;
-varying vec2 vRadius;
-void main() {
-  float distancePx = (length(vLocal) - vRadius.x) / vMpp;
-  float body = smoothstep(0.6, -0.6, distancePx);
-  float inner = smoothstep(-uOutlinePx + 0.6, -uOutlinePx - 0.6, distancePx);
-  float quarter = step(0.0, vLocal.x * vLocal.y);
-  vec3 fill = mix(uColor, uOutline.rgb, quarter);
-  vec3 color = mix(uOutline.rgb, fill, inner);
-  float alpha = body * mix(uOutline.a, 1.0, inner);
-  float glow = uGlow * exp(-max(distancePx, 0.0) / uGlowPx) * (1.0 - body);
-  float total = alpha + glow * (1.0 - alpha);
-  if (total < 0.003) discard;
-  gl_FragColor = vec4((color * alpha + uColor * glow * (1.0 - alpha)) / total, total * uOpacity);
   #include <colorspace_fragment>
 }
 `;

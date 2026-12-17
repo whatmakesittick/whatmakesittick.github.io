@@ -4,7 +4,7 @@ import { flightAt } from '../../../model/flight';
 import { PROPELLER_RADIUS_M } from '../../../model/scale';
 import { SUN_POSITIONS, sunDirection } from '../../../theme';
 import { downwashStrength } from './downwash';
-import { pushLayout } from './forces';
+import { groundShare, pushLayout } from './forces';
 import { noiseValues } from './noise';
 import { schemeOfSun } from './palette';
 import { discLines, ribbonGeometry, wingLines } from './ribbons';
@@ -68,6 +68,13 @@ describe('force layout', () => {
     const push = pushLayout(flightAt(38, 'allSix', 0));
     expect(Math.hypot(push.up, push.forward)).toBeCloseTo(push.length, 6);
     expect(push.opacity).toBe(1);
+  });
+
+  it('reads the pad share when the model gives one and none before', () => {
+    const flight = flightAt(3, 'allSix', 0);
+    expect(groundShare(flight)).toBe(0);
+    const forces = { ...flight.forces, ground: 0.4 };
+    expect(groundShare({ ...flight, forces })).toBe(0.4);
   });
 
   it('hides the push arrow in hover, where the column says it all', () => {

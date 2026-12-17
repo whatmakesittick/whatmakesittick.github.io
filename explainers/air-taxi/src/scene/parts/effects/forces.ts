@@ -1,23 +1,24 @@
 import { Group, Object3D, Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
 import { smoothstep } from '@core/math';
-import type { FlightReading } from '../../../ids';
+import type { FlightReading, ForceReading } from '../../../ids';
 import { FORCE_M_PER_WEIGHT } from '../../../model/forces';
 import type { PartContext } from '../context';
 import type { DiscFrame } from '../types';
-import { ArrowSprite, CentreMark, RingSprite } from './arrows';
+import { ArrowSprite, RingSprite } from './arrows';
 import type { ViewportUniform } from './arrows';
 import {
-  CENTRE_MARK,
   COLUMN_BASE,
   COLUMN_SHAPE,
   COMPONENT_SHAPE,
   DASH_M,
+  NODE,
   PUSH_HIDE_TILT_DEG,
   PUSH_M_PER_WEIGHT,
   PUSH_SHAPE,
   PUSH_STATION_INDEX,
   RENDER_ORDER,
+  RING,
   RING_HEIGHT_M,
   SHORTFALL_SHAPE,
 } from './constants';
@@ -28,6 +29,14 @@ const DOWN = new Vector3(0, -1, 0);
 const FORWARD = new Vector3(1, 0, 0);
 const MIN_COMPONENT_M = 0.12;
 const MIN_SHORTFALL = 0.004;
+
+interface PadForces extends ForceReading {
+  readonly ground?: number;
+}
+
+export function groundShare(flight: FlightReading): number {
+  return (flight.forces as PadForces).ground ?? 0;
+}
 
 export interface PushLayout {
   readonly direction: [number, number];
@@ -64,13 +73,13 @@ export class ForceArrows {
   private readonly shortfall: ArrowSprite;
   private readonly weight: ArrowSprite;
   private readonly ring: RingSprite;
-  private readonly centre: CentreMark;
+  private readonly node: RingSprite;
   private readonly push: ArrowSprite;
   private readonly pushUp: ArrowSprite;
   private readonly pushForward: ArrowSprite;
   private readonly base = new Vector3(...COLUMN_BASE);
-  private readonly lift = new Vector3(...COLUMN_BASE).addScaledVector(UP, CENTRE_MARK.gapM);
-  private readonly hang = new Vector3(...COLUMN_BASE).addScaledVector(DOWN, CENTRE_MARK.gapM);
+  private readonly lift = new Vector3(...COLUMN_BASE).addScaledVector(UP, NODE.gapM);
+  private readonly hang = new Vector3(...COLUMN_BASE).addScaledVector(DOWN, NODE.gapM);
   private readonly point = new Vector3();
   private readonly direction = new Vector3();
   private readonly layout = emptyPush();
@@ -96,16 +105,23 @@ export class ForceArrows {
     this.push = arrow(PUSH_SHAPE);
     this.pushUp = arrow(COMPONENT_SHAPE, true, DASH_M.component);
     this.pushForward = arrow(COMPONENT_SHAPE, true, DASH_M.component);
-    this.ring = new RingSprite(context, geometry, viewport, [
-      RENDER_ORDER.ringBack,
-      RENDER_ORDER.ringFront,
-    ]);
-    this.centre = new CentreMark(context, geometry, viewport, RENDER_ORDER.centre);
-    this.centre.place(this.base);
+    this.ring = new RingSprite(context, geometry, viewport, {
+      radius: [RING.radiusX, RING.radiusY],
+      thicknessPx: RING.thicknessPx,
+      minPx: RING.minPx,
+      renderOrders: [RENDER_ORDER.ringBack, RENDER_ORDER.ringFront],
+    });
+    this.node = new RingSprite(context, geometry, viewport, {
+      radius: [NODE.radius, NODE.radius],
+      thicknessPx: NODE.thicknessPx,
+      minPx: NODE.minPx,
+      renderOrders: [RENDER_ORDER.centre],
+    });
+    this.node.place(this.base, UP);
     this.anchor.position.copy(this.lift).addScaledVector(UP, RING_HEIGHT_M);
     this.group.add(
       ...this.ring.meshes,
-      this.centre.mesh,
+      ...this.node.meshes,
       this.column.mesh,
       this.shortfall.mesh,
       this.weight.mesh,
@@ -124,7 +140,7 @@ export class ForceArrows {
       (sprite) => sprite.style(palette),
     );
     this.ring.style(palette);
-    this.centre.style(palette);
+    this.node.style(palette);
     this.weight.colour(palette.weight);
     this.shortfall.colour(palette.shortfall);
     this.push.colour(palette.propLift);
@@ -138,9 +154,11 @@ export class ForceArrows {
   }
 
   private layoutColumn(flight: FlightReading): void {
-    const { wing, heldUp, shortfall } = flight.forces;
-    const held = FORCE_M_PER_WEIGHT * heldUp;
-    this.column.colour(this.palette.wingLift, this.palette.propLift, FORCE_M_PER_WEIGHT * wing);
+    const { wing, shortfall } = flight.forces;
+    const ground = groundShare(flight);
+    const held = FORCE_M_PER_WEIGHT * (1 - shortfall);
+    const foot = ground > 0 ? this.palette.weight : this.palette.wingLift;
+    this.column.colour(foot, this.palette.propLift, FORCE_M_PER_WEIGHT * (ground + wing));
     this.column.place(this.lift, UP, held);
     this.point.copy(this.lift).addScaledVector(UP, held);
     const missing = shortfall > MIN_SHORTFALL ? FORCE_M_PER_WEIGHT * shortfall : 0;

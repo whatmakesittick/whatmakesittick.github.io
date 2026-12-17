@@ -40,7 +40,7 @@ export const COMPONENT_SHAPE: ArrowShape = {
   minPx: 2,
 };
 
-export const CENTRE_MARK = { radius: 0.26, minPx: 7, gapM: 0.3 } as const;
+export const NODE = { radius: 0.17, minPx: 5, gapM: 0.3, thicknessPx: 4.5 } as const;
 export const RING = { radiusX: 0.78, radiusY: 0.22, thicknessPx: 6, minPx: 17 } as const;
 export const DASH_M = { shortfall: 0.24, component: 0.22 } as const;
 export const ARROW_LOOK = { outlinePx: 1.6, padPx: 10, glowPx: 4 } as const;
