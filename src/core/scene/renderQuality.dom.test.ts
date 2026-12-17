@@ -14,7 +14,11 @@ describe('detectRenderQuality', () => {
   it('keeps antialiasing and the full pixel ratio on a hardware context', () => {
     const loseContext = vi.fn();
     const getContext = stubContext({ getExtension: () => ({ loseContext }) });
-    expect(detectRenderQuality()).toEqual({ antialias: true, maxPixelRatio: MAX_PIXEL_RATIO });
+    expect(detectRenderQuality()).toEqual({
+      software: false,
+      antialias: true,
+      maxPixelRatio: MAX_PIXEL_RATIO,
+    });
     expect(getContext).toHaveBeenCalledWith('webgl2', { failIfMajorPerformanceCaveat: true });
     expect(loseContext).toHaveBeenCalledOnce();
   });
@@ -22,6 +26,7 @@ describe('detectRenderQuality', () => {
   it('drops antialiasing and caps the pixel ratio when WebGL runs in software', () => {
     stubContext(null);
     expect(detectRenderQuality()).toEqual({
+      software: true,
       antialias: false,
       maxPixelRatio: SOFTWARE_MAX_PIXEL_RATIO,
     });

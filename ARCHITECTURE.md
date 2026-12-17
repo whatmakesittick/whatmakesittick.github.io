@@ -282,6 +282,9 @@ such a browser: it draws about ten frames for each second of page time, and a pa
 whose frames take too long fails the URL inspection test and cannot be submitted for
 indexing. The Playwright tools ask for SwiftShader by flag, which Chromium does not
 count as a caveat, so tests, covers and review screenshots keep the full quality.
+A scene with its own costly full-screen pass reads `viewport.quality.software` and
+draws that pass smaller: the black hole's lens traces a path for every pixel, so it
+gets 90,000 pixels there instead of a million.
 
 The round button in the stage's top-right corner shows the model full screen
 (`src/core/ui/stageExpansion.ts`). Expanding sets `data-stage-expanded` on the root,
