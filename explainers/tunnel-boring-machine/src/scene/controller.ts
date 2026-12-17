@@ -1,0 +1,150 @@
+import { Object3D } from 'three';
+import type { Vector3 } from 'three';
+import { CameraViews } from '@core/scene/cameraViews';
+import type { CameraPose } from '@core/scene/frameBox';
+import type { FramingSlopes } from '@core/scene/lens';
+import { runPaced, yieldToMain } from '@core/scene/pacing';
+import type { SceneShell } from '@core/scene/shell';
+import { whenIdle } from '@core/scene/warmUp';
+import type { AssemblyState, CameraView, Point, RegionId } from '../ids';
+import { D_START, SHAFT } from '../model';
+import type { FrameContext } from '../model';
+import { createAssembly } from './assembly';
+import type { Assembly } from './assembly';
+import { cameraViews, canTween, frameOf, shaftAnchorZ, shaftPose } from './cameraViews';
+import type { ShaftView } from './cameraViews';
+import { clampViewCamera, samePoint } from './clamp';
+import { ShaftClip, shaftClipZ } from './shaftClip';
+
+export type TunnelControllerDependencies = Pick<
+  SceneShell,
+  'scene' | 'materials' | 'textures' | 'labels' | 'rig' | 'viewport' | 'invalidate'
+>;
+
+export type ViewFramer = Pick<CameraViews<CameraView, RegionId>, 'frame'>;
+
+const TARGET_FLOOR_Y = SHAFT.floorY;
+const START_CONTEXT: FrameContext = { distance: D_START, surfaceTop: 0 };
+
+function pointOf({ x, y, z }: Vector3): Point {
+  return [x, y, z];
+}
+
+export class TunnelController {
+  readonly views: ViewFramer;
+  private readonly dependencies: TunnelControllerDependencies;
+  private readonly cameraViews: CameraViews<CameraView, RegionId>;
+  private readonly shaftAnchor = new Object3D();
+  private readonly shaftClip: ShaftClip;
+  private readonly removeGuard: () => void;
+  private assembly: Assembly | null = null;
+  private view: CameraView | null = null;
+  private context: FrameContext = START_CONTEXT;
+  private cancelWarmUp: () => void = () => {};
+  private generation = 0;
+
+  constructor(dependencies: TunnelControllerDependencies) {
+    this.dependencies = dependencies;
+    this.cameraViews = new CameraViews<CameraView, RegionId>(dependencies.rig, {
+      views: cameraViews((view, slopes) => this.shaftPose(view, slopes)),
+      region: (id) => this.assembly?.region(id) ?? null,
+      anchor: () => this.shaftAnchor,
+    });
+    this.views = { frame: (view, animate, variant) => this.frameView(view, animate, variant) };
+    this.shaftClip = new ShaftClip(dependencies.viewport.renderer);
+    this.removeGuard = dependencies.rig.onChange(() => this.guardCamera());
+  }
+
+  async build(state: AssemblyState): Promise<void> {
+    const { scene, materials, textures, labels, rig } = this.dependencies;
+    this.clear();
+    const generation = this.generation;
+    await yieldToMain();
+    if (generation !== this.generation) return;
+    const invalidate = () => this.dependencies.invalidate();
+    const resources = { materials, textures, camera: rig.camera.position, invalidate };
+    const assembly = await runPaced(createAssembly(resources, state));
+    if (generation !== this.generation) {
+      assembly.dispose();
+      return;
+    }
+    this.assembly = assembly;
+    this.follow(state);
+    scene.add(assembly.root);
+    labels.attach(assembly.labelAnchors());
+    rig.setBounds(assembly.bounds, TARGET_FLOOR_Y);
+    this.cancelWarmUp = whenIdle(() => assembly.warmUp?.((object) => this.compileHidden(object)));
+  }
+
+  setState(state: AssemblyState): void {
+    this.assembly?.setState(state);
+    this.follow(state);
+  }
+
+  update(deltaSeconds: number): boolean {
+    const moving = this.assembly?.update(deltaSeconds, this.cameraDistance()) ?? false;
+    this.guardCamera();
+    return moving;
+  }
+
+  dispose(): void {
+    this.removeGuard();
+    this.clear();
+    this.shaftClip.dispose();
+  }
+
+  private clear(): void {
+    this.generation += 1;
+    this.cancelWarmUp();
+    this.assembly?.root.removeFromParent();
+    this.assembly?.dispose();
+    this.assembly = null;
+  }
+
+  private follow({ run }: AssemblyState): void {
+    this.context = frameOf(run);
+    this.shaftAnchor.position.set(0, 0, shaftAnchorZ(run.distance));
+    this.shaftAnchor.updateMatrixWorld();
+  }
+
+  private shaftPose(view: ShaftView, slopes: FramingSlopes): CameraPose | null {
+    return this.assembly ? shaftPose(view, this.context, slopes) : null;
+  }
+
+  private frameView(view: CameraView, animate: boolean, variant?: string): void {
+    const tween = animate && canTween(this.view, view);
+    this.view = view;
+    this.cameraViews.frame(view, tween, variant);
+    this.guardCamera();
+  }
+
+  private cameraDistance(): number {
+    const { camera, controls } = this.dependencies.rig;
+    return camera.position.distanceTo(controls.target);
+  }
+
+  private guardCamera(): void {
+    if (!this.view) return;
+    const { rig, invalidate } = this.dependencies;
+    const { camera, controls } = rig;
+    const { distance } = this.context;
+    const position = pointOf(camera.position);
+    const kept = clampViewCamera(this.view, position, distance);
+    const moved = !samePoint(kept, position);
+    if (moved) {
+      camera.position.set(...kept);
+      camera.lookAt(controls.target);
+    }
+    const clipped = this.shaftClip.set(shaftClipZ(this.view, kept, distance));
+    if (moved || clipped) invalidate();
+  }
+
+  private compileHidden(object: Object3D): Promise<unknown> {
+    const { viewport, rig, scene } = this.dependencies;
+    const shown = object.visible;
+    object.visible = true;
+    const compiled = viewport.renderer.compileAsync(object, rig.camera, scene);
+    object.visible = shown;
+    return compiled;
+  }
+}
