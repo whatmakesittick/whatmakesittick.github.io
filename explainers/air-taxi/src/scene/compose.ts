@@ -97,8 +97,8 @@ export function* composeAssembly(
   ]);
   const anchors: Record<AnchorId, Object3D> = {
     aircraft: aircraftAnchor,
-    leftLinkage: propulsion.leftLinkage,
-    leftTipPod: propulsion.leftTipPod,
+    rightLinkage: propulsion.rightLinkage,
+    rightTipPod: propulsion.rightTipPod,
     vdxDeck: world.vdxDeck,
     vmrDeck: world.vmrDeck,
   };
@@ -130,8 +130,8 @@ export function* composeAssembly(
       const centre = new Vector3(...aircraftPosition(state.flight));
       return box.union(cube(centre, FORCE_REACH_M));
     }
-    if (id === 'linkage') return boxAround(worldPoint(anchors.leftLinkage), LINKAGE_BOX);
-    if (id === 'tipPod') return cube(worldPoint(anchors.leftTipPod), TIP_POD_REACH_M);
+    if (id === 'linkage') return boxAround(worldPoint(anchors.rightLinkage), LINKAGE_BOX);
+    if (id === 'tipPod') return cube(worldPoint(anchors.rightTipPod), TIP_POD_REACH_M);
     return cube(worldPoint(id === 'vdx' ? anchors.vdxDeck : anchors.vmrDeck), PAD_REACH_M);
   };
 

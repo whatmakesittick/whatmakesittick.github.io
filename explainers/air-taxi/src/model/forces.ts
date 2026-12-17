@@ -18,7 +18,7 @@ export function wingShareAt(knots: number): number {
 export function propellerPush(propUp: number, tiltDeg: number): PropellerPush {
   const tilt = toRadians(tiltDeg);
   const split = tiltDeg >= MIN_SPLIT_TILT_DEG ? propUp / Math.tan(tilt) : 0;
-  const forward = Math.max(split, CRUISE_DRAG_SHARE);
+  const forward = Math.max(split, CRUISE_DRAG_SHARE * (1 - propUp));
   return { up: propUp, forward, total: Math.hypot(propUp, forward) };
 }
 

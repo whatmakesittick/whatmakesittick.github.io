@@ -116,7 +116,13 @@ export const REGION_IDS = ['aircraft', 'forceColumn', 'linkage', 'tipPod', 'vdx'
 
 export type RegionId = (typeof REGION_IDS)[number];
 
-export const ANCHOR_IDS = ['aircraft', 'leftLinkage', 'leftTipPod', 'vdxDeck', 'vmrDeck'] as const;
+export const ANCHOR_IDS = [
+  'aircraft',
+  'rightLinkage',
+  'rightTipPod',
+  'vdxDeck',
+  'vmrDeck',
+] as const;
 
 export type AnchorId = (typeof ANCHOR_IDS)[number];
 

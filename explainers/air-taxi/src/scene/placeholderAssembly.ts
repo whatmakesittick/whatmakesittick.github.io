@@ -167,15 +167,15 @@ function* placeholderPropulsion(context: PartContext): Steps<PropulsionPart> {
     discs.set(station, disc);
     group.add(pod, disc);
   });
-  const leftTipPod = new Object3D();
-  const leftLinkage = anchorAt(group, hingeOf(2));
-  group.add(leftTipPod);
+  const rightTipPod = new Object3D();
+  const rightLinkage = anchorAt(group, hingeOf(3));
+  group.add(rightTipPod);
   yield;
   const labels = new Map<PartId, Object3D>([
-    ['wingtipPod', leftTipPod],
+    ['wingtipPod', rightTipPod],
     ['inboardPod', anchorAt(group, [0.6, 1.0, -2.31])],
     ['tailPod', anchorAt(group, [-2.4, 1.95, -2.31])],
-    ['linkage', leftLinkage],
+    ['linkage', rightLinkage],
     ['propeller', anchorAt(group, [2.1, 1.0, -3.3])],
     ['motor', anchorAt(group, [1.9, 1.0, -2.31])],
   ]);
@@ -183,8 +183,8 @@ function* placeholderPropulsion(context: PartContext): Steps<PropulsionPart> {
   return {
     group,
     labels,
-    leftLinkage,
-    leftTipPod,
+    rightLinkage,
+    rightTipPod,
     update(flight, _view, _deltaSeconds, playing) {
       latest = discFrames(flight);
       latest.forEach(({ station, centre, axis }, i) => {
@@ -200,7 +200,7 @@ function* placeholderPropulsion(context: PartContext): Steps<PropulsionPart> {
         disc.position.set(...centre);
         disc.rotation.set(0, Math.PI * HALF, 0);
         disc.rotateOnWorldAxis(Z_AXIS, Math.atan2(axis[1], axis[0]));
-        if (station === 1) leftTipPod.position.set(...centre);
+        if (station === 4) rightTipPod.position.set(...centre);
       });
       return playing;
     },

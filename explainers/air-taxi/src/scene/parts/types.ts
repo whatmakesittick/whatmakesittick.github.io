@@ -27,8 +27,8 @@ export interface AirframePart extends PartBase {
 }
 
 export interface PropulsionPart extends PartBase {
-  readonly leftLinkage: Object3D;
-  readonly leftTipPod: Object3D;
+  readonly rightLinkage: Object3D;
+  readonly rightTipPod: Object3D;
   update(flight: FlightReading, view: ViewOptions, deltaSeconds: number, playing: boolean): boolean;
   discFrames(): readonly DiscFrame[];
 }
