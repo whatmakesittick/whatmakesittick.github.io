@@ -11,7 +11,7 @@ import { buildShell } from './shell';
 import { buildCutterhead } from './tools';
 
 export function* buildShield(context: PartContext): Steps<SceneUnit> {
-  const mud: MudUniforms = { uMud: { value: 0.35 }, uFlow: { value: 0 } };
+  const mud: MudUniforms = { uMud: { value: 0.35 }, uFlow: { value: 0 }, uDay: { value: 0 } };
   yield;
   const head = buildCutterhead(context, mud);
   yield;
@@ -19,6 +19,7 @@ export function* buildShield(context: PartContext): Steps<SceneUnit> {
     materialOf(context, 'shield', SHIELD_FINISH.skin),
     mud,
     SHIELD_FINISH.skin.color,
+    'skin',
   );
   const shell = buildShell(context, skin);
   yield;
@@ -39,6 +40,8 @@ export function* buildShield(context: PartContext): Steps<SceneUnit> {
     setState(state: AssemblyState) {
       head.spin.rotation.z = state.run.headAngle;
       mud.uMud.value = state.run.mud;
+      head.setMud(state.run.mud);
+      mud.uDay.value = state.run.daylight;
       shell.removed.visible = state.cut === 'none';
       slurry.setState(state);
     },

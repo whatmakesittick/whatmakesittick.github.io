@@ -1,6 +1,7 @@
+import { PlaneGeometry } from 'three';
 import type { BufferGeometry, Material } from 'three';
 import { PLATFORM } from '../../../model/layout';
-import { rgb, rod, slab } from './geometry';
+import { rgb, rod, slab, tint } from './geometry';
 import type { Xyz } from './geometry';
 import type { ShaftMaterials } from './finishes';
 import { FLOOR, HALF, LENGTH, TOP, WALL } from './pieces';
@@ -130,8 +131,11 @@ function topEdges(add: Add, materials: ShaftMaterials): void {
 }
 
 function hardStanding(add: Add, materials: ShaftMaterials): void {
-  const pave = (zone: Zone, min: [number, number], max: [number, number]): void =>
-    add(zone, materials.paint, slab([min[0], TOP - 0.3, min[1]], [max[0], PAVE, max[1]], PAVING));
+  const pave = (zone: Zone, min: [number, number], max: [number, number]): void => {
+    const [w, d] = [max[0] - min[0], max[1] - min[1]];
+    const top = new PlaneGeometry(w, d).rotateX(-Math.PI / 2);
+    add(zone, materials.paint, tint(top.translate(min[0] + w / 2, PAVE, min[1] + d / 2), PAVING));
+  };
   const near = SITE_MID_Z - SITE_HALF;
   const far = SITE_MID_Z + SITE_HALF;
   const side = HALF + WALL;

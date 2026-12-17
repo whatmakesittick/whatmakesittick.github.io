@@ -29,6 +29,7 @@ export const HEAD_Z = {
 } as const;
 export const RIM = { plate: 6.95, drum: 7.45 } as const;
 const OPEN = { large: [2.6, 5.9], small: [6.05, 6.75], margin: 0.15, smallHalf: 0.4 } as const;
+const CONE_TIP = 0.4;
 const BEVEL = { plate: 0.035, arm: 0.05, fish: 0.025 } as const;
 const STEPS = { plate: 96, rim: 96, cone: 32 } as const;
 const HOUSING = { size: [0.62, 0.38, 0.16], radius: 0.04, z: -0.025, gaugeZ: -0.12 } as const;
@@ -41,7 +42,7 @@ export function armAngle(arm: number): number {
   return arm * ARM_STEP;
 }
 
-function paint(shade: number) {
+export function paint(shade: number) {
   return (p: Vector3, n: Vector3): Rgb => {
     const radius = Math.hypot(p.x, p.y);
     const edge = Math.abs(n.z) > 0.3 && Math.abs(n.z) < 0.95 ? 0.75 : 0;
@@ -158,7 +159,11 @@ function centre(): BufferGeometry[] {
   const blade = prism(fish, -0.07, 0.07, BEVEL.fish).applyMatrix4(
     new Matrix4().makeBasis(new Vector3(1, 0, 0), Z_AXIS, new Vector3(0, -1, 0)),
   );
-  return [tint(cone, paint(0.95)), tint(tube, paint(0.8)), tint(blade, () => [0.9, 0.85, 0.5])];
+  const coneTint = (p: Vector3): Rgb => {
+    const radius = Math.hypot(p.x, p.y);
+    return [1.05, radius < CONE_TIP ? 0.9 : 0, radius > 1.6 ? 0.75 : 0.45];
+  };
+  return [tint(cone, coneTint), tint(tube, paint(0.8)), tint(blade, () => [0.9, 0.85, 0.5])];
 }
 
 function struts(): BufferGeometry[] {

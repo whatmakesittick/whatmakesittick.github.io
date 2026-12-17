@@ -5,6 +5,7 @@ import { FINISH } from '../../finishes';
 import { instancedOf, materialOf, merged, meshOf } from '../context';
 import type { PartContext } from '../context';
 import { SHIELD_FINISH } from './finishes';
+import { armDetails, growLumps, lumpGeometry, lumps } from './details';
 import { ARMS, armAngle, armHalf, headStructure } from './head';
 import { mudded } from './mud';
 import type { MudUniforms } from './mud';
@@ -17,16 +18,19 @@ const DISC = { radius: 0.215, steps: 16, span: [1.9, 6.7] } as const;
 const GAUGE = { r: 7.48, z: -0.52, tilt: 0.9 } as const;
 const COPY = { r: 7.42, z: -0.85, arms: [0, 6] } as const;
 const SIDE_GAP = 0.09;
+const DISC_EDGE = 0.17;
+const LUMP_STEP = 0.02;
 
 function scraperGeometry(): BufferGeometry {
   const [x, y, z] = SCRAPER.size;
   const body = block(x, y, z, SCRAPER.radius).translate(0, 0, -z / 2 - 0.03);
   const [tx, ty, tz] = SCRAPER.tip;
   const tip = block(tx, ty, tz, 0.012).translate(0, y / 2 - ty / 2, -tz / 2);
-  return merged([tint(body, flat(1, 1, 0.6)), tint(tip, flat(0.42, 1, 0.1))]);
+  return merged([tint(body, flat(0.62, 1, 0.66)), tint(tip, flat(0.42, 1, 0.1))]);
 }
 
 function discGeometry(): BufferGeometry {
+  const edge = (p: Vector3) => Math.hypot(p.y, p.z) > DISC_EDGE;
   const ring = lathe(
     [
       [0.09, -0.08],
@@ -38,7 +42,7 @@ function discGeometry(): BufferGeometry {
     ],
     DISC.steps,
   ).rotateY(Math.PI / 2);
-  return tint(ring, (p) => [Math.hypot(p.y, p.z) > 0.17 ? 1.1 : 0.55, 1, 0.12]);
+  return tint(ring, (p) => (edge(p) ? [1.15, 1, 0] : [0.55, 1, 0.7]));
 }
 
 function scraperFrame(angle: number, r: number, side: number, offset: number): Matrix4 {
@@ -111,6 +115,7 @@ function instances(
 
 export interface Cutterhead {
   readonly spin: Group;
+  setMud(mud: number): void;
   readonly root: Group;
   readonly anchors: { cutterhead: Object3D; cutters: Object3D };
 }
@@ -122,10 +127,14 @@ export function buildCutterhead(context: PartContext, mud: MudUniforms): Cutterh
     materialOf(context, 'cutterhead', FINISH.headPaint),
     mud,
     FINISH.headPaint.color,
+    'head',
   );
+  const clinging = lumps();
+  const lumpMesh = instancedOf(context, lumpGeometry(), paint, clinging.length);
   const spin = new Group();
   spin.add(
-    meshOf(context, headStructure(discs, gauges), paint),
+    meshOf(context, merged([headStructure(discs, gauges), ...armDetails()]), paint),
+    lumpMesh,
     instances(context, scraperGeometry(), scraperFrames(), mud),
     instances(context, discGeometry(), [...discs, ...gauges], mud),
   );
@@ -136,5 +145,13 @@ export function buildCutterhead(context: PartContext, mud: MudUniforms): Cutterh
   const root = new Group();
   root.name = 'cutterhead';
   root.add(spin, cutterhead, cutters);
-  return { spin, root, anchors: { cutterhead, cutters } };
+  let grown = -1;
+  const setMud = (mud: number) => {
+    const step = Math.round(mud / LUMP_STEP);
+    if (step === grown) return;
+    grown = step;
+    growLumps(lumpMesh, clinging, step * LUMP_STEP);
+    lumpMesh.computeBoundingSphere();
+  };
+  return { spin, root, setMud, anchors: { cutterhead, cutters } };
 }

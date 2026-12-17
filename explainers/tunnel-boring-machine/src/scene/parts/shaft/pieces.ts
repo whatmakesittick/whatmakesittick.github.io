@@ -67,7 +67,7 @@ function removable(geometry: BufferGeometry): boolean {
 }
 
 export function grime(y: number): Rgb {
-  const scale = 0.74 + 0.26 * smooth(FLOOR, FLOOR + 5, y) - 0.08 * smooth(TOP - 4, TOP, y);
+  const scale = 0.72 + 0.16 * smooth(FLOOR, FLOOR + 5, y) + 0.2 * smooth(FLOOR + 5, TOP, y);
   return shade(WHITE, scale);
 }
 
@@ -123,7 +123,7 @@ function portalWall(section: boolean): BufferGeometry {
 function addPortal(pieces: Pieces, materials: ShaftMaterials): void {
   pieces.add('portal', materials.wall, portalWall(false), ['whole']);
   pieces.add('portal', materials.wall, portalWall(true), ['section']);
-  const flangeRed = rgb('#b4402f');
+  const flangeRed = rgb('#c8331f');
   [false, true].forEach((section) => {
     const flange = tint(
       extruded(band(OPENING, FLANGE_OUTER, section), PORTAL.flangeProud, 0),
@@ -143,20 +143,6 @@ function addPortal(pieces: Pieces, materials: ShaftMaterials): void {
     bolt.translate(radius * Math.cos(angle), radius * Math.sin(angle), PORTAL.flangeProud + 0.03);
     pieces.add('portal', materials.portalPaint, tint(bolt, rgb('#6e2c22')));
   }
-  const cloth = (x0: number, x1: number, y0: number, y1: number): BufferGeometry =>
-    slab([x0, y0, 0], [x1, y1, 0.04], (p) => shade(RED, 0.9 + 0.1 * smooth(y0, y1, p.y)));
-  [-1, 1].forEach((side) => {
-    pieces.add(
-      'portal',
-      materials.paint,
-      cloth(Math.min(0, side * 9.6), Math.max(0, side * 9.6), 10.4, 13),
-    );
-    pieces.add(
-      'portal',
-      materials.paint,
-      cloth(Math.min(side * 9.2, side * 10.6), Math.max(side * 9.2, side * 10.6), -3, 9.4),
-    );
-  });
 }
 
 function addShell(pieces: Pieces, materials: ShaftMaterials): void {
@@ -182,21 +168,6 @@ function addShell(pieces: Pieces, materials: ShaftMaterials): void {
     WALL_TILE_M,
   );
   pieces.add('shell', materials.wall, floor);
-  [-1, 1].forEach((side) => {
-    const x = side * (HALF - 0.03);
-    [3, 9, 15].forEach((z) => {
-      pieces.add(
-        'shell',
-        materials.paint,
-        slab([x - 0.03, -1.5, z - 0.8], [x + 0.03, 9.5, z + 0.8], RED),
-      );
-    });
-    pieces.add(
-      'shell',
-      materials.paint,
-      slab([x - 0.03, 11.5, 0.6], [x + 0.03, 16.5, LENGTH - 0.6], shade(RED, 0.95)),
-    );
-  });
   const dark = rgb('#3a3f44');
   [-1.3, 1.3].forEach((x) => {
     pieces.add(

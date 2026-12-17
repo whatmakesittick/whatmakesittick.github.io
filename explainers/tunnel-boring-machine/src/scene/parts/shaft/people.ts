@@ -19,7 +19,7 @@ import {
 import type { BufferGeometry, InstancedMesh, Material } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import type { AssemblyState } from '../../../ids';
-import { FACE_CHECK_SPOT, PEOPLE_SPOTS, PERSON_POSE_IDS } from '../../../model/layout';
+import { CUT, FACE_CHECK_SPOT, PEOPLE_SPOTS, PERSON_POSE_IDS, SHIELD } from '../../../model/layout';
 import type { PersonPose, PersonSpot } from '../../../model/layout';
 import { THEME } from '../../../theme';
 import { instancedOf, meshOf, merged, owned } from '../context';
@@ -88,6 +88,8 @@ const BOOT = rgb('#2a2622');
 const LAMP_LOCAL = new Vector3(0, 0.25, 0.14);
 const BEAM_LENGTH_M = 2.6;
 const BEAM_PITCH = 0.3;
+const GLOW_PER_M = 0.035;
+const GLOW_RANGE = [0.5, 4.5] as const;
 
 function swing(origin: Xyz, angle: number, length: number): Xyz {
   return [origin[0], origin[1] - Math.cos(angle) * length, origin[2] + Math.sin(angle) * length];
@@ -173,6 +175,46 @@ function headGeometry(): BufferGeometry {
   return merged(parts.map((part) => glowing(part, false)));
 }
 
+interface Floor {
+  y: number;
+  x: readonly [number, number];
+  z: readonly [number, number];
+}
+
+const FLOORS: readonly Floor[] = [
+  { y: -6, x: [-2.4, 2.4], z: [-140, -17.8] },
+  { y: -1.5, x: [2.6, 5.4], z: [-40, -16.5] },
+  { y: -1.5, x: [-5.4, -2.6], z: [-40, -16.5] },
+  { y: 0.9, x: [-0.9, 5.3], z: [-128, -40] },
+  { y: -2.6, x: [3.4, 5.8], z: [-128, -40] },
+  { y: -2.6, x: [-5.8, -3.4], z: [-128, -40] },
+];
+const FLOOR_MARGIN_M = 0.3;
+const CHAMBER_RADIUS = SHIELD.outerDiameter / 2 - SHIELD.thickness;
+
+function onFloor(at: Vector3, floor: Floor): Vector3 {
+  const clamp = (v: number, [lo, hi]: readonly [number, number]): number =>
+    Math.min(hi - FLOOR_MARGIN_M, Math.max(lo + FLOOR_MARGIN_M, v));
+  return new Vector3(clamp(at.x, floor.x), floor.y, clamp(at.z, floor.z));
+}
+
+function standing(spot: PersonSpot): Vector3 {
+  const at = new Vector3(...spot.position);
+  if (spot.frame !== 'machine') return at;
+  if (spot === FACE_CHECK_SPOT) {
+    at.y = -Math.sqrt(CHAMBER_RADIUS ** 2 - at.x ** 2);
+    return at;
+  }
+  const options = FLOORS.map((floor) => onFloor(at, floor));
+  return options.reduce((best, p) => (p.distanceTo(at) < best.distanceTo(at) ? p : best));
+}
+
+function floorCut(spot: PersonSpot, state: AssemblyState): boolean {
+  if (state.cut === 'none' || spot === FACE_CHECK_SPOT) return false;
+  const at = standing(spot);
+  return at.x > CUT.x && at.y > CUT.floorY + 0.01;
+}
+
 export interface PeopleUnit {
   root: Group;
   lamp: Group;
@@ -197,7 +239,7 @@ function lampParts(context: PartContext): { lamp: Group; glow: Sprite } {
   const cone = new ConeGeometry(0.6, BEAM_LENGTH_M, 18, 1, true)
     .rotateX(-Math.PI / 2)
     .translate(0, 0, BEAM_LENGTH_M / 2);
-  const warm = rgb(THEME.lampWarm, 0.35);
+  const warm = rgb(THEME.lampWarm, 0.75);
   const beamGeometry = tint(cone, (p) => shade(warm, (1 - p.z / BEAM_LENGTH_M) ** 1.5));
   const beam = meshOf(
     context,
@@ -246,7 +288,7 @@ export function buildPeople(context: PartContext, material: Material): PeopleUni
 
   function placeOf(spot: PersonSpot, index: number, state: AssemblyState): void {
     const t = state.phase + 13 * hash(index + 1);
-    const at = new Vector3(...spot.position);
+    const at = standing(spot);
     if (spot.frame === 'portal') at.z += state.run.distance;
     const sway = 0.025 * Math.sin(t * 0.9);
     euler.set(sway * 0.5, (spot.facingDeg * Math.PI) / 180, sway);
@@ -267,6 +309,7 @@ export function buildPeople(context: PartContext, material: Material): PeopleUni
       PEOPLE_SPOTS.forEach((spot, index) => {
         const shown =
           (spot.frame === 'machine' || portalShown) &&
+          !floorCut(spot, state) &&
           (!spot.shown || (state.phase >= spot.shown[0] && state.phase <= spot.shown[1]));
         placeOf(spot, index, state);
         const slot = used.get(spot.pose) ?? 0;
@@ -283,7 +326,7 @@ export function buildPeople(context: PartContext, material: Material): PeopleUni
       heads.instanceMatrix.needsUpdate = true;
     },
     scaleGlow(cameraDistance) {
-      const size = Math.min(3, Math.max(0.35, cameraDistance * 0.02));
+      const size = Math.min(GLOW_RANGE[1], Math.max(GLOW_RANGE[0], cameraDistance * GLOW_PER_M));
       glow.scale.set(size, size, 1);
     },
   };

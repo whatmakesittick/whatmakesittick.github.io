@@ -19,8 +19,12 @@ export interface Cell {
 const RIM_STEPS = 72;
 const JAG_STEP_M = 0.32;
 const JAG_M = 0.2;
-const HAIR_INSET_M = 0.1;
-const CRACK_OPEN_M = 0.05;
+const HAIR_INSET_M = 0.05;
+const CRACK_OPEN_M = 0.07;
+const CRACK_SOURCE_Y = OPENING * 0.45;
+const BULGE_SHADING = 5;
+const SOIL = [1.02, 0.98, 0.9] as const;
+const TIP_LEAD_S = 0.45;
 const CRACK_SPREAD = 1.3;
 const SPALL_M = 0.06;
 const SAG_S = 0.35;
@@ -93,7 +97,7 @@ export function plugCells(): Cell[] {
       polygon = clip(polygon, a, b, c);
     });
     const points = jagged(polygon);
-    return { index, points, centre: centreOf(points), release: seed.release };
+    return { index, points, centre: centreOf(points), release: seed.release - TIP_LEAD_S };
   });
 }
 
@@ -198,7 +202,7 @@ export function plugMesh(
   function update(state: AssemblyState): void {
     const { plug } = state.run;
     const s = state.phase;
-    const reach = plug.crack * CRACK_SPREAD * OPENING;
+    const reach = plug.crack * CRACK_SPREAD * (OPENING + CRACK_SOURCE_Y);
     const tension = plug.bulge / BULGE_M;
     const backZ = -DEEPEST_BACK_M;
     const visible = pieces.findIndex((piece) => piece.cell.release <= s);
@@ -207,10 +211,12 @@ export function plugMesh(
       const [bx, by, cx, cy] = [base[i * 4], base[i * 4 + 1], base[i * 4 + 2], base[i * 4 + 3]];
       const cell = cells[owner[i]];
       const r = Math.hypot(bx, by);
-      const open = smooth(r - 1, r + 0.2, reach);
+      const wide = hash(Math.round(bx * 20) * 7.3 + Math.round(by * 20) * 3.1) ** 3;
+      const from = Math.hypot(bx, by - CRACK_SOURCE_Y);
+      const open = smooth(from - 1, from + 0.2, reach);
       const sag = smooth(cell.release - SAG_S, cell.release, s);
       const toward = Math.hypot(cx - bx, cy - by) || 1;
-      const inset = Math.min(toward * 0.3, CRACK_OPEN_M * open + 0.04 * sag);
+      const inset = Math.min(toward * 0.3, CRACK_OPEN_M * open * (0.12 + wide) + 0.04 * sag);
       const x = bx + ((cx - bx) / toward) * inset;
       const y = by + ((cy - by) / toward) * inset - 0.1 * sag;
       const dome = Math.max(0, 1 - (r * r) / (OPENING * OPENING));
@@ -220,14 +226,15 @@ export function plugMesh(
       const z = front ? -PORTAL.plugRecess + plug.bulge * dome + spall : backZ;
       position.setXYZ(i, x, y, z);
       if (kind[i] < 3) {
-        const slope = (2 * plug.bulge) / (OPENING * OPENING);
+        const slope = (BULGE_SHADING * 2 * plug.bulge) / (OPENING * OPENING);
         const n = Math.hypot(slope * bx, slope * by, 1);
         normals.setXYZ(i, (slope * bx) / n, (slope * by) / n, 1 / n);
       }
-      const tone = 0.88 + 0.16 * hash(cell.index + 500);
-      const hair = kind[i] === 0 ? Math.max(0.35 * tension * smooth(2, 6, r), 0.75 * open) : 0;
-      const shadow = kind[i] >= 3 ? 0.28 : tone * (1 - hair);
-      color.setXYZ(i, shadow, shadow, shadow);
+      const tone = 0.9 + 0.1 * Math.sin(bx * 0.8 + by * 0.5) * Math.sin(by * 1.1 - bx * 0.6);
+      const stretch = 0.12 * tension * smooth(2, 6, r) * hash(Math.round(r * 3));
+      const hair = kind[i] === 0 ? Math.max(stretch, 0.3 * open * (0.35 + wide)) : 0;
+      const shadow = kind[i] >= 3 ? 0.3 : tone * (1 - hair);
+      color.setXYZ(i, shadow * SOIL[0], shadow * SOIL[1], shadow * SOIL[2]);
     }
     position.needsUpdate = normals.needsUpdate = color.needsUpdate = true;
   }

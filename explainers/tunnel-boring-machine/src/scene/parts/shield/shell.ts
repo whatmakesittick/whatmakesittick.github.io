@@ -93,7 +93,12 @@ function skin(into: Pieces): void {
   ]);
 }
 
-function drive(): { light: BufferGeometry[]; dark: BufferGeometry[] } {
+interface DriveParts {
+  light: BufferGeometry[];
+  dark: BufferGeometry[];
+}
+
+function drive(): { kept: DriveParts; cut: DriveParts } {
   const z = DRIVE.z;
   const housing = lathe(
     [
@@ -127,10 +132,12 @@ function drive(): { light: BufferGeometry[]; dark: BufferGeometry[] } {
     ],
     32,
   );
-  const light: BufferGeometry[] = [housing, cover, hub];
-  const dark: BufferGeometry[] = [];
+  const kept: DriveParts = { light: [housing, cover, hub], dark: [] };
+  const cut: DriveParts = { light: [], dark: [] };
   for (let i = 0; i < DRIVE.motors; i += 1) {
     const angle = ((i + 0.5) / DRIVE.motors) * TAU;
+    const inCut = Math.cos(angle) > 0 && Math.sin(angle) * MOTOR.r > CUT.floorY;
+    const { light, dark } = inCut ? cut : kept;
     const at = (r: number, depth: number) =>
       new Vector3(Math.cos(angle) * r, Math.sin(angle) * r, depth);
     const place = (geometry: BufferGeometry, depth: number) => {
@@ -152,9 +159,9 @@ function drive(): { light: BufferGeometry[]; dark: BufferGeometry[] } {
   for (let i = 0; i < 48; i += 1) {
     const angle = (i / 48) * TAU;
     const bolt = new CylinderGeometry(0.05, 0.05, 0.08, 6).rotateX(Math.PI / 2);
-    light.push(bolt.translate(Math.cos(angle) * 3.4, Math.sin(angle) * 3.4, z + 0.79));
+    kept.light.push(bolt.translate(Math.cos(angle) * 3.4, Math.sin(angle) * 3.4, z + 0.79));
   }
-  return { light, dark };
+  return { kept, cut };
 }
 
 export interface Shell {
@@ -170,17 +177,19 @@ export function buildShell(
   const pieces: Pieces = { kept: [], removed: [] };
   skin(pieces);
   chamberWalls(pieces);
+  const { kept, cut } = drive();
+  const driveLight = materialOf(context, 'mainDrive', SHIELD_FINISH.drive);
+  const driveDark = materialOf(context, 'mainDrive', FINISH.machineDark);
   const removed = new Group();
-  removed.add(meshOf(context, merged(pieces.removed), skinMaterial));
-  const { light, dark } = drive();
+  removed.add(
+    meshOf(context, merged(pieces.removed), skinMaterial),
+    meshOf(context, merged(cut.light), driveLight),
+    meshOf(context, merged(cut.dark), driveDark),
+  );
   const driveGroup = new Group();
   driveGroup.add(
-    meshOf(context, merged(light), materialOf(context, 'mainDrive', SHIELD_FINISH.drive)),
-    meshOf(
-      context,
-      merged([...dark, ...chamberPlant()]),
-      materialOf(context, 'mainDrive', FINISH.machineDark),
-    ),
+    meshOf(context, merged(kept.light), driveLight),
+    meshOf(context, merged([...kept.dark, ...chamberPlant()]), driveDark),
   );
   const mainDrive = new Object3D();
   mainDrive.position.set(2.6, 2.2, DRIVE.z - 0.6);

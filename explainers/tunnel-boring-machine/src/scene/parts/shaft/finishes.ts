@@ -1,13 +1,22 @@
-import { CanvasTexture, DataTexture, RepeatWrapping, SRGBColorSpace } from 'three';
+import {
+  CanvasTexture,
+  Color,
+  DataTexture,
+  MeshBasicMaterial,
+  RepeatWrapping,
+  SRGBColorSpace,
+} from 'three';
 import type { MeshStandardMaterial } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { THEME } from '../../../theme';
-import { materialOf } from '../context';
+import { materialOf, owned } from '../context';
 import type { PartContext } from '../context';
 import { hash } from './geometry';
 
 const WALL_TEXTURE_PX = 256;
 const SILT_TEXTURE_PX = 128;
+const SOFT_TEXTURE_PX = 64;
+const SHADOW_OPACITY = 0.5;
 const MINERAL = { roughness: 0.9, metalness: 0, envMapIntensity: 0.35 } as const;
 
 export interface ShaftMaterials {
@@ -15,7 +24,9 @@ export interface ShaftMaterials {
   paint: MeshStandardMaterial;
   portalPaint: MeshStandardMaterial;
   plug: MeshStandardMaterial;
-  rock: MeshStandardMaterial;
+  wet: MeshStandardMaterial;
+  shadow: MeshBasicMaterial;
+  softTexture: CanvasTexture;
   person: MeshStandardMaterial;
 }
 
@@ -76,7 +87,26 @@ const paintConcrete: Painter = (g, size) => {
 const paintSilt: Painter = (g, size) => {
   g.fillStyle = '#e6e4df';
   g.fillRect(0, 0, size, size);
+  for (let i = 0; i < 40; i++) {
+    const [x, y, r] = [hash(i + 300) * size, hash(i + 310) * size, 6 + 22 * hash(i + 320)];
+    const tone = hash(i + 330) > 0.5 ? '255,250,240' : '70,60,48';
+    const gradient = g.createRadialGradient(x, y, 0, x, y, r);
+    gradient.addColorStop(0, `rgba(${tone},${0.08 + 0.1 * hash(i + 340)})`);
+    gradient.addColorStop(1, `rgba(${tone},0)`);
+    g.fillStyle = gradient;
+    g.fillRect(x - r, y - r, r * 2, r * 2);
+  }
   speckle(g, size, 3200, 500, 2);
+};
+
+const paintSoft: Painter = (g, size) => {
+  g.clearRect(0, 0, size, size);
+  const gradient = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  gradient.addColorStop(0, 'rgba(0,0,0,1)');
+  gradient.addColorStop(0.45, 'rgba(0,0,0,0.7)');
+  gradient.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gradient;
+  g.fillRect(0, 0, size, size);
 };
 
 function bandTexture(context: PartContext): DataTexture {
@@ -88,6 +118,7 @@ function bandTexture(context: PartContext): DataTexture {
 export function shaftMaterials(context: PartContext): ShaftMaterials {
   const concrete = canvasTexture(context, WALL_TEXTURE_PX, paintConcrete);
   const silt = canvasTexture(context, SILT_TEXTURE_PX, paintSilt);
+  const soft = canvasTexture(context, SOFT_TEXTURE_PX, paintSoft);
   const painted = { roughness: 0.62, metalness: 0.15, envMapIntensity: 0.7, vertexColors: true };
   return {
     wall: materialOf(context, UNDIMMED_GROUP, {
@@ -104,19 +135,33 @@ export function shaftMaterials(context: PartContext): ShaftMaterials {
       map: silt,
       vertexColors: true,
     }),
-    rock: materialOf(context, UNDIMMED_GROUP, {
-      ...MINERAL,
-      color: THEME.strengthened,
+    wet: materialOf(context, UNDIMMED_GROUP, {
+      roughness: 0.62,
+      metalness: 0,
+      envMapIntensity: 0.5,
+      color: '#ffffff',
       map: silt,
       vertexColors: true,
     }),
+    shadow: owned(
+      context,
+      UNDIMMED_GROUP,
+      new MeshBasicMaterial({
+        color: new Color(0, 0, 0),
+        map: soft,
+        transparent: true,
+        depthWrite: false,
+        opacity: SHADOW_OPACITY,
+      }),
+    ),
+    softTexture: soft,
     person: materialOf(context, UNDIMMED_GROUP, {
       roughness: 0.75,
       metalness: 0,
       vertexColors: true,
       emissive: '#ffffff',
       emissiveMap: bandTexture(context),
-      emissiveIntensity: 0.55,
+      emissiveIntensity: 1.6,
     }),
   };
 }
