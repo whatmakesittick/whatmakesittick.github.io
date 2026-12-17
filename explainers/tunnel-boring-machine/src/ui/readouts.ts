@@ -22,6 +22,7 @@ type ReadoutState = TunnelStoreState;
 const STOPPED = 0;
 const DRAINED_FROM_S = FACE_CHECK.stop[0];
 const ALERT_STATES: readonly FaceState[] = ['low', 'high'];
+const PUMPED_DOWN_KPA = 5;
 
 export function distanceText(distance: number): string {
   if (distance >= 0) return formatLength(distance);
@@ -46,7 +47,7 @@ export function faceText(source: LiveSource): string {
 }
 
 export function waterText({ pressure }: RunReading): string {
-  if (pressure.state === 'open') return t('readouts.faceOpen');
+  if (pressure.waterKpa < PUMPED_DOWN_KPA) return t('readouts.pumpedDown');
   return formatBar(pressure.waterKpa);
 }
 

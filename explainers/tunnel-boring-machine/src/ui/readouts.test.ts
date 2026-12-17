@@ -91,10 +91,11 @@ describe('tunnel boring machine gauge', () => {
       facePressure: readouts.drained,
       advance: readouts.stopped,
     });
-    expect(rowsAt(FACE_CHECK_S).waterPressure).toBe('1.7 bar');
+    expect(rowsAt(100).waterPressure).toBe('1.7 bar');
+    expect(rowsAt(FACE_CHECK_S).waterPressure).toBe(readouts.pumpedDown);
     expect(rowsAt(MOMENTS.headThrough)).toMatchObject({
       facePressure: readouts.faceOpen,
-      waterPressure: readouts.faceOpen,
+      waterPressure: readouts.pumpedDown,
       advance: '10 mm/min',
     });
   });
