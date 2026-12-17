@@ -1,4 +1,4 @@
-export const SOURCE_FILE = '../planning/sperm-whale-assets/sperm_whale_interior.glb';
+export const SOURCE_FILE = '../planning/sperm-whale/assets/sperm_whale_interior.glb';
 export const BODY_OUTPUT_FILE = 'explainers/sperm-whale/src/scene/parts/whale/whaleMesh.data.ts';
 export const ANATOMY_OUTPUT_FILE =
   'explainers/sperm-whale/src/scene/parts/anatomy/anatomyMesh.data.ts';
