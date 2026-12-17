@@ -110,7 +110,7 @@
         "hint": "Mostrar la trayectoria (P)"
       },
       "arms": {
-        "name": "Brazos de captura",
+        "name": "Brazos mecánicos",
         "short": "Brazos",
         "hint": "Atenuar la torre para ver los brazos (A)"
       },
@@ -224,7 +224,7 @@
     "shipEngines": "Motores de nivel del mar",
     "tower": "Torre",
     "carriage": "Carro de los brazos",
-    "arms": "Brazos de captura",
+    "arms": "Brazos mecánicos",
     "catchBeams": "Vigas de captura",
     "launchMount": "Mesa de lanzamiento",
     "plume": "Llama de los motores",
@@ -235,7 +235,7 @@
   "sections": {
     "why": {
       "title": "¿Por qué atrapar un cohete?",
-      "p1": "Si te cuentan que una torre atrapa un cohete, quizá te imagines unos brazos que lo agarran en plena caída. No es así. El cohete se frena solo, primero con el aire y luego con sus motores, hasta que entra a paso de hombre entre dos <strong>brazos de captura</strong> abiertos. Solo entonces se cierran los brazos. No detienen ninguna caída: sostienen el peso de un cohete que ya se ha parado por sí mismo.",
+      "p1": "Si te cuentan que una torre atrapa un cohete, quizá te imagines unos brazos que lo agarran en plena caída. No es así. El cohete se frena solo, primero con el aire y luego con sus motores, hasta que entra a paso de hombre entre dos <strong>brazos mecánicos</strong> abiertos. Solo entonces se cierran los brazos. No detienen ninguna caída: sostienen el peso de un cohete que ya se ha parado por sí mismo.",
       "p2": "El cohete de esta página es Starship, de SpaceX, que vuela en dos partes. Abajo va el <strong>propulsor Super Heavy</strong>, de unos 72 m de altura. Encima va la nave, de unos 52 m. Ambos miden 9 m de ancho y están pensados para volver a Starbase, la base de SpaceX en la costa de Texas, y que los atrape la misma <strong>torre</strong> desde la que despegaron. El propulsor queda colgado de los brazos por sus <strong>aletas de rejilla</strong>, unos paneles enrejados que sobresalen cerca de su parte superior.",
       "p3": "¿Y por qué no aterrizar sobre patas? El Falcon 9, un cohete más pequeño de SpaceX, lo hace así: despliega desde los costados cuatro patas que, abiertas, miden unos 18 m de punta a punta. Pero las patas pesan, y el cohete tiene que llevarlas hasta arriba y volver a bajarlas. Un ingeniero estimó que unas patas para un propulsor como este pesarían de 24 a 36 t. Sin ellas, además, los brazos pueden volver a colocar el propulsor directamente sobre la <strong>mesa de lanzamiento</strong>, la base desde la que despega.",
       "p4": "Esta torre está en la plataforma 2, una de las dos plataformas de lanzamiento de Starbase. Mide unos 146 m, 1,6 veces la altura de la Estatua de la Libertad. Los brazos cuelgan de un <strong>carro</strong> que sube y baja por la cara delantera de la torre. Entre octubre de 2024 y marzo de 2025, la torre de la plataforma 1, más antigua, atrapó tres propulsores, todos de la primera versión. El de esta página es de la tercera versión, la V3, y lleva aletas nuevas pensadas para la captura.",
@@ -259,7 +259,7 @@
     },
     "arms": {
       "title": "Dos brazos en un mismo carro",
-      "p1": "Los dos <strong>brazos de captura</strong> cuelgan de un mismo <strong>carro</strong>, que sube y baja por unos rieles en la cara delantera de la <strong>torre</strong>. Un gran cabrestante, como los de los equipos de perforación, lo eleva con un cable de acero. A los brazos los llaman «palillos», y a la torre entera, Mechazilla.",
+      "p1": "Los dos <strong>brazos mecánicos</strong> cuelgan de un mismo <strong>carro</strong>, que sube y baja por unos rieles en la cara delantera de la <strong>torre</strong>. Un gran cabrestante, como los de los equipos de perforación, lo eleva con un cable de acero. A los brazos los llaman «palillos», y a la torre entera, Mechazilla.",
       "p2": "Comparados con los brazos que atraparon los primeros propulsores en la plataforma 1, estos son unos 10 m más cortos y más rígidos, así que pueden moverse más rápido y seguir el cohete más de cerca. Además, mientras que los de la plataforma 1 funcionaban con sistemas hidráulicos, estos se abren y se cierran con motores eléctricos. Según SpaceX, con el cambio son más rápidos y más fiables, y tienen sistemas de respaldo por si falla alguna pieza.",
       "p3": "Sobre cada brazo va una <strong>viga de captura</strong>, el riel en el que acaba apoyado el cohete. Según algunos medios, cada viga lleva un patín, y en la punta de cada brazo asoma un empujador que se desliza hacia fuera. Entre patines y empujadores, van moviendo el cohete poco a poco hasta dejarlo centrado entre los brazos.",
       "p4": "Los brazos esperan abiertos de par en par mientras el propulsor se mete entre ellos. Solo se cierran en los últimos segundos, cuando el propulsor ya va a paso de hombre, a unos pocos km/h. Antes, la torre también se revisa a sí misma: en el vuelo 6, sus comprobaciones automáticas anularon la captura y el propulsor tuvo que amerizar.",
