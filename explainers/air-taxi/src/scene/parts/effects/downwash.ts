@@ -107,7 +107,13 @@ export class Downwash {
   private readonly sampled = new Vector3(Infinity, 0, 0);
   private clock = 0;
 
-  constructor(context: PartContext, viewport: ViewportUniform, noise: Texture, count: number) {
+  constructor(
+    context: PartContext,
+    viewport: ViewportUniform,
+    noise: Texture,
+    count: number,
+    software: boolean,
+  ) {
     const geometry = context.tracker.track(new BufferGeometry());
     geometry.setAttribute('position', new BufferAttribute(new Float32Array(count * 3), 3));
     geometry.setAttribute('aSeed', new BufferAttribute(seeds(count), 4));
