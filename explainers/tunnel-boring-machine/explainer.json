@@ -1,0 +1,13 @@
+{
+  "slug": "tunnel-boring-machine",
+  "tags": ["mechanics", "earth", "physics"],
+  "topic": "tunnel boring machine",
+  "cover": "cover.webp",
+  "entry": "src/index.ts",
+  "chapters": "chapters.html",
+  "locales": ["en", "zh", "es", "uk", "pt", "fr", "de", "ja"],
+  "social": {
+    "image": "social/og-image.png",
+    "alt": "A huge mud-caked cutterhead coming through a red ring in the concrete wall of an open shaft as grey ground falls to the floor, beside the title How a machine digs a tunnel under a river"
+  }
+}
