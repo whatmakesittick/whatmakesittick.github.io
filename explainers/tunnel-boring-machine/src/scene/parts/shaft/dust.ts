@@ -28,7 +28,7 @@ attribute vec3 aVelocity; attribute vec4 aTime; attribute vec4 aLook;
 varying float vAlpha; varying float vLight;
 void main() {
   float age = uPhase - aTime.x;
-  if (aTime.z > 0.0) age = uPhase > aTime.w ? -1.0 : mod(age, aTime.z);
+  if (aTime.z > 0.0) age = uPhase > aTime.w || age < 0.0 ? -1.0 : mod(age, aTime.z);
   float t = max(age, 0.0);
   vec3 p = position + aVelocity * t;
   p.y -= 4.905 * aLook.z * t * t;

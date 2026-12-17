@@ -96,7 +96,7 @@ const paintSilt: Painter = (g, size) => {
     g.fillStyle = gradient;
     g.fillRect(x - r, y - r, r * 2, r * 2);
   }
-  speckle(g, size, 3200, 500, 2);
+  speckle(g, size, 1400, 500, 1);
 };
 
 const paintSoft: Painter = (g, size) => {

@@ -20,7 +20,8 @@ void main() {
   vec3 right = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]);
   vec3 up = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]);
   vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
-  mvPosition.xy += position.xy * size * alive;
+  float fall = max(0.0, -aVelocity.y * exp(-aTime.z * tt));
+  mvPosition.xy += position.xy * size * alive * vec2(1.0, 1.0 + min(fall * 0.35, 2.0));
   gl_Position = projectionMatrix * mvPosition;
   float cell = mod(aLook.w, 4.0);
   float flip = step(4.0, aLook.w);
