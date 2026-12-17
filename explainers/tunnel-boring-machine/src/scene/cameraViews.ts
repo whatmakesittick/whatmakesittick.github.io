@@ -58,7 +58,7 @@ export const VIEW_LOOKS: Readonly<Record<CameraView, ViewLook>> = {
     region: 'portal',
     direction: [0.18, -0.17, 1],
     margin: 1.05,
-    distance: { min: 12, max: 45 },
+    distance: { min: 12, max: 48 },
   },
   longSection: {
     region: 'long',
@@ -76,7 +76,7 @@ export const VIEW_LOOKS: Readonly<Record<CameraView, ViewLook>> = {
     region: 'breach',
     direction: [1, 0.3, -0.75],
     margin: 1.05,
-    distance: { min: 15, max: 90 },
+    distance: { min: 15, max: 120 },
   },
 };
 

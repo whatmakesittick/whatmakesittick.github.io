@@ -42,7 +42,7 @@ const FIXED_VIEWS = CAMERA_VIEW_IDS.filter((view) => !isShaft(view));
 const ARRIVAL_START = PRESETS.breakthrough.startAt ?? MOMENTS.firstDust;
 const FOLLOW_STEP = 1;
 const RIM_POINTS = 24;
-const CAMERA_ABOVE_FLOOR = { min: 1, max: 2.5 };
+const CAMERA_ABOVE_FLOOR = { min: 0.75, max: 2.5 };
 const PORTAL_SHOWN = 0.75;
 const SOIL = 'sand';
 const SHARE = 0.3;
