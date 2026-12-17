@@ -45,6 +45,11 @@ export function faceText(source: LiveSource): string {
   return formatBar(pressure.faceKpa);
 }
 
+export function waterText({ pressure }: RunReading): string {
+  if (pressure.state === 'open') return t('readouts.faceOpen');
+  return formatBar(pressure.waterKpa);
+}
+
 export function advanceText({ advance, pace, overhaul }: RunReading): string {
   if (overhaul) return t('readouts.overhaul');
   if (advance === null && pace !== null) return formatMetresPerDay(pace);
@@ -88,7 +93,7 @@ export const TUNNEL_READOUTS: readonly Readout<ReadoutState>[] = [
     id: 'waterPressure',
     labelKey: 'readouts.waterPressure',
     numeric: true,
-    value: (state) => formatBar(liveReading(state).pressure.waterKpa),
+    value: (state) => waterText(liveReading(state)),
   },
   {
     id: 'thrust',

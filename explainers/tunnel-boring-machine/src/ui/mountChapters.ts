@@ -29,7 +29,14 @@ import {
   formatSegments,
   formatTonnes,
 } from './format';
-import { advanceText, distanceText, faceText, placedSegments, windowText } from './readouts';
+import {
+  advanceText,
+  distanceText,
+  faceText,
+  placedSegments,
+  waterText,
+  windowText,
+} from './readouts';
 
 type SupportSelection = readonly [share: number, run: RunReading];
 
@@ -61,7 +68,7 @@ function mountPressure(root: Document, store: TunnelStore): Disposer {
     format: ([share, run]) => formatBar(supportKpa(run.pressure, share)),
     set: (state, share) => state.setSupportShare(share),
     readouts: {
-      pressureWater: ([, run]) => formatBar(run.pressure.waterKpa),
+      pressureWater: ([, run]) => waterText(run),
       pressureFace: (_, state) => faceText(state),
       pressureState: ([, run]) => windowText(run.pressure.state),
       pressureDepth: ([, run]) => depthText(run),
