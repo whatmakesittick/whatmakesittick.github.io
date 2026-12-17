@@ -12,8 +12,8 @@ const BOTTOM_EXPONENT = 2.5;
 const EXPONENT_BLEND = 0.35;
 const ROUND_ENDS_M = 0.3;
 const FILLET_DEPTH_M = 0.025;
-const FILLET_AHEAD_M = 0.45;
-const FILLET_BEHIND_M = 0.55;
+const FILLET_AHEAD_M = 0.35;
+const FILLET_BEHIND_M = 0.3;
 const FILLET_LOW = 0.1;
 const FILLET_HIGH = 0.85;
 
