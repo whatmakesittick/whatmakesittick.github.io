@@ -33,7 +33,7 @@ float seam(float d){return 1.-.55*(1.-smoothstep(.0025,.0025+1.5*fwidth(d),abs(d
 float capX(float a){return 1.2+.7*smoothstep(.0,.42,a)+.3*a;}
 float capD(vec2 c){float a=abs(c.y);float g=(capX(a+.01)-capX(a-.01))*22.7;return (c.x-capX(a))/sqrt(1.+g*g);}
 float sBot(float x){return .82-.2*smoothstep(1.5,-.55,x);}
-float winD(vec2 c){float a=abs(c.y);float f=-capD(c)-.085;float t=(a-.25-.1*smoothstep(1.,-.55,c.x))*2.2;
+float winD(vec2 c){float a=abs(c.y);float f=-capD(c)-.1;float t=(a-.25-.1*smoothstep(1.,-.55,c.x))*2.2;
 return sMin(sMin(f,t,.1),sMin(c.x+.5,(sBot(c.x)-a)*2.2,.6),.3);}
 float glassD(vec2 c){float a=abs(c.y);
 float s=sMin(sMin(capD(c),2.6-c.x,.12),(.6-.3*smoothstep(2.05,2.6,c.x)-a)*2.2,.16);
@@ -46,9 +46,9 @@ if(uKind<.5){
 if(glassD(c)>.006)discard;
 float a=abs(c.y);
 darkMask=edge(max(capD(c),winD(c)));
-float door=min(min(-capD(c)-.085,c.x+.3),min((.9-a)*2.2,(a-.3)*2.2));
+float door=min(min(-capD(c)-.1,c.x+.3),min((.9-a)*2.2,(a-.3)*2.2));
 float m=seam(door)*seam(door>0.?c.x-.9:1.);
-float hatch=min(min(c.x+1.6,-1.1-c.x),min((a-.42)*2.2,(.62-a)*2.2));
+float hatch=min(min(c.x+1.5,-1.22-c.x),min((a-.45)*2.2,(.58-a)*2.2));
 m*=seam(hatch);
 col=mix(col,uBlue*k*.82,edge(-2.3-1.15*a-c.x));
 col=mix(col*m,uDark*k,darkMask);
