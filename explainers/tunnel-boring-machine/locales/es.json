@@ -1,134 +1,134 @@
 {
   "meta": {
-    "title": "How a machine digs a tunnel under a river",
-    "eyebrow": "Tunnel boring machine",
-    "tagline": "A steel head five storeys tall scrapes through wet sand under the Yangtze, while mud under pressure holds the river back.",
-    "description": "See in 3D how a tunnel boring machine digs under a river: the turning head, the slurry that holds the ground, the rings, and the breakthrough.",
-    "summary": "Follow one push and one ring 89 m under the Yangtze, ride the long climb out, then wait at the shaft wall as the last of the ground falls away.",
-    "socialAlt": "A huge mud-caked cutterhead coming through a red ring in the concrete wall of an open shaft as grey ground falls to the floor, beside the title How a machine digs a tunnel under a river"
+    "title": "Cómo se excava un túnel bajo un río",
+    "eyebrow": "Tuneladora",
+    "tagline": "Bajo el Yangtsé, una cabeza de acero de cinco pisos de alto va raspando arena empapada, mientras el lodo a presión mantiene a raya al río.",
+    "description": "Mira en 3D cómo excava una tuneladora bajo un río: la cabeza que gira, el lodo que sostiene el terreno, los anillos y la salida al pozo.",
+    "summary": "Acompaña a la máquina a 89 m bajo el Yangtsé mientras avanza y monta un anillo, sube con ella la larga cuesta hacia la superficie y espera junto a la pared del pozo a que se desplome la última capa de tierra.",
+    "socialAlt": "Una enorme rueda de corte cubierta de barro asoma por un anillo rojo en la pared de hormigón de un pozo a cielo abierto, mientras la tierra gris cae al suelo; al lado, el título «Cómo se excava un túnel bajo un río»"
   },
   "stage": {
-    "label": "Interactive tunnel boring machine model",
-    "gauge": "Live drive"
+    "label": "Modelo interactivo de una tuneladora",
+    "gauge": "Excavación en vivo"
   },
   "timeline": {
-    "label": "Distance to the shaft",
-    "phases": "Jump to a stage of the drive",
-    "speed": "Playback speed",
-    "value": "{{distance}} to the shaft",
-    "inShaft": "{{distance}} into the shaft",
-    "during": "{{distance}} to the shaft, {{phase}}",
-    "duringInShaft": "{{distance}} into the shaft, {{phase}}",
-    "speedValue": "{{factor}}x",
-    "speedDescribe": "{{factor}} times the normal speed",
+    "label": "Distancia al pozo",
+    "phases": "Saltar a una etapa de la obra",
+    "speed": "Velocidad de reproducción",
+    "value": "a {{distance}} del pozo",
+    "inShaft": "{{distance}} dentro del pozo",
+    "during": "a {{distance}} del pozo, {{phase}}",
+    "duringInShaft": "{{distance}} dentro del pozo, {{phase}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}} veces la velocidad normal",
     "phase": {
-      "push": "Push",
-      "build": "Ring build",
-      "climb": "The long climb",
-      "lastMetres": "Last metres",
-      "breakthrough": "Breakthrough",
-      "intoShaft": "Into the shaft"
+      "push": "Excavación",
+      "build": "Montaje del anillo",
+      "climb": "La larga subida",
+      "lastMetres": "Últimos metros",
+      "breakthrough": "Salida al pozo",
+      "intoShaft": "Dentro del pozo"
     },
     "jump": {
-      "push": "Jump to the push",
-      "build": "Jump to the ring build",
-      "climb": "Jump to the long climb",
-      "lastMetres": "Jump to the last metres",
-      "breakthrough": "Jump to the breakthrough",
-      "intoShaft": "Jump to the machine sliding into the shaft"
+      "push": "Saltar a la excavación",
+      "build": "Saltar al montaje del anillo",
+      "climb": "Saltar a la larga subida",
+      "lastMetres": "Saltar a los últimos metros",
+      "breakthrough": "Saltar a la salida al pozo",
+      "intoShaft": "Saltar a la entrada de la máquina en el pozo"
     },
     "detail": {
-      "push": "the jacks push 2 m in about 50 minutes, played 100 times faster",
-      "build": "ten pieces in about 37 minutes, played up to 72 times faster, the key at real speed",
-      "climb": "about 431 days in 24 seconds: the river, a 41-day overhaul, then the town",
-      "lastMetres": "the last 20 m in nearly 14 hours, the slurry pressure let down and the face checked",
-      "breakthrough": "the last 1.5 m in about two and a half hours, the ground falling at real speed",
-      "intoShaft": "the body slides 15.8 m into the shaft in 7 and a half hours, played about 1,100 times faster"
+      "push": "los cilindros empujan 2 m en unos 50 minutos, aquí 100 veces más rápido",
+      "build": "diez dovelas en unos 37 minutos, hasta 72 veces más rápido; la dovela clave, a velocidad real",
+      "climb": "unos 431 días en 24 segundos: el río, una revisión de 41 días y luego la ciudad",
+      "lastMetres": "los últimos 20 m en casi 14 horas, con la presión del lodo rebajada y el frente revisado",
+      "breakthrough": "los últimos 1,5 m en unas dos horas y media, con la caída del terreno a velocidad real",
+      "intoShaft": "el cuerpo se desliza 15,8 m dentro del pozo en 7 horas y media, aquí unas 1100 veces más rápido"
     },
     "moment": {
-      "keyIn": "Key piece slides in",
-      "ringClosed": "Ring closed",
-      "firstDust": "First dust",
-      "bulge": "The face bulges",
-      "cracks": "Cracks",
-      "firstFall": "First lumps fall",
-      "groundGone": "The ground gives way",
-      "headThrough": "Head through"
+      "keyIn": "Entra la dovela clave",
+      "ringClosed": "Anillo cerrado",
+      "firstDust": "Cae polvo",
+      "bulge": "El frente se abomba",
+      "cracks": "Se abren grietas",
+      "firstFall": "Caen terrones",
+      "groundGone": "El terreno se viene abajo",
+      "headThrough": "Asoma la cabeza"
     }
   },
   "controls": {
-    "label": "Model controls",
-    "soil": "Ground at depth",
+    "label": "Controles del modelo",
+    "soil": "Capa profunda",
     "soilOptions": {
-      "sand": "Fine sand",
-      "silt": "Silt",
-      "clay": "Clay"
+      "sand": "Arena fina",
+      "silt": "Limo",
+      "clay": "Arcilla"
     },
     "pressureOptions": {
-      "low": "Too low",
-      "right": "Just right",
-      "high": "Too high"
+      "low": "Muy baja",
+      "right": "En su punto",
+      "high": "Muy alta"
     },
     "framingOptions": {
-      "tail": "Tail close up",
-      "long": "Long section",
-      "breakthrough": "From the shaft floor",
-      "shaftTop": "From the top of the shaft",
-      "behindHead": "From behind the head"
+      "tail": "La cola, de cerca",
+      "long": "Corte longitudinal",
+      "breakthrough": "Desde el fondo del pozo",
+      "shaftTop": "Desde lo alto del pozo",
+      "behindHead": "Desde detrás de la cabeza"
     },
     "groups": {
-      "moment": "Jump to a moment",
-      "framing": "Camera view",
-      "soil": "Ground at depth",
-      "pressure": "Slurry pressure"
+      "moment": "Saltar a un momento",
+      "framing": "Vista de cámara",
+      "soil": "Capa profunda",
+      "pressure": "Presión del lodo"
     },
     "views": {
       "ground": {
-        "name": "Ground",
-        "short": "Ground",
-        "hint": "Show the ground and the river (G)"
+        "name": "Terreno",
+        "short": "Terreno",
+        "hint": "Mostrar el terreno y el río (G)"
       },
       "flow": {
-        "name": "Slurry flow",
-        "short": "Flow",
-        "hint": "Show the slurry and grout flowing (S)"
+        "name": "Flujo de lodo",
+        "short": "Flujo",
+        "hint": "Mostrar cómo circulan el lodo y el mortero (S)"
       },
       "forces": {
-        "name": "Forces",
-        "short": "Forces",
-        "hint": "Show the forces (F)"
+        "name": "Fuerzas",
+        "short": "Fuerzas",
+        "hint": "Mostrar las fuerzas (F)"
       },
       "labels": {
-        "name": "Labels",
-        "short": "Labels",
-        "hint": "Show part labels (L)"
+        "name": "Etiquetas",
+        "short": "Etiquetas",
+        "hint": "Mostrar los nombres de las piezas (L)"
       }
     }
   },
   "readouts": {
-    "distance": "To the shaft",
-    "ring": "Ring",
-    "facePressure": "Slurry at the face",
-    "waterPressure": "Water at the face",
-    "thrust": "Thrust",
-    "advance": "Advance",
-    "inShaft": "{{value}} into the shaft",
-    "drained": "Chamber drained",
-    "pumpedDown": "Pumped down",
-    "faceOpen": "Face open",
-    "overhaul": "Overhaul",
-    "stopped": "Stopped",
+    "distance": "Hasta el pozo",
+    "ring": "Anillo",
+    "facePressure": "Lodo en el frente",
+    "waterPressure": "Agua en el frente",
+    "thrust": "Empuje",
+    "advance": "Avance",
+    "inShaft": "{{value}} dentro del pozo",
+    "drained": "Cámara vacía",
+    "pumpedDown": "Nivel rebajado",
+    "faceOpen": "Frente abierto",
+    "overhaul": "En revisión",
+    "stopped": "Detenido",
     "window": {
-      "low": "Too low: the face can cave in",
-      "inside": "Inside the safe window",
-      "high": "Too high: slurry can break out",
-      "released": "Let down near the shaft",
-      "open": "Face open"
+      "low": "Presión muy baja: puede ceder",
+      "inside": "Estable, en el rango seguro",
+      "high": "Presión muy alta: el lodo puede escapar",
+      "released": "Presión rebajada junto al pozo",
+      "open": "Abierto"
     }
   },
   "gauge": {
-    "window": "Safe window for the slurry",
-    "windowLabel": "Slurry at the face {{face}}, safe window from {{min}} to {{max}}"
+    "window": "Rango seguro de presión",
+    "windowLabel": "Lodo en el frente: {{face}}; rango seguro de {{min}} a {{max}}"
   },
   "units": {
     "metres": "{{value}} m",
@@ -138,157 +138,157 @@
     "meganewtons": "{{value}} MN",
     "tonnes": "{{value}} t",
     "mmPerMin": "{{value}} mm/min",
-    "metresPerDay": "{{value}} m a day",
+    "metresPerDay": "{{value}} m al día",
     "rpm": "{{value}} rpm",
     "kmh": "{{value}} km/h",
     "minutes": "{{value}} min",
-    "pushedOf": "{{value}} of {{total}} m pushed",
-    "segmentsOf": "{{count}} of {{total}} pieces",
-    "ringsSince": "{{count}} since the deepest point"
+    "pushedOf": "{{value}} de {{total}} m avanzados",
+    "segmentsOf": "{{count}} de {{total}} dovelas",
+    "ringsSince": "{{count}} desde el punto más profundo"
   },
   "sections": {
     "cutterhead": {
-      "title": "A wheel five storeys tall",
-      "p1": "Deep under the Yangtze, a steel wheel as tall as a five-storey house is turning. It is 15.4 m across and goes round about once every 33 seconds. This is the <strong>cutterhead</strong>, the front of a tunnel boring machine. The rest of the machine follows close behind, filling the hole it has just cut.",
-      "p2": "The machine on this page is modelled on Linghang, which dug a railway tunnel under the mouth of the Yangtze, near Shanghai. Its builders call it the widest such machine ever made for a high-speed railway. Behind the head comes the <strong>shield</strong>, a steel tube that keeps the ground off the people inside. A row of <strong>gantries</strong> trails behind it: steel frames that carry pumps, power and controls. In all, the machine weighs about 4,000 t and is 130 to 150 m long, depending on the report.",
-      "p3": "The head does not drill. The ground here is wet, fine sand and silt, and the head scrapes it off in thin layers. More than 300 <strong>cutting tools</strong> line its arms. Most are scrapers, steel teeth with hard edges. A few are rolling discs that crack any stones in the way.",
-      "p4": "Look between the arms: nearly a third of the head is open. The loosened ground falls through these slots into a chamber full of mud behind the head, and pumps carry it away. The rim moves at about walking pace, 5 km/h, while the middle barely moves. Even so, the tools wear down. After more than 11 km under the river, all of Linghang's tools were crack-tested and repaired.",
-      "p5": "Linghang's own head layout has not been published, so this one copies a similar machine that dug under the same river at Shanghai. The ground and the steel skin are cut away on one side, so you can see in. The head turns at its real speed, 1.8 turns a minute (rpm), but the clock around it runs fast. In the model a 2 m push takes about 50 minutes, so the push you are watching plays about 100 times faster than in real life."
+      "title": "Una rueda de cinco pisos de alto",
+      "p1": "Muy por debajo del Yangtsé gira una rueda de acero tan alta como un edificio de cinco pisos. Mide 15,4 m de diámetro y da una vuelta cada 33 segundos, más o menos. Es la <strong>rueda de corte</strong>, la cabeza de una tuneladora. El resto de la máquina la sigue de cerca y va ocupando el agujero que ella acaba de abrir.",
+      "p2": "El modelo de esta página se basa en Linghang, la tuneladora que excavó un túnel de ferrocarril bajo la desembocadura del Yangtsé, cerca de Shanghái. Según sus constructores, ninguna máquina de su tipo fabricada para una línea de alta velocidad había tenido nunca un diámetro tan grande. Detrás de la cabeza va el <strong>escudo</strong>, un tubo de acero que impide que el terreno se le venga encima a la gente que trabaja dentro. Al escudo lo sigue una fila de <strong>remolques</strong>, lo que en obra se llama el back-up: armazones de acero que llevan las bombas, el equipo eléctrico y los mandos. En total, la máquina pesa unas 4000 t y mide entre 130 y 150 m de largo, según la fuente que se consulte.",
+      "p3": "La cabeza no perfora. Aquí el terreno es arena fina y limo empapados, y la cabeza lo va raspando en capas delgadas. Sus brazos llevan más de 300 <strong>herramientas de corte</strong>. La mayoría son rascadores, dientes de acero de filo muy duro. Unas pocas son discos que ruedan y parten las piedras que encuentran a su paso.",
+      "p4": "Fíjate en los huecos entre los brazos: casi un tercio de la cabeza está abierto. La tierra suelta cae por esas aberturas a una cámara llena de lodo que hay detrás, y unas bombas se la llevan. El borde se mueve más o menos a paso de peatón, a 5 km/h, mientras que el centro apenas se desplaza. Aun así, las herramientas se desgastan. Después de más de 11 km bajo el río, las de Linghang se revisaron una a una en busca de grietas y se repararon.",
+      "p5": "No se ha publicado el diseño de la cabeza de Linghang, así que la del modelo copia la de una máquina parecida que excavó bajo el mismo río, en Shanghái. El terreno y la chapa de acero están recortados por un lado para que puedas ver el interior. La cabeza gira a su velocidad real, 1,8 vueltas por minuto (rpm), pero todo lo demás va en cámara rápida. En el modelo, un avance de 2 m dura unos 50 minutos, así que lo que ves va unas 100 veces más rápido que en la realidad."
     },
     "pressure": {
-      "title": "Holding back a river with mud",
-      "p1": "At the deepest point, the bottom of the tunnel lies 89 m below the river's surface. The water there presses with about 9 bar (0.9 MPa). One bar is about the pressure of the air around you, so this is nine times that: nearly 9 kg on every fingernail. Without support, soaked sand like this would pour into the machine, with the river close behind.",
-      "p2": "So the machine pushes back. The chamber behind the head is full of <strong>slurry</strong>, water with fine clay stirred in, held at a little more pressure than the water and ground in front. Against the face, the clay forms a thin, nearly watertight skin, and the slurry presses on that skin. <strong>Slurry pipes</strong> bring fresh slurry in and carry it away mixed with the dug ground, to a plant on the surface that separates the two.",
-      "p3": "The slurry pumped in and the slurry pumped out never match exactly, so the pressure is set with air. Behind the slurry chamber is a second chamber, split off by a wall that stops short of the floor. Its top holds a bubble of compressed air, the <strong>air cushion</strong>. Air is springy: when slurry flows in a little faster or slower, the bubble shrinks or grows and the pressure barely moves.",
-      "p4": "The pressure has to stay inside a window. Too low, and water and sand run into the chamber, the face caves in and the river bed above it sinks. Too high, and the slurry splits the ground and escapes up into the river. German tunnelling guidelines set the bottom of the window at 1.05 times the water pressure plus 1.5 times the push of the ground itself. The top must stay below 90 percent of the weight of everything above the tunnel.",
-      "p5": "Move the slider, or pick a setting, and watch the face and the river bed. Faces under rivers have failed for real. One night in 1997, under the Oude Maas river in the Netherlands, the pressure in a machine's chamber suddenly dropped. The face gave way, and slurry escaped into the river. It left a hollow in the river bed about 6 m across and 2 m deep, and the work stood still for four weeks. The crew had not set the pressure too low. The report blames a weak patch in the ground.",
-      "p6": "The window here is the model's own, worked out for simplified ground in three flat layers. At the deepest point it puts the slurry at 10.1 bar in the middle of the face and about 10.9 bar at the bottom. That is a little more than the 10.2 bar of water and ground pressure reported for Linghang. The ground buttons change only the deepest layer. The pattern is real: loose silt and sand need more support than stiff clay. The water readout is taken at the middle of the face too, so it shows about 8 bar, not 9."
+      "title": "Contener un río con lodo",
+      "p1": "En el punto más profundo, el fondo del túnel queda 89 m por debajo de la superficie del río. A esa profundidad, el agua está a unos 9 bar (0,9 MPa). Un bar es más o menos la presión del aire que te rodea, así que allí abajo la presión es nueve veces mayor: casi 9 kg sobre cada uña. Sin nada que la sujete, una arena tan empapada entraría a chorro en la máquina, con el río pisándole los talones.",
+      "p2": "Así que la máquina le devuelve el empujón. La cámara que hay detrás de la cabeza está llena de <strong>lodo</strong>, agua con arcilla muy fina en suspensión. Se mantiene a una presión algo mayor que la del agua y el terreno que tiene delante. Contra el frente, como se llama esa pared de terreno, la arcilla forma una película delgada y casi impermeable, y el lodo empuja sobre ella. Por las <strong>tuberías de lodo</strong> entra lodo limpio y sale el que va mezclado con la tierra excavada, camino de una planta en la superficie que separa una cosa de la otra.",
+      "p3": "El lodo que entra y el que sale nunca coinciden del todo, así que la presión se regula con aire. Detrás de la cámara de lodo hay otra, separada por una pared que no llega hasta el fondo. En lo alto de esa segunda cámara queda una burbuja de aire comprimido, el <strong>colchón de aire</strong>. El aire se comprime y se expande con facilidad: si el lodo entra un poco más deprisa o más despacio, la burbuja se encoge o se hincha y la presión apenas cambia.",
+      "p4": "La presión tiene que mantenerse dentro de un rango. Si se queda corta, el agua y la arena entran en la cámara, el frente se derrumba y el lecho del río que hay encima se hunde. Si se pasa, el lodo abre grietas en el terreno y escapa hacia arriba, hasta el río. Las directrices alemanas para túneles fijan el límite inferior en 1,05 veces la presión del agua más 1,5 veces el empuje del propio terreno. El superior tiene que quedar por debajo del 90 % del peso de todo lo que hay encima del túnel.",
+      "p5": "Mueve el control deslizante o elige un ajuste, y observa el frente y el lecho del río. Bajo más de un río, el frente ha cedido de verdad. Una noche de 1997, bajo el río Oude Maas, en los Países Bajos, la presión en la cámara de una tuneladora cayó de golpe. El frente se vino abajo y el lodo escapó al río. En el lecho quedó un hoyo de unos 6 m de ancho y 2 m de hondo, y la obra estuvo parada cuatro semanas. No es que el equipo hubiera puesto la presión demasiado baja: el informe atribuye el fallo a una zona débil del terreno.",
+      "p6": "El rango que ves aquí es un cálculo del propio modelo, con un terreno simplificado en tres capas horizontales. En el punto más profundo, sitúa el lodo a 10,1 bar en el centro del frente y a unos 10,9 bar en la parte baja. Los 10,2 bar de presión del agua y el terreno que se publicaron para Linghang quedan entre esas dos cifras. Los botones de terreno solo cambian la capa más profunda. La tendencia sí es real: el limo y la arena sueltos necesitan más sostén que una arcilla firme. La lectura del agua también se toma en el centro del frente, así que marca unos 8 bar, no 9."
     },
     "push": {
-      "title": "No wheels, only jacks",
-      "p1": "This machine weighs about 4,000 t, and it has no wheels or tracks. It moves by pushing on the tunnel it has just built. Around the inside of the shield sit 56 hydraulic <strong>jacks</strong>, in 28 pairs. Their pads press on the last concrete <strong>ring</strong>, and as their rods grow longer, the whole machine slides forward.",
-      "p2": "Each push is 2 m, the width of one ring. Here the machine creeps along at 40 mm a minute, about a thumb's width every half minute. A push takes about 50 minutes. Then the jacks stop, the head stops, and the next ring is built.",
-      "p3": "Where does all that push go? Look at the <strong>force arrows</strong>. Most of it just holds the face. The slurry presses on 186 m² of ground, about half a basketball court. It presses back on the machine just as hard, and the jacks must hold against it. At the deepest point, that is about 189 MN. One meganewton (MN) is about the weight of 100 t.",
-      "p4": "Everything else is small beside it. The ground squeezes the shield, 15.8 m of steel, and rubs on it as it slides: about 27 MN here. Cutting adds about 6 MN. That makes about 222 MN, the weight of some 22,600 t, more than five times the machine's own. The jacks can give up to about 266 MN, reported as about 27,000 t, so this push uses 83 percent of it.",
-      "p5": "The rubbing and the cutting are the model's estimates. So is the face force, because it comes from the model's slurry pressure. Steering works through the jacks too: pushing harder on one side turns the machine a little. The real tunnel climbs and dips gently. A railway like this generally climbs no more than 2 m in every 100 m. The model climbs too, but it does not tilt the machine."
+      "title": "Sin ruedas, a empujones",
+      "p1": "Esta máquina pesa unas 4000 t y no tiene ruedas ni orugas. Avanza empujándose contra el túnel que acaba de construir. Por el interior del escudo se reparten 56 <strong>cilindros de empuje</strong> hidráulicos, agrupados en 28 parejas. Sus zapatas se apoyan en el último <strong>anillo</strong> de hormigón y, a medida que los vástagos se extienden, toda la máquina se desliza hacia adelante.",
+      "p2": "Cada avance es de 2 m, la anchura de un anillo. Aquí la máquina va a paso de caracol, a 40 mm por minuto: más o menos el ancho de un pulgar cada medio minuto. Un avance dura unos 50 minutos. Luego se paran los cilindros, se para la cabeza y se monta el anillo siguiente.",
+      "p3": "¿Adónde va todo ese empuje? Mira las <strong>flechas de fuerza</strong>. La mayor parte se va solo en sostener el frente. El lodo aprieta sobre 186 m² de terreno, más o menos media cancha de baloncesto, y con la misma fuerza empuja hacia atrás contra la máquina. Los cilindros tienen que aguantarlo. En el punto más profundo, eso supone unos 189 MN. Un meganewton (MN) equivale más o menos al peso de 100 t.",
+      "p4": "A su lado, todo lo demás es poca cosa. El terreno aprieta el escudo, 15,8 m de acero, y lo frena por rozamiento mientras avanza: aquí son unos 27 MN. El corte añade unos 6 MN. En total salen unos 222 MN, el peso de unas 22 600 t, más de cinco veces lo que pesa la máquina. Los cilindros pueden dar hasta unos 266 MN (la cifra publicada es de unas 27 000 t), así que este avance usa el 83 % de su capacidad.",
+      "p5": "El rozamiento y el corte son estimaciones del modelo, igual que la fuerza sobre el frente, que sale de la presión de lodo que él mismo calcula. La máquina se dirige con esos mismos cilindros: si empujan más fuerte por un lado, gira un poco. El túnel real sube y baja suavemente. Una línea de tren como esta no suele subir más de 2 m por cada 100 m. El modelo también sube, pero sin inclinar la máquina."
     },
     "ring": {
-      "title": "A ring every 2 metres",
-      "p1": "The machine never leaves a bare hole behind it. Every 2 m, it stops and builds a whole concrete ring inside its own tail. Each ring is 14.8 m across, and the jacks push on it to make the next 2 m. The factory for Linghang's tunnel was set up to cast 6,999 of them.",
-      "p2": "A ring comes in ten curved pieces called <strong>segments</strong>. The model takes their thickness, 0.65 m, from a similar machine under the same river. That makes each of the nine big pieces about 15 t, as heavy as ten small cars. The <strong>erector</strong>, a turning arm with a suction plate, grips a piece, swings it round to its place and sets it.",
-      "p3": "The machine never lets go, because the slurry in front is always pushing it back. Only the jacks in front of the next gap pull back. The piece goes in, and they press on it before the next ones let go. Then workers bolt the piece to its neighbours and to the ring before it.",
-      "p4": "The last one is the <strong>key piece</strong>, narrow and tapered like a wedge. There is no room to swing it in from the side. Instead, it slides in along the tunnel, between its two neighbours, and locks the ring tight. In the model it slides 1 m in about 10 seconds, played at real speed.",
-      "p5": "The rest of the build plays about 70 times faster. In the model a ring takes about 37 minutes to build, so a push and a build come to about 87 minutes. On its best day, Linghang drove 28 m, 14 rings, about one every 100 minutes with every stop counted. Some big machines save time by building while they keep pushing. Linghang's own pieces have not been published, so their number, size and order here come from similar machines."
+      "title": "Un anillo cada 2 metros",
+      "p1": "La máquina nunca deja a su espalda un agujero desnudo. Cada 2 m se detiene y monta un anillo completo de hormigón dentro de su propia cola. El anillo mide 14,8 m de diámetro, y los cilindros se apoyan en él para avanzar los 2 m siguientes. La fábrica que abastecía el túnel de Linghang se preparó para producir 6999 como este.",
+      "p2": "Cada anillo se forma con diez piezas curvas llamadas <strong>dovelas</strong>. El modelo les da 0,65 m de espesor, el de una máquina parecida que excavó bajo el mismo río. Así, cada una de las nueve dovelas grandes pesa unas 15 t, tanto como diez coches pequeños. El <strong>erector</strong>, un brazo giratorio con una ventosa, agarra una dovela, la lleva hasta su sitio y la encaja.",
+      "p3": "La máquina no se suelta nunca del anillo, porque el lodo de delante la empuja hacia atrás sin parar. Solo se recogen los cilindros que quedan frente al hueco de la siguiente dovela. Cuando la dovela entra, esos cilindros vuelven a apoyarse en ella, y hasta entonces no se sueltan los siguientes. Después, el equipo atornilla la dovela a sus vecinas y al anillo anterior.",
+      "p4": "La última es la <strong>dovela clave</strong>, estrecha y en forma de cuña. No queda sitio para meterla girando desde un lado, así que entra deslizándose a lo largo del túnel, entre sus dos vecinas, y deja el anillo bien trabado. En el modelo recorre 1 m en unos 10 segundos, a velocidad real.",
+      "p5": "El resto del montaje va unas 70 veces más rápido. En el modelo, montar un anillo lleva unos 37 minutos, así que un avance y un montaje suman unos 87 minutos. En su mejor día, Linghang avanzó 28 m, 14 anillos: más o menos uno cada 100 minutos, contando todas las paradas. Algunas máquinas grandes ganan tiempo montando el anillo sin dejar de avanzar y, según se ha informado, Linghang también cuenta con un sistema así. El modelo muestra la forma más sencilla: primero parar, luego montar. Los detalles de las dovelas de Linghang no se han publicado, así que su número, su tamaño y su orden salen aquí de máquinas parecidas."
     },
     "tail": {
-      "title": "Sealing the gap, then the long climb",
-      "p1": "The head cuts a hole 15.4 m across, but the ring is only 14.8 m. That leaves a gap of about 0.3 m all round. At the back of the shield, the <strong>tail seal</strong> closes the space between the steel and the ring. It is made of rows of steel wire brushes, packed with grease, that keep water, sand and grout out of the machine as it slides on.",
-      "p2": "As each ring leaves the tail, <strong>grout</strong>, a runny cement mix, is pumped into the gap behind it. On a similar machine under the same river, about a tenth more goes in than the gap needs. It stiffens soon after, and the ring is bedded in the ground all round.",
-      "p3": "Now let the drive run. One ring after another slides out of the tail: about 431 days pass in 24 seconds. Under the river the machine averaged 13.8 m a day. Pick the long section view to watch the river slide away above it.",
-      "p4": "Near the bank, the machine reaches a shaft by the river, 11.3 km from its start on Chongming Island. It got there on 30 July 2026. For 41 days, crews and the maker's engineers checked its ten main systems, repaired its tools and fitted new tail brushes. Then it set off again for the last 1.9 km, under the streets and a park of Taicang, at about 20 m a day.",
-      "p5": "As it rises, there is less water and ground above it. So the crew sets the slurry pressure lower, and the thrust falls with it. By the end, they are about 2.8 bar and 65 MN. The time-lapse is shortened in another way too. Where the deepest point lies has not been published, so the model puts it 6 km before the end and climbs from there in one long slope. That is why the ring counter ends near 3,000. The real drive needed more than twice as many."
+      "title": "Se sella el hueco y empieza la larga subida",
+      "p1": "La cabeza abre un agujero de 15,4 m de diámetro, pero el anillo solo mide 14,8 m. Queda así un hueco de unos 0,3 m todo alrededor. En la parte trasera del escudo, el <strong>sello de cola</strong> cierra el espacio entre el acero y el anillo. Lo forman varias filas de cepillos de alambre rellenos de grasa, que impiden que el agua, la arena y el mortero se cuelen en la máquina mientras sigue avanzando.",
+      "p2": "A medida que cada anillo sale de la cola, se bombea <strong>mortero</strong>, una mezcla de cemento muy fluida, en el hueco que va quedando detrás. En una máquina parecida que excavó bajo el mismo río, se inyectaba alrededor de una décima parte más de lo que pedía el hueco. Al poco tiempo fragua, y el anillo queda bien asentado en el terreno por todo su contorno.",
+      "p3": "Ahora deja que la excavación siga su curso. Los anillos van saliendo de la cola uno tras otro: pasan unos 431 días en 24 segundos. Bajo el río, la máquina avanzó una media de 13,8 m al día. Elige la vista de corte longitudinal para ver cómo el río se va quedando atrás, por encima de la máquina.",
+      "p4": "Ya cerca de la orilla, a 11,3 km de su punto de partida en la isla de Chongming, la máquina llegó a un pozo junto al río el 30 de julio de 2026. Durante 41 días, los equipos de obra y los ingenieros del fabricante revisaron sus diez sistemas principales, repararon las herramientas y le pusieron cepillos de cola nuevos. Después volvió a arrancar para recorrer los últimos 1,9 km, bajo las calles y un parque de Taicang, a unos 20 m al día.",
+      "p5": "A medida que sube, tiene encima menos agua y menos terreno. Por eso el equipo va bajando la presión del lodo, y el empuje cae con ella. Al final rondan los 2,8 bar y los 65 MN. La cámara rápida, además, acorta el trayecto. No se ha publicado dónde está el punto más profundo, así que el modelo lo sitúa 6 km antes del final y sube desde allí en una sola pendiente larga. Por eso el contador de anillos termina cerca de 3000. En la obra real hicieron falta más del doble."
     },
     "breakthrough": {
-      "title": "Through the wall, into the daylight",
-      "p1": "Twenty metres from the end, the machine slows down. Ahead lies the final shaft: an open concrete pit in Taicang, 1.9 km inland, about the size of a basketball court. In its wall is a brick-red <strong>portal ring</strong>, 15.7 m across. The head is 15.4 m. After 13.2 km underground, it has 15 cm to spare on each side.",
-      "p2": "Many big machines that dig below the groundwater do not arrive in a dry pit. Their shaft is flooded first, or a sealed steel sleeve is bolted to the wall, so that the pressure is balanced on both sides. Otherwise, the moment the head is through, water and sand can rush in around the machine and wash away the ground round the newest rings. The shaft in Taicang was dry and open to the sky.",
-      "p3": "A draft Chinese standard for machines like this, written for road tunnels, lists the steps for a dry arrival. The ground behind the wall is made stronger, and the water in it is pumped down below the opening. Before the head breaks through, the slurry pressure is let down until the chamber holds only ordinary air. The machine stops. A worker goes into the drained chamber and checks the face for running water. Only if there is none does the head start again, slowly and with less push, so that the ground does not fall in large lumps.",
-      "p4": "Whether Taicang followed exactly these steps has not been published, so their timing here is the model's. Now comes the wait. The head turns once every 100 seconds and creeps forward 1 cm a minute. For twenty minutes, nothing moves on the shaft side. Then dust trickles from the top of the ring, on and off, for half an hour. The grey ground inside the ring swells outward. Cracks race across it, and pieces begin to fall.",
-      "p5": "On the morning of 10 December 2026, reporters watched from the shaft, one of them from a platform beside the ring. They saw the head turning slowly as the last layer of mud in the opening fell away. That fall plays here at real speed. Lumps from the top hit the floor in under two seconds, and the rest slumps down in a few more. Out of the dust comes the head, still turning, caked in grey mud.",
-      "p6": "The head needs about 80 more minutes to creep through the opening. Then the 15.8 m main body moves out into the shaft, which reports said would take 7 to 8 hours. How it is moved has not been published, so the model simply slides it out and clears the heap away. Down in the shaft, the machine is taken apart. Daylight falls on a head that set off from Chongming Island 955 days before. Behind it, the tunnel waits for its tracks."
+      "title": "Atravesar el muro y salir a la luz",
+      "p1": "A veinte metros del final, la máquina aminora la marcha. Delante la espera el pozo de llegada, en Taicang, 1,9 km más allá del pozo junto al río: un foso de hormigón a cielo abierto, más o menos del tamaño de una cancha de baloncesto. En su pared hay un <strong>anillo de llegada</strong> de color rojo ladrillo, de 15,7 m de diámetro. La cabeza mide 15,4 m. Después de 13,2 km bajo tierra, le sobran 15 cm por cada lado.",
+      "p2": "Muchas máquinas grandes que excavan por debajo del nivel freático no llegan a un pozo seco. Antes se inunda el pozo, o se atornilla a la pared una camisa de acero estanca, para que la presión quede igualada a los dos lados. Si no, en cuanto la cabeza atraviesa la pared, el agua y la arena pueden entrar a borbotones alrededor de la máquina y arrastrar el terreno que rodea los últimos anillos. El pozo de Taicang estaba seco y a cielo abierto.",
+      "p3": "Un borrador de norma china para máquinas de este tipo, pensado para túneles de carretera, enumera los pasos de una llegada en seco. Se refuerza el terreno que hay detrás de la pared y se bombea el agua que contiene hasta dejar su nivel por debajo de la abertura. Antes de que la cabeza salga al pozo, se va bajando la presión del lodo hasta que en la cámara solo queda aire normal y corriente. La máquina se detiene. Alguien del equipo entra en la cámara vacía y comprueba que no brote agua del frente. Solo si no brota nada vuelve a arrancar la cabeza, despacio y con menos empuje, para que el terreno no caiga en grandes bloques.",
+      "p4": "No se ha publicado si en Taicang se siguieron exactamente estos pasos, así que los tiempos que ves son los del modelo. Ahora toca esperar. La cabeza da una vuelta cada 100 segundos y avanza 1 cm por minuto. Durante veinte minutos, en el lado del pozo no se mueve nada. Luego empieza a caer polvo de lo alto del anillo, a ratos, durante media hora. La tierra gris que llena el anillo se abomba hacia afuera. De golpe, la cruzan unas grietas. Empiezan a caer terrones.",
+      "p5": "La mañana del 10 de diciembre de 2026, varios periodistas siguieron la escena desde el pozo, uno de ellos desde una plataforma junto al anillo. Vieron girar despacio la cabeza mientras se desprendía la última capa de barro que tapaba la abertura. Aquí, esa caída va a velocidad real. Los terrones de arriba llegan al suelo en menos de dos segundos, y el resto se desploma en unos pocos más. Entre el polvo asoma la cabeza, girando todavía, cubierta de barro gris.",
+      "p6": "La cabeza aún tarda unos 80 minutos en terminar de cruzar la abertura, poco a poco. Después, el cuerpo principal, de 15,8 m, sale al pozo, algo que, según se informó, llevaría entre 7 y 8 horas. No se ha publicado cómo se mueve, así que el modelo simplemente lo desliza hacia afuera y retira el montón de tierra. Allí abajo, en el pozo, se desmonta la máquina. La luz del día cae sobre una cabeza que salió de la isla de Chongming 955 días antes. Detrás, el túnel espera sus vías."
     }
   },
   "chapters": {
     "cutterhead": {
-      "speed": "Head speed",
-      "rim": "Speed at the rim",
-      "diameter": "Across the head",
-      "diameterValue": "15.4 m",
-      "tools": "Cutting tools",
-      "toolsValue": "more than 300",
-      "turn": "One turn",
-      "turnValue": "about once every 33 s"
+      "speed": "Velocidad de giro",
+      "rim": "Velocidad en el borde",
+      "diameter": "Diámetro de la cabeza",
+      "diameterValue": "15,4 m",
+      "tools": "Herramientas de corte",
+      "toolsValue": "más de 300",
+      "turn": "Una vuelta",
+      "turnValue": "unos 33 s"
     },
     "pressure": {
-      "setting": "Set the slurry pressure",
-      "water": "Water at the face",
-      "face": "Slurry at the face",
-      "state": "The face",
-      "depth": "Depth below the surface",
-      "deepest": "Water at the deepest point",
-      "deepestValue": "about 9 bar (0.9 MPa), 89 m down",
-      "fingernail": "On a fingernail",
-      "fingernailValue": "nearly 9 kg",
-      "rule": "The window, by German guidelines",
-      "ruleValue": "at least 1.05 × water + 1.5 × ground, below 90 percent of the weight above"
+      "setting": "Ajusta la presión del lodo",
+      "water": "Agua en el frente",
+      "face": "Lodo en el frente",
+      "state": "El frente",
+      "depth": "Profundidad bajo la superficie",
+      "deepest": "Agua en el punto más profundo",
+      "deepestValue": "unos 9 bar (0,9 MPa), a 89 m",
+      "fingernail": "Sobre una uña",
+      "fingernailValue": "casi 9 kg",
+      "rule": "El rango, según las directrices alemanas",
+      "ruleValue": "al menos 1,05 × agua + 1,5 × terreno, y por debajo del 90 % del peso que hay encima"
     },
     "push": {
-      "face": "Holding the face",
-      "friction": "Ground rubbing on the shield",
-      "cutting": "Cutting",
-      "total": "Total thrust",
-      "tonnes": "As a weight",
-      "jacks": "Jacks",
-      "jacksValue": "56, in 28 pairs",
-      "max": "Most the jacks can give",
-      "maxValue": "about 27,000 t (reported)",
-      "stroke": "One push",
-      "strokeValue": "2 m, about 50 minutes here"
+      "face": "Sostén del frente",
+      "friction": "Rozamiento del escudo",
+      "cutting": "Corte",
+      "total": "Empuje total",
+      "tonnes": "Peso equivalente",
+      "jacks": "Cilindros de empuje",
+      "jacksValue": "56, en 28 parejas",
+      "max": "Empuje máximo de los cilindros",
+      "maxValue": "unas 27 000 t (dato publicado)",
+      "stroke": "Un avance",
+      "strokeValue": "2 m, unos 50 minutos aquí"
     },
     "ring": {
-      "pieces": "Pieces in place",
-      "cycle": "Push and build, one ring",
-      "size": "Ring size",
-      "sizeValue": "14.8 m across, 2 m wide",
-      "kind": "Pieces",
-      "kindValue": "10, most of about 15 t (similar machine)",
-      "made": "Rings planned by the factory",
-      "madeValue": "6,999"
+      "pieces": "En su sitio",
+      "cycle": "Un avance y un montaje",
+      "size": "Tamaño del anillo",
+      "sizeValue": "14,8 m de diámetro, 2 m de ancho",
+      "kind": "Dovelas",
+      "kindValue": "10, casi todas de unas 15 t (máquina parecida)",
+      "made": "Anillos previstos por la fábrica",
+      "madeValue": "6999"
     },
     "tail": {
-      "rings": "Rings built",
-      "depth": "Depth below the surface",
-      "pace": "Advance",
-      "brushes": "Tail seal",
-      "brushesValue": "3 rows of wire brushes with grease (similar machine)",
-      "gap": "Gap round the ring",
-      "gapValue": "about 0.3 m",
-      "grout": "Grout",
-      "groutValue": "about 110 percent of the gap (similar machine)"
+      "rings": "Anillos montados",
+      "depth": "Profundidad bajo la superficie",
+      "pace": "Avance",
+      "brushes": "Sello de cola",
+      "brushesValue": "3 filas de cepillos de alambre con grasa (máquina parecida)",
+      "gap": "Hueco alrededor del anillo",
+      "gapValue": "unos 0,3 m",
+      "grout": "Mortero",
+      "groutValue": "alrededor del 110 % del hueco (máquina parecida)"
     },
     "breakthrough": {
-      "distance": "To the shaft",
-      "speed": "Advance",
-      "thrust": "Thrust",
-      "portal": "Portal ring",
-      "portalValue": "15.7 m across, for a 15.4 m head",
-      "drive": "Whole drive",
-      "driveValue": "13.2 km: 11.3 under the river, 1.9 under land",
-      "date": "Breakthrough",
-      "dateValue": "10 December 2026",
-      "out": "Pushing the body out",
-      "outValue": "7 to 8 hours"
+      "distance": "Hasta el pozo",
+      "speed": "Avance",
+      "thrust": "Empuje",
+      "portal": "Anillo de llegada",
+      "portalValue": "15,7 m de diámetro, para una cabeza de 15,4 m",
+      "drive": "Recorrido total",
+      "driveValue": "13,2 km (11,3 bajo el río y 1,9 bajo tierra firme)",
+      "date": "Salida al pozo",
+      "dateValue": "10 de diciembre de 2026",
+      "out": "Sacar el cuerpo al pozo",
+      "outValue": "entre 7 y 8 horas"
     }
   },
   "parts": {
-    "cutterhead": "Cutterhead",
-    "cutters": "Cutting tools",
-    "slurryChamber": "Slurry chamber",
-    "airCushion": "Air cushion",
-    "mainDrive": "Main drive",
-    "shield": "Shield",
-    "jacks": "Jacks",
+    "cutterhead": "Rueda de corte",
+    "cutters": "Herramientas de corte",
+    "slurryChamber": "Cámara de lodo",
+    "airCushion": "Colchón de aire",
+    "mainDrive": "Motores de la rueda",
+    "shield": "Escudo",
+    "jacks": "Cilindros",
     "erector": "Erector",
-    "ring": "Ring",
-    "keySegment": "Key piece",
-    "tailSeal": "Tail seal",
-    "grout": "Grout",
-    "slurryPipes": "Slurry pipes",
-    "gantries": "Gantries",
-    "river": "River",
-    "ground": "Ground",
-    "portal": "Portal ring",
-    "shaft": "Shaft",
-    "forceArrows": "Forces"
+    "ring": "Anillo",
+    "keySegment": "Dovela clave",
+    "tailSeal": "Sello de cola",
+    "grout": "Mortero",
+    "slurryPipes": "Tuberías de lodo",
+    "gantries": "Remolques",
+    "river": "Río",
+    "ground": "Terreno",
+    "portal": "Anillo de llegada",
+    "shaft": "Pozo",
+    "forceArrows": "Fuerzas"
   }
 }
