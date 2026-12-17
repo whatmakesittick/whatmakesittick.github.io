@@ -12,6 +12,7 @@ import {
   COLUMN_SHAPE,
   COMPONENT_SHAPE,
   DASH_M,
+  NEAR_SIDE_M,
   NODE,
   PUSH_HIDE_TILT_DEG,
   PUSH_M_PER_WEIGHT,
@@ -27,7 +28,7 @@ import type { EffectsPalette } from './palette';
 const UP = new Vector3(0, 1, 0);
 const DOWN = new Vector3(0, -1, 0);
 const FORWARD = new Vector3(1, 0, 0);
-const MIN_COMPONENT_M = 0.12;
+const COMPONENT_FADE_M = { from: 0.04, to: 0.16 } as const;
 const MIN_SHORTFALL = 0.004;
 
 interface PadForces extends ForceReading {
@@ -91,43 +92,46 @@ export class ForceArrows {
     viewport: ViewportUniform,
     palette: EffectsPalette,
   ) {
-    const arrow = (shape = COLUMN_SHAPE, head = true, dash = 0, hatch = 0) =>
+    const arrow = (shape = COLUMN_SHAPE, head = true, dash = 0, hatch = 0, near = NEAR_SIDE_M) =>
       new ArrowSprite(context, geometry, viewport, {
         shape,
         head,
         dash,
         hatch,
+        near,
         renderOrder: RENDER_ORDER.arrows,
       });
     this.column = arrow();
     this.shortfall = arrow(SHORTFALL_SHAPE, false, 0, DASH_M.shortfall);
     this.weight = arrow();
-    this.push = arrow(PUSH_SHAPE);
-    this.pushUp = arrow(COMPONENT_SHAPE, true, DASH_M.component);
-    this.pushForward = arrow(COMPONENT_SHAPE, true, DASH_M.component);
+    this.push = arrow(PUSH_SHAPE, true, 0, 0, 0);
+    this.pushUp = arrow(COMPONENT_SHAPE, true, DASH_M.component, 0, 0);
+    this.pushForward = arrow(COMPONENT_SHAPE, true, DASH_M.component, 0, 0);
     this.ring = new RingSprite(context, geometry, viewport, {
       radius: [RING.radiusX, RING.radiusY],
       thicknessPx: RING.thicknessPx,
       minPx: RING.minPx,
       renderOrders: [RENDER_ORDER.ringBack, RENDER_ORDER.ringFront],
+      near: NEAR_SIDE_M,
     });
     this.node = new RingSprite(context, geometry, viewport, {
       radius: [NODE.radius, NODE.radius],
       thicknessPx: NODE.thicknessPx,
       minPx: NODE.minPx,
       renderOrders: [RENDER_ORDER.centre],
+      near: NEAR_SIDE_M,
     });
     this.node.place(this.base, UP);
     this.anchor.position.copy(this.lift).addScaledVector(UP, RING_HEIGHT_M);
     this.group.add(
       ...this.ring.meshes,
       ...this.node.meshes,
-      this.column.mesh,
-      this.shortfall.mesh,
-      this.weight.mesh,
-      this.push.mesh,
-      this.pushUp.mesh,
-      this.pushForward.mesh,
+      ...this.column.meshes,
+      ...this.shortfall.meshes,
+      ...this.weight.meshes,
+      ...this.push.meshes,
+      ...this.pushUp.meshes,
+      ...this.pushForward.meshes,
       this.anchor,
     );
     this.palette = palette;
@@ -178,8 +182,9 @@ export class ForceArrows {
     this.point.set(hx, hy, hz);
     this.direction.set(layout.direction[0], layout.direction[1], 0);
     this.push.place(this.point, this.direction, layout.length, layout.opacity);
-    const split = layout.up > MIN_COMPONENT_M && layout.forward > MIN_COMPONENT_M;
-    const opacity = split ? layout.opacity : 0;
+    const smaller = Math.min(layout.up, layout.forward);
+    const opacity =
+      layout.opacity * smoothstep(smaller, COMPONENT_FADE_M.from, COMPONENT_FADE_M.to);
     this.pushUp.place(this.point, UP, layout.up, opacity);
     this.point.addScaledVector(UP, layout.up);
     this.pushForward.place(this.point, FORWARD, layout.forward, opacity);

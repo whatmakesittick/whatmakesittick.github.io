@@ -1,7 +1,8 @@
 import { FORCE_M_PER_WEIGHT } from '../../../model/forces';
 import { TIP_POD } from '../../../model/layout';
 
-export const COLUMN_BASE: readonly [number, number, number] = [4.1, 0, 0];
+export const COLUMN_BASE: readonly [number, number, number] = [0, 0, 0];
+export const NEAR_SIDE_M = 0.78;
 export const RING_HEIGHT_M = FORCE_M_PER_WEIGHT;
 export const PUSH_M_PER_WEIGHT = 2;
 export const PUSH_HIDE_TILT_DEG = { full: 82, gone: 88 } as const;
@@ -16,10 +17,10 @@ export interface ArrowShape {
 }
 
 export const COLUMN_SHAPE: ArrowShape = {
-  shaftHalf: 0.21,
-  headHalf: 0.48,
-  headLength: 0.64,
-  minPx: 6.5,
+  shaftHalf: 0.17,
+  headHalf: 0.4,
+  headLength: 0.56,
+  minPx: 5.5,
 };
 export const SHORTFALL_SHAPE: ArrowShape = {
   shaftHalf: 0.34,
@@ -43,12 +44,13 @@ export const COMPONENT_SHAPE: ArrowShape = {
 export const NODE = { radius: 0.17, minPx: 5, gapM: 0.3, thicknessPx: 4.5 } as const;
 export const RING = { radiusX: 0.78, radiusY: 0.22, thicknessPx: 6, minPx: 17 } as const;
 export const DASH_M = { shortfall: 0.24, component: 0.22 } as const;
-export const ARROW_LOOK = { outlinePx: 1.6, padPx: 10, glowPx: 4 } as const;
+export const ARROW_LOOK = { outlinePx: 1.6, padPx: 10, glowPx: 3, xray: 0.42 } as const;
 
 export const RENDER_ORDER = {
   shadow: 1,
   downwash: 2,
   streams: 3,
+  xray: 19,
   ringBack: 20,
   arrows: 21,
   ringFront: 22,

@@ -10,6 +10,7 @@ import type { EffectsPalette } from './palette';
 const NO_SPLIT = -1;
 const HIDDEN_LENGTH = 1e-3;
 const WHOLE_RING = -1;
+const SOLID = 1;
 
 export type ViewportUniform = IUniform<Vector2>;
 type Uniforms = Record<string, IUniform>;
@@ -28,9 +29,16 @@ export function quadGeometry(context: PartContext): PlaneGeometry {
   return context.tracker.track(new PlaneGeometry(1, 1));
 }
 
-function overlayUniforms(viewport: ViewportUniform, minPx: number, extra: Uniforms): Uniforms {
+function overlayUniforms(
+  viewport: ViewportUniform,
+  minPx: number,
+  near: number,
+  extra: Uniforms,
+): Uniforms {
   return {
     uViewport: viewport,
+    uNear: { value: near },
+    uXray: { value: SOLID },
     uOrigin: { value: new Vector3() },
     uDir: { value: new Vector3(0, 1, 0) },
     uMinPx: { value: minPx },
@@ -51,6 +59,7 @@ function overlayMesh(
   uniforms: Uniforms,
   shaders: readonly [string, string],
   renderOrder: number,
+  depthTest = false,
 ): Mesh {
   const [vertexShader, fragmentShader] = shaders;
   const material = owned(
@@ -61,7 +70,7 @@ function overlayMesh(
       vertexShader,
       fragmentShader,
       transparent: true,
-      depthTest: false,
+      depthTest,
       depthWrite: false,
     }),
   );
@@ -83,19 +92,20 @@ export interface ArrowOptions {
   readonly dash: number;
   readonly hatch: number;
   readonly renderOrder: number;
+  readonly near: number;
 }
 
 export class ArrowSprite {
-  readonly mesh: Mesh;
+  readonly meshes: readonly Mesh[];
   private readonly uniforms: Uniforms;
 
   constructor(
     context: PartContext,
     geometry: BufferGeometry,
     viewport: ViewportUniform,
-    { shape, head, dash, hatch, renderOrder }: ArrowOptions,
+    { shape, head, dash, hatch, renderOrder, near }: ArrowOptions,
   ) {
-    this.uniforms = overlayUniforms(viewport, shape.minPx, {
+    this.uniforms = overlayUniforms(viewport, shape.minPx, near, {
       uLength: { value: 1 },
       uShape: {
         value: new Vector4(shape.shaftHalf, shape.headHalf, shape.headLength, head ? 1 : 0),
@@ -107,12 +117,29 @@ export class ArrowSprite {
       uHatch: { value: hatch },
     });
     const shaders = [ARROW_VERTEX, ARROW_FRAGMENT] as const;
-    this.mesh = overlayMesh(context, geometry, viewport, this.uniforms, shaders, renderOrder);
+    const solid = overlayMesh(
+      context,
+      geometry,
+      viewport,
+      this.uniforms,
+      shaders,
+      renderOrder,
+      near > 0,
+    );
+    if (near <= 0) {
+      this.meshes = [solid];
+      return;
+    }
+    const seen = { ...this.uniforms, uXray: { value: ARROW_LOOK.xray } };
+    const xray = overlayMesh(context, geometry, viewport, seen, shaders, renderOrder - 1);
+    this.meshes = [xray, solid];
   }
 
   place(origin: Vector3, direction: Vector3, length: number, opacity = 1): void {
     const shown = length > HIDDEN_LENGTH && opacity > 0;
-    this.mesh.visible = shown;
+    this.meshes.forEach((mesh) => {
+      mesh.visible = shown;
+    });
     if (!shown) return;
     this.uniforms.uOrigin.value.copy(origin);
     this.uniforms.uDir.value.copy(direction);
@@ -136,21 +163,24 @@ export interface RingOptions {
   readonly thicknessPx: number;
   readonly minPx: number;
   readonly renderOrders: readonly number[];
+  readonly near: number;
 }
 
 export class RingSprite {
   readonly meshes: readonly Mesh[];
   private readonly uniforms: readonly Uniforms[];
+  private readonly thicknessPx: number;
 
   constructor(
     context: PartContext,
     geometry: BufferGeometry,
     viewport: ViewportUniform,
-    { radius, thicknessPx, minPx, renderOrders }: RingOptions,
+    { radius, thicknessPx, minPx, renderOrders, near }: RingOptions,
   ) {
+    this.thicknessPx = thicknessPx;
     const whole = renderOrders.length === 1;
     this.uniforms = renderOrders.map((_, front) =>
-      overlayUniforms(viewport, minPx, {
+      overlayUniforms(viewport, minPx, near, {
         uRadius: { value: new Vector2(...radius) },
         uColor: { value: new Color() },
         uThicknessPx: { value: thicknessPx },
@@ -173,6 +203,7 @@ export class RingSprite {
   style(palette: EffectsPalette): void {
     this.uniforms.forEach((uniforms) => {
       uniforms.uColor.value.copy(palette.weight);
+      uniforms.uThicknessPx.value = this.thicknessPx * palette.ringScale;
       styleOutline(uniforms, palette);
     });
   }

@@ -1,5 +1,10 @@
 const BILLBOARD = /* glsl */ `
 uniform vec2 uViewport;
+uniform float uNear;
+vec3 nearSide(vec3 local) {
+  vec3 world = (modelMatrix * vec4(local, 1.0)).xyz;
+  return local + vec3(0.0, 0.0, uNear * clamp((cameraPosition.z - world.z) * 0.5, -1.0, 1.0));
+}
 float metresPerPixel(vec3 viewPoint) {
   return 2.0 * max(-viewPoint.z, 0.01) / (projectionMatrix[1][1] * max(uViewport.y, 1.0));
 }
@@ -23,14 +28,14 @@ varying vec4 vShape;
 varying float vLength;
 ${BILLBOARD}
 void main() {
-  vec3 origin = (modelViewMatrix * vec4(uOrigin, 1.0)).xyz;
+  vec3 origin = (modelViewMatrix * vec4(nearSide(uOrigin), 1.0)).xyz;
   vec3 direction = normalize((modelViewMatrix * vec4(uDir, 0.0)).xyz);
   vec3 middle = origin + direction * (0.5 * uLength);
   vec3 side = sideOf(direction, middle);
   float mpp = metresPerPixel(middle);
   float grow = max(1.0, uMinPx * mpp / uShape.x);
   vec4 shape = vec4(uShape.xyz * grow, uShape.w);
-  shape.z = min(shape.z, uLength * 0.55);
+  shape.yz *= min(1.0, uLength * 0.55 / max(shape.z, 1e-4));
   float pad = uPadPx * mpp;
   float halfWidth = max(shape.x, shape.y * shape.w) + pad;
   float along = mix(-pad, uLength + pad, position.y + 0.5);
@@ -51,6 +56,8 @@ uniform vec4 uOutline;
 uniform float uOutlinePx;
 uniform float uGlow;
 uniform float uGlowPx;
+uniform float uPadPx;
+uniform float uXray;
 uniform float uDash;
 uniform float uHatch;
 uniform float uOpacity;
@@ -87,7 +94,7 @@ void main() {
   float inner = smoothstep(-uOutlinePx + 0.6, -uOutlinePx - 0.6, px);
   vec3 color = mix(uOutline.rgb, fill, inner);
   float alpha = body * mix(uOutline.a, 1.0, inner);
-  float glow = uGlow * exp(-max(px, 0.0) / uGlowPx) * (1.0 - body);
+  float glow = uGlow * exp(-max(px, 0.0) / uGlowPx) * (1.0 - body) * smoothstep(uPadPx, 0.45 * uPadPx, px);
   if (uHatch > 0.0) {
     float stripe = fract((vLocal.y + vLocal.x) / uHatch);
     float band = smoothstep(0.0, 0.08, stripe) * smoothstep(0.58, 0.5, stripe);
@@ -104,7 +111,7 @@ void main() {
   float total = alpha + glow * (1.0 - alpha);
   if (total < 0.003) discard;
   vec3 mixed = (color * alpha + base * glow * (1.0 - alpha)) / total;
-  gl_FragColor = vec4(mixed, total * uOpacity);
+  gl_FragColor = vec4(mixed, total * uOpacity * uXray);
   #include <colorspace_fragment>
 }
 `;
@@ -120,7 +127,7 @@ varying float vMpp;
 varying vec2 vRadius;
 ${BILLBOARD}
 void main() {
-  vec3 centre = (modelViewMatrix * vec4(uOrigin, 1.0)).xyz;
+  vec3 centre = (modelViewMatrix * vec4(nearSide(uOrigin), 1.0)).xyz;
   vec3 up = normalize((modelViewMatrix * vec4(uDir, 0.0)).xyz);
   vec3 side = sideOf(up, centre);
   vec3 lift = normalize(cross(normalize(-centre), side));
@@ -142,6 +149,8 @@ uniform float uThicknessPx;
 uniform float uOutlinePx;
 uniform float uGlow;
 uniform float uGlowPx;
+uniform float uPadPx;
+uniform float uXray;
 uniform float uFront;
 uniform float uOpacity;
 varying vec2 vLocal;
@@ -157,11 +166,11 @@ void main() {
   float inner = smoothstep(-uOutlinePx + 0.6, -uOutlinePx - 0.6, distancePx);
   vec3 color = mix(uOutline.rgb, uColor, inner);
   float alpha = body * mix(uOutline.a, 1.0, inner);
-  float glow = uGlow * exp(-max(distancePx, 0.0) / uGlowPx) * (1.0 - body);
+  float glow = uGlow * exp(-max(distancePx, 0.0) / uGlowPx) * (1.0 - body) * smoothstep(uPadPx, 0.45 * uPadPx, distancePx);
   float total = alpha + glow * (1.0 - alpha);
   if (total < 0.003) discard;
   vec3 mixed = (color * alpha + uColor * glow * (1.0 - alpha)) / total;
-  gl_FragColor = vec4(mixed, total * uOpacity);
+  gl_FragColor = vec4(mixed, total * uOpacity * uXray);
   #include <colorspace_fragment>
 }
 `;
