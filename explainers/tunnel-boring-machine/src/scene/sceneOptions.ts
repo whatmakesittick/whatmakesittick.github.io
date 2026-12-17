@@ -4,10 +4,10 @@ import type { PartId } from '../ids';
 import { THEME } from '../theme';
 
 const CAMERA = {
-  near: 0.5,
-  far: 5000,
+  near: 0.25,
+  far: 4000,
   fov: 40,
-  maxPolarAngle: 0.62 * Math.PI,
+  maxPolarAngle: 0.75 * Math.PI,
   minDistance: 2.5,
   maxDistance: 700,
   floorMargin: 0.3,

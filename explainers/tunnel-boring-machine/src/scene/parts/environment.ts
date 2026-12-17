@@ -36,6 +36,8 @@ const BANDS: Readonly<Record<Scheme, readonly string[]>> = {
   light: [THEME.sky, THEME.fill, THEME.mud],
 };
 
+const SPOT_ALPHA: Readonly<Record<Scheme, number>> = { dark: 1, light: 0.35 };
+
 function paintBands(context: CanvasRenderingContext2D): void {
   const [top, horizon, bottom] = BANDS[activeScheme()];
   const fill = context.createLinearGradient(0, 0, 0, SIZE.height);
@@ -64,6 +66,7 @@ export function tunnelEnvironment(tracker: ResourceTracker): Texture {
   const context = canvas.getContext('2d');
   if (context) {
     paintBands(context);
+    context.globalAlpha = SPOT_ALPHA[activeScheme()];
     LAMP_SPOTS.forEach((spot) => paintLamp(context, spot));
   }
   const texture = tracker.track(new CanvasTexture(canvas));

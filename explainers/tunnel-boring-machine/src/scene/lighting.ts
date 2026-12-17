@@ -20,9 +20,9 @@ const RIM_DIRECTION: Point = [-0.5, 0.6, -0.6];
 
 export const UNDERGROUND_LOOKS: Readonly<Record<Scheme, Record<LightName, LightSetting>>> = {
   dark: {
-    key: { color: '#c3d2e4', intensity: 1.4, direction: KEY_DIRECTION },
-    fill: { color: '#8a9ab0', intensity: 0.5, direction: FILL_DIRECTION },
-    rim: { color: '#ffd2a0', intensity: 0.5, direction: RIM_DIRECTION },
+    key: { color: '#d3dbe5', intensity: 0.85, direction: KEY_DIRECTION },
+    fill: { color: '#8a9ab0', intensity: 0.35, direction: FILL_DIRECTION },
+    rim: { color: '#ffd2a0', intensity: 0.4, direction: RIM_DIRECTION },
   },
   light: {
     key: { color: '#eef3f8', intensity: 2, direction: KEY_DIRECTION },
