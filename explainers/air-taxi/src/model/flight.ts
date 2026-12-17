@@ -2,7 +2,16 @@ import type { FlightReading, MomentId, PropellerSetId } from '../ids';
 import { STATION_IDS } from '../ids';
 import { earlyTiltAt } from './earlyTilt';
 import { propellerPush, wingShareAt } from './forces';
-import { CYCLE_SECONDS, clockAt, distanceAt, motionAt, phaseAt, timeLapseAt } from './motion';
+import {
+  CYCLE_SECONDS,
+  LANDING_RPM,
+  SPIN_UP_RPM,
+  clockAt,
+  distanceAt,
+  motionAt,
+  phaseAt,
+  timeLapseAt,
+} from './motion';
 import { deckAt, worldX } from './route';
 import { CG_ABOVE_WHEELS_M, KMH_PER_KNOT } from './scale';
 import { FEATHERED_PITCH_DEG, THRUST_SHARES, isStopped, rpmForShare, yawTrimFor } from './thrust';
@@ -19,6 +28,12 @@ export const MOMENTS: Readonly<Record<MomentId, number>> = {
   hoverAgain: 159,
   touchdown: 164,
 };
+
+export function airborneShare(phase: number): number {
+  if (phase >= MOMENTS.liftOff && phase <= MOMENTS.touchdown) return 1;
+  const liftRpm = phase < MOMENTS.liftOff ? SPIN_UP_RPM : LANDING_RPM;
+  return Math.min(1, (motionAt(phase).rpm / liftRpm) ** 2);
+}
 
 export function flightAt(
   phase: number,
@@ -39,8 +54,11 @@ export function flightAt(
     advanceDeg: earlyTiltDeg,
   });
   const changed = early.tiltEffective !== motion.tilt;
-  const up = changed ? early.up : normal.up;
-  const forward = changed ? early.forward : normal.forward;
+  const lifted = airborneShare(clamped);
+  const up = (changed ? early.up : normal.up) * lifted;
+  const forward = (changed ? early.forward : normal.forward) * lifted;
+  const ground = (1 - wing) * (1 - lifted);
+  const heldUp = Math.min(1, wing + up + ground);
   const shares = THRUST_SHARES[propellers];
   const height = motion.height - early.sink;
   return {
@@ -69,11 +87,12 @@ export function flightAt(
     forces: {
       weight: 1,
       wing,
+      ground,
       propUp: up,
       propForward: forward,
       propTotal: Math.hypot(up, forward),
-      heldUp: Math.min(1, wing + up),
-      shortfall: 1 - Math.min(1, wing + up),
+      heldUp,
+      shortfall: 1 - heldUp,
     },
   };
 }

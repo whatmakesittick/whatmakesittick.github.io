@@ -1,13 +1,11 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { toRadians } from '@core/math';
-import { CYCLE_SECONDS, MOMENTS, flightAt } from '../model';
+import { CYCLE_SECONDS, MOMENTS, airborneShare, flightAt } from '../model';
 import { formatMetres, formatRpm, formatTilt, roundRpm } from './format';
 import {
-  airborneShare,
   hasStopped,
   heaviestPropeller,
   propellerLoads,
-  propellersCarry,
   pushSplit,
   tipSpeedKmh,
   workingCount,
@@ -59,13 +57,13 @@ describe('air taxi reading helpers', () => {
 
   it('finds the heaviest propeller of the four and its load', () => {
     const four = flightAt(PAD_S, 'twoStopped', 0);
-    const heaviest = heaviestPropeller(four, propellersCarry(four, PAD_S));
+    const heaviest = heaviestPropeller(four, four.forces.propUp);
     expect(heaviest.index).toBe(LEFT_TAIL);
     expect(heaviest.load).toBeCloseTo(Math.max(...four.shares), 9);
     expect(heaviest.rpm).toBe(four.rpm[LEFT_TAIL]);
     const onWing = flightAt(ON_WING_S, 'twoStopped', 0);
-    expect(heaviestPropeller(onWing, propellersCarry(onWing, ON_WING_S)).load).toBe(0);
-    const loads = propellerLoads(four, propellersCarry(four, PAD_S));
+    expect(heaviestPropeller(onWing, onWing.forces.propUp).load).toBe(0);
+    const loads = propellerLoads(four, four.forces.propUp);
     expect(loads.reduce((sum, load) => sum + load, 0)).toBeCloseTo(1, 9);
   });
 
@@ -75,6 +73,6 @@ describe('air taxi reading helpers', () => {
     expect(airborneShare(MOMENTS.liftOff)).toBe(1);
     expect(airborneShare(MOMENTS.touchdown)).toBe(1);
     expect(airborneShare(CYCLE_SECONDS)).toBeLessThan(0.05);
-    expect(propellersCarry(flightAt(0, 'allSix', 0), 0)).toBe(0);
+    expect(flightAt(0, 'allSix', 0).forces.propUp).toBe(0);
   });
 });

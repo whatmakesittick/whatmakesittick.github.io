@@ -16,7 +16,7 @@ import {
   formatPercentOfWeight,
   formatRpm,
 } from './format';
-import { heaviestPropeller, propellersCarry, pushSplit, tipSpeedKmh, workingRpm } from './reading';
+import { heaviestPropeller, pushSplit, tipSpeedKmh, workingRpm } from './reading';
 import type { PropellerLoad } from './reading';
 import { heightText, rpmText, speedText, tiltText, wingShareText } from './readouts';
 
@@ -97,7 +97,7 @@ function mountBack(root: Document, store: AirTaxiStore): Disposer {
 
 function heaviest(state: AirTaxiStoreState): PropellerLoad {
   const reading = flight(state);
-  return heaviestPropeller(reading, propellersCarry(reading, state.phase));
+  return heaviestPropeller(reading, reading.forces.propUp);
 }
 
 function mountFailure(root: Document, store: AirTaxiStore): Disposer {

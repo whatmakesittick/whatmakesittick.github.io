@@ -2,14 +2,9 @@ import { FULL_TURN } from '@core/math';
 import type { FlightReading } from '../ids';
 import {
   KMH_PER_KNOT,
-  LANDING_RPM,
-  LIFT_OFF_S,
   METRES_PER_SECOND_PER_KNOT,
   PROPELLER_RADIUS_M,
   SECONDS_PER_MINUTE,
-  SPIN_UP_RPM,
-  TOUCHDOWN_S,
-  motionAt,
 } from '../model';
 
 export interface PushSplit {
@@ -48,16 +43,6 @@ export function tipSpeedKmh(rpm: number): number {
 export function pushSplit({ forces }: FlightReading): PushSplit {
   if (forces.propTotal <= 0) return NO_PUSH;
   return { up: forces.propUp / forces.propTotal, forward: forces.propForward / forces.propTotal };
-}
-
-export function airborneShare(phase: number): number {
-  if (phase >= LIFT_OFF_S && phase <= TOUCHDOWN_S) return 1;
-  const liftRpm = phase < LIFT_OFF_S ? SPIN_UP_RPM : LANDING_RPM;
-  return Math.min(1, (motionAt(phase).rpm / liftRpm) ** 2);
-}
-
-export function propellersCarry({ forces }: FlightReading, phase: number): number {
-  return forces.propUp * airborneShare(phase);
 }
 
 export function propellerLoads({ shares }: FlightReading, carry: number): number[] {

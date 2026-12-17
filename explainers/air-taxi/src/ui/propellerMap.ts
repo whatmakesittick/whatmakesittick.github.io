@@ -24,7 +24,7 @@ import {
   wingPath,
 } from './propellerPlan';
 import type { DiscSpot } from './propellerPlan';
-import { propellerLoads, propellersCarry, workingCount } from './reading';
+import { propellerLoads, workingCount } from './reading';
 import { createRingSpin } from './ringSpin';
 
 interface DiscMark {
@@ -132,7 +132,7 @@ export function mapLabel(state: AirTaxiStoreState): string {
   const reading = liveReading(state);
   return t('gauge.propellerMapLabel', {
     working: formatNumber(workingCount(reading)),
-    up: formatNumber(percentOf(propellersCarry(reading, state.phase))),
+    up: formatNumber(percentOf(reading.forces.propUp)),
   });
 }
 
@@ -152,7 +152,7 @@ export function mountPropellerMap(gauge: HTMLElement, store: AirTaxiStore): Disp
   return disposeAll([
     watchShallow(store, readingSource, (source) => {
       const reading = readingOf(source);
-      showFlight(discs, wingLift, reading, propellersCarry(reading, source[0]));
+      showFlight(discs, wingLift, reading, reading.forces.propUp);
       spin.setRates(reading.rpm);
     }),
     watch(

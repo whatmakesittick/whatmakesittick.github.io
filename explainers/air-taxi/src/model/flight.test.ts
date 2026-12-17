@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { flightAt } from './flight';
+import { MOMENTS, flightAt } from './flight';
 import { CRUISE_END_S, CRUISE_START_S, CYCLE_SECONDS } from './motion';
 import {
   CRUISE_WORLD_LENGTH_M,
@@ -15,10 +15,10 @@ import { EARLY_TILT_MAX_DEG, SINK_MAX_M } from './earlyTilt';
 const STEP = 0.05;
 
 describe('flightAt', () => {
-  it('lets the two lifts add up to the weight in normal flight', () => {
+  it('lets the two lifts and the pad add up to the weight in normal flight', () => {
     for (let phase = 0; phase <= CYCLE_SECONDS; phase += 0.5) {
       const { forces } = flightAt(phase, 'allSix', 0);
-      expect(forces.wing + forces.propUp).toBeCloseTo(1, 9);
+      expect(forces.wing + forces.propUp + forces.ground).toBeCloseTo(1, 9);
       expect(forces.shortfall).toBeCloseTo(0, 9);
     }
   });
@@ -96,5 +96,17 @@ describe('route', () => {
     expect(deckAt(0)).toBe(DECK_VDX_M);
     expect(deckAt(CYCLE_SECONDS)).toBe(DECK_VMR_M);
     expect(flightAt(0, 'allSix', 0).worldY).toBeCloseTo(DECK_VDX_M + 1.2, 6);
+  });
+});
+
+describe('the pad under the aircraft', () => {
+  it('carries what the propellers do not lift yet, with no shortfall', () => {
+    [0, MOMENTS.liftOff / 2, MOMENTS.touchdown + 1].forEach((phase) => {
+      const { forces } = flightAt(phase, 'allSix', 0);
+      expect(forces.ground).toBeGreaterThan(0);
+      expect(forces.ground + forces.propUp + forces.wing).toBeCloseTo(1, 5);
+      expect(forces.shortfall).toBeCloseTo(0, 5);
+    });
+    expect(flightAt(MOMENTS.tiltStart, 'allSix', 0).forces.ground).toBe(0);
   });
 });

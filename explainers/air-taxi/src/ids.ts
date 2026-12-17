@@ -139,6 +139,7 @@ export type Point = readonly [x: number, y: number, z: number];
 export interface ForceReading {
   weight: number;
   wing: number;
+  ground: number;
   propUp: number;
   propForward: number;
   propTotal: number;
