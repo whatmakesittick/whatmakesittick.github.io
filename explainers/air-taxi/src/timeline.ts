@@ -41,7 +41,10 @@ export function describePhase(phase: number): string {
   });
   const factor = timeLapseAt(phase);
   if (factor <= TIME_LAPSE_SHOWN_ABOVE) return during;
-  return `${during}, ${t('timeline.timeLapse', { factor: formatNumber(Math.round(factor)) })}`;
+  return t('timeline.during', {
+    clock: during,
+    phase: t('timeline.timeLapse', { factor: formatNumber(Math.round(factor)) }),
+  });
 }
 
 export function formatSpeed(speed: number): string {
