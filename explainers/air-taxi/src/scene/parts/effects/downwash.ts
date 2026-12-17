@@ -58,6 +58,7 @@ void main() {
   gl_PointSize = min(uMaxPx, pixels);
   float fade = smoothstep(0.18, 0.55, age) * pow(1.0 - age, 0.7);
   vAlpha = uStrength * fade * inside * min(1.0, uMaxPx / max(pixels, 1.0) * 1.5);
+  gl_PointSize *= step(0.002, vAlpha);
   vLit = max(0.0, dot(direction, uSun)) * 0.7 + 0.3 * smoothstep(0.4, 1.0, age);
   vNoise = aSeed.zw;
   gl_Position = projectionMatrix * view;
