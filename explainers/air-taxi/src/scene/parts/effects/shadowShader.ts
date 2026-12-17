@@ -1,7 +1,24 @@
-import { INBOARD_NACELLE, V_TAIL, WING } from '../../../model/layout';
+import {
+  FUSELAGE_STATIONS,
+  GEAR_SEGMENTS,
+  INBOARD_NACELLE,
+  V_TAIL,
+  WING,
+} from '../../../model/layout';
 import { PROPELLER_RADIUS_M } from '../../../model/scale';
 
 const float = (value: number): string => value.toFixed(4);
+
+const NOSE = FUSELAGE_STATIONS[0];
+const TAIL = FUSELAGE_STATIONS[FUSELAGE_STATIONS.length - 1];
+const FUSELAGE_SPANS = FUSELAGE_STATIONS.slice(1)
+  .map((back, index) => {
+    const front = FUSELAGE_STATIONS[index];
+    const share = `(p.x - ${float(back.x)}) / ${float(front.x - back.x)}`;
+    return `if (p.x <= ${float(front.x)} && p.x >= ${float(back.x)}) halfWidth = mix(${float(back.halfWidth)}, ${float(front.halfWidth)}, ${share});`;
+  })
+  .join('\n  ');
+const [NOSE_WHEEL, MAIN_WHEEL] = GEAR_SEGMENTS.map(({ to }) => to);
 
 export const SHADOW_VERTEX = /* glsl */ `
 varying vec2 vWorld;
@@ -35,10 +52,9 @@ float capsule(vec2 p, vec2 a, vec2 b, float r) {
 }
 
 float fuselage(vec2 p) {
-  float rear = mix(0.14, 0.66, smoothstep(-3.5, -0.6, p.x));
-  float front = 0.66 * sqrt(clamp((2.95 - p.x) / 1.05, 0.0, 1.0));
-  float halfWidth = p.x > 1.9 ? front : rear;
-  return max(abs(p.y) - halfWidth, max(-3.5 - p.x, p.x - 2.95));
+  float halfWidth = 0.0;
+  ${FUSELAGE_SPANS}
+  return max(abs(p.y) - halfWidth, max(${float(TAIL.x)} - p.x, p.x - ${float(NOSE.x)}));
 }
 
 float trapezoid(vec2 p, float z0, float z1, vec2 lead, vec2 trail) {
@@ -76,8 +92,8 @@ float discs(vec2 p) {
 }
 
 float contact(vec2 p) {
-  vec2 nose = p - vec2(2.0, 0.0);
-  vec2 main = vec2(p.x + 0.55, abs(p.y) - 1.05);
+  vec2 nose = p - vec2(${float(NOSE_WHEEL[0])}, ${float(NOSE_WHEEL[2])});
+  vec2 main = vec2(p.x - ${float(MAIN_WHEEL[0])}, abs(p.y) - ${float(Math.abs(MAIN_WHEEL[2]))});
   float spot = exp(-dot(nose, nose) / 0.09) + exp(-dot(main, main) / 0.09);
   return uContact * spot;
 }

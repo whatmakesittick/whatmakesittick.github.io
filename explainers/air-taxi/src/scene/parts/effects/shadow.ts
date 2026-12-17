@@ -1,9 +1,9 @@
 import { Color, Mesh, PlaneGeometry, ShaderMaterial, Vector2, Vector4 } from 'three';
 import type { IUniform, Vector3 } from 'three';
-import { clamp, smoothstep } from '@core/math';
+import { clamp, smoothstep, toRadians } from '@core/math';
 import type { FlightReading } from '../../../ids';
 import { TIP_POD } from '../../../model/layout';
-import { CG_ABOVE_WHEELS_M } from '../../../model/scale';
+import { CG_ABOVE_WHEELS_M, PROPELLER_RADIUS_M } from '../../../model/scale';
 import { owned, WORLD_GROUP } from '../context';
 import type { PartContext } from '../context';
 import type { DiscFrame, EffectSources } from '../types';
@@ -29,20 +29,27 @@ const RIGHT_ANGLE = Math.PI / 2;
 const SHADOW_COLOUR = '#05070b';
 
 export interface ShadowCast {
-  readonly offset: readonly [number, number];
-  readonly sun: number;
+  readonly offset: [number, number];
+  sun: number;
 }
 
-export function shadowCast(sun: Vector3, height: number): ShadowCast {
+export function emptyCast(): ShadowCast {
+  return { offset: [0, 0], sun: 0 };
+}
+
+export function shadowCast(sun: Vector3, height: number, target = emptyCast()): ShadowCast {
   const elevation = Math.asin(clamp(sun.y, -1, 1));
-  const minimum = (SHADOW.minSunElevationDeg * Math.PI) / 180;
-  if (elevation < minimum) return { offset: [0, 0], sun: 0 };
+  const minimum = toRadians(SHADOW.minSunElevationDeg);
+  target.offset[0] = 0;
+  target.offset[1] = 0;
+  target.sun = 0;
+  if (elevation < minimum) return target;
   const level = Math.max(Math.hypot(sun.x, sun.z), 1e-6);
   const reach = height / Math.tan(elevation);
-  return {
-    offset: [(-sun.x / level) * reach, (-sun.z / level) * reach],
-    sun: smoothstep(elevation, minimum, minimum * 2),
-  };
+  target.offset[0] = (-sun.x / level) * reach;
+  target.offset[1] = (-sun.z / level) * reach;
+  target.sun = smoothstep(elevation, minimum, minimum * 2);
+  return target;
 }
 
 export class AircraftShadow {
@@ -51,6 +58,7 @@ export class AircraftShadow {
   private readonly pods = Array.from({ length: PODS }, () => new Vector4());
   private readonly radii = Array.from({ length: PODS }, () => TIP_POD.radius);
   private readonly discs = Array.from({ length: PODS }, () => new Vector4());
+  private readonly cast = emptyCast();
   private strength = 0;
 
   constructor(context: PartContext) {
@@ -104,7 +112,7 @@ export class AircraftShadow {
     const fade = 1 - smoothstep(height, SHADOW.maxHeightM * 0.6, SHADOW.maxHeightM);
     this.mesh.visible = fade > 0 && sources.surfaceAt(x, 0) !== 'water';
     if (!this.mesh.visible) return;
-    const cast = shadowCast(sources.sunDirection(), height);
+    const cast = shadowCast(sources.sunDirection(), height, this.cast);
     const [ox, oz] = cast.offset;
     const sunFlat = this.flatness(sources, x + ox, oz, ground);
     const belowFlat = this.flatness(sources, x, 0, ground);
@@ -139,7 +147,7 @@ export class AircraftShadow {
       );
       const blurred = smoothstep(stopped ? 0 : rpm, BLUR_RPM.from, BLUR_RPM.to);
       const shade = (DISC_SHADE.blades + (DISC_SHADE.blurred - DISC_SHADE.blades) * blurred) * spin;
-      this.discs[index].set(cx, cz, Math.abs(ay) * 1.45, stopped ? 0 : shade);
+      this.discs[index].set(cx, cz, Math.abs(ay) * PROPELLER_RADIUS_M, stopped ? 0 : shade);
     }
   }
 

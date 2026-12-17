@@ -30,28 +30,31 @@ const MIN_COMPONENT_M = 0.12;
 const MIN_SHORTFALL = 0.004;
 
 export interface PushLayout {
-  readonly direction: readonly [number, number];
-  readonly length: number;
-  readonly up: number;
-  readonly forward: number;
-  readonly opacity: number;
+  readonly direction: [number, number];
+  length: number;
+  up: number;
+  forward: number;
+  opacity: number;
 }
 
-export function pushLayout(flight: FlightReading): PushLayout {
+export function emptyPush(): PushLayout {
+  return { direction: [0, 1], length: 0, up: 0, forward: 0, opacity: 0 };
+}
+
+export function pushLayout(flight: FlightReading, target: PushLayout = emptyPush()): PushLayout {
   const { propUp, propForward, propTotal } = flight.forces;
   const size = Math.max(Math.hypot(propUp, propForward), 1e-6);
-  const opacity = smoothstep(
+  target.direction[0] = propForward / size;
+  target.direction[1] = propUp / size;
+  target.length = PUSH_M_PER_WEIGHT * propTotal;
+  target.up = PUSH_M_PER_WEIGHT * propUp;
+  target.forward = PUSH_M_PER_WEIGHT * propForward;
+  target.opacity = smoothstep(
     flight.tiltEffective,
     PUSH_HIDE_TILT_DEG.gone,
     PUSH_HIDE_TILT_DEG.full,
   );
-  return {
-    direction: [propForward / size, propUp / size],
-    length: PUSH_M_PER_WEIGHT * propTotal,
-    up: PUSH_M_PER_WEIGHT * propUp,
-    forward: PUSH_M_PER_WEIGHT * propForward,
-    opacity,
-  };
+  return target;
 }
 
 export class ForceArrows {
@@ -70,6 +73,7 @@ export class ForceArrows {
   private readonly hang = new Vector3(...COLUMN_BASE).addScaledVector(DOWN, CENTRE_MARK.gapM);
   private readonly point = new Vector3();
   private readonly direction = new Vector3();
+  private readonly layout = emptyPush();
   private palette: EffectsPalette;
 
   constructor(
@@ -147,7 +151,7 @@ export class ForceArrows {
   }
 
   private layoutPush(flight: FlightReading, disc: DiscFrame | undefined): void {
-    const layout = pushLayout(flight);
+    const layout = pushLayout(flight, this.layout);
     if (!disc) {
       this.push.place(this.base, UP, 0);
       return;
