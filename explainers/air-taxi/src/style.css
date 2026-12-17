@@ -1,0 +1,166 @@
+.propeller-map {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 0;
+  min-width: 100%;
+}
+
+.propeller-map__plan {
+  display: block;
+  width: 100%;
+  max-width: 232px;
+  height: auto;
+  overflow: visible;
+}
+
+.propeller-map__airframe :is(path, circle),
+.propeller-map__cross {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.propeller-map__wing,
+.propeller-map__tail,
+.propeller-map__nacelles {
+  fill: color-mix(in srgb, var(--text) 9%, transparent);
+  stroke: color-mix(in srgb, var(--muted) 60%, transparent);
+  stroke-width: 0.75px;
+}
+
+.propeller-map__fuselage {
+  fill: color-mix(in srgb, var(--text) 16%, var(--surface));
+  stroke: color-mix(in srgb, var(--muted) 80%, transparent);
+  stroke-width: 0.75px;
+}
+
+.propeller-map__wing-lift {
+  fill: var(--wing-lift);
+  stroke: none;
+  transition: fill-opacity 0.2s ease;
+}
+
+.propeller-map__swept {
+  fill: color-mix(in srgb, var(--prop-lift) 10%, transparent);
+  stroke: color-mix(in srgb, var(--prop-lift) 55%, var(--muted));
+  stroke-width: 0.8;
+}
+
+.propeller-map__load {
+  fill: var(--prop-lift);
+  fill-opacity: 0.9;
+}
+
+.propeller-map__ring {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-dasharray: 6 14;
+  opacity: 0.7;
+}
+
+.propeller-map__hub {
+  fill: var(--text);
+  opacity: 0.85;
+}
+
+.propeller-map__cross {
+  display: none;
+  fill: none;
+  stroke: var(--prop-stopped);
+  stroke-width: 1.75px;
+}
+
+.propeller-map__disc[data-stopped] .propeller-map__swept {
+  fill: none;
+  stroke: var(--muted);
+  stroke-dasharray: 2.5 2.5;
+}
+
+.propeller-map__disc[data-stopped] :is(.propeller-map__load, .propeller-map__ring) {
+  display: none;
+}
+
+.propeller-map__disc[data-stopped] .propeller-map__hub {
+  fill: var(--muted);
+}
+
+.propeller-map__disc[data-stopped] .propeller-map__cross {
+  display: inline;
+}
+
+.propeller-map__caption {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+@media (max-height: 760px) {
+  .propeller-map__plan {
+    max-width: 176px;
+  }
+}
+
+.chapter .readouts {
+  --readout-min-width: 8rem;
+  margin-block: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+
+.chapter .readouts > div,
+.chapter .readouts :is(dt, dd) {
+  min-width: 0;
+}
+
+.chapter .readouts :is(dt, dd) {
+  margin: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.chapter .readouts dt {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.chapter [data-readout='heldUp'] {
+  color: var(--tone, var(--text));
+  transition: color 0.2s ease;
+}
+
+.chapter[data-preset='handover'] .range-widget {
+  --readout-min-width: 9rem;
+}
+
+.range-widget .aside {
+  margin: -4px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.range-widget__header {
+  flex-wrap: wrap;
+}
+
+.range-widget__header label {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+@media (pointer: coarse) {
+  .chip[data-action] {
+    height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chapter .readouts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
