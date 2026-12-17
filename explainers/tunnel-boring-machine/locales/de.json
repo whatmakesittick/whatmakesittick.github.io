@@ -18,6 +18,7 @@
     "value": "{{distance}} to the shaft",
     "inShaft": "{{distance}} into the shaft",
     "during": "{{distance}} to the shaft, {{phase}}",
+    "duringInShaft": "{{distance}} into the shaft, {{phase}}",
     "speedValue": "{{factor}}x",
     "speedDescribe": "{{factor}} times the normal speed",
     "phase": {
@@ -113,13 +114,14 @@
     "advance": "Advance",
     "inShaft": "{{value}} into the shaft",
     "drained": "Chamber drained",
+    "pumpedDown": "Pumped down",
     "faceOpen": "Face open",
     "overhaul": "Overhaul",
     "stopped": "Stopped",
     "window": {
-      "low": "Too low: the face caves in",
+      "low": "Too low: the face can cave in",
       "inside": "Inside the safe window",
-      "high": "Too high: slurry breaks out",
+      "high": "Too high: slurry can break out",
       "released": "Let down near the shaft",
       "open": "Face open"
     }
@@ -140,9 +142,9 @@
     "rpm": "{{value}} rpm",
     "kmh": "{{value}} km/h",
     "minutes": "{{value}} min",
-    "pushedOf": "{{value}} of {{total}} m",
+    "pushedOf": "{{value}} of {{total}} m pushed",
     "segmentsOf": "{{count}} of {{total}} pieces",
-    "ringsSince": "{{count}} since the start"
+    "ringsSince": "{{count}} since the deepest point"
   },
   "sections": {
     "cutterhead": {
@@ -150,49 +152,49 @@
       "p1": "Deep under the Yangtze, a steel wheel as tall as a five-storey house is turning. It is 15.4 m across and goes round about once every 33 seconds. This is the <strong>cutterhead</strong>, the front of a tunnel boring machine. The rest of the machine follows close behind, filling the hole it has just cut.",
       "p2": "The machine on this page is modelled on Linghang, which dug a railway tunnel under the mouth of the Yangtze, near Shanghai. Its builders call it the widest such machine ever made for a high-speed railway. Behind the head comes the <strong>shield</strong>, a steel tube that keeps the ground off the people inside. A row of <strong>gantries</strong> trails behind it: steel frames that carry pumps, power and controls. In all, the machine weighs about 4,000 t and is 130 to 150 m long, depending on the report.",
       "p3": "The head does not drill. The ground here is wet, fine sand and silt, and the head scrapes it off in thin layers. More than 300 <strong>cutting tools</strong> line its arms. Most are scrapers, steel teeth with hard edges. A few are rolling discs that crack any stones in the way.",
-      "p4": "Look between the arms: nearly a third of the head is open. The loosened ground falls through these slots into a chamber full of mud behind the head, and pumps carry it away. The rim moves at about walking pace, 5 km/h, while the middle barely turns. Even so, the tools wear down. After more than 11 km under the river, all of Linghang's tools were crack-tested and repaired.",
-      "p5": "Linghang's own head layout has not been published, so this one copies a similar machine that dug under the same river at Shanghai. The ground and the steel skin are cut away on one side, so you can see in. The head turns at its real speed, 1.8 turns a minute (rpm), but the clock around it runs fast. A 2 m push takes about 50 minutes, so the push you are watching plays about 100 times faster than in real life."
+      "p4": "Look between the arms: nearly a third of the head is open. The loosened ground falls through these slots into a chamber full of mud behind the head, and pumps carry it away. The rim moves at about walking pace, 5 km/h, while the middle barely moves. Even so, the tools wear down. After more than 11 km under the river, all of Linghang's tools were crack-tested and repaired.",
+      "p5": "Linghang's own head layout has not been published, so this one copies a similar machine that dug under the same river at Shanghai. The ground and the steel skin are cut away on one side, so you can see in. The head turns at its real speed, 1.8 turns a minute (rpm), but the clock around it runs fast. In the model a 2 m push takes about 50 minutes, so the push you are watching plays about 100 times faster than in real life."
     },
     "pressure": {
       "title": "Holding back a river with mud",
       "p1": "At the deepest point, the bottom of the tunnel lies 89 m below the river's surface. The water there presses with about 9 bar (0.9 MPa). One bar is about the pressure of the air around you, so this is nine times that: nearly 9 kg on every fingernail. Without support, soaked sand like this would pour into the machine, with the river close behind.",
       "p2": "So the machine pushes back. The chamber behind the head is full of <strong>slurry</strong>, water with fine clay stirred in, held at a little more pressure than the water and ground in front. Against the face, the clay forms a thin, nearly watertight skin, and the slurry presses on that skin. <strong>Slurry pipes</strong> bring fresh slurry in and carry it away mixed with the dug ground, to a plant on the surface that separates the two.",
-      "p3": "Pumps never give a perfectly even flow, so the pressure is set with air. Behind the slurry chamber is a second chamber, split off by a wall that stops short of the floor. Its top holds a bubble of compressed air, the <strong>air cushion</strong>. Air is springy: when slurry flows in a little faster or slower, the bubble shrinks or grows and the pressure barely moves.",
+      "p3": "The slurry pumped in and the slurry pumped out never match exactly, so the pressure is set with air. Behind the slurry chamber is a second chamber, split off by a wall that stops short of the floor. Its top holds a bubble of compressed air, the <strong>air cushion</strong>. Air is springy: when slurry flows in a little faster or slower, the bubble shrinks or grows and the pressure barely moves.",
       "p4": "The pressure has to stay inside a window. Too low, and water and sand run into the chamber, the face caves in and the river bed above it sinks. Too high, and the slurry splits the ground and escapes up into the river. German tunnelling guidelines set the bottom of the window at 1.05 times the water pressure plus 1.5 times the push of the ground itself. The top must stay below 90 percent of the weight of everything above the tunnel.",
-      "p5": "Move the slider, or pick a setting, and watch the face and the river bed. Going too low has happened for real. One night in 1997, under the Oude Maas river in the Netherlands, the pressure in a machine's chamber dropped. The face gave way, and slurry escaped into the river. It left a hollow in the river bed about 6 m across and 2 m deep, and the work stood still for four weeks.",
-      "p6": "The window here is the model's own, worked out for simplified ground in three flat layers. It puts the slurry at 10.1 bar at the deepest point, close to the 10.2 bar of water and ground pressure reported for Linghang. The ground buttons change only the deepest layer. The pattern is real: loose silt and sand need more support than stiff clay. The water readout is taken at the middle of the face, which is higher up, so it shows about 8 bar, not 9."
+      "p5": "Move the slider, or pick a setting, and watch the face and the river bed. Faces under rivers have failed for real. One night in 1997, under the Oude Maas river in the Netherlands, the pressure in a machine's chamber suddenly dropped. The face gave way, and slurry escaped into the river. It left a hollow in the river bed about 6 m across and 2 m deep, and the work stood still for four weeks. The crew had not set the pressure too low. The report blames a weak patch in the ground.",
+      "p6": "The window here is the model's own, worked out for simplified ground in three flat layers. At the deepest point it puts the slurry at 10.1 bar in the middle of the face and about 10.9 bar at the bottom. That is a little more than the 10.2 bar of water and ground pressure reported for Linghang. The ground buttons change only the deepest layer. The pattern is real: loose silt and sand need more support than stiff clay. The water readout is taken at the middle of the face too, so it shows about 8 bar, not 9."
     },
     "push": {
       "title": "No wheels, only jacks",
       "p1": "This machine weighs about 4,000 t, and it has no wheels or tracks. It moves by pushing on the tunnel it has just built. Around the inside of the shield sit 56 hydraulic <strong>jacks</strong>, in 28 pairs. Their pads press on the last concrete <strong>ring</strong>, and as their rods grow longer, the whole machine slides forward.",
       "p2": "Each push is 2 m, the width of one ring. Here the machine creeps along at 40 mm a minute, about a thumb's width every half minute. A push takes about 50 minutes. Then the jacks stop, the head stops, and the next ring is built.",
-      "p3": "Where does all that push go? Turn on the <strong>force arrows</strong>. Most of it just holds the face. The slurry presses on 186 m² of ground, about half a basketball court. It presses back on the machine just as hard, and the jacks must hold against it. At the deepest point, that is about 189 MN. One meganewton (MN) is about the weight of 100 t.",
+      "p3": "Where does all that push go? Look at the <strong>force arrows</strong>. Most of it just holds the face. The slurry presses on 186 m² of ground, about half a basketball court. It presses back on the machine just as hard, and the jacks must hold against it. At the deepest point, that is about 189 MN. One meganewton (MN) is about the weight of 100 t.",
       "p4": "Everything else is small beside it. The ground squeezes the shield, 15.8 m of steel, and rubs on it as it slides: about 27 MN here. Cutting adds about 6 MN. That makes about 222 MN, the weight of some 22,600 t, more than five times the machine's own. The jacks can give up to about 266 MN, reported as about 27,000 t, so this push uses 83 percent of it.",
-      "p5": "The rubbing and the cutting are the model's estimates. So is the face force, because it comes from the model's slurry pressure. Steering works through the jacks too: pushing harder on one side turns the machine a little. The real tunnel rises and falls gently, by less than 2 percent. The model keeps the machine level."
+      "p5": "The rubbing and the cutting are the model's estimates. So is the face force, because it comes from the model's slurry pressure. Steering works through the jacks too: pushing harder on one side turns the machine a little. The real tunnel climbs and dips gently. A railway like this generally climbs no more than 2 m in every 100 m. The model climbs too, but it does not tilt the machine."
     },
     "ring": {
       "title": "A ring every 2 metres",
-      "p1": "The tunnel is not lined later. Every 2 m, the machine stops and builds a whole concrete ring inside its own tail. Each ring is 14.8 m across, and the jacks push on it to make the next 2 m. The factory for Linghang's tunnel was set up to cast 6,999 of them.",
-      "p2": "A ring comes in ten curved pieces called <strong>segments</strong>. The model takes their thickness, 0.65 m, from a similar machine under the same river. That makes each piece about 15 t, as heavy as ten small cars. The <strong>erector</strong>, a turning arm with a suction plate, grips a piece, swings it round to its place and sets it. The tunnel's builders say it places them to within half a millimetre.",
-      "p3": "The machine never loses its grip. Only the jacks in front of the next gap pull back. The piece goes in, and they press on it before the next pair lets go. Then workers bolt the piece to its neighbours and to the ring before it.",
-      "p4": "The last piece is the <strong>key segment</strong>, narrow and tapered like a wedge. There is no room to swing it in from the side. Instead, it slides in along the tunnel, between its two neighbours, and locks the ring tight. In the model it slides 1 m in about 10 seconds, played at real speed.",
+      "p1": "The machine never leaves a bare hole behind it. Every 2 m, it stops and builds a whole concrete ring inside its own tail. Each ring is 14.8 m across, and the jacks push on it to make the next 2 m. The factory for Linghang's tunnel was set up to cast 6,999 of them.",
+      "p2": "A ring comes in ten curved pieces called <strong>segments</strong>. The model takes their thickness, 0.65 m, from a similar machine under the same river. That makes each of the nine big pieces about 15 t, as heavy as ten small cars. The <strong>erector</strong>, a turning arm with a suction plate, grips a piece, swings it round to its place and sets it.",
+      "p3": "The machine never lets go, because the slurry in front is always pushing it back. Only the jacks in front of the next gap pull back. The piece goes in, and they press on it before the next ones let go. Then workers bolt the piece to its neighbours and to the ring before it.",
+      "p4": "The last one is the <strong>key piece</strong>, narrow and tapered like a wedge. There is no room to swing it in from the side. Instead, it slides in along the tunnel, between its two neighbours, and locks the ring tight. In the model it slides 1 m in about 10 seconds, played at real speed.",
       "p5": "The rest of the build plays about 70 times faster. In the model a ring takes about 37 minutes to build, so a push and a build come to about 87 minutes. On its best day, Linghang drove 28 m, 14 rings, about one every 100 minutes with every stop counted. Some big machines save time by building while they keep pushing. Linghang's own pieces have not been published, so their number, size and order here come from similar machines."
     },
     "tail": {
       "title": "Sealing the gap, then the long climb",
       "p1": "The head cuts a hole 15.4 m across, but the ring is only 14.8 m. That leaves a gap of about 0.3 m all round. At the back of the shield, the <strong>tail seal</strong> closes the space between the steel and the ring. It is made of rows of steel wire brushes, packed with grease, that keep water, sand and grout out of the machine as it slides on.",
-      "p2": "As each ring leaves the tail, <strong>grout</strong>, a runny cement mix, is pumped into the gap behind it. On a similar machine it goes in at 4.5 to 6 bar, with about a tenth more than the gap needs. It stiffens soon after, and the ring is bedded in the ground all round.",
+      "p2": "As each ring leaves the tail, <strong>grout</strong>, a runny cement mix, is pumped into the gap behind it. On a similar machine under the same river, about a tenth more goes in than the gap needs. It stiffens soon after, and the ring is bedded in the ground all round.",
       "p3": "Now let the drive run. One ring after another slides out of the tail: about 431 days pass in 24 seconds. Under the river the machine averaged 13.8 m a day. Pick the long section view to watch the river slide away above it.",
-      "p4": "Near the bank, the machine reaches a shaft by the river, 11.3 km from its start on Chongming Island. It got there on 30 July 2026. For 41 days, crews checked ten of its systems, repaired its tools and fitted new tail brushes. Then it set off again for the last 1.9 km, under the streets and a park of Taicang, at about 20 m a day.",
-      "p5": "As it rises, there is less water and ground above it, so the slurry pressure and the thrust fall on their own. By the end, they are about 2.8 bar and 65 MN. The time-lapse is shortened in another way too. Where the deepest point lies has not been published, so the model puts it 6 km before the end and climbs from there in one long slope. That is why the ring counter ends near 3,000. The real drive needed more than twice as many."
+      "p4": "Near the bank, the machine reaches a shaft by the river, 11.3 km from its start on Chongming Island. It got there on 30 July 2026. For 41 days, crews and the maker's engineers checked its ten main systems, repaired its tools and fitted new tail brushes. Then it set off again for the last 1.9 km, under the streets and a park of Taicang, at about 20 m a day.",
+      "p5": "As it rises, there is less water and ground above it. So the crew sets the slurry pressure lower, and the thrust falls with it. By the end, they are about 2.8 bar and 65 MN. The time-lapse is shortened in another way too. Where the deepest point lies has not been published, so the model puts it 6 km before the end and climbs from there in one long slope. That is why the ring counter ends near 3,000. The real drive needed more than twice as many."
     },
     "breakthrough": {
       "title": "Through the wall, into the daylight",
       "p1": "Twenty metres from the end, the machine slows down. Ahead lies the final shaft: an open concrete pit in Taicang, 1.9 km inland, about the size of a basketball court. In its wall is a brick-red <strong>portal ring</strong>, 15.7 m across. The head is 15.4 m. After 13.2 km underground, it has 15 cm to spare on each side.",
-      "p2": "Many big machines that dig below the water table do not arrive in a dry pit. Their shaft is flooded first, or a sealed steel sleeve is bolted to the wall, so that the pressure is balanced on both sides. Otherwise, the moment the head is through, water and sand can rush in around the machine and wash away the ground round the newest rings. The shaft in Taicang was dry and open to the sky.",
-      "p3": "A draft Chinese building code sets out the steps for a dry arrival like this. The ground behind the wall is made stronger, and the water in it is pumped down below the opening. In the last few metres, the slurry pressure is let down in steps, until the chamber holds only ordinary air. The machine stops. A worker goes into the drained chamber and checks the face for running water. Only if it stays dry does the head start again, slowly and gently, so that the ground does not fall in large lumps.",
+      "p2": "Many big machines that dig below the groundwater do not arrive in a dry pit. Their shaft is flooded first, or a sealed steel sleeve is bolted to the wall, so that the pressure is balanced on both sides. Otherwise, the moment the head is through, water and sand can rush in around the machine and wash away the ground round the newest rings. The shaft in Taicang was dry and open to the sky.",
+      "p3": "A draft Chinese standard for machines like this, written for road tunnels, lists the steps for a dry arrival. The ground behind the wall is made stronger, and the water in it is pumped down below the opening. Before the head breaks through, the slurry pressure is let down until the chamber holds only ordinary air. The machine stops. A worker goes into the drained chamber and checks the face for running water. Only if there is none does the head start again, slowly and with less push, so that the ground does not fall in large lumps.",
       "p4": "Whether Taicang followed exactly these steps has not been published, so their timing here is the model's. Now comes the wait. The head turns once every 100 seconds and creeps forward 1 cm a minute. For twenty minutes, nothing moves on the shaft side. Then dust trickles from the top of the ring, on and off, for half an hour. The grey ground inside the ring swells outward. Cracks race across it, and pieces begin to fall.",
-      "p5": "On the morning of 10 December 2026, reporters stood on a viewing platform beside the ring. They saw the head turning slowly as the last layer of mud in the opening fell away. That fall plays here at real speed. Lumps from the top hit the floor in under two seconds, and the rest slumps down in a few more. Out of the dust comes the head, still turning, caked in grey mud.",
+      "p5": "On the morning of 10 December 2026, reporters watched from the shaft, one of them from a platform beside the ring. They saw the head turning slowly as the last layer of mud in the opening fell away. That fall plays here at real speed. Lumps from the top hit the floor in under two seconds, and the rest slumps down in a few more. Out of the dust comes the head, still turning, caked in grey mud.",
       "p6": "The head needs about 80 more minutes to creep through the opening. Then the 15.8 m main body moves out into the shaft, which reports said would take 7 to 8 hours. How it is moved has not been published, so the model simply slides it out and clears the heap away. Down in the shaft, the machine is taken apart. Daylight falls on a head that set off from Chongming Island 955 days before. Behind it, the tunnel waits for its tracks."
     }
   },
@@ -239,7 +241,7 @@
       "size": "Ring size",
       "sizeValue": "14.8 m across, 2 m wide",
       "kind": "Pieces",
-      "kindValue": "10 of about 15 t each (similar machine)",
+      "kindValue": "10, most of about 15 t (similar machine)",
       "made": "Rings planned by the factory",
       "madeValue": "6,999"
     },
@@ -252,7 +254,7 @@
       "gap": "Gap round the ring",
       "gapValue": "about 0.3 m",
       "grout": "Grout",
-      "groutValue": "4.5 to 6 bar, about 110 percent of the gap (similar machine)"
+      "groutValue": "about 110 percent of the gap (similar machine)"
     },
     "breakthrough": {
       "distance": "To the shaft",
