@@ -117,7 +117,17 @@ function drive(): { light: BufferGeometry[]; dark: BufferGeometry[] } {
     ],
     48,
   );
-  const light: BufferGeometry[] = [housing, cover];
+  const hub = lathe(
+    [
+      [0.001, z - 1.5],
+      [0.6, z - 1.5],
+      [0.6, z - 0.95],
+      [1.25, z - 0.95],
+      [1.25, z + 0.7],
+    ],
+    32,
+  );
+  const light: BufferGeometry[] = [housing, cover, hub];
   const dark: BufferGeometry[] = [];
   for (let i = 0; i < DRIVE.motors; i += 1) {
     const angle = ((i + 0.5) / DRIVE.motors) * TAU;
@@ -130,11 +140,12 @@ function drive(): { light: BufferGeometry[]; dark: BufferGeometry[] } {
     light.push(place(new CylinderGeometry(MOTOR.gear, MOTOR.gear, 0.5, 12), z + 0.25));
     dark.push(place(new CylinderGeometry(MOTOR.radius, MOTOR.radius, 1.5, 12), z - 0.75));
     light.push(place(new CylinderGeometry(0.22, 0.26, 0.16, 12), z - 1.55));
+    const tray = new Vector3(-4.9, 4.9, z - 4);
     const cable = new CatmullRomCurve3([
       at(MOTOR.r, z - 1.6),
-      at(4.3, z - 2.1),
-      at(5.6, z - 2.9).applyAxisAngle(new Vector3(0, 0, 1), (Math.PI - angle) * 0.3),
-      at(6.9, z - 3.7).applyAxisAngle(new Vector3(0, 0, 1), (Math.PI - angle) * 0.5),
+      at(MOTOR.r * 0.8, z - 2.2),
+      at(2, z - 2.6).lerp(tray, 0.5),
+      tray.clone().add(new Vector3(0.1 * Math.cos(angle), 0.1 * Math.sin(angle), 0)),
     ]);
     dark.push(new TubeGeometry(cable, 12, 0.06, 5));
   }

@@ -1,5 +1,4 @@
 import { Group, Matrix4, Object3D, Vector3 } from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import type { BufferGeometry } from 'three';
 import { HEAD } from '../../../model/layout';
 import { FINISH } from '../../finishes';
@@ -9,7 +8,7 @@ import { SHIELD_FINISH } from './finishes';
 import { ARMS, armAngle, armHalf, headStructure } from './head';
 import { mudded } from './mud';
 import type { MudUniforms } from './mud';
-import { Z_AXIS, flat, lathe, radialFrame, tint } from './solids';
+import { Z_AXIS, block, flat, lathe, radialFrame, tint } from './solids';
 
 const SCRAPER = { size: [0.22, 0.14, 0.34], tip: [0.24, 0.05, 0.07], radius: 0.025 } as const;
 const MAIN_SPAN = [1.95, 6.65] as const;
@@ -21,9 +20,9 @@ const SIDE_GAP = 0.09;
 
 function scraperGeometry(): BufferGeometry {
   const [x, y, z] = SCRAPER.size;
-  const body = new RoundedBoxGeometry(x, y, z, 1, SCRAPER.radius).translate(0, 0, -z / 2 - 0.03);
+  const body = block(x, y, z, SCRAPER.radius).translate(0, 0, -z / 2 - 0.03);
   const [tx, ty, tz] = SCRAPER.tip;
-  const tip = new RoundedBoxGeometry(tx, ty, tz, 1, 0.012).translate(0, y / 2 - ty / 2, -tz / 2);
+  const tip = block(tx, ty, tz, 0.012).translate(0, y / 2 - ty / 2, -tz / 2);
   return merged([tint(body, flat(1, 1, 0.6)), tint(tip, flat(0.42, 1, 0.1))]);
 }
 

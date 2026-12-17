@@ -11,7 +11,7 @@ import { buildShell } from './shell';
 import { buildCutterhead } from './tools';
 
 export function* buildShield(context: PartContext): Steps<SceneUnit> {
-  const mud: MudUniforms = { uMud: { value: 0.35 } };
+  const mud: MudUniforms = { uMud: { value: 0.35 }, uFlow: { value: 0 } };
   yield;
   const head = buildCutterhead(context, mud);
   yield;
@@ -22,7 +22,7 @@ export function* buildShield(context: PartContext): Steps<SceneUnit> {
   );
   const shell = buildShell(context, skin);
   yield;
-  const slurry = buildSlurry(context);
+  const slurry = buildSlurry(context, mud);
   const root = namedGroup('shield', head.root, shell.root, slurry.root);
   const anchors = new Map<PartId, Object3D>([
     ['cutterhead', head.anchors.cutterhead],

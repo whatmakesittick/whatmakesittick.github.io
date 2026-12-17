@@ -5,6 +5,7 @@ import { THEME } from '../../../theme';
 
 export interface MudUniforms {
   readonly uMud: { value: number };
+  readonly uFlow: { value: number };
 }
 
 const LUMA = '0.2126, 0.7152, 0.0722';
@@ -25,6 +26,7 @@ vMudAt = mudAt.xyz;`;
 const FRAGMENT_HEAD = `
 varying vec3 vMudAt;
 uniform float uMud;
+uniform float uFlow;
 float mudHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float mudNoise(vec2 p) {
   vec2 i = floor(p);
@@ -48,9 +50,10 @@ function colourChunk(baseHex: string): string {
   float mudLimit = 1.05 - 0.85 * uMud;
   float coat = smoothstep(mudLimit, mudLimit + 0.15, 0.4 * mudN + 0.7 * vColor.b)
     * smoothstep(0.02, 0.12, vColor.b);
+  coat = max(coat, smoothstep(0.93, 1.0, vColor.b));
   float dry = smoothstep(0.5, 0.95, uMud) * (1.0 - 0.5 * smoothstep(0.85, 1.0, vColor.b));
   vec3 wetC = ${vec3Of(THEME.slurry, 0.55)};
-  vec3 cakedC = ${vec3Of(THEME.mud)} * (0.8 + 0.35 * mudN);
+  vec3 cakedC = ${vec3Of(THEME.mud)} * (0.68 + 0.55 * mudN);
   diffuseColor.rgb = mix(diffuseColor.rgb, mix(wetC, cakedC, dry) * dimK, coat);`;
 }
 
@@ -77,5 +80,28 @@ export function mudded(
     fragment = replace(fragment, '#include <color_fragment>', colourChunk(baseHex), true);
     fragment = replace(fragment, '#include <roughnessmap_fragment>', ROUGHNESS);
     shader.fragmentShader = replace(fragment, '#include <metalnessmap_fragment>', METALNESS);
+  });
+}
+
+const CHURN = `
+  vec2 churnP = vec2(vMudAt.y + vMudAt.x * 0.6, vMudAt.z * 2.2 + vMudAt.x * 0.8);
+  churnP += vec2(uFlow, sin(vMudAt.y * 0.9 + uFlow) * 0.6);
+  float churn = mudNoise(churnP * vec2(2.2, 0.6)) * 0.6 + mudNoise(churnP * vec2(6.0, 1.8) + 4.0) * 0.4;
+  diffuseColor.rgb *= 0.55 + 0.95 * churn * churn;`;
+const CHURN_ROUGHNESS = `
+  roughnessFactor = clamp(roughnessFactor + (0.5 - churn) * 0.3, 0.08, 1.0);`;
+
+export function churned(
+  material: MeshStandardMaterial,
+  uniforms: MudUniforms,
+): MeshStandardMaterial {
+  return chainShaderPatch(material, 'shield-churn', (shader) => {
+    shader.uniforms.uFlow = uniforms.uFlow;
+    shader.uniforms.uMud = uniforms.uMud;
+    const vertex = replace(shader.vertexShader, '#include <common>', VERTEX_HEAD);
+    shader.vertexShader = replace(vertex, '#include <begin_vertex>', VERTEX);
+    const fragment = replace(shader.fragmentShader, '#include <common>', FRAGMENT_HEAD);
+    const coloured = replace(fragment, '#include <color_fragment>', CHURN);
+    shader.fragmentShader = replace(coloured, '#include <roughnessmap_fragment>', CHURN_ROUGHNESS);
   });
 }

@@ -1,5 +1,4 @@
 import { Matrix4, Vector2, Vector3 } from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import type { BufferGeometry } from 'three';
 import { smoothstep } from '@core/math';
 import { HEAD } from '../../../model/layout';
@@ -9,6 +8,7 @@ import {
   Z_AXIS,
   arc,
   beam,
+  block,
   flat,
   hash,
   lathe,
@@ -173,7 +173,7 @@ function struts(): BufferGeometry[] {
 function housings(frames: readonly Matrix4[], z: number): BufferGeometry[] {
   return frames.map((frame, i) => {
     const [x, y, depth] = HOUSING.size;
-    const box = new RoundedBoxGeometry(x, y, depth, 1, HOUSING.radius).translate(0, 0, z);
+    const box = block(x, y, depth, HOUSING.radius).translate(0, 0, z);
     return tint(box.applyMatrix4(frame), paint(0.8 + 0.2 * hash(i)));
   });
 }

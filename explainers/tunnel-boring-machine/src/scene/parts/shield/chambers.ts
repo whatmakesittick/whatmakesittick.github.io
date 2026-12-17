@@ -20,6 +20,8 @@ import { FINISH } from '../../finishes';
 import { instancedOf, materialOf, owned } from '../context';
 import type { PartContext } from '../context';
 import { SHIELD_FINISH } from './finishes';
+import { churned } from './mud';
+import type { MudUniforms } from './mud';
 import { TAU, arc, beam, clip, flat, prism, tint } from './solids';
 
 export const SKIN_IN = SHIELD.outerDiameter / 2 - SHIELD.thickness;
@@ -28,7 +30,8 @@ const WALL = 0.12;
 const DRAINED_Y = -7.42;
 const SLURRY_FRONT = -1.25;
 const LEVEL_DIGITS = 2;
-const FLOW = { marks: 14, speed: 0.03, x: 0.04, size: [0.18, 0.45] } as const;
+const AIR_SHOWN = 0.5;
+const FLOW = { marks: 18, speed: 0.03, churn: 0.12, x: 0.04, size: [0.3, 0.7] } as const;
 const FLOW_PATH = [
   [6.9, -2.4],
   [3, -1.75],
@@ -139,8 +142,11 @@ function flowMarks(context: PartContext): InstancedMesh {
   return instancedOf(context, cone, material, FLOW.marks);
 }
 
-export function buildSlurry(context: PartContext): Slurry {
-  const slurry = new Mesh(undefined, materialOf(context, 'slurryChamber', FINISH.slurry));
+export function buildSlurry(context: PartContext, uniforms: MudUniforms): Slurry {
+  const slurry = new Mesh(
+    undefined,
+    churned(materialOf(context, 'slurryChamber', FINISH.slurry), uniforms),
+  );
   const air = new Mesh(undefined, materialOf(context, 'airCushion', SHIELD_FINISH.air));
   const marks = flowMarks(context);
   const path = new CatmullRomCurve3(FLOW_PATH.map(([y, z]) => new Vector3(FLOW.x, y, z)));
@@ -172,6 +178,7 @@ export function buildSlurry(context: PartContext): Slurry {
       ...volume(open, working, false, WORKING_Z),
     ]);
     airCushion.position.y = Math.max(working + 1.6, 3.6);
+    air.visible = fill > AIR_SHOWN;
   }
 
   function placeMarks(state: AssemblyState): void {
@@ -195,6 +202,7 @@ export function buildSlurry(context: PartContext): Slurry {
     setState(state) {
       rebuild(state.cut, state.run.pressure.chamberFill);
       placeMarks(state);
+      uniforms.uFlow.value = state.phase * FLOW.churn;
     },
     dispose() {
       slurry.geometry.dispose();

@@ -96,6 +96,16 @@ export function sector(
   return [...arc(rOut, from, to, steps), ...arc(rIn, to, from, steps)];
 }
 
+export function block(x: number, y: number, z: number, bevel: number): BufferGeometry {
+  const outline = [
+    new Vector2(-x / 2, -y / 2),
+    new Vector2(x / 2, -y / 2),
+    new Vector2(x / 2, y / 2),
+    new Vector2(-x / 2, y / 2),
+  ];
+  return prism(outline, -z / 2, z / 2, bevel);
+}
+
 export function lathe(profile: Profile, steps: number): BufferGeometry {
   const points: Vector2[] = [];
   profile.forEach(([r, z, smooth], i) => {
