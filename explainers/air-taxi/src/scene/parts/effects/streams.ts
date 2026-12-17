@@ -2,7 +2,9 @@ import { Color, Group, Mesh, Object3D, ShaderMaterial, Vector3 } from 'three';
 import type { IUniform } from 'three';
 import { smoothstep, toRadians } from '@core/math';
 import type { FlightReading } from '../../../ids';
+import { STATION_IDS } from '../../../ids';
 import { thrustAlongAxis } from '../../../model/forces';
+import { STATIONS } from '../../../model/layout';
 import { PROPELLER_RADIUS_M } from '../../../model/scale';
 import { owned } from '../context';
 import type { PartContext } from '../context';
@@ -18,10 +20,10 @@ import { discFlow, discThrust, emptyFlow, freeStreamMs, streamTimeScale } from '
 const DISCS = 6;
 const AIRFLOW_ANCHOR_INDEX = 2;
 const ANCHOR_DROP_M = 2;
-const WING_THREAD = 0.08;
+const WING_THREAD = 0.12;
 const DISC_THREAD = 0.05;
 const CRUISE_STREAM_SHARE = 0.15;
-const WING_WIDTH_PX = 3;
+const WING_WIDTH_PX = 4.2;
 
 function fragmentUniforms(viewport: ViewportUniform, period: number, duty: number, thread: number) {
   return {
@@ -59,6 +61,8 @@ export class AirStreams {
       uAxis: { value: this.axes },
       uPerp: { value: this.perps },
       uFlow: { value: this.flows },
+      uTurn: { value: STATION_IDS.map((id) => STATIONS[id].turn) },
+      uSwirl: { value: STREAM.swirlPerM },
       uRadius: { value: PROPELLER_RADIUS_M },
       uUpstream: { value: STREAM.upstreamM },
       uDownstream: { value: STREAM.downstreamM },

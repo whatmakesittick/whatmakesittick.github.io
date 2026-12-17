@@ -56,7 +56,7 @@ void main() {
   float size = mix(uSize.x, uSize.y, grow) * (0.7 + 0.6 * aSeed.z);
   float pixels = size * projectionMatrix[1][1] * uViewport.y * 0.5 / max(-view.z, 0.1);
   gl_PointSize = min(uMaxPx, pixels);
-  float fade = smoothstep(0.08, 0.5, age) * pow(1.0 - age, 0.9);
+  float fade = smoothstep(0.18, 0.55, age) * pow(1.0 - age, 0.7);
   vAlpha = uStrength * fade * inside * min(1.0, uMaxPx / max(pixels, 1.0) * 1.5);
   vLit = max(0.0, dot(direction, uSun)) * 0.7 + 0.3 * smoothstep(0.4, 1.0, age);
   vNoise = aSeed.zw;
@@ -80,7 +80,7 @@ void main() {
   float soft = (1.0 - r) * (1.0 - r);
   float alpha = soft * (0.3 + 0.7 * n) * vAlpha * uAlpha;
   if (alpha < 0.003) discard;
-  vec3 color = mix(uDust, uSunLit, 0.08 + 0.3 * vLit) * (0.92 + 0.16 * n);
+  vec3 color = mix(uDust, uSunLit, 0.1 + 0.45 * vLit) * (0.9 + 0.2 * n);
   gl_FragColor = vec4(color, alpha);
   #include <colorspace_fragment>
 }

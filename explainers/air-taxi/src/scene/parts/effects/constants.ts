@@ -58,7 +58,8 @@ export const RENDER_ORDER = {
 } as const;
 
 export const STREAM = {
-  linesPerDisc: 10,
+  linesPerDisc: 9,
+  swirlPerM: 0.28,
   segments: 44,
   upstreamM: 1.1,
   downstreamM: 6,
@@ -67,7 +68,7 @@ export const STREAM = {
   calmSpeedMs: 14,
   periodS: 1.6,
   duty: 0.55,
-  widthPx: 3.2,
+  widthPx: 4.6,
   maxTimeS: 0.55,
   groundLiftM: 0.12,
   minAxialShare: 0.12,
@@ -95,7 +96,7 @@ export const DOWNWASH = {
   lifeS: 3.2,
   startRadiusM: 1.5,
   endRadiusM: 13,
-  curlM: 1.7,
+  curlM: 2.4,
   sizeM: { start: 2.2, end: 6 },
   maxPointPx: 110,
   sectors: 16,
