@@ -11,7 +11,7 @@ description: Make a narrated video from an explainer, a vertical Short (YouTube 
 QA_PORT=<port> node e2e/tools/video.ts <folder>/<format>.<lang>.json <folder>/<format>.<lang>.mp4 [--draft]
 ```
 
-It needs the dev server (`npx vite --port <port>`, the built site has no director hook), `ffmpeg`, a Mac (Chromium draws on the GPU through Metal) and, for the `elevenlabs` voice, `ELEVENLABS_API_KEY`. Storyboards and renders stay outside the repository, in `../planning/video/<slug>/`. Next to the video the tool writes `.srt` subtitles, a `.sheet.png` contact sheet and a `voice/` folder of takes. `--draft` renders half size at 30 fps.
+It needs the dev server (`npx vite --port <port>`, the built site has no director hook), `ffmpeg`, a Mac (Chromium draws on the GPU through Metal) and, for the `elevenlabs` voice, `ELEVENLABS_API_KEY`. Storyboards and renders stay outside the repository, in `../planning/<slug>/video/`. Next to the video the tool writes `.srt` subtitles, a `.sheet.png` contact sheet and a `voice/` folder of takes. `--draft` renders half size at 30 fps.
 
 It makes two formats. Agree which one with the user first.
 
@@ -27,7 +27,7 @@ A take is made once per line and voice and then reused. A changed line or voice 
 1. **Angle.** Pick one surprising claim the explainer's copy already makes and agree it with the user in one line. It becomes the first spoken line and the title on the first shot. A Short stays on that one claim. A landscape video opens with it and then walks the explainer's chapters in order.
 2. **Read.** From the package take only what the storyboard needs: the preset ids and what each shows (`src/state/presets.ts`), the timeline's phases and their ranges, the store actions, the readout ids, and the chapter copy in `locales/en.json` for the facts.
 3. **Script.** Write the English lines first, one per shot. See "Script rules".
-4. **Storyboard.** Write `../planning/video/<slug>/<format>.en.json`, one shot per line. See "Storyboard". Start from `templates/storyboard.json`: replace every `<...>`, repeat the middle shot for each step, and treat the camera numbers as starting points. It is set up as a Short. For a landscape video change `format` and put a `chapter` on the first shot of each chapter.
+4. **Storyboard.** Write `../planning/<slug>/video/<format>.en.json`, one shot per line. See "Storyboard". Start from `templates/storyboard.json`: replace every `<...>`, repeat the middle shot for each step, and treat the camera numbers as starting points. It is set up as a Short. For a landscape video change `format` and put a `chapter` on the first shot of each chapter.
 5. **Draft.** Render with `--draft` and open the contact sheet once. Check that the subject is not cut by the frame, that something moves in every shot and that the titles read against the scene. In a Short, check also that the subject sits above the chip, that the chip shows what the voice says at that moment and that every caption fits. In a landscape video, check that the gauge does not cover the subject.
 6. **Final.** Render without `--draft` and give the user the path. You cannot hear the voice: the user judges it, and the pronunciation in other languages.
 7. **Languages.** After the user approves the English, copy the storyboard to `<format>.<lang>.json` and change `language`, the voice, every `say` and every `title`. The page follows the language, so the part labels and the chip are translated already. Each language is its own upload, since the voice, the labels and a Short's captions are part of the video.
