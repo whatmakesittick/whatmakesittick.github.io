@@ -185,8 +185,8 @@ export class ForceArrows {
     const smaller = Math.min(layout.up, layout.forward);
     const opacity =
       layout.opacity * smoothstep(smaller, COMPONENT_FADE_M.from, COMPONENT_FADE_M.to);
-    this.pushUp.place(this.point, UP, layout.up, opacity);
-    this.point.addScaledVector(UP, layout.up);
     this.pushForward.place(this.point, FORWARD, layout.forward, opacity);
+    this.point.addScaledVector(FORWARD, layout.forward);
+    this.pushUp.place(this.point, UP, layout.up, opacity);
   }
 }
