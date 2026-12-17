@@ -1,5 +1,5 @@
 import { Group, InstancedMesh, Matrix4, Object3D } from 'three';
-import type { BufferGeometry, Material, Points } from 'three';
+import type { BufferGeometry, Material, MeshStandardMaterial, Points } from 'three';
 import type { Steps } from '@core/scene/pacing';
 import type { PartContext } from '../context';
 import { instancedOf } from './city';
@@ -9,7 +9,7 @@ import { VDX_SITE } from './geography';
 import type { Plan2 } from './geography';
 import { merge, post, slab, stairFlight } from './kit';
 import type { Point3 } from './kit';
-import { cart, charger, finish, glowPoints, rounded, windsock } from './props';
+import { cart, charger, finish, glowPoints, litGlass, rounded, windsock } from './props';
 import { shapeGeometry } from './shapes';
 
 const PARAPET = { height: 1.05, thickness: 0.3 } as const;
@@ -22,6 +22,7 @@ export interface Site {
   readonly group: Group;
   readonly deck: Object3D;
   readonly glows: Points[];
+  readonly glass: MeshStandardMaterial;
 }
 
 function parapet(min: Plan2, max: Plan2, base: number): BufferGeometry[] {
@@ -63,14 +64,14 @@ export function lightStuds(context: PartContext, lights: readonly Point3[]): Ins
   return mesh;
 }
 
-function cabin(context: PartContext, [x, y, z]: Point3): Group {
+function cabin(context: PartContext, [x, y, z]: Point3, glassy: MeshStandardMaterial): Group {
   const group = new Group();
   const glass = slab([x - 4.53, y + 0.9, z - 2.53], [x + 4.53, y + 2.5, z + 2.53]);
   const left = windsock([x - 3.5, y + 3.3, z - 1.5], 0.6);
   const right = windsock([x + 14, y, z + 4], 0.6);
   group.add(
     merge(context, [rounded([9, 3.3, 5], 0.5, [x, y, z])], finish(context, 'white'), 'cabin'),
-    merge(context, [glass], finish(context, 'glass'), 'cabinGlass'),
+    merge(context, [glass], glassy, 'cabinGlass'),
     merge(
       context,
       [
@@ -162,7 +163,8 @@ export function* buildVdx(context: PartContext, city: Material): Steps<Site> {
     merge(context, parapet(min, max, top), finish(context, 'parapet'), 'parapet'),
   );
   yield;
-  group.add(cabin(context, [10, top, -26]), stairs(context, max[0], min[1] + 8.8, top));
+  const glass = litGlass(context);
+  group.add(cabin(context, [10, top, -26], glass), stairs(context, max[0], min[1] + 8.8, top));
   group.add(
     charger(context, [1.5, top, -13], [0.6, top + 0.05, -2.5]),
     cart(context, [8.5, top, -15], 0.5),
@@ -174,5 +176,5 @@ export function* buildVdx(context: PartContext, city: Material): Steps<Site> {
   anchor.position.set(0, top, 0);
   group.add(anchor);
   group.position.x = VDX_SITE.x;
-  return { group, deck: anchor, glows };
+  return { group, deck: anchor, glows, glass };
 }

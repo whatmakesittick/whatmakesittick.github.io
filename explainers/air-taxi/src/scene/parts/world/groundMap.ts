@@ -2,8 +2,10 @@ import { CanvasTexture, LinearMipmapLinearFilter } from 'three';
 import type { Steps } from '@core/scene/pacing';
 import { toRadians } from '@core/math';
 import { SUN_POSITIONS } from '../../../theme';
-import { DISTRICTS, STYLE } from './districts';
+import { DISTRICTS, STYLE, districtPivot } from './districts';
+import type { District } from './districts';
 import {
+  AIRPORT,
   CREEK,
   DOWNTOWN,
   MARINA_PATH,
@@ -19,6 +21,8 @@ import type { CityPlan, Placement } from './plan';
 export const MAP = { x0: -2800, z0: -7200, size: 14000 } as const;
 const SIZE = { main: 2048, soft: 1024 } as const;
 const BATCH = 1500;
+const SHADOW_MAX_M = 260;
+const SHADOW_MIN_HEIGHT_M = 24;
 const ARTERIAL_STEP_M = 720;
 const SAMPLE_M = 100;
 const PAVED: Readonly<Record<string, number>> = { villa: 0.5, ware: 0.8, mid: 0.85, skyline: 0.6 };
@@ -79,17 +83,19 @@ function rect(pen: Pen, p: Placement, grow: number, color: string): void {
   pen.restore();
 }
 
+function turn(pen: Pen, district: District): void {
+  const [px, pz] = districtPivot(district);
+  pen.translate(px, pz);
+  pen.rotate(-(district.angle ?? 0));
+  pen.translate(-px, -pz);
+}
+
 function paintWater(pen: Pen): void {
   const top = coastZ(creekCentreX(0)) + 400;
-  line(
-    pen,
-    [
-      [creekCentreX(CREEK.endZ), CREEK.endZ],
-      [creekCentreX(top), top],
-    ],
-    CREEK.width,
-    RED(1),
-  );
+  const reach: [number, number][] = [];
+  for (let z = CREEK.endZ; z <= top; z += SAMPLE_M) reach.push([creekCentreX(z), z]);
+  line(pen, reach, CREEK.width, RED(1));
+  pen.fillStyle = RED(1);
   pen.beginPath();
   pen.arc(creekCentreX(CREEK.endZ), CREEK.endZ, CREEK.lagoon, 0, Math.PI * 2);
   pen.fill();
@@ -123,11 +129,20 @@ function paintRoads(pen: Pen): void {
   line(
     pen,
     [
-      [-2500, 1180],
-      [1700, 1180],
+      [AIRPORT.x[0], AIRPORT.runway],
+      [AIRPORT.x[1], AIRPORT.runway],
     ],
     60,
     GREEN(0.85),
+  );
+  line(
+    pen,
+    [
+      [AIRPORT.x[0], AIRPORT.runway + 140],
+      [AIRPORT.x[1], AIRPORT.runway + 140],
+    ],
+    24,
+    GREEN(0.6),
   );
   for (let x = MAP.x0 + ARTERIAL_STEP_M / 2; x < end; x += ARTERIAL_STEP_M)
     line(
@@ -139,7 +154,10 @@ function paintRoads(pen: Pen): void {
       ROAD_WIDTH.arterial,
       GREEN(0.9),
     );
-  DISTRICTS.forEach(({ x, z, block }) => {
+  DISTRICTS.forEach((district) => {
+    const { x, z, block } = district;
+    pen.save();
+    turn(pen, district);
     for (let gx = x[0]; gx <= x[1]; gx += block)
       line(
         pen,
@@ -148,7 +166,7 @@ function paintRoads(pen: Pen): void {
           [gx, z[1]],
         ],
         ROAD_WIDTH.street,
-        GREEN(0.7),
+        GREEN(0.38),
       );
     for (let gz = z[0]; gz <= z[1]; gz += block)
       line(
@@ -158,18 +176,28 @@ function paintRoads(pen: Pen): void {
           [x[1], gz],
         ],
         ROAD_WIDTH.street,
-        GREEN(0.7),
+        GREEN(0.38),
       );
+    pen.restore();
   });
 }
 
 function paintAreas(pen: Pen): void {
-  DISTRICTS.forEach(({ kind, x, z }) => {
+  DISTRICTS.forEach((district) => {
+    const { kind, x, z } = district;
+    pen.save();
+    turn(pen, district);
     pen.fillStyle = BLUE(PAVED[kind]);
     pen.fillRect(x[0], z[0], x[1] - x[0], z[1] - z[0]);
+    pen.restore();
   });
   pen.fillStyle = BLUE(0.9);
-  pen.fillRect(-2500, 300, 4300, 1350);
+  pen.fillRect(
+    AIRPORT.x[0],
+    AIRPORT.z[0],
+    AIRPORT.x[1] - AIRPORT.x[0],
+    AIRPORT.z[1] - AIRPORT.z[0],
+  );
   pen.fillRect(SZR.startX, SZR.z - 320, 9600 - SZR.startX, 640);
   pen.beginPath();
   pen.arc(DOWNTOWN.x, DOWNTOWN.z, DOWNTOWN.radius + 500, 0, Math.PI * 2);
@@ -183,14 +211,15 @@ function shadowOf(
   reach: number,
   [dx, dz]: readonly [number, number],
 ): void {
+  const length = Math.min(p.h * reach, SHADOW_MAX_M);
   line(
     pen,
     [
       [p.x, p.z],
-      [p.x + dx * p.h * reach, p.z + dz * p.h * reach],
+      [p.x + dx * length, p.z + dz * length],
     ],
     (p.w + p.d) / 2,
-    RED(0.9),
+    RED(0.85),
   );
 }
 
@@ -213,8 +242,8 @@ function* paintPlacements(main: Pen | null, soft: Pen | null, plan: CityPlan): S
     if (p.y > 0) continue;
     if (main) rect(main, p, 0, BLUE(1));
     if (soft) {
-      shadowOf(soft, p, reach, away);
-      if (p.style === STYLE.villa) rect(soft, p, 4, GREEN(0.5));
+      if (p.h >= SHADOW_MIN_HEIGHT_M) shadowOf(soft, p, reach, away);
+      if (p.style === STYLE.villa) rect(soft, p, 5, GREEN(0.75));
     }
     if (i % BATCH === 0) yield;
   }

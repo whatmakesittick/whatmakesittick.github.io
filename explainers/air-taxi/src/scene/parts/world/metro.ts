@@ -8,9 +8,9 @@ import { beam } from './vmr';
 
 const VIADUCT = { height: 10, depth: 1.6, width: 7, span: 64, pillar: 1 } as const;
 const SHELL = { radius: 8, length: 70, flatten: 0.55 } as const;
-const AIRPORT_LINE = { from: -2600, to: 1500, z: -110 } as const;
+const AIRPORT_LINE = { from: -2600, to: 1500, z: -240 } as const;
 const LINE_END_X = 9600;
-const STATIONS_X = [-120, SZR.startX + 300, VMR_SITE.x + 30] as const;
+const STATIONS_X = [-260, SZR.startX + 300, VMR_SITE.x + 30] as const;
 
 function lineZ(x: number): number {
   return x < SZR.startX - 400 ? AIRPORT_LINE.z : szrZ(x);

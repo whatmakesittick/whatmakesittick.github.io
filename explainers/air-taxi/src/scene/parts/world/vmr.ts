@@ -9,7 +9,7 @@ import {
   RingGeometry,
   SRGBColorSpace,
 } from 'three';
-import type { BufferGeometry } from 'three';
+import type { BufferGeometry, MeshStandardMaterial } from 'three';
 import type { Steps } from '@core/scene/pacing';
 import { materialOf } from '../context';
 import type { PartContext } from '../context';
@@ -18,7 +18,7 @@ import type { DeckSpec } from './deck';
 import { VMR_SITE } from './geography';
 import { merge, post, slab, stairFlight } from './kit';
 import type { Point3 } from './kit';
-import { finish, glowPoints, rounded } from './props';
+import { finish, glowPoints, litGlass, rounded } from './props';
 import { seeded, pick } from './random';
 import { lightStuds, padLights } from './vdx';
 import type { Site } from './vdx';
@@ -96,7 +96,7 @@ function stairs(top: number): BufferGeometry[] {
   return [flight, landing];
 }
 
-function terminal(context: PartContext): Mesh[] {
+function terminal(context: PartContext, glassy: MeshStandardMaterial): Mesh[] {
   const [x0, z0] = TERMINAL.min;
   const [x1, z1] = TERMINAL.max;
   const h = TERMINAL.height;
@@ -130,7 +130,8 @@ function terminal(context: PartContext): Mesh[] {
   const rails = [beam([8, PLAZA.y + 1, -14], [x0, 1.9, -14], 0.05)];
   return [
     merge(context, [...body, tower, face], finish(context, 'white'), 'terminal'),
-    merge(context, [...glass, rim, ...hands], finish(context, 'glass'), 'terminalGlass'),
+    merge(context, glass, glassy, 'terminalGlass'),
+    merge(context, [rim, ...hands], finish(context, 'dark'), 'clockHands'),
     merge(context, [ramp], finish(context, 'concrete'), 'ramp'),
     merge(context, [...railPosts, ...rails], finish(context, 'gold'), 'rails'),
   ];
@@ -199,7 +200,13 @@ export function* buildVmr(context: PartContext): Steps<Site> {
   );
   yield;
   const lights = padLights(DECK.min, DECK.max, DECK.pads, top + 0.05);
-  group.add(lightStuds(context, lights), ...terminal(context), plaza(context), ...cars(context));
+  const glass = litGlass(context);
+  group.add(
+    lightStuds(context, lights),
+    ...terminal(context, glass),
+    plaza(context),
+    ...cars(context),
+  );
   yield;
   const glows = [
     glowPoints(context, lights, '#5dff9a', 1.1),
@@ -219,5 +226,5 @@ export function* buildVmr(context: PartContext): Steps<Site> {
   anchor.position.set(0, top, 0);
   group.add(anchor);
   group.position.x = VMR_SITE.x;
-  return { group, deck: anchor, glows };
+  return { group, deck: anchor, glows, glass };
 }

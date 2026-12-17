@@ -4,13 +4,22 @@ import { DECK_VDX_M, DECK_VMR_M, VDX_WORLD_X, VMR_WORLD_X } from '../../../model
 
 export type Plan2 = readonly [number, number];
 
-export const COAST = { x0: 0, z0: 4500, x1: 7600, z1: 1500, wave: 60, waveLength: 640 } as const;
+export const COAST = { x0: 0, z0: 4500, x1: 7400, z1: 1350, wave: 60, waveLength: 640 } as const;
 export const BEACH_M = 70;
 
-export const CREEK = { x: worldAlong(2800), slope: 0.55, width: 300, endZ: -4200, lagoon: 700 };
+export const CREEK = {
+  x: worldAlong(2800),
+  slope: 0.55,
+  bend: 160,
+  bendLength: 900,
+  width: 300,
+  endZ: -4200,
+  lagoon: 700,
+};
 export const DOWNTOWN = { x: worldAlong(10200), z: -1800, radius: 650 };
 export const SZR = { startX: worldAlong(9000), z: -600, bendX: 6000, endX: 6800, endZ: -170 };
-export const ROAD_WIDTH = { szr: 74, route: 40, arterial: 26, street: 12 } as const;
+export const AIRPORT = { x: [-2500, 1600], z: [300, 1650], runway: 900, terminal: 1450 } as const;
+export const ROAD_WIDTH = { szr: 74, route: 40, arterial: 26, street: 9 } as const;
 
 export const VDX_SITE = {
   x: VDX_WORLD_X,
@@ -28,12 +37,11 @@ export const VMR_SITE = {
 };
 
 export const MARINA_PATH: readonly Plan2[] = [
-  [9500, 1900],
-  [9000, 1350],
-  [8550, 1080],
-  [8050, 900],
-  [7650, 650],
-  [7400, 360],
+  [8500, 1800],
+  [8100, 1300],
+  [7700, 960],
+  [7340, 660],
+  [7080, 430],
 ];
 export const MARINA_WIDTH = 150;
 
@@ -47,7 +55,7 @@ export function szrZ(x: number): number {
 }
 
 export function creekCentreX(z: number): number {
-  return CREEK.x + CREEK.slope * z;
+  return CREEK.x + CREEK.slope * z + CREEK.bend * Math.sin(z / CREEK.bendLength);
 }
 
 function segmentDistance(x: number, z: number, [ax, az]: Plan2, [bx, bz]: Plan2): number {

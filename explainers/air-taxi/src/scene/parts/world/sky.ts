@@ -35,7 +35,7 @@ void main() {
     float n = streaks(p * vec2(0.35, 3.2) + vec2(0.0, noise2(p * 0.4) * 2.0));
     float m = smoothstep(1.0 - uCover, 1.25 - uCover * 0.7, n) * smoothstep(0.015, 0.14, d.y);
     m *= 0.55 + 0.45 * noise2(p * 0.9);
-    vec3 cloud = mix(uCloud, uCloudLit, clamp(pow(sunward(d), 2.5) + pow(sd, 6.0) * 0.6, 0.0, 1.0));
+    vec3 cloud = mix(uCloud, uCloudLit, clamp(pow(sunward(d), 4.0) + pow(sd, 6.0) * 0.6, 0.0, 1.0));
     c = mix(c, cloud, m * 0.8);
   }
   float disc = smoothstep(0.99988, 0.99995, sd) * smoothstep(-0.004, 0.004, d.y);

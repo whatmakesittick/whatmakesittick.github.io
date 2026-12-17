@@ -11,6 +11,7 @@ export interface District {
   readonly fill: number;
   readonly detail?: boolean;
   readonly far?: boolean;
+  readonly angle?: number;
   readonly towers: number;
   readonly height: Range;
 }
@@ -27,17 +28,23 @@ export const STYLE = {
 } as const;
 
 export const PALETTE = {
-  villa: ['#efe4d0', '#e6d6bb', '#f3ede2', '#dcc7a6', '#ead8bd', '#d6bf9c', '#f6f1e8'],
-  ware: ['#cfc7b9', '#bcb6ac', '#dad3c6', '#a8aeb2', '#c8bca7', '#e0dbd2'],
+  villa: ['#e9dcc5', '#e3d1b4', '#ece4d6', '#d9c3a1', '#e5d2b5', '#d2b993', '#efe7da'],
+  ware: ['#cfc7b9', '#bcb6ac', '#d6cfc2', '#a8aeb2', '#c8bca7', '#9fa7a4', '#c4b49a'],
   mid: ['#e7dcc8', '#d6ccbb', '#efe8dc', '#c9bca4', '#dcd5ca', '#bfb19a', '#e2cfb2'],
   glass: ['#5b7d93', '#7593a5', '#4c687a', '#8aa3b0', '#687886', '#9c8c74', '#5f8a8c'],
-  fins: ['#f1efe9', '#e5e2dc', '#d9d6d0', '#ece4d6'],
+  fins: ['#e6e3dc', '#dcd8d0', '#d1cec7', '#e2d9ca'],
   palm: ['#4f6b33', '#5a7438', '#46602f'],
+  car: ['#f1f1ef', '#c9ccd0', '#1c1e22', '#8a8f96', '#a3251f', '#26446b', '#e8e2d2'],
 } as const;
 
 const EAST = CREEK.x + 200;
 const NONE: Range = [0, 0];
 const LOW: Range = [12, 40];
+const COAST_YAW = 0.4;
+
+export function districtPivot({ x, z }: District): readonly [number, number] {
+  return [(x[0] + x[1]) / 2, (z[0] + z[1]) / 2];
+}
 
 export const DISTRICTS: readonly District[] = [
   {
@@ -116,16 +123,15 @@ export const DISTRICTS: readonly District[] = [
     towers: 0.08,
     height: [12, 38],
   },
-  { kind: 'villa', x: [EAST, 5900], z: [60, 4000], block: 60, fill: 0.85, towers: 0, height: NONE },
   {
     kind: 'villa',
-    x: [5900, 7300],
-    z: [60, 900],
-    block: 70,
+    x: [EAST - 600, 5400],
+    z: [-200, 4300],
+    block: 60,
     fill: 0.85,
-    detail: true,
-    towers: 0,
-    height: NONE,
+    angle: COAST_YAW,
+    towers: 0.03,
+    height: [14, 36],
   },
   {
     kind: 'villa',
@@ -153,6 +159,35 @@ export const DISTRICTS: readonly District[] = [
     fill: 0.35,
     towers: 0.03,
     height: [10, 30],
+  },
+  {
+    kind: 'villa',
+    x: [5400, 7700],
+    z: [60, 400],
+    block: 70,
+    fill: 0.85,
+    detail: true,
+    towers: 0.02,
+    height: [14, 30],
+  },
+  {
+    kind: 'villa',
+    x: [5000, 7400],
+    z: [400, 1500],
+    block: 60,
+    fill: 0.85,
+    towers: 0.04,
+    height: [14, 34],
+  },
+  {
+    kind: 'mid',
+    x: [6300, 7300],
+    z: [-150, 60],
+    block: 90,
+    fill: 0.7,
+    detail: true,
+    towers: 0,
+    height: [9, 20],
   },
   {
     kind: 'mid',

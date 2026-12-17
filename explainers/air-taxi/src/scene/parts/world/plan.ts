@@ -1,5 +1,6 @@
 import type { Steps } from '@core/scene/pacing';
 import {
+  AIRPORT,
   DOWNTOWN,
   MARINA_PATH,
   SZR,
@@ -9,16 +10,26 @@ import {
   nearVdx,
   nearVmr,
   onRoad,
+  ROAD_WIDTH,
   szrZ,
   waterDistance,
 } from './geography';
 import type { Plan2 } from './geography';
 import { between, pick, seeded } from './random';
 import type { Random } from './random';
-import { DISTRICTS, PALETTE, STYLE } from './districts';
+import { DISTRICTS, PALETTE, STYLE, districtPivot } from './districts';
 import type { District, Kind } from './districts';
 
-export const SHAPES = ['block', 'stepped', 'taper', 'prism', 'wall', 'spire', 'palm'] as const;
+export const SHAPES = [
+  'block',
+  'stepped',
+  'taper',
+  'prism',
+  'wall',
+  'spire',
+  'palm',
+  'jet',
+] as const;
 export type Shape = (typeof SHAPES)[number];
 
 export interface Placement {
@@ -45,6 +56,7 @@ const TOWER_SHAPES: readonly Shape[] = ['block', 'stepped', 'taper', 'prism', 's
 const CLEAR_ROAD_M = 8;
 const CLEAR_WATER_M = 25;
 const CLEAR_VDX_M = 70;
+const VMR_LOW_CLEAR_M = 75;
 const SPIRE_SHARE = 0.3;
 const CROWN_SHARE = 0.55;
 const MARINA_STEP_M = 62;
@@ -67,18 +79,44 @@ class Builder {
     };
   }
 
-  free(x: number, z: number, reach: number): boolean {
+  private frame = { x: 0, z: 0, yaw: 0 };
+
+  enter(pivot: Plan2, yaw: number): void {
+    this.frame = { x: pivot[0], z: pivot[1], yaw };
+  }
+
+  world(x: number, z: number): Plan2 {
+    const { yaw } = this.frame;
+    if (!yaw) return [x, z];
+    const u = x - this.frame.x;
+    const v = z - this.frame.z;
+    const c = Math.cos(yaw);
+    const s = Math.sin(yaw);
+    return [this.frame.x + u * c + v * s, this.frame.z - u * s + v * c];
+  }
+
+  placed(placement: Omit<Placement, 'y'> & { y?: number }): Placement {
+    const [x, z] = this.world(placement.x, placement.z);
+    return { y: 0, ...placement, x, z, yaw: placement.yaw + this.frame.yaw };
+  }
+
+  flat(placement: Omit<Placement, 'y'>): void {
+    this.plan.flat.push(this.placed(placement));
+  }
+
+  free(localX: number, localZ: number, reach: number): boolean {
+    const [x, z] = this.world(localX, localZ);
     return (
       !onRoad(x, z, reach + CLEAR_ROAD_M) &&
       waterDistance(x, z) > reach + CLEAR_WATER_M &&
       !nearVdx(x, z, reach + CLEAR_VDX_M) &&
-      !nearVmr(x, z, VMR_SITE.clear + reach) &&
+      !nearVmr(x, z, VMR_LOW_CLEAR_M + reach) &&
       Math.hypot(x - DOWNTOWN.x, z - DOWNTOWN.z) > DOWNTOWN.radius + reach
     );
   }
 
   add(shape: Shape, placement: Omit<Placement, 'y'> & { y?: number }): Placement {
-    const item = { y: 0, ...placement };
+    const item = this.placed(placement);
     this.plan.shapes[shape].push(item);
     return item;
   }
@@ -99,13 +137,24 @@ class Builder {
   }
 
   tower(x: number, z: number, h: number, yaw: number, far = false): void {
+    if (nearVmr(x, z, VMR_SITE.clear)) return;
     const r = this.random;
     const style = r() < 0.6 ? STYLE.glass : STYLE.fins;
     const shape = pick(r, TOWER_SHAPES);
     const w = between(r, 26, 44);
     const d = shape === 'prism' ? w : between(r, 24, 40);
     const color = pick(r, style === STYLE.glass ? PALETTE.glass : PALETTE.fins);
-    const tower = this.add(shape, { x, z, w, d, h, yaw, style, color, lit: between(r, 0.35, 0.8) });
+    const tower = this.add(shape, {
+      x,
+      z,
+      w,
+      d,
+      h,
+      yaw,
+      style,
+      color,
+      lit: between(r, 0.12, 0.45),
+    });
     if (far) this.plan.far.add(tower);
     if (r() < SPIRE_SHARE) {
       const s = this.add('spire', {
@@ -142,6 +191,21 @@ type Maker = (builder: Builder, centre: Plan2, block: number, district: District
 
 function villa(b: Builder, [cx, cz]: Plan2, block: number, district: District): void {
   const r = b.random;
+  if (r() < district.towers && b.free(cx, cz, block / 2)) {
+    const [low, high] = district.height;
+    b.add('block', {
+      x: cx,
+      z: cz,
+      w: block * between(r, 0.45, 0.7),
+      d: block * between(r, 0.4, 0.6),
+      h: between(r, low, high),
+      yaw: 0,
+      style: r() < 0.6 ? STYLE.mid : STYLE.fins,
+      color: pick(r, PALETTE.mid),
+      lit: between(r, 0.1, 0.3),
+    });
+    return;
+  }
   const plot = block / 2;
   for (let i = 0; i < 4; i += 1) {
     const x = cx + ((i % 2) - 0.5) * plot;
@@ -162,7 +226,7 @@ function villa(b: Builder, [cx, cz]: Plan2, block: number, district: District): 
       lit: between(r, 0.15, 0.4),
     };
     if (!district.detail) {
-      b.plan.flat.push({ ...item, y: 0 });
+      b.flat(item);
       continue;
     }
     b.add('block', item);
@@ -194,8 +258,47 @@ function villa(b: Builder, [cx, cz]: Plan2, block: number, district: District): 
   }
 }
 
-function ware(b: Builder, [cx, cz]: Plan2, block: number, district: District): void {
+const WARE_MIXED = { height: [14, 32] as const, towers: 0, fill: 1 };
+
+function wareExtras(b: Builder, item: Placement): void {
   const r = b.random;
+  for (let k = r() < 0.5 ? 1 : 2; k > 0; k -= 1) {
+    b.add('block', {
+      x: item.x + between(r, -0.3, 0.3) * item.w,
+      y: item.h,
+      z: item.z + between(r, -0.3, 0.3) * item.d,
+      w: between(r, 3, 6),
+      d: between(r, 2.5, 4),
+      h: between(r, 1.6, 2.6),
+      yaw: 0,
+      style: STYLE.ware,
+      color: '#b9b6b0',
+      lit: 0,
+    });
+  }
+  if (r() < 0.45)
+    b.add('block', {
+      x: item.x,
+      y: 3.8,
+      z: item.z + item.d / 2 + 1.6,
+      w: item.w * between(r, 0.4, 0.8),
+      d: 3.2,
+      h: 0.3,
+      yaw: 0,
+      style: STYLE.plain,
+      color: '#e0dbd0',
+      lit: 0,
+    });
+  if (r() < 0.3) b.palm(item.x + item.w / 2 + 5, item.z + item.d / 2 + 5);
+}
+
+function ware(b: Builder, centre: Plan2, block: number, district: District): void {
+  const r = b.random;
+  if (district.detail && r() < 0.14 && centre[1] > 0) {
+    mid(b, centre, block, { ...district, ...WARE_MIXED });
+    return;
+  }
+  const [cx, cz] = centre;
   const count = r() < 0.5 ? 1 : 2;
   for (let i = 0; i < count; i += 1) {
     const x = cx + (count === 2 ? (i - 0.5) * block * 0.45 : 0);
@@ -205,6 +308,7 @@ function ware(b: Builder, [cx, cz]: Plan2, block: number, district: District): v
     const park = r() < 0.18;
     const item = {
       x,
+      y: 0,
       z: cz,
       w,
       d,
@@ -214,8 +318,12 @@ function ware(b: Builder, [cx, cz]: Plan2, block: number, district: District): v
       color: pick(r, PALETTE.ware),
       lit: park ? 0.7 : 0.05,
     };
-    if (district.detail) b.add('block', item);
-    else b.plan.flat.push({ ...item, y: 0 });
+    if (!district.detail) {
+      b.flat(item);
+      continue;
+    }
+    b.add('block', item);
+    if (!park) wareExtras(b, item);
   }
 }
 
@@ -279,13 +387,17 @@ const MAKERS: Readonly<Record<Kind, Maker>> = { villa, ware, mid, skyline };
 function* districts(b: Builder): Steps<void> {
   for (const district of DISTRICTS) {
     const { block } = district;
+    b.enter(districtPivot(district), district.angle ?? 0);
     for (let x = district.x[0] + block / 2; x < district.x[1]; x += block) {
       for (let z = district.z[0] + block / 2; z < district.z[1]; z += block) {
-        if (!isWater(x, z) && !onRoad(x, z, 0)) MAKERS[district.kind](b, [x, z], block, district);
+        const [wx, wz] = b.world(x, z);
+        if (!isWater(wx, wz) && !onRoad(wx, wz, 0))
+          MAKERS[district.kind](b, [x, z], block, district);
       }
       yield;
     }
   }
+  b.enter([0, 0], 0);
 }
 
 function downtown(b: Builder): void {
@@ -332,7 +444,8 @@ function marina(b: Builder): void {
     const nz = (bx - ax) / length;
     for (let t = 0; t < length; t += MARINA_STEP_M * between(r, 0.8, 1.2)) {
       for (const side of [-1, 1]) {
-        const off = side * between(r, 125, 175);
+        const back = r() < 0.45;
+        const off = side * (back ? between(r, 250, 330) : between(r, 115, 165));
         const x = ax + ((bx - ax) * t) / length + nx * off;
         const z = az + ((bz - az) * t) / length + nz * off;
         if (z > coastZ(x) - 90 || isWater(x, z) || nearVmr(x, z, VMR_SITE.clear)) continue;
@@ -341,7 +454,7 @@ function marina(b: Builder): void {
           b.plan.twisted = [x, z];
           continue;
         }
-        b.tower(x, z, between(r, 150, 400), Math.atan2(nz, nx));
+        b.tower(x, z, between(r, 150, 400) * (back ? 0.7 : 1), Math.atan2(nz, nx));
         if (r() < 0.5) b.palm(x - nx * off * 0.45, z - nz * off * 0.45);
       }
     }
@@ -350,7 +463,7 @@ function marina(b: Builder): void {
 
 function beachRow(b: Builder): void {
   const r = b.random;
-  for (let x = 7600; x < 10200; x += 70 * between(r, 0.85, 1.2)) {
+  for (let x = 7400; x < 10200; x += 70 * between(r, 0.85, 1.2)) {
     const z = coastZ(x) - between(r, 150, 210);
     if (!isWater(x, z) && b.free(x, z, 20)) b.tower(x, z, between(r, 120, 260), -0.37);
     if (x % 3 < 1.6) b.palm(x, coastZ(x) - 95);
@@ -369,6 +482,100 @@ function palmRows(b: Builder): void {
   }
 }
 
+const CAR = {
+  spacing: 6.5,
+  chance: 0.22,
+  reach: 450,
+  depth: 650,
+  length: 4.4,
+  width: 1.8,
+  height: 1.45,
+} as const;
+
+function carAt(b: Builder, x: number, z: number, yaw: number): void {
+  const r = b.random;
+  if (
+    Math.abs(z) > CAR.depth ||
+    r() > CAR.chance ||
+    isWater(x, z) ||
+    nearVdx(x, z, 8) ||
+    nearVmr(x, z, 60)
+  )
+    return;
+  b.add('block', {
+    x,
+    z,
+    w: CAR.length,
+    d: CAR.width,
+    h: CAR.height,
+    yaw,
+    style: STYLE.plain,
+    color: pick(r, PALETTE.car),
+    lit: 0,
+  });
+}
+
+function parkedCars(b: Builder): void {
+  for (const district of DISTRICTS) {
+    if (!district.detail) continue;
+    const { x, z, block } = district;
+    const kerb = ROAD_WIDTH.street / 2 - 1.1;
+    for (let gx = x[0]; gx <= x[1]; gx += block) {
+      if (Math.abs(gx) > CAR.reach && Math.abs(gx - VMR_SITE.x) > CAR.reach) continue;
+      for (let gz = z[0]; gz < z[1]; gz += CAR.spacing)
+        [-kerb, kerb].forEach((o) => carAt(b, gx + o, gz, Math.PI / 2));
+    }
+    for (let gz = z[0]; gz <= z[1]; gz += block) {
+      for (let gx = Math.max(x[0], -CAR.reach); gx < Math.min(x[1], CAR.reach); gx += CAR.spacing)
+        [-kerb, kerb].forEach((o) => carAt(b, gx, gz + o, 0));
+    }
+  }
+}
+
+const PIERS_X = [-1500, -1100, -700, -300] as const;
+const JET_M = 62;
+
+function airport(b: Builder): void {
+  const terminal = AIRPORT.terminal;
+  b.add('block', {
+    x: -1000,
+    z: terminal + 60,
+    w: 1500,
+    d: 110,
+    h: 24,
+    yaw: 0,
+    style: STYLE.glass,
+    color: PALETTE.glass[3],
+    lit: 0.6,
+  });
+  PIERS_X.forEach((x) => {
+    b.add('block', {
+      x,
+      z: terminal - 120,
+      w: 36,
+      d: 240,
+      h: 14,
+      yaw: 0,
+      style: STYLE.glass,
+      color: PALETTE.glass[0],
+      lit: 0.6,
+    });
+    for (const side of [-1, 1])
+      for (const stand of [-70, 40])
+        b.add('jet', {
+          x: x + side * 58,
+          z: terminal - 120 + stand,
+          w: JET_M,
+          d: JET_M,
+          h: JET_M,
+          yaw: side > 0 ? Math.PI : 0,
+          style: STYLE.plain,
+          color: '#eef0f2',
+          lit: 0,
+        });
+  });
+}
+
 export function* planCity(seed: number): Steps<CityPlan> {
   const builder = new Builder(seeded(seed));
   yield* districts(builder);
@@ -378,5 +585,7 @@ export function* planCity(seed: number): Steps<CityPlan> {
   marina(builder);
   beachRow(builder);
   palmRows(builder);
+  parkedCars(builder);
+  airport(builder);
   return builder.plan;
 }

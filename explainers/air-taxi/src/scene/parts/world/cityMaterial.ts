@@ -65,13 +65,14 @@ void main() {
     vec2 t = normalize(vec2(-vLocalNormal.z, vLocalNormal.x) + vec2(1e-5));
     float u = dot(vLocal.xz, t);
     float y = vLocal.y;
-    vec2 cellSize = style == 0.0 ? vec2(3.8, 3.6) : style == 1.0 ? vec2(3.3, 3.2) : style == 2.0 ? vec2(1.7, 3.9)
+    vec2 cellSize = style == 0.0 ? vec2(5.2, 3.6) : style == 1.0 ? vec2(3.3, 3.2) : style == 2.0 ? vec2(1.7, 3.9)
       : style == 4.0 ? vec2(1.5, 3.3) : style == 6.0 ? vec2(8.0, 3.0) : vec2(1.0, 4.0);
-    vec2 winSize = style == 0.0 ? vec2(0.36, 0.42) : style == 1.0 ? vec2(0.58, 0.52) : style == 2.0 ? vec2(0.92, 0.8)
+    vec2 winSize = style == 0.0 ? vec2(0.3, 0.4) : style == 1.0 ? vec2(0.58, 0.52) : style == 2.0 ? vec2(0.92, 0.8)
       : style == 4.0 ? vec2(0.6, 0.74) : style == 6.0 ? vec2(0.92, 0.42) : vec2(0.0);
     vec2 c = vec2(u, y) / cellSize;
     vec2 fw = fwidth(c);
     float far = smoothstep(0.3, 0.8, max(fw.x, fw.y));
+    float blink = smoothstep(0.12, 0.45, max(fw.x, fw.y));
     vec2 id = floor(c);
     win = band(c.x, winSize.x, fw.x) * band(c.y, winSize.y, fw.y);
     float ground = step(y, 4.2) * step(0.5, vSize.y / 30.0);
@@ -85,9 +86,9 @@ void main() {
     float roll = hash12(id + vec2(seed * 13.7, seed * 7.3));
     float row = hash12(vec2(id.y, seed * 31.0));
     float on = style == 2.0 ? step(row, vInfo.z) * step(0.25, roll) : step(roll, vInfo.z);
-    on = mix(on, vInfo.z * 0.8, far);
+    on = mix(on, vInfo.z * 0.45, blink);
     float pick = hash12(id.yx + seed);
-    tone = pick < 0.6 ? vec3(1.0, 0.72, 0.42) : pick < 0.85 ? vec3(1.0, 0.9, 0.75) : vec3(0.72, 0.84, 1.0);
+    tone = pick < 0.7 ? vec3(1.0, 0.7, 0.4) : pick < 0.9 ? vec3(1.0, 0.84, 0.62) : vec3(0.72, 0.84, 1.0);
     tone = mix(tone, vec3(1.0, 0.8, 0.58), far);
     lights = on * uNight;
     float crown = step(60.0, vSize.y) * step(vSize.y - 3.0, y) * step(style, 4.0);
@@ -97,14 +98,15 @@ void main() {
     vec2 edge = vSize.xz * 0.5 - abs(vLocal.xz);
     float rim = 1.0 - smoothstep(0.35, 0.7, min(edge.x, edge.y));
     albedo *= 0.78 + 0.1 * noise2(vLocal.xz * 0.4) + 0.28 * rim;
+    if (style == 3.0) albedo *= 1.0 + 0.22 * band(vLocal.x / 7.0, 0.18, fwidth(vLocal.x / 7.0));
   }
-  vec3 color = lit(albedo, n);
+  vec3 color = lit(albedo, n, sunReach(vWorld.y));
   if (win > 0.0) {
     vec3 r = reflect(-v, n);
     float fres = 0.06 + 0.94 * pow(1.0 - max(dot(n, v), 0.0), 4.0);
-    vec3 pane = mix(vColor * 0.08 + vec3(0.02, 0.03, 0.04), skyColor(r) * 0.8, 0.25 + 0.6 * fres);
+    vec3 pane = mix(vColor * 0.08 + vec3(0.03, 0.045, 0.07), envColor(r) * 0.85, 0.25 + 0.6 * fres);
     pane += uGlow * pow(max(dot(r, uSun), 0.0), 90.0) * 4.0;
-    pane = mix(pane, tone * 1.7, lights);
+    pane = mix(pane, tone * (style == 0.0 ? 0.5 : 0.85), lights);
     color = mix(color, pane, win);
   }
   float foot = mix(0.55, 1.0, smoothstep(0.0, 7.0, vWorld.y)) * mix(0.8, 1.0, smoothstep(0.0, 70.0, vWorld.y));

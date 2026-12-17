@@ -5,12 +5,13 @@ import {
   Float32BufferAttribute,
   BufferGeometry,
   Group,
+  MeshStandardMaterial,
   Points,
   PointsMaterial,
   TubeGeometry,
   Vector3,
 } from 'three';
-import type { MeshStandardMaterial } from 'three';
+import type { Scheme } from '@core/theme';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import type { MaterialFinish } from '@core/scene/materials';
 import { WORLD_GROUP, materialOf, owned } from '../context';
@@ -20,7 +21,7 @@ import type { Point3 } from './kit';
 
 export const FINISH = {
   white: { color: '#ecebe6', roughness: 0.55 },
-  concrete: { color: '#d4d0c8', roughness: 0.85 },
+  concrete: { color: '#b8b3a9', roughness: 0.85 },
   parapet: { color: '#b4b8bb', roughness: 0.8 },
   dark: { color: '#25282c', roughness: 0.55 },
   glass: { color: '#1a2731', roughness: 0.06, metalness: 0.5 },
@@ -35,6 +36,20 @@ export type FinishName = keyof typeof FINISH;
 
 export function finish(context: PartContext, name: FinishName): MeshStandardMaterial {
   return materialOf(context, 'vertiport', FINISH[name]);
+}
+
+const INTERIOR: Readonly<Record<Scheme, { color: string; strength: number }>> = {
+  dark: { color: '#ffb877', strength: 0.85 },
+  light: { color: '#2c3d4c', strength: 0.4 },
+};
+
+export function litGlass(context: PartContext): MeshStandardMaterial {
+  return owned(context, 'vertiport', new MeshStandardMaterial(FINISH.glass));
+}
+
+export function lightInterior(material: MeshStandardMaterial, scheme: Scheme): void {
+  material.emissive.set(INTERIOR[scheme].color);
+  material.emissiveIntensity = INTERIOR[scheme].strength;
 }
 
 export function rounded(size: Point3, radius: number, [x, y, z]: Point3): BufferGeometry {

@@ -88,15 +88,22 @@ float sunward(vec3 d) {
   return dot(normalize(d.xz + vec2(1e-5)), normalize(uSun.xz)) * 0.5 + 0.5;
 }
 
-vec3 skyColor(vec3 d) {
+vec3 skyBase(vec3 d) {
   float y = max(d.y, 0.0);
   float s = sunward(d);
-  vec3 c = mix(uHorizon, uHorizonSun, pow(s, 3.0));
-  c = mix(c, uZenith, smoothstep(0.0, 1.0, pow(y, 0.55) * (1.25 - 0.4 * s)));
-  float belt = (1.0 - s) * smoothstep(0.0, 0.05, y) * (1.0 - smoothstep(0.07, 0.3, y));
-  c = mix(c, uBelt, belt * 0.55);
+  vec3 c = mix(uHorizon, uHorizonSun, pow(s, 4.0));
+  c = mix(c, uZenith, smoothstep(0.0, 1.0, pow(y, 0.45) * (1.45 - 0.5 * s)));
+  float belt = (1.0 - s) * smoothstep(0.0, 0.04, y) * (1.0 - smoothstep(0.06, 0.22, y));
+  return mix(c, uBelt, belt * 0.45);
+}
+
+vec3 sunGlow(vec3 d) {
   float sd = max(dot(d, uSun), 0.0);
-  return c + uGlow * (0.32 * pow(sd, 5.0) + 0.9 * pow(sd, 42.0)) * (1.0 - 0.6 * y);
+  return uGlow * (0.28 * pow(sd, 6.0) + 0.8 * pow(sd, 48.0)) * (1.0 - 0.6 * max(d.y, 0.0));
+}
+
+vec3 skyColor(vec3 d) {
+  return skyBase(d) + sunGlow(d);
 }
 
 vec3 hazed(vec3 color, vec3 p) {
@@ -110,11 +117,21 @@ vec3 hazed(vec3 color, vec3 p) {
   float f = 1.0 - exp(-uHaze.x * dist * avg);
   f = max(f, smoothstep(${FAR_FADE.start.toFixed(1)}, ${FAR_FADE.end.toFixed(1)}, dist));
   vec3 level = normalize(vec3(ray.x, max(ray.y, 0.0) * 0.25, ray.z) + vec3(1e-4));
-  return mix(color, skyColor(level), f);
+  return mix(color, skyBase(level) + sunGlow(level) * 0.2, f);
 }
 
-vec3 lit(vec3 albedo, vec3 n) {
-  float d = max(dot(n, uSun), 0.0);
+vec3 envColor(vec3 r) {
+  vec3 level = normalize(vec3(r.x, max(r.y, 0.0), r.z) + vec3(1e-4));
+  vec3 sky = skyBase(level) + sunGlow(level) * smoothstep(-0.1, 0.0, r.y);
+  return mix(sky, uGroundLight * 0.5, smoothstep(0.0, 0.25, -r.y));
+}
+
+float sunReach(float y) {
+  return mix(1.0, 0.18 + 0.82 * smoothstep(6.0, 170.0, y), uNight);
+}
+
+vec3 lit(vec3 albedo, vec3 n, float reach) {
+  float d = max(dot(n, uSun), 0.0) * reach;
   vec3 ambient = mix(uGroundLight, uSkyLight, n.y * 0.5 + 0.5);
   return albedo * (d * uSunLight + ambient);
 }

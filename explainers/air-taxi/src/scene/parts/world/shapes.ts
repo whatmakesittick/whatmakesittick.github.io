@@ -130,7 +130,17 @@ export function twisted(): BufferGeometry {
   return merged(parts);
 }
 
+function jet(): BufferGeometry {
+  return merged([
+    slab(0.05, 0.12, 1).scale(1, 1, 0.11),
+    slab(0.07, 0.085, 1).scale(0.24, 1, 1),
+    slab(0.12, 0.3, 1).scale(0.12, 1, 0.016).translate(-0.44, 0, 0),
+    slab(0.11, 0.125, 1).scale(0.1, 1, 0.32).translate(-0.45, 0, 0),
+  ]);
+}
+
 export function shapeGeometry(shape: Shape): BufferGeometry {
+  if (shape === 'jet') return jet();
   if (shape === 'stepped')
     return merged(STEPS.map(([bottom, top, scale]) => slab(bottom, top, scale)));
   if (shape === 'taper') return taper();

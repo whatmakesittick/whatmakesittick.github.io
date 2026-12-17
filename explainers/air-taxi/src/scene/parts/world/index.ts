@@ -1,5 +1,5 @@
 import { Group } from 'three';
-import type { PointsMaterial, Vector3 , Object3D } from 'three';
+import type { PointsMaterial, Vector3, Object3D } from 'three';
 import type { Steps } from '@core/scene/pacing';
 import { smoothstep } from '@core/math';
 import type { Scheme } from '@core/theme';
@@ -7,6 +7,7 @@ import type { FlightReading, PartId } from '../../../ids';
 import type { PartContext } from '../context';
 import type { SurfaceKind, WorldPart } from '../types';
 import { applyLook, atmosphereUniforms } from './atmosphere';
+import { airportLights } from './airport';
 import { buildCity, cityMaterials } from './city';
 import { Footprints } from './footprints';
 import { VDX_SITE, VMR_SITE, isWater } from './geography';
@@ -14,6 +15,7 @@ import { groundMesh } from './ground';
 import { paintGround } from './groundMap';
 import { buildMetro } from './metro';
 import { SHAPES, planCity } from './plan';
+import { lightInterior } from './props';
 import { skyDome } from './sky';
 import { buildVdx } from './vdx';
 import { buildVmr } from './vmr';
@@ -56,10 +58,13 @@ export function* buildWorld(context: PartContext): Steps<WorldPart> {
       (shape) => plan.shapes[shape],
     ),
   );
-  const glows = [...vdx.glows, ...vmr.glows];
+  const airport = airportLights(context);
+  group.add(...airport);
+  const glows = [...vdx.glows, ...vmr.glows, ...airport];
   const setScheme = (scheme: Scheme): void => {
     applyLook(uniforms, scheme);
     glows.forEach((points) => ((points.material as PointsMaterial).opacity = GLOW_OPACITY[scheme]));
+    [vdx.glass, vmr.glass].forEach((material) => lightInterior(material, scheme));
     context.invalidate();
   };
   setScheme(context.scheme);
