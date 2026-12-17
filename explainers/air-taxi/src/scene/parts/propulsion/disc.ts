@@ -74,7 +74,7 @@ void main() {
   float pitch = uPitch + mix(0.27, -0.12, span);
   vec3 bladeNormal = normalize(cos(pitch) * vAxis - sin(pitch) * tangent);
   vec3 halfway = normalize(uSun + view);
-  float glint = pow(abs(dot(bladeNormal, halfway)), 48.0) * smoothstep(0.0, 0.08, uSun.y + 0.05);
+  float glint = pow(abs(dot(bladeNormal, halfway)), 14.0) * smoothstep(0.0, 0.08, uSun.y + 0.05);
   float lag = 0.07 * span * span;
   float period = TAU / BLADES;
   float behind = mod(uSigma * (uBlade - psi) - lag + 0.04, period);
@@ -89,7 +89,7 @@ void main() {
   float sheen = 0.12 + 0.5 * pow(1.0 - facing, 2.0);
   vec3 sunInPlane = uSun - dot(uSun, vAxis) * vAxis;
   float toSun = dot(normalize(vRadial), sunInPlane / max(length(sunInPlane), 0.001));
-  float lit = mix(0.12, 1.0, smoothstep(-0.35, 0.85, toSun));
+  float lit = mix(0.04, 1.0, smoothstep(-0.2, 0.9, toSun));
   tipRing *= lit;
   vec3 color = mix(uDark, uSheen, sheen * (1.0 - 0.7 * root));
   color = mix(color, uTip, tipRing * 0.75);
@@ -97,12 +97,12 @@ void main() {
   float veil = (1.0 - pow(1.0 - clamp(veil0, 0.0, 0.95), graze)) * rim;
   graze = min(graze, 2.5);
   float alpha = veil + tipRing * 0.22 * uBlur * graze;
-  float bright = glint * (uBlur * (0.35 + 0.65 * ghost) + uSmear * smear) * 0.9;
+  float bright = glint * (uBlur * (0.3 + 0.7 * ghost) + uSmear * smear) * (0.25 + 0.4 * span) * lit;
   if (vBand > 0.5) {
     float edge = 1.0 - smoothstep(HALF_BAND * 0.3, HALF_BAND, abs(vHeight));
     color = mix(uSheen, uTip, 0.6);
-    alpha = uBlur * 0.2 * edge * mix(0.3, 1.0, 1.0 - facing) * lit * lit;
-    bright = glint * uBlur * 0.4 * edge;
+    alpha = uBlur * 0.3 * edge * pow(1.0 - facing, 3.0) * mix(0.25, 1.0, lit);
+    bright = glint * uBlur * 0.3 * edge * lit;
   }
   color += uSunColor * bright;
   float shown = clamp(alpha + bright * 0.7, 0.0, 0.92);

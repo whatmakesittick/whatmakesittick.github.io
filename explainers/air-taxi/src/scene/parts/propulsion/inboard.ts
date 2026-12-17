@@ -312,6 +312,7 @@ export function buildInboard(
   follower.position.set(FOLLOWER_ARM.ground[0], FOLLOWER_ARM.ground[1], 0);
   const electronics = internalsGroup(context, finishes, kit.internals, ['dark', 'cooler']);
   electronics.position.set(NACELLE.bulkheadAt - 0.05, 0, 0);
+  const bulkhead = mesh(kit.bulkhead, finishes.get('bay'));
   root.add(
     nacelle,
     liner,
@@ -319,7 +320,7 @@ export function buildInboard(
     follower,
     electronics,
     cables,
-    mesh(kit.bulkhead, finishes.get('bay')),
+    bulkhead,
     mesh(kit.mouth, finishes.get('lip')),
     mesh(kit.mounts, finishes.get('mast')),
     mesh(kit.drums, finishes.get('ring')),
@@ -339,6 +340,7 @@ export function buildInboard(
       skinOf(ring),
       skinOf(liner, true),
       skinOf(cowlLiner, true),
+      skinOf(bulkhead, true),
     ],
     internals: [copper, electronics],
   };

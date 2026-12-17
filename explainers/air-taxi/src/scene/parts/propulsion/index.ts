@@ -122,20 +122,14 @@ export function* buildPropulsion(context: PartContext): Steps<PropulsionPart> {
     };
   });
   yield;
-  const blades: Record<Side, BladeSet> = {
-    1: new BladeSet(
+  const bladeSet = (hand: Side) =>
+    new BladeSet(
       context,
-      bladeGeometry(1, colors.blade, colors.bladeTip),
+      bladeGeometry(hand, colors.blade, colors.bladeTip),
       bladeMaterial,
-      handSlots[1],
-    ),
-    [-1]: new BladeSet(
-      context,
-      bladeGeometry(-1, colors.blade, colors.bladeTip),
-      bladeMaterial,
-      handSlots[-1],
-    ),
-  };
+      handSlots[hand],
+    );
+  const blades: Record<Side, BladeSet> = { 1: bladeSet(1), [-1]: bladeSet(-1) };
   group.add(blades[1].mesh, blades[-1].mesh);
   yield;
   const cables = owned(context, 'battery', cableMaterial(colors.cable));
@@ -254,7 +248,7 @@ export function* buildPropulsion(context: PartContext): Steps<PropulsionPart> {
         runningRpm = Math.max(runningRpm, flight.rpm[i]);
         runningPitch = flight.bladePitch[i];
       });
-      const thrust = flight.forces.propUp + flight.forces.propForward;
+      const thrust = flight.forces.propTotal;
       power.fill(0);
       let moving = false;
       stations.forEach((station, i) => {

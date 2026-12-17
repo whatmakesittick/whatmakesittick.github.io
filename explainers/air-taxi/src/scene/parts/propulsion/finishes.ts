@@ -1,5 +1,5 @@
 import { DoubleSide, MeshPhysicalMaterial } from 'three';
-import type { Material, MeshStandardMaterial } from 'three';
+import type { MeshStandardMaterial } from 'three';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
 import type { MaterialFinish } from '@core/scene/materials';
 import type { Scheme } from '@core/theme';
@@ -8,7 +8,7 @@ import type { AirTaxiColors } from '../../../theme';
 import { schemeColors } from '../../../theme';
 import type { PartContext } from '../context';
 import { materialOf, owned } from '../context';
-import { CUTAWAY, RENDER_ORDER } from './constants';
+import { CUTAWAY } from './constants';
 
 export type FinishId =
   | 'ring'
@@ -138,8 +138,4 @@ export function createFinishes(context: PartContext): Finishes {
     glass,
     blades,
   };
-}
-
-export function glassOrder(material: Material): number {
-  return material.transparent ? RENDER_ORDER.glass : 0;
 }
