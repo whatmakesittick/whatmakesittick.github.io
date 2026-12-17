@@ -43,7 +43,7 @@ export interface WholePodKit {
   readonly internals: InternalSet;
 }
 
-const PROFILE_STEPS = 44;
+const PROFILE_STEPS = 30;
 const EDGE = 0.004;
 const LIP_TUBE = 0.006;
 
