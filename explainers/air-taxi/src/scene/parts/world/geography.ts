@@ -1,0 +1,102 @@
+import { clamp, lerp, smoothstep } from '@core/math';
+import { worldAlong } from '../../../model/route';
+import { DECK_VDX_M, DECK_VMR_M, VDX_WORLD_X, VMR_WORLD_X } from '../../../model/scale';
+
+export type Plan2 = readonly [number, number];
+
+export const COAST = { x0: 0, z0: 4500, x1: 7600, z1: 1500, wave: 60, waveLength: 640 } as const;
+export const BEACH_M = 70;
+
+export const CREEK = { x: worldAlong(2800), slope: 0.55, width: 300, endZ: -4200, lagoon: 700 };
+export const DOWNTOWN = { x: worldAlong(10200), z: -1800, radius: 650 };
+export const SZR = { startX: worldAlong(9000), z: -600, bendX: 6000, endX: 6800, endZ: -170 };
+export const ROAD_WIDTH = { szr: 74, route: 40, arterial: 26, street: 12 } as const;
+
+export const VDX_SITE = {
+  x: VDX_WORLD_X,
+  deck: DECK_VDX_M,
+  min: [-26, -34] as Plan2,
+  max: [30, 56] as Plan2,
+  pads: [[0, 0] as Plan2, [2, 31] as Plan2],
+};
+
+export const VMR_SITE = {
+  x: VMR_WORLD_X,
+  deck: DECK_VMR_M,
+  half: 15,
+  clear: 260,
+};
+
+export const MARINA_PATH: readonly Plan2[] = [
+  [9500, 1900],
+  [9000, 1350],
+  [8550, 1080],
+  [8050, 900],
+  [7650, 650],
+  [7400, 360],
+];
+export const MARINA_WIDTH = 150;
+
+export function coastZ(x: number): number {
+  const base = lerp(COAST.z0, COAST.z1, smoothstep(x, COAST.x0, COAST.x1));
+  return base + COAST.wave * Math.sin(x / COAST.waveLength);
+}
+
+export function szrZ(x: number): number {
+  return lerp(SZR.z, SZR.endZ, smoothstep(x, SZR.bendX, SZR.endX));
+}
+
+export function creekCentreX(z: number): number {
+  return CREEK.x + CREEK.slope * z;
+}
+
+function segmentDistance(x: number, z: number, [ax, az]: Plan2, [bx, bz]: Plan2): number {
+  const dx = bx - ax;
+  const dz = bz - az;
+  const t = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz), 0, 1);
+  return Math.hypot(x - ax - t * dx, z - az - t * dz);
+}
+
+export function pathDistance(x: number, z: number, path: readonly Plan2[]): number {
+  let best = Infinity;
+  for (let i = 1; i < path.length; i += 1)
+    best = Math.min(best, segmentDistance(x, z, path[i - 1], path[i]));
+  return best;
+}
+
+export function creekDistance(x: number, z: number): number {
+  const across = Math.abs(x - creekCentreX(z)) / Math.hypot(1, CREEK.slope);
+  const lagoon = Math.hypot(x - creekCentreX(CREEK.endZ), z - CREEK.endZ) - CREEK.lagoon;
+  const reach = z < CREEK.endZ ? Infinity : across - CREEK.width / 2;
+  return Math.min(reach, lagoon);
+}
+
+export function waterDistance(x: number, z: number): number {
+  const sea = coastZ(x) - z;
+  const marina = pathDistance(x, z, MARINA_PATH) - MARINA_WIDTH / 2;
+  return Math.min(sea, marina, creekDistance(x, z));
+}
+
+export function isWater(x: number, z: number): boolean {
+  return waterDistance(x, z) < 0;
+}
+
+export function nearVdx(x: number, z: number, margin: number): boolean {
+  const lx = x - VDX_SITE.x;
+  return (
+    lx > VDX_SITE.min[0] - margin &&
+    lx < VDX_SITE.max[0] + margin &&
+    z > VDX_SITE.min[1] - margin &&
+    z < VDX_SITE.max[1] + margin
+  );
+}
+
+export function nearVmr(x: number, z: number, margin: number): boolean {
+  return Math.abs(x - VMR_SITE.x) < margin && Math.abs(z) < margin;
+}
+
+export function onRoad(x: number, z: number, margin: number): boolean {
+  const route = Math.abs(z) < ROAD_WIDTH.route / 2 + margin && x > 0 && x < VMR_SITE.x;
+  const szr = Math.abs(z - szrZ(x)) < ROAD_WIDTH.szr / 2 + margin;
+  return route || szr;
+}
