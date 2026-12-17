@@ -16,6 +16,7 @@ export const LENS = {
   exposure: 0.6,
   maxSteps: 240,
   maxPixels: 1_000_000,
+  softwareMaxPixels: 90_000,
   bent: 1,
   straight: 0,
 } as const;

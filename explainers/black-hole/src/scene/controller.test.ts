@@ -3,8 +3,10 @@ import { describe, expect, it, vi } from 'vitest';
 import type { AssemblyState } from '../ids';
 import { BlackHoleController } from './controller';
 import type { BlackHoleControllerDependencies } from './controller';
+import { LENS } from './constants';
 
-const { regions, prepared } = vi.hoisted(() => ({
+const { regions, prepared, lensSizes } = vi.hoisted(() => ({
+  lensSizes: [] as number[],
   regions: new Map<string, unknown>(),
   prepared: { resolve: () => {} },
 }));
@@ -18,7 +20,8 @@ vi.mock('./assembly', async () => {
   const ship = new Object3D();
   ship.position.set(16, 12, 0);
   return {
-    createAssembly: () => ({
+    createAssembly: ({ lensMaxPixels }: { lensMaxPixels: number }) => ({
+      pixels: lensSizes.push(lensMaxPixels),
       root: new Group(),
       setState: vi.fn(),
       update: (_delta: number, distance: number) => distance > 0,
@@ -39,7 +42,7 @@ const STATE: AssemblyState = {
   view: { disc: true, sheet: false, labels: false },
 };
 
-function fakeShell() {
+function fakeShell(software = false) {
   const rig = {
     framing: () => SLOPES,
     follow: vi.fn(),
@@ -56,7 +59,7 @@ function fakeShell() {
     textures: {},
     labels: { attach: vi.fn(), show: vi.fn() },
     rig,
-    viewport: { renderer: {} },
+    viewport: { renderer: {}, quality: { software } },
     invalidate: vi.fn(),
   };
   return {
@@ -67,6 +70,14 @@ function fakeShell() {
 }
 
 describe('black hole controller', () => {
+  it('traces fewer lens pixels when WebGL runs in software', () => {
+    lensSizes.length = 0;
+    for (const software of [false, true]) {
+      new BlackHoleController(fakeShell(software).shell).build(STATE);
+    }
+    expect(lensSizes).toEqual([LENS.maxPixels, LENS.softwareMaxPixels]);
+  });
+
   it('adds the system to the scene and sizes the camera to the whole scene', () => {
     const { rig, shell } = fakeShell();
     const controller = new BlackHoleController(shell);

@@ -47,7 +47,7 @@ export class BlackHoleAssembly implements Assembly {
       tracker: this.tracker,
       finishes: FINISHES,
     };
-    this.sky = this.tracker.track(new LensedSky(resources.materials));
+    this.sky = this.tracker.track(new LensedSky(resources.materials, resources.lensMaxPixels));
     this.probe = new ProbePart(context);
     this.ship = new ShipPart(context);
     this.flashes = new BeaconFlashesPart(context);

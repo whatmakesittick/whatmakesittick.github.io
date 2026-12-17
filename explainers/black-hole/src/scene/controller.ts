@@ -7,6 +7,7 @@ import { createAssembly } from './assembly';
 import type { Assembly } from './assembly';
 import { cameraViews } from './cameraViews';
 import type { AnchorPositions } from './cameraViews';
+import { LENS } from './constants';
 
 export type BlackHoleControllerDependencies = Pick<
   SceneShell,
@@ -32,7 +33,9 @@ export class BlackHoleController {
   build(state: AssemblyState): void {
     const { scene, materials, textures, labels, rig, viewport, invalidate } = this.dependencies;
     this.dispose();
-    const assembly = createAssembly({ materials, textures, renderer: viewport.renderer }, state);
+    const { renderer, quality } = viewport;
+    const lensMaxPixels = quality.software ? LENS.softwareMaxPixels : LENS.maxPixels;
+    const assembly = createAssembly({ materials, textures, renderer, lensMaxPixels }, state);
     this.assembly = assembly;
     scene.add(assembly.root);
     labels.attach(assembly.labelAnchors());

@@ -5,9 +5,11 @@ import { TONE_MAPPING_EXPOSURE } from './constants';
 import type { SafeArea, ViewportSize } from './lens';
 import { Listeners } from './listeners';
 import { detectRenderQuality } from './renderQuality';
+import type { RenderQuality } from './renderQuality';
 
 export interface Viewport {
   renderer: WebGLRenderer;
+  quality: RenderQuality;
   element: HTMLElement;
   onResize(listener: (size: ViewportSize) => void): () => void;
   render(scene: Scene, camera: Camera): void;
@@ -77,6 +79,7 @@ export function createViewport(container: HTMLElement): Viewport {
 
   return {
     renderer,
+    quality,
     element,
     onResize: (listener) => {
       listener(size);

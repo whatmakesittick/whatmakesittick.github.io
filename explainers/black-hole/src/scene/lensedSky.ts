@@ -9,10 +9,11 @@ import { LensPass } from './lensPass';
 
 export class LensedSky {
   readonly mesh: Mesh;
-  private readonly pass = new LensPass();
+  private readonly pass: LensPass;
   private readonly material: ShaderMaterial;
 
-  constructor(materials: MaterialLibrary) {
+  constructor(materials: MaterialLibrary, maxPixels: number) {
+    this.pass = new LensPass(maxPixels);
     this.material = new ShaderMaterial({
       uniforms: {
         uImage: { value: this.pass.target.texture },

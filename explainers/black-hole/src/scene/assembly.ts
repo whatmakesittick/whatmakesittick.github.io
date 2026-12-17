@@ -8,6 +8,7 @@ export interface AssemblyResources {
   materials: MaterialLibrary;
   textures: SceneTextures;
   renderer: WebGLRenderer;
+  lensMaxPixels: number;
 }
 
 export interface Assembly {

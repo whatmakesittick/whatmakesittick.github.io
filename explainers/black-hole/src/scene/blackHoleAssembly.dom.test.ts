@@ -15,6 +15,7 @@ import {
   tauAtRadius,
 } from '../model';
 import { BlackHoleAssembly } from './blackHoleAssembly';
+import { LENS } from './constants';
 import { PROBE_CLOSE_HALF_SIZE, SHEET, probePosition, sheetDepth } from './layout';
 
 const STATE: AssemblyState = {
@@ -41,6 +42,10 @@ const renderer = {
   getRenderTarget: () => null,
   setRenderTarget: () => undefined,
 } as unknown as WebGLRenderer;
+
+function resources() {
+  return { materials, textures, renderer, lensMaxPixels: LENS.maxPixels };
+}
 
 function worldPosition(object: Object3D): Vector3 {
   assembly.root.updateMatrixWorld(true);
@@ -80,7 +85,7 @@ function labelAt(id: PartId): Object3D {
 beforeAll(() => {
   materials = new MaterialLibrary();
   textures = createSceneTextures();
-  assembly = new BlackHoleAssembly({ materials, textures, renderer }, STATE);
+  assembly = new BlackHoleAssembly(resources(), STATE);
 });
 
 afterAll(() => {
@@ -231,7 +236,7 @@ describe('black hole assembly', () => {
   });
 
   it('compiles the lens and its bloom through prepare and frees its resources', async () => {
-    const extra = new BlackHoleAssembly({ materials, textures, renderer }, STATE);
+    const extra = new BlackHoleAssembly(resources(), STATE);
     const before = compiled;
     await extra.prepare();
     expect(compiled).toBe(before + COMPILED_PASSES);

@@ -34,9 +34,11 @@ export class LensPass {
   private readonly camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
   private readonly bloom = new LensBloom();
   private readonly bufferSize = new Vector2();
+  private readonly maxPixels: number;
   private ready = false;
 
-  constructor() {
+  constructor(maxPixels: number) {
+    this.maxPixels = maxPixels;
     this.material = new ShaderMaterial({
       uniforms: {
         uTime: { value: 0 },
@@ -114,7 +116,7 @@ export class LensPass {
   }
 
   private resize(renderer: WebGLRenderer): void {
-    const size = fitPixels(renderer.getDrawingBufferSize(this.bufferSize), LENS.maxPixels);
+    const size = fitPixels(renderer.getDrawingBufferSize(this.bufferSize), this.maxPixels);
     if (this.target.width === size.x && this.target.height === size.y) return;
     this.target.setSize(size.x, size.y);
     this.bloom.setSize(size.x, size.y);
