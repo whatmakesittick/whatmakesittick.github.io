@@ -144,5 +144,6 @@ export function jackStrokes(s: number): readonly number[] {
 export function ringsBuiltAt(s: number): number {
   const phase = phaseAt(s);
   if (phase === 'push' || phase === 'build') return segmentsPlaced(s) === RING.segments ? 1 : 0;
-  return 1 + Math.floor((travelAt(s) - RING.width) / RING.width);
+  const travel = Math.min(travelAt(s), travelAt(PHASE_RANGES.intoShaft[0]));
+  return 1 + Math.floor((travel - RING.width) / RING.width);
 }

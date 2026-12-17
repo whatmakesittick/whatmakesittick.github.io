@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { JACK_PAIRS } from './constants';
 import { JACK_STROKE, KEY_INDEX, SEGMENTS, jackPairsFor } from './layout';
-import { jackStrokes, segmentPose, segmentsPlaced } from './ring';
+import { jackStrokes, ringsBuiltAt, segmentPose, segmentsPlaced } from './ring';
 
 describe('ring', () => {
   it('closes the ring with ten pieces', () => {
@@ -36,5 +36,9 @@ describe('ring', () => {
         expect(stroke).toBeLessThanOrEqual(JACK_STROKE.end + 1e-9);
       }
     }
+  });
+
+  it('stops counting rings once the head is in the shaft', () => {
+    expect(ringsBuiltAt(170)).toBe(ringsBuiltAt(146));
   });
 });
