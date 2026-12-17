@@ -22,7 +22,7 @@ export interface EffectsPalette {
 const OUTLINE = { dark: '#07101c', light: '#0e1726' } as const;
 const OUTLINE_ALPHA = { dark: 0.92, light: 0.8 } as const;
 const GLOW = { dark: 0.55, light: 0.3 } as const;
-const DUST_ALPHA = { dark: 0.2, light: 0.26 } as const;
+const DUST_ALPHA = { dark: 0.3, light: 0.3 } as const;
 const DUST_PALE = { dark: 0.45, light: 0.25 } as const;
 const PALE = '#f4efe6';
 const AIR_ALPHA = { dark: 0.85, light: 0.95 } as const;

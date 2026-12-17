@@ -52,6 +52,7 @@ uniform float uOutlinePx;
 uniform float uGlow;
 uniform float uGlowPx;
 uniform float uDash;
+uniform float uHatch;
 uniform float uOpacity;
 varying vec2 vLocal;
 varying float vMpp;
@@ -87,7 +88,11 @@ void main() {
   vec3 color = mix(uOutline.rgb, fill, inner);
   float alpha = body * mix(uOutline.a, 1.0, inner);
   float glow = uGlow * exp(-max(px, 0.0) / uGlowPx) * (1.0 - body);
-  if (uDash > 0.0) {
+  if (uHatch > 0.0) {
+    float stripe = fract((vLocal.y + vLocal.x) / uHatch);
+    float band = smoothstep(0.0, 0.08, stripe) * smoothstep(0.58, 0.5, stripe);
+    alpha = body * mix(uOutline.a, mix(0.38, 1.0, band), inner);
+  } else if (uDash > 0.0) {
     float neck = vLength - vShape.z * vShape.w;
     float phase = fract(vLocal.y / uDash);
     float edge = 0.6 * vMpp / uDash;

@@ -32,6 +32,7 @@ export interface ArrowOptions {
   readonly shape: ArrowShape;
   readonly head: boolean;
   readonly dash: number;
+  readonly hatch?: number;
   readonly renderOrder: number;
 }
 
@@ -64,6 +65,7 @@ export class ArrowSprite {
       uGlow: { value: 0 },
       uGlowPx: { value: ARROW_LOOK.glowPx },
       uDash: { value: options.dash },
+      uHatch: { value: options.hatch ?? 0 },
       uOpacity: { value: 1 },
     };
     this.mesh = overlayMesh(context, geometry, this.uniforms, ARROW_VERTEX, ARROW_FRAGMENT);

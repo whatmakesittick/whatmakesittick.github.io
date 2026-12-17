@@ -16,7 +16,7 @@ import type { PartContext } from '../context';
 import type { EffectSources } from '../types';
 import { trackViewport } from './arrows';
 import type { ViewportUniform } from './arrows';
-import { DOWNWASH, RENDER_ORDER } from './constants';
+import { DOWNWASH, RENDER_ORDER, SOFTWARE_SHARE } from './constants';
 import type { EffectsPalette } from './palette';
 import { seededRandom } from './ribbons';
 
@@ -56,7 +56,7 @@ void main() {
   float size = mix(uSize.x, uSize.y, grow) * (0.7 + 0.6 * aSeed.z);
   float pixels = size * projectionMatrix[1][1] * uViewport.y * 0.5 / max(-view.z, 0.1);
   gl_PointSize = min(uMaxPx, pixels);
-  float fade = pow(sin(3.14159265 * age), 1.3);
+  float fade = smoothstep(0.08, 0.5, age) * pow(1.0 - age, 0.9);
   vAlpha = uStrength * fade * inside * min(1.0, uMaxPx / max(pixels, 1.0) * 1.5);
   vLit = max(0.0, dot(direction, uSun)) * 0.7 + 0.3 * smoothstep(0.4, 1.0, age);
   vNoise = aSeed.zw;
@@ -76,11 +76,11 @@ void main() {
   vec2 p = gl_PointCoord * 2.0 - 1.0;
   float r = dot(p, p);
   if (r > 1.0) discard;
-  float n = texture2D(uMap, gl_PointCoord * 0.42 + vNoise).r;
+  float n = texture2D(uMap, gl_PointCoord * 0.3 + vNoise).r;
   float soft = (1.0 - r) * (1.0 - r);
-  float alpha = soft * (0.45 + 0.75 * n) * vAlpha * uAlpha;
+  float alpha = soft * (0.3 + 0.7 * n) * vAlpha * uAlpha;
   if (alpha < 0.003) discard;
-  vec3 color = mix(uDust, uSunLit, 0.2 + 0.6 * vLit) * (0.85 + 0.3 * n);
+  vec3 color = mix(uDust, uSunLit, 0.08 + 0.3 * vLit) * (0.92 + 0.16 * n);
   gl_FragColor = vec4(color, alpha);
   #include <colorspace_fragment>
 }
@@ -122,7 +122,7 @@ export class Downwash {
       uRadius: { value: new Vector2(DOWNWASH.startRadiusM, DOWNWASH.endRadiusM) },
       uSize: { value: new Vector2(DOWNWASH.sizeM.start, DOWNWASH.sizeM.end) },
       uCurl: { value: DOWNWASH.curlM },
-      uMaxPx: { value: DOWNWASH.maxPointPx },
+      uMaxPx: { value: DOWNWASH.maxPointPx * (software ? SOFTWARE_SHARE : 1) },
       uMap: { value: noise },
       uDust: { value: new Color() },
       uSunLit: { value: new Color() },

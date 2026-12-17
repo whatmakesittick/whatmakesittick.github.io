@@ -18,8 +18,10 @@ import { discFlow, discThrust, emptyFlow, freeStreamMs, streamTimeScale } from '
 const DISCS = 6;
 const AIRFLOW_ANCHOR_INDEX = 2;
 const ANCHOR_DROP_M = 2;
-const WING_THREAD = 0.1;
-const DISC_THREAD = 0.13;
+const WING_THREAD = 0.08;
+const DISC_THREAD = 0.05;
+const CRUISE_STREAM_SHARE = 0.15;
+const WING_WIDTH_PX = 3;
 
 function fragmentUniforms(viewport: ViewportUniform, period: number, duty: number, thread: number) {
   return {
@@ -72,6 +74,7 @@ export class AirStreams {
       uLead: { value: 0 },
       uVisualSpeed: { value: WING_STREAM.visualSpeedMs },
       uStrength: { value: 0 },
+      uWidthPx: { value: WING_WIDTH_PX },
     };
     const geometry = (lineSet: Parameters<typeof ribbonGeometry>[0], segments: number) =>
       context.tracker.track(ribbonGeometry(lineSet, segments));
@@ -117,11 +120,12 @@ export class AirStreams {
       this.centres[index].set(...frame.centre);
       this.axes[index].set(...frame.axis);
       this.perps[index].set(...flow.perp);
-      this.flows[index].set(flow.axial, flow.induced, flow.strength);
+      const busy = Math.min(1, CRUISE_STREAM_SHARE + discThrust(frame.share, thrust));
+      this.flows[index].set(flow.axial, flow.induced, flow.strength * busy);
       live = Math.max(live, flow.strength);
     }
     this.discUniforms.uGround.value = groundY;
-    this.discUniforms.uTimeScale.value = streamTimeScale(speed);
+    this.discUniforms.uTimeScale.value = 1 / streamTimeScale(speed);
     this.disc.visible = live > 0;
     const wingStrength = smoothstep(flight.wingShare, WING_STREAM.minWing, WING_STREAM.fullWing);
     this.wingUniforms.uStrength.value = wingStrength;

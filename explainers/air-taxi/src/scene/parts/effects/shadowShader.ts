@@ -85,8 +85,11 @@ float contact(vec2 p) {
 void main() {
   vec2 below = vWorld - uAircraft;
   vec2 shifted = below - uOffset;
-  float solid = smoothstep(uSoft, -uSoft, silhouette(shifted));
-  float sun = uSunOpacity * max(solid, discs(shifted));
+  float sun = 0.0;
+  if (uSunOpacity > 0.001) {
+    float solid = smoothstep(uSoft, -uSoft, silhouette(shifted));
+    sun = uSunOpacity * max(solid, discs(shifted));
+  }
   vec2 wide = below / (vec2(6.4, 7.6) * uAmbientScale);
   vec2 core = below / (vec2(3.6, 1.8) * uAmbientScale);
   float ambient = uAmbientOpacity * (0.55 * exp(-2.2 * dot(wide, wide)) + 0.45 * exp(-2.0 * dot(core, core)));

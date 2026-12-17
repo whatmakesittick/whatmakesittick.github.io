@@ -35,7 +35,7 @@ export function* buildEffects(context: PartContext, sources: EffectSources): Ste
   const noise = context.tracker.track(noiseTile(NOISE_TILE_PX));
   yield;
   const puffs = context.software ? Math.round(DOWNWASH.puffs * SOFTWARE_SHARE) : DOWNWASH.puffs;
-  const downwash = new Downwash(context, viewport, noise, puffs);
+  const downwash = new Downwash(context, viewport, noise, puffs, context.software);
   const shadow = new AircraftShadow(context);
   yield;
   forcesGroup.add(forces.group, streams.group);

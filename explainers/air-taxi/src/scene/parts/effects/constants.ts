@@ -16,10 +16,16 @@ export interface ArrowShape {
 }
 
 export const COLUMN_SHAPE: ArrowShape = {
-  shaftHalf: 0.2,
-  headHalf: 0.46,
-  headLength: 0.62,
-  minPx: 5,
+  shaftHalf: 0.21,
+  headHalf: 0.48,
+  headLength: 0.64,
+  minPx: 6.5,
+};
+export const SHORTFALL_SHAPE: ArrowShape = {
+  shaftHalf: 0.34,
+  headHalf: 0.34,
+  headLength: 0,
+  minPx: 10,
 };
 export const PUSH_SHAPE: ArrowShape = {
   shaftHalf: 0.1,
@@ -35,8 +41,8 @@ export const COMPONENT_SHAPE: ArrowShape = {
 };
 
 export const CENTRE_MARK = { radius: 0.26, minPx: 7, gapM: 0.3 } as const;
-export const RING = { radiusX: 0.7, radiusY: 0.2, thicknessPx: 5.5, minPx: 14 } as const;
-export const DASH_M = { shortfall: 0.3, component: 0.22 } as const;
+export const RING = { radiusX: 0.78, radiusY: 0.22, thicknessPx: 6, minPx: 17 } as const;
+export const DASH_M = { shortfall: 0.24, component: 0.22 } as const;
 export const ARROW_LOOK = { outlinePx: 1.6, padPx: 10, glowPx: 4 } as const;
 
 export const RENDER_ORDER = {
@@ -50,16 +56,16 @@ export const RENDER_ORDER = {
 } as const;
 
 export const STREAM = {
-  linesPerDisc: 12,
+  linesPerDisc: 10,
   segments: 44,
-  upstreamM: 1.6,
+  upstreamM: 1.1,
   downstreamM: 6,
   hoverInducedMs: 14,
   visualScale: 0.25,
   calmSpeedMs: 14,
-  periodS: 1.1,
-  duty: 0.5,
-  widthPx: 2.4,
+  periodS: 1.6,
+  duty: 0.55,
+  widthPx: 3.2,
   maxTimeS: 0.55,
   groundLiftM: 0.12,
   minAxialShare: 0.12,
@@ -72,7 +78,7 @@ export const WING_STREAM = {
   segments: 48,
   aheadChords: 1.6,
   behindChords: 3.6,
-  bendDeg: 9,
+  bendDeg: 12,
   visualSpeedMs: 4.2,
   periodS: 0.9,
   duty: 0.45,
@@ -88,8 +94,8 @@ export const DOWNWASH = {
   startRadiusM: 1.5,
   endRadiusM: 13,
   curlM: 1.7,
-  sizeM: { start: 1.4, end: 4.6 },
-  maxPointPx: 160,
+  sizeM: { start: 2.2, end: 6 },
+  maxPointPx: 110,
   sectors: 16,
   sampleRadiiM: [4, 8, 12, 16],
   edgeStepM: 0.3,

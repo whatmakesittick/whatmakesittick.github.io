@@ -19,6 +19,7 @@ import {
   PUSH_STATION_INDEX,
   RENDER_ORDER,
   RING_HEIGHT_M,
+  SHORTFALL_SHAPE,
 } from './constants';
 import type { EffectsPalette } from './palette';
 
@@ -77,15 +78,16 @@ export class ForceArrows {
     viewport: ViewportUniform,
     palette: EffectsPalette,
   ) {
-    const arrow = (shape = COLUMN_SHAPE, head = true, dash = 0) =>
+    const arrow = (shape = COLUMN_SHAPE, head = true, dash = 0, hatch = 0) =>
       new ArrowSprite(context, geometry, viewport, {
         shape,
         head,
         dash,
+        hatch,
         renderOrder: RENDER_ORDER.arrows,
       });
     this.column = arrow();
-    this.shortfall = arrow(COLUMN_SHAPE, false, DASH_M.shortfall);
+    this.shortfall = arrow(SHORTFALL_SHAPE, false, 0, DASH_M.shortfall);
     this.weight = arrow();
     this.push = arrow(PUSH_SHAPE);
     this.pushUp = arrow(COMPONENT_SHAPE, true, DASH_M.component);

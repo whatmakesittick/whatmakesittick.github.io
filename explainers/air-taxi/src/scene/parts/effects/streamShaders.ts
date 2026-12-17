@@ -68,7 +68,7 @@ void main() {
   vec3 ahead = pathPoint(a + 0.04, centre, axis, perp, flow, radial);
   vTime = flowTime(a, flow);
   vPhase = aLine.w;
-  float ends = smoothstep(0.0, 0.14, position.y) * smoothstep(1.0, 0.72, position.y);
+  float ends = smoothstep(0.0, 0.22, position.y) * smoothstep(1.0, 0.72, position.y);
   vFade = flow.z * ends * (1.0 - smoothstep(0.65 * uMaxTime, uMaxTime, vTime));
   gl_Position = ribbon(here, ahead);
 }

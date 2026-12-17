@@ -17,6 +17,7 @@ const BLUR_RPM = { from: 320, to: 520 } as const;
 const DISC_SHADE = { blurred: 0.26, blades: 0.1 } as const;
 const SOFT = { base: 0.12, perMetre: 0.06 } as const;
 const AMBIENT_GROWTH = 0.035;
+const AMBIENT_QUAD = 20;
 const CORNERS = [
   [0, 0],
   [1, 1],
@@ -118,7 +119,9 @@ export class AircraftShadow {
     u.uAmbientScale.value = 1 + AMBIENT_GROWTH * Math.max(gap, 0);
     u.uContact.value = this.strength * belowFlat * (1 - smoothstep(gap, 0, SHADOW.contactGapM));
     this.placeParts(discs, spin);
-    const size = SHADOW.quadM + 2 * Math.hypot(ox, oz) + 4 * u.uSoft.value;
+    const ambientSize = AMBIENT_QUAD * u.uAmbientScale.value;
+    const castSize = SHADOW.quadM + 2 * Math.hypot(ox, oz) + 4 * u.uSoft.value;
+    const size = cast.sun > 0 ? Math.max(castSize, ambientSize) : ambientSize;
     this.mesh.position.set(x + ox / 2, ground + SHADOW.liftM, oz / 2);
     this.mesh.scale.set(size, 1, size);
   }
