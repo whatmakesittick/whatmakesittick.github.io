@@ -8,7 +8,7 @@ export const WIDGET_RESOURCE_URI = 'ui://wmit/explainer.html' as const;
 export const WIDGET_RESOURCE_NAME = 'What makes it tick explainer' as const;
 export const WIDGET_RESOURCE_DESCRIPTION = 'Interactive 3D explainer viewer' as const;
 
-export const SHOW_EXPLAINER_DESCRIPTION_MAX = 1200;
+export const SHOW_EXPLAINER_DESCRIPTION_MAX = 1300;
 export const MODEL_TEXT_MAX_BYTES = 4096;
 
 export const SHOW_EXPLAINER_CHAPTER_DESCRIBE =
