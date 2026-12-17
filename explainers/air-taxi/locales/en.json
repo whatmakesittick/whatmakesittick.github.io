@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "How an air taxi flies, from hover to wing",
+    "title": "How an air taxi goes from hover to wing",
     "eyebrow": "Air taxi",
     "tagline": "Joby's electric air taxi lifts off like a helicopter, then tilts its six propellers forward until the wing takes its weight and it flies like a plane.",
     "description": "See in 3D how Joby's eVTOL air taxi flies: six propellers lift it, tilt forward and hand its weight to the wing on a 10-minute Dubai flight.",
     "summary": "Lift-off on six propellers, the tilt, the moment the wing takes the weight, slow and quiet propellers in cruise, the way back down, and two propellers stopped.",
-    "socialAlt": "A white six-propeller air taxi with a blue V-tail lifting off a rooftop pad at dusk, the Dubai skyline behind, beside the title How an air taxi flies, from hover to wing"
+    "socialAlt": "A white six-propeller air taxi with a blue V-tail lifting off a rooftop pad at dusk, the Dubai skyline behind, beside the title How an air taxi goes from hover to wing"
   },
   "stage": {
     "label": "Interactive air taxi model",
@@ -227,7 +227,7 @@
       "title": "How the propellers tilt",
       "p1": "To fly forward, the air taxi tips its propellers. Over the next 44 seconds, all six turn together from pointing up to pointing forward. Four of them do it the simple way: the whole pod swings on a hinge, motor, propeller and all. Those are the two <strong>wingtip pods</strong> and the two <strong>tail pods</strong>.",
       "p2": "The two <strong>inboard pods</strong>, nearest the cabin, work differently. The pod itself stays fixed to the wing. Only the front end, the <strong>motor</strong> and its propeller, lifts away on two short arms called a <strong>linkage</strong>, rising and moving forward as it turns. Joby's patent explains why. In hover, the six propellers end up in an even ring and blow less air onto the wing. In cruise, the pod stays short and smooth.",
-      "p3": "Tilting splits the push. A propeller always pushes in the direction it points, so pointing up, all of its push lifts. Halfway over, at 45°, it lifts and pushes forward equally, each part about 70 % of the whole. The parts add up to more than 100 % because they point different ways, just as 7 steps north and 7 steps east take you only about 10 steps from where you started. The <strong>force arrows</strong> on the left wingtip pod show one propeller's push and its two parts, drawn larger so you can see them.",
+      "p3": "Tilting splits the push. A propeller always pushes in the direction it points, so pointing up, all of its push lifts. Halfway over, at 45°, it lifts and pushes forward equally, each part about 70 % of the whole. The parts add up to more than 100 % because they point different ways, just as 7 steps north and 7 steps east take you only about 10 steps from where you started. The <strong>force arrows</strong> on the right wingtip pod show one propeller's push and its two parts, drawn larger so you can see them.",
       "p4": "The pilot never sets the tilt. A stick on the right asks the aircraft to climb, descend or turn, and a lever on the left asks it to speed up or slow down. The flight computer works out the rest: how far each propeller tilts, how fast it spins and how steeply its blades bite the air. The idea comes from jets that can hover, the Harrier and the F-35.",
       "p5": "This part of the flight is measured. In the 2021 test, the prototype covered about 0.9 km from hover to propellers pointing forward, climbing to about 70 m and reaching about 150 km/h. The model replays it in real time. The shape of the linkage and the direction each propeller spins are the model's guesses, since only one propeller's direction has been published."
     },
