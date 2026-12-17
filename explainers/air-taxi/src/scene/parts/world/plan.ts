@@ -3,6 +3,7 @@ import {
   AIRPORT,
   DOWNTOWN,
   MARINA_PATH,
+  MARINA_WIDTH,
   SZR,
   VMR_SITE,
   coastZ,
@@ -60,6 +61,7 @@ const VMR_LOW_CLEAR_M = 75;
 const SPIRE_SHARE = 0.3;
 const CROWN_SHARE = 0.55;
 const MARINA_STEP_M = 62;
+const QUAY_PALM_M = MARINA_WIDTH / 2 + 12;
 const ROW_STEP_M = 64;
 const PALM_ROW_STEP_M = 16;
 
@@ -455,7 +457,8 @@ function marina(b: Builder): void {
           continue;
         }
         b.tower(x, z, between(r, 150, 400) * (back ? 0.7 : 1), Math.atan2(nz, nx));
-        if (r() < 0.5) b.palm(x - nx * off * 0.45, z - nz * off * 0.45);
+        if (r() < 0.5)
+          b.palm(x - nx * (off - side * QUAY_PALM_M), z - nz * (off - side * QUAY_PALM_M));
       }
     }
   }
@@ -466,7 +469,7 @@ function beachRow(b: Builder): void {
   for (let x = 7400; x < 10200; x += 70 * between(r, 0.85, 1.2)) {
     const z = coastZ(x) - between(r, 150, 210);
     if (!isWater(x, z) && b.free(x, z, 20)) b.tower(x, z, between(r, 120, 260), -0.37);
-    if (x % 3 < 1.6) b.palm(x, coastZ(x) - 95);
+    if (x % 3 < 1.6 && !isWater(x, coastZ(x) - 95)) b.palm(x, coastZ(x) - 95);
   }
 }
 
@@ -498,6 +501,7 @@ function carAt(b: Builder, x: number, z: number, yaw: number): void {
     Math.abs(z) > CAR.depth ||
     r() > CAR.chance ||
     isWater(x, z) ||
+    onRoad(x, z, 2) ||
     nearVdx(x, z, 8) ||
     nearVmr(x, z, 60)
   )
