@@ -30,7 +30,19 @@ function pressureAt(s: number, soil: SoilId, share: number, open: boolean): Pres
   const released = s >= NEAR_WALL_S;
   const fill = released ? releaseShareAt(s) : 1;
   const faceKpa = open ? 0 : supportKpa(window, share) * fill;
-  return { ...window, faceKpa, share, state: faceState(share, released, open), chamberFill: fill };
+  return {
+    ...window,
+    waterKpa: window.waterKpa * fill,
+    faceKpa,
+    share,
+    state: faceState(share, released, open),
+    chamberFill: fill,
+  };
+}
+
+function cuttingAdvance(s: number, advance: number | null): number {
+  if (phaseAt(s) === 'intoShaft') return 0;
+  return advance ?? ADVANCE_MM_PER_MIN;
 }
 
 function isPushing(s: number): boolean {
@@ -66,7 +78,7 @@ export function runAt(s: number, soil: SoilId, share: number): RunReading {
     thrust: thrustAt(
       pressure.faceKpa,
       distance,
-      advance ?? ADVANCE_MM_PER_MIN,
+      cuttingAdvance(s, advance),
       isPushing(s),
       inGround,
     ),

@@ -18,6 +18,19 @@ describe('runAt', () => {
     expect(runAt(140, 'sand', 0.3).pressure.state).toBe('open');
   });
 
+  it('pumps the ground water down with the slurry steps from 10 m', () => {
+    expect(runAt(100, 'sand', 0.3).pressure.waterKpa).toBeCloseTo(173.6, 0);
+    expect(runAt(103.5, 'sand', 0.3).pressure.waterKpa).toBeCloseTo(173.6 / 3, 0);
+    for (const s of [105, 120, 140, 170]) expect(runAt(s, 'sand', 0.3).pressure.waterKpa).toBe(0);
+    expect(runAt(106, 'sand', 0.3).pressure.minKpa).toBeGreaterThan(0);
+  });
+
+  it('cuts nothing in the shaft, so the thrust falls to 0 as the body leaves the ground', () => {
+    expect(runAt(150, 'sand', 0.3).thrust.cuttingMn).toBe(0);
+    expect(runAt(150, 'sand', 0.3).thrust.totalMn).toBeGreaterThan(0);
+    expect(runAt(170, 'sand', 0.3).thrust.totalMn).toBe(0);
+  });
+
   it('stays finite over the whole run', () => {
     for (let s = 0; s <= 170; s += 0.5) {
       const run = runAt(s, 'clay', 0.3);
