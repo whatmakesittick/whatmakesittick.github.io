@@ -51,6 +51,16 @@ describe('buildWorld', () => {
     expect(world.vmrDeck.getWorldPosition(new Vector3()).x).toBeCloseTo(VMR_WORLD_X);
   });
 
+  it('moves the vertiport label to the deck nearer the aircraft', () => {
+    const label = world.labels.get('vertiport');
+    world.update(new Vector3(), flightAt(10, 'allSix', 0), 1 / 60);
+    world.group.updateMatrixWorld(true);
+    expect(label?.getWorldPosition(new Vector3()).x).toBeCloseTo(0);
+    world.update(new Vector3(), flightAt(160, 'allSix', 0), 1 / 60);
+    world.group.updateMatrixWorld(true);
+    expect(label?.getWorldPosition(new Vector3()).x).toBeCloseTo(VMR_WORLD_X);
+  });
+
   it('stays still when paused and switches scheme', () => {
     expect(world.update(new Vector3(), flightAt(30, 'allSix', 0), 1 / 60)).toBe(false);
     world.setScheme('light');
