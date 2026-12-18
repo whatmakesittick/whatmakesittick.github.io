@@ -74,12 +74,7 @@ class TunnelBoringMachineAssembly implements Assembly {
 
   update(deltaSeconds: number, cameraDistance: number): boolean {
     this.cameraDistance = cameraDistance;
-    const view = {
-      camera: this.resources.camera,
-      cameraDistance: this.cameraDistance,
-      seconds: this.state.phase,
-      playing: this.state.playing,
-    };
+    const view = { camera: this.resources.camera, cameraDistance: this.cameraDistance };
     let moving = false;
     this.units.forEach((unit) => {
       if (unit.update?.(deltaSeconds, view)) moving = true;

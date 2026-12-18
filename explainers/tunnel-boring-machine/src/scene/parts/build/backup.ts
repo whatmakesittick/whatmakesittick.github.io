@@ -1,13 +1,15 @@
 import {
   AdditiveBlending,
+  Color,
   CylinderGeometry,
   Float32BufferAttribute,
   Mesh,
   MeshBasicMaterial,
 } from 'three';
-import type { BufferGeometry } from 'three';
+import type { BufferGeometry, ColorRepresentation, Texture } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { anchorAt } from '@core/scene/parts';
+import { SOIL_IDS } from '../../../ids';
 import type { SoilId } from '../../../ids';
 import { BACKUP } from '../../../model/layout';
 import { SOIL_COLORS, THEME } from '../../../theme';
@@ -37,6 +39,7 @@ const DARK = rgb('#2a2e33');
 const CABIN = rgb('#c9cdd0');
 const TANK = rgb('#8a9399');
 const DASH_SPEED = 0.9;
+const DISCHARGE_GAIN = 1.6;
 
 type Item = readonly [
   axis: number,
@@ -155,6 +158,24 @@ function decks(): BufferGeometry {
   return geometry.setAttribute('uv', new Float32BufferAttribute(uv, 2));
 }
 
+function dashMaterial(map: Texture, color: ColorRepresentation): MeshBasicMaterial {
+  return new MeshBasicMaterial({
+    map,
+    color,
+    transparent: true,
+    blending: AdditiveBlending,
+    depthWrite: false,
+  });
+}
+
+function dischargeMaterials(context: PartContext, map: Texture): Record<SoilId, MeshBasicMaterial> {
+  const entries = SOIL_IDS.map((soil) => {
+    const color = new Color(SOIL_COLORS[soil]).multiplyScalar(DISCHARGE_GAIN);
+    return [soil, owned(context, 'slurryPipes', dashMaterial(map, color))] as const;
+  });
+  return Object.fromEntries(entries) as Record<SoilId, MeshBasicMaterial>;
+}
+
 function pipes(): BufferGeometry {
   return merged(
     PIPES.flatMap(([x, y], i) => {
@@ -180,6 +201,8 @@ export function buildBackup(context: PartContext) {
   }
   const grating = context.tracker.track(gratingTexture());
   const dashMap = context.tracker.track(dashTexture());
+  const feed = owned(context, 'slurryPipes', dashMaterial(dashMap, THEME.feedFlow));
+  const discharge = dischargeMaterials(context, dashMap);
   const dashes = PIPES.map(([x, y], i) => {
     const tube = new CylinderGeometry(
       PIPE_R + 0.035,
@@ -194,14 +217,7 @@ export function buildBackup(context: PartContext) {
     const uv = tube.getAttribute('uv');
     const position = tube.getAttribute('position');
     for (let k = 0; k < uv.count; k += 1) uv.setY(k, ((i ? -1 : 1) * position.getZ(k)) / 3);
-    const material = new MeshBasicMaterial({
-      map: dashMap,
-      color: THEME.feedFlow,
-      transparent: true,
-      blending: AdditiveBlending,
-      depthWrite: false,
-    });
-    return new Mesh(context.tracker.track(tube), owned(context, 'slurryPipes', material));
+    return new Mesh(context.tracker.track(tube), i ? discharge.sand : feed);
   });
   const flow = namedGroup('flow', ...dashes);
   const lamps = Array.from({ length: 38 }, (_, i) =>
@@ -228,7 +244,7 @@ export function buildBackup(context: PartContext) {
     setFlow(visible: boolean, phase: number, soil: SoilId) {
       flow.visible = visible;
       dashMap.offset.y = -(phase * DASH_SPEED) % 1;
-      (dashes[1].material as MeshBasicMaterial).color.set(SOIL_COLORS[soil]).multiplyScalar(1.6);
+      dashes[1].material = discharge[soil];
     },
   };
 }

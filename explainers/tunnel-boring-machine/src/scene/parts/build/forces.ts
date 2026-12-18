@@ -29,7 +29,10 @@ export function buildForces(context: PartContext) {
   anchor.position.set(0.67, 2.51, 2.5);
   const root = namedGroup('forceArrows', shafts, heads, anchor);
   const dummy = new Object3D();
-  const colour = new Color();
+  const colour = new Color(1, 1, 1);
+  [shafts, heads].forEach((mesh) => {
+    for (let slot = 0; slot < TOTAL; slot += 1) mesh.setColorAt(slot, colour);
+  });
   const set = (mesh: typeof shafts, slot: number, z: number, scale: number) => {
     dummy.position.z = z;
     dummy.scale.z = scale;

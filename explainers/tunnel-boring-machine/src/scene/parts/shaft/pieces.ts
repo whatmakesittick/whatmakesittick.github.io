@@ -48,7 +48,7 @@ function removable(geometry: BufferGeometry): boolean {
 export class Pieces {
   private readonly lists = new Map<
     string,
-    ZoneMesh & { material: Material; parts: BufferGeometry[] }
+    { zone: Zone; variant: Variant; material: Material; parts: BufferGeometry[] }
   >();
 
   add(
@@ -59,7 +59,7 @@ export class Pieces {
   ): void {
     (variants ?? (removable(geometry) ? ['whole'] : ['whole', 'section'])).forEach((variant, i) => {
       const key = `${zone}-${variant}-${material.uuid}`;
-      const list = this.lists.get(key) ?? { zone, variant, material, parts: [], mesh: new Mesh() };
+      const list = this.lists.get(key) ?? { zone, variant, material, parts: [] };
       list.parts.push(i === 0 ? geometry : geometry.clone());
       this.lists.set(key, list);
     });

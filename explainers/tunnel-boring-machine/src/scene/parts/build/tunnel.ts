@@ -21,6 +21,8 @@ const FAR_END = 1200;
 const NEAR_COUNT = NEAR_RINGS + 3;
 const STEP = 80;
 const BEND = [130, 320] as const;
+const DISTANCE_STEPS = 100;
+const SHIFT_STEPS = 1000;
 const POST_STEP = 6;
 const LAMP = [-5.9, 3.2, 12, 60] as const;
 const WALK_Y = -6.0;
@@ -48,26 +50,62 @@ export function ringFront(frame: RingFrame, n: number): number {
   return RING_FRONT_Z - frame.travel + RING.width * n;
 }
 
-function gradeOffset(distance: number, z: number): number {
+function gradeOffset(distance: number, here: number, z: number): number {
   const ramp = Math.min(1, Math.max(0, (-z - BEND[0]) / (BEND[1] - BEND[0])));
-  return ramp && (axisYAt(distance - z) - axisYAt(distance)) * ramp * ramp * (3 - 2 * ramp);
+  return ramp && (axisYAt(distance - z) - here) * ramp * ramp * (3 - 2 * ramp);
+}
+
+interface Layers {
+  depths: Float64Array;
+  starts: Uint32Array;
+  order: Uint32Array;
+}
+
+function layersOf(base: Float32Array, count: number): Layers {
+  const depthOf = (i: number) => base[i * 3 + 2];
+  const order = Uint32Array.from({ length: count }, (_, i) => i).sort(
+    (a, b) => depthOf(b) - depthOf(a),
+  );
+  const starts: number[] = [];
+  order.forEach((i, j) => {
+    if (j === 0 || depthOf(i) !== depthOf(order[j - 1])) starts.push(j);
+  });
+  return {
+    depths: Float64Array.from(starts, (j) => depthOf(order[j])),
+    starts: Uint32Array.from([...starts, count]),
+    order,
+  };
 }
 
 function bender(mesh: Mesh) {
   const position = mesh.geometry.getAttribute('position');
   const base = Float32Array.from(position.array);
-  let last = '';
-  return (distance: number) => {
-    const key = `${distance.toFixed(2)}|${mesh.position.z.toFixed(3)}`;
-    if (key === last) return;
-    last = key;
-    const lifts = new Map<number, number>();
-    for (let i = 0; i < position.count; i += 1) {
-      const z = base[i * 3 + 2];
-      if (!lifts.has(z)) lifts.set(z, gradeOffset(distance, z + mesh.position.z));
-      position.setY(i, base[i * 3 + 1] + (lifts.get(z) ?? 0));
+  const { depths, starts, order } = layersOf(base, position.count);
+  const lifts = new Float64Array(depths.length);
+  let lastDistance = Number.NaN;
+  let lastShift = Number.NaN;
+  const lift = (k: number, value: number) => {
+    lifts[k] = value;
+    for (let j = starts[k]; j < starts[k + 1]; j += 1) {
+      const i = order[j];
+      position.setY(i, base[i * 3 + 1] + value);
     }
-    position.needsUpdate = true;
+  };
+  return (distance: number) => {
+    const step = Math.round(distance * DISTANCE_STEPS);
+    const shift = Math.round(mesh.position.z * SHIFT_STEPS);
+    if (step === lastDistance && shift === lastShift) return;
+    lastDistance = step;
+    lastShift = shift;
+    const here = axisYAt(distance);
+    let changed = false;
+    for (let k = 0; k < depths.length; k += 1) {
+      const value = gradeOffset(distance, here, depths[k] + mesh.position.z);
+      if (value === lifts[k]) continue;
+      lift(k, value);
+      changed = true;
+    }
+    if (changed) position.needsUpdate = true;
   };
 }
 
@@ -146,24 +184,37 @@ export function buildTunnel(context: PartContext, pieces: Texture, uS: StreakUni
   root.add(...rings, ...bent);
   const dummy = new Object3D();
   const tint = new Color();
+  let placedTravel = Number.NaN;
+  let placedNewest = Number.NaN;
+  let tintedNewest = Number.NaN;
+  const placeRings = (frame: RingFrame) => {
+    if (frame.travel === placedTravel && frame.newest === placedNewest) return;
+    placedTravel = frame.travel;
+    placedNewest = frame.newest;
+    for (let i = 0; i < NEAR_COUNT; i += 1) {
+      dummy.position.z = ringFront(frame, frame.newest - i) - RING.width / 2;
+      dummy.updateMatrix();
+      rings.forEach((mesh) => mesh.setMatrixAt(i, dummy.matrix));
+    }
+    rings.forEach((mesh) => (mesh.instanceMatrix.needsUpdate = true));
+  };
+  const tintRings = (newest: number) => {
+    if (newest === tintedNewest) return;
+    tintedNewest = newest;
+    for (let i = 0; i < NEAR_COUNT; i += 1) {
+      tint.setScalar(0.94 + 0.08 * hash((newest - i) * 0.7731));
+      rings.forEach((mesh) => mesh.setColorAt(i, tint));
+    }
+    rings.forEach((mesh) => {
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    });
+  };
   return {
     root,
     setState(frame: RingFrame, run: RunReading, cut: CutId) {
-      for (let i = 0; i < NEAR_COUNT; i += 1) {
-        const n = frame.newest - i;
-        dummy.position.z = ringFront(frame, n) - RING.width / 2;
-        dummy.updateMatrix();
-        tint.setScalar(0.94 + 0.08 * hash(n * 0.7731));
-        rings.forEach((mesh) => {
-          mesh.setMatrixAt(i, dummy.matrix);
-          mesh.setColorAt(i, tint);
-        });
-      }
-      rings.forEach((mesh, k) => {
-        mesh.visible = (cut === 'none') === !k;
-        mesh.instanceMatrix.needsUpdate = true;
-        if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-      });
+      placeRings(frame);
+      tintRings(frame.newest);
+      rings.forEach((mesh, k) => (mesh.visible = (cut === 'none') === !k));
       bent[0].position.z = farRemoved.position.z =
         ringFront(frame, frame.newest - NEAR_COUNT + 1) - RING.width;
       farRemoved.visible = cut === 'none';

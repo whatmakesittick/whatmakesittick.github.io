@@ -26,8 +26,6 @@ export interface PartContext {
 export interface ViewInfo {
   readonly camera: Vector3;
   readonly cameraDistance: number;
-  readonly seconds: number;
-  readonly playing: boolean;
 }
 
 export interface SceneUnit {
@@ -85,32 +83,4 @@ export function merged(geometries: readonly BufferGeometry[]): BufferGeometry {
   parts.forEach((geometry) => geometry.dispose());
   if (!result) throw new Error('merge failed: attribute sets differ');
   return result;
-}
-
-export class Batch {
-  private readonly pending = new Map<Material, BufferGeometry[]>();
-  private readonly context: PartContext;
-
-  constructor(context: PartContext) {
-    this.context = context;
-  }
-
-  add(group: MaterialGroup, finish: MaterialFinish, geometry: BufferGeometry): this {
-    return this.addWith(materialOf(this.context, group, finish), geometry);
-  }
-
-  addWith(material: Material, geometry: BufferGeometry): this {
-    const list = this.pending.get(material) ?? [];
-    list.push(geometry);
-    this.pending.set(material, list);
-    return this;
-  }
-
-  flush(parent: Object3D): Object3D {
-    this.pending.forEach((geometries, material) =>
-      parent.add(meshOf(this.context, merged(geometries), material)),
-    );
-    this.pending.clear();
-    return parent;
-  }
 }

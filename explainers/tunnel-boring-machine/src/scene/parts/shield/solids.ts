@@ -86,16 +86,6 @@ export function smoothRadial(geometry: BufferGeometry): BufferGeometry {
   return geometry;
 }
 
-export function sector(
-  rIn: number,
-  rOut: number,
-  from: number,
-  to: number,
-  steps: number,
-): Vector2[] {
-  return [...arc(rOut, from, to, steps), ...arc(rIn, to, from, steps)];
-}
-
 export function block(x: number, y: number, z: number, bevel: number): BufferGeometry {
   const outline = [
     new Vector2(-x / 2, -y / 2),

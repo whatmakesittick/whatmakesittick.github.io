@@ -142,7 +142,10 @@ export function plugMesh(
     n: readonly [number, number, number],
     cell: number,
   ): void => {
-    base.set([p[0], p[1], target[0], target[1]], v * 4);
+    base[v * 4] = p[0];
+    base[v * 4 + 1] = p[1];
+    base[v * 4 + 2] = target[0];
+    base[v * 4 + 3] = target[1];
     normal.set(n, v * 3);
     kind[v] = k;
     owner[v++] = cell;
@@ -190,8 +193,10 @@ export function plugMesh(
   const color = new BufferAttribute(new Float32Array(total * 3), 3).setUsage(DynamicDrawUsage);
   const normals = new BufferAttribute(normal, 3).setUsage(DynamicDrawUsage);
   const uv = new Float32Array(total * 2);
-  for (let i = 0; i < total; i++)
-    uv.set([base[i * 4] / SILT_TILE_M, base[i * 4 + 1] / SILT_TILE_M], i * 2);
+  for (let i = 0; i < total; i++) {
+    uv[i * 2] = base[i * 4] / SILT_TILE_M;
+    uv[i * 2 + 1] = base[i * 4 + 1] / SILT_TILE_M;
+  }
   geometry.setAttribute('position', position);
   geometry.setAttribute('normal', normals);
   geometry.setAttribute('color', color);
@@ -199,16 +204,40 @@ export function plugMesh(
   const mesh = new Mesh(context.tracker.track(geometry), material);
   mesh.frustumCulled = false;
 
+  let shownBulge = Number.NaN;
+  let shownCrack = Number.NaN;
+  let shownPieces = Number.NaN;
+
+  function sagging(visible: number, s: number): boolean {
+    const last = visible < 0 ? pieces.length - 1 : visible - 1;
+    return last >= 0 && s > pieces[last].cell.release - SAG_S;
+  }
+
   function update(state: AssemblyState): void {
     const { plug } = state.run;
     const s = state.phase;
-    const reach = plug.crack * CRACK_SPREAD * (OPENING + CRACK_SOURCE_Y);
-    const tension = plug.bulge / BULGE_M;
-    const backZ = -DEEPEST_BACK_M;
     const visible = pieces.findIndex((piece) => piece.cell.release <= s);
-    geometry.setDrawRange(0, visible < 0 ? total : visible === 0 ? 0 : ends[visible - 1]);
-    for (let i = 0; i < total; i++) {
-      const [bx, by, cx, cy] = [base[i * 4], base[i * 4 + 1], base[i * 4 + 2], base[i * 4 + 3]];
+    const count = visible < 0 ? total : visible === 0 ? 0 : ends[visible - 1];
+    geometry.setDrawRange(0, count);
+    if (count === 0) return;
+    const moving = sagging(visible, s);
+    const same = plug.bulge === shownBulge && plug.crack === shownCrack && visible === shownPieces;
+    if (same && !moving) return;
+    shownBulge = moving ? Number.NaN : plug.bulge;
+    shownCrack = plug.crack;
+    shownPieces = visible;
+    shape(count, plug.bulge, plug.crack, s);
+  }
+
+  function shape(count: number, bulge: number, crack: number, s: number): void {
+    const reach = crack * CRACK_SPREAD * (OPENING + CRACK_SOURCE_Y);
+    const tension = bulge / BULGE_M;
+    const backZ = -DEEPEST_BACK_M;
+    for (let i = 0; i < count; i++) {
+      const bx = base[i * 4];
+      const by = base[i * 4 + 1];
+      const cx = base[i * 4 + 2];
+      const cy = base[i * 4 + 3];
       const cell = cells[owner[i]];
       const r = Math.hypot(bx, by);
       const wide = hash(Math.round(bx * 20) * 7.3 + Math.round(by * 20) * 3.1) ** 3;
@@ -221,12 +250,12 @@ export function plugMesh(
       const y = by + ((cy - by) / toward) * inset - 0.1 * sag;
       const dome = Math.max(0, 1 - (r * r) / (OPENING * OPENING));
       const spall =
-        (hash(cell.index + 900) * SPALL_M * plug.crack + 0.14 * sag) * (kind[i] !== 3 ? 1 : 0);
+        (hash(cell.index + 900) * SPALL_M * crack + 0.14 * sag) * (kind[i] !== 3 ? 1 : 0);
       const front = kind[i] !== 3;
-      const z = front ? -PORTAL.plugRecess + plug.bulge * dome + spall : backZ;
+      const z = front ? -PORTAL.plugRecess + bulge * dome + spall : backZ;
       position.setXYZ(i, x, y, z);
       if (kind[i] < 3) {
-        const slope = (BULGE_SHADING * 2 * plug.bulge) / (OPENING * OPENING);
+        const slope = (BULGE_SHADING * 2 * bulge) / (OPENING * OPENING);
         const n = Math.hypot(slope * bx, slope * by, 1);
         normals.setXYZ(i, (slope * bx) / n, (slope * by) / n, 1 / n);
       }
