@@ -439,8 +439,15 @@ function szrRows(b: Builder): void {
   }
 }
 
-function marinaTower(x: number, z: number): boolean {
-  return z < coastZ(x) - 90 && !onRoad(x, z, 24) && waterDistance(x, z) > PROMENADE_M + 16;
+const TOWER_GAP_M = 42;
+
+function marinaTower(b: Builder, x: number, z: number): boolean {
+  const crowded = (['block', 'stepped', 'taper', 'prism'] as const).some((shape) =>
+    b.plan.shapes[shape].some((p) => p.h > 60 && Math.hypot(p.x - x, p.z - z) < TOWER_GAP_M),
+  );
+  return (
+    !crowded && z < coastZ(x) - 90 && !onRoad(x, z, 24) && waterDistance(x, z) > PROMENADE_M + 16
+  );
 }
 
 function yacht(b: Builder, x: number, z: number, yaw: number): void {
@@ -454,6 +461,10 @@ function yacht(b: Builder, x: number, z: number, yaw: number): void {
 
 function marina(b: Builder): void {
   const r = b.random;
+  VMR_SITE.gate.forEach(([dx, dz]) => {
+    const [x, z] = [VMR_SITE.x + dx, dz];
+    if (marinaTower(b, x, z)) b.tower(x, z, between(r, 190, 320), between(r, -0.3, 0.3));
+  });
   let twisted = false;
   for (let i = 1; i < MARINA_PATH.length; i += 1) {
     const [ax, az] = MARINA_PATH[i - 1];
@@ -469,7 +480,7 @@ function marina(b: Builder): void {
       for (const side of [-1, 1]) {
         const back = r() < 0.45;
         const [x, z] = at(t, side * (back ? between(r, 230, 300) : between(r, 112, 140)));
-        if (!marinaTower(x, z)) continue;
+        if (!marinaTower(b, x, z)) continue;
         if (!twisted && i === 3 && side > 0) {
           twisted = true;
           b.plan.twisted = [x, z];
@@ -528,7 +539,7 @@ function carAt(b: Builder, x: number, z: number, yaw: number): void {
   if (
     Math.abs(z) > CAR.depth ||
     r() > CAR.chance ||
-    isWater(x, z) ||
+    waterDistance(x, z) < PROMENADE_M + 3 ||
     onRoad(x, z, 2) ||
     nearVdx(x, z, 8) ||
     onVmrPlaza(x, z, 2)

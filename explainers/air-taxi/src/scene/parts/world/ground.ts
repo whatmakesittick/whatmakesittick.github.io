@@ -119,8 +119,13 @@ vec3 n = waterNormal(p, dist, mix(0.16, 0.07, wet * (1.0 - smoothstep(-0.5, 0.5,
 vec3 r = reflect(-v, n);
 float fres = 0.02 + 0.98 * pow(1.0 - max(dot(n, v), 0.0), 5.0);
 vec3 body = lit(mix(uShallow, uSea, depth), vec3(0.0, 1.0, 0.0), 1.0) * 0.8;
-vec3 sea = mix(body, skyColor(r), fres);
-float glint = max(dot(r, uSun), 0.0);
+vec3 sky = skyColor(r);
+float canal = wet * (1.0 - smoothstep(-0.5, 0.5, shore));
+#ifndef SOFT
+sky = mix(sky, mix(uSea, sky, 0.3) * 0.55, canal * 0.6 * (1.0 - smoothstep(600.0, 2500.0, dist)));
+#endif
+vec3 sea = mix(body, sky, fres);
+float glint = max(dot(r, uSun), 0.0) * (1.0 - 0.8 * canal);
 float sharp = mix(900.0, 60.0, smoothstep(200.0, 6000.0, dist));
 sea += uGlow * (pow(glint, sharp) * 6.0 + pow(glint, sharp * 0.08) * 0.25);
 float foam = smoothstep(-6.0, 0.0, shore) * smoothstep(14.0, 2.0, shore) * (0.5 + 0.5 * sin(shore * 0.8 - uTime * 1.2));

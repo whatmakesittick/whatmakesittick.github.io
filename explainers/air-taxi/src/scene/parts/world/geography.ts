@@ -35,6 +35,12 @@ export const VMR_SITE = {
   half: 15,
   clear: 90,
   plaza: { min: [-32, -48] as Plan2, max: [56, 28] as Plan2 },
+  gate: [
+    [88, -100],
+    [150, -108],
+    [96, 92],
+    [168, 136],
+  ] as Plan2[],
   planters: [
     ...[-24, -10, 4, 18, 32, 46].map((x) => [x, 23] as Plan2),
     ...[-40, -26, -12].map((z) => [50, z] as Plan2),
@@ -46,7 +52,7 @@ export const MARINA_PATH: readonly Plan2[] = [
   [8450, 1000],
   [8100, 560],
   [7620, 170],
-  [7185, -5],
+  [7190, 15],
 ];
 export const MARINA_WIDTH = 140;
 export const PROMENADE_M = 14;
