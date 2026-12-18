@@ -21,6 +21,7 @@ import { SHIELD_FINISH } from './finishes';
 import { TAU, arc, hash, lathe, prism, radialFrame, smoothRadial, tint } from './solids';
 
 const SKIN_OUT = SHIELD.outerDiameter / 2;
+const SHIELD_LABEL = [0.02, SKIN_OUT - SHIELD.thickness / 2, -14.05] as const;
 const PIECE_RAD = 0.52;
 const PLATE_JOINTS = [-0.6, -3.05, -5.5, -8.25, -11, -13.4, -15.8] as const;
 const WELD = { height: 0.018, width: 0.06 } as const;
@@ -215,7 +216,7 @@ export function* buildShell(
     ),
   );
   const shield = new Object3D();
-  shield.position.set(0, SKIN_OUT, -8);
+  shield.position.set(...SHIELD_LABEL);
   const root = new Group();
   root.name = 'shieldBody';
   root.add(keptSkin, removed, driveGroup, lamps, shield);

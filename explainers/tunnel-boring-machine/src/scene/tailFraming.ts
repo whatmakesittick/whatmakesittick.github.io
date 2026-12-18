@@ -5,8 +5,8 @@ import { CUT_RADIUS_M, RING, SHIELD, TAIL_SEAL } from '../model';
 
 const TAIL_END = SHIELD.sections.tail[1];
 const RING_INNER = RING.inner / 2;
-const BEARING = MathUtils.degToRad(12);
-const ELEVATION = MathUtils.degToRad(-8);
+const BEARING = MathUtils.degToRad(5);
+const ELEVATION = MathUtils.degToRad(-6);
 const SPAN = { front: TAIL_SEAL.z[0] + 0.06, back: TAIL_END - 0.45 } as const;
 const MARGIN = 1.03;
 const INSIDE_SHARE = 0.07;

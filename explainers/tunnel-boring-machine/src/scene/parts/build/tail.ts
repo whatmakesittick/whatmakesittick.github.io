@@ -20,24 +20,24 @@ const CUT_R = CUT_RADIUS_M;
 const ROWS = [-14.15, -14.7, -15.25];
 const PLATE_Z = -15.62;
 const GROUT_BACK = -128;
-const FRONT = { foot: 0.07, top: 0.78, bulge: 1.6, steps: 6 } as const;
+const PLATE_BACK = { root: PLATE_Z + 0.04, tip: PLATE_Z - 0.14 } as const;
 const BEHIND = [0.9, 1.3, 1.8, 2.5, 3.5, 6, 12, 30] as const;
 const FRESH = { from: 0.2, to: 2.2 } as const;
 const GROUT_PERIOD = 4;
 const CAP_U = 0.35;
-const BRISTLES = 7;
-const DECAL = { line: 0.0035, edge: 0.007, inset: 0.004 } as const;
-const BRUSH = { frontR: 7.49, backR: 7.5, root: 0.26, frontTip: 0.3, backTip: 0.42 } as const;
-const STEEL = rgb('#b4b9bd');
-const TIPS = rgb('#e4e7e9');
-const CLAMP = rgb('#5a6168');
+const BRISTLES = 11;
+const DECAL = { line: 0.0042, edge: 0.007, inset: 0.004 } as const;
+const BRUSH = { frontR: 7.545, backR: 7.545, root: 0.26, frontTip: 0.3, backTip: 0.42 } as const;
+const STEEL = rgb('#5b636b');
+const TIPS = rgb('#727a82');
+const CLAMP = rgb('#4a5057');
 const PLATE = rgb('#7d8892');
-const WIRE = rgb('#4f565d');
+const WIRE = rgb('#33393f');
 const EDGE = rgb('#f4f5f6');
 const GREASE = rgb(THEME.grease);
 const GROUT_SET = rgb(THEME.grout);
 const GROUT_FRESH = rgb(THEME.groutFresh);
-const SEAL_LOOK = [0.9, 0.3, 40, 0.06] as const;
+const SEAL_LOOK = [0.7, 0.3, 40, 0.05] as const;
 const GROUT_LOOK = [0.7, 0.3, 60, 0.18] as const;
 const SEAL_GLOSS = '(1.+4.*smoothstep(.03,.06,vColor.r-vColor.b))';
 const WET_GLOSS = 'smoothstep(.2,.08,vColor.g)';
@@ -49,7 +49,7 @@ export const TAIL_LAMPS = {
 const FLOW_SPEED = 0.35;
 const LINE_SPEED = 0.8;
 const LABEL_X = 0.02;
-const GROUT_LABEL = { behind: 0.32, r: 7.45 } as const;
+const GROUT_LABEL = { behind: 0.3, r: 7.55 } as const;
 
 const lerp = (a: Rz, b: Rz, t: number): Rz => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 
@@ -107,8 +107,8 @@ function seal(window: Window, steps: number) {
     part(
       [
         [SKIN_IN, PLATE_Z + 0.1],
-        [SKIN_IN, PLATE_Z + 0.04],
-        [RIM, PLATE_Z - 0.14],
+        [SKIN_IN, PLATE_BACK.root],
+        [RIM, PLATE_BACK.tip],
         [RIM, PLATE_Z - 0.08],
       ],
       () => PLATE,
@@ -116,9 +116,10 @@ function seal(window: Window, steps: number) {
     ...ROWS.slice(1).map((back, i) =>
       part(
         [
-          [SKIN_IN - 0.002, ROWS[i] - 0.27],
-          [RIM - 0.001, ROWS[i] - 0.43],
-          [RIM - 0.001, back + 0.01],
+          [SKIN_IN - 0.002, ROWS[i] - BRUSH.root - 0.01],
+          [RIM - 0.001, ROWS[i] - BRUSH.backTip - 0.01],
+          [RIM - 0.001, back - BRUSH.frontTip + 0.01],
+          [BRUSH.frontR, back + 0.01],
           [SKIN_IN - 0.002, back + 0.01],
         ],
         () => GREASE,
@@ -129,11 +130,6 @@ function seal(window: Window, steps: number) {
 
 function mix(a: Rgb, b: Rgb, t: number): Rgb {
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-}
-
-function frontPoint(t: number): Rz {
-  const lag = FRONT.foot + (FRONT.top - FRONT.foot) * Math.pow(t, FRONT.bulge);
-  return [R_OUT + (CUT_R - R_OUT) * t, TAIL_END - lag];
 }
 
 function freshness(z: number): number {
@@ -151,9 +147,15 @@ function groutPiece(outline: readonly Rz[], window: Window, steps: number) {
 }
 
 function grout(window: Window, steps: number) {
-  const front = Array.from({ length: FRONT.steps + 1 }, (_, i) => frontPoint(i / FRONT.steps));
   const zs = [...BEHIND.map((m) => TAIL_END - m), GROUT_BACK];
-  const head: Rz[] = [...front, [CUT_R, zs[0]], [R_OUT, zs[0]]];
+  const head: Rz[] = [
+    [R_OUT, PLATE_BACK.tip],
+    [SKIN_IN, PLATE_BACK.root],
+    [SKIN_IN, TAIL_END],
+    [CUT_R, TAIL_END],
+    [CUT_R, zs[0]],
+    [R_OUT, zs[0]],
+  ];
   const pieces = zs.slice(1).map((z, i) => band(R_OUT, CUT_R, zs[i], z));
   return merged([head, ...pieces].map((outline) => groutPiece(outline, window, steps)));
 }

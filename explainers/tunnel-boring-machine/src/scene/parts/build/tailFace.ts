@@ -12,7 +12,7 @@ export type Rz = readonly [r: number, z: number];
 export const SKIN_IN = SHIELD.outerDiameter / 2 - SHIELD.thickness;
 export const SKIN_OUT = SHIELD.outerDiameter / 2;
 export const TAIL_END = SHIELD.sections.tail[1];
-export const LINE = { inner: 7.598, outer: 7.65, from: SHIELD.sections.tail[0] } as const;
+export const LINE = { inner: 7.608, outer: 7.642, from: SHIELD.sections.tail[0] } as const;
 export const FACE_X = { brush: 0.004, skin: 0.003, flow: 0.006, joint: 0.003 } as const;
 
 const HALF = RING.width / 2;
@@ -26,8 +26,8 @@ const JOINT = {
   gasketWidth: 0.024,
 } as const;
 const CHAMFER = 0.03;
-const SKIN_FACE = rgb('#8d99a8');
-const SKIN_EDGE = rgb('#e6eaee');
+const SKIN_FACE = rgb('#47505a');
+const SKIN_EDGE = rgb('#8d969f');
 const SKIN_SHADE = rgb('#4b5258');
 const LINE_FILL = rgb('#1f3346');
 const JOINT_LINE = rgb('#2c2a27');
@@ -81,7 +81,14 @@ export function skinFace(): BufferGeometry {
     strip(LINE.outer, LINE.outer + WALL, SKIN_SHADE),
     strip(LINE.outer + WALL, SKIN_OUT - EDGE, SKIN_FACE),
     strip(SKIN_OUT - EDGE, SKIN_OUT, SKIN_EDGE),
-    decal([band(SKIN_IN, SKIN_OUT, TAIL_END, TAIL_END + EDGE)], SKIN_EDGE, FACE_X.skin + 0.001),
+    decal(
+      [
+        band(SKIN_IN, LINE.inner - WALL, TAIL_END, TAIL_END + EDGE),
+        band(LINE.outer + WALL, SKIN_OUT, TAIL_END, TAIL_END + EDGE),
+      ],
+      SKIN_EDGE,
+      FACE_X.skin + 0.001,
+    ),
   ]);
 }
 

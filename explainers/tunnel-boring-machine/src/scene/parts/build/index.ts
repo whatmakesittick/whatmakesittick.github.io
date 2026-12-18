@@ -1,4 +1,4 @@
-import { Mesh, Object3D } from 'three';
+import { Mesh, Object3D, Vector3 } from 'three';
 import { smoothstep } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
 import type { AssemblyState, PartId } from '../../../ids';
@@ -8,7 +8,7 @@ import { D_START } from '../../../model/route';
 import { travelAt } from '../../../model/timeline';
 import { FINISH } from '../../finishes';
 import { materialOf, namedGroup } from '../context';
-import type { PartContext, SceneUnit } from '../context';
+import type { PartContext, SceneUnit, ViewInfo } from '../context';
 import { buildBackup } from './backup';
 import { buildErector } from './erector';
 import { buildForces } from './forces';
@@ -21,6 +21,8 @@ import { buildTunnel, ringFront } from './tunnel';
 import type { RingFrame } from './tunnel';
 
 const RATE_STEP = 0.05;
+const RING_AT_TAIL = new Vector3(0.02, RING.inner / 2 + 0.36, SHIELD.sections.tail[1] + 0.75);
+const TAIL_CLOSE_M = 9;
 const NEWEST_AT_PORTAL = 1 + Math.floor((D_START - 0.01 - RING.width) / RING.width);
 
 function ringFrame({ run, phase }: AssemblyState): RingFrame {
@@ -58,6 +60,8 @@ export function* buildBuild(context: PartContext): Steps<SceneUnit> {
   );
   building.frustumCulled = false;
   const ringAnchor = new Object3D();
+  const ringFar = new Vector3();
+  let tailClose = false;
   const keyAnchor = new Object3D();
   const jacks = buildJacks(context);
   yield;
@@ -107,7 +111,8 @@ export function* buildBuild(context: PartContext): Steps<SceneUnit> {
             : { ...key, radial: 0, axial: 0, z: front - 1 },
         ),
       );
-      ringAnchor.position.set(-6.3, -3.2, front - RING.width / 2);
+      ringFar.set(-6.3, -3.2, front - RING.width / 2);
+      ringAnchor.position.copy(tailClose ? RING_AT_TAIL : ringFar);
       const strokeAll = SHIELD.thrustRingZ - front;
       const strokes = run.jackStrokes.map((value) =>
         run.phase === 'climb' || (run.phase === 'lastMetres' && value >= strokeAll)
@@ -120,6 +125,14 @@ export function* buildBuild(context: PartContext): Steps<SceneUnit> {
       backup.setFlow(state.view.flow, state.phase, state.soil);
       const mean = strokes.reduce((sum, value) => sum + value, 0) / strokes.length;
       forces.setState(run, state.view.forces, SHIELD.thrustRingZ - mean);
+    },
+    update(_deltaSeconds: number, view: ViewInfo) {
+      const close = view.camera.distanceToSquared(RING_AT_TAIL) < TAIL_CLOSE_M ** 2;
+      if (close === tailClose) return false;
+      tailClose = close;
+      ringAnchor.position.copy(close ? RING_AT_TAIL : ringFar);
+      context.invalidate();
+      return false;
     },
   };
 }
