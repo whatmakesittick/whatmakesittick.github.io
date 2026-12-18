@@ -5,15 +5,17 @@ import { TIP_SHAPE } from './constants';
 import { cowlBack, mouthFront, nacelleRadius, podProfile, podRadius } from './profiles';
 
 describe('pod and nacelle outlines', () => {
-  it('never grows the tip pod past its radius, so the wing tip is never cut', () => {
+  it('keeps the slim tip pod inside its model radius and close against the wing tip', () => {
     podProfile(TIP_POD, TIP_SHAPE, 60).forEach(([, radius]) =>
       expect(radius).toBeLessThanOrEqual(TIP_POD.radius + 1e-9),
     );
-    expect(TIP_POD.hinge[2] - podRadius(0.3, TIP_POD, TIP_SHAPE)).toBeCloseTo(WING.tipZ);
+    const gap = TIP_POD.hinge[2] - podRadius(0, TIP_POD, TIP_SHAPE) - WING.tipZ;
+    expect(gap).toBeGreaterThan(0);
+    expect(gap).toBeLessThan(0.05);
   });
 
   it('closes the tip pod into a tail point', () => {
-    expect(podRadius(-TIP_POD.tailBehind, TIP_POD, TIP_SHAPE)).toBe(0);
+    expect(podRadius(-TIP_SHAPE.tail, TIP_POD, TIP_SHAPE)).toBe(0);
   });
 
   it('opens the nacelle mouth deepest underneath and meets the cowl with a gap', () => {

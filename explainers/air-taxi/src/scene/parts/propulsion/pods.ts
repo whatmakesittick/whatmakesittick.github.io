@@ -47,29 +47,34 @@ const PROFILE_STEPS = 30;
 const EDGE = 0.004;
 const LIP_TUBE = 0.006;
 
-export function spinnerGeometry(nose: number): BufferGeometry {
+export function spinnerGeometry(nose: number, radius = SPINNER_RADIUS_M): BufferGeometry {
   const back = ROTOR.hubBack;
   const samples: ProfileSample[] = [
     [-back, 0.06],
-    [-back, SPINNER_RADIUS_M - EDGE],
-    [-back + EDGE, SPINNER_RADIUS_M],
+    [-back, radius - EDGE],
+    [-back + EDGE, radius],
   ];
   for (let i = 0; i <= ROTOR.spinnerSteps; i += 1) {
     const share = i / ROTOR.spinnerSteps;
     const axial = -ROTOR.spinnerBack + share * (nose + ROTOR.spinnerBack);
-    samples.push([axial, SPINNER_RADIUS_M * Math.pow(1 - share * share, 0.62)]);
+    samples.push([axial, radius * Math.pow(1 - share * share, ROTOR.spinnerPower)]);
   }
   return lathe(samples, ROTOR.lathe);
 }
 
-export function ringProfile(front: number, back: number, radius: number): ProfileSample[] {
+export function ringProfile(
+  front: number,
+  back: number,
+  radius: number,
+  inner = SPINNER_RADIUS_M,
+): ProfileSample[] {
   return [
     [back, radius * 0.6],
     [back, radius - EDGE],
     [back + EDGE, radius],
     [front - EDGE * 2, radius * 0.985],
-    [front - EDGE, SPINNER_RADIUS_M + EDGE * 2],
-    [front, SPINNER_RADIUS_M],
+    [front - EDGE, inner + EDGE * 2],
+    [front, inner],
   ];
 }
 
@@ -88,13 +93,13 @@ export function* wholePodKit(kind: PodKind): Steps<WholePodKit> {
   );
   yield;
   const ring = lathe(
-    ringProfile(spec.arm - ROTOR.hubBack, front - EDGE * 4, shape.ringRadius),
+    ringProfile(spec.arm - ROTOR.hubBack, front - EDGE * 4, shape.ringRadius, shape.spinnerRadius),
     ROTOR.lathe,
   );
   const lip = new TorusGeometry(shape.ringRadius + EDGE, LIP_TUBE, 6, ROTOR.lathe)
     .rotateY(Math.PI / 2)
     .translate(front + EDGE, 0, 0);
-  const spinner = spinnerGeometry(spec.noseAhead);
+  const spinner = spinnerGeometry(spec.noseAhead + ROTOR.noseStretch, shape.spinnerRadius);
   yield;
   return { spec, skin, ring, lip, spinner, internals: internalSet(spec.radius) };
 }
@@ -115,7 +120,7 @@ export function buildWholePod(
   const ring = meshOf(context, kit.ring, finishes.get('ring'));
   const lip = meshOf(context, kit.lip, finishes.get('lip'));
   const spinner = meshOf(context, kit.spinner, finishes.get('spinner'));
-  const internals = internalsGroup(context, finishes, kit.internals, ['copper', 'dark', 'cooler']);
+  const internals = internalsGroup(context, finishes, kit.internals, ['motor', 'dark', 'cooler']);
   internals.position.copy(hub.position);
   spinner.position.copy(hub.position);
   disc.position.copy(hub.position);

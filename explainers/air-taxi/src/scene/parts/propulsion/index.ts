@@ -4,9 +4,10 @@ import { toRadians } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
 import type { FlightReading, PartId, Point, Side, StationId, ViewOptions } from '../../../ids';
 import { STATION_IDS } from '../../../ids';
-import { STATIONS, wingChordY } from '../../../model/layout';
+import { BATTERY_PACKS, STATIONS, wingChordY } from '../../../model/layout';
+import { PROPELLER_RADIUS_M } from '../../../model/scale';
 import type { LinkagePose } from '../../../model/linkage';
-import { linkagePose } from '../../../model/linkage';
+import { DRIVE_ARM, linkagePose } from '../../../model/linkage';
 import { SUN_POSITIONS, sunDirection } from '../../../theme';
 import type { PartContext } from '../context';
 import { owned } from '../context';
@@ -14,7 +15,8 @@ import type { DiscFrame, PropulsionPart } from '../types';
 import { bladeGeometry } from './blade';
 import { BladeSet, fadeBlades } from './blades';
 import { cableMaterial } from './cableMaterial';
-import { RENDER_ORDER } from './constants';
+import { ARM, MOTOR, RENDER_ORDER, TAIL_SHAPE, TIP_SHAPE } from './constants';
+import { nacelleRadius } from './profiles';
 import { discGeometry, discMaterial } from './disc';
 import { createFinishes } from './finishes';
 import type { InboardRig } from './inboard';
@@ -23,7 +25,7 @@ import type { PodRig } from './pods';
 import { buildWholePod, wholePodKit } from './pods';
 import { buildPacks, buildPowerLines, sideSlot } from './power';
 import type { DiscLook } from './spin';
-import { discLook, ghostAt, phaseFromClock, spinAt, spinTable } from './spin';
+import { discLook, phaseFromClock, spinAt, spinTable } from './spin';
 import type { SpinInput } from './spinState';
 import { SpinState } from './spinState';
 
@@ -51,14 +53,53 @@ interface MutableFrame {
 
 const POSE_STEPS_PER_DEGREE = 20;
 const STATION_PHASE = 0.37;
-const PACK_LABEL_Z = 1.4;
-const POD_LABEL_AT = 0.45;
+const LABEL = {
+  gap: 0.06,
+  packZ: 1.4,
+  packLift: 0.14,
+  nacelleAt: 0,
+  motorAt: -0.12,
+  propellerShare: 0.78,
+  propellerLift: 0.05,
+} as const;
 
 function anchorAt(parent: Object3D, [x, y, z]: Point): Object3D {
   const anchor = new Object3D();
   anchor.position.set(x, y, z);
+  anchor.updateMatrix();
   parent.add(anchor);
   return anchor;
+}
+
+function labelAnchors(group: Group, byId: (id: StationId) => Station): Map<PartId, Object3D> {
+  const tip = byId(4).rig;
+  const inboard = byId(3);
+  const outerArm = inboard.inboard?.drive[1] ?? inboard.rig.root;
+  return new Map<PartId, Object3D>([
+    ['wingtipPod', anchorAt(tip.root, [TIP_SHAPE.widestAt, 0, TIP_SHAPE.radius + LABEL.gap])],
+    [
+      'inboardPod',
+      anchorAt(inboard.rig.root, [LABEL.nacelleAt, 0, nacelleRadius(LABEL.nacelleAt) + LABEL.gap]),
+    ],
+    [
+      'tailPod',
+      anchorAt(byId(6).rig.root, [TAIL_SHAPE.widestAt, 0, TAIL_SHAPE.radius + LABEL.gap]),
+    ],
+    ['linkage', anchorAt(outerArm, [DRIVE_ARM.length / 2, 0, ARM.driveThickness + LABEL.gap])],
+    [
+      'propeller',
+      anchorAt(tip.hub, [LABEL.propellerLift, 0, PROPELLER_RADIUS_M * LABEL.propellerShare]),
+    ],
+    ['motor', anchorAt(inboard.rig.hub, [LABEL.motorAt, 0, MOTOR.ringRadius + LABEL.gap])],
+    [
+      'battery',
+      anchorAt(group, [
+        BATTERY_PACKS[0].from[0],
+        wingChordY(LABEL.packZ) + LABEL.packLift,
+        LABEL.packZ,
+      ]),
+    ],
+  ]);
 }
 
 export function* buildPropulsion(context: PartContext): Steps<PropulsionPart> {
@@ -71,7 +112,7 @@ export function* buildPropulsion(context: PartContext): Steps<PropulsionPart> {
   const tailKit = yield* wholePodKit('tail');
   const linkageKit = yield* inboardKit(
     { face: colors.linkageDrive, edge: '#8d939b' },
-    { face: colors.linkageFollower, edge: '#c3c8cf' },
+    { face: colors.linkageFollower, edge: '#7b818a' },
   );
   const discShape = context.tracker.track(discGeometry());
   const bladeMaterial = fadeBlades(finishes.blades);
@@ -148,15 +189,7 @@ export function* buildPropulsion(context: PartContext): Steps<PropulsionPart> {
   const byId = (id: StationId) => stations[id - 1];
   const rightLinkage = anchorAt(byId(3).rig.root, [0, 0, 0]);
   const rightTipPod = byId(4).rig.hub;
-  const labels = new Map<PartId, Object3D>([
-    ['wingtipPod', anchorAt(byId(4).rig.root, [POD_LABEL_AT, 0, 0])],
-    ['inboardPod', anchorAt(byId(2).rig.root, [-0.9, 0, 0])],
-    ['tailPod', anchorAt(byId(5).rig.root, [POD_LABEL_AT * 0.5, 0, 0])],
-    ['linkage', rightLinkage],
-    ['propeller', byId(1).rig.hub],
-    ['motor', byId(3).rig.hub],
-    ['battery', anchorAt(group, [0.95, wingChordY(PACK_LABEL_Z), -PACK_LABEL_Z])],
-  ]);
+  const labels = labelAnchors(group, byId);
 
   const poses = new Map<number, LinkagePose>();
   const poseAt = (tilt: number): LinkagePose => {
@@ -204,7 +237,7 @@ export function* buildPropulsion(context: PartContext): Steps<PropulsionPart> {
   };
   stations.forEach(({ rig }) => rig.hub.updateMatrix());
 
-  const placeStation = (station: Station, flight: FlightReading, phase: number, look: DiscLook) => {
+  const placeStation = (station: Station, flight: FlightReading, look: DiscLook) => {
     const { rig, inboard, spin, frame } = station;
     const tilt = toRadians(flight.podTilt[station.id - 1]);
     if (inboard) {
@@ -229,7 +262,6 @@ export function* buildPropulsion(context: PartContext): Steps<PropulsionPart> {
     uniforms.uSmear.value = look.smear;
     uniforms.uSmearLength.value = look.smearLength;
     uniforms.uBlade.value = spin.angle;
-    uniforms.uGhost.value = ghostAt(phase);
     uniforms.uPitch.value = pitch;
   };
 
@@ -260,7 +292,7 @@ export function* buildPropulsion(context: PartContext): Steps<PropulsionPart> {
         input.runningPitch = runningPitch;
         input.deltaSeconds = deltaSeconds;
         moving = station.spin.advance(input) || moving;
-        placeStation(station, flight, phase, discLook(station.spin.rpm, look));
+        placeStation(station, flight, discLook(station.spin.rpm, look));
         const share = runningRpm > 0 ? station.spin.rpm / runningRpm : 0;
         power[i] = thrust * share * share;
         const slot = sideSlot(STATIONS[station.id].side);

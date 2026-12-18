@@ -1,12 +1,12 @@
-import { InstancedMesh, Texture } from 'three';
+import { InstancedMesh, Texture, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { MaterialLibrary } from '@core/scene/materials';
 import { runNow } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
 import type { SceneTextures } from '@core/scene/textures';
-import type { PropellerSetId, ViewOptions } from '../../../ids';
+import type { PartId, PropellerSetId, ViewOptions } from '../../../ids';
 import { flightAt } from '../../../model/flight';
-import { hubAt } from '../../../model/layout';
+import { INBOARD_JOINT, TAIL_POD, TIP_POD, hubAt } from '../../../model/layout';
 import type { PartContext } from '../context';
 import { buildPropulsion } from '.';
 
@@ -58,6 +58,26 @@ describe('propulsion part', () => {
     expect(settled).toBe(true);
   });
 
+  it('keeps the part labels outside the right side pods at every tilt', () => {
+    const { propulsion } = build();
+    const outboard: readonly [PartId, number][] = [
+      ['wingtipPod', TIP_POD.hinge[2]],
+      ['tailPod', TAIL_POD.hinge[2]],
+      ['inboardPod', INBOARD_JOINT[2]],
+      ['linkage', INBOARD_JOINT[2]],
+      ['motor', INBOARD_JOINT[2]],
+      ['propeller', TIP_POD.hinge[2]],
+    ];
+    [10, 30, 80].forEach((phase) => {
+      propulsion.update(flight(phase), VIEW, 0, false);
+      propulsion.group.updateMatrixWorld(true);
+      outboard.forEach(([id, hinge]) => {
+        const at = propulsion.labels.get(id)?.getWorldPosition(new Vector3());
+        expect(at?.z).toBeGreaterThan(hinge + 0.1);
+      });
+    });
+  });
+
   it('shows the cutaway internals and disposes cleanly', () => {
     const { parts, propulsion } = build();
     propulsion.update(flight(30), { ...VIEW, cutaway: true }, 0, false);
@@ -69,7 +89,6 @@ describe('propulsion part', () => {
     expect(shown).toBeGreaterThan(hidden);
     const blades = propulsion.group.children.filter((child) => child instanceof InstancedMesh);
     expect(blades.length).toBeGreaterThanOrEqual(2);
-    expect(propulsion.labels.get('linkage')).toBe(propulsion.rightLinkage);
     propulsion.dispose();
     parts.tracker.dispose();
   });

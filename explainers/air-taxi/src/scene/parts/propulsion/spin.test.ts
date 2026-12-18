@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { runNow } from '@core/scene/pacing';
 import { clockAt } from '../../../model/motion';
 import { LOOK } from './constants';
-import { discLook, ghostAt, phaseFromClock, spinAt, spinTable, visualRpm } from './spin';
+import { discLook, phaseFromClock, spinAt, spinTable, visualRpm } from './spin';
 
 const PHASES = [0, 5, 30, 66, 80, 120, 166];
 
@@ -21,7 +21,10 @@ describe('propeller spin', () => {
   it('keeps the shown blades slow enough to never strobe at 30 frames a second', () => {
     const degreesPerFrame = (visualRpm(900) * 360) / 60 / 30;
     expect(degreesPerFrame).toBeLessThan(72 / 3);
-    expect(ghostAt(1)).toBeCloseTo((LOOK.ghostDegPerSecond * Math.PI) / 180);
+  });
+
+  it('turns visibly slower on the wing than in the hover', () => {
+    expect(visualRpm(253) / visualRpm(700)).toBeLessThan(0.6);
   });
 
   it('turns blades into a disc between the two speeds', () => {

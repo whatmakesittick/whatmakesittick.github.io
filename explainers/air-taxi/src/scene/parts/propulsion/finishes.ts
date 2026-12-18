@@ -19,7 +19,7 @@ export type FinishId =
   | 'mast'
   | 'steel'
   | 'bay'
-  | 'copper'
+  | 'motor'
   | 'inverter'
   | 'cooler'
   | 'module'
@@ -34,7 +34,7 @@ const FINISH_GROUPS: Readonly<Record<FinishId, PartId>> = {
   mast: 'linkage',
   steel: 'linkage',
   bay: 'inboardPod',
-  copper: 'motor',
+  motor: 'motor',
   inverter: 'motor',
   cooler: 'motor',
   module: 'battery',
@@ -48,10 +48,10 @@ function finishesFor(colors: AirTaxiColors): Readonly<Record<FinishId, MaterialF
     spinner: { color: colors.spinner, metalness: 0.25, roughness: 0.2 },
     drive: { vertexColors: true, metalness: 0.55, roughness: 0.36 },
     follower: { vertexColors: true, metalness: 0.75, roughness: 0.3 },
-    mast: { color: '#b9bec5', metalness: 0.9, roughness: 0.3 },
+    mast: { color: '#3c4047', metalness: 0.6, roughness: 0.36 },
     steel: { color: '#e2e4e7', metalness: 1, roughness: 0.18 },
     bay: { color: '#5b6068', metalness: 0.3, roughness: 0.6 },
-    copper: { color: '#c8773a', metalness: 1, roughness: 0.32 },
+    motor: { vertexColors: true, metalness: 0.85, roughness: 0.34 },
     inverter: { color: '#24272c', metalness: 0.4, roughness: 0.45 },
     cooler: { color: '#a7adb5', metalness: 0.9, roughness: 0.36 },
     module: { color: '#30353d', metalness: 0.3, roughness: 0.5 },
@@ -124,10 +124,10 @@ export function createFinishes(context: PartContext): Finishes {
     'propeller',
     new MeshPhysicalMaterial({
       vertexColors: true,
-      roughness: 0.42,
-      metalness: 0.15,
-      clearcoat: 0.7,
-      clearcoatRoughness: 0.25,
+      roughness: 0.5,
+      metalness: 0.1,
+      clearcoat: 0.4,
+      clearcoatRoughness: 0.35,
       transparent: true,
     }),
   );

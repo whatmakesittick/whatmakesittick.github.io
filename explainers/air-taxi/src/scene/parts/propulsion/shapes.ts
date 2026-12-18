@@ -1,5 +1,6 @@
 import {
   BufferGeometry,
+  Color,
   CylinderGeometry,
   ExtrudeGeometry,
   Float32BufferAttribute,
@@ -130,6 +131,15 @@ export function pin(radius: number, from: number, to: number, segments = 14): Bu
   const geometry = new CylinderGeometry(radius, radius, to - from, segments, 1);
   geometry.rotateX(QUARTER);
   geometry.translate(0, 0, (from + to) / 2);
+  return geometry;
+}
+
+export function tinted(geometry: BufferGeometry, tone: string): BufferGeometry {
+  const color = new Color(tone);
+  const count = geometry.getAttribute('position').count;
+  const colors = new Float32Array(count * 3);
+  for (let i = 0; i < count; i += 1) color.toArray(colors, i * 3);
+  geometry.setAttribute('color', new Float32BufferAttribute(colors, 3));
   return geometry;
 }
 

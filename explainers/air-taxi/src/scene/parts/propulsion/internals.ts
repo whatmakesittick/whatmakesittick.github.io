@@ -6,37 +6,68 @@ import type { PartContext } from '../context';
 import { meshOf } from '../context';
 import { CUTAWAY } from './constants';
 import type { Finishes } from './finishes';
-import { lathe, merge } from './shapes';
+import { lathe, merge, tinted } from './shapes';
 
 export interface InternalSet {
-  readonly copper: BufferGeometry;
+  readonly motor: BufferGeometry;
   readonly dark: BufferGeometry;
   readonly cooler: BufferGeometry;
 }
 
-const TEETH = 24;
-const TOOTH = [0.05, 0.034, 0.03] as const;
+const WINDINGS = 24;
+const MAGNETS = 20;
+const TONES = {
+  copper: '#c8773a',
+  core: '#4b5058',
+  rotor: '#b9bec6',
+  magnet: '#33363c',
+} as const;
+const ROTOR_CAN = { back: -0.17, front: -0.075, inner: 0.178, outer: 0.196 } as const;
+const FLANGE = { back: -0.075, front: -0.062, inner: 0.05 } as const;
+const CORE = { back: -0.155, front: -0.085, inner: 0.09, outer: 0.125 } as const;
+const WINDING = { size: [0.1, 0.028, 0.026], radius: 0.142, axial: -0.12 } as const;
+const MAGNET = { size: [0.085, 0.012, 0.046], radius: 0.169, axial: -0.122 } as const;
+const SHAFT = { radius: 0.045, back: -0.2, front: -0.06 } as const;
 
 function box(size: readonly [number, number, number], at: readonly [number, number, number]) {
   return new BoxGeometry(...size).translate(...at);
 }
 
-function stator(scale: number): BufferGeometry {
-  const ring = lathe(
+function band(back: number, front: number, inner: number, outer: number, s: number) {
+  return lathe(
     [
-      [-0.16, 0.15],
-      [-0.16, 0.195],
-      [-0.07, 0.195],
-      [-0.07, 0.15],
-    ].map(([a, r]) => [a * scale, r * scale] as const),
+      [back * s, inner * s],
+      [back * s, outer * s],
+      [front * s, outer * s],
+      [front * s, inner * s],
+      [back * s, inner * s],
+    ],
     48,
   );
-  const teeth = Array.from({ length: TEETH }, (_, i) => {
-    const tooth = new BoxGeometry(TOOTH[0] * scale, TOOTH[1] * scale, TOOTH[2] * scale);
-    tooth.translate(-0.115 * scale, 0.13 * scale, 0);
-    return tooth.rotateX((i / TEETH) * FULL_TURN);
-  });
-  return merge([ring, ...teeth]);
+}
+
+function around(
+  count: number,
+  part: { readonly size: readonly number[]; readonly radius: number; readonly axial: number },
+  s: number,
+): BufferGeometry[] {
+  return Array.from({ length: count }, (_, i) =>
+    box(
+      [part.size[0] * s, part.size[1] * s, part.size[2] * s],
+      [part.axial * s, part.radius * s, 0],
+    ).rotateX((i / count) * FULL_TURN),
+  );
+}
+
+function motor(s: number): BufferGeometry {
+  return merge([
+    tinted(band(ROTOR_CAN.back, ROTOR_CAN.front, ROTOR_CAN.inner, ROTOR_CAN.outer, s), TONES.rotor),
+    tinted(band(FLANGE.back, FLANGE.front, FLANGE.inner, ROTOR_CAN.outer, s), TONES.rotor),
+    tinted(band(CORE.back, CORE.front, CORE.inner, CORE.outer, s), TONES.core),
+    tinted(band(SHAFT.back, SHAFT.front, 0, SHAFT.radius, s), TONES.rotor),
+    ...around(WINDINGS, WINDING, s).map((part) => tinted(part, TONES.copper)),
+    ...around(MAGNETS, MAGNET, s).map((part) => tinted(part, TONES.magnet)),
+  ]);
 }
 
 function electronics(scale: number): BufferGeometry {
@@ -65,7 +96,7 @@ function cooler(scale: number): BufferGeometry {
 
 export function internalSet(radius: number): InternalSet {
   const scale = radius / TIP_POD.radius;
-  return { copper: stator(scale), dark: electronics(scale), cooler: cooler(scale) };
+  return { motor: motor(scale), dark: electronics(scale), cooler: cooler(scale) };
 }
 
 export function internalsGroup(
@@ -75,7 +106,7 @@ export function internalsGroup(
   parts: readonly (keyof InternalSet)[],
 ): Group {
   const group = new Group();
-  const finish = { copper: 'copper', dark: 'inverter', cooler: 'cooler' } as const;
+  const finish = { motor: 'motor', dark: 'inverter', cooler: 'cooler' } as const;
   parts.forEach((part) => {
     const mesh: Mesh = meshOf(context, set[part], finishes.get(finish[part]));
     group.add(mesh);

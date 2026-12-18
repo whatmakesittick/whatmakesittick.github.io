@@ -39,6 +39,8 @@ void main() {
   gl_Position = projectionMatrix * viewMatrix * world;
 }`;
 
+const glsl = (value: number) => value.toFixed(3);
+
 const fragmentShader = /* glsl */ `
 uniform vec3 uDark;
 uniform vec3 uSheen;
@@ -49,7 +51,6 @@ uniform float uBlur;
 uniform float uSmear;
 uniform float uSmearLength;
 uniform float uBlade;
-uniform float uGhost;
 uniform float uSigma;
 uniform float uPitch;
 varying vec3 vWorld;
@@ -60,10 +61,18 @@ varying float vBand;
 varying float vHeight;
 varying vec3 vRadial;
 const float TAU = 6.2831853;
-const float RADIUS = ${PROPELLER_RADIUS_M.toFixed(3)};
-const float ROOT = ${BLADE.cuffTo.toFixed(3)};
+const float RADIUS = ${glsl(PROPELLER_RADIUS_M)};
+const float ROOT = ${glsl(BLADE.cuffTo)};
+const float WIDEST = ${glsl(BLADE.widest)};
+const float ROUND_FROM = ${glsl(BLADE.roundFrom)};
 const float BLADES = ${BLADE_COUNT.toFixed(1)};
-const float HALF_BAND = ${(ROTOR.bandHeight / 2).toFixed(3)};
+const float HALF_BAND = ${glsl(ROTOR.bandHeight / 2)};
+float chordAt(float r) {
+  float c = mix(${glsl(BLADE.rootChord)}, ${glsl(BLADE.widestChord)}, smoothstep(ROOT, WIDEST, r));
+  c = mix(c, ${glsl(BLADE.tipChord)}, pow(clamp((r - WIDEST) / (ROUND_FROM - WIDEST), 0.0, 1.0), 1.15));
+  float round = clamp((r - ROUND_FROM) / (RADIUS - ROUND_FROM), 0.0, 1.0);
+  return c * sqrt(1.0 - round * round);
+}
 void main() {
   float r = length(vPlane);
   float span = clamp((r - ROOT) / (RADIUS - ROOT), 0.0, 1.0);
@@ -72,40 +81,34 @@ void main() {
   float facing = abs(dot(vAxis, view));
   vec3 tangent = normalize(vTangent) * uSigma;
   float pitch = uPitch + mix(0.27, -0.12, span);
-  vec3 bladeNormal = normalize(cos(pitch) * vAxis - sin(pitch) * tangent);
-  vec3 halfway = normalize(uSun + view);
-  float glint = pow(abs(dot(bladeNormal, halfway)), 14.0) * smoothstep(0.0, 0.08, uSun.y + 0.05);
-  float lag = 0.07 * span * span;
   float period = TAU / BLADES;
-  float behind = mod(uSigma * (uBlade - psi) - lag + 0.04, period);
-  float smear = exp(-behind / uSmearLength) * (1.0 - smoothstep(period - 0.12, period, behind));
-  float ghostAt = mod(psi - uSigma * (uGhost - lag), period);
-  float sector = min(ghostAt, period - ghostAt);
-  float ghost = exp(-sector * sector / 0.05);
-  float root = 1.0 - smoothstep(0.0, 0.85, span);
-  float rim = 1.0 - smoothstep(RADIUS - 0.09, RADIUS, r);
-  float tipRing = smoothstep(RADIUS - 0.14, RADIUS - 0.07, r) * (1.0 - smoothstep(RADIUS - 0.02, RADIUS, r));
-  float veil0 = uBlur * (0.07 + 0.1 * root + 0.16 * ghost * (0.4 + 0.6 * root)) + uSmear * smear * (0.25 + 0.35 * root);
-  float sheen = 0.12 + 0.5 * pow(1.0 - facing, 2.0);
+  float width = chordAt(r) * abs(cos(pitch)) / max(r, 0.1);
+  float behind = mod(uSigma * (uBlade - psi) + width * ${glsl(BLADE.pitchAxis)} - ${glsl(BLADE.sweep)} * span * span / max(r, 0.1), period);
+  float body = 1.0 - smoothstep(width * 0.75, width * 1.1, behind);
+  float tail = exp(-max(behind - width, 0.0) / uSmearLength) * (1.0 - smoothstep(period - 0.15, period, behind)) * (1.0 - body);
+  float root = 1.0 - smoothstep(0.0, 0.8, span);
+  float rings = 1.0 + 0.12 * uBlur * (sin(r * 23.0) * 0.5 + sin(r * 53.0 + 1.7) * 0.3 + sin(r * 9.0 + 0.4) * 0.2);
+  float rim = 1.0 - smoothstep(RADIUS - 0.05, RADIUS, r);
+  float tipRing = smoothstep(RADIUS - 0.12, RADIUS - 0.06, r) * (1.0 - smoothstep(RADIUS - 0.03, RADIUS, r));
+  float density = uBlur * (0.12 + 0.12 * root + 0.42 * body + 0.2 * tail) + uSmear * 0.4 * tail;
+  float graze = 1.0 / max(facing, 0.12);
+  float alpha = (1.0 - pow(1.0 - clamp(density * rings, 0.0, 0.9), min(graze, 4.0))) * rim;
   vec3 sunInPlane = uSun - dot(uSun, vAxis) * vAxis;
   float toSun = dot(normalize(vRadial), sunInPlane / max(length(sunInPlane), 0.001));
-  float lit = mix(0.04, 1.0, smoothstep(-0.2, 0.9, toSun));
-  tipRing *= lit;
-  vec3 color = mix(uDark, uSheen, sheen * (1.0 - 0.7 * root));
-  color = mix(color, uTip, tipRing * 0.75);
-  float graze = 1.0 / max(facing, 0.12);
-  float veil = (1.0 - pow(1.0 - clamp(veil0, 0.0, 0.95), graze)) * rim;
-  graze = min(graze, 2.5);
-  float alpha = veil + tipRing * 0.22 * uBlur * graze;
-  float bright = glint * (uBlur * (0.3 + 0.7 * ghost) + uSmear * smear) * (0.25 + 0.4 * span) * lit;
+  float lit = mix(0.1, 1.0, smoothstep(-0.2, 0.9, toSun));
+  vec3 bladeNormal = normalize(cos(pitch) * vAxis - sin(pitch) * tangent);
+  vec3 halfway = normalize(uSun + view);
+  float glint = pow(abs(dot(bladeNormal, halfway)), 18.0) * smoothstep(0.0, 0.08, uSun.y + 0.05);
+  vec3 color = mix(uDark, uSheen, 0.22 * pow(1.0 - facing, 2.0));
+  color = mix(color, uTip, tipRing * lit * 0.5 * uBlur);
+  float bright = glint * (uBlur * (0.25 + body) + uSmear * tail) * (0.2 + 0.4 * span) * lit;
   if (vBand > 0.5) {
-    float edge = 1.0 - smoothstep(HALF_BAND * 0.3, HALF_BAND, abs(vHeight));
-    color = mix(uSheen, uTip, 0.6);
-    alpha = uBlur * 0.3 * edge * pow(1.0 - facing, 3.0) * mix(0.25, 1.0, lit);
-    bright = glint * uBlur * 0.3 * edge * lit;
+    float edge = 1.0 - smoothstep(0.0, HALF_BAND, abs(vHeight));
+    alpha = (uBlur * 0.6 + uSmear * 0.15) * edge * pow(1.0 - facing, 4.0);
+    bright = glint * uBlur * 0.15 * edge * lit;
   }
   color += uSunColor * bright;
-  float shown = clamp(alpha + bright * 0.7, 0.0, 0.92);
+  float shown = clamp(alpha + bright * 0.6, 0.0, 0.9);
   if (shown < 0.004) discard;
   gl_FragColor = vec4(color, shown);
   #include <colorspace_fragment>
@@ -147,7 +150,6 @@ export function discMaterial(colors: DiscColors, sun: Vector3): ShaderMaterial {
       uSmear: { value: 0 },
       uSmearLength: { value: 0.1 },
       uBlade: { value: 0 },
-      uGhost: { value: 0 },
       uSigma: { value: 1 },
       uPitch: { value: 0 },
     },

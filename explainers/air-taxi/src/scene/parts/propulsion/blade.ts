@@ -98,9 +98,15 @@ export function bladeGeometry(hand: Side, body: string, tip: string): BufferGeom
   const light = new Color(tip);
   const shade = new Color();
   const colors: number[] = [];
+  const leading = points / 2;
   stations.forEach((radius) => {
-    shade.copy(base).lerp(light, smoothstep(radius, BLADE.tipShadeFrom, BLADE.tipShadeTo));
-    for (let i = 0; i < points; i += 1) colors.push(shade.r, shade.g, shade.b);
+    const tipShare = smoothstep(radius, BLADE.tipShadeFrom, BLADE.tipShadeTo) * BLADE.tipShade;
+    const edgeShare = smoothstep(radius, BLADE.cuffTo, BLADE.edgeFrom) * BLADE.edgeShade;
+    for (let i = 0; i < points; i += 1) {
+      const onEdge = Math.abs(i - leading) <= BLADE.edgeColumns;
+      shade.copy(base).lerp(light, Math.max(tipShare, onEdge ? edgeShare : 0));
+      colors.push(shade.r, shade.g, shade.b);
+    }
   });
   geometry.setAttribute('color', new Float32BufferAttribute(colors, 3));
   return geometry;

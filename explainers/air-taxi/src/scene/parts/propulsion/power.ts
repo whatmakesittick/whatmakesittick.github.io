@@ -32,7 +32,14 @@ export interface CableRoute {
 }
 
 const SEGMENTS_PER_METRE = 18;
-const MODULE = { chord: 0.34, height: 0.075, gap: 0.012, top: 0.008 } as const;
+const MODULE = {
+  chord: 0.34,
+  height: 0.075,
+  gap: 0.012,
+  top: 0.008,
+  cells: 6,
+  groove: 0.007,
+} as const;
 const LANES = [0.72, 0.68, 0.64, 0.6, 0.56, 0.52] as const;
 const ENTRY = { tip: 0.22, tail: 0.15 } as const;
 const SIDE_SLOT: Readonly<Record<Side, number>> = { [-1]: 6, 1: 7 };
@@ -190,7 +197,16 @@ function moduleMatrices(): Matrix4[] {
 export function buildPacks(context: PartContext, finishes: Finishes, cables: Material): Group {
   const group = new Group();
   const step = (packSpan(0)[1] - packSpan(0)[0]) / CUTAWAY.moduleCount;
-  const body = new BoxGeometry(MODULE.chord, MODULE.height, step);
+  const cell = MODULE.chord / MODULE.cells;
+  const body = merge(
+    Array.from({ length: MODULE.cells }, (_, i) =>
+      new BoxGeometry(cell - MODULE.groove, MODULE.height, step).translate(
+        -MODULE.chord / 2 + cell * (i + 0.5),
+        0,
+        0,
+      ),
+    ),
+  );
   const top = new BoxGeometry(MODULE.chord * 0.92, MODULE.top, step * 0.9).translate(
     0,
     MODULE.height / 2 + MODULE.top / 2,

@@ -287,7 +287,7 @@ export function buildInboard(
   const hub = new Object3D();
   const cowl = mesh(kit.cowl, finishes.paint('inboard'));
   const ring = mesh(kit.ring, finishes.get('ring'));
-  const copper = internalsGroup(context, finishes, kit.internals, ['copper']);
+  const motor = internalsGroup(context, finishes, kit.internals, ['motor']);
   const cowlLiner = mesh(kit.cowlLiner, finishes.get('bay'));
   const cables = new Group();
   unit.add(
@@ -295,7 +295,7 @@ export function buildInboard(
     disc,
     cowl,
     ring,
-    copper,
+    motor,
     cowlLiner,
     mesh(kit.lip, finishes.get('lip')),
     mesh(kit.back, finishes.get('ring')),
@@ -342,7 +342,7 @@ export function buildInboard(
       skinOf(cowlLiner, true),
       skinOf(bulkhead, true),
     ],
-    internals: [copper, electronics],
+    internals: [motor, electronics],
   };
 }
 

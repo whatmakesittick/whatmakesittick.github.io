@@ -26,7 +26,7 @@ export function phaseFromClock(clock: number): number {
 }
 
 export function visualRpm(rpm: number): number {
-  return LOOK.visualRpmCap * (1 - Math.exp(-Math.max(rpm, 0) / LOOK.visualRpmCap));
+  return LOOK.visualRpmCap * (1 - Math.exp(-Math.max(rpm, 0) / LOOK.visualRpmScale));
 }
 
 export function radiansPerSecond(rpm: number): number {
@@ -51,10 +51,6 @@ export function spinAt(table: Float64Array, phase: number): number {
   const index = Math.min(Math.floor(position), table.length - 2);
   const share = position - index;
   return table[index] + (table[index + 1] - table[index]) * share;
-}
-
-export function ghostAt(phase: number): number {
-  return ((phase * LOOK.ghostDegPerSecond) / 360) * FULL_TURN;
 }
 
 export function discLook(
