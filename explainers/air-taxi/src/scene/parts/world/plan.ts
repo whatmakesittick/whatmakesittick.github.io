@@ -4,6 +4,7 @@ import {
   DOWNTOWN,
   MARINA_PATH,
   MARINA_WIDTH,
+  PROMENADE_M,
   SZR,
   VMR_SITE,
   coastZ,
@@ -11,6 +12,7 @@ import {
   nearVdx,
   nearVmr,
   onRoad,
+  onVmrPlaza,
   ROAD_WIDTH,
   szrZ,
   waterDistance,
@@ -57,11 +59,13 @@ const TOWER_SHAPES: readonly Shape[] = ['block', 'stepped', 'taper', 'prism', 's
 const CLEAR_ROAD_M = 8;
 const CLEAR_WATER_M = 25;
 const CLEAR_VDX_M = 70;
-const VMR_LOW_CLEAR_M = 75;
+const VMR_LOW_CLEAR_M = 8;
 const SPIRE_SHARE = 0.3;
 const CROWN_SHARE = 0.55;
-const MARINA_STEP_M = 62;
-const QUAY_PALM_M = MARINA_WIDTH / 2 + 12;
+const MARINA_STEP_M = 46;
+const QUAY_PALM_M = MARINA_WIDTH / 2 + PROMENADE_M - 4;
+const QUAY_PALM_STEP_M = 17;
+const YACHT = { step: 15, from: 0, to: 0.7, colors: ['#f4f3ef', '#e9e7e1', '#dfe3e6'] } as const;
 const ROW_STEP_M = 64;
 const PALM_ROW_STEP_M = 16;
 
@@ -112,7 +116,7 @@ class Builder {
       !onRoad(x, z, reach + CLEAR_ROAD_M) &&
       waterDistance(x, z) > reach + CLEAR_WATER_M &&
       !nearVdx(x, z, reach + CLEAR_VDX_M) &&
-      !nearVmr(x, z, VMR_LOW_CLEAR_M + reach) &&
+      !onVmrPlaza(x, z, VMR_LOW_CLEAR_M + reach) &&
       Math.hypot(x - DOWNTOWN.x, z - DOWNTOWN.z) > DOWNTOWN.radius + reach
     );
   }
@@ -435,6 +439,19 @@ function szrRows(b: Builder): void {
   }
 }
 
+function marinaTower(x: number, z: number): boolean {
+  return z < coastZ(x) - 90 && !onRoad(x, z, 24) && waterDistance(x, z) > PROMENADE_M + 16;
+}
+
+function yacht(b: Builder, x: number, z: number, yaw: number): void {
+  const r = b.random;
+  const w = between(r, 14, 24);
+  const color = pick(r, YACHT.colors);
+  const hull = { x, y: 0.2, z, w, d: w * 0.26, h: 2.2, yaw, style: STYLE.plain, color, lit: 0 };
+  b.add('block', hull);
+  b.add('block', { ...hull, y: 2.4, w: w * 0.5, d: hull.d * 0.75, h: 1.6, style: STYLE.mid });
+}
+
 function marina(b: Builder): void {
   const r = b.random;
   let twisted = false;
@@ -444,22 +461,33 @@ function marina(b: Builder): void {
     const length = Math.hypot(bx - ax, bz - az);
     const nx = -(bz - az) / length;
     const nz = (bx - ax) / length;
+    const at = (t: number, off: number): Plan2 => [
+      ax + ((bx - ax) * t) / length + nx * off,
+      az + ((bz - az) * t) / length + nz * off,
+    ];
     for (let t = 0; t < length; t += MARINA_STEP_M * between(r, 0.8, 1.2)) {
       for (const side of [-1, 1]) {
         const back = r() < 0.45;
-        const off = side * (back ? between(r, 250, 330) : between(r, 115, 165));
-        const x = ax + ((bx - ax) * t) / length + nx * off;
-        const z = az + ((bz - az) * t) / length + nz * off;
-        if (z > coastZ(x) - 90 || isWater(x, z) || nearVmr(x, z, VMR_SITE.clear)) continue;
+        const [x, z] = at(t, side * (back ? between(r, 230, 300) : between(r, 112, 140)));
+        if (!marinaTower(x, z)) continue;
         if (!twisted && i === 3 && side > 0) {
           twisted = true;
           b.plan.twisted = [x, z];
           continue;
         }
         b.tower(x, z, between(r, 150, 400) * (back ? 0.7 : 1), Math.atan2(nz, nx));
-        if (r() < 0.5)
-          b.palm(x - nx * (off - side * QUAY_PALM_M), z - nz * (off - side * QUAY_PALM_M));
       }
+    }
+    for (let t = 0; t < length; t += QUAY_PALM_STEP_M)
+      for (const side of [-1, 1]) {
+        const [x, z] = at(t, side * QUAY_PALM_M);
+        if (!isWater(x, z) && !onRoad(x, z, 3) && z < coastZ(x) - 20) b.palm(x, z);
+      }
+    if (i < MARINA_PATH.length - 2) continue;
+    for (let t = length * YACHT.from; t < length * YACHT.to; t += YACHT.step) {
+      if (r() < 0.25) continue;
+      const [x, z] = at(t, -(MARINA_WIDTH / 2 - 13));
+      yacht(b, x, z, Math.atan2(-nz, nx));
     }
   }
 }
@@ -503,7 +531,7 @@ function carAt(b: Builder, x: number, z: number, yaw: number): void {
     isWater(x, z) ||
     onRoad(x, z, 2) ||
     nearVdx(x, z, 8) ||
-    nearVmr(x, z, 60)
+    onVmrPlaza(x, z, 2)
   )
     return;
   b.add('block', {
@@ -589,6 +617,7 @@ export function* planCity(seed: number): Steps<CityPlan> {
   marina(builder);
   beachRow(builder);
   palmRows(builder);
+  VMR_SITE.planters.forEach(([x, z]) => builder.palm(VMR_SITE.x + x, z));
   parkedCars(builder);
   airport(builder);
   return builder.plan;

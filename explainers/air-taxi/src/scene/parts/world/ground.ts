@@ -47,10 +47,10 @@ vec2 ripple(vec2 q) {
 float h = noise2(q);
 return vec2(noise2(q + vec2(0.35, 0.0)) - h, noise2(q + vec2(0.0, 0.35)) - h) / 0.35;
 }
-vec3 waterNormal(vec2 p, float dist) {
+vec3 waterNormal(vec2 p, float dist, float strength) {
 vec2 drift = vec2(uTime * 0.06, uTime * 0.035);
 vec2 g = ripple(p * 0.09 + drift) * 0.6 + ripple(p * 0.31 - drift * 1.7) * 0.4;
-float k = 0.16 * (1.0 - smoothstep(250.0, 2500.0, dist));
+float k = strength * (1.0 - smoothstep(250.0, 2500.0, dist));
 return normalize(vec3(-g.x * k, 1.0, -g.y * k));
 }
 void main() {
@@ -76,6 +76,8 @@ land *= 1.0 - uShadow * soft.r;
 float paved = base.g;
 vec3 road = uAsphalt;
 vec3 glow = vec3(0.0);
+float wet = smoothstep(0.35, 0.65, base.r);
+float quay = smoothstep(0.06, 0.3, blur.r) * (1.0 - smoothstep(0.3, 0.45, base.r));
 #ifndef SOFT
 float fw = length(fwidth(p));
 if (uShadow > 0.0) {
@@ -87,10 +89,9 @@ castShade = max(castShade, texture2D(uMain, uv + toSun * t).b * (1.0 - 0.18 * fl
 }
 land *= 1.0 - 0.55 * uShadow * smoothstep(0.25, 0.8, castShade) * (1.0 - base.b);
 }
-groundDetail(p, fw, base.g, base.b, land, paved, road, glow);
+groundDetail(p, fw, base.g, base.b, land, paved, road, glow, wet, quay);
 #endif
 land = mix(land, road, paved);
-float quay = smoothstep(0.06, 0.3, blur.r) * (1.0 - smoothstep(0.3, 0.45, base.r));
 land = mix(land, uUrban * 1.25, quay * 0.8);
 float shore = vWorld.z - coastZ(vWorld.x);
 float beach = smoothstep(-${f(BEACH_M)}, -${f(BEACH_M * 0.4)}, shore);
@@ -107,13 +108,13 @@ color += uNight * base.g * vec3(1.0, 0.56, 0.24) * 0.06;
 color += glow;
 vec2 apron = step(vec2(${f(AIRPORT.x[0])}, ${f(AIRPORT.z[0])}), p) * step(p, vec2(${f(AIRPORT.x[1])}, ${f(AIRPORT.z[1])}));
 color += uNight * apron.x * apron.y * land * vec3(1.0, 0.82, 0.6) * (0.25 + 0.2 * grain);
-float water = max(smoothstep(-0.5, 0.5, shore), smoothstep(0.35, 0.65, base.r));
+float water = max(smoothstep(-0.5, 0.5, shore), wet);
 if (water > 0.0) {
-float depth = max(clamp(shore / 500.0, 0.0, 1.0), smoothstep(0.6, 1.0, blur.r) * 0.6);
+float depth = max(clamp(shore / 500.0, 0.0, 1.0), wet * 0.8);
 #ifdef SOFT
 vec3 n = vec3(0.0, 1.0, 0.0);
 #else
-vec3 n = waterNormal(p, dist);
+vec3 n = waterNormal(p, dist, mix(0.16, 0.07, wet * (1.0 - smoothstep(-0.5, 0.5, shore))));
 #endif
 vec3 r = reflect(-v, n);
 float fres = 0.02 + 0.98 * pow(1.0 - max(dot(n, v), 0.0), 5.0);

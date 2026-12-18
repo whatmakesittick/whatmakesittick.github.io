@@ -1,6 +1,6 @@
 import { DISTRICTS, districtPivot } from './districts';
 import type { District, Kind } from './districts';
-import { ROAD_WIDTH, VMR_SITE } from './geography';
+import { MARINA_PATH, MARINA_WIDTH, PROMENADE_M, ROAD_WIDTH, VMR_SITE } from './geography';
 import { MAP } from './groundMap';
 
 const KIND_CODE: Readonly<Record<Kind, number>> = { villa: 0, ware: 1, mid: 2, skyline: 3 };
@@ -20,6 +20,30 @@ if (q.x > ${f(x[0])} && q.x < ${f(x[1])} && q.y > ${f(z[0])} && q.y < ${f(z[1])}
 }
 
 const STREET_HALF = ROAD_WIDTH.street / 2;
+const QUAY_LAMP_M = 22;
+const ROUTE_END_M = 34;
+const MARINA_REACH_M = 120;
+
+function marinaSegments(): string {
+  let along = 0;
+  return MARINA_PATH.slice(1)
+    .map(([bx, bz], i) => {
+      const [ax, az] = MARINA_PATH[i];
+      const line = `quaySeg(p, vec2(${f(ax)}, ${f(az)}), vec2(${f(bx)}, ${f(bz)}), ${f(along)}, best);`;
+      along += Math.hypot(bx - ax, bz - az);
+      return line;
+    })
+    .join('\n');
+}
+
+const xs = MARINA_PATH.map(([x]) => x);
+const zs = MARINA_PATH.map(([, z]) => z);
+const MARINA_BOX = [
+  Math.min(...xs) - MARINA_REACH_M,
+  Math.min(...zs) - MARINA_REACH_M,
+  Math.max(...xs) + MARINA_REACH_M,
+  Math.max(...zs) + MARINA_REACH_M,
+].map(f);
 
 export const GROUND_DETAIL = /* glsl */ `
 const vec3 PAINT = vec3(0.62, 0.6, 0.55);
@@ -172,7 +196,7 @@ float streetLamp(float along, float across) {
 float ls = mod(floor(along / 26.0), 2.0) < 1.0 ? -1.0 : 1.0;
 float ld = (fract(along / 26.0) - 0.5) * 26.0;
 float la = across - ls * 2.6;
-return exp(-(ld * ld + la * la) / 26.0);
+return exp(-(ld * ld + la * la) / 9.0);
 }
 void streets(vec4 dc, vec2 p, float fw, float detail, float far, float g, float b, inout vec3 land, inout float paved, inout vec3 road, inout vec3 glow) {
 float block = dc.z;
@@ -205,15 +229,43 @@ land = mix(land, LEAF * (0.9 + 0.4 * tq.x / 2.0), tree(tq, 1.8, fw) * keep * det
 if (a > 7.0) plots(p, cellPos, m, block, dc.w, a, along, fw, detail, b, land, glow);
 vec2 offs = vec2(m.x > block * 0.5 ? m.x - block : m.x, m.y > block * 0.5 ? m.y - block : m.y);
 float pool = streetLamp(dc.y, offs.x) + streetLamp(dc.x, offs.y);
-glow += uNight * LAMP * 0.22 * mix(pool, 0.16 * smoothstep(0.2, 0.5, g), far);
+glow += uNight * LAMP * 0.3 * mix(pool, 0.12 * smoothstep(0.2, 0.5, g), far);
 }
-void groundDetail(vec2 p, float fw, float g, float b, inout vec3 land, inout float paved, inout vec3 road, inout vec3 glow) {
+void quaySeg(vec2 p, vec2 a, vec2 b, float start, inout vec2 best) {
+vec2 pa = p - a;
+vec2 ba = b - a;
+float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
+float d = length(pa - ba * h);
+if (d < best.x) best = vec2(d, start + h * length(ba));
+}
+void promenade(vec2 p, float fw, float detail, inout vec3 land, inout float paved, inout vec3 glow, inout float wet, inout float quay) {
+if (detail <= 0.0 || p.x < ${MARINA_BOX[0]} || p.y < ${MARINA_BOX[1]} || p.x > ${MARINA_BOX[2]} || p.y > ${MARINA_BOX[3]}) return;
+vec2 best = vec2(1e5, 0.0);
+${marinaSegments()}
+float d = best.x - ${f(MARINA_WIDTH / 2)};
+quay *= 1.0 - detail;
+if (d > ${f(PROMENADE_M + 8)}) return;
+float walk = smoothstep(-fw, fw, d) * (1.0 - smoothstep(${f(PROMENADE_M)} - fw, ${f(PROMENADE_M)} + fw, d));
+vec2 t = vec2(best.y, d) / vec2(1.6, 1.1);
+float joint = max(mark(fract(t.x) - 0.5, 0.03, fw / 1.6), mark(fract(t.y) - 0.5, 0.03, fw / 1.1));
+vec3 stone = mix(uSand, vec3(0.9, 0.87, 0.8), 0.55) * (0.94 + 0.06 * hash12(floor(t))) * (1.0 - 0.1 * joint);
+stone = mix(stone, PAVE * 1.25, step(${f(PROMENADE_M / 2)}, d) * mark(fract(best.y / 9.0) - 0.5, 0.06, fw / 9.0));
+stone = mix(stone, vec3(0.95, 0.93, 0.88), mark(d - 0.35, 0.35, fw));
+stone = mix(stone, KERB, mark(d - ${f(PROMENADE_M)} + 0.2, 0.2, fw));
+land = mix(land, stone, walk * detail);
+paved *= 1.0 - walk * detail;
+wet = mix(wet, 1.0 - smoothstep(-fw, fw, d), detail);
+float la = (fract(best.y / ${f(QUAY_LAMP_M)}) - 0.5) * ${f(QUAY_LAMP_M)};
+glow += uNight * LAMP * 0.3 * walk * exp(-(la * la + (d - 3.0) * (d - 3.0)) / 9.0) * detail;
+}
+void groundDetail(vec2 p, float fw, float g, float b, inout vec3 land, inout float paved, inout vec3 road, inout vec3 glow, inout float wet, inout float quay) {
 float detail = 1.0 - smoothstep(0.45, 1.8, fw);
 float far = smoothstep(0.6, 2.5, fw);
+promenade(p, fw, detail, land, paved, glow, wet, quay);
 float szrA = p.y - szrZ(p.x);
 if (abs(szrA) < ${f(ROAD_WIDTH.szr / 2 + 20)}) {
 highway(p.x, szrA, ${f(ROAD_WIDTH.szr / 2)}, 4.0, fw, detail, far, land, paved, road, glow);
-} else if (p.x > 0.0 && p.x < ${f(VMR_SITE.x)} && abs(p.y) < ${f(ROAD_WIDTH.route / 2 + 20)}) {
+} else if (p.x > 0.0 && p.x < ${f(VMR_SITE.x - ROUTE_END_M)} && abs(p.y) < ${f(ROAD_WIDTH.route / 2 + 20)}) {
 highway(p.x, p.y, ${f(ROAD_WIDTH.route / 2)}, 4.0, fw, detail, far, land, paved, road, glow);
 } else {
 vec4 dc = district(p);

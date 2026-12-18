@@ -29,10 +29,17 @@ const FRAME = { beam: 0.7, column: 0.25, bays: [-12, -4, 4, 12] } as const;
 const NET = { step: 2.5, reach: 1.6, lift: 0.7 } as const;
 const TERMINAL = { min: [19, -13] as const, max: [35, 5] as const, height: 5.2 } as const;
 const CLOCK = { x: 31, z: -13, size: 4, height: 14, face: 1.3 } as const;
-const PLAZA = { x: 0, z: -20, w: 150, d: 120, y: 0.3 } as const;
+const [PLAZA_MIN, PLAZA_MAX] = [VMR_SITE.plaza.min, VMR_SITE.plaza.max];
+const PLAZA = {
+  x: (PLAZA_MIN[0] + PLAZA_MAX[0]) / 2,
+  z: (PLAZA_MIN[1] + PLAZA_MAX[1]) / 2,
+  w: PLAZA_MAX[0] - PLAZA_MIN[0],
+  d: PLAZA_MAX[1] - PLAZA_MIN[1],
+  y: 0.3,
+} as const;
 const CARS = {
-  x: -62,
-  z: -58,
+  x: -26,
+  z: -40,
   rows: 2,
   perRow: 10,
   gap: 3,
@@ -138,18 +145,16 @@ function terminal(context: PartContext, glassy: MeshStandardMaterial): Mesh[] {
 }
 
 const PAVING = {
-  stone: '#c7b08f',
-  inlay: '#b3836b',
-  joint: 'rgba(70, 50, 35, 0.22)',
+  stone: '#c9bda8',
+  border: '#a99c88',
+  joint: 'rgba(70, 55, 40, 0.16)',
   rim: '#8f8577',
-  green: '#4f6b38',
-  shrub: '#3a5429',
+  green: '#5b7a3c',
+  shrub: '#41602c',
   tile: 1.2,
-  band: 12,
-  inlayWidth: 0.5,
-  planter: 4.4,
-  planterStep: 16,
-  edge: 8,
+  borderWidth: 1.6,
+  planter: 5,
+  edge: 4,
 } as const;
 
 function planter(pen: CanvasRenderingContext2D, x: number, z: number): void {
@@ -160,43 +165,32 @@ function planter(pen: CanvasRenderingContext2D, x: number, z: number): void {
   pen.fillRect(x - half + 0.3, z - half + 0.3, PAVING.planter - 0.6, PAVING.planter - 0.6);
   pen.fillStyle = PAVING.shrub;
   pen.beginPath();
-  pen.arc(x - 0.3, z - 0.2, 1.7, 0, Math.PI * 2);
-  pen.arc(x + 0.7, z + 0.6, 1.2, 0, Math.PI * 2);
+  pen.arc(x - 0.6, z - 0.4, 1.4, 0, Math.PI * 2);
+  pen.arc(x + 0.9, z + 0.8, 1.1, 0, Math.PI * 2);
   pen.fill();
 }
 
 function paving(pen: CanvasRenderingContext2D): void {
   const x0 = PLAZA.x - PLAZA.w / 2;
   const z0 = PLAZA.z - PLAZA.d / 2;
-  pen.fillStyle = PAVING.stone;
+  pen.fillStyle = PAVING.border;
   pen.fillRect(x0, z0, PLAZA.w, PLAZA.d);
+  const b = PAVING.borderWidth;
+  pen.fillStyle = PAVING.stone;
+  pen.fillRect(x0 + b, z0 + b, PLAZA.w - 2 * b, PLAZA.d - 2 * b);
   pen.strokeStyle = PAVING.joint;
-  pen.lineWidth = 0.06;
+  pen.lineWidth = 0.05;
   pen.beginPath();
   for (let x = x0; x <= x0 + PLAZA.w; x += PAVING.tile) {
     pen.moveTo(x, z0);
     pen.lineTo(x, z0 + PLAZA.d);
   }
-  for (let z = z0; z <= z0 + PLAZA.d; z += PAVING.tile) {
+  for (let z = z0; z <= z0 + PLAZA.d; z += PAVING.tile * 2) {
     pen.moveTo(x0, z);
     pen.lineTo(x0 + PLAZA.w, z);
   }
   pen.stroke();
-  pen.fillStyle = PAVING.inlay;
-  for (let x = x0 + PAVING.band / 2; x < x0 + PLAZA.w; x += PAVING.band)
-    pen.fillRect(x - PAVING.inlayWidth / 2, z0, PAVING.inlayWidth, PLAZA.d);
-  for (let z = z0 + PAVING.band / 2; z < z0 + PLAZA.d; z += PAVING.band)
-    pen.fillRect(x0, z - PAVING.inlayWidth / 2, PLAZA.w, PAVING.inlayWidth);
-  for (let x = x0 + PAVING.edge; x < x0 + PLAZA.w; x += PAVING.planterStep) {
-    planter(pen, x, z0 + PAVING.edge);
-    planter(pen, x, z0 + PLAZA.d - PAVING.edge);
-  }
-  for (
-    let z = z0 + PAVING.edge + PAVING.planterStep;
-    z < z0 + PLAZA.d - PAVING.edge;
-    z += PAVING.planterStep
-  )
-    planter(pen, x0 + PLAZA.w - PAVING.edge, z);
+  VMR_SITE.planters.forEach(([x, z]) => planter(pen, x, z));
 }
 
 function plaza(context: PartContext): Mesh {

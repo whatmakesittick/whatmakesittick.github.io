@@ -33,17 +33,23 @@ export const VMR_SITE = {
   x: VMR_WORLD_X,
   deck: DECK_VMR_M,
   half: 15,
-  clear: 260,
+  clear: 90,
+  plaza: { min: [-32, -48] as Plan2, max: [56, 28] as Plan2 },
+  planters: [
+    ...[-24, -10, 4, 18, 32, 46].map((x) => [x, 23] as Plan2),
+    ...[-40, -26, -12].map((z) => [50, z] as Plan2),
+  ],
 };
 
 export const MARINA_PATH: readonly Plan2[] = [
-  [8500, 1800],
-  [8100, 1300],
-  [7700, 960],
-  [7340, 660],
-  [7080, 430],
+  [8650, 1500],
+  [8450, 1000],
+  [8100, 560],
+  [7620, 170],
+  [7185, -5],
 ];
-export const MARINA_WIDTH = 150;
+export const MARINA_WIDTH = 140;
+export const PROMENADE_M = 14;
 
 export function coastZ(x: number): number {
   const base = lerp(COAST.z0, COAST.z1, smoothstep(x, COAST.x0, COAST.x1));
@@ -101,6 +107,12 @@ export function nearVdx(x: number, z: number, margin: number): boolean {
 
 export function nearVmr(x: number, z: number, margin: number): boolean {
   return Math.abs(x - VMR_SITE.x) < margin && Math.abs(z) < margin;
+}
+
+export function onVmrPlaza(x: number, z: number, margin: number): boolean {
+  const { min, max } = VMR_SITE.plaza;
+  const lx = x - VMR_SITE.x;
+  return lx > min[0] - margin && lx < max[0] + margin && z > min[1] - margin && z < max[1] + margin;
 }
 
 export function onRoad(x: number, z: number, margin: number): boolean {

@@ -135,7 +135,7 @@ export const DISTRICTS: readonly District[] = [
   },
   {
     kind: 'villa',
-    x: [5900, 7300],
+    x: [5900, 6850],
     z: [900, 4000],
     block: 60,
     fill: 0.85,
@@ -162,7 +162,7 @@ export const DISTRICTS: readonly District[] = [
   },
   {
     kind: 'villa',
-    x: [5400, 7700],
+    x: [5400, 6850],
     z: [60, 400],
     block: 70,
     fill: 0.85,
@@ -172,12 +172,22 @@ export const DISTRICTS: readonly District[] = [
   },
   {
     kind: 'villa',
-    x: [5000, 7400],
+    x: [5000, 6850],
     z: [400, 1500],
     block: 60,
     fill: 0.85,
     towers: 0.04,
     height: [14, 34],
+  },
+  {
+    kind: 'mid',
+    x: [6850, 7900],
+    z: [60, 1300],
+    block: 90,
+    fill: 0.75,
+    detail: true,
+    towers: 0.12,
+    height: [18, 48],
   },
   {
     kind: 'mid',
