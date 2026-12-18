@@ -7,7 +7,10 @@ export { LABEL_PRIORITY } from '../ids';
 
 type SideOverrides = Readonly<Partial<Record<PartId, LabelSide>>>;
 
-const VIEW_SIDES: Readonly<Partial<Record<CameraView, SideOverrides>>> = {};
+const VIEW_SIDES: Readonly<Partial<Record<CameraView, SideOverrides>>> = {
+  padLow: { pilotSeat: 'right', seats: 'left' },
+  wingChase: { wing: 'right' },
+};
 
 let viewSides: SideOverrides = {};
 

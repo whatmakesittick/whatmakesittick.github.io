@@ -64,6 +64,7 @@ export const PRESETS: Record<PresetId, Preset> = {
       'cabin',
       'pilotSeat',
       'seats',
+      'gear',
       'downwash',
     ],
     highlight: [...ALL_AIRCRAFT_PARTS, 'downwash', 'vertiport'],
