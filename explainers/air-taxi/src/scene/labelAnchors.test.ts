@@ -61,6 +61,16 @@ describe('aircraft label anchors', () => {
     expect(placed(flight).at('downwash')!.y).toBeGreaterThan(GROUND_Y - flight.height);
   });
 
+  it('puts the stopped tail tag on the right tail pod from either side', () => {
+    const flight = flightAt(FAILURE_S, 'twoStopped', 0);
+    [RIGHT_CAMERA_Z, LEFT_CAMERA_Z].forEach((cameraZ) => {
+      const point = placed(flight, VIEW, cameraZ).at('stoppedTail')!;
+      const segment = podSegment(6, flight.podTilt[5]);
+      const gap = segmentDistance([point.x, point.y, point.z], segment) - segment.radius;
+      expect(gap).toBeLessThan(POD_SKIN_REACH_M);
+    });
+  });
+
   it('shows the stopped tags only on stopped propellers', () => {
     const stopped = placed(flightAt(FAILURE_S, 'twoStopped', 0));
     const running = placed(flightAt(FAILURE_S, 'allSix', 0));

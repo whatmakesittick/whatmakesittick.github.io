@@ -24,7 +24,7 @@ const LINKAGE_BOX: readonly [Point, Point] = [
 ];
 const TIP_POD_REACH_M = PROPELLER_RADIUS_M + 0.2;
 const PAD_REACH_M = 25;
-const PAD_VIEW_LIFT_M = 1.2;
+const PAD_VIEW_LIFT_M = 1.4;
 
 const PAD_VIEW_RISE = new Vector3(0, PAD_VIEW_LIFT_M, 0);
 

@@ -77,13 +77,16 @@ function onLeft([x, y, z]: Point): Place {
   return (out) => out.set(x, y, z);
 }
 
-function alongPod(kind: PodKind, along: number, outward: number): Place {
+function podSkin(out: Vector3, kind: PodKind, side: Side, tiltDeg: number, along: number): void {
   const spec = kind === 'tip' ? TIP_POD : TAIL_POD;
-  return (out, { side, flight }) => {
-    const angle = toRadians(tiltOn(flight, kind, side));
-    const [x, y, z] = spec.hinge;
-    out.set(x + Math.cos(angle) * along, y + Math.sin(angle) * along, side * (z + outward));
-  };
+  const angle = toRadians(tiltDeg);
+  const [x, y, z] = spec.hinge;
+  const outward = spec.radius + SKIN_GAP_M;
+  out.set(x + Math.cos(angle) * along, y + Math.sin(angle) * along, side * (z + outward));
+}
+
+function alongPod(kind: PodKind, along: number): Place {
+  return (out, { side, flight }) => podSkin(out, kind, side, tiltOn(flight, kind, side), along);
 }
 
 function podHub(out: Vector3, spec: PodSpec, side: Side, tiltDeg: number, ahead: number): void {
@@ -143,7 +146,7 @@ const stoppedInboard: Place = (out, { flight }) =>
   inboardHub(out, LEFT, tiltOf(flight, STOPPED_INBOARD), NOSE_AHEAD_M);
 
 const stoppedTail: Place = (out, { flight }) =>
-  podHub(out, TAIL_POD, RIGHT, tiltOf(flight, STOPPED_TAIL), NOSE_AHEAD_M);
+  podSkin(out, 'tail', RIGHT, tiltOf(flight, STOPPED_TAIL), TAIL_SHAPE.widestAt);
 
 const SURFACE = labelPoints();
 
@@ -163,10 +166,10 @@ export const PLACES: Readonly<Record<AircraftLabelId, Place>> = {
   seats: fixed(PASSENGER_HEADREST),
   wing: fixed(surface('wing')),
   vTail: farSide(surface('vTail')),
-  wingtipPod: alongPod('tip', TIP_POD_BODY_M, TIP_POD.radius + SKIN_GAP_M),
-  tiltHinge: alongPod('tip', 0, TIP_POD.radius + SKIN_GAP_M),
+  wingtipPod: alongPod('tip', TIP_POD_BODY_M),
+  tiltHinge: alongPod('tip', 0),
   inboardPod: fixed(NACELLE_SIDE),
-  tailPod: alongPod('tail', TAIL_SHAPE.widestAt, TAIL_POD.radius + SKIN_GAP_M),
+  tailPod: alongPod('tail', TAIL_SHAPE.widestAt),
   linkage,
   propeller: farTipDiscRim,
   blades: tipDiscRim,
