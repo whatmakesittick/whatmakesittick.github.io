@@ -166,9 +166,9 @@ export function* buildVdx(context: PartContext, city: Material): Steps<Site> {
   const glass = litGlass(context);
   group.add(cabin(context, [10, top, -26], glass), stairs(context, max[0], min[1] + 8.8, top));
   group.add(
-    charger(context, [1.5, top, -13], [0.6, top + 0.05, -2.5]),
+    charger(context, [-20, top, 10], [-18.8, top + 0.05, 11.6]),
     cart(context, [8.5, top, -15], 0.5),
-    fireCart(context, [-6, top, -14]),
+    fireCart(context, [-20, top, 4]),
   );
   const glows = [glowPoints(context, lights, '#5dff9a', 1.1)];
   group.add(...glows);

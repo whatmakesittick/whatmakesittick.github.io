@@ -15,6 +15,7 @@ const PX_PER_M = 22;
 const MAX_PX = 2048;
 const SEAM_M = 3;
 const GRIME = 420;
+const KEEP_OUT_INSET_M = 8.2;
 const COLORS = {
   deck: '#9199a0',
   seam: 'rgba(60,66,72,0.35)',
@@ -147,7 +148,7 @@ function paintDeck(spec: DeckSpec, software: boolean): HTMLCanvasElement {
   pen.lineWidth = 0.18;
   pen.strokeRect(spec.min[0] + 1.4, spec.min[1] + 1.4, w - 2.8, d - 2.8);
   spec.pads.forEach((pad) => paintPad(pen, pad));
-  paintKeepOut(pen, [spec.min[0] + 2.2, spec.min[1] + 2.2]);
+  paintKeepOut(pen, [spec.max[0] - KEEP_OUT_INSET_M, spec.min[1] + 2.2]);
   return canvas;
 }
 
