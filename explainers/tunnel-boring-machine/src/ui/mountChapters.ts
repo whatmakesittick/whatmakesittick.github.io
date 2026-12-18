@@ -1,3 +1,4 @@
+import { t } from '@core/i18n';
 import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { mountLiveReadouts } from '@core/ui/liveReadouts';
@@ -59,13 +60,19 @@ function mountCutterhead(root: Document, store: TunnelStore): Disposer {
   });
 }
 
+function settingText(share: number, { pressure }: RunReading): string {
+  if (pressure.state === 'open') return t('readouts.faceOpen');
+  if (pressure.state === 'released') return formatBar(pressure.faceKpa);
+  return formatBar(supportKpa(pressure, share));
+}
+
 function mountPressure(root: Document, store: TunnelStore): Disposer {
   return mountRangeWidget(chapterElement(root, 'pressure'), store, {
     control: 'support',
     range: SUPPORT_SHARE_RANGE,
     select: (state): SupportSelection => [state.supportShare, liveReading(state)],
     value: ([share]) => share,
-    format: ([share, run]) => formatBar(supportKpa(run.pressure, share)),
+    format: ([share, run]) => settingText(share, run),
     set: (state, share) => state.setSupportShare(share),
     readouts: {
       pressureWater: ([, run]) => waterText(run),

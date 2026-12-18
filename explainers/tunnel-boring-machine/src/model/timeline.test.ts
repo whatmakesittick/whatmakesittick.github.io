@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  CYCLE_SECONDS,
   CLIMB_DAYS,
   CLIMB_SECONDS,
   OVERHAUL_SPAN,
@@ -56,6 +57,10 @@ describe('timeline', () => {
     expect(headRpmAt(107)).toBe(0);
     expect(advanceAt(107)).toBe(0);
     expect(headRpmAt(120)).toBe(0.6);
+  });
+
+  it('stands still once the body is out', () => {
+    expect(advanceAt(CYCLE_SECONDS)).toBe(0);
   });
 
   it('turns the head at its real rate on screen', () => {

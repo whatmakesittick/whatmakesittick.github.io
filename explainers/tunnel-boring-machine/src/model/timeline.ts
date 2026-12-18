@@ -200,8 +200,8 @@ export function personInChamber(s: number): boolean {
 }
 
 export function advanceAt(s: number): number | null {
-  const entry = ADVANCE.find(([end]) => s < end) ?? ADVANCE[ADVANCE.length - 1];
-  return entry[1];
+  const entry = ADVANCE.find(([end]) => s < end);
+  return entry ? entry[1] : 0;
 }
 
 export function paceAt(s: number): number | null {
