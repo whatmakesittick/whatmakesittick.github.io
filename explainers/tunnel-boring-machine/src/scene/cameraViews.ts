@@ -64,7 +64,7 @@ export const VIEW_LOOKS: Readonly<Record<CameraView, ViewLook>> = {
   longSection: {
     region: 'long',
     direction: [1, 0.25, 0.08],
-    margin: 1.05,
+    margin: 0.95,
     distance: { min: 60, max: 700 },
   },
   shaftTop: {

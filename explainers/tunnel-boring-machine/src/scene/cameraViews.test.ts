@@ -5,12 +5,15 @@ import type { FramingSlopes } from '@core/scene/lens';
 import { CAMERA_VIEW_IDS } from '../ids';
 import type { CameraView } from '../ids';
 import {
+  BACKUP,
   CUT_RADIUS_M,
   MOMENTS,
   PHASE_RANGES,
   PORTAL,
   SHAFT,
   SHAFT_GROUND_Y,
+  SHIELD,
+  TAIL_SEAL,
   runAt,
 } from '../model';
 import { PRESETS } from '../state';
@@ -45,6 +48,9 @@ const RIM_POINTS = 24;
 const CAMERA_ABOVE_FLOOR = { min: 0.75, max: 2.5 };
 const PORTAL_SHOWN = 0.75;
 const SOIL = 'sand';
+const CROWN_Y = 7.5;
+const GROUT_SHOWN_M = 0.3;
+const CLIMB_PHASES = [72, 84, 90, 96];
 const SHARE = 0.3;
 
 function startOf(view: CameraView): number {
@@ -113,6 +119,26 @@ describe('tunnel boring machine camera views', () => {
           : lookPose(VIEW_LOOKS[view], context, slopes);
         const point = [position.x, position.y, position.z] as const;
         expect(clampViewCamera(view, point, context.distance), view).toEqual(point);
+      });
+    });
+
+    it(`shows the brush rows and the grout going in from the tail close-up on the ${name} stage`, () => {
+      const pose = lookPose(VIEW_LOOKS.tailCut, contextAt(startOf('tailCut')), slopes);
+      const camera = cameraAt(pose.target, pose.position.clone().sub(pose.target));
+      const tailEnd = SHIELD.sections.tail[1];
+      const points = [TAIL_SEAL.z[0], TAIL_SEAL.z[1], tailEnd - GROUT_SHOWN_M];
+      points.forEach((z) =>
+        expect(inPicture(camera, slopes, new Vector3(0, CROWN_Y, z)), `z ${z}`).toBe(true),
+      );
+    });
+
+    it(`keeps the head and the last gantry in the long section on the ${name} stage`, () => {
+      CLIMB_PHASES.forEach((phase) => {
+        const pose = lookPose(VIEW_LOOKS.longSection, contextAt(phase), slopes);
+        const camera = cameraAt(pose.target, pose.position.clone().sub(pose.target));
+        [0, BACKUP.end].forEach((z) =>
+          expect(inPicture(camera, slopes, new Vector3(0, 0, z)), `${phase} z ${z}`).toBe(true),
+        );
       });
     });
 

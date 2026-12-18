@@ -24,6 +24,8 @@ interface GroundLook {
   readonly shell: string;
   readonly grass: string;
   readonly hay: string;
+  readonly riverTop: string;
+  readonly riverDeep: string;
   readonly soil: Readonly<Record<SoilId, string>>;
   readonly diagram: number;
   readonly dim: number;
@@ -38,6 +40,8 @@ const LOOKS: Readonly<Record<Scheme, GroundLook>> = {
     shell: '#e4dccb',
     grass: '#4d6a3b',
     hay: '#7c7a4e',
+    riverTop: '#53758d',
+    riverDeep: '#1b3040',
     soil: { sand: '#958b72', silt: '#5c6058', clay: '#776656' },
     diagram: 0.8,
     dim: 0.75,
@@ -50,6 +54,8 @@ const LOOKS: Readonly<Record<Scheme, GroundLook>> = {
     shell: '#f4efe4',
     grass: '#7fa067',
     hay: '#b5b07c',
+    riverTop: '#6c9dc4',
+    riverDeep: '#33658f',
     soil: { sand: '#dbd0b4', silt: '#a9ada3', clay: '#bba893' },
     diagram: 0.22,
     dim: 0.3,

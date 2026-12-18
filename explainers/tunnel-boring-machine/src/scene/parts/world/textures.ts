@@ -3,8 +3,8 @@ import { clamp, lerp } from '@core/math';
 
 type Texel = (u: number, v: number) => [number, number, number];
 
-const NOISE_SIZE = 128;
-const GRAIN_SIZE = 256;
+export const NOISE_SIZE = 128;
+export const GRAIN_SIZE = 256;
 const CHANNEL = 255;
 const CONTRAST = 1.9;
 const OCTAVES = [

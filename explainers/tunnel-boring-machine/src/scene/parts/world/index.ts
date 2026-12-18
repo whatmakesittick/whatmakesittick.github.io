@@ -1,6 +1,7 @@
 import { Object3D, ShapeGeometry, Vector3 } from 'three';
 import type { InstancedMesh, Mesh } from 'three';
 import { smoothstep } from '@core/math';
+import type { MaterialFinish } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
 import { CUT_IDS } from '../../../ids';
 import type { AssemblyState, CutId, PartId, RunReading } from '../../../ids';
@@ -21,6 +22,7 @@ import { placeWorld } from '../frame';
 import { GROUND_LOOK, SOIL_GRAIN, WORLD_FINISH } from './finishes';
 import {
   SHIP,
+  TOWN_CAPACITY,
   placeTown,
   riverShaftGeometry,
   shipGeometry,
@@ -29,6 +31,7 @@ import {
 } from './props';
 import type { Block } from './props';
 import { groundPatch, groundUniforms } from './shader';
+import type { Variant } from './shader';
 import { bindSheet, lift } from './sheet';
 import type { Levels, Lifted } from './sheet';
 import { BORE, HOLLOW_X, chunkCap, groundSheet, samples, topSheet, waterSheet } from './solids';
@@ -94,12 +97,14 @@ export function* buildWorld(context: PartContext): Steps<SceneUnit> {
     water: new Float32Array(zs.length),
     hollow: new Float32Array(zs.length),
   };
+  const patch = (variant: Variant, group: 'ground' | 'river', finish: MaterialFinish) =>
+    groundPatch(materialOf(context, group, finish), uniforms, variant, context.software);
   const material = {
-    cut: groundPatch(materialOf(context, 'ground', WORLD_FINISH.cut), uniforms, 'CUT'),
-    cap: groundPatch(materialOf(context, 'ground', WORLD_FINISH.cap), uniforms, 'CAP'),
-    surface: groundPatch(materialOf(context, 'ground', WORLD_FINISH.surface), uniforms, 'SURFACE'),
-    water: groundPatch(materialOf(context, 'river', WORLD_FINISH.water), uniforms, 'WATER'),
-    shaft: groundPatch(materialOf(context, 'ground', WORLD_FINISH.shaft), uniforms, 'RSHAFT'),
+    cut: patch('CUT', 'ground', WORLD_FINISH.cut),
+    cap: patch('CAP', 'ground', WORLD_FINISH.cap),
+    surface: patch('SURFACE', 'ground', WORLD_FINISH.surface),
+    water: patch('WATER', 'river', WORLD_FINISH.water),
+    shaft: patch('RSHAFT', 'ground', WORLD_FINISH.shaft),
   };
   const ground = namedGroup('ground');
   const river = namedGroup('river');
@@ -132,7 +137,7 @@ export function* buildWorld(context: PartContext): Steps<SceneUnit> {
     context,
     townGeometry(),
     materialOf(context, 'ground', WORLD_FINISH.town),
-    64,
+    TOWN_CAPACITY,
   );
   const blocks: Block[] = townBlocks(town);
   town.frustumCulled = false;
@@ -211,7 +216,9 @@ export function* buildWorld(context: PartContext): Steps<SceneUnit> {
       const { run, cut } = current;
       root.worldToLocal(camera.copy(view.camera));
       const beyond = cut === 'none' && camera.z > run.distance + CLIP.z;
-      if (beyond !== hidden) setHide(beyond, run, cut);
+      if (beyond === hidden) return false;
+      setHide(beyond, run, cut);
+      context.invalidate();
       return false;
     },
   };

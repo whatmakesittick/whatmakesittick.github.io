@@ -5,6 +5,7 @@ export type Point3 = readonly [number, number, number];
 
 export const TOP = 1e4;
 export const WATER = 2e4;
+export const TOP_ATTRIBUTE = 'groundTop';
 
 export interface Levels {
   readonly top: Float32Array;
@@ -15,6 +16,7 @@ export interface Levels {
 export interface Lifted {
   readonly geometry: BufferGeometry;
   readonly slots: Int32Array;
+  readonly columns: Int32Array;
 }
 
 const SHAPE_SEGMENTS = 20;
@@ -59,19 +61,22 @@ export class Sheet {
 export function bindSheet(sheet: Sheet, samples: ReadonlyMap<number, number>): Lifted {
   const array = new Float32Array(sheet.points);
   const slots = new Int32Array(array.length / 3).fill(-1);
+  const columns = new Int32Array(array.length / 3);
   slots.forEach((_, vertex) => {
     const y = array[vertex * 3 + 1];
-    if (y < TOP) return;
     const sample = samples.get(array[vertex * 3 + 2]) ?? 0;
+    columns[vertex] = sample;
+    if (y < TOP) return;
     const role = y >= WATER ? ROLE.water : array[vertex * 3] === 0 ? ROLE.cut : ROLE.top;
     slots[vertex] = (sample << ROLE_BITS) | role;
   });
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(array, 3));
-  return { geometry, slots };
+  geometry.setAttribute(TOP_ATTRIBUTE, new Float32BufferAttribute(columns.length, 1));
+  return { geometry, slots, columns };
 }
 
-export function lift({ geometry, slots }: Lifted, { top, water, hollow }: Levels): void {
+export function lift({ geometry, slots, columns }: Lifted, { top, water, hollow }: Levels): void {
   const position = geometry.getAttribute('position');
   const array = position.array as Float32Array;
   slots.forEach((slot, vertex) => {
@@ -81,6 +86,10 @@ export function lift({ geometry, slots }: Lifted, { top, water, hollow }: Levels
     array[vertex * 3 + 1] =
       role === ROLE.water ? water[sample] : top[sample] - (role === ROLE.cut ? hollow[sample] : 0);
   });
+  const ground = geometry.getAttribute(TOP_ATTRIBUTE);
+  const levels = ground.array as Float32Array;
+  columns.forEach((sample, vertex) => (levels[vertex] = top[sample]));
   position.needsUpdate = true;
+  ground.needsUpdate = true;
   geometry.computeVertexNormals();
 }
