@@ -122,6 +122,7 @@ export function* composeAssembly(
       sun.set(...sunDirection(SUN_POSITIONS[scheme]));
       airframe.setScheme(scheme);
       world.setScheme(scheme);
+      effects.setScheme(scheme);
     }
     airframe.update(next.flight, next.view);
   };

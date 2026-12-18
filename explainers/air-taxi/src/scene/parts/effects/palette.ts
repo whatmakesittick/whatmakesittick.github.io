@@ -1,7 +1,6 @@
 import { Color } from 'three';
-import type { Vector3 } from 'three';
 import type { Scheme } from '@core/theme';
-import { SUN_POSITIONS, schemeColors, sunDirection } from '../../../theme';
+import { schemeColors } from '../../../theme';
 
 export interface EffectsPalette {
   readonly wingLift: Color;
@@ -13,10 +12,7 @@ export interface EffectsPalette {
   readonly outlineAlpha: number;
   readonly glow: number;
   readonly ringScale: number;
-  readonly dust: Color;
-  readonly sunLit: Color;
-  readonly dustAlpha: number;
-  readonly airAlpha: number;
+  readonly airLook: AirLook;
   readonly shadow: number;
 }
 
@@ -25,12 +21,14 @@ const OUTLINE_ALPHA = { dark: 0.92, light: 0.6 } as const;
 const GLOW = { dark: 0.55, light: 0 } as const;
 const RING_SCALE = { dark: 1, light: 0.72 } as const;
 const SOFT_WEIGHT = { dark: 0, light: 0.22 } as const;
-const DUST_ALPHA = { dark: 0.3, light: 0.3 } as const;
-const DUST_PALE = { dark: 0.45, light: 0.25 } as const;
 const PALE = '#f4efe6';
-const AIR_ALPHA = { dark: 0.85, light: 0.95 } as const;
+const WHITE = '#ffffff';
+const AIR = {
+  dark: { pale: 0, alpha: 0.85, glow: 0.3, pulse: 0.3, widthPx: 3.6 },
+  light: { pale: 0, alpha: 1, glow: 0, pulse: 0, widthPx: 3.2 },
+} as const;
+export type AirLook = (typeof AIR)[Scheme];
 const SHADOW = { dark: 0.42, light: 0.5 } as const;
-const SCHEMES: readonly Scheme[] = ['dark', 'light'];
 
 export function paletteOf(scheme: Scheme): EffectsPalette {
   const colors = schemeColors(scheme);
@@ -39,31 +37,12 @@ export function paletteOf(scheme: Scheme): EffectsPalette {
     propLift: new Color(colors.propLift),
     weight: new Color(colors.weight).lerp(new Color(PALE), SOFT_WEIGHT[scheme]),
     shortfall: new Color(colors.shortfall),
-    air: new Color(colors.air),
+    air: new Color(colors.air).lerp(new Color(WHITE), AIR[scheme].pale),
     outline: new Color(OUTLINE[scheme]),
     outlineAlpha: OUTLINE_ALPHA[scheme],
     glow: GLOW[scheme],
     ringScale: RING_SCALE[scheme],
-    dust: new Color(colors.haze)
-      .lerp(new Color(colors.sand), 0.25)
-      .lerp(new Color(PALE), DUST_PALE[scheme]),
-    sunLit: new Color(colors.sun),
-    dustAlpha: DUST_ALPHA[scheme],
-    airAlpha: AIR_ALPHA[scheme],
+    airLook: AIR[scheme],
     shadow: SHADOW[scheme],
   };
-}
-
-export function schemeOfSun(sun: Vector3): Scheme {
-  let best: Scheme = 'dark';
-  let closest = -Infinity;
-  SCHEMES.forEach((scheme) => {
-    const [x, y, z] = sunDirection(SUN_POSITIONS[scheme]);
-    const match = x * sun.x + y * sun.y + z * sun.z;
-    if (match > closest) {
-      closest = match;
-      best = scheme;
-    }
-  });
-  return best;
 }

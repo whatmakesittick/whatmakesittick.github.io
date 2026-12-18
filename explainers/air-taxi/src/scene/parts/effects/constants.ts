@@ -48,7 +48,6 @@ export const ARROW_LOOK = { outlinePx: 1.6, padPx: 10, glowPx: 3, xray: 0.42 } a
 
 export const RENDER_ORDER = {
   shadow: 1,
-  downwash: 2,
   streams: 3,
   xray: 19,
   ringBack: 20,
@@ -57,52 +56,29 @@ export const RENDER_ORDER = {
   centre: 23,
 } as const;
 
-export const STREAM = {
-  linesPerDisc: 9,
-  swirlPerM: 0.28,
-  segments: 44,
-  upstreamM: 1.1,
-  downstreamM: 6,
+export const AIR = {
+  linesPerDisc: 3,
+  radiusFraction: 0.72,
+  angleOffset: 0.2,
+  upstreamM: 1.4,
+  downstreamM: 12,
+  segments: 56,
   hoverInducedMs: 14,
   visualScale: 0.25,
   calmSpeedMs: 14,
-  periodS: 1.6,
-  duty: 0.55,
-  widthPx: 4.6,
-  maxTimeS: 0.55,
-  groundLiftM: 0.12,
   minAxialShare: 0.12,
-  radiusFractions: [0.45, 0.75, 0.95],
+  cruiseShare: 0.15,
+  minSpeedMs: 5,
+  handover: { from: 0.35, to: 0.8 },
 } as const;
 
-export const WING_STREAM = {
-  stations: [3.2, 4.3],
-  offsets: [-0.55, -0.28, -0.12, 0.1, 0.22, 0.4, 0.66],
-  segments: 48,
-  aheadChords: 1.6,
-  behindChords: 3.6,
+export const WING_AIR = {
+  stations: [3, 4.4],
+  offsets: [-0.62, -0.3, 0.14, 0.44, 0.76],
   bendDeg: 12,
-  visualSpeedMs: 4.2,
-  periodS: 0.9,
-  duty: 0.45,
+  topLead: 0.35,
   minWing: 0.05,
   fullWing: 0.3,
-  topLead: 0.35,
-} as const;
-
-export const DOWNWASH = {
-  puffs: 300,
-  reachM: 25,
-  lifeS: 3.2,
-  startRadiusM: 1.5,
-  endRadiusM: 13,
-  curlM: 2.4,
-  sizeM: { start: 2.2, end: 6 },
-  maxPointPx: 110,
-  sectors: 16,
-  sampleRadiiM: [4, 8, 12, 16],
-  edgeStepM: 0.3,
-  spinRpm: 650,
 } as const;
 
 export const SHADOW = {
@@ -115,6 +91,3 @@ export const SHADOW = {
   sampleReachM: 7,
   contactGapM: 0.35,
 } as const;
-
-export const NOISE_TILE_PX = 128;
-export const SOFTWARE_SHARE = 0.5;

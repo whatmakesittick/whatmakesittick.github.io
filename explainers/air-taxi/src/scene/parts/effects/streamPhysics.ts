@@ -1,7 +1,7 @@
 import { smoothstep } from '@core/math';
 import { METRES_PER_SECOND_PER_KNOT } from '../../../model/scale';
 import { SPIN_UP_RPM } from '../../../model/motion';
-import { STREAM } from './constants';
+import { AIR } from './constants';
 
 const STATIONS = 6;
 const INDUCED_ROUNDS = 6;
@@ -50,11 +50,11 @@ export function discFlow(
   perp[1] = speed * nx * ny;
   perp[2] = speed * nx * nz;
   const spin = Math.min(1, rpm / SPIN_UP_RPM);
-  const hover = STREAM.hoverInducedMs * Math.sqrt(Math.max(thrust, 0)) * spin;
+  const hover = AIR.hoverInducedMs * Math.sqrt(Math.max(thrust, 0)) * spin;
   const across = Math.hypot(perp[0], perp[1], perp[2]);
   const induced = Math.max(inducedVelocity(hover, Math.max(axialRaw, 0), across), MIN_FLOW_MS);
   target.induced = induced;
-  target.axial = Math.max(axialRaw, STREAM.minAxialShare * induced, MIN_FLOW_MS);
+  target.axial = Math.max(axialRaw, AIR.minAxialShare * induced, MIN_FLOW_MS);
   target.strength = smoothstep(rpm, FADE_RPM.from, FADE_RPM.to);
   return target;
 }
@@ -64,17 +64,5 @@ export function discThrust(share: number, thrustAlongAxis: number): number {
 }
 
 export function streamTimeScale(speed: number): number {
-  return STREAM.visualScale * Math.sqrt(STREAM.calmSpeedMs / Math.max(STREAM.calmSpeedMs, speed));
-}
-
-export function flowTime(a: number, radius: number, axial: number, induced: number): number {
-  const x = a / radius;
-  const c = axial + 2 * induced;
-  const rise = Math.log((c * Math.exp(2 * x) + axial) / (c + axial)) / (2 * c);
-  const fall = Math.log((c + axial * Math.exp(-2 * x)) / (c + axial)) / (2 * axial);
-  return radius * (rise - fall);
-}
-
-export function contraction(a: number, radius: number, axial: number, induced: number): number {
-  return Math.sqrt((axial + induced) / (axial + induced * (1 + Math.tanh(a / radius))));
+  return AIR.visualScale * Math.sqrt(AIR.calmSpeedMs / Math.max(AIR.calmSpeedMs, speed));
 }
