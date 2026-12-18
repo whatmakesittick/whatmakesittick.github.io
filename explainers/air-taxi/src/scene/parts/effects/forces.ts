@@ -1,7 +1,8 @@
 import { Group, Object3D, Vector3 } from 'three';
 import { smoothstep } from '@core/math';
-import type { FlightReading, ForceReading } from '../../../ids';
+import type { FlightReading, ForceReading, PodKind, StationId } from '../../../ids';
 import { FORCE_M_PER_WEIGHT } from '../../../model/forces';
+import { MOTOR_UNIT, STATIONS, TAIL_POD, TIP_POD } from '../../../model/layout';
 import type { PartContext } from '../context';
 import type { DiscFrame } from '../types';
 import { ArrowBatch } from './arrows';
@@ -12,6 +13,11 @@ import type { EffectsPalette } from './palette';
 const UP = new Vector3(0, 1, 0);
 const DOWN = new Vector3(0, -1, 0);
 const CENTRE = new Vector3();
+const NOSE_M: Readonly<Record<PodKind, number>> = {
+  tip: TIP_POD.noseAhead,
+  inboard: MOTOR_UNIT.noseAhead,
+  tail: TAIL_POD.noseAhead,
+};
 const SHAFT_CAPACITY = 64;
 const HEAD_CAPACITY = 12;
 
@@ -33,6 +39,10 @@ export function upArrow(forces: ForceReading, target: UpArrow = emptyUpArrow()):
   target.missing =
     forces.shortfall > FORCES.minShortfall ? FORCE_M_PER_WEIGHT * forces.shortfall : 0;
   return target;
+}
+
+export function spinnerTipM(station: StationId): number {
+  return NOSE_M[STATIONS[station].kind] + FORCES.spinnerStretchM;
 }
 
 export function propellerArrowM(disc: DiscFrame, propTotal: number): number {
@@ -88,7 +98,7 @@ export class ForceArrows {
     const { propeller } = ARROW_STYLES;
     const tone = this.palette.propLift;
     this.axis.set(...disc.axis).normalize();
-    this.origin.set(...disc.centre);
+    this.origin.set(...disc.centre).addScaledVector(this.axis, spinnerTipM(disc.station));
     this.batch.arrow(this.origin, this.axis, length, propeller, tone);
     if (disc.station !== FORCES.partStation) return;
     const lift = this.axis.y * length;

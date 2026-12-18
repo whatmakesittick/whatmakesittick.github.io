@@ -1,9 +1,9 @@
 import { CylinderGeometry, InstancedMesh, Matrix4, Quaternion, Vector2, Vector3 } from 'three';
 import type { Color, IUniform, Material, Object3D, WebGLRenderer } from 'three';
-import { chainShaderPatch } from '@core/scene/shaderPatch';
+import { chainShaderPatch, glslFloat } from '@core/scene/shaderPatch';
 import { materialOf } from '../context';
 import type { PartContext } from '../context';
-import { ARROW_FINISH, FORCES, RENDER_ORDER } from './constants';
+import { ARROW_EDGE, ARROW_FINISH, FORCES, RENDER_ORDER } from './constants';
 import type { ArrowStyle } from './constants';
 
 export type ViewportUniform = IUniform<Vector2>;
@@ -23,20 +23,23 @@ const SHAFT_SIDES = 12;
 const HEAD_SIDES = 16;
 const HALF = 0.5;
 const EMISSIVE_CHUNK = '#include <emissivemap_fragment>';
+const OUTPUT_CHUNK = '#include <opaque_fragment>';
+const DIGITS = 3;
+const EDGE_GLSL = `float arrowFacing = abs(dot(normal, normalize(vViewPosition)));
+outgoingLight *= mix(${glslFloat(ARROW_EDGE.shade, DIGITS)}, 1.0, smoothstep(${glslFloat(ARROW_EDGE.from, DIGITS)}, ${glslFloat(ARROW_EDGE.to, DIGITS)}, arrowFacing));`;
 const turn = new Quaternion();
 const at = new Vector3();
 const size = new Vector3();
 const placed = new Matrix4();
 
-function tintGlow(shader: { fragmentShader: string }): void {
-  shader.fragmentShader = shader.fragmentShader.replace(
-    EMISSIVE_CHUNK,
-    `${EMISSIVE_CHUNK}\ntotalEmissiveRadiance *= vColor.rgb;`,
-  );
+function arrowTone(shader: { fragmentShader: string }): void {
+  shader.fragmentShader = shader.fragmentShader
+    .replace(EMISSIVE_CHUNK, `${EMISSIVE_CHUNK}\ntotalEmissiveRadiance *= vColor.rgb;`)
+    .replace(OUTPUT_CHUNK, `${EDGE_GLSL}\n${OUTPUT_CHUNK}`);
 }
 
 function arrowMaterial(context: PartContext): Material {
-  return chainShaderPatch(materialOf(context, 'liftArrows', ARROW_FINISH), 'tintGlow', tintGlow);
+  return chainShaderPatch(materialOf(context, 'liftArrows', ARROW_FINISH), 'arrowTone', arrowTone);
 }
 
 function batch(

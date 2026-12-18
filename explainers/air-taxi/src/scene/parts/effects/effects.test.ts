@@ -2,7 +2,7 @@ import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { flightAt } from '../../../model/flight';
 import { SUN_POSITIONS, sunDirection } from '../../../theme';
-import { propellerArrowM, upArrow } from './forces';
+import { propellerArrowM, spinnerTipM, upArrow } from './forces';
 import { discFrames } from '../../pose';
 import { FORCE_M_PER_WEIGHT } from '../../../model/forces';
 import { ribbonGeometry, streamLines } from './ribbons';
@@ -84,6 +84,13 @@ describe('force arrows', () => {
     const four = discFrames(two).map((disc) => propellerArrowM(disc, two.forces.propTotal));
     expect(four.filter((length) => length === 0)).toHaveLength(2);
     expect(Math.min(...four.filter((length) => length > 0))).toBeGreaterThan(Math.max(...allSix));
+  });
+
+  it('starts every propeller arrow ahead of the hub, at the spinner tip', () => {
+    discFrames(flightAt(12, 'allSix', 0)).forEach((disc) => {
+      expect(spinnerTipM(disc.station)).toBeGreaterThan(0.2);
+      expect(spinnerTipM(disc.station)).toBeLessThan(0.6);
+    });
   });
 });
 

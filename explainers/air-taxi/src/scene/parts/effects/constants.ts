@@ -14,13 +14,16 @@ export const ARROW_STYLES = {
 
 export const FORCES = {
   propellerGain: 2,
+  spinnerStretchM: 0.08,
   partStation: 4 satisfies StationId,
-  partFadeM: { from: 0.2, to: 0.5 },
+  partFadeM: { from: 0.35, to: 0.6 },
   minShortfall: 0.004,
   dash: 0.16,
   gap: 0.1,
   shown: 0.01,
 } as const;
+
+export const ARROW_EDGE = { shade: 0.3, from: 0.25, to: 0.8 } as const;
 
 export const ARROW_FINISH = {
   color: '#ffffff',
