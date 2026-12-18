@@ -61,7 +61,7 @@ float glowRoof = 0.0;
 float dock = 0.0;
 bool facade = abs(vLocalNormal.y) < 0.6 && style != 5.0 && style != 7.0;
 if (style == 7.0) {
-#ifdef LEAFY
+#if defined(LEAFY) && !defined(SOFT)
 vec3 q = vLocal / vSize;
 float r = length(q.xz);
 if (r < 0.07 && q.y < 0.8) {
@@ -78,6 +78,8 @@ float cut = mix(0.2 + 0.8 * leaflet, 0.8, smoothstep(0.25, 0.9, fwidth(along * 1
 if (across > profile * cut && along > 0.1) discard;
 albedo = vColor * (0.6 + 0.6 * along) * (1.0 + 0.35 * (1.0 - smoothstep(0.0, 0.12, across)));
 }
+#else
+albedo = vUnitY < 0.79 ? vec3(0.36, 0.28, 0.2) : vColor;
 #endif
 } else if (facade) {
 vec2 t = normalize(vec2(-vLocalNormal.z, vLocalNormal.x) + vec2(1e-5));
@@ -98,10 +100,14 @@ win = max(win, ground * 0.85);
 if (style == 3.0) {
 albedo *= 0.88 + 0.12 * mix(sin(u * 7.85), 0.0, smoothstep(0.1, 0.5, fwidth(u * 1.25)));
 albedo *= 1.0 - 0.5 * step(y, 4.5) * band(u / 14.0, 0.35, fwidth(u / 14.0));
+#ifndef SOFT
 float du = (fract(u / 14.0) - 0.5) * 14.0;
 dock = (exp(-du * du / 5.0) * smoothstep(5.4, 1.0, y) * step(y, 5.2) * 0.5 + smoothstep(0.35, 0.15, length(vec2(du, y - 5.0))) * 4.0) * step(hash12(vec2(floor(u / 14.0), seed)), 0.7);
+#endif
 }
+#ifndef SOFT
 sunRim = smoothstep(vSize.y - 2.2, vSize.y - 0.2, y) * max(dot(n, uSun), 0.0) * step(vSize.y, 60.0);
+#endif
 if (style == 1.0) albedo *= 1.0 + 0.18 * band(c.y + 0.5, 0.12, fw.y) - 0.1 * step(0.5, hash12(vec2(id.x, seed)));
 if (style == 4.0) albedo *= 1.0 + 0.1 * band(c.x + 0.5, 0.25, fw.x);
 float roll = hash12(id + vec2(seed * 13.7, seed * 7.3));
@@ -121,6 +127,7 @@ float e = min(edge.x, edge.y);
 float rim = 1.0 - smoothstep(0.35, 0.7, e);
 float lip = smoothstep(0.6, 0.8, e) * (1.0 - smoothstep(0.8, 1.5, e));
 albedo *= 0.78 + 0.1 * noise2(vLocal.xz * 0.4) + 0.28 * rim - 0.14 * lip;
+#ifndef SOFT
 vec2 side = edge.x < edge.y ? vec2(sign(vLocal.x), 0.0) : vec2(0.0, sign(vLocal.z));
 sunRim = rim * max(dot(side, normalize(uSun.xz + vec2(1e-5))), 0.0);
 vec2 rc = vLocal.xz / 3.4;
@@ -146,6 +153,7 @@ float sky = band(vLocal.x / 7.0, 0.18, fwidth(vLocal.x / 7.0));
 albedo *= 1.0 + 0.22 * sky;
 glowRoof = sky * step(hash12(vec2(floor(vLocal.x / 7.0), seed)), 0.6) * 0.3;
 }
+#endif
 }
 vec3 color = lit(albedo, n, sunReach(vWorld.y));
 if (win > 0.0) {
@@ -176,10 +184,11 @@ export function cityMaterial(
     vertexShader: VERTEX,
     fragmentShader: FRAGMENT,
     fog: false,
+    defines: context.software ? { SOFT: '' } : {},
   });
   if (side !== undefined) {
     material.side = side;
-    material.defines = { LEAFY: '' };
+    material.defines.LEAFY = '';
   }
   return owned(context, WORLD_GROUP, material);
 }
