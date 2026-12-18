@@ -1,0 +1,295 @@
+{
+  "meta": {
+    "title": "Como uma máquina escava um túnel debaixo de um rio",
+    "eyebrow": "Tuneladora",
+    "tagline": "Sob o Yangtzé, uma roda de aço da altura de um prédio de cinco andares raspa a areia molhada, enquanto a lama sob pressão segura o rio.",
+    "description": "Veja em 3D como uma tuneladora escava debaixo de um rio: a roda de corte que gira, a lama que segura o solo, os anéis de concreto e a chegada ao poço.",
+    "summary": "Acompanhe um avanço e a montagem de um anel 89 m abaixo do Yangtzé, siga a máquina na longa subida e espere junto à parede do poço até cair a última camada de terra.",
+    "socialAlt": "Uma enorme roda de corte coberta de lama atravessa um anel vermelho na parede de concreto de um poço a céu aberto, e a terra cinza cai no chão. Ao lado, o título “Como uma máquina escava um túnel debaixo de um rio”"
+  },
+  "stage": {
+    "label": "Modelo interativo de uma tuneladora",
+    "gauge": "Escavação ao vivo"
+  },
+  "timeline": {
+    "label": "Distância até o poço",
+    "phases": "Ir para uma etapa da escavação",
+    "speed": "Velocidade de reprodução",
+    "value": "{{distance}} até o poço",
+    "inShaft": "{{distance}} dentro do poço",
+    "during": "{{distance}} até o poço, {{phase}}",
+    "duringInShaft": "{{distance}} dentro do poço, {{phase}}",
+    "speedValue": "{{factor}}x",
+    "speedDescribe": "{{factor}} vezes a velocidade normal",
+    "speedNormal": "velocidade normal",
+    "phase": {
+      "push": "Avanço",
+      "build": "Montagem do anel",
+      "climb": "A longa subida",
+      "lastMetres": "Últimos metros",
+      "breakthrough": "Rompimento da parede",
+      "intoShaft": "Entrada no poço"
+    },
+    "jump": {
+      "push": "Ir para o avanço",
+      "build": "Ir para a montagem do anel",
+      "climb": "Ir para a longa subida",
+      "lastMetres": "Ir para os últimos metros",
+      "breakthrough": "Ir para o rompimento da parede",
+      "intoShaft": "Ir para a entrada da máquina no poço"
+    },
+    "detail": {
+      "push": "os macacos empurram a máquina 2 m para a frente em cerca de 50 minutos, aqui 100 vezes mais rápido",
+      "build": "dez aduelas em cerca de 37 minutos, aqui até 72 vezes mais rápido, com a aduela-chave em tempo real",
+      "climb": "cerca de 431 dias em 24 segundos: o rio, uma revisão de 41 dias e depois a cidade",
+      "lastMetres": "os últimos 20 m em quase 14 horas, com a pressão da lama aliviada e a frente inspecionada",
+      "breakthrough": "os últimos 1,5 m em cerca de duas horas e meia, com o solo caindo em tempo real",
+      "intoShaft": "o corpo da máquina desliza 15,8 m para dentro do poço em 7 horas e meia, aqui cerca de 1.100 vezes mais rápido"
+    },
+    "moment": {
+      "keyIn": "Entra a aduela-chave",
+      "ringClosed": "Anel fechado",
+      "firstDust": "Primeira poeira",
+      "bulge": "A frente estufa",
+      "cracks": "Rachaduras",
+      "firstFall": "Caem os primeiros torrões",
+      "groundGone": "O solo cede",
+      "headThrough": "A roda atravessa"
+    }
+  },
+  "controls": {
+    "label": "Controles do modelo",
+    "soil": "Camada mais funda",
+    "soilOptions": {
+      "sand": "Areia fina",
+      "silt": "Silte",
+      "clay": "Argila"
+    },
+    "pressureOptions": {
+      "low": "Baixa demais",
+      "right": "Na medida certa",
+      "high": "Alta demais"
+    },
+    "framingOptions": {
+      "tail": "Cauda de perto",
+      "long": "Corte longitudinal",
+      "breakthrough": "Do chão do poço",
+      "shaftTop": "Do alto do poço",
+      "behindHead": "De trás da roda"
+    },
+    "groups": {
+      "moment": "Ir para um momento",
+      "framing": "Ângulo da câmera",
+      "soil": "Camada mais funda",
+      "pressure": "Pressão da lama"
+    },
+    "views": {
+      "ground": {
+        "name": "Solo",
+        "short": "Solo",
+        "hint": "Mostrar o solo e o rio (G)"
+      },
+      "flow": {
+        "name": "Fluxo de lama",
+        "short": "Fluxo",
+        "hint": "Mostrar o fluxo da lama e da argamassa (S)"
+      },
+      "forces": {
+        "name": "Forças",
+        "short": "Forças",
+        "hint": "Mostrar as forças (F)"
+      },
+      "labels": {
+        "name": "Rótulos",
+        "short": "Rótulos",
+        "hint": "Mostrar os nomes das peças (L)"
+      }
+    }
+  },
+  "readouts": {
+    "distance": "Até o poço",
+    "ring": "Anel",
+    "facePressure": "Lama na frente",
+    "waterPressure": "Água na frente",
+    "thrust": "Empuxo",
+    "advance": "Avanço",
+    "inShaft": "já {{value}} dentro do poço",
+    "drained": "Câmara vazia",
+    "pumpedDown": "Rebaixada",
+    "faceOpen": "Parede rompida",
+    "overhaul": "Em revisão",
+    "stopped": "Parado",
+    "window": {
+      "low": "Pressão baixa demais: a frente pode desabar",
+      "inside": "Dentro da janela segura",
+      "high": "Pressão alta demais: a lama pode escapar",
+      "released": "Pressão aliviada perto do poço",
+      "open": "Parede rompida"
+    }
+  },
+  "gauge": {
+    "window": "Janela segura para a lama",
+    "windowLabel": "Lama na frente: {{face}}, janela segura de {{min}} a {{max}}"
+  },
+  "units": {
+    "metres": "{{value}} m",
+    "metresFine": "{{value}} m",
+    "kilometres": "{{value}} km",
+    "bar": "{{value}} bar",
+    "meganewtons": "{{value}} MN",
+    "tonnes": "{{value}} t",
+    "mmPerMin": "{{value}} mm/min",
+    "metresPerDay": "{{value}} m por dia",
+    "rpm": "{{value}} rpm",
+    "kmh": "{{value}} km/h",
+    "minutes": "{{value}} min",
+    "pushedOf": "{{value}} de {{total}} m de avanço",
+    "segmentsOf": "{{count}} de {{total}} aduelas",
+    "ringsSince": "{{count}} desde o ponto mais profundo"
+  },
+  "sections": {
+    "cutterhead": {
+      "title": "Uma roda da altura de cinco andares",
+      "p1": "Bem no fundo, debaixo do Yangtzé, gira uma roda de aço da altura de um prédio de cinco andares. Tem 15,4 m de diâmetro e dá cerca de uma volta a cada 33 segundos. É a <strong>roda de corte</strong>, a parte dianteira de uma tuneladora, o tatuzão das obras de metrô. O resto da máquina vem logo atrás e ocupa o espaço que a roda acaba de escavar.",
+      "p2": "A máquina que você vê aqui é inspirada na Linghang, a tuneladora que escavou um túnel ferroviário sob a foz do Yangtzé, perto de Xangai. Segundo os construtores, nunca se fez uma tuneladora de diâmetro tão grande para uma ferrovia de alta velocidade. Atrás da roda vem o <strong>escudo</strong>, um tubo de aço que segura o terreno e protege quem trabalha lá dentro. Depois dele se arrasta o <strong>backup</strong>, como se chama na obra a fila de carros de aço que levam as bombas, a parte elétrica e os comandos. Ao todo, a máquina pesa cerca de 4.000 t e tem de 130 a 150 m de comprimento, conforme a fonte.",
+      "p3": "A roda não perfura. Aqui o terreno é de areia fina e silte, tudo encharcado, e ela vai raspando esse solo, camada por camada. Ao longo dos braços se enfileiram mais de 300 <strong>ferramentas de corte</strong>. A maioria é de raspadores, dentes de aço com gume de metal duro. Umas poucas são discos que rolam e quebram as pedras que aparecem pelo caminho.",
+      "p4": "Repare no espaço entre os braços: quase um terço da roda é vazado. A terra solta passa por essas aberturas e cai numa câmara cheia de lama, logo atrás da roda, de onde as bombas a levam embora. A borda se move no passo de uma caminhada, 5 km/h, enquanto o centro quase não sai do lugar. Mesmo assim, as ferramentas se gastam: depois de mais de 11 km sob o rio, todas as da Linghang foram examinadas em busca de trincas e consertadas.",
+      "p5": "Como o desenho da roda da Linghang não foi divulgado, o modelo copia o de uma máquina parecida, que escavou sob o mesmo rio, em Xangai. De um lado, o terreno e o casco de aço aparecem cortados, para você ver por dentro. A roda gira na velocidade real, 1,8 rpm (rotações por minuto), mas o tempo em volta dela passa bem mais depressa. No modelo, um avanço de 2 m leva uns 50 minutos, e o que você vê corre cerca de 100 vezes mais rápido que na vida real."
+    },
+    "pressure": {
+      "title": "Segurando um rio com lama",
+      "p1": "No ponto mais profundo, o fundo do túnel fica 89 m abaixo da superfície do rio. Ali a água faz uma pressão de cerca de 9 bar (0,9 MPa). Um bar é mais ou menos a pressão do ar à sua volta, e lá embaixo é nove vezes isso: quase 9 kg sobre cada unha. Sem apoio, uma areia encharcada como essa escorreria para dentro da máquina, e o rio viria logo atrás.",
+      "p2": "Por isso a máquina devolve o empurrão. A câmara atrás da roda fica cheia de <strong>lama</strong>, uma mistura de água e argila fina, mantida a uma pressão um pouco maior que a da água e do solo à frente. Na frente de escavação, a parede de terra diante da roda, a argila forma uma película quase impermeável, e é contra ela que a lama empurra. Os <strong>tubos de lama</strong> trazem lama limpa e levam a mistura de lama e terra escavada até uma usina na superfície, que separa uma da outra.",
+      "p3": "O volume de lama que entra nunca bate exatamente com o que sai, por isso quem regula a pressão é o ar. Atrás da câmara de lama há uma segunda câmara, separada por uma parede que não vai até o chão. No alto dela fica uma bolha de ar comprimido, o <strong>colchão de ar</strong>. O ar funciona como uma mola: se a lama entra um pouco mais rápido ou mais devagar, a bolha encolhe ou cresce, e a pressão quase não muda.",
+      "p4": "A pressão precisa ficar dentro de uma janela. Se ficar baixa demais, água e areia invadem a câmara, a frente desaba e o leito do rio afunda logo acima. Se ficar alta demais, a lama abre fendas no solo e escapa para cima, até o rio. Pelas diretrizes alemãs para túneis, o limite inferior da janela é a pressão da água vezes 1,05, mais a pressão do próprio solo vezes 1,5. O superior tem de ficar abaixo de 90% do peso de tudo o que está acima do túnel.",
+      "p5": "Mexa no controle deslizante ou escolha um ajuste e observe a frente e o leito do rio. E não é só teoria: frentes de escavação sob rios já desabaram. Numa noite de 1997, sob o rio Oude Maas, na Holanda, a pressão na câmara de uma tuneladora caiu de repente. A frente cedeu e a lama escapou para o rio. No leito ficou um buraco de uns 6 m de largura e 2 m de profundidade, e a obra parou por quatro semanas. A equipe não tinha deixado a pressão baixa demais; segundo o relatório, a culpa foi de um trecho fraco do solo.",
+      "p6": "A janela aqui é do próprio modelo, calculada para um solo simplificado, de três camadas planas. No ponto mais profundo, o modelo mantém a lama a 10,1 bar no meio da frente e a cerca de 10,9 bar na base. Os 10,2 bar de pressão de água e solo divulgados para a Linghang ficam entre esses dois valores. Os botões de solo mudam só a camada mais funda, mas a tendência é real: silte e areia soltos precisam de mais apoio que uma argila firme. A leitura da água também é feita no meio da frente, por isso mostra cerca de 8 bar, e não 9."
+    },
+    "push": {
+      "title": "Sem rodas, só macacos hidráulicos",
+      "p1": "Esta máquina pesa cerca de 4.000 t e não tem rodas nem esteiras: avança fazendo força contra o túnel que ela mesma acabou de construir. Por dentro do escudo, em toda a volta, ficam 56 <strong>macacos</strong> hidráulicos, em 28 pares. Cada um apoia a sua sapata no último <strong>anel</strong> de concreto e, conforme as hastes se estendem, a máquina inteira desliza para a frente.",
+      "p2": "Cada avanço cobre 2 m, o equivalente a um anel. Aqui a máquina se arrasta a 40 mm por minuto, mais ou menos a largura de um polegar a cada meio minuto, e um avanço leva cerca de 50 minutos. Aí os macacos param, a roda para, e começa a montagem do anel seguinte.",
+      "p3": "Para onde vai toda essa força? Veja as <strong>setas de força</strong>. A maior parte serve só para segurar a frente. A lama pressiona 186 m² de solo, mais ou menos meia quadra de basquete, e empurra a máquina para trás com a mesma força. Os macacos têm de aguentar esse empurrão, que no ponto mais profundo chega a cerca de 189 MN. Um meganewton (MN) equivale mais ou menos ao peso de 100 t.",
+      "p4": "Perto disso, todo o resto é pouco. O solo aperta o escudo, 15,8 m de aço, e o atrito segura a máquina enquanto ela desliza: cerca de 27 MN aqui. O corte acrescenta uns 6 MN. No total, são cerca de 222 MN, o peso de umas 22.600 t, mais de cinco vezes o que pesa a própria máquina. Os macacos conseguem fazer até cerca de 266 MN de força (a capacidade divulgada é de umas 27.000 t), ou seja, este avanço usa 83% do máximo.",
+      "p5": "O atrito e o corte são estimativas do modelo, assim como a força na frente, que sai da pressão de lama que ele mesmo calcula. Os macacos também cuidam da direção: se empurram mais forte de um lado, a máquina vira um pouco. O túnel de verdade sobe e desce suavemente; em geral, uma ferrovia como esta não sobe mais de 2 m a cada 100 m. O modelo sobe junto, mas sem inclinar a máquina."
+    },
+    "ring": {
+      "title": "Um anel a cada 2 metros",
+      "p1": "A máquina nunca deixa para trás um buraco sem revestimento. A cada 2 m, para e monta um anel de concreto inteiro dentro da própria cauda. Cada anel tem 14,8 m de diâmetro, e é nele que os macacos se apoiam para avançar os 2 m seguintes. A fábrica criada para o túnel da Linghang foi planejada para moldar 6.999 deles.",
+      "p2": "Cada anel vem em dez peças curvas, as <strong>aduelas</strong>. A espessura delas no modelo, 0,65 m, foi tirada de uma máquina parecida que trabalhou sob o mesmo rio. Assim, cada uma das nove aduelas grandes pesa cerca de 15 t, tanto quanto dez carros pequenos. O <strong>eretor</strong>, um braço giratório com uma ventosa, agarra a aduela, gira até a posição certa e a encaixa.",
+      "p3": "Enquanto isso, a máquina não pode afrouxar, porque a lama à frente a empurra para trás o tempo todo. Só recuam os macacos que estão diante do próximo vão. A aduela entra, e eles voltam a apertá-la antes que o grupo seguinte se solte. Depois, a equipe aparafusa a peça às vizinhas e ao anel anterior.",
+      "p4": "A última é a <strong>aduela-chave</strong>, estreita e afunilada como uma cunha. Como não há espaço para encaixá-la de lado, ela entra deslizando no sentido do túnel, entre as duas vizinhas, e trava o anel. No modelo, esse deslize de 1 m leva cerca de 10 segundos e aparece em tempo real.",
+      "p5": "O resto da montagem passa cerca de 70 vezes mais rápido. No modelo, montar um anel leva uns 37 minutos, e avanço mais montagem dão uns 87 minutos. No melhor dia, a Linghang avançou 28 m, ou 14 anéis: mais ou menos um a cada 100 minutos, com todas as paradas incluídas. Algumas máquinas grandes ganham tempo montando o anel sem parar de avançar, e reportagens citam um sistema assim também na Linghang. O modelo mostra o jeito mais simples: parar e depois montar. Como os detalhes das aduelas da Linghang não foram divulgados, o número, o tamanho e a ordem delas, aqui, vêm de máquinas parecidas."
+    },
+    "tail": {
+      "title": "Vedar a folga e encarar a longa subida",
+      "p1": "O diâmetro de escavação é de 15,4 m, mas o anel mede só 14,8 m. Sobra uma folga de cerca de 0,3 m em toda a volta. Na traseira do escudo, a <strong>vedação da cauda</strong> fecha esse espaço entre o aço e o anel. São fileiras de escovas de aço cheias de graxa, que não deixam água, areia e argamassa entrarem na máquina enquanto ela avança.",
+      "p2": "À medida que cada anel sai da cauda, bombas injetam <strong>argamassa</strong>, uma mistura fluida de cimento, na folga atrás dele. Numa máquina parecida, sob o mesmo rio, entra cerca de um décimo a mais do que o volume da folga. A argamassa endurece pouco depois, e o anel fica bem assentado no terreno por todos os lados.",
+      "p3": "Agora deixe a máquina seguir em frente. Os anéis saem da cauda um atrás do outro, e cerca de 431 dias passam em 24 segundos. Sob o rio, a média foi de 13,8 m por dia. Escolha o corte longitudinal para ver o rio ir ficando para trás, lá em cima.",
+      "p4": "Perto da margem, 11,3 km depois de sair da ilha de Chongming, a máquina chegou a um poço junto ao rio, em 30 de julho de 2026. Durante 41 dias, equipes da obra e engenheiros do fabricante revisaram os dez sistemas principais, consertaram as ferramentas e trocaram as escovas da cauda. Depois, a tuneladora partiu de novo para os últimos 1,9 km, sob as ruas e um parque de Taicang, a cerca de 20 m por dia.",
+      "p5": "Conforme a máquina sobe, há menos água e solo por cima. A equipe vai baixando a pressão da lama, e o empuxo cai junto: no fim, a pressão fica em cerca de 2,8 bar, e o empuxo, em 65 MN. O tempo acelerado não é o único atalho. Como não foi divulgado onde fica o ponto mais profundo, o modelo o põe 6 km antes do fim e sobe dali numa única rampa longa. Por isso o contador de anéis termina perto de 3.000, enquanto a escavação de verdade precisou de mais do que o dobro."
+    },
+    "breakthrough": {
+      "title": "Rompendo a parede rumo à luz do dia",
+      "p1": "A vinte metros do fim, a máquina desacelera. Lá adiante fica o poço final, em Taicang, 1,9 km depois do poço junto ao rio: um fosso de concreto a céu aberto, mais ou menos do tamanho de uma quadra de basquete. Numa das paredes há um <strong>anel de chegada</strong> vermelho-tijolo, com 15,7 m de diâmetro. A roda tem 15,4 m. Depois de 13,2 km debaixo da terra, sobram 15 cm de cada lado.",
+      "p2": "Muitas máquinas grandes que escavam abaixo do lençol freático não terminam num poço seco. Antes da chegada, enchem o poço de água ou aparafusam à parede uma luva de aço vedada, para igualar a pressão dos dois lados. Senão, assim que a roda passa, água e areia podem jorrar em volta da máquina e arrastar o solo ao redor dos anéis mais novos. Já o poço de Taicang estava seco e a céu aberto.",
+      "p3": "Um projeto de norma chinesa para máquinas como esta, escrito para túneis rodoviários, lista os passos de uma chegada a seco. Primeiro, o solo atrás da parede é reforçado e o lençol freático, rebaixado até ficar abaixo da abertura. Antes de a roda romper a parede, a pressão da lama é aliviada até sobrar só ar comum na câmara. A máquina para. Alguém da equipe entra na câmara vazia e verifica se há água escorrendo pela frente. Só se não houver nenhuma é que a roda volta a girar, devagar e com menos empuxo, para o solo não cair em blocos grandes.",
+      "p4": "Não foi divulgado se a obra de Taicang seguiu à risca esses passos, por isso os tempos de cada um, aqui, são do modelo. Agora é esperar. A roda dá uma volta a cada 100 segundos e avança 1 cm por minuto. Por vinte minutos, nada se mexe do lado do poço. Depois, durante meia hora, escorre de vez em quando um pouco de poeira do alto do anel. Lá dentro, a terra cinza estufa. Rachaduras se alastram depressa, e os primeiros pedaços se soltam.",
+      "p5": "Na manhã de 10 de dezembro de 2026, repórteres acompanhavam tudo do poço, um deles de uma plataforma ao lado do anel. Viram a roda girar devagar enquanto a última camada de lama despencava da abertura. Essa queda passa aqui em tempo real. Os torrões do alto chegam ao chão em menos de dois segundos, e o resto desmorona em mais alguns. Da poeira surge a roda, coberta de lama cinza e ainda girando.",
+      "p6": "A roda leva mais uns 80 minutos para atravessar a abertura, bem devagar. Depois, o corpo principal, de 15,8 m, avança para dentro do poço. Segundo as reportagens, isso levaria de 7 a 8 horas. Como não foi divulgado de que jeito ele é movido, o modelo simplesmente o faz deslizar e tira o monte de terra do caminho. Lá embaixo, no poço, a máquina é desmontada. A luz do dia cai sobre uma roda que partiu da ilha de Chongming 955 dias antes. Atrás dela, o túnel espera pelos trilhos."
+    }
+  },
+  "chapters": {
+    "cutterhead": {
+      "speed": "Rotação da roda",
+      "rim": "Velocidade na borda",
+      "diameter": "Diâmetro da roda",
+      "diameterValue": "15,4 m",
+      "tools": "Ferramentas de corte",
+      "toolsValue": "mais de 300",
+      "turn": "Uma volta",
+      "turnValue": "cerca de 33 s"
+    },
+    "pressure": {
+      "setting": "Ajuste a pressão da lama",
+      "water": "Água na frente",
+      "face": "Lama na frente",
+      "state": "Situação da frente",
+      "depth": "Abaixo da superfície",
+      "deepest": "Água no ponto mais fundo",
+      "deepestValue": "cerca de 9 bar (0,9 MPa), a 89 m de profundidade",
+      "fingernail": "Sobre uma unha",
+      "fingernailValue": "quase 9 kg",
+      "rule": "Janela (diretriz alemã)",
+      "ruleValue": "no mínimo 1,05 × água + 1,5 × solo, abaixo de 90% do peso acima"
+    },
+    "push": {
+      "face": "Para segurar a frente",
+      "friction": "Atrito no escudo",
+      "cutting": "Corte",
+      "total": "Empuxo total",
+      "tonnes": "Em peso",
+      "jacks": "Macacos",
+      "jacksValue": "56, em 28 pares",
+      "max": "Capacidade dos macacos",
+      "maxValue": "cerca de 27.000 t (valor divulgado)",
+      "stroke": "Um avanço",
+      "strokeValue": "2 m, cerca de 50 minutos aqui"
+    },
+    "ring": {
+      "pieces": "Montagem do anel",
+      "cycle": "Ciclo de um anel",
+      "size": "Tamanho do anel",
+      "sizeValue": "14,8 m de diâmetro, 2 m de largura",
+      "kind": "Aduelas",
+      "kindValue": "10, a maioria com cerca de 15 t (máquina parecida)",
+      "made": "Anéis previstos",
+      "madeValue": "6.999"
+    },
+    "tail": {
+      "rings": "Anéis montados",
+      "depth": "Abaixo da superfície",
+      "pace": "Avanço",
+      "brushes": "Vedação da cauda",
+      "brushesValue": "3 fileiras de escovas de aço com graxa (máquina parecida)",
+      "gap": "Folga em volta do anel",
+      "gapValue": "cerca de 0,3 m",
+      "grout": "Argamassa",
+      "groutValue": "cerca de 110% da folga (máquina parecida)"
+    },
+    "breakthrough": {
+      "distance": "Até o poço",
+      "speed": "Avanço",
+      "thrust": "Empuxo",
+      "portal": "Anel de chegada",
+      "portalValue": "15,7 m de diâmetro, para uma roda de 15,4 m",
+      "drive": "Percurso total",
+      "driveValue": "13,2 km, sendo 11,3 sob o rio e 1,9 em terra firme",
+      "date": "Rompimento da parede",
+      "dateValue": "10 de dezembro de 2026",
+      "out": "Saída do corpo principal",
+      "outValue": "de 7 a 8 horas"
+    }
+  },
+  "parts": {
+    "cutterhead": "Roda de corte",
+    "cutters": "Ferramentas de corte",
+    "slurryChamber": "Câmara de lama",
+    "airCushion": "Colchão de ar",
+    "mainDrive": "Acionamento principal",
+    "shield": "Escudo",
+    "jacks": "Macacos",
+    "erector": "Eretor",
+    "ring": "Anel",
+    "keySegment": "Aduela-chave",
+    "tailSeal": "Vedação da cauda",
+    "grout": "Argamassa",
+    "slurryPipes": "Tubos de lama",
+    "gantries": "Backup",
+    "river": "Rio",
+    "ground": "Solo",
+    "portal": "Anel de chegada",
+    "shaft": "Poço",
+    "forceArrows": "Forças"
+  }
+}

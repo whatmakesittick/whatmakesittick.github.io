@@ -1,0 +1,295 @@
+{
+  "meta": {
+    "title": "Comment un tunnelier creuse sous un fleuve",
+    "eyebrow": "Tunnelier",
+    "tagline": "Sous le Yangtsé, une roue d’acier haute comme un immeuble de cinq étages racle le sable gorgé d’eau, tandis qu’une boue sous pression retient le fleuve.",
+    "description": "Découvrez en 3D comment un tunnelier creuse sous un fleuve : la roue qui tourne, la boue qui tient le terrain, les anneaux et la percée.",
+    "summary": "Suivez le creusement et la pose d’un anneau à 89 m sous le Yangtsé, accompagnez la machine dans sa longue remontée, puis guettez depuis le puits la chute des derniers pans de terrain.",
+    "socialAlt": "Une énorme roue de coupe couverte de boue franchit un anneau rouge dans la paroi en béton d’un puits à ciel ouvert, et de la terre grise tombe au sol. À côté, le titre « Comment un tunnelier creuse sous un fleuve »"
+  },
+  "stage": {
+    "label": "Modèle interactif de tunnelier",
+    "gauge": "Le tunnelier en direct"
+  },
+  "timeline": {
+    "label": "Distance jusqu’au puits",
+    "phases": "Aller à une étape du parcours",
+    "speed": "Vitesse de lecture",
+    "value": "À {{distance}} du puits",
+    "inShaft": "{{distance}} dans le puits",
+    "during": "À {{distance}} du puits, {{phase}}",
+    "duringInShaft": "{{distance}} dans le puits, {{phase}}",
+    "speedValue": "×{{factor}}",
+    "speedDescribe": "{{factor}} fois la vitesse normale",
+    "speedNormal": "vitesse normale",
+    "phase": {
+      "push": "Creusement",
+      "build": "Pose de l’anneau",
+      "climb": "Longue remontée",
+      "lastMetres": "Derniers mètres",
+      "breakthrough": "Percée",
+      "intoShaft": "Entrée dans le puits"
+    },
+    "jump": {
+      "push": "Aller au creusement",
+      "build": "Aller à la pose de l’anneau",
+      "climb": "Aller à la longue remontée",
+      "lastMetres": "Aller aux derniers mètres",
+      "breakthrough": "Aller à la percée",
+      "intoShaft": "Aller à l’entrée de la machine dans le puits"
+    },
+    "detail": {
+      "push": "les vérins poussent la machine de 2 m en 50 minutes environ, ici 100 fois plus vite",
+      "build": "dix voussoirs en 37 minutes environ, ici jusqu’à 72 fois plus vite, et la clé en temps réel",
+      "climb": "environ 431 jours en 24 secondes : le fleuve, une révision de 41 jours, puis la ville",
+      "lastMetres": "les 20 derniers mètres en près de 14 heures : on relâche la pression de la boue et on contrôle le front",
+      "breakthrough": "le dernier mètre et demi en deux heures et demie environ, et la chute du terrain en temps réel",
+      "intoShaft": "le corps de la machine glisse de 15,8 m dans le puits en sept heures et demie, ici environ 1 100 fois plus vite"
+    },
+    "moment": {
+      "keyIn": "La clé se met en place",
+      "ringClosed": "Anneau fermé",
+      "firstDust": "Premières poussières",
+      "bulge": "Le front se bombe",
+      "cracks": "Fissures",
+      "firstFall": "Premières chutes de terre",
+      "groundGone": "Le terrain cède",
+      "headThrough": "La roue débouche"
+    }
+  },
+  "controls": {
+    "label": "Commandes du modèle",
+    "soil": "Terrain en profondeur",
+    "soilOptions": {
+      "sand": "Sable fin",
+      "silt": "Limon",
+      "clay": "Argile"
+    },
+    "pressureOptions": {
+      "low": "Trop basse",
+      "right": "Bien réglée",
+      "high": "Trop haute"
+    },
+    "framingOptions": {
+      "tail": "Gros plan sur la queue",
+      "long": "Coupe longitudinale",
+      "breakthrough": "Du fond du puits",
+      "shaftTop": "Du haut du puits",
+      "behindHead": "Derrière la roue"
+    },
+    "groups": {
+      "moment": "Aller à un moment",
+      "framing": "Point de vue",
+      "soil": "Terrain en profondeur",
+      "pressure": "Pression de la boue"
+    },
+    "views": {
+      "ground": {
+        "name": "Terrain",
+        "short": "Terrain",
+        "hint": "Afficher le terrain et le fleuve (G)"
+      },
+      "flow": {
+        "name": "Circulation de la boue",
+        "short": "Boue",
+        "hint": "Afficher la circulation de la boue et du mortier (S)"
+      },
+      "forces": {
+        "name": "Forces",
+        "short": "Forces",
+        "hint": "Afficher les forces (F)"
+      },
+      "labels": {
+        "name": "Étiquettes",
+        "short": "Étiquettes",
+        "hint": "Afficher le nom des pièces (L)"
+      }
+    }
+  },
+  "readouts": {
+    "distance": "Jusqu’au puits",
+    "ring": "Anneau",
+    "facePressure": "Boue au front",
+    "waterPressure": "Eau au front",
+    "thrust": "Poussée",
+    "advance": "Avancement",
+    "inShaft": "déjà {{value}} dans le puits",
+    "drained": "Chambre vidée",
+    "pumpedDown": "Nappe rabattue",
+    "faceOpen": "Paroi franchie",
+    "overhaul": "En révision",
+    "stopped": "À l’arrêt",
+    "window": {
+      "low": "Risque d’effondrement",
+      "inside": "Bien soutenu",
+      "high": "Risque de fuite de boue",
+      "released": "Pression relâchée",
+      "open": "Ouvert sur le puits"
+    }
+  },
+  "gauge": {
+    "window": "Plage sûre pour la boue",
+    "windowLabel": "Boue au front : {{face}}, plage sûre de {{min}} à {{max}}"
+  },
+  "units": {
+    "metres": "{{value}} m",
+    "metresFine": "{{value}} m",
+    "kilometres": "{{value}} km",
+    "bar": "{{value}} bar",
+    "meganewtons": "{{value}} MN",
+    "tonnes": "{{value}} t",
+    "mmPerMin": "{{value}} mm/min",
+    "metresPerDay": "{{value}} m par jour",
+    "rpm": "{{value}} tr/min",
+    "kmh": "{{value}} km/h",
+    "minutes": "{{value}} min",
+    "pushedOf": "{{value}} sur {{total}} m creusés",
+    "segmentsOf": "{{count}} sur {{total}} voussoirs",
+    "ringsSince": "{{count}} depuis le point bas"
+  },
+  "sections": {
+    "cutterhead": {
+      "title": "Une roue haute de cinq étages",
+      "p1": "Tout au fond, sous le Yangtsé, tourne une roue d’acier haute comme un immeuble de cinq étages. Elle mesure 15,4 m de diamètre et fait un tour toutes les 33 secondes environ. C’est la <strong>roue de coupe</strong>, la tête d’un tunnelier. Le reste de la machine la suit de près et se glisse dans le trou qu’elle vient de creuser.",
+      "p2": "La machine présentée ici s’inspire de Linghang, qui a creusé un tunnel ferroviaire sous l’estuaire du Yangtsé, près de Shanghai. D’après ses constructeurs, jamais un tunnelier destiné à une ligne à grande vitesse n’avait eu un diamètre aussi grand. Derrière la roue vient le <strong>bouclier</strong>, un tube d’acier qui empêche le terrain de s’écrouler sur les équipes à l’intérieur. À sa suite s’étire le <strong>train suiveur</strong> : une file de remorques qui portent les pompes, l’alimentation électrique et la cabine de pilotage. Au total, la machine pèse environ 4 000 t et mesure de 130 à 150 m de long, selon les sources.",
+      "p3": "La roue ne fore pas, elle racle. Ici, le terrain n’est que sable fin et limon gorgés d’eau, et elle le détache par fines couches. Plus de 300 <strong>outils de coupe</strong> garnissent ses bras. La plupart sont des racleurs, des dents d’acier au tranchant très dur. Quelques molettes, des disques qui roulent, brisent au passage les pierres qu’elles rencontrent.",
+      "p4": "Regardez entre les bras : la roue est ajourée sur près d’un tiers de sa surface. Le terrain détaché passe par ces ouvertures et tombe dans une chambre pleine de boue, juste derrière, d’où des pompes l’évacuent. Sur le pourtour, la roue file à peu près à l’allure d’un piéton, 5 km/h, alors qu’au centre elle bouge à peine. Les outils s’usent quand même. Après plus de 11 km sous le fleuve, tous les outils de Linghang ont été inspectés à la recherche de fissures, puis réparés.",
+      "p5": "Le plan de la roue de Linghang n’a pas été publié : le modèle reprend donc celui d’une machine semblable, qui a creusé sous le même fleuve à Shanghai. D’un côté, une coupe dans le terrain et l’enveloppe d’acier vous laisse voir l’intérieur. La roue tourne à sa vraie vitesse, 1,8 tour par minute (tr/min), mais autour d’elle le temps passe en accéléré. Dans le modèle, creuser 2 m prend environ 50 minutes : ce que vous voyez défile donc à peu près 100 fois plus vite qu’en réalité."
+    },
+    "pressure": {
+      "title": "Retenir un fleuve avec de la boue",
+      "p1": "Au point le plus profond, le bas du tunnel se trouve à 89 m sous la surface du fleuve. L’eau y exerce une pression d’environ 9 bar (0,9 MPa). Un bar, c’est à peu près la pression de l’air qui vous entoure. Ici, c’est neuf fois plus : près de 9 kg sur chaque ongle. Sans rien pour le retenir, un sable aussi détrempé se déverserait dans la machine, et le fleuve suivrait.",
+      "p2": "La machine répond donc en poussant à son tour. La chambre d’abattage, juste derrière la roue, est remplie de <strong>boue</strong> : de l’eau dans laquelle on a délayé une argile très fine. Cette boue est maintenue à une pression légèrement supérieure à celle de l’eau et du terrain qui lui font face. Sur le front de taille, la paroi de terrain que la roue attaque, l’argile dépose une mince pellicule presque étanche, et c’est sur elle que la boue appuie. Des <strong>conduites de boue</strong> amènent la boue fraîche et la renvoient, chargée du terrain creusé, vers une station de traitement en surface qui sépare les deux.",
+      "p3": "Le débit de boue qui entre et celui qui sort ne sont jamais tout à fait égaux. La pression se règle donc avec de l’air. Derrière la chambre d’abattage se trouve une seconde chambre, séparée par une cloison qui ne descend pas jusqu’au fond. Sa partie haute renferme une poche d’air comprimé : la <strong>bulle d’air</strong>. L’air agit comme un ressort : si la boue arrive un peu plus vite ou un peu moins vite, la bulle rétrécit ou grossit, et la pression bouge à peine.",
+      "p4": "La pression doit rester dans une plage bien précise. Si elle est trop basse, l’eau et le sable envahissent la chambre, le front s’effondre et le lit du fleuve s’affaisse au-dessus. Si elle est trop haute, la boue fend le terrain et remonte jusque dans le fleuve. Les recommandations allemandes sur le creusement des tunnels fixent la limite basse de cette plage à 1,05 fois la pression de l’eau plus 1,5 fois la poussée des terres. La limite haute doit rester sous 90 % du poids de tout ce qui se trouve au-dessus du tunnel.",
+      "p5": "Déplacez le curseur ou choisissez un réglage, et observez le front et le lit du fleuve. Le risque est bien réel : sous des rivières, des fronts ont déjà cédé. Une nuit de 1997, sous la Vieille Meuse, aux Pays-Bas, la pression a brusquement chuté dans la chambre d’un tunnelier. Le front a lâché et de la boue s’est échappée dans la rivière. Elle a laissé dans le lit un creux d’environ 6 m de large et 2 m de profondeur, et le chantier est resté à l’arrêt pendant quatre semaines. L’équipe n’avait pourtant pas réglé la pression trop bas : le rapport met en cause un point faible du terrain.",
+      "p6": "La plage affichée ici est propre au modèle : elle est calculée pour un terrain simplifié en trois couches horizontales. Au point le plus profond, elle fixe la boue à 10,1 bar au milieu du front et à environ 10,9 bar en bas. Les 10,2 bar de pression d’eau et de terrain annoncés pour Linghang se situent entre les deux. Les boutons de terrain ne modifient que la couche la plus profonde. La tendance, elle, est bien réelle : un limon ou un sable meuble demande plus de soutien qu’une argile raide. La pression d’eau affichée est elle aussi celle du milieu du front, d’où environ 8 bar, et non 9."
+    },
+    "push": {
+      "title": "Pas de roues, rien que des vérins",
+      "p1": "Cette machine pèse environ 4 000 t, et elle n’a ni roues ni chenilles. Elle avance en prenant appui sur le tunnel qu’elle vient de construire. Tout autour, à l’intérieur du bouclier, sont disposés 56 <strong>vérins</strong> hydrauliques, répartis en 28 paires. Leurs patins appuient sur le dernier <strong>anneau</strong> de béton. À mesure que leurs tiges s’allongent, toute la machine glisse vers l’avant.",
+      "p2": "À chaque cycle, la machine avance de 2 m, la largeur d’un anneau : c’est la course des vérins. Elle progresse tout doucement : 40 mm par minute, à peu près la largeur d’un pouce toutes les trente secondes. Il lui faut environ 50 minutes pour gagner ces 2 m. Puis les vérins s’arrêtent, la roue aussi, et l’on pose l’anneau suivant.",
+      "p3": "À quoi sert toute cette poussée ? Suivez les flèches des <strong>forces</strong>. Pour l’essentiel, elle ne fait que tenir le front. La boue appuie sur une surface de 186 m², à peu près un demi-terrain de basket. Elle pousse tout aussi fort sur la machine, vers l’arrière, et les vérins doivent tenir bon. Au point le plus profond, cela fait environ 189 MN. Un méganewton (MN), c’est à peu près le poids de 100 t.",
+      "p4": "À côté, tout le reste paraît petit. Le terrain serre les 15,8 m d’acier du bouclier et frotte contre lui pendant qu’il glisse : environ 27 MN ici. La coupe ajoute à peu près 6 MN. Au total, environ 222 MN : le poids de quelque 22 600 t, plus de cinq fois celui de la machine. Les vérins peuvent fournir jusqu’à 266 MN environ, soit à peu près 27 000 t d’après les chiffres publiés. Cette poussée en utilise donc 83 %.",
+      "p5": "Le frottement et la coupe sont des estimations du modèle, tout comme la force sur le front, puisqu’elle découle de la pression de boue qu’il calcule. Ce sont aussi les vérins qui dirigent la machine : en poussant plus fort d’un côté, on la fait tourner un peu. Le vrai tunnel monte et descend en pente douce. Sur une ligne de ce genre, la pente ne dépasse généralement pas 2 m pour 100 m. Le modèle monte lui aussi, mais sans incliner la machine."
+    },
+    "ring": {
+      "title": "Un anneau tous les 2 mètres",
+      "p1": "La machine ne laisse jamais derrière elle un trou à nu. Tous les 2 m, elle s’arrête et monte un anneau de béton complet, à l’intérieur même de sa queue. Chaque anneau mesure 14,8 m de diamètre, et les vérins s’appuient dessus pour gagner les 2 m suivants. L’usine ouverte pour le tunnel de Linghang devait en couler 6 999.",
+      "p2": "Un anneau se compose de dix pièces courbes, les <strong>voussoirs</strong>. Le modèle emprunte leur épaisseur, 0,65 m, à une machine semblable passée sous le même fleuve. Chacun des neuf grands voussoirs pèse donc environ 15 t, autant que dix petites voitures. L’<strong>érecteur</strong>, un bras tournant muni d’une ventouse, saisit un voussoir, le fait pivoter jusqu’à sa place et le pose.",
+      "p3": "La machine ne relâche jamais son appui, car la boue, devant, la repousse sans cesse. Seuls les vérins placés face au prochain emplacement se rétractent. Le voussoir se met en place, ils viennent s’y appuyer, et alors seulement les suivants se retirent. Puis l’équipe boulonne le voussoir à ses voisins et à l’anneau précédent.",
+      "p4": "Le dernier est le <strong>voussoir de clé</strong>, étroit et taillé en coin, comme la clé d’une voûte. Impossible de le faire pivoter depuis le côté : la place manque. On le glisse donc dans l’axe du tunnel, entre ses deux voisins, et il verrouille l’anneau. Dans le modèle, il parcourt 1 m en 10 secondes environ, en temps réel.",
+      "p5": "Le reste de la pose défile environ 70 fois plus vite. Dans le modèle, monter un anneau prend environ 37 minutes : un cycle complet, creusement et pose, dure donc à peu près 87 minutes. Lors de sa meilleure journée, Linghang a avancé de 28 m, soit 14 anneaux, à peu près un toutes les 100 minutes, arrêts compris. Certaines grosses machines gagnent du temps en posant l’anneau sans cesser d’avancer, et d’après les sources publiées, Linghang dispose aussi d’un tel système. Le modèle s’en tient à la méthode la plus simple : on s’arrête, puis on pose. Le découpage des anneaux de Linghang n’a pas été publié : le nombre, la taille et l’ordre de pose des voussoirs viennent ici de machines semblables."
+    },
+    "tail": {
+      "title": "Combler le vide, puis la longue remontée",
+      "p1": "La roue creuse un trou de 15,4 m de diamètre, mais l’anneau ne mesure que 14,8 m. Il reste donc un vide d’environ 0,3 m tout autour. À l’arrière du bouclier, le <strong>joint de queue</strong> ferme l’espace entre l’acier et l’anneau. Ce sont des rangées de brosses en fil d’acier, bourrées de graisse, qui empêchent l’eau, le sable et le mortier d’entrer dans la machine pendant qu’elle avance.",
+      "p2": "Dès qu’un anneau sort de la queue, on injecte derrière lui du <strong>mortier</strong>, un mélange très fluide à base de ciment, qui remplit le vide. Sur une machine semblable, sous le même fleuve, on en injecte environ un dixième de plus que le volume du vide. Il durcit peu après, et l’anneau se retrouve calé dans le terrain sur tout son pourtour.",
+      "p3": "Et maintenant, laissez filer la machine. Les anneaux sortent de la queue l’un après l’autre : environ 431 jours défilent en 24 secondes. Sous le fleuve, la machine a tenu une cadence moyenne de 13,8 m par jour. Choisissez la coupe longitudinale pour voir le fleuve glisser au-dessus d’elle.",
+      "p4": "Le 30 juillet 2026, à 11,3 km de son point de départ sur l’île de Chongming, la machine a atteint un puits creusé près de la rive. Pendant 41 jours, les équipes et les ingénieurs du fabricant ont contrôlé ses dix grands systèmes, réparé ses outils et remplacé les brosses du joint de queue. Puis elle est repartie pour la dernière portion, longue de 1,9 km, sous les rues et un parc de Taicang, à environ 20 m par jour.",
+      "p5": "Plus elle remonte, moins elle a d’eau et de terrain au-dessus d’elle. L’équipe abaisse donc la pression de la boue, et la poussée diminue avec elle. À la fin, la pression n’est plus que d’environ 2,8 bar, et la poussée d’environ 65 MN. Le trajet, lui aussi, est raccourci. L’emplacement du point le plus profond n’a pas été publié : le modèle le place à 6 km de l’arrivée et remonte de là en une seule longue pente. D’où un compteur d’anneaux qui s’arrête vers 3 000. Le vrai tunnel en a demandé plus du double."
+    },
+    "breakthrough": {
+      "title": "Percer la paroi, retrouver le jour",
+      "p1": "À vingt mètres du but, la machine ralentit. Devant elle, le dernier puits, à Taicang, 1,9 km après celui de la rive : une fosse de béton à ciel ouvert, grande à peu près comme un terrain de basket. Dans sa paroi l’attend la <strong>virole de sortie</strong>, un anneau d’acier rouge brique de 15,7 m de diamètre. La roue mesure 15,4 m. Après 13,2 km sous terre, il lui reste 15 cm de marge de chaque côté.",
+      "p2": "Beaucoup de gros tunneliers qui creusent sous la nappe phréatique n’arrivent pas dans une fosse à sec. On remplit d’abord leur puits d’eau, ou l’on boulonne contre la paroi un manchon d’acier étanche, pour que la pression soit la même des deux côtés. Sinon, à l’instant où la roue perce, l’eau et le sable peuvent s’engouffrer autour de la machine et emporter le terrain qui entoure les derniers anneaux posés. À Taicang, le puits était sec et à ciel ouvert.",
+      "p3": "Un projet de norme chinoise pour ce type de machine, rédigé pour les tunnels routiers, détaille les étapes d’une arrivée à sec. On renforce le terrain derrière la paroi, et on pompe l’eau qu’il contient pour rabattre la nappe sous l’ouverture. Avant que la roue ne perce, on relâche la pression de la boue jusqu’à ce que la chambre ne contienne plus que de l’air à la pression atmosphérique. La machine s’arrête. Un ouvrier entre dans la chambre vidée et vérifie que l’eau ne ruisselle pas sur le front. La roue ne redémarre que si le front est sec, et elle repart lentement, avec moins de poussée, pour que le terrain ne tombe pas par gros blocs.",
+      "p4": "Les sources publiées ne disent pas si Taicang a suivi exactement ces étapes : leur minutage, ici, est celui du modèle. Commence alors l’attente. La roue fait un tour toutes les 100 secondes et avance d’un centimètre par minute. Pendant vingt minutes, rien ne bouge côté puits. Puis, une demi-heure durant, de la poussière ruisselle par à-coups du haut de la virole. À l’intérieur, le terrain gris se bombe vers le puits. Des fissures le zèbrent en un éclair, et des morceaux commencent à tomber.",
+      "p5": "Le matin du 10 décembre 2026, des journalistes suivaient la scène depuis le puits, l’un d’eux sur une plateforme à côté de la virole. Ils ont vu la roue tourner lentement pendant que la dernière couche de boue se détachait de l’ouverture. Ici, cette chute se joue en temps réel. Les blocs du haut touchent le sol en moins de deux secondes, et le reste s’effondre en quelques secondes de plus. Du nuage de poussière surgit la roue, qui tourne encore, couverte d’une croûte de boue grise.",
+      "p6": "Il faut encore environ 80 minutes à la roue pour franchir lentement l’ouverture. Puis le corps principal, long de 15,8 m, sort à son tour dans le puits : d’après la presse, la manœuvre devait prendre 7 à 8 heures. La méthode n’a pas été rendue publique : le modèle se contente de faire glisser la machine, puis dégage le tas de terre. Au fond du puits, la machine est démontée. La lumière du jour tombe sur une roue partie de l’île de Chongming 955 jours plus tôt. Derrière elle, le tunnel attend ses rails."
+    }
+  },
+  "chapters": {
+    "cutterhead": {
+      "speed": "Vitesse de la roue",
+      "rim": "Vitesse en périphérie",
+      "diameter": "Diamètre de la roue",
+      "diameterValue": "15,4 m",
+      "tools": "Outils de coupe",
+      "toolsValue": "plus de 300",
+      "turn": "Un tour",
+      "turnValue": "environ 33 s"
+    },
+    "pressure": {
+      "setting": "Régler la pression de la boue",
+      "water": "Eau au front",
+      "face": "Boue au front",
+      "state": "Le front",
+      "depth": "Sous la surface",
+      "deepest": "Eau au point bas",
+      "deepestValue": "environ 9 bar (0,9 MPa), à 89 m",
+      "fingernail": "Sur un ongle",
+      "fingernailValue": "près de 9 kg",
+      "rule": "Recommandation allemande",
+      "ruleValue": "au moins 1,05 × eau + 1,5 × terrain, et moins de 90 % du poids au-dessus"
+    },
+    "push": {
+      "face": "Tenue du front",
+      "friction": "Frottement du bouclier",
+      "cutting": "Coupe",
+      "total": "Poussée totale",
+      "tonnes": "Équivalent en poids",
+      "jacks": "Vérins",
+      "jacksValue": "56, soit 28 paires",
+      "max": "Poussée maximale",
+      "maxValue": "environ 27 000 t (chiffre publié)",
+      "stroke": "Course des vérins",
+      "strokeValue": "2 m, environ 50 minutes ici"
+    },
+    "ring": {
+      "pieces": "Pose de l’anneau",
+      "cycle": "Cycle d’un anneau",
+      "size": "Taille de l’anneau",
+      "sizeValue": "14,8 m de diamètre, 2 m de large",
+      "kind": "Voussoirs",
+      "kindValue": "10, la plupart d’environ 15 t (machine semblable)",
+      "made": "Anneaux prévus",
+      "madeValue": "6 999"
+    },
+    "tail": {
+      "rings": "Anneaux posés",
+      "depth": "Sous la surface",
+      "pace": "Avancement",
+      "brushes": "Joint de queue",
+      "brushesValue": "3 rangées de brosses métalliques graissées (machine semblable)",
+      "gap": "Vide annulaire",
+      "gapValue": "environ 0,3 m",
+      "grout": "Mortier",
+      "groutValue": "environ 110 % du vide (machine semblable)"
+    },
+    "breakthrough": {
+      "distance": "Jusqu’au puits",
+      "speed": "Avancement",
+      "thrust": "Poussée",
+      "portal": "Virole de sortie",
+      "portalValue": "15,7 m de diamètre, pour une roue de 15,4 m",
+      "drive": "Tout le parcours",
+      "driveValue": "13,2 km, dont 11,3 sous le fleuve et 1,9 sous la terre ferme",
+      "date": "Percée",
+      "dateValue": "10 décembre 2026",
+      "out": "Sortie dans le puits",
+      "outValue": "7 à 8 heures"
+    }
+  },
+  "parts": {
+    "cutterhead": "Roue de coupe",
+    "cutters": "Outils de coupe",
+    "slurryChamber": "Chambre d’abattage",
+    "airCushion": "Bulle d’air",
+    "mainDrive": "Moteurs de la roue",
+    "shield": "Bouclier",
+    "jacks": "Vérins",
+    "erector": "Érecteur",
+    "ring": "Anneau",
+    "keySegment": "Voussoir de clé",
+    "tailSeal": "Joint de queue",
+    "grout": "Mortier",
+    "slurryPipes": "Conduites de boue",
+    "gantries": "Train suiveur",
+    "river": "Fleuve",
+    "ground": "Terrain",
+    "portal": "Virole de sortie",
+    "shaft": "Puits",
+    "forceArrows": "Forces"
+  }
+}
