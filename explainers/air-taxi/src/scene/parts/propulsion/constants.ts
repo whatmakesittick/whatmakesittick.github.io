@@ -80,7 +80,7 @@ export const TAIL_SHAPE = {
 } as const;
 
 export const NACELLE = {
-  peak: 0.262,
+  peak: 0.285,
   peakAt: -0.3,
   waist: 0.228,
   waistAt: -1.0,
