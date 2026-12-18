@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Point } from '../../../ids';
 import { GEAR_SEGMENTS, insideFuselage, insideVTail, insideWing } from '../../../model/layout';
 import { labelPoints } from './anchors';
-import { MAIN_SPAT } from './gear';
+import { MAIN_SPAT } from './places';
 import { bodySection } from './shape';
 
 const SURFACE_GAP_M = 0.02;

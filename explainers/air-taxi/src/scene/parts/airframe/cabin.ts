@@ -11,16 +11,10 @@ import {
 import type { BufferGeometry } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import type { Point } from '../../../ids';
+import { CABIN_SHIFT_M, HEADREST, SEATS } from './places';
 import { bodySection } from './shape';
 import { merged, placed, tinted } from './tint';
 
-const SEATS: readonly Point[] = [
-  [1.8, 0, -0.28],
-  [0.95, 0, -0.3],
-  [0.95, 0, 0.3],
-  [0.05, 0, -0.3],
-  [0.05, 0, 0.3],
-];
 const BACK_LEAN_RAD = 0.24;
 const COLORS = {
   fabric: '#4f555d',
@@ -36,7 +30,6 @@ const COLORS = {
   probe: '#2a2d31',
 } as const;
 const PILOT_Z = -0.28;
-const CABIN_SHIFT_M = -0.25;
 const LIMBS: readonly (readonly [Point, Point, number])[] = [
   [[1.66, -0.22, 0], [1.56, 0.16, 0], 0.15],
   [[1.7, -0.24, -0.1], [2.08, -0.2, -0.1], 0.075],
@@ -69,7 +62,12 @@ function seat([x, , z]: Point): BufferGeometry[] {
   return [
     box([0.46, 0.1, 0.46], [x, -0.36, z], COLORS.fabric),
     box([0.1, 0.66, 0.46], [x - 0.27, 0.0, z], COLORS.fabric, BACK_LEAN_RAD),
-    box([0.08, 0.15, 0.28], [x - 0.36, 0.4, z], COLORS.fabric, BACK_LEAN_RAD),
+    box(
+      [0.08, HEADREST.height, 0.28],
+      [x - HEADREST.back, HEADREST.y, z],
+      COLORS.fabric,
+      BACK_LEAN_RAD,
+    ),
     box([0.34, 0.2, 0.34], [x - 0.02, -0.5, z], COLORS.shell),
   ];
 }

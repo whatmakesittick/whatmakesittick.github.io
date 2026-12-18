@@ -11,7 +11,6 @@ import {
   TAIL_POD,
   TIP_POD,
   V_TAIL,
-  WHEEL_RADIUS_M,
   WING,
   wingChordY,
 } from '../model/layout';
@@ -19,6 +18,12 @@ import type { PodSpec } from '../model/layout';
 import { DRIVE_ARM, DRIVE_ARM_SIDE_OFFSET_M, linkagePose } from '../model/linkage';
 import type { LinkagePose } from '../model/linkage';
 import { PROPELLER_RADIUS_M } from '../model/scale';
+import {
+  CABIN_WINDOW,
+  MAIN_WHEEL_SIDE,
+  PASSENGER_HEADREST,
+  PILOT_HEADREST,
+} from './parts/airframe/places';
 
 export type AircraftLabelId = Exclude<PartId, 'liftArrows' | 'airflow' | 'vertiport'>;
 
@@ -43,12 +48,8 @@ const STATIONS_BY_SIDE: Readonly<Record<PodKind, Readonly<Record<Side, StationId
 const STOPPED_INBOARD = STATIONS_BY_SIDE.inboard[LEFT];
 const STOPPED_TAIL = STATIONS_BY_SIDE.tail[RIGHT];
 
-const CABIN_SIDE: Point = [1.0, 0.25, 0.69];
-const PILOT_SEAT: Point = [1.55, 0.35, -0.28];
-const PASSENGER_SEATS: Point = [0.7, 0.35, 0.3];
 const WING_LABEL_Z = 3.6;
 const TAIL_LABEL_Z = 1.3;
-const GEAR_WHEEL: Point = [-0.55, GROUND_Y + WHEEL_RADIUS_M, 1.12];
 const NACELLE_LABEL_X = 1.6;
 const TIP_POD_BODY_M = 0.6;
 const TAIL_POD_BODY_M = -0.3;
@@ -188,9 +189,9 @@ const NACELLE_NOSE_SIDE: Point = [
 ];
 
 export const PLACES: Readonly<Record<AircraftLabelId, Place>> = {
-  cabin: fixed(CABIN_SIDE),
-  pilotSeat: onLeft(PILOT_SEAT),
-  seats: fixed(PASSENGER_SEATS),
+  cabin: fixed(CABIN_WINDOW),
+  pilotSeat: onLeft(PILOT_HEADREST),
+  seats: fixed(PASSENGER_HEADREST),
   wing: fixed(wingTop(WING_LABEL_Z)),
   vTail: farSide(tailMiddle(TAIL_LABEL_Z)),
   wingtipPod: alongPod('tip', TIP_POD_BODY_M, TIP_POD.radius + SKIN_GAP_M),
@@ -204,7 +205,7 @@ export const PLACES: Readonly<Record<AircraftLabelId, Place>> = {
   stoppedTail,
   motor,
   battery: fixed(packMiddle()),
-  gear: fixed(GEAR_WHEEL),
+  gear: fixed(MAIN_WHEEL_SIDE),
   downwash,
 };
 

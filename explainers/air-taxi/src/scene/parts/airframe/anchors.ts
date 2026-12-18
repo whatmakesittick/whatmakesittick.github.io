@@ -2,14 +2,13 @@ import { toRadians } from '@core/math';
 import type { PartId, Point } from '../../../ids';
 import { BATTERY_PACKS, GEAR_SEGMENTS, V_TAIL } from '../../../model/layout';
 import { tailPoint, wingStation, wingSurfaceY } from './foil';
-import { MAIN_SPAT } from './gear';
+import { MAIN_SPAT, SPAT_LIFT_M } from './places';
 import { bodyPoint } from './shape';
 
 const CLEARANCE_M = 0.06;
 const CABIN = { x: 1.0, around: 0.45 } as const;
 const WING_SPAN_M = 3.6;
 const TAIL = { span: 1.4, around: 0.734 } as const;
-const SPAT_LIFT_M = 0.05;
 const RIGHT = 1;
 
 function cabinPoint(): Point {

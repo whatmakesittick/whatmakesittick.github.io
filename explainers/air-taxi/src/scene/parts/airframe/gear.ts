@@ -7,13 +7,13 @@ import { runNow } from '@core/scene/pacing';
 import { chordAround, halfThickness } from './foil';
 import { surfaceGeometry } from './surface';
 import type { SurfaceSpec } from './surface';
+import { MAIN_SPAT, SPAT_LIFT_M } from './places';
 import { merged, placed, tinted } from './tint';
 
 const TYRE_TUBE_M = 0.055;
+const TAIL_STRETCH = 1.7;
 const HUB = { radius: 0.09, width: 0.075 } as const;
-export const MAIN_SPAT: Point = [0.25, 0.145, 0.078];
 const NOSE_SPAT: Point = [0.22, 0.125, 0.07];
-const SPAT_LIFT_M = 0.05;
 const STRUT = {
   rows: 3,
   columns: 24,
@@ -62,9 +62,15 @@ function strut(
   return tinted(runNow(surfaceGeometry(strutSpec(from, to, chords))), color);
 }
 
-function ellipsoid(centre: Point, [x, y, z]: Point, color: string): BufferGeometry {
+function teardrop(centre: Point, [x, y, z]: Point, color: string): BufferGeometry {
   const geometry = new SphereGeometry(1, 28, 16);
+  const positions = geometry.getAttribute('position');
+  for (let i = 0; i < positions.count; i += 1) {
+    const along = positions.getX(i);
+    if (along < 0) positions.setX(i, along * TAIL_STRETCH);
+  }
   geometry.scale(x, y, z);
+  geometry.computeVertexNormals();
   return tinted(placed(geometry, centre), color);
 }
 
@@ -77,7 +83,7 @@ function wheel(axle: Point, spat: string, size: Point): BufferGeometry[] {
       COLORS.tyre,
     ),
     tinted(placed(hub, axle), COLORS.hub),
-    ellipsoid([axle[0], axle[1] + SPAT_LIFT_M, axle[2]], size, spat),
+    teardrop([axle[0], axle[1] + SPAT_LIFT_M, axle[2]], size, spat),
   ];
 }
 
