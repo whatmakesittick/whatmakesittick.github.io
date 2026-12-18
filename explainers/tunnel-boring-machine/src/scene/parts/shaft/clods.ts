@@ -8,7 +8,7 @@ import type { Cell } from './plug';
 export const CLOD_KIND = { slab: 0, chunk: 1, crumb: 2 } as const;
 export type ClodKind = (typeof CLOD_KIND)[keyof typeof CLOD_KIND];
 
-export const HEAP = { halfWidth: 4.4, out: 5.4, height: 2.5 } as const;
+export const HEAP = { halfWidth: 4, out: 5, crest: 0.7, height: 2.5 } as const;
 const FACE_Z = -PORTAL.plugRecess + 0.12;
 const SETTLE_S = 0.45;
 const CHUNKS_PER_CELL = 3;
@@ -45,13 +45,17 @@ export interface HeapState {
   height: number;
 }
 
+export function heapReach(x: number, z: number): number {
+  const along = Math.max(0, z - HEAP.crest) / (HEAP.out - HEAP.crest);
+  return Math.hypot(x / HEAP.halfWidth, along);
+}
+
 export function heapShape(x: number, z: number): number {
-  const across = Math.max(0, 1 - (x / HEAP.halfWidth) ** 2) ** 0.7;
-  const out = z < 0 ? 1 : Math.max(0, 1 - z / HEAP.out) ** 1.15;
+  const dome = Math.max(0, 1 - heapReach(x, z) ** 2.4) ** 0.62;
   const lumps =
-    0.2 * Math.sin(x * 2.3 + z * 1.7) * Math.sin(z * 3.1 - x * 1.1) +
-    0.12 * Math.sin(x * 5.3 - z * 4.1) * Math.sin(z * 6.2 + x * 2.9);
-  return Math.max(0, HEAP.height * across * out * (1 + lumps));
+    0.07 * Math.sin(x * 2.3 + z * 1.7) * Math.sin(z * 3.1 - x * 1.1) +
+    0.05 * Math.sin(x * 5.3 - z * 4.1) * Math.sin(z * 6.2 + x * 2.9);
+  return HEAP.height * dome * (0.88 + lumps * smooth(0.1, 0.6, dome));
 }
 
 export function heapScale(fraction: number): HeapState {
@@ -185,7 +189,7 @@ function pieceOf(cell: Cell, k: number, kind: ClodKind): Clod {
     roll: (hash(seed + 9) - 0.5) * 6,
     yaw: hash(seed + 10) * 6,
     slide: (chunk ? 0.4 : 0.8) + (chunk ? 1.2 : 2.6) * hash(seed + 11),
-    rest: base * 0.3,
+    rest: base * (chunk ? 0.1 : -0.15),
   });
 }
 

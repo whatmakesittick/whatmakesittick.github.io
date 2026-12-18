@@ -16,7 +16,16 @@ import type { AssemblyState } from '../../../ids';
 import { THEME } from '../../../theme';
 import { instancedOf, meshOf, owned } from '../context';
 import type { PartContext } from '../context';
-import { CLOD_KIND, HEAP, clearedAt, clodPose, heapScale, heapShape, heapTop } from './clods';
+import {
+  CLOD_KIND,
+  HEAP,
+  clearedAt,
+  clodPose,
+  heapReach,
+  heapScale,
+  heapShape,
+  heapTop,
+} from './clods';
 import type { Clod, ClodKind, HeapState } from './clods';
 import { hash, metreUv, rgb, shade, smooth, tint } from './geometry';
 import type { Rgb } from './geometry';
@@ -25,6 +34,9 @@ import { FLOOR } from './pieces';
 
 const HEAP_CHUNKS = 34;
 const HEAP_CRUMBS = 70;
+const HEAP_LIFT = 0.02;
+const STAIN = 0.1;
+const OFF_HEAP_SHRINK = 0.5;
 const HEAP_SHADOW = { width: 12.5, depth: 9, opacity: 0.6 } as const;
 const HEAD_SHADOW = { width: 15, wallHeight: 9, opacity: 0.55, from: 0.8, full: -3 } as const;
 const DETAIL: Record<ClodKind, number> = { 0: 2, 1: 1, 2: 0 };
@@ -52,25 +64,29 @@ function clodGeometry(detail: number, faceTone: boolean): BufferGeometry {
   geometry.computeVertexNormals();
   const face = rgb(THEME.strengthened, 1.05);
   return tint(geometry, (p) => {
-    const tone = 0.8 + 0.35 * hash(p.x * 13 + p.y * 7 + p.z * 3);
-    return faceTone && p.z > 0.3 ? shade(face, 0.85 + 0.15 * tone) : wetColour(tone);
+    const tone = hash(p.x * 13 + p.y * 7 + p.z * 3);
+    return faceTone && p.z > 0.3 ? shade(face, 0.62 + 0.14 * tone) : wetColour(0.5 + 0.32 * tone);
   });
 }
 
 function heapGeometry(): BufferGeometry {
   const width = HEAP.halfWidth * 2 + 1.4;
   const depth = HEAP.out + 2.2;
-  const geometry = new PlaneGeometry(width, depth, 44, 30).rotateX(-Math.PI / 2);
+  const geometry = new PlaneGeometry(width, depth, 64, 44).rotateX(-Math.PI / 2);
   geometry.translate(0, 0, depth / 2 - 1.2);
   const position = geometry.attributes.position;
   for (let i = 0; i < position.count; i++) {
     const [x, z] = [position.getX(i), position.getZ(i)];
-    const grain = 0.09 * hash(Math.round(x * 4) * 3.1 + Math.round(z * 4) * 7.7);
-    position.setY(i, heapShape(x, z) - 0.08 + grain);
+    const rise = heapShape(x, z);
+    const grain = 0.08 * hash(Math.round(x * 4) * 3.1 + Math.round(z * 4) * 7.7);
+    const skirt = heapReach(x, z) < 1 + STAIN ? 0 : -0.5;
+    position.setY(i, rise > 0 ? rise + grain * smooth(0, 0.4, rise) : skirt);
   }
   geometry.computeVertexNormals();
   const tinted = tint(geometry, (p) =>
-    wetColour(0.78 + 0.3 * smooth(0, 1.8, p.y) + 0.22 * hash(p.x * 5 + p.z * 11)),
+    p.y < 0.01
+      ? wetColour(0.24)
+      : wetColour(0.3 + 0.4 * smooth(0, HEAP.height, p.y) + 0.12 * hash(p.x * 5 + p.z * 11)),
   );
   return metreUv(tinted, 3);
 }
@@ -122,10 +138,10 @@ interface Resting {
 function restingRocks(count: number, seed: number, big: boolean): Resting[] {
   return Array.from({ length: count }, (_, i) => {
     const k = seed + i * 7;
-    const spread = big ? 1 : 1.5;
+    const spread = big ? 0.85 : 1.15;
     return {
       x: (hash(k + 1) - 0.5) * 2 * HEAP.halfWidth * spread,
-      z: (HEAP.out * spread * hash(k + 2) ** 1.2 - 0.2) * 1.05,
+      z: HEAP.out * spread * hash(k + 2) ** (big ? 1.8 : 1.2),
       size: big ? 0.45 + 0.9 * hash(k + 3) ** 1.5 : 0.1 + 0.28 * hash(k + 3) ** 2,
       threshold: 0.1 + 0.85 * hash(k + 4),
       flat: big ? 0.45 + 0.4 * hash(k + 5) : 0.8,
@@ -161,7 +177,7 @@ export function buildDebris(
     return mesh;
   });
   const heap = meshOf(context, heapGeometry(), materials.wet);
-  heap.position.y = FLOOR;
+  heap.position.y = FLOOR + HEAP_LIFT;
   const shadow = shadowDecal(
     context,
     materials.softTexture,
@@ -197,7 +213,10 @@ export function buildDebris(
     const since = s - clod.release;
     if (since < 0 || keep < 0.01) return place(mesh, clod.kind, [0, 0, 0], [0, 0, 0], [0, 0, 0]);
     const pose = clodPose(clod, since, heapNow);
-    const size = clod.size.map((v) => v * keep) as [number, number, number];
+    const off = pose.landed
+      ? 1 - OFF_HEAP_SHRINK * smooth(0.95, 1.3, heapReach(pose.x, pose.z))
+      : 1;
+    const size = clod.size.map((v) => v * keep * off) as [number, number, number];
     place(
       mesh,
       clod.kind,

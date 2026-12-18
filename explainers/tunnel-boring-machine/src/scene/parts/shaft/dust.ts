@@ -19,41 +19,48 @@ const POUR_STREAMS = 16;
 const POUR_PER_STREAM = 34;
 const TRAIL_CRUMBS = 12;
 const MAX_POINT_PX = 64;
+const TRICKLE_GRAINS = 56;
+const RIM_Z = -0.06;
+const DUST_HEX = '#e2d5bb';
 
 const VERTEX = `
 #include <common>
 #include <clipping_planes_pars_vertex>
-uniform float uPhase; uniform float uScale; uniform float uFloor;
-attribute vec3 aVelocity; attribute vec4 aTime; attribute vec4 aLook;
-varying float vAlpha; varying float vLight;
+uniform float uPhase, uScale, uFloor;
+attribute vec3 aVelocity; attribute vec4 aTime, aLook;
+varying float vAlpha, vLight, vMix, vStretch;
 void main() {
   float age = uPhase - aTime.x;
   if (aTime.z > 0.0) age = uPhase > aTime.w || age < 0.0 ? -1.0 : mod(age, aTime.z);
   float t = max(age, 0.0);
   vec3 p = position + aVelocity * t;
   p.y -= 4.905 * aLook.z * t * t;
-  p.y = max(p.y, uFloor + aLook.x * 0.35);
+  float lip = (p.z < 0.15 ? -sqrt(max(${(OPENING ** 2).toFixed(2)} - p.x * p.x, 0.0)) : uFloor) + aLook.x * 0.35;
+  vStretch = p.y > lip ? min(aLook.z * t * 0.5, 0.8) : 0.0;
+  p.y = max(p.y, lip);
   float alive = step(0.0, age) * step(age, aTime.y);
   vAlpha = alive * (1.0 - smoothstep(0.75 * aTime.y, aTime.y, t));
-  vLight = 0.75 + 0.35 * smoothstep(-8.5, 8.0, p.y) + 0.25 * aLook.w;
+  vLight = 0.75 + 0.35 * smoothstep(-8.5, 8.0, p.y);
+  vMix = aLook.w;
   vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mvPosition;
-  gl_PointSize = alive > 0.0 ? min(aLook.x * uScale / -mvPosition.z, ${MAX_POINT_PX.toFixed(1)}) : 0.0;
+  gl_PointSize = alive * min(aLook.x * (1.0 + 3.0 * vStretch) * uScale / -mvPosition.z, ${MAX_POINT_PX}.0);
   #include <clipping_planes_vertex>
 }`;
 
 const FRAGMENT = `
 #include <common>
 #include <clipping_planes_pars_fragment>
-uniform vec3 uCrumbColor;
-varying float vAlpha; varying float vLight;
+uniform vec3 uCrumbColor, uDustColor;
+varying float vAlpha, vLight, vMix, vStretch;
 void main() {
   #include <clipping_planes_fragment>
   vec2 c = gl_PointCoord - 0.5;
+  c.x *= 1.0 + 3.0 * vStretch;
   float d = length(c) * 2.0;
   if (d > 1.0 || vAlpha <= 0.002) discard;
-  float shade = 1.0 - 0.35 * smoothstep(-0.4, 0.5, c.y);
-  gl_FragColor = vec4(uCrumbColor * vLight * shade, vAlpha * (1.0 - smoothstep(0.7, 1.0, d)));
+  vec3 tone = mix(uCrumbColor, uDustColor, vMix) * vLight * (1.0 - 0.35 * smoothstep(-0.4, 0.5, c.y));
+  gl_FragColor = vec4(tone, vAlpha * (1.0 - smoothstep(0.7, 1.0, d)));
   #include <colorspace_fragment>
 }`;
 
@@ -70,22 +77,26 @@ class Emitter {
   }
 }
 
+export const TRICKLE_END = MOMENTS.firstFall;
+export const TRICKLES = Array.from({ length: 10 }, (_, i) => {
+  const x = (i / 9 - 0.5) * 10 + (hash(i + 10) - 0.5) * 0.8;
+  const y = Math.sqrt(OPENING ** 2 - x * x) - 0.15;
+  return { x, y, start: MOMENTS.firstDust + 9 * hash(i + 30) ** 1.5 };
+});
+
 function faceRain(emitter: Emitter): void {
-  for (let stream = 0; stream < 14; stream++) {
-    const x = (hash(stream + 10) - 0.5) * 10;
-    const y = Math.sqrt(OPENING ** 2 - x * x) - 0.2 - 1.5 * hash(stream + 20);
-    const start = MOMENTS.firstDust + 12 * hash(stream + 30) ** 1.5;
-    const period = Math.sqrt((2 * (y - FLOOR)) / GRAVITY) + 0.3;
-    for (let k = 0; k < 22; k++) {
-      const jitter = (hash(stream * 40 + k) - 0.5) * 0.25;
+  TRICKLES.forEach(({ x, y, start }, stream) => {
+    const period = Math.sqrt((2 * (y + OPENING)) / GRAVITY) + 0.25;
+    for (let k = 0; k < TRICKLE_GRAINS; k++) {
+      const jitter = (hash(stream * 40 + k) - 0.5) * 0.14;
       emitter.add(
-        [x + jitter, y, FACE_Z],
-        [jitter * 0.2, 0, 0.12 + 0.2 * hash(k + stream)],
-        [start + (k / 22) * period, period, period, MOMENTS.groundGone + 2],
-        [0.1 + 0.1 * hash(k * 3 + stream), 0, 1, 0.2],
+        [x + jitter, y, RIM_Z],
+        [jitter * 0.3, 0, 0.03 + 0.04 * hash(k + stream)],
+        [start + (k / TRICKLE_GRAINS) * period, period, period, TRICKLE_END],
+        [0.08 + 0.07 * hash(k * 3 + stream), 0, 1, k % 3 ? 1 : 0],
       );
     }
-  }
+  });
 }
 
 function pour(emitter: Emitter): void {
@@ -171,6 +182,7 @@ export function buildDust(
     uScale: { value: 400 },
     uFloor: { value: FLOOR + 0.02 },
     uCrumbColor: { value: new Color(...wetColour(1.05)) },
+    uDustColor: { value: new Color(DUST_HEX) },
   };
   const material = owned(
     context,

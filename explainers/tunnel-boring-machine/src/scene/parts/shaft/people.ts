@@ -88,8 +88,10 @@ const BOOT = rgb('#2a2622');
 const LAMP_LOCAL = new Vector3(0, 0.25, 0.14);
 const BEAM_LENGTH_M = 2.6;
 const BEAM_PITCH = 0.3;
-const GLOW_PER_M = 0.035;
-const GLOW_RANGE = [0.5, 4.5] as const;
+const GLOW_PER_M = 0.06;
+const GLOW_RANGE = [0.6, 6] as const;
+const SPOT_M = 0.62;
+const SPOT_SHARE = 0.55;
 
 function swing(origin: Xyz, angle: number, length: number): Xyz {
   return [origin[0], origin[1] - Math.cos(angle) * length, origin[2] + Math.sin(angle) * length];
@@ -222,20 +224,21 @@ export interface PeopleUnit {
   scaleGlow(cameraDistance: number): void;
 }
 
-function lampParts(context: PartContext): { lamp: Group; glow: Sprite } {
-  const glow = new Sprite(
-    owned(
-      context,
-      UNDIMMED_GROUP,
-      new SpriteMaterial({
-        map: context.textures.glow,
-        color: THEME.lampWarm,
-        blending: AdditiveBlending,
-        depthWrite: false,
-        transparent: true,
-      }),
-    ),
+function lampParts(context: PartContext): { lamp: Group; glow: Sprite; lit: Sprite } {
+  const glowMaterial = owned(
+    context,
+    UNDIMMED_GROUP,
+    new SpriteMaterial({
+      map: context.textures.glow,
+      color: THEME.lampWarm,
+      blending: AdditiveBlending,
+      depthWrite: false,
+      transparent: true,
+    }),
   );
+  const glow = new Sprite(glowMaterial);
+  const lit = new Sprite(glowMaterial);
+  lit.position.z = SPOT_M;
   const cone = new ConeGeometry(0.6, BEAM_LENGTH_M, 18, 1, true)
     .rotateX(-Math.PI / 2)
     .translate(0, 0, BEAM_LENGTH_M / 2);
@@ -257,9 +260,10 @@ function lampParts(context: PartContext): { lamp: Group; glow: Sprite } {
     ),
   );
   beam.rotation.x = BEAM_PITCH;
+  beam.add(lit);
   const lamp = new Group();
   lamp.add(glow, beam);
-  return { lamp, glow };
+  return { lamp, glow, lit };
 }
 
 export function buildPeople(context: PartContext, material: Material): PeopleUnit {
@@ -276,7 +280,7 @@ export function buildPeople(context: PartContext, material: Material): PeopleUni
   const heads = instancedOf(context, headGeometry(), material, PEOPLE_SPOTS.length);
   heads.instanceMatrix.setUsage(DynamicDrawUsage);
   heads.frustumCulled = false;
-  const { lamp, glow } = lampParts(context);
+  const { lamp, glow, lit } = lampParts(context);
   root.add(heads, lamp);
   const body = new Matrix4();
   const head = new Matrix4();
@@ -328,6 +332,7 @@ export function buildPeople(context: PartContext, material: Material): PeopleUni
     scaleGlow(cameraDistance) {
       const size = Math.min(GLOW_RANGE[1], Math.max(GLOW_RANGE[0], cameraDistance * GLOW_PER_M));
       glow.scale.set(size, size, 1);
+      lit.scale.set(size * SPOT_SHARE, size * SPOT_SHARE, 1);
     },
   };
 }

@@ -13,7 +13,7 @@ import { buildCutterhead } from './tools';
 export function* buildShield(context: PartContext): Steps<SceneUnit> {
   const mud: MudUniforms = { uMud: { value: 0.35 }, uFlow: { value: 0 }, uDay: { value: 0 } };
   yield;
-  const head = buildCutterhead(context, mud);
+  const head = yield* buildCutterhead(context, mud);
   yield;
   const skin = mudded(
     materialOf(context, 'shield', SHIELD_FINISH.skin),

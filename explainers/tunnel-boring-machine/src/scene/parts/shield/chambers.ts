@@ -27,6 +27,7 @@ import { TAU, arc, beam, clip, flat, prism, tint } from './solids';
 export const SKIN_IN = SHIELD.outerDiameter / 2 - SHIELD.thickness;
 const STEPS = 72;
 const WALL = 0.12;
+const DOOR = { x: -1.6, top: -3.5 } as const;
 const DRAINED_Y = -7.42;
 const SLURRY_FRONT = -1.25;
 const LEVEL_DIGITS = 2;
@@ -59,18 +60,34 @@ export interface Pieces {
   removed: BufferGeometry[];
 }
 
-function halves(outline: Vector2[], z0: number, z1: number, into: Pieces, shade: number): void {
+function halves(
+  outline: Vector2[],
+  [z0, z1]: readonly number[],
+  into: Pieces,
+  shade: number,
+  door = false,
+): void {
   const colour = (p: Vector3, n: Vector3) =>
     [shade, 0, n.z < -0.5 && p.z < z1 - 0.05 ? 0 : 0.95] as const;
-  into.kept.push(tint(prism(clip(outline, 0, true, 0), z0, z1), colour));
+  const left = clip(outline, 0, true, 0);
+  const kept = door
+    ? [clip(left, DOOR.x, true, 0), clip(clip(left, DOOR.x, false, 0), DOOR.top, false)]
+    : [left];
+  kept.forEach((part) => into.kept.push(tint(prism(part, z0, z1), colour)));
   into.removed.push(tint(prism(clip(outline, 0, false, 0), z0, z1), colour));
 }
 
 export function chamberWalls(into: Pieces): void {
   const disc = arc(SKIN_IN, 0, TAU, STEPS);
   const z = CHAMBERS.submergedWallZ;
-  halves(clip(disc, CHAMBERS.wallOpeningBelowY, false), z - WALL / 2, z + WALL / 2, into, 0.85);
-  halves(disc, CHAMBERS.bulkheadZ - 0.16, CHAMBERS.bulkheadZ, into, 0.8);
+  halves(
+    clip(disc, CHAMBERS.wallOpeningBelowY, false),
+    [z - WALL / 2, z + WALL / 2],
+    into,
+    0.85,
+    true,
+  );
+  halves(disc, [CHAMBERS.bulkheadZ - 0.16, CHAMBERS.bulkheadZ], into, 0.8);
   for (let k = 0; k < 12; k += 1) {
     const angle = (k + 0.5) * (TAU / 12);
     const dir = new Vector3(Math.cos(angle), Math.sin(angle), 0);

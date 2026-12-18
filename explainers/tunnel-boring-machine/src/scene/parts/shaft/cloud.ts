@@ -17,11 +17,13 @@ import type { Clod } from './clods';
 import { hash } from './geometry';
 import { FLOOR, HALF, LENGTH, OPENING, TOP } from './pieces';
 import { CLOUD_FRAGMENT, CLOUD_VERTEX } from './cloudShader';
+import { TRICKLES, TRICKLE_END } from './dust';
 
 const ATLAS_PX = 256;
 const BLOBS = 34;
 const WIND = [0.38, 0.02, 0.1] as const;
 const DUST_HEX = '#a39580';
+const LAND_PUFFS = 7;
 const CLEAR_S = [MOMENTS.groundGone + 2.5, MOMENTS.headThrough + 3.5] as const;
 
 interface Puff {
@@ -127,6 +129,18 @@ function fields(puffs: Puff[]): void {
       opacity: (rim ? 0.3 : 0.14) + 0.12 * (k / 110),
     };
   });
+  TRICKLES.forEach(({ x, start }, i) =>
+    spread(LAND_PUFFS, 9100 + i * 31, (k, h) => ({
+      origin: [x, 0.2 - Math.sqrt(OPENING ** 2 - x * x), -0.25],
+      velocity: [(h(1) - 0.5) * 0.8, 0.25, 0.45],
+      start: start + 1.8 + ((TRICKLE_END - start - 3) * (k + h(2))) / LAND_PUFFS,
+      life: 3 + h(3),
+      drag: 1,
+      rise: 0.12,
+      size: [0.3, 1.3 + 0.5 * h(4)],
+      opacity: 0.32,
+    })),
+  );
   spread(90, 9500, (_k, h) => ({
     origin: [(h(1) - 0.5) * 9, FLOOR + 0.8, 1.5 + 2.5 * h(2)],
     velocity: [(h(3) - 0.5) * 5, 0, 2.5 + 4 * h(4)],

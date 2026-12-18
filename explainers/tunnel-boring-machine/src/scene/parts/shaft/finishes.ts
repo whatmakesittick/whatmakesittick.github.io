@@ -136,7 +136,7 @@ export function shaftMaterials(context: PartContext): ShaftMaterials {
       vertexColors: true,
     }),
     wet: materialOf(context, UNDIMMED_GROUP, {
-      roughness: 0.62,
+      roughness: 0.48,
       metalness: 0,
       envMapIntensity: 0.5,
       color: '#ffffff',

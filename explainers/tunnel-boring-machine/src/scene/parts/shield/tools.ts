@@ -4,6 +4,7 @@ import { HEAD } from '../../../model/layout';
 import { FINISH } from '../../finishes';
 import { instancedOf, materialOf, merged, meshOf } from '../context';
 import type { PartContext } from '../context';
+import type { Steps } from '@core/scene/pacing';
 import { SHIELD_FINISH } from './finishes';
 import { armDetails, growLumps, lumpGeometry, lumps } from './details';
 import { ARMS, armAngle, armHalf, headStructure } from './head';
@@ -120,7 +121,7 @@ export interface Cutterhead {
   readonly anchors: { cutterhead: Object3D; cutters: Object3D };
 }
 
-export function buildCutterhead(context: PartContext, mud: MudUniforms): Cutterhead {
+export function* buildCutterhead(context: PartContext, mud: MudUniforms): Steps<Cutterhead> {
   const discs = discFrames();
   const gauges = gaugeFrames();
   const paint = mudded(
@@ -131,9 +132,15 @@ export function buildCutterhead(context: PartContext, mud: MudUniforms): Cutterh
   );
   const clinging = lumps();
   const lumpMesh = instancedOf(context, lumpGeometry(), paint, clinging.length);
+  const structure = headStructure(discs, gauges);
+  yield;
+  const parts = [structure, ...armDetails()];
+  yield;
+  const body = meshOf(context, merged(parts), paint);
+  yield;
   const spin = new Group();
   spin.add(
-    meshOf(context, merged([headStructure(discs, gauges), ...armDetails()]), paint),
+    body,
     lumpMesh,
     instances(context, scraperGeometry(), scraperFrames(), mud),
     instances(context, discGeometry(), [...discs, ...gauges], mud),
