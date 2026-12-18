@@ -3,9 +3,10 @@ import { WORLD_GROUP, owned } from '../context';
 import type { PartContext } from '../context';
 import { ATMOSPHERE, FINISH } from './atmosphere';
 import type { Uniforms } from './atmosphere';
-import { AIRPORT, BEACH_M, COAST, SZR, ROAD_WIDTH } from './geography';
+import { AIRPORT, BEACH_M, COAST, SZR } from './geography';
 import type { GroundMaps } from './groundMap';
 import { MAP } from './groundMap';
+import { GROUND_DETAIL } from './groundDetail';
 
 const PLANE_M = 60000;
 const CENTRE = new Vector3(4000, 0, 0);
@@ -39,20 +40,9 @@ return mix(${f(COAST.z0)}, ${f(COAST.z1)}, smoothstep(${f(COAST.x0)}, ${f(COAST.
 float szrZ(float x) {
 return mix(${f(SZR.z)}, ${f(SZR.endZ)}, smoothstep(${f(SZR.bendX)}, ${f(SZR.endX)}, x));
 }
-vec3 stream(float along, float across, float halfWidth) {
-float side = across < 0.0 ? -1.0 : 1.0;
-float a = abs(across);
-if (a > halfWidth || a < 2.0) return vec3(0.0);
-float laneCoord = (a - 2.0) / 3.5;
-float lane = floor(laneCoord);
-float s = (along - side * uTime * 24.0) / 16.0 + lane * 0.37;
-float car = step(hash12(vec2(floor(s), lane + side * 9.0)), 0.5);
-float dotShape = smoothstep(0.1, 0.03, abs(fract(s) - 0.5)) * smoothstep(0.22, 0.08, abs(fract(laneCoord) - 0.5));
-float w = fwidth(s);
-float m = mix(car * dotShape, 0.025, clamp(max(smoothstep(0.04, 0.25, w), uBlur), 0.0, 1.0));
-vec3 tone = side > 0.0 ? vec3(1.0, 0.86, 0.66) : vec3(1.0, 0.16, 0.08);
-return tone * m * 9.0;
-}
+#ifndef SOFT
+${GROUND_DETAIL}
+#endif
 vec2 ripple(vec2 q) {
 float h = noise2(q);
 return vec2(noise2(q + vec2(0.35, 0.0)) - h, noise2(q + vec2(0.0, 0.35)) - h) / 0.35;
@@ -83,7 +73,23 @@ land = mix(land, uGreen * (0.8 + 0.4 * grain), soft.g * 0.85);
 land = mix(land, mix(uUrban, vec3(0.93, 0.9, 0.84), 0.5) * 1.1, base.b * 0.9);
 land *= 1.0 - 0.5 * clamp(blur.b * 1.8, 0.0, 1.0) * (1.0 - base.b);
 land *= 1.0 - uShadow * soft.r;
-land = mix(land, uAsphalt, base.g);
+float paved = base.g;
+vec3 road = uAsphalt;
+vec3 glow = vec3(0.0);
+#ifndef SOFT
+float fw = length(fwidth(p));
+if (uShadow > 0.0) {
+vec2 toSun = normalize(uSun.xz + vec2(1e-5)) / ${f(MAP.size)};
+float castShade = 0.0;
+for (int i = 0; i < 4; i += 1) {
+float t = 2.5 + 4.0 * float(i);
+castShade = max(castShade, texture2D(uMain, uv + toSun * t).b * (1.0 - 0.18 * float(i)));
+}
+land *= 1.0 - 0.55 * uShadow * smoothstep(0.25, 0.8, castShade) * (1.0 - base.b);
+}
+groundDetail(p, fw, base.g, base.b, land, paved, road, glow);
+#endif
+land = mix(land, road, paved);
 float quay = smoothstep(0.06, 0.3, blur.r) * (1.0 - smoothstep(0.3, 0.45, base.r));
 land = mix(land, uUrban * 1.25, quay * 0.8);
 float shore = vWorld.z - coastZ(vWorld.x);
@@ -91,18 +97,16 @@ float beach = smoothstep(-${f(BEACH_M)}, -${f(BEACH_M * 0.4)}, shore);
 land = mix(land, uSand * 1.12, beach);
 vec3 color = lit(land, vec3(0.0, 1.0, 0.0), 1.0);
 float spill = texture2D(uMain, uv, 4.0).g * inside;
+#ifndef SOFT
+spill *= 0.35 + 0.65 * smoothstep(0.45, 1.8, fw);
+#endif
 color += uNight * land * (vec3(0.09, 0.07, 0.06) + vec3(1.0, 0.6, 0.3) * (0.45 * spill + 0.5 * quay));
 float cell = hash12(floor(p / 7.0));
 color += uNight * base.b * step(0.82, cell) * vec3(1.0, 0.7, 0.4) * 0.5 * (1.0 - smoothstep(1500.0, 4000.0, dist));
-float lamp = length((fract(p / 13.0) - 0.5) * 13.0);
-float pool = mix(smoothstep(1.4, 0.2, lamp) * 3.0, 0.1, smoothstep(0.15, 0.6, fwidth(p.x / 13.0)));
-color += uNight * base.g * vec3(1.0, 0.56, 0.24) * (0.03 + 0.5 * pool);
+color += uNight * base.g * vec3(1.0, 0.56, 0.24) * 0.06;
+color += glow;
 vec2 apron = step(vec2(${f(AIRPORT.x[0])}, ${f(AIRPORT.z[0])}), p) * step(p, vec2(${f(AIRPORT.x[1])}, ${f(AIRPORT.z[1])}));
 color += uNight * apron.x * apron.y * land * vec3(1.0, 0.82, 0.6) * (0.25 + 0.2 * grain);
-#ifndef SOFT
-color += stream(vWorld.x, vWorld.z - szrZ(vWorld.x), ${f(ROAD_WIDTH.szr / 2 - 3)});
-if (vWorld.x > 0.0 && vWorld.x < 7000.0) color += stream(vWorld.x, vWorld.z, ${f(ROAD_WIDTH.route / 2 - 2)});
-#endif
 float water = max(smoothstep(-0.5, 0.5, shore), smoothstep(0.35, 0.65, base.r));
 if (water > 0.0) {
 float depth = max(clamp(shore / 500.0, 0.0, 1.0), smoothstep(0.6, 1.0, blur.r) * 0.6);
