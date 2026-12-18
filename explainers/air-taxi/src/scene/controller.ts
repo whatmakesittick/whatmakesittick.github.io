@@ -1,5 +1,6 @@
 import type { Object3D } from 'three';
 import { CameraViews } from '@core/scene/cameraViews';
+import { CAMERA_TWEEN_SECONDS } from '@core/scene/constants';
 import { runPaced, yieldToMain } from '@core/scene/pacing';
 import type { SceneShell } from '@core/scene/shell';
 import { whenIdle } from '@core/scene/warmUp';
@@ -26,6 +27,7 @@ export interface ViewFramer {
 }
 
 const CUT_BEYOND_M = 300;
+const MS_PER_SECOND = 1000;
 const CUT_BEYOND_VIEW_DISTANCES = 0.5;
 
 export class AirTaxiController {
@@ -36,6 +38,7 @@ export class AirTaxiController {
   private assembly: Assembly | null = null;
   private view: CameraView | null = null;
   private framing = false;
+  private landingUntil = 0;
   private cancelWarmUp: () => void = () => {};
   private generation = 0;
 
@@ -50,6 +53,7 @@ export class AirTaxiController {
       if (!this.framing) this.guardCamera();
     });
     this.views = { frame: (view, animate) => this.frame(view, animate) };
+    dependencies.rig.controls.addEventListener('start', this.land);
   }
 
   async build(state: AssemblyState): Promise<void> {
@@ -88,6 +92,7 @@ export class AirTaxiController {
   }
 
   dispose(): void {
+    this.dependencies.rig.controls.removeEventListener('start', this.land);
     this.stopGuard();
     this.clear();
   }
@@ -110,10 +115,20 @@ export class AirTaxiController {
     useViewSides(view);
     this.framing = true;
     this.dependencies.rig.controls.maxPolarAngle = MAX_POLAR_ANGLE;
-    this.cameraViews.frame(view, animate && !this.farFrom(view));
+    const tween = animate && !this.farFrom(view);
+    this.cameraViews.frame(view, tween);
+    this.landingUntil = tween ? performance.now() + CAMERA_TWEEN_SECONDS * MS_PER_SECOND : 0;
     this.framing = false;
     this.guardCamera();
   }
+
+  private readonly land = (): void => {
+    if (!this.view || performance.now() > this.landingUntil) return;
+    this.landingUntil = 0;
+    this.framing = true;
+    this.cameraViews.frame(this.view, false);
+    this.framing = false;
+  };
 
   private farFrom(view: CameraView): boolean {
     const pose = this.cameraViews.pose(view);
