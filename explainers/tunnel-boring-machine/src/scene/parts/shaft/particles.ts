@@ -26,12 +26,19 @@ const CLEAR_Y: readonly (readonly [number, number])[] = [
   [146, -7],
   [152, -9.5],
 ];
-const SOFTWARE_SHARE: Readonly<Record<number, number>> = {
-  [DUST_KIND.grain]: 0.3,
-  [DUST_KIND.streak]: 0.4,
-  [DUST_KIND.puff]: 0.15,
+interface Thinning {
+  share: Readonly<Record<number, number>>;
+  puff: { size: number; opacity: number; maxOpacity: number };
+}
+
+const SOFTWARE_THINNING: Thinning = {
+  share: { [DUST_KIND.grain]: 0.3, [DUST_KIND.streak]: 0.4, [DUST_KIND.puff]: 0.15 },
+  puff: { size: 0.75, opacity: 1.9, maxOpacity: 0.62 },
 };
-const SOFTWARE_PUFF = { size: 0.75, opacity: 1.9, maxOpacity: 0.62 } as const;
+const GPU_THINNING: Thinning = {
+  share: { [DUST_KIND.grain]: 1, [DUST_KIND.streak]: 1, [DUST_KIND.puff]: 0.5 },
+  puff: { size: 0.92, opacity: 1.45, maxOpacity: 0.62 },
+};
 const FIELD = { z: 2, velocityZ: 6, drag: 8, life: 7, size: 12, size2: 13, opacity: 14, look: 15 };
 const VARIANTS = 8;
 
@@ -61,18 +68,15 @@ function depthKey(record: Record20): number {
   return record[FIELD.z] + record[FIELD.velocityZ] * travel;
 }
 
-function thinned(list: Record20[]): Record20[] {
+function thinned(list: Record20[], { share, puff }: Thinning): Record20[] {
   return list
-    .filter((record, i) => hash(i * 1.7 + 0.3) < SOFTWARE_SHARE[kindOf(record)])
+    .filter((record, i) => hash(i * 1.7 + 0.3) < share[kindOf(record)])
     .map((record) => {
       if (kindOf(record) !== DUST_KIND.puff) return record;
       const copy = [...record];
-      copy[FIELD.size] *= SOFTWARE_PUFF.size;
-      copy[FIELD.size2] *= SOFTWARE_PUFF.size;
-      copy[FIELD.opacity] = Math.min(
-        SOFTWARE_PUFF.maxOpacity,
-        copy[FIELD.opacity] * SOFTWARE_PUFF.opacity,
-      );
+      copy[FIELD.size] *= puff.size;
+      copy[FIELD.size2] *= puff.size;
+      copy[FIELD.opacity] = Math.min(puff.maxOpacity, copy[FIELD.opacity] * puff.opacity);
       return copy;
     });
 }
@@ -101,7 +105,7 @@ export function buildParticles(
   trickleDust(list, cells);
   cloudDust(list, cells, clods, { haze: !context.software });
   const all = records(list).sort((a, b) => depthKey(a) - depthKey(b));
-  const kept = context.software ? thinned(all) : all;
+  const kept = thinned(all, context.software ? SOFTWARE_THINNING : GPU_THINNING);
   const colours = dustColours();
   const uniforms = {
     uPhase: { value: 0 },
