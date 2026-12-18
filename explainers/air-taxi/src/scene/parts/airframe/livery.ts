@@ -58,7 +58,7 @@ float noseD(vec2 c){return pillar(abs(c.y))+.08-c.x;}
 float bandD(vec2 c){float a=abs(c.y);float band=max((.22-a)*2.2,(a-.63+.04*smoothstep(1.2,-1.1,c.x))*2.2);
 return max(sMax(c.x-pillar(a)+.08,band,.12),sMax(-1.15-c.x,band,.7));}
 float glassD(vec2 c){float a=abs(c.y);vec2 p=vec2(c.x,a*2.2);
-float screen=sMax(noseD(c)+.03,sMax(p.y-1.12,c.x-2.6,.2),.08);
+float screen=noseD(c)+.03;
 float front=max(box(p,vec2(1.02,.6),vec2(3.,1.3),.1),c.x-pillar(a)+.15);
 float side=min(box(p,vec2(.1,.6),vec2(.94,1.3),.1),box(p,vec2(-.92,.62),vec2(.02,1.26),.26));
 return -min(screen,min(front,side));}
@@ -105,7 +105,8 @@ if(glassEdge<-.01)discard;`;
 const GLASS_OPACITY = `float clear=smoothstep(.012,.012+fwidth(glassEdge)*2.,glassEdge);
 float facing=pow(1.-abs(dot(normal,normalize(vViewPosition))),3.);
 float far=mix(${GLASS_NEAR_OPACITY.toFixed(2)},${GLASS_FAR_OPACITY.toFixed(2)},smoothstep(3.,12.,length(vViewPosition)));
-diffuseColor.a=edge(glassEdge)*mix(1.,mix(far,1.,facing),clear);
+float tint=mix(far,mix(.8,.95,smoothstep(.4,.72,abs(vChart.y))),edge(-noseD(vChart)));
+diffuseColor.a=edge(glassEdge)*mix(1.,mix(tint,1.,facing),clear);
 outgoingLight=mix(uDark*.2,outgoingLight,clear)+sky(normal,.5)/max(diffuseColor.a,.3);
 #include <opaque_fragment>`;
 

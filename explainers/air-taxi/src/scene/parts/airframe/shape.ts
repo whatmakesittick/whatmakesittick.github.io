@@ -17,8 +17,7 @@ const FILLET_BEHIND_M = 0.3;
 const FILLET_LOW = 0.1;
 const FILLET_HIGH = 0.85;
 
-export const NOSE_CAP = { start: 2.55, end: 2.9 } as const;
-const NOSE_DROOP = { from: 2.1, to: 2.95, depth: 0.1 } as const;
+export const NOSE_CAP = { start: 2.84, end: 2.95 } as const;
 export const TAIL_CAP = { start: -3.3, end: -3.49 } as const;
 
 const NOSE_X = FUSELAGE_STATIONS[0].x;
@@ -38,9 +37,7 @@ interface Extent {
 
 function outlineAt(x: number): Extent {
   const section = fuselageSectionAt(clamp(x, TAIL_X, NOSE_X));
-  if (!section) return { halfWidth: 0, roof: 0, belly: 0 };
-  const droop = NOSE_DROOP.depth * smoothstep(x, NOSE_DROOP.from, NOSE_DROOP.to);
-  return { halfWidth: section.halfWidth, roof: section.roof - droop, belly: section.belly };
+  return section ?? { halfWidth: 0, roof: 0, belly: 0 };
 }
 
 const TAPS = Array.from({ length: SMOOTH_TAPS * 2 + 1 }, (_, i) => {

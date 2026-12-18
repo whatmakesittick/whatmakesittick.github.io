@@ -65,9 +65,12 @@ export interface FuselageStation {
 }
 
 export const FUSELAGE_STATIONS: readonly FuselageStation[] = [
-  { x: 2.95, halfWidth: 0.02, belly: -0.07, roof: -0.03 },
-  { x: 2.75, halfWidth: 0.3, belly: -0.4, roof: 0.1 },
-  { x: 2.45, halfWidth: 0.48, belly: -0.62, roof: 0.35 },
+  { x: 2.95, halfWidth: 0.02, belly: -0.27, roof: -0.22 },
+  { x: 2.9, halfWidth: 0.2, belly: -0.41, roof: 0.04 },
+  { x: 2.8, halfWidth: 0.34, belly: -0.53, roof: 0.24 },
+  { x: 2.65, halfWidth: 0.46, belly: -0.63, roof: 0.42 },
+  { x: 2.45, halfWidth: 0.56, belly: -0.72, roof: 0.56 },
+  { x: 2.2, halfWidth: 0.63, belly: -0.78, roof: 0.66 },
   { x: 1.9, halfWidth: 0.66, belly: -0.8, roof: 0.7 },
   { x: -0.6, halfWidth: 0.66, belly: -0.8, roof: 0.7 },
   { x: -2.0, halfWidth: 0.42, belly: -0.3, roof: 0.68 },
