@@ -23,8 +23,8 @@ import { PROPELLER_RADIUS_M } from '../model/scale';
 export type AircraftLabelId = Exclude<PartId, 'liftArrows' | 'airflow' | 'vertiport'>;
 
 interface Placement {
-  readonly side: Side;
-  readonly flight: FlightReading;
+  side: Side;
+  flight: FlightReading;
 }
 
 type Place = (out: Vector3, placement: Placement) => void;
@@ -50,7 +50,7 @@ const WING_LABEL_Z = 3.6;
 const TAIL_LABEL_Z = 1.3;
 const GEAR_WHEEL: Point = [-0.55, GROUND_Y + WHEEL_RADIUS_M, 1.12];
 const NACELLE_LABEL_X = 1.6;
-const TIP_POD_BODY_M = -0.5;
+const TIP_POD_BODY_M = 0.6;
 const TAIL_POD_BODY_M = -0.3;
 const DISC_RIM_SHARE = 0.75;
 const DOWNWASH_BELOW_M = 3;
@@ -235,9 +235,10 @@ export class AircraftLabelAnchors {
   readonly group = new Group();
   readonly labels: ReadonlyMap<PartId, Object3D>;
   private readonly anchors: readonly (readonly [AircraftLabelId, Object3D])[];
-  private side: Side = RIGHT;
+  private readonly placement: Placement;
 
-  constructor() {
+  constructor(flight: FlightReading) {
+    this.placement = { side: RIGHT, flight };
     this.group.name = 'labelAnchors';
     this.anchors = (Object.keys(PLACES) as AircraftLabelId[]).map((id) => {
       const anchor = new Object3D();
@@ -249,12 +250,14 @@ export class AircraftLabelAnchors {
   }
 
   place(flight: FlightReading, view: ViewOptions, cameraZ: number, aircraftZ: number): void {
-    this.side = nearSide(cameraZ, aircraftZ, this.side);
-    const placement: Placement = { side: this.side, flight };
-    this.anchors.forEach(([id, anchor]) => {
+    const { placement } = this;
+    placement.side = nearSide(cameraZ, aircraftZ, placement.side);
+    placement.flight = flight;
+    for (let index = 0; index < this.anchors.length; index++) {
+      const [id, anchor] = this.anchors[index];
       anchor.visible = SHOWN[id]?.(flight, view) ?? true;
       PLACES[id](anchor.position, placement);
-    });
+    }
     this.group.updateMatrixWorld(true);
   }
 }

@@ -16,7 +16,7 @@ const POD_SKIN_REACH_M = 0.1;
 const EFFECT_IDS: readonly PartId[] = ['liftArrows', 'airflow', 'vertiport'];
 
 function placed(flight: FlightReading, view = VIEW, cameraZ = RIGHT_CAMERA_Z) {
-  const anchors = new AircraftLabelAnchors();
+  const anchors = new AircraftLabelAnchors(flight);
   anchors.place(flight, view, cameraZ, 0);
   const at = (id: PartId) => anchors.labels.get(id)?.getWorldPosition(new Vector3());
   const shown = (id: PartId) => anchors.labels.get(id)?.visible;

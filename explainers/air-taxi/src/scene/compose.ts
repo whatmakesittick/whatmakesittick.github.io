@@ -96,7 +96,7 @@ export function* composeAssembly(
   };
   const effects = yield* builders.effects(context, sources);
   const aircraftAnchor = new Object3D();
-  const labelAnchors = new AircraftLabelAnchors();
+  const labelAnchors = new AircraftLabelAnchors(initial.flight);
   aircraft.add(
     airframe.group,
     propulsion.group,
