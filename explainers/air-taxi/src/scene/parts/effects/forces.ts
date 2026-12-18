@@ -79,7 +79,7 @@ export class ForceArrows {
     const propellersOnTop = up.held - up.wing > main.headLength / 2;
     this.batch.head(CENTRE, UP, up.held, main, propellersOnTop ? propLift : wingLift);
     this.batch.shaft(CENTRE, UP, up.held, up.held + up.missing, propeller, shortfall, true);
-    this.anchor.position.set(0, up.held, 0);
+    this.anchor.position.set(0, up.held - main.headLength, 0);
   }
 
   private drawPropeller(disc: DiscFrame, propTotal: number): void {
@@ -88,7 +88,7 @@ export class ForceArrows {
     const { propeller } = ARROW_STYLES;
     const tone = this.palette.propLift;
     this.axis.set(...disc.axis).normalize();
-    this.origin.set(...disc.centre).addScaledVector(this.axis, FORCES.spinnerM);
+    this.origin.set(...disc.centre);
     this.batch.arrow(this.origin, this.axis, length, propeller, tone);
     if (disc.station !== FORCES.partStation) return;
     const lift = this.axis.y * length;

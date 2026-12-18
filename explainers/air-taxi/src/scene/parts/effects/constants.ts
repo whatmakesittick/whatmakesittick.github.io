@@ -14,9 +14,8 @@ export const ARROW_STYLES = {
 
 export const FORCES = {
   propellerGain: 2,
-  spinnerM: 0.35,
   partStation: 4 satisfies StationId,
-  partFadeM: { from: 0.12, to: 0.4 },
+  partFadeM: { from: 0.2, to: 0.5 },
   minShortfall: 0.004,
   dash: 0.16,
   gap: 0.1,
