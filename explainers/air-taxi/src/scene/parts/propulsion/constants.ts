@@ -13,6 +13,11 @@ export const LOOK = {
   stationOffset: 0.37,
 } as const;
 
+export const DISC_TONE = {
+  dark: { sheen: '#8a92a0', lift: 0.2, ring: 0.22 },
+  light: { sheen: '#d2dbe4', lift: 0.04, ring: 0.1 },
+} as const;
+
 export const BLADE = {
   cuffFrom: 0.1,
   cuffTo: 0.3,

@@ -16,6 +16,8 @@ export interface DiscColors {
   readonly sheen: string;
   readonly tip: string;
   readonly sun: string;
+  readonly lift: number;
+  readonly ring: number;
 }
 
 const vertexShader = /* glsl */ `
@@ -53,6 +55,8 @@ uniform float uSmearLength;
 uniform float uBlade;
 uniform float uSigma;
 uniform float uPitch;
+uniform float uLift;
+uniform float uRing;
 varying vec3 vWorld;
 varying vec3 vAxis;
 varying vec3 vTangent;
@@ -90,7 +94,7 @@ void main() {
   float rings = 1.0 + 0.12 * uBlur * (sin(r * 23.0) * 0.5 + sin(r * 53.0 + 1.7) * 0.3 + sin(r * 9.0 + 0.4) * 0.2);
   float rim = 1.0 - smoothstep(RADIUS - 0.05, RADIUS, r);
   float tipRing = smoothstep(RADIUS - 0.12, RADIUS - 0.06, r) * (1.0 - smoothstep(RADIUS - 0.03, RADIUS, r));
-  float density = uBlur * (0.12 + 0.12 * root + 0.42 * body + 0.2 * tail) + uSmear * 0.4 * tail;
+  float density = uBlur * (0.15 + 0.12 * root + 0.48 * body + 0.22 * tail) + uSmear * 0.4 * tail;
   float graze = 1.0 / max(facing, 0.12);
   float alpha = (1.0 - pow(1.0 - clamp(density * rings, 0.0, 0.9), min(graze, 4.0))) * rim;
   vec3 sunInPlane = uSun - dot(uSun, vAxis) * vAxis;
@@ -99,8 +103,9 @@ void main() {
   vec3 bladeNormal = normalize(cos(pitch) * vAxis - sin(pitch) * tangent);
   vec3 halfway = normalize(uSun + view);
   float glint = pow(abs(dot(bladeNormal, halfway)), 18.0) * smoothstep(0.0, 0.08, uSun.y + 0.05);
-  vec3 color = mix(uDark, uSheen, 0.22 * pow(1.0 - facing, 2.0));
-  color = mix(color, uTip, tipRing * lit * 0.5 * uBlur);
+  vec3 color = mix(uDark, uSheen, uLift + 0.22 * pow(1.0 - facing, 2.0));
+  color = mix(color, uTip, tipRing * (0.35 + 0.4 * lit) * uBlur);
+  alpha += tipRing * uRing * uBlur * rim;
   float bright = glint * (uBlur * (0.25 + body) + uSmear * tail) * (0.2 + 0.4 * span) * lit;
   if (vBand > 0.5) {
     float edge = 1.0 - smoothstep(0.0, HALF_BAND, abs(vHeight));
@@ -152,6 +157,8 @@ export function discMaterial(colors: DiscColors, sun: Vector3): ShaderMaterial {
       uBlade: { value: 0 },
       uSigma: { value: 1 },
       uPitch: { value: 0 },
+      uLift: { value: colors.lift },
+      uRing: { value: colors.ring },
     },
     vertexShader,
     fragmentShader,

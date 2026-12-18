@@ -15,7 +15,7 @@ import type { DiscFrame, PropulsionPart } from '../types';
 import { bladeGeometry } from './blade';
 import { BladeSet, fadeBlades } from './blades';
 import { cableMaterial } from './cableMaterial';
-import { ARM, MOTOR, RENDER_ORDER, TAIL_SHAPE, TIP_SHAPE } from './constants';
+import { ARM, DISC_TONE, MOTOR, RENDER_ORDER, TAIL_SHAPE, TIP_SHAPE } from './constants';
 import { nacelleRadius } from './profiles';
 import { discGeometry, discMaterial } from './disc';
 import { createFinishes } from './finishes';
@@ -126,9 +126,11 @@ export function* buildPropulsion(context: PartContext): Steps<PropulsionPart> {
       discMaterial(
         {
           dark: colors.blade,
-          sheen: context.scheme === 'dark' ? '#8e95a0' : '#d2dbe4',
+          sheen: DISC_TONE[context.scheme].sheen,
           tip: colors.bladeTip,
           sun: colors.sun,
+          lift: DISC_TONE[context.scheme].lift,
+          ring: DISC_TONE[context.scheme].ring,
         },
         sun,
       ),
