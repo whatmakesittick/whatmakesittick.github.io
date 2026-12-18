@@ -35,7 +35,7 @@ const STATIONS_BY_SIDE: Readonly<Record<PodKind, Readonly<Record<Side, StationId
 const STOPPED_INBOARD = STATIONS_BY_SIDE.inboard[LEFT];
 const STOPPED_TAIL = STATIONS_BY_SIDE.tail[RIGHT];
 
-const NACELLE_LABEL_AXIAL_M = -1;
+const NACELLE_LABEL_AXIAL_M = -0.45;
 const TIP_POD_BODY_M = 0.6;
 const DISC_RIM_SHARE = 0.78;
 const DOWNWASH_BELOW_M = 3;
