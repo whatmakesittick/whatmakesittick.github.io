@@ -70,7 +70,7 @@ export const CAMERA_VIEWS: Readonly<Record<CameraView, AirTaxiView>> = {
   failureTop: {
     anchor: 'aircraft',
     region: 'aircraft',
-    direction: [-0.93, 0.32, 0.16],
+    direction: [-0.95, 0.2, 0.22],
     margin: 0.9,
     distance: { min: 8, max: 300 },
     follow: FOLLOW,
