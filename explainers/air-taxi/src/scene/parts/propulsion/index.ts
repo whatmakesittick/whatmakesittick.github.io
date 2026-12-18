@@ -4,7 +4,7 @@ import { toRadians } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
 import type { FlightReading, PartId, Point, Side, StationId, ViewOptions } from '../../../ids';
 import { STATION_IDS } from '../../../ids';
-import { BATTERY_PACKS, STATIONS, wingChordY } from '../../../model/layout';
+import { BATTERY_PACKS, STATIONS, TAIL_POD, TIP_POD, wingChordY } from '../../../model/layout';
 import { PROPELLER_RADIUS_M } from '../../../model/scale';
 import type { LinkagePose } from '../../../model/linkage';
 import { DRIVE_ARM, linkagePose } from '../../../model/linkage';
@@ -76,15 +76,12 @@ function labelAnchors(group: Group, byId: (id: StationId) => Station): Map<PartI
   const inboard = byId(3);
   const outerArm = inboard.inboard?.drive[1] ?? inboard.rig.root;
   return new Map<PartId, Object3D>([
-    ['wingtipPod', anchorAt(tip.root, [TIP_SHAPE.widestAt, 0, TIP_SHAPE.radius + LABEL.gap])],
+    ['wingtipPod', anchorAt(tip.root, [TIP_SHAPE.widestAt, 0, TIP_POD.radius + LABEL.gap])],
     [
       'inboardPod',
       anchorAt(inboard.rig.root, [LABEL.nacelleAt, 0, nacelleRadius(LABEL.nacelleAt) + LABEL.gap]),
     ],
-    [
-      'tailPod',
-      anchorAt(byId(6).rig.root, [TAIL_SHAPE.widestAt, 0, TAIL_SHAPE.radius + LABEL.gap]),
-    ],
+    ['tailPod', anchorAt(byId(6).rig.root, [TAIL_SHAPE.widestAt, 0, TAIL_POD.radius + LABEL.gap])],
     ['linkage', anchorAt(outerArm, [DRIVE_ARM.length / 2, 0, ARM.driveThickness + LABEL.gap])],
     [
       'propeller',

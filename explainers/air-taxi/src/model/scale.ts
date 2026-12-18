@@ -5,7 +5,7 @@ export const SECONDS_PER_MINUTE = 60;
 export const PROPELLER_RADIUS_M = 1.45;
 export const BLADE_ROOT_RADIUS_M = 0.25;
 export const BLADE_COUNT = 5;
-export const SPINNER_RADIUS_M = 0.17;
+export const SPINNER_RADIUS_M = 0.2;
 
 export const CG_ABOVE_WHEELS_M = 1.2;
 

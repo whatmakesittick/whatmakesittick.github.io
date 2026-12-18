@@ -39,7 +39,9 @@ export class SpinState {
     const eased = smoothstep(this.stop);
     const working = input.stopped ? input.runningPitch : input.pitch;
     this.rpm = (input.stopped ? input.runningRpm : input.rpm) * (1 - eased);
-    this.pitch = lerp(working, FEATHERED_PITCH_DEG, eased);
+    const turning = input.stopped ? input.runningRpm : input.rpm;
+    const flying = lerp(LOOK.parkedPitch, working, smoothstep(turning, 0, LOOK.parkedRpm));
+    this.pitch = lerp(flying, FEATHERED_PITCH_DEG, eased);
     const pure = this.hand * input.pure + this.offset;
     if (this.stop > 0) {
       this.free = (this.free ?? pure) + this.hand * radiansPerSecond(this.rpm) * input.deltaSeconds;

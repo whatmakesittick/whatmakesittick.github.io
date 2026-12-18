@@ -15,7 +15,7 @@ describe('pod and nacelle outlines', () => {
   });
 
   it('closes the tip pod into a tail point', () => {
-    expect(podRadius(-TIP_SHAPE.tail, TIP_POD, TIP_SHAPE)).toBe(0);
+    expect(podRadius(-TIP_POD.tailBehind, TIP_POD, TIP_SHAPE)).toBe(0);
   });
 
   it('opens the nacelle mouth deepest underneath and meets the cowl with a gap', () => {

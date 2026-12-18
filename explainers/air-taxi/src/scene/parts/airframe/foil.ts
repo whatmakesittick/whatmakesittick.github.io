@@ -1,6 +1,6 @@
 import { clamp, lerp, toRadians } from '@core/math';
 import type { Point } from '../../../ids';
-import { V_TAIL, WING, wingChordY } from '../../../model/layout';
+import { TIP_POD, V_TAIL, WING, wingChordY } from '../../../model/layout';
 
 const NACA = [0.2969, -0.126, -0.3516, 0.2843, -0.1015] as const;
 const NACA_SPREAD = 5;
@@ -13,7 +13,7 @@ const GULL_BLEND_M = 0.3;
 const TAIL_THICKNESS_RATIO = 0.1;
 const TAIL_ROOT_TRIM_M = 0.14;
 
-export const WING_TIP_Z = 5.32;
+export const WING_TIP_Z = TIP_POD.hinge[2] - TIP_POD.radius + TIP_ROUND_M;
 export const TAIL_TIP_Z = 2.2;
 
 export interface ChordPoint {

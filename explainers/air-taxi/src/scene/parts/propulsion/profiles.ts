@@ -8,9 +8,7 @@ export interface PodShape {
   readonly ringBack: number;
   readonly ringRadius: number;
   readonly lipRadius: number;
-  readonly radius: number;
   readonly widestAt: number;
-  readonly tail: number;
   readonly tailPower: number;
   readonly tailRound: number;
   readonly seam: number;
@@ -31,10 +29,10 @@ export function podRadius(axial: number, spec: PodSpec, shape: PodShape): number
   if (axial >= front) return shape.lipRadius;
   if (axial >= shape.widestAt) {
     const share = (axial - shape.widestAt) / (front - shape.widestAt);
-    return lerp(shape.radius, shape.lipRadius, share * share);
+    return lerp(spec.radius, shape.lipRadius, share * share);
   }
-  const share = clamp((shape.widestAt - axial) / (shape.widestAt + shape.tail), 0, 1);
-  return shape.radius * Math.pow(1 - Math.pow(share, shape.tailPower), shape.tailRound);
+  const share = clamp((shape.widestAt - axial) / (shape.widestAt + spec.tailBehind), 0, 1);
+  return spec.radius * Math.pow(1 - Math.pow(share, shape.tailPower), shape.tailRound);
 }
 
 export function podProfile(spec: PodSpec, shape: PodShape, steps: number): ProfileSample[] {
@@ -42,7 +40,7 @@ export function podProfile(spec: PodSpec, shape: PodShape, steps: number): Profi
   const samples: ProfileSample[] = [];
   for (let i = 0; i <= steps; i += 1) {
     const share = i / steps;
-    const axial = lerp(-shape.tail, front, 1 - Math.pow(1 - share, 1.6));
+    const axial = lerp(-spec.tailBehind, front, 1 - Math.pow(1 - share, 1.6));
     if (Math.abs(axial - shape.seam) > SEAM_WIDTH * 2) {
       samples.push([axial, podRadius(axial, spec, shape)]);
     }

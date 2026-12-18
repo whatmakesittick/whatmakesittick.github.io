@@ -7,7 +7,7 @@ import {
   ShaderMaterial,
 } from 'three';
 import type { BufferGeometry, Vector3 } from 'three';
-import { BLADE_COUNT, PROPELLER_RADIUS_M, SPINNER_RADIUS_M } from '../../../model/scale';
+import { BLADE_COUNT, PROPELLER_RADIUS_M } from '../../../model/scale';
 import { BLADE, ROTOR } from './constants';
 import { merge } from './shapes';
 
@@ -94,7 +94,7 @@ void main() {
   float rings = 1.0 + 0.12 * uBlur * (sin(r * 23.0) * 0.5 + sin(r * 53.0 + 1.7) * 0.3 + sin(r * 9.0 + 0.4) * 0.2);
   float rim = 1.0 - smoothstep(RADIUS - 0.05, RADIUS, r);
   float tipRing = smoothstep(RADIUS - 0.12, RADIUS - 0.06, r) * (1.0 - smoothstep(RADIUS - 0.03, RADIUS, r));
-  float density = uBlur * (0.15 + 0.12 * root + 0.48 * body + 0.22 * tail) + uSmear * 0.4 * tail;
+  float density = uBlur * (0.18 + 0.12 * root + 0.48 * body + 0.22 * tail) + uSmear * 0.55 * tail;
   float graze = 1.0 / max(facing, 0.12);
   float alpha = (1.0 - pow(1.0 - clamp(density * rings, 0.0, 0.9), min(graze, 4.0))) * rim;
   vec3 sunInPlane = uSun - dot(uSun, vAxis) * vAxis;
@@ -109,7 +109,7 @@ void main() {
   float bright = glint * (uBlur * (0.25 + body) + uSmear * tail) * (0.2 + 0.4 * span) * lit;
   if (vBand > 0.5) {
     float edge = 1.0 - smoothstep(0.0, HALF_BAND, abs(vHeight));
-    alpha = (uBlur * 0.6 + uSmear * 0.15) * edge * pow(1.0 - facing, 4.0);
+    alpha = (uBlur * 0.8 + uSmear * 0.25) * edge * pow(1.0 - facing, 4.0);
     bright = glint * uBlur * 0.15 * edge * lit;
   }
   color += uSunColor * bright;
@@ -120,12 +120,9 @@ void main() {
 }`;
 
 export function discGeometry(): BufferGeometry {
-  const ring = new RingGeometry(
-    SPINNER_RADIUS_M,
-    PROPELLER_RADIUS_M,
-    ROTOR.discSegments,
-    4,
-  ).rotateY(Math.PI / 2);
+  const ring = new RingGeometry(ROTOR.discInner, PROPELLER_RADIUS_M, ROTOR.discSegments, 4).rotateY(
+    Math.PI / 2,
+  );
   const band = new CylinderGeometry(
     PROPELLER_RADIUS_M,
     PROPELLER_RADIUS_M,

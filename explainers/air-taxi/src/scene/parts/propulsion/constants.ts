@@ -1,3 +1,5 @@
+import { SPINNER_RADIUS_M } from '../../../model/scale';
+
 export const LOOK = {
   blurFrom: 320,
   blurTo: 520,
@@ -6,15 +8,17 @@ export const LOOK = {
   spinUpRpm: 200,
   smearShort: 0.1,
   smearLong: 0.7,
-  smearResidual: 0.3,
+  smearResidual: 0.45,
   stopSeconds: 0.9,
   featherSeconds: 1.2,
   settle: 0.002,
   stationOffset: 0.37,
+  parkedPitch: 62,
+  parkedRpm: 160,
 } as const;
 
 export const DISC_TONE = {
-  dark: { sheen: '#8a92a0', lift: 0.2, ring: 0.22 },
+  dark: { sheen: '#8a92a0', lift: 0.26, ring: 0.3 },
   light: { sheen: '#d2dbe4', lift: 0.04, ring: 0.1 },
 } as const;
 
@@ -48,7 +52,8 @@ export const BLADE = {
 } as const;
 
 export const ROTOR = {
-  bandHeight: 0.16,
+  bandHeight: 0.22,
+  discInner: 0.12,
   discSegments: 96,
   hubBack: 0.08,
   spinnerBack: 0.03,
@@ -62,22 +67,18 @@ export const TIP_SHAPE = {
   ringBack: 0.2,
   ringRadius: 0.214,
   lipRadius: 0.226,
-  radius: 0.255,
   widestAt: 0.15,
-  tail: 0.62,
   tailPower: 2,
   tailRound: 0.62,
   seam: 0.68,
-  spinnerRadius: 0.2,
+  spinnerRadius: SPINNER_RADIUS_M,
 } as const;
 
 export const TAIL_SHAPE = {
   ringBack: 0.16,
   ringRadius: 0.148,
   lipRadius: 0.158,
-  radius: 0.178,
   widestAt: 0.04,
-  tail: 0.5,
   tailPower: 2,
   tailRound: 0.62,
   seam: 0.24,
@@ -85,7 +86,7 @@ export const TAIL_SHAPE = {
 } as const;
 
 export const NACELLE = {
-  peak: 0.285,
+  peak: 0.262,
   peakAt: -0.3,
   waist: 0.228,
   waistAt: -1.0,

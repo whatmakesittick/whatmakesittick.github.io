@@ -30,16 +30,16 @@ export interface PodSpec {
 export const TIP_POD: PodSpec = {
   hinge: [0.15, 0.94, 5.575],
   arm: 1.15,
-  radius: 0.29,
+  radius: 0.255,
   noseAhead: 0.3,
-  tailBehind: 0.95,
+  tailBehind: 0.62,
 };
 export const TAIL_POD: PodSpec = {
   hinge: [-2.4, 1.95, 2.31],
   arm: 0.55,
-  radius: 0.2,
+  radius: 0.178,
   noseAhead: 0.25,
-  tailBehind: 0.6,
+  tailBehind: 0.5,
 };
 export const INBOARD_JOINT: Point = [1.65, 1.0, 2.31];
 

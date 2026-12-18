@@ -16,7 +16,11 @@ export interface LinkagePose {
 }
 
 export const DRIVE_ARM: LinkageArm = { ground: [0.17, 0.048], length: 0.521, pin: [-0.8, 0.01] };
-export const FOLLOWER_ARM: LinkageArm = { ground: [0.093, 0.114], length: 0.46, pin: [-0.8, 0.24] };
+export const FOLLOWER_ARM: LinkageArm = {
+  ground: [0.1083, 0.0963],
+  length: 0.4672,
+  pin: [-0.8, 0.19],
+};
 export const LINKAGE_ARMS = [DRIVE_ARM, FOLLOWER_ARM] as const;
 
 export const DRIVE_ARM_SIDE_OFFSET_M = 0.15;
