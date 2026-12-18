@@ -137,6 +137,68 @@ function terminal(context: PartContext, glassy: MeshStandardMaterial): Mesh[] {
   ];
 }
 
+const PAVING = {
+  stone: '#c7b08f',
+  inlay: '#b3836b',
+  joint: 'rgba(70, 50, 35, 0.22)',
+  rim: '#8f8577',
+  green: '#4f6b38',
+  shrub: '#3a5429',
+  tile: 1.2,
+  band: 12,
+  inlayWidth: 0.5,
+  planter: 4.4,
+  planterStep: 16,
+  edge: 8,
+} as const;
+
+function planter(pen: CanvasRenderingContext2D, x: number, z: number): void {
+  const half = PAVING.planter / 2;
+  pen.fillStyle = PAVING.rim;
+  pen.fillRect(x - half, z - half, PAVING.planter, PAVING.planter);
+  pen.fillStyle = PAVING.green;
+  pen.fillRect(x - half + 0.3, z - half + 0.3, PAVING.planter - 0.6, PAVING.planter - 0.6);
+  pen.fillStyle = PAVING.shrub;
+  pen.beginPath();
+  pen.arc(x - 0.3, z - 0.2, 1.7, 0, Math.PI * 2);
+  pen.arc(x + 0.7, z + 0.6, 1.2, 0, Math.PI * 2);
+  pen.fill();
+}
+
+function paving(pen: CanvasRenderingContext2D): void {
+  const x0 = PLAZA.x - PLAZA.w / 2;
+  const z0 = PLAZA.z - PLAZA.d / 2;
+  pen.fillStyle = PAVING.stone;
+  pen.fillRect(x0, z0, PLAZA.w, PLAZA.d);
+  pen.strokeStyle = PAVING.joint;
+  pen.lineWidth = 0.06;
+  pen.beginPath();
+  for (let x = x0; x <= x0 + PLAZA.w; x += PAVING.tile) {
+    pen.moveTo(x, z0);
+    pen.lineTo(x, z0 + PLAZA.d);
+  }
+  for (let z = z0; z <= z0 + PLAZA.d; z += PAVING.tile) {
+    pen.moveTo(x0, z);
+    pen.lineTo(x0 + PLAZA.w, z);
+  }
+  pen.stroke();
+  pen.fillStyle = PAVING.inlay;
+  for (let x = x0 + PAVING.band / 2; x < x0 + PLAZA.w; x += PAVING.band)
+    pen.fillRect(x - PAVING.inlayWidth / 2, z0, PAVING.inlayWidth, PLAZA.d);
+  for (let z = z0 + PAVING.band / 2; z < z0 + PLAZA.d; z += PAVING.band)
+    pen.fillRect(x0, z - PAVING.inlayWidth / 2, PLAZA.w, PAVING.inlayWidth);
+  for (let x = x0 + PAVING.edge; x < x0 + PLAZA.w; x += PAVING.planterStep) {
+    planter(pen, x, z0 + PAVING.edge);
+    planter(pen, x, z0 + PLAZA.d - PAVING.edge);
+  }
+  for (
+    let z = z0 + PAVING.edge + PAVING.planterStep;
+    z < z0 + PLAZA.d - PAVING.edge;
+    z += PAVING.planterStep
+  )
+    planter(pen, x0 + PLAZA.w - PAVING.edge, z);
+}
+
 function plaza(context: PartContext): Mesh {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
@@ -146,8 +208,7 @@ function plaza(context: PartContext): Mesh {
     const sx = 512 / PLAZA.w;
     const sz = 512 / PLAZA.d;
     pen.setTransform(sx, 0, 0, sz, (PLAZA.w / 2 - PLAZA.x) * sx, (PLAZA.d / 2 - PLAZA.z) * sz);
-    pen.fillStyle = '#9a5b4c';
-    pen.fillRect(PLAZA.x - PLAZA.w / 2, PLAZA.z - PLAZA.d / 2, PLAZA.w, PLAZA.d);
+    paving(pen);
     pen.fillStyle = '#3a3c40';
     pen.fillRect(CARS.x - 4, CARS.z - 8, CARS.perRow * CARS.gap + 8, 24);
     pen.strokeStyle = '#e8e8e4';
