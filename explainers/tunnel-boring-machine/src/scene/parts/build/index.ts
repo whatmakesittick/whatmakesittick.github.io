@@ -21,10 +21,12 @@ import { FINISH } from '../../finishes';
 import { instancedOf, materialOf, owned, namedGroup } from '../context';
 import type { PartContext, SceneUnit } from '../context';
 import { COLUMN_X, PIPES, buildBackup, dashTubes } from './backup';
-import { buildErector } from './erector';
+import { ERECTOR_LAMP_COUNT, RING_LOOK, buildErector } from './erector';
 import { buildForces } from './forces';
 import { buildJacks } from './jacks';
-import { buildRingGeometry, pieceMatrices, pieceTexture, poseMatrix, posed } from './segments';
+import { buildRingGeometry, gapMatrix, poseMatrix } from './segments';
+import { lampLit, pieceMatrices, posed } from './shading';
+import { pieceTexture } from './textures';
 import { buildTail } from './tail';
 import { TUNNEL_LAMP, buildTunnel, ringFront } from './tunnel';
 import type { RingFrame } from './tunnel';
@@ -103,9 +105,12 @@ export function* buildBuild(context: PartContext): Steps<SceneUnit> {
   );
   yield;
   const pose = pieceMatrices();
-  const ringMaterial = posed(
-    materialOf(context, 'ring', { ...FINISH.concrete, map: pieces }),
-    pose,
+  const erector = buildErector(context);
+  const ringMaterial = lampLit(
+    posed(materialOf(context, 'ring', { ...FINISH.concrete, map: pieces }), pose),
+    'ring',
+    erector.lamps,
+    RING_LOOK,
   );
   const building = new Mesh(context.tracker.track(buildRingGeometry()), ringMaterial);
   building.frustumCulled = false;
@@ -114,7 +119,6 @@ export function* buildBuild(context: PartContext): Steps<SceneUnit> {
   const ringGroup = namedGroup('ring', tunnel.root, building, ringAnchor, keyAnchor);
   const jacks = buildJacks(context);
   yield;
-  const erector = buildErector(context);
   const tail = buildTail(context);
   yield;
   const backup = buildBackup(context);
@@ -135,7 +139,7 @@ export function* buildBuild(context: PartContext): Steps<SceneUnit> {
     context,
     new BoxGeometry(0.28, 0.14, 1.1),
     materialOf(context, UNDIMMED_GROUP, FINISH.lamp),
-    BACKUP_LAMPS * 2 + TUNNEL_LAMP.count,
+    BACKUP_LAMPS * 2 + TUNNEL_LAMP.count + ERECTOR_LAMP_COUNT,
   );
   lamps.frustumCulled = false;
   const forces = buildForces(context);
@@ -180,6 +184,10 @@ export function* buildBuild(context: PartContext): Steps<SceneUnit> {
       lamps.setMatrixAt(slot, dummy.matrix);
       slot += 1;
     }
+    erector.fixtures.forEach((matrix) => {
+      lamps.setMatrixAt(slot, matrix);
+      slot += 1;
+    });
     lamps.instanceMatrix.needsUpdate = true;
   };
   let soil = '';
@@ -197,6 +205,7 @@ export function* buildBuild(context: PartContext): Steps<SceneUnit> {
       SEGMENTS.forEach((_, index) =>
         poseMatrix(index, run.segments[index], pose.uPieces.value[index]),
       );
+      gapMatrix(run.segments, pose.uPieces.value[SEGMENTS.length]);
       const key = run.segments[KEY_INDEX];
       const front = ringFront(frame, frame.newest);
       keyAnchor.position.set(

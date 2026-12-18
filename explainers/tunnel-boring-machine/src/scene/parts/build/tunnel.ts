@@ -10,9 +10,12 @@ import { instancedOf, materialOf, meshOf, merged } from '../context';
 import type { PartContext } from '../context';
 import { KEPT, REMOVED, bar, hash, rgb, rod, sweep, v2 } from './geometry';
 import type { Window } from './geometry';
-import { R_IN, R_OUT, ringGeometry, streaked, tunnelTexture } from './segments';
+import { R_IN, R_OUT, ringGeometry } from './segments';
+import { lampLit, streaked } from './shading';
+import type { LampLook, StreakUniforms } from './shading';
+import { TAIL_LAMPS } from './tail';
+import { tunnelTexture } from './textures';
 import type { Texture } from 'three';
-import type { StreakUniforms } from './segments';
 
 export const FAR_END = 1200;
 const NEAR_COUNT = NEAR_RINGS + 3;
@@ -23,6 +26,8 @@ export const TUNNEL_LAMP = { step: 12, count: 90, x: -5.9, y: 3.2 } as const;
 export const WALKWAY = { y: -6.0, x: [-2.4, 2.4] } as const;
 const RAIL_X = 3.2;
 const DUCT = { x: -1.7, y: 5.2, r: 0.6 } as const;
+const FAR_POOL = { glow: 1.1, width: 0.55 } as const;
+const SECTION_LOOK: LampLook = { gain: 0.7, wrap: 0.3, shine: 8, spec: 0 };
 
 export interface RingFrame {
   travel: number;
@@ -184,14 +189,20 @@ export function buildTunnel(
 ): Tunnel {
   const texture = context.tracker.track(tunnelTexture());
   const nearFinish = { ...FINISH.concrete, map: pieces };
-  const near = streaked(materialOf(context, UNDIMMED_GROUP, nearFinish), uniforms, 'near', 6, 0.22);
+  const near = lampLit(
+    streaked(materialOf(context, UNDIMMED_GROUP, nearFinish), uniforms, 'near', 6, 0.22),
+    'near',
+    TAIL_LAMPS,
+    SECTION_LOOK,
+  );
   const farFinish = { ...FINISH.concrete, map: texture };
   const far = streaked(
     materialOf(context, UNDIMMED_GROUP, farFinish),
     farUniforms,
     'far',
     TUNNEL_LAMP.step,
-    0.3,
+    FAR_POOL.glow,
+    { angle: Math.atan2(TUNNEL_LAMP.y, TUNNEL_LAMP.x), width: FAR_POOL.width },
   );
   const fitFinish = { ...FINISH.machinePaint, color: '#ffffff', vertexColors: true };
   const meshes: Record<'whole' | 'kept', InstancedMesh> = {

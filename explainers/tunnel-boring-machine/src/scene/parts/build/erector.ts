@@ -1,4 +1,4 @@
-import { Group, Object3D, Vector3 } from 'three';
+import { Group, Matrix4, Object3D, Vector3, Vector4 } from 'three';
 import { smoothstep } from '@core/math';
 import type { RunReading } from '../../../ids';
 import { RING } from '../../../model/constants';
@@ -9,6 +9,7 @@ import { materialOf, meshOf, merged } from '../context';
 import type { PartContext } from '../context';
 import { bar, box, rgb, rod, sweep, v2 } from './geometry';
 import { R_IN } from './segments';
+import type { LampLook, LampUniforms } from './shading';
 
 const HALF_THICK = (RING.outer - RING.inner) / 4;
 const PICK_R = RING_MID_RADIUS - 2.5 - HALF_THICK;
@@ -18,7 +19,19 @@ const PARK = Math.PI;
 const YELLOW = rgb('#d8a92b');
 const GREY = rgb('#6b7177');
 const RUBBER = rgb('#1c1c1c');
+const AXIS = new Vector3(0, 0, 1);
 const WHOLE = [() => 0, () => Math.PI * 2] as const;
+const ARM_LAMP = { at: new Vector3(0.62, 3.6, -0.75), reach: 5.5 } as const;
+const SUPPORT_LAMP = new Vector4(2.2, 2.8, -16.7, 7.5);
+const FILL_LAMP = new Vector4(30, 30, -32, 70);
+export const ERECTOR_LAMP_COUNT = 2;
+export const RING_LOOK: LampLook = {
+  gain: 1.0,
+  wrap: 0.35,
+  shine: 36,
+  spec: 1.4,
+  gloss: 'smoothstep(0.13, 0.06, vColor.g) * step(0.04, vColor.g)',
+};
 
 function support() {
   const at = (x: number, y: number, z: number) => new Vector3(x, y, z);
@@ -76,6 +89,8 @@ function arm() {
 export interface Erector {
   readonly root: Group;
   readonly anchor: Object3D;
+  readonly lamps: LampUniforms;
+  readonly fixtures: readonly Matrix4[];
   setState(run: RunReading, s: number): void;
 }
 
@@ -123,14 +138,26 @@ export function buildErector(context: PartContext): Erector {
   const root = new Group();
   root.name = 'erector';
   root.add(meshOf(context, support(), material), turning);
+  const armLamp = new Vector4();
+  const lamps = { uLamps: { value: [armLamp, SUPPORT_LAMP, FILL_LAMP] } };
+  const fixtures = [
+    new Matrix4(),
+    new Matrix4().makeTranslation(SUPPORT_LAMP.x, SUPPORT_LAMP.y + 0.2, SUPPORT_LAMP.z - 0.3),
+  ];
   return {
     root,
     anchor,
+    lamps,
+    fixtures,
     setState(run, s) {
       const pose = poseAt(run, s);
       turning.rotation.z = -pose.azimuth;
       turning.position.z = pose.z - RING_BUILD_Z;
       reach.position.y = pose.plateR - R_IN;
+      const at = ARM_LAMP.at.clone().applyAxisAngle(AXIS, -pose.azimuth);
+      at.z += pose.z;
+      armLamp.set(at.x, at.y, at.z, ARM_LAMP.reach);
+      fixtures[0].makeRotationZ(-pose.azimuth).setPosition(at.x, at.y, at.z - 0.25);
     },
   };
 }

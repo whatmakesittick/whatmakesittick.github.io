@@ -6,6 +6,7 @@ import {
   Object3D,
   TubeGeometry,
   Vector3,
+  Vector4,
 } from 'three';
 import type { BufferGeometry } from 'three';
 import { JACK_PAIRS } from '../../../model/constants';
@@ -14,6 +15,8 @@ import { FINISH } from '../../finishes';
 import { instancedOf, materialOf, meshOf, merged } from '../context';
 import type { PartContext } from '../context';
 import { box, paint, rgb, rod, sweep, v2 } from './geometry';
+import { lampLit } from './shading';
+import type { LampLook } from './shading';
 
 const BASE_Z = SHIELD.thrustRingZ;
 const HEAD_Z = -6.7;
@@ -22,6 +25,17 @@ const BODY_R = 0.21;
 const ROD_R = 0.12;
 export const SHOE = { depth: 0.24, width: 1.05, height: 0.5 } as const;
 const ANCHOR_PAIR = 23;
+const JACK_LAMPS = {
+  uLamps: {
+    value: [
+      new Vector4(2.5, 4, -10, 9),
+      new Vector4(13, 10, -17, 16),
+      new Vector4(0, -1.5, -8.2, 8),
+    ],
+  },
+};
+const ROD_LOOK: LampLook = { gain: 0.35, wrap: 0.6, shine: 22, spec: 2.2 };
+const BODY_LOOK: LampLook = { gain: 0.55, wrap: 0.4, shine: 10, spec: 0.12 };
 
 function polarAt(azDeg: number, r: number, z: number): Vector3 {
   const az = (azDeg * Math.PI) / 180;
@@ -98,20 +112,31 @@ export interface Jacks {
 
 export function buildJacks(context: PartContext): Jacks {
   const bodyFinish = { ...FINISH.jackCylinder, vertexColors: true };
-  const body = meshOf(context, frame(), materialOf(context, 'jacks', bodyFinish));
+  const bodyMaterial = lampLit(
+    materialOf(context, 'jacks', bodyFinish),
+    'jackBody',
+    JACK_LAMPS,
+    BODY_LOOK,
+  );
+  const body = meshOf(context, frame(), bodyMaterial);
   const rodGeometry = new CylinderGeometry(ROD_R, ROD_R, 1, 14, 1, true)
     .rotateX(Math.PI / 2)
     .translate(0, 0, -0.5);
   const rods = instancedOf(
     context,
     rodGeometry,
-    materialOf(context, 'jacks', FINISH.jackRod),
+    lampLit(materialOf(context, 'jacks', FINISH.jackRod), 'jackRod', JACK_LAMPS, ROD_LOOK),
     JACK_PAIRS * 2,
   );
   const shoes = instancedOf(
     context,
     shoe(),
-    materialOf(context, 'jacks', { ...FINISH.machineDark, vertexColors: true }),
+    lampLit(
+      materialOf(context, 'jacks', { ...FINISH.machineDark, vertexColors: true }),
+      'jackShoe',
+      JACK_LAMPS,
+      BODY_LOOK,
+    ),
     JACK_PAIRS,
   );
   const root = new Group();

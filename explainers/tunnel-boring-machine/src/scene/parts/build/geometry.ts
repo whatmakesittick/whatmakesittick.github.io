@@ -77,7 +77,7 @@ export interface SweepOptions {
   steps: number;
   caps?: boolean;
   shade?: Shade;
-  uv?: (phi: number, r: number, z: number) => readonly [number, number];
+  uv?: (phi: number, r: number, z: number, nr: number, nz: number) => readonly [number, number];
 }
 
 function at(r: number, z: number, phi: number): Vector3 {
@@ -99,7 +99,7 @@ export function sweep(
     const corner = (p: Vector2, t: number) => {
       const phi = phiOf(p, t);
       const n = new Vector3(Math.cos(phi) * n2[0], Math.sin(phi) * n2[0], n2[1]);
-      sink.push(at(p.x, p.y, phi), n, uv(phi, p.x, p.y), shade(p.x, p.y, false));
+      sink.push(at(p.x, p.y, phi), n, uv(phi, p.x, p.y, n2[0], n2[1]), shade(p.x, p.y, false));
     };
     for (let j = 0; j < steps; j += 1) {
       const t0 = j / steps;
@@ -150,7 +150,7 @@ function cap(
     const order = face.dot(want) < 0 ? [0, 2, 1] : [0, 1, 2];
     order.forEach((o) => {
       const [r, z, phi] = meta[k + o];
-      sink.push(corners[k + o], want, uv(phi, r, z), shade(r, z, true));
+      sink.push(corners[k + o], want, uv(phi, r, z, 0, 0), shade(r, z, true));
     });
   }
   flat.dispose();

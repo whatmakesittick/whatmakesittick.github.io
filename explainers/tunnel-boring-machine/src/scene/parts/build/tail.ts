@@ -1,4 +1,4 @@
-import { CanvasTexture, Group, Object3D, RepeatWrapping, SRGBColorSpace } from 'three';
+import { CanvasTexture, Group, Object3D, RepeatWrapping, SRGBColorSpace, Vector4 } from 'three';
 import type { BufferGeometry, Mesh } from 'three';
 import { SHIELD, TAIL_SEAL } from '../../../model/layout';
 import { THEME } from '../../../theme';
@@ -8,6 +8,8 @@ import type { PartContext } from '../context';
 import { KEPT, REMOVED, TAU, hash, rgb, sweep, v2 } from './geometry';
 import type { Window } from './geometry';
 import { R_OUT } from './segments';
+import { lampLit } from './shading';
+import type { LampLook } from './shading';
 
 const SKIN_IN = SHIELD.outerDiameter / 2 - SHIELD.thickness;
 const CUT_R = 7.7;
@@ -18,11 +20,18 @@ const GROUT_BACK = -128;
 const GROUT_POINT_DEG = [30, 90, 150, 210, 270, 330];
 const STEEL = rgb('#b4b9bd');
 const TIPS = rgb('#dfe2e4');
-const GREASE = rgb(THEME.grease, 0.7);
+const GREASE = rgb(THEME.grease, 0.75);
+const PLATE = rgb('#6f7a84');
+const CLAMP = rgb('#4a5158');
+export const TAIL_LAMPS = {
+  uLamps: { value: [new Vector4(3.4, 6.6, -14.8, 4.5), new Vector4(2.6, 5.4, -17.6, 4.5)] },
+};
+const SEAL_LOOK: LampLook = { gain: 0.9, wrap: 0.3, shine: 28, spec: 1.1 };
+const GROUT_LOOK: LampLook = { gain: 0.6, wrap: 0.3, shine: 8, spec: 0 };
 const FLOW_SPEED = 0.35;
 
 function sealParts(window: Window, steps: number): BufferGeometry {
-  const shade = (r: number) => (r < 7.46 ? TIPS : STEEL);
+  const shade = (r: number) => (r < 7.46 ? TIPS : r > SKIN_IN - 0.02 ? CLAMP : STEEL);
   const parts = ROWS.map((z) =>
     sweep(
       v2([
@@ -46,7 +55,7 @@ function sealParts(window: Window, steps: number): BufferGeometry {
         [R_OUT + 0.005, PLATE_Z - 0.08],
       ]),
       window,
-      { steps, shade: () => STEEL },
+      { steps, shade: () => PLATE },
     ),
   );
   ROWS.slice(0, -1).forEach((z, i) => {
@@ -127,13 +136,19 @@ export function buildTail(context: PartContext): Tail {
     metalness: 0.25,
     roughness: 0.4,
   };
-  const sealMaterial = materialOf(context, 'tailSeal', sealFinish);
+  const sealMaterial = lampLit(
+    materialOf(context, 'tailSeal', sealFinish),
+    'seal',
+    TAIL_LAMPS,
+    SEAL_LOOK,
+  );
   const texture = context.tracker.track(groutTexture());
-  const groutMaterial = materialOf(context, 'grout', {
-    ...FINISH.grout,
-    vertexColors: true,
-    map: texture,
-  });
+  const groutMaterial = lampLit(
+    materialOf(context, 'grout', { ...FINISH.grout, vertexColors: true, map: texture }),
+    'grout',
+    TAIL_LAMPS,
+    GROUT_LOOK,
+  );
   const keptSeal = meshOf(context, sealParts(KEPT, 48), sealMaterial);
   const removedSeal = meshOf(context, sealParts(REMOVED, 28), sealMaterial);
   const keptGrout = meshOf(context, groutTube(KEPT, 48), groutMaterial);

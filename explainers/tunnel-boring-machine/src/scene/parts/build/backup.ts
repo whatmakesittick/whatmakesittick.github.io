@@ -13,6 +13,7 @@ import { FINISH } from '../../finishes';
 import { materialOf, meshOf, merged } from '../context';
 import type { PartContext } from '../context';
 import { bar, box, paint, rgb, rod } from './geometry';
+import { cabin, cabinet, crate, cylinderTank, drum, saddles, tank, transformer } from './kit';
 import { R_IN } from './segments';
 
 export const COLUMN_X = 3.2;
@@ -34,7 +35,6 @@ const FRAME = rgb('#4d5a66');
 const RAIL = rgb('#d8a92b');
 const DARK = rgb('#2a2e33');
 const CABIN = rgb('#c9cdd0');
-const GLASS = rgb('#24384a');
 const TANK = rgb('#8a9399');
 const DRUM = rgb('#a4462e');
 
@@ -84,31 +84,38 @@ function gantryFrames(z0: number, z1: number, parts: BufferGeometry[]) {
 function contents(g: number, z0: number, parts: BufferGeometry[]) {
   const deck = DECKS.upper.y;
   if (g === 0) {
-    parts.push(box([3.4, 2.5, 6], [-2.6, deck + 1.25, z0 - 5], CABIN));
-    parts.push(box([3.42, 0.8, 5.4], [-2.6, deck + 1.6, z0 - 5], GLASS));
+    parts.push(...cabin([-2.6, deck + 1.25, z0 - 5], [3.4, 2.5, 6], CABIN));
     [0, 1, 2].forEach((i) =>
-      parts.push(box([1.7, 2.1, 1.6], [2.4, deck + 1.05, z0 - 12 - i * 2.2], TANK)),
+      parts.push(...transformer([2.4, deck + 0.85, z0 - 12 - i * 2.7], TANK)),
     );
     [0, 1, 2, 3].forEach((i) =>
-      parts.push(box([0.8, 1.9, 1.2], [4.6, DECKS.lower.y + 0.95, z0 - 3 - i * 1.4], CABIN)),
+      parts.push(
+        ...cabinet([4.3, DECKS.lower.y + 0.95, z0 - 3 - i * 1.3], [0.7, 1.9, 1.2], CABIN, 1),
+      ),
     );
   } else if (g === 1) {
     [0, 1].forEach((i) =>
-      parts.push(
-        rod(at(2.2, deck, z0 - 6 - i * 7), at(2.2, deck + 2.3, z0 - 6 - i * 7), 0.85, TANK, 14),
-      ),
+      parts.push(...cylinderTank(at(2.2, deck, z0 - 6 - i * 7), 0.85, 2.3, TANK)),
     );
     parts.push(bar(at(0, TOP_Y - 0.4, z0), at(0, TOP_Y - 0.4, z0 - 22), 0.3, 0.5, RAIL));
     parts.push(box([1.0, 0.6, 1.4], [0, TOP_Y - 0.95, z0 - 9], DARK));
+    parts.push(rod(at(0, TOP_Y - 1.25, z0 - 9), at(0, deck + 1.2, z0 - 9), 0.025, DARK, 4));
     [0, 1, 2].forEach((i) =>
-      parts.push(box([1.2, 0.9, 1.2], [-3.2 + i * 1.5, deck + 0.45, z0 - 15], rgb('#8b6d47'))),
+      parts.push(...crate([-3.2 + i * 1.5, deck + 0.52, z0 - 15], rgb('#8b6d47'))),
+    );
+    [0, 1].forEach((i) =>
+      parts.push(
+        ...cabinet([4.3, DECKS.lower.y + 0.95, z0 - 4 - i * 1.3], [0.7, 1.9, 1.2], CABIN, 1),
+      ),
     );
   } else {
-    parts.push(rod(at(-1.0, deck + 1.6, z0 - 8), at(1.0, deck + 1.6, z0 - 8), 1.5, DRUM, 18));
+    parts.push(...drum(at(0, deck + 1.6, z0 - 8), 1.5, 2.0, DRUM));
     [-1, 1].forEach((side) =>
-      parts.push(box([0.3, 1.8, 0.3], [side * 1.15, deck + 0.8, z0 - 8], FRAME)),
+      parts.push(box([0.3, 1.8, 0.3], [side * 1.4, deck + 0.8, z0 - 8], FRAME)),
     );
-    parts.push(rod(at(-2.5, deck + 0.9, z0 - 16), at(-0.8, deck + 0.9, z0 - 16), 0.9, DARK, 14));
+    const from = at(-2.6, deck + 1.0, z0 - 16);
+    const to = at(-0.6, deck + 1.0, z0 - 16);
+    parts.push(...tank(from, to, 0.9, TANK), ...saddles(from, to, 0.9, deck));
     for (let k = 0; k < 6; k += 1)
       parts.push(
         rod(
