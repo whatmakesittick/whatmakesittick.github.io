@@ -21,6 +21,7 @@
     "duringInShaft": "{{distance}} dentro del pozo, {{phase}}",
     "speedValue": "{{factor}}×",
     "speedDescribe": "{{factor}} veces la velocidad normal",
+    "speedNormal": "velocidad normal",
     "phase": {
       "push": "Excavación",
       "build": "Montaje del anillo",
@@ -112,10 +113,10 @@
     "waterPressure": "Agua en el frente",
     "thrust": "Empuje",
     "advance": "Avance",
-    "inShaft": "{{value}} dentro del pozo",
+    "inShaft": "ya {{value}} dentro del pozo",
     "drained": "Cámara vacía",
     "pumpedDown": "Nivel rebajado",
-    "faceOpen": "Frente abierto",
+    "faceOpen": "Pared atravesada",
     "overhaul": "En revisión",
     "stopped": "Detenido",
     "window": {
@@ -123,7 +124,7 @@
       "inside": "Estable, en el rango seguro",
       "high": "Presión muy alta: el lodo puede escapar",
       "released": "Presión rebajada junto al pozo",
-      "open": "Abierto"
+      "open": "Pared atravesada"
     }
   },
   "gauge": {

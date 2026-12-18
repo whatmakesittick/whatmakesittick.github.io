@@ -21,6 +21,7 @@
     "duringInShaft": "立坑に入って{{distance}}、{{phase}}",
     "speedValue": "{{factor}}倍速",
     "speedDescribe": "通常の{{factor}}倍の速さ",
+    "speedNormal": "通常の速さ",
     "phase": {
       "push": "掘進",
       "build": "リング組立",

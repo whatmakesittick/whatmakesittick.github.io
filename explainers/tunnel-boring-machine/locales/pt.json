@@ -21,6 +21,7 @@
     "duringInShaft": "{{distance}} dentro do poço, {{phase}}",
     "speedValue": "{{factor}}x",
     "speedDescribe": "{{factor}} vezes a velocidade normal",
+    "speedNormal": "velocidade normal",
     "phase": {
       "push": "Avanço",
       "build": "Montagem do anel",
@@ -112,10 +113,10 @@
     "waterPressure": "Água na frente",
     "thrust": "Empuxo",
     "advance": "Avanço",
-    "inShaft": "{{value}} dentro do poço",
+    "inShaft": "já {{value}} dentro do poço",
     "drained": "Câmara vazia",
     "pumpedDown": "Rebaixada",
-    "faceOpen": "Frente aberta",
+    "faceOpen": "Parede rompida",
     "overhaul": "Em revisão",
     "stopped": "Parado",
     "window": {
@@ -123,7 +124,7 @@
       "inside": "Dentro da janela segura",
       "high": "Pressão alta demais: a lama pode escapar",
       "released": "Pressão aliviada perto do poço",
-      "open": "Frente aberta"
+      "open": "Parede rompida"
     }
   },
   "gauge": {

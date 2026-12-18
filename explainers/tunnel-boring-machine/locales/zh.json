@@ -21,6 +21,7 @@
     "duringInShaft": "进入竖井{{distance}}，{{phase}}",
     "speedValue": "{{factor}}倍速",
     "speedDescribe": "正常速度的{{factor}}倍",
+    "speedNormal": "正常速度",
     "phase": {
       "push": "推进",
       "build": "管片拼装",

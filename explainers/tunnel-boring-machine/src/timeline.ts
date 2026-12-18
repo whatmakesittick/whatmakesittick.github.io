@@ -34,6 +34,7 @@ export function formatSpeed(speed: number): string {
 }
 
 function describeSpeed(speed: number): string {
+  if (speed === SPEED_RANGE.default) return t('timeline.speedNormal');
   return t('timeline.speedDescribe', { factor: formatNumber(speed) });
 }
 

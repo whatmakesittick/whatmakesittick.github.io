@@ -21,6 +21,7 @@
     "duringInShaft": "{{distance}} into the shaft, {{phase}}",
     "speedValue": "{{factor}}x",
     "speedDescribe": "{{factor}} times the normal speed",
+    "speedNormal": "normal speed",
     "phase": {
       "push": "Push",
       "build": "Ring build",
@@ -112,10 +113,10 @@
     "waterPressure": "Water at the face",
     "thrust": "Thrust",
     "advance": "Advance",
-    "inShaft": "{{value}} into the shaft",
+    "inShaft": "already {{value}} inside",
     "drained": "Chamber drained",
     "pumpedDown": "Pumped down",
-    "faceOpen": "Face open",
+    "faceOpen": "Broken through",
     "overhaul": "Overhaul",
     "stopped": "Stopped",
     "window": {
@@ -123,7 +124,7 @@
       "inside": "Inside the safe window",
       "high": "Too high: slurry can break out",
       "released": "Let down near the shaft",
-      "open": "Face open"
+      "open": "Broken through"
     }
   },
   "gauge": {

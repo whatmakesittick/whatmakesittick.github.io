@@ -21,6 +21,7 @@
     "duringInShaft": "{{distance}} dans le puits, {{phase}}",
     "speedValue": "×{{factor}}",
     "speedDescribe": "{{factor}} fois la vitesse normale",
+    "speedNormal": "vitesse normale",
     "phase": {
       "push": "Creusement",
       "build": "Pose de l’anneau",
@@ -112,10 +113,10 @@
     "waterPressure": "Eau au front",
     "thrust": "Poussée",
     "advance": "Avancement",
-    "inShaft": "{{value}} dans le puits",
+    "inShaft": "déjà {{value}} dans le puits",
     "drained": "Chambre vidée",
     "pumpedDown": "Nappe rabattue",
-    "faceOpen": "Front ouvert",
+    "faceOpen": "Paroi franchie",
     "overhaul": "En révision",
     "stopped": "À l’arrêt",
     "window": {

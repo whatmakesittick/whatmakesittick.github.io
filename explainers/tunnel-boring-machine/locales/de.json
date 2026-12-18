@@ -21,6 +21,7 @@
     "duringInShaft": "{{distance}} im Schacht, {{phase}}",
     "speedValue": "{{factor}}×",
     "speedDescribe": "{{factor}}-faches Normaltempo",
+    "speedNormal": "Normaltempo",
     "phase": {
       "push": "Vortrieb",
       "build": "Ringbau",
@@ -112,10 +113,10 @@
     "waterPressure": "Wasserdruck",
     "thrust": "Vortriebskraft",
     "advance": "Tempo",
-    "inShaft": "{{value}} im Schacht",
+    "inShaft": "schon {{value}} im Schacht",
     "drained": "Kammer leer",
     "pumpedDown": "Abgesenkt",
-    "faceOpen": "Ortsbrust offen",
+    "faceOpen": "Durchbruch erfolgt",
     "overhaul": "Revision",
     "stopped": "Stillstand",
     "window": {
@@ -123,7 +124,7 @@
       "inside": "Druck im sicheren Bereich",
       "high": "Druck zu hoch, Boden kann aufreißen",
       "released": "Druck vor dem Schacht abgebaut",
-      "open": "Offen"
+      "open": "Durchbruch erfolgt"
     }
   },
   "gauge": {
