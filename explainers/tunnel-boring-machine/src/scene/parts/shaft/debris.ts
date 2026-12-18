@@ -37,8 +37,8 @@ const HEAP_CRUMBS = 70;
 const HEAP_LIFT = 0.02;
 const STAIN = 0.1;
 const OFF_HEAP_SHRINK = 0.5;
-const HEAP_SHADOW = { width: 12.5, depth: 9, opacity: 0.6 } as const;
-const HEAD_SHADOW = { width: 15, wallHeight: 9, opacity: 0.55, from: 0.8, full: -3 } as const;
+const HEAP_SHADOW = { width: 12.5, depth: 9, opacity: 0.8 } as const;
+const HEAD_SHADOW = { width: 15, wallHeight: 9, opacity: 0.73, from: 0.8, full: -3 } as const;
 const DETAIL: Record<ClodKind, number> = { 0: 2, 1: 1, 2: 0 };
 const BROWN: Rgb = [1, 0.9, 0.76];
 

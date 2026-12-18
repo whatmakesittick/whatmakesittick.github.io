@@ -6,7 +6,7 @@ import {
   RepeatWrapping,
   SRGBColorSpace,
 } from 'three';
-import type { MeshStandardMaterial } from 'three';
+import type { MeshStandardMaterial, Texture } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { THEME } from '../../../theme';
 import { materialOf, owned } from '../context';
@@ -15,8 +15,7 @@ import { hash } from './geometry';
 
 const WALL_TEXTURE_PX = 256;
 const SILT_TEXTURE_PX = 128;
-const SOFT_TEXTURE_PX = 64;
-const SHADOW_OPACITY = 0.5;
+const SHADOW_OPACITY = 0.67;
 const MINERAL = { roughness: 0.9, metalness: 0, envMapIntensity: 0.35 } as const;
 
 export interface ShaftMaterials {
@@ -26,7 +25,7 @@ export interface ShaftMaterials {
   plug: MeshStandardMaterial;
   wet: MeshStandardMaterial;
   shadow: MeshBasicMaterial;
-  softTexture: CanvasTexture;
+  softTexture: Texture;
   person: MeshStandardMaterial;
 }
 
@@ -99,16 +98,6 @@ const paintSilt: Painter = (g, size) => {
   speckle(g, size, 1400, 500, 1);
 };
 
-const paintSoft: Painter = (g, size) => {
-  g.clearRect(0, 0, size, size);
-  const gradient = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  gradient.addColorStop(0, 'rgba(0,0,0,1)');
-  gradient.addColorStop(0.45, 'rgba(0,0,0,0.7)');
-  gradient.addColorStop(1, 'rgba(0,0,0,0)');
-  g.fillStyle = gradient;
-  g.fillRect(0, 0, size, size);
-};
-
 function bandTexture(context: PartContext): DataTexture {
   const texture = new DataTexture(new Uint8Array([0, 0, 0, 255, 255, 255, 255, 255]), 2, 1);
   texture.needsUpdate = true;
@@ -118,7 +107,7 @@ function bandTexture(context: PartContext): DataTexture {
 export function shaftMaterials(context: PartContext): ShaftMaterials {
   const concrete = canvasTexture(context, WALL_TEXTURE_PX, paintConcrete);
   const silt = canvasTexture(context, SILT_TEXTURE_PX, paintSilt);
-  const soft = canvasTexture(context, SOFT_TEXTURE_PX, paintSoft);
+  const soft = context.textures.shadow;
   const painted = { roughness: 0.62, metalness: 0.15, envMapIntensity: 0.7, vertexColors: true };
   return {
     wall: materialOf(context, UNDIMMED_GROUP, {

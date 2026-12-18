@@ -1,4 +1,5 @@
-import { Object3D } from 'three';
+import type { Object3D } from 'three';
+import { anchorAt } from '@core/scene/parts';
 import type { Steps } from '@core/scene/pacing';
 import type { AssemblyState, PartId } from '../../../ids';
 import { CUT, PORTAL } from '../../../model/layout';
@@ -6,10 +7,9 @@ import { namedGroup } from '../context';
 import type { PartContext, SceneUnit, ViewInfo } from '../context';
 import { placePortal } from '../frame';
 import { clodsOf } from './clods';
-import { buildCloud } from './cloud';
 import { buildDebris } from './debris';
-import { buildDust } from './dust';
 import { shaftMaterials } from './finishes';
+import { buildParticles } from './particles';
 import { buildPeople } from './people';
 import { HALF, LENGTH, OPENING, Pieces, TOP, WALL, shellPieces } from './pieces';
 import { plugCells, plugMesh } from './plug';
@@ -19,18 +19,11 @@ import { wallStructure } from './walls';
 const SHOW_WITHIN_M = 400;
 const FACE_PORTAL_CLEAR_M = PORTAL.flangeProud + 0.1;
 
-function anchorAt(parent: Object3D, x: number, y: number, z: number): Object3D {
-  const anchor = new Object3D();
-  anchor.position.set(x, y, z);
-  parent.add(anchor);
-  return anchor;
-}
-
 export function* buildShaft(context: PartContext): Steps<SceneUnit> {
   const materials = shaftMaterials(context);
   yield;
   const pieces = new Pieces();
-  shellPieces(pieces, materials);
+  yield* shellPieces(pieces, materials);
   wallStructure(pieces, materials);
   yield;
   sitePieces(pieces, materials);
@@ -47,9 +40,8 @@ export function* buildShaft(context: PartContext): Steps<SceneUnit> {
   const clods = clodsOf(cells);
   const debris = buildDebris(context, materials, clods);
   yield;
-  const dust = buildDust(context, cells, clods);
-  const cloud = buildCloud(context, clods);
-  const effects = namedGroup('breakthrough', debris.root, dust.points, cloud.mesh);
+  const particles = buildParticles(context, cells, clods);
+  const effects = namedGroup('breakthrough', debris.root, particles.mesh);
   portal.add(plugs.whole.mesh, plugs.section.mesh, effects);
   yield;
   const people = buildPeople(context, materials.person);
@@ -94,8 +86,7 @@ export function* buildShaft(context: PartContext): Steps<SceneUnit> {
       if (!live) return;
       plug.update(state);
       debris.update(state);
-      dust.update(state);
-      cloud.update(state);
+      particles.update(state);
     },
     update(_delta: number, view: ViewInfo) {
       people.scaleGlow(view.cameraDistance);

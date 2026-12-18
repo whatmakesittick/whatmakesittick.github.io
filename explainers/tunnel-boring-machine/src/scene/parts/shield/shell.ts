@@ -10,6 +10,7 @@ import {
 import type { BufferGeometry } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { smoothstep } from '@core/math';
+import type { Steps } from '@core/scene/pacing';
 import { CUT, DRIVE, SHIELD } from '../../../model/layout';
 import { FINISH } from '../../finishes';
 import { instancedOf, materialOf, merged, meshOf } from '../context';
@@ -170,14 +171,16 @@ export interface Shell {
   readonly anchors: { shield: Object3D; mainDrive: Object3D };
 }
 
-export function buildShell(
+export function* buildShell(
   context: PartContext,
   skinMaterial: ReturnType<typeof materialOf>,
-): Shell {
+): Steps<Shell> {
   const pieces: Pieces = { kept: [], removed: [] };
   skin(pieces);
+  yield;
   chamberWalls(pieces);
   const { kept, cut } = drive();
+  yield;
   const driveLight = materialOf(context, 'mainDrive', SHIELD_FINISH.drive);
   const driveDark = materialOf(context, 'mainDrive', FINISH.machineDark);
   const removed = new Group();
@@ -186,6 +189,7 @@ export function buildShell(
     meshOf(context, merged(cut.light), driveLight),
     meshOf(context, merged(cut.dark), driveDark),
   );
+  yield;
   const driveGroup = new Group();
   driveGroup.add(
     meshOf(context, merged(kept.light), driveLight),
@@ -194,6 +198,8 @@ export function buildShell(
   const mainDrive = new Object3D();
   mainDrive.position.set(2.6, 2.2, DRIVE.z - 0.6);
   driveGroup.add(mainDrive);
+  const keptSkin = meshOf(context, merged(pieces.kept), skinMaterial);
+  yield;
   const lamps = instancedOf(
     context,
     new BoxGeometry(...LAMP.size),
@@ -212,6 +218,6 @@ export function buildShell(
   shield.position.set(0, SKIN_OUT, -8);
   const root = new Group();
   root.name = 'shieldBody';
-  root.add(meshOf(context, merged(pieces.kept), skinMaterial), removed, driveGroup, lamps, shield);
+  root.add(keptSkin, removed, driveGroup, lamps, shield);
   return { root, removed, anchors: { shield, mainDrive } };
 }

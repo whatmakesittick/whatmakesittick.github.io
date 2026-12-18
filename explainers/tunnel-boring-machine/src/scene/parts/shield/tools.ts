@@ -15,7 +15,7 @@ import { Z_AXIS, block, flat, lathe, radialFrame, tint } from './solids';
 const SCRAPER = { size: [0.22, 0.14, 0.34], tip: [0.24, 0.05, 0.07], radius: 0.025 } as const;
 const MAIN_SPAN = [1.95, 6.65] as const;
 const AUX_SPAN = [2.6, 6.5] as const;
-const DISC = { radius: 0.215, steps: 16, span: [1.9, 6.7] } as const;
+const DISC = { radius: 0.215, steps: 11, span: [1.9, 6.7] } as const;
 const GAUGE = { r: 7.48, z: -0.52, tilt: 0.9 } as const;
 const COPY = { r: 7.42, z: -0.85, arms: [0, 6] } as const;
 const SIDE_GAP = 0.09;
@@ -132,11 +132,11 @@ export function* buildCutterhead(context: PartContext, mud: MudUniforms): Steps<
   );
   const clinging = lumps();
   const lumpMesh = instancedOf(context, lumpGeometry(), paint, clinging.length);
-  const structure = headStructure(discs, gauges);
+  const structure = yield* headStructure(discs, gauges);
   yield;
-  const parts = [structure, ...armDetails()];
+  const details = yield* armDetails();
   yield;
-  const body = meshOf(context, merged(parts), paint);
+  const body = meshOf(context, merged([...structure, ...details]), paint);
   yield;
   const spin = new Group();
   spin.add(

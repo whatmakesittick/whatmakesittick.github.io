@@ -21,7 +21,7 @@ export function* buildShield(context: PartContext): Steps<SceneUnit> {
     SHIELD_FINISH.skin.color,
     'skin',
   );
-  const shell = buildShell(context, skin);
+  const shell = yield* buildShell(context, skin);
   yield;
   const slurry = buildSlurry(context, mud);
   const root = namedGroup('shield', head.root, shell.root, slurry.root);

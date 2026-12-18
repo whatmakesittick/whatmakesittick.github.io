@@ -2,7 +2,7 @@ import { Matrix4, Vector2, Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
 import { smoothstep } from '@core/math';
 import { HEAD } from '../../../model/layout';
-import { merged } from '../context';
+import type { Steps } from '@core/scene/pacing';
 import {
   TAU,
   Z_AXIS,
@@ -183,20 +183,23 @@ function housings(frames: readonly Matrix4[], z: number): BufferGeometry[] {
   });
 }
 
-export function headStructure(
+export function* headStructure(
   discFrames: readonly Matrix4[],
   gaugeFrames: readonly Matrix4[],
-): BufferGeometry {
+): Steps<BufferGeometry[]> {
+  const plate = tint(facePlate(), paint(1));
+  yield;
   const arms = Array.from({ length: ARMS }, (_, i) =>
     tint(arm(i), paint(0.9 + 0.15 * hash(i + 3))),
   );
-  return merged([
-    tint(facePlate(), paint(1)),
+  yield;
+  return [
+    plate,
     tint(rim(), paint(0.92)),
     ...arms,
     ...centre(),
     ...struts(),
     ...housings(discFrames, HOUSING.z),
     ...housings(gaugeFrames, HOUSING.gaugeZ),
-  ]);
+  ];
 }

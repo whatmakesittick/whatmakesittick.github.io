@@ -1,6 +1,7 @@
 import { CylinderGeometry, Euler, IcosahedronGeometry, Matrix4, Quaternion, Vector3 } from 'three';
 import type { BufferGeometry, InstancedMesh } from 'three';
 import { smoothstep } from '@core/math';
+import type { Steps } from '@core/scene/pacing';
 import { ARMS, HEAD_Z, armAngle, armHalf, paint } from './head';
 import { TAU, Z_AXIS, beam, block, flat, hash, tint } from './solids';
 
@@ -47,7 +48,7 @@ function bolts(arm: number): BufferGeometry[] {
   for (let r = PLATE.from + 0.1; r < PLATE.to - 0.05; r += BOLT.step) {
     [edge, -edge].forEach((t) => {
       const at = onArm(arm, r, t, z);
-      const bolt = new CylinderGeometry(BOLT.radius, BOLT.radius, BOLT.height, 6);
+      const bolt = new CylinderGeometry(BOLT.radius, BOLT.radius, BOLT.height, 4);
       pieces.push(
         tint(bolt.rotateX(Math.PI / 2).translate(at.x, at.y, at.z), flat(0.75, 0.8, 0.4)),
       );
@@ -79,13 +80,13 @@ function coneBolts(): BufferGeometry[] {
   });
 }
 
-export function armDetails(): BufferGeometry[] {
-  const arms = Array.from({ length: ARMS }, (_, arm) => [
-    ...plates(arm),
-    ...bolts(arm),
-    ...hardFacing(arm),
-  ]);
-  return [...arms.flat(), ...coneBolts()];
+export function* armDetails(): Steps<BufferGeometry[]> {
+  const parts = coneBolts();
+  for (let arm = 0; arm < ARMS; arm += 1) {
+    parts.push(...plates(arm), ...bolts(arm), ...hardFacing(arm));
+    if (arm % 3 === 2) yield;
+  }
+  return parts;
 }
 
 export interface Lump {
@@ -95,7 +96,7 @@ export interface Lump {
 }
 
 export function lumpGeometry(): BufferGeometry {
-  return tint(new IcosahedronGeometry(1, 1), flat(0.9, 0, 1));
+  return tint(new IcosahedronGeometry(1, 0), flat(0.9, 0, 1));
 }
 
 export function lumps(): Lump[] {
