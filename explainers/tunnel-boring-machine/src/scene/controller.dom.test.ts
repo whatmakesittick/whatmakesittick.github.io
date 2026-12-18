@@ -12,8 +12,10 @@ const ARRIVAL_S = 106;
 const OUT_S = 160;
 const PUSH_S = 8;
 const SHAFT_EYE_MAX_M = 2.5;
+const SOFTWARE_STAGE = { width: 412, height: 870 } as const;
+const SOFTWARE_PIXELS_MAX = 200_000;
 
-function dependencies() {
+function dependencies(software = false) {
   const camera = new PerspectiveCamera();
   const controls = { target: new Vector3() };
   const rig = {
@@ -32,17 +34,31 @@ function dependencies() {
   };
   const renderer = {
     compileAsync: vi.fn(async () => undefined),
+    setPixelRatio: vi.fn(),
+    setSize: vi.fn(),
   };
+  const removeResize = vi.fn();
+  const onResize = vi.fn((listener: (size: typeof SOFTWARE_STAGE) => void) => {
+    listener(SOFTWARE_STAGE);
+    return removeResize;
+  });
   const fake = {
     scene: new Scene(),
     materials: new MaterialLibrary(),
     textures: createSceneTextures(),
     labels: { attach: vi.fn() },
     rig,
-    viewport: { renderer },
+    viewport: { renderer, onResize, quality: { software } },
     invalidate: vi.fn(),
   };
-  return { fake, rig, controller: fake as unknown as TunnelControllerDependencies };
+  return {
+    fake,
+    rig,
+    renderer,
+    onResize,
+    removeResize,
+    controller: fake as unknown as TunnelControllerDependencies,
+  };
 }
 
 function assemblyState(phase: number, preset: PresetId = 'breakthrough') {
@@ -63,6 +79,21 @@ describe('tunnel boring machine controller', () => {
     expect(fake.scene.children).toHaveLength(1);
     tunnel.dispose();
     expect(fake.scene.children).toHaveLength(0);
+  });
+
+  it('draws fewer pixels only when WebGL runs in software', () => {
+    const hardware = dependencies();
+    new TunnelController(hardware.controller).dispose();
+    expect(hardware.onResize).not.toHaveBeenCalled();
+    const software = dependencies(true);
+    const tunnel = new TunnelController(software.controller);
+    const [ratio] = software.renderer.setPixelRatio.mock.lastCall ?? [];
+    const { width, height } = SOFTWARE_STAGE;
+    expect(ratio).toBeLessThan(1);
+    expect(width * height * (ratio ?? 1) ** 2).toBeLessThanOrEqual(SOFTWARE_PIXELS_MAX + 1);
+    expect(software.renderer.setSize).toHaveBeenLastCalledWith(width, height, false);
+    tunnel.dispose();
+    expect(software.removeResize).toHaveBeenCalled();
   });
 
   it('follows the shaft as it comes, then backs off as the machine comes out', async () => {

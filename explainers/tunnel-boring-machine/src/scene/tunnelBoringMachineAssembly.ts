@@ -61,7 +61,7 @@ class TunnelBoringMachineAssembly implements Assembly {
     }
     yield;
     applyEnvironment(this.root, context.environment);
-    applyPitSun(this.root);
+    if (!context.software) applyPitSun(this.root);
     this.setState(this.state);
     return this;
   }

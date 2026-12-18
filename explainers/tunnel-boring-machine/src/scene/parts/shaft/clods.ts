@@ -1,5 +1,5 @@
 import { HEAP_CLEAR_S, plugAt } from '../../../model/breakthrough';
-import { GRAVITY } from '../../../model/constants';
+import { GRAVITY, HEAP_M } from '../../../model/constants';
 import { PORTAL } from '../../../model/layout';
 import { hash, smooth } from './geometry';
 import { FLOOR } from './pieces';
@@ -8,7 +8,13 @@ import type { Cell } from './plug';
 export const CLOD_KIND = { slab: 0, chunk: 1, crumb: 2 } as const;
 export type ClodKind = (typeof CLOD_KIND)[keyof typeof CLOD_KIND];
 
-export const HEAP = { halfWidth: 4, out: 5, crest: 0.7, height: 2.5 } as const;
+const HEAP_CREST_M = 0.7;
+export const HEAP = {
+  halfWidth: HEAP_M.width / 2,
+  out: HEAP_M.reach,
+  crest: HEAP_CREST_M,
+  height: HEAP_M.height,
+} as const;
 const FACE_Z = -PORTAL.plugRecess + 0.12;
 const SETTLE_S = 0.45;
 const CHUNKS_PER_CELL = 3;

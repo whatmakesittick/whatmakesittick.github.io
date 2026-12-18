@@ -23,6 +23,7 @@ export type TunnelControllerDependencies = Pick<
 export type ViewFramer = Pick<CameraViews<CameraView, RegionId>, 'frame'>;
 
 const TARGET_FLOOR_Y = SHAFT.floorY;
+const SOFTWARE_MAX_PIXELS = 200_000;
 const START_CONTEXT: FrameContext = { distance: D_START, surfaceTop: 0 };
 
 function pointOf({ x, y, z }: Vector3): Point {
@@ -35,6 +36,7 @@ export class TunnelController {
   private readonly cameraViews: CameraViews<CameraView, RegionId>;
   private readonly shaftAnchor = new Object3D();
   private readonly removeGuard: () => void;
+  private readonly removeResize: () => void;
   private assembly: Assembly | null = null;
   private view: CameraView | null = null;
   private context: FrameContext = START_CONTEXT;
@@ -50,6 +52,10 @@ export class TunnelController {
     });
     this.views = { frame: (view, animate, variant) => this.frameView(view, animate, variant) };
     this.removeGuard = dependencies.rig.onChange(() => this.guardCamera());
+    const { viewport } = dependencies;
+    this.removeResize = viewport.quality?.software
+      ? viewport.onResize(({ width, height }) => this.capPixels(width, height))
+      : () => {};
   }
 
   async build(state: AssemblyState): Promise<void> {
@@ -87,7 +93,15 @@ export class TunnelController {
 
   dispose(): void {
     this.removeGuard();
+    this.removeResize();
     this.clear();
+  }
+
+  private capPixels(width: number, height: number): void {
+    const { renderer } = this.dependencies.viewport;
+    renderer.setPixelRatio(Math.min(1, Math.sqrt(SOFTWARE_MAX_PIXELS / (width * height))));
+    renderer.setSize(width, height, false);
+    this.dependencies.invalidate();
   }
 
   private clear(): void {

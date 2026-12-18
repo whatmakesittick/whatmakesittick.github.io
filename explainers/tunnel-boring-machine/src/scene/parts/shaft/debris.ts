@@ -10,9 +10,10 @@ import {
   Quaternion,
   Vector3,
 } from 'three';
-import type { BufferGeometry, InstancedMesh, Texture } from 'three';
+import type { BufferGeometry, Texture } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import type { AssemblyState } from '../../../ids';
+import { HEAP_CLEAR_S } from '../../../model/breakthrough';
 import { THEME } from '../../../theme';
 import { instancedOf, meshOf, owned } from '../context';
 import type { PartContext } from '../context';
@@ -36,6 +37,7 @@ const HEAP_CHUNKS = 34;
 const HEAP_CRUMBS = 70;
 const HEAP_LIFT = 0.02;
 const STAIN = 0.1;
+const WINDOW_LEAD_S = 0.1;
 const OFF_HEAP_SHRINK = 0.5;
 const HEAP_SHADOW = { width: 12.5, depth: 9, opacity: 0.8 } as const;
 const HEAD_SHADOW = { width: 15, wallHeight: 9, opacity: 0.73, from: 0.8, full: -3 } as const;
@@ -65,7 +67,7 @@ function clodGeometry(detail: number, faceTone: boolean): BufferGeometry {
   const face = rgb(THEME.strengthened, 1.05);
   return tint(geometry, (p) => {
     const tone = hash(p.x * 13 + p.y * 7 + p.z * 3);
-    return faceTone && p.z > 0.3 ? shade(face, 0.62 + 0.14 * tone) : wetColour(0.5 + 0.32 * tone);
+    return faceTone && p.z > 0.3 ? shade(face, 0.8 + 0.14 * tone) : wetColour(0.8 + 0.3 * tone);
   });
 }
 
@@ -86,7 +88,7 @@ function heapGeometry(): BufferGeometry {
   const tinted = tint(geometry, (p) =>
     p.y < 0.01
       ? wetColour(0.24)
-      : wetColour(0.3 + 0.4 * smooth(0, HEAP.height, p.y) + 0.12 * hash(p.x * 5 + p.z * 11)),
+      : wetColour(0.42 + 0.4 * smooth(0, HEAP.height, p.y) + 0.12 * hash(p.x * 5 + p.z * 11)),
   );
   return metreUv(tinted, 3);
 }
@@ -194,36 +196,30 @@ export function buildDebris(
   const position = new Vector3();
   const scale = new Vector3();
   const slots = [0, 0, 0];
+  const window = [Math.min(...clods.map((clod) => clod.release)) - WINDOW_LEAD_S, HEAP_CLEAR_S[1]];
+  let written = Number.NaN;
 
-  const place = (
-    mesh: InstancedMesh,
-    kind: ClodKind,
-    at: readonly [number, number, number],
-    angles: readonly [number, number, number],
-    size: readonly [number, number, number],
-  ): void => {
-    euler.set(angles[0], angles[1], angles[2], 'YXZ');
+  const commit = (kind: ClodKind): void => {
     rotation.setFromEuler(euler);
-    matrix.compose(position.set(...at), rotation, scale.set(...size));
-    mesh.setMatrixAt(slots[kind]++, matrix);
+    matrix.compose(position, rotation, scale);
+    meshes[kind].setMatrixAt(slots[kind]++, matrix);
   };
 
   function placeClod(clod: Clod, s: number, heapNow: HeapState, keep: number): void {
-    const mesh = meshes[clod.kind];
     const since = s - clod.release;
-    if (since < 0 || keep < 0.01) return place(mesh, clod.kind, [0, 0, 0], [0, 0, 0], [0, 0, 0]);
+    if (since < 0 || keep < 0.01) {
+      scale.set(0, 0, 0);
+      return commit(clod.kind);
+    }
     const pose = clodPose(clod, since, heapNow);
     const off = pose.landed
       ? 1 - OFF_HEAP_SHRINK * smooth(0.95, 1.3, heapReach(pose.x, pose.z))
       : 1;
-    const size = clod.size.map((v) => v * keep * off) as [number, number, number];
-    place(
-      mesh,
-      clod.kind,
-      [pose.x, pose.y, pose.z],
-      [pose.pitch, clod.yaw * Math.min(1, since / 0.6), pose.roll],
-      size,
-    );
+    const k = keep * off;
+    position.set(pose.x, pose.y, pose.z);
+    euler.set(pose.pitch, clod.yaw * Math.min(1, since / 0.6), pose.roll, 'YXZ');
+    scale.set(clod.size[0] * k, clod.size[1] * k, clod.size[2] * k);
+    commit(clod.kind);
   }
 
   function placeResting(kind: ClodKind, heapNow: HeapState, fraction: number, keep: number) {
@@ -232,34 +228,35 @@ export function buildDebris(
       const x = rock.x * Math.max(heapNow.width, 0.4);
       const z = rock.z * Math.max(heapNow.width, 0.4);
       const size = shown ? rock.size * keep : 0;
-      const y = heapTop(heapNow, x, z) + size * rock.flat * 0.3;
-      const turn = hash(i + kind * 50) * 6;
-      place(
-        meshes[kind],
-        kind,
-        [x, y, z],
-        [0.3 * hash(i + 9), turn, 0.2 * hash(i + 11)],
-        [size * 1.3, size * rock.flat, size],
-      );
+      position.set(x, heapTop(heapNow, x, z) + size * rock.flat * 0.3, z);
+      euler.set(0.3 * hash(i + 9), hash(i + kind * 50) * 6, 0.2 * hash(i + 11), 'YXZ');
+      scale.set(size * 1.3, size * rock.flat, size);
+      commit(kind);
     });
   }
 
+  function placeAll(s: number, heapNow: HeapState, fraction: number): void {
+    const keep = 1 - clearedAt(s);
+    slots.fill(0);
+    clods.forEach((clod) => placeClod(clod, s, heapNow, keep));
+    placeResting(CLOD_KIND.chunk, heapNow, fraction, keep);
+    placeResting(CLOD_KIND.crumb, heapNow, fraction, keep);
+    meshes.forEach((mesh) => (mesh.instanceMatrix.needsUpdate = true));
+  }
+
   function update(state: AssemblyState): void {
-    const s = state.phase;
     const fraction = state.run.plug.heap;
     const heapNow = heapScale(fraction);
-    const keep = 1 - clearedAt(s);
     heap.visible = fraction > 0.001;
     heap.scale.set(heapNow.width, Math.max(heapNow.height, 1e-3), heapNow.width);
     shadow.mesh.visible = heap.visible;
     shadow.mesh.scale.set(0.5 + 0.5 * heapNow.width, 1, 0.5 + 0.5 * heapNow.width);
     shadow.material.opacity = HEAP_SHADOW.opacity * Math.min(1, fraction * 3);
     head.update(state.run.distance);
-    slots.fill(0);
-    clods.forEach((clod) => placeClod(clod, s, heapNow, keep));
-    placeResting(CLOD_KIND.chunk, heapNow, fraction, keep);
-    placeResting(CLOD_KIND.crumb, heapNow, fraction, keep);
-    meshes.forEach((mesh) => (mesh.instanceMatrix.needsUpdate = true));
+    const s = Math.min(Math.max(state.phase, window[0]), window[1]);
+    if (s === written) return;
+    written = s;
+    placeAll(s, heapNow, fraction);
   }
 
   return { root, update };
