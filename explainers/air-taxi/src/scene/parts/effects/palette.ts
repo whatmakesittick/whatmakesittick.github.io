@@ -22,10 +22,9 @@ const GLOW = { dark: 0.55, light: 0 } as const;
 const RING_SCALE = { dark: 1, light: 0.72 } as const;
 const SOFT_WEIGHT = { dark: 0, light: 0.22 } as const;
 const PALE = '#f4efe6';
-const WHITE = '#ffffff';
 const AIR = {
-  dark: { pale: 0, alpha: 0.85, glow: 0.3, pulse: 0.3, widthPx: 3.6 },
-  light: { pale: 0, alpha: 1, glow: 0, pulse: 0, widthPx: 3.2 },
+  dark: { ink: 0, alpha: 0.85, glow: 0.3, pulse: 0.3, widthPx: 3.6 },
+  light: { ink: 0.25, alpha: 1, glow: 0, pulse: 0, widthPx: 3.6 },
 } as const;
 export type AirLook = (typeof AIR)[Scheme];
 const SHADOW = { dark: 0.42, light: 0.5 } as const;
@@ -37,7 +36,7 @@ export function paletteOf(scheme: Scheme): EffectsPalette {
     propLift: new Color(colors.propLift),
     weight: new Color(colors.weight).lerp(new Color(PALE), SOFT_WEIGHT[scheme]),
     shortfall: new Color(colors.shortfall),
-    air: new Color(colors.air).lerp(new Color(WHITE), AIR[scheme].pale),
+    air: new Color(colors.air).lerp(new Color(OUTLINE[scheme]), AIR[scheme].ink),
     outline: new Color(OUTLINE[scheme]),
     outlineAlpha: OUTLINE_ALPHA[scheme],
     glow: GLOW[scheme],
