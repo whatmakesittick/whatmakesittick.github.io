@@ -43,8 +43,8 @@ describe('tunnel boring machine camera clamp', () => {
       floor,
       DISTANCE + SHAFT_FLOOR_MARGIN,
     ]);
-    const outside: Point = [SHAFT.halfWidth + 1, 0, DISTANCE + 5];
-    expect(clampViewCamera('shaftTop', outside, DISTANCE)[1]).toBe(
+    const atRim: Point = [SHAFT.halfWidth + 1, SHAFT_GROUND_Y - 1, DISTANCE + 5];
+    expect(clampViewCamera('shaftTop', atRim, DISTANCE)[1]).toBe(
       SHAFT_GROUND_Y + SHAFT_FLOOR_MARGIN,
     );
   });
@@ -59,13 +59,14 @@ describe('tunnel boring machine camera clamp', () => {
     });
   });
 
-  it('keeps a shaft camera behind the far wall inside the stretched pit or above the ground', () => {
+  it('keeps a low shaft camera behind the far wall inside the walls of the stretched pit', () => {
     const inside: Point = [SHAFT.halfWidth - 2, -6, DISTANCE + SHAFT.length + 20];
     expect(clampViewCamera('shaftLow', inside, DISTANCE)).toEqual(inside);
     const wide: Point = [SHAFT.halfWidth + 5, -6, DISTANCE + SHAFT.length + 20];
-    expect(clampViewCamera('shaftLow', wide, DISTANCE)[1]).toBe(
-      SHAFT_GROUND_Y + SHAFT_FLOOR_MARGIN,
-    );
+    const [x, y] = clampViewCamera('shaftLow', wide, DISTANCE);
+    expect(x).toBeLessThan(SHAFT.halfWidth);
+    expect(x).toBeGreaterThan(SHAFT.halfWidth - 1);
+    expect(y).toBe(-6);
   });
 
   it('leaves a free camera where it is', () => {

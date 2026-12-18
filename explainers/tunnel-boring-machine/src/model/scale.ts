@@ -19,6 +19,8 @@ export function rimSpeedKmh(rpm: number, diameter: number): number {
 }
 
 export const SHAFT_FLOOR_MARGIN = 0.3;
+const SHAFT_WALL_MARGIN = 0.6;
+const SHAFT_RIM_BAND = 1.5;
 const MINUTES_PER_HOUR = 60;
 const METRES_PER_KM = 1000;
 
@@ -38,9 +40,13 @@ export function clampMachineCamera(cut: CutId, [x, y, z]: Point): Point {
 }
 
 export function clampShaftCamera(box: ShaftBox, [x, y, z]: Point): Point {
+  const ground = box.groundY + SHAFT_FLOOR_MARGIN;
+  const near = Math.max(z, box.nearZ + SHAFT_FLOOR_MARGIN);
   const overShaft = x > box.minX && x < box.maxX;
-  const floor = (overShaft ? box.floorY : box.groundY) + SHAFT_FLOOR_MARGIN;
-  return [x, Math.max(y, floor), Math.max(z, box.nearZ + SHAFT_FLOOR_MARGIN)];
+  if (overShaft) return [x, Math.max(y, box.floorY + SHAFT_FLOOR_MARGIN), near];
+  if (y >= ground - SHAFT_RIM_BAND) return [x, Math.max(y, ground), near];
+  const inside = Math.min(Math.max(x, box.minX + SHAFT_WALL_MARGIN), box.maxX - SHAFT_WALL_MARGIN);
+  return [inside, Math.max(y, box.floorY + SHAFT_FLOOR_MARGIN), near];
 }
 
 export function isShaftView(view: CameraView): boolean {
