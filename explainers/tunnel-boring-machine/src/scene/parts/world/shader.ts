@@ -26,6 +26,7 @@ const WALL_M = 1.2;
 const DIAGRAM_TINT = '#e2e8ee';
 const WATER_DIAGRAM = 0.7;
 const LAMP_TINT = '#ffdcb0';
+const BORE_SHADE = 0.12;
 
 export const PIT = { half: SHAFT.halfWidth + SHAFT.wallThickness, floor: CUT.faceFloorY } as const;
 const PIT_END = SHAFT.length + SHAFT.wallThickness;
@@ -128,9 +129,10 @@ vec3 gc=vec3(1.);
 vec3 gE=vec3(0.);`;
 
 const LIGHT = `float gR=max(length(gp.xy)- ${f(BORE)},0.);
+gc*=mix(${f(BORE_SHADE)},1.,smoothstep(.004,.02,gR));
 float glamp=exp(-.2*length(vec2(gR,max(gp.z-3.,0.)+.5*max(-10.-gp.z,0.))));
 gc*=1. - ${f(LOOK.dim)}*smoothstep(1.,24.,length(vec2(gR,max(gp.z-4.,0.)+max(-130.-gp.z,0.))))*(1.-uLook.x);
-gE=${rgb(LAMP_TINT, LOOK.lamp)}*glamp*(1.-.6*uLook.x)+${rgb(DIAGRAM_TINT, LOOK.diagram)}*uLook.x*(1.-.7*smoothstep(-10.,-150.,gw.y))*(1.-.45*step(.7,gn.y));`;
+gE=${rgb(LAMP_TINT, LOOK.lamp)}*glamp*(1.-.6*uLook.x)*(1.-.7*gquiet)+${rgb(DIAGRAM_TINT, LOOK.diagram)}*uLook.x*(1.-.7*smoothstep(-10.,-150.,gw.y))*(1.-.45*step(.7,gn.y));`;
 
 const CAP = `if(abs(gp.x)<${f(PIT.half)}&&gp.y>${f(PIT.floor)}){
   gc=${rgb(THEME.shaftConcrete)}*(.86+.14*gq.r)*(.94+.1*gA.g);

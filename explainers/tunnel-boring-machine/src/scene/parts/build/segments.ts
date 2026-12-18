@@ -20,6 +20,9 @@ const STD_SPAN = SEGMENTS[0].spanDeg * RAD;
 const GASKET = [R_OUT - 0.17, R_OUT - 0.08] as const;
 const GASKET_RGB: Rgb = [0.07, 0.07, 0.075];
 const SLOT_DEPTH = 0.45;
+const CUT_TONE: Rgb = [0.4, 0.48, 0.6];
+const CUT_FADE = 0.55;
+const SECTION_UV = { u: 0.23, v: 0.02, dv: 0.09 } as const;
 const KEY_TONE: Rgb = [1.24, 1.24, 1.26];
 const PROFILE = v2([
   [R_IN + 0.03, -HALF],
@@ -74,10 +77,17 @@ function pieceGeometry(index: number, window: Window, detail: boolean, slot = fa
     sweep(PROFILE, window, {
       steps: index === KEY_INDEX ? 2 : detail ? 6 : 4,
       shade: (r, _z, cap) => {
-        const k = cap && slot ? 1 - SLOT_DEPTH * (1 - (r - R_IN) / (R_OUT - R_IN)) : 1;
+        const depth = 1 - (r - R_IN) / (R_OUT - R_IN);
+        const fade = 1 - CUT_FADE * depth;
+        if (cap && !slot) {
+          const [r0, g0, b0] = CUT_TONE;
+          return [tone[0] * r0 * fade, tone[1] * g0 * fade, tone[2] * b0 * fade];
+        }
+        const k = cap ? 1 - SLOT_DEPTH * depth : 1;
         return [tone[0] * k, tone[1] * k, tone[2] * k];
       },
-      uv: (phi, _r, z, nr) => {
+      uv: (phi, r, z, nr) => {
+        if (nr === 0) return [0.5 + z * SECTION_UV.u, SECTION_UV.v + (r - R_IN) * SECTION_UV.dv];
         const v = nr < -0.3 ? PIECE_UV.inner : nr > 0.5 ? PIECE_UV.outer : null;
         const t = (z + HALF) / RING.width;
         return [0.5 - (phi - piece.mid) / STD_SPAN, v ? v[0] + v[1] * t : STREAK_ROW];

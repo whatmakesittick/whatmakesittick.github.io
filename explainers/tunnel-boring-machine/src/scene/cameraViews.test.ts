@@ -29,6 +29,7 @@ import {
 } from './cameraViews';
 import type { ShaftView } from './cameraViews';
 import { clampViewCamera, farWallZ } from './clamp';
+import { tailPose } from './tailFraming';
 
 const FOV_SLOPE = lensSlope(40);
 const GAUGE_PX = 290;
@@ -41,7 +42,8 @@ const STAGES = {
   phone: { width: 390, height: 421, safe: { top: 0, right: 10, bottom: 95, left: 0 } },
 } as const;
 const SHAFT_VIEWS: readonly ShaftView[] = ['shaftLow', 'shaftTop'];
-const FIXED_VIEWS = CAMERA_VIEW_IDS.filter((view) => !isShaft(view));
+const MACHINE_VIEWS = CAMERA_VIEW_IDS.filter((view) => !isShaft(view));
+const FIXED_VIEWS = MACHINE_VIEWS.filter((view) => view !== 'tailCut');
 const ARRIVAL_START = PRESETS.breakthrough.startAt ?? MOMENTS.firstDust;
 const FOLLOW_STEP = 1;
 const RIM_POINTS = 24;
@@ -50,6 +52,8 @@ const PORTAL_SHOWN = 0.75;
 const SOIL = 'sand';
 const CROWN_Y = 7.5;
 const GROUT_SHOWN_M = 0.3;
+const RING_INNER_Y = 6.75;
+const TAIL_BAND = { inside: 0.03, lowest: 0.15 } as const;
 const CLIMB_PHASES = [72, 84, 90, 96];
 const SHARE = 0.3;
 
@@ -67,6 +71,12 @@ function rim(radius: number, z: number): Vector3[] {
     const angle = (2 * Math.PI * index) / RIM_POINTS;
     return new Vector3(Math.cos(angle) * radius, Math.sin(angle) * radius, z);
   });
+}
+
+function viewPose(view: CameraView, slopes: FramingSlopes) {
+  const context = contextAt(startOf(view));
+  if (isShaft(view)) return shaftPose(view, context, slopes);
+  return view === 'tailCut' ? tailPose(slopes) : lookPose(VIEW_LOOKS[view], context, slopes);
 }
 
 function heldCamera(view: ShaftView, slopes: FramingSlopes): { offset: Vector3; target: Vector3 } {
@@ -103,8 +113,8 @@ describe('tunnel boring machine camera views', () => {
     const slopes = framingSlopes(stage, FOV_SLOPE);
 
     it(`frames every machine view inside its zoom limits on the ${name} stage`, () => {
-      FIXED_VIEWS.forEach((view) => {
-        const pose = lookPose(VIEW_LOOKS[view], contextAt(startOf(view)), slopes);
+      MACHINE_VIEWS.forEach((view) => {
+        const pose = viewPose(view, slopes);
         const distance = pose.position.distanceTo(pose.target);
         expect(distance, view).toBeGreaterThan(VIEW_LOOKS[view].distance.min);
         expect(distance, view).toBeLessThan(VIEW_LOOKS[view].distance.max);
@@ -113,23 +123,28 @@ describe('tunnel boring machine camera views', () => {
 
     it(`places every framed camera where the clamp leaves it on the ${name} stage`, () => {
       CAMERA_VIEW_IDS.forEach((view) => {
-        const context = contextAt(startOf(view));
-        const { position } = isShaft(view)
-          ? shaftPose(view, context, slopes)
-          : lookPose(VIEW_LOOKS[view], context, slopes);
+        const { position } = viewPose(view, slopes);
         const point = [position.x, position.y, position.z] as const;
-        expect(clampViewCamera(view, point, context.distance), view).toEqual(point);
+        const { distance } = contextAt(startOf(view));
+        expect(clampViewCamera(view, point, distance), view).toEqual(point);
       });
     });
 
     it(`shows the brush rows and the grout going in from the tail close-up on the ${name} stage`, () => {
-      const pose = lookPose(VIEW_LOOKS.tailCut, contextAt(startOf('tailCut')), slopes);
+      const pose = tailPose(slopes);
       const camera = cameraAt(pose.target, pose.position.clone().sub(pose.target));
       const tailEnd = SHIELD.sections.tail[1];
       const points = [TAIL_SEAL.z[0], TAIL_SEAL.z[1], tailEnd - GROUT_SHOWN_M];
       points.forEach((z) =>
         expect(inPicture(camera, slopes, new Vector3(0, CROWN_Y, z)), `z ${z}`).toBe(true),
       );
+      const middle = (TAIL_SEAL.z[0] + tailEnd) / 2;
+      const ringFloor = new Vector3(0, RING_INNER_Y, middle).applyMatrix4(
+        camera.matrixWorldInverse,
+      );
+      const height = ringFloor.y / -ringFloor.z / slopes.vertical;
+      expect(height).toBeGreaterThan(-1 + 2 * TAIL_BAND.inside);
+      expect(height).toBeLessThan(-1 + 2 * TAIL_BAND.lowest);
     });
 
     it(`keeps the head and the last gantry in the long section on the ${name} stage`, () => {
@@ -200,6 +215,8 @@ describe('tunnel boring machine camera views', () => {
       expect(views[view], view).toMatchObject({ region: VIEW_LOOKS[view].region });
       expect(views[view].follow, view).toBeUndefined();
     });
+    expect(views.tailCut).toMatchObject({ pose: tailPose, distance: VIEW_LOOKS.tailCut.distance });
+    expect(views.tailCut.follow).toBeUndefined();
     SHAFT_VIEWS.forEach((view) => {
       expect(views[view].follow, view).toBe('position');
       expect(views[view].distance, view).toEqual(VIEW_LOOKS[view].distance);

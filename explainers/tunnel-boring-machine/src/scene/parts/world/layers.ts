@@ -8,6 +8,8 @@ import { BORE } from './solids';
 const LOOK = GROUND_LOOK;
 const CONTACTS = [-35, -6] as const;
 const BED = { wetBelow: 0.5, mud: 1.3, soil: 0.9, rim: 0.12 } as const;
+const QUIET_M = [1.2, 4] as const;
+const QUIET_SHARE = 0.8;
 export const f = (value: number) => glslFloat(value, 3);
 export const rgb = (hex: string, scale = 1) => {
   const { r, g, b } = new Color(hex).multiplyScalar(scale);
@@ -76,9 +78,14 @@ float gbl=gface*uFace.y;
 gc=mix(gc,${rgb(THEME.slurry)},gbl*.6*(1.-smoothstep(.2,2.4,gcd)));
 gc=mix(gc,vec3(.015),gbl*(1.-smoothstep(.1,.3,gcd)));`;
 
+const QUIET = `float gquiet=gnear*(1.-smoothstep(${f(QUIET_M[0])},${f(QUIET_M[1])},length(gp.xy)- ${f(BORE)}))*gside;
+gc=mix(gc,uSoil*(.5+.1*gA.r+.08*gq.r),gquiet*${f(QUIET_SHARE)});
+gh*=1.-.8*gquiet;`;
+
 export const LAYERS = `vec4 gC=gT(vec2(gf.x*.0015,gw.y*.02));
 ${BEDS}
 ${TONES}
+${QUIET}
 ${BANDS}
 ${BLOCK}
 ${FACE}`;

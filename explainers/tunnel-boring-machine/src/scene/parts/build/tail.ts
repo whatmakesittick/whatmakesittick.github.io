@@ -1,48 +1,55 @@
-import { BufferGeometry, Float32BufferAttribute, Group, Object3D, Vector4 } from 'three';
-import { SHIELD, TAIL_SEAL } from '../../../model/layout';
+import { Group, MeshBasicMaterial, Object3D, Vector4 } from 'three';
+import type { MeshStandardMaterial } from 'three';
+import { chainShaderPatch } from '@core/scene/shaderPatch';
+import { CUT_RADIUS_M } from '../../../model/constants';
 import { travelAt } from '../../../model/timeline';
 import { THEME } from '../../../theme';
 import { FINISH } from '../../finishes';
-import { materialOf, meshOf, merged } from '../context';
+import { materialOf, meshOf, merged, owned } from '../context';
 import type { PartContext } from '../context';
 import { KEPT, REMOVED, TAU, rgb, sweep, v2 } from './geometry';
 import type { Rgb, Window } from './geometry';
 import { R_OUT } from './segments';
 import { lit } from './shading';
-import { groutTexture } from './textures';
+import { SKIN_IN, TAIL_END, band, decal, lineFlow, skinFace } from './tailFace';
+import type { Rz } from './tailFace';
+import { groutTexture, lineTexture } from './textures';
 
-type Rz = readonly [r: number, z: number];
-
-const SKIN_IN = SHIELD.outerDiameter / 2 - SHIELD.thickness;
 const RIM = R_OUT + 0.005;
-const CUT_R = 7.7;
-const TAIL_END = SHIELD.sections.tail[1];
+const CUT_R = CUT_RADIUS_M;
 const ROWS = [-14.15, -14.7, -15.25];
 const PLATE_Z = -15.62;
 const GROUT_BACK = -128;
-const FRESH_M = 0.9;
+const FRONT = { foot: 0.07, top: 0.78, bulge: 1.6, steps: 6 } as const;
+const BEHIND = [0.9, 1.3, 1.8, 2.5, 3.5, 6, 12, 30] as const;
+const FRESH = { from: 0.2, to: 2.2 } as const;
 const GROUT_PERIOD = 4;
-const GROUT_LABEL_M = 0.45;
-const GROUT_POINTS = [30, 90, 150, 210, 270, 330];
+const CAP_U = 0.35;
 const BRISTLES = 7;
-const DECAL = { x: 0.004, line: 0.0035, edge: 0.007, inset: 0.004 } as const;
+const DECAL = { line: 0.0035, edge: 0.007, inset: 0.004 } as const;
 const BRUSH = { frontR: 7.49, backR: 7.5, root: 0.26, frontTip: 0.3, backTip: 0.42 } as const;
 const STEEL = rgb('#b4b9bd');
-const TIPS = rgb('#dfe2e4');
-const CLAMP = rgb('#4a5158');
-const PLATE = rgb('#6f7a84');
+const TIPS = rgb('#e4e7e9');
+const CLAMP = rgb('#5a6168');
+const PLATE = rgb('#7d8892');
 const WIRE = rgb('#4f565d');
 const EDGE = rgb('#f4f5f6');
-const GREASE = rgb(THEME.grease, 1.15);
-const GROUT_SET = rgb('#a9b5bd');
-const GROUT_FRESH = rgb('#6f7f8c');
-const SEAL_LOOK = [0.9, 0.3, 28, 0.3] as const;
-const GROUT_LOOK = [0.6, 0.3, 18, 0.12] as const;
-const WET_GLOSS = 'smoothstep(.7,.45,vColor.g)';
+const GREASE = rgb(THEME.grease);
+const GROUT_SET = rgb(THEME.grout);
+const GROUT_FRESH = rgb(THEME.groutFresh);
+const SEAL_LOOK = [0.9, 0.3, 40, 0.06] as const;
+const GROUT_LOOK = [0.7, 0.3, 60, 0.18] as const;
+const SEAL_GLOSS = '(1.+4.*smoothstep(.03,.06,vColor.r-vColor.b))';
+const WET_GLOSS = 'smoothstep(.2,.08,vColor.g)';
+const WET_ROUGHNESS = 0.3;
+const FLOW_COLOR = '#d9e6ee';
 export const TAIL_LAMPS = {
   value: [new Vector4(3.4, 6.6, -14.8, 4.5), new Vector4(2.6, 5.4, -17.6, 4.5)],
 };
 const FLOW_SPEED = 0.35;
+const LINE_SPEED = 0.8;
+const LABEL_X = 0.02;
+const GROUT_LABEL = { behind: 0.32, r: 7.45 } as const;
 
 const lerp = (a: Rz, b: Rz, t: number): Rz => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 
@@ -58,27 +65,6 @@ function strip(a: Rz, b: Rz, half: number): Rz[] {
   ];
 }
 
-function decal(quads: readonly (readonly Rz[])[], colour: Rgb): BufferGeometry {
-  const position: number[] = [];
-  quads.forEach((quad) => {
-    const [a, b, c] = quad;
-    const turn = (b[1] - a[1]) * (c[0] - a[0]) - (c[1] - a[1]) * (b[0] - a[0]);
-    const order = turn < 0 ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2];
-    order.forEach((i) => position.push(DECAL.x, quad[i][0], quad[i][1]));
-  });
-  const count = position.length / 3;
-  const geometry = new BufferGeometry();
-  geometry.setAttribute('position', new Float32BufferAttribute(position, 3));
-  geometry.setAttribute('normal', new Float32BufferAttribute(repeat([1, 0, 0], count), 3));
-  geometry.setAttribute('uv', new Float32BufferAttribute(repeat([0, 0], count), 2));
-  geometry.setAttribute('color', new Float32BufferAttribute(repeat(colour, count), 3));
-  return geometry;
-}
-
-function repeat(values: readonly number[], count: number): number[] {
-  return Array.from({ length: count }, () => values).flat();
-}
-
 function brushEdges(z: number, tip = RIM): readonly [front: Rz[], back: Rz[]] {
   return [
     [
@@ -92,7 +78,7 @@ function brushEdges(z: number, tip = RIM): readonly [front: Rz[], back: Rz[]] {
   ];
 }
 
-function bristles(): BufferGeometry {
+function bristles() {
   const wires: Rz[][] = [];
   const edges: Rz[][] = [];
   ROWS.forEach((z) => {
@@ -141,28 +127,55 @@ function seal(window: Window, steps: number) {
   ]);
 }
 
+function mix(a: Rgb, b: Rgb, t: number): Rgb {
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+}
+
+function frontPoint(t: number): Rz {
+  const lag = FRONT.foot + (FRONT.top - FRONT.foot) * Math.pow(t, FRONT.bulge);
+  return [R_OUT + (CUT_R - R_OUT) * t, TAIL_END - lag];
+}
+
+function freshness(z: number): number {
+  const behind = TAIL_END - z;
+  const t = Math.min(1, Math.max(0, (behind - FRESH.from) / (FRESH.to - FRESH.from)));
+  return 1 - t * t * (3 - 2 * t);
+}
+
+function groutPiece(outline: readonly Rz[], window: Window, steps: number) {
+  return sweep(v2(outline), window, {
+    steps,
+    shade: (_r, z) => mix(GROUT_SET, GROUT_FRESH, freshness(z)),
+    uv: (phi, r, z, nr) => [nr === 0 ? CAP_U + r - R_OUT : phi / TAU, z / GROUT_PERIOD],
+  });
+}
+
 function grout(window: Window, steps: number) {
-  const fresh = TAIL_END - FRESH_M;
-  return sweep(
-    v2([
-      [R_OUT, TAIL_END],
-      [CUT_R, TAIL_END],
-      [CUT_R, fresh],
-      [CUT_R, GROUT_BACK],
-      [R_OUT, GROUT_BACK],
-      [R_OUT, fresh],
-    ]),
-    window,
-    {
-      steps,
-      shade: (_r, z) => (z > TAIL_END - 0.01 ? GROUT_FRESH : GROUT_SET),
-      uv: (phi, _r, z) => [phi / TAU, z / GROUT_PERIOD],
-    },
-  );
+  const front = Array.from({ length: FRONT.steps + 1 }, (_, i) => frontPoint(i / FRONT.steps));
+  const zs = [...BEHIND.map((m) => TAIL_END - m), GROUT_BACK];
+  const head: Rz[] = [...front, [CUT_R, zs[0]], [R_OUT, zs[0]]];
+  const pieces = zs.slice(1).map((z, i) => band(R_OUT, CUT_R, zs[i], z));
+  return merged([head, ...pieces].map((outline) => groutPiece(outline, window, steps)));
+}
+
+function wet(material: MeshStandardMaterial): MeshStandardMaterial {
+  return chainShaderPatch(material, 'grout-wet', (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <roughnessmap_fragment>',
+      `#include <roughnessmap_fragment>\nroughnessFactor*=mix(1.,${WET_ROUGHNESS},${WET_GLOSS});`,
+    );
+  });
+}
+
+function anchorAt(z: number, r: number): Object3D {
+  const anchor = new Object3D();
+  anchor.position.set(LABEL_X, r, z);
+  return anchor;
 }
 
 export function buildTail(context: PartContext) {
-  const texture = context.tracker.track(groutTexture(GROUT_POINTS));
+  const texture = context.tracker.track(groutTexture());
+  const lineMap = context.tracker.track(lineTexture());
   const sealMaterial = lit(
     materialOf(context, 'tailSeal', {
       ...FINISH.grease,
@@ -172,29 +185,36 @@ export function buildTail(context: PartContext) {
       roughness: 0.4,
     }),
     'seal',
-    { lamps: TAIL_LAMPS, look: SEAL_LOOK },
+    { lamps: TAIL_LAMPS, look: SEAL_LOOK, gloss: SEAL_GLOSS },
   );
-  const groutMaterial = lit(
-    materialOf(context, 'grout', {
-      ...FINISH.grout,
-      color: '#ffffff',
-      vertexColors: true,
-      map: texture,
-    }),
+  const groutMaterial = wet(
+    lit(
+      materialOf(context, 'grout', {
+        ...FINISH.grout,
+        color: '#ffffff',
+        vertexColors: true,
+        map: texture,
+      }),
+      'grout',
+      { lamps: TAIL_LAMPS, look: GROUT_LOOK, gloss: WET_GLOSS },
+    ),
+  );
+  const flowMaterial = owned(
+    context,
     'grout',
-    { lamps: TAIL_LAMPS, look: GROUT_LOOK, gloss: WET_GLOSS },
+    new MeshBasicMaterial({ map: lineMap, color: FLOW_COLOR }),
   );
+  const flow = meshOf(context, lineFlow(), flowMaterial);
   const removed = [meshOf(context, seal(REMOVED, 24), sealMaterial)];
   removed.push(meshOf(context, grout(REMOVED, 20), groutMaterial));
-  const sealAnchor = new Object3D();
-  sealAnchor.position.set(-0.4, 7.5, (TAIL_SEAL.z[0] + TAIL_SEAL.z[1]) / 2);
-  const groutAnchor = new Object3D();
-  groutAnchor.position.set(-0.4, 7.56, TAIL_END - GROUT_LABEL_M);
+  const sealAnchor = anchorAt((ROWS[1] + ROWS[2]) / 2 - 0.1, (SKIN_IN + R_OUT) / 2);
+  const groutAnchor = anchorAt(TAIL_END - GROUT_LABEL.behind, GROUT_LABEL.r);
   const root = new Group();
   root.name = 'tailSeal';
   root.add(
-    meshOf(context, merged([seal(KEPT, 40), bristles()]), sealMaterial),
+    meshOf(context, merged([seal(KEPT, 40), bristles(), skinFace()]), sealMaterial),
     meshOf(context, grout(KEPT, 40), groutMaterial),
+    flow,
     ...removed,
     sealAnchor,
     groutAnchor,
@@ -203,10 +223,12 @@ export function buildTail(context: PartContext) {
     root,
     seal: sealAnchor,
     grout: groutAnchor,
-    setState(cutNone: boolean, flow: boolean, phase: number) {
+    setState(cutNone: boolean, flowOn: boolean, phase: number) {
       removed.forEach((mesh) => (mesh.visible = cutNone));
-      const pumped = flow ? phase * FLOW_SPEED : 0;
+      flow.visible = flowOn && !cutNone;
+      const pumped = flowOn ? phase * FLOW_SPEED : 0;
       texture.offset.y = (travelAt(phase) / GROUT_PERIOD + pumped) % 1;
+      lineMap.offset.y = (phase * LINE_SPEED) % 1;
     },
   };
 }

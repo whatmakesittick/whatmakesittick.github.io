@@ -1,6 +1,6 @@
 import type { CanvasTexture } from 'three';
 import { SEGMENTS } from '../../../model/layout';
-import { TAU, canvasTexture, rect, speckle } from './geometry';
+import { TAU, canvasTexture, hash, rect, speckle } from './geometry';
 
 export const PIECE_UV = { inner: [0.5, 0.5], outer: [0.1, 0.35] } as const;
 const INK = 'rgba(70,67,62,.85)';
@@ -72,13 +72,29 @@ export function tunnelTexture(): CanvasTexture {
   });
 }
 
-export function groutTexture(points: readonly number[]): CanvasTexture {
-  return canvasTexture(256, 64, (g) => {
-    rect(g, '#d9d6cf', 0, 0, 256, 64);
-    speckle(g, [256, 64, 11, 2], 400, [150, 90, 0.4, 4]);
-    points.forEach((deg) =>
-      rect(g, 'rgba(255,255,250,.55)', (((90 - deg) / 360 + 1) % 1) * 256 - 6, 0, 12, 64),
-    );
+export function groutTexture(): CanvasTexture {
+  const [w, h] = [256, 128];
+  return canvasTexture(w, h, (g) => {
+    rect(g, '#e2e3e1', 0, 0, w, h);
+    for (let i = 0; i < 90; i += 1)
+      rect(
+        g,
+        `rgba(${hash(i * 4.1) > 0.5 ? '255,255,255' : '96,104,110'},${0.05 + 0.08 * hash(i * 1.9)})`,
+        hash(i * 2.3) * w,
+        0,
+        1 + 3 * hash(i * 7.7),
+        h,
+      );
+    speckle(g, [w, h, 2, 2], 900, [120, 120, 0.35, 0]);
+  });
+}
+
+export function lineTexture(): CanvasTexture {
+  return canvasTexture(4, 32, (g) => {
+    rect(g, '#5e6c76', 0, 0, 4, 32);
+    rect(g, '#9fb0bb', 0, 6, 4, 3);
+    rect(g, '#ffffff', 0, 9, 4, 6);
+    rect(g, '#9fb0bb', 0, 15, 4, 3);
   });
 }
 

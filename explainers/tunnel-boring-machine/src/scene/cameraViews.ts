@@ -9,6 +9,7 @@ import type { CameraView, RegionId, RunReading } from '../ids';
 import { isShaftView, regionBox } from '../model';
 import type { FrameContext } from '../model';
 import { lowShaftPose, topShaftPose } from './shaftFraming';
+import { TAIL_DIRECTION, tailPose } from './tailFraming';
 
 export type ShaftView = Extract<CameraView, 'shaftLow' | 'shaftTop'>;
 
@@ -51,8 +52,8 @@ export const VIEW_LOOKS: Readonly<Record<CameraView, ViewLook>> = {
   },
   tailCut: {
     region: 'tailSeal',
-    direction: [1, 0.14, -0.2],
-    margin: 0.5,
+    direction: TAIL_DIRECTION,
+    margin: 1,
     distance: { min: 3, max: 60 },
   },
   shaftLow: {
@@ -125,11 +126,16 @@ function followedView(view: ShaftView, poser: ShaftPoser): CustomView {
   };
 }
 
+const TAIL_VIEW: CustomView = { pose: tailPose, distance: VIEW_LOOKS.tailCut.distance };
+
+function viewSpec(view: CameraView, poser: ShaftPoser): ViewSpec<RegionId> {
+  if (isShaft(view)) return followedView(view, poser);
+  return view === 'tailCut' ? TAIL_VIEW : framedView(VIEW_LOOKS[view]);
+}
+
 export function cameraViews(poser: ShaftPoser): Record<CameraView, ViewSpec<RegionId>> {
-  return Object.fromEntries(
-    CAMERA_VIEW_IDS.map((view) => [
-      view,
-      isShaft(view) ? followedView(view, poser) : framedView(VIEW_LOOKS[view]),
-    ]),
-  ) as Record<CameraView, ViewSpec<RegionId>>;
+  return Object.fromEntries(CAMERA_VIEW_IDS.map((view) => [view, viewSpec(view, poser)])) as Record<
+    CameraView,
+    ViewSpec<RegionId>
+  >;
 }

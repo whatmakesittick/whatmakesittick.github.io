@@ -18,6 +18,7 @@ export interface TunnelColors {
   gasket: string;
   slurry: string;
   grout: string;
+  groutFresh: string;
   grease: string;
   water: string;
   riverSurface: string;
@@ -60,8 +61,9 @@ export const SCHEME_COLORS: Readonly<Record<Scheme, TunnelColors>> = {
     concrete: '#b9b6ae',
     gasket: '#2b2b2b',
     slurry: '#6b5a44',
-    grout: '#8e8a80',
-    grease: '#3d3424',
+    grout: '#7a92a6',
+    groutFresh: '#2c4862',
+    grease: '#4e2f0f',
     water: '#20384a',
     riverSurface: '#4f6f86',
     crust: '#6e5c45',
@@ -101,8 +103,9 @@ export const SCHEME_COLORS: Readonly<Record<Scheme, TunnelColors>> = {
     concrete: '#d9d6cf',
     gasket: '#3a3a3a',
     slurry: '#8a7558',
-    grout: '#b0aba0',
-    grease: '#5a4d36',
+    grout: '#7f97a9',
+    groutFresh: '#2a4157',
+    grease: '#6a4316',
     water: '#7fa6c2',
     riverSurface: '#a9c4d8',
     crust: '#b49d7e',

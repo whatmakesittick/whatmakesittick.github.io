@@ -15,6 +15,7 @@ import { R_IN, R_OUT, ringGeometry } from './segments';
 import { lit } from './shading';
 import type { StreakUniforms } from './shading';
 import { TAIL_LAMPS } from './tail';
+import { ringJoints } from './tailFace';
 import { tunnelTexture } from './textures';
 
 const FAR_END = 1200;
@@ -165,7 +166,7 @@ export function buildTunnel(context: PartContext, pieces: Texture, uS: StreakUni
       ],
     },
   );
-  const rings = [ringGeometry(), ringGeometry(KEPT)].map((geometry) => {
+  const rings = [ringGeometry(), merged([ringGeometry(KEPT), ringJoints()])].map((geometry) => {
     const mesh = instancedOf(context, geometry, near, NEAR_COUNT);
     mesh.frustumCulled = false;
     return mesh;
