@@ -38,12 +38,12 @@
       "intoShaft": "Saltar a la entrada de la máquina en el pozo"
     },
     "detail": {
-      "push": "los cilindros empujan 2 m en unos 50 minutos, aquí 100 veces más rápido",
+      "push": "los cilindros se extienden 2 m en unos 50 minutos, aquí 100 veces más rápido",
       "build": "diez dovelas en unos 37 minutos, hasta 72 veces más rápido; la dovela clave, a velocidad real",
       "climb": "unos 431 días en 24 segundos: el río, una revisión de 41 días y luego la ciudad",
       "lastMetres": "los últimos 20 m en casi 14 horas, con la presión del lodo rebajada y el frente revisado",
       "breakthrough": "los últimos 1,5 m en unas dos horas y media, con la caída del terreno a velocidad real",
-      "intoShaft": "el cuerpo se desliza 15,8 m dentro del pozo en 7 horas y media, aquí unas 1100 veces más rápido"
+      "intoShaft": "el cuerpo se desliza 15,8 m hacia el interior del pozo en 7 horas y media, aquí unas 1100 veces más rápido"
     },
     "moment": {
       "keyIn": "Entra la dovela clave",
@@ -150,35 +150,35 @@
     "cutterhead": {
       "title": "Una rueda de cinco pisos de alto",
       "p1": "Muy por debajo del Yangtsé gira una rueda de acero tan alta como un edificio de cinco pisos. Mide 15,4 m de diámetro y da una vuelta cada 33 segundos, más o menos. Es la <strong>rueda de corte</strong>, la cabeza de una tuneladora. El resto de la máquina la sigue de cerca y va ocupando el agujero que ella acaba de abrir.",
-      "p2": "El modelo de esta página se basa en Linghang, la tuneladora que excavó un túnel de ferrocarril bajo la desembocadura del Yangtsé, cerca de Shanghái. Según sus constructores, ninguna máquina de su tipo fabricada para una línea de alta velocidad había tenido nunca un diámetro tan grande. Detrás de la cabeza va el <strong>escudo</strong>, un tubo de acero que impide que el terreno se le venga encima a la gente que trabaja dentro. Al escudo lo sigue una fila de <strong>remolques</strong>, lo que en obra se llama el back-up: armazones de acero que llevan las bombas, el equipo eléctrico y los mandos. En total, la máquina pesa unas 4000 t y mide entre 130 y 150 m de largo, según la fuente que se consulte.",
-      "p3": "La cabeza no perfora. Aquí el terreno es arena fina y limo empapados, y la cabeza lo va raspando en capas delgadas. Sus brazos llevan más de 300 <strong>herramientas de corte</strong>. La mayoría son rascadores, dientes de acero de filo muy duro. Unas pocas son discos que ruedan y parten las piedras que encuentran a su paso.",
+      "p2": "El modelo de esta página se basa en Linghang, la tuneladora que excavó un túnel de ferrocarril bajo la desembocadura del Yangtsé, cerca de Shanghái. Según sus constructores, nunca se ha fabricado otra de mayor diámetro para una línea de alta velocidad. Detrás de la cabeza va el <strong>escudo</strong>, un tubo de acero que impide que el terreno se le venga encima a la gente que trabaja dentro. Tras él viene una fila de <strong>remolques</strong>, lo que en obra se llama el back-up: armazones de acero que llevan las bombas, el equipo eléctrico y los mandos. En total, la máquina pesa unas 4000 t y mide entre 130 y 150 m de largo, según la fuente que se consulte.",
+      "p3": "La cabeza no taladra como una broca: aquí el terreno es arena fina y limo empapados, y lo va raspando en capas delgadas. Sus brazos llevan más de 300 <strong>herramientas de corte</strong>. La mayoría son rascadores, dientes de acero de filo muy duro. Unas pocas son discos que ruedan y parten las piedras que encuentran a su paso.",
       "p4": "Fíjate en los huecos entre los brazos: casi un tercio de la cabeza está abierto. La tierra suelta cae por esas aberturas a una cámara llena de lodo que hay detrás, y unas bombas se la llevan. El borde se mueve más o menos a paso de peatón, a 5 km/h, mientras que el centro apenas se desplaza. Aun así, las herramientas se desgastan. Después de más de 11 km bajo el río, las de Linghang se revisaron una a una en busca de grietas y se repararon.",
-      "p5": "No se ha publicado el diseño de la cabeza de Linghang, así que la del modelo copia la de una máquina parecida que excavó bajo el mismo río, en Shanghái. El terreno y la chapa de acero están recortados por un lado para que puedas ver el interior. La cabeza gira a su velocidad real, 1,8 vueltas por minuto (rpm), pero todo lo demás va en cámara rápida. En el modelo, un avance de 2 m dura unos 50 minutos, así que lo que ves va unas 100 veces más rápido que en la realidad."
+      "p5": "No se ha publicado el diseño de la cabeza de Linghang, así que la del modelo copia la de una máquina parecida que excavó bajo el mismo río, en Shanghái. El terreno y la chapa de acero están recortados por un lado para que puedas ver el interior. La cabeza gira a su velocidad real, 1,8 vueltas por minuto (rpm), pero todo lo demás va en cámara rápida. En el modelo, un avance de 2 m dura unos 50 minutos, y el que estás viendo va unas 100 veces más rápido que en la realidad."
     },
     "pressure": {
       "title": "Contener un río con lodo",
-      "p1": "En el punto más profundo, el fondo del túnel queda 89 m por debajo de la superficie del río. A esa profundidad, el agua está a unos 9 bar (0,9 MPa). Un bar es más o menos la presión del aire que te rodea, así que allí abajo la presión es nueve veces mayor: casi 9 kg sobre cada uña. Sin nada que la sujete, una arena tan empapada entraría a chorro en la máquina, con el río pisándole los talones.",
-      "p2": "Así que la máquina le devuelve el empujón. La cámara que hay detrás de la cabeza está llena de <strong>lodo</strong>, agua con arcilla muy fina en suspensión. Se mantiene a una presión algo mayor que la del agua y el terreno que tiene delante. Contra el frente, como se llama esa pared de terreno, la arcilla forma una película delgada y casi impermeable, y el lodo empuja sobre ella. Por las <strong>tuberías de lodo</strong> entra lodo limpio y sale el que va mezclado con la tierra excavada, camino de una planta en la superficie que separa una cosa de la otra.",
-      "p3": "El lodo que entra y el que sale nunca coinciden del todo, así que la presión se regula con aire. Detrás de la cámara de lodo hay otra, separada por una pared que no llega hasta el fondo. En lo alto de esa segunda cámara queda una burbuja de aire comprimido, el <strong>colchón de aire</strong>. El aire se comprime y se expande con facilidad: si el lodo entra un poco más deprisa o más despacio, la burbuja se encoge o se hincha y la presión apenas cambia.",
-      "p4": "La presión tiene que mantenerse dentro de un rango. Si se queda corta, el agua y la arena entran en la cámara, el frente se derrumba y el lecho del río que hay encima se hunde. Si se pasa, el lodo abre grietas en el terreno y escapa hacia arriba, hasta el río. Las directrices alemanas para túneles fijan el límite inferior en 1,05 veces la presión del agua más 1,5 veces el empuje del propio terreno. El superior tiene que quedar por debajo del 90 % del peso de todo lo que hay encima del túnel.",
-      "p5": "Mueve el control deslizante o elige un ajuste, y observa el frente y el lecho del río. Bajo más de un río, el frente ha cedido de verdad. Una noche de 1997, bajo el río Oude Maas, en los Países Bajos, la presión en la cámara de una tuneladora cayó de golpe. El frente se vino abajo y el lodo escapó al río. En el lecho quedó un hoyo de unos 6 m de ancho y 2 m de hondo, y la obra estuvo parada cuatro semanas. No es que el equipo hubiera puesto la presión demasiado baja: el informe atribuye el fallo a una zona débil del terreno.",
-      "p6": "El rango que ves aquí es un cálculo del propio modelo, con un terreno simplificado en tres capas horizontales. En el punto más profundo, sitúa el lodo a 10,1 bar en el centro del frente y a unos 10,9 bar en la parte baja. Los 10,2 bar de presión del agua y el terreno que se publicaron para Linghang quedan entre esas dos cifras. Los botones de terreno solo cambian la capa más profunda. La tendencia sí es real: el limo y la arena sueltos necesitan más sostén que una arcilla firme. La lectura del agua también se toma en el centro del frente, así que marca unos 8 bar, no 9."
+      "p1": "En el punto más profundo, el fondo del túnel queda 89 m por debajo de la superficie del río. A esa profundidad, el agua empuja con unos 9 bar (0,9 MPa). Un bar es más o menos la presión del aire que te rodea, así que allí abajo hay nueve veces más: casi 9 kg sobre cada uña. Sin nada que la sujete, una arena tan empapada entraría a chorro en la máquina, con el río pisándole los talones.",
+      "p2": "Para impedirlo, la máquina le devuelve el empujón. La cámara que hay detrás de la cabeza está llena de <strong>lodo</strong>, agua con arcilla muy fina en suspensión, a una presión algo mayor que la del agua y el terreno que tiene delante. En el frente, como se llama esa pared de terreno, la arcilla forma una película delgada y casi impermeable, y el lodo apoya en ella todo su empuje. Las <strong>tuberías de lodo</strong> traen lodo limpio y se lo llevan cargado de tierra excavada hasta una planta en la superficie que separa una cosa de otra.",
+      "p3": "Nunca entra exactamente la misma cantidad de lodo que sale, así que la presión se regula con aire. Detrás de la cámara de lodo hay otra, separada por una pared que no llega hasta el fondo. En lo alto de esa segunda cámara queda una burbuja de aire comprimido, el <strong>colchón de aire</strong>. El aire se comprime y se expande con facilidad: si el lodo entra un poco más deprisa o más despacio, la burbuja se encoge o se hincha y la presión apenas cambia.",
+      "p4": "La presión tiene que mantenerse entre dos límites. Si se queda corta, el agua y la arena entran en la cámara, el frente se derrumba y el lecho del río que hay encima se hunde. Si se pasa, el lodo abre grietas en el terreno y escapa hacia arriba, hasta el río. Las directrices alemanas para túneles fijan el límite inferior en 1,05 veces la presión del agua más 1,5 veces el empuje del propio terreno. El superior tiene que quedar por debajo del 90 % del peso de todo lo que hay encima del túnel.",
+      "p5": "Mueve el control deslizante o elige un ajuste, y observa el frente y el lecho del río. No es solo teoría: bajo más de un río, el frente ha cedido de verdad. Una noche de 1997, bajo el río Oude Maas, en los Países Bajos, la presión en la cámara de una tuneladora cayó de golpe. El frente se vino abajo y el lodo escapó al río. En el lecho quedó un hoyo de unos 6 m de ancho y 2 m de hondo, y la obra estuvo parada cuatro semanas. No es que el equipo hubiera puesto la presión demasiado baja: el informe atribuye el fallo a una zona débil del terreno.",
+      "p6": "El rango que ves aquí lo calcula el propio modelo sobre un terreno simplificado en tres capas horizontales. En el punto más profundo, sitúa el lodo a 10,1 bar en el centro del frente y a unos 10,9 bar en la parte baja. Los 10,2 bar de presión del agua y el terreno que se publicaron para Linghang quedan entre esas dos cifras. Los botones de terreno solo cambian la capa más profunda, pero la tendencia es real: el limo y la arena sueltos necesitan más sostén que una arcilla firme. La lectura del agua también se toma en el centro del frente, así que marca unos 8 bar, no 9."
     },
     "push": {
       "title": "Sin ruedas, a empujones",
       "p1": "Esta máquina pesa unas 4000 t y no tiene ruedas ni orugas. Avanza empujándose contra el túnel que acaba de construir. Por el interior del escudo se reparten 56 <strong>cilindros de empuje</strong> hidráulicos, agrupados en 28 parejas. Sus zapatas se apoyan en el último <strong>anillo</strong> de hormigón y, a medida que los vástagos se extienden, toda la máquina se desliza hacia adelante.",
       "p2": "Cada avance es de 2 m, la anchura de un anillo. Aquí la máquina va a paso de caracol, a 40 mm por minuto: más o menos el ancho de un pulgar cada medio minuto. Un avance dura unos 50 minutos. Luego se paran los cilindros, se para la cabeza y se monta el anillo siguiente.",
-      "p3": "¿Adónde va todo ese empuje? Mira las <strong>flechas de fuerza</strong>. La mayor parte se va solo en sostener el frente. El lodo aprieta sobre 186 m² de terreno, más o menos media cancha de baloncesto, y con la misma fuerza empuja hacia atrás contra la máquina. Los cilindros tienen que aguantarlo. En el punto más profundo, eso supone unos 189 MN. Un meganewton (MN) equivale más o menos al peso de 100 t.",
-      "p4": "A su lado, todo lo demás es poca cosa. El terreno aprieta el escudo, 15,8 m de acero, y lo frena por rozamiento mientras avanza: aquí son unos 27 MN. El corte añade unos 6 MN. En total salen unos 222 MN, el peso de unas 22 600 t, más de cinco veces lo que pesa la máquina. Los cilindros pueden dar hasta unos 266 MN (la cifra publicada es de unas 27 000 t), así que este avance usa el 83 % de su capacidad.",
+      "p3": "¿Adónde va todo ese empuje? Mira las <strong>flechas de fuerza</strong>. La mayor parte se va solo en sostener el frente. El lodo presiona sobre 186 m² de terreno, más o menos media cancha de baloncesto, y con la misma fuerza empuja la máquina hacia atrás. Los cilindros tienen que contrarrestarlo: en el punto más profundo, unos 189 MN. Un meganewton (MN) equivale más o menos al peso de 100 t.",
+      "p4": "A su lado, todo lo demás es poca cosa. El terreno aprieta el escudo, 15,8 m de acero, y lo frena por rozamiento mientras avanza: aquí son unos 27 MN. El corte añade unos 6 MN. En total salen unos 222 MN, el peso de unas 22 600 t, más de cinco veces lo que pesa la máquina. Los cilindros pueden llegar a unos 266 MN (la cifra publicada es de unas 27 000 t), así que en este avance trabajan al 83 % de su capacidad.",
       "p5": "El rozamiento y el corte son estimaciones del modelo, igual que la fuerza sobre el frente, que sale de la presión de lodo que él mismo calcula. La máquina se dirige con esos mismos cilindros: si empujan más fuerte por un lado, gira un poco. El túnel real sube y baja suavemente. Una línea de tren como esta no suele subir más de 2 m por cada 100 m. El modelo también sube, pero sin inclinar la máquina."
     },
     "ring": {
       "title": "Un anillo cada 2 metros",
-      "p1": "La máquina nunca deja a su espalda un agujero desnudo. Cada 2 m se detiene y monta un anillo completo de hormigón dentro de su propia cola. El anillo mide 14,8 m de diámetro, y los cilindros se apoyan en él para avanzar los 2 m siguientes. La fábrica que abastecía el túnel de Linghang se preparó para producir 6999 como este.",
-      "p2": "Cada anillo se forma con diez piezas curvas llamadas <strong>dovelas</strong>. El modelo les da 0,65 m de espesor, el de una máquina parecida que excavó bajo el mismo río. Así, cada una de las nueve dovelas grandes pesa unas 15 t, tanto como diez coches pequeños. El <strong>erector</strong>, un brazo giratorio con una ventosa, agarra una dovela, la lleva hasta su sitio y la encaja.",
-      "p3": "La máquina no se suelta nunca del anillo, porque el lodo de delante la empuja hacia atrás sin parar. Solo se recogen los cilindros que quedan frente al hueco de la siguiente dovela. Cuando la dovela entra, esos cilindros vuelven a apoyarse en ella, y hasta entonces no se sueltan los siguientes. Después, el equipo atornilla la dovela a sus vecinas y al anillo anterior.",
-      "p4": "La última es la <strong>dovela clave</strong>, estrecha y en forma de cuña. No queda sitio para meterla girando desde un lado, así que entra deslizándose a lo largo del túnel, entre sus dos vecinas, y deja el anillo bien trabado. En el modelo recorre 1 m en unos 10 segundos, a velocidad real.",
-      "p5": "El resto del montaje va unas 70 veces más rápido. En el modelo, montar un anillo lleva unos 37 minutos, así que un avance y un montaje suman unos 87 minutos. En su mejor día, Linghang avanzó 28 m, 14 anillos: más o menos uno cada 100 minutos, contando todas las paradas. Algunas máquinas grandes ganan tiempo montando el anillo sin dejar de avanzar y, según se ha informado, Linghang también cuenta con un sistema así. El modelo muestra la forma más sencilla: primero parar, luego montar. Los detalles de las dovelas de Linghang no se han publicado, así que su número, su tamaño y su orden salen aquí de máquinas parecidas."
+      "p1": "La máquina nunca deja atrás un agujero sin revestir. Cada 2 m se detiene y monta un anillo completo de hormigón dentro de su propia cola. El anillo mide 14,8 m de diámetro, y los cilindros se apoyan en él para avanzar los 2 m siguientes. La fábrica que abastecía el túnel de Linghang se preparó para producir 6999 como este.",
+      "p2": "Cada anillo se compone de diez piezas curvas, las <strong>dovelas</strong>. El modelo les da 0,65 m de espesor, el de una máquina parecida que excavó bajo el mismo río. Con ese grosor, cada una de las nueve dovelas grandes pesa unas 15 t, tanto como diez coches pequeños. El <strong>erector</strong>, un brazo giratorio con una ventosa, agarra una dovela, la lleva hasta su sitio y la encaja.",
+      "p3": "La máquina no se suelta nunca del anillo, porque el lodo de delante la empuja hacia atrás sin parar. Solo se recogen los cilindros que quedan frente al hueco de la siguiente dovela. Cuando la dovela entra, esos cilindros vuelven a apoyarse en ella, y hasta entonces no se sueltan los siguientes. Después, los operarios la atornillan a sus vecinas y al anillo anterior.",
+      "p4": "La última es la <strong>dovela clave</strong>, estrecha y en forma de cuña. No queda sitio para meterla girando desde un lado, así que se desliza entre sus dos vecinas en el sentido del túnel y deja el anillo bien trabado. En el modelo recorre 1 m en unos 10 segundos, a velocidad real.",
+      "p5": "El resto del montaje va unas 70 veces más rápido. En el modelo, montar un anillo lleva unos 37 minutos, así que un avance y un montaje suman unos 87 minutos. En su mejor día, Linghang avanzó 28 m, 14 anillos: más o menos uno cada 100 minutos, contando todas las paradas. Algunas máquinas grandes ganan tiempo montando el anillo sin dejar de avanzar y, según se ha informado, Linghang también cuenta con un sistema así. El modelo se queda con la forma más sencilla: primero parar y luego montar. Como no se han publicado los detalles de las dovelas de Linghang, su número, su tamaño y su orden se han tomado de máquinas parecidas."
     },
     "tail": {
       "title": "Se sella el hueco y empieza la larga subida",
@@ -186,16 +186,16 @@
       "p2": "A medida que cada anillo sale de la cola, se bombea <strong>mortero</strong>, una mezcla de cemento muy fluida, en el hueco que va quedando detrás. En una máquina parecida que excavó bajo el mismo río, se inyectaba alrededor de una décima parte más de lo que pedía el hueco. Al poco tiempo fragua, y el anillo queda bien asentado en el terreno por todo su contorno.",
       "p3": "Ahora deja que la excavación siga su curso. Los anillos van saliendo de la cola uno tras otro: pasan unos 431 días en 24 segundos. Bajo el río, la máquina avanzó una media de 13,8 m al día. Elige la vista de corte longitudinal para ver cómo el río se va quedando atrás, por encima de la máquina.",
       "p4": "Ya cerca de la orilla, a 11,3 km de su punto de partida en la isla de Chongming, la máquina llegó a un pozo junto al río el 30 de julio de 2026. Durante 41 días, los equipos de obra y los ingenieros del fabricante revisaron sus diez sistemas principales, repararon las herramientas y le pusieron cepillos de cola nuevos. Después volvió a arrancar para recorrer los últimos 1,9 km, bajo las calles y un parque de Taicang, a unos 20 m al día.",
-      "p5": "A medida que sube, tiene encima menos agua y menos terreno. Por eso el equipo va bajando la presión del lodo, y el empuje cae con ella. Al final rondan los 2,8 bar y los 65 MN. La cámara rápida, además, acorta el trayecto. No se ha publicado dónde está el punto más profundo, así que el modelo lo sitúa 6 km antes del final y sube desde allí en una sola pendiente larga. Por eso el contador de anillos termina cerca de 3000. En la obra real hicieron falta más del doble."
+      "p5": "Conforme sube, tiene encima cada vez menos agua y menos terreno. Por eso el equipo va bajando la presión del lodo, y el empuje cae con ella: al final rondan los 2,8 bar y los 65 MN. La cámara rápida no es el único atajo. No se ha publicado dónde está el punto más profundo, así que el modelo lo sitúa 6 km antes del final y sube desde allí en una sola pendiente larga. De ahí que el contador de anillos se quede cerca de 3000, cuando en la obra real hicieron falta más del doble."
     },
     "breakthrough": {
       "title": "Atravesar el muro y salir a la luz",
       "p1": "A veinte metros del final, la máquina aminora la marcha. Delante la espera el pozo de llegada, en Taicang, 1,9 km más allá del pozo junto al río: un foso de hormigón a cielo abierto, más o menos del tamaño de una cancha de baloncesto. En su pared hay un <strong>anillo de llegada</strong> de color rojo ladrillo, de 15,7 m de diámetro. La cabeza mide 15,4 m. Después de 13,2 km bajo tierra, le sobran 15 cm por cada lado.",
-      "p2": "Muchas máquinas grandes que excavan por debajo del nivel freático no llegan a un pozo seco. Antes se inunda el pozo, o se atornilla a la pared una camisa de acero estanca, para que la presión quede igualada a los dos lados. Si no, en cuanto la cabeza atraviesa la pared, el agua y la arena pueden entrar a borbotones alrededor de la máquina y arrastrar el terreno que rodea los últimos anillos. El pozo de Taicang estaba seco y a cielo abierto.",
-      "p3": "Un borrador de norma china para máquinas de este tipo, pensado para túneles de carretera, enumera los pasos de una llegada en seco. Se refuerza el terreno que hay detrás de la pared y se bombea el agua que contiene hasta dejar su nivel por debajo de la abertura. Antes de que la cabeza salga al pozo, se va bajando la presión del lodo hasta que en la cámara solo queda aire normal y corriente. La máquina se detiene. Alguien del equipo entra en la cámara vacía y comprueba que no brote agua del frente. Solo si no brota nada vuelve a arrancar la cabeza, despacio y con menos empuje, para que el terreno no caiga en grandes bloques.",
-      "p4": "No se ha publicado si en Taicang se siguieron exactamente estos pasos, así que los tiempos que ves son los del modelo. Ahora toca esperar. La cabeza da una vuelta cada 100 segundos y avanza 1 cm por minuto. Durante veinte minutos, en el lado del pozo no se mueve nada. Luego empieza a caer polvo de lo alto del anillo, a ratos, durante media hora. La tierra gris que llena el anillo se abomba hacia afuera. De golpe, la cruzan unas grietas. Empiezan a caer terrones.",
-      "p5": "La mañana del 10 de diciembre de 2026, varios periodistas siguieron la escena desde el pozo, uno de ellos desde una plataforma junto al anillo. Vieron girar despacio la cabeza mientras se desprendía la última capa de barro que tapaba la abertura. Aquí, esa caída va a velocidad real. Los terrones de arriba llegan al suelo en menos de dos segundos, y el resto se desploma en unos pocos más. Entre el polvo asoma la cabeza, girando todavía, cubierta de barro gris.",
-      "p6": "La cabeza aún tarda unos 80 minutos en terminar de cruzar la abertura, poco a poco. Después, el cuerpo principal, de 15,8 m, sale al pozo, algo que, según se informó, llevaría entre 7 y 8 horas. No se ha publicado cómo se mueve, así que el modelo simplemente lo desliza hacia afuera y retira el montón de tierra. Allí abajo, en el pozo, se desmonta la máquina. La luz del día cae sobre una cabeza que salió de la isla de Chongming 955 días antes. Detrás, el túnel espera sus vías."
+      "p2": "Muchas máquinas grandes que excavan por debajo del nivel freático no llegan a un pozo seco. Antes se inunda el pozo, o se atornilla a la pared una camisa de acero estanca, para que la presión quede igualada a los dos lados. Si no, en cuanto la cabeza atraviesa la pared, el agua y la arena pueden entrar a borbotones alrededor de la máquina y arrastrar el terreno que rodea los últimos anillos. El pozo de Taicang, en cambio, estaba seco y a cielo abierto.",
+      "p3": "Un borrador de norma china para máquinas de este tipo, pensado para túneles de carretera, enumera los pasos de una llegada en seco. Se refuerza el terreno que hay detrás de la pared y se bombea el agua que contiene hasta dejar su nivel por debajo de la abertura. Antes de que la cabeza salga al pozo, se va bajando la presión del lodo hasta que en la cámara solo quede aire normal y corriente. La máquina se detiene. Un operario entra en la cámara vacía y comprueba que no brote agua del frente. Solo si está seco vuelve a arrancar la cabeza, despacio y con menos empuje, para que el terreno no caiga en grandes bloques.",
+      "p4": "No se ha publicado si en Taicang se siguieron exactamente estos pasos, así que los tiempos que ves son los del modelo. Ahora toca esperar. La cabeza da una vuelta cada 100 segundos y avanza 1 cm por minuto. Pasan veinte minutos sin que se mueva nada en el lado del pozo. Luego, durante media hora, cae polvo a ratos de lo alto del anillo. La tierra gris que llena el anillo se abomba hacia fuera. De golpe, se agrieta de lado a lado. Empiezan a caer terrones.",
+      "p5": "La mañana del 10 de diciembre de 2026, varios periodistas siguieron la escena desde el pozo, uno de ellos desde una plataforma junto al anillo. Vieron girar despacio la cabeza mientras se desprendía la última capa de barro que tapaba la abertura. Aquí, esa caída va a velocidad real. Los terrones de arriba llegan al suelo en menos de dos segundos, y el resto se viene abajo unos instantes después. Entre el polvo, todavía girando y cubierta de barro gris, asoma la cabeza.",
+      "p6": "La cabeza aún tarda unos 80 minutos en cruzar la abertura palmo a palmo. Después le toca al cuerpo principal, de 15,8 m: según se informó, sacarlo al pozo llevaría entre 7 y 8 horas. No se ha publicado cómo se desplaza, así que el modelo se limita a deslizarlo hacia fuera y a retirar el montón de tierra. Allí abajo, en el pozo, se desmonta la máquina. La luz del día cae sobre una cabeza que salió de la isla de Chongming 955 días antes. Detrás queda el túnel, a la espera de sus vías."
     }
   },
   "chapters": {
@@ -214,13 +214,13 @@
       "water": "Agua en el frente",
       "face": "Lodo en el frente",
       "state": "El frente",
-      "depth": "Profundidad bajo la superficie",
-      "deepest": "Agua en el punto más profundo",
+      "depth": "Profundidad",
+      "deepest": "Agua en lo más hondo",
       "deepestValue": "unos 9 bar (0,9 MPa), a 89 m",
       "fingernail": "Sobre una uña",
       "fingernailValue": "casi 9 kg",
-      "rule": "El rango, según las directrices alemanas",
-      "ruleValue": "al menos 1,05 × agua + 1,5 × terreno, y por debajo del 90 % del peso que hay encima"
+      "rule": "Directrices alemanas",
+      "ruleValue": "entre 1,05 × agua + 1,5 × terreno y el 90 % del peso que hay encima"
     },
     "push": {
       "face": "Sostén del frente",
@@ -230,7 +230,7 @@
       "tonnes": "Peso equivalente",
       "jacks": "Cilindros de empuje",
       "jacksValue": "56, en 28 parejas",
-      "max": "Empuje máximo de los cilindros",
+      "max": "Empuje máximo",
       "maxValue": "unas 27 000 t (dato publicado)",
       "stroke": "Un avance",
       "strokeValue": "2 m, unos 50 minutos aquí"
@@ -242,16 +242,16 @@
       "sizeValue": "14,8 m de diámetro, 2 m de ancho",
       "kind": "Dovelas",
       "kindValue": "10, casi todas de unas 15 t (máquina parecida)",
-      "made": "Anillos previstos por la fábrica",
+      "made": "Anillos previstos",
       "madeValue": "6999"
     },
     "tail": {
       "rings": "Anillos montados",
-      "depth": "Profundidad bajo la superficie",
+      "depth": "Profundidad",
       "pace": "Avance",
       "brushes": "Sello de cola",
       "brushesValue": "3 filas de cepillos de alambre con grasa (máquina parecida)",
-      "gap": "Hueco alrededor del anillo",
+      "gap": "Hueco anular",
       "gapValue": "unos 0,3 m",
       "grout": "Mortero",
       "groutValue": "alrededor del 110 % del hueco (máquina parecida)"
@@ -277,7 +277,7 @@
     "airCushion": "Colchón de aire",
     "mainDrive": "Motores de la rueda",
     "shield": "Escudo",
-    "jacks": "Cilindros",
+    "jacks": "Cilindros de empuje",
     "erector": "Erector",
     "ring": "Anillo",
     "keySegment": "Dovela clave",

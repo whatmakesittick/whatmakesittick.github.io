@@ -4,7 +4,7 @@
     "eyebrow": "Tunnelbohrmaschine",
     "tagline": "Ein Stahlkopf, so hoch wie fünf Stockwerke, schabt sich unter dem Jangtse durch nassen Sand. Dabei hält flüssiger Ton unter Druck den Fluss zurück.",
     "description": "Sehen Sie in 3D, wie eine Tunnelbohrmaschine unter einem Fluss gräbt: das drehende Schneidrad, die stützende Suspension, die Ringe und der Durchbruch.",
-    "summary": "Sehen Sie 89 m unter dem Jangtse zu, wie die Maschine 2 m vorankommt und einen Ring baut. Begleiten Sie sie auf dem langen Aufstieg und warten Sie dann an der Schachtwand, bis die letzte Erde herabfällt.",
+    "summary": "89 m unter dem Jangtse: Sehen Sie zu, wie die Maschine 2 m vorrückt und einen Ring baut. Begleiten Sie sie auf dem langen Aufstieg und warten Sie am Zielschacht, bis die letzte Erde aus der Wand bricht.",
     "socialAlt": "Ein riesiges, schlammverkrustetes Schneidrad bricht durch einen roten Ring in der Betonwand eines offenen Schachts, während graue Erde zu Boden fällt, daneben der Titel „So gräbt eine Maschine einen Tunnel unter einem Fluss“"
   },
   "stage": {
@@ -110,7 +110,7 @@
     "ring": "Ring",
     "facePressure": "Stützdruck",
     "waterPressure": "Wasserdruck",
-    "thrust": "Schubkraft",
+    "thrust": "Vortriebskraft",
     "advance": "Tempo",
     "inShaft": "{{value}} im Schacht",
     "drained": "Kammer leer",
@@ -149,53 +149,53 @@
   "sections": {
     "cutterhead": {
       "title": "Ein Rad, fünf Stockwerke hoch",
-      "p1": "Tief unter dem Jangtse dreht sich ein Stahlrad, so hoch wie ein fünfstöckiges Haus. Es misst 15,4 m im Durchmesser und schafft etwa alle 33 Sekunden eine Umdrehung. Das ist das <strong>Schneidrad</strong>, der Kopf einer Tunnelbohrmaschine. Dicht dahinter folgt der Rest der Maschine und füllt das Loch, das sie eben erst geschnitten hat.",
-      "p2": "Vorbild für die Maschine auf dieser Seite ist Linghang, die bei Shanghai einen Eisenbahntunnel unter der Mündung des Jangtse gegraben hat. Ihre Erbauer nennen sie die Maschine mit dem größten Durchmesser, die je für eine Hochgeschwindigkeitsstrecke gebaut wurde. Hinter dem Kopf sitzt der <strong>Schild</strong>, eine Stahlröhre, die das Erdreich von den Menschen darin fernhält. Daran hängen die <strong>Nachläufer</strong>, eine Reihe von Stahlgerüsten mit Pumpen, Stromversorgung und Steuerung. Alles in allem wiegt die Maschine rund 4.000 t und ist je nach Bericht 130 bis 150 m lang.",
-      "p3": "Trotz ihres Namens bohrt die Maschine eigentlich nicht. Der Untergrund besteht hier aus nassem Feinsand und Schluff, und das Rad schabt ihn in dünnen Schichten ab. Auf seinen Speichen sitzen mehr als 300 <strong>Abbauwerkzeuge</strong>. Die meisten sind Schälmesser, Stahlzähne mit harten Kanten. Dazu kommen ein paar Schneidrollen, rollende Scheiben, die Steine im Weg knacken.",
+      "p1": "Tief unter dem Jangtse dreht sich ein Stahlrad, so hoch wie ein fünfstöckiges Haus. Es misst 15,4 m im Durchmesser und schafft etwa alle 33 Sekunden eine Umdrehung. Dieses <strong>Schneidrad</strong> ist der Kopf einer Tunnelbohrmaschine. Der Rest der Maschine folgt dicht dahinter und füllt den frisch gegrabenen Hohlraum aus.",
+      "p2": "Vorbild für die Maschine auf dieser Seite ist Linghang, die bei Shanghai einen Eisenbahntunnel unter der Mündung des Jangtse gegraben hat. Ihre Erbauer nennen sie die Maschine mit dem größten Durchmesser, die je für eine Hochgeschwindigkeitsstrecke gebaut wurde. Hinter dem Kopf sitzt der <strong>Schild</strong>, eine Stahlröhre, die das Erdreich abhält und in deren Schutz die Mannschaft arbeitet. Daran hängen die <strong>Nachläufer</strong>, eine Reihe von Stahlgerüsten mit Pumpen, Stromversorgung und Steuerung. Alles in allem wiegt die Maschine rund 4.000 t und ist je nach Quelle 130 bis 150 m lang.",
+      "p3": "Trotz ihres Namens bohrt die Maschine eigentlich nicht. Der Untergrund besteht hier aus nassem Feinsand und Schluff, und das Rad schabt ihn in dünnen Schichten ab. Auf seinen Speichen sitzen mehr als 300 <strong>Abbauwerkzeuge</strong>. Die meisten sind Schälmesser, Stahlzähne mit harten Kanten. Dazu kommen ein paar Schneidrollen: rollende Stahlscheiben, die Steine knacken, wenn welche im Weg liegen.",
       "p4": "Schauen Sie zwischen die Speichen: Fast ein Drittel des Rads ist offen. Durch diese Öffnungen fällt der gelöste Boden in eine mit flüssigem Ton gefüllte Kammer hinter dem Rad, und Pumpen schaffen ihn fort. Am Rand bewegt sich das Rad etwa im Schritttempo, mit 5 km/h, in der Mitte dagegen kaum. Trotzdem nutzen sich die Werkzeuge ab. Nach mehr als 11 km unter dem Fluss wurden sie bei Linghang alle auf Risse geprüft und instand gesetzt.",
-      "p5": "Wie das Schneidrad von Linghang genau aussieht, ist nicht veröffentlicht. Dieses hier ist deshalb einer ähnlichen Maschine nachgebildet, die bei Shanghai unter demselben Fluss gegraben hat. Auf einer Seite sind Boden und Schildmantel weggeschnitten, damit Sie hineinsehen können. Das Rad dreht sich in seinem echten Tempo, mit 1,8 Umdrehungen pro Minute (U/min), die Zeit drumherum aber läuft im Zeitraffer. Im Modell braucht die Maschine für 2 m etwa 50 Minuten, Sie sehen den Vortrieb also rund 100-mal schneller als in Wirklichkeit."
+      "p5": "Wie das Schneidrad von Linghang genau aussieht, wurde nicht veröffentlicht. Dieses hier ist deshalb einer ähnlichen Maschine nachgebildet, die bei Shanghai unter demselben Fluss gegraben hat. Auf einer Seite sind Boden und Schildmantel weggeschnitten, damit Sie hineinsehen können. Das Rad dreht sich in seinem echten Tempo, mit 1,8 Umdrehungen pro Minute (U/min), die Zeit drumherum aber läuft im Zeitraffer. Im Modell braucht die Maschine für 2 m etwa 50 Minuten, Sie sehen den Vortrieb also rund 100-mal schneller als in Wirklichkeit."
     },
     "pressure": {
       "title": "Flüssiger Ton hält den Fluss zurück",
-      "p1": "Am tiefsten Punkt liegt die Tunnelsohle 89 m unter dem Wasserspiegel. Das Wasser drückt dort mit etwa 9 bar (0,9 MPa). Ein bar entspricht ungefähr dem Luftdruck um Sie herum, hier ist es also das Neunfache: fast 9 kg auf jedem Fingernagel. Ohne Stütze würde so durchnässter Sand in die Maschine strömen, dicht gefolgt vom Fluss.",
-      "p2": "Also drückt die Maschine dagegen. Die Kammer hinter dem Schneidrad, die Abbaukammer, ist mit <strong>Stützsuspension</strong> gefüllt: Wasser, in das feiner Ton eingerührt ist. Ihr Druck, der Stützdruck, liegt etwas über dem von Wasser und Boden davor. Die Erdwand vor dem Kopf heißt bei Tunnelbauern Ortsbrust. Dort bildet der Ton eine dünne, fast wasserdichte Haut, und auf diese Haut drückt die Suspension. Die <strong>Suspensionsleitungen</strong> bringen frische Suspension herein und führen sie, vermischt mit dem gelösten Boden, wieder ab. Eine Separationsanlage an der Oberfläche trennt beides.",
-      "p3": "Zu- und Ablauf der Suspension sind nie ganz gleich, deshalb regelt man den Druck mit Luft. Hinter der Abbaukammer liegt eine zweite Kammer. Die Tauchwand trennt sie ab, reicht aber nicht ganz bis zum Boden. Oben in dieser Kammer sitzt eine Blase aus Druckluft, das <strong>Luftpolster</strong>. Luft federt: Fließt die Suspension etwas schneller oder langsamer zu, wird die Blase kleiner oder größer, und der Druck ändert sich kaum.",
-      "p4": "Der Stützdruck muss in einem sicheren Bereich bleiben, weder zu niedrig noch zu hoch. Ist er zu niedrig, dringen Wasser und Sand in die Kammer, die Ortsbrust bricht ein, und darüber sackt das Flussbett ab. Ist er zu hoch, reißt die Suspension den Boden auf und bricht nach oben in den Fluss aus. Nach deutschen Empfehlungen für den Tunnelbau liegt die Untergrenze beim 1,05-Fachen des Wasserdrucks plus dem 1,5-Fachen des Erddrucks, also des Drucks, den der Boden selbst ausübt. Nach oben darf der Stützdruck 90 Prozent des Gewichts von allem, was über dem Tunnel liegt, nicht erreichen.",
+      "p1": "Am tiefsten Punkt liegt die Tunnelsohle 89 m unter dem Wasserspiegel. Das Wasser drückt dort mit etwa 9 bar (0,9 MPa). Ein bar entspricht ungefähr dem normalen Luftdruck. Hier unten herrscht also das Neunfache: fast 9 kg auf jedem Fingernagel. Ohne Gegendruck würde der durchnässte Sand in die Maschine fließen, und der Fluss gleich hinterher.",
+      "p2": "Deshalb drückt die Maschine dagegen. Die Kammer hinter dem Schneidrad, die Abbaukammer, ist mit <strong>Stützsuspension</strong> gefüllt: Wasser, in das feiner Ton eingerührt ist. Ihr Druck, der Stützdruck, liegt etwas über dem von Wasser und Boden davor. Die Erdwand vor dem Kopf heißt bei Tunnelbauern Ortsbrust. An ihr setzt sich der Ton als dünne, fast wasserdichte Haut ab. Gegen diese Haut drückt die Suspension. Die <strong>Suspensionsleitungen</strong> bringen frische Suspension herein und führen sie, vermischt mit dem gelösten Boden, wieder ab. Eine Separationsanlage über Tage trennt beides.",
+      "p3": "Zu- und Ablauf der Suspension sind nie ganz gleich, deshalb regelt man den Druck mit Luft. Hinter der Abbaukammer liegt eine zweite Kammer, abgetrennt durch die Tauchwand, die nicht ganz bis zum Boden reicht. Oben in dieser Kammer sitzt eine Blase aus Druckluft, das <strong>Luftpolster</strong>. Luft federt: Fließt die Suspension etwas schneller oder langsamer zu, wird die Blase kleiner oder größer, und der Druck ändert sich kaum.",
+      "p4": "Der Stützdruck muss in einem sicheren Bereich bleiben, weder zu niedrig noch zu hoch. Ist er zu niedrig, dringen Wasser und Sand in die Kammer, die Ortsbrust bricht ein, und darüber sackt das Flussbett ab. Ist er zu hoch, reißt die Suspension den Boden auf und bricht nach oben in den Fluss aus. Nach deutschen Empfehlungen für den Tunnelbau liegt die Untergrenze beim 1,05-Fachen des Wasserdrucks plus dem 1,5-Fachen des Erddrucks, also des Drucks, den der Boden selbst ausübt. Nach oben muss der Stützdruck unter 90 Prozent dessen bleiben, was an Boden und Wasser auf dem Tunnel lastet.",
       "p5": "Verschieben Sie den Regler oder wählen Sie eine Einstellung, und beobachten Sie Ortsbrust und Flussbett. Dass eine Ortsbrust unter einem Fluss wirklich einbricht, ist schon vorgekommen. Eines Nachts im Jahr 1997 fiel in der Kammer einer Maschine unter der Oude Maas in den Niederlanden plötzlich der Druck ab. Die Ortsbrust gab nach, und Suspension entwich in den Fluss. Im Flussbett blieb eine Mulde von etwa 6 m Durchmesser und 2 m Tiefe zurück, und die Arbeit ruhte vier Wochen lang. Dabei hatte die Mannschaft den Druck nicht zu niedrig eingestellt. Der Bericht macht eine Schwachstelle im Boden verantwortlich.",
       "p6": "Die Grenzen hier hat das Modell selbst berechnet, und zwar für einen vereinfachten Untergrund aus drei waagerechten Schichten. Am tiefsten Punkt setzt es den Stützdruck in der Mitte der Ortsbrust auf 10,1 bar, unten auf etwa 10,9 bar. Die für Linghang gemeldeten 10,2 bar Wasser- und Erddruck liegen dazwischen. Die Auswahl „Boden in der Tiefe“ ändert nur die unterste Schicht. Die Tendenz stimmt aber: Lockerer Schluff und Sand brauchen mehr Stütze als steifer Ton. Auch der Wasserdruck in der Anzeige gilt für die Mitte der Ortsbrust. Deshalb zeigt sie etwa 8 bar, nicht 9."
     },
     "push": {
       "title": "Keine Räder, nur Pressen",
-      "p1": "Diese Maschine wiegt rund 4.000 t und hat weder Räder noch Ketten. Sie kommt voran, indem sie sich an dem Tunnel abstößt, den sie gerade gebaut hat. Innen am Schild sitzen ringsum 56 hydraulische <strong>Vortriebspressen</strong>, in 28 Paaren. Ihre Druckplatten stemmen sich gegen den zuletzt gebauten <strong>Ring</strong> aus Beton. Fahren ihre Kolbenstangen aus, gleitet die ganze Maschine nach vorn.",
+      "p1": "Diese Maschine wiegt rund 4.000 t und hat weder Räder noch Ketten. Sie kommt voran, indem sie sich an dem Tunnel abstößt, den sie gerade gebaut hat. Im Schild sitzen ringsum 56 hydraulische <strong>Vortriebspressen</strong>, zu 28 Paaren gebündelt. Ihre Druckplatten stemmen sich gegen den zuletzt gebauten <strong>Ring</strong> aus Beton. Fahren ihre Kolbenstangen aus, gleitet die ganze Maschine nach vorn.",
       "p2": "Jeder Hub der Pressen schiebt die Maschine 2 m weiter, genau so weit, wie ein Ring breit ist. Hier kriecht sie mit 40 mm pro Minute voran, etwa eine Daumenbreite alle dreißig Sekunden. Ein Hub dauert rund 50 Minuten. Dann halten die Pressen an, das Schneidrad steht still, und der nächste Ring wird gebaut.",
-      "p3": "Wofür wird all diese Kraft gebraucht? Das zeigen die <strong>Kraftpfeile</strong>. Der größte Teil dient nur dazu, die Ortsbrust zu halten. Die Suspension drückt auf 186 m² Boden, so viel wie ein halbes Basketballfeld. Genauso stark drückt sie auf die Maschine zurück, und die Pressen müssen dagegenhalten. Am tiefsten Punkt sind das rund 189 MN. Ein Meganewton (MN) entspricht ungefähr dem Gewicht von 100 t.",
-      "p4": "Alles andere ist klein dagegen. Der Boden umklammert den Schild, 15,8 m Stahl, und reibt an ihm, während die Maschine gleitet: hier rund 27 MN. Das Schneiden kostet noch einmal etwa 6 MN. Zusammen sind das rund 222 MN, das Gewicht von etwa 22.600 t. Das ist mehr als das Fünffache dessen, was die Maschine selbst wiegt. Die Pressen schaffen bis zu etwa 266 MN, gemeldet als rund 27.000 t. Dieser Hub nutzt also 83 Prozent davon.",
-      "p5": "Reibung und Schneidkraft hat das Modell geschätzt. Das gilt auch für die Kraft an der Ortsbrust, denn sie folgt aus dem Stützdruck des Modells. Gelenkt wird ebenfalls mit den Pressen: Drücken sie auf einer Seite stärker, dreht die Maschine ein wenig ab. Der echte Tunnel verläuft in sanften Wellen auf und ab. Bei einer Bahnstrecke wie dieser beträgt die Steigung in der Regel höchstens 2 m auf 100 m. Das Modell steigt ebenfalls an, kippt die Maschine dabei aber nicht."
+      "p3": "Wofür braucht die Maschine all diese Kraft? Die <strong>Kraftpfeile</strong> zeigen es. Der größte Teil dient nur dazu, die Ortsbrust zu halten. Die Suspension drückt auf 186 m² Boden, etwa ein halbes Basketballfeld. Genauso stark drückt sie auf die Maschine zurück, und die Pressen müssen dagegenhalten. Am tiefsten Punkt sind das rund 189 MN. Ein Meganewton (MN) entspricht ungefähr dem Gewicht von 100 t.",
+      "p4": "Alles andere ist klein dagegen. Der Boden umklammert den 15,8 m langen Schildmantel aus Stahl und reibt an ihm, während die Maschine vorwärtsgleitet. Das kostet hier rund 27 MN. Für das Schneiden kommen noch etwa 6 MN hinzu. Zusammen ergibt das eine Vortriebskraft von rund 222 MN. Das entspricht dem Gewicht von etwa 22.600 t. Die Maschine selbst wiegt nicht einmal ein Fünftel davon. Die Pressen schaffen bis zu etwa 266 MN, Berichten zufolge rund 27.000 t. Dieser Hub schöpft also 83 Prozent davon aus.",
+      "p5": "Reibung und Schneidkraft hat das Modell geschätzt. Das gilt auch für die Kraft an der Ortsbrust, denn sie folgt aus dem Stützdruck des Modells. Gelenkt wird ebenfalls mit den Pressen: Drücken sie auf einer Seite stärker, dreht die Maschine ein wenig ab. Der echte Tunnel verläuft in sanften Wellen auf und ab. Bei einer Bahnstrecke wie dieser beträgt die Steigung in der Regel höchstens 2 m auf 100 m. Auch im Modell geht es bergauf, nur bleibt die Maschine dabei waagerecht."
     },
     "ring": {
       "title": "Alle 2 Meter ein Ring",
       "p1": "Hinter der Maschine bleibt nie ein nacktes Loch zurück. Alle 2 m hält sie an und baut ganz hinten in ihrem Schild einen kompletten Betonring. Jeder Ring misst 14,8 m im Durchmesser, und an ihm stemmen sich die Pressen für die nächsten 2 m ab. Das Betonwerk für den Tunnel von Linghang war darauf ausgelegt, 6.999 solcher Ringe zu gießen.",
       "p2": "Ein Ring besteht aus zehn gebogenen Betonfertigteilen, den <strong>Tübbingen</strong>. Ihre Dicke, 0,65 m, hat das Modell von einer ähnlichen Maschine unter demselben Fluss übernommen. Damit wiegt jedes der neun großen Teile etwa 15 t, so viel wie zehn Kleinwagen. Der <strong>Erektor</strong>, ein drehbarer Arm mit Saugplatte, packt ein Teil, schwenkt es an seinen Platz und setzt es ein.",
-      "p3": "Ganz loslassen darf die Maschine dabei nie, denn die Suspension vorn drückt sie ständig zurück. Nur die Pressen vor der nächsten Lücke fahren ein. Der Tübbing kommt hinein, und sie drücken schon auf ihn, bevor die nächsten loslassen. Dann verschraubt die Mannschaft das Teil mit seinen Nachbarn und mit dem Ring davor.",
+      "p3": "Ganz loslassen darf die Maschine dabei nie, denn die Suspension vorn drückt sie ständig zurück. Nur die Pressen vor der nächsten Lücke fahren ein. Kaum sitzt der Tübbing, drücken sie schon wieder gegen ihn, und erst dann lassen die nächsten los. Anschließend verschraubt die Mannschaft das Teil mit seinen Nachbarn und mit dem Ring davor.",
       "p4": "Als Letztes kommt der <strong>Schlussstein</strong>, schmal und keilförmig. Von der Seite lässt er sich nicht einschwenken, dafür fehlt der Platz. Er gleitet stattdessen in Längsrichtung des Tunnels zwischen seine beiden Nachbarn und verkeilt den Ring fest. Im Modell legt er dabei 1 m in etwa 10 Sekunden zurück, in Echtzeit.",
-      "p5": "Der übrige Ringbau läuft etwa 70-mal schneller ab. Im Modell dauert der Bau eines Rings rund 37 Minuten, Vortrieb und Ringbau zusammen also etwa 87 Minuten. An ihrem besten Tag schaffte Linghang 28 m, also 14 Ringe. Das ist etwa einer alle 100 Minuten, alle Pausen mitgerechnet. Manche großen Maschinen sparen Zeit, indem sie den Ring schon bauen, während sie noch vortreiben. Laut Berichten hat auch Linghang ein solches System. Das Modell zeigt den einfacheren Weg: erst anhalten, dann bauen. Zu den Tübbingen von Linghang selbst gibt es keine veröffentlichten Angaben, deshalb stammen Anzahl, Größe und Reihenfolge hier von ähnlichen Maschinen."
+      "p5": "Der übrige Ringbau läuft etwa 70-mal schneller ab. Im Modell dauert der Bau eines Rings rund 37 Minuten, Vortrieb und Ringbau zusammen also etwa 87 Minuten. An ihrem besten Tag schaffte Linghang 28 m, also 14 Ringe. Das ist etwa einer alle 100 Minuten, alle Pausen mitgerechnet. Manche großen Maschinen sparen Zeit, indem sie den Ring schon bauen, während sie noch vortreiben. Laut Berichten hat auch Linghang ein solches System. Im Modell geht es einfacher zu: erst anhalten, dann bauen. Zu den Tübbingen von Linghang selbst gibt es keine veröffentlichten Angaben, deshalb stammen Anzahl, Größe und Reihenfolge hier von ähnlichen Maschinen."
     },
     "tail": {
       "title": "Erst abdichten, dann der lange Aufstieg",
       "p1": "Das Schneidrad hinterlässt ein Loch von 15,4 m Durchmesser, der Ring misst aber nur 14,8 m. Ringsum bleibt also ein Spalt von etwa 0,3 m. Am hinteren Ende des Schilds, dem Schildschwanz, verschließt die <strong>Schildschwanzdichtung</strong> den Raum zwischen Stahl und Ring. Sie besteht aus mehreren Reihen Stahldrahtbürsten, die dick mit Fett gefüllt sind. So bleiben Wasser, Sand und Mörtel draußen, während die Maschine weitergleitet.",
       "p2": "Sobald ein Ring den Schildschwanz verlässt, wird <strong>Mörtel</strong>, eine dünnflüssige Zementmischung, in den Spalt um ihn herum gepumpt. Bei einer ähnlichen Maschine unter demselben Fluss kommt etwa ein Zehntel mehr hinein, als der Spalt fasst. Bald darauf wird der Mörtel fest, und der Ring sitzt rundum gebettet im Boden.",
-      "p3": "Lassen Sie den Vortrieb jetzt laufen. Ein Ring nach dem anderen gleitet aus dem Schildschwanz, und rund 431 Tage vergehen in 24 Sekunden. Unter dem Fluss kam die Maschine im Schnitt 13,8 m am Tag voran. Wählen Sie die Ansicht „Längsschnitt“, dann sehen Sie, wie der Fluss über ihr zurückbleibt.",
-      "p4": "In Ufernähe erreicht die Maschine einen Schacht am Fluss, 11,3 km nach ihrem Start auf der Insel Chongming. Am 30. Juli 2026 war es so weit. Tunnelbauer und Ingenieure des Herstellers prüften 41 Tage lang die zehn Hauptsysteme der Maschine, setzten die Werkzeuge instand und bauten neue Bürsten in den Schildschwanz ein. Dann ging es mit etwa 20 m am Tag weiter, die letzten 1,9 km unter den Straßen und einem Park von Taicang hindurch.",
-      "p5": "Je höher die Maschine steigt, desto weniger Wasser und Boden liegen über ihr. Die Mannschaft nimmt deshalb den Stützdruck zurück, und die Schubkraft sinkt mit. Am Ende sind es etwa 2,8 bar und 65 MN. Der Zeitraffer ist außerdem noch auf andere Weise verkürzt. Wo der tiefste Punkt liegt, wurde nicht veröffentlicht. Das Modell legt ihn deshalb 6 km vor das Ziel und lässt die Strecke von dort in einer einzigen langen Rampe ansteigen. Darum endet der Ringzähler bei rund 3.000. Der echte Vortrieb brauchte mehr als doppelt so viele Ringe."
+      "p3": "Lassen Sie die Maschine jetzt weitergraben. Ein Ring nach dem anderen gleitet aus dem Schildschwanz, und rund 431 Tage vergehen in 24 Sekunden. Unter dem Fluss kam die Maschine im Schnitt 13,8 m am Tag voran. Wählen Sie die Ansicht „Längsschnitt“, dann sehen Sie, wie der Fluss über ihr zurückbleibt.",
+      "p4": "Am 30. Juli 2026 erreichte die Maschine einen Schacht am Ufer, 11,3 km nach ihrem Start auf der Insel Chongming. Tunnelbauer und Ingenieure des Herstellers prüften 41 Tage lang die zehn Hauptsysteme der Maschine, setzten die Werkzeuge instand und bauten neue Bürsten in den Schildschwanz ein. Dann ging es mit etwa 20 m am Tag weiter, die letzten 1,9 km unter den Straßen und einem Park von Taicang hindurch.",
+      "p5": "Je höher die Maschine steigt, desto weniger Wasser und Boden liegen über ihr. Die Mannschaft nimmt deshalb den Stützdruck zurück, und die Vortriebskraft sinkt mit. Am Ende sind es etwa 2,8 bar und 65 MN. Der Zeitraffer kürzt aber noch an einer anderen Stelle. Wo der tiefste Punkt liegt, wurde nicht veröffentlicht. Das Modell legt ihn deshalb 6 km vor das Ziel und lässt die Strecke von dort in einer einzigen langen Rampe ansteigen. Darum endet der Ringzähler bei rund 3.000. Der echte Vortrieb brauchte mehr als doppelt so viele Ringe."
     },
     "breakthrough": {
       "title": "Durch die Wand ins Tageslicht",
-      "p1": "Zwanzig Meter vor dem Ziel wird die Maschine langsamer. Vor ihr liegt der Zielschacht, eine offene Betongrube in Taicang, 1,9 km hinter dem Schacht am Fluss und etwa so groß wie ein Basketballfeld. In der Schachtwand sitzt ein ziegelroter <strong>Portalring</strong> mit 15,7 m Durchmesser. Das Schneidrad misst 15,4 m. Nach 13,2 km unter der Erde bleiben ihm auf jeder Seite 15 cm Luft.",
-      "p2": "Viele große Maschinen, die unter dem Grundwasserspiegel graben, kommen nicht in einer trockenen Grube an. Ihr Schacht wird vorher geflutet, oder an der Wand wird eine dichte Stahlhülse angeschraubt, damit auf beiden Seiten derselbe Druck herrscht. Sonst können Wasser und Sand, sobald der Kopf durch ist, rings um die Maschine hereinschießen und den Boden um die jüngsten Ringe wegspülen. Der Schacht in Taicang war trocken und nach oben offen.",
+      "p1": "Zwanzig Meter vor dem Ziel wird die Maschine langsamer. Vor ihr liegt der Zielschacht, eine offene Betongrube in Taicang, 1,9 km hinter dem Schacht am Ufer und etwa so groß wie ein Basketballfeld. In der Schachtwand sitzt ein ziegelroter <strong>Portalring</strong> mit 15,7 m Durchmesser. Das Schneidrad misst 15,4 m. Nach 13,2 km unter der Erde bleiben ihm auf jeder Seite 15 cm Luft.",
+      "p2": "Viele große Maschinen, die unter dem Grundwasserspiegel graben, kommen nicht in einer trockenen Grube an. Ihr Schacht wird vorher geflutet, oder an der Wand wird eine dichte Stahlhülse angeschraubt, damit auf beiden Seiten derselbe Druck herrscht. Sonst können Wasser und Sand, sobald der Kopf durch ist, rings um die Maschine hereinschießen und den Boden um die jüngsten Ringe wegspülen. In Taicang dagegen war der Schacht trocken und nach oben offen.",
       "p3": "Ein chinesischer Normentwurf für solche Maschinen im Straßentunnelbau zählt die Schritte für eine trockene Ankunft auf. Der Boden hinter der Wand wird verfestigt und das Grundwasser darin bis unter die Öffnung abgesenkt. Bevor der Kopf durchbricht, wird der Stützdruck abgebaut, bis in der Kammer nur noch gewöhnliche Luft ist. Die Maschine hält an. Jemand aus der Mannschaft steigt in die leere Kammer und prüft, ob an der Ortsbrust Wasser austritt. Nur wenn keines kommt, läuft das Schneidrad wieder an, langsam und mit weniger Kraft, damit der Boden nicht in großen Brocken herabstürzt.",
-      "p4": "Ob man in Taicang genau so vorgegangen ist, wurde nicht veröffentlicht. Den zeitlichen Ablauf legt hier deshalb das Modell fest. Jetzt heißt es warten. Das Schneidrad dreht sich einmal alle 100 Sekunden und kriecht 1 cm pro Minute voran. Zwanzig Minuten lang rührt sich auf der Schachtseite nichts. Dann rieselt eine halbe Stunde lang immer wieder Staub vom oberen Rand des Rings. Der graue Boden im Ring wölbt sich in den Schacht hinein. Risse jagen darüber, und die ersten Brocken fallen.",
-      "p5": "Am Morgen des 10. Dezember 2026 sahen Reporter vom Schacht aus zu, einer von ihnen auf einer Plattform neben dem Ring. Sie verfolgten, wie sich das Schneidrad langsam drehte, während die letzte Schlammschicht in der Öffnung wegbrach. Dieser Einsturz läuft hier in Echtzeit ab. Brocken von oben schlagen nach weniger als zwei Sekunden unten auf, der Rest sackt in wenigen weiteren Sekunden zusammen. Aus dem Staub taucht der Kopf auf, mit grauem Schlamm verkrustet, und dreht sich noch immer.",
-      "p6": "Das Schneidrad braucht noch etwa 80 Minuten, um durch die Öffnung zu kriechen. Dann fährt der 15,8 m lange Schild in den Schacht, was laut Berichten 7 bis 8 Stunden dauern sollte. Wie man ihn bewegt, ist nicht öffentlich bekannt. Das Modell schiebt ihn deshalb einfach hinaus und räumt den Schutthaufen weg. Unten im Schacht wird die Maschine zerlegt. Tageslicht fällt auf einen Kopf, der 955 Tage zuvor auf der Insel Chongming gestartet war. Hinter ihm wartet der Tunnel auf seine Gleise."
+      "p4": "Ob man in Taicang genau so vorgegangen ist, wurde nicht veröffentlicht. Den zeitlichen Ablauf legt hier deshalb das Modell fest. Jetzt heißt es warten. Das Schneidrad dreht sich einmal alle 100 Sekunden und kriecht 1 cm pro Minute voran. Zwanzig Minuten lang rührt sich auf der Schachtseite nichts. Dann rieselt eine halbe Stunde lang immer wieder Staub vom oberen Rand des Rings. Der graue Boden im Ring wölbt sich in den Schacht hinein. Risse jagen über die Wölbung. Die ersten Brocken fallen.",
+      "p5": "Am Morgen des 10. Dezember 2026 sahen Reporter vom Schacht aus zu, einer von ihnen auf einer Plattform neben dem Ring. Sie verfolgten, wie sich das Schneidrad langsam drehte, während die letzte Schlammschicht in der Öffnung wegbrach. Dieser Einsturz läuft hier in Echtzeit ab. Brocken von oben schlagen nach weniger als zwei Sekunden unten auf, der Rest sackt in wenigen weiteren Sekunden zusammen. Aus dem Staub taucht der Kopf auf, grau verkrustet vom Schlamm. Er dreht sich noch immer.",
+      "p6": "Das Schneidrad braucht noch etwa 80 Minuten, um durch die Öffnung zu kriechen. Dann fährt der 15,8 m lange Schild in den Schacht ein. Berichten zufolge waren dafür 7 bis 8 Stunden angesetzt. Wie er bewegt wird, wurde nicht veröffentlicht. Das Modell schiebt ihn deshalb einfach hinaus und räumt den Schutthaufen weg. Unten im Schacht wird die Maschine zerlegt. Tageslicht fällt auf einen Kopf, der 955 Tage zuvor auf der Insel Chongming gestartet war. Hinter ihm wartet der Tunnel auf seine Gleise."
     }
   },
   "chapters": {
@@ -214,19 +214,19 @@
       "water": "Wasserdruck",
       "face": "Stützdruck",
       "state": "Ortsbrust",
-      "depth": "Tiefe unter der Oberfläche",
+      "depth": "Tiefe",
       "deepest": "Wasser am tiefsten Punkt",
       "deepestValue": "etwa 9 bar (0,9 MPa) in 89 m Tiefe",
       "fingernail": "Auf einem Fingernagel",
       "fingernailValue": "fast 9 kg",
-      "rule": "Grenzen nach deutschen Empfehlungen",
-      "ruleValue": "mindestens 1,05 × Wasserdruck + 1,5 × Erddruck, unter 90 Prozent des Gewichts darüber"
+      "rule": "Deutsche Empfehlung",
+      "ruleValue": "mindestens 1,05 × Wasserdruck + 1,5 × Erddruck, unter 90 Prozent der Last darüber"
     },
     "push": {
       "face": "Ortsbrust halten",
       "friction": "Reibung am Schild",
       "cutting": "Schneiden",
-      "total": "Gesamte Schubkraft",
+      "total": "Gesamte Vortriebskraft",
       "tonnes": "Als Gewicht",
       "jacks": "Vortriebspressen",
       "jacksValue": "56, in 28 Paaren",
@@ -241,25 +241,25 @@
       "size": "Ringgröße",
       "sizeValue": "14,8 m Durchmesser, 2 m breit",
       "kind": "Tübbinge",
-      "kindValue": "10, die meisten etwa 15 t (ähnliche Maschine)",
+      "kindValue": "10, die meisten je etwa 15 t (ähnliche Maschine)",
       "made": "Im Werk geplante Ringe",
       "madeValue": "6.999"
     },
     "tail": {
       "rings": "Gebaute Ringe",
-      "depth": "Tiefe unter der Oberfläche",
+      "depth": "Tiefe",
       "pace": "Tempo",
       "brushes": "Schildschwanzdichtung",
       "brushesValue": "3 Reihen Drahtbürsten mit Fett (ähnliche Maschine)",
       "gap": "Ringspalt",
       "gapValue": "etwa 0,3 m",
       "grout": "Mörtel",
-      "groutValue": "etwa 110 Prozent des Spalts (ähnliche Maschine)"
+      "groutValue": "etwa 110 Prozent des Spaltvolumens (ähnliche Maschine)"
     },
     "breakthrough": {
       "distance": "Bis zum Schacht",
       "speed": "Tempo",
-      "thrust": "Schubkraft",
+      "thrust": "Vortriebskraft",
       "portal": "Portalring",
       "portalValue": "15,7 m Durchmesser, für ein Schneidrad von 15,4 m",
       "drive": "Gesamte Strecke",
