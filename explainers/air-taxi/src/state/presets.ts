@@ -89,8 +89,8 @@ export const PRESETS: Record<PresetId, Preset> = {
     camera: 'linkageClose',
     speed: HALF_SPEED,
     view: viewWith(),
-    labels: ['linkage', 'motor', 'inboardPod', 'propeller'],
-    highlight: ['linkage', 'motor', 'inboardPod', 'propeller'],
+    labels: ['linkage', 'motor', 'inboardPod', 'wing'],
+    highlight: ['linkage', 'motor', 'inboardPod', 'propeller', 'wing'],
   },
   podClose: {
     camera: 'podClose',
@@ -111,8 +111,8 @@ export const PRESETS: Record<PresetId, Preset> = {
     speed: REAL_TIME,
     view: viewWith('airflow'),
     startAt: WING_START_S,
-    labels: ['propeller', 'wing', 'vTail', 'tailPod', 'airflow'],
-    highlight: ['propeller', 'wing', 'vTail', 'tailPod', 'airflow'],
+    labels: ['propeller', 'wing', 'vTail', 'airflow'],
+    highlight: ['propeller', 'wing', 'vTail', 'airflow'],
   },
   back: {
     camera: 'approachSide',

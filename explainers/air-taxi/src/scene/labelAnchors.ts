@@ -2,28 +2,15 @@ import { Group, Object3D } from 'three';
 import type { Vector3 } from 'three';
 import { toRadians } from '@core/math';
 import type { FlightReading, PartId, PodKind, Point, Side, StationId, ViewOptions } from '../ids';
-import {
-  BATTERY_PACKS,
-  GROUND_Y,
-  INBOARD_JOINT,
-  INBOARD_NACELLE,
-  MOTOR_UNIT,
-  TAIL_POD,
-  TIP_POD,
-  V_TAIL,
-  WING,
-  wingChordY,
-} from '../model/layout';
+import { GROUND_Y, INBOARD_JOINT, MOTOR_UNIT, TAIL_POD, TIP_POD } from '../model/layout';
 import type { PodSpec } from '../model/layout';
 import { DRIVE_ARM, DRIVE_ARM_SIDE_OFFSET_M, linkagePose } from '../model/linkage';
 import type { LinkagePose } from '../model/linkage';
 import { PROPELLER_RADIUS_M } from '../model/scale';
-import {
-  CABIN_WINDOW,
-  MAIN_WHEEL_SIDE,
-  PASSENGER_HEADREST,
-  PILOT_HEADREST,
-} from './parts/airframe/places';
+import { labelPoints } from './parts/airframe/anchors';
+import { PASSENGER_HEADREST, PILOT_HEADREST } from './parts/airframe/places';
+import { MOTOR, TAIL_SHAPE, TIP_SHAPE } from './parts/propulsion/constants';
+import { nacelleRadius } from './parts/propulsion/profiles';
 
 export type AircraftLabelId = Exclude<PartId, 'liftArrows' | 'airflow' | 'vertiport'>;
 
@@ -35,7 +22,7 @@ interface Placement {
 type Place = (out: Vector3, placement: Placement) => void;
 type Shown = (flight: FlightReading, view: ViewOptions) => boolean;
 
-const SKIN_GAP_M = 0.03;
+const SKIN_GAP_M = 0.06;
 const SIDE_SWITCH_M = 0.5;
 const POSE_STEPS_PER_DEGREE = 2;
 const RIGHT: Side = 1;
@@ -48,18 +35,14 @@ const STATIONS_BY_SIDE: Readonly<Record<PodKind, Readonly<Record<Side, StationId
 const STOPPED_INBOARD = STATIONS_BY_SIDE.inboard[LEFT];
 const STOPPED_TAIL = STATIONS_BY_SIDE.tail[RIGHT];
 
-const WING_LABEL_Z = 3.6;
-const TAIL_LABEL_Z = 1.3;
-const NACELLE_LABEL_X = 1.6;
+const NACELLE_LABEL_AXIAL_M = 0;
 const TIP_POD_BODY_M = 0.6;
-const TAIL_POD_BODY_M = -0.3;
-const DISC_RIM_SHARE = 0.75;
+const DISC_RIM_SHARE = 0.78;
 const DOWNWASH_BELOW_M = 3;
 const DOWNWASH_OUT_SHARE = 0.5;
 const NOSE_AHEAD_M = 0.3;
 const MOTOR_BEHIND_HUB_SHARE = 0.5;
 const ARM_SHARE = 0.5;
-const INNER_PACK_FROM_END = 2;
 const ABOVE_GROUND_M = 0.4;
 
 const poses = new Map<number, LinkagePose>();
@@ -121,9 +104,10 @@ const tipDiscRim: Place = (out, { side, flight }) => {
   out.z += side * PROPELLER_RADIUS_M * DISC_RIM_SHARE;
 };
 
-const inboardDiscRim: Place = (out, { side, flight }) => {
-  inboardHub(out, side, tiltOn(flight, 'inboard', side), 0);
-  out.z += side * PROPELLER_RADIUS_M * DISC_RIM_SHARE;
+const farTipDiscRim: Place = (out, { side, flight }) => {
+  const far = -side as Side;
+  podHub(out, TIP_POD, far, tiltOn(flight, 'tip', far), 0);
+  out.z += far * PROPELLER_RADIUS_M * DISC_RIM_SHARE;
 };
 
 const downwash: Place = (out, { side, flight }) => {
@@ -142,7 +126,7 @@ function groundBelow(flight: FlightReading): number {
 const motor: Place = (out, { side, flight }) => {
   const ahead = -MOTOR_UNIT.behindHub * MOTOR_BEHIND_HUB_SHARE;
   inboardHub(out, side, tiltOn(flight, 'inboard', side), ahead);
-  out.z += side * (MOTOR_UNIT.radius + SKIN_GAP_M);
+  out.z += side * (MOTOR.ringRadius + SKIN_GAP_M);
 };
 
 const linkage: Place = (out, { side, flight }) => {
@@ -161,51 +145,36 @@ const stoppedInboard: Place = (out, { flight }) =>
 const stoppedTail: Place = (out, { flight }) =>
   podHub(out, TAIL_POD, RIGHT, tiltOf(flight, STOPPED_TAIL), NOSE_AHEAD_M);
 
-function wingTop(z: number): Point {
-  const share = z / WING.tipZ;
-  const leadingEdge = WING.rootLeadingEdge + (WING.tipLeadingEdge - WING.rootLeadingEdge) * share;
-  return [(leadingEdge + WING.trailingEdge) / 2, wingChordY(z) + WING.rootThickness / 2, z];
+const SURFACE = labelPoints();
+
+function surface(id: 'cabin' | 'wing' | 'vTail' | 'gear' | 'battery'): Point {
+  return SURFACE[id] ?? [0, 0, 0];
 }
 
-function tailMiddle(z: number): Point {
-  const share = (z - V_TAIL.rootZ) / (V_TAIL.tipZ - V_TAIL.rootZ);
-  const leadingEdge =
-    V_TAIL.rootLeadingEdge + (V_TAIL.tipLeadingEdge - V_TAIL.rootLeadingEdge) * share;
-  const trailingEdge =
-    V_TAIL.rootTrailingEdge + (V_TAIL.tipTrailingEdge - V_TAIL.rootTrailingEdge) * share;
-  const rise = (z - V_TAIL.rootZ) * Math.tan(toRadians(V_TAIL.dihedralDeg));
-  return [(leadingEdge + trailingEdge) / 2, V_TAIL.rootY + rise, z];
-}
-
-function packMiddle(): Point {
-  const { from, to } = BATTERY_PACKS[BATTERY_PACKS.length - INNER_PACK_FROM_END];
-  return [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, Math.abs(from[2] + to[2]) / 2];
-}
-
-const NACELLE_NOSE_SIDE: Point = [
-  NACELLE_LABEL_X,
-  INBOARD_NACELLE.axisY,
-  INBOARD_NACELLE.z + INBOARD_NACELLE.noseRadius + SKIN_GAP_M,
+const NACELLE_SIDE: Point = [
+  INBOARD_JOINT[0] + NACELLE_LABEL_AXIAL_M,
+  INBOARD_JOINT[1],
+  INBOARD_JOINT[2] + nacelleRadius(NACELLE_LABEL_AXIAL_M) + SKIN_GAP_M,
 ];
 
 export const PLACES: Readonly<Record<AircraftLabelId, Place>> = {
-  cabin: fixed(CABIN_WINDOW),
+  cabin: fixed(surface('cabin')),
   pilotSeat: onLeft(PILOT_HEADREST),
   seats: fixed(PASSENGER_HEADREST),
-  wing: fixed(wingTop(WING_LABEL_Z)),
-  vTail: farSide(tailMiddle(TAIL_LABEL_Z)),
-  wingtipPod: alongPod('tip', TIP_POD_BODY_M, TIP_POD.radius + SKIN_GAP_M),
-  tiltHinge: alongPod('tip', 0, TIP_POD.radius + SKIN_GAP_M),
-  inboardPod: fixed(NACELLE_NOSE_SIDE),
-  tailPod: alongPod('tail', TAIL_POD_BODY_M, TAIL_POD.radius + SKIN_GAP_M),
+  wing: fixed(surface('wing')),
+  vTail: farSide(surface('vTail')),
+  wingtipPod: alongPod('tip', TIP_POD_BODY_M, TIP_SHAPE.radius + SKIN_GAP_M),
+  tiltHinge: alongPod('tip', 0, TIP_SHAPE.radius + SKIN_GAP_M),
+  inboardPod: fixed(NACELLE_SIDE),
+  tailPod: alongPod('tail', TAIL_SHAPE.widestAt, TAIL_SHAPE.radius + SKIN_GAP_M),
   linkage,
-  propeller: inboardDiscRim,
+  propeller: farTipDiscRim,
   blades: tipDiscRim,
   stoppedInboard,
   stoppedTail,
   motor,
-  battery: fixed(packMiddle()),
-  gear: fixed(MAIN_WHEEL_SIDE),
+  battery: fixed(surface('battery')),
+  gear: fixed(surface('gear')),
   downwash,
 };
 

@@ -107,8 +107,6 @@ export function* composeAssembly(
   root.add(world.group, effects.worldGroup, aircraft);
   const labels = new Map<PartId, Object3D>([
     ...world.labels,
-    ...airframe.labels,
-    ...propulsion.labels,
     ...effects.labels,
     ...labelAnchors.labels,
   ]);
