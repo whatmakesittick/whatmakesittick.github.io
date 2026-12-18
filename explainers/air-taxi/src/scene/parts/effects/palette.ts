@@ -8,20 +8,11 @@ export interface EffectsPalette {
   readonly weight: Color;
   readonly shortfall: Color;
   readonly air: Color;
-  readonly outline: Color;
-  readonly outlineAlpha: number;
-  readonly glow: number;
-  readonly ringScale: number;
   readonly airLook: AirLook;
   readonly shadow: number;
 }
 
-const OUTLINE = { dark: '#07101c', light: '#0e1726' } as const;
-const OUTLINE_ALPHA = { dark: 0.92, light: 0.6 } as const;
-const GLOW = { dark: 0.55, light: 0 } as const;
-const RING_SCALE = { dark: 1, light: 0.72 } as const;
-const SOFT_WEIGHT = { dark: 0, light: 0.22 } as const;
-const PALE = '#f4efe6';
+const INK = { dark: '#07101c', light: '#0e1726' } as const;
 const AIR = {
   dark: { ink: 0, alpha: 0.85, glow: 0.3, pulse: 0.3, widthPx: 3.6 },
   light: { ink: 0.25, alpha: 1, glow: 0, pulse: 0, widthPx: 3.6 },
@@ -34,13 +25,9 @@ export function paletteOf(scheme: Scheme): EffectsPalette {
   return {
     wingLift: new Color(colors.wingLift),
     propLift: new Color(colors.propLift),
-    weight: new Color(colors.weight).lerp(new Color(PALE), SOFT_WEIGHT[scheme]),
+    weight: new Color(colors.weight),
     shortfall: new Color(colors.shortfall),
-    air: new Color(colors.air).lerp(new Color(OUTLINE[scheme]), AIR[scheme].ink),
-    outline: new Color(OUTLINE[scheme]),
-    outlineAlpha: OUTLINE_ALPHA[scheme],
-    glow: GLOW[scheme],
-    ringScale: RING_SCALE[scheme],
+    air: new Color(colors.air).lerp(new Color(INK[scheme]), AIR[scheme].ink),
     airLook: AIR[scheme],
     shadow: SHADOW[scheme],
   };

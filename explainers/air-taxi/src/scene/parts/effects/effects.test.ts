@@ -2,7 +2,9 @@ import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { flightAt } from '../../../model/flight';
 import { SUN_POSITIONS, sunDirection } from '../../../theme';
-import { groundShare, pushLayout } from './forces';
+import { propellerArrowM, upArrow } from './forces';
+import { discFrames } from '../../pose';
+import { FORCE_M_PER_WEIGHT } from '../../../model/forces';
 import { ribbonGeometry, streamLines } from './ribbons';
 import { shadowCast } from './shadow';
 import { AIR } from './constants';
@@ -55,20 +57,33 @@ describe('ribbons', () => {
   });
 });
 
-describe('force layout', () => {
-  it('closes the push triangle along the pods during the tilt', () => {
-    const push = pushLayout(flightAt(38, 'allSix', 0));
-    expect(Math.hypot(push.up, push.forward)).toBeCloseTo(push.length, 6);
-    expect(push.opacity).toBe(1);
+describe('force arrows', () => {
+  it('makes wing and propellers together as long as the weight in steady flight', () => {
+    const up = upArrow(flightAt(44, 'allSix', 0).forces);
+    expect(up.wing).toBeGreaterThan(0);
+    expect(up.held).toBeGreaterThan(up.wing);
+    expect(up.held).toBeCloseTo(FORCE_M_PER_WEIGHT, 6);
+    expect(up.missing).toBe(0);
+  });
+
+  it('shows the missing lift when the propellers tilt early', () => {
+    const up = upArrow(flightAt(40, 'allSix', 30).forces);
+    expect(up.missing).toBeGreaterThan(0);
+    expect(up.held + up.missing).toBeCloseTo(FORCE_M_PER_WEIGHT, 6);
   });
 
   it('reads the share the pad carries while the propellers spin up', () => {
-    expect(groundShare(flightAt(3, 'allSix', 0))).toBeGreaterThan(0);
-    expect(groundShare(flightAt(12, 'allSix', 0))).toBe(0);
+    expect(upArrow(flightAt(3, 'allSix', 0).forces).pad).toBeGreaterThan(0);
+    expect(upArrow(flightAt(12, 'allSix', 0).forces).pad).toBe(0);
   });
 
-  it('hides the push arrow in hover, where the column says it all', () => {
-    expect(pushLayout(flightAt(12, 'allSix', 0)).opacity).toBe(0);
+  it('gives a stopped propeller no arrow and the four others longer ones', () => {
+    const all = flightAt(12, 'allSix', 0);
+    const two = flightAt(12, 'twoStopped', 0);
+    const allSix = discFrames(all).map((disc) => propellerArrowM(disc, all.forces.propTotal));
+    const four = discFrames(two).map((disc) => propellerArrowM(disc, two.forces.propTotal));
+    expect(four.filter((length) => length === 0)).toHaveLength(2);
+    expect(Math.min(...four.filter((length) => length > 0))).toBeGreaterThan(Math.max(...allSix));
   });
 });
 

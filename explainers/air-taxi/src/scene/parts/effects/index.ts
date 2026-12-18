@@ -5,7 +5,7 @@ import type { FlightReading, PartId, ViewOptions } from '../../../ids';
 import { SPIN_UP_RPM } from '../../../model/motion';
 import type { PartContext } from '../context';
 import type { DiscFrame, EffectSources, EffectsPart } from '../types';
-import { createViewportUniform, quadGeometry } from './arrows';
+import { createViewportUniform } from './arrows';
 import { ForceArrows } from './forces';
 import { paletteOf } from './palette';
 import { AircraftShadow } from './shadow';
@@ -22,7 +22,7 @@ export function* buildEffects(context: PartContext, sources: EffectSources): Ste
   const forcesGroup = new Group();
   const viewport = createViewportUniform();
   const palette = paletteOf(context.scheme);
-  const forces = new ForceArrows(context, quadGeometry(context), viewport, palette);
+  const forces = new ForceArrows(context, palette);
   yield;
   const streams = new AirStreams(context, viewport);
   const shadow = new AircraftShadow(context);

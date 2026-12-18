@@ -1,58 +1,44 @@
-import { FORCE_M_PER_WEIGHT } from '../../../model/forces';
+import type { StationId } from '../../../ids';
 
-export const COLUMN_BASE: readonly [number, number, number] = [0, 0, 0];
-export const NEAR_SIDE_M = 0.78;
-export const RING_HEIGHT_M = FORCE_M_PER_WEIGHT;
-export const PUSH_M_PER_WEIGHT = 2;
-export const PUSH_HIDE_TILT_DEG = { full: 82, gone: 88 } as const;
-export const PUSH_STATION_INDEX = 3;
-export const PUSH_CLEARANCE_M = 1.15;
-
-export interface ArrowShape {
-  readonly shaftHalf: number;
-  readonly headHalf: number;
-  readonly headLength: number;
-  readonly minPx: number;
+export interface ArrowStyle {
+  shaft: number;
+  head: number;
+  headLength: number;
 }
 
-export const COLUMN_SHAPE: ArrowShape = {
-  shaftHalf: 0.17,
-  headHalf: 0.4,
-  headLength: 0.56,
-  minPx: 5.5,
-};
-export const SHORTFALL_SHAPE: ArrowShape = {
-  shaftHalf: 0.34,
-  headHalf: 0.34,
-  headLength: 0,
-  minPx: 10,
-};
-export const PUSH_SHAPE: ArrowShape = {
-  shaftHalf: 0.1,
-  headHalf: 0.27,
-  headLength: 0.4,
-  minPx: 3,
-};
-export const COMPONENT_SHAPE: ArrowShape = {
-  shaftHalf: 0.055,
-  headHalf: 0.17,
-  headLength: 0.28,
-  minPx: 2,
-};
+export const ARROW_STYLES = {
+  main: { shaft: 0.055, head: 0.15, headLength: 0.42 },
+  propeller: { shaft: 0.024, head: 0.072, headLength: 0.21 },
+  part: { shaft: 0.018, head: 0.055, headLength: 0.16 },
+} as const satisfies Record<string, ArrowStyle>;
 
-export const NODE = { radius: 0.17, minPx: 5, gapM: 0.3, thicknessPx: 4.5 } as const;
-export const RING = { radiusX: 0.78, radiusY: 0.22, thicknessPx: 6, minPx: 17 } as const;
-export const DASH_M = { shortfall: 0.24, component: 0.22 } as const;
-export const ARROW_LOOK = { outlinePx: 1.6, padPx: 10, glowPx: 3, xray: 0.42 } as const;
+export const FORCES = {
+  propellerGain: 2,
+  spinnerM: 0.35,
+  partStation: 4 satisfies StationId,
+  partFadeM: { from: 0.12, to: 0.4 },
+  minShortfall: 0.004,
+  dash: 0.16,
+  gap: 0.1,
+  shown: 0.01,
+} as const;
+
+export const ARROW_FINISH = {
+  color: '#ffffff',
+  emissive: '#ffffff',
+  emissiveIntensity: 0.45,
+  roughness: 0.45,
+  metalness: 0.05,
+  transparent: true,
+  depthTest: false,
+  depthWrite: false,
+} as const;
 
 export const RENDER_ORDER = {
   shadow: 1,
   streams: 3,
-  xray: 19,
-  ringBack: 20,
-  arrows: 21,
-  ringFront: 22,
-  centre: 23,
+  shafts: 21,
+  heads: 22,
 } as const;
 
 export const AIR = {
