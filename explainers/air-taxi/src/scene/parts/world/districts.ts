@@ -28,7 +28,7 @@ export const STYLE = {
 } as const;
 
 export const PALETTE = {
-  villa: ['#e9dcc5', '#e3d1b4', '#ece4d6', '#d9c3a1', '#e5d2b5', '#d2b993', '#efe7da'],
+  villa: ['#efe9dd', '#e3d1b4', '#f5f2ec', '#d9c3a1', '#e8cba0', '#c9ad86', '#dcd7cf', '#e6d3b8'],
   ware: ['#cfc7b9', '#bcb6ac', '#d6cfc2', '#a8aeb2', '#c8bca7', '#9fa7a4', '#c4b49a'],
   mid: ['#e7dcc8', '#d6ccbb', '#efe8dc', '#c9bca4', '#dcd5ca', '#bfb19a', '#e2cfb2'],
   glass: ['#5b7d93', '#7593a5', '#4c687a', '#8aa3b0', '#687886', '#9c8c74', '#5f8a8c'],
