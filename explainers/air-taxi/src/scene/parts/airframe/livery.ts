@@ -29,8 +29,8 @@ const PAINT = {
   envMapIntensity: 0.9,
 };
 const GLASS = { roughness: 0.08, metalness: 0, envMapIntensity: 0.55, transparent: true };
-const GLASS_NEAR_OPACITY = 0.55;
-const GLASS_FAR_OPACITY = 0.86;
+const GLASS_NEAR_OPACITY = 0.5;
+const GLASS_FAR_OPACITY = 0.68;
 
 export function skyUniforms(top: string, low: string): SkyUniforms {
   return { uSkyTop: { value: new Color(top) }, uSkyLow: { value: new Color(low) } };
@@ -55,7 +55,7 @@ float seam(float d){return 1.-.4*(1.-smoothstep(.005,.005+1.5*fwidth(d),abs(d)))
 float box(vec2 p,vec2 lo,vec2 hi,float r){vec2 q=max(lo-p,p-hi)+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 float pillar(float a){return 1.6+.8*pow(a,1.5);}
 float noseD(vec2 c){return pillar(abs(c.y))+.08-c.x;}
-float bandD(vec2 c){float a=abs(c.y);float band=max((.22-a)*2.2,(a-.75+.12*smoothstep(1.2,-1.1,c.x))*2.2);
+float bandD(vec2 c){float a=abs(c.y);float band=max((.22-a)*2.2,(a-.63+.04*smoothstep(1.2,-1.1,c.x))*2.2);
 return max(sMax(c.x-pillar(a)+.08,band,.12),sMax(-1.15-c.x,band,.7));}
 float glassD(vec2 c){float a=abs(c.y);vec2 p=vec2(c.x,a*2.2);
 float screen=sMax(noseD(c)+.03,sMax(p.y-1.12,c.x-2.6,.2),.08);
