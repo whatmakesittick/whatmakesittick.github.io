@@ -9,7 +9,7 @@ import type { LinkagePose } from '../model/linkage';
 import { PROPELLER_RADIUS_M } from '../model/scale';
 import { labelPoints } from './parts/airframe/anchors';
 import { PASSENGER_HEADREST, PILOT_HEADREST } from './parts/airframe/places';
-import { MOTOR, TAIL_SHAPE, TIP_SHAPE } from './parts/propulsion/constants';
+import { MOTOR, TAIL_SHAPE } from './parts/propulsion/constants';
 import { nacelleRadius } from './parts/propulsion/profiles';
 
 export type AircraftLabelId = Exclude<PartId, 'liftArrows' | 'airflow' | 'vertiport'>;
@@ -163,10 +163,10 @@ export const PLACES: Readonly<Record<AircraftLabelId, Place>> = {
   seats: fixed(PASSENGER_HEADREST),
   wing: fixed(surface('wing')),
   vTail: farSide(surface('vTail')),
-  wingtipPod: alongPod('tip', TIP_POD_BODY_M, TIP_SHAPE.radius + SKIN_GAP_M),
-  tiltHinge: alongPod('tip', 0, TIP_SHAPE.radius + SKIN_GAP_M),
+  wingtipPod: alongPod('tip', TIP_POD_BODY_M, TIP_POD.radius + SKIN_GAP_M),
+  tiltHinge: alongPod('tip', 0, TIP_POD.radius + SKIN_GAP_M),
   inboardPod: fixed(NACELLE_SIDE),
-  tailPod: alongPod('tail', TAIL_SHAPE.widestAt, TAIL_SHAPE.radius + SKIN_GAP_M),
+  tailPod: alongPod('tail', TAIL_SHAPE.widestAt, TAIL_POD.radius + SKIN_GAP_M),
   linkage,
   propeller: farTipDiscRim,
   blades: tipDiscRim,
