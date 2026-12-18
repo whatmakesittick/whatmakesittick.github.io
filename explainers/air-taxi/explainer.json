@@ -1,0 +1,13 @@
+{
+  "slug": "air-taxi",
+  "tags": ["aircraft", "flight", "physics"],
+  "topic": "air taxi",
+  "cover": "cover.webp",
+  "entry": "src/index.ts",
+  "chapters": "chapters.html",
+  "locales": ["en", "zh", "es", "uk", "pt", "fr", "de", "ja"],
+  "social": {
+    "image": "social/og-image.png",
+    "alt": "A white six-propeller air taxi with a blue V-tail lifting off a rooftop pad at dusk, the Dubai skyline behind, beside the title How an air taxi goes from hover to wing"
+  }
+}
