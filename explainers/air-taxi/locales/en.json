@@ -57,13 +57,11 @@
     },
     "moment": {
       "liftOff": "Lift-off",
-      "tiltStart": "Tilt begins",
       "halfOnWing": "Half on the wing",
       "propsForward": "Propellers forward",
       "propsSlow": "Propellers slowed",
       "timeLapse": "Time-lapse starts",
       "tiltBack": "Tilting back",
-      "approachStart": "Approach",
       "hoverAgain": "Hovering again",
       "touchdown": "Touchdown"
     }

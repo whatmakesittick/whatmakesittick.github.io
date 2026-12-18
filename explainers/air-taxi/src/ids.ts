@@ -62,13 +62,11 @@ export type PhaseId = (typeof PHASE_IDS)[number];
 
 export const MOMENT_IDS = [
   'liftOff',
-  'tiltStart',
   'halfOnWing',
   'propsForward',
   'propsSlow',
   'timeLapse',
   'tiltBack',
-  'approachStart',
   'hoverAgain',
   'touchdown',
 ] as const;

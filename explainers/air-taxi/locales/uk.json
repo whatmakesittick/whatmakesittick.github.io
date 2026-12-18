@@ -57,13 +57,11 @@
     },
     "moment": {
       "liftOff": "Зліт",
-      "tiltStart": "Початок нахилу",
       "halfOnWing": "Половина ваги на крилі",
       "propsForward": "Гвинти повернуто вперед",
       "propsSlow": "Гвинти сповільнилися",
       "timeLapse": "Час прискорюється",
       "tiltBack": "Гвинти повертаються вгору",
-      "approachStart": "Захід на посадку",
       "hoverAgain": "Знову висіння",
       "touchdown": "Приземлення"
     }

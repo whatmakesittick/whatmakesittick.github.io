@@ -9,10 +9,13 @@ import {
   worldAlong,
   worldX,
 } from './route';
+import { YAW_TRIM_DEG } from './thrust';
 import { CRUISE_WORLD_M, DECK_VDX_M, DECK_VMR_M, ROUTE_WORLD_M } from './scale';
 import { EARLY_TILT_MAX_DEG, SINK_MAX_M } from './earlyTilt';
 
 const STEP = 0.05;
+
+const TILT_START_S = 16;
 
 describe('flightAt', () => {
   it('lets the two lifts and the pad add up to the weight in normal flight', () => {
@@ -107,6 +110,20 @@ describe('the pad under the aircraft', () => {
       expect(forces.ground + forces.propUp + forces.wing).toBeCloseTo(1, 5);
       expect(forces.shortfall).toBeCloseTo(0, 5);
     });
-    expect(flightAt(MOMENTS.tiltStart, 'allSix', 0).forces.ground).toBe(0);
+    expect(flightAt(TILT_START_S, 'allSix', 0).forces.ground).toBe(0);
+  });
+
+  it('keeps every pod between 0 and 90 degrees and the yaw trim balanced', () => {
+    for (let second = 0; second <= CYCLE_SECONDS; second += 0.5) {
+      (['allSix', 'twoStopped'] as const).forEach((set) => {
+        flightAt(second, set, 0).podTilt.forEach((tilt) => {
+          expect(tilt).toBeGreaterThanOrEqual(0);
+          expect(tilt).toBeLessThanOrEqual(90);
+        });
+      });
+    }
+    const hover = flightAt(MOMENTS.liftOff + 4, 'twoStopped', 0).podTilt;
+    expect(hover[0]).toBe(90);
+    expect(hover[0] - hover[3]).toBeCloseTo(2 * YAW_TRIM_DEG, 6);
   });
 });

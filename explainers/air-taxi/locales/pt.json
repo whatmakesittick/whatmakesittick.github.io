@@ -57,13 +57,11 @@
     },
     "moment": {
       "liftOff": "Decolagem",
-      "tiltStart": "Começa a inclinação",
       "halfOnWing": "Metade do peso na asa",
       "propsForward": "Hélices para a frente",
       "propsSlow": "Hélices mais lentas",
       "timeLapse": "Tempo acelerado",
       "tiltBack": "Hélices voltam para cima",
-      "approachStart": "Aproximação",
       "hoverAgain": "Pairando de novo",
       "touchdown": "Pousou"
     }

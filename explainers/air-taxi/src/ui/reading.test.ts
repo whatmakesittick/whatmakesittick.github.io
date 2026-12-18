@@ -44,6 +44,15 @@ describe('air taxi reading helpers', () => {
     expect(pushSplit(flightAt(ON_WING_S, 'allSix', 0))).toEqual({ up: 0, forward: 1 });
   });
 
+  it('describes one propeller while the wing already carries the weight', () => {
+    const reading = flightAt(57, 'allSix', 0);
+    const { up, forward } = pushSplit(reading);
+    expect(reading.forces.wing).toBeCloseTo(1, 2);
+    expect(reading.tiltEffective).toBeGreaterThan(0);
+    expect(up).toBeCloseTo(Math.sin(toRadians(reading.tiltEffective)), 6);
+    expect(up ** 2 + forward ** 2).toBeCloseTo(1, 6);
+  });
+
   it('averages only the working propellers', () => {
     const six = flightAt(PAD_S, 'allSix', 0);
     const four = flightAt(PAD_S, 'twoStopped', 0);

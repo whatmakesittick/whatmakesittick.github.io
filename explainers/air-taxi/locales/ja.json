@@ -57,13 +57,11 @@
     },
     "moment": {
       "liftOff": "離陸",
-      "tiltStart": "プロペラが傾き始める",
       "halfOnWing": "翼が重さの半分を支える",
       "propsForward": "プロペラが前を向く",
       "propsSlow": "プロペラが低回転に",
       "timeLapse": "早回し開始",
       "tiltBack": "プロペラを起こし始める",
-      "approachStart": "進入開始",
       "hoverAgain": "再びホバリング",
       "touchdown": "着地"
     }

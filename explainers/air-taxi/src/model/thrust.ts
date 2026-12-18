@@ -61,6 +61,18 @@ export function rpmForShare(rpm: number, share: number): number {
   return Math.min(MAX_RPM, rpm * Math.sqrt(STATION_IDS.length * share));
 }
 
+export const TILT_RANGE_DEG = { min: 0, max: 90 } as const;
+
+export function trimmedTilts(base: number, set: PropellerSetId, propUp: number): number[] {
+  const trims = STATION_IDS.map((id) => yawTrimFor(id, set, propUp));
+  const over = Math.max(0, ...trims.map((trim) => base + trim - TILT_RANGE_DEG.max));
+  const under = Math.max(0, ...trims.map((trim) => TILT_RANGE_DEG.min - base - trim));
+  return trims.map((trim) => {
+    const tilt = trim === 0 ? base : base + trim + under - over;
+    return Math.min(TILT_RANGE_DEG.max, Math.max(TILT_RANGE_DEG.min, tilt));
+  });
+}
+
 export function yawTrimFor(station: StationId, set: PropellerSetId, propUp: number): number {
   if (set === 'allSix' || propUp <= YAW_TRIM_MIN_PROP_UP) return 0;
   return (YAW_TRIM_STATIONS[station] ?? 0) * YAW_TRIM_DEG;

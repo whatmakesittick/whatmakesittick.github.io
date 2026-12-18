@@ -57,13 +57,11 @@
     },
     "moment": {
       "liftOff": "Décollage",
-      "tiltStart": "Début de la bascule",
       "halfOnWing": "L’aile porte la moitié",
       "propsForward": "Hélices vers l’avant",
       "propsSlow": "Hélices ralenties",
       "timeLapse": "Début de l’accéléré",
       "tiltBack": "Les hélices se relèvent",
-      "approachStart": "Approche",
       "hoverAgain": "Retour au stationnaire",
       "touchdown": "Toucher des roues"
     }

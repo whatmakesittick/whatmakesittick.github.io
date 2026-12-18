@@ -57,13 +57,11 @@
     },
     "moment": {
       "liftOff": "离地",
-      "tiltStart": "开始倾转",
       "halfOnWing": "机翼托起一半",
       "propsForward": "螺旋桨朝前",
       "propsSlow": "螺旋桨慢下来",
       "timeLapse": "开始快进",
       "tiltBack": "往回倾转",
-      "approachStart": "开始下降",
       "hoverAgain": "再次悬停",
       "touchdown": "着陆"
     }

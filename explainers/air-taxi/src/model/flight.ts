@@ -14,17 +14,15 @@ import {
 } from './motion';
 import { deckAt, worldX } from './route';
 import { CG_ABOVE_WHEELS_M, KMH_PER_KNOT } from './scale';
-import { FEATHERED_PITCH_DEG, THRUST_SHARES, isStopped, rpmForShare, yawTrimFor } from './thrust';
+import { FEATHERED_PITCH_DEG, THRUST_SHARES, isStopped, rpmForShare, trimmedTilts } from './thrust';
 
 export const MOMENTS: Readonly<Record<MomentId, number>> = {
   liftOff: 6,
-  tiltStart: 16,
   halfOnWing: 44.45,
   propsForward: 60,
   propsSlow: 72.05,
   timeLapse: 74,
   tiltBack: 90,
-  approachStart: 102,
   hoverAgain: 159,
   touchdown: 164,
 };
@@ -69,7 +67,7 @@ export function flightAt(
     kmh: motion.knots * KMH_PER_KNOT,
     tilt: motion.tilt,
     tiltEffective: early.tiltEffective,
-    podTilt: STATION_IDS.map((id) => early.tiltEffective + yawTrimFor(id, propellers, up)),
+    podTilt: trimmedTilts(early.tiltEffective, propellers, up),
     rpm: STATION_IDS.map((id, i) =>
       isStopped(propellers, id) ? 0 : rpmForShare(motion.rpm, shares[i]),
     ),

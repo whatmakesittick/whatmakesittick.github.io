@@ -1,4 +1,4 @@
-import { FULL_TURN } from '@core/math';
+import { FULL_TURN, toRadians } from '@core/math';
 import type { FlightReading } from '../ids';
 import {
   KMH_PER_KNOT,
@@ -19,7 +19,6 @@ export interface PropellerLoad {
 }
 
 const KMH_PER_METRE_PER_SECOND = KMH_PER_KNOT / METRES_PER_SECOND_PER_KNOT;
-const NO_PUSH: PushSplit = { up: 0, forward: 0 };
 
 export function workingCount({ stopped }: FlightReading): number {
   return stopped.filter((isStopped) => !isStopped).length;
@@ -40,9 +39,9 @@ export function tipSpeedKmh(rpm: number): number {
   return metresPerSecond * KMH_PER_METRE_PER_SECOND;
 }
 
-export function pushSplit({ forces }: FlightReading): PushSplit {
-  if (forces.propTotal <= 0) return NO_PUSH;
-  return { up: forces.propUp / forces.propTotal, forward: forces.propForward / forces.propTotal };
+export function pushSplit({ tiltEffective }: FlightReading): PushSplit {
+  const angle = toRadians(tiltEffective);
+  return { up: Math.sin(angle), forward: Math.cos(angle) };
 }
 
 export function propellerLoads({ shares }: FlightReading, carry: number): number[] {

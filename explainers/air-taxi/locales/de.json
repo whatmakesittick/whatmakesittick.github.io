@@ -57,13 +57,11 @@
     },
     "moment": {
       "liftOff": "Abheben",
-      "tiltStart": "Schwenk beginnt",
       "halfOnWing": "Flügel trägt die Hälfte",
       "propsForward": "Propeller zeigen nach vorn",
       "propsSlow": "Propeller gedrosselt",
       "timeLapse": "Zeitraffer beginnt",
       "tiltBack": "Propeller schwenken zurück",
-      "approachStart": "Anflug",
       "hoverAgain": "Wieder im Schwebeflug",
       "touchdown": "Aufsetzen"
     }
