@@ -8,7 +8,7 @@ import { DRIVE_ARM, DRIVE_ARM_SIDE_OFFSET_M, linkagePose } from '../model/linkag
 import type { LinkagePose } from '../model/linkage';
 import { PROPELLER_RADIUS_M } from '../model/scale';
 import { labelPoints } from './parts/airframe/anchors';
-import { PASSENGER_HEADREST, PILOT_HEADREST } from './parts/airframe/places';
+import { PASSENGER_HEADREST, PILOT_HEADREST, SEATS } from './parts/airframe/places';
 import { MOTOR, TAIL_SHAPE } from './parts/propulsion/constants';
 import { nacelleRadius } from './parts/propulsion/profiles';
 
@@ -35,7 +35,7 @@ const STATIONS_BY_SIDE: Readonly<Record<PodKind, Readonly<Record<Side, StationId
 const STOPPED_INBOARD = STATIONS_BY_SIDE.inboard[LEFT];
 const STOPPED_TAIL = STATIONS_BY_SIDE.tail[RIGHT];
 
-const NACELLE_LABEL_AXIAL_M = 0;
+const NACELLE_LABEL_AXIAL_M = -1;
 const TIP_POD_BODY_M = 0.6;
 const DISC_RIM_SHARE = 0.78;
 const DOWNWASH_BELOW_M = 3;
@@ -149,6 +149,13 @@ const stoppedTail: Place = (out, { flight }) =>
   podSkin(out, 'tail', RIGHT, tiltOf(flight, STOPPED_TAIL), TAIL_SHAPE.widestAt);
 
 const SURFACE = labelPoints();
+const FRONT_PASSENGER_SEAT = 2;
+const ROW_PITCH_M = (SEATS[FRONT_PASSENGER_SEAT]?.[0] ?? 0) - (SEATS.at(-1)?.[0] ?? 0);
+const REAR_PASSENGER_HEADREST: Point = [
+  PASSENGER_HEADREST[0] - ROW_PITCH_M,
+  PASSENGER_HEADREST[1],
+  PASSENGER_HEADREST[2],
+];
 
 function surface(id: 'cabin' | 'wing' | 'vTail' | 'gear' | 'battery'): Point {
   return SURFACE[id] ?? [0, 0, 0];
@@ -163,7 +170,7 @@ const NACELLE_SIDE: Point = [
 export const PLACES: Readonly<Record<AircraftLabelId, Place>> = {
   cabin: fixed(surface('cabin')),
   pilotSeat: onLeft(PILOT_HEADREST),
-  seats: fixed(PASSENGER_HEADREST),
+  seats: fixed(REAR_PASSENGER_HEADREST),
   wing: fixed(surface('wing')),
   vTail: farSide(surface('vTail')),
   wingtipPod: alongPod('tip', TIP_POD_BODY_M),
