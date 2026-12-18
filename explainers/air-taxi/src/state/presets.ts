@@ -67,7 +67,7 @@ export const PRESETS: Record<PresetId, Preset> = {
   linkageClose: {
     camera: 'linkageClose',
     speed: HALF_SPEED,
-    view: viewWith('cutaway'),
+    view: viewWith(),
     labels: ['linkage', 'motor', 'inboardPod'],
     highlight: ['linkage', 'motor', 'inboardPod', 'propeller'],
   },
