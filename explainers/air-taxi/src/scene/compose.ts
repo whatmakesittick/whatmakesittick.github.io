@@ -9,6 +9,7 @@ import { SUN_POSITIONS, sunDirection } from '../theme';
 import type { Assembly, AssemblyResources } from './assembly';
 import type { PartContext } from './parts/context';
 import type { EffectSources, PartBuilders } from './parts/types';
+import { AircraftLabelAnchors } from './labelAnchors';
 import { aircraftPosition, discFrames } from './pose';
 
 const BODY_BOUNDS = { minX: -3.5, maxX: 2.95, maxY: 0.75 } as const;
@@ -95,14 +96,24 @@ export function* composeAssembly(
   };
   const effects = yield* builders.effects(context, sources);
   const aircraftAnchor = new Object3D();
-  aircraft.add(airframe.group, propulsion.group, effects.forcesGroup, aircraftAnchor);
+  const labelAnchors = new AircraftLabelAnchors();
+  aircraft.add(
+    airframe.group,
+    propulsion.group,
+    effects.forcesGroup,
+    aircraftAnchor,
+    labelAnchors.group,
+  );
   root.add(world.group, effects.worldGroup, aircraft);
   const labels = new Map<PartId, Object3D>([
     ...world.labels,
     ...airframe.labels,
     ...propulsion.labels,
     ...effects.labels,
+    ...labelAnchors.labels,
   ]);
+  const placeLabels = (): void =>
+    labelAnchors.place(state.flight, state.view, resources.camera.z, aircraft.position.z);
   const anchors: Record<AnchorId, Object3D> = {
     aircraft: aircraftAnchor,
     rightLinkage: propulsion.rightLinkage,
@@ -124,6 +135,7 @@ export function* composeAssembly(
       world.setScheme(scheme);
     }
     airframe.update(next.flight, next.view);
+    placeLabels();
   };
 
   const worldPoint = (object: Object3D): Vector3 => {
@@ -146,6 +158,7 @@ export function* composeAssembly(
     root,
     setState,
     update(deltaSeconds) {
+      placeLabels();
       const moving = [
         propulsion.update(state.flight, state.view, deltaSeconds, state.playing),
         world.update(resources.camera, state.flight, deltaSeconds),

@@ -2,35 +2,47 @@ import type { Scheme } from '@core/theme';
 
 export const PART_IDS = [
   'cabin',
+  'pilotSeat',
+  'seats',
   'wing',
   'vTail',
   'wingtipPod',
+  'tiltHinge',
   'inboardPod',
   'tailPod',
   'linkage',
   'propeller',
+  'stoppedInboard',
+  'stoppedTail',
   'motor',
   'battery',
   'gear',
   'liftArrows',
   'airflow',
+  'downwash',
   'vertiport',
 ] as const;
 
 export type PartId = (typeof PART_IDS)[number];
 
 export const LABEL_PRIORITY: readonly PartId[] = [
-  'linkage',
   'liftArrows',
-  'propeller',
+  'stoppedInboard',
+  'stoppedTail',
+  'linkage',
   'wingtipPod',
   'inboardPod',
   'tailPod',
+  'tiltHinge',
+  'propeller',
   'motor',
   'battery',
   'wing',
   'vTail',
   'cabin',
+  'pilotSeat',
+  'seats',
+  'downwash',
   'airflow',
   'gear',
   'vertiport',
@@ -38,12 +50,14 @@ export const LABEL_PRIORITY: readonly PartId[] = [
 
 export const LEFT_LABEL_PARTS: readonly PartId[] = [
   'cabin',
+  'pilotSeat',
   'wing',
-  'wingtipPod',
   'gear',
   'vertiport',
   'battery',
   'liftArrows',
+  'tailPod',
+  'stoppedInboard',
 ];
 
 export const PHASE_IDS = [
