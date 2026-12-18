@@ -29,8 +29,8 @@ const PAINT = {
   envMapIntensity: 0.9,
 };
 const GLASS = { roughness: 0.08, metalness: 0, envMapIntensity: 0.55, transparent: true };
-const GLASS_NEAR_OPACITY = 0.42;
-const GLASS_FAR_OPACITY = 0.82;
+const GLASS_NEAR_OPACITY = 0.55;
+const GLASS_FAR_OPACITY = 0.86;
 
 export function skyUniforms(top: string, low: string): SkyUniforms {
   return { uSkyTop: { value: new Color(top) }, uSkyLow: { value: new Color(low) } };
