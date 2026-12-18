@@ -1,5 +1,5 @@
-import { Group } from 'three';
-import type { PointsMaterial, Vector3, Object3D } from 'three';
+import { Group, Object3D } from 'three';
+import type { PointsMaterial, Vector3 } from 'three';
 import type { Steps } from '@core/scene/pacing';
 import { smoothstep } from '@core/math';
 import type { Scheme } from '@core/theme';
@@ -68,6 +68,13 @@ export function* buildWorld(context: PartContext): Steps<WorldPart> {
     context.invalidate();
   };
   setScheme(context.scheme);
+  const vertiport = new Object3D();
+  vertiport.name = 'vertiportLabel';
+  const anchorAt = (worldX: number): void => {
+    const deck = worldX > VMR_SITE.x / 2 ? vmr.deck : vdx.deck;
+    if (vertiport.parent !== deck) deck.add(vertiport);
+  };
+  anchorAt(0);
   const surfaceAt = (x: number, z: number): SurfaceKind => {
     if (onVdxDeck(x, z) || onVmrDeck(x, z)) return 'deck';
     if (isWater(x, z)) return 'water';
@@ -80,11 +87,12 @@ export function* buildWorld(context: PartContext): Steps<WorldPart> {
   };
   return {
     group,
-    labels: new Map<PartId, Object3D>([['vertiport', vdx.deck]]),
+    labels: new Map<PartId, Object3D>([['vertiport', vertiport]]),
     sun: null,
     vdxDeck: vdx.deck,
     vmrDeck: vmr.deck,
     update(_camera: Vector3, flight: FlightReading): boolean {
+      anchorAt(flight.worldX);
       uniforms.uTime.value = flight.clock + TIME_OFFSET_S;
       uniforms.uBlur.value = smoothstep(flight.timeLapse, BLUR_RATE.start, BLUR_RATE.end);
       return false;
