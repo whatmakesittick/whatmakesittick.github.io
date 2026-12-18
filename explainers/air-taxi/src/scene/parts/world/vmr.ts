@@ -141,7 +141,7 @@ function plaza(context: PartContext): Mesh {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 512;
-  const pen = canvas.getContext('2d');
+  const pen = canvas.getContext('2d', { willReadFrequently: context.software });
   if (pen) {
     const sx = 512 / PLAZA.w;
     const sz = 512 / PLAZA.d;

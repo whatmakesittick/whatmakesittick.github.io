@@ -32,11 +32,12 @@ const BLUE = (v: number): string => `rgb(0,0,${Math.round(v * 255)})`;
 
 type Pen = CanvasRenderingContext2D;
 
-function sheet(size: number): { canvas: HTMLCanvasElement; pen: Pen | null } {
+function sheet(full: number, software: boolean): { canvas: HTMLCanvasElement; pen: Pen | null } {
+  const size = software ? full / 2 : full;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
-  const pen = canvas.getContext('2d');
+  const pen = canvas.getContext('2d', { willReadFrequently: software });
   if (pen) {
     pen.fillStyle = '#000';
     pen.fillRect(0, 0, size, size);
@@ -263,9 +264,9 @@ function texture(canvas: HTMLCanvasElement): CanvasTexture {
   return map;
 }
 
-export function* paintGround(plan: CityPlan): Steps<GroundMaps> {
-  const main = sheet(SIZE.main);
-  const soft = sheet(SIZE.soft);
+export function* paintGround(plan: CityPlan, software: boolean): Steps<GroundMaps> {
+  const main = sheet(SIZE.main, software);
+  const soft = sheet(SIZE.soft, software);
   if (main.pen) paintWater(main.pen);
   yield;
   if (main.pen) paintRoads(main.pen);

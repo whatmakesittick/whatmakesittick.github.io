@@ -108,12 +108,12 @@ function paintKeepOut(pen: CanvasRenderingContext2D, [x, z]: Plan2): void {
   pen.restore();
 }
 
-function paintDeck(spec: DeckSpec): HTMLCanvasElement {
+function paintDeck(spec: DeckSpec, software: boolean): HTMLCanvasElement {
   const [w, d] = [spec.max[0] - spec.min[0], spec.max[1] - spec.min[1]];
   const canvas = document.createElement('canvas');
   canvas.width = pow2(w * PX_PER_M);
   canvas.height = pow2(d * PX_PER_M);
-  const pen = canvas.getContext('2d');
+  const pen = canvas.getContext('2d', { willReadFrequently: software });
   if (!pen) return canvas;
   pen.setTransform(
     canvas.width / w,
@@ -152,7 +152,7 @@ function paintDeck(spec: DeckSpec): HTMLCanvasElement {
 }
 
 export function deckMesh(context: PartContext, spec: DeckSpec, height: number): Mesh {
-  const map = context.tracker.track(new CanvasTexture(paintDeck(spec)));
+  const map = context.tracker.track(new CanvasTexture(paintDeck(spec, context.software)));
   map.colorSpace = SRGBColorSpace;
   map.anisotropy = 8;
   const [w, d] = [spec.max[0] - spec.min[0], spec.max[1] - spec.min[1]];

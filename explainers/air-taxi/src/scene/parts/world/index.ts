@@ -43,7 +43,7 @@ export function* buildWorld(context: PartContext): Steps<WorldPart> {
   applyLook(uniforms, context.scheme);
   group.add(skyDome(context, uniforms));
   const plan = yield* planCity(CITY_SEED);
-  const maps = yield* paintGround(plan);
+  const maps = yield* paintGround(plan, context.software);
   context.tracker.track(maps.main);
   context.tracker.track(maps.soft);
   group.add(groundMesh(context, uniforms, maps));
