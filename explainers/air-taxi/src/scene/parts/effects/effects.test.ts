@@ -5,7 +5,8 @@ import { SUN_POSITIONS, sunDirection } from '../../../theme';
 import { groundShare, pushLayout } from './forces';
 import { ribbonGeometry, streamLines } from './ribbons';
 import { shadowCast } from './shadow';
-import { discFlow, inducedVelocity, streamTimeScale } from './streamPhysics';
+import { AIR } from './constants';
+import { discFlow, inducedVelocity, streamReach, streamTimeScale } from './streamPhysics';
 
 describe('stream physics', () => {
   it('keeps the hover induced speed with no free stream and lowers it with speed', () => {
@@ -22,6 +23,12 @@ describe('stream physics', () => {
 
   it('draws nothing for a stopped propeller', () => {
     expect(discFlow([0, 1, 0], 0, 1, 0).strength).toBe(0);
+  });
+
+  it('ends the column about two disc diameters down unless a surface is in reach', () => {
+    expect(streamReach(18, 0)).toBe(AIR.columnM);
+    expect(streamReach(2, 0)).toBeCloseTo(2 + AIR.spreadM, 6);
+    expect(streamReach(18, 1)).toBeLessThan(AIR.columnM);
   });
 
   it('slows the shown motion as the aircraft speeds up', () => {

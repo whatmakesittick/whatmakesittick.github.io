@@ -13,7 +13,14 @@ import { AIR, RENDER_ORDER, WING_AIR } from './constants';
 import type { EffectsPalette } from './palette';
 import { ribbonGeometry, streamLines } from './ribbons';
 import { STREAM_FRAGMENT, STREAM_VERTEX } from './streamShaders';
-import { discFlow, discThrust, emptyFlow, freeStreamMs, streamTimeScale } from './streamPhysics';
+import {
+  discFlow,
+  discThrust,
+  emptyFlow,
+  freeStreamMs,
+  streamReach,
+  streamTimeScale,
+} from './streamPhysics';
 
 const DISCS = 6;
 const AIRFLOW_ANCHOR_INDEX = 2;
@@ -43,7 +50,8 @@ export class AirStreams {
       uPerp: { value: this.perps },
       uFlow: { value: this.flows },
       uRadius: { value: PROPELLER_RADIUS_M },
-      uReach: { value: [AIR.upstreamM, AIR.downstreamM] },
+      uReach: { value: [AIR.upstreamM, AIR.columnM] },
+      uCalm: { value: 0 },
       uGround: { value: -100 },
       uTimeScale: { value: 1 },
       uSpeed: { value: AIR.minSpeedMs },
@@ -84,11 +92,13 @@ export class AirStreams {
     groundY: number,
     deltaSeconds: number,
     playing: boolean,
+    forces: boolean,
   ): boolean {
     const speed = freeStreamMs(flight.knots);
     const thrust = thrustAlongAxis(flight.forces.propUp, flight.tiltEffective);
     const hovering = 1 - smoothstep(flight.wingShare, AIR.handover.from, AIR.handover.to);
     let live = 0;
+    let drop = Infinity;
     discs.slice(0, DISCS).forEach((frame, index) => {
       const share = discThrust(frame.share, thrust);
       const flow = discFlow(frame.axis, speed, share, frame.stopped ? 0 : frame.rpm, this.flow);
@@ -98,12 +108,16 @@ export class AirStreams {
       this.perps[index].set(...flow.perp);
       this.flows[index].set(flow.axial, flow.induced, strength);
       live = Math.max(live, strength);
+      drop = Math.min(drop, frame.centre[1] - groundY);
     });
     const wingOn = smoothstep(flight.wingShare, WING_AIR.minWing, WING_AIR.fullWing);
     this.wing[0] = toRadians(WING_AIR.bendDeg) * flight.wingShare;
     this.wing[1] = WING_AIR.topLead * flight.wingShare;
     this.wing[2] = wingOn;
     this.uniforms.uGround.value = groundY;
+    const calm = forces ? hovering : 0;
+    this.uniforms.uReach.value[1] = streamReach(drop, calm);
+    this.uniforms.uCalm.value = calm;
     this.uniforms.uTimeScale.value = 1 / streamTimeScale(speed);
     this.uniforms.uSpeed.value = Math.max(speed, AIR.minSpeedMs);
     this.mesh.visible = live > 0 || wingOn > 0;

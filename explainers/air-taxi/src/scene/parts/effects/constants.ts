@@ -60,7 +60,9 @@ export const AIR = {
   radiusFraction: 0.72,
   angleOffset: 0.2,
   upstreamM: 1.4,
-  downstreamM: 12,
+  columnM: 6,
+  spreadM: 3.5,
+  calmCut: 0.4,
   segments: 56,
   hoverInducedMs: 14,
   visualScale: 0.25,
@@ -83,7 +85,6 @@ export const WING_AIR = {
 export const SHADOW = {
   maxHeightM: 60,
   quadM: 22,
-  ambientM: 9,
   minSunElevationDeg: 8,
   flatToleranceM: 0.3,
   liftM: 0.04,

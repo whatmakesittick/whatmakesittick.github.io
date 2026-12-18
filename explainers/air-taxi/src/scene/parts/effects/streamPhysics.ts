@@ -66,3 +66,8 @@ export function discThrust(share: number, thrustAlongAxis: number): number {
 export function streamTimeScale(speed: number): number {
   return AIR.visualScale * Math.sqrt(AIR.calmSpeedMs / Math.max(AIR.calmSpeedMs, speed));
 }
+
+export function streamReach(drop: number, calm: number): number {
+  const near = 1 - smoothstep(drop, AIR.columnM / 2, AIR.columnM);
+  return (AIR.columnM + (drop + AIR.spreadM - AIR.columnM) * near) * (1 - AIR.calmCut * calm);
+}

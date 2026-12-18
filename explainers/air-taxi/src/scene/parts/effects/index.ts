@@ -49,7 +49,9 @@ export function* buildEffects(context: PartContext, sources: EffectSources): Ste
       streams.group.visible = view.airflow;
       const groundY = sources.groundHeightAt(flight.worldX, 0) - flight.worldY;
       shadow.update(flight, discs, sources, meanSpin(discs));
-      return view.airflow && streams.update(flight, discs, groundY, deltaSeconds, playing);
+      return (
+        view.airflow && streams.update(flight, discs, groundY, deltaSeconds, playing, view.forces)
+      );
     },
     dispose() {
       worldGroup.removeFromParent();
