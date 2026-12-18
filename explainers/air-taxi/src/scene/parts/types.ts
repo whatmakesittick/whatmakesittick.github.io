@@ -56,7 +56,6 @@ export interface EffectsPart {
   readonly forcesGroup: Group;
   readonly labels: ReadonlyMap<PartId, Object3D>;
   update(flight: FlightReading, view: ViewOptions, deltaSeconds: number, playing: boolean): boolean;
-  setScheme(scheme: Scheme): void;
   dispose(): void;
 }
 

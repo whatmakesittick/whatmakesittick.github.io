@@ -1,7 +1,6 @@
 import { Group } from 'three';
 import type { Object3D } from 'three';
 import type { Steps } from '@core/scene/pacing';
-import type { Scheme } from '@core/theme';
 import type { FlightReading, PartId, ViewOptions } from '../../../ids';
 import { SPIN_UP_RPM } from '../../../model/motion';
 import type { PartContext } from '../context';
@@ -22,12 +21,8 @@ export function* buildEffects(context: PartContext, sources: EffectSources): Ste
   const worldGroup = new Group();
   const forcesGroup = new Group();
   const viewport = createViewportUniform();
-  const forces = new ForceArrows(
-    context,
-    quadGeometry(context),
-    viewport,
-    paletteOf(context.scheme),
-  );
+  const palette = paletteOf(context.scheme);
+  const forces = new ForceArrows(context, quadGeometry(context), viewport, palette);
   yield;
   const streams = new AirStreams(context, viewport);
   const shadow = new AircraftShadow(context);
@@ -35,14 +30,8 @@ export function* buildEffects(context: PartContext, sources: EffectSources): Ste
   forcesGroup.add(forces.group, streams.group);
   worldGroup.add(shadow.mesh);
 
-  const setScheme = (scheme: Scheme): void => {
-    const palette = paletteOf(scheme);
-    forces.restyle(palette);
-    streams.restyle(palette);
-    shadow.restyle(palette);
-    context.invalidate();
-  };
-  setScheme(context.scheme);
+  streams.restyle(palette);
+  shadow.restyle(palette);
 
   const labels = new Map<PartId, Object3D>([
     ['liftArrows', forces.anchor],
@@ -53,7 +42,6 @@ export function* buildEffects(context: PartContext, sources: EffectSources): Ste
     worldGroup,
     forcesGroup,
     labels,
-    setScheme,
     update(flight: FlightReading, view: ViewOptions, deltaSeconds: number, playing: boolean) {
       const discs = sources.discFrames();
       forces.group.visible = view.forces;

@@ -1,5 +1,4 @@
 import { Matrix4, Mesh, Texture, Vector3 } from 'three';
-import type { ShaderMaterial } from 'three';
 import type { Object3D } from 'three';
 import { describe, expect, it } from 'vitest';
 import { MaterialLibrary } from '@core/scene/materials';
@@ -84,16 +83,6 @@ describe('buildEffects', () => {
     part.update(at(HANDOVER_S), { ...ALL_ON, forces: false, airflow: false }, 0, false);
     expect(shown).toBeGreaterThan(0);
     expect(visibleMeshes(part.forcesGroup)).toBe(0);
-  });
-
-  it('restyles the streams and arrows when the scheme changes', () => {
-    const { part, at } = setup(HOVER_S);
-    part.update(at(HOVER_S), ALL_ON, 0, false);
-    const material = (mesh: Object3D | undefined) => (mesh as Mesh).material as ShaderMaterial;
-    const streams = part.labels.get('airflow')?.parent?.children[0];
-    const before = material(streams).uniforms.uColor.value.getHex();
-    part.setScheme('light');
-    expect(material(streams).uniforms.uColor.value.getHex()).not.toBe(before);
   });
 
   it('disposes every tracked resource', () => {
