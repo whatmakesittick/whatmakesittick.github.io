@@ -22,11 +22,11 @@ const TONES = {
   rotor: '#b9bec6',
   magnet: '#33363c',
 } as const;
-const ROTOR_CAN = { back: -0.17, front: -0.075, inner: 0.178, outer: 0.196 } as const;
+const ROTOR_CAN = { back: -0.17, front: -0.075, inner: 0.178, outer: 0.196, rim: 0.016 } as const;
 const FLANGE = { back: -0.075, front: -0.062, inner: 0.05 } as const;
 const CORE = { back: -0.155, front: -0.085, inner: 0.09, outer: 0.125 } as const;
 const WINDING = { size: [0.1, 0.028, 0.026], radius: 0.142, axial: -0.12 } as const;
-const MAGNET = { size: [0.085, 0.012, 0.046], radius: 0.169, axial: -0.122 } as const;
+const MAGNET = { size: [0.064, 0.014, 0.03], radius: 0.178, axial: -0.122 } as const;
 const SHAFT = { radius: 0.045, back: -0.2, front: -0.06 } as const;
 
 function box(size: readonly [number, number, number], at: readonly [number, number, number]) {
@@ -61,7 +61,9 @@ function around(
 
 function motor(s: number): BufferGeometry {
   return merge([
-    tinted(band(ROTOR_CAN.back, ROTOR_CAN.front, ROTOR_CAN.inner, ROTOR_CAN.outer, s), TONES.rotor),
+    ...[ROTOR_CAN.back, ROTOR_CAN.front - ROTOR_CAN.rim].map((from) =>
+      tinted(band(from, from + ROTOR_CAN.rim, ROTOR_CAN.inner, ROTOR_CAN.outer, s), TONES.rotor),
+    ),
     tinted(band(FLANGE.back, FLANGE.front, FLANGE.inner, ROTOR_CAN.outer, s), TONES.rotor),
     tinted(band(CORE.back, CORE.front, CORE.inner, CORE.outer, s), TONES.core),
     tinted(band(SHAFT.back, SHAFT.front, 0, SHAFT.radius, s), TONES.rotor),

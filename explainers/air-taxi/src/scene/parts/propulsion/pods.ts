@@ -13,7 +13,7 @@ import { internalSet, internalsGroup } from './internals';
 import type { InternalSet } from './internals';
 import type { PodShape, ProfileSample } from './profiles';
 import { bodyFront, podProfile } from './profiles';
-import { lathe } from './shapes';
+import { lathe, merge } from './shapes';
 
 export interface Skin {
   readonly mesh: Mesh;
@@ -46,6 +46,12 @@ export interface WholePodKit {
 const PROFILE_STEPS = 30;
 const EDGE = 0.004;
 const LIP_TUBE = 0.006;
+
+export function hubBand(axial: number, radius: number): BufferGeometry {
+  return new TorusGeometry(radius, LIP_TUBE, 6, ROTOR.lathe)
+    .rotateY(Math.PI / 2)
+    .translate(axial, 0, 0);
+}
 
 export function spinnerGeometry(nose: number, radius = SPINNER_RADIUS_M): BufferGeometry {
   const back = ROTOR.hubBack;
@@ -96,9 +102,10 @@ export function* wholePodKit(kind: PodKind): Steps<WholePodKit> {
     ringProfile(spec.arm - ROTOR.hubBack, front - EDGE * 4, shape.ringRadius, shape.spinnerRadius),
     ROTOR.lathe,
   );
-  const lip = new TorusGeometry(shape.ringRadius + EDGE, LIP_TUBE, 6, ROTOR.lathe)
-    .rotateY(Math.PI / 2)
-    .translate(front + EDGE, 0, 0);
+  const lip = merge([
+    hubBand(front + EDGE, shape.ringRadius + EDGE),
+    hubBand(spec.arm - ROTOR.hubBack, shape.spinnerRadius),
+  ]);
   const spinner = spinnerGeometry(spec.noseAhead + ROTOR.noseStretch, shape.spinnerRadius);
   yield;
   return { spec, skin, ring, lip, spinner, internals: internalSet(spec.radius) };

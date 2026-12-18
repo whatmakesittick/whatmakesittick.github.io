@@ -1,11 +1,4 @@
-import {
-  CircleGeometry,
-  Color,
-  Float32BufferAttribute,
-  Group,
-  Object3D,
-  TorusGeometry,
-} from 'three';
+import { CircleGeometry, Color, Float32BufferAttribute, Group, Object3D } from 'three';
 import type { BufferGeometry, Mesh } from 'three';
 import { lerp, smoothstep } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
@@ -25,7 +18,7 @@ import type { Finishes } from './finishes';
 import { internalSet, internalsGroup } from './internals';
 import type { InternalSet } from './internals';
 import type { PodRig } from './pods';
-import { ringProfile, skinOf, spinnerGeometry } from './pods';
+import { hubBand, ringProfile, skinOf, spinnerGeometry } from './pods';
 import { cowlBack, mouthFront, nacelleRadius, nacelleTail } from './profiles';
 import type { ShellSpec } from './shapes';
 import { lathe, merge, pin, plate, rim, shell, stadium } from './shapes';
@@ -239,12 +232,13 @@ export function* inboardKit(drive: ArmTones, follower: ArmTones): Steps<InboardK
     rim(COWL, COWL.back, NACELLE.liner, true),
   ]);
   const ring = lathe(
-    ringProfile(-ROTOR.hubBack, MOTOR.ringBack + CORNER, MOTOR.ringRadius),
+    ringProfile(-ROTOR.hubBack, MOTOR.ringBack + CORNER, MOTOR.ringRadius, MOTOR.spinnerRadius),
     ROTOR.lathe,
   );
-  const lip = new TorusGeometry(MOTOR.ringRadius + 0.003, 0.006, 6, ROTOR.lathe)
-    .rotateY(Math.PI / 2)
-    .translate(MOTOR.ringBack + CORNER, 0, 0);
+  const lip = merge([
+    hubBand(MOTOR.ringBack + CORNER, MOTOR.ringRadius + CORNER),
+    hubBand(-ROTOR.hubBack, MOTOR.spinnerRadius),
+  ]);
   const back = new CircleGeometry(MOTOR.plateRadius, 28)
     .rotateY(-Math.PI / 2)
     .translate(-MOTOR_UNIT.behindHub, 0, 0);
@@ -263,7 +257,7 @@ export function* inboardKit(drive: ArmTones, follower: ArmTones): Steps<InboardK
     back,
     mast: mastGeometry(),
     pins: pinsGeometry(),
-    spinner: spinnerGeometry(MOTOR_UNIT.noseAhead),
+    spinner: spinnerGeometry(MOTOR_UNIT.noseAhead + ROTOR.noseStretch, MOTOR.spinnerRadius),
     drive: armGeometry(DRIVE_ARM, ARM.driveWidth, ARM.driveThickness, drive),
     follower: armGeometry(FOLLOWER_ARM, ARM.followerWidth, ARM.followerThickness, follower),
     internals: internalSet(MOTOR_UNIT.radius),

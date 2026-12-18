@@ -80,9 +80,9 @@ export const TAIL_SHAPE = {
 } as const;
 
 export const NACELLE = {
-  peak: 0.285,
+  peak: 0.262,
   peakAt: -0.3,
-  waist: 0.25,
+  waist: 0.228,
   waistAt: -1.0,
   tailRound: 0.75,
   mouthDepth: 0.56,
@@ -99,6 +99,7 @@ export const MOTOR = {
   ringFront: -0.04,
   ringBack: -0.19,
   ringRadius: 0.228,
+  spinnerRadius: 0.205,
   cowlBack: -0.25,
   plateRadius: 0.15,
   copperRadius: 0.2,
