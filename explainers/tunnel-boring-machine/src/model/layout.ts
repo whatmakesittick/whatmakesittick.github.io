@@ -178,7 +178,6 @@ export const CUT_BY_VIEW: Readonly<Record<CameraView, CutId>> = {
   behindHead: 'section',
 };
 
-export const PERSON_HEIGHT_M = 1.75;
 export const PERSON_POSE_IDS = ['stand', 'walk', 'bend', 'lean'] as const;
 export type PersonPose = (typeof PERSON_POSE_IDS)[number];
 

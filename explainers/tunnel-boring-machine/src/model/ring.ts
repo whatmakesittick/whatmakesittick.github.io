@@ -1,5 +1,5 @@
 import { clamp, lerp, smoothstep, toRadians } from '@core/math';
-import type { SegmentKind, SegmentPose } from '../ids';
+import type { SegmentPose } from '../ids';
 import { BUILD, JACK_PAIRS, RING } from './constants';
 import {
   BUILD_START_S,
@@ -106,10 +106,6 @@ export function segmentsPlaced(s: number): number {
   if (phaseAt(s) === 'push') return 0;
   if (phaseAt(s) !== 'build') return RING.segments;
   return SEGMENTS.filter((_, index) => segmentPose(index, s).state === 'placed').length;
-}
-
-export function segmentKind(index: number): SegmentKind {
-  return SEGMENTS[index].kind;
 }
 
 function buildStroke(pair: number, s: number): number {

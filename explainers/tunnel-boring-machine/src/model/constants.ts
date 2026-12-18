@@ -8,8 +8,6 @@ export const FACE_AREA_M2 = Math.PI * CUT_RADIUS_M ** 2;
 export const SKIN_DIAMETER_M = 15.35;
 export const SHIELD_LENGTH_M = 15.8;
 export const SKIN_AREA_M2 = Math.PI * SKIN_DIAMETER_M * SHIELD_LENGTH_M;
-export const MACHINE_LENGTH_M = 128;
-export const MACHINE_MASS_T = 4000;
 export const RING = {
   outer: 14.8,
   inner: 13.5,
@@ -18,14 +16,8 @@ export const RING = {
   segments: 10,
   massT: 144,
 } as const;
-export const PORTAL_DIAMETER_M = 15.7;
-export const JACK_COUNT = 56;
 export const JACK_PAIRS = 28;
 export const MAX_THRUST_MN = 266;
-export const DESIGN_PRESSURE_KPA = 1200;
-export const DEEPEST_INVERT_M = 89;
-export const RINGS_MADE = 6999;
-export const DRIVE_M = { river: 11325, land: 1875 } as const;
 export const PACE_M_PER_DAY = { river: 13.8, land: 20.4 } as const;
 export const OVERHAUL_DAYS = 41;
 export const INTO_SHAFT_HOURS = 7.5;

@@ -191,10 +191,6 @@ export function inOverhaul(s: number): boolean {
   return within(s, OVERHAUL_SPAN);
 }
 
-export function inFaceCheck(s: number): boolean {
-  return within(s, FACE_CHECK.stop);
-}
-
 export function personInChamber(s: number): boolean {
   return within(s, FACE_CHECK.person);
 }

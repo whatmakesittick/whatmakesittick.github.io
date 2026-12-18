@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   CYCLE_SECONDS,
+  daylightAt,
+  mudAt,
+  paceAt,
+  ringCycleMinutes,
   CLIMB_DAYS,
   CLIMB_SECONDS,
   OVERHAUL_SPAN,
@@ -57,6 +61,18 @@ describe('timeline', () => {
     expect(headRpmAt(107)).toBe(0);
     expect(advanceAt(107)).toBe(0);
     expect(headRpmAt(120)).toBe(0.6);
+  });
+
+  it('gives the pace of the climb, the mud on the head and the daylight', () => {
+    expect(paceAt(80)).toBe(13.8);
+    expect(paceAt(88)).toBe(0);
+    expect(paceAt(94)).toBe(20.4);
+    expect(paceAt(100)).toBeNull();
+    expect(ringCycleMinutes(40, 36.6)).toBeCloseTo(86.6, 1);
+    expect(mudAt(96)).toBe(1);
+    expect(mudAt(72)).toBeLessThan(mudAt(96));
+    expect(daylightAt(96)).toBe(0);
+    expect(daylightAt(110)).toBe(1);
   });
 
   it('stands still once the body is out', () => {
