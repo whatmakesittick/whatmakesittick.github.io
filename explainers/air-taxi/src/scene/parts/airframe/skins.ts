@@ -41,7 +41,7 @@ export const SOFT_DETAIL: Detail = {
 };
 
 const BODY_DENSITY = 0.7;
-const GLASS = { back: -0.55, front: 2.66, around: 0.08, offset: 0.0025 } as const;
+const GLASS = { back: -1.0, front: 2.66, around: 0.08, offset: 0.0025 } as const;
 const UNDER_WING = { reach: 0.5, depth: 0.5 } as const;
 const CREASE = { reach: 0.12, depth: 0.32 } as const;
 const WING_ROOT = {

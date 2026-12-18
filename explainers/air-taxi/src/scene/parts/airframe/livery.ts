@@ -7,18 +7,39 @@ export const SKIN_KIND = { body: 0, wing: 1, tail: 2 } as const;
 
 export type SkinKind = (typeof SKIN_KIND)[keyof typeof SKIN_KIND];
 
+export interface SkyUniforms {
+  readonly uSkyTop: { value: Color };
+  readonly uSkyLow: { value: Color };
+}
+
 export interface Paints {
   readonly paint: string;
   readonly dark: string;
   readonly blue: string;
   readonly lining: string;
   readonly glass: string;
+  readonly sky: SkyUniforms;
 }
 
-const PAINT = { roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.1 };
-const GLASS = { roughness: 0.03, metalness: 0, envMapIntensity: 1.6, transparent: true };
-const GLASS_NEAR_OPACITY = 0.5;
-const GLASS_FAR_OPACITY = 0.95;
+const PAINT = {
+  roughness: 0.42,
+  metalness: 0,
+  clearcoat: 0.35,
+  clearcoatRoughness: 0.2,
+  envMapIntensity: 0.9,
+};
+const GLASS = { roughness: 0.08, metalness: 0, envMapIntensity: 0.55, transparent: true };
+const GLASS_NEAR_OPACITY = 0.42;
+const GLASS_FAR_OPACITY = 0.82;
+
+export function skyUniforms(top: string, low: string): SkyUniforms {
+  return { uSkyTop: { value: new Color(top) }, uSkyLow: { value: new Color(low) } };
+}
+
+export function setSky(sky: SkyUniforms, top: string, low: string): void {
+  sky.uSkyTop.value.set(top);
+  sky.uSkyLow.value.set(low);
+}
 
 const CHART_VERTEX = `#include <common>
 attribute vec2 chart;
@@ -26,47 +47,56 @@ varying vec2 vChart;`;
 
 const REGIONS = `varying vec2 vChart;
 uniform float uKind;
-uniform vec3 uDark,uBlue,uLining,uPaint;
+uniform vec3 uDark,uBlue,uLining,uPaint,uSkyTop,uSkyLow;
 float sMin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float sMax(float a,float b,float k){return -sMin(-a,-b,k);}
 float edge(float d){float w=fwidth(d);return smoothstep(-w,w,d);}
-float seam(float d){return 1.-.55*(1.-smoothstep(.0025,.0025+1.5*fwidth(d),abs(d)));}
-float capX(float a){return 1.2+.7*smoothstep(.0,.42,a)+.3*a;}
-float capD(vec2 c){float a=abs(c.y);float g=(capX(a+.01)-capX(a-.01))*22.7;return (c.x-capX(a))/sqrt(1.+g*g);}
-float sBot(float x){return .82-.2*smoothstep(1.5,-.55,x);}
-float winD(vec2 c){float a=abs(c.y);float f=-capD(c)-.1;float t=(a-.25-.1*smoothstep(1.,-.55,c.x))*2.2;
-return sMin(sMin(f,t,.1),sMin(c.x+.5,(sBot(c.x)-a)*2.2,.6),.3);}
-float glassD(vec2 c){float a=abs(c.y);
-float s=sMin(sMin(capD(c),2.6-c.x,.12),(.6-.3*smoothstep(2.05,2.6,c.x)-a)*2.2,.16);
-return max(s,min(winD(c),abs(c.x-.9)-.04))-.03;}`;
+float seam(float d){return 1.-.4*(1.-smoothstep(.005,.005+1.5*fwidth(d),abs(d)));}
+float box(vec2 p,vec2 lo,vec2 hi,float r){vec2 q=max(lo-p,p-hi)+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+float pillar(float a){return 1.6+.8*pow(a,1.5);}
+float noseD(vec2 c){return pillar(abs(c.y))+.08-c.x;}
+float bandD(vec2 c){float a=abs(c.y);float band=max((.22-a)*2.2,(a-.75+.12*smoothstep(1.2,-1.1,c.x))*2.2);
+return max(sMax(c.x-pillar(a)+.08,band,.12),sMax(-1.15-c.x,band,.7));}
+float glassD(vec2 c){float a=abs(c.y);vec2 p=vec2(c.x,a*2.2);
+float screen=sMax(noseD(c)+.03,sMax(p.y-1.12,c.x-2.6,.2),.08);
+float front=max(box(p,vec2(1.02,.6),vec2(3.,1.3),.1),c.x-pillar(a)+.15);
+float side=min(box(p,vec2(.1,.6),vec2(.94,1.3),.1),box(p,vec2(-.92,.62),vec2(.02,1.26),.26));
+return -min(screen,min(front,side));}
+vec3 sky(vec3 n,float gain){vec3 v=normalize(vViewPosition);vec3 r=reflect(-v,n);
+float up=dot(r,(viewMatrix*vec4(0,1,0,0)).xyz);
+vec3 s=up>0.?mix(uSkyLow,uSkyTop,smoothstep(0.,.6,up)):uSkyLow*.15;
+return s*(.04+.96*pow(1.-max(dot(n,v),0.),5.))*gain;}`;
 
 const PAINT_FRAGMENT = `#include <color_fragment>
 float darkMask=0.;
-{vec2 c=vChart;vec3 k=diffuseColor.rgb/uPaint;vec3 col=diffuseColor.rgb;
+{vec2 c=vChart;vec3 k=diffuseColor.rgb/uPaint;vec3 col=diffuseColor.rgb;float a=abs(c.y);
 if(uKind<.5){
 if(glassD(c)>.006)discard;
-float a=abs(c.y);
-darkMask=edge(max(capD(c),winD(c)));
-float door=min(min(-capD(c)-.1,c.x+.3),min((.9-a)*2.2,(a-.3)*2.2));
-float m=seam(door)*seam(door>0.?c.x-.9:1.);
-float hatch=min(min(c.x+1.5,-1.22-c.x),min((a-.45)*2.2,(.58-a)*2.2));
-m*=seam(hatch);
-col=mix(col,uBlue*k*.82,edge(-2.3-1.15*a-c.x));
-col=mix(col*m,uDark*k,darkMask);
+darkMask=edge(-min(noseD(c),bandD(c)));
+float door=max(max(c.x-pillar(a)+.08,-.55-c.x),(a-.84)*2.2);
+col*=seam(door)*seam(door<0.?c.x-.98:1.)*seam(c.x+1.35)*seam(c.x+2.2);
+float sweep=c.x+2.55-1.6*a;
+col=mix(col,uBlue*k,max(edge(-sweep-.13),edge(.022-abs(sweep+.03))));
+col=mix(col,uDark*k,darkMask);
 if(!gl_FrontFacing){col=uLining*k;darkMask=0.;}
-}else{
+}else if(uKind<1.5){
 float az=abs(c.y);
-float m=uKind<1.5
-?seam(min(min(az-2.62,5.12-az),c.x-.74))*seam(min(min(az-.78,2.02-az),c.x-.74))*seam(c.x>.74?az-3.9:1.)
-:seam(min(min(az-.32,2.02-az),c.x-.7));
-col*=m;
+col*=seam(min(min(az-2.62,5.12-az),c.x-.74))*seam(min(min(az-.78,2.02-az),c.x-.74))*seam(c.x>.74?az-3.9:1.);
+}else{
+float az=abs(c.y);float root=az-.62-.4*c.x;
+col=mix(col,uBlue*k,max(edge(-root),edge(.02-abs(root-.1))));
+col*=seam(min(min(az-.32,2.02-az),c.x-.7));
 }
 diffuseColor.rgb=col;}`;
 
 const ROUGHNESS_FRAGMENT = `#include <roughnessmap_fragment>
-roughnessFactor=mix(roughnessFactor,.12,darkMask);`;
+roughnessFactor=mix(roughnessFactor,.1,darkMask);`;
 
 const BACK_FACE_FRAGMENT = `#include <lights_physical_fragment>
 if(!gl_FrontFacing)material.clearcoat=0.;`;
+
+const PAINT_SKY = `outgoingLight+=float(gl_FrontFacing)*sky(normal,mix(.14,.75,darkMask));
+#include <opaque_fragment>`;
 
 const GLASS_FRAGMENT = `#include <color_fragment>
 float glassEdge=glassD(vChart);
@@ -75,12 +105,13 @@ if(glassEdge<-.01)discard;`;
 const GLASS_OPACITY = `float clear=smoothstep(.012,.012+fwidth(glassEdge)*2.,glassEdge);
 float facing=pow(1.-abs(dot(normal,normalize(vViewPosition))),3.);
 float far=mix(${GLASS_NEAR_OPACITY.toFixed(2)},${GLASS_FAR_OPACITY.toFixed(2)},smoothstep(3.,12.,length(vViewPosition)));
-outgoingLight=mix(uDark*.2,outgoingLight,clear);
 diffuseColor.a=edge(glassEdge)*mix(1.,mix(far,1.,facing),clear);
+outgoingLight=mix(uDark*.2,outgoingLight,clear)+sky(normal,.5)/max(diffuseColor.a,.3);
 #include <opaque_fragment>`;
 
 function uniformsOf(kind: SkinKind, paints: Paints) {
   return {
+    ...paints.sky,
     uKind: { value: kind },
     uDark: { value: new Color(paints.dark) },
     uBlue: { value: new Color(paints.blue) },
@@ -107,9 +138,14 @@ function regionPatch(
   };
 }
 
-export function paintMaterial(kind: SkinKind, color: string, paints: Paints): MeshPhysicalMaterial {
+export function paintMaterial(kind: SkinKind, paints: Paints): MeshPhysicalMaterial {
   const side: Side = kind === SKIN_KIND.body ? DoubleSide : FrontSide;
-  const material = new MeshPhysicalMaterial({ ...PAINT, color, side, vertexColors: true });
+  const material = new MeshPhysicalMaterial({
+    ...PAINT,
+    color: paints.paint,
+    side,
+    vertexColors: true,
+  });
   return chainShaderPatch(
     material,
     'air-taxi-paint',
@@ -117,6 +153,7 @@ export function paintMaterial(kind: SkinKind, color: string, paints: Paints): Me
       ['#include <color_fragment>', PAINT_FRAGMENT],
       ['#include <roughnessmap_fragment>', ROUGHNESS_FRAGMENT],
       ['#include <lights_physical_fragment>', BACK_FACE_FRAGMENT],
+      ['#include <opaque_fragment>', PAINT_SKY],
     ]),
   );
 }

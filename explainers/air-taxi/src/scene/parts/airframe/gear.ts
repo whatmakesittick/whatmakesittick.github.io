@@ -11,7 +11,7 @@ import { merged, placed, tinted } from './tint';
 
 const TYRE_TUBE_M = 0.055;
 const HUB = { radius: 0.09, width: 0.075 } as const;
-const MAIN_SPAT: Point = [0.25, 0.145, 0.078];
+export const MAIN_SPAT: Point = [0.25, 0.145, 0.078];
 const NOSE_SPAT: Point = [0.22, 0.125, 0.07];
 const SPAT_LIFT_M = 0.05;
 const STRUT = {
