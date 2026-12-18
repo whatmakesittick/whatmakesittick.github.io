@@ -115,6 +115,11 @@ function inboardHub(out: Vector3, side: Side, tiltDeg: number, ahead: number): v
   out.set(x + hub[0] + axis[0] * ahead, y + hub[1] + axis[1] * ahead, side * z);
 }
 
+const tipDiscRim: Place = (out, { side, flight }) => {
+  podHub(out, TIP_POD, side, tiltOn(flight, 'tip', side), 0);
+  out.z += side * PROPELLER_RADIUS_M * DISC_RIM_SHARE;
+};
+
 const inboardDiscRim: Place = (out, { side, flight }) => {
   inboardHub(out, side, tiltOn(flight, 'inboard', side), 0);
   out.z += side * PROPELLER_RADIUS_M * DISC_RIM_SHARE;
@@ -194,6 +199,7 @@ export const PLACES: Readonly<Record<AircraftLabelId, Place>> = {
   tailPod: alongPod('tail', TAIL_POD_BODY_M, TAIL_POD.radius + SKIN_GAP_M),
   linkage,
   propeller: inboardDiscRim,
+  blades: tipDiscRim,
   stoppedInboard,
   stoppedTail,
   motor,

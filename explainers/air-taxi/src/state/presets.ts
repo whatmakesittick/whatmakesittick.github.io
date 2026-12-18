@@ -66,7 +66,7 @@ export const PRESETS: Record<PresetId, Preset> = {
       'seats',
       'downwash',
     ],
-    highlight: [...ALL_AIRCRAFT_PARTS, 'vertiport'],
+    highlight: [...ALL_AIRCRAFT_PARTS, 'downwash', 'vertiport'],
   },
   tilt: {
     camera: 'tiltSide',
@@ -95,8 +95,8 @@ export const PRESETS: Record<PresetId, Preset> = {
   podClose: {
     camera: 'podClose',
     view: viewWith('airflow'),
-    labels: ['wingtipPod', 'tiltHinge', 'propeller', 'wing'],
-    highlight: ['wingtipPod', 'tiltHinge', 'propeller', 'wing', 'airflow'],
+    labels: ['wingtipPod', 'tiltHinge', 'blades', 'wing'],
+    highlight: ['wingtipPod', 'tiltHinge', 'blades', 'propeller', 'wing', 'airflow'],
   },
   handover: {
     camera: 'handoverSide',
