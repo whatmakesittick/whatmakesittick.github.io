@@ -1,14 +1,14 @@
 {
   "meta": {
-    "title": "Comment un taxi aérien passe du mode hélicoptère au mode avion",
-    "eyebrow": "Taxi aérien",
-    "tagline": "Le taxi aérien électrique de Joby décolle comme un hélicoptère, puis bascule ses six hélices vers l’avant jusqu’à ce que l’aile le porte : il vole alors comme un avion.",
-    "description": "Le taxi aérien eVTOL de Joby en 3D : six hélices le soulèvent, basculent vers l’avant et confient son poids à l’aile, lors d’un vol de 10 minutes à Dubaï.",
-    "summary": "Le décollage sur six hélices, la bascule, le moment où l’aile prend le relais, des hélices lentes et discrètes en croisière, la descente et deux hélices à l’arrêt.",
-    "socialAlt": "Un taxi aérien blanc à six hélices, à l’empennage en V bleu, décolle d’une plateforme sur un toit au crépuscule, devant les tours de Dubaï, à côté du titre « Comment un taxi aérien passe du mode hélicoptère au mode avion »"
+    "title": "Comment un taxi volant passe de l’hélicoptère à l’avion",
+    "eyebrow": "Taxi volant",
+    "tagline": "Le taxi volant électrique de Joby décolle comme un hélicoptère, puis bascule ses six hélices vers l’avant jusqu’à ce que l’aile le porte : il vole alors comme un avion.",
+    "description": "Le taxi volant eVTOL de Joby en 3D : six hélices le soulèvent, puis basculent vers l’avant et laissent l’aile le porter, sur un vol de 10 minutes à Dubaï.",
+    "summary": "Un taxi volant électrique, le temps d’un vol de 10 minutes au-dessus de Dubaï : comment il décolle, bascule ses hélices, confie son poids à l’aile puis le reprend, et s’en sort avec deux hélices arrêtées.",
+    "socialAlt": "Au crépuscule, un taxi volant blanc à six hélices et à l’empennage en V bleu décolle d’une plateforme sur un toit, devant les gratte-ciel de Dubaï. À côté, le titre « Comment un taxi volant passe de l’hélicoptère à l’avion »"
   },
   "stage": {
-    "label": "Modèle interactif de taxi aérien",
+    "label": "Modèle interactif de taxi volant",
     "gauge": "Vol en direct"
   },
   "timeline": {
@@ -20,13 +20,13 @@
     "during": "{{clock}}, {{phase}}",
     "timeLapse": "en accéléré, {{factor}} fois plus vite",
     "clock": "{{minutes}}:{{seconds}}",
-    "speedValue": "{{factor}}×",
+    "speedValue": "×{{factor}}",
     "speedDescribe": "{{factor}} fois la vitesse réelle",
     "phase": {
       "spinUp": "Démarrage",
       "hover": "Stationnaire",
-      "tilt": "Bascule",
-      "handover": "Passage à l’aile",
+      "tilt": "Basculement",
+      "handover": "Relais",
       "wing": "Mode avion",
       "cruise": "Croisière",
       "slowDown": "Ralentissement",
@@ -36,7 +36,7 @@
     "jump": {
       "spinUp": "Aller au démarrage des hélices",
       "hover": "Aller au décollage et au vol stationnaire",
-      "tilt": "Aller à la bascule des hélices",
+      "tilt": "Aller au basculement des hélices",
       "handover": "Aller au moment où l’aile prend le relais",
       "wing": "Aller au vol en mode avion",
       "cruise": "Aller à la croisière",
@@ -46,14 +46,14 @@
     },
     "detail": {
       "spinUp": "les six hélices se mettent à tourner",
-      "hover": "le taxi aérien décolle et reste en vol stationnaire juste au-dessus de la plateforme",
-      "tilt": "les hélices basculent vers l’avant pendant que le taxi aérien accélère et monte",
-      "handover": "l’aile prend le relais à mesure que les hélices se tournent vers l’avant",
+      "hover": "l’appareil décolle et reste en vol stationnaire juste au-dessus de la plateforme",
+      "tilt": "les hélices basculent vers l’avant tandis que l’appareil accélère et prend de la hauteur",
+      "handover": "l’aile prend le relais pendant que les hélices finissent de basculer vers l’avant",
       "wing": "l’appareil vole en mode avion et ses hélices ralentissent",
-      "cruise": "l’appareil survole la ville en croisière, à environ 450 m de haut",
-      "slowDown": "l’appareil ralentit pendant que ses hélices se relèvent",
-      "approach": "les hélices reprennent le poids pendant la descente",
-      "landing": "l’appareil se pose en douceur sur la plateforme de la Marina"
+      "cruise": "l’appareil survole la ville en croisière, à environ 450 m de hauteur",
+      "slowDown": "l’appareil ralentit et ses hélices se redressent",
+      "approach": "les hélices reprennent la charge pendant la descente",
+      "landing": "l’appareil se pose sur la plateforme de la Marina"
     },
     "moment": {
       "liftOff": "Décollage",
@@ -61,7 +61,7 @@
       "propsForward": "Hélices vers l’avant",
       "propsSlow": "Hélices ralenties",
       "timeLapse": "Début de l’accéléré",
-      "tiltBack": "Les hélices se relèvent",
+      "tiltBack": "Les hélices se redressent",
       "hoverAgain": "Retour au stationnaire",
       "touchdown": "Toucher des roues"
     }
@@ -75,8 +75,8 @@
     },
     "framingOptions": {
       "side": "Vue de côté",
-      "linkage": "Biellettes de près",
-      "pod": "Bout d’aile de près",
+      "linkage": "Biellettes en gros plan",
+      "pod": "Bout d’aile en gros plan",
       "chase": "Vue arrière"
     },
     "groups": {
@@ -88,12 +88,12 @@
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Afficher les flèches de portance et de poids (F)"
+        "hint": "Afficher le poids et la portance sous forme de flèches (F)"
       },
       "airflow": {
         "name": "Flux d’air",
         "short": "Air",
-        "hint": "Montrer l’air qui traverse les hélices et passe sur l’aile (A)"
+        "hint": "Afficher l’air qui traverse les hélices et longe l’aile (A)"
       },
       "cutaway": {
         "name": "Vue en coupe",
@@ -111,12 +111,12 @@
     "speed": "Vitesse",
     "tilt": "Inclinaison des hélices",
     "rpm": "Régime des hélices",
-    "height": "Hauteur",
+    "height": "Au-dessus de la plateforme",
     "wingShare": "Part de l’aile (estimée)"
   },
   "gauge": {
-    "propellerMap": "Hélices vues d’en haut",
-    "propellerMapLabel": "Hélices vues d’en haut : {{working}} sur 6 tournent et portent {{up}} % du poids"
+    "propellerMap": "Hélices vues de dessus",
+    "propellerMapLabel": "Hélices vues de dessus : {{working}} sur 6 tournent et portent {{up}} % du poids"
   },
   "units": {
     "kmh": "{{value}} km/h",
@@ -133,10 +133,10 @@
   "chapters": {
     "hover": {
       "rpm": "Régime des hélices",
-      "height": "Hauteur",
+      "height": "Au-dessus de la plateforme",
       "weight": "Masse maximale au décollage",
       "weightValue": "un peu plus de deux tonnes",
-      "each": "Chaque hélice porte",
+      "each": "Charge par hélice",
       "eachValue": "un sixième du poids, environ 360 à 400 kg",
       "discs": "Hélices",
       "discsValue": "six, d’environ 2,9 m de diamètre"
@@ -145,43 +145,43 @@
       "angle": "Inclinaison des hélices",
       "up": "Poussée vers le haut",
       "forward": "Poussée vers l’avant",
-      "range": "Inclinaison possible",
+      "range": "Plage d’inclinaison",
       "rangeValue": "de 0 à 90 degrés",
       "pods": "Nacelles",
-      "podsValue": "quatre pivotent en entier, deux sur biellettes",
-      "measured": "Bascule complète",
-      "measuredValue": "environ 44 s et 0,9 km lors d’un essai de 2021"
+      "podsValue": "quatre basculent d’un bloc, deux sur biellettes",
+      "measured": "Basculement lors de l’essai de 2021",
+      "measuredValue": "de la verticale à l’avant en 44 s environ, sur 0,9 km"
     },
     "handover": {
-      "early": "Incliner les hélices plus tôt",
-      "notReal": "Expérience du modèle : sur le vrai appareil, c’est l’ordinateur de vol qui règle l’inclinaison.",
-      "heldUp": "Poids soutenu",
+      "early": "Basculer les hélices plus tôt",
+      "notReal": "Expérience réservée au modèle : sur le vrai appareil, c’est l’ordinateur de vol qui règle l’inclinaison.",
+      "heldUp": "Portance totale",
       "wing": "Part de l’aile",
       "props": "Part des hélices",
-      "square": "Portance de l’aile",
-      "squareValue": "à angle égal, deux fois plus vite, quatre fois plus de portance",
-      "full": "L’aile porte tout dès",
-      "fullValue": "environ 130 km/h, selon notre estimation"
+      "square": "Deux fois plus vite",
+      "squareValue": "quatre fois plus de portance pour l’aile, à angle égal",
+      "full": "L’aile porte tout",
+      "fullValue": "vers 130 km/h, d’après nos calculs"
     },
     "wing": {
       "rpm": "Régime des hélices",
       "tip": "Vitesse en bout de pale",
       "test": "Essai à bas régime, 2021",
       "testValue": "253 tr/min à 191 km/h (103 nœuds)",
-      "pilot": "Relevé par un pilote d’essai, 2025",
+      "pilot": "Observé par un pilote d’essais, 2025",
       "pilotValue": "environ 280 tr/min à 185 km/h (100 nœuds)",
       "noise": "Bruit en croisière",
-      "noiseValue": "environ 45 dBA à 500 m"
+      "noiseValue": "environ 45 dB(A) à 500 m"
     },
     "back": {
       "speed": "Vitesse",
       "wing": "Part de l’aile",
-      "measured": "Approche, essai de 2021",
-      "measuredValue": "environ 57 s et 1,1 km depuis 110 km/h",
-      "tilt": "Bascule au-dessus des micros",
-      "tiltValue": "environ 20°, contre 65° au départ",
-      "noise": "Surface à plus de 65 dBA",
-      "noiseValue": "environ le double d’un départ"
+      "measured": "Approche lors de l’essai de 2021",
+      "measuredValue": "de 110 km/h au vol stationnaire en 57 s environ, sur 1,1 km",
+      "tilt": "Basculement au-dessus des micros de la NASA",
+      "tiltValue": "environ 20° à l’arrivée, 65° au départ",
+      "noise": "Sol exposé à plus de 65 dB(A)",
+      "noiseValue": "environ deux fois plus qu’au départ"
     },
     "failure": {
       "heaviest": "Hélice la plus chargée",
@@ -189,84 +189,84 @@
       "tested": "Essais à Edwards, 2025",
       "testedValue": "atterrissage vertical avec quatre hélices sur six, pannes simulées",
       "pair": "Hélices arrêtées",
-      "pairValue": "intérieure à gauche, de queue à droite, choix du modèle",
-      "windings": "Bobinages des moteurs",
-      "windingsValue": "deux par moteur, indépendants l’un de l’autre",
-      "packs": "Blocs de batteries",
+      "pairValue": "intérieure gauche et arrière droite, choisies par le modèle",
+      "windings": "Bobinages par moteur",
+      "windingsValue": "deux, indépendants l’un de l’autre",
+      "packs": "Batteries",
       "packsValue": "quatre"
     }
   },
   "parts": {
-    "cabin": "Cabine",
-    "pilotSeat": "Pilot's seat",
-    "seats": "Passenger seats",
-    "wing": "Aile",
+    "cabin": "Cabine passagers",
+    "pilotSeat": "Siège du pilote",
+    "seats": "Sièges passagers",
+    "wing": "Aile fixe",
     "vTail": "Empennage en V",
     "wingtipPod": "Nacelle de bout d’aile",
-    "tiltHinge": "Tilt hinge",
+    "tiltHinge": "Charnière de bascule",
     "inboardPod": "Nacelle intérieure",
-    "tailPod": "Nacelle de queue",
-    "linkage": "Biellettes",
+    "tailPod": "Nacelle arrière",
+    "linkage": "Biellettes de bascule",
     "propeller": "Hélice",
-    "blades": "Five blades",
-    "stoppedInboard": "Stopped (left inboard)",
-    "stoppedTail": "Stopped (right tail)",
-    "motor": "Moteur",
-    "battery": "Blocs de batteries",
+    "blades": "Cinq pales",
+    "stoppedInboard": "Hélice arrêtée, intérieure gauche",
+    "stoppedTail": "Hélice arrêtée, arrière droite",
+    "motor": "Moteur électrique",
+    "battery": "Batteries",
     "gear": "Train d’atterrissage",
     "liftArrows": "Flèches des forces",
     "airflow": "Flux d’air",
-    "downwash": "Downwash",
+    "downwash": "Souffle des hélices",
     "vertiport": "Vertiport"
   },
   "sections": {
     "hover": {
-      "title": "Décoller sur six hélices",
-      "p1": "Le 14 décembre 2026, l’entreprise américaine Joby Aviation a annoncé les premiers vols entre deux vertiports de Dubaï. Un vertiport est un aéroport pour les appareils qui décollent et atterrissent à la verticale. Avec un pilote à bord, le taxi aérien de Joby a relié l’aéroport international de Dubaï à Dubai Marina en 10 minutes environ. En voiture, aux heures de pointe, le même trajet peut prendre 45 minutes. L’autorité des transports de Dubaï vise des vols avec passagers plus tard, en 2027, une fois les autorisations obtenues.",
-      "p2": "L’appareil est le S4 de Joby. Il emporte un pilote et quatre passagers. Ses six <strong>hélices</strong> ont chacune cinq pales et mesurent environ 2,9 m de diamètre. Il décolle comme un hélicoptère et vole en croisière comme un avion. On appelle ce genre d’appareil un eVTOL, sigle anglais qui signifie « décollage et atterrissage verticaux électriques ». Cette page suit l’un de ces vols. Suivez bien le poids : il passe des hélices à l’aile, puis revient aux hélices.",
-      "p3": "Sur la plateforme, les six hélices se mettent à tourner ensemble. Au décollage, elles portent tout l’appareil, un peu plus de deux tonnes, soit environ un sixième chacune. Elles tournent à environ 650 à 700 tours par minute, en abrégé tr/min. Le vol stationnaire est la phase la plus exigeante : selon notre estimation, il demande deux à trois fois plus de puissance que la croisière. Voilà pourquoi les hélices sont si grandes. Pour une même poussée, envoyer beaucoup d’air lentement vers le bas demande moins de puissance qu’en envoyer peu, mais très vite.",
-      "p4": "Chaque hélice tourne au bout d’une nacelle, un fuseau étroit qui abrite son moteur. Regardez bien : les six hélices sont à trois hauteurs différentes. Les plus hautes sont sur les deux <strong>nacelles de queue</strong>, les plus basses sur les deux <strong>nacelles intérieures</strong>, près de la cabine, et celles du milieu sur les deux <strong>nacelles de bout d’aile</strong>. Vues d’en haut, elles forment un anneau autour du point d’équilibre de l’appareil. Elles peuvent ainsi se partager son poids à parts égales.",
-      "p5": "Une partie de ce vol est mesurée, l’autre est modélisée. La bascule des hélices, au départ comme à l’arrivée, rejoue un essai acoustique mené en 2021 en Californie par la NASA et Joby. L’appareil d’essai était un prototype plus ancien et plus léger, piloté depuis le sol, sans personne à bord. Joby n’a publié ni la trajectoire, ni les hauteurs, ni les vitesses des vols de Dubaï : le modèle choisit donc les siennes. La croisière, au milieu, passe en accéléré."
+      "title": "Six hélices pour décoller",
+      "p1": "Aux heures de pointe, il faut parfois 45 minutes de voiture pour aller de l’aéroport international de Dubaï à Dubai Marina. En décembre 2026, un taxi volant a fait le même trajet en 10 minutes environ, avec un pilote à bord. Parti d’un vertiport, un aéroport conçu pour les appareils à décollage et atterrissage verticaux, il s’est élevé tout droit avant de se poser sur un autre, à la Marina. C’est l’entreprise américaine Joby Aviation qui a annoncé, le 14 décembre 2026, ces premiers vols entre deux vertiports de Dubaï. L’autorité des transports de Dubaï compte ouvrir les vols aux passagers courant 2027, une fois les autorisations obtenues.",
+      "p2": "L’appareil, le S4 de Joby, emporte un pilote et quatre passagers. Il vole grâce à une aile et à six <strong>hélices</strong> à cinq pales, d’environ 2,9 m de diamètre chacune. Le S4 décolle comme un hélicoptère, puis file en croisière comme un avion. On appelle ces appareils des eVTOL, sigle anglais de « décollage et atterrissage verticaux électriques ». Cette page suit un vol d’une plateforme à l’autre. Ne perdez pas de vue le poids de l’appareil : les hélices le portent d’abord, puis le confient à l’aile, qui le leur rend vers la fin.",
+      "p3": "Sur la plateforme, les six hélices démarrent ensemble. Au décollage, elles portent à elles seules tout l’appareil, un peu plus de deux tonnes : chacune en soutient environ un sixième. Elles tournent alors entre 650 et 700 tours par minute (tr/min) environ. Le vol stationnaire est la phase la plus gourmande du trajet : d’après nos calculs, il demande deux à trois fois plus de puissance que la croisière. D’où la taille des hélices : pour une même poussée, il faut moins de puissance pour envoyer lentement beaucoup d’air vers le bas que pour en chasser un peu, très vite.",
+      "p4": "Chaque hélice tourne au bout d’une nacelle, un fuseau effilé qui abrite son moteur. Regardez bien : les six hélices sont disposées à trois hauteurs différentes. Les plus basses sont celles des deux <strong>nacelles intérieures</strong>, de part et d’autre de la cabine. Celles des deux <strong>nacelles de bout d’aile</strong> sont un peu plus haut, et celles des deux <strong>nacelles arrière</strong> plus haut encore. Vues de dessus, les six dessinent un anneau autour du centre de gravité de l’appareil : elles peuvent ainsi se répartir son poids équitablement.",
+      "p5": "Ce que vous voyez est en partie mesuré, en partie modélisé. Le basculement des hélices, au départ comme à l’arrivée, reproduit un essai acoustique mené en 2021 en Californie par la NASA et Joby. Il s’agissait d’un prototype plus ancien et plus léger, télépiloté depuis le sol, sans personne à bord. Joby n’a publié ni la trajectoire, ni les hauteurs, ni les vitesses des vols de Dubaï : le modèle choisit donc les siennes. Au milieu du trajet, la croisière défile en accéléré."
     },
     "tilt": {
-      "title": "Comment les hélices basculent",
-      "p1": "Pour avancer, le taxi aérien incline ses hélices. Pendant les 44 secondes qui suivent, les six basculent ensemble : tournées vers le haut au départ, elles finissent tournées vers l’avant. Quatre d’entre elles font au plus simple. Toute la nacelle pivote sur une charnière, moteur et hélice compris. Ce sont les deux <strong>nacelles de bout d’aile</strong> et les deux <strong>nacelles de queue</strong>.",
-      "p2": "Les deux <strong>nacelles intérieures</strong>, les plus proches de la cabine, fonctionnent autrement. La nacelle elle-même reste fixée à l’aile. Seul l’avant, c’est-à-dire le <strong>moteur</strong> et son hélice, s’en écarte, porté par deux petits bras articulés : les <strong>biellettes</strong>. En pivotant, il monte et avance. Un brevet de Joby en donne les raisons. Placées plus en avant, les hélices intérieures complètent un anneau régulier en vol stationnaire et soufflent moins d’air sur l’aile. Et en croisière, la nacelle reste courte.",
-      "p3": "En basculant, une hélice partage sa poussée en deux. Elle pousse toujours dans la direction où elle pointe : tournée vers le haut, toute sa poussée sert à soulever. À mi-course, à 45°, elle soulève autant qu’elle pousse vers l’avant, et chacune de ces deux parts vaut environ 70 % du total. Ensemble, elles dépassent 100 %, parce qu’elles ne vont pas dans la même direction. De la même façon, 7 pas vers le nord puis 7 pas vers l’est ne vous éloignent que d’environ 10 pas de votre point de départ. Sur la nacelle de bout d’aile droite, les <strong>flèches des forces</strong> montrent la poussée d’une hélice et ses deux parts, dessinées en plus grand pour qu’on les voie bien.",
-      "p4": "Le pilote ne règle jamais l’inclinaison. Un manche, à droite, demande à l’appareil de monter, de descendre ou de tourner. Un levier, à gauche, lui demande d’accélérer ou de ralentir. L’ordinateur de vol s’occupe du reste : de combien chaque hélice s’incline, à quelle vitesse elle tourne et sous quel angle ses pales attaquent l’air. L’idée vient d’avions de combat capables de rester en vol stationnaire, le Harrier et le F-35.",
-      "p5": "Ce départ est mesuré. Lors de l’essai de 2021, le prototype a parcouru environ 0,9 km entre le vol stationnaire et le moment où ses hélices pointaient vers l’avant. Il est monté à environ 70 m et a atteint environ 150 km/h. Le modèle rejoue ce départ en temps réel. La forme des biellettes et le sens de rotation de chaque hélice sont des suppositions du modèle : le sens de rotation d’une seule hélice a été publié."
+      "title": "Comment basculent les hélices",
+      "p1": "Pour avancer, le taxi volant incline ses hélices. Dans les 44 secondes qui suivent, les six pivotent ensemble de la verticale vers l’avant. Pour quatre d’entre elles, c’est simple : toute la nacelle bascule sur une charnière, avec son moteur et son hélice. Ce sont celles des deux <strong>nacelles de bout d’aile</strong> et des deux <strong>nacelles arrière</strong>.",
+      "p2": "Les deux <strong>nacelles intérieures</strong>, de part et d’autre de la cabine, fonctionnent autrement. La nacelle elle-même reste fixée à l’aile ; seul son avant bouge. Le <strong>moteur</strong> et l’hélice s’en écartent, portés par deux petits bras articulés, les <strong>biellettes</strong>, et montent en avançant à mesure qu’ils pivotent. Un brevet de Joby donne trois raisons à ce montage. Décalées vers l’avant, les deux hélices intérieures complètent un anneau régulier en vol stationnaire et soufflent moins d’air sur l’aile. En croisière, la nacelle peut rester courte et lisse.",
+      "p3": "En basculant, une hélice partage sa poussée en deux. Elle pousse toujours droit devant elle : tournée vers le ciel, elle ne fait que soulever l’appareil. À mi-course, à 45°, elle soulève autant qu’elle pousse vers l’avant, et chacune des deux parts vaut environ 70 % du total. Si leur somme dépasse 100 %, c’est qu’elles ne vont pas dans la même direction : faites 7 pas vers le nord puis 7 vers l’est, et vous ne serez qu’à 10 pas environ de votre point de départ. C’est ce que montrent les <strong>flèches des forces</strong>. Chaque hélice en marche porte sa propre flèche, fine et orange, tournée dans le sens de sa poussée ; nous avons doublé la longueur de ces six flèches pour qu’on les voie bien. Sur l’hélice du bout d’aile droit, deux fines flèches en pointillés décomposent cette poussée : l’une soulève, l’autre pousse vers l’avant.",
+      "p4": "Le pilote ne règle jamais lui-même l’inclinaison des hélices. Du manche de droite, il demande à l’appareil de monter, de descendre ou de virer ; de la manette de gauche, d’accélérer ou de ralentir. L’ordinateur de vol décide du reste : de combien s’incline chaque hélice, à quelle vitesse elle tourne et sous quel angle ses pales attaquent l’air. L’idée vient des avions à réaction capables de vol stationnaire, le Harrier et le F-35.",
+      "p5": "Cette phase du vol, elle, a été mesurée. Lors de l’essai de 2021, le prototype a parcouru environ 0,9 km entre le vol stationnaire et le moment où ses hélices pointaient vers l’avant. Il était alors à quelque 70 m de hauteur et volait à environ 150 km/h. Le modèle rejoue cette séquence en temps réel. En revanche, la forme des biellettes et le sens de rotation de chaque hélice sont des hypothèses du modèle, car seul celui d’une hélice a été publié."
     },
     "handover": {
       "title": "L’aile prend le relais",
-      "p1": "Qui tient le taxi aérien en l’air ? Au décollage, les hélices portent tout son poids. En croisière, c’est l’aile qui porte tout. Entre les deux, hélices et aile se le partagent, et le poids passe peu à peu des hélices à l’aile à mesure que la vitesse augmente. Ce passage de relais est le cœur du vol.",
-      "p2": "Une aile ne porte que si l’air passe sur elle. Tant que son angle face à l’air ne change pas, sa portance croît avec le carré de la vitesse : deux fois plus vite, c’est quatre fois plus de portance. À la vitesse d’un piéton, l’<strong>aile</strong> ne fait presque rien. Selon notre estimation, elle porte la moitié du poids à environ 95 km/h, et la totalité à environ 130 km/h. Au-delà, elle attaque l’air sous un angle un peu plus faible et ne porte que le poids, sans plus.",
-      "p3": "Les <strong>flèches des forces</strong> montrent ce relais. La flèche tournée vers le bas, c’est le poids. La colonne tournée vers le haut, c’est ce qui le soutient : en bleu pour l’aile, en orange pour les <strong>hélices</strong>. Quand la vitesse augmente, le bleu grandit et l’orange rétrécit, mais à eux deux, ils atteignent toujours l’anneau qui marque le poids. Ce chapitre défile deux fois moins vite que la réalité.",
-      "p4": "Pourquoi ne pas basculer les hélices vers l’avant d’un seul coup, pour filer tout de suite ? Essayez avec le curseur : il les incline plus en avant que lors du vrai vol. La portance des hélices baisse avant que l’aile aille assez vite pour compenser. Un écart rouge s’ouvre sous l’anneau, et le modèle s’enfonce. Avant le début de la bascule, et une fois que l’aile porte tout, aucun écart n’apparaît.",
-      "p5": "L’expérience garde la vitesse du vrai vol, même si les hélices poussent maintenant plus fort vers l’avant : vous ne voyez ainsi que l’effet sur la portance. Pour le vrai appareil, l’autorité américaine de l’aviation civile exige que Joby fixe une vitesse minimale de sécurité pour chaque phase du vol. La part de l’aile est notre estimation. Nous l’avons calculée à partir de l’essai de 2021, en supposant que la cabine reste à l’horizontale pendant le relais."
+      "p1": "Qu’est-ce qui maintient le taxi volant en l’air ? Au décollage, ce sont les hélices qui portent tout son poids ; en croisière, c’est l’aile. Entre les deux, hélices et aile se partagent la charge, et plus la vitesse augmente, plus les hélices en cèdent à l’aile. Ce passage de relais est au cœur du vol.",
+      "p2": "Une <strong>aile</strong> ne porte que si l’air s’écoule autour d’elle. Sa portance croît comme le carré de la vitesse : à angle égal face à l’air, vitesse double, portance quadruple. À l’allure d’un piéton, l’aile ne sert presque à rien. D’après nos calculs, elle porte la moitié du poids vers 95 km/h, et la totalité vers 130 km/h. Au-delà, elle attaque l’air un peu plus à plat, pour ne porter que le poids, sans plus.",
+      "p3": "Les <strong>flèches des forces</strong> permettent de suivre ce relais. Du centre de gravité de l’appareil, une flèche pointe droit vers le bas : c’est le poids, et sa longueur ne change jamais. Du même point, une seconde flèche monte et montre ce qui soutient l’appareil. Sa partie basse, en bleu, correspond à l’aile ; sa partie haute, en orange, aux <strong>hélices</strong>. À mesure que la vitesse augmente, le bleu s’allonge et l’orange raccourcit, mais mis bout à bout, ils égalent toujours la flèche du poids. Ce chapitre défile deux fois moins vite qu’en réalité.",
+      "p4": "Pourquoi ne pas basculer les hélices d’un coup pour filer aussitôt ? Faites l’essai avec le curseur ci-dessous : il les incline davantage vers l’avant que lors du vrai vol au même instant. La portance des hélices fond avant que l’aile ait assez de vitesse pour compenser. La flèche vers le haut devient alors plus courte que celle du poids, un fin trait rouge en pointillés marque ce qui manque, et le modèle s’enfonce. Tant que les hélices n’ont pas commencé à basculer, ou dès que l’aile porte tout, la flèche vers le haut reste entière.",
+      "p5": "Pendant cette expérience, la vitesse reste celle du vrai vol, même si les hélices, plus inclinées, poussent désormais plus fort vers l’avant : vous ne voyez ainsi que l’effet sur la portance. Pour le vrai appareil, l’autorité américaine de l’aviation civile impose à Joby de fixer une vitesse minimale de sécurité pour chaque phase du vol. La part de l’aile, nous l’avons estimée à partir de l’essai de 2021, en supposant que la cabine reste horizontale pendant le relais."
     },
     "wing": {
       "title": "Pourquoi les hélices ralentissent",
-      "p1": "Maintenant que l’aile porte le poids, les hélices ont la tâche plus facile. Elles ne soulèvent plus rien. Elles se contentent de pousser le taxi aérien vers l’avant contre la traînée, cette résistance de l’air qui le freine. Selon notre estimation, il leur faut pour cela environ un dixième de la poussée nécessaire en vol stationnaire. L’ordinateur les fait donc passer d’environ 700 tr/min à moins de 300.",
-      "p2": "Bientôt, l’air arrive sur les hélices à environ 180 km/h. Une pale qui tournerait aussi vite qu’en vol stationnaire le rencontrerait sous un mauvais angle. L’ordinateur ralentit donc l’hélice et augmente l’angle de ses pales. À chaque tour, l’hélice avance alors d’un plus grand pas dans l’air, et quelques grands pas font le travail avec moins de pertes que beaucoup de petits. En ralentissant, chaque <strong>hélice</strong> cesse d’être un disque flou et laisse de nouveau voir ses cinq pales. On le voit le mieux avec la vue Bout d’aile de près.",
-      "p3": "Des hélices lentes sont aussi plus silencieuses. Lors de l’essai de la NASA, le prototype en croisière à 191 km/h était, au plus fort de son passage, plus de 6 décibels moins bruyant qu’à 113 km/h, surtout parce que ses hélices tournaient environ 2,5 fois moins vite et pointaient droit devant. Calculé pour 500 m à partir de mesures prises plus près, le bruit d’un appareil qui passe en croisière culmine à environ 45 dBA. Les dBA sont des décibels pondérés selon la sensibilité de notre oreille.",
-      "p4": "En avril 2025, le chef pilote d’essai de Joby a réalisé à bord la première transition complète de l’entreprise, du vol stationnaire au mode avion. Il a vu les hélices ralentir jusqu’à 280 tr/min. « On n’entend plus que le souffle du vent », a-t-il raconté.",
-      "p5": "À partir d’ici, l’horloge s’emballe. La croisière passe en accéléré, jusqu’à environ 56 fois plus vite que dans la réalité. Pour que tout tienne, la ville est environ six fois plus courte dans le sens du trajet, mais chaque immeuble garde sa taille. Le modèle monte à environ 450 m, à peu près la hauteur à laquelle Joby dit faire voler son taxi aérien, et file à 192 km/h. Le modèle a choisi cette vitesse pour que son trajet de 27 km dure exactement 10 minutes."
+      "p1": "Maintenant que l’aile porte le poids, la tâche des hélices s’allège. Elles ne soulèvent plus rien : elles se contentent de pousser le taxi volant vers l’avant, contre la traînée, cette résistance de l’air qui le freine. D’après nos calculs, il leur suffit pour cela d’environ un dixième de la poussée nécessaire en vol stationnaire. L’ordinateur de vol les fait donc passer d’environ 700 tr/min à moins de 300.",
+      "p2": "Il y a une deuxième raison. Bientôt, l’air arrive de face sur les hélices à quelque 180 km/h. Une pale qui tournerait encore aussi vite qu’en vol stationnaire le rencontrerait sous un mauvais angle. L’ordinateur ralentit chaque hélice et augmente le pas de ses pales, en les inclinant davantage. Comme une vis à grand pas, l’hélice avance alors plus loin à chaque tour. Moins de tours, de plus grands pas : elle fait le même travail avec moins de pertes. En ralentissant, chaque <strong>hélice</strong> cesse d’être un disque flou, et l’on distingue de nouveau ses cinq pales. On le voit le mieux avec la vue « Bout d’aile en gros plan ».",
+      "p3": "Ralenties, les hélices font aussi moins de bruit. La NASA a mesuré le bruit du prototype lors de passages à 113 km/h et à 191 km/h. Lors du passage le plus rapide, ses hélices pointaient droit devant et tournaient environ 2,5 fois moins vite. Le niveau maximal avait baissé de plus de 6 décibels, en grande partie grâce à ces deux changements. Un calcul fondé sur des mesures prises de plus près chiffre à environ 45 dB(A) le pic de bruit d’un survol en croisière à 500 m ; le dB(A) est un décibel pondéré selon la sensibilité de notre oreille.",
+      "p4": "C’est en avril 2025 que Joby a réussi sa première transition complète du vol stationnaire au mode avion avec un pilote à bord. Son chef pilote d’essais a vu les hélices ralentir jusqu’à 280 tr/min. « On n’entend plus que le souffle du vent », a-t-il raconté.",
+      "p5": "À partir d’ici, l’horloge s’emballe. La croisière défile en accéléré, jusqu’à environ 56 fois plus vite que dans la réalité. Pour que tout tienne, la ville est comprimée le long du trajet à environ un sixième de sa longueur réelle, mais chaque immeuble garde sa taille. Le modèle monte à environ 450 m, à peu près la hauteur de vol qu’indique Joby pour son appareil, et file à 192 km/h. Cette vitesse a été choisie pour que les 27 km du trajet durent exactement 10 minutes."
     },
     "back": {
-      "title": "Rendre le poids aux hélices",
-      "p1": "Près de la Marina, le relais se fait dans l’autre sens. Quand le taxi aérien ralentit, son aile perd de la portance, et les hélices se relèvent pour reprendre le poids. Sur les <strong>flèches des forces</strong>, le bleu rétrécit et l’orange grandit. À la fin, les hélices portent de nouveau tout le poids.",
-      "p2": "L’essai de 2021 n’a mesuré l’approche qu’une fois l’appareil ralenti à environ 110 km/h (60 nœuds), les hélices déjà relevées à peu près à mi-course. Ce qui précède, quand l’appareil ralentit depuis environ 150 km/h et relève ses hélices jusqu’à mi-course, est donc une supposition du modèle.",
-      "p3": "De 110 km/h jusqu’au vol stationnaire, l’essai a demandé environ 57 s et 1,1 km, plus que pour le départ. Au-dessus des microphones de la NASA, les hélices n’ont pivoté que d’environ 20° à l’arrivée, contre environ 65° au départ. L’appareil ralentit plus doucement qu’il n’a accéléré : l’aile lâche donc le poids lentement, et les hélices le reprennent petit à petit.",
-      "p4": "Un retour aussi progressif a un prix. Lors de l’essai, les approches exposaient à plus de 65 dBA une surface au sol environ deux fois plus grande que les départs. Les auteurs de l’étude de la NASA avancent prudemment qu’un passage plus rapide entre l’aile et les hélices pourrait aider à réduire le bruit.",
-      "p5": "À environ 4 m au-dessus du <strong>vertiport</strong> de la Marina, les hélices pointent de nouveau presque à la verticale et portent tout le poids. Le taxi aérien se pose sur la plateforme, et l’horloge affiche 10:00. Puis les hélices s’arrêtent peu à peu."
+      "title": "L’aile passe la main",
+      "p1": "Près de la Marina, le relais se joue en sens inverse. À mesure que le taxi volant ralentit, son aile perd de la portance, et les hélices se redressent pour reprendre la charge. Sur les <strong>flèches des forces</strong>, la partie bleue de la flèche vers le haut raccourcit et la partie orange s’allonge. À la fin, les hélices portent de nouveau tout le poids.",
+      "p2": "L’essai de 2021 n’a mesuré l’approche qu’à partir de 110 km/h environ (60 nœuds), quand les hélices étaient déjà à peu près à moitié redressées. Le début de l’approche, où l’appareil ralentit depuis quelque 150 km/h et redresse ses hélices jusqu’à mi-course, est donc une hypothèse du modèle.",
+      "p3": "Lors de l’essai, il a fallu environ 57 s et 1,1 km pour passer de 110 km/h au vol stationnaire, soit plus qu’au départ. Pendant le survol des microphones de la NASA, les hélices n’ont pivoté que d’environ 20° à l’arrivée, contre 65° environ au départ. L’appareil ralentit plus doucement qu’il n’a accéléré : l’aile ne rend donc le poids que lentement, et les hélices le reprennent petit à petit.",
+      "p4": "Cette lenteur a un prix. Lors de l’essai, les approches ont exposé à plus de 65 dB(A) une surface au sol environ deux fois plus grande que les départs. Les auteurs de l’étude de la NASA avancent, avec prudence, qu’un passage plus rapide de l’aile aux hélices pourrait contribuer à réduire ce bruit.",
+      "p5": "À environ 4 m au-dessus du <strong>vertiport</strong> de la Marina, les hélices pointent de nouveau presque à la verticale et portent tout le poids. Le taxi volant se pose sur la plateforme, et l’horloge affiche 10:00. Puis les hélices ralentissent et s’arrêtent."
     },
     "failure": {
       "title": "Et si deux hélices s’arrêtent ?",
-      "p1": "Avec six hélices, le taxi aérien en a plus qu’il ne lui en faut. En 2025, sur la base aérienne d’Edwards, en Californie, des pilotes restés au sol ont fait voler l’appareil de Joby en simulant des pannes de moteurs et de batteries. À chaque fois, il a pu poursuivre son vol en sécurité et se poser à la verticale, même avec seulement quatre de ses six hélices. Joby n’a pas dit lesquelles étaient arrêtées.",
-      "p2": "Le modèle choisit donc deux hélices dans des coins opposés : celle de la <strong>nacelle intérieure</strong> de gauche et celle de la <strong>nacelle de queue</strong> de droite. Leurs pales s’arrêtent en drapeau, la tranche face à l’air. Les quatre autres se partagent le poids presque à parts égales, et l’appareil reste à plat. Chaque hélice qui tourne tend à faire pivoter l’appareil dans l’autre sens. Mais dans le modèle, deux des quatre tournent dans un sens et deux dans l’autre, si bien que ces effets s’annulent en grande partie.",
-      "p3": "Chacune des quatre porte maintenant environ un quart du poids, contre un sixième au plus quand les six tournent. Pour soulever cette charge, le modèle les fait tourner de 20 à 25 % plus vite. Le petit schéma intitulé « Hélices vues d’en haut » montre la part de chacune, et les deux hélices arrêtées y restent vides.",
-      "p4": "Et les systèmes de secours ne se limitent pas aux hélices. Chaque <strong>moteur</strong> possède deux bobinages indépendants, ces enroulements de fil qui le font tourner, et chacun est alimenté par une batterie différente. L’énergie vient de quatre <strong>blocs de batteries</strong> séparés, et l’ordinateur de vol existe en trois exemplaires. Joby ne dit pas où se trouvent les batteries : le modèle les place dans la partie intérieure de l’aile, l’un des emplacements que suggère un brevet de Joby.",
-      "p5": "Passez de six à quatre hélices à tout moment du vol. En mode avion, les quatre hélices se contentent de pousser contre la traînée, puisque l’aile porte toujours le poids. La paire arrêtée, la part de chaque hélice et leur régime viennent du modèle : Joby ne publie rien de tout cela. Pour voir un rotor seul ou une aile seule, ouvrez « Comment vole un hélicoptère » ou « Comment vole un planeur » sur ce site."
+      "p1": "Six hélices, c’est plus qu’il n’en faut au taxi volant : il dispose d’une marge de sécurité. En 2025, sur la base aérienne d’Edwards, en Californie, des pilotes restés au sol ont fait voler l’appareil de Joby en simulant des pannes de moteurs et de batteries. Chaque fois, il a poursuivi son vol en sécurité et s’est posé à la verticale, même avec seulement quatre hélices sur six en marche. Joby n’a pas précisé lesquelles étaient coupées.",
+      "p2": "Le modèle choisit donc lui-même deux hélices, dans des coins opposés : celle de la <strong>nacelle intérieure</strong> gauche et celle de la <strong>nacelle arrière</strong> droite. Leurs pales s’immobilisent en drapeau, la tranche face à l’air. Les quatre autres se partagent le poids presque à parts égales, et l’appareil reste bien horizontal. Chaque hélice en marche tend aussi à faire tourner l’appareil dans le sens contraire de sa rotation. Dans le modèle, deux des quatre tournent dans un sens et deux dans l’autre : ces effets s’annulent pour l’essentiel.",
+      "p3": "En vol stationnaire, chacune des quatre porte désormais environ un quart du poids au lieu d’un sixième. Pour soulever cette charge, le modèle les fait tourner 20 à 25 % plus vite. Le petit schéma « Hélices vues de dessus » montre la part de chacune, et les deux hélices arrêtées n’y sont dessinées qu’en contour. Avec la vue « Forces », les flèches des quatre hélices en marche s’allongent, et les deux hélices arrêtées n’en ont pas.",
+      "p4": "Cette marge ne se limite pas aux hélices. Chaque <strong>moteur</strong> possède deux bobinages indépendants, ces enroulements de fil qui le font tourner, et chacun est alimenté par une batterie différente. L’énergie vient de quatre <strong>batteries</strong> distinctes, et l’ordinateur de vol est triplé. Joby ne dit pas où se trouvent les batteries : le modèle les loge dans la partie intérieure de l’aile, l’un des emplacements que suggère un brevet de l’entreprise.",
+      "p5": "Vous pouvez passer de six hélices à quatre, et inversement, à tout moment du vol. Une fois que l’aile porte le poids, les quatre se contentent de pousser contre la traînée. C’est le modèle qui choisit les hélices arrêtées et qui calcule la part et le régime de chacune : Joby ne publie rien de tout cela. Pour voir un rotor ou une aile à part, ouvrez « Comment vole un hélicoptère » ou « Comment vole un planeur » sur ce site."
     }
   }
 }
