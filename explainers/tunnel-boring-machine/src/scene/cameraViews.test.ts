@@ -26,9 +26,11 @@ import {
   lookPose,
   shaftAnchorZ,
   shaftPose,
+  shownView,
 } from './cameraViews';
 import type { ShaftView } from './cameraViews';
 import { clampViewCamera, farWallZ } from './clamp';
+import { SHAFT_SHOWN_M } from './parts/shaft';
 import { tailPose } from './tailFraming';
 
 const FOV_SLOPE = lensSlope(40);
@@ -199,6 +201,15 @@ describe('tunnel boring machine camera views', () => {
     expect(shaftAnchorZ(contextAt(ARRIVAL_START).distance)).toBe(contextAt(ARRIVAL_START).distance);
     expect(shaftAnchorZ(0)).toBe(0);
     expect(shaftAnchorZ(-SHAFT.length)).toBeCloseTo(-SHAFT.length / 2, 9);
+  });
+
+  it('shows the side of the machine while the shaft is still too far to see', () => {
+    const far = SHAFT_SHOWN_M + 1;
+    (['shaftLow', 'shaftTop', 'behindHead'] as const).forEach((view) => {
+      expect(shownView(view, far), view).toBe('sectionSide');
+      expect(shownView(view, SHAFT_SHOWN_M), view).toBe(view);
+    });
+    expect(shownView('tailCut', far)).toBe('tailCut');
   });
 
   it('tweens only between two machine views or two shaft views', () => {

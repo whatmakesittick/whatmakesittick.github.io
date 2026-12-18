@@ -8,10 +8,12 @@ import {
   SHAFT_FLOOR_MARGIN,
   SHAFT_GROUND_Y,
 } from '../model';
-import { clampViewCamera, samePoint, shaftBox } from './clamp';
+import { FREE_SWING, clampViewCamera, samePoint, shaftBox, shaftSwing } from './clamp';
 
 const DISTANCE = 1.5;
 const BELOW: Point = [-3, -20, -10];
+const PIT_TARGET: Point = [0, 7, DISTANCE];
+const SWING_MAX = Math.PI / 9;
 
 describe('tunnel boring machine camera clamp', () => {
   it('keeps a machine camera in the open half above the cut floor', () => {
@@ -67,6 +69,25 @@ describe('tunnel boring machine camera clamp', () => {
     expect(x).toBeLessThan(SHAFT.halfWidth);
     expect(x).toBeGreaterThan(SHAFT.halfWidth - 1);
     expect(y).toBe(-6);
+  });
+
+  it('lets a low shaft camera swing only a little to the side while it is below the rim', () => {
+    const reach = 56;
+    const swing = shaftSwing([5, -6, DISTANCE + reach], PIT_TARGET);
+    expect(swing.max).toBeLessThanOrEqual(SWING_MAX);
+    expect(swing.min).toBeGreaterThanOrEqual(-SWING_MAX);
+    expect(reach * Math.sin(swing.max)).toBeLessThan(SHAFT.halfWidth);
+    expect(reach * Math.sin(-swing.min)).toBeLessThan(SHAFT.halfWidth);
+    expect(shaftSwing([0, -6, DISTANCE + 5], PIT_TARGET)).toEqual({
+      min: -SWING_MAX,
+      max: SWING_MAX,
+    });
+    expect(shaftSwing([5, SHAFT_GROUND_Y + 1, DISTANCE + reach], PIT_TARGET)).toBe(FREE_SWING);
+  });
+
+  it('never swings a low shaft camera back from where it already is', () => {
+    const wide: Point = [30, -6, DISTANCE + 30];
+    expect(shaftSwing(wide, PIT_TARGET).max).toBeCloseTo(Math.PI / 4, 9);
   });
 
   it('leaves a free camera where it is', () => {

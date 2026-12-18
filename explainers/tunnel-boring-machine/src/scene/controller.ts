@@ -7,13 +7,14 @@ import { runPaced, yieldToMain } from '@core/scene/pacing';
 import type { SceneShell } from '@core/scene/shell';
 import { whenIdle } from '@core/scene/warmUp';
 import type { AssemblyState, CameraView, Point, RegionId } from '../ids';
-import { D_START, SHAFT } from '../model';
+import { CUT_BY_VIEW, D_START, SHAFT } from '../model';
 import type { FrameContext } from '../model';
 import { createAssembly } from './assembly';
 import type { Assembly } from './assembly';
-import { cameraViews, canTween, frameOf, shaftAnchorZ, shaftPose } from './cameraViews';
+import { cameraViews, canTween, frameOf, shaftAnchorZ, shaftPose, shownView } from './cameraViews';
 import type { ShaftView } from './cameraViews';
-import { clampViewCamera, samePoint } from './clamp';
+import type { Swing } from './clamp';
+import { FREE_SWING, clampViewCamera, samePoint, shaftSwing } from './clamp';
 
 export type TunnelControllerDependencies = Pick<
   SceneShell,
@@ -39,6 +40,8 @@ export class TunnelController {
   private readonly removeResize: () => void;
   private assembly: Assembly | null = null;
   private view: CameraView | null = null;
+  private asked: CameraView | null = null;
+  private state: AssemblyState | null = null;
   private context: FrameContext = START_CONTEXT;
   private cancelWarmUp: () => void = () => {};
   private generation = 0;
@@ -67,13 +70,13 @@ export class TunnelController {
     const invalidate = () => this.dependencies.invalidate();
     const software = viewport.quality?.software ?? false;
     const resources = { materials, textures, camera: rig.camera.position, invalidate, software };
-    const assembly = await runPaced(createAssembly(resources, state));
+    this.follow(state);
+    const assembly = await runPaced(createAssembly(resources, this.shown(state)));
     if (generation !== this.generation) {
       assembly.dispose();
       return;
     }
     this.assembly = assembly;
-    this.follow(state);
     scene.add(assembly.root);
     labels.attach(assembly.labelAnchors());
     rig.setBounds(assembly.bounds, TARGET_FLOOR_Y);
@@ -81,8 +84,11 @@ export class TunnelController {
   }
 
   setState(state: AssemblyState): void {
-    this.assembly?.setState(state);
     this.follow(state);
+    const view =
+      this.asked && this.assembly ? shownView(this.asked, state.run.distance) : this.view;
+    this.assembly?.setState(this.shown(state, view));
+    if (view && view !== this.view) this.frameShown(view, false);
   }
 
   update(deltaSeconds: number): boolean {
@@ -112,10 +118,16 @@ export class TunnelController {
     this.assembly = null;
   }
 
-  private follow({ run }: AssemblyState): void {
+  private follow(state: AssemblyState): void {
+    const { run } = state;
+    this.state = state;
     this.context = frameOf(run);
     this.shaftAnchor.position.set(0, 0, shaftAnchorZ(run.distance));
     this.shaftAnchor.updateMatrixWorld();
+  }
+
+  private shown(state: AssemblyState, view = this.view): AssemblyState {
+    return view && view !== this.asked ? { ...state, cut: CUT_BY_VIEW[view] } : state;
   }
 
   private shaftPose(view: ShaftView, slopes: FramingSlopes): CameraPose | null {
@@ -123,8 +135,19 @@ export class TunnelController {
   }
 
   private frameView(view: CameraView, animate: boolean, variant?: string): void {
+    const handed = this.view !== this.asked;
+    const shown = shownView(view, this.context.distance);
+    this.asked = view;
+    if (this.state && handed !== (shown !== view)) {
+      this.assembly?.setState(this.shown(this.state, shown));
+    }
+    this.frameShown(shown, animate, variant);
+  }
+
+  private frameShown(view: CameraView, animate: boolean, variant?: string): void {
     const tween = animate && canTween(this.view, view);
     this.view = view;
+    this.setSwing(FREE_SWING);
     this.cameraViews.frame(view, tween, variant);
     this.guardCamera();
   }
@@ -141,10 +164,22 @@ export class TunnelController {
     const { distance } = this.context;
     const position = pointOf(camera.position);
     const kept = clampViewCamera(this.view, position, distance);
+    this.limitSwing(kept);
     if (samePoint(kept, position)) return;
     camera.position.set(...kept);
     camera.lookAt(controls.target);
     invalidate();
+  }
+
+  private limitSwing(camera: Point): void {
+    const { target } = this.dependencies.rig.controls;
+    this.setSwing(this.view === 'shaftLow' ? shaftSwing(camera, pointOf(target)) : FREE_SWING);
+  }
+
+  private setSwing({ min, max }: Swing): void {
+    const { controls } = this.dependencies.rig;
+    controls.minAzimuthAngle = min;
+    controls.maxAzimuthAngle = max;
   }
 
   private compileHidden(object: Object3D): Promise<unknown> {

@@ -20,7 +20,7 @@ import { buildSky } from './sky';
 import { STRETCH_END, stretchPieces } from './stretch';
 import { wallStructure } from './walls';
 
-const SHOW_WITHIN_M = 400;
+export const SHAFT_SHOWN_M = 400;
 const FACE_PORTAL_CLEAR_M = PORTAL.flangeProud + 0.1;
 
 export function* buildShaft(context: PartContext): Steps<SceneUnit> {
@@ -83,7 +83,7 @@ export function* buildShaft(context: PartContext): Steps<SceneUnit> {
     setState(state: AssemblyState) {
       current = state;
       placePortal(portal, state.run);
-      const shown = state.run.distance <= SHOW_WITHIN_M;
+      const shown = state.run.distance <= SHAFT_SHOWN_M;
       portal.visible = shown;
       people.update(state, shown && state.cut !== 'face', stretched);
       sky.mesh.visible = shown && state.cut === 'none';
@@ -106,7 +106,7 @@ export function* buildShaft(context: PartContext): Steps<SceneUnit> {
       if (behind === stretched) return false;
       stretched = behind;
       showZones(current);
-      people.update(current, current.run.distance <= SHOW_WITHIN_M, stretched);
+      people.update(current, current.run.distance <= SHAFT_SHOWN_M, stretched);
       context.invalidate();
       return false;
     },

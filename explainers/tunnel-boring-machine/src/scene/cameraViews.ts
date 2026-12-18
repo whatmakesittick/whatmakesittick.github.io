@@ -8,6 +8,7 @@ import { CAMERA_VIEW_IDS } from '../ids';
 import type { CameraView, RegionId, RunReading } from '../ids';
 import { isShaftView, regionBox } from '../model';
 import type { FrameContext } from '../model';
+import { SHAFT_SHOWN_M } from './parts/shaft';
 import { lowShaftPose, topShaftPose } from './shaftFraming';
 import { TAIL_DIRECTION, tailPose } from './tailFraming';
 
@@ -23,6 +24,8 @@ export interface ViewLook {
 export type ShaftPoser = (view: ShaftView, slopes: FramingSlopes) => CameraPose | null;
 
 const FOLLOW_MODE: FollowMode = 'position';
+const FAR_FALLBACK: CameraView = 'sectionSide';
+const NEAR_SHAFT_VIEWS: readonly CameraView[] = ['shaftLow', 'shaftTop', 'behindHead'];
 const BACK_OFF_SHARE = 0.5;
 
 export const VIEW_LOOKS: Readonly<Record<CameraView, ViewLook>> = {
@@ -88,6 +91,10 @@ export function isShaft(view: CameraView): view is ShaftView {
 
 export function canTween(from: CameraView | null, to: CameraView): boolean {
   return from !== null && isShaftView(from) === isShaftView(to);
+}
+
+export function shownView(view: CameraView, distance: number): CameraView {
+  return NEAR_SHAFT_VIEWS.includes(view) && distance > SHAFT_SHOWN_M ? FAR_FALLBACK : view;
 }
 
 export function shaftAnchorZ(distance: number): number {

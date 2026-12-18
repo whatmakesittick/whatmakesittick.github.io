@@ -9,15 +9,21 @@ import { TunnelController } from './controller';
 import type { TunnelControllerDependencies } from './controller';
 
 const ARRIVAL_S = 106;
+const CLIMB_S = 80;
 const OUT_S = 160;
 const PUSH_S = 8;
 const SHAFT_EYE_MAX_M = 2.5;
 const SOFTWARE_STAGE = { width: 412, height: 870 } as const;
 const SOFTWARE_PIXELS_MAX = 200_000;
+const SWING_MAX = Math.PI / 9;
 
 function dependencies(software = false) {
   const camera = new PerspectiveCamera();
-  const controls = { target: new Vector3() };
+  const controls = {
+    target: new Vector3(),
+    minAzimuthAngle: -Infinity,
+    maxAzimuthAngle: Infinity,
+  };
   const rig = {
     camera,
     controls,
@@ -135,6 +141,38 @@ describe('tunnel boring machine controller', () => {
     tunnel.update(0);
     expect(rig.camera.position.z).toBeGreaterThan(arrival.run.distance + SHAFT.length);
     expect(rig.camera.position.y).toBeLessThan(SHAFT.floorY + SHAFT_EYE_MAX_M);
+    tunnel.dispose();
+  });
+
+  it('holds the low shaft camera to a small sideways swing and frees it for the next view', async () => {
+    const { rig, controller } = dependencies();
+    const tunnel = new TunnelController(controller);
+    await tunnel.build(assemblyState(ARRIVAL_S));
+    tunnel.views.frame('shaftLow', false);
+    tunnel.update(0);
+    expect(rig.controls.maxAzimuthAngle).toBeLessThanOrEqual(SWING_MAX);
+    expect(rig.controls.minAzimuthAngle).toBeGreaterThanOrEqual(-SWING_MAX);
+    tunnel.views.frame('shaftTop', false);
+    expect(rig.controls.minAzimuthAngle).toBe(-Infinity);
+    expect(rig.controls.maxAzimuthAngle).toBe(Infinity);
+    tunnel.dispose();
+  });
+
+  it('shows the machine in section while the shaft is far, then the pit once it is near', async () => {
+    const { fake, rig, controller } = dependencies();
+    const tunnel = new TunnelController(controller);
+    await tunnel.build(assemblyState(ARRIVAL_S));
+    tunnel.views.frame('shaftLow', false);
+    const pit = rig.camera.position.clone();
+    tunnel.setState(assemblyState(CLIMB_S));
+    expect(rig.follow).toHaveBeenLastCalledWith(null, undefined);
+    expect(fake.scene.getObjectByName('shaftPortal')?.visible).toBe(false);
+    const handed = rig.camera.position.clone();
+    tunnel.views.frame('sectionSide', false);
+    expect(rig.camera.position.distanceTo(handed)).toBeLessThan(1e-6);
+    tunnel.views.frame('shaftLow', false);
+    tunnel.setState(assemblyState(ARRIVAL_S));
+    expect(rig.camera.position.distanceTo(pit)).toBeLessThan(1e-6);
     tunnel.dispose();
   });
 
