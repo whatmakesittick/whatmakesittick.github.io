@@ -35,28 +35,53 @@ function cloth(width: number, height: number): BufferGeometry {
   });
 }
 
-export function wallStructure(pieces: Pieces, { wall, shadow, paint }: ShaftMaterials): void {
-  const box = (zone: Zone, min: Xyz, max: Xyz, make?: Make) =>
+export interface Span {
+  readonly zone: Zone;
+  readonly from: number;
+  readonly to: number;
+  readonly pilasters: readonly number[];
+}
+
+const SHELL_SPAN: Span = {
+  zone: 'shell',
+  from: 0,
+  to: LENGTH,
+  pilasters: [0.55, 6.2, 11.8, 17.45],
+};
+
+export function sideWalls(pieces: Pieces, { wall, shadow }: ShaftMaterials, span: Span): void {
+  const { zone, from, to } = span;
+  const box = (min: Xyz, max: Xyz, make?: Make) =>
     pieces.box(zone, make ? shadow : wall, min, max, make);
   [-1, 1].forEach((side) => {
     const inner = side * HALF;
-    const span = (proud: number) => [inner, inner - side * proud].sort((a, b) => a - b);
-    const [px0, px1] = span(PILASTER.proud);
-    const [sx0, sx1] = span(0.02);
+    const extent = (proud: number) => [inner, inner - side * proud].sort((a, b) => a - b);
+    const [px0, px1] = extent(PILASTER.proud);
+    const [sx0, sx1] = extent(0.02);
     const flat = decal(0, -side);
-    [0.55, 6.2, 11.8, 17.45].forEach((z) => {
-      box('shell', [px0, FLOOR, z - W], [px1, CAP_TOP, z + W]);
-      box('shell', [sx0, FLOOR, z - W - SPREAD], [sx1, CAP_TOP, z + W + SPREAD], flat);
+    span.pilasters.forEach((z) => {
+      box([px0, FLOOR, z - W], [px1, CAP_TOP, z + W]);
+      box([sx0, FLOOR, z - W - SPREAD], [sx1, CAP_TOP, z + W + SPREAD], flat);
     });
-    const [bx0, bx1] = span(BEAM.proud);
+    const [bx0, bx1] = extent(BEAM.proud);
     LEVELS.forEach((y) => {
-      box('shell', [bx0, y, 0], [bx1, y + BEAM.height, LENGTH]);
-      box('shell', [sx0, y - SPREAD, 0], [sx1, y + SPREAD, LENGTH], flat);
+      box([bx0, y, from], [bx1, y + BEAM.height, to]);
+      box([sx0, y - SPREAD, from], [sx1, y + SPREAD, to], flat);
     });
-    const [cx0, cx1] = span(CAP.proud);
-    box('shell', [cx0, CAP_TOP, 0], [cx1, TOP, LENGTH]);
-    box('shell', [sx0, FLOOR - 1, 0], [sx1, FLOOR + 1, LENGTH], flat);
-    box('shell', [inner - 1.2, FLOOR + 0.02, 0], [inner + 1.2, FLOOR + 0.02, LENGTH], decal(1));
+    const [cx0, cx1] = extent(CAP.proud);
+    box([cx0, CAP_TOP, from], [cx1, TOP, to]);
+    box([sx0, FLOOR - 1, from], [sx1, FLOOR + 1, to], flat);
+    box([inner - 1.2, FLOOR + 0.02, from], [inner + 1.2, FLOOR + 0.02, to], decal(1));
+  });
+}
+
+export function wallStructure(pieces: Pieces, materials: ShaftMaterials): void {
+  const { wall, shadow, paint } = materials;
+  const box = (zone: Zone, min: Xyz, max: Xyz, make?: Make) =>
+    pieces.box(zone, make ? shadow : wall, min, max, make);
+  sideWalls(pieces, materials, SHELL_SPAN);
+  [-1, 1].forEach((side) => {
+    const inner = side * HALF;
     pieces.add(
       'shell',
       paint,

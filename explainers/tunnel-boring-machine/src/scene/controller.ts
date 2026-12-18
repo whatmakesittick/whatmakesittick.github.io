@@ -14,7 +14,6 @@ import type { Assembly } from './assembly';
 import { cameraViews, canTween, frameOf, shaftAnchorZ, shaftPose } from './cameraViews';
 import type { ShaftView } from './cameraViews';
 import { clampViewCamera, samePoint } from './clamp';
-import { ShaftClip, shaftClipZ } from './shaftClip';
 
 export type TunnelControllerDependencies = Pick<
   SceneShell,
@@ -35,7 +34,6 @@ export class TunnelController {
   private readonly dependencies: TunnelControllerDependencies;
   private readonly cameraViews: CameraViews<CameraView, RegionId>;
   private readonly shaftAnchor = new Object3D();
-  private readonly shaftClip: ShaftClip;
   private readonly removeGuard: () => void;
   private assembly: Assembly | null = null;
   private view: CameraView | null = null;
@@ -51,18 +49,18 @@ export class TunnelController {
       anchor: () => this.shaftAnchor,
     });
     this.views = { frame: (view, animate, variant) => this.frameView(view, animate, variant) };
-    this.shaftClip = new ShaftClip(dependencies.viewport.renderer);
     this.removeGuard = dependencies.rig.onChange(() => this.guardCamera());
   }
 
   async build(state: AssemblyState): Promise<void> {
-    const { scene, materials, textures, labels, rig } = this.dependencies;
+    const { scene, materials, textures, labels, rig, viewport } = this.dependencies;
     this.clear();
     const generation = this.generation;
     await yieldToMain();
     if (generation !== this.generation) return;
     const invalidate = () => this.dependencies.invalidate();
-    const resources = { materials, textures, camera: rig.camera.position, invalidate };
+    const software = viewport.quality?.software ?? false;
+    const resources = { materials, textures, camera: rig.camera.position, invalidate, software };
     const assembly = await runPaced(createAssembly(resources, state));
     if (generation !== this.generation) {
       assembly.dispose();
@@ -90,7 +88,6 @@ export class TunnelController {
   dispose(): void {
     this.removeGuard();
     this.clear();
-    this.shaftClip.dispose();
   }
 
   private clear(): void {
@@ -130,13 +127,10 @@ export class TunnelController {
     const { distance } = this.context;
     const position = pointOf(camera.position);
     const kept = clampViewCamera(this.view, position, distance);
-    const moved = !samePoint(kept, position);
-    if (moved) {
-      camera.position.set(...kept);
-      camera.lookAt(controls.target);
-    }
-    const clipped = this.shaftClip.set(shaftClipZ(this.view, kept, distance));
-    if (moved || clipped) invalidate();
+    if (samePoint(kept, position)) return;
+    camera.position.set(...kept);
+    camera.lookAt(controls.target);
+    invalidate();
   }
 
   private compileHidden(object: Object3D): Promise<unknown> {

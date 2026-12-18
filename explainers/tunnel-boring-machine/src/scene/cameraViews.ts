@@ -8,6 +8,7 @@ import { CAMERA_VIEW_IDS } from '../ids';
 import type { CameraView, RegionId, RunReading } from '../ids';
 import { isShaftView, regionBox } from '../model';
 import type { FrameContext } from '../model';
+import { lowShaftPose, topShaftPose } from './shaftFraming';
 
 export type ShaftView = Extract<CameraView, 'shaftLow' | 'shaftTop'>;
 
@@ -50,15 +51,15 @@ export const VIEW_LOOKS: Readonly<Record<CameraView, ViewLook>> = {
   },
   tailCut: {
     region: 'tailSeal',
-    direction: [1, 0.2, -0.15],
-    margin: 1.15,
+    direction: [1, 0.14, -0.2],
+    margin: 0.5,
     distance: { min: 3, max: 60 },
   },
   shaftLow: {
     region: 'portal',
-    direction: [0.18, -0.17, 1],
+    direction: [0.1, 0.25, 1],
     margin: 1.05,
-    distance: { min: 12, max: 48 },
+    distance: { min: 12, max: 90 },
   },
   longSection: {
     region: 'long',
@@ -68,9 +69,9 @@ export const VIEW_LOOKS: Readonly<Record<CameraView, ViewLook>> = {
   },
   shaftTop: {
     region: 'portal',
-    direction: [0.12, 0.85, 1],
-    margin: 1.1,
-    distance: { min: 25, max: 90 },
+    direction: [0.12, 0.92, 1],
+    margin: 1.04,
+    distance: { min: 20, max: 110 },
   },
   behindHead: {
     region: 'breach',
@@ -108,7 +109,8 @@ export function lookPose(look: ViewLook, frame: FrameContext, slopes: FramingSlo
 }
 
 export function shaftPose(view: ShaftView, frame: FrameContext, slopes: FramingSlopes): CameraPose {
-  return lookPose(VIEW_LOOKS[view], { ...frame, distance: shaftAnchorZ(frame.distance) }, slopes);
+  const anchorZ = shaftAnchorZ(frame.distance);
+  return view === 'shaftLow' ? lowShaftPose(anchorZ, slopes) : topShaftPose(anchorZ, slopes);
 }
 
 function framedView({ region, direction, margin, distance }: ViewLook): FramedView<RegionId> {

@@ -1,4 +1,4 @@
-import { DirectionalLight, HemisphereLight, PointLight } from 'three';
+import { DirectionalLight, HemisphereLight, PointLight, Vector3 } from 'three';
 import type { Steps } from '@core/scene/pacing';
 import { activeScheme } from '@core/theme';
 import type { Scheme } from '@core/theme';
@@ -19,6 +19,10 @@ interface Daylight {
   readonly sun: number;
   readonly sky: number;
   readonly fall: number;
+  readonly sunColor: string;
+  readonly skyColor: string;
+  readonly groundColor: string;
+  readonly direction: Point;
 }
 
 const LAMP_DECAY = 2;
@@ -37,14 +41,31 @@ const [SPOT_X, SPOT_Y, SPOT_Z] = FACE_CHECK_SPOT.position;
 const WORKER_LAMP = warm([SPOT_X, SPOT_Y + 1.6, SPOT_Z + 0.4], 14, 7);
 const DRAINED: ReadonlySet<FaceState> = new Set(['released', 'open']);
 const SKY_LAMP_HEIGHT = 20;
-const SUN_POSITION: Point = [40, 70, 60];
-const SKY_GROUND = '#77797a';
+const SUN_DISTANCE = 100;
 const SKY_LAMP_COLOR = '#c9d6e4';
 
 const DAYLIGHT: Readonly<Record<Scheme, Daylight>> = {
-  dark: { sun: 1.2, sky: 0.9, fall: 1400 },
-  light: { sun: 1.2, sky: 0.8, fall: 1100 },
+  dark: {
+    sun: 2.4,
+    sky: 2.2,
+    fall: 1400,
+    sunColor: '#ffdcb6',
+    skyColor: '#a9bedc',
+    groundColor: '#6e6256',
+    direction: [0.268, 0.5, 0.824],
+  },
+  light: {
+    sun: 3,
+    sky: 0.7,
+    fall: 1100,
+    sunColor: '#fff4e4',
+    skyColor: '#c4d8ee',
+    groundColor: '#8f8a80',
+    direction: [0.308, 0.788, 0.533],
+  },
 };
+
+export const SUN_DIRECTION = new Vector3(...DAYLIGHT[activeScheme()].direction).normalize();
 
 function skyLamp(distance: number, intensity: number): Lamp {
   return {
@@ -72,10 +93,10 @@ function lampLight(lamp: Lamp, name: string): PointLight {
 export function* buildLights(_context: PartContext): Steps<SceneUnit> {
   yield;
   const look = DAYLIGHT[activeScheme()];
-  const sun = new DirectionalLight(THEME.daylight, 0);
+  const sun = new DirectionalLight(look.sunColor, 0);
   sun.name = 'daylight';
-  sun.position.set(...SUN_POSITION);
-  const sky = new HemisphereLight(THEME.sky, SKY_GROUND, 0);
+  sun.position.copy(SUN_DIRECTION).multiplyScalar(SUN_DISTANCE);
+  const sky = new HemisphereLight(look.skyColor, look.groundColor, 0);
   sky.name = 'sky';
   const shield = lampLight(SHIELD_LAMP, 'shieldLamp');
   const bridge = lampLight(BRIDGE_LAMP, 'bridgeLamp');
@@ -86,7 +107,8 @@ export function* buildLights(_context: PartContext): Steps<SceneUnit> {
     root,
     anchors: new Map(),
     setState(state: AssemblyState) {
-      const { daylight, faceCheck, pressure, distance } = state.run;
+      const { faceCheck, pressure, distance } = state.run;
+      const daylight = state.cut === 'none' ? 1 : state.run.daylight;
       sun.intensity = look.sun * daylight;
       sky.intensity = look.sky * daylight;
       setLamp(shield, faceCheck ? WORKER_LAMP : SHIELD_LAMP);

@@ -12,6 +12,7 @@ export interface AssemblyResources {
   textures: SceneTextures;
   camera: Vector3;
   invalidate?: () => void;
+  software?: boolean;
 }
 
 export interface Assembly {

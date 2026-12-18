@@ -48,10 +48,12 @@ function speckle(
   count: number,
   seed: number,
   grain = 7,
+  strength = 1,
 ): void {
   for (let i = 0; i < count; i++) {
     const tone = hash(seed + i * 3) > 0.5 ? 255 : 0;
-    g.fillStyle = `rgba(${tone},${tone},${tone},${0.03 + 0.09 * hash(seed + i * 5)})`;
+    const alpha = (0.03 + 0.09 * hash(seed + i * 5)) * strength;
+    g.fillStyle = `rgba(${tone},${tone},${tone},${alpha})`;
     const r = 1 + grain * hash(seed + i * 7) ** 3;
     g.fillRect(hash(seed + i * 11) * size, hash(seed + i * 13) * size, r, r);
   }
@@ -60,7 +62,7 @@ function speckle(
 const paintConcrete: Painter = (g, size) => {
   g.fillStyle = '#ecebe7';
   g.fillRect(0, 0, size, size);
-  speckle(g, size, 1400, 17);
+  speckle(g, size, 900, 17, 5, 0.45);
   for (let i = 0; i < 26; i++) {
     const x = hash(i + 40) * size;
     const top = hash(i + 60) > 0.5 ? 0 : size / 2;
@@ -77,8 +79,8 @@ const paintConcrete: Painter = (g, size) => {
   g.fillRect(0, 0, 2, size);
   for (let row = 0; row < 4; row++) {
     for (let col = 0; col < 6; col++) {
-      g.fillStyle = 'rgba(40,38,36,0.6)';
-      g.fillRect(((col + 0.5) / 6) * size, ((row + 0.5) / 4) * size, 3, 3);
+      g.fillStyle = 'rgba(40,38,36,0.22)';
+      g.fillRect(((col + 0.5) / 6) * size, ((row + 0.5) / 4) * size, 2, 2);
     }
   }
 };

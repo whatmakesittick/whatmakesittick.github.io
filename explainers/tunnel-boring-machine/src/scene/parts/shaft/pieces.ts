@@ -8,7 +8,7 @@ import { metreUv, rgb, shade, slab, smooth, tint } from './geometry';
 import type { Rgb, Xyz } from './geometry';
 import type { ShaftMaterials } from './finishes';
 
-export type Zone = 'shell' | 'portal' | 'far' | 'site';
+export type Zone = 'shell' | 'portal' | 'far' | 'site' | 'stretch';
 export type Variant = 'whole' | 'section';
 export type Make = (min: Xyz, max: Xyz) => BufferGeometry;
 export interface ZoneMesh {
@@ -23,7 +23,7 @@ export const WALL = SHAFT.wallThickness;
 export const LENGTH = SHAFT.length;
 export const FLOOR = SHAFT.floorY;
 export const OPENING = PORTAL.diameter / 2;
-const BASE = FLOOR - 1;
+export const BASE = FLOOR - 1;
 const CUT_Y = CUT.floorY;
 const FLANGE_OUTER = OPENING + PORTAL.flangeWidth;
 const FLANGE_RED = rgb('#c8331f');

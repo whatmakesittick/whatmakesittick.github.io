@@ -25,6 +25,7 @@ import { THEME } from '../../../theme';
 import { instancedOf, meshOf, merged, owned } from '../context';
 import type { PartContext } from '../context';
 import { hash, rgb, rod, shade, slab, tint } from './geometry';
+import { LENGTH, TOP } from './pieces';
 import type { Rgb, Xyz } from './geometry';
 
 type Pose = readonly number[];
@@ -156,8 +157,22 @@ function lampParts(context: PartContext) {
 
 export interface PeopleUnit {
   root: Group;
-  update(state: AssemblyState, portalShown: boolean): void;
+  update(state: AssemblyState, portalShown: boolean, stretched: boolean): void;
   scaleGlow(cameraDistance: number): void;
+}
+
+const RIM_SPOT = new Vector3(-4.5, TOP + 0.09, -1.4);
+const RIM_FACING_DEG = 0;
+const RAD = Math.PI / 180;
+
+interface Placed {
+  readonly spot: PersonSpot;
+  readonly base: Vector3;
+  readonly pose: InstancedMesh;
+  readonly slot: number;
+  readonly neck: Vector3;
+  readonly seed: number;
+  readonly rim: boolean;
 }
 
 export function buildPeople(context: PartContext, material: Material): PeopleUnit {
@@ -180,44 +195,64 @@ export function buildPeople(context: PartContext, material: Material): PeopleUni
   const { lamp, glow, spot } = lampParts(context);
   const root = new Group();
   root.add(...bodies.values(), heads, lamp);
+  const used = new Map<PersonPose, number>();
+  const placed: Placed[] = PEOPLE_SPOTS.map((person, index) => {
+    const slot = used.get(person.pose) ?? 0;
+    used.set(person.pose, slot + 1);
+    return {
+      spot: person,
+      base: standing(person),
+      pose: bodies.get(person.pose) as InstancedMesh,
+      slot,
+      neck: new Vector3(...neckOf(POSES[person.pose])),
+      seed: 13 * hash(index + 1),
+      rim: person.frame === 'portal' && person.position[2] > LENGTH,
+    };
+  });
   const body = new Matrix4();
   const head = new Matrix4();
+  const neck = new Matrix4();
   const hidden = new Matrix4().makeScale(0, 0, 0);
   const euler = new Euler();
   const turn = new Quaternion();
   const one = new Vector3(1, 1, 1);
+  const at = new Vector3();
+  let key = '';
+
+  function shownNow(person: PersonSpot, base: Vector3, state: AssemblyState, portalShown: boolean) {
+    const cut =
+      state.cut !== 'none' &&
+      person !== FACE_CHECK_SPOT &&
+      base.x > CUT.x &&
+      base.y > CUT.floorY + 0.01;
+    const range = person.shown ?? [0, Infinity];
+    return (
+      (person.frame === 'machine' || portalShown) &&
+      !cut &&
+      state.phase >= range[0] &&
+      state.phase <= range[1]
+    );
+  }
 
   return {
     root,
-    update(state, portalShown) {
-      const used = new Map<PersonPose, number>();
-      PEOPLE_SPOTS.forEach((person, index) => {
-        const at = standing(person);
-        const cut =
-          state.cut !== 'none' &&
-          person !== FACE_CHECK_SPOT &&
-          at.x > CUT.x &&
-          at.y > CUT.floorY + 0.01;
-        const range = person.shown ?? [0, Infinity];
-        const shown =
-          (person.frame === 'machine' || portalShown) &&
-          !cut &&
-          state.phase >= range[0] &&
-          state.phase <= range[1];
-        const t = state.phase + 13 * hash(index + 1);
+    update(state, portalShown, stretched) {
+      const next = `${state.phase}:${state.run.distance}:${state.cut}:${portalShown}:${stretched}`;
+      if (next === key) return;
+      key = next;
+      placed.forEach(({ spot: person, base, pose, slot, neck: offset, seed, rim }, index) => {
+        const moved = rim && stretched;
+        at.copy(moved ? RIM_SPOT : base);
+        const shown = shownNow(person, base, state, portalShown);
+        const t = state.phase + seed;
         if (person.frame === 'portal') at.z += state.run.distance;
         const sway = 0.025 * Math.sin(t * 0.9);
-        const facing = (person.facingDeg * Math.PI) / 180;
+        const facing = (moved ? RIM_FACING_DEG : person.facingDeg) * RAD;
         body.compose(at, turn.setFromEuler(euler.set(sway * 0.5, facing, sway)), one);
-        const pose = POSES[person.pose];
-        euler.set(pose[0] * 0.6, 0.45 * Math.sin(t * 0.37) * Math.sin(t * 0.11 + 1), 0);
-        head.multiplyMatrices(
-          body,
-          new Matrix4().compose(new Vector3(...neckOf(pose)), turn.setFromEuler(euler), one),
-        );
-        const slot = used.get(person.pose) ?? 0;
-        used.set(person.pose, slot + 1);
-        bodies.get(person.pose)?.setMatrixAt(slot, shown ? body : hidden);
+        const angles = POSES[person.pose];
+        euler.set(angles[0] * 0.6, 0.45 * Math.sin(t * 0.37) * Math.sin(t * 0.11 + 1), 0);
+        head.multiplyMatrices(body, neck.compose(offset, turn.setFromEuler(euler), one));
+        pose.setMatrixAt(slot, shown ? body : hidden);
         heads.setMatrixAt(index, shown ? head : hidden);
         if (person !== FACE_CHECK_SPOT) return;
         lamp.visible = shown;

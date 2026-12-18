@@ -25,16 +25,16 @@ import {
   shaftPose,
 } from './cameraViews';
 import type { ShaftView } from './cameraViews';
-import { clampViewCamera } from './clamp';
-import { farWallZ } from './shaftClip';
+import { clampViewCamera, farWallZ } from './clamp';
 
 const FOV_SLOPE = lensSlope(40);
-const GAUGE_PX = 196;
+const GAUGE_PX = 290;
 const DOCK_PX = 145;
 const STAGES = {
+  wide: { width: 1113, height: 1080, safe: { top: 0, right: GAUGE_PX, bottom: DOCK_PX, left: 0 } },
   desktop: { width: 834, height: 900, safe: { top: 0, right: GAUGE_PX, bottom: DOCK_PX, left: 0 } },
-  laptop: { width: 741, height: 900, safe: { top: 0, right: GAUGE_PX, bottom: DOCK_PX, left: 0 } },
-  small: { width: 741, height: 720, safe: { top: 0, right: GAUGE_PX, bottom: DOCK_PX, left: 0 } },
+  short: { width: 834, height: 700, safe: { top: 0, right: GAUGE_PX, bottom: DOCK_PX, left: 0 } },
+  small: { width: 741, height: 720, safe: { top: 0, right: GAUGE_PX, bottom: 185, left: 0 } },
   phone: { width: 390, height: 421, safe: { top: 0, right: 10, bottom: 95, left: 0 } },
 } as const;
 const SHAFT_VIEWS: readonly ShaftView[] = ['shaftLow', 'shaftTop'];

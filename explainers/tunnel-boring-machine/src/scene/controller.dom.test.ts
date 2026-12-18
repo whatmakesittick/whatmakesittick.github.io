@@ -1,6 +1,5 @@
 import { Object3D, PerspectiveCamera, Scene, Vector3 } from 'three';
-import type { Plane } from 'three';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { MaterialLibrary } from '@core/scene/materials';
 import { createSceneTextures } from '@core/scene/textures';
 import { CAMERA_FLOOR, OPEN_HALF_MIN_X, SHAFT } from '../model';
@@ -8,11 +7,11 @@ import { createAssemblyState, createTunnelStore } from '../state';
 import type { PresetId } from '../ids';
 import { TunnelController } from './controller';
 import type { TunnelControllerDependencies } from './controller';
-import { PARKED_CLIP_Z, SHAFT_CLIP_PLANE } from './shaftClip';
 
 const ARRIVAL_S = 106;
 const OUT_S = 160;
 const PUSH_S = 8;
+const SHAFT_EYE_MAX_M = 2.5;
 
 function dependencies() {
   const camera = new PerspectiveCamera();
@@ -32,7 +31,6 @@ function dependencies() {
     tweenTo: vi.fn(),
   };
   const renderer = {
-    clippingPlanes: [] as Plane[],
     compileAsync: vi.fn(async () => undefined),
   };
   const fake = {
@@ -44,7 +42,7 @@ function dependencies() {
     viewport: { renderer },
     invalidate: vi.fn(),
   };
-  return { fake, rig, renderer, controller: fake as unknown as TunnelControllerDependencies };
+  return { fake, rig, controller: fake as unknown as TunnelControllerDependencies };
 }
 
 function assemblyState(phase: number, preset: PresetId = 'breakthrough') {
@@ -52,12 +50,8 @@ function assemblyState(phase: number, preset: PresetId = 'breakthrough') {
 }
 
 describe('tunnel boring machine controller', () => {
-  afterEach(() => {
-    SHAFT_CLIP_PLANE.constant = PARKED_CLIP_Z;
-  });
-
   it('builds the assembly, frames a machine view in place and removes it again', async () => {
-    const { fake, rig, renderer, controller } = dependencies();
+    const { fake, rig, controller } = dependencies();
     const tunnel = new TunnelController(controller);
     tunnel.views.frame('jacksClose', false);
     expect(rig.jumpTo).not.toHaveBeenCalled();
@@ -67,10 +61,8 @@ describe('tunnel boring machine controller', () => {
     expect(rig.follow).toHaveBeenLastCalledWith(null, undefined);
     expect(fake.labels.attach).toHaveBeenCalled();
     expect(fake.scene.children).toHaveLength(1);
-    expect(renderer.clippingPlanes).toEqual([SHAFT_CLIP_PLANE]);
     tunnel.dispose();
     expect(fake.scene.children).toHaveLength(0);
-    expect(renderer.clippingPlanes).toEqual([]);
   });
 
   it('follows the shaft as it comes, then backs off as the machine comes out', async () => {
@@ -103,7 +95,7 @@ describe('tunnel boring machine controller', () => {
     tunnel.dispose();
   });
 
-  it('hides the far wall while the low shaft camera sits behind it', async () => {
+  it('puts the low shaft camera in the stretched pit behind the far wall', async () => {
     const { rig, controller } = dependencies();
     const tunnel = new TunnelController(controller);
     const arrival = assemblyState(ARRIVAL_S);
@@ -111,10 +103,7 @@ describe('tunnel boring machine controller', () => {
     tunnel.views.frame('shaftLow', false);
     tunnel.update(0);
     expect(rig.camera.position.z).toBeGreaterThan(arrival.run.distance + SHAFT.length);
-    expect(SHAFT_CLIP_PLANE.constant).toBeCloseTo(arrival.run.distance + SHAFT.length, 9);
-    tunnel.views.frame('behindHead', false);
-    tunnel.update(0);
-    expect(SHAFT_CLIP_PLANE.constant).toBe(PARKED_CLIP_Z);
+    expect(rig.camera.position.y).toBeLessThan(SHAFT.floorY + SHAFT_EYE_MAX_M);
     tunnel.dispose();
   });
 

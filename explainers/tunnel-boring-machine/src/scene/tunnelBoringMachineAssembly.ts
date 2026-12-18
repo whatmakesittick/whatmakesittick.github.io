@@ -9,6 +9,7 @@ import { buildBuild } from './parts/build';
 import type { PartContext, SceneUnit } from './parts/context';
 import { applyEnvironment, tunnelEnvironment } from './parts/environment';
 import { buildLights } from './parts/lights';
+import { applyPitSun } from './parts/lights/pitSun';
 import { buildShaft } from './parts/shaft';
 import { buildShield } from './parts/shield';
 import { buildWorld } from './parts/world';
@@ -52,6 +53,7 @@ class TunnelBoringMachineAssembly implements Assembly {
       tracker: this.tracker,
       environment: tunnelEnvironment(this.tracker),
       invalidate: () => this.resources.invalidate?.(),
+      software: this.resources.software ?? false,
     };
     for (const builder of BUILDERS) {
       yield;
@@ -59,6 +61,7 @@ class TunnelBoringMachineAssembly implements Assembly {
     }
     yield;
     applyEnvironment(this.root, context.environment);
+    applyPitSun(this.root);
     this.setState(this.state);
     return this;
   }

@@ -20,6 +20,7 @@ export interface PartContext {
   readonly tracker: ResourceTracker;
   readonly environment: Texture | null;
   readonly invalidate: () => void;
+  readonly software: boolean;
 }
 
 export interface ViewInfo {

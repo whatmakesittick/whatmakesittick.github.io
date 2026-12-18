@@ -8,13 +8,15 @@ import {
   isShaftView,
 } from '../model';
 import type { ShaftBox } from '../model';
-import { farWallZ } from './shaftClip';
 
-export function shaftBox(distance: number, cameraZ: number): ShaftBox {
-  const halfWidth = cameraZ > farWallZ(distance) ? Infinity : SHAFT.halfWidth;
+export function farWallZ(distance: number): number {
+  return distance + SHAFT.length;
+}
+
+export function shaftBox(distance: number): ShaftBox {
   return {
-    minX: -halfWidth,
-    maxX: halfWidth,
+    minX: -SHAFT.halfWidth,
+    maxX: SHAFT.halfWidth,
     floorY: SHAFT.floorY,
     groundY: SHAFT_GROUND_Y,
     nearZ: distance,
@@ -23,7 +25,7 @@ export function shaftBox(distance: number, cameraZ: number): ShaftBox {
 
 export function clampViewCamera(view: CameraView, point: Point, distance: number): Point {
   return isShaftView(view)
-    ? clampShaftCamera(shaftBox(distance, point[2]), point)
+    ? clampShaftCamera(shaftBox(distance), point)
     : clampMachineCamera(CUT_BY_VIEW[view], point);
 }
 

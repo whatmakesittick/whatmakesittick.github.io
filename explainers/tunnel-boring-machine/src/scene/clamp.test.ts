@@ -50,7 +50,7 @@ describe('tunnel boring machine camera clamp', () => {
   });
 
   it('builds the shaft box at the current portal plane', () => {
-    expect(shaftBox(-4, 0)).toEqual({
+    expect(shaftBox(-4)).toEqual({
       minX: -SHAFT.halfWidth,
       maxX: SHAFT.halfWidth,
       floorY: SHAFT.floorY,
@@ -59,9 +59,13 @@ describe('tunnel boring machine camera clamp', () => {
     });
   });
 
-  it('lets a shaft camera behind the hidden far wall swing wide without a lift', () => {
+  it('keeps a shaft camera behind the far wall inside the stretched pit or above the ground', () => {
+    const inside: Point = [SHAFT.halfWidth - 2, -6, DISTANCE + SHAFT.length + 20];
+    expect(clampViewCamera('shaftLow', inside, DISTANCE)).toEqual(inside);
     const wide: Point = [SHAFT.halfWidth + 5, -6, DISTANCE + SHAFT.length + 20];
-    expect(clampViewCamera('shaftLow', wide, DISTANCE)).toEqual(wide);
+    expect(clampViewCamera('shaftLow', wide, DISTANCE)[1]).toBe(
+      SHAFT_GROUND_Y + SHAFT_FLOOR_MARGIN,
+    );
   });
 
   it('leaves a free camera where it is', () => {
