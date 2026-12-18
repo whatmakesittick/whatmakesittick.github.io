@@ -1,4 +1,3 @@
-import { Vector3 } from 'three';
 import type { Object3D } from 'three';
 import { CameraViews } from '@core/scene/cameraViews';
 import { runPaced, yieldToMain } from '@core/scene/pacing';
@@ -15,7 +14,6 @@ import {
   nearPlaneChanged,
   nearPlaneFor,
 } from './ground';
-import type { Deck } from './ground';
 import { useViewSides } from './partInfo';
 
 export type AirTaxiControllerDependencies = Pick<
@@ -28,17 +26,15 @@ export interface ViewFramer {
 }
 
 const CUT_BEYOND_M = 300;
-const DECK_ANCHORS = ['vdxDeck', 'vmrDeck'] as const;
+const CUT_BEYOND_VIEW_DISTANCES = 0.5;
 
 export class AirTaxiController {
   readonly views: ViewFramer;
   private readonly dependencies: AirTaxiControllerDependencies;
   private readonly cameraViews: CameraViews<CameraView, RegionId>;
   private readonly stopGuard: () => void;
-  private readonly deckPoint = new Vector3();
   private assembly: Assembly | null = null;
   private view: CameraView | null = null;
-  private decks: readonly Deck[] = [];
   private framing = false;
   private cancelWarmUp: () => void = () => {};
   private generation = 0;
@@ -75,7 +71,6 @@ export class AirTaxiController {
       return;
     }
     this.assembly = assembly;
-    this.decks = DECK_ANCHORS.map((id) => this.deckOf(assembly.anchor(id)));
     scene.add(assembly.root);
     labels.attach(assembly.labelAnchors());
     this.cancelWarmUp = whenIdle(() => assembly.warmUp?.((object) => this.compileHidden(object)));
@@ -110,11 +105,6 @@ export class AirTaxiController {
     return this.assembly.anchor(CAMERA_VIEWS[this.view].anchor);
   }
 
-  private deckOf(anchor: Object3D): Deck {
-    const { x, y, z } = anchor.getWorldPosition(this.deckPoint);
-    return { x, y, z };
-  }
-
   private frame(view: CameraView, animate: boolean): void {
     this.view = view;
     useViewSides(view);
@@ -128,7 +118,9 @@ export class AirTaxiController {
   private farFrom(view: CameraView): boolean {
     const pose = this.cameraViews.pose(view);
     const { target } = this.dependencies.rig.controls;
-    return pose !== null && pose.target.distanceTo(target) > CUT_BEYOND_M;
+    if (!pose) return false;
+    const reach = pose.position.distanceTo(pose.target) * CUT_BEYOND_VIEW_DISTANCES;
+    return pose.target.distanceTo(target) > Math.min(CUT_BEYOND_M, reach);
   }
 
   private cameraDistance(): number {
@@ -138,7 +130,8 @@ export class AirTaxiController {
 
   private guardCamera(): void {
     const { camera, controls } = this.dependencies.rig;
-    const floor = floorUnder(camera.position.x, camera.position.z, this.decks);
+    const heightAt = this.assembly ? this.assembly.floorAt : () => 0;
+    const floor = floorUnder(camera.position.x, camera.position.z, heightAt);
     controls.maxPolarAngle = cameraPolarLimit(controls.target.y, this.cameraDistance(), floor);
   }
 

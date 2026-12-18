@@ -25,6 +25,7 @@ export interface Assembly {
   anchor(id: AnchorId): Object3D;
   region(id: RegionId): Box3;
   chaseTarget(): ChaseTarget;
+  floorAt(x: number, z: number): number;
   warmUp?(compile: Compile): void;
   dispose(): void;
 }

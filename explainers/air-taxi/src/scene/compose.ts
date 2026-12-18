@@ -13,6 +13,10 @@ import { aircraftPosition, discFrames } from './pose';
 
 const BODY_BOUNDS = { minX: -3.5, maxX: 2.95, maxY: 0.75 } as const;
 const FORCE_REACH_M = 4.6;
+const FORCE_COLUMN_BOX: readonly [Point, Point] = [
+  [-1, -FORCE_REACH_M, -1],
+  [2.6, FORCE_REACH_M, 1],
+];
 const LINKAGE_BOX: readonly [Point, Point] = [
   [-0.4, -0.55, -0.45],
   [1.0, 0.75, 0.45],
@@ -45,6 +49,10 @@ function boxAround(centre: Vector3, [low, high]: readonly [Point, Point]): Box3 
     centre.clone().add(new Vector3(...low)),
     centre.clone().add(new Vector3(...high)),
   );
+}
+
+function withForces(box: Box3, flight: FlightReading): Box3 {
+  return box.union(boxAround(new Vector3(...aircraftPosition(flight)), FORCE_COLUMN_BOX));
 }
 
 function cube(centre: Vector3, reach: number): Box3 {
@@ -124,11 +132,9 @@ export function* composeAssembly(
   };
 
   const region = (id: RegionId): Box3 => {
-    const box = aircraftBox(state.flight);
-    if (id === 'aircraft') return box;
-    if (id === 'forceColumn') {
-      const centre = new Vector3(...aircraftPosition(state.flight));
-      return box.union(cube(centre, FORCE_REACH_M));
+    if (id === 'aircraft' || id === 'forceColumn') {
+      const box = aircraftBox(state.flight);
+      return id === 'forceColumn' || state.view.forces ? withForces(box, state.flight) : box;
     }
     if (id === 'linkage') return boxAround(worldPoint(anchors.rightLinkage), LINKAGE_BOX);
     if (id === 'tipPod') return cube(worldPoint(anchors.rightTipPod), TIP_POD_REACH_M);
@@ -151,6 +157,7 @@ export function* composeAssembly(
     anchor: (id) => anchors[id],
     region,
     chaseTarget: () => ({ position: aircraftPosition(state.flight), heading: 0 }),
+    floorAt: (x, z) => world.groundHeightAt(x, z),
     dispose() {
       [airframe, propulsion, world, effects].forEach((part) => part.dispose());
       tracker.dispose();

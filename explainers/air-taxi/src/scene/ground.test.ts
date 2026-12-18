@@ -7,16 +7,18 @@ import {
   nearPlaneFor,
 } from './ground';
 
-const DECKS = [
-  { x: 0, y: 20, z: -10 },
-  { x: 7000, y: 6, z: 0 },
-];
+function heightAt(x: number, z: number): number {
+  if (Math.abs(x) <= 24 && Math.abs(z + 10) <= 24) return 20;
+  if (x > 100 && x < 110) return 35;
+  return z > 500 ? -3 : 0;
+}
 
 describe('air taxi camera guard', () => {
-  it('stands on the deck only over its building', () => {
-    expect(floorUnder(5, -5, DECKS)).toBe(20);
-    expect(floorUnder(80, 40, DECKS)).toBe(0);
-    expect(floorUnder(7005, 3, DECKS)).toBe(6);
+  it('stands on the highest roof under the camera or just beside it', () => {
+    expect(floorUnder(5, -5, heightAt)).toBe(20);
+    expect(floorUnder(80, 40, heightAt)).toBe(0);
+    expect(floorUnder(97, 0, heightAt)).toBe(35);
+    expect(floorUnder(0, 600, heightAt)).toBe(0);
   });
 
   it('keeps the camera two metres above the floor', () => {
