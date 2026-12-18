@@ -56,6 +56,23 @@ describe('air taxi assembly', () => {
     assembly.dispose();
   });
 
+  it('frames the pad view on the aircraft, a little above it', () => {
+    const assembly = build();
+    assembly.setState(stateAt(0));
+    assembly.update(0, 50);
+    const aircraft = assembly.region('aircraft');
+    const pad = assembly.region('padView');
+    expect([pad.min.x, pad.max.x, pad.min.z, pad.max.z]).toEqual([
+      aircraft.min.x,
+      aircraft.max.x,
+      aircraft.min.z,
+      aircraft.max.z,
+    ]);
+    expect(pad.min.y).toBeGreaterThan(aircraft.min.y);
+    expect(pad.min.y).toBeLessThan(aircraft.max.y);
+    assembly.dispose();
+  });
+
   it('asks for frames while playing', () => {
     const assembly = build();
     assembly.setState(stateAt(30, true));

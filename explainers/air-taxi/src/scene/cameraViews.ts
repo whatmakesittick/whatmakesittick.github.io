@@ -13,9 +13,9 @@ const FOLLOW: FollowMode = 'position';
 export const CAMERA_VIEWS: Readonly<Record<CameraView, AirTaxiView>> = {
   padLow: {
     anchor: 'aircraft',
-    region: 'aircraft',
-    direction: [-0.8, 0.15, 0.58],
-    margin: 0.85,
+    region: 'padView',
+    direction: [0.62, -0.1, 0.78],
+    margin: 0.64,
     distance: { min: 6, max: 400 },
     follow: FOLLOW,
   },
@@ -55,7 +55,7 @@ export const CAMERA_VIEWS: Readonly<Record<CameraView, AirTaxiView>> = {
     anchor: 'aircraft',
     region: 'aircraft',
     direction: [-0.62, 0.32, 0.72],
-    margin: 0.75,
+    margin: 0.64,
     distance: { min: 8, max: 800 },
     follow: FOLLOW,
   },
@@ -70,8 +70,8 @@ export const CAMERA_VIEWS: Readonly<Record<CameraView, AirTaxiView>> = {
   failureTop: {
     anchor: 'aircraft',
     region: 'aircraft',
-    direction: [-0.95, 0.2, 0.22],
-    margin: 0.9,
+    direction: [0.55, 0.75, 0.36],
+    margin: 0.95,
     distance: { min: 8, max: 300 },
     follow: FOLLOW,
   },

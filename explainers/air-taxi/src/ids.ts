@@ -126,7 +126,15 @@ export const CAMERA_VIEW_IDS = [
 
 export type CameraView = (typeof CAMERA_VIEW_IDS)[number];
 
-export const REGION_IDS = ['aircraft', 'forceColumn', 'linkage', 'tipPod', 'vdx', 'vmr'] as const;
+export const REGION_IDS = [
+  'aircraft',
+  'padView',
+  'forceColumn',
+  'linkage',
+  'tipPod',
+  'vdx',
+  'vmr',
+] as const;
 
 export type RegionId = (typeof REGION_IDS)[number];
 

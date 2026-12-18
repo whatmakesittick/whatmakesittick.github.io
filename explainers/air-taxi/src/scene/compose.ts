@@ -24,6 +24,9 @@ const LINKAGE_BOX: readonly [Point, Point] = [
 ];
 const TIP_POD_REACH_M = PROPELLER_RADIUS_M + 0.2;
 const PAD_REACH_M = 25;
+const PAD_VIEW_LIFT_M = 1.2;
+
+const PAD_VIEW_RISE = new Vector3(0, PAD_VIEW_LIFT_M, 0);
 
 function noop(): void {}
 
@@ -142,6 +145,7 @@ export function* composeAssembly(
   };
 
   const region = (id: RegionId): Box3 => {
+    if (id === 'padView') return aircraftBox(state.flight).translate(PAD_VIEW_RISE);
     if (id === 'aircraft' || id === 'forceColumn') {
       const box = aircraftBox(state.flight);
       return id === 'forceColumn' || state.view.forces ? withForces(box, state.flight) : box;
