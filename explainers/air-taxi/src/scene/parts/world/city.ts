@@ -1,4 +1,5 @@
 import {
+  BufferGeometry,
   Color,
   DoubleSide,
   Group,
@@ -8,7 +9,7 @@ import {
   Quaternion,
   Vector3,
 } from 'three';
-import type { BufferGeometry, Material } from 'three';
+import type { Material } from 'three';
 import type { Steps } from '@core/scene/pacing';
 import type { PartContext } from '../context';
 import type { Uniforms } from './atmosphere';
@@ -20,6 +21,7 @@ import type { CityPlan, Placement } from './plan';
 import { shapeGeometry, supertall, twisted } from './shapes';
 
 const BATCH = 200;
+const TILE_M = 2500;
 const Y_AXIS = new Vector3(0, 1, 0);
 
 export interface CityInstance {
@@ -68,6 +70,26 @@ function thinned(items: readonly Placement[], plan: CityPlan, software: boolean)
   return items.filter((item, i) => i % 2 === 0 && !plan.far.has(item));
 }
 
+function tiles(items: readonly Placement[]): Placement[][] {
+  const byTile = new Map<string, Placement[]>();
+  for (const item of items) {
+    const key = `${Math.floor(item.x / TILE_M)}:${Math.floor(item.z / TILE_M)}`;
+    const tile = byTile.get(key);
+    if (tile) tile.push(item);
+    else byTile.set(key, [item]);
+  }
+  return [...byTile.values()];
+}
+
+function sharing(base: BufferGeometry): BufferGeometry {
+  const geometry = new BufferGeometry();
+  for (const [name, attribute] of Object.entries(base.attributes)) {
+    geometry.setAttribute(name, attribute);
+  }
+  geometry.setIndex(base.index);
+  return geometry;
+}
+
 const LANDMARK_YAW = 0.4;
 
 function landmark(x: number, z: number): CityInstance {
@@ -107,8 +129,11 @@ export function* buildCity(
     const items = thinned(plan.shapes[shape], plan, context.software);
     if (!items.length) continue;
     const material = shape === 'palm' ? leafy : solid;
-    group.add(yield* instancedOf(context, shapeGeometry(shape), material, items));
-    yield;
+    const base = context.tracker.track(shapeGeometry(shape));
+    for (const tile of tiles(items)) {
+      group.add(yield* instancedOf(context, sharing(base), material, tile));
+      yield;
+    }
   }
   group.add(yield* instancedOf(context, supertall(), solid, [landmark(DOWNTOWN.x, DOWNTOWN.z)]));
   yield;
