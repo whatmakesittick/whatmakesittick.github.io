@@ -1,5 +1,4 @@
 import { FORCE_M_PER_WEIGHT } from '../../../model/forces';
-import { TIP_POD } from '../../../model/layout';
 
 export const COLUMN_BASE: readonly [number, number, number] = [0, 0, 0];
 export const NEAR_SIDE_M = 0.78;
@@ -7,7 +6,7 @@ export const RING_HEIGHT_M = FORCE_M_PER_WEIGHT;
 export const PUSH_M_PER_WEIGHT = 2;
 export const PUSH_HIDE_TILT_DEG = { full: 82, gone: 88 } as const;
 export const PUSH_STATION_INDEX = 3;
-export const PUSH_CLEARANCE_M = TIP_POD.noseAhead + 0.12;
+export const PUSH_CLEARANCE_M = 1.15;
 
 export interface ArrowShape {
   readonly shaftHalf: number;

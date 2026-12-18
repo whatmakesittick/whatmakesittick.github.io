@@ -13,6 +13,7 @@ import {
   COMPONENT_SHAPE,
   DASH_M,
   NEAR_SIDE_M,
+  PUSH_CLEARANCE_M,
   NODE,
   PUSH_HIDE_TILT_DEG,
   PUSH_M_PER_WEIGHT,
@@ -175,7 +176,7 @@ export class ForceArrows {
       return;
     }
     const [hx, hy, hz] = disc.centre;
-    this.point.set(hx, hy, hz);
+    this.point.set(Math.max(hx, PUSH_CLEARANCE_M), hy, hz);
     this.direction.set(layout.direction[0], layout.direction[1], 0);
     this.push.place(this.point, this.direction, layout.length, layout.opacity);
     const smaller = Math.min(layout.up, layout.forward);
