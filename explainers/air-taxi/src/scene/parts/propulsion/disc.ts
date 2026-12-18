@@ -94,7 +94,7 @@ void main() {
   float rings = 1.0 + 0.12 * uBlur * (sin(r * 23.0) * 0.5 + sin(r * 53.0 + 1.7) * 0.3 + sin(r * 9.0 + 0.4) * 0.2);
   float rim = 1.0 - smoothstep(RADIUS - 0.05, RADIUS, r);
   float tipRing = smoothstep(RADIUS - 0.12, RADIUS - 0.06, r) * (1.0 - smoothstep(RADIUS - 0.03, RADIUS, r));
-  float density = uBlur * (0.18 + 0.12 * root + 0.48 * body + 0.22 * tail) + uSmear * 0.55 * tail;
+  float density = uBlur * (0.3 + 0.12 * root + 0.5 * body + 0.26 * tail) + uSmear * 0.55 * tail;
   float graze = 1.0 / max(facing, 0.12);
   float alpha = (1.0 - pow(1.0 - clamp(density * rings, 0.0, 0.9), min(graze, 4.0))) * rim;
   vec3 sunInPlane = uSun - dot(uSun, vAxis) * vAxis;

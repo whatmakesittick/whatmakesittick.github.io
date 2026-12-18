@@ -126,9 +126,9 @@ export const PRESETS: Record<PresetId, Preset> = {
   failure: {
     camera: 'failureTop',
     speed: REAL_TIME,
-    view: viewWith('cutaway'),
+    view: viewWith(),
     startAt: FAILURE_START_S,
-    labels: ['stoppedInboard', 'stoppedTail', 'motor', 'battery'],
+    labels: ['stoppedInboard', 'stoppedTail', 'propeller', 'motor', 'tailPod', 'battery'],
     highlight: [
       'stoppedInboard',
       'stoppedTail',
