@@ -7,153 +7,91 @@ import { THEME } from '../../../theme';
 export const STREAK_ROW = 0.05;
 export const PIECE_COUNT = SEGMENTS.length + 1;
 
+export interface Lamps {
+  readonly value: Vector4[];
+}
+export type LampLook = readonly [gain: number, wrap: number, shine: number, spec: number];
 export interface StreakUniforms {
-  readonly uStreak: { value: number };
-  readonly uPoolPhase: { value: number };
+  readonly uS: { value: number };
+  readonly uP: { value: number };
+}
+export type Pool = readonly [uniforms: StreakUniforms, period: number, glow: number, spot?: string];
+
+export interface Lit {
+  lamps?: Lamps;
+  look?: LampLook;
+  gloss?: string;
+  pool?: Pool;
+  pieces?: { value: Matrix4[] };
 }
 
-export interface PoolSpot {
-  readonly angle: number;
-  readonly width: number;
-}
+const TINT = { value: new Color(THEME.lampWarm) };
+const f = (value: number) => value.toFixed(3);
 
-function poolShape(spot: PoolSpot | undefined): string {
-  if (!spot) return '1.0';
-  const a = spot.angle.toFixed(3);
-  return `(0.2 + 0.8 * exp(-pow(abs(mod(vPoolAngle - ${a} + 3.14159, 6.28318) - 3.14159) / ${spot.width.toFixed(3)}, 2.0)))`;
-}
+export const pieceMatrices = () => ({
+  value: Array.from({ length: PIECE_COUNT }, () => new Matrix4()),
+});
 
-export function streaked(
+export function lit(
   material: MeshStandardMaterial,
-  uniforms: StreakUniforms,
   key: string,
-  period: number,
-  glow: number,
-  spot?: PoolSpot,
+  { lamps, look = [1, 0, 1, 0], gloss = '1.', pool, pieces }: Lit,
 ): MeshStandardMaterial {
-  return chainShaderPatch(material, `build-streak-${key}`, (shader) => {
-    Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = shader.vertexShader
-      .replace(
-        '#include <common>',
-        '#include <common>\nvarying float vPoolZ;\nvarying float vPoolAngle;',
-      )
-      .replace(
-        '#include <begin_vertex>',
-        `#include <begin_vertex>
-vec4 poolAt = vec4(transformed, 1.0);
-vPoolAngle = atan(-objectNormal.y, -objectNormal.x);
+  const code: Record<string, string> = {};
+  const add = (chunk: string, text: string) =>
+    (code[chunk] = `${code[chunk] ?? `#include <${chunk.slice(2)}>`}\n${text}`);
+  const uniforms: Record<string, unknown> = { uT: TINT };
+  if (pieces) {
+    uniforms.uM = pieces;
+    add('v:common', `attribute float piece;uniform mat4 uM[${PIECE_COUNT}];`);
+    add('v:beginnormal_vertex', 'mat4 pM=uM[int(piece+.5)];objectNormal=mat3(pM)*objectNormal;');
+    add('v:begin_vertex', 'transformed=(pM*vec4(transformed,1.)).xyz;');
+  }
+  if (pool) {
+    const [streak, period, glow, spot = '1.'] = pool;
+    Object.assign(uniforms, streak);
+    const varying = 'varying float vPZ;varying float vPA;';
+    add('v:common', varying);
+    add('f:common', `${varying}uniform float uS;uniform float uP;`);
+    add(
+      'v:begin_vertex',
+      `vec4 pA=vec4(transformed,1.);vPA=atan(-objectNormal.y,-objectNormal.x);
 #ifdef USE_INSTANCING
-  poolAt = instanceMatrix * poolAt;
+pA=instanceMatrix*pA;
 #endif
-vPoolZ = (modelMatrix * poolAt).z;`,
-      );
-    shader.fragmentShader = shader.fragmentShader
-      .replace(
-        '#include <common>',
-        '#include <common>\nvarying float vPoolZ;\nvarying float vPoolAngle;\nuniform float uStreak;\nuniform float uPoolPhase;',
-      )
-      .replace(
-        '#include <map_fragment>',
-        `#include <map_fragment>
-#ifdef USE_MAP
-  diffuseColor.rgb = mix(diffuseColor.rgb, diffuse * texture2D(map, vec2(vMapUv.x, ${STREAK_ROW})).rgb, uStreak);
-#endif`,
-      )
-      .replace(
-        '#include <emissivemap_fragment>',
-        `#include <emissivemap_fragment>
-float poolWave = 0.5 + 0.5 * cos(6.2831853 * (vPoolZ - uPoolPhase) / ${period.toFixed(1)});
-totalEmissiveRadiance += vec3(1.0, 0.72, 0.42) * diffuseColor.rgb * ${glow.toFixed(3)} * pow(poolWave, 6.0) * ${poolShape(spot)} * (1.0 - 0.6 * uStreak);`,
-      );
-  });
-}
-
-export interface LampUniforms {
-  readonly uLamps: { value: Vector4[] };
-}
-
-export interface LampLook {
-  readonly gain: number;
-  readonly wrap: number;
-  readonly shine: number;
-  readonly spec: number;
-  readonly gloss?: string;
-}
-
-function lampTerm(i: number, look: LampLook): string {
-  const f = (value: number) => value.toFixed(3);
-  return `{
-  vec3 toLamp = vLampAt${i} + vViewPosition;
-  float lampD = length(toLamp);
-  vec3 lampL = toLamp / lampD;
-  float lampFall = 1.0 / (1.0 + lampD * lampD / (uLamps[${i}].w * uLamps[${i}].w));
-  float lampLit = clamp((dot(normal, lampL) + ${f(look.wrap)}) / ${f(1 + look.wrap)}, 0.0, 1.0);
-  vec3 lampH = normalize(lampL + normalize(vViewPosition));
-  float lampSpec = pow(max(dot(normal, lampH), 0.0), ${f(look.shine)}) * ${f(look.spec)} * lampGloss;
-  totalEmissiveRadiance += uLampTint * lampFall * (diffuseColor.rgb * lampLit * ${f(look.gain)} + lampSpec);
-}`;
-}
-
-export function lampLit(
-  material: MeshStandardMaterial,
-  key: string,
-  uniforms: LampUniforms,
-  look: LampLook,
-): MeshStandardMaterial {
-  const count = uniforms.uLamps.value.length;
-  const ids = Array.from({ length: count }, (_, i) => i);
-  const varyings = ids.map((i) => `varying vec3 vLampAt${i};`).join('\n');
-  return chainShaderPatch(material, `build-lamp-${key}`, (shader) => {
-    shader.uniforms.uLamps = uniforms.uLamps;
-    shader.uniforms.uLampTint = { value: new Color(THEME.lampWarm) };
-    shader.vertexShader = shader.vertexShader
-      .replace(
-        '#include <common>',
-        `#include <common>\nuniform vec4 uLamps[${count}];\n${varyings}`,
-      )
-      .replace(
-        '#include <project_vertex>',
-        `#include <project_vertex>\n${ids.map((i) => `vLampAt${i} = (modelViewMatrix * vec4(uLamps[${i}].xyz, 1.0)).xyz;`).join('\n')}`,
-      );
-    shader.fragmentShader = shader.fragmentShader
-      .replace(
-        '#include <common>',
-        `#include <common>\nuniform vec3 uLampTint;\nuniform vec4 uLamps[${count}];\n${varyings}`,
-      )
-      .replace(
-        '#include <emissivemap_fragment>',
-        `#include <emissivemap_fragment>\nfloat lampGloss = ${look.gloss ?? '1.0'};\n${ids.map((i) => lampTerm(i, look)).join('\n')}`,
-      );
-  });
-}
-
-export interface PieceUniforms {
-  readonly uPieces: { value: Matrix4[] };
-}
-
-export function pieceMatrices(): PieceUniforms {
-  return { uPieces: { value: Array.from({ length: PIECE_COUNT }, () => new Matrix4()) } };
-}
-
-export function posed(
-  material: MeshStandardMaterial,
-  uniforms: PieceUniforms,
-): MeshStandardMaterial {
-  return chainShaderPatch(material, 'build-pieces', (shader) => {
+vPZ=(modelMatrix*pA).z;`,
+    );
+    add(
+      'f:map_fragment',
+      `diffuseColor.rgb=mix(diffuseColor.rgb,diffuse*texture2D(map,vec2(vMapUv.x,${STREAK_ROW})).rgb,uS);`,
+    );
+    add(
+      'f:emissivemap_fragment',
+      `totalEmissiveRadiance+=vec3(1.,.72,.42)*diffuseColor.rgb*${f(glow)}*pow(.5+.5*cos(6.2831853*(vPZ-uP)/${f(period)}),6.)*${spot}*(1.-.6*uS);`,
+    );
+  }
+  if (lamps) {
+    const n = lamps.value.length;
+    const [gain, wrap, shine, spec] = look;
+    uniforms.uL = lamps;
+    const head = `uniform vec4 uL[${n}];varying vec3 vL[${n}];`;
+    add('v:common', head);
+    add('f:common', `${head}uniform vec3 uT;`);
+    add(
+      'v:project_vertex',
+      `for(int i=0;i<${n};i++)vL[i]=(modelViewMatrix*vec4(uL[i].xyz,1.)).xyz;`,
+    );
+    add(
+      'f:emissivemap_fragment',
+      `for(int i=0;i<${n};i++){vec3 t=vL[i]+vViewPosition;float d=length(t);t/=d;
+totalEmissiveRadiance+=uT/(1.+d*d/(uL[i].w*uL[i].w))*(diffuseColor.rgb*clamp((dot(normal,t)+${f(wrap)})/${f(1 + wrap)},0.,1.)*${f(gain)}+pow(max(dot(normal,normalize(t+normalize(vViewPosition))),0.),${f(shine)})*${f(spec)}*(${gloss}));}`,
+    );
+  }
+  return chainShaderPatch(material, `build-${key}`, (shader) => {
     Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = shader.vertexShader
-      .replace(
-        '#include <common>',
-        `#include <common>\nattribute float piece;\nuniform mat4 uPieces[${PIECE_COUNT}];`,
-      )
-      .replace(
-        '#include <beginnormal_vertex>',
-        '#include <beginnormal_vertex>\nmat4 pieceM = uPieces[int(piece + 0.5)];\nobjectNormal = mat3(pieceM) * objectNormal;',
-      )
-      .replace(
-        '#include <begin_vertex>',
-        '#include <begin_vertex>\ntransformed = (pieceM * vec4(transformed, 1.0)).xyz;',
-      );
+    Object.entries(code).forEach(([chunk, text]) => {
+      const stage = chunk[0] === 'v' ? 'vertexShader' : 'fragmentShader';
+      shader[stage] = shader[stage].replace(`#include <${chunk.slice(2)}>`, text);
+    });
   });
 }
