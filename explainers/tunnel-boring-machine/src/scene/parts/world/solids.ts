@@ -1,7 +1,7 @@
 import { Path, Shape } from 'three';
 import type { CutId } from '../../../ids';
 import { CUT_RADIUS_M } from '../../../model/constants';
-import { CUT, WORLD_EXTENT } from '../../../model/layout';
+import { CUT, SHAFT, WORLD_EXTENT } from '../../../model/layout';
 import { Sheet, TOP, WATER } from './sheet';
 import type { Point3 } from './sheet';
 
@@ -167,14 +167,14 @@ export function waterSheet(cut: CutId, zs: readonly number[]): Sheet {
 }
 
 export function chunkCap(groundY: number): Shape {
-  const pit = 12;
+  const half = SHAFT.halfWidth;
   return new Shape()
     .moveTo(-W, DEEP)
     .lineTo(W, DEEP)
     .lineTo(W, groundY)
-    .lineTo(pit, groundY)
-    .lineTo(pit, FLOOR)
-    .lineTo(-pit, FLOOR)
-    .lineTo(-pit, groundY)
+    .lineTo(half, groundY)
+    .lineTo(half, SHAFT.floorY)
+    .lineTo(-half, SHAFT.floorY)
+    .lineTo(-half, groundY)
     .lineTo(-W, groundY);
 }

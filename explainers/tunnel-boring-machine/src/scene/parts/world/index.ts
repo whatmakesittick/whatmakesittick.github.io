@@ -5,14 +5,20 @@ import type { Steps } from '@core/scene/pacing';
 import { CUT_IDS } from '../../../ids';
 import type { AssemblyState, CutId, PartId, RunReading } from '../../../ids';
 import { RING } from '../../../model/constants';
-import { CUT, RIVER_SHAFT, SHAFT, SHAFT_GROUND_Y, WORLD_EXTENT } from '../../../model/layout';
+import {
+  CUT,
+  RIVER_SHAFT,
+  SHAFT,
+  SHAFT_AXIS_Y,
+  SHAFT_GROUND_Y,
+  WORLD_EXTENT,
+} from '../../../model/layout';
 import { SURFACE, surfaceAt } from '../../../model/route';
 import { travelAt } from '../../../model/timeline';
-import { SOIL_COLORS } from '../../../theme';
 import { instancedOf, materialOf, meshOf, namedGroup } from '../context';
 import type { PartContext, SceneUnit, ViewInfo } from '../context';
 import { placeWorld } from '../frame';
-import { WORLD_FINISH } from './finishes';
+import { GROUND_LOOK, SOIL_GRAIN, WORLD_FINISH } from './finishes';
 import {
   SHIP,
   placeTown,
@@ -22,10 +28,11 @@ import {
   townGeometry,
 } from './props';
 import type { Block } from './props';
-import { groundPatch, groundUniforms, noiseTexture } from './shader';
+import { groundPatch, groundUniforms } from './shader';
 import { bindSheet, lift } from './sheet';
 import type { Levels, Lifted } from './sheet';
 import { BORE, HOLLOW_X, chunkCap, groundSheet, samples, topSheet, waterSheet } from './solids';
+import { grainTexture, noiseTexture } from './textures';
 
 interface Layer {
   readonly lifted: Lifted;
@@ -35,14 +42,15 @@ interface Layer {
 const CUT_CODE: Readonly<Record<CutId, number>> = { none: 0, section: 1, face: 2 };
 const BLOCK = WORLD_EXTENT.ahead;
 const NO_HIDE = 1e6;
-const PIT_END = SHAFT.length + SHAFT.wallThickness;
-const CAP_GAP = 0.01;
+const CLIP = { z: SHAFT.length - 0.02, cap: SHAFT.length - 0.03, slack: 0.005, block: 2 } as const;
+const DIAGRAM = { near: 45, far: 120 } as const;
 const DRY_DROP = 1.5;
 const HOLLOW = { depth: 2, half: 3 } as const;
 const STREAK = { from: 3, to: 8, probe: 0.05 } as const;
 const MOVE_EPSILON = 0.01;
 const ANCHOR = { z: -24, share: 0.45, riverBack: 60, riverSide: -4 } as const;
 const NOISE_SEED = 11;
+const GRAIN_SEED = 5;
 
 function streakAt(phase: number): number {
   const speed =
@@ -77,6 +85,8 @@ function placeAnchors(ground: Object3D, river: Object3D, run: RunReading): void 
 export function* buildWorld(context: PartContext): Steps<SceneUnit> {
   const uniforms = groundUniforms();
   uniforms.uNoise.value = context.tracker.track(noiseTexture(NOISE_SEED));
+  yield;
+  uniforms.uGrain.value = context.tracker.track(grainTexture(GRAIN_SEED));
   const zs = samples();
   const index = new Map(zs.map((z, i) => [z, i]));
   const levels: Levels = {
@@ -86,6 +96,7 @@ export function* buildWorld(context: PartContext): Steps<SceneUnit> {
   };
   const material = {
     cut: groundPatch(materialOf(context, 'ground', WORLD_FINISH.cut), uniforms, 'CUT'),
+    cap: groundPatch(materialOf(context, 'ground', WORLD_FINISH.cap), uniforms, 'CAP'),
     surface: groundPatch(materialOf(context, 'ground', WORLD_FINISH.surface), uniforms, 'SURFACE'),
     water: groundPatch(materialOf(context, 'river', WORLD_FINISH.water), uniforms, 'WATER'),
     shaft: groundPatch(materialOf(context, 'ground', WORLD_FINISH.shaft), uniforms, 'RSHAFT'),
@@ -110,7 +121,8 @@ export function* buildWorld(context: PartContext): Steps<SceneUnit> {
     });
   }
   yield;
-  const cap = meshOf(context, new ShapeGeometry(chunkCap(SHAFT_GROUND_Y)), material.cut);
+  const cap = meshOf(context, new ShapeGeometry(chunkCap(SHAFT_GROUND_Y)), material.cap);
+  uniforms.uCap.value = cap.position;
   const groundWorld = namedGroup('groundWorld');
   const riverWorld = namedGroup('riverWorld');
   const riverShaft = meshOf(context, riverShaftGeometry(), material.shaft);
@@ -140,11 +152,26 @@ export function* buildWorld(context: PartContext): Steps<SceneUnit> {
   let townKey = '';
   let hidden = false;
 
-  const setHide = (hide: boolean, distance: number) => {
+  const placeBlocks = (run: RunReading, cut: CutId) => {
+    const key = `${cut}:${Math.round(run.travel)}:${hidden}`;
+    if (key === townKey) return;
+    townKey = key;
+    const clipZ = run.distance + CLIP.cap - CLIP.block;
+    placeTown(town, blocks, (block) => {
+      const z = block.z - run.travel;
+      if (cut === 'face' || (cut === 'section' && block.x > 0)) return false;
+      if (hidden && z + block.reach > clipZ) return false;
+      return Math.abs(z) + block.reach < BLOCK;
+    });
+  };
+
+  const setHide = (hide: boolean, run: RunReading, cut: CutId) => {
     hidden = hide;
-    uniforms.uRun.value.w = hide ? distance + PIT_END : NO_HIDE;
+    const capZ = run.distance + CLIP.cap;
+    uniforms.uRun.value.w = hide ? capZ + CLIP.slack : NO_HIDE;
     cap.visible = hide;
-    cap.position.z = distance + PIT_END - CAP_GAP;
+    cap.position.set(0, SHAFT_AXIS_Y - run.axisY, capZ);
+    placeBlocks(run, cut);
   };
 
   context.invalidate();
@@ -157,7 +184,8 @@ export function* buildWorld(context: PartContext): Steps<SceneUnit> {
       root.visible = state.view.ground;
       uniforms.uOff.value.set(0, run.axisY, run.travel);
       uniforms.uRun.value.set(run.distance, state.phase, streakAt(state.phase), NO_HIDE);
-      uniforms.uSoil.value.set(SOIL_COLORS[state.soil]);
+      uniforms.uSoil.value.set(GROUND_LOOK.soil[state.soil]);
+      uniforms.uLook.value.y = SOIL_GRAIN[state.soil];
       CUT_IDS.forEach((id) => layers[id].forEach(({ mesh }) => (mesh.visible = id === cut)));
       const moved = Math.abs(run.distance - lifted.distance) > MOVE_EPSILON;
       if (moved || lifted.inflow !== run.response.inflow || lifted.cut !== cut) {
@@ -167,7 +195,7 @@ export function* buildWorld(context: PartContext): Steps<SceneUnit> {
       }
       const bed = surfaceAt(run.distance - HOLLOW_X).groundY - run.axisY;
       uniforms.uFace.value.set(run.response.inflow, run.response.blowout, bed, CUT_CODE[cut]);
-      setHide(hidden && cut === 'none', run.distance);
+      setHide(hidden && cut === 'none', run, cut);
       placeWorld(groundWorld, run);
       placeWorld(riverWorld, run);
       riverShaft.visible =
@@ -175,22 +203,15 @@ export function* buildWorld(context: PartContext): Steps<SceneUnit> {
       const shipZ = SHIP.z - run.travel;
       ship.visible =
         Math.abs(shipZ) < BLOCK - SHIP.half && !(cut === 'face' && shipZ + SHIP.half > CUT.faceZ);
-      const key = `${cut}:${Math.round(run.travel)}`;
-      if (key !== townKey) {
-        townKey = key;
-        placeTown(town, blocks, (block) => {
-          const z = block.z - run.travel;
-          if (cut === 'face' || (cut === 'section' && block.x > 0)) return false;
-          return Math.abs(z) + block.reach < BLOCK;
-        });
-      }
       placeAnchors(groundAnchor, riverAnchor, run);
     },
     update(_delta: number, view: ViewInfo) {
-      if (!current || current.cut !== 'none') return false;
+      uniforms.uLook.value.x = smoothstep(view.cameraDistance, DIAGRAM.near, DIAGRAM.far);
+      if (!current) return false;
+      const { run, cut } = current;
       root.worldToLocal(camera.copy(view.camera));
-      const beyond = camera.z > current.run.distance + PIT_END && camera.y < SHAFT_GROUND_Y;
-      setHide(beyond, current.run.distance);
+      const beyond = cut === 'none' && camera.z > run.distance + CLIP.z;
+      if (beyond !== hidden) setHide(beyond, run, cut);
       return false;
     },
   };
