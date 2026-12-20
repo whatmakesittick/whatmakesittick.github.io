@@ -2,11 +2,9 @@ import { clamp, toRadians } from '@core/math';
 import { SIDE_IDS } from '../../ids';
 import type { GaitId, Pose, RootTransform } from '../../ids';
 import { ANKLE_HEIGHT } from '../layout';
-import { FIT_KEYS } from '../phases';
 import { JOINT_SPECS, restPose } from '../skeleton';
-import { carryingArm, hangingArm, leftArm } from './arms';
+import { walkingArms } from './arms';
 import { footAt } from './feet';
-import { fingerJoints } from './fingers';
 import type { JointAngles } from './legs';
 import { legJoints } from './legs';
 import { SHIN_M, THIGH_M } from './limbs';
@@ -74,11 +72,6 @@ export function bodyAt(seconds: number, gait: GaitId, kneeBend: number | null): 
   return kneeBend === null ? walkingBody(seconds, gait) : bentBody(seconds, kneeBend);
 }
 
-function rightArm(seconds: number, legs: JointAngles): JointAngles {
-  if (seconds < FIT_KEYS.reachStart) return carryingArm(seconds, legs.rightHipPitch ?? 0);
-  return hangingArm('right');
-}
-
 export function basePose(seconds: number, gait: GaitId, kneeBend: number | null): Pose {
   const { root, legs } = bodyAt(seconds, gait, kneeBend);
   return {
@@ -86,9 +79,7 @@ export function basePose(seconds: number, gait: GaitId, kneeBend: number | null)
     joints: {
       ...restPose().joints,
       ...legs,
-      ...leftArm(seconds, legs.leftHipPitch ?? 0),
-      ...rightArm(seconds, legs),
-      ...fingerJoints(seconds),
+      ...walkingArms(seconds, legs),
       neckPitch: WALK_NECK_PITCH_RAD,
     },
   };

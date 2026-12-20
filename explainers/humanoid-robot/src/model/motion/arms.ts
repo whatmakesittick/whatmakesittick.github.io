@@ -3,6 +3,7 @@ import { clamp, smoothstep, toRadians } from '@core/math';
 import { solveTwoBone } from '@core/rig/ik';
 import type { Point, Quat, SkeletonTransforms } from '../../ids';
 import { FIT_KEYS, HEEL_STRIKES, STEP_SECONDS } from '../phases';
+import { fingerJoints } from './fingers';
 import type { JointAngles } from './legs';
 import { FOREARM_M, UPPER_ARM_M, X_AXIS, Y_AXIS, Z_AXIS, jointAngle, jointRotation } from './limbs';
 
@@ -120,4 +121,17 @@ export function reachingArm(skeleton: SkeletonTransforms, target: HandTarget): J
   wrist.set(...target.position);
   solveTwoBone(shoulder, wrist, UPPER_ARM_M, FOREARM_M, pole.set(...target.pole), elbow);
   return { ...upperArmAngles(), ...elbowAngles(), ...wristAngles(target.quaternion) };
+}
+
+function rightArm(seconds: number, legs: JointAngles): JointAngles {
+  if (seconds < FIT_KEYS.reachStart) return carryingArm(seconds, legs.rightHipPitch ?? 0);
+  return hangingArm('right');
+}
+
+export function walkingArms(seconds: number, legs: JointAngles): JointAngles {
+  return {
+    ...leftArm(seconds, legs.leftHipPitch ?? 0),
+    ...rightArm(seconds, legs),
+    ...fingerJoints(seconds),
+  };
 }
