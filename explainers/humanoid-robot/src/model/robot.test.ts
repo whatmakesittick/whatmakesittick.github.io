@@ -58,13 +58,10 @@ function droppedPlace(reading: RobotReading): boolean {
 
 describe('robotAt', () => {
   it('gives finite numbers everywhere for every choice', () => {
-    everyChoice().forEach((choices) =>
-      seconds().forEach((at) =>
-        numbersIn(robotAt(at, choices)).forEach((value) =>
-          expect(Number.isFinite(value)).toBe(true),
-        ),
-      ),
+    const broken = everyChoice().flatMap((choices) =>
+      seconds().filter((at) => !numbersIn(robotAt(at, choices)).every(Number.isFinite)),
     );
+    expect(broken).toEqual([]);
   });
 
   it('echoes the clock seconds, the phase and the motion choices without the grip', () => {
