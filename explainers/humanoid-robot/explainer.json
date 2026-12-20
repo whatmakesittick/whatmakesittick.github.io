@@ -1,0 +1,13 @@
+{
+  "slug": "humanoid-robot",
+  "tags": ["mechanics", "computing", "physics"],
+  "topic": "humanoid robot",
+  "cover": "cover.webp",
+  "entry": "src/index.ts",
+  "chapters": "chapters.html",
+  "locales": ["en", "zh", "es", "uk", "pt", "fr", "de", "ja"],
+  "social": {
+    "image": "social/og-image.png",
+    "alt": "A white humanoid robot fitting a knee actuator into an unfinished robot at the end of an assembly line at night"
+  }
+}
