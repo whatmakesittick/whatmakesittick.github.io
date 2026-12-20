@@ -130,7 +130,6 @@
     "kilonewtons": "{{value}}千牛",
     "newtons": "{{value}}牛",
     "percent": "{{value}}%",
-    "centimetres": "{{value}}厘米",
     "turns": "{{value}}圈",
     "gripValue": "{{grip}}牛，低于{{limit}}牛就会滑脱",
     "emptyHand": "手里没有零件",

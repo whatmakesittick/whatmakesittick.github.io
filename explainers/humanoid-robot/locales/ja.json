@@ -130,7 +130,6 @@
     "kilonewtons": "{{value}}kN",
     "newtons": "{{value}}N",
     "percent": "{{value}}%",
-    "centimetres": "{{value}}cm",
     "turns": "{{value}}回転",
     "gripValue": "{{grip}}N、{{limit}}N未満だと滑る",
     "emptyHand": "何も持っていない",

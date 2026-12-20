@@ -130,7 +130,6 @@
     "kilonewtons": "{{value}} кН",
     "newtons": "{{value}} Н",
     "percent": "{{value}} %",
-    "centimetres": "{{value}} см",
     "turns": "{{value}} об.",
     "gripValue": "{{grip}} Н, вислизає, якщо менше {{limit}} Н",
     "emptyHand": "рука порожня",

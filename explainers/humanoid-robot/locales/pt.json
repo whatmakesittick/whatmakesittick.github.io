@@ -130,7 +130,6 @@
     "kilonewtons": "{{value}} kN",
     "newtons": "{{value}} N",
     "percent": "{{value}}%",
-    "centimetres": "{{value}} cm",
     "turns": "{{value}}",
     "gripValue": "{{grip}} N, escorrega abaixo de {{limit}} N",
     "emptyHand": "nada na mão",

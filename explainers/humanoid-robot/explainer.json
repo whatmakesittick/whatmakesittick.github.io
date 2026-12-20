@@ -8,6 +8,6 @@
   "locales": ["en", "zh", "es", "uk", "pt", "fr", "de", "ja"],
   "social": {
     "image": "social/og-image.png",
-    "alt": "A white humanoid robot fitting a knee actuator into an unfinished robot at the end of an assembly line at night"
+    "alt": "A white humanoid robot with black joints walking through a dark assembly hall with a knee actuator in its right hand, its shell fading to show the coloured actuators inside, beside the title How a humanoid robot works"
   }
 }
