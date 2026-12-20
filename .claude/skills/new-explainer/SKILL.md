@@ -5,13 +5,15 @@ description: Build a new explainer end to end - a sourced facts sheet, a shared 
 
 # New explainer
 
+The goal of an explainer is to show something that is hard to see or to understand in real life, because it sits inside a machine, happens too fast, is too small or too big, or stays hidden. The 3D model is there to make that complicated thing clear. Each chapter explains how one thing works, so the reader learns something new. The chapters form one story about the subject doing its real work, not a staged demo, and rest on a few sourced facts. The scene may show what no camera has filmed rather than copy a known video, as long as the facts are sourced and the copy says which parts are the page's own.
+
 One session coordinates; agents do the work in the background. Each step names the prompt file to send; the coordinator fills in the slug, the subject, the paths and anything the earlier steps decided. Every prompt starts with `prompts/common.md`. Read `prompts/` and `templates/` from this folder, never a package or `ARCHITECTURE.md` yourself: the agents read those.
 
 Rules for the coordinator: read only the "Corrections" and "Safe numbers" sections of the facts sheet; review screenshots as one contact sheet per device, opened once; keep every agent's report under 30 lines; stop every agent when its work is done and check `ListAgents` before the final message; stale worktrees from an earlier build are the user's to remove.
 
 ## Steps
 
-1. **Pitch.** Agree the subject with the user in one paragraph: the angle, what the timeline measures and its phases, six chapters, the widgets and dock choices, the tags from `src/core/manifest.ts`, the topic (a short English noun phrase for `explainer.json`), the main design risk.
+1. **Pitch.** Agree the subject with the user in one paragraph that meets the goal above: the angle, what the timeline measures and its phases, six chapters, the widgets and dock choices, the tags from `src/core/manifest.ts`, the topic (a short English noun phrase for `explainer.json`), the main design risk.
 2. **Facts.** Spawn a research agent with `prompts/researcher.md`; it fills `templates/facts.md` in the session scratchpad. Fold its corrections into the pitch.
 3. **Spec and frozen files.** Spawn a Plan agent with `prompts/plan.md`; it drafts the spec from `templates/spec.md` next to the facts sheet. Review the spec, then let the same agent write and commit the frozen files with their tests on `feat/<slug>`.
 4. **Build.** Create `../wt-<slug>-scene` and `../wt-<slug>-copy` from `feat/<slug>` (`git worktree add`, then `npm ci` in each), add `explainers/<slug>/chapters.html` and `explainers/<slug>/locales/` to `.git/info/exclude`, then spawn in parallel the modeller (`prompts/modeller.md`, scene worktree), the builder (`prompts/builder.md`, main checkout) and the writer (`prompts/writer.md`, copy worktree). Within the first hour check the modeller's handedness screenshots against the real thing and the builder's phone contact sheet of the six views. When a frozen file must change, change it yourself, commit, and tell the agents.
