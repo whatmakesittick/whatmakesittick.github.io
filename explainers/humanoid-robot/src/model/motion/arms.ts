@@ -1,5 +1,5 @@
 import { Euler, Quaternion, Vector3 } from 'three';
-import { clamp, smoothstep, toRadians } from '@core/math';
+import { clamp, lerp, smoothstep, toRadians } from '@core/math';
 import { solveTwoBone } from '@core/rig/ik';
 import type { Point, Quat, SkeletonTransforms } from '../../ids';
 import { FIT_KEYS, HEEL_STRIKES, STEP_SECONDS } from '../phases';
@@ -11,6 +11,7 @@ export interface HandTarget {
   readonly position: Point;
   readonly quaternion: Quat;
   readonly pole: Point;
+  readonly release?: number;
 }
 
 const ARM_SWING_SHARE = 0.35;
@@ -19,17 +20,25 @@ const WALK_ELBOW_RAD = toRadians(15);
 const WALK_ELBOW_SWING_RAD = toRadians(8);
 const CARRY_ELBOW_RAD = toRadians(20);
 const CARRY_ROLL_RAD = toRadians(8);
+const READY_ELBOW_RAD = toRadians(52);
+const READY_PITCH_RAD = toRadians(4);
+const READY_TILT_RAD = toRadians(28);
+const LOWERED_PITCH_RAD = toRadians(12);
+const LOWERED_ROLL_RAD = toRadians(8);
+const LOWERED_ELBOW_RAD = toRadians(35);
 const HANGING_ELBOW_RAD = toRadians(10);
 const HANGING_ROLL_RAD = toRadians(5);
 const STRIDE_SECONDS = 2 * STEP_SECONDS;
 const LAST_STRIKE_SECONDS = HEEL_STRIKES[HEEL_STRIKES.length - 1].lands;
 const STRAIGHT_ARM_RAD = 1e-3;
 const WRIST_ORDER = 'YZX';
+const HALF = 0.5;
 
 const chestTurn = new Quaternion();
 const upperTurn = new Quaternion();
 const forearmTurn = new Quaternion();
 const turn = new Quaternion();
+const wanted = new Quaternion();
 const shoulder = new Vector3();
 const wrist = new Vector3();
 const elbow = new Vector3();
@@ -40,6 +49,15 @@ const euler = new Euler();
 
 function walkShare(seconds: number): number {
   return 1 - smoothstep(seconds, LAST_STRIKE_SECONDS, FIT_KEYS.settleStart);
+}
+
+function readyShare(seconds: number): number {
+  return smoothstep(seconds, FIT_KEYS.settleStart, FIT_KEYS.reachStart);
+}
+
+export function carryTurn(seconds: number): Quat {
+  const half = -HALF * READY_TILT_RAD * readyShare(seconds);
+  return [Math.sin(half), 0, 0, Math.cos(half)];
 }
 
 export function hangingArm(side: 'right' | 'left'): JointAngles {
@@ -67,13 +85,13 @@ export function leftArm(seconds: number, leftHipPitch: number): JointAngles {
 }
 
 export function carryingArm(seconds: number, rightHipPitch: number): JointAngles {
-  const pitch = -CARRY_SWING_SHARE * rightHipPitch * walkShare(seconds);
+  const ready = readyShare(seconds);
   return {
     ...hangingArm('right'),
-    rightShoulderPitch: pitch,
+    rightShoulderPitch:
+      -CARRY_SWING_SHARE * rightHipPitch * walkShare(seconds) + READY_PITCH_RAD * ready,
     rightShoulderRoll: CARRY_ROLL_RAD,
-    rightElbowPitch: CARRY_ELBOW_RAD,
-    rightWristYaw: -(CARRY_ELBOW_RAD + pitch),
+    rightElbowPitch: CARRY_ELBOW_RAD + (READY_ELBOW_RAD - CARRY_ELBOW_RAD) * ready,
   };
 }
 
@@ -102,15 +120,15 @@ function elbowAngles(): JointAngles {
   return { rightShoulderYaw: jointAngle('rightShoulderYaw', yaw), rightElbowPitch: bend };
 }
 
-function wristAngles(hand: Quat): JointAngles {
+function wristAngles(hand: Quat, release = 0): JointAngles {
   turn
     .copy(forearmTurn)
     .invert()
-    .multiply(new Quaternion(...hand));
+    .multiply(wanted.set(...hand));
   euler.setFromQuaternion(turn, WRIST_ORDER);
   return {
     rightWristRoll: jointAngle('rightWristRoll', euler.y),
-    rightWristPitch: jointAngle('rightWristPitch', euler.z),
+    rightWristPitch: jointAngle('rightWristPitch', euler.z) - release,
     rightWristYaw: jointAngle('rightWristYaw', euler.x),
   };
 }
@@ -120,12 +138,31 @@ export function reachingArm(skeleton: SkeletonTransforms, target: HandTarget): J
   shoulder.set(...skeleton.rightUpperArm.position);
   wrist.set(...target.position);
   solveTwoBone(shoulder, wrist, UPPER_ARM_M, FOREARM_M, pole.set(...target.pole), elbow);
-  return { ...upperArmAngles(), ...elbowAngles(), ...wristAngles(target.quaternion) };
+  return {
+    ...upperArmAngles(),
+    ...elbowAngles(),
+    ...wristAngles(target.quaternion, target.release),
+  };
+}
+
+export function carriedWrist(seconds: number, skeleton: SkeletonTransforms): JointAngles {
+  forearmTurn.set(...skeleton.rightForearm.quaternion);
+  return wristAngles(carryTurn(seconds));
+}
+
+export function loweredArm(seconds: number): JointAngles {
+  const share = smoothstep(seconds, FIT_KEYS.withdrawn, FIT_KEYS.risen);
+  return {
+    ...hangingArm('right'),
+    rightShoulderPitch: lerp(LOWERED_PITCH_RAD, 0, share),
+    rightShoulderRoll: lerp(LOWERED_ROLL_RAD, HANGING_ROLL_RAD, share),
+    rightElbowPitch: lerp(LOWERED_ELBOW_RAD, HANGING_ELBOW_RAD, share),
+  };
 }
 
 function rightArm(seconds: number, legs: JointAngles): JointAngles {
   if (seconds < FIT_KEYS.reachStart) return carryingArm(seconds, legs.rightHipPitch ?? 0);
-  return hangingArm('right');
+  return seconds < FIT_KEYS.withdrawn ? hangingArm('right') : loweredArm(seconds);
 }
 
 export function walkingArms(seconds: number, legs: JointAngles): JointAngles {

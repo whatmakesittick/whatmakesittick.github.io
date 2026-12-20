@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { toRadians } from '@core/math';
 import type { Point, Pose } from '../../ids';
 import { forwardKinematics, restPose } from '../skeleton';
-import { carryingArm, hangingArm, leftArm, reachingArm } from './arms';
+import { carryingArm, hangingArm, leftArm, loweredArm, reachingArm } from './arms';
+import { FIT_KEYS } from '../phases';
 
 const MICRON = 1e-6;
 const CROUCH: Pose = {
@@ -60,6 +61,17 @@ describe('arms', () => {
     Object.entries(hangingArm('left')).forEach(([id, angle]) =>
       expect(left[id as keyof typeof left]).toBeCloseTo(angle ?? 0, 9),
     );
-    expect(carryingArm(AFTER_WALK_SECONDS, HIP_PITCH).rightShoulderPitch).toBeCloseTo(0, 9);
+    const right = loweredArm(FIT_KEYS.risen);
+    Object.entries(hangingArm('right')).forEach(([id, angle]) =>
+      expect(right[id as keyof typeof right]).toBeCloseTo(angle ?? 0, 9),
+    );
+  });
+
+  it('brings the part up ready while it settles', () => {
+    const walking = carryingArm(FIT_KEYS.settleStart, 0);
+    const ready = carryingArm(FIT_KEYS.reachStart, 0);
+    expect(ready.rightElbowPitch ?? 0).toBeGreaterThan(
+      (walking.rightElbowPitch ?? 0) + toRadians(20),
+    );
   });
 });
