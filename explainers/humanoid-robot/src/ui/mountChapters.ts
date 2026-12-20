@@ -5,8 +5,7 @@ import type { Disposer } from '@core/ui/disposers';
 import { mountLiveReadouts } from '@core/ui/liveReadouts';
 import { mountRangeWidget } from '@core/ui/rangeWidget';
 import { watch } from '@core/ui/subscribe';
-import type { RobotReading } from '../ids';
-import { KNEE_BEND_RANGE, liveReading } from '../state';
+import { KNEE_BEND_RANGE } from '../state';
 import type { HumanoidRobotStore, HumanoidRobotStoreState } from '../state';
 import { chapterElement } from './chapters';
 import {
@@ -18,13 +17,9 @@ import {
   formatTurns,
 } from './format';
 import { feetDown, kneeDegrees, turnsFromFitted } from './reading';
-import { gripTone, needText, squeezeText } from './readouts';
+import { gripTone, needText, robot, squeezeText } from './readouts';
 
 const TONE_PROPERTY = '--tone';
-
-function robot(state: HumanoidRobotStoreState): RobotReading {
-  return liveReading(state);
-}
 
 function showTone(element: HTMLElement, tone: string): void {
   if (element.style.getPropertyValue(TONE_PROPERTY) !== tone) {

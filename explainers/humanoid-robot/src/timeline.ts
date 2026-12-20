@@ -6,11 +6,11 @@ import type { MomentId } from './ids';
 import { CYCLE_SECONDS, MOMENTS, PHASES, phaseAt } from './model/phases';
 import { SPEED_RANGE, rate } from './model/playback';
 import { phaseTone } from './theme';
+import { CLOCK_DIGITS } from './ui/format';
 
 const SCRUBBER_STEP_S = 0.1;
 const FINE_STEP_S = 0.5;
 const COARSE_STEP_S = 2;
-const CLOCK_DIGITS = 1;
 const MOMENT_TOLERANCE_S = 0.05;
 
 function formatClock(phase: number): string {

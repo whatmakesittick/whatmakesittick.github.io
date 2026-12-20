@@ -9,7 +9,7 @@ import type { BalanceReading, RobotReading, Side } from '../ids';
 import { liveReading } from '../state';
 import type { HumanoidRobotStore, HumanoidRobotStoreState } from '../state';
 import { THEME } from '../theme';
-import { percentOf } from './format';
+import { PERCENT, percentOf } from './format';
 import { SOLE_PATH, TOE_PATH, footPlan, markPoint, planViewBox } from './footPlan';
 import type { FootSpot } from './footPlan';
 
@@ -20,7 +20,6 @@ interface FootMarks {
   readonly pressure: SVGCircleElement;
 }
 
-const PERCENT = 100;
 const SHARE_OPACITY = 0.85;
 const OPACITY_PRECISION = 100;
 const PRESSURE_RADIUS = 4;

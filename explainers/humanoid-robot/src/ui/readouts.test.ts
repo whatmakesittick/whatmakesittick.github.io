@@ -15,6 +15,7 @@ const SHORT_ROWS = ['clock', 'knee', 'kneePush', 'weight'];
 const SLIPPING_S = 11.4;
 const NEWTONS_PER_KILONEWTON = 1000;
 const PERCENT = 100;
+const WORDS_READOUT = 'part';
 const RIGHT_CHOICES = { fit: 'clean', gait: 'gen2', grip: 'right', kneeBend: null } as const;
 
 function stateAt(
@@ -47,9 +48,9 @@ describe('humanoid robot gauge', () => {
       'grip',
       'part',
     ]);
-    ROBOT_READOUTS.forEach(({ labelKey, numeric }) => {
+    ROBOT_READOUTS.forEach(({ id, labelKey, numeric }) => {
       expect(typeof t(labelKey)).toBe('string');
-      expect(numeric).toBe(true);
+      expect(numeric).toBe(id !== WORDS_READOUT);
     });
   });
 

@@ -4,10 +4,10 @@ import type { PartPlace } from '../ids';
 
 export type FeetDown = 'left' | 'right' | 'both';
 
-const PERCENT = 100;
+export const PERCENT = 100;
 const CENTIMETRES_PER_METRE = 100;
 const NEWTONS_PER_KILONEWTON = 1000;
-const CLOCK_DIGITS = 1;
+export const CLOCK_DIGITS = 1;
 const KILONEWTON_DIGITS = 1;
 const TURN_DIGITS = 1;
 

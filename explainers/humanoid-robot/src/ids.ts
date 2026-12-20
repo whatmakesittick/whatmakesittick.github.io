@@ -95,8 +95,6 @@ export type MomentId = (typeof MOMENT_IDS)[number];
 
 export const CHAPTER_PRESET_IDS = ['body', 'knee', 'walk', 'forearm', 'fit', 'real'] as const;
 
-export type ChapterPresetId = (typeof CHAPTER_PRESET_IDS)[number];
-
 export const PRESET_IDS = [
   ...CHAPTER_PRESET_IDS,
   'walkerView',

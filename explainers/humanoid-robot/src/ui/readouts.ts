@@ -60,7 +60,7 @@ export function partText({ fit }: RobotReading): string {
   return formatPlace(fit.place);
 }
 
-function robot(state: ReadoutState): RobotReading {
+export function robot(state: ReadoutState): RobotReading {
   return liveReading(state);
 }
 
@@ -100,7 +100,7 @@ export const ROBOT_READOUTS: readonly Readout<ReadoutState>[] = [
   {
     id: 'part',
     labelKey: 'readouts.part',
-    numeric: true,
+    numeric: false,
     value: (state) => partText(robot(state)),
   },
 ];
