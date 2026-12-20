@@ -1,0 +1,286 @@
+{
+  "meta": {
+    "title": "Comment fonctionne un robot humanoïde",
+    "eyebrow": "Tesla Optimus",
+    "tagline": "Un robot terminé apporte la dernière pièce à un robot inachevé et la monte. Suivez-le pour voir comment des vis et des câbles font le travail des muscles, et comment un réseau de neurones entraîné leur dit quoi faire.",
+    "description": "Le robot humanoïde Optimus de Tesla en 3D : des vis au lieu de muscles, une chute rattrapée à chaque pas, des doigts à câbles, et comment il apprend.",
+    "summary": "Dans une scène de notre invention, un Optimus apporte un actionneur de genou de rechange à un robot inachevé et le met en place. Vous y découvrirez ses actionneurs, son équilibre, ses mains et sa façon d’apprendre, puis ce que Tesla a réellement montré.",
+    "socialAlt": "Un robot humanoïde blanc aux articulations noires traverse un hall d’assemblage sombre, un actionneur de genou dans la main droite ; sa coque s’efface et laisse voir les actionneurs colorés à l’intérieur. À côté, le titre « Comment fonctionne un robot humanoïde »"
+  },
+  "stage": {
+    "label": "Modèle interactif de robot humanoïde",
+    "gauge": "Le robot en direct"
+  },
+  "timeline": {
+    "label": "Temps de la scène",
+    "phases": "Aller à une étape de la scène",
+    "speed": "Vitesse de lecture",
+    "value": "{{clock}}",
+    "clock": "{{seconds}} s",
+    "during": "{{clock}}, {{phase}}",
+    "speedValue": "×{{factor}}",
+    "speedDescribe": "{{factor}} fois la vitesse réelle",
+    "phase": {
+      "walk": "Marche",
+      "settle": "Arrêt",
+      "reach": "Approche",
+      "seat": "Montage",
+      "release": "Relâchement",
+      "stepBack": "Recul",
+      "wake": "Réveil"
+    },
+    "jump": {
+      "walk": "Aller à la marche",
+      "settle": "Aller à l’arrêt",
+      "reach": "Aller à l’approche",
+      "seat": "Aller au montage",
+      "release": "Aller au relâchement",
+      "stepBack": "Aller au recul",
+      "wake": "Aller au réveil"
+    },
+    "detail": {
+      "walk": "le robot terminé fait quatorze pas, l’actionneur de genou dans la main droite",
+      "settle": "il s’arrête devant le bâti et fléchit légèrement les jambes",
+      "reach": "le bras soulève l’actionneur et le redresse face au logement vide",
+      "seat": "le haut de la pièce s’enfile sur son axe, puis le bout de la tige sur le quadrilatère du genou",
+      "release": "les doigts s’ouvrent et la main se retire",
+      "stepBack": "il se redresse, recule et tourne la tête pour regarder",
+      "wake": "le nouveau robot plie le genou, relève la tête et allume le bandeau lumineux de sa visière"
+    },
+    "moment": {
+      "firstStep": "Premier pas",
+      "lastStep": "Dernier pas",
+      "crouched": "Jambes fléchies",
+      "upperSeated": "Haut enfilé sur l’axe",
+      "rodSeated": "Tige sur le quadrilatère",
+      "kneeFlex": "Flexion du genou",
+      "awake": "Bandeau allumé"
+    }
+  },
+  "controls": {
+    "label": "Commandes du modèle",
+    "fit": "Montage",
+    "fitOptions": {
+      "clean": "Du premier coup",
+      "miss": "Un raté"
+    },
+    "gaitOptions": {
+      "gen2": "Du talon aux orteils",
+      "flat": "Pieds à plat"
+    },
+    "gripOptions": {
+      "light": "Trop faible",
+      "right": "Juste assez"
+    },
+    "framingOptions": {
+      "walker": "Suivre le robot",
+      "open": "Robot ouvert",
+      "side": "De profil",
+      "sole": "Sous les pieds",
+      "bay": "Logement du genou",
+      "eye": "Vue subjective"
+    },
+    "focusOptions": {
+      "all": "Les six types",
+      "rotary": "Rotatifs",
+      "linear": "Linéaires"
+    },
+    "groups": {
+      "moment": "Aller à un moment",
+      "framing": "Point de vue",
+      "focus": "Famille d’actionneurs",
+      "gait": "Marche",
+      "grip": "Serrage",
+      "fit": "Montage"
+    },
+    "views": {
+      "shell": {
+        "name": "Coque",
+        "short": "Coque",
+        "hint": "Afficher la coque blanche par-dessus les actionneurs (S)"
+      },
+      "forces": {
+        "name": "Forces",
+        "short": "Forces",
+        "hint": "Afficher la poussée du sol et les points d’équilibre (F)"
+      },
+      "cables": {
+        "name": "Câbles",
+        "short": "Câbles",
+        "hint": "Afficher les câbles qui tirent les doigts (C)"
+      },
+      "labels": {
+        "name": "Étiquettes",
+        "short": "Étiquettes",
+        "hint": "Afficher le nom des pièces (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Temps depuis le premier pas",
+    "knee": "Flexion du genou droit",
+    "kneePush": "Poussée estimée de l’actionneur du genou droit",
+    "weight": "Poids sur le pied gauche",
+    "grip": "Serrage de la pièce",
+    "part": "Actionneur de rechange"
+  },
+  "units": {
+    "seconds": "{{value}} s",
+    "degrees": "{{value}}°",
+    "kilonewtons": "{{value}} kN",
+    "newtons": "{{value}} N",
+    "percent": "{{value}} %",
+    "centimetres": "{{value}} cm",
+    "turns": "{{value}}",
+    "gripValue": "{{grip}} N, seuil de glissement {{limit}} N",
+    "emptyHand": "main vide",
+    "place": {
+      "hand": "dans la main",
+      "path": "en cours de montage",
+      "fitted": "monté",
+      "falling": "en train de tomber",
+      "floor": "au sol"
+    },
+    "feetLeft": "le pied gauche",
+    "feetRight": "le pied droit",
+    "feetBoth": "les deux pieds",
+    "leadAhead": "{{value}} cm devant",
+    "leadBehind": "{{value}} cm derrière",
+    "leadAbove": "juste au-dessus"
+  },
+  "gauge": {
+    "footMap": "Les pieds vus de dessus",
+    "footMapLabel": "Les pieds vus de dessus : {{left}} % du poids sur le pied gauche, {{right}} % sur le droit"
+  },
+  "chapters": {
+    "body": {
+      "muscles": "Muscles de votre corps",
+      "musclesValue": "environ 600",
+      "motors": "Actionneurs dans le corps du robot Tesla de 2022",
+      "motorsValue": "28, un par articulation",
+      "designs": "Types d’actionneurs",
+      "designsValue": "3 rotatifs, 3 linéaires"
+    },
+    "knee": {
+      "bend": "Flexion des genoux",
+      "estimate": "Une expérience sur le modèle. Les poussées sont nos propres estimations, à partir d’un pas de 5 mm et de notre lecture du schéma du genou publié par Tesla.",
+      "turns": "Nombre de tours de la vis à rouleaux",
+      "linkPush": "Poussée avec le quadrilatère du genou",
+      "leverPush": "Poussée avec un simple levier",
+      "rating": "Actionneur linéaire le plus fort de Tesla, 2022",
+      "ratingValue": "8 000 N pour 2,2 kg",
+      "piano": "Suspendu à un actionneur linéaire Tesla",
+      "pianoValue": "un piano à queue de concert d’une demi-tonne"
+    },
+    "walk": {
+      "feet": "Au sol",
+      "lead": "Centre de masse, par rapport au centre de pression",
+      "dataSource": "Les jambes reprennent la marche moyenne de jeunes adultes sur tapis roulant : Fukuchi, Fukuchi et Duarte (2018), PeerJ 6:e4640, données sous licence Creative Commons Attribution 4.0. Nous avons plié davantage les genoux, comme dans la démarche de la Gen 2, selon notre propre règle. L’allure de 0,57 m/s est elle aussi un choix de notre part : on marche d’ordinaire entre 1,3 et 1,5 m/s environ, et dans la vidéo de Tesla de décembre 2023, la Gen 2 marche plus lentement que notre robot, selon notre estimation. Les mouvements des bras sont de notre invention."
+    },
+    "forearm": {
+      "patent": "Actionneurs linéaires dans un avant-bras, brevet Tesla de 2026",
+      "patentValue": "25",
+      "body": "Actionneurs dans tout le corps du robot de 2022",
+      "bodyValue": "28",
+      "closed": "Fermeture des doigts"
+    },
+    "fit": {
+      "grip": "Serrage de la pièce",
+      "need": "Serrage minimal pour tenir la pièce",
+      "weight": "Masse de l’actionneur de genou",
+      "weightValue": "2,2 kg, soit un poids d’environ 22 N",
+      "estimate": "Notre estimation. Tesla n’a publié aucune force de serrage. Le frottement entre la main et la pièce et la marge prévue pour le soulèvement sont des hypothèses du modèle."
+    },
+    "real": {
+      "battery": "Batterie dans le torse du robot de 2022",
+      "batteryValue": "2,3 kWh sous 52 V",
+      "brain": "Consommation de votre cerveau",
+      "brainValue": "environ 20 W",
+      "computer": "Consommation d’un ordinateur de robot comme le Jetson Thor de NVIDIA",
+      "computerValue": "de 40 à 130 W",
+      "pace": "Tri des cellules chez Tesla, 2024",
+      "paceValue": "une cellule toutes les 8 s",
+      "parts": "Pièces différentes dans Optimus, selon Musk",
+      "partsValue": "environ 10 000"
+    }
+  },
+  "parts": {
+    "head": "tête",
+    "neck": "cou",
+    "chest": "coque du torse",
+    "battery": "pack batterie",
+    "computer": "ordinateur",
+    "shoulderActuator": "actionneur d’épaule",
+    "elbowActuator": "actionneur de coude",
+    "forearmActuators": "25 actionneurs d’avant-bras",
+    "wristActuator": "actionneur de rotation du poignet",
+    "cables": "câbles des doigts",
+    "hand": "main",
+    "fingertips": "capteurs du bout des doigts",
+    "hipActuator": "actionneur de hanche",
+    "kneeMotor": "moteur du genou",
+    "rollerScrew": "vis à rouleaux",
+    "actuatorRod": "tige de l’actionneur",
+    "kneeLinkage": "quadrilatère du genou",
+    "ankleActuators": "actionneurs de cheville",
+    "foot": "pied",
+    "toe": "orteils articulés",
+    "pressurePoint": "centre de pression",
+    "centreOfMass": "centre de masse",
+    "groundForce": "poussée du sol",
+    "spareActuator": "actionneur de genou",
+    "kneeBay": "logement de l’actionneur",
+    "fixture": "bâti d’assemblage",
+    "lightStrip": "bandeau lumineux"
+  },
+  "sections": {
+    "body": {
+      "title": "Un corps sans muscles",
+      "p1": "Au bout d’une chaîne de montage, tard dans la nuit, un robot inachevé est suspendu dans un bâti, le genou droit encore vide. Un robot du même modèle, mais terminé, s’approche en portant la pièce qui manque : un actionneur de genou de rechange. Cette scène est de notre invention, y compris le choix du genou comme dernière pièce. Tesla n’a montré qu’une seule fois un robot qui travaille sur un autre robot, dans un court extrait mis en scène, en mars 2023. Et on n’a vu ses robots agir seuls que dans deux cas : la marche et une tâche en usine, le tri de cellules de batterie.",
+      "p2": "Alors, qu’est-ce qui le fait bouger ? Votre corps compte environ 600 muscles. Le robot de Tesla de 2022 avait 28 <strong>actionneurs</strong> dans le corps, un par articulation, sans compter ceux des mains. Un actionneur fait le travail d’un muscle : il réunit un moteur, un réducteur et des capteurs dans un même boîtier. Un <strong>actionneur rotatif</strong> fait tourner une articulation, comme une roue sur son axe. Un <strong>actionneur linéaire</strong> s’allonge et se raccourcit, comme un muscle, à ceci près qu’un muscle ne sait que tirer.",
+      "p3": "Dans l’actionneur rotatif de Tesla, un moteur entraîne un réducteur harmonique : celui-ci presse une fine cloche dentée de l’intérieur pour la rendre ovale, dans une couronne qui compte deux dents de plus. À chaque tour du moteur, la cloche ne recule ainsi que de deux dents. L’<strong>actionneur d’épaule</strong> est de ce type. Dans l’actionneur linéaire, un moteur fait tourner une vis qui fait entrer et sortir une tige. Ces actionneurs-là sont couchés le long d’un os, comme les muscles : dans le haut du bras, le long du tibia et, pour le plus fort, dans la cuisse, où le <strong>moteur du genou</strong> fait plier le genou.",
+      "p4": "Pourquoi seulement six types pour 28 articulations ? Tesla a simulé ce dont chaque articulation a besoin pour marcher, tourner, monter des escaliers et porter des charges. Pour chacune, des centaines de milliers d’actionneurs candidats ont été évalués selon leur consommation d’énergie, leur masse et leur coût, et Tesla a retenu ceux qui pouvaient servir à plusieurs articulations à la fois. Il en est resté six, trois rotatifs et trois linéaires. Moins de types, c’est plus de pièces identiques par série, exactement ce qu’il faut pour produire en masse. Sans la coque, chaque couleur indique un type. Appuyez sur Rotatifs ou Linéaires pour faire ressortir une famille, ou sur Robot ouvert pour voir l’intérieur du robot inachevé.",
+      "p5": "Dans le robot de 2022, le <strong>pack batterie</strong> formait le torse, et l’<strong>ordinateur</strong> se trouvait juste à côté : « pas dans la tête, mais pas loin », selon les mots de Tesla. Les deux robots sont représentés en Optimus Gen 2, la dernière version que Tesla a décrite en détail, en décembre 2023. Musk a montré une version 2.5 dorée en septembre 2025, et la troisième génération n’avait toujours pas été présentée en décembre 2026. Tesla n’a dévoilé ni l’intérieur ni les dimensions de la Gen 2 : le modèle reprend donc les actionneurs de 2022, placés d’après notre lecture de la diapositive en couleurs de Tesla, dans un corps de 1,73 m, la taille visée par Tesla en 2021."
+    },
+    "knee": {
+      "title": "Une vis à la place d’un muscle",
+      "p1": "En 2021, Tesla visait 57 kg pour son robot. Alors pourquoi son genou a-t-il besoin d’une pièce capable de soutenir 815 kg ? La pièce que tient le robot est l’actionneur linéaire le plus fort présenté par Tesla en 2022. Elle pèse 2,2 kg et elle est donnée pour 8 000 newtons (N) : le poids d’environ 815 kg, quelque 370 fois sa propre masse. Pour montrer ce dont ses actionneurs linéaires sont capables, Tesla a suspendu à l’un d’eux un « piano à queue de concert d’une demi-tonne et de 9 pieds », soit 2,7 m de long.",
+      "p2": "Le <strong>moteur du genou</strong> fait tourner un écrou. Ce montage s’appelle une <strong>vis à rouleaux</strong> inversée : son long filetage est taillé à l’intérieur de l’écrou, et non sur un arbre. Entre l’écrou et la <strong>tige de l’actionneur</strong> se trouvent des rouleaux filetés disposés en cercle, dits satellites, qui roulent autour de la tige comme des planètes autour du Soleil ; des dentures à leurs extrémités les maintiennent parallèles. Le bout de la tige est fixé au genou par un axe, si bien qu’elle ne peut pas tourner avec eux : les filets la font coulisser, comme une vis qu’on tient immobile pendant qu’on tourne son écrou.",
+      "p3": "À chaque tour de l’écrou, la tige avance d’un <strong>pas</strong>, quelques millimètres à peine. Imaginez que le moteur fournisse un couple de 1 newton-mètre, comme si 1 kg pendait au bout d’une barre de 10 cm. En un tour, le bout de cette barre parcourt 63 cm, mais avec un pas de 5 mm, la tige se déplace environ 125 fois moins : elle pousse donc environ 125 fois plus fort. Le frottement dans les filets en absorbe jusqu’à un cinquième ; il reste environ 1 000 N, soit 1 kN : le poids d’environ 100 kg. Les rouleaux font mieux que les billes d’une vis à billes ordinaire, car la charge se répartit sur de nombreux contacts entre filets ; un fabricant annonce une durée de vie jusqu’à dix fois plus longue.",
+      "p4": "La tige actionne ensuite le <strong>quadrilatère du genou</strong>, un ensemble de quatre barres articulées copié sur le genou humain. Plus le genou se plie, plus il s’écarte de la ligne du poids du corps, et plus ce poids le force à plier. Le quadrilatère compense : dans notre modèle, son bras de levier sur le genou passe d’environ 4 mm, jambe presque tendue, à environ 4 cm en flexion profonde, si bien que la poussée reste presque constante. Ce levier court est voulu : quelques centimètres de tige suffisent à faire pivoter tout le tibia, et vite. Mais le poids agit sur un levier plusieurs fois plus long, et la tige doit donc pousser plusieurs fois plus fort, comme le fait le muscle de votre cuisse, d’après Tesla.",
+      "p5": "Ici, on voit en coupe l’actionneur du genou droit du robot qui marche, au quart de sa vitesse. Regardez l’écrou tourner et la tige coulisser à chaque pas ; les tours sont comptés à partir d’un genou presque tendu. Faites glisser le curseur pour plier les genoux : le robot s’arrête et reste debout. Jambe presque tendue, un simple levier demande moins de poussée, mais au-delà d’environ 70°, il en faut de plus en plus, jusqu’à près de trois fois la poussée du quadrilatère à 110°. Un actionneur doit être dimensionné pour l’instant le plus exigeant. La force seule ne suffit pourtant pas à garder un robot debout."
+    },
+    "walk": {
+      "title": "Marcher, c’est rattraper une chute",
+      "p1": "Pourquoi ne tombe-t-il pas ? Les premiers robots marcheurs célèbres étaient conçus pour ne jamais tomber. L’ASIMO de Honda gardait les genoux fléchis et les pieds à plat, et une version plus récente, de 52 kg, dépensait environ 16 fois plus d’énergie qu’une personne, à poids égal, pour parcourir la même distance. Vous, vous marchez autrement : vous basculez en avant à chaque pas et vous vous rattrapez. Les robots récents apprennent à faire de même.",
+      "p2": "Pour garder l’équilibre, le robot mesure l’inclinaison et la rotation de son corps, un rôle que Tesla a comparé à celui de l’organe de l’équilibre de votre oreille interne. Depuis la Gen 2, il sent aussi la force sous chaque <strong>pied</strong>. Deux points décident s’il bascule ou non. Le <strong>centre de masse</strong> est l’endroit où s’exerce son poids, comme si tout le corps était concentré en un seul point. Le <strong>centre de pression</strong> est l’endroit où s’applique la <strong>poussée du sol</strong>, quelque part sous la semelle. Placez l’un juste au-dessus de l’autre, et le corps ne bouge pas ; laissez le centre de masse filer vers l’avant, et le corps tombe en avant, comme un balai tenu en équilibre sur la paume de votre main.",
+      "p3": "Un pas, c’est une chute rattrapée à temps. La jambe d’appui se comporte comme un pendule inversé : le corps monte puis passe par-dessus le pied en décrivant un arc, pendant que la cheville fait avancer le centre de pression du talon vers les orteils. Mais le centre de pression ne peut pas aller plus loin que les orteils. Dès que le centre de masse les dépasse, le corps bascule en avant, et le pied resté en l’air vient se poser devant pour le rattraper. Chez l’humain, les deux pieds ne touchent le sol en même temps qu’environ un quart du temps.",
+      "p4": "En 2022, Tesla planifiait la trajectoire des pieds de son robot avec une attaque du talon et un décollement des orteils, « exactement comme les humains », pour une foulée plus longue et des genoux moins fléchis. La Gen 2 a ajouté à chaque pied des <strong>orteils articulés</strong>, pour que la poussée dure jusqu’à la toute fin du pas.",
+      "p5": "Appuyez sur Pieds à plat pour marcher à l’ancienne : le centre de pression reste au milieu de la semelle, le centre de masse se tient presque à sa verticale, et l’écart entre les deux devient quasi nul. Rien ne bascule, donc il n’y a rien à rattraper. Pour marcher ainsi, il faut plier les genoux : genou tendu, les systèmes de commande de l’époque d’ASIMO ne pouvaient plus faire monter et descendre la hanche. Beaucoup de robots récents apprennent plutôt à marcher en simulation, comme l’humanoïde Digit d’Agility en 2024, qui a ensuite marché dehors dès son premier vrai essai."
+    },
+    "forearm": {
+      "title": "Vingt-cinq moteurs dans un avant-bras",
+      "p1": "Pourquoi une main est-elle plus difficile à construire qu’une jambe ? Parce qu’on lui demande beaucoup : en 2022, la main de Tesla devait porter un sac de 9 kg, se servir d’outils et pincer de petites pièces. Dans un brevet publié par Tesla en avril 2026, un seul avant-bras contient 25 petits actionneurs linéaires disposés autour d’un actionneur rotatif, presque autant que dans tout le corps du robot de 2022.",
+      "p2": "Remuez les doigts en regardant votre avant-bras : il bouge. La plupart des muscles qui plient vos doigts se trouvent là, et non dans la main, et ils tirent sur de longs tendons. Le brevet reprend cette disposition. Ses 25 <strong>actionneurs d’avant-bras</strong> sont couchés côte à côte dans le sens de la longueur, 23 pour la main et 2 pour le poignet. Chacun est un petit cousin de l’actionneur du genou : un moteur, une vis, un train d’engrenages et une tige, avec un capteur qui suit la position de la tige.",
+      "p3": "Les <strong>câbles des doigts</strong> partent des tiges, traversent le poignet et filent dans chaque doigt, comme des tendons. Il y en a quatre par doigt, et les phalanges roulent l’une sur l’autre par des faces courbes au lieu de tourner autour de simples axes. Comme dans toute main à tendons, un câble qui passe côté paume d’une articulation, un peu à l’écart de son pivot, plie cette articulation dès qu’on le tire : le doigt s’enroule autour de la pièce. Quand les câbles se détendent, des ressorts rouvrent le doigt.",
+      "p4": "L’actionneur rotatif du milieu, l’<strong>actionneur de rotation du poignet</strong>, fait tourner la main comme une clé dans une serrure. Deux actionneurs linéaires seulement inclinent le poignet, au moyen de biellettes montées sur cardans : s’ils poussent ou tirent ensemble, le poignet bascule vers le haut ou vers le bas ; si l’un pousse pendant que l’autre tire, il bascule sur le côté. Enfin, les <strong>capteurs du bout des doigts</strong> sentent la pression : la Gen 2 avait des capteurs tactiles dans tous ses doigts. Le bout de votre doigt concentre environ 240 capteurs du toucher par centimètre carré. Le roboticien Rodney Brooks a soutenu en 2025 que c’est le toucher qui manque le plus aux mains de robots : les vidéos et les enregistrements qui servent à les entraîner n’en gardent presque aucune trace.",
+      "p5": "Ici, l’avant-bras est ouvert. Les câbles restent tendus pendant que la main soulève la pièce et la redresse, puis se détendent au relâchement, quand les ressorts rouvrent les doigts ; appuyez sur Câbles pour les masquer ou les afficher. Cet avant-bras suit le brevet de 2026, que Tesla n’a montré sur aucun robot : nous l’avons donc monté sur le corps de la Gen 2. Moteurs et câbles peuvent faire bouger les doigts, mais encore faut-il que quelque chose décide où les placer."
+    },
+    "fit": {
+      "title": "Qui lui a appris à faire ça ?",
+      "p1": "Qui a expliqué au robot comment monter la pièce ? Pour la seule tâche en usine que Tesla ait montrée, le tri de cellules de batterie en mai 2024, personne n’a écrit les étapes sous forme de code. Un <strong>réseau de neurones</strong>, un programme qui apprend à partir d’exemples au lieu de suivre des règles écrites, a appris toute la tâche. Dans notre scène, c’est le même genre de réseau qui glisse l’<strong>actionneur de genou</strong> dans son <strong>logement</strong>.",
+      "p2": "Pour le tri de cellules de 2024, trois sortes de données entraient dans le réseau : les images de simples caméras 2D, les angles des articulations du robot, et les mesures des capteurs de toucher et de force de sa main. Un seul réseau en tirait directement les prochains mouvements des articulations, sans étapes séparées pour voir, planifier et bouger ; Tesla parle d’un réseau « de bout en bout ». Il tournait en boucle, en temps réel, si bien que chaque nouvelle image pouvait corriger le geste précédent. Il fonctionnait sur l’ordinateur embarqué du robot et pilotait tout le haut du corps, tandis que les jambes se contentaient de garder l’équilibre.",
+      "p3": "Où a-t-il appris ? Auprès d’humains. Des opérateurs équipés de casques de réalité virtuelle et de gants, installés devant des répliques du vrai poste, faisaient le travail par l’intermédiaire de robots du même modèle, qui copiaient leurs gestes. Chaque enregistrement associait ce que le robot voyait et sentait à ce que faisait l’opérateur. L’entraînement a retouché peu à peu les nombres réglables du réseau, exemple après exemple, jusqu’à ce qu’il reproduise les gestes de l’opérateur devant les mêmes images.",
+      "p4": "C’est le toucher qui ferme la boucle. Quand vous tenez un objet, vous serrez juste un peu plus fort que nécessaire pour qu’il ne glisse pas, et vous resserrez dès que vous le sentez partir ; des capteurs au bout des doigts comme ceux de la Gen 2 pourraient permettre à une main de robot d’en faire autant. Notre pièce de 2,2 kg tient par frottement sur deux faces, les doigts et la paume, et chaque face retient au plus environ la moitié de la force de serrage. Le serrage doit donc valoir à peu près le poids de la pièce : de 18 à 27 N selon l’adhérence des surfaces, à peine quelques pour cent de la poigne maximale d’un adulte. Le modèle utilise 27 N, car la pièce tire plus fort pendant que le bras la soulève.",
+      "p5": "Quand ça rate, il recommence. Dans la vidéo du tri de cellules, le robot a trouvé une cellule couchée sur le côté ; de lui-même, il l’a redressée et posée dans un emplacement libre. Appuyez sur Un raté pour le voir ici : le premier essai tombe 8 mm à côté, alors la main recule, corrige et met la pièce en place. Appuyez sur Trop faible, et la pièce s’échappe quand le bras la soulève. Le bouton Vue subjective vous place dans sa <strong>tête</strong>, où nous avons mis la caméra ; Tesla parle seulement de « caméras 2D »."
+    },
+    "real": {
+      "title": "Alors, des robots qui construisent des robots ?",
+      "p1": "Un humanoïde peut-il donc construire un humanoïde aujourd’hui ? Pas encore, et l’écart se mesure facilement. Dans la seule tâche en usine que Tesla ait montrée, le robot déplaçait environ une cellule de batterie toutes les 8 s. Une chaîne d’assemblage pour ce type de cellules, vendue par un fabricant de machines, en traite environ 260 par minute, quelque 35 fois plus vite. Milan Kovac, alors à la tête du programme, a trouvé le robot « encore un peu lent ».",
+      "p2": "Vient ensuite la question de l’énergie. Le robot de 2022 portait dans le torse 2,3 kWh sous 52 V, de quoi tenir, selon Tesla, à peu près une journée de travail complète. Tesla n’a jamais dit quelle puissance consomme le robot. Les 73 kg et 100 W souvent cités pour Optimus concernent en fait une personne : ils viennent d’une diapositive de Tesla de 2022 sur le corps humain.",
+      "p3": "Et du côté des annonces ? En février 2026, Musk a qualifié Optimus de « première machine de von Neumann », du nom du mathématicien qui a décrit des machines capables de fabriquer des copies d’elles-mêmes. En décembre 2026, il a déclaré que « les robots Optimus aideront à construire des robots Optimus ». Selon lui, le robot compte environ 10 000 pièces différentes. Personne n’a encore montré un humanoïde construisant un humanoïde entier sur une vraie chaîne de production. Le plus avancé est Schaeffler, dont la filiale Ewellix fabrique des vis à rouleaux : en octobre 2026, le groupe a annoncé que six humanoïdes, répartis sur cinq postes en Chine, assemblaient des actionneurs destinés à d’autres humanoïdes.",
+      "p4": "En janvier 2026, Musk a déclaré que les robots n’effectuaient encore aucun travail significatif dans les usines Tesla : ils étaient là pour apprendre. En octobre 2026, Tesla a commencé à les fabriquer sur une nouvelle ligne à Fremont, en Californie, sans dire combien. Musk promet des livraisons à d’autres entreprises pour fin 2027. Il a lui-même cité, en octobre 2026, ce qui reste difficile : une main assez souple pour saisir mais assez solide pour durer, et un réseau capable d’effectuer une tâche nouvelle sans qu’on la lui montre d’abord.",
+      "p5": "Les boutons vous emmènent au genou qui fléchit et à la lumière qui s’allume. Le genou du nouveau robot se plie une fois sous l’effet de son propre actionneur, puis sa tête se relève et son <strong>bandeau lumineux</strong> s’allume, tandis que le robot qui l’a assemblé se tient à côté. Dans son torse ouvert se trouvent le <strong>pack batterie</strong> et l’<strong>ordinateur</strong> qui le font désormais fonctionner. Chaque mécanisme de cette scène a été construit par Tesla ou dessiné dans ses brevets. La scène elle-même n’a pas encore eu lieu."
+    }
+  }
+}

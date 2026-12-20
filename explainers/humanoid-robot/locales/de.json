@@ -1,0 +1,286 @@
+{
+  "meta": {
+    "title": "So funktioniert ein humanoider Roboter",
+    "eyebrow": "Tesla Optimus",
+    "tagline": "Ein fertiger Roboter bringt einem unfertigen das letzte Teil und baut es ein. Begleiten Sie ihn und sehen Sie, wie Gewinde und Seilzüge die Arbeit von Muskeln übernehmen und wie ein trainiertes neuronales Netz sie steuert.",
+    "description": "Wie funktioniert Teslas humanoider Roboter Optimus? In 3D: Gewinde statt Muskeln, Gehen als abgefangener Sturz, Finger an Seilzügen und wie er lernt.",
+    "summary": "In einer von uns erdachten Szene bringt ein Optimus einem unfertigen Roboter einen Ersatzaktuator fürs Knie und baut ihn ein. So sehen Sie, wie Aktuatoren, Gleichgewicht, Hände und die gelernte Steuerung funktionieren und was Tesla wirklich gezeigt hat.",
+    "socialAlt": "Ein weißer humanoider Roboter mit schwarzen Gelenken geht durch eine dunkle Montagehalle, einen Knieaktuator in der rechten Hand. Seine Hülle wird durchsichtig und gibt die farbigen Aktuatoren frei. Daneben der Titel „So funktioniert ein humanoider Roboter“"
+  },
+  "stage": {
+    "label": "Interaktives Modell eines humanoiden Roboters",
+    "gauge": "Roboter live"
+  },
+  "timeline": {
+    "label": "Zeit in der Szene",
+    "phases": "Zu einem Abschnitt der Szene springen",
+    "speed": "Wiedergabetempo",
+    "value": "{{clock}}",
+    "clock": "{{seconds}} s",
+    "during": "{{clock}}, {{phase}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}}-fache Echtzeit",
+    "phase": {
+      "walk": "Gehen",
+      "settle": "Hocke",
+      "reach": "Ausrichten",
+      "seat": "Einsetzen",
+      "release": "Loslassen",
+      "stepBack": "Zurücktreten",
+      "wake": "Erwachen"
+    },
+    "jump": {
+      "walk": "Zum Gehen springen",
+      "settle": "Zur Hocke springen",
+      "reach": "Zum Ausrichten springen",
+      "seat": "Zum Einsetzen springen",
+      "release": "Zum Loslassen springen",
+      "stepBack": "Zum Zurücktreten springen",
+      "wake": "Zum Erwachen springen"
+    },
+    "detail": {
+      "walk": "der fertige Roboter geht vierzehn Schritte, den Knieaktuator in der rechten Hand",
+      "settle": "er bleibt am Gestell stehen und geht leicht in die Hocke",
+      "reach": "der Arm hebt den Aktuator an und dreht ihn vor dem leeren Einbauplatz in die Senkrechte",
+      "seat": "erst gleitet das obere Ende auf seinen Bolzen, dann das Stangenende auf das Kniegestänge",
+      "release": "die Finger öffnen sich, und die Hand zieht sich zurück",
+      "stepBack": "er richtet sich auf, tritt zurück, wendet den Kopf und sieht zu",
+      "wake": "der neue Roboter beugt das Knie, hebt den Kopf und schaltet den Leuchtstreifen am Visier ein"
+    },
+    "moment": {
+      "firstStep": "Erster Schritt",
+      "lastStep": "Letzter Schritt",
+      "crouched": "In der Hocke",
+      "upperSeated": "Oberes Ende auf dem Bolzen",
+      "rodSeated": "Stange am Kniegestänge",
+      "kneeFlex": "Knie beugt sich",
+      "awake": "Licht an"
+    }
+  },
+  "controls": {
+    "label": "Steuerung des Modells",
+    "fit": "Einbau",
+    "fitOptions": {
+      "clean": "Sauber",
+      "miss": "Fehlversuch"
+    },
+    "gaitOptions": {
+      "gen2": "Abrollend",
+      "flat": "Plattfüßig"
+    },
+    "gripOptions": {
+      "light": "Zu locker",
+      "right": "Gerade richtig"
+    },
+    "framingOptions": {
+      "walker": "Dem Roboter folgen",
+      "open": "Offener Roboter",
+      "side": "Von der Seite",
+      "sole": "Unter den Füßen",
+      "bay": "Am Einbauplatz",
+      "eye": "Aus Robotersicht"
+    },
+    "focusOptions": {
+      "all": "Alle sechs Bauarten",
+      "rotary": "Rotatorisch",
+      "linear": "Linear"
+    },
+    "groups": {
+      "moment": "Zu einem Moment springen",
+      "framing": "Kameraansicht",
+      "focus": "Aktuatoren",
+      "gait": "Gang",
+      "grip": "Griff",
+      "fit": "Einbau"
+    },
+    "views": {
+      "shell": {
+        "name": "Hülle",
+        "short": "Hülle",
+        "hint": "Weiße Hülle über den Aktuatoren zeigen (S)"
+      },
+      "forces": {
+        "name": "Kräfte",
+        "short": "Kräfte",
+        "hint": "Gegendruck des Bodens und Gleichgewichtspunkte zeigen (F)"
+      },
+      "cables": {
+        "name": "Seilzüge",
+        "short": "Seilzüge",
+        "hint": "Seilzüge zeigen, die an den Fingern ziehen (C)"
+      },
+      "labels": {
+        "name": "Beschriftungen",
+        "short": "Namen",
+        "hint": "Namen der Teile zeigen (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Zeit seit dem ersten Schritt",
+    "knee": "Beugung des rechten Knies",
+    "kneePush": "Geschätzte Kraft im rechten Knieaktuator",
+    "weight": "Gewicht auf dem linken Fuß",
+    "grip": "Greifkraft am Teil",
+    "part": "Ersatzteil"
+  },
+  "units": {
+    "seconds": "{{value}} s",
+    "degrees": "{{value}}°",
+    "kilonewtons": "{{value}} kN",
+    "newtons": "{{value}} N",
+    "percent": "{{value}} %",
+    "centimetres": "{{value}} cm",
+    "turns": "{{value}}",
+    "gripValue": "{{grip}} N, rutscht unter {{limit}} N",
+    "emptyHand": "nichts in der Hand",
+    "place": {
+      "hand": "in der Hand",
+      "path": "wird eingesetzt",
+      "fitted": "eingebaut",
+      "falling": "fällt",
+      "floor": "am Boden"
+    },
+    "feetLeft": "der linke Fuß",
+    "feetRight": "der rechte Fuß",
+    "feetBoth": "beide Füße",
+    "leadAhead": "{{value}} cm davor",
+    "leadBehind": "{{value}} cm dahinter",
+    "leadAbove": "genau darüber"
+  },
+  "gauge": {
+    "footMap": "Füße von oben",
+    "footMapLabel": "Die Füße von oben gesehen: {{left}} % des Gewichts auf dem linken Fuß, {{right}} % auf dem rechten"
+  },
+  "chapters": {
+    "body": {
+      "muscles": "Muskeln in Ihrem Körper",
+      "musclesValue": "etwa 600",
+      "motors": "Aktuatoren in Teslas Roboterkörper von 2022",
+      "motorsValue": "28, einer pro Gelenk",
+      "designs": "Bauarten darunter",
+      "designsValue": "3 rotatorisch, 3 linear"
+    },
+    "knee": {
+      "bend": "Knie beugen",
+      "estimate": "Ein Versuch im Modell. Die Kräfte sind unsere eigenen Schätzungen, ausgehend von 5 mm Steigung und unserer Deutung von Teslas Kniezeichnung.",
+      "turns": "Umdrehungen des Rollengewindetriebs",
+      "linkPush": "Kraft mit Kniegestänge",
+      "leverPush": "Kraft mit einfachem Hebel",
+      "rating": "Teslas stärkster Linearaktuator, 2022",
+      "ratingValue": "8.000 N bei 2,2 kg",
+      "piano": "An einem Tesla-Linearaktuator hing",
+      "pianoValue": "ein Konzertflügel von einer halben Tonne"
+    },
+    "walk": {
+      "feet": "Auf dem Boden",
+      "lead": "Schwerpunkt, vom Druckmittelpunkt aus",
+      "dataSource": "Die Beine folgen dem gemittelten Gang junger Erwachsener auf dem Laufband: Fukuchi, Fukuchi und Duarte (2018), PeerJ 6:e4640, Datenlizenz Creative Commons Namensnennung 4.0. Die Knie haben wir nach einer eigenen Regel stärker gebeugt, so wie Gen 2 geht. Auch das Tempo, 0,57 m/s, haben wir gewählt: Menschen gehen meist mit etwa 1,3 bis 1,5 m/s, und in Teslas Video vom Dezember 2023 geht Gen 2 nach unserer Einschätzung langsamer als unser Roboter. Die Armbewegungen stammen von uns."
+    },
+    "forearm": {
+      "patent": "Linearaktuatoren in einem Unterarm, Teslas Patent von 2026",
+      "patentValue": "25",
+      "body": "Aktuatoren im ganzen Körper von 2022",
+      "bodyValue": "28",
+      "closed": "Finger geschlossen"
+    },
+    "fit": {
+      "grip": "Greifkraft am Teil",
+      "need": "Kleinste Greifkraft, die das Teil hält",
+      "weight": "Gewicht des Knieaktuators",
+      "weightValue": "2,2 kg, die mit etwa 22 N ziehen",
+      "estimate": "Unsere Schätzung. Tesla hat keine Greifkraft veröffentlicht. Die Reibung zwischen Hand und Teil und die Reserve fürs Anheben sind Annahmen unseres Modells."
+    },
+    "real": {
+      "battery": "Akku in der Brust des Roboters von 2022",
+      "batteryValue": "2,3 kWh bei 52 V",
+      "brain": "Ihr Gehirn braucht",
+      "brainValue": "etwa 20 W",
+      "computer": "Ein Robotercomputer wie NVIDIAs Jetson Thor braucht",
+      "computerValue": "40 bis 130 W",
+      "pace": "Zellensortieren bei Tesla, 2024",
+      "paceValue": "eine Zelle alle 8 s",
+      "parts": "Verschiedene Teile in Optimus, laut Musk",
+      "partsValue": "etwa 10.000"
+    }
+  },
+  "parts": {
+    "head": "Kopf",
+    "neck": "Hals",
+    "chest": "Brustschale",
+    "battery": "Akkupack",
+    "computer": "Computer",
+    "shoulderActuator": "Schulteraktuator",
+    "elbowActuator": "Ellbogenaktuator",
+    "forearmActuators": "25 Unterarmaktuatoren",
+    "wristActuator": "Drehaktuator am Handgelenk",
+    "cables": "Seilzüge",
+    "hand": "Hand",
+    "fingertips": "Tastsensoren",
+    "hipActuator": "Hüftaktuator",
+    "kneeMotor": "Kniemotor",
+    "rollerScrew": "Rollengewindetrieb",
+    "actuatorRod": "Schubstange",
+    "kneeLinkage": "Kniegestänge",
+    "ankleActuators": "Fußgelenkaktuatoren",
+    "foot": "Fuß",
+    "toe": "Zehenglied",
+    "pressurePoint": "Druckmittelpunkt",
+    "centreOfMass": "Schwerpunkt",
+    "groundForce": "Gegendruck des Bodens",
+    "spareActuator": "Knieaktuator",
+    "kneeBay": "Einbauplatz",
+    "fixture": "Montagegestell",
+    "lightStrip": "Leuchtstreifen"
+  },
+  "sections": {
+    "body": {
+      "title": "Ein Körper ohne Muskeln",
+      "p1": "Am Ende einer Montagelinie, spät in der Nacht, hängt ein unfertiger Roboter in einem Gestell. Sein rechtes Knie ist noch leer. Ein fertiger Roboter derselben Bauart kommt heran und bringt das fehlende Teil: einen Ersatzaktuator fürs Knie. Diese Szene haben wir erfunden, auch dass ausgerechnet das Knie als Letztes fehlt. Einen Roboter, der an einem Roboter arbeitet, hat Tesla nur ein einziges Mal gezeigt, in einem kurzen, gestellten Clip im März 2023. Selbstständig arbeitend hat Tesla ihn nur beim Gehen gezeigt und bei einer einzigen Fabrikarbeit: dem Sortieren von Batteriezellen.",
+      "p2": "Was bewegt so einen Roboter eigentlich? Ihr Körper hat etwa 600 Muskeln. Teslas Roboter von 2022 hatte im Körper 28 <strong>Aktuatoren</strong>, einen für jedes Gelenk, dazu weitere in den Händen. Ein Aktuator übernimmt die Arbeit eines Muskels: In einem Gehäuse stecken Motor, Getriebe und Sensoren. Ein <strong>rotatorischer Aktuator</strong> dreht ein Gelenk, wie ein Rad auf seiner Achse. Ein <strong>Linearaktuator</strong> wird länger und kürzer, so wie ein Muskel, nur dass ein Muskel bloß ziehen kann.",
+      "p3": "In Teslas rotatorischer Bauart treibt ein Motor ein Wellgetriebe an. Es drückt einen dünnen, außen gezahnten Becher von innen zu einem Oval, und dieser Becher sitzt in einem Zahnring mit zwei Zähnen mehr. So wandert der Becher mit jeder Motorumdrehung um gerade einmal zwei Zähne zurück. Der <strong>Schulteraktuator</strong> ist einer davon. In der linearen Bauart dreht ein Motor ein Gewinde, das eine Stange ein- und ausfährt. Solche Aktuatoren liegen wie Muskeln an einem Knochen entlang: im Oberarm, im Schienbein und die stärksten im Oberschenkel. Dort treibt der <strong>Kniemotor</strong> das Knie an.",
+      "p4": "Warum nur sechs Bauarten für 28 Gelenke? Tesla hat simuliert, was jedes Gelenk beim Gehen, Drehen, Treppensteigen und Tragen leisten muss. Dann wurden für jedes Gelenk Hunderttausende denkbarer Aktuatoren nach Energie, Masse und Kosten bewertet. Übrig blieben die Bauarten, die gleich mehrere Gelenke bedienen konnten. Am Ende waren es sechs, drei rotatorische und drei lineare. Weniger Bauarten bedeuten größere Stückzahlen, und die braucht eine Massenfertigung. Ohne Hülle steht jede Farbe für eine Bauart. Mit „Rotatorisch“ oder „Linear“ leuchtet nur die eine Gruppe auf, mit „Offener Roboter“ sehen Sie in den unfertigen Roboter hinein.",
+      "p5": "Beim Roboter von 2022 bildete der <strong>Akkupack</strong> die Brust, und der <strong>Computer</strong> saß direkt daneben: „nicht im Kopf, aber ziemlich nah dran“, wie Tesla es ausdrückte. Beide Roboter sind hier als Optimus Gen 2 gezeichnet. Diese Version hat Tesla im Dezember 2023 als letzte vollständig beschrieben. Musk zeigte im September 2025 eine goldene Version 2.5, und die dritte Generation war bis Dezember 2026 noch nicht zu sehen. Weder das Innere noch die Größe von Gen 2 hat Tesla veröffentlicht. Deshalb nutzt das Modell die Bauarten von 2022, angeordnet nach unserer Deutung von Teslas farbiger Folie, in einem 1,73 m großen Körper. So groß sollte der Roboter laut Teslas Ziel von 2021 werden."
+    },
+    "knee": {
+      "title": "Ein Gewinde statt eines Muskels",
+      "p1": "2021 sollte der Roboter nach Teslas Ziel 57 kg wiegen. Warum braucht sein Knie dann ein Teil, das 815 kg tragen kann? Das Teil in der Hand des Roboters ist Teslas stärkster Linearaktuator von 2022. Er wiegt 2,2 kg und ist für 8.000 Newton (N) ausgelegt. Das ist die Gewichtskraft von etwa 815 kg, rund das 370-Fache seiner eigenen Masse. Um zu zeigen, was seine Linearaktuatoren leisten, hängte Tesla an einen davon einen Konzertflügel, „eine halbe Tonne schwer, 9 Fuß lang“ (gut 2,7 m).",
+      "p2": "Der <strong>Kniemotor</strong> dreht eine Mutter. Diese Bauart heißt invertierter <strong>Rollengewindetrieb</strong>: Das lange Gewinde ist innen in die Mutter geschnitten statt außen auf eine Welle. Zwischen Mutter und <strong>Schubstange</strong> sitzt ein Kranz aus Gewinderollen. Sie laufen um die Stange wie Planeten um die Sonne, und Zahnkränze an ihren Enden halten sie parallel. Das Ende der Stange ist mit einem Bolzen am Knie befestigt, sie kann sich also nicht mitdrehen. Stattdessen schieben die Gewinde sie vor oder zurück, wie eine Schraube, die Sie festhalten, während Sie ihre Mutter drehen.",
+      "p3": "Mit jeder Umdrehung der Mutter rückt die Stange um eine <strong>Steigung</strong> weiter, nur wenige Millimeter. Angenommen, der Motor dreht mit 1 Newtonmeter, so als hinge 1 kg am Ende eines 10 cm langen Hebels. Bei einer Umdrehung legt das Hebelende 63 cm zurück. Die Stange wandert dabei aber nur um die Steigung, hier 5 mm, also rund 125-mal weniger weit. Entsprechend drückt sie rund 125-mal stärker. Die Reibung im Gewinde schluckt bis zu einem Fünftel davon. Übrig bleiben etwa 1.000 N, also 1 kN: die Gewichtskraft von etwa 100 kg. Rollen sind den Kugeln eines gewöhnlichen Kugelgewindetriebs überlegen, weil sich die Last auf viele Kontaktstellen im Gewinde verteilt. Ein Hersteller verspricht bis zur zehnfachen Lebensdauer.",
+      "p4": "Am Knie treibt die Stange ein <strong>Kniegestänge</strong> an: vier gelenkig verbundene Glieder, dem menschlichen Knie abgeschaut. Je tiefer das Knie gebeugt ist, desto weiter liegt es neben der Linie, auf der das Körpergewicht nach unten wirkt, und desto stärker will dieses Gewicht das Knie einknicken. Das Gestänge hält mit: In unserem Modell wächst sein Hebelarm am Knie von etwa 4 mm bei fast gestrecktem Bein auf etwa 4 cm bei tiefer Beugung. So bleibt die nötige Kraft fast gleich. Der kurze Hebel ist Absicht: Schon wenige Zentimeter Stangenweg schwenken das ganze Schienbein, und zwar schnell. Das Gewicht wirkt aber an einem vielfach längeren Hebel, also muss die Stange vielfach stärker drücken. Bei Ihrem Oberschenkelmuskel ist es genauso, sagte Tesla.",
+      "p5": "Hier ist der gehende Roboter selbst am rechten Knieaktuator aufgeschnitten, in vierfacher Zeitlupe. Bei jedem Schritt sehen Sie, wie sich die Mutter dreht und die Stange gleitet; gezählt werden die Umdrehungen ab fast gestrecktem Knie. Ziehen Sie am Regler, dann hält der Roboter an und beugt im Stehen die Knie. Bei fast gestrecktem Bein braucht ein einfacher Hebel weniger Kraft, doch ab etwa 70° steigt sie an, bei 110° auf fast das Dreifache dessen, was das Gestänge braucht. Ein Aktuator muss für seinen schwersten Moment gebaut sein. Kraft allein hält einen Roboter aber nicht aufrecht."
+    },
+    "walk": {
+      "title": "Gehen ist ein abgefangener Sturz",
+      "p1": "Warum fällt er nicht um? Die ersten berühmten Laufroboter waren so gebaut, dass sie nie fallen. Hondas ASIMO hielt die Knie gebeugt und die Füße flach. Eine spätere Version mit 52 kg verbrauchte für dieselbe Strecke, gemessen an ihrem Gewicht, etwa 16-mal so viel Energie wie ein Mensch. Sie selbst gehen ganz anders: Bei jedem Schritt kippen Sie nach vorn und fangen sich wieder. Neuere Roboter lernen, es genauso zu machen.",
+      "p2": "Um das Gleichgewicht zu halten, misst der Roboter, wie sein Körper sich neigt und dreht. Tesla verglich das mit dem Gleichgewichtsorgan in Ihrem Innenohr. Seit Gen 2 spürt er außerdem die Kraft unter jedem <strong>Fuß</strong>. Zwei Punkte entscheiden, ob er kippt. Im <strong>Schwerpunkt</strong> zieht sein Gewicht nach unten, als steckte der ganze Körper in einem einzigen Punkt. Im <strong>Druckmittelpunkt</strong>, irgendwo unter der Sohle, greift der <strong>Gegendruck des Bodens</strong> an. Liegt der eine genau über dem anderen, bleibt der Körper, wo er ist. Wandert der Schwerpunkt nach vorn, kippt der Körper vorwärts, wie ein Besen, den Sie auf der Handfläche balancieren.",
+      "p3": "Ein Schritt ist ein Sturz, der rechtzeitig abgefangen wird. Das Standbein arbeitet wie ein umgekehrtes Pendel: Der Körper schwingt auf einem Bogen über den Fuß hinauf und hinüber, während das Fußgelenk den Druckmittelpunkt von der Ferse zu den Zehen wandern lässt. Weiter als bis zu den Zehen kommt der Druckmittelpunkt aber nicht. Sobald der Schwerpunkt über sie hinaus ist, kippt der Körper nach vorn, und das Schwungbein setzt den Fuß davor auf und fängt ihn ab. Beim Menschen stehen beide Füße nur etwa ein Viertel der Zeit gleichzeitig auf dem Boden.",
+      "p4": "2022 legte Tesla die Schritte seines Roboters so an, dass zuerst die Ferse aufsetzt und sich der Fuß zuletzt über die Zehen abstößt, „so wie Menschen es tun“. Das ergibt längere Schritte bei weniger Kniebeugung. Gen 2 bekam an jedem Fuß ein <strong>Zehenglied</strong> mit Gelenk. So kann der Fuß bis ganz zum Ende des Schritts abdrücken.",
+      "p5": "Wählen Sie „Plattfüßig“, dann geht der Roboter auf die alte Art: Der Druckmittelpunkt bleibt in der Mitte der Sohle, der Schwerpunkt fast genau darüber, und der Abstand zwischen beiden sinkt auf beinahe null. Nichts kippt, also muss auch nichts abgefangen werden. Diese Gangart braucht gebeugte Knie: Bei gestrecktem Knie konnte die Regelung der Roboter aus ASIMOs Zeit die Hüfte nicht mehr heben und senken. Viele neuere Roboter lernen das Gehen stattdessen in der Simulation. So machte es 2024 der humanoide Roboter Digit von Agility, der danach schon beim ersten echten Versuch im Freien lief."
+    },
+    "forearm": {
+      "title": "Fünfundzwanzig Motoren in einem Unterarm",
+      "p1": "Warum ist eine Hand schwieriger als ein Bein? Weil sie viele Aufgaben hat: Teslas Hand von 2022 sollte eine 9 kg schwere Tasche tragen, Werkzeug benutzen und kleine Teile zwischen den Fingern fassen. In einem Patent, das Tesla im April 2026 veröffentlichte, sitzen in einem einzigen Unterarm 25 kleine Linearaktuatoren rund um einen rotatorischen, fast so viele wie im ganzen Körper von 2022.",
+      "p2": "Wackeln Sie mit den Fingern und schauen Sie dabei auf Ihren Unterarm: Dort bewegt sich etwas. Die meisten Muskeln, die Ihre Finger beugen, sitzen im Unterarm und nicht in der Hand, und sie ziehen über lange Sehnen. Das Patent übernimmt diese Anordnung. Seine 25 <strong>Unterarmaktuatoren</strong> liegen nebeneinander am Unterarm entlang, 23 für die Hand und 2 für das Handgelenk. Jeder ist ein kleiner Verwandter des Knieaktuators: Motor, Gewinde, Zahnradgetriebe und Stange, dazu ein Sensor, der verfolgt, wo die Stange gerade steht.",
+      "p3": "Von den Stangen laufen <strong>Seilzüge</strong> durch das Handgelenk in die Finger, genau wie Sehnen. Jeder Finger hat vier davon, und seine Glieder rollen auf gewölbten Flächen ab, statt sich um einfache Bolzen zu drehen. Wie bei jeder Hand mit Sehnen gilt: Verläuft ein Seilzug auf der Handflächenseite eines Gelenks, ein Stück neben der Drehachse, dann beugt er das Gelenk, sobald er zieht. So krümmt sich der Finger um das Teil. Werden die Seilzüge locker, öffnen Federn den Finger wieder.",
+      "p4": "Der rotatorische Aktuator in der Mitte, der <strong>Drehaktuator am Handgelenk</strong>, dreht die Hand wie einen Schlüssel im Schloss. Nur zwei lineare kippen das Handgelenk, indem sie Koppelstangen mit Kardangelenken schieben: Schieben oder ziehen beide gemeinsam, kippt es nach oben oder unten; schiebt einer und zieht der andere, kippt es zur Seite. Ganz vorn spüren die <strong>Tastsensoren</strong> in den Fingerkuppen Druck: Gen 2 hatte in allen Fingern einen Tastsinn. In Ihrer Fingerkuppe stecken etwa 240 Tastrezeptoren auf jedem Quadratzentimeter. Der Robotiker Rodney Brooks meinte 2025, dass Roboterhänden vor allem der Tastsinn fehlt: In den Videos und Aufnahmen, aus denen sie lernen, steckt kaum etwas davon.",
+      "p5": "Hier ist der Unterarm geöffnet. Die Seilzüge bleiben gespannt, während die Hand das Teil hebt und aufrecht dreht. Beim Loslassen werden sie locker, und Federn öffnen die Finger. Mit „Seilzüge“ blenden Sie sie aus oder ein. Dieser Unterarm folgt dem Patent von 2026. Tesla hat ihn noch an keinem Roboter gezeigt, deshalb haben wir ihn an den Körper von Gen 2 gesetzt. Motoren und Seilzüge können die Finger bewegen, aber irgendetwas muss noch entscheiden, wohin sie greifen."
+    },
+    "fit": {
+      "title": "Wer hat ihm das beigebracht?",
+      "p1": "Wer hat dem Roboter gesagt, wie er das Teil einbauen soll? Bei der einzigen Fabrikarbeit, die Tesla gezeigt hat, dem Sortieren von Batteriezellen im Mai 2024, hat niemand die Schritte als Code geschrieben. Die ganze Aufgabe hat ein <strong>neuronales Netz</strong> gelernt, ein Programm, das aus Beispielen lernt, statt geschriebenen Regeln zu folgen. In unserer Szene setzt ein Netz derselben Art den <strong>Knieaktuator</strong> in den <strong>Einbauplatz</strong>.",
+      "p2": "Beim Zellensortieren 2024 flossen drei Arten von Messwerten ein: Bilder aus einfachen 2D-Kameras, die Winkel der eigenen Gelenke und die Werte der Tast- und Kraftsensoren in der Hand. Ein einziges Netz machte daraus direkt die nächsten Bewegungen der Gelenke, ohne getrennte Schritte für Sehen, Planen und Bewegen. Tesla nennt das End-to-End. Das Netz rechnete in Echtzeit immer wieder neu, sodass jedes neue Bild die letzte Bewegung korrigieren konnte. Es lief auf dem Computer im Roboter selbst und steuerte den ganzen Oberkörper, während die Beine nur das Gleichgewicht hielten.",
+      "p3": "Und woher kann es das? Von Menschen. Bediener mit VR-Brillen und Datenhandschuhen standen an Arbeitsplätzen wie dem echten und erledigten die Aufgabe über Roboter derselben Bauart, die ihre Bewegungen nachmachten. Jede Aufnahme verknüpfte, was der Roboter sah und spürte, mit dem, was der Mensch tat. Beim Training wurden die einstellbaren Zahlen des Netzes Beispiel für Beispiel ein wenig verschoben, bis es zu denselben Bildern dieselben Bewegungen ausgab wie der Mensch.",
+      "p4": "Der Tastsinn schließt den Kreis. Sie selbst greifen nur wenig fester zu, als nötig ist, damit nichts rutscht, und drücken sofort stärker, sobald Sie etwas gleiten spüren. Tastsensoren in den Fingerkuppen wie bei Gen 2 könnten das auch einer Roboterhand ermöglichen. Unser 2,2 kg schweres Teil hängt an der Reibung an zwei Flächen, Fingern und Handfläche, und jede Fläche kann höchstens etwa halb so viel halten, wie die Hand drückt. Also muss die Greifkraft ungefähr so groß sein wie das Gewicht des Teils: 18 bis 27 N, je nachdem, wie griffig die Oberflächen sind. Das sind nur wenige Prozent der vollen Handkraft eines Erwachsenen. Das Modell nimmt 27 N, weil das Teil stärker zieht, während der Arm es hebt.",
+      "p5": "Geht etwas schief, versucht er es noch einmal. Im Zellenvideo fand der Roboter eine Zelle, die auf der Seite lag, stellte sie auf und steckte sie in ein freies Fach, ganz von selbst. Wählen Sie „Fehlversuch“, um das hier zu sehen: Der erste Versuch landet 8 mm daneben, die Hand zieht das Teil zurück, korrigiert und setzt es ein. Wählen Sie „Zu locker“, und das Teil rutscht heraus, während der Arm es hebt. Die Ansicht „Aus Robotersicht“ versetzt Sie in seinen <strong>Kopf</strong>, wo wir die Kamera angebracht haben; Tesla sagt nur „2D-Kameras“."
+    },
+    "real": {
+      "title": "Bauen Roboter also Roboter?",
+      "p1": "Kann ein humanoider Roboter also heute seinesgleichen bauen? Noch nicht, und der Abstand lässt sich leicht messen. Bei der einzigen Fabrikarbeit, die Tesla gezeigt hat, bewegte der Roboter etwa alle 8 s eine Batteriezelle. Die Montagelinie eines Maschinenbauers für solche Zellen schafft etwa 260 pro Minute, rund 35-mal so viel. Milan Kovac, damals Leiter des Programms, nannte das „noch etwas langsam“.",
+      "p2": "Dazu kommt die Energie. Der Roboter von 2022 trug in der Brust 2,3 kWh bei 52 V, laut Tesla genug für etwa einen ganzen Arbeitstag. Wie viel Leistung der Roboter braucht, hat Tesla nie gesagt. Die 73 kg und 100 W, die oft für Optimus genannt werden, gehören zu einem Menschen. Sie stammen von einer Tesla-Folie aus dem Jahr 2022 über den menschlichen Körper.",
+      "p3": "Was ist bisher nur angekündigt? Im Februar 2026 nannte Musk Optimus „die erste Von-Neumann-Maschine“, nach dem Mathematiker, der Maschinen beschrieb, die Kopien von sich selbst bauen. Im Dezember 2026 sagte er: „Optimus-Roboter werden helfen, Optimus-Roboter zu bauen.“ Nach seiner Zählung stecken in einem Optimus etwa 10.000 verschiedene Teile. Niemand hat bisher gezeigt, wie ein humanoider Roboter an einer laufenden Linie einen ganzen humanoiden Roboter baut. Am nächsten dran ist Schaeffler, dessen Tochter Ewellix Rollengewindetriebe herstellt: Im Oktober 2026 teilte das Unternehmen mit, sechs Humanoide an fünf Stationen in China bauten Aktuatoren für andere Humanoide zusammen.",
+      "p4": "Im Januar 2026 sagte Musk, die Roboter leisteten in Teslas Fabriken noch keine nennenswerte Arbeit; sie seien dort, um zu lernen. Im Oktober 2026 begann Tesla, sie auf einer neuen Linie in Fremont in Kalifornien zu bauen, ohne zu sagen, wie viele. Musk verspricht Auslieferungen an andere Unternehmen für Ende 2027. Was am schwierigsten ist, sagte er im Oktober 2026 selbst: eine Hand, weich genug zum Greifen und doch robust genug, um lange zu halten, und ein Netz, das eine neue Aufgabe lösen kann, ohne dass man sie ihm vorher zeigt.",
+      "p5": "Mit „Knie beugt sich“ und „Licht an“ springen Sie zu diesen Momenten. Das Knie des neuen Roboters beugt sich einmal mit dem eigenen Aktuator, dann hebt sich sein Kopf, und sein <strong>Leuchtstreifen</strong> geht an, während sein Erbauer danebensteht. In der offenen Brust sitzen der <strong>Akkupack</strong> und der <strong>Computer</strong>, die ihn jetzt antreiben. Jeden Mechanismus in dieser Szene hat Tesla gebaut oder in seinen Patenten gezeichnet. Die Szene selbst hat es noch nicht gegeben."
+    }
+  }
+}
