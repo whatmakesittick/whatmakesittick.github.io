@@ -15,7 +15,8 @@ export interface LegReach {
   readonly ahead: number;
 }
 
-const STANCE_KNEE_MIN_RAD = toRadians(18);
+const STANCE_KNEE_MIN_RAD = toRadians(34);
+const HEEL_RISE_MAX_RAD = toRadians(30);
 const SCAN_STEPS = 400;
 const MID_STANCE = { from: 0.15, to: 0.35 } as const;
 
@@ -114,7 +115,7 @@ export function stanceFootPitch(legShare: number, pelvisShare: number, rolls: bo
   const pitch = legShape(legShare, pelvisShare).foot;
   if (legShare < FLAT_FROM) return Math.max(pitch, 0);
   if (legShare <= HEEL_OFF || !rolls) return 0;
-  return Math.min(pitch, 0);
+  return Math.max(Math.min(pitch, 0), -HEEL_RISE_MAX_RAD);
 }
 
 export function stanceKnee(legShare: number): number {

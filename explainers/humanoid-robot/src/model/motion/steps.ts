@@ -12,6 +12,9 @@ import { rootAt } from './root';
 
 const SWING_LIFT_M: Readonly<Record<GaitId, number>> = { gen2: 0.04, flat: 0.06 };
 const SWING_CLEARANCE = { lift: 0.03, toeUp: toRadians(12) } as const;
+const RATE_SECONDS = 0.01;
+const VELOCITY_FADE_SHARE = 0.35;
+const ARC_RISE_SHARE = 0.3;
 
 const hip = new Vector3();
 
@@ -42,21 +45,40 @@ function dataAnkle(side: Side, seconds: number, legShare: number): Point {
   return [x, y - reach.down, z + reach.ahead];
 }
 
+function velocityFade(progress: number): number {
+  return Math.max(1 - progress / VELOCITY_FADE_SHARE, 0) ** 2;
+}
+
 function dataSwing(side: Side, phase: Swinging, seconds: number): FootPose {
   const { from, to, progress } = phase;
   const lift = liftPose(side, phase, 'gen2');
+  const before = plantedFoot(
+    side,
+    from,
+    from.lifts - RATE_SECONDS,
+    'gen2',
+    rootAt(from.lifts - RATE_SECONDS, 'gen2'),
+  );
   const land = landingFoot(to, 'gen2');
   const shareOf = (at: number) => (at - from.lands) / STRIDE_SECONDS;
-  const start = dataAnkle(side, from.lifts, shareOf(from.lifts));
-  const end = dataAnkle(side, to.lands, shareOf(to.lands));
-  const now = dataAnkle(side, seconds, shareOf(seconds));
-  const blend = smoothstep(progress);
-  const fix = (axis: number) =>
-    (lift.ankle[axis] - start[axis]) * (1 - blend) + (land.ankle[axis] - end[axis]) * blend;
+  const ankleOf = (at: number) => dataAnkle(side, at, shareOf(at));
   const pitchOf = (at: number) => legShape(shareOf(at), strideShare(at)).foot;
+  const start = ankleOf(from.lifts);
+  const startBefore = ankleOf(from.lifts - RATE_SECONDS);
+  const end = ankleOf(to.lands);
+  const now = ankleOf(seconds);
+  const blend = smoothstep(progress);
+  const carry = ((seconds - from.lifts) * velocityFade(progress)) / RATE_SECONDS;
+  const fix = (axis: number) =>
+    (lift.ankle[axis] - start[axis]) * (1 - blend) +
+    (land.ankle[axis] - end[axis]) * blend +
+    (lift.ankle[axis] - before.ankle[axis] - (start[axis] - startBefore[axis])) * carry;
   const pitchFix =
-    (lift.pitch - pitchOf(from.lifts)) * (1 - blend) + (land.pitch - pitchOf(to.lands)) * blend;
-  const arc = Math.sin(Math.PI * progress);
+    (lift.pitch - pitchOf(from.lifts)) * (1 - blend) +
+    (land.pitch - pitchOf(to.lands)) * blend +
+    (lift.pitch - before.pitch - (pitchOf(from.lifts) - pitchOf(from.lifts - RATE_SECONDS))) *
+      carry;
+  const arc = Math.sin(Math.PI * progress) * smoothstep(progress, 0, ARC_RISE_SHARE);
   return {
     ankle: [from.ankle[0], now[1] + fix(1) + SWING_CLEARANCE.lift * arc, now[2] + fix(2)],
     pitch: pitchOf(seconds) + pitchFix + SWING_CLEARANCE.toeUp * arc,
@@ -67,7 +89,10 @@ function dataSwing(side: Side, phase: Swinging, seconds: number): FootPose {
 export function footAt(side: Side, seconds: number, gait: GaitId, root: RootTransform): FootPose {
   const phase = footPhaseAt(side, seconds);
   if (phase.kind === 'stance') return plantedFoot(side, phase.step, seconds, gait, root);
-  if (gait === 'gen2' && phase.to.walking) return dataSwing(side, phase, seconds);
+  if (gait === 'gen2' && phase.to.walking) {
+    const swing = dataSwing(side, phase, seconds);
+    return { ...swing, pitch: ankleRoomPitch(hipAt(side, root), swing) };
+  }
   const swing = plannedSwing(
     liftPose(side, phase, gait),
     landingFoot(phase.to, gait),

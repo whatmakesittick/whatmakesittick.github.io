@@ -13,13 +13,14 @@ import { LEG_REACH_M, SHIN_M, THIGH_M, rootQuaternion } from './limbs';
 
 interface GaitStyle {
   readonly sway: number;
+  readonly swayLead: number;
   readonly lean: number;
   readonly turn: number;
 }
 
 const STYLES: Readonly<Record<GaitId, GaitStyle>> = {
-  gen2: { sway: 0.02, lean: toRadians(3), turn: 1 },
-  flat: { sway: 0.05, lean: toRadians(2), turn: 0.5 },
+  gen2: { sway: 0.02, swayLead: 0, lean: toRadians(3), turn: 1 },
+  flat: { sway: 0.05, swayLead: -0.06, lean: toRadians(2), turn: 0.5 },
 };
 
 export const WALK_SPEED = STEP_LENGTH_M / STEP_SECONDS;
@@ -37,7 +38,10 @@ const pelvisTurn = new Quaternion();
 const offset = new Vector3();
 
 function swayX(seconds: number, gait: GaitId): number {
-  return -STYLES[gait].sway * Math.cos(FULL_TURN * (strideShare(seconds) - SWAY_CENTRE_SHARE));
+  return (
+    -STYLES[gait].sway *
+    Math.cos(FULL_TURN * (strideShare(seconds) - SWAY_CENTRE_SHARE + STYLES[gait].swayLead))
+  );
 }
 
 function turnOf(seconds: number, gait: GaitId) {

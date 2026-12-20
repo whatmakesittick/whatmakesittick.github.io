@@ -42,7 +42,7 @@ const LIMITS = {
   speed: [0.52, 0.62],
   leadGen2M: 0.03,
   leadFlatM: 0.18,
-  loadShare: { gen2: 0.005, flat: 0.0045 },
+  loadShare: 0.005,
 };
 const MID_SWING = [0.4, 0.6];
 const LEG_JOINT = /Hip|Knee|Ankle|Toe|torso/;
@@ -234,7 +234,7 @@ function table(): string {
     gait === 'gen2'
       ? `| CoM lead in last third of single support, ${fit} | >= 3 cm | ${(r.lead.value * 100).toFixed(1)} cm | ${r.lead.where} |`
       : `| CoM off mid-foot in single support, ${fit} | spec 2 cm, test ${LIMITS.leadFlatM * 100} cm | ${(r.lead.value * 100).toFixed(1)} cm | ${r.lead.where} |`,
-    `| right share rise with the part, ${fit} ${gait} | ${LIMITS.loadShare[gait] * 100} pp | ${(r.load.value * 100).toFixed(2)} pp | ${r.load.where} |`,
+    `| right share rise with the part, ${fit} ${gait} | ${LIMITS.loadShare * 100} pp | ${(r.load.value * 100).toFixed(2)} pp | ${r.load.where} |`,
   ]);
   return ['| probe | limit | worst | where |', '| --- | --- | --- | --- |', ...rows].join('\n');
 }
@@ -269,7 +269,7 @@ describe('walk probes', () => {
         else expect(r.lead.value).toBeLessThanOrEqual(LIMITS.leadFlatM);
       });
       it('puts more weight on the right foot with the part held', () => {
-        expect(r.load.value).toBeGreaterThanOrEqual(LIMITS.loadShare[gait]);
+        expect(r.load.value).toBeGreaterThanOrEqual(LIMITS.loadShare);
       });
     }),
   );
