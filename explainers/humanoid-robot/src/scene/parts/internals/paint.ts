@@ -9,20 +9,24 @@ import { familyOf } from '../../../model/actuators';
 import { schemeColors } from '../../../theme';
 import { FINISH } from '../../finishes';
 import { materialOf } from '../context';
+import { glowTone } from './halo';
 import type { MaterialGroup, PartContext } from '../context';
 import type { RobotRole } from '../robot/kit';
 
 const TONE: MaterialFinish = {
-  roughness: 0.4,
-  metalness: 0.3,
-  envMapIntensity: 0.9,
+  roughness: 0.42,
+  metalness: 0.12,
+  envMapIntensity: 0.55,
   emissive: '#000000',
   emissiveIntensity: 1,
 };
-const GLOW_GAIN = 0.5;
+const GLOW_GAIN = 0.7;
 const GLOW_NEAR_M = 0.8;
 const GLOW_FAR_M = 6;
-const GLOW_FAR_GAIN = 1.8;
+const GLOW_FAR_GAIN = 1.6;
+const REVEAL_CURVE = 0.6;
+const REVEAL_DARKEN = 0.3;
+const FOCUS_HALO = 0.6;
 const DARKEN_KEY = 'humanoid-darken';
 
 const DARKEN_HEAD = /* glsl */ `
@@ -55,6 +59,7 @@ export interface Paint {
   readonly tone: MeshStandardMaterial;
   readonly grey: MeshStandardMaterial;
   readonly colour: Color;
+  readonly glow: Color;
 }
 
 export class Palette {
@@ -62,6 +67,7 @@ export class Palette {
   private readonly greys = new Map<string, MeshStandardMaterial>();
   private readonly users: { target: Mesh; paint: Paint }[] = [];
   private glow = -1;
+  private reveal = 0;
   private readonly darken: IUniform<number> = { value: 0 };
   private readonly darkTone: IUniform<Color> = { value: new Color(FINISH.satinBlack.color) };
 
@@ -85,7 +91,8 @@ export class Palette {
         this.darken,
         this.darkTone,
       );
-      paint = { design, tone, grey: this.greyOf(group, variant), colour };
+      const glow = glowTone(schemeColors(this.context.scheme).design[design]);
+      paint = { design, tone, grey: this.greyOf(group, variant), colour, glow };
       this.paints.set(key, paint);
     }
     return paint;
@@ -97,9 +104,16 @@ export class Palette {
     return target;
   }
 
+  haloLevel(focus: ActuatorFocus): number {
+    if (this.role === 'walker') return this.reveal;
+    return focus === 'all' ? 0 : FOCUS_HALO;
+  }
+
   apply(focus: ActuatorFocus, shell: number, cameraDistance: number): void {
-    const reveal = this.role === 'walker' ? 1 - shell : 0;
-    this.darken.value = this.role === 'walker' ? shell : 0;
+    const walker = this.role === 'walker';
+    this.reveal = walker ? Math.pow(1 - shell, REVEAL_CURVE) : 0;
+    const reveal = this.reveal;
+    this.darken.value = walker ? shell + (1 - shell) * REVEAL_DARKEN : 0;
     const far = MathUtils.clamp((cameraDistance - GLOW_NEAR_M) / (GLOW_FAR_M - GLOW_NEAR_M), 0, 1);
     const gain = GLOW_GAIN * MathUtils.lerp(1, GLOW_FAR_GAIN, far);
     this.users.forEach(({ target, paint }) => {
@@ -109,7 +123,7 @@ export class Palette {
     const level = focus === 'all' ? reveal * gain : gain;
     if (level === this.glow) return;
     this.glow = level;
-    this.paints.forEach((paint) => paint.tone.emissive.copy(paint.colour).multiplyScalar(level));
+    this.paints.forEach((paint) => paint.tone.emissive.copy(paint.glow).multiplyScalar(level));
   }
 
   private greyOf(group: MaterialGroup, variant: PaintVariant): MeshStandardMaterial {

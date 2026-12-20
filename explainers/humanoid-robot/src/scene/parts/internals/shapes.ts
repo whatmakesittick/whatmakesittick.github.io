@@ -106,6 +106,7 @@ export function boltRing(
 export interface PlateSpec {
   readonly outline: readonly (readonly [a: number, b: number])[];
   readonly holes?: readonly (readonly [a: number, b: number, radius: number])[];
+  readonly cutout?: readonly (readonly [a: number, b: number])[];
   readonly thickness: number;
   readonly normal?: Axis;
   readonly offset?: number;
@@ -121,6 +122,7 @@ export function plate(spec: PlateSpec): BufferGeometry {
     hole.absarc(a, b, radius, 0, Math.PI * 2, true);
     shape.holes.push(hole);
   });
+  if (spec.cutout) shape.holes.push(new Path(spec.cutout.map(([a, b]) => new Vector2(a, b))));
   const depth = Math.max(thickness - bevel * 2, 1e-4);
   const geometry = new ExtrudeGeometry(shape, {
     depth,
@@ -171,4 +173,31 @@ export function grooves(
   }
   points.push([radius, to]);
   return points;
+}
+
+export function inset(
+  outline: readonly (readonly [number, number])[],
+  by: number,
+): [number, number][] {
+  const n = outline.length;
+  const area = outline.reduce((sum, [a, b], i) => {
+    const [c, d] = outline[(i + 1) % n];
+    return sum + a * d - c * b;
+  }, 0);
+  const turn = area > 0 ? 1 : -1;
+  const normal = (from: readonly number[], to: readonly number[]) => {
+    const da = to[0] - from[0];
+    const db = to[1] - from[1];
+    const length = Math.hypot(da, db);
+    return [(-db / length) * turn, (da / length) * turn];
+  };
+  return outline.map((point, i) => {
+    const before = normal(outline[(i - 1 + n) % n], point);
+    const after = normal(point, outline[(i + 1) % n]);
+    const ma = before[0] + after[0];
+    const mb = before[1] + after[1];
+    const length = Math.hypot(ma, mb);
+    const along = by / Math.max((ma / length) * before[0] + (mb / length) * before[1], 0.3);
+    return [point[0] + (ma / length) * along, point[1] + (mb / length) * along];
+  });
 }

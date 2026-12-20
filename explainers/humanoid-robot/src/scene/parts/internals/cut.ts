@@ -1,6 +1,12 @@
-import { DoubleSide, Matrix4, Vector2 } from 'three';
+import { Color, DoubleSide, Matrix4, Vector2 } from 'three';
 import type { IUniform, MeshStandardMaterial } from 'three';
 import { chainShaderPatch, glslFloat } from '@core/scene/shaderPatch';
+
+export interface CapTone {
+  readonly tone: string;
+  readonly mix: number;
+  readonly hatch: number;
+}
 
 export interface SectionCut {
   readonly frame: IUniform<Matrix4>;
@@ -17,6 +23,7 @@ const CAP_LIGHT = 0.82;
 const CAP_MIX = 0.22;
 const CAP_SHADE = 0.86;
 const HATCH_GAIN = 0.12;
+const PLAIN_CAP: CapTone = { tone: '#000000', mix: 0, hatch: HATCH_GAIN };
 
 const VERTEX_HEAD = /* glsl */ `
 uniform mat4 uSectionFrame;
@@ -34,6 +41,8 @@ vSectionLocal = (uSectionFrame * modelMatrix * sectionPoint).xyz;
 const FRAGMENT_HEAD = /* glsl */ `
 uniform float uSectionOn;
 uniform vec2 uSectionBand;
+uniform vec3 uSectionCap;
+uniform vec2 uSectionCapMix;
 varying vec3 vSectionLocal;
 `;
 
@@ -47,7 +56,12 @@ const FRAGMENT_CAP = /* glsl */ `
 if (uSectionOn > 0.5 && !gl_FrontFacing) {
   float hatch = step(0.5, fract((vSectionLocal.y + vSectionLocal.z) * ${glslFloat(HATCH_PER_M, DIGITS)}));
   vec3 cap = mix(diffuseColor.rgb, vec3(${glslFloat(CAP_LIGHT, DIGITS)}), ${glslFloat(CAP_MIX, DIGITS)});
-  gl_FragColor.rgb = cap * (${glslFloat(CAP_SHADE, DIGITS)} + hatch * ${glslFloat(HATCH_GAIN, DIGITS)});
+  vec3 capTone = uSectionCap;
+#ifdef USE_COLOR
+  capTone *= vColor.rgb;
+#endif
+  cap = mix(cap, capTone, uSectionCapMix.x);
+  gl_FragColor.rgb = cap * (${glslFloat(CAP_SHADE, DIGITS)} + hatch * uSectionCapMix.y);
 }
 `;
 
@@ -67,9 +81,17 @@ export function createSectionCut(low = -WHOLE_LENGTH, high = WHOLE_LENGTH): Sect
   };
 }
 
-export function withSection<M extends MeshStandardMaterial>(material: M, cut: SectionCut): M {
+export function withSection<M extends MeshStandardMaterial>(
+  material: M,
+  cut: SectionCut,
+  cap: CapTone = PLAIN_CAP,
+): M {
   material.side = DoubleSide;
+  const tone = { value: new Color(cap.tone) };
+  const mix = { value: new Vector2(cap.mix, cap.hatch) };
   return chainShaderPatch(material, CUT_KEY, (shader) => {
+    shader.uniforms.uSectionCap = tone;
+    shader.uniforms.uSectionCapMix = mix;
     shader.uniforms.uSectionFrame = cut.frame;
     shader.uniforms.uSectionOn = cut.on;
     shader.uniforms.uSectionBand = cut.band;

@@ -2,10 +2,38 @@ import type { BufferGeometry } from 'three';
 import type { Point, SegmentId, Side } from '../../../ids';
 import { SIDE_IDS } from '../../../ids';
 import type { Axis } from './shapes';
-import { block, bolt, merged, plate, rod } from './shapes';
+import { SHADE } from './shapes';
+import { block, bolt, inset, merged, plate, rod } from './shapes';
 
 type Outline = readonly (readonly [number, number])[];
 type Holes = readonly (readonly [number, number, number])[];
+
+interface Cast {
+  readonly web: number;
+  readonly depth: number;
+  readonly lip: number;
+  readonly ribs: readonly Outline[];
+}
+
+const THIGH_X = 0.043;
+const RIB_HALF = 0.003;
+const RIB_SPANS = [
+  [-0.105, -0.03, 0.068],
+  [-0.2, -0.03, 0.066],
+  [-0.29, -0.03, 0.054],
+] as const;
+const THIGH_CAST: Cast = {
+  web: 0.004,
+  depth: 0.0075,
+  lip: 0.006,
+  ribs: RIB_SPANS.map(([y, back, front]) => [
+    [back, y - RIB_HALF],
+    [front, y - RIB_HALF],
+    [front, y + RIB_HALF],
+    [back, y + RIB_HALF],
+  ]),
+};
+const SHIN_CAST: Cast = { web: 0.004, depth: 0.006, lip: 0.005, ribs: [] };
 
 export const PINS = {
   hipPelvis: [0.09, 0.035, 0.04],
@@ -116,6 +144,21 @@ function cheeks(outline: Outline, holes: Holes, x: number, thickness: number) {
   return [-x, x].map((offset) => plate({ outline, holes, thickness, offset }));
 }
 
+function castCheeks(outline: Outline, holes: Holes, x: number, cast: Cast) {
+  const web = cheeks(outline, holes, x, cast.web);
+  const cutout = inset(outline, cast.lip);
+  const lipX = x - cast.web / 2 - cast.depth / 2;
+  const rims = [-lipX, lipX].map((offset) =>
+    plate({ outline, cutout, thickness: cast.depth, offset, bevel: 0.0012, shade: SHADE.pocket }),
+  );
+  const ribs = cast.ribs.flatMap((rib) =>
+    [-lipX, lipX].map((offset) =>
+      plate({ outline: rib, thickness: cast.depth * 0.8, offset, bevel: 0.001 }),
+    ),
+  );
+  return [...web, ...rims, ...ribs];
+}
+
 function ears(pin: Point, gap: number, size: Point): BufferGeometry[] {
   return [-1, 1].map((s) => block(size, [pin[0] + s * gap, pin[1], pin[2]], 0.002));
 }
@@ -220,21 +263,21 @@ function thigh(side: Side): BufferGeometry {
   const s = sign(side);
   const pin = PINS.hipThigh;
   return merged([
-    ...cheeks(THIGH_CHEEK, THIGH_HOLES, 0.039, 0.006),
-    block([0.072, 0.29, 0.008], [0, -0.19, -0.012], 0.003),
-    block([0.072, 0.02, 0.05], [0, -0.045, -0.035], 0.005),
+    ...castCheeks(THIGH_CHEEK, THIGH_HOLES, THIGH_X, THIGH_CAST),
+    block([0.07, 0.29, 0.008], [0, -0.19, -0.012], 0.003),
+    block([0.08, 0.016, 0.04], [0, -0.062, -0.025], 0.005),
     block([0.03, 0.012, 0.03], [0, pin[1] - 0.015, pin[2] - 0.018], 0.003),
     ...ears(pin, 0.0095, [0.005, 0.024, 0.024]),
     rod(0.004, 0.03, pin, 'x'),
-    rod(0.005, 0.086, [0, -0.06, -0.065], 'x'),
-    rod(0.004, 0.086, PINS.rocker, 'x'),
-    rod(0.007, 0.086, [0, -0.407, 0], 'x'),
+    rod(0.005, 0.092, [0, -0.06, -0.065], 'x'),
+    rod(0.004, 0.092, PINS.rocker, 'x'),
+    rod(0.007, 0.092, [0, -0.407, 0], 'x'),
     ...bolts(
       [
-        [s * 0.0435, -0.06, -0.065],
-        [s * 0.0435, -0.332, -0.034],
-        [s * 0.0435, -0.1, 0.02],
-        [s * 0.0435, -0.3, 0.02],
+        [s * 0.0465, -0.06, -0.065],
+        [s * 0.0465, -0.332, -0.034],
+        [s * 0.0465, -0.1, 0.02],
+        [s * 0.0465, -0.3, 0.02],
       ],
       'x',
     ),
@@ -244,7 +287,7 @@ function thigh(side: Side): BufferGeometry {
 function shin(): BufferGeometry {
   return merged([
     rod(0.02, 0.07, [0, 0, 0], 'x', 24),
-    ...cheeks(SHIN_CHEEK, SHIN_HOLES, 0.024, 0.006),
+    ...castCheeks(SHIN_CHEEK, SHIN_HOLES, 0.026, SHIN_CAST),
     block([0.042, 0.25, 0.008], [0, -0.2, 0.03], 0.003),
     block([0.024, 0.02, 0.02], [0, PINS.shinLug[1], -0.03], 0.004),
     rod(0.003, 0.04, PINS.shinLug, 'x'),

@@ -16,6 +16,7 @@ import { ROLLER_ORBIT, SECTION } from './actuatorShapes';
 import type { SectionCut } from './cut';
 import { withSection } from './cut';
 import { KNEE_ROD_LENGTH } from './kneeShapes';
+import { CAP } from './materials';
 import type { KneeShapes } from './kneeShapes';
 import type { Palette } from './paint';
 
@@ -26,6 +27,7 @@ export interface SectionMaterials {
   readonly rotor: MeshStandardMaterial;
   readonly bearings: MeshStandardMaterial;
   readonly nut: MeshStandardMaterial;
+  readonly roller: MeshStandardMaterial;
   readonly screw: MeshStandardMaterial;
   readonly rod: MeshStandardMaterial;
 }
@@ -46,6 +48,7 @@ export interface KneeAnchors {
 export interface KneeInstance {
   readonly anchors: KneeAnchors | null;
   readonly linkageAnchor: Object3D;
+  readonly actuator: Object3D | null;
   setState(kneeRad: number, sectioned: boolean): void;
 }
 
@@ -92,7 +95,7 @@ function placeLinkage(rocker: Object3D, coupler: Object3D, knee: KneeGeometry): 
 function sectionParts(shapes: KneeShapes, section: SectionMaterials, actuator: Group, rod: Group) {
   const spinning = new Group();
   spinning.add(mesh(shapes.rotor, section.rotor), mesh(shapes.nut, section.nut));
-  const rollers = new InstancedMesh(shapes.roller, section.screw, SECTION.rollerCount);
+  const rollers = new InstancedMesh(shapes.roller, section.roller, SECTION.rollerCount);
   rollers.instanceMatrix.setUsage(DynamicDrawUsage);
   rollers.frustumCulled = false;
   const fixed = [
@@ -189,7 +192,9 @@ export function mountKnee(
   const linkageAnchor = anchorAt(rocker, [0, 0, -0.01]);
   const section = materials.section;
   const paint = palette.paint('kneeMotor', 'linear8000', section ? 'cut' : 'whole');
-  if (section) [paint.tone, paint.grey].forEach((material) => withSection(material, section.cut));
+  if (section) {
+    [paint.tone, paint.grey].forEach((material) => withSection(material, section.cut, CAP.housing));
+  }
   const housing = palette.use(new Mesh(shapes.housing), paint);
   const actuator = buildActuator(shapes, housing, materials.rod, section);
   actuator.group.position.set(...BAY.upperPin);
@@ -197,6 +202,7 @@ export function mountKnee(
   return {
     anchors: withActuator ? { ...actuator.anchors, linkage: linkageAnchor } : null,
     linkageAnchor,
+    actuator: withActuator ? actuator.group : null,
     setState(kneeRad, sectioned) {
       const knee = kneeLinkage(kneeRad);
       placeLinkage(rocker, coupler, knee);

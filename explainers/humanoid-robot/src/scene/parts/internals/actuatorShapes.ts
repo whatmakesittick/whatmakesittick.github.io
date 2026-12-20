@@ -29,7 +29,7 @@ export interface LinearSize {
 
 export const DRUM = {
   rotary110: { radius: 0.04, length: 0.04 },
-  rotary180: { radius: 0.05, length: 0.048 },
+  rotary180: { radius: 0.044, length: 0.046 },
 } as const satisfies Record<string, DrumSize>;
 
 export const LINEAR = {

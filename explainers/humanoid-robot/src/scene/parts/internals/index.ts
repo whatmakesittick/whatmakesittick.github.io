@@ -28,6 +28,9 @@ import {
 } from './drums';
 import type { DrumBatch } from './drums';
 import { footLugGeometry, frameGeometries } from './frame';
+import { HaloField, createHaloShared, scaleHalo } from './halo';
+import type { HaloShared } from './halo';
+import { haloEntries } from './haloEntries';
 import { mountKnee } from './knee';
 import type { KneeInstance, KneeMaterials, SectionMaterials } from './knee';
 import { sharedKneeShapes } from './kneeShapes';
@@ -38,10 +41,11 @@ import { Palette } from './paint';
 
 const ROD_LENGTHS = { elbowActuator: 0.15, hipActuator: 0.2, ankleActuators: 0.24 } as const;
 const SECTION_SHELL_BELOW = 0.5;
+const FRAME_FINISH = { roughness: 0.36, envMapIntensity: 0.7 } as const;
 const CUT_SEGMENT = 'rightThigh';
 const FRAME_WINDOW = [-0.36, 0.03] as const;
 const SHOULDER_ANCHOR: Point = [-0.183, 0.391, 0.045];
-const HIP_ANCHOR: Point = [0, 0, -0.06];
+const HIP_ANCHOR: Point = [-0.09, 0, -0.07];
 const BAY_MOTOR: Point = [0, -0.16, -0.055];
 const BAY_SCREW: Point = [0, -0.14, -0.058];
 const BAY_ROD: Point = [0, -0.3, -0.04];
@@ -60,6 +64,7 @@ interface Shared {
   readonly battery: BufferGeometry;
   readonly computer: BufferGeometry;
   readonly palettes: Readonly<Record<RobotRole, Palette>>;
+  readonly halo: HaloShared;
 }
 
 function track(context: PartContext, geometry: BufferGeometry): BufferGeometry {
@@ -107,7 +112,9 @@ function mountFigure(shared: Shared, figure: FigureMount): ModuleInstance {
     if (batch.segment === 'chest' && batch.group === 'shoulderActuator') {
       labels.set('shoulderActuator', anchorAt(drum, SHOULDER_ANCHOR));
     }
-    if (batch.segment === 'rightThigh') labels.set('hipActuator', anchorAt(drum, HIP_ANCHOR));
+    if (batch.group === 'hipActuator' && batch.design === 'rotary180') {
+      labels.set('hipActuator', anchorAt(drum, HIP_ANCHOR));
+    }
   });
   const chest = figure.segment('chest');
   const battery = new Mesh(shared.battery, materialOf(context, 'battery', FINISH.batteryHousing));
@@ -148,6 +155,12 @@ function mountFigure(shared: Shared, figure: FigureMount): ModuleInstance {
     labels.set('actuatorRod', anchorAt(bay, BAY_ROD));
   }
   labels.set('kneeLinkage', knees[0][0].linkageAnchor);
+  const halo = new HaloField(
+    shared.halo,
+    haloEntries(knees.map(([knee], i) => ({ side: SIDE_IDS[i], actuator: knee.actuator }))),
+  );
+  figure.group.add(halo.mesh);
+  const rightKneeHalo = halo.count - SIDE_IDS.length;
   let distance = 3;
   let last: Parameters<ModuleInstance['setState']> | null = null;
   const fixedLabels = walker
@@ -164,11 +177,14 @@ function mountFigure(shared: Shared, figure: FigureMount): ModuleInstance {
       knees.forEach(([knee, joint]) =>
         knee.setState(robot.pose.joints[joint as 'rightKneePitch'], sectioned),
       );
-      palette.apply(state.focus ?? 'all', robot.shell, distance);
+      const focus = state.focus ?? 'all';
+      palette.apply(focus, robot.shell, distance);
+      halo.set(robot.skeleton, focus, palette.haloLevel(focus), sectioned ? rightKneeHalo : -1);
     },
     update(_delta, cameraDistance) {
       if (Math.abs(cameraDistance - distance) < 0.01 || !last) return false;
       distance = cameraDistance;
+      scaleHalo(shared.halo, distance);
       palette.apply(last[0].focus ?? 'all', last[1].shell, distance);
       return false;
     },
@@ -179,6 +195,7 @@ function frameMaterial(context: PartContext): MeshStandardMaterial {
   const colours = schemeColors(context.scheme);
   return materialOf(context, STRUCTURE_GROUP, {
     ...FINISH.machinedAluminium,
+    ...FRAME_FINISH,
     color: colours.aluminium,
     vertexColors: true,
   });
@@ -222,6 +239,7 @@ export const buildInternals: BuildRobotModule = function* (
       walker: new Palette(context, 'walker'),
       unfinished: new Palette(context, 'unfinished'),
     },
+    halo: createHaloShared(context, STRUCTURE_GROUP),
   };
   yield;
   return { mount: (figure) => mountFigure(shared, figure) };

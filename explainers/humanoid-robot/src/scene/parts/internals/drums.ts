@@ -9,7 +9,7 @@ import { block, merged, placed } from './shapes';
 
 export type RotaryDesign = keyof typeof DRUM;
 
-interface DrumSpec {
+export interface DrumSpec {
   readonly segment: SegmentId;
   readonly group: MaterialGroup;
   readonly design: RotaryDesign;
@@ -29,8 +29,10 @@ export interface DrumBatch {
 const BATTERY = { size: [0.22, 0.27, 0.115], centre: [0, 0.235, 0.0175] } as const;
 const COMPUTER = { size: [0.15, 0.09, 0.012], centre: [0, 0.31, 0.081] } as const;
 const FIN_COUNT = 9;
+const HIP_HALF_SPAN = 0.09;
+const HIP_ROLL_Z = -0.036;
 
-const DRUMS: readonly DrumSpec[] = [
+export const DRUM_SPECS: readonly DrumSpec[] = [
   {
     segment: 'chest',
     group: STRUCTURE_GROUP,
@@ -80,10 +82,10 @@ const DRUMS: readonly DrumSpec[] = [
         flip: true,
       },
       {
-        segment: `${side}Thigh`,
+        segment: 'pelvis',
         group: 'hipActuator',
         design: 'rotary180',
-        at: [0, 0, -0.03],
+        at: [s * HIP_HALF_SPAN, 0, HIP_ROLL_Z],
         axis: 'z',
       },
     ];
@@ -98,7 +100,7 @@ function drum(spec: DrumSpec): BufferGeometry {
 
 export function* drumBatches(): Generator<void, DrumBatch[], void> {
   const keyed = new Map<string, DrumSpec[]>();
-  DRUMS.forEach((spec) => {
+  DRUM_SPECS.forEach((spec) => {
     const key = `${spec.segment}|${spec.group}|${spec.design}`;
     keyed.set(key, [...(keyed.get(key) ?? []), spec]);
   });
