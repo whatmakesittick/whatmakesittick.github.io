@@ -1,10 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import type { GaitId, Pose } from '../ids';
-import { FOOT_DOWN_M, MID_FOOT, SEGMENT_MASS_KG, balanceAt, contactsAt } from './balance';
+import { GAIT_IDS } from '../ids';
+import type { GaitId, GripId, Pose } from '../ids';
+import {
+  FOOT_DOWN_M,
+  MID_FOOT,
+  SEGMENT_MASS_KG,
+  TRANSFER_SECONDS,
+  balanceAt,
+  contactsAt,
+} from './balance';
 import type { Contacts } from './balance';
 import { PART } from './layout';
 import { FIT_KEYS, STEP_SECONDS } from './phases';
 import { BODY_MASS_KG, GRAVITY } from './scale';
+import { robotAt } from './robot';
 import { FOOT, GRASP_POINT, forwardKinematics, localToWorld, restPose } from './skeleton';
 
 const SHARE_DIGITS = 2;
@@ -13,8 +22,28 @@ const LIFTED_HIP_RAD = 0.5;
 const LIFTED_KNEE_RAD = 1;
 const RAISED_M = 0.01;
 const HALF_STEP = 0.5;
+const RIGHT_STRIKE_SECONDS = 1.4;
+const LEFT_STRIKE_SECONDS = 2.1;
+const NEARLY_ALL = 0.9;
+const NEARLY_NONE = 0.1;
+const FINE_SECONDS = 0.002;
+const MAX_SHARE_STEP = 0.05;
+const FITTING_SECONDS = 13;
 
-const standing: Contacts = { gait: 'gen2', progress: { right: MID_FOOT, left: MID_FOOT } };
+const standing: Contacts = {
+  gait: 'gen2',
+  progress: { right: MID_FOOT, left: MID_FOOT },
+  landing: null,
+};
+
+function walkShare(seconds: number, gait: GaitId, grip: GripId = 'right'): number {
+  return robotAt(seconds, { fit: 'clean', gait, grip, kneeBend: null }).balance.leftShare;
+}
+
+function walkSeconds(): number[] {
+  const samples = Math.round(FIT_KEYS.settleStart / FINE_SECONDS) + 1;
+  return Array.from({ length: samples }, (_, i) => i * FINE_SECONDS);
+}
 
 function withJoints(pose: Pose, joints: Partial<Pose['joints']>): Pose {
   return { root: pose.root, joints: { ...pose.joints, ...joints } };
@@ -87,8 +116,11 @@ describe('balance', () => {
     const skeleton = forwardKinematics(leftFootUp());
     const ankleZ = skeleton.rightFoot.position[2];
     const at = (gait: GaitId, progress: number) =>
-      balanceAt(skeleton, { gait, progress: { right: progress, left: progress } }, null).cop[2] -
-      ankleZ;
+      balanceAt(
+        skeleton,
+        { ...standing, gait, progress: { right: progress, left: progress } },
+        null,
+      ).cop[2] - ankleZ;
     expect(at('gen2', 0)).toBeCloseTo(FOOT.heelZ, EXACT);
     expect(at('gen2', 1)).toBeCloseTo(FOOT.toeHingeZ, EXACT);
     [0, 1].forEach((progress) =>
@@ -112,5 +144,37 @@ describe('balance', () => {
   it('measures the lead from the pressure point to the centre of mass along the walk', () => {
     const reading = balanceAt(forwardKinematics(restPose()), standing, null);
     expect(reading.lead).toBeCloseTo(reading.com[2] - reading.cop[2], EXACT);
+  });
+
+  it('moves the weight from the trailing foot to the leading one over the double support', () => {
+    GAIT_IDS.forEach((gait) => {
+      expect(walkShare(RIGHT_STRIKE_SECONDS, gait)).toBeGreaterThan(NEARLY_ALL);
+      expect(walkShare(LEFT_STRIKE_SECONDS, gait)).toBeLessThan(NEARLY_NONE);
+    });
+    expect(contactsAt(RIGHT_STRIKE_SECONDS, 'gen2', false).landing).toEqual({
+      side: 'right',
+      done: 0,
+      walking: true,
+    });
+    expect(contactsAt(RIGHT_STRIKE_SECONDS + TRANSFER_SECONDS, 'gen2', false).landing?.done).toBe(
+      1,
+    );
+    expect(contactsAt(FIT_KEYS.settleStart, 'gen2', false).landing?.walking).toBe(false);
+    expect(contactsAt(FIT_KEYS.settleStart, 'gen2', true).landing).toBeNull();
+  });
+
+  it('shifts the weight without a jump through the walk', () => {
+    GAIT_IDS.forEach((gait) => {
+      const shares = walkSeconds().map((seconds) => walkShare(seconds, gait));
+      shares.slice(1).forEach((share, i) => {
+        expect(Math.abs(share - shares[i])).toBeLessThanOrEqual(MAX_SHARE_STEP);
+      });
+    });
+  });
+
+  it('keeps the carried part on the right foot while fitting', () => {
+    expect(1 - walkShare(FITTING_SECONDS, 'gen2', 'right')).toBeGreaterThan(
+      1 - walkShare(FITTING_SECONDS, 'gen2', 'light'),
+    );
   });
 });
