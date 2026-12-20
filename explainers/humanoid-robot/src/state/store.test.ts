@@ -1,6 +1,7 @@
 import { toRadians } from '@core/math';
 import { describe, expect, it } from 'vitest';
 import { FIT_KEYS, MOMENTS } from '../model/phases';
+import { PRESETS } from './presets';
 import { CHAPTER_CONTROL_DEFAULTS, clampKneeBend, createHumanoidRobotStore } from './store';
 import type { HumanoidRobotStore } from './store';
 
@@ -68,11 +69,12 @@ describe('humanoid robot store', () => {
     });
   });
 
-  it('keeps no knee bend set outside the walk', () => {
+  it('seeks to the knee chapter start when the slider is dragged outside the walk', () => {
     const store = createHumanoidRobotStore();
     store.getState().setPhase(FIT_KEYS.rodSeated);
     store.getState().setKneeBend(DEEP_BEND);
-    expect(store.getState().kneeBend).toBeNull();
+    expect(store.getState()).toMatchObject({ phase: PRESETS.knee.startAt, playing: false });
+    expect(store.getState().kneeBend).toBeCloseTo(DEEP_BEND);
   });
 
   it('resets the chapter controls on a chapter change but keeps the fit', () => {

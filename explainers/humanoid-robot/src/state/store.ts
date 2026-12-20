@@ -49,6 +49,7 @@ const KNEE_BEND_PHASE: PhaseId = 'walk';
 const START_PRESET: PresetId = 'body';
 const START = PRESETS[START_PRESET];
 const START_PHASE = START.startAt ?? 0;
+const KNEE_BEND_START_S = PRESETS.knee.startAt ?? START_PHASE;
 
 export function clampKneeBend(radians: number): number {
   return clamp(radians, toRadians(KNEE_BEND_RANGE.min), toRadians(KNEE_BEND_RANGE.max));
@@ -60,9 +61,19 @@ function presetFields(preset: Preset): Partial<HumanoidRobotFields> {
   return { ...CHAPTER_CONTROL_DEFAULTS, ...reveal };
 }
 
+function inKneeBendPhase(phase: number): boolean {
+  return phaseAt(phase) === KNEE_BEND_PHASE;
+}
+
+function kneeBendChange(radians: number | null, phase: number): Partial<HumanoidRobotStoreState> {
+  if (radians === null) return { kneeBend: null };
+  const bent = { kneeBend: clampKneeBend(radians), playing: false, pausedByPreset: false };
+  return inKneeBendPhase(phase) ? bent : { ...bent, phase: KNEE_BEND_START_S };
+}
+
 function kneeBendEnds(state: HumanoidRobotStoreState, previous: HumanoidRobotStoreState): boolean {
   const started = state.playing && !previous.playing;
-  return started || phaseAt(state.phase) !== KNEE_BEND_PHASE;
+  return started || !inKneeBendPhase(state.phase);
 }
 
 function keepKneeBendInPausedWalk(store: HumanoidRobotStore): HumanoidRobotStore {
@@ -106,19 +117,14 @@ export function createHumanoidRobotStore(
         speed: START.speed ?? SPEED_RANGE.default,
         view: { ...DEFAULT_VIEW, ...START.view },
       },
-      extend: (set) => ({
+      extend: (set, get) => ({
         ...CHAPTER_CONTROL_DEFAULTS,
         fit: DEFAULT_FIT,
         reveal: START.reveal,
         setFit: (fit) => set({ fit }),
         setGait: (gait) => set({ gait }),
         setGrip: (grip) => set({ grip }),
-        setKneeBend: (radians) =>
-          set(
-            radians === null
-              ? { kneeBend: null }
-              : { kneeBend: clampKneeBend(radians), playing: false, pausedByPreset: false },
-          ),
+        setKneeBend: (radians) => set(kneeBendChange(radians, get().phase)),
         setFocus: (focus) => set({ focus }),
       }),
       presetState: presetFields,
