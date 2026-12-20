@@ -15,7 +15,7 @@ export const DOUBLE_SUPPORT_SECONDS = (STANCE_SHARE - 0.5) * STRIDE_SECONDS;
 export const SWING_LIFT_M = 0.05;
 
 const TOE_RELAX_SHARE = 0.5;
-const PITCH_SETTLE = { from: 0.15, to: 0.7 } as const;
+const PITCH_SETTLE = { from: 0.1, to: 0.7 } as const;
 const BACK_SWING_SECONDS: Readonly<Record<Side, number>> = { right: 0.4, left: 0.45 };
 
 interface Step extends Footfall {
@@ -110,10 +110,11 @@ export function plannedSwing(
 ): FootPose {
   const [x, y, z] = blendPoint(from.ankle, to.ankle, smoothstep(progress));
   const settle = smoothstep(progress, PITCH_SETTLE.from, PITCH_SETTLE.to);
+  const pitch = from.pitch + (to.pitch - from.pitch) * settle;
   return {
-    ankle: [x, y + lift * Math.sin(Math.PI * progress), z],
-    pitch: from.pitch + (to.pitch - from.pitch) * settle,
-    toe: relaxedToe(from, progress),
+    ankle: [x, y + lift * Math.sin(Math.PI * progress) ** 2, z],
+    pitch,
+    toe: Math.min(from.toe, Math.max(0, -pitch)),
   };
 }
 
