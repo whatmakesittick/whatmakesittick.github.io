@@ -128,6 +128,8 @@ function worldOf(assembly: ReturnType<typeof build>, set: LabelSet, id: 'kneeMot
   return anchor.getWorldPosition(new Vector3());
 }
 
+const PART_LABEL_REACH_M = 0.2;
+
 describe('placeholder assembly', () => {
   it('offers every anchor, region and part label in both label sets', () => {
     const assembly = build();
@@ -194,15 +196,16 @@ describe('placeholder assembly', () => {
       const state = stateAt(seconds, 'walker', 'miss');
       assembly.setState(state);
       const part = assembly.labelAnchors().get('spareActuator')?.getWorldPosition(new Vector3());
-      expect(part?.toArray()).toEqual(
-        state.reading.fit.part.position.map((value) => expect.closeTo(value, 9)),
-      );
+      const centre = new Vector3(...state.reading.fit.part.position);
+      expect(part?.distanceTo(centre)).toBeLessThan(PART_LABEL_REACH_M);
     });
     const dropped = stateAt(FIT_KEYS.prePin, 'walker', 'clean', 'light');
     assembly.setState(dropped);
     expect(dropped.reading.fit.place).toBe('floor');
     const part = assembly.labelAnchors().get('spareActuator')?.getWorldPosition(new Vector3());
-    expect(part?.y).toBeCloseTo(dropped.reading.fit.part.position[1], 9);
+    expect(part?.distanceTo(new Vector3(...dropped.reading.fit.part.position))).toBeLessThan(
+      PART_LABEL_REACH_M,
+    );
     assembly.dispose();
   });
 

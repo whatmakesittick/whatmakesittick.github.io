@@ -44,9 +44,11 @@ function stateAt(share: number, instant: boolean): AssemblyState {
     pose,
     skeleton: forwardKinematics(pose),
     knee: KNEE,
+    grip: { holding: false, squeeze: 0, need: 0, slipping: false, partWeight: 0 },
     unfinished: { pose: hanging, skeleton: forwardKinematics(hanging), knee: KNEE, light: 0 },
   };
-  return { reading, shell: { share, instant } } as unknown as AssemblyState;
+  const view = { shell: true, forces: false, cables: false, labels: true };
+  return { reading, view, focus: 'all', shell: { share, instant } } as unknown as AssemblyState;
 }
 
 function build() {
@@ -87,11 +89,13 @@ describe('robots builder', () => {
     const visor = robots.walker.bodyLabels.get('head');
     expect(visor?.parent?.parent).toBe(robots.walker.segments.get('head'));
     const knee = robots.unfinished.bodyLabels.get('kneeMotor');
-    expect(knee?.parent).toBe(robots.unfinished.segments.get('rightThigh'));
+    expect(knee?.parent?.parent).toBe(robots.unfinished.segments.get('rightThigh'));
     expect(robots.labels.get('lightStrip')?.parent?.parent).toBe(
       robots.unfinished.segments.get('head'),
     );
-    expect(robots.labels.get('kneeBay')?.parent).toBe(robots.unfinished.segments.get('rightThigh'));
+    expect(robots.labels.get('kneeBay')?.parent?.parent).toBe(
+      robots.unfinished.segments.get('rightThigh'),
+    );
   });
 
   it('eases the walker shell, keeps the unfinished robot bare and settles', () => {
