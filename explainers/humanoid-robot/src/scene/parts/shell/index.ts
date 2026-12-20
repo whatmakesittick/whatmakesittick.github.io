@@ -15,7 +15,7 @@ import {
   stripGeometry,
   visorGeometry,
 } from './head';
-import { kneeCap, shinWhite, thighWhite, upperArmBlack, upperArmWhite } from './limbs';
+import { shinWhite, thighBlack, thighWhite, upperArmBlack, upperArmWhite } from './limbs';
 import { mirrored } from './loft';
 import { shellMaterials, StripLight } from './materials';
 import type { ShellMaterials } from './materials';
@@ -85,7 +85,7 @@ function* buildGeometries(context: PartContext): Steps<ShellGeometries> {
   yield;
   const legs = {
     thigh: trackSided(thighWhite),
-    knee: trackSided(kneeCap),
+    knee: trackSided(thighBlack),
     shin: trackSided(shinWhite),
   };
   yield;

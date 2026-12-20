@@ -8,33 +8,34 @@ const WALL = 0.006;
 const BEVEL = 0.0025;
 
 const CAP_RINGS: readonly Ring[] = [
-  { y: -0.06, rx: 0.0495, rz: 0.0475 },
-  { y: -0.002, rx: 0.05, rz: 0.048 },
-  { y: 0.022, rx: 0.049, rz: 0.047 },
-  { y: 0.04, rx: 0.04, rz: 0.038 },
-  { y: 0.051, rx: 0.024, rz: 0.023 },
-  { y: 0.055, rx: 0, rz: 0 },
+  { y: -0.06, rx: 0.053, rz: 0.052 },
+  { y: -0.002, rx: 0.054, rz: 0.053 },
+  { y: 0.02, rx: 0.053, rz: 0.052 },
+  { y: 0.036, rx: 0.045, rz: 0.044 },
+  { y: 0.048, rx: 0.028, rz: 0.027 },
+  { y: 0.053, rx: 0, rz: 0 },
 ];
 
 const UPPER_ARM_RINGS: readonly Ring[] = [
-  { y: -0.222, rx: 0.036, rz: 0.038, cz: -0.002 },
-  { y: -0.17, rx: 0.04, rz: 0.041, cz: -0.002 },
-  { y: -0.1, rx: 0.045, rz: 0.045 },
-  { y: -0.066, rx: 0.0495, rz: 0.0475 },
+  { y: -0.215, rx: 0.037, rz: 0.038, cz: -0.002 },
+  { y: -0.17, rx: 0.041, rz: 0.041, cz: -0.002 },
+  { y: -0.11, rx: 0.048, rz: 0.047 },
+  { y: -0.066, rx: 0.053, rz: 0.052 },
 ];
 
 const SEAM_RINGS: readonly Ring[] = [
-  { y: -0.072, rx: 0.045, rz: 0.043 },
-  { y: -0.054, rx: 0.045, rz: 0.043 },
+  { y: -0.072, rx: 0.048, rz: 0.047 },
+  { y: -0.054, rx: 0.048, rz: 0.047 },
 ];
 
 const ELBOW_PAD_RINGS: readonly Ring[] = [
-  { y: -0.322, rx: 0.04, rz: 0.038, cz: -0.004 },
-  { y: -0.28, rx: 0.047, rz: 0.044, cz: -0.004 },
-  { y: -0.24, rx: 0.048, rz: 0.045, cz: -0.003 },
-  { y: -0.2, rx: 0.044, rz: 0.042, cz: -0.002 },
+  { y: -0.33, rx: 0.042, rz: 0.04, cz: -0.002 },
+  { y: -0.3, rx: 0.05, rz: 0.047, cz: -0.002 },
+  { y: -0.255, rx: 0.053, rz: 0.05 },
+  { y: -0.215, rx: 0.05, rz: 0.048 },
+  { y: -0.188, rx: 0.044, rz: 0.043 },
 ];
-const ELBOW_PAD = { centre: OUTWARD - 0.2, half: 1.05, top: -0.2, bottom: -0.318, round: 0.03 };
+const ELBOW_PAD = { centre: OUTWARD + 0.35, half: 1.25, top: -0.19, bottom: -0.322, round: 0.034 };
 
 const THIGH_RINGS: readonly Ring[] = [
   { y: -0.37, rx: 0.045, rz: 0.05, cx: -0.002, cz: 0.008, power: 2.2 },
@@ -44,7 +45,15 @@ const THIGH_RINGS: readonly Ring[] = [
   { y: -0.08, rx: 0.082, rz: 0.089, cx: -0.008, cz: 0.016, power: 2.5 },
   { y: -0.01, rx: 0.079, rz: 0.084, cx: -0.008, cz: 0.012, power: 2.5 },
 ];
-const THIGH = { top: -0.03, innerDrop: 0.15, frontDrop: 0.03, bottom: -0.36, backRise: 0.025 };
+const THIGH = {
+  top: -0.03,
+  innerDrop: 0.15,
+  frontDrop: 0.05,
+  bottom: -0.36,
+  backRise: 0.025,
+  backOpen: 0.55,
+} as const;
+const THIGH_PANEL = { from: 0.9, to: Math.PI - THIGH.backOpen, inset: 0.007, overlap: 0.012 };
 
 const KNEE_CAP_RINGS: readonly Ring[] = [
   { y: -0.44, rx: 0.042, rz: 0.044, cz: 0.012 },
@@ -125,6 +134,7 @@ export function thighWhite(): BufferGeometry {
     rings: THIGH_RINGS,
     rows: 28,
     columns: 64,
+    arc: [-Math.PI + THIGH.backOpen, Math.PI - THIGH.backOpen],
     wall: WALL,
     bevel: BEVEL,
     top: thighTop,
@@ -132,8 +142,21 @@ export function thighWhite(): BufferGeometry {
   });
 }
 
-export function kneeCap(): BufferGeometry {
-  return patchLoft(KNEE_CAP_RINGS, KNEE_CAP, 0.012);
+function innerPanel(): BufferGeometry {
+  return loft({
+    rings: THIGH_RINGS.map((ring) => ({ ...ring, rx: ring.rx - THIGH_PANEL.inset })),
+    rows: 12,
+    columns: 20,
+    arc: [THIGH_PANEL.from, THIGH_PANEL.to],
+    wall: 0.004,
+    bevel: 0.0015,
+    top: () => THIGH.top,
+    bottom: (angle) => thighTop(angle) - THIGH_PANEL.overlap,
+  });
+}
+
+export function thighBlack(): BufferGeometry {
+  return merged([patchLoft(KNEE_CAP_RINGS, KNEE_CAP, 0.012), innerPanel()]);
 }
 
 export function shinWhite(): BufferGeometry {

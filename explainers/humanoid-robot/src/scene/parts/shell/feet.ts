@@ -2,6 +2,8 @@ import { CylinderGeometry, ExtrudeGeometry, Shape } from 'three';
 import type { BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { FOOT } from '../../../model/skeleton';
+import { loft } from './loft';
+import type { Ring } from './loft';
 
 type Point2 = readonly [number, number];
 
@@ -17,6 +19,57 @@ const SOLE = { thickness: 0.013, width: FOOT.width + 0.006, bevel: 0.003 } as co
 const PIN = { radius: 0.0075, length: SHOE_WIDTH + 0.004 } as const;
 const EAR = { radius: 0.013, reach: 0.05, thickness: 0.0035 } as const;
 const ARC_STEPS = 10;
+const DENSE_STEP = 0.004;
+const HEEL_ROUND = { length: 0.05, least: 0.62 } as const;
+const TOE_ROUND = { start: 0.004, least: 0.5 } as const;
+const COLLAR_RINGS: readonly Ring[] = [
+  { y: -0.07, rx: 0.05, rz: 0.056, cz: 0.002, power: 2.6 },
+  { y: -0.055, rx: 0.051, rz: 0.057, cz: 0.001, power: 2.6 },
+  { y: -0.036, rx: 0.047, rz: 0.053, power: 2.4 },
+];
+const COLLAR = { front: -0.064, back: -0.047, height: 0.013, wall: 0.008, bevel: 0.003 } as const;
+
+type Plan = (z: number) => number;
+
+function densified(points: readonly Point2[]): Point2[] {
+  const result: Point2[] = [];
+  points.forEach((point, i) => {
+    const next = points[(i + 1) % points.length];
+    const steps = Math.max(
+      1,
+      Math.ceil(Math.hypot(next[0] - point[0], next[1] - point[1]) / DENSE_STEP),
+    );
+    for (let k = 0; k < steps; k += 1) {
+      const t = k / steps;
+      result.push([point[0] + (next[0] - point[0]) * t, point[1] + (next[1] - point[1]) * t]);
+    }
+  });
+  return result;
+}
+
+function warped(geometry: BufferGeometry, plan: Plan): BufferGeometry {
+  const position = geometry.getAttribute('position');
+  for (let i = 0; i < position.count; i += 1) {
+    position.setX(i, position.getX(i) * plan(position.getZ(i)));
+  }
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+function roundEnd(distance: number, length: number, least: number): number {
+  if (distance >= length) return 1;
+  const u = 1 - Math.max(0, distance) / length;
+  return least + (1 - least) * Math.sqrt(1 - u * u);
+}
+
+function shoePlan(z: number): number {
+  return roundEnd(z - FOOT.heelZ, HEEL_ROUND.length, HEEL_ROUND.least);
+}
+
+function toePlan(z: number): number {
+  const tip = FOOT.toeTipZ - HINGE_Z;
+  return roundEnd(tip - z, tip - TOE_ROUND.start, TOE_ROUND.least);
+}
 
 function arc(radius: number, fromY: number, toY: number, cz: number, cy: number): Point2[] {
   const points: Point2[] = [];
@@ -35,7 +88,7 @@ function shapeOf(points: readonly Point2[]): Shape {
 }
 
 function extrudeAcross(points: readonly Point2[], width: number, bevel: number): BufferGeometry {
-  const geometry = new ExtrudeGeometry(shapeOf(points), {
+  const geometry = new ExtrudeGeometry(shapeOf(densified(points)), {
     depth: width - 2 * bevel,
     bevelEnabled: true,
     bevelThickness: bevel,
@@ -82,8 +135,36 @@ function toeOutline(): Point2[] {
   ];
 }
 
+function collarBottom(angle: number): number {
+  const back = (1 - Math.cos(angle)) / 2;
+  return COLLAR.front + (COLLAR.back - COLLAR.front) * back;
+}
+
+function collarGeometry(): BufferGeometry {
+  const collar = loft({
+    rings: COLLAR_RINGS,
+    rows: 4,
+    columns: 48,
+    wall: COLLAR.wall,
+    bevel: COLLAR.bevel,
+    bottom: collarBottom,
+    top: (angle) => collarBottom(angle) + COLLAR.height,
+  });
+  collar.deleteAttribute('shellInner');
+  return collar;
+}
+
 export function shoeGeometry(): BufferGeometry {
-  return extrudeAcross(shoeOutline(), SHOE_WIDTH, SHOE_BEVEL);
+  const shoe = warped(extrudeAcross(shoeOutline(), SHOE_WIDTH, SHOE_BEVEL), shoePlan);
+  const parts = [shoe.toNonIndexed(), collarGeometry().toNonIndexed()];
+  shoe.dispose();
+  return combined(parts);
+}
+
+function combined(parts: BufferGeometry[]): BufferGeometry {
+  const result = mergeGeometries(parts);
+  for (const part of parts) part.dispose();
+  return result;
 }
 
 export function soleGeometry(): BufferGeometry {
@@ -91,7 +172,7 @@ export function soleGeometry(): BufferGeometry {
   const top = SOLE_Y + SOLE.thickness - SOLE.bevel;
   const bottom = SOLE_Y + SOLE.bevel;
   const heel = FOOT.heelZ + SOLE.bevel;
-  return extrudeAcross(
+  return warpedAcross(
     [
       [heel + 0.006, bottom],
       [front - SOLE.bevel, bottom],
@@ -101,11 +182,21 @@ export function soleGeometry(): BufferGeometry {
     ],
     SOLE.width,
     SOLE.bevel,
+    shoePlan,
   );
 }
 
+function warpedAcross(
+  points: readonly Point2[],
+  width: number,
+  bevel: number,
+  plan: Plan,
+): BufferGeometry {
+  return warped(extrudeAcross(points, width, bevel), plan);
+}
+
 export function toeGeometry(): BufferGeometry {
-  return extrudeAcross(toeOutline(), TOE_WIDTH, 0.003);
+  return warpedAcross(toeOutline(), TOE_WIDTH, 0.003, toePlan);
 }
 
 export function toeSoleGeometry(): BufferGeometry {
@@ -113,7 +204,7 @@ export function toeSoleGeometry(): BufferGeometry {
   const top = bottom + SOLE.thickness * 0.7 - SOLE.bevel;
   const back = -Math.sqrt(TOE_BACK * TOE_BACK - bottom * bottom) + 0.004;
   const tip = FOOT.toeTipZ - HINGE_Z - SOLE.bevel;
-  return extrudeAcross(
+  return warpedAcross(
     [
       [back, bottom],
       [tip - 0.006, bottom],
@@ -122,6 +213,7 @@ export function toeSoleGeometry(): BufferGeometry {
     ],
     TOE_WIDTH + 0.004,
     SOLE.bevel,
+    toePlan,
   );
 }
 

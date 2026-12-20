@@ -35,6 +35,9 @@ export interface LoftOptions {
 const ELLIPSE = 2;
 const FULL_TURN = Math.PI * 2;
 const BEVEL_STEPS = [0, 0.3, 1] as const;
+const END_BEVEL = [0, 0.35, 1] as const;
+
+export const INNER_ATTRIBUTE = 'shellInner';
 
 function catmull(a: number, b: number, c: number, d: number, t: number): number {
   const t2 = t * t;
@@ -130,17 +133,20 @@ export function loft(options: LoftOptions): BufferGeometry {
   const point = [0, 0, 0];
   const positions: number[] = [];
   const indices: number[] = [];
-  const cols = closedAround ? columns : columns + 1;
-  for (let c = 0; c < cols; c += 1) {
-    const angle = a0 + ((a1 - a0) * c) / columns;
+  const inner: number[] = [];
+  const columnsAt = columnAngles(a0, a1, columns, closedAround, closedProfile ? bevel : 0);
+  const cols = columnsAt.length;
+  for (const [angle, shrink] of columnsAt) {
     const yb = bottom(angle);
     const yt = top(angle);
     for (const p of profile) {
       const direction = p.v < 0.5 ? 1 : -1;
       const y = yb + (yt - yb) * p.v + direction * p.inset;
+      const offset = shrunk(p.offset, wall ?? 0, bevel * shrink);
       ringAt(rings, y, ring);
-      ringPoint(ring, angle, p.offset + (options.bulge?.(angle, p.v) ?? 0), point);
+      ringPoint(ring, angle, offset + (options.bulge?.(angle, p.v) ?? 0), point);
       positions.push(point[0], y, point[2]);
+      inner.push(wall !== undefined && p.offset < -wall / 2 ? 1 : 0);
     }
   }
   const n = profile.length;
@@ -154,7 +160,7 @@ export function loft(options: LoftOptions): BufferGeometry {
       const b = c1 * n + r;
       const d = c * n + r1;
       const e = c1 * n + r1;
-      indices.push(a, d, b, b, d, e);
+      indices.push(a, b, d, b, e, d);
     }
   }
   if (closedProfile && !closedAround) {
@@ -163,15 +169,44 @@ export function loft(options: LoftOptions): BufferGeometry {
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
+  geometry.setAttribute(INNER_ATTRIBUTE, new Float32BufferAttribute(inner, 1));
   geometry.setIndex(indices);
   return finish(geometry);
 }
 
+function columnAngles(
+  a0: number,
+  a1: number,
+  columns: number,
+  closedAround: boolean,
+  bevel: number,
+): [number, number][] {
+  const step = (a1 - a0) / columns;
+  const result: [number, number][] = [];
+  const count = closedAround ? columns : columns + 1;
+  for (let c = 0; c < count; c += 1) result.push([a0 + step * c, 0]);
+  if (closedAround || bevel <= 0) return result;
+  const rim = (from: number, sign: number): [number, number][] =>
+    END_BEVEL.slice(1, -1).map((s) => [from + sign * step * 0.4 * s, 1 - s]);
+  return [[a0, 1], ...rim(a0, 1), ...result.slice(1, -1), ...rim(a1, -1).reverse(), [a1, 1]];
+}
+
+function shrunk(offset: number, wall: number, amount: number): number {
+  if (amount <= 0) return offset;
+  return Math.min(-amount, Math.max(-wall + amount, offset));
+}
+
 function capColumn(indices: number[], start: number, count: number, flip: boolean): void {
   for (let k = 1; k < count - 1; k += 1) {
-    if (flip) indices.push(start, start + k, start + k + 1);
-    else indices.push(start, start + k + 1, start + k);
+    if (flip) indices.push(start, start + k + 1, start + k);
+    else indices.push(start, start + k, start + k + 1);
   }
+}
+
+export function withInner(geometry: BufferGeometry): BufferGeometry {
+  const count = geometry.getAttribute('position').count;
+  geometry.setAttribute(INNER_ATTRIBUTE, new Float32BufferAttribute(new Float32Array(count), 1));
+  return geometry;
 }
 
 export function finish(geometry: BufferGeometry): BufferGeometry {

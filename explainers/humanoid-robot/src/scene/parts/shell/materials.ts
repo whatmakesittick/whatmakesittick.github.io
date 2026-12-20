@@ -4,6 +4,7 @@ import { STRUCTURE_GROUP } from '@core/scene/materials';
 import type { MaterialFinish } from '@core/scene/materials';
 import { chainShaderPatch } from '@core/scene/shaderPatch';
 import { materialOf, owned } from '../context';
+import { INNER_ATTRIBUTE } from './loft';
 import type { MaterialGroup, PartContext } from '../context';
 
 export const SHELL_FINISH = {
@@ -15,11 +16,11 @@ export const SHELL_FINISH = {
     clearcoatRoughness: 0.1,
   },
   black: {
-    color: '#16171a',
-    roughness: 0.48,
-    metalness: 0.1,
-    clearcoat: 0.3,
-    clearcoatRoughness: 0.35,
+    color: '#111215',
+    roughness: 0.52,
+    metalness: 0.05,
+    clearcoat: 0.18,
+    clearcoatRoughness: 0.42,
   },
   helmet: {
     color: '#0b0c0e',
@@ -55,6 +56,7 @@ const NEAR = { inside: 0.12, outside: 0.28 } as const;
 const GHOST = { alpha: 0.05, rimAlpha: 0.42, base: 0.22, rim: 1.5, power: 2.4 } as const;
 const GHOST_TINT = '0.78, 0.86, 0.95';
 const FULL_SHELL = 0.995;
+const INNER_FADE = { from: 0.45, to: 0.95 } as const;
 
 const DITHER = /* glsl */ `
 float shellDither(vec2 pixel) {
@@ -71,9 +73,10 @@ const GHOST_BLEND = /* glsl */ `
 float shellRim = pow(1.0 - abs(dot(normalize(vViewPosition), normal)), ${GHOST.power.toFixed(2)});
 vec3 shellGhost = vec3(${GHOST_TINT}) * (${GHOST.base.toFixed(2)} + ${GHOST.rim.toFixed(2)} * shellRim);
 float shellGhostAlpha = ${GHOST.alpha.toFixed(2)} + ${GHOST.rimAlpha.toFixed(2)} * shellRim;
+float shellInnerSeen = mix(1.0, smoothstep(${INNER_FADE.from.toFixed(2)}, ${INNER_FADE.to.toFixed(2)}, uShellShare), vShellInner);
 gl_FragColor = vec4(
   mix(shellGhost, gl_FragColor.rgb, uShellShare),
-  mix(shellGhostAlpha, gl_FragColor.a, uShellShare)
+  mix(shellGhostAlpha, gl_FragColor.a, uShellShare) * shellInnerSeen
 );
 `;
 
@@ -101,10 +104,20 @@ export class ShellFade {
     this.materials.push(material);
     chainShaderPatch(material, 'shell-fade', (shader) => {
       shader.uniforms.uShellShare = this.share;
+      shader.vertexShader = inject(
+        shader.vertexShader,
+        '#include <common>',
+        `attribute float ${INNER_ATTRIBUTE};\nvarying float vShellInner;`,
+      );
+      shader.vertexShader = inject(
+        shader.vertexShader,
+        '#include <begin_vertex>',
+        `vShellInner = ${INNER_ATTRIBUTE};`,
+      );
       shader.fragmentShader = inject(
         shader.fragmentShader,
         '#include <common>',
-        'uniform float uShellShare;',
+        'uniform float uShellShare;\nvarying float vShellInner;',
       );
       shader.fragmentShader = inject(
         shader.fragmentShader,
