@@ -1,0 +1,283 @@
+import type { BufferGeometry } from 'three';
+import type { Point, SegmentId, Side } from '../../../ids';
+import { SIDE_IDS } from '../../../ids';
+import type { Axis } from './shapes';
+import { block, bolt, merged, plate, rod } from './shapes';
+
+type Outline = readonly (readonly [number, number])[];
+type Holes = readonly (readonly [number, number, number])[];
+
+export const PINS = {
+  hipPelvis: [0.09, 0.035, 0.04],
+  hipThigh: [0, -0.265, 0.04],
+  elbowUpper: [0, -0.125, -0.004],
+  elbowForearm: [0, -0.02, -0.03],
+  ankleShin: [0.024, -0.1, -0.075],
+  ankleFoot: [0.026, -0.005, -0.045],
+  rocker: [0, -0.332, -0.034],
+  shinLug: [0, -0.0805, -0.022],
+} as const satisfies Record<string, Point>;
+
+const THIGH_CHEEK: Outline = [
+  [0.07, -0.035],
+  [0.075, -0.17],
+  [0.062, -0.27],
+  [0.048, -0.34],
+  [0.035, -0.415],
+  [0, -0.432],
+  [-0.025, -0.425],
+  [-0.04, -0.385],
+  [-0.046, -0.33],
+  [-0.056, -0.26],
+  [-0.064, -0.17],
+  [-0.074, -0.075],
+  [-0.07, -0.035],
+];
+const THIGH_HOLES: Holes = [
+  [0, -0.407, 0.011],
+  [-0.034, -0.332, 0.004],
+  [-0.065, -0.06, 0.004],
+  [0.008, -0.15, 0.022],
+  [0.004, -0.245, 0.017],
+];
+const SHIN_CHEEK: Outline = [
+  [0.026, 0.02],
+  [0.042, -0.06],
+  [0.044, -0.2],
+  [0.03, -0.33],
+  [0.016, -0.392],
+  [-0.012, -0.395],
+  [-0.02, -0.33],
+  [-0.03, -0.15],
+  [-0.042, -0.07],
+  [-0.026, 0.016],
+];
+const SHIN_HOLES: Holes = [
+  [0, 0, 0.007],
+  [0.006, -0.13, 0.013],
+  [0.006, -0.24, 0.011],
+  [0, -0.382, 0.007],
+];
+const ARM_CHEEK: Outline = [
+  [0.028, -0.105],
+  [0.03, -0.25],
+  [0.022, -0.29],
+  [0, -0.303],
+  [-0.022, -0.29],
+  [-0.03, -0.25],
+  [-0.028, -0.105],
+];
+const ARM_HOLES: Holes = [
+  [0, -0.275, 0.008],
+  [0.016, -0.2, 0.007],
+];
+const CHEST_RAIL: Outline = [
+  [-0.088, 0.09],
+  [0.06, 0.095],
+  [0.085, 0.13],
+  [0.085, 0.355],
+  [0.06, 0.385],
+  [-0.088, 0.4],
+];
+const CHEST_RAIL_HOLES: Holes = [
+  [0, 0.17, 0.026],
+  [0, 0.28, 0.026],
+];
+const BACK_PLATE: Outline = [
+  [-0.07, 0.088],
+  [0.07, 0.088],
+  [0.09, 0.105],
+  [0.09, 0.41],
+  [0.07, 0.43],
+  [-0.07, 0.43],
+  [-0.09, 0.41],
+  [-0.09, 0.105],
+];
+const PELVIS_PLATE: Outline = [
+  [-0.135, -0.07],
+  [0.135, -0.07],
+  [0.162, -0.045],
+  [0.162, 0.05],
+  [0.135, 0.075],
+  [-0.135, 0.075],
+  [-0.162, 0.05],
+  [-0.162, -0.045],
+];
+
+function sign(side: Side): number {
+  return side === 'right' ? -1 : 1;
+}
+
+function mirror([x, y, z]: Point, s: number): Point {
+  return [x * s, y, z];
+}
+
+function cheeks(outline: Outline, holes: Holes, x: number, thickness: number) {
+  return [-x, x].map((offset) => plate({ outline, holes, thickness, offset }));
+}
+
+function ears(pin: Point, gap: number, size: Point): BufferGeometry[] {
+  return [-1, 1].map((s) => block(size, [pin[0] + s * gap, pin[1], pin[2]], 0.002));
+}
+
+function bolts(points: readonly Point[], axis: Axis): BufferGeometry[] {
+  return points.map((point) => bolt(point, axis));
+}
+
+function pelvis(): BufferGeometry {
+  return merged([
+    plate({
+      outline: PELVIS_PLATE,
+      holes: [
+        [-0.05, 0.03, 0.012],
+        [0.05, 0.03, 0.012],
+        [-0.05, -0.035, 0.012],
+        [0.05, -0.035, 0.012],
+      ],
+      thickness: 0.016,
+      normal: 'y',
+      offset: 0.118,
+      bevel: 0.003,
+    }),
+    block([0.09, 0.07, 0.1], [0, 0.07, -0.01], 0.01),
+    ...SIDE_IDS.flatMap((side) => {
+      const s = sign(side);
+      const pin = mirror(PINS.hipPelvis, s);
+      return [
+        block([0.03, 0.06, 0.02], [pin[0], 0.08, pin[2] - 0.004], 0.004),
+        ...ears(pin, 0.0105, [0.005, 0.026, 0.026]),
+        rod(0.004, 0.03, pin, 'x'),
+      ];
+    }),
+    ...bolts(
+      [-0.135, -0.08, 0.08, 0.135].flatMap((x): Point[] => [
+        [x, 0.127, 0.06],
+        [x, 0.127, -0.055],
+      ]),
+      'y',
+    ),
+  ]);
+}
+
+function chest(): BufferGeometry {
+  return merged([
+    plate({
+      outline: BACK_PLATE,
+      holes: [[0, 0.3, 0.028]],
+      thickness: 0.01,
+      normal: 'z',
+      offset: -0.095,
+    }),
+    ...cheeks(CHEST_RAIL, CHEST_RAIL_HOLES, 0.112, 0.008),
+    plate({
+      outline: [
+        [-0.12, -0.045],
+        [0.12, -0.045],
+        [0.12, 0.1],
+        [-0.12, 0.1],
+      ],
+      thickness: 0.008,
+      normal: 'y',
+      offset: 0.092,
+    }),
+    block([0.27, 0.04, 0.085], [0, 0.418, -0.02], 0.008),
+    block([0.07, 0.03, 0.06], [0, 0.452, -0.02], 0.008),
+    ...bolts(
+      [-0.1, -0.05, 0, 0.05, 0.1].map((x): Point => [x, 0.418, 0.0235]),
+      'z',
+    ),
+    ...bolts(
+      [-0.117, 0.117].flatMap((x): Point[] => [
+        [x, 0.13, -0.06],
+        [x, 0.36, -0.06],
+        [x, 0.37, 0.05],
+      ]),
+      'x',
+    ),
+  ]);
+}
+
+function upperArm(side: Side): BufferGeometry {
+  const pin = PINS.elbowUpper;
+  const x = sign(side) * 0.0295;
+  return merged([
+    ...cheeks(ARM_CHEEK, ARM_HOLES, 0.026, 0.005),
+    ...ears(pin, 0.0095, [0.005, 0.02, 0.02]),
+    block([0.042, 0.012, 0.018], [0, pin[1] + 0.014, pin[2]], 0.003),
+    rod(0.0035, 0.052, pin, 'x'),
+    rod(0.0085, 0.056, [0, -0.275, 0], 'x'),
+    ...bolts(
+      [
+        [x, -0.16, 0.018],
+        [x, -0.24, 0.018],
+      ],
+      'x',
+    ),
+  ]);
+}
+
+function thigh(side: Side): BufferGeometry {
+  const s = sign(side);
+  const pin = PINS.hipThigh;
+  return merged([
+    ...cheeks(THIGH_CHEEK, THIGH_HOLES, 0.039, 0.006),
+    block([0.072, 0.29, 0.008], [0, -0.19, -0.012], 0.003),
+    block([0.072, 0.02, 0.05], [0, -0.045, -0.035], 0.005),
+    block([0.03, 0.012, 0.03], [0, pin[1] - 0.015, pin[2] - 0.018], 0.003),
+    ...ears(pin, 0.0095, [0.005, 0.024, 0.024]),
+    rod(0.004, 0.03, pin, 'x'),
+    rod(0.005, 0.086, [0, -0.06, -0.065], 'x'),
+    rod(0.004, 0.086, PINS.rocker, 'x'),
+    rod(0.007, 0.086, [0, -0.407, 0], 'x'),
+    ...bolts(
+      [
+        [s * 0.0435, -0.06, -0.065],
+        [s * 0.0435, -0.332, -0.034],
+        [s * 0.0435, -0.1, 0.02],
+        [s * 0.0435, -0.3, 0.02],
+      ],
+      'x',
+    ),
+  ]);
+}
+
+function shin(): BufferGeometry {
+  return merged([
+    rod(0.02, 0.07, [0, 0, 0], 'x', 24),
+    ...cheeks(SHIN_CHEEK, SHIN_HOLES, 0.024, 0.006),
+    block([0.042, 0.25, 0.008], [0, -0.2, 0.03], 0.003),
+    block([0.024, 0.02, 0.02], [0, PINS.shinLug[1], -0.03], 0.004),
+    rod(0.003, 0.04, PINS.shinLug, 'x'),
+    block([0.074, 0.016, 0.03], [0, PINS.ankleShin[1], -0.05], 0.004),
+    ...[-1, 1].flatMap((s) => {
+      const pin: Point = [s * PINS.ankleShin[0], PINS.ankleShin[1], PINS.ankleShin[2]];
+      return [...ears(pin, 0.0085, [0.004, 0.02, 0.022]), rod(0.003, 0.022, pin, 'x')];
+    }),
+    rod(0.0075, 0.072, [0, -0.382, 0], 'x'),
+  ]);
+}
+
+export function footLugGeometry(): BufferGeometry {
+  return merged([
+    block([0.07, 0.012, 0.03], [0, -0.03, -0.045], 0.004),
+    ...[-1, 1].flatMap((s) => {
+      const pin: Point = [s * PINS.ankleFoot[0], PINS.ankleFoot[1], PINS.ankleFoot[2]];
+      return [...ears(pin, 0.0085, [0.004, 0.03, 0.02]), rod(0.003, 0.022, pin, 'x')];
+    }),
+  ]);
+}
+
+export function* frameGeometries(): Generator<void, Map<SegmentId, BufferGeometry>, void> {
+  const frames = new Map<SegmentId, BufferGeometry>([
+    ['pelvis', pelvis()],
+    ['chest', chest()],
+  ]);
+  yield;
+  for (const side of SIDE_IDS) {
+    frames.set(`${side}UpperArm`, upperArm(side));
+    frames.set(`${side}Thigh`, thigh(side));
+    frames.set(`${side}Shin`, shin());
+    yield;
+  }
+  return frames;
+}
