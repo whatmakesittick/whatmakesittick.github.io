@@ -116,9 +116,19 @@ describe('humanoid robot camera views', () => {
     const head = anchorAt(new Vector3(0, 1.6, 0));
     head.rotation.y = HALF_TURN;
     head.updateMatrixWorld(true);
-    const { position, target } = eyePose(head, CAMERA_SHOTS.robotEye.direction);
+    const { position, target } = eyePose(head, null, CAMERA_SHOTS.robotEye.direction);
     expect(position.y).toBeCloseTo(1.6);
     expect(target.z).toBeCloseTo(-EYE_REACH_M);
+  });
+
+  it('aims the eye at the work in front of the robot', () => {
+    const head = anchorAt(new Vector3(0, 1.6, 0));
+    const bay = new Box3(new Vector3(-0.2, 1, 0.3), new Vector3(0, 1.2, 0.5));
+    const { position, target } = eyePose(head, bay, CAMERA_SHOTS.robotEye.direction);
+    const look = target.clone().sub(position);
+    expect(look.length()).toBeCloseTo(EYE_REACH_M);
+    expect(look.y).toBeLessThan(0);
+    expect(look.z).toBeGreaterThan(0);
   });
 
   it('lets the camera dip below the target only while it stays above the floor', () => {

@@ -69,7 +69,7 @@ export const CAMERA_SHOTS: Readonly<Record<CameraView, Shot>> = {
     anchor: 'rightKnee',
     region: 'rightKnee',
     direction: [-0.85, 0.12, -0.5],
-    margin: 1,
+    margin: 1.12,
     distance: CLOSE_UP,
   },
   soleLow: {
@@ -77,7 +77,7 @@ export const CAMERA_SHOTS: Readonly<Record<CameraView, Shot>> = {
     anchor: 'feet',
     region: 'feet',
     direction: [-0.6, 0.1, 0.8],
-    margin: 1,
+    margin: 1.1,
     distance: CLOSE_UP,
   },
   forearmClose: {
@@ -85,7 +85,7 @@ export const CAMERA_SHOTS: Readonly<Record<CameraView, Shot>> = {
     anchor: 'rightForearm',
     region: 'rightForearm',
     direction: [-0.85, 0.3, 0.42],
-    margin: 1,
+    margin: 1.12,
     distance: CLOSE_UP,
   },
   bayClose: {
@@ -93,7 +93,7 @@ export const CAMERA_SHOTS: Readonly<Record<CameraView, Shot>> = {
     anchor: 'bay',
     region: 'bay',
     direction: [-0.78, 0.06, -0.62],
-    margin: 1,
+    margin: 1.1,
     distance: CLOSE_UP,
   },
   openBody: {
@@ -109,7 +109,7 @@ export const CAMERA_SHOTS: Readonly<Record<CameraView, Shot>> = {
     anchor: 'unfinished',
     region: 'awakening',
     direction: [-1, 0.12, 0.15],
-    margin: 1,
+    margin: 1.08,
     distance: WHOLE_BODY,
   },
   robotEye: {
@@ -145,9 +145,15 @@ function closePose(view: CameraView, source: ShotSource, slopes: FramingSlopes):
   return box ? frameBox(box, unit(shot.direction), slopes, shot.margin) : null;
 }
 
-export function eyePose(anchor: Object3D, forward: Direction): CameraPose {
+function headForward(anchor: Object3D, forward: Direction): Vector3 {
+  return unit(forward).applyQuaternion(anchor.getWorldQuaternion(new Quaternion()));
+}
+
+export function eyePose(anchor: Object3D, work: Box3 | null, forward: Direction): CameraPose {
   const position = anchor.getWorldPosition(new Vector3());
-  const look = unit(forward).applyQuaternion(anchor.getWorldQuaternion(new Quaternion()));
+  const look = work
+    ? work.getCenter(new Vector3()).sub(position).normalize()
+    : headForward(anchor, forward);
   return { position, target: position.clone().addScaledVector(look, EYE_REACH_M) };
 }
 
@@ -157,7 +163,7 @@ function customView(view: CameraView, source: ShotSource): CustomView {
     if (shot.kind === 'body') return bodyPose(view, source, slopes);
     if (shot.kind === 'close') return closePose(view, source, slopes);
     const anchor = source.anchor(shot.anchor);
-    return anchor ? eyePose(anchor, shot.direction) : null;
+    return anchor ? eyePose(anchor, source.region(shot.region), shot.direction) : null;
   };
   return { pose, follow: FOLLOW[shot.kind], distance: shot.distance };
 }
