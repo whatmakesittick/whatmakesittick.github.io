@@ -10,9 +10,9 @@
     "url": "https://www.youtube.com/watch?v=cpraXaw7dyc"
   },
   {
-    "title": "Tesla shares video of Optimus autonomously sorting battery cells",
-    "publisher": "Teslarati",
-    "url": "https://www.teslarati.com/tesla-optimus-sorting-battery-cells/"
+    "title": "2023 Investor Day",
+    "publisher": "Tesla",
+    "url": "https://www.youtube.com/watch?v=Hl1zEzVUV7w"
   },
   {
     "title": "Robotic forearm assembly",
@@ -20,14 +20,14 @@
     "url": "https://patents.google.com/patent/WO2026080691A1/en"
   },
   {
-    "title": "Roller screws catalogue",
-    "publisher": "Ewellix",
-    "url": "https://irp.cdn-website.com/619b2fde/files/uploaded/EWELLIX+Roller+Screws+Catalogue+%28%E6%BB%BE%E6%9F%B1%E8%9E%BA%E6%A1%BF%29.pdf"
+    "title": "Mechanically actuated robotic hand",
+    "publisher": "Tesla patent application, Google Patents",
+    "url": "https://patents.google.com/patent/WO2026080687A1/en"
   },
   {
-    "title": "Efficient bipedal robots based on passive-dynamic walkers",
-    "publisher": "Science",
-    "url": "https://www.ias.informatik.tu-darmstadt.de/uploads/Research/LocomotionSeminar/CollinsPower.pdf"
+    "title": "Q2 2024 Update",
+    "publisher": "Tesla",
+    "url": "https://digitalassets.tesla.com/tesla-contents/image/upload/IR/TSLA-Q2-2024-Update.pdf"
   },
   {
     "title": "Tesla (TSLA) Q4 2025 earnings call transcript",
@@ -35,9 +35,29 @@
     "url": "https://www.fool.com/earnings/call-transcripts/2026/01/28/tesla-tsla-q4-2025-earnings-call-transcript/"
   },
   {
-    "title": "Musk expects Tesla Bot to be a much bigger business than its cars",
-    "publisher": "New Atlas",
-    "url": "https://newatlas.com/robotics/musk-investor-day-tesla-robot-update"
+    "title": "Roller screws catalogue",
+    "publisher": "Ewellix",
+    "url": "https://irp.cdn-website.com/619b2fde/files/uploaded/EWELLIX+Roller+Screws+Catalogue+%28%E6%BB%BE%E6%9F%B1%E8%9E%BA%E6%A1%BF%29.pdf"
+  },
+  {
+    "title": "NVIDIA Jetson Thor",
+    "publisher": "NVIDIA",
+    "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/"
+  },
+  {
+    "title": "Efficient Bipedal Robots Based on Passive-Dynamic Walkers",
+    "publisher": "Science",
+    "url": "https://doi.org/10.1126/science.1107799"
+  },
+  {
+    "title": "A public dataset of overground and treadmill walking kinematics and kinetics in healthy individuals",
+    "publisher": "PeerJ",
+    "url": "https://doi.org/10.7717/peerj.4640"
+  },
+  {
+    "title": "Roles of glabrous skin receptors and sensorimotor memory in automatic control of precision grip when lifting rougher or more slippery objects",
+    "publisher": "Experimental Brain Research",
+    "url": "https://doi.org/10.1007/BF00237997"
   },
   {
     "title": "Tesla starts Optimus robot production in California as profit falls 43%",
@@ -50,13 +70,18 @@
     "url": "https://www.tikr.com/blog/musk-says-optimus-robots-will-help-build-optimus-robots-fremonts-line-is-built-for-1-million"
   },
   {
-    "title": "Roles of glabrous skin receptors and sensorimotor memory in automatic control of precision grip when lifting rougher or more slippery objects",
-    "publisher": "Experimental Brain Research",
-    "url": "https://doi.org/10.1007/BF00237997"
+    "title": "Musk expects Tesla Bot to be a much bigger business than its cars",
+    "publisher": "New Atlas",
+    "url": "https://newatlas.com/robotics/musk-investor-day-tesla-robot-update"
   },
   {
-    "title": "NVIDIA Jetson Thor",
-    "publisher": "NVIDIA",
-    "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/"
+    "title": "Why Today’s Humanoids Won’t Learn Dexterity",
+    "publisher": "Rodney Brooks",
+    "url": "https://rodneybrooks.com/why-todays-humanoids-wont-learn-dexterity/"
+  },
+  {
+    "title": "Schaeffler opens lighthouse factory in Taicang where ‘humanoids will make humanoids’",
+    "publisher": "Robotics and Automation News",
+    "url": "https://roboticsandautomationnews.com/2026/10/26/schaeffler-opens-lighthouse-factory-in-taicang-where-humanoids-will-make-humanoids/106303/"
   }
 ]
