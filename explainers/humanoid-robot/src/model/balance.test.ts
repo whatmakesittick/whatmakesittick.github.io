@@ -5,6 +5,7 @@ import {
   FOOT_DOWN_M,
   MID_FOOT,
   SEGMENT_MASS_KG,
+  STEP_BACK_TRANSFERS,
   TRANSFER_SECONDS,
   balanceAt,
   contactsAt,
@@ -34,15 +35,20 @@ const standing: Contacts = {
   gait: 'gen2',
   progress: { right: MID_FOOT, left: MID_FOOT },
   landing: null,
+  unloading: null,
 };
 
 function walkShare(seconds: number, gait: GaitId, grip: GripId = 'right'): number {
   return robotAt(seconds, { fit: 'clean', gait, grip, kneeBend: null }).balance.leftShare;
 }
 
-function walkSeconds(): number[] {
-  const samples = Math.round(FIT_KEYS.settleStart / FINE_SECONDS) + 1;
-  return Array.from({ length: samples }, (_, i) => i * FINE_SECONDS);
+function fineSeconds(from: number, to: number): number[] {
+  const samples = Math.round((to - from) / FINE_SECONDS) + 1;
+  return Array.from({ length: samples }, (_, i) => from + i * FINE_SECONDS);
+}
+
+function largestStep(shares: readonly number[]): number {
+  return Math.max(...shares.slice(1).map((share, i) => Math.abs(share - shares[i])));
 }
 
 function withJoints(pose: Pose, joints: Partial<Pose['joints']>): Pose {
@@ -154,21 +160,21 @@ describe('balance', () => {
     expect(contactsAt(RIGHT_STRIKE_SECONDS, 'gen2', false).landing).toEqual({
       side: 'right',
       done: 0,
-      walking: true,
+      takesAll: true,
     });
     expect(contactsAt(RIGHT_STRIKE_SECONDS + TRANSFER_SECONDS, 'gen2', false).landing?.done).toBe(
       1,
     );
-    expect(contactsAt(FIT_KEYS.settleStart, 'gen2', false).landing?.walking).toBe(false);
+    expect(contactsAt(FIT_KEYS.settleStart, 'gen2', false).landing?.takesAll).toBe(false);
     expect(contactsAt(FIT_KEYS.settleStart, 'gen2', true).landing).toBeNull();
   });
 
   it('shifts the weight without a jump through the walk', () => {
     GAIT_IDS.forEach((gait) => {
-      const shares = walkSeconds().map((seconds) => walkShare(seconds, gait));
-      shares.slice(1).forEach((share, i) => {
-        expect(Math.abs(share - shares[i])).toBeLessThanOrEqual(MAX_SHARE_STEP);
-      });
+      const shares = fineSeconds(0, FIT_KEYS.settleStart).map((seconds) =>
+        walkShare(seconds, gait),
+      );
+      expect(largestStep(shares)).toBeLessThanOrEqual(MAX_SHARE_STEP);
     });
   });
 
@@ -176,5 +182,25 @@ describe('balance', () => {
     expect(1 - walkShare(FITTING_SECONDS, 'gen2', 'right')).toBeGreaterThan(
       1 - walkShare(FITTING_SECONDS, 'gen2', 'light'),
     );
+  });
+
+  it('moves the weight off the right foot, onto it and onto both in the step back', () => {
+    const { offRight, ontoRight, ontoBoth } = STEP_BACK_TRANSFERS;
+    expect(contactsAt(offRight.end, 'gen2', false).unloading).toEqual({ side: 'right', done: 1 });
+    expect(contactsAt(ontoRight.start, 'gen2', false).unloading).toBeNull();
+    expect(contactsAt(ontoRight.end, 'gen2', false).landing).toEqual({
+      side: 'right',
+      done: 1,
+      takesAll: true,
+    });
+    expect(contactsAt(ontoBoth.end, 'gen2', false).landing?.takesAll).toBe(false);
+    expect(walkShare(ontoRight.end, 'gen2')).toBe(0);
+  });
+
+  it('shifts the weight without a jump through the step back', () => {
+    const shares = fineSeconds(FIT_KEYS.withdrawn, FIT_KEYS.stood).map((seconds) =>
+      walkShare(seconds, 'gen2'),
+    );
+    expect(largestStep(shares)).toBeLessThanOrEqual(MAX_SHARE_STEP);
   });
 });

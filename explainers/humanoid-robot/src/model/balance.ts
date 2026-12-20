@@ -22,13 +22,24 @@ export interface Load {
 export interface Landing {
   readonly side: Side;
   readonly done: number;
-  readonly walking: boolean;
+  readonly takesAll: boolean;
+}
+
+export interface Unloading {
+  readonly side: Side;
+  readonly done: number;
 }
 
 export interface Contacts {
   readonly gait: GaitId;
   readonly progress: Readonly<Record<Side, number>>;
   readonly landing: Landing | null;
+  readonly unloading: Unloading | null;
+}
+
+export interface TransferWindow {
+  readonly start: number;
+  readonly end: number;
 }
 
 const CENTRAL_MASSES: Readonly<Record<'head' | 'chest' | 'pelvis', MassShare>> = {
@@ -64,6 +75,18 @@ export const FOOT_DOWN_M = 0.003;
 export const MID_FOOT = 0.5;
 export const MIN_DOUBLE_SUPPORT_SHARE = 0.2;
 export const TRANSFER_SECONDS = MIN_DOUBLE_SUPPORT_SHARE * STEP_SECONDS;
+
+function transferFrom(start: number): TransferWindow {
+  return { start, end: start + TRANSFER_SECONDS };
+}
+
+export const STEP_BACK_TRANSFERS = {
+  offRight: transferFrom(FIT_KEYS.risen - TRANSFER_SECONDS),
+  ontoRight: transferFrom(FIT_KEYS.backStepRight),
+  ontoBoth: transferFrom(FIT_KEYS.backStepLeft),
+} as const;
+
+const SHARED_LANDINGS: readonly number[] = [CLOSING_STEP.lands, FIT_KEYS.backStepLeft];
 
 const MASS_POINTS = MASS_SHARES.map(([id, { kg, along }]) => {
   const [x, y, z] = SEGMENT_ENDS[id];
@@ -115,8 +138,18 @@ function stanceProgress(seconds: number, side: Side): number {
 function landingAt(seconds: number): Landing | null {
   const fall = lastFootfall(seconds);
   if (!fall) return null;
-  const done = smoothstep(seconds, fall.lands, fall.lands + TRANSFER_SECONDS);
-  return { side: fall.side, done, walking: isWalking(fall) };
+  const { start, end } = transferFrom(fall.lands);
+  return {
+    side: fall.side,
+    done: smoothstep(seconds, start, end),
+    takesAll: !SHARED_LANDINGS.includes(fall.lands),
+  };
+}
+
+function unloadingAt(seconds: number): Unloading | null {
+  const { start, end } = STEP_BACK_TRANSFERS.offRight;
+  if (seconds < start || seconds >= FIT_KEYS.backStepRight) return null;
+  return { side: 'right', done: smoothstep(seconds, start, end) };
 }
 
 export function contactsAt(seconds: number, gait: GaitId, standing: boolean): Contacts {
@@ -125,6 +158,7 @@ export function contactsAt(seconds: number, gait: GaitId, standing: boolean): Co
     gait,
     progress: { right: progress('right'), left: progress('left') },
     landing: standing ? null : landingAt(seconds),
+    unloading: standing ? null : unloadingAt(seconds),
   };
 }
 
@@ -161,15 +195,12 @@ function leftShareOn(side: Side): number {
   return side === 'left' ? 1 : 0;
 }
 
-function doubleSupportShare(
-  com: Point,
-  right: Point,
-  left: Point,
-  landing: Landing | null,
-): number {
+function doubleSupportShare(com: Point, right: Point, left: Point, contacts: Contacts): number {
   const still = leftShareBetween(com, right, left);
+  const { landing, unloading } = contacts;
+  if (unloading) return lerp(still, 1 - leftShareOn(unloading.side), unloading.done);
   if (!landing) return still;
-  const settled = landing.walking ? leftShareOn(landing.side) : still;
+  const settled = landing.takesAll ? leftShareOn(landing.side) : still;
   return lerp(1 - leftShareOn(landing.side), settled, landing.done);
 }
 
@@ -188,7 +219,7 @@ export function balanceAt(
   const copLeft = down.left ? copOf(skeleton, 'left', contacts) : null;
   const leftShare =
     copRight && copLeft
-      ? doubleSupportShare(com, copRight, copLeft, contacts.landing)
+      ? doubleSupportShare(com, copRight, copLeft, contacts)
       : leftShareOn(copLeft ? 'left' : 'right');
   const cop =
     copRight && copLeft ? between(copRight, copLeft, leftShare) : (copLeft ?? copRight ?? com);
