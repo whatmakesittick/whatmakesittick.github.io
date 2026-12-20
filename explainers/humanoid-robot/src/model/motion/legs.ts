@@ -1,14 +1,7 @@
 import { Euler, Matrix4, Quaternion, Vector3 } from 'three';
 import { solveTwoBone } from '@core/rig/ik';
 import type { JointId, Point, RootTransform, Side } from '../../ids';
-import {
-  HIP_HALF_SPAN_M,
-  SHIN_M,
-  THIGH_M,
-  X_AXIS,
-  jointAngle,
-  rootQuaternion,
-} from './limbs';
+import { HIP_HALF_SPAN_M, SHIN_M, THIGH_M, X_AXIS, jointAngle, rootQuaternion } from './limbs';
 
 export type JointAngles = Partial<Record<JointId, number>>;
 
