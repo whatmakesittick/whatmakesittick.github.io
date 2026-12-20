@@ -1,10 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { MOMENT_IDS } from '../ids';
 import type { CameraView, ChapterActionId, PresetId } from '../ids';
-import { MOMENTS } from '../model';
+import { FIT_KEYS, MOMENTS } from '../model';
 import { createHumanoidRobotStore } from '../state';
 import type { HumanoidRobotStore } from '../state';
-import { CHAPTER_ACTIONS, activeCameraView, createChapterActions, momentAt } from './actions';
+import {
+  CHAPTER_ACTIONS,
+  REPLAY_FROM_S,
+  activeCameraView,
+  createChapterActions,
+  momentAt,
+} from './actions';
 import { ROBOT_CHOICES, VIEW_TOGGLES } from './dock';
 
 const [fitChoice] = ROBOT_CHOICES;
@@ -121,5 +127,25 @@ describe('humanoid robot chapter actions', () => {
       grip: 'light',
       fit: 'miss',
     });
+  });
+
+  it('replays the lift from either grip chip so the slip or the hold shows at once', () => {
+    ['light', 'right'].forEach((grip) => {
+      const store = pausedIn('fit');
+      store.getState().setPhase(MOMENTS.kneeFlex);
+      act(store, 'grip', grip);
+      expect(store.getState()).toMatchObject({ grip, phase: FIT_KEYS.reachStart, playing: true });
+    });
+    expect(REPLAY_FROM_S.grip).toBeLessThan(FIT_KEYS.liftSlip);
+  });
+
+  it('replays the fit from either first try chip, the dock choice only sets it', () => {
+    ['miss', 'clean'].forEach((fit) => {
+      const store = pausedIn('fit');
+      store.getState().setPhase(MOMENTS.kneeFlex);
+      act(store, 'fit', fit);
+      expect(store.getState()).toMatchObject({ fit, phase: FIT_KEYS.prePin, playing: true });
+    });
+    expect(REPLAY_FROM_S.fit).toBeLessThan(FIT_KEYS.bump);
   });
 });

@@ -2,6 +2,8 @@ import { toRadians } from '@core/math';
 import { describe, expect, it } from 'vitest';
 import { CHAPTER_CONTROL_DEFAULTS, clampKneeBend, createHumanoidRobotStore } from './store';
 
+const END_S = 30;
+
 describe('humanoid robot store', () => {
   it('opens on the first chapter: playing, shell off and revealing, clean fit', () => {
     const state = createHumanoidRobotStore().getState();
@@ -67,5 +69,25 @@ describe('humanoid robot store', () => {
     expect(store.getState().reveal).toBe(true);
     store.getState().toggleView('shell');
     expect(store.getState()).toMatchObject({ reveal: false, view: { shell: true } });
+  });
+
+  it('plays the next chapter when the reader scrolls on after the end', () => {
+    const store = createHumanoidRobotStore();
+    store.getState().applyPreset('real');
+    store.getState().tick(END_S);
+    expect(store.getState()).toMatchObject({ phase: END_S, playing: false });
+    store.getState().applyPreset('fit');
+    expect(store.getState()).toMatchObject({ preset: 'fit', phase: 13.2, playing: true });
+  });
+
+  it('keeps a pause the reader chose, and a framing chip at the end, paused', () => {
+    const store = createHumanoidRobotStore();
+    store.getState().applyPreset('walk');
+    store.getState().pause();
+    store.getState().applyPreset('fit');
+    expect(store.getState().playing).toBe(false);
+    store.getState().setPhase(END_S);
+    store.getState().applyPreset('bayView');
+    expect(store.getState().playing).toBe(false);
   });
 });

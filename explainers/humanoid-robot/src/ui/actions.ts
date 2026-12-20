@@ -2,7 +2,7 @@ import type { ChapterAction } from '@core/explainer';
 import { parseOption } from '@core/ui/parse';
 import { FOCUS_IDS, FRAMING_IDS, GAIT_IDS, GRIP_IDS, MOMENT_IDS } from '../ids';
 import type { CameraView, ChapterActionId, FramingId, MomentId } from '../ids';
-import { MOMENTS } from '../model';
+import { FIT_KEYS, MOMENTS } from '../model';
 import { FRAMING_PRESETS, PRESETS } from '../state';
 import type { HumanoidRobotStoreState } from '../state';
 import { applyFit, fitOf } from './dock';
@@ -13,6 +13,11 @@ export type CameraViewOf = (state: HumanoidRobotStoreState) => CameraView;
 
 const NOTHING_CURRENT = '';
 const MOMENT_TOLERANCE_S = 0.05;
+
+export const REPLAY_FROM_S = {
+  grip: FIT_KEYS.reachStart,
+  fit: FIT_KEYS.prePin,
+} as const;
 
 export function activeCameraView({ preset }: HumanoidRobotStoreState): CameraView {
   return PRESETS[preset].camera;
@@ -25,6 +30,21 @@ function seekMoment(state: HumanoidRobotStoreState, moment: MomentId): void {
 
 export function momentAt(phase: number): MomentId | undefined {
   return MOMENT_IDS.find((moment) => Math.abs(MOMENTS[moment] - phase) <= MOMENT_TOLERANCE_S);
+}
+
+function replayFrom(state: HumanoidRobotStoreState, seconds: number): void {
+  state.setPhase(seconds);
+  state.play();
+}
+
+function replayGrip(state: HumanoidRobotStoreState, value: string): void {
+  state.setGrip(parseOption(value, GRIP_IDS));
+  replayFrom(state, REPLAY_FROM_S.grip);
+}
+
+function replayFit(state: HumanoidRobotStoreState, value: string): void {
+  applyFit(state, value);
+  replayFrom(state, REPLAY_FROM_S.fit);
 }
 
 function applyFraming(state: HumanoidRobotStoreState, framing: FramingId): void {
@@ -64,11 +84,11 @@ export function createChapterActions(
       current: (state) => state.gait,
     },
     grip: {
-      run: (state, value) => state.setGrip(parseOption(value, GRIP_IDS)),
+      run: replayGrip,
       current: (state) => state.grip,
     },
     fit: {
-      run: applyFit,
+      run: replayFit,
       current: fitOf,
     },
   };

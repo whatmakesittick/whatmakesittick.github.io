@@ -72,6 +72,18 @@ function clearKneeBendOnPlay(store: HumanoidRobotStore): HumanoidRobotStore {
   return store;
 }
 
+function hasEnded({ phase, playing }: HumanoidRobotStoreState): boolean {
+  return !playing && phase >= HUMANOID_ROBOT_TIMELINE.cycle;
+}
+
+function playChapterAfterEnd(store: HumanoidRobotStore): HumanoidRobotStore {
+  store.subscribe((state, previous) => {
+    const chapterChanged = state.preset !== previous.preset && !isChipPreset(state.preset);
+    if (chapterChanged && hasEnded(previous) && !state.playing) state.play();
+  });
+  return store;
+}
+
 function endRevealOnShellToggle(store: HumanoidRobotStore): HumanoidRobotStore {
   store.subscribe((state, previous) => {
     const toggled = state.view.shell !== previous.view.shell;
@@ -111,5 +123,5 @@ export function createHumanoidRobotStore(
     },
     { phase: START_PHASE, ...overrides },
   );
-  return endRevealOnShellToggle(clearKneeBendOnPlay(store));
+  return playChapterAfterEnd(endRevealOnShellToggle(clearKneeBendOnPlay(store)));
 }
