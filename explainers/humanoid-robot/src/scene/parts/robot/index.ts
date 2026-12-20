@@ -9,6 +9,7 @@ import { buildHands } from '../hands';
 import { buildInternals } from '../internals';
 import { buildShell } from '../shell';
 import type { BodyLabelId, BuildRobots, FixedLabelId, RobotFigure, RobotsPart } from '../types';
+import { bindEnvironment } from './environment';
 import { bodyLabelsOf, fixedLabelsOf, mountOn, segmentFigure } from './figure';
 import type { Figure } from './figure';
 import type { ModuleInstance, RobotModule, RobotRole, RobotView } from './kit';
@@ -74,6 +75,7 @@ export const buildRobots: BuildRobots = function* (context: PartContext): Steps<
   const labels = fixedLabelsOf(unfinished.figure, given);
   const group = new Group();
   group.add(walker.figure.group, unfinished.figure.group);
+  bindEnvironment(group, context.environment);
   const ease: Ease = { from: 1, to: 1, elapsed: EASE_SECONDS };
   let latest: AssemblyState | null = null;
 
