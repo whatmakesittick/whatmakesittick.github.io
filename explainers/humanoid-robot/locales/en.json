@@ -178,7 +178,7 @@
       "dataSource": "The legs follow the averaged treadmill walking of young adults: Fukuchi, Fukuchi and Duarte (2018), PeerJ 6:e4640, data licence Creative Commons Attribution 4.0. We bent the knees more, as Gen 2 walks, by our own rule. The pace, 0.57 m/s, is ours too: people usually walk at about 1.3 to 1.5 m/s, and in Tesla's December 2023 video Gen 2 walks more slowly than our robot, by our reading. The arm movements are our own."
     },
     "forearm": {
-      "patent": "Actuators in one forearm, Tesla's 2026 patent",
+      "patent": "Linear actuators in one forearm, Tesla's 2026 patent",
       "patentValue": "25",
       "body": "Actuators in the whole 2022 body",
       "bodyValue": "28",
