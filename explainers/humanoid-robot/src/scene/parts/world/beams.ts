@@ -22,7 +22,7 @@ import { merged, rod } from './shapes';
 
 const BEAM = { top: 0.17, floorShare: 0.8, sides: 40 } as const;
 const LAMP = { radius: 0.2, flare: 0.26, height: 0.16, rod: 0.012, lens: 0.17 } as const;
-const STRENGTH: Readonly<Record<Scheme, number>> = { dark: 0.16, light: 0.07 };
+const STRENGTH: Readonly<Record<Scheme, number>> = { dark: 0.16, light: 0.03 };
 const FADE = { near: 0.6, clear: 2.2, far: 30 } as const;
 
 const VERTEX = /* glsl */ `

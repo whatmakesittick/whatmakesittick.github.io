@@ -17,9 +17,9 @@ const POOL_STOPS = [
   [1, 0],
 ] as const;
 const SPILL = { radius: 4.5, glow: 0.12 } as const;
-const GLOW = { dark: 0.75, light: 0.4 } as const;
+const GLOW = { dark: 0.75, light: 0.12 } as const;
 const POLISH = { roughness: 0.36 } as const;
-const REFLECTION = { dark: 0.05, light: 0.1 } as const;
+const REFLECTION = { dark: 0.03, light: 0.04 } as const;
 const LAMP_GLARE = 0.04;
 const LIGHTS_END = '#include <lights_fragment_end>';
 const SEED = 7;

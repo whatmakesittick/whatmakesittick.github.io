@@ -6,6 +6,7 @@ import { buildCart } from './cart';
 import { buildFixture } from './fixture';
 import { buildFloor } from './floor';
 import { buildLine } from './line';
+import { buildRoof } from './roof';
 import { buildShadows } from './shadows';
 
 export const buildWorld: BuildWorld = function* (context) {
@@ -13,7 +14,7 @@ export const buildWorld: BuildWorld = function* (context) {
   group.name = 'world';
   group.add(buildFloor(context));
   yield;
-  group.add(buildBeams(context));
+  group.add(buildBeams(context), buildRoof(context));
   yield;
   const fixture = buildFixture(context);
   group.add(fixture.group);
@@ -26,7 +27,10 @@ export const buildWorld: BuildWorld = function* (context) {
     group,
     labels: new Map<FixedLabelId, Object3D>([['fixture', fixture.label]]),
     setState: (state) => shadows.follow(state),
-    update: () => false,
+    update: (_delta, cameraDistance) => {
+      fixture.xray.setDistance(cameraDistance);
+      return false;
+    },
     floorAt: () => 0,
     dispose: () => undefined,
   };

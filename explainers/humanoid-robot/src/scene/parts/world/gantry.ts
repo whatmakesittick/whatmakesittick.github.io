@@ -76,7 +76,7 @@ function bolt(x: number, y: number, z: number): BufferGeometry {
   return head;
 }
 
-function post(paint: Paint, x: number, z: number, fine: boolean): void {
+export function post(paint: Paint, x: number, z: number, fine: boolean): void {
   const base = plateThickness;
   const top = base + FLANGE.thickness;
   paint.steel.push(
@@ -95,7 +95,7 @@ function post(paint: Paint, x: number, z: number, fine: boolean): void {
   );
 }
 
-function plate(paint: Paint, z: number, fine: boolean): void {
+export function plate(paint: Paint, z: number, fine: boolean): void {
   const y = plateThickness / 2;
   paint.black.push(block([plateWidth, plateThickness, plateDepth], [0, y, z], fine ? 0.004 : 0));
   const top = plateThickness + STRIPE.height / 2;
@@ -108,7 +108,7 @@ function plate(paint: Paint, z: number, fine: boolean): void {
   );
 }
 
-function hoist(paint: Paint, z: number, fine: boolean): void {
+export function hoist(paint: Paint, z: number, fine: boolean): void {
   const [, y] = hoistCentre;
   const [bx, by, bz] = HOIST.body;
   const side = bx / 2;
@@ -149,12 +149,16 @@ function hoist(paint: Paint, z: number, fine: boolean): void {
   });
 }
 
-export function gantry(z: number, fine: boolean, paint: Paint = emptyPaint()): Paint {
-  [-postX, postX].forEach((x) => post(paint, x, z, fine));
+export function crossbar(paint: Paint, z: number): void {
   const beam = iBeam();
   beam.translate(0, 0, z);
   paint.steel.push(beam);
-  plate(paint, z, fine);
+}
+
+export function gantry(z: number, fine: boolean, paint: Paint = emptyPaint()): Paint {
+  [-postX, postX].forEach((x) => post(paint, x, z, fine));
+  crossbar(paint, z);
   hoist(paint, z, fine);
+  plate(paint, z, fine);
   return paint;
 }

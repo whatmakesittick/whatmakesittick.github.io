@@ -1,4 +1,11 @@
-import { BoxGeometry, CylinderGeometry, Quaternion, TorusGeometry, Vector3 } from 'three';
+import {
+  BoxGeometry,
+  CylinderGeometry,
+  Float32BufferAttribute,
+  Quaternion,
+  TorusGeometry,
+  Vector3,
+} from 'three';
 import type { BufferGeometry } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -57,4 +64,16 @@ export function merged(parts: readonly BufferGeometry[]): BufferGeometry {
   parts.forEach((part) => part.dispose());
   ready.forEach((part) => part.dispose());
   return result;
+}
+
+export function filled(
+  geometry: BufferGeometry,
+  name: string,
+  value: readonly number[],
+): BufferGeometry {
+  const count = geometry.getAttribute('position').count;
+  const values = new Float32Array(count * value.length);
+  for (let i = 0; i < values.length; i += 1) values[i] = value[i % value.length];
+  geometry.setAttribute(name, new Float32BufferAttribute(values, value.length));
+  return geometry;
 }
