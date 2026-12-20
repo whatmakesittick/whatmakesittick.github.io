@@ -1,0 +1,78 @@
+import { Vector3 } from 'three';
+import { smoothstep, toRadians } from '@core/math';
+import type { GaitId, Point, RootTransform, Side } from '../../ids';
+import { footPhaseAt, landingFoot, plannedSwing, relaxedToe, stanceFoot } from './feet';
+import type { Swinging } from './feet';
+import { legReach, legShape } from './gait';
+import { STRIDE_SECONDS, strideShare } from './gaitCurve';
+import type { FootPose } from './legs';
+import { hipInWorld } from './legs';
+import { ankleRoomPitch, reachingFoot } from './roll';
+import { rootAt } from './root';
+
+const SWING_LIFT_M: Readonly<Record<GaitId, number>> = { gen2: 0.04, flat: 0.06 };
+const SWING_CLEARANCE = { lift: 0.03, toeUp: toRadians(12) } as const;
+
+const hip = new Vector3();
+
+function hipAt(side: Side, root: RootTransform): Point {
+  const { x, y, z } = hipInWorld(side, root, hip);
+  return [x, y, z];
+}
+
+function plantedFoot(
+  side: Side,
+  step: Parameters<typeof stanceFoot>[0],
+  seconds: number,
+  gait: GaitId,
+  root: RootTransform,
+): FootPose {
+  const { pitch } = stanceFoot(step, seconds, gait);
+  return reachingFoot(step.ankle, pitch, hipAt(side, root));
+}
+
+function liftPose(side: Side, phase: Swinging, gait: GaitId): FootPose {
+  const { from } = phase;
+  return plantedFoot(side, from, from.lifts, gait, rootAt(from.lifts, gait));
+}
+
+function dataAnkle(side: Side, seconds: number, legShare: number): Point {
+  const [x, y, z] = hipAt(side, rootAt(seconds, 'gen2'));
+  const reach = legReach(legShape(legShare, strideShare(seconds)));
+  return [x, y - reach.down, z + reach.ahead];
+}
+
+function dataSwing(side: Side, phase: Swinging, seconds: number): FootPose {
+  const { from, to, progress } = phase;
+  const lift = liftPose(side, phase, 'gen2');
+  const land = landingFoot(to, 'gen2');
+  const shareOf = (at: number) => (at - from.lands) / STRIDE_SECONDS;
+  const start = dataAnkle(side, from.lifts, shareOf(from.lifts));
+  const end = dataAnkle(side, to.lands, shareOf(to.lands));
+  const now = dataAnkle(side, seconds, shareOf(seconds));
+  const blend = smoothstep(progress);
+  const fix = (axis: number) =>
+    (lift.ankle[axis] - start[axis]) * (1 - blend) + (land.ankle[axis] - end[axis]) * blend;
+  const pitchOf = (at: number) => legShape(shareOf(at), strideShare(at)).foot;
+  const pitchFix =
+    (lift.pitch - pitchOf(from.lifts)) * (1 - blend) + (land.pitch - pitchOf(to.lands)) * blend;
+  const arc = Math.sin(Math.PI * progress);
+  return {
+    ankle: [from.ankle[0], now[1] + fix(1) + SWING_CLEARANCE.lift * arc, now[2] + fix(2)],
+    pitch: pitchOf(seconds) + pitchFix + SWING_CLEARANCE.toeUp * arc,
+    toe: relaxedToe(lift, progress),
+  };
+}
+
+export function footAt(side: Side, seconds: number, gait: GaitId, root: RootTransform): FootPose {
+  const phase = footPhaseAt(side, seconds);
+  if (phase.kind === 'stance') return plantedFoot(side, phase.step, seconds, gait, root);
+  if (gait === 'gen2' && phase.to.walking) return dataSwing(side, phase, seconds);
+  const swing = plannedSwing(
+    liftPose(side, phase, gait),
+    landingFoot(phase.to, gait),
+    phase.progress,
+    SWING_LIFT_M[gait],
+  );
+  return { ...swing, pitch: ankleRoomPitch(hipAt(side, root), swing) };
+}

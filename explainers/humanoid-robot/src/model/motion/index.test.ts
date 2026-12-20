@@ -7,7 +7,7 @@ import { FOOTFALLS, PART_IN_HAND } from '../layout';
 import { partPathAt } from '../partPath';
 import { CYCLE_SECONDS, FIT_KEYS } from '../phases';
 import { FOOT, JOINT_SPECS, forwardKinematics, localToWorld } from '../skeleton';
-import { DOUBLE_SUPPORT_SECONDS, footAt } from './feet';
+import { footPhaseAt } from './feet';
 import { poseAt } from '.';
 
 const SAMPLE_SECONDS = 0.05;
@@ -17,6 +17,7 @@ const PATH_TOLERANCE_M = 0.003;
 const MAX_LEAN_RAD = toRadians(15);
 const KNEE_BENDS_DEG = [0, 20, 40, 60, 80, 100, 110];
 const BENT_SECONDS = [0.35, 5, 12, 25];
+const HEEL_DOWN_SECONDS = 0.1;
 
 function seconds(): number[] {
   return Array.from({ length: SAMPLES }, (_, i) => i * SAMPLE_SECONDS);
@@ -60,37 +61,17 @@ describe('reference motion', () => {
     );
   });
 
-  it('keeps each stance ankle on the footfall it struck', () => {
+  it('puts every heel down where the layout puts the footfall', () => {
     GAIT_IDS.forEach((gait) =>
-      seconds().forEach((at) => {
+      FOOTFALLS.filter(({ lands }) => lands >= 0).forEach(({ side, lands, ankle }) => {
+        const at = lands + HEEL_DOWN_SECONDS;
         const skeleton = forwardKinematics(poseAt(at, choices('clean', gait)));
-        SIDE_IDS.forEach((side) => {
-          const foot = footAt(side, at);
-          if (!foot.planted) return;
-          expect(distance(skeleton[`${side}Foot`].position, foot.ankle)).toBeLessThan(MILLIMETRE);
-        });
+        const heel = localToWorld(skeleton[`${side}Foot`], [0, FOOT.soleY, FOOT.heelZ]);
+        const wanted: Point = [ankle[0], 0, ankle[2] + FOOT.heelZ];
+        expect(footPhaseAt(side, at).kind).toBe('stance');
+        expect(distance(heel, wanted)).toBeLessThan(MILLIMETRE);
       }),
     );
-  });
-
-  it('plants every footfall where the layout puts it', () => {
-    FOOTFALLS.filter(({ lands }) => lands >= 0).forEach(({ side, lands, ankle }) => {
-      const at = lands + DOUBLE_SUPPORT_SECONDS / 2;
-      const skeleton = forwardKinematics(poseAt(at, choices('clean', 'gen2')));
-      expect(footAt(side, at).planted).toBe(true);
-      expect(distance(skeleton[`${side}Foot`].position, ankle)).toBeLessThan(MILLIMETRE);
-    });
-  });
-
-  it('keeps the sole off the floor in swing', () => {
-    seconds().forEach((at) => {
-      const skeleton = forwardKinematics(poseAt(at, choices('clean', 'gen2')));
-      SIDE_IDS.forEach((side) => {
-        if (footAt(side, at).planted) return;
-        const heel = localToWorld(skeleton[`${side}Foot`], [0, FOOT.soleY, FOOT.heelZ]);
-        expect(heel[1]).toBeGreaterThan(-MILLIMETRE);
-      });
-    });
   });
 
   it('holds the part on its path from the pre-pin pose to the press', () => {

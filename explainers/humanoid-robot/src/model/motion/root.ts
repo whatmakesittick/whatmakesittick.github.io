@@ -3,23 +3,22 @@ import type { Key } from '@core/rig/curve';
 import { SIDE_IDS } from '../../ids';
 import type { GaitId, Point, RootTransform } from '../../ids';
 import { ANKLE_HEIGHT, FOOTFALLS, STANCE_HALF_WIDTH } from '../layout';
-import { CROUCH_KNEE_DEG, FIT_KEYS, HEEL_STRIKES, STEP_LENGTH_M, STEP_SECONDS } from '../phases';
-import { footAt } from './feet';
+import { CROUCH_KNEE_DEG, FIT_KEYS } from '../phases';
+import { LAST_STRIKE_SECONDS, footPhaseAt, stanceFoot } from './feet';
 import { easedKeys } from './keys';
 import { HIP_HALF_SPAN_M, LEG_REACH_M, SHIN_M, THIGH_M } from './limbs';
+import { WALK_SPEED, blendRoots, meanWalkZ, walkRoot } from './walk';
 
-export const WALK_HEIGHT_M: Readonly<Record<GaitId, number>> = { gen2: 0.88, flat: 0.86 };
-export const STAND_HEIGHT_M = 0.905;
 export const LEAN_RAD = toRadians(12);
 export const CROUCH_BACK_M = -0.04;
 
-const SWAY_M: Readonly<Record<GaitId, number>> = { gen2: 0.015, flat: 0.04 };
-const STRIDE_SECONDS = 2 * STEP_SECONDS;
-const SWAY_CENTRE_SECONDS = 0.1;
-const WALK_SPEED = STEP_LENGTH_M / STEP_SECONDS;
-const WALK_START_Z = (FOOTFALLS[0].ankle[2] + FOOTFALLS[1].ankle[2]) / 2;
-const LAST_STRIKE_SECONDS = HEEL_STRIKES[HEEL_STRIKES.length - 1].lands;
-const STATION_Z = FOOTFALLS[HEEL_STRIKES.length].ankle[2];
+const SETTLE_KNEE_RAD = toRadians(20);
+const STEP_BACK_KNEE_RAD = toRadians(38);
+const STAND_KNEE_RAD = toRadians(15);
+const WEIGHT_SHIFT_M = 0.05;
+const BACK_SHIFT = { start: 0.4, early: 0.02, over: 0.6, late: 0.03, settle: 0.1, rest: 0.03 };
+const BALANCE = { reach: 0.004, height: 0.003, reachPeriod: 2.2, heightPeriod: 3.1, fade: 0.6 };
+const STATION_Z = FOOTFALLS[FOOTFALLS.length - 3].ankle[2];
 const BACK_Z = FOOTFALLS[FOOTFALLS.length - 1].ankle[2];
 const FOOT_OFFSET_X = STANCE_HALF_WIDTH - HIP_HALF_SPAN_M;
 
@@ -27,18 +26,40 @@ function legSpan(kneeRad: number): number {
   return Math.sqrt(THIGH_M ** 2 + SHIN_M ** 2 + 2 * THIGH_M * SHIN_M * Math.cos(kneeRad));
 }
 
-export const CROUCH_HEIGHT_M =
-  ANKLE_HEIGHT +
-  Math.sqrt(legSpan(toRadians(CROUCH_KNEE_DEG)) ** 2 - FOOT_OFFSET_X ** 2 - CROUCH_BACK_M ** 2);
+function heightFor(kneeRad: number, behind = 0): number {
+  return ANKLE_HEIGHT + Math.sqrt(legSpan(kneeRad) ** 2 - FOOT_OFFSET_X ** 2 - behind ** 2);
+}
 
-const LAST_WALK_Z = WALK_START_Z + WALK_SPEED * LAST_STRIKE_SECONDS;
+export const CROUCH_HEIGHT_M = heightFor(toRadians(CROUCH_KNEE_DEG), CROUCH_BACK_M);
+export const STAND_HEIGHT_M = heightFor(STAND_KNEE_RAD);
+
+const X_KEYS: readonly Key<number>[] = [
+  [FIT_KEYS.settleStart, 0],
+  [FIT_KEYS.withdrawn + 0.3, 0],
+  [FIT_KEYS.backStepRight - 0.4, WEIGHT_SHIFT_M],
+  [FIT_KEYS.backStepRight - 0.15, WEIGHT_SHIFT_M],
+  [FIT_KEYS.backStepLeft - 0.35, -WEIGHT_SHIFT_M],
+  [FIT_KEYS.backStepLeft - 0.1, -WEIGHT_SHIFT_M],
+  [FIT_KEYS.stood, 0],
+];
 
 const Z_KEYS: readonly Key<number>[] = [
   [FIT_KEYS.settleStart, STATION_Z],
   [FIT_KEYS.crouched, STATION_Z + CROUCH_BACK_M],
   [FIT_KEYS.withdrawn, STATION_Z + CROUCH_BACK_M],
-  [FIT_KEYS.risen, STATION_Z + CROUCH_BACK_M],
-  [FIT_KEYS.stood, BACK_Z],
+  [FIT_KEYS.risen, STATION_Z],
+  [FIT_KEYS.backStepRight - BACK_SHIFT.start, STATION_Z - BACK_SHIFT.early],
+  [FIT_KEYS.backStepRight + BACK_SHIFT.over, BACK_Z + BACK_SHIFT.late],
+  [FIT_KEYS.stood - BACK_SHIFT.settle, BACK_Z + BACK_SHIFT.rest],
+];
+
+const HEIGHT_KEYS: readonly Key<number>[] = [
+  [FIT_KEYS.settleStart, heightFor(SETTLE_KNEE_RAD)],
+  [FIT_KEYS.crouched, CROUCH_HEIGHT_M],
+  [FIT_KEYS.withdrawn, CROUCH_HEIGHT_M],
+  [FIT_KEYS.risen, heightFor(STEP_BACK_KNEE_RAD)],
+  [FIT_KEYS.backStepLeft, heightFor(STEP_BACK_KNEE_RAD)],
+  [FIT_KEYS.stood, STAND_HEIGHT_M],
 ];
 
 const LEAN_KEYS: readonly Key<number>[] = [
@@ -48,33 +69,30 @@ const LEAN_KEYS: readonly Key<number>[] = [
   [FIT_KEYS.risen, 0],
 ];
 
-function heightKeys(gait: GaitId): readonly Key<number>[] {
-  return [
-    [FIT_KEYS.settleStart, WALK_HEIGHT_M[gait]],
-    [FIT_KEYS.crouched, CROUCH_HEIGHT_M],
-    [FIT_KEYS.withdrawn, CROUCH_HEIGHT_M],
-    [FIT_KEYS.risen, STAND_HEIGHT_M],
-  ];
+function balanceFade(seconds: number): number {
+  return (
+    smoothstep(seconds, FIT_KEYS.crouched, FIT_KEYS.crouched + BALANCE.fade) *
+    (1 - smoothstep(seconds, FIT_KEYS.withdrawn - BALANCE.fade, FIT_KEYS.withdrawn))
+  );
 }
 
-function hermiteInto(from: number, to: number, startSlope: number, share: number): number {
-  const s2 = share * share;
-  const s3 = s2 * share;
-  return (2 * s3 - 3 * s2 + 1) * from + (s3 - 2 * s2 + share) * startSlope + (3 * s2 - 2 * s3) * to;
+function balanceWave(seconds: number, period: number): number {
+  return Math.sin((2 * Math.PI * (seconds - FIT_KEYS.crouched)) / period);
 }
 
-export function walkPelvisZ(seconds: number): number {
-  if (seconds <= LAST_STRIKE_SECONDS) return WALK_START_Z + WALK_SPEED * seconds;
-  if (seconds >= FIT_KEYS.settleStart) return easedKeys(Z_KEYS, seconds);
-  const span = FIT_KEYS.settleStart - LAST_STRIKE_SECONDS;
-  const share = (seconds - LAST_STRIKE_SECONDS) / span;
-  return hermiteInto(LAST_WALK_Z, STATION_Z, WALK_SPEED * span, share);
-}
-
-function swayX(seconds: number, gait: GaitId): number {
-  const fade = 1 - smoothstep(seconds, LAST_STRIKE_SECONDS, FIT_KEYS.settleStart);
-  const phase = (2 * Math.PI * (seconds - SWAY_CENTRE_SECONDS)) / STRIDE_SECONDS;
-  return -SWAY_M[gait] * Math.sin(phase) * fade;
+function stationRoot(seconds: number): RootTransform {
+  const fade = balanceFade(seconds);
+  return {
+    position: [
+      easedKeys(X_KEYS, seconds),
+      easedKeys(HEIGHT_KEYS, seconds) +
+        fade * BALANCE.height * balanceWave(seconds, BALANCE.heightPeriod),
+      easedKeys(Z_KEYS, seconds) + fade * BALANCE.reach * balanceWave(seconds, BALANCE.reachPeriod),
+    ],
+    yaw: 0,
+    pitch: easedKeys(LEAN_KEYS, seconds),
+    roll: 0,
+  };
 }
 
 function reachableHeight(pelvis: Point, ankle: Point, hipX: number): number {
@@ -83,28 +101,49 @@ function reachableHeight(pelvis: Point, ankle: Point, hipX: number): number {
   return ankle[1] + Math.sqrt(Math.max(LEG_REACH_M ** 2 - dx * dx - dz * dz, 0));
 }
 
-function heightWithin(pelvis: Point, seconds: number): number {
-  return SIDE_IDS.reduce((height, side) => {
+function plantedAnkle(side: 'right' | 'left', seconds: number, gait: GaitId): Point | null {
+  const phase = footPhaseAt(side, seconds);
+  return phase.kind === 'stance' ? stanceFoot(phase.step, seconds, gait).ankle : null;
+}
+
+function withinReach(root: RootTransform, seconds: number, gait: GaitId): RootTransform {
+  const [x, y, z] = root.position;
+  const height = SIDE_IDS.reduce((most, side) => {
     const hipX = side === 'right' ? -HIP_HALF_SPAN_M : HIP_HALF_SPAN_M;
-    return Math.min(height, reachableHeight(pelvis, footAt(side, seconds).ankle, hipX));
-  }, pelvis[1]);
+    const ankle = plantedAnkle(side, seconds, gait);
+    return ankle ? Math.min(most, reachableHeight(root.position, ankle, hipX)) : most;
+  }, y);
+  return { ...root, position: [x, height, z] };
 }
 
 export function rootAt(seconds: number, gait: GaitId): RootTransform {
-  const wanted: Point = [
-    swayX(seconds, gait),
-    easedKeys(heightKeys(gait), seconds),
-    walkPelvisZ(seconds),
-  ];
-  return {
-    position: [wanted[0], heightWithin(wanted, seconds), wanted[2]],
-    yaw: 0,
-    pitch: easedKeys(LEAN_KEYS, seconds),
-    roll: 0,
-  };
+  if (seconds <= LAST_STRIKE_SECONDS) return walkRoot(seconds, gait);
+  if (seconds >= FIT_KEYS.settleStart) return withinReach(stationRoot(seconds), seconds, gait);
+  const share = smoothstep(seconds, LAST_STRIKE_SECONDS, FIT_KEYS.settleStart);
+  const blended = blendRoots(walkRoot(seconds, gait), stationRoot(seconds), share);
+  const [x, y] = blended.position;
+  return { ...blended, position: [x, y, stoppingZ(seconds, gait)] };
+}
+
+function hermiteInto(from: number, to: number, startSlope: number, share: number): number {
+  const s2 = share * share;
+  const s3 = s2 * share;
+  return (2 * s3 - 3 * s2 + 1) * from + (s3 - 2 * s2 + share) * startSlope + (3 * s2 - 2 * s3) * to;
+}
+
+function stoppingZ(seconds: number, gait: GaitId): number {
+  const span = FIT_KEYS.settleStart - LAST_STRIKE_SECONDS;
+  const share = (seconds - LAST_STRIKE_SECONDS) / span;
+  const from = walkRoot(LAST_STRIKE_SECONDS, gait).position[2];
+  return hermiteInto(from, STATION_Z, WALK_SPEED * span, share);
 }
 
 export function stationZ(seconds: number): number {
-  if (seconds < FIT_KEYS.settleStart) return walkPelvisZ(seconds);
+  if (seconds <= LAST_STRIKE_SECONDS) return meanWalkZ(seconds);
+  if (seconds < FIT_KEYS.settleStart) {
+    const span = FIT_KEYS.settleStart - LAST_STRIKE_SECONDS;
+    const share = (seconds - LAST_STRIKE_SECONDS) / span;
+    return hermiteInto(meanWalkZ(LAST_STRIKE_SECONDS), STATION_Z, WALK_SPEED * span, share);
+  }
   return seconds < FIT_KEYS.backStepRight ? STATION_Z : BACK_Z;
 }

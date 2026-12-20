@@ -1,45 +1,65 @@
 import { smoothstep } from '@core/math';
-import type { Point, Side } from '../../ids';
+import { SIDE_IDS } from '../../ids';
+import type { GaitId, Side } from '../../ids';
 import { FOOTFALLS } from '../layout';
 import type { Footfall } from '../layout';
-import { STEP_SECONDS } from '../phases';
+import { CLOSING_STEP, HEEL_STRIKES } from '../phases';
+import { STANCE_SHARE, STRIDE_SECONDS, strideShare } from './gaitCurve';
+import { stanceFootPitch } from './gait';
 import { blendPoint } from './keys';
+import type { FootPose } from './legs';
+import { rolledFoot } from './roll';
 
-export const DOUBLE_SUPPORT_SECONDS = 0.2;
+export const LAST_STRIKE_SECONDS = HEEL_STRIKES[HEEL_STRIKES.length - 1].lands;
+export const DOUBLE_SUPPORT_SECONDS = (STANCE_SHARE - 0.5) * STRIDE_SECONDS;
 export const SWING_LIFT_M = 0.05;
 
-const SWING_SECONDS = STEP_SECONDS - DOUBLE_SUPPORT_SECONDS;
-
-export interface FootState {
-  readonly ankle: Point;
-  readonly planted: boolean;
-}
+const TOE_RELAX_SHARE = 0.5;
+const PITCH_SETTLE = { from: 0.15, to: 0.7 } as const;
+const BACK_SWING_SECONDS: Readonly<Record<Side, number>> = { right: 0.4, left: 0.45 };
 
 interface Step extends Footfall {
   readonly lifts: number;
+  readonly rolls: boolean;
+  readonly walking: boolean;
 }
 
-function otherSide(side: Side): Side {
-  return side === 'right' ? 'left' : 'right';
+export interface Planted {
+  readonly kind: 'stance';
+  readonly step: Step;
+  readonly legShare: number;
 }
 
-function footfallsOf(side: Side): readonly Footfall[] {
-  return FOOTFALLS.filter((footfall) => footfall.side === side);
+export interface Swinging {
+  readonly kind: 'swing';
+  readonly from: Step;
+  readonly to: Step;
+  readonly progress: number;
 }
 
-function liftTime(side: Side, landing: Footfall): number {
-  const before = footfallsOf(otherSide(side)).filter(({ lands }) => lands < landing.lands);
-  const support = before.length
-    ? before[before.length - 1].lands + DOUBLE_SUPPORT_SECONDS
-    : -Infinity;
-  return Math.max(landing.lands - SWING_SECONDS, support);
+export type FootPhase = Planted | Swinging;
+
+function isWalkingStrike({ lands }: Footfall): boolean {
+  return lands >= 0 && lands <= LAST_STRIKE_SECONDS;
+}
+
+function liftsInStride(footfall: Footfall | undefined): boolean {
+  return !!footfall && (isWalkingStrike(footfall) || footfall.lands === CLOSING_STEP.lands);
 }
 
 function stepsOf(side: Side): readonly Step[] {
-  return footfallsOf(side).map((footfall, i) => ({
-    ...footfall,
-    lifts: i === 0 ? footfall.lands : liftTime(side, footfall),
-  }));
+  const footfalls = FOOTFALLS.filter((footfall) => footfall.side === side);
+  return footfalls.map((footfall, i) => {
+    const rolls = liftsInStride(footfalls[i + 1]);
+    return {
+      ...footfall,
+      rolls,
+      walking: footfall.lands <= LAST_STRIKE_SECONDS,
+      lifts: rolls
+        ? footfall.lands + STANCE_SHARE * STRIDE_SECONDS
+        : (footfalls[i + 1]?.lands ?? Infinity) - BACK_SWING_SECONDS[side],
+    };
+  });
 }
 
 const STEPS: Readonly<Record<Side, readonly Step[]>> = {
@@ -47,18 +67,65 @@ const STEPS: Readonly<Record<Side, readonly Step[]>> = {
   left: stepsOf('left'),
 };
 
-function plantedIndex(steps: readonly Step[], seconds: number): number {
+export function footPhaseAt(side: Side, seconds: number): FootPhase {
+  const steps = STEPS[side];
   const next = steps.findIndex(({ lands }) => lands > seconds);
-  return next === -1 ? steps.length - 1 : Math.max(next - 1, 0);
+  const index = next === -1 ? steps.length - 1 : Math.max(next - 1, 0);
+  const step = steps[index];
+  const following = steps[index + 1];
+  if (!following || seconds < step.lifts) {
+    return { kind: 'stance', step, legShare: (seconds - step.lands) / STRIDE_SECONDS };
+  }
+  const progress = (seconds - step.lifts) / (following.lands - step.lifts);
+  return { kind: 'swing', from: step, to: following, progress };
 }
 
-export function footAt(side: Side, seconds: number): FootState {
-  const steps = STEPS[side];
-  const index = plantedIndex(steps, seconds);
-  const current = steps[index];
-  const next = steps[index + 1];
-  if (!next || seconds <= next.lifts) return { ankle: current.ankle, planted: true };
-  const share = (seconds - next.lifts) / (next.lands - next.lifts);
-  const [x, y, z] = blendPoint(current.ankle, next.ankle, smoothstep(share));
-  return { ankle: [x, y + SWING_LIFT_M * Math.sin(Math.PI * share), z], planted: false };
+export function rollsOnData(step: Step, gait: GaitId): boolean {
+  return gait === 'gen2' && step.walking;
+}
+
+export function stanceFoot(step: Step, seconds: number, gait: GaitId): FootPose {
+  if (!rollsOnData(step, gait)) return { ankle: step.ankle, pitch: 0, toe: 0 };
+  const legShare = (seconds - step.lands) / STRIDE_SECONDS;
+  return rolledFoot(step.ankle, stanceFootPitch(legShare, strideShare(seconds), step.rolls));
+}
+
+export function landingFoot(step: Step, gait: GaitId): FootPose {
+  return stanceFoot(step, step.lands, gait);
+}
+
+export function liftingFoot(step: Step, gait: GaitId): FootPose {
+  return stanceFoot(step, step.lifts, gait);
+}
+
+export function relaxedToe(lift: FootPose, progress: number): number {
+  return lift.toe * (1 - smoothstep(progress, 0, TOE_RELAX_SHARE));
+}
+
+export function plannedSwing(
+  from: FootPose,
+  to: FootPose,
+  progress: number,
+  lift: number,
+): FootPose {
+  const [x, y, z] = blendPoint(from.ankle, to.ankle, smoothstep(progress));
+  const settle = smoothstep(progress, PITCH_SETTLE.from, PITCH_SETTLE.to);
+  return {
+    ankle: [x, y + lift * Math.sin(Math.PI * progress), z],
+    pitch: from.pitch + (to.pitch - from.pitch) * settle,
+    toe: relaxedToe(from, progress),
+  };
+}
+
+export function footPlanted(side: Side, seconds: number): boolean {
+  return footPhaseAt(side, seconds).kind === 'stance';
+}
+
+export function plantedSides(seconds: number): readonly Side[] {
+  return SIDE_IDS.filter((side) => footPlanted(side, seconds));
+}
+
+export function plantedStepAt(side: Side, seconds: number): Step | null {
+  const phase = footPhaseAt(side, seconds);
+  return phase.kind === 'stance' ? phase.step : null;
 }

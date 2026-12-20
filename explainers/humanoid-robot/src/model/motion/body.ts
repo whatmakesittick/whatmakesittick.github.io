@@ -4,11 +4,11 @@ import type { GaitId, Pose, RootTransform } from '../../ids';
 import { ANKLE_HEIGHT } from '../layout';
 import { JOINT_SPECS, restPose } from '../skeleton';
 import { walkingArms } from './arms';
-import { footAt } from './feet';
 import type { JointAngles } from './legs';
 import { legJoints } from './legs';
 import { SHIN_M, THIGH_M } from './limbs';
 import { rootAt, stationZ } from './root';
+import { footAt } from './steps';
 
 const WALK_NECK_PITCH_RAD = toRadians(8);
 const MAX_SHIN_TILT_RAD = toRadians(28);
@@ -25,7 +25,7 @@ export interface Body {
 function walkingBody(seconds: number, gait: GaitId): Body {
   const root = rootAt(seconds, gait);
   const legs = SIDE_IDS.reduce<JointAngles>(
-    (joints, side) => ({ ...joints, ...legJoints(side, root, footAt(side, seconds).ankle) }),
+    (joints, side) => ({ ...joints, ...legJoints(side, root, footAt(side, seconds, gait, root)) }),
     {},
   );
   return { root, legs };
@@ -80,6 +80,8 @@ export function basePose(seconds: number, gait: GaitId, kneeBend: number | null)
       ...restPose().joints,
       ...legs,
       ...walkingArms(seconds, legs),
+      torsoYaw: -root.yaw,
+      torsoRoll: -root.roll,
       neckPitch: WALK_NECK_PITCH_RAD,
     },
   };
