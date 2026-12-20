@@ -67,6 +67,13 @@ describe('grip', () => {
     expect(reading.need).toBeCloseTo(HOLD_NEED_N, 9);
   });
 
+  it('keeps the grip on the fitted part until the fingers open', () => {
+    const closed = gripAt(FIT_KEYS.pressed, 'right', fitIn('fitted'));
+    expect(closed).toMatchObject({ holding: true, squeeze: GRIP_SQUEEZE_N.right });
+    expect(closed.need).toBeCloseTo(HOLD_NEED_N, 9);
+    expect(gripAt(FIT_KEYS.fingersOpen, 'right', fitIn('fitted')).holding).toBe(false);
+  });
+
   it('reads an empty hand when the part is not in it', () => {
     (['fitted', 'falling', 'floor'] as const).forEach((place) => {
       const reading = gripAt(FIT_KEYS.withdrawn, 'light', fitIn(place));

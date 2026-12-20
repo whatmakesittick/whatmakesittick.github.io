@@ -17,8 +17,16 @@ export const GRIP_SQUEEZE_N: Readonly<Record<GripId, number>> = {
 
 const LIFT_END = FIT_KEYS.reachStart + LIFT_SECONDS;
 
-export function isHeld({ place }: FitReading): boolean {
+function isHeld({ place }: FitReading): boolean {
   return place === 'hand' || place === 'path';
+}
+
+function fingersStillClosed({ place }: FitReading, seconds: number): boolean {
+  return place === 'fitted' && seconds < FIT_KEYS.fingersOpen;
+}
+
+function isGripped(seconds: number, fit: FitReading): boolean {
+  return isHeld(fit) || fingersStillClosed(fit, seconds);
 }
 
 export function liftAccelAt(seconds: number): number {
@@ -31,7 +39,7 @@ export function gripNeedAt(seconds: number): number {
 }
 
 export function gripAt(seconds: number, grip: GripId, fit: FitReading): GripReading {
-  if (!isHeld(fit))
+  if (!isGripped(seconds, fit))
     return { holding: false, squeeze: 0, need: 0, slipping: false, partWeight: PART_WEIGHT_N };
   const squeeze = GRIP_SQUEEZE_N[grip];
   const need = gripNeedAt(seconds);

@@ -4,13 +4,8 @@ import type { CameraView, ChapterActionId, PresetId } from '../ids';
 import { FIT_KEYS, MOMENTS } from '../model';
 import { createHumanoidRobotStore } from '../state';
 import type { HumanoidRobotStore } from '../state';
-import {
-  CHAPTER_ACTIONS,
-  REPLAY_FROM_S,
-  activeCameraView,
-  createChapterActions,
-  momentAt,
-} from './actions';
+import { momentAt } from '../timeline';
+import { CHAPTER_ACTIONS, REPLAY_FROM_S, activeCameraView, createChapterActions } from './actions';
 import { ROBOT_CHOICES, VIEW_TOGGLES } from './dock';
 
 const [fitChoice] = ROBOT_CHOICES;
@@ -67,7 +62,7 @@ describe('humanoid robot dock', () => {
 
 describe('humanoid robot chapter actions', () => {
   it('pauses on a moment and marks it current only there', () => {
-    const store = createHumanoidRobotStore();
+    const store = pausedIn('body');
     MOMENT_IDS.forEach((moment) => {
       act(store, 'moment', moment);
       expect(store.getState()).toMatchObject({ playing: false, phase: MOMENTS[moment] });
@@ -130,8 +125,9 @@ describe('humanoid robot chapter actions', () => {
   });
 
   it('replays the lift from either grip chip so the slip or the hold shows at once', () => {
-    ['light', 'right'].forEach((grip) => {
+    (['light', 'right'] as const).forEach((grip) => {
       const store = pausedIn('fit');
+      store.getState().setGrip(grip === 'light' ? 'right' : 'light');
       store.getState().setPhase(MOMENTS.kneeFlex);
       act(store, 'grip', grip);
       expect(store.getState()).toMatchObject({ grip, phase: FIT_KEYS.reachStart, playing: true });
@@ -140,12 +136,27 @@ describe('humanoid robot chapter actions', () => {
   });
 
   it('replays the fit from either first try chip, the dock choice only sets it', () => {
-    ['miss', 'clean'].forEach((fit) => {
+    (['miss', 'clean'] as const).forEach((fit) => {
       const store = pausedIn('fit');
+      store.getState().setFit(fit === 'miss' ? 'clean' : 'miss');
       store.getState().setPhase(MOMENTS.kneeFlex);
       act(store, 'fit', fit);
       expect(store.getState()).toMatchObject({ fit, phase: FIT_KEYS.prePin, playing: true });
     });
     expect(REPLAY_FROM_S.fit).toBeLessThan(FIT_KEYS.bump);
+  });
+
+  it('leaves the scene alone when the pressed chip is already current', () => {
+    const store = pausedIn('fit');
+    store.getState().setPhase(FIT_S);
+    act(store, 'grip', 'right');
+    act(store, 'fit', 'clean');
+    expect(store.getState()).toMatchObject({ phase: FIT_S, playing: false });
+  });
+
+  it('keeps the reveal of the first chapter when its own framing chip is pressed', () => {
+    const store = pausedIn('body');
+    act(store, 'framing', 'walker');
+    expect(store.getState()).toMatchObject({ preset: 'body', reveal: true });
   });
 });

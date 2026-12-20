@@ -1,8 +1,8 @@
 import type { ExplainerStore, Playback, PlaybackState } from '@core/explainer';
 import { clamp, toRadians } from '@core/math';
 import { createExplainerStore } from '@core/store';
-import { PRESET_IDS } from '../ids';
-import type { ActuatorFocus, FitId, GaitId, GripId, PresetId, ViewOptions } from '../ids';
+import type { ActuatorFocus, FitId, GaitId, GripId, PhaseId, PresetId, ViewOptions } from '../ids';
+import { phaseAt } from '../model/phases';
 import { SPEED_RANGE } from '../model/playback';
 import { HUMANOID_ROBOT_TIMELINE } from '../timeline';
 import { DEFAULT_VIEW, PRESETS, isChipPreset } from './presets';
@@ -44,6 +44,7 @@ export const CHAPTER_CONTROL_DEFAULTS: Readonly<ChapterControls> = {
 };
 
 const DEFAULT_FIT: FitId = 'clean';
+const KNEE_BEND_PHASE: PhaseId = 'walk';
 
 const START_PRESET: PresetId = 'body';
 const START = PRESETS[START_PRESET];
@@ -53,21 +54,22 @@ export function clampKneeBend(radians: number): number {
   return clamp(radians, toRadians(KNEE_BEND_RANGE.min), toRadians(KNEE_BEND_RANGE.max));
 }
 
-function presetIdOf(preset: Preset): PresetId | undefined {
-  return PRESET_IDS.find((id) => PRESETS[id] === preset);
-}
-
 function presetFields(preset: Preset): Partial<HumanoidRobotFields> {
-  const id = presetIdOf(preset);
   const reveal = { reveal: preset.reveal };
-  if (!id || isChipPreset(id)) return reveal;
+  if (preset.keepsControls) return reveal;
   return { ...CHAPTER_CONTROL_DEFAULTS, ...reveal };
 }
 
-function clearKneeBendOnPlay(store: HumanoidRobotStore): HumanoidRobotStore {
+function kneeBendEnds(state: HumanoidRobotStoreState, previous: HumanoidRobotStoreState): boolean {
+  const started = state.playing && !previous.playing;
+  return started || phaseAt(state.phase) !== KNEE_BEND_PHASE;
+}
+
+function keepKneeBendInPausedWalk(store: HumanoidRobotStore): HumanoidRobotStore {
   store.subscribe((state, previous) => {
-    const started = state.playing && !previous.playing;
-    if (started && state.kneeBend !== null) store.setState({ kneeBend: null });
+    if (state.kneeBend !== null && kneeBendEnds(state, previous)) {
+      store.setState({ kneeBend: null });
+    }
   });
   return store;
 }
@@ -123,5 +125,5 @@ export function createHumanoidRobotStore(
     },
     { phase: START_PHASE, ...overrides },
   );
-  return playChapterAfterEnd(endRevealOnShellToggle(clearKneeBendOnPlay(store)));
+  return playChapterAfterEnd(endRevealOnShellToggle(keepKneeBendInPausedWalk(store)));
 }

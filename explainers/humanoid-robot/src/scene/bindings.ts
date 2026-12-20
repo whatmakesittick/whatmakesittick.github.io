@@ -12,10 +12,8 @@ export interface SceneTargets extends PresetTargets {
 
 type SceneSource = AssemblySource & Pick<HumanoidRobotStoreState, 'preset'>;
 
-const PRESET_BY_ID: Readonly<Record<string, Preset>> = PRESETS;
-
 function cameraOf({ preset }: SceneSource): CameraView {
-  return PRESET_BY_ID[preset].camera;
+  return PRESETS[preset].camera;
 }
 
 class DoubleBufferedAssemblyState {

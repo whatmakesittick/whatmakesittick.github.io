@@ -1,8 +1,19 @@
 import { toRadians } from '@core/math';
 import { describe, expect, it } from 'vitest';
+import { FIT_KEYS, MOMENTS } from '../model/phases';
 import { CHAPTER_CONTROL_DEFAULTS, clampKneeBend, createHumanoidRobotStore } from './store';
+import type { HumanoidRobotStore } from './store';
 
 const END_S = 30;
+const WALK_S = 4.2;
+const DEEP_BEND = toRadians(110);
+
+function bentInTheWalk(): HumanoidRobotStore {
+  const store = createHumanoidRobotStore();
+  store.getState().applyPreset('knee');
+  store.getState().setKneeBend(DEEP_BEND);
+  return store;
+}
 
 describe('humanoid robot store', () => {
   it('opens on the first chapter: playing, shell off and revealing, clean fit', () => {
@@ -34,6 +45,33 @@ describe('humanoid robot store', () => {
     store.getState().pause();
     store.getState().setKneeBend(toRadians(20));
     store.getState().togglePlaying();
+    expect(store.getState().kneeBend).toBeNull();
+  });
+
+  it('keeps the knee bend while the scrubber stays in the walk', () => {
+    const store = bentInTheWalk();
+    store.getState().setPhase(WALK_S);
+    store.getState().step(1);
+    expect(store.getState().kneeBend).toBeCloseTo(DEEP_BEND);
+  });
+
+  it('drops the knee bend once the scene time leaves the walk', () => {
+    const leave: readonly ((store: HumanoidRobotStore) => void)[] = [
+      (store) => store.getState().setPhase(FIT_KEYS.upperSeated),
+      (store) => store.getState().jumpToPhase('seat'),
+      (store) => store.getState().setPhase(MOMENTS.rodSeated),
+    ];
+    leave.forEach((move) => {
+      const store = bentInTheWalk();
+      move(store);
+      expect(store.getState()).toMatchObject({ kneeBend: null, playing: false });
+    });
+  });
+
+  it('keeps no knee bend set outside the walk', () => {
+    const store = createHumanoidRobotStore();
+    store.getState().setPhase(FIT_KEYS.rodSeated);
+    store.getState().setKneeBend(DEEP_BEND);
     expect(store.getState().kneeBend).toBeNull();
   });
 

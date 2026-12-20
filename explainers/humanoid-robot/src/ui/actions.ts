@@ -5,6 +5,7 @@ import type { CameraView, ChapterActionId, FramingId, MomentId } from '../ids';
 import { FIT_KEYS, MOMENTS } from '../model';
 import { FRAMING_PRESETS, PRESETS } from '../state';
 import type { HumanoidRobotStoreState } from '../state';
+import { momentAt } from '../timeline';
 import { applyFit, fitOf } from './dock';
 
 type Action = ChapterAction<HumanoidRobotStoreState>;
@@ -12,7 +13,6 @@ type Action = ChapterAction<HumanoidRobotStoreState>;
 export type CameraViewOf = (state: HumanoidRobotStoreState) => CameraView;
 
 const NOTHING_CURRENT = '';
-const MOMENT_TOLERANCE_S = 0.05;
 
 export const REPLAY_FROM_S = {
   grip: FIT_KEYS.reachStart,
@@ -26,10 +26,6 @@ export function activeCameraView({ preset }: HumanoidRobotStoreState): CameraVie
 function seekMoment(state: HumanoidRobotStoreState, moment: MomentId): void {
   state.pause();
   state.setPhase(MOMENTS[moment]);
-}
-
-export function momentAt(phase: number): MomentId | undefined {
-  return MOMENT_IDS.find((moment) => Math.abs(MOMENTS[moment] - phase) <= MOMENT_TOLERANCE_S);
 }
 
 function replayFrom(state: HumanoidRobotStoreState, seconds: number): void {
@@ -63,34 +59,43 @@ export function framingOf(
   return FRAMING_IDS.find((framing) => PRESETS[FRAMING_PRESETS[framing]].camera === camera);
 }
 
+function unlessCurrent({ run, current }: Required<Action>): Action {
+  return {
+    run: (state, value) => {
+      if (current(state) !== value) run(state, value);
+    },
+    current,
+  };
+}
+
 export function createChapterActions(
   cameraOf: CameraViewOf = activeCameraView,
 ): Record<ChapterActionId, Action> {
   return {
-    moment: {
+    moment: unlessCurrent({
       run: (state, value) => seekMoment(state, parseOption(value, MOMENT_IDS)),
       current: (state) => momentAt(state.phase) ?? NOTHING_CURRENT,
-    },
-    framing: {
+    }),
+    framing: unlessCurrent({
       run: (state, value) => applyFraming(state, parseOption(value, FRAMING_IDS)),
       current: (state) => framingOf(state, cameraOf) ?? NOTHING_CURRENT,
-    },
-    focus: {
+    }),
+    focus: unlessCurrent({
       run: (state, value) => state.setFocus(parseOption(value, FOCUS_IDS)),
       current: (state) => state.focus,
-    },
-    gait: {
+    }),
+    gait: unlessCurrent({
       run: (state, value) => state.setGait(parseOption(value, GAIT_IDS)),
       current: (state) => state.gait,
-    },
-    grip: {
+    }),
+    grip: unlessCurrent({
       run: replayGrip,
       current: (state) => state.grip,
-    },
-    fit: {
+    }),
+    fit: unlessCurrent({
       run: replayFit,
       current: fitOf,
-    },
+    }),
   };
 }
 

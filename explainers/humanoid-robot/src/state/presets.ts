@@ -1,5 +1,4 @@
 import type { ScenePreset } from '@core/scene/presetBinder';
-import { CHAPTER_PRESET_IDS } from '../ids';
 import type { CameraView, FramingId, PartId, PresetId, ViewId, ViewOptions } from '../ids';
 import { FIT_KEYS, HEEL_STRIKES } from '../model/phases';
 import { SPEED_RANGE } from '../model/playback';
@@ -11,6 +10,7 @@ type ChapterViewId = Exclude<ViewId, 'labels'>;
 export interface Preset extends ScenePreset<PartId, CameraView> {
   view?: Partial<ChapterView>;
   reveal: boolean;
+  keepsControls?: boolean;
 }
 
 export const DEFAULT_VIEW: ViewOptions = {
@@ -60,6 +60,8 @@ const BODY_TAGS = tagged(
 );
 const WALK_TAGS = tagged(['foot', 'toe', 'pressurePoint', 'centreOfMass'], 'groundForce');
 const FIT_TAGS = tagged(['spareActuator', 'kneeBay', 'fingertips', 'head'], 'hand');
+
+const CHIP = { reveal: false, keepsControls: true } as const;
 
 const BODY: Preset = {
   camera: 'walkFollow',
@@ -120,11 +122,11 @@ export const PRESETS: Record<PresetId, Preset> = {
     startAt: REAL_START_S,
     ...tagged(['battery', 'computer', 'lightStrip'], 'spareActuator'),
   },
-  walkerView: { camera: 'walkFollow', reveal: false, ...BODY_TAGS },
+  walkerView: { camera: 'walkFollow', ...CHIP, ...BODY_TAGS },
   openView: {
     camera: 'openBody',
     view: viewTurningOn('shell'),
-    reveal: false,
+    ...CHIP,
     ...tagged(
       ['battery', 'computer', 'hipActuator', 'kneeBay'],
       'shoulderActuator',
@@ -132,18 +134,18 @@ export const PRESETS: Record<PresetId, Preset> = {
       'ankleActuators',
     ),
   },
-  sideView: { camera: 'walkSide', view: WALK.view, reveal: false, ...WALK_TAGS },
+  sideView: { camera: 'walkSide', view: WALK.view, ...CHIP, ...WALK_TAGS },
   soleView: {
     camera: 'soleLow',
     view: viewTurningOn('shell', 'forces'),
-    reveal: false,
+    ...CHIP,
     ...tagged(['foot', 'toe', 'pressurePoint'], 'groundForce'),
   },
-  bayView: { camera: 'bayClose', view: FIT.view, reveal: false, ...FIT_TAGS },
+  bayView: { camera: 'bayClose', view: FIT.view, ...CHIP, ...FIT_TAGS },
   eyeView: {
     camera: 'robotEye',
     view: viewTurningOn('shell'),
-    reveal: false,
+    ...CHIP,
     ...tagged(['spareActuator', 'kneeBay'], 'hand'),
   },
 };
@@ -158,5 +160,5 @@ export const FRAMING_PRESETS: Readonly<Record<FramingId, PresetId>> = {
 };
 
 export function isChipPreset(preset: PresetId): boolean {
-  return !(CHAPTER_PRESET_IDS as readonly PresetId[]).includes(preset);
+  return PRESETS[preset].keepsControls === true;
 }
