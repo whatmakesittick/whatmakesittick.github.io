@@ -48,11 +48,6 @@
       "wake": "the new robot bends its knee, lifts its head and lights its visor strip"
     },
     "moment": {
-      "firstStep": "First step",
-      "lastStep": "Last step",
-      "crouched": "Crouched",
-      "upperSeated": "Upper end on its pin",
-      "rodSeated": "Rod end on the linkage",
       "kneeFlex": "Knee bends",
       "awake": "Light on"
     }
@@ -195,7 +190,7 @@
       "batteryValue": "2.3 kWh at 52 V",
       "brain": "Your brain runs on",
       "brainValue": "about 20 W",
-      "computer": "A robot computer such as NVIDIA's Jetson Thor draws",
+      "computer": "A robot computer such as Nvidia's Jetson Thor draws",
       "computerValue": "40 to 130 W",
       "pace": "Tesla's cell job, 2024",
       "paceValue": "one cell every 8 s",

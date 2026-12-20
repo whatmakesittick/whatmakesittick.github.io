@@ -18,7 +18,7 @@
     "value": "{{clock}}",
     "clock": "{{seconds}}秒",
     "during": "{{clock}}，{{phase}}",
-    "speedValue": "{{factor}}倍速",
+    "speedValue": "{{factor}}×",
     "speedDescribe": "真实速度的{{factor}}倍",
     "phase": {
       "walk": "行走",
@@ -48,11 +48,6 @@
       "wake": "新机器人弯了一下膝盖，抬起头，面罩上的灯带亮了起来"
     },
     "moment": {
-      "firstStep": "第一步",
-      "lastStep": "最后一步",
-      "crouched": "蹲稳",
-      "upperSeated": "上端套上销轴",
-      "rodSeated": "推杆接上连杆",
       "kneeFlex": "膝盖弯曲",
       "awake": "灯亮"
     }

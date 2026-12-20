@@ -48,11 +48,6 @@
       "wake": "le nouveau robot plie le genou, relève la tête et allume le bandeau lumineux de sa visière"
     },
     "moment": {
-      "firstStep": "Premier pas",
-      "lastStep": "Dernier pas",
-      "crouched": "Jambes fléchies",
-      "upperSeated": "Haut enfilé sur l’axe",
-      "rodSeated": "Tige sur le quadrilatère",
       "kneeFlex": "Flexion du genou",
       "awake": "Bandeau allumé"
     }
@@ -195,7 +190,7 @@
       "batteryValue": "2,3 kWh sous 52 V",
       "brain": "Consommation de votre cerveau",
       "brainValue": "environ 20 W",
-      "computer": "Consommation d’un ordinateur de robot comme le Jetson Thor de NVIDIA",
+      "computer": "Consommation d’un ordinateur de robot comme le Jetson Thor de Nvidia",
       "computerValue": "de 40 à 130 W",
       "pace": "Tri des cellules chez Tesla, 2024",
       "paceValue": "une cellule toutes les 8 s",

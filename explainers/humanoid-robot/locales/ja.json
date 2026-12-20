@@ -18,7 +18,7 @@
     "value": "{{clock}}",
     "clock": "{{seconds}}秒",
     "during": "{{clock}}、{{phase}}",
-    "speedValue": "{{factor}}倍速",
+    "speedValue": "{{factor}}倍",
     "speedDescribe": "実際の{{factor}}倍の速さ",
     "phase": {
       "walk": "歩行",
@@ -48,11 +48,6 @@
       "wake": "新しいロボットがひざを曲げ、顔を上げ、バイザーのライトをともす"
     },
     "moment": {
-      "firstStep": "最初の一歩",
-      "lastStep": "最後の一歩",
-      "crouched": "かがんだ姿勢",
-      "upperSeated": "上端がピンに入る",
-      "rodSeated": "ロッドがリンクにつながる",
       "kneeFlex": "ひざが曲がる",
       "awake": "ライトがつく"
     }
@@ -195,7 +190,7 @@
       "batteryValue": "52Vで2.3kWh",
       "brain": "人の脳の消費電力",
       "brainValue": "約20W",
-      "computer": "NVIDIAのJetson Thorのようなロボット用コンピューターの消費電力",
+      "computer": "NvidiaのJetson Thorのようなロボット用コンピューターの消費電力",
       "computerValue": "40から130W",
       "pace": "テスラの電池セルの仕分け（2024年）",
       "paceValue": "8秒にセル1個",

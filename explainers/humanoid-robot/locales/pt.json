@@ -48,11 +48,6 @@
       "wake": "o robô novo dobra o joelho, levanta a cabeça e acende a faixa de luz do visor"
     },
     "moment": {
-      "firstStep": "Primeiro passo",
-      "lastStep": "Último passo",
-      "crouched": "Agachado",
-      "upperSeated": "Ponta de cima no pino",
-      "rodSeated": "Haste no mecanismo",
       "kneeFlex": "Joelho se dobra",
       "awake": "Luz acesa"
     }
@@ -195,7 +190,7 @@
       "batteryValue": "2,3 kWh a 52 V",
       "brain": "Seu cérebro funciona com",
       "brainValue": "cerca de 20 W",
-      "computer": "Um computador de robô como o Jetson Thor, da NVIDIA, consome",
+      "computer": "Um computador de robô como o Jetson Thor, da Nvidia, consome",
       "computerValue": "de 40 a 130 W",
       "pace": "Separação de células da Tesla, 2024",
       "paceValue": "uma célula a cada 8 s",

@@ -48,11 +48,6 @@
       "wake": "el robot nuevo dobla la rodilla, levanta la cabeza y enciende la franja de luz del visor"
     },
     "moment": {
-      "firstStep": "Primer paso",
-      "lastStep": "Último paso",
-      "crouched": "Agachado",
-      "upperSeated": "Extremo superior en su pasador",
-      "rodSeated": "Vástago unido al mecanismo",
       "kneeFlex": "Flexión de rodilla",
       "awake": "Luz encendida"
     }
@@ -195,7 +190,7 @@
       "batteryValue": "2,3 kWh a 52 V",
       "brain": "Tu cerebro funciona con",
       "brainValue": "unos 20 W",
-      "computer": "Un ordenador para robots como el Jetson Thor de NVIDIA consume",
+      "computer": "Un ordenador para robots como el Jetson Thor de Nvidia consume",
       "computerValue": "de 40 a 130 W",
       "pace": "Clasificación de celdas de Tesla, 2024",
       "paceValue": "una celda cada 8 s",

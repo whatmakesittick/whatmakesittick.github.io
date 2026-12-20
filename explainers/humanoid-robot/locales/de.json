@@ -48,11 +48,6 @@
       "wake": "der neue Roboter beugt das Knie, hebt den Kopf und schaltet den Leuchtstreifen am Visier ein"
     },
     "moment": {
-      "firstStep": "Erster Schritt",
-      "lastStep": "Letzter Schritt",
-      "crouched": "In der Hocke",
-      "upperSeated": "Oberes Ende auf dem Bolzen",
-      "rodSeated": "Stange am Kniegestänge",
       "kneeFlex": "Knie beugt sich",
       "awake": "Licht an"
     }
@@ -195,7 +190,7 @@
       "batteryValue": "2,3 kWh bei 52 V",
       "brain": "Ihr Gehirn braucht",
       "brainValue": "etwa 20 W",
-      "computer": "Ein Robotercomputer wie NVIDIAs Jetson Thor braucht",
+      "computer": "Ein Robotercomputer wie Nvidias Jetson Thor braucht",
       "computerValue": "40 bis 130 W",
       "pace": "Zellensortieren bei Tesla, 2024",
       "paceValue": "eine Zelle alle 8 s",
