@@ -6,7 +6,7 @@ import { FIT_KEYS, MOMENTS } from '../model';
 import { createHumanoidRobotStore, liveReading } from '../state';
 import type { HumanoidRobotStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
-import { formatCentimetres } from './format';
+import { formatLead } from './format';
 import { mountRobotUi } from './mountChapters';
 import { SLIPPING_TONE } from './readouts';
 import { CHAPTER_MARKUP, TEST_LOCALE, initTestLocale, isFilled } from './testing';
@@ -112,7 +112,7 @@ describe('humanoid robot chapter widgets', () => {
     mount(MOMENTS.kneeFlex);
     expect(readout('walkFeet')).toBe(units.feetBoth);
     const { balance } = liveReading(store.getState());
-    expect(readout('walkLead')).toBe(formatCentimetres(balance.lead));
+    expect(readout('walkLead')).toBe(formatLead(balance.lead));
   });
 
   it('switches the gait and the grip from the chips and colours a slipping squeeze', () => {
@@ -121,15 +121,27 @@ describe('humanoid robot chapter widgets', () => {
     expect(readout('fitGrip')).toBe(t('units.newtons', { value: '27' }));
     expect(squeeze?.style.getPropertyValue('--tone')).not.toBe(SLIPPING_TONE);
     chip('grip', 'light').click();
-    expect(store.getState().grip).toBe('light');
+    expect(store.getState()).toMatchObject({ grip: 'light', playing: true });
     expect(chip('grip', 'light').getAttribute('aria-pressed')).toBe('true');
+    store.getState().pause();
+    store.getState().setPhase(SLIPPING_S);
     expect(readout('fitGrip')).toBe(t('units.newtons', { value: '20' }));
     expect(readout('fitNeed')).toBe(t('units.newtons', { value: '21' }));
     expect(squeeze?.style.getPropertyValue('--tone')).toBe(SLIPPING_TONE);
     store.getState().setPhase(FIT_KEYS.liftSlip + 1);
     expect(squeeze?.style.getPropertyValue('--tone')).not.toBe(SLIPPING_TONE);
+    expect(readout('fitGrip')).toBe(units.emptyHand);
+    expect(readout('fitNeed')).toBe(units.emptyHand);
     chip('gait', 'flat').click();
     expect(store.getState().gait).toBe('flat');
+  });
+
+  it('shows an empty hand once the part is fitted', () => {
+    mount(MOMENTS.kneeFlex);
+    expect(readout('fitGrip')).toBe(units.emptyHand);
+    expect(readout('fitNeed')).toBe(units.emptyHand);
+    store.getState().setPhase(MOMENTS.upperSeated);
+    expect(readout('fitNeed')).toBe(t('units.newtons', { value: '18' }));
   });
 
   it('pauses on every moment chip and presses it', () => {

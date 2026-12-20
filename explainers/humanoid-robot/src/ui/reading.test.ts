@@ -4,12 +4,12 @@ import { toRadians } from '@core/math';
 import type { BalanceReading, GripReading } from '../ids';
 import { robotAt } from '../model';
 import {
-  formatCentimetres,
   formatClock,
   formatDegrees,
   formatFeet,
   formatGrip,
   formatKilonewtons,
+  formatLead,
   formatNewtons,
   formatPercent,
   formatPlace,
@@ -43,12 +43,17 @@ describe('humanoid robot formats', () => {
     expect(formatClock(12.4)).not.toBe(formatClock(12.5));
   });
 
-  it('rounds degrees, newtons, percent and centimetres to whole numbers', () => {
+  it('rounds degrees, newtons and percent to whole numbers', () => {
     expect(formatDegrees(33.6)).toBe(t('units.degrees', { value: '34' }));
     expect(formatNewtons(23.5)).toBe(t('units.newtons', { value: '24' }));
     expect(formatPercent(0.478)).toBe(t('units.percent', { value: '48' }));
-    expect(formatCentimetres(0.031)).toBe(t('units.centimetres', { value: '3' }));
-    expect(formatCentimetres(-0.002)).toBe(t('units.centimetres', { value: '0' }));
+  });
+
+  it('puts the centre of mass ahead, behind or right above the pressure point', () => {
+    expect(formatLead(0.031)).toBe(t('units.leadAhead', { value: '3' }));
+    expect(formatLead(-0.012)).toBe(t('units.leadBehind', { value: '1' }));
+    expect(formatLead(-0.004)).toBe(units.leadAbove);
+    expect(formatLead(0.004)).toBe(units.leadAbove);
   });
 
   it('writes kilonewtons and screw turns with one decimal', () => {

@@ -10,16 +10,15 @@ import { KNEE_BEND_RANGE, liveReading } from '../state';
 import type { HumanoidRobotStore, HumanoidRobotStoreState } from '../state';
 import { chapterElement } from './chapters';
 import {
-  formatCentimetres,
   formatDegrees,
   formatFeet,
   formatKilonewtons,
-  formatNewtons,
+  formatLead,
   formatPercent,
   formatTurns,
 } from './format';
 import { feetDown, kneeDegrees, turnsFromFitted } from './reading';
-import { gripTone } from './readouts';
+import { gripTone, needText, squeezeText } from './readouts';
 
 const TONE_PROPERTY = '--tone';
 
@@ -64,7 +63,7 @@ function mountKnee(root: Document, store: HumanoidRobotStore): Disposer {
 function mountWalk(root: Document, store: HumanoidRobotStore): Disposer {
   return mountLiveReadouts(chapterElement(root, 'walk'), store, {
     walkFeet: (state) => formatFeet(feetDown(robot(state).balance)),
-    walkLead: (state) => formatCentimetres(robot(state).balance.lead),
+    walkLead: (state) => formatLead(robot(state).balance.lead),
   });
 }
 
@@ -79,8 +78,8 @@ function mountFit(root: Document, store: HumanoidRobotStore): Disposer {
   const squeeze = requireElement(chapter, '[data-readout="fitGrip"]');
   return disposeAll([
     mountLiveReadouts(chapter, store, {
-      fitGrip: (state) => formatNewtons(robot(state).grip.squeeze),
-      fitNeed: (state) => formatNewtons(robot(state).grip.need),
+      fitGrip: (state) => squeezeText(robot(state)),
+      fitNeed: (state) => needText(robot(state)),
     }),
     watch(
       store,

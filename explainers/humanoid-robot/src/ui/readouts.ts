@@ -1,5 +1,5 @@
 import type { Readout } from '@core/explainer';
-import type { RobotReading } from '../ids';
+import type { GripReading, RobotReading } from '../ids';
 import { liveReading } from '../state';
 import type { HumanoidRobotStoreState } from '../state';
 import { THEME } from '../theme';
@@ -9,6 +9,7 @@ import {
   formatEmptyHand,
   formatGrip,
   formatKilonewtons,
+  formatNewtons,
   formatPercent,
   formatPlace,
 } from './format';
@@ -37,6 +38,18 @@ export function weightText({ balance }: RobotReading): string {
 
 export function gripText({ grip }: RobotReading): string {
   return grip.holding ? formatGrip(grip.squeeze, grip.need) : formatEmptyHand();
+}
+
+function heldText({ holding }: GripReading, newtons: number): string {
+  return holding ? formatNewtons(newtons) : formatEmptyHand();
+}
+
+export function squeezeText({ grip }: RobotReading): string {
+  return heldText(grip, grip.squeeze);
+}
+
+export function needText({ grip }: RobotReading): string {
+  return heldText(grip, grip.need);
 }
 
 export function gripTone({ grip }: RobotReading): string {

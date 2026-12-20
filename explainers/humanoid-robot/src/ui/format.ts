@@ -47,8 +47,11 @@ export function formatPercent(share: number): string {
   return t('units.percent', { value: formatNumber(percentOf(share)) });
 }
 
-export function formatCentimetres(metres: number): string {
-  return t('units.centimetres', { value: whole(metres * CENTIMETRES_PER_METRE) });
+export function formatLead(metres: number): string {
+  const centimetres = Math.round(metres * CENTIMETRES_PER_METRE);
+  if (centimetres === 0) return t('units.leadAbove');
+  const key = centimetres > 0 ? 'units.leadAhead' : 'units.leadBehind';
+  return t(key, { value: formatNumber(Math.abs(centimetres)) });
 }
 
 export function formatTurns(turns: number): string {
