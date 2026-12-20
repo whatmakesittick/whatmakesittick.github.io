@@ -3,6 +3,7 @@ import { ExtrudeGeometry, Matrix4, Shape, Vector3 } from 'three';
 import type { Point } from '../../../ids';
 import { WRIST_LEVERS } from './layout';
 import { DIGITS, digitBone, HAND_BONE, rightSegment, segmentEnd, segmentOffset } from './rig';
+import { taperedLoft } from './loft';
 import { clean, cylinder, merged, roundedBox } from './shapes';
 import type { SkinSource } from './skin';
 import { skinSource } from './skin';
@@ -21,6 +22,14 @@ interface Piece {
   readonly bone: number;
 }
 
+interface PalmLoft {
+  readonly x: number;
+  readonly depth: number;
+  readonly widths: readonly [number, number];
+  readonly span: readonly [number, number];
+  readonly domes: readonly [number, number];
+}
+
 interface DigitShape {
   readonly width: number;
   readonly depth: number;
@@ -34,8 +43,13 @@ const DIGIT_SHAPES: Readonly<Record<(typeof DIGITS)[number], DigitShape>> = {
   Little: { width: 0.0136, depth: 0.0124 },
 };
 const TAPER = 0.92;
-const HALF_GAP = 0.0042;
-const BARREL_RADIUS = 0.0041;
+const FINGER_TAPER = 0.9;
+const KNUCKLE_GAP = 0.0012;
+const BARREL_RADIUS = 0.0034;
+const BARREL_PROUD = 0.0012;
+const COVER_OVER = 0.0008;
+const COVER_DEPTH = 0.66;
+const COVER_SHIFT = 0.2;
 const THUMB_FROM_CANONICAL = new Matrix4().makeBasis(
   new Vector3(0, -1, 0),
   new Vector3(0, 0, -1),
@@ -51,8 +65,22 @@ const PALM_OUTLINE: readonly (readonly [number, number])[] = [
   [-0.0345, -0.07],
   [-0.03, -0.034],
 ];
-const PALM_BACK = { front: -0.002, depth: 0.0135, bevel: 0.0038 };
-const PALM_SHELL = { front: -0.0148, depth: 0.0058, bevel: 0.0024, inset: -0.0006 };
+const PALM_BACK: PalmLoft = {
+  x: -0.0088,
+  depth: 0.0135,
+  widths: [0.046, 0.07],
+  span: [-0.004, -0.089],
+  domes: [0.004, 0.0055],
+};
+const PALM_SHELL: PalmLoft = {
+  x: -0.0128,
+  depth: 0.0176,
+  widths: [0.05, 0.0745],
+  span: [-0.006, -0.0905],
+  domes: [0.006, 0.0075],
+};
+const BOX_SECTION = 3.2;
+const BACK_DOME = 2.3;
 const RIDGE = { x: -0.0158, depth: 0.004, width: 0.0085, top: -0.026, bottom: -0.084 };
 const PALM_COVER = { front: 0.0066, depth: 0.0022, bevel: 0.0008, inset: 0.0035 };
 const KNUCKLE_LUG_Z = [0.0365, 0.018, 0, -0.0175, -0.0355];
@@ -70,33 +98,39 @@ function length(digit: string, phalanx: number): number {
 function phalanx(shape: DigitShape, size: number, tip: boolean, scale: number) {
   const width = shape.width * scale;
   const depth = shape.depth * scale;
-  const bodyEnd = tip ? size : size - HALF_GAP;
-  const body = roundedBox([depth, bodyEnd - HALF_GAP, width], tip ? depth * 0.48 : depth * 0.4, [
-    0,
-    -(bodyEnd + HALF_GAP) / 2,
-    0,
-  ]);
-  const ridge = roundedBox(
-    [0.0024, (bodyEnd - HALF_GAP) * 0.72, width * 0.66],
-    0.001,
-    [-depth / 2 - 0.0005, -(bodyEnd + HALF_GAP) / 2, 0],
-    1,
+  const top = -KNUCKLE_GAP;
+  const bottom = tip ? -size : -size + KNUCKLE_GAP;
+  const narrow = { width: width * FINGER_TAPER, depth: depth * FINGER_TAPER, x: 0 };
+  const body = taperedLoft(
+    { width, depth, x: 0 },
+    narrow,
+    [top, bottom],
+    [depth / 2, tip ? depth * 0.42 : depth / 2],
   );
-  const barrel = cylinder('z', BARREL_RADIUS * scale, width * 0.74, [0, 0, 0], 16);
+  const cover = (section: { width: number; depth: number }) => ({
+    width: section.width + COVER_OVER,
+    depth: section.depth * COVER_DEPTH,
+    x: -section.depth * COVER_SHIFT,
+  });
+  const coverDepth = depth * COVER_DEPTH;
+  const plate = taperedLoft(
+    cover({ width, depth }),
+    cover(narrow),
+    [top - 0.0006, bottom + 0.0006],
+    [coverDepth / 2, tip ? coverDepth * 0.6 : coverDepth / 2],
+  );
+  const barrel = cylinder('z', BARREL_RADIUS * scale, width + BARREL_PROUD, [0, 0, 0], 12);
   const pad = tip
-    ? [roundedBox([0.0042, size * 0.6, width * 0.84], 0.0019, [depth / 2, -size * 0.56, 0], 1)]
-    : [];
-  const plate = tip
-    ? []
-    : [
-        roundedBox(
-          [0.003, (bodyEnd - HALF_GAP) * 0.86, width * 0.94],
-          0.0013,
-          [-depth / 2 - 0.0009, -(bodyEnd + HALF_GAP) / 2, 0],
-          1,
+    ? [
+        taperedLoft(
+          { width: width * 0.9, depth: depth * 0.5, x: depth * 0.3 },
+          { width: narrow.width * 0.94, depth: narrow.depth * 0.62, x: narrow.depth * 0.26 },
+          [-size * 0.3, -size - 0.0012],
+          [depth * 0.25, depth * 0.3],
         ),
-      ];
-  return { body, ridge, barrel, pad, plate };
+      ]
+    : [];
+  return { body, barrel, pad, plate };
 }
 
 function digitPieces(digit: (typeof DIGITS)[number], index: number) {
@@ -114,10 +148,9 @@ function digitPieces(digit: (typeof DIGITS)[number], index: number) {
     const part = phalanx(shape, length(digit, p), p === 2, TAPER ** p);
     const put = (geometry: BufferGeometry) => ({ geometry: geometry.applyMatrix4(frame), bone });
     pieces.link.push(put(part.body));
-    pieces.satin.push(put(part.ridge));
     pieces.aluminium.push(put(part.barrel));
     part.pad.forEach((pad) => pads.push(put(pad)));
-    part.plate.forEach((plate) => pieces.shell.push(put(plate)));
+    pieces.shell.push(put(part.plate));
   }
   return { ...pieces, pads };
 }
@@ -144,6 +177,11 @@ function palmSlab(front: number, depth: number, bevel: number, inset: number): B
   return geometry.rotateY(-Math.PI / 2).translate(front - bevel, 0, 0);
 }
 
+function palmLoft({ x, depth, widths, span, domes }: PalmLoft, power: number): BufferGeometry {
+  const [top, bottom] = widths.map((width) => ({ width, depth, x }));
+  return taperedLoft(top, bottom, span, domes, power);
+}
+
 function palmPieces() {
   const hand = (geometry: BufferGeometry): Piece => ({ geometry, bone: HAND_BONE });
   const rails = [-1, 1].map((side) =>
@@ -166,9 +204,9 @@ function palmPieces() {
   });
   return {
     link: ridges.map(hand),
-    shell: [hand(palmSlab(PALM_SHELL.front, PALM_SHELL.depth, PALM_SHELL.bevel, PALM_SHELL.inset))],
+    shell: [hand(palmLoft(PALM_SHELL, BACK_DOME))],
     satin: [
-      hand(palmSlab(PALM_BACK.front, PALM_BACK.depth, PALM_BACK.bevel, 0)),
+      hand(palmLoft(PALM_BACK, BOX_SECTION)),
       hand(roundedBox([0.02, 0.036, 0.024], 0.0085, [0.0115, -0.034, 0.0205])),
     ],
     aluminium: [

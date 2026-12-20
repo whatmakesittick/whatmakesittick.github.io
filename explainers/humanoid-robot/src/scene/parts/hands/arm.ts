@@ -15,7 +15,7 @@ import {
   WRIST_LEVERS,
   WRIST_TRAVEL_PER_RAD,
 } from './layout';
-import type { HandMaterials, HandShell, ToneMaterial } from './materials';
+import type { FadeMaterial, HandMaterials, ToneMaterial } from './materials';
 import { DIGITS, HAND_BONE, handSegments, relativeMatrices } from './rig';
 import { SkinnedGeometry } from './skin';
 
@@ -26,7 +26,7 @@ export interface ArmShared {
   readonly unitFerrule: BufferGeometry;
   readonly materials: HandMaterials;
   readonly tones: { readonly rotary: ToneMaterial; readonly linear: ToneMaterial };
-  readonly shell: HandShell;
+  readonly fades: { readonly shell: FadeMaterial; readonly covers: FadeMaterial };
 }
 
 const CURLS = ['Base', 'Mid', 'Tip'] as const;
@@ -77,7 +77,8 @@ export function mountArm(
   const hand = mirrored(side);
   figure.segment(`${side}Forearm`).add(forearm);
   figure.segment(`${side}Hand`).add(hand);
-  const covers = new Mesh(g.covers, m.covers);
+  const { fades } = shared;
+  const covers: Mesh<BufferGeometry, Material> = new Mesh(g.covers, fades.covers.material);
   const rotary: Mesh<BufferGeometry, Material> = new Mesh(g.wristRotary, tones.rotary.material);
   const linear: Mesh<BufferGeometry, Material> = new Mesh(g.wristLinear, tones.linear.material);
   const rods = new InstancedMesh(shared.unitRod, m.rods, FOREARM_ACTUATORS.length + 2);
@@ -110,7 +111,7 @@ export function mountArm(
   skins.glow.geometry.setAttribute('color', glowColors);
   const palmCover = new Mesh(skins.cover.geometry, m.palmCover);
   const glow = new Mesh(skins.glow.geometry, m.padGlow);
-  const shell = new Mesh(skins.shell.geometry, shared.shell.material);
+  const shell = new Mesh(skins.shell.geometry, fades.shell.material);
   glow.visible = false;
   glow.renderOrder = 2;
   hand.add(
@@ -176,13 +177,14 @@ export function mountArm(
       skins.satin.apply(handBones);
       skins.pads.apply(handBones);
       skins.cover.apply(handBones);
-      shell.visible = shared.shell.visibleAt(robot.shell);
+      shell.visible = fades.shell.visibleAt(robot.shell);
       if (shell.visible) skins.shell.apply(handBones);
       if (glow.visible) skins.glow.apply(handBones, glowInflate);
       placeRods(robot);
       cables.update(forearmBones, travel, tension, m.cableTones);
       const open = state.view.cables;
-      covers.material = open ? m.glass : m.covers;
+      covers.material = open ? m.glass : fades.covers.material;
+      covers.visible = open || fades.covers.visibleAt(robot.shell);
       palmCover.material = open ? m.palmGlass : m.palmCover;
       cableMesh.material = open ? m.cableLit : m.cable;
       const focus = state.focus;

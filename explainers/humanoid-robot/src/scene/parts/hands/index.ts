@@ -2,6 +2,7 @@ import { CylinderGeometry, Object3D } from 'three';
 import type { BufferGeometry } from 'three';
 import type { Steps } from '@core/scene/pacing';
 import type { AssemblyState, Point } from '../../../ids';
+import { schemeColors } from '../../../theme';
 import type { PartContext } from '../context';
 import type {
   BuildRobotModule,
@@ -15,7 +16,7 @@ import type { Arm, ArmShared } from './arm';
 import { mountArm } from './arm';
 import { FOREARM_LABEL_POINTS, forearmGeometries } from './forearm';
 import { FINGERTIP_LABEL_POINT, PALM_LABEL_POINT, handSources } from './hand';
-import { HandShell, ToneMaterial, handMaterials } from './materials';
+import { ToneMaterial, coverFade, handMaterials, shellFade } from './materials';
 
 const GLOW_INFLATE = { base: 0.0004, perMetre: 0.0016, max: 0.004 };
 const GLOW_STRENGTH = { min: 0.25, holdShare: 1.4 };
@@ -48,17 +49,17 @@ function inflateAt(distance: number): number {
   return Math.min(GLOW_INFLATE.max, GLOW_INFLATE.base + GLOW_INFLATE.perMetre * distance);
 }
 
-function mountWith(context: PartContext, shared: Omit<ArmShared, 'tones' | 'shell'>) {
+function mountWith(context: PartContext, shared: Omit<ArmShared, 'tones' | 'fades'>) {
   return (figure: FigureMount): ModuleInstance => {
     const tones = {
       rotary: new ToneMaterial(context, 'wristActuator', 'rotary'),
       linear: new ToneMaterial(context, 'forearmActuators', 'linear'),
     };
-    const shell = new HandShell(context);
+    const fades = { shell: shellFade(context), covers: coverFade(context) };
     const track = (geometry: BufferGeometry) => void context.tracker.track(geometry);
     const arms = {
-      right: mountArm(figure, 'right', { ...shared, tones, shell }, track),
-      left: mountArm(figure, 'left', { ...shared, tones, shell }, track),
+      right: mountArm(figure, 'right', { ...shared, tones, fades }, track),
+      left: mountArm(figure, 'left', { ...shared, tones, fades }, track),
     };
     const walker = figure.role === 'walker';
     let inflate = inflateAt(1);
@@ -73,8 +74,10 @@ function mountWith(context: PartContext, shared: Omit<ArmShared, 'tones' | 'shel
     return {
       labels: labelsFor(figure, arms.right),
       setState(state: AssemblyState, robot: RobotView) {
-        tones.rotary.setShell(robot.shell);
-        tones.linear.setShell(robot.shell);
+        const reveal = state.view.cables ? 1 : 1 - robot.shell;
+        const glow = walker ? reveal : 0;
+        tones.rotary.setReveal(walker ? reveal : 1, glow);
+        tones.linear.setReveal(walker ? reveal : 1, glow);
         arms.right.setState(state, robot);
         arms.left.setState(state, robot);
         strength = walker ? glowStrength(state) : 0;
@@ -94,7 +97,8 @@ function mountWith(context: PartContext, shared: Omit<ArmShared, 'tones' | 'shel
 }
 
 export const buildHands: BuildRobotModule = function* (context: PartContext): Steps<RobotModule> {
-  const forearm = forearmGeometries();
+  const colors = schemeColors(context.scheme);
+  const forearm = forearmGeometries({ dark: colors.satinBlack, shell: colors.shell });
   yield;
   const hand = handSources();
   yield;

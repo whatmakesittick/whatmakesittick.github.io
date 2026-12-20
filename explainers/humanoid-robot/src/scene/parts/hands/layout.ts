@@ -44,7 +44,6 @@ export const FRAME = {
   wristRing: -0.238,
   rail: 0.0024,
   ring: 0.0032,
-  coverInner: 0.0385,
   coverOuter: 0.0418,
   coverTop: -0.026,
   coverBottom: -0.154,

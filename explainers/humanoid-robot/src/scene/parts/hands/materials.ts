@@ -7,17 +7,18 @@ import {
   type Material,
 } from 'three';
 import { DIM_STYLE, STRUCTURE_GROUP } from '@core/scene/materials';
+import type { MaterialFinish } from '@core/scene/materials';
 import type { ActuatorDesignId } from '../../../ids';
 import { designOf } from '../../../model/actuators';
 import { schemeColors } from '../../../theme';
-import type { PartContext } from '../context';
+import { FINISH } from '../../finishes';
+import type { MaterialGroup, PartContext } from '../context';
 import { materialOf, owned } from '../context';
 import { handFinishes } from './finishes';
 
 export interface HandMaterials {
   readonly frame: Material;
   readonly anodised: Material;
-  readonly covers: Material;
   readonly glass: Material;
   readonly rods: Material;
   readonly ferrules: Material;
@@ -39,7 +40,7 @@ export interface HandMaterials {
 export type ToneGroup = 'wristActuator' | 'forearmActuators';
 
 const GLOW_FULL = 1.5;
-const GLOW_SHELLED = 0.12;
+const TONE_ENV = 0.9;
 const ROTARY_DESIGN: ActuatorDesignId = designOf('rightWristRoll') ?? 'rotary20';
 const LINEAR_DESIGN: ActuatorDesignId = designOf('rightWristPitch') ?? 'linear500';
 
@@ -60,7 +61,6 @@ export function handMaterials(context: PartContext): HandMaterials {
   return {
     frame: materialOf(context, STRUCTURE_GROUP, finish.aluminium),
     anodised: materialOf(context, 'forearmActuators', finish.anodised),
-    covers: materialOf(context, STRUCTURE_GROUP, finish.satinBlack),
     glass: materialOf(context, STRUCTURE_GROUP, finish.glass),
     rods: materialOf(context, 'forearmActuators', finish.rod),
     ferrules: materialOf(context, 'cables', finish.ferrule),
@@ -84,47 +84,53 @@ export class ToneMaterial {
   readonly material: MeshStandardMaterial;
   private readonly context: PartContext;
   private readonly group: ToneGroup;
+  private readonly tone: Color;
+  private readonly dark: Color;
 
   constructor(context: PartContext, group: ToneGroup, family: 'rotary' | 'linear') {
-    const tone = schemeColors(context.scheme).design[
-      family === 'rotary' ? ROTARY_DESIGN : LINEAR_DESIGN
-    ];
+    const colors = schemeColors(context.scheme);
+    this.tone = new Color(colors.design[family === 'rotary' ? ROTARY_DESIGN : LINEAR_DESIGN]);
+    this.dark = new Color(colors.satinBlack);
     this.context = context;
     this.group = group;
     this.material = owned(
       context,
       group,
       new MeshStandardMaterial({
-        color: tone,
-        emissive: tone,
+        color: this.tone,
+        emissive: this.tone,
         emissiveIntensity: GLOW_FULL,
         metalness: 0.35,
         roughness: 0.42,
+        envMapIntensity: TONE_ENV,
       }),
     );
   }
 
-  setShell(shell: number): void {
+  setReveal(colour: number, glow: number): void {
     const emphasis = this.context.materials.emphasisOf(this.group);
     const dim = DIM_STYLE.emissive + (1 - DIM_STYLE.emissive) * emphasis;
-    const glow = GLOW_SHELLED + (GLOW_FULL - GLOW_SHELLED) * (1 - shell);
-    this.material.emissiveIntensity = glow * dim;
+    this.material.color.lerpColors(this.dark, this.tone, colour);
+    this.material.emissiveIntensity = GLOW_FULL * glow * dim;
   }
 }
 
 const SHELL_VISIBLE = 0.01;
+const COVER_FINISH: MaterialFinish = { roughness: 0.34, metalness: 0.08, envMapIntensity: 1 };
 
-export class HandShell {
+export class FadeMaterial {
   readonly material: MeshStandardMaterial;
 
-  constructor(context: PartContext) {
+  constructor(context: PartContext, group: MaterialGroup, finish: MaterialFinish, painted = false) {
     this.material = owned(
       context,
-      'hand',
+      group,
       new MeshStandardMaterial({
-        color: schemeColors(context.scheme).shell,
-        metalness: 0.05,
-        roughness: 0.28,
+        vertexColors: painted,
+        color: painted ? '#ffffff' : finish.color,
+        metalness: finish.metalness,
+        roughness: finish.roughness,
+        envMapIntensity: finish.envMapIntensity ?? 1,
       }),
     );
   }
@@ -139,4 +145,13 @@ export class HandShell {
     this.material.depthWrite = solid;
     return share > SHELL_VISIBLE;
   }
+}
+
+export function shellFade(context: PartContext): FadeMaterial {
+  const color = schemeColors(context.scheme).shell;
+  return new FadeMaterial(context, 'hand', { ...FINISH.shell, color });
+}
+
+export function coverFade(context: PartContext): FadeMaterial {
+  return new FadeMaterial(context, STRUCTURE_GROUP, COVER_FINISH, true);
 }

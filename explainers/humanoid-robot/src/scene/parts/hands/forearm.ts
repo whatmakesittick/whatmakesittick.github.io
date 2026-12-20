@@ -1,13 +1,14 @@
-import type { BufferGeometry } from 'three';
 import {
+  BufferAttribute,
+  BufferGeometry,
   CatmullRomCurve3,
-  ExtrudeGeometry,
+  Color,
   LatheGeometry,
-  Shape,
   TubeGeometry,
   Vector2,
   Vector3,
 } from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Point } from '../../../ids';
 import type { ForearmActuator } from './layout';
 import {
@@ -18,6 +19,7 @@ import {
   GUIDE_PLATE_THICKNESS,
   GUIDE_PLATE_Y,
 } from './layout';
+import { arcShell, coverProfile } from './loft';
 import { cylinder, merged, roundedBox } from './shapes';
 
 export interface ForearmGeometries {
@@ -31,12 +33,28 @@ export interface ForearmGeometries {
 const LATHE_SIDES = 14;
 const RING_SIDES = 40;
 const RAIL_ANGLES = [Math.PI * 0.3, Math.PI * 0.72, Math.PI * 1.28, Math.PI * 1.7];
+const SEAM = Math.PI * 0.022;
 const COVER_SPANS: readonly (readonly [number, number])[] = [
-  [Math.PI * 0.32, Math.PI * 0.7],
-  [Math.PI * 0.74, Math.PI * 1.26],
-  [Math.PI * 1.3, Math.PI * 1.68],
+  [RAIL_ANGLES[3] - Math.PI * 2 + SEAM, RAIL_ANGLES[0] - SEAM],
+  [RAIL_ANGLES[0] + SEAM, RAIL_ANGLES[1] - SEAM],
 ];
-const COVER_BEVEL = 0.0012;
+const CRADLE_SPAN = [RAIL_ANGLES[1] + SEAM, RAIL_ANGLES[3] - SEAM] as const;
+const COVER = { thickness: 0.0032, bevel: 0.0011 };
+const UPPER_COVER: readonly (readonly [number, number])[] = [
+  [FRAME.coverOuter, FRAME.coverTop],
+  [FRAME.coverOuter, FRAME.coverBottom],
+];
+const LOWER_COVER: readonly (readonly [number, number])[] = [
+  [0.0415, -0.166],
+  [0.0398, -0.19],
+  [0.0372, -0.214],
+];
+const CRADLE: readonly (readonly [number, number])[] = [
+  [0.0472, FRAME.coverTop],
+  [0.0472, -0.165],
+  [0.0445, -0.19],
+  [0.041, -0.214],
+];
 const ELBOW_LUG = { x: 0.038, radius: 0.021, thickness: 0.007 };
 
 function lathe(
@@ -95,20 +113,17 @@ function rail(angle: number): BufferGeometry {
   return new TubeGeometry(curve, 18, FRAME.rail, 6, false);
 }
 
-function cover([from, to]: readonly [number, number]): BufferGeometry {
-  const shape = new Shape();
-  shape.absarc(0, 0, FRAME.coverOuter - COVER_BEVEL, from, to, false);
-  shape.absarc(0, 0, FRAME.coverInner + COVER_BEVEL, to, from, true);
-  const depth = FRAME.coverTop - FRAME.coverBottom - 2 * COVER_BEVEL;
-  const geometry = new ExtrudeGeometry(shape, {
-    depth,
-    bevelEnabled: true,
-    bevelSize: COVER_BEVEL,
-    bevelThickness: COVER_BEVEL,
-    bevelSegments: 2,
-    curveSegments: 16,
-  });
-  return geometry.rotateX(Math.PI / 2).translate(0, FRAME.coverTop - COVER_BEVEL, 0);
+function covers(): BufferGeometry[] {
+  const upper = coverProfile(UPPER_COVER, COVER.thickness, COVER.bevel);
+  const lower = coverProfile(LOWER_COVER, COVER.thickness, COVER.bevel);
+  return COVER_SPANS.flatMap(([from, to]) => [
+    ...arcShell(upper, from, to),
+    ...arcShell(lower, from, to),
+  ]);
+}
+
+function cradle(): BufferGeometry[] {
+  return arcShell(coverProfile(CRADLE, COVER.thickness, COVER.bevel), ...CRADLE_SPAN);
 }
 
 function elbowLugs(): BufferGeometry[] {
@@ -189,7 +204,27 @@ function wristShaft(): BufferGeometry {
   return cylinder('y', shaft, bottom - FRAME.wristRing + 0.008, [0, y, 0], 12);
 }
 
-export function forearmGeometries(): ForearmGeometries {
+export interface CoverTones {
+  readonly dark: string;
+  readonly shell: string;
+}
+
+function painted(geometry: BufferGeometry, hex: string): BufferGeometry {
+  const { r, g, b } = new Color(hex);
+  const count = geometry.getAttribute('position').count;
+  const colors = new Float32Array(count * 3);
+  for (let i = 0; i < colors.length; i += 3) colors.set([r, g, b], i);
+  return geometry.setAttribute('color', new BufferAttribute(colors, 3));
+}
+
+function coverSet(tones: CoverTones): BufferGeometry {
+  const parts = [painted(merged(covers()), tones.dark), painted(merged(cradle()), tones.shell)];
+  const geometry = mergeGeometries(parts) ?? new BufferGeometry();
+  parts.forEach((part) => part.dispose());
+  return geometry;
+}
+
+export function forearmGeometries(tones: CoverTones): ForearmGeometries {
   const wrist = FOREARM_ACTUATORS.filter(({ role }) => role.startsWith('wrist'));
   const hand = FOREARM_ACTUATORS.filter(({ role }) => !role.startsWith('wrist'));
   return {
@@ -205,7 +240,7 @@ export function forearmGeometries(): ForearmGeometries {
       wristShaft(),
     ]),
     anodised: merged(hand.map(actuatorBody)),
-    covers: merged(COVER_SPANS.map(cover)),
+    covers: coverSet(tones),
     wristLinear: merged(wrist.map(actuatorBody)),
     wristRotary: merged([centralRotary()]),
   };
