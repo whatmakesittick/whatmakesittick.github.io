@@ -1,0 +1,77 @@
+import type { ChapterAction } from '@core/explainer';
+import { parseOption } from '@core/ui/parse';
+import { FOCUS_IDS, FRAMING_IDS, GAIT_IDS, GRIP_IDS, MOMENT_IDS } from '../ids';
+import type { CameraView, ChapterActionId, FramingId, MomentId } from '../ids';
+import { MOMENTS } from '../model';
+import { FRAMING_PRESETS, PRESETS } from '../state';
+import type { HumanoidRobotStoreState } from '../state';
+import { applyFit, fitOf } from './dock';
+
+type Action = ChapterAction<HumanoidRobotStoreState>;
+
+export type CameraViewOf = (state: HumanoidRobotStoreState) => CameraView;
+
+const NOTHING_CURRENT = '';
+const MOMENT_TOLERANCE_S = 0.05;
+
+export function activeCameraView({ preset }: HumanoidRobotStoreState): CameraView {
+  return PRESETS[preset].camera;
+}
+
+function seekMoment(state: HumanoidRobotStoreState, moment: MomentId): void {
+  state.pause();
+  state.setPhase(MOMENTS[moment]);
+}
+
+export function momentAt(phase: number): MomentId | undefined {
+  return MOMENT_IDS.find((moment) => Math.abs(MOMENTS[moment] - phase) <= MOMENT_TOLERANCE_S);
+}
+
+function applyFraming(state: HumanoidRobotStoreState, framing: FramingId): void {
+  const preset = FRAMING_PRESETS[framing];
+  if (state.preset === preset) return;
+  const { phase } = state;
+  state.applyPreset(preset);
+  state.setPhase(phase);
+}
+
+export function framingOf(
+  state: HumanoidRobotStoreState,
+  cameraOf: CameraViewOf = activeCameraView,
+): FramingId | undefined {
+  const camera = cameraOf(state);
+  return FRAMING_IDS.find((framing) => PRESETS[FRAMING_PRESETS[framing]].camera === camera);
+}
+
+export function createChapterActions(
+  cameraOf: CameraViewOf = activeCameraView,
+): Record<ChapterActionId, Action> {
+  return {
+    moment: {
+      run: (state, value) => seekMoment(state, parseOption(value, MOMENT_IDS)),
+      current: (state) => momentAt(state.phase) ?? NOTHING_CURRENT,
+    },
+    framing: {
+      run: (state, value) => applyFraming(state, parseOption(value, FRAMING_IDS)),
+      current: (state) => framingOf(state, cameraOf) ?? NOTHING_CURRENT,
+    },
+    focus: {
+      run: (state, value) => state.setFocus(parseOption(value, FOCUS_IDS)),
+      current: (state) => state.focus,
+    },
+    gait: {
+      run: (state, value) => state.setGait(parseOption(value, GAIT_IDS)),
+      current: (state) => state.gait,
+    },
+    grip: {
+      run: (state, value) => state.setGrip(parseOption(value, GRIP_IDS)),
+      current: (state) => state.grip,
+    },
+    fit: {
+      run: applyFit,
+      current: fitOf,
+    },
+  };
+}
+
+export const CHAPTER_ACTIONS: Record<ChapterActionId, Action> = createChapterActions();
