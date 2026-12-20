@@ -72,24 +72,24 @@ export function hangingArm(side: 'right' | 'left'): JointAngles {
   };
 }
 
-export function leftArm(seconds: number, leftHipPitch: number): JointAngles {
+export function leftArm(seconds: number, leftHipSwing: number): JointAngles {
   const share = walkShare(seconds);
   const elbowSwing = Math.cos((2 * Math.PI * seconds) / STRIDE_SECONDS);
   return {
     ...hangingArm('left'),
-    leftShoulderPitch: -ARM_SWING_SHARE * leftHipPitch * share,
+    leftShoulderPitch: -ARM_SWING_SHARE * leftHipSwing * share,
     leftElbowPitch:
       HANGING_ELBOW_RAD +
       (WALK_ELBOW_RAD - HANGING_ELBOW_RAD + WALK_ELBOW_SWING_RAD * elbowSwing) * share,
   };
 }
 
-export function carryingArm(seconds: number, rightHipPitch: number): JointAngles {
+export function carryingArm(seconds: number, rightHipSwing: number): JointAngles {
   const ready = readyShare(seconds);
   return {
     ...hangingArm('right'),
     rightShoulderPitch:
-      -CARRY_SWING_SHARE * rightHipPitch * walkShare(seconds) + READY_PITCH_RAD * ready,
+      -CARRY_SWING_SHARE * rightHipSwing * walkShare(seconds) + READY_PITCH_RAD * ready,
     rightShoulderRoll: CARRY_ROLL_RAD,
     rightElbowPitch: CARRY_ELBOW_RAD + (READY_ELBOW_RAD - CARRY_ELBOW_RAD) * ready,
   };
@@ -160,14 +160,18 @@ export function loweredArm(seconds: number): JointAngles {
   };
 }
 
+function leftHipSwing(legs: JointAngles): number {
+  return HALF * ((legs.leftHipPitch ?? 0) - (legs.rightHipPitch ?? 0));
+}
+
 function rightArm(seconds: number, legs: JointAngles): JointAngles {
-  if (seconds < FIT_KEYS.reachStart) return carryingArm(seconds, legs.rightHipPitch ?? 0);
+  if (seconds < FIT_KEYS.reachStart) return carryingArm(seconds, -leftHipSwing(legs));
   return seconds < FIT_KEYS.withdrawn ? hangingArm('right') : loweredArm(seconds);
 }
 
 export function walkingArms(seconds: number, legs: JointAngles): JointAngles {
   return {
-    ...leftArm(seconds, legs.leftHipPitch ?? 0),
+    ...leftArm(seconds, leftHipSwing(legs)),
     ...rightArm(seconds, legs),
     ...fingerJoints(seconds),
   };
