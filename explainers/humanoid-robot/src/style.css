@@ -1,0 +1,142 @@
+.foot-map {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 0;
+  min-width: 100%;
+}
+
+.foot-map__plan {
+  display: block;
+  width: 100%;
+  max-width: 148px;
+  height: auto;
+  overflow: visible;
+}
+
+.foot-map__plan :is(path, circle, line) {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.foot-map__foot :is(.foot-map__sole, .foot-map__toe) {
+  fill: var(--foot-weight);
+  stroke: color-mix(in srgb, var(--muted) 85%, transparent);
+  stroke-width: 1px;
+  transition: fill-opacity 0.15s ease;
+}
+
+.foot-map__foot[data-lifted] :is(.foot-map__sole, .foot-map__toe) {
+  stroke: color-mix(in srgb, var(--muted) 60%, transparent);
+  stroke-dasharray: 2.5 2.5;
+}
+
+.foot-map__lead {
+  stroke: var(--foot-mass);
+  stroke-width: 1.25px;
+  stroke-dasharray: 1.5 2.5;
+  opacity: 0.85;
+}
+
+.foot-map__mass-cross {
+  stroke: var(--foot-mass);
+  stroke-width: 1.25px;
+}
+
+.foot-map__mass-ring {
+  fill: color-mix(in srgb, var(--foot-mass) 25%, transparent);
+  stroke: var(--foot-mass);
+  stroke-width: 1.75px;
+}
+
+.foot-map__pressure {
+  fill: var(--foot-pressure);
+  stroke: var(--surface);
+  stroke-width: 1.25px;
+}
+
+.foot-map__shares {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 148px;
+  margin: 0;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.foot-map__caption {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+@media (max-height: 760px) {
+  .foot-map__plan,
+  .foot-map__shares {
+    max-width: 112px;
+  }
+}
+
+.chapter .readouts {
+  --readout-min-width: 8rem;
+  margin-block: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+
+.chapter .readouts > div,
+.chapter .readouts :is(dt, dd) {
+  min-width: 0;
+}
+
+.chapter .readouts :is(dt, dd) {
+  margin: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.chapter .readouts dt {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.chapter [data-readout='fitGrip'] {
+  color: var(--tone, var(--text));
+  transition: color 0.2s ease;
+}
+
+.chapter[data-preset='knee'] .range-widget {
+  --readout-min-width: 9rem;
+}
+
+.range-widget .aside {
+  margin: -4px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.range-widget__header {
+  flex-wrap: wrap;
+}
+
+.range-widget__header label {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+@media (pointer: coarse) {
+  .chip[data-action] {
+    height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chapter .readouts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
