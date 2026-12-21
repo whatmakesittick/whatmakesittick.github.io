@@ -17,7 +17,6 @@ const BRIGHT_FINISH = glowFinish(WHITE, 1, 0.45);
 const EMISSIVE_CHUNK = '#include <emissivemap_fragment>';
 const TINTED_GLOW = `${EMISSIVE_CHUNK}
 totalEmissiveRadiance *= vColor.rgb;`;
-const REVEALED = 0.5;
 const LENGTH_PER_BODY_WEIGHT = 0.25;
 const KNEE_M_PER_N = 1e-4;
 const HAND_M_PER_N = 0.004;
@@ -77,7 +76,7 @@ export function forceArrows(context: PartContext): Effect & { readonly anchor: O
   group.add(anchor);
   let state: AssemblyState | null = null;
 
-  const addGround = ({ balance, grip }: RobotReading) => {
+  const addGround = ({ balance, grip }: RobotReading, withWeight: boolean) => {
     let longest = 0;
     anchor.position.set(...balance.cop);
     [
@@ -91,6 +90,7 @@ export function forceArrows(context: PartContext): Effect & { readonly anchor: O
       longest = length;
       anchor.position.copy(origin).addScaledVector(UP, length);
     });
+    if (!withWeight) return;
     const held = grip.holding ? grip.partWeight : 0;
     ground.add(origin.set(...balance.com), DOWN, perBodyWeight(BODY_WEIGHT_N + held), weight);
   };
@@ -137,8 +137,8 @@ export function forceArrows(context: PartContext): Effect & { readonly anchor: O
       }
       if (!state || !group.visible) return;
       batches.forEach((arrows) => arrows.begin(size));
-      addGround(state.reading);
-      if (state.shell.share < REVEALED) addKnee(state.reading);
+      addGround(state.reading, !state.section);
+      if (state.section) addKnee(state.reading);
       else addHand(state.reading);
       batches.forEach((arrows) => arrows.end());
     },

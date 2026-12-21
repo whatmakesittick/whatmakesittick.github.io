@@ -36,7 +36,7 @@ function balance(reading: Pick<RobotReading, 'skeleton'>): BalanceReading {
   };
 }
 
-function stateAt(share: number, forces = true): AssemblyState {
+function stateAt(section: boolean, forces = true): AssemblyState {
   const choices = { fit: 'clean' as const, gait: 'gen2' as const, kneeBend: null };
   const pose = poseAt(SECONDS, choices);
   const skeleton = forwardKinematics(pose);
@@ -68,12 +68,21 @@ function stateAt(share: number, forces = true): AssemblyState {
     playing: false,
     reading,
     view: { shell: true, forces, cables: false, labels: true },
-    shell: { share, instant: true },
+    shell: { share: 1, instant: true },
     labelSet: 'walker',
-    section: false,
+    section,
     focus: 'all',
     scheme: 'dark',
   };
+}
+
+function hidden(part: EffectsPart, id: 'centreOfMass' | 'pressurePoint'): boolean {
+  let node = part.labels.get(id) ?? null;
+  while (node && node !== part.group) {
+    if (!node.visible) return true;
+    node = node.parent;
+  }
+  return false;
 }
 
 function build(): EffectsPart {
@@ -99,19 +108,21 @@ function arrowCounts(part: EffectsPart): number[] {
 }
 
 describe('humanoid robot effects', () => {
-  it('draws the floor push and weight, then the knee push or the squeeze by chapter', () => {
+  it('draws the floor push and the knee push in the knee section, the weight and the squeeze elsewhere', () => {
     const part = build();
-    part.setState(stateAt(0));
-    expect(arrowCounts(part)).toEqual([2, 1, 0]);
-    part.setState(stateAt(1));
+    part.setState(stateAt(true));
+    expect(arrowCounts(part)).toEqual([1, 1, 0]);
+    part.setState(stateAt(false));
     expect(arrowCounts(part)).toEqual([2, 0, 3]);
-    part.setState(stateAt(1, false));
-    expect(part.group.children.some((child) => child.visible)).toBe(true);
+    expect(hidden(part, 'centreOfMass')).toBe(false);
+    part.setState(stateAt(false, false));
+    expect(hidden(part, 'centreOfMass')).toBe(true);
+    expect(hidden(part, 'pressurePoint')).toBe(true);
   });
 
   it('anchors the three overlay labels', () => {
     const part = build();
-    part.setState(stateAt(1));
+    part.setState(stateAt(false));
     expect([...part.labels.keys()].sort()).toEqual([
       'centreOfMass',
       'groundForce',
@@ -122,7 +133,7 @@ describe('humanoid robot effects', () => {
 
   it('asks for a frame only while the widths follow a camera move', () => {
     const part = build();
-    part.setState(stateAt(1));
+    part.setState(stateAt(false));
     expect(part.update(FRAME_SECONDS, NEAR_M)).toBe(false);
     expect(part.update(FRAME_SECONDS, NEAR_M)).toBe(false);
     expect(part.update(FRAME_SECONDS, FAR_M)).toBe(true);

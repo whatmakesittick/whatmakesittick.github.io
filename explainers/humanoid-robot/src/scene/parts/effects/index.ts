@@ -28,7 +28,10 @@ function* effects(context: PartContext): Steps<EffectsPart> {
       ['centreOfMass', markers.mass],
       ['groundForce', forces.anchor],
     ]),
-    setState: (state) => parts.forEach((part) => part.draw(view, state)),
+    setState: (state) => {
+      map.object.visible = markers.object.visible = state.view.forces && !state.section;
+      parts.forEach((part) => part.draw(view, state));
+    },
     update(_deltaSeconds, cameraDistance) {
       const next = viewScale(cameraDistance);
       if (measured && sameScale(next, view)) return false;
