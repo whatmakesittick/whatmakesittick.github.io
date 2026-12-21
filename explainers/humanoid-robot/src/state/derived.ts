@@ -13,6 +13,7 @@ export type AssemblySource = LiveSource &
 export type LiveReader = (source: LiveSource) => RobotReading;
 
 const UNFINISHED_LABEL_VIEWS: readonly CameraView[] = ['openBody', 'awakening'];
+const SECTION_VIEW: CameraView = 'kneeSection';
 
 function sameSource(a: LiveSource, b: LiveSource): boolean {
   return (
@@ -42,6 +43,10 @@ export function labelSetOf(camera: CameraView): LabelSet {
   return UNFINISHED_LABEL_VIEWS.includes(camera) ? 'unfinished' : 'walker';
 }
 
+export function sectionOf(camera: CameraView): boolean {
+  return camera === SECTION_VIEW;
+}
+
 function writeShell(target: ShellState, { reveal, phase, view }: AssemblySource): ShellState {
   target.share = reveal ? shellRevealAt(phase) : Number(view.shell);
   target.instant = reveal;
@@ -60,6 +65,7 @@ export function writeAssemblyState(
   Object.assign(target.view, source.view);
   writeShell(target.shell, source);
   target.labelSet = labelSetOf(camera);
+  target.section = sectionOf(camera);
   target.focus = source.focus;
   return target;
 }
@@ -77,6 +83,7 @@ export function createAssemblyState(
     view: { ...source.view },
     shell: writeShell({ share: 0, instant: false }, source),
     labelSet: labelSetOf(camera),
+    section: sectionOf(camera),
     focus: source.focus,
     scheme,
   };

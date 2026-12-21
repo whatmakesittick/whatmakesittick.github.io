@@ -70,6 +70,7 @@ function stateAt(share: number, forces = true): AssemblyState {
     view: { shell: true, forces, cables: false, labels: true },
     shell: { share, instant: true },
     labelSet: 'walker',
+    section: false,
     focus: 'all',
     scheme: 'dark',
   };

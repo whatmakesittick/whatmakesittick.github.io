@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { robotAt } from '../model/robot';
 import { REVEAL, shellRevealAt } from '../model/reveal';
-import { createAssemblyState, createLiveReader, labelSetOf, writeAssemblyState } from './derived';
+import {
+  createAssemblyState,
+  createLiveReader,
+  labelSetOf,
+  sectionOf,
+  writeAssemblyState,
+} from './derived';
 import type { AssemblySource } from './derived';
 import { DEFAULT_VIEW } from './presets';
 
@@ -44,6 +50,8 @@ describe('humanoid robot derived state', () => {
     expect(labelSetOf('openBody')).toBe('unfinished');
     expect(labelSetOf('awakening')).toBe('unfinished');
     expect(labelSetOf('bayClose')).toBe('walker');
+    expect(sectionOf('kneeSection')).toBe(true);
+    expect(sectionOf('walkSide')).toBe(false);
   });
 
   it('writes the reading, the shell, the focus and a copy of the view into the buffer', () => {
@@ -64,6 +72,7 @@ describe('humanoid robot derived state', () => {
       phase: 22,
       focus: 'linear',
       labelSet: 'unfinished',
+      section: false,
       scheme: 'dark',
     });
     expect(next.reading.seconds).toBe(22);

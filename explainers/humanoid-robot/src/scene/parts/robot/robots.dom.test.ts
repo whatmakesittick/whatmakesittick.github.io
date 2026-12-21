@@ -74,6 +74,7 @@ function stateAt(seconds: number, labelSet: LabelSet = 'walker', share = 1, inst
     view: VIEW,
     shell: { share, instant },
     labelSet,
+    section: false,
     focus: 'all',
     scheme: 'dark',
   };

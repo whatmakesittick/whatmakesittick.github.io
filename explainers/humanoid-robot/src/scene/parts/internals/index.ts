@@ -26,7 +26,6 @@ import { sharedKneeShapes } from './kneeShapes';
 import { LINEAR_SETS, mountLinear } from './linear';
 import { palette } from './paint';
 
-const SECTION_SHELL_BELOW = 0.5;
 const FRAME_FINISH = { roughness: 0.36, envMapIntensity: 0.7 } as const;
 const CUT_SEGMENT = 'rightThigh';
 const FRAME_WINDOW = [-0.36, 0.03] as const;
@@ -159,8 +158,7 @@ export const buildInternals: BuildRobotModule = function* (context): Generator<v
         fixedLabels: walker ? undefined : new Map([['kneeBay', anchorAt(bay, BAY_ANCHOR)]]),
         setState(state, robot) {
           linear.forEach((instance) => instance.setState(robot.skeleton));
-          const sectioned =
-            walker && (state.view?.forces ?? false) && robot.shell < SECTION_SHELL_BELOW;
+          const sectioned = walker && (state.section ?? false);
           knees.forEach((knee, i) =>
             knee.setState(robot.pose.joints[`${SIDE_IDS[i]}KneePitch`], sectioned),
           );

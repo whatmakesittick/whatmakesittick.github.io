@@ -437,6 +437,7 @@ export interface AssemblyState {
   view: ViewOptions;
   shell: ShellState;
   labelSet: LabelSet;
+  section: boolean;
   focus: ActuatorFocus;
   scheme: Scheme;
 }

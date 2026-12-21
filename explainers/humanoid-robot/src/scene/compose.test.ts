@@ -107,6 +107,7 @@ function stateAt(
     view: VIEW,
     shell: { share: 1, instant: true },
     labelSet,
+    section: false,
     focus: 'all',
     scheme: 'dark',
   };
