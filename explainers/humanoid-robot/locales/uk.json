@@ -115,6 +115,8 @@
     "clock": "Час від першого кроку",
     "knee": "Згин правого коліна",
     "kneePush": "Оцінка зусилля в правому колінному актуаторі",
+    "newKnee": "New robot's right knee bent",
+    "newKneeTurns": "Screw turns in the new robot's knee",
     "weight": "Вага на лівій стопі",
     "grip": "Сила стискання деталі",
     "part": "Запасний актуатор"

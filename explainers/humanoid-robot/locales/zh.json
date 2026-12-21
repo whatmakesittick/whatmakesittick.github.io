@@ -115,6 +115,8 @@
     "clock": "从第一步算起",
     "knee": "右膝弯曲",
     "kneePush": "右膝执行器的推力（估算）",
+    "newKnee": "New robot's right knee bent",
+    "newKneeTurns": "Screw turns in the new robot's knee",
     "weight": "左脚承重",
     "grip": "握力",
     "part": "备用执行器"

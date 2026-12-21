@@ -115,6 +115,8 @@
     "clock": "最初の一歩からの時間",
     "knee": "右ひざの曲げ角度",
     "kneePush": "右ひざのアクチュエーターが押す力（推定）",
+    "newKnee": "New robot's right knee bent",
+    "newKneeTurns": "Screw turns in the new robot's knee",
     "weight": "左足にかかる体重",
     "grip": "部品を握る力",
     "part": "予備のアクチュエーター"

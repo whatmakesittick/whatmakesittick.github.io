@@ -81,6 +81,18 @@ describe('humanoid robot gauge', () => {
     });
   });
 
+  it("reads the new robot's knee and its screw turns while it wakes", () => {
+    const { unfinished } = robotAt(MOMENTS.kneeFlex, RIGHT_CHOICES);
+    expect(rowsAt(MOMENTS.kneeFlex)).toMatchObject({
+      knee: t('units.degrees', { value: String(Math.round(toDegrees(unfinished.knee.angle))) }),
+      kneePush: t('units.turns', { value: Math.abs(unfinished.knee.screwTurns).toFixed(1) }),
+    });
+    const standing = robotAt(MOMENTS.kneeFlex, { ...RIGHT_CHOICES, grip: 'light' });
+    expect(rowsAt(MOMENTS.kneeFlex, { grip: 'light' }).knee).toBe(
+      t('units.degrees', { value: String(Math.round(toDegrees(standing.knee.angle))) }),
+    );
+  });
+
   it('follows the part from the hand into the knee', () => {
     expect(rowsAt(MOMENTS.firstStep).part).toBe(units.place.hand);
     expect(rowsAt(MOMENTS.upperSeated).part).toBe(units.place.path);

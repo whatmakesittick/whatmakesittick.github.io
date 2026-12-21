@@ -115,6 +115,8 @@
     "clock": "Tempo desde o primeiro passo",
     "knee": "Flexão do joelho direito",
     "kneePush": "Força estimada no atuador do joelho direito",
+    "newKnee": "New robot's right knee bent",
+    "newKneeTurns": "Screw turns in the new robot's knee",
     "weight": "Peso no pé esquerdo",
     "grip": "Aperto na peça",
     "part": "O atuador reserva está"

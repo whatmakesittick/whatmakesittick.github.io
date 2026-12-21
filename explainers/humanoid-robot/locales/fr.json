@@ -115,6 +115,8 @@
     "clock": "Temps depuis le premier pas",
     "knee": "Flexion du genou droit",
     "kneePush": "Poussée estimée de l’actionneur du genou droit",
+    "newKnee": "New robot's right knee bent",
+    "newKneeTurns": "Screw turns in the new robot's knee",
     "weight": "Poids sur le pied gauche",
     "grip": "Serrage de la pièce",
     "part": "Actionneur de rechange"

@@ -8,6 +8,7 @@ import { THEME } from '../theme';
 import { sideShares } from './footMap';
 import { markPoint, planCentre } from './footPlan';
 import { mountRobotGauge } from './mountGauge';
+import { KNEE_LABELS } from './readouts';
 import { TEST_LOCALE, initTestLocale } from './testing';
 
 const SINGLE_SUPPORT_S = 0.35;
@@ -116,6 +117,27 @@ describe('foot map', () => {
     expect(document.querySelector('.foot-map__lead')?.getAttribute('x1')).toBe(
       pressure?.getAttribute('cx'),
     );
+  });
+
+  it("names the new robot's knee in the knee rows while it wakes", () => {
+    mount(MOMENTS.crouched);
+    const rows = Object.keys(KNEE_LABELS).map((id) => {
+      const row = document.createElement('div');
+      row.dataset.readout = id;
+      row.append(document.createElement('dt'));
+      gauge.append(row);
+      return row.firstElementChild;
+    });
+    store.getState().setPhase(MOMENTS.kneeFlex);
+    expect(rows.map((label) => label?.textContent)).toEqual([
+      TEST_LOCALE.readouts.newKnee,
+      TEST_LOCALE.readouts.newKneeTurns,
+    ]);
+    store.getState().setPhase(MOMENTS.crouched);
+    expect(rows.map((label) => label?.getAttribute('data-i18n'))).toEqual([
+      'readouts.knee',
+      'readouts.kneePush',
+    ]);
   });
 
   it('removes itself on unmount', () => {
