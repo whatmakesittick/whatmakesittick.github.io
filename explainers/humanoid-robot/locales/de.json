@@ -115,8 +115,8 @@
     "clock": "Zeit seit dem ersten Schritt",
     "knee": "Beugung des rechten Knies",
     "kneePush": "Geschätzte Kraft im rechten Knieaktuator",
-    "newKnee": "New robot's right knee bent",
-    "newKneeTurns": "Screw turns in the new robot's knee",
+    "newKnee": "Beugung des rechten Knies beim neuen Roboter",
+    "newKneeTurns": "Umdrehungen des Rollengewindetriebs beim neuen Roboter",
     "weight": "Gewicht auf dem linken Fuß",
     "grip": "Greifkraft am Teil",
     "part": "Ersatzteil"
@@ -252,7 +252,7 @@
       "p2": "Um das Gleichgewicht zu halten, misst der Roboter, wie sein Körper sich neigt und dreht. Tesla verglich das mit dem Gleichgewichtsorgan in Ihrem Innenohr. Seit Gen 2 spürt er außerdem die Kraft unter jedem <strong>Fuß</strong>. Zwei Punkte entscheiden, ob er kippt. Im <strong>Schwerpunkt</strong> zieht sein Gewicht nach unten, als steckte der ganze Körper in einem einzigen Punkt. Im <strong>Druckmittelpunkt</strong>, irgendwo unter der Sohle, greift der <strong>Gegendruck des Bodens</strong> an. Liegt der eine genau über dem anderen, bleibt der Körper, wo er ist. Wandert der Schwerpunkt nach vorn, kippt der Körper vorwärts, wie ein Besen, den Sie auf der Handfläche balancieren.",
       "p3": "Ein Schritt ist ein Sturz, der rechtzeitig abgefangen wird. Das Standbein arbeitet wie ein umgekehrtes Pendel: Der Körper schwingt auf einem Bogen über den Fuß hinauf und hinüber, während das Fußgelenk den Druckmittelpunkt von der Ferse zu den Zehen wandern lässt. Weiter als bis zu den Zehen kommt der Druckmittelpunkt aber nicht. Sobald der Schwerpunkt über sie hinaus ist, kippt der Körper nach vorn, und das Schwungbein setzt den Fuß davor auf und fängt ihn ab. Beim Menschen stehen beide Füße nur etwa ein Viertel der Zeit gleichzeitig auf dem Boden.",
       "p4": "2022 legte Tesla die Schritte seines Roboters so an, dass zuerst die Ferse aufsetzt und sich der Fuß zuletzt über die Zehen abstößt, „so wie Menschen es tun“. Das ergibt längere Schritte bei weniger Kniebeugung. Gen 2 bekam an jedem Fuß ein <strong>Zehenglied</strong> mit Gelenk. So kann der Fuß bis ganz zum Ende des Schritts abdrücken.",
-      "p5": "Wählen Sie „Plattfüßig“, dann geht der Roboter auf die alte Art: Der Druckmittelpunkt bleibt in der Mitte der Sohle, der Schwerpunkt fast genau darüber, und der Abstand zwischen beiden sinkt auf beinahe null. Nichts kippt, also muss auch nichts abgefangen werden. Diese Gangart braucht gebeugte Knie: Bei gestrecktem Knie konnte die Regelung der Roboter aus ASIMOs Zeit die Hüfte nicht mehr heben und senken. Viele neuere Roboter lernen das Gehen stattdessen in der Simulation. So machte es 2024 der humanoide Roboter Digit von Agility, der danach schon beim ersten echten Versuch im Freien lief."
+      "p5": "Wählen Sie „Plattfüßig“, dann geht der Roboter auf die alte Art: Er sinkt tiefer in die Hocke und hält den Druckmittelpunkt genau unter dem Schwerpunkt, innerhalb der Sohle. So schrumpft der Abstand zwischen beiden auf beinahe null. Nichts kippt, also muss auch nichts abgefangen werden. Diese Gangart braucht gebeugte Knie: Bei gestrecktem Knie konnte die Regelung der Roboter aus ASIMOs Zeit die Hüfte nicht mehr heben und senken. Viele neuere Roboter lernen das Gehen stattdessen in der Simulation. So machte es 2024 der humanoide Roboter Digit von Agility, der danach schon beim ersten echten Versuch im Freien lief."
     },
     "forearm": {
       "title": "Fünfundzwanzig Motoren in einem Unterarm",

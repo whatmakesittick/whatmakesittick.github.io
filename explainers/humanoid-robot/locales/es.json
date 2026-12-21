@@ -115,8 +115,8 @@
     "clock": "Tiempo desde el primer paso",
     "knee": "Flexión de la rodilla derecha",
     "kneePush": "Empuje estimado del actuador de la rodilla derecha",
-    "newKnee": "New robot's right knee bent",
-    "newKneeTurns": "Screw turns in the new robot's knee",
+    "newKnee": "Flexión de la rodilla derecha del robot nuevo",
+    "newKneeTurns": "Vueltas que ha dado el husillo del robot nuevo",
     "weight": "Peso sobre el pie izquierdo",
     "grip": "Apriete sobre la pieza",
     "part": "El actuador de repuesto está"
@@ -252,7 +252,7 @@
       "p2": "Para mantener el equilibrio, el robot percibe cuánto se inclina y gira su cuerpo; Tesla lo comparó con el órgano del equilibrio de tu oído interno. Desde Gen 2 también siente la fuerza bajo cada <strong>pie</strong>. Dos puntos deciden si vuelca. El <strong>centro de masas</strong> es donde tira hacia abajo su peso, como si todo el cuerpo estuviera concentrado en un solo punto. El <strong>centro de presiones</strong> es donde actúa el <strong>empuje del suelo</strong>, en algún lugar bajo la suela. Si uno queda justo encima del otro, el cuerpo se queda quieto; si el centro de masas se adelanta, el cuerpo se inclina hacia delante, como una escoba que sostienes en equilibrio sobre la palma de la mano.",
       "p3": "Cada paso es una caída frenada a tiempo. La pierna de apoyo funciona como un péndulo invertido, con el peso arriba: el cuerpo sube y pasa por encima del pie trazando un arco, mientras el tobillo desplaza el centro de presiones del talón a la punta. Pero el centro de presiones no puede ir más allá de los dedos. En cuanto el centro de masas los rebasa, el cuerpo se inclina hacia delante, y el otro pie, que está en el aire, se posa delante para frenarlo. Al caminar, una persona solo tiene los dos pies en el suelo alrededor de una cuarta parte del tiempo.",
       "p4": "En 2022, Tesla diseñó la trayectoria de los pies de su robot para que apoyara primero el talón y despegara con la punta, «igual que hacen los humanos», y así diera zancadas más largas con menos flexión de rodilla. Gen 2 añadió a cada pie una <strong>puntera</strong> articulada, para que el empuje pudiera durar hasta el último instante del paso.",
-      "p5": "Pulsa Pisada plana para que el robot camine a la antigua: el centro de presiones se queda en mitad de la suela, el centro de masas se mantiene casi justo encima y la distancia entre los dos cae casi a cero. Nada vuelca, así que no hay nada que frenar. Para andar así hacen falta rodillas dobladas: con la rodilla recta, los sistemas de control de la época de ASIMO ya no podían subir ni bajar la cadera. Muchos robots más nuevos, en cambio, aprenden a caminar en simulación, como Digit, el humanoide de Agility, que aprendió así en 2024 y después caminó al aire libre en su primer intento fuera de la simulación."
+      "p5": "Pulsa Pisada plana para que el robot camine a la antigua: se agacha más y mantiene el centro de presiones justo debajo del centro de masas, dentro de la suela, así que la distancia entre los dos cae casi a cero. Nada vuelca, así que no hay nada que frenar. Para andar así hacen falta rodillas dobladas: con la rodilla recta, los sistemas de control de la época de ASIMO ya no podían subir ni bajar la cadera. Muchos robots más nuevos, en cambio, aprenden a caminar en simulación, como Digit, el humanoide de Agility, que aprendió así en 2024 y después caminó al aire libre en su primer intento fuera de la simulación."
     },
     "forearm": {
       "title": "Veinticinco motores en un antebrazo",

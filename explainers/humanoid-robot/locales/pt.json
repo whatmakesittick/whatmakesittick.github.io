@@ -115,8 +115,8 @@
     "clock": "Tempo desde o primeiro passo",
     "knee": "Flexão do joelho direito",
     "kneePush": "Força estimada no atuador do joelho direito",
-    "newKnee": "New robot's right knee bent",
-    "newKneeTurns": "Screw turns in the new robot's knee",
+    "newKnee": "Flexão do joelho direito do robô novo",
+    "newKneeTurns": "Voltas do fuso de rolos do robô novo",
     "weight": "Peso no pé esquerdo",
     "grip": "Aperto na peça",
     "part": "O atuador reserva está"
@@ -252,7 +252,7 @@
       "p2": "Para se equilibrar, o robô sente a inclinação e o giro do próprio corpo, uma tarefa que a Tesla comparou à do órgão do equilíbrio que fica no seu ouvido interno. Desde o Gen 2, ele também sente a força sob cada <strong>pé</strong>. Dois pontos decidem se ele tomba. O <strong>centro de massa</strong> é onde o peso puxa para baixo, como se o corpo inteiro estivesse concentrado num único ponto. O <strong>centro de pressão</strong> é o ponto, em algum lugar sob a sola, onde age a <strong>reação do chão</strong>, a força com que o piso empurra o pé de volta. Se um fica bem em cima do outro, o corpo fica firme. Se o centro de massa escapa para a frente, o corpo tomba para a frente, como uma vassoura equilibrada na palma da mão.",
       "p3": "Cada passo é uma queda contida a tempo. A perna de apoio funciona como um pêndulo de cabeça para baixo: o corpo sobe e passa por cima do pé num arco, enquanto o tornozelo faz o centro de pressão rolar do calcanhar até a ponta do pé. Mas o centro de pressão não vai além dos dedos. Assim que o centro de massa passa deles, o corpo tomba para a frente, e o pé que estava no ar pousa mais adiante para segurá-lo. Quando uma pessoa anda, os dois pés ficam juntos no chão só em cerca de um quarto do tempo.",
       "p4": "Em 2022, a Tesla planejou a trajetória dos pés do robô para que ele pisasse primeiro com o calcanhar e saísse pela ponta do pé, “assim como fazem os humanos”. Com isso, a passada fica mais longa e o joelho dobra menos. No Gen 2, a <strong>ponta do pé</strong> passou a ser articulada, para que o empurrão contra o chão dure até o finalzinho do passo.",
-      "p5": "Aperte Pé chapado para andar do jeito antigo: o centro de pressão fica no meio da sola, o centro de massa se mantém praticamente em cima dele, e a distância entre os dois cai para quase zero. Nada tomba, então não há queda para segurar. Andar assim exige joelhos dobrados: com o joelho esticado, os controladores da época do ASIMO já não conseguiam subir e descer o quadril. Muitos robôs mais novos, em vez disso, aprendem a andar em simulação. Foi assim com o humanoide Digit, da Agility, em 2024: depois do treino simulado, ele andou ao ar livre logo na primeira tentativa real."
+      "p5": "Aperte Pé chapado para andar do jeito antigo: o robô se agacha mais e mantém o centro de pressão bem embaixo do centro de massa, dentro da sola, de modo que a distância entre os dois cai para quase zero. Nada tomba, então não há queda para segurar. Andar assim exige joelhos dobrados: com o joelho esticado, os controladores da época do ASIMO já não conseguiam subir e descer o quadril. Muitos robôs mais novos, em vez disso, aprendem a andar em simulação. Foi assim com o humanoide Digit, da Agility, em 2024: depois do treino simulado, ele andou ao ar livre logo na primeira tentativa real."
     },
     "forearm": {
       "title": "Vinte e cinco motores num só antebraço",

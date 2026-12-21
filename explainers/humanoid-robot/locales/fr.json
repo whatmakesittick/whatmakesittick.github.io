@@ -115,8 +115,8 @@
     "clock": "Temps depuis le premier pas",
     "knee": "Flexion du genou droit",
     "kneePush": "Poussée estimée de l’actionneur du genou droit",
-    "newKnee": "New robot's right knee bent",
-    "newKneeTurns": "Screw turns in the new robot's knee",
+    "newKnee": "Flexion du genou droit du nouveau robot",
+    "newKneeTurns": "Tours de la vis à rouleaux du nouveau robot",
     "weight": "Poids sur le pied gauche",
     "grip": "Serrage de la pièce",
     "part": "Actionneur de rechange"
@@ -252,7 +252,7 @@
       "p2": "Pour garder l’équilibre, le robot mesure l’inclinaison et la rotation de son corps, un rôle que Tesla a comparé à celui de l’organe de l’équilibre de votre oreille interne. Depuis la Gen 2, il sent aussi la force sous chaque <strong>pied</strong>. Deux points décident s’il bascule ou non. Le <strong>centre de masse</strong> est l’endroit où s’exerce son poids, comme si tout le corps était concentré en un seul point. Le <strong>centre de pression</strong> est l’endroit où s’applique la <strong>poussée du sol</strong>, quelque part sous la semelle. Placez l’un juste au-dessus de l’autre, et le corps ne bouge pas ; laissez le centre de masse filer vers l’avant, et le corps tombe en avant, comme un balai tenu en équilibre sur la paume de votre main.",
       "p3": "Un pas, c’est une chute rattrapée à temps. La jambe d’appui se comporte comme un pendule inversé : le corps monte puis passe par-dessus le pied en décrivant un arc, pendant que la cheville fait avancer le centre de pression du talon vers les orteils. Mais le centre de pression ne peut pas aller plus loin que les orteils. Dès que le centre de masse les dépasse, le corps bascule en avant, et le pied resté en l’air vient se poser devant pour le rattraper. Chez l’humain, les deux pieds ne touchent le sol en même temps qu’environ un quart du temps.",
       "p4": "En 2022, Tesla planifiait la trajectoire des pieds de son robot avec une attaque du talon et un décollement des orteils, « exactement comme les humains », pour une foulée plus longue et des genoux moins fléchis. La Gen 2 a ajouté à chaque pied des <strong>orteils articulés</strong>, pour que la poussée dure jusqu’à la toute fin du pas.",
-      "p5": "Appuyez sur Pieds à plat pour marcher à l’ancienne : le centre de pression reste au milieu de la semelle, le centre de masse se tient presque à sa verticale, et l’écart entre les deux devient quasi nul. Rien ne bascule, donc il n’y a rien à rattraper. Pour marcher ainsi, il faut plier les genoux : genou tendu, les systèmes de commande de l’époque d’ASIMO ne pouvaient plus faire monter et descendre la hanche. Beaucoup de robots récents apprennent plutôt à marcher en simulation, comme l’humanoïde Digit d’Agility en 2024, qui a ensuite marché dehors dès son premier vrai essai."
+      "p5": "Appuyez sur Pieds à plat pour marcher à l’ancienne : le robot fléchit davantage les jambes et garde le centre de pression juste sous le centre de masse, à l’intérieur de la semelle, si bien que l’écart entre les deux devient quasi nul. Rien ne bascule, donc il n’y a rien à rattraper. Pour marcher ainsi, il faut plier les genoux : genou tendu, les systèmes de commande de l’époque d’ASIMO ne pouvaient plus faire monter et descendre la hanche. Beaucoup de robots récents apprennent plutôt à marcher en simulation, comme l’humanoïde Digit d’Agility en 2024, qui a ensuite marché dehors dès son premier vrai essai."
     },
     "forearm": {
       "title": "Vingt-cinq moteurs dans un avant-bras",
