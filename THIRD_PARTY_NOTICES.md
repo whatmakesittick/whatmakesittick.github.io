@@ -26,6 +26,16 @@ licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 `explainers/running-form/src/model/gaitData.ts` is generated from this data by `scripts/running-form/gait-data.ts`. The
 curves were changed: they were averaged over the runners, refitted with six harmonics and rounded.
 
+## Walking kinematics dataset
+
+Fukuchi CA, Fukuchi RK, Duarte M (2018), A public dataset of overground and treadmill walking kinematics and kinetics in
+healthy individuals, PeerJ 6:e4640, doi:10.7717/peerj.4640. Data: doi:10.6084/m9.figshare.5722711, licensed under CC BY
+4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+`explainers/humanoid-robot/src/model/motion/gaitData.ts` is generated from this data by
+`scripts/humanoid-robot/gait-data.ts`. The curves were changed: the treadmill trials of the young adults at the belt
+speed nearest 0.57 m/s were averaged, refitted with six harmonics and rounded.
+
 ## Sperm whale interior model
 
 "sperm whale interior" by Exmoor beast, https://sketchfab.com/3d-models/sperm-whale-interior-1361795d2b7d4338a253bb91d6d77b14,

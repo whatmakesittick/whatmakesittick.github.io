@@ -1,0 +1,282 @@
+{
+  "meta": {
+    "title": "How a humanoid robot works",
+    "eyebrow": "Tesla Optimus",
+    "tagline": "A finished robot brings an unfinished one its last missing part and fits it. Follow along to see how screws and cables do the work of muscles, and how a neural network learned to control them.",
+    "description": "See in 3D how Tesla's Optimus humanoid robot works: screws doing a muscle's job, walking as controlled falling, fingers pulled by cables and how it learns.",
+    "summary": "In a scene of our own, an Optimus carries a spare knee actuator to an unfinished robot and fits it: how its actuators, balance, hands and learned control work, and what Tesla has really shown.",
+    "socialAlt": "A white humanoid robot with black joints walking through a dark assembly hall with a knee actuator in its right hand, its shell fading to show the coloured actuators inside, beside the title How a humanoid robot works"
+  },
+  "stage": {
+    "label": "Interactive humanoid robot model",
+    "gauge": "Live robot"
+  },
+  "timeline": {
+    "label": "Scene time",
+    "phases": "Jump to a part of the scene",
+    "speed": "Playback speed",
+    "value": "{{clock}}",
+    "clock": "{{seconds}} s",
+    "during": "{{clock}}, {{phase}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}} times real time",
+    "phase": {
+      "walk": "Walk",
+      "settle": "Settle",
+      "reach": "Reach",
+      "seat": "Fit",
+      "release": "Let go",
+      "stepBack": "Step back",
+      "wake": "Wake-up"
+    },
+    "jump": {
+      "walk": "Jump to the walk",
+      "settle": "Jump to the crouch",
+      "reach": "Jump to the reach",
+      "seat": "Jump to the fit",
+      "release": "Jump to the let-go",
+      "stepBack": "Jump to the step back",
+      "wake": "Jump to the wake-up"
+    },
+    "detail": {
+      "walk": "the finished robot walks fourteen steps with the knee actuator in its right hand",
+      "settle": "it stops at the frame and sinks into a slight crouch",
+      "reach": "the arm lifts the actuator and turns it upright at the empty bay",
+      "seat": "the upper end slides onto its pin, then the rod end onto the knee linkage",
+      "release": "the fingers open and the hand comes back",
+      "stepBack": "it rises, steps back and turns its head to watch",
+      "wake": "the new robot bends its knee, lifts its head and lights its visor strip"
+    },
+    "moment": {
+      "kneeFlex": "Knee bends",
+      "awake": "Light on"
+    }
+  },
+  "controls": {
+    "label": "Model controls",
+    "fit": "Fit",
+    "fitOptions": {
+      "clean": "Clean",
+      "miss": "A miss"
+    },
+    "gaitOptions": {
+      "gen2": "Heel to toe",
+      "flat": "Flat-footed"
+    },
+    "gripOptions": {
+      "light": "Too light",
+      "right": "Just enough"
+    },
+    "framingOptions": {
+      "walker": "Follow the robot",
+      "open": "Open robot",
+      "side": "From the side",
+      "sole": "Under the feet",
+      "bay": "At the knee bay",
+      "eye": "Robot's eye view"
+    },
+    "focusOptions": {
+      "all": "All six designs",
+      "rotary": "Rotary",
+      "linear": "Linear"
+    },
+    "groups": {
+      "moment": "Jump to a moment",
+      "framing": "Camera view",
+      "focus": "Actuator family",
+      "gait": "Walk",
+      "grip": "Grip",
+      "fit": "Fit"
+    },
+    "views": {
+      "shell": {
+        "name": "Shell",
+        "short": "Shell",
+        "hint": "Show the white shell over the actuators (S)"
+      },
+      "forces": {
+        "name": "Forces",
+        "short": "Forces",
+        "hint": "Show the push of the floor and the balance points (F)"
+      },
+      "cables": {
+        "name": "Cables",
+        "short": "Cables",
+        "hint": "Show the cables that pull the fingers (C)"
+      },
+      "labels": {
+        "name": "Labels",
+        "short": "Labels",
+        "hint": "Show part labels (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Time from the first step",
+    "knee": "Right knee bent",
+    "kneePush": "Estimated push in the right knee actuator",
+    "newKnee": "New robot's right knee bent",
+    "newKneeTurns": "How far the new robot's roller screw has turned",
+    "weight": "Weight on the left foot",
+    "grip": "Squeeze on the part",
+    "part": "The spare actuator is"
+  },
+  "units": {
+    "seconds": "{{value}} s",
+    "degrees": "{{value}}°",
+    "kilonewtons": "{{value}} kN",
+    "newtons": "{{value}} N",
+    "percent": "{{value}} %",
+    "turns": "{{value}} turns",
+    "gripValue": "{{grip}} N, slips under {{limit}} N",
+    "emptyHand": "nothing in the hand",
+    "place": {
+      "hand": "in the hand",
+      "path": "going in",
+      "fitted": "fitted",
+      "falling": "falling",
+      "floor": "on the floor"
+    },
+    "feetLeft": "the left foot",
+    "feetRight": "the right foot",
+    "feetBoth": "both feet",
+    "leadAhead": "{{value}} cm ahead",
+    "leadBehind": "{{value}} cm behind",
+    "leadAbove": "right above it"
+  },
+  "gauge": {
+    "footMap": "Feet from above",
+    "footMapLabel": "Feet seen from above: {{left}} % of the weight on the left foot, {{right}} % on the right"
+  },
+  "chapters": {
+    "body": {
+      "muscles": "Muscles in your body",
+      "musclesValue": "about 600",
+      "motors": "Actuators in Tesla's 2022 robot body",
+      "motorsValue": "28, one per joint",
+      "designs": "Designs among them",
+      "designsValue": "3 rotary, 3 linear"
+    },
+    "knee": {
+      "bend": "Bend the knees",
+      "estimate": "An experiment in the model. The pushes are our own estimates, from a 5 mm lead and our reading of Tesla's knee drawing.",
+      "turns": "How far the roller screw has turned",
+      "linkPush": "Push with the knee linkage",
+      "leverPush": "Push with a plain lever",
+      "rating": "Tesla's strongest linear actuator, 2022",
+      "ratingValue": "8,000 N for 2.2 kg",
+      "piano": "Hung from a Tesla linear actuator",
+      "pianoValue": "a half-ton concert grand"
+    },
+    "walk": {
+      "feet": "On the floor",
+      "lead": "Centre of mass, compared with the centre of pressure",
+      "dataSource": "The legs follow the averaged treadmill walking of young adults: Fukuchi, Fukuchi and Duarte (2018), PeerJ 6:e4640, data licence Creative Commons Attribution 4.0. We bent the knees more, as Gen 2 walks, by our own rule. The pace, 0.57 m/s, is ours too: people usually walk at about 1.3 to 1.5 m/s, and in Tesla's December 2023 video Gen 2 walks more slowly than our robot, by our reading. The arm movements are our own."
+    },
+    "forearm": {
+      "patent": "Linear actuators in one forearm, Tesla's 2026 patent",
+      "patentValue": "25",
+      "body": "Actuators in the whole 2022 body",
+      "bodyValue": "28",
+      "closed": "How far the fingers have closed"
+    },
+    "fit": {
+      "grip": "Squeeze on the part",
+      "need": "Least squeeze that holds the part",
+      "weight": "Weight of the knee actuator",
+      "weightValue": "2.2 kg, a pull of about 22 N",
+      "estimate": "Our estimate. Tesla has published no grip force. The friction between hand and part, and the margin for the lift, are the model's own."
+    },
+    "real": {
+      "battery": "Battery in the 2022 robot's chest",
+      "batteryValue": "2.3 kWh at 52 V",
+      "brain": "Your brain runs on",
+      "brainValue": "about 20 W",
+      "computer": "A robot computer such as Nvidia's Jetson Thor draws",
+      "computerValue": "40 to 130 W",
+      "pace": "Tesla's cell job, 2024",
+      "paceValue": "one cell every 8 s",
+      "parts": "Different parts in Optimus, by Musk's count",
+      "partsValue": "about 10,000"
+    }
+  },
+  "parts": {
+    "head": "head",
+    "neck": "neck",
+    "chest": "chest shell",
+    "battery": "battery pack",
+    "computer": "computer",
+    "shoulderActuator": "shoulder actuator",
+    "elbowActuator": "elbow actuator",
+    "forearmActuators": "25 forearm actuators",
+    "wristActuator": "wrist roll actuator",
+    "cables": "finger cables",
+    "hand": "hand",
+    "fingertips": "fingertip sensors",
+    "hipActuator": "hip actuator",
+    "kneeMotor": "knee motor",
+    "rollerScrew": "roller screw",
+    "actuatorRod": "actuator rod",
+    "kneeLinkage": "knee linkage",
+    "ankleActuators": "ankle actuators",
+    "foot": "foot",
+    "toe": "toe section",
+    "pressurePoint": "centre of pressure",
+    "centreOfMass": "centre of mass",
+    "groundForce": "push of the floor",
+    "spareActuator": "knee actuator",
+    "kneeBay": "actuator bay",
+    "fixture": "assembly fixture",
+    "lightStrip": "light strip"
+  },
+  "sections": {
+    "body": {
+      "title": "A body with no muscles",
+      "p1": "At the end of an assembly line, late at night, an unfinished robot hangs in a frame with its right knee still empty. A finished robot of the same kind walks up, carrying the missing part: a spare knee actuator. We made this scene up, including the idea that the knee goes in last. Tesla has shown a robot working on a robot only once, in a short, staged clip in March 2023. On its own, the robot has been shown doing just two things: walking, and one factory job, sorting battery cells.",
+      "p2": "So what moves it? Your body has about 600 muscles. Tesla's 2022 robot had 28 <strong>actuators</strong> in its body, one for each joint, plus more in its hands. An actuator does a muscle's job: it packs a motor, a gearbox and sensors into one case. A <strong>rotary actuator</strong> turns a joint, like a wheel on its axle. A <strong>linear actuator</strong> gets longer and shorter, as a muscle does, though a muscle can only pull.",
+      "p3": "In Tesla's rotary design, a motor drives a strain wave gear. It presses a thin, toothed cup into an oval from the inside. Around the cup sits a ring with two more teeth, so each turn of the motor walks the cup back by just two teeth. The <strong>shoulder actuator</strong> is one of these. In the linear design, a motor turns a screw that slides a rod in and out. Linear actuators lie along a bone, as muscles do: in the upper arm, in the shin and, the strongest of them, in the thigh, where the <strong>knee motor</strong> drives the knee.",
+      "p4": "Why only six designs for 28 joints? Tesla simulated what each joint needs to walk, turn, climb stairs and carry. It scored hundreds of thousands of candidate actuators per joint on energy, mass and cost, and kept the designs that could serve several joints at once. Six were left, three rotary and three linear. The fewer the designs, the bigger the batches, and mass production depends on that. With the shell gone, each colour marks one design. Press Rotary or Linear to light up one family, or Open robot to see the unfinished robot laid open.",
+      "p5": "In the 2022 robot, the <strong>battery pack</strong> filled the chest, and the <strong>computer</strong> sat right beside it: “not in the head, but it's pretty close”, as Tesla put it. Both robots are drawn as Optimus Gen 2, the last version Tesla described in full, in December 2023. Musk showed a gold version 2.5 in September 2025, and the third generation had not been shown by December 2026. Tesla has published neither the insides of Gen 2 nor its size. So our model uses the 2022 designs, placed as we read them from Tesla's colour slide, in a body 1.73 m tall, the height Tesla aimed for in 2021."
+    },
+    "knee": {
+      "title": "A screw in place of a muscle",
+      "p1": "Tesla's 2021 target for the robot was 57 kg. So why does its knee need a part that can hold up 815 kg? The part in the robot's hand is Tesla's strongest linear actuator of 2022. It weighs 2.2 kg and is rated at 8,000 newtons (N), the weight of about 815 kg, some 370 times its own mass. To show what its linear actuators can do, Tesla hung a “half ton, 9 ft concert grand piano” from one.",
+      "p2": "The <strong>knee motor</strong> spins a nut. This design is called an inverted <strong>roller screw</strong>: its long thread is cut inside the nut, not on a shaft. Between the nut and the <strong>actuator rod</strong> sits a ring of threaded rollers, which roll round the rod like planets round the sun, kept parallel by gear teeth at their ends. The rod's end is pinned to the knee, so it cannot spin with them; the threads push it along instead, like a bolt held still while you turn its nut.",
+      "p3": "How does a small motor push so hard? It trades distance for force. Each turn of the nut moves the rod by one <strong>lead</strong>, just a few millimetres. Picture the motor's twist as 1 kg hanging from the end of a 10 cm bar, which is 1 newton metre. In one turn, the end of that bar travels 63 cm, while a rod on a 5 mm lead moves only 5 mm, about 125 times less. So the rod pushes about 125 times harder. Friction in the threads takes up to a fifth of that, which leaves about 1,000 N, or 1 kN: the weight of about 100 kg. And why rollers, not the balls of an ordinary ball screw? The load spreads over many threaded contacts, and one maker claims up to ten times the life.",
+      "p4": "At the knee, the rod drives a <strong>knee linkage</strong>: four bars, copied from the human knee. Why not a simple hinge? The deeper the knee bends, the further it sits from the line of the body's weight, and the harder that weight tries to fold it. The linkage keeps up. In our model, the lever it gives the rod grows from about 4 mm with the knee nearly straight to about 4 cm at a deep bend, so the push the rod has to give stays nearly flat. Even 4 cm is a short lever, and that is deliberate: a few centimetres of rod travel swing the whole shin, fast. The price is force. The body's weight works on a lever many times longer, so the rod must push many times harder. Your thigh muscle works the same way, Tesla said.",
+      "p5": "Here the walking robot's own right knee actuator is cut open, at quarter speed. Watch the nut turn and the rod slide with every step; the turns are counted from a nearly straight knee. Drag the slider to bend the knees, and the robot stops and stands. With the knee nearly straight, a plain lever would need less push. Past about 70°, though, its push climbs, and at 110° it is nearly three times what the linkage needs. An actuator has to be built for its hardest moment. Strength alone does not keep a robot upright, though."
+    },
+    "walk": {
+      "title": "Walking is controlled falling",
+      "p1": "Why does it not fall over? The first famous walking robots were built never to fall. Honda's ASIMO kept its knees bent and its feet flat, and a later 52 kg version spent about 16 times as much energy as a person, weight for weight, to walk the same distance. You walk differently: you tip forward into every step and catch yourself, and newer robots are learning to do the same.",
+      "p2": "To balance, the robot senses how its body tilts and turns, a job Tesla compared to the balance organ in your inner ear. Since Gen 2, it also feels the force under each <strong>foot</strong>. Two points decide whether it tips. The <strong>centre of mass</strong> is where its weight pulls down, as if the whole body were packed into one spot. The <strong>centre of pressure</strong> is where the <strong>push of the floor</strong> acts, somewhere under the sole. Stack one right above the other and the body stays put; let the centre of mass drift ahead, and the body tips forward, like a broom balanced on your palm.",
+      "p3": "A step is a fall, caught in time. The standing leg works like an upside-down pendulum: the body rides up and over the foot on an arc, while the ankle rolls the centre of pressure from heel to toe. But the centre of pressure can go no further than the toes. Once the centre of mass passes them, the body tips forward, and the swinging foot lands in front to catch it. In people, both feet are down only about a quarter of the time.",
+      "p4": "In 2022 Tesla planned its robot's foot paths with heel strike and toe-off, “just as humans do”, for a longer stride with less knee bend. Gen 2 added a hinged <strong>toe section</strong> to each foot, so the push can last to the very end of the step.",
+      "p5": "Press Flat-footed to walk the old way: the robot sinks into a deeper crouch and keeps the centre of pressure right under the centre of mass, inside the sole, so the gap between them drops to nearly zero. Nothing tips, so nothing has to be caught. Walking that way needs bent knees: with a straight knee, the controllers of ASIMO's time could no longer raise and lower the hip. Many newer robots learn to walk in simulation instead, as Agility's Digit humanoid did in 2024 before walking outdoors on its first real try."
+    },
+    "forearm": {
+      "title": "Twenty-five motors in one forearm",
+      "p1": "Why is a hand harder than a leg? A hand has many jobs: Tesla's 2022 hand had to carry a 9 kg bag, use tools and pinch small parts. In a patent Tesla published in April 2026, one forearm holds 25 small linear actuators around a single rotary one, nearly as many as the whole 2022 body.",
+      "p2": "Wiggle your fingers and watch your forearm: it moves. Most of the muscles that bend your fingers sit there, not in your hand, and pull through long tendons. The patent copies that layout. Its 25 <strong>forearm actuators</strong> lie side by side along the forearm, 23 for the hand and 2 for the wrist. Each is a small cousin of the knee actuator: a motor, a screw, a gear train and a rod, with a sensor that tracks where the rod is.",
+      "p3": "From the rods, <strong>finger cables</strong> run through the wrist into the fingers, just as tendons do. Each finger has four cables, and its segments roll on curved faces instead of turning on simple pins. As in any tendon hand, a cable that runs along the palm side of a joint, a little off its pivot, bends that joint when pulled, so the finger curls round the part. Let the cables go slack, and springs open it again.",
+      "p4": "The rotary actuator in the middle, the <strong>wrist roll actuator</strong>, turns the hand like a key in a lock. Just two of the linear ones tip the wrist, by pushing links on universal joints: push or pull both together and it tips up or down; push one and pull the other, and it tips sideways. At the far end, the <strong>fingertip sensors</strong> feel pressure: Gen 2 had touch sensing in all its fingers. Your fingertip packs about 240 touch sensors into each square centimetre. The roboticist Rodney Brooks argued in 2025 that touch is what robot hands lack most: the videos and recordings they learn from carry almost none.",
+      "p5": "Here the forearm is open. The cables stay taut while the hand lifts the part and turns it upright, then go slack as the hand lets go and springs open the fingers; press Cables to hide or show them. This forearm follows the 2026 patent, which Tesla has not shown on a robot, so we fitted it to the Gen 2 body. Motors and cables can move the fingers, but something still has to decide where to put them."
+    },
+    "fit": {
+      "title": "Who taught it to do this?",
+      "p1": "Who told the robot how to fit the part? For the one factory job Tesla has shown, sorting battery cells in May 2024, nobody wrote the steps as code. A <strong>neural network</strong>, a program that learns from examples instead of following written rules, learned the whole job. In our scene, the same kind of network fits the <strong>knee actuator</strong> into the <strong>actuator bay</strong>.",
+      "p2": "In the 2024 cell job, three kinds of input went into the network: pictures from plain 2D cameras, the angles of the robot's own joints, and the touch and force sensors in its hand. One network turned them straight into the next moves for the joints, with no separate steps for seeing, planning and moving; Tesla calls this end to end. It ran over and over in real time, so each new picture could correct the last move. It ran on the robot's own computer and drove the whole upper body, while the legs only kept the balance.",
+      "p3": "Where did it learn? From people. Operators in VR headsets and gloves stood at stations like the real one and did the job through robots of the same kind, which copied their moves. Each recording paired what the robot saw and felt with what the operator did. Training nudged the numbers inside the network, example after example, until it gave the operator's moves for the same pictures.",
+      "p4": "Touch closes the loop. You squeeze only a little harder than the point where a thing would slip, and tighten the moment you feel it slide; fingertip sensors like Gen 2's could let a robot hand do the same. Our 2.2 kg part hangs on friction at two faces, fingers and palm, and each face holds up to about half as much as the squeeze. So the squeeze must be about the part's weight: 18 to 27 N, depending on how grippy the surfaces are, only a few percent of an adult's best grip. The model uses 27 N, because the part pulls harder while the arm lifts it.",
+      "p5": "When it goes wrong, it tries again. In the cell video, the robot found a cell lying on its side, stood it upright and put it in a free slot, on its own. Press A miss to see that here: the first try lands 8 mm off, so the hand backs out, corrects and seats the part. Press Too light, and the part slips out as the arm lifts it. The robot's eye view puts you in its <strong>head</strong>, where we placed the camera; Tesla says only “2D cameras”."
+    },
+    "real": {
+      "title": "So do robots build robots?",
+      "p1": "So can a humanoid build a humanoid today? Not yet, and the gap is easy to measure. In the one factory job Tesla has shown, the robot moved about one battery cell every 8 s. A machine maker's assembly line for such cells handles about 260 a minute, some 35 times faster. Milan Kovac, then head of the programme, called it “still a little slow”.",
+      "p2": "Then there is energy. The 2022 robot carried 2.3 kWh at 52 V in its chest, enough, Tesla said, for about a full day's work. Tesla has never said how much power the robot draws. The 73 kg and 100 W often quoted for Optimus belong to a person, from a 2022 Tesla slide about the human body.",
+      "p3": "And what is still only a promise? In February 2026 Musk called Optimus “the first Von Neumann machine”, after the mathematician who described machines that build copies of themselves. In December 2026 he said that “Optimus robots will help build Optimus robots”. He counts about 10,000 different parts in it. Nobody has shown a humanoid building a whole humanoid on a working line. The closest is Schaeffler, whose subsidiary Ewellix makes roller screws: in October 2026 it said six humanoids at five stations in China put together actuators for other humanoids.",
+      "p4": "In January 2026 Musk said the robots did no material work in Tesla's factories yet; they were there to learn. In October 2026 Tesla started building them on a new line at Fremont, California, without saying how many. Musk promises deliveries to other companies for the end of 2027. He named the hard parts himself in October 2026: a hand soft enough to grip yet tough enough to last, and a network that can do a new task without being shown first.",
+      "p5": "The two buttons jump to the moment the knee bends and the moment the light comes on. The new robot's knee bends once under its own actuator, then its head lifts and its <strong>light strip</strong> comes on, while its builder stands beside it. In its open chest sit the <strong>battery pack</strong> and the <strong>computer</strong> that now run it. Every mechanism in this scene has been built by Tesla or drawn in its patents. The scene itself has not happened yet."
+    }
+  }
+}
