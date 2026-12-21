@@ -144,7 +144,7 @@ function awakeningRegion({ skeleton, unfinished }: RobotReading): Box3 {
   return boxAround(
     [
       localToWorld(theirs.head, SEGMENT_ENDS.head),
-      theirs.rightShin.position,
+      theirs.rightFoot.position,
       skeleton.chest.position,
       localToWorld(skeleton.head, SEGMENT_ENDS.head),
     ],

@@ -109,7 +109,7 @@ export const CAMERA_SHOTS: Readonly<Record<CameraView, Shot>> = {
     kind: 'fixed',
     anchor: 'unfinished',
     region: 'awakening',
-    direction: [-0.72, 0.34, 0.75],
+    direction: [-0.66, 0.3, 0.8],
     margin: 0.94,
     distance: WHOLE_BODY,
     variants: { pair: [-1, 0.16, -0.12] },
