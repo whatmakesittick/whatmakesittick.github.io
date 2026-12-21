@@ -1,5 +1,6 @@
 import { MathUtils, Vector3 } from 'three';
-import type { BufferGeometry, Camera, Material } from 'three';
+import type { BufferGeometry, Camera, Intersection, Material } from 'three';
+import { hitMaterial, isMesh } from '@core/scene/occlusion';
 import { chainShaderPatch } from '@core/scene/shaderPatch';
 import type { Point } from '../../../ids';
 import { filled } from './shapes';
@@ -26,6 +27,7 @@ const SNAP = [0.2, 0.8] as const;
 const AHEAD_CLEAR = 0.25;
 const AHEAD_EDGE = 0.05;
 const SAMPLES = 9;
+const HIDDEN = 0.5;
 const DITHER =
   'float worldDither(vec2 pixel) {\n  return fract(52.9829189 * fract(dot(pixel, vec2(0.06711056, 0.00583715))));\n}';
 const VERTEX_HEAD = `attribute float ${ATTRIBUTE};\nuniform vec3 uFixtureFade;\nvarying float vFixtureFade;`;
@@ -46,6 +48,16 @@ export function dissolve(fragment: string, head: string, share: string): string 
 
 export function tagZone(geometry: BufferGeometry, zone: Zone): BufferGeometry {
   return filled(geometry, ATTRIBUTE, [zone]);
+}
+
+const fades = new WeakMap<Material, Vector3>();
+
+export function keepsFixtureHit(hit: Intersection): boolean {
+  const material = hitMaterial(hit);
+  const fade = material && fades.get(material);
+  if (!fade || !hit.face || !isMesh(hit.object)) return true;
+  const zone = hit.object.geometry.getAttribute(ATTRIBUTE)?.getX(hit.face.a) ?? ZONE.none;
+  return zone < 0 || fade.getComponent(zone) < HIDDEN;
 }
 
 const eye = new Vector3();
@@ -87,8 +99,9 @@ export function createXray(reach: readonly Reach[]): Xray {
   const fade = { value: new Vector3() };
   let distance = Number.POSITIVE_INFINITY;
   return {
-    patch: (material) =>
-      chainShaderPatch(material, 'fixture-xray', (shader) => {
+    patch: (material) => {
+      fades.set(material, fade.value);
+      return chainShaderPatch(material, 'fixture-xray', (shader) => {
         shader.uniforms.uFixtureFade = fade;
         shader.vertexShader = inject(
           inject(shader.vertexShader, 'common', VERTEX_HEAD),
@@ -100,7 +113,8 @@ export function createXray(reach: readonly Reach[]): Xray {
           'varying float vFixtureFade;\n',
           'vFixtureFade',
         );
-      }),
+      });
+    },
     setDistance: (value) => {
       distance = value;
     },

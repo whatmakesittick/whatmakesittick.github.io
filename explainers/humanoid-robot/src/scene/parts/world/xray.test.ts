@@ -1,9 +1,9 @@
-import { MeshStandardMaterial, PerspectiveCamera, Vector3 } from 'three';
-import type { WebGLProgramParametersWithUniforms, WebGLRenderer } from 'three';
+import { BoxGeometry, Mesh, MeshStandardMaterial, PerspectiveCamera, Vector3 } from 'three';
+import type { Intersection, WebGLProgramParametersWithUniforms, WebGLRenderer } from 'three';
 import { describe, expect, it } from 'vitest';
 import type { Point } from '../../../ids';
-import { createXray } from './xray';
-import type { Reach } from './xray';
+import { createXray, keepsFixtureHit, tagZone, ZONE } from './xray';
+import type { Reach, Zone } from './xray';
 
 const POST_X = 0.55;
 const POST_Z = 0.5;
@@ -73,5 +73,24 @@ describe('fixture x-ray', () => {
   it('dissolves any part the camera comes within reach of', () => {
     expect(fadesFrom([-POST_X - 0.2, 1.2, POST_Z + 0.1], [-POST_X - 0.2, 1.2, -1]).x).toBe(1);
     expect(fadesFrom([0, 2.2, POST_Z + 0.2], [0, 2.2, -1]).z).toBe(1);
+  });
+
+  it('lets label rays pass a post only while it is dissolved', () => {
+    const xray = createXray(REACH);
+    const material = xray.patch(new MeshStandardMaterial());
+    const hitOn = (zone: Zone) =>
+      ({
+        object: new Mesh(tagZone(new BoxGeometry(), zone), material),
+        face: { a: 0 },
+      }) as unknown as Intersection;
+    const camera = new PerspectiveCamera(40, 1.6, 0.01, 80);
+    camera.position.set(-2.2, 1.2, 0.6);
+    camera.lookAt(...SUBJECT);
+    camera.updateMatrixWorld(true);
+    xray.setDistance(camera.position.distanceTo(new Vector3(...SUBJECT)));
+    xray.follow(camera);
+    expect(keepsFixtureHit(hitOn(ZONE.right))).toBe(false);
+    expect(keepsFixtureHit(hitOn(ZONE.left))).toBe(true);
+    expect(keepsFixtureHit(hitOn(ZONE.none))).toBe(true);
   });
 });

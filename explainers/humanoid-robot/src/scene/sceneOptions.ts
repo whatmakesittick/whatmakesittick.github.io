@@ -2,6 +2,7 @@ import { UNDIMMED_GROUP } from '@core/scene/materials';
 import type { SceneOptions } from '@core/scene/shell';
 import type { PartId } from '../ids';
 import { THEME } from '../theme';
+import { keepsFixtureHit } from './parts/world/xray';
 
 const CAMERA = {
   near: 0.01,
@@ -27,6 +28,7 @@ export const SCENE_OPTIONS: SceneOptions = {
   background: THEME.hall,
   fog: { color: THEME.hall, near: FOG.near, far: FOG.far },
   stage: false,
+  occlusionHitFilter: keepsFixtureHit,
   camera: {
     near: CAMERA.near,
     far: CAMERA.far,
