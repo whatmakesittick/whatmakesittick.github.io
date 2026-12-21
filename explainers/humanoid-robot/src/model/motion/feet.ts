@@ -1,5 +1,4 @@
 import { smoothstep } from '@core/math';
-import { SIDE_IDS } from '../../ids';
 import type { GaitId, Side } from '../../ids';
 import { FOOTFALLS } from '../layout';
 import type { Footfall } from '../layout';
@@ -12,7 +11,6 @@ import type { FootPose } from './legs';
 import { rolledFoot } from './roll';
 
 export const LAST_STRIKE_SECONDS = HEEL_STRIKES[HEEL_STRIKES.length - 1].lands;
-export const SWING_LIFT_M = 0.05;
 
 const TOE_RELAX_SHARE = 0.5;
 const PITCH_SETTLE = { from: 0.1, to: 0.7 } as const;
@@ -99,10 +97,6 @@ export function landingFoot(step: Step, gait: GaitId): FootPose {
   return stanceFoot(step, step.lands, gait);
 }
 
-export function liftingFoot(step: Step, gait: GaitId): FootPose {
-  return stanceFoot(step, step.lifts, gait);
-}
-
 export function relaxedToe(lift: FootPose, progress: number): number {
   return lift.toe * (1 - smoothstep(progress, 0, TOE_RELAX_SHARE));
 }
@@ -121,17 +115,4 @@ export function plannedSwing(
     pitch,
     toe: Math.min(from.toe, Math.max(0, -pitch)),
   };
-}
-
-export function footPlanted(side: Side, seconds: number): boolean {
-  return footPhaseAt(side, seconds).kind === 'stance';
-}
-
-export function plantedSides(seconds: number): readonly Side[] {
-  return SIDE_IDS.filter((side) => footPlanted(side, seconds));
-}
-
-export function plantedStepAt(side: Side, seconds: number): Step | null {
-  const phase = footPhaseAt(side, seconds);
-  return phase.kind === 'stance' ? phase.step : null;
 }

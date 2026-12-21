@@ -1,5 +1,7 @@
 import { toRadians } from '@core/math';
-import { HALF_STRIDE, STANCE_SHARE, curveAt, wrapShare } from './gaitCurve';
+import { GAIT_CALIBRATION } from './gaitCalibration';
+import type { Calibration } from './gaitCalibration';
+import { HALF_STRIDE, STANCE_SHARE, curveAt } from './gaitCurve';
 import { STEP_LENGTH_M } from '../phases';
 import { SHIN_M, THIGH_M } from './limbs';
 import { rolledAnkleAhead } from './roll';
@@ -24,11 +26,7 @@ function shares(from: number, to: number): number[] {
   return Array.from({ length: SCAN_STEPS + 1 }, (_, i) => from + ((to - from) * i) / SCAN_STEPS);
 }
 
-interface Calibration {
-  readonly scale: number;
-  readonly tilt: number;
-  readonly knee: number;
-}
+type Contact = 'heel' | 'toe';
 
 function mean(values: readonly number[]): number {
   return values.reduce((sum, value) => sum + value, 0) / values.length;
@@ -65,13 +63,17 @@ function calibrated(scale: number): Calibration {
   return { scale, tilt, knee: Math.max(0, STANCE_KNEE_MIN_RAD - stanceKnee) };
 }
 
-function hipAhead(legShare: number, calibration: Calibration, roll: typeof Math.max): number {
+function pitchOnFloor(pitch: number, contact: Contact): number {
+  return contact === 'heel' ? Math.max(pitch, 0) : Math.min(pitch, 0);
+}
+
+function hipAhead(legShare: number, calibration: Calibration, contact: Contact): number {
   const shape = shapeWith(legShare, legShare, calibration);
-  return rolledAnkleAhead(roll(shape.foot, 0)) - legReach(shape).ahead;
+  return rolledAnkleAhead(pitchOnFloor(shape.foot, contact)) - legReach(shape).ahead;
 }
 
 function impliedStep(calibration: Calibration): number {
-  return hipAhead(HALF_STRIDE, calibration, Math.min) - hipAhead(0, calibration, Math.max);
+  return hipAhead(HALF_STRIDE, calibration, 'toe') - hipAhead(0, calibration, 'heel');
 }
 
 function stepScale(): number {
@@ -84,13 +86,11 @@ function stepScale(): number {
   return (low + high) / 2;
 }
 
-export const CALIBRATION = calibrated(stepScale());
-export const TILT_OFFSET_RAD = CALIBRATION.tilt;
-export const KNEE_OFFSET_RAD = CALIBRATION.knee;
-
-export function pelvisShareOf(legShare: number, leading: boolean): number {
-  return leading ? legShare : wrapShare(legShare + HALF_STRIDE);
+export function calibrate(): Calibration {
+  return calibrated(stepScale());
 }
+
+export const CALIBRATION = GAIT_CALIBRATION;
 
 export function legShape(legShare: number, pelvisShare: number): LegShape {
   return shapeWith(legShare, pelvisShare, CALIBRATION);
@@ -125,7 +125,7 @@ export function stanceKnee(legShare: number): number {
 export const HIP_LAG_M =
   mean(
     shares(0, HALF_STRIDE).map(
-      (share) => hipAhead(share, CALIBRATION, Math.max) - (share / HALF_STRIDE - 1) * STEP_LENGTH_M,
+      (share) => hipAhead(share, CALIBRATION, 'heel') - (share / HALF_STRIDE - 1) * STEP_LENGTH_M,
     ),
   ) -
   STEP_LENGTH_M / 2;

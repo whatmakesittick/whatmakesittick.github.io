@@ -49,38 +49,53 @@ function velocityFade(progress: number): number {
   return Math.max(1 - progress / VELOCITY_FADE_SHARE, 0) ** 2;
 }
 
+interface Track {
+  readonly before: number;
+  readonly lift: number;
+  readonly land: number;
+}
+
+function correction(wanted: Track, data: Track, blend: number, carry: number): number {
+  const rate = wanted.lift - wanted.before - (data.lift - data.before);
+  return (wanted.lift - data.lift) * (1 - blend) + (wanted.land - data.land) * blend + rate * carry;
+}
+
+function swingArc(progress: number): number {
+  return Math.sin(Math.PI * progress) * smoothstep(progress, 0, ARC_RISE_SHARE);
+}
+
 function dataSwing(side: Side, phase: Swinging, seconds: number): FootPose {
   const { from, to, progress } = phase;
+  const beforeLift = from.lifts - RATE_SECONDS;
   const lift = liftPose(side, phase, 'gen2');
-  const before = plantedFoot(
-    side,
-    from,
-    from.lifts - RATE_SECONDS,
-    'gen2',
-    rootAt(from.lifts - RATE_SECONDS, 'gen2'),
-  );
+  const before = plantedFoot(side, from, beforeLift, 'gen2', rootAt(beforeLift, 'gen2'));
   const land = landingFoot(to, 'gen2');
   const shareOf = (at: number) => (at - from.lands) / STRIDE_SECONDS;
   const ankleOf = (at: number) => dataAnkle(side, at, shareOf(at));
   const pitchOf = (at: number) => legShape(shareOf(at), strideShare(at)).foot;
-  const start = ankleOf(from.lifts);
-  const startBefore = ankleOf(from.lifts - RATE_SECONDS);
-  const end = ankleOf(to.lands);
+  const data = [ankleOf(beforeLift), ankleOf(from.lifts), ankleOf(to.lands)];
   const now = ankleOf(seconds);
   const blend = smoothstep(progress);
   const carry = ((seconds - from.lifts) * velocityFade(progress)) / RATE_SECONDS;
   const fix = (axis: number) =>
-    (lift.ankle[axis] - start[axis]) * (1 - blend) +
-    (land.ankle[axis] - end[axis]) * blend +
-    (lift.ankle[axis] - before.ankle[axis] - (start[axis] - startBefore[axis])) * carry;
-  const pitchFix =
-    (lift.pitch - pitchOf(from.lifts)) * (1 - blend) +
-    (land.pitch - pitchOf(to.lands)) * blend +
-    (lift.pitch - before.pitch - (pitchOf(from.lifts) - pitchOf(from.lifts - RATE_SECONDS))) *
-      carry;
-  const arc = Math.sin(Math.PI * progress) * smoothstep(progress, 0, ARC_RISE_SHARE);
+    correction(
+      { before: before.ankle[axis], lift: lift.ankle[axis], land: land.ankle[axis] },
+      { before: data[0][axis], lift: data[1][axis], land: data[2][axis] },
+      blend,
+      carry,
+    );
+  const pitchFix = correction(
+    { before: before.pitch, lift: lift.pitch, land: land.pitch },
+    { before: pitchOf(beforeLift), lift: pitchOf(from.lifts), land: pitchOf(to.lands) },
+    blend,
+    carry,
+  );
   return {
-    ankle: [from.ankle[0], now[1] + fix(1) + SWING_CLEARANCE.lift * arc, now[2] + fix(2)],
+    ankle: [
+      from.ankle[0],
+      now[1] + fix(1) + SWING_CLEARANCE.lift * swingArc(progress),
+      now[2] + fix(2),
+    ],
     pitch: pitchOf(seconds) + pitchFix + SWING_CLEARANCE.toeUp * Math.sin(Math.PI * progress) ** 2,
     toe: relaxedToe(lift, progress),
   };

@@ -4,7 +4,7 @@ import { SIDE_IDS } from '../../ids';
 import type { GaitId, Point, RootTransform } from '../../ids';
 import { ANKLE_HEIGHT, FOOTFALLS, STANCE_HALF_WIDTH } from '../layout';
 import { STEP_BACK_TRANSFERS } from '../balance';
-import { CROUCH_KNEE_DEG, FIT_KEYS } from '../phases';
+import { CLOSING_STEP, CROUCH_KNEE_DEG, FIT_KEYS } from '../phases';
 import { LAST_STRIKE_SECONDS, footPhaseAt, stanceFoot } from './feet';
 import { easedKeys } from './keys';
 import { HIP_HALF_SPAN_M, LEG_REACH_M, SHIN_M, THIGH_M } from './limbs';
@@ -18,10 +18,17 @@ const STEP_BACK_KNEE_RAD = toRadians(38);
 const STAND_KNEE_RAD = toRadians(15);
 const WEIGHT_SHIFT_M = 0.05;
 const BACK_SHIFT = { start: 0.4, early: 0.02, over: 0.6, late: 0.03, settle: 0.1, rest: 0.03 };
-const SHIFT_SECONDS = { offRight: 0.5, ontoRight: 0.3, ontoBoth: 0.3 } as const;
 const BALANCE = { reach: 0.004, height: 0.003, reachPeriod: 2.2, heightPeriod: 3.1, fade: 0.6 };
-const STATION_Z = FOOTFALLS[FOOTFALLS.length - 3].ankle[2];
-const BACK_Z = FOOTFALLS[FOOTFALLS.length - 1].ankle[2];
+const SHIFT_SECONDS = { offRight: 0.5, ontoRight: 0.3, ontoBoth: 0.3 } as const;
+
+function ankleZOfStep(lands: number): number {
+  const footfall = FOOTFALLS.find((step) => step.lands === lands);
+  if (!footfall) throw new Error(`no footfall lands at ${lands} s`);
+  return footfall.ankle[2];
+}
+
+const STATION_Z = ankleZOfStep(CLOSING_STEP.lands);
+const BACK_Z = ankleZOfStep(FIT_KEYS.backStepLeft);
 const FOOT_OFFSET_X = STANCE_HALF_WIDTH - HIP_HALF_SPAN_M;
 
 function legSpan(kneeRad: number): number {
