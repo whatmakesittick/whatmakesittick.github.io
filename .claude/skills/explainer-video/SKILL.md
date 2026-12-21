@@ -15,31 +15,47 @@ It needs the dev server (`npx vite --port <port>`, the built site has no directo
 
 It makes two formats. Agree which one with the user first.
 
-| Format      | Frame       | What it shows                                                                     | Length                               |
-| ----------- | ----------- | --------------------------------------------------------------------------------- | ------------------------------------ |
-| `short`     | 1080 × 1920 | The scene, a status chip, captions burned in word by word                         | 25 to 45 seconds, six to eight shots |
-| `landscape` | 1920 × 1080 | The scene with the gauge, no captions; a `.chapters.txt` list for the description | As long as the chapters it covers    |
+| Format      | Frame       | What it shows                                                                     | Length                                 |
+| ----------- | ----------- | --------------------------------------------------------------------------------- | -------------------------------------- |
+| `short`     | 1080 × 1920 | The scene, a status chip, captions burned in word by word                         | 45 to 58 seconds, nine to twelve shots |
+| `landscape` | 1920 × 1080 | The scene with the gauge, no captions; a `.chapters.txt` list for the description | As long as the chapters it covers      |
 
 A take is made once per line and voice and then reused. A changed line or voice is spoken again and costs credits, so settle the script before the first render and ask before making voice samples.
 
 ## Steps
 
 1. **Angle.** Pick one surprising claim the explainer's copy already makes and agree it with the user in one line. It becomes the first spoken line and the title on the first shot. A Short stays on that one claim. A landscape video opens with it and then walks the explainer's chapters in order.
-2. **Read.** From the package take only what the storyboard needs: the preset ids and what each shows (`src/state/presets.ts`), the timeline's phases and their ranges, the store actions, the readout ids, and the chapter copy in `locales/en.json` for the facts.
+2. **Read.** From the package take only what the storyboard needs: the preset ids and what each shows (`src/state/presets.ts`), the timeline's phases, their ranges and the moments of its key events, the store actions, the readout ids, and the chapter copy in `locales/en.json` for the facts.
 3. **Script.** Write the English lines first, one per shot. See "Script rules".
-4. **Storyboard.** Write `../planning/<slug>/video/<format>.en.json`, one shot per line. See "Storyboard". Start from `templates/storyboard.json`: replace every `<...>`, repeat the middle shot for each step, and treat the camera numbers as starting points. It is set up as a Short. For a landscape video change `format` and put a `chapter` on the first shot of each chapter.
-5. **Draft.** Render with `--draft` and open the contact sheet once. Check that the subject is not cut by the frame, that something moves in every shot and that the titles read against the scene. In a Short, check also that the subject sits above the chip, that the chip shows what the voice says at that moment and that every caption fits. In a landscape video, check that the gauge does not cover the subject.
-6. **Final.** Render without `--draft` and give the user the path. You cannot hear the voice: the user judges it, and the pronunciation in other languages.
-7. **Languages.** After the user approves the English, copy the storyboard to `<format>.<lang>.json` and change `language`, the voice, every `say` and every `title`. The page follows the language, so the part labels and the chip are translated already. Each language is its own upload, since the voice, the labels and a Short's captions are part of the video.
-8. **Upload text.** For each language give a title that carries the hook, a two-line description and the link to the explainer page in that language. For a landscape video add the chapter list to the description and upload the `.srt` as subtitles.
+4. **Views.** Try the views before you write the storyboard. Render a test storyboard with `--draft`: one silent shot of `"seconds": 0.6` per view, with a title that names it and `"phase": [p - 1, p]` for the moment `p` it shows. Tile it, one frame per shot: `ffmpeg -i t.mp4 -vf "select='eq(mod(n\,18)\,14)',scale=300:-1,tile=7x2" -frames:v 1 -vsync 0 views.png`. Do the same for the start and the end camera of each planned shot.
+5. **Storyboard.** Write `../planning/<slug>/video/<format>.en.json`, one shot per line. See "Camera" and "Storyboard". Start from `templates/storyboard.json`: replace every `<...>`, repeat the middle shot for each step, and treat the camera numbers as starting points. It is set up as a Short with the `say` voice. For a landscape video change `format` and put a `chapter` on the first shot of each chapter.
+6. **Draft.** Render with `--draft` and go through the draft checks. Repeat until they pass.
+7. **Voice.** Set the real `voice` and render the draft again. Then time the picture to the words: the word times are in `voice/*.json`, the shot times in the `.srt`. Set each shot's `phase` so its event lands on its word, and render again.
+8. **Final.** Render without `--draft`. Cut off the lead shot (`ffmpeg -ss 1 -i in.mp4 -c:v libx264 -crf 15 -pix_fmt yuv420p -c:a aac -movflags +faststart out.mp4`) and shift the `.srt` by the same second. Go through the final checks and give the user the path. You cannot hear the voice: the user judges it, and the pronunciation in other languages.
+9. **Languages.** After the user approves the English, copy the storyboard to `<format>.<lang>.json` and change `language`, the voice, every `say` and every `title`. The page follows the language, so the part labels and the chip are translated already. Each language is its own upload, since the voice, the labels and a Short's captions are part of the video.
+10. **Upload text.** For each language give a title that carries the hook, a two-line description and the link to the explainer page in that language. For a landscape video add the chapter list to the description and upload the `.srt` as subtitles.
 
 ## Script rules
 
 - Every claim and number comes from the explainer's copy, never from memory.
-- The first line is the hook and stands alone. The last line pays it off.
+- The hook stands alone. The answer comes in the last third. Until then each line adds a short surprise that sharpens the question.
+- Speak to the viewer and give a human scale.
 - One idea per line, at most about 100 characters, everyday words. Say what the picture shows at that moment.
 - No em or en dashes as punctuation. The captions and the subtitles show the line as written.
+- A Short takes about 600 characters, up to 700 for a fast voice.
 - In other languages: use the terms of that language's locale file, the form of address of the About page (Ukrainian "ви", German "Sie"), and spell numbers out in words so the voice reads them in the right case.
+
+## Camera
+
+Show the whole subject first, and move between views instead of cutting.
+
+- Start with a silent `lead` shot of one second on the hook's first frame. A render takes 0.3 s to settle, and the lead is cut off the final.
+- Open on the view that shows the whole subject, labels on. Close-ups come later.
+- Use three or four views in a Short. A shot that changes the view gets a `move` of about 2 seconds: the camera glides from the last pose, also across presets.
+- A shot that stays in the view starts at the camera values the last shot ended on.
+- Let the timeline run on from shot to shot. A `phase` that jumps makes the readout count backwards or a moving subject vanish.
+- Near a fast subject, passing objects flash through a close shot. Put the camera closer than they are.
+- If the story allows, glide back to the opening pose at the end, so the Short loops.
 
 ## Storyboard
 
@@ -54,25 +70,43 @@ Top level:
 | `voice`    | `{ "provider": "elevenlabs", "voiceId", "model", "languageCode" }` or `{ "provider": "say" }` |
 | `shots`    | The shots in order                                                                            |
 
-The `say` voice is the Mac's own and free: use it to try a layout, then switch. Voices used so far on `eleven_v3`: George `JBFqnCBsd6RMkjVDRZzb`, Alice `Xb7hH8MSUJpSbSDYk0k2`. Set `languageCode` for every language but English.
+The `say` voice is the Mac's own, free and the default. Voices used so far on `eleven_v3`: George `JBFqnCBsd6RMkjVDRZzb`, Alice `Xb7hH8MSUJpSbSDYk0k2`. Set `languageCode` for every language but English.
 
 A shot:
 
-| Field                | Meaning                                                                                                                        |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `id`                 | Unique name                                                                                                                    |
-| `say`                | The spoken line; the shot lasts as long as the line                                                                            |
-| `seconds`            | A length for a silent shot, or a longer one for a spoken shot                                                                  |
-| `title`              | Text at the top for the whole shot                                                                                             |
-| `preset`             | A chapter preset: camera view, highlight, labels, view toggles                                                                 |
-| `move`               | Seconds to glide in from the last shot's camera; without it the shot cuts                                                      |
-| `phase`, `phaseEase` | `[from, to]`: pauses playback and scrubs the timeline across the shot; `"phaseEase": "inOut"` starts and ends the scrub slowly |
-| `speed`              | Plays at this speed instead; use `phase` or `speed`, not both                                                                  |
-| `camera`             | `orbit` and `tilt` in degrees, `zoom` (above 1 is closer), `rise`; each a number or `[a, b]`                                   |
-| `calls`              | Store actions to run first, `[["setLayout", "inline4"]]`                                                                       |
-| `view`, `highlight`  | View toggles and highlighted parts that differ from the preset                                                                 |
-| `chapter`            | Landscape only: starts a chapter in the `.chapters.txt` list                                                                   |
+| Field                | Meaning                                                                                                                              |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `id`                 | Unique name                                                                                                                          |
+| `say`                | The spoken line; the shot lasts as long as the line                                                                                  |
+| `seconds`            | A length for a silent shot, or a longer one for a spoken shot                                                                        |
+| `title`              | Text at the top for the whole shot                                                                                                   |
+| `preset`             | A chapter preset: camera view, highlight, labels, view toggles                                                                       |
+| `move`               | Seconds to glide in from the last shot's camera; without it the shot cuts                                                            |
+| `phase`, `phaseEase` | `[from, to]`: pauses playback and scrubs the timeline across the shot; `"phaseEase": "inOut"` starts and ends the scrub slowly       |
+| `speed`              | Plays at this speed instead; use `phase` or `speed`, not both                                                                        |
+| `camera`             | `orbit` and `tilt` in degrees (a `tilt` below zero lowers the camera), `zoom` (above 1 is closer), `rise`; each a number or `[a, b]` |
+| `calls`              | Store actions to run first, `[["setLayout", "inline4"]]`                                                                             |
+| `view`, `highlight`  | View toggles and highlighted parts that differ from the preset; `"view": { "labels": false }` turns the labels off                   |
+| `chapter`            | Landscape only: starts a chapter in the `.chapters.txt` list                                                                         |
 
-Every shot starts from its preset's own view, so a `view` lasts for that shot only. A `highlight` stays until the preset changes: the next shot on the same preset needs its own. What `calls` change stays for the rest of the video. A shot that plays carries on from where the shot before left the timeline, and the first one starts at zero.
+Every shot starts from its preset's own view, so a `view` lasts for that shot only. A `highlight` stays until the preset changes: the next shot on the same preset needs its own. What `calls` change stays for the rest of the video, unless a preset sets the same control: then repeat the call on each shot. A shot that plays carries on from where the shot before left the timeline, and the first one starts at zero.
 
-`rise` moves the aim up by that share of the camera distance, which moves the subject down in the frame. In a Short a preset frames its subject into the upper part, with the chip under it, the captions under the chip, and the bottom strip clear for the app's own title and buttons. In a landscape video the page looks as it does on a desktop screen. The measurements are in `FORMATS` in `e2e/tools/video/storyboard.ts`.
+`rise` moves the aim up by that share of the camera distance, which moves the subject down in the frame. At zoom 4 even 0.01 moves it 5 % of the frame, so leave it at 0 there. In a Short a preset frames its subject into the upper part, between the title (the top 13 %) and the chip (at about 0.65 of the height), with the captions under the chip and the bottom strip clear for the app's own title and buttons. In a landscape video the page looks as it does on a desktop screen. The measurements are in `FORMATS` in `e2e/tools/video/storyboard.ts`.
+
+## Checks
+
+Draft, on the contact sheet (`.sheet.png`):
+
+- The subject is not cut by the frame, something moves in every shot and the titles read against the scene.
+- Short: the subject sits above the chip, the chip shows what the voice says at that moment and every caption fits.
+- Landscape: the gauge does not cover the subject.
+- No glide passes through scenery. Look at each one at 10 fps: `ffmpeg -ss <start> -t <move> -i v -vf "fps=10,scale=216:-1,tile=10x3" -frames:v 1 glide.png`.
+
+Final, since the 30 fps draft can miss a one-frame fault:
+
+- The whole video at 2 fps: `ffmpeg -i v -vf "fps=2,scale=216:-1,tile=14x4" -vsync 0 scan%d.png`. Small tiles can show ghost copies of fast parts: check a full-size frame before you change anything.
+- The last 0.6 s: `ffmpeg -sseof -0.6 -i v -vf "fps=10,scale=216:-1,tile=6x1" -frames:v 1 end.png`.
+- Two or three frames at full size.
+- Short: the chip on the first frame of every shot. It updates one frame late and can show the old value.
+
+To replace a bad frame `N` with its neighbour `M`: `ffmpeg -i v -i v -filter_complex "[0:v][1:v]freezeframes=first=N:last=N:replace=M" -c:v libx264 -crf 15 -pix_fmt yuv420p -c:a copy out.mp4`.
