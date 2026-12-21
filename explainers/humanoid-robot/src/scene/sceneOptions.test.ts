@@ -1,5 +1,7 @@
+import { BoxGeometry, Mesh, MeshStandardMaterial } from 'three';
+import type { Intersection } from 'three';
 import { describe, expect, it } from 'vitest';
-import { SCENE_OPTIONS } from './sceneOptions';
+import { SCENE_OPTIONS, blocksLabels } from './sceneOptions';
 
 describe('humanoid robot scene options', () => {
   it('lets the camera come close to a fingertip and back to the whole hall', () => {
@@ -24,5 +26,13 @@ describe('humanoid robot scene options', () => {
     const fog = SCENE_OPTIONS.fog;
     expect(fog?.color).toBe(SCENE_OPTIONS.background);
     expect(fog?.near).toBeGreaterThan(SCENE_OPTIONS.camera?.distance?.min ?? 0);
+  });
+
+  it('lets label rays through a fading shell but not through a solid one', () => {
+    const material = new MeshStandardMaterial({ transparent: true });
+    const hit = { object: new Mesh(new BoxGeometry(), material) } as unknown as Intersection;
+    expect(blocksLabels(hit)).toBe(true);
+    material.depthWrite = false;
+    expect(blocksLabels(hit)).toBe(false);
   });
 });

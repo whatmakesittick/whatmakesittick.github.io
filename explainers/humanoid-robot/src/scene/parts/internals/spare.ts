@@ -15,7 +15,7 @@ import { lathe, merged } from './shapes';
 const GROUP = 'spareActuator';
 const WINDOW_LOW = -0.16;
 const WINDOW_HIGH = -0.045;
-const LABEL_AT = [0, -0.1, 0.045] as const;
+const LABEL_AT = [0, -0.2, 0.045] as const;
 const BAND_HEIGHT = 0.007;
 const BAND_PROUD = 0.0007;
 const BAND_CENTRES = [-0.026, -PART.housingLength + 0.008] as const;

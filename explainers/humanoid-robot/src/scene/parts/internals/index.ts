@@ -34,7 +34,7 @@ const BAY_LABELS: readonly [BodyLabelId, Point][] = [
   ['rollerScrew', [0, -0.14, -0.058]],
   ['actuatorRod', [0, -0.3, -0.04]],
 ];
-const BAY_ANCHOR: Point = [0, -0.16, -0.1];
+const BAY_ANCHOR: Point = [0, -0.27, -0.1];
 const DRUM_LABELS: Readonly<Record<string, readonly [BodyLabelId, Point]>> = {
   'chest|shoulderActuator|rotary110': ['shoulderActuator', [-0.183, 0.391, 0.045]],
   'pelvis|hipActuator|rotary180': ['hipActuator', [-0.09, 0, -0.07]],

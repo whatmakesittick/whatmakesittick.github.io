@@ -1,5 +1,5 @@
 import { BufferAttribute, BufferGeometry, DynamicDrawUsage, Sphere, Vector3 } from 'three';
-import type { Matrix4 } from 'three';
+import type { Material, Matrix4 } from 'three';
 import { clean, merged } from '../geometry/shapes';
 
 export interface SkinPiece {
@@ -19,6 +19,15 @@ export interface Skin {
 }
 
 const HAND_REACH_M = 0.24;
+const handSurfaces = new WeakSet<Material>();
+
+export function passLabelsThrough(material: Material): void {
+  handSurfaces.add(material);
+}
+
+export function isHandSurface(material: Material): boolean {
+  return handSurfaces.has(material);
+}
 const point = new Vector3();
 const normal = new Vector3();
 

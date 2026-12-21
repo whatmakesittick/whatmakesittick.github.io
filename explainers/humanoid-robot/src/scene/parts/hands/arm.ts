@@ -25,7 +25,7 @@ import {
 import type { FadeMaterial, HandMaterials, ToneMaterial } from './materials';
 import { DIGITS, HAND_BONE, handSegments, relativeMatrices } from './rig';
 import type { SkinSource } from './skin';
-import { skinned } from './skin';
+import { passLabelsThrough, skinned } from './skin';
 
 export interface ArmShared {
   readonly forearm: ForearmGeometries;
@@ -123,6 +123,7 @@ export function mountArm(
     return { ...skin, mesh: new Mesh<BufferGeometry, Material>(skin.geometry, material) };
   });
   track(cables.geometry);
+  skins.forEach(({ mesh }) => passLabelsThrough(mesh.material));
   hand.add(...skins.map(({ mesh }) => mesh));
   const [palmCover, glow, shell] = skins;
   const glowColors = new BufferAttribute(new Float32Array(h.pads.positions.length), 3);
