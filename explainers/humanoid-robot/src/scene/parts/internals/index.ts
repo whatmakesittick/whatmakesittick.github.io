@@ -29,6 +29,7 @@ import { palette, wakeOf, waveAt } from './paint';
 
 const FRAME_FINISH = { roughness: 0.36, envMapIntensity: 0.7 } as const;
 const CUT_SEGMENT = 'rightThigh';
+const WAKE_HALO = 0.55;
 const FRAME_WINDOW = [-0.36, 0.03] as const;
 const BAY_LABELS: readonly [BodyLabelId, Point][] = [
   ['kneeMotor', [0, -0.16, -0.055]],
@@ -172,7 +173,9 @@ export const buildInternals: BuildRobotModule = function* (context): Generator<v
           ready = true;
           paints.apply(focus, shell, distance, wake);
           const wave =
-            walker || focus !== 'all' ? undefined : (reach: number) => waveAt(wake, reach);
+            walker || focus !== 'all'
+              ? undefined
+              : (reach: number) => waveAt(wake, reach) * WAKE_HALO;
           halo.set(
             robot.skeleton,
             focus,
