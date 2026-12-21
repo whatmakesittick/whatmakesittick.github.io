@@ -37,11 +37,11 @@ function* buildGeometries(context: PartContext) {
     neckMetal: track(neckMetalGeometry()),
   };
   yield;
-  const torso = {
-    chestWhite: track(chestWhiteGeometry()),
-    chestBlack: track(chestBlackGeometry()),
-    pelvis: track(pelvisGeometry()),
-  };
+  const chestWhite = track(chestWhiteGeometry());
+  yield;
+  const chestBlack = track(chestBlackGeometry());
+  yield;
+  const torso = { chestWhite, chestBlack, pelvis: track(pelvisGeometry()) };
   yield;
   const arms = { armWhite: track(upperArmWhite()), armBlack: track(upperArmBlack()) };
   yield;
