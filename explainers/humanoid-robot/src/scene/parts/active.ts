@@ -4,7 +4,7 @@ import { buildRobots } from './robot';
 import type { PartBuilders } from './types';
 import { buildWorld } from './world';
 
-export const ACTIVE_BUILDERS: Partial<PartBuilders> = {
+export const ACTIVE_BUILDERS: PartBuilders = {
   world: buildWorld,
   robots: buildRobots,
   spare: buildSpare,

@@ -20,7 +20,7 @@ export interface Xray {
 
 const ATTRIBUTE = 'fixtureZone';
 const NEAR = [0.45, 0.75] as const;
-const CLOSE = [3.8, 4.8] as const;
+const CLOSE = [5.4, 5.9] as const;
 const FRAMED = [0.75, 1.05] as const;
 const SNAP = [0.2, 0.8] as const;
 const AHEAD_CLEAR = 0.25;
