@@ -5,12 +5,13 @@ import {
   FOOT_DOWN_M,
   MID_FOOT,
   SEGMENT_MASS_KG,
+  SOLE_MARGIN_M,
   STEP_BACK_TRANSFERS,
   TRANSFER_SECONDS,
   balanceAt,
   contactsAt,
 } from './balance';
-import type { Contacts } from './balance';
+import type { Contacts, Load } from './balance';
 import { PART } from './layout';
 import { FIT_KEYS, STEP_SECONDS } from './phases';
 import { BODY_MASS_KG, GRAVITY } from './scale';
@@ -30,6 +31,7 @@ const NEARLY_NONE = 0.1;
 const FINE_SECONDS = 0.002;
 const MAX_SHARE_STEP = 0.05;
 const FITTING_SECONDS = 13;
+const FAR_LOAD = { kg: 1000, ahead: 2, behind: -2, height: 1 } as const;
 
 const standing: Contacts = {
   gait: 'gen2',
@@ -118,20 +120,34 @@ describe('balance', () => {
     expect(reading.leftShare).toBe(0);
   });
 
-  it('walks the gen2 pressure point from heel to toe hinge and keeps the flat one mid-foot', () => {
+  it('walks the gen2 pressure point from heel to toe hinge', () => {
     const skeleton = forwardKinematics(leftFootUp());
     const ankleZ = skeleton.rightFoot.position[2];
-    const at = (gait: GaitId, progress: number) =>
-      balanceAt(
-        skeleton,
-        { ...standing, gait, progress: { right: progress, left: progress } },
-        null,
-      ).cop[2] - ankleZ;
-    expect(at('gen2', 0)).toBeCloseTo(FOOT.heelZ, EXACT);
-    expect(at('gen2', 1)).toBeCloseTo(FOOT.toeHingeZ, EXACT);
-    [0, 1].forEach((progress) =>
-      expect(at('flat', progress)).toBeCloseTo((FOOT.heelZ + FOOT.toeHingeZ) / 2, EXACT),
-    );
+    const at = (progress: number) =>
+      balanceAt(skeleton, { ...standing, progress: { right: progress, left: progress } }, null)
+        .cop[2] - ankleZ;
+    expect(at(0)).toBeCloseTo(FOOT.heelZ, EXACT);
+    expect(at(1)).toBeCloseTo(FOOT.toeHingeZ, EXACT);
+  });
+
+  it('keeps the flat pressure point under the centre of mass, inside the sole', () => {
+    const skeleton = forwardKinematics(leftFootUp());
+    const ankleZ = skeleton.rightFoot.position[2];
+    const flat: Contacts = { ...standing, gait: 'flat' };
+    const under = balanceAt(skeleton, flat, null);
+    expect(under.cop[2]).toBeCloseTo(under.com[2], EXACT);
+    expect(under.lead).toBeCloseTo(0, EXACT);
+    const loadAt = (z: number): Load => ({ kg: FAR_LOAD.kg, point: [0, FAR_LOAD.height, z] });
+    const ahead = balanceAt(skeleton, flat, loadAt(FAR_LOAD.ahead));
+    expect(ahead.cop[2] - ankleZ).toBeCloseTo(FOOT.toeTipZ - SOLE_MARGIN_M, EXACT);
+    const behind = balanceAt(skeleton, flat, loadAt(FAR_LOAD.behind));
+    expect(behind.cop[2] - ankleZ).toBeCloseTo(FOOT.heelZ + SOLE_MARGIN_M, EXACT);
+  });
+
+  it('places both flat pressure points so their mix sits under the centre of mass', () => {
+    const reading = balanceAt(forwardKinematics(restPose()), { ...standing, gait: 'flat' }, null);
+    expect(reading.leftDown && reading.rightDown).toBe(true);
+    expect(reading.lead).toBeCloseTo(0, EXACT);
   });
 
   it('rolls each foot with its stance in the walk and stands mid-foot after it', () => {

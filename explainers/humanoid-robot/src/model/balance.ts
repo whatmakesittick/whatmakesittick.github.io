@@ -42,28 +42,26 @@ export interface TransferWindow {
   readonly end: number;
 }
 
-const CENTRAL_MASSES: Readonly<Record<'head' | 'chest' | 'pelvis', MassShare>> = {
-  head: { kg: 3.0, along: 0.5 },
-  chest: { kg: 19.9, along: 0.5 },
-  pelvis: { kg: 6.0, along: 0.5 },
-};
+const CENTRAL_MASSES: ReadonlyArray<readonly ['head' | 'chest' | 'pelvis', MassShare]> = [
+  ['head', { kg: 3.0, along: 0.5 }],
+  ['chest', { kg: 19.9, along: 0.5 }],
+  ['pelvis', { kg: 6.0, along: 0.5 }],
+];
 
-const SIDED_MASSES: Readonly<Record<SidedSegment, MassShare>> = {
-  UpperArm: { kg: 1.8, along: 0.436 },
-  Forearm: { kg: 1.6, along: 0.43 },
-  Hand: { kg: 0.6, along: 0.75 },
-  Thigh: { kg: 5.5, along: 0.433 },
-  Shin: { kg: 3.2, along: 0.433 },
-  Foot: { kg: 1.0, along: 0.5 },
-  Toe: { kg: 0.2, along: 0.5 },
-};
+const SIDED_MASSES: ReadonlyArray<readonly [SidedSegment, MassShare]> = [
+  ['UpperArm', { kg: 1.8, along: 0.436 }],
+  ['Forearm', { kg: 1.6, along: 0.43 }],
+  ['Hand', { kg: 0.6, along: 0.75 }],
+  ['Thigh', { kg: 5.5, along: 0.433 }],
+  ['Shin', { kg: 3.2, along: 0.433 }],
+  ['Foot', { kg: 1.0, along: 0.5 }],
+  ['Toe', { kg: 0.2, along: 0.5 }],
+];
 
 const MASS_SHARES: ReadonlyArray<readonly [SegmentId, MassShare]> = [
-  ...Object.entries(CENTRAL_MASSES).map(([id, share]) => [id as SegmentId, share] as const),
+  ...CENTRAL_MASSES,
   ...SIDE_IDS.flatMap((side) =>
-    Object.entries(SIDED_MASSES).map(
-      ([name, share]) => [`${side}${name}` as SegmentId, share] as const,
-    ),
+    SIDED_MASSES.map(([name, share]) => [`${side}${name}`, share] as const),
   ),
 ];
 
@@ -97,6 +95,11 @@ const BALL: Point = [0, FOOT.soleY, FOOT.toeHingeZ];
 const FOOT_SEGMENTS: Readonly<Record<Side, SegmentId>> = { right: 'rightFoot', left: 'leftFoot' };
 const TOE_SEGMENTS: Readonly<Record<Side, SegmentId>> = { right: 'rightToe', left: 'leftToe' };
 const MIN_SPAN_SQ = 1e-9;
+export const SOLE_MARGIN_M = 0.01;
+const SOLE_REAR: Point = [0, FOOT.soleY, FOOT.heelZ + SOLE_MARGIN_M];
+const SOLE_FRONT: Point = [0, FOOT.soleY, FOOT.toeTipZ - SOLE_MARGIN_M];
+const MIN_SOLE_SPAN_M = 1e-6;
+const MIN_WEIGHT = 1e-6;
 const EVEN_SHARE = 0.5;
 
 function lowestSole(skeleton: SkeletonTransforms, side: Side): number {
@@ -109,11 +112,15 @@ function lowestSole(skeleton: SkeletonTransforms, side: Side): number {
   );
 }
 
+function lowerFootCarries(right: number, left: number): Record<Side, boolean> {
+  return { right: right <= left, left: left < right };
+}
+
 function feetDown(skeleton: SkeletonTransforms): Record<Side, boolean> {
   const right = lowestSole(skeleton, 'right');
   const left = lowestSole(skeleton, 'left');
-  if (right > FOOT_DOWN_M && left > FOOT_DOWN_M)
-    return { right: right <= left, left: left < right };
+  const bothRaised = right > FOOT_DOWN_M && left > FOOT_DOWN_M;
+  if (bothRaised) return lowerFootCarries(right, left);
   return { right: right <= FOOT_DOWN_M, left: left <= FOOT_DOWN_M };
 }
 
@@ -162,11 +169,45 @@ export function contactsAt(seconds: number, gait: GaitId, standing: boolean): Co
   };
 }
 
-function copOf(skeleton: SkeletonTransforms, side: Side, contacts: Contacts): Point {
-  const progress = contacts.gait === 'flat' ? MID_FOOT : contacts.progress[side];
-  const along = lerp(FOOT.heelZ, FOOT.toeHingeZ, progress);
+interface SoleLine {
+  readonly rear: Point;
+  readonly front: Point;
+}
+
+function soleLine(skeleton: SkeletonTransforms, side: Side): SoleLine {
+  const foot = skeleton[FOOT_SEGMENTS[side]];
+  return { rear: localToWorld(foot, SOLE_REAR), front: localToWorld(foot, SOLE_FRONT) };
+}
+
+function pointAlong({ rear, front }: SoleLine, z: number): Point {
+  const span = front[2] - rear[2];
+  const share = Math.abs(span) < MIN_SOLE_SPAN_M ? MID_FOOT : clamp((z - rear[2]) / span, 0, 1);
+  return [lerp(rear[0], front[0], share), 0, lerp(rear[2], front[2], share)];
+}
+
+function copOf(skeleton: SkeletonTransforms, side: Side, contacts: Contacts, com: Point): Point {
+  if (contacts.gait === 'flat') return pointAlong(soleLine(skeleton, side), com[2]);
+  const along = lerp(FOOT.heelZ, FOOT.toeHingeZ, contacts.progress[side]);
   const [x, , z] = localToWorld(skeleton[FOOT_SEGMENTS[side]], [0, FOOT.soleY, along]);
   return [x, 0, z];
+}
+
+function copsUnder(
+  skeleton: SkeletonTransforms,
+  com: Point,
+  start: Record<Side, Point>,
+  leftShare: number,
+): Record<Side, Point> {
+  const weights: Record<Side, number> = { right: 1 - leftShare, left: leftShare };
+  const cops = { ...start };
+  let missing = com[2] - (weights.right * cops.right[2] + weights.left * cops.left[2]);
+  SIDE_IDS.forEach((side) => {
+    if (weights[side] < MIN_WEIGHT) return;
+    const moved = pointAlong(soleLine(skeleton, side), cops[side][2] + missing / weights[side]);
+    missing -= (moved[2] - cops[side][2]) * weights[side];
+    cops[side] = moved;
+  });
+  return cops;
 }
 
 function centreOfMass(skeleton: SkeletonTransforms, load: Load | null): Point {
@@ -215,12 +256,18 @@ export function balanceAt(
 ): BalanceReading {
   const com = centreOfMass(skeleton, load);
   const down = feetDown(skeleton);
-  const copRight = down.right ? copOf(skeleton, 'right', contacts) : null;
-  const copLeft = down.left ? copOf(skeleton, 'left', contacts) : null;
+  const footRight = down.right ? copOf(skeleton, 'right', contacts, com) : null;
+  const footLeft = down.left ? copOf(skeleton, 'left', contacts, com) : null;
   const leftShare =
-    copRight && copLeft
-      ? doubleSupportShare(com, copRight, copLeft, contacts)
-      : leftShareOn(copLeft ? 'left' : 'right');
+    footRight && footLeft
+      ? doubleSupportShare(com, footRight, footLeft, contacts)
+      : leftShareOn(footLeft ? 'left' : 'right');
+  const placed =
+    footRight && footLeft && contacts.gait === 'flat'
+      ? copsUnder(skeleton, com, { right: footRight, left: footLeft }, leftShare)
+      : { right: footRight, left: footLeft };
+  const copRight = placed.right;
+  const copLeft = placed.left;
   const cop =
     copRight && copLeft ? between(copRight, copLeft, leftShare) : (copLeft ?? copRight ?? com);
   const weight = (BODY_MASS_KG + (load?.kg ?? 0)) * GRAVITY;
