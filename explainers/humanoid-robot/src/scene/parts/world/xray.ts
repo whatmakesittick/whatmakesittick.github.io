@@ -1,5 +1,5 @@
 import { MathUtils, Vector3 } from 'three';
-import type { BufferGeometry, Camera, Intersection, Material } from 'three';
+import type { BufferGeometry, Camera, Intersection, Material, Mesh } from 'three';
 import { hitMaterial, isMesh } from '@core/scene/occlusion';
 import { chainShaderPatch } from '@core/scene/shaderPatch';
 import type { Point } from '../../../ids';
@@ -28,6 +28,8 @@ const AHEAD_CLEAR = 0.25;
 const AHEAD_EDGE = 0.05;
 const SAMPLES = 9;
 const HIDDEN = 0.5;
+const OUTSIDE = [0.06, 0.14] as const;
+const OUTSIDE_REACH = [1.3, 1.7] as const;
 const DITHER =
   'float worldDither(vec2 pixel) {\n  return fract(52.9829189 * fract(dot(pixel, vec2(0.06711056, 0.00583715))));\n}';
 const VERTEX_HEAD = `attribute float ${ATTRIBUTE};\nuniform vec3 uFixtureFade;\nvarying float vFixtureFade;`;
@@ -131,4 +133,25 @@ export function createXray(reach: readonly Reach[]): Xray {
       });
     },
   };
+}
+
+export function openFromOutside(mesh: Mesh<BufferGeometry, Material>): Mesh {
+  const fade = new Vector3();
+  fades.set(mesh.material, fade);
+  tagZone(mesh.geometry, ZONE.right);
+  chainShaderPatch(mesh.material, 'cheek-xray', (shader) => {
+    shader.uniforms.uCheekFade = { value: fade };
+    shader.fragmentShader = dissolve(
+      shader.fragmentShader,
+      'uniform vec3 uCheekFade;\n',
+      'uCheekFade.x',
+    );
+  });
+  mesh.onBeforeRender = (_renderer, _scene, camera) => {
+    const local = mesh.worldToLocal(eye.setFromMatrixPosition(camera.matrixWorld));
+    fade.x =
+      MathUtils.smoothstep(-local.x, ...OUTSIDE) *
+      (1 - MathUtils.smoothstep(local.length(), ...OUTSIDE_REACH));
+  };
+  return mesh;
 }

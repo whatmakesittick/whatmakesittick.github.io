@@ -18,6 +18,17 @@ interface Cast {
 }
 
 const THIGH_X = 0.043;
+const THIGH_BOLT_X = 0.0465;
+const THIGH_BOLTS = [
+  [-0.06, -0.065],
+  [-0.332, -0.034],
+  [-0.1, 0.02],
+  [-0.3, 0.02],
+] as const;
+const BAY_SIDE: Side = 'right';
+const BOTH_SIDES = [-1, 1] as const;
+const OUTER_SIDE = [-1] as const;
+const INNER_SIDE = [1] as const;
 const RIB_HALF = 0.003;
 const RIB_SPANS = [
   [-0.105, -0.03, 0.068],
@@ -173,19 +184,29 @@ function cheeks(outline: Outline, holes: Holes, x: number, thickness: number) {
   return [-x, x].map((offset) => plate({ outline, holes, thickness, offset }));
 }
 
-function castCheeks(outline: Outline, holes: Holes, x: number, cast: Cast) {
-  const web = cheeks(outline, holes, x, cast.web);
+function castCheeks(
+  outline: Outline,
+  holes: Holes,
+  x: number,
+  cast: Cast,
+  sides: readonly number[] = BOTH_SIDES,
+) {
   const cutout = inset(outline, cast.lip);
   const lipX = x - cast.web / 2 - cast.depth / 2;
-  const rims = [-lipX, lipX].map((offset) =>
-    plate({ outline, cutout, thickness: cast.depth, offset, bevel: 0.0012, shade: SHADE.pocket }),
-  );
-  const ribs = cast.ribs.flatMap((rib) =>
-    [-lipX, lipX].map((offset) =>
-      plate({ outline: rib, thickness: cast.depth * 0.8, offset, bevel: 0.001 }),
+  return sides.flatMap((s) => [
+    plate({ outline, holes, thickness: cast.web, offset: s * x }),
+    plate({
+      outline,
+      cutout,
+      thickness: cast.depth,
+      offset: s * lipX,
+      bevel: 0.0012,
+      shade: SHADE.pocket,
+    }),
+    ...cast.ribs.map((rib) =>
+      plate({ outline: rib, thickness: cast.depth * 0.8, offset: s * lipX, bevel: 0.001 }),
     ),
-  );
-  return [...web, ...rims, ...ribs];
+  ]);
 }
 
 function ears(pin: Point, gap: number, size: Point): BufferGeometry[] {
@@ -327,19 +348,29 @@ function thighWeb(from: number, to: number): BufferGeometry {
   return block([width, from - to, thickness], [0, (from + to) / 2, z], 0.003);
 }
 
+function openCheeks(sides: readonly number[]): BufferGeometry[] {
+  const cast = { ...THIGH_CAST, ribs: ribs(clearSpans(RIB_SPANS, THIGH_LIP)) };
+  return castCheeks(notched(THIGH_CHEEK), clearHoles(THIGH_HOLES), THIGH_X, cast, sides);
+}
+
 function thighCheeks(open: boolean): BufferGeometry[] {
   const { top, bottom } = THIGH_WEB;
   if (!open)
     return [...castCheeks(THIGH_CHEEK, THIGH_HOLES, THIGH_X, THIGH_CAST), thighWeb(top, bottom)];
-  const cast = { ...THIGH_CAST, ribs: ribs(clearSpans(RIB_SPANS, THIGH_LIP)) };
   return [
-    ...castCheeks(notched(THIGH_CHEEK), clearHoles(THIGH_HOLES), THIGH_X, cast),
+    ...openCheeks(INNER_SIDE),
     ...webPieces(top, bottom).map(([from, to]) => thighWeb(from, to)),
   ];
 }
 
+function cheekBolts(side: Side): BufferGeometry[] {
+  return bolts(
+    THIGH_BOLTS.map(([y, z]): Point => [sign(side) * THIGH_BOLT_X, y, z]),
+    'x',
+  );
+}
+
 function thigh(side: Side, open = false): BufferGeometry {
-  const s = sign(side);
   const pin = PINS.hipThigh;
   return merged([
     ...thighCheeks(open),
@@ -350,15 +381,7 @@ function thigh(side: Side, open = false): BufferGeometry {
     rod(0.005, 0.092, [0, -0.06, -0.065], 'x'),
     rod(0.004, 0.092, PINS.rocker, 'x'),
     rod(0.007, 0.092, [0, -0.407, 0], 'x'),
-    ...bolts(
-      [
-        [s * 0.0465, -0.06, -0.065],
-        [s * 0.0465, -0.332, -0.034],
-        [s * 0.0465, -0.1, 0.02],
-        [s * 0.0465, -0.3, 0.02],
-      ],
-      'x',
-    ),
+    ...(open ? [] : cheekBolts(side)),
   ]);
 }
 
@@ -389,7 +412,11 @@ export function footLugGeometry(): BufferGeometry {
 }
 
 export function bayThighGeometry(): BufferGeometry {
-  return thigh('right', true);
+  return thigh(BAY_SIDE, true);
+}
+
+export function bayCheekGeometry(): BufferGeometry {
+  return merged([...openCheeks(OUTER_SIDE), ...cheekBolts(BAY_SIDE)]);
 }
 
 export function* frameGeometries(): Generator<void, Map<SegmentId, BufferGeometry>, void> {

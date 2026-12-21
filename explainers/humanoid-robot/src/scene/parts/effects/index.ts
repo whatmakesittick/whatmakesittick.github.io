@@ -5,7 +5,7 @@ import type { PartContext } from '../context';
 import type { BuildEffects, EffectsPart, FixedLabelId } from '../types';
 import { sameScale, viewScale } from './constants';
 import { forceArrows } from './forces';
-import { balanceMarkers } from './markers';
+import { balanceMarkers, pinMarkers } from './markers';
 import { pressureMap } from './pressureMap';
 
 const START_DISTANCE_M = 4.5;
@@ -15,7 +15,7 @@ function* effects(context: PartContext): Steps<EffectsPart> {
   const markers = balanceMarkers(context);
   yield;
   const forces = forceArrows(context);
-  const parts = [map, markers, forces];
+  const parts = [map, markers, forces, pinMarkers(context)];
   const group = new Group();
   group.add(...parts.map(({ object }) => object));
   let view = viewScale(START_DISTANCE_M);

@@ -9,9 +9,11 @@ import {
 } from 'three';
 import type { BufferGeometry, Material } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import type { AssemblyState } from '../../../ids';
+import type { AssemblyState, FitReading } from '../../../ids';
+import { SEAT_KEYS, linkagePinWorld, upperPinWorld } from '../../../model/partPath';
+import { FIT_KEYS } from '../../../model/phases';
 import { schemeColors } from '../../../theme';
-import { materialOf, meshOf, owned } from '../context';
+import { WORLD_GROUP, materialOf, meshOf, owned } from '../context';
 import type { MaterialGroup, PartContext } from '../context';
 import { OVERLAY, glowFinish, overlay, unitShaft } from './constants';
 import type { Effect } from './constants';
@@ -35,6 +37,12 @@ const TICK_PER_M = 0.0085;
 const TICK_MAX_M = 0.022;
 const LIFT_M = 0.002;
 const FLAT = -Math.PI / 2;
+const PIN_RING = [1, 0.12, 8, 40] as const;
+const PIN_RING_M = 0.024;
+const PIN_OPACITY = 0.95;
+const PIN_PULSE_S = 0.5;
+const PIN_PULSE_GROW = 1.4;
+const HELD_PLACES: ReadonlySet<FitReading['place']> = new Set(['hand', 'path']);
 
 export function balanceMarkers(
   context: PartContext,
@@ -90,6 +98,38 @@ export function balanceMarkers(
       tick.scale.setScalar(Math.min(TICK_PER_M * size, TICK_MAX_M));
       discMaterial.opacity = DISC_OPACITY * quiet;
       lineMaterial.opacity = PLUMB_OPACITY * quiet;
+    },
+  };
+}
+
+export function pinMarkers(context: PartContext): Effect {
+  const geometry = new TorusGeometry(...PIN_RING).rotateY(-FLAT);
+  const color = schemeColors(context.scheme).kneePush;
+  const rings = [0, 1].map(() => {
+    const material = owned(context, WORLD_GROUP, new MeshBasicMaterial({ color, ...OVERLAY }));
+    return { mesh: overlay(meshOf(context, geometry, material), MARKER_ORDER), material };
+  });
+  const group = new Group();
+  group.add(...rings.map(({ mesh }) => mesh));
+  return {
+    object: group,
+    draw(_view, state) {
+      if (!state) return;
+      const { seconds, fit, choices, unfinished } = state.reading;
+      const seats = SEAT_KEYS[choices.fit];
+      const pins = [
+        [upperPinWorld(), seats.upper],
+        [linkagePinWorld(unfinished.pose.joints.rightKneePitch), seats.rod],
+      ] as const;
+      group.visible = HELD_PLACES.has(fit.place) && seconds >= FIT_KEYS.reachStart;
+      rings.forEach(({ mesh, material }, i) => {
+        const [pin, seated] = pins[i];
+        const pulse = Math.max(seconds - seated, 0) / PIN_PULSE_S;
+        mesh.visible = pulse < 1;
+        mesh.position.set(...pin);
+        mesh.scale.setScalar(PIN_RING_M * (1 + pulse * PIN_PULSE_GROW));
+        material.opacity = PIN_OPACITY * (1 - pulse);
+      });
     },
   };
 }

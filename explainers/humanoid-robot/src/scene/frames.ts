@@ -121,7 +121,11 @@ function forearmRegion(reading: RobotReading): Box3 {
   );
 }
 
-function bayRegion({ skeleton, unfinished }: RobotReading): Box3 {
+function landing({ place, part }: FitReading): Point[] {
+  return HELD_PLACES.has(place) ? [] : [[part.position[0], 0, part.position[2]]];
+}
+
+function bayRegion({ skeleton, unfinished, fit }: RobotReading): Box3 {
   const thigh = unfinished.skeleton.rightThigh;
   return boxAround(
     [
@@ -129,6 +133,7 @@ function bayRegion({ skeleton, unfinished }: RobotReading): Box3 {
       localToWorld(thigh, SEGMENT_ENDS.rightThigh),
       upperPinWorld(),
       localToWorld(skeleton.rightHand, GRASP_POINT.right),
+      ...landing(fit),
     ],
     BAY_MARGIN_M,
   );

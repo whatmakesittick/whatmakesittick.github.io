@@ -18,7 +18,8 @@ import {
   computerGeometry,
   drumBatches,
 } from './drums';
-import { bayThighGeometry, footLugGeometry, frameGeometries } from './frame';
+import { openFromOutside } from '../world/xray';
+import { bayCheekGeometry, bayThighGeometry, footLugGeometry, frameGeometries } from './frame';
 import { createHalos } from './halo';
 import { haloEntries } from './haloEntries';
 import { anchorAt, mountKnee } from './knee';
@@ -44,6 +45,7 @@ export const buildInternals: BuildRobotModule = function* (context): Generator<v
   const { tracker } = context;
   const frames = yield* frameGeometries();
   const bayThigh = tracker.track(bayThighGeometry());
+  const bayCheek = tracker.track(bayCheekGeometry());
   yield;
   const drums = yield* drumBatches();
   const shapes = yield* sharedKneeShapes(tracker);
@@ -103,6 +105,7 @@ export const buildInternals: BuildRobotModule = function* (context): Generator<v
           bay && !walker ? bayThigh : geometry,
           bay && walker ? cutFrame : frame,
         );
+        if (bay && !walker) mesh.add(openFromOutside(new Mesh(bayCheek, frameMaterial())));
         figure.segment(id as SegmentId).add(mesh);
       });
       drums.forEach(({ key, geometry, segment, group, design }) => {
