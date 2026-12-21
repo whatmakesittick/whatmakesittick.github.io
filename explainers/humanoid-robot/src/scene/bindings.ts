@@ -43,7 +43,6 @@ export async function bindStore(
   targets: SceneTargets,
 ): Promise<() => void> {
   const { robot, labelVisibility } = targets;
-  (globalThis as unknown as { __targets: unknown }).__targets = targets;
   const assemblyState = new DoubleBufferedAssemblyState(store.getState());
   const push = (state: SceneSource) => robot.setState(assemblyState.handOver(state));
   await robot.build(assemblyState.current);

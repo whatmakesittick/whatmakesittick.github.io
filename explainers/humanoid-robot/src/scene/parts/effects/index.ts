@@ -1,5 +1,4 @@
-import { Group } from 'three';
-import type { Object3D } from 'three';
+import { Group, Object3D, Vector3 } from 'three';
 import type { Steps } from '@core/scene/pacing';
 import type { PartContext } from '../context';
 import type { BuildEffects, EffectsPart, FixedLabelId } from '../types';
@@ -9,6 +8,20 @@ import { balanceMarkers, pinMarkers } from './markers';
 import { pressureMap } from './pressureMap';
 
 const START_DISTANCE_M = 4.5;
+const LABEL_TOWARD_CAMERA_M = 0.35;
+const toCamera = new Vector3();
+
+function facingAnchor(mark: Object3D, parent: Object3D): Object3D {
+  const anchor = new Object3D();
+  parent.add(anchor);
+  (mark.parent ?? mark).onBeforeRender = (_renderer, _scene, camera) => {
+    const at = mark.getWorldPosition(anchor.position);
+    toCamera.setFromMatrixPosition(camera.matrixWorld).sub(at);
+    at.add(toCamera.setLength(LABEL_TOWARD_CAMERA_M));
+    anchor.updateMatrixWorld();
+  };
+  return anchor;
+}
 
 function* effects(context: PartContext): Steps<EffectsPart> {
   const map = pressureMap(context);
@@ -25,7 +38,7 @@ function* effects(context: PartContext): Steps<EffectsPart> {
     group,
     labels: new Map<FixedLabelId, Object3D>([
       ['pressurePoint', markers.pressure],
-      ['centreOfMass', markers.mass],
+      ['centreOfMass', facingAnchor(markers.mass, markers.object)],
       ['groundForce', forces.anchor],
     ]),
     setState: (state) => {

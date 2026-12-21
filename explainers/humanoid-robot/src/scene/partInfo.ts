@@ -18,13 +18,13 @@ export const VIEW_SIDES: Readonly<Partial<Record<CameraView, SideOverrides>>> = 
   },
   forearmClose: {
     forearmActuators: 'left',
-    cables: 'left',
-    wristActuator: 'right',
+    cables: 'right',
+    wristActuator: 'left',
     fingertips: 'right',
   },
   bayClose: { kneeBay: 'right', spareActuator: 'left', fingertips: 'left', head: 'left' },
   openBody: { kneeBay: 'left' },
-  awakening: { lightStrip: 'right', spareActuator: 'right' },
+  awakening: { lightStrip: 'right', spareActuator: 'right', battery: 'right' },
   robotEye: { kneeBay: 'left' },
 };
 
