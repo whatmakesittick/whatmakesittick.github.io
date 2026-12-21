@@ -9,111 +9,62 @@ import { block, merged, placed } from './shapes';
 
 export type RotaryDesign = keyof typeof DRUM;
 
-export interface DrumSpec {
-  readonly segment: SegmentId;
-  readonly group: MaterialGroup;
-  readonly design: RotaryDesign;
-  readonly at: Point;
-  readonly axis: Axis;
-  readonly flip?: boolean;
-}
+export type DrumSpec = readonly [
+  segment: SegmentId,
+  group: MaterialGroup,
+  design: RotaryDesign,
+  at: Point,
+  axis: Axis,
+  flip?: boolean,
+];
 
 export interface DrumBatch {
+  readonly key: string;
   readonly segment: SegmentId;
   readonly group: MaterialGroup;
   readonly design: RotaryDesign;
   readonly geometry: BufferGeometry;
-  readonly centres: readonly Point[];
 }
 
 const BATTERY = { size: [0.22, 0.27, 0.115], centre: [0, 0.235, 0.0175] } as const;
 const COMPUTER = { size: [0.15, 0.09, 0.012], centre: [0, 0.31, 0.081] } as const;
 const FIN_COUNT = 9;
-const HIP_HALF_SPAN = 0.09;
+export const HIP_HALF_SPAN = 0.09;
+export const HIP_YAW_Y = 0.069;
 const HIP_ROLL_Z = -0.036;
 
 export const DRUM_SPECS: readonly DrumSpec[] = [
-  {
-    segment: 'chest',
-    group: STRUCTURE_GROUP,
-    design: 'rotary180',
-    at: [0, 0.14, -0.07],
-    axis: 'z',
-  },
-  {
-    segment: 'pelvis',
-    group: STRUCTURE_GROUP,
-    design: 'rotary110',
-    at: [0, 0.145, -0.01],
-    axis: 'y',
-  },
+  ['chest', STRUCTURE_GROUP, 'rotary180', [0, 0.14, -0.07], 'z'],
+  ['pelvis', STRUCTURE_GROUP, 'rotary110', [0, 0.145, -0.01], 'y'],
   ...SIDE_IDS.flatMap((side): DrumSpec[] => {
     const s = side === 'right' ? -1 : 1;
+    const arm = `${side}UpperArm` as const;
     return [
-      {
-        segment: 'chest',
-        group: 'shoulderActuator',
-        design: 'rotary110',
-        at: [s * 0.183, 0.391, 0],
-        axis: 'x',
-        flip: side === 'right',
-      },
-      {
-        segment: `${side}UpperArm`,
-        group: 'shoulderActuator',
-        design: 'rotary110',
-        at: [0, -0.004, 0],
-        axis: 'z',
-      },
-      {
-        segment: `${side}UpperArm`,
-        group: 'shoulderActuator',
-        design: 'rotary110',
-        at: [0, -0.08, 0],
-        axis: 'y',
-        flip: true,
-      },
-      {
-        segment: 'pelvis',
-        group: 'hipActuator',
-        design: 'rotary110',
-        at: [s * 0.125, 0.08, 0],
-        axis: 'y',
-        flip: true,
-      },
-      {
-        segment: 'pelvis',
-        group: 'hipActuator',
-        design: 'rotary180',
-        at: [s * HIP_HALF_SPAN, 0, HIP_ROLL_Z],
-        axis: 'z',
-      },
+      ['chest', 'shoulderActuator', 'rotary110', [s * 0.183, 0.391, 0], 'x', side === 'right'],
+      [arm, 'shoulderActuator', 'rotary110', [0, -0.004, 0], 'z'],
+      [arm, 'shoulderActuator', 'rotary110', [0, -0.08, 0], 'y', true],
+      ['pelvis', 'hipActuator', 'rotary110', [s * HIP_HALF_SPAN, HIP_YAW_Y, 0], 'y', true],
+      ['pelvis', 'hipActuator', 'rotary180', [s * HIP_HALF_SPAN, 0, HIP_ROLL_Z], 'z'],
     ];
   }),
 ];
 
-function drum(spec: DrumSpec): BufferGeometry {
-  const geometry = drumGeometry(DRUM[spec.design]);
-  if (spec.flip) geometry.rotateX(Math.PI);
-  return placed(geometry, spec.at, spec.axis);
+function drum([, , design, at, axis, flip]: DrumSpec): BufferGeometry {
+  const geometry = drumGeometry(DRUM[design]);
+  if (flip) geometry.rotateX(Math.PI);
+  return placed(geometry, at, axis);
 }
 
 export function* drumBatches(): Generator<void, DrumBatch[], void> {
   const keyed = new Map<string, DrumSpec[]>();
   DRUM_SPECS.forEach((spec) => {
-    const key = `${spec.segment}|${spec.group}|${spec.design}`;
+    const key = spec.slice(0, 3).join('|');
     keyed.set(key, [...(keyed.get(key) ?? []), spec]);
   });
   const batches: DrumBatch[] = [];
-  for (const specs of keyed.values()) {
-    const [{ segment, group, design }] = specs;
-    batches.push({
-      segment,
-      group,
-      design,
-      geometry: merged(specs.map(drum)),
-      centres: specs.map(({ at }) => at),
-    });
+  for (const [key, specs] of keyed) {
+    const [[segment, group, design]] = specs;
+    batches.push({ key, segment, group, design, geometry: merged(specs.map(drum)) });
     yield;
   }
   return batches;
@@ -128,8 +79,9 @@ export function batteryGeometry(): BufferGeometry {
   return merged([
     block([w, h, d], [x, y, z], 0.01),
     block([w + 0.008, 0.012, d + 0.008], [x, y + h / 2 - 0.004, z], 0.004),
-    block([0.03, 0.016, 0.02], [x - 0.06, y + h / 2 + 0.008, z + 0.03], 0.004),
-    block([0.03, 0.016, 0.02], [x + 0.06, y + h / 2 + 0.008, z + 0.03], 0.004),
+    ...[-1, 1].map((s) =>
+      block([0.03, 0.016, 0.02], [x + s * 0.06, y + h / 2 + 0.008, z + 0.03], 0.004),
+    ),
     ...ribs,
   ]);
 }

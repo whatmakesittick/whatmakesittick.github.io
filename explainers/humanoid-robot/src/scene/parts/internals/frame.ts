@@ -1,9 +1,10 @@
 import type { BufferGeometry } from 'three';
 import type { Point, SegmentId, Side } from '../../../ids';
 import { SIDE_IDS } from '../../../ids';
+import { HIP_HALF_SPAN, HIP_YAW_Y } from './drums';
 import type { Axis } from './shapes';
 import { SHADE } from './shapes';
-import { block, bolt, inset, merged, plate, rod } from './shapes';
+import { block, bolt, boltRing, circle, inset, merged, plate, rod } from './shapes';
 
 type Outline = readonly (readonly [number, number])[];
 type Holes = readonly (readonly [number, number, number])[];
@@ -36,8 +37,8 @@ const THIGH_CAST: Cast = {
 const SHIN_CAST: Cast = { web: 0.004, depth: 0.006, lip: 0.005, ribs: [] };
 
 export const PINS = {
-  hipPelvis: [0.09, 0.035, 0.04],
-  hipThigh: [0, -0.265, 0.04],
+  hipPelvis: [0.09, 0.035, 0.045],
+  hipThigh: [0, -0.265, 0.045],
   elbowUpper: [0, -0.125, -0.004],
   elbowForearm: [0, -0.02, -0.03],
   ankleShin: [0.024, -0.1, -0.075],
@@ -121,16 +122,35 @@ const BACK_PLATE: Outline = [
   [-0.09, 0.41],
   [-0.09, 0.105],
 ];
-const PELVIS_PLATE: Outline = [
-  [-0.135, -0.07],
-  [0.135, -0.07],
-  [0.162, -0.045],
-  [0.162, 0.05],
-  [0.135, 0.075],
-  [-0.135, 0.075],
-  [-0.162, 0.05],
-  [-0.162, -0.045],
+const COLLAR_HALF: Outline = [
+  [0.1, -0.052],
+  [0.13, -0.04],
+  [0.144, -0.012],
+  [0.144, 0.012],
+  [0.13, 0.04],
+  [0.108, 0.052],
+  [0.104, 0.062],
+  [0.076, 0.062],
+  [0.072, 0.05],
+  [0.04, 0.044],
 ];
+const COLLAR: Outline = [
+  ...COLLAR_HALF,
+  ...COLLAR_HALF.map(([x, z]): [number, number] => [-x, z]).reverse(),
+];
+const COLLAR_HOLE = 0.0405;
+const COLLAR_THICKNESS = 0.01;
+const COLLAR_BOLT_RADIUS = 0.048;
+const COLLAR_BOLTS = 6;
+const KEEL = { size: [0.076, 0.124, 0.084], centre: [0, 0.042, -0.008] } as const;
+const KEEL_FACE: Outline = [
+  [-0.03, -0.012],
+  [0.03, -0.012],
+  [0.03, 0.06],
+  [-0.03, 0.06],
+];
+const WAIST_FLANGE = { y: 0.11, z: -0.01, radius: 0.042, thickness: 0.012, adapter: 0.03 };
+const WAIST_BOLTS = 8;
 
 function sign(side: Side): number {
   return side === 'right' ? -1 : 1;
@@ -167,38 +187,72 @@ function bolts(points: readonly Point[], axis: Axis): BufferGeometry[] {
   return points.map((point) => bolt(point, axis));
 }
 
+function keel(): BufferGeometry[] {
+  const [w, h, d] = KEEL.size;
+  const [x, y, z] = KEEL.centre;
+  const cutout = inset(KEEL_FACE, 0.007);
+  const faces = [-1, 1].map((s) =>
+    plate({
+      outline: KEEL_FACE,
+      cutout,
+      thickness: 0.005,
+      normal: 'z',
+      offset: z + s * (d / 2 + 0.0015),
+      bevel: 0.001,
+      shade: SHADE.pocket,
+    }),
+  );
+  const sideBolts = [-1, 1].flatMap((s): Point[] => [
+    [s * (w / 2 + 0.0012), 0, z - 0.022],
+    [s * (w / 2 + 0.0012), 0, z + 0.022],
+    [s * (w / 2 + 0.0012), 0.088, z],
+  ]);
+  return [block([w, h, d], [x, y, z], 0.008), ...faces, ...bolts(sideBolts, 'x')];
+}
+
+function waistFlange(): BufferGeometry[] {
+  const { y, z, radius, thickness, adapter } = WAIST_FLANGE;
+  const top = y + thickness / 2;
+  const adapterLength = 0.009;
+  return [
+    plate({
+      outline: circle(radius, 32).map(([a, b]): [number, number] => [a, b + z]),
+      thickness,
+      normal: 'y',
+      offset: y,
+      bevel: 0.002,
+    }),
+    rod(adapter, adapterLength, [0, top + adapterLength / 2, z], 'y', 24),
+    ...boltRing(WAIST_BOLTS, radius - 0.0065, [0, top, z], 'y'),
+  ];
+}
+
+function hipMount(side: Side): BufferGeometry[] {
+  const s = sign(side);
+  const pin = mirror(PINS.hipPelvis, s);
+  const top = HIP_YAW_Y + COLLAR_THICKNESS / 2;
+  return [
+    block([0.026, 0.032, 0.012], [pin[0], 0.058, pin[2] + 0.008], 0.003),
+    ...ears(pin, 0.0105, [0.005, 0.026, 0.026]),
+    rod(0.004, 0.03, pin, 'x'),
+    block([0.03, 0.006, 0.022], [s * HIP_HALF_SPAN, 0.0425, -0.024], 0.002),
+    ...boltRing(COLLAR_BOLTS, COLLAR_BOLT_RADIUS, [s * HIP_HALF_SPAN, top, 0], 'y'),
+  ];
+}
+
 function pelvis(): BufferGeometry {
   return merged([
     plate({
-      outline: PELVIS_PLATE,
-      holes: [
-        [-0.05, 0.03, 0.012],
-        [0.05, 0.03, 0.012],
-        [-0.05, -0.035, 0.012],
-        [0.05, -0.035, 0.012],
-      ],
-      thickness: 0.016,
+      outline: COLLAR,
+      holes: [-1, 1].map((s) => [s * HIP_HALF_SPAN, 0, COLLAR_HOLE] as const),
+      thickness: COLLAR_THICKNESS,
       normal: 'y',
-      offset: 0.118,
-      bevel: 0.003,
+      offset: HIP_YAW_Y,
+      bevel: 0.002,
     }),
-    block([0.09, 0.07, 0.1], [0, 0.07, -0.01], 0.01),
-    ...SIDE_IDS.flatMap((side) => {
-      const s = sign(side);
-      const pin = mirror(PINS.hipPelvis, s);
-      return [
-        block([0.03, 0.06, 0.02], [pin[0], 0.08, pin[2] - 0.004], 0.004),
-        ...ears(pin, 0.0105, [0.005, 0.026, 0.026]),
-        rod(0.004, 0.03, pin, 'x'),
-      ];
-    }),
-    ...bolts(
-      [-0.135, -0.08, 0.08, 0.135].flatMap((x): Point[] => [
-        [x, 0.127, 0.06],
-        [x, 0.127, -0.055],
-      ]),
-      'y',
-    ),
+    ...keel(),
+    ...waistFlange(),
+    ...SIDE_IDS.flatMap(hipMount),
   ]);
 }
 
