@@ -45,7 +45,7 @@ const MIN_GUARD_DISTANCE_M = 0.1;
 
 export const BODY_BOXES: Readonly<Partial<Record<CameraView, RegionSpec>>> = {
   walkFollow: { x: [-0.36, 0.36], y: [0, 1.8], z: [-0.4, 0.4] },
-  walkSide: { x: [-0.3, 0.3], y: [0, 1.8], z: [-0.45, 0.6] },
+  walkSide: { x: [-0.15, 0.15], y: [0, 1.85], z: [-0.45, 0.6] },
 };
 
 export const CAMERA_SHOTS: Readonly<Record<CameraView, Shot>> = {
@@ -61,8 +61,8 @@ export const CAMERA_SHOTS: Readonly<Record<CameraView, Shot>> = {
     kind: 'body',
     anchor: 'robot',
     region: 'robot',
-    direction: [-1, 0.12, -0.18],
-    margin: 1.04,
+    direction: [-1, 0.12, -0.36],
+    margin: 1,
     distance: WHOLE_BODY,
   },
   kneeSection: {
@@ -86,7 +86,7 @@ export const CAMERA_SHOTS: Readonly<Record<CameraView, Shot>> = {
     anchor: 'rightForearm',
     region: 'rightForearm',
     direction: [-0.9, 0.28, 0.33],
-    margin: 0.8,
+    margin: 0.9,
     distance: CLOSE_UP,
   },
   bayClose: {
