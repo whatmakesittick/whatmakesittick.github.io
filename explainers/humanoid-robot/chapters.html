@@ -4,9 +4,10 @@
   <p data-i18n-html="sections.body.p1">
     At the end of an assembly line, late at night, an unfinished robot hangs in a frame with its
     right knee still empty. A finished robot of the same kind walks up, carrying the missing part: a
-    spare knee actuator. We made up this scene, including the knee as the last part. Tesla has shown
-    a robot working on a robot only once, in a short, staged clip in March 2023. What it has shown
-    working on its own is the walk and one factory job: sorting battery cells.
+    spare knee actuator. We made this scene up, including the idea that the knee goes in last. Tesla
+    has shown a robot working on a robot only once, in a short, staged clip in March 2023. On its
+    own, the robot has been shown doing just two things: walking, and one factory job, sorting
+    battery cells.
   </p>
   <p data-i18n-html="sections.body.p2">
     So what moves it? Your body has about 600 muscles. Tesla's 2022 robot had 28
@@ -31,20 +32,20 @@
     </div>
   </dl>
   <p data-i18n-html="sections.body.p3">
-    In Tesla's rotary design, a motor drives a strain wave gear: it presses a thin toothed cup into
-    an oval from the inside, within a ring that has two more teeth, so each motor turn walks the cup
-    back by just two teeth. The <strong>shoulder actuator</strong> is one of these. In the linear
-    design, a motor turns a screw that slides a rod in and out. These lie along a bone, as muscles
-    do: in the upper arm, in the shin, and the strongest in the thigh, where the
-    <strong>knee motor</strong> drives the knee.
+    In Tesla's rotary design, a motor drives a strain wave gear. It presses a thin, toothed cup into
+    an oval from the inside. Around the cup sits a ring with two more teeth, so each turn of the
+    motor walks the cup back by just two teeth. The <strong>shoulder actuator</strong> is one of
+    these. In the linear design, a motor turns a screw that slides a rod in and out. Linear
+    actuators lie along a bone, as muscles do: in the upper arm, in the shin and, the strongest of
+    them, in the thigh, where the <strong>knee motor</strong> drives the knee.
   </p>
   <p data-i18n-html="sections.body.p4">
     Why only six designs for 28 joints? Tesla simulated what each joint needs to walk, turn, climb
     stairs and carry. It scored hundreds of thousands of candidate actuators per joint on energy,
     mass and cost, and kept the designs that could serve several joints at once. Six were left,
-    three rotary and three linear: fewer designs mean bigger batches, which mass production needs.
-    With the shell gone, each colour marks one design. Press Rotary or Linear to light up one
-    family, or Open robot to see the unfinished robot laid open.
+    three rotary and three linear. The fewer the designs, the bigger the batches, and mass
+    production depends on that. With the shell gone, each colour marks one design. Press Rotary or
+    Linear to light up one family, or Open robot to see the unfinished robot laid open.
   </p>
   <div class="chip-row" role="group" data-i18n-attr="aria-label:controls.groups.focus">
     <button
@@ -96,13 +97,13 @@
     </button>
   </div>
   <p data-i18n-html="sections.body.p5">
-    In the 2022 robot, the <strong>battery pack</strong> was the chest, and the
+    In the 2022 robot, the <strong>battery pack</strong> filled the chest, and the
     <strong>computer</strong> sat right beside it: “not in the head, but it's pretty close”, as
     Tesla put it. Both robots are drawn as Optimus Gen 2, the last version Tesla described in full,
     in December 2023. Musk showed a gold version 2.5 in September 2025, and the third generation had
-    not been shown by December 2026. Tesla has published neither Gen 2's insides nor its size, so
-    the model uses the 2022 designs, placed by our reading of Tesla's colour slide, in a body 1.73 m
-    tall, Tesla's 2021 target.
+    not been shown by December 2026. Tesla has published neither the insides of Gen 2 nor its size.
+    So our model uses the 2022 designs, placed as we read them from Tesla's colour slide, in a body
+    1.73 m tall, the height Tesla aimed for in 2021.
   </p>
 </section>
 <section class="chapter" data-preset="knee" aria-labelledby="knee-title">
@@ -146,7 +147,7 @@
     knee. The deeper the knee bends, the further it sits from the line of the body's weight, and the
     harder that weight twists it. The linkage keeps up: in our model its lever on the knee grows
     from about 4 mm near straight to about 4 cm at a deep bend, so the push stays nearly flat. The
-    short lever is on purpose: a few centimetres of rod swing the whole shin, fast. But the weight
+    short lever is deliberate: a few centimetres of rod swing the whole shin, fast. But the weight
     works on a lever many times longer, so the rod must push many times harder, just as your thigh
     muscle does, Tesla said.
   </p>
@@ -178,24 +179,24 @@
   <p data-i18n-html="sections.knee.p5">
     Here the walking robot's own right knee actuator is cut open, at quarter speed. Watch the nut
     turn and the rod slide with every step; the turns are counted from a nearly straight knee. Drag
-    the slider to bend the knees, and the robot stops and stands. Near straight, a plain lever needs
-    less push, but past about 70° it climbs, to nearly three times the linkage's push at 110°. An
-    actuator has to be built for its hardest moment. Strength alone does not keep a robot upright,
-    though.
+    the slider to bend the knees, and the robot stops and stands. With the knee nearly straight, a
+    plain lever would need less push. Past about 70°, though, its push climbs, and at 110° it is
+    nearly three times what the linkage needs. An actuator has to be built for its hardest moment.
+    Strength alone does not keep a robot upright, though.
   </p>
 </section>
 <section class="chapter" data-preset="walk" aria-labelledby="walk-title">
   <p class="chapter-index">03</p>
-  <h2 id="walk-title" data-i18n="sections.walk.title">Walking is a caught fall</h2>
+  <h2 id="walk-title" data-i18n="sections.walk.title">Walking is controlled falling</h2>
   <p data-i18n-html="sections.walk.p1">
     Why does it not fall over? The first famous walking robots were built never to fall. Honda's
     ASIMO kept its knees bent and its feet flat, and a later 52 kg version spent about 16 times as
-    much energy as a person, for its weight, to walk the same distance. You walk the other way: you
+    much energy as a person, weight for weight, to walk the same distance. You walk differently: you
     tip forward into every step and catch yourself, and newer robots are learning to do the same.
   </p>
   <p data-i18n-html="sections.walk.p2">
-    To balance, the robot senses the tilt and turn of its body, a job Tesla compared to the balance
-    organ in your inner ear, and since Gen 2 it feels the force under each <strong>foot</strong>.
+    To balance, the robot senses how its body tilts and turns, a job Tesla compared to the balance
+    organ in your inner ear. Since Gen 2, it also feels the force under each <strong>foot</strong>.
     Two points decide whether it tips. The <strong>centre of mass</strong> is where its weight pulls
     down, as if the whole body were packed into one spot. The <strong>centre of pressure</strong> is
     where the <strong>push of the floor</strong> acts, somewhere under the sole. Stack one right
@@ -286,7 +287,8 @@
   <p data-i18n-html="sections.forearm.p1">
     Why is a hand harder than a leg? A hand has many jobs: Tesla's 2022 hand had to carry a 9 kg
     bag, use tools and pinch small parts. In a patent Tesla published in April 2026, one forearm
-    holds 25 small linear actuators round a rotary one, nearly as many as the whole 2022 body.
+    holds 25 small linear actuators around a single rotary one, nearly as many as the whole 2022
+    body.
   </p>
   <dl class="readouts">
     <div>
@@ -321,20 +323,20 @@
     </div>
   </dl>
   <p data-i18n-html="sections.forearm.p4">
-    The rotary one in the middle, the <strong>wrist roll actuator</strong>, turns the hand like a
-    key in a lock. Just two linear ones tip the wrist, by pushing links on universal joints: push or
-    pull both together and it tips up or down; push one and pull the other, and it tips sideways. At
-    the far end, the <strong>fingertip sensors</strong> feel pressure: Gen 2 had touch sensing in
-    all its fingers. Your fingertip packs about 240 touch sensors into each square centimetre. The
-    roboticist Rodney Brooks argued in 2025 that touch is what robot hands lack most: the videos and
-    recordings they learn from carry almost none.
+    The rotary actuator in the middle, the <strong>wrist roll actuator</strong>, turns the hand like
+    a key in a lock. Just two of the linear ones tip the wrist, by pushing links on universal
+    joints: push or pull both together and it tips up or down; push one and pull the other, and it
+    tips sideways. At the far end, the <strong>fingertip sensors</strong> feel pressure: Gen 2 had
+    touch sensing in all its fingers. Your fingertip packs about 240 touch sensors into each square
+    centimetre. The roboticist Rodney Brooks argued in 2025 that touch is what robot hands lack
+    most: the videos and recordings they learn from carry almost none.
   </p>
   <p data-i18n-html="sections.forearm.p5">
     Here the forearm is open. The cables stay taut while the hand lifts the part and turns it
-    upright, then slacken at the let-go as springs open the fingers; press Cables to hide or show
-    them. This forearm follows the 2026 patent, which Tesla has not shown on a robot, so we fitted
-    it to the Gen 2 body. Motors and cables can move the fingers, but something still has to decide
-    where to put them.
+    upright, then go slack as the hand lets go and springs open the fingers; press Cables to hide or
+    show them. This forearm follows the 2026 patent, which Tesla has not shown on a robot, so we
+    fitted it to the Gen 2 body. Motors and cables can move the fingers, but something still has to
+    decide where to put them.
   </p>
 </section>
 <section class="chapter" data-preset="fit" aria-labelledby="fit-title">
@@ -354,18 +356,18 @@
     </div>
   </dl>
   <p data-i18n-html="sections.fit.p2">
-    In the 2024 cell job, three kinds of reading went in: pictures from plain 2D cameras, the angles
-    of the robot's own joints, and the touch and force sensors in its hand. One network turned them
-    straight into the next moves for the joints, with no separate steps for seeing, planning and
-    moving; Tesla calls this end to end. It ran over and over in real time, so each new picture
-    could correct the last move. It ran on the robot's own computer and drove the whole upper body,
-    while the legs only kept the balance.
+    In the 2024 cell job, three kinds of input went into the network: pictures from plain 2D
+    cameras, the angles of the robot's own joints, and the touch and force sensors in its hand. One
+    network turned them straight into the next moves for the joints, with no separate steps for
+    seeing, planning and moving; Tesla calls this end to end. It ran over and over in real time, so
+    each new picture could correct the last move. It ran on the robot's own computer and drove the
+    whole upper body, while the legs only kept the balance.
   </p>
   <p data-i18n-html="sections.fit.p3">
     Where did it learn? From people. Operators in VR headsets and gloves stood at stations like the
     real one and did the job through robots of the same kind, which copied their moves. Each
     recording paired what the robot saw and felt with what the operator did. Training nudged the
-    network's adjustable numbers, example after example, until it gave the operator's moves for the
+    numbers inside the network, example after example, until it gave the operator's moves for the
     same pictures.
   </p>
   <p data-i18n-html="sections.fit.p4">
@@ -495,12 +497,12 @@
     </div>
   </dl>
   <p data-i18n-html="sections.real.p3">
-    What has only been said? In February 2026 Musk called Optimus “the first Von Neumann machine”,
-    after the mathematician who described machines that build copies of themselves. In December 2026
-    he said that “Optimus robots will help build Optimus robots”. He counts about 10,000 different
-    parts in it. Nobody has shown a humanoid building a whole humanoid on a working line. The
-    closest is Schaeffler, whose subsidiary Ewellix makes roller screws: in October 2026 it said six
-    humanoids at five stations in China put together actuators for other humanoids.
+    And what is still only a promise? In February 2026 Musk called Optimus “the first Von Neumann
+    machine”, after the mathematician who described machines that build copies of themselves. In
+    December 2026 he said that “Optimus robots will help build Optimus robots”. He counts about
+    10,000 different parts in it. Nobody has shown a humanoid building a whole humanoid on a working
+    line. The closest is Schaeffler, whose subsidiary Ewellix makes roller screws: in October 2026
+    it said six humanoids at five stations in China put together actuators for other humanoids.
   </p>
   <dl class="readouts">
     <div>
@@ -536,10 +538,11 @@
     </button>
   </div>
   <p data-i18n-html="sections.real.p5">
-    The chips jump to the knee bend and the light. The new robot's knee bends once under its own
-    actuator, then its head lifts and its <strong>light strip</strong> comes on, while its builder
-    stands beside it. In its open chest sit the <strong>battery pack</strong> and the
-    <strong>computer</strong> that now run it. Every mechanism in this scene has been built by Tesla
-    or drawn in its patents. The scene itself has not happened yet.
+    The two buttons jump to the moment the knee bends and the moment the light comes on. The new
+    robot's knee bends once under its own actuator, then its head lifts and its
+    <strong>light strip</strong> comes on, while its builder stands beside it. In its open chest sit
+    the <strong>battery pack</strong> and the <strong>computer</strong> that now run it. Every
+    mechanism in this scene has been built by Tesla or drawn in its patents. The scene itself has
+    not happened yet.
   </p>
 </section>
