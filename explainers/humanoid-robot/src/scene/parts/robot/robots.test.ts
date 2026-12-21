@@ -41,6 +41,8 @@ function stateAt(share: number, instant: boolean): AssemblyState {
   const pose = restPose();
   const hanging = { ...pose, root: { ...UNFINISHED_ROOT } };
   const reading = {
+    seconds: 0,
+    fit: { fitted: false },
     pose,
     skeleton: forwardKinematics(pose),
     knee: KNEE,

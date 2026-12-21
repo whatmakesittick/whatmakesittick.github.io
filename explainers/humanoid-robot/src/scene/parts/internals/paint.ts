@@ -1,8 +1,9 @@
 import { Color, DoubleSide } from 'three';
-import type { Mesh, MeshStandardMaterial } from 'three';
-import { clamp, lerp } from '@core/math';
-import type { ActuatorDesignId, ActuatorFocus } from '../../../ids';
+import type { IUniform, Mesh, MeshStandardMaterial } from 'three';
+import { clamp, lerp, smoothstep } from '@core/math';
+import type { ActuatorDesignId, ActuatorFocus, RobotReading } from '../../../ids';
 import { familyOf } from '../../../model/actuators';
+import { FIT_KEYS } from '../../../model/phases';
 import { schemeColors } from '../../../theme';
 import { FINISH } from '../../finishes';
 import { materialOf } from '../context';
@@ -23,6 +24,16 @@ const GLOW_FAR_GAIN = 1.6;
 const REVEAL_CURVE = 0.6;
 const REVEAL_DARKEN = 0.3;
 const FOCUS_HALO = 0.6;
+const ASLEEP_DARKEN = 0.5;
+const WAVE_SPAN = 0.4;
+const WAKE_SECONDS = FIT_KEYS.lightOn - FIT_KEYS.flexStart;
+const REACH: Partial<Record<MaterialGroup, number>> = {
+  shoulderActuator: 0.3,
+  hipActuator: 0.35,
+  elbowActuator: 0.55,
+  kneeMotor: 0.7,
+  ankleActuators: 1,
+};
 
 const DARKEN = {
   common: /* glsl */ `uniform float uDarken;
@@ -32,6 +43,8 @@ uniform vec3 uDarkTone;`,
 
 export interface Paint {
   readonly design: ActuatorDesignId;
+  readonly reach: number;
+  readonly darken: IUniform<number>;
   readonly tone: MeshStandardMaterial;
   readonly grey: MeshStandardMaterial;
   readonly glow: Color;
@@ -41,7 +54,16 @@ export interface Palette {
   paint(group: MaterialGroup, design: ActuatorDesignId, cut?: boolean): Paint;
   use<T extends Mesh>(target: T, paint: Paint): T;
   haloLevel(focus: ActuatorFocus): number;
-  apply(focus: ActuatorFocus, shell: number, cameraDistance: number): void;
+  apply(focus: ActuatorFocus, shell: number, cameraDistance: number, wake?: number): void;
+}
+
+export function wakeOf({ fit, seconds }: RobotReading): number {
+  return fit.fitted ? clamp((seconds - FIT_KEYS.flexStart) / WAKE_SECONDS, 0, 1) : 0;
+}
+
+export function waveAt(wake: number, reach: number): number {
+  const start = reach * (1 - WAVE_SPAN);
+  return smoothstep(wake, start, start + WAVE_SPAN);
 }
 
 export function palette(context: PartContext, role: RobotRole): Palette {
@@ -50,11 +72,7 @@ export function palette(context: PartContext, role: RobotRole): Palette {
   const paints = new Map<string, Paint>();
   const greys = new Map<string, MeshStandardMaterial>();
   const users: [Mesh, Paint][] = [];
-  const uniforms = {
-    uDarken: { value: 0 },
-    uDarkTone: { value: new Color(FINISH.satinBlack.color) },
-  };
-  let glow = -1;
+  const uDarkTone = { value: new Color(FINISH.satinBlack.color) };
   let reveal = 0;
   const sided = (cut: boolean) => (cut ? { side: DoubleSide } : {});
   const cached = <T>(map: Map<string, T>, key: string, make: () => T): T => {
@@ -66,9 +84,12 @@ export function palette(context: PartContext, role: RobotRole): Palette {
       return cached(paints, `${group}|${design}|${cut}`, () => {
         const color = new Color(designs[design]).getHex();
         const tone = materialOf(context, group, { ...TONE, ...sided(cut), color });
+        const darken = { value: 0 };
         return {
           design,
-          tone: patchShader(tone, 'humanoid-darken', uniforms, DARKEN),
+          reach: REACH[group] ?? 0,
+          darken,
+          tone: patchShader(tone, 'humanoid-darken', { uDarken: darken, uDarkTone }, DARKEN),
           grey: cached(greys, `${group}|${cut}`, () =>
             materialOf(context, group, { ...FINISH.blastedAluminium, ...sided(cut) }),
           ),
@@ -83,21 +104,23 @@ export function palette(context: PartContext, role: RobotRole): Palette {
     },
     haloLevel(focus) {
       if (walker) return reveal;
-      return focus === 'all' ? 0 : FOCUS_HALO;
+      return focus === 'all' ? 1 : FOCUS_HALO;
     },
-    apply(focus, shell, cameraDistance) {
+    apply(focus, shell, cameraDistance, wake = 0) {
       reveal = walker ? Math.pow(1 - shell, REVEAL_CURVE) : 0;
-      uniforms.uDarken.value = walker ? shell + (1 - shell) * REVEAL_DARKEN : 0;
       const far = clamp((cameraDistance - GLOW_NEAR_M) / (GLOW_FAR_M - GLOW_NEAR_M), 0, 1);
       const gain = GLOW_GAIN * lerp(1, GLOW_FAR_GAIN, far);
       users.forEach(([target, paint]) => {
         const lit = focus === 'all' || familyOf(paint.design) === focus;
         target.material = lit ? paint.tone : paint.grey;
       });
-      const level = focus === 'all' ? reveal * gain : gain;
-      if (level === glow) return;
-      glow = level;
-      paints.forEach((paint) => paint.tone.emissive.copy(paint.glow).multiplyScalar(level));
+      paints.forEach((paint) => {
+        const share = walker ? reveal : waveAt(wake, paint.reach);
+        paint.darken.value = walker
+          ? shell + (1 - shell) * REVEAL_DARKEN
+          : lerp(ASLEEP_DARKEN, 0, share);
+        paint.tone.emissive.copy(paint.glow).multiplyScalar(focus === 'all' ? share * gain : gain);
+      });
     },
   };
 }

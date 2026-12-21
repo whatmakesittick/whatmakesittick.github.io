@@ -1,8 +1,9 @@
-import { MeshPhysicalMaterial, MeshStandardMaterial } from 'three';
+import { AdditiveBlending, MeshPhysicalMaterial, MeshStandardMaterial } from 'three';
 import type { IUniform, Material, MeshPhysicalMaterialParameters } from 'three';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
 import { chainShaderPatch } from '@core/scene/shaderPatch';
 import { materialOf, owned } from '../context';
+import { STRIP_EDGE } from './head';
 import { INNER_ATTRIBUTE } from './loft';
 import type { MaterialGroup, PartContext } from '../context';
 
@@ -22,6 +23,10 @@ const WHITE_LIFT = { dark: 5, light: 1.4 } as const;
 const NEAR_DISCARD = /* glsl */ `
 float shellDither = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
 if (shellDither < 1.0 - smoothstep(0.12, 0.28, length(vViewPosition))) discard;
+`;
+
+const STRIP_GLOW = /* glsl */ `
+totalEmissiveRadiance *= uStripLight * (1.0 - smoothstep(0.07, 0.14, vStripEdge) + 0.5 * pow(1.0 - vStripEdge, 3.0));
 `;
 
 const GHOST_BLEND = /* glsl */ `
@@ -149,16 +154,28 @@ export type ShellMaterials = ReturnType<typeof shellMaterials>;
 export function stripLight(context: PartContext): StripLight {
   const level = { value: 1 };
   const material = new MeshStandardMaterial({
-    color: '#0a0c0e',
-    roughness: 0.2,
-    metalness: 0,
+    color: 0,
     emissive: '#3fe6ff',
-    emissiveIntensity: 2.4,
+    emissiveIntensity: 4,
+    transparent: true,
+    blending: AdditiveBlending,
+    depthWrite: false,
   });
   owned(context, 'lightStrip', material);
-  patched(material, 'strip-light', { uStripLight: level }, [
-    ['#include <common>', 'uniform float uStripLight;'],
-    ['#include <emissivemap_fragment>', 'totalEmissiveRadiance *= uStripLight;'],
-  ]);
+  const edge = 'varying float vStripEdge;';
+  patched(
+    material,
+    'strip-light',
+    { uStripLight: level },
+    [
+      ['#include <common>', `uniform float uStripLight;\n${edge}`],
+      ['#include <emissivemap_fragment>', STRIP_GLOW],
+      ['#include <opaque_fragment>', 'gl_FragColor = vec4(totalEmissiveRadiance, 1.0);'],
+    ],
+    [
+      ['#include <common>', `attribute float ${STRIP_EDGE};\n${edge}`],
+      ['#include <begin_vertex>', `vStripEdge = ${STRIP_EDGE};`],
+    ],
+  );
   return { level, material: dissolveNear(material) };
 }

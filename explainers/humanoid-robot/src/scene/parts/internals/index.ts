@@ -24,7 +24,7 @@ import { haloEntries } from './haloEntries';
 import { anchorAt, mountKnee } from './knee';
 import { sharedKneeShapes } from './kneeShapes';
 import { LINEAR_SETS, mountLinear } from './linear';
-import { palette } from './paint';
+import { palette, wakeOf, waveAt } from './paint';
 
 const FRAME_FINISH = { roughness: 0.36, envMapIntensity: 0.7 } as const;
 const CUT_SEGMENT = 'rightThigh';
@@ -152,6 +152,7 @@ export const buildInternals: BuildRobotModule = function* (context): Generator<v
       let distance = 3;
       let focus: ActuatorFocus = 'all';
       let shell = 0;
+      let wake = 0;
       let ready = false;
       return {
         labels,
@@ -164,15 +165,24 @@ export const buildInternals: BuildRobotModule = function* (context): Generator<v
           );
           focus = state.focus ?? 'all';
           shell = robot.shell;
+          wake = wakeOf(state.reading);
           ready = true;
-          paints.apply(focus, shell, distance);
-          halo.set(robot.skeleton, focus, paints.haloLevel(focus), sectioned ? rightKneeHalo : -1);
+          paints.apply(focus, shell, distance, wake);
+          const wave =
+            walker || focus !== 'all' ? undefined : (reach: number) => waveAt(wake, reach);
+          halo.set(
+            robot.skeleton,
+            focus,
+            paints.haloLevel(focus),
+            sectioned ? rightKneeHalo : -1,
+            wave,
+          );
         },
         update(_delta, cameraDistance) {
           if (Math.abs(cameraDistance - distance) < 0.01 || !ready) return false;
           distance = cameraDistance;
           halos.scale(distance);
-          paints.apply(focus, shell, distance);
+          paints.apply(focus, shell, distance, wake);
           return false;
         },
       };

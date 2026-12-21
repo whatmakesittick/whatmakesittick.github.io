@@ -1,12 +1,13 @@
 import { CylinderGeometry } from 'three';
 import type { Object3D } from 'three';
-import { clamp } from '@core/math';
+import { clamp, lerp } from '@core/math';
 import { anchorAt } from '@core/scene/parts';
 import type { BufferGeometry } from 'three';
 import type { Steps } from '@core/scene/pacing';
 import type { AssemblyState } from '../../../ids';
 import { schemeColors } from '../../../theme';
 import type { PartContext } from '../context';
+import { wakeOf, waveAt } from '../internals/paint';
 import type { BuildRobotModule, FigureMount, ModuleInstance, RobotModule } from '../robot/kit';
 import type { BodyLabelId } from '../types';
 import type { ArmShared } from './arm';
@@ -22,6 +23,8 @@ const INFLATE_PER_METRE = 0.0016;
 const INFLATE_MAX = 0.004;
 const GLOW_MIN = 0.25;
 const HOLD_SHARE = 1.4;
+const FOREARM_REACH = 0.85;
+const ASLEEP_TONE = 0.5;
 
 function glowStrength(state: AssemblyState): number {
   const { holding, squeeze, need } = state.reading.grip;
@@ -61,8 +64,9 @@ function mountHands(context: PartContext, shared: Shared, figure: FigureMount): 
     ]),
     setState(state, robot) {
       const reveal = state.view.cables ? 1 : 1 - robot.shell;
+      const wake = waveAt(wakeOf(state.reading), FOREARM_REACH);
       Object.values(tones).forEach((tone) =>
-        tone.setReveal(walker ? reveal : 1, walker ? reveal : 0),
+        walker ? tone.setReveal(reveal, reveal) : tone.setReveal(lerp(ASLEEP_TONE, 1, wake), wake),
       );
       right.setState(state, robot);
       left.setState(state, robot);

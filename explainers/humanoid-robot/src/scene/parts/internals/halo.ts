@@ -29,6 +29,7 @@ const GAIN_FAR = 1.1;
 const NEAR_M = 1;
 const FAR_M = 5.5;
 const SATURATE = 1.6;
+const REACH_M = 1;
 
 const VERTEX = /* glsl */ `uniform float uSpread;
 varying vec3 vTint;
@@ -62,7 +63,13 @@ export interface HaloEntry {
 
 export interface HaloField {
   readonly mesh: InstancedMesh;
-  set(skeleton: SkeletonTransforms, focus: ActuatorFocus, level: number, skip: number): void;
+  set(
+    skeleton: SkeletonTransforms,
+    focus: ActuatorFocus,
+    level: number,
+    skip: number,
+    wave?: (reach: number) => number,
+  ): void;
 }
 
 export interface Halos {
@@ -81,6 +88,7 @@ const matrix = new Matrix4();
 const tint = new Color();
 const turn = new Quaternion();
 const spot = new Vector3();
+const chest = new Vector3();
 const ONE = new Vector3(1, 1, 1);
 
 export function createHalos(context: PartContext): Halos {
@@ -109,14 +117,17 @@ export function createHalos(context: PartContext): Halos {
       entries.forEach((_, i) => mesh.setColorAt(i, tint.setRGB(0, 0, 0)));
       return {
         mesh,
-        set(skeleton, focus, level, skip) {
+        set(skeleton, focus, level, skip, wave) {
           mesh.visible = level > 0;
           if (!mesh.visible) return;
+          chest.set(...skeleton.chest.position);
           entries.forEach((entry, i) => {
             const shown = entry.place(skeleton, matrix) && i !== skip;
             const lit = shown && (focus === 'all' || familyOf(entry.design) === focus);
+            const reach = spot.setFromMatrixPosition(matrix).distanceTo(chest) / REACH_M;
+            const share = lit ? level * (wave?.(Math.min(1, reach)) ?? 1) : 0;
             mesh.setMatrixAt(i, matrix);
-            mesh.setColorAt(i, tint.copy(tones[i]).multiplyScalar(lit ? level : 0));
+            mesh.setColorAt(i, tint.copy(tones[i]).multiplyScalar(share));
           });
           mesh.instanceMatrix.needsUpdate = true;
           mesh.instanceColor!.needsUpdate = true;

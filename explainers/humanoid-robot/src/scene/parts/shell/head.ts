@@ -23,8 +23,8 @@ const FACE_POWER = 2.6;
 const VISOR_LIFT = 0.0022;
 const VISOR_RINGS = 18;
 const STRIP_LIFT = 0.0032;
-const STRIP_INNER = 0.962;
-const STRIP_OUTER = 0.994;
+const STRIP_CENTRE = 0.978;
+const STRIP_HALO = 0.16;
 const STRIP_FROM = -Math.PI - 0.55;
 const STRIP_TO = 0.55;
 const STRIP_TAPER = 0.18;
@@ -54,17 +54,24 @@ function faceAt(rho: number, phi: number): [number, number] {
   ];
 }
 
+export const STRIP_EDGE = 'stripEdge';
+
 function grid(
   columns: number,
   rows: number,
   wrap: boolean,
   at: (u: number, v: number) => Point3,
+  edge?: (v: number) => number,
 ): BufferGeometry {
   const positions: number[] = [];
+  const edges: number[] = [];
   const indices: number[] = [];
   const cols = wrap ? columns : columns + 1;
   for (let c = 0; c < cols; c += 1) {
-    for (let r = 0; r <= rows; r += 1) positions.push(...at(c / columns, r / rows));
+    for (let r = 0; r <= rows; r += 1) {
+      positions.push(...at(c / columns, r / rows));
+      edges.push(edge?.(r / rows) ?? 0);
+    }
   }
   const n = rows + 1;
   for (let c = 0; c < (wrap ? cols : cols - 1); c += 1) {
@@ -77,6 +84,7 @@ function grid(
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
+  if (edge) geometry.setAttribute(STRIP_EDGE, new Float32BufferAttribute(edges, 1));
   geometry.setIndex(indices);
   return finish(geometry);
 }
@@ -94,16 +102,22 @@ export function visorGeometry(): BufferGeometry {
 }
 
 export function stripGeometry(): BufferGeometry {
-  return grid(120, 1, false, (u, v) => {
-    const phi = STRIP_FROM + (STRIP_TO - STRIP_FROM) * u;
-    const width = (STRIP_OUTER - STRIP_INNER) * Math.min(1, Math.min(u, 1 - u) / STRIP_TAPER);
-    const [angle, y] = faceAt(STRIP_OUTER - width * (1 - v), phi);
-    return headPoint(angle, y, STRIP_LIFT);
-  });
+  return grid(
+    120,
+    2,
+    false,
+    (u, v) => {
+      const phi = STRIP_FROM + (STRIP_TO - STRIP_FROM) * u;
+      const width = STRIP_HALO * Math.min(1, Math.min(u, 1 - u) / STRIP_TAPER);
+      const [angle, y] = faceAt(STRIP_CENTRE + width * (2 * v - 1), phi);
+      return headPoint(angle, y, STRIP_LIFT);
+    },
+    (v) => Math.abs(2 * v - 1),
+  );
 }
 
 export function stripAnchor(): Point3 {
-  const [angle, y] = faceAt(STRIP_OUTER, Math.PI);
+  const [angle, y] = faceAt(STRIP_CENTRE, Math.PI);
   return headPoint(angle, y, STRIP_LIFT);
 }
 
