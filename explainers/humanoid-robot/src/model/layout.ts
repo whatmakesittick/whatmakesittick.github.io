@@ -83,7 +83,7 @@ export const FIXTURE: Fixture = {
   hoistSize: [0.28, 0.2, 0.22],
   cradleTopY: PELVIS_HEIGHT_M + UNFINISHED_LIFT_M - CRADLE_BELOW_PELVIS_M,
   plateWidth: 1.4,
-  plateDepth: 0.9,
+  plateDepth: 0.46,
   plateThickness: 0.03,
 };
 
