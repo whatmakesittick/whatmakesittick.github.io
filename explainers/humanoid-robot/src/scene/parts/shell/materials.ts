@@ -1,6 +1,7 @@
 import { AdditiveBlending, MeshPhysicalMaterial, MeshStandardMaterial } from 'three';
 import type { IUniform, Material, MeshPhysicalMaterialParameters } from 'three';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import type { Scheme } from '@core/theme';
 import { chainShaderPatch } from '@core/scene/shaderPatch';
 import { materialOf, owned } from '../context';
 import { STRIP_EDGE } from './head';
@@ -84,7 +85,8 @@ function dissolveNear<M extends Material>(material: M): M {
   ]);
 }
 
-function lifted<M extends Material>(material: M, lift: number): M {
+export function lifted<M extends Material>(material: M, scheme: Scheme): M {
+  const lift = WHITE_LIFT[scheme];
   return patched(material, `shell-lift${lift}`, {}, [
     ['#include <lights_fragment_maps>', `iblIrradiance *= ${lift.toFixed(2)};`],
   ]);
@@ -127,8 +129,7 @@ export function shellMaterials(context: PartContext) {
   const fade = shellFade();
   const physical = (group: MaterialGroup, finish: MeshPhysicalMaterialParameters) =>
     owned(context, group, new MeshPhysicalMaterial({ ...finish }));
-  const white = (group: MaterialGroup) =>
-    fade.add(lifted(physical(group, WHITE), WHITE_LIFT[context.scheme]));
+  const white = (group: MaterialGroup) => fade.add(lifted(physical(group, WHITE), context.scheme));
   const standard = (group: MaterialGroup, finish: typeof METAL) =>
     dissolveNear(materialOf(context, group, finish));
   return {

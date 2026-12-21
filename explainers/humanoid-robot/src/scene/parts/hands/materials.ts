@@ -7,6 +7,7 @@ import { schemeColors } from '../../../theme';
 import { FINISH } from '../../finishes';
 import type { MaterialGroup, PartContext } from '../context';
 import { materialOf, owned } from '../context';
+import { lifted } from '../shell/materials';
 
 export interface HandMaterials {
   readonly frame: Material;
@@ -132,7 +133,10 @@ function fadeMaterial(
   group: MaterialGroup,
   parameters: MeshStandardMaterialParameters,
 ): FadeMaterial {
-  const material = owned(context, group, new MeshStandardMaterial(parameters));
+  const material = lifted(
+    owned(context, group, new MeshStandardMaterial(parameters)),
+    context.scheme,
+  );
   return {
     material,
     visibleAt(share) {
