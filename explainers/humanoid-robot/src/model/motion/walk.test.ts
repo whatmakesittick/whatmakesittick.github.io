@@ -43,8 +43,11 @@ const LIMITS = {
   speed: [0.52, 0.62],
   leadBehindGen2M: -0.02,
   leadAheadGen2M: 0.1,
-  leadFlatM: 0.06,
+  leadFlatM: 0.01,
   loadShare: 0.005,
+  liftedShare: 1e-9,
+  idleShare: 0.01,
+  idleSeconds: 0.07,
 };
 const MID_SWING = [0.4, 0.6];
 const LEG_JOINT = /Hip|Knee|Ankle|Toe|torso/;
@@ -118,16 +121,31 @@ interface PageLead {
   readonly flat: Worst;
   readonly behind: Worst;
   readonly ahead: Worst;
+  readonly lifted: Worst;
+  readonly idle: Worst;
 }
 
 function pageReadings(fit: FitId, gait: GaitId): PageLead {
   const flat = worst(0);
   const behind = worst(-Infinity);
   const ahead = worst(Infinity);
+  const lifted = worst(0);
+  const idle = worst(0);
+  const idleSince: Record<Side, number | null> = { right: null, left: null };
   const steps = new Map<number, { low: number; high: number }>();
   Array.from({ length: Math.round(CYCLE_SECONDS / STEP) + 1 }, (_, i) => i * STEP).forEach((at) => {
     const { balance } = robotAt(at, { fit, gait, kneeBend: null, grip: 'right' });
     const where = `${at.toFixed(2)} s`;
+    if (!balance.rightDown) above(lifted, 1 - balance.leftShare, `right ${where}`);
+    if (!balance.leftDown) above(lifted, balance.leftShare, `left ${where}`);
+    SIDE_IDS.forEach((side) => {
+      const down = side === 'right' ? balance.rightDown : balance.leftDown;
+      const share = side === 'right' ? 1 - balance.leftShare : balance.leftShare;
+      if (!down || share >= LIMITS.idleShare) idleSince[side] = null;
+      else idleSince[side] ??= at;
+      const since = idleSince[side];
+      if (since !== null) above(idle, at - since, `${side} ${where}`);
+    });
     if (at > FIT_KEYS.settleStart) return;
     above(flat, Math.abs(balance.lead), where);
     const step = Math.min(Math.floor(at / STEP_SECONDS), STEP_COUNT - 1);
@@ -141,7 +159,7 @@ function pageReadings(fit: FitId, gait: GaitId): PageLead {
     above(behind, low, `step ${step}`);
     below(ahead, high, `step ${step}`);
   });
-  return { flat, behind, ahead };
+  return { flat, behind, ahead, lifted, idle };
 }
 
 function walking(frame: Frame): boolean {
@@ -268,6 +286,8 @@ function table(): string {
       : [
           `| page lead off the pressure point, 0 to 9.8 s, ${fit} | ${LIMITS.leadFlatM * 100} cm | ${(r.flat.value * 100).toFixed(1)} cm | ${r.flat.where} |`,
         ]),
+    `| weight share on a lifted foot, ${fit} ${gait} | 0 | ${r.lifted.value.toFixed(3)} | ${r.lifted.where || 'none'} |`,
+    `| foot down with under 1 % of the weight, ${fit} ${gait} | ${LIMITS.idleSeconds} s | ${r.idle.value.toFixed(2)} s | ${r.idle.where || 'none'} |`,
     `| right share rise with the part, ${fit} ${gait} | ${LIMITS.loadShare * 100} pp | ${(r.load.value * 100).toFixed(2)} pp | ${r.load.where} |`,
   ]);
   return ['| probe | limit | worst | where |', '| --- | --- | --- | --- |', ...rows].join('\n');
@@ -306,6 +326,10 @@ describe('walk probes', () => {
       it('keeps the flat pressure point under the centre of mass through the walk', () => {
         if (gait !== 'flat') return;
         expect(r.flat.value).toBeLessThanOrEqual(LIMITS.leadFlatM);
+      });
+      it('lifts a foot only once its weight has moved to the other, and not long after', () => {
+        expect(r.lifted.value).toBeLessThanOrEqual(LIMITS.liftedShare);
+        expect(r.idle.value).toBeLessThanOrEqual(LIMITS.idleSeconds);
       });
       it('puts more weight on the right foot with the part held', () => {
         expect(r.load.value).toBeGreaterThanOrEqual(LIMITS.loadShare);

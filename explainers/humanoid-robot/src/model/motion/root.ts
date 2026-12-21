@@ -3,6 +3,7 @@ import type { Key } from '@core/rig/curve';
 import { SIDE_IDS } from '../../ids';
 import type { GaitId, Point, RootTransform } from '../../ids';
 import { ANKLE_HEIGHT, FOOTFALLS, STANCE_HALF_WIDTH } from '../layout';
+import { STEP_BACK_TRANSFERS } from '../balance';
 import { CROUCH_KNEE_DEG, FIT_KEYS } from '../phases';
 import { LAST_STRIKE_SECONDS, footPhaseAt, stanceFoot } from './feet';
 import { easedKeys } from './keys';
@@ -17,6 +18,7 @@ const STEP_BACK_KNEE_RAD = toRadians(38);
 const STAND_KNEE_RAD = toRadians(15);
 const WEIGHT_SHIFT_M = 0.05;
 const BACK_SHIFT = { start: 0.4, early: 0.02, over: 0.6, late: 0.03, settle: 0.1, rest: 0.03 };
+const SHIFT_SECONDS = { offRight: 0.5, ontoRight: 0.3, ontoBoth: 0.3 } as const;
 const BALANCE = { reach: 0.004, height: 0.003, reachPeriod: 2.2, heightPeriod: 3.1, fade: 0.6 };
 const STATION_Z = FOOTFALLS[FOOTFALLS.length - 3].ankle[2];
 const BACK_Z = FOOTFALLS[FOOTFALLS.length - 1].ankle[2];
@@ -33,14 +35,16 @@ function heightFor(kneeRad: number, behind = 0): number {
 export const CROUCH_HEIGHT_M = heightFor(toRadians(CROUCH_KNEE_DEG), CROUCH_BACK_M);
 export const STAND_HEIGHT_M = heightFor(STAND_KNEE_RAD);
 
+const { offRight, ontoRight, ontoBoth } = STEP_BACK_TRANSFERS;
+
 const X_KEYS: readonly Key<number>[] = [
   [FIT_KEYS.settleStart, 0],
-  [FIT_KEYS.withdrawn + 0.3, 0],
-  [FIT_KEYS.backStepRight - 0.4, WEIGHT_SHIFT_M],
-  [FIT_KEYS.backStepRight - 0.15, WEIGHT_SHIFT_M],
-  [FIT_KEYS.backStepLeft - 0.35, -WEIGHT_SHIFT_M],
-  [FIT_KEYS.backStepLeft - 0.1, -WEIGHT_SHIFT_M],
-  [FIT_KEYS.stood, 0],
+  [offRight.end - SHIFT_SECONDS.offRight, 0],
+  [offRight.end, WEIGHT_SHIFT_M],
+  [ontoRight.end - SHIFT_SECONDS.ontoRight, WEIGHT_SHIFT_M],
+  [ontoRight.end, -WEIGHT_SHIFT_M],
+  [ontoBoth.start, -WEIGHT_SHIFT_M],
+  [ontoBoth.start + SHIFT_SECONDS.ontoBoth, 0],
 ];
 
 const Z_KEYS: readonly Key<number>[] = [

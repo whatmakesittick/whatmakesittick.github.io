@@ -3,6 +3,7 @@ import { SIDE_IDS } from '../../ids';
 import type { GaitId, Side } from '../../ids';
 import { FOOTFALLS } from '../layout';
 import type { Footfall } from '../layout';
+import { STEP_BACK_TRANSFERS } from '../balance';
 import { CLOSING_STEP, HEEL_STRIKES } from '../phases';
 import { STANCE_SHARE, STRIDE_SECONDS, strideShare } from './gaitCurve';
 import { stanceFootPitch } from './gait';
@@ -15,7 +16,10 @@ export const SWING_LIFT_M = 0.05;
 
 const TOE_RELAX_SHARE = 0.5;
 const PITCH_SETTLE = { from: 0.1, to: 0.7 } as const;
-const BACK_SWING_SECONDS: Readonly<Record<Side, number>> = { right: 0.4, left: 0.45 };
+const BACK_STEP_LIFTS: Readonly<Record<Side, number>> = {
+  right: STEP_BACK_TRANSFERS.offRight.end,
+  left: STEP_BACK_TRANSFERS.ontoRight.end,
+};
 
 interface Step extends Footfall {
   readonly lifts: number;
@@ -56,7 +60,9 @@ function stepsOf(side: Side): readonly Step[] {
       walking: footfall.lands <= LAST_STRIKE_SECONDS,
       lifts: rolls
         ? footfall.lands + STANCE_SHARE * STRIDE_SECONDS
-        : (footfalls[i + 1]?.lands ?? Infinity) - BACK_SWING_SECONDS[side],
+        : footfalls[i + 1]
+          ? BACK_STEP_LIFTS[side]
+          : Infinity,
     };
   });
 }

@@ -11,7 +11,7 @@ import { ankleRoomPitch, reachingFoot } from './roll';
 import { rootAt } from './root';
 
 const SWING_LIFT_M: Readonly<Record<GaitId, number>> = { gen2: 0.04, flat: 0.06 };
-const SWING_CLEARANCE = { lift: 0.03, toeUp: toRadians(12) } as const;
+const SWING_CLEARANCE = { lift: 0.045, toeUp: toRadians(12) } as const;
 const RATE_SECONDS = 0.01;
 const VELOCITY_FADE_SHARE = 0.35;
 const ARC_RISE_SHARE = 0.3;
@@ -81,7 +81,7 @@ function dataSwing(side: Side, phase: Swinging, seconds: number): FootPose {
   const arc = Math.sin(Math.PI * progress) * smoothstep(progress, 0, ARC_RISE_SHARE);
   return {
     ankle: [from.ankle[0], now[1] + fix(1) + SWING_CLEARANCE.lift * arc, now[2] + fix(2)],
-    pitch: pitchOf(seconds) + pitchFix + SWING_CLEARANCE.toeUp * arc,
+    pitch: pitchOf(seconds) + pitchFix + SWING_CLEARANCE.toeUp * Math.sin(Math.PI * progress) ** 2,
     toe: relaxedToe(lift, progress),
   };
 }

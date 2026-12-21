@@ -5,6 +5,7 @@ import { FOOTFALLS } from './layout';
 import type { Footfall } from './layout';
 import { CLOSING_STEP, FIT_KEYS, STEP_SECONDS } from './phases';
 import { BODY_MASS_KG, GRAVITY } from './scale';
+import { DOUBLE_SUPPORT_SECONDS } from './motion/gaitCurve';
 import { FOOT, SEGMENT_ENDS, localToWorld } from './skeleton';
 
 type SidedSegment = 'UpperArm' | 'Forearm' | 'Hand' | 'Thigh' | 'Shin' | 'Foot' | 'Toe';
@@ -71,8 +72,7 @@ export const SEGMENT_MASS_KG: Readonly<Partial<Record<SegmentId, number>>> = Obj
 
 export const FOOT_DOWN_M = 0.003;
 export const MID_FOOT = 0.5;
-export const MIN_DOUBLE_SUPPORT_SHARE = 0.2;
-export const TRANSFER_SECONDS = MIN_DOUBLE_SUPPORT_SHARE * STEP_SECONDS;
+export const TRANSFER_SECONDS = DOUBLE_SUPPORT_SECONDS;
 
 function transferFrom(start: number): TransferWindow {
   return { start, end: start + TRANSFER_SECONDS };
