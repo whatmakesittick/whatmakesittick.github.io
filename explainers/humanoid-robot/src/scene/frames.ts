@@ -26,7 +26,8 @@ const BODY_MARGIN_M = 0.12;
 const LIMB_MARGIN_M = 0.06;
 const BAY_MARGIN_M = 0.08;
 const AWAKENING_MARGIN_M = 0.1;
-const KNEE_REGION_SIZE: Point = [0.4, 0.6, 0.4];
+const KNEE_REGION_SIZE: Point = [0.28, 0.42, 0.28];
+const KNEE_REGION_ABOVE_KNEE: Point = [0, -0.22, -0.04];
 const HELD_PLACES: ReadonlySet<FitReading['place']> = new Set(['hand', 'path']);
 const HALF = 0.5;
 
@@ -103,9 +104,7 @@ function fixturePoints(): Point[] {
 }
 
 function kneeRegion(skeleton: SkeletonTransforms): Box3 {
-  const knee = skeleton.rightShin.position;
-  const grasp = localToWorld(skeleton.rightHand, GRASP_POINT.right);
-  const centre = new Vector3(...midpoint(knee, grasp));
+  const centre = new Vector3(...localToWorld(skeleton.rightThigh, KNEE_REGION_ABOVE_KNEE));
   return new Box3().setFromCenterAndSize(centre, new Vector3(...KNEE_REGION_SIZE));
 }
 

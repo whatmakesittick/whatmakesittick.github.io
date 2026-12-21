@@ -10,7 +10,7 @@ import { forwardKinematics } from '../model/skeleton';
 import { unfinishedPoseAt } from '../model/unfinished';
 import { anchorFrames, regionBox } from './frames';
 
-const KNEE_REGION_HEIGHT_M = 0.6;
+const KNEE_REGION_HEIGHT_M = 0.42;
 
 function reading(seconds: number): RobotReading {
   const choices = { fit: 'clean' as const, gait: 'gen2' as const, kneeBend: null };
@@ -33,7 +33,7 @@ describe('frames', () => {
     expect(frames.feet.position[1]).toBe(0);
   });
 
-  it('gives every region some room and the knee region 0.6 m of height', () => {
+  it('gives every region some room and the knee region 0.42 m of height', () => {
     const at = reading(FIT_KEYS.crouched);
     REGION_IDS.forEach((id) => expect(regionBox(id, at).isEmpty()).toBe(false));
     const knee = regionBox('rightKnee', at).getSize(new Vector3());
