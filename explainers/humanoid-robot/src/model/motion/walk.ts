@@ -36,7 +36,7 @@ const SWAY_CENTRE_SHARE = STANCE_SHARE / 2;
 export const FLAT_KNEE_RAD = toRadians(56);
 const FLAT_DIP_M = 0.03;
 const FLAT_ACROSS_M = STANCE_HALF_WIDTH - HIP_HALF_SPAN_M;
-const FLAT_SLOWING = 0.85;
+const FLAT_SLOWING = 0.7;
 export const FLAT_SLOW_SECONDS =
   DOUBLE_SUPPORT_SECONDS + (STEP_SECONDS - DOUBLE_SUPPORT_SECONDS) / 2;
 const FLAT_Z_OFFSET_M = -0.05;
@@ -154,7 +154,7 @@ function flatZ(seconds: number): number {
 const FLAT_TOP_M = ANKLE_HEIGHT + Math.sqrt(kneeSpan(FLAT_KNEE_RAD) ** 2 - FLAT_ACROSS_M ** 2);
 
 function flatHeight(seconds: number): number {
-  const turn = (FULL_TURN * (seconds - DOUBLE_SUPPORT_SECONDS / 2)) / STEP_SECONDS;
+  const turn = (FULL_TURN * (seconds - DOUBLE_SUPPORT_SECONDS)) / STEP_SECONDS;
   return FLAT_TOP_M - (FLAT_DIP_M * (1 + Math.cos(turn))) / 2;
 }
 

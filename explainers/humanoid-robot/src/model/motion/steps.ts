@@ -1,5 +1,5 @@
 import { Vector3 } from 'three';
-import { toRadians } from '@core/math';
+import { clamp, smoothstep, toRadians } from '@core/math';
 import type { GaitId, Point, RootTransform, Side } from '../../ids';
 import { CLOSING_STEP } from '../phases';
 import { footPhaseAt, relaxedToe, stanceFoot } from './feet';
@@ -10,6 +10,7 @@ import type { FootPose } from './legs';
 import { hipInWorld } from './legs';
 import { ankleRoomPitch, reachingFoot } from './roll';
 import { rootAt } from './root';
+import { LEG_REACH_M, SHIN_M, THIGH_M } from './limbs';
 
 type Track = readonly [y: number, z: number, pitch: number];
 type Sample = (at: number) => Track;
@@ -23,13 +24,15 @@ interface SwingStyle {
 const STRIKE_SPEED: Track = [-0.1, 0, 0];
 const PLANNED_SWINGS: Readonly<Record<GaitId, SwingStyle>> = {
   gen2: { lift: 0.04, toeUp: 0, strike: STRIKE_SPEED },
-  flat: { lift: 0.06, toeUp: 0, strike: STRIKE_SPEED },
+  flat: { lift: 0.035, toeUp: 0, strike: STRIKE_SPEED },
 };
 const DATA_SWING: SwingStyle = { lift: 0.045, toeUp: toRadians(12), strike: STRIKE_SPEED };
 const CLOSING_SWINGS: Readonly<Record<GaitId, SwingStyle>> = {
   gen2: { lift: 0.02, toeUp: toRadians(25), strike: [-0.05, 0.45, 0] },
   flat: { lift: 0.045, toeUp: 0, strike: STRIKE_SPEED },
 };
+const FLAT_EARLY_LIFT = 0.8;
+const IK_ROUNDS = 24;
 const RATE_SECONDS = 0.01;
 
 interface End {
@@ -96,9 +99,47 @@ function quintic(s: number, span: number, from: End, to: End, k: number): number
   );
 }
 
+function kneeAhead(hipPoint: Point, y: number, z: number): number {
+  const down = hipPoint[1] - y;
+  const ahead = z - hipPoint[2];
+  const span = Math.min(Math.hypot(down, ahead), LEG_REACH_M);
+  const cosine = (THIGH_M ** 2 + span ** 2 - SHIN_M ** 2) / (2 * THIGH_M * span);
+  return (
+    hipPoint[2] + THIGH_M * Math.sin(Math.atan2(ahead, down) + Math.acos(clamp(cosine, -1, 1)))
+  );
+}
+
+function ankleUnderKnee(hipPoint: Point, y: number, knee: number): number {
+  const down = hipPoint[1] - y;
+  const reach = Math.sqrt(Math.max(LEG_REACH_M ** 2 - down ** 2, 0));
+  let low = hipPoint[2] - reach;
+  let high = hipPoint[2] + reach;
+  for (let round = 0; round < IK_ROUNDS; round += 1) {
+    const middle = (low + high) / 2;
+    if (kneeAhead(hipPoint, y, middle) < knee) low = middle;
+    else high = middle;
+  }
+  return (low + high) / 2;
+}
+
 function swingStyle(gait: GaitId, to: Swinging['to']): SwingStyle {
   if (to.lands === CLOSING_STEP.lands) return CLOSING_SWINGS[gait];
   return gait === 'gen2' && to.walking ? DATA_SWING : PLANNED_SWINGS[gait];
+}
+
+function kneeLedZ(side: Side, phase: Swinging, seconds: number, y: number): number {
+  const { from, to, progress } = phase;
+  const kneeOf =
+    (step: typeof from): Sample =>
+    (at) => {
+      const root = rootAt(at, 'flat');
+      const foot = plantedFoot(side, step, at, 'flat', root);
+      return [0, kneeAhead(hipAt(side, root), foot.ankle[1], foot.ankle[2]), 0];
+    };
+  const start = endOf(kneeOf(from), from.lifts, -RATE_SECONDS);
+  const end = endOf(kneeOf(to), to.lands, RATE_SECONDS);
+  const knee = cubic(progress, to.lands - from.lifts, start, end, 1);
+  return ankleUnderKnee(hipAt(side, rootAt(seconds, 'flat')), y, knee);
 }
 
 function swingFoot(side: Side, phase: Swinging, seconds: number, gait: GaitId): FootPose {
@@ -119,10 +160,17 @@ function swingFoot(side: Side, phase: Swinging, seconds: number, gait: GaitId): 
   const now = base(seconds);
   const blend = onData ? quintic : cubic;
   const track = (k: number) => now[k] + blend(progress, span, start, end, k);
-  const bump = Math.sin(Math.PI * progress) ** 2;
+  const early = gait === 'flat' && to.walking ? FLAT_EARLY_LIFT : 1;
+  const bump = Math.sin(Math.PI * progress ** early) ** 2;
   const liftToe = plantedFoot(side, from, from.lifts, gait, rootAt(from.lifts, gait));
+  const y = track(0) + style.lift * bump;
+  const planned = track(1);
+  const z =
+    gait === 'flat'
+      ? planned + (kneeLedZ(side, phase, seconds, y) - planned) * (1 - smoothstep(progress))
+      : planned;
   return {
-    ankle: [from.ankle[0], track(0) + style.lift * bump, track(1)],
+    ankle: [from.ankle[0], y, z],
     pitch: track(2) + style.toeUp * bump,
     toe: relaxedToe(liftToe, progress),
   };
