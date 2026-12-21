@@ -1,6 +1,8 @@
+import { smoothstep } from '@core/math';
 import { activeScheme } from '@core/theme';
 import type { Scheme } from '@core/theme';
 import type { AssemblyState, CameraView, LabelSet, RobotReading, ShellState } from '../ids';
+import { FIT_KEYS } from '../model/phases';
 import { shellRevealAt } from '../model/reveal';
 import { robotAt } from '../model/robot';
 import type { HumanoidRobotState } from './store';
@@ -47,8 +49,12 @@ export function sectionOf(camera: CameraView): boolean {
   return camera === SECTION_VIEW;
 }
 
+function revealedShell(phase: number): number {
+  return Math.max(shellRevealAt(phase), smoothstep(phase, FIT_KEYS.settleStart, FIT_KEYS.crouched));
+}
+
 function writeShell(target: ShellState, { reveal, phase, view }: AssemblySource): ShellState {
-  target.share = reveal ? shellRevealAt(phase) : Number(view.shell);
+  target.share = reveal ? revealedShell(phase) : Number(view.shell);
   target.instant = reveal;
   return target;
 }

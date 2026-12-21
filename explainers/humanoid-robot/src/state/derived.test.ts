@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { robotAt } from '../model/robot';
+import { FIT_KEYS } from '../model/phases';
 import { REVEAL, shellRevealAt } from '../model/reveal';
 import {
   createAssemblyState,
@@ -44,6 +45,14 @@ describe('humanoid robot derived state', () => {
     expect(revealing.shell).toEqual({ share: shellRevealAt(middle), instant: true });
     const toggled = createAssemblyState({ ...SOURCE, phase: middle }, 'walkFollow');
     expect(toggled.shell).toEqual({ share: 1, instant: false });
+  });
+
+  it('closes the shell again for the fit and the wake while revealing', () => {
+    const shellAt = (phase: number) =>
+      createAssemblyState({ ...SOURCE, phase, reveal: true }, 'walkFollow').shell.share;
+    expect(shellAt(REVEAL.doneBy + 1)).toBe(0);
+    expect(shellAt(FIT_KEYS.crouched)).toBe(1);
+    expect(shellAt(FIT_KEYS.flexStart)).toBe(1);
   });
 
   it('anchors the labels on the unfinished robot in the open and awakening views', () => {
