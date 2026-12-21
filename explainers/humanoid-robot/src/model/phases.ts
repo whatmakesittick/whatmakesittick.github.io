@@ -32,7 +32,7 @@ export const HEEL_STRIKES: readonly Footstep[] = Array.from({ length: STEP_COUNT
   lands: toTenth(i * STEP_SECONDS),
 }));
 
-export const CLOSING_STEP: Footstep = { side: 'right', lands: 9.6 };
+export const CLOSING_STEP: Footstep = { side: 'right', lands: 9.7 };
 
 export const FIT_KEYS = {
   settleStart: 9.8,

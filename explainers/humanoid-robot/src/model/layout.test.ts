@@ -69,9 +69,9 @@ describe('layout', () => {
     });
   });
 
-  it('closes the right foot at 9.6 s and steps both back 0.3 m', () => {
+  it('closes the right foot at 9.7 s and steps both back 0.3 m', () => {
     expect(FOOTFALLS.slice(WALK_FOOTFALLS)).toEqual([
-      { side: 'right', lands: 9.6, ankle: [-STANCE_HALF_WIDTH, ANKLE_HEIGHT, 0] },
+      { side: 'right', lands: 9.7, ankle: [-STANCE_HALF_WIDTH, ANKLE_HEIGHT, 0] },
       { side: 'right', lands: 19, ankle: [-STANCE_HALF_WIDTH, ANKLE_HEIGHT, -0.3] },
       { side: 'left', lands: 19.7, ankle: [STANCE_HALF_WIDTH, ANKLE_HEIGHT, -0.3] },
     ]);

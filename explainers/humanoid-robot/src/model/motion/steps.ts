@@ -1,6 +1,7 @@
 import { Vector3 } from 'three';
 import { toRadians } from '@core/math';
 import type { GaitId, Point, RootTransform, Side } from '../../ids';
+import { CLOSING_STEP } from '../phases';
 import { footPhaseAt, relaxedToe, stanceFoot } from './feet';
 import type { Swinging } from './feet';
 import { legReach, legShape } from './gait';
@@ -10,13 +11,26 @@ import { hipInWorld } from './legs';
 import { ankleRoomPitch, reachingFoot } from './roll';
 import { rootAt } from './root';
 
-const SWING_LIFT_M: Readonly<Record<GaitId, number>> = { gen2: 0.04, flat: 0.06 };
-const SWING_CLEARANCE = { lift: 0.045, toeUp: toRadians(12) } as const;
-const RATE_SECONDS = 0.01;
-const STRIKE_SPEED: Track = [-0.1, 0, 0];
-
 type Track = readonly [y: number, z: number, pitch: number];
 type Sample = (at: number) => Track;
+
+interface SwingStyle {
+  readonly lift: number;
+  readonly toeUp: number;
+  readonly strike: Track;
+}
+
+const STRIKE_SPEED: Track = [-0.1, 0, 0];
+const PLANNED_SWINGS: Readonly<Record<GaitId, SwingStyle>> = {
+  gen2: { lift: 0.04, toeUp: 0, strike: STRIKE_SPEED },
+  flat: { lift: 0.06, toeUp: 0, strike: STRIKE_SPEED },
+};
+const DATA_SWING: SwingStyle = { lift: 0.045, toeUp: toRadians(12), strike: STRIKE_SPEED };
+const CLOSING_SWINGS: Readonly<Record<GaitId, SwingStyle>> = {
+  gen2: { lift: 0.02, toeUp: toRadians(25), strike: [-0.05, 0.45, 0] },
+  flat: { lift: 0.045, toeUp: 0, strike: STRIKE_SPEED },
+};
+const RATE_SECONDS = 0.01;
 
 interface End {
   readonly value: Track;
@@ -82,6 +96,11 @@ function quintic(s: number, span: number, from: End, to: End, k: number): number
   );
 }
 
+function swingStyle(gait: GaitId, to: Swinging['to']): SwingStyle {
+  if (to.lands === CLOSING_STEP.lands) return CLOSING_SWINGS[gait];
+  return gait === 'gen2' && to.walking ? DATA_SWING : PLANNED_SWINGS[gait];
+}
+
 function swingFoot(side: Side, phase: Swinging, seconds: number, gait: GaitId): FootPose {
   const { from, to, progress } = phase;
   const onData = gait === 'gen2' && to.walking;
@@ -93,18 +112,18 @@ function swingFoot(side: Side, phase: Swinging, seconds: number, gait: GaitId): 
       const [y, z, pitch] = base(at);
       return [foot.ankle[1] - y, foot.ankle[2] - z, foot.pitch - pitch];
     };
+  const style = swingStyle(gait, to);
   const start = endOf(offset(from), from.lifts, -RATE_SECONDS);
-  const end = endOf(offset(to), to.lands, RATE_SECONDS, STRIKE_SPEED);
+  const end = endOf(offset(to), to.lands, RATE_SECONDS, style.strike);
   const span = to.lands - from.lifts;
   const now = base(seconds);
   const blend = onData ? quintic : cubic;
   const track = (k: number) => now[k] + blend(progress, span, start, end, k);
   const bump = Math.sin(Math.PI * progress) ** 2;
-  const lift = onData ? SWING_CLEARANCE.lift : SWING_LIFT_M[gait];
   const liftToe = plantedFoot(side, from, from.lifts, gait, rootAt(from.lifts, gait));
   return {
-    ankle: [from.ankle[0], track(0) + lift * bump, track(1)],
-    pitch: track(2) + (onData ? SWING_CLEARANCE.toeUp * bump : 0),
+    ankle: [from.ankle[0], track(0) + style.lift * bump, track(1)],
+    pitch: track(2) + style.toeUp * bump,
     toe: relaxedToe(liftToe, progress),
   };
 }

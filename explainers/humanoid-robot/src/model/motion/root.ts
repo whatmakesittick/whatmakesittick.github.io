@@ -8,12 +8,22 @@ import { CLOSING_STEP, CROUCH_KNEE_DEG, FIT_KEYS } from '../phases';
 import { LAST_STRIKE_SECONDS, footPhaseAt, stanceFoot } from './feet';
 import { easedKeys } from './keys';
 import { HIP_HALF_SPAN_M, LEG_REACH_M, SHIN_M, THIGH_M } from './limbs';
-import { WALK_SPEED, blendRoots, meanWalkZ, walkRoot } from './walk';
+import {
+  FLAT_KNEE_RAD,
+  FLAT_SLOW_SECONDS,
+  WALK_SPEED,
+  blendRoots,
+  meanWalkZ,
+  walkRoot,
+} from './walk';
 
 export const LEAN_RAD = toRadians(12);
 export const CROUCH_BACK_M = -0.04;
 
-const SETTLE_KNEE_RAD = toRadians(20);
+const SETTLE_KNEE_RAD: Readonly<Record<GaitId, number>> = {
+  gen2: toRadians(30),
+  flat: FLAT_KNEE_RAD,
+};
 const STEP_BACK_KNEE_RAD = toRadians(38);
 const STAND_KNEE_RAD = toRadians(15);
 const WEIGHT_SHIFT_M = 0.05;
@@ -54,8 +64,32 @@ const X_KEYS: readonly Key<number>[] = [
   [ontoBoth.start + SHIFT_SECONDS.ontoBoth, 0],
 ];
 
-const Z_KEYS: readonly Key<number>[] = [
-  [FIT_KEYS.settleStart, STATION_Z],
+const STOP_FROM: Readonly<Record<GaitId, number>> = {
+  gen2: LAST_STRIKE_SECONDS,
+  flat: LAST_STRIKE_SECONDS + FLAT_SLOW_SECONDS,
+};
+const RATE_SECONDS = 0.001;
+
+function walkAxis(seconds: number, gait: GaitId, axis: number): number {
+  return walkRoot(seconds, gait).position[axis];
+}
+
+function stopSpeed(gait: GaitId, axis: number): number {
+  const start = STOP_FROM[gait];
+  return (walkAxis(start, gait, axis) - walkAxis(start - RATE_SECONDS, gait, axis)) / RATE_SECONDS;
+}
+
+const STOP_SPAN: Readonly<Record<GaitId, number>> = {
+  gen2: FIT_KEYS.settleStart - STOP_FROM.gen2,
+  flat: FIT_KEYS.settleStart - STOP_FROM.flat,
+};
+const SETTLE_Z: Readonly<Record<GaitId, number>> = {
+  gen2: STATION_Z,
+  flat: walkAxis(STOP_FROM.flat, 'flat', 2) + (stopSpeed('flat', 2) * STOP_SPAN.flat) / 3,
+};
+
+const zKeys = (settleZ: number): readonly Key<number>[] => [
+  [FIT_KEYS.settleStart, settleZ],
   [FIT_KEYS.crouched, STATION_Z + CROUCH_BACK_M],
   [FIT_KEYS.withdrawn, STATION_Z + CROUCH_BACK_M],
   [FIT_KEYS.risen, STATION_Z],
@@ -63,15 +97,23 @@ const Z_KEYS: readonly Key<number>[] = [
   [FIT_KEYS.backStepRight + BACK_SHIFT.over, BACK_Z + BACK_SHIFT.late],
   [FIT_KEYS.stood - BACK_SHIFT.settle, BACK_Z + BACK_SHIFT.rest],
 ];
+const Z_KEYS: Readonly<Record<GaitId, readonly Key<number>[]>> = {
+  gen2: zKeys(SETTLE_Z.gen2),
+  flat: zKeys(SETTLE_Z.flat),
+};
 
-const HEIGHT_KEYS: readonly Key<number>[] = [
-  [FIT_KEYS.settleStart, heightFor(SETTLE_KNEE_RAD)],
+const heightKeys = (settleKnee: number): readonly Key<number>[] => [
+  [FIT_KEYS.settleStart, heightFor(settleKnee)],
   [FIT_KEYS.crouched, CROUCH_HEIGHT_M],
   [FIT_KEYS.withdrawn, CROUCH_HEIGHT_M],
   [FIT_KEYS.risen, heightFor(STEP_BACK_KNEE_RAD)],
   [FIT_KEYS.backStepLeft, heightFor(STEP_BACK_KNEE_RAD)],
   [FIT_KEYS.stood, STAND_HEIGHT_M],
 ];
+const HEIGHT_KEYS: Readonly<Record<GaitId, readonly Key<number>[]>> = {
+  gen2: heightKeys(SETTLE_KNEE_RAD.gen2),
+  flat: heightKeys(SETTLE_KNEE_RAD.flat),
+};
 
 const LEAN_KEYS: readonly Key<number>[] = [
   [FIT_KEYS.settleStart, 0],
@@ -91,14 +133,15 @@ function balanceWave(seconds: number, period: number): number {
   return Math.sin((2 * Math.PI * (seconds - FIT_KEYS.crouched)) / period);
 }
 
-function stationRoot(seconds: number): RootTransform {
+function stationRoot(seconds: number, gait: GaitId): RootTransform {
   const fade = balanceFade(seconds);
   return {
     position: [
       easedKeys(X_KEYS, seconds),
-      easedKeys(HEIGHT_KEYS, seconds) +
+      easedKeys(HEIGHT_KEYS[gait], seconds) +
         fade * BALANCE.height * balanceWave(seconds, BALANCE.heightPeriod),
-      easedKeys(Z_KEYS, seconds) + fade * BALANCE.reach * balanceWave(seconds, BALANCE.reachPeriod),
+      easedKeys(Z_KEYS[gait], seconds) +
+        fade * BALANCE.reach * balanceWave(seconds, BALANCE.reachPeriod),
     ],
     yaw: 0,
     pitch: easedKeys(LEAN_KEYS, seconds),
@@ -127,20 +170,16 @@ function withinReach(root: RootTransform, seconds: number, gait: GaitId): RootTr
   return { ...root, position: [x, height, z] };
 }
 
-const FLAT_STOP_DELAY_SECONDS = 0.3;
-const STOP_FROM: Readonly<Record<GaitId, number>> = {
-  gen2: LAST_STRIKE_SECONDS,
-  flat: LAST_STRIKE_SECONDS + FLAT_STOP_DELAY_SECONDS,
-};
-const RATE_SECONDS = 0.001;
-
 export function rootAt(seconds: number, gait: GaitId): RootTransform {
   if (seconds <= STOP_FROM[gait]) return walkRoot(seconds, gait);
-  if (seconds >= FIT_KEYS.settleStart) return withinReach(stationRoot(seconds), seconds, gait);
+  if (seconds >= FIT_KEYS.settleStart) {
+    return withinReach(stationRoot(seconds, gait), seconds, gait);
+  }
   const share = smoothstep(seconds, STOP_FROM[gait], FIT_KEYS.settleStart);
-  const blended = blendRoots(walkRoot(seconds, gait), stationRoot(seconds), share);
-  const [x, y] = blended.position;
-  return { ...blended, position: [x, y, stoppingZ(seconds, gait)] };
+  const blended = blendRoots(walkRoot(seconds, gait), stationRoot(seconds, gait), share);
+  const [x] = blended.position;
+  const height = stopping(seconds, gait, 1, HEIGHT_KEYS[gait][0][1]);
+  return { ...blended, position: [x, height, stopping(seconds, gait, 2, SETTLE_Z[gait])] };
 }
 
 function hermiteInto(from: number, to: number, startSlope: number, share: number): number {
@@ -149,17 +188,11 @@ function hermiteInto(from: number, to: number, startSlope: number, share: number
   return (2 * s3 - 3 * s2 + 1) * from + (s3 - 2 * s2 + share) * startSlope + (3 * s2 - 2 * s3) * to;
 }
 
-function walkZ(seconds: number, gait: GaitId): number {
-  return walkRoot(seconds, gait).position[2];
-}
-
-function stoppingZ(seconds: number, gait: GaitId): number {
+function stopping(seconds: number, gait: GaitId, axis: number, settled: number): number {
   const start = STOP_FROM[gait];
-  const span = FIT_KEYS.settleStart - start;
+  const span = STOP_SPAN[gait];
   const share = (seconds - start) / span;
-  const from = walkZ(start, gait);
-  const speed = (from - walkZ(start - RATE_SECONDS, gait)) / RATE_SECONDS;
-  return hermiteInto(from, STATION_Z, speed * span, share);
+  return hermiteInto(walkAxis(start, gait, axis), settled, stopSpeed(gait, axis) * span, share);
 }
 
 export function stationZ(seconds: number): number {
