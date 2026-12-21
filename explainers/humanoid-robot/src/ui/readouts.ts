@@ -25,11 +25,6 @@ export function clockText({ phase }: Pick<ReadoutState, 'phase'>): string {
   return formatClock(phase);
 }
 
-export const KNEE_LABELS: Readonly<Record<string, readonly [string, string]>> = {
-  knee: ['readouts.knee', 'readouts.newKnee'],
-  kneePush: ['readouts.kneePush', 'readouts.newKneeTurns'],
-};
-
 export function kneeText(reading: RobotReading): string {
   return formatDegrees(kneeDegrees(isWaking(reading) ? reading.unfinished : reading));
 }
@@ -81,13 +76,13 @@ export const ROBOT_READOUTS: readonly Readout<ReadoutState>[] = [
   },
   {
     id: 'knee',
-    labelKey: KNEE_LABELS.knee[0],
+    labelKey: 'readouts.knee',
     numeric: true,
     value: (state) => kneeText(robot(state)),
   },
   {
     id: 'kneePush',
-    labelKey: KNEE_LABELS.kneePush[0],
+    labelKey: 'readouts.kneePush',
     numeric: true,
     value: (state) => kneePushText(robot(state)),
   },

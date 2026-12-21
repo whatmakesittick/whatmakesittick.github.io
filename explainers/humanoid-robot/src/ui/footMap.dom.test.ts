@@ -8,7 +8,6 @@ import { THEME } from '../theme';
 import { sideShares } from './footMap';
 import { markPoint, planCentre } from './footPlan';
 import { mountRobotGauge } from './mountGauge';
-import { KNEE_LABELS } from './readouts';
 import { TEST_LOCALE, initTestLocale } from './testing';
 
 const SINGLE_SUPPORT_S = 0.35;
@@ -53,6 +52,8 @@ describe('foot map', () => {
   function mount(phase: number) {
     store = createHumanoidRobotStore({ phase, playing: false });
     gauge = document.createElement('div');
+    gauge.innerHTML =
+      '<div data-readout="knee"><dt></dt></div><div data-readout="kneePush"><dt></dt></div>';
     document.body.append(gauge);
     unmount = mountRobotGauge(gauge, store);
   }
@@ -121,13 +122,7 @@ describe('foot map', () => {
 
   it("names the new robot's knee in the knee rows while it wakes", () => {
     mount(MOMENTS.crouched);
-    const rows = Object.keys(KNEE_LABELS).map((id) => {
-      const row = document.createElement('div');
-      row.dataset.readout = id;
-      row.append(document.createElement('dt'));
-      gauge.append(row);
-      return row.firstElementChild;
-    });
+    const rows = [...gauge.querySelectorAll('dt')];
     store.getState().setPhase(MOMENTS.kneeFlex);
     expect(rows.map((label) => label?.textContent)).toEqual([
       TEST_LOCALE.readouts.newKnee,
