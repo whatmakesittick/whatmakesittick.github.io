@@ -15,7 +15,7 @@ export interface SkinSource {
 
 export interface Skin {
   readonly geometry: BufferGeometry;
-  apply(matrices: readonly Matrix4[], inflate?: number): void;
+  apply(matrices: readonly Matrix4[], pose: number, inflate?: number): void;
 }
 
 const HAND_REACH_M = 0.24;
@@ -43,9 +43,14 @@ export function skinned({ positions, normals, bones }: SkinSource): Skin {
     return attribute;
   });
   geometry.boundingSphere = new Sphere(new Vector3(0, -0.08, 0), HAND_REACH_M);
+  let skinnedPose = Number.NaN;
+  let skinnedInflate = Number.NaN;
   return {
     geometry,
-    apply(matrices, inflate = 0) {
+    apply(matrices, pose, inflate = 0) {
+      if (pose === skinnedPose && inflate === skinnedInflate) return;
+      skinnedPose = pose;
+      skinnedInflate = inflate;
       for (let v = 0; v < bones.length; v++) {
         const m = matrices[bones[v]];
         normal.fromArray(normals, v * 3);

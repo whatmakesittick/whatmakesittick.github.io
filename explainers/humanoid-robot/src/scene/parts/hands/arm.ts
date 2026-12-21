@@ -57,6 +57,7 @@ const direction = new Vector3();
 const rotation = new Quaternion();
 const scale = new Vector3();
 const instance = new Matrix4();
+const BONE_TOLERANCE = 1e-5;
 const glowTone = new Color();
 
 function setRod(mesh: InstancedMesh, i: number, a: Vector3, b: Vector3, radius: number): void {
@@ -65,6 +66,10 @@ function setRod(mesh: InstancedMesh, i: number, a: Vector3, b: Vector3, radius: 
   rotation.setFromUnitVectors(up, direction.divideScalar(length));
   middle.addVectors(a, b).multiplyScalar(0.5);
   mesh.setMatrixAt(i, instance.compose(middle, rotation, scale.set(radius, length, radius)));
+}
+
+function nearlyEqual(a: Matrix4, b: Matrix4): boolean {
+  return a.elements.every((value, i) => Math.abs(value - b.elements[i]) < BONE_TOLERANCE);
 }
 
 function mirrored(side: Side): Group {
@@ -126,6 +131,8 @@ export function mountArm(
   glow.mesh.renderOrder = 2;
   const segments = handSegments(side);
   const handBones = segments.map(() => new Matrix4());
+  const lastBones = segments.map(() => new Matrix4());
+  let pose = 0;
   const forearmBones = segments.map(() => new Matrix4());
   const travel = DIGITS.map(() => 0);
   const tension = DIGITS.map(() => 0);
@@ -159,17 +166,21 @@ export function mountArm(
     hand,
     setState(state, robot) {
       relativeMatrices(robot.skeleton, side, `${side}Hand`, segments, handBones);
+      if (!handBones.every((bone, i) => nearlyEqual(bone, lastBones[i]))) {
+        pose += 1;
+        handBones.forEach((bone, i) => lastBones[i].copy(bone));
+      }
       relativeMatrices(robot.skeleton, side, `${side}Forearm`, segments, forearmBones);
       DIGITS.forEach((digit, d) => {
         const curl = CURLS.reduce((sum, c) => sum + angle(robot, `${digit}${c}`), 0);
         travel[d] = CABLE_PULLEY_RADIUS_M * curl;
         tension[d] = Math.min(1, curl / FULL_CURL_RAD);
       });
-      skins.slice(3).forEach((skin) => skin.apply(handBones));
-      palmCover.apply(handBones);
+      skins.slice(3).forEach((skin) => skin.apply(handBones, pose));
+      palmCover.apply(handBones, pose);
       shell.mesh.visible = fades.shell.visibleAt(robot.shell);
-      if (shell.mesh.visible) shell.apply(handBones);
-      if (glow.mesh.visible) glow.apply(handBones, glowInflate);
+      if (shell.mesh.visible) shell.apply(handBones, pose);
+      if (glow.mesh.visible) glow.apply(handBones, pose, glowInflate);
       placeRods(robot);
       cables.update(forearmBones, travel, tension, m.cableTones);
       const open = state.view.cables;
@@ -184,7 +195,7 @@ export function mountArm(
       glow.mesh.visible = strength > 0;
       if (!glow.mesh.visible) return;
       glowInflate = inflate;
-      glow.apply(handBones, inflate);
+      glow.apply(handBones, pose, inflate);
       glowTone.copy(tone).multiplyScalar(strength);
       for (let i = 0; i < glowColors.count; i++) glowTone.toArray(glowColors.array, i * 3);
       glowColors.needsUpdate = true;
