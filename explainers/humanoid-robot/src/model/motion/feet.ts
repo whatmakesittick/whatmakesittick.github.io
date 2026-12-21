@@ -6,14 +6,12 @@ import { STEP_BACK_TRANSFERS } from '../balance';
 import { CLOSING_STEP, HEEL_STRIKES } from '../phases';
 import { STANCE_SHARE, STRIDE_SECONDS, strideShare } from './gaitCurve';
 import { stanceFootPitch } from './gait';
-import { blendPoint } from './keys';
 import type { FootPose } from './legs';
 import { rolledFoot } from './roll';
 
 export const LAST_STRIKE_SECONDS = HEEL_STRIKES[HEEL_STRIKES.length - 1].lands;
 
 const TOE_RELAX_SHARE = 0.5;
-const PITCH_SETTLE = { from: 0.1, to: 0.7 } as const;
 const BACK_STEP_LIFTS: Readonly<Record<Side, number>> = {
   right: STEP_BACK_TRANSFERS.offRight.end,
   left: STEP_BACK_TRANSFERS.ontoRight.end,
@@ -93,26 +91,6 @@ export function stanceFoot(step: Step, seconds: number, gait: GaitId): FootPose 
   return rolledFoot(step.ankle, stanceFootPitch(legShare, strideShare(seconds), step.rolls));
 }
 
-export function landingFoot(step: Step, gait: GaitId): FootPose {
-  return stanceFoot(step, step.lands, gait);
-}
-
 export function relaxedToe(lift: FootPose, progress: number): number {
   return lift.toe * (1 - smoothstep(progress, 0, TOE_RELAX_SHARE));
-}
-
-export function plannedSwing(
-  from: FootPose,
-  to: FootPose,
-  progress: number,
-  lift: number,
-): FootPose {
-  const [x, y, z] = blendPoint(from.ankle, to.ankle, smoothstep(progress));
-  const settle = smoothstep(progress, PITCH_SETTLE.from, PITCH_SETTLE.to);
-  const pitch = from.pitch + (to.pitch - from.pitch) * settle;
-  return {
-    ankle: [x, y + lift * Math.sin(Math.PI * progress) ** 2, z],
-    pitch,
-    toe: Math.min(from.toe, Math.max(0, -pitch)),
-  };
 }

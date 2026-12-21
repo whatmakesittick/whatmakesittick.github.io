@@ -40,10 +40,11 @@ export function rolledAnkleAhead(pitch: number): number {
 
 const REACH_ROUNDS = 16;
 const ANKLE_ROOM_RAD: Readonly<Record<GaitId, number>> = {
-  gen2: toRadians(28),
+  gen2: toRadians(31),
   flat: toRadians(39.5),
 };
 const KNEE_FLOOR_RAD = toRadians(15);
+const ROOM_BLEND_RAD: Readonly<Record<GaitId, number>> = { gen2: toRadians(8), flat: 0 };
 const LEG_SPAN_M = Math.sqrt(
   THIGH_M ** 2 + SHIN_M ** 2 + 2 * THIGH_M * SHIN_M * Math.cos(KNEE_FLOOR_RAD),
 );
@@ -77,5 +78,8 @@ export function ankleRoomPitch(hip: Point, foot: FootPose, gait: GaitId): number
   const span = Math.min(Math.hypot(hip[0] - foot.ankle[0], ahead, high), THIGH_M + SHIN_M);
   const cosine = (SHIN_M ** 2 + span ** 2 - THIGH_M ** 2) / (2 * SHIN_M * span);
   const shinTilt = Math.atan2(ahead, high) + Math.acos(clamp(cosine, -1, 1));
-  return Math.min(foot.pitch, ANKLE_ROOM_RAD[gait] - shinTilt);
+  const room = ANKLE_ROOM_RAD[gait] - shinTilt;
+  const blend = ROOM_BLEND_RAD[gait];
+  const near = blend && Math.max(blend - Math.abs(foot.pitch - room), 0) / blend;
+  return Math.min(foot.pitch, room) - (near * near * blend) / 4;
 }

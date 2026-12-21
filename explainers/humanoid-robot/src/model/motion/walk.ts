@@ -39,7 +39,9 @@ const FLAT_ACROSS_M = STANCE_HALF_WIDTH - HIP_HALF_SPAN_M;
 const FLAT_SLOWING = 0.85;
 const FLAT_SLOW_SECONDS = DOUBLE_SUPPORT_SECONDS + (STEP_SECONDS - DOUBLE_SUPPORT_SECONDS) / 2;
 const FLAT_Z_OFFSET_M = -0.05;
-const LANDING_LEAD_SECONDS = 0.15;
+const LANDING_LEAD_SECONDS = 0.25;
+const LANDING_LAG_SECONDS = 0.18;
+const RATE_SECONDS = 0.01;
 
 const pelvisTurn = new Quaternion();
 const offset = new Vector3();
@@ -73,13 +75,21 @@ function gen2Z(seconds: number): number {
   return WALK_START_Z + HIP_LAG_M + WALK_SPEED * seconds;
 }
 
+function supportLeg(step: Planted['step'], seconds: number): [...Point, number] {
+  const leg = (at: number): [...Point, number] => [
+    ...stanceFoot(step, at, 'gen2').ankle,
+    stanceKnee((at - step.lands) / STRIDE_SECONDS),
+  ];
+  if (seconds >= step.lands) return leg(seconds);
+  const [landed, after] = [leg(step.lands), leg(step.lands + RATE_SECONDS)];
+  const share = (seconds - step.lands) / RATE_SECONDS;
+  return [0, 1, 2, 3].map((k) => landed[k] + (after[k] - landed[k]) * share) as [...Point, number];
+}
+
 function stanceHeight({ step }: Support, seconds: number, at: Point): number {
-  const foot = stanceFoot(step, seconds, 'gen2');
-  const knee = stanceKnee((seconds - step.lands) / STRIDE_SECONDS);
-  const across = foot.ankle[0] - at[0];
-  const along = foot.ankle[2] - at[2];
+  const [x, y, z, knee] = supportLeg(step, seconds);
   const span = Math.min(kneeSpan(knee), LEG_REACH_M);
-  return foot.ankle[1] + Math.sqrt(Math.max(span ** 2 - across ** 2 - along ** 2, 0));
+  return y + Math.sqrt(Math.max(span ** 2 - (x - at[0]) ** 2 - (z - at[2]) ** 2, 0));
 }
 
 function supportOf(side: Side, seconds: number): Support | null {
@@ -126,7 +136,10 @@ function gen2Root(seconds: number): RootTransform {
   );
   const [trail, lead] = supports.map((support) => supportHeight(support, seconds, root));
   const { lands } = supports[supports.length - 1].step;
-  const share = lead === undefined ? 0 : smoothstep(seconds, lands - LANDING_LEAD_SECONDS, lands);
+  const share =
+    lead === undefined
+      ? 0
+      : smoothstep(seconds, lands - LANDING_LEAD_SECONDS, lands + LANDING_LAG_SECONDS);
   const [x, , z] = root.position;
   return { ...root, position: [x, trail + ((lead ?? trail) - trail) * share, z] };
 }

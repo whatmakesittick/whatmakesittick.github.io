@@ -110,12 +110,13 @@ function footPitchAt(legShare: number): number {
 const STANCE_SCAN = shares(0, STANCE_SHARE);
 const FLAT_FROM = STANCE_SCAN.find((share) => footPitchAt(share) <= 0) ?? 0;
 const HEEL_OFF = [...STANCE_SCAN].reverse().find((share) => footPitchAt(share) >= 0) ?? 0;
+const HEEL_RISE_SCALE = Math.min(HEEL_RISE_MAX_RAD / -footPitchAt(STANCE_SHARE), 1);
 
 export function stanceFootPitch(legShare: number, pelvisShare: number, rolls: boolean): number {
   const pitch = legShape(legShare, pelvisShare).foot;
   if (legShare < FLAT_FROM) return Math.max(pitch, 0);
   if (legShare <= HEEL_OFF || !rolls) return 0;
-  return Math.max(Math.min(pitch, 0), -HEEL_RISE_MAX_RAD);
+  return Math.min(pitch, 0) * HEEL_RISE_SCALE;
 }
 
 export function stanceKnee(legShare: number): number {
