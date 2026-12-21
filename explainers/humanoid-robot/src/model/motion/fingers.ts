@@ -5,9 +5,10 @@ import { blendNumber } from './keys';
 import type { JointAngles } from './legs';
 
 type Curls = readonly [base: number, mid: number, tip: number];
+type FingerCurls = readonly [index: Curls, middle: Curls, ring: Curls, little: Curls];
 
 interface HandShape {
-  readonly fingers: Curls;
+  readonly fingers: FingerCurls;
   readonly thumbSwing: number;
   readonly thumb: Curls;
 }
@@ -15,22 +16,30 @@ interface HandShape {
 const FINGERS = ['Index', 'Middle', 'Ring', 'Little'] as const;
 const CURLS = ['Base', 'Mid', 'Tip'] as const;
 
+function degrees(base: number, mid: number, tip: number): Curls {
+  return [toRadians(base), toRadians(mid), toRadians(tip)];
+}
+
+function alike(curls: Curls): FingerCurls {
+  return [curls, curls, curls, curls];
+}
+
 const RELAXED: HandShape = {
-  fingers: [toRadians(10), toRadians(15), toRadians(10)],
+  fingers: alike(degrees(10, 15, 10)),
   thumbSwing: toRadians(10),
-  thumb: [toRadians(45), toRadians(10), toRadians(5)],
+  thumb: degrees(45, 10, 5),
 };
 
 const GRIPPING: HandShape = {
-  fingers: [toRadians(54), toRadians(46), toRadians(32)],
+  fingers: [degrees(53, 54, 10), degrees(53, 63, 7), degrees(53.5, 58.5, 7), degrees(55, 38, 11)],
   thumbSwing: toRadians(60),
-  thumb: [toRadians(25), toRadians(30), toRadians(25)],
+  thumb: degrees(12, 39, 48),
 };
 
 const OPEN: HandShape = {
-  fingers: [0, 0, 0],
+  fingers: alike([0, 0, 0]),
   thumbSwing: toRadians(5),
-  thumb: [toRadians(30), toRadians(5), toRadians(5)],
+  thumb: degrees(30, 5, 5),
 };
 
 const OPEN_FROM_SECONDS = FIT_KEYS.pressed + 0.2;
@@ -53,8 +62,9 @@ function between(from: HandShape, to: HandShape, share: number): HandShape {
     blendNumber(a[1], b[1], share),
     blendNumber(a[2], b[2], share),
   ];
+  const [index, middle, ring, little] = from.fingers.map((one, i) => curls(one, to.fingers[i]));
   return {
-    fingers: curls(from.fingers, to.fingers),
+    fingers: [index, middle, ring, little],
     thumbSwing: blendNumber(from.thumbSwing, to.thumbSwing, share),
     thumb: curls(from.thumb, to.thumb),
   };
@@ -69,8 +79,8 @@ function handJoints(side: Side, shape: HandShape): JointAngles {
   return Object.fromEntries([
     [`${side}ThumbSwing`, shape.thumbSwing],
     ...CURLS.map((name, i) => [`${side}Thumb${name}`, shape.thumb[i]]),
-    ...FINGERS.flatMap((finger) =>
-      CURLS.map((name, i) => [`${side}${finger}${name}`, shape.fingers[i]]),
+    ...FINGERS.flatMap((finger, f) =>
+      CURLS.map((name, i) => [`${side}${finger}${name}`, shape.fingers[f][i]]),
     ),
   ]);
 }
