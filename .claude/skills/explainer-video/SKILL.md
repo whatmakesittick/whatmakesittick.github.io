@@ -24,7 +24,7 @@ A take is made once per line and voice and then reused. A changed line or voice 
 
 ## Steps
 
-1. **Angle.** Pick one surprising claim the explainer's copy already makes and agree it with the user in one line. It becomes the first spoken line and the title on the first shot. A Short stays on that one claim. A landscape video opens with it and then walks the explainer's chapters in order.
+1. **Angle.** Pick one surprising claim the explainer's copy already makes and agree it with the user in one line. It becomes the first spoken line and the title on the first shot. Choose the opening with it, see "Hook". A Short stays on that one claim. A landscape video opens with it and then walks the explainer's chapters in order.
 2. **Read.** From the package take only what the storyboard needs: the preset ids and what each shows (`src/state/presets.ts`), the timeline's phases, their ranges and the moments of its key events, the store actions, the readout ids, and the chapter copy in `locales/en.json` for the facts.
 3. **Script.** Write the English lines first, one per shot. See "Script rules".
 4. **Views.** Try the views before you write the storyboard. Render a test storyboard with `--draft`: one silent shot of `"seconds": 0.6` per view, with a title that names it and `"phase": [p - 1, p]` for the moment `p` it shows. Tile it, one frame per shot: `ffmpeg -i t.mp4 -vf "select='eq(mod(n\,18)\,14)',scale=300:-1,tile=7x2" -frames:v 1 -vsync 0 views.png`. Do the same for the start and the end camera of each planned shot.
@@ -34,6 +34,17 @@ A take is made once per line and voice and then reused. A changed line or voice 
 8. **Final.** Render without `--draft`. Cut off the lead shot (`ffmpeg -ss 1 -i in.mp4 -c:v libx264 -crf 15 -pix_fmt yuv420p -c:a aac -movflags +faststart out.mp4`) and shift the `.srt` by the same second. Go through the final checks and give the user the path. You cannot hear the voice: the user judges it, and the pronunciation in other languages.
 9. **Languages.** After the user approves the English, copy the storyboard to `<format>.<lang>.json` and change `language`, the voice, every `say` and every `title`. The page follows the language, so the part labels and the chip are translated already. Each language is its own upload, since the voice, the labels and a Short's captions are part of the video.
 10. **Upload text.** For each language give a title that carries the hook, a two-line description and the link to the explainer page in that language. For a landscape video add the chapter list to the description and upload the `.srt` as subtitles.
+
+## Hook
+
+A viewer decides in the first two seconds. By then the picture and the first line must both put something at stake: a thing about to happen, a thing that looks wrong, or a question the viewer wants answered. A calm view of the subject is not a hook, whatever the line over it says.
+
+Choose the opening that suits the story, and vary it from one video to the next:
+
+- **Cold open.** Start at the story's tensest moment, then cut back to the beginning and tell how it came to that.
+- **Mid-action.** Start the timeline where the subject already moves, and leave out the quiet start.
+- **Question.** Ask it over the view that makes the viewer wonder, with the puzzling part in the frame.
+- **Number.** Open on a figure with a human scale, over the picture of what it measures.
 
 ## Script rules
 
@@ -47,13 +58,13 @@ A take is made once per line and voice and then reused. A changed line or voice 
 
 ## Camera
 
-Show the whole subject first, and move between views instead of cutting.
+Make clear what the subject is first, and move between views instead of cutting.
 
 - Start with a silent `lead` shot of one second on the hook's first frame. A render takes 0.3 s to settle, and the lead is cut off the final.
-- Open on the view that shows the whole subject, labels on. Close-ups come later.
+- Open on a view in which a new viewer can tell what the subject is, usually the whole subject with labels on. Close-ups of parts come later.
 - Use three or four views in a Short. A shot that changes the view gets a `move` of about 2 seconds: the camera glides from the last pose, also across presets.
 - A shot that stays in the view starts at the camera values the last shot ended on.
-- Let the timeline run on from shot to shot. A `phase` that jumps makes the readout count backwards or a moving subject vanish.
+- Let the timeline run on from shot to shot. A `phase` that jumps makes the readout count backwards or a moving subject vanish. A cold open is the exception: cut back to the beginning after it, and cut past its moment when the story reaches it again. Give those two shots no `move`.
 - Near a fast subject, passing objects flash through a close shot. Put the camera closer than they are.
 - If the story allows, glide back to the opening pose at the end, so the Short loops.
 
@@ -97,6 +108,7 @@ Every shot starts from its preset's own view, so a `view` lasts for that shot on
 
 Draft, on the contact sheet (`.sheet.png`):
 
+- The first two seconds work without sound: something happens or is about to.
 - The subject is not cut by the frame, something moves in every shot and the titles read against the scene.
 - Short: the subject sits above the chip, the chip shows what the voice says at that moment and every caption fits.
 - Landscape: the gauge does not cover the subject.
