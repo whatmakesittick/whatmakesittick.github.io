@@ -55,7 +55,7 @@ export function anchorFrames({
   return {
     robot: frameOf(skeleton.pelvis),
     head: pointOn(skeleton.head, VISOR),
-    rightKnee: frameOf(skeleton.rightShin),
+    rightKnee: pointOn(skeleton.rightThigh, KNEE_REGION_ABOVE_KNEE),
     rightForearm: pointOn(skeleton.rightForearm, FOREARM_MIDDLE),
     rightHand: pointOn(skeleton.rightHand, GRASP_POINT.right),
     feet: { position: feetPoint(skeleton), quaternion: IDENTITY },
