@@ -11,6 +11,7 @@ export interface Preset extends ScenePreset<PartId, CameraView> {
   view?: Partial<ChapterView>;
   reveal: boolean;
   keepsControls?: boolean;
+  story?: boolean;
 }
 
 export const DEFAULT_VIEW: ViewOptions = {
@@ -68,6 +69,7 @@ const BODY: Preset = {
   speed: REAL_TIME,
   view: viewWith(),
   reveal: true,
+  story: true,
   startAt: BODY_START_S,
   ...BODY_TAGS,
 };

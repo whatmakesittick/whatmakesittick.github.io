@@ -19,6 +19,7 @@ export interface Shot {
   direction: Direction;
   margin: number;
   distance: Required<CameraDistance>;
+  variants?: Readonly<Record<string, Direction>>;
 }
 
 export interface ShotSource {
@@ -92,8 +93,8 @@ export const CAMERA_SHOTS: Readonly<Record<CameraView, Shot>> = {
     kind: 'fixed',
     anchor: 'bay',
     region: 'bay',
-    direction: [-0.88, -0.02, -0.47],
-    margin: 0.8,
+    direction: [-1, 0.1, 0.06],
+    margin: 0.85,
     distance: CLOSE_UP,
   },
   openBody: {
@@ -111,6 +112,7 @@ export const CAMERA_SHOTS: Readonly<Record<CameraView, Shot>> = {
     direction: [-0.72, 0.34, 0.75],
     margin: 0.94,
     distance: WHOLE_BODY,
+    variants: { pair: [-1, 0.16, -0.12] },
   },
   robotEye: {
     kind: 'eye',
@@ -169,8 +171,13 @@ function customView(view: CameraView, source: ShotSource): CustomView {
 }
 
 function framedView(shot: Shot): FramedView<RegionId> {
-  const { region, direction, margin, distance } = shot;
-  return { region, direction, margin, distance };
+  const { region, direction, margin, distance, variants } = shot;
+  return {
+    region,
+    direction: variants ? { '': direction, ...variants } : direction,
+    margin,
+    distance,
+  };
 }
 
 export function cameraViews(source: ShotSource): Record<CameraView, ViewSpec<RegionId>> {

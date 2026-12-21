@@ -4,6 +4,7 @@ import { REVEAL } from '../model/reveal';
 import { createHumanoidRobotStore } from '../state';
 import { bindStore } from './bindings';
 import type { SceneTargets } from './bindings';
+import { STORY_VARIANT } from './controller';
 
 const MID_WALK_S = 4.9;
 const MID_REVEAL_S = 1.6;
@@ -30,13 +31,13 @@ describe('humanoid robot bindings', () => {
     const store = createHumanoidRobotStore();
     const { scene, robot, states } = targets();
     const unbind = await bindStore(store, scene);
-    expect(robot.views.frame).toHaveBeenLastCalledWith('walkFollow', false, undefined);
+    expect(robot.views.frame).toHaveBeenLastCalledWith('walkFollow', false, STORY_VARIANT);
     store.getState().setPhase(MID_WALK_S);
     const [last, before] = states.slice(-2).reverse();
     expect(last.phase).toBe(MID_WALK_S);
     expect(last).not.toBe(before);
     store.getState().applyPreset('fit');
-    expect(robot.views.frame).toHaveBeenLastCalledWith('bayClose', true, undefined);
+    expect(robot.views.frame).toHaveBeenLastCalledWith('bayClose', true, '');
     unbind();
   });
 

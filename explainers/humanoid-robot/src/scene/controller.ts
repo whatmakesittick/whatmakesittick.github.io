@@ -5,8 +5,9 @@ import { runPaced, yieldToMain } from '@core/scene/pacing';
 import { regionFromSpec } from '@core/scene/regions';
 import type { SceneShell } from '@core/scene/shell';
 import { whenIdle } from '@core/scene/warmUp';
-import type { AssemblyState, CameraView, LabelSet, RegionId } from '../ids';
+import type { AssemblyState, CameraView, FitReading, LabelSet, RegionId } from '../ids';
 import { FIXTURE, FOOTFALLS } from '../model/layout';
+import { FIT_KEYS, HEEL_STRIKES } from '../model/phases';
 import { createAssembly } from './assembly';
 import type { Assembly } from './assembly';
 import { CAMERA_SHOTS, MAX_POLAR_ANGLE, cameraViews, polarLimit } from './cameraViews';
@@ -26,6 +27,24 @@ const CUT_BEYOND_VIEW_DISTANCES = 0.5;
 const CUT_BEYOND_M = 6;
 const BOUNDS_PAD_M = 0.5;
 const HALF = 0.5;
+export const STORY_VARIANT = 'story';
+const PAIR_VARIANT = 'pair';
+const PAIR_FROM_STRIKE = 3;
+const HELD_PLACES: ReadonlySet<FitReading['place']> = new Set(['hand', 'path']);
+
+type Shot = readonly [from: number, view: CameraView, variant?: string];
+
+export const STORY_SHOTS: readonly Shot[] = [
+  [0, 'walkFollow'],
+  [HEEL_STRIKES[HEEL_STRIKES.length - PAIR_FROM_STRIKE].lands, 'awakening', PAIR_VARIANT],
+  [FIT_KEYS.reachStart, 'bayClose'],
+  [FIT_KEYS.withdrawn, 'awakening', PAIR_VARIANT],
+  [FIT_KEYS.stood, 'awakening'],
+];
+
+export function storyShot(phase: number): Shot {
+  return STORY_SHOTS.findLast(([from]) => phase >= from) ?? STORY_SHOTS[0];
+}
 
 function hallBounds() {
   const behind = Math.min(...FOOTFALLS.map(({ ankle }) => ankle[2])) - BOUNDS_PAD_M;
@@ -41,6 +60,10 @@ export class HumanoidRobotController {
   private readonly stopGuard: () => void;
   private assembly: Assembly | null = null;
   private view: CameraView | null = null;
+  private variant: string | undefined;
+  private dropped = false;
+  private story = false;
+  private touched = false;
   private labelSet: LabelSet | null = null;
   private framing = false;
   private landingUntil = 0;
@@ -60,7 +83,13 @@ export class HumanoidRobotController {
     this.stopGuard = dependencies.rig.onChange(() => {
       if (!this.framing) this.guardCamera();
     });
-    this.views = { frame: (view, animate) => this.frame(view, animate) };
+    this.views = {
+      frame: (view, animate, variant) => {
+        this.story = variant === STORY_VARIANT;
+        this.touched = false;
+        this.frame(view, animate);
+      },
+    };
     dependencies.rig.controls.addEventListener('start', this.land);
   }
 
@@ -93,6 +122,7 @@ export class HumanoidRobotController {
     if (!this.assembly) return;
     this.assembly.setState(state);
     if (state.labelSet !== this.labelSet) this.attachLabels(state.labelSet);
+    this.direct(state);
   }
 
   update(deltaSeconds: number): boolean {
@@ -126,28 +156,42 @@ export class HumanoidRobotController {
     return this.assembly.anchor(CAMERA_SHOTS[this.view].anchor);
   }
 
-  private frame(view: CameraView, animate: boolean): void {
+  private direct(state: AssemblyState): void {
+    if (this.touched || !this.view) return;
+    const [, view, variant] = this.story ? storyShot(state.phase) : [0, this.view, this.variant];
+    const dropped = !HELD_PLACES.has(state.reading.fit.place);
+    const regionChanged = view === 'bayClose' && dropped !== this.dropped;
+    this.dropped = dropped;
+    if (view !== this.view || variant !== this.variant || regionChanged) {
+      this.frame(view, true, variant, true);
+    }
+  }
+
+  private frame(view: CameraView, animate: boolean, variant?: string, glide = false): void {
     this.view = view;
+    this.variant = variant;
     useViewSides(view);
     this.framing = true;
     this.dependencies.rig.controls.maxPolarAngle = MAX_POLAR_ANGLE;
-    const tween = animate && !this.farFrom(view);
-    this.cameraViews.frame(view, tween);
+    const tween = animate && (glide || !this.farFrom(view));
+    this.cameraViews.frame(view, tween, variant);
     this.landingUntil = tween ? performance.now() + CAMERA_TWEEN_SECONDS * MS_PER_SECOND : 0;
     this.framing = false;
     this.guardCamera();
   }
 
   private readonly land = (): void => {
+    this.touched = true;
+    this.story = false;
     if (!this.view || performance.now() > this.landingUntil) return;
     this.landingUntil = 0;
     this.framing = true;
-    this.cameraViews.frame(this.view, false);
+    this.cameraViews.frame(this.view, false, this.variant);
     this.framing = false;
   };
 
   private farFrom(view: CameraView): boolean {
-    const pose = this.cameraViews.pose(view);
+    const pose = this.cameraViews.pose(view, this.variant);
     const { target } = this.dependencies.rig.controls;
     if (!pose) return false;
     const reach = pose.position.distanceTo(pose.target) * CUT_BEYOND_VIEW_DISTANCES;
