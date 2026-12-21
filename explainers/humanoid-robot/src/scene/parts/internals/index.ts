@@ -18,7 +18,7 @@ import {
   computerGeometry,
   drumBatches,
 } from './drums';
-import { footLugGeometry, frameGeometries } from './frame';
+import { bayThighGeometry, footLugGeometry, frameGeometries } from './frame';
 import { createHalos } from './halo';
 import { haloEntries } from './haloEntries';
 import { anchorAt, mountKnee } from './knee';
@@ -44,6 +44,8 @@ const DRUM_LABELS: Readonly<Record<string, readonly [BodyLabelId, Point]>> = {
 export const buildInternals: BuildRobotModule = function* (context): Generator<void, RobotModule> {
   const { tracker } = context;
   const frames = yield* frameGeometries();
+  const bayThigh = tracker.track(bayThighGeometry());
+  yield;
   const drums = yield* drumBatches();
   const shapes = yield* sharedKneeShapes(tracker);
   [...frames.values(), ...drums.map(({ geometry }) => geometry), ...Object.values(shapes)].forEach(
@@ -96,11 +98,14 @@ export const buildInternals: BuildRobotModule = function* (context): Generator<v
       const labels = new Map<BodyLabelId, Object3D>();
       const label = (id: BodyLabelId, parent: Object3D, at: Point) =>
         labels.set(id, anchorAt(parent, at));
-      frames.forEach((geometry, id) =>
-        figure
-          .segment(id as SegmentId)
-          .add(new Mesh(geometry, walker && id === CUT_SEGMENT ? cutFrame : frame)),
-      );
+      frames.forEach((geometry, id) => {
+        const bay = id === CUT_SEGMENT;
+        const mesh = new Mesh(
+          bay && !walker ? bayThigh : geometry,
+          bay && walker ? cutFrame : frame,
+        );
+        figure.segment(id as SegmentId).add(mesh);
+      });
       drums.forEach(({ key, geometry, segment, group, design }) => {
         const drum = paints.use(new Mesh(geometry), paints.paint(group, design));
         figure.segment(segment).add(drum);

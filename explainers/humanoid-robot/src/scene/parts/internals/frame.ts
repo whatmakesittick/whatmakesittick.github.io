@@ -1,6 +1,7 @@
 import type { BufferGeometry } from 'three';
 import type { Point, SegmentId, Side } from '../../../ids';
 import { SIDE_IDS } from '../../../ids';
+import { clearHoles, clearSpans, notched, webPieces } from './access';
 import { HIP_HALF_SPAN, HIP_YAW_Y } from './drums';
 import type { Axis } from './shapes';
 import { SHADE } from './shapes';
@@ -23,17 +24,25 @@ const RIB_SPANS = [
   [-0.2, -0.03, 0.066],
   [-0.29, -0.03, 0.054],
 ] as const;
-const THIGH_CAST: Cast = {
-  web: 0.004,
-  depth: 0.0075,
-  lip: 0.006,
-  ribs: RIB_SPANS.map(([y, back, front]) => [
+const THIGH_LIP = 0.006;
+const THIGH_WEB = {
+  width: 0.07,
+  top: -0.045,
+  bottom: -0.335,
+  z: -0.012,
+  thickness: 0.008,
+} as const;
+
+function ribs(spans: typeof RIB_SPANS | ReturnType<typeof clearSpans>): Outline[] {
+  return spans.map(([y, back, front]) => [
     [back, y - RIB_HALF],
     [front, y - RIB_HALF],
     [front, y + RIB_HALF],
     [back, y + RIB_HALF],
-  ]),
-};
+  ]);
+}
+
+const THIGH_CAST: Cast = { web: 0.004, depth: 0.0075, lip: THIGH_LIP, ribs: ribs(RIB_SPANS) };
 const SHIN_CAST: Cast = { web: 0.004, depth: 0.006, lip: 0.005, ribs: [] };
 
 export const PINS = {
@@ -313,12 +322,27 @@ function upperArm(side: Side): BufferGeometry {
   ]);
 }
 
-function thigh(side: Side): BufferGeometry {
+function thighWeb(from: number, to: number): BufferGeometry {
+  const { width, z, thickness } = THIGH_WEB;
+  return block([width, from - to, thickness], [0, (from + to) / 2, z], 0.003);
+}
+
+function thighCheeks(open: boolean): BufferGeometry[] {
+  const { top, bottom } = THIGH_WEB;
+  if (!open)
+    return [...castCheeks(THIGH_CHEEK, THIGH_HOLES, THIGH_X, THIGH_CAST), thighWeb(top, bottom)];
+  const cast = { ...THIGH_CAST, ribs: ribs(clearSpans(RIB_SPANS, THIGH_LIP)) };
+  return [
+    ...castCheeks(notched(THIGH_CHEEK), clearHoles(THIGH_HOLES), THIGH_X, cast),
+    ...webPieces(top, bottom).map(([from, to]) => thighWeb(from, to)),
+  ];
+}
+
+function thigh(side: Side, open = false): BufferGeometry {
   const s = sign(side);
   const pin = PINS.hipThigh;
   return merged([
-    ...castCheeks(THIGH_CHEEK, THIGH_HOLES, THIGH_X, THIGH_CAST),
-    block([0.07, 0.29, 0.008], [0, -0.19, -0.012], 0.003),
+    ...thighCheeks(open),
     block([0.08, 0.016, 0.04], [0, -0.062, -0.025], 0.005),
     block([0.03, 0.012, 0.03], [0, pin[1] - 0.015, pin[2] - 0.018], 0.003),
     ...ears(pin, 0.0095, [0.005, 0.024, 0.024]),
@@ -362,6 +386,10 @@ export function footLugGeometry(): BufferGeometry {
       return [...ears(pin, 0.0085, [0.004, 0.03, 0.02]), rod(0.003, 0.022, pin, 'x')];
     }),
   ]);
+}
+
+export function bayThighGeometry(): BufferGeometry {
+  return thigh('right', true);
 }
 
 export function* frameGeometries(): Generator<void, Map<SegmentId, BufferGeometry>, void> {
