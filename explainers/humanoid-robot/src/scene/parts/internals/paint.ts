@@ -26,7 +26,7 @@ const REVEAL_DARKEN = 0.3;
 const FOCUS_HALO = 0.6;
 const ASLEEP_DARKEN = 0.5;
 const WAVE_SPAN = 0.4;
-const WAKE_SECONDS = FIT_KEYS.lightOn - FIT_KEYS.flexStart;
+const WAKE_SECONDS = FIT_KEYS.headUp - FIT_KEYS.flexEnd;
 const REACH: Partial<Record<MaterialGroup, number>> = {
   shoulderActuator: 0.3,
   hipActuator: 0.35,
@@ -58,7 +58,7 @@ export interface Palette {
 }
 
 export function wakeOf({ fit, seconds }: RobotReading): number {
-  return fit.fitted ? clamp((seconds - FIT_KEYS.flexStart) / WAKE_SECONDS, 0, 1) : 0;
+  return fit.fitted ? clamp((seconds - FIT_KEYS.flexEnd) / WAKE_SECONDS, 0, 1) : 0;
 }
 
 export function waveAt(wake: number, reach: number): number {

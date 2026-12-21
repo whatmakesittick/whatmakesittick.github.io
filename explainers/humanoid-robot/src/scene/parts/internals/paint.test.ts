@@ -11,11 +11,11 @@ function readingAt(seconds: number, fitted = true): RobotReading {
 }
 
 describe('the new robot waking', () => {
-  it('follows the scrubber second from the knee flex to the light', () => {
-    expect(wakeOf(readingAt(FIT_KEYS.flexStart))).toBe(0);
-    expect(wakeOf(readingAt(FIT_KEYS.lightOn))).toBe(1);
+  it('follows the scrubber second from the end of the knee flex to the head up', () => {
+    expect(wakeOf(readingAt(FIT_KEYS.flexEnd))).toBe(0);
+    expect(wakeOf(readingAt(FIT_KEYS.headUp))).toBe(1);
     expect(wakeOf(readingAt(FIT_KEYS.headLiftStart))).toBeGreaterThan(0);
-    expect(wakeOf(readingAt(FIT_KEYS.flexStart - 1))).toBe(0);
+    expect(wakeOf(readingAt(FIT_KEYS.flexStart))).toBe(0);
   });
 
   it('stays asleep when the part was never fitted', () => {
