@@ -1,5 +1,5 @@
 import { clamp, toRadians } from '@core/math';
-import type { Point } from '../../ids';
+import type { GaitId, Point } from '../../ids';
 import { FOOT } from '../skeleton';
 import type { FootPose } from './legs';
 import { SHIN_M, THIGH_M } from './limbs';
@@ -39,40 +39,43 @@ export function rolledAnkleAhead(pitch: number): number {
 }
 
 const REACH_ROUNDS = 16;
-const ANKLE_ROOM_RAD = toRadians(28);
+const ANKLE_ROOM_RAD: Readonly<Record<GaitId, number>> = {
+  gen2: toRadians(28),
+  flat: toRadians(39.5),
+};
 const KNEE_FLOOR_RAD = toRadians(15);
 const LEG_SPAN_M = Math.sqrt(
   THIGH_M ** 2 + SHIN_M ** 2 + 2 * THIGH_M * SHIN_M * Math.cos(KNEE_FLOOR_RAD),
 );
 
-function fits(hip: Point, foot: FootPose): boolean {
+function fits(hip: Point, foot: FootPose, gait: GaitId): boolean {
   const ahead = hip[2] - foot.ankle[2];
   const high = hip[1] - foot.ankle[1];
   const span = Math.hypot(hip[0] - foot.ankle[0], ahead, high);
   if (span > LEG_SPAN_M) return false;
   const cosine = (SHIN_M ** 2 + span ** 2 - THIGH_M ** 2) / (2 * SHIN_M * span);
   const shinTilt = Math.atan2(ahead, high) + Math.acos(clamp(cosine, -1, 1));
-  return shinTilt + foot.pitch <= ANKLE_ROOM_RAD;
+  return shinTilt + foot.pitch <= ANKLE_ROOM_RAD[gait];
 }
 
-export function reachingFoot(flatAnkle: Point, pitch: number, hip: Point): FootPose {
+export function reachingFoot(flatAnkle: Point, pitch: number, hip: Point, gait: GaitId): FootPose {
   const wanted = rolledFoot(flatAnkle, pitch);
-  if (pitch > 0 || fits(hip, wanted)) return wanted;
+  if (pitch > 0 || fits(hip, wanted, gait)) return wanted;
   let low = -TOE_MAX_RAD;
   let high = Math.min(pitch, 0);
   for (let round = 0; round < REACH_ROUNDS; round += 1) {
     const middle = (low + high) / 2;
-    if (fits(hip, rolledFoot(flatAnkle, middle))) low = middle;
+    if (fits(hip, rolledFoot(flatAnkle, middle), gait)) low = middle;
     else high = middle;
   }
   return rolledFoot(flatAnkle, low);
 }
 
-export function ankleRoomPitch(hip: Point, foot: FootPose): number {
+export function ankleRoomPitch(hip: Point, foot: FootPose, gait: GaitId): number {
   const ahead = hip[2] - foot.ankle[2];
   const high = hip[1] - foot.ankle[1];
   const span = Math.min(Math.hypot(hip[0] - foot.ankle[0], ahead, high), THIGH_M + SHIN_M);
   const cosine = (SHIN_M ** 2 + span ** 2 - THIGH_M ** 2) / (2 * SHIN_M * span);
   const shinTilt = Math.atan2(ahead, high) + Math.acos(clamp(cosine, -1, 1));
-  return Math.min(foot.pitch, ANKLE_ROOM_RAD - shinTilt);
+  return Math.min(foot.pitch, ANKLE_ROOM_RAD[gait] - shinTilt);
 }

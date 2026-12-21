@@ -8,6 +8,7 @@ export type { FourierFit, GaitCurveKey } from './gaitData';
 export const STRIDE_SECONDS = 2 * STEP_SECONDS;
 export const STANCE_SHARE = GAIT_DATA.stanceShare;
 export const HALF_STRIDE = 0.5;
+export const DOUBLE_SUPPORT_SECONDS = (STANCE_SHARE - HALF_STRIDE) * STRIDE_SECONDS;
 
 export function wrapShare(share: number): number {
   return share - Math.floor(share);

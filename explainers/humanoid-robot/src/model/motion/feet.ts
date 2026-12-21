@@ -11,7 +11,6 @@ import type { FootPose } from './legs';
 import { rolledFoot } from './roll';
 
 export const LAST_STRIKE_SECONDS = HEEL_STRIKES[HEEL_STRIKES.length - 1].lands;
-export const DOUBLE_SUPPORT_SECONDS = (STANCE_SHARE - 0.5) * STRIDE_SECONDS;
 export const SWING_LIFT_M = 0.05;
 
 const TOE_RELAX_SHARE = 0.5;

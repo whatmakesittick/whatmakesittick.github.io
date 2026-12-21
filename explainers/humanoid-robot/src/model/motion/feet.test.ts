@@ -3,7 +3,8 @@ import { toRadians } from '@core/math';
 import { FOOTFALLS } from '../layout';
 import { CLOSING_STEP, FIT_KEYS, HEEL_STRIKES } from '../phases';
 import { FOOT } from '../skeleton';
-import { DOUBLE_SUPPORT_SECONDS, footPhaseAt } from './feet';
+import { footPhaseAt } from './feet';
+import { DOUBLE_SUPPORT_SECONDS } from './gaitCurve';
 import { rolledFoot } from './roll';
 
 const NEAR = 1e-9;

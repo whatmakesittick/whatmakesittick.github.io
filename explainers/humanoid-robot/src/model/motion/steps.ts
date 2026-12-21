@@ -31,7 +31,7 @@ function plantedFoot(
   root: RootTransform,
 ): FootPose {
   const { pitch } = stanceFoot(step, seconds, gait);
-  return reachingFoot(step.ankle, pitch, hipAt(side, root));
+  return reachingFoot(step.ankle, pitch, hipAt(side, root), gait);
 }
 
 function liftPose(side: Side, phase: Swinging, gait: GaitId): FootPose {
@@ -91,7 +91,7 @@ export function footAt(side: Side, seconds: number, gait: GaitId, root: RootTran
   if (phase.kind === 'stance') return plantedFoot(side, phase.step, seconds, gait, root);
   if (gait === 'gen2' && phase.to.walking) {
     const swing = dataSwing(side, phase, seconds);
-    return { ...swing, pitch: ankleRoomPitch(hipAt(side, root), swing) };
+    return { ...swing, pitch: ankleRoomPitch(hipAt(side, root), swing, gait) };
   }
   const swing = plannedSwing(
     liftPose(side, phase, gait),
@@ -99,5 +99,5 @@ export function footAt(side: Side, seconds: number, gait: GaitId, root: RootTran
     phase.progress,
     SWING_LIFT_M[gait],
   );
-  return { ...swing, pitch: ankleRoomPitch(hipAt(side, root), swing) };
+  return { ...swing, pitch: ankleRoomPitch(hipAt(side, root), swing, gait) };
 }

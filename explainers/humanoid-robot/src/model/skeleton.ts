@@ -341,7 +341,7 @@ const LIMB_JOINTS: readonly LimbJoint[] = [
     segment: 'Foot',
     axis: 'x',
     rightSign: -1,
-    limitsDeg: [-45, 30],
+    limitsDeg: [-45, 40],
     design: 'linear3900',
   },
   {

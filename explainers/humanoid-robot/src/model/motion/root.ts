@@ -116,10 +116,17 @@ function withinReach(root: RootTransform, seconds: number, gait: GaitId): RootTr
   return { ...root, position: [x, height, z] };
 }
 
+const FLAT_STOP_DELAY_SECONDS = 0.3;
+const STOP_FROM: Readonly<Record<GaitId, number>> = {
+  gen2: LAST_STRIKE_SECONDS,
+  flat: LAST_STRIKE_SECONDS + FLAT_STOP_DELAY_SECONDS,
+};
+const RATE_SECONDS = 0.001;
+
 export function rootAt(seconds: number, gait: GaitId): RootTransform {
-  if (seconds <= LAST_STRIKE_SECONDS) return walkRoot(seconds, gait);
+  if (seconds <= STOP_FROM[gait]) return walkRoot(seconds, gait);
   if (seconds >= FIT_KEYS.settleStart) return withinReach(stationRoot(seconds), seconds, gait);
-  const share = smoothstep(seconds, LAST_STRIKE_SECONDS, FIT_KEYS.settleStart);
+  const share = smoothstep(seconds, STOP_FROM[gait], FIT_KEYS.settleStart);
   const blended = blendRoots(walkRoot(seconds, gait), stationRoot(seconds), share);
   const [x, y] = blended.position;
   return { ...blended, position: [x, y, stoppingZ(seconds, gait)] };
@@ -131,11 +138,17 @@ function hermiteInto(from: number, to: number, startSlope: number, share: number
   return (2 * s3 - 3 * s2 + 1) * from + (s3 - 2 * s2 + share) * startSlope + (3 * s2 - 2 * s3) * to;
 }
 
+function walkZ(seconds: number, gait: GaitId): number {
+  return walkRoot(seconds, gait).position[2];
+}
+
 function stoppingZ(seconds: number, gait: GaitId): number {
-  const span = FIT_KEYS.settleStart - LAST_STRIKE_SECONDS;
-  const share = (seconds - LAST_STRIKE_SECONDS) / span;
-  const from = walkRoot(LAST_STRIKE_SECONDS, gait).position[2];
-  return hermiteInto(from, STATION_Z, WALK_SPEED * span, share);
+  const start = STOP_FROM[gait];
+  const span = FIT_KEYS.settleStart - start;
+  const share = (seconds - start) / span;
+  const from = walkZ(start, gait);
+  const speed = (from - walkZ(start - RATE_SECONDS, gait)) / RATE_SECONDS;
+  return hermiteInto(from, STATION_Z, speed * span, share);
 }
 
 export function stationZ(seconds: number): number {

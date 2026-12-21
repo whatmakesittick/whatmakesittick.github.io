@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { toDegrees, toRadians } from '@core/math';
 import { FIT_IDS, GAIT_IDS, SIDE_IDS } from '../../ids';
 import type { FitId, GaitId, Point, Pose, SegmentId, Side, SkeletonTransforms } from '../../ids';
-import { CYCLE_SECONDS, FIT_KEYS } from '../phases';
+import { CYCLE_SECONDS, FIT_KEYS, HEEL_STRIKES, STEP_SECONDS } from '../phases';
+import { robotAt } from '../robot';
 import {
   FOOT,
   GRASP_POINT,
@@ -40,15 +41,16 @@ const LIMITS = {
   jointJerkDeg: 6,
   toeJerkDeg: 8,
   speed: [0.52, 0.62],
-  leadGen2M: 0.03,
-  leadFlatM: 0.18,
+  leadBehindGen2M: -0.02,
+  leadAheadGen2M: 0.1,
+  leadFlatM: 0.06,
   loadShare: 0.005,
 };
 const MID_SWING = [0.4, 0.6];
 const LEG_JOINT = /Hip|Knee|Ankle|Toe|torso/;
 const LIMIT_SLACK = 1e-9;
 const KNEE_BENDS_DEG = [0, 40, 110];
-const LAST_THIRD = 2 / 3;
+const STEP_COUNT = HEEL_STRIKES.length;
 const TOE_BASE: Point = [0, FOOT.soleY - FOOT.toeHingeY, 0];
 const TOE_TIP: Point = [0, FOOT.soleY - FOOT.toeHingeY, FOOT.toeTipZ - FOOT.toeHingeZ];
 const HEEL: Point = [0, FOOT.soleY, FOOT.heelZ];
@@ -110,6 +112,36 @@ function rightShare(com: Point, right: Point, left: Point): number {
   const dz = right[2] - left[2];
   const along = ((com[0] - left[0]) * dx + (com[2] - left[2]) * dz) / (dx * dx + dz * dz);
   return Math.min(Math.max(along, 0), 1);
+}
+
+interface PageLead {
+  readonly flat: Worst;
+  readonly behind: Worst;
+  readonly ahead: Worst;
+}
+
+function pageReadings(fit: FitId, gait: GaitId): PageLead {
+  const flat = worst(0);
+  const behind = worst(-Infinity);
+  const ahead = worst(Infinity);
+  const steps = new Map<number, { low: number; high: number }>();
+  Array.from({ length: Math.round(CYCLE_SECONDS / STEP) + 1 }, (_, i) => i * STEP).forEach((at) => {
+    const { balance } = robotAt(at, { fit, gait, kneeBend: null, grip: 'right' });
+    const where = `${at.toFixed(2)} s`;
+    if (at > FIT_KEYS.settleStart) return;
+    above(flat, Math.abs(balance.lead), where);
+    const step = Math.min(Math.floor(at / STEP_SECONDS), STEP_COUNT - 1);
+    const range = steps.get(step) ?? { low: Infinity, high: -Infinity };
+    steps.set(step, {
+      low: Math.min(range.low, balance.lead),
+      high: Math.max(range.high, balance.lead),
+    });
+  });
+  steps.forEach(({ low, high }, step) => {
+    above(behind, low, `step ${step}`);
+    below(ahead, high, `step ${step}`);
+  });
+  return { flat, behind, ahead };
 }
 
 function walking(frame: Frame): boolean {
@@ -188,24 +220,10 @@ function measure(fit: FitId, gait: GaitId) {
   const first = walk[0].pose.root.position[2];
   const last = walk[walk.length - 1].pose.root.position[2];
   const speed = (last - first) / LAST_STRIKE_SECONDS;
-  const lead = worst(gait === 'gen2' ? Infinity : 0);
   const load = worst(Infinity);
   walk.forEach(({ at, skeleton }) => {
     const down = planted(at);
     const com = centreOfMass(skeleton, true);
-    if (down.length === 1) {
-      const phase = footPhaseAt(down[0], at);
-      if (phase.kind !== 'stance') return;
-      const otherLifted = Math.max(
-        ...SIDE_IDS.map((side) => {
-          const other = footPhaseAt(side, at);
-          return other.kind === 'swing' ? other.progress : 0;
-        }),
-      );
-      const offset = com[2] - centreOfPressure(down[0], at, gait)[2];
-      if (gait === 'gen2' && otherLifted >= LAST_THIRD) below(lead, offset, `${at.toFixed(2)} s`);
-      if (gait === 'flat') above(lead, Math.abs(offset), `${at.toFixed(2)} s`);
-    }
     if (down.length === 2) {
       const right = centreOfPressure('right', at, gait);
       const left = centreOfPressure('left', at, gait);
@@ -214,7 +232,18 @@ function measure(fit: FitId, gait: GaitId) {
       below(load, withPart - without, `${at.toFixed(2)} s`);
     }
   });
-  return { slip, floor, clearance, pelvisJerk, jointJerk, toeJerk, doubleShare, speed, lead, load };
+  return {
+    slip,
+    floor,
+    clearance,
+    pelvisJerk,
+    jointJerk,
+    toeJerk,
+    doubleShare,
+    speed,
+    load,
+    ...pageReadings(fit, gait),
+  };
 }
 
 const RESULTS = FIT_IDS.flatMap((fit) =>
@@ -231,9 +260,14 @@ function table(): string {
     `| leg and torso joint jerk, ${fit} ${gait} | ${LIMITS.jointJerkDeg} deg | ${r.jointJerk.value.toFixed(2)} deg | ${r.jointJerk.where} |`,
     `| toe hinge jerk, ${fit} ${gait} | ${LIMITS.toeJerkDeg} deg | ${r.toeJerk.value.toFixed(2)} deg | ${r.toeJerk.where} |`,
     `| walk speed, ${fit} ${gait} | 0.57 +- 0.05 m/s | ${r.speed.toFixed(3)} m/s | 0 to 9.1 s |`,
-    gait === 'gen2'
-      ? `| CoM lead in last third of single support, ${fit} | >= 3 cm | ${(r.lead.value * 100).toFixed(1)} cm | ${r.lead.where} |`
-      : `| CoM off mid-foot in single support, ${fit} | spec 2 cm, test ${LIMITS.leadFlatM * 100} cm | ${(r.lead.value * 100).toFixed(1)} cm | ${r.lead.where} |`,
+    ...(gait === 'gen2'
+      ? [
+          `| page lead, least behind in a step, ${fit} | <= ${LIMITS.leadBehindGen2M * 100} cm | ${(r.behind.value * 100).toFixed(1)} cm | ${r.behind.where} |`,
+          `| page lead, least ahead in a step, ${fit} | >= ${LIMITS.leadAheadGen2M * 100} cm | ${(r.ahead.value * 100).toFixed(1)} cm | ${r.ahead.where} |`,
+        ]
+      : [
+          `| page lead off the pressure point, 0 to 9.8 s, ${fit} | ${LIMITS.leadFlatM * 100} cm | ${(r.flat.value * 100).toFixed(1)} cm | ${r.flat.where} |`,
+        ]),
     `| right share rise with the part, ${fit} ${gait} | ${LIMITS.loadShare * 100} pp | ${(r.load.value * 100).toFixed(2)} pp | ${r.load.where} |`,
   ]);
   return ['| probe | limit | worst | where |', '| --- | --- | --- | --- |', ...rows].join('\n');
@@ -264,9 +298,14 @@ describe('walk probes', () => {
         expect(r.speed).toBeGreaterThanOrEqual(LIMITS.speed[0]);
         expect(r.speed).toBeLessThanOrEqual(LIMITS.speed[1]);
       });
-      it('falls forward over the toe in gen2 and stays over the foot in flat', () => {
-        if (gait === 'gen2') expect(r.lead.value).toBeGreaterThanOrEqual(LIMITS.leadGen2M);
-        else expect(r.lead.value).toBeLessThanOrEqual(LIMITS.leadFlatM);
+      it('reads the centre of mass behind then far ahead in every gen2 step', () => {
+        if (gait !== 'gen2') return;
+        expect(r.behind.value).toBeLessThanOrEqual(LIMITS.leadBehindGen2M);
+        expect(r.ahead.value).toBeGreaterThanOrEqual(LIMITS.leadAheadGen2M);
+      });
+      it('keeps the flat pressure point under the centre of mass through the walk', () => {
+        if (gait !== 'flat') return;
+        expect(r.flat.value).toBeLessThanOrEqual(LIMITS.leadFlatM);
       });
       it('puts more weight on the right foot with the part held', () => {
         expect(r.load.value).toBeGreaterThanOrEqual(LIMITS.loadShare);
