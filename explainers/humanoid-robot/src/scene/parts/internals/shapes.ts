@@ -5,7 +5,6 @@ import {
   Float32BufferAttribute,
   LatheGeometry,
   Matrix4,
-  Path,
   Quaternion,
   Shape,
   Vector2,
@@ -30,6 +29,7 @@ const AXES: Readonly<Record<Axis, Vector3>> = {
   z: new Vector3(0, 0, 1),
 };
 
+const ONE = new Vector3(1, 1, 1);
 const matrix = new Matrix4();
 const turn = new Quaternion();
 
@@ -46,22 +46,17 @@ export function prepared(geometry: BufferGeometry, shade: number = SHADE.metal):
 }
 
 export function merged(parts: readonly BufferGeometry[]): BufferGeometry {
-  const result = mergeGeometries([...parts]);
+  const result = mergeGeometries(parts as BufferGeometry[]);
   parts.forEach((part) => part.dispose());
-  if (!result) throw new Error('internals: geometries do not merge');
   return result;
 }
 
-export function placed(
-  geometry: BufferGeometry,
-  at: Point,
-  axis: Axis = 'y',
-  spin = 0,
-): BufferGeometry {
-  turn.setFromUnitVectors(UP, AXES[axis]);
-  if (spin !== 0) turn.multiply(new Quaternion().setFromAxisAngle(UP, spin));
-  geometry.applyMatrix4(matrix.compose(new Vector3(...at), turn, new Vector3(1, 1, 1)));
-  return geometry;
+export function axisTurn(axis: Axis): Quaternion {
+  return turn.setFromUnitVectors(UP, AXES[axis]);
+}
+
+export function placed(geometry: BufferGeometry, at: Point, axis: Axis = 'y'): BufferGeometry {
+  return geometry.applyMatrix4(matrix.compose(new Vector3(...at), axisTurn(axis), ONE));
 }
 
 export function lathe(profile: Profile, segments: number, shade?: number): BufferGeometry {
@@ -95,11 +90,9 @@ export function boltRing(
   axis: Axis,
   size?: number,
 ): BufferGeometry[] {
-  return Array.from({ length: count }, (_, i) => {
-    const angle = (i / count) * Math.PI * 2;
-    const local = new Vector3(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
-    local.applyQuaternion(turn.setFromUnitVectors(UP, AXES[axis]));
-    return bolt([centre[0] + local.x, centre[1] + local.y, centre[2] + local.z], axis, size);
+  return circle(radius, count).map(([x, z]) => {
+    const at = new Vector3(x, 0, z).applyQuaternion(axisTurn(axis)).add(new Vector3(...centre));
+    return bolt(at.toArray(), axis, size);
   });
 }
 
@@ -118,11 +111,11 @@ export function plate(spec: PlateSpec): BufferGeometry {
   const { outline, holes = [], thickness, normal = 'x', offset = 0, bevel = 0.002 } = spec;
   const shape = new Shape(outline.map(([a, b]) => new Vector2(a, b)));
   holes.forEach(([a, b, radius]) => {
-    const hole = new Path();
+    const hole = new Shape();
     hole.absarc(a, b, radius, 0, Math.PI * 2, true);
     shape.holes.push(hole);
   });
-  if (spec.cutout) shape.holes.push(new Path(spec.cutout.map(([a, b]) => new Vector2(a, b))));
+  if (spec.cutout) shape.holes.push(new Shape(spec.cutout.map(([a, b]) => new Vector2(a, b))));
   const depth = Math.max(thickness - bevel * 2, 1e-4);
   const geometry = new ExtrudeGeometry(shape, {
     depth,
@@ -135,20 +128,17 @@ export function plate(spec: PlateSpec): BufferGeometry {
   geometry.translate(0, 0, -depth / 2);
   if (normal === 'x') geometry.rotateY(-QUARTER);
   if (normal === 'y') geometry.rotateX(QUARTER);
-  const shift = AXES[normal].clone().multiplyScalar(offset);
-  geometry.translate(shift.x, shift.y, shift.z);
+  geometry.translate(...AXES[normal].clone().multiplyScalar(offset).toArray());
   return prepared(geometry, spec.shade);
 }
 
-export function eye(outer: number, inner: number, width: number, at: Point): BufferGeometry {
-  const ring = plate({
+export function eye(outer: number, inner: number, width: number): BufferGeometry {
+  return plate({
     outline: circle(outer, 20),
     holes: [[0, 0, inner]],
     thickness: width,
     bevel: Math.min(0.0015, width / 4),
   });
-  ring.translate(...at);
-  return ring;
 }
 
 export function circle(radius: number, count: number): [number, number][] {

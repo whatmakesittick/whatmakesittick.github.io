@@ -1,47 +1,16 @@
+import { CylinderGeometry } from 'three';
+import type { Object3D } from 'three';
 import { clamp, lerp, smoothstep } from '@core/math';
-import { FOOT } from '../../../model/skeleton';
+import type { MaterialFinish } from '@core/scene/materials';
+import type { AssemblyState } from '../../../ids';
 
-export const RENDER_ORDER = { map: 20, marker: 21, arrow: 22 } as const;
+export const OVERLAY = { transparent: true, depthTest: false, depthWrite: false } as const;
 
-export interface ArrowStyle {
-  readonly shaft: number;
-  readonly head: number;
-  readonly headLength: number;
-}
-
-export const ARROW_PER_M: ArrowStyle = { shaft: 0.0021, head: 0.0068, headLength: 0.022 };
-
-export const FORCE_SCALE = {
-  perBodyWeight: 0.25,
-  kneePerN: 1e-4,
-  handPerN: 0.004,
-  shown: 0.002,
-} as const;
-
-export const MARKER = {
-  disc: 0.0105,
-  discMax: 0.028,
-  dot: 0.0062,
-  dotMax: 0.02,
-  plumb: 0.0009,
-  tick: 0.0085,
-  tickMax: 0.022,
-  glow: 0.03,
-  glowMax: 0.045,
-  lift: 0.002,
-} as const;
-
-export const SOLE = {
-  halfWidth: FOOT.width / 2,
-  heelZ: FOOT.heelZ,
-  toeZ: FOOT.toeTipZ,
-  hingeZ: FOOT.toeHingeZ,
-  corner: 0.032,
-  halo: 0.045,
-  lift: 0.0015,
-} as const;
-
-const VIEW = { near: 0.4, far: 6, quietFrom: 1.8, quietBy: 4.6, quietShare: 0.55 } as const;
+const NEAR_M = 0.4;
+const FAR_M = 6;
+const QUIET_FROM_M = 1.8;
+const QUIET_BY_M = 4.6;
+const QUIET_SHARE = 0.55;
 const SETTLED = 0.01;
 
 export interface ViewScale {
@@ -49,10 +18,35 @@ export interface ViewScale {
   readonly quiet: number;
 }
 
+export interface Effect {
+  readonly object: Object3D;
+  draw(view: ViewScale, state?: AssemblyState): void;
+}
+
+export function glowFinish(tone: string, emissiveIntensity: number, roughness: number) {
+  return {
+    color: tone,
+    emissive: tone,
+    emissiveIntensity,
+    roughness,
+    ...OVERLAY,
+  } satisfies MaterialFinish;
+}
+
+export function unitShaft(sides: number): CylinderGeometry {
+  return new CylinderGeometry(1, 1, 1, sides, 1, true).translate(0, 0.5, 0);
+}
+
+export function overlay<T extends Object3D>(object: T, renderOrder: number): T {
+  object.renderOrder = renderOrder;
+  object.frustumCulled = false;
+  return object;
+}
+
 export function viewScale(cameraDistance: number): ViewScale {
   return {
-    size: clamp(cameraDistance, VIEW.near, VIEW.far),
-    quiet: lerp(1, VIEW.quietShare, smoothstep(cameraDistance, VIEW.quietFrom, VIEW.quietBy)),
+    size: clamp(cameraDistance, NEAR_M, FAR_M),
+    quiet: lerp(1, QUIET_SHARE, smoothstep(cameraDistance, QUIET_FROM_M, QUIET_BY_M)),
   };
 }
 

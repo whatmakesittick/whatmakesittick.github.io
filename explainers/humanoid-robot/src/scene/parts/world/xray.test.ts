@@ -2,14 +2,14 @@ import { MeshStandardMaterial, PerspectiveCamera, Vector3 } from 'three';
 import type { WebGLProgramParametersWithUniforms, WebGLRenderer } from 'three';
 import { describe, expect, it } from 'vitest';
 import type { Point } from '../../../ids';
-import { FixtureXray, ZONE } from './xray';
-import type { ZoneReach } from './xray';
+import { createXray } from './xray';
+import type { Reach } from './xray';
 
 const POST_X = 0.55;
 const POST_Z = 0.5;
 const SUBJECT: Point = [0, 1.1, POST_Z];
-const REACH: ZoneReach = {
-  [ZONE.right]: {
+const REACH: Reach[] = [
+  {
     axes: [
       [
         [-POST_X, 0, POST_Z],
@@ -18,7 +18,7 @@ const REACH: ZoneReach = {
     ],
     blocks: true,
   },
-  [ZONE.left]: {
+  {
     axes: [
       [
         [POST_X, 0, POST_Z],
@@ -27,7 +27,7 @@ const REACH: ZoneReach = {
     ],
     blocks: true,
   },
-  [ZONE.crossbar]: {
+  {
     axes: [
       [
         [-0.7, 2.45, POST_Z],
@@ -36,12 +36,12 @@ const REACH: ZoneReach = {
     ],
     blocks: false,
   },
-};
+];
 const SHADER_SOURCE =
   '#include <common>\n#include <begin_vertex>\n#include <clipping_planes_fragment>';
 
 function fadesFrom(eye: Point, target: Point = SUBJECT): Vector3 {
-  const xray = new FixtureXray(REACH);
+  const xray = createXray(REACH);
   const material = xray.patch(new MeshStandardMaterial());
   const shader = {
     uniforms: {},

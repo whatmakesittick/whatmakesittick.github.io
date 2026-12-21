@@ -1,200 +1,170 @@
 import { CatmullRomCurve3, Group, Object3D, TubeGeometry, Vector3 } from 'three';
-import type { MaterialFinish } from '@core/scene/materials';
 import type { Point } from '../../../ids';
 import { FIXTURE } from '../../../model/layout';
-import { FINISH } from '../../finishes';
-import { materialOf, meshOf } from '../context';
+import { materialOf } from '../context';
 import type { PartContext } from '../context';
-import { BEAM, BEAM_TOP, crossbar, emptyPaint, hoist, plate, post } from './gantry';
-import type { Paint } from './gantry';
-import { block, merged, ring, rod } from './shapes';
-import { FixtureXray, tagZone, ZONE } from './xray';
-import type { Segment, Zone, ZoneReach } from './xray';
+import { BEAM_SPAN, BEAM_Y, hoist, iBeam, plate, post } from './gantry';
+import { block, emptyPaint, paintMeshes, ring, rod, SIDES } from './shapes';
+import type { Paint, Tone } from './shapes';
+import { createXray, tagZone, ZONE } from './xray';
+import type { Segment, Xray, Zone } from './xray';
 
 const { postX, postZ, postWidth, postHeight, hoistCentre, hoistSize, cradleTopY } = FIXTURE;
-const HOOK = { top: hoistCentre[1] - hoistSize[1] / 2, block: [0.05, 0.055, 0.045] } as const;
 const FRAME_TOP = 1.702;
-const LUG = { width: 0.035, height: 0.03, thickness: 0.012, ring: 0.012, clamp: 0.02 } as const;
-export const SPREADER = { y: 2.035, half: 0.15, radius: 0.011 } as const;
-export const STRAP = {
-  x: 0.115,
-  bottom: FRAME_TOP + LUG.height + LUG.ring + LUG.clamp,
-  width: 0.035,
-  thickness: 0.004,
-} as const;
-export const ARM = { y: cradleTopY - 0.035, size: [0.05, 0.06] as const, end: 0.215 } as const;
-const CLAMP = { size: [0.04, 0.1, 0.12] as const, pad: 0.012 } as const;
-export const SADDLE = { front: 0.2, radius: 0.014, pad: [0.06, 0.02, 0.11] as const } as const;
-const PENDANT = { x: postX + 0.1, bottom: 1.32, box: [0.06, 0.15, 0.05] as const } as const;
-const LINK = { radius: 0.009, tube: 0.0025, pitch: 0.013 } as const;
+const LUG_HEIGHT = 0.03;
+const LUG_RING = 0.012;
+const LUG_CLAMP = 0.02;
+const HOOK_HEIGHT = 0.055;
+const LINK_RADIUS = 0.009;
+const CLAMP_WIDTH = 0.04;
+const CLAMP_PAD = 0.012;
+const SEAT_PAD = 0.02;
+const PENDANT_BOTTOM = 1.32;
+const PENDANT_BOX: Point = [0.06, 0.15, 0.05];
 const LABEL_LIFT = 0.02;
+export const SPREADER_Y = 2.035;
+export const SPREADER_HALF = 0.15;
+export const STRAP_X = 0.115;
+export const STRAP_BOTTOM = FRAME_TOP + LUG_HEIGHT + LUG_RING + LUG_CLAMP;
+export const ARM_Y = cradleTopY - 0.035;
+export const ARM_END = 0.215;
+export const SADDLE_FRONT = 0.2;
 
-function chainRun(paint: Paint, x: number, top: number, bottom: number, z: number): void {
-  for (let y = top - LINK.radius, i = 0; y > bottom; y -= LINK.pitch, i += 1) {
-    paint.chain.push(ring([x, y, z], LINK.radius, LINK.tube, [0, (i % 2) * (Math.PI / 2), 0]));
+function rigging({ steel, yellow, black, chain }: Paint): void {
+  const hookY = SPREADER_Y + 0.045;
+  const top = hoistCentre[1] - hoistSize[1] / 2;
+  for (let y = top - LINK_RADIUS, i = 0; y > hookY + HOOK_HEIGHT / 2; y -= 0.013, i += 1) {
+    chain.push(ring([0, y, postZ], LINK_RADIUS, 0.0025, [0, (i % 2) * (Math.PI / 2), 0]));
   }
-}
-
-function rigging(paint: Paint): void {
-  const hookY = SPREADER.y + 0.045;
-  chainRun(paint, 0, HOOK.top, hookY + HOOK.block[1] / 2, postZ);
-  paint.yellow.push(block([...HOOK.block], [0, hookY, postZ], 0.01));
-  paint.steel.push(
-    ring([0, SPREADER.y + 0.012, postZ], 0.014, 0.004),
-    rod([-SPREADER.half, SPREADER.y, postZ], [SPREADER.half, SPREADER.y, postZ], SPREADER.radius),
+  yellow.push(block([0.05, HOOK_HEIGHT, 0.045], [0, hookY, postZ], 0.01));
+  steel.push(
+    ring([0, SPREADER_Y + 0.012, postZ], 0.014, 0.004),
+    rod([-SPREADER_HALF, SPREADER_Y, postZ], [SPREADER_HALF, SPREADER_Y, postZ], 0.011),
   );
-  [-1, 1].forEach((s) => {
-    const x = s * STRAP.x;
-    const length = SPREADER.y - STRAP.bottom;
-    paint.yellow.push(
-      block([STRAP.width, length, STRAP.thickness], [x, STRAP.bottom + length / 2, postZ], 0.0015),
+  const length = SPREADER_Y - STRAP_BOTTOM;
+  const eye = FRAME_TOP + LUG_HEIGHT;
+  SIDES.forEach((s) => {
+    const x = s * STRAP_X;
+    yellow.push(block([0.035, length, 0.004], [x, STRAP_BOTTOM + length / 2, postZ], 0.0015));
+    steel.push(
+      block([0.035, LUG_HEIGHT, 0.012], [x, FRAME_TOP + LUG_HEIGHT / 2, postZ], 0.003),
+      ring([x, eye, postZ], LUG_RING, 0.003, [0, Math.PI / 2, 0]),
     );
-    lug(paint, x);
-    paint.steel.push(ring([x, SPREADER.y, postZ], 0.016, 0.004));
+    black.push(block([0.042, LUG_CLAMP, 0.016], [x, eye + LUG_RING + LUG_CLAMP / 2, postZ], 0.004));
+    steel.push(ring([x, SPREADER_Y, postZ], 0.016, 0.004));
   });
 }
 
-function lug(paint: Paint, x: number): void {
-  const eye = FRAME_TOP + LUG.height;
-  paint.steel.push(
-    block([LUG.width, LUG.height, LUG.thickness], [x, FRAME_TOP + LUG.height / 2, postZ], 0.003),
-    ring([x, eye, postZ], LUG.ring, 0.003, [0, Math.PI / 2, 0]),
+function cradleArm({ steel, yellow, black }: Paint, s: number): void {
+  const length = postX - postWidth / 2 - ARM_END;
+  const x = s * (ARM_END - 0.02);
+  const grip: Point = [x, ARM_Y + 0.1, postZ + 0.06];
+  steel.push(
+    block([0.13, 0.1, 0.13], [s * postX, ARM_Y, postZ], 0.006),
+    block([length, 0.06, 0.05], [s * (ARM_END + length / 2), ARM_Y, postZ], 0.005),
+    block([CLAMP_WIDTH, 0.1, 0.12], [s * (ARM_END - CLAMP_WIDTH / 2), ARM_Y, postZ], 0.005),
   );
-  const clamp = eye + LUG.ring + LUG.clamp / 2;
-  paint.black.push(block([0.042, LUG.clamp, 0.016], [x, clamp, postZ], 0.004));
-}
-
-function saddleCurve(): CatmullRomCurve3 {
-  const z = postZ + SADDLE.front;
-  const y = ARM.y;
-  const points = [
-    [-ARM.end, y, postZ + 0.06],
-    [-ARM.end + 0.01, y, z - 0.04],
-    [-0.13, y - 0.01, z],
-    [0, y - 0.015, z + 0.005],
-    [0.13, y - 0.01, z],
-    [ARM.end - 0.01, y, z - 0.04],
-    [ARM.end, y, postZ + 0.06],
-  ];
-  return new CatmullRomCurve3(points.map(([a, b, c]) => new Vector3(a, b, c)));
-}
-
-function cradleArm(paint: Paint, s: number): void {
-  const length = postX - postWidth / 2 - ARM.end;
-  paint.steel.push(
-    block([0.13, 0.1, 0.13], [s * postX, ARM.y, postZ], 0.006),
-    block([length, ARM.size[1], ARM.size[0]], [s * (ARM.end + length / 2), ARM.y, postZ], 0.005),
-    block([...CLAMP.size], [s * (ARM.end - CLAMP.size[0] / 2), ARM.y, postZ], 0.005),
-  );
-  const padX = s * (ARM.end - CLAMP.size[0] - CLAMP.pad / 2);
-  paint.black.push(block([CLAMP.pad, 0.08, 0.1], [padX, ARM.y, postZ], 0.004));
-  const pivot: Point = [s * (ARM.end - 0.02), ARM.y + 0.05, postZ - 0.02];
-  const grip: Point = [s * (ARM.end - 0.02), ARM.y + 0.1, postZ + 0.06];
-  paint.steel.push(rod(pivot, grip, 0.006, 8));
-  paint.yellow.push(rod(grip, [grip[0], grip[1] + 0.012, grip[2] + 0.045], 0.011, 10));
-}
-
-function saddle(paint: Paint): void {
-  const curve = saddleCurve();
-  paint.steel.push(new TubeGeometry(curve, 40, SADDLE.radius, 10, false));
-  const front = curve.getPoint(0.5);
-  const seat = cradleTopY - SADDLE.pad[1];
-  paint.steel.push(rod([0, front.y, front.z], [0, seat, postZ + 0.02], 0.012, 10));
-  paint.black.push(block([...SADDLE.pad], [0, seat + SADDLE.pad[1] / 2, postZ], 0.008));
-}
-
-function pendant(paint: Paint): void {
-  const { x, bottom, box } = PENDANT;
-  const top = BEAM_TOP - BEAM.height / 2;
-  paint.steel.push(block([0.03, 0.03, 0.06], [x, top, postZ], 0.003));
-  paint.black.push(rod([x, top, postZ], [x, bottom + box[1] / 2, postZ], 0.005, 6));
-  paint.yellow.push(block([...box], [x, bottom, postZ], 0.01));
-  [0.04, 0, -0.04].forEach((dy, i) =>
-    paint.black.push(
-      rod(
-        [x, bottom + dy, postZ + box[2] / 2],
-        [x, bottom + dy, postZ + box[2] / 2 + 0.006],
-        i === 0 ? 0.011 : 0.009,
-        12,
-      ),
+  black.push(
+    block(
+      [CLAMP_PAD, 0.08, 0.1],
+      [s * (ARM_END - CLAMP_WIDTH - CLAMP_PAD / 2), ARM_Y, postZ],
+      0.004,
     ),
   );
+  steel.push(rod([x, ARM_Y + 0.05, postZ - 0.02], grip, 0.006, 8));
+  yellow.push(rod(grip, [x, grip[1] + 0.012, grip[2] + 0.045], 0.011, 10));
 }
 
-const FINISH_OF: Readonly<Record<keyof Paint, MaterialFinish>> = {
-  steel: FINISH.fixtureSteel,
-  orange: FINISH.hoistOrange,
-  black: FINISH.satinBlack,
-  yellow: FINISH.safetyYellow,
-  chain: FINISH.darkSteel,
-};
-const PAINTS = Object.keys(FINISH_OF) as (keyof Paint)[];
-const ARM_AXIS = (s: number): Segment => [
-  [s * postX, ARM.y, postZ],
-  [s * ARM.end, ARM.y, postZ],
-];
-const POST_AXIS = (s: number): Segment => [
-  [s * postX, 0, postZ],
-  [s * postX, postHeight, postZ],
-];
-const SPAN = postX + BEAM.overhang;
-const BEAM_AXIS: Segment = [
-  [-SPAN, BEAM_TOP - BEAM.height / 2, postZ],
-  [SPAN, BEAM_TOP - BEAM.height / 2, postZ],
-];
-const REACH: ZoneReach = {
-  [ZONE.right]: { axes: [POST_AXIS(-1), ARM_AXIS(-1)], blocks: true },
-  [ZONE.left]: { axes: [POST_AXIS(1), ARM_AXIS(1)], blocks: true },
-  [ZONE.crossbar]: { axes: [BEAM_AXIS], blocks: false },
-};
-
-function zoned(paint: Paint, zone: Zone, build: () => void): void {
-  const before = PAINTS.map((name) => paint[name].length);
-  build();
-  PAINTS.forEach((name, i) => paint[name].slice(before[i]).forEach((part) => tagZone(part, zone)));
+function saddle({ steel, black }: Paint): void {
+  const z = postZ + SADDLE_FRONT;
+  const y = ARM_Y;
+  const back = postZ + 0.06;
+  const curve = new CatmullRomCurve3([
+    new Vector3(-ARM_END, y, back),
+    new Vector3(-ARM_END + 0.01, y, z - 0.04),
+    new Vector3(-0.13, y - 0.01, z),
+    new Vector3(0, y - 0.015, z + 0.005),
+    new Vector3(0.13, y - 0.01, z),
+    new Vector3(ARM_END - 0.01, y, z - 0.04),
+    new Vector3(ARM_END, y, back),
+  ]);
+  const front = curve.getPoint(0.5);
+  const seat = cradleTopY - SEAT_PAD;
+  steel.push(
+    new TubeGeometry(curve, 40, 0.014, 10, false),
+    rod([0, front.y, front.z], [0, seat, postZ + 0.02], 0.012, 10),
+  );
+  black.push(block([0.06, SEAT_PAD, 0.11], [0, seat + SEAT_PAD / 2, postZ], 0.008));
 }
 
-function fixturePaint(): Paint {
-  const paint = emptyPaint();
-  zoned(paint, ZONE.right, () => {
-    post(paint, -postX, postZ, true);
-    cradleArm(paint, -1);
+function pendant({ steel, yellow, black }: Paint): void {
+  const x = postX + 0.1;
+  const face = postZ + PENDANT_BOX[2] / 2;
+  steel.push(block([0.03, 0.03, 0.06], [x, BEAM_Y, postZ], 0.003));
+  black.push(rod([x, BEAM_Y, postZ], [x, PENDANT_BOTTOM + PENDANT_BOX[1] / 2, postZ], 0.005, 6));
+  yellow.push(block(PENDANT_BOX, [x, PENDANT_BOTTOM, postZ], 0.01));
+  [0.04, 0, -0.04].forEach((dy, i) => {
+    const y = PENDANT_BOTTOM + dy;
+    black.push(rod([x, y, face], [x, y, face + 0.006], i ? 0.009 : 0.011, 12));
   });
-  zoned(paint, ZONE.left, () => {
-    post(paint, postX, postZ, true);
-    cradleArm(paint, 1);
-    pendant(paint);
-  });
-  zoned(paint, ZONE.crossbar, () => crossbar(paint, postZ));
-  zoned(paint, ZONE.none, () => {
-    saddle(paint);
-    hoist(paint, postZ, true);
-    plate(paint, postZ, true);
-    rigging(paint);
-  });
-  return paint;
+}
+
+function axis(x: number, y: number, toX: number, toY: number): Segment {
+  return [
+    [x, y, postZ],
+    [toX, toY, postZ],
+  ];
+}
+
+const REACH = [
+  ...SIDES.map((s) => ({
+    axes: [axis(s * postX, 0, s * postX, postHeight), axis(s * postX, ARM_Y, s * ARM_END, ARM_Y)],
+    blocks: true,
+  })),
+  { axes: [axis(-BEAM_SPAN, BEAM_Y, BEAM_SPAN, BEAM_Y)], blocks: false },
+];
+
+function zoned(paint: Paint, zone: Zone, build: (part: Paint) => void): void {
+  const part = emptyPaint();
+  build(part);
+  (Object.keys(part) as Tone[]).forEach((tone) =>
+    paint[tone].push(...part[tone].map((one) => tagZone(one, zone))),
+  );
 }
 
 export interface FixtureBuild {
   readonly group: Group;
   readonly label: Object3D;
-  readonly xray: FixtureXray;
+  readonly xray: Xray;
 }
 
 export function buildFixture(context: PartContext): FixtureBuild {
-  const paint = fixturePaint();
-  const xray = new FixtureXray(REACH);
+  const paint = emptyPaint();
+  SIDES.forEach((s, zone) =>
+    zoned(paint, zone as Zone, (part) => {
+      post(part, s * postX, postZ, true);
+      cradleArm(part, s);
+      if (s > 0) pendant(part);
+    }),
+  );
+  zoned(paint, ZONE.crossbar, (part) => part.steel.push(iBeam(postZ)));
+  zoned(paint, ZONE.none, (part) => {
+    saddle(part);
+    hoist(part, postZ, true);
+    plate(part, postZ, true);
+    rigging(part);
+  });
+  const xray = createXray(REACH);
   const group = new Group();
-  PAINTS.forEach((name) => {
-    const material = xray.patch(materialOf(context, 'fixture', FINISH_OF[name]));
-    const mesh = meshOf(context, merged(paint[name]), material);
-    mesh.name = `fixture-${name}`;
+  const meshes = paintMeshes(context, paint, (finish) =>
+    xray.patch(materialOf(context, 'fixture', finish)),
+  );
+  meshes.forEach((mesh) => {
     mesh.onBeforeRender = (_renderer, _scene, camera) => xray.follow(camera);
-    group.add(mesh);
   });
   const label = new Object3D();
   const [hx, hy, hz] = hoistCentre;
   label.position.set(hx, hy, hz + hoistSize[2] / 2 + LABEL_LIFT);
-  group.add(label);
+  group.add(...meshes, label);
   return { group, label, xray };
 }

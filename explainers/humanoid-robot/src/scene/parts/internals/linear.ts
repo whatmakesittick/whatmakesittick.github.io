@@ -8,16 +8,12 @@ import type { Palette } from './paint';
 
 export type LinearDesign = 'linear3900' | 'linear8000';
 
-export interface LinearPin {
-  readonly parent: SegmentId;
-  readonly child: SegmentId;
-  readonly from: Point;
-  readonly to: Point;
-}
+export type LinearPin = readonly [parent: SegmentId, child: SegmentId, from: Point, to: Point];
 
 export interface LinearSet {
   readonly group: MaterialGroup;
   readonly design: LinearDesign;
+  readonly rodLength: number;
   readonly pins: readonly LinearPin[];
 }
 
@@ -28,40 +24,46 @@ export interface LinearShapes {
   readonly housingLength: number;
 }
 
-const mirrored = ([x, y, z]: Point, side: Side): Point =>
-  side === 'right' ? [-x, y, z] : [x, y, z];
+const mirrored = ([x, y, z]: Point, side: Side, outward = 1): Point => [
+  side === 'right' ? -x * outward : x * outward,
+  y,
+  z,
+];
 
 export const LINEAR_SETS: readonly LinearSet[] = [
   {
     group: 'elbowActuator',
     design: 'linear3900',
-    pins: SIDE_IDS.map((side) => ({
-      parent: `${side}UpperArm`,
-      child: `${side}Forearm`,
-      from: PINS.elbowUpper,
-      to: PINS.elbowForearm,
-    })),
+    rodLength: 0.15,
+    pins: SIDE_IDS.map((side) => [
+      `${side}UpperArm`,
+      `${side}Forearm`,
+      PINS.elbowUpper,
+      PINS.elbowForearm,
+    ]),
   },
   {
     group: 'hipActuator',
     design: 'linear8000',
-    pins: SIDE_IDS.map((side) => ({
-      parent: 'pelvis',
-      child: `${side}Thigh`,
-      from: mirrored(PINS.hipPelvis, side),
-      to: PINS.hipThigh,
-    })),
+    rodLength: 0.2,
+    pins: SIDE_IDS.map((side) => [
+      'pelvis',
+      `${side}Thigh`,
+      mirrored(PINS.hipPelvis, side),
+      PINS.hipThigh,
+    ]),
   },
   {
     group: 'ankleActuators',
     design: 'linear3900',
+    rodLength: 0.24,
     pins: SIDE_IDS.flatMap((side) =>
-      [1, -1].map((outward) => ({
-        parent: `${side}Shin` as const,
-        child: `${side}Foot` as const,
-        from: mirrored([PINS.ankleShin[0] * outward, PINS.ankleShin[1], PINS.ankleShin[2]], side),
-        to: mirrored([PINS.ankleFoot[0] * outward, PINS.ankleFoot[1], PINS.ankleFoot[2]], side),
-      })),
+      [1, -1].map((outward): LinearPin => [
+        `${side}Shin`,
+        `${side}Foot`,
+        mirrored(PINS.ankleShin, side, outward),
+        mirrored(PINS.ankleFoot, side, outward),
+      ]),
     ),
   },
 ];
@@ -76,20 +78,23 @@ const basis = new Matrix4();
 
 function toWorld(skeleton: SkeletonTransforms, id: SegmentId, local: Point, out: Vector3) {
   const { position, quaternion } = skeleton[id];
-  turn.set(...quaternion);
   return out
     .set(...local)
-    .applyQuaternion(turn)
+    .applyQuaternion(turn.set(...quaternion))
     .add(new Vector3(...position));
 }
 
-export function linearBasis(skeleton: SkeletonTransforms, pin: LinearPin, out: Matrix4): number {
-  toWorld(skeleton, pin.parent, pin.from, start);
-  toWorld(skeleton, pin.child, pin.to, end);
+export function linearBasis(
+  skeleton: SkeletonTransforms,
+  [parent, child, from, to]: LinearPin,
+  out: Matrix4,
+): number {
+  toWorld(skeleton, parent, from, start);
+  toWorld(skeleton, child, to, end);
   along.subVectors(start, end);
   const length = along.length();
   along.normalize();
-  across.set(1, 0, 0).applyQuaternion(turn.set(...skeleton[pin.parent].quaternion));
+  across.set(1, 0, 0).applyQuaternion(turn.set(...skeleton[parent].quaternion));
   across.addScaledVector(along, -across.dot(along)).normalize();
   third.crossVectors(across, along);
   out.makeBasis(across, along, third).setPosition(start);
@@ -103,33 +108,32 @@ export interface LinearInstance {
 }
 
 export function mountLinear(
-  set: LinearSet,
+  { group, design, pins }: LinearSet,
   shapes: LinearShapes,
   palette: Palette,
 ): LinearInstance {
-  const count = set.pins.length;
-  const housing = new InstancedMesh(shapes.housing, undefined, count);
-  const rod = new InstancedMesh(shapes.rod, shapes.rodMaterial, count);
-  palette.use(housing, palette.paint(set.group, set.design));
-  [housing, rod].forEach((mesh) => {
+  const housing = new InstancedMesh(shapes.housing, undefined, pins.length);
+  const rod = new InstancedMesh(shapes.rod, shapes.rodMaterial, pins.length);
+  palette.use(housing, palette.paint(group, design));
+  const objects = [housing, rod];
+  objects.forEach((mesh) => {
     mesh.instanceMatrix.setUsage(DynamicDrawUsage);
     mesh.frustumCulled = false;
   });
   const anchor = new Object3D();
   housing.add(anchor);
   return {
-    objects: [housing, rod],
+    objects,
     anchor,
     setState(skeleton) {
-      set.pins.forEach((pin, i) => {
+      pins.forEach((pin, i) => {
         const length = linearBasis(skeleton, pin, basis);
         housing.setMatrixAt(i, basis);
         if (i === 0) anchor.position.copy(start).addScaledVector(along, -shapes.housingLength / 2);
         basis.setPosition(start.addScaledVector(along, -length));
         rod.setMatrixAt(i, basis);
       });
-      housing.instanceMatrix.needsUpdate = true;
-      rod.instanceMatrix.needsUpdate = true;
+      objects.forEach((mesh) => (mesh.instanceMatrix.needsUpdate = true));
     },
   };
 }

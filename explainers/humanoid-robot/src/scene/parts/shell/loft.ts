@@ -1,5 +1,7 @@
-import { BufferGeometry, Float32BufferAttribute, Matrix4 } from 'three';
-import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { BufferGeometry, Float32BufferAttribute } from 'three';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { clamp } from '@core/math';
+import { superPow } from '../geometry/shapes';
 
 export interface Ring {
   readonly y: number;
@@ -29,15 +31,25 @@ export interface LoftOptions {
   readonly bevel?: number;
   readonly bottom?: EdgeAt;
   readonly top?: EdgeAt;
-  readonly bulge?: (angle: number, v: number) => number;
+}
+
+interface ProfilePoint {
+  readonly v: number;
+  readonly inset: number;
+  readonly offset: number;
 }
 
 const ELLIPSE = 2;
-const FULL_TURN = Math.PI * 2;
-const BEVEL_STEPS = [0, 0.3, 1] as const;
-const END_BEVEL = [0, 0.35, 1] as const;
+const DEFAULTS: RingAt = { rx: 0, rz: 0, cx: 0, cz: 0, power: ELLIPSE };
+const KEYS = Object.keys(DEFAULTS) as (keyof RingAt)[];
+const BEVEL_STEPS = [0, 0.3, 1];
+const END_BEVEL = 0.35;
 
 export const INNER_ATTRIBUTE = 'shellInner';
+
+export function ring(y: number, rx: number, rz: number, cz = 0, power = ELLIPSE, cx = 0): Ring {
+  return { y, rx, rz, cx, cz, power };
+}
 
 function catmull(a: number, b: number, c: number, d: number, t: number): number {
   const t2 = t * t;
@@ -47,36 +59,18 @@ function catmull(a: number, b: number, c: number, d: number, t: number): number 
   );
 }
 
-function field(ring: Ring, key: keyof RingAt): number {
-  if (key === 'cx') return ring.cx ?? 0;
-  if (key === 'cz') return ring.cz ?? 0;
-  if (key === 'power') return ring.power ?? ELLIPSE;
-  return ring[key];
-}
-
-export function ringAt(rings: readonly Ring[], y: number, out: RingAt): RingAt {
+export function ringAt(rings: readonly Ring[], y: number, out: RingAt = { ...DEFAULTS }): RingAt {
   const last = rings.length - 1;
   let i = 0;
   while (i < last - 1 && y > rings[i + 1].y) i += 1;
-  const span = rings[i + 1].y - rings[i].y;
-  const t = Math.min(1, Math.max(0, (y - rings[i].y) / span));
-  const pick = (k: number) => rings[Math.min(last, Math.max(0, k))];
-  for (const key of ['rx', 'rz', 'cx', 'cz', 'power'] as const) {
-    out[key] = catmull(
-      field(pick(i - 1), key),
-      field(pick(i), key),
-      field(pick(i + 1), key),
-      field(pick(i + 2), key),
-      t,
-    );
+  const t = clamp((y - rings[i].y) / (rings[i + 1].y - rings[i].y), 0, 1);
+  for (const key of KEYS) {
+    const at = (k: number) => rings[clamp(k, 0, last)][key] ?? DEFAULTS[key];
+    out[key] = catmull(at(i - 1), at(i), at(i + 1), at(i + 2), t);
   }
   out.rx = Math.max(0, out.rx);
   out.rz = Math.max(0, out.rz);
   return out;
-}
-
-function superPow(value: number, exponent: number): number {
-  return Math.sign(value) * Math.abs(value) ** exponent;
 }
 
 export function ringPoint(ring: RingAt, angle: number, offset: number, out: number[]): void {
@@ -85,122 +79,83 @@ export function ringPoint(ring: RingAt, angle: number, offset: number, out: numb
   out[2] = ring.cz + Math.max(0, ring.rz + offset) * superPow(Math.cos(angle), e);
 }
 
-interface ProfilePoint {
-  readonly v: number;
-  readonly inset: number;
-  readonly offset: number;
-}
-
-function wallProfile(rows: number, wall: number, bevel: number): ProfilePoint[] {
-  const outer: ProfilePoint[] = [];
-  for (let k = 0; k <= rows; k += 1) outer.push({ v: k / rows, inset: 0, offset: 0 });
-  const rim = (v: number, inner: boolean): ProfilePoint[] =>
+function profileOf(rows: number, wall?: number, bevel = 0): ProfilePoint[] {
+  const outer = Array.from({ length: rows + 1 }, (_, k) => ({ v: k / rows, inset: 0, offset: 0 }));
+  if (wall === undefined) return outer;
+  const rim = (v: number, inner: boolean) =>
     BEVEL_STEPS.map((s) => ({
       v,
       inset: bevel * (1 - s),
       offset: inner ? -wall + bevel * s : -bevel * s,
     }));
-  const topOuter = rim(1, false);
-  const topInner = rim(1, true).reverse();
-  const inner = outer.map((p) => ({ v: p.v, inset: 0, offset: -wall })).reverse();
-  const bottomInner = rim(0, true);
-  const bottomOuter = rim(0, false).reverse();
+  const inner = outer.map(({ v }) => ({ v, inset: 0, offset: -wall })).reverse();
   return [
     ...outer.slice(1, -1),
-    ...topOuter,
-    ...topInner,
+    ...rim(1, false),
+    ...rim(1, true).reverse(),
     ...inner.slice(1, -1),
-    ...bottomInner,
-    ...bottomOuter,
+    ...rim(0, true),
+    ...rim(0, false).reverse(),
   ];
 }
 
-function singleProfile(rows: number): ProfilePoint[] {
-  const points: ProfilePoint[] = [];
-  for (let k = 0; k <= rows; k += 1) points.push({ v: k / rows, inset: 0, offset: 0 });
-  return points;
+function columnAngles(a0: number, a1: number, columns: number, closed: boolean, bevel: number) {
+  const step = (a1 - a0) / columns;
+  const result = Array.from({ length: closed ? columns : columns + 1 }, (_, c) => [
+    a0 + step * c,
+    0,
+  ]);
+  if (closed || bevel <= 0) return result;
+  const rim = (from: number, sign: number) => [from + sign * step * 0.4 * END_BEVEL, 1 - END_BEVEL];
+  return [[a0, 1], rim(a0, 1), ...result.slice(1, -1), rim(a1, -1), [a1, 1]];
 }
 
 export function loft(options: LoftOptions): BufferGeometry {
   const { rings, rows, columns, wall, bevel = 0 } = options;
   const [a0, a1] = options.arc ?? [-Math.PI, Math.PI];
-  const closedAround = a1 - a0 >= FULL_TURN - 1e-6;
+  const closedAround = a1 - a0 >= Math.PI * 2 - 1e-6;
   const closedProfile = wall !== undefined;
-  const profile = closedProfile ? wallProfile(rows, wall, bevel) : singleProfile(rows);
+  const profile = profileOf(rows, wall, bevel);
   const bottom = options.bottom ?? (() => rings[0].y);
   const top = options.top ?? (() => rings[rings.length - 1].y);
-  const ring: RingAt = { rx: 0, rz: 0, cx: 0, cz: 0, power: ELLIPSE };
+  const ring = { ...DEFAULTS };
   const point = [0, 0, 0];
   const positions: number[] = [];
   const indices: number[] = [];
   const inner: number[] = [];
-  const columnsAt = columnAngles(a0, a1, columns, closedAround, closedProfile ? bevel : 0);
-  const cols = columnsAt.length;
-  for (const [angle, shrink] of columnsAt) {
+  const angles = columnAngles(a0, a1, columns, closedAround, closedProfile ? bevel : 0);
+  for (const [angle, shrink] of angles) {
     const yb = bottom(angle);
     const yt = top(angle);
     for (const p of profile) {
-      const direction = p.v < 0.5 ? 1 : -1;
-      const y = yb + (yt - yb) * p.v + direction * p.inset;
-      const offset = shrunk(p.offset, wall ?? 0, bevel * shrink);
-      ringAt(rings, y, ring);
-      ringPoint(ring, angle, offset + (options.bulge?.(angle, p.v) ?? 0), point);
+      const y = yb + (yt - yb) * p.v + (p.v < 0.5 ? 1 : -1) * p.inset;
+      const amount = bevel * shrink;
+      const offset = amount > 0 ? clamp(p.offset, -(wall ?? 0) + amount, -amount) : p.offset;
+      ringPoint(ringAt(rings, y, ring), angle, offset, point);
       positions.push(point[0], y, point[2]);
-      inner.push(wall !== undefined && p.offset < -wall / 2 ? 1 : 0);
+      inner.push(closedProfile && p.offset < -wall / 2 ? 1 : 0);
     }
   }
   const n = profile.length;
-  const rowsAround = closedProfile ? n : n - 1;
-  const colsAround = closedAround ? cols : cols - 1;
-  for (let c = 0; c < colsAround; c += 1) {
-    const c1 = (c + 1) % cols;
-    for (let r = 0; r < rowsAround; r += 1) {
+  const cols = angles.length;
+  const quad = (a: number, b: number, d: number, e: number) => indices.push(a, b, d, b, e, d);
+  for (let c = 0; c < (closedAround ? cols : cols - 1); c += 1) {
+    for (let r = 0; r < (closedProfile ? n : n - 1); r += 1) {
+      const c1 = ((c + 1) % cols) * n;
       const r1 = (r + 1) % n;
-      const a = c * n + r;
-      const b = c1 * n + r;
-      const d = c * n + r1;
-      const e = c1 * n + r1;
-      indices.push(a, b, d, b, e, d);
+      quad(c * n + r, c1 + r, c * n + r1, c1 + r1);
     }
   }
   if (closedProfile && !closedAround) {
-    capColumn(indices, 0, n, false);
-    capColumn(indices, (cols - 1) * n, n, true);
+    const end = (cols - 1) * n;
+    for (let k = 1; k < n - 1; k += 1) indices.push(0, k, k + 1);
+    for (let k = 1; k < n - 1; k += 1) indices.push(end, end + k + 1, end + k);
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
   geometry.setAttribute(INNER_ATTRIBUTE, new Float32BufferAttribute(inner, 1));
   geometry.setIndex(indices);
   return finish(geometry);
-}
-
-function columnAngles(
-  a0: number,
-  a1: number,
-  columns: number,
-  closedAround: boolean,
-  bevel: number,
-): [number, number][] {
-  const step = (a1 - a0) / columns;
-  const result: [number, number][] = [];
-  const count = closedAround ? columns : columns + 1;
-  for (let c = 0; c < count; c += 1) result.push([a0 + step * c, 0]);
-  if (closedAround || bevel <= 0) return result;
-  const rim = (from: number, sign: number): [number, number][] =>
-    END_BEVEL.slice(1, -1).map((s) => [from + sign * step * 0.4 * s, 1 - s]);
-  return [[a0, 1], ...rim(a0, 1), ...result.slice(1, -1), ...rim(a1, -1).reverse(), [a1, 1]];
-}
-
-function shrunk(offset: number, wall: number, amount: number): number {
-  if (amount <= 0) return offset;
-  return Math.min(-amount, Math.max(-wall + amount, offset));
-}
-
-function capColumn(indices: number[], start: number, count: number, flip: boolean): void {
-  for (let k = 1; k < count - 1; k += 1) {
-    if (flip) indices.push(start, start + k + 1, start + k);
-    else indices.push(start, start + k, start + k + 1);
-  }
 }
 
 export function withInner(geometry: BufferGeometry): BufferGeometry {
@@ -218,20 +173,8 @@ export function finish(geometry: BufferGeometry): BufferGeometry {
   return welded;
 }
 
-const MIRROR_X = new Matrix4().makeScale(-1, 1, 1);
-
-export function mirrored(geometry: BufferGeometry): BufferGeometry {
-  const copy = geometry.clone().applyMatrix4(MIRROR_X);
-  const index = copy.getIndex();
-  if (index) {
-    const order = index.array;
-    for (let i = 0; i < order.length; i += 3) {
-      const second = order[i + 1];
-      order[i + 1] = order[i + 2];
-      order[i + 2] = second;
-    }
-    index.needsUpdate = true;
-  }
-  copy.computeVertexNormals();
-  return copy;
+export function merged(parts: BufferGeometry[]): BufferGeometry {
+  const result = mergeGeometries(parts);
+  for (const part of parts) part.dispose();
+  return result;
 }

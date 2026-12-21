@@ -1,8 +1,17 @@
-import { BufferAttribute, Group, InstancedMesh, Matrix4, Mesh, Quaternion, Vector3 } from 'three';
-import type { BufferGeometry, Color, Material } from 'three';
-import type { AssemblyState, JointId, Point, Side } from '../../../ids';
+import {
+  BufferAttribute,
+  Color,
+  Group,
+  InstancedMesh,
+  Matrix4,
+  Mesh,
+  Quaternion,
+  Vector3,
+} from 'three';
+import type { BufferGeometry, Material } from 'three';
+import type { AssemblyState, JointId, Side } from '../../../ids';
 import type { FigureMount, RobotView } from '../robot/kit';
-import { CableSet } from './cables';
+import { cableSet } from './cables';
 import type { ForearmGeometries } from './forearm';
 import type { HandSources } from './hand';
 import type { ForearmActuator } from './layout';
@@ -11,53 +20,51 @@ import {
   CABLES_PER_DIGIT,
   FERRULE,
   FOREARM_ACTUATORS,
-  ROD_RADIUS,
   WRIST_LEVERS,
-  WRIST_TRAVEL_PER_RAD,
 } from './layout';
 import type { FadeMaterial, HandMaterials, ToneMaterial } from './materials';
 import { DIGITS, HAND_BONE, handSegments, relativeMatrices } from './rig';
-import { SkinnedGeometry } from './skin';
+import type { SkinSource } from './skin';
+import { skinned } from './skin';
 
 export interface ArmShared {
   readonly forearm: ForearmGeometries;
   readonly hand: HandSources;
-  readonly unitRod: BufferGeometry;
-  readonly unitFerrule: BufferGeometry;
+  readonly rod: BufferGeometry;
+  readonly ferrule: BufferGeometry;
   readonly materials: HandMaterials;
   readonly tones: { readonly rotary: ToneMaterial; readonly linear: ToneMaterial };
   readonly fades: { readonly shell: FadeMaterial; readonly covers: FadeMaterial };
 }
 
+export interface Arm {
+  readonly forearm: Group;
+  readonly hand: Group;
+  setState(state: AssemblyState, robot: RobotView): void;
+  setGlow(inflate: number, tone: Color, strength: number): void;
+}
+
 const CURLS = ['Base', 'Mid', 'Tip'] as const;
 const FULL_CURL_RAD = (90 + 100 + 80) * (Math.PI / 180);
 const LINK_RADIUS = 0.0016;
-const WRIST_ROD_RADIUS = 0.0024;
-const CABLE_ACTUATORS = FOREARM_ACTUATORS.filter(({ cable }) => cable >= 0);
+const CABLE_COUNT = FOREARM_ACTUATORS.filter(({ cable }) => cable >= 0).length;
 const up = new Vector3(0, 1, 0);
 const from = new Vector3();
 const to = new Vector3();
+const lever = new Vector3();
+const middle = new Vector3();
 const direction = new Vector3();
 const rotation = new Quaternion();
 const scale = new Vector3();
 const instance = new Matrix4();
+const glowTone = new Color();
 
-export interface Arm {
-  readonly forearm: Group;
-  readonly hand: Group;
-  readonly glow: Mesh;
-  setState(state: AssemblyState, robot: RobotView): void;
-  setGlow(inflate: number, tone: Color | null, strength: number): void;
-}
-
-function setRod(mesh: InstancedMesh, i: number, a: Point, b: Point, radius: number): void {
-  from.set(...a);
-  to.set(...b);
-  direction.subVectors(to, from);
+function setRod(mesh: InstancedMesh, i: number, a: Vector3, b: Vector3, radius: number): void {
+  direction.subVectors(b, a);
   const length = Math.max(direction.length(), 1e-4);
   rotation.setFromUnitVectors(up, direction.divideScalar(length));
-  instance.compose(from.add(to).multiplyScalar(0.5), rotation, scale.set(radius, length, radius));
-  mesh.setMatrixAt(i, instance);
+  middle.addVectors(a, b).multiplyScalar(0.5);
+  mesh.setMatrixAt(i, instance.compose(middle, rotation, scale.set(radius, length, radius)));
 }
 
 function mirrored(side: Side): Group {
@@ -72,19 +79,18 @@ export function mountArm(
   shared: ArmShared,
   track: (geometry: BufferGeometry) => void,
 ): Arm {
-  const { materials: m, forearm: g, tones } = shared;
+  const { materials: m, forearm: g, hand: h, tones, fades } = shared;
   const forearm = mirrored(side);
   const hand = mirrored(side);
   figure.segment(`${side}Forearm`).add(forearm);
   figure.segment(`${side}Hand`).add(hand);
-  const { fades } = shared;
-  const covers: Mesh<BufferGeometry, Material> = new Mesh(g.covers, fades.covers.material);
-  const rotary: Mesh<BufferGeometry, Material> = new Mesh(g.wristRotary, tones.rotary.material);
-  const linear: Mesh<BufferGeometry, Material> = new Mesh(g.wristLinear, tones.linear.material);
-  const rods = new InstancedMesh(shared.unitRod, m.rods, FOREARM_ACTUATORS.length + 2);
-  const ferrules = new InstancedMesh(shared.unitFerrule, m.ferrules, CABLE_ACTUATORS.length);
-  const cables = new CableSet();
-  const cableMesh = new Mesh(cables.geometry, m.cable);
+  const covers = new Mesh<BufferGeometry, Material>(g.covers, fades.covers.material);
+  const rotary = new Mesh<BufferGeometry, Material>(g.wristRotary, tones.rotary.material);
+  const linear = new Mesh<BufferGeometry, Material>(g.wristLinear, tones.linear.material);
+  const rods = new InstancedMesh(shared.rod, m.rods, FOREARM_ACTUATORS.length + 2);
+  const ferrules = new InstancedMesh(shared.ferrule, m.ferrules, CABLE_COUNT);
+  const cables = cableSet();
+  const cableMesh = new Mesh<BufferGeometry, Material>(cables.geometry, m.cable);
   [rods, ferrules, cableMesh].forEach((mesh) => (mesh.frustumCulled = false));
   forearm.add(
     new Mesh(g.aluminium, m.frame),
@@ -96,33 +102,28 @@ export function mountArm(
     ferrules,
     cableMesh,
   );
-  const skins = {
-    link: new SkinnedGeometry(shared.hand.link),
-    joints: new SkinnedGeometry(shared.hand.aluminium),
-    satin: new SkinnedGeometry(shared.hand.satin),
-    pads: new SkinnedGeometry(shared.hand.pads),
-    cover: new SkinnedGeometry(shared.hand.cover),
-    glow: new SkinnedGeometry(shared.hand.pads),
-    shell: new SkinnedGeometry(shared.hand.shell),
-  };
-  Object.values(skins).forEach((skin) => track(skin.geometry));
+  const skins = (
+    [
+      [h.cover, m.satin],
+      [h.pads, m.padGlow],
+      [h.shell, fades.shell.material],
+      [h.link, m.link],
+      [h.aluminium, m.joints],
+      [h.satin, m.satin],
+      [h.pads, m.pads],
+    ] as const
+  ).map(([source, material]: readonly [SkinSource, Material]) => {
+    const skin = skinned(source);
+    track(skin.geometry);
+    return { ...skin, mesh: new Mesh<BufferGeometry, Material>(skin.geometry, material) };
+  });
   track(cables.geometry);
-  const glowColors = new BufferAttribute(new Float32Array(skins.glow.vertexCount * 3), 3);
-  skins.glow.geometry.setAttribute('color', glowColors);
-  const palmCover = new Mesh(skins.cover.geometry, m.palmCover);
-  const glow = new Mesh(skins.glow.geometry, m.padGlow);
-  const shell = new Mesh(skins.shell.geometry, fades.shell.material);
-  glow.visible = false;
-  glow.renderOrder = 2;
-  hand.add(
-    new Mesh(skins.link.geometry, m.link),
-    new Mesh(skins.joints.geometry, m.joints),
-    new Mesh(skins.satin.geometry, m.satin),
-    new Mesh(skins.pads.geometry, m.pads),
-    palmCover,
-    glow,
-    shell,
-  );
+  hand.add(...skins.map(({ mesh }) => mesh));
+  const [palmCover, glow, shell] = skins;
+  const glowColors = new BufferAttribute(new Float32Array(h.pads.positions.length), 3);
+  glow.geometry.setAttribute('color', glowColors);
+  glow.mesh.visible = false;
+  glow.mesh.renderOrder = 2;
   const segments = handSegments(side);
   const handBones = segments.map(() => new Matrix4());
   const forearmBones = segments.map(() => new Matrix4());
@@ -133,37 +134,29 @@ export function mountArm(
     robot.pose.joints[`${side}${name}` as JointId] ?? 0;
   const pullOf = (a: ForearmActuator, robot: RobotView): number => {
     if (a.cable >= 0) return travel[Math.floor(a.cable / CABLES_PER_DIGIT)];
-    if (a.role === 'thumbSwing') return CABLE_PULLEY_RADIUS_M * angle(robot, 'ThumbSwing');
-    if (a.role === 'wristPitch') return -WRIST_TRAVEL_PER_RAD * angle(robot, 'WristPitch');
-    if (a.role === 'wristYaw') return -WRIST_TRAVEL_PER_RAD * angle(robot, 'WristYaw');
-    return 0;
+    return a.joint && a.gain ? a.gain * angle(robot, a.joint) : 0;
   };
 
   function placeRods(robot: RobotView): void {
+    let ferrule = 0;
     FOREARM_ACTUATORS.forEach((a, i) => {
-      const pull = pullOf(a, robot);
-      const tip: Point = [a.x, a.bottom - a.rodRest + pull, a.z];
-      const wrist = a.role === 'wristPitch' || a.role === 'wristYaw';
-      setRod(rods, i, [a.x, a.bottom, a.z], tip, wrist ? WRIST_ROD_RADIUS : ROD_RADIUS);
-      const lever = a.role === 'wristPitch' ? 0 : a.role === 'wristYaw' ? 1 : -1;
-      if (lever >= 0) {
-        to.set(...WRIST_LEVERS[lever]).applyMatrix4(forearmBones[HAND_BONE]);
-        setRod(rods, FOREARM_ACTUATORS.length + lever, tip, [to.x, to.y, to.z], LINK_RADIUS);
+      const tip = a.rest + pullOf(a, robot);
+      setRod(rods, i, from.set(a.x, a.bottom, a.z), to.set(a.x, tip, a.z), a.rod);
+      if (a.lever !== undefined) {
+        lever.set(...WRIST_LEVERS[a.lever]).applyMatrix4(forearmBones[HAND_BONE]);
+        setRod(rods, FOREARM_ACTUATORS.length + a.lever, to, lever, LINK_RADIUS);
       }
       if (a.cable >= 0) {
-        const at = CABLE_ACTUATORS.indexOf(a);
-        const end = a.bottom - a.rodRest + pull;
-        setRod(ferrules, at, [a.x, end, a.z], [a.x, end - FERRULE.length, a.z], FERRULE.radius);
+        from.set(a.x, tip - FERRULE.length, a.z);
+        setRod(ferrules, ferrule++, to, from, FERRULE.radius);
       }
     });
-    rods.instanceMatrix.needsUpdate = true;
-    ferrules.instanceMatrix.needsUpdate = true;
+    rods.instanceMatrix.needsUpdate = ferrules.instanceMatrix.needsUpdate = true;
   }
 
   return {
     forearm,
     hand,
-    glow,
     setState(state, robot) {
       relativeMatrices(robot.skeleton, side, `${side}Hand`, segments, handBones);
       relativeMatrices(robot.skeleton, side, `${side}Forearm`, segments, forearmBones);
@@ -172,36 +165,28 @@ export function mountArm(
         travel[d] = CABLE_PULLEY_RADIUS_M * curl;
         tension[d] = Math.min(1, curl / FULL_CURL_RAD);
       });
-      skins.link.apply(handBones);
-      skins.joints.apply(handBones);
-      skins.satin.apply(handBones);
-      skins.pads.apply(handBones);
-      skins.cover.apply(handBones);
-      shell.visible = fades.shell.visibleAt(robot.shell);
-      if (shell.visible) skins.shell.apply(handBones);
-      if (glow.visible) skins.glow.apply(handBones, glowInflate);
+      skins.slice(3).forEach((skin) => skin.apply(handBones));
+      palmCover.apply(handBones);
+      shell.mesh.visible = fades.shell.visibleAt(robot.shell);
+      if (shell.mesh.visible) shell.apply(handBones);
+      if (glow.mesh.visible) glow.apply(handBones, glowInflate);
       placeRods(robot);
       cables.update(forearmBones, travel, tension, m.cableTones);
       const open = state.view.cables;
       covers.material = open ? m.glass : fades.covers.material;
       covers.visible = open || fades.covers.visibleAt(robot.shell);
-      palmCover.material = open ? m.palmGlass : m.palmCover;
+      palmCover.mesh.material = open ? m.palmGlass : m.satin;
       cableMesh.material = open ? m.cableLit : m.cable;
-      const focus = state.focus;
-      rotary.material = focus === 'linear' ? m.grey : tones.rotary.material;
-      linear.material = focus === 'rotary' ? m.grey : tones.linear.material;
+      rotary.material = state.focus === 'linear' ? m.grey : tones.rotary.material;
+      linear.material = state.focus === 'rotary' ? m.grey : tones.linear.material;
     },
     setGlow(inflate, tone, strength) {
-      glow.visible = tone !== null && strength > 0;
-      if (!glow.visible || !tone) return;
+      glow.mesh.visible = strength > 0;
+      if (!glow.mesh.visible) return;
       glowInflate = inflate;
-      skins.glow.apply(handBones, inflate);
-      const colors = glowColors.array as Float32Array;
-      for (let i = 0; i < colors.length; i += 3) {
-        colors[i] = tone.r * strength;
-        colors[i + 1] = tone.g * strength;
-        colors[i + 2] = tone.b * strength;
-      }
+      glow.apply(handBones, inflate);
+      glowTone.copy(tone).multiplyScalar(strength);
+      for (let i = 0; i < glowColors.count; i++) glowTone.toArray(glowColors.array, i * 3);
       glowColors.needsUpdate = true;
     },
   };

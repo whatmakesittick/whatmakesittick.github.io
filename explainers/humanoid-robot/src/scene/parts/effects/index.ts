@@ -4,44 +4,38 @@ import type { Steps } from '@core/scene/pacing';
 import type { PartContext } from '../context';
 import type { BuildEffects, EffectsPart, FixedLabelId } from '../types';
 import { sameScale, viewScale } from './constants';
-import { ForceArrows } from './forces';
-import { BalanceMarkers } from './markers';
-import { PressureMap } from './pressureMap';
+import { forceArrows } from './forces';
+import { balanceMarkers } from './markers';
+import { pressureMap } from './pressureMap';
 
 const START_DISTANCE_M = 4.5;
 
 function* effects(context: PartContext): Steps<EffectsPart> {
-  const group = new Group();
-  const map = new PressureMap(context);
-  const markers = new BalanceMarkers(context);
+  const map = pressureMap(context);
+  const markers = balanceMarkers(context);
   yield;
-  const forces = new ForceArrows(context);
-  group.add(map.mesh, markers.group, forces.group);
+  const forces = forceArrows(context);
+  const parts = [map, markers, forces];
+  const group = new Group();
+  group.add(...parts.map(({ object }) => object));
   let view = viewScale(START_DISTANCE_M);
   let measured = false;
-  map.fade(view);
-  const labels = new Map<FixedLabelId, Object3D>([
-    ['pressurePoint', markers.pressureAnchor],
-    ['centreOfMass', markers.massAnchor],
-    ['groundForce', forces.anchor],
-  ]);
+  map.draw(view);
   return {
     group,
-    labels,
-    setState(state) {
-      map.setState(state);
-      markers.setState(state, view);
-      forces.setState(state, view.size);
-    },
+    labels: new Map<FixedLabelId, Object3D>([
+      ['pressurePoint', markers.pressure],
+      ['centreOfMass', markers.mass],
+      ['groundForce', forces.anchor],
+    ]),
+    setState: (state) => parts.forEach((part) => part.draw(view, state)),
     update(_deltaSeconds, cameraDistance) {
       const next = viewScale(cameraDistance);
       if (measured && sameScale(next, view)) return false;
       const moved = measured;
       measured = true;
       view = next;
-      map.fade(view);
-      markers.layout(view);
-      forces.layout(view.size);
+      parts.forEach((part) => part.draw(view));
       return moved;
     },
     dispose: () => undefined,
