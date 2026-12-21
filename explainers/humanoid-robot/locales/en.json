@@ -116,7 +116,7 @@
     "knee": "Right knee bent",
     "kneePush": "Estimated push in the right knee actuator",
     "newKnee": "New robot's right knee bent",
-    "newKneeTurns": "Screw turns in the new robot's knee",
+    "newKneeTurns": "How far the new robot's roller screw has turned",
     "weight": "Weight on the left foot",
     "grip": "Squeeze on the part",
     "part": "The spare actuator is"
