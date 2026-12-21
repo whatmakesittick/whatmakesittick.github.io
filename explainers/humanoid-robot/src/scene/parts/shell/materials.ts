@@ -17,6 +17,7 @@ export interface StripLight {
 }
 
 const FULL_SHELL = 0.995;
+const WHITE_LIFT = { dark: 5, light: 1.4 } as const;
 
 const NEAR_DISCARD = /* glsl */ `
 float shellDither = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
@@ -78,6 +79,12 @@ function dissolveNear<M extends Material>(material: M): M {
   ]);
 }
 
+function lifted<M extends Material>(material: M, lift: number): M {
+  return patched(material, `shell-lift${lift}`, {}, [
+    ['#include <lights_fragment_maps>', `iblIrradiance *= ${lift.toFixed(2)};`],
+  ]);
+}
+
 function shellFade(): ShellFade {
   const share = { value: 1 };
   const materials: Material[] = [];
@@ -115,13 +122,15 @@ export function shellMaterials(context: PartContext) {
   const fade = shellFade();
   const physical = (group: MaterialGroup, finish: MeshPhysicalMaterialParameters) =>
     owned(context, group, new MeshPhysicalMaterial({ ...finish }));
+  const white = (group: MaterialGroup) =>
+    fade.add(lifted(physical(group, WHITE), WHITE_LIFT[context.scheme]));
   const standard = (group: MaterialGroup, finish: typeof METAL) =>
     dissolveNear(materialOf(context, group, finish));
   return {
     fade,
-    chestWhite: fade.add(physical('chest', WHITE)),
+    chestWhite: white('chest'),
     chestBlack: fade.add(physical('chest', BLACK)),
-    white: fade.add(physical(STRUCTURE_GROUP, WHITE)),
+    white: white(STRUCTURE_GROUP),
     black: fade.add(physical(STRUCTURE_GROUP, BLACK)),
     helmet: dissolveNear(physical('head', coat('#0b0c0e', 0.34, 0.05, 0.9, 0.18))),
     visor: dissolveNear(physical('head', coat('#020304', 0.05, 0.2, 1, 0.03))),

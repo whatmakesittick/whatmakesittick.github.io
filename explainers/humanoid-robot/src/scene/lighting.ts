@@ -22,7 +22,7 @@ const RIM_DIRECTION: Point = [-0.25, 0.65, -1];
 export const HALL_LOOKS: Readonly<Record<Scheme, Record<LightName, LightSetting>>> = {
   dark: {
     key: { color: '#ffe4c4', intensity: 2.6, direction: KEY_DIRECTION },
-    fill: { color: '#9db3d9', intensity: 0.45, direction: FILL_DIRECTION },
+    fill: { color: '#dfe6f1', intensity: 1.3, direction: FILL_DIRECTION },
     rim: { color: '#d6e4ff', intensity: 1.9, direction: RIM_DIRECTION },
   },
   light: {
