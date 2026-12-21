@@ -2,10 +2,10 @@
   "meta": {
     "title": "Como funciona um robô humanoide",
     "eyebrow": "Tesla Optimus",
-    "tagline": "Um robô pronto leva a última peça até outro, ainda inacabado, e a encaixa. Acompanhe a cena para ver como parafusos e cabos fazem o trabalho dos músculos e como uma rede neural, treinada com exemplos, comanda tudo isso.",
-    "description": "Veja em 3D como funciona o humanoide Optimus, da Tesla: fusos em vez de músculos, o andar como queda contida, dedos puxados por cabos e como ele aprende.",
-    "summary": "Numa cena criada por nós, um Optimus leva um atuador de joelho reserva até um robô inacabado e o encaixa. Veja como funcionam os atuadores, o equilíbrio, as mãos e a rede neural que comanda o robô, e o que a Tesla de fato já mostrou.",
-    "socialAlt": "Um robô humanoide branco, de articulações pretas, caminha com um atuador de joelho na mão direita por um galpão de montagem escuro, e a carcaça vai sumindo para revelar os atuadores coloridos por dentro. Ao lado, o título Como funciona um robô humanoide"
+    "tagline": "Um robô pronto leva a última peça que falta até outro, ainda inacabado, e a encaixa no lugar. Acompanhe a cena e veja como parafusos e cabos fazem o papel dos músculos e como uma rede neural aprendeu a comandá-los.",
+    "description": "Veja em 3D como funciona o humanoide Optimus, da Tesla: parafusos em vez de músculos, o andar como queda controlada, dedos movidos a cabos e o aprendizado.",
+    "summary": "Numa cena criada por nós, um Optimus leva um atuador de joelho reserva até um robô inacabado e o encaixa. Veja como funcionam seus atuadores, o equilíbrio e as mãos, como ele aprendeu a se mover e o que a Tesla de fato já mostrou.",
+    "socialAlt": "Um robô humanoide branco, com articulações pretas, atravessa um galpão de montagem escuro levando um atuador de joelho na mão direita. A carcaça vai ficando transparente e deixa ver os atuadores coloridos por dentro. Ao lado, o título Como funciona um robô humanoide"
   },
   "stage": {
     "label": "Modelo interativo de robô humanoide",
@@ -25,7 +25,7 @@
       "settle": "Agachamento",
       "reach": "Aproximação",
       "seat": "Encaixe",
-      "release": "Soltura",
+      "release": "Liberação",
       "stepBack": "Recuo",
       "wake": "Despertar"
     },
@@ -34,22 +34,22 @@
       "settle": "Ir para o agachamento",
       "reach": "Ir para a aproximação",
       "seat": "Ir para o encaixe",
-      "release": "Ir para a soltura",
+      "release": "Ir para a liberação da peça",
       "stepBack": "Ir para o recuo",
       "wake": "Ir para o despertar"
     },
     "detail": {
-      "walk": "o robô pronto dá quatorze passos com o atuador do joelho na mão direita",
+      "walk": "o robô pronto dá catorze passos com o atuador do joelho na mão direita",
       "settle": "ele para diante do suporte e se agacha um pouco",
       "reach": "o braço ergue o atuador e o põe em pé diante do vão vazio",
-      "seat": "a ponta de cima se encaixa no pino, depois a ponta da haste se prende ao mecanismo do joelho",
+      "seat": "a extremidade de cima se encaixa no pino, e depois a ponta da haste, no mecanismo do joelho",
       "release": "os dedos se abrem e a mão volta",
       "stepBack": "ele se levanta, dá um passo para trás e vira a cabeça para olhar",
       "wake": "o robô novo dobra o joelho, levanta a cabeça e acende a faixa de luz do visor"
     },
     "moment": {
-      "kneeFlex": "Joelho se dobra",
-      "awake": "Luz acesa"
+      "kneeFlex": "O joelho dobra",
+      "awake": "A luz acende"
     }
   },
   "controls": {
@@ -97,7 +97,7 @@
       "forces": {
         "name": "Forças",
         "short": "Forças",
-        "hint": "Mostrar a reação do chão e os pontos de equilíbrio (F)"
+        "hint": "Mostrar a reação do solo e os pontos de equilíbrio (F)"
       },
       "cables": {
         "name": "Cabos",
@@ -129,7 +129,7 @@
     "percent": "{{value}}%",
     "turns": "{{value}}",
     "gripValue": "{{grip}} N, escorrega abaixo de {{limit}} N",
-    "emptyHand": "nada na mão",
+    "emptyHand": "mão vazia",
     "place": {
       "hand": "na mão",
       "path": "entrando no lugar",
@@ -152,14 +152,14 @@
     "body": {
       "muscles": "Músculos no seu corpo",
       "musclesValue": "cerca de 600",
-      "motors": "Atuadores no corpo do robô de 2022 da Tesla",
+      "motors": "Atuadores no corpo do robô de 2022, da Tesla",
       "motorsValue": "28, um por articulação",
-      "designs": "Tipos de atuador entre eles",
+      "designs": "Tipos diferentes entre eles",
       "designsValue": "3 rotativos, 3 lineares"
     },
     "knee": {
       "bend": "Dobre os joelhos",
-      "estimate": "Um experimento no modelo. As forças são estimativas nossas, com base num passo de fuso de 5 mm e na nossa leitura do desenho do joelho divulgado pela Tesla.",
+      "estimate": "Experimento no modelo. As forças são estimativas nossas, calculadas com um passo de 5 mm e com a nossa leitura do desenho do joelho divulgado pela Tesla.",
       "turns": "Voltas do fuso de rolos",
       "linkPush": "Força com o mecanismo do joelho",
       "leverPush": "Força com uma alavanca simples",
@@ -171,10 +171,10 @@
     "walk": {
       "feet": "No chão",
       "lead": "Centro de massa em relação ao centro de pressão",
-      "dataSource": "As pernas seguem a média da caminhada em esteira de adultos jovens: Fukuchi, Fukuchi e Duarte (2018), PeerJ 6:e4640, dados sob a licença Creative Commons Atribuição 4.0. Por uma regra nossa, dobramos mais os joelhos, como faz o Gen 2 ao andar. O ritmo, 0,57 m/s, também é escolha nossa: as pessoas costumam andar entre 1,3 e 1,5 m/s, e, pela nossa leitura, o Gen 2 anda mais devagar que o nosso robô no vídeo da Tesla de dezembro de 2023. Os movimentos dos braços são criação nossa."
+      "dataSource": "O movimento das pernas segue a média de adultos jovens andando na esteira, com dados de Fukuchi, Fukuchi e Duarte (2018), PeerJ 6:e4640, sob a licença Creative Commons Atribuição 4.0. Dobramos mais os joelhos, como o Gen 2 faz ao andar, seguindo uma regra nossa. A velocidade, 0,57 m/s, também foi escolha nossa: as pessoas costumam andar a cerca de 1,3 a 1,5 m/s, e no vídeo da Tesla de dezembro de 2023, pela nossa leitura, o Gen 2 anda mais devagar que o nosso robô. Os movimentos dos braços são criação nossa."
     },
     "forearm": {
-      "patent": "Atuadores lineares num antebraço, patente da Tesla de 2026",
+      "patent": "Atuadores lineares num só antebraço, patente da Tesla de 2026",
       "patentValue": "25",
       "body": "Atuadores no corpo inteiro do robô de 2022",
       "bodyValue": "28",
@@ -182,19 +182,19 @@
     },
     "fit": {
       "grip": "Aperto na peça",
-      "need": "Menor aperto que segura a peça",
+      "need": "Aperto mínimo para segurar a peça",
       "weight": "Peso do atuador do joelho",
-      "weightValue": "2,2 kg, que puxam para baixo com cerca de 22 N",
-      "estimate": "Estimativa nossa. A Tesla não divulgou nenhum valor de força de aperto. O atrito entre a mão e a peça e a margem extra para erguê-la são escolhas do modelo."
+      "weightValue": "2,2 kg, que pesam cerca de 22 N",
+      "estimate": "Estimativa nossa: a Tesla não divulgou a força de aperto da mão. O atrito entre a mão e a peça e a margem para erguê-la são valores do próprio modelo."
     },
     "real": {
       "battery": "Bateria no peito do robô de 2022",
       "batteryValue": "2,3 kWh a 52 V",
-      "brain": "Seu cérebro funciona com",
+      "brain": "O seu cérebro consome",
       "brainValue": "cerca de 20 W",
       "computer": "Um computador de robô como o Jetson Thor, da Nvidia, consome",
       "computerValue": "de 40 a 130 W",
-      "pace": "Separação de células da Tesla, 2024",
+      "pace": "Separação de células na Tesla, 2024",
       "paceValue": "uma célula a cada 8 s",
       "parts": "Peças diferentes no Optimus, pelas contas de Musk",
       "partsValue": "cerca de 10.000"
@@ -223,7 +223,7 @@
     "toe": "ponta do pé",
     "pressurePoint": "centro de pressão",
     "centreOfMass": "centro de massa",
-    "groundForce": "reação do chão",
+    "groundForce": "reação do solo",
     "spareActuator": "atuador do joelho",
     "kneeBay": "vão do atuador",
     "fixture": "suporte de montagem",
@@ -232,51 +232,51 @@
   "sections": {
     "body": {
       "title": "Um corpo sem músculos",
-      "p1": "No fim de uma linha de montagem, tarde da noite, um robô inacabado está pendurado num suporte, com o joelho direito ainda vazio. Um robô pronto, do mesmo modelo, chega trazendo a peça que falta: um atuador de joelho reserva. A cena é invenção nossa, inclusive a ideia de que o joelho seja a última peça. A Tesla só mostrou um robô trabalhando em outro robô uma vez, num vídeo curto e encenado, em março de 2023. O que ela mostrou o robô fazendo sozinho se resume à caminhada e a uma única tarefa de fábrica: separar células de bateria.",
-      "p2": "Então, o que faz esse corpo se mexer? Você tem cerca de 600 músculos. O robô que a Tesla apresentou em 2022 tinha 28 <strong>atuadores</strong> no corpo, um para cada articulação, além de outros nas mãos. O atuador faz o papel do músculo: é um motor, uma caixa de redução e sensores reunidos numa peça só. Um <strong>atuador rotativo</strong> gira uma articulação, como uma roda gira no eixo. Um <strong>atuador linear</strong> se alonga e se encurta, como um músculo, com uma diferença: o músculo só sabe puxar.",
-      "p3": "No atuador rotativo da Tesla, o motor aciona um redutor harmônico. Ele pressiona por dentro um copo fino e dentado até deixá-lo oval, encaixado num anel que tem dois dentes a mais. Assim, cada volta do motor faz o copo recuar só dois dentes. O <strong>atuador do ombro</strong> é desse tipo. No atuador linear, o motor gira um fuso, uma espécie de parafuso comprido, que faz uma haste entrar e sair. Os lineares ficam ao longo de um osso, como os músculos: no braço, na canela e, o mais forte de todos, na coxa, onde o <strong>motor do joelho</strong> move a articulação.",
-      "p4": "Por que só seis tipos para 28 articulações? A Tesla simulou do que cada articulação precisa para andar, virar, subir escadas e carregar peso. Para cada uma, deu notas a centenas de milhares de atuadores candidatos, pelo gasto de energia, pela massa e pelo custo, e ficou com os tipos que serviam a várias articulações ao mesmo tempo. Sobraram seis, três rotativos e três lineares. Menos tipos significam lotes maiores, e é disso que a produção em massa precisa. Sem a carcaça, cada cor marca um tipo. Aperte Rotativos ou Lineares para acender uma família, ou Robô aberto para ver o robô inacabado por dentro.",
-      "p5": "No robô de 2022, o <strong>pacote de baterias</strong> era o próprio peito, e o <strong>computador</strong> ficava logo ao lado dele: “não na cabeça, mas bem perto”, nas palavras da Tesla. Os dois robôs da cena foram modelados como o Optimus Gen 2, a última versão que a Tesla descreveu por completo, em dezembro de 2023. Musk mostrou uma versão 2.5 dourada em setembro de 2025, e, até dezembro de 2026, a terceira geração ainda não tinha sido apresentada. A Tesla não divulgou nem o interior nem o tamanho do Gen 2. Por isso o modelo usa os atuadores de 2022, posicionados conforme a nossa leitura do slide colorido da Tesla, num corpo de 1,73 m de altura, a meta da Tesla em 2021."
+      "p1": "É tarde da noite no fim de uma linha de montagem. Pendurado num suporte, um robô inacabado ainda está com o joelho direito vazio. Um robô pronto, do mesmo modelo, se aproxima trazendo a peça que falta: um atuador de joelho reserva. A cena é invenção nossa, e a ideia de que o joelho fica para o fim também. A Tesla só mostrou um robô trabalhando em outro uma vez, num vídeo curto e encenado de março de 2023. Trabalhando sozinho, o robô só apareceu fazendo duas coisas: andar e cumprir uma tarefa de fábrica, a de separar células de bateria.",
+      "p2": "Mas o que faz esse corpo se mexer? Você tem cerca de 600 músculos. O robô que a Tesla apresentou em 2022 tinha 28 <strong>atuadores</strong> no corpo, um em cada articulação, fora os das mãos. O atuador faz o trabalho do músculo e junta num único bloco um motor, uma caixa de redução e sensores. O <strong>atuador rotativo</strong> gira a articulação, como uma roda no eixo. O <strong>atuador linear</strong> se alonga e se encurta, como um músculo, com uma diferença: o músculo só sabe puxar.",
+      "p3": "No atuador rotativo da Tesla, o motor aciona um redutor harmônico, que empurra por dentro um copo fino e dentado até deixá-lo oval. Em volta do copo fica um anel com dois dentes a mais, e assim, a cada volta do motor, o copo recua só dois dentes. O <strong>atuador do ombro</strong> é desse tipo. No atuador linear, o motor gira um fuso, uma espécie de parafuso comprido, que faz uma haste entrar e sair. Os lineares se estendem ao longo de um osso, como os músculos: no braço, na canela e na coxa. O mais forte de todos fica na coxa e move o joelho: é ali que trabalha o <strong>motor do joelho</strong>.",
+      "p4": "Por que só seis tipos para 28 articulações? A Tesla simulou do que cada articulação precisa para o robô andar, virar, subir escada e carregar peso. Para cada uma, avaliou centenas de milhares de atuadores candidatos quanto ao gasto de energia, à massa e ao custo, e ficou com os que serviam para várias articulações. Sobraram seis: três rotativos e três lineares. Quanto menos tipos, maiores os lotes, e a produção em massa depende disso. Sem a carcaça, cada cor indica um tipo. Aperte Rotativos ou Lineares para destacar uma família, ou Robô aberto para ver o robô inacabado por dentro.",
+      "p5": "No robô de 2022, o <strong>pacote de baterias</strong> ocupava todo o peito, e o <strong>computador</strong> ficava logo ao lado. Nas palavras da Tesla: “não está na cabeça, mas fica bem perto”. Os dois robôs da cena seguem o Optimus Gen 2, a última versão que a Tesla descreveu em detalhes, em dezembro de 2023. Musk mostrou uma versão 2.5 dourada em setembro de 2025, e até dezembro de 2026 a terceira geração ainda não tinha aparecido. Do Gen 2, a Tesla não divulgou nem o interior nem o tamanho. Por isso, o nosso modelo usa os tipos de atuador de 2022, posicionados conforme a nossa leitura do slide colorido da Tesla, num corpo de 1,73 m, a altura que a Tesla tinha como meta em 2021."
     },
     "knee": {
-      "title": "Um fuso no lugar do músculo",
-      "p1": "Em 2021, a Tesla queria um robô de 57 kg. Então por que o joelho dele precisa de uma peça capaz de sustentar 815 kg? A peça na mão do robô é o atuador linear mais forte que a Tesla tinha em 2022. Ela pesa 2,2 kg e tem capacidade para 8.000 newtons (N), o peso de cerca de 815 kg, umas 370 vezes a própria massa. Para mostrar do que seus atuadores lineares são capazes, a Tesla pendurou num deles um “piano de cauda de concerto de meia tonelada e 9 pés”.",
-      "p2": "O <strong>motor do joelho</strong> gira uma porca. Esse arranjo se chama <strong>fuso de rolos</strong> invertido: a rosca comprida fica do lado de dentro da porca, e não num eixo. Entre a porca e a <strong>haste do atuador</strong> há um anel de rolos roscados. Eles rolam em volta da haste como planetas em volta do Sol, e dentes de engrenagem nas pontas os mantêm paralelos. A ponta da haste está presa ao joelho por um pino, então ela não consegue girar junto. Em vez disso, as roscas a empurram para a frente, como um parafuso que você segura parado enquanto gira a porca.",
-      "p3": "Cada volta da porca faz a haste avançar um <strong>passo</strong> do fuso, só alguns milímetros. Digamos que o motor tenha um torque de 1 newton-metro, como se 1 kg estivesse pendurado na ponta de uma barra de 10 cm. Numa volta, a ponta dessa barra percorre 63 cm. Com um passo de 5 mm, a haste avança cerca de 125 vezes menos e, por isso, empurra cerca de 125 vezes mais forte. O atrito nas roscas consome até um quinto disso, e sobram cerca de 1.000 N, ou 1 kN: o peso de uns 100 kg. Os rolos levam vantagem sobre as esferas de um fuso de esferas comum porque a carga se espalha por muitos pontos de contato nas roscas. Um fabricante fala em uma vida útil até dez vezes maior.",
-      "p4": "Lá embaixo, a haste aciona o <strong>mecanismo do joelho</strong>: quatro barras articuladas, copiadas do joelho humano. Quanto mais o joelho dobra, mais longe ele fica da linha do peso do corpo, e mais esse peso força a articulação. O mecanismo compensa isso. No nosso modelo, o braço de alavanca dele sobre o joelho cresce de uns 4 mm, com a perna quase esticada, para uns 4 cm numa flexão profunda, e assim a força necessária quase não muda. A alavanca curta é de propósito: poucos centímetros de haste fazem a canela inteira girar, e rápido. Só que o peso age numa alavanca muitas vezes mais longa, então a haste precisa empurrar muitas vezes mais forte. É o mesmo que acontece com o músculo da sua coxa, segundo a Tesla.",
-      "p5": "Aqui, o atuador do joelho direito do próprio robô que caminha aparece em corte, a um quarto da velocidade. Veja a porca girar e a haste deslizar a cada passo que ele dá; as voltas são contadas a partir do joelho quase esticado. Arraste o controle para dobrar os joelhos, e o robô deixa de andar e fica parado no lugar. Com a perna quase esticada, uma alavanca simples pede menos força. Passando de uns 70°, porém, essa força sobe e, a 110°, chega a quase o triplo da força do mecanismo. Um atuador precisa ser feito para o momento mais difícil. Mas força, sozinha, não mantém um robô de pé."
+      "title": "Um parafuso no lugar do músculo",
+      "p1": "Em 2021, a meta da Tesla era um robô de 57 kg. Por que, então, o joelho dele precisa de uma peça capaz de sustentar 815 kg? O que o robô traz na mão é o atuador linear mais forte que a Tesla tinha em 2022. Ela pesa 2,2 kg e tem capacidade nominal de 8.000 newtons (N), o peso de cerca de 815 kg, umas 370 vezes a própria massa. Para mostrar do que seus atuadores lineares são capazes, a Tesla pendurou num deles um “piano de cauda de concerto de 9 pés e meia tonelada”.",
+      "p2": "O <strong>motor do joelho</strong> faz girar uma porca. Esse arranjo se chama <strong>fuso de rolos</strong> invertido, porque a rosca longa fica dentro da porca, e não num eixo. Entre a porca e a <strong>haste do atuador</strong> fica um anel de rolos roscados. Eles rolam em volta da haste como planetas em volta do Sol, e dentes de engrenagem nas pontas os mantêm paralelos. Como a ponta da haste está presa ao joelho por um pino, ela não pode girar junto. Em vez disso, as roscas a fazem avançar, como um parafuso que você segura firme enquanto gira a porca.",
+      "p3": "Como um motor pequeno consegue empurrar com tanta força? O segredo é trocar distância por força. A cada volta da porca, a haste avança um <strong>passo</strong>, que mede só alguns milímetros. Imagine a força de giro do motor como 1 kg pendurado na ponta de uma barra de 10 cm: isso é 1 newton-metro. Numa volta, a ponta dessa barra percorre 63 cm. Já a haste, com um passo de 5 mm, anda só 5 mm, cerca de 125 vezes menos. Por isso, ela empurra com uma força cerca de 125 vezes maior. O atrito nas roscas come até um quinto disso, e sobram cerca de 1.000 N, ou 1 kN: o peso de uns 100 kg. E por que rolos, e não as esferas de um fuso de esferas comum? Com rolos, a carga se espalha por muitos pontos de contato entre as roscas. Um fabricante fala em vida útil até dez vezes maior.",
+      "p4": "Lá embaixo, a haste aciona o <strong>mecanismo do joelho</strong>: quatro barras articuladas, copiadas do joelho humano. Por que não uma simples dobradiça? Quanto mais a perna dobra, mais o joelho se afasta da linha do peso do corpo, e mais esse peso força a articulação. O mecanismo acompanha essa mudança. No nosso modelo, a alavanca que ele oferece à haste cresce de uns 4 mm, com a perna quase esticada, para uns 4 cm numa flexão profunda. Assim, a força que a haste precisa fazer quase não muda. Mesmo com 4 cm, a alavanca continua curta, e isso é proposital: poucos centímetros de movimento da haste bastam para girar a canela inteira, e depressa. O preço é a força. O peso do corpo age numa alavanca muitas vezes mais longa, e por isso a haste tem de empurrar com uma força muitas vezes maior. Segundo a Tesla, o músculo da sua coxa trabalha do mesmo jeito.",
+      "p5": "Aqui você vê, em corte e a um quarto da velocidade, o atuador do joelho direito do próprio robô que está andando. Repare como a porca gira e a haste desliza a cada passo; as voltas são contadas a partir do joelho quase esticado. Arraste o controle deslizante para dobrar os joelhos: o robô para de andar e fica parado no lugar. Com a perna quase esticada, uma alavanca simples pediria menos força. Passando de uns 70°, porém, a força que ela exige sobe, e a 110° chega a quase o triplo da que o mecanismo precisa. Um atuador tem de ser feito para o momento mais exigente. Mas só a força não basta para manter um robô de pé."
     },
     "walk": {
-      "title": "Andar é cair e se segurar a tempo",
-      "p1": "Por que ele não cai? Os primeiros robôs famosos que andavam foram feitos para nunca cair. O ASIMO, da Honda, mantinha os joelhos dobrados e os pés chapados no chão. Uma versão posterior, de 52 kg, gastava cerca de 16 vezes mais energia que uma pessoa, proporcionalmente ao peso, para percorrer a mesma distância. Você anda do jeito oposto: a cada passo, deixa o corpo tombar para a frente e se segura. Os robôs mais novos estão aprendendo a fazer o mesmo.",
-      "p2": "Para se equilibrar, o robô sente a inclinação e o giro do próprio corpo, uma tarefa que a Tesla comparou à do órgão do equilíbrio que fica no seu ouvido interno. Desde o Gen 2, ele também sente a força sob cada <strong>pé</strong>. Dois pontos decidem se ele tomba. O <strong>centro de massa</strong> é onde o peso puxa para baixo, como se o corpo inteiro estivesse concentrado num único ponto. O <strong>centro de pressão</strong> é o ponto, em algum lugar sob a sola, onde age a <strong>reação do chão</strong>, a força com que o piso empurra o pé de volta. Se um fica bem em cima do outro, o corpo fica firme. Se o centro de massa escapa para a frente, o corpo tomba para a frente, como uma vassoura equilibrada na palma da mão.",
-      "p3": "Cada passo é uma queda contida a tempo. A perna de apoio funciona como um pêndulo de cabeça para baixo: o corpo sobe e passa por cima do pé num arco, enquanto o tornozelo faz o centro de pressão rolar do calcanhar até a ponta do pé. Mas o centro de pressão não vai além dos dedos. Assim que o centro de massa passa deles, o corpo tomba para a frente, e o pé que estava no ar pousa mais adiante para segurá-lo. Quando uma pessoa anda, os dois pés ficam juntos no chão só em cerca de um quarto do tempo.",
-      "p4": "Em 2022, a Tesla planejou a trajetória dos pés do robô para que ele pisasse primeiro com o calcanhar e saísse pela ponta do pé, “assim como fazem os humanos”. Com isso, a passada fica mais longa e o joelho dobra menos. No Gen 2, a <strong>ponta do pé</strong> passou a ser articulada, para que o empurrão contra o chão dure até o finalzinho do passo.",
-      "p5": "Aperte Pé chapado para andar do jeito antigo: o robô se agacha mais e mantém o centro de pressão bem embaixo do centro de massa, dentro da sola, de modo que a distância entre os dois cai para quase zero. Nada tomba, então não há queda para segurar. Andar assim exige joelhos dobrados: com o joelho esticado, os controladores da época do ASIMO já não conseguiam subir e descer o quadril. Muitos robôs mais novos, em vez disso, aprendem a andar em simulação. Foi assim com o humanoide Digit, da Agility, em 2024: depois do treino simulado, ele andou ao ar livre logo na primeira tentativa real."
+      "title": "Andar é uma queda controlada",
+      "p1": "Por que ele não cai? Os primeiros robôs famosos capazes de andar foram feitos para nunca cair. O ASIMO, da Honda, andava de joelhos dobrados e pés chapados no chão. Para andar a mesma distância, uma versão posterior, de 52 kg, gastava, quilo por quilo, cerca de 16 vezes mais energia que uma pessoa. Você anda de outro jeito: a cada passo, inclina o corpo para a frente, quase caindo, e o outro pé chega a tempo de evitar a queda. Os robôs mais novos estão aprendendo a fazer o mesmo.",
+      "p2": "Para se equilibrar, o robô percebe quanto o próprio corpo inclina e gira, um trabalho que a Tesla comparou ao do labirinto, o órgão do equilíbrio que fica no seu ouvido interno. Desde o Gen 2, também sente a força embaixo de cada <strong>pé</strong>. Se ele tomba ou não, quem decide são dois pontos. Um é o <strong>centro de massa</strong>: tudo se passa como se o corpo inteiro estivesse concentrado ali, e é dali que o peso puxa para baixo. O outro é o <strong>centro de pressão</strong>, em algum lugar sob a sola, onde atua a <strong>reação do solo</strong>, a força com que o chão empurra de volta. Com um bem em cima do outro, o corpo não sai do lugar. Se o centro de massa escapa para a frente, o corpo vai junto e tomba, como um cabo de vassoura equilibrado na palma da mão.",
+      "p3": "Todo passo é uma queda interrompida a tempo. A perna de apoio funciona como um pêndulo invertido: o corpo sobe e passa por cima do pé, descrevendo um arco, enquanto o tornozelo faz o centro de pressão rolar do calcanhar para a ponta do pé. Só que o centro de pressão não vai além dos dedos. Assim que o centro de massa passa deles, o corpo tomba para a frente, e o pé que estava no ar pousa mais adiante para amparar a queda. Ao andar, uma pessoa só tem os dois pés no chão durante cerca de um quarto do tempo.",
+      "p4": "Em 2022, a Tesla planejou a trajetória dos pés do robô para que ele tocasse o chão primeiro com o calcanhar e tirasse o pé pela ponta, “como fazem os humanos”. Com isso, a passada fica mais longa e o joelho dobra menos. No Gen 2, a <strong>ponta do pé</strong> passou a ser articulada, para que o empurrão contra o chão dure até o finzinho do passo.",
+      "p5": "Aperte Pé chapado para ver o jeito antigo de andar: o robô se agacha mais e mantém o centro de pressão bem embaixo do centro de massa, dentro da sola. A distância entre os dois cai quase a zero. Como nada tomba, não há queda para amparar. Andar assim exige joelhos dobrados: com o joelho esticado, os controladores da época do ASIMO não conseguiam mais subir e descer o quadril. Muitos robôs mais novos, em vez disso, aprendem a andar em simulação. Foi assim com o Digit, o humanoide da Agility: em 2024, depois de treinar no simulador, ele andou ao ar livre logo na primeira tentativa no mundo real."
     },
     "forearm": {
       "title": "Vinte e cinco motores num só antebraço",
-      "p1": "Por que uma mão é mais difícil que uma perna? Porque ela faz muitas coisas diferentes: a mão do robô de 2022 precisava carregar uma sacola de 9 kg, usar ferramentas e pegar peças pequenas com a ponta dos dedos. Numa patente que a Tesla publicou em abril de 2026, um único antebraço abriga 25 pequenos atuadores lineares em volta de um rotativo, quase tantos quanto o corpo inteiro do robô de 2022.",
-      "p2": "Mexa os dedos e observe o antebraço: ele se move. A maior parte dos músculos que dobram seus dedos fica ali, e não na mão, e puxa os dedos por tendões compridos. A patente copia essa disposição. Os 25 <strong>atuadores do antebraço</strong> ficam lado a lado, ao longo dele, 23 para a mão e 2 para o punho. Cada um é um primo pequeno do atuador do joelho: um motor, um fuso, um trem de engrenagens e uma haste, com um sensor que acompanha a posição da haste.",
-      "p3": "Das hastes saem os <strong>cabos dos dedos</strong>, que atravessam o punho e seguem por dentro dos dedos, como fazem os tendões. Cada dedo tem quatro cabos, e os segmentos dele rolam sobre faces curvas, em vez de girar em pinos simples. Como em qualquer mão movida por tendões, um cabo que passa pelo lado da palma, um pouco afastado do eixo de uma articulação, faz essa articulação dobrar quando é puxado. Assim, o dedo se fecha em volta da peça. Quando os cabos afrouxam, molas abrem o dedo de novo.",
-      "p4": "O atuador rotativo do meio, o <strong>atuador de rotação do punho</strong>, gira a mão como uma chave na fechadura. Só dois lineares inclinam o punho, movendo bielas presas a juntas universais. Se os dois empurram ou puxam juntos, o punho se inclina para cima ou para baixo; se um empurra e o outro puxa, ele se inclina para o lado. Na outra extremidade, os <strong>sensores das pontas dos dedos</strong> sentem a pressão: o Gen 2 tinha sensores de toque em todos os dedos. A ponta do seu dedo tem cerca de 240 receptores de toque em cada centímetro quadrado. Em 2025, o roboticista Rodney Brooks defendeu que o tato é o que mais falta às mãos dos robôs, porque os vídeos e as gravações com que elas aprendem quase não registram o toque.",
-      "p5": "Aqui o antebraço está aberto. Os cabos ficam esticados enquanto a mão ergue a peça e a põe em pé, e afrouxam quando a mão solta a peça e as molas abrem os dedos. Aperte Cabos para escondê-los ou mostrá-los. Este antebraço segue a patente de 2026, que a Tesla ainda não mostrou em nenhum robô, por isso nós o adaptamos ao corpo do Gen 2. Motores e cabos conseguem mover os dedos, mas alguma coisa ainda precisa decidir onde colocá-los."
+      "p1": "Por que é mais difícil fazer uma mão do que uma perna? Porque a mão faz muita coisa: a do robô de 2022 tinha de carregar uma sacola de 9 kg, usar ferramentas e pegar peças miúdas com a ponta dos dedos. Numa patente que a Tesla publicou em abril de 2026, um único antebraço leva 25 pequenos atuadores lineares em volta de um rotativo, quase tantos quanto os do corpo inteiro do robô de 2022.",
+      "p2": "Mexa os dedos e repare no antebraço: ele também se move. A maior parte dos músculos que dobram os dedos fica ali, e não na mão, e puxa por meio de tendões compridos. A patente imita esse arranjo. Os 25 <strong>atuadores do antebraço</strong> ficam lado a lado, no sentido do comprimento: 23 cuidam da mão e 2 do punho. Cada um é um primo menor do atuador do joelho, com motor, fuso, trem de engrenagens e haste, mais um sensor que acompanha a posição dela.",
+      "p3": "Das hastes saem os <strong>cabos dos dedos</strong>, que atravessam o punho até os dedos, como os tendões. Cada dedo tem quatro cabos, e os segmentos do dedo rolam sobre faces curvas, em vez de girar em pinos simples. Como em toda mão movida a tendões, basta que o cabo passe pelo lado da palma, um pouco fora do eixo da articulação: puxado, ele faz a articulação dobrar. É assim que o dedo se fecha em volta da peça. Quando os cabos afrouxam, molas abrem o dedo de novo.",
+      "p4": "O rotativo do meio, o <strong>atuador de rotação do punho</strong>, gira a mão como quem vira uma chave na fechadura. Para inclinar o punho, bastam dois dos lineares, que empurram bielas presas a juntas universais. Se os dois empurram ou puxam juntos, o punho se inclina para cima ou para baixo; se um empurra e o outro puxa, ele se inclina para o lado. Na outra extremidade, os <strong>sensores das pontas dos dedos</strong> captam a pressão: o Gen 2 tinha sensibilidade ao toque em todos os dedos. A ponta do seu dedo tem cerca de 240 receptores de tato por centímetro quadrado. Em 2025, o roboticista Rodney Brooks defendeu que o tato é o que mais falta às mãos de robô, porque os vídeos e as gravações com que elas aprendem quase não registram o toque.",
+      "p5": "Aqui o antebraço aparece aberto. Os cabos ficam esticados enquanto a mão ergue a peça e a põe em pé, e afrouxam quando a mão a solta e as molas abrem os dedos. Aperte Cabos para escondê-los ou mostrá-los. Este antebraço segue a patente de 2026, que a Tesla ainda não mostrou em nenhum robô; por isso, nós o montamos no corpo do Gen 2. Motores e cabos dão conta de mover os dedos, mas ainda falta algo que decida onde colocá-los."
     },
     "fit": {
       "title": "Quem ensinou isso a ele?",
-      "p1": "Quem disse ao robô como encaixar a peça? Na única tarefa de fábrica que a Tesla mostrou, a separação de células de bateria, em maio de 2024, ninguém escreveu os passos em código. Uma <strong>rede neural</strong>, um programa que aprende com exemplos em vez de seguir regras escritas, aprendeu a tarefa inteira. Na nossa cena, uma rede do mesmo tipo encaixa o <strong>atuador do joelho</strong> no <strong>vão do atuador</strong>.",
-      "p2": "Na tarefa das células, em 2024, a rede recebia três tipos de leitura: imagens de câmeras 2D comuns, os ângulos das articulações do próprio robô e os dados dos sensores de toque e de força da mão. Era uma rede só, que transformava tudo isso direto nos próximos movimentos das articulações, sem etapas separadas para ver, planejar e mover. A Tesla chama isso de ponta a ponta. Ela rodava sem parar, em tempo real, e assim cada imagem nova podia corrigir o último movimento. Tudo isso acontecia no computador do próprio robô, e a rede comandava toda a parte de cima do corpo, enquanto as pernas só cuidavam do equilíbrio.",
-      "p3": "Onde ela aprendeu? Com pessoas. Operadores com óculos de realidade virtual e luvas ficavam em estações iguais à verdadeira e faziam a tarefa por meio de robôs do mesmo tipo, que copiavam seus movimentos. Cada gravação juntava o que o robô via e sentia com o que o operador fazia. O treinamento mexia de leve nos números ajustáveis da rede, exemplo após exemplo, até que, diante das mesmas imagens, ela produzisse os movimentos do operador.",
-      "p4": "É o tato que fecha o ciclo. Você aperta só um pouco mais do que o ponto em que uma coisa escorregaria e reforça a pegada no instante em que sente que ela começa a deslizar. Sensores nas pontas dos dedos, como os do Gen 2, poderiam permitir que a mão de um robô fizesse o mesmo. A nossa peça de 2,2 kg fica presa pelo atrito em duas faces, os dedos e a palma, e cada face segura, no máximo, cerca de metade da força do aperto. Então o aperto precisa ser mais ou menos igual ao peso da peça: de 18 a 27 N, dependendo de quanto as superfícies aderem, só alguns por cento da força máxima da mão de um adulto. O modelo usa 27 N, porque a peça puxa mais forte enquanto o braço a levanta.",
-      "p5": "Quando dá errado, ele tenta de novo. No vídeo das células, o robô encontrou uma célula deitada de lado e, por conta própria, a pôs em pé e a colocou num espaço livre. Aperte Com desvio para ver isso aqui: a primeira tentativa erra por 8 mm, então a mão recua, corrige e encaixa a peça. Aperte Fraco demais, e a peça escorrega enquanto o braço a levanta. Com Visão do robô, você fica dentro da <strong>cabeça</strong> dele, onde colocamos a câmera; a Tesla só diz “câmeras 2D”."
+      "p1": "Como o robô sabe encaixar a peça? Na única tarefa de fábrica que a Tesla mostrou, a separação de células de bateria, em maio de 2024, ninguém programou os passos. Uma <strong>rede neural</strong> aprendeu o trabalho inteiro: um programa que, em vez de seguir regras escritas, aprende com exemplos. Na nossa cena, é uma rede desse mesmo tipo que encaixa o <strong>atuador do joelho</strong> no <strong>vão do atuador</strong>.",
+      "p2": "Na tarefa das células, em 2024, a rede recebia três tipos de informação: imagens de câmeras 2D comuns, os ângulos das articulações do próprio robô e os sinais dos sensores de toque e de força da mão. Uma única rede transformava tudo isso diretamente nos próximos movimentos das articulações, sem etapas separadas para ver, planejar e se mover. A Tesla chama isso de “ponta a ponta”. A rede rodava sem parar, em tempo real, e assim cada imagem nova podia corrigir o movimento anterior. Funcionava no computador de bordo e comandava toda a parte superior do corpo, enquanto as pernas só cuidavam do equilíbrio.",
+      "p3": "E com quem ela aprendeu? Com gente. Operadores com óculos de realidade virtual e luvas ficavam em estações parecidas com a de verdade e faziam a tarefa controlando robôs do mesmo tipo, que copiavam seus movimentos. Cada gravação ligava o que o robô via e sentia ao que o operador fazia. O treinamento foi ajustando aos poucos os números dentro da rede, exemplo após exemplo, até que, diante das mesmas imagens, ela fizesse os mesmos movimentos do operador.",
+      "p4": "É o tato que avisa a hora de corrigir. Você aperta um objeto só um pouco mais do que o necessário para ele não escorregar e firma a mão assim que sente que ele começa a deslizar. Com sensores nas pontas dos dedos, como os do Gen 2, a mão de um robô poderia fazer o mesmo. A nossa peça de 2,2 kg fica presa por atrito em duas faces, os dedos e a palma, e o atrito em cada face segura, no máximo, cerca de metade da força do aperto. Por isso o aperto precisa ser mais ou menos igual ao peso da peça: de 18 a 27 N, conforme a aderência das superfícies, só uns poucos por cento do aperto mais forte de um adulto. O modelo usa 27 N porque, enquanto o braço sobe, a peça puxa mais para baixo.",
+      "p5": "Se algo dá errado, ele tenta de novo. No vídeo das células, o robô encontrou uma célula caída de lado e, por conta própria, a pôs de pé e a colocou num espaço vago. Aperte Com desvio para ver isso aqui: a primeira tentativa erra o alvo por 8 mm, então a mão recua, corrige a posição e encaixa a peça. Aperte Fraco demais, e a peça escapa da mão quando o braço a levanta. Com Visão do robô, você passa a enxergar de dentro da <strong>cabeça</strong> dele, onde pusemos a câmera; a Tesla só fala em “câmeras 2D”."
     },
     "real": {
       "title": "Então robôs já constroem robôs?",
-      "p1": "Um humanoide já consegue montar outro humanoide? Ainda não, e a distância é fácil de medir. Na única tarefa de fábrica que a Tesla mostrou, o robô movia cerca de uma célula de bateria a cada 8 segundos. Uma linha de montagem vendida por um fabricante de máquinas para esse tipo de célula processa cerca de 260 por minuto, umas 35 vezes mais rápido. Milan Kovac, então chefe do programa, disse que o robô ainda estava “um pouco lento”.",
-      "p2": "Depois vem a energia. O robô de 2022 levava no peito 2,3 kWh a 52 V, o suficiente, segundo a Tesla, para cerca de um dia inteiro de trabalho. A Tesla nunca disse quanta potência o robô consome. Os 73 kg e os 100 W muitas vezes citados como sendo do Optimus são de uma pessoa: vêm de um slide da Tesla de 2022 sobre o corpo humano.",
-      "p3": "E o que, por enquanto, só foi dito? Em fevereiro de 2026, Musk chamou o Optimus de “a primeira máquina de von Neumann”, uma referência ao matemático que descreveu máquinas capazes de construir cópias de si mesmas. Em dezembro de 2026, ele disse que “robôs Optimus vão ajudar a construir robôs Optimus”. Pelas contas dele, o robô tem cerca de 10.000 peças diferentes. Ninguém mostrou um humanoide montando um humanoide inteiro numa linha de produção de verdade. O mais perto disso é a Schaeffler, cuja subsidiária Ewellix fabrica fusos de rolos: em outubro de 2026, a empresa disse que seis humanoides, em cinco estações na China, montavam atuadores para outros humanoides.",
-      "p4": "Em janeiro de 2026, Musk disse que os robôs ainda não faziam nenhum trabalho relevante nas fábricas da Tesla; estavam lá para aprender. Em outubro de 2026, a Tesla começou a fabricá-los numa nova linha em Fremont, na Califórnia, sem dizer quantos. Musk promete entregas para outras empresas no fim de 2027. Ele mesmo apontou as partes difíceis, em outubro de 2026: uma mão macia o bastante para segurar as coisas e resistente o bastante para durar, e uma rede capaz de fazer uma tarefa nova sem que ninguém mostre antes como se faz.",
-      "p5": "Os botões levam direto à flexão do joelho e à luz. O joelho do robô novo dobra uma vez, movido pelo próprio atuador. Depois, a cabeça se ergue e a <strong>faixa de luz</strong> acende, enquanto o robô que o montou fica ao lado. No peito aberto estão o <strong>pacote de baterias</strong> e o <strong>computador</strong> que agora o fazem funcionar. Cada mecanismo desta cena já foi construído pela Tesla ou aparece desenhado nas patentes dela. A cena em si ainda não aconteceu."
+      "p1": "Afinal, um humanoide já consegue montar outro humanoide? Ainda não, e dá para medir quanto falta. Na única tarefa de fábrica que a Tesla mostrou, o robô movia mais ou menos uma célula de bateria a cada 8 segundos. Já a linha de montagem que um fabricante de máquinas oferece para esse tipo de célula processa cerca de 260 por minuto, umas 35 vezes mais rápido. Milan Kovac, que então chefiava o programa, disse que o robô estava “ainda um pouco lento”.",
+      "p2": "Há também a questão da energia. O robô de 2022 levava no peito uma bateria de 2,3 kWh a 52 V, o bastante, segundo a Tesla, para cerca de um dia inteiro de trabalho. Quanto o robô consome, a Tesla nunca disse. Os 73 kg e os 100 W que muitas vezes aparecem como dados do Optimus são de uma pessoa: saíram de um slide da Tesla de 2022 sobre o corpo humano.",
+      "p3": "E o que ainda é só promessa? Em fevereiro de 2026, Musk chamou o Optimus de “a primeira máquina de von Neumann”, em referência ao matemático que descreveu máquinas capazes de construir cópias de si mesmas. Em dezembro de 2026, disse que “robôs Optimus vão ajudar a construir robôs Optimus”. Pelas contas dele, o robô tem cerca de 10.000 peças diferentes. Até agora, ninguém mostrou um humanoide montando outro humanoide inteiro numa linha de produção em funcionamento. Quem chegou mais perto foi a Schaeffler, dona da Ewellix, que fabrica fusos de rolos: em outubro de 2026, a empresa informou que seis humanoides, em cinco estações na China, montavam atuadores para outros humanoides.",
+      "p4": "Em janeiro de 2026, Musk disse que os robôs ainda não faziam nenhum trabalho significativo nas fábricas da Tesla: estavam lá para aprender. Em outubro de 2026, a Tesla começou a produzi-los numa nova linha em Fremont, na Califórnia, sem dizer quantos. Musk promete entregas a outras empresas para o fim de 2027. Ele mesmo apontou, também em outubro de 2026, o que ainda é difícil: uma mão delicada o bastante para pegar as coisas e resistente o bastante para durar, e uma rede capaz de fazer uma tarefa nova sem que ninguém mostre antes como se faz.",
+      "p5": "O joelho do robô novo dobra uma vez, movido pelo próprio atuador; depois a cabeça se ergue e a <strong>faixa de luz</strong> acende, com o robô que o montou de pé ao lado. No peito aberto estão o <strong>pacote de baterias</strong> e o <strong>computador</strong> que agora o mantêm funcionando. Os botões O joelho dobra e A luz acende levam direto a esses dois momentos. Todos os mecanismos desta cena já foram construídos pela Tesla ou estão desenhados nas patentes da empresa. A cena em si ainda não aconteceu."
     }
   }
 }
