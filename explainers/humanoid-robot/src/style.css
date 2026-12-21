@@ -105,6 +105,10 @@
   font-size: 0.8125rem;
 }
 
+.chapter .chip-row + p {
+  margin-top: 18px;
+}
+
 .chapter [data-readout='fitGrip'] {
   color: var(--tone, var(--text));
   transition: color 0.2s ease;
