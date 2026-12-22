@@ -52,6 +52,13 @@ describe('fusion reactor timeline', () => {
     expect(formatPhase(34, 'disruption')).toBe(after('19.025'));
   });
 
+  it('names the normal speed instead of multiplying by one', () => {
+    expect(BASE_TIMELINE.speed?.describe?.(1)).toBe(t('timeline.speedNormal'));
+    expect(BASE_TIMELINE.speed?.describe?.(0.5)).toBe(
+      t('timeline.speedDescribe', { factor: '0.5' }),
+    );
+  });
+
   it('describes the two endings apart', () => {
     expect(describePhase(20, 'clean')).toBe(describePhase(20, 'disruption'));
     expect(describePhase(30, 'clean')).not.toBe(describePhase(30, 'disruption'));

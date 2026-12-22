@@ -21,6 +21,7 @@
     "during": "{{clock}}, {{phase}}",
     "speedValue": "{{factor}}×",
     "speedDescribe": "{{factor}}-faches Normaltempo der Seite",
+    "speedNormal": "Normaltempo",
     "phase": {
       "field": "Magnetfeld",
       "breakdown": "Erstes Leuchten",

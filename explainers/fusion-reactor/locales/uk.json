@@ -21,6 +21,7 @@
     "during": "{{clock}}, {{phase}}",
     "speedValue": "{{factor}}×",
     "speedDescribe": "звичайна швидкість сторінки, помножена на {{factor}}",
+    "speedNormal": "звичайна швидкість",
     "phase": {
       "field": "Магніти ввімкнено",
       "breakdown": "Перше світіння",

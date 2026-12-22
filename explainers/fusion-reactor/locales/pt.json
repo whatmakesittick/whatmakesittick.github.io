@@ -21,6 +21,7 @@
     "during": "{{clock}}, {{phase}}",
     "speedValue": "{{factor}}×",
     "speedDescribe": "{{factor}} vezes a velocidade normal da página",
+    "speedNormal": "velocidade normal",
     "phase": {
       "field": "Ímãs ligados",
       "breakdown": "Primeira luz",
