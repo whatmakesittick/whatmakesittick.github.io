@@ -1,23 +1,17 @@
-import { Group, Mesh } from 'three';
-import type { BufferGeometry, Material } from 'three';
-import type {
-  MaterialFinish,
-  MaterialLibrary,
-  STRUCTURE_GROUP,
-  UNDIMMED_GROUP,
-} from '@core/scene/materials';
-import type { ResourceTracker } from '@core/scene/resources';
+import { Group } from 'three';
+import type { BufferGeometry, Mesh } from 'three';
+import type { MaterialFinish, PartGroup } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
+import type { MeshContext } from '@core/scene/meshes';
 import type { SceneTextures } from '@core/scene/textures';
 import type { PartId } from '../../state';
 import { FINISHES } from '../finishes';
 import type { Finish } from '../finishes';
 import type { CutGeometry } from '../geometry/lathe';
 
-export type EmphasisGroup = PartId | typeof STRUCTURE_GROUP | typeof UNDIMMED_GROUP;
+export type EmphasisGroup = PartGroup<PartId>;
 
-export interface PartContext {
-  materials: MaterialLibrary;
-  tracker: ResourceTracker;
+export interface PartContext extends MeshContext<EmphasisGroup> {
   textures: SceneTextures;
 }
 
@@ -33,25 +27,6 @@ export function partMesh(
   finish: Finish,
 ): Mesh {
   return finishMesh(context, geometry, group, FINISHES[finish]);
-}
-
-export function finishMesh(
-  context: PartContext,
-  geometry: BufferGeometry,
-  group: EmphasisGroup,
-  finish: MaterialFinish,
-): Mesh {
-  return new Mesh(context.tracker.track(geometry), context.materials.get(group, finish));
-}
-
-export function registeredMesh(
-  context: PartContext,
-  geometry: BufferGeometry,
-  group: EmphasisGroup,
-  material: Material,
-): Mesh {
-  context.materials.register(group, context.tracker.track(material));
-  return new Mesh(context.tracker.track(geometry), material);
 }
 
 export function cutShell(

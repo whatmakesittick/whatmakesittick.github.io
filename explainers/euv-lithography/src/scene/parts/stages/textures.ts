@@ -1,4 +1,5 @@
 import { CanvasTexture, SRGBColorSpace } from 'three';
+import { wrapInto } from '@core/math';
 import type { PartContext } from '../context';
 import { MASK, WAFER } from '../../../model/layout';
 import { fieldMm } from '../../../model/optics';
@@ -125,8 +126,7 @@ export function maskPatternTexture(context: PartContext): CanvasTexture {
 }
 
 function fieldTint(column: number, row: number): string {
-  const hue =
-    HUE_BASE + ((((column * 7 + row * 13) % HUE_CYCLE) + HUE_CYCLE) % HUE_CYCLE) * HUE_STEP;
+  const hue = HUE_BASE + wrapInto(column * 7 + row * 13, HUE_CYCLE) * HUE_STEP;
   return `hsla(${hue}, 50%, 62%, ${FIELD_ALPHA})`;
 }
 

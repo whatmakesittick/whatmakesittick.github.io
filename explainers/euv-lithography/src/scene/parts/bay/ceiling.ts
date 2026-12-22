@@ -1,8 +1,8 @@
 import { MeshBasicMaterial, PlaneGeometry } from 'three';
 import type { Mesh } from 'three';
 import { STRUCTURE_GROUP, UNDIMMED_GROUP } from '@core/scene/materials';
+import { meshOf, registered } from '@core/scene/meshes';
 import { BAY_TONES } from '../../../theme';
-import { registeredMesh } from '../context';
 import type { PartContext } from '../context';
 import { CELL_M, CELL_OFFSET_Z, CEILING_Y, HALL, STRIP } from './dims';
 import { GLOW, glowColour } from './finishes';
@@ -31,7 +31,7 @@ export function buildCeiling(context: PartContext): Mesh {
     map: ceilingTexture(context),
     toneMapped: false,
   });
-  const ceiling = registeredMesh(context, geometry, STRUCTURE_GROUP, material);
+  const ceiling = meshOf(context, geometry, registered(context, STRUCTURE_GROUP, material));
   ceiling.name = 'ceiling';
   return ceiling;
 }
@@ -44,7 +44,7 @@ export function buildStrips(context: PartContext): Mesh {
   );
   const geometry = merged(quads, 'Ceiling strips');
   const material = new MeshBasicMaterial({ color: glowColour(BAY_TONES.lamp, GLOW.strip) });
-  const strips = registeredMesh(context, geometry, UNDIMMED_GROUP, material);
+  const strips = meshOf(context, geometry, registered(context, UNDIMMED_GROUP, material));
   strips.name = 'strips';
   return strips;
 }

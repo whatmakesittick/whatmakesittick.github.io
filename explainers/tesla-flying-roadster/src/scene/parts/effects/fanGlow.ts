@@ -1,12 +1,12 @@
 import { AdditiveBlending, Color, Group, PlaneGeometry } from 'three';
 import type { Mesh, Object3D, Texture } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
+import { finishMesh, registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { createPointMaterial, PointCloud } from '@core/scene/pointCloud';
 import { CAR } from '../../../model/layout';
 import { waveDip } from '../../geometry/wave';
 import { THEME } from '../../../theme';
-import { partMesh, registered } from '../context';
 import type { PartContext } from '../context';
 import type { CarView } from '../types';
 import { FAN_GLOW, POINT_SIZE_PER_METRE } from './constants';
@@ -60,7 +60,7 @@ export class FanGlow {
     );
     this.spots = context.tracker.track(new PointCloud(SPOTS.length, material));
     SPOTS.forEach(([x, z], index) => this.spots.setPoint(index, x, -FAN_GLOW.drop, z));
-    this.pool = partMesh(context, poolGeometry(), 'fans', poolFinish(context.textures.glow));
+    this.pool = finishMesh(context, poolGeometry(), 'fans', poolFinish(context.textures.glow));
     this.pool.position.y = FAN_GLOW.pool.lift - CAR.rideHeight;
     this.label = anchorAt(this.object, ...FAN_GLOW.label);
     this.object.add(this.spots.points, this.pool);

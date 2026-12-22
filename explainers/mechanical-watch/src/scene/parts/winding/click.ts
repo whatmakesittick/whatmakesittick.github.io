@@ -1,6 +1,6 @@
 import { Group } from 'three';
 import type { Object3D } from 'three';
-import { toRadians } from '@core/math';
+import { toRadians, wrapInto } from '@core/math';
 import { anchorAt } from '@core/scene/parts';
 import { CLICK_CENTRE, WHEEL_CENTRES } from '../../../model/layout';
 import type { Point } from '../../../model/layout';
@@ -91,7 +91,7 @@ export function ratchetRadiusUnderClick(ratchetDeg: number, phase: number): numb
   const pitch = toothPitch(WINDING.ratchetTeeth);
   const land = pitch * (1 - WINDING_SAW.land);
   const local = WINDING_SENSE * (toRadians(CLICK.tipDeg - ratchetDeg) - phase);
-  const within = ((local % pitch) + pitch) % pitch;
+  const within = wrapInto(local, pitch);
   if (within >= land) return RATCHET_ROOT;
   return RATCHET_TIP - ((RATCHET_TIP - RATCHET_ROOT) * within) / land;
 }

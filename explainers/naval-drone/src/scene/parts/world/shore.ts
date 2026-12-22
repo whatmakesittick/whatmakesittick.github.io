@@ -11,12 +11,13 @@ import type { BufferGeometry, Object3D } from 'three';
 import { clamp, lerp, smoothstep } from '@core/math';
 import { STRUCTURE_GROUP, UNDIMMED_GROUP } from '@core/scene/materials';
 import type { MaterialFinish } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { GROUND_STATION, SLIPWAY } from '../../../model/layout';
 import { THEME } from '../../../theme';
 import { gridSurface } from '../../geometry/surface';
 import type { Vec3 } from '../../geometry/surface';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import { canvasTexture } from '../surfaces';
 
@@ -182,7 +183,7 @@ function slipway(context: PartContext): Object3D {
     slab([apronX, SLIPWAY.x[0]], [SLIPWAY.top, SLIPWAY.top], apronHalf),
   ];
   const finish = { color: PAINT.white, roughness: 0.85, map: context.tracker.track(map) };
-  return partMesh(context, mergeParts(parts), STRUCTURE_GROUP, finish);
+  return finishMesh(context, mergeParts(parts), STRUCTURE_GROUP, finish);
 }
 
 function station(context: PartContext): { object: Group; anchor: Object3D } {
@@ -198,9 +199,14 @@ function station(context: PartContext): { object: Group; anchor: Object3D } {
     .scale(fx, 1, fz)
     .translate(0, FENCE.height / 2, 0);
   object.add(
-    partMesh(context, new BoxGeometry(2 * px, PAD.thickness, 2 * pz), 'groundStation', PAD_FINISH),
-    partMesh(context, mergeParts(domes), 'groundStation', RADOME),
-    partMesh(context, fence, 'groundStation', MESH),
+    finishMesh(
+      context,
+      new BoxGeometry(2 * px, PAD.thickness, 2 * pz),
+      'groundStation',
+      PAD_FINISH,
+    ),
+    finishMesh(context, mergeParts(domes), 'groundStation', RADOME),
+    finishMesh(context, fence, 'groundStation', MESH),
   );
   const [, middle] = RADOMES[1];
   return {
@@ -212,6 +218,6 @@ function station(context: PartContext): { object: Group; anchor: Object3D } {
 export function createShore(context: PartContext): ShorePart {
   const object = new Group();
   const { object: base, anchor } = station(context);
-  object.add(partMesh(context, ground(), UNDIMMED_GROUP, GROUND), slipway(context), base);
+  object.add(finishMesh(context, ground(), UNDIMMED_GROUP, GROUND), slipway(context), base);
   return { object, stationAnchor: anchor };
 }

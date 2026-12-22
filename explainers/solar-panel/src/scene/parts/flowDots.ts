@@ -1,10 +1,10 @@
 import { AdditiveBlending, Color } from 'three';
 import type { Curve, PointsMaterial, Vector3 } from 'three';
 import { clamp } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import { FLOW, RENDER_ORDER } from '../constants';
 import { seededRandom } from '../geometry/random';
-import { registered } from './context';
 import type { EmphasisGroup, PartContext } from './context';
 
 const XYZ = 3;

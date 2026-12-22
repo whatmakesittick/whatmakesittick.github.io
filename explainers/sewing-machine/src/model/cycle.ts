@@ -1,4 +1,4 @@
-import { wrapPhase } from '@core/store';
+import { wrapInto } from '@core/math';
 
 export const STITCH_CYCLE = 360;
 
@@ -21,7 +21,7 @@ export const PHASE_RANGES: Record<PhaseId, PhaseRange> = {
 const SECONDS_PER_MINUTE = 60;
 
 export function phaseAt(angle: number): PhaseId {
-  const normalized = wrapPhase(angle, STITCH_CYCLE);
+  const normalized = wrapInto(angle, STITCH_CYCLE);
   return (
     PHASE_IDS.find(
       (id) => normalized >= PHASE_RANGES[id].start && normalized < PHASE_RANGES[id].end,

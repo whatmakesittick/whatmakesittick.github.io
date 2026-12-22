@@ -1,8 +1,9 @@
 import { CylinderGeometry, PlaneGeometry, Sprite, SpriteMaterial } from 'three';
 import type { Group, Mesh, Object3D } from 'three';
+import { registered, meshOf } from '@core/scene/meshes';
 import type { AssemblyState, PartId, PipeSpeech } from '../../ids';
 import { THEME } from '../../theme';
-import { meshOf, namedGroup, owned } from './context';
+import { namedGroup } from './context';
 import type { PartContext, SceneUnit } from './context';
 import { keyPipes, mouthY, topY } from './pipeTable';
 import type { RankPipe } from './pipeTable';
@@ -29,7 +30,7 @@ interface Voice {
 
 function voiceOf(context: PartContext, pipe: RankPipe, geometries: Geometries): Voice {
   const { stop } = pipe;
-  const glowLook = owned(
+  const glowLook = registered(
     context,
     stop,
     new SpriteMaterial({
@@ -40,8 +41,8 @@ function voiceOf(context: PartContext, pipe: RankPipe, geometries: Geometries): 
       blending: GLOW_BLENDING,
     }),
   );
-  const ringsLook = owned(context, stop, soundRings());
-  const columnLook = owned(context, stop, shimmer());
+  const ringsLook = registered(context, stop, soundRings());
+  const columnLook = registered(context, stop, shimmer());
   const glow = new Sprite(glowLook);
   const rings = meshOf(context, geometries.plane, ringsLook);
   const column = meshOf(context, geometries.column, columnLook);

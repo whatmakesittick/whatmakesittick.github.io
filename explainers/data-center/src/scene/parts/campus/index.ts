@@ -1,5 +1,5 @@
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
-import { namedGroup } from '../context';
 import type { Frame, PartContext, Section } from '../context';
 import { buildBuilding } from './building';
 import { buildElectricalRoom } from './electricalRoom';

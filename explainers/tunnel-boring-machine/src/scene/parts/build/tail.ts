@@ -1,11 +1,12 @@
 import { Group, MeshBasicMaterial, Object3D, Vector4 } from 'three';
 import type { MeshStandardMaterial } from 'three';
+import { registered, meshOf } from '@core/scene/meshes';
 import { chainShaderPatch } from '@core/scene/shaderPatch';
 import { CUT_RADIUS_M } from '../../../model/constants';
 import { travelAt } from '../../../model/timeline';
 import { THEME } from '../../../theme';
 import { FINISH } from '../../finishes';
-import { materialOf, meshOf, merged, owned } from '../context';
+import { materialOf, merged } from '../context';
 import type { PartContext } from '../context';
 import { KEPT, REMOVED, TAU, rgb, sweep, v2 } from './geometry';
 import type { Rgb, Window } from './geometry';
@@ -201,7 +202,7 @@ export function buildTail(context: PartContext) {
       { lamps: TAIL_LAMPS, look: GROUT_LOOK, gloss: WET_GLOSS },
     ),
   );
-  const flowMaterial = owned(
+  const flowMaterial = registered(
     context,
     'grout',
     new MeshBasicMaterial({ map: lineMap, color: FLOW_COLOR }),

@@ -12,9 +12,10 @@ import {
 } from 'three';
 import type { InstancedMesh, Material } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
+import { registered, meshOf } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import { TOWER } from '../../../model/layout';
-import { Batch, instancedOf, meshOf, merged, namedGroup, owned } from '../context';
+import { Batch, instancedOf, merged, namedGroup } from '../context';
 import type { MaterialGroup, PartContext } from '../context';
 import { FINISH, GHOSTS, paint } from './finishes';
 import { Members, barMatrix, unitBox, unitTube } from './members';
@@ -225,7 +226,7 @@ function obstructionLight(context: PartContext): Points {
     sizeAttenuation: false,
     fog: false,
   });
-  return new Points(geometry, owned(context, 'tower', material));
+  return new Points(geometry, registered(context, 'tower', material));
 }
 
 function farTexture(context: PartContext): CanvasTexture {
@@ -259,7 +260,7 @@ function farTexture(context: PartContext): CanvasTexture {
 
 export function farBox(context: PartContext, group: MaterialGroup, map: CanvasTexture): Mesh {
   const geometry = new BoxGeometry(TOWER.width, TOWER.height, TOWER.width);
-  const material = owned(context, group, new MeshStandardMaterial({ map, roughness: 0.85 }));
+  const material = registered(context, group, new MeshStandardMaterial({ map, roughness: 0.85 }));
   const mesh = meshOf(context, geometry.translate(0, TOWER.height / 2, 0), material);
   mesh.visible = false;
   return mesh;

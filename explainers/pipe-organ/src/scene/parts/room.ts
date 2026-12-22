@@ -10,10 +10,11 @@ import {
 import type { BufferGeometry, Group, Mesh } from 'three';
 import { smoothstep } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered, meshOf } from '@core/scene/meshes';
 import { BENCH, FLOOR_Y, MOUTH_MODEL, RESERVOIR, WALL_Z } from '../../model/layout';
 import { THEME } from '../../theme';
 import { slab } from '../geometry/solids';
-import { Batch, meshOf, namedGroup, owned } from './context';
+import { Batch, namedGroup } from './context';
 import type { PartContext } from './context';
 
 const FLOOR = { width: 60, depth: 30, tileM: 2.4, planks: 12, px: 512 } as const;
@@ -88,7 +89,7 @@ function shadow(
   context: PartContext,
   [x, z, width, depth]: readonly [number, number, number, number],
 ): Mesh {
-  const material = owned(
+  const material = registered(
     context,
     UNDIMMED_GROUP,
     new MeshBasicMaterial({

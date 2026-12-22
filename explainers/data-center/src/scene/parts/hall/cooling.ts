@@ -1,5 +1,7 @@
 import { BoxGeometry, Matrix4, MeshStandardMaterial, SphereGeometry, Vector3 } from 'three';
 import type { Group } from 'three';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { Extent } from '@core/scene/regions';
 import type { Point } from '../../../ids';
 import {
@@ -19,7 +21,7 @@ import {
 } from '../../../model';
 import type { RowSpec } from '../../../model';
 import { FINISHES } from '../../finishes';
-import { label, namedGroup, registeredMaterial, sceneAnchor } from '../context';
+import { label, sceneAnchor } from '../context';
 import type { PartContext } from '../context';
 import { CHANNEL_Y, hungFromCeiling } from './ceiling';
 import type { CeilingGrid } from './ceiling';
@@ -255,7 +257,7 @@ function cduBodies(context: PartContext, group: Group) {
     0,
   );
   const side = context.materials.get('cdu', FINISHES.steelLight);
-  const front = registeredMaterial(
+  const front = registered(
     context,
     'cdu',
     new MeshStandardMaterial({
@@ -266,7 +268,7 @@ function cduBodies(context: PartContext, group: Group) {
   );
   const placements = ROWS.map((row) => facingPlacement(CDUS[row.index].base, row.facing));
   group.add(instances(context, geometry, [side, side, side, side, side, front], placements));
-  const screen = registeredMaterial(
+  const screen = registered(
     context,
     'cdu',
     new MeshStandardMaterial({ color: '#0c2a2a', emissive: '#4fd6c4', emissiveIntensity: 0.9 }),

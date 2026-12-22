@@ -1,7 +1,6 @@
-import { Box3, Group, Mesh, Points, Sprite } from 'three';
-import type { Material, Object3D } from 'three';
+import { Box3, Group } from 'three';
+import type { Object3D } from 'three';
 import type { MaterialLibrary } from '@core/scene/materials';
-import { isShown } from '@core/scene/parts';
 import { ResourceTracker } from '@core/scene/resources';
 import { CAR_REGION_IDS } from '../ids';
 import type { AnchorId, AssemblyState, CarRegionId, PartId, RegionId } from '../ids';
@@ -19,6 +18,7 @@ import { paintSitePixels } from './sitePixels';
 import { paintInWorker } from './pixelWorker';
 import { runPaced } from '@core/scene/pacing';
 import type { Steps } from '@core/scene/pacing';
+import { compileHidden } from '@core/scene/warmUp';
 import { carRegion, staticRegions } from './regions';
 
 interface NearParts {
@@ -30,13 +30,6 @@ interface NearParts {
 interface AssemblyParts extends NearParts {
   world: WorldView;
   tracker: ResourceTracker;
-}
-
-type Drawable = (Mesh | Points | Sprite) & { material: Material };
-
-function isDrawable(object: Object3D): object is Drawable {
-  const drawable = object instanceof Mesh || object instanceof Points || object instanceof Sprite;
-  return drawable && !Array.isArray((object as Drawable).material);
 }
 
 function isCarRegion(id: RegionId): id is CarRegionId {
@@ -110,12 +103,7 @@ export class ThrusterCarAssembly implements Assembly {
   }
 
   warmUp(compile: (object: Object3D) => void): void {
-    const seen = new Set<Material>();
-    this.root.traverse((object) => {
-      if (!isDrawable(object) || isShown(object) || seen.has(object.material)) return;
-      seen.add(object.material);
-      compile(object);
-    });
+    compileHidden(this.root, compile);
   }
 
   dispose(): void {

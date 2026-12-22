@@ -1,8 +1,8 @@
 import { Group, InstancedBufferAttribute, InstancedMesh, PlaneGeometry, Vector3 } from 'three';
 import { clamp } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import type { BlowReading } from '../../../ids';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import { createBlowMaterial } from './blowMaterial';
 import { makeParticles, sampleParticle } from './blowParticles';

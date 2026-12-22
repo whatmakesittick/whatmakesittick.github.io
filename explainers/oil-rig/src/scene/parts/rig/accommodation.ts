@@ -4,6 +4,7 @@ import { box } from '@core/scene/geometry/box';
 import { extrudePlan, planShape } from '@core/scene/geometry/extrude';
 import type { PlanPoint } from '@core/scene/geometry/extrude';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { meshOf, registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import {
   ACCOMMODATION,
@@ -19,7 +20,7 @@ import type { Point } from '../../geometry/bars';
 import { mergePainted } from '../../geometry/merge';
 import { tubeGeometry } from '../../geometry/tubes';
 import { helideckTexture } from '../canvasTextures';
-import { partMesh, registeredMesh } from '../context';
+import { partMesh } from '../context';
 import type { PartContext } from '../context';
 
 type Painted = readonly [BufferGeometry, ColorRepresentation];
@@ -159,7 +160,7 @@ function markedTop(context: PartContext): Group {
   top.rotateX(-QUARTER_TURN);
   top.translate(centreX, HELIDECK_TOP + DECK_LIFT, centreZ);
   const group = new Group();
-  group.add(registeredMesh(context, top, 'helideck', material));
+  group.add(meshOf(context, top, registered(context, 'helideck', material)));
   return group;
 }
 

@@ -10,11 +10,11 @@ import {
 } from 'three';
 import { smoothstep } from '@core/math';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import type { FlightReading } from '../../../ids';
 import { toMetresPerSecond } from '../../../model/scale';
 import { WIND_STREAKS } from '../../constants';
 import { hash2 } from '../../geometry/noise';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 
 const VERTEX = /* glsl */ `

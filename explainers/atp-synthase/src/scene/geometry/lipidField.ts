@@ -1,4 +1,4 @@
-import { lerp } from '@core/math';
+import { lerp, wrapInto } from '@core/math';
 import type { Random } from '@core/random';
 import { between } from './random';
 
@@ -68,10 +68,6 @@ const PIXEL_CENTRE = 0.5;
 const TWO_PI = Math.PI * 2;
 const TAIL_TINT: Tint = [TONE.tail, TONE.tail, TONE.tail];
 
-function wrap(value: number, size: number): number {
-  return ((value % size) + size) % size;
-}
-
 export function grey(tone: number): Tint {
   return [tone, tone, tone];
 }
@@ -103,7 +99,14 @@ export function paintDome(field: Field, dome: Dome, wrapRows: boolean): void {
       if (share >= 1) continue;
       const height = Math.sqrt(1 - share);
       const shade = lerp(TONE.headRim, 1, height);
-      raise(field, wrap(column, field.width), wrap(row, field.height), height, dome.tint, shade);
+      raise(
+        field,
+        wrapInto(column, field.width),
+        wrapInto(row, field.height),
+        height,
+        dome.tint,
+        shade,
+      );
     }
   }
 }
@@ -118,7 +121,13 @@ export function paintTail(field: Field, tail: Tail): void {
     for (let column = first; column <= first + reach * 2; column += 1) {
       const share = Math.abs(column + PIXEL_CENTRE - centre) / tail.halfWidth;
       if (share >= 1) continue;
-      raise(field, wrap(column, field.width), row, TONE.tailLift * (1 - share * share), TAIL_TINT);
+      raise(
+        field,
+        wrapInto(column, field.width),
+        row,
+        TONE.tailLift * (1 - share * share),
+        TAIL_TINT,
+      );
     }
   }
 }
@@ -180,7 +189,7 @@ export function edgeField(form: EdgeForm, random: Random): Field {
 
 function heightAt(field: Field, column: number, row: number): number {
   const clampedRow = Math.min(field.height - 1, Math.max(0, row));
-  return field.heights[clampedRow * field.width + wrap(column, field.width)];
+  return field.heights[clampedRow * field.width + wrapInto(column, field.width)];
 }
 
 function toByte(value: number): number {

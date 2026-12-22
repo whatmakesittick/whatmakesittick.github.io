@@ -1,7 +1,7 @@
 import type { BufferGeometry, Mesh, Texture } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import type { PartId } from '../../../ids';
 import { FINISHES } from '../../finishes';
-import { finishMesh } from '../context';
 import type { PartContext } from '../context';
 import { LAND_RENDER_ORDER } from './constants';
 

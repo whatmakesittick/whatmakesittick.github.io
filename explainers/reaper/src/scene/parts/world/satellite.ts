@@ -9,12 +9,13 @@ import {
   Vector3,
 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { finishMesh, registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { LOITER, SATELLITE_POSITION } from '../../../model/layout';
 import { SATELLITE_SHAPE } from '../../constants';
 import { GLOW_SPRITE, WORLD_FINISHES, solarPanelFinish } from '../../finishes';
 import { cellTexture } from '../../geometry/surfaceMaps';
-import { mergeParts, partMesh, registered } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 const SIDES = [1, -1] as const;
@@ -77,14 +78,14 @@ export function createSatellite(context: PartContext): SatellitePart {
   const map = context.tracker.track(
     cellTexture({ ...cells, cell: colours.cell, frame: colours.frame }),
   );
-  const dish = partMesh(context, dishGeometry(), 'satellite', WORLD_FINISHES.satelliteDish);
+  const dish = finishMesh(context, dishGeometry(), 'satellite', WORLD_FINISHES.satelliteDish);
   dish.position.set(body[0] / 2, 0, 0);
   dish.rotation.z = -QUARTER_TURN;
   const craft = new Group();
   craft.add(
-    partMesh(context, new BoxGeometry(...body), 'satellite', WORLD_FINISHES.foil),
-    partMesh(context, panelGeometry(), 'satellite', solarPanelFinish(map)),
-    partMesh(context, boomGeometry(), 'satellite', WORLD_FINISHES.satelliteFrame),
+    finishMesh(context, new BoxGeometry(...body), 'satellite', WORLD_FINISHES.foil),
+    finishMesh(context, panelGeometry(), 'satellite', solarPanelFinish(map)),
+    finishMesh(context, boomGeometry(), 'satellite', WORLD_FINISHES.satelliteFrame),
     dish,
   );
   craft.quaternion.setFromUnitVectors(X_AXIS, facing);

@@ -1,13 +1,14 @@
 import { Group, Vector3, Vector4 } from 'three';
 import { smoothstep } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { meshOf } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { RunReading } from '../../../ids';
 import { RING } from '../../../model/constants';
 import { RING_BUILD_Z, RING_MID_RADIUS, SEGMENTS } from '../../../model/layout';
 import { currentSegment } from '../../../model/ring';
 import { FINISH } from '../../finishes';
-import { materialOf, meshOf, merged, namedGroup } from '../context';
+import { materialOf, merged, namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { PAINT, WHOLE, at, bar, box, lampBox, rgb, rod, sweep, v2 } from './geometry';
 import type { Rgb } from './geometry';

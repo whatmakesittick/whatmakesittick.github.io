@@ -1,10 +1,11 @@
 import { PlaneGeometry, RepeatWrapping } from 'three';
 import type { Mesh, Texture } from 'three';
 import { seededRandom } from '@core/random';
+import { meshOf } from '@core/scene/meshes';
 import { chainShaderPatch } from '@core/scene/shaderPatch';
 import { schemeColors } from '../../../theme';
 import { FINISH } from '../../finishes';
-import { materialOf, meshOf, WORLD_GROUP } from '../context';
+import { materialOf, WORLD_GROUP } from '../context';
 import type { PartContext } from '../context';
 import { painted } from './canvas';
 import { PAINTED, POOLS } from './hall';

@@ -11,13 +11,14 @@ import {
 } from 'three';
 import type { BufferGeometry, InstancedMesh, Object3D } from 'three';
 import { toRadians } from '@core/math';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../ids';
 import { CHAIN_ELEMENTS, CHAIN_LOOP_MM, SETTING_LAYOUT, pointOnLoop, wrapChain } from '../../model';
 import type { LogLayout } from '../../model';
 import { CHIPS, KERF } from '../constants';
 import { FINISHES } from '../finishes';
 import { extrudeAlongZ } from '../geometry/profile';
-import { instancedPart, label, namedGroup } from './context';
+import { instancedPart, label } from './context';
 import type { PartContext, Section } from './context';
 
 const ROUND = 40;

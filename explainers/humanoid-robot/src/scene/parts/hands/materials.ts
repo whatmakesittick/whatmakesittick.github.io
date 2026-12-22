@@ -2,11 +2,12 @@ import { AdditiveBlending, Color, MeshBasicMaterial, MeshStandardMaterial } from
 import type { Material, MeshStandardMaterialParameters } from 'three';
 import { DIM_STYLE, STRUCTURE_GROUP } from '@core/scene/materials';
 import type { MaterialFinish } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { designOf } from '../../../model/actuators';
 import { schemeColors } from '../../../theme';
 import { FINISH } from '../../finishes';
 import type { MaterialGroup, PartContext } from '../context';
-import { materialOf, owned } from '../context';
+import { materialOf } from '../context';
 import { lifted } from '../shell/materials';
 
 export interface HandMaterials {
@@ -59,7 +60,7 @@ export function handMaterials(context: PartContext): HandMaterials {
   const colors = schemeColors(context.scheme);
   const of = (group: MaterialGroup, finish: MaterialFinish) => materialOf(context, group, finish);
   const lit = (group: MaterialGroup, glow: boolean) =>
-    owned(
+    registered(
       context,
       group,
       new MeshBasicMaterial(
@@ -105,7 +106,7 @@ export function toneMaterial(
   const colors = schemeColors(context.scheme);
   const tone = new Color(colors.design[DESIGNS[family]]);
   const dark = new Color(colors.satinBlack);
-  const material = owned(
+  const material = registered(
     context,
     group,
     new MeshStandardMaterial({
@@ -134,7 +135,7 @@ function fadeMaterial(
   parameters: MeshStandardMaterialParameters,
 ): FadeMaterial {
   const material = lifted(
-    owned(context, group, new MeshStandardMaterial(parameters)),
+    registered(context, group, new MeshStandardMaterial(parameters)),
     context.scheme,
   );
   return {

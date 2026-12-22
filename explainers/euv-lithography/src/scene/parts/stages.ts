@@ -1,7 +1,8 @@
 import type { Steps } from '@core/scene/pacing';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../ids';
 import { ANCHOR_POINTS, WAFER } from '../../model/layout';
-import { label, namedGroup, sceneAnchor } from './context';
+import { label, sceneAnchor } from './context';
 import type { PartContext, Section } from './context';
 import { MASK_AT, MASK_LABEL, PELLICLE_Y, PLATE_HALF, WAFER_AT, WAFER_LABEL } from './stages/dims';
 import { CloseUp, Reveal } from './closeUp';

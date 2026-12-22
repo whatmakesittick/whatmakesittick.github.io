@@ -1,9 +1,9 @@
 import { BoxGeometry, BufferGeometry, CylinderGeometry, Quaternion, Vector3 } from 'three';
 import type { Object3D } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
 import { CHIP_ANCHOR, INSET, INSET_CENTRE } from '../../../../model';
 import { THEME } from '../../../../theme';
-import { finishMesh } from '../../context';
 import type { PartContext } from '../../context';
 import { INSET_PART, LAYER, flatMesh, inkedMesh } from './flat';
 import { INK } from './ink';

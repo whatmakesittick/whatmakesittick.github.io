@@ -1,8 +1,9 @@
 import type { Group } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { Extent } from '@core/scene/regions';
 import { RACK_STACK } from '../../../model';
 import type { BoxSpec } from '../../../model';
-import { label, namedGroup } from '../context';
+import { label } from '../context';
 import { RACK_X, SPAN, SWITCH_BANDS, TRAY_X, TRAY_Z, around, height, middle } from './dims';
 import { RACK_FINISHES } from './finishes';
 import { bezel, handles, led, proud } from './front';

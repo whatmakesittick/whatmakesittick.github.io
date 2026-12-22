@@ -3,10 +3,11 @@ import type { Group } from 'three';
 import { seededRandom } from '@core/random';
 import type { PlanPoint } from '@core/scene/geometry/extrude';
 import { box } from '@core/scene/geometry/box';
+import { namedGroup } from '@core/scene/parts';
 import { SOUNDBOARD } from '../../../model';
 import { FINISHES } from '../../finishes';
 import { canvasTexture } from '../canvasTexture';
-import { namedGroup, partMesh } from '../context';
+import { partMesh } from '../context';
 import type { PartContext } from '../context';
 import { BELLY_RAIL, BOARD } from './constants';
 import {

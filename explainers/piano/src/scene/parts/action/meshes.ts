@@ -1,8 +1,9 @@
 import { CylinderGeometry, Group } from 'three';
 import type { BufferGeometry, Matrix4, Mesh, Object3D } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
+import { namedGroup } from '@core/scene/parts';
 import type { DetailedPose } from './layout';
-import { namedGroup, partMesh } from '../context';
+import { partMesh } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 
 const ROD_SEGMENTS = 8;

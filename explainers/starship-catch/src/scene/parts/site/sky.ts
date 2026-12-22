@@ -1,12 +1,12 @@
 import { BackSide, Color, Mesh, ShaderMaterial, SphereGeometry, Vector3 } from 'three';
 import type { Scene } from 'three';
+import { registered } from '@core/scene/meshes';
 import { activeScheme } from '@core/theme';
 import type { Scheme } from '@core/theme';
 import { glslFloat } from '@core/scene/shaderPatch';
 import { SITE } from '../../../model/layout';
 import { SUN, THEME, sunDirection } from '../../../theme';
 import { FOG } from '../../sceneOptions';
-import { owned } from '../context';
 import type { PartContext } from '../context';
 import { SEA_HAZE, seaHaze } from './ground';
 
@@ -160,7 +160,7 @@ export function skyDome(context: PartContext): Mesh {
     toneMapped: false,
   });
   const geometry = context.tracker.track(new SphereGeometry(1, DOME.width, DOME.height));
-  const dome = new Mesh(geometry, owned(context, 'site', material));
+  const dome = new Mesh(geometry, registered(context, 'site', material));
   dome.name = 'sky';
   dome.frustumCulled = false;
   dome.renderOrder = DOME.order;

@@ -1,3 +1,4 @@
+import { wrapInto } from '@core/math';
 import { slowMotionFactor } from '@core/playback';
 import {
   CYCLE_DEG,
@@ -24,7 +25,7 @@ function twoDigits(value: number): string {
 
 export function formatTimeOnDial(seconds: number): string {
   const whole = Math.floor(seconds);
-  const onDial = ((whole % SECONDS_PER_HALF_DAY) + SECONDS_PER_HALF_DAY) % SECONDS_PER_HALF_DAY;
+  const onDial = wrapInto(whole, SECONDS_PER_HALF_DAY);
   const hours = Math.floor(onDial / SECONDS_PER_HOUR) || HOURS_ON_DIAL;
   const minutes = Math.floor((onDial % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE);
   const rest = onDial % SECONDS_PER_MINUTE;

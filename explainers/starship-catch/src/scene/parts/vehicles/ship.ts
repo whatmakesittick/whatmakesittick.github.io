@@ -10,11 +10,12 @@ import {
 import type { Material, Object3D, Group } from 'three';
 import type { Steps } from '@core/scene/pacing';
 import { FULL_TURN, lerp, smoothstep, wrapAngle } from '@core/math';
+import { meshOf } from '@core/scene/meshes';
 import { SHIP } from '../../../model/layout';
 import { ENGINE_BURNS } from '../../../model/engines';
 import { BELL_EXIT_Y } from '../../constants';
 import { ENGINE_POINTS, SHIP_VACUUM_POINTS } from '../../../model/enginePoints';
-import { Batch, meshOf, merged, namedGroup } from '../context';
+import { Batch, merged, namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { buildBay } from './bay';
 import type { BaySpec, VehicleBody } from './bay';

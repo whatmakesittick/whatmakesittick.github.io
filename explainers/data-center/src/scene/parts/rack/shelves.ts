@@ -1,6 +1,7 @@
 import type { Group } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import { RACK_STACK } from '../../../model';
-import { label, namedGroup } from '../context';
+import { label } from '../context';
 import { SHELF_BANDS, SPAN, TRAY_X, TRAY_Z, height, middle } from './dims';
 import { RACK_FINISHES } from './finishes';
 import { across, bezel, handles, led, proud } from './front';

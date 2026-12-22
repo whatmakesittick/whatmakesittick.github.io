@@ -1,11 +1,12 @@
 import { CylinderGeometry, Matrix4, Quaternion, SphereGeometry, Vector3 } from 'three';
 import type { InstancedMesh, Object3D } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import { ELEMENT_IDS } from '../../../ids';
 import type { ElementId, OdorantId } from '../../../ids';
 import { ATOM_DRAW_RADIUS, BOND_RADIUS } from '../../../model/scale';
 import { DETAIL } from '../../constants';
 import { ATOM_FINISH } from '../../finishes';
-import { instanced, namedGroup } from '../context';
+import { instanced } from '../context';
 import type { PartContext } from '../context';
 import type { MoleculeShape } from './shapes';
 

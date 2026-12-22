@@ -11,6 +11,8 @@ import {
 } from 'three';
 import type { Object3D, Sprite } from 'three';
 import { FULL_TURN, clamp, lerp } from '@core/math';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, PhaseId, Point } from '../../../ids';
 import {
   COLLECT_PATH,
@@ -24,7 +26,7 @@ import type { Path } from '../../../model/path';
 import { PHASE_TONES } from '../../../theme';
 import { MARKER_RADIUS_M } from '../../constants';
 import { BEAM_GROUP } from '../../sceneOptions';
-import { label, namedGroup, registeredMaterial, sceneAnchor } from '../context';
+import { label, sceneAnchor } from '../context';
 import type { PartContext } from '../context';
 import { glowSprite } from '../kit';
 import { EXPOSE_START_UNITS, MARKER, SCAN_UNITS, TRAIL } from './dims';
@@ -84,7 +86,7 @@ export class MarkerPart {
   private closeUp = 1;
 
   constructor(context: PartContext) {
-    this.bead = registeredMaterial(
+    this.bead = registered(
       context,
       BEAM_GROUP,
       new MeshStandardMaterial({ emissiveIntensity: BEAD_EMISSIVE, roughness: 0.4 }),
@@ -97,7 +99,7 @@ export class MarkerPart {
     this.trailGeometry.setAttribute('position', this.positions);
     this.trailGeometry.setAttribute('color', this.colors);
     this.trailGeometry.setIndex(trailIndices());
-    const material = registeredMaterial(
+    const material = registered(
       context,
       BEAM_GROUP,
       new MeshBasicMaterial({

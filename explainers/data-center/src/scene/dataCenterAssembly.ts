@@ -1,8 +1,8 @@
 import { Group } from 'three';
-import type { Box3, Line, Material, Mesh, Object3D, Points, Sprite } from 'three';
+import type { Box3, Object3D } from 'three';
 import type { MaterialLibrary } from '@core/scene/materials';
-import { isShown } from '@core/scene/parts';
 import { ResourceTracker } from '@core/scene/resources';
+import { compileHidden } from '@core/scene/warmUp';
 import { ANCHOR_IDS, PART_IDS } from '../ids';
 import type { AnchorId, AssemblyState, ChaseTarget, PartId, RegionId } from '../ids';
 import type { Assembly, AssemblyResources } from './assembly';
@@ -17,12 +17,6 @@ import { buildRegions } from './regions';
 
 const ROOT_NAME = 'dataCenter';
 const SECTION_BUILDERS = [buildCampus, buildHall, buildRack, buildFlows] as const;
-
-type Drawable = Mesh | Line | Points | Sprite;
-
-function isDrawable(object: Object3D): object is Drawable {
-  return 'material' in object;
-}
 
 function completed<Id extends string>(
   ids: readonly Id[],
@@ -110,12 +104,7 @@ class DataCenterAssembly implements Assembly {
   }
 
   warmUp(compile: (object: Object3D) => void): void {
-    const seen = new Set<Material | Material[]>();
-    this.root.traverse((object) => {
-      if (!isDrawable(object) || isShown(object) || seen.has(object.material)) return;
-      seen.add(object.material);
-      compile(object);
-    });
+    compileHidden(this.root, compile);
   }
 
   dispose(): void {

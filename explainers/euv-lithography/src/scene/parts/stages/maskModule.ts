@@ -1,8 +1,8 @@
 import type { Object3D } from 'three';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, Point } from '../../../ids';
 import { FINISHES } from '../../finishes';
-import { namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { MASK_MODULE, MASK_MODULE_WINDOW, POST_M } from '../body';
 import {

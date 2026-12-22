@@ -1,10 +1,11 @@
 import { AdditiveBlending, Color, PlaneGeometry } from 'three';
 import type { BufferGeometry } from 'three';
 import { box } from '@core/scene/geometry/box';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import { RUNWAY } from '../../../model/layout';
 import { AIRFIELD } from '../../constants';
-import { mergeParts, registered } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 type Extent = readonly [number, number];

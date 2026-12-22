@@ -1,5 +1,6 @@
 import type { BufferGeometry, Object3D } from 'three';
 import { toRadians } from '@core/math';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { WHEEL_CENTRES } from '../../../model/layout';
 import { DIAL_RADIUS_MM, LEVELS } from '../../../model/scale';
@@ -8,7 +9,7 @@ import { extrudeOutline } from '../../geometry/extrude';
 import { merge } from '../../geometry/merge';
 import { circlePoints } from '../../geometry/outline';
 import { block, disc } from '../../geometry/solids';
-import { finishMesh, partMesh } from '../context';
+import { partMesh } from '../context';
 import type { PartContext } from '../context';
 
 const ORIGIN = { x: 0, y: 0 };

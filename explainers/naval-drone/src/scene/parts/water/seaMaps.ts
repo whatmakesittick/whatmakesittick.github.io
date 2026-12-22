@@ -1,4 +1,5 @@
 import type { DataTexture } from 'three';
+import { wrapInto } from '@core/math';
 import { SEA } from '../../constants';
 import { repeating, seededRandom } from '../surfaces';
 
@@ -61,8 +62,7 @@ function periodicNoise(
   random: () => number,
 ): (x: number, y: number) => number {
   const grid = Array.from({ length: cells * cells }, () => random());
-  const at = (i: number, j: number) =>
-    grid[(((j % cells) + cells) % cells) * cells + (((i % cells) + cells) % cells)];
+  const at = (i: number, j: number) => grid[wrapInto(j, cells) * cells + wrapInto(i, cells)];
   return (x, y) => {
     const fx = (x / size) * cells;
     const fy = (y / size) * cells;

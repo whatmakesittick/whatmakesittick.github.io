@@ -1,12 +1,13 @@
 import { Color, CylinderGeometry, Matrix4, Object3D, PlaneGeometry, Vector3 } from 'three';
 import type { BufferGeometry, InstancedMesh, Mesh } from 'three';
 import { lerp, smoothstep } from '@core/math';
+import { meshOf } from '@core/scene/meshes';
 import type { VehicleId, VehicleReading } from '../../../ids';
 import { THEME } from '../../../theme';
 import { ENGINE_POINTS } from '../../../model/enginePoints';
 import { BELL_EXIT_Y } from '../../constants';
 import { applyVehiclePose } from '../../pose';
-import { instancedOf, meshOf, namedGroup } from '../context';
+import { instancedOf, namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { FLAME, FLAME_COLOURS, GLOW, RENDER_ORDER } from './constants';
 import { EXIT_RADIUS } from './jet';

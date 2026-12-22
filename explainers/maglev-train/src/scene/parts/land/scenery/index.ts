@@ -1,6 +1,6 @@
 import type { Group } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import { wrapOffset } from '../../../pose';
-import { namedGroup } from '../../context';
 import type { PartContext } from '../../context';
 import { GROUND, SCENERY } from '../constants';
 import { landBlocks } from '../ground/blocks';

@@ -1,8 +1,8 @@
 import { BufferAttribute, BufferGeometry, Color, Mesh, ShaderMaterial } from 'three';
 import type { Object3D } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { THEME } from '../../theme';
-import { registeredMaterial } from './context';
 import type { PartContext } from './context';
 
 const VEIL_VERTEX = /* glsl */ `
@@ -36,7 +36,7 @@ export class Veil {
   private readonly shader: ShaderMaterial;
 
   constructor(context: PartContext, parent: Object3D) {
-    this.shader = registeredMaterial(
+    this.shader = registered(
       context,
       UNDIMMED_GROUP,
       new ShaderMaterial({

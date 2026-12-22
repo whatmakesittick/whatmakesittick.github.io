@@ -9,6 +9,8 @@ import {
 import type { BufferGeometry, Group, Mesh } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { lerp, toRadians } from '@core/math';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import { EFFECT_LOOK, HEAT_LOOK, LOOK, SEGMENTS } from '../constants';
 import { HEAT_IDLE } from '../../model/heat';
 import { THEME } from '../../theme';
@@ -17,16 +19,7 @@ import { HOT_NOZZLE, STATION_X, cowlAt, reversed, sampled } from '../geometry/pr
 import { line, revolve, smooth } from '../geometry/revolve';
 import type { ProfilePoint, Strand } from '../geometry/revolve';
 import type { PartContext } from './context';
-import {
-  coreMaterial,
-  glowScale,
-  material,
-  label,
-  mesh,
-  namedGroup,
-  polar,
-  registered,
-} from './context';
+import { coreMaterial, glowScale, material, label, mesh, polar } from './context';
 import { plumeMaterial } from './effects';
 import { NOZZLE_PANELS, PLUG_PANELS, applyPanels } from './panels';
 import { applyHeat, withHeatProfile } from './heat';

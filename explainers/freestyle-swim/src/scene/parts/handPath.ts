@@ -10,13 +10,13 @@ import {
 } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { smoothstep } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import type { AssemblyState, PhaseId } from '../../ids';
 import { phaseBounds, strokeAt } from '../../model';
 import { bodyPose } from '../pose';
 import { createSkeleton, solveArm } from '../rig/skeleton';
 import { PHASE_TONES, THEME } from '../../theme';
 import { LAYER } from './pool/constants';
-import { registered } from './context';
 import type { PartContext } from './context';
 
 export const HAND_PATH_NAME = 'handPath';

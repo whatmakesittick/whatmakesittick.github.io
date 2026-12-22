@@ -9,9 +9,9 @@ import {
   Vector4,
 } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { THEME } from '../../../theme';
 import { LIGHT_RIG } from '../../constants';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 
 export const SKY = {

@@ -2,11 +2,11 @@ import { Color, NormalBlending } from 'three';
 import type { Points } from 'three';
 import { lerp } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import { PAD, STATION } from '../../../model/layout';
 import { ROADS, SHRUBS } from '../../constants';
 import { hash2 } from '../../geometry/noise';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 
 export interface Shrub {

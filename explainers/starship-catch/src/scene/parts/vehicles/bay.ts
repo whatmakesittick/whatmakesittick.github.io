@@ -10,11 +10,12 @@ import {
 } from 'three';
 import type { BufferGeometry, InstancedMesh, Material, Object3D } from 'three';
 import { smoothstep } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import type { PartId, VehicleReading } from '../../../ids';
 import type { Burn } from '../../../model/engines';
 import type { PlanPoint } from '../../../model/layout';
-import { Batch, instancedOf, namedGroup, owned } from '../context';
+import { Batch, instancedOf, namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { facets, lathe, onRing, slab, strut } from './shapes';
 import type { Profile } from './shapes';
@@ -257,7 +258,7 @@ function shield(spec: BaySpec, wall: number): BufferGeometry {
 }
 
 function glowMaterial(context: PartContext, part: PartId, clock: { value: number }) {
-  return owned(
+  return registered(
     context,
     part,
     new ShaderMaterial({

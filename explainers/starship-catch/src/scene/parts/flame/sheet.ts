@@ -1,9 +1,9 @@
 import { Color, LatheGeometry, Vector2, Vector3 } from 'three';
 import type { Mesh } from 'three';
 import { clamp } from '@core/math';
+import { meshOf } from '@core/scene/meshes';
 import { THEME } from '../../../theme';
 import { MOUNT_LOOK } from '../../constants';
-import { meshOf } from '../context';
 import type { PartContext } from '../context';
 import { FLAME_COLOURS, RENDER_ORDER, SHEET } from './constants';
 import type { Jet } from './jet';

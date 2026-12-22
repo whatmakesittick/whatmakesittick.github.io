@@ -2,12 +2,14 @@ import { Vector3 } from 'three';
 import type { BufferGeometry, Group, Mesh, Object3D } from 'three';
 import { latheAlongX, sampleProfile } from '@core/scene/geometry/lathe';
 import type { ProfilePoint } from '@core/scene/geometry/lathe';
+import { finishMesh } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import { bandGeometry } from '../../geometry/band';
 import { bladeGeometries } from '../../geometry/blade';
 import { cylinderBetween } from '../../geometry/cylinder';
 import { mergeParts } from '../../geometry/merge';
 import { FINISHES } from '../../finishes';
-import { degrees, finishMesh, groupMesh, label, namedGroup, partMesh } from '../context';
+import { degrees, groupMesh, label, partMesh } from '../context';
 import type { PartContext } from '../context';
 import { HUB } from './constants';
 

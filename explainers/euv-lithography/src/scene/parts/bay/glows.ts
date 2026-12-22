@@ -11,8 +11,8 @@ import {
   Vector3,
 } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { BAY_TONES } from '../../../theme';
-import { registeredMaterial } from '../context';
 import type { PartContext } from '../context';
 import { stripSpots } from './ceiling';
 import type { StripSpot } from './ceiling';
@@ -106,7 +106,7 @@ function glows(): Glow[] {
 }
 
 function glowMaterial(context: PartContext): ShaderMaterial {
-  return registeredMaterial(
+  return registered(
     context,
     UNDIMMED_GROUP,
     new ShaderMaterial({

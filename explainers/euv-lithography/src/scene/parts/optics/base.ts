@@ -1,8 +1,8 @@
 import { STRUCTURE_GROUP } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
+import { namedGroup } from '@core/scene/parts';
 import type { Point } from '../../../ids';
 import { FINISHES } from '../../finishes';
-import { namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { BASE, DECK_TOP_Y, FOOT_TOP_Y, WAFER_BAY, WAFER_BAY_WINDOW } from '../body';
 import { addPosts, faceOf, spanOf, studRow } from '../enclosure';

@@ -1,11 +1,12 @@
 import type { Object3D } from 'three';
 import type { Steps } from '@core/scene/pacing';
+import { namedGroup } from '@core/scene/parts';
 import type { CameraView, Point, RegisterId } from '../../../ids';
 import { PLAYED_KEY, stringPath } from '../../../model';
 import { LOD_DISTANCE } from '../../constants';
 import { hidingMask, railCapMask, stringStubBox, stubMask } from '../closeKeep';
 import { CloseLook, isCloseView } from '../closeLook';
-import { label, namedGroup, sceneAnchor } from '../context';
+import { label, sceneAnchor } from '../context';
 import type { PartContext, Section } from '../context';
 import { createBridges } from './bridges';
 import { createCaps } from './caps';

@@ -1,7 +1,8 @@
 import type { Object3D } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, PortId } from '../../../ids';
 import { PORT_IDS } from '../../../ids';
-import { namedGroup, setFronts } from '../context';
+import { setFronts } from '../context';
 import type { PartContext, Section } from '../context';
 import { buildCrankTrain } from './crank';
 import { buildCylinder } from './cylinder';

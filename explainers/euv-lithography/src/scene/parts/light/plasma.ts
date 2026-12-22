@@ -1,10 +1,11 @@
 import { Mesh, MeshBasicMaterial, PointLight, SphereGeometry } from 'three';
 import type { Object3D, Sprite } from 'three';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
 import { waypoint } from '../../../model/layout';
 import { THEME } from '../../../theme';
 import { glowSprite } from '../kit';
-import { namedGroup, registeredMaterial } from '../context';
 import type { Frame, PartContext } from '../context';
 import {
   CORE_RADIUS_M,
@@ -30,7 +31,7 @@ export class PlasmaPart {
 
   constructor(context: PartContext) {
     this.object.position.set(...waypoint('plasma'));
-    this.coreMaterial = registeredMaterial(
+    this.coreMaterial = registered(
       context,
       GROUP,
       new MeshBasicMaterial({ color: FLARE_WHITE, transparent: true }),

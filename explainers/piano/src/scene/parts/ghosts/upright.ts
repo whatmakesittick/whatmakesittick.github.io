@@ -1,11 +1,11 @@
 import { BoxGeometry } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { CompareId, UprightPose } from '../../../ids';
 import { KEY, UPRIGHT } from '../../../model';
 import { unitFelt, unitMoulding } from '../action/headGeometry';
 import { applyMatrix, pivotFrame } from '../action/meshes';
 import type { Pivot } from '../action/meshes';
-import { namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { QUARTER_TURN, segmentMatrix } from '../keyboard/geometry';
 import { LabelSet } from './labelSet';

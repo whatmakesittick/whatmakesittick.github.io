@@ -10,9 +10,9 @@ import {
 import type { Object3D } from 'three';
 import { smoothstep, toRadians } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import type { SoundId } from '../../../ids';
 import { PULSE_LIFE_S, PULSE_SPEED_MS, echoAges } from '../../../model/sound';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import { PulseMaterial } from './pulseMaterial';
 import type { PulseLook } from './pulseMaterial';

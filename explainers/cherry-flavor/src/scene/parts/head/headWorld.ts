@@ -1,13 +1,13 @@
 import { AdditiveBlending, Color, Vector3 } from 'three';
 import type { Object3D } from 'three';
 import { clamp } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { AssemblyState, Point } from '../../../ids';
 import { AIRWAY, NOSTRILS, OLFACTORY_BULB, SMELL_PATCH } from '../../../model/layout';
 import { RECEPTOR_TYPES } from '../../../model/receptorCodes';
 import { THEME } from '../../../theme';
 import { tongueLiftCm } from '../../pose';
-import { registeredMaterial } from '../context';
 import type { PartContext, Section } from '../context';
 import { AromaStream } from '../stream';
 import type { StreamLook } from '../stream';
@@ -133,7 +133,7 @@ class HeadWorld implements Section {
     this.anatomy.bulb.emissive.copy(this.glowColour);
     this.halos = new PointCloud(
       HALO_SPOTS.length,
-      registeredMaterial(
+      registered(
         context,
         'smellPatch',
         createPointMaterial(context.textures.glow, GLOW.haloSize, AdditiveBlending),

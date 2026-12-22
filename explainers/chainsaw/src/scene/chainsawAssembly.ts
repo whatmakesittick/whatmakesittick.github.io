@@ -1,9 +1,10 @@
-import { Group, Line, Mesh, Points, Sprite } from 'three';
-import type { Box3, Material, Object3D } from 'three';
+import { Group } from 'three';
+import type { Box3, Object3D } from 'three';
 import { toRadians } from '@core/math';
 import type { MaterialLibrary } from '@core/scene/materials';
-import { anchorAt, isShown } from '@core/scene/parts';
+import { anchorAt, namedGroup } from '@core/scene/parts';
 import { ResourceTracker } from '@core/scene/resources';
+import { compileHidden } from '@core/scene/warmUp';
 import { ANCHOR_IDS, PART_IDS } from '../ids';
 import type { AnchorId, AssemblyState, PartId, RegionId } from '../ids';
 import { ANCHOR_POINTS, SAW_GEOMETRY, SETTING_LAYOUT } from '../model';
@@ -12,7 +13,6 @@ import { buildBackdrop } from './parts/backdrop';
 import type { Backdrop } from './parts/backdrop';
 import { buildBar } from './parts/bar';
 import { buildClutch } from './parts/clutch';
-import { namedGroup } from './parts/context';
 import type { PartContext, Section } from './parts/context';
 import { buildEngine } from './parts/engine';
 import { buildFlow } from './parts/flow';
@@ -22,17 +22,6 @@ import { buildStarter } from './parts/starter';
 import { buildWood } from './parts/wood';
 import { FOREST } from './constants';
 import { regionBox } from './regions';
-
-type Drawable = Mesh | Line | Points | Sprite;
-
-function isDrawable(object: Object3D): object is Drawable {
-  return (
-    object instanceof Mesh ||
-    object instanceof Line ||
-    object instanceof Points ||
-    object instanceof Sprite
-  );
-}
 
 function completeLabels(found: ReadonlyMap<PartId, Object3D>): ReadonlyMap<PartId, Object3D> {
   return new Map(
@@ -120,12 +109,7 @@ class ChainsawAssembly implements Assembly {
   }
 
   warmUp(compile: (object: Object3D) => void): void {
-    const seen = new Set<Material | Material[]>();
-    this.root.traverse((object) => {
-      if (!isDrawable(object) || isShown(object) || seen.has(object.material)) return;
-      seen.add(object.material);
-      compile(object);
-    });
+    compileHidden(this.root, compile);
   }
 
   dispose(): void {

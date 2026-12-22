@@ -1,4 +1,4 @@
-import { clamp, toDegrees, toRadians } from '@core/math';
+import { clamp, toDegrees, toRadians, wrapInto } from '@core/math';
 import type { MomentId, PhaseId, WheelId } from '../ids';
 import { PHASE_IDS } from '../ids';
 import {
@@ -61,7 +61,7 @@ export function phaseRanges(amplitude: number): Readonly<Record<PhaseId, PhaseRa
 
 export function phaseAt(phase: number, amplitude: number): PhaseId {
   const ranges = phaseRanges(amplitude);
-  const wrapped = ((phase % CYCLE_DEG) + CYCLE_DEG) % CYCLE_DEG;
+  const wrapped = wrapInto(phase, CYCLE_DEG);
   return PHASE_IDS.find((id) => wrapped < ranges[id].end) ?? 'swingHome';
 }
 
@@ -79,7 +79,7 @@ export function forkAngle(theta: number): number {
 }
 
 export function isTockSide(phase: number): boolean {
-  return ((phase % CYCLE_DEG) + CYCLE_DEG) % CYCLE_DEG >= HALF_CYCLE_DEG;
+  return wrapInto(phase, CYCLE_DEG) >= HALF_CYCLE_DEG;
 }
 
 export function beatProgress(phase: number, amplitude: number): number {
@@ -117,7 +117,7 @@ export function elapsedSeconds(phase: number, cycles: number): number {
 
 export function timeOnDialSeconds(phase: number, cycles: number): number {
   const total = START_TIME_ON_DIAL_S + elapsedSeconds(phase, cycles);
-  return ((total % SECONDS_PER_DAY) + SECONDS_PER_DAY) % SECONDS_PER_DAY;
+  return wrapInto(total, SECONDS_PER_DAY);
 }
 
 export interface HandAngles {

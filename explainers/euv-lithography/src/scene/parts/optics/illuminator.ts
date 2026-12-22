@@ -1,11 +1,12 @@
 import type { Steps } from '@core/scene/pacing';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { namedGroup } from '@core/scene/parts';
 import type { Point } from '../../../ids';
 import type { WaypointId } from '../../../model/layout';
 import { mirrorSizeM } from '../../../model/layout';
 import { FINISHES } from '../../finishes';
 import { DECK_TOP_Y, ILLUMINATOR_BAY, ILLUMINATOR_BODY, MODULE_TOP_Y, POST_M } from '../body';
-import { label, namedGroup } from '../context';
+import { label } from '../context';
 import type { PartContext } from '../context';
 import { LINER_M, addPosts, depth, faceOf, onFace, spanOf, studRow } from '../enclosure';
 import type { Face, Opening } from '../enclosure';

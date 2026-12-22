@@ -10,9 +10,9 @@ import {
   Vector3,
 } from 'three';
 import type { Blending, WebGLRenderer } from 'three';
-import { clamp } from '@core/math';
+import { clamp, wrapInto } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
-import { registered } from '../context';
+import { registered } from '@core/scene/meshes';
 import type { PartContext } from '../context';
 import type { SeaMood } from './mood';
 import { WATER_LIGHT_GLSL } from './waterLight';
@@ -168,10 +168,6 @@ void main() {
 }
 `;
 
-function wrap(value: number, size: number): number {
-  return ((value % size) + size) % size;
-}
-
 function seededGeometry(count: number): BufferGeometry {
   const geometry = new BufferGeometry();
   const seeds = Float32Array.from({ length: count * SEED_CHANNELS }, () => Math.random());
@@ -246,7 +242,11 @@ export class MarineSnow {
       const velocity = this.velocities[k].copy(flow).multiplyScalar(-layer.follow);
       velocity.y -= SINK_MPS * layer.follow;
       const drift = this.drifts[k].addScaledVector(velocity, seconds);
-      drift.set(wrap(drift.x, layer.boxM), wrap(drift.y, layer.boxM), wrap(drift.z, layer.boxM));
+      drift.set(
+        wrapInto(drift.x, layer.boxM),
+        wrapInto(drift.y, layer.boxM),
+        wrapInto(drift.z, layer.boxM),
+      );
       this.materials[k].uniforms.uGlow.value = layer.flash ? mood.sparks : mood.snow;
       const share = layer.flash ? 1 : clamp(mood.snow / DEEPEST_SNOW, FEWEST_FLAKES, 1);
       this.objects[k].geometry.setDrawRange(0, Math.round(layer.count * share));

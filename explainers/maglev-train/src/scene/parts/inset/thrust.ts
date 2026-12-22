@@ -1,8 +1,8 @@
 import { ShapeGeometry } from 'three';
 import type { BufferGeometry } from 'three';
 import { roundedRectShape } from '@core/scene/geometry/extrude';
+import { namedGroup } from '@core/scene/parts';
 import { centredRect } from './panel';
-import { namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { INK, LAYER, OPACITY } from './constants';
 import { insetMesh } from './insetMesh';

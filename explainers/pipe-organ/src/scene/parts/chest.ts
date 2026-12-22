@@ -8,6 +8,7 @@ import {
 } from 'three';
 import type { Group, InstancedMesh, Object3D } from 'three';
 import { lerp } from '@core/math';
+import { registered, meshOf } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { STOP_IDS } from '../../ids';
 import type { AssemblyState, PartId, StopId } from '../../ids';
@@ -21,9 +22,7 @@ import {
   commitInstances,
   instancedOf,
   materialOf,
-  meshOf,
   namedGroup,
-  owned,
   setInstance,
 } from './context';
 import type { PartContext, SceneUnit } from './context';
@@ -337,7 +336,7 @@ export function buildChest(context: PartContext): SceneUnit {
   boards(context, solidOnly).flush(root);
 
   const channel = namedGroup('channel');
-  const channelAir = owned(context, 'channel', new MeshStandardMaterial(FINISHES.airDuct));
+  const channelAir = registered(context, 'channel', new MeshStandardMaterial(FINISHES.airDuct));
   const fill = meshOf(context, new BoxGeometry(1, 1, 1), channelAir);
   fill.renderOrder = 1;
   channel.add(bars(context), fill);

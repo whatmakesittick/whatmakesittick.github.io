@@ -2,9 +2,10 @@ import { BoxGeometry, Group } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
 import { toRadians } from '@core/math';
+import { finishMesh } from '@core/scene/meshes';
 import type { PartId } from '../../../ids';
 import type { Vec3 } from '../../geometry/surface';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 export interface SatellitePart {
@@ -42,9 +43,9 @@ function build(
   panels: MaterialFinish,
 ): SatellitePart {
   const object = new Group();
-  const body = partMesh(context, new BoxGeometry(...spec.body), group, spec.foil ? FOIL : WHITE);
+  const body = finishMesh(context, new BoxGeometry(...spec.body), group, spec.foil ? FOIL : WHITE);
   const wings = spec.wings.map((side) => wing(spec, side));
-  object.add(body, partMesh(context, mergeParts(wings), group, panels));
+  object.add(body, finishMesh(context, mergeParts(wings), group, panels));
   return { object, anchor: body };
 }
 

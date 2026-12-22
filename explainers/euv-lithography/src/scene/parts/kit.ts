@@ -15,10 +15,10 @@ import {
 } from 'three';
 import type { BufferGeometry, Material, Mesh, Object3D } from 'three';
 import { latheAlongX } from '@core/scene/geometry/lathe';
+import { registered } from '@core/scene/meshes';
 import type { Point } from '../../ids';
 import { FINISHES } from '../finishes';
 import type { Finish } from '../finishes';
-import { registeredMaterial } from './context';
 import type { EmphasisGroup, PartContext } from './context';
 
 const EASE_SECONDS = 0.6;
@@ -188,7 +188,7 @@ export function glowSprite(
   color: string,
   size: number,
 ): Sprite {
-  const material = registeredMaterial(
+  const material = registered(
     context,
     group,
     new SpriteMaterial({

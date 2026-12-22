@@ -10,12 +10,14 @@ import {
 import type { MeshStandardMaterial, Object3D } from 'three';
 import { clamp, lerp, smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { AssemblyState } from '../../../ids';
 import { MIXING_BEAKER, MIXING_FLOOR_Y, POUR_BEAKER, POUR_S, mixtureLevelCm } from '../../../model';
 import { DETAIL, POUR_LOOK } from '../../constants';
 import { DynamicTube } from '../../geometry/tube';
-import { label, material, namedGroup, registeredMaterial } from '../context';
+import { label, material } from '../context';
 import type { PartContext, Section } from '../context';
 import { OPAQUE_FRAGMENT, patchMaterial } from '../patches';
 import { RENDER_ORDER } from './glassware';
@@ -111,7 +113,7 @@ export function buildStream(context: PartContext, parent: Object3D, pose: () => 
   root.add(stream);
   const streamLabel = label(context, 'pourStream', stream, [0, 0, 0]);
 
-  const splashShader = registeredMaterial(
+  const splashShader = registered(
     context,
     'pourStream',
     new ShaderMaterial({
@@ -140,7 +142,7 @@ export function buildStream(context: PartContext, parent: Object3D, pose: () => 
   splash.renderOrder = RENDER_ORDER.stream;
   root.add(splash);
 
-  const bubbleMaterial = registeredMaterial(
+  const bubbleMaterial = registered(
     context,
     'pourStream',
     createPointMaterial(context.textures.dot, BUBBLE_SIZE, AdditiveBlending),

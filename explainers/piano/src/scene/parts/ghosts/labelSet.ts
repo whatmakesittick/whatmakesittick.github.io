@@ -1,6 +1,7 @@
 import type { Object3D } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { PartId, Point } from '../../../ids';
-import { label, namedGroup } from '../context';
+import { label } from '../context';
 import type { PartContext } from '../context';
 
 export class LabelSet {

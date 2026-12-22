@@ -1,5 +1,4 @@
-import { toRadians } from '@core/math';
-import { wrapPhase } from '@core/store';
+import { toRadians, wrapInto } from '@core/math';
 import { STITCH_CYCLE } from './cycle';
 
 const NEEDLE_BAR = {
@@ -18,7 +17,7 @@ const NEEDLE_STROKE = 2 * NEEDLE_BAR.crankRadius;
 
 function needleBarDrop(angle: number): number {
   const { crankRadius, rodLength } = NEEDLE_BAR;
-  const radians = toRadians(wrapPhase(angle, STITCH_CYCLE));
+  const radians = toRadians(wrapInto(angle, STITCH_CYCLE));
   const sine = crankRadius * Math.sin(radians);
   const rodShortfall = rodLength - Math.sqrt(rodLength * rodLength - sine * sine);
   return crankRadius * (1 - Math.cos(radians)) - rodShortfall;

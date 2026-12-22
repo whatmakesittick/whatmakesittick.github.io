@@ -3,13 +3,14 @@ import { Line2 } from 'three/addons/lines/Line2.js';
 import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { clamp } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import { VEHICLE_IDS } from '../../../ids';
 import type { AssemblyState, MomentId, Point, VehicleId } from '../../../ids';
 import { MOMENTS, RUN_STARTS, VEHICLE_HEIGHT, runAt, tableAt } from '../../../model';
 import { THEME } from '../../../theme';
 import { vehicleCentre } from '../../pose';
-import { namedGroup, owned } from '../context';
+import { namedGroup } from '../context';
 import type { PartContext } from '../context';
 
 const STEP_S = 0.1;
@@ -65,11 +66,11 @@ function pathMaterial(context: PartContext): LineMaterial {
   material.fragmentShader = `uniform float split;\nuniform float ahead;\nuniform float reach;\n${material.fragmentShader
     .replace(DASH_TEST, DEPTH_DASH)
     .replace(OUTPUT, SPLIT_OUTPUT)}`;
-  return owned(context, 'path', material);
+  return registered(context, 'path', material);
 }
 
 function tickMaterial(context: PartContext): PointsMaterial {
-  return owned(
+  return registered(
     context,
     'path',
     new PointsMaterial({

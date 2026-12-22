@@ -1,11 +1,12 @@
 import { Group, MeshBasicMaterial, Object3D } from 'three';
 import type { Material, ShaderMaterial } from 'three';
+import { registered, meshOf } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import type { Scheme } from '@core/theme';
 import type { PartId, Point } from '../../../ids';
 import { SCHEME_COLORS } from '../../../theme';
 import type { PartContext } from '../context';
-import { materialOf, meshOf, owned } from '../context';
+import { materialOf } from '../context';
 import type { AirframePart } from '../types';
 import { cabinGeometry, screenGeometry } from './cabin';
 import { cutawayMaterial, setCutawayLook } from './cutaway';
@@ -58,20 +59,27 @@ export function* buildAirframe(context: PartContext): Steps<AirframePart> {
     group.add(mesh);
     return mesh;
   };
-  const bodyPaint = owned(context, 'cabin', paintMaterial(SKIN_KIND.body, paints));
-  const wingPaint = owned(context, 'wing', paintMaterial(SKIN_KIND.wing, paints));
-  const tailPaint = owned(context, 'vTail', paintMaterial(SKIN_KIND.tail, paints));
-  const cutaway: ShaderMaterial = owned(context, 'cabin', cutawayMaterial(CUTAWAY[context.scheme]));
+  const bodyPaint = registered(context, 'cabin', paintMaterial(SKIN_KIND.body, paints));
+  const wingPaint = registered(context, 'wing', paintMaterial(SKIN_KIND.wing, paints));
+  const tailPaint = registered(context, 'vTail', paintMaterial(SKIN_KIND.tail, paints));
+  const cutaway: ShaderMaterial = registered(
+    context,
+    'cabin',
+    cutawayMaterial(CUTAWAY[context.scheme]),
+  );
   const body = skin(skins.body, bodyPaint);
   const innerWing = skin(skins.innerWing, wingPaint);
   skins.outerWings.forEach((geometry) => skin(geometry, wingPaint));
   skin(skins.tail, tailPaint);
-  const glass = skin(skins.glass, owned(context, 'cabin', glassMaterial(paints)));
+  const glass = skin(skins.glass, registered(context, 'cabin', glassMaterial(paints)));
   glass.renderOrder = 1;
   yield;
   skin(cabinGeometry(), materialOf(context, 'cabin', INTERIOR));
   yield;
-  skin(screenGeometry(), owned(context, 'cabin', new MeshBasicMaterial({ vertexColors: true })));
+  skin(
+    screenGeometry(),
+    registered(context, 'cabin', new MeshBasicMaterial({ vertexColors: true })),
+  );
   yield;
   skin(gearGeometry({ white: paints.paint }), materialOf(context, 'gear', GEAR_FINISH));
   yield;

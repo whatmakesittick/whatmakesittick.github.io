@@ -9,7 +9,7 @@ import {
   Vector3,
 } from 'three';
 import type { BufferGeometry, DataTexture } from 'three';
-import { FULL_TURN, lerp } from '@core/math';
+import { FULL_TURN, lerp, wrapInto } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 import { extrudeProfileAlongX, roundedRectShape } from '@core/scene/geometry/extrude';
 import type { Point } from '../../../ids';
@@ -238,7 +238,7 @@ export function valveMetalGeometry(tones: ValveTones): BufferGeometry {
 }
 
 function dialAngleShare(angle: number): number {
-  const fromStart = (((GAUGE.start - angle) % FULL_TURN) + FULL_TURN) % FULL_TURN;
+  const fromStart = wrapInto(GAUGE.start - angle, FULL_TURN);
   return fromStart / GAUGE.sweep;
 }
 

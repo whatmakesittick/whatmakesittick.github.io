@@ -1,10 +1,11 @@
 import { Group } from 'three';
-import type { Box3, Material, Object3D } from 'three';
+import type { Box3, Object3D } from 'three';
 import type { MaterialLibrary } from '@core/scene/materials';
 import { runPaced } from '@core/scene/pacing';
 import type { Steps } from '@core/scene/pacing';
-import { anchorAt, isShown } from '@core/scene/parts';
+import { anchorAt } from '@core/scene/parts';
 import { ResourceTracker } from '@core/scene/resources';
+import { compileHidden } from '@core/scene/warmUp';
 import { PART_IDS } from '../ids';
 import type { AnchorId, AssemblyState, PartId, RegionId } from '../ids';
 import { ISOCENTRE } from '../model/layout';
@@ -24,12 +25,6 @@ const MODULE_FACTORIES: readonly ((context: PartContext) => Steps<SceneModule>)[
 ];
 
 const ROOT_NAME = 'mriScanner';
-
-type Drawable = Object3D & { material: Material };
-
-function isDrawable(object: Object3D): object is Drawable {
-  return 'material' in object && !Array.isArray(object.material);
-}
 
 function collectLabels(modules: readonly SceneModule[]): ReadonlyMap<PartId, Object3D> {
   const found = new Map(modules.flatMap((module) => [...module.labels]));
@@ -103,12 +98,7 @@ class MriScannerAssembly implements Assembly {
   }
 
   warmUp(compile: (object: Object3D) => void): void {
-    const seen = new Set<Material>();
-    this.root.traverse((object) => {
-      if (!isDrawable(object) || isShown(object) || seen.has(object.material)) return;
-      seen.add(object.material);
-      compile(object);
-    });
+    compileHidden(this.root, compile);
   }
 
   dispose(): void {

@@ -1,12 +1,12 @@
 import { CylinderGeometry, InstancedMesh, MeshPhysicalMaterial, Vector2 } from 'three';
 import type { BufferGeometry, Matrix4, Object3D } from 'three';
 import { latheAlongX } from '@core/scene/geometry/lathe';
+import { registered } from '@core/scene/meshes';
 import type { PartId, Point } from '../../../ids';
 import { BEAM_WAYPOINTS, mirrorSizeM } from '../../../model/layout';
 import type { WaypointId } from '../../../model/layout';
 import type { Finish } from '../../finishes';
 import type { PartContext } from '../context';
-import { registeredMaterial } from '../context';
 import { facing, instanced, mirrorNormal, placement } from '../kit';
 import type { Bin } from './geo';
 import { THEME } from '../../../theme';
@@ -118,7 +118,7 @@ export function mirrorSet(context: PartContext, options: MirrorOptions): MirrorS
     return placement(centre, [metres, metres, metres], facing(normal));
   };
   const matrices = placed.map((_, index) => matrixFor(index, options.sizeOf(placed[index].id)));
-  const coating = registeredMaterial(context, options.group, new MeshPhysicalMaterial(COATING));
+  const coating = registered(context, options.group, new MeshPhysicalMaterial(COATING));
   coating.envMap = workshopEnvironment(context);
   const meshes = PIECES.map(([finish, build]) =>
     finish === 'mirror'

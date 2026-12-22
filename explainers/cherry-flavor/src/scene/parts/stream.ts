@@ -2,11 +2,11 @@ import { AdditiveBlending, CatmullRomCurve3, Color, Vector3 } from 'three';
 import type { Object3D, Texture } from 'three';
 import { FULL_TURN, clamp, lerp, smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import { ODORANT_IDS } from '../../ids';
 import type { OdorantId, OdorantLevels } from '../../ids';
 import { ODORANT_COLOURS } from '../../theme';
-import { registeredMaterial } from './context';
 import type { EmphasisGroup, PartContext } from './context';
 
 export interface StreamLook {
@@ -75,7 +75,7 @@ export class AromaStream {
     this.colours = Object.fromEntries(
       ODORANT_IDS.map((id) => [id, new Color(ODORANT_COLOURS[id])]),
     ) as Record<OdorantId, Color>;
-    const pointMaterial = registeredMaterial(
+    const pointMaterial = registered(
       context,
       group,
       createPointMaterial(look.texture ?? context.textures.glow, look.size, AdditiveBlending),

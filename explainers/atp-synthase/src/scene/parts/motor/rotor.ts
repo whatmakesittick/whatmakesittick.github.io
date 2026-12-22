@@ -1,6 +1,7 @@
 import { CatmullRomCurve3, Group } from 'three';
 import type { BufferGeometry } from 'three';
 import { toRadians } from '@core/math';
+import { finishMesh } from '@core/scene/meshes';
 import { axleBulgeAzimuth, bladeAzimuth } from '../../../model/rotor';
 import { AXLE, C_RING, spanLength } from '../../../model/scale';
 import { AXLE_FORM, BLADE, DETAIL } from '../../constants';
@@ -10,7 +11,6 @@ import { mergeParts } from '../../geometry/merge';
 import { ringLayout } from '../../geometry/ringLayout';
 import type { RingLayout } from '../../geometry/ringLayout';
 import { capsuleBetween, latheY, polar, sphereAt } from '../../geometry/solids';
-import { finishMesh } from '../context';
 import type { PartContext } from '../context';
 import { Variants } from '../variants';
 import { FINISHES } from '../../finishes';

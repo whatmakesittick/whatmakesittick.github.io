@@ -2,10 +2,10 @@ import { Group, MeshStandardMaterial } from 'three';
 import type { BufferGeometry } from 'three';
 import { smoothstep } from '@core/math';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { meshOf, registered } from '@core/scene/meshes';
 import { NIGHT_LIGHTS } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { mergeParts } from '../../geometry/merge';
-import { registeredMesh } from '../context';
 import type { PartContext } from '../context';
 
 export class NightLightsPart {
@@ -20,8 +20,8 @@ export class NightLightsPart {
     });
     this.lamps = new MeshStandardMaterial(FINISHES.lamp);
     this.object.add(
-      registeredMesh(context, mergeParts(panes), STRUCTURE_GROUP, this.panes),
-      registeredMesh(context, mergeParts(lamps), STRUCTURE_GROUP, this.lamps),
+      meshOf(context, mergeParts(panes), registered(context, STRUCTURE_GROUP, this.panes)),
+      meshOf(context, mergeParts(lamps), registered(context, STRUCTURE_GROUP, this.lamps)),
     );
   }
 

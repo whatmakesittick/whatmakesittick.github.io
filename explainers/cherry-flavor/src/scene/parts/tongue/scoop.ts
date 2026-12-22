@@ -12,13 +12,15 @@ import {
 import type { InstancedMesh, Mesh, Object3D } from 'three';
 import { FULL_TURN, clamp, lerp, smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { AssemblyState, OdorantId } from '../../../ids';
 import { TONGUE_BITE, TONGUE_SURFACE_Y, puddleRadius, scoopRadius } from '../../../model/layout';
 import { ODORANT_COLOURS } from '../../../theme';
 import { DETAIL } from '../../constants';
 import { scoopGeometry } from '../../geometry/blob';
-import { addMesh, instanced, label, namedGroup, registeredMaterial } from '../context';
+import { addMesh, instanced, label } from '../context';
 import type { PartContext } from '../context';
 
 const HALF = 0.5;
@@ -160,7 +162,7 @@ export class Scoop {
       airBubble: label(context, 'airBubble', this.bubbles, [0, 0, 0]),
     };
     this.dropletSpots.forEach(() => this.dropletAt.push(new Vector3()));
-    const glow = registeredMaterial(
+    const glow = registered(
       context,
       'aromaCloud',
       createPointMaterial(context.textures.glow, HELD.size, AdditiveBlending),

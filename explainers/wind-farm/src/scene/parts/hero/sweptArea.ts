@@ -1,8 +1,9 @@
 import { CircleGeometry, RingGeometry } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import { ROTOR_RADIUS_M } from '../../../model/constants';
 import { FINISHES } from '../../finishes';
-import { finishMesh, label, partMesh } from '../context';
+import { label, partMesh } from '../context';
 import type { PartContext } from '../context';
 import { HUB } from './constants';
 

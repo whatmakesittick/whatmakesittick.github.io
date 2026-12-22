@@ -1,10 +1,10 @@
 import { BoxGeometry, CylinderGeometry, Group, Mesh } from 'three';
 import type { BufferGeometry, Object3D, ShaderMaterial } from 'three';
 import { lerp } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { PartId, PhaseId, SequenceReading } from '../../../ids';
 import { BODY_COIL, HEAD_COIL, ISOCENTRE, PATIENT, SLICE_THICKNESS } from '../../../model/layout';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import { ringMaterial, slabMaterial } from './glow';
 import { ECHO_RINGS, HALO, RF_RINGS, SLICE } from './looks';

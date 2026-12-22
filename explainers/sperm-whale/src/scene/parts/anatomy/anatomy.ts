@@ -12,10 +12,10 @@ import type { BufferGeometry, CatmullRomCurve3, Material } from 'three';
 import type { BodyId, NoseStepId, PartId } from '../../../ids';
 import type { Anatomy, WhaleBody } from '../contracts';
 import type { PartContext } from '../context';
-import { registered } from '../context';
 import type { WaterLight } from '../sea/waterLight';
 import type { BodyGeometry, WhaleMeshSet } from '../whale/meshData';
 import type { LocalFollow } from '../whale/motion/localRig';
+import { registered } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import { runNow, runPaced, yieldToMain } from '@core/scene/pacing';
 import {

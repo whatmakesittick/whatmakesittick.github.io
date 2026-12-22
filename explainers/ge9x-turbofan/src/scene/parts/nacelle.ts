@@ -1,5 +1,6 @@
 import type { BufferGeometry, Group } from 'three';
 import { lerp, toRadians } from '@core/math';
+import { namedGroup } from '@core/scene/parts';
 import { SEGMENTS } from '../constants';
 import { FINISHES } from '../finishes';
 import { bladeGeometry } from '../geometry/blade';
@@ -18,7 +19,7 @@ import type { PartContext } from './context';
 import { FAN_COWL_PANELS, applyPanels } from './panels';
 import { applyAccessDoors, applyPerforation, applyRivets } from './detailPatches';
 import { FAN_COWL_DOORS, LINER_HOLES, RIVET_ROWS } from './fanDetails';
-import { STRUCTURE_GROUP, cutMaterial, label, material, mesh, namedGroup, polar } from './context';
+import { STRUCTURE_GROUP, cutMaterial, label, material, mesh, polar } from './context';
 
 const LIP_SAMPLES = 32;
 const SKIN_SAMPLES = 36;

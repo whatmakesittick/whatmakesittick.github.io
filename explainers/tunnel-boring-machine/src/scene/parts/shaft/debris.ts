@@ -12,10 +12,11 @@ import {
 } from 'three';
 import type { BufferGeometry, Texture } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered, meshOf } from '@core/scene/meshes';
 import type { AssemblyState } from '../../../ids';
 import { HEAP_CLEAR_S } from '../../../model/breakthrough';
 import { THEME } from '../../../theme';
-import { instancedOf, meshOf, owned } from '../context';
+import { instancedOf } from '../context';
 import type { PartContext } from '../context';
 import {
   CLOD_KIND,
@@ -94,7 +95,7 @@ function heapGeometry(): BufferGeometry {
 }
 
 function shadowDecal(context: PartContext, texture: Texture, plane: BufferGeometry) {
-  const material = owned(
+  const material = registered(
     context,
     UNDIMMED_GROUP,
     new MeshBasicMaterial({

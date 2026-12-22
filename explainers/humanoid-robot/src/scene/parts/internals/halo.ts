@@ -13,10 +13,10 @@ import {
 import type { Object3D } from 'three';
 import { clamp, lerp } from '@core/math';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import type { ActuatorDesignId, ActuatorFocus, SegmentId, SkeletonTransforms } from '../../../ids';
 import { familyOf } from '../../../model/actuators';
 import { schemeColors } from '../../../theme';
-import { owned } from '../context';
 import type { PartContext } from '../context';
 import { axisTurn } from './shapes';
 import type { Axis } from './shapes';
@@ -106,7 +106,7 @@ export function createHalos(context: PartContext): Halos {
   });
   const design = schemeColors(context.scheme).design;
   const geometry = context.tracker.track(new IcosahedronGeometry(1, DETAIL));
-  owned(context, STRUCTURE_GROUP, material);
+  registered(context, STRUCTURE_GROUP, material);
   return {
     field(entries) {
       const tones = entries.map((entry) => glowTone(design[entry.design]));

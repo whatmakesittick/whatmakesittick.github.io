@@ -1,8 +1,9 @@
 import { CylinderGeometry, Group, LatheGeometry, SphereGeometry, Vector2 } from 'three';
 import type { BufferGeometry, Vector3 } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import { SAT_DISH, SENSOR } from '../../constants';
 import { FINISHES } from '../../finishes';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 const QUARTER_TURN = Math.PI / 2;
@@ -49,16 +50,16 @@ export class SensorBallPart {
     this.turret.position.set(...centre);
     this.turret.rotation.order = EULER_ORDER;
     this.turret.add(
-      partMesh(
+      finishMesh(
         context,
         new SphereGeometry(SENSOR.radius, SENSOR.segments, SENSOR.segments / 2),
         'sensorBall',
         FINISHES.ball,
       ),
-      partMesh(context, bezelGeometry(), 'sensorBall', FINISHES.bezel),
-      partMesh(context, windowsGeometry(), 'sensorBall', FINISHES.glass),
+      finishMesh(context, bezelGeometry(), 'sensorBall', FINISHES.bezel),
+      finishMesh(context, windowsGeometry(), 'sensorBall', FINISHES.glass),
     );
-    this.object.add(partMesh(context, neck, 'sensorBall', FINISHES.ball), this.turret);
+    this.object.add(finishMesh(context, neck, 'sensorBall', FINISHES.ball), this.turret);
   }
 
   aim(direction: Vector3): void {
@@ -118,10 +119,10 @@ export class SatDishPart {
     );
     base.translate(0, -pedestal.height / 2, 0);
     this.head.add(
-      partMesh(context, dishGeometry(), 'satelliteDish', FINISHES.dish),
-      partMesh(context, feedGeometry(), 'satelliteDish', FINISHES.strut),
+      finishMesh(context, dishGeometry(), 'satelliteDish', FINISHES.dish),
+      finishMesh(context, feedGeometry(), 'satelliteDish', FINISHES.strut),
     );
-    this.object.add(partMesh(context, base, 'satelliteDish', FINISHES.strut), this.head);
+    this.object.add(finishMesh(context, base, 'satelliteDish', FINISHES.strut), this.head);
   }
 
   aim(direction: Vector3): void {

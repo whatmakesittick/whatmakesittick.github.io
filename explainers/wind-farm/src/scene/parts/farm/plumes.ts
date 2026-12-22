@@ -6,9 +6,10 @@ import type {
   Object3D,
   WebGLProgramParametersWithUniforms,
 } from 'three';
-import { anchorAt } from '@core/scene/parts';
+import { anchorAt, namedGroup } from '@core/scene/parts';
 import { clamp, lerp } from '@core/math';
 import { createMaterial } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import type { AssemblyState, FarmSite, OperatingStateId } from '../../../ids';
 import {
   HERO_SITE,
@@ -19,7 +20,6 @@ import {
   TURBINE_GEOMETRY,
 } from '../../../model';
 import { FINISHES } from '../../finishes';
-import { namedGroup, registeredMaterial } from '../context';
 import type { Motion, PartContext } from '../context';
 import { PLUME } from './constants';
 import { sitePosition } from './fleet';
@@ -155,7 +155,7 @@ export class WakePlumes {
       });
       material.onBeforeCompile = fadePlume;
       material.customProgramCacheKey = () => CACHE_KEY;
-      registeredMaterial(this.context, PART, material);
+      registered(this.context, PART, material);
       this.materials.set(key, material);
     }
     return material;

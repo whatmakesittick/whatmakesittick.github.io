@@ -2,6 +2,8 @@ import { BoxGeometry, Color, Matrix4, MeshBasicMaterial, MeshStandardMaterial } 
 import type { Group } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { Extent } from '@core/scene/regions';
 import type { PartId, Point } from '../../../ids';
 import {
@@ -18,7 +20,7 @@ import {
 } from '../../../model';
 import type { BoxSpec, Facing } from '../../../model';
 import { FINISHES } from '../../finishes';
-import { label, namedGroup, registeredMaterial } from '../context';
+import { label } from '../context';
 import type { PartContext } from '../context';
 import { CHANNEL_Y, hungFromCeiling } from './ceiling';
 import type { CeilingGrid } from './ceiling';
@@ -113,7 +115,7 @@ function switchRacks(
     ),
   );
   const { matrices, colours } = linkLights(cabinets, id === 'spineSwitches' ? 1 : 2);
-  const light = registeredMaterial(context, id, new MeshBasicMaterial({ color: '#ffffff' }));
+  const light = registered(context, id, new MeshBasicMaterial({ color: '#ffffff' }));
   group.add(instances(context, frontPlane(), light, matrices, colours));
   label(context, id, group, labelAt);
   return group;
@@ -219,7 +221,7 @@ function buildLightStrips(context: PartContext, parent: Group): void {
   const glow = strips.map(({ x, z }) =>
     runMatrix(x, along(CHANNEL_Y - STRIP.tall, 0.004), along(z, STRIP.glow)),
   );
-  const lamp = registeredMaterial(
+  const lamp = registered(
     context,
     STRUCTURE_GROUP,
     new MeshStandardMaterial({ color: '#f4f1e8', emissive: '#fff4dc', emissiveIntensity: 0.55 }),

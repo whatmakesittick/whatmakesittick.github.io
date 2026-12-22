@@ -1,8 +1,9 @@
 import { Color } from 'three';
 import type { Group, IUniform } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { PowerFlowId } from '../../../ids';
 import { THEME } from '../../../theme';
-import { label, namedGroup } from '../context';
+import { label } from '../context';
 import type { PartContext } from '../context';
 import { glslFloat } from '../shaderChunks';
 import type { CutUniform } from './cut';

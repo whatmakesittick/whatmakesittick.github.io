@@ -1,7 +1,7 @@
-import { Mesh } from 'three';
 import type { BufferGeometry, Material, MeshStandardMaterial, Object3D, Group } from 'three';
-import type { MaterialFinish, MaterialLibrary } from '@core/scene/materials';
-import type { ResourceTracker } from '@core/scene/resources';
+import type { MaterialFinish } from '@core/scene/materials';
+import { meshOf } from '@core/scene/meshes';
+import type { MeshContext } from '@core/scene/meshes';
 import type { SceneTextures } from '@core/scene/textures';
 import type { AssemblyState, MachineId, PartId } from '../../ids';
 import { FINISHES } from '../finishes';
@@ -12,10 +12,8 @@ import { applySurface } from './surfaces';
 
 export type Look = 'plain' | 'shell' | 'glass';
 
-export interface PartContext {
-  readonly materials: MaterialLibrary;
+export interface PartContext extends MeshContext {
   readonly textures: SceneTextures;
-  readonly tracker: ResourceTracker;
 }
 
 export interface MachineBuild {
@@ -43,23 +41,6 @@ export function partMaterial(
   return applySurface(applyCut(context.materials.get(group, cutFinish(base, look)), look), base);
 }
 
-export function registered<T extends Material>(
-  context: PartContext,
-  group: string,
-  material: T,
-): T {
-  context.materials.register(group, material);
-  return context.tracker.track(material);
-}
-
-export function trackedMesh(
-  context: PartContext,
-  geometry: BufferGeometry,
-  material: Material,
-): Mesh {
-  return new Mesh(context.tracker.track(geometry), material);
-}
-
 export class StaticParts {
   private readonly pending = new Map<Material, BufferGeometry[]>();
   private readonly context: PartContext;
@@ -85,7 +66,7 @@ export class StaticParts {
     this.pending.forEach((geometries, material) => {
       const merged = geometries.length === 1 ? geometries[0] : mergeGeometries(geometries);
       if (merged !== geometries[0]) geometries.forEach((geometry) => geometry.dispose());
-      parent.add(trackedMesh(this.context, merged, material));
+      parent.add(meshOf(this.context, merged, material));
     });
     this.pending.clear();
   }

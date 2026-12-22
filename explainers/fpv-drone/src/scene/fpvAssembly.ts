@@ -1,10 +1,10 @@
-import { Box3, Group, Mesh, Points, Sprite } from 'three';
-import type { Material, Object3D } from 'three';
+import { Box3, Group } from 'three';
+import type { Object3D, Mesh, Points } from 'three';
 import type { MaterialLibrary } from '@core/scene/materials';
-import { isShown } from '@core/scene/parts';
 import { runPaced } from '@core/scene/pacing';
 import type { Steps } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
+import { compileHidden } from '@core/scene/warmUp';
 import type { AnchorId, AssemblyState, PartId, RegionId } from '../ids';
 import { DRONE } from '../model/layout';
 import { droneUnits } from '../model/scale';
@@ -26,13 +26,6 @@ import { createStation } from './parts/world/station';
 import type { StationPart } from './parts/world/station';
 import { createTreeline } from './parts/world/trees';
 import { staticRegions } from './regions';
-
-type Drawable = (Mesh | Points | Sprite) & { material: Material };
-
-function isDrawable(object: Object3D): object is Drawable {
-  const drawable = object instanceof Mesh || object instanceof Points || object instanceof Sprite;
-  return drawable && !Array.isArray((object as Drawable).material);
-}
 
 function createContext(resources: AssemblyResources, tracker: ResourceTracker): PartContext {
   const weave = tracker.track(weaveTexture(PLATE.weave));
@@ -167,12 +160,7 @@ export class FpvAssembly implements Assembly {
   }
 
   warmUp(compile: (object: Object3D) => void): void {
-    const seen = new Set<Material>();
-    this.root.traverse((object) => {
-      if (!isDrawable(object) || isShown(object) || seen.has(object.material)) return;
-      seen.add(object.material);
-      compile(object);
-    });
+    compileHidden(this.root, compile);
   }
 
   dispose(): void {

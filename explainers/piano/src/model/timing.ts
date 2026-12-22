@@ -1,4 +1,4 @@
-import { clamp, lerp } from '@core/math';
+import { clamp, lerp, wrapInto } from '@core/math';
 import { slowMotionFactor } from '@core/playback';
 import { PHASE_IDS, REGISTER_IDS, TOUCH_IDS } from '../ids';
 import type { MomentId, PhaseId, RegisterId, TouchId } from '../ids';
@@ -210,7 +210,7 @@ function invert(knots: readonly Knot[]): readonly Knot[] {
 }
 
 export function wrapUnits(units: number): number {
-  return ((units % CYCLE_UNITS) + CYCLE_UNITS) % CYCLE_UNITS;
+  return wrapInto(units, CYCLE_UNITS);
 }
 
 export function realMsAt(units: number, touch: TouchId, register: RegisterId): number {

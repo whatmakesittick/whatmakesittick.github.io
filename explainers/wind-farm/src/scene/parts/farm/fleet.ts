@@ -1,11 +1,10 @@
 import { Color, InstancedMesh, Matrix4, Quaternion, Vector3 } from 'three';
 import type { BufferGeometry, Group, Object3D } from 'three';
-import { anchorAt } from '@core/scene/parts';
+import { anchorAt, namedGroup } from '@core/scene/parts';
 import { clamp } from '@core/math';
 import type { FarmSite } from '../../../ids';
 import { TIP_HEIGHT_M, TURBINE_COUNT, TURBINE_GEOMETRY, terrainHeight } from '../../../model';
 import { LABELLED_TURBINE } from '../../constants';
-import { namedGroup } from '../context';
 import type { Motion, PartContext } from '../context';
 import { rotorGeometry } from './blade';
 import {

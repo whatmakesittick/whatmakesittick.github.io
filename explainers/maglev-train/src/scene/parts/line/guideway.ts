@@ -1,12 +1,14 @@
 import { Color, Matrix4 } from 'three';
 import type { BufferGeometry, Group, InstancedMesh, Material } from 'three';
+import { wrapInto } from '@core/math';
 import type { MaterialFinish } from '@core/scene/materials';
-import { wrapPhase } from '@core/store';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import { BEAM_M } from '../../../model';
 import { LINE_DRAW } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { wrapOffset } from '../../pose';
-import { LINE_GROUP, instancesOf, namedGroup, registeredMaterial } from '../context';
+import { LINE_GROUP, instancesOf } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 import { bearingModule, concreteModule } from './concrete';
 import { DETAIL, LINE_FINISHES } from './constants';
@@ -58,7 +60,7 @@ function byDetail(context: PartContext, build: Detailed, look: Material): Instan
 function toneBeams(mesh: InstancedMesh, slots: readonly number[]): InstancedMesh {
   const tone = new Color();
   slots.forEach((slot, index) => {
-    const step = wrapPhase(slot * TONE.stride, TONE.steps);
+    const step = wrapInto(slot * TONE.stride, TONE.steps);
     const shade = 1 - TONE.spread / 2 + (TONE.spread * step) / (TONE.steps - 1);
     mesh.setColorAt(index, tone.setScalar(shade));
   });
@@ -68,7 +70,7 @@ function toneBeams(mesh: InstancedMesh, slots: readonly number[]): InstancedMesh
 export function buildGuideway(context: PartContext, looks: GuidewayLooks): Guideway {
   const group = namedGroup('guidewayStream');
   const cutLook = (emphasis: EmphasisGroup, finish: MaterialFinish, pierLevel?: number) =>
-    registeredMaterial(
+    registered(
       context,
       emphasis,
       cutMaterial(finish, looks.cut, pierLevel === undefined ? {} : pierCutDefines(pierLevel)),

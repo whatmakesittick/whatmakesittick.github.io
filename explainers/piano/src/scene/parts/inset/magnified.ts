@@ -1,5 +1,6 @@
 import { Box3, Mesh, Vector3 } from 'three';
 import type { Object3D } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { ActionPose } from '../../../ids';
 import { INSET } from '../../../model';
 import { addFixtures } from '../action/fixtures';
@@ -7,7 +8,6 @@ import { buildHammer } from '../action/detailedHammer';
 import { buildLevers } from '../action/detailedLevers';
 import { detailedPose } from '../action/layout';
 import type { Piece } from '../action/meshes';
-import { namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { insetContext } from './clip';
 import type { InsetClip } from './clip';

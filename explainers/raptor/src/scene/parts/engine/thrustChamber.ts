@@ -1,6 +1,7 @@
 import { Group } from 'three';
 import type { BufferGeometry, MeshStandardMaterial } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
 import { wallRadius } from '../../../model';
 import {
   BELL_TOP_Y,
@@ -27,7 +28,7 @@ import { BACK_HALF_ARC, WHOLE_ARC, revolveShell, revolveStrands } from '../../ge
 import type { ProfilePoint, RevolveOptions, Strand } from '../../geometry/revolve';
 import { closedShell } from '../../geometry/shells';
 import { wallStrip } from '../../geometry/wallStrip';
-import { partMesh, shellMeshes } from '../context';
+import { shellMeshes } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 import { addBoltRing } from './mount';
 
@@ -75,8 +76,8 @@ export class ThrustChamberPart {
     const whole: BufferGeometry = revolveStrands(strands, { ...options, arc: WHOLE_ARC });
     const half: BufferGeometry = revolveStrands(strands, { ...options, arc: BACK_HALF_ARC });
     this.object.add(
-      cutaway.whole(partMesh(context, whole, group, finish)),
-      cutaway.opened(partMesh(context, half, group, finish)),
+      cutaway.whole(finishMesh(context, whole, group, finish)),
+      cutaway.opened(finishMesh(context, half, group, finish)),
     );
   }
 
@@ -172,9 +173,9 @@ export class ThrustChamberPart {
         wallStrip({ inner, outer, from: top, to: bottom, samples, z });
       const linerFinish = section === 'nozzle' ? finishes.steel : finishes.liner;
       this.object.add(
-        cutaway.opened(partMesh(context, strip(0, liner, 0), section, linerFinish)),
+        cutaway.opened(finishMesh(context, strip(0, liner, 0), section, linerFinish)),
         cutaway.opened(
-          partMesh(
+          finishMesh(
             context,
             strip(liner, liner + channel, -CHANNEL_RECESS),
             'coolingChannels',
@@ -182,7 +183,7 @@ export class ThrustChamberPart {
           ),
         ),
         cutaway.opened(
-          partMesh(context, strip(liner + channel, WALL_OUTSET, 0), section, finishes.cut),
+          finishMesh(context, strip(liner + channel, WALL_OUTSET, 0), section, finishes.cut),
         ),
       );
     }

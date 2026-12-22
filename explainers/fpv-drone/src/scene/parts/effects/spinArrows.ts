@@ -1,6 +1,7 @@
 import { Group, Mesh, MeshBasicMaterial, PlaneGeometry } from 'three';
 import type { Object3D } from 'three';
 import { clamp } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import { MOTOR_PART_IDS } from '../../../ids';
 import type { MotorPartId, MotorShares } from '../../../ids';
 import { MOTOR_POSITIONS, MOTOR_SPIN } from '../../../model/layout';
@@ -8,7 +9,6 @@ import { THEME } from '../../../theme';
 import { SPIN_ARROWS } from '../../constants';
 import { ARROW_PLANE } from '../../finishes';
 import { spinArrowTexture } from '../../geometry/arrowTexture';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 
 const QUARTER_TURN = Math.PI / 2;

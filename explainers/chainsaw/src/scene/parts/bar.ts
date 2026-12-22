@@ -1,6 +1,9 @@
 import { CircleGeometry, Color, Matrix4, Quaternion, RingGeometry, Shape, Vector3 } from 'three';
 import type { InstancedMesh } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { wrapInto } from '@core/math';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import { createPointMaterial, PointCloud } from '@core/scene/pointCloud';
 import type { AssemblyState } from '../../ids';
 import {
@@ -28,7 +31,7 @@ import { extrudeAlongZ, starShape } from '../geometry/profile';
 import { sectorAroundZ } from '../geometry/sector';
 import { rideAlong, ridingMm } from './chainLabels';
 import type { ConveyorPart } from './chainLabels';
-import { addPart, instancedPart, label, namedGroup, partMesh, registeredMaterial } from './context';
+import { addPart, instancedPart, label, partMesh } from './context';
 import type { PartContext, Section } from './context';
 
 const HALF_PITCH_MM = DRIVE_LINK_MM / 2;
@@ -232,7 +235,7 @@ const OIL_COLOR = new Color(THEME.barOil);
 const OIL_ALPHA = 0.95;
 
 function oilCloud(context: PartContext, parent: Object3D): PointCloud {
-  const material = registeredMaterial(
+  const material = registered(
     context,
     'oilFlow',
     createPointMaterial(context.textures.dot, OIL_SIZE),
@@ -246,7 +249,7 @@ function placeOil(cloud: PointCloud, chainMm: number, shown: boolean): void {
   const span = (OIL.to - OIL.from) / MM;
   const spacing = span / OIL.drops;
   for (let index = 0; index < OIL.drops; index += 1) {
-    const along = (((index * spacing + chainMm) % span) + span) % span;
+    const along = wrapInto(index * spacing + chainMm, span);
     const point = pointOnLoop(OIL.from / MM + along);
     const normal = point.angle + Math.PI / 2;
     const alpha = shown ? OIL_ALPHA * Math.sin((along / span) * Math.PI) : 0;

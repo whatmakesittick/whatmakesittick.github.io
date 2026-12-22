@@ -1,12 +1,13 @@
 import { Vector3 } from 'three';
 import type { BufferGeometry, Group, Object3D } from 'three';
 import { toRadians } from '@core/math';
+import { meshOf } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { Steps } from '@core/scene/pacing';
 import type { AssemblyState, PartId } from '../../../ids';
 import { ARMS, SITE, TOWER } from '../../../model/layout';
 import { DISTANCES, MOUNT_LOOK } from '../../constants';
-import { Batch, meshOf, namedGroup } from '../context';
+import { Batch, namedGroup } from '../context';
 import type { PartContext, SceneUnit, ViewInfo } from '../context';
 import { FINISH, paint } from './finishes';
 import { Guides } from './guides';

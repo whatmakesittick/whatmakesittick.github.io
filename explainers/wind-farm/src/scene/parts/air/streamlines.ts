@@ -1,6 +1,8 @@
 import { Mesh } from 'three';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
-import { bearingTurn, label, namedGroup, registeredMaterial } from '../context';
+import { bearingTurn, label } from '../context';
 import type { Motion, PartContext, Section } from '../context';
 import { STREAMLINES } from './constants';
 import { flowMaterial } from './flowMaterial';
@@ -10,7 +12,7 @@ import { quantise } from './bearing';
 export function streamlinesSection(context: PartContext): Section {
   const root = namedGroup('streamlinesGroup');
   const lines = new StreamlineGeometry();
-  const material = registeredMaterial(context, 'streamlinesGroup', flowMaterial());
+  const material = registered(context, 'streamlinesGroup', flowMaterial());
   const mesh = new Mesh(context.tracker.track(lines.geometry), material);
   mesh.name = 'streamlines';
   root.add(mesh);

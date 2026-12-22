@@ -1,8 +1,9 @@
 import type { Steps } from '@core/scene/pacing';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, MotionReading, PartId } from '../../../ids';
 import { ANCHOR_POINTS } from '../../../model';
 import { applyTrainPose } from '../../pose';
-import { label, namedGroup, sceneAnchor } from '../context';
+import { label, sceneAnchor } from '../context';
 import type { Frame, PartContext, Section } from '../context';
 import { Ease } from '../ease';
 import { RESTING_NUDGE } from '../nudge';

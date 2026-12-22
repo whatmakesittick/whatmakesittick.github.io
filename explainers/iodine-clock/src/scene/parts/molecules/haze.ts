@@ -1,8 +1,8 @@
 import { BackSide, Color, Mesh, ShaderMaterial, SphereGeometry } from 'three';
 import type { Object3D } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { HAZE } from '../../constants';
-import { registeredMaterial } from '../context';
 import type { PartContext } from '../context';
 
 const HAZE_VERTEX = /* glsl */ `
@@ -41,7 +41,7 @@ void main() {
 const SEGMENTS = [32, 16] as const;
 
 export function buildHaze(context: PartContext, parent: Object3D): Mesh {
-  const shader = registeredMaterial(
+  const shader = registered(
     context,
     UNDIMMED_GROUP,
     new ShaderMaterial({

@@ -7,9 +7,10 @@ import {
 } from 'three';
 import type { Object3D } from 'three';
 import { smoothstep } from '@core/math';
+import { finishMesh } from '@core/scene/meshes';
 import { TURBINE_GEOMETRY, TURBINE_LAND } from '../../../model/layout';
 import { FINISHES } from '../../finishes';
-import { finishMesh, label, partMesh } from '../context';
+import { label, partMesh } from '../context';
 import type { PartContext } from '../context';
 import { turbineLandHeight } from '../land/turbineGround';
 

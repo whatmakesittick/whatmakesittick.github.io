@@ -1,7 +1,8 @@
 import type { BufferGeometry, Object3D } from 'three';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { namedGroup } from '@core/scene/parts';
 import { CASE, DAMPER_TOP_KEY, keyX } from '../../../model';
-import { namedGroup, partMesh } from '../context';
+import { partMesh } from '../context';
 import type { PartContext } from '../context';
 import { boxBetween, mergeParts, profileAlongX, roundedShape } from '../keyboard/geometry';
 import type { Outline, Rect } from '../keyboard/geometry';

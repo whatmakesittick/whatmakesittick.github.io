@@ -1,5 +1,6 @@
 import type { Steps } from '@core/scene/pacing';
-import { label, namedGroup } from '../context';
+import { namedGroup } from '@core/scene/parts';
+import { label } from '../context';
 import type { PartContext, Section } from '../context';
 import { LAND_LABELS, TREE_SHAPE, TURBINE_TREE_LIMITS, TURBINE_TREES } from './constants';
 import { TURBINE_FIELDS } from './fieldConstants';

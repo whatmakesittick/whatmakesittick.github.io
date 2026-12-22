@@ -8,12 +8,12 @@ import {
   Vector3,
 } from 'three';
 import type { Material } from 'three';
+import { registered } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import type { BodyId } from '../../../ids';
 import type { WhaleBody, WhaleBodyPose } from '../contracts';
 import { NEUTRAL_BODY_POSE } from '../contracts';
 import type { PartContext } from '../context';
-import { registered } from '../context';
 import type { WaterLight } from '../sea/waterLight';
 import { headRemap, remapGeometry, remapJoints, surfaceCoordinates } from './bodyShape';
 import type { BodyGeometry, WhaleMeshSet } from './meshData';

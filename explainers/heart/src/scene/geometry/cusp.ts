@@ -1,4 +1,5 @@
 import { Vector3 } from 'three';
+import { wrapInto } from '@core/math';
 import { ease, planDirection, sheetIndex } from './valveFrame';
 import type { AnnulusLift, RingFrame } from './valveFrame';
 
@@ -28,7 +29,7 @@ export function cuspSpan(shape: CuspShape): number {
 
 function cuspShare(shape: CuspShape, angle: number): number {
   const span = cuspSpan(shape);
-  const turn = (((angle - shape.firstCommissure) % span) + span) % span;
+  const turn = wrapInto(angle - shape.firstCommissure, span);
   return turn / span;
 }
 

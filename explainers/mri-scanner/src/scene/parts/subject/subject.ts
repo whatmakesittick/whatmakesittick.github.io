@@ -10,6 +10,7 @@ import {
   TorusGeometry,
 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { PartId } from '../../../ids';
 import { HEAD_COIL, ISOCENTRE, PATIENT, TABLE } from '../../../model/layout';
@@ -17,7 +18,7 @@ import { SUBJECT_DETAIL } from '../../constants';
 import { FINISHES } from '../../finishes';
 import type { Steps } from '@core/scene/pacing';
 import type { PartContext, SceneModule } from '../context';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 
 const QUARTER = Math.PI / 2;
 const CRADLE_BASE = TABLE.top - TABLE.cradleThickness;
@@ -277,7 +278,7 @@ class SubjectModule implements SceneModule {
       id: PartId,
       geometry: BufferGeometry,
       finish: (typeof FINISHES)[keyof typeof FINISHES],
-    ) => partMesh(context, geometry, id, finish);
+    ) => finishMesh(context, geometry, id, finish);
     const table = part(
       'table',
       mesh('table', pedestal(), FINISHES.pedestal),

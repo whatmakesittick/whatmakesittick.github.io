@@ -6,7 +6,8 @@ import type { VideoId } from '../../../ids';
 import { CAMERA_MODULE } from '../../constants';
 import { FINISHES } from '../../finishes';
 import type { MaterialFinish } from '@core/scene/materials';
-import { mergeParts, partMesh } from '../context';
+import { finishMesh } from '@core/scene/meshes';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 const QUARTER_TURN = Math.PI / 2;
@@ -75,10 +76,10 @@ function glassGeometry(shape: UnitShape): BufferGeometry {
 function buildUnit(context: PartContext, shape: UnitShape, bodyFinish: MaterialFinish): Group {
   const unit = new Group();
   unit.add(
-    partMesh(context, bodyGeometry(shape), 'camera', bodyFinish),
-    partMesh(context, barrelGeometry(shape), 'camera', FINISHES.cameraBody),
-    partMesh(context, ringGeometry(shape), 'camera', FINISHES.lensRing),
-    partMesh(context, glassGeometry(shape), 'camera', FINISHES.lens),
+    finishMesh(context, bodyGeometry(shape), 'camera', bodyFinish),
+    finishMesh(context, barrelGeometry(shape), 'camera', FINISHES.cameraBody),
+    finishMesh(context, ringGeometry(shape), 'camera', FINISHES.lensRing),
+    finishMesh(context, glassGeometry(shape), 'camera', FINISHES.lens),
   );
   return unit;
 }
@@ -92,7 +93,7 @@ export class CameraModulePart {
 
   constructor(context: PartContext) {
     const { centre, tilt, analogue, digital } = CAMERA_MODULE;
-    this.object.add(partMesh(context, cheeksGeometry(), 'camera', FINISHES.printed));
+    this.object.add(finishMesh(context, cheeksGeometry(), 'camera', FINISHES.printed));
     this.tilted.position.set(...centre);
     this.tilted.rotation.z = tilt;
     this.units = {

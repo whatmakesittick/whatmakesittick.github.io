@@ -19,6 +19,8 @@ export interface MaterialLibraryOptions {
 export const STRUCTURE_GROUP = 'structure';
 export const UNDIMMED_GROUP = 'backdrop';
 
+export type PartGroup<Part extends string> = Part | typeof STRUCTURE_GROUP | typeof UNDIMMED_GROUP;
+
 export const DIM_STYLE: Readonly<DimStyle> = {
   saturation: 0.25,
   brightness: 0.45,
@@ -110,7 +112,7 @@ function applyTone(material: Material, base: ToneBase, style: DimStyle, emphasis
   if (style.opacity < 1) applyOpacity(material, base, style, emphasis);
 }
 
-export class MaterialLibrary {
+export class MaterialLibrary<Group extends string = string> {
   private readonly style: DimStyle;
   private readonly undimmed: ReadonlySet<string>;
   private readonly finishes = new Map<string, Map<MaterialFinish, MeshStandardMaterial>>();
@@ -128,7 +130,7 @@ export class MaterialLibrary {
     return !this.undimmed.has(group);
   }
 
-  get(group: string, finish: MaterialFinish): MeshStandardMaterial {
+  get(group: Group, finish: MaterialFinish): MeshStandardMaterial {
     let byFinish = this.finishes.get(group);
     if (!byFinish) {
       byFinish = new Map();
@@ -144,7 +146,7 @@ export class MaterialLibrary {
     return material;
   }
 
-  register(group: string, material: Material): void {
+  register(group: Group, material: Material): void {
     let set = this.extras.get(group);
     if (!set) {
       set = new Set();

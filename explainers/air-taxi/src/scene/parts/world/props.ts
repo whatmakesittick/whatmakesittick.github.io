@@ -14,7 +14,8 @@ import {
 import type { Scheme } from '@core/theme';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import type { MaterialFinish } from '@core/scene/materials';
-import { WORLD_GROUP, materialOf, owned } from '../context';
+import { registered } from '@core/scene/meshes';
+import { WORLD_GROUP, materialOf } from '../context';
 import type { PartContext } from '../context';
 import { merge, post, slab } from './kit';
 import type { Point3 } from './kit';
@@ -44,7 +45,7 @@ const INTERIOR: Readonly<Record<Scheme, { color: string; strength: number }>> = 
 };
 
 export function litGlass(context: PartContext): MeshStandardMaterial {
-  return owned(context, 'vertiport', new MeshStandardMaterial(FINISH.glass));
+  return registered(context, 'vertiport', new MeshStandardMaterial(FINISH.glass));
 }
 
 export function lightInterior(material: MeshStandardMaterial, scheme: Scheme): void {
@@ -126,7 +127,7 @@ export function glowPoints(
 ): Points {
   const geometry = context.tracker.track(new BufferGeometry());
   geometry.setAttribute('position', new Float32BufferAttribute(positions.flat(), 3));
-  const material = owned(
+  const material = registered(
     context,
     WORLD_GROUP,
     new PointsMaterial({

@@ -16,6 +16,7 @@ import {
 import type { BufferGeometry, Material, MeshStandardMaterial } from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { toRadians } from '@core/math';
+import { finishMesh, registered } from '@core/scene/meshes';
 import { BOOSTER, BOOSTER_AXIS, NOZZLE_EXIT, THRUST_MOUNT, clusterEngines } from '../../../model';
 import type { ClusterEngine, Gimbal, PlumeShape } from '../../../model';
 import { BOOSTER_PARTS, GLOW, MOUNT, PLUME } from '../../constants';
@@ -24,7 +25,6 @@ import { revolveStrand } from '../../geometry/revolve';
 import type { ProfilePoint } from '../../geometry/revolve';
 import { notchedDisc } from '../engine/mount';
 import { applyShape, plumeGeometry, plumeUniforms } from '../flame/plume';
-import { partMesh, registered } from '../context';
 import type { PartContext } from '../context';
 import { engineCopyGeometry } from './engineCopy';
 
@@ -113,8 +113,8 @@ export class ClusterPart {
     const skirt = revolveStrand(skirtProfile(), { segments: BOOSTER_PARTS.skirtSegments });
     skirt.translate(BOOSTER_AXIS.x, 0, BOOSTER_AXIS.z);
     this.object.add(
-      partMesh(context, skirt, 'booster', finishes.booster),
-      partMesh(context, shieldGeometry(clusterEngines()), 'booster', finishes.shield),
+      finishMesh(context, skirt, 'booster', finishes.booster),
+      finishMesh(context, shieldGeometry(clusterEngines()), 'booster', finishes.shield),
     );
     const copy = engineCopyGeometry();
     const instanced = (geometry: BufferGeometry, material: Material) => {

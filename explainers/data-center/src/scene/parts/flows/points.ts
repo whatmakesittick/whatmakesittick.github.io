@@ -1,7 +1,7 @@
 import { BufferAttribute, CanvasTexture, Color, NormalBlending, SRGBColorSpace } from 'three';
 import type { Blending, PointsMaterial, Texture } from 'three';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
-import { registeredMaterial } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 import { RENDER_ORDER, TEXTURE_PX } from './constants';
 import { patchShader } from './shader';
@@ -68,7 +68,7 @@ export class Cloud {
 
   constructor(context: PartContext, group: EmphasisGroup, count: number, style: PointStyle) {
     this.count = count;
-    this.material = registeredMaterial(context, group, pointMaterial(style));
+    this.material = registered(context, group, pointMaterial(style));
     this.cloud = context.tracker.track(
       new PointCloud(count, this.material, style.renderOrder ?? RENDER_ORDER.particles),
     );

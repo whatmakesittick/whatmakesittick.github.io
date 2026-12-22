@@ -1,6 +1,7 @@
 import type { Object3D } from 'three';
+import { finishMesh } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { PartId } from '../../../ids';
-import { finishMesh, namedGroup } from '../context';
 import type { PartContext } from '../context';
 import type { Point2 } from '../inset/strokes';
 import { CUT_FACE_LIFT, SEAT } from './constants';

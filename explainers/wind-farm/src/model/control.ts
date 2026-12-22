@@ -1,4 +1,4 @@
-import { lerp, smoothstep } from '@core/math';
+import { lerp, smoothstep, wrapInto } from '@core/math';
 import type { OperatingStateId, SiteWindId } from '../ids';
 import {
   CUT_IN_MS,
@@ -137,5 +137,5 @@ export function operatingAt(minute: number, site: SiteWindId): OperatingReading 
 
 export function advanceAzimuth(azimuth: number, rpm: number, deltaSeconds: number): number {
   const next = azimuth + (rpm / SECONDS_PER_MINUTE) * FULL_TURN_RAD * deltaSeconds;
-  return ((next % FULL_TURN_RAD) + FULL_TURN_RAD) % FULL_TURN_RAD;
+  return wrapInto(next, FULL_TURN_RAD);
 }

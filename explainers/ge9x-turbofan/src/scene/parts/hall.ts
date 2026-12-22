@@ -13,12 +13,13 @@ import {
   SphereGeometry,
 } from 'three';
 import type { Blending, Group, IUniform } from 'three';
+import { registered } from '@core/scene/meshes';
 import { activeScheme } from '@core/theme';
 import { AXIS_HEIGHT_M, PERSON_POSITION } from '../../model/scale';
 import { HALL, HALL_LOOK } from '../constants';
 import { STATION_X, nacelleOuterAt } from '../geometry/profiles';
 import type { PartContext } from './context';
-import { UNDIMMED_GROUP, registered } from './context';
+import { UNDIMMED_GROUP } from './context';
 import { glslColor, glslFloat } from './shaderChunks';
 
 const NOISE = /* glsl */ `

@@ -1,9 +1,9 @@
 import { AdditiveBlending, Color } from 'three';
 import type { MeshStandardMaterial, Points } from 'three';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { PartId } from '../../../ids';
 import type { Vec3 } from '../../geometry/meshBuilder';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 
 const HEAT_RAMP = [

@@ -2,6 +2,7 @@ import { AdditiveBlending, Color, Quaternion, Vector3 } from 'three';
 import type { Camera, Object3D } from 'three';
 import { FULL_TURN, clamp, smoothstep, toRadians } from '@core/math';
 import { seededRandom } from '@core/random';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import { ODORANT_IDS } from '../../../ids';
 import type { AssemblyState, OdorantId } from '../../../ids';
@@ -9,7 +10,7 @@ import { COLUMN_SCATTER, LINEUP_Y, ODORANT_COLUMN_X, receptorCell } from '../../
 import { RECEPTOR_CODES, RECEPTOR_TYPES } from '../../../model/receptorCodes';
 import { MAX_COPIES } from '../../../model/scale';
 import { ODORANT_COLOURS } from '../../../theme';
-import { label, registeredMaterial } from '../context';
+import { label } from '../context';
 import type { PartContext, Section } from '../context';
 import { OdorantBatch } from './batch';
 import type { Pose } from './batch';
@@ -142,7 +143,7 @@ class MoleculeWorld implements Section {
       (sum, id) => sum + this.odorants[id].lineup.length + this.odorants[id].settled.length,
       0,
     );
-    const haloMaterial = registeredMaterial(
+    const haloMaterial = registered(
       context,
       'aromaCloud',
       createPointMaterial(context.textures.glow, HALO.size, AdditiveBlending),

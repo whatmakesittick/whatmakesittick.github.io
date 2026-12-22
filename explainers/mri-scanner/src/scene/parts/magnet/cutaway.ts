@@ -1,10 +1,10 @@
 import { Group } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
 import { ISOCENTRE } from '../../../model/layout';
 import type { Arc } from '../../geometry/sweep';
 import { FULL_TURN } from '../../geometry/sweep';
-import { partMesh } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 
 const WEDGE_CENTRE = Math.PI / 4;
@@ -36,5 +36,5 @@ export function addMeshes(
   finish: MaterialFinish,
   geometries: readonly BufferGeometry[],
 ): void {
-  geometries.forEach((geometry) => parent.add(partMesh(context, geometry, group, finish)));
+  geometries.forEach((geometry) => parent.add(finishMesh(context, geometry, group, finish)));
 }

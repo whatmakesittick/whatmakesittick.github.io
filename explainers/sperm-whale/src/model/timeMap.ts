@@ -1,3 +1,4 @@
+import { wrapInto } from '@core/math';
 import type { PhaseId } from '../ids';
 import { CYCLE_UNITS, wrapUnits } from './playback';
 
@@ -87,7 +88,7 @@ export function realSeconds(units: number): number {
 }
 
 export function unitsAtSeconds(seconds: number): number {
-  const wrapped = ((seconds % CYCLE_S) + CYCLE_S) % CYCLE_S;
+  const wrapped = wrapInto(seconds, CYCLE_S);
   const segment = segmentAtSeconds(wrapped);
   return segment.units.start + (wrapped - segment.seconds.start) / secondsPerUnit(segment);
 }

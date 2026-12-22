@@ -11,6 +11,7 @@ import {
 } from 'three';
 import type { Object3D } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { PartId } from '../../../ids';
 import type { SliceLayerId } from '../../../model';
@@ -37,7 +38,7 @@ import {
   sliceOrigin,
 } from '../../geometry/sliceGeometry';
 import type { CutSide } from '../../geometry/sliceMotion';
-import { partMesh, registered } from '../context';
+import { partMesh } from '../context';
 import type { PartContext } from '../context';
 
 export type SlicePartId = Extract<

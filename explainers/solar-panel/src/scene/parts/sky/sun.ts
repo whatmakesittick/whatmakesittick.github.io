@@ -14,12 +14,12 @@ import {
 import type { Texture } from 'three';
 import { smoothstep } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { sunDirection, sunElevationDeg } from '../../../model';
 import { THEME } from '../../../theme';
 import { RAYS, RENDER_ORDER, SUN_DISC, SUN_GLOW } from '../../constants';
 import { sunPosition } from '../../geometry/sunArc';
 import { mergeParts } from '../../geometry/merge';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import type { SkyPalette } from './palette';
 import { createSunPath } from './sunPath';

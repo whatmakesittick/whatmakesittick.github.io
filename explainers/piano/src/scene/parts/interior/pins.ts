@@ -1,8 +1,9 @@
 import { CylinderGeometry, Matrix4 } from 'three';
 import type { Group, InstancedMesh, Mesh } from 'three';
 import { box } from '@core/scene/geometry/box';
+import { namedGroup } from '@core/scene/parts';
 import { FINISHES } from '../../finishes';
-import { namedGroup, partInstances, partMesh } from '../context';
+import { partInstances, partMesh } from '../context';
 import type { PartContext } from '../context';
 import { PINBLOCK, TUNING_PIN } from './constants';
 import { PIANO_STRINGS } from './layout';

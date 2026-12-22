@@ -2,11 +2,11 @@ import type { Mesh } from 'three';
 import { BufferAttribute, BufferGeometry, Color } from 'three';
 import type { Steps } from '@core/scene/pacing';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
 import { GROUND } from '../../constants';
 import { sandFinish } from '../../finishes';
 import { sandTexture } from '../../geometry/surfaceMaps';
 import { gridLines, groundColour, terrainHeight } from '../../geometry/terrain';
-import { partMesh } from '../context';
 import type { PartContext } from '../context';
 
 const XYZ = 3;
@@ -51,7 +51,7 @@ export function groundGeometry(): BufferGeometry {
 export function* createGround(context: PartContext): Steps<Mesh> {
   const map = context.tracker.track(sandTexture(GROUND.sand));
   yield;
-  const ground = partMesh(context, groundGeometry(), UNDIMMED_GROUP, sandFinish(map));
+  const ground = finishMesh(context, groundGeometry(), UNDIMMED_GROUP, sandFinish(map));
   ground.frustumCulled = false;
   return ground;
 }

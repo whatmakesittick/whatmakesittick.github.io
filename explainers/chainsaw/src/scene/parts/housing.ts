@@ -2,6 +2,7 @@ import { CylinderGeometry, TorusGeometry } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { toRadians } from '@core/math';
 import { box } from '@core/scene/geometry/box';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, Point } from '../../ids';
 import { GUARD_SWING_SECONDS, SAW_GEOMETRY } from '../../model';
 import { GUARD, TRIGGER } from '../constants';
@@ -12,7 +13,7 @@ import { shellHalf, solidBody } from '../geometry/shell';
 import type { ShellSpec } from '../geometry/shell';
 import type { Vec3 } from '../geometry/builder';
 import { Ease } from './ease';
-import { addPart, label, namedGroup } from './context';
+import { addPart, label } from './context';
 import type { PartContext, Section } from './context';
 
 const ROUND = 20;

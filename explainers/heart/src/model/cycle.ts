@@ -1,4 +1,4 @@
-import { clamp } from '@core/math';
+import { clamp, wrapInto } from '@core/math';
 import { PHASE_IDS, VALVE_IDS } from '../ids';
 import type {
   ConductionId,
@@ -201,7 +201,7 @@ const ECG_WAVES: readonly Gaussian[] = [
 ];
 
 export function wrapTime(time: number): number {
-  return ((time % BEAT_MS) + BEAT_MS) % BEAT_MS;
+  return wrapInto(time, BEAT_MS);
 }
 
 export function shareOf(span: Span, time: number): number {

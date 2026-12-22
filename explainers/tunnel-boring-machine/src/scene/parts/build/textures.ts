@@ -1,4 +1,5 @@
 import type { CanvasTexture } from 'three';
+import { wrapInto } from '@core/math';
 import { SEGMENTS } from '../../../model/layout';
 import { TAU, canvasTexture, hash, rect, speckle } from './geometry';
 
@@ -60,7 +61,7 @@ export function pieceTexture(): CanvasTexture {
 
 export function tunnelTexture(): CanvasTexture {
   const [w, h] = [512, 64];
-  const u = (deg: number) => ((((0.25 - deg / 360) % 1) + 1) % 1) * w;
+  const u = (deg: number) => wrapInto(0.25 - deg / 360, 1) * w;
   return concrete(w, h, (g) => {
     rect(g, INK, 0, 0, w, 1);
     SEGMENTS.forEach(({ azimuthDeg, spanDeg }) => {

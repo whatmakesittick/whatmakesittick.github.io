@@ -1,5 +1,5 @@
 import { t } from '@core/i18n';
-import { wrapPhase } from '@core/store';
+import { wrapInto } from '@core/math';
 import { phaseKey } from '@core/ui/phases';
 import type { ArmReading, PaceId, StrokeReading } from '../ids';
 import { CYCLE_UNITS } from '../model';
@@ -55,7 +55,7 @@ export function pullingArm(reading: StrokeReading): ArmReading {
 export function rollSide(reading: Pick<StrokeReading, 'shoulderRollDeg' | 'units'>): RollSide {
   if (reading.shoulderRollDeg > ZERO_ROLL_DEG) return 'right';
   if (reading.shoulderRollDeg < -ZERO_ROLL_DEG) return 'left';
-  return wrapPhase(reading.units, CYCLE_UNITS) < CYCLE_UNITS / 2 ? 'right' : 'left';
+  return wrapInto(reading.units, CYCLE_UNITS) < CYCLE_UNITS / 2 ? 'right' : 'left';
 }
 
 export function sideText(reading: Pick<StrokeReading, 'shoulderRollDeg' | 'units'>): string {

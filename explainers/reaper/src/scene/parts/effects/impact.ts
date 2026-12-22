@@ -12,6 +12,7 @@ import {
   SpriteMaterial,
 } from 'three';
 import { lerp, smoothstep } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { StrikeReading } from '../../../ids';
 import { TARGET } from '../../../model/layout';
@@ -19,7 +20,6 @@ import { IMPACT_UNITS } from '../../../model/strike';
 import { IMPACT_FX, STRUCK_STAGES } from '../../constants';
 import { GLOW_SPRITE } from '../../finishes';
 import { hash2 } from '../../geometry/noise';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 
 const QUARTER_TURN = Math.PI / 2;

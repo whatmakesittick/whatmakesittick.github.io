@@ -10,11 +10,11 @@ import {
 } from 'three';
 import type { Texture } from 'three';
 import { clamp, lerp, smoothstep } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import type { PartId } from '../../../ids';
 import { LABEL_SPOTS, SEA, WAKE } from '../../constants';
 import { THEME } from '../../../theme';
 import type { TrailSample } from '../../geometry/trail';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import { WATER, WAVE_GLSL } from './waves';
 

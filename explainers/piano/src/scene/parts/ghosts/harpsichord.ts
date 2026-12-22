@@ -1,9 +1,9 @@
 import { CylinderGeometry, Group } from 'three';
 import type { BufferAttribute, BufferGeometry, Object3D } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { CompareId, HarpsichordPose } from '../../../ids';
 import { HARPSICHORD, KEY, KEY_DIP_MM, HARPSICHORD_JACK_RATIO, mm } from '../../../model';
 import { pivotFrame } from '../action/meshes';
-import { namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { QUARTER_TURN } from '../keyboard/geometry';
 import {

@@ -9,9 +9,9 @@ import {
   Vector3,
 } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { activeScheme } from '@core/theme';
 import type { Scheme } from '@core/theme';
-import { owned } from '../context';
 import type { PartContext } from '../context';
 import { hash } from './geometry';
 
@@ -130,7 +130,7 @@ export function buildSky(context: PartContext): SkyUnit {
     uClouds: { value: look.clouds },
     uMap: { value: map },
   };
-  const material = owned(
+  const material = registered(
     context,
     UNDIMMED_GROUP,
     new ShaderMaterial({

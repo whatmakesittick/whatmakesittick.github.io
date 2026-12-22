@@ -9,12 +9,12 @@ import {
 } from 'three';
 import type { Object3D } from 'three';
 import { lerp } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import type { AssemblyState } from '../../../ids';
 import { TRANSOM_X } from '../../../model/layout';
 import { WETTED_BAR } from '../../constants';
 import { halfBreadthAt, hullSectionAt } from '../../geometry/hullLines';
 import type { Vec3 } from '../../geometry/surface';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import { LocalWater } from './hullWater';
 

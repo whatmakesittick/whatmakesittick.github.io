@@ -1,13 +1,14 @@
-import { Mesh } from 'three';
-import type { BufferGeometry, Material, Object3D } from 'three';
-import type { MaterialFinish, MaterialLibrary, STRUCTURE_GROUP } from '@core/scene/materials';
-import type { ResourceTracker } from '@core/scene/resources';
+import type { Mesh } from 'three';
+import type { BufferGeometry, Object3D } from 'three';
+import type { MaterialFinish, PartGroup } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
+import type { MeshContext } from '@core/scene/meshes';
 import type { SceneTextures } from '@core/scene/textures';
 import type { PartId } from '../../ids';
 import type { Look, Looks } from '../finishes';
 import type { CutPiece } from '../geometry/pieces';
 
-export type EmphasisGroup = PartId | typeof STRUCTURE_GROUP;
+export type EmphasisGroup = PartGroup<PartId>;
 
 export type CutawayRole = 'whole' | 'opened' | 'always';
 
@@ -67,30 +68,10 @@ export class CutawaySwitch {
   }
 }
 
-export interface PartContext {
-  materials: MaterialLibrary;
-  tracker: ResourceTracker;
+export interface PartContext extends MeshContext<EmphasisGroup> {
   textures: SceneTextures;
   cutaway: CutawaySwitch;
   looks: Looks;
-}
-
-export function partMesh(
-  context: PartContext,
-  geometry: BufferGeometry,
-  group: EmphasisGroup,
-  finish: MaterialFinish,
-): Mesh {
-  return new Mesh(context.tracker.track(geometry), context.materials.get(group, finish));
-}
-
-export function registered<T extends Material>(
-  context: PartContext,
-  group: EmphasisGroup,
-  material: T,
-): T {
-  context.materials.register(group, context.tracker.track(material));
-  return material;
 }
 
 export function addPiece(
@@ -103,7 +84,7 @@ export function addPiece(
 ): Mesh[] {
   const { cutaway } = context;
   const mesh = (geometry: BufferGeometry, finish: MaterialFinish) =>
-    partMesh(context, geometry, group, finish);
+    finishMesh(context, geometry, group, finish);
   const meshes =
     cutPiece.kind === 'always'
       ? [mesh(cutPiece.geometry, look.surface)]

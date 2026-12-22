@@ -1,9 +1,11 @@
 import { Matrix4 } from 'three';
 import type { BufferGeometry, InstancedMesh, Mesh } from 'three';
+import { finishMesh } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../../../ids';
 import { SIDE_SIGNS } from '../../../../../model';
 import { wrapOffset } from '../../../../pose';
-import { LINE_GROUP, finishMesh, namedGroup } from '../../../context';
+import { LINE_GROUP } from '../../../context';
 import type { PartContext, Section } from '../../../context';
 import { BED, RAIL, TRACK_Z } from '../constants';
 import { TRACK_FINISHES } from '../finishes';

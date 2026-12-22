@@ -1,4 +1,4 @@
-import { smoothstep } from '@core/math';
+import { smoothstep, wrapInto } from '@core/math';
 import { THEME } from '../../../theme';
 import { hash2, tileNoise } from './noise';
 import { DECK } from './rampSpec';
@@ -35,7 +35,7 @@ const DIAGONAL = Math.SQRT1_2;
 
 function hazardShade(along: number, across: number, wear: number): Rgba {
   const { period, edge } = DECK_PLATE.hazard;
-  const phase = ((((along + Math.abs(across)) / period) % 1) + 1) % 1;
+  const phase = wrapInto((along + Math.abs(across)) / period, 1);
   const yellow = smoothstep(phase, 0.5 - edge, 0.5 + edge) * (1 - smoothstep(phase, 1 - edge, 1));
   const colour = mixRgb(DARK, mixRgb(YELLOW, STEEL, wear), yellow);
   return shade(colour, 1);

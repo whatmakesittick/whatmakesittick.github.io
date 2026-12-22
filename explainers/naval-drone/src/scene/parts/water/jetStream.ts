@@ -1,13 +1,13 @@
 import { AdditiveBlending, Group } from 'three';
 import type { Object3D, ShaderMaterial, Texture } from 'three';
 import { lerp, smoothstep } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { AssemblyState } from '../../../ids';
 import { JET } from '../../../model/layout';
 import { GRAVITY, knotsToMs } from '../../../model/scale';
 import { JET_STREAM } from '../../constants';
 import type { Vec3 } from '../../geometry/surface';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import { seededRandom } from '../surfaces';
 import { SheetGrid, foamSheetMaterial } from './foamSheet';

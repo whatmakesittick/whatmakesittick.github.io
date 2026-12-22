@@ -1,5 +1,4 @@
-import { toRadians } from '@core/math';
-import { wrapPhase } from '@core/store';
+import { toRadians, wrapInto } from '@core/math';
 import { STITCH_CYCLE } from './cycle';
 import { NEEDLE, needleEyeHeight } from './needle';
 
@@ -28,7 +27,7 @@ export function hookRotation(angle: number): number {
 }
 
 export function hookAngle(angle: number): number {
-  return wrapPhase(hookRotation(angle), STITCH_CYCLE);
+  return wrapInto(hookRotation(angle), STITCH_CYCLE);
 }
 
 export function hookPlanPoint(hookDegrees: number, radius: number): PlanPoint {

@@ -13,11 +13,12 @@ import {
 import type { BufferGeometry, InstancedMesh } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { lerp } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import type { AssemblyState, CutId } from '../../../ids';
 import { CHAMBERS, CUT, SHIELD } from '../../../model/layout';
 import { THEME } from '../../../theme';
 import { FINISH } from '../../finishes';
-import { instancedOf, materialOf, owned } from '../context';
+import { instancedOf, materialOf } from '../context';
 import type { PartContext } from '../context';
 import { SHIELD_FINISH } from './finishes';
 import { churned } from './mud';
@@ -149,7 +150,7 @@ function levels(fill: number): [number, number] {
 }
 
 function flowMarks(context: PartContext): InstancedMesh {
-  const material = owned(
+  const material = registered(
     context,
     'slurryChamber',
     new MeshBasicMaterial({ color: THEME.feedFlow }),

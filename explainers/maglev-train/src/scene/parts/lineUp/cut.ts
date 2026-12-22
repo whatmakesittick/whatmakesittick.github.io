@@ -1,7 +1,7 @@
 import { ExtrudeGeometry, InstancedMesh, Mesh, ShapeGeometry } from 'three';
 import type { BufferGeometry, Matrix4 } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
-import { finishMesh } from '../context';
+import { finishMesh } from '@core/scene/meshes';
 import type { EmphasisGroup, PartContext } from '../context';
 import { merged } from '../inset/strokes';
 import type { Point2 } from '../inset/strokes';

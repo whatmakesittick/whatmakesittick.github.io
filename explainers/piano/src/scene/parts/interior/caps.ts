@@ -1,12 +1,13 @@
 import { Mesh } from 'three';
 import type { Group, Material } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import { REGISTER_IDS } from '../../../ids';
 import type { RegisterId } from '../../../ids';
 import { PLAYED_KEY, SOUNDBOARD, cutX } from '../../../model';
 import { FINISHES } from '../../finishes';
 import { capGeometry, crossingsAtX } from '../../geometry/section';
 import type { Ring, Slab } from '../../geometry/section';
-import { namedGroup, partMesh } from '../context';
+import { partMesh } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 import { BELLY_RAIL, PINBLOCK } from './constants';
 import { BASS_BRIDGE, MAIN_BRIDGE } from './bridgePlan';

@@ -1,7 +1,8 @@
 import type { BufferGeometry, Object3D } from 'three';
 import { latheAlongX, sampleProfile } from '@core/scene/geometry/lathe';
 import type { ProfilePoint } from '@core/scene/geometry/lathe';
-import { finishMesh, label } from '../context';
+import { finishMesh } from '@core/scene/meshes';
+import { label } from '../context';
 import type { PartContext } from '../context';
 import { HUB } from './constants';
 import { SHELL_FINISH } from './nacelleShell';

@@ -1,13 +1,14 @@
 import { CylinderGeometry, Group, SphereGeometry } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { box } from '@core/scene/geometry/box';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { VideoId } from '../../../ids';
 import { GPS, PLATE, RECEIVER_ANTENNAS, VIDEO_ANTENNA } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { along, rod } from '../../geometry/rods';
 import type { Vec3 } from '../../geometry/rods';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 type Triple = readonly [number, number, number];
@@ -63,11 +64,11 @@ export class VideoAntennaPart {
   constructor(context: PartContext) {
     const { centre, top } = VIDEO_ANTENNA;
     this.variants = {
-      analogue: partMesh(context, lollipopGeometry(), 'videoAntenna', FINISHES.cameraBody),
-      digital: partMesh(context, patchGeometry(), 'videoAntenna', FINISHES.cameraDigital),
+      analogue: finishMesh(context, lollipopGeometry(), 'videoAntenna', FINISHES.cameraBody),
+      digital: finishMesh(context, patchGeometry(), 'videoAntenna', FINISHES.cameraDigital),
     };
     this.object.add(
-      partMesh(context, mountGeometry(), 'videoAntenna', FINISHES.printed),
+      finishMesh(context, mountGeometry(), 'videoAntenna', FINISHES.printed),
       this.variants.analogue,
       this.variants.digital,
     );
@@ -114,7 +115,7 @@ export function buildReceiverAntennas(context: PartContext): ReceiverPart {
   const { bases, holder } = RECEIVER_ANTENNAS;
   const object = new Group();
   object.add(
-    partMesh(
+    finishMesh(
       context,
       mergeParts(
         bases.map((base) =>
@@ -124,7 +125,7 @@ export function buildReceiverAntennas(context: PartContext): ReceiverPart {
       'receiverAntenna',
       FINISHES.printed,
     ),
-    partMesh(
+    finishMesh(
       context,
       mergeParts(bases.map((base) => whipGeometry(base))),
       'receiverAntenna',
@@ -166,9 +167,9 @@ export function buildGps(context: PartContext): GpsPart {
   );
   const object = new Group();
   object.add(
-    partMesh(context, pole, 'gpsModule', FINISHES.printed),
-    partMesh(context, body, 'gpsModule', FINISHES.cameraDigital),
-    partMesh(context, ceramic, 'gpsModule', FINISHES.ceramic),
+    finishMesh(context, pole, 'gpsModule', FINISHES.printed),
+    finishMesh(context, body, 'gpsModule', FINISHES.cameraDigital),
+    finishMesh(context, ceramic, 'gpsModule', FINISHES.ceramic),
   );
   return { object, label: anchorAt(object, centre[0], centre[1] + puck.height, centre[2]) };
 }

@@ -1,8 +1,9 @@
-import { Group, Line, Mesh, MeshStandardMaterial, Points, Sprite, Vector3 } from 'three';
-import type { Box3, Material, Object3D } from 'three';
-import { anchorAt, isShown } from '@core/scene/parts';
+import { Group, Mesh, MeshStandardMaterial, Vector3 } from 'three';
+import type { Box3, Object3D } from 'three';
+import { anchorAt } from '@core/scene/parts';
 import type { Steps } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
+import { compileHidden } from '@core/scene/warmUp';
 import { PART_IDS } from '../ids';
 import type { AnchorId, AssemblyState, PartId, RegionId } from '../ids';
 import type { Assembly, AssemblyResources } from './assembly';
@@ -20,17 +21,6 @@ import { createSkeleton, solveSkeleton } from './rig/skeleton';
 
 const HEAD_UP_SECONDS = 0.7;
 const SETTLED = 1e-3;
-
-type Drawable = Mesh | Line | Points | Sprite;
-
-function isDrawable(object: Object3D): object is Drawable {
-  return (
-    object instanceof Mesh ||
-    object instanceof Line ||
-    object instanceof Points ||
-    object instanceof Sprite
-  );
-}
 
 function applyWetSkinToSwimmer(swimmer: Swimmer, frame: PoolFrame): void {
   const seen = new Set<MeshStandardMaterial>();
@@ -137,12 +127,7 @@ class SwimAssembly implements Assembly {
   }
 
   warmUp(compile: (object: Object3D) => void): void {
-    const seen = new Set<Material | Material[]>();
-    this.root.traverse((object) => {
-      if (!isDrawable(object) || isShown(object) || seen.has(object.material)) return;
-      seen.add(object.material);
-      compile(object);
-    });
+    compileHidden(this.root, compile);
   }
 
   dispose(): void {

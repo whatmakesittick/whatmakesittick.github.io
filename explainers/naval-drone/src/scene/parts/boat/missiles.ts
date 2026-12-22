@@ -1,11 +1,12 @@
 import { BoxGeometry, Group } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import { MISSILE_FIT } from '../../../model/layout';
 import { MISSILE_SHAPE } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { deckYAt } from '../../geometry/hullLines';
 import { lathe } from '../../geometry/solids';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 export interface MissileFit {
@@ -70,9 +71,9 @@ export function buildMissileFit(context: PartContext): MissileFit {
     const missileTip = seeker.clone();
     missileTip.translate((rail.length + missileLength) / 2, radius + hanger, 0);
     mount.add(
-      partMesh(context, railBar, 'missileRails', FINISHES.rail),
-      partMesh(context, missileBody, 'missileRails', FINISHES.missile),
-      partMesh(context, missileTip, 'missileRails', FINISHES.glass),
+      finishMesh(context, railBar, 'missileRails', FINISHES.rail),
+      finishMesh(context, missileBody, 'missileRails', FINISHES.missile),
+      finishMesh(context, missileTip, 'missileRails', FINISHES.glass),
     );
     const posts = pylons.map((x) => {
       const top = railTopAt(x) - rail.height;
@@ -81,7 +82,7 @@ export function buildMissileFit(context: PartContext): MissileFit {
       post.translate(x, (top + bottom) / 2, z);
       return post;
     });
-    group.add(mount, partMesh(context, mergeParts(posts), 'missileRails', FINISHES.rail));
+    group.add(mount, finishMesh(context, mergeParts(posts), 'missileRails', FINISHES.rail));
     object.add(group);
   });
   body.dispose();

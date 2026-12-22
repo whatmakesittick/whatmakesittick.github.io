@@ -1,5 +1,6 @@
+import { namedGroup } from '@core/scene/parts';
 import { ANCHOR_POINTS } from '../../../model';
-import { namedGroup, sceneAnchor } from '../context';
+import { sceneAnchor } from '../context';
 import type { PartContext, Section } from '../context';
 import { buildCallouts } from './callouts';
 import { buildScmaglev } from './scmaglev';

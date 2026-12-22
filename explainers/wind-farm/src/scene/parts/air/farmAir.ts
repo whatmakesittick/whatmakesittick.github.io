@@ -1,5 +1,6 @@
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, SpacingD } from '../../../ids';
-import { bearingTurn, namedGroup } from '../context';
+import { bearingTurn } from '../context';
 import type { Motion, PartContext, Section } from '../context';
 import { BEARING_STEP_DEG, SHEAR_ARROWS, WIND_ARROWS } from './constants';
 import { GroundArrowPart } from './groundArrow';

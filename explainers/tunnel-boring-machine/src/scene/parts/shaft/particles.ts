@@ -1,8 +1,9 @@
 import { CanvasTexture, InstancedBufferAttribute, PlaneGeometry, ShaderMaterial } from 'three';
 import type { InstancedMesh } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import type { AssemblyState } from '../../../ids';
-import { instancedOf, owned } from '../context';
+import { instancedOf } from '../context';
 import { SUN_DIRECTION } from '../lights';
 import type { PartContext } from '../context';
 import type { Clod } from './clods';
@@ -135,7 +136,7 @@ export function buildParticles(
   const mesh = instancedOf(
     context,
     geometryOf(kept),
-    owned(context, UNDIMMED_GROUP, material),
+    registered(context, UNDIMMED_GROUP, material),
     kept.length,
   );
   mesh.frustumCulled = false;

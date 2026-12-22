@@ -1,6 +1,6 @@
 import { AdditiveBlending, Color, Mesh, ShaderMaterial } from 'three';
+import { registered } from '@core/scene/meshes';
 import type { EmphasisGroup, PartContext } from '../context';
-import { registered } from '../context';
 import { revolveStrand } from '../../geometry/revolve';
 import type { Strand } from '../../geometry/revolve';
 import { FLAME_FRAGMENT, FLAME_VERTEX } from './shaders';

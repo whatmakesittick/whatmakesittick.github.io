@@ -1,6 +1,7 @@
 import { CircleGeometry, Color, Float32BufferAttribute, Group, Object3D } from 'three';
 import type { BufferGeometry, Mesh } from 'three';
 import { lerp, smoothstep } from '@core/math';
+import { meshOf } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import type { StationId } from '../../../ids';
 import { MOTOR_UNIT, hingeOf } from '../../../model/layout';
@@ -12,7 +13,6 @@ import {
   FOLLOWER_ARM,
 } from '../../../model/linkage';
 import type { PartContext } from '../context';
-import { meshOf } from '../context';
 import { ARM, MAST, MOTOR, NACELLE, ROTOR } from './constants';
 import type { Finishes } from './finishes';
 import { internalSet, internalsGroup } from './internals';

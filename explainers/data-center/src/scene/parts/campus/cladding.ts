@@ -1,8 +1,8 @@
 import type { MeshStandardMaterial, WebGLProgramParametersWithUniforms } from 'three';
 import { createMaterial } from '@core/scene/materials';
 import type { MaterialFinish } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import type { Point } from '../../../ids';
-import { registeredMaterial } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 
 export interface Ribs {
@@ -136,5 +136,5 @@ export function patternedMaterial(
   const material = createMaterial(finish);
   material.onBeforeCompile = (shader) => patch(shader, pattern);
   material.customProgramCacheKey = () => `${PROGRAM_PREFIX}-${pattern.name}`;
-  return registeredMaterial(context, group, material);
+  return registered(context, group, material);
 }

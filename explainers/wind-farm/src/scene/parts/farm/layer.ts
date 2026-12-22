@@ -1,10 +1,9 @@
 import { BufferGeometry, Mesh } from 'three';
 import type { Group, Object3D } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { anchorAt } from '@core/scene/parts';
+import { anchorAt, namedGroup } from '@core/scene/parts';
 import type { PartId, Point, SpacingD } from '../../../ids';
 import type { GroundPoint } from '../../../model';
-import { namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { ribbonGeometry } from './ground';
 import type { RibbonOptions } from './ground';

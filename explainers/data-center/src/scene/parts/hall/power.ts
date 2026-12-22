@@ -1,5 +1,6 @@
 import { BoxGeometry } from 'three';
 import type { BufferGeometry, Group, Matrix4 } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { Extent } from '@core/scene/regions';
 import {
   BUSWAY,
@@ -13,7 +14,7 @@ import {
   UPS,
 } from '../../../model';
 import { FINISHES } from '../../finishes';
-import { label, namedGroup } from '../context';
+import { label } from '../context';
 import type { PartContext } from '../context';
 import { BRACE_X, CHANNEL_Y, hungFromCeiling } from './ceiling';
 import type { CeilingGrid } from './ceiling';

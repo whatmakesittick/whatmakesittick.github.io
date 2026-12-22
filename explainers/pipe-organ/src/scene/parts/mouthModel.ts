@@ -11,6 +11,7 @@ import type { BufferGeometry, Group, Object3D } from 'three';
 import { clamp } from '@core/math';
 import { anchorAt } from '@core/scene/parts';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { registered, meshOf } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { AssemblyState, PartId } from '../../ids';
 import { MOUTH_MODEL } from '../../model/layout';
@@ -19,7 +20,7 @@ import { THEME } from '../../theme';
 import { AIR_GROUP } from '../constants';
 import { prism, slab } from '../geometry/solids';
 import type { Point } from '../geometry/solids';
-import { Batch, meshOf, namedGroup, owned } from './context';
+import { Batch, namedGroup } from './context';
 import type { PartContext, SceneUnit } from './context';
 import { bodyPressure, jetSheet, outwardRings } from './shaders';
 
@@ -207,7 +208,7 @@ export function buildMouthModel(context: PartContext): SceneUnit {
   slit.position.set(SLIT_X, (LANGUID.top + LANGUID.bottom) / 2, -0.012);
   root.add(slit);
 
-  const jetLook = owned(
+  const jetLook = registered(
     context,
     'jet',
     jetSheet({ riseM: LIP_TIP - LANGUID.top, reach: JET_REACH, spreadM: 0.044 }),
@@ -217,7 +218,7 @@ export function buildMouthModel(context: PartContext): SceneUnit {
   jet.frustumCulled = false;
   jet.renderOrder = 4;
 
-  const pressureLook = owned(context, 'mouthBody', bodyPressure());
+  const pressureLook = registered(context, 'mouthBody', bodyPressure());
   const pressure = meshOf(
     context,
     new PlaneGeometry(RADIUS * 2 - 0.012, TOP - LANGUID.top),
@@ -226,12 +227,12 @@ export function buildMouthModel(context: PartContext): SceneUnit {
   pressure.position.set(AXIS, (TOP + LANGUID.top) / 2, -0.07);
   pressure.renderOrder = 1;
 
-  const ringLook = owned(context, 'jet', outwardRings());
+  const ringLook = registered(context, 'jet', outwardRings());
   const rings = meshOf(context, new PlaneGeometry(0.9, 0.9), ringLook);
   rings.position.set(INNER_FRONT, (LANGUID.top + LIP_TIP) / 2, -0.08);
   rings.renderOrder = 1;
 
-  const airLook = owned(context, AIR_GROUP, createPointMaterial(context.textures.dot, 0.018));
+  const airLook = registered(context, AIR_GROUP, createPointMaterial(context.textures.dot, 0.018));
   const cloud = context.tracker.track(new PointCloud(FOOT_POINTS + PUFF_POINTS, airLook, 5));
   cloud.points.name = 'mouthAir';
   root.add(jet, pressure, rings, cloud.points);

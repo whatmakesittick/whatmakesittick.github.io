@@ -1,8 +1,8 @@
 import { BackSide, Color, Mesh, ShaderMaterial, SphereGeometry, Vector3 } from 'three';
 import type { Camera } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { HAZE, SKY } from '../../constants';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 
 const VERTEX = /* glsl */ `

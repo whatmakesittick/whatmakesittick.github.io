@@ -1,6 +1,7 @@
 import { Mesh, MeshStandardMaterial } from 'three';
+import { registered } from '@core/scene/meshes';
 import type { PartContext } from '../../context';
-import { LINE_GROUP, registeredMaterial } from '../../context';
+import { LINE_GROUP } from '../../context';
 import type { CutUniform } from '../../line/cut';
 import { shadeBehindCut } from '../casterCut';
 import { GROUND } from '../constants';
@@ -33,7 +34,7 @@ export function groundMesh(context: PartContext, plan: GroundPlan, cut: CutUnifo
   });
   material.onBeforeCompile = (shader) => shadeBehindCut(shader, maps.shade, cut);
   material.customProgramCacheKey = () => GROUND_PROGRAM;
-  registeredMaterial(context, LINE_GROUP, material);
+  registered(context, LINE_GROUP, material);
   const mesh = new Mesh(context.tracker.track(groundGeometry(plan.warp)), material);
   mesh.name = 'ground';
   mesh.renderOrder = GROUND_RENDER_ORDER;

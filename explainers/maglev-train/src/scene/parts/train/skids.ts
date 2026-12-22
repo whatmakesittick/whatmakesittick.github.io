@@ -1,9 +1,9 @@
 import { AdditiveBlending, Color, Shape } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import { SKIDS, TRAIN } from '../../../model';
 import { THEME } from '../../../theme';
-import { registeredMaterial } from '../context';
 import { boxOver } from '../line/geometry';
 import type { PartContext } from '../context';
 import { FINISHES } from '../../finishes';
@@ -56,7 +56,7 @@ function sparkCloud(context: PartContext, slots: readonly number[]): PointCloud 
   const material = createPointMaterial(context.textures.glow, SPARK.size, AdditiveBlending);
   const cloud = new PointCloud(
     slots.length * SIDES.length * SPARK.trail,
-    registeredMaterial(context, 'skids', material),
+    registered(context, 'skids', material),
   );
   const colour = new Color(THEME.eddy);
   const trail = Array.from({ length: SPARK.trail }, (_, step) => step);

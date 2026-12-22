@@ -3,12 +3,13 @@ import type { Material, Object3D } from 'three';
 import { lerp } from '@core/math';
 import { createMaterial } from '@core/scene/materials';
 import type { MaterialFinish } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import type { Extent } from '@core/scene/regions';
 import { BATTERIES, SWITCHGEAR, UPS, boxSpan, spanning } from '../../../model';
 import type { BoxSpec } from '../../../model';
 import { THEME } from '../../../theme';
 import { FINISHES } from '../../finishes';
-import { boxMatrix, instancesOf, registeredMaterial } from '../context';
+import { boxMatrix, instancesOf } from '../context';
 import type { PartContext } from '../context';
 import { materialOf, unitCube } from './kit';
 
@@ -137,7 +138,7 @@ export function lineUp(context: PartContext, kind: LineUpKind, into: Object3D, g
 }
 
 export function batteryGlow(context: PartContext): [Material, (share: number) => void] {
-  const glow = registeredMaterial(context, 'batteries', createMaterial(GLOW));
+  const glow = registered(context, 'batteries', createMaterial(GLOW));
   const lit = new Color(THEME.current);
   const show = (share: number) => glow.emissive.copy(lit).multiplyScalar(lerp(GLOW_REST, 1, share));
   show(0);

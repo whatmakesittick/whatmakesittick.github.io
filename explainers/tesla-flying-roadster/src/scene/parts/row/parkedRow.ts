@@ -1,5 +1,6 @@
 import { Group, Matrix4 } from 'three';
 import type { BufferGeometry, Mesh, Object3D } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { PartId } from '../../../ids';
 import { PARKED_ROW } from '../../../model/layout';
@@ -12,7 +13,7 @@ import { PICKUP_MODEL } from '../../geometry/row/pickup';
 import { TRUCK_MODEL } from '../../geometry/row/truck';
 import type { BodyPaint } from '../../geometry/row/swatch';
 import type { VehicleModel } from '../../geometry/row/vehicle';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import { ROW_SWATCHES, rowFinish } from './finishes';
 import { contactShadows } from './shadows';
@@ -74,7 +75,7 @@ function rowMesh(context: PartContext, vehicles: readonly Placed[]): Mesh {
   });
   builds.forEach((geometry) => geometry.dispose());
   const finish = rowFinish(palette, duskEnvironment(context.tracker));
-  return partMesh(context, mergeParts(parts), PART, finish);
+  return finishMesh(context, mergeParts(parts), PART, finish);
 }
 
 function tallest(row: readonly ParkedVehicle[]): ParkedVehicle {

@@ -2,10 +2,11 @@ import { CylinderGeometry, Group, Shape } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { box } from '@core/scene/geometry/box';
 import { extrudeProfileAlongX } from '@core/scene/geometry/extrude';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { CROSSING } from '../../constants';
 import { WORLD_FINISHES } from '../../finishes';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 type Triple = readonly [number, number, number];
@@ -156,20 +157,20 @@ export function createCrossing(context: PartContext): CrossingPart {
   shedGroup.position.set(...shed.at);
   shedGroup.rotation.y = shed.heading;
   shedGroup.add(
-    partMesh(context, shedParts.walls, 'crossroads', WORLD_FINISHES.shedWall),
-    partMesh(context, shedParts.roof, 'crossroads', WORLD_FINISHES.shedRoof),
-    partMesh(context, shedParts.door, 'crossroads', WORLD_FINISHES.shedDoor),
-    partMesh(context, shedParts.trim, 'crossroads', WORLD_FINISHES.shedTrim),
-    partMesh(context, shedParts.glass, 'crossroads', WORLD_FINISHES.carGlass),
+    finishMesh(context, shedParts.walls, 'crossroads', WORLD_FINISHES.shedWall),
+    finishMesh(context, shedParts.roof, 'crossroads', WORLD_FINISHES.shedRoof),
+    finishMesh(context, shedParts.door, 'crossroads', WORLD_FINISHES.shedDoor),
+    finishMesh(context, shedParts.trim, 'crossroads', WORLD_FINISHES.shedTrim),
+    finishMesh(context, shedParts.glass, 'crossroads', WORLD_FINISHES.carGlass),
   );
   const carParts = carGeometry();
   const carGroup = new Group();
   carGroup.position.set(...car.at);
   carGroup.rotation.set(0, car.heading, car.sag);
   carGroup.add(
-    partMesh(context, carParts.body, 'crossroads', WORLD_FINISHES.carRust),
-    partMesh(context, carParts.glass, 'crossroads', WORLD_FINISHES.carGlass),
-    partMesh(context, carParts.wheels, 'crossroads', WORLD_FINISHES.tyre),
+    finishMesh(context, carParts.body, 'crossroads', WORLD_FINISHES.carRust),
+    finishMesh(context, carParts.glass, 'crossroads', WORLD_FINISHES.carGlass),
+    finishMesh(context, carParts.wheels, 'crossroads', WORLD_FINISHES.tyre),
   );
   object.add(shedGroup, carGroup);
   return { object, anchor: anchorAt(object, 0, anchorLift, 0) };

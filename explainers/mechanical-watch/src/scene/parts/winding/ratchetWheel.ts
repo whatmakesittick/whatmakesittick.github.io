@@ -1,6 +1,7 @@
 import { Group } from 'three';
 import type { Object3D } from 'three';
 import { toRadians } from '@core/math';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { WHEEL_CENTRES } from '../../../model/layout';
 import { WINDING } from '../../../model/train';
@@ -10,7 +11,7 @@ import { sawProfile } from '../../geometry/gear';
 import { polarDeg } from '../../geometry/outline';
 import { slottedHead } from '../../geometry/screw';
 import { crossingHoles } from '../../geometry/wheel';
-import { finishMesh, partMesh } from '../context';
+import { partMesh } from '../context';
 import type { PartContext } from '../context';
 import { WINDING_SENSE } from './windingPhases';
 

@@ -2,7 +2,7 @@ import { BufferAttribute, Vector3 } from 'three';
 import type { BufferGeometry, MeshStandardMaterial } from 'three';
 import { createMaterial } from '@core/scene/materials';
 import type { MaterialFinish } from '@core/scene/materials';
-import { registeredMaterial } from '../context';
+import { registered } from '@core/scene/meshes';
 import type { EmphasisGroup, PartContext } from '../context';
 
 const CACHE_KEY = 'farmWidening';
@@ -60,7 +60,7 @@ export class Widening {
         .replace('#include <begin_vertex>', WIDEN_VERTEX);
     };
     this.material.customProgramCacheKey = () => CACHE_KEY;
-    registeredMaterial(context, group, this.material);
+    registered(context, group, this.material);
   }
 
   update(cameraDistance: number): void {

@@ -1,9 +1,10 @@
 import type { BufferGeometry } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { Extent } from '@core/scene/regions';
 import type { AssemblyState } from '../../../../../ids';
 import { LINE_DRAW } from '../../../../constants';
 import { lineX } from '../../../../pose';
-import { label, namedGroup, partMesh } from '../../../context';
+import { label, partMesh } from '../../../context';
 import type { PartContext, Section } from '../../../context';
 import { RAIL, TRACK_Z } from '../constants';
 import { mergeParts } from '../../../line/geometry';

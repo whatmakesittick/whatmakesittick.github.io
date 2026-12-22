@@ -1,5 +1,6 @@
 import { Mesh, PlaneGeometry, ShaderMaterial, Vector3 } from 'three';
-import { WORLD_GROUP, owned } from '../context';
+import { registered } from '@core/scene/meshes';
+import { WORLD_GROUP } from '../context';
 import type { PartContext } from '../context';
 import { ATMOSPHERE, FINISH } from './atmosphere';
 import type { Uniforms } from './atmosphere';
@@ -138,7 +139,7 @@ ${FINISH}
 `;
 
 export function groundMesh(context: PartContext, uniforms: Uniforms, maps: GroundMaps): Mesh {
-  const material = owned(
+  const material = registered(
     context,
     WORLD_GROUP,
     new ShaderMaterial({

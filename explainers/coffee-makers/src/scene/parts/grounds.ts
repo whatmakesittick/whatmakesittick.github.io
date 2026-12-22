@@ -1,10 +1,11 @@
 import { Color, Vector3 } from 'three';
 import type { BufferGeometry, IUniform, Mesh, WebGLProgramParametersWithUniforms } from 'three';
+import { meshOf } from '@core/scene/meshes';
 import { chainShaderPatch } from '@core/scene/shaderPatch';
 import type { PartId } from '../../ids';
 import { FINISHES, PALETTE } from '../finishes';
 import { THEME } from '../../theme';
-import { partMaterial, trackedMesh } from './context';
+import { partMaterial } from './context';
 import type { PartContext } from './context';
 import { inject } from './shaderChunks';
 
@@ -86,7 +87,7 @@ export class Grounds {
     [this.bottom, this.top] = span;
     const material = partMaterial(context, part, { ...FINISHES.groundsDry });
     chainShaderPatch(material, 'coffee-grounds', (shader) => patchGrounds(shader, this.uniforms));
-    this.mesh = trackedMesh(context, geometry, material);
+    this.mesh = meshOf(context, geometry, material);
   }
 
   setWet(share: number): void {

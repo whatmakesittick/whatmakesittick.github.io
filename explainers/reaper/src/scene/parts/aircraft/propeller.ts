@@ -2,12 +2,13 @@ import { CircleGeometry, DoubleSide, Group, Mesh, MeshBasicMaterial } from 'thre
 import type { BufferGeometry } from 'three';
 import { FULL_TURN, smoothstep } from '@core/math';
 import { latheAlongX, sampleProfile } from '@core/scene/geometry/lathe';
+import { finishMesh, registered } from '@core/scene/meshes';
 import { PROPELLER } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { airfoilSurface } from '../../geometry/airfoilSurface';
 import type { LoopPoint, Station } from '../../geometry/airfoilSurface';
 import { discTexture } from '../../geometry/surfaceMaps';
-import { mergeParts, partMesh, registered } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 const BLADE_CAMBER = 0.04;
@@ -58,7 +59,7 @@ export class PropellerPart {
 
   constructor(context: PartContext, loop: readonly LoopPoint[]) {
     this.object.position.set(...PROPELLER.centre);
-    this.blades = partMesh(context, bladesGeometry(loop), 'propeller', FINISHES.blade);
+    this.blades = finishMesh(context, bladesGeometry(loop), 'propeller', FINISHES.blade);
     this.discMaterial = registered(
       context,
       'propeller',
@@ -76,7 +77,7 @@ export class PropellerPart {
     this.disc = new Mesh(disc, this.discMaterial);
     this.object.add(
       this.blades,
-      partMesh(context, spinnerGeometry(), 'propeller', FINISHES.spinner),
+      finishMesh(context, spinnerGeometry(), 'propeller', FINISHES.spinner),
       this.disc,
     );
   }

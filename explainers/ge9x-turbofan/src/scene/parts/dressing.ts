@@ -3,6 +3,7 @@ import { BoxGeometry, CylinderGeometry, DoubleSide, TorusGeometry, Vector3 } fro
 import type { BufferGeometry, CatmullRomCurve3, Group } from 'three';
 import { FULL_TURN, toRadians } from '@core/math';
 import type { MaterialFinish } from '@core/scene/materials';
+import { namedGroup } from '@core/scene/parts';
 import {
   barBetween,
   curveThrough,
@@ -16,7 +17,7 @@ import {
 import { casingAt, cowlAt, radiusCurve, turbineCasingAt } from '../geometry/profiles';
 import { BLADE_ROWS } from '../geometry/rows';
 import type { PartContext } from './context';
-import { coreMaterial, mesh, namedGroup, STRUCTURE_GROUP } from './context';
+import { coreMaterial, mesh, STRUCTURE_GROUP } from './context';
 
 const solid = (finish: MaterialFinish): MaterialFinish => ({
   ...finish,

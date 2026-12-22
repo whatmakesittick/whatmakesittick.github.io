@@ -2,6 +2,8 @@ import { BufferGeometry, Float32BufferAttribute, Vector3 } from 'three';
 import type { Group, Mesh, MeshStandardMaterial } from 'three';
 import { FULL_TURN, clamp, lerp, toRadians } from '@core/math';
 import type { MaterialFinish } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import { FAN_BLADES } from '../../model/engineFacts';
 import { FAN_BLADE_MIN_OPACITY } from '../../model/spools';
 import { SPIN_SENSE } from '../../model/scale';
@@ -14,7 +16,7 @@ import { line, revolve, smooth } from '../geometry/revolve';
 import type { ProfilePoint } from '../geometry/revolve';
 import { appendRing, emptyRing, handed, ringGeometry } from '../geometry/rows';
 import type { PartContext } from './context';
-import { cutMaterial, label, material, mesh, namedGroup, polar, registered } from './context';
+import { cutMaterial, label, material, mesh, polar } from './context';
 import { blurMaterial } from './effects';
 import { applyCarbonWeave } from './detailPatches';
 

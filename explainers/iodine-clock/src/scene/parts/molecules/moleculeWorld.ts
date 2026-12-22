@@ -1,10 +1,10 @@
 import { Vector3 } from 'three';
 import type { Object3D } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, PartId } from '../../../ids';
 import { HELIX_GEOMETRY, MAX_DRAWN_COUNTS } from '../../../model';
 import { ATOM_LOOK, IODINE_SPOT, LANDOLT_SPOT } from '../../constants';
-import { namedGroup } from '../context';
 import type { PartContext, Section } from '../context';
 import { AtomBatch } from './atomBatch';
 import type { AtomCapacity, BondCapacity } from './atomBatch';

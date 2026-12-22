@@ -8,6 +8,8 @@ import {
   MeshBasicMaterial,
 } from 'three';
 import type { Object3D, Sprite } from 'three';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, Point } from '../../../ids';
 import {
   BEAM_TRANSPORT,
@@ -19,7 +21,6 @@ import {
 import { legLengths } from '../../../model/path';
 import { THEME } from '../../../theme';
 import { BEAM_GROUP } from '../../sceneOptions';
-import { namedGroup, registeredMaterial } from '../context';
 import { glowSprite, pipe } from '../kit';
 import type { PartContext } from '../context';
 import { BOUNCE_GLOW, CONE, EUV, GUIDE_LEVEL, LASER, MAIN_PULSE_UNITS } from './dims';
@@ -68,11 +69,7 @@ export class BeamPart {
     this.core = new LegSet(CHAIN, EUV.coreRadius, EUV.sides);
     this.glow = new LegSet(CHAIN, EUV.glowRadius, EUV.sides);
     [this.core, this.glow].forEach((set) => {
-      const material = registeredMaterial(
-        context,
-        BEAM_GROUP,
-        additive(WHITE, { vertexColors: true }),
-      );
+      const material = registered(context, BEAM_GROUP, additive(WHITE, { vertexColors: true }));
       this.object.add(new Mesh(context.tracker.track(set.geometry), material));
     });
     this.coneMaterial = additive(EUV_COLOR, { side: DoubleSide, vertexColors: true, opacity: 0 });
@@ -104,7 +101,7 @@ export class BeamPart {
     const radii = [LASER.coreRadius, LASER.glowRadius];
     const colors = [LASER_COLOR.clone().lerp(WHITE, LASER.coreMix), LASER_COLOR];
     const materials = colors.map((color) =>
-      registeredMaterial(context, BEAM_GROUP, additive(color, { opacity: 0 })),
+      registered(context, BEAM_GROUP, additive(color, { opacity: 0 })),
     );
     const laser = radii.map(
       (radius, index) =>
@@ -127,7 +124,7 @@ export class BeamPart {
     geometry.setAttribute('color', colors);
     const cone = new Mesh(
       context.tracker.track(geometry),
-      registeredMaterial(context, BEAM_GROUP, this.coneMaterial),
+      registered(context, BEAM_GROUP, this.coneMaterial),
     );
     cone.rotation.z = -Math.PI / 2;
     cone.position.set(rim[0] + height * HALF, rim[1], 0);

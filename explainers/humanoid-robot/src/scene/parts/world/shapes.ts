@@ -11,9 +11,9 @@ import type { BufferGeometry, Material, Mesh } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { MaterialFinish } from '@core/scene/materials';
+import { meshOf } from '@core/scene/meshes';
 import type { Point } from '../../../ids';
 import { FINISH } from '../../finishes';
-import { meshOf } from '../context';
 import type { PartContext } from '../context';
 
 const UP = new Vector3(0, 1, 0);

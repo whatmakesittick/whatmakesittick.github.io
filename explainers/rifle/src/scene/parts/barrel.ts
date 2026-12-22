@@ -1,5 +1,6 @@
 import type { Object3D } from 'three';
 import { BufferGeometry, Float32BufferAttribute } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import { BARREL, BORE, GAS_BLOCK, RIFLING } from '../../model/layout';
 import {
   BARREL_OUTLINE,
@@ -14,7 +15,7 @@ import { turnedPiece } from '../geometry/pieces';
 import type { CutPiece } from '../geometry/pieces';
 import { turnOutline } from '../geometry/turned';
 import type { TurnStrand } from '../geometry/turned';
-import { addPiece, partMesh } from './context';
+import { addPiece } from './context';
 import type { PartContext } from './context';
 
 const CHAMBER_END = CHAMBER_BORE.leadeEnd;
@@ -195,6 +196,8 @@ export function addBarrel(context: PartContext, parent: Object3D): void {
   addPiece(context, parent, chamberPiece(), 'chamber', context.looks.blued);
   addPiece(context, parent, barrelPiece(), 'barrel', context.looks.blued);
   addPiece(context, parent, borePiece(), 'rifling', context.looks.blued);
-  parent.add(context.cutaway.opened(partMesh(context, riflingLands(), 'rifling', FINISHES.steel)));
+  parent.add(
+    context.cutaway.opened(finishMesh(context, riflingLands(), 'rifling', FINISHES.steel)),
+  );
   addPiece(context, parent, compensatorPiece(), 'muzzle', context.looks.blued);
 }

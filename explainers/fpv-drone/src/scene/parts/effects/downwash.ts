@@ -13,6 +13,7 @@ import {
   Vector3,
 } from 'three';
 import { clamp } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import { MOTOR_PART_IDS } from '../../../ids';
 import type { FlightReading, MotorShares } from '../../../ids';
 import { MOTOR_SPIN } from '../../../model/layout';
@@ -20,7 +21,6 @@ import { toMetresPerSecond } from '../../../model/scale';
 import { DOWNWASH } from '../../constants';
 import { spinSign } from '../../geometry/blade';
 import { DRONE_EULER_ORDER } from '../../pose';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import type { PropellerSet } from '../drone/propeller';
 

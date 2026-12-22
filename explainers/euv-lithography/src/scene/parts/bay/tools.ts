@@ -1,7 +1,7 @@
 import { Color, InstancedMesh, Matrix4, Quaternion, Vector3 } from 'three';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { BAY_TONES } from '../../../theme';
-import { registeredMaterial } from '../context';
 import type { PartContext } from '../context';
 import { TOOL, TOOL_HEIGHTS, TOOL_LENGTHS, TOOL_ROWS, TOOL_TINTS } from './dims';
 import type { Footprint, ToolRowSpec } from './dims';
@@ -85,7 +85,7 @@ export function buildTools(
   spots: readonly ToolSpot[],
   rows: RowSwitch,
 ): InstancedMesh {
-  const material = registeredMaterial(context, STRUCTURE_GROUP, bakedMaterial());
+  const material = registered(context, STRUCTURE_GROUP, bakedMaterial());
   const mesh = context.tracker.track(
     new InstancedMesh(
       context.tracker.track(bakedBoxes(PARTS, 'Tool parts')),

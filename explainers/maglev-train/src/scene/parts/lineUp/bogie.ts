@@ -1,8 +1,8 @@
 import { CylinderGeometry, LatheGeometry, Matrix4, Vector2 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { box } from '@core/scene/geometry/box';
+import { finishMesh } from '@core/scene/meshes';
 import { SIDE_SIGNS } from '../../../model';
-import { finishMesh } from '../context';
 import type { PartContext } from '../context';
 import { merged } from '../inset/strokes';
 import { bogieFrame } from '../land/ghost/train/bogies';

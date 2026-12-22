@@ -1,7 +1,7 @@
 import { DoubleSide, FrontSide, Mesh, MeshBasicMaterial } from 'three';
 import type { BufferGeometry } from 'three';
+import { registered } from '@core/scene/meshes';
 import { INSET } from '../../../../model';
-import { registeredMaterial } from '../../context';
 import type { PartContext } from '../../context';
 
 export const INSET_PART = 'chipInset';
@@ -36,7 +36,7 @@ export function flatMaterial(ink: Ink): MeshBasicMaterial {
 }
 
 export function inkedMesh(context: PartContext, geometry: BufferGeometry, ink: Ink): Mesh {
-  const material = registeredMaterial(context, INSET_PART, flatMaterial(ink));
+  const material = registered(context, INSET_PART, flatMaterial(ink));
   return new Mesh(context.tracker.track(geometry), material);
 }
 

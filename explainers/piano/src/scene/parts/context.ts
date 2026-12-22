@@ -1,16 +1,16 @@
-import { Group, InstancedMesh, Mesh } from 'three';
+import { InstancedMesh, Mesh } from 'three';
 import type { BufferGeometry, Material, Object3D } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
-import type { MaterialFinish, MaterialLibrary, STRUCTURE_GROUP } from '@core/scene/materials';
+import type { MaterialFinish, PartGroup } from '@core/scene/materials';
+import type { MeshContext } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
-import type { ResourceTracker } from '@core/scene/resources';
 import type { SceneTextures } from '@core/scene/textures';
 import type { AnchorId, AssemblyState, CameraView, PartId, Point } from '../../ids';
 import { UNCUT_FINISHES } from '../finishes';
 import { applyCut } from './cut';
 import type { CutMode, CutUniforms } from './cut';
 
-export type EmphasisGroup = PartId | typeof STRUCTURE_GROUP | typeof UNDIMMED_GROUP;
+export type EmphasisGroup = PartGroup<PartId>;
 
 const UNCUT_GROUPS: ReadonlySet<EmphasisGroup> = new Set<EmphasisGroup>([
   'case',
@@ -22,9 +22,7 @@ const UNCUT_GROUPS: ReadonlySet<EmphasisGroup> = new Set<EmphasisGroup>([
   UNDIMMED_GROUP,
 ]);
 
-export interface PartContext {
-  readonly materials: MaterialLibrary;
-  readonly tracker: ResourceTracker;
+export interface PartContext extends MeshContext<EmphasisGroup> {
   readonly textures: SceneTextures;
   readonly labels: Map<PartId, Object3D>;
   readonly anchors: Partial<Record<AnchorId, Object3D>>;
@@ -49,13 +47,6 @@ const finishes = new WeakMap<Material, MaterialFinish>();
 
 export function finishOf(material: Material): MaterialFinish | undefined {
   return finishes.get(material);
-}
-
-export function namedGroup(name: string, parent?: Object3D): Group {
-  const group = new Group();
-  group.name = name;
-  parent?.add(group);
-  return group;
 }
 
 export function label(

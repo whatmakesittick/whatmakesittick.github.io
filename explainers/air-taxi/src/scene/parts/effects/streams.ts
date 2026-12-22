@@ -1,10 +1,10 @@
 import { Color, Group, Mesh, Object3D, ShaderMaterial, Vector3 } from 'three';
 import type { IUniform } from 'three';
 import { smoothstep, toRadians } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import type { FlightReading } from '../../../ids';
 import { thrustAlongAxis } from '../../../model/forces';
 import { PROPELLER_RADIUS_M } from '../../../model/scale';
-import { owned } from '../context';
 import type { PartContext } from '../context';
 import type { DiscFrame } from '../types';
 import { trackViewport } from './arrows';
@@ -60,7 +60,7 @@ export class AirStreams {
       uLook: { value: [1, 0, 0] },
       uClock: { value: 0 },
     };
-    const material = owned(
+    const material = registered(
       context,
       'airflow',
       new ShaderMaterial({

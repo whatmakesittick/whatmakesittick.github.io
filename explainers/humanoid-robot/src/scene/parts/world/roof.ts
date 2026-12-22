@@ -1,9 +1,10 @@
 import { Color, Float32BufferAttribute, MeshBasicMaterial } from 'three';
 import type { BufferGeometry, Mesh } from 'three';
 import { clamp } from '@core/math';
+import { registered, meshOf } from '@core/scene/meshes';
 import { chainShaderPatch } from '@core/scene/shaderPatch';
 import { schemeColors } from '../../../theme';
-import { meshOf, owned, WORLD_GROUP } from '../context';
+import { WORLD_GROUP } from '../context';
 import type { PartContext } from '../context';
 import { POOLS } from './hall';
 import { block, merged, rod } from './shapes';
@@ -86,5 +87,5 @@ export function buildRoof(context: PartContext): Mesh {
   chainShaderPatch(material, 'hall-roof', (shader) => {
     shader.fragmentShader = dissolve(shader.fragmentShader, '', CAMERA_FADE);
   });
-  return meshOf(context, shade(frame(), context), owned(context, WORLD_GROUP, material));
+  return meshOf(context, shade(frame(), context), registered(context, WORLD_GROUP, material));
 }

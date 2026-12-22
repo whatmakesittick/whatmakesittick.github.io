@@ -1,3 +1,5 @@
+import { wrapInto } from '@core/math';
+
 export { toDegrees, toRadians } from '@core/math';
 
 export const CYCLE_DEGREES = 720;
@@ -17,11 +19,11 @@ export const STROKE_START: Record<Stroke, number> = {
 };
 
 export function normalizeAngle(angle: number): number {
-  return ((angle % CYCLE_DEGREES) + CYCLE_DEGREES) % CYCLE_DEGREES;
+  return wrapInto(angle, CYCLE_DEGREES);
 }
 
 export function normalizeRevolution(angle: number): number {
-  return ((angle % REVOLUTION_DEGREES) + REVOLUTION_DEGREES) % REVOLUTION_DEGREES;
+  return wrapInto(angle, REVOLUTION_DEGREES);
 }
 
 export function strokeIndex(angle: number): number {

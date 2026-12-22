@@ -9,11 +9,11 @@ import {
 import type { Mesh, MeshStandardMaterial, Vector3 } from 'three';
 import { clamp } from '@core/math';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { finishMesh, registered } from '@core/scene/meshes';
 import { HORIZON_RADIUS } from '../../model';
 import { SEGMENTS, SHEET_LOOK } from '../constants';
 import { buildSheetGrid, sheetPoint } from '../geometry/sheetGrid';
 import { SHEET } from '../layout';
-import { partMesh, registered } from './context';
 import type { PartContext } from './context';
 
 const XYZ = 3;
@@ -44,13 +44,13 @@ export class RubberSheetPart {
         depthWrite: false,
       }),
     );
-    this.marker = partMesh(
+    this.marker = finishMesh(
       context,
       new SphereGeometry(SHEET_LOOK.markerRadius, SEGMENTS.sphere, SEGMENTS.sphere),
       'sheetProbe',
       context.finishes.sheetMarker,
     );
-    this.rimMarker = partMesh(
+    this.rimMarker = finishMesh(
       context,
       new SphereGeometry(SHEET_LOOK.rimMarkerRadius, SEGMENTS.sphere, SEGMENTS.sphere),
       'ship',

@@ -1,3 +1,5 @@
+import { wrapInto } from '@core/math';
+
 export const CYCLE_UNITS = 1000;
 export const DEFAULT_DISPLAY_CYCLE_SECONDS = 40;
 export const EFFECT_SECONDS_PER_UNIT = 0.04;
@@ -17,7 +19,7 @@ export function unitsPerSecond(speed: number): number {
 }
 
 export function wrapUnits(units: number): number {
-  return ((units % CYCLE_UNITS) + CYCLE_UNITS) % CYCLE_UNITS;
+  return wrapInto(units, CYCLE_UNITS);
 }
 
 export function effectSeconds(units: number): number {

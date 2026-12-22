@@ -1,5 +1,4 @@
-import { lerp } from '@core/math';
-import { wrapPhase } from '@core/store';
+import { lerp, wrapInto } from '@core/math';
 
 export const FLIGHT_CYCLE = 2700;
 export const TRANSITION_SECONDS = 30;
@@ -78,7 +77,7 @@ export const LEGS: readonly Leg[] = LEG_SPECS.map((spec, index) => {
 const WRAP_OFFSETS = [-FLIGHT_CYCLE, 0, FLIGHT_CYCLE] as const;
 
 export function flightTime(phase: number): number {
-  return wrapPhase(phase, FLIGHT_CYCLE);
+  return wrapInto(phase, FLIGHT_CYCLE);
 }
 
 export function legAt(phase: number): Leg {

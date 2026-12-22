@@ -1,9 +1,9 @@
 import { Color, ShaderMaterial, Vector2 } from 'three';
 import type { IUniform, ShaderMaterialParameters } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { THEME } from '../../../theme';
 import { SUN_VECTOR } from '../../sun';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 
 export const SKY_COLOURS = {

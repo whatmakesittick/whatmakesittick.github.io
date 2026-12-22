@@ -2,12 +2,13 @@ import { DoubleSide, MeshPhysicalMaterial } from 'three';
 import type { MeshStandardMaterial } from 'three';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
 import type { MaterialFinish } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import type { Scheme } from '@core/theme';
 import type { PartId } from '../../../ids';
 import type { AirTaxiColors } from '../../../theme';
 import { schemeColors } from '../../../theme';
 import type { PartContext } from '../context';
-import { materialOf, owned } from '../context';
+import { materialOf } from '../context';
 import { CUTAWAY } from './constants';
 
 export type FinishId =
@@ -81,7 +82,7 @@ export interface Finishes {
 }
 
 function paintOf(context: PartContext, color: string, group: PartId): MeshPhysicalMaterial {
-  return owned(
+  return registered(
     context,
     group,
     new MeshPhysicalMaterial({
@@ -105,7 +106,7 @@ export function createFinishes(context: PartContext): Finishes {
     inboard: paintOf(context, colors.paint, SKIN_GROUPS.inboard),
     tail: paintOf(context, colors.tailBlue, SKIN_GROUPS.tail),
   };
-  const glass = owned(
+  const glass = registered(
     context,
     STRUCTURE_GROUP,
     new MeshPhysicalMaterial({
@@ -119,7 +120,7 @@ export function createFinishes(context: PartContext): Finishes {
       side: DoubleSide,
     }),
   );
-  const blades = owned(
+  const blades = registered(
     context,
     'propeller',
     new MeshPhysicalMaterial({

@@ -1,7 +1,7 @@
 import type { Color, Object3D } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import { LAYER } from '../pool/constants';
 

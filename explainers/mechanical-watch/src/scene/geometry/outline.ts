@@ -1,4 +1,4 @@
-import { toRadians } from '@core/math';
+import { toRadians, wrapInto } from '@core/math';
 
 export interface Vec2 {
   readonly x: number;
@@ -257,7 +257,7 @@ export function offsetPolyline(points: readonly Vec2[], halfWidth: number): Vec2
 
 export function smoothOutline(points: readonly Vec2[], samplesPerSpan: number): Vec2[] {
   const count = points.length;
-  const at = (index: number) => points[((index % count) + count) % count];
+  const at = (index: number) => points[wrapInto(index, count)];
   return points.flatMap((_, index) => {
     const p0 = at(index - 1);
     const p1 = at(index);

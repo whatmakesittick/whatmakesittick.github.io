@@ -1,5 +1,6 @@
 import { CylinderGeometry, Group, Vector3 } from 'three';
 import type { Object3D } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { CABLE, CONNECTOR, LEAD } from '../../constants';
 import { FINISHES } from '../../finishes';
@@ -7,7 +8,7 @@ import { JUNCTION_BOX, junctionBoxCentres, junctionBoxGeometry } from '../../geo
 import { mergeParts } from '../../geometry/merge';
 import { roundedRoute } from '../../geometry/route';
 import { RAIL } from '../../geometry/tiltFrame';
-import { finishMesh, partMesh } from '../context';
+import { partMesh } from '../context';
 import type { PartContext } from '../context';
 import { TubeMesh } from '../tubeMesh';
 

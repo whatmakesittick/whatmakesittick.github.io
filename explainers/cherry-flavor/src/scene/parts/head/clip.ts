@@ -1,8 +1,9 @@
 import { CapsuleGeometry, CatmullRomCurve3, TorusGeometry, TubeGeometry, Vector3 } from 'three';
 import type { Object3D } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { Point } from '../../../ids';
 import { DETAIL } from '../../constants';
-import { addMesh, namedGroup } from '../context';
+import { addMesh } from '../context';
 import type { PartContext } from '../context';
 
 const PIVOT: Point = [10.55, 2.25, -0.55];

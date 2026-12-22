@@ -1,10 +1,11 @@
 import { DoubleSide, LessDepth, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered, meshOf } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import { TURBINE_GEOMETRY } from '../../../model/layout';
 import { SUN_DIRECTION } from '../../constants';
 import { FINISHES } from '../../finishes';
-import { namedGroup, registeredMaterial, registeredMesh } from '../context';
 import type { PartContext } from '../context';
 import { followGround, groundHeightTexture } from './shadowGround';
 
@@ -63,7 +64,7 @@ function relativeMatrix(source: Object3D, root: Object3D, target: Matrix4): Matr
 
 function silhouetteMaterial(context: PartContext): MeshBasicMaterial {
   const ground = followGround(context.tracker.track(groundHeightTexture()));
-  const material = registeredMaterial(
+  const material = registered(
     context,
     UNDIMMED_GROUP,
     new MeshBasicMaterial({
@@ -96,7 +97,7 @@ function buildBlobs(context: PartContext, parent: Object3D): void {
       polygonOffsetFactor: -1,
       polygonOffsetUnits: -4,
     });
-    const mesh = registeredMesh(context, plane, UNDIMMED_GROUP, material);
+    const mesh = meshOf(context, plane, registered(context, UNDIMMED_GROUP, material));
     mesh.position.set(blob.x, BLOB_LIFT, blob.z);
     mesh.scale.setScalar(blob.size);
     parent.add(mesh);

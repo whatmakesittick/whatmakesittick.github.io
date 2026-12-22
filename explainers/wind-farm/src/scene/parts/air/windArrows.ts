@@ -1,9 +1,11 @@
 import { Mesh } from 'three';
 import type { ShaderMaterial } from 'three';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { SpacingD } from '../../../ids';
 import { HUB_HEIGHT_M } from '../../../model/constants';
 import { terrainHeight, windArrowsX } from '../../../model/layout';
-import { label, namedGroup, registeredMaterial } from '../context';
+import { label } from '../context';
 import type { PartContext } from '../context';
 import { arrowGeometry } from './arrowGeometry';
 import { advanceArrows, arrowMaterial } from './arrowMaterial';
@@ -21,7 +23,7 @@ export class WindArrowsPart {
   private readonly material: ShaderMaterial;
 
   constructor(context: PartContext) {
-    this.material = registeredMaterial(context, 'windArrows', arrowMaterial(WIND_ARROWS));
+    this.material = registered(context, 'windArrows', arrowMaterial(WIND_ARROWS));
     const tail = [-length / 2, 0, 0] as const;
     const geometry = context.tracker.track(
       arrowGeometry([{ tail, length, rate: 1 }], WIND_ARROWS, 'ground'),

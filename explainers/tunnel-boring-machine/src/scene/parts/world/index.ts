@@ -2,6 +2,7 @@ import { Object3D, ShapeGeometry, Vector3 } from 'three';
 import type { InstancedMesh, Mesh } from 'three';
 import { smoothstep } from '@core/math';
 import type { MaterialFinish } from '@core/scene/materials';
+import { meshOf } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import { CUT_IDS } from '../../../ids';
 import type { AssemblyState, CutId, PartId, RunReading } from '../../../ids';
@@ -16,7 +17,7 @@ import {
 } from '../../../model/layout';
 import { SURFACE, surfaceAt } from '../../../model/route';
 import { travelAt } from '../../../model/timeline';
-import { instancedOf, materialOf, meshOf, namedGroup } from '../context';
+import { instancedOf, materialOf, namedGroup } from '../context';
 import type { PartContext, SceneUnit, ViewInfo } from '../context';
 import { placeWorld } from '../frame';
 import { GROUND_LOOK, SOIL_GRAIN, WORLD_FINISH } from './finishes';

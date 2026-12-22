@@ -1,6 +1,7 @@
 import { BoxGeometry, CylinderGeometry, RingGeometry, Vector3 } from 'three';
 import type { Group, Object3D } from 'three';
 import { lerp } from '@core/math';
+import { meshOf } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { AssemblyState, PartId } from '../../ids';
 import { BLOWER, RESERVOIR, TRUNK_END_X } from '../../model/layout';
@@ -12,7 +13,6 @@ import {
   commitInstances,
   instancedOf,
   materialOf,
-  meshOf,
   namedGroup,
   setInstance,
 } from './context';

@@ -2,6 +2,7 @@ import { CylinderGeometry, Group, Matrix4, Mesh, RepeatWrapping } from 'three';
 import { extrudePlan, roundedRectShape } from '@core/scene/geometry/extrude';
 import type { BufferGeometry, Object3D } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { SHIP } from '../../../model/layout';
 import { THEME } from '../../../theme';
@@ -12,7 +13,7 @@ import type { Pair } from '../../geometry/hullLines';
 import { boxAt, rod } from '../../geometry/solids';
 import { gridSurface, mirrorZ, orientFrom } from '../../geometry/surface';
 import type { Vec3 } from '../../geometry/surface';
-import { instanced, mergeParts, partMesh } from '../context';
+import { instanced, mergeParts } from '../context';
 import type { PartContext } from '../context';
 import { canvasTexture } from '../surfaces';
 import { wetSurface } from '../water/wetSurface';
@@ -283,7 +284,7 @@ export function createShip(context: PartContext): ShipPart {
   const radar = new Group();
   radar.position.set(SHIP.mastX + MAST.lead, SHIP.radarHeight, 0);
   radar.add(
-    partMesh(
+    finishMesh(
       context,
       mergeParts([
         rod('y', PEDESTAL[0], PEDESTAL[1], [0, -PEDESTAL[1] / 2, 0]),
@@ -296,10 +297,10 @@ export function createShip(context: PartContext): ShipPart {
   const object = new Group();
   object.add(
     new Mesh(track(hull()), wetSurface(context.materials.get('ship', hullFinish))),
-    partMesh(context, deck(), 'ship', DECKING),
-    partMesh(context, mergeParts(BLOCKS.map(block)), 'ship', walls),
-    partMesh(context, funnelPiece(1, FUNNEL.height, FUNNEL.base), 'ship', matte(PAINT.hull, 0.7)),
-    partMesh(
+    finishMesh(context, deck(), 'ship', DECKING),
+    finishMesh(context, mergeParts(BLOCKS.map(block)), 'ship', walls),
+    finishMesh(context, funnelPiece(1, FUNNEL.height, FUNNEL.base), 'ship', matte(PAINT.hull, 0.7)),
+    finishMesh(
       context,
       mergeParts([
         block(BRIDGE_WINDOWS),
@@ -311,7 +312,7 @@ export function createShip(context: PartContext): ShipPart {
       'ship',
       DARK,
     ),
-    partMesh(context, mast, 'shipRadar', walls),
+    finishMesh(context, mast, 'shipRadar', walls),
     instanced(
       context,
       boxAt([LAMP_SIZE, LAMP_SIZE, LAMP_SIZE], [0, 0, 0]),

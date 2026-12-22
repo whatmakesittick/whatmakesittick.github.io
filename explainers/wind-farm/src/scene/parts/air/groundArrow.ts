@@ -1,10 +1,12 @@
 import { Shape, ShapeGeometry } from 'three';
 import type { BufferAttribute, BufferGeometry } from 'three';
+import { finishMesh } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { SpacingD } from '../../../ids';
 import { terrainHeight, windArrowsX } from '../../../model/layout';
 import { FINISHES } from '../../finishes';
 import { subdivide } from '../../geometry/subdivide';
-import { finishMesh, label, namedGroup } from '../context';
+import { label } from '../context';
 import type { PartContext } from '../context';
 import { GROUND_ARROW } from './constants';
 import { turnedGround } from './bearing';

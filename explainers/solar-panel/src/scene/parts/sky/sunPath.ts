@@ -10,11 +10,11 @@ import { Line2 } from 'three/addons/lines/Line2.js';
 import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { MINUTES_PER_HOUR, SOLAR_NOON_MIN, SUNRISE_MIN, SUNSET_MIN } from '../../../model';
 import { THEME } from '../../../theme';
 import { SUN_ARC } from '../../constants';
 import { arcPoints, sunPosition } from '../../geometry/sunArc';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 
 const XYZ = 3;

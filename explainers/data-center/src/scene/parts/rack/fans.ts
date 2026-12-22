@@ -1,9 +1,10 @@
 import { CircleGeometry, Matrix4, PlaneGeometry, Quaternion, RingGeometry, Vector3 } from 'three';
 import type { BufferGeometry, Group, InstancedMesh } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
 import { RACK_STACK } from '../../../model';
-import { label, namedGroup, placement } from '../context';
+import { label, placement } from '../context';
 import type { Frame } from '../context';
 import { BEZEL_Z, COMPUTE_BANDS, RACK_X, TRAY_HEIGHT, middle } from './dims';
 import { RACK_FINISHES } from './finishes';

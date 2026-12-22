@@ -1,7 +1,8 @@
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, CompareId } from '../../../ids';
 import { PLAYED_KEY, keyX, restAnchorPoint } from '../../../model';
 import { STILL_SHARE } from '../../constants';
-import { namedGroup, sceneAnchor } from '../context';
+import { sceneAnchor } from '../context';
 import type { PartContext, Section } from '../context';
 import { buildHarpsichord } from './harpsichord';
 import { buildLeaders } from './leaders';

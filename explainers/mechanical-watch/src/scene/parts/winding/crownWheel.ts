@@ -1,6 +1,7 @@
 import { Group, Matrix4 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { toRadians } from '@core/math';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { CROWN_WHEEL_CENTRE } from '../../../model/layout';
 import { WINDING } from '../../../model/train';
@@ -10,7 +11,7 @@ import { sawProfile, toothPitch } from '../../geometry/gear';
 import { merge } from '../../geometry/merge';
 import { polarDeg } from '../../geometry/outline';
 import { disc, ring } from '../../geometry/solids';
-import { finishMesh, partMesh } from '../context';
+import { partMesh } from '../context';
 import type { PartContext } from '../context';
 import { WINDING_SENSE } from './windingPhases';
 

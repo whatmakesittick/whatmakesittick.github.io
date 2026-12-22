@@ -10,6 +10,7 @@ import {
 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { lerp } from '@core/math';
+import { finishMesh, registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { PartId } from '../../../ids';
 import { IMPELLER, JET } from '../../../model/layout';
@@ -24,7 +25,7 @@ import type { Arc, ProfilePoint } from '../../geometry/sheet';
 import { boxAt, rod } from '../../geometry/solids';
 import { gridSurface, orientFrom } from '../../geometry/surface';
 import type { Vec3 } from '../../geometry/surface';
-import { instanced, mergeParts, partMesh, registered } from '../context';
+import { instanced, mergeParts } from '../context';
 import type { PartContext } from '../context';
 import type { CutawaySwitch } from './cutaway';
 
@@ -110,9 +111,9 @@ function halves(
 ): void {
   const piece = (arc: Arc) => atAxis(turned(profile, JET_SHAPE.segments / 2, arc));
   parent.add(
-    partMesh(context, piece('starboard'), group, FINISHES.jetBlack),
-    cutaway.whole(partMesh(context, piece('port'), group, FINISHES.jetBlack)),
-    cutaway.opened(partMesh(context, atAxis(turnedCaps(profile)), group, FINISHES.section)),
+    finishMesh(context, piece('starboard'), group, FINISHES.jetBlack),
+    cutaway.whole(finishMesh(context, piece('port'), group, FINISHES.jetBlack)),
+    cutaway.opened(finishMesh(context, atAxis(turnedCaps(profile)), group, FINISHES.section)),
   );
 }
 
@@ -158,7 +159,7 @@ function impeller(context: PartContext): { group: Group; blur: Mesh } {
   );
   const group = new Group();
   group.position.set(0, AXIS, 0);
-  group.add(partMesh(context, mergeParts([hub, ...blades]), 'impeller', FINISHES.steelTwoSided));
+  group.add(finishMesh(context, mergeParts([hub, ...blades]), 'impeller', FINISHES.steelTwoSided));
   const disc = new RingGeometry(IMPELLER.hubRadius, IMPELLER.diameter / 2, JET_SHAPE.segments);
   disc.rotateY(QUARTER_TURN);
   disc.translate(IMPELLER.x, AXIS, 0);
@@ -205,7 +206,7 @@ function stator(context: PartContext): Mesh {
     );
     return thickSheet(grid, thickness);
   });
-  return partMesh(
+  return finishMesh(
     context,
     mergeParts([atAxis(turned(coneProfile, JET_SHAPE.segments / 2)), ...vanes]),
     'stator',
@@ -221,7 +222,7 @@ function grate(context: PartContext): Mesh {
   const bars = spread(-half * 0.8, half * 0.8, JET.intake.bars - 1).map((z) =>
     boxAt([fore - aft, height, width], [middle, bottomYAt(middle, z) + height / 2, z]),
   );
-  return partMesh(context, mergeParts(bars), 'intake', FINISHES.steel);
+  return finishMesh(context, mergeParts(bars), 'intake', FINISHES.steel);
 }
 
 function bezier(a: Vec3, b: Vec3, c: Vec3, d: Vec3, t: number): Vec3 {
@@ -286,12 +287,12 @@ function duct(context: PartContext, cutaway: CutawaySwitch): Group {
   const starboard = half(0, Math.PI);
   const port = half(Math.PI, FULL_TURN);
   group.add(
-    partMesh(context, starboard.inner, 'duct', FINISHES.jetInside),
-    partMesh(context, starboard.outer, 'duct', FINISHES.inner),
-    cutaway.whole(partMesh(context, port.inner, 'duct', FINISHES.jetInside)),
-    cutaway.whole(partMesh(context, port.outer, 'duct', FINISHES.inner)),
+    finishMesh(context, starboard.inner, 'duct', FINISHES.jetInside),
+    finishMesh(context, starboard.outer, 'duct', FINISHES.inner),
+    cutaway.whole(finishMesh(context, port.inner, 'duct', FINISHES.jetInside)),
+    cutaway.whole(finishMesh(context, port.outer, 'duct', FINISHES.inner)),
     cutaway.opened(
-      partMesh(context, mergeParts([ductCut(0), ductCut(Math.PI)]), 'duct', FINISHES.section),
+      finishMesh(context, mergeParts([ductCut(0), ductCut(Math.PI)]), 'duct', FINISHES.section),
     ),
   );
   return group;
@@ -312,7 +313,7 @@ function shaft(context: PartContext): Mesh {
   const [from, to] = JET.shaft.x;
   const along = (radius: number, length: number, centre: number) =>
     rod('x', radius, length, [centre, AXIS, 0]);
-  return partMesh(
+  return finishMesh(
     context,
     mergeParts([
       along(JET.shaft.radius, to - from, (from + to) / 2),
@@ -337,13 +338,13 @@ function steering(context: PartContext): { group: Group; stern: Object3D } {
   );
   const knob = rod('y', arm.ball, arm.thickness * 2, [0, sleeve + pin.height, arm.length]);
   group.add(
-    partMesh(
+    finishMesh(
       context,
       turned(steeringProfile(), JET_SHAPE.segments),
       'steeringNozzle',
       FINISHES.jetBlack,
     ),
-    partMesh(context, mergeParts([...pins, lever, knob]), 'steeringNozzle', FINISHES.steel),
+    finishMesh(context, mergeParts([...pins, lever, knob]), 'steeringNozzle', FINISHES.steel),
   );
   const stern = new Group();
   stern.position.set(JET.steeringNozzle.x[0] - JET.steeringNozzle.pivotX, 0, 0);
@@ -400,8 +401,8 @@ function bucket(context: PartContext): { group: Group; brackets: Mesh } {
   const group = new Group();
   group.position.set(pivotX, pivotY, 0);
   group.add(
-    partMesh(context, mergeParts([hood, splitter]), 'reverseBucket', FINISHES.jetTwoSided),
-    partMesh(context, mergeParts([...arms, pin]), 'reverseBucket', FINISHES.steel),
+    finishMesh(context, mergeParts([hood, splitter]), 'reverseBucket', FINISHES.jetTwoSided),
+    finishMesh(context, mergeParts([...arms, pin]), 'reverseBucket', FINISHES.steel),
   );
   const plate = (side: number) => {
     const outline: Pair[] = [
@@ -421,7 +422,7 @@ function bucket(context: PartContext): { group: Group; brackets: Mesh } {
       ),
     );
   };
-  const brackets = partMesh(
+  const brackets = finishMesh(
     context,
     mergeParts([plate(-1), plate(1)]),
     'reverseBucket',

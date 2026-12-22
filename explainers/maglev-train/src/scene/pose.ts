@@ -1,4 +1,5 @@
 import type { Object3D } from 'three';
+import { wrapInto } from '@core/math';
 import type { ChaseTarget, MotionReading } from '../ids';
 import { LIFT_TRAVEL_MM, TRAIN, mm } from '../model';
 
@@ -20,7 +21,7 @@ export function lineX(lineMetres: number, distance: number): number {
 }
 
 export function wrapOffset(distance: number, period: number): number {
-  const remainder = ((distance % period) + period) % period;
+  const remainder = wrapInto(distance, period);
   const aligned = remainder < WRAP_TOLERANCE_M || period - remainder < WRAP_TOLERANCE_M;
   return aligned ? 0 : -remainder;
 }

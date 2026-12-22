@@ -7,7 +7,7 @@ import {
   LineSegments,
 } from 'three';
 import type { PointsMaterial } from 'three';
-import { lerp } from '@core/math';
+import { lerp, wrapInto } from '@core/math';
 import { createPointMaterial, PointCloud } from '@core/scene/pointCloud';
 import type { ResourceTracker } from '@core/scene/resources';
 import { METRES_PER_UNIT, PARTICLES, RENDER_ORDER, RIDGE_FLOW, WAVE } from '../constants';
@@ -69,7 +69,7 @@ class StreamParticles {
   update(speed: number, deltaSeconds: number): void {
     const step = (speed * deltaSeconds) / (this.spec.endX - this.spec.startX);
     this.drifters.forEach((drifter, index) => {
-      drifter.progress = (((drifter.progress + step) % 1) + 1) % 1;
+      drifter.progress = wrapInto(drifter.progress + step, 1);
       this.place(index, drifter);
     });
     this.cloud.commit();

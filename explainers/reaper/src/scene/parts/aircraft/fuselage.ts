@@ -1,6 +1,7 @@
 import { CylinderGeometry, Group, Quaternion, Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
 import { roundedRectShape, extrudeProfileAlongX } from '@core/scene/geometry/extrude';
+import { finishMesh } from '@core/scene/meshes';
 import {
   AIRFRAME_SHADE,
   ANTENNA_BLADE,
@@ -16,7 +17,7 @@ import { airfoilSurface } from '../../geometry/airfoilSurface';
 import type { LoopPoint, Station, Vec3 } from '../../geometry/airfoilSurface';
 import { loftGeometry, sectionCurve } from '../../geometry/loft';
 import { shadeUnderside } from '../../geometry/shading';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import type { CutawaySwitch } from './cutaway';
 
@@ -147,20 +148,20 @@ export function buildFuselage(
   const hump = humpGeometry();
   const intake = intakeGeometry();
   group.add(
-    cutaway.whole(partMesh(context, shell, 'fuselage', context.looks.fuselage)),
-    cutaway.opened(partMesh(context, shell.clone(), 'fuselage', FINISHES.airframeGhost)),
-    cutaway.whole(partMesh(context, hump, 'noseHump', context.looks.hump)),
-    cutaway.opened(partMesh(context, hump.clone(), 'noseHump', FINISHES.airframeGhost)),
-    partMesh(context, intake.body, 'engine', FINISHES.plain),
-    partMesh(context, intake.mouth, 'engine', FINISHES.well),
-    partMesh(
+    cutaway.whole(finishMesh(context, shell, 'fuselage', context.looks.fuselage)),
+    cutaway.opened(finishMesh(context, shell.clone(), 'fuselage', FINISHES.airframeGhost)),
+    cutaway.whole(finishMesh(context, hump, 'noseHump', context.looks.hump)),
+    cutaway.opened(finishMesh(context, hump.clone(), 'noseHump', FINISHES.airframeGhost)),
+    finishMesh(context, intake.body, 'engine', FINISHES.plain),
+    finishMesh(context, intake.mouth, 'engine', FINISHES.well),
+    finishMesh(
       context,
       mergeParts([exhaustGeometry(1), exhaustGeometry(-1)]),
       'engine',
       FINISHES.strut,
     ),
-    partMesh(context, antennaGeometry(loop), 'fuselage', FINISHES.dark),
-    partMesh(context, probeGeometry(), 'fuselage', FINISHES.chrome),
+    finishMesh(context, antennaGeometry(loop), 'fuselage', FINISHES.dark),
+    finishMesh(context, probeGeometry(), 'fuselage', FINISHES.chrome),
   );
   return group;
 }

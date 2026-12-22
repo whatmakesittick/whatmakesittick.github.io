@@ -1,8 +1,8 @@
 import { BackSide, Color, Mesh, ShaderMaterial, SphereGeometry, Vector4 } from 'three';
 import type { Camera, Texture } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { SKY } from '../../constants';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import { SKY_GLSL, skyUniforms } from '../water/skyShade';
 

@@ -4,6 +4,7 @@ import type { BufferGeometry, Group, Mesh, MeshStandardMaterial } from 'three';
 import { FULL_TURN, toRadians } from '@core/math';
 import type { MaterialFinish } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
+import { namedGroup } from '@core/scene/parts';
 import { HEAT_LOOK, SEGMENTS } from '../constants';
 import { FINISHES, PALETTE } from '../finishes';
 import { bladeGeometry } from '../geometry/blade';
@@ -40,7 +41,6 @@ import {
   glowScale,
   label,
   mesh,
-  namedGroup,
   polar,
 } from './context';
 import { applyHeat, heatProfileAt } from './heat';

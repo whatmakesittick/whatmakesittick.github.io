@@ -1,5 +1,5 @@
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
-import { namedGroup } from '../context';
 import type { Frame, OutageSample, PartContext, Section } from '../context';
 import { RESTING_OUTAGE } from '../outage';
 import { Exhaust } from './exhaust';

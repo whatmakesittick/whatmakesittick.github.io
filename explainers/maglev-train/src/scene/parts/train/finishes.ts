@@ -1,7 +1,7 @@
 import type { BufferGeometry, Mesh } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
 import { THEME } from '../../../theme';
-import { finishMesh } from '../context';
 import type { PartContext } from '../context';
 
 function overlay(offset: number): MaterialFinish {

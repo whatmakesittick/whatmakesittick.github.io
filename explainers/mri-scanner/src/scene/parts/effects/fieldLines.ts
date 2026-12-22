@@ -11,10 +11,10 @@ import {
 import type { Object3D, ShaderMaterial } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { clamp } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { Fringe } from '../../../ids';
 import { BORE, FLOOR_Y, ISOCENTRE, ROOM } from '../../../model/layout';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import { advanceOffset, flowMaterial, ribbonMaterial } from './glow';
 import { FIELD_LINES, FRINGE } from './looks';

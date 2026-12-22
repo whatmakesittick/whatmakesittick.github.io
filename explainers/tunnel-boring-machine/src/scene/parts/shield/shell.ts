@@ -10,10 +10,11 @@ import {
 import type { BufferGeometry } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { smoothstep } from '@core/math';
+import { meshOf } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import { CUT, DRIVE, SHIELD } from '../../../model/layout';
 import { FINISH } from '../../finishes';
-import { instancedOf, materialOf, merged, meshOf } from '../context';
+import { instancedOf, materialOf, merged } from '../context';
 import type { PartContext } from '../context';
 import { SKIN_IN, chamberPlant, chamberWalls } from './chambers';
 import type { Pieces } from './chambers';

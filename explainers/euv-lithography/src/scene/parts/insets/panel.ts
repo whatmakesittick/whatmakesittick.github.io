@@ -2,6 +2,7 @@ import { ExtrudeGeometry, Mesh, SphereGeometry } from 'three';
 import type { BufferGeometry, Object3D, Shape } from 'three';
 import { roundedRectHole, roundedRectShape } from '@core/scene/geometry/extrude';
 import type { Rect } from '@core/scene/geometry/extrude';
+import { finishMesh } from '@core/scene/meshes';
 import type { PartId, Point } from '../../../ids';
 import { mesh } from '../context';
 import type { PartContext } from '../context';
@@ -16,7 +17,6 @@ import {
   RIM_WIDTH_M,
 } from './dims';
 import type { PanelSpec } from './dims';
-import { finishMesh } from '../context';
 import { segmentGeometry } from '../light/segments';
 
 const HALF = 0.5;

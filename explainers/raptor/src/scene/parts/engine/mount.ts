@@ -10,13 +10,14 @@ import {
 } from 'three';
 import type { BufferGeometry, Mesh, Object3D, Matrix4 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { finishMesh } from '@core/scene/meshes';
 import { ACTUATORS, GIMBAL } from '../../../model';
 import type { Point, Strut } from '../../../model';
 import { ACTUATOR, MOUNT, SEGMENTS, SOCKET_OUTLINE } from '../../constants';
 import { smoothStrand } from '../../geometry/profile';
 import { revolveShell } from '../../geometry/revolve';
 import { tubeAlong } from '../../geometry/tube';
-import { partMesh, shellMeshes } from '../context';
+import { shellMeshes } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 
 const DOWN = new Vector3(0, -1, 0);
@@ -93,8 +94,8 @@ export function addBoltRing(
 ): void {
   const { cutaway, finishes } = context;
   parent.add(
-    cutaway.whole(partMesh(context, boltRing(spec), group, finishes.brightSteel)),
-    cutaway.opened(partMesh(context, boltRing(spec, true), group, finishes.brightSteel)),
+    cutaway.whole(finishMesh(context, boltRing(spec), group, finishes.brightSteel)),
+    cutaway.opened(finishMesh(context, boltRing(spec, true), group, finishes.brightSteel)),
   );
 }
 
@@ -139,11 +140,11 @@ class Actuator {
     rod.translate(0, -0.5, 0);
     const eye = new SphereGeometry(ACTUATOR.eyeRadius, SEGMENTS.small, SEGMENTS.small / 2);
     const lug = new SphereGeometry(ACTUATOR.eyeRadius * 1.1, SEGMENTS.small, SEGMENTS.small / 2);
-    this.rod = partMesh(context, rod, 'actuators', finishes.brightSteel);
-    this.eye = partMesh(context, eye, 'actuators', finishes.steel);
+    this.rod = finishMesh(context, rod, 'actuators', finishes.brightSteel);
+    this.eye = finishMesh(context, eye, 'actuators', finishes.steel);
     this.object.add(
-      partMesh(context, body, 'actuators', finishes.coat),
-      partMesh(context, lug, 'actuators', finishes.steel),
+      finishMesh(context, body, 'actuators', finishes.coat),
+      finishMesh(context, lug, 'actuators', finishes.steel),
       this.rod,
       this.eye,
     );
@@ -170,8 +171,8 @@ export class MountPart {
   constructor(context: PartContext) {
     const { finishes } = context;
     this.fixed.add(
-      partMesh(context, plateGeometry(), 'gimbal', finishes.steel),
-      partMesh(
+      finishMesh(context, plateGeometry(), 'gimbal', finishes.steel),
+      finishMesh(
         context,
         boltRing({
           radius: MOUNT.boltCircle,
@@ -185,7 +186,7 @@ export class MountPart {
       ),
     );
     const ball = new SphereGeometry(GIMBAL.radius, SEGMENTS.part, SEGMENTS.part / 2);
-    this.hanging.add(partMesh(context, ball, 'gimbal', finishes.brightSteel));
+    this.hanging.add(finishMesh(context, ball, 'gimbal', finishes.brightSteel));
     const socket = revolveShell(
       { outline: [{ strand: smoothStrand(SOCKET_OUTLINE, SOCKET_SAMPLES) }] },
       { segments: SEGMENTS.part },
@@ -197,7 +198,7 @@ export class MountPart {
         samples: 12,
         radial: SEGMENTS.small,
       });
-      this.hanging.add(partMesh(context, bracket, 'actuators', finishes.coat));
+      this.hanging.add(finishMesh(context, bracket, 'actuators', finishes.coat));
     }
     this.actuators = ACTUATORS.map((strut) => new Actuator(context, strut));
     this.actuators.forEach((actuator) => this.fixed.add(actuator.object));

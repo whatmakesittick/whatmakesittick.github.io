@@ -1,6 +1,7 @@
 import type { Steps } from '@core/scene/pacing';
+import { namedGroup } from '@core/scene/parts';
 import { PART_POINTS } from '../../model/layout';
-import { label, namedGroup } from './context';
+import { label } from './context';
 import type { PartContext, Section } from './context';
 import { Batch } from './fab/batch';
 import { ROOM } from './fab/dims';

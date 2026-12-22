@@ -1,3 +1,5 @@
+import { wrapInto } from '@core/math';
+
 export const ROTOR = {
   radiusMetres: 5,
   bladeCount: 4,
@@ -19,7 +21,7 @@ const SECONDS_PER_MINUTE = 60;
 const RADIANS_PER_DEGREE = Math.PI / 180;
 
 export function normalizeAzimuth(degrees: number): number {
-  return ((degrees % AZIMUTH_CYCLE) + AZIMUTH_CYCLE) % AZIMUTH_CYCLE;
+  return wrapInto(degrees, AZIMUTH_CYCLE);
 }
 
 export function degreesPerSecond(rpm: number): number {

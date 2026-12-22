@@ -1,8 +1,8 @@
 import { MeshBasicMaterial } from 'three';
 import type { Mesh } from 'three';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { meshOf, registered } from '@core/scene/meshes';
 import { BAY_TONES } from '../../../theme';
-import { registeredMesh } from '../context';
 import type { PartContext } from '../context';
 import type { Batch } from '../fab/batch';
 import {
@@ -36,7 +36,7 @@ function tiles(context: PartContext): Mesh {
     map: perforatedTileTexture(context),
     toneMapped: false,
   });
-  const floor = registeredMesh(context, geometry, STRUCTURE_GROUP, material);
+  const floor = meshOf(context, geometry, registered(context, STRUCTURE_GROUP, material));
   floor.name = 'bayFloor';
   return floor;
 }

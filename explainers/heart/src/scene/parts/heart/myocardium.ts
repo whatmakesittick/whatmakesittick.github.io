@@ -1,5 +1,6 @@
 import { Color, Group } from 'three';
 import type { BufferGeometry, Mesh, MeshStandardMaterial } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import { CHAMBER_IDS } from '../../../ids';
 import type { ChamberId } from '../../../ids';
@@ -11,7 +12,6 @@ import type { HeartShapes, HeartSide } from '../../geometry/heartShape';
 import { sectionCap } from '../../geometry/sectionCap';
 import { cavityPieces, envelopeHalves } from '../../geometry/wallMesh';
 import type { EnvelopeHalves, Painter } from '../../geometry/wallMesh';
-import { partMesh } from '../context';
 import type { PartContext } from '../context';
 
 export interface WallMotion {
@@ -75,12 +75,12 @@ export class MyocardiumPart {
   private readonly glowColour = new Color(CAP.glow);
 
   constructor(context: PartContext, geometry: WallGeometry) {
-    this.front = partMesh(context, geometry.halves.front, 'wall', FINISHES.epicardium);
-    this.back = partMesh(context, geometry.halves.back, 'wall', FINISHES.epicardium);
+    this.front = finishMesh(context, geometry.halves.front, 'wall', FINISHES.epicardium);
+    this.back = finishMesh(context, geometry.halves.back, 'wall', FINISHES.epicardium);
     geometry.cavities.forEach((cavity, id) => {
-      this.cavities.set(id, partMesh(context, cavity, id, FINISHES.cavity));
+      this.cavities.set(id, finishMesh(context, cavity, id, FINISHES.cavity));
     });
-    this.cap = partMesh(context, geometry.cap, 'wall', FINISHES.cut);
+    this.cap = finishMesh(context, geometry.cap, 'wall', FINISHES.cut);
     this.object.add(this.front, this.back, this.cap, ...this.cavities.values());
     this.setCutaway(false);
   }

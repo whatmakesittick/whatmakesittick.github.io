@@ -10,10 +10,10 @@ import {
 } from 'three';
 import type { Camera } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { THEME } from '../../../theme';
 import { SKY } from '../../constants';
 import { FPV_LIGHT } from '../../lighting';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 
 const VERTEX = /* glsl */ `

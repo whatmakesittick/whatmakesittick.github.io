@@ -1,3 +1,4 @@
+import { wrapInto } from '@core/math';
 import { slowMotionFactor } from '@core/playback';
 import type { BetaIndex, RingId, SiteState } from '../ids';
 import { BETA_INDICES } from '../ids';
@@ -50,12 +51,8 @@ export interface SiteMotion {
   readonly progress: number;
 }
 
-function modulo(value: number, divisor: number): number {
-  return ((value % divisor) + divisor) % divisor;
-}
-
 export function wrapDegrees(degrees: number): number {
-  return modulo(degrees, FULL_TURN_DEG);
+  return wrapInto(degrees, FULL_TURN_DEG);
 }
 
 export function degreesPerSecond(speed: number): number {
@@ -75,7 +72,7 @@ export function nextSiteState(state: SiteState): SiteState {
 }
 
 export function siteState(beta: BetaIndex, rotorDeg: number): SiteState {
-  return STATE_BY_OFFSET[modulo(beta - stepIndex(rotorDeg), ATP_PER_TURN)];
+  return STATE_BY_OFFSET[wrapInto(beta - stepIndex(rotorDeg), ATP_PER_TURN)];
 }
 
 export function siteMotion(beta: BetaIndex, rotorDeg: number): SiteMotion {

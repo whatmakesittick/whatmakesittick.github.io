@@ -1,7 +1,7 @@
 import { createStore } from 'zustand/vanilla';
 import { subscribeWithSelector } from 'zustand/middleware';
 import { isLooping } from './explainer';
-import { clamp } from './math';
+import { clamp, wrapInto } from './math';
 import type {
   ExplainerStore,
   Playback,
@@ -24,10 +24,6 @@ export interface ExplainerStoreOptions<E extends object, P extends Preset> {
   defaults: PlaybackDefaults<Playback & E>;
   extend(set: SetState<Playback & E>, get: GetState<Playback & E>): StoreExtension<E>;
   presetState?(preset: P, state: Playback & E): Partial<E>;
-}
-
-export function wrapPhase(phase: number, cycle: number): number {
-  return ((phase % cycle) + cycle) % cycle;
 }
 
 export function clampPhase(phase: number, cycle: number): number {
@@ -66,7 +62,7 @@ export function createExplainerStore<E extends object, P extends Preset>(
   const { timeline, presets, defaults } = options;
   const looping = isLooping(timeline);
   const place = (phase: number) =>
-    looping ? wrapPhase(phase, timeline.cycle) : clampPhase(phase, timeline.cycle);
+    looping ? wrapInto(phase, timeline.cycle) : clampPhase(phase, timeline.cycle);
   const hasEnded = (phase: number) => !looping && phase >= timeline.cycle;
   const restartIfEnded = (phase: number) => (hasEnded(phase) ? 0 : phase);
   const clampSpeed = (speed: number) => clamp(speed, timeline.speed.min, timeline.speed.max);

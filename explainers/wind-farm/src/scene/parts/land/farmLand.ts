@@ -1,6 +1,7 @@
 import type { Steps } from '@core/scene/pacing';
+import { namedGroup } from '@core/scene/parts';
 import { terrainHeight } from '../../../model/layout';
-import { label, namedGroup } from '../context';
+import { label } from '../context';
 import type { PartContext, Section } from '../context';
 import { FARM_TREE_LIMITS, FARM_TREES, LAND_LABELS, TREE_SHAPE } from './constants';
 import { FARM_FIELDS } from './fieldConstants';

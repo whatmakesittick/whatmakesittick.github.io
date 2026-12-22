@@ -1,4 +1,5 @@
 import type { Object3D } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { ActionPose, AssemblyState } from '../../../ids';
 import { DAMPER_LIFT_MAX, KEYS, PLAYED_KEY, cutX, keyX, mm } from '../../../model';
 import { LOD_DISTANCE } from '../../constants';
@@ -6,7 +7,7 @@ import { CloseLights } from '../../lighting';
 import { playedX } from '../../pose';
 import { neighbourBox, neighbourMask, railCapMask, railStubBox, railStubMask } from '../closeKeep';
 import { CloseLook, isCloseView } from '../closeLook';
-import { label, namedGroup } from '../context';
+import { label } from '../context';
 import type { Frame, PartContext, Section } from '../context';
 import { sectionCap } from '../keyboard/caps';
 import { LazyEase } from '../keyboard/lazyEase';

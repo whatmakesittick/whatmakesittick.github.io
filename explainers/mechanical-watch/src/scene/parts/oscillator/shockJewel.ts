@@ -1,5 +1,6 @@
 import type { BufferGeometry, Object3D } from 'three';
 import { toRadians } from '@core/math';
+import { meshOf, registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { BALANCE_CENTRE } from '../../../model/layout';
 import { ANCHOR_LIFT_MM, BALANCE_COCK, SEGMENTS, SHOCK_SETTING } from '../../constants';
@@ -9,7 +10,7 @@ import { merge } from '../../geometry/merge';
 import type { Vec2 } from '../../geometry/outline';
 import { offsetPolyline, polar } from '../../geometry/outline';
 import { ring } from '../../geometry/solids';
-import { partMesh, registeredMesh } from '../context';
+import { partMesh } from '../context';
 import type { PartContext } from '../context';
 
 const LYRE_SAMPLES = 40;
@@ -55,7 +56,7 @@ function capJewelGeometry(): BufferGeometry {
 export function createShockJewel(context: PartContext, frame: Object3D): Object3D {
   frame.add(
     partMesh(context, settingGeometry(), 'shockJewel', 'brightSteel'),
-    registeredMesh(context, capJewelGeometry(), 'shockJewel', rubyMaterial()),
+    meshOf(context, capJewelGeometry(), registered(context, 'shockJewel', rubyMaterial())),
   );
   return anchorAt(
     frame,

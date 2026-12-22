@@ -8,13 +8,14 @@ import {
 } from 'three';
 import type { BufferGeometry, ColorRepresentation, Texture } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered, meshOf } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { SOIL_IDS } from '../../../ids';
 import type { SoilId } from '../../../ids';
 import { BACKUP } from '../../../model/layout';
 import { SOIL_COLORS, THEME } from '../../../theme';
 import { FINISH } from '../../finishes';
-import { materialOf, meshOf, merged, namedGroup, owned } from '../context';
+import { materialOf, merged, namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { PAINT, at, bar, box, lampBox, rgb, rod } from './geometry';
 import type { Rgb } from './geometry';
@@ -171,7 +172,7 @@ function dashMaterial(map: Texture, color: ColorRepresentation): MeshBasicMateri
 function dischargeMaterials(context: PartContext, map: Texture): Record<SoilId, MeshBasicMaterial> {
   const entries = SOIL_IDS.map((soil) => {
     const color = new Color(SOIL_COLORS[soil]).multiplyScalar(DISCHARGE_GAIN);
-    return [soil, owned(context, 'slurryPipes', dashMaterial(map, color))] as const;
+    return [soil, registered(context, 'slurryPipes', dashMaterial(map, color))] as const;
   });
   return Object.fromEntries(entries) as Record<SoilId, MeshBasicMaterial>;
 }
@@ -201,7 +202,7 @@ export function buildBackup(context: PartContext) {
   }
   const grating = context.tracker.track(gratingTexture());
   const dashMap = context.tracker.track(dashTexture());
-  const feed = owned(context, 'slurryPipes', dashMaterial(dashMap, THEME.feedFlow));
+  const feed = registered(context, 'slurryPipes', dashMaterial(dashMap, THEME.feedFlow));
   const discharge = dischargeMaterials(context, dashMap);
   const dashes = PIPES.map(([x, y], i) => {
     const tube = new CylinderGeometry(

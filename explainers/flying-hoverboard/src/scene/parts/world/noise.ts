@@ -1,3 +1,4 @@
+import { wrapInto } from '@core/math';
 import type { Random } from '@core/random';
 
 const HASH = { x: 127.1, y: 311.7, seed: 74.7, scale: 43758.5453 } as const;
@@ -22,7 +23,7 @@ function fade(t: number): number {
 }
 
 function wrap(index: number, period: number): number {
-  return period > 0 ? ((index % period) + period) % period : index;
+  return period > 0 ? wrapInto(index, period) : index;
 }
 
 function lattice(x: number, y: number, periodX: number, periodY: number, seed: number): number {

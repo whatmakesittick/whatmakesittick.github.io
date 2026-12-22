@@ -18,11 +18,12 @@ import {
 } from 'three';
 import type { BufferGeometry, InstancedMesh, Material } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered, meshOf } from '@core/scene/meshes';
 import type { AssemblyState } from '../../../ids';
 import { CUT, FACE_CHECK_SPOT, PEOPLE_SPOTS, PERSON_POSE_IDS, SHIELD } from '../../../model/layout';
 import type { PersonPose, PersonSpot } from '../../../model/layout';
 import { THEME } from '../../../theme';
-import { instancedOf, meshOf, merged, owned } from '../context';
+import { instancedOf, merged } from '../context';
 import type { PartContext } from '../context';
 import { hash, rgb, rod, shade, slab, tint } from './geometry';
 import { LENGTH, TOP } from './pieces';
@@ -135,7 +136,7 @@ function lampParts(context: PartContext) {
     color: THEME.lampWarm,
     ...additive,
   });
-  const glow = new Sprite(owned(context, UNDIMMED_GROUP, glowMaterial));
+  const glow = new Sprite(registered(context, UNDIMMED_GROUP, glowMaterial));
   const spot = new Sprite(glowMaterial);
   spot.position.z = 0.62;
   const cone = new ConeGeometry(0.6, BEAM_M, 18, 1, true)
@@ -146,7 +147,7 @@ function lampParts(context: PartContext) {
   const beam = meshOf(
     context,
     tint(cone, (p) => shade(warm, (1 - p.z / BEAM_M) ** 1.5)),
-    owned(context, UNDIMMED_GROUP, beamMaterial),
+    registered(context, UNDIMMED_GROUP, beamMaterial),
   );
   beam.rotation.x = 0.3;
   beam.add(spot);

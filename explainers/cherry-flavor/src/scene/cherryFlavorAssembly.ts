@@ -1,9 +1,10 @@
-import { Group, Line, Mesh, Points, Sprite } from 'three';
-import type { Box3, Material, Object3D } from 'three';
+import { Group } from 'three';
+import type { Box3, Object3D } from 'three';
 import { lerp, smoothstep } from '@core/math';
-import { anchorAt, isShown } from '@core/scene/parts';
+import { anchorAt } from '@core/scene/parts';
 import type { Steps } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
+import { compileHidden } from '@core/scene/warmUp';
 import { ANCHOR_IDS, ANCHOR_SCALE, PART_IDS, SCALE_IDS } from '../ids';
 import type { AnchorId, AssemblyState, PartId, RegionId, ScaleId } from '../ids';
 import { ANCHOR_POINTS } from '../model/layout';
@@ -16,18 +17,7 @@ import { buildTongueWorld } from './parts/tongue/tongueWorld';
 import { Veil } from './parts/veil';
 import { regionBox } from './regions';
 
-type Drawable = Mesh | Line | Points | Sprite;
-
 const OUTGOING_GROWTH = 1.08;
-
-function isDrawable(object: Object3D): object is Drawable {
-  return (
-    object instanceof Mesh ||
-    object instanceof Line ||
-    object instanceof Points ||
-    object instanceof Sprite
-  );
-}
 
 function completeLabels(found: ReadonlyMap<PartId, Object3D>): ReadonlyMap<PartId, Object3D> {
   return new Map(
@@ -149,12 +139,7 @@ class CherryFlavorAssembly implements Assembly {
   }
 
   warmUp(compile: (object: Object3D) => void): void {
-    const seen = new Set<Material | Material[]>();
-    this.root.traverse((object) => {
-      if (!isDrawable(object) || isShown(object) || seen.has(object.material)) return;
-      seen.add(object.material);
-      compile(object);
-    });
+    compileHidden(this.root, compile);
   }
 
   dispose(): void {

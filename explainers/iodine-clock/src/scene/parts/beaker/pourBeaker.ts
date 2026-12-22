@@ -1,10 +1,11 @@
 import { CircleGeometry, CylinderGeometry, Matrix4, Vector3 } from 'three';
 import type { Mesh, MeshStandardMaterial, Object3D } from 'three';
 import { smoothstep } from '@core/math';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
 import { POUR_BEAKER, POUR_BEAKER_AREA_CM2 } from '../../../model';
 import { BEAKER_LOOK, DETAIL } from '../../constants';
-import { addMesh, label, namedGroup } from '../context';
+import { addMesh, label } from '../context';
 import type { PartContext, Section } from '../context';
 import { OPAQUE_FRAGMENT, WORLD_POSITION_VERTEX, patchMaterial } from '../patches';
 import { contactShadow } from './bench';

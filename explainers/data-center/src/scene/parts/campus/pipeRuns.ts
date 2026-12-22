@@ -1,12 +1,12 @@
 import { Matrix4, TorusGeometry, Vector3 } from 'three';
 import type { Object3D } from 'three';
 import { FULL_TURN } from '@core/math';
+import { namedGroup } from '@core/scene/parts';
 import type { CoolingId, Point } from '../../../ids';
 import type { BoxSpec } from '../../../model';
 import { AIR_HANDLERS, CHILLER, DRY_COOLERS, DRY_COOLER_ROW_Z } from '../../../model';
 import { ROOF_PIPE_Y as Y, ROOF_Y, WALL_PIPE_X, boxSpan, legsFor } from '../../../model';
 import { CUTAWAY_ROOF_X, SUBJECT_ROW, behind } from '../../../model';
-import { namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { CHILLER_BARREL, CHILLER_DUNNAGE } from './chiller';
 import { INNER_WALL, PAD_TOP_Y } from './constants';

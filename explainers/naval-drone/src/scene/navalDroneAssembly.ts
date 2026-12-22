@@ -1,10 +1,11 @@
-import { Box3, Group, HemisphereLight, Matrix4, Mesh, Points, Sprite } from 'three';
-import type { Material, Object3D } from 'three';
+import { Box3, Group, HemisphereLight, Matrix4 } from 'three';
+import type { Object3D, Mesh } from 'three';
 import type { MaterialLibrary } from '@core/scene/materials';
-import { anchorAt, isShown } from '@core/scene/parts';
+import { anchorAt } from '@core/scene/parts';
 import { runPaced } from '@core/scene/pacing';
 import type { Steps } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
+import { compileHidden } from '@core/scene/warmUp';
 import type { AnchorId, AssemblyState, PartId, RegionId } from '../ids';
 import {
   BACKUP_PANEL_X,
@@ -74,8 +75,6 @@ import type { ShorePart } from './parts/world/shore';
 import { createSky } from './parts/world/sky';
 import { boatRegion, staticRegions } from './regions';
 
-type Drawable = (Mesh | Points | Sprite) & { material: Material };
-
 interface Companion {
   part: CompanionPart;
   wake: WakePart;
@@ -87,11 +86,6 @@ interface Companion {
 const COMPANION_COUNT = 2;
 const HISTORY_STEP = 0.25;
 const HISTORY_STEPS = 60;
-
-function isDrawable(object: Object3D): object is Drawable {
-  const drawable = object instanceof Mesh || object instanceof Points || object instanceof Sprite;
-  return drawable && !Array.isArray((object as Drawable).material);
-}
 
 function* createContext(
   resources: AssemblyResources,
@@ -487,12 +481,7 @@ export class NavalDroneAssembly implements Assembly {
   }
 
   warmUp(compile: (object: Object3D) => void): void {
-    const seen = new Set<Material>();
-    this.root.traverse((object) => {
-      if (!isDrawable(object) || isShown(object) || seen.has(object.material)) return;
-      seen.add(object.material);
-      compile(object);
-    });
+    compileHidden(this.root, compile);
   }
 
   dispose(): void {

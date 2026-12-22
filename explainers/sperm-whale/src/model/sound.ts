@@ -1,3 +1,4 @@
+import { wrapInto } from '@core/math';
 import type { SoundId } from '../ids';
 import { inBuzz } from './chases';
 import { BUZZ_CLICK_GAP_S, USUAL_CLICK_GAP_S } from './physics';
@@ -32,7 +33,7 @@ export function pulseAges(sound: SoundId, clockS: number, lifeS = PULSE_LIFE_S):
   const gap = pulseGapS(sound);
   if (gap === null) return [];
   const count = Math.ceil(lifeS / gap);
-  const newest = ((clockS % gap) + gap) % gap;
+  const newest = wrapInto(clockS, gap);
   return Array.from({ length: count }, (_, k) => newest + k * gap).filter((age) => age < lifeS);
 }
 

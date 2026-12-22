@@ -1,10 +1,11 @@
 import { Group, PlaneGeometry } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { box } from '@core/scene/geometry/box';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { LAUNCH_PAD } from '../../constants';
 import { WORLD_FINISHES } from '../../finishes';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 const QUARTER_TURN = Math.PI / 2;
@@ -46,8 +47,8 @@ export interface PadPart {
 export function createLaunchPad(context: PartContext): PadPart {
   const object = new Group();
   object.add(
-    partMesh(context, plateGeometry(), 'launchPad', WORLD_FINISHES.pad),
-    partMesh(context, borderGeometry(), 'launchPad', WORLD_FINISHES.padMark),
+    finishMesh(context, plateGeometry(), 'launchPad', WORLD_FINISHES.pad),
+    finishMesh(context, borderGeometry(), 'launchPad', WORLD_FINISHES.padMark),
   );
   const { at, size, thickness, labelInset } = LAUNCH_PAD;
   return {

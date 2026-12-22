@@ -1,14 +1,16 @@
 import { Color, Vector3 } from 'three';
 import type { Object3D } from 'three';
-import { toRadians } from '@core/math';
+import { toRadians, wrapInto } from '@core/math';
 import { seededRandom } from '@core/random';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import { createPointMaterial, PointCloud } from '@core/scene/pointCloud';
 import type { AssemblyState, PartId } from '../../ids';
 import { CRANK_Y, ENGINE_GEOMETRY, crownY } from '../../model';
 import { THEME } from '../../theme';
 import { CARB, CYLINDER } from '../constants';
 import type { Vec3 } from '../geometry/builder';
-import { label, namedGroup, registeredMaterial } from './context';
+import { label } from './context';
 import type { PartContext, Section } from './context';
 
 interface StreamSpec {
@@ -125,11 +127,7 @@ function cloudFor(
   count: number,
   size: number,
 ): PointCloud {
-  const material = registeredMaterial(
-    context,
-    part,
-    createPointMaterial(context.textures.dot, size),
-  );
+  const material = registered(context, part, createPointMaterial(context.textures.dot, size));
   const cloud = context.tracker.track(new PointCloud(count, material));
   parent.add(cloud.points);
   return cloud;
@@ -151,7 +149,7 @@ function stream(context: PartContext, parent: Object3D, spec: StreamSpec) {
     const strength = state.crank.flows[spec.reading];
     const turn = state.crank.angle / 360;
     jitter.forEach(([dx, dy, dz, phase], index) => {
-      const share = (((index / spec.count + phase * 0.15 + turn * spec.loopsPerTurn) % 1) + 1) % 1;
+      const share = wrapInto(index / spec.count + phase * 0.15 + turn * spec.loopsPerTurn, 1);
       line.at(share, point);
       cloud.setPoint(
         index,

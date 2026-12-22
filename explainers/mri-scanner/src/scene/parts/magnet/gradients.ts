@@ -1,12 +1,12 @@
 import { AdditiveBlending, Color, Mesh, ShaderMaterial, Vector3 } from 'three';
 import type { BufferGeometry, Group, Material } from 'three';
+import { registered } from '@core/scene/meshes';
 import type { GradientAxisId, PartId } from '../../../ids';
 import { GRADIENT_AXIS_IDS } from '../../../ids';
 import { gradientShell } from '../../../model/layout';
 import { GRADIENT_TONES } from '../../../theme';
 import { rectLoop, roundCorners } from '../../geometry/profile';
 import { sweepProfile } from '../../geometry/sweep';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import { addMeshes, boreGroup, REST_ARC } from './cutaway';
 import { RESIN_FINISHES, RESIN_GLASS_FINISHES } from './looks';

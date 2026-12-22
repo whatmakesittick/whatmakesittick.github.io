@@ -11,8 +11,9 @@ import {
 } from 'three';
 import type { BufferGeometry, Group, MeshStandardMaterial } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
+import { meshOf } from '@core/scene/meshes';
 import { SITE } from '../../../model/layout';
-import { Batch, instancedOf, materialOf, meshOf, merged, namedGroup } from '../context';
+import { Batch, instancedOf, materialOf, merged, namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { Members, tinted, unitBox, unitTube } from '../tower/members';
 import type { Vec } from '../tower/members';

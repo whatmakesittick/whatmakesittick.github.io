@@ -1,6 +1,7 @@
 import { CapsuleGeometry, Group } from 'three';
 import type { BufferGeometry, Material, Mesh, MeshStandardMaterial, Object3D } from 'three';
 import { FULL_TURN, clamp, lerp, smoothstep, toRadians } from '@core/math';
+import { meshOf } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import { anchorAt } from '@core/scene/parts';
 import { ESPRESSO_PART_IDS } from '../../../ids';
@@ -13,7 +14,7 @@ import { cycleShare, effectClock } from '../effects/clock';
 import { HeatHalo, applyHeat } from '../effects/heat';
 import { Grounds } from '../grounds';
 import { Liquid, flowingDown } from '../liquid';
-import { StaticParts, partMaterial, trackedMesh } from '../context';
+import { StaticParts, partMaterial } from '../context';
 import type { Look, MachineBuild, PartContext } from '../context';
 import { EspressoEffects, EspressoShot } from './espressoEffects';
 import { LAMP, PLATED, PORCELAIN, platedMaterial, pressurePuck } from './espressoLooks';
@@ -263,7 +264,7 @@ class EspressoMachine implements MachineBuild {
   }
 
   private moving(part: PartId, geometry: BufferGeometry): Mesh {
-    const mesh = trackedMesh(this.context, geometry, partMaterial(this.context, part, 'steel'));
+    const mesh = meshOf(this.context, geometry, partMaterial(this.context, part, 'steel'));
     this.root.add(mesh);
     return mesh;
   }
@@ -313,7 +314,7 @@ class EspressoMachine implements MachineBuild {
     this.halo = new HeatHalo(this.context, 'espressoBoiler', HEATER_LOOP, HEATER.haloM);
     this.root.add(this.halo.points);
     this.lamp = partMaterial(this.context, 'espressoMachine', LAMP, 'shell');
-    this.root.add(trackedMesh(this.context, rocker(LAMP_Z), this.lamp));
+    this.root.add(meshOf(this.context, rocker(LAMP_Z), this.lamp));
     this.plunger = this.moving('espressoValve', around(PLUNGER, AXES.valve, SMALL));
   }
 

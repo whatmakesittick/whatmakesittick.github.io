@@ -1,6 +1,7 @@
 import { CylinderGeometry, Group } from 'three';
 import type { BufferGeometry, Object3D, Mesh } from 'three';
 import { extrudeProfileAlongX, roundedRectShape } from '@core/scene/geometry/extrude';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { LoadId } from '../../../ids';
 import { GBU12, HELLFIRE_SHAPE, LAUNCHER, PYLON, STORE_GAP } from '../../constants';
@@ -9,7 +10,7 @@ import { airfoilSurface } from '../../geometry/airfoilSurface';
 import type { LoopPoint, Station } from '../../geometry/airfoilSurface';
 import { finRing, turnedSlice } from '../../geometry/turned';
 import { chordLineY, wingSurfaceY } from '../../geometry/wing';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 
 const QUARTER_TURN = Math.PI / 2;
@@ -84,9 +85,9 @@ export function hellfireMeshes(
   group: EmphasisGroup,
 ): Mesh[] {
   return [
-    partMesh(context, geometry.body, group, FINISHES.olive),
-    partMesh(context, geometry.seeker, group, FINISHES.glass),
-    partMesh(context, geometry.fins, group, FINISHES.olive),
+    finishMesh(context, geometry.body, group, FINISHES.olive),
+    finishMesh(context, geometry.seeker, group, FINISHES.glass),
+    finishMesh(context, geometry.fins, group, FINISHES.olive),
   ];
 }
 
@@ -151,7 +152,10 @@ export class WeaponsPart {
 
   constructor(context: PartContext, loop: readonly LoopPoint[]) {
     this.hellfire = createHellfireGeometry(loop);
-    this.object.add(partMesh(context, pylonGeometry(loop), 'pylons', FINISHES.plain), this.stores);
+    this.object.add(
+      finishMesh(context, pylonGeometry(loop), 'pylons', FINISHES.plain),
+      this.stores,
+    );
     this.addBombs(context, loop);
     const rails = this.addLaunchers(context);
     this.launched = rails[0];
@@ -181,10 +185,10 @@ export class WeaponsPart {
       const bomb = new Group();
       bomb.position.set(PYLON.x, storeCentreY(span), side * span);
       bomb.add(
-        partMesh(context, geometry.seeker, 'bombs', FINISHES.glass),
-        partMesh(context, geometry.guidance, 'bombs', FINISHES.seeker),
-        partMesh(context, geometry.body, 'bombs', FINISHES.olive),
-        partMesh(context, geometry.band, 'bombs', FINISHES.band),
+        finishMesh(context, geometry.seeker, 'bombs', FINISHES.glass),
+        finishMesh(context, geometry.guidance, 'bombs', FINISHES.seeker),
+        finishMesh(context, geometry.body, 'bombs', FINISHES.olive),
+        finishMesh(context, geometry.band, 'bombs', FINISHES.band),
       );
       this.bombs.add(bomb);
     }
@@ -196,7 +200,7 @@ export class WeaponsPart {
     const rails: Group[] = [];
     for (const side of SIDES) {
       const centreY = pylonBottom(span) - LAUNCHER.height / 2;
-      const body = partMesh(context, launcher, 'pylons', FINISHES.dark);
+      const body = finishMesh(context, launcher, 'pylons', FINISHES.dark);
       body.position.set(PYLON.x, centreY, side * span);
       this.missiles.add(body);
       for (const offset of [side, -side]) {

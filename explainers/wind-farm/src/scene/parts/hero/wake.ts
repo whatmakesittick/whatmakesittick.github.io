@@ -1,10 +1,12 @@
 import { CylinderGeometry, MeshBasicMaterial } from 'three';
 import type { Mesh, Object3D } from 'three';
 import { clamp } from '@core/math';
+import { registered, meshOf } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, OperatingStateId } from '../../../ids';
 import { ROTOR_DIAMETER_M, ROTOR_RADIUS_M, WAKE_DECAY } from '../../../model/constants';
 import { FINISHES } from '../../finishes';
-import { label, namedGroup, registeredMaterial, registeredMesh } from '../context';
+import { label } from '../context';
 import type { PartContext } from '../context';
 import { HUB } from './constants';
 import { wakeShader } from './wakeShader';
@@ -48,9 +50,13 @@ export function buildHeroWake(context: PartContext, yaw: Object3D): HeroWake {
     material.onBeforeCompile = compile;
     material.customProgramCacheKey = () => PROGRAM_KEY;
     materials.set(opacity, material);
-    return registeredMaterial(context, 'heroWake', material);
+    return registered(context, 'heroWake', material);
   };
-  const mesh: Mesh = registeredMesh(context, unitFrustum(), 'heroWake', materialFor(MAX_OPACITY));
+  const mesh: Mesh = meshOf(
+    context,
+    unitFrustum(),
+    registered(context, 'heroWake', materialFor(MAX_OPACITY)),
+  );
   mesh.frustumCulled = false;
   mesh.name = 'heroWake';
   group.add(mesh);

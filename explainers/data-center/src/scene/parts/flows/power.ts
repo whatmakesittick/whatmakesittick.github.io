@@ -1,5 +1,6 @@
 import type { Group } from 'three';
 import { clamp } from '@core/math';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, CarrierId, JouleReading, PhaseId, Point } from '../../../ids';
 import {
   ENERGY_PATH,
@@ -14,7 +15,6 @@ import {
   pathLength,
 } from '../../../model';
 import { THEME } from '../../../theme';
-import { namedGroup } from '../context';
 import type { EmphasisGroup, OutageSample, PartContext } from '../context';
 import { GENERATOR_FEED, IDLE_DENSITY, PARTICLE_PX } from './constants';
 import { Stream } from './stream';

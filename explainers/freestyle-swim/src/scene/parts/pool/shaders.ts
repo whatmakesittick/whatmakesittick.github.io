@@ -1,7 +1,7 @@
 import { Color, FrontSide, ShaderMaterial, UniformsLib, UniformsUtils } from 'three';
 import type { IUniform, Side } from 'three';
+import { registered } from '@core/scene/meshes';
 import { THEME } from '../../../theme';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 
 const VERTEX = /* glsl */ `

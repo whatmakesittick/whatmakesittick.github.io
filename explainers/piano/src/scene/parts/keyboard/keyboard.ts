@@ -2,12 +2,13 @@ import { BoxGeometry, CylinderGeometry } from 'three';
 import type { InstancedMesh, Object3D } from 'three';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
 import type { MaterialFinish } from '@core/scene/materials';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
 import { KEY, PLAYED_KEY, cutX, keyX, mm } from '../../../model';
 import { FINISHES } from '../../finishes';
 import { hidingMask, neighbourBox, neighbourMask, railCapMask } from '../closeKeep';
 import { CloseLook } from '../closeLook';
-import { label, namedGroup, partMesh } from '../context';
+import { label, partMesh } from '../context';
 import type { PartContext, Section } from '../context';
 import { sectionCap } from './caps';
 import {

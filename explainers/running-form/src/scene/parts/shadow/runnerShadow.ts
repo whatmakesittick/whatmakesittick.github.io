@@ -11,10 +11,10 @@ import {
 } from 'three';
 import type { IUniform } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { ROAD } from '../../../model/layout';
 import { KERB, LAYER } from '../../constants';
 import type { RunnerPose } from '../../runnerPose';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import { atmosphereUniforms } from '../land/atmosphere';
 import { SUN_VECTOR } from '../../sun';

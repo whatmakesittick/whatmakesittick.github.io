@@ -1,5 +1,5 @@
 import type { Object3D } from 'three';
-import { namedGroup } from '../context';
+import { namedGroup } from '@core/scene/parts';
 import type { PartContext } from '../context';
 import { buildDamper } from './detailedDamper';
 import { buildHammer } from './detailedHammer';

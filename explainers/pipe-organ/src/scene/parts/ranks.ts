@@ -1,5 +1,6 @@
 import { BoxGeometry, CylinderGeometry } from 'three';
 import type { BufferGeometry, InstancedMesh, Material, Mesh, Object3D } from 'three';
+import { meshOf } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { STOP_IDS } from '../../ids';
 import type { AssemblyState, PartId, StopId } from '../../ids';
@@ -19,14 +20,7 @@ import {
   woodSlotGeometry,
 } from '../geometry/pipes';
 import { merged } from '../geometry/solids';
-import {
-  commitInstances,
-  instancedOf,
-  materialOf,
-  meshOf,
-  namedGroup,
-  setInstance,
-} from './context';
+import { commitInstances, instancedOf, materialOf, namedGroup, setInstance } from './context';
 import type { PartContext, SceneUnit } from './context';
 import { ALL_PIPES, mouthY, topY } from './pipeTable';
 import type { RankPipe } from './pipeTable';

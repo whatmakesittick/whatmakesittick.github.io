@@ -1,7 +1,8 @@
 import type { Group } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../../ids';
 import { ANCHOR_POINTS, INSET, INSET_CENTRE } from '../../../../model';
-import { label, namedGroup, sceneAnchor } from '../../context';
+import { label, sceneAnchor } from '../../context';
 import type { PartContext } from '../../context';
 import { coldPlateDrawing } from './coldPlate';
 import { heatSinkDrawing } from './heatSink';

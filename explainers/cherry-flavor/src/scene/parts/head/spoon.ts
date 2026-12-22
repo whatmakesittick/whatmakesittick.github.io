@@ -9,6 +9,8 @@ import {
 import type { Object3D, Mesh } from 'three';
 import { FULL_TURN, clamp, smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { AssemblyState, Point } from '../../../ids';
 import { BITE_RADIUS_CM, BITE_SPOT } from '../../../model/layout';
@@ -17,7 +19,7 @@ import { DETAIL } from '../../constants';
 import { scoopGeometry } from '../../geometry/blob';
 import { bitePose, spoonPose } from '../../pose';
 import type { BitePose, SpoonPose } from '../../pose';
-import { addMesh, label, namedGroup, registeredMaterial } from '../context';
+import { addMesh, label } from '../context';
 import type { PartContext } from '../context';
 
 const BOWL_SIZE: Point = [1.2, 0.42, 0.9];
@@ -98,7 +100,7 @@ export class SpoonAndBite {
       this.sparks.push(direction);
       this.phases.push(random() * FULL_TURN);
     }
-    const sparkle = registeredMaterial(
+    const sparkle = registered(
       context,
       'bite',
       createPointMaterial(context.textures.glow, FROST.size, AdditiveBlending),

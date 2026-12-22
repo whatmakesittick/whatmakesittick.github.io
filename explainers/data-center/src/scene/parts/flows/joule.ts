@@ -1,7 +1,8 @@
 import type { Object3D } from 'three';
 import { clamp } from '@core/math';
+import { namedGroup } from '@core/scene/parts';
 import type { JouleReading } from '../../../ids';
-import { label, namedGroup, sceneAnchor } from '../context';
+import { label, sceneAnchor } from '../context';
 import type { PartContext } from '../context';
 import { BEAD, HALO_STOPS, RENDER_ORDER } from './constants';
 import { Cloud, gradientTexture } from './points';

@@ -1,12 +1,12 @@
 import { Color, DoubleSide, Group } from 'three';
 import type { InstancedMesh, MeshBasicMaterial } from 'three';
-import { FULL_TURN, lerp, smoothstep } from '@core/math';
+import { FULL_TURN, lerp, smoothstep, wrapInto } from '@core/math';
 import { seededRandom } from '@core/random';
-import { wrapPhase } from '@core/store';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { MotionReading } from '../../../ids';
 import { TRAIN } from '../../../model';
-import { LINE_GROUP, instancesOf, registeredMaterial } from '../context';
+import { LINE_GROUP, instancesOf } from '../context';
 import type { PartContext } from '../context';
 import { groundQuad, overlayMaterial } from './overlay';
 import { between } from './random';
@@ -48,7 +48,7 @@ export function airStrength(speedMs: number): number {
 }
 
 export function dustBehindNose(phase: number, distance: number): number {
-  return wrapPhase(phase * SPAN + distance, SPAN);
+  return wrapInto(phase * SPAN + distance, SPAN);
 }
 
 function wakeAlpha(behind: number): number {
@@ -84,7 +84,7 @@ export function buildAir(context: PartContext): Air {
   root.name = 'air';
   const points = createPointMaterial(context.textures.dot, AIR.size);
   points.color = new Color(AIR.colour);
-  const material = registeredMaterial(context, LINE_GROUP, points);
+  const material = registered(context, LINE_GROUP, points);
   const dust = new PointCloud(AIR.count, material, 2);
   context.tracker.track(dust);
   const streak = streaks(context);

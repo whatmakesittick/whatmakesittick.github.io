@@ -1,8 +1,9 @@
 import type { Material } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
+import { namedGroup } from '@core/scene/parts';
 import type { PartId } from '../../../ids';
 import { FINISHES } from '../../finishes';
-import { boxMatrix, instancesOf, namedGroup } from '../context';
+import { boxMatrix, instancesOf } from '../context';
 import type { PartContext } from '../context';
 import { patternedMaterial } from './cladding';
 import type { SurfacePattern } from './cladding';

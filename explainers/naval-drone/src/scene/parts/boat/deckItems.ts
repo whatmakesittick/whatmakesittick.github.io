@@ -10,6 +10,7 @@ import {
 } from 'three';
 import type { BufferGeometry, MeshStandardMaterial } from 'three';
 import { toRadians } from '@core/math';
+import { finishMesh } from '@core/scene/meshes';
 import { BOW_CAMERA, DOME, HATCHES, PANEL, STUB, VENT_BOX } from '../../../model/layout';
 import { DECK_ITEMS } from '../../constants';
 import { FINISHES } from '../../finishes';
@@ -18,7 +19,7 @@ import { deckYAt } from '../../geometry/hullLines';
 import { boxAt, lathe, rod } from '../../geometry/solids';
 import { gridSurface, orientFrom, polygonFan } from '../../geometry/surface';
 import type { Vec3 } from '../../geometry/surface';
-import { instanced, mergeParts, partMesh } from '../context';
+import { instanced, mergeParts } from '../context';
 import type { PartContext } from '../context';
 import { PANEL_XS } from './fairing';
 
@@ -77,10 +78,10 @@ function ventBox(context: PartContext): Group {
   );
   const group = new Group();
   group.add(
-    partMesh(context, core, 'hull', FINISHES.pocket),
-    partMesh(context, mergeParts([...posts, ...rims, front]), 'hull', FINISHES.deckPlain),
-    partMesh(context, mergeParts(slats), 'hull', FINISHES.louvre),
-    partMesh(context, cap, 'hull', FINISHES.cap),
+    finishMesh(context, core, 'hull', FINISHES.pocket),
+    finishMesh(context, mergeParts([...posts, ...rims, front]), 'hull', FINISHES.deckPlain),
+    finishMesh(context, mergeParts(slats), 'hull', FINISHES.louvre),
+    finishMesh(context, cap, 'hull', FINISHES.cap),
   );
   return group;
 }
@@ -137,12 +138,12 @@ function stub(context: PartContext): Mesh {
     STUB_SEGMENTS,
   );
   geometry.translate(STUB.x, deckYAt(STUB.x, 0), 0);
-  return partMesh(context, geometry, 'hull', FINISHES.ring);
+  return finishMesh(context, geometry, 'hull', FINISHES.ring);
 }
 
 function domeParts(context: PartContext): { dome: Group; ring: Mesh } {
   const { ringInner, ringDepth, ringRise, segments, capSamples, skirt, window } = DECK_ITEMS.dome;
-  const ring = partMesh(
+  const ring = finishMesh(
     context,
     lathe(
       [
@@ -187,13 +188,13 @@ function domeParts(context: PartContext): { dome: Group; ring: Mesh } {
   };
   const dome = new Group();
   dome.position.set(DOME.x, DOME.base, 0);
-  const windowMesh = partMesh(
+  const windowMesh = finishMesh(
     context,
     patch(DOME.radius * window.lift, window.azimuth, window.from, window.to),
     'cameraDome',
     FINISHES.glass,
   );
-  dome.add(partMesh(context, body, 'cameraDome', FINISHES.dome), windowMesh);
+  dome.add(finishMesh(context, body, 'cameraDome', FINISHES.dome), windowMesh);
   return { dome, ring };
 }
 
@@ -225,8 +226,8 @@ function bowCamera(context: PartContext): Group {
   glass.translate(fore + proud, y, 0);
   const group = new Group();
   group.add(
-    partMesh(context, mergeParts([shell, front]), 'bowCamera', FINISHES.deckPlain),
-    partMesh(context, glass, 'bowCamera', FINISHES.glass),
+    finishMesh(context, mergeParts([shell, front]), 'bowCamera', FINISHES.deckPlain),
+    finishMesh(context, glass, 'bowCamera', FINISHES.glass),
   );
   return group;
 }
@@ -269,8 +270,8 @@ export function buildDeckItems(context: PartContext): DeckItems {
     ventBox(context),
     starlink,
     backup,
-    partMesh(context, panelFeet(starlinkXs), 'starlinkPanels', FINISHES.ring),
-    partMesh(context, panelFeet([backupX]), 'backupPanel', FINISHES.ring),
+    finishMesh(context, panelFeet(starlinkXs), 'starlinkPanels', FINISHES.ring),
+    finishMesh(context, panelFeet([backupX]), 'backupPanel', FINISHES.ring),
     stub(context),
     ring,
     dome,

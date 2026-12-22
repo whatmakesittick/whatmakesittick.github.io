@@ -8,12 +8,13 @@ import {
 } from 'three';
 import type { Group, Material } from 'three';
 import { FULL_TURN } from '@core/math';
+import { namedGroup } from '@core/scene/parts';
 import { REGISTER_IDS } from '../../../ids';
 import type { Point, RegisterId } from '../../../ids';
 import { PLAYED_KEY } from '../../../model';
 import { THEME } from '../../../theme';
 import { FINISHES } from '../../finishes';
-import { namedGroup, registeredMaterial } from '../context';
+import { registeredMaterial } from '../context';
 import type { PartContext } from '../context';
 import { STRING_RADIUS, WINDING } from './constants';
 import { pointAlong, unisonOf } from './layout';

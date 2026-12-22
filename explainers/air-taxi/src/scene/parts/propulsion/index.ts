@@ -1,6 +1,7 @@
 import { Group, Matrix4, Mesh, Object3D, Vector3 } from 'three';
 import type { Material, ShaderMaterial } from 'three';
 import { toRadians } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import type { FlightReading, PartId, Point, Side, StationId, ViewOptions } from '../../../ids';
 import { STATION_IDS } from '../../../ids';
@@ -10,7 +11,6 @@ import type { LinkagePose } from '../../../model/linkage';
 import { DRIVE_ARM, linkagePose } from '../../../model/linkage';
 import { SUN_POSITIONS, sunDirection } from '../../../theme';
 import type { PartContext } from '../context';
-import { owned } from '../context';
 import type { DiscFrame, PropulsionPart } from '../types';
 import { bladeGeometry } from './blade';
 import { BladeSet, fadeBlades } from './blades';
@@ -117,7 +117,7 @@ export function* buildPropulsion(context: PartContext): Steps<PropulsionPart> {
   const stations: Station[] = STATION_IDS.map((id) => {
     const { kind, turn } = STATIONS[id];
     const hand = -turn as Side;
-    const material = owned(
+    const material = registered(
       context,
       'propeller',
       discMaterial(
@@ -172,7 +172,7 @@ export function* buildPropulsion(context: PartContext): Steps<PropulsionPart> {
   const blades: Record<Side, BladeSet> = { 1: bladeSet(1), [-1]: bladeSet(-1) };
   group.add(blades[1].mesh, blades[-1].mesh);
   yield;
-  const cables = owned(context, 'battery', cableMaterial(colors.cable));
+  const cables = registered(context, 'battery', cableMaterial(colors.cable));
   const lines = buildPowerLines(context, cables);
   const packs = buildPacks(context, finishes, cables);
   lines.fixed.visible = false;
