@@ -2,10 +2,10 @@ import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { mountLiveReadouts } from '@core/ui/liveReadouts';
 import { mountRangeWidget } from '@core/ui/rangeWidget';
+import { chapterElement } from '@core/ui/sections';
 import { FAT_RANGE_PERCENT, SERVING_RANGE_C, peakNoseShare } from '../model';
 import { flavorReading } from '../state';
 import type { FlavorStore, FlavorStoreState } from '../state';
-import { chapterOf } from './chapters';
 import { formatCelsius, formatPercent, formatPercentSetting } from './format';
 
 function peakOf(state: FlavorStoreState): number {
@@ -17,7 +17,7 @@ function peakOf(state: FlavorStoreState): number {
 }
 
 export function mountIceCream(root: Document, store: FlavorStore): Disposer {
-  const chapter = chapterOf(root, 'iceCream');
+  const chapter = chapterElement(root, 'iceCream');
   return disposeAll([
     mountRangeWidget(chapter, store, {
       control: 'serving',

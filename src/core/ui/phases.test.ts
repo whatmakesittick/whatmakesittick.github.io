@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import type { Timeline } from '../explainer';
-import { phaseAt, phaseBands, phaseColumns, phaseShortcut, scrubberMax } from './phases';
+import {
+  createPhases,
+  phaseAt,
+  phaseBands,
+  phaseColumns,
+  phaseKey,
+  phaseShortcut,
+  scrubberMax,
+} from './phases';
 
 const phase = (id: string, start: number, end: number) => ({
   id,
@@ -18,6 +26,28 @@ const timeline: Pick<Timeline, 'cycle' | 'phases' | 'step' | 'loop'> = {
 };
 
 describe('phases', () => {
+  it('builds the phases of a timeline from their ids, ranges and tones', () => {
+    const ranges = { rise: { start: 0, end: 3 }, fall: { start: 3, end: 10 } };
+    expect(createPhases(['rise', 'fall'], ranges, { rise: 'red', fall: 'blue' })).toEqual([
+      {
+        id: 'rise',
+        start: 0,
+        end: 3,
+        labelKey: phaseKey('rise'),
+        jumpLabelKey: 'timeline.jump.rise',
+        tone: 'red',
+      },
+      {
+        id: 'fall',
+        start: 3,
+        end: 10,
+        labelKey: 'timeline.phase.fall',
+        jumpLabelKey: 'timeline.jump.fall',
+        tone: 'blue',
+      },
+    ]);
+  });
+
   it('finds the phase a position falls in', () => {
     expect(phaseAt(timeline, 0).id).toBe('a');
     expect(phaseAt(timeline, 199.5).id).toBe('b');

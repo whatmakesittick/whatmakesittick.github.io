@@ -1,8 +1,8 @@
-import type { Phase, Timeline } from '@core/explainer';
+import type { Timeline } from '@core/explainer';
 import { t } from '@core/i18n';
+import { createPhases } from '@core/ui/phases';
 import { PHASE_IDS, PHASE_RANGES, STITCH_CYCLE, degreesPerSecond, phaseAt } from './model';
-import type { PhaseId } from './model';
-import { PHASE_KEYS, describeSpm, formatDegrees, formatSpm, phaseLabel } from './ui/format';
+import { describeSpm, formatDegrees, formatSpm, phaseLabel } from './ui/format';
 import { PHASE_TONES } from './ui/palette';
 
 export const SPM_RANGE = { min: 5, max: 120, default: 20, step: 5 } as const;
@@ -11,22 +11,7 @@ const SCRUBBER_STEP_DEGREES = 1;
 const FINE_STEP_DEGREES = 2;
 const COARSE_STEP_DEGREES = 15;
 
-const JUMP_KEYS: Record<PhaseId, string> = {
-  feed: 'timeline.jump.feed',
-  pierce: 'timeline.jump.pierce',
-  loop: 'timeline.jump.loop',
-  wrap: 'timeline.jump.wrap',
-  set: 'timeline.jump.set',
-};
-
-const STITCH_PHASES: readonly Phase[] = PHASE_IDS.map((id) => ({
-  id,
-  start: PHASE_RANGES[id].start,
-  end: PHASE_RANGES[id].end,
-  labelKey: PHASE_KEYS[id],
-  jumpLabelKey: JUMP_KEYS[id],
-  tone: PHASE_TONES[id],
-}));
+const STITCH_PHASES = createPhases(PHASE_IDS, PHASE_RANGES, PHASE_TONES);
 
 function describeAngle(angle: number): string {
   return t('timeline.value', { angle: formatDegrees(angle), phase: phaseLabel(phaseAt(angle)) });

@@ -4,6 +4,7 @@ import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { mountLiveReadouts } from '@core/ui/liveReadouts';
 import { mountRangeWidget } from '@core/ui/rangeWidget';
+import { chapterElement } from '@core/ui/sections';
 import { BOILER_TEMP_RANGE, GRIND_RANGE, HEATER_POWER_RANGE } from '../state';
 import type { CoffeeStore, CoffeeStoreState } from '../state';
 import { COMPARE_ROW_IDS, COMPARISON } from '../model/compare';
@@ -11,7 +12,6 @@ import type { CompareRowId, CompareValue } from '../model/compare';
 import { dripFlowGps, fullPotSeconds } from '../model/dripPower';
 import { shotAt } from '../model/grind';
 import { mokaGasAt } from '../model/mokaGas';
-import { chapterOf } from './chapters';
 import {
   formatBarTwo,
   formatCelsius,
@@ -47,7 +47,7 @@ function formatCompare({ format, values, digits }: CompareValue): string {
 }
 
 function mountMoka(root: Document, store: CoffeeStore): Disposer {
-  return mountRangeWidget(chapterOf(root, 'moka'), store, {
+  return mountRangeWidget(chapterElement(root, 'moka'), store, {
     control: 'boiler-temp',
     range: BOILER_TEMP_RANGE,
     select: (state) => [state.boilerTempC] as const,
@@ -64,7 +64,7 @@ function mountMoka(root: Document, store: CoffeeStore): Disposer {
 }
 
 function mountDrip(root: Document, store: CoffeeStore): Disposer {
-  return mountRangeWidget(chapterOf(root, 'drip'), store, {
+  return mountRangeWidget(chapterElement(root, 'drip'), store, {
     control: 'heater-power',
     range: HEATER_POWER_RANGE,
     select: (state) => [state.heaterW] as const,
@@ -79,13 +79,13 @@ function mountDrip(root: Document, store: CoffeeStore): Disposer {
 }
 
 function mountEspresso(root: Document, store: CoffeeStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'espresso'), store, {
+  return mountLiveReadouts(chapterElement(root, 'espresso'), store, {
     pathCaption: (state) => t(`chapters.espresso.captions.${state.pathStep ?? NO_PATH_CAPTION}`),
   });
 }
 
 function mountPuck(root: Document, store: CoffeeStore): Disposer {
-  return mountRangeWidget(chapterOf(root, 'puck'), store, {
+  return mountRangeWidget(chapterElement(root, 'puck'), store, {
     control: 'grind',
     range: GRIND_SLIDER,
     select: (state) => [state.grindUm] as const,
@@ -116,7 +116,7 @@ function mountCup(root: Document, store: CoffeeStore): Disposer {
       (state: CoffeeStoreState) => formatCompare(COMPARISON[state.machine][row]),
     ]),
   );
-  return mountLiveReadouts(chapterOf(root, 'cup'), store, rows);
+  return mountLiveReadouts(chapterElement(root, 'cup'), store, rows);
 }
 
 export function mountCoffeeUi(root: Document, store: CoffeeStore): Disposer {

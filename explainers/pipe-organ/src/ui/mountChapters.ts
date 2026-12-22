@@ -4,6 +4,7 @@ import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { mountLiveReadouts } from '@core/ui/liveReadouts';
 import { mountRangeWidget } from '@core/ui/rangeWidget';
+import { chapterElement } from '@core/ui/sections';
 import { PIPE_STOP_IDS } from '../ids';
 import { KEY_DIP_MM, PALLET_TRAVEL_MM, fingerGrams, keyDip, palletOpen } from '../model/note';
 import { NOTE_RANGE, noteHz, pipeSize } from '../model/scale';
@@ -11,7 +12,6 @@ import { attackSeconds, speechAt } from '../model/speech';
 import { mixtureRatios, pipesOfKey, registrationOf } from '../model/stops';
 import { WIND_RANGE, jetSpeed, loadKg, pascals } from '../model/wind';
 import type { PipeOrganStore, PipeOrganStoreState } from '../state';
-import { chapterOf } from './chapters';
 import {
   formatGrams,
   formatHz,
@@ -33,7 +33,7 @@ const NOTE_SLIDER = { ...NOTE_RANGE, step: 1 } as const;
 const OTHER_CAPTION = 'other';
 
 function mountWind(root: Document, store: PipeOrganStore): Disposer {
-  return mountRangeWidget(chapterOf(root, 'wind'), store, {
+  return mountRangeWidget(chapterElement(root, 'wind'), store, {
     control: 'wind-pressure',
     range: WIND_RANGE,
     select: (state) => [state.windMm, state.blower] as const,
@@ -50,7 +50,7 @@ function mountWind(root: Document, store: PipeOrganStore): Disposer {
 }
 
 function mountAction(root: Document, store: PipeOrganStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'action'), store, {
+  return mountLiveReadouts(chapterElement(root, 'action'), store, {
     keyTravel: ({ phase }) => formatMm(keyDip(phase) * KEY_DIP_MM),
     palletGap: ({ phase }) => formatMm(palletOpen(phase) * PALLET_TRAVEL_MM),
     fingerForce: ({ phase }) => formatGrams(fingerGrams(phase)),
@@ -63,7 +63,7 @@ function buildTime(state: PipeOrganStoreState): string {
 }
 
 function mountPipe(root: Document, store: PipeOrganStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'pipe'), store, {
+  return mountLiveReadouts(chapterElement(root, 'pipe'), store, {
     pipeStage: (state) => t(`chapters.pipe.stages.${pipeStage(state)}`),
     buildTime,
     toneShare: (state) => formatPercent(speechAt(state).mouth?.level ?? 0),
@@ -77,7 +77,7 @@ function captionOf({ stops }: PipeOrganStoreState): string {
 }
 
 function mountLength(root: Document, store: PipeOrganStore): Disposer {
-  const chapter = chapterOf(root, 'length');
+  const chapter = chapterElement(root, 'length');
   return disposeAll([
     mountLiveReadouts(chapter, store, { pipeCaption: captionOf }),
     mountRangeWidget(chapter, store, {
@@ -112,7 +112,7 @@ function pitches(state: PipeOrganStoreState): string {
 }
 
 function mountStops(root: Document, store: PipeOrganStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'stops'), store, {
+  return mountLiveReadouts(chapterElement(root, 'stops'), store, {
     stopPipeCount: pipeCount,
     stopPitches: pitches,
     mixtureRanks: ({ note }) => formatRanks(mixtureRatios(note)),

@@ -3,6 +3,7 @@ import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { mountLiveReadouts } from '@core/ui/liveReadouts';
 import { mountRangeWidget } from '@core/ui/rangeWidget';
+import { chapterElement } from '@core/ui/sections';
 import type { FlightReading, MotorsChoice } from '../ids';
 import {
   BATTERY_RANGE_KG,
@@ -18,7 +19,6 @@ import {
 } from '../model';
 import { liveReading } from '../state';
 import type { HoverboardStore, HoverboardStoreState } from '../state';
-import { chapterOf } from './chapters';
 import {
   formatCentimetres,
   formatKgf,
@@ -49,7 +49,7 @@ function groundEffectPercent({ thrustN, groundEffect }: FlightReading): number {
 }
 
 function mountLift(root: Document, store: HoverboardStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'lift'), store, {
+  return mountLiveReadouts(chapterElement(root, 'lift'), store, {
     liftEach: (state) => formatKgf(toKgf(workingMean(flightOf(state)))),
     liftWake: (state) => formatMetresPerSecond(flightOf(state).wakeSpeed),
     liftGround: (state) => formatPercentMore(groundEffectPercent(flightOf(state))),
@@ -57,14 +57,14 @@ function mountLift(root: Document, store: HoverboardStore): Disposer {
 }
 
 function mountBalance(root: Document, store: HoverboardStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'balance'), store, {
+  return mountLiveReadouts(chapterElement(root, 'balance'), store, {
     balanceShift: (state) => formatCentimetres(shiftMetres(flightOf(state))),
     balanceSpread: (state) => formatSpread(spreadKgf(flightOf(state))),
   });
 }
 
 function mountMoving(root: Document, store: HoverboardStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'moving'), store, {
+  return mountLiveReadouts(chapterElement(root, 'moving'), store, {
     movingTilt: (state) => formatTilt(flightOf(state).tilt),
     movingSpeed: (state) => formatKmh(flightOf(state).speed),
     movingDrag: (state) => formatNewtons(dragN(flightOf(state).speed)),
@@ -91,7 +91,7 @@ function unlessTooHeavy(format: ChapterText): ChapterText {
 }
 
 function mountEnergy(root: Document, store: HoverboardStore): Disposer {
-  const chapter = chapterOf(root, 'energy');
+  const chapter = chapterElement(root, 'energy');
   return disposeAll([
     mountRangeWidget(chapter, store, {
       control: BATTERY_CONTROL,
@@ -115,7 +115,7 @@ function mountEnergy(root: Document, store: HoverboardStore): Disposer {
 }
 
 function mountFailure(root: Document, store: HoverboardStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'failure'), store, {
+  return mountLiveReadouts(chapterElement(root, 'failure'), store, {
     failureBusiest: (state) => formatPercent(busiestShare(flightOf(state))),
     failurePower: (state) => formatPower(flightOf(state).powerW),
   });

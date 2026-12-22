@@ -1,11 +1,13 @@
 import type { Choice, ViewToggle } from '@core/explainer';
+import { LABELS_ICON } from '@core/ui/icons';
 import { parseOption } from '@core/ui/parse';
+import { viewToggle } from '@core/ui/viewToggles';
 import { ENDING_IDS, TWIST_OPTION_IDS } from '../ids';
 import type { TwistOptionId, ViewId } from '../ids';
 import { TWIST_SLIDER, fieldTwist, trapOutcome } from '../model/twist';
 import { PRESETS } from '../state';
 import type { FusionStoreState } from '../state';
-import { FIELD_LINES_ICON, LABELS_ICON, MAGNETS_ICON, PARTICLES_ICON, PLASMA_ICON } from './icons';
+import { FIELD_LINES_ICON, MAGNETS_ICON, PARTICLES_ICON, PLASMA_ICON } from './icons';
 
 const UNWOUND = 0;
 
@@ -57,18 +59,7 @@ export const FUSION_CHOICES: readonly Choice<FusionStoreState>[] = [
   },
 ];
 
-function viewToggle(view: ViewId, shortcut: string, icon: string): ViewToggle {
-  return {
-    view,
-    shortcut,
-    nameKey: `controls.views.${view}.name`,
-    shortKey: `controls.views.${view}.short`,
-    hintKey: `controls.views.${view}.hint`,
-    icon,
-  };
-}
-
-export const VIEW_TOGGLES: readonly ViewToggle[] = [
+export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
   viewToggle('magnets', 'M', MAGNETS_ICON),
   viewToggle('plasma', 'P', PLASMA_ICON),
   viewToggle('fieldLines', 'F', FIELD_LINES_ICON),

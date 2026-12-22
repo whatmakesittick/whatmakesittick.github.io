@@ -16,6 +16,10 @@ interface Chapter {
 
 type ExpandableStage = Pick<StageExpansion, 'expanded' | 'onChange'>;
 
+export function chapterElement(root: ParentNode, preset: string): HTMLElement {
+  return requireElement(root, `.chapter[data-preset="${preset}"]`);
+}
+
 function readingLineMargin(stage: HTMLElement, isDesktop: boolean): string {
   const viewportHeight = window.innerHeight;
   const covered = isDesktop ? 0 : stage.getBoundingClientRect().height;

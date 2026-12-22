@@ -1,15 +1,15 @@
 import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { mountLiveReadouts } from '@core/ui/liveReadouts';
+import { chapterElement } from '@core/ui/sections';
 import { clockReading, switchSecondsOf } from '../state';
 import type { ClockStore } from '../state';
-import { chapterOf } from './chapters';
 import { mountClockGraph } from './clockGraph';
 import { formatMillimolar, formatPace, formatSwitch } from './format';
 import { formatIodineNow } from './readouts';
 
 export function mountTippingPoint(root: Document, store: ClockStore): Disposer {
-  const chapter = chapterOf(root, 'tippingPoint');
+  const chapter = chapterElement(root, 'tippingPoint');
   return disposeAll([
     mountClockGraph(chapter, store),
     mountLiveReadouts(chapter, store, {

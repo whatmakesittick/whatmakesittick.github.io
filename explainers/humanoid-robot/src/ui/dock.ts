@@ -1,9 +1,11 @@
 import type { Choice, ViewToggle } from '@core/explainer';
+import { LABELS_ICON } from '@core/ui/icons';
 import { parseOption } from '@core/ui/parse';
+import { viewToggle } from '@core/ui/viewToggles';
 import { FIT_IDS } from '../ids';
 import type { ViewId } from '../ids';
 import type { HumanoidRobotStoreState } from '../state';
-import { CABLES_ICON, FORCES_ICON, LABELS_ICON, SHELL_ICON } from './icons';
+import { CABLES_ICON, FORCES_ICON, SHELL_ICON } from './icons';
 
 export function fitOf(state: HumanoidRobotStoreState): string {
   return state.fit;
@@ -27,18 +29,7 @@ export const ROBOT_CHOICES: readonly Choice<HumanoidRobotStoreState>[] = [
   },
 ];
 
-function viewToggle(view: ViewId, shortcut: string, icon: string): ViewToggle {
-  return {
-    view,
-    shortcut,
-    nameKey: `controls.views.${view}.name`,
-    shortKey: `controls.views.${view}.short`,
-    hintKey: `controls.views.${view}.hint`,
-    icon,
-  };
-}
-
-export const VIEW_TOGGLES: readonly ViewToggle[] = [
+export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
   viewToggle('shell', 'S', SHELL_ICON),
   viewToggle('forces', 'F', FORCES_ICON),
   viewToggle('cables', 'C', CABLES_ICON),

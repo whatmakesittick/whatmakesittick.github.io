@@ -1,5 +1,7 @@
 import type { Choice, ViewToggle } from '@core/explainer';
+import { LABELS_ICON } from '@core/ui/icons';
 import { parseOption } from '@core/ui/parse';
+import { viewToggle } from '@core/ui/viewToggles';
 import { SOIL_IDS } from '../ids';
 import type { ViewId } from '../ids';
 import type { TunnelStoreState } from '../state';
@@ -10,9 +12,6 @@ const FLOW_ICON =
   '<path d="M3 8h16" /><path d="m16 5 3 3-3 3" /><path d="M21 16H5" /><path d="m8 13-3 3 3 3" />';
 const FORCES_ICON =
   '<circle class="icon-fill" cx="12" cy="12" r="2" /><path d="M9 12H3" /><path d="m6 9-3 3 3 3" /><path d="M15 12h6" /><path d="m18 9 3 3-3 3" />';
-const LABELS_ICON =
-  '<path d="M3.5 11.5V4.5a1 1 0 0 1 1-1h7l9 9-8 8Z" /><circle cx="8" cy="8" r="1.6" />';
-
 export function soilOf(state: TunnelStoreState): string {
   return state.soil;
 }
@@ -32,18 +31,7 @@ export const TUNNEL_CHOICES: readonly Choice<TunnelStoreState>[] = [
   },
 ];
 
-function viewToggle(view: ViewId, shortcut: string, icon: string): ViewToggle {
-  return {
-    view,
-    shortcut,
-    nameKey: `controls.views.${view}.name`,
-    shortKey: `controls.views.${view}.short`,
-    hintKey: `controls.views.${view}.hint`,
-    icon,
-  };
-}
-
-export const VIEW_TOGGLES: readonly ViewToggle[] = [
+export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
   viewToggle('ground', 'G', GROUND_ICON),
   viewToggle('flow', 'S', FLOW_ICON),
   viewToggle('forces', 'F', FORCES_ICON),

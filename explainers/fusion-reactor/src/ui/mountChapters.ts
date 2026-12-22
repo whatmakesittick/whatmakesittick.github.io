@@ -1,10 +1,9 @@
 import { t } from '@core/i18n';
-import { requireElement } from '@core/ui/dom';
 import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { mountLiveReadouts } from '@core/ui/liveReadouts';
 import { mountRangeWidget } from '@core/ui/rangeWidget';
-import type { PresetId } from '../ids';
+import { chapterElement } from '@core/ui/sections';
 import { followPair } from '../model/pairPath';
 import { realMillisecondsPerSecond } from '../model/playback';
 import { TEMPERATURE_SLIDER } from '../model/fusionPower';
@@ -13,10 +12,6 @@ import { liveShot, sliderPosition, sliderTemperature } from '../state';
 import type { FusionStore, FusionStoreState } from '../state';
 import { formatLaps, formatOutcome, formatPace, formatTwist } from './format';
 import { currentText, fusionText, temperatureText, twistText } from './readouts';
-
-function chapterElement(root: ParentNode, preset: PresetId): HTMLElement {
-  return requireElement(root, `.chapter[data-preset="${preset}"]`);
-}
 
 function lapsToWall(state: FusionStoreState): string {
   const { outcome, laps } = followPair(liveShot(state).twist);

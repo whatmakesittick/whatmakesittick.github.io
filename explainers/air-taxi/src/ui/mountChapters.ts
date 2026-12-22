@@ -3,12 +3,12 @@ import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { mountLiveReadouts } from '@core/ui/liveReadouts';
 import { mountRangeWidget } from '@core/ui/rangeWidget';
+import { chapterElement } from '@core/ui/sections';
 import { watch } from '@core/ui/subscribe';
 import type { FlightReading } from '../ids';
 import { EARLY_TILT_RANGE, liveReading } from '../state';
 import type { AirTaxiStore, AirTaxiStoreState } from '../state';
 import { THEME } from '../theme';
-import { chapterElement } from './chapters';
 import {
   formatEarlyTilt,
   formatKmh,

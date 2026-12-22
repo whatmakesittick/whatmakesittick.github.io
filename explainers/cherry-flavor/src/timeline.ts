@@ -1,8 +1,8 @@
-import type { Phase, Timeline } from '@core/explainer';
+import type { Timeline } from '@core/explainer';
 import { formatNumber } from '@core/format';
 import { t } from '@core/i18n';
+import { phaseKey, createPhases } from '@core/ui/phases';
 import { PHASE_IDS } from './ids';
-import type { PhaseId } from './ids';
 import { CYCLE_UNITS, PHASE_RANGES, phaseIdAt, secondsAt } from './model/timeMap';
 import { REAL_TIME_SPEED, SPEED_RANGE, nominalRate, speedFactor } from './model/playback';
 import { PHASE_TONES } from './theme';
@@ -11,14 +11,6 @@ import { formatSecondsValue } from './ui/format';
 const SCRUBBER_STEP_UNITS = 1;
 const FINE_STEP_UNITS = 5;
 const COARSE_STEP_UNITS = 50;
-
-export function phaseKey(id: PhaseId): string {
-  return `timeline.phase.${id}`;
-}
-
-function jumpKey(id: PhaseId): string {
-  return `timeline.jump.${id}`;
-}
 
 function factorText(factor: number): string {
   return formatNumber(factor);
@@ -46,14 +38,7 @@ export function describeBitePhase(units: number): string {
   return t('timeline.during', { seconds: formatSecondsValue(seconds), phase });
 }
 
-const BITE_PHASES: readonly Phase[] = PHASE_IDS.map((id) => ({
-  id,
-  start: PHASE_RANGES[id].start,
-  end: PHASE_RANGES[id].end,
-  labelKey: phaseKey(id),
-  jumpLabelKey: jumpKey(id),
-  tone: PHASE_TONES[id],
-}));
+const BITE_PHASES = createPhases(PHASE_IDS, PHASE_RANGES, PHASE_TONES);
 
 export const BITE_TIMELINE: Timeline = {
   cycle: CYCLE_UNITS,

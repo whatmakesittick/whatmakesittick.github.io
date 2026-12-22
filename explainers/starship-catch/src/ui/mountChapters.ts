@@ -2,6 +2,7 @@ import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { mountLiveReadouts } from '@core/ui/liveReadouts';
 import { mountRangeWidget } from '@core/ui/rangeWidget';
+import { chapterElement } from '@core/ui/sections';
 import {
   G,
   boosterDecelAt,
@@ -15,7 +16,6 @@ import {
 } from '../model';
 import { CATCH_MASS_RANGE, liveReading } from '../state';
 import type { StarshipCatchStore } from '../state';
-import { chapterElement } from './chapters';
 import {
   formatGees,
   formatLoadForce,

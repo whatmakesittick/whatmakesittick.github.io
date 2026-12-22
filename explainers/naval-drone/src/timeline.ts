@@ -1,28 +1,15 @@
-import type { Phase, Timeline } from '@core/explainer';
+import type { Timeline } from '@core/explainer';
+import { createPhases } from '@core/ui/phases';
 import { PHASE_IDS } from './ids';
 import { PHASE_RANGES, RUN_SECONDS, SPEED_RANGE, rate } from './model';
-import {
-  JUMP_KEYS,
-  PHASE_KEYS,
-  describePhase,
-  describeSpeed,
-  formatPhase,
-  formatSpeed,
-} from './ui/format';
+import { describePhase, describeSpeed, formatPhase, formatSpeed } from './ui/format';
 import { PHASE_TONES } from './ui/palette';
 
 const SCRUBBER_STEP_SECONDS = 0.1;
 const FINE_STEP_SECONDS = 0.5;
 const COARSE_STEP_SECONDS = 5;
 
-const RUN_PHASES: readonly Phase[] = PHASE_IDS.map((id) => ({
-  id,
-  start: PHASE_RANGES[id].start,
-  end: PHASE_RANGES[id].end,
-  labelKey: PHASE_KEYS[id],
-  jumpLabelKey: JUMP_KEYS[id],
-  tone: PHASE_TONES[id],
-}));
+const RUN_PHASES = createPhases(PHASE_IDS, PHASE_RANGES, PHASE_TONES);
 
 export const NAVAL_DRONE_TIMELINE: Timeline = {
   cycle: RUN_SECONDS,

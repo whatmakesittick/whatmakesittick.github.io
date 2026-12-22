@@ -1,4 +1,5 @@
 import { t } from '@core/i18n';
+import { phaseKey } from '@core/ui/phases';
 import type { ArmsId, ForceReading, GaitReading, LegReading, PaceId } from '../ids';
 import {
   GAIT_DATA,
@@ -8,7 +9,6 @@ import {
   legAnglesAt,
   stepRateEffect,
 } from '../model';
-import { phaseKey } from '../timeline';
 import { formatCentimetersSigned } from './format';
 
 const NO_REACH_CHANGE_CM = 0.05;

@@ -3,11 +3,11 @@ import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { mountLiveReadouts } from '@core/ui/liveReadouts';
 import { mountRangeWidget } from '@core/ui/rangeWidget';
+import { chapterElement } from '@core/ui/sections';
 import { ODORANT_IDS } from '../ids';
 import type { OdorantId } from '../ids';
 import { DROPS_RANGE, cherryMatch, closestSmell, totalDrops } from '../model';
 import type { FlavorStore } from '../state';
-import { chapterOf } from './chapters';
 import { formatCount, formatPercent } from './format';
 
 function mountDropSlider(chapter: HTMLElement, store: FlavorStore, id: OdorantId): Disposer {
@@ -22,7 +22,7 @@ function mountDropSlider(chapter: HTMLElement, store: FlavorStore, id: OdorantId
 }
 
 export function mountDesk(root: Document, store: FlavorStore): Disposer {
-  const chapter = chapterOf(root, 'desk');
+  const chapter = chapterElement(root, 'desk');
   return disposeAll([
     ...ODORANT_IDS.map((id) => mountDropSlider(chapter, store, id)),
     mountLiveReadouts(chapter, store, {

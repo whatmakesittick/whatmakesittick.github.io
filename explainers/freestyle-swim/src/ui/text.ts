@@ -1,9 +1,9 @@
 import { t } from '@core/i18n';
 import { wrapPhase } from '@core/store';
+import { phaseKey } from '@core/ui/phases';
 import type { ArmReading, PaceId, StrokeReading } from '../ids';
 import { CYCLE_UNITS } from '../model';
 import { armGapText } from '../state';
-import { phaseKey } from '../timeline';
 import { formatDegrees, formatMeters } from './format';
 
 export type RollSide = 'right' | 'left';

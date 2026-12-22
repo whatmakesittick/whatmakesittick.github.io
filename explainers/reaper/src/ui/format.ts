@@ -1,14 +1,6 @@
 import { formatFixed, formatNumber, formatSignificant } from '@core/format';
 import { t } from '@core/i18n';
-import { PHASE_IDS } from '../ids';
-import type {
-  ComparisonId,
-  LinkMode,
-  MissileStage,
-  PhaseId,
-  SensorModeId,
-  SensorReading,
-} from '../ids';
+import type { ComparisonId, LinkMode, MissileStage, SensorModeId, SensorReading } from '../ids';
 import {
   COMPARED_FIGURES,
   HOP_EARTH_GIRTHS,
@@ -38,17 +30,6 @@ const UNARMED_KEY = 'controls.loadOptions.clean';
 
 type Values = Record<string, string>;
 
-function phaseKeys(group: string): Readonly<Record<PhaseId, string>> {
-  return Object.fromEntries(PHASE_IDS.map((id) => [id, `timeline.${group}.${id}`])) as Record<
-    PhaseId,
-    string
-  >;
-}
-
-export const PHASE_KEYS = phaseKeys('phase');
-export const JUMP_KEYS = phaseKeys('jump');
-const DURING_KEYS = phaseKeys('during');
-
 function whole(value: number): string {
   return formatFixed(value, WHOLE);
 }
@@ -76,7 +57,10 @@ export function formatPhase(units: number): string {
 }
 
 export function describePhase(units: number): string {
-  return t('timeline.value', { time: formatPhase(units), phase: t(DURING_KEYS[phaseAt(units)]) });
+  return t('timeline.value', {
+    time: formatPhase(units),
+    phase: t(`timeline.during.${phaseAt(units)}`),
+  });
 }
 
 export function formatSpeed(speed: number): string {

@@ -1,17 +1,10 @@
 import { formatFixed, formatNumber } from '@core/format';
 import { t } from '@core/i18n';
+import { phaseKey } from '@core/ui/phases';
 import { secondsPerStitch } from '../model';
 import type { PhaseId, Tension } from '../model';
 
 const TENTHS = 10;
-
-export const PHASE_KEYS: Record<PhaseId, string> = {
-  feed: 'timeline.phase.feed',
-  pierce: 'timeline.phase.pierce',
-  loop: 'timeline.phase.loop',
-  wrap: 'timeline.phase.wrap',
-  set: 'timeline.phase.set',
-};
 
 export const TENSION_KEYS: Record<Tension, string> = {
   loose: 'controls.tensionOptions.loose',
@@ -20,7 +13,7 @@ export const TENSION_KEYS: Record<Tension, string> = {
 };
 
 export function phaseLabel(phase: PhaseId): string {
-  return t(PHASE_KEYS[phase]);
+  return t(phaseKey(phase));
 }
 
 export function formatDegrees(degrees: number): string {

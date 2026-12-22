@@ -3,10 +3,10 @@ import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { mountLiveReadouts } from '@core/ui/liveReadouts';
 import { mountRangeWidget } from '@core/ui/rangeWidget';
+import { chapterElement } from '@core/ui/sections';
 import { KICK_BEATS, PACES, WHAT_IF_RANGE, activeDragN, dragPowerW, paceSpeed } from '../model';
 import { effectiveKick, strokeReading } from '../state';
 import type { SwimStore, SwimStoreState } from '../state';
-import { chapterOf } from './chapters';
 import {
   formatCount,
   formatDegrees,
@@ -36,7 +36,7 @@ const LEG_COUNT = 2;
 const reading = (state: SwimStoreState) => strokeReading(state);
 
 function mountStroke(root: Document, store: SwimStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'stroke'), store, {
+  return mountLiveReadouts(chapterElement(root, 'stroke'), store, {
     strokeSpeed: (state) => formatMetersPerSecondDetailed(reading(state).speedMs),
     strokeRate: (state) => formatPerMinute(PACES[state.pace].strokeRate),
     strokeLength: (state) => formatMeters(PACES[state.pace].strokeLengthM),
@@ -53,7 +53,7 @@ function mountStroke(root: Document, store: SwimStore): Disposer {
 }
 
 function mountCatch(root: Document, store: SwimStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'catch'), store, {
+  return mountLiveReadouts(chapterElement(root, 'catch'), store, {
     catchElbow: (state) => elbowText(reading(state).right),
     catchDepth: (state) => depthText(reading(state).right),
     catchPhase: (state) => phaseText(reading(state).right),
@@ -61,7 +61,7 @@ function mountCatch(root: Document, store: SwimStore): Disposer {
 }
 
 function mountPull(root: Document, store: SwimStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'pull'), store, {
+  return mountLiveReadouts(chapterElement(root, 'pull'), store, {
     pullForce: (state) => formatNewtons(pullingArm(reading(state)).handForceN),
     pullHandSpeed: (state) => formatMetersPerSecond(pullingArm(reading(state)).handSpeedMs),
     pullPhase: (state) => phaseText(pullingArm(reading(state))),
@@ -69,7 +69,7 @@ function mountPull(root: Document, store: SwimStore): Disposer {
 }
 
 function mountRoll(root: Document, store: SwimStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'roll'), store, {
+  return mountLiveReadouts(chapterElement(root, 'roll'), store, {
     rollShoulder: (state) => formatDegrees(Math.abs(reading(state).shoulderRollDeg)),
     rollHip: (state) => formatDegrees(Math.abs(reading(state).hipRollDeg)),
     rollSide: (state) => sideText(reading(state)),
@@ -78,7 +78,7 @@ function mountRoll(root: Document, store: SwimStore): Disposer {
 }
 
 function mountKick(root: Document, store: SwimStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'kick'), store, {
+  return mountLiveReadouts(chapterElement(root, 'kick'), store, {
     kickPattern: (state) => t(`controls.kickOptions.${effectiveKick(state)}`),
     kickBeats: (state) =>
       t('chapters.kick.beatsValue', {
@@ -93,7 +93,7 @@ function whatIfText(state: SwimStoreState, value: (speedMs: number) => string): 
 }
 
 function mountDrag(root: Document, store: SwimStore): Disposer {
-  const chapter = chapterOf(root, 'drag');
+  const chapter = chapterElement(root, 'drag');
   return disposeAll([
     mountRangeWidget(chapter, store, {
       control: 'whatIfSpeed',

@@ -3,10 +3,10 @@ import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { mountLiveReadouts } from '@core/ui/liveReadouts';
 import { mountRangeWidget } from '@core/ui/rangeWidget';
+import { chapterElement } from '@core/ui/sections';
 import { GAIT_DATA, STEP_RATE_RANGE } from '../model';
 import { gaitReading } from '../state';
 import type { RunStore, RunStoreState } from '../state';
-import { chapterOf } from './chapters';
 import {
   formatBodyWeights,
   formatBodyWeightsDetailed,
@@ -42,7 +42,7 @@ const pacingReadouts = (prefix: 'stride' | 'land' | 'lift' | 'pace') => ({
 });
 
 function mountStride(root: Document, store: RunStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'stride'), store, {
+  return mountLiveReadouts(chapterElement(root, 'stride'), store, {
     ...pacingReadouts('stride'),
     strideSpeed: (state) => formatMetersPerSecond(timing(state).speedMs),
     strideSum: (state) =>
@@ -68,7 +68,7 @@ function mountStepRate(chapter: HTMLElement, store: RunStore): Disposer {
 }
 
 function mountTouchdown(root: Document, store: RunStore): Disposer {
-  const chapter = chapterOf(root, 'touchdown');
+  const chapter = chapterElement(root, 'touchdown');
   return disposeAll([
     mountStepRate(chapter, store),
     mountLiveReadouts(chapter, store, {
@@ -83,7 +83,7 @@ function mountTouchdown(root: Document, store: RunStore): Disposer {
 }
 
 function mountSpring(root: Document, store: RunStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'spring'), store, {
+  return mountLiveReadouts(chapterElement(root, 'spring'), store, {
     springForce: (state) => formatBodyWeights(gaitReading(state).force.vertBW),
     springKnee: (state) => formatDegrees(gaitReading(state).right.kneeFlexDeg),
     springPeak: (state) => formatBodyWeightsDetailed(peakVerticalBW(state.pace, state.stepRate)),
@@ -93,7 +93,7 @@ function mountSpring(root: Document, store: RunStore): Disposer {
 }
 
 function mountLiftoff(root: Document, store: RunStore): Disposer {
-  const chapter = chapterOf(root, 'liftoff');
+  const chapter = chapterElement(root, 'liftoff');
   return disposeAll([
     mountStepRate(chapter, store),
     mountLiveReadouts(chapter, store, {
@@ -107,7 +107,7 @@ function mountLiftoff(root: Document, store: RunStore): Disposer {
 }
 
 function mountPosture(root: Document, store: RunStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'posture'), store, {
+  return mountLiveReadouts(chapterElement(root, 'posture'), store, {
     postureLean: (state) => formatDegrees(gaitReading(state).upper.leanDeg),
     postureTwist: (state) => formatDegrees(trunkTwistRange(state.pace, state.arms)),
     postureElbow: (state) => formatDegrees(gaitReading(state).upper.elbowDeg.right),
@@ -117,7 +117,7 @@ function mountPosture(root: Document, store: RunStore): Disposer {
 }
 
 function mountPace(root: Document, store: RunStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'pace'), store, {
+  return mountLiveReadouts(chapterElement(root, 'pace'), store, {
     ...pacingReadouts('pace'),
     paceSpeed: (state) => formatMetersPerSecond(timing(state).speedMs),
     paceKm: (state) => formatPerKilometer(timing(state).speedMs),

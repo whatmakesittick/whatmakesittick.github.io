@@ -1,7 +1,6 @@
 import { formatFixed, formatNumber, formatSignificant } from '@core/format';
 import { t } from '@core/i18n';
-import { PHASE_IDS } from '../ids';
-import type { ComparisonId, GasPortId, PhaseId } from '../ids';
+import type { ComparisonId, GasPortId } from '../ids';
 import {
   AIR_PRESSURE_MPA,
   CYCLE_DISTANCES,
@@ -18,17 +17,6 @@ const TENTHS = 1;
 const PERCENT = 100;
 const DECIMAL_LIMIT = 10;
 const SIGNIFICANT_DIGITS = 2;
-
-function phaseKeys(group: string): Readonly<Record<PhaseId, string>> {
-  return Object.fromEntries(PHASE_IDS.map((id) => [id, `timeline.${group}.${id}`])) as Record<
-    PhaseId,
-    string
-  >;
-}
-
-export const PHASE_KEYS = phaseKeys('phase');
-export const JUMP_KEYS = phaseKeys('jump');
-const DURING_KEYS = phaseKeys('during');
 
 function whole(value: number): string {
   return formatFixed(value, WHOLE);
@@ -51,7 +39,10 @@ export function formatPhase(units: number): string {
 }
 
 export function describePhase(units: number): string {
-  return t('timeline.value', { time: formatPhase(units), phase: t(DURING_KEYS[phaseIdAt(units)]) });
+  return t('timeline.value', {
+    time: formatPhase(units),
+    phase: t(`timeline.during.${phaseIdAt(units)}`),
+  });
 }
 
 function secondsPerShot(speed: number): string {

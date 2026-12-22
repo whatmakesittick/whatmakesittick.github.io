@@ -1,8 +1,8 @@
-import type { Phase, Timeline } from '@core/explainer';
+import type { Timeline } from '@core/explainer';
 import { formatFixed } from '@core/format';
 import { t } from '@core/i18n';
+import { phaseKey, createPhases } from '@core/ui/phases';
 import { PHASE_IDS } from './ids';
-import type { PhaseId } from './ids';
 import {
   CYCLE_UNITS,
   SPEED_RANGE,
@@ -19,14 +19,6 @@ const FINE_STEP_UNITS = 5;
 const COARSE_STEP_UNITS = 50;
 const SECONDS_PER_MINUTE = 60;
 const MINUTE_DIGITS = 1;
-
-export function phaseKey(id: PhaseId): string {
-  return `timeline.phase.${id}`;
-}
-
-function jumpKey(id: PhaseId): string {
-  return `timeline.jump.${id}`;
-}
 
 export function formatSpeed(speed: number): string {
   return t('timeline.speedValue', { factor: formatFactor(speedFactor(speed)) });
@@ -46,14 +38,7 @@ export function describePhase(units: number): string {
   return t('timeline.during', { clock: formatClock(realSeconds(units)), phase });
 }
 
-const WHALE_PHASES: readonly Phase[] = PHASE_IDS.map((id) => ({
-  id,
-  start: PHASE_RANGES[id].start,
-  end: PHASE_RANGES[id].end,
-  labelKey: phaseKey(id),
-  jumpLabelKey: jumpKey(id),
-  tone: PHASE_TONES[id],
-}));
+const WHALE_PHASES = createPhases(PHASE_IDS, PHASE_RANGES, PHASE_TONES);
 
 export const WHALE_TIMELINE: Timeline = {
   cycle: CYCLE_UNITS,

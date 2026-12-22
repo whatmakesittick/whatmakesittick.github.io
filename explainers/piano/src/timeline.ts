@@ -1,6 +1,7 @@
-import type { Phase, Timeline } from '@core/explainer';
+import type { Timeline } from '@core/explainer';
 import { formatNumber } from '@core/format';
 import { t } from '@core/i18n';
+import { createPhases } from '@core/ui/phases';
 import { PHASE_IDS } from './ids';
 import type { PhaseId } from './ids';
 import {
@@ -47,13 +48,7 @@ export function describeSpeed(speed: number): string {
   return t(key, strokeSeconds(speed));
 }
 
-const STROKE_PHASES: readonly Phase[] = PHASE_IDS.map((id) => ({
-  id,
-  ...PHASE_RANGES[id],
-  labelKey: `timeline.phase.${id}`,
-  jumpLabelKey: `timeline.jump.${id}`,
-  tone: PHASE_TONES[id],
-}));
+const STROKE_PHASES = createPhases(PHASE_IDS, PHASE_RANGES, PHASE_TONES);
 
 export const PIANO_TIMELINE: Timeline = {
   cycle: CYCLE_UNITS,

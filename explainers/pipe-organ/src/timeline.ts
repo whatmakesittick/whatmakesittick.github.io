@@ -1,6 +1,7 @@
-import type { Phase, Timeline } from '@core/explainer';
+import type { Timeline } from '@core/explainer';
 import { formatNumber } from '@core/format';
 import { t } from '@core/i18n';
+import { createPhases } from '@core/ui/phases';
 import { PHASE_IDS } from './ids';
 import { CYCLE_UNITS, PHASE_RANGES, phaseAt } from './model/note';
 import { PHASE_TONES } from './theme';
@@ -41,14 +42,7 @@ export function describeSpeed(speed: number): string {
   return t('timeline.speedDescribe', { seconds: formatNumber(loopSeconds(speed)) });
 }
 
-const PHASES: readonly Phase[] = PHASE_IDS.map((id) => ({
-  id,
-  start: PHASE_RANGES[id].start,
-  end: PHASE_RANGES[id].end,
-  labelKey: `timeline.phase.${id}`,
-  jumpLabelKey: `timeline.jump.${id}`,
-  tone: PHASE_TONES[id],
-}));
+const PHASES = createPhases(PHASE_IDS, PHASE_RANGES, PHASE_TONES);
 
 export const PIPE_ORGAN_TIMELINE: Timeline = {
   cycle: CYCLE_UNITS,

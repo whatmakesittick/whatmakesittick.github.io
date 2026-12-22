@@ -11,26 +11,6 @@ const DENSITY_DIGITS = 2;
 const TENTHS = 10;
 const RIG_LIST_STYLE: Intl.ListFormatOptions = { type: 'conjunction', style: 'long' };
 
-export const PHASE_KEYS: Record<PhaseId, string> = {
-  deck: 'timeline.phase.deck',
-  sea: 'timeline.phase.sea',
-  topHole: 'timeline.phase.topHole',
-  overburden: 'timeline.phase.overburden',
-  seal: 'timeline.phase.seal',
-  reservoir: 'timeline.phase.reservoir',
-  bottom: 'timeline.phase.bottom',
-};
-
-export const JUMP_KEYS: Record<PhaseId, string> = {
-  deck: 'timeline.jump.deck',
-  sea: 'timeline.jump.sea',
-  topHole: 'timeline.jump.topHole',
-  overburden: 'timeline.jump.overburden',
-  seal: 'timeline.jump.seal',
-  reservoir: 'timeline.jump.reservoir',
-  bottom: 'timeline.jump.bottom',
-};
-
 const DURING_KEYS: Record<PhaseId, string> = {
   deck: 'timeline.during.deck',
   sea: 'timeline.during.sea',

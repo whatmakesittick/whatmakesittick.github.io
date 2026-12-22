@@ -1,8 +1,7 @@
 import { formatFixed, formatNumber } from '@core/format';
 import { t } from '@core/i18n';
 import { slowMotionFactor } from '@core/playback';
-import { PHASE_IDS } from '../ids';
-import type { ChamberId, ConductionSite, HeartSound, PhaseId, ValveId, ValveState } from '../ids';
+import type { ChamberId, ConductionSite, HeartSound, ValveId, ValveState } from '../ids';
 import type { ValveMoment } from '../model';
 import { REAL_TIME_SPEED, phaseAt } from '../model';
 
@@ -13,17 +12,6 @@ const MILLIVOLT_DIGITS = 2;
 const MILLIVOLT_STEPS = 10 ** MILLIVOLT_DIGITS;
 const LITRE_DIGITS = 1;
 const HEART_SOUNDS: ReadonlySet<string> = new Set<HeartSound>(['s1', 's2']);
-
-function phaseKeys(group: string): Readonly<Record<PhaseId, string>> {
-  return Object.fromEntries(PHASE_IDS.map((id) => [id, `timeline.${group}.${id}`])) as Record<
-    PhaseId,
-    string
-  >;
-}
-
-export const PHASE_KEYS = phaseKeys('phase');
-export const JUMP_KEYS = phaseKeys('jump');
-const DURING_KEYS = phaseKeys('during');
 
 function whole(value: number): string {
   return formatFixed(value, 0);
@@ -38,7 +26,10 @@ export function formatPhase(phase: number): string {
 }
 
 export function describePhase(phase: number): string {
-  return t('timeline.value', { time: formatPhase(phase), phase: t(DURING_KEYS[phaseAt(phase)]) });
+  return t('timeline.value', {
+    time: formatPhase(phase),
+    phase: t(`timeline.during.${phaseAt(phase)}`),
+  });
 }
 
 export function formatSpeed(speed: number): string {

@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ExplainerStore } from '../explainer';
-import { mountSections } from './sections';
+import { chapterElement, mountSections } from './sections';
 
 class FakeIntersectionObserver {
   static latest: FakeIntersectionObserver | undefined;
@@ -81,5 +81,13 @@ describe('reading-line sections beside an expanded stage', () => {
 
     latestObserver().cross(chapter('detail'));
     expect(state.applyPreset).toHaveBeenCalledWith('detail');
+  });
+});
+
+describe('chapter lookup', () => {
+  it('finds a chapter by its preset', () => {
+    document.body.innerHTML = '<section class="chapter" data-preset="detail"></section>';
+    expect(chapterElement(document, 'detail').dataset.preset).toBe('detail');
+    expect(() => chapterElement(document, 'intro')).toThrow('.chapter[data-preset="intro"]');
   });
 });

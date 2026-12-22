@@ -9,16 +9,6 @@ const FINE_FIELD_DIGITS = 2;
 const COARSE_FIELD_DIGITS = 1;
 const FINE_FIELD_BELOW_MM = 1;
 
-export const PHASE_KEYS: Record<PhaseId, string> = {
-  lamp: 'timeline.phase.lamp',
-  condenser: 'timeline.phase.condenser',
-  specimen: 'timeline.phase.specimen',
-  objective: 'timeline.phase.objective',
-  tube: 'timeline.phase.tube',
-  eyepiece: 'timeline.phase.eyepiece',
-  eye: 'timeline.phase.eye',
-};
-
 const DURING_KEYS: Record<PhaseId, string> = {
   lamp: 'timeline.during.lamp',
   condenser: 'timeline.during.condenser',

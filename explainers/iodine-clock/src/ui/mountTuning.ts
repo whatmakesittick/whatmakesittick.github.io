@@ -2,15 +2,15 @@ import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { mountLiveReadouts } from '@core/ui/liveReadouts';
 import { mountRangeWidget } from '@core/ui/rangeWidget';
+import { chapterElement } from '@core/ui/sections';
 import { IODATE_RANGE_MM, TEMPERATURE_RANGE_C } from '../model';
 import { switchSecondsOf } from '../state';
 import type { ClockStore } from '../state';
-import { chapterOf } from './chapters';
 import { mountClockGraph } from './clockGraph';
 import { formatIodateSetting, formatRatio, formatSwitch, formatTemperature } from './format';
 
 export function mountTuning(root: Document, store: ClockStore): Disposer {
-  const chapter = chapterOf(root, 'tuning');
+  const chapter = chapterElement(root, 'tuning');
   return disposeAll([
     mountRangeWidget(chapter, store, {
       control: 'iodate',
