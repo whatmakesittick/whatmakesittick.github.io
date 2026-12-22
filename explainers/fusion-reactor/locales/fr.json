@@ -41,8 +41,8 @@
     "detail": {
       "field": "les aimants sont en marche et la chambre est vide",
       "breakdown": "une bouffée de gaz s’illumine",
-      "twist": "le courant monte et torsade les lignes de champ",
-      "heat": "le plasma chauffe et son centre devient transparent",
+      "twist": "le courant monte et torsade les lignes de champ, tandis que le centre du plasma devient transparent",
+      "heat": "des ondes radio chauffent le plasma pour l’amener à pleine puissance",
       "burn": "le plasma est à pleine puissance et des noyaux fusionnent",
       "end": "le courant redescend et la lumière s’éteint peu à peu",
       "disruption": "le plasma dérape, touche la paroi, puis perd sa chaleur et enfin son courant"
@@ -123,10 +123,12 @@
     "millionDegrees": "{{value}}",
     "megaamperes": "{{value}} MA",
     "megawatts": "{{value}} MW",
+    "kilowatts": "environ {{value}} kW",
     "laps": "{{value}}",
     "pace": "{{value}} ms de la décharge",
     "paceSeconds": "{{value}} s de la décharge",
     "powerValue": "{{out}} MW, pour {{in}} MW de chauffage",
+    "powerValueSmall": "environ {{out}} kW, pour {{in}} MW de chauffage",
     "noPlasma": "pas de plasma",
     "noTwist": "pas de torsade",
     "noFusion": "nulle",
@@ -168,7 +170,10 @@
       "centre": "Centre du plasma de SPARC",
       "centreValue": "environ 200 millions de °C",
       "fuel": "Combustible dans toute la chambre",
-      "fuelValue": "environ 20 mg"
+      "fuelValue": "environ 20 mg",
+      "temperature": "Température au centre, en millions de °C",
+      "full": "SPARC à pleine puissance",
+      "scale": "La quantité de combustible reste la même, quelle que soit la température. Nous avons estimé les puissances à partir des valeurs prévues pour SPARC. En dessous de 100 millions de degrés, ces chiffres restent approximatifs. Les vraies réactions n’émettent aucune lumière visible à l’œil nu : c’est nous qui avons ajouté les éclairs."
     },
     "meeting": {
       "helium": "Noyau d’hélium",
@@ -236,8 +241,10 @@
     "hot": {
       "title": "Plus chaud que le Soleil",
       "p1": "Au centre du Soleil, il fait environ 15,7 millions de degrés, et la fusion s’y fait sans peine. SPARC est conçu pour porter le centre de son plasma à environ 200 millions. Pourquoi une machine doit-elle être tellement plus chaude que le Soleil ?",
-      "p2": "Tous les noyaux ont une charge positive : ils se repoussent donc. Pour que deux d’entre eux s’unissent, ils doivent se percuter assez vite, et plus un gaz est chaud, plus ses particules sont rapides. Le Soleil, lui, se contente de moins de chaleur. Son propre poids comprime son centre, où la pression est environ 10 milliards de fois plus forte qu’au milieu de ce plasma. Aussi serrés, les noyaux se rencontrent bien plus souvent. Et puis, le Soleil a tout son temps. Une machine dispose de bien moins de pression et de bien moins de temps, quelques secondes à peine : c’est par la chaleur qu’elle doit compenser ces deux manques. Dans SPARC, le courant chauffe d’abord le plasma, puis environ 11 mégawatts (MW) d’ondes radio doivent prendre le relais.",
-      "p3": "Vous voici à l’intérieur de la chambre. Au début, des bandes de lumière d’un blanc violacé filent autour de vous. Puis le plasma chauffe, son centre devient transparent et la paroi apparaît derrière. Où est passée la lumière ? Elle venait surtout d’électrons encore attachés à un atome. Quand un tel électron se rapproche du noyau, l’atome émet de la lumière. Au centre, il fait si chaud qu’il ne reste plus un seul atome entier : cette lumière-là n’existe plus. Appuyez sur « Première lueur » pour voir comment tout a commencé, dans une lumière rose qui emplit la chambre.",
+      "p2": "Tous les noyaux ont une charge positive : ils se repoussent donc. Pour que deux d’entre eux s’unissent, ils doivent se percuter assez vite, et plus un gaz est chaud, plus ses particules sont rapides. Le Soleil, lui, se contente de moins de chaleur. Son propre poids comprime son centre, où la pression est environ 10 milliards de fois plus forte qu’au milieu de ce plasma. Aussi serrés, les noyaux se rencontrent bien plus souvent. Et puis, le Soleil a tout son temps. Son combustible est l’hydrogène ordinaire, qui fusionne par une tout autre réaction, beaucoup plus lente que celle de cette machine.",
+      "p2b": "Une machine dispose de bien moins de pression et de bien moins de temps, quelques secondes à peine : c’est par la chaleur qu’elle doit compenser ces deux manques. Dans SPARC, le courant chauffe d’abord le plasma, puis environ 11 mégawatts (MW) d’ondes radio doivent prendre le relais.",
+      "try": "Vous voici à l’intérieur de la chambre : à vous de jouer. Avec le curseur, faites monter la température, de celle du centre du Soleil à celle de SPARC à pleine puissance. Chaque éclair représente un nombre énorme de réactions. À la température du Soleil, elles sont si rares que toute la machine ne fournirait que quelques kilowatts. SPARC est conçu pour atteindre une température environ 13 fois plus élevée, et la puissance serait alors multipliée par plus de dix mille.",
+      "p3": "Dans une vraie décharge, la chaleur met du temps à monter. Au début, des bandes de lumière d’un blanc violacé filent autour de vous. Mais bientôt, longtemps avant que le plasma soit au plus chaud, son centre devient transparent et la paroi apparaît derrière. Où est passée la lumière ? Elle venait surtout d’électrons encore attachés à un atome. Quand un tel électron se rapproche du noyau, l’atome émet de la lumière. Au centre, il fait si chaud qu’il ne reste plus un seul atome entier : cette lumière-là n’existe plus. Appuyez sur « Première lueur » pour voir comment tout a commencé, dans une lumière rose qui emplit la chambre.",
       "p4": "La lumière qui reste dessine les endroits moins chauds : une fine peau autour du plasma et, en haut comme en bas, des traînées brillantes, les <strong>jambes du divertor</strong>, par où les particules sorties du plasma sont conduites jusqu’à la paroi. D’ici, votre regard traverserait donc environ 200 millions de degrés et verrait les tuiles d’en face. Seul un voile pâle, à peine visible, flotterait entre les deux. Les couleurs s’inspirent de vidéos tournées dans des tokamaks plus petits. Quant au moment où le centre deviendra transparent dans SPARC, c’est une supposition de notre part.",
       "p5": "Et combien de combustible avez-vous devant les yeux ? Dans toute la chambre, il n’y en a qu’environ 20 mg, à peu près le poids d’un grain de riz. Pourtant, à pleine puissance, SPARC est conçu pour en tirer environ 140 MW. Le MIT compare 100 MW à ce que consomme une petite ville, mais ici, il s’agirait de chaleur, et pendant une dizaine de secondes seulement. D’où vient toute cette puissance ?"
     },

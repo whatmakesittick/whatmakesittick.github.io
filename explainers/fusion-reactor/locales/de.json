@@ -41,8 +41,8 @@
     "detail": {
       "field": "die Magnete sind an, die Kammer ist leer",
       "breakdown": "ein Hauch Gas leuchtet auf",
-      "twist": "der Strom steigt und verdrillt die Feldlinien",
-      "heat": "das Plasma heizt sich auf, und seine Mitte wird klar",
+      "twist": "der Strom steigt und verdrillt die Feldlinien, und die Mitte des Plasmas wird klar",
+      "heat": "Radiowellen heizen das Plasma weiter auf, bis zur vollen Leistung",
       "burn": "das Plasma ist auf voller Leistung, und Atomkerne verschmelzen",
       "end": "der Strom wird heruntergefahren, und das Leuchten verblasst",
       "disruption": "das Plasma rutscht gegen die Wand und verliert erst seine Wärme, dann seinen Strom"
@@ -123,10 +123,12 @@
     "millionDegrees": "{{value}} Mio. °C",
     "megaamperes": "{{value}} MA",
     "megawatts": "{{value}} MW",
+    "kilowatts": "etwa {{value}} kW",
     "laps": "{{value}} Runden",
     "pace": "{{value}} ms der Entladung",
     "paceSeconds": "{{value}} s der Entladung",
     "powerValue": "{{out}} MW bei {{in}} MW Heizung",
+    "powerValueSmall": "etwa {{out}} kW bei {{in}} MW Heizung",
     "noPlasma": "kein Plasma",
     "noTwist": "nicht verdrillt",
     "noFusion": "keine",
@@ -168,7 +170,10 @@
       "centre": "Mitte des SPARC-Plasmas",
       "centreValue": "etwa 200 Mio. °C",
       "fuel": "Brennstoff in der ganzen Kammer",
-      "fuelValue": "etwa 20 mg"
+      "fuelValue": "etwa 20 mg",
+      "temperature": "Temperatur in der Mitte",
+      "full": "SPARC, volle Leistung",
+      "scale": "Die Brennstoffmenge bleibt bei jeder Temperatur gleich. Die Werte für die Leistung haben wir anhand des SPARC-Entwurfs selbst geschätzt, unter 100 Millionen Grad nur grob. Echte Reaktionen geben kein sichtbares Licht ab. Die Lichtblitze haben wir dazugezeichnet."
     },
     "meeting": {
       "helium": "Heliumkern",
@@ -236,8 +241,10 @@
     "hot": {
       "title": "Heißer als die Sonne",
       "p1": "In der Mitte der Sonne sind es etwa 15,7 Millionen Grad, und die Fusion läuft dort problemlos. In der Mitte des SPARC-Plasmas sollen es etwa 200 Millionen werden. Warum muss es in einer Maschine so viel heißer sein als in der Sonne?",
-      "p2": "Alle Atomkerne sind positiv geladen und stoßen sich deshalb ab. Zwei von ihnen verschmelzen nur, wenn sie schnell genug zusammenprallen, und je heißer ein Gas ist, desto schneller sind seine Teilchen. Die Sonne kommt mit weniger Hitze aus. Ihr eigenes Gewicht presst ihre Mitte zusammen, und der Druck ist dort etwa 10 Milliarden Mal so hoch wie mitten in diesem Plasma. So dicht gepackt treffen Kerne viel öfter aufeinander. Außerdem hat es die Sonne nicht eilig. Eine Maschine hat viel weniger Druck und nur ein paar Sekunden Zeit. Beides muss sie mit Hitze wettmachen. Bei SPARC sorgt der Strom für die erste Wärme, danach sollen Radiowellen mit etwa 11 Megawatt (MW) übernehmen.",
-      "p3": "Sie sind jetzt in der Kammer. Zuerst jagen violett-weiße Lichtbänder um Sie herum. Dann wird das Plasma heißer, seine Mitte wird klar, und dahinter ist die Wand zu sehen. Wo ist das Licht geblieben? Es kam vor allem von Elektronen, die noch zu einem Atom gehörten. Fällt so ein Elektron näher an den Kern, gibt das Atom Licht ab. In der heißen Mitte gibt es keine ganzen Atome mehr, also fehlt dieses Licht. Mit dem Knopf „Erstes Leuchten“ sehen Sie, wie alles anfing: mit rosa Licht überall.",
+      "p2": "Alle Atomkerne sind positiv geladen und stoßen sich deshalb ab. Zwei von ihnen verschmelzen nur, wenn sie schnell genug zusammenprallen, und je heißer ein Gas ist, desto schneller sind seine Teilchen. Die Sonne kommt mit weniger Hitze aus. Ihr eigenes Gewicht presst ihre Mitte zusammen, und der Druck ist dort etwa 10 Milliarden Mal so hoch wie mitten in diesem Plasma. So dicht gepackt treffen Kerne viel öfter aufeinander. Außerdem hat es die Sonne nicht eilig. Bei ihr verschmilzt gewöhnlicher Wasserstoff, und zwar in einer anderen, viel langsameren Reaktion als in dieser Maschine.",
+      "p2b": "In einer Maschine ist der Druck viel geringer, und ihr bleiben nur ein paar Sekunden. Beides muss sie mit Hitze wettmachen. Bei SPARC sorgt der Strom für die erste Wärme, danach sollen Radiowellen mit etwa 11 Megawatt (MW) übernehmen.",
+      "try": "Sie sind jetzt in der Kammer. Probieren Sie selbst aus, was die Hitze ausmacht. Ziehen Sie den Temperaturregler von der Mitte der Sonne bis zur vollen Hitze von SPARC. Jeder Lichtblitz steht für eine riesige Zahl von Reaktionen. Bei der Temperatur der Sonnenmitte sind sie so selten, dass die ganze Maschine nur ein paar Kilowatt liefern würde. SPARC soll etwa 13-mal so heiß werden, und die Leistung wäre dann mehr als zehntausendmal so hoch.",
+      "p3": "In einer echten Entladung steigt die Temperatur erst nach und nach. Am Anfang jagen violett-weiße Lichtbänder um Sie herum. Dann wird die Mitte des Plasmas klar, und dahinter ist die Wand zu sehen. Das passiert früh, lange bevor die volle Hitze erreicht ist. Wo ist das Licht geblieben? Es kam vor allem von Elektronen, die noch zu einem Atom gehörten. Fällt so ein Elektron näher an den Kern, gibt das Atom Licht ab. In der heißen Mitte gibt es keine ganzen Atome mehr, also fehlt dieses Licht. Mit dem Knopf „Erstes Leuchten“ sehen Sie, wie alles anfing: mit rosa Licht überall.",
       "p4": "Das Licht, das bleibt, zeigt die kühleren Stellen: eine dünne Haut um das Plasma und die hellen <strong>Divertorbeine</strong> oben und unten. So heißen die schmalen Ausläufer, in denen Teilchen aus dem Plasma gezielt zur Wand gelenkt werden. Von hier aus würden Sie also mitten durch etwa 200 Millionen Grad hindurchsehen und die Kacheln auf der anderen Seite erkennen. Dazwischen hinge nur ein schwacher, blasser Schleier. Die Farben richten sich nach Videos aus kleineren Tokamaks. Wie früh die Mitte bei SPARC klar wird, ist unsere Vermutung.",
       "p5": "Und durch wie viel Brennstoff sehen Sie da? In der ganzen Kammer sind es nur etwa 20 mg, ungefähr so viel, wie ein Reiskorn wiegt. Trotzdem soll SPARC daraus bei voller Leistung etwa 140 MW holen. Das MIT vergleicht 100 MW mit dem, was eine kleine Stadt verbraucht. Hier wäre es allerdings Wärme, und das nur etwa zehn Sekunden lang. Woher kommt so viel Leistung?"
     },

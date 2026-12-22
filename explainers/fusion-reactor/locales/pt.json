@@ -41,8 +41,8 @@
     "detail": {
       "field": "os ímãs estão ligados e a câmara está vazia",
       "breakdown": "um sopro de gás se acende",
-      "twist": "a corrente sobe e torce as linhas de campo",
-      "heat": "o plasma esquenta e o miolo fica transparente",
+      "twist": "a corrente sobe e torce as linhas de campo, e o miolo do plasma fica transparente",
+      "heat": "ondas de rádio aquecem o plasma rumo à potência máxima",
       "burn": "o plasma está na potência máxima e há núcleos se fundindo",
       "end": "a corrente é reduzida aos poucos e a luz se apaga",
       "disruption": "o plasma escorrega até a parede, perde o calor e, em seguida, a corrente"
@@ -123,10 +123,12 @@
     "millionDegrees": "{{value}}",
     "megaamperes": "{{value}} MA",
     "megawatts": "{{value}} MW",
+    "kilowatts": "cerca de {{value}} kW",
     "laps": "{{value}}",
     "pace": "{{value}} ms do disparo",
     "paceSeconds": "{{value}} s do disparo",
     "powerValue": "{{out}} MW, com {{in}} MW de aquecimento",
+    "powerValueSmall": "cerca de {{out}} kW, com {{in}} MW de aquecimento",
     "noPlasma": "sem plasma",
     "noTwist": "sem torção",
     "noFusion": "nenhuma",
@@ -168,7 +170,10 @@
       "centre": "Centro do plasma do SPARC",
       "centreValue": "cerca de 200 milhões de °C",
       "fuel": "Combustível na câmara inteira",
-      "fuelValue": "cerca de 20 mg"
+      "fuelValue": "cerca de 20 mg",
+      "temperature": "Temperatura no centro, em milhões de °C",
+      "full": "SPARC na potência máxima",
+      "scale": "A quantidade de combustível é a mesma em todas as posições do controle. As potências são uma estimativa nossa, feita a partir do projeto do SPARC. Abaixo de 100 milhões de graus, ela é pouco precisa. As reações de verdade não emitem luz visível, por isso os lampejos foram desenhados por nós."
     },
     "meeting": {
       "helium": "Núcleo de hélio",
@@ -236,8 +241,10 @@
     "hot": {
       "title": "Mais quente que o Sol",
       "p1": "O centro do Sol está a cerca de 15,7 milhões de graus, e lá a fusão acontece sem dificuldade. Já no centro do plasma do SPARC, o projeto prevê cerca de 200 milhões. Por que uma máquina precisa ser tão mais quente que o Sol?",
-      "p2": "Todos os núcleos têm carga positiva e, por isso, se repelem. Dois deles só se juntam se baterem um no outro com velocidade suficiente, e num gás mais quente as partículas andam mais rápido. O Sol se vira com menos calor. O próprio peso dele comprime o centro, e a pressão ali é cerca de 10 bilhões de vezes maior que no meio deste plasma. Tão espremidos, os núcleos se encontram muito mais vezes. E o Sol não tem pressa. Uma máquina tem bem menos pressão e só alguns segundos, e precisa compensar as duas coisas com calor. No SPARC, a corrente começa a aquecer o plasma, e depois cerca de 11 megawatts (MW) de ondas de rádio devem assumir o trabalho.",
-      "p3": "Agora você está dentro da câmara. No começo, faixas de uma luz branca, puxada para o violeta, correm à sua volta. Depois, conforme o plasma esquenta, o miolo fica transparente e dá para ver a parede do outro lado. Para onde foi a luz? Ela vinha principalmente de elétrons que ainda pertenciam a um átomo. Quando um elétron desses cai para mais perto do núcleo, o átomo emite luz. No miolo quente já não há átomos inteiros, e esse tipo de luz some. Aperte Primeira luz para ver como tudo começou, com luz rosa por toda parte.",
+      "p2": "Todos os núcleos têm carga positiva e, por isso, se repelem. Dois deles só se juntam se baterem um no outro com velocidade suficiente, e num gás mais quente as partículas andam mais rápido. O Sol se vira com menos calor. O próprio peso dele comprime o centro, e a pressão ali é cerca de 10 bilhões de vezes maior que no meio deste plasma. Tão espremidos, os núcleos se encontram muito mais vezes. E o Sol não tem pressa. Ele queima hidrogênio comum, em outra reação, muito mais lenta que a desta máquina.",
+      "p2b": "Já uma máquina trabalha com muito menos pressão e tem só alguns segundos. Ela precisa compensar as duas coisas com calor. No SPARC, a corrente começa a aquecer o plasma, e depois cerca de 11 megawatts (MW) de ondas de rádio devem assumir o trabalho.",
+      "try": "Agora você está dentro da câmara e pode testar isso. Arraste o controle deslizante para aumentar a temperatura, do centro do Sol até o SPARC na potência máxima. Cada lampejo representa um número enorme de reações. Na temperatura do Sol, elas são tão raras que a máquina inteira renderia só alguns quilowatts. O SPARC deve ficar cerca de 13 vezes mais quente, e aí a potência seria mais de dez mil vezes maior.",
+      "p3": "Num disparo de verdade, o calor leva um tempo para se acumular. No começo, faixas de uma luz branca, puxada para o violeta, correm à sua volta. Depois, o miolo do plasma fica transparente e dá para ver a parede do outro lado. Isso acontece cedo, muito antes de o plasma chegar à temperatura máxima. Para onde foi a luz? Ela vinha principalmente de elétrons que ainda pertenciam a um átomo. Quando um elétron desses cai para mais perto do núcleo, o átomo emite luz. No miolo quente já não há átomos inteiros, e esse tipo de luz some. Aperte Primeira luz para ver como tudo começou, com luz rosa por toda parte.",
       "p4": "A luz que resta marca os lugares mais frios: uma película fina em volta do plasma e, em cima e embaixo, as brilhantes <strong>pernas do divertor</strong>, caminhos de luz por onde as partículas que saem do plasma são levadas até a parede. Ou seja, daqui você olharia através de cerca de 200 milhões de graus e veria as placas da parede do outro lado. No caminho, haveria só uma névoa pálida, bem tênue. As cores se baseiam em vídeos de tokamaks menores. Quanto tempo o miolo do SPARC levará para ficar transparente é um palpite nosso.",
       "p5": "E quanto combustível há nisso tudo? Na câmara inteira, só cerca de 20 mg, mais ou menos o peso de um grão de arroz. Mesmo assim, na potência máxima, o SPARC foi projetado para tirar dali cerca de 140 MW. O MIT compara 100 MW com o consumo de uma cidade pequena. Aqui, porém, a energia sairia em forma de calor, e só por uns dez segundos. De onde vem tanta potência?"
     },
