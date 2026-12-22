@@ -344,6 +344,8 @@
 }
 
 .eyebrow {
+  overflow-wrap: break-word;
+  hyphens: auto;
   margin: 0 0 10px;
   color: var(--accent);
   font-size: 0.875rem;

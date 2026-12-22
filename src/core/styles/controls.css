@@ -371,7 +371,7 @@
 .segmented button {
   min-width: 0;
   min-height: var(--control-height);
-  padding: 2px 10px;
+  padding: max(2px, 0.15em) 10px;
   border: 0;
   border-radius: var(--radius-small);
   background: transparent;
