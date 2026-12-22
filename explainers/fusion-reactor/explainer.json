@@ -1,0 +1,13 @@
+{
+  "slug": "fusion-reactor",
+  "tags": ["energy", "physics"],
+  "topic": "fusion reactor",
+  "cover": "cover.webp",
+  "entry": "src/index.ts",
+  "chapters": "chapters.html",
+  "locales": ["en", "zh", "es", "uk", "pt", "fr", "de", "ja"],
+  "social": {
+    "image": "social/og-image.png",
+    "alt": "A glowing violet ring of plasma around a tall copper column, between the two parted halves of a fusion machine in a dark hall, beside the title How a fusion reactor holds fuel hotter than the Sun"
+  }
+}
