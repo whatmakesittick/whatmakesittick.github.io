@@ -1,0 +1,263 @@
+{
+  "meta": {
+    "title": "Cómo un reactor de fusión retiene combustible más caliente que el Sol",
+    "eyebrow": "Tokamak SPARC",
+    "tagline": "Sigue un ciclo completo de SPARC, una máquina que todavía se está construyendo, desde la cámara vacía hasta el último resplandor. La pregunta es siempre la misma: ¿qué impide que se escape un combustible tan caliente?",
+    "description": "Mira en 3D cómo funciona un reactor de fusión y cómo los imanes del tokamak SPARC deberían retener combustible a unos 200 millones de grados.",
+    "summary": "Sigue de principio a fin un ciclo previsto del tokamak SPARC: cómo atrapan los imanes el combustible, por qué la trampa tiene fugas si el campo no se retuerce, por qué la zona más caliente es transparente y qué pasa cuando el plasma se sale de su sitio.",
+    "socialAlt": "Un anillo de plasma violeta brilla alrededor de una alta columna de cobre, entre las dos mitades separadas de una máquina de fusión, en una nave a oscuras; al lado, el título «Cómo un reactor de fusión retiene combustible más caliente que el Sol»"
+  },
+  "stage": {
+    "label": "Modelo interactivo de un reactor de fusión",
+    "gauge": "Esta descarga"
+  },
+  "timeline": {
+    "label": "Tiempo de la descarga",
+    "phases": "Ir a una parte de la descarga",
+    "speed": "Velocidad de reproducción",
+    "value": "{{clock}}",
+    "clock": "{{seconds}} s",
+    "before": "{{seconds}} s antes de la primera luz",
+    "during": "{{clock}}, {{phase}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}} veces la velocidad normal de la página",
+    "phase": {
+      "field": "Imanes activos",
+      "breakdown": "Primera luz",
+      "twist": "Más corriente",
+      "heat": "Calentamiento",
+      "burn": "Plena potencia",
+      "end": "Final"
+    },
+    "jump": {
+      "field": "Ir a la cámara vacía",
+      "breakdown": "Ir a la primera luz",
+      "twist": "Ir a la subida de la corriente",
+      "heat": "Ir al calentamiento",
+      "burn": "Ir a la plena potencia",
+      "end": "Ir al final de la descarga"
+    },
+    "detail": {
+      "field": "los imanes están activos y la cámara, vacía",
+      "breakdown": "una bocanada de gas se ilumina",
+      "twist": "la corriente sube y va retorciendo las líneas de campo",
+      "heat": "el plasma se calienta y su centro se vuelve transparente",
+      "burn": "el plasma está a plena potencia y los núcleos se fusionan",
+      "end": "la corriente baja poco a poco y la luz se apaga",
+      "disruption": "el plasma se desplaza hasta la pared y pierde primero el calor y después la corriente"
+    },
+    "moment": {
+      "firstLight": "Primera luz",
+      "currentStarts": "Empieza la corriente",
+      "clearing": "El centro se aclara",
+      "linesWound": "Torsión al máximo",
+      "fullPower": "Plena potencia",
+      "slipStarts": "Empieza a desplazarse",
+      "wallTouch": "Contacto con la pared",
+      "heatLost": "Ya sin calor",
+      "currentLost": "Ya sin corriente"
+    }
+  },
+  "controls": {
+    "label": "Controles del modelo",
+    "twist": "Torsión del campo",
+    "twistOptions": {
+      "off": "Sin torsión",
+      "on": "Con torsión"
+    },
+    "ending": "Final",
+    "endingOptions": {
+      "clean": "Controlado",
+      "disruption": "Disrupción"
+    },
+    "framingOptions": {
+      "closed": "Cerrado",
+      "parted": "Abierto",
+      "inside": "Dentro de la cámara",
+      "section": "En corte",
+      "meeting": "Junto a la colisión"
+    },
+    "groups": {
+      "framing": "Punto de vista",
+      "moment": "Ir a un momento",
+      "ending": "Cómo termina la descarga"
+    },
+    "views": {
+      "magnets": {
+        "name": "Imanes",
+        "short": "Imanes",
+        "hint": "Mostrar los imanes y el resto de la máquina (M)"
+      },
+      "plasma": {
+        "name": "Plasma",
+        "short": "Plasma",
+        "hint": "Mostrar el brillo del plasma (P)"
+      },
+      "fieldLines": {
+        "name": "Líneas de campo",
+        "short": "Líneas",
+        "hint": "Mostrar las líneas del campo magnético (F)"
+      },
+      "particles": {
+        "name": "Partículas",
+        "short": "Partículas",
+        "hint": "Mostrar partículas sueltas, dibujadas mucho más grandes de lo que son (C)"
+      },
+      "labels": {
+        "name": "Etiquetas",
+        "short": "Etiquetas",
+        "hint": "Mostrar los nombres de las piezas (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Desde la primera luz",
+    "temperature": "Centro del plasma",
+    "current": "Corriente del plasma",
+    "twistLaps": "Largo de una torsión",
+    "power": "Potencia de fusión"
+  },
+  "units": {
+    "seconds": "{{value}} s",
+    "millionDegrees": "{{value}} millones de °C",
+    "megaamperes": "{{value}} MA",
+    "megawatts": "{{value}} MW",
+    "laps": "{{value}} vueltas",
+    "pace": "{{value}} ms de la descarga",
+    "paceSeconds": "{{value}} s de la descarga",
+    "powerValue": "{{out}} MW, con {{in}} MW de calentamiento",
+    "noPlasma": "sin plasma",
+    "noTwist": "sin torsión",
+    "noFusion": "ninguna",
+    "keepsGoing": "sigue dando vueltas",
+    "outcome": {
+      "lost": "la pareja choca con la pared",
+      "held": "la pareja sigue en la trampa",
+      "kink": "el anillo entero se deforma"
+    }
+  },
+  "chapters": {
+    "trap": {
+      "magnets": "Imanes en D",
+      "magnetsValue": "18, de 4,3 m de alto cada uno",
+      "field": "Campo magnético en el plasma",
+      "fieldValue": "12,2 T",
+      "gap": "Del plasma al imán",
+      "gapValue": "unos 20 cm en el punto más cercano"
+    },
+    "leak": {
+      "twist": "Largo de una torsión",
+      "less": "Líneas rectas",
+      "more": "Muy retorcidas",
+      "outcome": "Qué ocurre",
+      "laps": "Hasta dónde llega la pareja",
+      "scale": "Ninguna cámara podría fotografiar las líneas de campo ni las partículas sueltas, así que aquí y en los capítulos siguientes están dibujadas. En este capítulo, las dos espirales son muchísimo más grandes que las reales: un ion de verdad gira a una distancia de solo 1 a 3 mm de su línea, y un electrón, mucho más cerca todavía. La pareja también va enormemente ralentizada. Con ese ritmo, no debería subir y bajar tan deprisa, y un electrón real daría la vuelta mucho más rápido que el ion. La torsión que hace falta para retener a la pareja es un valor propio del modelo."
+    },
+    "current": {
+      "now": "Corriente del plasma",
+      "twist": "Largo de una torsión",
+      "solenoid": "Solenoide central",
+      "solenoidValue": "seis bobinas, unos 3,8 m de alto"
+    },
+    "hot": {
+      "sun": "Centro del Sol",
+      "sunValue": "unos 15,7 millones de °C",
+      "average": "Media del plasma de SPARC",
+      "averageValue": "unos 85 millones de °C",
+      "centre": "Centro del plasma de SPARC",
+      "centreValue": "unos 200 millones de °C",
+      "fuel": "Combustible en toda la cámara",
+      "fuelValue": "unos 20 mg"
+    },
+    "meeting": {
+      "helium": "Núcleo de helio",
+      "heliumValue": "20 % de la energía, se queda dentro",
+      "neutron": "Neutrón",
+      "neutronValue": "80 % de la energía, sale disparado",
+      "power": "Potencia de fusión ahora"
+    },
+    "slip": {
+      "pace": "Un segundo en pantalla son",
+      "jet": "JET, el mejor tokamak hasta ahora",
+      "jetValue": "67 % del calentamiento (1997)",
+      "nif": "NIF, con láseres",
+      "nifValue": "más del 100 % de la energía láser (2022)",
+      "goal": "Objetivo de SPARC",
+      "goalValue": "más del 200 % del calentamiento",
+      "counts": "El resultado del NIF solo cuenta la energía láser que llegó al blanco."
+    }
+  },
+  "parts": {
+    "magnets": "imanes en D (18)",
+    "solenoid": "solenoide central",
+    "ringCoils": "bobinas circulares",
+    "vessel": "vasija de vacío",
+    "wall": "pared de tungsteno",
+    "legs": "patas del divertor",
+    "plasma": "plasma",
+    "ports": "puertos de acceso",
+    "cryostat": "criostato",
+    "fieldLine": "línea de campo",
+    "ion": "ion",
+    "electron": "electrón",
+    "helium": "núcleo de helio",
+    "neutron": "neutrón"
+  },
+  "sections": {
+    "trap": {
+      "title": "El combustible que ninguna pared puede contener",
+      "p1": "Las dos mitades de una máquina se separan y entre ellas se enciende un anillo de gas. Ese gas es combustible para la fusión, que consiste en unir los núcleos de dos átomos pequeños para formar uno mayor. Al unirse liberan muchísima energía, pero solo se unen si el combustible está extremadamente caliente. En lo más profundo de ese gas brillante deberían alcanzarse unos 200 millones de grados. Cualquier sólido se convertiría en gas mucho antes. Entonces, ¿dónde se guarda algo así?",
+      "p2": "El propio calor echa una mano. Un átomo tiene un núcleo y, a su alrededor, <strong>electrones</strong>. En un gas tan caliente, los átomos se deshacen y los electrones quedan sueltos. Lo que queda de cada átomo se llama <strong>ion</strong>. Los iones tienen carga eléctrica positiva; los electrones, negativa. Un gas de cargas sueltas como este se llama <strong>plasma</strong>, y sí se puede sujetar con imanes, porque un campo magnético desvía cualquier partícula con carga que se mueva por él.",
+      "p3": "Los campos magnéticos suelen dibujarse con <strong>líneas de campo</strong>, que indican hacia dónde apuntaría una brújula. A una partícula con carga le cuesta mucho cruzarlas. Lo que hace es girar alrededor de una línea y deslizarse por ella, un poco como una cuenta ensartada en un alambre. Pero un alambre recto tiene dos extremos, y la cuenta acabaría saliéndose. Por eso los 18 <strong>imanes en D</strong>, llamados así por su forma, curvan las líneas hasta cerrarlas en un anillo. Y un anillo no tiene extremos.",
+      "p4": "Estos imanes están diseñados para crear en el plasma un campo de 12,2 teslas (T), unas ocho veces más intenso que el de una resonancia magnética de hospital de 1,5 T. Para eso hace falta una corriente enorme, y solo pueden transportarla si están muy fríos: están pensados para trabajar a −265 °C, una temperatura más baja que la de Plutón. Así que lo más caliente y lo más frío de esta máquina están separados por solo unos 80 cm.",
+      "p5": "Una trampa en forma de anillo como esta se llama tokamak. La que ves es SPARC, que Commonwealth Fusion Systems está construyendo en Massachusetts. Todavía no ha funcionado nunca; la empresa prevé ponerlo en marcha en 2027. Por eso esta página sigue un ciclo de funcionamiento previsto, basado en el diseño publicado. Los físicos lo llaman descarga, y dura alrededor de medio minuto.",
+      "p6": "Un tokamak de verdad nunca está abierto mientras funciona. Este lo abrimos para que puedas mirar dentro, y la persona que hay al lado solo está ahí para que te hagas una idea del tamaño. Para abrirlo escondemos el <strong>criostato</strong>, el gran termo de acero que conserva el frío, y cortamos las enormes <strong>bobinas circulares</strong> que rodean la máquina. La vista en corte va más allá y quita una mitad entera. Entonces ves desde arriba el anillo al descubierto, que asoma en curva de la mitad que queda.",
+      "p7": "Un anillo sin extremos parece la trampa perfecta. Pero si no hubiera nada más, el plasma se escaparía casi al instante."
+    },
+    "leak": {
+      "title": "La trampa tiene fugas",
+      "p1": "Si una línea de campo no tiene extremos, ¿cómo puede escaparse algo? Aquí la cámara es de cristal transparente, y un ion y un electrón recorren el anillo en sentidos opuestos. Los dos giran alrededor de su <strong>línea de campo</strong>, como es debido. Sin embargo, el ion va subiendo poco a poco y el electrón va bajando. Después los dos se desvían hacia fuera y, antes de completar la segunda vuelta, ya han chocado con la <strong>pared</strong>.",
+      "p2": "El problema empieza en la forma. Los imanes se apiñan en el hueco central del anillo y se separan por fuera, así que el campo es más intenso cerca del hueco. Un campo intenso curva más la trayectoria de una partícula que uno débil. Por eso cada círculo sale un poco más apretado por un lado y nunca llega a cerrarse del todo. Con cada giro, la partícula acaba un poco más arriba o un poco más abajo. Como los iones y los electrones giran en sentidos opuestos, también se desplazan en sentidos opuestos: los iones suben y los electrones bajan.",
+      "p3": "Ahora sobra carga positiva arriba y carga negativa abajo. Entre las dos aparece un campo eléctrico que empuja a todas las partículas. Y dentro de un campo magnético, un empujón así tiene un efecto curioso: la partícula no se va en la dirección en que la empujan, sino en ángulo recto. Aquí eso significa hacia fuera, tanto para los iones como para los electrones. Según nuestra estimación, un simple anillo del tamaño de SPARC perdería el plasma en cosa de una milésima de segundo.",
+      "p4": "La solución es retorcer las líneas de campo, como las hebras de una cuerda cuyos extremos se unen para formar un anillo. Así, cada línea pasa por la parte alta del plasma y también por la baja. La carga que sobra arriba puede circular por la línea hasta la carga opuesta de abajo, y las dos se anulan. El empujón hacia fuera desaparece.",
+      "p5": "Retuerce las líneas con el control deslizante y fíjate en la pareja. SPARC está diseñado para que una línea cercana al borde del plasma complete una torsión cada 3,4 vueltas al anillo, aproximadamente. Con eso basta para que la pareja se quede dentro. Pero también puedes pasarte. Si una línea completa una torsión en una sola vuelta, el anillo de plasma entero se inclina, se deforma y choca con la pared.",
+      "p6": "Está claro que la trampa necesita torsión, pero los 18 imanes no pueden crearla: su campo da la vuelta al anillo sin enroscarse. Entonces, ¿qué es lo que retuerce las líneas?"
+    },
+    "current": {
+      "title": "El plasma se sujeta a sí mismo",
+      "p1": "¿Qué puede retorcer una línea de campo dentro de un anillo que nada puede tocar? El propio plasma, si lo recorre una corriente eléctrica intensa.",
+      "p2": "Un plasma está lleno de cargas sueltas, así que conduce la electricidad, como un metal. Pero no se le puede enchufar un cable. La corriente hay que impulsarla a distancia, y de eso se encarga el <strong>solenoide central</strong>, una pila de seis bobinas situada en el hueco del anillo. Durante la descarga, la corriente de esas bobinas va cambiando de forma continua, y con ella cambia su campo magnético. Y un campo magnético que cambia pone en marcha una corriente en cualquier conductor que lo rodee. Es lo mismo que aprovecha un transformador para pasar energía de una bobina a otra. Aquí, el anillo de plasma hace de segunda bobina.",
+      "p3": "La nueva corriente recorre el anillo y, como toda corriente, crea su propio campo magnético, que la rodea. Súmalo al campo de los imanes en D y cada línea recorre ahora el anillo y, a la vez, se enrosca alrededor del plasma. Sigue una línea mientras sube la corriente. Cuanto más intensa es la corriente, más se retuerce la línea y menos vueltas necesita para una torsión completa. Al final le bastan unas 3,4.",
+      "p4": "En SPARC está previsto que la corriente llegue a 8,7 millones de amperios (MA) en unos nueve segundos. Y toda esa corriente tendrá que circular por casi nada. Compara un metro cúbico de este plasma con uno de aire normal: en el plasma hay unas 90 000 veces menos partículas de combustible que moléculas en el aire.",
+      "p5": "Hay un inconveniente. El solenoide solo impulsa la corriente mientras su campo sigue cambiando, y no puede cambiar eternamente. Cuando las bobinas llegan a su límite, la descarga tiene que terminar. Por eso está previsto que SPARC funcione por descargas: unos nueve segundos para subir la corriente, diez para mantenerla y unos doce para volver a bajarla.",
+      "p6": "Así que el plasma está sujeto, al menos durante un rato. La corriente, además, lo calienta, aunque ni de lejos lo suficiente. ¿Cuánto calor hace falta?"
+    },
+    "hot": {
+      "title": "Más caliente que el Sol",
+      "p1": "El centro del Sol está a unos 15,7 millones de grados, y allí la fusión funciona sin problemas. El del plasma de SPARC debería llegar, según el diseño, a unos 200 millones. ¿Por qué una máquina tiene que estar tantísimo más caliente que el Sol?",
+      "p2": "Todos los núcleos tienen carga positiva, así que se repelen. Dos de ellos solo se unen si chocan a suficiente velocidad, y cuanto más caliente está un gas, más rápido se mueven sus partículas. El Sol puede arreglárselas con menos calor. Su propio peso le comprime el centro, y allí la presión es unos 10 000 millones de veces mayor que en medio de este plasma. Tan apretados, los núcleos se encuentran mucho más a menudo. Además, el Sol no tiene ninguna prisa. Una máquina cuenta con mucha menos presión y con unos pocos segundos, y tiene que compensar las dos cosas con calor. En SPARC, la corriente dará al plasma el primer calor, y después deberían tomar el relevo unos 11 megavatios (MW) de ondas de radio.",
+      "p3": "Ahora estás dentro de la cámara. Al principio, a tu alrededor pasan a toda velocidad franjas de luz blanca con un tono violeta. Luego, a medida que el plasma se calienta, su centro se aclara y deja ver la pared del fondo. ¿Adónde ha ido la luz? Venía sobre todo de electrones que aún pertenecían a un átomo. Cuando uno de esos electrones cae más cerca del núcleo, el átomo emite luz. En el centro hace tanto calor que ya no quedan átomos enteros, y por eso falta ese tipo de luz. Pulsa «Primera luz» para ver cómo empezó todo, con luz rosa por todas partes.",
+      "p4": "La luz que queda señala las zonas menos calientes: una piel fina alrededor del plasma y, arriba y abajo, unas franjas brillantes, las <strong>patas del divertor</strong>, por las que las partículas que salen del plasma llegan hasta la pared. Así que, desde aquí, mirarías a través de unos 200 millones de grados y verías las losetas del otro lado. En medio solo flotaría una neblina pálida y tenue. Los colores están tomados de vídeos de tokamaks más pequeños. Cuánto tardará en aclararse el centro en SPARC es una suposición nuestra.",
+      "p5": "¿Y cuánto combustible tienes delante? En toda la cámara hay solo unos 20 mg, aproximadamente lo que pesa un grano de arroz. Aun así, SPARC está diseñado para sacarle unos 140 MW a plena potencia. El MIT compara 100 MW con lo que consume una ciudad pequeña, aunque aquí saldrían en forma de calor y solo durante unos diez segundos. ¿De dónde sale tanta potencia?"
+    },
+    "meeting": {
+      "title": "Dos núcleos se encuentran",
+      "p1": "Sale de núcleos que se encuentran y se unen. Pero ¿cómo puede bastar tan poco combustible? ¿Y cómo se escapa la energía de una trampa hecha para que no salga nada? Una sola colisión responde a las dos preguntas.",
+      "p2": "El combustible es una mezcla de dos tipos pesados de hidrógeno: el deuterio y el tritio, que es radiactivo. Mostramos las parejas de una en una y millones de veces más despacio. Llega volando un núcleo de cada tipo y se encuentran en medio del plasma. Se fusionan en uno solo, y al instante ese nuevo núcleo se rompe en dos fragmentos distintos: un <strong>núcleo de helio</strong> y un <strong>neutrón</strong>. Juntos, los fragmentos pesan algo menos que los dos núcleos de partida. La masa que falta se ha convertido en energía, y los fragmentos salen despedidos a una velocidad enorme. A igualdad de peso, la fusión da casi cuatro millones de veces más energía que quemar carbón, petróleo o gas.",
+      "p3": "Aquí se separan sus caminos. El núcleo de helio tiene carga, así que el campo lo atrapa. Avanza en espiral por una línea de campo, choca con otras partículas y les va cediendo su energía. El neutrón no tiene carga, y ningún imán puede retenerlo. Sale en línea recta, atraviesa la pared, se adentra en la máquina que rodea al plasma y se lleva consigo el 80 % de la energía.",
+      "p4": "El 20 % que se queda dentro también es útil. SPARC está diseñado para que, a plena potencia, se produzcan cada segundo unos 50 trillones de reacciones como esta: un 5 seguido de 19 ceros. Según nuestras cuentas, su helio calentaría entonces el plasma con unos 28 MW, más del doble de lo que aportan las ondas de radio. En ese punto, el plasma se mantendría caliente casi por sí solo. Eso sí, la potencia no es del todo estable: se espera que, cerca de una vez por segundo, baje alrededor de un 10 % y se recupere.",
+      "p5": "SPARC no producirá electricidad. Es un experimento, y su misión es demostrar que la fusión en un tokamak puede dar más potencia de la que recibe el plasma para calentarse. Una central eléctrica tendría que atrapar los neutrones en una capa gruesa alrededor de la cámara y convertir su calor en electricidad.",
+      "p6": "Todo esto solo funciona mientras el plasma no se mueva de su sitio. ¿Y si se sale de ahí a plena potencia?"
+    },
+    "slip": {
+      "title": "Cuando el plasma se sale de su sitio",
+      "p1": "¿Qué puede sacar al plasma de su sitio? Para empezar, su forma. Es más o menos el doble de alto que de ancho, y así tiende a irse hacia arriba o hacia abajo, de modo que unas bobinas tienen que devolverlo a su lugar una y otra vez. Una descarga también puede fallar porque el plasma se vuelve demasiado denso, o porque se cuelan átomos pesados que le roban calor y lo emiten en forma de radiación. Cuando la trampa falla de golpe, se habla de disrupción. Los ingenieros lo tienen previsto: SPARC está diseñado para resistir aunque una de cada diez descargas a campo máximo acabe así.",
+      "p2": "En nuestra descarga, las bobinas pierden el control. El plasma se va hacia arriba y en centésimas de segundo toca la pared. Entonces pierde el calor en cosa de una milésima de segundo, o quizá en tan solo 50 millonésimas. La corriente sigue circulando, pero un plasma que se ha enfriado conduce mal, así que también ella se apaga. En el caso más rápido tarda 3 o 4 milésimas de segundo, es decir, milisegundos (ms). Sin corriente no hay torsión, y sin torsión nada sujeta el plasma. La página alarga estos instantes para que puedas seguirlos.",
+      "p3": "Para la máquina es un golpe duro. Donde el plasma toca la pared, parte de su corriente se desvía por la <strong>vasija de vacío</strong>, que es de acero, y el campo de los imanes empuja esa corriente con una fuerza de hasta 50 millones de newtons. Equivale al peso de unas 5000 toneladas. El colapso también puede acelerar electrones hasta que un haz de ellos se estrelle contra la pared casi a la velocidad de la luz.",
+      "p4": "Pero esto no es como cuando el combustible de una central nuclear se sobrecalienta y se derrite. La fusión no es una reacción en cadena, en la cámara hay solo unos 20 mg de combustible y, en cuanto el plasma se enfría, las reacciones se detienen solas.",
+      "p5": "Una descarga debería acabar de otra manera. Elige el final controlado: la corriente baja con suavidad durante unos doce segundos, mientras el anillo encoge hasta quedar en una fina banda morada y se apaga. Después toca una larga espera. Los imanes se enfrían con helio a muy baja temperatura, y una descarga a plena potencia agota las reservas. Harían falta unas cuatro horas para enfriar todo el helio que necesita la siguiente.",
+      "p6": "Y cuando todo va bien, ¿se saca más de lo que se mete? Lo habitual es comparar la potencia de fusión con el calentamiento que recibe el plasma. El mejor tokamak hasta ahora, JET, en Inglaterra, llegó al 67 % en 1997. El objetivo de SPARC es dar más del doble de lo que recibe como calentamiento, y sobre el papel su diseño podría llegar a unas once veces, si también se cuenta como calentamiento el calor que da la propia corriente del plasma. Un laboratorio de Estados Unidos, el NIF, sí pasó del 100 % en 2022, pero sus láseres aplastan una cápsula diminuta de combustible, sin trampa magnética. Y ni siquiera un resultado alto significa que quede electricidad de sobra: esa cuenta no incluye lo que gastan los imanes, la refrigeración y las bombas, ni todo lo que desperdician los sistemas de calentamiento.",
+      "p7": "En septiembre de 2026, la planta de refrigeración de SPARC ya había alcanzado los −265 °C y se estaban instalando los imanes. El plan es ponerlo en marcha en 2027 y construir una primera central eléctrica, llamada ARC, a principios de la década de 2030. Lo difícil aún está por llegar. Ningún tokamak ha dado todavía más potencia de la que recibió como calentamiento. Y una central tendrá que fabricar su propio tritio con ayuda de los neutrones que escapan de la trampa. Eso no lo ha hecho aún ninguna máquina de fusión."
+    }
+  }
+}
