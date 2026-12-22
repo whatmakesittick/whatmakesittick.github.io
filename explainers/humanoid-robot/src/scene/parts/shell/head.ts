@@ -1,4 +1,5 @@
 import { BufferGeometry, Float32BufferAttribute } from 'three';
+import { FULL_TURN } from '@core/math';
 import { HEAD } from '../../../model/skeleton';
 import { cylinder, lathe, merged, superPow } from '../geometry/shapes';
 import { finish, loft, ring, ringAt, ringPoint } from './loft';
@@ -96,7 +97,7 @@ export function helmetGeometry(): BufferGeometry {
 export function visorGeometry(): BufferGeometry {
   const lip = 1 / (VISOR_RINGS + 1);
   return grid(72, VISOR_RINGS + 1, true, (u, v) => {
-    const [angle, y] = faceAt(Math.min(1, v / (1 - lip)), u * Math.PI * 2);
+    const [angle, y] = faceAt(Math.min(1, v / (1 - lip)), u * FULL_TURN);
     return headPoint(angle, y, v > 1 - lip / 2 ? 0 : VISOR_LIFT);
   });
 }

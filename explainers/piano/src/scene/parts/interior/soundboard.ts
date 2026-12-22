@@ -1,5 +1,6 @@
 import { BoxGeometry, Matrix4, Mesh, Quaternion, RepeatWrapping, Vector3 } from 'three';
 import type { Group } from 'three';
+import { seededRandom } from '@core/random';
 import type { PlanPoint } from '@core/scene/geometry/extrude';
 import { box } from '@core/scene/geometry/box';
 import { SOUNDBOARD } from '../../../model';
@@ -21,7 +22,6 @@ import {
 import { instances, patchedMaterial } from './materials';
 import type { ShaderPatch } from './patches';
 import { dot, leftOf, sub } from './planMath';
-import { seeded } from './random';
 import { slabGeometry } from './slab';
 
 const GRAIN_PAINT = {
@@ -60,7 +60,7 @@ function paintLines(
 }
 
 function paintGrain(context: CanvasRenderingContext2D, width: number, height: number): void {
-  const next = seeded(GRAIN_PAINT.seed);
+  const next = seededRandom(GRAIN_PAINT.seed);
   context.fillStyle = GRAIN_PAINT.base;
   context.fillRect(0, 0, width, height);
   context.fillStyle = GRAIN_PAINT.dark;

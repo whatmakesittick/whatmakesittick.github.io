@@ -11,6 +11,7 @@ import {
 } from 'three';
 import type { InstancedMesh, Mesh, Object3D } from 'three';
 import { FULL_TURN, clamp, lerp, smoothstep } from '@core/math';
+import { seededRandom } from '@core/random';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { AssemblyState, OdorantId } from '../../../ids';
 import { TONGUE_BITE, TONGUE_SURFACE_Y, puddleRadius, scoopRadius } from '../../../model/layout';
@@ -19,7 +20,6 @@ import { DETAIL } from '../../constants';
 import { scoopGeometry } from '../../geometry/blob';
 import { addMesh, instanced, label, namedGroup, registeredMaterial } from '../context';
 import type { PartContext } from '../context';
-import { seededRandom } from '../random';
 
 const HALF = 0.5;
 

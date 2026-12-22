@@ -1,4 +1,5 @@
 import { FULL_TURN, lerp } from '@core/math';
+import { seededRandom } from '@core/random';
 
 export interface Size {
   width: number;
@@ -66,19 +67,6 @@ const PLATES = {
 const BUBBLE = { minRadius: 2.5, maxRadius: 6, clearance: 1.5 } as const;
 const COVER_STEP = 2;
 const FIT_PASSES = 3;
-const UINT32_RANGE = 2 ** 32;
-const MULBERRY = { increment: 0x6d2b79f5, shiftA: 15, shiftB: 7, shiftC: 14, mixB: 61 } as const;
-
-export function seededRandom(seed: number): () => number {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + MULBERRY.increment) >>> 0;
-    let value = Math.imul(state ^ (state >>> MULBERRY.shiftA), state | 1);
-    value ^= value + Math.imul(value ^ (value >>> MULBERRY.shiftB), value | MULBERRY.mixB);
-    return ((value ^ (value >>> MULBERRY.shiftC)) >>> 0) / UINT32_RANGE;
-  };
-}
-
 function spread(random: () => number, share: number): number {
   return 1 + (random() - 0.5) * 2 * share;
 }

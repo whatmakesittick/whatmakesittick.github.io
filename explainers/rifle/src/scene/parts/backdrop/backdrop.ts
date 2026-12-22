@@ -13,12 +13,12 @@ import {
   Vector2,
 } from 'three';
 import type { Camera, Material, Texture } from 'three';
+import { seededRandom } from '@core/random';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { AssemblyState } from '../../../ids';
 import { THEME } from '../../../theme';
 import { BACKDROP, COMPENSATOR } from '../../constants';
-import { seededRandom } from '../../geometry/random';
 import { REGIONS, RIFLE_BOUNDS } from '../../regions';
 import type { PartContext } from '../context';
 import { laneLights } from './backdropPalette';

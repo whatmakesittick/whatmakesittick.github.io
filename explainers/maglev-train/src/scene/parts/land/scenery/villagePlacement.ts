@@ -1,10 +1,12 @@
 import { FULL_TURN, clamp } from '@core/math';
+import { seededRandom } from '@core/random';
+import type { Random } from '@core/random';
 import { wrapPhase } from '@core/store';
 import { GROUND, SCENERY } from '../constants';
 import type { Block } from '../ground/blocks';
 import type { Field } from '../ground/fields';
-import { between, extent, seededRandom, shrunk, weighted } from '../random';
-import type { Random, Range } from '../random';
+import { between, extent, shrunk, weighted } from '../random';
+import type { Range } from '../random';
 import { VILLAGES } from './constants';
 import { isOpenBlock } from './treePlacement';
 import type { TreeSpot } from './treePlacement';

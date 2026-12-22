@@ -1,5 +1,7 @@
-import { between, extent, middle, seededRandom, shrunk, weighted } from '../random';
-import type { Random, Range } from '../random';
+import { seededRandom } from '@core/random';
+import type { Random } from '@core/random';
+import { between, extent, middle, shrunk, weighted } from '../random';
+import type { Range } from '../random';
 import { landBlocks } from './blocks';
 import type { Block } from './blocks';
 import { ALONG_X_SHARE, DITCH_GAP, GREENHOUSE, KIND_RUN, zoneAt } from './fieldKinds';

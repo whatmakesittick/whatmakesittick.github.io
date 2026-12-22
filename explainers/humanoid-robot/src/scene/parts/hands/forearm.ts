@@ -1,5 +1,6 @@
 import { CatmullRomCurve3, Color, Float32BufferAttribute, TubeGeometry, Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
+import { FULL_TURN } from '@core/math';
 import type { Point } from '../../../ids';
 import type { BodyLabelId } from '../types';
 import { lathe } from '../geometry/shapes';
@@ -33,7 +34,7 @@ const ACTUATOR_SIDES = 14;
 const RAIL_ANGLES = [0.3, 0.72, 1.28, 1.7].map((turn) => Math.PI * turn);
 const SEAM = Math.PI * 0.022;
 const COVER_SPANS = [
-  [RAIL_ANGLES[3] - Math.PI * 2 + SEAM, RAIL_ANGLES[0] - SEAM],
+  [RAIL_ANGLES[3] - FULL_TURN + SEAM, RAIL_ANGLES[0] - SEAM],
   [RAIL_ANGLES[0] + SEAM, RAIL_ANGLES[1] - SEAM],
 ] as const;
 const CRADLE_SPAN = [RAIL_ANGLES[1] + SEAM, RAIL_ANGLES[3] - SEAM] as const;

@@ -1,6 +1,6 @@
 import { lerp } from '@core/math';
+import type { Random } from '@core/random';
 import { between } from './random';
-import type { Random } from './random';
 
 export type Tint = readonly [red: number, green: number, blue: number];
 

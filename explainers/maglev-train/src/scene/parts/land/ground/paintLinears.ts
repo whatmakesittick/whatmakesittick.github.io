@@ -1,7 +1,9 @@
+import { seededRandom } from '@core/random';
+import type { Random } from '@core/random';
 import { SIDE_SIGNS } from '../../../../model';
 import { LAND_PAINT } from '../palette';
-import { around, between, extent, seededRandom } from '../random';
-import type { Random, Range } from '../random';
+import { around, between, extent } from '../random';
+import type { Range } from '../random';
 import { footprint } from './blocks';
 import type { Linear } from './linears';
 import { fillArea, linearGradient } from './painter';

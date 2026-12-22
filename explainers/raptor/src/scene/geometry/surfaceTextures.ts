@@ -6,7 +6,7 @@ import {
   RepeatWrapping,
   SRGBColorSpace,
 } from 'three';
-import { seededRandom } from './random';
+import { seededRandom } from '@core/random';
 
 const CHANNELS = 4;
 const BYTE = 255;

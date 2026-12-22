@@ -9,6 +9,7 @@ import {
   Vector3,
 } from 'three';
 import type { MeshStandardMaterial } from 'three';
+import { FULL_TURN } from '@core/math';
 import type { Point } from '../../../ids';
 import { BAY } from '../../../model/layout';
 import { FITTED_KNEE_RAD, kneeLinkage } from '../../../model/knee';
@@ -59,7 +60,6 @@ export interface ActuatorAssembly {
   set(length: number, turns: number, open: boolean): void;
 }
 
-const FULL_TURN = Math.PI * 2;
 const ORBIT_SHARE = NUT_BORE / (NUT_BORE + SCREW_RADIUS);
 const SPIN_SHARE = ROLLER_ORBIT / ROLLER_RADIUS;
 const ROLLER_CENTRE = KNEE_ROD_LENGTH - SCREW_HEAD_LENGTH / 2;

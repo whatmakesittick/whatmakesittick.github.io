@@ -1,3 +1,4 @@
+import { DoubleBuffer } from '@core/scene/doubleBuffer';
 import { bindPresets } from '@core/scene/presetBinder';
 import type { LabelPolicy, PresetTargets } from '@core/scene/presetBinder';
 import type { AssemblyState, PropellantId } from '../ids';
@@ -26,18 +27,6 @@ function copyInto(target: AssemblyState, state: RaptorState): AssemblyState {
   return target;
 }
 
-class DoubleBufferedAssemblyState {
-  private heldByAssembly = blankState();
-  private free = blankState();
-
-  handOver(state: RaptorState): AssemblyState {
-    const next = copyInto(this.free, state);
-    this.free = this.heldByAssembly;
-    this.heldByAssembly = next;
-    return next;
-  }
-}
-
 function highlightSelection(store: RaptorStore, targets: SceneTargets): () => void {
   return store.subscribe(
     (state) => state.propellant,
@@ -50,7 +39,7 @@ function highlightSelection(store: RaptorStore, targets: SceneTargets): () => vo
 
 export function bindStore(store: RaptorStore, targets: SceneTargets): () => void {
   const { raptor, labelVisibility } = targets;
-  const assemblyState = new DoubleBufferedAssemblyState();
+  const assemblyState = new DoubleBuffer(blankState, copyInto);
   const push = (state: RaptorState) => raptor.setState(assemblyState.handOver(state));
   raptor.build(assemblyState.handOver(store.getState()));
   const unsubscribers = [

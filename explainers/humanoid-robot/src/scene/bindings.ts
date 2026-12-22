@@ -1,6 +1,7 @@
+import { DoubleBuffer } from '@core/scene/doubleBuffer';
 import { bindPresets } from '@core/scene/presetBinder';
 import type { LabelPolicy, PresetTargets } from '@core/scene/presetBinder';
-import type { AssemblyState, CameraView } from '../ids';
+import type { CameraView } from '../ids';
 import { PRESETS, createAssemblyState, writeAssemblyState } from '../state';
 import type { AssemblySource, HumanoidRobotStore, HumanoidRobotStoreState, Preset } from '../state';
 import { STORY_VARIANT } from './controller';
@@ -17,33 +18,15 @@ function cameraOf({ preset }: SceneSource): CameraView {
   return PRESETS[preset].camera;
 }
 
-class DoubleBufferedAssemblyState {
-  private heldByAssembly: AssemblyState;
-  private free: AssemblyState;
-
-  constructor(source: SceneSource) {
-    this.heldByAssembly = createAssemblyState(source, cameraOf(source));
-    this.free = createAssemblyState(source, cameraOf(source));
-  }
-
-  get current(): AssemblyState {
-    return this.heldByAssembly;
-  }
-
-  handOver(source: SceneSource): AssemblyState {
-    const next = writeAssemblyState(this.free, source, cameraOf(source));
-    this.free = this.heldByAssembly;
-    this.heldByAssembly = next;
-    return next;
-  }
-}
-
 export async function bindStore(
   store: HumanoidRobotStore,
   targets: SceneTargets,
 ): Promise<() => void> {
   const { robot, labelVisibility } = targets;
-  const assemblyState = new DoubleBufferedAssemblyState(store.getState());
+  const assemblyState = new DoubleBuffer(
+    () => createAssemblyState(store.getState(), cameraOf(store.getState())),
+    (free, source: SceneSource) => writeAssemblyState(free, source, cameraOf(source)),
+  );
   const push = (state: SceneSource) => robot.setState(assemblyState.handOver(state));
   await robot.build(assemblyState.current);
   push(store.getState());

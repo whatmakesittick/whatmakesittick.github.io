@@ -6,8 +6,8 @@ import {
   RepeatWrapping,
   SRGBColorSpace,
 } from 'three';
-import { seededRandom } from './random';
-import type { Random } from './random';
+import { seededRandom } from '@core/random';
+import type { Random } from '@core/random';
 
 export type GrainDirection = 'u' | 'v';
 

@@ -20,6 +20,7 @@ import {
 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { smoothstep } from '@core/math';
+import { seededRandom } from '@core/random';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import type { AssemblyState } from '../../ids';
 import { REGION_BOUNDS, SETTING_LAYOUT } from '../../model';
@@ -27,7 +28,6 @@ import { FOREST } from '../constants';
 import { mergeParts } from '../geometry/merge';
 import { namedGroup, registeredMaterial } from './context';
 import type { PartContext } from './context';
-import { seededRandom } from './random';
 
 const SKY_VERTEX = /* glsl */ `
 varying vec3 vDirection;

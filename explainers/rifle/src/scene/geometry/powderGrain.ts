@@ -6,7 +6,7 @@ import {
   RepeatWrapping,
   SRGBColorSpace,
 } from 'three';
-import { seededRandom } from './random';
+import { seededRandom } from '@core/random';
 
 export interface PowderSpec {
   size: number;

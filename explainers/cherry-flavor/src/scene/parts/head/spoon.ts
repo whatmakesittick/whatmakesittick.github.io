@@ -8,6 +8,7 @@ import {
 } from 'three';
 import type { Object3D, Mesh } from 'three';
 import { FULL_TURN, clamp, smoothstep } from '@core/math';
+import { seededRandom } from '@core/random';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { AssemblyState, Point } from '../../../ids';
 import { BITE_RADIUS_CM, BITE_SPOT } from '../../../model/layout';
@@ -18,7 +19,6 @@ import { bitePose, spoonPose } from '../../pose';
 import type { BitePose, SpoonPose } from '../../pose';
 import { addMesh, label, namedGroup, registeredMaterial } from '../context';
 import type { PartContext } from '../context';
-import { seededRandom } from '../random';
 
 const BOWL_SIZE: Point = [1.2, 0.42, 0.9];
 const HANDLE: readonly Point[] = [

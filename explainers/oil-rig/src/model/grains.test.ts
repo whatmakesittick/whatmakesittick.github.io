@@ -1,13 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import {
-  isInsideGrain,
-  layPlates,
-  packSand,
-  placeBubbles,
-  plateCover,
-  sandCover,
-  seededRandom,
-} from './grains';
+import { seededRandom } from '@core/random';
+import { isInsideGrain, layPlates, packSand, placeBubbles, plateCover, sandCover } from './grains';
 import type { Grain, PlateFabric } from './grains';
 
 const SIZE = { width: 480, height: 240 } as const;

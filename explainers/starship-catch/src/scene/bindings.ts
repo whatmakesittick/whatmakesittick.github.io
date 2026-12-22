@@ -1,7 +1,7 @@
+import { DoubleBuffer } from '@core/scene/doubleBuffer';
 import { bindPresets } from '@core/scene/presetBinder';
 import type { LabelPolicy, PresetTargets } from '@core/scene/presetBinder';
 import type { Viewport } from '@core/scene/viewport';
-import type { AssemblyState } from '../ids';
 import { PRESETS, createAssemblyState, writeAssemblyState } from '../state';
 import type { AssemblySource, Preset, StarshipCatchStore, StarshipCatchStoreState } from '../state';
 import type { StarshipCatchController } from './controller';
@@ -13,33 +13,15 @@ export interface SceneTargets extends PresetTargets {
   viewport: Pick<Viewport, 'onResize'>;
 }
 
-class DoubleBufferedAssemblyState {
-  private heldByAssembly: AssemblyState;
-  private free: AssemblyState;
-
-  constructor(source: AssemblySource) {
-    this.heldByAssembly = createAssemblyState(source);
-    this.free = createAssemblyState(source);
-  }
-
-  get current(): AssemblyState {
-    return this.heldByAssembly;
-  }
-
-  handOver(source: AssemblySource): AssemblyState {
-    const next = writeAssemblyState(this.free, source);
-    this.free = this.heldByAssembly;
-    this.heldByAssembly = next;
-    return next;
-  }
-}
-
 export async function bindStore(
   store: StarshipCatchStore,
   targets: SceneTargets,
 ): Promise<() => void> {
   const { starship, labelVisibility, viewport } = targets;
-  const assemblyState = new DoubleBufferedAssemblyState(store.getState());
+  const assemblyState = new DoubleBuffer(
+    () => createAssemblyState(store.getState()),
+    writeAssemblyState,
+  );
   const runLabels = new RunLabels(labelVisibility);
   const push = (state: AssemblySource) => {
     const next = assemblyState.handOver(state);

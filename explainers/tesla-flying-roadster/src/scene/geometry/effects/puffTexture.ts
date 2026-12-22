@@ -1,7 +1,8 @@
 import { CanvasTexture, SRGBColorSpace } from 'three';
 import { FULL_TURN } from '@core/math';
-import { between, seededRandom } from './random';
-import type { Random } from './random';
+import { seededRandom } from '@core/random';
+import type { Random } from '@core/random';
+import { between } from './random';
 
 const PUFF = {
   size: 64,

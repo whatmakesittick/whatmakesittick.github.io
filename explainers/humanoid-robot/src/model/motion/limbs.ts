@@ -34,3 +34,7 @@ export function rootQuaternion({ yaw, pitch, roll }: RootTransform, out: Quatern
   out.multiply(turn.setFromAxisAngle(X_AXIS, pitch));
   return out.multiply(turn.setFromAxisAngle(Z_AXIS, ROOT_ROLL_SIGN * roll));
 }
+
+export function kneeSpan(kneeRad: number): number {
+  return Math.sqrt(THIGH_M ** 2 + SHIN_M ** 2 + 2 * THIGH_M * SHIN_M * Math.cos(kneeRad));
+}

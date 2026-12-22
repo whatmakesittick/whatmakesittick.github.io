@@ -9,6 +9,7 @@ import {
 } from 'three';
 import type { MeshStandardMaterial, Object3D } from 'three';
 import { clamp, lerp, smoothstep } from '@core/math';
+import { seededRandom } from '@core/random';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { AssemblyState } from '../../../ids';
 import { MIXING_BEAKER, MIXING_FLOOR_Y, POUR_BEAKER, POUR_S, mixtureLevelCm } from '../../../model';
@@ -17,7 +18,6 @@ import { DynamicTube } from '../../geometry/tube';
 import { label, material, namedGroup, registeredMaterial } from '../context';
 import type { PartContext, Section } from '../context';
 import { OPAQUE_FRAGMENT, patchMaterial } from '../patches';
-import { seededRandom } from '../random';
 import { RENDER_ORDER } from './glassware';
 import { pourShareFlow } from './pourMotion';
 import type { PourPose } from './pourMotion';

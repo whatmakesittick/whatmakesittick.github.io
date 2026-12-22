@@ -1,3 +1,4 @@
+import { DoubleBuffer } from '@core/scene/doubleBuffer';
 import { bindPresets } from '@core/scene/presetBinder';
 import type { LabelPolicy, PresetTargets } from '@core/scene/presetBinder';
 import type { AssemblyState } from '../ids';
@@ -39,18 +40,6 @@ function copyInto(target: AssemblyState, state: WatchState): AssemblyState {
   return target;
 }
 
-class DoubleBufferedAssemblyState {
-  private heldByAssembly = blankState();
-  private free = blankState();
-
-  handOver(state: WatchState): AssemblyState {
-    const next = copyInto(this.free, state);
-    this.free = this.heldByAssembly;
-    this.heldByAssembly = next;
-    return next;
-  }
-}
-
 function highlightOf(preset: Preset, state: WatchState): readonly string[] {
   return presetHighlight(preset, state.wheel);
 }
@@ -70,7 +59,7 @@ function followSelectedWheel(store: WatchStore, targets: SceneTargets): () => vo
 
 export async function bindStore(store: WatchStore, targets: SceneTargets): Promise<() => void> {
   const { watch, labelVisibility } = targets;
-  const assemblyState = new DoubleBufferedAssemblyState();
+  const assemblyState = new DoubleBuffer(blankState, copyInto);
   const push = (state: WatchState) => watch.setState(assemblyState.handOver(state));
   await watch.build(assemblyState.handOver(store.getState()));
   push(store.getState());

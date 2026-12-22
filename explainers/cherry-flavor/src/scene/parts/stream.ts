@@ -1,13 +1,13 @@
 import { AdditiveBlending, CatmullRomCurve3, Color, Vector3 } from 'three';
 import type { Object3D, Texture } from 'three';
 import { FULL_TURN, clamp, lerp, smoothstep } from '@core/math';
+import { seededRandom } from '@core/random';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import { ODORANT_IDS } from '../../ids';
 import type { OdorantId, OdorantLevels } from '../../ids';
 import { ODORANT_COLOURS } from '../../theme';
 import { registeredMaterial } from './context';
 import type { EmphasisGroup, PartContext } from './context';
-import { seededRandom } from './random';
 
 export interface StreamLook {
   readonly perOdorant: number;

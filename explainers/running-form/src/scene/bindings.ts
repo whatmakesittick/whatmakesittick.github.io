@@ -1,7 +1,8 @@
+import { DoubleBuffer } from '@core/scene/doubleBuffer';
 import { bindPresets } from '@core/scene/presetBinder';
 import type { LabelPolicy, PresetTargets } from '@core/scene/presetBinder';
 import { PART_GROUPS } from '../ids';
-import type { AssemblyState, PartId } from '../ids';
+import type { PartId } from '../ids';
 import { PARTS_NAMED_BY_TAGS } from './parts/overlays/formLines';
 import { PRESETS, createAssemblyState, toAssemblyState } from '../state';
 import type { Preset, RunStore, RunStoreState } from '../state';
@@ -11,23 +12,6 @@ import type { RunController } from './controller';
 export interface SceneTargets extends PresetTargets {
   run: Pick<RunController, 'build' | 'setState' | 'views' | 'nameParts'>;
   labelVisibility: LabelPolicy;
-}
-
-class DoubleBufferedAssemblyState {
-  private heldByAssembly: AssemblyState;
-  private free: AssemblyState;
-
-  constructor(source: RunStoreState) {
-    this.heldByAssembly = createAssemblyState(source);
-    this.free = createAssemblyState(source);
-  }
-
-  handOver(state: RunStoreState): AssemblyState {
-    const next = toAssemblyState(state, this.free);
-    this.free = this.heldByAssembly;
-    this.heldByAssembly = next;
-    return next;
-  }
 }
 
 const NO_PARTS: ReadonlySet<PartId> = new Set();
@@ -63,7 +47,10 @@ function highlightedGroups(preset: Preset): readonly string[] {
 
 export async function bindStore(store: RunStore, targets: SceneTargets): Promise<() => void> {
   const { run, labelVisibility } = targets;
-  const assemblyState = new DoubleBufferedAssemblyState(store.getState());
+  const assemblyState = new DoubleBuffer(
+    () => createAssemblyState(store.getState()),
+    (free, state: RunStoreState) => toAssemblyState(state, free),
+  );
   const push = (state: RunStoreState) => run.setState(assemblyState.handOver(state));
   const looking = {
     frame: (camera: Preset['camera'], animate: boolean) =>

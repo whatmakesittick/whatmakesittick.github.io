@@ -1,6 +1,6 @@
 import { BufferGeometry, Float32BufferAttribute } from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-import { clamp } from '@core/math';
+import { clamp, FULL_TURN } from '@core/math';
 import { superPow } from '../geometry/shapes';
 
 export interface Ring {
@@ -113,7 +113,7 @@ function columnAngles(a0: number, a1: number, columns: number, closed: boolean, 
 export function loft(options: LoftOptions): BufferGeometry {
   const { rings, rows, columns, wall, bevel = 0 } = options;
   const [a0, a1] = options.arc ?? [-Math.PI, Math.PI];
-  const closedAround = a1 - a0 >= Math.PI * 2 - 1e-6;
+  const closedAround = a1 - a0 >= FULL_TURN - 1e-6;
   const closedProfile = wall !== undefined;
   const profile = profileOf(rows, wall, bevel);
   const bottom = options.bottom ?? (() => rings[0].y);

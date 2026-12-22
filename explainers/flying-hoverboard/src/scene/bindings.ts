@@ -1,6 +1,6 @@
+import { DoubleBuffer } from '@core/scene/doubleBuffer';
 import { bindPresets } from '@core/scene/presetBinder';
 import type { LabelPolicy, PresetTargets } from '@core/scene/presetBinder';
-import type { AssemblyState } from '../ids';
 import { PRESETS, assemblyStateOf } from '../state';
 import type { AssemblySource, HoverboardStore, HoverboardStoreState, Preset } from '../state';
 import type { HoverboardController } from './controller';
@@ -11,33 +11,15 @@ export interface SceneTargets extends PresetTargets {
   labelVisibility: LabelPolicy;
 }
 
-class DoubleBufferedAssemblyState {
-  private heldByAssembly: AssemblyState;
-  private free: AssemblyState;
-
-  constructor(state: AssemblySource) {
-    this.heldByAssembly = assemblyStateOf(state);
-    this.free = assemblyStateOf(state);
-  }
-
-  get current(): AssemblyState {
-    return this.heldByAssembly;
-  }
-
-  handOver(state: AssemblySource): AssemblyState {
-    const next = Object.assign(this.free, assemblyStateOf(state));
-    this.free = this.heldByAssembly;
-    this.heldByAssembly = next;
-    return next;
-  }
-}
-
 export async function bindStore(
   store: HoverboardStore,
   targets: SceneTargets,
 ): Promise<() => void> {
   const { board, labelVisibility } = targets;
-  const assemblyState = new DoubleBufferedAssemblyState(store.getState());
+  const assemblyState = new DoubleBuffer(
+    () => assemblyStateOf(store.getState()),
+    (free, state: AssemblySource) => Object.assign(free, assemblyStateOf(state)),
+  );
   const drawnLabels = new DrawnLabels(labelVisibility);
   const push = (state: HoverboardStoreState) => {
     const next = assemblyState.handOver(state);

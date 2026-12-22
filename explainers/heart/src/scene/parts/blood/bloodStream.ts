@@ -1,5 +1,6 @@
 import { Color, Vector3 } from 'three';
 import type { PointsMaterial } from 'three';
+import { seededRandom } from '@core/random';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import { aorticFlow, mitralFlow } from '../../../model';
@@ -10,7 +11,7 @@ import { bloodPath, sampleAt } from '../../geometry/bloodPath';
 import type { BloodPath, PathLeg } from '../../geometry/bloodPath';
 import { displace } from '../../geometry/contraction';
 import type { Contraction, Offset } from '../../geometry/contraction';
-import { inDisc, seededRandom } from '../../geometry/random';
+import { inDisc } from '../../geometry/random';
 import { registered } from '../context';
 import type { PartContext } from '../context';
 

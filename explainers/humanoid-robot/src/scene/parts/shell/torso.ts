@@ -1,6 +1,6 @@
 import { BufferGeometry, Float32BufferAttribute, LatheGeometry, Vector2 } from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { finish, loft, ringPoint, withInner } from './loft';
+import { smoothstep, FULL_TURN } from '@core/math';
+import { finish, loft, ringPoint, withInner, merged } from './loft';
 import type { Ring } from './loft';
 
 const WALL = 0.006;
@@ -112,15 +112,10 @@ function roundedProfile(radius: number, length: number, round: number): Vector2[
   return points;
 }
 
-function smooth(edge0: number, edge1: number, value: number): number {
-  const t = Math.min(1, Math.max(0, (value - edge0) / (edge1 - edge0)));
-  return t * t * (3 - 2 * t);
-}
-
 function sideness(angle: number): number {
   const u = Math.abs(angle);
-  const rise = smooth(STRAP.front, STRAP.front + STRAP.blend, u);
-  const fall = smooth(STRAP.back + STRAP.blend, STRAP.back, u);
+  const rise = smoothstep(u, STRAP.front, STRAP.front + STRAP.blend);
+  const fall = smoothstep(u, STRAP.back + STRAP.blend, STRAP.back);
   return rise * fall;
 }
 
@@ -130,12 +125,6 @@ function plateTop(angle: number): number {
 
 function yokeBottom(angle: number): number {
   return plateTop(angle) + SEAM;
-}
-
-function merged(parts: BufferGeometry[]): BufferGeometry {
-  const result = mergeGeometries(parts);
-  for (const part of parts) part.dispose();
-  return result;
 }
 
 export function chestWhiteGeometry(): BufferGeometry {
@@ -170,7 +159,7 @@ function stack(rings: readonly Ring[], columns: number, bend?: (point: number[])
       power: ring.power ?? 2,
     };
     for (let c = 0; c < columns; c += 1) {
-      ringPoint(at, (c / columns) * Math.PI * 2 - Math.PI, 0, point);
+      ringPoint(at, (c / columns) * FULL_TURN - Math.PI, 0, point);
       point[1] = ring.y;
       bend?.(point);
       positions.push(point[0], point[1], point[2]);
@@ -192,7 +181,7 @@ function hipCover(side: number): BufferGeometry {
   const rings = HIP_COVER_RINGS.map((ring) => ({ ...ring, cx: side * x, cz: z }));
   return stack(rings, HIP_COVER_COLUMNS, (point) => {
     const out = Math.max(0, Math.abs(point[0]) - slopeFrom);
-    point[1] -= slope * out * smooth(0, rise, point[1]);
+    point[1] -= slope * out * smoothstep(point[1], 0, rise);
   });
 }
 

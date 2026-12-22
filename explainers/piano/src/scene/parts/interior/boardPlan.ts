@@ -1,4 +1,5 @@
 import { lerp, smoothstep } from '@core/math';
+import { seededRandom } from '@core/random';
 import type { PlanPoint } from '@core/scene/geometry/extrude';
 import { CASE, SOUNDBOARD } from '../../../model';
 import { CASE_OUTLINE, insetOutline } from '../../geometry/outline';
@@ -21,7 +22,6 @@ import {
   unit,
 } from './planMath';
 import type { Bounds } from './planMath';
-import { seeded } from './random';
 
 const STEINER_EDGE_SHARE = 0.45;
 const STEINER_JITTER = { share: 0.4, seed: 0xb0a2d } as const;
@@ -65,7 +65,7 @@ function steinerPoints(ring: Ring, step: number): PlanPoint[] {
   const { minX, maxX, minZ, maxZ } = BOARD_BOUNDS;
   const columns = Math.floor((maxX - minX) / step);
   const rows = Math.floor((maxZ - minZ) / step);
-  const next = seeded(STEINER_JITTER.seed);
+  const next = seededRandom(STEINER_JITTER.seed);
   const jitter = () => (next() - 1 / 2) * step * STEINER_JITTER.share;
   for (let column = 0; column < columns; column += 1) {
     for (let row = 0; row < rows; row += 1) {

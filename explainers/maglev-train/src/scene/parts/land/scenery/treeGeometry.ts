@@ -8,7 +8,7 @@ import {
 } from 'three';
 import type { BufferGeometry } from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-import { seededRandom } from '../random';
+import { seededRandom } from '@core/random';
 import { painted } from './faceBuilder';
 import type { Rgb } from './faceBuilder';
 

@@ -1,10 +1,11 @@
 import { BufferAttribute, Color, IcosahedronGeometry, Vector3 } from 'three';
 import type { BufferGeometry, InstancedMesh, Material } from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { seededRandom } from '@core/random';
 import type { ResourceTracker } from '@core/scene/resources';
 import { WATER_Y } from '../../../model/layout';
 import { LOOK, PALETTE } from './look';
-import { fieldNoise, seeded } from './noise';
+import { fieldNoise } from './noise';
 import { rockSpots } from './scatter';
 import type { RockSpot } from './scatter';
 import { instanced } from './trees';
@@ -61,7 +62,7 @@ function rockColour(rock: RockSpot): Color {
 }
 
 export function buildRocks(material: Material, tracker: ResourceTracker): InstancedMesh {
-  const random = seeded(SHAPE.seed);
+  const random = seededRandom(SHAPE.seed);
   const placements = rockSpots().map((rock) => ({
     position: new Vector3(rock.x, rock.y, rock.z),
     scale: new Vector3(

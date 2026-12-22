@@ -1,13 +1,13 @@
 import { Color, NormalBlending } from 'three';
 import type { Object3D } from 'three';
 import { lerp } from '@core/math';
+import { seededRandom } from '@core/random';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { AssemblyState } from '../../../ids';
 import { SOLUTION_BOX, WATER_POINTS } from '../../../model';
 import { WATER_LOOK } from '../../constants';
 import { label, registeredMaterial } from '../context';
 import type { PartContext, Section } from '../context';
-import { seededRandom } from '../random';
 
 const SEED = 18;
 const XYZ = 3;

@@ -12,6 +12,7 @@ import {
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { FULL_TURN } from '@core/math';
 import type { Point } from '../../../ids';
 
 export type Profile = readonly (readonly [radius: number, y: number])[];
@@ -112,7 +113,7 @@ export function plate(spec: PlateSpec): BufferGeometry {
   const shape = new Shape(outline.map(([a, b]) => new Vector2(a, b)));
   holes.forEach(([a, b, radius]) => {
     const hole = new Shape();
-    hole.absarc(a, b, radius, 0, Math.PI * 2, true);
+    hole.absarc(a, b, radius, 0, FULL_TURN, true);
     shape.holes.push(hole);
   });
   if (spec.cutout) shape.holes.push(new Shape(spec.cutout.map(([a, b]) => new Vector2(a, b))));
@@ -143,7 +144,7 @@ export function eye(outer: number, inner: number, width: number): BufferGeometry
 
 export function circle(radius: number, count: number): [number, number][] {
   return Array.from({ length: count }, (_, i) => {
-    const angle = (i / count) * Math.PI * 2;
+    const angle = (i / count) * FULL_TURN;
     return [Math.cos(angle) * radius, Math.sin(angle) * radius];
   });
 }

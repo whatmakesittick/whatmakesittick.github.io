@@ -1,3 +1,4 @@
+import { DoubleBuffer } from '@core/scene/doubleBuffer';
 import { bindPresets } from '@core/scene/presetBinder';
 import type { LabelPolicy, PresetTargets } from '@core/scene/presetBinder';
 import type { AssemblyState } from '../ids';
@@ -41,21 +42,9 @@ function blankState(): AssemblyState {
   return { phase, clock, flight, strike, sensor, link, load, playing, view };
 }
 
-class DoubleBufferedAssemblyState {
-  private heldByAssembly = blankState();
-  private free = blankState();
-
-  handOver(source: AssemblySource): AssemblyState {
-    const next = copyInto(this.free, source);
-    this.free = this.heldByAssembly;
-    this.heldByAssembly = next;
-    return next;
-  }
-}
-
 export async function bindStore(store: ReaperStore, targets: SceneTargets): Promise<() => void> {
   const { reaper, labelVisibility } = targets;
-  const assemblyState = new DoubleBufferedAssemblyState();
+  const assemblyState = new DoubleBuffer(blankState, copyInto);
   const drawnLabels = new DrawnLabels(labelVisibility);
   const handOver = (state: AssemblySource) => {
     const next = assemblyState.handOver(state);

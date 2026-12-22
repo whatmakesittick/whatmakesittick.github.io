@@ -1,6 +1,7 @@
 import { AdditiveBlending, Color, Quaternion, Vector3 } from 'three';
 import type { Camera, Object3D } from 'three';
 import { FULL_TURN, clamp, smoothstep, toRadians } from '@core/math';
+import { seededRandom } from '@core/random';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import { ODORANT_IDS } from '../../../ids';
 import type { AssemblyState, OdorantId } from '../../../ids';
@@ -10,7 +11,6 @@ import { MAX_COPIES } from '../../../model/scale';
 import { ODORANT_COLOURS } from '../../../theme';
 import { label, registeredMaterial } from '../context';
 import type { PartContext, Section } from '../context';
-import { seededRandom } from '../random';
 import { OdorantBatch } from './batch';
 import type { Pose } from './batch';
 import { CELL_TOP_Y, ReceptorGrid } from './receptorGrid';

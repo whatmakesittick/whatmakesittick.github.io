@@ -1,4 +1,5 @@
-import { hash2, seeded, tileNoise } from '../noise';
+import { seededRandom } from '@core/random';
+import { hash2, tileNoise } from '../noise';
 import { LAYOUTS } from './layouts';
 import { band, crowns, pixelHash, ramp } from './texel';
 import type { Rgba } from './texel';
@@ -42,7 +43,7 @@ const CANOPY = { big: 5, small: 9, smallShare: 0.85, gap: 0.14, lit: 0.62, leaf:
 const GROUND = { base: 0.42, pebbles: 46, pebble: 0.26, grain: 0.22, cloud: 0.3 } as const;
 
 const BED_TOPS: readonly number[] = (() => {
-  const random = seeded(SEEDS.bed);
+  const random = seededRandom(SEEDS.bed);
   const thickness = Array.from(
     { length: BEDS.count },
     () => BEDS.thinnest + BEDS.spread * random() ** 2,

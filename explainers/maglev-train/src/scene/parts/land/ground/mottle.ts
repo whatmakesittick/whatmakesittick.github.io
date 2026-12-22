@@ -1,6 +1,6 @@
+import { seededRandom } from '@core/random';
+import type { Random } from '@core/random';
 import { MOTTLE } from '../palette';
-import { seededRandom } from '../random';
-import type { Random } from '../random';
 import { grey } from './colour';
 import { drawSmooth } from './painter';
 import type { Painter } from './painter';

@@ -1,8 +1,9 @@
 import { FULL_TURN } from '@core/math';
+import { seededRandom } from '@core/random';
+import type { Random } from '@core/random';
 import { WATER_Y, riverCentreZ, terrainHeightAt } from '../../../model/layout';
 import { cliffRelief } from './grid';
-import { between, seeded } from './noise';
-import type { Random } from './noise';
+import { between } from './noise';
 import { CENTRE, JETTY, PAVING, PLATFORM, ROAD, STAIR, WATER_EDGE } from './site';
 import type { Span } from './site';
 
@@ -142,7 +143,7 @@ function scatter<T>(
   seed: number,
   place: (x: number, o: number, zone: Zone, random: Random) => T,
 ): T[] {
-  const random = seeded(seed);
+  const random = seededRandom(seed);
   return zones.flatMap((zone) => {
     const spots: T[] = [];
     for (let index = 0; index < zone.count; index += 1) {

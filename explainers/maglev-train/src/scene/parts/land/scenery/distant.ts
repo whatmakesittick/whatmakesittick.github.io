@@ -1,10 +1,11 @@
 import { BoxGeometry, Color } from 'three';
 import type { InstancedMesh } from 'three';
+import { seededRandom } from '@core/random';
+import type { Random } from '@core/random';
 import type { MaterialFinish } from '@core/scene/materials';
 import type { PartContext } from '../../context';
 import { SCENERY } from '../constants';
-import { between, pick, seededRandom } from '../random';
-import type { Random } from '../random';
+import { between, pick } from '../random';
 import { DISTANT } from './constants';
 import { periodicCopies } from './copies';
 import { instanced } from './instances';

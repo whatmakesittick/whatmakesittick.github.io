@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { seeded } from '../world/noise';
+import { seededRandom } from '@core/random';
 import { KIND_SPECS } from './constants';
 import type { ParticleKind } from './constants';
 import { deadParticle, emitParticle, isAlive, stepParticle } from './particles';
@@ -25,7 +25,7 @@ function emitter(overrides: Partial<Emitter> = {}): Emitter {
 }
 
 function reachOf(kind: ParticleKind, frameSpeed: number, source: Emitter, seed: number) {
-  const random = seeded(seed);
+  const random = seededRandom(seed);
   const particle = deadParticle();
   emitParticle(particle, KIND_SPECS[kind], source, random);
   const reaches = [Math.hypot(particle.x, particle.z)];
@@ -63,7 +63,7 @@ describe('downwash particles', () => {
   it('trails the spray behind the board in the cruise', () => {
     const source = emitter({ surfaceY: WATER, lean: -2.2, backBias: 0.75 });
     for (let seed = 1; seed <= 40; seed++) {
-      const random = seeded(seed);
+      const random = seededRandom(seed);
       const particle = deadParticle();
       emitParticle(particle, KIND_SPECS.spray, source, random);
       const startX = particle.x;

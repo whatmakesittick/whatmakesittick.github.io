@@ -1,6 +1,7 @@
 import { Color, Vector3 } from 'three';
 import type { Object3D } from 'three';
 import { toRadians } from '@core/math';
+import { seededRandom } from '@core/random';
 import { createPointMaterial, PointCloud } from '@core/scene/pointCloud';
 import type { AssemblyState, PartId } from '../../ids';
 import { CRANK_Y, ENGINE_GEOMETRY, crownY } from '../../model';
@@ -9,7 +10,6 @@ import { CARB, CYLINDER } from '../constants';
 import type { Vec3 } from '../geometry/builder';
 import { label, namedGroup, registeredMaterial } from './context';
 import type { PartContext, Section } from './context';
-import { seededRandom } from './random';
 
 interface StreamSpec {
   part: PartId;

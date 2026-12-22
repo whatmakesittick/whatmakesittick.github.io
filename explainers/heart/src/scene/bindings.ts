@@ -1,3 +1,4 @@
+import { DoubleBuffer } from '@core/scene/doubleBuffer';
 import { bindPresets } from '@core/scene/presetBinder';
 import type { LabelPolicy, PresetTargets } from '@core/scene/presetBinder';
 import type { AssemblyState } from '../ids';
@@ -32,18 +33,6 @@ function copyInto(target: AssemblyState, state: HeartState): AssemblyState {
   return target;
 }
 
-class DoubleBufferedAssemblyState {
-  private heldByAssembly = blankState();
-  private free = blankState();
-
-  handOver(state: HeartState): AssemblyState {
-    const next = copyInto(this.free, state);
-    this.free = this.heldByAssembly;
-    this.heldByAssembly = next;
-    return next;
-  }
-}
-
 function highlightSelection(store: HeartStore, targets: SceneTargets): () => void {
   const refresh = () => {
     const state = store.getState();
@@ -67,7 +56,7 @@ function followSelectedValve(store: HeartStore, targets: SceneTargets): () => vo
 
 export async function bindStore(store: HeartStore, targets: SceneTargets): Promise<() => void> {
   const { heart, labelVisibility } = targets;
-  const assemblyState = new DoubleBufferedAssemblyState();
+  const assemblyState = new DoubleBuffer(blankState, copyInto);
   const push = (state: HeartState) => heart.setState(assemblyState.handOver(state));
   await heart.build(assemblyState.handOver(store.getState()));
   push(store.getState());

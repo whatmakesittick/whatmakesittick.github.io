@@ -1,4 +1,5 @@
 import { BufferGeometry, Float32BufferAttribute, ShapeUtils, Vector2, Vector3 } from 'three';
+import { FULL_TURN } from '@core/math';
 import { lathe, superPow } from '../geometry/shapes';
 import type { Profile } from '../geometry/shapes';
 
@@ -94,7 +95,7 @@ export function taperedLoft(
     const sectionDepth = mix(top.depth, bottom.depth, share) * depth;
     const x = mix(top.x, bottom.x, share);
     for (let s = 0; s < SECTION_SIDES; s++) {
-      const angle = (s / SECTION_SIDES) * Math.PI * 2;
+      const angle = (s / SECTION_SIDES) * FULL_TURN;
       const u = superPow(Math.cos(angle), 2 / power);
       const v = superPow(Math.sin(angle), 2 / power);
       positions.push(x + (u * sectionDepth) / 2, y, (v * sectionWidth) / 2);

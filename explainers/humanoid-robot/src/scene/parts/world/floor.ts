@@ -1,5 +1,6 @@
 import { PlaneGeometry, RepeatWrapping } from 'three';
 import type { Mesh, Texture } from 'three';
+import { seededRandom } from '@core/random';
 import { chainShaderPatch } from '@core/scene/shaderPatch';
 import { schemeColors } from '../../../theme';
 import { FINISH } from '../../finishes';
@@ -30,16 +31,6 @@ const REFLECTION = { dark: 0.03, light: 0.04 } as const;
 const ROUGHNESS = 0.36;
 const LAMP_GLARE = 'reflectedLight.directSpecular *= 0.040;';
 const SEED = 7;
-
-function random(seed: number): () => number {
-  let state = seed;
-  return () => {
-    state = (state + 0x6d2b79f5) | 0;
-    let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
-    mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
-    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 function spot(
   paint: CanvasRenderingContext2D,
@@ -79,7 +70,7 @@ function paintPools(paint: CanvasRenderingContext2D, width: number, height: numb
 }
 
 function paintConcrete(paint: CanvasRenderingContext2D, size: number): void {
-  const next = random(SEED);
+  const next = seededRandom(SEED);
   paint.fillStyle = '#e4e4e4';
   paint.fillRect(0, 0, size, size);
   for (let i = 0; i < BLOTS; i += 1) {

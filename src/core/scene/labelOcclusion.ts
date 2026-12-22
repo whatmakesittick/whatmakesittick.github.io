@@ -1,5 +1,6 @@
-import { Quaternion, Vector3 } from 'three';
+import { Vector3 } from 'three';
 import type { Object3D, PerspectiveCamera } from 'three';
+import { CameraWatch, STILL_DISTANCE_SQ } from './cameraWatch';
 import { blockingReach, isPending, nextOcclusion } from './occlusion';
 import type { OcclusionState, PartOf } from './occlusion';
 import { OcclusionRays } from './occlusionRays';
@@ -22,28 +23,17 @@ export interface LabelOcclusionOptions {
 }
 
 export const RUN_EVERY_FRAMES = 4;
-const STILL = { distanceSq: 1e-10, angle: 1e-6 } as const;
 
 class MotionWatch {
-  private readonly cameraPosition = new Vector3();
-  private readonly cameraRotation = new Quaternion();
+  private readonly camera = new CameraWatch();
   private readonly anchors = new Map<string, Vector3>();
   private readonly world = new Vector3();
 
   moved(camera: PerspectiveCamera, anchors: ReadonlyMap<string, Object3D>): boolean {
-    let moved = this.cameraMoved(camera);
+    let moved = this.camera.moved(camera);
     anchors.forEach((anchor, id) => {
       if (this.anchorMoved(id, anchor)) moved = true;
     });
-    return moved;
-  }
-
-  private cameraMoved({ position, quaternion }: PerspectiveCamera): boolean {
-    const moved =
-      position.distanceToSquared(this.cameraPosition) > STILL.distanceSq ||
-      quaternion.angleTo(this.cameraRotation) > STILL.angle;
-    this.cameraPosition.copy(position);
-    this.cameraRotation.copy(quaternion);
     return moved;
   }
 
@@ -54,7 +44,7 @@ class MotionWatch {
       this.anchors.set(id, world.clone());
       return true;
     }
-    const moved = last.distanceToSquared(world) > STILL.distanceSq;
+    const moved = last.distanceToSquared(world) > STILL_DISTANCE_SQ;
     last.copy(world);
     return moved;
   }

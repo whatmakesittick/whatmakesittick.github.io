@@ -1,6 +1,7 @@
 import { FULL_TURN } from '@core/math';
+import { seededRandom } from '@core/random';
 import { riverCentreZ } from '../../../../model/layout';
-import { fieldNoise, seeded, tileNoise } from '../noise';
+import { fieldNoise, tileNoise } from '../noise';
 import { wetRocks } from '../scatter';
 import { JETTY, PLATFORM, RIVER_MAP, WATER_EDGE } from '../site';
 import { band, ramp } from './texel';
@@ -34,7 +35,7 @@ const SHALLOW: readonly [number, number] = [21, 30];
 const SKIP = 1.5;
 
 const RIPPLE_WAVES: readonly Wave[] = (() => {
-  const random = seeded(WAVES.seed);
+  const random = seededRandom(WAVES.seed);
   return Array.from({ length: WAVES.count }, () => {
     const frequency = WAVES.minFrequency + Math.floor(random() * WAVES.frequencySpan);
     const angle = random() * FULL_TURN;

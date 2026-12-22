@@ -1,6 +1,7 @@
 import { Color, DoubleSide, Group } from 'three';
 import type { InstancedMesh, MeshBasicMaterial } from 'three';
 import { FULL_TURN, lerp, smoothstep } from '@core/math';
+import { seededRandom } from '@core/random';
 import { wrapPhase } from '@core/store';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { MotionReading } from '../../../ids';
@@ -8,7 +9,7 @@ import { TRAIN } from '../../../model';
 import { LINE_GROUP, instancesOf, registeredMaterial } from '../context';
 import type { PartContext } from '../context';
 import { groundQuad, overlayMaterial } from './overlay';
-import { between, seededRandom } from './random';
+import { between } from './random';
 import { placement } from './scenery/instances';
 
 export const AIR = {

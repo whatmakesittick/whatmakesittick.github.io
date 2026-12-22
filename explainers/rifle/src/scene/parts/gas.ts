@@ -13,6 +13,8 @@ import {
 } from 'three';
 import type { BufferGeometry, PointsMaterial } from 'three';
 import { clamp } from '@core/math';
+import { seededRandom } from '@core/random';
+import type { Random } from '@core/random';
 import { latheAlongX, sampleProfile } from '@core/scene/geometry/lathe';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { AssemblyState } from '../../ids';
@@ -37,8 +39,6 @@ import {
   VENT_WISPS,
 } from '../constants';
 import { FINISHES } from '../finishes';
-import { seededRandom } from '../geometry/random';
-import type { Random } from '../geometry/random';
 import { markDynamic, partMesh, registered } from './context';
 import type { PartContext } from './context';
 

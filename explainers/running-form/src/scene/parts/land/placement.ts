@@ -2,21 +2,8 @@ import { Vector3 } from 'three';
 import { NEAR_STRIP_M, PATTERN_PERIODS_M } from '../../../model/layout';
 import type { StripItem } from './strip';
 import { FULL_TURN } from '@core/math';
-
-export type Random = () => number;
-
-const UINT32 = 2 ** 32;
-const MIX_STEP = 0x6d2b79f5;
-
-export function seededRandom(seed: number): Random {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + MIX_STEP) >>> 0;
-    let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
-    mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed);
-    return ((mixed ^ (mixed >>> 14)) >>> 0) / UINT32;
-  };
-}
+import { seededRandom } from '@core/random';
+import type { Random } from '@core/random';
 
 function between(random: Random, from: number, to: number): number {
   return from + (to - from) * random();

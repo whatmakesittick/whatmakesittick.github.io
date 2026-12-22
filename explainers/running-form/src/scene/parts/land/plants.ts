@@ -11,12 +11,13 @@ import type { InstancedMesh } from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Finish } from '../../finishes';
 import type { PartContext } from '../context';
-import { seededRandom, shrubItems, treeItems, tuftItems } from './placement';
+import { shrubItems, treeItems, tuftItems } from './placement';
 import type { TreeItem, TreeKind } from './placement';
 import { NEAR_WINDOW, ScrollingInstances, copiesOf, nearMesh, scrollingMeshes } from './strip';
 import type { InstancePart, StripItem } from './strip';
 import { groundShadowMesh, shadowMatrix, TREE_SHADOW_SHAPES } from './sceneryShadows';
 import { clamp, FULL_TURN } from '@core/math';
+import { seededRandom } from '@core/random';
 
 interface Clump {
   readonly x: number;

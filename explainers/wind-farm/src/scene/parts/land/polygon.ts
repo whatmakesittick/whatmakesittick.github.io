@@ -1,5 +1,5 @@
+import type { Random } from '@core/random';
 import type { GroundPoint } from '../../../model/layout';
-import type { Random } from './random';
 
 export type Polygon = readonly GroundPoint[];
 

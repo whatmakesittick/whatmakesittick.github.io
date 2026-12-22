@@ -14,6 +14,7 @@ import {
 } from 'three';
 import type { Material, Object3D } from 'three';
 import { lerp, smoothstep } from '@core/math';
+import { seededRandom } from '@core/random';
 import type { AssemblyState, Point } from '../../../ids';
 import { BOND_LENGTH_A, HELIX_AXIS, HELIX_GEOMETRY, HELIX_RINGS, I2_FINAL_M } from '../../../model';
 import { DETAIL, HELIX_LOOK, THEME_GLOW } from '../../constants';
@@ -21,7 +22,6 @@ import { mergeParts } from '../../geometry/merge';
 import { addMesh, addShaded, instanced, label, namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { OPAQUE_FRAGMENT, WORLD_POSITION_VERTEX, patchMaterial } from '../patches';
-import { seededRandom } from '../random';
 import type { DrawContext } from './draw';
 import { SHAPES } from './shapes';
 
