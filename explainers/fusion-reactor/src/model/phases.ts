@@ -2,7 +2,7 @@ import type { EndingId, MomentId, PhaseId } from '../ids';
 import { interpolateKnots, slopeAt } from './knots';
 import type { Knot } from './knots';
 
-export const CYCLE_UNITS = 36;
+export const CYCLE_UNITS = 38;
 
 export interface PhaseSpan {
   readonly id: PhaseId;
@@ -13,34 +13,36 @@ export interface PhaseSpan {
 export const PHASES: readonly PhaseSpan[] = [
   { id: 'field', start: 0, end: 4 },
   { id: 'breakdown', start: 4, end: 7 },
-  { id: 'twist', start: 7, end: 13 },
-  { id: 'heat', start: 13, end: 19 },
-  { id: 'burn', start: 19, end: 27 },
-  { id: 'end', start: 27, end: CYCLE_UNITS },
+  { id: 'twist', start: 7, end: 18 },
+  { id: 'heat', start: 18, end: 21 },
+  { id: 'burn', start: 21, end: 29 },
+  { id: 'end', start: 29, end: CYCLE_UNITS },
 ];
 
 export const MOMENTS: Readonly<Record<MomentId, number>> = {
   firstLight: 4,
   currentStarts: 7,
   clearing: 15,
-  linesWound: 16.6,
-  fullPower: 19,
-  slipStarts: 27,
-  wallTouch: 30.5,
-  heatLost: 32,
-  currentLost: 34,
+  linesWound: 19.8,
+  fullPower: 21,
+  slipStarts: 29,
+  wallTouch: 32.5,
+  heatLost: 34,
+  currentLost: 36,
 };
 
-export const HEAT_GOES = 31;
-export const REPLAY_END_FROM = 26;
+export const MIDDLE_CLEAR = 16;
+export const HEAT_GOES = 33;
+export const REPLAY_END_FROM = 28;
 
 export const CLOCK = {
   currentStarts: 0.1,
+  middleClear: 2,
   rampHeats: 6,
   fullCurrent: 9,
   fullPower: 11,
   end: 19,
-  fusionOver: 23,
+  heatingOver: 23,
   over: 31,
   heatGoes: 19.02,
   heatGone: 19.021,
@@ -54,9 +56,10 @@ const SHARED_KNOTS: readonly Knot[] = [
   [0, FIELD_ON_S],
   [4, 0],
   [7, CLOCK.currentStarts],
-  [13, CLOCK.rampHeats],
-  [19, CLOCK.fullPower],
-  [27, CLOCK.end],
+  [MIDDLE_CLEAR, CLOCK.middleClear],
+  [18, CLOCK.rampHeats],
+  [21, CLOCK.fullPower],
+  [29, CLOCK.end],
 ];
 
 export const DISRUPTION_KNOTS: readonly Knot[] = [

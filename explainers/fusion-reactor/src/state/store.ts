@@ -11,6 +11,7 @@ import type {
   ViewOptions,
 } from '../ids';
 import { MOMENTS, REPLAY_END_FROM, phaseAt } from '../model/phases';
+import { TEMPERATURE_SLIDER } from '../model/fusionPower';
 import { isDisruptionMoment } from '../model/playback';
 import { TWIST_SLIDER } from '../model/twist';
 import { BASE_TIMELINE, DEFAULT_ENDING } from '../timeline';
@@ -18,6 +19,7 @@ import { FRAMING_PRESETS, PRESETS, isChipPreset } from './presets';
 import type { Preset } from './presets';
 
 export interface FusionFields extends ShotChoices {
+  temperature: number | null;
   machine: MachineId;
   openingRun: number;
   view: ViewOptions;
@@ -26,6 +28,7 @@ export interface FusionFields extends ShotChoices {
 
 export interface FusionOwnActions {
   setTwist(twist: number | null): void;
+  setTemperature(temperature: number): void;
   setEnding(ending: EndingId): void;
   showMoment(moment: MomentId): void;
   showFraming(framing: FramingId): void;
@@ -59,7 +62,44 @@ function momentChange(moment: MomentId): Partial<FusionStoreState> {
   const ending: Partial<FusionStoreState> = isDisruptionMoment(moment)
     ? { ending: 'disruption' }
     : {};
-  return { ...ending, phase: MOMENTS[moment], playing, pausedByPreset: !playing };
+  return {
+    ...ending,
+    temperature: null,
+    phase: MOMENTS[moment],
+    playing,
+    pausedByPreset: !playing,
+  };
+}
+
+function temperatureChange(
+  temperature: number,
+  { playing, pausedByPreset }: FusionStoreState,
+): Partial<FusionStoreState> {
+  return {
+    temperature: clamp(temperature, TEMPERATURE_SLIDER.min, TEMPERATURE_SLIDER.max),
+    twist: null,
+    phase: MOMENTS.fullPower,
+    playing: false,
+    pausedByPreset: playing || pausedByPreset,
+  };
+}
+
+function handTemperatureBack(store: FusionStore): FusionStore {
+  const { setPhase, step, jumpToPhase, play, togglePlaying } = store.getState();
+  const afterRelease =
+    <Arguments extends unknown[]>(action: (...values: Arguments) => void) =>
+    (...values: Arguments) => {
+      if (store.getState().temperature !== null) store.setState({ temperature: null });
+      action(...values);
+    };
+  store.setState({
+    setPhase: afterRelease(setPhase),
+    step: afterRelease(step),
+    jumpToPhase: afterRelease(jumpToPhase),
+    play: afterRelease(play),
+    togglePlaying: afterRelease(togglePlaying),
+  });
+  return store;
 }
 
 function playChapterAfterEnd(store: FusionStore, cycle: number): FusionStore {
@@ -86,11 +126,16 @@ export function createFusionStore(
       },
       extend: (set, get) => ({
         twist: null,
+        temperature: null,
         ending: DEFAULT_ENDING,
         machine: START.machine,
         openingRun: 0,
         setTwist: (twist) =>
-          set({ twist: twist === null ? null : clamp(twist, TWIST_SLIDER.min, TWIST_SLIDER.max) }),
+          set({
+            twist: twist === null ? null : clamp(twist, TWIST_SLIDER.min, TWIST_SLIDER.max),
+            temperature: null,
+          }),
+        setTemperature: (temperature) => set(temperatureChange(temperature, get())),
         setEnding: (ending) => set(endingChange(ending, get())),
         showMoment: (moment) => set(momentChange(moment)),
         showFraming: (framing) => {
@@ -103,5 +148,5 @@ export function createFusionStore(
     },
     overrides,
   );
-  return playChapterAfterEnd(store, timeline.cycle);
+  return playChapterAfterEnd(handTemperatureBack(store), timeline.cycle);
 }

@@ -7,10 +7,10 @@ describe('fusion reactor presets', () => {
     expect(CHAPTER_PRESET_IDS.map((id) => [PRESETS[id].startAt, PRESETS[id].speed])).toEqual([
       [0, 1],
       [1, 0.25],
-      [7, 0.5],
+      [7, 0.75],
       [11, 0.5],
-      [19, 0.25],
-      [26, 0.5],
+      [21, 0.25],
+      [28, 0.5],
     ]);
   });
 

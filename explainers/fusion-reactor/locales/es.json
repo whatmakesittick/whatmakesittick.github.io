@@ -41,8 +41,8 @@
     "detail": {
       "field": "los imanes están activos y la cámara, vacía",
       "breakdown": "una bocanada de gas se ilumina",
-      "twist": "la corriente sube y va retorciendo las líneas de campo",
-      "heat": "el plasma se calienta y su centro se vuelve transparente",
+      "twist": "la corriente sube y va retorciendo las líneas de campo, y el centro del plasma se vuelve transparente",
+      "heat": "las ondas de radio calientan el plasma, que se acerca a la plena potencia",
       "burn": "el plasma está a plena potencia y los núcleos se fusionan",
       "end": "la corriente baja poco a poco y la luz se apaga",
       "disruption": "el plasma se desplaza hasta la pared y pierde primero el calor y después la corriente"
@@ -123,10 +123,12 @@
     "millionDegrees": "{{value}} millones de °C",
     "megaamperes": "{{value}} MA",
     "megawatts": "{{value}} MW",
+    "kilowatts": "cerca de {{value}} kW",
     "laps": "{{value}} vueltas",
     "pace": "{{value}} ms de la descarga",
     "paceSeconds": "{{value}} s de la descarga",
     "powerValue": "{{out}} MW, con {{in}} MW de calentamiento",
+    "powerValueSmall": "cerca de {{out}} kW, con {{in}} MW de calentamiento",
     "noPlasma": "sin plasma",
     "noTwist": "sin torsión",
     "noFusion": "ninguna",
@@ -168,7 +170,10 @@
       "centre": "Centro del plasma de SPARC",
       "centreValue": "unos 200 millones de °C",
       "fuel": "Combustible en toda la cámara",
-      "fuelValue": "unos 20 mg"
+      "fuelValue": "unos 20 mg",
+      "temperature": "Temperatura en el centro",
+      "full": "SPARC a plena potencia",
+      "scale": "La cantidad de combustible es la misma en todas las posiciones del control. Los valores de potencia son una estimación nuestra a partir del diseño de SPARC, y por debajo de 100 millones de grados son muy aproximados. Las reacciones reales no emiten luz visible, así que los destellos los hemos dibujado nosotros."
     },
     "meeting": {
       "helium": "Núcleo de helio",
@@ -236,8 +241,10 @@
     "hot": {
       "title": "Más caliente que el Sol",
       "p1": "El centro del Sol está a unos 15,7 millones de grados, y allí la fusión funciona sin problemas. El del plasma de SPARC debería llegar, según el diseño, a unos 200 millones. ¿Por qué una máquina tiene que estar tantísimo más caliente que el Sol?",
-      "p2": "Todos los núcleos tienen carga positiva, así que se repelen. Dos de ellos solo se unen si chocan a suficiente velocidad, y cuanto más caliente está un gas, más rápido se mueven sus partículas. El Sol puede arreglárselas con menos calor. Su propio peso le comprime el centro, y allí la presión es unos 10 000 millones de veces mayor que en medio de este plasma. Tan apretados, los núcleos se encuentran mucho más a menudo. Además, el Sol no tiene ninguna prisa. Una máquina cuenta con mucha menos presión y con unos pocos segundos, y tiene que compensar las dos cosas con calor. En SPARC, la corriente dará al plasma el primer calor, y después deberían tomar el relevo unos 11 megavatios (MW) de ondas de radio.",
-      "p3": "Ahora estás dentro de la cámara. Al principio, a tu alrededor pasan a toda velocidad franjas de luz blanca con un tono violeta. Luego, a medida que el plasma se calienta, su centro se aclara y deja ver la pared del fondo. ¿Adónde ha ido la luz? Venía sobre todo de electrones que aún pertenecían a un átomo. Cuando uno de esos electrones cae más cerca del núcleo, el átomo emite luz. En el centro hace tanto calor que ya no quedan átomos enteros, y por eso falta ese tipo de luz. Pulsa «Primera luz» para ver cómo empezó todo, con luz rosa por todas partes.",
+      "p2": "Todos los núcleos tienen carga positiva, así que se repelen. Dos de ellos solo se unen si chocan a suficiente velocidad, y cuanto más caliente está un gas, más rápido se mueven sus partículas. El Sol puede arreglárselas con menos calor. Su propio peso le comprime el centro, y allí la presión es unos 10 000 millones de veces mayor que en medio de este plasma. Tan apretados, los núcleos se encuentran mucho más a menudo. Además, el Sol no tiene ninguna prisa. Fusiona hidrógeno corriente, y lo hace con otra reacción, muchísimo más lenta que la de esta máquina.",
+      "p2b": "Una máquina, en cambio, tiene mucha menos presión y solo unos pocos segundos, así que debe compensar las dos cosas con calor. En SPARC, la corriente dará al plasma el primer calor, y después deberían tomar el relevo unos 11 megavatios (MW) de ondas de radio.",
+      "try": "Ahora estás dentro de la cámara, así que haz la prueba. Con el control deslizante, lleva la temperatura desde la del centro del Sol hasta la de SPARC a plena potencia. Cada destello representa una cantidad enorme de reacciones. A la temperatura del Sol hay tan pocas que la máquina entera daría solo unos pocos kilovatios. SPARC debería llegar a una temperatura unas 13 veces más alta, y entonces la potencia se multiplicaría por más de diez mil.",
+      "p3": "En una descarga real, el plasma no se calienta de golpe. Al principio, a tu alrededor pasan a toda velocidad franjas de luz blanca con un tono violeta. Luego el centro del plasma se aclara y deja ver la pared del fondo. Eso ocurre pronto, mucho antes de que el plasma alcance su temperatura máxima. ¿Adónde ha ido la luz? Venía sobre todo de electrones que aún pertenecían a un átomo. Cuando uno de esos electrones cae más cerca del núcleo, el átomo emite luz. En el centro hace tanto calor que ya no quedan átomos enteros, y por eso falta ese tipo de luz. Pulsa «Primera luz» para ver cómo empezó todo, con luz rosa por todas partes.",
       "p4": "La luz que queda señala las zonas menos calientes: una piel fina alrededor del plasma y, arriba y abajo, unas franjas brillantes, las <strong>patas del divertor</strong>, por las que las partículas que salen del plasma llegan hasta la pared. Así que, desde aquí, mirarías a través de unos 200 millones de grados y verías las losetas del otro lado. En medio solo flotaría una neblina pálida y tenue. Los colores están tomados de vídeos de tokamaks más pequeños. Cuánto tardará en aclararse el centro en SPARC es una suposición nuestra.",
       "p5": "¿Y cuánto combustible tienes delante? En toda la cámara hay solo unos 20 mg, aproximadamente lo que pesa un grano de arroz. Aun así, SPARC está diseñado para sacarle unos 140 MW a plena potencia. El MIT compara 100 MW con lo que consume una ciudad pequeña, aunque aquí saldrían en forma de calor y solo durante unos diez segundos. ¿De dónde sale tanta potencia?"
     },

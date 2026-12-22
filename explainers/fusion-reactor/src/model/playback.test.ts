@@ -9,11 +9,11 @@ describe('fusion reactor playback', () => {
   });
 
   it('says how much real time passes in a second on screen', () => {
-    expect(realMillisecondsPerSecond(20, 'disruption', 0.5)).toBeCloseTo(500);
-    expect(realMillisecondsPerSecond(29, 'disruption', 0.5)).toBeCloseTo(2.5);
-    expect(realMillisecondsPerSecond(31.5, 'disruption', 0.5)).toBeCloseTo(0.5);
-    expect(realMillisecondsPerSecond(33, 'disruption', 1)).toBeCloseTo(2);
-    expect(realMillisecondsPerSecond(30, 'clean', 1)).toBeCloseTo(4000 / 3);
+    expect(realMillisecondsPerSecond(22, 'disruption', 0.5)).toBeCloseTo(500);
+    expect(realMillisecondsPerSecond(31, 'disruption', 0.5)).toBeCloseTo(2.5);
+    expect(realMillisecondsPerSecond(33.5, 'disruption', 0.5)).toBeCloseTo(0.5);
+    expect(realMillisecondsPerSecond(35, 'disruption', 1)).toBeCloseTo(2);
+    expect(realMillisecondsPerSecond(32, 'clean', 1)).toBeCloseTo(4000 / 3);
   });
 
   it('names a moment within a scrubber step, and a collapse only in a disruption', () => {

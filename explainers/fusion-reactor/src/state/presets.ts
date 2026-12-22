@@ -19,6 +19,7 @@ type ChapterViewId = Exclude<ViewId, 'labels'>;
 export interface ShotSetup {
   twist: number | null;
   ending: EndingId;
+  temperature: null;
 }
 
 export type ViewVariant = 'side';
@@ -32,6 +33,7 @@ export interface Preset extends ScenePreset<PartId, CameraView> {
 
 type Tags = Pick<Preset, 'labels' | 'highlight'>;
 
+const THREE_QUARTER_SPEED = 0.75;
 const HALF_SPEED = 0.5;
 const QUARTER_SPEED = 0.25;
 
@@ -39,9 +41,9 @@ const TRAP_START = 0;
 const LEAK_START = 1;
 const HOT_START = 11;
 
-const FOLLOWS_SHOT: ShotSetup = { twist: null, ending: 'clean' };
-const UNWOUND: ShotSetup = { twist: 0, ending: 'clean' };
-const COLLAPSE: ShotSetup = { twist: null, ending: 'disruption' };
+const FOLLOWS_SHOT: ShotSetup = { twist: null, ending: 'clean', temperature: null };
+const UNWOUND: ShotSetup = { twist: 0, ending: 'clean', temperature: null };
+const COLLAPSE: ShotSetup = { twist: null, ending: 'disruption', temperature: null };
 
 function viewWith(...on: readonly ChapterViewId[]): ChapterView {
   return {
@@ -92,7 +94,7 @@ export const PRESETS: Readonly<Record<PresetId, Preset>> = {
     camera: 'column',
     machine: 'parted',
     view: viewWith('magnets', 'plasma', 'fieldLines'),
-    speed: HALF_SPEED,
+    speed: THREE_QUARTER_SPEED,
     startAt: MOMENTS.currentStarts,
     setup: FOLLOWS_SHOT,
     ...tagged(['solenoid', 'plasma', 'fieldLine']),

@@ -140,6 +140,7 @@ export type Point = readonly [x: number, y: number, z: number];
 export interface ShotChoices {
   twist: number | null;
   ending: EndingId;
+  temperature?: number | null;
 }
 
 export interface ShotReading {
@@ -214,6 +215,7 @@ export interface MachineState {
 
 export interface AssemblyState {
   phase: number;
+  temperature: number | null;
   shot: ShotReading;
   pair: PairReading;
   reaction: ReactionReading;

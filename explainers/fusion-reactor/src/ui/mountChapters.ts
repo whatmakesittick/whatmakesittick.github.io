@@ -7,11 +7,12 @@ import { mountRangeWidget } from '@core/ui/rangeWidget';
 import type { PresetId } from '../ids';
 import { followPair } from '../model/pairPath';
 import { realMillisecondsPerSecond } from '../model/playback';
+import { TEMPERATURE_SLIDER } from '../model/fusionPower';
 import { TWIST_SLIDER } from '../model/twist';
-import { liveShot, sliderPosition } from '../state';
+import { liveShot, sliderPosition, sliderTemperature } from '../state';
 import type { FusionStore, FusionStoreState } from '../state';
-import { formatLaps, formatMegawatts, formatOutcome, formatPace, formatTwist } from './format';
-import { currentText, twistText } from './readouts';
+import { formatLaps, formatOutcome, formatPace, formatTwist } from './format';
+import { currentText, fusionText, temperatureText, twistText } from './readouts';
 
 function chapterElement(root: ParentNode, preset: PresetId): HTMLElement {
   return requireElement(root, `.chapter[data-preset="${preset}"]`);
@@ -51,9 +52,23 @@ function mountCurrent(root: Document, store: FusionStore): Disposer {
   });
 }
 
+function mountHot(root: Document, store: FusionStore): Disposer {
+  const chapter = chapterElement(root, 'hot');
+  return mountRangeWidget(chapter, store, {
+    control: 'temperature',
+    range: TEMPERATURE_SLIDER,
+    select: (state) =>
+      [sliderTemperature(state), temperatureText(state), fusionText(state)] as const,
+    value: ([temperature]) => temperature,
+    format: ([, temperature]) => temperature,
+    set: (state, temperature) => state.setTemperature(temperature),
+    readouts: { fusionAtTemperature: ([, , power]) => power },
+  });
+}
+
 function mountMeeting(root: Document, store: FusionStore): Disposer {
   return mountLiveReadouts(chapterElement(root, 'meeting'), store, {
-    fusionNow: (state) => formatMegawatts(liveShot(state).fusionPower),
+    fusionNow: fusionText,
   });
 }
 
@@ -63,6 +78,6 @@ function mountSlip(root: Document, store: FusionStore): Disposer {
 
 export function mountFusionUi(root: Document, store: FusionStore): Disposer {
   return disposeAll(
-    [mountLeak, mountCurrent, mountMeeting, mountSlip].map((mount) => mount(root, store)),
+    [mountLeak, mountCurrent, mountHot, mountMeeting, mountSlip].map((mount) => mount(root, store)),
   );
 }

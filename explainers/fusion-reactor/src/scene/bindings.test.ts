@@ -65,12 +65,12 @@ describe('fusion reactor bindings', () => {
     store.getState().applyPreset('leak');
     expect(partsInPicture(states.at(-1) as AssemblyState)).toContain('ion');
     store.getState().setTwist(0.5);
-    store.getState().setPhase(20);
+    store.getState().setPhase(22);
     expect(partsInPicture(states.at(-1) as AssemblyState)).toEqual(
       expect.arrayContaining(['ion', 'electron']),
     );
     store.getState().applyPreset('meeting');
-    store.getState().setPhase(20);
+    store.getState().setPhase(22);
     const parts = partsInPicture(states.at(-1) as AssemblyState);
     expect(parts).toContain('helium');
     expect(parts).not.toContain('ion');

@@ -38,6 +38,7 @@ import {
 import type { HalfPart } from './labelPlaces';
 import { pairFade } from './pairFade';
 import {
+  flashShare,
   hasVisibleLegs,
   hasVisiblePlasma,
   isInChamber,
@@ -52,6 +53,8 @@ import type { ShownMachine } from './partParameters';
 import { buildSolenoid, ringCoilParts } from './parts/coils';
 import { buildCryostat } from './parts/cryostat';
 import type { Cryostat } from './parts/cryostat';
+import { buildFlashes } from './parts/flashes';
+import type { Flashes } from './parts/flashes';
 import { buildHall, cradleParts } from './parts/hall';
 import type { Hall } from './parts/hall';
 import type { Kit } from './parts/kit';
@@ -89,6 +92,7 @@ const OUT_OF_HALL = 100;
 const PARTED_FROM = 0.9;
 const PAIR_FADE_S = 0.4;
 const HALF_FADED = 0.5;
+const FLASH_SECONDS_PER_UNIT = 2;
 const COMPILE_PRESENCE = 0.3;
 const SCENE_COLORS = SCHEME_COLORS.dark;
 
@@ -106,6 +110,7 @@ interface Parts {
   readonly machine: Machine;
   readonly cryostat: Cryostat;
   readonly plasma: Plasma;
+  readonly flashes: Flashes;
   readonly particles: ParticleView;
   readonly reaction: Reaction;
 }
@@ -173,11 +178,12 @@ class FusionReactorAssembly implements Assembly {
   private pairShown: boolean;
   private inChamber = false;
   private houseDim = 0;
+  private flashTime = 0;
 
   constructor(resources: AssemblyResources, parts: Parts, state: AssemblyState) {
     this.resources = resources;
     this.parts = parts;
-    const { hall, machine, cryostat, plasma, particles, reaction } = parts;
+    const { hall, machine, cryostat, plasma, flashes, particles, reaction } = parts;
     this.state = state;
     this.opening = firstOpening(state);
     this.openingRun = state.openingRun;
@@ -193,6 +199,7 @@ class FusionReactorAssembly implements Assembly {
       machine.solenoid,
       cryostat.group,
       plasma.group,
+      flashes.mesh,
       particles.group,
       reaction.group,
       this.pairLabels,
@@ -214,13 +221,14 @@ class FusionReactorAssembly implements Assembly {
   update(deltaSeconds: number): boolean {
     const target = showsMeeting(this.state) ? 1 : 0;
     const easing = isMoving(this.opening) || this.meetingShare !== target;
+    const flashing = this.runFlashes(deltaSeconds);
     const crossed = this.inChamber !== isInChamber(this.resources.camera, this.state);
-    if (!easing && !crossed) return false;
+    if (!easing && !crossed) return flashing;
     if (isMoving(this.opening)) this.opening = easeHalves(this.opening, deltaSeconds);
     const step = deltaSeconds / PAIR_FADE_S;
     this.meetingShare = clamp(target, this.meetingShare - step, this.meetingShare + step);
     this.place();
-    return isMoving(this.opening) || this.meetingShare !== target;
+    return flashing || isMoving(this.opening) || this.meetingShare !== target;
   }
 
   get dim(): number {
@@ -249,7 +257,8 @@ class FusionReactorAssembly implements Assembly {
     cryostat.set(COMPILE_PRESENCE);
     void compile(cryostat.group);
     cryostat.set(cryostatShare);
-    const hidden: Object3D[] = [machine.near, machine.solenoid, reaction.group];
+    const { flashes } = this.parts;
+    const hidden: Object3D[] = [machine.near, machine.solenoid, reaction.group, flashes.mesh];
     this.parts.plasma.group.children.forEach((child) => hidden.push(child));
     this.parts.particles.group.children.forEach((child) => hidden.push(child));
     new Set(hidden).forEach((object) => void compile(object));
@@ -283,6 +292,7 @@ class FusionReactorAssembly implements Assembly {
     this.inChamber = isInChamber(this.resources.camera, this.state);
     this.placeMachine(machine);
     this.placePlasma(machine);
+    this.placeFlashes(machine);
     this.placeParticles();
     this.placeLabels(machine);
     this.root.updateMatrixWorld(true);
@@ -345,6 +355,28 @@ class FusionReactorAssembly implements Assembly {
     plasma.setTime(phase);
     const { height, level } = wallContact(shot);
     light.touch.value.set(height, level * mask, 0, 0);
+  }
+
+  private placeFlashes(shown: ShownMachine): void {
+    const { shot, temperature, phase } = this.state;
+    const isSeen = this.inChamber || temperature !== null;
+    this.parts.flashes.set({
+      share: flashShare(shot),
+      level: isSeen ? this.plasmaMask(shown) : 0,
+      drift: shot.lift,
+    });
+    if (temperature === null) this.showFlashesAt(phase * FLASH_SECONDS_PER_UNIT);
+  }
+
+  private showFlashesAt(seconds: number): void {
+    this.flashTime = seconds;
+    this.parts.flashes.setTime(seconds);
+  }
+
+  private runFlashes(deltaSeconds: number): boolean {
+    if (this.state.temperature === null || prefersReducedMotion()) return false;
+    this.showFlashesAt(this.flashTime + deltaSeconds);
+    return true;
   }
 
   private placeParticles(): void {
@@ -454,10 +486,22 @@ export function* composeFusionReactor(
   yield;
   const plasma = buildPlasma(light, software);
   yield;
+  const flashes = buildFlashes(prefersReducedMotion());
+  yield;
   const particles = buildParticles();
   yield;
   const reaction = buildReaction(materials, SCENE_COLORS);
   yield;
-  const parts: Parts = { light, hall, person, machine, cryostat, plasma, particles, reaction };
+  const parts: Parts = {
+    light,
+    hall,
+    person,
+    machine,
+    cryostat,
+    plasma,
+    flashes,
+    particles,
+    reaction,
+  };
   return new FusionReactorAssembly(resources, parts, state);
 }

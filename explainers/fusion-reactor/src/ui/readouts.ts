@@ -6,6 +6,7 @@ import type { FusionStoreState } from '../state';
 import { THEME } from '../theme';
 import {
   clockDigits,
+  formatFusion,
   formatMegaamperes,
   formatMillionDegrees,
   formatPower,
@@ -22,7 +23,7 @@ function clockText(state: ReadoutState): string {
   return formatSeconds(liveShot(state).clock, clockDigits(state.phase, state.ending));
 }
 
-function temperatureText(state: ReadoutState): string {
+export function temperatureText(state: ReadoutState): string {
   const shot = liveShot(state);
   return hasPlasma(shot) ? formatMillionDegrees(shot.temperature) : t('units.noPlasma');
 }
@@ -35,7 +36,12 @@ export function twistText(state: ReadoutState): string {
   return formatTwist(liveShot(state).twist);
 }
 
+export function fusionText(state: ReadoutState): string {
+  return formatFusion(liveShot(state).fusionPower);
+}
+
 function powerText(state: ReadoutState): string {
+  if (state.temperature !== null) return fusionText(state);
   const { fusionPower, heatingPower } = liveShot(state);
   return formatPower(fusionPower, heatingPower);
 }
