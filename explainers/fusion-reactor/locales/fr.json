@@ -1,0 +1,263 @@
+{
+  "meta": {
+    "title": "Réacteur à fusion : piéger un gaz plus chaud que le Soleil",
+    "eyebrow": "Tokamak SPARC",
+    "tagline": "Suivez un essai de SPARC, une machine encore en chantier, de la chambre vide à la dernière lueur. À chaque étape, la même question : qu’est-ce qui empêche le combustible brûlant de s’échapper ?",
+    "description": "Voyez en 3D comment marche un réacteur à fusion, et comment les aimants du tokamak SPARC doivent retenir un combustible à environ 200 millions de degrés.",
+    "summary": "Suivez un essai du tokamak SPARC tel qu’il est prévu : comment des aimants piègent le combustible, pourquoi ce piège fuit tant que le champ n’est pas torsadé, pourquoi l’endroit le plus chaud est transparent, et ce qui arrive quand le plasma dérape.",
+    "socialAlt": "Un anneau de plasma violet brille autour d’une haute colonne de cuivre, entre les deux moitiés écartées d’une machine à fusion, dans un hall sombre. À côté, le titre « Réacteur à fusion : piéger un gaz plus chaud que le Soleil »"
+  },
+  "stage": {
+    "label": "Modèle interactif de réacteur à fusion",
+    "gauge": "État de la décharge"
+  },
+  "timeline": {
+    "label": "Moment de la décharge",
+    "phases": "Aller à une étape de la décharge",
+    "speed": "Vitesse de lecture",
+    "value": "{{clock}}",
+    "clock": "{{seconds}} s",
+    "before": "{{seconds}} s avant la première lueur",
+    "during": "{{clock}}, {{phase}}",
+    "speedValue": "×{{factor}}",
+    "speedDescribe": "{{factor}} fois la vitesse normale de la page",
+    "phase": {
+      "field": "Aimants actifs",
+      "breakdown": "Première lueur",
+      "twist": "Montée du courant",
+      "heat": "Chauffage",
+      "burn": "Pleine puissance",
+      "end": "Fin"
+    },
+    "jump": {
+      "field": "Aller à la chambre vide",
+      "breakdown": "Aller à la première lueur",
+      "twist": "Aller à la montée du courant",
+      "heat": "Aller au chauffage",
+      "burn": "Aller à la pleine puissance",
+      "end": "Aller à la fin de la décharge"
+    },
+    "detail": {
+      "field": "les aimants sont en marche et la chambre est vide",
+      "breakdown": "une bouffée de gaz s’illumine",
+      "twist": "le courant monte et torsade les lignes de champ",
+      "heat": "le plasma chauffe et son centre devient transparent",
+      "burn": "le plasma est à pleine puissance et des noyaux fusionnent",
+      "end": "le courant redescend et la lumière s’éteint peu à peu",
+      "disruption": "le plasma dérape, touche la paroi, puis perd sa chaleur et enfin son courant"
+    },
+    "moment": {
+      "firstLight": "Première lueur",
+      "currentStarts": "Départ du courant",
+      "clearing": "Centre transparent",
+      "linesWound": "Lignes torsadées",
+      "fullPower": "Pleine puissance",
+      "slipStarts": "Le plasma dérape",
+      "wallTouch": "Contact avec la paroi",
+      "heatLost": "Chaleur perdue",
+      "currentLost": "Courant perdu"
+    }
+  },
+  "controls": {
+    "label": "Commandes du modèle",
+    "twist": "Torsade du champ",
+    "twistOptions": {
+      "off": "Sans torsade",
+      "on": "Avec torsade"
+    },
+    "ending": "Fin",
+    "endingOptions": {
+      "clean": "Contrôlée",
+      "disruption": "Disruption"
+    },
+    "framingOptions": {
+      "closed": "Fermée",
+      "parted": "Ouverte",
+      "inside": "Dans la chambre",
+      "section": "En coupe",
+      "meeting": "Près de la collision"
+    },
+    "groups": {
+      "framing": "Point de vue",
+      "moment": "Aller à un moment",
+      "ending": "Fin de la décharge"
+    },
+    "views": {
+      "magnets": {
+        "name": "Aimants",
+        "short": "Aimants",
+        "hint": "Afficher les aimants et le corps de la machine (M)"
+      },
+      "plasma": {
+        "name": "Plasma",
+        "short": "Plasma",
+        "hint": "Afficher la lueur du plasma (P)"
+      },
+      "fieldLines": {
+        "name": "Lignes de champ",
+        "short": "Lignes",
+        "hint": "Afficher les lignes de champ magnétique (F)"
+      },
+      "particles": {
+        "name": "Particules",
+        "short": "Particules",
+        "hint": "Afficher quelques particules, dessinées bien plus grandes que nature (C)"
+      },
+      "labels": {
+        "name": "Étiquettes",
+        "short": "Étiquettes",
+        "hint": "Afficher le nom des pièces (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Temps depuis la première lueur",
+    "temperature": "Centre du plasma (millions de °C)",
+    "current": "Courant dans le plasma",
+    "twistLaps": "Tours d’anneau pour une torsade",
+    "power": "Puissance de fusion"
+  },
+  "units": {
+    "seconds": "{{value}} s",
+    "millionDegrees": "{{value}}",
+    "megaamperes": "{{value}} MA",
+    "megawatts": "{{value}} MW",
+    "laps": "{{value}}",
+    "pace": "{{value}} ms de la décharge",
+    "paceSeconds": "{{value}} s de la décharge",
+    "powerValue": "{{out}} MW, pour {{in}} MW de chauffage",
+    "noPlasma": "pas de plasma",
+    "noTwist": "pas de torsade",
+    "noFusion": "nulle",
+    "keepsGoing": "elle tourne toujours",
+    "outcome": {
+      "lost": "la paire heurte la paroi",
+      "held": "la paire reste piégée",
+      "kink": "tout l’anneau se déforme"
+    }
+  },
+  "chapters": {
+    "trap": {
+      "magnets": "Aimants en D",
+      "magnetsValue": "18, hauts de 4,3 m chacun",
+      "field": "Champ magnétique dans le plasma",
+      "fieldValue": "12,2 T",
+      "gap": "Distance du plasma aux aimants",
+      "gapValue": "environ 20 cm au plus près"
+    },
+    "leak": {
+      "twist": "Tours d’anneau pour une torsade",
+      "less": "Sans torsade",
+      "more": "Forte torsade",
+      "outcome": "Résultat",
+      "laps": "Tours faits par la paire",
+      "scale": "Aucune caméra ne pourrait montrer des lignes de champ ou des particules isolées : ici et dans les chapitres suivants, elles sont donc dessinées. Dans ce chapitre, les deux spirales sont démesurément agrandies : un vrai ion ne s’écarte de sa ligne que de 1 à 3 mm, et un électron de bien moins encore. La paire est aussi énormément ralentie. À cette allure, elle devrait monter et descendre beaucoup plus lentement, et un vrai électron ferait le tour bien plus vite que l’ion. Quant à la torsade qu’il faut pour retenir la paire, sa valeur est propre à notre modèle."
+    },
+    "current": {
+      "now": "Courant dans le plasma",
+      "twist": "Tours d’anneau pour une torsade",
+      "solenoid": "Solénoïde central",
+      "solenoidValue": "six bobines, environ 3,8 m de haut"
+    },
+    "hot": {
+      "sun": "Centre du Soleil",
+      "sunValue": "environ 15,7 millions de °C",
+      "average": "Plasma de SPARC, en moyenne",
+      "averageValue": "environ 85 millions de °C",
+      "centre": "Centre du plasma de SPARC",
+      "centreValue": "environ 200 millions de °C",
+      "fuel": "Combustible dans toute la chambre",
+      "fuelValue": "environ 20 mg"
+    },
+    "meeting": {
+      "helium": "Noyau d’hélium",
+      "heliumValue": "20 % de l’énergie, reste piégé",
+      "neutron": "Neutron",
+      "neutronValue": "80 % de l’énergie, s’échappe",
+      "power": "Puissance de fusion à cet instant"
+    },
+    "slip": {
+      "pace": "Une seconde à l’écran représente",
+      "jet": "JET, le meilleur tokamak à ce jour",
+      "jetValue": "67 % du chauffage (1997)",
+      "nif": "NIF, avec des lasers",
+      "nifValue": "plus de 100 % de l’énergie laser (2022)",
+      "goal": "Objectif de SPARC",
+      "goalValue": "plus de 200 % du chauffage",
+      "counts": "Le score du NIF ne compte que l’énergie laser arrivée sur la cible."
+    }
+  },
+  "parts": {
+    "magnets": "aimants en D (18)",
+    "solenoid": "solénoïde central",
+    "ringCoils": "bobines de ceinture",
+    "vessel": "chambre à vide",
+    "wall": "paroi en tungstène",
+    "legs": "jambes du divertor",
+    "plasma": "plasma",
+    "ports": "ouvertures",
+    "cryostat": "cryostat",
+    "fieldLine": "ligne de champ",
+    "ion": "ion",
+    "electron": "électron",
+    "helium": "noyau d’hélium",
+    "neutron": "neutron"
+  },
+  "sections": {
+    "trap": {
+      "title": "Le combustible qu’aucune paroi ne peut contenir",
+      "p1": "Les deux moitiés d’une machine s’écartent et, entre elles, un anneau de gaz s’illumine. Ce gaz sert de combustible à la fusion : les cœurs de deux petits atomes s’unissent pour en former un seul, plus gros. La réaction libère beaucoup d’énergie, mais seulement si le combustible est extrêmement chaud. Au plus profond de ce gaz lumineux, on devrait atteindre environ 200 millions de degrés. N’importe quel solide se serait vaporisé bien avant. Alors, dans quoi enfermer un tel combustible ?",
+      "p2": "La chaleur elle-même donne un coup de main. Un atome a un cœur, le noyau, entouré d’<strong>électrons</strong>. Dans un gaz aussi chaud, les atomes se défont et leurs électrons partent de leur côté. Ce qui reste de chaque atome s’appelle un <strong>ion</strong>. Les ions portent une charge électrique positive, les électrons une charge négative. Un tel gaz, plein de charges en liberté, est un <strong>plasma</strong>. Des aimants peuvent le retenir, car un champ magnétique courbe la trajectoire de toute particule chargée qui le traverse.",
+      "p3": "On représente d’habitude un champ magnétique par des <strong>lignes de champ</strong>, qui indiquent la direction que prendrait l’aiguille d’une boussole. Une particule chargée a du mal à les traverser. Elle tourne autour d’une ligne et la suit, un peu comme une perle enfilée sur un fil. Mais un fil droit a deux bouts, et la perle finirait par en tomber. Les 18 <strong>aimants en D</strong> referment donc les lignes en anneau. Un anneau n’a pas de bout.",
+      "p4": "Ces aimants sont conçus pour créer dans le plasma un champ de 12,2 teslas (T), environ huit fois celui d’un appareil d’IRM de 1,5 T. Il faut pour cela un courant énorme, qu’ils ne peuvent conduire que s’ils sont très froids. Ils doivent fonctionner à −265 °C : il fait moins froid sur Pluton. Dans cette machine, il n’y a donc qu’environ 80 cm entre l’endroit le plus chaud et l’endroit le plus froid.",
+      "p5": "Un piège en anneau de ce type s’appelle un tokamak. Celui-ci, c’est SPARC, que Commonwealth Fusion Systems construit dans le Massachusetts. Il n’a encore jamais fonctionné : l’entreprise prévoit de le mettre en marche en 2027. Cette page suit donc un essai tel qu’il est prévu, d’après les plans publiés. Les physiciens appellent un tel essai une décharge. Elle dure environ une demi-minute.",
+      "p6": "Un vrai tokamak n’est jamais ouvert quand il fonctionne. Nous ouvrons celui-ci pour que vous puissiez voir à l’intérieur, et la personne à côté n’est là que pour donner l’échelle. Pour l’ouvrir, nous avons caché le <strong>cryostat</strong>, ce grand thermos d’acier qui garde le froid, et coupé les grandes <strong>bobines de ceinture</strong>, ces cercles horizontaux qui font le tour de la machine. La vue en coupe va plus loin : elle enlève toute une moitié. Vous voyez alors d’en haut l’anneau à nu, dont la courbe sort de la moitié restante.",
+      "p7": "Un anneau sans bout : on dirait le piège parfait. Pourtant, si l’on s’en tenait là, le plasma disparaîtrait presque aussitôt."
+    },
+    "leak": {
+      "title": "Le piège fuit",
+      "p1": "Si une ligne de champ n’a pas de bout, par où le plasma peut-il s’échapper ? Ici, la chambre est en verre transparent. Un ion et un électron parcourent l’anneau en sens contraire. Chacun tourne autour de sa <strong>ligne de champ</strong>, comme prévu. Et pourtant, l’ion monte peu à peu et l’électron descend. Puis tous deux partent vers l’extérieur et, avant la fin du deuxième tour, ils heurtent la <strong>paroi</strong>.",
+      "p2": "Le problème vient d’abord de la forme. Autour du trou de l’anneau, les aimants sont serrés les uns contre les autres ; vers l’extérieur, ils s’écartent. Le champ est donc plus fort près du trou. Or un champ fort courbe davantage la trajectoire d’une particule qu’un champ faible. Chaque cercle est ainsi un peu plus serré d’un côté, et il ne se referme jamais tout à fait. Après chaque cercle, la particule se retrouve un peu plus haut, ou un peu plus bas. Comme les ions et les électrons tournent en sens inverse, ils dérivent aussi en sens inverse : les ions vers le haut, les électrons vers le bas.",
+      "p3": "Il y a maintenant un surplus de charges positives en haut et de charges négatives en bas. Entre les deux naît un champ électrique, qui pousse toutes les particules. Or, dans un champ magnétique, une telle poussée a un drôle d’effet : la particule part à angle droit. Ici, cela veut dire vers l’extérieur, pour les ions comme pour les électrons. D’après notre estimation, un simple anneau de la taille de SPARC perdrait son plasma en un millième de seconde environ.",
+      "p4": "Le remède : torsader les lignes de champ, comme les rayures d’un sucre d’orge que l’on aurait courbé en anneau. Chaque ligne passe alors par le haut du plasma, puis par le bas. Le surplus de charges du haut peut filer le long de la ligne vers les charges opposées du bas, et les deux se neutralisent. Plus rien ne pousse vers l’extérieur.",
+      "p5": "Torsadez les lignes avec le curseur et observez la paire. SPARC est conçu pour qu’une ligne proche du bord du plasma fasse une torsade complète en 3,4 tours d’anneau environ. Avec une telle torsade, la paire reste piégée. Mais on peut aussi aller trop loin. Si une ligne fait une torsade complète en un seul tour, c’est tout l’anneau de plasma qui bascule, se déforme et heurte la paroi.",
+      "p6": "Il faut donc une torsade, mais les 18 aimants sont incapables de la créer : leur champ se contente de suivre l’anneau. Alors, qu’est-ce qui torsade les lignes ?"
+    },
+    "current": {
+      "title": "Le plasma se piège lui-même",
+      "p1": "Comment torsader une ligne de champ à l’intérieur d’un anneau que rien ne doit toucher ? Le plasma peut s’en charger lui-même, à condition qu’un fort courant électrique le parcoure.",
+      "p2": "Plein de charges en liberté, un plasma conduit l’électricité, comme un métal. Mais impossible d’y brancher un fil : il faut créer le courant à distance. C’est le travail du <strong>solénoïde central</strong>, une pile de six bobines logée dans le trou de l’anneau. Pendant la décharge, on fait varier progressivement le courant dans ces bobines, et leur champ magnétique varie avec lui. Or un champ magnétique qui varie fait naître un courant dans tout conducteur qui l’entoure. C’est ainsi qu’un transformateur fait passer l’énergie d’une bobine à une autre. Ici, l’anneau de plasma tient le rôle de la seconde bobine.",
+      "p3": "Ce nouveau courant fait le tour de l’anneau. Comme tout courant, il crée son propre champ magnétique, qui s’enroule autour de lui. Ajoutez-y le champ des aimants en D : chaque ligne fait désormais le tour de l’anneau et, en même temps, le tour du plasma. Suivez-en une pendant que le courant monte. Plus il est fort, plus la ligne se torsade, et moins il lui faut de tours d’anneau pour une torsade complète. À la fin, 3,4 tours environ lui suffisent.",
+      "p4": "SPARC est conçu pour que le courant atteigne 8,7 millions d’ampères, soit 8,7 MA, en neuf secondes environ. Et tout ce courant doit passer dans presque rien. Prenez un mètre cube de ce plasma et un mètre cube d’air ordinaire : il y a environ 90 000 fois moins de particules de combustible dans le premier que de molécules dans le second.",
+      "p5": "Il y a un hic. Le solénoïde n’entretient le courant que tant que son champ varie, et ce champ ne peut pas varier indéfiniment. Quand les bobines arrivent à leur limite, la décharge doit prendre fin. C’est pourquoi SPARC doit fonctionner par décharges : environ neuf secondes pour faire monter le courant, dix pour le maintenir, et environ douze pour le faire redescendre.",
+      "p6": "Voilà le plasma retenu, au moins pour un temps. Le courant le réchauffe aussi, mais c’est loin de suffire. Quelle température faut-il donc atteindre ?"
+    },
+    "hot": {
+      "title": "Plus chaud que le Soleil",
+      "p1": "Au centre du Soleil, il fait environ 15,7 millions de degrés, et la fusion s’y fait sans peine. SPARC est conçu pour porter le centre de son plasma à environ 200 millions. Pourquoi une machine doit-elle être tellement plus chaude que le Soleil ?",
+      "p2": "Tous les noyaux ont une charge positive : ils se repoussent donc. Pour que deux d’entre eux s’unissent, ils doivent se percuter assez vite, et plus un gaz est chaud, plus ses particules sont rapides. Le Soleil, lui, se contente de moins de chaleur. Son propre poids comprime son centre, où la pression est environ 10 milliards de fois plus forte qu’au milieu de ce plasma. Aussi serrés, les noyaux se rencontrent bien plus souvent. Et puis, le Soleil a tout son temps. Une machine dispose de bien moins de pression et de bien moins de temps, quelques secondes à peine : c’est par la chaleur qu’elle doit compenser ces deux manques. Dans SPARC, le courant chauffe d’abord le plasma, puis environ 11 mégawatts (MW) d’ondes radio doivent prendre le relais.",
+      "p3": "Vous voici à l’intérieur de la chambre. Au début, des bandes de lumière d’un blanc violacé filent autour de vous. Puis le plasma chauffe, son centre devient transparent et la paroi apparaît derrière. Où est passée la lumière ? Elle venait surtout d’électrons encore attachés à un atome. Quand un tel électron se rapproche du noyau, l’atome émet de la lumière. Au centre, il fait si chaud qu’il ne reste plus un seul atome entier : cette lumière-là n’existe plus. Appuyez sur « Première lueur » pour voir comment tout a commencé, dans une lumière rose qui emplit la chambre.",
+      "p4": "La lumière qui reste dessine les endroits moins chauds : une fine peau autour du plasma et, en haut comme en bas, des traînées brillantes, les <strong>jambes du divertor</strong>, par où les particules sorties du plasma sont conduites jusqu’à la paroi. D’ici, votre regard traverserait donc environ 200 millions de degrés et verrait les tuiles d’en face. Seul un voile pâle, à peine visible, flotterait entre les deux. Les couleurs s’inspirent de vidéos tournées dans des tokamaks plus petits. Quant au moment où le centre deviendra transparent dans SPARC, c’est une supposition de notre part.",
+      "p5": "Et combien de combustible avez-vous devant les yeux ? Dans toute la chambre, il n’y en a qu’environ 20 mg, à peu près le poids d’un grain de riz. Pourtant, à pleine puissance, SPARC est conçu pour en tirer environ 140 MW. Le MIT compare 100 MW à ce que consomme une petite ville, mais ici, il s’agirait de chaleur, et pendant une dizaine de secondes seulement. D’où vient toute cette puissance ?"
+    },
+    "meeting": {
+      "title": "Deux noyaux se rencontrent",
+      "p1": "Toute cette puissance vient de noyaux qui se rencontrent et s’unissent. Mais comment si peu de combustible peut-il suffire ? Et comment l’énergie sort-elle d’un piège construit pour ne rien laisser passer ? Une seule collision répond aux deux questions.",
+      "p2": "Le combustible mélange deux formes lourdes de l’hydrogène : le deutérium et le tritium, qui est radioactif. Ici, une seule paire apparaît à la fois, ralentie des millions de fois. Un noyau de chaque sorte arrive à toute vitesse, et ils se percutent au milieu du plasma. Ils s’unissent, et le nouveau noyau se brise aussitôt en deux morceaux différents : un <strong>noyau d’hélium</strong> et un <strong>neutron</strong>. À eux deux, ils pèsent un tout petit peu moins que les noyaux de départ. La masse manquante est devenue de l’énergie, et les morceaux sont projetés chacun de leur côté à une vitesse folle. À poids égal, la fusion fournit près de quatre millions de fois plus d’énergie que la combustion du charbon, du pétrole ou du gaz.",
+      "p3": "Ensuite, leurs chemins se séparent. Le noyau d’hélium est chargé, donc le champ le rattrape. Il s’enroule autour d’une ligne de champ, bouscule d’autres particules et leur cède son énergie. Le neutron, lui, n’a pas de charge : aucun aimant ne peut le retenir. Il file tout droit à travers la paroi, jusque dans la machine qui l’entoure, et emporte 80 % de l’énergie.",
+      "p4": "Les 20 % qui restent servent aussi. À pleine puissance, SPARC est conçu pour environ 50 milliards de milliards de ces réactions par seconde. D’après notre calcul, leur hélium chaufferait alors le plasma à hauteur d’environ 28 MW, plus du double de ce qu’apportent les ondes radio. À ce stade, le plasma entretiendrait en grande partie sa propre chaleur. La puissance ne serait pas tout à fait régulière pour autant : environ une fois par seconde, elle devrait baisser d’à peu près 10 %, puis remonter.",
+      "p5": "SPARC ne produira pas d’électricité. C’est une expérience, destinée à montrer que la fusion dans un tokamak peut fournir plus de puissance que le chauffage n’en apporte au plasma. Une centrale devrait arrêter les neutrons dans une couche épaisse autour de la chambre, puis transformer leur chaleur en électricité.",
+      "p6": "Tout cela ne marche que si le plasma reste à sa place. Et s’il dérape à pleine puissance ?"
+    },
+    "slip": {
+      "title": "Quand le plasma dérape",
+      "p1": "Qu’est-ce qui pourrait faire déraper le plasma ? Sa forme, déjà. Il est environ deux fois plus haut que large, et une telle silhouette a tendance à glisser vers le haut ou vers le bas : des bobines doivent sans cesse le remettre en place. Une décharge peut aussi échouer parce que le plasma devient trop dense, ou parce que des atomes lourds s’y glissent et dispersent sa chaleur en rayonnement. Quand le piège lâche d’un coup, on parle de disruption. Les ingénieurs en tiennent compte : SPARC est conçu pour tenir le coup même si une décharge à plein champ sur dix se termine ainsi.",
+      "p2": "Dans notre décharge, les bobines perdent le contrôle. Le plasma monte et, en quelques centièmes de seconde, il touche la paroi. Puis sa chaleur disparaît, en un millième de seconde environ, ou peut-être en 50 millionièmes à peine. Le courant passe encore, mais un plasma refroidi conduit mal : le courant s’éteint à son tour. Au plus vite, cela prend 3 à 4 millièmes de seconde, ou millisecondes (ms). Sans courant, pas de torsade, et sans torsade, plus rien ne retient le plasma. La page étire ces instants pour que vous puissiez les suivre.",
+      "p3": "Pour la machine, l’épreuve est rude. Là où le plasma touche la paroi, une partie de son courant passe par l’acier de la <strong>chambre à vide</strong>, et le champ des aimants pousse sur ce courant avec une force qui peut atteindre 50 millions de newtons. C’est le poids d’environ 5 000 tonnes. L’effondrement peut aussi accélérer des électrons, jusqu’à projeter un faisceau contre la paroi à une vitesse proche de celle de la lumière.",
+      "p4": "Rien à voir pourtant, malgré le nom, avec la « fusion du cœur » d’une centrale nucléaire, où c’est le combustible qui fond. La fusion d’atomes n’est pas une réaction en chaîne, il n’y a qu’environ 20 mg de combustible dans la chambre et, dès que le plasma refroidit, la réaction s’arrête d’elle-même.",
+      "p5": "Normalement, une décharge doit se terminer autrement. Choisissez la fin contrôlée : le courant redescend en douceur, en douze secondes environ, tandis que l’anneau se réduit à une mince bande violette, puis s’éteint. Commence alors une longue attente. Les aimants sont refroidis par de l’hélium très froid, et une décharge à pleine puissance en épuise la réserve. Il faudrait environ quatre heures pour en refroidir assez avant la suivante.",
+      "p6": "Et quand tout se passe bien, récupère-t-on plus que ce qu’on a fourni ? Pour le savoir, on compare d’habitude la puissance de fusion au chauffage apporté au plasma. Le meilleur tokamak à ce jour, le JET, en Angleterre, a atteint 67 % en 1997. SPARC, lui, vise plus du double de son chauffage. Sur le papier, il pourrait même atteindre environ onze fois ce chauffage, si l’on y inclut la chaleur due au courant du plasma. Un laboratoire américain, le NIF, a bien franchi les 100 % en 2022, mais ses lasers écrasent une minuscule bille de combustible, sans piège magnétique. Et même un excellent score ne veut pas dire qu’il reste de l’électricité à revendre : il laisse de côté ce que consomment les aimants, le refroidissement et les pompes, et tout ce que gaspillent les systèmes de chauffage.",
+      "p7": "En septembre 2026, l’installation de refroidissement de SPARC avait atteint −265 °C et la pose des aimants était en cours. Il est prévu de mettre la machine en marche en 2027, puis de construire une première centrale, ARC, au début des années 2030. Le plus dur reste à faire. Aucun tokamak n’a encore rendu plus d’énergie que son chauffage ne lui en avait apporté. Et une centrale devra fabriquer son propre tritium, grâce aux neutrons qui s’échappent du piège. Aucune machine à fusion ne l’a encore fait."
+    }
+  }
+}

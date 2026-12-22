@@ -1,0 +1,263 @@
+{
+  "meta": {
+    "title": "So hält ein Fusionsreaktor Plasma fest, das heißer ist als die Sonne",
+    "eyebrow": "Tokamak SPARC",
+    "tagline": "Begleiten Sie SPARC durch einen ganzen Lauf, von der leeren Kammer bis zum letzten Leuchten. Die Maschine wird noch gebaut. Bei jedem Schritt stellt sich dieselbe Frage: Was hindert den heißen Brennstoff am Entkommen?",
+    "description": "Fusionsreaktor in 3D: ein geplanter Lauf des Tokamaks SPARC. So sollen Magnete Brennstoff festhalten, der rund 200 Millionen Grad heiß ist.",
+    "summary": "Ein geplanter Lauf des Tokamaks SPARC: wie Magnete den Brennstoff einfangen, warum die Falle ohne Verdrillung ein Leck hat, warum man durch die heißeste Stelle hindurchsehen kann und was passiert, wenn das Plasma entgleitet.",
+    "socialAlt": "Ein violett leuchtender Plasmaring um eine hohe Kupfersäule, zwischen den beiden auseinandergefahrenen Hälften einer Fusionsanlage in einer dunklen Halle, daneben der Titel „So hält ein Fusionsreaktor Plasma fest, das heißer ist als die Sonne“"
+  },
+  "stage": {
+    "label": "Interaktives Modell eines Fusionsreaktors",
+    "gauge": "Diese Entladung"
+  },
+  "timeline": {
+    "label": "Zeit in der Entladung",
+    "phases": "Zu einem Abschnitt der Entladung springen",
+    "speed": "Wiedergabetempo",
+    "value": "{{clock}}",
+    "clock": "{{seconds}} s",
+    "before": "{{seconds}} s vor dem ersten Leuchten",
+    "during": "{{clock}}, {{phase}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}}-faches Normaltempo der Seite",
+    "phase": {
+      "field": "Magnetfeld",
+      "breakdown": "Erstes Leuchten",
+      "twist": "Stromanstieg",
+      "heat": "Heizphase",
+      "burn": "Volle Leistung",
+      "end": "Ende"
+    },
+    "jump": {
+      "field": "Zur leeren Kammer springen",
+      "breakdown": "Zum ersten Leuchten springen",
+      "twist": "Zum Stromanstieg springen",
+      "heat": "Zur Heizphase springen",
+      "burn": "Zur vollen Leistung springen",
+      "end": "Zum Ende der Entladung springen"
+    },
+    "detail": {
+      "field": "die Magnete sind an, die Kammer ist leer",
+      "breakdown": "ein Hauch Gas leuchtet auf",
+      "twist": "der Strom steigt und verdrillt die Feldlinien",
+      "heat": "das Plasma heizt sich auf, und seine Mitte wird klar",
+      "burn": "das Plasma ist auf voller Leistung, und Atomkerne verschmelzen",
+      "end": "der Strom wird heruntergefahren, und das Leuchten verblasst",
+      "disruption": "das Plasma rutscht gegen die Wand und verliert erst seine Wärme, dann seinen Strom"
+    },
+    "moment": {
+      "firstLight": "Erstes Leuchten",
+      "currentStarts": "Der Strom setzt ein",
+      "clearing": "Die Mitte wird klar",
+      "linesWound": "Linien voll verdrillt",
+      "fullPower": "Volle Leistung",
+      "slipStarts": "Es rutscht weg",
+      "wallTouch": "Es berührt die Wand",
+      "heatLost": "Die Wärme ist weg",
+      "currentLost": "Der Strom ist weg"
+    }
+  },
+  "controls": {
+    "label": "Steuerung des Modells",
+    "twist": "Verdrillung",
+    "twistOptions": {
+      "off": "Unverdrillt",
+      "on": "Verdrillt"
+    },
+    "ending": "Ende",
+    "endingOptions": {
+      "clean": "Kontrolliert",
+      "disruption": "Disruption"
+    },
+    "framingOptions": {
+      "closed": "Geschlossen",
+      "parted": "Offen",
+      "inside": "In der Kammer",
+      "section": "Halbiert",
+      "meeting": "Zusammenstoß ganz nah"
+    },
+    "groups": {
+      "framing": "Kameraansicht",
+      "moment": "Zu einem Moment springen",
+      "ending": "So endet die Entladung"
+    },
+    "views": {
+      "magnets": {
+        "name": "Magnete",
+        "short": "Magnete",
+        "hint": "Magnete und feste Teile der Maschine zeigen (M)"
+      },
+      "plasma": {
+        "name": "Plasma",
+        "short": "Plasma",
+        "hint": "Leuchten des Plasmas zeigen (P)"
+      },
+      "fieldLines": {
+        "name": "Feldlinien",
+        "short": "Linien",
+        "hint": "Magnetische Feldlinien zeigen (F)"
+      },
+      "particles": {
+        "name": "Teilchen",
+        "short": "Teilchen",
+        "hint": "Einzelne Teilchen zeigen, viel zu groß gezeichnet (C)"
+      },
+      "labels": {
+        "name": "Beschriftungen",
+        "short": "Namen",
+        "hint": "Namen der Teile zeigen (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Zeit ab dem ersten Leuchten",
+    "temperature": "Mitte des Plasmas",
+    "current": "Strom im Plasma",
+    "twistLaps": "Länge einer Windung",
+    "power": "Fusionsleistung"
+  },
+  "units": {
+    "seconds": "{{value}} s",
+    "millionDegrees": "{{value}} Mio. °C",
+    "megaamperes": "{{value}} MA",
+    "megawatts": "{{value}} MW",
+    "laps": "{{value}} Runden",
+    "pace": "{{value}} ms der Entladung",
+    "paceSeconds": "{{value}} s der Entladung",
+    "powerValue": "{{out}} MW bei {{in}} MW Heizung",
+    "noPlasma": "kein Plasma",
+    "noTwist": "nicht verdrillt",
+    "noFusion": "keine",
+    "keepsGoing": "immer weiter",
+    "outcome": {
+      "lost": "das Paar prallt gegen die Wand",
+      "held": "das Paar bleibt in der Falle",
+      "kink": "der ganze Ring knickt ein"
+    }
+  },
+  "chapters": {
+    "trap": {
+      "magnets": "Hauptmagnete",
+      "magnetsValue": "18 Stück, je 4,3 m hoch",
+      "field": "Magnetfeld im Plasma",
+      "fieldValue": "12,2 T",
+      "gap": "Abstand zwischen Plasma und Magnet",
+      "gapValue": "an der engsten Stelle etwa 20 cm"
+    },
+    "leak": {
+      "twist": "Länge einer Windung",
+      "less": "Gerade Linien",
+      "more": "Eng gewunden",
+      "outcome": "Was passiert",
+      "laps": "So weit kommt das Paar",
+      "scale": "Feldlinien und einzelne Teilchen könnte keine Kamera zeigen. Hier und in den späteren Kapiteln sind sie deshalb gezeichnet. Die Spiralbahnen der beiden Teilchen sind in diesem Kapitel gewaltig vergrößert: Ein echtes Ion kreist nur 1 bis 3 mm von seiner Linie entfernt, ein Elektron noch viel dichter. Außerdem läuft das Paar extrem verlangsamt. Gemessen daran wandert es viel zu schnell nach oben und unten, und ein echtes Elektron wäre auf seinen Runden viel schneller als das Ion. Ab welcher Verdrillung das Paar in der Falle bleibt, haben wir für das Modell selbst festgelegt."
+    },
+    "current": {
+      "now": "Strom im Plasma",
+      "twist": "Länge einer Windung",
+      "solenoid": "Transformatorspule",
+      "solenoidValue": "sechs Spulen, zusammen etwa 3,8 m hoch"
+    },
+    "hot": {
+      "sun": "Mitte der Sonne",
+      "sunValue": "etwa 15,7 Mio. °C",
+      "average": "SPARC-Plasma im Schnitt",
+      "averageValue": "etwa 85 Mio. °C",
+      "centre": "Mitte des SPARC-Plasmas",
+      "centreValue": "etwa 200 Mio. °C",
+      "fuel": "Brennstoff in der ganzen Kammer",
+      "fuelValue": "etwa 20 mg"
+    },
+    "meeting": {
+      "helium": "Heliumkern",
+      "heliumValue": "20 % der Energie, bleibt drin",
+      "neutron": "Neutron",
+      "neutronValue": "80 % der Energie, fliegt hinaus",
+      "power": "Fusionsleistung jetzt"
+    },
+    "slip": {
+      "pace": "Eine Sekunde am Bildschirm zeigt",
+      "jet": "JET, der bisher beste Tokamak",
+      "jetValue": "67 % der Heizleistung (1997)",
+      "nif": "NIF, mit Lasern",
+      "nifValue": "über 100 % der Laserenergie (2022)",
+      "goal": "Ziel von SPARC",
+      "goalValue": "über 200 % der Heizleistung",
+      "counts": "Beim NIF ist nur die Laserenergie gerechnet, die das beschossene Ziel auch erreicht hat."
+    }
+  },
+  "parts": {
+    "magnets": "Hauptmagnete (18)",
+    "solenoid": "Transformatorspule",
+    "ringCoils": "Gürtelspulen",
+    "vessel": "Vakuumgefäß",
+    "wall": "Wolframwand",
+    "legs": "Divertorbeine",
+    "plasma": "Plasma",
+    "ports": "Stutzen",
+    "cryostat": "Kryostat",
+    "fieldLine": "Feldlinie",
+    "ion": "Ion",
+    "electron": "Elektron",
+    "helium": "Heliumkern",
+    "neutron": "Neutron"
+  },
+  "sections": {
+    "trap": {
+      "title": "Brennstoff, den keine Wand halten kann",
+      "p1": "Zwei Hälften einer Maschine fahren auseinander, und dazwischen leuchtet ein Ring aus Gas auf. Dieses Gas ist Brennstoff für die Kernfusion. Dabei verschmelzen zwei kleine Atomkerne zu einem größeren. Das setzt viel Energie frei, klappt aber nur, wenn der Brennstoff extrem heiß ist. Tief im Inneren des leuchtenden Gases sollen es etwa 200 Millionen Grad werden. Jeder feste Stoff wäre da längst verdampft. Worin also bewahrt man so einen Brennstoff auf?",
+      "p2": "Die Hitze selbst hilft dabei. Jedes Atom besteht aus einem Kern und den <strong>Elektronen</strong> um ihn herum. In so heißem Gas fallen die Atome auseinander, und die Elektronen fliegen frei umher. Was von jedem Atom übrig bleibt, heißt <strong>Ion</strong>. Ionen sind elektrisch positiv geladen, Elektronen negativ. Ein Gas aus solchen losen Ladungen nennt man <strong>Plasma</strong>, und das lässt sich mit Magneten festhalten. Denn ein Magnetfeld lenkt jedes geladene Teilchen ab, das sich darin bewegt.",
+      "p3": "Ein Magnetfeld stellt man meist mit <strong>Feldlinien</strong> dar. Sie zeigen, in welche Richtung eine Kompassnadel weisen würde. Quer zu ihnen kommt ein geladenes Teilchen kaum voran. Es kreist um eine Linie und gleitet an ihr entlang, ein bisschen wie eine Perle auf einem Draht. Ein gerader Draht hat aber zwei Enden, und dort würde die Perle herunterrutschen. Deshalb biegen 18 D-förmige <strong>Hauptmagnete</strong> die Linien zu einem Ring. Der hat kein Ende.",
+      "p4": "Im Plasma sollen diese Magnete ein Feld von 12,2 Tesla (T) erzeugen. Das ist etwa achtmal so stark wie in einem MRT-Gerät mit 1,5 T. Dafür braucht es gewaltige Ströme, und die können die Magnete nur führen, wenn sie sehr kalt sind. Sie sollen bei −265 °C arbeiten. Das ist kälter als auf dem Pluto. So liegen die heißeste und die kälteste Stelle dieser Maschine nur etwa 80 cm auseinander.",
+      "p5": "Eine solche ringförmige Falle heißt Tokamak. Der Tokamak hier ist SPARC, den Commonwealth Fusion Systems in Massachusetts baut. Gelaufen ist er noch nie, das Unternehmen will ihn 2027 einschalten. Diese Seite zeigt deshalb einen geplanten Lauf, wie er sich aus dem veröffentlichten Entwurf ergibt. Er dauert etwa eine halbe Minute. In der Fusionsforschung heißt so ein Lauf Entladung, weil dabei Strom durch ein Gas fließt, wie in einer Leuchtstoffröhre.",
+      "p6": "Im Betrieb ist ein echter Tokamak immer geschlossen. Wir öffnen ihn, damit Sie hineinsehen können. Dafür blenden wir den <strong>Kryostaten</strong> aus, einen Stahlbehälter, der wie eine Thermoskanne die Kälte drinnen hält. Außerdem schneiden wir die großen <strong>Gürtelspulen</strong> durch, die sich rings um die ganze Maschine legen. Der Mensch daneben steht nur da, damit Sie sehen, wie groß alles ist. Die Ansicht „Halbiert“ geht noch weiter und nimmt eine Hälfte ganz weg. Dann blicken Sie von oben auf den freiliegenden Ring, der in einem Bogen aus der verbliebenen Hälfte ragt.",
+      "p7": "Ein Ring ohne Ende klingt nach der perfekten Falle. Doch wenn das schon alles wäre, dann wäre das Plasma fast sofort wieder weg."
+    },
+    "leak": {
+      "title": "Die Falle hat ein Leck",
+      "p1": "Wenn eine Feldlinie kein Ende hat, wie kommt dann überhaupt etwas heraus? Die Kammer ist hier aus klarem Glas, und ein Ion und ein Elektron laufen in entgegengesetzter Richtung durch den Ring. Beide kreisen um ihre <strong>Feldlinie</strong>, ganz wie sie sollen. Trotzdem wandert das Ion langsam nach oben und das Elektron nach unten. Dann driften beide nach außen, und noch bevor ihre zweite Runde zu Ende ist, prallen sie gegen die <strong>Wolframwand</strong>.",
+      "p2": "Das Problem beginnt mit der Form. Am Loch in der Mitte drängen sich die Magnete dicht zusammen, außen stehen sie weiter auseinander. Darum ist das Feld in der Nähe des Lochs stärker. Ein starkes Feld krümmt die Bahn eines Teilchens enger als ein schwaches. Jeder Kreis ist also auf einer Seite ein wenig enger und schließt sich nie ganz. Nach jeder Umdrehung sitzt das Teilchen ein kleines Stück höher oder tiefer. Elektronen kreisen andersherum als Ionen, deshalb wandern sie auch in die andere Richtung: Ionen nach oben, Elektronen nach unten.",
+      "p3": "Nun sammelt sich oben positive Ladung und unten negative. Dazwischen baut sich ein elektrisches Feld auf, und das übt auf jedes Teilchen eine Kraft aus. In einem Magnetfeld hat das eine seltsame Folge: Das Teilchen weicht im rechten Winkel zu dieser Kraft aus. Hier geht es also nach außen, und zwar für Ionen und Elektronen gleichermaßen. Nach unserer Schätzung würde ein einfacher Ring, so groß wie SPARC, sein Plasma in etwa einer Tausendstelsekunde verlieren.",
+      "p4": "Dagegen hilft es, die Feldlinien zu verdrillen, wie die Streifen einer Zuckerstange, die man zum Ring gebogen hat. Dann läuft jede Linie mal oben und mal unten durch das Plasma. Die überschüssige Ladung von oben kann an der Linie entlang zur entgegengesetzten Ladung unten fließen, und beide gleichen sich aus. Nichts treibt die Teilchen mehr nach außen.",
+      "p5": "Verdrillen Sie die Linien mit dem Regler und beobachten Sie das Paar. SPARC ist so ausgelegt, dass eine Linie nahe am Plasmarand etwa 3,4 Runden durch den Ring braucht, bis sie sich einmal ganz um das Plasma gewunden hat. Das ist eine volle Windung. Mit so viel Verdrillung bleibt das Paar drin. Man kann es aber auch übertreiben. Macht eine Linie schon in einer einzigen Runde eine volle Windung, dann neigt sich der ganze Plasmaring, knickt ein und prallt gegen die Wand.",
+      "p6": "Die Falle braucht also Verdrillung, aber die 18 Hauptmagnete können keine erzeugen. Ihr Feld läuft ohne jede Drehung am Ring entlang. Was verdrillt dann die Linien?"
+    },
+    "current": {
+      "title": "Das Plasma hält sich selbst",
+      "p1": "Wie verdrillt man eine Feldlinie in einem Ring, den nichts berühren darf? Das kann das Plasma selbst übernehmen, wenn ein starker elektrischer Strom hindurchfließt.",
+      "p2": "Ein Plasma ist voller loser Ladungen, also leitet es Strom, so wie ein Metall. Ein Kabel lässt sich daran aber nicht anschließen. Man muss den Strom aus der Entfernung antreiben, und das ist die Aufgabe der <strong>Transformatorspule</strong>, auch Zentralsolenoid genannt. Sie steht im Loch des Rings und besteht aus sechs gestapelten Spulen. Während der Entladung wird der Strom in diesen Spulen stetig verändert, und mit ihm ändert sich ihr Magnetfeld. Und ein Magnetfeld, das sich ändert, treibt in jedem Leiter ringsum einen Strom an. Genauso gibt ein Transformator Leistung von einer Spule an die andere weiter. Hier ist der Plasmaring die zweite Spule.",
+      "p3": "Der neue Strom fließt im Kreis durch den Ring. Wie jeder Strom erzeugt er ein eigenes Magnetfeld, und das legt sich rings um ihn. Dazu kommt das Feld der Hauptmagnete. Zusammen ergibt das Linien, die am Ring entlanglaufen und sich dabei um das Plasma winden. Folgen Sie einer Linie, während der Strom steigt. Je stärker er wird, desto enger windet sie sich und desto weniger Runden braucht sie für eine volle Windung. Am Ende sind es etwa 3,4.",
+      "p4": "Bei SPARC soll der Strom in etwa neun Sekunden auf 8,7 Millionen Ampere (MA) steigen. Und das alles soll durch fast nichts fließen. Vergleichen Sie einen Kubikmeter dieses Plasmas mit einem Kubikmeter gewöhnlicher Luft: Im Plasma sind etwa 90.000-mal weniger Brennstoffteilchen als Moleküle in der Luft.",
+      "p5": "Die Sache hat einen Haken. Die Transformatorspule treibt den Strom nur an, solange sich ihr Feld ändert, und das geht nicht ewig. Sind die Spulen an ihrer Grenze, muss die Entladung enden. Deshalb ist SPARC für einzelne Entladungen geplant: etwa neun Sekunden, um den Strom aufzubauen, zehn, um ihn zu halten, und etwa zwölf, um ihn wieder herunterzufahren.",
+      "p6": "Das Plasma wird also gehalten, zumindest eine Zeit lang. Der Strom wärmt es auch, aber längst nicht genug. Wie heiß muss es denn werden?"
+    },
+    "hot": {
+      "title": "Heißer als die Sonne",
+      "p1": "In der Mitte der Sonne sind es etwa 15,7 Millionen Grad, und die Fusion läuft dort problemlos. In der Mitte des SPARC-Plasmas sollen es etwa 200 Millionen werden. Warum muss es in einer Maschine so viel heißer sein als in der Sonne?",
+      "p2": "Alle Atomkerne sind positiv geladen und stoßen sich deshalb ab. Zwei von ihnen verschmelzen nur, wenn sie schnell genug zusammenprallen, und je heißer ein Gas ist, desto schneller sind seine Teilchen. Die Sonne kommt mit weniger Hitze aus. Ihr eigenes Gewicht presst ihre Mitte zusammen, und der Druck ist dort etwa 10 Milliarden Mal so hoch wie mitten in diesem Plasma. So dicht gepackt treffen Kerne viel öfter aufeinander. Außerdem hat es die Sonne nicht eilig. Eine Maschine hat viel weniger Druck und nur ein paar Sekunden Zeit. Beides muss sie mit Hitze wettmachen. Bei SPARC sorgt der Strom für die erste Wärme, danach sollen Radiowellen mit etwa 11 Megawatt (MW) übernehmen.",
+      "p3": "Sie sind jetzt in der Kammer. Zuerst jagen violett-weiße Lichtbänder um Sie herum. Dann wird das Plasma heißer, seine Mitte wird klar, und dahinter ist die Wand zu sehen. Wo ist das Licht geblieben? Es kam vor allem von Elektronen, die noch zu einem Atom gehörten. Fällt so ein Elektron näher an den Kern, gibt das Atom Licht ab. In der heißen Mitte gibt es keine ganzen Atome mehr, also fehlt dieses Licht. Mit dem Knopf „Erstes Leuchten“ sehen Sie, wie alles anfing: mit rosa Licht überall.",
+      "p4": "Das Licht, das bleibt, zeigt die kühleren Stellen: eine dünne Haut um das Plasma und die hellen <strong>Divertorbeine</strong> oben und unten. So heißen die schmalen Ausläufer, in denen Teilchen aus dem Plasma gezielt zur Wand gelenkt werden. Von hier aus würden Sie also mitten durch etwa 200 Millionen Grad hindurchsehen und die Kacheln auf der anderen Seite erkennen. Dazwischen hinge nur ein schwacher, blasser Schleier. Die Farben richten sich nach Videos aus kleineren Tokamaks. Wie früh die Mitte bei SPARC klar wird, ist unsere Vermutung.",
+      "p5": "Und durch wie viel Brennstoff sehen Sie da? In der ganzen Kammer sind es nur etwa 20 mg, ungefähr so viel, wie ein Reiskorn wiegt. Trotzdem soll SPARC daraus bei voller Leistung etwa 140 MW holen. Das MIT vergleicht 100 MW mit dem, was eine kleine Stadt verbraucht. Hier wäre es allerdings Wärme, und das nur etwa zehn Sekunden lang. Woher kommt so viel Leistung?"
+    },
+    "meeting": {
+      "title": "Zwei Kerne treffen sich",
+      "p1": "Die Leistung kommt von Atomkernen, die sich treffen und verschmelzen. Aber warum reicht dafür so wenig Brennstoff? Und wie kommt die Energie aus einer Falle, die nichts herauslassen soll? Ein einziger Zusammenstoß beantwortet beide Fragen.",
+      "p2": "Der Brennstoff ist eine Mischung aus zwei schweren Sorten Wasserstoff: Deuterium und das radioaktive Tritium. Wir zeigen immer nur ein Paar, millionenfach verlangsamt. Von jeder Sorte fliegt ein Kern heran, und mitten im Plasma treffen sie sich. Sie verschmelzen, und sofort zerbricht der neue Kern in zwei ungleiche Teile: einen <strong>Heliumkern</strong> und ein <strong>Neutron</strong>. Zusammen wiegen sie etwas weniger als die beiden Kerne vorher. Die fehlende Masse ist zu Energie geworden, und die Teile schießen mit enormem Tempo auseinander. Bei gleichem Gewicht liefert die Fusion fast vier Millionen Mal so viel Energie wie das Verbrennen von Kohle, Öl oder Gas.",
+      "p3": "Von hier an gehen die beiden getrennte Wege. Der Heliumkern ist geladen, also fängt das Magnetfeld ihn ein. Er schraubt sich an einer Feldlinie entlang, stößt mit anderen Teilchen zusammen und gibt seine Energie an sie ab. Das Neutron hat keine Ladung, deshalb kann kein Magnet es halten. Es fliegt geradewegs durch die Wand in die Maschine ringsum und nimmt 80 % der Energie mit.",
+      "p4": "Auch die 20 %, die drinbleiben, sind nützlich. Bei voller Leistung ist SPARC auf etwa 50 Trillionen solcher Reaktionen pro Sekunde ausgelegt. Das ist eine 5 mit 19 Nullen. Das Helium daraus würde das Plasma nach unserer Rechnung mit etwa 28 MW heizen, mehr als doppelt so stark wie die Radiowellen. Von da an hält sich das Plasma größtenteils selbst heiß. Ganz gleichmäßig ist die Leistung aber nicht: Etwa einmal pro Sekunde dürfte sie um rund 10 % absacken und sich wieder erholen.",
+      "p5": "Strom erzeugen wird SPARC nicht. Die Anlage ist ein Experiment und soll zeigen, dass die Fusion in einem Tokamak mehr Leistung bringen kann, als die Heizung ins Plasma steckt. Ein Kraftwerk müsste die Neutronen in einer dicken Schicht rund um die Kammer auffangen und aus ihrer Wärme Strom machen.",
+      "p6": "Das alles geht nur, solange das Plasma an seinem Platz bleibt. Was passiert, wenn es bei voller Leistung wegrutscht?"
+    },
+    "slip": {
+      "title": "Wenn das Plasma entgleitet",
+      "p1": "Warum sollte das Plasma überhaupt wegrutschen? Zum Beispiel wegen seiner Form. Es ist etwa doppelt so hoch wie breit und gleitet deshalb leicht nach oben oder unten ab. Spulen müssen es ständig zurückschieben. Eine Entladung kann auch scheitern, weil das Plasma zu dicht wird oder weil schwere Atome hineingeraten und seine Wärme abstrahlen. Wenn die Falle plötzlich versagt und das Plasma zusammenbricht, spricht man von einer Disruption. Im Entwurf ist das eingeplant: SPARC soll es sogar verkraften, wenn jede zehnte Entladung bei vollem Magnetfeld so endet.",
+      "p2": "In unserer Entladung verlieren die Spulen die Kontrolle. Das Plasma driftet nach oben und berührt innerhalb von Hundertstelsekunden die Wand. Dann verliert es seine Wärme, in etwa einer Tausendstelsekunde, vielleicht sogar in nur 50 Millionstelsekunden. Der Strom fließt noch, aber ein abgekühltes Plasma leitet schlecht, und so versiegt auch er. Im schnellsten Fall dauert das 3 bis 4 Tausendstelsekunden, also Millisekunden (ms). Ohne Strom gibt es keine Verdrillung, und ohne Verdrillung gibt es nichts mehr, was das Plasma hält. Diese Momente laufen hier stark verlangsamt, damit Sie ihnen folgen können.",
+      "p3": "Für die Maschine ist das eine harte Belastung. Wo das Plasma die Wand berührt, nimmt ein Teil seines Stroms den Weg durch das stählerne <strong>Vakuumgefäß</strong>. Auf diesen Strom drückt das Feld der Magnete mit einer Kraft von bis zu 50 Millionen Newton. Das entspricht dem Gewicht von etwa 5.000 Tonnen. Außerdem kann der Zusammenbruch Elektronen beschleunigen, bis sie als Strahl fast mit Lichtgeschwindigkeit auf die Wand treffen.",
+      "p4": "Eine Kernschmelze ist das aber nicht. Fusion ist keine Kettenreaktion, in der Kammer sind nur etwa 20 mg Brennstoff, und sobald das Plasma abkühlt, hört die Fusion von selbst auf.",
+      "p5": "Eigentlich soll eine Entladung anders enden. Wählen Sie „Kontrolliert“, dann wird der Strom über etwa zwölf Sekunden sanft heruntergefahren. Der Ring schrumpft dabei zu einem dünnen violetten Band und erlischt. Danach heißt es lange warten. Die Magnete werden mit sehr kaltem Helium gekühlt, und eine Entladung bei voller Leistung braucht den Vorrat auf. Bis wieder genug Helium für die nächste gekühlt ist, würden etwa vier Stunden vergehen.",
+      "p6": "Und wenn nichts schiefgeht, bekommt man dann mehr heraus, als man hineinsteckt? Üblicherweise vergleicht man dafür die Fusionsleistung mit der Heizleistung, die ins Plasma geht. Der bisher beste Tokamak, JET in England, kam 1997 auf 67 %. SPARC soll mehr als das Doppelte der Heizleistung liefern. Auf dem Papier könnte der Entwurf etwa das Elffache erreichen, wenn man die Wärme aus dem Strom im Plasma mit zur Heizung zählt. Ein Labor in den USA, das NIF, hat die 100 % im Jahr 2022 tatsächlich übertroffen. Dort pressen allerdings Laser ein winziges Brennstoffkügelchen zusammen, ganz ohne Magnetfalle. Und selbst ein hoher Wert bedeutet nicht, dass Strom übrig bleibt. Nicht mitgezählt ist, was Magnete, Kühlung und Pumpen verbrauchen und was in den Heizanlagen verloren geht.",
+      "p7": "Im September 2026 hatte die Kühlanlage von SPARC bereits −265 °C erreicht, und die Magnete wurden gerade eingebaut. Eingeschaltet werden soll SPARC 2027, und Anfang der 2030er-Jahre soll ein erstes Kraftwerk namens ARC entstehen. Das Schwerste steht noch bevor. Bisher hat kein Tokamak mehr Leistung geliefert, als seine Heizung hineingesteckt hat. Und ein Kraftwerk wird sein Tritium selbst herstellen müssen, mithilfe der Neutronen, die aus der Falle fliegen. Auch das hat noch keine Fusionsanlage geschafft."
+    }
+  }
+}
