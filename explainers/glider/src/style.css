@@ -15,9 +15,3 @@
 .range-widget {
   --readout-min-width: 9rem;
 }
-
-@media (pointer: coarse) {
-  .chip[data-action='glider'] {
-    min-height: 44px;
-  }
-}

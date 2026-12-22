@@ -510,6 +510,13 @@ builds the widget's DOM, so anything an explainer puts inside or around it stays
 its own. Package CSS may extend the core classes; they are a base, not a closed
 design.
 
+`src/core/styles/prose.css` already styles what chapters share: `.chip` with its
+44 px touch height, `.range-widget` with a wrapping header, and `.readouts`, the
+two-column value list that becomes one column on a phone. A package's `style.css`
+holds only its tones, its own widgets and real exceptions, never a copy of these
+rules. A numbered `.signal-path` list is optional: import
+`@core/styles/signal-path.css` and set `--signal-path-tone`.
+
 `mountRangeWidget(root, store, options)` in `src/core/ui/rangeWidget.ts` drives a
 slider with a value and readouts:
 

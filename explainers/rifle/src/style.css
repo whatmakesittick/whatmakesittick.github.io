@@ -93,14 +93,6 @@
   --tone: var(--ready);
 }
 
-@media (pointer: coarse) {
-  .chip[data-action='moment'],
-  .chip[data-action='gasPort'],
-  .chip[data-action='comparison'] {
-    min-height: 44px;
-  }
-}
-
 @media (max-width: 480px) {
   .section-readouts:has([data-readout='overview-cycle']),
   .section-readouts:has([data-readout='cartridge-pressure']),

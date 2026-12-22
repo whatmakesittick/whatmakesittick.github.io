@@ -128,15 +128,6 @@
   --tone: var(--atria);
 }
 
-@media (pointer: coarse) {
-  .chip[data-action='chamber'],
-  .chip[data-action='valve'],
-  .chip[data-action='wave'],
-  .chip[data-action='fitness'] {
-    min-height: 44px;
-  }
-}
-
 .gauge .readouts {
   width: 12.5rem;
 }
