@@ -41,8 +41,8 @@
     "detail": {
       "field": "the magnets are on and the chamber is empty",
       "breakdown": "a puff of gas lights up",
-      "twist": "the current rises and winds up the field lines",
-      "heat": "the plasma heats up and its middle clears",
+      "twist": "the current rises, winds up the field lines, and the middle of the plasma clears",
+      "heat": "radio waves heat the plasma towards full power",
       "burn": "the plasma is at full power and nuclei are fusing",
       "end": "the current is brought down and the light fades",
       "disruption": "the plasma slips to the wall and loses its heat, then its current"
@@ -123,10 +123,12 @@
     "millionDegrees": "{{value}} million °C",
     "megaamperes": "{{value}} MA",
     "megawatts": "{{value}} MW",
+    "kilowatts": "about {{value}} kW",
     "laps": "{{value}} laps",
     "pace": "{{value}} ms of the shot",
     "paceSeconds": "{{value}} s of the shot",
     "powerValue": "{{out}} MW, with {{in}} MW of heating",
+    "powerValueSmall": "about {{out}} kW, with {{in}} MW of heating",
     "noPlasma": "no plasma",
     "noTwist": "no twist",
     "noFusion": "none",
@@ -168,7 +170,10 @@
       "centre": "Centre of SPARC's plasma",
       "centreValue": "about 200 million °C",
       "fuel": "Fuel in the whole chamber",
-      "fuelValue": "about 20 mg"
+      "fuelValue": "about 20 mg",
+      "temperature": "Temperature at the centre",
+      "full": "SPARC at full power",
+      "scale": "The amount of fuel stays the same at every step. The powers are our estimate, scaled from SPARC's design, and rough below 100 million degrees. Real reactions give off no light you could see, so we draw the flashes in."
     },
     "meeting": {
       "helium": "Helium nucleus",
@@ -236,8 +241,10 @@
     "hot": {
       "title": "Hotter than the Sun",
       "p1": "The centre of the Sun is at about 15.7 million degrees, and fusion runs there without trouble. The centre of SPARC's plasma is designed to reach about 200 million. Why does a machine have to be so much hotter than the Sun?",
-      "p2": "All nuclei have a positive charge, so they push each other away. Two of them join only if they crash together fast enough, and in a hotter gas the particles move faster. The Sun can get by with less heat. Its own weight squeezes its centre, and the pressure there is about 10 billion times higher than in the middle of this plasma. Packed that tightly, nuclei meet far more often. The Sun is also in no hurry. A machine has far less pressure and only a few seconds, so it has to make up for both with heat. In SPARC the current gives the plasma its first warmth, and then about 11 megawatts (MW) of radio waves are meant to take over.",
-      "p3": "You are now inside the chamber. At first, bands of violet-white light race around you. Then, as the plasma gets hotter, its middle clears and you can see the wall behind it. Where did the light go? It came mostly from electrons that still belonged to an atom. When such an electron drops closer to the nucleus, the atom gives off light. In the hot middle no whole atoms are left, so this kind of light is missing. Press First light to see how it all began, with pink light everywhere.",
+      "p2": "All nuclei have a positive charge, so they push each other away. Two of them join only if they crash together fast enough, and in a hotter gas the particles move faster. The Sun can get by with less heat. Its own weight squeezes its centre, and the pressure there is about 10 billion times higher than in the middle of this plasma. Packed that tightly, nuclei meet far more often. The Sun is also in no hurry. It burns ordinary hydrogen, in a different and far slower reaction than the one in this machine.",
+      "p2b": "A machine has far less pressure and only a few seconds, so it has to make up for both with heat. In SPARC the current gives the plasma its first warmth, and then about 11 megawatts (MW) of radio waves are meant to take over.",
+      "try": "You are now inside the chamber, so try it. Drag the temperature from the centre of the Sun up to SPARC's full heat. Each flash stands for a huge number of reactions. At the Sun's temperature they are so rare that the whole machine would give only a few kilowatts. SPARC is meant to get about 13 times hotter, and its power would come out more than ten thousand times higher.",
+      "p3": "In a real shot the heat has to build up first. At the start, bands of violet-white light race around you. Then the middle of the plasma clears, and you can see the wall behind it. This happens early, long before the plasma is at its hottest. Where did the light go? It came mostly from electrons that still belonged to an atom. When such an electron drops closer to the nucleus, the atom gives off light. In the hot middle no whole atoms are left, so this kind of light is missing. Press First light to see how it all began, with pink light everywhere.",
       "p4": "The light that remains marks the cooler places: a thin skin around the plasma, and the bright <strong>divertor legs</strong> above and below, where particles that leave the plasma are led to the wall. So from here you would look straight through about 200 million degrees and see the tiles on the other side. Only a faint, pale haze would hang in between. The colours follow video from smaller tokamaks. How soon the middle clears in SPARC is our guess.",
       "p5": "And how much fuel are you looking through? In the whole chamber there is only about 20 mg, roughly the weight of a grain of rice. Yet at full power SPARC is designed to get about 140 MW out of it. MIT compares 100 MW with what a small city uses, though here it would come as heat, and only for about ten seconds. Where does all that power come from?"
     },

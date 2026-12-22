@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { ENDING_IDS } from '../ids';
 import type { ShotChoices } from '../ids';
-import { CYCLE_UNITS, MOMENTS } from './phases';
+import { fusionPowerAt } from './fusionPower';
+import { CYCLE_UNITS, MIDDLE_CLEAR, MOMENTS } from './phases';
 import { FULL_POWER, MAX_LIFT_M, shotAt } from './shot';
 import { TWIST_AT_FULL_POWER } from './twist';
 
@@ -42,6 +43,28 @@ describe('shotAt', () => {
   it.each([CLEAN, DISRUPTED, NO_TWIST])('leaves something lit in the last frame', (choices) => {
     const { wallGlow, edge } = shotAt(CYCLE_UNITS, choices);
     expect(Math.max(wallGlow, edge)).toBeGreaterThan(0);
+  });
+
+  it('clears the middle by about 10 million degrees', () => {
+    const shot = shotAt(MIDDLE_CLEAR, CLEAN);
+    expect(shot.clarity).toBe(1);
+    expect(shot.temperature).toBeLessThanOrEqual(10);
+  });
+
+  it('takes the fusion power from the temperature, with small dips at full power', () => {
+    [10, 17, 19.5, 21, 31].forEach((phase) => {
+      const { fusionPower, temperature } = shotAt(phase, CLEAN);
+      expect(fusionPower).toBeCloseTo(fusionPowerAt(temperature));
+    });
+    const dips = Array.from({ length: 80 }, (_, step) => shotAt(21 + step / 10, CLEAN).fusionPower);
+    expect(Math.min(...dips)).toBeLessThan(0.95 * FULL_POWER.fusion);
+    expect(Math.min(...dips)).toBeGreaterThan(0.89 * FULL_POWER.fusion);
+  });
+
+  it('changes only the heat and the power for a chosen temperature', () => {
+    const design = shotAt(MOMENTS.fullPower, CLEAN);
+    const chosen = shotAt(MOMENTS.fullPower, { ...CLEAN, temperature: 50 });
+    expect(chosen).toEqual({ ...design, temperature: 50, fusionPower: fusionPowerAt(50) });
   });
 
   it('lifts the plasma to the wall only in a disruption', () => {

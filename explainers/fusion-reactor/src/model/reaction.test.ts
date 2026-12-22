@@ -3,7 +3,7 @@ import { axisDistance } from './geometry';
 import { MEETING_POINT, REACTION_PERIOD, reactionAt } from './reaction';
 import { FULL_POWER } from './shot';
 
-const BURN_START = 19;
+const BURN_START = 21;
 const at = (share: number) => reactionAt(BURN_START + share * REACTION_PERIOD, FULL_POWER.fusion);
 const travelled = (point: readonly number[]) =>
   Math.hypot(...point.map((value, axis) => value - MEETING_POINT[axis]));
@@ -11,7 +11,7 @@ const travelled = (point: readonly number[]) =>
 describe('reactionAt', () => {
   it('is idle outside the burn', () => {
     expect(reactionAt(10, 0).stage).toBe('idle');
-    expect(reactionAt(28, FULL_POWER.fusion).strength).toBe(0);
+    expect(reactionAt(30, FULL_POWER.fusion).strength).toBe(0);
   });
 
   it('approaches, merges, and flies apart', () => {

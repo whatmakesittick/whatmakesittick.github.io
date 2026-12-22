@@ -15,6 +15,7 @@ const LIVE_ROWS = [
   'leakLaps',
   'currentNow',
   'currentTwist',
+  'fusionAtTemperature',
   'fusionNow',
   'slipPace',
 ];
@@ -34,8 +35,8 @@ function chip(action: string, value: string): HTMLElement {
   return find(`[data-action="${action}"][data-value="${value}"]`);
 }
 
-function slide(value: number): void {
-  const slider = find<HTMLInputElement>('[data-control="twist"]');
+function slide(value: number, control = 'twist'): void {
+  const slider = find<HTMLInputElement>(`[data-control="${control}"]`);
   slider.value = String(value);
   slider.dispatchEvent(new Event('input', { bubbles: true }));
 }
@@ -63,7 +64,7 @@ describe('fusion reactor controls', () => {
 
   it('fills every live row and gauge row through the shot', () => {
     mount();
-    [0, 4, 5, 12, 20, 31.5, 36].forEach((phase) => {
+    [0, 4, 5, 12, 22, 33.5, 38].forEach((phase) => {
       store.getState().setPhase(phase);
       LIVE_ROWS.forEach((id) => expect(isFilled(live(id)), id).toBe(true));
       FUSION_READOUTS.forEach(({ id }) => expect(isFilled(gauge(id)), id).toBe(true));
@@ -116,22 +117,43 @@ describe('fusion reactor controls', () => {
 
   it('reads no plasma and no fusion when the picture shows none', () => {
     mount('slip');
-    store.getState().setPhase(19);
+    store.getState().setPhase(21);
     expect(gauge('power')).toBe(t('units.powerValue', { out: '140', in: '11' }));
-    store.getState().setPhase(34);
+    store.getState().setPhase(36);
     expect(gauge('temperature')).toBe(t('units.noPlasma'));
     expect(gauge('power')).toBe(t('units.noFusion'));
     expect(gauge('clock')).toBe(t('units.seconds', { value: '19.025' }));
   });
 
+  it('agrees with the gauge at every temperature of the slider', () => {
+    mount('hot');
+    const slider = find<HTMLInputElement>('[data-control="temperature"]');
+    const shown: [number, string][] = [
+      [15, t('units.kilowatts', { value: '6' })],
+      [30, t('units.kilowatts', { value: '200' })],
+      [50, t('units.megawatts', { value: '2' })],
+      [100, t('units.megawatts', { value: '23' })],
+      [200, t('units.megawatts', { value: '140' })],
+    ];
+    shown.forEach(([temperature, power]) => {
+      slide(temperature, 'temperature');
+      expect(live('fusionAtTemperature')).toBe(power);
+      expect(gauge('power')).toBe(power);
+      expect(slider.getAttribute('aria-valuetext')).toBe(gauge('temperature'));
+    });
+    expect(chip('moment', 'fullPower').getAttribute('aria-pressed')).toBe('false');
+    store.getState().showMoment('clearing');
+    expect(slider.value).toBe('15');
+  });
+
   it('slows the collapse down to milliseconds', () => {
     mount('slip');
     expect(live('slipPace')).toBe(t('units.pace', { value: '500' }));
-    store.getState().setPhase(28);
+    store.getState().setPhase(30);
     expect(live('slipPace')).toBe(t('units.pace', { value: '2.5' }));
     store.getState().setEnding('clean');
     store.getState().setSpeed(1);
-    store.getState().setPhase(30);
+    store.getState().setPhase(32);
     expect(live('slipPace')).toBe(t('units.paceSeconds', { value: '1.3' }));
   });
 
@@ -142,11 +164,11 @@ describe('fusion reactor controls', () => {
     expect(store.getState().phase).toBe(MOMENTS.wallTouch);
     expect(chip('moment', 'wallTouch').getAttribute('aria-pressed')).toBe('true');
     chip('ending', 'clean').click();
-    expect(store.getState()).toMatchObject({ phase: 26, playing: true, ending: 'clean' });
+    expect(store.getState()).toMatchObject({ phase: 28, playing: true, ending: 'clean' });
     expect(chip('moment', 'wallTouch').getAttribute('aria-pressed')).toBe('false');
     expect(chip('framing', 'section').getAttribute('aria-pressed')).toBe('false');
     chip('framing', 'section').click();
-    expect(store.getState()).toMatchObject({ preset: 'sectionView', machine: 'half', phase: 26 });
+    expect(store.getState()).toMatchObject({ preset: 'sectionView', machine: 'half', phase: 28 });
     expect(chip('framing', 'section').getAttribute('aria-pressed')).toBe('true');
     chip('framing', 'closed').click();
     expect(store.getState()).toMatchObject({ preset: 'closedView', machine: 'closed' });

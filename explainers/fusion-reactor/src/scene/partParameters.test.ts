@@ -19,49 +19,49 @@ const shot = (phase: number, ending: 'clean' | 'disruption' = 'disruption') =>
 
 describe('part parameters', () => {
   it('collapses only when the plasma slips', () => {
-    expect(plasmaParameters(shot(26), 1).collapse).toBe(0);
-    expect(plasmaParameters(shot(32), 1).collapse).toBeCloseTo(0.4);
-    expect(plasmaParameters(shot(34), 1).collapse).toBe(1);
-    expect(plasmaParameters(shot(32, 'clean'), 1).collapse).toBe(0);
+    expect(plasmaParameters(shot(28), 1).collapse).toBe(0);
+    expect(plasmaParameters(shot(34), 1).collapse).toBeCloseTo(0.4);
+    expect(plasmaParameters(shot(36), 1).collapse).toBe(1);
+    expect(plasmaParameters(shot(34, 'clean'), 1).collapse).toBe(0);
   });
 
   it('follows the first light and ends as a thin ring', () => {
-    const formed = plasmaParameters(shot(20), 1);
+    const formed = plasmaParameters(shot(22), 1);
     expect(formed).toMatchObject({ startUp: 0, clearness: 1, edge: 1, size: 1, lean: 0, legs: 1 });
     expect(plasmaParameters(shot(5), 1).startUp).toBeGreaterThan(1);
     expect(plasmaParameters(shot(11), 1).bands).toBeCloseTo(1);
-    expect(plasmaParameters(shot(34, 'clean'), 1).size).toBeLessThan(0.5);
-    expect(plasmaLight(shot(36, 'clean')).dim).toBe(0);
+    expect(plasmaParameters(shot(36, 'clean'), 1).size).toBeLessThan(0.5);
+    expect(plasmaLight(shot(38, 'clean')).dim).toBe(0);
   });
 
   it('names the plasma and its legs only while they shine', () => {
-    expect([20, 27].every((phase) => hasVisiblePlasma(shot(phase)))).toBe(true);
-    expect([3, 34, 36].some((phase) => hasVisiblePlasma(shot(phase)))).toBe(false);
-    expect([3, 35.5, 36].some((phase) => hasVisiblePlasma(shot(phase, 'clean')))).toBe(false);
-    expect(hasVisibleLegs(shot(20))).toBe(true);
-    expect([30, 34].some((phase) => hasVisibleLegs(shot(phase)))).toBe(false);
-    expect(hasVisibleLegs(shot(35, 'clean'))).toBe(false);
+    expect([22, 29].every((phase) => hasVisiblePlasma(shot(phase)))).toBe(true);
+    expect([3, 36, 38].some((phase) => hasVisiblePlasma(shot(phase)))).toBe(false);
+    expect([3, 37.5, 38].some((phase) => hasVisiblePlasma(shot(phase, 'clean')))).toBe(false);
+    expect(hasVisibleLegs(shot(22))).toBe(true);
+    expect([32, 36].some((phase) => hasVisibleLegs(shot(phase)))).toBe(false);
+    expect(hasVisibleLegs(shot(37, 'clean'))).toBe(false);
   });
 
   it('leans a plasma that never forms outward', () => {
-    const lost = shotAt(20, { twist: 0, ending: 'clean' });
+    const lost = shotAt(22, { twist: 0, ending: 'clean' });
     expect(plasmaParameters(lost, 1)).toMatchObject({ lean: 1, edge: 0 });
   });
 
   it('puts the heat where the plasma touches the wall', () => {
-    expect(wallContact(shot(32)).height).toBeGreaterThan(0);
-    expect(wallContact(shot(32)).level).toBeGreaterThan(wallContact(shot(36)).level);
-    expect(wallContact(shot(36)).level).toBeGreaterThan(0);
+    expect(wallContact(shot(34)).height).toBeGreaterThan(0);
+    expect(wallContact(shot(34)).level).toBeGreaterThan(wallContact(shot(38)).level);
+    expect(wallContact(shot(38)).level).toBeGreaterThan(0);
   });
 
   it('warms the upper wall only when the plasma arrives there', () => {
-    const before = wallContact(shot(26.95));
-    const after = wallContact(shot(27.05));
+    const before = wallContact(shot(28.95));
+    const after = wallContact(shot(29.05));
     expect(after.height).toBe(before.height);
     expect(after.level).toBeCloseTo(before.level);
-    expect(wallContact(shot(29.6)).level).toBeCloseTo(0);
-    expect(wallContact(shot(30.5)).height).toBeGreaterThan(0);
-    expect(wallContact(shot(30.5)).level).toBeGreaterThan(before.level);
+    expect(wallContact(shot(31.6)).level).toBeCloseTo(0);
+    expect(wallContact(shot(32.5)).height).toBeGreaterThan(0);
+    expect(wallContact(shot(32.5)).level).toBeGreaterThan(before.level);
   });
 
   it('shows the ring whole while the magnets are hidden', () => {
@@ -87,7 +87,7 @@ describe('reactor light', () => {
     const lighting = { key: light(), fill: light(), rim: light() };
     const scene = new Scene();
     const reactor = fusionReactorLight(lighting, scene);
-    const state = { shot: shot(20), view: VIEW, machine: 'closed' } as const;
+    const state = { shot: shot(22), view: VIEW, machine: 'closed' } as const;
     reactor.follow(EYE, state, 1);
     expect(lighting.key.intensity).toBe(0);
     reactor.follow({ x: 0, y: 3, z: 9 }, state, 0);

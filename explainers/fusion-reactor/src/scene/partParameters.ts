@@ -1,6 +1,6 @@
 import { clamp, lerp, smoothstep } from '@core/math';
 import type { AssemblyState, MachineState, ShotReading } from '../ids';
-import { HALF_TRAVEL_M, MAX_LIFT_M } from '../model';
+import { DESIGN_POINT, HALF_TRAVEL_M, MAX_LIFT_M } from '../model';
 import { interpolateKnots } from '../model/knots';
 import type { Knot } from '../model/knots';
 import { FIRST_LIGHT, firstLightAt } from './geometry/firstLight';
@@ -115,6 +115,10 @@ export function plasmaParameters(shot: ShotReading, mask: number): PlasmaState {
     legs: shot.phase > FORMED_AT ? shot.legs : 1,
     mask,
   };
+}
+
+export function flashShare({ fusionPower }: ShotReading): number {
+  return fusionPower / DESIGN_POINT.fusion;
 }
 
 export function hasVisiblePlasma(shot: ShotReading): boolean {

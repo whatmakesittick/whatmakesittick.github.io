@@ -10,7 +10,7 @@ import { trapOutcome } from './twist';
 const NO_TWIST: ShotChoices = { twist: 0, ending: 'clean' };
 const WOUND: ShotChoices = { twist: 0.5, ending: 'clean' };
 const FOLLOWS_SHOT: ShotChoices = { twist: null, ending: 'clean' };
-const FLIGHT_STARTS = 19.84;
+const FLIGHT_STARTS = 21.84;
 const SHORT_WHILE = 0.02;
 
 type Section = readonly [outward: number, up: number];

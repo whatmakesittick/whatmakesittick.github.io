@@ -8,9 +8,10 @@ import type { AssemblyState, EndingId, ViewOptions } from '../ids';
 import { pairAt, reactionAt, shotAt } from '../model';
 import type { Assembly } from './assembly';
 import { composeFusionReactor } from './fusionReactorAssembly';
+import { FLASHES_NAME } from './parts/flashes';
 
 const AT_REST_S = 5;
-const BURN = 20;
+const BURN = 22;
 const ALL: ViewOptions = {
   magnets: true,
   plasma: true,
@@ -28,6 +29,7 @@ function stateAt(
   const shot = shotAt(phase, choices);
   return {
     phase,
+    temperature: null,
     shot,
     pair: pairAt(phase, choices),
     reaction: reactionAt(phase, shot.fusionPower),
@@ -56,6 +58,10 @@ function build(state: AssemblyState): Assembly {
 
 function label(id: (typeof PART_IDS)[number]): Object3D | undefined {
   return assembly.labelAnchors().get(id);
+}
+
+function flashes(): Object3D | undefined {
+  return assembly.root.getObjectByName(FLASHES_NAME);
 }
 
 function placeOf(object: Object3D | undefined): readonly number[] {
@@ -144,7 +150,7 @@ describe('fusion reactor assembly', () => {
     assembly.update(1);
     assembly.update(AT_REST_S);
     const before = PART_IDS.map((id) => [isShown(label(id)), ...placeOf(label(id))]);
-    assembly.setState(stateAt(33, {}, 'disruption'));
+    assembly.setState(stateAt(35, {}, 'disruption'));
     assembly.update(1);
     assembly.setState(stateAt(BURN));
     assembly.update(1);
@@ -159,5 +165,30 @@ describe('fusion reactor assembly', () => {
     assembly.update(0);
     expect(isShown(label('vessel'))).toBe(false);
     expect(isShown(label('wall'))).toBe(true);
+  });
+
+  it('shows the flashes inside the chamber or while a temperature is chosen', () => {
+    const closed = { machine: 'closed' } as const;
+    build(stateAt(BURN, { machine: 'parted' }));
+    assembly.update(AT_REST_S);
+    expect(isShown(flashes())).toBe(false);
+    assembly.setState(stateAt(BURN, { machine: 'parted', temperature: 200 }));
+    expect(isShown(flashes())).toBe(true);
+    camera.set(2.28, 0.25, 0.75);
+    assembly.setState(stateAt(BURN, closed));
+    expect(isShown(flashes())).toBe(true);
+    assembly.setState(stateAt(2, closed));
+    expect(isShown(flashes())).toBe(false);
+  });
+
+  it('keeps the flashes running only while a temperature is chosen', () => {
+    build(stateAt(BURN));
+    assembly.update(1);
+    assembly.update(AT_REST_S);
+    expect(assembly.update(0.1)).toBe(false);
+    assembly.setState(stateAt(BURN, { temperature: 100 }));
+    expect(assembly.update(0.1)).toBe(true);
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    expect(assembly.update(0.1)).toBe(false);
   });
 });

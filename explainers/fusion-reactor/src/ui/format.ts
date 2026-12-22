@@ -10,6 +10,8 @@ const CURRENT_DIGITS = 1;
 const CLOCK_DIGITS = { usual: 1, breakdown: 2, disruption: 3 } as const;
 const MS_PER_SECOND = 1000;
 const MILLION = 1e6;
+const KILOWATTS_PER_MEGAWATT = 1000;
+const LEAST_KILOWATTS = 1;
 const SHORT_DIGITS = 2;
 const COUNTS_IN_TEN_THOUSANDS: ReadonlySet<LanguageCode> = new Set<LanguageCode>(['zh', 'ja']);
 
@@ -42,19 +44,37 @@ export function formatMegaamperes(current: number): string {
   return t('units.megaamperes', { value: formatFixed(current, CURRENT_DIGITS) });
 }
 
-export function formatMegawatts(power: number): string {
-  const whole = Math.round(power);
-  if (whole === 0) return t('units.noFusion');
-  return t('units.megawatts', { value: formatNumber(whole) });
+function oneDigit(value: number): number {
+  const unit = 10 ** Math.floor(Math.log10(value));
+  return Math.round(value / unit) * unit;
+}
+
+interface ShownPower {
+  readonly unit: 'megawatts' | 'kilowatts';
+  readonly value: string;
+}
+
+function shownPower(megawatts: number): ShownPower | null {
+  const kilowatts = megawatts * KILOWATTS_PER_MEGAWATT;
+  if (kilowatts < LEAST_KILOWATTS) return null;
+  const rounded = Math.round(oneDigit(kilowatts));
+  if (rounded < KILOWATTS_PER_MEGAWATT) {
+    return { unit: 'kilowatts', value: formatNumber(rounded) };
+  }
+  return { unit: 'megawatts', value: formatNumber(Math.round(megawatts)) };
+}
+
+export function formatFusion(megawatts: number): string {
+  const shown = shownPower(megawatts);
+  return shown ? t(`units.${shown.unit}`, { value: shown.value }) : t('units.noFusion');
 }
 
 export function formatPower(fusion: number, heating: number): string {
-  const out = Math.round(fusion);
-  if (out === 0) return t('units.noFusion');
-  return t('units.powerValue', {
-    out: formatNumber(out),
-    in: formatNumber(Math.round(heating)),
-  });
+  const shown = shownPower(fusion);
+  const heatingShown = Math.round(heating);
+  if (!shown || heatingShown === 0) return formatFusion(fusion);
+  const key = shown.unit === 'kilowatts' ? 'units.powerValueSmall' : 'units.powerValue';
+  return t(key, { out: shown.value, in: formatNumber(heatingShown) });
 }
 
 export function formatLaps(laps: number): string {

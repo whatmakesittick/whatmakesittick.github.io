@@ -2,6 +2,7 @@ export * from './geometry';
 export * from './phases';
 export * from './pairPath';
 export * from './twist';
+export * from './fusionPower';
 export * from './shot';
 export * from './pair';
 export * from './reaction';

@@ -3,9 +3,10 @@ import { CHAPTER_PRESET_IDS, FRAMING_IDS } from '../ids';
 import { MOMENTS } from '../model/phases';
 import { FRAMING_PRESETS, PRESETS, isChipPreset } from './presets';
 import { createFusionStore } from './store';
+import type { FusionStoreState } from './store';
 
-const IN_THE_END = 33;
-const REPLAY_FROM = 26;
+const IN_THE_END = 35;
+const REPLAY_FROM = 28;
 
 function storeOn(preset: (typeof CHAPTER_PRESET_IDS)[number]) {
   const store = createFusionStore();
@@ -40,7 +41,7 @@ describe('fusion reactor store', () => {
   it('never moves the halves by the shot time', () => {
     const store = createFusionStore();
     const { openingRun } = store.getState();
-    store.getState().setPhase(20);
+    store.getState().setPhase(22);
     store.getState().setPhase(1);
     expect(store.getState()).toMatchObject({ openingRun, machine: 'parted' });
   });
@@ -51,7 +52,7 @@ describe('fusion reactor store', () => {
     store.getState().pause();
     store.getState().setEnding('clean');
     expect(store.getState()).toMatchObject({ ending: 'clean', phase: REPLAY_FROM, playing: true });
-    store.getState().setPhase(36);
+    store.getState().setPhase(38);
     store.getState().setEnding('disruption');
     expect(store.getState()).toMatchObject({ phase: REPLAY_FROM, playing: true });
   });
@@ -112,7 +113,7 @@ describe('fusion reactor store', () => {
   it('plays the next chapter after the end but keeps a pause the reader chose', () => {
     const store = storeOn('slip');
     store.getState().tick(100);
-    expect(store.getState()).toMatchObject({ phase: 36, playing: false });
+    expect(store.getState()).toMatchObject({ phase: 38, playing: false });
     store.getState().applyPreset('meeting');
     expect(store.getState().playing).toBe(true);
     store.getState().pause();
@@ -126,5 +127,44 @@ describe('fusion reactor store', () => {
     expect(store.getState().twist).toBe(1);
     store.getState().setTwist(null);
     expect(store.getState().twist).toBeNull();
+  });
+
+  it('rests at full power while a temperature is chosen', () => {
+    const store = storeOn('hot');
+    store.getState().setTwist(0);
+    store.getState().setTemperature(500);
+    expect(store.getState()).toMatchObject({
+      temperature: 200,
+      twist: null,
+      phase: MOMENTS.fullPower,
+      playing: false,
+    });
+    store.getState().showFraming('parted');
+    expect(store.getState()).toMatchObject({ temperature: 200, playing: false });
+    store.getState().applyPreset('meeting');
+    expect(store.getState()).toMatchObject({ temperature: null, playing: true });
+  });
+
+  it('keeps a pause the reader chose after the temperature slider', () => {
+    const store = storeOn('hot');
+    store.getState().pause();
+    store.getState().setTemperature(50);
+    store.getState().applyPreset('meeting');
+    expect(store.getState().playing).toBe(false);
+  });
+
+  it.each([
+    ['a moment', (state: FusionStoreState) => state.showMoment('clearing')],
+    ['the scrubber', (state: FusionStoreState) => state.setPhase(MOMENTS.fullPower)],
+    ['a step', (state: FusionStoreState) => state.step(1)],
+    ['a phase', (state: FusionStoreState) => state.jumpToPhase('heat')],
+    ['play', (state: FusionStoreState) => state.play()],
+    ['the play button', (state: FusionStoreState) => state.togglePlaying()],
+    ['the twist', (state: FusionStoreState) => state.setTwist(null)],
+  ])('hands the temperature back to the shot with %s', (_, act) => {
+    const store = storeOn('hot');
+    store.getState().setTemperature(50);
+    act(store.getState());
+    expect(store.getState().temperature).toBeNull();
   });
 });

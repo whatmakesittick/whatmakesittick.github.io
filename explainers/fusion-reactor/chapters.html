@@ -270,17 +270,57 @@
     crash together fast enough, and in a hotter gas the particles move faster. The Sun can get by
     with less heat. Its own weight squeezes its centre, and the pressure there is about 10 billion
     times higher than in the middle of this plasma. Packed that tightly, nuclei meet far more often.
-    The Sun is also in no hurry. A machine has far less pressure and only a few seconds, so it has
-    to make up for both with heat. In SPARC the current gives the plasma its first warmth, and then
-    about 11 megawatts (MW) of radio waves are meant to take over.
+    The Sun is also in no hurry. It burns ordinary hydrogen, in a different and far slower reaction
+    than the one in this machine.
+  </p>
+  <p data-i18n-html="sections.hot.p2b">
+    A machine has far less pressure and only a few seconds, so it has to make up for both with heat.
+    In SPARC the current gives the plasma its first warmth, and then about 11 megawatts (MW) of
+    radio waves are meant to take over.
+  </p>
+  <p data-i18n-html="sections.hot.try">
+    You are now inside the chamber, so try it. Drag the temperature from the centre of the Sun up to
+    SPARC's full heat. Each flash stands for a huge number of reactions. At the Sun's temperature
+    they are so rare that the whole machine would give only a few kilowatts. SPARC is meant to get
+    about 13 times hotter, and its power would come out more than ten thousand times higher.
+  </p>
+  <div class="range-widget">
+    <div class="range-widget__header">
+      <label for="temperature" data-i18n="chapters.hot.temperature">Temperature at the centre</label
+      ><output class="number" for="temperature">15 million °C</output>
+    </div>
+    <input
+      id="temperature"
+      type="range"
+      class="range"
+      data-control="temperature"
+      min="15"
+      max="200"
+      step="5"
+    />
+    <div class="range-widget__scale" aria-hidden="true">
+      <span data-i18n="chapters.hot.sun">Centre of the Sun</span
+      ><span data-i18n="chapters.hot.full">SPARC at full power</span>
+    </div>
+    <dl class="range-widget__readouts">
+      <div>
+        <dt data-i18n="readouts.power">Fusion power</dt>
+        <dd class="number" data-readout="fusionAtTemperature">about 6 kW</dd>
+      </div>
+    </dl>
+  </div>
+  <p class="aside" data-i18n="chapters.hot.scale">
+    The amount of fuel stays the same at every step. The powers are our estimate, scaled from
+    SPARC's design, and rough below 100 million degrees. Real reactions give off no light you could
+    see, so we draw the flashes in.
   </p>
   <p data-i18n-html="sections.hot.p3">
-    You are now inside the chamber. At first, bands of violet-white light race around you. Then, as
-    the plasma gets hotter, its middle clears and you can see the wall behind it. Where did the
-    light go? It came mostly from electrons that still belonged to an atom. When such an electron
-    drops closer to the nucleus, the atom gives off light. In the hot middle no whole atoms are
-    left, so this kind of light is missing. Press First light to see how it all began, with pink
-    light everywhere.
+    In a real shot the heat has to build up first. At the start, bands of violet-white light race
+    around you. Then the middle of the plasma clears, and you can see the wall behind it. This
+    happens early, long before the plasma is at its hottest. Where did the light go? It came mostly
+    from electrons that still belonged to an atom. When such an electron drops closer to the
+    nucleus, the atom gives off light. In the hot middle no whole atoms are left, so this kind of
+    light is missing. Press First light to see how it all began, with pink light everywhere.
   </p>
   <div class="chip-row" role="group" data-i18n-attr="aria-label:controls.groups.moment">
     <button

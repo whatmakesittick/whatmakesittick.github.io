@@ -34,7 +34,8 @@ function unlessCurrent({ run, current }: Required<Action>): Action {
 export const CHAPTER_ACTIONS: Record<ChapterActionId, Action> = {
   moment: {
     run: (state, value) => state.showMoment(parseOption(value, MOMENT_IDS)),
-    current: ({ phase, ending }) => momentAt(phase, ending) ?? NOTHING_CURRENT,
+    current: ({ phase, ending, temperature }) =>
+      (temperature === null && momentAt(phase, ending)) || NOTHING_CURRENT,
   },
   framing: unlessCurrent({
     run: (state, value) => state.showFraming(parseOption(value, FRAMING_IDS)),

@@ -13,7 +13,7 @@ import { flownAt, heliumTrack, neutronDistance } from './reactionTracks';
 import { NUCLEON_IDS, NUCLEON_RADIUS_M, nucleonPlace } from './nucleons';
 import type { NucleonId } from './nucleons';
 
-const BURN_START = 19;
+const BURN_START = 21;
 const HELIUM_IDS = NUCLEON_IDS.filter((id) => id !== 'deuteronNeutron');
 
 function reactionWith(share: number) {

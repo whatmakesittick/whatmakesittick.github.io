@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { ENDING_IDS, PHASE_IDS } from '../ids';
-import { CYCLE_UNITS, MOMENTS, PHASES, phaseAt, realTimeRate, shotClock } from './phases';
+import {
+  CYCLE_UNITS,
+  MIDDLE_CLEAR,
+  MOMENTS,
+  PHASES,
+  phaseAt,
+  realTimeRate,
+  shotClock,
+} from './phases';
 
 const STEP = 0.05;
 
@@ -23,6 +31,7 @@ describe('phases', () => {
 
   it('meets the real times of the shot', () => {
     expect(shotClock(MOMENTS.firstLight, 'clean')).toBe(0);
+    expect(shotClock(MIDDLE_CLEAR, 'clean')).toBeCloseTo(2);
     expect(shotClock(MOMENTS.linesWound, 'clean')).toBeCloseTo(9);
     expect(shotClock(MOMENTS.fullPower, 'clean')).toBe(11);
     expect(shotClock(CYCLE_UNITS, 'clean')).toBe(31);
