@@ -1,4 +1,4 @@
-import { DirectionalLight, PMREMGenerator } from 'three';
+import { DirectionalLight, PMREMGenerator, Vector3 } from 'three';
 import type { Scene, WebGLRenderer } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import type { Scheme } from '../scheme';
@@ -10,21 +10,32 @@ export interface Lighting {
   dispose(): void;
 }
 
-type LightName = 'key' | 'fill' | 'rim';
+export type LightName = 'key' | 'fill' | 'rim';
+type Triple = readonly [number, number, number];
+type LightRig<Setting> = Readonly<Record<LightName, Setting>>;
 
 interface LightTone {
-  color: string;
-  intensity: number;
+  readonly color: string;
+  readonly intensity: number;
+}
+
+export interface LightSetting extends LightTone {
+  readonly position: Triple;
+}
+
+export interface LightAim extends LightTone {
+  readonly direction: Triple;
 }
 
 interface LightingLook {
   environment: number;
-  lights: Readonly<Record<LightName, LightTone>>;
+  lights: LightRig<LightTone>;
 }
 
+export const LIGHT_NAMES: readonly LightName[] = ['key', 'fill', 'rim'];
 const ENVIRONMENT_BLUR = 0.04;
 
-const POSITIONS: Readonly<Record<LightName, readonly [number, number, number]>> = {
+const POSITIONS: LightRig<Triple> = {
   key: [45, 80, 60],
   fill: [-70, 25, 35],
   rim: [-25, 55, -90],
@@ -84,4 +95,38 @@ export function createLighting(scene: Scene, renderer: WebGLRenderer, scheme: Sc
       environment.dispose();
     },
   };
+}
+
+export function applyLight(light: DirectionalLight, setting: LightSetting): () => void {
+  const color = light.color.clone();
+  const intensity = light.intensity;
+  const position = light.position.clone();
+  light.color.set(setting.color);
+  light.intensity = setting.intensity;
+  light.position.fromArray(setting.position);
+  return () => {
+    light.color.copy(color);
+    light.intensity = intensity;
+    light.position.copy(position);
+  };
+}
+
+export function applyLights(
+  lighting: LightRig<DirectionalLight>,
+  settings: LightRig<LightSetting>,
+): () => void {
+  const restorers = LIGHT_NAMES.map((name) => applyLight(lighting[name], settings[name]));
+  return () => restorers.forEach((restore) => restore());
+}
+
+export function aimLights(
+  lighting: LightRig<DirectionalLight>,
+  aims: LightRig<LightAim>,
+  distance: number,
+): () => void {
+  const placed = (name: LightName): LightSetting => ({
+    ...aims[name],
+    position: new Vector3(...aims[name].direction).setLength(distance).toArray(),
+  });
+  return applyLights(lighting, { key: placed('key'), fill: placed('fill'), rim: placed('rim') });
 }

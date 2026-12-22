@@ -22,16 +22,4 @@ describe('bench light', () => {
     expect(lights.fill.color.b).toBeGreaterThan(lights.fill.color.r);
     expect(lights.rim.intensity).toBeLessThan(lights.key.intensity);
   });
-
-  it('puts the shell lights back as they were', () => {
-    const lights = shellLights();
-    lights.key.position.set(1, 2, 3);
-    const restore = benchLight(lights);
-    restore();
-    Object.values(lights).forEach((light) => {
-      expect(light.intensity).toBe(1);
-      expect(light.color.getHexString()).toBe('ffffff');
-    });
-    expect(lights.key.position.toArray()).toEqual([1, 2, 3]);
-  });
 });

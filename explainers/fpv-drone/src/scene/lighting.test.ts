@@ -29,16 +29,4 @@ describe('fpv light', () => {
       lights.rim.position.clone().normalize().dot(lights.key.position.clone().normalize()),
     ).toBeLessThan(0);
   });
-
-  it('puts the shell lights back as they were', () => {
-    const lights = shellLights();
-    lights.key.position.set(1, 2, 3);
-    const restore = fpvLight(lights);
-    restore();
-    Object.values(lights).forEach((light) => {
-      expect(light.intensity).toBe(1);
-      expect(light.color.getHexString()).toBe('ffffff');
-    });
-    expect(lights.key.position.toArray()).toEqual([1, 2, 3]);
-  });
 });

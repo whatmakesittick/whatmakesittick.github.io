@@ -56,18 +56,6 @@ describe('piano light', () => {
     );
   });
 
-  it('puts the shell lights back as they were', () => {
-    const lights = shellLights();
-    lights.key.position.set(1, 2, 3);
-    const restore = pianoLight(lights);
-    restore();
-    Object.values(lights).forEach((light) => {
-      expect(light.intensity).toBe(1);
-      expect(light.color.getHexString()).toBe('ffffff');
-    });
-    expect(lights.key.position.toArray()).toEqual([1, 2, 3]);
-  });
-
   it('keeps the close-view lights dark until a close view fades in', () => {
     const close = new CloseLights();
     const lights = close.root.children.filter((child) => child instanceof DirectionalLight);

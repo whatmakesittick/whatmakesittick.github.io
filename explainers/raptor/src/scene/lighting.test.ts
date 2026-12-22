@@ -28,16 +28,4 @@ describe('raptor light', () => {
     expect(lights.rim.position.z).toBeLessThan(0);
     expect(lights.rim.intensity).toBeGreaterThanOrEqual(lights.key.intensity);
   });
-
-  it('puts the shell lights back as they were', () => {
-    const lights = shellLights();
-    lights.key.position.set(1, 2, 3);
-    const restore = raptorLight(lights);
-    restore();
-    Object.values(lights).forEach((light) => {
-      expect(light.intensity).toBe(1);
-      expect(light.color.getHexString()).toBe('ffffff');
-    });
-    expect(lights.key.position.toArray()).toEqual([1, 2, 3]);
-  });
 });

@@ -1,19 +1,10 @@
-import type { DirectionalLight } from 'three';
-import type { Lighting } from '@core/scene/lighting';
+import { aimLights } from '@core/scene/lighting';
+import type { Lighting, LightName, LightAim } from '@core/scene/lighting';
 import { activeScheme } from '@core/theme';
 import type { Scheme } from '@core/theme';
 import type { Point } from '../ids';
 import { SCHEME_COLORS, SUN_POSITIONS, sunDirection } from '../theme';
 
-type LightName = 'key' | 'fill' | 'rim';
-
-interface LightSetting {
-  readonly color: string;
-  readonly intensity: number;
-  readonly direction: Point;
-}
-
-const LIGHT_NAMES: readonly LightName[] = ['key', 'fill', 'rim'];
 const LIGHT_DISTANCE = 1000;
 
 function opposite([x, , z]: Point, lift: number): Point {
@@ -22,8 +13,8 @@ function opposite([x, , z]: Point, lift: number): Point {
 
 interface SchemeLook {
   readonly key: number;
-  readonly fill: Omit<LightSetting, 'direction'>;
-  readonly rim: Omit<LightSetting, 'direction'>;
+  readonly fill: Omit<LightAim, 'direction'>;
+  readonly rim: Omit<LightAim, 'direction'>;
 }
 
 const FILL_LIFT = 1.6;
@@ -42,7 +33,7 @@ const LOOKS: Readonly<Record<Scheme, SchemeLook>> = {
   },
 };
 
-function schemeLights(scheme: Scheme): Readonly<Record<LightName, LightSetting>> {
+function schemeLights(scheme: Scheme): Readonly<Record<LightName, LightAim>> {
   const sun = sunDirection(SUN_POSITIONS[scheme]);
   const look = LOOKS[scheme];
   return {
@@ -52,22 +43,6 @@ function schemeLights(scheme: Scheme): Readonly<Record<LightName, LightSetting>>
   };
 }
 
-function apply(light: DirectionalLight, setting: LightSetting): () => void {
-  const color = light.color.clone();
-  const intensity = light.intensity;
-  const position = light.position.clone();
-  light.color.set(setting.color);
-  light.intensity = setting.intensity;
-  light.position.set(...setting.direction).setLength(LIGHT_DISTANCE);
-  return () => {
-    light.color.copy(color);
-    light.intensity = intensity;
-    light.position.copy(position);
-  };
-}
-
 export function airTaxiLight(lighting: Pick<Lighting, LightName>): () => void {
-  const settings = schemeLights(activeScheme());
-  const restorers = LIGHT_NAMES.map((name) => apply(lighting[name], settings[name]));
-  return () => restorers.forEach((restore) => restore());
+  return aimLights(lighting, schemeLights(activeScheme()), LIGHT_DISTANCE);
 }

@@ -1,13 +1,12 @@
 import { Color } from 'three';
 import type { DirectionalLight, Scene } from 'three';
-import type { Lighting } from '@core/scene/lighting';
+import { LIGHT_NAMES } from '@core/scene/lighting';
+import type { Lighting, LightName } from '@core/scene/lighting';
 import type { AssemblyState, Point } from '../ids';
 import { houseBackdrop, houseLight } from './parts/houseLight';
 import type { HouseLight } from './parts/houseLight';
 import { chamberEnvironment, isInChamber } from './partParameters';
 import type { Place } from './partParameters';
-
-type LightName = 'key' | 'fill' | 'rim';
 
 interface LightSetting {
   readonly color: string;
@@ -21,7 +20,6 @@ export interface ReactorLight {
   restore(): void;
 }
 
-const LIGHT_NAMES: readonly LightName[] = ['key', 'fill', 'rim'];
 const LIGHT_DISTANCE = 100;
 const CHAMBER_ENVIRONMENT = 0.32;
 const UNLIT: HouseLight = { key: 0, fill: 0, rim: 0, environment: 0 };

@@ -1,13 +1,5 @@
-import type { DirectionalLight } from 'three';
-import type { Lighting } from '@core/scene/lighting';
-
-interface LightSetting {
-  readonly color: string;
-  readonly intensity: number;
-  readonly position: readonly [number, number, number];
-}
-
-type LightName = 'key' | 'fill' | 'rim';
+import { applyLights } from '@core/scene/lighting';
+import type { Lighting, LightName, LightSetting } from '@core/scene/lighting';
 
 export const FPV_LIGHT: Readonly<Record<LightName, LightSetting>> = {
   key: { color: '#dfe7f0', intensity: 2.2, position: [-180, 420, -560] },
@@ -15,23 +7,6 @@ export const FPV_LIGHT: Readonly<Record<LightName, LightSetting>> = {
   rim: { color: '#cdd7e4', intensity: 0.6, position: [260, 140, 640] },
 };
 
-function apply(light: DirectionalLight, setting: LightSetting): () => void {
-  const color = light.color.clone();
-  const intensity = light.intensity;
-  const position = light.position.clone();
-  light.color.set(setting.color);
-  light.intensity = setting.intensity;
-  light.position.fromArray(setting.position);
-  return () => {
-    light.color.copy(color);
-    light.intensity = intensity;
-    light.position.copy(position);
-  };
-}
-
 export function fpvLight(lighting: Pick<Lighting, LightName>): () => void {
-  const restorers = (Object.keys(FPV_LIGHT) as LightName[]).map((name) =>
-    apply(lighting[name], FPV_LIGHT[name]),
-  );
-  return () => restorers.forEach((restore) => restore());
+  return applyLights(lighting, FPV_LIGHT);
 }
