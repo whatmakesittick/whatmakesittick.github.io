@@ -386,7 +386,7 @@ describe('loadedScripts', () => {
     gzipBytes.set('/embed/v1/catalogue/fr.js', JS_BUDGET_GZIP.catalogue + 1);
     expect(checkSite({ ...built, scripts, gzipBytes })).toEqual([
       '/embed/v1/catalogue/uk.js is missing',
-      '/embed/v1/catalogue/fr.js is 13001 gzipped bytes, budget 13000',
+      '/embed/v1/catalogue/fr.js is 14001 gzipped bytes, budget 14000',
       '/embed/v1/catalogue/de.js does not parse',
       '/embed/v1/catalogue/ja.js does not list exactly the built explainers',
     ]);

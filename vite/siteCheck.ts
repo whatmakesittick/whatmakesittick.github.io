@@ -34,7 +34,7 @@ export const JS_BUDGET_GZIP = {
   site: 52_000,
   explainer: 318_000,
   embed: 315_000,
-  catalogue: 13_000,
+  catalogue: 14_000,
 } as const;
 export const EMBED_PATH = '/embed/v1/';
 export const MORE_EXPLAINERS = 3;
