@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { formatNumber } from '@core/format';
 import { initI18n, t } from '@core/i18n';
+import { fill, isFilled } from '@core/ui/page.testkit';
 import en from '../../locales/en.json';
 import { LOAD_IDS } from '../ids';
 import type { MissileStage } from '../ids';
@@ -24,7 +25,6 @@ import {
   formatWeightComparison,
 } from './format';
 import { REAPER_READOUTS } from './readouts';
-import { fill, isFilled } from './testing';
 
 const { units, timeline } = en;
 const MISSILE_STAGES: readonly MissileStage[] = ['none', 'armed', 'flying', 'hit', 'done'];

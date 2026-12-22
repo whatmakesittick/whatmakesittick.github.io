@@ -1,12 +1,13 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { t } from '@core/i18n';
+import { isFilled } from '@core/ui/page.testkit';
 import { MOMENTS, OVERHAUL_SPAN, PHASE_RANGES, distanceAt } from '../model';
 import { createTunnelStore } from '../state';
 import type { TunnelStoreState } from '../state';
 import { THEME } from '../theme';
 import { formatLength } from './format';
 import { TUNNEL_READOUTS } from './readouts';
-import { TEST_LOCALE, initTestLocale, isFilled } from './testing';
+import { TEST_LOCALE, initTestLocale } from './testing';
 
 const { readouts } = TEST_LOCALE;
 const OVERHAUL_S = (OVERHAUL_SPAN[0] + OVERHAUL_SPAN[1]) / 2;

@@ -1,14 +1,6 @@
-import { DirectionalLight } from 'three';
 import { describe, expect, it } from 'vitest';
+import { shellLights } from '@core/scene/lighting.testkit';
 import { ge9xLight } from './lighting';
-
-function shellLights() {
-  return {
-    key: new DirectionalLight('#ffffff', 1),
-    fill: new DirectionalLight('#ffffff', 1),
-    rim: new DirectionalLight('#ffffff', 1),
-  };
-}
 
 describe('GE9X light', () => {
   it('keys from the front above, on the camera side, and rims cool from behind the nozzles', () => {

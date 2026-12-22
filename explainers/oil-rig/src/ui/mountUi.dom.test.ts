@@ -1,13 +1,10 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { initI18n } from '@core/i18n';
+import { readout } from '@core/ui/page.testkit';
 import chapters from '../../chapters.html?raw';
 import en from '../../locales/en.json';
 import { createOilRigStore } from '../state';
 import { mountOilRigUi } from '.';
-
-function readout(id: string): string | null | undefined {
-  return document.querySelector(`[data-readout="${id}"]`)?.textContent;
-}
 
 describe('chapter widgets', () => {
   beforeAll(() => initI18n({ en: () => Promise.resolve(en) }));

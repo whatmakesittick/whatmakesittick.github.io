@@ -1,14 +1,6 @@
-import { DirectionalLight } from 'three';
 import { describe, expect, it } from 'vitest';
+import { shellLights } from '@core/scene/lighting.testkit';
 import { heartLight } from './lighting';
-
-function shellLights() {
-  return {
-    key: new DirectionalLight('#ffffff', 1),
-    fill: new DirectionalLight('#ffffff', 1),
-    rim: new DirectionalLight('#ffffff', 1),
-  };
-}
 
 describe('heart light', () => {
   it('keys warm from the front left above and fills cool from the right', () => {

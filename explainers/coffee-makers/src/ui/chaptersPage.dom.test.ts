@@ -1,11 +1,12 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { mountActions } from '@core/ui/actions';
+import { isFilled } from '@core/ui/page.testkit';
 import { CHAPTER_ACTION_IDS, MACHINE_IDS, PATH_STEP_IDS, PRESET_IDS } from '../ids';
 import type { PresetId } from '../ids';
 import { createCoffeeStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
 import { mountCoffeeUi } from './mountChapters';
-import { initTestLocale, isFilled } from './testing';
+import { initTestLocale } from './testing';
 import PAGE from '../../chapters.html?raw';
 
 const EXPECTED_READOUTS: Readonly<Record<PresetId, readonly string[]>> = {

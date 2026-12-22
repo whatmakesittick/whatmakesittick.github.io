@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { initI18n } from '@core/i18n';
+import { fill } from '@core/ui/page.testkit';
 import en from '../locales/en.json';
 import { PHASE_IDS } from './ids';
 import type { PhaseId } from './ids';
@@ -24,10 +25,6 @@ const TONES: Readonly<Record<PhaseId, string>> = {
   cool: THEME.toneCool,
   release: THEME.toneRelease,
 };
-
-function fill(template: string, values: Readonly<Record<string, string>>): string {
-  return template.replace(/\{\{(\w+)\}\}/g, (_, name: string) => values[name] ?? '');
-}
 
 function ns(text: string): string {
   return fill(en.units.ns, { value: text });

@@ -1,9 +1,10 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { isFilled } from '@core/ui/page.testkit';
 import { MOMENTS } from '../model';
 import { createAirTaxiStore } from '../state';
 import type { AirTaxiStoreState } from '../state';
 import { AIR_TAXI_READOUTS } from './readouts';
-import { TEST_LOCALE, initTestLocale, isFilled } from './testing';
+import { TEST_LOCALE, initTestLocale } from './testing';
 
 const { readouts, units } = TEST_LOCALE;
 const SAMPLE_PHASES = [0, 3, 10, 27, 38, 44.45, 50, 60, 68, 74, 82, 90, 102, 126, 159, 167];

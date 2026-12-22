@@ -1,8 +1,9 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { isFilled } from '@core/ui/page.testkit';
 import { MOMENTS, ORBIT } from '../model';
 import { createStarshipCatchStore } from '../state';
 import { STARSHIP_CATCH_READOUTS } from './readouts';
-import { TEST_LOCALE, initTestLocale, isFilled } from './testing';
+import { TEST_LOCALE, initTestLocale } from './testing';
 
 const { readouts } = TEST_LOCALE;
 const SAMPLE_PHASES = [0, 20, 33, 40, 50, 56, 60, 69, 75, 90, 99, 105];

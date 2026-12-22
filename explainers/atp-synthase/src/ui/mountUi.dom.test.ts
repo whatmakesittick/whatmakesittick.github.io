@@ -1,6 +1,7 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { initI18n } from '@core/i18n';
 import { mountActions } from '@core/ui/actions';
+import { readout, click, slide } from '@core/ui/page.testkit';
 import chapters from '../../chapters.html?raw';
 import en from '../../locales/en.json';
 import { createAtpSynthaseStore } from '../state';
@@ -10,23 +11,8 @@ import { mountAtpSynthaseUi } from '.';
 
 const { sites } = en;
 
-function readout(id: string): string | null | undefined {
-  return document.querySelector(`[data-readout="${id}"]`)?.textContent;
-}
-
 function seatState(seat: number): string | undefined {
   return document.querySelector<HTMLElement>(`[data-seat="${seat}"]`)?.dataset.state;
-}
-
-function click(action: string, value: string): void {
-  document.querySelector<HTMLElement>(`[data-action="${action}"][data-value="${value}"]`)?.click();
-}
-
-function slide(control: string, value: number): void {
-  const input = document.querySelector<HTMLInputElement>(`[data-control="${control}"]`);
-  if (!input) throw new Error(`No control ${control}`);
-  input.value = String(value);
-  input.dispatchEvent(new Event('input'));
 }
 
 function aerobicBar(): string | undefined {

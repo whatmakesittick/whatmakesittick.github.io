@@ -1,17 +1,9 @@
-import { DirectionalLight } from 'three';
 import { describe, expect, it } from 'vitest';
+import { shellLights } from '@core/scene/lighting.testkit';
 import { thrusterCarLight } from './lighting';
 
 const SHELL_KEY_INTENSITY = 2.4;
 const VIOLET_RED_SHARE = 0.9;
-
-function shellLights() {
-  return {
-    key: new DirectionalLight('#ffffff', 1),
-    fill: new DirectionalLight('#ffffff', 1),
-    rim: new DirectionalLight('#ffffff', 1),
-  };
-}
 
 describe('thruster car light', () => {
   it('keys warm and low from behind the start', () => {

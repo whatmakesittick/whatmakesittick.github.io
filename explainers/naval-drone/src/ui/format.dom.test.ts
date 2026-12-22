@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { toRadians } from '@core/math';
 import { initI18n } from '@core/i18n';
+import { fill, isFilled } from '@core/ui/page.testkit';
 import en from '../../locales/en.json';
 import { SEA_STATE_IDS } from '../ids';
 import {
@@ -41,7 +42,6 @@ import {
   formatWetted,
   shownKnots,
 } from './format';
-import { fill, isFilled } from './testing';
 
 const { units, timeline, hull, jet, link, horizon, fleet } = en;
 

@@ -1,8 +1,9 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { fill } from '@core/ui/page.testkit';
 import { createEngineStore } from '../state';
 import type { EngineStore } from '../state';
 import { mountThrustLever } from './mountThrustLever';
-import { TEST_LOCALE, fill, initTestLocale } from './testing';
+import { TEST_LOCALE, initTestLocale } from './testing';
 
 const { gauge } = TEST_LOCALE;
 

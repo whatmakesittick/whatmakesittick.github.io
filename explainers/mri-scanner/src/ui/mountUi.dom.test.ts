@@ -1,6 +1,7 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { initI18n } from '@core/i18n';
 import { mountActions } from '@core/ui/actions';
+import { readout, click, pressed, fill, isFilled } from '@core/ui/page.testkit';
 import chapters from '../../chapters.html?raw';
 import en from '../../locales/en.json';
 import { AXIS_CHOICE_IDS, FIELD_IDS, LINE_CHOICE_IDS, TISSUE_IDS, WEIGHTING_IDS } from '../ids';
@@ -8,24 +9,9 @@ import { MOMENTS } from '../model';
 import { createMriScannerStore } from '../state';
 import type { MriScannerStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
-import { fill, isFilled } from './testing';
 import { mountMriScannerUi } from '.';
 
 const { units, chapters: copy } = en;
-
-function readout(id: string): string | null | undefined {
-  return document.querySelector(`[data-readout="${id}"]`)?.textContent;
-}
-
-function click(action: string, value: string): void {
-  document.querySelector<HTMLElement>(`[data-action="${action}"][data-value="${value}"]`)?.click();
-}
-
-function pressed(action: string, value: string): string | null | undefined {
-  return document
-    .querySelector(`[data-action="${action}"][data-value="${value}"]`)
-    ?.getAttribute('aria-pressed');
-}
 
 function tipInput(): HTMLInputElement {
   const found = document.querySelector<HTMLInputElement>('[data-control="tip-angle"]');

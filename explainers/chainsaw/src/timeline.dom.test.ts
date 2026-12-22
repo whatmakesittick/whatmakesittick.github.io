@@ -1,11 +1,11 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { initI18n } from '@core/i18n';
+import { fill } from '@core/ui/page.testkit';
 import en from '../locales/en.json';
 import { PHASE_IDS } from './ids';
 import type { PhaseId } from './ids';
 import { CYCLE_DEG, PHASE_RANGES, SPEED_RANGE, rate } from './model';
 import { PHASE_TONES } from './theme';
-import { fill } from './ui/testing';
 
 const { value, during, speedValue, slower, phase } = en.timeline;
 import {

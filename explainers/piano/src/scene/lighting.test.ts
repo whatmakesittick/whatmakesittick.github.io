@@ -1,16 +1,9 @@
 import { DirectionalLight } from 'three';
 import { describe, expect, it } from 'vitest';
+import { shellLights } from '@core/scene/lighting.testkit';
 import { CloseLights, LIGHT_RIG, pianoLight } from './lighting';
 
 const KEY_TO_FILL = 6;
-
-function shellLights() {
-  return {
-    key: new DirectionalLight('#ffffff', 1),
-    fill: new DirectionalLight('#ffffff', 1),
-    rim: new DirectionalLight('#ffffff', 1),
-  };
-}
 
 function direction(light: DirectionalLight) {
   return light.position.clone().normalize();

@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { initI18n, setLanguage } from '@core/i18n';
+import { fill } from '@core/ui/page.testkit';
 import en from '../../locales/en.json';
 import { EXIT_MS, unitsAt } from '../model';
 import {
@@ -23,7 +24,6 @@ import {
   formatTimesAir,
   formatTurns,
 } from './format';
-import { fill } from './testing';
 
 const { timeline, units } = en;
 

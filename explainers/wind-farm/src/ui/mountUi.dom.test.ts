@@ -1,22 +1,15 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { mountActions } from '@core/ui/actions';
+import { readout, click, fill, isFilled } from '@core/ui/page.testkit';
 import { MAX_RPM, RATED_WIND_MS, WIND_PRESETS } from '../model';
 import { createWindFarmStore } from '../state';
 import type { WindFarmStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
-import { CHAPTER_FIXTURE, TEST_LOCALE, fill, initTestLocale, isFilled } from './testing';
+import { CHAPTER_FIXTURE, TEST_LOCALE, initTestLocale } from './testing';
 import { mountWindFarmUi } from '.';
 
 const { units, chapters, readouts } = TEST_LOCALE;
 const NOON = 720;
-
-function readout(id: string): string | null | undefined {
-  return document.querySelector(`[data-readout="${id}"]`)?.textContent;
-}
-
-function click(action: string, value: string): void {
-  document.querySelector<HTMLElement>(`[data-action="${action}"][data-value="${value}"]`)?.click();
-}
 
 function windInput(id: string): HTMLInputElement {
   const found = document.querySelector<HTMLInputElement>(`#${id}`);

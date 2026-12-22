@@ -1,9 +1,10 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { fill } from '@core/ui/page.testkit';
 import { createChainsawStore } from '../state';
 import { FAST_IDLE_RPM, MAX_POWER_RPM } from '../model';
 import { CLUTCH_TONES, ENGINE_TONES, PHASE_TONES } from '../theme';
 import { CHAINSAW_READOUTS } from './readouts';
-import { TEST_LOCALE, fill, initTestLocale } from './testing';
+import { TEST_LOCALE, initTestLocale } from './testing';
 
 const { units, readouts, timeline } = TEST_LOCALE;
 

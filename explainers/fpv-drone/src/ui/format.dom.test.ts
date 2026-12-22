@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { formatNumber } from '@core/format';
 import { initI18n, t } from '@core/i18n';
+import { fill, isFilled } from '@core/ui/page.testkit';
 import en from '../../locales/en.json';
 import {
   FLIGHT_MODE_IDS,
@@ -43,7 +44,6 @@ import {
   formatWho,
   formatWhy,
 } from './format';
-import { fill, isFilled } from './testing';
 
 const { units, timeline } = en;
 

@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { fill, isFilled } from '@core/ui/page.testkit';
 import { MACHINE_IDS } from '../ids';
 import type { MachineId } from '../ids';
 import { createEuvStore } from '../state';
@@ -9,7 +10,7 @@ import { MACHINE_READOUTS } from './machineReadouts';
 import { MASK_READOUTS } from './maskReadouts';
 import { MIRRORS_READOUTS } from './mirrorsReadouts';
 import { SCAN_READOUTS } from './scanReadouts';
-import { TEST_LOCALE, fill, initTestLocale, isFilled } from './testing';
+import { TEST_LOCALE, initTestLocale } from './testing';
 
 const { chapters, units, readouts } = TEST_LOCALE;
 const ALL_READOUTS = {

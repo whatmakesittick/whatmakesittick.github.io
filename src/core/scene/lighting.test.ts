@@ -1,14 +1,7 @@
 import { DirectionalLight } from 'three';
 import { describe, expect, it } from 'vitest';
 import { aimLights, applyLight, applyLights } from './lighting';
-
-function shellLights() {
-  return {
-    key: new DirectionalLight('#ffffff', 1),
-    fill: new DirectionalLight('#ffffff', 1),
-    rim: new DirectionalLight('#ffffff', 1),
-  };
-}
+import { shellLights } from './lighting.testkit';
 
 function snapshot(light: DirectionalLight) {
   return [light.color.getHexString(), light.intensity, light.position.toArray()];

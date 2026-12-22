@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { fill } from '@core/ui/page.testkit';
 import {
   formatDegrees,
   formatMeters,
@@ -8,7 +9,7 @@ import {
   formatPerMinute,
   formatWatts,
 } from './format';
-import { TEST_LOCALE, fill, initTestLocale } from './testing';
+import { TEST_LOCALE, initTestLocale } from './testing';
 
 const { units } = TEST_LOCALE;
 

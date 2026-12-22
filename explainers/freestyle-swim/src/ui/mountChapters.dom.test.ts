@@ -1,23 +1,16 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { mountActions } from '@core/ui/actions';
+import { readout, click, fill, isFilled } from '@core/ui/page.testkit';
 import { MOMENTS } from '../model';
 import { createSwimStore } from '../state';
 import type { SwimStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
-import { CHAPTER_FIXTURE, TEST_LOCALE, fill, initTestLocale, isFilled } from './testing';
+import { CHAPTER_FIXTURE, TEST_LOCALE, initTestLocale } from './testing';
 import { mountSwimUi } from '.';
 
 const { units, chapters, controls, timeline } = TEST_LOCALE;
 
 const AFTER_CATCH = 300;
-
-function readout(id: string): string | null | undefined {
-  return document.querySelector(`[data-readout="${id}"]`)?.textContent;
-}
-
-function click(action: string, value: string): void {
-  document.querySelector<HTMLElement>(`[data-action="${action}"][data-value="${value}"]`)?.click();
-}
 
 function slide(value: number): void {
   const input = document.querySelector<HTMLInputElement>('#drag-speed');

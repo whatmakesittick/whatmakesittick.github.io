@@ -1,12 +1,13 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { t } from '@core/i18n';
 import { toDegrees } from '@core/math';
+import { isFilled } from '@core/ui/page.testkit';
 import { FIT_KEYS, MOMENTS, robotAt } from '../model';
 import { createHumanoidRobotStore } from '../state';
 import type { HumanoidRobotStoreState } from '../state';
 import { THEME } from '../theme';
 import { NEUTRAL_TONE, ROBOT_READOUTS, SLIPPING_TONE } from './readouts';
-import { TEST_LOCALE, initTestLocale, isFilled } from './testing';
+import { TEST_LOCALE, initTestLocale } from './testing';
 
 const { units } = TEST_LOCALE;
 const SAMPLE_PHASES = [0, 0.35, 1.05, 2.1, 5, 9.9, 11.4, 12, 13.4, 14.2, 15.6, 16.4, 19, 22.25, 30];

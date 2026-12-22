@@ -1,18 +1,11 @@
-import { DirectionalLight } from 'three';
+import type { DirectionalLight } from 'three';
 import { describe, expect, it } from 'vitest';
+import { shellLights } from '@core/scene/lighting.testkit';
 import { LIGHT_RIG } from './constants';
 import { maglevTrainLight } from './lighting';
 
 const LOW_SUN_HEIGHT = 0.5;
 const SKY_FILL_HEIGHT = 0.6;
-
-function shellLights() {
-  return {
-    key: new DirectionalLight('#ffffff', 1),
-    fill: new DirectionalLight('#ffffff', 1),
-    rim: new DirectionalLight('#ffffff', 1),
-  };
-}
 
 function direction(light: DirectionalLight) {
   return light.position.clone().normalize();

@@ -1,6 +1,7 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { initI18n } from '@core/i18n';
 import { mountActions } from '@core/ui/actions';
+import { readout, click, pressed, slide, fill, isFilled } from '@core/ui/page.testkit';
 import chapters from '../../chapters.html?raw';
 import en from '../../locales/en.json';
 import { COMPARISON_IDS, LOAD_IDS, MOMENT_IDS, SENSOR_MODE_IDS } from '../ids';
@@ -9,31 +10,9 @@ import { createReaperStore } from '../state';
 import type { ReaperStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
 import { formatPercent } from './format';
-import { fill, isFilled } from './testing';
 import { mountReaperUi } from '.';
 
 const { units } = en;
-
-function readout(id: string): string | null | undefined {
-  return document.querySelector(`[data-readout="${id}"]`)?.textContent;
-}
-
-function click(action: string, value: string): void {
-  document.querySelector<HTMLElement>(`[data-action="${action}"][data-value="${value}"]`)?.click();
-}
-
-function pressed(action: string, value: string): string | null | undefined {
-  return document
-    .querySelector(`[data-action="${action}"][data-value="${value}"]`)
-    ?.getAttribute('aria-pressed');
-}
-
-function slide(control: string, value: number): void {
-  const input = document.querySelector<HTMLInputElement>(`[data-control="${control}"]`);
-  if (!input) throw new Error(`No control ${control}`);
-  input.value = String(value);
-  input.dispatchEvent(new Event('input'));
-}
 
 function output(control: string): string | null | undefined {
   return document.querySelector(`output[for="${control}"]`)?.textContent;

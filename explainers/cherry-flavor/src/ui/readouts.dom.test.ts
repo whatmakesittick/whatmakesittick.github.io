@@ -1,8 +1,9 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { fill } from '@core/ui/page.testkit';
 import { MOMENTS, unitsAt } from '../model';
 import { createFlavorStore } from '../state';
 import { FLAVOR_READOUTS, temperatureShare } from './readouts';
-import { TEST_LOCALE, fill, initTestLocale } from './testing';
+import { TEST_LOCALE, initTestLocale } from './testing';
 
 const { units, readouts, percept, smells } = TEST_LOCALE;
 
