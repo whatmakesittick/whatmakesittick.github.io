@@ -21,6 +21,7 @@
     "during": "{{clock}}, {{phase}}",
     "speedValue": "{{factor}}×",
     "speedDescribe": "{{factor}} times the normal speed of the page",
+    "speedNormal": "normal speed",
     "phase": {
       "field": "Magnets on",
       "breakdown": "First light",

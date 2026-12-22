@@ -21,6 +21,7 @@
     "during": "{{clock}}、{{phase}}",
     "speedValue": "{{factor}}倍",
     "speedDescribe": "標準の{{factor}}倍の速さ",
+    "speedNormal": "標準の速さ",
     "phase": {
       "field": "磁石オン",
       "breakdown": "最初の光",

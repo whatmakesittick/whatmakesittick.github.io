@@ -21,6 +21,7 @@
     "during": "{{clock}}，{{phase}}",
     "speedValue": "{{factor}}倍速",
     "speedDescribe": "本页正常速度的{{factor}}倍",
+    "speedNormal": "正常速度",
     "phase": {
       "field": "磁体通电",
       "breakdown": "第一缕光",
