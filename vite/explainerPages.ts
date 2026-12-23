@@ -27,7 +27,7 @@ import {
 } from './page.ts';
 import { LANGUAGE_CODES } from '../src/core/i18n/languages.ts';
 import type { LanguageCode } from '../src/core/i18n/languages.ts';
-import { languagePreloads } from './preloads.ts';
+import { pagePreloads } from './preloads.ts';
 import {
   CORE_DIRECTORY,
   NOT_FOUND_ENTRY,
@@ -142,7 +142,7 @@ function servePublicFiles(server: ViteDevServer, explainers: LoadedExplainer[]):
 }
 
 export function explainerPages(): Plugin[] {
-  return [pagesPlugin(), languagePreloads()];
+  return [pagesPlugin(), pagePreloads()];
 }
 
 function pagesPlugin(): Plugin {

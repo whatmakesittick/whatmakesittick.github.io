@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { injectModulePreloads, languageChunks } from './preloads.ts';
+import { fontFiles, injectFontPreloads, injectModulePreloads, languageChunks } from './preloads.ts';
 
 const ROOT = '/repo';
 const chunks = [
@@ -36,14 +36,75 @@ describe('languageChunks', () => {
   });
 });
 
-describe('injectModulePreloads', () => {
-  const html = [
-    '<head>',
-    '    <title>Engine</title>',
-    '    <script type="module" crossorigin src="/assets/main.js"></script>',
-    '  </head>',
-  ].join('\n');
+const font = (name: string, hash: string) => ({
+  fileName: `assets/${name}-${hash}.woff2`,
+  names: [`${name}.woff2`],
+});
+const assets = [
+  font('source-sans-3-latin-wght-normal', 'a1'),
+  font('source-serif-4-latin-wght-normal', 'b2'),
+  font('source-sans-3-cyrillic-wght-normal', 'c3'),
+  font('source-serif-4-cyrillic-wght-normal', 'd4'),
+  font('source-sans-3-greek-wght-normal', 'e5'),
+  font('ibm-plex-mono-latin-400-normal', 'f6'),
+  { fileName: 'embed/v1/fonts/source-sans-3-latin-wght-normal.woff2', names: [] },
+  { fileName: 'assets/site-g7.css', names: ['site.css'] },
+];
+const LATIN_SANS = 'assets/source-sans-3-latin-wght-normal-a1.woff2';
+const LATIN_SERIF = 'assets/source-serif-4-latin-wght-normal-b2.woff2';
+const CYRILLIC_SANS = 'assets/source-sans-3-cyrillic-wght-normal-c3.woff2';
+const CYRILLIC_SERIF = 'assets/source-serif-4-cyrillic-wght-normal-d4.woff2';
 
+describe('fontFiles', () => {
+  it('finds the latin text fonts of a page in any language', () => {
+    expect(fontFiles('/engine/index.html', assets)).toEqual([LATIN_SANS, LATIN_SERIF]);
+    expect(fontFiles('/index.html', assets)).toEqual([LATIN_SANS, LATIN_SERIF]);
+    expect(fontFiles('/de/about/index.html', assets)).toEqual([LATIN_SANS, LATIN_SERIF]);
+    expect(fontFiles('/zh/index.html', assets)).toEqual([LATIN_SANS, LATIN_SERIF]);
+  });
+
+  it('adds the cyrillic text fonts on a Ukrainian page', () => {
+    expect(fontFiles('/uk/engine/index.html', assets)).toEqual([
+      LATIN_SANS,
+      LATIN_SERIF,
+      CYRILLIC_SANS,
+      CYRILLIC_SERIF,
+    ]);
+  });
+
+  it('finds nothing when the build emitted no font', () => {
+    expect(fontFiles('/index.html', [])).toEqual([]);
+  });
+});
+
+const html = [
+  '<head>',
+  '    <title>Engine</title>',
+  '    <script type="module" crossorigin src="/assets/main.js"></script>',
+  '  </head>',
+].join('\n');
+
+describe('injectFontPreloads', () => {
+  it('adds one font preload per file right before the first module script', () => {
+    expect(injectFontPreloads(html, ['/assets/sans.woff2', '/assets/serif.woff2'])).toBe(
+      [
+        '<head>',
+        '    <title>Engine</title>',
+        '    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/sans.woff2">',
+        '    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/serif.woff2">',
+        '    <script type="module" crossorigin src="/assets/main.js"></script>',
+        '  </head>',
+      ].join('\n'),
+    );
+  });
+
+  it('leaves a page without a module script alone', () => {
+    const plain = '<head>\n    <title>Not found</title>\n  </head>';
+    expect(injectFontPreloads(plain, ['/assets/sans.woff2'])).toBe(plain);
+  });
+});
+
+describe('injectModulePreloads', () => {
   it('adds one preload per file right before the first module script', () => {
     expect(injectModulePreloads(html, ['/assets/uk-engine.js', '/assets/uk-core.js'])).toBe(
       [

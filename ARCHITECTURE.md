@@ -720,7 +720,7 @@ and the page chunk carries English only. Vite preloads static imports only, so a
 build `vite/preloads.ts` puts a `<link rel="modulepreload">` before the module
 scripts of every page in another language for each language chunk it loads on
 start: the explainer's locale and the core locale, or the core locale alone on a
-catalogue page. The dev server goes without them.
+catalogue page. The same file adds the font preloads. The dev server goes without both.
 
 ### Crawl files and structured data
 
@@ -771,7 +771,8 @@ per scheme and the scheme script after them and before any style or module scrip
 stylesheet and no Google Fonts host, exactly one GoatCounter script, a gzipped JavaScript budget (`JS_BUDGET_GZIP`, summed
 over the module scripts and preloads of the page and their static imports, with the smaller
 `site` budget on the catalogue and the about page), no three.js chunk
-on a site page, a `modulepreload` on every translated page, one card per explainer on the
+on a site page, a font preload with `crossorigin` on every page (without it the browser fetches
+the font twice), a `modulepreload` on every translated page, one card per explainer on the
 catalogue, the noscript cover and the more-explainers links on an explainer page, a sitemap
 that lists exactly the built pages, a feed link to the page language on every page, a feed per
 language that lists exactly its built explainers, `robots.txt`, a `noindex` 404 page with no script but the scheme script and a
@@ -900,6 +901,11 @@ Japanese pages keep Source Serif 4 and Source Sans 3 for Latin glyphs and use th
 fonts for the rest. No page loads fonts from a third party. The names in the language select and
 in the footer language list are set in `--font-system`, so the word "Українська" does not pull
 the Cyrillic file into a page in another language.
+
+A browser finds a font only after the stylesheet has loaded, one round trip late, so at build
+`vite/preloads.ts` puts a `<link rel="preload" as="font">` before the module scripts of every
+page for the Latin files of Source Sans 3 and Source Serif 4, and their Cyrillic files on a
+Ukrainian page (`fontFiles`). IBM Plex Mono is not preloaded: no heading or body text uses it.
 
 `npm run test:e2e` runs the Playwright smoke test in `e2e/` against `vite preview`
 of `dist/`, so build first and run `npx playwright install chromium` once. Chromium

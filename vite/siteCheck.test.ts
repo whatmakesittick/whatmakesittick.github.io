@@ -12,6 +12,8 @@ const SITE = 'https://whatmakesittick.github.io';
 const EXPLAINERS = ['engine', 'glider'];
 const ABOUT = 'about';
 const LANGUAGES = ['en', 'uk'] as const;
+const FONT_PRELOAD =
+  '<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/sans.woff2">';
 const COUNTER =
   '<script data-goatcounter="https://whatmakesittick.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
 
@@ -21,6 +23,7 @@ interface PageOptions {
   stylesheet?: string;
   cards?: number;
   preload?: boolean;
+  fontPreload?: string;
   feed?: boolean;
   counter?: boolean;
   scheme?: string;
@@ -72,6 +75,7 @@ function pageHtml(code: string, slug: string, options: PageOptions = {}): string
     ${counter}
     ${options.stylesheet ? `<link rel="stylesheet" href="${options.stylesheet}">` : ''}
     <script type="application/ld+json">{"@type":"WebPage"}</script>
+    ${options.fontPreload ?? FONT_PRELOAD}
     ${preload}
     <script type="module" src="/assets/${slug && slug !== ABOUT ? 'engine' : 'main'}.js"></script>
   </head><body><h1>Title</h1><select data-language-select><option value="${code}">${code}</option></select>${body}</body></html>`;
@@ -174,6 +178,19 @@ describe('checkSite', () => {
   it('rejects a translated page that preloads no language chunk', () => {
     expect(checkSite(site({ '/uk/engine/': { preload: false } }))).toEqual([
       '/uk/engine/: preloads no language chunk',
+    ]);
+  });
+
+  it('rejects a page that preloads no font', () => {
+    expect(checkSite(site({ '/engine/': { fontPreload: '' } }))).toEqual([
+      '/engine/: preloads no font',
+    ]);
+  });
+
+  it('rejects a font preload without crossorigin, which the browser would fetch twice', () => {
+    const fontPreload = '<link rel="preload" as="font" href="/assets/sans.woff2">';
+    expect(checkSite(site({ '/uk/': { fontPreload } }))).toEqual([
+      '/uk/: preloads a font without crossorigin',
     ]);
   });
 
