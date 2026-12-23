@@ -24,6 +24,7 @@ const KEY_SEPARATOR = ':';
 const READOUT_VALUE = '[data-readout] dd';
 const SCENE_LABEL = '.scene-label';
 const DOCK = '[data-dock]';
+const GAUGE = '[data-gauge]';
 const DOCK_PARTS =
   '[data-dock] :is(button, input, select, label:not(.visually-hidden), .field-value-number, .segmented)';
 const DOCK_MORE = '[data-dock] [data-control="more"]';
@@ -173,6 +174,17 @@ export function dockCollisions(page: Page): Promise<string[]> {
         .map((b) => `${name(a)} over ${name(b)}`),
     );
     return [...clipped, ...outside, ...overlaps];
+  });
+}
+
+export function gaugeProblems(page: Page): Promise<string[]> {
+  return page.$eval(GAUGE, (gauge) => {
+    if (!gauge.checkVisibility()) return [];
+    const shown = [...gauge.children].filter((child) => child.checkVisibility());
+    if (shown.length === 0) return ['the gauge is shown empty'];
+    return shown
+      .filter((child) => child.scrollWidth > child.clientWidth + 1)
+      .map((child) => `${child.className} is wider than the gauge`);
   });
 }
 

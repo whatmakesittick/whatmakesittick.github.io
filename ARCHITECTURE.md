@@ -210,6 +210,13 @@ never calls it. Whatever the explainer adds to the gauge, such as the engine's c
 through `mountGauge` instead: the page calls it on its `[data-gauge]` and the embed on the gauge it
 mounts in the host's gauge slot, after the readouts, and the function it returns removes it again.
 
+The gauge on a stage container of at most 620px:
+
+- The readouts are hidden.
+- What `mountGauge` added stays, at least `--gauge-min-width` wide. Content that takes its width from the readouts (`width: 0; min-width: 100%`) gets its size from this.
+- A gauge with nothing but readouts is hidden.
+- The embed hides the whole gauge.
+
 An explainer's presets extend `ScenePreset` from `src/core/scene/presetBinder.ts`,
 which the preset binder reads (see "Scene toolkit").
 
@@ -1001,8 +1008,7 @@ The scene styles and an explainer's `style.css` are added as `<style data-embed-
 while a scene is mounted, with the tokens scoped onto a light scene container so its labels
 follow the light scheme; a dark container keeps the host's own values for them. The embed loads the latin Source Sans 3, Source Serif 4 and IBM Plex Mono files the pages use, and their
 Cyrillic files only for Ukrainian; Japanese and Chinese use system fonts, as on the pages.
-On a stage container of at most 620px, where the controls styles hide the readouts, the embed hides
-the whole gauge, so no empty glass panel is left.
+On a stage container of at most 620px the embed hides the whole gauge.
 
 A page mounts one embedded explainer at a time: the embeds share one i18next instance, and mounting
 another explainer replaces the dictionaries of the previous one (`adopt` in
