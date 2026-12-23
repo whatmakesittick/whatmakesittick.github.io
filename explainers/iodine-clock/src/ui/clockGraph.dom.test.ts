@@ -1,6 +1,7 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { CanvasSurface } from '@core/ui/canvasSurface';
 import type { CanvasFrame } from '@core/ui/canvasSurface';
+import { fill } from '@core/ui/page.testkit';
 import { CYCLE_UNITS, PHASE_RANGES } from '../model';
 import { createClockStore } from '../state';
 import {
@@ -17,7 +18,7 @@ import {
   xOfSeconds,
   yOfMillimolar,
 } from './clockGraph';
-import { GRAPH, TEST_LOCALE, fill, initTestLocale } from './testing';
+import { GRAPH, TEST_LOCALE, initTestLocale } from './testing';
 
 const FRAME: CanvasFrame = { width: 600, height: 300, ratio: 2, fontFamily: 'sans-serif' };
 const { graph } = TEST_LOCALE.chapters;

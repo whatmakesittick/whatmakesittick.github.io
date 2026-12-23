@@ -1,6 +1,6 @@
 import type { Steps } from '@core/scene/pacing';
+import { namedGroup } from '@core/scene/parts';
 import { Reveal } from './closeUp';
-import { namedGroup } from './context';
 import type { Frame, PartContext, Section } from './context';
 import type { AssemblyState } from '../../ids';
 import { buildBase } from './optics/base';

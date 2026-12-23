@@ -1,5 +1,6 @@
+import { seededRandom } from '@core/random';
 import { CANOPY_TILE } from './fieldConstants';
-import { between, seededRandom } from './random';
+import { between } from './random';
 
 const FULL_TURN = Math.PI * 2;
 const WRAPS = [-1, 0, 1];

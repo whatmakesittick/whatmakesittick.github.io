@@ -2,12 +2,13 @@ import { BufferAttribute, BufferGeometry, Color, Group, PlaneGeometry } from 'th
 import type { BufferGeometry as Geometry } from 'three';
 import { smoothstep } from '@core/math';
 import { STRUCTURE_GROUP, UNDIMMED_GROUP } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import { FIELD, ROADS } from '../../constants';
 import { PAINT, WORLD_FINISHES, fieldFinish, roadFinish } from '../../finishes';
 import { fractalNoise } from '../../geometry/noise';
 import { fieldTexture, roadTexture } from '../../geometry/surfaceMaps';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 const XYZ = 3;
@@ -119,11 +120,11 @@ export function* createField(context: PartContext): Steps<Group> {
   yield;
   const dirt = context.tracker.track(roadTexture(ROADS.texture));
   yield;
-  const mown = partMesh(context, fieldGeometry(), UNDIMMED_GROUP, fieldFinish(grass));
+  const mown = finishMesh(context, fieldGeometry(), UNDIMMED_GROUP, fieldFinish(grass));
   mown.frustumCulled = false;
   yield;
-  const outer = partMesh(context, outerGeometry(), UNDIMMED_GROUP, WORLD_FINISHES.outerField);
+  const outer = finishMesh(context, outerGeometry(), UNDIMMED_GROUP, WORLD_FINISHES.outerField);
   outer.frustumCulled = false;
-  field.add(mown, outer, partMesh(context, roadsGeometry(), STRUCTURE_GROUP, roadFinish(dirt)));
+  field.add(mown, outer, finishMesh(context, roadsGeometry(), STRUCTURE_GROUP, roadFinish(dirt)));
   return field;
 }

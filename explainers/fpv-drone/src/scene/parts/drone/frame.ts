@@ -1,12 +1,13 @@
 import { CylinderGeometry, Group, Path } from 'three';
 import type { BufferGeometry } from 'three';
 import { extrudePlan, planShape, roundedRectShape } from '@core/scene/geometry/extrude';
+import { finishMesh } from '@core/scene/meshes';
 import { MOTOR_PART_IDS } from '../../../ids';
 import type { MotorPartId } from '../../../ids';
 import { MOTOR_POSITIONS } from '../../../model/layout';
 import { ARMS, PLATE, STANDOFFS } from '../../constants';
 import { FINISHES } from '../../finishes';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 const FULL_TURN = Math.PI * 2;
@@ -98,9 +99,9 @@ export function buildFrame(context: PartContext): Group {
     ...MOTOR_PART_IDS.map((id) => armGeometry(id)),
   ]);
   frame.add(
-    partMesh(context, carbon, 'frame', context.looks.carbon),
-    partMesh(context, standoffGeometry(), 'frame', FINISHES.aluminium),
-    partMesh(context, feetGeometry(), 'frame', FINISHES.printed),
+    finishMesh(context, carbon, 'frame', context.looks.carbon),
+    finishMesh(context, standoffGeometry(), 'frame', FINISHES.aluminium),
+    finishMesh(context, feetGeometry(), 'frame', FINISHES.printed),
   );
   return frame;
 }

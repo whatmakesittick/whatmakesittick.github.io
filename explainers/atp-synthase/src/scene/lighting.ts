@@ -1,13 +1,5 @@
-import type { DirectionalLight } from 'three';
-import type { Lighting } from '@core/scene/lighting';
-
-interface LightSetting {
-  readonly color: string;
-  readonly intensity: number;
-  readonly position: readonly [number, number, number];
-}
-
-type LightName = 'key' | 'fill' | 'rim';
+import { applyLights } from '@core/scene/lighting';
+import type { Lighting, LightName, LightSetting } from '@core/scene/lighting';
 
 const CELL_LIGHT: Record<LightName, LightSetting> = {
   key: { color: '#fff2e2', intensity: 2.5, position: [70, 110, 90] },
@@ -15,23 +7,6 @@ const CELL_LIGHT: Record<LightName, LightSetting> = {
   rim: { color: '#8fb8ff', intensity: 1.9, position: [-40, 70, -120] },
 };
 
-function apply(light: DirectionalLight, setting: LightSetting): () => void {
-  const color = light.color.clone();
-  const intensity = light.intensity;
-  const position = light.position.clone();
-  light.color.set(setting.color);
-  light.intensity = setting.intensity;
-  light.position.fromArray(setting.position);
-  return () => {
-    light.color.copy(color);
-    light.intensity = intensity;
-    light.position.copy(position);
-  };
-}
-
 export function cellLight(lighting: Pick<Lighting, LightName>): () => void {
-  const restorers = (Object.keys(CELL_LIGHT) as LightName[]).map((name) =>
-    apply(lighting[name], CELL_LIGHT[name]),
-  );
-  return () => restorers.forEach((restore) => restore());
+  return applyLights(lighting, CELL_LIGHT);
 }

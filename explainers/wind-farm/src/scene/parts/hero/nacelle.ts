@@ -1,5 +1,7 @@
 import type { BufferGeometry, Group, Object3D } from 'three';
-import { finishMesh, label, namedGroup } from '../context';
+import { finishMesh } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
+import { label } from '../context';
 import type { PartContext } from '../context';
 import { FINISHES } from '../../finishes';
 import { NACELLE } from './constants';

@@ -1,6 +1,6 @@
 import { AdditiveBlending, Group, Mesh, Sprite, SpriteMaterial } from 'three';
+import { registered } from '@core/scene/meshes';
 import type { PartContext } from '../context';
-import { registered } from '../context';
 import type { WaterLight } from '../sea/waterLight';
 import { buildSquidGeometry } from './squidGeometry';
 import { SquidMaterial } from './squidMaterial';

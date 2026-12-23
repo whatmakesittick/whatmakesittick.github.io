@@ -1,7 +1,7 @@
 import type { Steps } from '@core/scene/pacing';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
 import { wrapOffset } from '../../pose';
-import { namedGroup } from '../context';
 import type { PartContext, Section } from '../context';
 import { createCut, setCut } from '../line/cut';
 import { GROUND } from './constants';

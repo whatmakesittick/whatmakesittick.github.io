@@ -1,9 +1,9 @@
 import { Color, Mesh, PlaneGeometry, ShaderMaterial, Vector2, Vector3 } from 'three';
 import { clamp, smoothstep } from '@core/math';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import type { FlightReading, MotorShares } from '../../../ids';
 import { GROUND_WASH } from '../../constants';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 
 const VERTEX = /* glsl */ `

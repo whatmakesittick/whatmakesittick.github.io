@@ -3,14 +3,6 @@ import { t } from '@core/i18n';
 import { formatClock, phaseAt } from '../model';
 import type { GliderType, PhaseId } from '../model';
 
-export const PHASE_KEYS: Record<PhaseId, string> = {
-  thermal: 'timeline.phase.thermal',
-  glide: 'timeline.phase.glide',
-  ridge: 'timeline.phase.ridge',
-  wave: 'timeline.phase.wave',
-  final: 'timeline.phase.final',
-};
-
 const DURING_KEYS: Record<PhaseId, string> = {
   thermal: 'timeline.during.thermal',
   glide: 'timeline.during.glide',

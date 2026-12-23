@@ -6,13 +6,13 @@ import {
   Shape,
 } from 'three';
 import type { BufferGeometry, Mesh, Object3D, Texture } from 'three';
+import { registered, meshOf } from '@core/scene/meshes';
 import type { AssemblyState, OpticsId } from '../../../ids';
 import { WAFER } from '../../../model/layout';
 import { SCAN_START_UNITS } from '../../../model/run';
 import { fieldMm } from '../../../model/optics';
 import { mm } from '../../../model/scale';
 import { THEME } from '../../../theme';
-import { registeredMaterial, registeredMesh } from '../context';
 import type { PartContext } from '../context';
 import { NOTCH_M, STRIP_LIFT, STRIP_OPACITY, WAFER_AT, WAFER_THICK } from './dims';
 import { waferFieldTexture } from './textures';
@@ -64,7 +64,7 @@ export function buildWafer(context: PartContext, carriage: Object3D): WaferParts
     na033: waferFieldTexture(context, 'na033'),
     na055: waferFieldTexture(context, 'na055'),
   };
-  const material = registeredMaterial(
+  const material = registered(
     context,
     'wafer',
     new MeshStandardMaterial({
@@ -77,21 +77,24 @@ export function buildWafer(context: PartContext, carriage: Object3D): WaferParts
       emissiveIntensity: WAFER_GLOW,
     }),
   );
-  const disc = registeredMesh(context, waferGeometry(), 'wafer', material);
+  const disc = meshOf(context, waferGeometry(), registered(context, 'wafer', material));
   disc.position.set(WAFER_AT[0], WAFER_AT[1] - WAFER_THICK, WAFER_AT[2]);
-  const strip = registeredMesh(
+  const strip = meshOf(
     context,
     new PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
-    'wafer',
-    new MeshBasicMaterial({
-      color: THEME.euv,
-      transparent: true,
-      opacity: STRIP_OPACITY,
-      depthWrite: false,
-      polygonOffset: true,
-      polygonOffsetFactor: STRIP_BIAS,
-      polygonOffsetUnits: STRIP_BIAS,
-    }),
+    registered(
+      context,
+      'wafer',
+      new MeshBasicMaterial({
+        color: THEME.euv,
+        transparent: true,
+        opacity: STRIP_OPACITY,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: STRIP_BIAS,
+        polygonOffsetUnits: STRIP_BIAS,
+      }),
+    ),
   );
   strip.position.set(WAFER_AT[0], WAFER_AT[1] + STRIP_LIFT, WAFER_AT[2]);
   strip.visible = false;

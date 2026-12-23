@@ -1,9 +1,10 @@
 import { AdditiveBlending, MeshPhysicalMaterial, MeshStandardMaterial } from 'three';
 import type { IUniform, Material, MeshPhysicalMaterialParameters } from 'three';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import type { Scheme } from '@core/theme';
 import { chainShaderPatch } from '@core/scene/shaderPatch';
-import { materialOf, owned } from '../context';
+import { materialOf } from '../context';
 import { STRIP_EDGE } from './head';
 import { INNER_ATTRIBUTE } from './loft';
 import type { MaterialGroup, PartContext } from '../context';
@@ -128,7 +129,7 @@ function shellFade(): ShellFade {
 export function shellMaterials(context: PartContext) {
   const fade = shellFade();
   const physical = (group: MaterialGroup, finish: MeshPhysicalMaterialParameters) =>
-    owned(context, group, new MeshPhysicalMaterial({ ...finish }));
+    registered(context, group, new MeshPhysicalMaterial({ ...finish }));
   const white = (group: MaterialGroup) => fade.add(lifted(physical(group, WHITE), context.scheme));
   const standard = (group: MaterialGroup, finish: typeof METAL) =>
     dissolveNear(materialOf(context, group, finish));
@@ -162,7 +163,7 @@ export function stripLight(context: PartContext): StripLight {
     blending: AdditiveBlending,
     depthWrite: false,
   });
-  owned(context, 'lightStrip', material);
+  registered(context, 'lightStrip', material);
   const edge = 'varying float vStripEdge;';
   patched(
     material,

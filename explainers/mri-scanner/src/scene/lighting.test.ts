@@ -1,15 +1,7 @@
 import type { Color } from 'three';
-import { DirectionalLight } from 'three';
 import { describe, expect, it } from 'vitest';
+import { shellLights } from '@core/scene/lighting.testkit';
 import { mriScannerLight } from './lighting';
-
-function shellLights() {
-  return {
-    key: new DirectionalLight('#ffffff', 1),
-    fill: new DirectionalLight('#ffffff', 1),
-    rim: new DirectionalLight('#ffffff', 1),
-  };
-}
 
 function coolness(colour: Color): number {
   return colour.b - colour.r;
@@ -32,16 +24,5 @@ describe('mri scanner light', () => {
     const rim = lights.rim.position.clone().normalize();
     expect(rim.x).toBeGreaterThan(0.8);
     expect(coolness(lights.rim.color)).toBeGreaterThan(0);
-  });
-
-  it('puts the shell lights back as they were', () => {
-    const lights = shellLights();
-    lights.key.position.set(1, 2, 3);
-    mriScannerLight(lights)();
-    Object.values(lights).forEach((light) => {
-      expect(light.intensity).toBe(1);
-      expect(light.color.getHexString()).toBe('ffffff');
-    });
-    expect(lights.key.position.toArray()).toEqual([1, 2, 3]);
   });
 });

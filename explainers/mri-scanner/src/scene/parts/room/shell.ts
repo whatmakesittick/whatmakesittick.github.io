@@ -2,8 +2,9 @@ import { Float32BufferAttribute, Mesh } from 'three';
 import type { BufferGeometry, MeshStandardMaterial } from 'three';
 import { createMaterial } from '@core/scene/materials';
 import type { MaterialFinish } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import type { EmphasisGroup, PartContext } from '../context';
-import { mergeParts, registered } from '../context';
+import { mergeParts } from '../context';
 import type { WallSide } from './farSide';
 
 export interface ShellPiece {

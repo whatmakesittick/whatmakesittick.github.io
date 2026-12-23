@@ -1,3 +1,4 @@
+import { FULL_TURN } from '@core/math';
 import type { Point } from '../../../ids';
 import { DIGITS } from './rig';
 
@@ -61,13 +62,13 @@ const DIGIT_ORDER = ['Little', 'Ring', 'Middle', 'Thumb', 'Index'] as const;
 
 function wrapped(angle: number): number {
   const shifted = angle + Math.PI * 0.8;
-  return shifted > Math.PI * 2 ? shifted - Math.PI * 2 : shifted;
+  return shifted > FULL_TURN ? shifted - FULL_TURN : shifted;
 }
 
 function buildActuators(): ForearmActuator[] {
   const slots = RINGS.flatMap((ring) =>
     Array.from({ length: ring.count }, (_, i) => {
-      const angle = ring.phase + (i * 2 * Math.PI) / ring.count;
+      const angle = ring.phase + (i * FULL_TURN) / ring.count;
       const motor = ring.motors[i];
       return {
         angle,

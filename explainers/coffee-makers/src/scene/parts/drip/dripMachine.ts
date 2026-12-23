@@ -2,6 +2,7 @@ import { CatmullRomCurve3, CylinderGeometry, Group, LineCurve3, Vector3 } from '
 import type { BufferGeometry, Curve, CurvePath, MeshStandardMaterial, Object3D } from 'three';
 import { lerp, toRadians } from '@core/math';
 import { box } from '@core/scene/geometry/box';
+import { meshOf } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import { anchorAt } from '@core/scene/parts';
 import { DRIP_PART_IDS } from '../../../ids';
@@ -19,7 +20,7 @@ import { HeatHalo, applyHeat } from '../effects/heat';
 import { Grounds } from '../grounds';
 import { Liquid } from '../liquid';
 import type { LiquidKind } from '../liquid';
-import { StaticParts, partMaterial, trackedMesh } from '../context';
+import { StaticParts, partMaterial } from '../context';
 import type { MachineBuild, PartContext } from '../context';
 import { CarafeEffects } from './carafeEffects';
 import { DripEffects } from './dripEffects';
@@ -366,7 +367,7 @@ class DripMachine implements MachineBuild {
       ];
     });
     const material = partMaterial(this.context, 'dripReservoir', 'ceramic', 'shell');
-    this.root.add(trackedMesh(this.context, merged(...ticks), material));
+    this.root.add(meshOf(this.context, merged(...ticks), material));
   }
 
   private addHalo(): void {

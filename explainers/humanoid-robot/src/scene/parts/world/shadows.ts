@@ -11,10 +11,11 @@ import {
 import type { BufferGeometry, Texture } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { clamp, smoothstep } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import type { AssemblyState, Point, SegmentTransform, Side } from '../../../ids';
 import { FIXTURE } from '../../../model/layout';
 import { FOOT } from '../../../model/skeleton';
-import { owned, WORLD_GROUP } from '../context';
+import { WORLD_GROUP } from '../context';
 import type { PartContext } from '../context';
 import { painted } from './canvas';
 import { CART } from './cart';
@@ -128,7 +129,7 @@ export function buildShadows(context: PartContext) {
     polygonOffsetFactor: -2,
     polygonOffsetUnits: -2,
   });
-  const mesh = new Mesh(geometry, owned(context, WORLD_GROUP, material));
+  const mesh = new Mesh(geometry, registered(context, WORLD_GROUP, material));
   mesh.frustumCulled = false;
   mesh.renderOrder = 1;
   return {

@@ -1,8 +1,8 @@
 import type { Phase, Timeline } from '@core/explainer';
 import { formatNumber } from '@core/format';
 import { t } from '@core/i18n';
+import { phaseKey } from '@core/ui/phases';
 import { PHASE_IDS } from './ids';
-import type { PhaseId } from './ids';
 import {
   CYCLE_DEG,
   PHASE_RANGES,
@@ -17,14 +17,6 @@ import { PHASE_TONES } from './theme';
 const SCRUBBER_STEP_DEG = 1;
 const FINE_STEP_DEG = 5;
 const COARSE_STEP_DEG = 30;
-
-function phaseKey(id: PhaseId): string {
-  return `timeline.phase.${id}`;
-}
-
-function jumpKey(id: PhaseId): string {
-  return `timeline.jump.${id}`;
-}
 
 export function turnShare(angle: number): string {
   return formatNumber(Math.round(turnPercent(angle)));
@@ -55,7 +47,7 @@ const TURN_PHASES: readonly Phase[] = PHASE_IDS.map((id) => ({
   start: PHASE_RANGES[id][0],
   end: PHASE_RANGES[id][1],
   labelKey: phaseKey(id),
-  jumpLabelKey: jumpKey(id),
+  jumpLabelKey: `timeline.jump.${id}`,
   tone: PHASE_TONES[id],
 }));
 

@@ -2,6 +2,7 @@ import { BufferAttribute, Color } from 'three';
 import type { BufferGeometry, Material, Object3D } from 'three';
 import { smoothstep } from '@core/math';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { meshOf, registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { BALANCE_CENTRE, PALLET_STAFF, WHEEL_CENTRES } from '../../../model/layout';
 import type { Point } from '../../../model/layout';
@@ -16,7 +17,7 @@ import {
 import { PAINT, rubyMaterial } from '../../finishes';
 import { latheZ } from '../../geometry/extrude';
 import { merge } from '../../geometry/merge';
-import { partMesh, registeredMesh } from '../context';
+import { partMesh } from '../context';
 import type { PartContext } from '../context';
 
 interface JewelSeat {
@@ -126,10 +127,14 @@ export class JewelsPart {
   constructor(context: PartContext, plateFrame: Object3D, bridgeFrame: Object3D) {
     const material: Material = rubyMaterial(true);
     plateFrame.add(
-      registeredMesh(context, merge(PLATE_SEATS.map(seated)), 'jewels', material),
+      meshOf(context, merge(PLATE_SEATS.map(seated)), registered(context, 'jewels', material)),
       partMesh(context, sinks(PLATE_SEATS), STRUCTURE_GROUP, 'polishedBrass'),
     );
-    this.bridges = registeredMesh(context, merge(BRIDGE_SEATS.map(seated)), 'jewels', material);
+    this.bridges = meshOf(
+      context,
+      merge(BRIDGE_SEATS.map(seated)),
+      registered(context, 'jewels', material),
+    );
     bridgeFrame.add(
       this.bridges,
       partMesh(context, sinks(BRIDGE_SEATS), STRUCTURE_GROUP, 'polishedBrass'),

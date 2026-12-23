@@ -1,6 +1,7 @@
 import { CylinderGeometry, Quaternion, Shape, ShapeGeometry, Vector2, Vector3 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { toRadians } from '@core/math';
+import { finishMesh } from '@core/scene/meshes';
 import { BARREL, CLEANING_ROD, GAS_BLOCK, GAS_CYLINDER, GAS_TUBE } from '../../model/layout';
 import {
   BARREL_OUTLINE,
@@ -20,7 +21,7 @@ import { piece, sectionPiece, turnedPiece } from '../geometry/pieces';
 import type { SplitPiece } from '../geometry/pieces';
 import { arcPoints } from '../geometry/section';
 import type { Bore, Section, SectionPoint } from '../geometry/section';
-import { addPiece, partMesh } from './context';
+import { addPiece } from './context';
 import type { PartContext } from './context';
 
 const ARC_STEPS = 16;
@@ -151,7 +152,7 @@ export function addGasSystem(context: PartContext, parent: Object3D): void {
     context.looks.blued,
   );
   addPiece(context, parent, housingPiece(), 'gasBlock', context.looks.blued);
-  parent.add(context.cutaway.opened(partMesh(context, gasPortDecal(), 'gasPort', FINISHES.hole)));
+  parent.add(context.cutaway.opened(finishMesh(context, gasPortDecal(), 'gasPort', FINISHES.hole)));
   addPiece(context, parent, gasTubePiece(), 'gasTube', context.looks.blued);
   for (const x of VENT_HOLE.xs) {
     for (const side of [1, -1]) {

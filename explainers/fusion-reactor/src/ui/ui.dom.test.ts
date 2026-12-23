@@ -1,6 +1,7 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { t } from '@core/i18n';
 import { mountActions } from '@core/ui/actions';
+import { isFilled } from '@core/ui/page.testkit';
 import { MOMENTS } from '../model/phases';
 import { createFusionStore } from '../state';
 import type { FusionStore } from '../state';
@@ -8,7 +9,7 @@ import { CHAPTER_ACTIONS } from './actions';
 import { FUSION_CHOICES } from './dock';
 import { mountFusionUi } from './mountChapters';
 import { FUSION_READOUTS, NEUTRAL_TONE, WARNING_TONE } from './readouts';
-import { CHAPTER_MARKUP, initTestLocale, isFilled } from './testing';
+import { CHAPTER_MARKUP, initTestLocale } from './testing';
 
 const LIVE_ROWS = [
   'leakOutcome',

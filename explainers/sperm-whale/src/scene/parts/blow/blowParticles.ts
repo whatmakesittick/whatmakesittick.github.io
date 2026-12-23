@@ -1,8 +1,9 @@
 import { Vector3 } from 'three';
 import { smoothstep, toRadians } from '@core/math';
+import { seededRandom } from '@core/random';
 import type { BlowReading } from '../../../ids';
 import { BLOW_DURATION_S } from '../../../model/dive';
-import { hash01, seededRandom } from './seeded';
+import { hash01 } from './seeded';
 
 const JET = {
   elevationRad: toRadians(47),

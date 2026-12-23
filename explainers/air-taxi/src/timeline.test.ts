@@ -1,7 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { isFilled } from '@core/ui/page.testkit';
 import { PHASE_IDS } from './ids';
 import { AIR_TAXI_TIMELINE, describePhase, formatPhase, formatSpeed } from './timeline';
-import { TEST_LOCALE, initTestLocale, isFilled } from './ui/testing';
+import { TEST_LOCALE, initTestLocale } from './ui/testing';
 
 describe('air taxi timeline', () => {
   beforeAll(() => initTestLocale());

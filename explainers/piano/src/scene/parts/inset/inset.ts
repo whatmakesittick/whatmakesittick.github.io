@@ -1,7 +1,8 @@
 import { Vector4 } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import { PLAYED_KEY, keyX } from '../../../model';
 import { isCloseView } from '../closeLook';
-import { label, namedGroup, sceneAnchor } from '../context';
+import { label, sceneAnchor } from '../context';
 import type { PartContext, Section } from '../context';
 import { keyCentred } from '../ghosts/shapes';
 import type { InsetClip } from './clip';

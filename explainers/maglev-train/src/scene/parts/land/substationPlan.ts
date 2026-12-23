@@ -1,4 +1,4 @@
-import { wrapPhase } from '@core/store';
+import { wrapInto } from '@core/math';
 import { SUBSTATIONS } from '../../../model';
 import { GROUND } from './constants';
 import { footprint } from './ground/blocks';
@@ -42,5 +42,5 @@ export function substationLines(): number[] {
 }
 
 export function substationTileX(line: number): number {
-  return wrapPhase(line, GROUND.period);
+  return wrapInto(line, GROUND.period);
 }

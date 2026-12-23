@@ -1,19 +1,9 @@
 import { DirectionalLight, Group } from 'three';
-import type { Lighting } from '@core/scene/lighting';
-import type { Point } from '../ids';
+import { aimLights } from '@core/scene/lighting';
+import type { Lighting, LightName, LightAim } from '@core/scene/lighting';
 import { THEME } from '../theme';
 
-type LightName = 'key' | 'fill' | 'rim';
-
-interface LightSpec {
-  color: string;
-  intensity: number;
-  direction: Point;
-}
-
-const LIGHT_NAMES: readonly LightName[] = ['key', 'fill', 'rim'];
-
-export const LIGHT_RIG: Readonly<Record<LightName, LightSpec>> & { distance: number } = {
+export const LIGHT_RIG: Readonly<Record<LightName, LightAim>> & { distance: number } = {
   distance: 12,
   key: { color: THEME.keyLight, intensity: 3.1, direction: [-0.32, 0.86, 0.4] },
   fill: { color: THEME.fillLight, intensity: 0.4, direction: [0.85, 0.32, 0.25] },
@@ -24,14 +14,14 @@ const CLOSE_LIGHT_NAMES = ['rake', 'rim'] as const;
 
 type CloseLightName = (typeof CLOSE_LIGHT_NAMES)[number];
 
-export const CLOSE_LIGHT_RIG: Readonly<Record<CloseLightName, LightSpec>> = {
+export const CLOSE_LIGHT_RIG: Readonly<Record<CloseLightName, LightAim>> = {
   rake: { color: '#ffe0b8', intensity: 2.4, direction: [-0.55, 0.8, -0.4] },
   rim: { color: '#fff3e2', intensity: 2, direction: [0.7, 0.55, -0.55] },
 };
 
 export class CloseLights {
   readonly root = new Group();
-  private readonly lights: readonly [DirectionalLight, LightSpec][];
+  private readonly lights: readonly [DirectionalLight, LightAim][];
 
   constructor() {
     this.root.name = 'closeLights';
@@ -49,22 +39,6 @@ export class CloseLights {
   }
 }
 
-function apply(light: DirectionalLight, name: LightName): () => void {
-  const { color, intensity, direction } = LIGHT_RIG[name];
-  const savedColor = light.color.clone();
-  const savedIntensity = light.intensity;
-  const savedPosition = light.position.clone();
-  light.color.set(color);
-  light.intensity = intensity;
-  light.position.set(...direction).setLength(LIGHT_RIG.distance);
-  return () => {
-    light.color.copy(savedColor);
-    light.intensity = savedIntensity;
-    light.position.copy(savedPosition);
-  };
-}
-
 export function pianoLight(lighting: Pick<Lighting, LightName>): () => void {
-  const restorers = LIGHT_NAMES.map((name) => apply(lighting[name], name));
-  return () => restorers.forEach((restore) => restore());
+  return aimLights(lighting, LIGHT_RIG, LIGHT_RIG.distance);
 }

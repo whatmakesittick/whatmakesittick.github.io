@@ -1,4 +1,5 @@
 import { Quaternion, Vector3 } from 'three';
+import { blendPoint, directionTo } from './motion/keys';
 import { smoothstep, toRadians } from '@core/math';
 import type { FitId, PartPose, Point, Quat, SegmentTransform } from '../ids';
 import { FITTED_KNEE_RAD, kneeLinkage } from './knee';
@@ -40,18 +41,13 @@ function along(from: Point, direction: Point, distance: number): Point {
   ];
 }
 
-function unit(from: Point, to: Point): Point {
-  const span = new Vector3(to[0] - from[0], to[1] - from[1], to[2] - from[2]).normalize();
-  return [span.x, span.y, span.z];
-}
-
 function tiltTowards(rodPin: Point): number {
-  const [, y, z] = unit(rodPin, BAY.upperPin);
+  const [, y, z] = directionTo(rodPin, BAY.upperPin);
   return Math.atan2(z, y);
 }
 
 const FITTED_TILT = tiltTowards(kneeLinkage(FITTED_KNEE_RAD).rodPin);
-const BAY_AXIS = unit(kneeLinkage(FITTED_KNEE_RAD).rodPin, BAY.upperPin);
+const BAY_AXIS = directionTo(kneeLinkage(FITTED_KNEE_RAD).rodPin, BAY.upperPin);
 const OUT_OF_BAY: Point = [0, BAY_AXIS[2], -BAY_AXIS[1]];
 const SHORT_OF_PIN = along(BAY.upperPin, BAY_AXIS, -APPROACH_M);
 const OFF_THE_PIN = along(BAY.upperPin, OUT_OF_BAY, MISS_OFFSET_M);
@@ -99,14 +95,6 @@ function toWorld({ position, quaternion }: PartPose): PartPose {
   return { position: localToWorld(frame, position), quaternion: world };
 }
 
-function blendPoints(from: Point, to: Point, share: number): Point {
-  return [
-    from[0] + (to[0] - from[0]) * share,
-    from[1] + (to[1] - from[1]) * share,
-    from[2] + (to[2] - from[2]) * share,
-  ];
-}
-
 function keyedPose(keys: readonly BayKey[], seconds: number): PartPose {
   const next = keys.findIndex(({ at }) => seconds < at);
   if (next <= 0) {
@@ -117,7 +105,7 @@ function keyedPose(keys: readonly BayKey[], seconds: number): PartPose {
   const to = keys[next];
   const share = smoothstep(seconds, from.at, to.at);
   const swing = from.swing + (to.swing - from.swing) * share;
-  return partInBay(blendPoints(from.eye, to.eye, share), FITTED_TILT + swing);
+  return partInBay(blendPoint(from.eye, to.eye, share), FITTED_TILT + swing);
 }
 
 export function partPathAt(seconds: number, fit: FitId): PartPose | null {

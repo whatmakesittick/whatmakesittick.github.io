@@ -1,12 +1,13 @@
 import { Group } from 'three';
 import type { BufferGeometry } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import { AIRFRAME_SHADE, WING } from '../../constants';
 import { FINISHES } from '../../finishes';
 import type { LoopPoint } from '../../geometry/airfoilSurface';
 import { shadeUnderside } from '../../geometry/shading';
 import { finSurface, ventralSurface, wingPanel } from '../../geometry/wing';
 import type { Side } from '../../geometry/wing';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import type { CutawaySwitch } from './cutaway';
 
@@ -28,9 +29,9 @@ export function buildWing(
   const inner = panels(0, WING.innerSpan, loop);
   const outer = panels(WING.innerSpan, WING.halfSpan, loop);
   group.add(
-    cutaway.whole(partMesh(context, inner, 'wing', context.looks.wing)),
-    cutaway.opened(partMesh(context, inner.clone(), 'wing', FINISHES.wingGhost)),
-    partMesh(context, outer, 'wing', context.looks.wing),
+    cutaway.whole(finishMesh(context, inner, 'wing', context.looks.wing)),
+    cutaway.opened(finishMesh(context, inner.clone(), 'wing', FINISHES.wingGhost)),
+    finishMesh(context, outer, 'wing', context.looks.wing),
   );
   return group;
 }
@@ -43,8 +44,8 @@ export function buildTail(context: PartContext, loop: readonly LoopPoint[]): Gro
   );
   const ventral = shadeUnderside(ventralSurface(loop), AIRFRAME_SHADE);
   group.add(
-    partMesh(context, fins, 'vTail', context.looks.tail),
-    partMesh(context, ventral, 'ventralFin', context.looks.tail),
+    finishMesh(context, fins, 'vTail', context.looks.tail),
+    finishMesh(context, ventral, 'ventralFin', context.looks.tail),
   );
   return group;
 }

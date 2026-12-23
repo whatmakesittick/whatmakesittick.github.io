@@ -1,12 +1,13 @@
 import { BufferAttribute, Color, Group, Object3D, Quaternion, Vector3 } from 'three';
 import type { PointsMaterial } from 'three';
 import { FULL_TURN, smoothstep } from '@core/math';
+import { seededRandom } from '@core/random';
+import type { Random } from '@core/random';
 import { PointCloud } from '@core/scene/pointCloud';
 import { GAS_IDS, NOZZLE_IDS, NOZZLE_PARTS } from '../../../ids';
 import type { AssemblyState, GasId, NozzleId, NozzlePartId } from '../../../ids';
 import { PLUME_COLOURS } from '../../../theme';
-import { between, seededRandom } from '../../geometry/effects/random';
-import type { Random } from '../../geometry/effects/random';
+import { between } from '../../geometry/effects/random';
 import { waveDip } from '../../geometry/wave';
 import type { PartContext } from '../context';
 import type { CarView } from '../types';

@@ -1,5 +1,6 @@
-import { FULL_TURN, clamp } from '@core/math';
-import { wrapPhase } from '@core/store';
+import { FULL_TURN, clamp, wrapInto } from '@core/math';
+import { seededRandom } from '@core/random';
+import type { Random } from '@core/random';
 import { SIDE_SIGNS } from '../../../../model';
 import { CLEAR, GROUND } from '../constants';
 import { footprint, landBlocks } from '../ground/blocks';
@@ -7,8 +8,8 @@ import type { Block } from '../ground/blocks';
 import type { Field } from '../ground/fields';
 import { VERGES } from '../ground/linears';
 import type { Linear } from '../ground/linears';
-import { between, middle, pick, seededRandom, shrunk } from '../random';
-import type { Random, Range } from '../random';
+import { between, middle, pick, shrunk } from '../random';
+import type { Range } from '../random';
 import { COPSES, LOW_BAND, TREE_ROWS } from './constants';
 import type { TreeKind } from './treeGeometry';
 
@@ -143,6 +144,6 @@ export function tileTrees(
   const copseTrees = copses(blocks, fields, seededRandom(COPSES.seed));
   return [...rowTrees, ...copseTrees].map((spot) => ({
     ...spot,
-    x: wrapPhase(spot.x, GROUND.period),
+    x: wrapInto(spot.x, GROUND.period),
   }));
 }

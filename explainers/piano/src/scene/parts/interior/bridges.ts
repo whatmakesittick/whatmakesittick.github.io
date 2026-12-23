@@ -1,10 +1,10 @@
 import { CylinderGeometry, Matrix4, Mesh, Vector3 } from 'three';
 import type { Group, InstancedMesh } from 'three';
 import { extrudePlan, planShape } from '@core/scene/geometry/extrude';
+import { namedGroup } from '@core/scene/parts';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { SOUNDBOARD } from '../../../model';
 import { FINISHES } from '../../finishes';
-import { namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { BRIDGE_PIN } from './constants';
 import { BASS_BRIDGE, MAIN_BRIDGE } from './bridgePlan';

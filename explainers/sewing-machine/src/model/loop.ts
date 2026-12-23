@@ -1,5 +1,4 @@
-import { lerp, smoothstep } from '@core/math';
-import { wrapPhase } from '@core/store';
+import { lerp, smoothstep, wrapInto } from '@core/math';
 import { PHASE_RANGES, STITCH_CYCLE } from './cycle';
 import { FABRIC_TOP, PLATE_BOTTOM, THREAD_RADIUS, stitchProfile } from './fabric';
 import type { Tension } from './fabric';
@@ -92,7 +91,7 @@ function bightAngle(angle: number): number {
 }
 
 export function tightenShare(angle: number): number {
-  const normalized = wrapPhase(angle, STITCH_CYCLE);
+  const normalized = wrapInto(angle, STITCH_CYCLE);
   if (normalized < LOOP_TIMING.tightenStart) return 0;
   return smoothstep(normalized, LOOP_TIMING.tightenStart, LOOP_TIMING.end);
 }
@@ -202,7 +201,7 @@ export function createLoopPoints(): Point3[] {
 }
 
 export function writeLoopPoints(angle: number, tension: Tension, points: Point3[]): void {
-  const normalized = wrapPhase(angle, STITCH_CYCLE);
+  const normalized = wrapInto(angle, STITCH_CYCLE);
   const eye = needleEyeHeight(normalized);
   place(points[LOOP_POINT.eye], 0, eye, -BACK_OFFSET);
   if (normalized < LOOP_TIMING.bulgeStart) writeSlack(eye, points);

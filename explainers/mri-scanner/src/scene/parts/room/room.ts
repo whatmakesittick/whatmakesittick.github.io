@@ -12,6 +12,7 @@ import type { DataTexture } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import type { MaterialFinish } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { AssemblyState, PartId } from '../../../ids';
 import { CEILING_Y, CONTROL_WINDOW, FLOOR_Y, ROOM, SCREEN } from '../../../model/layout';
@@ -25,7 +26,7 @@ import {
 } from '../../finishes';
 import type { Steps } from '@core/scene/pacing';
 import type { PartContext, SceneModule } from '../context';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import { farSideMaterial, farSideMesh } from './farSide';
 import type { WallSide } from './farSide';
 import { monitorGeometry, pictureTexture, screenSideEdge, writePicture } from './monitor';
@@ -288,7 +289,7 @@ class RoomModule implements SceneModule {
     const wallLook = texturedFinish(SURFACE_LOOK.wall, tracker.track(wallTexture()));
     const floorLook = texturedFinish(SURFACE_LOOK.floor, tracker.track(floorTexture()));
     const panel = (geometry: BufferGeometry, finish: MaterialFinish) =>
-      partMesh(context, geometry, UNDIMMED_GROUP, finish);
+      finishMesh(context, geometry, UNDIMMED_GROUP, finish);
     room.add(
       panel(walls(CEILING_Y, 0), wallLook),
       panel(floor(), floorLook),

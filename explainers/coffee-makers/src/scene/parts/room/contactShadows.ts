@@ -1,6 +1,7 @@
 import { MeshBasicMaterial, PlaneGeometry } from 'three';
 import type { BufferGeometry, Mesh } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered, meshOf } from '@core/scene/meshes';
 import {
   ESPRESSO_GEOMETRY,
   MACHINE_ORIGINS,
@@ -10,7 +11,6 @@ import {
 import { COFFEE_LIGHTS } from '../../lighting';
 import { mergeGeometries } from '../../geometry/merge';
 import { applyCut } from '../cut';
-import { registered, trackedMesh } from '../context';
 import type { PartContext } from '../context';
 import { SHADOW_PAINT, paintShadow, paintedTexture } from './canvasTexture';
 import { ROOM_LOOK } from './roomLook';
@@ -103,7 +103,7 @@ export function contactShadows(context: PartContext, spots: readonly ContactSpot
     material.opacity = layer[1];
     applyCut(registered(context, UNDIMMED_GROUP, material), 'clip');
     const geometry = mergeGeometries(layerSpots.map((spot) => spotGeometry(spot, layer)));
-    const mesh = trackedMesh(context, geometry, material);
+    const mesh = meshOf(context, geometry, material);
     mesh.renderOrder = -1;
     return mesh;
   });

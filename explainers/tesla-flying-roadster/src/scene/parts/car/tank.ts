@@ -1,6 +1,7 @@
 import { Group, Mesh } from 'three';
 import type { BufferGeometry, Material, Object3D } from 'three';
 import { clamp } from '@core/math';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { AssemblyState, PartId } from '../../../ids';
 import { TANK, TANK_VALVE } from '../../../model/layout';
@@ -29,7 +30,6 @@ import {
   needleGeometry,
   valveMetalGeometry,
 } from '../../geometry/gear/valve';
-import { partMesh } from '../context';
 import type { PartContext } from '../context';
 import { duskEnvironment } from '../../environment';
 import {
@@ -81,13 +81,13 @@ function mesh(context: PartContext, geometry: BufferGeometry, material: Material
 
 function buildCutaway(context: PartContext, shellLook: Material): Group {
   const { tankGhost } = reflectiveFinishes(duskEnvironment(context.tracker));
-  const ghost = partMesh(context, windowGhostGeometry(), TANK_PART, tankGhost);
+  const ghost = finishMesh(context, windowGhostGeometry(), TANK_PART, tankGhost);
   ghost.renderOrder = GHOST_ORDER;
   const cut = new Group();
   cut.name = CUT_SHELL_NAME;
   cut.add(
     mesh(context, cutShellGeometry(), shellLook),
-    partMesh(context, linerGeometry(), TANK_PART, GEAR_FINISHES.liner),
+    finishMesh(context, linerGeometry(), TANK_PART, GEAR_FINISHES.liner),
     ghost,
   );
   cut.visible = false;
@@ -110,7 +110,7 @@ function buildShell(context: PartContext, tank: Group): ShellViews {
   core.visible = false;
   core.add(coreMesh);
   const { tankMounts } = reflectiveFinishes(env);
-  const mounts = partMesh(context, mountGeometry(MOUNT_TONES), TANK_PART, tankMounts);
+  const mounts = finishMesh(context, mountGeometry(MOUNT_TONES), TANK_PART, tankMounts);
   tank.add(full, cut, core, mounts);
   return { full, cut, core, coreMesh, pressure, empty };
 }
@@ -119,19 +119,24 @@ function buildValve(context: PartContext, valve: Group): Mesh {
   const { tracker } = context;
   const gauge = new Group();
   gauge.applyMatrix4(gaugePose());
-  const needle = partMesh(context, needleGeometry(), VALVE_PART, GEAR_FINISHES.needle);
+  const needle = finishMesh(context, needleGeometry(), VALVE_PART, GEAR_FINISHES.needle);
   needle.position.z = GAUGE.needleLift;
   const env = duskEnvironment(tracker);
   const dialLook = dialFinish(tracker.track(dialTexture()), env);
-  gauge.add(partMesh(context, dialGeometry(), VALVE_PART, dialLook), needle);
+  gauge.add(finishMesh(context, dialGeometry(), VALVE_PART, dialLook), needle);
   valve.add(
-    partMesh(
+    finishMesh(
       context,
       valveMetalGeometry(VALVE_TONES),
       VALVE_PART,
       reflectiveFinishes(env).valveMetal,
     ),
-    partMesh(context, lineGeometry(), VALVE_PART, braidFinish(tracker.track(braidTexture()), env)),
+    finishMesh(
+      context,
+      lineGeometry(),
+      VALVE_PART,
+      braidFinish(tracker.track(braidTexture()), env),
+    ),
     gauge,
   );
   return needle;

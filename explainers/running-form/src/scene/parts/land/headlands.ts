@@ -5,10 +5,10 @@ import { SEA_LEVEL_M } from '../../constants';
 import { backdropMaterial, colour } from './atmosphere';
 import type { Backdrop } from './atmosphere';
 import { ATMOSPHERE_GLSL, LIGHT_GLSL, OUTPUT_GLSL } from './glsl';
-import { seededRandom } from './placement';
 import { ScrollingInstances } from './strip';
 import type { StripItem, StripWindow } from './strip';
 import { FULL_TURN } from '@core/math';
+import { seededRandom } from '@core/random';
 
 const FAR_WINDOW: StripWindow = {
   behindM: SCROLL_WRAP_M / 2,

@@ -1,6 +1,7 @@
 import { BoxGeometry, CylinderGeometry, InstancedMesh, Matrix4, Vector3 } from 'three';
 import type { BufferGeometry, Group } from 'three';
 import { FULL_TURN, smoothstep, toRadians } from '@core/math';
+import { namedGroup } from '@core/scene/parts';
 import { REVERSER, SEGMENTS } from '../constants';
 import { FINISHES } from '../finishes';
 import {
@@ -17,7 +18,7 @@ import { appendRing, emptyRing, ringGeometry } from '../geometry/rows';
 import { offsetCurve, shellStrands } from '../geometry/shells';
 import type { PartContext } from './context';
 import { SLEEVE_PANELS, applyPanels } from './panels';
-import { cutMaterial, label, mesh, namedGroup, polar } from './context';
+import { cutMaterial, label, mesh, polar } from './context';
 
 const FRONT = STATION_X.fixedNacelleEnd;
 const LIP_FROM = 2.07;

@@ -1,6 +1,7 @@
 import type { Group } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, PartId, Point } from '../../../../ids';
-import { label, namedGroup } from '../../context';
+import { label } from '../../context';
 import type { Motion, PartContext } from '../../context';
 import { buildBedplate } from './bedplate';
 import { buildBrake } from './brake';

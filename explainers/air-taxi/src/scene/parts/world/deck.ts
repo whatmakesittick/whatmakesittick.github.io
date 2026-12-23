@@ -1,8 +1,8 @@
 import { CanvasTexture, Mesh, PlaneGeometry, SRGBColorSpace } from 'three';
+import { seededRandom } from '@core/random';
 import { materialOf } from '../context';
 import type { PartContext } from '../context';
 import type { Plan2 } from './geography';
-import { seeded } from './random';
 
 export interface DeckSpec {
   readonly min: Plan2;
@@ -126,7 +126,7 @@ function paintDeck(spec: DeckSpec, software: boolean): HTMLCanvasElement {
   );
   pen.fillStyle = COLORS.deck;
   pen.fillRect(spec.min[0], spec.min[1], w, d);
-  const random = seeded(w * 31 + d);
+  const random = seededRandom(w * 31 + d);
   for (let i = 0; i < GRIME; i += 1) {
     const shade = random() < 0.5 ? '40,44,48' : '230,232,234';
     pen.fillStyle = `rgba(${shade},${0.025 + random() * 0.05})`;

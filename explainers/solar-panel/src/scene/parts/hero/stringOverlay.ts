@@ -1,5 +1,6 @@
 import { Group, MeshBasicMaterial, Shape, ShapeGeometry } from 'three';
 import type { Mesh } from 'three';
+import { finishMesh, registered, meshOf } from '@core/scene/meshes';
 import type { ModuleLayout } from '../../../model';
 import { diodeCount } from '../../../model';
 import { DIODE_GLYPH, FACE_LAYERS, STRING_LINE, STRING_TINTS } from '../../constants';
@@ -8,7 +9,6 @@ import { around, block } from '../../geometry/blocks';
 import { mergeParts } from '../../geometry/merge';
 import { stripGeometry } from '../../geometry/strip';
 import { diodeWire, diodeX, diodeY, stringPaths } from '../../geometry/strings';
-import { finishMesh, registered, registeredMesh } from '../context';
 import type { PartContext } from '../context';
 
 const LINE_OFFSET = -1;
@@ -53,11 +53,10 @@ export class StringOverlayPart {
     const tints = STRING_TINTS[layout.id];
     stringPaths(layout).forEach((path) => {
       const material = lineMaterial(tints[path.string % tints.length]);
-      const mesh = registeredMesh(
+      const mesh = meshOf(
         context,
         stripGeometry(path.points, STRING_LINE.width, FACE_LAYERS.string),
-        'ribbon',
-        material,
+        registered(context, 'ribbon', material),
       );
       this.alive.push(material);
       this.strings.push(mesh);

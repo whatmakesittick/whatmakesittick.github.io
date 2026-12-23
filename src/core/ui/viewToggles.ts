@@ -7,6 +7,21 @@ import { watch } from './subscribe';
 
 const ICON_VIEW_BOX = '0 0 24 24';
 
+export function viewToggle<View extends string>(
+  view: View,
+  shortcut: string,
+  icon: string,
+): ViewToggle<View> {
+  return {
+    view,
+    shortcut,
+    nameKey: `controls.views.${view}.name`,
+    shortKey: `controls.views.${view}.short`,
+    hintKey: `controls.views.${view}.hint`,
+    icon,
+  };
+}
+
 function createToggleButton(toggle: ViewToggle): HTMLButtonElement {
   const icon = svg('svg', { class: 'icon', viewBox: ICON_VIEW_BOX, 'aria-hidden': 'true' });
   icon.innerHTML = toggle.icon;

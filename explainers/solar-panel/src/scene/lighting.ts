@@ -1,16 +1,8 @@
 import { Color, Vector3 } from 'three';
-import type { DirectionalLight } from 'three';
 import { clamp, smoothstep, toRadians } from '@core/math';
-import type { Lighting } from '@core/scene/lighting';
+import { applyLight } from '@core/scene/lighting';
+import type { Lighting, LightName, LightSetting } from '@core/scene/lighting';
 import { sunAzimuthDeg, sunElevationDeg } from '../model';
-
-type LightName = 'key' | 'fill' | 'rim';
-
-interface LightSetting {
-  color: string;
-  intensity: number;
-  position: readonly [number, number, number];
-}
 
 const STEADY: Record<Exclude<LightName, 'key'>, LightSetting> = {
   fill: { color: '#b8cdf5', intensity: 0.42, position: [-600, 700, -500] },
@@ -53,20 +45,6 @@ export function keyLight(minute: number): KeyLightSetting {
   return { direction, color, intensity };
 }
 
-function apply(light: DirectionalLight, setting: LightSetting): () => void {
-  const color = light.color.clone();
-  const intensity = light.intensity;
-  const position = light.position.clone();
-  light.color.set(setting.color);
-  light.intensity = setting.intensity;
-  light.position.fromArray(setting.position);
-  return () => {
-    light.color.copy(color);
-    light.intensity = intensity;
-    light.position.copy(position);
-  };
-}
-
 export interface Daylight {
   follow(minute: number): void;
   restore(): void;
@@ -80,7 +58,7 @@ export function daylight(lighting: Pick<Lighting, LightName>): Daylight {
     position: key.position.clone(),
   };
   const restorers = (Object.keys(STEADY) as Exclude<LightName, 'key'>[]).map((name) =>
-    apply(lighting[name], STEADY[name]),
+    applyLight(lighting[name], STEADY[name]),
   );
   let followed: number | null = null;
   return {

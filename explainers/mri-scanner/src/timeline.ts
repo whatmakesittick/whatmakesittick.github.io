@@ -1,22 +1,15 @@
 import type { Phase, Timeline } from '@core/explainer';
 import { formatNumber } from '@core/format';
 import { t } from '@core/i18n';
+import { phaseKey } from '@core/ui/phases';
 import { MOMENT_IDS, PHASE_IDS } from './ids';
-import type { MomentId, PhaseId } from './ids';
+import type { MomentId } from './ids';
 import { CYCLE_UNITS, MOMENTS, PHASE_RANGES, SPEED_RANGE, phaseOf, rate } from './model';
 import { PHASE_TONES } from './theme';
 
 const SCRUBBER_STEP_UNITS = 1;
 const FINE_STEP_UNITS = 5;
 const COARSE_STEP_UNITS = 50;
-
-function phaseKey(id: PhaseId): string {
-  return `timeline.phase.${id}`;
-}
-
-function jumpKey(id: PhaseId): string {
-  return `timeline.jump.${id}`;
-}
 
 function phaseName(phase: number): string {
   return t(phaseKey(phaseOf(phase)));
@@ -54,7 +47,7 @@ const SEQUENCE_PHASES: readonly Phase[] = PHASE_IDS.map((id) => ({
   start: PHASE_RANGES[id][0],
   end: PHASE_RANGES[id][1],
   labelKey: phaseKey(id),
-  jumpLabelKey: jumpKey(id),
+  jumpLabelKey: `timeline.jump.${id}`,
   tone: PHASE_TONES[id],
 }));
 

@@ -7,7 +7,7 @@ import {
   RepeatWrapping,
   SRGBColorSpace,
 } from 'three';
-import { clamp, lerp, smoothstep } from '@core/math';
+import { clamp, lerp, smoothstep, wrapInto } from '@core/math';
 import { fractalNoise, hash2 } from './noise';
 
 export type Rgba = readonly [r: number, g: number, b: number, a: number];
@@ -105,7 +105,7 @@ export function paintTexture(
 export function weaveShade(layout: WeaveLayout, u: number, v: number): number {
   const column = Math.floor(u * layout.tows);
   const row = Math.floor(v * layout.tows);
-  const over = (((column + row) % TWILL_PERIOD) + TWILL_PERIOD) % TWILL_PERIOD < TWILL_STEP;
+  const over = wrapInto(column + row, TWILL_PERIOD) < TWILL_STEP;
   const acrossU = (u * layout.tows) % 1;
   const acrossV = (v * layout.tows) % 1;
   const across = over ? acrossV : acrossU;

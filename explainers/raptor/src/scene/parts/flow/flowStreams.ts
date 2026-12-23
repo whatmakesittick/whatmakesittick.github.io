@@ -1,4 +1,6 @@
 import { AdditiveBlending, Color, Group, NormalBlending } from 'three';
+import { seededRandom } from '@core/random';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import { STREAM_IDS } from '../../../ids';
 import type { PropellantId, StreamId } from '../../../ids';
@@ -6,10 +8,8 @@ import { STREAM_PATHS } from '../../../model';
 import type { Point } from '../../../model';
 import { THEME } from '../../../theme';
 import { FLOW } from '../../constants';
-import { seededRandom } from '../../geometry/random';
 import { pointAlong, samplePath, shareCounts } from '../../geometry/streamPath';
 import type { SampledPath } from '../../geometry/streamPath';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 
 const XYZ = 3;

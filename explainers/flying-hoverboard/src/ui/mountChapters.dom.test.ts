@@ -1,11 +1,12 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { mountActions } from '@core/ui/actions';
+import { click, isFilled } from '@core/ui/page.testkit';
 import { CYCLE_SECONDS, MOMENTS } from '../model';
 import { createHoverboardStore } from '../state';
 import type { HoverboardStore } from '../state';
 import { CHAPTER_ACTIONS, MOTORS_REPLAY_S, MOTOR_STOP_WINDOW } from './actions';
 import { mountHoverboardUi } from './mountChapters';
-import { TEST_LOCALE, initTestLocale, isFilled } from './testing';
+import { TEST_LOCALE, initTestLocale } from './testing';
 import PAGE from '../../chapters.html?raw';
 
 const HOVER_S = 13;
@@ -22,10 +23,6 @@ function text(selector: string): string | undefined {
 
 function readout(id: string): string | undefined {
   return text(`[data-readout="${id}"]`);
-}
-
-function click(action: string, value: string): void {
-  document.querySelector<HTMLElement>(`[data-action="${action}"][data-value="${value}"]`)?.click();
 }
 
 function slide(id: string, value: number): void {

@@ -1,8 +1,9 @@
 import { BoxGeometry } from 'three';
 import type { Object3D } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import { DAMPER, hasDamper } from '../../../model';
 import { FINISHES } from '../../finishes';
-import { label, namedGroup, sceneAnchor } from '../context';
+import { label, sceneAnchor } from '../context';
 import type { PartContext } from '../context';
 import { DAMPER_LEVER } from './dimensions';
 import { ACTION_FINISHES } from './finishes';

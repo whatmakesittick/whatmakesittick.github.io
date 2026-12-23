@@ -8,8 +8,9 @@ import {
 } from 'three';
 import type { MeshStandardMaterial, Texture } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { THEME } from '../../../theme';
-import { materialOf, owned } from '../context';
+import { materialOf } from '../context';
 import type { PartContext } from '../context';
 import { hash } from './geometry';
 
@@ -134,7 +135,7 @@ export function shaftMaterials(context: PartContext): ShaftMaterials {
       map: silt,
       vertexColors: true,
     }),
-    shadow: owned(
+    shadow: registered(
       context,
       UNDIMMED_GROUP,
       new MeshBasicMaterial({

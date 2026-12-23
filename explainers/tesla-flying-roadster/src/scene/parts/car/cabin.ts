@@ -1,12 +1,13 @@
 import { Group } from 'three';
 import type { BufferGeometry, Mesh, Object3D } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { SEAT } from '../../../model/layout';
 import type { CarSwatch } from '../../finishes';
 import { buildCockpit } from '../../geometry/body/cabinCockpit';
 import { buildSeat } from '../../geometry/body/cabinSeat';
 import { buildTub } from '../../geometry/body/cabinTub';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 import type { CarLook } from './look';
 
@@ -21,7 +22,7 @@ function painted(context: PartContext, look: CarLook, group: EmphasisGroup, part
   const geometries = parts.flatMap(([swatch, list]) =>
     list.map((geometry) => look.palette.paint(geometry, swatch)),
   );
-  return partMesh(context, mergeParts(geometries), group, look.finishes.solid);
+  return finishMesh(context, mergeParts(geometries), group, look.finishes.solid);
 }
 
 export function createCabin(context: PartContext, look: CarLook): CabinUnit {

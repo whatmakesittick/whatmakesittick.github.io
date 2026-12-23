@@ -1,11 +1,12 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { fill } from '@core/ui/page.testkit';
 import { PHASE_IDS } from './ids';
 import type { PhaseId } from './ids';
 import { CYCLE_UNITS, PHASE_RANGES } from './model';
 import { SPEED_RANGE } from './model/playback';
 import { PHASE_TONES } from './theme';
 import { CLOCK_TIMELINE_BASE, createClockTimeline, describeSpeed, formatSpeed } from './timeline';
-import { TEST_LOCALE, fill, initTestLocale } from './ui/testing';
+import { TEST_LOCALE, initTestLocale } from './ui/testing';
 
 const { value, during, speedValue, realTime, slower, faster, phase } = TEST_LOCALE.timeline;
 

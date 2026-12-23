@@ -1,5 +1,7 @@
 import type { Choice, ViewToggle } from '@core/explainer';
+import { LABELS_ICON } from '@core/ui/icons';
 import { parseOption } from '@core/ui/parse';
+import { viewToggle } from '@core/ui/viewToggles';
 import { GAS_IDS, TANK_CHOICE_IDS } from '../ids';
 import type { ViewId } from '../ids';
 import { TANK_LITRES } from '../model';
@@ -14,9 +16,6 @@ const TANK_ICON =
   '<rect x="3" y="7" width="18" height="10" rx="5" /><path class="icon-fill" d="M12 7h4a5 5 0 0 1 0 10h-4Z" />';
 const GHOST_ICON =
   '<path d="M3 19c2-8 5-12 9-12s7 4 9 12" stroke-dasharray="2.5 2.5" /><circle cx="3" cy="19" r="1.6" />';
-const LABELS_ICON =
-  '<path d="M3.5 11.5V4.5a1 1 0 0 1 1-1h7l9 9-8 8Z" /><circle cx="8" cy="8" r="1.6" />';
-
 export function applyGasChoice(state: ThrusterCarStoreState, value: string): void {
   state.setGas(parseOption(value, GAS_IDS));
 }
@@ -48,18 +47,7 @@ export const THRUSTER_CAR_CHOICES: readonly Choice<ThrusterCarStoreState>[] = [
   },
 ];
 
-function viewToggle(view: ViewId, shortcut: string, icon: string): ViewToggle {
-  return {
-    view,
-    shortcut,
-    nameKey: `controls.views.${view}.name`,
-    shortKey: `controls.views.${view}.short`,
-    hintKey: `controls.views.${view}.hint`,
-    icon,
-  };
-}
-
-export const VIEW_TOGGLES: readonly ViewToggle[] = [
+export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
   viewToggle('nozzles', 'N', NOZZLES_ICON),
   viewToggle('forces', 'F', FORCES_ICON),
   viewToggle('tank', 'T', TANK_ICON),

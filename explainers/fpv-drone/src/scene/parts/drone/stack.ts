@@ -1,10 +1,11 @@
 import { CylinderGeometry, Group } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { box } from '@core/scene/geometry/box';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { STACK } from '../../constants';
 import { FINISHES } from '../../finishes';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 type Triple = readonly [number, number, number];
@@ -91,10 +92,10 @@ export interface StackPart {
 export function buildStack(context: PartContext): StackPart {
   const object = new Group();
   object.add(
-    partMesh(context, boardsGeometry(), 'stack', FINISHES.pcb),
-    partMesh(context, standoffsGeometry(), 'stack', FINISHES.aluminium),
-    partMesh(context, capacitorGeometry(), 'stack', FINISHES.capacitor),
-    partMesh(context, chipsGeometry(), 'stack', FINISHES.chip),
+    finishMesh(context, boardsGeometry(), 'stack', FINISHES.pcb),
+    finishMesh(context, standoffsGeometry(), 'stack', FINISHES.aluminium),
+    finishMesh(context, capacitorGeometry(), 'stack', FINISHES.capacitor),
+    finishMesh(context, chipsGeometry(), 'stack', FINISHES.chip),
   );
   const { centre, board } = STACK;
   const label = anchorAt(

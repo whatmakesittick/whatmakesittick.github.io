@@ -1,6 +1,7 @@
 import { Group } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { toRadians } from '@core/math';
+import { meshOf, registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { BALANCE, BALANCE_CENTRE } from '../../../model/layout';
 import { LEVELS } from '../../../model/scale';
@@ -18,7 +19,7 @@ import type { LathePoint } from '../../geometry/extrude';
 import { merge } from '../../geometry/merge';
 import { circlePoints, polarDeg, subtractCircle } from '../../geometry/outline';
 import { block, disc, ring } from '../../geometry/solids';
-import { partMesh, registeredMesh } from '../context';
+import { partMesh } from '../context';
 import type { PartContext } from '../context';
 
 const ORIGIN = { x: 0, y: 0 };
@@ -108,7 +109,7 @@ export class BalancePart {
       partMesh(context, staffGeometry(), 'balanceWheel', 'brightSteel'),
       partMesh(context, rollerGeometry(), 'roller', 'brightSteel'),
       partMesh(context, colletGeometry(), 'hairspring', 'brightSteel'),
-      registeredMesh(context, jewelGeometry(), 'impulseJewel', rubyMaterial()),
+      meshOf(context, jewelGeometry(), registered(context, 'impulseJewel', rubyMaterial())),
     );
     frame.add(this.object);
     this.anchor = anchorAt(

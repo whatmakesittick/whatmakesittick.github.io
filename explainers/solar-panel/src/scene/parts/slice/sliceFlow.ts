@@ -1,6 +1,7 @@
 import { AdditiveBlending, Color, Group, NormalBlending, SRGBColorSpace } from 'three';
 import type { PointsMaterial } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import {
   CELL,
@@ -19,7 +20,6 @@ import { seededRandom } from '../../geometry/random';
 import { SLICE_SIZE, fingerSpan } from '../../geometry/sliceGeometry';
 import type { CarrierKind, CutSide, PhotonPath, SectionPoint } from '../../geometry/sliceMotion';
 import { carrierRoute, pointOnRoute, routeLength } from '../../geometry/sliceMotion';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 
 interface Photon {

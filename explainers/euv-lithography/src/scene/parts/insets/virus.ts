@@ -8,8 +8,9 @@ import {
 } from 'three';
 import type { Object3D } from 'three';
 import { FULL_TURN } from '@core/math';
+import { finishMesh } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { PartContext } from '../context';
-import { finishMesh, namedGroup } from '../context';
 import { VIRUS, VIRUS_CENTRE, VIRUS_SEGMENTS } from './dims';
 import { INSET_FINISHES } from './finishes';
 import { finishInstances } from './instances';

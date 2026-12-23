@@ -2,6 +2,7 @@ import { Group } from 'three';
 import type { BufferGeometry, Mesh } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
 import { toRadians } from '@core/math';
+import { finishMesh } from '@core/scene/meshes';
 import { BETA_INDICES } from '../../../ids';
 import type { PartId } from '../../../ids';
 import { ALPHA_AZIMUTH_DEG, BETA_AZIMUTH_DEG } from '../../../model/rotor';
@@ -11,7 +12,6 @@ import type { Detail } from '../../constants';
 import { bendEndsInward } from '../../geometry/bend';
 import { mergeParts } from '../../geometry/merge';
 import { latheY } from '../../geometry/solids';
-import { finishMesh } from '../context';
 import type { PartContext } from '../context';
 import { FINISHES } from '../../finishes';
 

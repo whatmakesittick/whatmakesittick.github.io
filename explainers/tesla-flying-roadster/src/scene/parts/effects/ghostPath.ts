@@ -1,13 +1,14 @@
 import { Color, Group, Object3D, Vector3 } from 'three';
 import type { BufferGeometry, InstancedMesh } from 'three';
 import { lerp } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import { createPointMaterial, PointCloud } from '@core/scene/pointCloud';
 import type { MomentId } from '../../../ids';
 import { CAR_ANCHORS } from '../../../model/layout';
 import { carAt, MOMENTS } from '../../../model/run';
 import { evenlySpaced } from '../../geometry/effects/path';
 import { applyCarPose } from '../../pose';
-import { instancedPart, registered } from '../context';
+import { instancedPart } from '../context';
 import type { PartContext } from '../context';
 import { GHOST_FINISH, GHOST_PATH, POINT_SIZE_PER_METRE, RENDER_ORDER } from './constants';
 

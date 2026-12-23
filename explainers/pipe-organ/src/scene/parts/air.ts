@@ -1,6 +1,7 @@
 import { Color, Vector3 } from 'three';
 import type { Object3D } from 'three';
-import { clamp } from '@core/math';
+import { clamp, wrapInto } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { AssemblyState, PartId } from '../../ids';
 import { CHEST, CHEST_TOP_Y, RESERVOIR, pipeX, slotWidth } from '../../model/layout';
@@ -8,7 +9,7 @@ import { jetSpeed } from '../../model/wind';
 import { THEME } from '../../theme';
 import { AIR_GROUP, CHEST_BUILD } from '../constants';
 import { WIND_SYSTEM } from './windLayout';
-import { namedGroup, owned } from './context';
+import { namedGroup } from './context';
 import type { PartContext, SceneUnit } from './context';
 import { keyPipes, mouthY } from './pipeTable';
 import { GLOW_BLENDING } from './shaders';
@@ -136,7 +137,7 @@ function streamsOf(state: AssemblyState): Stream[] {
 
 export function buildAir(context: PartContext): SceneUnit {
   const root = namedGroup('air');
-  const look = owned(
+  const look = registered(
     context,
     AIR_GROUP,
     createPointMaterial(context.textures.dot, POINT_M, GLOW_BLENDING),
@@ -163,7 +164,7 @@ export function buildAir(context: PartContext): SceneUnit {
     streams.forEach(({ route, count, alpha, spread, fade }) => {
       const travel = (time * speed) / route.length;
       for (let n = 0; n < count && index < CAPACITY; n += 1, index += 1) {
-        const share = ((((n + wobble(n, 3) * 0.6) / count + travel) % 1) + 1) % 1;
+        const share = wrapInto((n + wobble(n, 3) * 0.6) / count + travel, 1);
         route.at(share * route.length, at);
         at.x += wobble(index, 1) * spread;
         at.y += wobble(index, 2) * spread * 0.6;

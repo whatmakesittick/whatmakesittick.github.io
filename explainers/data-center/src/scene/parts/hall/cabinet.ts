@@ -1,8 +1,8 @@
 import { MeshStandardMaterial } from 'three';
 import type { BufferGeometry, Material, Texture } from 'three';
+import { registered } from '@core/scene/meshes';
 import type { Point } from '../../../ids';
 import { FINISHES } from '../../finishes';
-import { registeredMaterial } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 import { boxAt, merged, panelAt } from './shapes';
 
@@ -60,7 +60,7 @@ export function cabinetMaterials(
   frame: Material = context.materials.get(group, FINISHES.darkRack),
 ): Material[] {
   const face = (color: string) =>
-    registeredMaterial(
+    registered(
       context,
       group,
       new MeshStandardMaterial({ map: front, color, roughness: 0.62, metalness: 0.25 }),

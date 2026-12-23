@@ -1,6 +1,6 @@
 import { Vector3 } from 'three';
 import type { Color, PointsMaterial } from 'three';
-import { smoothstep } from '@core/math';
+import { smoothstep, wrapInto } from '@core/math';
 import { PointCloud } from '@core/scene/pointCloud';
 import { FLOW, PORT, RENDER_ORDER } from '../constants';
 import type { ValveDimensions } from '../dimensions';
@@ -33,7 +33,7 @@ function randomSigned(): number {
 }
 
 function wrap(value: number): number {
-  return ((value % TOTAL) + TOTAL) % TOTAL;
+  return wrapInto(value, TOTAL);
 }
 
 export class FlowStream {

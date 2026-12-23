@@ -1,9 +1,10 @@
-import { Group, Line, Mesh, Points, Sprite, Vector3 } from 'three';
-import type { Box3, Material, Object3D, Color } from 'three';
+import { Group, Vector3 } from 'three';
+import type { Box3, Object3D, Color } from 'three';
 import { FULL_TURN, lerp, smoothstep } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
-import { isShown } from '@core/scene/parts';
+import { namedGroup } from '@core/scene/parts';
 import { ResourceTracker } from '@core/scene/resources';
+import { compileHidden } from '@core/scene/warmUp';
 import { activeScheme } from '@core/theme';
 import { ANCHOR_IDS, PART_IDS } from '../ids';
 import type { AnchorId, AssemblyState, DetailId, PartId, RegionId, StreamId } from '../ids';
@@ -25,7 +26,7 @@ import {
 } from './geometry/streamPaths';
 import { CombustorPart } from './parts/combustor';
 import type { EmphasisGroup, PartContext } from './parts/context';
-import { STRUCTURE_GROUP, label, material, mesh, namedGroup } from './parts/context';
+import { STRUCTURE_GROUP, label, material, mesh } from './parts/context';
 import { buildHall } from './parts/hall';
 import { GearboxPart } from './parts/gearbox';
 import { buildDressing } from './parts/dressing';
@@ -100,17 +101,6 @@ const STREAM_LABELS = { cold: { x: 2.55, radius: 1.16 }, hot: { x: 3.25, radius:
 const PERSON_CHEST = 1.3;
 const PERSON_CENTRE = 0.9;
 const BLEND_RANGE = { from: 0.15, to: 0.85 } as const;
-
-type Drawable = Mesh | Line | Points | Sprite;
-
-function isDrawable(object: Object3D): object is Drawable {
-  return (
-    object instanceof Mesh ||
-    object instanceof Line ||
-    object instanceof Points ||
-    object instanceof Sprite
-  );
-}
 
 function adjustForScheme(colour: Color): Color {
   const shift = STREAK_SHIFT[activeScheme()];
@@ -337,12 +327,7 @@ class Ge9xAssembly implements Assembly {
   }
 
   warmUp(compile: (object: Object3D) => void): void {
-    const seen = new Set<Material | Material[]>();
-    this.root.traverse((object) => {
-      if (!isDrawable(object) || isShown(object) || seen.has(object.material)) return;
-      seen.add(object.material);
-      compile(object);
-    });
+    compileHidden(this.root, compile);
   }
 
   dispose(): void {

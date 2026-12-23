@@ -1,6 +1,7 @@
 import type { InstancedMesh } from 'three';
+import { seededRandom } from '@core/random';
 import type { MaterialFinish } from '@core/scene/materials';
-import { pick, seededRandom, spotRandom } from '../random';
+import { pick, spotRandom } from '../random';
 import type { Range } from '../random';
 import type { PartContext } from '../../context';
 import { periodicCopies } from './copies';

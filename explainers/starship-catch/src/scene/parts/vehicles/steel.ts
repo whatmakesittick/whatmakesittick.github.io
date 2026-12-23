@@ -11,9 +11,9 @@ import {
 } from 'three';
 import type { MeshStandardMaterialParameters, Texture } from 'three';
 import { FULL_TURN, clamp } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import { THEME } from '../../../theme';
 import type { MaterialGroup, PartContext } from '../context';
-import { owned } from '../context';
 import { FLAME_GAIN, flameLit } from '../flameLight';
 import { hash } from './shapes';
 
@@ -272,7 +272,7 @@ export function steel(
     envMap: context.environment,
     envMapIntensity: STEEL.reflection,
   });
-  return owned(context, group, flameLit(material, FLAME_GAIN.steel));
+  return registered(context, group, flameLit(material, FLAME_GAIN.steel));
 }
 
 export function finish(
@@ -281,5 +281,5 @@ export function finish(
   parameters: MeshStandardMaterialParameters,
 ): MeshStandardMaterial {
   const material = new MeshStandardMaterial({ envMap: context.environment, ...parameters });
-  return owned(context, group, flameLit(material, FLAME_GAIN.hardware));
+  return registered(context, group, flameLit(material, FLAME_GAIN.hardware));
 }

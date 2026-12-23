@@ -1,10 +1,10 @@
 import type { Choice, ViewToggle } from '@core/explainer';
+import { LABELS_ICON } from '@core/ui/icons';
 import { parseOption } from '@core/ui/parse';
+import { viewToggle } from '@core/ui/viewToggles';
 import { BODY_IDS } from '../ids';
 import type { WhaleStoreState } from '../state';
 
-const LABELS_ICON =
-  '<path d="M3.5 11.5V4.5a1 1 0 0 1 1-1h7l9 9-8 8Z" /><circle cx="8" cy="8" r="1.6" />';
 const PULSES_ICON =
   '<circle cx="6" cy="12" r="1.8" /><path d="M10.5 8a5.5 5.5 0 0 1 0 8" /><path d="M14.5 5a10 10 0 0 1 0 14" /><path d="M18.5 2.5a13.5 13.5 0 0 1 0 19" />';
 const SOUND_ICON =
@@ -24,17 +24,6 @@ export const BODY_CHOICES: readonly Choice<WhaleStoreState>[] = [
     apply: applyBody,
   },
 ];
-
-function viewToggle(view: string, shortcut: string, icon: string): ViewToggle {
-  return {
-    view,
-    shortcut,
-    nameKey: `controls.views.${view}.name`,
-    shortKey: `controls.views.${view}.short`,
-    hintKey: `controls.views.${view}.hint`,
-    icon,
-  };
-}
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
   viewToggle('labels', 'L', LABELS_ICON),

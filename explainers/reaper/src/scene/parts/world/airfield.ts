@@ -12,11 +12,12 @@ import {
 import type { BufferGeometry, Object3D } from 'three';
 import { box } from '@core/scene/geometry/box';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { finishMesh, registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { GROUND_STATION, LOS_MAST, RUNWAY } from '../../../model/layout';
 import { AIRFIELD } from '../../constants';
 import { GLOW_SPRITE, PAINT, WORLD_FINISHES } from '../../finishes';
-import { mergeParts, partMesh, registered } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import {
   airfieldLights,
@@ -165,16 +166,16 @@ function glowSprite(context: PartContext, colour: string, size: number, at: Trip
 function addRunway(context: PartContext, object: Group): void {
   const half = RUNWAY.halfWidth;
   object.add(
-    partMesh(
+    finishMesh(
       context,
       slab(RUNWAY.x, [-half, half], AIRFIELD.surface),
       'runway',
       WORLD_FINISHES.asphalt,
     ),
-    partMesh(context, shoulders(), 'runway', WORLD_FINISHES.shoulder),
-    partMesh(context, runwayMarkings(), 'runway', WORLD_FINISHES.marking),
-    partMesh(context, blastPads(), 'runway', WORLD_FINISHES.blastPad),
-    partMesh(context, chevrons(), 'runway', WORLD_FINISHES.taxiLine),
+    finishMesh(context, shoulders(), 'runway', WORLD_FINISHES.shoulder),
+    finishMesh(context, runwayMarkings(), 'runway', WORLD_FINISHES.marking),
+    finishMesh(context, blastPads(), 'runway', WORLD_FINISHES.blastPad),
+    finishMesh(context, chevrons(), 'runway', WORLD_FINISHES.taxiLine),
     airfieldLights(context).points,
   );
 }
@@ -186,16 +187,16 @@ function addFacilities(context: PartContext, object: Group): void {
   const { apron, floods } = AIRFIELD;
   const apronTop = AIRFIELD.surface - AIRFIELD.steps.apron;
   object.add(
-    partMesh(context, taxi.paving, STRUCTURE_GROUP, WORLD_FINISHES.taxiway),
-    partMesh(context, taxi.lines, STRUCTURE_GROUP, WORLD_FINISHES.taxiLine),
-    partMesh(context, slab(apron.x, apron.z, apronTop), STRUCTURE_GROUP, WORLD_FINISHES.concrete),
-    partMesh(context, hangar.walls, STRUCTURE_GROUP, WORLD_FINISHES.hangar),
-    partMesh(context, hangar.door, STRUCTURE_GROUP, WORLD_FINISHES.hangarInside),
-    partMesh(context, floodPoles(), STRUCTURE_GROUP, WORLD_FINISHES.trim),
-    partMesh(context, container.body, 'groundStation', WORLD_FINISHES.container),
-    partMesh(context, container.trim, 'groundStation', WORLD_FINISHES.trim),
-    partMesh(context, container.dish, 'groundStation', WORLD_FINISHES.dish),
-    partMesh(context, mastGeometry(), 'losAntenna', WORLD_FINISHES.mast),
+    finishMesh(context, taxi.paving, STRUCTURE_GROUP, WORLD_FINISHES.taxiway),
+    finishMesh(context, taxi.lines, STRUCTURE_GROUP, WORLD_FINISHES.taxiLine),
+    finishMesh(context, slab(apron.x, apron.z, apronTop), STRUCTURE_GROUP, WORLD_FINISHES.concrete),
+    finishMesh(context, hangar.walls, STRUCTURE_GROUP, WORLD_FINISHES.hangar),
+    finishMesh(context, hangar.door, STRUCTURE_GROUP, WORLD_FINISHES.hangarInside),
+    finishMesh(context, floodPoles(), STRUCTURE_GROUP, WORLD_FINISHES.trim),
+    finishMesh(context, container.body, 'groundStation', WORLD_FINISHES.container),
+    finishMesh(context, container.trim, 'groundStation', WORLD_FINISHES.trim),
+    finishMesh(context, container.dish, 'groundStation', WORLD_FINISHES.dish),
+    finishMesh(context, mastGeometry(), 'losAntenna', WORLD_FINISHES.mast),
     ...floods.poles.map(([x, , z]) =>
       glowSprite(context, floods.colour, floods.glow, [x, floods.height, z]),
     ),

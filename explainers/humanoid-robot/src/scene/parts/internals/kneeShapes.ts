@@ -1,5 +1,6 @@
 import { IcosahedronGeometry } from 'three';
 import type { BufferGeometry } from 'three';
+import { FULL_TURN } from '@core/math';
 import type { Point } from '../../../ids';
 import { FITTED_KNEE_RAD, kneeLinkage } from '../../../model/knee';
 import {
@@ -105,7 +106,7 @@ function shadeByAngle(geometry: BufferGeometry, sectors: number, dark: number): 
     const x = (position.getX(i) + position.getX(i + 1) + position.getX(i + 2)) / 3;
     const z = (position.getZ(i) + position.getZ(i + 1) + position.getZ(i + 2)) / 3;
     const angle = Math.atan2(z, x) + Math.PI;
-    const shade = Math.floor((angle / (Math.PI * 2)) * sectors) % 2 === 0 ? 1 : dark;
+    const shade = Math.floor((angle / FULL_TURN) * sectors) % 2 === 0 ? 1 : dark;
     for (let j = 0; j < 3; j += 1) color.setXYZ(i + j, shade, shade, shade);
   }
   return geometry;

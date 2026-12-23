@@ -1,11 +1,12 @@
 import { CylinderGeometry, Group, LatheGeometry, Vector2 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { MotorPartId } from '../../../ids';
 import { MOTOR_POSITIONS } from '../../../model/layout';
 import { MOTOR } from '../../constants';
 import { FINISHES } from '../../finishes';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 const DOME_INSET = 0.85;
@@ -103,11 +104,11 @@ export function buildMotor(context: PartContext, id: MotorPartId): MotorPart {
   const object = new Group();
   object.position.set(...MOTOR_POSITIONS[id]);
   object.add(
-    partMesh(context, footGeometry(levels), id, FINISHES.motorBase),
-    partMesh(context, statorGeometry(levels), id, FINISHES.copper),
-    partMesh(context, bellSideGeometry(levels), id, context.looks.bell),
-    partMesh(context, bellTopGeometry(levels), id, FINISHES.cameraBody),
-    partMesh(context, ringGeometry(levels), id, FINISHES.bellRing),
+    finishMesh(context, footGeometry(levels), id, FINISHES.motorBase),
+    finishMesh(context, statorGeometry(levels), id, FINISHES.copper),
+    finishMesh(context, bellSideGeometry(levels), id, context.looks.bell),
+    finishMesh(context, bellTopGeometry(levels), id, FINISHES.cameraBody),
+    finishMesh(context, ringGeometry(levels), id, FINISHES.bellRing),
   );
   const label = anchorAt(object, 0, levels.top, 0);
   return { object, label };

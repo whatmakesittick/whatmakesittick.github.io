@@ -1,13 +1,14 @@
-import { Mesh } from 'three';
-import type { BufferGeometry, Material, Object3D } from 'three';
-import type { MaterialFinish, MaterialLibrary, STRUCTURE_GROUP } from '@core/scene/materials';
-import type { ResourceTracker } from '@core/scene/resources';
+import type { Mesh } from 'three';
+import type { Object3D } from 'three';
+import type { MaterialFinish, PartGroup } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
+import type { MeshContext } from '@core/scene/meshes';
 import type { SceneTextures } from '@core/scene/textures';
 import type { PartId } from '../../ids';
 import type { Finishes } from '../finishes';
 import type { RevolvedShell } from '../geometry/revolve';
 
-export type EmphasisGroup = PartId | typeof STRUCTURE_GROUP;
+export type EmphasisGroup = PartGroup<PartId>;
 
 export type CutawayRole = 'whole' | 'opened' | 'always';
 
@@ -67,30 +68,10 @@ export class CutawaySwitch {
   }
 }
 
-export interface PartContext {
-  materials: MaterialLibrary;
-  tracker: ResourceTracker;
+export interface PartContext extends MeshContext<EmphasisGroup> {
   textures: SceneTextures;
   finishes: Finishes;
   cutaway: CutawaySwitch;
-}
-
-export function partMesh(
-  context: PartContext,
-  geometry: BufferGeometry,
-  group: EmphasisGroup,
-  finish: MaterialFinish,
-): Mesh {
-  return new Mesh(context.tracker.track(geometry), context.materials.get(group, finish));
-}
-
-export function registered<T extends Material>(
-  context: PartContext,
-  group: EmphasisGroup,
-  material: T,
-): T {
-  context.materials.register(group, context.tracker.track(material));
-  return material;
 }
 
 export interface ShellLook {
@@ -108,13 +89,13 @@ export function shellMeshes(
 ): Mesh[] {
   const { cutaway, finishes } = context;
   const meshes = [
-    cutaway.whole(partMesh(context, shell.whole, group, look.outer)),
-    cutaway.opened(partMesh(context, shell.half, group, look.outer)),
-    cutaway.opened(partMesh(context, shell.cap, group, look.cap ?? finishes.cut)),
+    cutaway.whole(finishMesh(context, shell.whole, group, look.outer)),
+    cutaway.opened(finishMesh(context, shell.half, group, look.outer)),
+    cutaway.opened(finishMesh(context, shell.cap, group, look.cap ?? finishes.cut)),
   ];
   if (shell.cavity) {
     meshes.push(
-      cutaway.opened(partMesh(context, shell.cavity, group, look.cavity ?? finishes.cavity)),
+      cutaway.opened(finishMesh(context, shell.cavity, group, look.cavity ?? finishes.cavity)),
     );
   }
   meshes.forEach((mesh) => parent.add(mesh));

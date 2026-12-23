@@ -3,6 +3,7 @@ import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { mountLiveReadouts } from '@core/ui/liveReadouts';
 import { mountRangeWidget } from '@core/ui/rangeWidget';
+import { chapterElement } from '@core/ui/sections';
 import type { RunReading, ThrustReading } from '../ids';
 import {
   ADVANCE_MM_PER_MIN,
@@ -17,7 +18,6 @@ import {
 } from '../model';
 import { liveReading } from '../state';
 import type { TunnelStore, TunnelStoreState } from '../state';
-import { chapterElement } from './chapters';
 import {
   formatBar,
   formatKmh,

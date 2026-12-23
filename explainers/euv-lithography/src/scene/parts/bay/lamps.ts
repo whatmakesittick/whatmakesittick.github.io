@@ -1,6 +1,6 @@
 import { Color, InstancedMesh, Matrix4, MeshBasicMaterial, PlaneGeometry } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
-import { registeredMaterial } from '../context';
+import { registered } from '@core/scene/meshes';
 import type { PartContext } from '../context';
 import { HALL, LAMP, WALL_LAMPS } from './dims';
 import { GLOW, LAMP_TONES } from './finishes';
@@ -75,7 +75,7 @@ export function buildLamps(
   spots: readonly LampSpot[],
   rows: RowSwitch,
 ): InstancedMesh {
-  const material = registeredMaterial(
+  const material = registered(
     context,
     UNDIMMED_GROUP,
     new MeshBasicMaterial({ toneMapped: false }),

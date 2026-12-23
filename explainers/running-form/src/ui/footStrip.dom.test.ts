@@ -1,9 +1,10 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { fill } from '@core/ui/page.testkit';
 import { GAIT_DATA } from '../model';
 import { createRunStore } from '../state';
 import type { RunStore } from '../state';
 import { footContactSpan, mountFootStrip } from './footStrip';
-import { TEST_LOCALE, fill, initTestLocale } from './testing';
+import { TEST_LOCALE, initTestLocale } from './testing';
 
 describe('foot strip spans', () => {
   it('puts the left foot half a cycle after the right and both on the ground until toe-off', () => {

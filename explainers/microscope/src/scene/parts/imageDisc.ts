@@ -1,9 +1,9 @@
 import { CircleGeometry, DoubleSide, MeshBasicMaterial } from 'three';
 import type { Mesh, Texture } from 'three';
+import { meshOf, registered } from '@core/scene/meshes';
 import type { PartId } from '../../state';
 import { QUARTER_TURN } from '../../turns';
 import { RENDER_ORDER, SEGMENTS } from '../constants';
-import { registeredMesh } from './context';
 import type { PartContext } from './context';
 
 const POLYGON_OFFSET = -2;
@@ -23,7 +23,7 @@ export function createImageDisc(
     polygonOffsetFactor: POLYGON_OFFSET,
     polygonOffsetUnits: POLYGON_OFFSET,
   });
-  const disc = registeredMesh(context, geometry, group, material);
+  const disc = meshOf(context, geometry, registered(context, group, material));
   disc.position.y = height;
   disc.renderOrder = RENDER_ORDER.image;
   return disc;

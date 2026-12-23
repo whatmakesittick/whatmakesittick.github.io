@@ -1,8 +1,8 @@
 import type { Group } from 'three';
 import { clamp, lerp } from '@core/math';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../../ids';
 import { MOMENTS } from '../../../../model';
-import { namedGroup } from '../../context';
 import type { PartContext } from '../../context';
 import { LAYER, flatMesh } from './flat';
 import type { Ink } from './flat';

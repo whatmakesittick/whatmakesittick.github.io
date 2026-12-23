@@ -1,6 +1,7 @@
 import { Group } from 'three';
 import type { BufferGeometry, Material, Mesh, Object3D } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { PartId } from '../../../ids';
 import type { CarSwatch } from '../../finishes';
@@ -10,7 +11,7 @@ import type { BodyRegion } from '../../geometry/body/regions';
 import { buildShell } from '../../geometry/body/shell';
 import { bodyStations } from '../../geometry/body/stations';
 import { BodySurface } from '../../geometry/body/surface';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import type { CarLook } from './look';
 
@@ -128,7 +129,7 @@ class Body implements BodyUnit {
   }
 
   private add(geometry: BufferGeometry, finish: MaterialFinish): Mesh {
-    const mesh = partMesh(this.context, geometry, BODY_PART, finish);
+    const mesh = finishMesh(this.context, geometry, BODY_PART, finish);
     this.object.add(mesh);
     return mesh;
   }

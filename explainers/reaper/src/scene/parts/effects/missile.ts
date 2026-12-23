@@ -12,6 +12,7 @@ import {
   Vector3,
 } from 'three';
 import { clamp, smoothstep } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { StrikeReading } from '../../../ids';
 import { LAUNCH_UNITS } from '../../../model/strike';
@@ -24,7 +25,6 @@ import { missileClock, missileDirection, missilePosition } from '../../geometry/
 import { hash2 } from '../../geometry/noise';
 import type { HellfireGeometry } from '../aircraft/weapons';
 import { hellfireMeshes } from '../aircraft/weapons';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 
 const X_AXIS = new Vector3(1, 0, 0);

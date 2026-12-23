@@ -2,8 +2,8 @@ import { CircleGeometry, ShapeGeometry } from 'three';
 import type { BufferGeometry, Mesh } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { roundedRectShape } from '@core/scene/geometry/extrude';
+import { finishMesh } from '@core/scene/meshes';
 import { FINISHES } from '../../finishes';
-import { finishMesh } from '../context';
 import type { PartContext } from '../context';
 import { HARDSTAND } from './constants';
 

@@ -1,10 +1,10 @@
 import { ExtrudeGeometry, Group, LatheGeometry, Shape, SphereGeometry, Vector2 } from 'three';
 import type { Mesh } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
 import { SEGMENTS, SHIP } from '../constants';
 import type { Outline } from '../constants';
 import { SHIP_SIZE, shipAngle, shipPosition } from '../layout';
-import { partMesh } from './context';
 import type { PartContext } from './context';
 
 const HULL_ALONG_X = -Math.PI / 2;
@@ -18,7 +18,7 @@ export class ShipPart {
   readonly object = new Group();
 
   constructor(context: PartContext) {
-    const hull = partMesh(
+    const hull = finishMesh(
       context,
       new LatheGeometry(sized(SHIP.hullProfile), SEGMENTS.radial),
       'ship',
@@ -60,7 +60,7 @@ export class ShipPart {
       bevelEnabled: false,
     });
     geometry.translate(0, 0, -SHIP.plateThickness / 2);
-    return partMesh(context, geometry, 'ship', context.finishes.shipHull);
+    return finishMesh(context, geometry, 'ship', context.finishes.shipHull);
   }
 
   private glow(
@@ -70,7 +70,7 @@ export class ShipPart {
     x: number,
     z: number,
   ): Mesh {
-    const glow = partMesh(
+    const glow = finishMesh(
       context,
       new SphereGeometry(radius, SEGMENTS.sphere, SEGMENTS.sphere),
       'ship',

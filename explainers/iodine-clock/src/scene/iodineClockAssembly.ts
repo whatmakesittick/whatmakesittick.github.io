@@ -1,7 +1,8 @@
-import { Group, Line, Mesh, Points, Sprite } from 'three';
-import type { Box3, Material, Object3D } from 'three';
-import { anchorAt, isShown } from '@core/scene/parts';
+import { Group } from 'three';
+import type { Box3, Object3D } from 'three';
+import { anchorAt } from '@core/scene/parts';
 import { ResourceTracker } from '@core/scene/resources';
+import { compileHidden } from '@core/scene/warmUp';
 import { ANCHOR_IDS, ANCHOR_SCALE, PART_IDS, SCALE_IDS } from '../ids';
 import type { AnchorId, AssemblyState, PartId, RegionId, ScaleId } from '../ids';
 import { ANCHOR_POINTS, SCALE_ORIGIN } from '../model';
@@ -12,17 +13,6 @@ import type { PartContext, Section } from './parts/context';
 import { DiveVeil, diveLook } from './parts/dive';
 import { buildMoleculeWorld } from './parts/molecules/moleculeWorld';
 import { regionBox } from './regions';
-
-type Drawable = Mesh | Line | Points | Sprite;
-
-function isDrawable(object: Object3D): object is Drawable {
-  return (
-    object instanceof Mesh ||
-    object instanceof Line ||
-    object instanceof Points ||
-    object instanceof Sprite
-  );
-}
 
 function completeLabels(found: ReadonlyMap<PartId, Object3D>): ReadonlyMap<PartId, Object3D> {
   return new Map(
@@ -110,12 +100,7 @@ class IodineClockAssembly implements Assembly {
   }
 
   warmUp(compile: (object: Object3D) => void): void {
-    const seen = new Set<Material | Material[]>();
-    this.root.traverse((object) => {
-      if (!isDrawable(object) || isShown(object) || seen.has(object.material)) return;
-      seen.add(object.material);
-      compile(object);
-    });
+    compileHidden(this.root, compile);
   }
 
   dispose(): void {

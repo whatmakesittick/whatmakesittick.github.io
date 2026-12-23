@@ -9,11 +9,11 @@ import {
   Vector3,
 } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { SUN_DIR } from '../../../model/layout';
 import { THEME } from '../../../theme';
 import { LAYER } from '../../constants';
 import { COT_SUN } from '../../sun';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import type { TreeKind } from './placement';
 import type { StripItem } from './strip';

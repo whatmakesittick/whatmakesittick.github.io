@@ -1,8 +1,9 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { fill } from '@core/ui/page.testkit';
 import { PHASE_IDS } from './ids';
 import { CYCLE_UNITS, MOMENTS } from './model';
 import { BITE_TIMELINE, describeSpeed, formatSpeed } from './timeline';
-import { TEST_LOCALE, fill, initTestLocale } from './ui/testing';
+import { TEST_LOCALE, initTestLocale } from './ui/testing';
 
 const { value, before, during, speedValue, realTime, slower, faster, phase } = TEST_LOCALE.timeline;
 

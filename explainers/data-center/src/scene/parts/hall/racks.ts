@@ -7,6 +7,8 @@ import {
   MeshStandardMaterial,
 } from 'three';
 import type { Group, InstancedMesh, Material } from 'three';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { Extent } from '@core/scene/regions';
 import type { CoolingId, Point } from '../../../ids';
 import {
@@ -22,7 +24,7 @@ import {
 } from '../../../model';
 import type { RackSpec } from '../../../model';
 import { FINISHES } from '../../finishes';
-import { label, namedGroup, registeredMaterial } from '../context';
+import { label } from '../context';
 import type { PartContext } from '../context';
 import { cabinetBackZ, cabinetGeometry, cabinetMaterials, panelTopOf } from './cabinet';
 import type { CabinetSize } from './cabinet';
@@ -164,7 +166,7 @@ function lightMesh(
 }
 
 function lightMaterial(context: PartContext): Material {
-  return registeredMaterial(
+  return registered(
     context,
     'racks',
     new MeshBasicMaterial({
@@ -259,7 +261,7 @@ export function buildRacks(context: PartContext, parent: Group): Racks {
     context.materials.get('racks', FINISHES[name]);
   hung(ease.hoses, instances(context, hoseGeometry(-1), finish('pipeSupply'), placements));
   hung(ease.hoses, instances(context, hoseGeometry(1), finish('pipeReturn'), placements));
-  const door = registeredMaterial(
+  const door = registered(
     context,
     'racks',
     new MeshStandardMaterial({

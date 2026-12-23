@@ -1,5 +1,4 @@
-import { clamp, smoothstep } from '@core/math';
-import { wrapPhase } from '@core/store';
+import { clamp, smoothstep, wrapInto } from '@core/math';
 import type { ClutchStateId, EngineStateId, ThrottleChoiceId } from '../ids';
 import {
   CUTTERS,
@@ -72,11 +71,11 @@ export function chainTravelMm(crankDeg: number, clutch: ClutchStateId): number {
 }
 
 export function wrapChain(mm: number): number {
-  return wrapPhase(mm, CHAIN_LOOP_MM);
+  return wrapInto(mm, CHAIN_LOOP_MM);
 }
 
 export function drumDegrees(chainMm: number): number {
-  return (wrapPhase(chainMm, CHAIN_MM_PER_TURN) / CHAIN_MM_PER_TURN) * CYCLE_DEG;
+  return (wrapInto(chainMm, CHAIN_MM_PER_TURN) / CHAIN_MM_PER_TURN) * CYCLE_DEG;
 }
 
 export function turnMs(rpm: number): number {

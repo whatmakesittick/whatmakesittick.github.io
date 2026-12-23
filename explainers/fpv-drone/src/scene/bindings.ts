@@ -1,3 +1,4 @@
+import { DoubleBuffer } from '@core/scene/doubleBuffer';
 import { bindPresets } from '@core/scene/presetBinder';
 import type { LabelPolicy, PresetTargets } from '@core/scene/presetBinder';
 import type { AssemblyState, PartId } from '../ids';
@@ -52,18 +53,6 @@ function blankState(): AssemblyState {
   return { phase, flight, motors, battery, link, video, move, playing, view };
 }
 
-class DoubleBufferedAssemblyState {
-  private heldByAssembly = blankState();
-  private free = blankState();
-
-  handOver(source: AssemblySource): AssemblyState {
-    const next = copyInto(this.free, source);
-    this.free = this.heldByAssembly;
-    this.heldByAssembly = next;
-    return next;
-  }
-}
-
 function followMove(store: FpvStore, targets: PresetTargets): () => void {
   return store.subscribe(
     (state) => state.move,
@@ -77,7 +66,7 @@ function followMove(store: FpvStore, targets: PresetTargets): () => void {
 
 export async function bindStore(store: FpvStore, targets: SceneTargets): Promise<() => void> {
   const { drone, labelVisibility } = targets;
-  const assemblyState = new DoubleBufferedAssemblyState();
+  const assemblyState = new DoubleBuffer(blankState, copyInto);
   const drawnLabels = new DrawnLabels(labelVisibility);
   const handOver = (state: AssemblySource) => {
     const next = assemblyState.handOver(state);

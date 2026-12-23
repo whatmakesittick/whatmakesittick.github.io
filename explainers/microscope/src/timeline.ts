@@ -1,13 +1,7 @@
-import type { Phase, Timeline } from '@core/explainer';
+import type { Timeline } from '@core/explainer';
+import { createPhases } from '@core/ui/phases';
 import { PATH_CYCLE, PHASE_IDS, PHASE_RANGES } from './model';
-import type { PhaseId } from './model';
-import {
-  PHASE_KEYS,
-  describePosition,
-  describeSpeed,
-  formatPosition,
-  formatSpeed,
-} from './ui/format';
+import { describePosition, describeSpeed, formatPosition, formatSpeed } from './ui/format';
 import { PHASE_TONES } from './ui/palette';
 
 export const SPEED_RANGE = { min: 20, max: 400, default: 80, step: 20 } as const;
@@ -16,24 +10,7 @@ const SCRUBBER_STEP_MM = 1;
 const FINE_STEP_MM = 2;
 const COARSE_STEP_MM = 20;
 
-const JUMP_KEYS: Record<PhaseId, string> = {
-  lamp: 'timeline.jump.lamp',
-  condenser: 'timeline.jump.condenser',
-  specimen: 'timeline.jump.specimen',
-  objective: 'timeline.jump.objective',
-  tube: 'timeline.jump.tube',
-  eyepiece: 'timeline.jump.eyepiece',
-  eye: 'timeline.jump.eye',
-};
-
-const PATH_PHASES: readonly Phase[] = PHASE_IDS.map((id) => ({
-  id,
-  start: PHASE_RANGES[id].start,
-  end: PHASE_RANGES[id].end,
-  labelKey: PHASE_KEYS[id],
-  jumpLabelKey: JUMP_KEYS[id],
-  tone: PHASE_TONES[id],
-}));
+const PATH_PHASES = createPhases(PHASE_IDS, PHASE_RANGES, PHASE_TONES);
 
 function pathMillimetresPerSecond(speed: number): number {
   return speed;

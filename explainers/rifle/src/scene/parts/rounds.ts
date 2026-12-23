@@ -1,6 +1,7 @@
 import { AdditiveBlending, BoxGeometry, Group, Sprite, SpriteMaterial } from 'three';
 import type { BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { finishMesh, registered } from '@core/scene/meshes';
 import type { AssemblyState, ShotReading } from '../../ids';
 import { BULLET_SEAT_X, CARTRIDGE } from '../../model/layout';
 import type { Point } from '../../model/scale';
@@ -28,7 +29,7 @@ import {
 import type { RoundPose } from '../geometry/roundPaths';
 import { turnStrands } from '../geometry/turned';
 import type { TurnStrand } from '../geometry/turned';
-import { markDynamic, partMesh, registered } from './context';
+import { markDynamic } from './context';
 import type { EmphasisGroup, PartContext } from './context';
 
 export type Representation = 'whole' | 'section' | 'hidden';
@@ -93,8 +94,8 @@ export function createRoundGeometry(context: PartContext): RoundGeometry {
 
 function bulletMeshes(context: PartContext, geometry: RoundGeometry, group: EmphasisGroup): Group {
   const bullet = new Group();
-  bullet.add(partMesh(context, geometry.bullet, group, context.looks.copper.surface));
-  bullet.add(partMesh(context, geometry.engraving, group, context.looks.engraving.surface));
+  bullet.add(finishMesh(context, geometry.bullet, group, context.looks.copper.surface));
+  bullet.add(finishMesh(context, geometry.engraving, group, context.looks.engraving.surface));
   return bullet;
 }
 
@@ -134,13 +135,13 @@ export class RoundView {
   }
 
   private addSplit(piece: SplitPiece, group: EmphasisGroup, look: Look): void {
-    this.whole.add(partMesh(this.context, piece.whole, group, look.surface));
+    this.whole.add(finishMesh(this.context, piece.whole, group, look.surface));
     this.addSection(piece, group, look);
   }
 
   private addSection(piece: SplitPiece, group: EmphasisGroup, look: Look): void {
-    this.section.add(partMesh(this.context, piece.half, group, look.surface));
-    if (piece.face) this.section.add(partMesh(this.context, piece.face, group, look.cut));
+    this.section.add(finishMesh(this.context, piece.half, group, look.surface));
+    if (piece.face) this.section.add(finishMesh(this.context, piece.face, group, look.cut));
   }
 }
 
@@ -249,10 +250,10 @@ function addStackRound(
   const { looks } = context;
   const round = new Group();
   const bullet = new Group();
-  bullet.add(partMesh(context, geometry.bullet, 'magazine', looks.copper.surface));
+  bullet.add(finishMesh(context, geometry.bullet, 'magazine', looks.copper.surface));
   round.add(
-    partMesh(context, geometry.case.whole, 'magazine', looks.case.surface),
-    partMesh(context, geometry.primer.whole, 'magazine', looks.primer.surface),
+    finishMesh(context, geometry.case.whole, 'magazine', looks.case.surface),
+    finishMesh(context, geometry.primer.whole, 'magazine', looks.primer.surface),
     seatedBullet(bullet),
   );
   place(round, pose.base, pose.tilt);
@@ -266,7 +267,7 @@ function addFollower(context: PartContext, parent: Group, count: number): void {
   const halfWidth = MAGAZINE_SHAPE.halfWidth - SHEET - FOLLOWER.clearance;
   const follower = new Group();
   follower.add(
-    partMesh(
+    finishMesh(
       context,
       boxGeometry({
         x: [FOLLOWER.clearance, depth],

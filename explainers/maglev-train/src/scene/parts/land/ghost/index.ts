@@ -1,4 +1,4 @@
-import { namedGroup } from '../../context';
+import { namedGroup } from '@core/scene/parts';
 import type { PartContext, Section } from '../../context';
 import { buildTrack } from './track';
 import { buildGhostTrain } from './train';

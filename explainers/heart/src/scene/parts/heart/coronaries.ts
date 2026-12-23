@@ -1,5 +1,6 @@
 import { Group } from 'three';
 import type { Mesh, Vector3 } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import { CORONARY_DETAIL } from '../../constants';
 import type { CoronarySpec } from '../../constants';
 import { FINISHES } from '../../finishes';
@@ -10,7 +11,6 @@ import { addMorphTargets } from '../../geometry/morph';
 import { FRONTAL_PLANE, insertPlane, sideFilter, subsetGeometry } from '../../geometry/planeCut';
 import { hugSurface, surfaceCurve } from '../../geometry/surfacePath';
 import { taperedTube } from '../../geometry/taperedTube';
-import { partMesh } from '../context';
 import type { PartContext } from '../context';
 
 export interface CoronaryRoute {
@@ -49,13 +49,13 @@ export class CoronariesPart {
     const cut = insertPlane(merged, FRONTAL_PLANE);
     merged.dispose();
     addMorphTargets(cut, [motion.squeeze, motion.emptying]);
-    this.front = partMesh(
+    this.front = finishMesh(
       context,
       subsetGeometry(cut, sideFilter(cut, FRONTAL_PLANE, true)),
       'coronaries',
       FINISHES.coronary,
     );
-    const back = partMesh(
+    const back = finishMesh(
       context,
       subsetGeometry(cut, sideFilter(cut, FRONTAL_PLANE, false)),
       'coronaries',

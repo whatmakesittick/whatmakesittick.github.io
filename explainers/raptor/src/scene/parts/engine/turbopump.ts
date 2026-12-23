@@ -1,4 +1,5 @@
 import { CylinderGeometry, Group } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import type { Canister, PumpSide } from '../../../model';
 import type { PartId } from '../../../ids';
 import { PUMP_TEMPLATE, ROTOR, SEGMENTS } from '../../constants';
@@ -6,7 +7,7 @@ import { revolveShell } from '../../geometry/revolve';
 import { bladeRow, impeller, inducer } from '../../geometry/rotor';
 import { scaleProfile, smoothShell } from '../../geometry/shells';
 import type { TemplateScale } from '../../geometry/shells';
-import { markDynamic, partMesh, shellMeshes } from '../context';
+import { markDynamic, shellMeshes } from '../context';
 import type { PartContext } from '../context';
 
 const PROFILE_SAMPLES = 90;
@@ -104,10 +105,10 @@ export class TurbopumpPart {
       thickness: ROTOR.bladeThickness,
     });
     this.rotor.add(
-      partMesh(context, shaft, group, finishes.steel),
-      partMesh(context, inducerGeometry, group, finishes.rotor),
-      partMesh(context, impellerGeometry, group, finishes.rotor),
-      partMesh(context, turbineGeometry, group, finishes.inconel),
+      finishMesh(context, shaft, group, finishes.steel),
+      finishMesh(context, inducerGeometry, group, finishes.rotor),
+      finishMesh(context, impellerGeometry, group, finishes.rotor),
+      finishMesh(context, turbineGeometry, group, finishes.inconel),
     );
   }
 }

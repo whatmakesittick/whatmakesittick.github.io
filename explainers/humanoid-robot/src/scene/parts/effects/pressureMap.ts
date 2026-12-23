@@ -8,11 +8,11 @@ import {
   Vector3,
 } from 'three';
 import { clamp } from '@core/math';
+import { registered, meshOf } from '@core/scene/meshes';
 import type { Point, SegmentTransform } from '../../../ids';
 import { BODY_WEIGHT_N } from '../../../model/scale';
 import { FOOT } from '../../../model/skeleton';
 import { schemeColors } from '../../../theme';
-import { meshOf, owned } from '../context';
 import type { PartContext } from '../context';
 import { OVERLAY, overlay } from './constants';
 import type { Effect } from './constants';
@@ -131,7 +131,7 @@ export function pressureMap(context: PartContext): Effect {
     ...OVERLAY,
   });
   const mesh = overlay(
-    meshOf(context, geometry, owned(context, 'pressurePoint', material)),
+    meshOf(context, geometry, registered(context, 'pressurePoint', material)),
     MAP_ORDER,
   );
 

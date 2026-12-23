@@ -1,5 +1,6 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { mountActions } from '@core/ui/actions';
+import { readout, isFilled } from '@core/ui/page.testkit';
 import { FRAMING_IDS, MOMENT_IDS, PROPELLER_SET_IDS } from '../ids';
 import type { ChapterActionId } from '../ids';
 import { MOMENTS } from '../model';
@@ -7,7 +8,7 @@ import { createAirTaxiStore } from '../state';
 import type { AirTaxiStore } from '../state';
 import { THEME } from '../theme';
 import { CHAPTER_ACTIONS } from './actions';
-import { CHAPTER_MARKUP, TEST_LOCALE, initTestLocale, isFilled } from './testing';
+import { CHAPTER_MARKUP, TEST_LOCALE, initTestLocale } from './testing';
 import { mountAirTaxiUi } from './mountChapters';
 
 const READOUT_IDS = [
@@ -35,10 +36,6 @@ const ACTION_VALUES: Readonly<Record<ChapterActionId, readonly string[]>> = {
 
 const I18N_KEYS = /data-i18n(?:-html)?="([^"]+)"|data-i18n-attr="[^":]+:([^"]+)"/g;
 const CLIMB_S = 38;
-
-function readout(id: string): string | null | undefined {
-  return document.querySelector(`[data-readout="${id}"]`)?.textContent;
-}
 
 function chip(action: string, value: string): HTMLElement {
   const element = document.querySelector<HTMLElement>(

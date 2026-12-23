@@ -12,6 +12,7 @@ import {
   PAYLOAD_BAY,
 } from '../../../model/layout';
 import { roundedRectShape, extrudeProfileAlongX } from '@core/scene/geometry/extrude';
+import { finishMesh } from '@core/scene/meshes';
 import { INTERNALS, SHELL } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { spread } from '../../geometry/curves';
@@ -23,7 +24,7 @@ import type { Pair } from '../../geometry/hullLines';
 import { boxBetween, rod } from '../../geometry/solids';
 import { gridSurface, orientFrom } from '../../geometry/surface';
 import type { Vec3 } from '../../geometry/surface';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import { innerProfile } from './hullShell';
 
@@ -353,23 +354,23 @@ export function buildInternals(context: PartContext): Internals {
   const engine = engineBody();
   const bay = electronics();
   object.add(
-    partMesh(context, payloadBay(), 'payloadBay', FINISHES.bay),
-    partMesh(context, bulkheads(), 'payloadBay', FINISHES.bulkhead),
-    partMesh(context, fuel.petrol, 'fuelTanks', FINISHES.petrol),
-    partMesh(context, fuel.shells, 'fuelTanks', FINISHES.tank),
-    partMesh(context, fuel.necks, 'fuelTanks', FINISHES.hose),
-    partMesh(context, tubParts.metal, 'engine', FINISHES.tub),
-    partMesh(context, tubParts.cut, 'engine', FINISHES.section),
-    partMesh(context, foam(), 'engine', FINISHES.foam),
-    partMesh(context, engine.block, 'engine', FINISHES.block),
-    partMesh(context, engine.dark, 'engine', FINISHES.head),
-    partMesh(context, engine.manifold, 'engine', FINISHES.manifold),
-    partMesh(context, engine.exhaust, 'engine', FINISHES.exhaust),
-    partMesh(context, engine.rubber, 'engine', FINISHES.rubber),
-    partMesh(context, bay.tray, 'electronicsBay', FINISHES.tub),
-    partMesh(context, bay.dark, 'electronicsBay', FINISHES.box),
-    partMesh(context, bay.light, 'electronicsBay', FINISHES.router),
-    partMesh(context, cables(), 'electronicsBay', FINISHES.cable),
+    finishMesh(context, payloadBay(), 'payloadBay', FINISHES.bay),
+    finishMesh(context, bulkheads(), 'payloadBay', FINISHES.bulkhead),
+    finishMesh(context, fuel.petrol, 'fuelTanks', FINISHES.petrol),
+    finishMesh(context, fuel.shells, 'fuelTanks', FINISHES.tank),
+    finishMesh(context, fuel.necks, 'fuelTanks', FINISHES.hose),
+    finishMesh(context, tubParts.metal, 'engine', FINISHES.tub),
+    finishMesh(context, tubParts.cut, 'engine', FINISHES.section),
+    finishMesh(context, foam(), 'engine', FINISHES.foam),
+    finishMesh(context, engine.block, 'engine', FINISHES.block),
+    finishMesh(context, engine.dark, 'engine', FINISHES.head),
+    finishMesh(context, engine.manifold, 'engine', FINISHES.manifold),
+    finishMesh(context, engine.exhaust, 'engine', FINISHES.exhaust),
+    finishMesh(context, engine.rubber, 'engine', FINISHES.rubber),
+    finishMesh(context, bay.tray, 'electronicsBay', FINISHES.tub),
+    finishMesh(context, bay.dark, 'electronicsBay', FINISHES.box),
+    finishMesh(context, bay.light, 'electronicsBay', FINISHES.router),
+    finishMesh(context, cables(), 'electronicsBay', FINISHES.cable),
   );
   const at = (x: number, y: number, z: number) => anchorAt(object, x, y, z);
   const labels = new Map<InternalPart, Object3D>([

@@ -1,12 +1,12 @@
 import { BufferAttribute, Color, Object3D } from 'three';
 import type { Points, PointsMaterial } from 'three';
 import { FULL_TURN, clamp, lerp, smoothstep } from '@core/math';
+import { seededRandom } from '@core/random';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { FlightReading } from '../../../ids';
 import { CRUISE_MS } from '../../../model/constants';
 import { surfaceY } from '../../../model/layout';
 import type { BuildContext } from '../context';
-import { seeded } from '../world/noise';
 import {
   DOWNWASH,
   KIND_SPECS,
@@ -95,7 +95,7 @@ export class Downwash {
   private readonly streakAttribute: BufferAttribute;
   private readonly ranges = kindRanges();
   private readonly particles: Particle[];
-  private readonly random = seeded(DOWNWASH.seed);
+  private readonly random = seededRandom(DOWNWASH.seed);
   private readonly tones: Readonly<Record<ParticleKind, Color>>;
   private readonly rim: Color;
   private readonly look: EffectsLook;

@@ -12,9 +12,9 @@ import {
 } from 'three';
 import type { BufferGeometry, Material } from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { seededRandom } from '@core/random';
 import type { ResourceTracker } from '@core/scene/resources';
 import { PALETTE } from './look';
-import { seeded } from './noise';
 import { treeSpots } from './scatter';
 import type { TreeKind, TreeSpot } from './scatter';
 import { tinted } from './shapes';
@@ -101,7 +101,7 @@ function member(kind: TreeKind, random: () => number): BufferGeometry {
 }
 
 function treeGeometry(kind: TreeKind): BufferGeometry {
-  const random = seeded(BROADLEAF.seed);
+  const random = seededRandom(BROADLEAF.seed);
   const parts = STANDS[kind].flatMap(([x, z, size], index) => {
     const crown = member(kind, random);
     const conifer = kind === 'conifer';

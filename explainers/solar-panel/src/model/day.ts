@@ -1,3 +1,4 @@
+import { wrapInto } from '@core/math';
 import type { PhaseId, SunMomentId } from '../ids';
 import { PHASE_IDS } from '../ids';
 
@@ -49,7 +50,7 @@ export function isDaylight(minute: number): boolean {
 }
 
 export function clockParts(minute: number): { hours: number; minutes: number } {
-  const wrapped = ((minute % MINUTES_PER_DAY) + MINUTES_PER_DAY) % MINUTES_PER_DAY;
+  const wrapped = wrapInto(minute, MINUTES_PER_DAY);
   return {
     hours: Math.floor(wrapped / MINUTES_PER_HOUR),
     minutes: Math.floor(wrapped % MINUTES_PER_HOUR),

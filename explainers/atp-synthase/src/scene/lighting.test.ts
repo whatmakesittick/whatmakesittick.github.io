@@ -1,14 +1,6 @@
-import { DirectionalLight } from 'three';
 import { describe, expect, it } from 'vitest';
+import { shellLights } from '@core/scene/lighting.testkit';
 import { cellLight } from './lighting';
-
-function shellLights() {
-  return {
-    key: new DirectionalLight('#ffffff', 1),
-    fill: new DirectionalLight('#ffffff', 1),
-    rim: new DirectionalLight('#ffffff', 1),
-  };
-}
 
 describe('cell light', () => {
   it('lights the motor softly from the upper front right and fills it cool', () => {
@@ -27,17 +19,5 @@ describe('cell light', () => {
     cellLight(lights);
     expect(lights.rim.position.z).toBeLessThan(0);
     expect(lights.rim.position.y).toBeGreaterThan(0);
-  });
-
-  it('puts the shell lights back as they were', () => {
-    const lights = shellLights();
-    lights.key.position.set(1, 2, 3);
-    const restore = cellLight(lights);
-    restore();
-    Object.values(lights).forEach((light) => {
-      expect(light.intensity).toBe(1);
-      expect(light.color.getHexString()).toBe('ffffff');
-    });
-    expect(lights.key.position.toArray()).toEqual([1, 2, 3]);
   });
 });

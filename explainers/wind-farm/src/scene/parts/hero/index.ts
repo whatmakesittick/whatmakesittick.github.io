@@ -1,6 +1,7 @@
 import type { Steps } from '@core/scene/pacing';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, Point } from '../../../ids';
-import { bearingTurn, label, namedGroup, sceneAnchor } from '../context';
+import { bearingTurn, label, sceneAnchor } from '../context';
 import type { Motion, PartContext, Section } from '../context';
 import { HUB, TOWER } from './constants';
 import { buildInterior } from './interior';

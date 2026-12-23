@@ -1,9 +1,9 @@
 import { CapsuleGeometry, Group, SphereGeometry } from 'three';
 import type { Mesh, MeshStandardMaterial } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import { PROBE, SEGMENTS } from '../constants';
 import { FALL_ANGLE, probePosition } from '../layout';
 import { beaconPulseShare } from './beaconPulses';
-import { partMesh } from './context';
 import type { PartContext } from './context';
 
 const AXIS_TO_FALL_LINE = FALL_ANGLE - Math.PI / 2;
@@ -13,13 +13,13 @@ export class ProbePart {
   private readonly dome: Mesh;
 
   constructor(context: PartContext) {
-    const hull = partMesh(
+    const hull = finishMesh(
       context,
       new CapsuleGeometry(PROBE.radius, PROBE.length, SEGMENTS.capsule, SEGMENTS.radial),
       'probe',
       context.finishes.probeHull,
     );
-    this.dome = partMesh(
+    this.dome = finishMesh(
       context,
       new SphereGeometry(PROBE.domeRadius, SEGMENTS.sphere, SEGMENTS.sphere),
       'beacon',

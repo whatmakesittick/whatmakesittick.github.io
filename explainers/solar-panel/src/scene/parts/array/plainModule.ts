@@ -1,6 +1,7 @@
 import { Group } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
 import { MODULE } from '../../../model';
 import { block } from '../../geometry/blocks';
 import { junctionBoxCentres, junctionBoxGeometry } from '../../geometry/junctionBox';
@@ -8,7 +9,7 @@ import { mergeParts } from '../../geometry/merge';
 import { moduleFrameGeometry } from '../../geometry/moduleFrame';
 import { FRAME_WALL_CM, LAMINATE } from '../../geometry/moduleLayout';
 import { layerFront, stackLayout } from '../../geometry/stack';
-import { finishMesh, partMesh } from '../context';
+import { partMesh } from '../context';
 import type { PartContext } from '../context';
 
 const FACE_LIFT_CM = 0.01;

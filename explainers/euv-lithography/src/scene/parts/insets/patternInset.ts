@@ -2,10 +2,12 @@ import { Matrix4, Quaternion, Vector3 } from 'three';
 import type { InstancedMesh, Object3D } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { lerp, smoothstep } from '@core/math';
+import { finishMesh } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
 import { PART_POINTS } from '../../../model/layout';
 import { PATTERN_LINES, lineWidthM, patchWidthM } from '../../../model/scale';
-import { finishMesh, label, namedGroup, sceneAnchor } from '../context';
+import { label, sceneAnchor } from '../context';
 import type { Frame, PartContext } from '../context';
 import { Ease } from '../kit';
 import {

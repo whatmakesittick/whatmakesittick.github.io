@@ -1,3 +1,4 @@
+import { DoubleBuffer } from '@core/scene/doubleBuffer';
 import { bindPresets } from '@core/scene/presetBinder';
 import type { LabelPolicy, PresetTargets } from '@core/scene/presetBinder';
 import type { AssemblyState } from '../ids';
@@ -21,21 +22,9 @@ function copyInto(target: AssemblyState, state: BlackHoleState): AssemblyState {
   return target;
 }
 
-class DoubleBufferedAssemblyState {
-  private heldByAssembly = blankState();
-  private free = blankState();
-
-  handOver(state: BlackHoleState): AssemblyState {
-    const next = copyInto(this.free, state);
-    this.free = this.heldByAssembly;
-    this.heldByAssembly = next;
-    return next;
-  }
-}
-
 export function bindStore(store: BlackHoleStore, targets: SceneTargets): () => void {
   const { blackHole, labelVisibility } = targets;
-  const assemblyState = new DoubleBufferedAssemblyState();
+  const assemblyState = new DoubleBuffer(blankState, copyInto);
   const push = (state: BlackHoleState) => blackHole.setState(assemblyState.handOver(state));
   blackHole.build(assemblyState.handOver(store.getState()));
   const unsubscribers = [

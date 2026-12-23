@@ -4,10 +4,10 @@ import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { mountLiveReadouts } from '@core/ui/liveReadouts';
 import { mountRangeWidget } from '@core/ui/rangeWidget';
+import { chapterElement } from '@core/ui/sections';
 import { watch } from '@core/ui/subscribe';
 import { KNEE_BEND_RANGE } from '../state';
 import type { HumanoidRobotStore, HumanoidRobotStoreState } from '../state';
-import { chapterElement } from './chapters';
 import {
   formatDegrees,
   formatFeet,

@@ -1,5 +1,5 @@
 import type { Steps } from '@core/scene/pacing';
-import { namedGroup } from './context';
+import { namedGroup } from '@core/scene/parts';
 import type { PartContext, Section } from './context';
 import { buildCeiling, buildStrips } from './bay/ceiling';
 import { buildBayFloor } from './bay/floor';

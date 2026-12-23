@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { initI18n } from '@core/i18n';
+import { fill } from '@core/ui/page.testkit';
 import en from '../locales/en.json';
 import { PHASE_IDS } from './ids';
 import type { PhaseId } from './ids';
@@ -14,10 +15,6 @@ import {
 } from './timeline';
 
 const { value, during, speedValue, speedDescribe, detail } = en.timeline;
-
-function fill(template: string, values: Readonly<Record<string, string>>): string {
-  return template.replace(/\{\{(\w+)\}\}/g, (_, name: string) => values[name] ?? '');
-}
 
 describe('maglev train timeline', () => {
   beforeAll(() => initI18n({ en: () => Promise.resolve(en) }));

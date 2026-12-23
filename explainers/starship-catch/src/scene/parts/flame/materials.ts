@@ -1,6 +1,6 @@
 import { AdditiveBlending, DoubleSide, NormalBlending, ShaderMaterial } from 'three';
 import type { IUniform, Texture } from 'three';
-import { owned } from '../context';
+import { registered } from '@core/scene/meshes';
 import type { PartContext } from '../context';
 
 const TRANSLUCENT = 0.99;
@@ -16,7 +16,7 @@ export function glowMaterial(
   fragmentShader: string,
   blend: Blend = 'add',
 ): ShaderMaterial {
-  return owned(
+  return registered(
     context,
     'plume',
     new ShaderMaterial({

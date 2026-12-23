@@ -16,6 +16,8 @@ import {
   Vector3,
 } from 'three';
 import type { InstancedMesh, MeshStandardMaterial, Object3D } from 'three';
+import { seededRandom } from '@core/random';
+import { namedGroup } from '@core/scene/parts';
 import type { TasteReading } from '../../../ids';
 import {
   CUT_PAPILLA,
@@ -26,9 +28,8 @@ import {
 } from '../../../model/layout';
 import { TASTE_GLOWS } from '../../../theme';
 import { DETAIL } from '../../constants';
-import { addMesh, instanced, label, material, namedGroup } from '../context';
+import { addMesh, instanced, label, material } from '../context';
 import type { PartContext } from '../context';
-import { seededRandom } from '../random';
 
 const HALF = 0.5;
 const BODY_DEPTH = 6;

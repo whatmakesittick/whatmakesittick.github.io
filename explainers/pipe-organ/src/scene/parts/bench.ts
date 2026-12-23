@@ -2,6 +2,7 @@ import { BoxGeometry, CylinderGeometry, PlaneGeometry, Sprite, SpriteMaterial } 
 import type { BufferGeometry, Group, Mesh, Object3D } from 'three';
 import { anchorAt } from '@core/scene/parts';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { registered, meshOf } from '@core/scene/meshes';
 import { PIPE_STOP_IDS } from '../../ids';
 import type { AssemblyState, PartId, PipeStopId } from '../../ids';
 import { BENCH } from '../../model/layout';
@@ -12,7 +13,7 @@ import type { FinishName } from '../finishes';
 import { REED_THROAT, TOE_RADIUS, stopperGeometry } from '../geometry/pipes';
 import { merged, prism, slab } from '../geometry/solids';
 import type { Point } from '../geometry/solids';
-import { Batch, materialOf, meshOf, namedGroup, owned } from './context';
+import { Batch, materialOf, namedGroup } from './context';
 import type { MaterialGroup, PartContext, SceneUnit } from './context';
 import { GLOW_BLENDING, standingWave } from './shaders';
 import type { WaveMaterial } from './shaders';
@@ -150,7 +151,7 @@ function mouthPieces(parts: Assembled, group: MaterialGroup): void {
 }
 
 function waveIn(context: PartContext, root: Group, group: PartId, geometry: BufferGeometry) {
-  const look = owned(context, group, standingWave());
+  const look = registered(context, group, standingWave());
   const wave = meshOf(context, geometry, look);
   wave.renderOrder = 2;
   root.add(wave);
@@ -328,7 +329,7 @@ function reedPipe(context: PartContext): Reed {
     position.setX(index, position.getX(index) * share);
   }
   const { wave, look } = waveIn(context, parts.root, 'reedPipe', trapezoid);
-  const pulseLook = owned(
+  const pulseLook = registered(
     context,
     'tongue',
     new SpriteMaterial({

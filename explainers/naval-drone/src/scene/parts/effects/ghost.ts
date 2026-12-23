@@ -1,10 +1,10 @@
 import { AdditiveBlending, Group, Mesh, MeshBasicMaterial, Vector3 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { registered } from '@core/scene/meshes';
 import type { AssemblyState } from '../../../ids';
 import { BOAT, HULL_STATIONS } from '../../../model/layout';
 import { GHOST } from '../../constants';
 import { applyBoatPose } from '../../pose';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import { Beam } from './beam';
 

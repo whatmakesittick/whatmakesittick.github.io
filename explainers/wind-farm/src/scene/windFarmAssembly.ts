@@ -1,15 +1,15 @@
-import { Group, Line, Mesh, Points, Sprite } from 'three';
-import type { Box3, Material, Object3D } from 'three';
+import { Group } from 'three';
+import type { Box3, Object3D } from 'three';
 import type { MaterialLibrary } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
-import { isShown } from '@core/scene/parts';
+import { namedGroup } from '@core/scene/parts';
 import { ResourceTracker } from '@core/scene/resources';
+import { compileHidden } from '@core/scene/warmUp';
 import { PART_IDS } from '../ids';
 import type { AnchorId, AssemblyState, PartId, RegionId, SceneId } from '../ids';
 import { advanceAzimuth } from '../model';
 import type { Assembly, AssemblyResources } from './assembly';
 import { buildFarmAir, buildStreamlines } from './parts/air';
-import { namedGroup } from './parts/context';
 import type { Motion, PartContext, Section } from './parts/context';
 import { Ease } from './parts/ease';
 import { buildFarm } from './parts/farm';
@@ -26,17 +26,6 @@ const ANCHOR_IDS: readonly AnchorId[] = [
   'heroSite',
   'substation',
 ];
-
-type Drawable = Mesh | Line | Points | Sprite;
-
-function isDrawable(object: Object3D): object is Drawable {
-  return (
-    object instanceof Mesh ||
-    object instanceof Line ||
-    object instanceof Points ||
-    object instanceof Sprite
-  );
-}
 
 function completeLabels(found: ReadonlyMap<PartId, Object3D>): ReadonlyMap<PartId, Object3D> {
   return new Map(
@@ -134,12 +123,7 @@ class WindFarmAssembly implements Assembly {
   }
 
   warmUp(compile: (object: Object3D) => void): void {
-    const seen = new Set<Material | Material[]>();
-    this.root.traverse((object) => {
-      if (!isDrawable(object) || isShown(object) || seen.has(object.material)) return;
-      seen.add(object.material);
-      compile(object);
-    });
+    compileHidden(this.root, compile);
   }
 
   dispose(): void {

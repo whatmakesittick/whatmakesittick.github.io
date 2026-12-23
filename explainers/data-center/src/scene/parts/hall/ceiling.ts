@@ -1,12 +1,13 @@
 import { InstancedMesh, Matrix4 } from 'three';
 import type { Group, Object3D } from 'three';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { namedGroup } from '@core/scene/parts';
 import type { Extent } from '@core/scene/regions';
 import { CUTAWAY_ROOF_X, ROOM_WALL_X, legsFor } from '../../../model';
 import { FINISHES } from '../../finishes';
 import { INNER_WALL, ROOF_GIRDER, ROOF_GIRDER_TOP_Y } from '../campus/constants';
 import { PIPE_R } from '../campus/pipeKit';
-import { boundInstances, namedGroup } from '../context';
+import { boundInstances } from '../context';
 import type { PartContext } from '../context';
 import { instances } from './instances';
 import { along, openBox, runMatrix } from './shapes';

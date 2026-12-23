@@ -1,6 +1,7 @@
 import { Color, Vector3 } from 'three';
 import type { MeshBasicMaterial, MeshStandardMaterial, Object3D } from 'three';
 import { lerp, smoothstep, toRadians } from '@core/math';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
 import {
   LIQUID_AREA_CM2,
@@ -14,7 +15,7 @@ import { LIQUID_TINTS } from '../../../theme';
 import { BEAKER_LOOK, LIQUID_LOOK } from '../../constants';
 import { liquidColumn } from '../../geometry/beaker';
 import type { BeakerShape } from '../../geometry/beaker';
-import { addMesh, label, namedGroup } from '../context';
+import { addMesh, label } from '../context';
 import type { PartContext, Section } from '../context';
 import { OPAQUE_FRAGMENT, WORLD_POSITION_VERTEX, patchMaterial } from '../patches';
 import { contactShadow } from './bench';

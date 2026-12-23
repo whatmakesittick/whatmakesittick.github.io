@@ -1,10 +1,11 @@
 import { Color, Mesh, PlaneGeometry, ShaderMaterial, Vector2, Vector4 } from 'three';
 import type { IUniform, Vector3 } from 'three';
 import { clamp, smoothstep, toRadians } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import type { FlightReading } from '../../../ids';
 import { TIP_POD } from '../../../model/layout';
 import { CG_ABOVE_WHEELS_M, PROPELLER_RADIUS_M } from '../../../model/scale';
-import { owned, WORLD_GROUP } from '../context';
+import { WORLD_GROUP } from '../context';
 import type { PartContext } from '../context';
 import type { DiscFrame, EffectSources } from '../types';
 import { RENDER_ORDER, SHADOW } from './constants';
@@ -75,7 +76,7 @@ export class AircraftShadow {
       uDiscs: { value: this.discs },
       uColor: { value: new Color(SHADOW_COLOUR) },
     };
-    const material = owned(
+    const material = registered(
       context,
       WORLD_GROUP,
       new ShaderMaterial({

@@ -1,5 +1,6 @@
 import type { Object3D } from 'three';
 import type { Steps } from '@core/scene/pacing';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, FarmSite, SpacingD } from '../../../ids';
 import {
   HERO_SITE,
@@ -9,7 +10,7 @@ import {
   terrainHeight,
 } from '../../../model';
 import { SUBSTATION_HEIGHT_M } from '../../constants';
-import { bearingTurn, namedGroup, sceneAnchor } from '../context';
+import { bearingTurn, sceneAnchor } from '../context';
 import type { Motion, PartContext, Section } from '../context';
 import { CollectorCables } from './cables';
 import { Fleet } from './fleet';

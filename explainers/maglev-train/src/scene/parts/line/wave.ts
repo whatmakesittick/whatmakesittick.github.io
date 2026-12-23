@@ -1,14 +1,14 @@
 import { Color } from 'three';
 import type { Group, MeshStandardMaterial } from 'three';
 import { clamp } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import type { Extent } from '@core/scene/regions';
 import type { AssemblyState, PartId } from '../../../ids';
 import { CUT_X, TRAIN } from '../../../model';
 import { LINE_DRAW } from '../../constants';
 import { THEME } from '../../../theme';
-import { namedGroup, registeredMaterial } from '../context';
 import type { Frame, PartContext } from '../context';
-import { anchorAt } from '@core/scene/parts';
+import { anchorAt, namedGroup } from '@core/scene/parts';
 import type { CutUniform } from './cut';
 import { BAND_DRIFT_MS, POWERED_STRIP, STATOR_SHADING, WAVE_HALO } from './effectConstants';
 import { HALO_FRAGMENT, POWERED_FRAGMENT } from './effects';
@@ -65,7 +65,7 @@ function labelledEffect(
 
 export function buildWaveEffects(context: PartContext, cut: CutUniform): WaveEffects {
   const uniforms: StatorUniforms = { ...createWaveUniforms(), uDetail: { value: 1 } };
-  const stator = registeredMaterial(context, 'statorPacks', createStatorMaterial(uniforms, cut));
+  const stator = registered(context, 'statorPacks', createStatorMaterial(uniforms, cut));
   const effects = [
     labelledEffect(
       context,

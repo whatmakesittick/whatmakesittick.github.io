@@ -1,13 +1,15 @@
 import { Color, CylinderGeometry, Mesh, MeshStandardMaterial, SphereGeometry } from 'three';
 import type { Object3D, Sprite } from 'three';
 import { clamp, lerp, smoothstep } from '@core/math';
+import { finishMesh, registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
 import { DROPLET_UM, FLATTENED_UM } from '../../../model/constants';
 import { PART_POINTS } from '../../../model/layout';
 import { dropletDrawnM } from '../../../model/scale';
 import { THEME } from '../../../theme';
 import { FINISHES } from '../../finishes';
-import { finishMesh, label, namedGroup, registeredMaterial, sceneAnchor } from '../context';
+import { label, sceneAnchor } from '../context';
 import type { PartContext } from '../context';
 import { glowSprite } from '../kit';
 import {
@@ -50,7 +52,7 @@ export class DropletInset {
     addPanel(context, GROUP, this.object, DROPLET_PANEL);
     const bottom: [number, number, number] = [centre[0], centre[1] - height * HALF, centre[2]];
     addLeader(context, GROUP, this.object, bottom, LEADER_END_STREAM);
-    this.material = registeredMaterial(
+    this.material = registered(
       context,
       GROUP,
       new MeshStandardMaterial({

@@ -1,8 +1,9 @@
-import type { Phase, Timeline } from '@core/explainer';
+import type { Timeline } from '@core/explainer';
 import { formatNumber } from '@core/format';
 import { t } from '@core/i18n';
+import { phaseKey, createPhases } from '@core/ui/phases';
 import { PHASE_IDS } from './ids';
-import type { PaceId, PhaseId } from './ids';
+import type { PaceId } from './ids';
 import { DEFAULT_PACE } from './model/paces';
 import { phaseAt } from './model/phases';
 import { CYCLE_UNITS, REAL_TIME_SPEED, SPEED_RANGE, paceRate, speedFactor } from './model/playback';
@@ -13,14 +14,6 @@ export const SCRUBBER_STEP_UNITS = 2;
 const FINE_STEP_UNITS = 5;
 const COARSE_STEP_UNITS = 50;
 const UNITS_PER_PERCENT = CYCLE_UNITS / 100;
-
-export function phaseKey(id: PhaseId): string {
-  return `timeline.phase.${id}`;
-}
-
-function jumpKey(id: PhaseId): string {
-  return `timeline.jump.${id}`;
-}
 
 function factorText(factor: number): string {
   return formatNumber(factor);
@@ -48,14 +41,7 @@ export function describeSwimPhase(units: number, pace: PaceId): string {
   return t('timeline.during', { percent: percentText(units), phase });
 }
 
-const SWIM_PHASES: readonly Phase[] = PHASE_IDS.map((id) => ({
-  id,
-  start: PHASE_RANGES[id].start,
-  end: PHASE_RANGES[id].end,
-  labelKey: phaseKey(id),
-  jumpLabelKey: jumpKey(id),
-  tone: PHASE_TONES[id],
-}));
+const SWIM_PHASES = createPhases(PHASE_IDS, PHASE_RANGES, PHASE_TONES);
 
 export function createSwimTimeline(getPace: () => PaceId): Timeline {
   return {

@@ -1,9 +1,10 @@
 import { LatheGeometry, Vector2 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { Point } from '../../../ids';
 import { CAPSTAN, KEY, KEY_LEVER, PLAYED_KEY } from '../../../model';
 import { FINISHES } from '../../finishes';
-import { label, namedGroup, sceneAnchor } from '../context';
+import { label, sceneAnchor } from '../context';
 import type { PartContext } from '../context';
 import {
   boxBetween,

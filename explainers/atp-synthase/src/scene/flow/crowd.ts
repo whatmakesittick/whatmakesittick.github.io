@@ -1,9 +1,9 @@
+import type { Random } from '@core/random';
 import { rowOffsetZ, PUMPS, PUMP_IDS } from '../../model/scale';
 import type { Span } from '../../model/scale';
 import { CROWD } from '../constants';
 import type { CrowdForm } from '../constants';
 import { between } from '../geometry/random';
-import type { Random } from '../geometry/random';
 import type { BeadPose } from './points';
 
 const XYZ = 3;

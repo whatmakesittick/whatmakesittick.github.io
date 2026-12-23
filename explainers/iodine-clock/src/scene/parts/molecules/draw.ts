@@ -1,9 +1,9 @@
 import { AdditiveBlending, Color } from 'three';
 import type { Object3D, Texture, Vector3 } from 'three';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import { anchorAt } from '@core/scene/parts';
 import type { PartId } from '../../../ids';
-import { registeredMaterial } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 import type { AtomBatch } from './atomBatch';
 
@@ -19,7 +19,7 @@ export class Glows {
     group: EmphasisGroup,
     options: { capacity: number; size: number; texture?: Texture; renderOrder?: number },
   ) {
-    const shade = registeredMaterial(
+    const shade = registered(
       context,
       group,
       createPointMaterial(options.texture ?? context.textures.glow, options.size, AdditiveBlending),

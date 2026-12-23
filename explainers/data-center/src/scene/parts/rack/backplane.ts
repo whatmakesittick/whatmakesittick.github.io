@@ -1,9 +1,10 @@
 import { CatmullRomCurve3, CylinderGeometry, TubeGeometry, Vector3 } from 'three';
 import type { Group } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { Extent } from '@core/scene/regions';
 import { BUSBAR, MANIFOLD, RACK, ROW_PIPE } from '../../../model';
 import type { BoxSpec } from '../../../model';
-import { label, namedGroup } from '../context';
+import { label } from '../context';
 import { QD_Y, QD_Z } from './compute';
 import {
   COMPUTE_BANDS,

@@ -1,16 +1,9 @@
 import type { Color } from 'three';
-import { DirectionalLight, Vector3 } from 'three';
+import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
+import { shellLights } from '@core/scene/lighting.testkit';
 import { SUN_DIRECTION } from './constants';
 import { navalDroneLight } from './lighting';
-
-function shellLights() {
-  return {
-    key: new DirectionalLight('#ffffff', 1),
-    fill: new DirectionalLight('#ffffff', 1),
-    rim: new DirectionalLight('#ffffff', 1),
-  };
-}
 
 function warmth(colour: Color): number {
   return colour.r - colour.b;
@@ -37,17 +30,5 @@ describe('naval drone light', () => {
     expect(rim.dot(lights.key.position.clone().normalize())).toBeLessThan(0);
     expect(rim.y).toBeLessThan(0.3);
     expect(warmth(lights.rim.color)).toBeLessThan(0);
-  });
-
-  it('puts the shell lights back as they were', () => {
-    const lights = shellLights();
-    lights.key.position.set(1, 2, 3);
-    const restore = navalDroneLight(lights);
-    restore();
-    Object.values(lights).forEach((light) => {
-      expect(light.intensity).toBe(1);
-      expect(light.color.getHexString()).toBe('ffffff');
-    });
-    expect(lights.key.position.toArray()).toEqual([1, 2, 3]);
   });
 });

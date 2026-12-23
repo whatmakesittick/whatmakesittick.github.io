@@ -1,8 +1,8 @@
 import { MeshBasicMaterial, PlaneGeometry } from 'three';
 import type { Mesh } from 'three';
 import { STRUCTURE_GROUP, UNDIMMED_GROUP } from '@core/scene/materials';
+import { meshOf, registered } from '@core/scene/meshes';
 import { BAY_TONES } from '../../../theme';
-import { registeredMesh } from '../context';
 import type { PartContext } from '../context';
 import { CEILING_Y, HALL, WALL_REPEAT_M, WALL_WINDOWS } from './dims';
 import { width } from './surfaces';
@@ -24,7 +24,7 @@ export function buildWall(context: PartContext): Mesh {
     map: texture,
     toneMapped: false,
   });
-  const wall = registeredMesh(context, geometry, STRUCTURE_GROUP, material);
+  const wall = meshOf(context, geometry, registered(context, STRUCTURE_GROUP, material));
   wall.name = 'wall';
   return wall;
 }
@@ -40,7 +40,7 @@ export function buildWindows(context: PartContext): Mesh {
     alphaTest: ALPHA_CUT,
     toneMapped: false,
   });
-  const windows = registeredMesh(context, geometry, UNDIMMED_GROUP, material);
+  const windows = meshOf(context, geometry, registered(context, UNDIMMED_GROUP, material));
   windows.name = 'windows';
   return windows;
 }

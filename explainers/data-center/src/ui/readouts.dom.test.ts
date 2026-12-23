@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { fill } from '@core/ui/page.testkit';
 import { CARRIER_IDS } from '../ids';
 import type { BenchmarkId, CoolingId, LoadId, MediumId } from '../ids';
 import { MOMENTS, PHASE_RANGES } from '../model';
@@ -6,7 +7,7 @@ import { createDataCenterStore } from '../state';
 import type { DataCenterStoreState } from '../state';
 import { THEME } from '../theme';
 import { DATA_CENTER_READOUTS } from './readouts';
-import { TEST_LOCALE, fill, initTestLocale } from './testing';
+import { TEST_LOCALE, initTestLocale } from './testing';
 
 const { units, readouts } = TEST_LOCALE;
 const METERED = ['rackPower', 'hallPower', 'return'];

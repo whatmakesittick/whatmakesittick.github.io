@@ -1,9 +1,9 @@
 import { CylinderGeometry, InstancedBufferAttribute, Matrix4, Quaternion, Vector3 } from 'three';
 import type { Group, InstancedMesh, Material, MeshStandardMaterialParameters } from 'three';
 import { FULL_TURN } from '@core/math';
+import { namedGroup } from '@core/scene/parts';
 import type { Point } from '../../../ids';
 import { FINISHES } from '../../finishes';
-import { namedGroup } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 import { STRING_RADIUS, WINDING } from './constants';
 import { PIANO_STRINGS, pointAlong, stringsIn } from './layout';

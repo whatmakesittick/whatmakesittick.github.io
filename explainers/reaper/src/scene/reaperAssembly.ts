@@ -1,10 +1,10 @@
-import { Box3, Group, Mesh, Points, Sprite } from 'three';
-import type { Material, Object3D } from 'three';
+import { Box3, Group } from 'three';
+import type { Object3D, Mesh, Points } from 'three';
 import type { MaterialLibrary } from '@core/scene/materials';
 import { runPaced } from '@core/scene/pacing';
 import type { Steps } from '@core/scene/pacing';
-import { isShown } from '@core/scene/parts';
 import { ResourceTracker } from '@core/scene/resources';
+import { compileHidden } from '@core/scene/warmUp';
 import type { AnchorId, AssemblyState, PartId, Point, RegionId } from '../ids';
 import { AIRCRAFT, TARGET } from '../model/layout';
 import type { Assembly, AssemblyResources, ChaseTarget } from './assembly';
@@ -24,13 +24,6 @@ import type { SatellitePart } from './parts/world/satellite';
 import { createShrubs } from './parts/world/shrubs';
 import { createSky } from './parts/world/sky';
 import { staticRegions } from './regions';
-
-type Drawable = (Mesh | Points | Sprite) & { material: Material };
-
-function isDrawable(object: Object3D): object is Drawable {
-  const drawable = object instanceof Mesh || object instanceof Points || object instanceof Sprite;
-  return drawable && !Array.isArray((object as Drawable).material);
-}
 
 interface AssemblyParts {
   tracker: ResourceTracker;
@@ -174,12 +167,7 @@ export class ReaperAssembly implements Assembly {
   }
 
   warmUp(compile: (object: Object3D) => void): void {
-    const seen = new Set<Material>();
-    this.root.traverse((object) => {
-      if (!isDrawable(object) || isShown(object) || seen.has(object.material)) return;
-      seen.add(object.material);
-      compile(object);
-    });
+    compileHidden(this.root, compile);
   }
 
   dispose(): void {

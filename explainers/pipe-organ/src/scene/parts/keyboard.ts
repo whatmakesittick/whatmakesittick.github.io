@@ -1,5 +1,6 @@
 import { CylinderGeometry, Vector2, LatheGeometry } from 'three';
 import type { Group, Object3D } from 'three';
+import { meshOf } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { STOP_IDS } from '../../ids';
 import type { AssemblyState, PartId, StopId } from '../../ids';
@@ -12,7 +13,6 @@ import {
   commitInstances,
   instancedOf,
   materialOf,
-  meshOf,
   namedGroup,
   setInstance,
 } from './context';

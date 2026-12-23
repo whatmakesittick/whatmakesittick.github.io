@@ -1,11 +1,12 @@
 import { Group, SphereGeometry } from 'three';
 import type { MeshStandardMaterial } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import type { Canister, PumpSide } from '../../../model';
 import type { PartId } from '../../../ids';
 import { GLOW, PREBURNER_TEMPLATE, SEGMENTS } from '../../constants';
 import { revolveShell } from '../../geometry/revolve';
 import { scaleProfile, smoothShell } from '../../geometry/shells';
-import { partMesh, shellMeshes } from '../context';
+import { shellMeshes } from '../context';
 import type { PartContext } from '../context';
 
 const PROFILE_SAMPLES = 70;
@@ -52,7 +53,7 @@ export class PreburnerPart {
     });
     const igniter = new SphereGeometry(IGNITER_RADIUS, SEGMENTS.small, SEGMENTS.small / 2);
     igniter.translate(0, canister.top + 1.2, 0);
-    this.object.add(partMesh(context, igniter, group, finishes.steel));
+    this.object.add(finishMesh(context, igniter, group, finishes.steel));
     this.shell = materials.get(group, finishes.preburnerShell);
     this.cavity = materials.get(group, flame);
   }

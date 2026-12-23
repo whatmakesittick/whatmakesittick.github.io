@@ -1,3 +1,4 @@
+import { DoubleBuffer } from '@core/scene/doubleBuffer';
 import { bindPresets } from '@core/scene/presetBinder';
 import type { LabelPolicy, PresetTargets } from '@core/scene/presetBinder';
 import type { AssemblyState } from '../ids';
@@ -39,21 +40,9 @@ function copyInto(target: AssemblyState, state: AtpSynthaseState): AssemblyState
   return target;
 }
 
-class DoubleBufferedAssemblyState {
-  private heldByAssembly = blankState();
-  private free = blankState();
-
-  handOver(state: AtpSynthaseState): AssemblyState {
-    const next = copyInto(this.free, state);
-    this.free = this.heldByAssembly;
-    this.heldByAssembly = next;
-    return next;
-  }
-}
-
 export function bindStore(store: AtpSynthaseStore, targets: SceneTargets): () => void {
   const { synthase, labelVisibility } = targets;
-  const assemblyState = new DoubleBufferedAssemblyState();
+  const assemblyState = new DoubleBuffer(blankState, copyInto);
   const push = (state: AtpSynthaseState) => synthase.setState(assemblyState.handOver(state));
   synthase.build(assemblyState.handOver(store.getState()));
   const unsubscribers = [

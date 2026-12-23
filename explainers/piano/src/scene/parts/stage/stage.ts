@@ -8,12 +8,13 @@ import {
 } from 'three';
 import type { BufferGeometry, Texture } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { namedGroup } from '@core/scene/parts';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { LEG_SPOTS, LYRE, STAGE_RADIUS } from '../../../model';
 import { THEME } from '../../../theme';
 import { canvasTexture } from '../canvasTexture';
 import type { PartContext, Section } from '../context';
-import { namedGroup, registeredMaterial } from '../context';
+import { registeredMaterial } from '../context';
 
 const FLOOR_SEGMENTS = 96;
 const FLOOR_TEXTURE_SIZE = 1024;

@@ -1,5 +1,7 @@
 import type { Choice, ViewToggle } from '@core/explainer';
+import { LABELS_ICON } from '@core/ui/icons';
 import { parseOption } from '@core/ui/parse';
+import { viewToggle } from '@core/ui/viewToggles';
 import { REGISTRATION_IDS } from '../ids';
 import type { ViewId } from '../ids';
 import { noteName } from '../model/scale';
@@ -12,9 +14,6 @@ const WIND_ICON =
   '<path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5" /><path d="M3 12h16a2.5 2.5 0 1 1-2.5 2.5" /><path d="M3 16h7a2.5 2.5 0 1 1-2.5 2.5" />';
 const CUTAWAY_ICON =
   '<path d="M12 3 20.5 7.5v9L12 21l-8.5-4.5v-9Z" /><path d="M3.5 7.5 12 12l8.5-4.5" /><path d="M12 12v9" /><path d="m15 9.5 5.5-2" />';
-const LABELS_ICON =
-  '<path d="M3.5 11.5V4.5a1 1 0 0 1 1-1h7l9 9-8 8Z" /><circle cx="8" cy="8" r="1.6" />';
-
 export const NOTE_OPTIONS: readonly string[] = ['36', '48', '60', '72', '84'];
 
 function noteOptionKey(value: string): string {
@@ -41,18 +40,7 @@ export const ORGAN_CHOICES: readonly Choice<PipeOrganStoreState>[] = [
   },
 ];
 
-function viewToggle(view: ViewId, shortcut: string, icon: string): ViewToggle {
-  return {
-    view,
-    shortcut,
-    nameKey: `controls.views.${view}.name`,
-    shortKey: `controls.views.${view}.short`,
-    hintKey: `controls.views.${view}.hint`,
-    icon,
-  };
-}
-
-export const VIEW_TOGGLES: readonly ViewToggle[] = [
+export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
   viewToggle('sound', 'S', SOUND_ICON),
   viewToggle('wind', 'W', WIND_ICON),
   viewToggle('cutaway', 'C', CUTAWAY_ICON),

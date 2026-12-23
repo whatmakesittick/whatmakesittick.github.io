@@ -1,5 +1,6 @@
 import { Mesh } from 'three';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import type { CarReading } from '../../../ids';
 import { CAR } from '../../../model/layout';
 import {
@@ -9,7 +10,6 @@ import {
 } from '../../geometry/effects/shadowPad';
 import type { ShadowPadLayout } from '../../geometry/effects/shadowPad';
 import { WHEEL } from '../car/dimensions';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import { CONTACT_SHADOW } from './constants';
 

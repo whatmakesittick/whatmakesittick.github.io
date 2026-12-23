@@ -1,5 +1,4 @@
-import { clamp, lerp, smoothstep } from '@core/math';
-import { wrapPhase } from '@core/store';
+import { clamp, lerp, smoothstep, wrapInto } from '@core/math';
 import { STITCH_CYCLE } from './cycle';
 
 export const STITCH_LENGTH = { min: 1, max: 5, step: 0.5, default: 2.5 } as const;
@@ -31,7 +30,7 @@ export function stitchesPerCm(stitchLength: number): number {
 
 export function fabricTravel(angle: number, stitchLength: number): number {
   const { riseEnd, pushEnd } = FEED_TIMING;
-  return stitchLength * smoothstep(wrapPhase(angle, STITCH_CYCLE), riseEnd, pushEnd);
+  return stitchLength * smoothstep(wrapInto(angle, STITCH_CYCLE), riseEnd, pushEnd);
 }
 
 function feedDogLift(angle: number): number {
@@ -50,6 +49,6 @@ function feedDogShift(angle: number, stitchLength: number): number {
 }
 
 export function feedDogPosition(angle: number, stitchLength: number): FeedDogPosition {
-  const normalized = wrapPhase(angle, STITCH_CYCLE);
+  const normalized = wrapInto(angle, STITCH_CYCLE);
   return { lift: feedDogLift(normalized), shift: feedDogShift(normalized, stitchLength) };
 }

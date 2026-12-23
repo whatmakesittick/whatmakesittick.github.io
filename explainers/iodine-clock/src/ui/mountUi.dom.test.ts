@@ -1,21 +1,14 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { mountActions } from '@core/ui/actions';
+import { readout, click, pressed, fill, isFilled } from '@core/ui/page.testkit';
 import { CYCLE_UNITS, MOMENTS, PHASE_RANGES } from '../model';
 import { createClockStore } from '../state';
 import type { ClockStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
-import { CHAPTER_FIXTURE, TEST_LOCALE, fill, initTestLocale, isFilled } from './testing';
+import { CHAPTER_FIXTURE, TEST_LOCALE, initTestLocale } from './testing';
 import { mountClockUi } from '.';
 
 const { units, chapters, readouts, timeline } = TEST_LOCALE;
-
-function readout(id: string): string | null | undefined {
-  return document.querySelector(`[data-readout="${id}"]`)?.textContent;
-}
-
-function click(action: string, value: string): void {
-  document.querySelector<HTMLElement>(`[data-action="${action}"][data-value="${value}"]`)?.click();
-}
 
 function slide(id: string, value: number): void {
   const input = document.querySelector<HTMLInputElement>(`#${id}`);
@@ -26,12 +19,6 @@ function slide(id: string, value: number): void {
 
 function output(id: string): string | null | undefined {
   return document.querySelector(`output[for="${id}"]`)?.textContent;
-}
-
-function pressed(action: string, value: string): string | null | undefined {
-  return document
-    .querySelector(`[data-action="${action}"][data-value="${value}"]`)
-    ?.getAttribute('aria-pressed');
 }
 
 describe('chapter widgets', () => {

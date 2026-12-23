@@ -1,3 +1,4 @@
+import { wrapInto } from '@core/math';
 import { PHASE_IDS, SITE_WIND_IDS } from '../ids';
 import type { PhaseId, SiteWindId, WindPresetId } from '../ids';
 import { CUT_IN_MS, RATED_WIND_MS, VEER_DEG, WIND_FROM_DEG } from './constants';
@@ -61,7 +62,7 @@ export function rate(speed: number): number {
 }
 
 export function wrapMinute(minute: number): number {
-  return ((minute % CYCLE_MINUTES) + CYCLE_MINUTES) % CYCLE_MINUTES;
+  return wrapInto(minute, CYCLE_MINUTES);
 }
 
 export function phaseOf(minute: number): PhaseId {

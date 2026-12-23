@@ -9,8 +9,8 @@ import {
   Vector4,
 } from 'three';
 import type { Texture } from 'three';
+import { registered } from '@core/scene/meshes';
 import type { Vec3 } from '../../geometry/surface';
-import { registered } from '../context';
 import { WATER, WAVE_GLSL } from './waves';
 import type { EmphasisGroup, PartContext } from '../context';
 

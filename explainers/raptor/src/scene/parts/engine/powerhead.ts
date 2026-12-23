@@ -1,6 +1,7 @@
 import { CylinderGeometry, Group } from 'three';
 import type { BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { finishMesh } from '@core/scene/meshes';
 import type { PartId } from '../../../ids';
 import { INJECTOR, INLETS, PREBURNERS, STREAM_PATHS, TURBOPUMPS } from '../../../model';
 import type { Point, PumpSide } from '../../../model';
@@ -20,7 +21,7 @@ import { revolveShell } from '../../geometry/revolve';
 import type { ProfilePoint } from '../../geometry/revolve';
 import { closedShell } from '../../geometry/shells';
 import { tubeAlong } from '../../geometry/tube';
-import { partMesh, shellMeshes } from '../context';
+import { shellMeshes } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 import { addBoltRing } from './mount';
 import { PreburnerPart } from './preburner';
@@ -177,7 +178,7 @@ export class PowerheadPart {
       { segments: SEGMENTS.body },
     );
     shellMeshes(context, this.object, plate, 'injector', { outer: finishes.copper });
-    this.object.add(partMesh(context, elementGeometry(), 'injector', finishes.brightSteel));
+    this.object.add(finishMesh(context, elementGeometry(), 'injector', finishes.brightSteel));
   }
 
   private buildManifold(context: PartContext): void {
@@ -230,13 +231,13 @@ export class PowerheadPart {
     const options = { radius, samples: TUBE_SAMPLES, radial: SEGMENTS.tube };
     const crossesCut = points.some(([, , z]) => z + radius > 0);
     if (!crossesCut) {
-      this.object.add(partMesh(context, tubeAlong(points, options), group, finishes.duct));
+      this.object.add(finishMesh(context, tubeAlong(points, options), group, finishes.duct));
       return;
     }
     this.object.add(
-      cutaway.whole(partMesh(context, tubeAlong(points, options), group, finishes.duct)),
+      cutaway.whole(finishMesh(context, tubeAlong(points, options), group, finishes.duct)),
       cutaway.opened(
-        partMesh(context, tubeAlong(points, { ...options, arc: 'back' }), group, finishes.duct),
+        finishMesh(context, tubeAlong(points, { ...options, arc: 'back' }), group, finishes.duct),
       ),
     );
   }

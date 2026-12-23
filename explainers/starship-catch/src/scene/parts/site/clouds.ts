@@ -9,13 +9,14 @@ import {
 } from 'three';
 import type { InstancedMesh } from 'three';
 import { lerp } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import { activeScheme } from '@core/theme';
 import type { Scheme } from '@core/theme';
 import { glslFloat } from '@core/scene/shaderPatch';
 import type { Point } from '../../../ids';
 import { SUN, THEME, sunDirection } from '../../../theme';
 import { scatter } from '../scatter';
-import { instancedOf, owned } from '../context';
+import { instancedOf } from '../context';
 import type { PartContext } from '../context';
 
 const STREAKS: readonly Point[] = [
@@ -212,7 +213,7 @@ export function skyClouds(context: PartContext): InstancedMesh {
   const mesh = instancedOf(
     context,
     new PlaneGeometry(1, 1),
-    owned(context, 'site', material()),
+    registered(context, 'site', material()),
     clouds.length,
   );
   const matrix = new Matrix4();

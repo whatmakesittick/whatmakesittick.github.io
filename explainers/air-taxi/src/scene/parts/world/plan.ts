@@ -1,3 +1,5 @@
+import { seededRandom } from '@core/random';
+import type { Random } from '@core/random';
 import type { Steps } from '@core/scene/pacing';
 import {
   AIRPORT,
@@ -18,8 +20,7 @@ import {
   waterDistance,
 } from './geography';
 import type { Plan2 } from './geography';
-import { between, pick, seeded } from './random';
-import type { Random } from './random';
+import { between, pick } from './random';
 import { DISTRICTS, PALETTE, STYLE, districtPivot } from './districts';
 import type { District, Kind } from './districts';
 
@@ -620,7 +621,7 @@ function airport(b: Builder): void {
 }
 
 export function* planCity(seed: number): Steps<CityPlan> {
-  const builder = new Builder(seeded(seed));
+  const builder = new Builder(seededRandom(seed));
   yield* districts(builder);
   downtown(builder);
   szrRows(builder);

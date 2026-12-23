@@ -7,6 +7,8 @@ import {
   Vector3,
 } from 'three';
 import type { Group } from 'three';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, CoolingId } from '../../../ids';
 import {
   AIR_CEILING_Y,
@@ -19,7 +21,6 @@ import {
   boxTop,
   rackBase,
 } from '../../../model';
-import { namedGroup, registeredMaterial } from '../context';
 import type { PartContext } from '../context';
 import {
   AIR_ARROW,
@@ -86,7 +87,7 @@ class Arrows {
     });
     this.mesh = new InstancedMesh(
       context.tracker.track(geometry),
-      registeredMaterial(context, 'airHandlers', material),
+      registered(context, 'airHandlers', material),
       count,
     );
     this.mesh.frustumCulled = false;

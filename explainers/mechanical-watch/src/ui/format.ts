@@ -19,24 +19,6 @@ const SLOWER_PREFIX = '1/';
 const MULTIPLY_SIGN = '×';
 const TENTHS = 10;
 
-export const PHASE_KEYS: Record<PhaseId, string> = {
-  swingIn: 'timeline.phase.swingIn',
-  tick: 'timeline.phase.tick',
-  swingOut: 'timeline.phase.swingOut',
-  swingBack: 'timeline.phase.swingBack',
-  tock: 'timeline.phase.tock',
-  swingHome: 'timeline.phase.swingHome',
-};
-
-export const JUMP_KEYS: Record<PhaseId, string> = {
-  swingIn: 'timeline.jump.swingIn',
-  tick: 'timeline.jump.tick',
-  swingOut: 'timeline.jump.swingOut',
-  swingBack: 'timeline.jump.swingBack',
-  tock: 'timeline.jump.tock',
-  swingHome: 'timeline.jump.swingHome',
-};
-
 const DURING_KEYS: Record<PhaseId, string> = {
   swingIn: 'timeline.during.swingIn',
   tick: 'timeline.during.tick',

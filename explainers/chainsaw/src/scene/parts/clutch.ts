@@ -2,6 +2,7 @@ import { CylinderGeometry, Group } from 'three';
 import type { BufferGeometry, Mesh, Object3D } from 'three';
 import { toRadians } from '@core/math';
 import { box } from '@core/scene/geometry/box';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../ids';
 import { BAR_PLANE_Z, CHAIN_PATH, CRANK_Y, SPROCKET_TEETH } from '../../model';
 import { CLUTCH } from '../constants';
@@ -10,7 +11,7 @@ import { extrudeAlongZ, starShape, tubeThrough } from '../geometry/profile';
 import { sectorAroundZ } from '../geometry/sector';
 import type { Vec3 } from '../geometry/builder';
 import { Ease } from './ease';
-import { addPart, label, namedGroup } from './context';
+import { addPart, label } from './context';
 import type { PartContext, Section } from './context';
 
 const ROUND = 24;

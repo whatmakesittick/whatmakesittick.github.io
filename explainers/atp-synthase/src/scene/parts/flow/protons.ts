@@ -1,5 +1,6 @@
 import { Group } from 'three';
 import type { Object3D } from 'three';
+import { seededRandom } from '@core/random';
 import { anchorAt } from '@core/scene/parts';
 import { BLADE_COUNTS } from '../../../model/rotor';
 import { PUMP_IDS } from '../../../model/scale';
@@ -15,7 +16,6 @@ import { pumpPeriodDeg } from '../../flow/rates';
 import { streamProgress, streamSlots } from '../../flow/stream';
 import { ringLayout } from '../../geometry/ringLayout';
 import type { RingLayout } from '../../geometry/ringLayout';
-import { seededRandom } from '../../geometry/random';
 import type { PartContext } from '../context';
 import { GlowBeads } from './glowBeads';
 

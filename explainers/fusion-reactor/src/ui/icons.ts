@@ -6,5 +6,3 @@ export const FIELD_LINES_ICON =
   '<path d="M3.5 8c4 0 4.5 8 8.5 8s4.5-8 8.5-8" /><path d="M3.5 16c4 0 4.5-8 8.5-8s4.5 8 8.5 8" stroke-dasharray="2 2" />';
 export const PARTICLES_ICON =
   '<circle class="icon-fill" cx="7.5" cy="8" r="2.2" /><circle class="icon-fill" cx="17" cy="16" r="1.4" /><path d="M10.5 8H20" /><path d="M14.5 16H4" />';
-export const LABELS_ICON =
-  '<path d="M3.5 11.5V4.5a1 1 0 0 1 1-1h7l9 9-8 8Z" /><circle cx="8" cy="8" r="1.6" />';

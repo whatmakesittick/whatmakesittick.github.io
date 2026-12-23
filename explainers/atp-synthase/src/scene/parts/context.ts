@@ -1,25 +1,14 @@
 import { InstancedMesh, Mesh } from 'three';
-import type { BufferGeometry, Material } from 'three';
-import type { MaterialFinish, MaterialLibrary, STRUCTURE_GROUP } from '@core/scene/materials';
-import type { ResourceTracker } from '@core/scene/resources';
+import type { BufferGeometry } from 'three';
+import type { MaterialFinish, STRUCTURE_GROUP } from '@core/scene/materials';
+import type { MeshContext } from '@core/scene/meshes';
 import type { SceneTextures } from '@core/scene/textures';
 import type { PartId } from '../../ids';
 
 export type EmphasisGroup = PartId | typeof STRUCTURE_GROUP;
 
-export interface PartContext {
-  readonly materials: MaterialLibrary;
-  readonly tracker: ResourceTracker;
+export interface PartContext extends MeshContext<EmphasisGroup> {
   readonly textures: SceneTextures;
-}
-
-export function finishMesh(
-  context: PartContext,
-  geometry: BufferGeometry,
-  group: EmphasisGroup,
-  finish: MaterialFinish,
-): Mesh {
-  return new Mesh(context.tracker.track(geometry), context.materials.get(group, finish));
 }
 
 export function surfacedMesh(
@@ -30,16 +19,6 @@ export function surfacedMesh(
 ): Mesh {
   const materials = finishes.map((finish) => context.materials.get(group, finish));
   return new Mesh(context.tracker.track(geometry), materials);
-}
-
-export function registeredMesh(
-  context: PartContext,
-  geometry: BufferGeometry,
-  group: EmphasisGroup,
-  material: Material,
-): Mesh {
-  context.materials.register(group, context.tracker.track(material));
-  return new Mesh(context.tracker.track(geometry), material);
 }
 
 export function instancedMesh(

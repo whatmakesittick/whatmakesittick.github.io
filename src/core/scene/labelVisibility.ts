@@ -1,5 +1,6 @@
-import { Quaternion, Vector2, Vector3 } from 'three';
+import { Vector2, Vector3 } from 'three';
 import type { Camera } from 'three';
+import { CameraWatch } from './cameraWatch';
 import type { LabelLayer } from './labels';
 import { NO_SAFE_AREA } from './lens';
 import type { ViewportSize } from './lens';
@@ -26,7 +27,6 @@ const KEEP_INSIDE_PX: Margins = { top: 28, side: 4, bottom: 4 };
 const ENTER_INSIDE_PX: Margins = { top: 44, side: 20, bottom: 20 };
 const CROWD = { hideWithinPx: 30, showBeyondPx: 52 } as const;
 const NDC_SPAN = 2;
-const STILL = { distanceSq: 1e-10, angle: 1e-6 } as const;
 
 function isInside(point: Vector2, size: ViewportSize, margins: Margins): boolean {
   const { width, height, safe } = size;
@@ -43,8 +43,7 @@ export class LabelVisibility {
   private readonly camera: Camera;
   private readonly states: readonly LabelState[];
   private readonly world = new Vector3();
-  private readonly cameraPosition = new Vector3();
-  private readonly cameraRotation = new Quaternion();
+  private readonly watch = new CameraWatch();
   private readonly visible = new Set<string>();
   private ordered: LabelState[] = [];
   private pinned: ReadonlySet<string> = new Set();
@@ -84,7 +83,7 @@ export class LabelVisibility {
   }
 
   update(): void {
-    const recrowd = this.refreshOcclusion() || this.stale || this.cameraMoved();
+    const recrowd = this.refreshOcclusion() || this.stale || this.watch.moved(this.camera);
     let changed = this.stale;
     for (let index = 0; index < this.ordered.length; index++) {
       const state = this.ordered[index];
@@ -107,16 +106,6 @@ export class LabelVisibility {
       changed = true;
     });
     return changed;
-  }
-
-  private cameraMoved(): boolean {
-    const { position, quaternion } = this.camera;
-    const moved =
-      position.distanceToSquared(this.cameraPosition) > STILL.distanceSq ||
-      quaternion.angleTo(this.cameraRotation) > STILL.angle;
-    this.cameraPosition.copy(position);
-    this.cameraRotation.copy(quaternion);
-    return moved;
   }
 
   private publish(): void {

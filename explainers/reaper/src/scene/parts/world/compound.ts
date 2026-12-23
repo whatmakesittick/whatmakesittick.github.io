@@ -1,11 +1,12 @@
 import { ConeGeometry, CylinderGeometry, Group, PlaneGeometry, SphereGeometry } from 'three';
 import type { BufferGeometry, Material, Mesh, Object3D } from 'three';
 import { box } from '@core/scene/geometry/box';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { TARGET } from '../../../model/layout';
 import { COMPOUND } from '../../constants';
 import { WORLD_FINISHES } from '../../finishes';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 type Triple = readonly [number, number, number];
@@ -150,22 +151,22 @@ export class CompoundPart {
     const vehicle = vehicleGeometry();
     this.paint = context.materials.get('target', WORLD_FINISHES.vehicle);
     this.charred = context.materials.get('target', WORLD_FINISHES.charred);
-    this.vehicleBody = partMesh(context, vehicle.body, 'target', WORLD_FINISHES.vehicle);
+    this.vehicleBody = finishMesh(context, vehicle.body, 'target', WORLD_FINISHES.vehicle);
     this.vehicle.position.set(TARGET[0] - centre[0], 0, TARGET[2] - centre[2]);
     this.vehicle.rotation.y = spec.heading;
     this.vehicle.add(
       this.vehicleBody,
-      partMesh(context, vehicle.glass, 'target', WORLD_FINISHES.vehicleGlass),
-      partMesh(context, vehicle.wheels, 'target', WORLD_FINISHES.charred),
+      finishMesh(context, vehicle.glass, 'target', WORLD_FINISHES.vehicleGlass),
+      finishMesh(context, vehicle.wheels, 'target', WORLD_FINISHES.charred),
     );
     this.object.add(
-      partMesh(context, ground, 'target', WORLD_FINISHES.yard),
-      partMesh(context, wallGeometry(), 'target', WORLD_FINISHES.wall),
-      partMesh(context, buildings.walls, 'target', WORLD_FINISHES.building),
-      partMesh(context, buildings.roofs, 'target', WORLD_FINISHES.roof),
-      partMesh(context, buildings.openings, 'target', WORLD_FINISHES.door),
-      partMesh(context, palms.trunk, 'target', WORLD_FINISHES.trunk),
-      partMesh(context, palms.crown, 'target', WORLD_FINISHES.palm),
+      finishMesh(context, ground, 'target', WORLD_FINISHES.yard),
+      finishMesh(context, wallGeometry(), 'target', WORLD_FINISHES.wall),
+      finishMesh(context, buildings.walls, 'target', WORLD_FINISHES.building),
+      finishMesh(context, buildings.roofs, 'target', WORLD_FINISHES.roof),
+      finishMesh(context, buildings.openings, 'target', WORLD_FINISHES.door),
+      finishMesh(context, palms.trunk, 'target', WORLD_FINISHES.trunk),
+      finishMesh(context, palms.crown, 'target', WORLD_FINISHES.palm),
       this.vehicle,
     );
     this.anchor = anchorAt(this.vehicle, 0, spec.labelLift, 0);

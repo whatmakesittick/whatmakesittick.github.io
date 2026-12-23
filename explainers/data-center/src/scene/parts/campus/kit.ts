@@ -1,11 +1,12 @@
 import { BoxGeometry } from 'three';
 import type { Group, InstancedMesh, Material, Object3D } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, PartId, Point } from '../../../ids';
 import type { BoxSpec } from '../../../model';
 import { FINISHES } from '../../finishes';
 import type { Finish } from '../../finishes';
-import { boxMatrix, instancesOf, label, namedGroup } from '../context';
+import { boxMatrix, instancesOf, label } from '../context';
 import type { EmphasisGroup, Frame, PartContext } from '../context';
 
 export interface CampusPiece {

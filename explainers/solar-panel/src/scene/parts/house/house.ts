@@ -1,13 +1,13 @@
 import { ConeGeometry, CylinderGeometry, Group } from 'three';
 import type { Object3D } from 'three';
 import { STRUCTURE_GROUP, UNDIMMED_GROUP } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { TERRACE } from '../../../model';
 import { ANCHOR_LIFT_CM, FLOOR, VENT_PIPE } from '../../constants';
 import { block } from '../../geometry/blocks';
 import { FinishBatch } from '../batch';
 import { repeating } from '../canvas';
-import { finishMesh } from '../context';
 import type { PartContext } from '../context';
 import { addBulkhead } from './bulkhead';
 import { createGround } from './ground';

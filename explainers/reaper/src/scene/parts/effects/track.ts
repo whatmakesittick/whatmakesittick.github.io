@@ -9,10 +9,10 @@ import {
 } from 'three';
 import { FULL_TURN } from '@core/math';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { CRUISE_ALTITUDE, LOITER } from '../../../model/layout';
 import { ROUTE, ROUTE_LENGTH, altitudeAt, distanceAt, isOnStation } from '../../../model/flight';
 import { TRACK } from '../../constants';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 
 const VERTEX = /* glsl */ `

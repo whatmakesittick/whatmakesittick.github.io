@@ -1,8 +1,9 @@
-import { Group, InstancedMesh, Mesh, Object3D } from 'three';
+import { Group, InstancedMesh, Object3D } from 'three';
 import type { BufferGeometry, Material, MeshStandardMaterial } from 'three';
-import type { STRUCTURE_GROUP, UNDIMMED_GROUP } from '@core/scene/materials';
-import type { MaterialFinish, MaterialLibrary } from '@core/scene/materials';
-import type { ResourceTracker } from '@core/scene/resources';
+import type { PartGroup } from '@core/scene/materials';
+import type { MaterialFinish } from '@core/scene/materials';
+import { meshOf } from '@core/scene/meshes';
+import type { MeshContext } from '@core/scene/meshes';
 import type { SceneTextures } from '@core/scene/textures';
 import type { AssemblyState, PartId } from '../../ids';
 import { FINISHES } from '../finishes';
@@ -11,10 +12,8 @@ import { merged } from '../geometry/solids';
 import { applyCut, cutFinish } from './cut';
 import type { CutMode } from './cut';
 
-export interface PartContext {
-  readonly materials: MaterialLibrary;
+export interface PartContext extends MeshContext {
   readonly textures: SceneTextures;
-  readonly tracker: ResourceTracker;
 }
 
 export interface SceneUnit {
@@ -25,7 +24,7 @@ export interface SceneUnit {
   animate?(seconds: number): void;
 }
 
-export type MaterialGroup = PartId | typeof STRUCTURE_GROUP | typeof UNDIMMED_GROUP;
+export type MaterialGroup = PartGroup<PartId>;
 
 export function materialOf(
   context: PartContext,
@@ -36,15 +35,6 @@ export function materialOf(
   const base = typeof finish === 'string' ? FINISHES[finish] : finish;
   if (!cut) return context.materials.get(group, base);
   return applyCut(context.materials.get(group, cutFinish(base, cut)), cut);
-}
-
-export function owned<M extends Material>(context: PartContext, group: string, material: M): M {
-  context.materials.register(group, material);
-  return context.tracker.track(material);
-}
-
-export function meshOf(context: PartContext, geometry: BufferGeometry, material: Material): Mesh {
-  return new Mesh(context.tracker.track(geometry), material);
 }
 
 export function instancedOf(

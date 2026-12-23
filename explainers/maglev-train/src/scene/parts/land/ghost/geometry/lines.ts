@@ -1,6 +1,6 @@
 import { BufferGeometry, Float32BufferAttribute, LineBasicMaterial, LineSegments } from 'three';
 import type { LineBasicMaterialParameters } from 'three';
-import { registeredMaterial } from '../../../context';
+import { registered } from '@core/scene/meshes';
 import type { EmphasisGroup, PartContext } from '../../../context';
 
 export type Point3 = readonly [number, number, number];
@@ -24,8 +24,5 @@ export function lineSegments(
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(positions, XYZ));
   const material = new LineBasicMaterial({ transparent: true, ...look });
-  return new LineSegments(
-    context.tracker.track(geometry),
-    registeredMaterial(context, group, material),
-  );
+  return new LineSegments(context.tracker.track(geometry), registered(context, group, material));
 }

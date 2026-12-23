@@ -1,9 +1,10 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { fill } from '@core/ui/page.testkit';
 import { LINE_M, MOMENTS, PROFILES, RUN_UNITS } from '../model';
 import { createMaglevTrainStore } from '../state';
 import type { MaglevTrainStoreState } from '../state';
 import { MAGLEV_TRAIN_READOUTS } from './readouts';
-import { TEST_LOCALE, fill, initTestLocale } from './testing';
+import { TEST_LOCALE, initTestLocale } from './testing';
 
 const { units } = TEST_LOCALE;
 

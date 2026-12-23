@@ -20,14 +20,15 @@ import {
 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { smoothstep } from '@core/math';
+import { seededRandom } from '@core/random';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../ids';
 import { REGION_BOUNDS, SETTING_LAYOUT } from '../../model';
 import { FOREST } from '../constants';
 import { mergeParts } from '../geometry/merge';
-import { namedGroup, registeredMaterial } from './context';
 import type { PartContext } from './context';
-import { seededRandom } from './random';
 
 const SKY_VERTEX = /* glsl */ `
 varying vec3 vDirection;
@@ -113,7 +114,7 @@ function litterTexture(context: PartContext): CanvasTexture {
 }
 
 function sky(context: PartContext, parent: Object3D): ShaderMaterial {
-  const material = registeredMaterial(
+  const material = registered(
     context,
     UNDIMMED_GROUP,
     new ShaderMaterial({
@@ -141,7 +142,7 @@ function sky(context: PartContext, parent: Object3D): ShaderMaterial {
 }
 
 function ground(context: PartContext, parent: Object3D): MeshStandardMaterial {
-  const material = registeredMaterial(
+  const material = registered(
     context,
     UNDIMMED_GROUP,
     new MeshStandardMaterial({ map: litterTexture(context), roughness: 1, metalness: 0 }),
@@ -166,7 +167,7 @@ function scatter(
 }
 
 function leaves(context: PartContext, parent: Object3D): MeshStandardMaterial {
-  const material = registeredMaterial(
+  const material = registered(
     context,
     UNDIMMED_GROUP,
     new MeshStandardMaterial({ roughness: 0.9, metalness: 0, side: DoubleSide }),
@@ -207,7 +208,7 @@ function leaves(context: PartContext, parent: Object3D): MeshStandardMaterial {
 }
 
 function stumps(context: PartContext, parent: Object3D): MeshStandardMaterial {
-  const material = registeredMaterial(
+  const material = registered(
     context,
     UNDIMMED_GROUP,
     new MeshStandardMaterial({ roughness: 0.95, metalness: 0 }),
@@ -276,7 +277,7 @@ interface Ring {
 }
 
 function bushes(context: PartContext, parent: Object3D): MeshStandardMaterial {
-  const material = registeredMaterial(
+  const material = registered(
     context,
     UNDIMMED_GROUP,
     new MeshStandardMaterial({
@@ -329,7 +330,7 @@ function bushes(context: PartContext, parent: Object3D): MeshStandardMaterial {
 }
 
 function contactShadow(context: PartContext, parent: Object3D): void {
-  const material = registeredMaterial(
+  const material = registered(
     context,
     UNDIMMED_GROUP,
     new MeshBasicMaterial({

@@ -1,6 +1,7 @@
 import { Group, Quaternion, Vector3 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { clamp, lerp } from '@core/math';
+import { finishMesh } from '@core/scene/meshes';
 import { AIRCRAFT, AIRCRAFT_LAYOUT } from '../../../model/layout';
 import { FUSELAGE, GEAR } from '../../constants';
 import { FINISHES } from '../../finishes';
@@ -8,7 +9,6 @@ import type { Vec3 } from '../../geometry/airfoilSurface';
 import { loftPatch, sectionCurve, sectionPoint } from '../../geometry/loft';
 import { hubGeometry, rod, tyreGeometry } from '../../geometry/rods';
 import type { TyreShape } from '../../geometry/rods';
-import { partMesh } from '../context';
 import type { PartContext } from '../context';
 
 type Side = 1 | -1;
@@ -35,8 +35,8 @@ function wheel(context: PartContext, shape: TyreShape, at: Vec3): Group {
   const group = new Group();
   group.position.set(...at);
   group.add(
-    partMesh(context, tyreGeometry(shape), 'landingGear', FINISHES.tyre),
-    partMesh(context, hubGeometry(shape), 'landingGear', FINISHES.hub),
+    finishMesh(context, tyreGeometry(shape), 'landingGear', FINISHES.tyre),
+    finishMesh(context, hubGeometry(shape), 'landingGear', FINISHES.hub),
   );
   return group;
 }
@@ -51,13 +51,18 @@ function strut(
   const group = new Group();
   const knee: Vec3 = [axle[0] * oleoShare, axle[1] * oleoShare, axle[2] * oleoShare];
   group.add(
-    partMesh(
+    finishMesh(
       context,
       rod([0, 0, 0], knee, oleoRadius, STRUT_SEGMENTS),
       'landingGear',
       FINISHES.strut,
     ),
-    partMesh(context, rod(knee, axle, strutRadius, STRUT_SEGMENTS), 'landingGear', FINISHES.chrome),
+    finishMesh(
+      context,
+      rod(knee, axle, strutRadius, STRUT_SEGMENTS),
+      'landingGear',
+      FINISHES.chrome,
+    ),
   );
   return group;
 }
@@ -151,11 +156,11 @@ export class GearPart {
       hinge.position.set(...hingeAt);
       const door = this.patch(doors.x, angles, GEAR.doorInflate);
       door.translate(-hingeAt[0], -hingeAt[1], -hingeAt[2]);
-      hinge.add(partMesh(context, door, 'landingGear', FINISHES.door));
+      hinge.add(finishMesh(context, door, 'landingGear', FINISHES.door));
       this.doors.push({ hinge, swing: -side * GEAR.doorSwing });
       this.object.add(hinge);
       this.wells.add(
-        partMesh(
+        finishMesh(
           context,
           this.patch(doors.x, angles, GEAR.wellInflate),
           'landingGear',

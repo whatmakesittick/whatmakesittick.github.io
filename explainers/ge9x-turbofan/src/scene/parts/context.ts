@@ -1,8 +1,9 @@
-import { Group, Mesh } from 'three';
+import { Mesh } from 'three';
 import type { BufferGeometry, Material, MeshStandardMaterial, Object3D } from 'three';
-import type { MaterialFinish, MaterialLibrary } from '@core/scene/materials';
+import type { MaterialFinish, PartGroup } from '@core/scene/materials';
 import { STRUCTURE_GROUP, UNDIMMED_GROUP } from '@core/scene/materials';
-import type { ResourceTracker } from '@core/scene/resources';
+import type { MeshContext } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { SceneTextures } from '@core/scene/textures';
 import type { PartId } from '../../ids';
 import type { CutDepth, CutUniforms } from './cut';
@@ -11,26 +12,17 @@ import type { GlowScale, HeatUniforms } from './heat';
 import { createGlowScale } from './heat';
 import type { TimeUniform } from './effects';
 
-export type EmphasisGroup = PartId | typeof STRUCTURE_GROUP | typeof UNDIMMED_GROUP;
+export type EmphasisGroup = PartGroup<PartId>;
 
 export { STRUCTURE_GROUP, UNDIMMED_GROUP };
 
-export interface PartContext {
-  readonly materials: MaterialLibrary;
-  readonly tracker: ResourceTracker;
+export interface PartContext extends MeshContext<EmphasisGroup> {
   readonly textures: SceneTextures;
   readonly labels: Map<PartId, Object3D>;
   readonly cut: CutUniforms;
   readonly heat: HeatUniforms;
   readonly time: TimeUniform;
   readonly glow: Map<EmphasisGroup, GlowScale>;
-}
-
-export function namedGroup(name: string, parent?: Object3D): Group {
-  const group = new Group();
-  group.name = name;
-  parent?.add(group);
-  return group;
 }
 
 export function polar(
@@ -96,13 +88,4 @@ export function mesh(
   created.name = parent.name;
   parent.add(created);
   return created;
-}
-
-export function registered<M extends Material>(
-  context: PartContext,
-  group: EmphasisGroup,
-  shader: M,
-): M {
-  context.materials.register(group, context.tracker.track(shader));
-  return shader;
 }

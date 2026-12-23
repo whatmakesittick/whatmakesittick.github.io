@@ -1,13 +1,14 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { t } from '@core/i18n';
 import { mountActions } from '@core/ui/actions';
+import { readout, isFilled } from '@core/ui/page.testkit';
 import type { MomentId } from '../ids';
 import { MOMENTS, distanceAt, toTonnes } from '../model';
 import { createTunnelStore, liveReading } from '../state';
 import type { TunnelStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
 import { formatLength, formatTonnes } from './format';
-import { TEST_LOCALE, CHAPTER_MARKUP, initTestLocale, isFilled } from './testing';
+import { TEST_LOCALE, CHAPTER_MARKUP, initTestLocale } from './testing';
 import { mountTunnelUi } from '.';
 
 const { readouts } = TEST_LOCALE;
@@ -46,10 +47,6 @@ const BREAKTHROUGH_MOMENTS: readonly MomentId[] = [
 const PUSH_PHASE = 4;
 const BUILD_PHASE = 45;
 const CLIMB_PHASE = 80;
-
-function readout(id: string): string | null | undefined {
-  return document.querySelector(`[data-readout="${id}"]`)?.textContent;
-}
 
 function chips(action: string, value?: string): HTMLElement[] {
   const valued = value ? `[data-value="${value}"]` : '';

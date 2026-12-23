@@ -1,5 +1,6 @@
 import { CatmullRomCurve3, Color, Group, Quaternion, SphereGeometry, Vector3 } from 'three';
 import type { Mesh, MeshStandardMaterial } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import type { PartId } from '../../../ids';
 import {
   AV_NODE,
@@ -19,7 +20,6 @@ import { mergeParts } from '../../geometry/merge';
 import { addMorphTargets } from '../../geometry/morph';
 import { hugSurface } from '../../geometry/surfacePath';
 import { taperedTube } from '../../geometry/taperedTube';
-import { partMesh } from '../context';
 import type { PartContext } from '../context';
 
 const Y_AXIS = new Vector3(0, 1, 0);
@@ -153,7 +153,7 @@ export class ConductionPart {
     geometry: ReturnType<typeof taperedTube>,
     group: PartId,
   ): Mesh {
-    const mesh = partMesh(context, geometry, group, FINISHES.node);
+    const mesh = finishMesh(context, geometry, group, FINISHES.node);
     this.object.add(mesh);
     return mesh;
   }

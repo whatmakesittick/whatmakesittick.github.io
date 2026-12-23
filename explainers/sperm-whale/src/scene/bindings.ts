@@ -1,6 +1,6 @@
+import { DoubleBuffer } from '@core/scene/doubleBuffer';
 import { bindPresets } from '@core/scene/presetBinder';
 import type { LabelPolicy, PresetTargets } from '@core/scene/presetBinder';
-import type { AssemblyState } from '../ids';
 import { PRESETS, assemblyStateOf } from '../state';
 import type { Preset, WhaleStore, WhaleStoreState } from '../state';
 import type { WhaleController } from './controller';
@@ -10,26 +10,12 @@ export interface SceneTargets extends PresetTargets {
   labelVisibility: LabelPolicy;
 }
 
-export class DoubleBufferedAssemblyState {
-  private heldByAssembly: AssemblyState;
-  private free: AssemblyState;
-
-  constructor(source: WhaleStoreState) {
-    this.heldByAssembly = assemblyStateOf(source);
-    this.free = assemblyStateOf(source);
-  }
-
-  handOver(state: WhaleStoreState): AssemblyState {
-    const next = Object.assign(this.free, assemblyStateOf(state));
-    this.free = this.heldByAssembly;
-    this.heldByAssembly = next;
-    return next;
-  }
-}
-
 export async function bindStore(store: WhaleStore, targets: SceneTargets): Promise<() => void> {
   const { whale, labelVisibility } = targets;
-  const assemblyState = new DoubleBufferedAssemblyState(store.getState());
+  const assemblyState = new DoubleBuffer(
+    () => assemblyStateOf(store.getState()),
+    (free, state: WhaleStoreState) => Object.assign(free, assemblyStateOf(state)),
+  );
   const push = (state: WhaleStoreState) => whale.setState(assemblyState.handOver(state));
   await whale.build(assemblyState.handOver(store.getState()));
   push(store.getState());

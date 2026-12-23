@@ -1,7 +1,7 @@
 import { BoxGeometry, CylinderGeometry, Matrix4 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import { SIDE_SIGNS } from '../../../model';
-import { finishMesh } from '../context';
 import type { PartContext } from '../context';
 import { merged } from '../inset/strokes';
 import { WHEEL_RAIL } from './constants';

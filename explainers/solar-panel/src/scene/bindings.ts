@@ -1,3 +1,4 @@
+import { DoubleBuffer } from '@core/scene/doubleBuffer';
 import { bindPresets } from '@core/scene/presetBinder';
 import type { LabelPolicy, PresetTargets } from '@core/scene/presetBinder';
 import type { AssemblyState } from '../ids';
@@ -60,18 +61,6 @@ function copyInto(target: AssemblyState, state: SolarPanelState): AssemblyState 
   return target;
 }
 
-class DoubleBufferedAssemblyState {
-  private heldByAssembly = blankState();
-  private free = blankState();
-
-  handOver(state: SolarPanelState): AssemblyState {
-    const next = copyInto(this.free, state);
-    this.free = this.heldByAssembly;
-    this.heldByAssembly = next;
-    return next;
-  }
-}
-
 function highlightOf(preset: Preset, state: SolarPanelState): readonly string[] {
   const highlight = presetHighlight(preset, state.layer);
   return highlight.includes('panel') ? [...highlight, ...HERO_PANEL_PARTS] : highlight;
@@ -89,7 +78,7 @@ function highlightSelectedLayer(store: SolarPanelStore, targets: SceneTargets): 
 
 export function bindStore(store: SolarPanelStore, targets: SceneTargets): () => void {
   const { solarPanel, labelVisibility } = targets;
-  const assemblyState = new DoubleBufferedAssemblyState();
+  const assemblyState = new DoubleBuffer(blankState, copyInto);
   const push = (state: SolarPanelState) => solarPanel.setState(assemblyState.handOver(state));
   solarPanel.build(assemblyState.handOver(store.getState()));
   const unsubscribers = [

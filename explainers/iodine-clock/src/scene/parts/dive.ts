@@ -2,9 +2,9 @@ import { BufferAttribute, BufferGeometry, Color, Mesh, ShaderMaterial, Vector3 }
 import type { Object3D } from 'three';
 import { lerp, smoothstep } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import type { ScaleId } from '../../ids';
 import { CROSSFADE, VEIL } from '../constants';
-import { registeredMaterial } from './context';
 import type { PartContext } from './context';
 import { RENDER_ORDER } from './beaker/glassware';
 
@@ -98,7 +98,7 @@ export class DiveVeil {
   private readonly deep = new Color(VEIL.deep);
 
   constructor(context: PartContext, parent: Object3D) {
-    this.shader = registeredMaterial(
+    this.shader = registered(
       context,
       UNDIMMED_GROUP,
       new ShaderMaterial({

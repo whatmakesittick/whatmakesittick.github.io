@@ -1,9 +1,10 @@
 import { Matrix4 } from 'three';
 import type { BufferGeometry, Mesh, Group } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
+import { meshOf } from '@core/scene/meshes';
 import type { ArmsReading } from '../../../ids';
 import { ARMS, CARRIAGE, armAngle } from '../../../model/layout';
-import { meshOf, merged, namedGroup } from '../context';
+import { merged, namedGroup } from '../context';
 import type { MaterialGroup, PartContext } from '../context';
 import { FINISH, paint } from './finishes';
 import { Members, tinted, unitBox, unitTube } from './members';

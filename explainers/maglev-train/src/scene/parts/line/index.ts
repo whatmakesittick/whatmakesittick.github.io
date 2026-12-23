@@ -1,4 +1,5 @@
 import type { Object3D } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
 import {
   ARM_ANCHOR,
@@ -12,7 +13,7 @@ import {
   STATOR_BOTTOM,
   TRAIN,
 } from '../../../model';
-import { label, namedGroup } from '../context';
+import { label } from '../context';
 import type { PartContext, Section } from '../context';
 import { concreteFinish } from './concreteLook';
 import { LINE_FINISHES, TRAY } from './constants';

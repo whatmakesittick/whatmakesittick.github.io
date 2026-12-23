@@ -9,11 +9,11 @@ import {
 import type { BufferGeometry, Material, Mesh } from 'three';
 import { smoothstep } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { finishMesh, meshOf, registered } from '@core/scene/meshes';
 import { SEABED_Y } from '../../../model/scale';
 import { BLOCK, HULL, RENDER_ORDER, SEA } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { merge } from '../../geometry/merge';
-import { finishMesh, registeredMesh } from '../context';
 import type { PartContext } from '../context';
 import { CORNERS } from '../rig/hull';
 
@@ -235,7 +235,7 @@ export class SeaPart {
       transparent: true,
       depthWrite: false,
     });
-    const foam = registeredMesh(context, foamGeometry(), UNDIMMED_GROUP, material);
+    const foam = meshOf(context, foamGeometry(), registered(context, UNDIMMED_GROUP, material));
     foam.renderOrder = RENDER_ORDER.sea;
     return foam;
   }

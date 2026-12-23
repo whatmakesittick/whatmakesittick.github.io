@@ -1,5 +1,5 @@
 import type { Group } from 'three';
-import { namedGroup } from '../../context';
+import { namedGroup } from '@core/scene/parts';
 import type { PartContext } from '../../context';
 import { LAYER, flatMesh } from './flat';
 import { INK } from './ink';

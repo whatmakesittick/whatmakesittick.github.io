@@ -10,6 +10,7 @@ import {
   SRGBColorSpace,
 } from 'three';
 import type { BufferGeometry, MeshStandardMaterial } from 'three';
+import { seededRandom } from '@core/random';
 import type { Steps } from '@core/scene/pacing';
 import { materialOf } from '../context';
 import type { PartContext } from '../context';
@@ -19,7 +20,7 @@ import { VMR_SITE } from './geography';
 import { merge, post, slab, stairFlight } from './kit';
 import type { Point3 } from './kit';
 import { finish, glowPoints, litGlass, rounded } from './props';
-import { seeded, pick } from './random';
+import { pick } from './random';
 import { lightStuds, padLights } from './vdx';
 import type { Site } from './vdx';
 
@@ -224,7 +225,7 @@ function plaza(context: PartContext): Mesh {
 }
 
 function cars(context: PartContext): Mesh[] {
-  const random = seeded(11);
+  const random = seededRandom(11);
   const byColor = new Map<string, BufferGeometry[]>();
   for (let row = 0; row < CARS.rows; row += 1) {
     for (let i = 0; i < CARS.perRow; i += 1) {

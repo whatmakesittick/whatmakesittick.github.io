@@ -1,6 +1,6 @@
 import { FULL_TURN, lerp } from '@core/math';
+import type { Random } from '@core/random';
 import { between, signed } from '../world/noise';
-import type { Random } from '../world/noise';
 import { DOWNWASH } from './constants';
 import type { KindSpec } from './constants';
 

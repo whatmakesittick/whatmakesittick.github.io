@@ -90,8 +90,8 @@ export interface Choice<S extends Playback = Playback> {
   apply(state: S, value: string): void;
 }
 
-export interface ViewToggle {
-  view: string;
+export interface ViewToggle<View extends string = string> {
+  view: View;
   shortcut: string;
   nameKey: string;
   shortKey: string;
@@ -145,6 +145,16 @@ export interface Explainer<S extends Playback = Playback> {
 
 export function isLooping(timeline: Pick<Timeline, 'loop'>): boolean {
   return timeline.loop ?? true;
+}
+
+export function partInfo<Id extends string>(
+  ids: readonly Id[],
+  leftParts: Iterable<Id>,
+): Record<Id, PartInfo> {
+  const left = new Set(leftParts);
+  return Object.fromEntries(
+    ids.map((id) => [id, { labelKey: `parts.${id}`, side: left.has(id) ? 'left' : 'right' }]),
+  ) as Record<Id, PartInfo>;
 }
 
 export function defineExplainer<S extends Playback>(explainer: Explainer<S>): Explainer<S> {

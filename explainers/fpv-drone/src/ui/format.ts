@@ -1,12 +1,10 @@
 import { formatFixed, formatNumber, formatSignificant } from '@core/format';
 import { t } from '@core/i18n';
-import { PHASE_IDS } from '../ids';
 import type {
   BatteryReading,
   FlightModeId,
   MotorShares,
   MoveId,
-  PhaseId,
   SpeedsterId,
   VideoId,
 } from '../ids';
@@ -31,17 +29,6 @@ const CLOCK_DIGITS = 2;
 const CLOCK_PAD = '0';
 const CLOCK_SEPARATOR = ':';
 const MINUS_SIGN = '−';
-
-function phaseKeys(group: string): Readonly<Record<PhaseId, string>> {
-  return Object.fromEntries(PHASE_IDS.map((id) => [id, `timeline.${group}.${id}`])) as Record<
-    PhaseId,
-    string
-  >;
-}
-
-export const PHASE_KEYS = phaseKeys('phase');
-export const JUMP_KEYS = phaseKeys('jump');
-const DURING_KEYS = phaseKeys('during');
 
 function whole(value: number): string {
   return formatFixed(value, WHOLE);
@@ -73,7 +60,7 @@ export function formatPhase(seconds: number): string {
 export function describePhase(seconds: number): string {
   return t('timeline.value', {
     time: formatPhase(seconds),
-    phase: t(DURING_KEYS[phaseAt(seconds)]),
+    phase: t(`timeline.during.${phaseAt(seconds)}`),
   });
 }
 

@@ -1,3 +1,4 @@
+import { DoubleBuffer } from '@core/scene/doubleBuffer';
 import { bindPresets } from '@core/scene/presetBinder';
 import type { LabelPolicy, PresetTargets } from '@core/scene/presetBinder';
 import type { AssemblyState } from '../ids';
@@ -32,21 +33,9 @@ function copyInto(target: AssemblyState, state: OilRigState): AssemblyState {
   return target;
 }
 
-class DoubleBufferedAssemblyState {
-  private heldByAssembly = blankState();
-  private free = blankState();
-
-  handOver(state: OilRigState): AssemblyState {
-    const next = copyInto(this.free, state);
-    this.free = this.heldByAssembly;
-    this.heldByAssembly = next;
-    return next;
-  }
-}
-
 export async function bindStore(store: OilRigStore, targets: SceneTargets): Promise<() => void> {
   const { oilRig, labelVisibility } = targets;
-  const assemblyState = new DoubleBufferedAssemblyState();
+  const assemblyState = new DoubleBuffer(blankState, copyInto);
   const push = (state: OilRigState) => oilRig.setState(assemblyState.handOver(state));
   await oilRig.build(assemblyState.handOver(store.getState()));
   push(store.getState());

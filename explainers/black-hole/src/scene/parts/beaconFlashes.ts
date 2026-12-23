@@ -1,12 +1,12 @@
 import { AdditiveBlending, Color, Vector3 } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import { THEME } from '../../theme';
 import { BEACON } from '../constants';
 import { probePosition } from '../layout';
 import { radiusAtTau } from '../../model';
 import { arrivalFade, pulseTint, pulsesInFlight } from './beaconPulses';
-import { registered } from './context';
 import type { PartContext } from './context';
 
 const PULSE_RENDER_ORDER = 4;

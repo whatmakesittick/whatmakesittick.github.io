@@ -1,8 +1,9 @@
 import { InstancedMesh, Matrix4 } from 'three';
+import { wrapInto } from '@core/math';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import type { AssemblyState } from '../../../ids';
 import { BAY_TONES } from '../../../theme';
-import { registeredMaterial } from '../context';
 import type { Frame, PartContext } from '../context';
 import type { Batch } from '../fab/batch';
 import { span } from '../fab/shapes';
@@ -25,7 +26,7 @@ const PARTS: readonly BakedBox[] = [
 export function carrierX(index: number, travel: number): number {
   const length = CARRIER.to - CARRIER.from;
   const offset = ((index + CARRIER.phase) * length) / CARRIER.count + travel;
-  return CARRIER.from + (((offset % length) + length) % length);
+  return CARRIER.from + wrapInto(offset, length);
 }
 
 export function addRail(batch: Batch): void {
@@ -52,7 +53,7 @@ export class Transport {
   private travel = 0;
 
   constructor(context: PartContext) {
-    const material = registeredMaterial(context, STRUCTURE_GROUP, bakedMaterial());
+    const material = registered(context, STRUCTURE_GROUP, bakedMaterial());
     this.object = context.tracker.track(
       new InstancedMesh(
         context.tracker.track(bakedBoxes(PARTS, 'Carrier parts')),

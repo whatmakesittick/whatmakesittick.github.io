@@ -1,6 +1,7 @@
 import { CylinderGeometry, Group } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { box } from '@core/scene/geometry/box';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { STATION } from '../../../model/layout';
 import { STATION_SET } from '../../constants';
@@ -9,7 +10,7 @@ import { hash2 } from '../../geometry/noise';
 import { pillowGeometry } from '../../geometry/pillow';
 import { rod } from '../../geometry/rods';
 import type { Vec3 } from '../../geometry/rods';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 type Triple = readonly [number, number, number];
@@ -178,14 +179,14 @@ export function createStation(context: PartContext): StationPart {
   const tripod = tripodGeometry();
   const hardCase = hardCaseGeometry();
   object.add(
-    partMesh(context, dugout.logs, 'groundStation', WORLD_FINISHES.log),
-    partMesh(context, dugout.bags, 'groundStation', WORLD_FINISHES.sandbag),
-    partMesh(context, tripod.legs, 'groundStation', WORLD_FINISHES.tripod),
-    partMesh(context, tripod.patch, 'groundStation', WORLD_FINISHES.patch),
-    partMesh(context, hardCase.shell, 'groundStation', WORLD_FINISHES.hardCase),
-    partMesh(context, hardCase.goggles, 'groundStation', WORLD_FINISHES.goggles),
-    partMesh(context, hardCase.lenses, 'groundStation', WORLD_FINISHES.gogglesLens),
-    partMesh(context, hardCase.radio, 'groundStation', WORLD_FINISHES.radio),
+    finishMesh(context, dugout.logs, 'groundStation', WORLD_FINISHES.log),
+    finishMesh(context, dugout.bags, 'groundStation', WORLD_FINISHES.sandbag),
+    finishMesh(context, tripod.legs, 'groundStation', WORLD_FINISHES.tripod),
+    finishMesh(context, tripod.patch, 'groundStation', WORLD_FINISHES.patch),
+    finishMesh(context, hardCase.shell, 'groundStation', WORLD_FINISHES.hardCase),
+    finishMesh(context, hardCase.goggles, 'groundStation', WORLD_FINISHES.goggles),
+    finishMesh(context, hardCase.lenses, 'groundStation', WORLD_FINISHES.gogglesLens),
+    finishMesh(context, hardCase.radio, 'groundStation', WORLD_FINISHES.radio),
   );
   const { tripod: tripodSpec, hardCase: caseSpec, labelLift } = STATION_SET;
   const patchTop = tripodSpec.apex + tripodSpec.mast.height;

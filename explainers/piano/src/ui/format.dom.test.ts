@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { fill } from '@core/ui/page.testkit';
 import {
   HUNDREDTHS,
   TENTHS,
@@ -15,7 +16,7 @@ import {
   tenths,
   whole,
 } from './format';
-import { TEST_LOCALE, fill, initTestLocale } from './testing';
+import { TEST_LOCALE, initTestLocale } from './testing';
 
 const { units } = TEST_LOCALE;
 

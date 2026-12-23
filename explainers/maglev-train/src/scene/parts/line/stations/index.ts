@@ -1,10 +1,12 @@
 import type { BufferGeometry, Group } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import { STATIONS, STATION_IDS, VIEW_AHEAD_M, VIEW_BEHIND_M } from '../../../../model';
 import type { StationId } from '../../../../model';
 import { FINISHES } from '../../../finishes';
 import { lineX } from '../../../pose';
-import { finishMesh, label, namedGroup } from '../../context';
+import { label } from '../../context';
 import type { PartContext } from '../../context';
 import { mergeParts } from '../geometry';
 import { overlaps } from '../slots';

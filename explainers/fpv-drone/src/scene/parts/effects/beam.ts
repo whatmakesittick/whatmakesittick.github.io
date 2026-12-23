@@ -11,8 +11,8 @@ import {
   Vector3,
   Vector4,
 } from 'three';
+import { registered } from '@core/scene/meshes';
 import type { BeamLook } from '../../constants';
-import { registered } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 
 const VERTEX = /* glsl */ `

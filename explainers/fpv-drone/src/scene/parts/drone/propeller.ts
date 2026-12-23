@@ -8,6 +8,7 @@ import {
 } from 'three';
 import type { BufferGeometry } from 'three';
 import { FULL_TURN, smoothstep } from '@core/math';
+import { finishMesh, registered } from '@core/scene/meshes';
 import { MOTOR_PART_IDS } from '../../../ids';
 import type { MotorPartId, SpinDirection } from '../../../ids';
 import { MOTOR_POSITIONS, MOTOR_SPIN } from '../../../model/layout';
@@ -15,7 +16,7 @@ import { PROP } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { bladeGeometry, spinSign } from '../../geometry/blade';
 import { discTexture } from '../../geometry/surfaceMaps';
-import { mergeParts, partMesh, registered } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import { motorLevels } from './motor';
 
@@ -58,8 +59,8 @@ export class PropellerPart {
     this.object.position.set(x, levels.bell + PROP.lift + PROP.hub.height / 2, z);
     this.spinner.name = propName(id);
     this.spinner.add(
-      partMesh(context, bladesGeometry(direction), 'propellers', FINISHES.prop),
-      partMesh(context, hubGeometry(), 'propellers', FINISHES.propHub),
+      finishMesh(context, bladesGeometry(direction), 'propellers', FINISHES.prop),
+      finishMesh(context, hubGeometry(), 'propellers', FINISHES.propHub),
     );
     this.discMaterial = registered(
       context,

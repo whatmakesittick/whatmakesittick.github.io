@@ -1,12 +1,12 @@
 import { Color, Vector3 } from 'three';
 import { clamp, lerp } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { AssemblyState } from '../../../ids';
 import { IMPELLER, JET } from '../../../model/layout';
 import { knotsToMs } from '../../../model/scale';
 import { JET_STREAM } from '../../constants';
 import type { Vec3 } from '../../geometry/surface';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 
 interface Segment {

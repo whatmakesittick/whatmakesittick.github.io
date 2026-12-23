@@ -1,3 +1,5 @@
+import { wrapInto } from '@core/math';
+
 export const SLICE_SECONDS = 0.3;
 export const SLICE_COUNT = 4;
 export const SLICE_ROTATION: readonly number[] = [0, 1, 2, 3, 2, 1];
@@ -21,7 +23,7 @@ export function soundUrl(file: SoundFile, base = import.meta.env.BASE_URL): stri
 
 export function sliceAt(position: number): number {
   const length = SLICE_ROTATION.length;
-  return SLICE_ROTATION[((position % length) + length) % length];
+  return SLICE_ROTATION[wrapInto(position, length)];
 }
 
 export function sliceOffsetS(slice: number): number {

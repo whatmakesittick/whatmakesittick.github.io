@@ -5,6 +5,7 @@ import {
   RepeatWrapping,
   Vector3,
 } from 'three';
+import { wrapInto } from '@core/math';
 
 const SIZE = 64;
 const TOWS = 8;
@@ -23,7 +24,7 @@ function fraction(value: number): number {
 export function weaveHeight(u: number, v: number): number {
   const column = Math.floor(u * TOWS);
   const row = Math.floor(v * TOWS);
-  const over = (((column + row) % TWILL_PERIOD) + TWILL_PERIOD) % TWILL_PERIOD < TWILL_OVER;
+  const over = wrapInto(column + row, TWILL_PERIOD) < TWILL_OVER;
   const across = over ? fraction(v * TOWS) : fraction(u * TOWS);
   return Math.sin(across * Math.PI) * (over ? 1 : 0.85);
 }

@@ -1,13 +1,14 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { t } from '@core/i18n';
 import { mountActions } from '@core/ui/actions';
+import { readout, click, isFilled } from '@core/ui/page.testkit';
 import type { MomentId, PhaseId } from '../ids';
 import { MOMENTS, phaseAt } from '../model';
 import { createStarshipCatchStore, liveReading } from '../state';
 import type { StarshipCatchStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
 import { fallBraking } from './mountChapters';
-import { CHAPTER_MARKUP, initTestLocale, isFilled } from './testing';
+import { CHAPTER_MARKUP, initTestLocale } from './testing';
 import { mountStarshipCatchUi } from '.';
 
 const READOUT_IDS = [
@@ -45,14 +46,6 @@ const MOMENT_SCENES: Readonly<Partial<Record<MomentId, MomentScene>>> = {
 function momentChips(value?: string): HTMLElement[] {
   const valued = value ? `[data-value="${value}"]` : '';
   return [...document.querySelectorAll<HTMLElement>(`[data-action="moment"]${valued}`)];
-}
-
-function readout(id: string): string | null | undefined {
-  return document.querySelector(`[data-readout="${id}"]`)?.textContent;
-}
-
-function click(action: string, value: string): void {
-  document.querySelector<HTMLElement>(`[data-action="${action}"][data-value="${value}"]`)?.click();
 }
 
 describe('starship catch chapter widgets', () => {

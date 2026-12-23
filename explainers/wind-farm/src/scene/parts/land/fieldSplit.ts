@@ -1,11 +1,11 @@
 import { smoothstep } from '@core/math';
+import type { Random } from '@core/random';
 import { FIELD_KINDS } from './fieldConstants';
 import { wavelengthNoise } from './noise';
 import type { FieldPlan, Run } from './fieldPlan';
 import { centroid, cutPolygon, extents } from './polygon';
 import type { Cut, Polygon } from './polygon';
 import { between } from './random';
-import type { Random } from './random';
 
 export interface Parcel {
   readonly corners: Polygon;

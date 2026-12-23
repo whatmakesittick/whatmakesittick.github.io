@@ -1,9 +1,11 @@
 import { CatmullRomCurve3, CylinderGeometry, Mesh, TubeGeometry, Vector3 } from 'three';
 import type { ShaderMaterial } from 'three';
+import { finishMesh, registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { SpacingD } from '../../../ids';
 import { shearProfileAt, terrainHeight } from '../../../model/layout';
 import { FINISHES } from '../../finishes';
-import { finishMesh, label, namedGroup, partMesh, registeredMaterial } from '../context';
+import { label, partMesh } from '../context';
 import type { PartContext } from '../context';
 import { arrowGeometry } from './arrowGeometry';
 import { advanceArrows, arrowMaterial } from './arrowMaterial';
@@ -35,7 +37,7 @@ export class ShearProfilePart {
 
   constructor(context: PartContext) {
     const arrows = shearArrows(SHEAR_ARROWS.longest);
-    this.material = registeredMaterial(context, 'shearProfile', arrowMaterial(SHEAR_ARROWS));
+    this.material = registered(context, 'shearProfile', arrowMaterial(SHEAR_ARROWS));
     const specs = arrows.map(({ height, length, rate }) => ({
       tail: [0, height, 0] as const,
       length,

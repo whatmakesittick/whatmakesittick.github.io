@@ -2,9 +2,11 @@ import { Color, Mesh, MeshBasicMaterial, PlaneGeometry, ShaderMaterial, Vector3 
 import type { Material, Object3D } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { box } from '@core/scene/geometry/box';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import { THEME } from '../../../theme';
 import { BENCH } from '../../constants';
-import { addMesh, addShaded, namedGroup, registeredMaterial } from '../context';
+import { addMesh, addShaded } from '../context';
 import type { PartContext } from '../context';
 import { OPAQUE_FRAGMENT, WORLD_POSITION_VERTEX, patchMaterial } from '../patches';
 
@@ -110,7 +112,7 @@ export function contactShadow(
   depth: number,
   opacity: number,
 ): Mesh {
-  const shade = registeredMaterial(
+  const shade = registered(
     context,
     UNDIMMED_GROUP,
     new MeshBasicMaterial({

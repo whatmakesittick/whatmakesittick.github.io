@@ -1,16 +1,11 @@
 import { initI18n } from '@core/i18n';
+import { chapter } from '@core/ui/page.testkit';
 import en from '../../locales/en.json';
 
 const TEST_LOCALE = en;
 
 export function initTestLocale(): Promise<void> {
   return initI18n({ en: () => Promise.resolve(TEST_LOCALE) });
-}
-
-const PLACEHOLDER = /\{\{|\}\}/;
-
-export function isFilled(text: string | null | undefined): boolean {
-  return Boolean(text?.trim()) && !PLACEHOLDER.test(text ?? '');
 }
 
 function chips(action: string, values: readonly string[]): string {
@@ -21,10 +16,6 @@ function chips(action: string, values: readonly string[]): string {
 
 function readouts(ids: readonly string[]): string {
   return ids.map((id) => `<dd data-readout="${id}"></dd>`).join('');
-}
-
-function chapter(preset: string, content: readonly string[]): string {
-  return `<section class="chapter" data-preset="${preset}">${content.join('')}</section>`;
 }
 
 const TWIST_WIDGET = `<div class="range-widget">

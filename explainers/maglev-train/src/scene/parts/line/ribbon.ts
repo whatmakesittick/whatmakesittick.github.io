@@ -9,9 +9,9 @@ import {
   UniformsUtils,
 } from 'three';
 import type { IUniform } from 'three';
+import { registered } from '@core/scene/meshes';
 import type { Extent } from '@core/scene/regions';
 import { SIDE_SIGNS } from '../../../model';
-import { registeredMaterial } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 import type { CutUniform } from './cut';
 import { OVERLAY_RENDER_ORDER } from './effectConstants';
@@ -80,7 +80,7 @@ export function ribbonMesh(context: PartContext, spec: RibbonSpec): Mesh {
   });
   Object.assign(material, { color: tint });
   const geometry = context.tracker.track(ribbonGeometry(spec.lane, spec.span));
-  const mesh = new Mesh(geometry, registeredMaterial(context, spec.group, material));
+  const mesh = new Mesh(geometry, registered(context, spec.group, material));
   mesh.name = spec.group;
   mesh.frustumCulled = false;
   mesh.renderOrder = OVERLAY_RENDER_ORDER;

@@ -1,6 +1,7 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { initI18n } from '@core/i18n';
 import { mountActions } from '@core/ui/actions';
+import { readout, click, pressed, slide, fill } from '@core/ui/page.testkit';
 import { TEXT_REFRESH_INTERVAL_MS } from '@core/ui/throttle';
 import chapters from '../../chapters.html?raw';
 import en from '../../locales/en.json';
@@ -8,34 +9,12 @@ import { EXIT_MS, MOMENTS, REAR_MS, msAt, unitsAt } from '../model';
 import { createRifleStore } from '../state';
 import type { RifleStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
-import { fill } from './testing';
 import { mountRifleUi } from '.';
 
 const { units } = en;
 
-function readout(id: string): string | null | undefined {
-  return document.querySelector(`[data-readout="${id}"]`)?.textContent;
-}
-
-function click(action: string, value: string): void {
-  document.querySelector<HTMLElement>(`[data-action="${action}"][data-value="${value}"]`)?.click();
-}
-
-function pressed(action: string, value: string): string | null | undefined {
-  return document
-    .querySelector(`[data-action="${action}"][data-value="${value}"]`)
-    ?.getAttribute('aria-pressed');
-}
-
 function nextRefresh(): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, TEXT_REFRESH_INTERVAL_MS + 1));
-}
-
-function slide(control: string, value: number): void {
-  const input = document.querySelector<HTMLInputElement>(`[data-control="${control}"]`);
-  if (!input) throw new Error(`No control ${control}`);
-  input.value = String(value);
-  input.dispatchEvent(new Event('input'));
 }
 
 function output(control: string): string | null | undefined {

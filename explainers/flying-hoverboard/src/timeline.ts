@@ -1,6 +1,7 @@
-import type { Phase, Timeline } from '@core/explainer';
+import type { Timeline } from '@core/explainer';
 import { formatFixed, formatNumber } from '@core/format';
 import { t } from '@core/i18n';
+import { createPhases } from '@core/ui/phases';
 import { PHASE_IDS } from './ids';
 import { CYCLE_SECONDS, PHASE_RANGES, SPEED_RANGE, phaseAt, rate } from './model';
 import { THEME } from './theme';
@@ -33,14 +34,7 @@ export function describeSpeed(speed: number): string {
   return t('timeline.speedDescribe', { factor: formatNumber(speed) });
 }
 
-const PHASES: readonly Phase[] = PHASE_IDS.map((id) => ({
-  id,
-  start: PHASE_RANGES[id].start,
-  end: PHASE_RANGES[id].end,
-  labelKey: `timeline.phase.${id}`,
-  jumpLabelKey: `timeline.jump.${id}`,
-  tone: THEME[id],
-}));
+const PHASES = createPhases(PHASE_IDS, PHASE_RANGES, THEME);
 
 export const HOVERBOARD_TIMELINE: Timeline = {
   cycle: CYCLE_SECONDS,

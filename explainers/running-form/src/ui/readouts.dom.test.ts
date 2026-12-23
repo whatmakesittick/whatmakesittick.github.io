@@ -1,9 +1,10 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { fill } from '@core/ui/page.testkit';
 import { createRunStore } from '../state';
 import type { RunStoreState } from '../state';
 import { MOMENTS } from '../model';
 import { RUN_READOUTS } from './readouts';
-import { TEST_LOCALE, fill, initTestLocale } from './testing';
+import { TEST_LOCALE, initTestLocale } from './testing';
 
 const { units, gauge } = TEST_LOCALE;
 

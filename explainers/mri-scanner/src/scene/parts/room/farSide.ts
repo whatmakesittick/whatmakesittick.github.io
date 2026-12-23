@@ -2,8 +2,8 @@ import { Mesh, Vector3 } from 'three';
 import type { BufferGeometry, MeshStandardMaterial, Raycaster } from 'three';
 import { createMaterial } from '@core/scene/materials';
 import type { MaterialFinish } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import type { EmphasisGroup, PartContext } from '../context';
-import { registered } from '../context';
 
 export interface WallSide {
   readonly normal: readonly [number, number, number];

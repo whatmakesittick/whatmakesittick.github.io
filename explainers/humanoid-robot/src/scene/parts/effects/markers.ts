@@ -9,11 +9,12 @@ import {
 } from 'three';
 import type { BufferGeometry, Material } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { registered, meshOf } from '@core/scene/meshes';
 import type { AssemblyState, FitReading } from '../../../ids';
 import { SEAT_KEYS, linkagePinWorld, upperPinWorld } from '../../../model/partPath';
 import { FIT_KEYS } from '../../../model/phases';
 import { schemeColors } from '../../../theme';
-import { WORLD_GROUP, materialOf, meshOf, owned } from '../context';
+import { WORLD_GROUP, materialOf } from '../context';
 import type { MaterialGroup, PartContext } from '../context';
 import { OVERLAY, glowFinish, overlay, unitShaft } from './constants';
 import type { Effect } from './constants';
@@ -49,7 +50,7 @@ export function balanceMarkers(
 ): Effect & { readonly pressure: Object3D; readonly mass: Object3D } {
   const colors = schemeColors(context.scheme);
   const flat = (group: MaterialGroup, color: string) =>
-    owned(context, group, new MeshBasicMaterial({ color, ...OVERLAY }));
+    registered(context, group, new MeshBasicMaterial({ color, ...OVERLAY }));
   const marker = (geometry: BufferGeometry, material: Material) =>
     overlay(meshOf(context, geometry, material), MARKER_ORDER);
   const discMaterial = flat('pressurePoint', colors.centreOfPressure);
@@ -106,7 +107,7 @@ export function pinMarkers(context: PartContext): Effect {
   const geometry = new TorusGeometry(...PIN_RING).rotateY(-FLAT);
   const color = schemeColors(context.scheme).kneePush;
   const rings = [0, 1].map(() => {
-    const material = owned(context, WORLD_GROUP, new MeshBasicMaterial({ color, ...OVERLAY }));
+    const material = registered(context, WORLD_GROUP, new MeshBasicMaterial({ color, ...OVERLAY }));
     return { mesh: overlay(meshOf(context, geometry, material), MARKER_ORDER), material };
   });
   const group = new Group();

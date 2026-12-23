@@ -8,7 +8,7 @@ import {
   Vector3,
 } from 'three';
 import type { BufferGeometry, InstancedMesh, Mesh, Object3D } from 'three';
-import { FULL_TURN } from '@core/math';
+import { FULL_TURN, wrapInto } from '@core/math';
 import { anchorAt } from '@core/scene/parts';
 import type { BitId } from '../../../ids';
 import { tubularRadius } from '../../../model/scale';
@@ -220,7 +220,7 @@ export class DrillStringPart {
   }
 
   private placeJoints(bitDepth: number, offset: number, quillY: number, collarTop: number): void {
-    const phase = ((bitDepth % STAND_LENGTH_M) + STAND_LENGTH_M) % STAND_LENGTH_M;
+    const phase = wrapInto(bitDepth, STAND_LENGTH_M);
     const first = -TOP_OF_STAND + phase;
     let count = 0;
     for (let depth = first; count < MAX_JOINTS; depth += STAND_LENGTH_M) {

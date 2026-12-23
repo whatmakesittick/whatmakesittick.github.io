@@ -16,11 +16,11 @@ import {
   Vector3,
 } from 'three';
 import { toRadians } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import { NOZZLE_EXIT } from '../../../model';
 import type { PlumeShape } from '../../../model';
 import { THEME } from '../../../theme';
 import { PLUME } from '../../constants';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import { DIAMOND_FRAGMENT, DIAMOND_VERTEX, PLUME_FRAGMENT, PLUME_VERTEX } from './shaders';
 

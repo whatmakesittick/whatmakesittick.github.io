@@ -1,12 +1,13 @@
 import type { BufferGeometry, MeshStandardMaterial, Object3D } from 'three';
 import { box } from '@core/scene/geometry/box';
+import { namedGroup } from '@core/scene/parts';
 import type { PortId } from '../../../ids';
 import { CROWN_BOTTOM_Y, PORT_WINDOWS } from '../../../model';
 import { CYLINDER, DUCTS } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { mergeParts } from '../../geometry/merge';
 import { sector } from '../../geometry/sector';
-import { addPart, label, namedGroup } from '../context';
+import { addPart, label } from '../context';
 import type { PartContext } from '../context';
 import { HALF_IDS, HALVES, WINDOWS, angularRanges, intersect, openRanges } from './windows';
 import type { AngleRange, HalfId, PortWindow } from './windows';

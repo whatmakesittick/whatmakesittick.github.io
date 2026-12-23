@@ -1,14 +1,6 @@
-import type { DirectionalLight } from 'three';
-import type { Lighting } from '@core/scene/lighting';
+import { applyLights } from '@core/scene/lighting';
+import type { Lighting, LightName, LightSetting } from '@core/scene/lighting';
 import { SUN_DIR } from '../model/layout';
-
-interface LightSetting {
-  readonly color: string;
-  readonly intensity: number;
-  readonly position: readonly [number, number, number];
-}
-
-type LightName = 'key' | 'fill' | 'rim';
 
 const SUN_DISTANCE_M = 100;
 
@@ -26,23 +18,6 @@ const RUN_LIGHT: Record<LightName, LightSetting> = {
   rim: { color: '#ffd2a8', intensity: 1.4, position: [-45, 38, -80] },
 };
 
-function apply(light: DirectionalLight, setting: LightSetting): () => void {
-  const color = light.color.clone();
-  const intensity = light.intensity;
-  const position = light.position.clone();
-  light.color.set(setting.color);
-  light.intensity = setting.intensity;
-  light.position.fromArray(setting.position);
-  return () => {
-    light.color.copy(color);
-    light.intensity = intensity;
-    light.position.copy(position);
-  };
-}
-
 export function runLight(lighting: Pick<Lighting, LightName>): () => void {
-  const restorers = (Object.keys(RUN_LIGHT) as LightName[]).map((name) =>
-    apply(lighting[name], RUN_LIGHT[name]),
-  );
-  return () => restorers.forEach((restore) => restore());
+  return applyLights(lighting, RUN_LIGHT);
 }

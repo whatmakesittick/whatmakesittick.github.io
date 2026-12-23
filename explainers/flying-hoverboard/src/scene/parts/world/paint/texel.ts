@@ -1,4 +1,4 @@
-import { smoothstep } from '@core/math';
+import { smoothstep, wrapInto } from '@core/math';
 import { hash2 } from '../noise';
 
 export type Rgba = readonly [r: number, g: number, b: number, a: number];
@@ -21,10 +21,6 @@ export function ramp(value: number, from: number, to: number): number {
   return smoothstep(value, from, to);
 }
 
-function wrapCell(index: number, cells: number): number {
-  return ((index % cells) + cells) % cells;
-}
-
 export function crowns(u: number, v: number, cells: number, seed: number): number {
   const x = u * cells;
   const y = v * cells;
@@ -33,8 +29,8 @@ export function crowns(u: number, v: number, cells: number, seed: number): numbe
   let best = 0;
   for (const dy of NEIGHBOURS) {
     for (const dx of NEIGHBOURS) {
-      const i = wrapCell(column + dx, cells);
-      const j = wrapCell(row + dy, cells);
+      const i = wrapInto(column + dx, cells);
+      const j = wrapInto(row + dy, cells);
       const cx = column + dx + 0.5 + CROWN_JITTER * (hash2(i, j, seed) - 0.5);
       const cy = row + dy + 0.5 + CROWN_JITTER * (hash2(j, i, seed + 1) - 0.5);
       const radius = CROWN_RADIUS.from + CROWN_RADIUS.span * hash2(i, j, seed + 2);

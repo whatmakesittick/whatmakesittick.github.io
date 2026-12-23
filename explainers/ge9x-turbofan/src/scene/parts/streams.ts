@@ -16,13 +16,15 @@ import {
 } from 'three';
 import type { Group, Object3D, WebGLRenderer } from 'three';
 import { FULL_TURN, clamp, lerp, smoothstep, toRadians } from '@core/math';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { PartId } from '../../ids';
 import { LIP_X, SPIN_SENSE } from '../../model/scale';
 import { CUT, LOOK, STREAMS } from '../constants';
 import type { StreamTable } from '../geometry/streamPaths';
 import { radiusAtX } from '../geometry/streamPaths';
 import type { PartContext } from './context';
-import { label, namedGroup, polar, registered } from './context';
+import { label, polar } from './context';
 import { createStreakUniforms, streakMaterial } from './effects';
 import type { StreakUniforms } from './effects';
 

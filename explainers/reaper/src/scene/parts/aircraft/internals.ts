@@ -2,6 +2,7 @@ import { CylinderGeometry, Group } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { box } from '@core/scene/geometry/box';
 import { latheAlongX, sampleProfile } from '@core/scene/geometry/lathe';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { ENGINE, FUEL_TANK, WING } from '../../constants';
 import { FINISHES } from '../../finishes';
@@ -9,7 +10,7 @@ import { airfoilSurface } from '../../geometry/airfoilSurface';
 import type { LoopPoint, Station } from '../../geometry/airfoilSurface';
 import { rod } from '../../geometry/rods';
 import { chordAt, chordLineY, leadingEdgeX } from '../../geometry/wing';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 const QUARTER_TURN = Math.PI / 2;
@@ -106,13 +107,18 @@ export function buildInternals(context: PartContext, loop: readonly LoopPoint[])
   const fuel = new Group();
   const engine = new Group();
   fuel.add(
-    partMesh(context, centreTank(), 'fuelTank', FINISHES.fuel),
-    partMesh(context, wingTanks(loop), 'fuelTank', FINISHES.fuel),
+    finishMesh(context, centreTank(), 'fuelTank', FINISHES.fuel),
+    finishMesh(context, wingTanks(loop), 'fuelTank', FINISHES.fuel),
   );
   engine.add(
-    partMesh(context, mergeParts([turned(ENGINE.core), engineRings()]), 'engine', FINISHES.engine),
-    partMesh(context, turned(ENGINE.gearbox), 'engine', FINISHES.gearbox),
-    partMesh(context, mergeParts([accessories(), ducts()]), 'engine', FINISHES.strut),
+    finishMesh(
+      context,
+      mergeParts([turned(ENGINE.core), engineRings()]),
+      'engine',
+      FINISHES.engine,
+    ),
+    finishMesh(context, turned(ENGINE.gearbox), 'engine', FINISHES.gearbox),
+    finishMesh(context, mergeParts([accessories(), ducts()]), 'engine', FINISHES.strut),
   );
   object.add(fuel, engine);
   const engineMiddle = (ENGINE.core[0][0] + ENGINE.gearbox[0][0]) / 2;

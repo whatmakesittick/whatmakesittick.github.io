@@ -105,7 +105,8 @@ The explainer imports the toolkit through the `@core/*` alias, which resolves to
 `src/core/*`. Explainers carry no tooling of their own; the repository's lint,
 tests and build cover them. A helper that a second explainer needs moves to core
 instead of being copied: `@core/math` has `clamp`, `lerp`, `smoothstep`,
-`wrapAngle`, `FULL_TURN` and the degree conversions, `@core/path` has `Route`, `line`,
+`wrapInto`, `wrapAngle`, `FULL_TURN` and the degree conversions, `@core/random` has
+`seededRandom`, `@core/path` has `Route`, `line`,
 `arc`, `poseAlong` and `rampedShare` for a ground track of lines and arcs, and `@core/scene`
 has the shared scene helpers listed under "Scene toolkit". The package keeps its own
 data: dimensions, finishes, segment counts and part geometry.
@@ -330,7 +331,14 @@ profile in z and y along the x axis with `extrudeProfileAlongX`, and draws the
 outlines with `roundedRectShape`, `roundedRectHole`, `planShape` and `planHole`;
 `geometry/box.ts` makes an axis-aligned `box` from its bounds; `whenIdle` in
 `warmUp.ts` runs a task in idle time, such as an assembly's warm-up, and returns
-its cancel. The
+its cancel, and `compileHidden` next to it compiles each material of the hidden
+parts once. `applyLights` in `lighting.ts` sets the `key`, `fill` and `rim` lights
+from an explainer's own table and returns a restore function; `aimLights` does the
+same from directions and one distance. An explainer's `PartContext` extends
+`MeshContext` from `meshes.ts`: `finishMesh` makes a mesh from a finish, `meshOf`
+from a material, and `registered` registers and tracks a material the explainer
+made. `namedGroup` in `parts.ts` makes a group with a name. `DoubleBuffer` in
+`doubleBuffer.ts` gives `bindings.ts` two scene states to write in turn. The
 material library caches one material per emphasis group and finish, where a
 finish is a plain `MeshStandardMaterialParameters` object the explainer owns;
 `register` adds a material the explainer made itself, such as points, lines or a
@@ -571,6 +579,11 @@ Helpers that more than one explainer's widgets share:
 - `mountLiveReadouts(root, store, readouts)` in `src/core/ui/liveReadouts.ts` keeps each
   `data-readout` element in a chapter showing its text from the store, in the current language,
   and hands back one unmount.
+- `viewToggle(view, shortcut, icon)` in `src/core/ui/viewToggles.ts` makes a dock toggle with its
+  text keys, and `LABELS_ICON` in `src/core/ui/icons.ts` is the icon of the labels toggle.
+- `createPhases(ids, ranges, tones)` in `src/core/ui/phases.ts` makes the phases of a timeline and
+  `partInfo(ids, leftParts)` in `src/core/explainer.ts` the label key and side of each part.
+- `chapterElement(root, preset)` in `src/core/ui/sections.ts` finds the chapter of a preset.
 - `withAlpha` in `src/core/color.ts` turns a `#rrggbb` theme colour into an `rgb()` string with
   an alpha, for canvas fills and bands.
 - `slowMotionFactor(speed, realTimeSpeed, base)` in `src/core/playback.ts` gives how many times
@@ -871,7 +884,8 @@ English page otherwise.
 Kept from the engine: TypeScript strict, ESLint and Prettier over the repository,
 Vitest for pure modules, happy-dom for `*.dom.test.ts` files, no comments by
 default, no all-caps text, `data-i18n`, `data-i18n-html`, `data-i18n-attr` and
-`data-i18n-values` for copy, tokens in `src/core/styles/tokens.css` mirrored by `src/core/theme.ts`. Modules shared with the Vite config
+`data-i18n-values` for copy, test helpers that several explainers use in `page.testkit.ts` (`src/core/ui`: `click`,
+`readout`, `slide`, `chips`) and `lighting.testkit.ts` (`src/core/scene`), tokens in `src/core/styles/tokens.css` mirrored by `src/core/theme.ts`. Modules shared with the Vite config
 (`vite/`, `src/core/manifest.ts`) import with explicit `.ts` extensions.
 
 `src/core/style.css` imports the parts of `src/core/styles/` in cascade order: tokens, base,

@@ -10,8 +10,9 @@ import {
   Vector4,
 } from 'three';
 import type { Object3D } from 'three';
+import { registered } from '@core/scene/meshes';
 import { HAZE, SKY, SUN_DIRECTION } from '../../constants';
-import { LINE_GROUP, registeredMaterial } from '../context';
+import { LINE_GROUP } from '../context';
 import type { PartContext } from '../context';
 import { SKY_DOME } from './constants';
 import { SKYLINE_GLSL, skylineUniforms } from './skyline';
@@ -153,7 +154,7 @@ export function skyDome(context: PartContext): Mesh {
   const geometry = context.tracker.track(
     new SphereGeometry(1, SKY_DOME.widthSegments, SKY_DOME.heightSegments),
   );
-  const dome = new Mesh(geometry, registeredMaterial(context, LINE_GROUP, skyMaterial()));
+  const dome = new Mesh(geometry, registered(context, LINE_GROUP, skyMaterial()));
   dome.onBeforeRender = followFog;
   dome.name = 'sky';
   dome.frustumCulled = false;

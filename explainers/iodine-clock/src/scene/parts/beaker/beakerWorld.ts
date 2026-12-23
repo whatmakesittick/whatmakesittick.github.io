@@ -1,6 +1,6 @@
 import type { Object3D } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
-import { namedGroup } from '../context';
 import type { PartContext, Section } from '../context';
 import { buildBench } from './bench';
 import { buildMixingBeaker } from './mixingBeaker';

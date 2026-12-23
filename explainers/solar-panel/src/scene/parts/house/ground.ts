@@ -1,11 +1,11 @@
 import { CircleGeometry, Group, MeshBasicMaterial, PlaneGeometry } from 'three';
 import type { CanvasTexture } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { finishMesh, meshOf, registered } from '@core/scene/meshes';
 import { HOUSE_WALL_BOTTOM_CM, TERRACE } from '../../../model';
 import { GROUND, RENDER_ORDER } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { canvasTexture } from '../canvas';
-import { finishMesh, registeredMesh } from '../context';
 import type { PartContext } from '../context';
 
 const FADE_TEXTURE_SIZE = 256;
@@ -47,7 +47,7 @@ export function createGround(context: PartContext): Group {
     opacity,
     depthWrite: false,
   });
-  const shadow = registeredMesh(context, footprint, UNDIMMED_GROUP, shade);
+  const shadow = meshOf(context, footprint, registered(context, UNDIMMED_GROUP, shade));
   shadow.renderOrder = RENDER_ORDER.ground;
   const object = new Group();
   object.add(ground, shadow);

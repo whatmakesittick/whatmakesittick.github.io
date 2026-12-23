@@ -2,6 +2,7 @@ import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { t } from '@core/i18n';
 import { toDegrees, toRadians } from '@core/math';
 import { mountActions } from '@core/ui/actions';
+import { readout, isFilled } from '@core/ui/page.testkit';
 import { FIT_KEYS, MOMENTS } from '../model';
 import { createHumanoidRobotStore, liveReading } from '../state';
 import type { HumanoidRobotStore } from '../state';
@@ -9,7 +10,7 @@ import { CHAPTER_ACTIONS } from './actions';
 import { formatLead } from './format';
 import { mountRobotUi } from './mountChapters';
 import { SLIPPING_TONE } from './readouts';
-import { CHAPTER_MARKUP, TEST_LOCALE, initTestLocale, isFilled } from './testing';
+import { CHAPTER_MARKUP, TEST_LOCALE, initTestLocale } from './testing';
 
 const READOUT_IDS = [
   'kneeTurns',
@@ -28,10 +29,6 @@ const BENT_DEG = 90;
 const NEARLY_STRAIGHT_DEG = 10;
 const SLIPPING_S = 11.4;
 const NUMBER = /\d+(?:\.\d+)?/;
-
-function readout(id: string): string | null | undefined {
-  return document.querySelector(`[data-readout="${id}"]`)?.textContent;
-}
 
 function numberIn(id: string): number {
   return Number(NUMBER.exec(readout(id) ?? '')?.[0]);

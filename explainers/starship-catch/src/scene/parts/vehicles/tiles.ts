@@ -1,8 +1,8 @@
 import { MeshStandardMaterial } from 'three';
+import { registered } from '@core/scene/meshes';
 import { chainShaderPatch, glslFloat } from '@core/scene/shaderPatch';
 import { THEME } from '../../../theme';
 import type { MaterialGroup, PartContext } from '../context';
-import { owned } from '../context';
 import { inject } from '../inject';
 
 const TILE = {
@@ -89,5 +89,5 @@ export function tileMaterial(
     fragment = inject(fragment, '#include <color_fragment>', TILE_COLOUR);
     shader.fragmentShader = inject(fragment, '#include <roughnessmap_fragment>', TILE_ROUGHNESS);
   });
-  return owned(context, group, material);
+  return registered(context, group, material);
 }

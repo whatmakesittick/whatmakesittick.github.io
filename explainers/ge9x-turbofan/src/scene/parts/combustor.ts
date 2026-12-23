@@ -9,6 +9,8 @@ import {
 import type { BufferGeometry, Group, Mesh } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { toRadians } from '@core/math';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import { COMBUSTOR_LIGHT, FUEL_NOZZLES, HEAT_LOOK, SEGMENTS } from '../constants';
 import { FINISHES } from '../finishes';
 import { bladeGeometry } from '../geometry/blade';
@@ -17,7 +19,7 @@ import { closedLoop, line, revolve, smooth } from '../geometry/revolve';
 import type { ProfilePoint, Strand } from '../geometry/revolve';
 import { appendRing, emptyRing, handed, ringGeometry } from '../geometry/rows';
 import type { PartContext } from './context';
-import { coreMaterial, glowScale, label, mesh, namedGroup, polar, registered } from './context';
+import { coreMaterial, glowScale, label, mesh, polar } from './context';
 import { flameMaterial, glowVolumeMaterial, haloMaterial } from './effects';
 import { applyHeat, withHeatProfile } from './heat';
 

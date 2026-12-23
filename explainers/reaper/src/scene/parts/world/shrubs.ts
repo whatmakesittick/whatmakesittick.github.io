@@ -1,10 +1,10 @@
 import { Color, NormalBlending } from 'three';
 import type { Points } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import { SHRUBS } from '../../constants';
 import { scatterShrubs } from '../../geometry/shrubs';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 
 export function createShrubs(context: PartContext): Points {

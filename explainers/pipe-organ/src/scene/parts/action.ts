@@ -1,6 +1,7 @@
 import { BoxGeometry, CylinderGeometry } from 'three';
 import type { InstancedMesh, Mesh, Object3D } from 'three';
 import { lerp } from '@core/math';
+import { meshOf } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { AssemblyState, PartId } from '../../ids';
 import {
@@ -20,7 +21,6 @@ import {
   commitInstances,
   instancedOf,
   materialOf,
-  meshOf,
   namedGroup,
   setInstance,
 } from './context';

@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { initI18n } from '@core/i18n';
+import { fill } from '@core/ui/page.testkit';
 import en from '../locales/en.json';
 import { MACHINE_IDS, PHASE_IDS } from './ids';
 import type { PhaseId } from './ids';
@@ -24,10 +25,6 @@ import {
 
 const MAX_SPEED_LENGTH = 14;
 const FLASH_START_SECONDS = -0.02;
-
-function fill(template: string, values: Readonly<Record<string, string>>): string {
-  return template.replace(/\{\{(\w+)\}\}/g, (_, name: string) => values[name] ?? '');
-}
 
 function unit(key: keyof typeof en.units, value: string): string {
   return fill(en.units[key], { value });

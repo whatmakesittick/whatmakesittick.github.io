@@ -1,4 +1,4 @@
-import { namedGroup } from '../context';
+import { namedGroup } from '@core/scene/parts';
 import type { PartContext } from '../context';
 import { LAYER, OPACITY } from './constants';
 import { patternStrip } from './insetMesh';

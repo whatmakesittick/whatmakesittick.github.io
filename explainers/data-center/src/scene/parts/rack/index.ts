@@ -1,6 +1,7 @@
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
 import { ANCHOR_POINTS } from '../../../model';
-import { namedGroup, sceneAnchor } from '../context';
+import { sceneAnchor } from '../context';
 import type { PartContext, Section } from '../context';
 import { buildBusbar, buildManifold } from './backplane';
 import { buildCabinet } from './cabinet';

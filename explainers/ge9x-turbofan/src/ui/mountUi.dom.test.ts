@@ -1,26 +1,13 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { mountActions } from '@core/ui/actions';
+import { readout, click, pressed, fill, isFilled } from '@core/ui/page.testkit';
 import { createEngineStore } from '../state';
 import type { EngineStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
-import { CHAPTER_FIXTURE, TEST_LOCALE, fill, initTestLocale, isFilled } from './testing';
+import { CHAPTER_FIXTURE, TEST_LOCALE, initTestLocale } from './testing';
 import { mountEngineUi } from '.';
 
 const { units, readouts } = TEST_LOCALE;
-
-function readout(id: string): string | null | undefined {
-  return document.querySelector(`[data-readout="${id}"]`)?.textContent;
-}
-
-function click(action: string, value: string): void {
-  document.querySelector<HTMLElement>(`[data-action="${action}"][data-value="${value}"]`)?.click();
-}
-
-function pressed(action: string, value: string): string | null | undefined {
-  return document
-    .querySelector(`[data-action="${action}"][data-value="${value}"]`)
-    ?.getAttribute('aria-pressed');
-}
 
 describe('chapter widgets', () => {
   let store: EngineStore;

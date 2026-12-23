@@ -1,3 +1,4 @@
+import { blendNumber } from './motion/keys';
 import { smoothstep, toRadians } from '@core/math';
 import { SIDE_IDS } from '../ids';
 import type { JointId, Pose } from '../ids';
@@ -23,10 +24,6 @@ function liftShare(seconds: number): number {
   return smoothstep(seconds, FIT_KEYS.headLiftStart, FIT_KEYS.headUp);
 }
 
-function blend(from: number, to: number, share: number): number {
-  return from + (to - from) * share;
-}
-
 function hangingJoints(): Partial<Record<JointId, number>> {
   return Object.fromEntries(
     SIDE_IDS.flatMap((side) => [
@@ -46,8 +43,8 @@ export function unfinishedPoseAt(seconds: number, fitted: boolean): Pose {
     joints: {
       ...restPose().joints,
       ...hangingJoints(),
-      neckPitch: blend(BOWED_NECK_RAD, LIFTED_NECK_RAD, lift),
-      rightKneePitch: blend(FITTED_KNEE_RAD, FLEXED_KNEE_RAD, flex),
+      neckPitch: blendNumber(BOWED_NECK_RAD, LIFTED_NECK_RAD, lift),
+      rightKneePitch: blendNumber(FITTED_KNEE_RAD, FLEXED_KNEE_RAD, flex),
     },
   };
 }

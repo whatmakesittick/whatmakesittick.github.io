@@ -1,10 +1,11 @@
-import { Group, Line, Mesh, Points, Sprite } from 'three';
-import type { Box3, Camera, Material, Object3D } from 'three';
+import { Group } from 'three';
+import type { Box3, Camera, Object3D } from 'three';
 import type { Rect } from '@core/scene/labelLayout';
 import type { ViewportSize } from '@core/scene/lens';
-import { anchorAt, isShown } from '@core/scene/parts';
+import { anchorAt } from '@core/scene/parts';
 import type { Steps } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
+import { compileHidden } from '@core/scene/warmUp';
 import { ANCHOR_IDS, PART_IDS } from '../ids';
 import type { AnchorId, AssemblyState, GaitReading, PartId, RegionId } from '../ids';
 import type { Assembly, AssemblyResources, ChaseTarget } from './assembly';
@@ -19,17 +20,6 @@ import { labelPoints } from './labelPoints';
 import { regionBox } from './regions';
 import type { RunnerPose } from './runnerPose';
 import type { PoseSolver, RunnerFigure } from './runnerSlot';
-
-type Drawable = Mesh | Line | Points | Sprite;
-
-function isDrawable(object: Object3D): object is Drawable {
-  return (
-    object instanceof Mesh ||
-    object instanceof Line ||
-    object instanceof Points ||
-    object instanceof Sprite
-  );
-}
 
 interface Parts {
   readonly runner: RunnerFigure;
@@ -109,12 +99,7 @@ class RunAssembly implements Assembly {
   }
 
   warmUp(compile: (object: Object3D) => void): void {
-    const seen = new Set<Material | Material[]>();
-    this.root.traverse((object) => {
-      if (!isDrawable(object) || isShown(object) || seen.has(object.material)) return;
-      seen.add(object.material);
-      compile(object);
-    });
+    compileHidden(this.root, compile);
   }
 
   dispose(): void {

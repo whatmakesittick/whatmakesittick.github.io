@@ -1,5 +1,6 @@
 import { Quaternion, Vector3 } from 'three';
 import { clamp, lerp, smoothstep } from '@core/math';
+import { seededRandom } from '@core/random';
 import { SPECIES_IDS } from '../../../ids';
 import type { AssemblyState, SpeciesId } from '../../../ids';
 import {
@@ -10,7 +11,6 @@ import {
   SOLUTION_BOX,
 } from '../../../model';
 import { CROWD, HELIX_LOOK, THEME_GLOW } from '../../constants';
-import { seededRandom } from '../random';
 import type { DrawContext } from './draw';
 import { SHAPES } from './shapes';
 

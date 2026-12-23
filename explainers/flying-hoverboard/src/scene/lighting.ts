@@ -1,27 +1,16 @@
 import { HemisphereLight } from 'three';
-import type { DirectionalLight } from 'three';
 import { activeScheme } from '@core/theme';
 import type { Scheme } from '@core/theme';
-import type { Lighting } from '@core/scene/lighting';
+import { aimLights } from '@core/scene/lighting';
+import type { Lighting, LightName, LightAim } from '@core/scene/lighting';
 import { SCHEME_COLORS, SUN_POSITIONS, directionOf } from '../theme';
-import type { Point } from '../ids';
-
-type LightName = 'key' | 'fill' | 'rim';
-
-interface LightSetting {
-  color: string;
-  intensity: number;
-  direction: Point;
-}
 
 interface SchemeLight {
-  lights: Readonly<Record<LightName, LightSetting>>;
+  lights: Readonly<Record<LightName, LightAim>>;
   hemisphere: { sky: string; ground: string; intensity: number };
 }
 
 const LIGHT_DISTANCE = 120;
-const LIGHT_NAMES: readonly LightName[] = ['key', 'fill', 'rim'];
-
 const SCHEME_LIGHT: Readonly<Record<Scheme, SchemeLight>> = {
   dark: {
     lights: {
@@ -49,28 +38,14 @@ const SCHEME_LIGHT: Readonly<Record<Scheme, SchemeLight>> = {
   },
 };
 
-function apply(light: DirectionalLight, { color, intensity, direction }: LightSetting) {
-  const saved = { color: light.color.clone(), intensity: light.intensity };
-  const position = light.position.clone();
-  const length = Math.hypot(...direction);
-  light.color.set(color);
-  light.intensity = intensity;
-  light.position.set(...direction).multiplyScalar(LIGHT_DISTANCE / length);
-  return () => {
-    light.color.copy(saved.color);
-    light.intensity = saved.intensity;
-    light.position.copy(position);
-  };
-}
-
 export function flyingHoverboardLight(lighting: Pick<Lighting, LightName>): () => void {
   const look = SCHEME_LIGHT[activeScheme()];
-  const restorers = LIGHT_NAMES.map((name) => apply(lighting[name], look.lights[name]));
+  const restore = aimLights(lighting, look.lights, LIGHT_DISTANCE);
   const { sky, ground, intensity } = look.hemisphere;
   const hemisphere = new HemisphereLight(sky, ground, intensity);
   lighting.key.parent?.add(hemisphere);
   return () => {
-    restorers.forEach((restore) => restore());
+    restore();
     hemisphere.removeFromParent();
     hemisphere.dispose();
   };

@@ -1,9 +1,9 @@
 import { Color } from 'three';
 import type { Points, Texture } from 'three';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { PartId } from '../../../ids';
 import { THEME } from '../../../theme';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import { paintedTexture } from '../room/canvasTexture';
 import type { Painter } from '../room/canvasTexture';

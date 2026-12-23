@@ -1,4 +1,5 @@
 import { Quaternion, Vector3 } from 'three';
+import { directionTo } from './keys';
 import { smoothstep, toRadians } from '@core/math';
 import type { FitId, GaitId, PartPose, Point, Quat, SkeletonTransforms } from '../../ids';
 import { PART_IN_HAND } from '../layout';
@@ -40,10 +41,6 @@ const rotation = new Quaternion();
 
 function plus(a: Point, b: Point): Point {
   return [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-}
-
-function unit(from: Point, to: Point): Point {
-  return new Vector3(to[0] - from[0], to[1] - from[1], to[2] - from[2]).normalize().toArray();
 }
 
 export function handOnPart(part: PartPose): HandPose {
@@ -94,7 +91,7 @@ function armAnchor(skeleton: SkeletonTransforms, quaternion: Quat): PathPose {
   return {
     grasp: graspPoint({ position: skeleton.rightHand.position, quaternion }),
     quaternion,
-    pole: unit(shoulder, elbow),
+    pole: directionTo(shoulder, elbow),
   };
 }
 

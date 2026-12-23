@@ -9,9 +9,10 @@ import {
   ShaderMaterial,
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { registered, meshOf } from '@core/scene/meshes';
 import { schemeColors } from '../../../theme';
 import { FINISH } from '../../finishes';
-import { materialOf, meshOf, owned, WORLD_GROUP } from '../context';
+import { materialOf, WORLD_GROUP } from '../context';
 import type { PartContext } from '../context';
 import { POOLS } from './hall';
 import { CEILING_HEIGHT } from './roof';
@@ -72,7 +73,7 @@ export function buildBeams(context: PartContext): Group {
   const beams = meshOf(
     context,
     mergeGeometries(cones, false),
-    owned(context, WORLD_GROUP, material),
+    registered(context, WORLD_GROUP, material),
   );
   cones.forEach((cone) => cone.dispose());
   beams.renderOrder = 2;
@@ -89,7 +90,7 @@ export function buildBeams(context: PartContext): Group {
     new CircleGeometry(0.17, 20).rotateX(Math.PI / 2).translate(x, LAMP_HEIGHT + 0.02, z),
   );
   const shade = materialOf(context, WORLD_GROUP, { ...FINISH.satinBlack, side: DoubleSide });
-  const lens = owned(context, WORLD_GROUP, new MeshBasicMaterial({ color: colors.lightPool }));
+  const lens = registered(context, WORLD_GROUP, new MeshBasicMaterial({ color: colors.lightPool }));
   const group = new Group();
   group.add(meshOf(context, merged(housings), shade), meshOf(context, merged(lenses), lens), beams);
   return group;

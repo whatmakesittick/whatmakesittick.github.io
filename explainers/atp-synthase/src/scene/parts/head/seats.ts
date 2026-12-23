@@ -1,5 +1,6 @@
 import { Group, Object3D, TorusGeometry } from 'three';
 import type { Mesh } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import { SITE_PARTS, SITE_STATES } from '../../../ids';
 import type { SiteState } from '../../../ids';
 import { betaInState } from '../../../model/rotor';
@@ -7,7 +8,6 @@ import { SEAT_FORM } from '../../constants';
 import { SEAT_FINISHES } from '../../finishes';
 import { seatPoint } from '../../flow/molecules';
 import { copyPoint } from '../../flow/points';
-import { finishMesh } from '../context';
 import type { PartContext } from '../context';
 
 const QUARTER_TURN = Math.PI / 2;

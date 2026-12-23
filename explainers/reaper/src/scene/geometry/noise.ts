@@ -1,3 +1,5 @@
+import { wrapInto } from '@core/math';
+
 const HASH = { x: 127.1, y: 311.7, seed: 74.7, scale: 43758.5453 } as const;
 const OCTAVE_GAIN = 0.5;
 const OCTAVE_LACUNARITY = 2;
@@ -12,7 +14,7 @@ function fade(t: number): number {
 }
 
 function wrap(value: number, period: number): number {
-  return period > 0 ? ((value % period) + period) % period : value;
+  return period > 0 ? wrapInto(value, period) : value;
 }
 
 export function valueNoise(x: number, y: number, seed = 0, period = 0): number {

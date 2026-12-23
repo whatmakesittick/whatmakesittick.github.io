@@ -1,4 +1,5 @@
 import type { Texture } from 'three';
+import { wrapInto } from '@core/math';
 import type { EmphasisGroup, PartContext } from '../context';
 import { PUFF_STOPS, RENDER_ORDER } from './constants';
 import { Cloud, gradientTexture } from './points';
@@ -11,7 +12,7 @@ export function seeded(index: number): number {
 
 export function lifeOf(index: number, slots: number, clock: number): number {
   const slot = index % slots;
-  return (((slot / slots + seeded(index) * 0.35 + clock) % 1) + 1) % 1;
+  return wrapInto(slot / slots + seeded(index) * 0.35 + clock, 1);
 }
 
 const puffTextures = new WeakMap<PartContext, Texture>();

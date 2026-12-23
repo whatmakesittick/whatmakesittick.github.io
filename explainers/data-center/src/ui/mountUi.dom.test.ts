@@ -1,11 +1,12 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { mountActions } from '@core/ui/actions';
+import { readout, click, fill, isFilled } from '@core/ui/page.testkit';
 import { MOMENT_IDS } from '../ids';
 import { MOMENTS } from '../model';
 import { createDataCenterStore } from '../state';
 import type { DataCenterStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
-import { CHAPTER_MARKUP, TEST_LOCALE, fill, initTestLocale, isFilled } from './testing';
+import { CHAPTER_MARKUP, TEST_LOCALE, initTestLocale } from './testing';
 import { mountDataCenterUi } from '.';
 
 const { units, chapters, readouts } = TEST_LOCALE;
@@ -22,14 +23,6 @@ const LIVE_READOUTS = [
   'homes',
   'chargers',
 ];
-
-function readout(id: string): string | null | undefined {
-  return document.querySelector(`[data-readout="${id}"]`)?.textContent;
-}
-
-function click(action: string, value: string): void {
-  document.querySelector<HTMLElement>(`[data-action="${action}"][data-value="${value}"]`)?.click();
-}
 
 function pressed(action: string, value: string): (string | null)[] {
   return [...document.querySelectorAll(`[data-action="${action}"][data-value="${value}"]`)].map(

@@ -1,10 +1,11 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { mountActions } from '@core/ui/actions';
+import { click, isFilled } from '@core/ui/page.testkit';
 import { createPipeOrganStore } from '../state';
 import type { PipeOrganStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
 import { mountPipeOrganUi } from './mountChapters';
-import { TEST_LOCALE, initTestLocale, isFilled } from './testing';
+import { TEST_LOCALE, initTestLocale } from './testing';
 import PAGE from '../../chapters.html?raw';
 
 const { chapters } = TEST_LOCALE;
@@ -15,10 +16,6 @@ function text(selector: string): string | undefined {
 
 function readout(id: string): string | undefined {
   return text(`[data-readout="${id}"]`);
-}
-
-function click(action: string, value: string): void {
-  document.querySelector<HTMLElement>(`[data-action="${action}"][data-value="${value}"]`)?.click();
 }
 
 function slide(id: string, value: number): void {

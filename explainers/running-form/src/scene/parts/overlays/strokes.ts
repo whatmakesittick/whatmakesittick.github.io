@@ -10,9 +10,9 @@ import {
 } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { LAYER } from '../../constants';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import { clamp, FULL_TURN } from '@core/math';
+import { registered } from '@core/scene/meshes';
 
 const UP = new Vector3(0, 1, 0);
 const LINE_SEGMENTS = 8;

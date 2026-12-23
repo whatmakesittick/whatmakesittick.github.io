@@ -1,13 +1,14 @@
 import { Color, NormalBlending } from 'three';
 import type { Object3D } from 'three';
 import { lerp } from '@core/math';
+import { seededRandom } from '@core/random';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { AssemblyState } from '../../../ids';
 import { SOLUTION_BOX, WATER_POINTS } from '../../../model';
 import { WATER_LOOK } from '../../constants';
-import { label, registeredMaterial } from '../context';
+import { label } from '../context';
 import type { PartContext, Section } from '../context';
-import { seededRandom } from '../random';
 
 const SEED = 18;
 const XYZ = 3;
@@ -17,7 +18,7 @@ const ALPHA_SPREAD = [0.55, 1] as const;
 const LABEL_SPOT = [17, 14, 6] as const;
 
 export function buildWater(context: PartContext, parent: Object3D): Section {
-  const shade = registeredMaterial(
+  const shade = registered(
     context,
     'water',
     createPointMaterial(context.textures.dot, WATER_LOOK.size, NormalBlending),

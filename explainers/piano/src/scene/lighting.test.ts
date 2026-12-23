@@ -1,16 +1,9 @@
 import { DirectionalLight } from 'three';
 import { describe, expect, it } from 'vitest';
+import { shellLights } from '@core/scene/lighting.testkit';
 import { CloseLights, LIGHT_RIG, pianoLight } from './lighting';
 
 const KEY_TO_FILL = 6;
-
-function shellLights() {
-  return {
-    key: new DirectionalLight('#ffffff', 1),
-    fill: new DirectionalLight('#ffffff', 1),
-    rim: new DirectionalLight('#ffffff', 1),
-  };
-}
 
 function direction(light: DirectionalLight) {
   return light.position.clone().normalize();
@@ -54,18 +47,6 @@ describe('piano light', () => {
     Object.values(lights).forEach((light) =>
       expect(light.position.length()).toBeCloseTo(LIGHT_RIG.distance),
     );
-  });
-
-  it('puts the shell lights back as they were', () => {
-    const lights = shellLights();
-    lights.key.position.set(1, 2, 3);
-    const restore = pianoLight(lights);
-    restore();
-    Object.values(lights).forEach((light) => {
-      expect(light.intensity).toBe(1);
-      expect(light.color.getHexString()).toBe('ffffff');
-    });
-    expect(lights.key.position.toArray()).toEqual([1, 2, 3]);
   });
 
   it('keeps the close-view lights dark until a close view fades in', () => {

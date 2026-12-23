@@ -1,9 +1,11 @@
 import { BackSide, ShapeGeometry } from 'three';
 import type { BufferGeometry, Group, Shape } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import { CUT_X, SIDE_SIGNS } from '../../../model';
 import { FINISHES } from '../../finishes';
-import { LINE_GROUP, finishMesh, namedGroup } from '../context';
+import { LINE_GROUP } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 import { extrudeAlongX, mergeParts, profileShape, sideProfile } from './geometry';
 import type { ProfilePoint } from './geometry';

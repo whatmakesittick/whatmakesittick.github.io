@@ -1,10 +1,10 @@
 import { Group, SphereGeometry, Sprite, SpriteMaterial } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
+import { finishMesh, registered } from '@core/scene/meshes';
 import { NAV_LIGHTS, WING } from '../../constants';
 import { FINISHES, GLOW_SPRITE, PAINT } from '../../finishes';
 import type { Vec3 } from '../../geometry/airfoilSurface';
 import { chordAt, chordLineY, leadingEdgeX } from '../../geometry/wing';
-import { partMesh, registered } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 
 const LIGHT_SEGMENTS = 10;
@@ -50,7 +50,7 @@ export class NavLightsPart {
   constructor(context: PartContext) {
     const bulb = new SphereGeometry(NAV_LIGHTS.radius, LIGHT_SEGMENTS, LIGHT_SEGMENTS / 2);
     for (const { at, colour, finish, group } of LAMPS) {
-      const lamp = partMesh(context, bulb, group, finish);
+      const lamp = finishMesh(context, bulb, group, finish);
       lamp.position.set(...at);
       const glow = new Sprite(glowMaterial(context, group, colour, GLOW_OPACITY));
       glow.position.set(...at);

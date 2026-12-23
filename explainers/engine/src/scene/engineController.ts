@@ -1,3 +1,4 @@
+import { wrapInto } from '@core/math';
 import { CameraViews } from '@core/scene/cameraViews';
 import type { SceneShell } from '@core/scene/shell';
 import { CYCLE_DEGREES } from '../model';
@@ -15,9 +16,7 @@ export type EngineControllerDependencies = Pick<
 const HALF_CYCLE = CYCLE_DEGREES / 2;
 
 function signedDegrees(from: number, to: number): number {
-  return (
-    ((((to - from + HALF_CYCLE) % CYCLE_DEGREES) + CYCLE_DEGREES) % CYCLE_DEGREES) - HALF_CYCLE
-  );
+  return wrapInto(to - from + HALF_CYCLE, CYCLE_DEGREES) - HALF_CYCLE;
 }
 
 export class EngineController {

@@ -1,23 +1,16 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { mountActions } from '@core/ui/actions';
+import { readout, click, pressed, fill, isFilled } from '@core/ui/page.testkit';
 import { createChainsawStore } from '../state';
 import type { ChainsawStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
 import { capitalise } from './format';
-import { CHAPTER_FIXTURE, TEST_LOCALE, fill, initTestLocale, isFilled } from './testing';
+import { CHAPTER_FIXTURE, TEST_LOCALE, initTestLocale } from './testing';
 import { mountChainsawUi } from '.';
 
 const { units, chapters, readouts, timeline } = TEST_LOCALE;
 const FRAME = 1 / 60;
 const SEQUENCE_SECONDS = 12;
-
-function readout(id: string): string | null | undefined {
-  return document.querySelector(`[data-readout="${id}"]`)?.textContent;
-}
-
-function click(action: string, value: string): void {
-  document.querySelector<HTMLElement>(`[data-action="${action}"][data-value="${value}"]`)?.click();
-}
 
 function slide(id: string, value: number): void {
   const input = document.querySelector<HTMLInputElement>(`#${id}`);
@@ -28,12 +21,6 @@ function slide(id: string, value: number): void {
 
 function output(id: string): string | null | undefined {
   return document.querySelector(`output[for="${id}"]`)?.textContent;
-}
-
-function pressed(action: string, value: string): string | null | undefined {
-  return document
-    .querySelector(`[data-action="${action}"][data-value="${value}"]`)
-    ?.getAttribute('aria-pressed');
 }
 
 describe('chapter widgets', () => {

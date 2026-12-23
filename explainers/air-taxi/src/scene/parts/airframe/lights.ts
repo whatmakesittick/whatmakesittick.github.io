@@ -7,12 +7,13 @@ import {
   Sprite,
   SpriteMaterial,
 } from 'three';
+import { registered } from '@core/scene/meshes';
 import type { Scheme } from '@core/theme';
 import type { FlightReading, Point } from '../../../ids';
 import { wingChordY } from '../../../model/layout';
 import { SCHEME_COLORS } from '../../../theme';
 import type { PartContext } from '../context';
-import { WORLD_GROUP, owned } from '../context';
+import { WORLD_GROUP } from '../context';
 import { wingStation } from './foil';
 import { TAIL_CAP, bodySection } from './shape';
 
@@ -63,7 +64,7 @@ function sprite(material: SpriteMaterial, at: Point, size: number): Sprite {
 export function buildNavLights(context: PartContext): NavLights {
   const group = new Group();
   const glowMaterial = (color: string) =>
-    owned(
+    registered(
       context,
       WORLD_GROUP,
       new SpriteMaterial({
@@ -78,7 +79,7 @@ export function buildNavLights(context: PartContext): NavLights {
   const flash = glowMaterial(WHITE);
   const steady = lamps(context.scheme).map(({ at, color }) => {
     const material = glowMaterial(color);
-    const bulb = new Mesh(lens, owned(context, WORLD_GROUP, new MeshBasicMaterial({ color })));
+    const bulb = new Mesh(lens, registered(context, WORLD_GROUP, new MeshBasicMaterial({ color })));
     bulb.position.set(...at);
     group.add(bulb, sprite(material, at, GLOW_SIZE_M), sprite(flash, at, FLASH_SIZE_M));
     return material;

@@ -1,12 +1,13 @@
 import { Group } from 'three';
 import type { Mesh, Object3D } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { METER, MODULE_SPEC } from '../../../model';
 import { ANCHOR_LIFT_CM, FACE_RELIEF, METER_BODY } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { around, block } from '../../geometry/blocks';
-import { finishMesh, partMesh } from '../context';
+import { partMesh } from '../context';
 import type { PartContext } from '../context';
 
 const ROUNDED_SEGMENTS = 2;

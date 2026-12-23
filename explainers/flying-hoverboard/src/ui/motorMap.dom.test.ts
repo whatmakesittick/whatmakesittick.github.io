@@ -1,9 +1,10 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { isFilled } from '@core/ui/page.testkit';
 import { MOTORS, SPIN_SIGNS } from '../model';
 import { createHoverboardStore } from '../state';
 import type { HoverboardStore } from '../state';
 import { mountMotorMap, planPoint, planViewBox, spinArrowPath } from './motorMap';
-import { TEST_LOCALE, initTestLocale, isFilled } from './testing';
+import { TEST_LOCALE, initTestLocale } from './testing';
 
 const HOVER_S = 13;
 const GROUND_S = 2;

@@ -14,10 +14,11 @@ import type { AssemblyState } from '../../../ids';
 import { STIR_BAR, STIR_BAR_Y, STIRRER, STIR_RPM } from '../../../model';
 import { ACCENT, DETAIL, STIRRER_LOOK } from '../../constants';
 import { box } from '@core/scene/geometry/box';
+import { namedGroup } from '@core/scene/parts';
 import { mergeParts } from '../../geometry/merge';
 import { cylinderAlongZ, cylinderAt, roundedSlab, sphereAt } from '../../geometry/solids';
 import { font, canvasTexture } from '../canvas';
-import { addMesh, addShaded, label, namedGroup } from '../context';
+import { addMesh, addShaded, label } from '../context';
 import type { PartContext, Section } from '../context';
 import { contactShadow } from './bench';
 

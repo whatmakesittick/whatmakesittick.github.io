@@ -17,6 +17,7 @@ import {
 import type { InstancedMesh, Object3D } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { FULL_TURN } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import {
   MUCUS,
@@ -28,7 +29,7 @@ import {
 import { RECEPTOR_TYPES } from '../../../model/receptorCodes';
 import { THEME } from '../../../theme';
 import { DETAIL, LOOK } from '../../constants';
-import { addMesh, instanced, label, registeredMaterial } from '../context';
+import { addMesh, instanced, label } from '../context';
 import type { PartContext } from '../context';
 
 const HALF = 0.5;
@@ -98,13 +99,13 @@ export class ReceptorGrid {
     this.axonColours = axons.colours;
     this.axonVertices = axons.perCell;
     this.buildMucus(context, parent);
-    const glowMaterial = registeredMaterial(
+    const glowMaterial = registered(
       context,
       'receptors',
       createPointMaterial(context.textures.glow, GLOW.size, AdditiveBlending),
     );
     this.glow = new PointCloud(RECEPTOR_TYPES, glowMaterial);
-    const pulseMaterial = registeredMaterial(
+    const pulseMaterial = registered(
       context,
       'neuron',
       createPointMaterial(context.textures.glow, GLOW.pulseSize, AdditiveBlending),
@@ -204,7 +205,7 @@ export class ReceptorGrid {
     geometry.setAttribute('color', colours);
     const lines = new LineSegments(
       context.tracker.track(geometry),
-      registeredMaterial(context, 'receptors', new LineBasicMaterial({ vertexColors: true })),
+      registered(context, 'receptors', new LineBasicMaterial({ vertexColors: true })),
     );
     lines.name = 'cilia';
     parent.add(lines);

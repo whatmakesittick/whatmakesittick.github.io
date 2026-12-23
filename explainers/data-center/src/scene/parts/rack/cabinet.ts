@@ -7,11 +7,13 @@ import {
   RepeatWrapping,
 } from 'three';
 import type { Group } from 'three';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { Extent } from '@core/scene/regions';
 import { RACK } from '../../../model';
 import type { BoxSpec } from '../../../model';
 import { FINISHES } from '../../finishes';
-import { label, namedGroup, registeredMaterial } from '../context';
+import { label } from '../context';
 import {
   BASE_TOP,
   CAP_M,
@@ -125,7 +127,7 @@ function perforatedDoor(kit: Kit, parent: Group): void {
   const tall = FRAME_TOP - BASE_TOP - 2 * STILE_M;
   const alphaMap = perforation(kit);
   alphaMap.repeat.set(width / HOLE_PITCH_M, tall / HOLE_PITCH_M);
-  const material = registeredMaterial(
+  const material = registered(
     kit.context,
     'subjectRack',
     new MeshStandardMaterial({

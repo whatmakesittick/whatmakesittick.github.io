@@ -1,6 +1,7 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { initI18n } from '@core/i18n';
 import { mountActions } from '@core/ui/actions';
+import { readout, slide } from '@core/ui/page.testkit';
 import chapters from '../../chapters.html?raw';
 import en from '../../locales/en.json';
 import { momentPhase } from '../model';
@@ -9,22 +10,11 @@ import type { WatchStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
 import { mountWatchUi } from '.';
 
-function readout(id: string): string | null | undefined {
-  return document.querySelector(`[data-readout="${id}"]`)?.textContent;
-}
-
 function click(action: string, value?: string): void {
   const selector = value
     ? `[data-action="${action}"][data-value="${value}"]`
     : `[data-action="${action}"]`;
   document.querySelector<HTMLElement>(selector)?.click();
-}
-
-function slide(control: string, value: number): void {
-  const input = document.querySelector<HTMLInputElement>(`[data-control="${control}"]`);
-  if (!input) throw new Error(`No control ${control}`);
-  input.value = String(value);
-  input.dispatchEvent(new Event('input'));
 }
 
 describe('chapter widgets', () => {

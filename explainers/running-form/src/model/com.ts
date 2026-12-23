@@ -1,3 +1,4 @@
+import { wrapInto } from '@core/math';
 import type { ComReading, PaceId } from '../ids';
 import { GRAVITY_MS2 } from './body';
 import { FORCE_SAMPLES, totalForceSamples } from './forces';
@@ -75,8 +76,7 @@ function catmullAt(values: readonly number[], units: number): number {
   const position = units / UNITS_PER_SAMPLE;
   const base = Math.floor(position);
   const share = position - base;
-  const at = (offset: number): number =>
-    values[(((base + offset) % FORCE_SAMPLES) + FORCE_SAMPLES) % FORCE_SAMPLES];
+  const at = (offset: number): number => values[wrapInto(base + offset, FORCE_SAMPLES)];
   const [before, from, to, after] = [at(-1), at(0), at(1), at(2)];
   const slopeFrom = CATMULL_TENSION * (to - before);
   const slopeTo = CATMULL_TENSION * (after - from);

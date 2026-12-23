@@ -1,6 +1,7 @@
 import { Group, Matrix4, Quaternion, Vector3 } from 'three';
 import type { InstancedMesh, Object3D } from 'three';
 import { STRUCTURE_GROUP, UNDIMMED_GROUP } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { SITE, SITE_ANCHORS } from '../../../model/layout';
 import type { ConcreteMaps } from '../../geometry/site/concrete';
@@ -8,7 +9,7 @@ import { coneGeometry } from '../../geometry/site/cone';
 import { landingMarks, marksGeometry, finishMarks, startMarks } from '../../geometry/site/markings';
 import { hash2 } from '../../geometry/site/noise';
 import { slabGeometry } from '../../geometry/site/slab';
-import { instancedPart, partMesh } from '../context';
+import { instancedPart } from '../context';
 import type { PartContext, WorldContext } from '../context';
 import {
   CONCRETE_LOOKS,
@@ -61,25 +62,25 @@ export function createRunway(context: WorldContext, concrete: ConcreteMaps): Run
   const object = new Group();
   object.name = 'runway';
   const wear = context.site.wornPaint;
-  const slab = partMesh(
+  const slab = finishMesh(
     context,
     slabGeometry(SITE.run),
     'runway',
     concreteFinish(concrete.map, concrete.normal, CONCRETE_LOOKS.runway),
   );
-  const start = partMesh(
+  const start = finishMesh(
     context,
     marksGeometry(startMarks()),
     'runway',
     paintFinish(wear, MARK_COLOURS.start),
   );
-  const landing = partMesh(
+  const landing = finishMesh(
     context,
     marksGeometry([...landingMarks(SITE.landingBox), ...landingMarks(SITE.jumpLandingBox)]),
     'landingPad',
     paintFinish(wear, MARK_COLOURS.landing),
   );
-  const finish = partMesh(
+  const finish = finishMesh(
     context,
     marksGeometry(finishMarks()),
     STRUCTURE_GROUP,

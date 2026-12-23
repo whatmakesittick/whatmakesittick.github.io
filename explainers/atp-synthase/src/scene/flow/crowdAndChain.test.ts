@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { seededRandom } from '@core/random';
 import { CROWD, ELECTRON_FORM, OXYGEN_FORM } from '../constants';
-import { seededRandom } from '../geometry/random';
 import { createCrowd, isClear, poseCrowd } from './crowd';
 import { poseElectron } from './electrons';
 import { seatMolecules } from './molecules';

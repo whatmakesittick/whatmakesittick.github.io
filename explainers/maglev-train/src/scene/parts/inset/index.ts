@@ -1,7 +1,8 @@
 import type { Group } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
 import { INSET, INSET_CENTRE, REST_GAP_MM } from '../../../model';
-import { label, namedGroup, sceneAnchor } from '../context';
+import { label, sceneAnchor } from '../context';
 import type { NudgeSample, PartContext, Section } from '../context';
 import { Ease } from '../ease';
 import { RESTING_NUDGE } from '../nudge';

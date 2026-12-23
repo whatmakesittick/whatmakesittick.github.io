@@ -1,6 +1,6 @@
+import { DoubleBuffer } from '@core/scene/doubleBuffer';
 import { bindPresets } from '@core/scene/presetBinder';
 import type { LabelPolicy, PresetTargets } from '@core/scene/presetBinder';
-import type { AssemblyState } from '../ids';
 import { PRESETS, createAssemblyState, writeAssemblyState } from '../state';
 import type { AssemblySource, Preset, TunnelStore, TunnelStoreState } from '../state';
 import type { TunnelController } from './controller';
@@ -11,30 +11,12 @@ export interface SceneTargets extends PresetTargets {
   labelVisibility: LabelPolicy;
 }
 
-class DoubleBufferedAssemblyState {
-  private heldByAssembly: AssemblyState;
-  private free: AssemblyState;
-
-  constructor(source: AssemblySource) {
-    this.heldByAssembly = createAssemblyState(source);
-    this.free = createAssemblyState(source);
-  }
-
-  get current(): AssemblyState {
-    return this.heldByAssembly;
-  }
-
-  handOver(source: AssemblySource): AssemblyState {
-    const next = writeAssemblyState(this.free, source);
-    this.free = this.heldByAssembly;
-    this.heldByAssembly = next;
-    return next;
-  }
-}
-
 export async function bindStore(store: TunnelStore, targets: SceneTargets): Promise<() => void> {
   const { tunnel, labelVisibility } = targets;
-  const assemblyState = new DoubleBufferedAssemblyState(store.getState());
+  const assemblyState = new DoubleBuffer(
+    () => createAssemblyState(store.getState()),
+    writeAssemblyState,
+  );
   const labels = new ViewLabels(labelVisibility);
   const push = (state: AssemblySource) => {
     const next = assemblyState.handOver(state);

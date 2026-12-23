@@ -2,8 +2,9 @@ import { BoxGeometry, Quaternion, TubeGeometry, Vector3 } from 'three';
 import type { BufferGeometry, Group } from 'three';
 import { CatmullRomCurve3 } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
+import { namedGroup } from '@core/scene/parts';
 import type { PartContext } from './context';
-import { label, mesh, material, namedGroup } from './context';
+import { label, mesh, material } from './context';
 import {
   bevelGearGeometry,
   cylinderAlongZ,

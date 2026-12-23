@@ -1,9 +1,9 @@
-import { Group, Line, Mesh, Object3D, Points, Quaternion, Sprite, Vector3 } from 'three';
-import type { Box3, Material } from 'three';
+import { Group, Object3D, Quaternion, Vector3 } from 'three';
+import type { Box3 } from 'three';
 import { smoothstep } from '@core/math';
-import { isShown } from '@core/scene/parts';
 import type { Steps } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
+import { compileHidden } from '@core/scene/warmUp';
 import type { AnchorId, AssemblyState, ChaseReading, PartId, RegionId } from '../ids';
 import { rockingAt } from '../model/motion';
 import { redLightShare } from '../model/physics';
@@ -44,8 +44,6 @@ import { EULER_ORDER, advanceClocks, restingClocks, strokeInputs, whalePose } fr
 import type { StrokeClocks } from './pose';
 import { regionBox } from './regions';
 
-type Drawable = Mesh | Line | Points | Sprite;
-
 const LOCAL_ORDER = 'ZYX';
 const HEAD_ANCHOR_SHARE = 0.12;
 const EMITTER = { x: SNOUT_X - 0.15, y: -0.25 } as const;
@@ -71,15 +69,6 @@ interface Parts {
   readonly blow: Blow;
   readonly squid: Squid;
   readonly pulses: Pulses;
-}
-
-function isDrawable(object: Object3D): object is Drawable {
-  return (
-    object instanceof Mesh ||
-    object instanceof Line ||
-    object instanceof Points ||
-    object instanceof Sprite
-  );
 }
 
 function bearing(azimuthRad: number, elevationRad: number, out: Vector3): Vector3 {
@@ -222,12 +211,7 @@ class SpermWhaleAssembly implements Assembly {
 
   warmUp(compile: Compile): void {
     this.compile = compile;
-    const seen = new Set<Material | Material[]>();
-    this.root.traverse((object) => {
-      if (!isDrawable(object) || isShown(object) || seen.has(object.material)) return;
-      seen.add(object.material);
-      compile(object).catch(() => undefined);
-    });
+    compileHidden(this.root, (object) => void compile(object).catch(() => undefined));
   }
 
   dispose(): void {

@@ -1,3 +1,5 @@
+import { wrapInto } from '@core/math';
+
 export type CurvePoint = readonly [time: number, value: number];
 
 export type Curve = (time: number) => number;
@@ -81,7 +83,7 @@ export function monotoneCurve(points: readonly CurvePoint[], period: number): Cu
   const slopeAtKnot = tangents(slopes);
   const start = knots[0][0];
   return (time) => {
-    const local = start + ((((time - start) % period) + period) % period);
+    const local = start + wrapInto(time - start, period);
     let index = 0;
     while (index < knots.length - 2 && knots[index + 1][0] <= local) index += 1;
     const [fromTime, from] = knots[index];

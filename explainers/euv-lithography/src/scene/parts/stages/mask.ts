@@ -1,7 +1,8 @@
 import { MeshStandardMaterial, PlaneGeometry } from 'three';
 import type { Object3D } from 'three';
+import { registered, meshOf } from '@core/scene/meshes';
 import { MASK } from '../../../model/layout';
-import { mesh, registeredMaterial, registeredMesh } from '../context';
+import { mesh } from '../context';
 import type { PartContext } from '../context';
 import { Bin, rod, slab } from '../optics/geo';
 import {
@@ -36,7 +37,7 @@ export function buildMask(context: PartContext, carriage: Object3D): void {
     'maskPlate',
   );
   const texture = maskPatternTexture(context);
-  const material = registeredMaterial(
+  const material = registered(
     context,
     'mask',
     new MeshStandardMaterial({
@@ -49,13 +50,12 @@ export function buildMask(context: PartContext, carriage: Object3D): void {
       emissiveIntensity: PATTERN_GLOW,
     }),
   );
-  const pattern = registeredMesh(
+  const pattern = meshOf(
     context,
     new PlaneGeometry(MASK.patternM.height, MASK.patternM.width)
       .rotateX(Math.PI / 2)
       .translate(x, PLATE_BOTTOM - PATTERN_GAP, z),
-    'mask',
-    material,
+    registered(context, 'mask', material),
   );
   carriage.add(plate, pattern);
 }

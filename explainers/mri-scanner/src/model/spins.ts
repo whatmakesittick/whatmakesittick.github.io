@@ -1,4 +1,5 @@
 import { clamp, lerp, smoothstep, toRadians } from '@core/math';
+import { seededRandom } from '@core/random';
 import type { FieldId, Point, TissueId, WeightingId } from '../ids';
 import { MOMENTS, PHASE_RANGES, realMs, WEIGHTINGS } from './sequence';
 import { RELAXATION } from './tissues';
@@ -21,20 +22,7 @@ export const SPIN_COUNT = 64;
 const SPIN_SEED = 20_260_312;
 const JITTER = 0.18;
 const FADE_START_UNITS = 800;
-const UINT32_RANGE = 2 ** 32;
-const MULBERRY = { increment: 0x6d2b79f5, shiftA: 15, shiftB: 7, shiftC: 14, mixB: 61 } as const;
-
 const RESTING: Point = [0, 0, -1];
-
-function seededRandom(seed: number): () => number {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + MULBERRY.increment) >>> 0;
-    let value = Math.imul(state ^ (state >>> MULBERRY.shiftA), state | 1);
-    value ^= value + Math.imul(value ^ (value >>> MULBERRY.shiftB), value | MULBERRY.mixB);
-    return ((value ^ (value >>> MULBERRY.shiftC)) >>> 0) / UINT32_RANGE;
-  };
-}
 
 function randomUnit(random: () => number): Point {
   const z = random() * 2 - 1;

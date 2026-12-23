@@ -6,11 +6,12 @@ import type {
   MeshStandardMaterial,
   WebGLProgramParametersWithUniforms,
 } from 'three';
+import { meshOf } from '@core/scene/meshes';
 import { chainShaderPatch } from '@core/scene/shaderPatch';
 import type { PartId } from '../../ids';
 import { THEME } from '../../theme';
 import { FINISHES } from '../finishes';
-import { partMaterial, trackedMesh } from './context';
+import { partMaterial } from './context';
 import type { PartContext } from './context';
 import { inject } from './shaderChunks';
 
@@ -239,8 +240,8 @@ export class Liquid {
   constructor(context: PartContext, spec: LiquidSpec) {
     this.uniforms = createUniforms(spec.kind);
     this.material = liquidMaterial(context, spec, this.uniforms);
-    this.half = trackedMesh(context, ensureAlong(spec.half), this.material);
-    this.full = spec.full ? trackedMesh(context, ensureAlong(spec.full), this.material) : null;
+    this.half = meshOf(context, ensureAlong(spec.half), this.material);
+    this.full = spec.full ? meshOf(context, ensureAlong(spec.full), this.material) : null;
     this.flowRate = spec.flowRate ?? 0;
     this.sync();
   }

@@ -1,5 +1,6 @@
 import { BufferAttribute, BufferGeometry, Color, DynamicDrawUsage, Sphere, Vector3 } from 'three';
 import type { Matrix4 } from 'three';
+import { FULL_TURN } from '@core/math';
 import type { Point } from '../../../ids';
 import {
   CABLE_PULLEY_RADIUS_M as r,
@@ -142,7 +143,7 @@ export function cableSet(): CableSet {
           previous.copy(side.normalize());
           lift.crossVectors(tangent, side);
           for (let s = 0; s < SIDES; s++) {
-            const angle = (s / SIDES) * Math.PI * 2;
+            const angle = (s / SIDES) * FULL_TURN;
             around
               .copy(side)
               .multiplyScalar(Math.cos(angle))

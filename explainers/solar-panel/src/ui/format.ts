@@ -28,22 +28,6 @@ const DEPTH_DIGITS: readonly (readonly [below: number, digits: number])[] = [
   [10, 1],
 ];
 
-export const PHASE_KEYS: Record<PhaseId, string> = {
-  dawn: 'timeline.phase.dawn',
-  morning: 'timeline.phase.morning',
-  noon: 'timeline.phase.noon',
-  afternoon: 'timeline.phase.afternoon',
-  dusk: 'timeline.phase.dusk',
-};
-
-export const JUMP_KEYS: Record<PhaseId, string> = {
-  dawn: 'timeline.jump.dawn',
-  morning: 'timeline.jump.morning',
-  noon: 'timeline.jump.noon',
-  afternoon: 'timeline.jump.afternoon',
-  dusk: 'timeline.jump.dusk',
-};
-
 const DURING_KEYS: Record<PhaseId, string> = {
   dawn: 'timeline.during.dawn',
   morning: 'timeline.during.morning',

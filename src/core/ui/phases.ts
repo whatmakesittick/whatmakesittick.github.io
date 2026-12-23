@@ -6,6 +6,25 @@ const PERCENT = 100;
 const SHARE_DECIMALS = 2;
 const PHASE_MIN_WIDTH = 'var(--phase-min-width, 0px)';
 
+export function phaseKey(id: string): string {
+  return `timeline.phase.${id}`;
+}
+
+export function createPhases<Id extends string>(
+  ids: readonly Id[],
+  ranges: Readonly<Record<Id, Readonly<Pick<Phase, 'start' | 'end'>>>>,
+  tones: Readonly<Record<Id, string>>,
+): readonly Phase[] {
+  return ids.map((id) => ({
+    id,
+    start: ranges[id].start,
+    end: ranges[id].end,
+    labelKey: phaseKey(id),
+    jumpLabelKey: `timeline.jump.${id}`,
+    tone: tones[id],
+  }));
+}
+
 export function phaseAt(
   timeline: Pick<Timeline, 'phases' | 'cycle' | 'loop'>,
   phase: number,

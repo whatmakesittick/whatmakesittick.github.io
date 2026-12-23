@@ -1,7 +1,7 @@
 import { BufferAttribute, BufferGeometry, DoubleSide, Mesh, ShaderMaterial } from 'three';
 import type { Camera } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
-import { registered } from '../context';
+import { registered } from '@core/scene/meshes';
 import type { PartContext } from '../context';
 import { WATER_LIGHT_GLSL } from './waterLight';
 import type { WaterLight } from './waterLight';

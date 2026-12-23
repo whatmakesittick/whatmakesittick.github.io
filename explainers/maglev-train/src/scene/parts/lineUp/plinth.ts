@@ -1,6 +1,8 @@
 import type { Group } from 'three';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
-import { finishMesh, label, namedGroup } from '../context';
+import { finishMesh } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
+import { label } from '../context';
 import type { PartContext } from '../context';
 import type { Point2 } from '../inset/strokes';
 import { PLINTH, SLICE } from './constants';

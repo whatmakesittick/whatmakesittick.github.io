@@ -1,5 +1,5 @@
 import { Euler, Quaternion, Vector3 } from 'three';
-import { clamp, lerp, smoothstep, toRadians } from '@core/math';
+import { clamp, lerp, smoothstep, toRadians, FULL_TURN } from '@core/math';
 import { solveTwoBone } from '@core/rig/ik';
 import type { Point, Quat, SkeletonTransforms } from '../../ids';
 import { FIT_KEYS, HEEL_STRIKES, STEP_SECONDS } from '../phases';
@@ -74,7 +74,7 @@ export function hangingArm(side: 'right' | 'left'): JointAngles {
 
 export function leftArm(seconds: number, leftHipSwing: number): JointAngles {
   const share = walkShare(seconds);
-  const elbowSwing = Math.cos((2 * Math.PI * seconds) / STRIDE_SECONDS);
+  const elbowSwing = Math.cos((FULL_TURN * seconds) / STRIDE_SECONDS);
   return {
     ...hangingArm('left'),
     leftShoulderPitch: -ARM_SWING_SHARE * leftHipSwing * share,

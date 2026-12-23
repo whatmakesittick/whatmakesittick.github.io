@@ -1,9 +1,10 @@
 import { Color, CylinderGeometry, Matrix4, PlaneGeometry, Vector3 } from 'three';
 import type { IUniform, Mesh, Object3D } from 'three';
 import { lerp, smoothstep } from '@core/math';
+import { meshOf } from '@core/scene/meshes';
 import type { VehicleReading } from '../../../ids';
 import { applyVehiclePose } from '../../pose';
-import { instancedOf, meshOf, namedGroup } from '../context';
+import { instancedOf, namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { RENDER_ORDER, VAPOUR } from './constants';
 import { glowMaterial, value } from './materials';

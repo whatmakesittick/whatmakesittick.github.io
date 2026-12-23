@@ -1,10 +1,11 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { fill } from '@core/ui/page.testkit';
 import { CATCH_THRUST_N, LEAP_THRUST_N, MOMENTS, RUN_SECONDS, SPRINT_THRUST_N } from '../model';
 import { createThrusterCarStore } from '../state';
 import type { ThrusterCarStoreState } from '../state';
 import { THEME } from '../theme';
 import { THRUSTER_CAR_READOUTS } from './readouts';
-import { TEST_LOCALE, fill, initTestLocale } from './testing';
+import { TEST_LOCALE, initTestLocale } from './testing';
 
 const { units } = TEST_LOCALE;
 const CATCH_SECONDS_IN = 12;

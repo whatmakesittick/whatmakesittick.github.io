@@ -1,7 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { fill } from '@core/ui/page.testkit';
 import { strokeAt } from '../model';
 import { depthText, downbeatLeg, elbowText, rollSide, sideText } from './text';
-import { TEST_LOCALE, fill, initTestLocale } from './testing';
+import { TEST_LOCALE, initTestLocale } from './testing';
 
 const { chapters, units } = TEST_LOCALE;
 const OPTIONS = { pace: 'middle', kick: 'six', breathing: 'none', headUp: false } as const;

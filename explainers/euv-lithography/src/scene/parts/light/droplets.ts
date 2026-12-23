@@ -1,10 +1,11 @@
 import { Matrix4, Quaternion, SphereGeometry, Vector3 } from 'three';
 import type { InstancedMesh, Object3D, Mesh } from 'three';
 import { lerp, smoothstep } from '@core/math';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
 import { DROPLET_PATH } from '../../../model/path';
 import { waypoint } from '../../../model/layout';
-import { mesh, namedGroup } from '../context';
+import { mesh } from '../context';
 import { instanced } from '../kit';
 import type { Frame, PartContext } from '../context';
 import {

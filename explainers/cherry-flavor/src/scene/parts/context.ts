@@ -1,19 +1,17 @@
-import { Group, InstancedMesh, Mesh } from 'three';
+import { InstancedMesh, Mesh } from 'three';
 import type { BufferGeometry, Material, MeshStandardMaterial, Object3D } from 'three';
-import type { MaterialFinish, MaterialLibrary } from '@core/scene/materials';
-import type { STRUCTURE_GROUP, UNDIMMED_GROUP } from '@core/scene/materials';
+import type { MaterialFinish, PartGroup } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
+import type { MeshContext } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
-import type { ResourceTracker } from '@core/scene/resources';
 import type { SceneTextures } from '@core/scene/textures';
 import type { AssemblyState, PartId, Point } from '../../ids';
 import { FINISHES } from '../finishes';
 import type { Finish } from '../finishes';
 
-export type EmphasisGroup = PartId | typeof STRUCTURE_GROUP | typeof UNDIMMED_GROUP;
+export type EmphasisGroup = PartGroup<PartId>;
 
-export interface PartContext {
-  readonly materials: MaterialLibrary;
-  readonly tracker: ResourceTracker;
+export interface PartContext extends MeshContext<EmphasisGroup> {
   readonly textures: SceneTextures;
   readonly labels: Map<PartId, Object3D>;
 }
@@ -23,13 +21,6 @@ export interface Section {
   setState(state: AssemblyState): void;
   update?(deltaSeconds: number): boolean;
   refresh?(): void;
-}
-
-export function namedGroup(name: string, parent?: Object3D): Group {
-  const group = new Group();
-  group.name = name;
-  parent?.add(group);
-  return group;
 }
 
 export function label(
@@ -72,22 +63,10 @@ export function addShaded(
   group: EmphasisGroup,
   shader: Material,
 ): Mesh {
-  const mesh = new Mesh(
-    context.tracker.track(geometry),
-    registeredMaterial(context, group, shader),
-  );
+  const mesh = new Mesh(context.tracker.track(geometry), registered(context, group, shader));
   mesh.name = group;
   parent.add(mesh);
   return mesh;
-}
-
-export function registeredMaterial<M extends Material>(
-  context: PartContext,
-  group: EmphasisGroup,
-  shader: M,
-): M {
-  context.materials.register(group, context.tracker.track(shader));
-  return shader;
 }
 
 export function instanced(

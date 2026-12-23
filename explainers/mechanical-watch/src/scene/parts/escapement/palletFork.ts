@@ -1,6 +1,7 @@
 import { Group } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { toRadians } from '@core/math';
+import { meshOf, registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { PartId } from '../../../ids';
 import { PALLET_STAFF } from '../../../model/layout';
@@ -10,7 +11,7 @@ import { extrudeOutline } from '../../geometry/extrude';
 import { merge } from '../../geometry/merge';
 import { hullOfCircles } from '../../geometry/outline';
 import { arbor, rod } from '../../geometry/solids';
-import { partMesh, registeredMesh } from '../context';
+import { partMesh } from '../context';
 import type { PartContext } from '../context';
 import {
   LEVER_LINE,
@@ -65,7 +66,9 @@ export class PalletForkPart {
     this.object.add(partMesh(context, forkGeometry(), 'palletFork', 'steel'));
     STONES.forEach((id) => {
       const geometry = extrudeOutline(stoneLayout(id).corners, PALLETS.stone[0], PALLETS.stone[1]);
-      this.object.add(registeredMesh(context, geometry, STONE_PARTS[id], rubyMaterial()));
+      this.object.add(
+        meshOf(context, geometry, registered(context, STONE_PARTS[id], rubyMaterial())),
+      );
     });
     frame.add(this.object);
     const leverTop = FORK.level[1] + ANCHOR_LIFT_MM;

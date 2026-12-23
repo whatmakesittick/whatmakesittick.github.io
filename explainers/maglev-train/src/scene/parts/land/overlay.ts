@@ -1,6 +1,7 @@
 import { MeshBasicMaterial, PlaneGeometry } from 'three';
 import type { MeshBasicMaterialParameters } from 'three';
-import { LINE_GROUP, registeredMaterial } from '../context';
+import { registered } from '@core/scene/meshes';
+import { LINE_GROUP } from '../context';
 import type { PartContext } from '../context';
 
 const QUARTER_TURN = Math.PI / 2;
@@ -20,7 +21,7 @@ export function overlayMaterial(
   context: PartContext,
   look: MeshBasicMaterialParameters,
 ): MeshBasicMaterial {
-  return registeredMaterial(
+  return registered(
     context,
     LINE_GROUP,
     new MeshBasicMaterial({ transparent: true, depthWrite: false, ...look }),

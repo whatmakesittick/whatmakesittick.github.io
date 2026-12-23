@@ -1,9 +1,10 @@
 import { ConeGeometry, CylinderGeometry, MeshBasicMaterial } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { registered, meshOf } from '@core/scene/meshes';
 import { chainShaderPatch } from '@core/scene/shaderPatch';
 import { ARMS, CATCH } from '../../../model/layout';
 import { THEME } from '../../../theme';
-import { meshOf, merged, owned } from '../context';
+import { merged } from '../context';
 import type { PartContext } from '../context';
 import { Members, unitBox } from './members';
 import type { Rig } from './rig';
@@ -61,7 +62,7 @@ export class Guides {
 
   constructor(context: PartContext, rig: Rig) {
     const tone = (group: 'arms' | 'carriage') =>
-      owned(context, group, new MeshBasicMaterial({ color: THEME.armForce }));
+      registered(context, group, new MeshBasicMaterial({ color: THEME.armForce }));
     const arms = chainShaderPatch(tone('arms'), 'hideNear', hideNear);
     const arcs = arcDashes().instanced(context, unitBox(), arms);
     rig.carriage.add(arcs);

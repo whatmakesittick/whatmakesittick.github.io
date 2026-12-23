@@ -1,5 +1,4 @@
-import { wrapPhase } from '@core/store';
-import { clamp, toRadians } from '@core/math';
+import { clamp, toRadians, wrapInto } from '@core/math';
 import { PHASE_IDS } from '../ids';
 import type { FlowReading, MomentId, PhaseId, PlanePoint, PortId, PortReading } from '../ids';
 import { CRANK_Y, ENGINE_GEOMETRY } from './scale';
@@ -37,7 +36,7 @@ export const MOMENTS: Readonly<Record<MomentId, number>> = {
 };
 
 export function wrapDegrees(angle: number): number {
-  return wrapPhase(angle, CYCLE_DEG);
+  return wrapInto(angle, CYCLE_DEG);
 }
 
 export function shortestDelta(from: number, to: number): number {

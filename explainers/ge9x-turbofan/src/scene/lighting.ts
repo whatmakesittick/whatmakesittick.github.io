@@ -1,19 +1,9 @@
-import type { DirectionalLight } from 'three';
-import type { Lighting } from '@core/scene/lighting';
+import { applyLights } from '@core/scene/lighting';
+import type { Lighting, LightName, LightSetting } from '@core/scene/lighting';
 import { activeScheme } from '@core/theme';
 import type { Scheme } from '@core/theme';
 
 type Triple = readonly [number, number, number];
-
-interface LightSetting {
-  readonly color: string;
-  readonly intensity: number;
-  readonly position: Triple;
-}
-
-type LightName = 'key' | 'fill' | 'rim';
-
-const LIGHT_NAMES: readonly LightName[] = ['key', 'fill', 'rim'];
 
 const POSITIONS: Readonly<Record<LightName, Triple>> = {
   key: [-55, 85, 60],
@@ -43,25 +33,9 @@ export function ge9xLightSettings(scheme: Scheme): Readonly<Record<LightName, Li
   };
 }
 
-function apply(light: DirectionalLight, setting: LightSetting): () => void {
-  const color = light.color.clone();
-  const intensity = light.intensity;
-  const position = light.position.clone();
-  light.color.set(setting.color);
-  light.intensity = setting.intensity;
-  light.position.set(...setting.position);
-  return () => {
-    light.color.copy(color);
-    light.intensity = intensity;
-    light.position.copy(position);
-  };
-}
-
 export function ge9xLight(
   lighting: Pick<Lighting, LightName>,
   scheme: Scheme = activeScheme(),
 ): () => void {
-  const settings = ge9xLightSettings(scheme);
-  const restorers = LIGHT_NAMES.map((name) => apply(lighting[name], settings[name]));
-  return () => restorers.forEach((restore) => restore());
+  return applyLights(lighting, ge9xLightSettings(scheme));
 }

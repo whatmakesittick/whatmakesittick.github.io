@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { seededRandom } from '@core/random';
 import {
   TONE,
   createField,
@@ -11,7 +12,6 @@ import {
   tintPixels,
 } from './lipidField';
 import type { Field } from './lipidField';
-import { seededRandom } from './random';
 
 const SIZE = 64;
 const FACE = {

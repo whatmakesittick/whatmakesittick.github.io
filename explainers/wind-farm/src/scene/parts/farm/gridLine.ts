@@ -1,9 +1,10 @@
 import { InstancedMesh, Matrix4, Mesh } from 'three';
 import type { Group } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, Point } from '../../../ids';
 import { GRID_LINE_END, PYLON_SPACING_M, SUBSTATION } from '../../../model';
 import { FINISHES } from '../../finishes';
-import { label, namedGroup } from '../context';
+import { label } from '../context';
 import type { PartContext } from '../context';
 import { conductorGeometry } from './conductors';
 import type { Span } from './conductors';

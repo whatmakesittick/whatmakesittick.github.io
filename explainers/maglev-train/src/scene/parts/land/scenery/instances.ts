@@ -1,10 +1,11 @@
 import { Color, Matrix4, Vector3 } from 'three';
 import type { BufferGeometry, InstancedMesh } from 'three';
+import type { Random } from '@core/random';
 import type { MaterialFinish } from '@core/scene/materials';
 import { LINE_GROUP, instancesOf } from '../../context';
 import type { PartContext } from '../../context';
 import { between } from '../random';
-import type { Random, Range } from '../random';
+import type { Range } from '../random';
 
 type Triple = readonly [number, number, number];
 

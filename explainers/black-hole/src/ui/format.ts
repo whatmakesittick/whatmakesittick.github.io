@@ -1,7 +1,6 @@
 import { formatCompact, formatFixed, formatNumber } from '@core/format';
 import { t } from '@core/i18n';
-import { PHASE_IDS } from '../ids';
-import type { FlashTone, PhaseId } from '../ids';
+import type { FlashTone } from '../ids';
 import { phaseIdAt } from '../model';
 import type { BlackHole } from '../model';
 import { REAL_TIME_SPEED, playbackFactor } from '../playback';
@@ -24,17 +23,6 @@ const TIDE_FLOOR_G = 1e-4;
 const TIDE_COMPACT_G = 1e5;
 const SIGNIFICANT_DIGITS = 2;
 const HORIZON_MILLION_DIGITS = 3;
-
-function phaseKeys(group: string): Readonly<Record<PhaseId, string>> {
-  return Object.fromEntries(PHASE_IDS.map((id) => [id, `timeline.${group}.${id}`])) as Record<
-    PhaseId,
-    string
-  >;
-}
-
-export const PHASE_KEYS = phaseKeys('phase');
-export const JUMP_KEYS = phaseKeys('jump');
-const DURING_KEYS = phaseKeys('during');
 
 function whole(value: number): string {
   return formatFixed(value, WHOLE);
@@ -70,7 +58,10 @@ export function formatPhase(phase: number): string {
 }
 
 export function describePhase(phase: number): string {
-  return t('timeline.value', { time: formatPhase(phase), phase: t(DURING_KEYS[phaseIdAt(phase)]) });
+  return t('timeline.value', {
+    time: formatPhase(phase),
+    phase: t(`timeline.during.${phaseIdAt(phase)}`),
+  });
 }
 
 export function formatSpeed(speed: number): string {

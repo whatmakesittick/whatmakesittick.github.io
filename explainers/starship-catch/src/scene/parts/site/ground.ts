@@ -7,10 +7,10 @@ import {
   Vector2,
 } from 'three';
 import type { Texture, WebGLProgramParametersWithUniforms } from 'three';
+import { registered } from '@core/scene/meshes';
 import { chainShaderPatch, glslFloat } from '@core/scene/shaderPatch';
 import { SITE } from '../../../model/layout';
 import { SUN, THEME, sunDirection } from '../../../theme';
-import { owned } from '../context';
 import type { PartContext } from '../context';
 import { FLAME_GAIN, flameLit } from '../flameLight';
 import { WARPS } from './plan';
@@ -409,7 +409,7 @@ export function createGround(
     });
     flameLit(material, FLAME_GAIN.ground);
     const geometry = context.tracker.track(withShadows ? tileGeometry() : discGeometry());
-    const mesh = new Mesh(geometry, owned(context, 'site', material));
+    const mesh = new Mesh(geometry, registered(context, 'site', material));
     mesh.name = `ground-${id}`;
     mesh.frustumCulled = false;
     return mesh;

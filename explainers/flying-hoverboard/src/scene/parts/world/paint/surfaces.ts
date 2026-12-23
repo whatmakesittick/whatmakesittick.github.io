@@ -1,3 +1,4 @@
+import { wrapInto } from '@core/math';
 import { hash2, tileNoise } from '../noise';
 import { APRON } from '../site';
 import { STONE_TILE_M } from './layouts';
@@ -132,8 +133,7 @@ export function stoneTexel(u: number, v: number): Rgba {
   const edgeV = Math.min(inCourse, 1 - inCourse) / courses;
   const edgeU = Math.min(inBlock, 1 - inBlock) / blocks;
   const toJoint = Math.min(edgeU, edgeV) * STONE_TILE_M;
-  const blockTone =
-    base + tone * (hash2(course, ((block % blocks) + blocks) % blocks, seed + 1) - 0.5);
+  const blockTone = base + tone * (hash2(course, wrapInto(block, blocks), seed + 1) - 0.5);
   const weather = tileNoise(u, v, 8, 8, 4, seed + 2);
   const level =
     blockTone * (0.75 + 0.5 * weather) * (0.8 + 0.2 * ramp(toJoint, joint, joint + chamfer));

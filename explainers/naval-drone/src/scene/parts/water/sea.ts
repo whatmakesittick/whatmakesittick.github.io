@@ -12,8 +12,8 @@ import {
 } from 'three';
 import type { Camera, Object3D, Texture } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { LIGHT_RIG, SEA } from '../../constants';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import { HULL_MASK_GLSL, hullPlanRange, hullPlanTexture } from './hullPlan';
 import { rippleTexture } from './seaMaps';

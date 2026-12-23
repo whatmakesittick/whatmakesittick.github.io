@@ -1,6 +1,7 @@
 import { Group, MeshStandardMaterial } from 'three';
 import type { BufferGeometry, Mesh, Object3D, Texture } from 'three';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { meshOf, registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { depthToY } from '../../../model/scale';
 import { OIL_WATER_CONTACT_M, RESERVOIR_FLUIDS } from '../../../model/wellPlan';
@@ -13,7 +14,7 @@ import type { Band, BandId } from '../../geometry/strata';
 import { slotHalfWidth } from '../../geometry/wellColumn';
 import { rockTexture } from '../canvasTextures';
 import type { RockPattern } from '../canvasTextures';
-import { partMesh, registeredMesh } from '../context';
+import { partMesh } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 import { bandGeometry } from './bandGeometry';
 
@@ -135,7 +136,7 @@ export class RockPart {
       color: BAND_TONES[band.id],
       map: textures[style.pattern],
     });
-    const mesh = registeredMesh(context, built.geometry, style.group, material);
+    const mesh = meshOf(context, built.geometry, registered(context, style.group, material));
     return {
       mesh,
       cutIndexCount: built.cutIndexCount,

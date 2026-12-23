@@ -1,9 +1,10 @@
 import { Color, ConeGeometry, CylinderGeometry, MeshBasicMaterial, Object3D } from 'three';
+import { registered } from '@core/scene/meshes';
 import type { RunReading } from '../../../ids';
 import { FACE_AREA_M2 } from '../../../model/constants';
 import { earthKpa } from '../../../model/pressure';
 import { THEME } from '../../../theme';
-import { instancedOf, namedGroup, owned } from '../context';
+import { instancedOf, namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { R_IN } from './segments';
 
@@ -20,7 +21,7 @@ const ARROWS = [
 ] as const;
 
 export function buildForces(context: PartContext) {
-  const material = owned(context, 'forceArrows', new MeshBasicMaterial({ toneMapped: false }));
+  const material = registered(context, 'forceArrows', new MeshBasicMaterial({ toneMapped: false }));
   const [shafts, heads] = [
     new CylinderGeometry(0.1, 0.1, 1, 8).translate(0, 0.5, 0),
     new ConeGeometry(0.28, HEAD, 12).translate(0, -HEAD / 2, 0),

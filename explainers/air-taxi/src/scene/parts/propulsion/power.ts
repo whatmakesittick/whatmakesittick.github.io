@@ -10,6 +10,7 @@ import {
   Vector3,
 } from 'three';
 import type { BufferGeometry, Material, Mesh } from 'three';
+import { meshOf } from '@core/scene/meshes';
 import type { Point, Side, StationId } from '../../../ids';
 import {
   BATTERY_PACKS,
@@ -20,7 +21,6 @@ import {
   wingChordY,
 } from '../../../model/layout';
 import type { PartContext } from '../context';
-import { meshOf } from '../context';
 import { CUTAWAY } from './constants';
 import type { Finishes } from './finishes';
 import { merge } from './shapes';

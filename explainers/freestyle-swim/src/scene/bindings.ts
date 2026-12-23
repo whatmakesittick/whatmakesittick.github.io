@@ -1,6 +1,6 @@
+import { DoubleBuffer } from '@core/scene/doubleBuffer';
 import { bindPresets } from '@core/scene/presetBinder';
 import type { LabelPolicy, PresetTargets } from '@core/scene/presetBinder';
-import type { AssemblyState } from '../ids';
 import { PRESETS, createAssemblyState, toAssemblyState } from '../state';
 import type { Preset, SwimStore, SwimStoreState } from '../state';
 import type { SwimController } from './controller';
@@ -10,26 +10,12 @@ export interface SceneTargets extends PresetTargets {
   labelVisibility: LabelPolicy;
 }
 
-class DoubleBufferedAssemblyState {
-  private heldByAssembly: AssemblyState;
-  private free: AssemblyState;
-
-  constructor(source: SwimStoreState) {
-    this.heldByAssembly = createAssemblyState(source);
-    this.free = createAssemblyState(source);
-  }
-
-  handOver(state: SwimStoreState): AssemblyState {
-    const next = toAssemblyState(state, state.phase, state.playing, this.free);
-    this.free = this.heldByAssembly;
-    this.heldByAssembly = next;
-    return next;
-  }
-}
-
 export async function bindStore(store: SwimStore, targets: SceneTargets): Promise<() => void> {
   const { swim, labelVisibility } = targets;
-  const assemblyState = new DoubleBufferedAssemblyState(store.getState());
+  const assemblyState = new DoubleBuffer(
+    () => createAssemblyState(store.getState()),
+    (free, state: SwimStoreState) => toAssemblyState(state, state.phase, state.playing, free),
+  );
   const push = (state: SwimStoreState) => swim.setState(assemblyState.handOver(state));
   await swim.build(assemblyState.handOver(store.getState()));
   push(store.getState());

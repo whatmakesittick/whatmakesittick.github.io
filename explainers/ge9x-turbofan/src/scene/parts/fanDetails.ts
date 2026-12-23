@@ -11,6 +11,7 @@ import type { Group, Material } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { FULL_TURN, lerp, toRadians } from '@core/math';
 import type { MaterialFinish } from '@core/scene/materials';
+import { namedGroup } from '@core/scene/parts';
 import { FAN_BLADES } from '../../model/engineFacts';
 import { SPIN_SENSE } from '../../model/scale';
 import { FAN, SEGMENTS } from '../constants';
@@ -22,7 +23,7 @@ import { closedLoop, revolve } from '../geometry/revolve';
 import { appendRing, emptyRing, ringGeometry } from '../geometry/rows';
 import type { AccessDoor, RivetRow } from './detailPatches';
 import type { PartContext } from './context';
-import { STRUCTURE_GROUP, coreMaterial, cutMaterial, material, mesh, namedGroup } from './context';
+import { STRUCTURE_GROUP, coreMaterial, cutMaterial, material, mesh } from './context';
 
 type Crest = readonly (readonly [x: number, height: number])[];
 

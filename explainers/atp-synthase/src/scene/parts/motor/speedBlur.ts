@@ -1,10 +1,10 @@
 import { CylinderGeometry, Group, TorusGeometry } from 'three';
 import type { Material } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import { C_RING, spanLength } from '../../../model/scale';
 import { PROTON_FORM, SPEED_BLUR } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { ringLayout } from '../../geometry/ringLayout';
-import { finishMesh } from '../context';
 import type { PartContext } from '../context';
 import { Variants } from '../variants';
 

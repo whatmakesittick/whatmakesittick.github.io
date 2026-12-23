@@ -15,6 +15,7 @@ import {
 import type { MeshStandardMaterial, Object3D, BufferGeometry } from 'three';
 import { clamp } from '@core/math';
 import type { MaterialFinish } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { Point, SpinReading, TissueId } from '../../../ids';
 import { TISSUE_IDS } from '../../../ids';
@@ -27,7 +28,7 @@ import {
   VOXEL_LEADER,
 } from '../../../model/layout';
 import { TISSUE_TONES } from '../../../theme';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 import { FIELD_ARROW, NET_ARROW, VOXEL_LOOK } from './looks';
 
@@ -209,7 +210,7 @@ function buildArrow(
   ghostFinish?: MaterialFinish,
 ): Arrow {
   const pivot = new Group();
-  const shaft = partMesh(
+  const shaft = finishMesh(
     context,
     new CylinderGeometry(look.shaftRadius, look.shaftRadius, 1, look.segments).translate(
       0,
@@ -219,7 +220,7 @@ function buildArrow(
     group,
     finish,
   );
-  const head = partMesh(
+  const head = finishMesh(
     context,
     new ConeGeometry(look.headRadius, look.headLength, look.segments).translate(
       0,
@@ -294,13 +295,13 @@ export class VoxelInset {
     inset.add(this.arrows, this.glass);
     this.spins.add(
       inset,
-      partMesh(
+      finishMesh(
         context,
         mergeParts([...frameEdges(), ...leaderDashes(), leaderTarget()]),
         'spinArrows',
         EDGE_FINISH,
       ),
-      partMesh(
+      finishMesh(
         context,
         rod(LEADER_FROM, LEADER_TO, VOXEL_LOOK.leaderCoreRadius),
         'spinArrows',

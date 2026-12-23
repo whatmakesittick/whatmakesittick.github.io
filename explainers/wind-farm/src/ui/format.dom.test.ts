@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { fill } from '@core/ui/page.testkit';
 import { GEAR_RATIO, MAX_RPM, generatorRpm } from '../model';
 import {
   formatBrake,
@@ -22,7 +23,7 @@ import {
   formatVoltages,
   formatWind,
 } from './format';
-import { TEST_LOCALE, fill, initTestLocale } from './testing';
+import { TEST_LOCALE, initTestLocale } from './testing';
 
 const { units, chapters } = TEST_LOCALE;
 

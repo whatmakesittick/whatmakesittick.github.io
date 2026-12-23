@@ -1,6 +1,7 @@
 import type { Steps } from '@core/scene/pacing';
+import { namedGroup } from '@core/scene/parts';
 import { ANCHOR_POINTS, PART_POINTS } from '../../model/layout';
-import { label, namedGroup, sceneAnchor } from './context';
+import { label, sceneAnchor } from './context';
 import type { PartContext, Section } from './context';
 import { BeamPart } from './light/beam';
 import { CloseUp } from './closeUp';

@@ -1,5 +1,6 @@
 import { BufferAttribute, BufferGeometry, Color, Group } from 'three';
 import type { Mesh, MeshStandardMaterial, Object3D, Vector3 } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import { anchorAt } from '@core/scene/parts';
 import { VALVE_PARTS } from '../../../ids';
@@ -20,7 +21,6 @@ import { FRONTAL_PLANE, insertPlane, sideFilter, subsetGeometry } from '../../ge
 import { ringFrame, ringTube, saddle } from '../../geometry/valveFrame';
 import type { AnnulusLift, RingFrame } from '../../geometry/valveFrame';
 import { ringCentre } from '../../regions';
-import { partMesh } from '../context';
 import type { PartContext } from '../context';
 
 const XYZ = 3;
@@ -212,18 +212,18 @@ export class ValvePart {
     });
     if (this.flap) {
       const { front, back } = ringHalves(ring);
-      this.frontRing = partMesh(context, front, group, FINISHES.ring);
-      this.rings = [this.frontRing, partMesh(context, back, group, FINISHES.ring)];
+      this.frontRing = finishMesh(context, front, group, FINISHES.ring);
+      this.rings = [this.frontRing, finishMesh(context, back, group, FINISHES.ring)];
     } else {
       this.frontRing = null;
-      this.rings = [partMesh(context, ring, group, FINISHES.ring)];
+      this.rings = [finishMesh(context, ring, group, FINISHES.ring)];
     }
     this.sheet = context.tracker.track(sheetGeometry(this.sheets));
     this.starts = sheetStarts(this.sheets);
     this.layout = sheetLayout(this.sheets, this.sheet);
     this.thickPositions = new Float32Array(this.layout.vertexCount * XYZ);
     this.thickNormals = new Float32Array(this.layout.vertexCount * XYZ);
-    this.leaflets = partMesh(context, displayGeometry(this.layout), group, FINISHES.leaflet);
+    this.leaflets = finishMesh(context, displayGeometry(this.layout), group, FINISHES.leaflet);
     this.leaflets.name = LEAFLETS_NAME;
     this.object.add(...this.rings, this.leaflets);
     const { x, y, z } = this.frame.centre;

@@ -1,9 +1,9 @@
 import { BackSide, Color, ShaderMaterial, SphereGeometry, Vector3 } from 'three';
 import type { Camera, Mesh } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { meshOf, registered } from '@core/scene/meshes';
 import { SKY_RADIUS_CM } from '../../../model';
 import { RENDER_ORDER, SKY_DOME } from '../../constants';
-import { registeredMesh } from '../context';
 import type { PartContext } from '../context';
 import type { SkyPalette } from './palette';
 
@@ -65,7 +65,7 @@ export class SkyDomePart {
       SKY_DOME.widthSegments,
       SKY_DOME.heightSegments,
     );
-    this.mesh = registeredMesh(context, geometry, UNDIMMED_GROUP, this.material);
+    this.mesh = meshOf(context, geometry, registered(context, UNDIMMED_GROUP, this.material));
     this.mesh.frustumCulled = false;
     this.mesh.renderOrder = RENDER_ORDER.sky;
     this.mesh.onBeforeRender = (_renderer, _scene, camera: Camera) => {

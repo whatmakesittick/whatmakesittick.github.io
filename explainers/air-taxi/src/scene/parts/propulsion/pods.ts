@@ -1,12 +1,12 @@
 import { Group, Object3D, TorusGeometry } from 'three';
 import type { BufferGeometry, Material, Mesh } from 'three';
+import { meshOf } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import type { PodKind, StationId } from '../../../ids';
 import type { PodSpec } from '../../../model/layout';
 import { TAIL_POD, TIP_POD, hingeOf } from '../../../model/layout';
 import { SPINNER_RADIUS_M } from '../../../model/scale';
 import type { PartContext } from '../context';
-import { meshOf } from '../context';
 import { ROTOR, TAIL_SHAPE, TIP_SHAPE } from './constants';
 import type { Finishes } from './finishes';
 import { internalSet, internalsGroup } from './internals';

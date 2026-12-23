@@ -12,11 +12,13 @@ import {
 } from 'three';
 import type { Group, IUniform, WebGLRenderer } from 'three';
 import { FULL_TURN, clamp, lerp, smoothstep, toRadians } from '@core/math';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import { AXIS_HEIGHT_M, LIP_X, SPIN_SENSE } from '../../model/scale';
 import { HEAT_LOOK, LOOK, STREAMS } from '../constants';
 import type { StreamTable } from '../geometry/streamPaths';
 import type { PartContext, EmphasisGroup } from './context';
-import { UNDIMMED_GROUP, namedGroup, registered } from './context';
+import { UNDIMMED_GROUP } from './context';
 import { HEAT_RAMP_GLSL, heatProfileAt } from './heat';
 import type { HeatUniforms } from './heat';
 import { glslFloat } from './shaderChunks';

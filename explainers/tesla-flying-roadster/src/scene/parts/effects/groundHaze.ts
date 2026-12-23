@@ -1,12 +1,13 @@
 import { BufferAttribute, Color, Vector3 } from 'three';
 import type { Object3D, PointsMaterial } from 'three';
 import { clamp, lerp, smoothstep } from '@core/math';
+import { seededRandom } from '@core/random';
+import type { Random } from '@core/random';
 import { PointCloud } from '@core/scene/pointCloud';
 import { REAR_NOZZLE_IDS } from '../../../ids';
 import type { AssemblyState } from '../../../ids';
 import { REAR_THRUST_FULL_N } from '../../../model/constants';
-import { between, seededRandom } from '../../geometry/effects/random';
-import type { Random } from '../../geometry/effects/random';
+import { between } from '../../geometry/effects/random';
 import type { PartContext } from '../context';
 import type { CarView } from '../types';
 import { GROUND_HAZE, RENDER_ORDER } from './constants';

@@ -1,6 +1,7 @@
 import type { Group, Object3D } from 'three';
 import type { ProfilePoint } from '@core/scene/geometry/lathe';
-import { namedGroup, partMesh } from '../../context';
+import { namedGroup } from '@core/scene/parts';
+import { partMesh } from '../../context';
 import type { PartContext } from '../../context';
 import { AXIS_Y, SEGMENTS } from './constants';
 import { boltRing, merge, turned } from './geometry';

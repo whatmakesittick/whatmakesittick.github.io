@@ -1,7 +1,8 @@
 import type { Group } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { Extent } from '@core/scene/regions';
 import { ANCHOR_POINTS, DESK, LAPTOP, boxSpan } from '../../../model';
-import { label, namedGroup, sceneAnchor } from '../context';
+import { label, sceneAnchor } from '../context';
 import { RACK_FINISHES } from './finishes';
 import { around, middle } from './dims';
 import { box } from './kit';

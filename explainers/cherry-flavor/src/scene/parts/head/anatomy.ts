@@ -14,6 +14,7 @@ import {
 } from 'three';
 import type { MeshStandardMaterial, Object3D, BufferGeometry } from 'three';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { namedGroup } from '@core/scene/parts';
 import type { Point } from '../../../ids';
 import {
   AIRWAY,
@@ -29,7 +30,7 @@ import { CAVITY_BACK, headPieces, silhouette } from '../../geometry/headOutline'
 import { smoothChain } from '../../geometry/outline';
 import type { Flat } from '../../geometry/outline';
 import { slabGeometry } from '../../geometry/slab';
-import { addMesh, label, material, namedGroup } from '../context';
+import { addMesh, label, material } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 import type { Finish } from '../../finishes';
 

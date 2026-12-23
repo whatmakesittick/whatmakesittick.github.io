@@ -1,5 +1,7 @@
 import type { Choice, ViewToggle } from '@core/explainer';
+import { LABELS_ICON } from '@core/ui/icons';
 import { parseOption } from '@core/ui/parse';
+import { viewToggle } from '@core/ui/viewToggles';
 import { PEDAL_IDS, TOUCH_IDS } from '../ids';
 import type { DockViewId } from '../ids';
 import type { PianoStoreState } from '../state';
@@ -14,9 +16,6 @@ const GHOST_ICON =
   '<path d="M6 21V8.5L12 3l6 5.5V21" stroke-dasharray="2.5 2.5" /><path d="M3 21h18" />';
 const FOLLOW_ICON =
   '<circle cx="12" cy="12" r="6.5" /><circle class="icon-fill" cx="12" cy="12" r="2" /><path d="M12 2v3.5" /><path d="M12 18.5V22" /><path d="M2 12h3.5" /><path d="M18.5 12H22" />';
-const LABELS_ICON =
-  '<path d="M3.5 11.5V4.5a1 1 0 0 1 1-1h7l9 9-8 8Z" /><circle cx="8" cy="8" r="1.6" />';
-
 export function applyTouchChoice(state: PianoStoreState, value: string): void {
   state.setTouch(parseOption(value, TOUCH_IDS));
 }
@@ -44,18 +43,7 @@ export const PIANO_CHOICES: readonly Choice<PianoStoreState>[] = [
   },
 ];
 
-function viewToggle(view: DockViewId, shortcut: string, icon: string): ViewToggle {
-  return {
-    view,
-    shortcut,
-    nameKey: `controls.views.${view}.name`,
-    shortKey: `controls.views.${view}.short`,
-    hintKey: `controls.views.${view}.hint`,
-    icon,
-  };
-}
-
-export const VIEW_TOGGLES: readonly ViewToggle[] = [
+export const VIEW_TOGGLES: readonly ViewToggle<DockViewId>[] = [
   viewToggle('sound', 'S', SOUND_ICON),
   viewToggle('wave', 'W', WAVE_ICON),
   viewToggle('inset', 'I', INSET_ICON),

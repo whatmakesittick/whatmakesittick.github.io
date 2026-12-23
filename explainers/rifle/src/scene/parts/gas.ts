@@ -13,7 +13,10 @@ import {
 } from 'three';
 import type { BufferGeometry, PointsMaterial } from 'three';
 import { clamp } from '@core/math';
+import { seededRandom } from '@core/random';
+import type { Random } from '@core/random';
 import { latheAlongX, sampleProfile } from '@core/scene/geometry/lathe';
+import { finishMesh, registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { AssemblyState } from '../../ids';
 import {
@@ -37,9 +40,7 @@ import {
   VENT_WISPS,
 } from '../constants';
 import { FINISHES } from '../finishes';
-import { seededRandom } from '../geometry/random';
-import type { Random } from '../geometry/random';
-import { markDynamic, partMesh, registered } from './context';
+import { markDynamic } from './context';
 import type { PartContext } from './context';
 
 const WHITE_HOT = new Color(THEME.flame);
@@ -471,7 +472,7 @@ export class GasPart {
   }
 
   private buildPlug(context: PartContext): void {
-    const plug = partMesh(context, plugGeometry(), 'gasPort', FINISHES.bright);
+    const plug = finishMesh(context, plugGeometry(), 'gasPort', FINISHES.bright);
     this.plug.add(context.cutaway.opened(plug));
   }
 }

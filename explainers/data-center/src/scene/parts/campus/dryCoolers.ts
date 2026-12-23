@@ -4,10 +4,11 @@ import type { BufferGeometry, Object3D } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { FULL_TURN } from '@core/math';
 import { createMaterial } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import type { Point } from '../../../ids';
 import { DRY_COOLER, DRY_COOLERS, ROOF_PIPE_Y } from '../../../model';
 import { FINISHES } from '../../finishes';
-import { boundInstances, registeredMaterial } from '../context';
+import { boundInstances } from '../context';
 import type { PartContext } from '../context';
 import { PIPE_R, SIDES, at, drawer, mirror, rod } from './pipeKit';
 import type { Draw, Span } from './pipeKit';
@@ -75,7 +76,7 @@ function finMaterial({ context, group }: Draw, length: number, slant: number) {
   const map = context.tracker.track(new CanvasTexture(canvas));
   [map.wrapS, map.wrapT, map.colorSpace] = [RepeatWrapping, RepeatWrapping, SRGBColorSpace];
   map.repeat.set(length / FIN.tileM, slant / FIN.tileM);
-  return registeredMaterial(context, group, createMaterial({ ...FINISHES.coil, map }));
+  return registered(context, group, createMaterial({ ...FINISHES.coil, map }));
 }
 
 function rotorGeometry(): BufferGeometry {

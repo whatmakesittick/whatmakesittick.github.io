@@ -2,10 +2,11 @@ import { CatmullRomCurve3, TubeGeometry, Vector3 } from 'three';
 import type { BufferGeometry, Group } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { box as boxGeometry } from '@core/scene/geometry/box';
+import { namedGroup } from '@core/scene/parts';
 import type { Point } from '../../../ids';
 import { CHIP_ANCHOR, MANIFOLD, SUBJECT_TRAY_Y } from '../../../model';
 import type { BoxSpec } from '../../../model';
-import { label, namedGroup, placement } from '../context';
+import { label, placement } from '../context';
 import {
   COMPUTE_BANDS,
   RACK_X,

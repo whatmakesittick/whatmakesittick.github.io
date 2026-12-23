@@ -1,6 +1,7 @@
 import type { Object3D } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import { THEME } from '../../../theme';
-import { label, namedGroup } from '../context';
+import { label } from '../context';
 import type { PartContext } from '../context';
 import { flatMesh } from '../inset/flat';
 import { merged, segment, triangle } from '../inset/strokes';

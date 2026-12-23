@@ -1,8 +1,8 @@
 import { NormalBlending } from 'three';
 import type { Blending, PointsMaterial, Texture } from 'three';
+import { registered } from '@core/scene/meshes';
 import { createPointMaterial } from '@core/scene/pointCloud';
 import { puffTexture } from '../../geometry/effects/puffTexture';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import { POINT_SIZE_PER_METRE } from './constants';
 

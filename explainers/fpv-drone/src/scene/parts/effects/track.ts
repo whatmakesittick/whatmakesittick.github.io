@@ -8,12 +8,12 @@ import {
   ShaderMaterial,
 } from 'three';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import type { FlightReading } from '../../../ids';
 import { THEME } from '../../../theme';
 import { TRACK } from '../../constants';
 import { TrailSamples } from '../../geometry/trail';
 import type { TrailSample } from '../../geometry/trail';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 
 const VERTEX = /* glsl */ `

@@ -9,7 +9,7 @@ import {
   Vector3,
 } from 'three';
 import type { Blending } from 'three';
-import { registeredMaterial } from '../context';
+import { registered } from '@core/scene/meshes';
 import type { EmphasisGroup, PartContext } from '../context';
 import { RENDER_ORDER, TRAIL } from './constants';
 import { patchShader } from './shader';
@@ -137,7 +137,7 @@ export class Trail {
         fragmentHead: FRAGMENT_HEAD,
         fragment: FRAGMENT,
       });
-      const mesh = new Mesh(geometry, registeredMaterial(context, group, material));
+      const mesh = new Mesh(geometry, registered(context, group, material));
       mesh.renderOrder = ghost ? RENDER_ORDER.ghost : RENDER_ORDER.trail;
       mesh.frustumCulled = false;
       this.object.add(mesh);

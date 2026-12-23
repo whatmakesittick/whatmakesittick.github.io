@@ -1,7 +1,6 @@
 import { formatFixed, formatNumber } from '@core/format';
 import { slowMotionFactor } from '@core/playback';
-import { PHASE_IDS } from '../ids';
-import type { PhaseId, PropellantId } from '../ids';
+import type { PropellantId } from '../ids';
 import { REAL_TIME_SPEED, playbackFactor } from '../model/playback';
 import { phaseIdAt } from '../model/phases';
 import { flightTime } from '../model';
@@ -36,17 +35,6 @@ const SLOWER_PREFIX = '1/';
 const TIMES_SUFFIX = '×';
 const MINUS_SIGN = '−';
 
-function phaseKeys(group: string): Readonly<Record<PhaseId, string>> {
-  return Object.fromEntries(PHASE_IDS.map((id) => [id, `timeline.${group}.${id}`])) as Record<
-    PhaseId,
-    string
-  >;
-}
-
-export const PHASE_KEYS = phaseKeys('phase');
-export const JUMP_KEYS = phaseKeys('jump');
-const DURING_KEYS = phaseKeys('during');
-
 function whole(value: number): string {
   return formatFixed(value, 0);
 }
@@ -71,7 +59,7 @@ export function formatPhase(phase: number): string {
 export function describePhase(phase: number): string {
   return translate('timeline.value', {
     time: formatPhase(phase),
-    phase: translate(DURING_KEYS[phaseIdAt(phase)]),
+    phase: translate(`timeline.during.${phaseIdAt(phase)}`),
   });
 }
 

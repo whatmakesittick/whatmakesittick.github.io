@@ -1,5 +1,6 @@
 import { CylinderGeometry, Group, InstancedMesh, Matrix4, Quaternion, Vector3 } from 'three';
 import type { BufferGeometry, Mesh } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import { VALVE_DETAIL } from '../../constants';
 import type { FlapValveDesign } from '../../constants';
 import { FINISHES } from '../../finishes';
@@ -11,7 +12,6 @@ import { addMorphTargets } from '../../geometry/morph';
 import { papillaryFinger, wallBase } from '../../geometry/papillary';
 import { planDirection } from '../../geometry/valveFrame';
 import { CUT_PLANE_Z } from '../../../model';
-import { partMesh } from '../context';
 import type { PartContext } from '../context';
 import type { ValveId } from '../../../ids';
 import type { CordAttachment, ValvePart } from './valve';
@@ -190,7 +190,7 @@ export class ChordaePart {
     if (chosen.length === 0) return null;
     const merged = mergeParts(chosen);
     addMorphTargets(merged, [this.motion.squeeze, this.motion.emptying]);
-    const mesh = partMesh(context, merged, 'chordae', FINISHES.papillary);
+    const mesh = finishMesh(context, merged, 'chordae', FINISHES.papillary);
     this.object.add(mesh);
     return mesh;
   }

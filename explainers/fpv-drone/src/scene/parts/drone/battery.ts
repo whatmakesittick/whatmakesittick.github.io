@@ -2,12 +2,13 @@ import { Group } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { box } from '@core/scene/geometry/box';
 import { extrudePlan, roundedRectShape } from '@core/scene/geometry/extrude';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { BATTERY, PLATE } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { rod } from '../../geometry/rods';
 import type { Vec3 } from '../../geometry/rods';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 type Triple = readonly [number, number, number];
@@ -107,13 +108,18 @@ export function buildBattery(context: PartContext): BatteryPart {
   const object = new Group();
   const { plug, balance, lead } = BATTERY;
   object.add(
-    partMesh(context, packGeometry(bounds), 'battery', FINISHES.shrink),
-    partMesh(context, strapGeometry(bounds), 'battery', FINISHES.rubber),
-    partMesh(context, centredBox(plug.at, plug.size), 'battery', FINISHES.plug),
-    partMesh(context, leadGeometry(bounds, lead.offsets[0], 0.003), 'battery', FINISHES.wireRed),
-    partMesh(context, leadGeometry(bounds, lead.offsets[1], -0.003), 'battery', FINISHES.wireBlack),
-    partMesh(context, centredBox(balance.at, balance.size), 'battery', FINISHES.balance),
-    partMesh(context, balanceGeometry(bounds), 'battery', FINISHES.wireBlack),
+    finishMesh(context, packGeometry(bounds), 'battery', FINISHES.shrink),
+    finishMesh(context, strapGeometry(bounds), 'battery', FINISHES.rubber),
+    finishMesh(context, centredBox(plug.at, plug.size), 'battery', FINISHES.plug),
+    finishMesh(context, leadGeometry(bounds, lead.offsets[0], 0.003), 'battery', FINISHES.wireRed),
+    finishMesh(
+      context,
+      leadGeometry(bounds, lead.offsets[1], -0.003),
+      'battery',
+      FINISHES.wireBlack,
+    ),
+    finishMesh(context, centredBox(balance.at, balance.size), 'battery', FINISHES.balance),
+    finishMesh(context, balanceGeometry(bounds), 'battery', FINISHES.wireBlack),
   );
   const label = anchorAt(object, BATTERY.centre[0] + 0.03, bounds.y[1], 0);
   return { object, label };

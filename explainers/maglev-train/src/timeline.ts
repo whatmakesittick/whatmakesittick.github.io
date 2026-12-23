@@ -1,6 +1,7 @@
-import type { Phase, Timeline } from '@core/explainer';
+import type { Timeline } from '@core/explainer';
 import { formatNumber } from '@core/format';
 import { t } from '@core/i18n';
+import { createPhases } from '@core/ui/phases';
 import { PHASE_IDS } from './ids';
 import type { PhaseId } from './ids';
 import { BASE_RIDE_SECONDS, PHASE_RANGES, RUN_UNITS, SPEED_RANGE, phaseAt, rate } from './model';
@@ -38,13 +39,7 @@ export function describeSpeed(speed: number): string {
   return t('timeline.speedDescribe', { seconds: formatNumber(rideSeconds(speed)) });
 }
 
-const RUN_PHASES: readonly Phase[] = PHASE_IDS.map((id) => ({
-  id,
-  ...PHASE_RANGES[id],
-  labelKey: `timeline.phase.${id}`,
-  jumpLabelKey: `timeline.jump.${id}`,
-  tone: PHASE_TONES[id],
-}));
+const RUN_PHASES = createPhases(PHASE_IDS, PHASE_RANGES, PHASE_TONES);
 
 export const MAGLEV_TRAIN_TIMELINE: Timeline = {
   cycle: RUN_UNITS,

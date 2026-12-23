@@ -9,13 +9,13 @@ import {
   Vector3,
 } from 'three';
 import type { Object3D } from 'three';
+import { registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { AssemblyState, PartId } from '../../../ids';
 import { THEME } from '../../../theme';
 import { BEAMS, SENSOR_VIEW } from '../../constants';
 import { GLOW_SPRITE } from '../../finishes';
 import type { AircraftPart } from '../aircraft/aircraft';
-import { registered } from '../context';
 import type { PartContext } from '../context';
 import { Beam } from './beam';
 import { ImpactEffect } from './impact';

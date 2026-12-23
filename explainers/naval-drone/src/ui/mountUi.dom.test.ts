@@ -1,6 +1,7 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { initI18n } from '@core/i18n';
 import { mountActions } from '@core/ui/actions';
+import { readout, click, pressed, fill, isFilled } from '@core/ui/page.testkit';
 import { TEXT_REFRESH_INTERVAL_MS } from '@core/ui/throttle';
 import chapters from '../../chapters.html?raw';
 import en from '../../locales/en.json';
@@ -25,28 +26,13 @@ import {
   formatPercent,
   shownKnots,
 } from './format';
-import { fill, isFilled } from './testing';
 import { mountNavalDroneUi } from '.';
 
 const { units, hull, jet, link, horizon, fleet } = en;
 const PHASE_NUDGE = 0.05;
 
-function readout(id: string): string | null | undefined {
-  return document.querySelector(`[data-readout="${id}"]`)?.textContent;
-}
-
 function allReadouts(): string[] {
   return [...document.querySelectorAll('[data-readout]')].map((node) => node.textContent ?? '');
-}
-
-function click(action: string, value: string): void {
-  document.querySelector<HTMLElement>(`[data-action="${action}"][data-value="${value}"]`)?.click();
-}
-
-function pressed(action: string, value: string): string | null | undefined {
-  return document
-    .querySelector(`[data-action="${action}"][data-value="${value}"]`)
-    ?.getAttribute('aria-pressed');
 }
 
 function input(control: string): HTMLInputElement {

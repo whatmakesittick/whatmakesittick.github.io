@@ -1,3 +1,4 @@
+import { wrapInto } from '@core/math';
 import { SCROLL_PERIOD_M } from '../../../model';
 
 export const HALF_EXTENT_M = 4.5;
@@ -25,6 +26,6 @@ export interface PoolFrame {
 }
 
 export function scrollOffset(scrollM: number): number {
-  const wrapped = ((scrollM % SCROLL_PERIOD_M) + SCROLL_PERIOD_M) % SCROLL_PERIOD_M;
+  const wrapped = wrapInto(scrollM, SCROLL_PERIOD_M);
   return -wrapped;
 }

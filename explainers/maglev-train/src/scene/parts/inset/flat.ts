@@ -1,6 +1,6 @@
 import { DoubleSide, FrontSide, Mesh, MeshBasicMaterial } from 'three';
 import type { BufferGeometry, Texture } from 'three';
-import { registeredMaterial } from '../context';
+import { registered } from '@core/scene/meshes';
 import type { EmphasisGroup, PartContext } from '../context';
 
 export interface FlatLook {
@@ -32,7 +32,7 @@ export function flatMesh(
   look: FlatLook,
   order: number,
 ): Mesh<BufferGeometry, MeshBasicMaterial> {
-  const material = registeredMaterial(context, group, flatMaterial(look));
+  const material = registered(context, group, flatMaterial(look));
   const mesh = new Mesh(context.tracker.track(geometry), material);
   mesh.renderOrder = order;
   return mesh;

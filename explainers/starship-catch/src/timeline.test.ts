@@ -1,8 +1,9 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { isFilled } from '@core/ui/page.testkit';
 import { PHASE_IDS } from './ids';
 import { ORBIT, ORBIT_END_S } from './model';
 import { STARSHIP_CATCH_TIMELINE, describePhase, formatPhase, formatSpeed } from './timeline';
-import { TEST_LOCALE, initTestLocale, isFilled } from './ui/testing';
+import { TEST_LOCALE, initTestLocale } from './ui/testing';
 
 describe('starship catch timeline', () => {
   beforeAll(() => initTestLocale());

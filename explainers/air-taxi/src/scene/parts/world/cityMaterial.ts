@@ -1,6 +1,7 @@
 import { ShaderMaterial } from 'three';
 import type { Side } from 'three';
-import { WORLD_GROUP, owned } from '../context';
+import { registered } from '@core/scene/meshes';
+import { WORLD_GROUP } from '../context';
 import type { PartContext } from '../context';
 import { ATMOSPHERE, FINISH } from './atmosphere';
 import type { Uniforms } from './atmosphere';
@@ -190,5 +191,5 @@ export function cityMaterial(
     material.side = side;
     material.defines.LEAFY = '';
   }
-  return owned(context, WORLD_GROUP, material);
+  return registered(context, WORLD_GROUP, material);
 }

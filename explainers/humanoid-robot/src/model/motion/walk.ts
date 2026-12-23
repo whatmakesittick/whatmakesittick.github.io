@@ -15,7 +15,7 @@ import {
   strideShare,
 } from './gaitCurve';
 import { hipSide } from './legs';
-import { HIP_HALF_SPAN_M, LEG_REACH_M, SHIN_M, THIGH_M, rootQuaternion } from './limbs';
+import { HIP_HALF_SPAN_M, LEG_REACH_M, rootQuaternion, kneeSpan } from './limbs';
 
 interface GaitStyle {
   readonly sway: number;
@@ -66,10 +66,6 @@ function turnOf(seconds: number, gait: GaitId) {
 interface Support {
   readonly side: Side;
   readonly step: Planted['step'];
-}
-
-function kneeSpan(kneeRad: number): number {
-  return Math.sqrt(THIGH_M ** 2 + SHIN_M ** 2 + 2 * THIGH_M * SHIN_M * Math.cos(kneeRad));
 }
 
 function gen2Z(seconds: number): number {

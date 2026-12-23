@@ -1,10 +1,11 @@
 import { CylinderGeometry, Matrix4 } from 'three';
 import type { BufferGeometry, Group, InstancedMesh, Shape } from 'three';
 import { extrudePlan, planHole, planShape } from '@core/scene/geometry/extrude';
+import { namedGroup } from '@core/scene/parts';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Ring } from '../../geometry/section';
 import { FINISHES } from '../../finishes';
-import { namedGroup, partInstances, partMesh } from '../context';
+import { partInstances, partMesh } from '../context';
 import type { PartContext } from '../context';
 import { HITCH_PIN, PLATE_LEVELS } from './constants';
 import { PIANO_STRINGS } from './layout';

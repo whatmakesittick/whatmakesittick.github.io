@@ -1,4 +1,4 @@
-import { smoothstep, toRadians } from '@core/math';
+import { smoothstep, toRadians, FULL_TURN } from '@core/math';
 import type { Key } from '@core/rig/curve';
 import { SIDE_IDS } from '../../ids';
 import type { GaitId, Point, RootTransform } from '../../ids';
@@ -7,7 +7,7 @@ import { STEP_BACK_TRANSFERS } from '../balance';
 import { CLOSING_STEP, CROUCH_KNEE_DEG, FIT_KEYS } from '../phases';
 import { LAST_STRIKE_SECONDS, footPhaseAt, stanceFoot } from './feet';
 import { easedKeys } from './keys';
-import { HIP_HALF_SPAN_M, LEG_REACH_M, SHIN_M, THIGH_M } from './limbs';
+import { HIP_HALF_SPAN_M, LEG_REACH_M, kneeSpan } from './limbs';
 import {
   FLAT_KNEE_RAD,
   FLAT_SLOW_SECONDS,
@@ -41,12 +41,8 @@ const STATION_Z = ankleZOfStep(CLOSING_STEP.lands);
 const BACK_Z = ankleZOfStep(FIT_KEYS.backStepLeft);
 const FOOT_OFFSET_X = STANCE_HALF_WIDTH - HIP_HALF_SPAN_M;
 
-function legSpan(kneeRad: number): number {
-  return Math.sqrt(THIGH_M ** 2 + SHIN_M ** 2 + 2 * THIGH_M * SHIN_M * Math.cos(kneeRad));
-}
-
 function heightFor(kneeRad: number, behind = 0): number {
-  return ANKLE_HEIGHT + Math.sqrt(legSpan(kneeRad) ** 2 - FOOT_OFFSET_X ** 2 - behind ** 2);
+  return ANKLE_HEIGHT + Math.sqrt(kneeSpan(kneeRad) ** 2 - FOOT_OFFSET_X ** 2 - behind ** 2);
 }
 
 export const CROUCH_HEIGHT_M = heightFor(toRadians(CROUCH_KNEE_DEG), CROUCH_BACK_M);
@@ -130,7 +126,7 @@ function balanceFade(seconds: number): number {
 }
 
 function balanceWave(seconds: number, period: number): number {
-  return Math.sin((2 * Math.PI * (seconds - FIT_KEYS.crouched)) / period);
+  return Math.sin((FULL_TURN * (seconds - FIT_KEYS.crouched)) / period);
 }
 
 function stationRoot(seconds: number, gait: GaitId): RootTransform {

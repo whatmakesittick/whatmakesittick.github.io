@@ -2,11 +2,12 @@ import { BufferAttribute, Color } from 'three';
 import type { BufferGeometry, Mesh } from 'three';
 import { smoothstep } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
 import { MESAS } from '../../constants';
 import { WORLD_FINISHES } from '../../finishes';
 import { mesaRings } from '../../geometry/mesa';
 import { stitchRings } from '../../geometry/rings';
-import { mergeParts, partMesh } from '../context';
+import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 const RGB = 3;
@@ -33,5 +34,5 @@ export function createMesas(context: PartContext): Mesh {
   const rocks = MESAS.sites.map((site) =>
     paint(stitchRings(mesaRings(site), { capEnd: true }), site.height),
   );
-  return partMesh(context, mergeParts(rocks), UNDIMMED_GROUP, WORLD_FINISHES.rock);
+  return finishMesh(context, mergeParts(rocks), UNDIMMED_GROUP, WORLD_FINISHES.rock);
 }

@@ -1,8 +1,9 @@
-import type { Phase, Timeline } from '@core/explainer';
+import type { Timeline } from '@core/explainer';
 import { formatNumber } from '@core/format';
 import { t } from '@core/i18n';
+import { createPhases } from '@core/ui/phases';
 import { PHASE_IDS } from './ids';
-import type { MachineId, PhaseId } from './ids';
+import type { MachineId } from './ids';
 import {
   CYCLE_UNITS,
   SPEED_RANGE,
@@ -18,14 +19,6 @@ export const SCRUBBER_STEP_UNITS = 2;
 const FINE_STEP_UNITS = 5;
 const COARSE_STEP_UNITS = 50;
 export const DEFAULT_MACHINE: MachineId = 'moka';
-
-export function phaseKey(id: PhaseId): string {
-  return `timeline.phase.${id}`;
-}
-
-function jumpKey(id: PhaseId): string {
-  return `timeline.jump.${id}`;
-}
 
 export function formatSpeed(speed: number): string {
   return t('timeline.speedValue', { factor: formatNumber(speedFactor(speed)) });
@@ -51,14 +44,7 @@ export function describePhase(units: number, machine: MachineId): string {
   });
 }
 
-const COFFEE_PHASES: readonly Phase[] = PHASE_IDS.map((id) => ({
-  id,
-  start: PHASE_RANGES[id].start,
-  end: PHASE_RANGES[id].end,
-  labelKey: phaseKey(id),
-  jumpLabelKey: jumpKey(id),
-  tone: PHASE_TONES[id],
-}));
+const COFFEE_PHASES = createPhases(PHASE_IDS, PHASE_RANGES, PHASE_TONES);
 
 export function createCoffeeTimeline(getMachine: () => MachineId): Timeline {
   return {

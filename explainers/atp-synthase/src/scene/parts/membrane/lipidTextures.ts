@@ -9,12 +9,12 @@ import {
   SRGBColorSpace,
 } from 'three';
 import type { ColorSpace, Wrapping } from 'three';
+import { seededRandom } from '@core/random';
+import type { Random } from '@core/random';
 import { MEMBRANE, spanLength } from '../../../model/scale';
 import { MEMBRANE_FORM } from '../../constants';
 import { edgeField, faceField, normalPixels, tintPixels } from '../../geometry/lipidField';
 import type { Field } from '../../geometry/lipidField';
-import { seededRandom } from '../../geometry/random';
-import type { Random } from '../../geometry/random';
 
 export interface LipidSurface {
   readonly map: DataTexture;

@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { initI18n } from '@core/i18n';
 import type { CanvasFrame } from '@core/ui/canvasSurface';
+import { fill } from '@core/ui/page.testkit';
 import en from '../../locales/en.json';
 import {
   DETECTION_KM,
@@ -23,7 +24,6 @@ import {
   yOfMetres,
 } from './horizonView';
 import type { HorizonScene } from './horizonView';
-import { fill } from './testing';
 
 const PHONE: CanvasFrame = { width: 358, height: 168, ratio: 1, fontFamily: 'sans-serif' };
 const DESKTOP: CanvasFrame = { width: 640, height: 300, ratio: 1, fontFamily: 'sans-serif' };

@@ -2,9 +2,9 @@ import { BackSide, BufferAttribute, Color, MeshBasicMaterial, SphereGeometry } f
 import type { Camera, Mesh } from 'three';
 import { smoothstep } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { meshOf, registered } from '@core/scene/meshes';
 import { SEA_LEVEL_Y } from '../../../model/scale';
 import { RENDER_ORDER, SKY } from '../../constants';
-import { registeredMesh } from '../context';
 import type { PartContext } from '../context';
 
 const RGB = 3;
@@ -41,7 +41,7 @@ export function createSky(context: PartContext): Mesh {
     depthWrite: false,
     fog: false,
   });
-  const sky = registeredMesh(context, domeGeometry(), UNDIMMED_GROUP, material);
+  const sky = meshOf(context, domeGeometry(), registered(context, UNDIMMED_GROUP, material));
   sky.frustumCulled = false;
   sky.renderOrder = RENDER_ORDER.sky;
   sky.onBeforeRender = (_renderer, _scene, camera: Camera) => {

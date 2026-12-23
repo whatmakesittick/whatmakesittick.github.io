@@ -3,11 +3,13 @@ import { RepeatWrapping, ShaderMaterial, SphereGeometry, Vector4 } from 'three';
 import type { Material, Matrix4 } from 'three';
 import { lerp } from '@core/math';
 import { createMaterial } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { Extent } from '@core/scene/regions';
 import { GANTRY, SUBSTATION_YARD, boxSpan } from '../../../model';
 import { THEME } from '../../../theme';
 import { FINISHES } from '../../finishes';
-import { SITE_GROUP, namedGroup, placement, registeredMaterial } from '../context';
+import { SITE_GROUP, placement } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 import { GRASS_Y, YARD_Y } from './constants';
 import type { PieceBuilder } from './kit';
@@ -79,7 +81,7 @@ export function mottled(context: PartContext, group: EmphasisGroup, surface: Sur
     shader.fragmentShader = fragment.replace('#include <color_fragment>', TONE);
   };
   material.customProgramCacheKey = () => 'dataCenterMottle';
-  return registeredMaterial(context, group, material);
+  return registered(context, group, material);
 }
 
 export function slab({ x, z }: Rect, top: number, bottom = SLAB_BOTTOM_Y): Matrix4 {
@@ -94,7 +96,7 @@ function sky(context: PartContext): Mesh {
   const shading = { vertexShader: SKY_VERTEX, fragmentShader: SKY_FRAGMENT, uniforms };
   const material = new ShaderMaterial({ ...shading, side: BackSide, toneMapped: false });
   material.depthTest = material.depthWrite = false;
-  registeredMaterial(context, SITE_GROUP, material);
+  registered(context, SITE_GROUP, material);
   const dome = new Mesh(new SphereGeometry(1, DOME.segments, DOME.segments / 2), material);
   context.tracker.track(dome.geometry);
   dome.frustumCulled = false;
@@ -149,7 +151,7 @@ export function fence(context: PartContext, group: EmphasisGroup, lines: FenceLi
   const material = createMaterial({ ...PANEL, ...SEE_THROUGH, alphaMap: texture });
   const add = adder(context, group, parent);
   add('fence', 'bar', [...posts, ...rails]);
-  add(registeredMaterial(context, group, material), 'panel', panels);
+  add(registered(context, group, material), 'panel', panels);
   return parent;
 }
 

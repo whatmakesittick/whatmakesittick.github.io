@@ -3,6 +3,7 @@ import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { mountLiveReadouts } from '@core/ui/liveReadouts';
 import { mountRangeWidget } from '@core/ui/rangeWidget';
+import { chapterElement } from '@core/ui/sections';
 import { NOSE_STEP_IDS } from '../ids';
 import { diveAt } from '../model/dive';
 import { depthMarkM } from '../model/marks';
@@ -18,7 +19,6 @@ import {
 import { ECHO_STEPS, echoMetresAt, echoStepOf } from '../state/echoScale';
 import { PROBE_DEPTH_RANGE } from '../state';
 import type { WhaleStore, WhaleStoreState } from '../state';
-import { chapterOf } from './chapters';
 import {
   formatSmallShare,
   formatAtm,
@@ -36,7 +36,7 @@ function markDepthM(state: WhaleStoreState): number {
 
 function mountBreath(root: Document, store: WhaleStore): Disposer {
   const stores = (state: WhaleStoreState) => OXYGEN_STORES[state.oxygenFor];
-  return mountLiveReadouts(chapterOf(root, 'breath'), store, {
+  return mountLiveReadouts(chapterElement(root, 'breath'), store, {
     oxygenLungs: (state) => formatShare(stores(state).lungs),
     oxygenBlood: (state) => formatShare(stores(state).blood),
     oxygenMuscle: (state) => formatShare(stores(state).muscle),
@@ -45,7 +45,7 @@ function mountBreath(root: Document, store: WhaleStore): Disposer {
 }
 
 function mountDescent(root: Document, store: WhaleStore): Disposer {
-  const chapter = chapterOf(root, 'descent');
+  const chapter = chapterElement(root, 'descent');
   return disposeAll([
     mountRangeWidget(chapter, store, {
       control: 'probeDepth',
@@ -67,7 +67,7 @@ function mountDescent(root: Document, store: WhaleStore): Disposer {
 }
 
 function mountDark(root: Document, store: WhaleStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'dark'), store, {
+  return mountLiveReadouts(chapterElement(root, 'dark'), store, {
     markDepth: (state) => formatMeters(markDepthM(state)),
     markPressure: (state) => formatAtm(pressureAtm(markDepthM(state))),
     markAir: (state) => formatSmallShare(airShare(markDepthM(state))),
@@ -75,13 +75,13 @@ function mountDark(root: Document, store: WhaleStore): Disposer {
 }
 
 function mountNose(root: Document, store: WhaleStore): Disposer {
-  return mountLiveReadouts(chapterOf(root, 'nose'), store, {
+  return mountLiveReadouts(chapterElement(root, 'nose'), store, {
     noseCaption: (state) => t(`chapters.nose.captions.${state.noseStep ?? FIRST_NOSE_STEP}`),
   });
 }
 
 function mountHunt(root: Document, store: WhaleStore): Disposer {
-  const chapter = chapterOf(root, 'hunt');
+  const chapter = chapterElement(root, 'hunt');
   return disposeAll([
     mountRangeWidget(chapter, store, {
       control: 'echoRange',

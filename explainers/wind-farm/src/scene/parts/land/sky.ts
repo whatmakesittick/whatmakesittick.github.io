@@ -10,8 +10,8 @@ import {
 } from 'three';
 import type { Object3D } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { HAZE, SKY, SUN_DIRECTION } from '../../constants';
-import { registeredMaterial } from '../context';
 import type { PartContext } from '../context';
 import { SKY_DOME } from './constants';
 import { DISTANT_LAND, distantLandUniforms } from './distantLand';
@@ -102,7 +102,7 @@ export function skyDome(context: PartContext, name: string): Mesh {
   const geometry = context.tracker.track(
     new SphereGeometry(1, SKY_DOME.widthSegments, SKY_DOME.heightSegments),
   );
-  const dome = new Mesh(geometry, registeredMaterial(context, UNDIMMED_GROUP, skyMaterial()));
+  const dome = new Mesh(geometry, registered(context, UNDIMMED_GROUP, skyMaterial()));
   dome.onBeforeRender = followFog;
   dome.name = name;
   dome.frustumCulled = false;

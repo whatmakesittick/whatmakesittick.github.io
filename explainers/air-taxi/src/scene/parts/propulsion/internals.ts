@@ -1,9 +1,9 @@
 import { BoxGeometry, CylinderGeometry, Group } from 'three';
 import type { BufferGeometry, Mesh } from 'three';
 import { FULL_TURN } from '@core/math';
+import { meshOf } from '@core/scene/meshes';
 import { TIP_POD } from '../../../model/layout';
 import type { PartContext } from '../context';
-import { meshOf } from '../context';
 import { CUTAWAY } from './constants';
 import type { Finishes } from './finishes';
 import { lathe, merge, tinted } from './shapes';

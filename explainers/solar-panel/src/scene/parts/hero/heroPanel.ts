@@ -1,6 +1,7 @@
 import { Group, MeshBasicMaterial, Shape, ShapeGeometry, Vector2 } from 'three';
 import type { Mesh, Object3D } from 'three';
 import { clamp } from '@core/math';
+import { registered } from '@core/scene/meshes';
 import type { LayoutId } from '../../../ids';
 import { MODULE } from '../../../model';
 import { ANCHOR_LIFT_CM, CELL_WARMTH, ENCAPSULANT_SHOWN_ABOVE, SHADE } from '../../constants';
@@ -10,7 +11,7 @@ import { FRAME_WALL_CM, LAMINATE } from '../../geometry/moduleLayout';
 import { shadePolygon } from '../../geometry/shade';
 import type { LayerPlacement } from '../../geometry/stack';
 import { frameDrop, layerFront, stackLayout } from '../../geometry/stack';
-import { partMesh, registered } from '../context';
+import { partMesh } from '../context';
 import { SwapMesh } from '../swapMesh';
 import type { PartContext } from '../context';
 import { CellSheetPart } from './cellSheet';

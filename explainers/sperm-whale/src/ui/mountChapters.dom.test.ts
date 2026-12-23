@@ -1,22 +1,15 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { mountActions } from '@core/ui/actions';
+import { readout, click, fill, isFilled } from '@core/ui/page.testkit';
 import { MOMENTS } from '../model';
 import { createWhaleStore } from '../state';
 import { echoStepOf } from '../state/echoScale';
 import type { WhaleStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
-import { CHAPTER_FIXTURE, TEST_LOCALE, fill, initTestLocale, isFilled } from './testing';
+import { CHAPTER_FIXTURE, TEST_LOCALE, initTestLocale } from './testing';
 import { mountWhaleUi } from '.';
 
 const { units, chapters } = TEST_LOCALE;
-
-function readout(id: string): string | null | undefined {
-  return document.querySelector(`[data-readout="${id}"]`)?.textContent;
-}
-
-function click(action: string, value: string): void {
-  document.querySelector<HTMLElement>(`[data-action="${action}"][data-value="${value}"]`)?.click();
-}
 
 function slide(id: string, value: number): void {
   const input = document.querySelector<HTMLInputElement>(`#${id}`);

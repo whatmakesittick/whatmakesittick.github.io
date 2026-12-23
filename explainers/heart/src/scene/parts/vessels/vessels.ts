@@ -1,5 +1,6 @@
 import { Group, Vector3 } from 'three';
 import type { BufferGeometry, Mesh } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import type { PartId } from '../../../ids';
 import { SCENE_EXTENT } from '../../../model';
@@ -31,7 +32,6 @@ import { hollowTube, tubePieces } from '../../geometry/tube';
 import type { TubeSurfaces } from '../../geometry/tube';
 import type { Clip, SectionTube } from '../../geometry/vesselCap';
 import { vesselCaps, vesselSection } from '../../geometry/vesselCap';
-import { partMesh } from '../context';
 import type { PartContext } from '../context';
 
 interface Tint {
@@ -351,10 +351,10 @@ export class VesselsPart {
     const wall = halves(mergedOrSingle(walls));
     const lumen = halves(mergedOrSingle(lumens));
     const back = caps.length ? mergeParts([wall.back, ...caps]) : wall.back;
-    const frontWall = partMesh(this.context, wall.front, part, FINISHES.vessel);
-    const frontLumen = partMesh(this.context, lumen.front, part, FINISHES.vessel);
-    const backWall = partMesh(this.context, back, part, FINISHES.vessel);
-    const backLumen = partMesh(this.context, lumen.back, part, FINISHES.vessel);
+    const frontWall = finishMesh(this.context, wall.front, part, FINISHES.vessel);
+    const frontLumen = finishMesh(this.context, lumen.front, part, FINISHES.vessel);
+    const backWall = finishMesh(this.context, back, part, FINISHES.vessel);
+    const backLumen = finishMesh(this.context, lumen.back, part, FINISHES.vessel);
     this.fronts.push(frontWall, frontLumen);
     this.walls.push({ mesh: frontWall, part }, { mesh: backWall, part });
     this.lumens.push(frontLumen, backLumen);

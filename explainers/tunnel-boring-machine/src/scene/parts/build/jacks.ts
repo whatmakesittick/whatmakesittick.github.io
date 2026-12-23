@@ -1,9 +1,10 @@
 import { CylinderGeometry, Object3D, Vector4 } from 'three';
+import { meshOf } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { JACK_PAIRS } from '../../../model/constants';
 import { JACK_LAYOUT, SHIELD, jackAzimuthDeg } from '../../../model/layout';
 import { FINISH } from '../../finishes';
-import { instancedOf, materialOf, meshOf, merged, namedGroup } from '../context';
+import { instancedOf, materialOf, merged, namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { WHOLE, at, box, paint, rgb, rod, sweep, v2 } from './geometry';
 import type { LampLook } from './shading';

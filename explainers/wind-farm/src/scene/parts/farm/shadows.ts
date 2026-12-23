@@ -1,11 +1,11 @@
 import { BufferAttribute, BufferGeometry, Mesh, MeshBasicMaterial, Vector2 } from 'three';
 import { clamp } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import type { FarmSite } from '../../../ids';
 import { terrainHeight } from '../../../model';
 import { SUN_DIRECTION } from '../../constants';
 import { FINISHES } from '../../finishes';
-import { registeredMaterial } from '../context';
 import type { PartContext } from '../context';
 import { CONTACT_SHADOW } from './turbineConstants';
 import { shadowTexture } from './textures';
@@ -89,7 +89,7 @@ export class TurbineShadows {
   private scale = 1;
 
   constructor(context: PartContext) {
-    const material = registeredMaterial(
+    const material = registered(
       context,
       UNDIMMED_GROUP,
       new MeshBasicMaterial({

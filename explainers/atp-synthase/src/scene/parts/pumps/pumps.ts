@@ -1,5 +1,6 @@
 import { Group, Vector3 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { PUMPS, PUMP_IDS, spanLength } from '../../../model/scale';
 import type { PlanPoint, PumpId } from '../../../model/scale';
@@ -7,7 +8,6 @@ import { DETAIL, PUMP_FORM } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { mergeParts } from '../../geometry/merge';
 import { capsuleBetween, latheY, sphereAt } from '../../geometry/solids';
-import { finishMesh } from '../context';
 import type { PartContext } from '../context';
 
 function vector({ x, y, z }: PlanPoint): Vector3 {

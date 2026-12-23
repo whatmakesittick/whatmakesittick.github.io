@@ -1,10 +1,10 @@
 import { BufferGeometry, Line, LineDashedMaterial } from 'three';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
+import { registered } from '@core/scene/meshes';
 import { HORIZON_RADIUS, RELEASE_RADIUS } from '../../model';
 import { THEME } from '../../theme';
 import { FALL_LINE } from '../constants';
 import { probePosition } from '../layout';
-import { registered } from './context';
 import type { PartContext } from './context';
 
 export class FallLinePart {

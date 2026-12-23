@@ -10,12 +10,12 @@ import {
   Vector3,
 } from 'three';
 import type { BufferGeometry, ColorRepresentation, Mesh } from 'three';
+import { registered, meshOf } from '@core/scene/meshes';
 import { ESPRESSO_GEOMETRY } from '../../../model/layout';
 import { PALETTE } from '../../finishes';
 import { COFFEE_LIGHTS } from '../../lighting';
 import { mergeGeometries } from '../../geometry/merge';
 import { applyCut } from '../cut';
-import { registered, trackedMesh } from '../context';
 import type { PartContext, StaticParts } from '../context';
 import { HOUSING } from './espressoLooks';
 import { tube } from './plumbing';
@@ -126,7 +126,7 @@ export function interior(context: PartContext): Mesh {
   const geometry = mergeGeometries([...walls, ...rubber]);
   const material = new MeshBasicMaterial({ vertexColors: true, side: DoubleSide });
   applyCut(registered(context, MACHINE, material), 'shell');
-  return trackedMesh(context, geometry, material);
+  return meshOf(context, geometry, material);
 }
 
 function slab(x: Span, y: Span, halfWidth: number, bevel: number = BEVEL.plate): BufferGeometry {

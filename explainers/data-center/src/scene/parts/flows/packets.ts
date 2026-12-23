@@ -1,4 +1,5 @@
 import type { Group } from 'three';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, Point } from '../../../ids';
 import {
   CABLE_TRAY_Y,
@@ -15,7 +16,6 @@ import {
 } from '../../../model';
 import type { BoxSpec } from '../../../model';
 import { THEME } from '../../../theme';
-import { namedGroup } from '../context';
 import type { PartContext } from '../context';
 import { PACKETS, PARTICLE_PX, PITCH, TRAIL } from './constants';
 import { Cloud } from './points';

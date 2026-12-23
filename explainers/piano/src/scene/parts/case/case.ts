@@ -1,6 +1,7 @@
 import type { Steps } from '@core/scene/pacing';
+import { namedGroup } from '@core/scene/parts';
 import type { Section } from '../context';
-import { label, namedGroup } from '../context';
+import { label } from '../context';
 import type { PartContext } from '../context';
 import { LID, LYRE } from '../../../model';
 import { CloseLook } from '../closeLook';

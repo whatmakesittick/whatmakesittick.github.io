@@ -1,13 +1,7 @@
-import type { Phase, Timeline } from '@core/explainer';
+import type { Timeline } from '@core/explainer';
+import { createPhases } from '@core/ui/phases';
 import { JOURNEY_CYCLE, JOURNEY_STEP_M, PHASE_IDS, PHASE_RANGES } from './model';
-import {
-  JUMP_KEYS,
-  PHASE_KEYS,
-  describeDepth,
-  describeSpeed,
-  formatMetres,
-  formatSpeed,
-} from './ui/format';
+import { describeDepth, describeSpeed, formatMetres, formatSpeed } from './ui/format';
 import { PHASE_TONES } from './ui/palette';
 
 export const SPEED_RANGE = { min: 20, max: 400, default: 80, step: 20 } as const;
@@ -15,14 +9,7 @@ export const SPEED_RANGE = { min: 20, max: 400, default: 80, step: 20 } as const
 const FINE_STEP_M = 5;
 const COARSE_STEP_M = 100;
 
-const JOURNEY_PHASES: readonly Phase[] = PHASE_IDS.map((id) => ({
-  id,
-  start: PHASE_RANGES[id].start,
-  end: PHASE_RANGES[id].end,
-  labelKey: PHASE_KEYS[id],
-  jumpLabelKey: JUMP_KEYS[id],
-  tone: PHASE_TONES[id],
-}));
+const JOURNEY_PHASES = createPhases(PHASE_IDS, PHASE_RANGES, PHASE_TONES);
 
 function drilledMetresPerSecond(speed: number): number {
   return speed;

@@ -1,9 +1,10 @@
 import { Vector2 } from 'three';
 import type { BufferGeometry, Group, Object3D, Shape } from 'three';
 import { roundedRectShape } from '@core/scene/geometry/extrude';
+import { namedGroup } from '@core/scene/parts';
 import { CUT_X, GUIDANCE_RAIL, MAGNETS, STATOR, STATOR_BOTTOM } from '../../../model';
 import { FINISHES } from '../../finishes';
-import { namedGroup, partMesh } from '../context';
+import { partMesh } from '../context';
 import type { PartContext } from '../context';
 import { aheadShape, bodyOutline, cabinHalfWidth, cabinOutline, capGeometry } from './cabin';
 import { CABIN, CUT_CAP, SKIRT } from './constants';

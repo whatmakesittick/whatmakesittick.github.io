@@ -9,12 +9,14 @@ import {
   SpriteMaterial,
 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { registered } from '@core/scene/meshes';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
 import { ENGINE_GEOMETRY, crownY } from '../../../model';
 import { THEME } from '../../../theme';
 import { CYLINDER, PLUG, SPARK, SPARK_LIGHT } from '../../constants';
 import { mergeParts } from '../../geometry/merge';
-import { addPart, label, namedGroup, registeredMaterial } from '../context';
+import { addPart, label } from '../context';
 import type { PartContext } from '../context';
 
 const ROUND = 20;
@@ -73,7 +75,7 @@ export function buildPlug(context: PartContext, parent: Object3D, glowParent: Ob
   );
   label(context, 'sparkPlug', plug, [0, PLUG.hexTop + 0.006, PLUG.body]);
 
-  const sparkMaterial = registeredMaterial(
+  const sparkMaterial = registered(
     context,
     'sparkPlug',
     new SpriteMaterial({
@@ -93,7 +95,7 @@ export function buildPlug(context: PartContext, parent: Object3D, glowParent: Ob
   light.position.set(0, SPARK_HEIGHT, CYLINDER.bore);
   plug.add(light);
 
-  const glowMaterial = registeredMaterial(
+  const glowMaterial = registered(
     context,
     'exhaustGas',
     new MeshBasicMaterial({
@@ -109,7 +111,7 @@ export function buildPlug(context: PartContext, parent: Object3D, glowParent: Ob
     glowMaterial,
   );
   glowParent.add(chamber);
-  const hazeMaterial = registeredMaterial(
+  const hazeMaterial = registered(
     context,
     'exhaustGas',
     new SpriteMaterial({

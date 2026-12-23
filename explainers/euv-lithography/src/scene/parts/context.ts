@@ -1,24 +1,18 @@
-import { Group, Mesh } from 'three';
-import type { BufferGeometry, Material, Object3D, Vector3 } from 'three';
-import type {
-  MaterialFinish,
-  MaterialLibrary,
-  STRUCTURE_GROUP,
-  UNDIMMED_GROUP,
-} from '@core/scene/materials';
+import type { Mesh } from 'three';
+import type { BufferGeometry, Object3D, Vector3 } from 'three';
+import type { PartGroup } from '@core/scene/materials';
+import { finishMesh } from '@core/scene/meshes';
+import type { MeshContext } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import { anchorAt } from '@core/scene/parts';
-import type { ResourceTracker } from '@core/scene/resources';
 import type { SceneTextures } from '@core/scene/textures';
 import type { AnchorId, AssemblyState, PartId, Point } from '../../ids';
 import { FINISHES } from '../finishes';
 import type { Finish } from '../finishes';
 
-export type EmphasisGroup = PartId | typeof STRUCTURE_GROUP | typeof UNDIMMED_GROUP;
+export type EmphasisGroup = PartGroup<PartId>;
 
-export interface PartContext {
-  readonly materials: MaterialLibrary;
-  readonly tracker: ResourceTracker;
+export interface PartContext extends MeshContext<EmphasisGroup> {
   readonly textures: SceneTextures;
   readonly labels: Map<PartId, Object3D>;
   readonly anchors: Partial<Record<AnchorId, Object3D>>;
@@ -40,13 +34,6 @@ export interface Section {
 
 export type SectionBuilder = (context: PartContext) => Steps<Section>;
 
-export function namedGroup(name: string, parent?: Object3D): Group {
-  const group = new Group();
-  group.name = name;
-  parent?.add(group);
-  return group;
-}
-
 export function label(context: PartContext, part: PartId, parent: Object3D, point: Point): void {
   context.labels.set(part, anchorAt(parent, ...point));
 }
@@ -62,15 +49,6 @@ export function sceneAnchor(
   return anchor;
 }
 
-export function finishMesh(
-  context: PartContext,
-  geometry: BufferGeometry,
-  group: EmphasisGroup,
-  finish: MaterialFinish,
-): Mesh {
-  return new Mesh(context.tracker.track(geometry), context.materials.get(group, finish));
-}
-
 export function mesh(
   context: PartContext,
   geometry: BufferGeometry,
@@ -78,22 +56,4 @@ export function mesh(
   finish: Finish,
 ): Mesh {
   return finishMesh(context, geometry, group, FINISHES[finish]);
-}
-
-export function registeredMaterial<M extends Material>(
-  context: PartContext,
-  group: EmphasisGroup,
-  material: M,
-): M {
-  context.materials.register(group, context.tracker.track(material));
-  return material;
-}
-
-export function registeredMesh(
-  context: PartContext,
-  geometry: BufferGeometry,
-  group: EmphasisGroup,
-  material: Material,
-): Mesh {
-  return new Mesh(context.tracker.track(geometry), registeredMaterial(context, group, material));
 }

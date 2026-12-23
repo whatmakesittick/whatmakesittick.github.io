@@ -1,6 +1,7 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { initI18n } from '@core/i18n';
 import { mountActions } from '@core/ui/actions';
+import { readout, click, pressed, slide } from '@core/ui/page.testkit';
 import chapters from '../../chapters.html?raw';
 import en from '../../locales/en.json';
 import { PHASE_IDS, VALVE_IDS } from '../ids';
@@ -10,27 +11,6 @@ import { createHeartStore, valveStateOf } from '../state';
 import type { HeartStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
 import { mountHeartUi } from '.';
-
-function readout(id: string): string | null | undefined {
-  return document.querySelector(`[data-readout="${id}"]`)?.textContent;
-}
-
-function click(action: string, value: string): void {
-  document.querySelector<HTMLElement>(`[data-action="${action}"][data-value="${value}"]`)?.click();
-}
-
-function slide(control: string, value: number): void {
-  const input = document.querySelector<HTMLInputElement>(`[data-control="${control}"]`);
-  if (!input) throw new Error(`No control ${control}`);
-  input.value = String(value);
-  input.dispatchEvent(new Event('input'));
-}
-
-function pressed(action: string, value: string): string | null | undefined {
-  return document
-    .querySelector(`[data-action="${action}"][data-value="${value}"]`)
-    ?.getAttribute('aria-pressed');
-}
 
 const OPEN_IN_STATE: Readonly<Record<ValveState, readonly ValveId[]>> = {
   avOpen: ['tricuspid', 'mitral'],

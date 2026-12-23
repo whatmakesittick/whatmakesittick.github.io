@@ -1,13 +1,14 @@
 import { CylinderGeometry, Group, MeshBasicMaterial, PlaneGeometry } from 'three';
 import type { CanvasTexture, Mesh, Object3D } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { finishMesh, meshOf, registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { INVERTER } from '../../../model';
 import { ANCHOR_LIFT_CM, FACE_RELIEF, INVERTER_BODY } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { around, block } from '../../geometry/blocks';
 import { mergeParts } from '../../geometry/merge';
-import { finishMesh, partMesh, registeredMesh } from '../context';
+import { partMesh } from '../context';
 import type { PartContext } from '../context';
 import { powerDisplayTexture, showPower } from './display';
 
@@ -128,7 +129,7 @@ export class InverterPart {
         'inverter',
         'brand',
       ),
-      registeredMesh(context, screen, 'inverter', screenMaterial),
+      meshOf(context, screen, registered(context, 'inverter', screenMaterial)),
       this.led,
     );
     this.anchor = anchorAt(
