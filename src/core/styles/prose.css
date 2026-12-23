@@ -318,6 +318,7 @@
 }
 
 .range-widget__header label {
+  overflow-wrap: break-word;
   color: var(--text);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -365,6 +366,46 @@
   margin: 2px 0 0;
   color: var(--text);
   font-size: 1rem;
+}
+
+/* Chapter readouts */
+
+.chapter .readouts {
+  --readout-min-width: 8rem;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin-block: 16px;
+}
+
+.chapter .readouts > div,
+.chapter .readouts :is(dt, dd) {
+  min-width: 0;
+}
+
+.chapter .readouts > div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.chapter .readouts :is(dt, dd) {
+  margin: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.chapter .readouts dt {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 480px) {
+  .chapter .readouts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chapter .readouts > div:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
 }
 
 /* Tables */
@@ -429,6 +470,10 @@ kbd {
 }
 
 @media (pointer: coarse) {
+  .chip {
+    min-height: 44px;
+  }
+
   .stage {
     --stage-button-size: 44px;
   }

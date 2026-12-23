@@ -126,14 +126,6 @@
   --tone: var(--cutoff);
 }
 
-@media (pointer: coarse) {
-  .chip[data-action='propellant'],
-  .chip[data-action='engine'],
-  .chip[data-action='moment'] {
-    min-height: 44px;
-  }
-}
-
 @media (max-width: 480px) {
   .overview-readouts,
   .ascent-readouts {

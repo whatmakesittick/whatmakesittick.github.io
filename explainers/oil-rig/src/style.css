@@ -189,12 +189,3 @@
 .chip[data-action='mudPlan'] {
   --tone: var(--mud);
 }
-
-@media (pointer: coarse) {
-  .chip[data-action='bit'],
-  .chip[data-action='section'],
-  .chip[data-action='layer'],
-  .chip[data-action='mudPlan'] {
-    min-height: 44px;
-  }
-}

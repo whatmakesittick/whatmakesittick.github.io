@@ -1,3 +1,5 @@
+@import '@core/styles/signal-path.css';
+
 :root {
   --takeoff: #ffb347;
   --climb: #ffd24c;
@@ -68,40 +70,8 @@
   color: var(--video-link);
 }
 
-.signal-path__title {
-  margin: 24px 0 8px;
-  color: var(--text);
-  font-weight: 600;
-}
-
 .signal-path {
-  display: grid;
-  gap: 8px;
-  margin: 0 0 24px;
-  padding: 0;
-  list-style: none;
-  counter-reset: signal-step;
-}
-
-.signal-path li {
-  position: relative;
-  padding: 10px 14px 10px 44px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  counter-increment: signal-step;
-}
-
-.signal-path li::before {
-  content: counter(signal-step);
-  position: absolute;
-  top: 10px;
-  left: 14px;
-  width: 20px;
-  color: var(--control-link);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
+  --signal-path-tone: var(--control-link);
 }
 
 .chip[data-action='moment'][data-value='liftoff'] {
@@ -146,17 +116,6 @@
 
 .chip[data-action='speedster'] {
   --tone: var(--climb);
-}
-
-@media (pointer: coarse) {
-  .chip[data-action='moment'],
-  .chip[data-action='move'],
-  .chip[data-action='flightMode'],
-  .chip[data-action='video'],
-  .chip[data-action='packetRate'],
-  .chip[data-action='speedster'] {
-    min-height: 44px;
-  }
 }
 
 @media (max-width: 480px) {

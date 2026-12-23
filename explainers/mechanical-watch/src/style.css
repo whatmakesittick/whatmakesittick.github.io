@@ -131,12 +131,3 @@
 .chip[data-action='beatRate'][data-value='vph36000'] {
   --tone: var(--tock);
 }
-
-@media (pointer: coarse) {
-  .chip[data-action='wind'],
-  .chip[data-action='wheel'],
-  .chip[data-action='moment'],
-  .chip[data-action='beatRate'] {
-    min-height: 44px;
-  }
-}

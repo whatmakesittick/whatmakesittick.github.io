@@ -1,3 +1,5 @@
+@import '@core/styles/signal-path.css';
+
 :root {
   --launch: #7fb3d5;
   --hump: #ffb347;
@@ -18,10 +20,6 @@
 .range-widget:has([data-control='video-delay']),
 .range-widget:has([data-control='radar-height']) {
   --readout-min-width: 8rem;
-}
-
-.range-widget__header {
-  flex-wrap: wrap;
 }
 
 .range-widget__readouts,
@@ -112,40 +110,8 @@
   text-align: center;
 }
 
-.signal-path__title {
-  margin: 24px 0 8px;
-  color: var(--text);
-  font-weight: 600;
-}
-
 .signal-path {
-  display: grid;
-  gap: 8px;
-  margin: 0 0 24px;
-  padding: 0;
-  list-style: none;
-  counter-reset: signal-step;
-}
-
-.signal-path li {
-  position: relative;
-  padding: 10px 14px 10px 44px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  counter-increment: signal-step;
-}
-
-.signal-path li::before {
-  content: counter(signal-step);
-  position: absolute;
-  top: 10px;
-  left: 14px;
-  width: 20px;
-  color: var(--sat-link);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
+  --signal-path-tone: var(--sat-link);
 }
 
 .chip[data-action='moment'][data-value='hullSpeed'],
@@ -203,12 +169,6 @@
 
 .chip[data-action='fit'] {
   --tone: var(--hull);
-}
-
-@media (pointer: coarse) {
-  .chip[data-action] {
-    min-height: 44px;
-  }
 }
 
 @media (max-width: 480px) {
