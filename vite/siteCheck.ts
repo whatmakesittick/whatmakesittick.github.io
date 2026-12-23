@@ -58,6 +58,7 @@ const EXPECTED_THEME_COLORS = SCHEME_NAMES.map(
   .sort()
   .join('\n');
 const STYLES_AND_MODULES = 'link[rel="stylesheet"], style, script[type="module"]';
+const FONT_PRELOAD = 'link[rel="preload"][as="font"]';
 
 function pageLanguage(path: string): LanguageCode {
   return splitLanguagePath(path).code ?? DEFAULT_LANGUAGE;
@@ -169,8 +170,16 @@ function headProblems(page: BuiltPage, root: HTMLElement): string[] {
   return [...problems, ...schemeProblems(root)];
 }
 
+function fontPreloadProblems(root: HTMLElement): string[] {
+  const preloads = root.querySelectorAll(FONT_PRELOAD);
+  if (preloads.length === 0) return ['preloads no font'];
+  return preloads.every((tag) => tag.hasAttribute('crossorigin'))
+    ? []
+    : ['preloads a font without crossorigin'];
+}
+
 function deliveryProblems(page: BuiltPage, root: HTMLElement, site: BuiltSite): string[] {
-  const problems: string[] = [];
+  const problems: string[] = fontPreloadProblems(root);
   BLOCKED_HOSTS.filter((host) => page.html.includes(host)).forEach((host) =>
     problems.push(`references ${host}`),
   );

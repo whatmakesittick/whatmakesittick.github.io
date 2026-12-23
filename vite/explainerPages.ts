@@ -15,6 +15,7 @@ import {
   renderEmbedEntry,
   resolveEmbedEntry,
 } from './embed.ts';
+import { inlineSmallStyles } from './inlineStyles.ts';
 import { EXPLAINERS_DIRECTORY, PUBLIC_DIRECTORY } from './manifest.ts';
 import type { LoadedExplainer } from './manifest.ts';
 import { catalogueEntry } from './catalogue.ts';
@@ -27,7 +28,7 @@ import {
 } from './page.ts';
 import { LANGUAGE_CODES } from '../src/core/i18n/languages.ts';
 import type { LanguageCode } from '../src/core/i18n/languages.ts';
-import { languagePreloads } from './preloads.ts';
+import { pagePreloads } from './preloads.ts';
 import {
   CORE_DIRECTORY,
   NOT_FOUND_ENTRY,
@@ -142,7 +143,7 @@ function servePublicFiles(server: ViteDevServer, explainers: LoadedExplainer[]):
 }
 
 export function explainerPages(): Plugin[] {
-  return [pagesPlugin(), languagePreloads()];
+  return [pagesPlugin(), pagePreloads(), inlineSmallStyles()];
 }
 
 function pagesPlugin(): Plugin {

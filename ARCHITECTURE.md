@@ -720,7 +720,7 @@ and the page chunk carries English only. Vite preloads static imports only, so a
 build `vite/preloads.ts` puts a `<link rel="modulepreload">` before the module
 scripts of every page in another language for each language chunk it loads on
 start: the explainer's locale and the core locale, or the core locale alone on a
-catalogue page. The dev server goes without them.
+catalogue page. The same file adds the font preloads. The dev server goes without both.
 
 ### Crawl files and structured data
 
@@ -771,7 +771,8 @@ per scheme and the scheme script after them and before any style or module scrip
 stylesheet and no Google Fonts host, exactly one GoatCounter script, a gzipped JavaScript budget (`JS_BUDGET_GZIP`, summed
 over the module scripts and preloads of the page and their static imports, with the smaller
 `site` budget on the catalogue and the about page), no three.js chunk
-on a site page, a `modulepreload` on every translated page, one card per explainer on the
+on a site page, a font preload with `crossorigin` on every page, a `modulepreload` on every
+translated page, one card per explainer on the
 catalogue, the noscript cover and the more-explainers links on an explainer page, a sitemap
 that lists exactly the built pages, a feed link to the page language on every page, a feed per
 language that lists exactly its built explainers, `robots.txt`, a `noindex` 404 page with no script but the scheme script and a
@@ -898,6 +899,19 @@ Fonts are self-hosted. `src/core/style.css` imports Source Serif 4 and Source Sa
 files and each page downloads only the `unicode-range` subsets its text uses. Chinese and
 Japanese pages keep Source Serif 4 and Source Sans 3 for Latin glyphs and use the system CJK
 fonts for the rest. No page loads fonts from a third party.
+
+Font loading:
+
+- Every page preloads the Latin files of Source Sans 3 and Source Serif 4 (`fontFiles` in `vite/preloads.ts`), so they load with the stylesheet, not after it.
+- A Ukrainian page also preloads their Cyrillic files.
+- IBM Plex Mono is not preloaded.
+- Language names in the select and the footer list use `--font-system`. Otherwise "Українська" pulls the Cyrillic file into every page.
+
+Small stylesheets go into the page (`vite/inlineStyles.ts`):
+
+- A stylesheet of at most `INLINE_STYLE_LIMIT` bytes replaces its link with a `<style>` element, and its file leaves `dist/`.
+- A stylesheet that a script names stays a link, as `scene.css` does. Vite would add the link again for a lazy chunk, and the styles would load twice.
+- A stylesheet with a `url()` stays a link. Its paths would resolve against the page.
 
 `npm run test:e2e` runs the Playwright smoke test in `e2e/` against `vite preview`
 of `dist/`, so build first and run `npx playwright install chromium` once. Chromium
