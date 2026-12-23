@@ -9,6 +9,8 @@
 /* Gauge: readouts */
 
 .gauge {
+  --gauge-min-width: 150px;
+
   position: absolute;
   top: calc(var(--stage-button-top) + var(--stage-button-size) + var(--stage-overlay-gap));
   right: var(--stage-inset);
@@ -30,7 +32,7 @@
   display: grid;
   gap: 7px;
   margin: 0;
-  min-width: 150px;
+  min-width: var(--gauge-min-width);
 }
 
 .readout {
@@ -467,5 +469,20 @@
 @container (max-width: 620px) {
   .readouts {
     display: none;
+  }
+
+  .gauge {
+    box-sizing: content-box;
+    min-width: var(--gauge-min-width);
+  }
+
+  .gauge:not(:has(> :not(.readouts))) {
+    display: none;
+  }
+
+  .gauge > .readouts:first-child + * {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
   }
 }
