@@ -26,6 +26,10 @@ const TEXT_FONTS: readonly EmbedFont[] = ['sans', 'display'];
 const EXTRA_TEXT_FONTS: Partial<Record<LanguageCode, readonly EmbedFont[]>> = {
   uk: ['sansCyrillic', 'displayCyrillic'],
 };
+const ANY_PATH = '*';
+const FILE_PATH = '*.*';
+const SAME_PAGE_LINK = '[href^="#"]';
+const PREFETCH_EAGERNESS = 'moderate';
 
 function pageLocaleFile(root: string, page: string, code: LanguageCode): string {
   return page === ABOUT_PAGE
@@ -81,6 +85,19 @@ export function injectFontPreloads(html: string, hrefs: readonly string[]): stri
   return injectBeforeModules(html, hrefs.map(fontPreloadLink));
 }
 
+export function speculationRulesTag(base: string): string {
+  const pages = { href_matches: `${base}${ANY_PATH}` };
+  const files = { href_matches: `${base}${FILE_PATH}` };
+  const samePage = { selector_matches: SAME_PAGE_LINK };
+  const where = { and: [pages, { not: files }, { not: samePage }] };
+  const rules = { prefetch: [{ where, eagerness: PREFETCH_EAGERNESS }] };
+  return `<script type="speculationrules">${JSON.stringify(rules)}</script>`;
+}
+
+export function injectSpeculationRules(html: string, base: string): string {
+  return injectBeforeModules(html, [speculationRulesTag(base)]);
+}
+
 export function pagePreloads(): Plugin {
   let root = process.cwd();
   let base = '/';
@@ -103,7 +120,8 @@ export function pagePreloads(): Plugin {
         const assets = outputs.filter((output) => output.type === 'asset');
         const href = (file: string) => `${base}${file}`;
         const withFonts = injectFontPreloads(html, fontFiles(path, assets).map(href));
-        return injectModulePreloads(withFonts, languageChunks(root, path, chunks).map(href));
+        const withRules = injectSpeculationRules(withFonts, base);
+        return injectModulePreloads(withRules, languageChunks(root, path, chunks).map(href));
       },
     },
   };

@@ -771,7 +771,8 @@ per scheme and the scheme script after them and before any style or module scrip
 stylesheet and no Google Fonts host, exactly one GoatCounter script, a gzipped JavaScript budget (`JS_BUDGET_GZIP`, summed
 over the module scripts and preloads of the page and their static imports, with the smaller
 `site` budget on the catalogue and the about page), no three.js chunk
-on a site page, a font preload with `crossorigin` on every page, a `modulepreload` on every
+on a site page, a font preload with `crossorigin` on every page, one speculation rules block that
+prefetches and does not prerender, a `modulepreload` on every
 translated page, one card per explainer on the
 catalogue, the noscript cover and the more-explainers links on an explainer page, a sitemap
 that lists exactly the built pages, a feed link to the page language on every page, a feed per
@@ -906,6 +907,14 @@ Font loading:
 - A Ukrainian page also preloads their Cyrillic files.
 - IBM Plex Mono is not preloaded.
 - Language names in the select and the footer list use `--font-system`. Otherwise "Українська" pulls the Cyrillic file into every page.
+
+Page prefetch:
+
+- Every page carries one speculation rules block (`speculationRulesTag` in `vite/preloads.ts`).
+- The browser fetches a page of the site when the reader hovers or presses its link, so the click opens it from memory.
+- Links to files and links inside the same page are left out.
+- The rules prefetch and never prerender. A prerender would start the scene and count a visit.
+- A browser without speculation rules ignores the block.
 
 Small stylesheets go into the page (`vite/inlineStyles.ts`):
 

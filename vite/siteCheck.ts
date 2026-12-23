@@ -59,6 +59,7 @@ const EXPECTED_THEME_COLORS = SCHEME_NAMES.map(
   .join('\n');
 const STYLES_AND_MODULES = 'link[rel="stylesheet"], style, script[type="module"]';
 const FONT_PRELOAD = 'link[rel="preload"][as="font"]';
+const SPECULATION_RULES = 'script[type="speculationrules"]';
 
 function pageLanguage(path: string): LanguageCode {
   return splitLanguagePath(path).code ?? DEFAULT_LANGUAGE;
@@ -178,8 +179,25 @@ function fontPreloadProblems(root: HTMLElement): string[] {
     : ['preloads a font without crossorigin'];
 }
 
+function parsedRules(source: string): Record<string, unknown> | undefined {
+  try {
+    return JSON.parse(source) as Record<string, unknown>;
+  } catch {
+    return undefined;
+  }
+}
+
+function speculationProblems(root: HTMLElement): string[] {
+  const blocks = root.querySelectorAll(SPECULATION_RULES);
+  if (blocks.length !== 1) return [`${blocks.length} speculation rules blocks instead of 1`];
+  const rules = parsedRules(blocks[0].text);
+  if (!rules) return ['speculation rules do not parse'];
+  if (!('prefetch' in rules)) return ['speculation rules prefetch no page'];
+  return 'prerender' in rules ? ['speculation rules prerender a page'] : [];
+}
+
 function deliveryProblems(page: BuiltPage, root: HTMLElement, site: BuiltSite): string[] {
-  const problems: string[] = fontPreloadProblems(root);
+  const problems: string[] = [...fontPreloadProblems(root), ...speculationProblems(root)];
   BLOCKED_HOSTS.filter((host) => page.html.includes(host)).forEach((host) =>
     problems.push(`references ${host}`),
   );

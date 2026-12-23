@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { fontFiles, injectFontPreloads, injectModulePreloads, languageChunks } from './preloads.ts';
+import {
+  fontFiles,
+  injectFontPreloads,
+  injectModulePreloads,
+  injectSpeculationRules,
+  languageChunks,
+  speculationRulesTag,
+} from './preloads.ts';
 
 const ROOT = '/repo';
 const chunks = [
@@ -101,6 +108,46 @@ describe('injectFontPreloads', () => {
   it('leaves a page without a module script alone', () => {
     const plain = '<head>\n    <title>Not found</title>\n  </head>';
     expect(injectFontPreloads(plain, ['/assets/sans.woff2'])).toBe(plain);
+  });
+});
+
+describe('speculationRulesTag', () => {
+  const SCRIPT = /^<script type="speculationrules">(.*)<\/script>$/;
+  const rulesFor = (base: string) =>
+    JSON.parse(SCRIPT.exec(speculationRulesTag(base))?.[1] ?? '') as object;
+
+  it('prefetches a page of the site when the reader hovers or presses its link', () => {
+    expect(rulesFor('/')).toEqual({
+      prefetch: [
+        {
+          where: {
+            and: [
+              { href_matches: '/*' },
+              { not: { href_matches: '/*.*' } },
+              { not: { selector_matches: '[href^="#"]' } },
+            ],
+          },
+          eagerness: 'moderate',
+        },
+      ],
+    });
+  });
+
+  it('keeps the rules under the base path', () => {
+    expect(speculationRulesTag('/site/')).toContain('"href_matches":"/site/*"');
+    expect(speculationRulesTag('/site/')).toContain('"href_matches":"/site/*.*"');
+  });
+});
+
+describe('injectSpeculationRules', () => {
+  it('adds the rules right before the first module script', () => {
+    expect(injectSpeculationRules(html, '/').split('\n')).toEqual([
+      '<head>',
+      '    <title>Engine</title>',
+      `    ${speculationRulesTag('/')}`,
+      '    <script type="module" crossorigin src="/assets/main.js"></script>',
+      '  </head>',
+    ]);
   });
 });
 
