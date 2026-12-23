@@ -208,8 +208,8 @@
       "flopValue": "about 340 km/h, Flight 5's ship",
       "first": "First ship caught",
       "firstValue": "Flight 15, 14 November 2026",
-      "next": "Second try at catching both",
-      "nextValue": "Flight 16, from 20 December 2026"
+      "next": "First time both were caught",
+      "nextValue": "Flight 16, 21 and 22 December 2026"
     }
   },
   "parts": {
@@ -239,7 +239,7 @@
       "p2": "The rocket here is SpaceX's Starship, which flies in two parts. The lower part is the <strong>Super Heavy booster</strong>, about 72 m tall. The upper part, the ship, is about 52 m tall. Both are 9 m wide, and both are meant to fly back to Starbase, SpaceX's site on the Texas coast, to be caught by the <strong>tower</strong> they launched from. The booster hangs on the arms by its <strong>grid fins</strong>, the lattice panels near its top.",
       "p3": "Why not land on legs? Falcon 9, SpaceX's smaller rocket, does: four legs fold out from its sides and stand about 18 m across. But legs are heavy, and the rocket has to carry them all the way up and back down. One engineer estimated that legs for a booster like this would weigh 24 to 36 t. Without them, the arms can also set the booster straight back onto the <strong>launch mount</strong>, the stand it takes off from.",
       "p4": "This tower stands at Pad 2, one of two launch pads at Starbase. It is about 146 m tall, 1.6 times the height of the Statue of Liberty. The arms hang from a <strong>carriage</strong> that rides up and down its front. From October 2024 to March 2025, the tower at the older Pad 1 caught three boosters, all of the first version. The booster on this page is the third version, V3, with new fins built for the catch.",
-      "p5": "Flight 15, in November 2026, was the first flight planned to catch both halves. Its ship became the first ever caught, but its booster ran low on fuel on the way back and was sent to land in the sea instead. Flight 16, planned from 20 December 2026, is the second try. This page shows how a catch works, not how a given flight went. The timeline covers two catches: first the booster's, then the ship's, about 22 and a half hours after launch."
+      "p5": "Flight 15, in November 2026, was the first flight planned to catch both halves. Its ship became the first ever caught, but its booster ran low on fuel on the way back, was sent out over the sea and destroyed itself just above the water. On Flight 16, which launched on 21 December 2026, the tower caught both: the booster that day and the ship the next. This page shows how a catch works, not how a given flight went. The timeline covers two catches: first the booster's, then the ship's, about 22 and a half hours after launch."
     },
     "fall": {
       "title": "The air does most of the braking",
@@ -255,7 +255,7 @@
       "p2": "On Flight 5, the booster slowed from about 1,200 to about 250 km/h in about 6 seconds. It braked at up to about 5 g, then cut straight to 3 engines. This newer booster steps down twice, from 13 engines to 5, then to the 3 in the middle. Why give up all that thrust?",
       "p3": "Because it has far more than it needs. Each engine pushes with about 250 t of thrust. SpaceX has not published what a booster weighs on the way home, but estimates put it at only about 200 to 344 t. So 13 engines push about 9 to 16 times its weight: right for braking hard, far too much for a gentle stop.",
       "p4": "Try the engine buttons: even 3 engines at full power push about two to four times the booster's weight, so they run below full power. Fewer engines give finer control, and SpaceX says the 5 are there to fine-tune the path. The readouts give thrust in meganewtons (MN): one meganewton is about the weight of 100 t.",
-      "p5": "The inner 13 engines can swivel to steer, and the last 3 carry the booster sideways into the open arms. The <strong>force arrows</strong> show the engines and the air pushing up against the booster's weight. SpaceX's plan gives times for the burn and the catch, but not for each step, so the model picks its own. It lights the engines 26 seconds before the catch, as on Flight 5, then drops to 5 engines with 20 seconds to go and to 3 with 15 left. Which 5 stay lit is its choice too. To see what goes on inside one Raptor, open How a rocket engine works on this site."
+      "p5": "The inner 13 engines can swivel to steer, and the last 3 carry the booster sideways into the open arms. On Flight 16, one of those 3 failed to relight, so the booster used another engine in its place. The <strong>force arrows</strong> show the engines and the air pushing up against the booster's weight. SpaceX's plan gives times for the burn and the catch, but not for each step, so the model picks its own. It lights the engines 26 seconds before the catch, as on Flight 5, then drops to 5 engines with 20 seconds to go and to 3 with 15 left. Which 5 stay lit is its choice too. To see what goes on inside one Raptor, open How a rocket engine works on this site."
     },
     "arms": {
       "title": "Two arms on one carriage",
@@ -271,7 +271,7 @@
       "p2": "SpaceX made the new fins 50 percent larger and much stronger, and moved the parts that hold and turn them inside the main fuel tank. How much do those two fins carry? SpaceX has not said what the booster weighs when it comes home. Estimates run from about 200 t, nearly empty, to about 344 t with fuel left over. Shared between two points, that is roughly 100 to 175 t on each.",
       "p3": "That is about one large blue whale hanging from each fin. Move the slider to try another mass for the booster. Each catch point takes half of it, and the readouts show that load in tonnes, as a force in meganewtons, and in blue whales.",
       "p4": "These numbers are this page's estimate for a booster hanging still, not a measurement. The catch itself adds a short peak on top, which SpaceX has not published. For scale, the carriage can lift about 635 t, more than the empty booster and ship together. It was tested with bags of water in 2025.",
-      "p5": "The new catch points are designed to take this load, but they had not held a booster before Flight 16: Flight 15's booster never made it back to the tower. At Pad 1, the rails the booster landed on worked as shock absorbers, but how Pad 2 softens the stop is not public. In the model, the booster settles about 15 cm in under a second, then sways gently."
+      "p5": "The new catch points are designed to take this load, and on Flight 16 they held a booster for the first time: none of the four V3 boosters before it made it back to the tower. At Pad 1, the rails the booster landed on worked as shock absorbers, but how Pad 2 softens the stop is not public. In the model, the booster settles about 15 cm in under a second, then sways gently."
     },
     "ship": {
       "title": "Catching the ship",
@@ -279,7 +279,7 @@
       "p2": "Plenty has to go right first. Through the hours in orbit, flight controllers check the ship's engines, power, radio links, computers, tanks and steering. It heads for the tower only if everything it needs for re-entry, the landing burn and the catch is healthy. If not, it can splash down in the Pacific near Hawaii or off Chile. Even late in the descent, it can still be sent into the Gulf instead.",
       "p3": "About 21 and a half hours after launch, one engine fires for about 10 seconds. This deorbit burn bends the ship's path down into the air over the Pacific, thousands of kilometres from Starbase. It hits the air at about 27,000 km/h, belly first, so the black tiles of its <strong>heat shield</strong> take the heat. Its <strong>flaps</strong> then steer it over northern Mexico and southern Texas, out over the Gulf and back toward the tower. Near the end it falls belly first at about 340 km/h, like a skydiver lying flat.",
       "p4": "About 18 seconds before the catch, the ship lights its three <strong>sea-level engines</strong>, the ones built for thick air, and flips upright as it folds its flaps in. Then it drops to two engines and moves in between the open arms. It slows to a near hover, and for the last moment only one engine is running. The arms close fast on two <strong>catch fittings</strong> just below the ship's front flaps. Only when it feels the arms does it shut its last engine down. Estimated the same way as for the booster, the load on each fitting is then roughly 43 to 66 t.",
-      "p5": "The model times each step by SpaceX's plan for Flight 16, and borrows its speeds from Flight 5's ship, which splashed down at sea. The ship's height at each moment, the length of the flip and when the arms start to close are the model's own choices. Flight 16 aims to catch both halves on one flight. SpaceX says that would be the first full recovery of an orbital rocket."
+      "p5": "The model times each step by SpaceX's plan for Flight 16, and borrows its speeds from Flight 5's ship, which splashed down at sea. The ship's height at each moment, the length of the flip and when the arms start to close are the model's own choices. On Flight 16, both halves of one rocket were caught for the first time. SpaceX calls it the first full recovery of an orbital rocket."
     }
   }
 }
