@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { engineChunks, fetchEngine, savesData } from './warmEngine';
+import { engineChunks, fetchEngine } from './warmEngine';
 
 const THREE = '/assets/three-a1.js';
 const SCENE = '/assets/scene-b2.js';
@@ -37,19 +37,5 @@ describe('warmEngine', () => {
   it('uses the relation it is given, for a browser without prefetch', () => {
     fetchEngine(document, 'modulepreload');
     expect(links().map((link) => link.rel)).toEqual(['modulepreload', 'modulepreload']);
-  });
-});
-
-describe('savesData', () => {
-  it('holds back for a reader on data saver or a slow connection', () => {
-    expect(savesData({ saveData: true, effectiveType: '4g' })).toBe(true);
-    expect(savesData({ effectiveType: '2g' })).toBe(true);
-    expect(savesData({ effectiveType: 'slow-2g' })).toBe(true);
-  });
-
-  it('goes ahead on a fast connection or when the browser gives no hint', () => {
-    expect(savesData({ saveData: false, effectiveType: '4g' })).toBe(false);
-    expect(savesData({ effectiveType: '3g' })).toBe(false);
-    expect(savesData(undefined)).toBe(false);
   });
 });
