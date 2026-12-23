@@ -3,6 +3,8 @@ import { defineConfig } from 'vitest/config';
 import {
   FIGURE_MODULES,
   RIG_MODULES,
+  SCENE_CHUNK,
+  THREE_CHUNK,
   dependsOn,
   isExplainerOnlyPackage,
   ownChunkOf,
@@ -43,7 +45,7 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
-            { name: 'three', test: THREE_MODULES },
+            { name: THREE_CHUNK, test: THREE_MODULES },
             {
               name: (id, context) =>
                 !pageChunk(id, context) || needsScene(id, context) ? null : 'shared',
@@ -52,8 +54,8 @@ export default defineConfig({
               minShareCount: 2,
             },
             {
-              name: (id, context) => (pageChunk(id, context) ? 'scene' : null),
-              debugName: 'scene',
+              name: (id, context) => (pageChunk(id, context) ? SCENE_CHUNK : null),
+              debugName: SCENE_CHUNK,
               test: SHARED_MODULES,
               minShareCount: 2,
             },

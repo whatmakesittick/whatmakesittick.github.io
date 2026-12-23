@@ -8,6 +8,7 @@ import { followSystemTextSize } from '@core/ui/textSize';
 import { mountLanguage } from '@core/ui/language';
 import { mountThemeToggle } from '@core/ui/themeToggle';
 import { mountCards } from './cards';
+import { warmEngine } from './warmEngine';
 
 const TITLE_KEY = 'catalogue.title';
 const CATALOGUE_LANGUAGES = LANGUAGES.map((language) => language.code);
@@ -23,3 +24,4 @@ function mountCatalogue(): void {
 followSystemTextSize();
 await initI18n();
 mountCatalogue();
+warmEngine(document);
