@@ -119,6 +119,7 @@
   display: inline-block;
   padding: 4px 0;
   color: var(--muted);
+  font-family: var(--font-system);
   text-decoration: none;
   transition: color 160ms ease;
 }
@@ -242,6 +243,7 @@
   display: flex;
   flex-wrap: wrap;
   flex-shrink: 0;
+  max-width: 100%;
   align-items: stretch;
   gap: 8px;
 }
@@ -262,6 +264,7 @@
   background-size: var(--chevron-size) var(--chevron-size);
   background-repeat: no-repeat;
   color: var(--muted);
+  font-family: var(--font-system);
   font-size: 0.8125rem;
   cursor: pointer;
   appearance: none;

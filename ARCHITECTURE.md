@@ -897,7 +897,9 @@ Fonts are self-hosted. `src/core/style.css` imports Source Serif 4 and Source Sa
 (both variable) and IBM Plex Mono 400 and 500 from Fontsource, so Vite emits hashed woff2
 files and each page downloads only the `unicode-range` subsets its text uses. Chinese and
 Japanese pages keep Source Serif 4 and Source Sans 3 for Latin glyphs and use the system CJK
-fonts for the rest. No page loads fonts from a third party.
+fonts for the rest. No page loads fonts from a third party. The names in the language select and
+in the footer language list are set in `--font-system`, so the word "Українська" does not pull
+the Cyrillic file into a page in another language.
 
 `npm run test:e2e` runs the Playwright smoke test in `e2e/` against `vite preview`
 of `dist/`, so build first and run `npx playwright install chromium` once. Chromium

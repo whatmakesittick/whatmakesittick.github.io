@@ -21,7 +21,8 @@
   --shadow: none;
 
   --font-display: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Source Sans 3 Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-system: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Source Sans 3 Variable', var(--font-system);
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   --radius: 8px;
