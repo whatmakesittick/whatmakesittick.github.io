@@ -34,10 +34,3 @@
   font-size: 0.8125rem;
   text-align: center;
 }
-
-@media (pointer: coarse) {
-  .chip[data-action='objective'],
-  .chip[data-action='eyepiece'] {
-    min-height: 44px;
-  }
-}

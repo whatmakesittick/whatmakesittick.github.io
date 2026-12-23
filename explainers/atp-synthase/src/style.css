@@ -161,11 +161,3 @@
 .chip[data-action='training'][data-value='years'] {
   --tone: var(--first-atp);
 }
-
-@media (pointer: coarse) {
-  .chip[data-action='ring'],
-  .chip[data-action='event'],
-  .chip[data-action='training'] {
-    min-height: 44px;
-  }
-}

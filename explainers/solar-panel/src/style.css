@@ -143,12 +143,3 @@
   opacity: 0.55;
   cursor: default;
 }
-
-@media (pointer: coarse) {
-  .chip[data-action='moment'],
-  .chip[data-action='layer'],
-  .chip[data-action='layout'],
-  .chip[data-action='followDay'] {
-    min-height: 44px;
-  }
-}

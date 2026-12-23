@@ -39,9 +39,3 @@
 .tension-result[data-tension='tight'] {
   --result-tone: var(--top-thread);
 }
-
-@media (pointer: coarse) {
-  .chip[data-action='tension'] {
-    min-height: 44px;
-  }
-}
