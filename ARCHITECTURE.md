@@ -672,7 +672,8 @@ build and the runtime. A page is rendered in two steps:
    choice. The theme toggle in the header (`mountThemeToggle` in `src/core/ui/themeToggle.ts`,
    on every page with the header) stores the other scheme and reloads the page: the scheme is
    fixed for a page's lifetime, since the explainers read their three.js colours from `THEME`
-   once, when their modules load.
+   once, when their modules load. The catalogue has no scene, so it passes `IN_PLACE` and
+   switches without a reload.
 2. `vite/translateHtml.ts` parses the result with `node-html-parser` and translates
    every `data-i18n` (as text), `data-i18n-html` (as markup) and `data-i18n-attr`
    element, in that order, the way `translateDom` does at runtime. A `data-i18n` element
