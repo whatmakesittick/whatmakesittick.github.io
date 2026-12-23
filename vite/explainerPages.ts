@@ -15,6 +15,7 @@ import {
   renderEmbedEntry,
   resolveEmbedEntry,
 } from './embed.ts';
+import { inlineSmallStyles } from './inlineStyles.ts';
 import { EXPLAINERS_DIRECTORY, PUBLIC_DIRECTORY } from './manifest.ts';
 import type { LoadedExplainer } from './manifest.ts';
 import { catalogueEntry } from './catalogue.ts';
@@ -142,7 +143,7 @@ function servePublicFiles(server: ViteDevServer, explainers: LoadedExplainer[]):
 }
 
 export function explainerPages(): Plugin[] {
-  return [pagesPlugin(), pagePreloads()];
+  return [pagesPlugin(), pagePreloads(), inlineSmallStyles()];
 }
 
 function pagesPlugin(): Plugin {

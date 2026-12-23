@@ -907,6 +907,13 @@ A browser finds a font only after the stylesheet has loaded, one round trip late
 page for the Latin files of Source Sans 3 and Source Serif 4, and their Cyrillic files on a
 Ukrainian page (`fontFiles`). IBM Plex Mono is not preloaded: no heading or body text uses it.
 
+A stylesheet of at most `INLINE_STYLE_LIMIT` bytes goes into the page as a `<style>` element in
+the place of its link, and its file leaves `dist/` (`vite/inlineStyles.ts`): the catalogue and
+about styles and an explainer's own `style.css`. A stylesheet that a script names stays a link,
+as the scene styles do: Vite adds the link again for a lazy chunk when it does not find it in
+the page, so an inlined copy would load twice and move later in the cascade. A stylesheet with a
+`url()` stays a link too, since its paths would resolve against the page.
+
 `npm run test:e2e` runs the Playwright smoke test in `e2e/` against `vite preview`
 of `dist/`, so build first and run `npx playwright install chromium` once. Chromium
 draws WebGL in software, so the test sticks to what catches a broken page. At
