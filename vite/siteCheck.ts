@@ -6,6 +6,7 @@ import { splitLanguagePath } from '../src/core/i18n/paths.ts';
 import { ABOUT_PAGE, CATALOGUE_PAGE } from '../src/core/pages.ts';
 import { descriptionLimit } from '../src/core/manifest.ts';
 import { SCHEME_NAMES, THEME_COLOR, schemeQuery } from '../src/core/scheme.ts';
+import { ENGINE_CHUNKS_META, splitEngineChunks } from '../src/site/engineChunks.ts';
 import { embedCatalogueFile, parseEmbedCatalogue } from './embedCatalogue.ts';
 import { redirectTarget } from './redirects.ts';
 import { SCHEME_SCRIPT } from './schemeScript.ts';
@@ -60,6 +61,7 @@ const EXPECTED_THEME_COLORS = SCHEME_NAMES.map(
 const STYLES_AND_MODULES = 'link[rel="stylesheet"], style, script[type="module"]';
 const FONT_PRELOAD = 'link[rel="preload"][as="font"]';
 const SPECULATION_RULES = 'script[type="speculationrules"]';
+const ENGINE_CHUNKS = `meta[name="${ENGINE_CHUNKS_META}"]`;
 
 function pageLanguage(path: string): LanguageCode {
   return splitLanguagePath(path).code ?? DEFAULT_LANGUAGE;
@@ -196,8 +198,21 @@ function speculationProblems(root: HTMLElement): string[] {
   return 'prerender' in rules ? ['speculation rules prerender a page'] : [];
 }
 
+function engineChunkProblems(page: BuiltPage, root: HTMLElement, site: BuiltSite): string[] {
+  const hrefs = splitEngineChunks(attribute(root, ENGINE_CHUNKS, 'content') ?? '');
+  if (!isCatalogue(page.path)) return hrefs.length === 0 ? [] : ['names engine chunks to fetch'];
+  if (!hrefs.some((href) => THREE_CHUNK.test(href))) return ['names no three.js chunk to fetch'];
+  return hrefs
+    .filter((href) => !site.scripts.has(href))
+    .map((href) => `names an engine chunk that is not built: ${href}`);
+}
+
 function deliveryProblems(page: BuiltPage, root: HTMLElement, site: BuiltSite): string[] {
-  const problems: string[] = [...fontPreloadProblems(root), ...speculationProblems(root)];
+  const problems: string[] = [
+    ...fontPreloadProblems(root),
+    ...speculationProblems(root),
+    ...engineChunkProblems(page, root, site),
+  ];
   BLOCKED_HOSTS.filter((host) => page.html.includes(host)).forEach((host) =>
     problems.push(`references ${host}`),
   );

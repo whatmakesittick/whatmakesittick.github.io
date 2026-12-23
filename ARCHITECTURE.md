@@ -772,7 +772,8 @@ stylesheet and no Google Fonts host, exactly one GoatCounter script, a gzipped J
 over the module scripts and preloads of the page and their static imports, with the smaller
 `site` budget on the catalogue and the about page), no three.js chunk
 on a site page, a font preload with `crossorigin` on every page, one speculation rules block that
-prefetches and does not prerender, a `modulepreload` on every
+prefetches and does not prerender, engine chunks named on a catalogue page only and all built,
+a `modulepreload` on every
 translated page, one card per explainer on the
 catalogue, the noscript cover and the more-explainers links on an explainer page, a sitemap
 that lists exactly the built pages, a feed link to the page language on every page, a feed per
@@ -915,6 +916,16 @@ Page prefetch:
 - Links to files and links inside the same page are left out.
 - The rules prefetch and never prerender. A prerender would start the scene and count a visit.
 - A browser without speculation rules ignores the block.
+
+Engine fetch from the catalogue:
+
+- Every explainer loads the `three` and `scene` chunks, about 200 kB gzipped. The catalogue fetches them ahead, so a card opens with the engine in the cache.
+- The build names the two chunks in a `<meta name="engine-chunks">` tag on catalogue pages (`engineFiles` in `vite/preloads.ts`). No other page gets the tag.
+- `src/site/warmEngine.ts` adds one `<link rel="prefetch">` per chunk after the page has loaded and the browser is idle, so the engine never competes with the page.
+- A browser without `prefetch` gets `modulepreload`.
+- A reader on data saver or a 2G connection gets no link.
+- The links use `crossorigin`, as the module scripts do.
+- The chunks are not module scripts or module preloads of the page, so the rule "no three.js chunk on a site page" holds.
 
 Small stylesheets go into the page (`vite/inlineStyles.ts`):
 

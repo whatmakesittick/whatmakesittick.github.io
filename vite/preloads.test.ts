@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  engineFiles,
   fontFiles,
+  injectEngineChunks,
   injectFontPreloads,
   injectModulePreloads,
   injectSpeculationRules,
@@ -148,6 +150,44 @@ describe('injectSpeculationRules', () => {
       '    <script type="module" crossorigin src="/assets/main.js"></script>',
       '  </head>',
     ]);
+  });
+});
+
+describe('engineFiles', () => {
+  const named = [
+    { fileName: 'assets/scene-b2.js', name: 'scene' },
+    { fileName: 'assets/three-a1.js', name: 'three' },
+    { fileName: 'assets/main-c3.js', name: 'main' },
+  ];
+
+  it('finds the three.js chunk and the scene chunk for a catalogue page', () => {
+    const engine = ['assets/three-a1.js', 'assets/scene-b2.js'];
+    expect(engineFiles('/index.html', named)).toEqual(engine);
+    expect(engineFiles('/uk/index.html', named)).toEqual(engine);
+  });
+
+  it('finds nothing for the other pages', () => {
+    expect(engineFiles('/about/index.html', named)).toEqual([]);
+    expect(engineFiles('/uk/engine/index.html', named)).toEqual([]);
+    expect(engineFiles('/404.html', named)).toEqual([]);
+  });
+});
+
+describe('injectEngineChunks', () => {
+  it('names the chunks in one tag right before the first module script', () => {
+    expect(injectEngineChunks(html, ['/assets/three-a1.js', '/assets/scene-b2.js'])).toBe(
+      [
+        '<head>',
+        '    <title>Engine</title>',
+        '    <meta name="engine-chunks" content="/assets/three-a1.js /assets/scene-b2.js">',
+        '    <script type="module" crossorigin src="/assets/main.js"></script>',
+        '  </head>',
+      ].join('\n'),
+    );
+  });
+
+  it('leaves the page alone without chunks', () => {
+    expect(injectEngineChunks(html, [])).toBe(html);
   });
 });
 

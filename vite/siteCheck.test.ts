@@ -16,6 +16,8 @@ const FONT_PRELOAD =
   '<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/sans.woff2">';
 const rulesTag = (rules: string) => `<script type="speculationrules">${rules}</script>`;
 const SPECULATION_RULES = rulesTag('{"prefetch":[{"where":{"href_matches":"/*"}}]}');
+const engineTag = (hrefs: string) => `<meta name="engine-chunks" content="${hrefs}">`;
+const ENGINE_CHUNKS = engineTag('/assets/three-x.js /assets/shared.js');
 const COUNTER =
   '<script data-goatcounter="https://whatmakesittick.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
 
@@ -27,6 +29,7 @@ interface PageOptions {
   preload?: boolean;
   fontPreload?: string;
   speculationRules?: string;
+  engineChunks?: string;
   feed?: boolean;
   counter?: boolean;
   scheme?: string;
@@ -80,6 +83,7 @@ function pageHtml(code: string, slug: string, options: PageOptions = {}): string
     <script type="application/ld+json">{"@type":"WebPage"}</script>
     ${options.fontPreload ?? FONT_PRELOAD}
     ${options.speculationRules ?? SPECULATION_RULES}
+    ${options.engineChunks ?? (slug ? '' : ENGINE_CHUNKS)}
     ${preload}
     <script type="module" src="/assets/${slug && slug !== ABOUT ? 'engine' : 'main'}.js"></script>
   </head><body><h1>Title</h1><select data-language-select><option value="${code}">${code}</option></select>${body}</body></html>`;
@@ -221,6 +225,30 @@ describe('checkSite', () => {
     const speculationRules = rulesTag('{"prefetch":[],"prerender":[]}');
     expect(checkSite(site({ '/glider/': { speculationRules } }))).toEqual([
       '/glider/: speculation rules prerender a page',
+    ]);
+  });
+
+  it('rejects a catalogue page that names no three.js chunk to fetch', () => {
+    const pages = {
+      '/': { engineChunks: '' },
+      '/uk/': { engineChunks: engineTag('/assets/shared.js') },
+    };
+    expect(checkSite(site(pages))).toEqual([
+      '/: names no three.js chunk to fetch',
+      '/uk/: names no three.js chunk to fetch',
+    ]);
+  });
+
+  it('rejects an engine chunk that the build did not write', () => {
+    const engineChunks = engineTag('/assets/three-old.js /assets/shared.js');
+    expect(checkSite(site({ '/': { engineChunks } }))).toEqual([
+      '/: names an engine chunk that is not built: /assets/three-old.js',
+    ]);
+  });
+
+  it('rejects engine chunks on a page that is not the catalogue', () => {
+    expect(checkSite(site({ '/about/': { engineChunks: ENGINE_CHUNKS } }))).toEqual([
+      '/about/: names engine chunks to fetch',
     ]);
   });
 

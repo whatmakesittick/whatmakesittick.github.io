@@ -5,14 +5,21 @@ import type { LanguageCode } from '../src/core/i18n/languages.ts';
 import { splitLanguagePath } from '../src/core/i18n/paths.ts';
 import { EMBED_FONTS, fontFileName } from '../src/core/embed/fontFiles.ts';
 import type { EmbedFont } from '../src/core/embed/fontFiles.ts';
-import { ABOUT_PAGE } from '../src/core/pages.ts';
+import { ABOUT_PAGE, CATALOGUE_PAGE } from '../src/core/pages.ts';
+import { ENGINE_CHUNKS_META, joinEngineChunks } from '../src/site/engineChunks.ts';
 import { aboutLocaleFile } from './about.ts';
+import { SCENE_CHUNK, THREE_CHUNK } from './chunks.ts';
 import { CORE_LOCALES_DIRECTORY } from './i18n.ts';
 import { EXPLAINERS_DIRECTORY, localeFile } from './manifest.ts';
 
 export interface EmittedChunk {
   fileName: string;
   facadeModuleId: string | null;
+}
+
+export interface NamedChunk {
+  fileName: string;
+  name: string;
 }
 
 export interface EmittedAsset {
@@ -30,6 +37,7 @@ const ANY_PATH = '*';
 const FILE_PATH = '*.*';
 const SAME_PAGE_LINK = '[href^="#"]';
 const PREFETCH_EAGERNESS = 'moderate';
+const ENGINE_CHUNKS = [THREE_CHUNK, SCENE_CHUNK];
 
 function pageLocaleFile(root: string, page: string, code: LanguageCode): string {
   return page === ABOUT_PAGE
@@ -98,6 +106,20 @@ export function injectSpeculationRules(html: string, base: string): string {
   return injectBeforeModules(html, [speculationRulesTag(base)]);
 }
 
+export function engineFiles(pagePath: string, chunks: readonly NamedChunk[]): string[] {
+  const { page } = splitLanguagePath(pagePath.replace(PAGE_FILE, ''));
+  if (page !== CATALOGUE_PAGE) return [];
+  return ENGINE_CHUNKS.flatMap((engine) =>
+    chunks.filter(({ name }) => name === engine).map(({ fileName }) => fileName),
+  );
+}
+
+export function injectEngineChunks(html: string, hrefs: readonly string[]): string {
+  if (hrefs.length === 0) return html;
+  const content = joinEngineChunks(hrefs);
+  return injectBeforeModules(html, [`<meta name="${ENGINE_CHUNKS_META}" content="${content}">`]);
+}
+
 export function pagePreloads(): Plugin {
   let root = process.cwd();
   let base = '/';
@@ -121,7 +143,8 @@ export function pagePreloads(): Plugin {
         const href = (file: string) => `${base}${file}`;
         const withFonts = injectFontPreloads(html, fontFiles(path, assets).map(href));
         const withRules = injectSpeculationRules(withFonts, base);
-        return injectModulePreloads(withRules, languageChunks(root, path, chunks).map(href));
+        const withEngine = injectEngineChunks(withRules, engineFiles(path, chunks).map(href));
+        return injectModulePreloads(withEngine, languageChunks(root, path, chunks).map(href));
       },
     },
   };
