@@ -62,11 +62,25 @@
           <p class="eyebrow" data-i18n="catalogue.eyebrow">Interactive explainers</p>
           <!-- partial:header-actions -->
         </div>
-        <h1 data-i18n="catalogue.title">What makes it tick</h1>
-        <p class="tagline" data-i18n="catalogue.tagline">
-          How everyday machines work, taken apart in 3D and slowed right down so you can watch every
-          part do its job.
-        </p>
+        <div class="hero">
+          <div class="hero-text">
+            <h1 data-i18n="catalogue.title">What makes it tick</h1>
+            <p class="tagline" data-i18n="catalogue.tagline">
+              How everyday machines work, taken apart in 3D and slowed right down so you can watch
+              every part do its job.
+            </p>
+          </div>
+          <div class="hero-loop" data-hero-loop aria-hidden="true">
+            <picture class="hero-picture hero-picture--dark">
+              <source media="(prefers-reduced-motion: reduce)" srcset="/hero/dark-still.webp" />
+              <img src="/hero/dark-poster.webp" alt="" width="960" height="540" loading="lazy" />
+            </picture>
+            <picture class="hero-picture hero-picture--light">
+              <source media="(prefers-reduced-motion: reduce)" srcset="/hero/light-still.webp" />
+              <img src="/hero/light-poster.webp" alt="" width="960" height="540" loading="lazy" />
+            </picture>
+          </div>
+        </div>
       </header>
 
       <main

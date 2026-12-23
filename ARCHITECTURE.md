@@ -23,7 +23,7 @@ built into a page at `/<slug>/`.
 | `src/core/embed/`         | The embed API: one explainer mounted into another page, see "Embed"             |
 | `e2e/`                    | Browser smoke test run by Playwright against the production build               |
 | `mcp/`                    | The MCP app: server and chat widget built on the embeds, see `mcp/README.md`    |
-| `public/`                 | Site-wide static files: favicon, icons, web manifest, catalogue link preview    |
+| `public/`                 | Site-wide static files: favicon, icons, web manifest, link preview, hero loop   |
 | `scripts/`                | `social-images.sh` renders the icons, `favicon.ico` and `scripts/cards/*.html`  |
 | `.github/workflows/`      | `ci.yml` on pull requests, `deploy.yml` on `main`, `smoke.yml` by hand          |
 
@@ -77,7 +77,7 @@ explainers/engine/
 
 The slug must match the folder and must not clash with a root folder
 (`assets`, `src`, `public` and the like) or with a name published from the root
-`public/` (`icons`, `social`). `tags` lists at least one tag, none twice, each
+`public/` (`hero`, `icons`, `social`). `tags` lists at least one tag, none twice, each
 from `TAGS` in `src/core/manifest.ts`: mechanics, engines, vehicles, aircraft, flight, physics,
 weather, home, tools, weapons, optics, energy, earth, biology, chemistry, space, computing and sound. Every tag has a label under
 `catalogue.tags.<id>` in all eight core locales, which a test enforces, so a new
@@ -847,6 +847,18 @@ by how many tags they share with the page, the newest first among equals. The
 build fills the list into the `{{moreExplainers}}` hook of `src/core/page.html`
 with the cover and link helpers of `src/site/catalogueMarkup.ts`; the runtime
 leaves it alone.
+
+### Hero loop
+
+The catalogue masthead shows a silent 10 second loop of a turbofan that comes apart. It is
+decoration: hidden from assistive technology and without a link.
+
+- The files are in `public/hero/`, one set per scheme: `<scheme>.mp4`, `<scheme>-poster.webp` (the first frame) and `<scheme>-still.webp` (the engine apart). Each render has the `--page` colour of its scheme as its ground, so a change of that token needs new renders.
+- `index.html` holds one `<picture>` per scheme and `src/site/hero.css` hides the one not in use. The images load lazily, so a hidden one is never fetched.
+- `src/site/heroLoop.ts` adds the video over the poster after the page has loaded and the browser is idle, for the scheme in use only. It pauses the video out of view and swaps it when `data-theme` changes.
+- A reader who asked for less motion, or is on data saver or a 2G connection, gets the still and no video.
+- A browser may show the ground of the video two or three levels off the page. A CSS mask fades the edges, and `mix-blend-mode: darken` drops the rest of the difference on the light page.
+- The loop stands beside the text from 760px and under it below that. The text column is as wide as the title on one line, at most 70%, so a reader's large text wraps instead of pushing the page wide.
 
 ## Translations
 

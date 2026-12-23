@@ -1,5 +1,6 @@
 import '@core/style.css';
 import './site.css';
+import './hero.css';
 import { entries, metaLoader } from 'virtual:explainer-catalogue';
 import { LANGUAGES, initI18n } from '@core/i18n';
 import { mountSiteLinks } from '@core/ui/siteLinks';
@@ -8,6 +9,7 @@ import { followSystemTextSize } from '@core/ui/textSize';
 import { mountLanguage } from '@core/ui/language';
 import { IN_PLACE, mountThemeToggle } from '@core/ui/themeToggle';
 import { mountCards } from './cards';
+import { mountHeroLoop } from './heroLoop';
 import { warmEngine } from './warmEngine';
 
 const TITLE_KEY = 'catalogue.title';
@@ -24,4 +26,5 @@ function mountCatalogue(): void {
 followSystemTextSize();
 await initI18n();
 mountCatalogue();
+mountHeroLoop(document);
 warmEngine(document);
