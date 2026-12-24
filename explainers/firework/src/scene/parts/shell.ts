@@ -13,7 +13,6 @@ import {
   Vector3,
 } from 'three';
 import type { BufferGeometry, CanvasTexture } from 'three';
-import { seededRandom } from '@core/random';
 import type { MaterialFinish } from '@core/scene/materials';
 import { registered } from '@core/scene/meshes';
 import type { PackingId, Star } from '../../ids';
@@ -22,8 +21,7 @@ import { RING, SHEET, SHELL, SHELL_INSIDE } from '../../model/geometry';
 import { isFlat, starList } from '../../model/packing';
 import { STAR_COLORS } from '../../theme';
 import { FINISH } from '../finishes';
-import { paintedTexture } from '../geometry/canvas';
-import { merged } from '../geometry/merge';
+import { paintedTexture, speckle } from '../geometry/canvas';
 import { SHELF_OUT, packGrains, shadowNeighbour, starsInCut } from '../geometry/packed';
 import type { Ball } from '../geometry/packed';
 import { kraftTexture, layeredEdgeTexture, sphereSide } from '../geometry/paper';
@@ -47,7 +45,7 @@ export interface Shell {
 
 const FAR_SIDE = Math.PI;
 const NEAR_SIDE = 0;
-const OUTSIDE = { turns: 64, rows: 36 } as const;
+const OUTSIDE = { turns: 48, rows: 30 } as const;
 const LINING = { turns: 40, rows: 24 } as const;
 const EDGE_TURNS = 96;
 const STAR_DETAIL = 2;
@@ -57,19 +55,14 @@ const CAVITY_DEPTH = { shallow: 26, stepped: 95 } as const;
 const PLAIN_STAR = '#5b554e';
 const TINT_STRENGTH = 0.78;
 const GRAIN_TONES = { dark: '#2c2723', pale: '#7b6750' } as const;
-const FRONT = { x: 0, y: 0, z: 1 } as const;
+const FACE_OUT = new Vector3(0, 0, 1);
 const UP = new Vector3(0, 1, 0);
 
 function gritTexture(): CanvasTexture {
-  const random = seededRandom(5);
   return paintedTexture(128, 128, (context) => {
     context.fillStyle = '#808080';
     context.fillRect(0, 0, 128, 128);
-    for (let count = 0; count < 2600; count += 1) {
-      const tone = 70 + random() * 130;
-      context.fillStyle = `rgb(${tone},${tone},${tone})`;
-      context.fillRect(random() * 128, random() * 128, 1.8, 1.8);
-    }
+    speckle(context, 2600, [128, 128], [70, 200]);
   });
 }
 
@@ -110,15 +103,19 @@ export function buildShell(context: PartContext): Shell {
   const relief = software ? {} : { bumpMap: kraft, bumpScale: 1.6 };
   const paper = { map: kraft, ...relief, roughness: 0.86, envMapIntensity: 0.8 };
   const edge = tracker.track(layeredEdgeTexture(SHELL.paper / (SHELL.paper + SHELL.wall)));
-  const near = tracker.track(sphereSide(SHELL.radius, NEAR_SIDE, OUTSIDE.turns, OUTSIDE.rows));
   const far = sphereSide(SHELL.radius, FAR_SIDE, OUTSIDE.turns, OUTSIDE.rows);
-  const lid = part(context, 'casing', near, paper);
+  const lid = part(
+    context,
+    'casing',
+    sphereSide(SHELL.radius, NEAR_SIDE, OUTSIDE.turns, OUTSIDE.rows),
+    paper,
+  );
+  const closed = lid.material;
   const fading = registered(
     context,
     'casing',
     new MeshStandardMaterial({ ...paper, transparent: true, depthWrite: false }),
   );
-  const fadingLid = new Mesh(near, fading);
   const grit = tracker.track(gritTexture());
   const rough = software ? {} : { bumpMap: grit, bumpScale: 1.4 };
   const starShape = pellet(STAR_DETAIL);
@@ -133,24 +130,22 @@ export function buildShell(context: PartContext): Shell {
     inside('sheet', { ...FINISH.sheet, ...rough }),
   );
   const dark = inside('burstCharge', FINISH.filler);
-  const half = (start: number) => new CircleGeometry(SHELL_INSIDE - 1, 32, start, Math.PI);
-  const under = SHELF_OUT.clone().multiplyScalar(-FILLER_DEPTH);
-  const sloped = half(0)
-    .rotateX(RING.tilt - Math.PI / 2)
-    .translate(...under.toArray());
-  const front = half(Math.PI).translate(0, 0, -FILLER_DEPTH);
-  const upper = half(0).translate(0, 0, -FILLER_DEPTH);
-  const shelf = solid(merged([sloped, front.clone().translate(0, -FILLER_DEPTH, 0)]), dark);
-  const filler = solid(merged([front, upper]), dark);
-  root.add(
-    part(context, 'casing', far, paper),
-    solid(
-      sphereSide(SHELL_INSIDE, FAR_SIDE, LINING.turns, LINING.rows),
-      inside('casing', FINISH.lining),
-    ),
+  const half = (start: number) => {
+    const shape = new CircleGeometry(SHELL_INSIDE - 1, 32, start, Math.PI);
+    const drawnHalf = solid(shape, dark);
+    drawnHalf.position.z = -FILLER_DEPTH;
+    return drawnHalf;
+  };
+  const upper = half(0);
+  const lower = half(Math.PI);
+  const lining = sphereSide(SHELL_INSIDE, FAR_SIDE, LINING.turns, LINING.rows);
+  const filling = new Group();
+  filling.add(
+    solid(lining, inside('casing', FINISH.lining)),
     part(context, 'casing', cutEdge(), { map: edge, roughness: 0.92, ...BOTH_SIDES }),
-    ...[lid, fadingLid, stars, grains, sheet, shelf, filler],
+    ...[stars, grains, sheet, upper, lower],
   );
+  root.add(part(context, 'casing', far, paper), lid, filling);
 
   const paint = () => {
     drawn.forEach(({ id, palette }, index) => {
@@ -170,7 +165,7 @@ export function buildShell(context: PartContext): Shell {
       instance.updateMatrix();
       stars.setMatrixAt(index, instance.matrix);
       const other = shadowNeighbour(balls[index], balls, KEY_DIRECTION);
-      const { x, y, z } = other?.centre ?? FRONT;
+      const { x, y, z } = other?.centre ?? FACE_OUT;
       beside.setXYZW(index, x, y, z, other?.radius ?? 0);
     });
     stars.count = drawn.length;
@@ -204,8 +199,9 @@ export function buildShell(context: PartContext): Shell {
       paint();
       const stepped = packing === 'ring';
       sheet.visible = isFlat(packing);
-      shelf.visible = stepped;
-      filler.visible = !stepped;
+      upper.rotation.x = stepped ? RING.tilt - Math.PI / 2 : 0;
+      upper.position.copy(stepped ? SHELF_OUT : FACE_OUT).multiplyScalar(-FILLER_DEPTH);
+      lower.position.y = stepped ? -FILLER_DEPTH : 0;
       light.uDepth.value = stepped ? CAVITY_DEPTH.stepped : CAVITY_DEPTH.shallow;
     },
     setTint(share) {
@@ -214,9 +210,10 @@ export function buildShell(context: PartContext): Shell {
       paint();
     },
     setLid(share) {
-      lid.visible = share === 1;
-      fadingLid.visible = share > 0 && share < 1;
+      lid.visible = share > 0;
+      lid.material = share < 1 ? fading : closed;
       fading.opacity = share;
+      filling.visible = share < 1;
     },
     setTurn(turn) {
       root.rotation.y = turn;

@@ -27,8 +27,7 @@ void main() {
   float size = (8. + 25. * grown) * (.7 + .6 * puff.w);
   vDepth = length(puff.xyz);
   vec4 seen = modelViewMatrix * vec4(middle, 1.);
-  float c = cos(puff.w * 40.), s = sin(puff.w * 40.);
-  seen.xy += mat2(c, s, -s, c) * position.xy * size;
+  seen.xy += position.xy * size;
   gl_Position = projectionMatrix * seen;
 }
 `;
@@ -44,9 +43,8 @@ void main() {
   float body = cloud(vSpot * 1.9 + vSeed * 37. + uAge * .08);
   float thick = smoothstep(1., .15, d) * smoothstep(.28, .8, body);
   float veil = thick * .23 * smoothstep(0., .25, uAge) * exp(-uAge * .2);
-  float grey = dot(uGlow, vec3(.33));
-  vec3 tone = vec3(.1, .104, .12) + mix(vec3(grey), uGlow, .22) * .27 * (1.25 - vDepth * .5);
-  gl_FragColor = vec4(tone * veil, veil);
+  vec3 lit = mix(vec3(dot(uGlow, vec3(.33))), uGlow, .22) * (.34 - vDepth * .13);
+  gl_FragColor = vec4((vec3(.1, .104, .12) + lit) * veil, veil);
 }
 `;
 

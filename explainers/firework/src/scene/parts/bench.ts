@@ -1,6 +1,6 @@
 import { CircleGeometry, CylinderGeometry, Group, Mesh, TorusGeometry, Vector3 } from 'three';
 import { FULL_TURN } from '@core/math';
-import { SHELL, SHELL_ON_STAND } from '../../model/geometry';
+import { SHELL, SHELL_ON_STAND, TUBE } from '../../model/geometry';
 import { NIGHT } from '../../theme';
 import { FINISH } from '../finishes';
 import { KEY_DIRECTION } from '../lighting';
@@ -9,12 +9,10 @@ import { NOISE, WORLD_VERTEX } from './glsl';
 import type { PartContext } from './context';
 import { shaded } from './material';
 import { shownColor } from './starShader';
-import { give, numbers } from './uniforms';
 
 export interface Bench {
   readonly root: Group;
-  set(turn: number, lid: number): void;
-  standIn(floor: number): void;
+  set(floor: number, stands: boolean): void;
 }
 
 const TABLE_RADIUS = 1400;
@@ -25,32 +23,21 @@ const FOOT_RADIUS = RING.radius + LEG.spread;
 
 const FRAGMENT = `
 uniform vec3 uKey, uCentre, uRoom, uFeet[${LEGS}];
-uniform float uTurn, uLid, uStand;
+uniform float uStand;
 varying vec3 vWorld;
 ${NOISE}
-float ball() {
-  vec3 away = uCentre - vWorld;
-  float along = dot(away, uKey);
-  vec3 nearest = uKey * along - away;
-  float c = cos(uTurn), s = sin(uTurn);
-  vec3 face = vec3(s, 0., c);
-  float whole = 1. - smoothstep(${SHELL.radius}. - 15., ${SHELL.radius}. + 13., length(nearest));
-  float depth = dot(nearest, face);
-  vec3 crossing = nearest - uKey * depth / dot(uKey, face);
-  float disc = 1. - smoothstep(${SHELL.radius}. - 15., ${SHELL.radius}. + 13., length(crossing));
-  float halfOnly = max(disc, whole * (1. - smoothstep(-9., 9., depth)));
-  return mix(halfOnly, whole, uLid);
-}
 void main() {
   vec2 p = vWorld.xz;
-  float shade = ball();
+  vec3 away = uCentre - vWorld;
+  float miss = length(away - uKey * dot(away, uKey));
+  float shade = 1. - smoothstep(${SHELL.radius}. - 15., ${SHELL.radius}. + 13., miss);
   vec2 ring = p + uKey.xz * ${RING.height} / uKey.y;
   shade = max(shade, (1. - smoothstep(1.5, 6., abs(length(ring) - ${RING.radius}.))) * .6);
-  float below = length(p) / 74.;
-  float contact = .5 * exp(-below * below * 1.4);
+  float contact = .5 * exp(-dot(p, p) / 3900.);
   for (int i = 0; i < ${LEGS}; i++) contact = max(contact, .75 * exp(-length(p - uFeet[i].xz) * .28));
+  float beside = length(max(vec2(abs(p.x) - ${TUBE.bore / 2}., p.y), 0.));
+  contact = mix(.85 * exp(-beside * .09), contact, uStand);
   shade *= uStand;
-  contact = mix(.75 * exp(-below * below * 2.2), contact, uStand);
   float pool = exp(-pow(length(p - vec2(-25., 30.)) / 228., 2.));
   float plank = soft(p * vec2(.012, .22)) * .5 + soft(p * vec2(.03, .9)) * .32 + soft(p * vec2(.1, 2.6)) * .18;
   vec3 top = vec3(.285, .222, .168) * (.66 + .5 * plank);
@@ -81,9 +68,9 @@ function leg(foot: Vector3, knee: Vector3): CylinderGeometry {
 export function buildBench(context: PartContext): Bench {
   const root = new Group();
   const { feet, knees } = legEnds();
-  const pose = numbers({ uTurn: 0, uLid: 0, uStand: 1 });
+  const uStand = { value: 1 };
   const top = shaded(context, 'backdrop', [WORLD_VERTEX, FRAGMENT], {
-    ...pose,
+    uStand,
     uKey: { value: KEY_DIRECTION },
     uCentre: { value: new Vector3(...SHELL_ON_STAND) },
     uRoom: { value: shownColor(NIGHT.room) },
@@ -106,15 +93,10 @@ export function buildBench(context: PartContext): Bench {
   root.add(table, stand);
   return {
     root,
-    set(turn, lid) {
-      table.position.y = 0;
-      stand.visible = true;
-      give(pose, { uTurn: turn, uLid: lid, uStand: 1 });
-    },
-    standIn(floor) {
+    set(floor, stands) {
       table.position.y = floor;
-      stand.visible = false;
-      give(pose, { uStand: 0 });
+      stand.visible = stands;
+      uStand.value = stands ? 1 : 0;
     },
   };
 }

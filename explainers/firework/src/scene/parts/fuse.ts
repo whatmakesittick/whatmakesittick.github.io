@@ -12,10 +12,9 @@ import type { BufferGeometry, CanvasTexture, Material } from 'three';
 import { lerp } from '@core/math';
 import { registered } from '@core/scene/meshes';
 import { chainShaderPatch, glslFloat } from '@core/scene/shaderPatch';
-import { seededRandom } from '@core/random';
 import { FUSE_PATH, SHELL } from '../../model/geometry';
 import { FINISH } from '../finishes';
-import { paintedTexture } from '../geometry/canvas';
+import { paintedTexture, speckle } from '../geometry/canvas';
 import { part } from './context';
 import type { PartContext } from './context';
 import { shadeCavity } from './cavity';
@@ -36,7 +35,13 @@ const CUT_BOTTOM = FUSE_PATH.bottom + WHOLE_END;
 const SEGMENTS = 28;
 const EMBER = { radius: 1.7, halo: 26, core: 9 } as const;
 const COLLAR = { radius: 7.4, tube: 2.3 } as const;
-const GRIT = 900;
+const BANDS: readonly (readonly [color: string, width: number])[] = [
+  ['#d8bd8c', 64],
+  ['#a98450', 56],
+  ['#cfae78', 50],
+  ['#8d6b3f', 42],
+  ['#1d1917', 38],
+];
 const UNLIT = FUSE_PATH.bottom - 100;
 
 const CORD = `
@@ -61,24 +66,13 @@ totalEmissiveRadiance += vec3(1., .3, .06) * heat * (.4 + core * 1.6);
 `;
 
 function cutTexture(): CanvasTexture {
-  const random = seededRandom(FUSE_PATH.width);
   return paintedTexture(64, 512, (context) => {
-    const bands: readonly [string, number][] = [
-      ['#d8bd8c', 64],
-      ['#a98450', 56],
-      ['#cfae78', 50],
-      ['#8d6b3f', 42],
-      ['#1d1917', 38],
-    ];
-    bands.forEach(([color, width]) => {
+    BANDS.forEach(([color, width]) => {
       context.fillStyle = color;
       context.fillRect(32 - width / 2, 0, width, 512);
     });
-    for (let count = 0; count < GRIT; count += 1) {
-      const tone = 18 + random() * 58;
-      context.fillStyle = `rgb(${tone},${tone * 0.9},${tone * 0.8})`;
-      context.fillRect(14 + random() * 35, random() * 512, 1.6, 1.6);
-    }
+    context.translate(14, 0);
+    speckle(context, 900, [35, 512], [18, 74]);
   });
 }
 

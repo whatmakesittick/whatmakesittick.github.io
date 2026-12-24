@@ -1,4 +1,4 @@
-import { RepeatWrapping, SphereGeometry, Vector3 } from 'three';
+import { SphereGeometry, Vector3 } from 'three';
 import type { CanvasTexture } from 'three';
 import { FULL_TURN, clamp, lerp } from '@core/math';
 import { seededRandom } from '@core/random';
@@ -93,24 +93,6 @@ function paintCap(context: CanvasRenderingContext2D, top: number): void {
   context.fillRect(0, top, WIDTH, CAP_ROWS);
 }
 
-export function woundTexture(): CanvasTexture {
-  const texture = paintedTexture(64, 64, (context) => {
-    context.fillStyle = '#c8bfb4';
-    context.fillRect(0, 0, 64, 64);
-    context.lineWidth = 1.6;
-    [-64, 0, 64].forEach((shift) => {
-      context.beginPath();
-      context.moveTo(shift - 8, -8);
-      context.lineTo(shift + 72, 72);
-      context.strokeStyle = 'rgba(20,15,10,.75)';
-      context.stroke();
-    });
-  });
-  texture.wrapT = RepeatWrapping;
-  texture.repeat.set(2, 9);
-  return texture;
-}
-
 export function kraftTexture(): CanvasTexture {
   const random = seededRandom(SEED);
   return paintedTexture(WIDTH, HEIGHT, (context) => {
@@ -130,13 +112,9 @@ export function layeredEdgeTexture(paperShare: number): CanvasTexture {
     context.fillStyle = '#b18a55';
     context.fillRect(0, 0, 4, paper);
     for (let row = 0; row < EDGE_ROWS; row += 1) {
-      const isPaper = row % 2 === 0;
-      const y = isPaper ? random() * paper : lerp(paper, 128, random());
-      context.fillStyle = `rgba(72,44,18,${(isPaper ? 0.25 : 0.12) + random() * 0.3})`;
-      context.fillRect(0, y, 4, 0.8 + random() * 1.8);
+      context.fillStyle = `rgba(72,44,18,${0.12 + random() * 0.36})`;
+      context.fillRect(0, random() ** 2 * 128, 4, 0.8 + random() * 1.8);
     }
-    context.fillStyle = 'rgba(52,30,10,.75)';
-    context.fillRect(0, paper - 1.5, 4, 2.5);
   });
 }
 

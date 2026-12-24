@@ -1,4 +1,4 @@
-import type { BufferGeometry } from 'three';
+import type { BufferGeometry, Texture } from 'three';
 import {
   CylinderGeometry,
   Group,
@@ -14,7 +14,6 @@ import { SHELL, TRAVEL_IN_TUBE, TUBE } from '../../model/geometry';
 import { CLIMB_FROM, LAUNCH_FROM, TUBE_EXIT } from '../../model/phases';
 import { FINISH } from '../finishes';
 import { merged } from '../geometry/merge';
-import { woundTexture } from '../geometry/paper';
 import { pellet } from '../geometry/pellets';
 import { part } from './context';
 import type { PartContext } from './context';
@@ -114,7 +113,7 @@ function chargeHeap(context: PartContext): InstancedMesh {
   return heap;
 }
 
-export function buildLaunchTube(context: PartContext): LaunchTube {
+export function buildLaunchTube(context: PartContext, paper: Texture): LaunchTube {
   const root = new Group();
   const gas = new Group();
   const charge = new Group();
@@ -128,10 +127,9 @@ export function buildLaunchTube(context: PartContext): LaunchTube {
   plume.frustumCulled = false;
   gas.add(plume);
   charge.add(chargeHeap(context));
-  const wound = context.tracker.track(woundTexture());
   root.add(
-    part(context, 'tube', halfTube(OUTSIDE), { ...FINISH.tubeOutside, map: wound }),
-    part(context, 'tube', halfTube(INSIDE), { ...FINISH.tubeInside, map: wound }),
+    part(context, 'tube', halfTube(OUTSIDE), { ...FINISH.tubeOutside, map: paper }),
+    part(context, 'tube', halfTube(INSIDE), { ...FINISH.tubeInside, map: paper }),
     part(context, 'tube', cutFaces(), FINISH.tubeCut),
     part(context, 'tube', plug(), FINISH.plug),
     charge,

@@ -18,7 +18,6 @@ export interface Crack {
 export const CRACK_FROM = BURST_FROM - 0.35;
 const FIRE_HALF = 260;
 const SEAM_MM = 5;
-const SWELL_MM = 3.5;
 const PIECES_LEAD = 1.12;
 const PIECES_GONE_MM = 860;
 const FIRE_GONE_MM = 330;
@@ -26,7 +25,7 @@ const FIRE_GONE_MM = 330;
 const PIECE_VERTEX = `
 attribute vec4 middle;
 attribute vec3 axis;
-uniform float uSeam, uSwell, uFly, uCut;
+uniform float uSeam, uFly, uCut;
 varying vec2 vUv;
 varying vec3 vOut, vPlace;
 vec3 spun(vec3 p, vec3 k, float a) {
@@ -38,7 +37,7 @@ void main() {
   float turn = uFly * .0042 * (.5 + middle.w) * middle.w;
   vec3 pivot = middle.xyz * ${SHELL.radius}.;
   vOut = spun(normalize(position), axis, turn);
-  vec3 place = pivot * (1. + uSwell / ${SHELL.radius}.) + spun(position - pivot, axis, turn);
+  vec3 place = pivot * (1. + uSeam * .01) + spun(position - pivot, axis, turn);
   place += middle.xyz * uFly * middle.w + vec3(0., sign(middle.y) * uSeam, 0.);
   vPlace = place;
   gl_Position = middle.z > .2 && uCut > .5 ? vec4(0.) : projectionMatrix * modelViewMatrix * vec4(place, 1.);
@@ -80,7 +79,6 @@ export function buildCrack(context: PartContext, kraft: Texture): Crack {
   const root = new Group();
   const uniforms = numbers({
     uSeam: 0,
-    uSwell: 0,
     uFly: 0,
     uCut: 0,
     uSize: 1,
@@ -115,7 +113,6 @@ export function buildCrack(context: PartContext, kraft: Texture): Crack {
       root.visible = phase >= (cut ? BURST_FROM : CRACK_FROM) && flown < PIECES_GONE_MM;
       give(uniforms, {
         uSeam: opening * SEAM_MM,
-        uSwell: opening * SWELL_MM,
         uFly: flown,
         uCut: cut ? 1 : 0,
         uSize: SHELL.radius * 0.94 + flown * 0.42,

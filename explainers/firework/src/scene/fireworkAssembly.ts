@@ -319,13 +319,12 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
   const refresh = () => {
     const set = setOf(shown);
     bench.root.visible = set !== 'sky';
+    bench.set(set === 'tube' ? TUBE_FOOT : 0, set === 'bench');
     tube.root.visible = set === 'tube';
     skySet.visible = set === 'sky';
     star.root.visible = shown === 'starPair';
     refreshShell();
-    if (set === 'bench') bench.set(swayNow(), lidNow());
     if (set === 'tube') {
-      bench.standIn(TUBE_FOOT);
       tube.set(state.phase, TUBE.shellStart + state.reading.shell.travel);
     }
     if (set === 'sky') refreshSky();
@@ -403,7 +402,7 @@ export function* composeFirework(
   yield;
   const shell = buildShell(context);
   yield;
-  const tube = buildLaunchTube(context);
+  const tube = buildLaunchTube(context, shell.kraft);
   yield;
   const night = createNightLight();
   const skySet = new Group();

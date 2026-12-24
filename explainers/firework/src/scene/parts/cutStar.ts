@@ -40,7 +40,6 @@ void main() {
   float inner = smoothstep(.012, -.012, seam);
   vec3 tone = mix(vec3(.54, .5, .46) - inner * .18, mix(uFirst, uSecond, inner) * .66, uTint) * (.5 + .62 * grit);
   tone *= 1. - .55 * exp(-seam * seam * 2600.);
-  tone *= .8 + .28 * smoothstep(-.9, .9, vSpot.y - vSpot.x);
   float depth = left - r;
   float rim = exp(-depth * 34.), warm = exp(-depth * 9.);
   tone += burning() * (warm * .55 + rim * .9) + vec3(1., .94, .82) * exp(-depth * 62.);

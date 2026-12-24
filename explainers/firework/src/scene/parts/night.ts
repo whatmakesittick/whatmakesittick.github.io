@@ -90,12 +90,7 @@ const RIDGES = [
   { radius: SKY.nearHills + 6, height: 82, depth: 0, trees: 8 },
 ] as const;
 const TOWN = { lights: 330, radius: SKY.nearHills - 14, middle: -Math.PI / 2 } as const;
-const TOWN_TONES: readonly (readonly [number, number, number])[] = [
-  [1, 0.7, 0.36],
-  [1, 0.62, 0.28],
-  [1, 0.84, 0.6],
-  [0.78, 0.86, 1],
-];
+const TOWN_TONES = { warm: [1, 0.62, 0.28], pale: [0.9, 0.88, 0.92] } as const;
 
 function wavy(turn: number, shift: number): number {
   return (
@@ -120,13 +115,16 @@ function ridges(): BufferGeometry {
   return shaped({ position: [places, 3] }, faces);
 }
 
-type Light = readonly [place: Vector3, tone: readonly [number, number, number], size: number];
+type Light = readonly [place: Vector3, tone: readonly number[], size: number];
 
 function skyStar(random: Random): Light {
   const place = onSphere(random, 0.06 + random() * 0.94);
   const bright = 0.12 + 0.62 * random() ** 4;
-  const tone = [bright * lerp(0.85, 1, random()), bright * 0.94, bright] as const;
-  return [place.multiplyScalar(SKY.dome * 0.95), tone, lerp(1.5, 2.6, bright)];
+  return [
+    place.multiplyScalar(SKY.dome * 0.95),
+    [bright * 0.92, bright * 0.94, bright],
+    lerp(1.5, 2.6, bright),
+  ];
 }
 
 function townLight(random: Random): Light {
@@ -134,9 +132,10 @@ function townLight(random: Random): Light {
   const turn = random() < 0.72 ? TOWN.middle + spread : random() * FULL_TURN;
   const height = 2.5 + random() ** 3.2 * 30;
   const bright = 0.35 + 0.65 * random();
-  const [red, green, blue] = TOWN_TONES[Math.floor(random() ** 1.6 * TOWN_TONES.length)];
+  const pale = random() ** 3;
+  const tone = TOWN_TONES.warm.map((share, at) => lerp(share, TOWN_TONES.pale[at], pale) * bright);
   const place = new Vector3(Math.cos(turn) * TOWN.radius, height, Math.sin(turn) * TOWN.radius);
-  return [place, [red * bright, green * bright, blue * bright], lerp(1.8, 3.6, random() ** 2)];
+  return [place, tone, lerp(1.8, 3.6, random() ** 2)];
 }
 
 function lights(context: PartContext, all: readonly Light[]): Points {

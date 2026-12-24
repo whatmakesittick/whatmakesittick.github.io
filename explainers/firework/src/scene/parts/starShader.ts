@@ -28,9 +28,6 @@ vec3 starAt(vec3 launch, float size, float age) {
   float fall = mix(${f(GRAVITY / 2)} * free * free, ${f(SINK.metres)} * pow(free, ${f(SINK.power)}), uAir);
   return turned(start / speed * far - vec3(0., fall, 0.));
 }
-vec3 placeOf(vec3 launch, float far) {
-  return turned(launch / max(length(launch), 1e-4) * far);
-}
 float hash(float x) { return fract(sin(x * 91.345) * 47453.5453); }
 `;
 
@@ -38,7 +35,12 @@ export const STAR_LOOKS = `
 attribute vec4 launch, timing;
 attribute float palette;
 uniform vec3 uFirst[4], uSecond[4];
-uniform float uAge, uPhase, uFlicker;
+uniform float uAge, uPhase, uFlicker, uPixel, uSize;
+vec3 placeAt(float shed) {
+  return turned(launch.xyz / max(length(launch.xyz), 1e-4) * timing.w) + starAt(launch.xyz, launch.w, shed);
+}
+vec4 seenAt(vec3 place) { return projectionMatrix * modelViewMatrix * vec4(place, 1.); }
+float dry(vec3 place) { return step(0., (modelMatrix * vec4(place, 1.)).y); }
 vec3 colourAt(float age) {
   int id = int(palette + .5);
   return mix(uFirst[id], uSecond[id], smoothstep(-.035, .035, age - timing.z));

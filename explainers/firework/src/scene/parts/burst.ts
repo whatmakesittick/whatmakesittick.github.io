@@ -61,13 +61,13 @@ float droop(float age, float weight) { return weight * max(age - .32 * (1. - exp
 const HEAD_VERTEX = `
 ${STAR_MOTION}
 ${STAR_LOOKS}
-uniform float uPixel, uSize, uGhost;
+uniform float uGhost;
 varying vec3 vTone;
 varying float vLight;
 void main() {
   float age = uAge, burn = timing.y;
-  vec3 place = placeOf(launch.xyz, timing.w) + starAt(launch.xyz, launch.w, age);
-  vec4 seen = modelViewMatrix * vec4(place, 1.);
+  vec3 place = placeAt(age);
+  gl_Position = seenAt(place);
   float left = clamp(1. - age / burn, 0., 1.);
   float dip = 1. - .55 * exp(-pow((age - timing.z) / .03, 2.));
   float flicker = 1. - .1 * uFlicker * hash(floor(uPhase * 31. + timing.x * 7.) + timing.x * 97.);
@@ -75,10 +75,8 @@ void main() {
   vLight = smoothstep(burn, burn - .32, age) * dip * flicker * mix(1., .4, uGhost);
   float young = mix(.4, 1., smoothstep(0., .45, age)) * step(.1, uSize) + step(uSize, .1);
   float world = young * uSize * launch.w / ${OUTER.size.toFixed(1)} * mix(.62, 1., left) * mix(4.6, 1.6, uGhost);
-  float size = world * uPixel / max(-seen.z, 1e-4);
-  vLight *= step(0., (modelMatrix * vec4(place, 1.)).y) * step(age, burn);
-  gl_PointSize = vLight > 0. ? clamp(size, 2.5, 420.) : 0.;
-  gl_Position = projectionMatrix * seen;
+  vLight *= dry(place) * step(age, burn);
+  gl_PointSize = vLight > 0. ? clamp(world * uPixel / gl_Position.w, 2.5, 420.) : 0.;
 }
 `;
 
@@ -101,16 +99,15 @@ const STREAK_VERTEX = `
 ${STAR_MOTION}
 ${STAR_LOOKS}
 ${DROOP}
-uniform float uPixel, uSize, uLife;
+uniform float uLife;
 uniform vec2 uView;
 varying vec4 vTrail;
 varying vec3 vTone;
 varying float vShare;
-vec4 seenAt(float shed) {
-  float age = uAge - shed;
-  vec3 place = placeOf(launch.xyz, timing.w) + starAt(launch.xyz, launch.w, shed);
-  place.y -= droop(age, 3.4 + 2.6 * timing.x);
-  return projectionMatrix * modelViewMatrix * vec4(place, 1.);
+vec4 shedAt(float shed) {
+  vec3 place = placeAt(shed);
+  place.y -= droop(uAge - shed, 3.4 + 2.6 * timing.x);
+  return seenAt(place);
 }
 void main() {
   float life = uLife * launch.w / ${OUTER.size.toFixed(1)} * (.86 + .28 * hash(timing.x * 13.));
@@ -119,14 +116,14 @@ void main() {
   float share = position.y;
   float shed = mix(newest, oldest, share);
   float gap = max((newest - oldest) * .02, 1e-6);
-  vec4 here = seenAt(shed), next = seenAt(shed + gap);
+  vec4 here = shedAt(shed), next = shedAt(shed + gap);
   vec2 along = (next.xy / next.w - here.xy / here.w) * uView;
   float run = length(along);
   vec2 side = run > 1e-5 ? vec2(-along.y, along.x) / run : vec2(1., 0.);
   float age = uAge - shed;
   float fade = clamp(age / life, 0., 1.);
   float width = uSize * .23 * pow(1. - fade, .6) * uPixel / max(here.w, 1e-4);
-  float wide = clamp(width, 1.1, uView.y * .009);
+  float wide = clamp(width, 1.1, uView.y * .006);
   here.xy += side * position.x * wide * 2. / uView * here.w;
   vShare = position.x;
   vTone = colourAt(shed);
@@ -162,7 +159,7 @@ ${STAR_MOTION}
 ${STAR_LOOKS}
 ${DROOP}
 attribute float slot;
-uniform float uPixel, uSize, uLife, uCount;
+uniform float uLife, uCount;
 varying vec3 vTone;
 void main() {
   float seed = timing.x;
@@ -172,20 +169,19 @@ void main() {
   float shed = (turn - seed + hash(turn + seed * 7.) * .9) * gap;
   float age = uAge - shed;
   float x = clamp(age / life, 0., 1.);
-  vec3 place = placeOf(launch.xyz, timing.w) + starAt(launch.xyz, launch.w, shed);
+  vec3 place = placeAt(shed);
   vec3 stray = vec3(hash(turn * 1.7 + seed), hash(turn * 2.3 + seed * 3.), hash(turn * 3.1 + seed * 5.)) - .5;
   float kind = hash(turn * 4.3 + seed * 2.);
   place += stray * uSize * (.06 + .85 * x);
   place.y -= droop(age, 3. + 6.5 * kind) * step(.5, uSize);
-  vec4 seen = modelViewMatrix * vec4(place, 1.);
+  gl_Position = seenAt(place);
   float alive = step(gap, shed) * step(shed, timing.y - .08) * step(0., age);
   float twinkle = .35 + 1.1 * pow(hash(turn * 5. + seed * 11. + floor(uPhase * 19. * uFlicker)), 2.);
   vec3 gold = mix(vec3(1., .8, .48), vec3(.8, .26, .07), x);
   float light = alive * pow(1. - x, 1.2) * twinkle * smoothstep(.0, .06, x);
-  float size = uSize * mix(.25, .17, x) * uPixel / max(-seen.z, 1e-4);
-  vTone = gold * light * min(1., size / 1.5) * step(0., (modelMatrix * vec4(place, 1.)).y);
+  float size = uSize * mix(.25, .17, x) * uPixel / gl_Position.w;
+  vTone = gold * light * min(1., size / 1.5) * dry(place);
   gl_PointSize = light > 0. ? clamp(size, 1.5, 14.) : 0.;
-  gl_Position = projectionMatrix * seen;
 }
 `;
 
