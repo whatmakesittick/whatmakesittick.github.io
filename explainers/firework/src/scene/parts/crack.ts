@@ -84,7 +84,6 @@ export function buildCrack(context: PartContext, kraft: Texture): Crack {
     uSize: 1,
     uHeat: 0,
     uTime: 0,
-    uBehind: 0,
   });
   const uKey: { value: Vector3 } = { value: KEY_DIRECTION };
   const pieces = new Mesh(

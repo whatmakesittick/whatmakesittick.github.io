@@ -3,8 +3,6 @@ import {
   BufferGeometry,
   Group,
   InstancedBufferAttribute,
-  InstancedMesh,
-  Matrix4,
   MaxEquation,
   OneFactor,
   OneMinusSrcColorFactor,
@@ -17,6 +15,7 @@ import { PACKING_IDS } from '../../ids';
 import { OUTER, REAL_SIZE } from '../../model/geometry';
 import { starList } from '../../model/packing';
 import type { PartContext } from './context';
+import { crowd } from './crowd';
 import { ribbonFaces, shaped } from '../geometry/attributes';
 import { ADDED, MIXED, shaded } from './material';
 import { STAR_LOOKS, STAR_MOTION, giveStars, starColours } from './starShader';
@@ -230,15 +229,12 @@ export function buildBurst(context: PartContext): Burst {
     uniforms.uPixel.value = (camera.projectionMatrix.elements[5] * uView.value.y) / 2;
   };
   const capacity = Math.max(...PACKING_IDS.map((id) => starList(id).length));
-  const streaks = tracker.track(
-    new InstancedMesh(
-      tracker.track(streakShape()),
-      shaded(context, 'trail', [STREAK_VERTEX, STREAK_FRAGMENT], shared, SCREEN_LIGHT),
-      capacity,
-    ),
+  const streaks = crowd(
+    context,
+    streakShape(),
+    shaded(context, 'trail', [STREAK_VERTEX, STREAK_FRAGMENT], shared, SCREEN_LIGHT),
+    capacity,
   );
-  const still = new Matrix4();
-  for (let index = 0; index < capacity; index += 1) streaks.setMatrixAt(index, still);
   const sparks = new Points(
     tracker.track(new BufferGeometry()),
     shaded(context, 'trail', [SPARK_VERTEX, SPARK_FRAGMENT], shared, ADDED),

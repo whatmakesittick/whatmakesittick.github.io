@@ -7,7 +7,7 @@ import { regionFromSpec } from '@core/scene/regions';
 import { ResourceTracker } from '@core/scene/resources';
 import { compileHidden } from '@core/scene/warmUp';
 import type { AnchorId, AreaShape, AssemblyState, CameraView, PartId, Point, Star } from '../ids';
-import { PACKING_IDS, PART_IDS } from '../ids';
+import { PART_IDS } from '../ids';
 import { heightAt } from '../model/flight';
 import {
   MM_PER_M,
@@ -23,7 +23,7 @@ import { starList } from '../model/packing';
 import { regionSpec } from '../model/regions';
 import { setOf } from '../model/shots';
 import { reach, starPosition } from '../model/starMotion';
-import { NIGHT } from '../theme';
+import { NIGHT, STAR_COLORS } from '../theme';
 import type { Assembly, AssemblyResources } from './assembly';
 import { PLACES, chargePlace, cutStarPlace, skyStar, trailStar } from './labelPlaces';
 import { buildBench } from './parts/bench';
@@ -48,7 +48,7 @@ import { buildShoreline, lampPlaces } from './parts/shoreline';
 import { glowSprite } from './parts/material';
 import { buildSmoke } from './parts/smoke';
 import type { Smoke } from './parts/smoke';
-import { meanTone, shownColor } from './parts/starShader';
+import { shownColor } from './parts/starShader';
 import { buildWake } from './parts/wake';
 import type { Wake } from './parts/wake';
 
@@ -120,9 +120,6 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
     cut: view.cut ? 1 : 0,
     tint: view.tint ? 1 : 0,
   });
-  const tones = Object.fromEntries(
-    PACKING_IDS.map((id) => [id, [meanTone(id, 'first'), meanTone(id, 'second')]]),
-  );
   const shares = wanted(first);
   let state = first;
   let shown: CameraView = 'bench';
@@ -205,13 +202,14 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
 
   const refreshNight = () => {
     const { height, width, glow: light, changed } = state.reading.burst;
-    const [red, blue] = tones[state.packing];
-    const many = Math.sqrt(Math.min(starList(state.packing).length / FULL_GLOW_STARS, 1));
+    const stars = starList(state.packing);
+    const { first: early, second: late } = STAR_COLORS[stars[0].palette];
+    const many = Math.sqrt(Math.min(stars.length / FULL_GLOW_STARS, 1));
     night.uBurst.value.set(0, height, 0);
     night.uRadius.value = Math.max(width / 2, LEAST_GLOW_RADIUS_M);
     night.uTime.value = state.phase;
     night.uGlow.value
-      .lerpVectors(red, blue, changed)
+      .lerpVectors(shownColor(early), shownColor(late), changed)
       .multiplyScalar(light * many)
       .addScaledVector(FLASH_TONE, flashStrength * FLASH_ON_SKY);
   };

@@ -6,7 +6,6 @@ import { KEY_DIRECTION } from '../lighting';
 
 export interface CavityLight {
   readonly uKey: { value: Vector3 };
-  readonly uDepth: { value: number };
 }
 
 const RIM = glslFloat(SHELL_INSIDE, 1);
@@ -34,7 +33,7 @@ const FRAGMENT = `
   float along = dot(toward, uKey);
   sun *= along > 0. ? smoothstep(vBeside.w * .72, vBeside.w * 1.18 + .01, length(toward - uKey * along)) : 1.;
   sun = mix(.1, 1., sun);
-  float hollow = mix(.2, 1., smoothstep(-uDepth, 4., vSpot.z));
+  float hollow = mix(.2, 1., smoothstep(-26., 4., vSpot.z));
   hollow *= mix(.3, 1., smoothstep(-.6, .75, dot(vOut, vec3(0., .28, .96))));
   reflectedLight.directDiffuse *= sun;
   reflectedLight.directSpecular *= sun;
@@ -44,7 +43,7 @@ const FRAGMENT = `
 `;
 
 export function createCavityLight(): CavityLight {
-  return { uKey: { value: KEY_DIRECTION.clone() }, uDepth: { value: 1 } };
+  return { uKey: { value: KEY_DIRECTION.clone() } };
 }
 
 export function shadeCavity<M extends Material>(material: M, light: CavityLight): M {
@@ -55,10 +54,9 @@ export function shadeCavity<M extends Material>(material: M, light: CavityLight)
       '#include <begin_vertex>',
       VERTEX,
     );
-    shader.fragmentShader =
-      `uniform vec3 uKey;\nuniform float uDepth;\n${varyings}${shader.fragmentShader}`.replace(
-        '#include <lights_fragment_end>',
-        FRAGMENT,
-      );
+    shader.fragmentShader = `uniform vec3 uKey;\n${varyings}${shader.fragmentShader}`.replace(
+      '#include <lights_fragment_end>',
+      FRAGMENT,
+    );
   });
 }

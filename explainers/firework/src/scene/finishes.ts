@@ -4,7 +4,7 @@ import { BackSide, DoubleSide } from 'three';
 export const FINISH = {
   collar: { color: '#8d6a3e', roughness: 0.95 },
   cord: { color: '#c7a871', roughness: 0.95 },
-  filler: { color: '#120f0d', roughness: 1, side: DoubleSide },
+  filler: { color: '#1c1815', roughness: 1 },
   lining: { color: '#a07c4c', roughness: 0.95, side: BackSide },
   sheet: { color: '#c2a271', roughness: 0.95 },
   brass: { color: '#a5803f', metalness: 0.9, roughness: 0.36 },

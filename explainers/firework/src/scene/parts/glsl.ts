@@ -33,16 +33,13 @@ void main() {
 `;
 
 export const FACING_VERTEX = `
-uniform float uBehind;
 varying vec2 vSpot;
 void main() {
   vSpot = position.xy;
   float size = length(modelMatrix[0].xyz);
-  vec4 seen = modelViewMatrix * vec4(0., 0., position.z, 1.);
+  vec4 seen = modelViewMatrix * vec4(0., 0., 0., 1.);
   seen.xy += position.xy * size;
   gl_Position = projectionMatrix * seen;
-  vec4 behind = projectionMatrix * (seen - vec4(0., 0., size * uBehind, 0.));
-  gl_Position.z = behind.z / behind.w * gl_Position.w;
 }
 `;
 

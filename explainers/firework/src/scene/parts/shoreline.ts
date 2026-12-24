@@ -27,7 +27,7 @@ const MOORINGS: readonly Mooring[] = [
   { at: [24, 0, 296], turn: -0.35 },
   { at: [58, 0, 208], turn: 2.6 },
 ];
-const LAMP: Point = [1.2, 2.35, 0];
+const LAMP_HEIGHT = 2.35;
 const LAMP_GLOW = 4.2;
 const DECK = { y: 0.95, width: 2.6, thickness: 0.14 } as const;
 const SIDES = [-1, 1] as const;
@@ -57,10 +57,7 @@ function boatShape(): BufferGeometry {
 }
 
 export function lampPlaces(): readonly Point[] {
-  return MOORINGS.map(({ at, turn }) => {
-    const [x, y, z] = LAMP;
-    return [at[0] + Math.cos(turn) * x, y, at[2] - Math.sin(turn) * x + z];
-  });
+  return MOORINGS.map(({ at: [x, y, z] }) => [x, y + LAMP_HEIGHT, z]);
 }
 
 function jettyShape(): BufferGeometry {
@@ -129,14 +126,13 @@ function raftShape(): BufferGeometry {
 export function buildShoreline(context: PartContext): Group {
   const root = new Group();
   const boat = boatShape();
-  lampPlaces().forEach((place, index) => {
-    const { at, turn } = MOORINGS[index];
+  MOORINGS.forEach(({ at, turn }) => {
     const drawn = part(context, 'backdrop', boat, FINISH.boat);
     drawn.position.set(...at);
     drawn.rotation.y = turn;
-    const glow = glowSprite(context, 'backdrop', '#ffb35c', LAMP_GLOW);
-    glow.position.set(...place);
-    root.add(drawn, glow);
+    const lamp = glowSprite(context, 'backdrop', '#ffb35c', LAMP_GLOW);
+    lamp.position.y = LAMP_HEIGHT;
+    root.add(drawn.add(lamp));
   });
   [true, false].forEach((points) => {
     const drawn = part(context, 'backdrop', person(points), FINISH.cloth);

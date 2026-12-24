@@ -1,13 +1,5 @@
-import type { BufferGeometry, Texture } from 'three';
-import {
-  CylinderGeometry,
-  Group,
-  InstancedMesh,
-  Mesh,
-  Object3D,
-  PlaneGeometry,
-  RingGeometry,
-} from 'three';
+import type { BufferGeometry, InstancedMesh, Texture } from 'three';
+import { CylinderGeometry, Group, Mesh, Object3D, PlaneGeometry, RingGeometry } from 'three';
 import { FULL_TURN, clamp, smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
 import { SHELL, TRAVEL_IN_TUBE, TUBE } from '../../model/geometry';
@@ -17,6 +9,7 @@ import { merged } from '../geometry/merge';
 import { pellet } from '../geometry/pellets';
 import { part } from './context';
 import type { PartContext } from './context';
+import { crowd } from './crowd';
 import { FIRE_TONE, NOISE, UPRIGHT_VERTEX } from './glsl';
 import { LAID_OVER, shaded } from './material';
 import { give, numbers } from './uniforms';
@@ -91,11 +84,9 @@ function plug(): BufferGeometry {
 }
 
 function chargeHeap(context: PartContext): InstancedMesh {
-  const { tracker, materials } = context;
   const random = seededRandom(23);
-  const heap = tracker.track(
-    new InstancedMesh(tracker.track(pellet(0)), materials.get('liftCharge', FINISH.charge), GRAINS),
-  );
+  const material = context.materials.get('liftCharge', FINISH.charge);
+  const heap = crowd(context, pellet(0), material, GRAINS);
   const grain = new Object3D();
   for (let index = 0; index < GRAINS; index += 1) {
     const far = Math.sqrt(random()) * (INSIDE - 5);

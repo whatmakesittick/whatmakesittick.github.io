@@ -4,7 +4,6 @@ import {
   CylinderGeometry,
   Group,
   InstancedBufferAttribute,
-  InstancedMesh,
   LatheGeometry,
   Mesh,
   MeshStandardMaterial,
@@ -17,18 +16,19 @@ import type { MaterialFinish } from '@core/scene/materials';
 import { registered } from '@core/scene/meshes';
 import type { PackingId, Star } from '../../ids';
 import { PACKING_IDS } from '../../ids';
-import { RING, SHEET, SHELL, SHELL_INSIDE } from '../../model/geometry';
+import { SHEET, SHELL, SHELL_INSIDE } from '../../model/geometry';
 import { isFlat, starList } from '../../model/packing';
 import { STAR_COLORS } from '../../theme';
 import { FINISH } from '../finishes';
 import { paintedTexture, speckle } from '../geometry/canvas';
-import { SHELF_OUT, packGrains, shadowNeighbour, starsInCut } from '../geometry/packed';
+import { packGrains, shadowNeighbour, starsInCut } from '../geometry/packed';
 import type { Ball } from '../geometry/packed';
 import { kraftTexture, layeredEdgeTexture, sphereSide } from '../geometry/paper';
 import { pellet } from '../geometry/pellets';
 import { KEY_DIRECTION } from '../lighting';
 import { createCavityLight, shadeCavity } from './cavity';
 import { BOTH_SIDES, part } from './context';
+import { crowd } from './crowd';
 import type { PartContext } from './context';
 import { buildFuse } from './fuse';
 import type { Fuse } from './fuse';
@@ -49,9 +49,8 @@ const OUTSIDE = { turns: 48, rows: 30 } as const;
 const LINING = { turns: 40, rows: 24 } as const;
 const EDGE_TURNS = 96;
 const STAR_DETAIL = 2;
-const GRAIN_LIMIT = 1400;
+const GRAIN_LIMIT = 1700;
 const FILLER_DEPTH = 9;
-const CAVITY_DEPTH = { shallow: 26, stepped: 95 } as const;
 const PLAIN_STAR = '#5b554e';
 const TINT_STRENGTH = 0.78;
 const GRAIN_TONES = { dark: '#2c2723', pale: '#7b6750' } as const;
@@ -93,12 +92,6 @@ export function buildShell(context: PartContext): Shell {
     registered(context, group, shadeCavity(new MeshStandardMaterial(finish), light));
   const solid = (geometry: BufferGeometry, material: MeshStandardMaterial) =>
     new Mesh(tracker.track(geometry), material);
-  const crowd = (geometry: BufferGeometry, material: MeshStandardMaterial, capacity: number) => {
-    const made = tracker.track(new InstancedMesh(tracker.track(geometry), material, capacity));
-    made.frustumCulled = false;
-    return made;
-  };
-
   const kraft = tracker.track(kraftTexture());
   const relief = software ? {} : { bumpMap: kraft, bumpScale: 1.6 };
   const paper = { map: kraft, ...relief, roughness: 0.86, envMapIntensity: 0.8 };
@@ -122,28 +115,22 @@ export function buildShell(context: PartContext): Shell {
   const capacity = Math.max(...PACKING_IDS.map((id) => starList(id).length));
   const beside = new InstancedBufferAttribute(new Float32Array(capacity * 4), 4);
   starShape.setAttribute('beside', beside);
-  const stars = crowd(starShape, inside('stars', { ...rough, roughness: 0.96 }), capacity);
-  const grains = crowd(pellet(0), inside('burstCharge', { roughness: 0.92 }), GRAIN_LIMIT);
+  const stars = crowd(context, starShape, inside('stars', { ...rough, roughness: 0.96 }), capacity);
+  const grains = crowd(context, pellet(0), inside('burstCharge', { roughness: 0.92 }), GRAIN_LIMIT);
   const sheetShape = new CylinderGeometry(SHEET.radius, SHEET.radius, SHEET.thickness, EDGE_TURNS);
   const sheet = solid(
     sheetShape.rotateX(Math.PI / 2),
     inside('sheet', { ...FINISH.sheet, ...rough }),
   );
   const dark = inside('burstCharge', FINISH.filler);
-  const half = (start: number) => {
-    const shape = new CircleGeometry(SHELL_INSIDE - 1, 32, start, Math.PI);
-    const drawnHalf = solid(shape, dark);
-    drawnHalf.position.z = -FILLER_DEPTH;
-    return drawnHalf;
-  };
-  const upper = half(0);
-  const lower = half(Math.PI);
+  const floor = solid(new CircleGeometry(SHELL_INSIDE - 1, EDGE_TURNS), dark);
+  floor.position.z = -FILLER_DEPTH;
   const lining = sphereSide(SHELL_INSIDE, FAR_SIDE, LINING.turns, LINING.rows);
   const filling = new Group();
   filling.add(
     solid(lining, inside('casing', FINISH.lining)),
     part(context, 'casing', cutEdge(), { map: edge, roughness: 0.92, ...BOTH_SIDES }),
-    ...[stars, grains, sheet, upper, lower],
+    ...[stars, grains, sheet, floor],
   );
   root.add(part(context, 'casing', far, paper), lid, filling);
 
@@ -192,17 +179,12 @@ export function buildShell(context: PartContext): Shell {
     setPacking(packing) {
       if (packing === packed) return;
       packed = packing;
-      drawn = starsInCut(starList(packing), packing);
+      drawn = starsInCut(starList(packing));
       const balls = drawn.map(ballOf);
       placeStars(balls);
       placeGrains(packing, balls);
       paint();
-      const stepped = packing === 'ring';
       sheet.visible = isFlat(packing);
-      upper.rotation.x = stepped ? RING.tilt - Math.PI / 2 : 0;
-      upper.position.copy(stepped ? SHELF_OUT : FACE_OUT).multiplyScalar(-FILLER_DEPTH);
-      lower.position.y = stepped ? -FILLER_DEPTH : 0;
-      light.uDepth.value = stepped ? CAVITY_DEPTH.stepped : CAVITY_DEPTH.shallow;
     },
     setTint(share) {
       if (share === tinted) return;

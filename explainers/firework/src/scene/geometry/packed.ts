@@ -1,8 +1,9 @@
-import { Euler, Matrix4, Quaternion, Vector3 } from 'three';
+import { Object3D, Vector3 } from 'three';
+import type { Matrix4 } from 'three';
 import { FULL_TURN, clamp, lerp, smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
 import type { PackingId, Star } from '../../ids';
-import { FUSE_PATH, OUTER, RING, SHEET, SHELL_INSIDE } from '../../model/geometry';
+import { FUSE_PATH, OUTER, SHEET, SHELL_INSIDE } from '../../model/geometry';
 
 export interface Grain {
   readonly matrix: Matrix4;
@@ -15,64 +16,38 @@ export interface Ball {
   readonly radius: number;
 }
 
-interface Face {
-  readonly across: Vector3;
-  readonly along: Vector3;
-  readonly out: Vector3;
-  readonly from: number;
-  readonly to: number;
-}
-
 const SEED = 97;
-const STEP = 4.3;
-const HEART_STEP = 3.1;
+const STEP = 3.7;
 const LAYERS = 3;
 const FIRST_DEPTH = 1.4;
 const LAYER_DEPTH = 3;
 const JITTER = 0.9;
 const GRAIN = new Vector3(3.5, 2.1, 2);
-const SIZES = { least: 0.82, most: 1.16 } as const;
-const REACH = SHELL_INSIDE - 2.2;
-const CLEARANCE = { star: 1.2, fuse: 2.6, under: 3 } as const;
+const REACH = SHELL_INSIDE - 1.6;
+const ROOM = { least: 0.7, full: 2.6 } as const;
+const SMALLEST = 0.55;
+const FUSE_CLEARANCE = 1.8;
 const HIDDEN_DEPTH = OUTER.size * 1.35;
+const BARED_DEPTH = 13;
 const SHADOW = { edge: 1.35, dark: 0.34, depth: 0.55 } as const;
 
-const X = new Vector3(1, 0, 0);
-const Y = new Vector3(0, 1, 0);
-const Z = new Vector3(0, 0, 1);
-export const SHELF_OUT = new Vector3(0, Math.cos(RING.tilt), Math.sin(RING.tilt));
-const SHELF_ALONG = new Vector3(0, -Math.sin(RING.tilt), Math.cos(RING.tilt));
-
-const WHOLE_CUT: readonly Face[] = [{ across: X, along: Y, out: Z, from: -REACH, to: REACH }];
-const STEPPED_CUT: readonly Face[] = [
-  { across: X, along: Y, out: Z, from: -REACH, to: -1 },
-  { across: X, along: SHELF_ALONG, out: SHELF_OUT, from: -REACH, to: -1 },
-];
-
-function facesOf(packing: PackingId): readonly Face[] {
-  return packing === 'ring' ? STEPPED_CUT : WHOLE_CUT;
+export function starsInCut(stars: readonly Star[]): readonly Star[] {
+  return stars.filter(({ place, size }) => place[2] <= size / 2 && place[2] > -HIDDEN_DEPTH);
 }
 
-export function starsInCut(stars: readonly Star[], packing: PackingId): readonly Star[] {
-  return stars.filter(({ place, size }) => {
-    if (place[2] > size / 2) return false;
-    if (packing !== 'ring') return place[2] > -HIDDEN_DEPTH;
-    return place[2] > -size || SHELF_OUT.dot(new Vector3(...place)) > -size / 2;
-  });
-}
-
-function inTheWay(place: Vector3, stars: readonly Ball[], packing: PackingId): boolean {
+function roomAt(place: Vector3, stars: readonly Ball[], packing: PackingId): number {
   const { x, y, z } = place;
-  if (place.length() > REACH) return true;
-  const besideFuse = Math.abs(x) < FUSE_PATH.width / 2 + CLEARANCE.fuse;
-  if (besideFuse && y < FUSE_PATH.top + CLEARANCE.fuse && z > -FUSE_PATH.width) return true;
-  if (packing === 'heart' && Math.hypot(x, y) < SHEET.radius - (z < -CLEARANCE.under ? 1 : -2)) {
-    return true;
-  }
-  return stars.some(({ centre, radius }) => {
-    const reach = radius + CLEARANCE.star + (z > centre.z - 1 ? 1.2 : 0);
-    return centre.distanceToSquared(place) < reach * reach;
-  });
+  const besideFuse = Math.abs(x) - FUSE_PATH.width / 2;
+  const fuse = z > -FUSE_PATH.width ? Math.max(besideFuse, y - FUSE_PATH.top) : Infinity;
+  const sheet = packing === 'heart' ? Math.hypot(x, y) - SHEET.radius : Infinity;
+  return stars.reduce(
+    (room, { centre, radius }) => {
+      const covers = z > centre.z && centre.z > -BARED_DEPTH;
+      const away = covers ? Math.hypot(x - centre.x, y - centre.y) : place.distanceTo(centre);
+      return Math.min(room, away - radius);
+    },
+    Math.min(REACH - place.length(), fuse - FUSE_CLEARANCE, sheet),
+  );
 }
 
 function lightAt(place: Vector3, stars: readonly Ball[], key: Vector3): number {
@@ -92,36 +67,31 @@ export function packGrains(
   key: Vector3,
 ): readonly Grain[] {
   const random = seededRandom(SEED);
-  const step = packing === 'heart' ? HEART_STEP : STEP;
-  const jitter = () => (random() - 0.5) * step * JITTER;
+  const jitter = () => (random() - 0.5) * STEP * JITTER;
+  const angle = () => random() * FULL_TURN;
   const grains: Grain[] = [];
-  const turn = new Quaternion();
-  const size = new Vector3();
-  facesOf(packing).forEach(({ across, along, out, from, to }) => {
-    for (let layer = 0; layer < LAYERS; layer += 1) {
-      for (let x = -REACH; x < REACH; x += step) {
-        for (let y = from; y < to; y += step) {
-          const depth = FIRST_DEPTH + layer * LAYER_DEPTH + random() * 1.4;
-          const place = new Vector3()
-            .addScaledVector(across, x + jitter())
-            .addScaledVector(along, Math.min(y + jitter(), to))
-            .addScaledVector(out, -depth);
-          if (inTheWay(place, stars, packing)) continue;
-          turn.setFromEuler(
-            new Euler(random() * FULL_TURN, random() * FULL_TURN, random() * FULL_TURN),
-          );
-          size.copy(GRAIN).multiplyScalar(lerp(SIZES.least, SIZES.most, random()));
-          const deep = clamp(depth / (LAYERS * LAYER_DEPTH), 0, 1);
-          const shaded = lerp(SHADOW.dark, 1, lightAt(place, stars, key));
-          grains.push({
-            matrix: new Matrix4().compose(place, turn, size),
-            tone: random(),
-            light: shaded * lerp(1, SHADOW.depth, deep),
-          });
-        }
+  const grain = new Object3D();
+  const { position: place } = grain;
+  for (let layer = 0; layer < LAYERS; layer += 1) {
+    for (let x = -REACH; x < REACH; x += STEP) {
+      for (let y = -REACH; y < REACH; y += STEP) {
+        const depth = FIRST_DEPTH + layer * LAYER_DEPTH + random() * 1.4;
+        place.set(x + jitter(), y + jitter(), -depth);
+        const room = roomAt(place, stars, packing);
+        if (room < ROOM.least) continue;
+        const size = lerp(SMALLEST, 1, clamp(room / ROOM.full, 0, 1)) * lerp(0.86, 1.18, random());
+        grain.rotation.set(angle(), angle(), angle());
+        grain.scale.copy(GRAIN).multiplyScalar(size);
+        grain.updateMatrix();
+        const lit = lerp(SHADOW.dark, 1, lightAt(place, stars, key));
+        grains.push({
+          matrix: grain.matrix.clone(),
+          tone: random(),
+          light: lit * lerp(1, SHADOW.depth, clamp(depth / (LAYERS * LAYER_DEPTH), 0, 1)),
+        });
       }
     }
-  });
+  }
   return grains;
 }
 

@@ -2,9 +2,8 @@ import type { BufferGeometry, InstancedBufferAttribute } from 'three';
 import { BufferAttribute, Color, Vector3 } from 'three';
 import { glslFloat } from '@core/scene/shaderPatch';
 import { PALETTE_IDS } from '../../ids';
-import type { PackingId, Star } from '../../ids';
+import type { Star } from '../../ids';
 import { MM_PER_M, OUTER } from '../../model/geometry';
-import { starList } from '../../model/packing';
 import { GRAVITY, OUTER_BURN, OUTER_DRAG, SHRINK_LOSS, SINK } from '../../model/starMotion';
 import { STAR_COLORS } from '../../theme';
 
@@ -56,13 +55,6 @@ export function shownColor(color: string): Vector3 {
 
 function shownColors(layer: Layer): { value: Vector3[] } {
   return { value: PALETTE_IDS.map((id) => shownColor(STAR_COLORS[id][layer])) };
-}
-
-export function meanTone(packing: PackingId, layer: Layer): Vector3 {
-  const stars = starList(packing);
-  return stars
-    .reduce((sum, { palette }) => sum.add(shownColor(STAR_COLORS[palette][layer])), new Vector3())
-    .divideScalar(stars.length);
 }
 
 export function starColours() {

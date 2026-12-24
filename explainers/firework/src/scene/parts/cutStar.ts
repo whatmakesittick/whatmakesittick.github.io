@@ -80,7 +80,7 @@ void main() {
 export function buildCutStar(context: PartContext): CutStar {
   const { tracker } = context;
   const root = new Group();
-  const shares = numbers({ uShare: 1, uChanged: 0, uTime: 0, uTint: 1, uBehind: 1.3 });
+  const shares = numbers({ uShare: 1, uChanged: 0, uTime: 0, uTint: 1 });
   const uniforms = {
     ...shares,
     uFirst: { value: shownColor(STAR_COLORS.ball.first) },
@@ -101,6 +101,7 @@ export function buildCutStar(context: PartContext): CutStar {
     tracker.track(new PlaneGeometry(HALO * 2, HALO * 2)),
     shaded(context, 'burnFront', [FACING_VERTEX, GLOW], uniforms, ADDED),
   );
+  glow.position.z = -HALO / 2;
   root.add(glow);
   root.scale.setScalar(STAR_RADIUS);
   root.rotation.set(...POSED);

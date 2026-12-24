@@ -1,8 +1,9 @@
-import { Group, InstancedBufferAttribute, InstancedMesh, Matrix4, PlaneGeometry } from 'three';
+import { Group, InstancedBufferAttribute, PlaneGeometry } from 'three';
 import { lerp } from '@core/math';
 import { seededRandom } from '@core/random';
 import { onSphere } from '../geometry/sphere';
 import type { PartContext } from './context';
+import { crowd } from './crowd';
 import { NOISE } from './glsl';
 import { LAID_OVER, shaded } from './material';
 import type { NightLight } from './night';
@@ -49,10 +50,9 @@ void main() {
 `;
 
 export function buildSmoke(context: PartContext, light: NightLight): Smoke {
-  const { tracker, software } = context;
-  const count = software ? PUFFS.software : PUFFS.full;
+  const count = context.software ? PUFFS.software : PUFFS.full;
   const uAge = { value: 0 };
-  const shape = tracker.track(new PlaneGeometry(2, 2));
+  const shape = new PlaneGeometry(2, 2);
   const random = seededRandom(61);
   const puffs = Array.from({ length: count }, () => {
     const place = onSphere(random).multiplyScalar(lerp(0.25, 1, random()));
@@ -66,9 +66,7 @@ export function buildSmoke(context: PartContext, light: NightLight): Smoke {
     { uGlow: light.uGlow, uAge },
     LAID_OVER,
   );
-  const cloud = tracker.track(new InstancedMesh(shape, material, count));
-  for (let index = 0; index < count; index += 1) cloud.setMatrixAt(index, new Matrix4());
-  cloud.frustumCulled = false;
+  const cloud = crowd(context, shape, material, count);
   cloud.renderOrder = -1;
   const root = new Group();
   root.add(cloud);
