@@ -67,7 +67,7 @@ describe('firework controls', () => {
       return gauge('clock');
     });
     expect(new Set(clocks).size).toBe(clocks.length);
-    expect(gauge('height')).toBe(t('units.metres', { value: '180' }));
+    expect(gauge('height')).toBe(t('units.metres', { value: '181' }));
     expect(FIREWORK_READOUTS.at(-1)?.meter?.share(store.getState())).toBe(1);
   });
 
@@ -90,7 +90,7 @@ describe('firework controls', () => {
       ['136 m', '110 km/h, going down', t('units.outcome.late')],
     ]);
     expect(document.querySelector('output')?.textContent).toBe('9.0 s');
-    expect(gauge('height')).toBe('134 m');
+    expect(gauge('height')).toBe('124 m');
   });
 
   it('burns the star down through its two colours', () => {
@@ -121,12 +121,16 @@ describe('firework controls', () => {
     expect(pressed('angle', 'side')).toBe('true');
   });
 
-  it('leaves the show alone when the pressed chip is pressed again', () => {
+  it('brings the shell back for a pressed chip, and leaves it alone while it is there', () => {
     mount('box');
-    store.getState().setPhase(25);
+    store.getState().setPhase(4);
     click('cut', 'inside');
     click('tint', 'plain');
-    expect(store.getState().phase).toBe(25);
+    expect(store.getState().phase).toBe(4);
+    store.getState().setPhase(25);
+    click('cut', 'inside');
+    expect(store.getState().phase).toBe(STILLS.box);
+    store.getState().setPhase(25);
     click('tint', 'coloured');
     expect(store.getState()).toMatchObject({ phase: STILLS.box, view: { tint: true } });
     expect(pressed('tint', 'coloured')).toBe('true');

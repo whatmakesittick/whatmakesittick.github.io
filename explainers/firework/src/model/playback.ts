@@ -22,8 +22,8 @@ export function realMillisecondsPerSecond(
   return realSeconds === null ? null : realSeconds * rate(speed) * MS_PER_SECOND;
 }
 
-export function momentAt(phase: number): MomentId | undefined {
+export function momentAt(phase: number, moments = MOMENTS): MomentId | undefined {
   return MOMENT_IDS.find(
-    (moment) => Math.abs(MOMENTS[moment] - phase) <= MOMENT_TOLERANCE + ROUNDING_SLACK,
+    (moment) => Math.abs(moments[moment] - phase) <= MOMENT_TOLERANCE + ROUNDING_SLACK,
   );
 }

@@ -1,7 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { PRESET_IDS } from '../ids';
+import { bindScrubber } from '@core/ui/scrubber';
+import { MOMENT_IDS, PRESET_IDS } from '../ids';
 import type { PresetId } from '../ids';
-import { MOMENTS, STILLS } from '../model/phases';
+import { BURST_FROM, MOMENTS, MOMENT_STILLS, STILLS } from '../model/phases';
+import { momentAt } from '../model/playback';
+import { BASE_TIMELINE } from '../timeline';
 import { PRESETS } from './presets';
 import { createFireworkStore } from './store';
 
@@ -75,6 +78,25 @@ describe('firework store', () => {
     });
   });
 
+  it('lets the scrubber leave the start of a chapter one step at a time', () => {
+    PRESET_IDS.forEach((id) => {
+      const store = createFireworkStore();
+      store.getState().applyPreset(id);
+      const input = document.createElement('input');
+      input.type = 'range';
+      const stop = bindScrubber(input, store, BASE_TIMELINE);
+      const start = PRESETS[id].startAt ?? 0;
+      store.getState().pause();
+      store.getState().setPhase(start);
+      [start + BASE_TIMELINE.step, start].forEach((phase) => {
+        input.value = String(phase);
+        input.dispatchEvent(new Event('input'));
+        expect(store.getState().phase).toBeCloseTo(phase, 6);
+      });
+      stop();
+    });
+  });
+
   it('pauses in place once a chapter is under way', () => {
     const store = createFireworkStore();
     store.getState().applyPreset('star');
@@ -118,6 +140,12 @@ describe('firework store', () => {
     store.getState().setPhase(phase);
     store.getState().setAir('off');
     expect(store.getState()).toMatchObject({ air: 'off', phase: MOMENTS.starsLit });
+    store.getState().setPhase(phase);
+    store.getState().setAngle('side');
+    expect(store.getState()).toMatchObject({ angle: 'side', phase: MOMENTS.starsLit });
+    store.getState().setPhase(phase);
+    store.getState().setAngle('side');
+    expect(store.getState().phase).toBe(phase);
   });
 
   it('only notes a choice while there is burst to see, and ignores the same one', () => {
@@ -181,6 +209,17 @@ describe('firework store', () => {
       expect(store.getState()).toMatchObject({ phase: MOMENTS.ballOpen, playing: false });
       store.getState().applyPreset('star');
       expect(store.getState()).toMatchObject({ phase: STILLS.star, playing: false });
+    });
+
+    it('rests on every moment, with the case already open', () => {
+      askForLessMotion();
+      const store = storeOn('round');
+      MOMENT_IDS.forEach((moment) => {
+        store.getState().showMoment(moment);
+        expect(store.getState()).toMatchObject({ phase: MOMENT_STILLS[moment], playing: false });
+        expect(momentAt(store.getState().phase, MOMENT_STILLS)).toBe(moment);
+      });
+      expect(MOMENT_STILLS.caseBreaks).toBeGreaterThan(BURST_FROM);
     });
 
     it('rests again after a run the reader started has ended', () => {

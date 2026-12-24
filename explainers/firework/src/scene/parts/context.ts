@@ -6,9 +6,9 @@ import type { MeshContext } from '@core/scene/meshes';
 import type { SceneTextures } from '@core/scene/textures';
 import type { PartId } from '../../ids';
 
-export type Group = PartGroup<PartId>;
+export type PartName = PartGroup<PartId>;
 
-export interface PartContext extends MeshContext<Group> {
+export interface PartContext extends MeshContext<PartName> {
   readonly textures: SceneTextures;
   readonly software: boolean;
   readonly stillness: boolean;
@@ -16,7 +16,7 @@ export interface PartContext extends MeshContext<Group> {
 
 export function part(
   context: PartContext,
-  group: Group,
+  group: PartName,
   geometry: BufferGeometry,
   finish: MaterialFinish,
 ): Mesh {

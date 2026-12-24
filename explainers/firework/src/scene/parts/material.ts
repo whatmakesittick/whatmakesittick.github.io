@@ -9,7 +9,7 @@ import {
 } from 'three';
 import type { ShaderMaterialParameters } from 'three';
 import { registered } from '@core/scene/meshes';
-import type { Group, PartContext } from './context';
+import type { PartName, PartContext } from './context';
 
 type Uniforms = ShaderMaterialParameters['uniforms'];
 
@@ -23,7 +23,7 @@ export const LAID_OVER = { ...MIXED, blendDst: OneMinusSrcAlphaFactor } as const
 
 export function shaded(
   context: PartContext,
-  group: Group,
+  group: PartName,
   shaders: readonly [vertex: string, fragment: string],
   uniforms: object,
   options: ShaderMaterialParameters = {},
@@ -43,7 +43,7 @@ export function shaded(
 
 export function glowSprite(
   context: PartContext,
-  group: Group,
+  group: PartName,
   color: string,
   size: number,
 ): Sprite {

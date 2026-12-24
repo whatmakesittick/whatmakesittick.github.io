@@ -14,7 +14,7 @@ export interface CutStar {
   set(pose: { share: number; changed: number; phase: number; tint: number }): void;
 }
 
-export const STAR_RADIUS = (OUTER.size / 2) * STAR_CUT_SCALE;
+const STAR_RADIUS = (OUTER.size / 2) * STAR_CUT_SCALE;
 export const CORE_SHARE = 1 - CHANGE_SHARE;
 const HALO = 2.6;
 const UNDERNEATH = { ...ADDED, transparent: false } as const;

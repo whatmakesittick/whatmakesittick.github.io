@@ -14,7 +14,7 @@ import { MAX_POLAR_ANGLE, cameraViews, polarLimit } from './cameraViews';
 import { Curtain } from './curtain';
 import { FlashGate } from './flashGate';
 import type { ShownPicture } from './presentLabels';
-import { prefersReducedMotion } from './reducedMotion';
+import { prefersReducedMotion } from '../reducedMotion';
 import { ViewSwitch } from './viewSwitch';
 
 export type FireworkControllerDependencies = Pick<
@@ -41,6 +41,7 @@ export class FireworkController {
   private shape: AreaShape;
   private movedByReader = false;
   private drawn = false;
+  private framing = false;
   private cancelWarmUp: () => void = () => {};
   private generation = 0;
 
@@ -71,7 +72,6 @@ export class FireworkController {
     const resources = {
       materials,
       textures,
-      camera: rig.camera.position,
       software: viewport.quality.software,
       stillness: this.still,
     };
@@ -85,14 +85,14 @@ export class FireworkController {
     scene.add(assembly.root);
     rig.setBounds(assembly.region('path'), WATER.level);
     labels.attach(assembly.labelAnchors());
-    this.cancelWarmUp = whenIdle(() => assembly.warmUp?.((object) => this.compileHidden(object)));
+    this.cancelWarmUp = whenIdle(() => assembly.warmUp((object) => this.compileHidden(object)));
   }
 
   setState(state: AssemblyState, view: CameraView): void {
     this.state = state;
     this.wanted = view;
     this.viewSwitch?.want(view);
-    this.assembly?.setState(state);
+    if (!this.viewSwitch?.leaving) this.assembly?.setState(state);
   }
 
   update(deltaSeconds: number): boolean {
@@ -100,11 +100,14 @@ export class FireworkController {
     if (!assembly || !viewSwitch || !state) return false;
     this.drawn = true;
     const cut = viewSwitch.advance(deltaSeconds);
-    if (cut !== 'stay') this.present(viewSwitch.view, cut === 'glide');
+    if (cut !== 'stay') {
+      assembly.setState(state);
+      this.present(viewSwitch.view, cut === 'glide');
+    }
     this.curtain.close(viewSwitch.closed);
     assembly.setFlash(this.flash.advance(state.reading.burst.flash, deltaSeconds));
     this.guardCamera();
-    const easing = assembly.update(deltaSeconds, this.cameraDistance());
+    const easing = assembly.update(deltaSeconds);
     return easing || viewSwitch.moving || this.flash.moving;
   }
 
@@ -145,9 +148,11 @@ export class FireworkController {
   }
 
   private present(view: CameraView, animate: boolean): void {
+    this.framing = true;
     this.assembly?.show(view, this.shape);
     this.dependencies.rig.controls.maxPolarAngle = MAX_POLAR_ANGLE;
     this.cameraViews.frame(view, animate && !this.still);
+    this.framing = false;
     this.guardCamera();
     this.movedByReader = false;
   }
@@ -170,6 +175,7 @@ export class FireworkController {
   }
 
   private guardCamera(): void {
+    if (this.framing) return;
     const { controls } = this.dependencies.rig;
     controls.maxPolarAngle = polarLimit(controls.target.y, this.cameraDistance());
   }

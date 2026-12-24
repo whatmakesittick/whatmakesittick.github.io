@@ -8,7 +8,7 @@ import type {
   ShowReading,
   Star,
 } from '../ids';
-import { climbSpeedAt, heightAt, tubeTravel } from './flight';
+import { NEAR_TOP_SPEED, climbSpeedAt, heightAt, tubeTravel } from './flight';
 import { CHANGE_SPREAD, longestBurn, starList } from './packing';
 import {
   BURST_FROM,
@@ -21,7 +21,7 @@ import {
   timingOf,
 } from './phases';
 import type { Timing } from './phases';
-import { CHANGE_SHARE, sink, speedAfter, starPosition } from './starMotion';
+import { CHANGE_SHARE, speedAfter, starPosition } from './starMotion';
 
 const GLOW = { lit: 0.25, dimsFrom: 0.7, dark: 1.1 } as const;
 
@@ -41,6 +41,13 @@ export function glowAt(packing: PackingId, age: number): number {
 
 function fastestStar(packing: PackingId): Star {
   return starList(packing).reduce((fastest, star) => (star.speed > fastest.speed ? star : fastest));
+}
+
+function middleOfBurst(star: Star, age: number, conditions: BurstConditions): number {
+  const [top, bottom] = [1, -1].map((up) => {
+    return starPosition({ ...star, direction: [0, up, 0] }, age, conditions)[1];
+  });
+  return (top + bottom) / 2;
 }
 
 function fuseShare(clock: number, timing: Timing): number {
@@ -71,11 +78,14 @@ function readBurst(
   const change = burn * CHANGE_SHARE;
   const fastest = fastestStar(packing);
   const started = age !== null;
+  const carried = Math.abs(shellSpeed);
+  const fastestStart = fastest.speed + carried;
   return {
-    height: heightAt(fuse) - sink(since, air),
+    height: heightAt(fuse) + middleOfBurst(fastest, since, { shellSpeed, air }),
     shellSpeed,
     width: started ? burstWidth(packing, since, { shellSpeed, air }) : 0,
-    starSpeed: started ? speedAfter(fastest.speed, fastest.size, since, air) : 0,
+    starSpeed: started ? speedAfter(fastestStart, fastest.size, since, air) : 0,
+    together: packing === 'ball' && carried <= NEAR_TOP_SPEED,
     radiusShare: clamp(1 - since / burn, 0, 1),
     changed: smoothstep(since, change - CHANGE_SPREAD, change + CHANGE_SPREAD),
     glow: glowAt(packing, since),

@@ -6,40 +6,38 @@ import type { FireworkStoreState } from '../state';
 import { THEME } from '../theme';
 import { formatClock, formatMetres, formatShellSpeed, formatStarSpeed } from './format';
 
-type ReadoutState = FireworkStoreState;
-
 export const FULL_WIDTH_M = 155;
 
-function clockText(state: ReadoutState): string {
+function clockText(state: FireworkStoreState): string {
   return formatClock(state.phase, liveShow(state).clock);
 }
 
-function heightText(state: ReadoutState): string {
+function heightText(state: FireworkStoreState): string {
   const { shell, burst } = liveShow(state);
   return formatMetres(shell.whole ? shell.height : burst.height);
 }
 
-export function shellHeightText(state: ReadoutState): string {
+export function shellHeightText(state: FireworkStoreState): string {
   return formatMetres(liveShow(state).shell.height);
 }
 
-export function speedText(state: ReadoutState): string {
+export function speedText(state: FireworkStoreState): string {
   const { shell, burst } = liveShow(state);
   return shell.whole
     ? formatShellSpeed(shell.speed)
-    : formatStarSpeed(burst.starSpeed, state.packing);
+    : formatStarSpeed(burst.starSpeed, burst.together);
 }
 
-export function widthText(state: ReadoutState): string {
+export function widthText(state: FireworkStoreState): string {
   const { burstAge, burst } = liveShow(state);
   return burstAge === null ? t('units.notYet') : formatMetres(burst.width);
 }
 
-function widthShare(state: ReadoutState): number {
+function widthShare(state: FireworkStoreState): number {
   return clamp(liveShow(state).burst.width / FULL_WIDTH_M, 0, 1);
 }
 
-export const FIREWORK_READOUTS: readonly Readout<ReadoutState>[] = [
+export const FIREWORK_READOUTS: readonly Readout<FireworkStoreState>[] = [
   { id: 'clock', labelKey: 'readouts.clock', numeric: true, value: clockText },
   { id: 'height', labelKey: 'readouts.height', numeric: true, value: heightText },
   { id: 'speed', labelKey: 'readouts.speed', numeric: true, value: speedText },

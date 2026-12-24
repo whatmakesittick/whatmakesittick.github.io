@@ -5,6 +5,7 @@ import { FUSE } from './flight';
 import { starList } from './packing';
 import { BURST_FROM, CYCLE_UNITS, LAUNCH_FROM, MOMENTS } from './phases';
 import { readShow } from './reading';
+import { starPosition } from './starMotion';
 
 const STEP = 0.05;
 const BALL: ShowChoices = { packing: 'ball', fuse: FUSE.default, air: 'on' };
@@ -54,6 +55,37 @@ describe('reading of the show', () => {
     expect(ratio).toBeGreaterThan(2.8);
     expect(ratio).toBeLessThan(3.4);
     expect(wide.starSpeed).toBeGreaterThan(readShow(CYCLE_UNITS, BALL).burst.starSpeed);
+  });
+
+  it.each([FUSE.min, FUSE.default, FUSE.max])(
+    'keeps the gauge on the drawn stars with a fuse of %s seconds',
+    (fuse) => {
+      const { burst, burstAge } = readShow(BURST_FROM, { ...BALL, fuse });
+      const age = burstAge ?? 0;
+      const step = 1e-4;
+      const conditions = { shellSpeed: burst.shellSpeed, air: 'on' } as const;
+      const speeds = starList('ball').map((star) => {
+        const [x, y, z] = starPosition(star, age, conditions);
+        const [nextX, nextY, nextZ] = starPosition(star, age + step, conditions);
+        return Math.hypot(nextX - x, nextY - y, nextZ - z) / step;
+      });
+      expect(burst.starSpeed / Math.max(...speeds)).toBeCloseTo(1, 1);
+
+      const later = readShow(MOMENTS.ballOpen, { ...BALL, fuse });
+      const heights = starList('ball').map(
+        (star) => starPosition(star, later.burstAge ?? 0, conditions)[1],
+      );
+      const middle = (Math.max(...heights) + Math.min(...heights)) / 2;
+      expect(Math.abs(later.burst.height - later.shell.height - middle)).toBeLessThan(4);
+      expect(burst.together).toBe(fuse === FUSE.default);
+    },
+  );
+
+  it('calls the stars equally fast only in a plain ball', () => {
+    const together = PACKING_IDS.filter(
+      (packing) => readShow(MOMENTS.ballOpen, { ...BALL, packing }).burst.together,
+    );
+    expect(together).toEqual(['ball']);
   });
 
   it('is halfway through its colours at the moment of the change', () => {

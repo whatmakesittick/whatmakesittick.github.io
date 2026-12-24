@@ -30,6 +30,10 @@ export class ViewSwitch {
     return this.shut > 0 || this.current !== this.wanted;
   }
 
+  get leaving(): boolean {
+    return cutBetween(this.current, this.wanted) === 'curtain';
+  }
+
   want(view: CameraView): void {
     this.wanted = view;
   }

@@ -1,4 +1,4 @@
-import { Points, Vector3 } from 'three';
+import { Mesh, Points, ShaderMaterial, Vector3 } from 'three';
 import type { Object3D } from 'three';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { MaterialLibrary } from '@core/scene/materials';
@@ -11,6 +11,7 @@ import {
   CYCLE_UNITS,
   FUSE,
   MOMENTS,
+  MOMENT_STILLS,
   REAL_SIZE,
   heightAt,
   pairPlace,
@@ -19,6 +20,7 @@ import {
 } from '../model';
 import type { Assembly } from './assembly';
 import { composeFirework } from './fireworkAssembly';
+import { FLASH_REST_S, FLASH_RISE_S } from './flashGate';
 
 const CLIMBING = 15;
 const EASED_S = 2;
@@ -41,7 +43,7 @@ function build(phase: number, stillness = false): Assembly {
   const resources = {
     materials: new MaterialLibrary(),
     textures: createSceneTextures(),
-    camera: new Vector3(),
+    software: false,
     stillness,
   };
   return runNow(composeFirework(resources, stateAt(phase)));
@@ -60,6 +62,15 @@ function starCounts(): number[] {
       ? []
       : [object.geometry.getAttribute('launch').count];
   });
+}
+
+function fireHeat(): number {
+  let heat = -1;
+  assembly.root.traverse((object) => {
+    if (!(object instanceof Mesh) || !(object.material instanceof ShaderMaterial)) return;
+    heat = (object.material.uniforms.uHeat?.value as number | undefined) ?? heat;
+  });
+  return heat;
 }
 
 function label(id: PartId): Object3D {
@@ -84,7 +95,7 @@ function shownSets(): string[] {
 }
 
 function settle(): void {
-  for (let waited = 0; waited < EASED_S; waited += FRAME_S) assembly.update(FRAME_S, 1);
+  for (let waited = 0; waited < EASED_S; waited += FRAME_S) assembly.update(FRAME_S);
 }
 
 describe('firework assembly', () => {
@@ -174,9 +185,9 @@ describe('firework assembly', () => {
   it('turns the shell to its side and then rests', () => {
     assembly.show('pair', 'tall');
     assembly.setState(stateAt(MOMENTS.ballOpen, { packing: 'heart', angle: 'side' }));
-    expect(assembly.update(FRAME_S, 1)).toBe(true);
+    expect(assembly.update(FRAME_S)).toBe(true);
     settle();
-    expect(assembly.update(FRAME_S, 1)).toBe(false);
+    expect(assembly.update(FRAME_S)).toBe(false);
     expect(shellGroup().rotation.y).toBeCloseTo(Math.PI / 2, 6);
   });
 
@@ -185,8 +196,41 @@ describe('firework assembly', () => {
     assembly = build(0, true);
     assembly.show('pair', 'tall');
     assembly.setState(stateAt(MOMENTS.ballOpen, { angle: 'side' }));
-    expect(assembly.update(FRAME_S, 1)).toBe(false);
+    expect(assembly.update(FRAME_S)).toBe(false);
     expect(shellGroup().rotation.y).toBeCloseTo(Math.PI / 2, 6);
+  });
+
+  it.each([true, false])('lights the breaking case slowly and once a second (cut: %s)', (cut) => {
+    const view = { cut, tint: true, labels: true };
+    const breaking = stateAt(MOMENT_STILLS.caseBreaks, { view });
+    assembly.show('ride', 'tall');
+    assembly.setState(breaking);
+    const heats = Array.from({ length: 8 }, () => {
+      assembly.update(FRAME_S);
+      return fireHeat();
+    });
+    heats.reduce((before, heat) => {
+      expect(heat - before).toBeLessThanOrEqual(FRAME_S / FLASH_RISE_S + 1e-6);
+      return heat;
+    }, 0);
+    expect(heats.at(-1)).toBeGreaterThan(0.5);
+    assembly.setState(stateAt(CLIMBING, { view }));
+    assembly.update(FRAME_S);
+    expect(fireHeat()).toBe(0);
+    assembly.setState(breaking);
+    assembly.update(FLASH_REST_S / 2);
+    assembly.update(FRAME_S);
+    expect(fireHeat()).toBe(0);
+  });
+
+  it('keeps the fire low for a reader who asked for less motion', () => {
+    assembly.dispose();
+    assembly = build(0, true);
+    assembly.show('ride', 'tall');
+    assembly.setState(stateAt(MOMENT_STILLS.caseBreaks));
+    settle();
+    expect(fireHeat()).toBeGreaterThan(0.1);
+    expect(fireHeat()).toBeLessThanOrEqual(0.4);
   });
 
   it('shows the flash only while it has strength', () => {

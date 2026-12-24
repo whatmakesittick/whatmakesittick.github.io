@@ -26,6 +26,7 @@ vi.mock('./assembly', async () => {
           labelAnchors: () => new Map(),
           anchor: () => new Object3D(),
           region: () => new Box3(new Vector3(-80, 100, 0), new Vector3(80, 260, 0)),
+          warmUp: () => {},
           dispose: () => {},
         };
       })(),
@@ -165,11 +166,15 @@ describe('firework controller', () => {
     expect(firework.shown?.closed).toBe(0);
   });
 
-  it('gives the new state to the assembly while the old view closes', () => {
+  it('keeps the old moment in the old view until the curtain is shut', () => {
+    assembly.setState.mockClear();
     scrub(15);
     firework.update(FRAME_S);
-    expect(assembly.setState.mock.lastCall?.[0]).toMatchObject({ phase: 15 });
+    expect(assembly.setState).not.toHaveBeenCalled();
     expect(lastShown()[0]).toBe('bench');
+    run(1);
+    expect(assembly.setState.mock.lastCall?.[0]).toMatchObject({ phase: 15 });
+    expect(lastShown()[0]).toBe('shore');
   });
 
   it('takes a new chapter in the middle of a change', () => {

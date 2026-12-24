@@ -1,6 +1,6 @@
 import { formatFixed, formatNumber } from '@core/format';
 import { t } from '@core/i18n';
-import type { BeatId, BurstOutcome, PackingId } from '../ids';
+import type { BeatId, BurstOutcome } from '../ids';
 import { beatAt } from '../model/phases';
 
 const CLOCK_DIGITS: Readonly<Record<BeatId, number>> = {
@@ -68,8 +68,8 @@ export function formatShellSpeed(metresPerSecond: number): string {
   return t(key, { value: formatNumber(shown) });
 }
 
-export function formatStarSpeed(metresPerSecond: number, packing: PackingId): string {
-  const key = packing === 'ball' ? 'units.speedStar' : 'units.speedFastest';
+export function formatStarSpeed(metresPerSecond: number, together: boolean): string {
+  const key = together ? 'units.speedStar' : 'units.speedFastest';
   return t(key, { value: formatNumber(shownSpeed(metresPerSecond)) });
 }
 

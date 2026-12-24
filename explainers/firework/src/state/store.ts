@@ -12,8 +12,8 @@ import type {
   ViewOptions,
 } from '../ids';
 import { FUSE } from '../model/flight';
-import { CYCLE_UNITS, MOMENTS, STILLS, phaseAt } from '../model/phases';
-import { prefersReducedMotion } from '../scene/reducedMotion';
+import { CYCLE_UNITS, MOMENTS, MOMENT_STILLS, STILLS, phaseAt } from '../model/phases';
+import { prefersReducedMotion } from '../reducedMotion';
 import { BASE_TIMELINE } from '../timeline';
 import { viewOf } from './derived';
 import { PRESETS } from './presets';
@@ -66,6 +66,7 @@ function replayBurst(state: FireworkStoreState): Change {
 
 function momentChange(moment: MomentId, state: FireworkStoreState): Change {
   const phase = MOMENTS[moment];
+  if (prefersReducedMotion()) return restAt(MOMENT_STILLS[moment], state);
   return PLAYING_MOMENTS.includes(moment) ? playFrom(phase) : restAt(phase, state);
 }
 
@@ -88,14 +89,17 @@ function restOnStills(store: FireworkStore): FireworkStore {
   const { applyPreset, pause } = store.getState();
   store.setState({
     pause: () => {
+      const { playing } = store.getState();
       pause();
       const { phase, preset, setPhase } = store.getState();
-      if (phase === PRESETS[preset].startAt) setPhase(STILLS[preset]);
+      if (playing && phase === PRESETS[preset].startAt) setPhase(STILLS[preset]);
     },
     applyPreset: (id) => {
       applyPreset(id);
-      const { playing, preset, setPhase } = store.getState();
-      if (!playing) setPhase(STILLS[preset]);
+      const { playing, preset, setPhase, resetCamera } = store.getState();
+      if (playing) return;
+      setPhase(STILLS[preset]);
+      resetCamera();
     },
   });
   return store;
@@ -128,7 +132,9 @@ export function createFireworkStore(
         setAir: (air) => {
           if (air !== get().air) set({ air, ...replayBurst(get()) });
         },
-        setAngle: (angle) => set({ angle }),
+        setAngle: (angle) => {
+          if (angle !== get().angle) set({ angle, ...replayBurst(get()) });
+        },
         showMoment: (moment) => set(momentChange(moment, get())),
         showInside: (cut) => set(shellChange({ cut }, get())),
         showTint: (tint) => set(shellChange({ tint }, get())),

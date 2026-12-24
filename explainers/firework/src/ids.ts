@@ -192,6 +192,7 @@ export interface BurstReading {
   shellSpeed: number;
   width: number;
   starSpeed: number;
+  together: boolean;
   radiusShare: number;
   changed: number;
   glow: number;

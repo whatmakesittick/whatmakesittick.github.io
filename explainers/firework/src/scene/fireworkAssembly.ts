@@ -76,6 +76,7 @@ const FACE_LIFT = 0.03;
 const CORE_LABEL: Point = [0.12, -0.12, FACE_LIFT];
 const FULL_WAKE_SPEED = 30;
 const LEAST_WAKE = 0.25;
+const WAKE_ENDS_AT = -6;
 
 type Eased = keyof typeof EASE_S;
 const EASED = Object.keys(EASE_S) as Eased[];
@@ -238,7 +239,8 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
       cut: view.cut,
       reach: reach(fastest.speed, fastest.size, age ?? 0) * MM_PER_M,
     });
-    wake.set(height, whole ? clamp(speed / FULL_WAKE_SPEED, LEAST_WAKE, 1) : 0);
+    const least = LEAST_WAKE * smoothstep(speed, WAKE_ENDS_AT, 0);
+    wake.set(height, whole ? clamp(speed / FULL_WAKE_SPEED, least, 1) : 0);
   };
 
   const refreshSky = () => {
@@ -362,15 +364,16 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
       refreshFlash();
     },
     update(deltaSeconds) {
+      const burning = crack.update(deltaSeconds);
       const goal = wanted(state);
       const moving = EASED.filter((id) => shares[id] !== goal[id]);
-      if (moving.length === 0) return false;
+      if (moving.length === 0) return burning;
       moving.forEach((id) => {
         const step = deltaSeconds / EASE_S[id];
         shares[id] += clamp(goal[id] - shares[id], -step, step);
       });
       refresh();
-      return moving.some((id) => shares[id] !== goal[id]);
+      return burning || moving.some((id) => shares[id] !== goal[id]);
     },
     labelAnchors: () => labels,
     anchor: (id) => anchors[id],
@@ -396,8 +399,8 @@ export function* composeFirework(
     materials: resources.materials as MaterialLibrary<PartGroup<PartId>>,
     textures: resources.textures,
     tracker,
-    software: resources.software ?? false,
-    stillness: resources.stillness ?? false,
+    software: resources.software,
+    stillness: resources.stillness,
   };
   const bench = buildBench(context);
   yield;

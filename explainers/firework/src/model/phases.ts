@@ -55,6 +55,11 @@ export const MOMENTS: Readonly<Record<MomentId, number>> = {
   lastLight: 34,
 };
 
+export const MOMENT_STILLS: Readonly<Record<MomentId, number>> = {
+  ...MOMENTS,
+  caseBreaks: 19.3,
+};
+
 export const STILLS: Readonly<Record<PresetId, number>> = {
   box: 3,
   launch: 9,

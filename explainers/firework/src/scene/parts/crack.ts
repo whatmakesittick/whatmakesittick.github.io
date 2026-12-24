@@ -6,6 +6,7 @@ import { BURST_FROM } from '../../model/phases';
 import { shards } from '../geometry/shards';
 import { KEY_DIRECTION } from '../lighting';
 import type { PartContext } from './context';
+import { FlashGate } from '../flashGate';
 import { FACING_VERTEX, FIRE_TONE, NOISE } from './glsl';
 import { LAID_OVER, neverHit, shaded } from './material';
 import { give, numbers } from './uniforms';
@@ -13,6 +14,7 @@ import { give, numbers } from './uniforms';
 export interface Crack {
   readonly root: Group;
   set(pose: { phase: number; age: number | null; cut: boolean; reach: number }): void;
+  update(deltaSeconds: number): boolean;
 }
 
 export const CRACK_FROM = BURST_FROM - 0.35;
@@ -21,6 +23,8 @@ const SEAM_MM = 5;
 const PIECES_LEAD = 1.12;
 const PIECES_GONE_MM = 860;
 const FIRE_GONE_MM = 330;
+const OPENS_IN = { closed: BURST_FROM + 0.05 - CRACK_FROM, cut: 0.2 } as const;
+const CALM_HEAT = 0.4;
 
 const PIECE_VERTEX = `
 attribute vec4 middle;
@@ -103,20 +107,28 @@ export function buildCrack(context: PartContext, kraft: Texture): Crack {
     mesh.raycast = neverHit;
     root.add(mesh);
   });
+  const gate = new FlashGate();
+  const most = context.stillness ? CALM_HEAT : 1;
+  let heat = 0;
   return {
     root,
     set({ phase, age, cut, reach }) {
-      const opening = smoothstep(phase, CRACK_FROM, BURST_FROM + 0.05);
+      const from = cut ? BURST_FROM : CRACK_FROM;
+      const opening = smoothstep(phase, from, from + (cut ? OPENS_IN.cut : OPENS_IN.closed));
       const flown = age === null ? 0 : reach * PIECES_LEAD;
-      root.visible = phase >= (cut ? BURST_FROM : CRACK_FROM) && flown < PIECES_GONE_MM;
+      root.visible = phase >= from && flown < PIECES_GONE_MM;
       give(uniforms, {
         uSeam: opening * SEAM_MM,
         uFly: flown,
         uCut: cut ? 1 : 0,
         uSize: SHELL.radius * 0.94 + flown * 0.42,
-        uHeat: opening * clamp(1.1 - flown / FIRE_GONE_MM, 0, 1) ** 1.6,
         uTime: phase,
       });
+      heat = opening * clamp(1.1 - flown / FIRE_GONE_MM, 0, 1) ** 1.6 * most;
+    },
+    update(deltaSeconds) {
+      give(uniforms, { uHeat: gate.advance(root.visible ? heat : 0, deltaSeconds) });
+      return gate.moving;
     },
   };
 }

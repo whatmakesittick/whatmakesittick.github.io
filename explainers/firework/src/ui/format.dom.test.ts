@@ -43,12 +43,12 @@ describe('firework numbers', () => {
   });
 
   it('writes the speed of the stars without a direction', () => {
-    expect(formatStarSpeed(100, 'ball')).toBe('350 km/h, each star');
-    expect(formatStarSpeed(9.2, 'ball')).toBe('30 km/h, each star');
+    expect(formatStarSpeed(100, true)).toBe('350 km/h, each star');
+    expect(formatStarSpeed(9.2, true)).toBe('30 km/h, each star');
   });
 
-  it.each(['double', 'ring', 'heart'] as const)('names the fastest star of %s', (packing) => {
-    expect(formatStarSpeed(100, packing)).toBe('350 km/h at most');
+  it('names only the fastest star when they differ', () => {
+    expect(formatStarSpeed(100, false)).toBe('350 km/h at most');
   });
 
   it('writes the first second of the climb in more detail', () => {
