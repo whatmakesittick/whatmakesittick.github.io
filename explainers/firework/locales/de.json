@@ -121,7 +121,7 @@
     "millimetres": "{{value}} mm Durchmesser",
     "speedUp": "{{value}} km/h aufwärts",
     "speedDown": "{{value}} km/h abwärts",
-    "speedStar": "jeder Stern {{value}} km/h",
+    "speedStar": "Sterne mit {{value}} km/h",
     "speedFastest": "bis zu {{value}} km/h",
     "still": "0 km/h",
     "notYet": "kommt noch",

@@ -121,7 +121,7 @@
     "millimetres": "{{value}} mm de diámetro",
     "speedUp": "{{value}} km/h, subiendo",
     "speedDown": "{{value}} km/h, cayendo",
-    "speedStar": "estrellas a {{value}} km/h",
+    "speedStar": "estrellas: {{value}} km/h",
     "speedFastest": "hasta {{value}} km/h",
     "still": "0 km/h",
     "notYet": "todavía nada",
