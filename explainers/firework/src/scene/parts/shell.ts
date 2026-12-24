@@ -6,8 +6,10 @@ import {
   InstancedBufferAttribute,
   LatheGeometry,
   Mesh,
+  MeshBasicMaterial,
   MeshStandardMaterial,
   Object3D,
+  PlaneGeometry,
   Vector2,
   Vector3,
 } from 'three';
@@ -16,7 +18,7 @@ import type { MaterialFinish } from '@core/scene/materials';
 import { registered } from '@core/scene/meshes';
 import type { PackingId, Star } from '../../ids';
 import { PACKING_IDS } from '../../ids';
-import { SHEET, SHELL, SHELL_INSIDE } from '../../model/geometry';
+import { HEART, SHEET, SHELL, SHELL_INSIDE } from '../../model/geometry';
 import { isFlat, starList } from '../../model/packing';
 import { STAR_COLORS } from '../../theme';
 import { FINISH } from '../finishes';
@@ -31,6 +33,7 @@ import { BOTH_SIDES, part } from './context';
 import { crowd } from './crowd';
 import type { PartContext } from './context';
 import { buildFuse } from './fuse';
+import { GLASSY } from './material';
 import type { Fuse } from './fuse';
 
 export interface Shell {
@@ -50,7 +53,8 @@ const LINING = { turns: 40, rows: 24 } as const;
 const EDGE_TURNS = 96;
 const STAR_DETAIL = 2;
 const GRAIN_LIMIT = 1700;
-const FILLER_DEPTH = 9;
+const FILLER_DEPTH = 7.4;
+const SHEET_SHADOW = { width: 17, slip: 5.4 } as const;
 const PLAIN_STAR = '#5b554e';
 const TINT_STRENGTH = 0.78;
 const GRAIN_TONES = { dark: '#2c2723', pale: '#7b6750' } as const;
@@ -104,11 +108,7 @@ export function buildShell(context: PartContext): Shell {
     paper,
   );
   const closed = lid.material;
-  const fading = registered(
-    context,
-    'casing',
-    new MeshStandardMaterial({ ...paper, transparent: true, depthWrite: false }),
-  );
+  const fading = registered(context, 'casing', new MeshStandardMaterial({ ...paper, ...GLASSY }));
   const grit = tracker.track(gritTexture());
   const rough = software ? {} : { bumpMap: grit, bumpScale: 1.4 };
   const starShape = pellet(STAR_DETAIL);
@@ -122,6 +122,20 @@ export function buildShell(context: PartContext): Shell {
     sheetShape.rotateX(Math.PI / 2),
     inside('sheet', { ...FINISH.sheet, ...rough }),
   );
+  const shadows = crowd(
+    context,
+    new PlaneGeometry(SHEET_SHADOW.width, SHEET_SHADOW.width),
+    registered(
+      context,
+      'sheet',
+      new MeshBasicMaterial({ map: context.textures.shadow, opacity: 0.75, ...GLASSY }),
+    ),
+    HEART.count,
+  );
+  shadows.position
+    .copy(KEY_DIRECTION)
+    .multiplyScalar(-SHEET_SHADOW.slip / KEY_DIRECTION.z)
+    .setZ(SHEET.thickness - HEART.plane);
   const dark = inside('burstCharge', FINISH.filler);
   const floor = solid(new CircleGeometry(SHELL_INSIDE - 1, EDGE_TURNS), dark);
   floor.position.z = -FILLER_DEPTH;
@@ -130,7 +144,7 @@ export function buildShell(context: PartContext): Shell {
   filling.add(
     solid(lining, inside('casing', FINISH.lining)),
     part(context, 'casing', cutEdge(), { map: edge, roughness: 0.92, ...BOTH_SIDES }),
-    ...[stars, grains, sheet, floor],
+    ...[stars, grains, sheet, shadows, floor],
   );
   root.add(part(context, 'casing', far, paper), lid, filling);
 
@@ -151,12 +165,17 @@ export function buildShell(context: PartContext): Shell {
       instance.scale.setScalar(star.size / 2);
       instance.updateMatrix();
       stars.setMatrixAt(index, instance.matrix);
+      if (star.palette === 'heart') {
+        instance.matrix.makeTranslation(instance.position);
+        shadows.setMatrixAt(index, instance.matrix);
+      }
       const other = shadowNeighbour(balls[index], balls, KEY_DIRECTION);
       const { x, y, z } = other?.centre ?? FACE_OUT;
       beside.setXYZW(index, x, y, z, other?.radius ?? 0);
     });
     stars.count = drawn.length;
     stars.instanceMatrix.needsUpdate = true;
+    shadows.instanceMatrix.needsUpdate = true;
     beside.needsUpdate = true;
   };
 
@@ -185,6 +204,7 @@ export function buildShell(context: PartContext): Shell {
       placeGrains(packing, balls);
       paint();
       sheet.visible = isFlat(packing);
+      shadows.visible = sheet.visible;
     },
     setTint(share) {
       if (share === tinted) return;

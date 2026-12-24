@@ -8,13 +8,12 @@ import { onSphere } from './sphere';
 const DETAIL = 9;
 const PIECES_PER_HALF = 19;
 const CORNERS = [0, 1, 2] as const;
-const NUDGE = 0.022;
+const NUDGE = 0.036;
 const EQUATOR = 0.02;
 
 function nudge(corner: Vector3): Vector3 {
   const { x, y, z } = corner;
-  const wave = (a: number, b: number, c: number) =>
-    (Math.sin(x * a + y * b + z * c) + Math.sin(x * b * 1.7 - y * c * 1.3 + z * a * 1.9)) * NUDGE;
+  const wave = (a: number, b: number, c: number) => Math.sin(x * a + y * b + z * c) * NUDGE;
   const flat = Math.abs(y) < EQUATOR ? 0 : 1;
   return corner
     .set(x + wave(53, 37, 71), y + wave(67, 43, 59) * flat, z + wave(41, 73, 47))

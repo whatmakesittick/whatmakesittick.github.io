@@ -39,11 +39,10 @@ void main() {
   float ahead = dot(toward, back);
   vec3 at = (toward - back * ahead) / uRadius;
   float q = length(at * vec3(1., .42, 1.));
-  float lights = soft(at.xy * 7. + 11.) * soft(at.xy * 15. + 3.);
-  float glint = (exp(-q * q * 1.3) * (.35 + 2.6 * lights) + .32 * exp(-q * 1.1)) * step(0., ahead);
+  float glint = (exp(-q * q * 1.3) + .32 * exp(-q * 1.1)) * smoothstep(0., uRadius, ahead);
   float side = (bearing - atan(over.x, -over.z)) * length(over.xz) / uRadius;
-  float path = exp(-side * side * 1.3) * (.12 + .5 * calmer) * step(0., -over.z);
-  tone += uGlow * (glint * (.3 + .7 * mirror) * 1.3 + path * .5);
+  float path = exp(-side * side * .8) * (.12 + .5 * calmer) * step(0., -over.z);
+  tone += uGlow * (glint * (.3 + .7 * mirror) + path * .5) * min(1.1, 90. / uRadius);
   for (int i = 0; i < ${LAMPS}; i++) {
     vec3 lamp = uLamps[i] - vWorld;
     float off = length(cross(lamp, back)) / (.35 + length(lamp) * .016);

@@ -11,12 +11,7 @@ export interface FireworkLight {
   restore(): void;
 }
 
-interface Mood {
-  readonly key: number;
-  readonly fill: number;
-  readonly rim: number;
-  readonly environment: number;
-}
+type Mood = Readonly<Record<LightName | 'environment', number>>;
 
 const DIRECTIONS: Readonly<Record<LightName, Point>> = {
   key: [-0.5, 0.62, 0.6],

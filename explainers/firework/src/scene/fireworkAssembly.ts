@@ -333,8 +333,6 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
     refreshLabels();
   };
 
-  Object.entries({ shell, tube, star }).forEach(([name, part]) => (part.root.name = name));
-  skySet.name = 'sky';
   crack.root.scale.setScalar(REAL_SIZE);
   wake.root.scale.setScalar(REAL_SIZE);
   skySet.add(burst.root, smoke.root, flash, climber.points, crack.root, wake.root);

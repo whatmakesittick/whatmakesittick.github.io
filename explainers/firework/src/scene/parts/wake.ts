@@ -25,9 +25,9 @@ void main() {
   float along = vSpot.y + uTravel;
   float curl = cloud(vec2(vSpot.x * .045 + 3., along * .016));
   float body = exp(-x * x * 1.6 - down * .0035) * smoothstep(.38, .8, curl);
-  vec2 cell = vec2(vSpot.x * .34, along * .022);
+  vec2 cell = vec2(vSpot.x * .2, along * .05);
   vec2 at = abs(fract(cell) - .5);
-  float spark = step(.86, hash(floor(cell))) * smoothstep(.2, .05, at.x) * smoothstep(.5, .1, at.y) * exp(-x * x - down * .006);
+  float spark = step(.86, hash(floor(cell))) * smoothstep(.3, 0., at.x) * smoothstep(.5, 0., at.y) * exp(-x * x - down * .006);
   float hot = exp(-down * .055 - x * x * 2.);
   vec3 light = vec3(1., .6, .24) * (spark * 1.1 + hot * .75);
   float veil = body * .3;

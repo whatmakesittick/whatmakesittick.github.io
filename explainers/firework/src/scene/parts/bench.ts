@@ -31,8 +31,6 @@ void main() {
   vec3 away = uCentre - vWorld;
   float miss = length(away - uKey * dot(away, uKey));
   float shade = 1. - smoothstep(${SHELL.radius}. - 15., ${SHELL.radius}. + 13., miss);
-  vec2 ring = p + uKey.xz * ${RING.height} / uKey.y;
-  shade = max(shade, (1. - smoothstep(1.5, 6., abs(length(ring) - ${RING.radius}.))) * .6);
   float contact = .5 * exp(-dot(p, p) / 3900.);
   for (int i = 0; i < ${LEGS}; i++) contact = max(contact, .75 * exp(-length(p - uFeet[i].xz) * .28));
   float beside = length(max(vec2(abs(p.x) - ${TUBE.bore / 2}., p.y), 0.));

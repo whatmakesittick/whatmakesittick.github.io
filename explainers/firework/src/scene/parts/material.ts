@@ -13,7 +13,7 @@ import type { Group, PartContext } from './context';
 
 type Uniforms = ShaderMaterialParameters['uniforms'];
 
-const GLASSY = { transparent: true, depthWrite: false } as const;
+export const GLASSY = { transparent: true, depthWrite: false } as const;
 
 export const ADDED = { ...GLASSY, blending: AdditiveBlending } as const;
 
@@ -49,8 +49,10 @@ export function glowSprite(
 ): Sprite {
   const map = context.textures.glow;
   const sprite = new Sprite(
-    registered(context, group, new SpriteMaterial({ map, color, ...ADDED })),
+    registered(context, group, new SpriteMaterial({ map, color, toneMapped: false, ...ADDED })),
   );
   sprite.scale.setScalar(size);
   return sprite;
 }
+
+export function neverHit(): void {}

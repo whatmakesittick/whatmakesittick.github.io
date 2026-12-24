@@ -54,8 +54,7 @@ const BURNT = `
 #include <color_fragment>
 float core = smoothstep(${glslFloat(HALF_WIDTH * 0.62, 2)}, ${glslFloat(HALF_WIDTH * 0.52, 2)}, abs(vSpot.x));
 float gone = smoothstep(.5, -.5, vSpot.y - uBurn);
-float ash = fract(sin(dot(floor(vSpot.xy * 2.3), vec2(12.9, 78.2))) * 4375.);
-diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.13, .115, .1) * (.6 + ash), core * gone);
+diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.5 + .08, core * gone);
 diffuseColor.rgb *= 1. - (1. - core) * gone * .3;
 `;
 

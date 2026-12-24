@@ -7,7 +7,7 @@ import { shards } from '../geometry/shards';
 import { KEY_DIRECTION } from '../lighting';
 import type { PartContext } from './context';
 import { FACING_VERTEX, FIRE_TONE, NOISE } from './glsl';
-import { LAID_OVER, shaded } from './material';
+import { LAID_OVER, neverHit, shaded } from './material';
 import { give, numbers } from './uniforms';
 
 export interface Crack {
@@ -27,7 +27,7 @@ attribute vec4 middle;
 attribute vec3 axis;
 uniform float uSeam, uFly, uCut;
 varying vec2 vUv;
-varying vec3 vOut, vPlace;
+varying vec3 vOut;
 vec3 spun(vec3 p, vec3 k, float a) {
   float c = cos(a), s = sin(a);
   return p * c + cross(k, p) * s + k * dot(k, p) * (1. - c);
@@ -39,7 +39,6 @@ void main() {
   vOut = spun(normalize(position), axis, turn);
   vec3 place = pivot * (1. + uSeam * .01) + spun(position - pivot, axis, turn);
   place += middle.xyz * uFly * middle.w + vec3(0., sign(middle.y) * uSeam, 0.);
-  vPlace = place;
   gl_Position = middle.z > .2 && uCut > .5 ? vec4(0.) : projectionMatrix * modelViewMatrix * vec4(place, 1.);
 }
 `;
@@ -49,15 +48,14 @@ uniform sampler2D map;
 uniform vec3 uKey;
 uniform float uFly;
 varying vec2 vUv;
-varying vec3 vOut, vPlace;
+varying vec3 vOut;
 void main() {
   vec3 paper = pow(texture2D(map, vUv).rgb, vec3(.4545));
   vec3 out_ = normalize(vOut);
   float hot = 1. / (1. + uFly * .006);
-  float inward = max(dot(-out_, normalize(vPlace)), 0.);
   vec3 cold = paper * (.34 + .62 * max(dot(out_, uKey), 0.));
   vec3 inside = vec3(1., .58, .22) * (.35 + .5 * hot) * (paper.r + .25);
-  vec3 tone = gl_FrontFacing ? cold + vec3(1., .5, .18) * inward * .7 * hot : inside;
+  vec3 tone = gl_FrontFacing ? cold : inside;
   gl_FragColor = vec4(tone, 1.);
 }
 `;
@@ -70,7 +68,7 @@ ${FIRE_TONE}
 void main() {
   float d = length(vSpot) / uSize;
   float swirl = cloud(vSpot * (2.2 / uSize) + uTime * 3.) * .5 + cloud(vSpot * (5. / uSize) - uTime * 4.) * .5;
-  float body = smoothstep(1., .35, d + (swirl - .5) * .7) * uHeat;
+  float body = smoothstep(1., .35, d + (swirl - .5) * 1.1) * (.45 + swirl) * uHeat;
   gl_FragColor = vec4(fireTone(body) * body, body * .7);
 }
 `;
@@ -102,6 +100,7 @@ export function buildCrack(context: PartContext, kraft: Texture): Crack {
   );
   [pieces, fire].forEach((mesh) => {
     mesh.frustumCulled = false;
+    mesh.raycast = neverHit;
     root.add(mesh);
   });
   return {

@@ -17,19 +17,19 @@ export interface Ball {
 }
 
 const SEED = 97;
-const STEP = 3.7;
-const LAYERS = 3;
+const STEP = 3.85;
+const LAYERS = 2;
 const FIRST_DEPTH = 1.4;
-const LAYER_DEPTH = 3;
+const LAYER_DEPTH = 3.4;
 const JITTER = 0.9;
 const GRAIN = new Vector3(3.5, 2.1, 2);
 const REACH = SHELL_INSIDE - 1.6;
 const ROOM = { least: 0.7, full: 2.6 } as const;
 const SMALLEST = 0.55;
 const FUSE_CLEARANCE = 1.8;
-const HIDDEN_DEPTH = OUTER.size * 1.35;
+const HIDDEN_DEPTH = OUTER.size * 0.9;
 const BARED_DEPTH = 13;
-const SHADOW = { edge: 1.35, dark: 0.34, depth: 0.55 } as const;
+const SHADOW = { edge: 1.35, dark: 0.34, depth: 0.5 } as const;
 
 export function starsInCut(stars: readonly Star[]): readonly Star[] {
   return stars.filter(({ place, size }) => place[2] <= size / 2 && place[2] > -HIDDEN_DEPTH);

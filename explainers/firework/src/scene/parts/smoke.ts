@@ -45,7 +45,7 @@ void main() {
   float thick = smoothstep(1., .15, d) * smoothstep(.28, .8, body);
   float veil = thick * .3 * smoothstep(0., .25, uAge) * exp(-uAge * .12);
   vec3 lit = mix(vec3(dot(uGlow, vec3(.33))), uGlow, .22) * (.34 - vDepth * .13);
-  gl_FragColor = vec4((vec3(.12, .118, .128) + lit) * veil, veil);
+  gl_FragColor = vec4((vec3(.13, .119, .126) + lit) * veil, veil);
 }
 `;
 

@@ -4,7 +4,7 @@ import { CHANGE_SHARE } from '../../model/starMotion';
 import { STAR_COLORS } from '../../theme';
 import type { PartContext } from './context';
 import { FACING_VERTEX, NOISE, SPOT_VERTEX } from './glsl';
-import { ADDED, shaded } from './material';
+import { ADDED, neverHit, shaded } from './material';
 import { shownColor } from './starShader';
 import { give, numbers } from './uniforms';
 
@@ -16,6 +16,7 @@ export interface CutStar {
 export const STAR_RADIUS = (OUTER.size / 2) * STAR_CUT_SCALE;
 export const CORE_SHARE = 1 - CHANGE_SHARE;
 const HALO = 2.6;
+const UNDERNEATH = { ...ADDED, transparent: false } as const;
 const POSED = [0.42, -0.34, 0] as const;
 
 const HOT = `
@@ -52,8 +53,7 @@ varying vec3 vSpot;
 ${HOT}
 ${NOISE}
 void main() {
-  float flame = cloud(vSpot.xy * 5. + vSpot.z * 4. + uTime * .5);
-  gl_FragColor = vec4(burning() * (.5 + flame) + smoothstep(.55, .95, flame) * .5, 1.);
+  gl_FragColor = vec4(burning() * (.6 + cloud(vSpot.xy * 5. + uTime * .5)), 1.);
 }
 `;
 
@@ -67,7 +67,7 @@ void main() {
   float lick = cloud(vec2(turn * 3.2 + 20., r * 2.4 - uTime * .9));
   float near = max(away, 0.);
   float flame = exp(-near * (9. - 5. * lick)) * .8 + exp(-near * 2.6) * .2;
-  vec2 cell = vec2(turn * 17., r * 4.2 - uTime * (1.4 + hash(vec2(floor(turn * 17.), 4.))));
+  vec2 cell = vec2(turn * 17., r * 4.2 - uTime * 1.9);
   float seed = hash(floor(cell));
   vec2 at = fract(cell) - .5;
   float spark = step(.8, seed) * smoothstep(.34, 0., length(at * vec2(r * 2.1, .9))) * exp(-near * 1.7);
@@ -99,10 +99,11 @@ export function buildCutStar(context: PartContext): CutStar {
   );
   const glow = new Mesh(
     tracker.track(new PlaneGeometry(HALO * 2, HALO * 2)),
-    shaded(context, 'burnFront', [FACING_VERTEX, GLOW], uniforms, ADDED),
+    shaded(context, 'burnFront', [FACING_VERTEX, GLOW], uniforms, UNDERNEATH),
   );
-  glow.position.z = -HALO / 2;
+  glow.raycast = neverHit;
   root.add(glow);
+  root.children.forEach((mesh) => (mesh.renderOrder = mesh === glow ? 1 : 2));
   root.scale.setScalar(STAR_RADIUS);
   root.rotation.set(...POSED);
   return {

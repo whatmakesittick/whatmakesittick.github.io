@@ -87,8 +87,6 @@ function paintStrip(context: CanvasRenderingContext2D, random: Random): void {
 }
 
 function paintCap(context: CanvasRenderingContext2D, top: number): void {
-  context.fillStyle = 'rgba(48,29,10,.35)';
-  context.fillRect(0, top - 2, WIDTH, CAP_ROWS + 4);
   context.fillStyle = CAP;
   context.fillRect(0, top, WIDTH, CAP_ROWS);
 }

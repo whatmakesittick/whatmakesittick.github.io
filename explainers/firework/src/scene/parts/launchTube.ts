@@ -142,7 +142,7 @@ export function buildLaunchTube(context: PartContext, paper: Texture): LaunchTub
         uShell: shellHeight,
       });
       gas.visible = phase >= GAS_FROM;
-      charge.visible = phase < GAS_FROM;
+      charge.visible = phase < GAS_FROM + GAS_FULL / 2;
     },
   };
 }
