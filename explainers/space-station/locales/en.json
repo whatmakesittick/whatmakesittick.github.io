@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "title": "Why the space station can overheat in the cold of space",
+    "eyebrow": "International Space Station",
+    "tagline": "Space is cold, and yet the space station has to fight its own heat. Follow that heat from a laptop to the big white radiators. Then a pump stops, and two spacewalkers go out to change it.",
+    "description": "See in 3D how the space station gets rid of its heat, why that is hard in the cold of space, and how two spacewalkers change a failed ammonia pump.",
+    "summary": "Space is cold, yet the space station has to fight its own heat. Follow that heat from a laptop to the white radiators, and watch two spacewalkers change a failed pump.",
+    "socialAlt": "The International Space Station in sunlight above the blue Earth, with six long white radiators and dark solar wings on both sides, beside the title Why the space station can overheat in the cold of space"
+  },
+  "stage": {
+    "label": "Interactive space station model",
+    "gauge": "The station now"
+  },
+  "timeline": {
+    "label": "Course of the repair",
+    "phases": "Jump to a part of the repair",
+    "speed": "Playback speed",
+    "value": "{{clock}}",
+    "before": "before the failure",
+    "during": "{{clock}}, {{phase}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "one orbit in {{seconds}} s",
+    "speedNormal": "normal speed",
+    "phase": {
+      "steady": "Both loops run",
+      "trip": "Pump stops",
+      "shift": "Heat moves over",
+      "remove": "Old pump out",
+      "install": "Spare in",
+      "restart": "Restart"
+    },
+    "jump": {
+      "steady": "Jump to the days before the failure",
+      "trip": "Jump to the moment the pump stops",
+      "shift": "Jump to the heat moving over to loop A",
+      "remove": "Jump to the first spacewalk",
+      "install": "Jump to the second spacewalk",
+      "restart": "Jump to the restart of loop B"
+    },
+    "detail": {
+      "steady": "both loops run and carry the heat outside",
+      "trip": "the pump of loop B has stopped and will not start again",
+      "shift": "equipment is switched off and heat moves over to loop A",
+      "remove": "the spacewalkers take the old pump module out",
+      "install": "the spacewalkers put the spare pump module in",
+      "restart": "the pressure rises and loop B starts again"
+    },
+    "moment": {
+      "nightfall": "Sunset",
+      "sunrise": "Sunrise",
+      "dayPass": "By day",
+      "nightPass": "By night",
+      "pumpStops": "The pump stops",
+      "equipmentOff": "Equipment goes off",
+      "heatMoved": "Loop A takes more",
+      "linesOff": "Lines come off",
+      "pumpOut": "Old pump slides out",
+      "spareIn": "Spare slides in",
+      "flowReturns": "Loop B runs again"
+    }
+  },
+  "controls": {
+    "label": "Model controls",
+    "loopB": "Loop B",
+    "loopBOptions": {
+      "running": "Running",
+      "stopped": "Stopped"
+    },
+    "look": "View",
+    "lookOptions": {
+      "normal": "Normal",
+      "infrared": "Infrared"
+    },
+    "framingOptions": {
+      "station": "Whole station",
+      "wall": "At the wall",
+      "box": "Pump module",
+      "loops": "Both loops",
+      "site": "Work site"
+    },
+    "groups": {
+      "moment": "Jump to a moment",
+      "framing": "Camera view",
+      "look": "Normal or infrared view"
+    },
+    "views": {
+      "walls": {
+        "name": "Walls",
+        "short": "Walls",
+        "hint": "Show the walls of the modules and the cover of the pump (W)"
+      },
+      "coolant": {
+        "name": "Coolant",
+        "short": "Coolant",
+        "hint": "Show the water and the ammonia in the pipes (C)"
+      },
+      "labels": {
+        "name": "Labels",
+        "short": "Labels",
+        "hint": "Show part labels (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Repair clock",
+    "light": "The Sun",
+    "heatIn": "Heat to get rid of",
+    "heatOut": "Radiators get rid of",
+    "radiator": "Radiators of loop B",
+    "equipment": "Switched off"
+  },
+  "units": {
+    "notYet": "not started",
+    "minutes": "{{value}} min",
+    "hours": "{{value}} h",
+    "day": "day {{day}}",
+    "walk": "day {{day}}, {{hours}}:{{minutes}} outside",
+    "nightIn": "sets in {{value}} min",
+    "sunriseIn": "rises in {{value}} min",
+    "kilowatts": "about {{value}} kW",
+    "possible": "{{value}} kW, in theory",
+    "theory": "{{value}} kW, in theory",
+    "degrees": "about {{value}} °C",
+    "noFlow": "no warm ammonia",
+    "offNone": "nothing",
+    "offSome": "experiments, spares"
+  },
+  "chapters": {
+    "flask": {
+      "power": "Electricity from the solar wings",
+      "powerValue": "75 to 90 kW",
+      "cooling": "Cooling by loops A and B",
+      "coolingValue": "35 kW each, as designed",
+      "orbit": "One trip round the Earth",
+      "orbitValue": "about 90 minutes",
+      "scale": "Two clocks run on this page. The repair clock squeezes about two weeks into little more than a minute. The light keeps its own time: here, one trip round the Earth takes 20 seconds at normal speed. So each of our spacewalks sees one sunrise, while a real one sees three to five. We also slowed down the sunrise and the ground below, made the night brighter than it is, and kept the Sun on the left side of the station. In reality, its path changes from week to week."
+    },
+    "wall": {
+      "water": "Water loops in the Destiny laboratory",
+      "waterValue": "4 °C and 17 °C",
+      "freezes": "Ammonia freezes at",
+      "freezesValue": "−77 °C",
+      "layers": "Layers in a heat exchanger",
+      "layersValue": "45, water and ammonia in turn",
+      "scale": "No camera can see through walls and pipes, so the cut and the liquids are drawn. The colours show which side is warmer, not how warm it is. The whole station has ten such heat exchangers, and we show two of them. How the pipes and racks around them run is our guess."
+    },
+    "box": {
+      "leaves": "Ammonia leaves the box at",
+      "leavesValue": "about 3 °C",
+      "radiatorShare": "Goes to the radiators",
+      "radiatorShareValue": "about 15 to 20 %",
+      "bypassShare": "Takes the bypass",
+      "bypassShareValue": "about 80 to 85 %",
+      "speed": "Pump speed",
+      "speedValue": "about 200 turns a second",
+      "scale": "How the parts lie inside the box is our own arrangement. We cut the pipes open to show the ammonia, and our bellows move more than the real ones."
+    },
+    "shine": {
+      "temperature": "Average temperature of the panels",
+      "colder": "Colder",
+      "warmer": "Warmer",
+      "sent": "Three radiators send out",
+      "back": "Comes in from the Earth",
+      "net": "What is left",
+      "scale": "The infrared view is drawn. It shows only heat that comes from inside the station. To a real heat camera, the Earth would shine too. The sums are ours, for perfect panels that are equally warm all over. Real ones are not perfect, so they have to be a little warmer to send out the same heat. The real system never runs all its panels as warm as the right end of the slider."
+    },
+    "down": {
+      "in": "Heat to get rid of",
+      "out": "Radiators get rid of",
+      "loopA": "Loop A carries",
+      "scale": "The 60 kW of heat, the even split between the loops and the 35 kW for loop A alone are our example, because the real figures are not published."
+    },
+    "swap": {
+      "module": "Pump module",
+      "moduleValue": "354 kg, 1.75 m long",
+      "lines": "To take off and put back",
+      "linesValue": "four lines, five cables",
+      "swap2010": "The pump change of 2010",
+      "swap2010Value": "3 spacewalks, 22 h 49 min",
+      "swap2013": "The pump change of 2013",
+      "swap2013Value": "2 spacewalks, 12 h 58 min",
+      "scale": "This repair is put together from real ones. The loop and its side of the truss are those of December 2026. The days follow 2013, when the first spacewalk came ten days after the failure and the second one three days later. Both earlier changes were on loop A, and in 2013 the pump itself was fine: a valve in the module had stuck. Where exactly the modules sit and wait, the order of the steps, who does what and how long it takes is our choice. Our spacewalkers are nobody in particular."
+    }
+  },
+  "parts": {
+    "truss": "truss",
+    "modules": "crew modules",
+    "solarWings": "solar wings",
+    "rollOutArrays": "newer solar arrays",
+    "smallRadiators": "small radiators",
+    "radiatorsA": "radiators of loop A",
+    "radiatorsB": "radiators of loop B",
+    "joint": "turning joint",
+    "loopA": "loop A, ammonia",
+    "loopB": "loop B, ammonia",
+    "rack": "equipment rack",
+    "coldPlate": "cold plate",
+    "waterLoop": "water loop",
+    "exchangerA": "heat exchanger, loop A",
+    "exchangerB": "heat exchanger, loop B",
+    "pumpModule": "pump module",
+    "pump": "pump",
+    "tank": "expansion tank",
+    "valve": "mixing valve",
+    "bypass": "bypass",
+    "fluidLines": "four ammonia lines",
+    "jumperBox": "jumper box",
+    "sparePump": "spare pump module",
+    "arm": "robotic arm",
+    "walkers": "spacewalkers"
+  },
+  "sections": {
+    "flask": {
+      "title": "A flask in the sunlight",
+      "p1": "The space station glides over the Earth in full sunlight, with cold, black space all around it. You might expect the crew to worry about keeping warm. It is the other way round: without cooling, the equipment on board would overheat. How can anything overheat in the cold?",
+      "p2": "On the ground, air does the cooling. It warms up at a hot cup of tea and drifts away, and cooler air takes its place. Out here there is no air to do that. Now think of the same tea in a thermos flask. It stays hot for hours, because the gap around it is almost empty, and nothing in there can carry the heat away. The station hangs in a gap like that, only much bigger.",
+      "p3": "And it keeps making heat. The eight big <strong>solar wings</strong> deliver 75 to 90 kilowatts (kW) of electricity, about as much as 40 room heaters use. Nearly all of it turns into heat, right where it is used: in laptops, lamps, fans and pumps. The seven people on board add about one kilowatt more, just by being alive.",
+      "p4": "Only one way out is left: light. Everything warm gives off light, and at everyday temperatures it is infrared, which your eyes cannot see. To send out enough of it, the station needs big surfaces. Look for the long white panels behind the <strong>truss</strong>, the beam that carries the solar wings. These are the <strong>radiators</strong>.",
+      "p5": "The three on the right belong to loop A, the three on the left to loop B. A loop is a closed circuit of pipes in which a pump keeps a liquid moving. Each loop has its own pump. Two parts of the station do not need them: the solar power system has four smaller white radiators, and the Russian modules at the back have cooling of their own.",
+      "p6": "The light out here never stays the same for long. The station goes round the Earth in about 90 minutes, so it meets 16 sunrises and 16 sunsets a day. Press Sunset and wait for the dark. Then press Sunrise and watch the light run along the truss.",
+      "p7": "For now, both loops run. Soon the pump of loop B will stop, and somebody will have to go out and change it. To see why that matters, follow the heat on its way out. How does it get from a laptop to a panel outside?"
+    },
+    "wall": {
+      "title": "Water inside, ammonia outside",
+      "p1": "You are now at the rear end of Harmony, a crew module near the front of the station, and its wall is cut open. Start with a laptop. Its heat goes into the air, but in weightlessness warm air does not rise. It would just stay there, so fans have to blow it to a cooler with cold water inside. Bigger equipment sits in a <strong>rack</strong>, fixed to a <strong>cold plate</strong>. That is a metal plate with water running through it.",
+      "p2": "Either way, the heat ends up in water, and a <strong>water loop</strong> carries it to the wall. There are two kinds: a cold loop for the air cooler, and a milder one for most of the equipment. Water is a good choice for both, because it is safe to have indoors.",
+      "p3": "But why not pump the water straight on to the radiators? Because the liquid can come back from there at about −40 °C, and water would freeze in the pipes. The way outside needs ammonia, which stays liquid down to −77 °C. Ammonia has a drawback too: it is poisonous. By our own sum, one large glass of it, spread as gas through the whole station, would make the air dangerous to breathe.",
+      "p4": "So the water stays with the crew, the ammonia stays outside, and the heat crosses from one to the other. That happens in the <strong>heat exchanger</strong>, a box the size of a suitcase on the outside of the wall. The water goes out through the wall to reach it. In the box lie 45 thin layers: water in one, ammonia in the next, and so on, flowing in opposite directions. The heat passes through the metal between them, but the liquids never mix. The water comes back in cold. The ammonia takes the heat up to the truss.",
+      "p5": "The box is outside for safety. Still, one of its thin layers could crack. The ammonia is under much higher pressure than the water, so it would push its way into the water loop and could reach the cabin through it. Then the rule is: masks on, over to the Russian modules, which have no ammonia, and close the hatch. In January 2015 an alarm sent the crew there for most of the day. There was no leak. A computer had sent a wrong signal.",
+      "p6": "The heat is now in the ammonia. Something has to keep that ammonia moving, all the way to the radiators and back. What does that?"
+    },
+    "box": {
+      "title": "The box that keeps it moving",
+      "p1": "One box does it, the pump module. Loop B has its own, on the left arm of the truss, on the side that faces forward. It is 1.75 m long, about as long as a person is tall, and we have lifted off its cover. More than a litre of ammonia comes through here every second. It stays liquid all the way round the loop. Nothing boils, as it does in a fridge.",
+      "p2": "The <strong>pump</strong> does the pushing. It turns about 200 times a second, so we slowed it down a lot. In many pumps, the shaft comes out through a seal, and a seal can wear out and leak. This pump has no such seal. The whole motor runs inside the ammonia. The ammonia cools it, and it is also the only thing that lubricates it.",
+      "p3": "The <strong>expansion tank</strong> makes room. Ammonia swells as it warms, by about a tenth between the coldest and the warmest part of the loop. In closed pipes that are full to the brim, it would have nowhere to go. So the tank holds a metal bellows, folded like an accordion, with ammonia on one side and nitrogen gas on the other. When the ammonia swells, the gas gives way. When it shrinks, the gas pushes back.",
+      "p4": "The <strong>mixing valve</strong> has the most delicate job. The ammonia from the radiators can be as cold as −40 °C. If it went on like that, it would freeze the water in the heat exchangers, and ice can split their thin layers. So the valve adds warm ammonia that has skipped the radiators and come through the <strong>bypass</strong>. It works like a tap that mixes hot and cold water. What leaves the box is at about 3 °C.",
+      "p5": "The surprise is the mix. Even at full load, by our own sum, only about 15 to 20 % of the ammonia goes out to the radiators on each round. The rest takes the bypass and goes straight back round the loop. So this small share has to carry all the heat out to the panels and leave it there. How does that work, with no air around the panels?"
+    },
+    "shine": {
+      "title": "Shining the heat away",
+      "p1": "How can a panel cool down when nothing touches it? It shines. Everything gives off light, and the warmer it is, the more. At −40 °C this light is infrared, so nobody can see it. In this view we have drawn it for you. Yellow marks the places where the most heat leaves, dark violet those where hardly any does. Press Normal, and the panels are plain white again.",
+      "p2": "Each radiator is 23 m long. Ammonia runs through thin tubes inside it and warms the panels, and they shine from both faces. Count both faces of three radiators together, and you get almost two tennis courts. The white paint helps too: it takes in only about 15 % of the sunlight, but it lets the infrared out very well.",
+      "try": "Now warm the panels yourself, from −40 to 0 °C. Three radiators then send out nearly twice as much. But the Earth shines on the panels as well, with its own infrared light and with the sunlight it reflects, about the same amount at every step. So look at what is left, the heat they really get rid of. It roughly triples.",
+      "p3": "There is a catch: the panels also take heat in. White paint or not, if the three radiators turned their faces to the Sun, they would soak up almost 50 kW, by our own sum. That is more than the 35 kW they are there to get rid of. So by day they can turn their thin edge to the Sun. At night, in the shadow of the Earth, the danger is the opposite one: the ammonia could freeze. Then they turn a face to the Earth, to keep warm.",
+      "p4": "A <strong>turning joint</strong> on the truss swings the three of them together. The ammonia crosses it in hoses, so the joint cannot go round and round. At some point it has to swing back. Here we let the radiators turn all the time, so that you can see it: press By day, then By night. On the real station they mostly stand still at a fixed angle, because turning wears the joint. They follow the light mainly when every bit of cooling counts.",
+      "p5": "And when does every bit count? When one of the two loops is gone."
+    },
+    "down": {
+      "title": "One loop down",
+      "p1": "The pump of loop B stops, and the repair clock starts. Look at the left side. The ammonia stands still, and the radiators go dark in this view, because no more heat reaches them. The crew is safe. But the station makes as much heat as before, and one of its two big ways out is gone. What can be done?",
+      "p2": "Could the pump of loop A push the ammonia of loop B as well? No, the two loops cannot be joined outside, and neither has a second pump. So the first step is to make less heat. Teams on the ground switch off what can wait, mainly experiments and spare equipment. Life support stays on, and so do the freezers with samples. Watch the racks in the open modules go dark one by one.",
+      "p3": "The second step is to move heat over to the loop that still runs. After a failure in 2013, the heat of the Destiny laboratory, the Tranquility module and the airlock could all go out through one loop. Harmony cannot switch over like that, so more has to stay off there. Press Loop A takes more, then At the wall, to see it close up: the open rack is dark, and the ammonia of loop B stands still in its heat exchanger. In December 2026 the crew also rearranged what NASA calls jumper cables, to shift more heat to loop A. NASA has not said what they connect.",
+      "p4": "Loop A now carries about 35 kW, as much as it was designed for. Every bit counts, so its radiators start to follow the light. In 2010 the station lived like this for 17 days. That works, but there is no backup. If the other pump had failed too, nearly all the cooling would have been gone, except in the Russian part, and the crew might have had to leave.",
+      "p5": "So the dead pump has to be changed, and it sits outside. Who goes out there, and how do they do it?"
+    },
+    "swap": {
+      "title": "Changing the pump",
+      "p1": "It takes three people to change this box. One spacewalker, the one with the red stripes, stands on the end of the <strong>robotic arm</strong> and carries the <strong>pump module</strong>. The other one stays tied to the truss. The third is not in the picture: a crew member inside the station, who drives the arm.",
+      "p2": "The module is a box of 354 kg. Up here it weighs nothing, but it still has all its mass. Imagine it on perfectly smooth ice: it is hard to get moving, and just as hard to stop. Push it for one second, as hard as you would to hold up a 5 kg bag, and it drifts off at 14 cm a second. It will not slow down until somebody stops it.",
+      "p3": "Before it can move, five cables and the <strong>four ammonia lines</strong> have to come off. Two of the loose lines are then plugged into a <strong>jumper box</strong>. Why? The ammonia left in the pipes still swells in sunlight and shrinks in shadow, again and again. The jumper box keeps its way open to the big ammonia tanks elsewhere on the truss, so that it has somewhere to go.",
+      "p4": "A line can put up a fight. In 2010 one coupling got stuck, and then it leaked. The ammonia froze at once and flew off “like little tiny snowflakes”, as spacewalker Doug Wheelock put it. The line was under more pressure than a fire hose. The ground teams lowered that pressure, and four days later the coupling came off at the first try. But frozen ammonia also sticks to the suits, and indoors it would turn into gas. So nobody goes back in until it is gone.",
+      "p5": "Then it all goes back together. The spare slides in, and the bolts, cables and lines go back on. The pressure is raised in steps, and the new pump starts. Press Loop B runs again, then Whole station, and set the view to Infrared: the radiators on the left are shining again. The heat of a laptop has its way out back, from air to water, from water to ammonia, and out into the dark as light."
+    }
+  },
+  "news": {
+    "title": "December 2026",
+    "text": "On 21 December 2026, loop B of the real station shut down, and its pump would not start again. NASA says the crew is safe, and loop A is working normally. Two spacewalks are planned for 24 and 26 December, to take out the pump module and put in a spare. A third may follow on 29 December.",
+    "updated": "Written on 24 December 2026, before the first spacewalk."
+  }
+}

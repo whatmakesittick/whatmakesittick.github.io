@@ -1,0 +1,28 @@
+.chapter .chip-row + p {
+  margin-top: 18px;
+}
+
+.chapter .aside {
+  margin: 0 0 16px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.news {
+  margin-top: 32px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--wash);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.news p:last-child {
+  margin-bottom: 0;
+}
+
+.news .news__updated {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
