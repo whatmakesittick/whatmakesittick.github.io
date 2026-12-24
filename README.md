@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.webp">
     <source media="(prefers-color-scheme: light)" srcset=".github/readme/hero-light.webp">
-    <img src=".github/readme/hero-light.webp" alt="The GE9X turbofan explainer: a 3D model of the engine with labelled parts and a time bar, and the text that walks through it on the right">
+    <img src=".github/readme/hero-light.webp" alt="A see-through turbofan engine comes apart and goes back together, and each stage turns solid brass in turn">
   </picture>
 </a>
 
