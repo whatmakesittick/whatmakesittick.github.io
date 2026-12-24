@@ -44,6 +44,8 @@
   "footer": {
     "catalogue": "Todas las explicaciones",
     "about": "Acerca de",
+    "youtube": "YouTube",
+    "youtubeLabel": "Canal de YouTube",
     "source": "Código fuente",
     "license": "Licencia MIT",
     "builtWith": "Hecho con Three.js",

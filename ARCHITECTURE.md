@@ -757,7 +757,8 @@ escaping and nesting both share.
 
 `vite/structuredData.ts` writes the JSON-LD, a `@graph` on every page that starts with
 the same `WebSite` node, whose `@id` is `https://whatmakesittick.github.io/#website`; every
-page points at it with `isPartOf`. An explainer page is a `WebPage` and
+page points at it with `isPartOf`. Its `sameAs` is the YouTube channel, `YOUTUBE_URL` in
+`vite/site.ts`, which the shared footer links too. An explainer page is a `WebPage` and
 `TechArticle` with its translated title and description, its own URL, `inLanguage`,
 the author, `datePublished` and `dateModified`, and as `image` the social image
 (1200 × 630) and the cover (932 × 699). A `BreadcrumbList` leads from the catalogue in the
