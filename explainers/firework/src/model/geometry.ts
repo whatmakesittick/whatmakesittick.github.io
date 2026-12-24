@@ -43,3 +43,11 @@ const STAR_PLACES: Readonly<Record<AreaShape, Point>> = {
 export function starPlace(shape: AreaShape): Point {
   return STAR_PLACES[shape];
 }
+
+export const SIDE_TURN = Math.PI / 2;
+
+export function turned([x, y, z]: Point, turn: number): Point {
+  const cos = Math.cos(turn);
+  const sin = Math.sin(turn);
+  return [x * cos + z * sin, y, z * cos - x * sin];
+}

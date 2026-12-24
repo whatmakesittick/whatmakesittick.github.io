@@ -4,7 +4,7 @@ import type { ShowChoices } from '../ids';
 import { FUSE } from './flight';
 import { starList } from './packing';
 import { BURST_FROM, CYCLE_UNITS, LAUNCH_FROM, MOMENTS } from './phases';
-import { readShow } from './reading';
+import { burstRadius, readShow } from './reading';
 import { starPosition } from './starMotion';
 
 const STEP = 0.05;
@@ -22,6 +22,19 @@ describe('reading of the show', () => {
     expect(burstAge).toBeNull();
     expect(shell).toMatchObject({ height: 0, speed: 0, travel: 0, fuseShare: 0, whole: true });
     expect(burst).toMatchObject({ width: 0, starSpeed: 0, glow: 0, flash: 0 });
+  });
+
+  it('measures the burst out to its farthest star, also where it is taller than wide', () => {
+    const farther = PACKING_IDS.map((packing) => {
+      const { burst, burstAge } = readShow(MOMENTS.ballOpen, { ...BALL, packing });
+      const { shellSpeed, width } = burst;
+      const radius = burstRadius(packing, burstAge ?? 0, { shellSpeed, air: 'on' });
+      expect(radius, packing).toBeGreaterThan((width / 2) * 0.99);
+      return [packing, radius / (width / 2)] as const;
+    });
+    const share = Object.fromEntries(farther);
+    expect(share.ball).toBeCloseTo(1, 1);
+    expect(share.spiral).toBeGreaterThan(1.1);
   });
 
   it('changes the clock with every step of the scrubber', () => {

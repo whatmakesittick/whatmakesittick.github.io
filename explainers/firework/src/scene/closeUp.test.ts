@@ -4,6 +4,7 @@ import type { CameraView } from '../ids';
 import { createAssemblyState, createFireworkStore } from '../state';
 import type { CloseUpSubject } from './assembly';
 import { CARD_FADE_S, CloseUp } from './closeUp';
+import type { ShownPicture } from './presentLabels';
 
 const FRAME_S = 0.02;
 const PICTURE_WIDTH = 150;
@@ -22,8 +23,12 @@ describe('the shell in the card', () => {
     closeUp = new CloseUp(card, picture, false);
   });
 
+  function pictureOf(view: CameraView, closed = 0): ShownPicture {
+    return { view, state, shape: 'tall', small: false, closed };
+  }
+
   function look(view: CameraView, closed = 0): boolean {
-    return closeUp.update({ view, state, shape: 'tall', closed }, subject, FRAME_S);
+    return closeUp.update(pictureOf(view, closed), subject, FRAME_S);
   }
 
   function opacity(): number | undefined {
@@ -97,9 +102,7 @@ describe('the shell in the card', () => {
 
   it('waits until there is a shell to show', () => {
     expect(closeUp.update(null, subject, FRAME_S)).toBe(false);
-    expect(closeUp.update({ view: 'pair', state, shape: 'tall', closed: 0 }, null, FRAME_S)).toBe(
-      false,
-    );
+    expect(closeUp.update(pictureOf('pair'), null, FRAME_S)).toBe(false);
     expect(card.fade).not.toHaveBeenCalled();
   });
 });

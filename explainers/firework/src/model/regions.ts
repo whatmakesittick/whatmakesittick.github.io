@@ -1,7 +1,7 @@
 import { lerp } from '@core/math';
 import type { Extent, RegionSpec } from '@core/scene/regions';
 import type { AreaShape, PackingId, Point, RegionId } from '../ids';
-import { starList } from './packing';
+import { isLinedWithStars } from './packing';
 
 export interface RegionFrame {
   shell: Point;
@@ -61,7 +61,7 @@ function moved({ x, y, z }: RegionSpec, [byX, byY, byZ]: Point): RegionSpec {
 }
 
 export function burstReach(packing: PackingId): BurstReach {
-  return starList(packing).some(({ layer }) => layer === 'outer') ? BALL_REACH : PATTERN_REACH;
+  return isLinedWithStars(packing) ? BALL_REACH : PATTERN_REACH;
 }
 
 export function finaleRegion(shareLeftOfGauge: number): RegionSpec {

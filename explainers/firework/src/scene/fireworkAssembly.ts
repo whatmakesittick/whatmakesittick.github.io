@@ -8,7 +8,16 @@ import { compileHidden } from '@core/scene/warmUp';
 import type { AnchorId, AreaShape, AssemblyState, CameraView, PartId, Point, Star } from '../ids';
 import { PART_IDS } from '../ids';
 import { heightAt } from '../model/flight';
-import { MM_PER_M, REAL_SIZE, SHELL, SHELL_ON_STAND, TUBE, starPlace } from '../model/geometry';
+import {
+  MM_PER_M,
+  REAL_SIZE,
+  SHELL,
+  SHELL_ON_STAND,
+  SIDE_TURN,
+  TUBE,
+  starPlace,
+  turned,
+} from '../model/geometry';
 import { FLASH, LAUNCH_FROM, REVEAL } from '../model/phases';
 import { starList } from '../model/packing';
 import { regionSpec } from '../model/regions';
@@ -16,7 +25,17 @@ import { setOf } from '../model/shots';
 import { reach, starPosition } from '../model/starMotion';
 import { NIGHT } from '../theme';
 import type { Assembly, AssemblyResources, CloseUpSubject } from './assembly';
-import { PLACES, chargePlace, cutStarPlace, sheetPlace, skyStar, trailStar } from './labelPlaces';
+import {
+  PLACES,
+  casingPlace,
+  chargePlace,
+  cutStarTop,
+  cutStarPlace,
+  fusePlace,
+  sheetPlace,
+  skyStar,
+  trailStar,
+} from './labelPlaces';
 import {
   CLIMB_EMBERS,
   EMBER_TONE,
@@ -58,7 +77,6 @@ import type { Smoke } from './parts/smoke';
 import { buildWake } from './parts/wake';
 import type { Wake } from './parts/wake';
 
-const QUARTER_TURN = Math.PI / 2;
 const SWAY = { from: toRadians(-14), to: toRadians(10) } as const;
 const SHOWS_SHELL: readonly CameraView[] = ['bench', 'tube', 'ride'];
 const EASE_S = { turn: 0.9, cut: 0.5, tint: 0.4 } as const;
@@ -108,12 +126,6 @@ function plus([x, y, z]: Point, [byX, byY, byZ]: Point): Point {
   return [x + byX, y + byY, z + byZ];
 }
 
-function turned([x, y, z]: Point, turn: number): Point {
-  const cos = Math.cos(turn);
-  const sin = Math.sin(turn);
-  return [x * cos + z * sin, y, z * cos - x * sin];
-}
-
 function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly {
   const { bench, shell, tube, burst, aura, haze, smoke, flash, climber, crack, wake, star } = parts;
   const { skySet, night, frame } = parts;
@@ -140,7 +152,7 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
   let shellLook = '';
 
   const settle = () => Object.assign(shares, wanted(state));
-  const turnNow = () => easeInOutCubic(shares.turn) * QUARTER_TURN;
+  const turnNow = () => easeInOutCubic(shares.turn) * SIDE_TURN;
   const swayNow = () =>
     still ? 0 : lerp(SWAY.from, SWAY.to, smoothstep(state.phase, 0, LAUNCH_FROM));
 
@@ -184,8 +196,8 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
 
   const hangLabels = () => {
     root.add(label('shell'), label('stars'), label('trail'));
-    hang('casing', shell.root, PLACES.casing);
-    hang('fuse', shell.root, PLACES.fuse);
+    hang('casing', shell.root);
+    hang('fuse', shell.root);
     hang('sheet', shell.root);
     hang('innerStars', shell.root);
     hang('burstCharge', shell.root);
@@ -338,14 +350,15 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
   };
 
   const placeStarLabels = () => {
-    const { packing, reading } = state;
+    const { packing, preset, reading } = state;
     const age = reading.burstAge;
     if (shell.root.visible && shown !== 'tube') {
-      const [x, y, z] = turned(cutStarPlace(packing, false), shell.root.rotation.y);
+      const at = preset === 'pattern' ? cutStarTop(packing) : cutStarPlace(packing, false);
+      const [x, y, z] = turned(at, shell.root.rotation.y);
       const scale = shell.root.scale.x;
       place('stars', plus(shellPlace(), [x * scale, y * scale, z * scale]));
     } else {
-      const seen = skyStar(packing);
+      const seen = skyStar(packing, turnNow());
       place('stars', age !== null && age < seen.burn ? starInSky(seen, age) : null);
     }
     const seen = trailStar(packing);
@@ -355,14 +368,16 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
   };
 
   const refreshLabels = () => {
-    const { packing, reading } = state;
+    const { angle, packing, reading } = state;
     const { radiusShare: left } = reading.burst;
     const spot = shellPlace();
     const [, y] = spot;
     const hasInner = packing === 'double' || packing === 'ring';
+    place('casing', casingPlace(shown, packing));
+    place('fuse', fusePlace(shown, packing));
     place('burstCharge', chargePlace(packing));
     place('innerStars', hasInner ? cutStarPlace(packing, true) : null);
-    place('sheet', sheetPlace(packing));
+    place('sheet', sheetPlace(packing, angle));
     const scale = shown === 'ride' ? REAL_SIZE : 1;
     const [ox, oy, oz] = PLACES.outside;
     const outside: Point = [ox * scale, oy * scale, oz * scale];

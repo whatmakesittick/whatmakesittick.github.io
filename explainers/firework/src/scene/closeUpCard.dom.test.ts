@@ -102,6 +102,7 @@ describe('the card', () => {
       expect(moved).toHaveBeenCalledOnce();
       layOut(200, 224);
       expect(card.area).toMatchObject({ right: 216, bottom: 240 });
+      expect(card.overlays).toEqual([]);
       expect(moved).toHaveBeenCalledTimes(2);
     });
 

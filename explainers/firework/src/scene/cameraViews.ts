@@ -68,6 +68,10 @@ const LIMITS: Readonly<Record<CameraView, CameraDistance>> = {
 
 const WITH_THE_SHELL: readonly CameraView[] = ['tube', 'ride'];
 
+export function followsShell(view: CameraView): boolean {
+  return WITH_THE_SHELL.includes(view);
+}
+
 const EYE_HEIGHT: Partial<Record<CameraView, number>> = { shore: JETTY.eyeHeight, finale: 40 };
 
 function fromHeight({ position, target }: CameraPose, height = position.y): CameraPose {
@@ -95,7 +99,7 @@ export function cameraViews(
       {
         pose: view === 'pair' ? besideTheCard : (slopes) => viewPose(view, region, slopes),
         distance: LIMITS[view],
-        follow: WITH_THE_SHELL.includes(view) ? 'position' : undefined,
+        follow: followsShell(view) ? 'position' : undefined,
       },
     ]),
   ) as Record<CameraView, CustomView>;

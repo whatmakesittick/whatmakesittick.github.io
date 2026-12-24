@@ -231,6 +231,10 @@ export function longestBurn(packing: PackingId): number {
 
 const FLAT: readonly PackingId[] = ['heart', 'smiley', 'star', 'spiral'];
 
+export function isLinedWithStars(packing: PackingId): boolean {
+  return starList(packing).some(({ layer }) => layer === 'outer');
+}
+
 export function isFlat(packing: PackingId): boolean {
   return FLAT.includes(packing);
 }

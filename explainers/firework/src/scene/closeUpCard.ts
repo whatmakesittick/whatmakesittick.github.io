@@ -23,6 +23,7 @@ export class CloseUpCard {
   private readonly stopWatching: () => void;
   private drop = 0;
   private place = NOT_LAID_OUT;
+  private others: readonly Rect[] = [];
   private width = 0;
   private opacity = Number.NaN;
 
@@ -50,6 +51,10 @@ export class CloseUpCard {
 
   get area(): Rect {
     return this.place;
+  }
+
+  get overlays(): readonly Rect[] {
+    return this.others;
   }
 
   get pictureWidth(): number {
@@ -86,6 +91,7 @@ export class CloseUpCard {
 
   private settle(card: Rect, overlays: readonly Rect[]): void {
     const corner = { ...card, top: card.top - this.drop, bottom: card.bottom - this.drop };
+    this.others = overlays;
     this.drop = dropBelow(corner, overlays);
     this.figure.style.marginTop = `${this.drop}px`;
     this.width = this.picture.clientWidth;

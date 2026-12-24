@@ -33,6 +33,14 @@ export function burstWidth(packing: PackingId, age: number, conditions: BurstCon
   return 2 * farthest;
 }
 
+export function burstRadius(packing: PackingId, age: number, conditions: BurstConditions): number {
+  const middle = burstMiddle(packing, age, conditions);
+  return starList(packing).reduce((farthest, star) => {
+    const [x, y, z] = starPosition(star, age, conditions);
+    return Math.max(farthest, Math.hypot(x, y - middle, z));
+  }, 0);
+}
+
 export function glowAt(packing: PackingId, age: number): number {
   const burn = longestBurn(packing);
   const fading = smoothstep(age, GLOW.dimsFrom * burn, GLOW.dark * burn);

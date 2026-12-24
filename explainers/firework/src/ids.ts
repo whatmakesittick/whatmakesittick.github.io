@@ -219,6 +219,7 @@ export interface ShowReading {
 }
 
 export interface AssemblyState extends ShowChoices {
+  preset: PresetId;
   phase: number;
   finale: number | null;
   angle: AngleId;

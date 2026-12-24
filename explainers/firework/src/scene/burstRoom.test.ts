@@ -1,8 +1,8 @@
-import { PerspectiveCamera, Vector3 } from 'three';
+import { Vector3 } from 'three';
+import type { PerspectiveCamera } from 'three';
 import { describe, expect, it } from 'vitest';
 import { lerp } from '@core/math';
-import { applyLens, framingSlopes, lensSlope } from '@core/scene/lens';
-import type { ViewportSize } from '@core/scene/lens';
+import { framingSlopes } from '@core/scene/lens';
 import { ANGLE_IDS, PACKING_IDS } from '../ids';
 import type { AngleId, PackingId } from '../ids';
 import { FUSE, climbSpeedAt, heightAt } from '../model/flight';
@@ -13,56 +13,20 @@ import { starPosition } from '../model/starMotion';
 import { discBeside, poseBesideCard } from './burstRoom';
 import type { Corner } from './burstRoom';
 import { cameraViews, polarLimit } from './cameraViews';
-import { SCENE_OPTIONS } from './sceneOptions';
+import { EVERY_STAGE, SLOPE, STAGES, cameraAt, sizeOf, toPixels } from './stages.testkit';
+import type { Stage } from './stages.testkit';
 
-const FOV = SCENE_OPTIONS.camera?.fov ?? Number.NaN;
-const SLOPE = lensSlope(FOV);
 const BURST_HEIGHT = heightAt(FUSE.default);
 const MOMENTS_SHOWN = 32;
 const SLACK = 0.01;
 const LEAST_GAP_PX = 8;
-
-interface Stage {
-  size: ViewportSize;
-  card: Corner;
-}
-
-type Pair = readonly [across: number, down: number];
-
-function sizeOf([width, height]: Pair, [right, bottom]: Pair): ViewportSize {
-  return { width, height, safe: { top: 0, right, bottom, left: 0 } };
-}
-
-function stage(size: Pair, controls: Pair, [right, bottom]: Pair): Stage {
-  return { size: sizeOf(size, controls), card: { right, bottom } };
-}
-
-const STAGES: Readonly<Record<string, Stage>> = {
-  'a large window': stage([962, 966], [206, 189], [189.1, 212.7]),
-  'a laptop': stage([834, 900], [206, 175], [168, 190.4]),
-  'a small laptop': stage([741, 720], [206, 215], [168, 190.4]),
-  'a desktop': stage([1113, 1080], [206, 185], [216, 239.6]),
-  'the expanded stage': stage([1660, 966], [206, 145], [216, 239.6]),
-  'a phone': stage([390, 421], [10, 95], [106, 106]),
-  'a small phone': stage([360, 319], [10, 95], [106, 106]),
-  'a phone in landscape': stage([421, 390], [10, 95], [106, 106]),
-  'the page of a host': stage([734, 411], [0, 0], [168, 230.4]),
-  'the narrow page of a host': stage([526, 294], [0, 0], [112, 152]),
-};
-const EVERY_STAGE = Object.entries(STAGES);
 
 function poseOn({ size, card }: Stage, packing: PackingId, fuse: number = FUSE.default) {
   return poseBesideCard({ packing, fuse }, size, framingSlopes(size, SLOPE), card);
 }
 
 function cameraOn(at: Stage, packing: PackingId): PerspectiveCamera {
-  const { position, target } = poseOn(at, packing);
-  const camera = new PerspectiveCamera(FOV, 1, 0.1, 8000);
-  applyLens(camera, at.size, SLOPE);
-  camera.position.copy(position);
-  camera.lookAt(target);
-  camera.updateMatrixWorld();
-  return camera;
+  return cameraAt(at.size, poseOn(at, packing));
 }
 
 function agesShown(packing: PackingId): number[] {
@@ -74,7 +38,6 @@ function agesShown(packing: PackingId): number[] {
 
 function starsOnScreen(at: Stage, packing: PackingId, angle: AngleId): [x: number, y: number][] {
   const camera = cameraOn(at, packing);
-  const { width, height } = at.size;
   const flight = { shellSpeed: climbSpeedAt(FUSE.default), air: 'on' } as const;
   return agesShown(packing).flatMap((age) =>
     starList(packing)
@@ -83,8 +46,7 @@ function starsOnScreen(at: Stage, packing: PackingId, angle: AngleId): [x: numbe
         const [x, y, z] = starPosition(star, age, flight);
         const place = new Vector3(angle === 'side' ? z : x, y, angle === 'side' ? -x : z);
         place.y += BURST_HEIGHT;
-        place.project(camera);
-        return [((place.x + 1) / 2) * width, ((1 - place.y) / 2) * height];
+        return toPixels(place, camera, at.size);
       }),
   );
 }

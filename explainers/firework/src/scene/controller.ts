@@ -16,10 +16,11 @@ import { areaShape } from '../model/shots';
 import { createAssembly } from './assembly';
 import type { Assembly, CloseUpSubject } from './assembly';
 import { poseBesideCard } from './burstRoom';
-import { MAX_POLAR_ANGLE, cameraViews, finaleShare, polarLimit } from './cameraViews';
+import { MAX_POLAR_ANGLE, cameraViews, finaleShare, followsShell, polarLimit } from './cameraViews';
 import type { CloseUpCard } from './closeUpCard';
 import { Curtain } from './curtain';
 import { FlashGate } from './flashGate';
+import { isSmall } from './presentLabels';
 import type { ShownPicture } from './presentLabels';
 import { prefersReducedMotion } from '../reducedMotion';
 import { ViewSwitch } from './viewSwitch';
@@ -110,7 +111,9 @@ export class FireworkController {
     this.state = state;
     this.wanted = view;
     this.viewSwitch?.want(view);
-    if (!this.viewSwitch?.leaving) this.assembly?.setState(state);
+    if (this.viewSwitch?.leaving) return;
+    this.assembly?.setState(state);
+    this.keepUpWithShell();
   }
 
   update(deltaSeconds: number): boolean {
@@ -136,9 +139,10 @@ export class FireworkController {
   }
 
   get shown(): ShownPicture | null {
-    const { state, viewSwitch, shape } = this;
+    const { state, viewSwitch, shape, size } = this;
     if (!state || !viewSwitch) return null;
-    return { state, shape, view: viewSwitch.view, closed: viewSwitch.closed };
+    const { view, closed } = viewSwitch;
+    return { state, shape, small: isSmall(size), view, closed };
   }
 
   dispose(): void {
@@ -175,6 +179,10 @@ export class FireworkController {
   private makeRoomForCard(): void {
     if (this.viewSwitch?.view !== 'pair' || this.movedByReader) return;
     this.present('pair', this.drawn);
+  }
+
+  private keepUpWithShell(): void {
+    if (this.viewSwitch && followsShell(this.viewSwitch.view)) this.dependencies.rig.update(0);
   }
 
   private frameAgain(animate: boolean): void {

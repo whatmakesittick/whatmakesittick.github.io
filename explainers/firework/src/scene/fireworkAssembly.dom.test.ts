@@ -45,6 +45,7 @@ let assembly: Assembly;
 function stateAt(phase: number, overrides: Partial<AssemblyState> = {}): AssemblyState {
   const choices = { packing: 'ball', fuse: FUSE.default, air: 'on', ...overrides } as const;
   return {
+    preset: 'box',
     phase,
     angle: 'front',
     view: { cut: true, tint: true, labels: true },
