@@ -1,0 +1,20 @@
+import { describe, expect, it } from 'vitest';
+import * as ids from './ids';
+
+describe('ids', () => {
+  it('names every id once', () => {
+    [
+      ids.PART_IDS,
+      ids.PHASE_IDS,
+      ids.MOMENT_IDS,
+      ids.PRESET_IDS,
+      ids.CAMERA_VIEW_IDS,
+      ids.VIEW_IDS,
+    ].forEach((list) => expect(new Set<string>(list).size).toBe(list.length));
+  });
+
+  it('ranks every part label once', () => {
+    expect([...ids.LABEL_PRIORITY].sort()).toEqual([...ids.PART_IDS].sort());
+    ids.LEFT_LABEL_PARTS.forEach((id) => expect(ids.PART_IDS).toContain(id));
+  });
+});

@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "title": "Warum die Raumstation ISS im kalten Weltall überhitzen kann",
+    "eyebrow": "Internationale Raumstation",
+    "tagline": "Im All ist es kalt, und trotzdem hat die Raumstation ständig mit ihrer eigenen Wärme zu kämpfen. Folgen Sie dieser Wärme von einem Laptop bis zu den großen weißen Radiatoren. Dann bleibt eine Pumpe stehen, und zwei Crewmitglieder gehen hinaus, um sie auszutauschen.",
+    "description": "Sehen Sie in 3D, wie die ISS ihre Wärme loswird, warum das im kalten All schwer ist und wie zwei Crewmitglieder eine defekte Ammoniakpumpe tauschen.",
+    "summary": "Im kalten All kämpft die Raumstation mit ihrer eigenen Wärme. Folgen Sie ihr vom Laptop bis zu den Radiatoren und sehen Sie, wie zwei Crewmitglieder eine Pumpe tauschen.",
+    "socialAlt": "Die Internationale Raumstation im Sonnenlicht über der blauen Erde, mit sechs langen weißen Radiatoren und dunklen Solarflügeln auf beiden Seiten, daneben der Titel „Warum die Raumstation ISS im kalten Weltall überhitzen kann“"
+  },
+  "stage": {
+    "label": "Interaktives Modell der Raumstation",
+    "gauge": "Jetzt auf der Station"
+  },
+  "timeline": {
+    "label": "Verlauf der Reparatur",
+    "phases": "Zu einem Abschnitt der Reparatur springen",
+    "speed": "Wiedergabetempo",
+    "value": "{{clock}}",
+    "before": "vor dem Ausfall",
+    "during": "{{clock}}, {{phase}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "eine Erdumrundung in {{seconds}} s",
+    "speedNormal": "Normaltempo",
+    "phase": {
+      "steady": "Normalbetrieb",
+      "trip": "Pumpenausfall",
+      "shift": "Umleitung",
+      "remove": "Ausbau",
+      "install": "Einbau",
+      "restart": "Neustart"
+    },
+    "jump": {
+      "steady": "Zu den Tagen vor dem Ausfall springen",
+      "trip": "Zum Ausfall der Pumpe springen",
+      "shift": "Zur Umleitung der Wärme auf Kreislauf A springen",
+      "remove": "Zum ersten Außenbordeinsatz springen",
+      "install": "Zum zweiten Außenbordeinsatz springen",
+      "restart": "Zum Neustart von Kreislauf B springen"
+    },
+    "detail": {
+      "steady": "beide Kreisläufe laufen und bringen die Wärme nach draußen",
+      "trip": "die Pumpe von Kreislauf B steht und lässt sich nicht wieder starten",
+      "shift": "Geräte werden abgeschaltet, und Wärme wird auf Kreislauf A umgeleitet",
+      "remove": "zwei Crewmitglieder bauen das alte Pumpenmodul aus",
+      "install": "zwei Crewmitglieder bauen das Ersatzmodul ein",
+      "restart": "der Druck steigt, und Kreislauf B läuft wieder an"
+    },
+    "moment": {
+      "nightfall": "Sonnenuntergang",
+      "sunrise": "Sonnenaufgang",
+      "dayPass": "Bei Tag",
+      "nightPass": "Bei Nacht",
+      "pumpStops": "Pumpe bleibt stehen",
+      "equipmentOff": "Geräte gehen aus",
+      "heatMoved": "Kreislauf A übernimmt",
+      "linesOff": "Leitungen gelöst",
+      "pumpOut": "Alte Pumpe raus",
+      "spareIn": "Ersatzpumpe rein",
+      "flowReturns": "Kreislauf B läuft wieder"
+    }
+  },
+  "controls": {
+    "label": "Steuerung des Modells",
+    "loopB": "Kreislauf B",
+    "loopBOptions": {
+      "running": "Läuft",
+      "stopped": "Steht"
+    },
+    "look": "Ansicht",
+    "lookOptions": {
+      "normal": "Normal",
+      "infrared": "Infrarot"
+    },
+    "framingOptions": {
+      "station": "Ganze Station",
+      "wall": "An der Wand",
+      "box": "Pumpenmodul",
+      "loops": "Beide Kreisläufe",
+      "site": "Einsatzort"
+    },
+    "groups": {
+      "moment": "Zu einem Moment springen",
+      "framing": "Kameraansicht",
+      "look": "Normale Ansicht oder Infrarotansicht"
+    },
+    "views": {
+      "walls": {
+        "name": "Wände",
+        "short": "Wände",
+        "hint": "Wände der Module und Abdeckung der Pumpe zeigen (W)"
+      },
+      "coolant": {
+        "name": "Kühlmittel",
+        "short": "Kühlmittel",
+        "hint": "Wasser und Ammoniak in den Rohren zeigen (C)"
+      },
+      "labels": {
+        "name": "Beschriftungen",
+        "short": "Namen",
+        "hint": "Namen der Teile zeigen (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Reparaturuhr",
+    "light": "Die Sonne",
+    "heatIn": "Anfallende Wärme",
+    "heatOut": "Radiatoren strahlen ab",
+    "radiator": "Radiatoren, Kreislauf B",
+    "equipment": "Abgeschaltet"
+  },
+  "units": {
+    "notYet": "läuft noch nicht",
+    "minutes": "{{value}} min",
+    "hours": "{{value}} h",
+    "day": "Tag {{day}}",
+    "walk": "Tag {{day}}, {{hours}}:{{minutes}} h draußen",
+    "nightIn": "geht in {{value}} min unter",
+    "sunriseIn": "geht in {{value}} min auf",
+    "kilowatts": "etwa {{value}} kW",
+    "possible": "{{value}} kW, theoretisch",
+    "theory": "{{value}} kW, theoretisch",
+    "degrees": "etwa {{value}} °C",
+    "noFlow": "kein warmes Ammoniak",
+    "offNone": "nichts",
+    "offSome": "Experimente, Reserve"
+  },
+  "chapters": {
+    "flask": {
+      "power": "Strom aus den Solarflügeln",
+      "powerValue": "75 bis 90 kW",
+      "cooling": "Kühlung durch Kreislauf A und B",
+      "coolingValue": "ausgelegt auf je 35 kW",
+      "orbit": "Eine Runde um die Erde",
+      "orbitValue": "etwa 90 Minuten",
+      "scale": "Auf dieser Seite laufen zwei Uhren. Die Reparaturuhr drängt etwa zwei Wochen auf gut eine Minute zusammen. Das Licht hat sein eigenes Tempo: Eine Runde um die Erde dauert hier bei Normaltempo 20 Sekunden. Deshalb geht bei jedem unserer Außenbordeinsätze die Sonne nur einmal auf, bei einem echten drei- bis fünfmal. Der Sonnenaufgang selbst und die Erde, die unter der Station vorbeizieht, laufen allerdings langsamer, als es zu diesem Tempo passen würde. Die Nacht zeigen wir heller, als sie ist, und die Sonne steht bei uns immer links von der Station. In Wirklichkeit verschiebt sich ihre Bahn am Himmel von Woche zu Woche."
+    },
+    "wall": {
+      "water": "Wasserkreisläufe im Labor Destiny",
+      "waterValue": "4 °C und 17 °C",
+      "freezes": "Ammoniak gefriert bei",
+      "freezesValue": "−77 °C",
+      "layers": "Schichten im Wärmetauscher",
+      "layersValue": "45, abwechselnd Wasser und Ammoniak",
+      "scale": "Keine Kamera kann durch Wände und Rohre sehen, deshalb sind der Schnitt und die Flüssigkeiten gezeichnet. An den Farben erkennen Sie, welche Seite wärmer ist, aber nicht, wie warm sie ist. Auf der ganzen Station gibt es zehn solche Wärmetauscher, zwei davon zeigen wir. Wie die Rohre und Geräteschränke um sie herum angeordnet sind, können wir nur vermuten."
+    },
+    "box": {
+      "leaves": "Ammoniak verlässt den Kasten mit",
+      "leavesValue": "etwa 3 °C",
+      "radiatorShare": "Zu den Radiatoren fließen",
+      "radiatorShareValue": "etwa 15 bis 20 %",
+      "bypassShare": "Durch den Bypass fließen",
+      "bypassShareValue": "etwa 80 bis 85 %",
+      "speed": "Drehzahl der Pumpe",
+      "speedValue": "etwa 200 Umdrehungen pro Sekunde",
+      "scale": "Wie die Teile im Kasten liegen, haben wir selbst festgelegt. Die Rohre haben wir aufgeschnitten, damit Sie das Ammoniak sehen, und unser Metallbalg bewegt sich stärker als der echte."
+    },
+    "shine": {
+      "temperature": "Mittlere Temperatur der Paneele",
+      "colder": "Kälter",
+      "warmer": "Wärmer",
+      "sent": "Drei Radiatoren strahlen ab",
+      "back": "Von der Erde nehmen sie auf",
+      "net": "Übrig bleiben",
+      "scale": "Die Infrarotansicht ist gezeichnet. Sie zeigt nur Wärme, die aus dem Inneren der Station kommt. Im Bild einer echten Wärmebildkamera wäre auch die Erde hell. Die Werte haben wir selbst berechnet, für perfekte Paneele, die überall gleich warm sind. Echte sind nicht perfekt und müssen deshalb etwas wärmer sein, um genauso viel Wärme abzustrahlen. So warm wie ganz rechts am Regler werden in der echten Anlage nie alle Paneele zugleich."
+    },
+    "down": {
+      "in": "Anfallende Wärme",
+      "out": "Radiatoren strahlen ab",
+      "loopA": "Über Kreislauf A gehen",
+      "scale": "Die 60 kW Wärme, die gleichmäßige Aufteilung auf beide Kreisläufe und die 35 kW für Kreislauf A allein sind unser Beispiel, denn die echten Werte sind nicht veröffentlicht."
+    },
+    "swap": {
+      "module": "Pumpenmodul",
+      "moduleValue": "354 kg, 1,75 m lang",
+      "lines": "Zu lösen und wieder anzuschließen",
+      "linesValue": "vier Leitungen, fünf Kabel",
+      "swap2010": "Der Pumpentausch von 2010",
+      "swap2010Value": "3 Einsätze, 22 h 49 min",
+      "swap2013": "Der Pumpentausch von 2013",
+      "swap2013Value": "2 Einsätze, 12 h 58 min",
+      "scale": "Diese Reparatur haben wir aus echten Reparaturen zusammengesetzt. Der Kreislauf und die Seite der Gitterstruktur sind dieselben wie beim Ausfall vom Dezember 2026. Der Zeitplan richtet sich nach 2013: Damals fand der erste Außenbordeinsatz zehn Tage nach dem Ausfall statt und der zweite drei Tage später. 2010 und 2013 war beide Male Kreislauf A betroffen, und beim zweiten Mal war die Pumpe selbst in Ordnung: Im Modul klemmte ein Ventil. Wo genau die Module sitzen und bereitliegen, in welcher Reihenfolge die Schritte ablaufen, wer was tut und wie lange es dauert, haben wir selbst festgelegt. Die beiden Crewmitglieder im Modell stellen keine bestimmten Personen dar."
+    }
+  },
+  "parts": {
+    "truss": "Gitterstruktur",
+    "modules": "Bewohnte Module",
+    "solarWings": "Solarflügel",
+    "rollOutArrays": "Neuere Solarpaneele",
+    "smallRadiators": "Kleine Radiatoren",
+    "radiatorsA": "Radiatoren, Kreislauf A",
+    "radiatorsB": "Radiatoren, Kreislauf B",
+    "joint": "Drehgelenk",
+    "loopA": "Kreislauf A, Ammoniak",
+    "loopB": "Kreislauf B, Ammoniak",
+    "rack": "Geräteschrank",
+    "coldPlate": "Kühlplatte",
+    "waterLoop": "Wasserkreislauf",
+    "exchangerA": "Wärmetauscher, Kreislauf A",
+    "exchangerB": "Wärmetauscher, Kreislauf B",
+    "pumpModule": "Pumpenmodul",
+    "pump": "Pumpe",
+    "tank": "Ausdehnungsgefäß",
+    "valve": "Mischventil",
+    "bypass": "Bypass",
+    "fluidLines": "Vier Ammoniakleitungen",
+    "jumperBox": "Überbrückungsbox",
+    "sparePump": "Ersatzpumpe",
+    "arm": "Roboterarm",
+    "walkers": "Crew im Außeneinsatz"
+  },
+  "sections": {
+    "flask": {
+      "title": "Eine Thermoskanne in der Sonne",
+      "p1": "Die Raumstation zieht in der prallen Sonne über die Erde hinweg, und ringsum ist nichts als kaltes, schwarzes All. Man könnte meinen, die Crew müsse vor allem zusehen, dass sie nicht friert. Doch es ist genau umgekehrt: Ohne Kühlung würden die Geräte an Bord überhitzen. Wie kann in solcher Kälte überhaupt etwas überhitzen?",
+      "p2": "Auf der Erde sorgt die Luft für Kühlung. An einer heißen Tasse Tee wird sie warm und steigt auf, und kühlere Luft rückt nach. Hier draußen gibt es keine Luft, die das übernehmen könnte. Stellen Sie sich denselben Tee nun in einer Thermoskanne vor. Er bleibt stundenlang heiß, denn der Spalt zwischen den beiden Wänden der Kanne ist fast leer, und nichts darin kann die Wärme forttragen. In so einer Leere hängt auch die Station, bloß in einer viel größeren.",
+      "p3": "Und ständig kommt neue Wärme dazu. Die acht großen <strong>Solarflügel</strong> liefern 75 bis 90 Kilowatt (kW) Strom, ungefähr so viel, wie 40 Heizlüfter brauchen. Fast alles davon wird zu Wärme, und zwar genau dort, wo der Strom verbraucht wird: in Laptops, Lampen, Lüftern und Pumpen. Die sieben Menschen an Bord steuern noch etwa ein Kilowatt bei, einfach weil sie leben.",
+      "p4": "Damit bleibt nur ein Weg nach draußen: Licht. Alles, was warm ist, sendet Licht aus. Bei Alltagstemperaturen ist es infrarot und damit für unsere Augen unsichtbar. Um genug davon auszusenden, braucht die Station große Flächen. Suchen Sie die langen weißen Paneele hinter der <strong>Gitterstruktur</strong>, dem Träger, an dem die Solarflügel sitzen. Das sind die <strong>Radiatoren</strong>.",
+      "p5": "Die drei rechts gehören zu Kreislauf A, die drei links zu Kreislauf B. So ein Kreislauf ist ein geschlossener Ring aus Rohren, in dem eine Pumpe eine Flüssigkeit in Bewegung hält. Jeder der beiden hat seine eigene. Zwei Teile der Station kommen ohne die beiden Kreisläufe aus: Die Solarstromanlage hat vier kleinere weiße Radiatoren, und die russischen Module am hinteren Ende haben ihre eigene Kühlung.",
+      "p6": "Das Licht bleibt hier draußen nie lange gleich. Die Station umrundet die Erde in etwa 90 Minuten und erlebt so jeden Tag 16 Sonnenaufgänge und 16 Sonnenuntergänge. Drücken Sie auf „Sonnenuntergang“ und warten Sie, bis es dunkel ist. Drücken Sie dann auf „Sonnenaufgang“ und sehen Sie zu, wie das Licht die Gitterstruktur entlangwandert.",
+      "p7": "Noch laufen beide Kreisläufe. Bald aber wird die Pumpe von Kreislauf B stehen bleiben, und dann muss jemand hinaus und sie austauschen. Warum das so wichtig ist, verstehen Sie am besten, wenn Sie der Wärme auf ihrem Weg nach draußen folgen. Wie kommt sie von einem Laptop zu einem Paneel im All?"
+    },
+    "wall": {
+      "title": "Innen Wasser, außen Ammoniak",
+      "p1": "Sie sind jetzt am hinteren Ende von Harmony, einem bewohnten Modul weit vorn an der Station, und seine Wand ist aufgeschnitten. Fangen wir mit einem Laptop an. Seine Wärme geht in die Luft, doch in der Schwerelosigkeit steigt warme Luft nicht auf. Sie würde einfach stehen bleiben, also müssen Lüfter sie zu einem Kühler mit kaltem Wasser blasen. Was größer ist, steckt in einem <strong>Geräteschrank</strong> und ist dort auf einer <strong>Kühlplatte</strong> befestigt, einer Metallplatte, durch die Wasser fließt.",
+      "p2": "In beiden Fällen landet die Wärme im Wasser, und ein <strong>Wasserkreislauf</strong> bringt sie zur Wand. Davon gibt es zwei Arten: einen kalten für den Luftkühler und einen nicht ganz so kalten für die meisten Geräte. Wasser ist für beide eine gute Wahl, denn für die Crew ist es ungefährlich.",
+      "p3": "Aber warum pumpt man das Wasser nicht gleich weiter zu den Radiatoren? Weil die Flüssigkeit von dort mit etwa −40 °C zurückkommen kann, und bei dieser Kälte würde Wasser in den Rohren gefrieren. Für den Weg draußen braucht es Ammoniak, das bis −77 °C flüssig bleibt. Auch Ammoniak hat einen Nachteil: Es ist giftig. Nach unserer eigenen Rechnung genügt ein großes Glas davon: Verteilt es sich als Gas in der ganzen Station, wird das Atmen gefährlich.",
+      "p4": "Deshalb bleibt das Wasser bei der Crew und das Ammoniak draußen, und nur die Wärme wechselt vom einen ins andere. Das geschieht im <strong>Wärmetauscher</strong>, einem Kasten von der Größe eines Koffers, der außen an der Wand sitzt. Das Wasser macht dafür einen kurzen Abstecher durch die Wand nach draußen. In dem Kasten liegen 45 dünne Schichten: eine mit Wasser, eine mit Ammoniak, dann wieder eine mit Wasser und so weiter. Die beiden Flüssigkeiten strömen in entgegengesetzter Richtung aneinander vorbei. Durch das Metall dazwischen geht die Wärme hindurch, die Flüssigkeiten selbst aber mischen sich nie. Das Wasser kommt kalt wieder herein, und das Ammoniak nimmt die Wärme mit hinauf zur Gitterstruktur.",
+      "p5": "Der Kasten sitzt aus Sicherheitsgründen draußen. Trotzdem könnte eine seiner dünnen Schichten reißen. Weil das Ammoniak unter viel höherem Druck steht als das Wasser, würde es dann in den Wasserkreislauf eindringen und könnte so bis in die Kabine gelangen. Dann gilt: Masken auf, hinüber in die russischen Module, wo es kein Ammoniak gibt, und Luke zu. Im Januar 2015 schickte ein Alarm die Crew für den größten Teil des Tages dorthin. Ein Leck gab es nicht: Ein Computer hatte ein falsches Signal gesendet.",
+      "p6": "Jetzt steckt die Wärme im Ammoniak, und das muss den ganzen Weg bis zu den Radiatoren und wieder zurück. Was hält es in Bewegung?"
+    },
+    "box": {
+      "title": "Der Kasten, der alles in Bewegung hält",
+      "p1": "Das schafft ein einziger Kasten, das Pumpenmodul. Kreislauf B hat sein eigenes. Es sitzt am linken Arm der Gitterstruktur, auf der Seite, die nach vorn zeigt, und ist mit 1,75 m etwa so lang, wie ein Mensch groß ist. Die Abdeckung haben wir für Sie abgenommen. In jeder Sekunde strömt hier mehr als ein Liter Ammoniak hindurch. Anders als das Kältemittel im Kühlschrank verdampft es dabei nicht, sondern bleibt auf der ganzen Runde flüssig.",
+      "p2": "Angetrieben wird das Ammoniak von der <strong>Pumpe</strong>. Sie dreht sich etwa 200-mal pro Sekunde, deshalb zeigen wir sie stark verlangsamt. Bei vielen Pumpen führt die Welle durch eine Dichtung nach außen, und eine Dichtung kann verschleißen und undicht werden. Diese hier kommt ohne aus: Der ganze Motor läuft mitten im Ammoniak. Es kühlt ihn und ist zugleich das Einzige, was ihn schmiert.",
+      "p3": "Das <strong>Ausdehnungsgefäß</strong> schafft Platz. Wenn Ammoniak wärmer wird, dehnt es sich aus, zwischen der kältesten und der wärmsten Stelle des Kreislaufs um etwa ein Zehntel. In geschlossenen, randvollen Rohren könnte es nirgendwohin ausweichen. Deshalb steckt in dem Gefäß ein Metallbalg, gefaltet wie eine Ziehharmonika, mit Ammoniak auf der einen Seite und Stickstoffgas auf der anderen. Dehnt sich das Ammoniak aus, gibt das Gas nach. Zieht es sich zusammen, drückt das Gas zurück.",
+      "p4": "Die heikelste Aufgabe hat das <strong>Mischventil</strong>. Das Ammoniak von den Radiatoren kann bis zu −40 °C kalt sein. Käme es so kalt in die Wärmetauscher, würde dort das Wasser gefrieren, und Eis kann die dünnen Schichten sprengen. Also gibt das Ventil warmes Ammoniak dazu, das nicht bei den Radiatoren war, sondern durch den <strong>Bypass</strong> gekommen ist. Das funktioniert wie bei der Mischbatterie am Waschbecken. Was den Kasten verlässt, hat etwa 3 °C.",
+      "p5": "Überraschend ist das Mischungsverhältnis. Selbst bei voller Last fließen nach unserer eigenen Rechnung in jeder Runde nur etwa 15 bis 20 % des Ammoniaks hinaus zu den Radiatoren. Der Rest nimmt den Bypass und geht gleich auf die nächste Runde. Der kleine Teil, der hinausfließt, muss also die ganze Wärme zu den Paneelen bringen und dort abgeben. Wie geht das, wenn um die Paneele herum keine Luft ist?"
+    },
+    "shine": {
+      "title": "Aus Wärme wird Licht",
+      "p1": "Wie kann ein Paneel abkühlen, wenn es mit nichts in Berührung kommt? Es strahlt. Alles sendet Licht aus, und je wärmer es ist, desto mehr. Bei −40 °C ist dieses Licht infrarot, also für niemanden zu sehen. Deshalb haben wir es in dieser Ansicht für Sie eingezeichnet: Wo am meisten Wärme hinausgeht, ist es gelb, wo kaum etwas hinausgeht, dunkelviolett. Drücken Sie auf „Normal“, und die Paneele sind wieder einfach weiß.",
+      "p2": "Jeder Radiator ist 23 m lang. In seinem Inneren fließt Ammoniak durch dünne Röhrchen und wärmt die Paneele, und diese strahlen nach beiden Seiten ab. Zählt man bei drei Radiatoren beide Seiten zusammen, kommt man auf fast zwei Tennisplätze. Auch die weiße Farbe hilft: Sie nimmt nur etwa 15 % des Sonnenlichts auf, lässt aber das Infrarotlicht sehr gut hinaus.",
+      "try": "Jetzt sind Sie dran: Erwärmen Sie die Paneele von −40 auf 0 °C. Die drei Radiatoren strahlen dann fast doppelt so viel ab. Aber auch die Erde scheint auf die Paneele, mit ihrem eigenen Infrarotlicht und mit dem Sonnenlicht, das sie zurückwirft, bei jeder Einstellung ungefähr gleich stark. Achten Sie deshalb auf das, was übrig bleibt. Das ist die Wärme, die die Radiatoren wirklich loswerden, und sie wächst ungefähr auf das Dreifache.",
+      "p3": "Die Sache hat einen Haken: Auch die Sonne selbst wärmt die Paneele. Würden die drei Radiatoren ihr die volle Fläche zuwenden, nähmen sie nach unserer eigenen Rechnung trotz der weißen Farbe fast 50 kW auf. Das ist mehr als die 35 kW, die sie loswerden sollen. Bei Tag können sie deshalb ihre schmale Kante zur Sonne drehen. Nachts, im Schatten der Erde, droht das Gegenteil: Das Ammoniak könnte gefrieren. Dann wenden sie der Erde eine Fläche zu, um warm zu bleiben.",
+      "p4": "Ein <strong>Drehgelenk</strong> an der Gitterstruktur schwenkt alle drei gemeinsam. Das Ammoniak fließt in Schläuchen hindurch, deshalb kann sich das Gelenk nicht endlos im Kreis drehen. Irgendwann muss es wieder zurück. Bei uns drehen sich die Radiatoren die ganze Zeit, damit Sie es sehen können: Drücken Sie auf „Bei Tag“ und dann auf „Bei Nacht“. An der echten Station stehen sie meistens still, in einem festen Winkel, denn das Drehen nutzt das Gelenk ab. Nach dem Licht richten sie sich vor allem dann, wenn es auf jedes bisschen Kühlung ankommt.",
+      "p5": "Und wann kommt es auf jedes bisschen an? Wenn einer der beiden Kreisläufe ausfällt."
+    },
+    "down": {
+      "title": "Nur noch ein Kreislauf",
+      "p1": "Die Pumpe von Kreislauf B bleibt stehen, und die Reparaturuhr läuft los. Schauen Sie auf die linke Seite. Das Ammoniak bewegt sich nicht mehr, und die Radiatoren werden in dieser Ansicht dunkel, weil keine Wärme mehr bei ihnen ankommt. Die Crew ist in Sicherheit. Aber in der Station entsteht genauso viel Wärme wie vorher, und von den zwei großen Wegen nach draußen ist nur noch einer übrig. Was nun?",
+      "p2": "Könnte die Pumpe von Kreislauf A das Ammoniak von Kreislauf B nicht einfach mitpumpen? Nein, draußen lassen sich die beiden Kreisläufe nicht verbinden, und eine zweite Pumpe hat keiner von ihnen. Zuerst muss also weniger Wärme entstehen. Die Teams am Boden schalten ab, was warten kann, vor allem Experimente und Reservegeräte. Die Lebenserhaltung läuft weiter, ebenso die Gefrierschränke mit den Proben. In den aufgeschnittenen Modulen sehen Sie, wie ein Geräteschrank nach dem anderen dunkel wird.",
+      "p3": "Im zweiten Schritt wird Wärme auf den Kreislauf umgeleitet, der noch läuft. Nach einem Ausfall im Jahr 2013 ließ sich die Wärme aus dem Labor Destiny, dem Modul Tranquility und der Luftschleuse komplett über einen einzigen Kreislauf abführen. Harmony lässt sich nicht so umschalten, deshalb muss dort mehr ausgeschaltet bleiben. Drücken Sie auf „Kreislauf A übernimmt“ und dann auf „An der Wand“, um es aus der Nähe zu sehen: Der offene Geräteschrank ist dunkel, und im Wärmetauscher von Kreislauf B steht das Ammoniak still. Im Dezember 2026 hat die Crew außerdem umgesteckt, was die NASA „jumper cables“ nennt, also Überbrückungskabel, damit mehr Wärme über Kreislauf A abfließt. Was sie verbinden, hat die NASA nicht gesagt.",
+      "p4": "Kreislauf A transportiert jetzt etwa 35 kW, und genau darauf ist er ausgelegt. Jedes bisschen zählt, deshalb richten sich seine Radiatoren nun nach dem Licht. 2010 ging das auf der Station 17 Tage lang so. Das funktioniert zwar, aber ohne jede Absicherung. Wäre auch noch die andere Pumpe ausgefallen, hätte die Station fast ihre gesamte Kühlung verloren. Nur der russische Teil hat seine eigene. Die Crew hätte dann vielleicht von Bord gehen müssen.",
+      "p5": "Die defekte Pumpe muss also ausgetauscht werden, und sie sitzt draußen. Wer geht da hinaus, und wie läuft das ab?"
+    },
+    "swap": {
+      "title": "Der Pumpentausch",
+      "p1": "Um diesen Kasten zu tauschen, braucht es drei Leute. Zwei sind draußen. Eines der beiden Crewmitglieder, das mit den roten Streifen am Anzug, steht vorn auf dem <strong>Roboterarm</strong> und hält das <strong>Pumpenmodul</strong>. Das andere ist mit einer Leine an der Gitterstruktur gesichert. Die dritte Person sehen Sie nicht, denn sie steuert den Arm vom Inneren der Station aus.",
+      "p2": "Auf der Erde bringt das Modul 354 kg auf die Waage. Hier oben wiegt es nichts, aber seine Masse hat es behalten. Stellen Sie es sich auf spiegelglattem Eis vor: Es ist schwer in Bewegung zu bringen und genauso schwer wieder anzuhalten. Drückt man eine Sekunde lang mit der Kraft dagegen, die man zum Halten einer 5 kg schweren Tasche braucht, gleitet es mit 14 cm pro Sekunde davon. Langsamer wird es erst, wenn es jemand bremst.",
+      "p3": "Bevor das Modul herausgezogen werden kann, müssen fünf Kabel und die <strong>vier Ammoniakleitungen</strong> gelöst werden. Zwei der losen Leitungen werden dann an eine <strong>Überbrückungsbox</strong> angeschlossen. Wozu? Das Ammoniak, das noch in den Rohren steckt, dehnt sich in der Sonne weiterhin aus und zieht sich im Schatten zusammen, immer wieder. Die Überbrückungsbox hält ihm den Weg zu den großen Ammoniaktanks offen, die an anderer Stelle der Gitterstruktur sitzen. So kann es dorthin ausweichen.",
+      "p4": "So eine Leitung kann ganz schön Ärger machen. 2010 klemmte eine Kupplung, und dann wurde sie auch noch undicht. Das austretende Ammoniak gefror sofort und flog davon, „wie winzig kleine Schneeflocken“, erzählte Doug Wheelock, der damals draußen war. Die Leitung stand unter höherem Druck als ein Feuerwehrschlauch. Die Teams am Boden senkten den Druck, und vier Tage später ließ sich die Kupplung gleich beim ersten Versuch lösen. Gefrorenes Ammoniak bleibt aber auch an den Raumanzügen haften, und drinnen würde es zu Gas. Deshalb geht niemand wieder hinein, bevor alles weg ist.",
+      "p5": "Danach wird alles wieder zusammengebaut. Das Ersatzmodul gleitet hinein, und Schrauben, Kabel und Leitungen kommen wieder dran. Der Druck wird schrittweise erhöht, und die neue Pumpe läuft an. Drücken Sie auf „Kreislauf B läuft wieder“, dann auf „Ganze Station“, und stellen Sie die Ansicht auf „Infrarot“: Die Radiatoren links strahlen wieder. Nun steht der Wärme eines Laptops auch dieser Weg nach draußen offen: von der Luft ins Wasser, vom Wasser ins Ammoniak und als Licht hinaus ins Dunkel."
+    }
+  },
+  "news": {
+    "title": "Dezember 2026",
+    "text": "Am 21. Dezember 2026 hat sich Kreislauf B der echten Station abgeschaltet, und seine Pumpe ließ sich nicht wieder starten. Laut NASA ist die Crew in Sicherheit, und Kreislauf A arbeitet normal. Für den 24. und den 26. Dezember sind zwei Außenbordeinsätze geplant, bei denen das Pumpenmodul ausgebaut und ein Ersatzmodul eingebaut werden soll. Am 29. Dezember könnte ein dritter folgen.",
+    "updated": "Stand: 24. Dezember 2026, vor dem ersten Außenbordeinsatz."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "space-station",
+  "tags": ["space", "physics", "energy"],
+  "topic": "space station cooling",
+  "cover": "cover.webp",
+  "entry": "src/index.ts",
+  "chapters": "chapters.html",
+  "locales": ["en", "zh", "es", "uk", "pt", "fr", "de", "ja"],
+  "social": {
+    "image": "social/og-image.png",
+    "alt": "The International Space Station in sunlight above the blue Earth, with six long white radiators and dark solar wings on both sides, beside the title Why the space station can overheat in the cold of space"
+  }
+}
