@@ -16,7 +16,8 @@ import { CYCLE_UNITS, MOMENTS, MOMENT_STILLS, STILLS, phaseAt } from '../model/p
 import { prefersReducedMotion } from '../reducedMotion';
 import { BASE_TIMELINE } from '../timeline';
 import { viewOf } from './derived';
-import { finaleStart, runFinale } from './finale';
+import { finaleStart, finaleStop, runFinale } from './finale';
+import type { Interrupted } from './finale';
 import { PRESETS } from './presets';
 import type { Preset } from './presets';
 
@@ -25,6 +26,7 @@ export interface FireworkFields extends ShowChoices {
   view: ViewOptions;
   preset: PresetId;
   finale: number | null;
+  interrupted: Interrupted | null;
 }
 
 export interface FireworkOwnActions {
@@ -89,6 +91,11 @@ function shellChange(view: Partial<ViewOptions>, state: FireworkStoreState): Cha
   return inPicture ? change : { ...change, ...restAt(STILLS.box, state) };
 }
 
+function fireFinale(state: FireworkStoreState): Change {
+  const start = finaleStart(state);
+  return { ...restAt(start.phase, state), ...start };
+}
+
 function playChapterAfterEnd(store: FireworkStore, cycle: number): FireworkStore {
   store.subscribe((state, previous) => {
     const ended = !previous.playing && previous.phase >= cycle;
@@ -135,10 +142,8 @@ export function createFireworkStore(
       extend: (set, get) => ({
         ...setup,
         finale: null,
-        toggleFinale: () => {
-          const { phase, finale } = finaleStart(get());
-          set(get().finale === null ? { ...restAt(phase, get()), finale } : { finale: null });
-        },
+        interrupted: null,
+        toggleFinale: () => set(get().finale === null ? fireFinale(get()) : finaleStop(get())),
         setFuse: (seconds) =>
           set({
             fuse: clamp(seconds, FUSE.min, FUSE.max),

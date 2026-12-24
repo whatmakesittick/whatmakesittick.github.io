@@ -2,10 +2,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FINALE } from '../model/finale';
 import { CYCLE_UNITS, MOMENTS, STILLS } from '../model/phases';
 import { viewOf } from './derived';
-import type { FireworkStoreState } from './store';
+import type { FireworkStore, FireworkStoreState } from './store';
 import { createFireworkStore } from './store';
 
 const FRAME_S = 0.05;
+const PAUSED_AT = 24.5;
 
 function inTheFinale() {
   const store = createFireworkStore();
@@ -13,6 +14,20 @@ function inTheFinale() {
   store.getState().toggleFinale();
   store.getState().tick(1);
   return store;
+}
+
+function afterAPause() {
+  const store = createFireworkStore();
+  store.getState().applyPreset('pattern');
+  store.getState().setPhase(PAUSED_AT);
+  store.getState().pause();
+  store.getState().toggleFinale();
+  store.getState().tick(1);
+  return store;
+}
+
+function playOut(store: FireworkStore): void {
+  for (let at = 0; at < FINALE.seconds; at += FRAME_S) store.getState().tick(FRAME_S);
 }
 
 const WAYS_OUT: Readonly<Record<string, (state: FireworkStoreState) => void>> = {
@@ -42,7 +57,7 @@ describe('the finale in the store', () => {
     expect(store.getState().finale).toBeCloseTo(1);
     expect(store.getState()).toMatchObject({ playing: false, phase: CYCLE_UNITS });
     expect(viewOf(store.getState())).toBe('finale');
-    for (let at = 1; at < FINALE.seconds + FRAME_S; at += FRAME_S) store.getState().tick(FRAME_S);
+    playOut(store);
     expect(store.getState()).toMatchObject({ finale: null, playing: false, phase: CYCLE_UNITS });
     expect(viewOf(store.getState())).toBe('pair');
   });
@@ -60,6 +75,50 @@ describe('the finale in the store', () => {
     expect(store.getState().finale).toBeNull();
     expect(viewOf(store.getState())).not.toBe('finale');
   });
+
+  it('flies with air and faces the reader, and leaves both choices so', () => {
+    [playOut, (store: FireworkStore) => store.getState().toggleFinale()].forEach((leave) => {
+      const store = createFireworkStore();
+      store.getState().applyPreset('pattern');
+      store.getState().setAir('off');
+      store.getState().setAngle('side');
+      store.getState().toggleFinale();
+      expect(store.getState()).toMatchObject({ air: 'on', angle: 'front', packing: 'heart' });
+      leave(store);
+      expect(store.getState()).toMatchObject({ finale: null, air: 'on', angle: 'front' });
+    });
+  });
+
+  it('gives a running show back where the button interrupted it', () => {
+    const store = createFireworkStore();
+    store.getState().applyPreset('pattern');
+    store.getState().tick(1);
+    const { phase } = store.getState();
+    store.getState().toggleFinale();
+    store.getState().tick(1);
+    store.getState().toggleFinale();
+    expect(store.getState()).toMatchObject({ finale: null, playing: true, phase });
+  });
+
+  it('gives a paused reader the paused moment back', () => {
+    [playOut, (store: FireworkStore) => store.getState().toggleFinale()].forEach((leave) => {
+      const store = afterAPause();
+      leave(store);
+      expect(store.getState()).toMatchObject({ finale: null, playing: false, phase: PAUSED_AT });
+      store.getState().applyPreset('star');
+      expect(store.getState()).toMatchObject({ playing: false, phase: STILLS.star });
+    });
+  });
+
+  it.each(['chapter', 'fuse', 'moment', 'cut', 'labels'])(
+    'keeps the pause of a reader who leaves with the %s',
+    (way) => {
+      const store = afterAPause();
+      WAYS_OUT[way](store.getState());
+      store.getState().applyPreset('star');
+      expect(store.getState()).toMatchObject({ playing: false, phase: STILLS.star });
+    },
+  );
 
   it('plays the burst of a pattern chosen in the middle of it', () => {
     const store = inTheFinale();

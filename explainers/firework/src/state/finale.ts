@@ -1,31 +1,51 @@
+import type { PlaybackState } from '@core/explainer';
 import { FINALE } from '../model/finale';
 import { CYCLE_UNITS, STILLS } from '../model/phases';
 import { prefersReducedMotion } from '../reducedMotion';
 import { PRESETS } from './presets';
 import type { FireworkStore, FireworkStoreState } from './store';
 
-type Start = Pick<FireworkStoreState, 'phase' | 'finale'>;
+export type Interrupted = Pick<PlaybackState, 'phase' | 'playing' | 'pausedByPreset'>;
 
-export function finaleStart({ preset }: Pick<FireworkStoreState, 'preset'>): Start {
-  return prefersReducedMotion()
+type Start = Pick<FireworkStoreState, 'phase' | 'finale' | 'interrupted' | 'air' | 'angle'>;
+type Stop = Partial<Interrupted> & Pick<FireworkStoreState, 'finale'>;
+
+export function finaleStart(state: FireworkStoreState): Start {
+  const { preset, phase, playing, pausedByPreset } = state;
+  const interrupted = { phase, playing, pausedByPreset };
+  const clock = prefersReducedMotion()
     ? { phase: STILLS[preset], finale: FINALE.still }
     : { phase: CYCLE_UNITS, finale: 0 };
+  return { ...clock, interrupted, air: 'on', angle: 'front' };
 }
 
-function nextClock(state: FireworkStoreState, finale: number, deltaSeconds: number): number | null {
-  if (prefersReducedMotion()) return finale;
-  const next = finale + (deltaSeconds * state.speed) / PRESETS[state.preset].speed;
-  return next < FINALE.seconds ? next : null;
+export function finaleStop({ interrupted }: Pick<FireworkStoreState, 'interrupted'>): Stop {
+  return { ...interrupted, finale: null };
 }
+
+function finaleEnd(state: FireworkStoreState): Stop {
+  return state.pausedByPreset ? { finale: null } : finaleStop(state);
+}
+
+function nextClock(state: FireworkStoreState, finale: number, deltaSeconds: number): number {
+  if (prefersReducedMotion()) return finale;
+  return finale + (deltaSeconds * state.speed) / PRESETS[state.preset].speed;
+}
+
+type Leave = (state: FireworkStoreState) => Stop;
 
 export function runFinale(store: FireworkStore): FireworkStore {
   const state = store.getState();
-  const leaving =
+  const after =
+    (leave: Leave) =>
     <Values extends unknown[]>(run: (...values: Values) => void) =>
     (...values: Values) => {
-      if (store.getState().finale !== null) store.setState({ finale: null });
+      const now = store.getState();
+      if (now.finale !== null) store.setState(leave(now));
       run(...values);
     };
+  const leaving = after(() => ({ finale: null }));
+  const returning = after(finaleStop);
   store.setState({
     tick: (deltaSeconds) => {
       const now = store.getState();
@@ -34,7 +54,8 @@ export function runFinale(store: FireworkStore): FireworkStore {
         return;
       }
       const finale = nextClock(now, now.finale, deltaSeconds);
-      if (finale !== now.finale) store.setState({ finale });
+      if (finale >= FINALE.seconds) store.setState(finaleEnd(now));
+      else if (finale !== now.finale) store.setState({ finale });
     },
     play: leaving(state.play),
     pause: leaving(state.pause),
@@ -42,13 +63,13 @@ export function runFinale(store: FireworkStore): FireworkStore {
     setPhase: leaving(state.setPhase),
     step: leaving(state.step),
     jumpToPhase: leaving(state.jumpToPhase),
-    applyPreset: leaving(state.applyPreset),
-    setView: leaving(state.setView),
-    toggleView: leaving(state.toggleView),
-    setFuse: leaving(state.setFuse),
-    showMoment: leaving(state.showMoment),
-    showInside: leaving(state.showInside),
-    showTint: leaving(state.showTint),
+    applyPreset: returning(state.applyPreset),
+    setView: returning(state.setView),
+    toggleView: returning(state.toggleView),
+    setFuse: returning(state.setFuse),
+    showMoment: returning(state.showMoment),
+    showInside: returning(state.showInside),
+    showTint: returning(state.showTint),
   });
   return store;
 }
