@@ -226,6 +226,7 @@
 /* Masthead */
 
 .masthead-row {
+  container: masthead-row / inline-size;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -286,11 +287,11 @@
   color: var(--text);
 }
 
-.source-link {
+.masthead-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 10px;
+  padding: 6px 8px;
   border: 1px solid var(--line);
   border-radius: var(--radius-small);
   color: var(--muted);
@@ -302,11 +303,31 @@
     background-color 160ms ease;
 }
 
-.source-link:hover,
-.source-link:focus-visible {
+.masthead-link:hover,
+.masthead-link:focus-visible {
   border-color: var(--line-strong);
   background-color: var(--wash);
   color: var(--text);
+}
+
+.masthead-link-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.masthead-link-label {
+  display: none;
+}
+
+@container masthead-row (min-width: 38rem) {
+  .masthead-link {
+    padding-inline: 10px;
+  }
+
+  .masthead-link-label {
+    display: inline;
+  }
 }
 
 .theme-toggle {
