@@ -5,7 +5,7 @@ import type { CameraDistance } from '@core/scene/camera';
 import type { CustomView, Direction } from '@core/scene/cameraViews';
 import { frameBox } from '@core/scene/frameBox';
 import type { CameraPose } from '@core/scene/frameBox';
-import type { FramingSlopes } from '@core/scene/lens';
+import type { FramingSlopes, ViewportSize } from '@core/scene/lens';
 import { CAMERA_VIEW_IDS } from '../ids';
 import type { AreaShape, CameraView, RegionId } from '../ids';
 import { JETTY, WATER } from '../model/geometry';
@@ -23,6 +23,7 @@ type Shots = Readonly<Record<CameraView, Shot>>;
 
 export const MAX_POLAR_ANGLE = 0.62 * Math.PI;
 
+const LEAST_HEIGHT_UNDER_GAUGE_PX = 710;
 const CLEARANCE = 1;
 const CLEARANCE_SHARE = 0.05;
 
@@ -94,6 +95,11 @@ export function cameraViews(region: RegionSource): Record<CameraView, CustomView
       },
     ]),
   ) as Record<CameraView, CustomView>;
+}
+
+export function finaleShare({ width, height, safe }: ViewportSize): number {
+  const goesUnderGauge = height - safe.bottom >= LEAST_HEIGHT_UNDER_GAUGE_PX;
+  return goesUnderGauge ? 1 - safe.right / Math.max(width - safe.left, 1) : 1;
 }
 
 export function polarLimit(targetHeight: number, distance: number): number {

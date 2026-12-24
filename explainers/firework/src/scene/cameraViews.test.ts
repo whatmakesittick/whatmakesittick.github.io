@@ -12,7 +12,7 @@ import { starList } from '../model/packing';
 import { finaleRegion, regionSpec } from '../model/regions';
 import { areaShape } from '../model/shots';
 import { starPosition } from '../model/starMotion';
-import { MAX_POLAR_ANGLE, cameraViews, polarLimit, viewPose } from './cameraViews';
+import { MAX_POLAR_ANGLE, cameraViews, finaleShare, polarLimit, viewPose } from './cameraViews';
 
 const FOV = 45;
 const SLOPE = Math.tan((FOV * Math.PI) / 360);
@@ -126,6 +126,7 @@ describe.each(AREA_SHAPE_IDS)('firework camera views in a %s area', (shape) => {
 describe('the camera of the finale', () => {
   const STAGES = {
     desktop: { width: 834, height: 900, right: 210, bottom: 175, gaugeEndsAt: 268 },
+    laptop: { width: 740, height: 720, right: 210, bottom: 215, gaugeEndsAt: 268 },
     phone: { width: 390, height: 420, right: 0, bottom: 95, gaugeEndsAt: 0 },
   } as const;
 
@@ -135,7 +136,10 @@ describe('the camera of the finale', () => {
       vertical: (SLOPE * free.height) / stage.height,
       horizontal: (SLOPE * free.width) / stage.height,
     };
-    const region = finaleRegion(free.width / stage.width);
+    const { width, height, right, bottom } = stage;
+    const region = finaleRegion(
+      finaleShare({ width, height, safe: { top: 0, right, bottom, left: 0 } }),
+    );
     const pose = viewPose('finale', () => regionFromSpec(region), slopes);
     const camera = new PerspectiveCamera(FOV, 1, 0.1, 7000);
     camera.position.copy(pose.position);

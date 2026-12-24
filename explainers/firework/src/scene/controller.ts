@@ -12,7 +12,7 @@ import { finaleRegion, regionSpec } from '../model/regions';
 import { areaShape } from '../model/shots';
 import { createAssembly } from './assembly';
 import type { Assembly } from './assembly';
-import { MAX_POLAR_ANGLE, cameraViews, polarLimit } from './cameraViews';
+import { MAX_POLAR_ANGLE, cameraViews, finaleShare, polarLimit } from './cameraViews';
 import { Curtain } from './curtain';
 import { FlashGate } from './flashGate';
 import type { ShownPicture } from './presentLabels';
@@ -165,8 +165,8 @@ export class FireworkController {
     this.movedByReader = false;
   }
 
-  private fitAgain({ width, safe }: ViewportSize): void {
-    this.shareLeftOfGauge = 1 - safe.right / Math.max(width - safe.left, 1);
+  private fitAgain(size: ViewportSize): void {
+    this.shareLeftOfGauge = finaleShare(size);
     const shape = areaShape(this.dependencies.rig.framing());
     const reshaped = shape !== this.shape;
     this.shape = shape;
