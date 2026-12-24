@@ -1,4 +1,5 @@
 import {
+  Group,
   HalfFloatType,
   LinearMipmapLinearFilter,
   Matrix4,
@@ -59,6 +60,14 @@ export function pictureAngle(radius: number, away: number): number {
   return toDegrees(2 * Math.asin(Math.min(reach / Math.max(away, NEAR_M), WIDEST_SINE)));
 }
 
+function hasStars(subject: Object3D): boolean {
+  let found = false;
+  subject.traverseVisible((object) => {
+    found ||= !(object instanceof Group);
+  });
+  return found;
+}
+
 export function createPicture(
   { tracker }: PartContext,
   frame: PictureFrame,
@@ -74,10 +83,14 @@ export function createPicture(
   );
   const lens = new PerspectiveCamera(1, 1, NEAR_M, FAR_M);
   const uPlace = { value: new Matrix4() };
+  let blank = false;
   return {
     uniforms: { uPicture: { value: target.texture }, uPlace },
     take(renderer, eye) {
       const { uMiddle, uReach, subject, detail } = frame;
+      const wasBlank = blank;
+      blank = !hasStars(subject);
+      if (blank && wasBlank) return;
       target.setSize(size * detail, size * detail);
       lens.position.copy(eye);
       lens.lookAt(uMiddle.value);
