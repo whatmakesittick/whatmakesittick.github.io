@@ -121,7 +121,7 @@
     "millimetres": "{{value}} mm Durchmesser",
     "speedUp": "{{value}} km/h aufwärts",
     "speedDown": "{{value}} km/h abwärts",
-    "speedStar": "Sterne mit {{value}} km/h",
+    "speedStar": "{{value}} km/h je Stern",
     "speedFastest": "bis zu {{value}} km/h",
     "still": "0 km/h",
     "notYet": "kommt noch",
@@ -144,9 +144,9 @@
       "size": "Kugelbombe",
       "sizeValue": "15 cm Durchmesser",
       "stars": "Sterne darin",
-      "starsValue": "bei dieser etwa 200",
+      "starsValue": "hier etwa 200",
       "wall": "Dicke der Hülle",
-      "wallValue": "bei dieser 3,5 mm",
+      "wallValue": "hier 3,5 mm",
       "colours": "Mit „Sterne in Farbe“ bekommt jeder Stern in der Kugelbombe die Farbe, in der er am Himmel zuerst leuchtet. So lassen sich Kugelbombe und Himmel vergleichen. Mit „Sterne ohne Farbe“ sind alle im selben schlichten Ton gezeichnet. Wie echte Sterne aussehen, bevor sie brennen, zeigt keine der beiden Ansichten."
     },
     "launch": {
@@ -161,12 +161,12 @@
       "height": "Höhe der Explosion",
       "speed": "Tempo der Kugelbombe dabei",
       "outcome": "Die Kugelbombe explodiert",
-      "scale": "Wir zeigen die Kugelbombe beim Aufstieg aufgeschnitten, damit Sie die Zündschnur sehen. Eine echte Kugelbombe ist geschlossen. Den Aufstieg haben wir selbst berechnet. Erst haben wir das Tempo beim Abschuss gewählt, dann den Luftwiderstand so eingestellt, dass die Kugelbombe etwa 190 m hoch steigt. Diese Höhe steht für solche Kugelbomben in einem japanischen Feuerwerksratgeber. Daraus ergeben sich die fünfeinhalb Sekunden."
+      "scale": "Wir zeigen die Kugelbombe beim Aufstieg aufgeschnitten, damit Sie die Zündschnur sehen. Eine echte Kugelbombe ist geschlossen. Den Aufstieg haben wir selbst berechnet. Erst haben wir das Tempo beim Abschuss gewählt, dann den Luftwiderstand so eingestellt, dass die Kugelbombe etwa 190 m hoch steigt. So hoch steigen Kugelbomben dieser Größe laut einem japanischen Feuerwerksratgeber. Daraus ergeben sich die fünfeinhalb Sekunden."
     },
     "round": {
       "width": "Breite am Himmel",
       "starSpeed": "Tempo jetzt",
-      "scale": "Alles hier läuft in Zeitlupe. Die Hülle reißt einige Hundert Mal langsamer auf als in Wirklichkeit. Danach geht es etwas schneller, aber auch die Kugel wächst noch um ein Mehrfaches langsamer als am echten Himmel. Das Tempo der Sterne haben wir selbst gewählt. Es liegt in dem Bereich, der bei echten Kugelbomben gemessen wurde. Heraus kommt eine etwa 150 m breite Kugel, und das passt zu einer Kugelbombe dieser Größe. Die Explosion ohne Luft ist ein Gedankenspiel."
+      "scale": "Alles hier läuft in Zeitlupe. Die Hülle reißt einige Hundert Mal langsamer auf als in Wirklichkeit. Danach geht es etwas schneller, aber die Kugel wächst immer noch um ein Mehrfaches langsamer als am echten Himmel. Das Tempo der Sterne haben wir selbst gewählt. Es liegt in dem Bereich, der bei echten Kugelbomben gemessen wurde. Heraus kommt eine etwa 150 m breite Kugel, und das passt zu einer Kugelbombe dieser Größe. Die Explosion ohne Luft ist ein Gedankenspiel."
     },
     "star": {
       "left": "Vom Stern übrig",
@@ -209,12 +209,12 @@
       "p2": "Feuerwerker nennen so eine Papierkugel <strong>Kugelbombe</strong>. Sehen Sie zu, wie vorn die <strong>Papierhülle</strong> verschwindet. Dahinter kommen lauter Kügelchen zum Vorschein, Reihe an Reihe. Sie heißen <strong>Sterne</strong>, obwohl hier noch gar nichts leuchtet. In der Mitte steckt die <strong>Zerlegerladung</strong>, die auch die Lücken zwischen den Sternen füllt. Wenn sie zündet, sprengt sie die Hülle, setzt die Sterne in Brand und schleudert sie hinaus.",
       "p3": "Suchen Sie sich jetzt einen Stern aus und merken Sie sich seinen Platz. Liegt er oben in der Kugelbombe, fliegt er nach oben. Liegt er links, fliegt er nach links. Jeder Stern saust von der Mitte aus geradewegs nach außen und wird zu einem Licht am Himmel. Das Bild steckt also schon in der Kugel, bevor irgendjemand etwas anzündet.",
       "p4": "Kugelbomben gibt es in ganz verschiedenen Größen, und ihre Sterne auch. Manche Sterne sind klein wie eine Erbse, andere groß wie ein Golfball. Die größte bekannte Kugelbombe wog 1.268 kg, etwa so viel wie ein Kleinwagen. Sie war mit mehr als 82 km Papierband umwickelt und stieg im Februar 2020 in Colorado auf.",
-      "p5": "Schauen Sie noch einmal in die Kugelbombe hinein. Einen Motor werden Sie nicht finden. Wie kommt sie dann in den Himmel?"
+      "p5": "Schauen Sie noch einmal in die Kugelbombe hinein. Einen Motor werden Sie nicht finden. Wie kommt sie dann hoch in die Luft?"
     },
     "launch": {
       "title": "Ohne Motor nach oben",
       "p1": "Eine Papierkugel ohne Motor soll etwa 190 m hoch steigen. Dafür braucht sie gleich am Anfang einen kräftigen Stoß. Danach fliegt sie nur noch mit diesem Schwung weiter, wie ein Stein, den Sie senkrecht in die Luft werfen. Woher kommt dieser Stoß?",
-      "p2": "Damit Sie hineinsehen können, ist das <strong>Abschussrohr</strong> hier aufgeschnitten. Feuerwerker nennen es Mörser. Ganz unten sitzt die Kugelbombe auf ihrer <strong>Ausstoßladung</strong>. Diese Ladung verbrennt im Nu. Aus ihr wird <strong>heißes Gas</strong>, und das braucht viel mehr Platz als vorher die Ladung. Unten ist das Rohr zu. Hinaus geht es nur nach oben, und dort sitzt die Kugelbombe im Weg. Also schiebt das Gas sie vor sich her, das Rohr hinauf und ins Freie.",
+      "p2": "Damit Sie hineinsehen können, ist das <strong>Abschussrohr</strong> hier aufgeschnitten. Feuerwerker nennen es Mörser. Ganz unten sitzt die Kugelbombe auf ihrer <strong>Ausstoßladung</strong>. Diese Ladung verbrennt im Nu. Aus ihr wird <strong>heißes Gas</strong>, und das braucht viel mehr Platz als vorher die Ladung. Unten ist das Rohr zu. Hinaus geht es nur nach oben, und da ist die Kugelbombe im Weg. Also schiebt das Gas sie vor sich her, das Rohr hinauf und ins Freie.",
       "p3": "Das alles dauert etwa zwei Hundertstelsekunden. Darum läuft es auf dieser Seite mehr als 200-mal langsamer ab. Unten sehen Sie, wie viel echte Zeit in einer Sekunde am Bildschirm steckt. Angegeben ist sie in Millisekunden (ms), also in Tausendstelsekunden.",
       "p4": "Die Kugelbombe muss eng im Rohr sitzen. Hat sie zu viel Spiel, strömt Gas an ihr vorbei, und ein Teil der Kraft geht verloren. Und genauso stark, wie das Gas die Kugelbombe nach oben drückt, drückt es das Rohr nach unten. Ein echtes Abschussrohr muss deshalb fest stehen. Oft gräbt man es in Sand ein, damit es nicht umkippt.",
       "p5": "Nie ist die Kugelbombe schneller als in dem Moment, in dem sie das Rohr verlässt. In diesem Modell sind es etwa 300 km/h. Schätzungen für solche Kugelbomben reichen von ungefähr 220 bis 500 km/h. Von nun an wird sie nur noch langsamer, denn ihr eigenes Gewicht und die Luft bremsen sie.",
@@ -224,9 +224,9 @@
       "title": "Eine Uhr aus Pulver",
       "p1": "Die Kugelbombe hat ihre eigene Uhr dabei: eine <strong>Zündschnur</strong>, in der langsam brennendes Pulver steckt. Gestartet wird diese Uhr vom Abschuss selbst. Dasselbe heiße Gas, das die Kugelbombe aus dem Rohr wirft, setzt auch das untere Ende der Zündschnur in Brand.",
       "p2": "Fliegen Sie mit und behalten Sie die <strong>Glut</strong> im Auge. Sie kriecht gleichmäßig die Zündschnur hinauf. Kommt sie bei der <strong>Zerlegerladung</strong> in der Mitte an, explodiert die Kugelbombe. Wie hoch sie gerade fliegt, weiß die Zündschnur nicht. Sie brennt einfach so lange, wie es beim Bau festgelegt wurde. Bei dieser sind das etwa fünfeinhalb Sekunden.",
-      "p3": "Warum gerade so lange? Werfen Sie einen Ball senkrecht nach oben. Er wird immer langsamer, steht einen Augenblick in der Luft und fällt dann herunter. Der Kugelbombe geht es genauso. Am besten explodiert sie nah am höchsten Punkt, wenn sie sich kaum noch bewegt. Dann fliegen die Sterne gleichmäßig nach allen Seiten.",
-      "p4": "Stellen Sie die Zündschnur jetzt mit dem Regler absichtlich falsch ein. Für dieses Kapitel steckt in der großen Kugel aus Sternen noch eine kleine. Ihre Sterne leuchten erst grün, dann gelb, und sie verraten jeden Fehler. Ist die Zündschnur zu kurz, explodiert die Kugelbombe, während sie noch nach oben rast. Jeder Stern nimmt dieses Tempo mit, zusätzlich zu seinem eigenen. Die Sterne der kleinen Kugel sind langsamer, deshalb macht das bei ihnen mehr aus. Am Ende sitzt die kleine Kugel zu hoch in der großen. Ist die Zündschnur zu lang, fällt die Kugelbombe bereits, wenn sie explodiert. Dann sitzt die kleine Kugel zu tief.",
-      "p5": "Der falsche Moment verdirbt nicht nur das Bild. Er kann auch gefährlich werden, nämlich dann, wenn die Kugelbombe nah am Boden explodiert. Deshalb muss die Zündschnur zur Kugelbombe passen. Größere Kugelbomben steigen höher, und ihre Zündschnüre brennen länger.",
+      "p3": "Warum gerade so lange? Werfen Sie einen Ball senkrecht nach oben. Er wird immer langsamer, steht einen Augenblick in der Luft und fällt dann wieder herunter. Der Kugelbombe geht es genauso. Am besten explodiert sie nah am höchsten Punkt, wenn sie sich kaum noch bewegt. Dann fliegen die Sterne gleichmäßig nach allen Seiten.",
+      "p4": "Stellen Sie die Zündschnur jetzt mit dem Regler absichtlich falsch ein. Für dieses Kapitel steckt in der großen Kugel aus Sternen noch eine kleine. Ihre Sterne leuchten erst grün, dann gelb, und sie verraten jeden Fehler. Ist die Zündschnur zu kurz, explodiert die Kugelbombe, während sie noch nach oben rast. Diesen Schwung nimmt jeder Stern mit, zusätzlich zu seinem eigenen Tempo. Die Sterne der kleinen Kugel sind langsamer, darum verschiebt der Schwung sie stärker. So sitzt die kleine Kugel am Ende zu hoch in der großen. Ist die Zündschnur zu lang, fällt die Kugelbombe schon, wenn sie explodiert. Dann sitzt die kleine Kugel zu tief.",
+      "p5": "Der falsche Moment verdirbt nicht nur das Bild. Explodiert die Kugelbombe nah am Boden, wird es sogar gefährlich. Deshalb muss die Zündschnur zur Kugelbombe passen. Größere Kugelbomben steigen höher, und ihre Zündschnüre brennen länger.",
       "p6": "Stimmt die Zündschnur, dann steht die Kugelbombe bei der Explosion fast still, und heraus kommt eine Kugel aus Licht. Warum ausgerechnet eine Kugel?"
     },
     "round": {
@@ -241,7 +241,7 @@
     "star": {
       "title": "Ein Stern, zwei Farben",
       "p1": "Den 200 Sternen gibt niemand ein Zeichen. Jeder wechselt die Farbe für sich allein. Trotzdem geschieht es bei allen zugleich, weil sie sich gleichen wie ein Ei dem anderen. Was dabei passiert, sehen Sie erst im Inneren eines Sterns.",
-      "p2": "Hier ist also ein einzelner Stern, mitten durchgeschnitten, und dazu das Feuerwerk, zu dem er gehört. Ein Stern brennt von außen nach innen. Die <strong>Flammenfront</strong> frisst sich durch die äußere Schicht, und die liefert die <strong>erste Farbe</strong>. Darunter liegt eine Schicht für die <strong>zweite Farbe</strong>. Sobald die Flammen dort ankommen, ändert sich das Licht. Vielleicht kennen Sie diese großen, harten Bonbonkugeln, die beim Lutschen Schicht für Schicht die Farbe wechseln. Bei einem Stern ist es ganz ähnlich.",
+      "p2": "Hier ist also ein einzelner Stern, mitten durchgeschnitten, und dazu das Feuerwerk, zu dem er gehört. Ein Stern brennt von außen nach innen. Die <strong>Flammenfront</strong> frisst sich durch die äußere Schicht, und die liefert die <strong>erste Farbe</strong>. Darunter liegt eine Schicht für die <strong>zweite Farbe</strong>. Sobald die Flammenfront dort ankommt, ändert sich das Licht. Vielleicht kennen Sie diese großen, harten Bonbonkugeln, die beim Lutschen Schicht für Schicht die Farbe wechseln. Bei einem Stern ist es ganz ähnlich.",
       "p3": "In dieser Kugel sind alle Sterne gleich groß und brennen gleich schnell. Deshalb erreicht das Feuer überall zur selben Zeit die zweite Schicht. Manche Feuerwerker in Japan legen zwischen zwei Farben noch eine dunkle Schicht. Dann scheint der Stern zu erlöschen, und einen Moment später leuchtet er in einer neuen Farbe wieder auf.",
       "p4": "Und woher kommt die Farbe selbst? Von einem Metall im Stern. Jedes Metall leuchtet in seiner eigenen Farbe, sobald die Flamme es heiß genug macht.",
       "p5": "Bis ins späte 19. Jahrhundert glühte Feuerwerk in Japan nur in einem matten, rötlichen Orange. Die kräftigen Farben kamen erst später, und Blau ist bis heute die schwierigste. Die Flamme muss genau die richtige Temperatur haben. Ist sie zu kühl, bleibt das Blau schwach. Ist sie zu heiß, wird es blass. Außerdem ist der Nachthimmel selbst ein wenig blau, und ein blauer Stern hebt sich weniger davon ab. Wenn Sie doch einmal ein tiefes, klares Blau sehen, hat sich jemand viel Mühe damit gegeben.",
@@ -255,7 +255,7 @@
       "p4": "Wählen Sie noch einmal das Herz und schauen Sie es von der Seite an. Es ist flach, darum sehen Sie nur einen Strich. Kein Feuerwerker kann bestimmen, wie eine Kugelbombe gedreht ist, wenn sie explodiert. Deshalb schießt man oft mehrere Herzen in den Himmel und hofft, dass Sie wenigstens eines von vorn sehen.",
       "p5": "Wie genau muss das alles sitzen? Liegt ein Stern auch nur einen Millimeter daneben, sagt ein japanischer Feuerwerker, dann ist der Fehler am Himmel mehrere Tausend Mal so groß.",
       "p6": "Das Muster bestimmt die Form. Wie jedes einzelne Licht aussieht, hängt vom Stern ab. Eine Kugel ohne Schweife heißt Päonie. Ziehen die Sterne Schweife hinter sich her, wie auf dieser Seite, ist es eine Chrysantheme. Und brennen sie so lange, dass die Schweife weit herabhängen, ist es eine Trauerweide.",
-      "p7": "Suchen Sie sich beim nächsten Feuerwerk ein Licht aus und folgen Sie ihm mit den Augen. Ein paar Sekunden zuvor war es ein Kügelchen in einer Papierkugel, und sein Platz in dieser Kugel hat seinen Platz am Himmel bestimmt."
+      "p7": "Suchen Sie sich beim nächsten Feuerwerk ein Licht aus und folgen Sie ihm mit den Augen. Ein paar Sekunden zuvor war es noch ein Kügelchen in einer Papierkugel, und sein Platz in dieser Kugel hat seinen Platz am Himmel bestimmt."
     }
   }
 }
