@@ -11,7 +11,7 @@
     />
     <style>
       :root {
-        --background: #1b1815;
+        --background: #08090f;
         --text: #e6e9ee;
         --prose: #c3c9d2;
         --muted: #8b929c;
@@ -36,25 +36,25 @@
 
       .shot {
         position: absolute;
-        top: 0;
         right: 0;
-        width: 640px;
-        height: 630px;
+        bottom: 0;
+        width: 700px;
+        height: 525px;
         overflow: hidden;
       }
 
       .shot img {
-        position: absolute;
-        top: -4px;
-        left: -150px;
-        width: 852px;
+        display: block;
+        width: 100%;
       }
 
       .shot::after {
         content: '';
         position: absolute;
         inset: 0;
-        background: linear-gradient(to right, var(--background), transparent 120px);
+        background:
+          linear-gradient(to right, var(--background), transparent 90px),
+          linear-gradient(to bottom, var(--background), transparent 110px);
       }
 
       .copy {
@@ -65,7 +65,7 @@
         display: flex;
         flex-direction: column;
         justify-content: center;
-        width: 500px;
+        width: 440px;
       }
 
       .eyebrow {
@@ -85,7 +85,7 @@
 
       h1 {
         margin: 0;
-        font-size: 60px;
+        font-size: 58px;
         font-weight: 700;
         line-height: 1.02;
         letter-spacing: -0.035em;
@@ -94,8 +94,8 @@
       .subtitle {
         margin: 26px 0 0;
         color: var(--prose);
-        font-size: 26px;
-        line-height: 1.4;
+        font-size: 23px;
+        line-height: 1.42;
       }
 
       .topics {
