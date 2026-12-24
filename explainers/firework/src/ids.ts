@@ -144,7 +144,6 @@ export const REGION_IDS = [
   'path',
   'burst',
   'wideBurst',
-  'pairFrame',
   'starFrame',
   'finaleFrame',
 ] as const;

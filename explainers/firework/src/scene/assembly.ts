@@ -14,8 +14,14 @@ export interface AssemblyResources {
   stillness: boolean;
 }
 
+export interface CloseUpSubject {
+  look(): string;
+  showAlone(draw: () => void): void;
+}
+
 export interface Assembly {
   readonly root: Group;
+  readonly closeUp: CloseUpSubject;
   setState(state: AssemblyState): void;
   show(view: CameraView, shape: AreaShape): void;
   setFlash(strength: number): void;

@@ -9,7 +9,8 @@
   },
   "stage": {
     "label": "Modelo interativo de uma bomba de fogos de artifício",
-    "gauge": "Esta bomba"
+    "gauge": "Esta bomba",
+    "closeUp": "A bomba de perto"
   },
   "timeline": {
     "label": "Tempo do show",
@@ -191,7 +192,7 @@
       "scale": "Em comparação com a explosão, a estrela cortada está desenhada umas 5.000 vezes maior do que deveria. Numa bomba deste tamanho, uma estrela de verdade tem mais ou menos a largura de uma bola de gude. Aqui a explosão também passa em câmera lenta, e o ponto em que uma cor termina e a outra começa foi escolha nossa."
     },
     "pattern": {
-      "scale": "Em comparação com a explosão, a bomba está desenhada mil vezes maior do que deveria. No tamanho real, você nem a veria. O coração e os outros desenhos planos fazem a gentileza de se virar para você, coisa que nenhum faz de propósito num show de verdade. Também fomos nós que escolhemos quantas estrelas vão em cada desenho plano, no anel e na bola de dentro."
+      "scale": "No quadrinho do canto, a bomba aparece de perto. Se estivesse na mesma escala da explosão, ficaria tão pequena que nem daria para ver. O coração e os outros desenhos planos fazem a gentileza de se virar para você, coisa que nenhum faz de propósito num show de verdade. Também fomos nós que escolhemos quantas estrelas vão em cada desenho plano, no anel e na bola de dentro."
     }
   },
   "parts": {

@@ -5,11 +5,13 @@ import type { PresetId } from '../ids';
 import { BURST_FROM, MOMENTS, MOMENT_STILLS, STILLS } from '../model/phases';
 import { momentAt } from '../model/playback';
 import { BASE_TIMELINE } from '../timeline';
+import { viewOf } from './derived';
 import { PRESETS } from './presets';
 import { createFireworkStore } from './store';
 
 const END = 35;
 const FADING = 32;
+const SHELL_AT = 18;
 
 function storeOn(preset: PresetId) {
   const store = createFireworkStore();
@@ -128,7 +130,7 @@ describe('firework store', () => {
   });
 
   it.each([FADING, END])('burns the burst again when a choice changes at unit %s', (phase) => {
-    const store = storeOn('pattern');
+    const store = storeOn('round');
     store.getState().setPhase(phase);
     store.getState().pause();
     store.getState().setPacking('ring');
@@ -158,6 +160,58 @@ describe('firework store', () => {
     store.getState().setPacking('double');
     store.getState().setAir('on');
     expect(store.getState().phase).toBe(END);
+  });
+
+  describe('choosing a pattern in the last chapter', () => {
+    it.each([19.5, 25, FADING])('shows the new shell first when it plays at unit %s', (phase) => {
+      const store = storeOn('pattern');
+      store.getState().setPhase(phase);
+      store.getState().setPacking('ring');
+      expect(store.getState()).toMatchObject({ packing: 'ring', phase: SHELL_AT, playing: true });
+      expect(viewOf(store.getState())).toBe('ride');
+    });
+
+    it('shows the new shell first after the end', () => {
+      const store = storeOn('pattern');
+      store.getState().tick(100);
+      expect(store.getState()).toMatchObject({ phase: END, playing: false });
+      store.getState().setPacking('star');
+      expect(store.getState()).toMatchObject({ packing: 'star', phase: SHELL_AT, playing: true });
+    });
+
+    it('leaves over a second to look at the new shell before it breaks', () => {
+      const seconds = (BURST_FROM - SHELL_AT) / PRESETS.pattern.speed;
+      expect(seconds).toBeGreaterThanOrEqual(1.2);
+      expect(seconds).toBeLessThanOrEqual(1.5);
+    });
+
+    it('plays on when the new shell is still to come', () => {
+      const store = storeOn('pattern');
+      store.getState().setPacking('spiral');
+      expect(store.getState()).toMatchObject({
+        packing: 'spiral',
+        phase: PRESETS.pattern.startAt,
+        playing: true,
+      });
+    });
+
+    it.each([3, 18.5, 25, FADING])('changes it in place for a pause at unit %s', (phase) => {
+      const store = storeOn('pattern');
+      store.getState().setPhase(phase);
+      store.getState().pause();
+      store.getState().setPacking('smiley');
+      expect(store.getState()).toMatchObject({ packing: 'smiley', phase, playing: false });
+    });
+
+    it('starts the burst, not the shell, for the air and the angle', () => {
+      const store = storeOn('pattern');
+      store.getState().setPhase(END);
+      store.getState().setAngle('side');
+      expect(store.getState()).toMatchObject({ phase: MOMENTS.starsLit, playing: true });
+      store.getState().setPhase(25);
+      store.getState().setAir('off');
+      expect(store.getState()).toMatchObject({ phase: 25, playing: true });
+    });
   });
 
   it('goes back to the stand when the shell is not in the picture', () => {
@@ -209,6 +263,18 @@ describe('firework store', () => {
       expect(store.getState()).toMatchObject({ phase: MOMENTS.ballOpen, playing: false });
       store.getState().applyPreset('star');
       expect(store.getState()).toMatchObject({ phase: STILLS.star, playing: false });
+    });
+
+    it('rests on the still for a new pattern, with the burst in the sky', () => {
+      askForLessMotion();
+      const store = storeOn('pattern');
+      store.getState().setPacking('ring');
+      expect(store.getState()).toMatchObject({ phase: STILLS.pattern, playing: false });
+      expect(viewOf(store.getState())).toBe('pair');
+      store.getState().play();
+      store.getState().tick(100);
+      store.getState().setPacking('star');
+      expect(store.getState()).toMatchObject({ phase: STILLS.pattern, playing: false });
     });
 
     it('rests on every moment, with the case already open', () => {

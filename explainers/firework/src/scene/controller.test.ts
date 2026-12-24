@@ -1,7 +1,7 @@
-import { Box3, Object3D, Vector3 } from 'three';
+import { Box3, Object3D, PerspectiveCamera, Vector3 } from 'three';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ViewportSize } from '@core/scene/lens';
-import type { AreaShape, CameraView, PresetId } from '../ids';
+import type { AreaShape, CameraView, PackingId, PresetId } from '../ids';
 import { FINALE } from '../model/finale';
 import { PRESETS, createAssemblyState, createFireworkStore, viewOf } from '../state';
 import type { FireworkStore } from '../state';
@@ -44,7 +44,9 @@ const SIZE: ViewportSize = {
 function fakeShell() {
   const listeners = new Map<string, () => void>();
   const resizes: ((size: ViewportSize) => void)[] = [];
-  const camera = { position: new Vector3(0, 100, 400) };
+  const cardChanges: (() => void)[] = [];
+  const camera = new PerspectiveCamera();
+  camera.position.set(0, 100, 400);
   const controls = {
     target: new Vector3(0, 100, 0),
     maxPolarAngle: 0,
@@ -81,6 +83,13 @@ function fakeShell() {
       },
     },
     invalidate: vi.fn(),
+    card: {
+      area: { left: 16, top: 16, right: 190, bottom: 212 },
+      onResize: (listener: () => void) => {
+        cardChanges.push(listener);
+        return () => {};
+      },
+    },
   };
   const resize = (slopes: typeof TALL) => {
     rig.slopes = slopes;
@@ -90,6 +99,7 @@ function fakeShell() {
     shell: shell as unknown as FireworkControllerDependencies,
     rig,
     resize,
+    resizeCard: () => cardChanges.forEach((listener) => listener()),
     grab: () => listeners.get('start')?.(),
   };
 }
@@ -120,6 +130,11 @@ describe('firework controller', () => {
 
   function scrub(phase: number): void {
     store.getState().setPhase(phase);
+    push();
+  }
+
+  function choose(packing: PackingId): void {
+    store.setState({ packing });
     push();
   }
 
@@ -190,8 +205,18 @@ describe('firework controller', () => {
     run(CURTAIN_S.close / 2);
     goTo('pattern');
     run(1);
-    expect(assembly.show.mock.calls.map(([view]) => view)).toEqual(['bench', 'pair']);
-    expect(firework.shown).toMatchObject({ view: 'pair', closed: 0 });
+    expect(assembly.show.mock.calls.map(([view]) => view)).toEqual(['bench', 'ride']);
+    expect(firework.shown).toMatchObject({ view: 'ride', closed: 0 });
+  });
+
+  it('cuts from the breaking shell of the last chapter to its burst in the sky', () => {
+    goTo('pattern');
+    run(1);
+    [19.3, 20, 25].forEach((phase) => {
+      scrub(phase);
+      run(1);
+    });
+    expect(assembly.show.mock.calls.map(([view]) => view)).toEqual(['bench', 'ride', 'pair']);
   });
 
   it('turns back to the open view when the scrubber returns in time', () => {
@@ -224,6 +249,59 @@ describe('firework controller', () => {
     fake.resize(WIDE);
     expect(lastShown()).toEqual(['bench', 'wide']);
     expect(fake.rig.jumpTo).toHaveBeenCalledOnce();
+  });
+
+  describe('beside the card of the last chapter', () => {
+    beforeEach(() => {
+      goTo('pattern');
+      scrub(25);
+      run(1);
+      fake.rig.tweenTo.mockClear();
+      fake.rig.jumpTo.mockClear();
+    });
+
+    it('comes closer or backs off when another pattern reaches less or farther', () => {
+      choose('smiley');
+      run(FRAME_S);
+      expect(fake.rig.tweenTo).not.toHaveBeenCalled();
+      const near = fake.rig.camera.position.distanceTo(fake.rig.controls.target);
+      choose('ball');
+      run(1);
+      expect(fake.rig.tweenTo).toHaveBeenCalledOnce();
+      expect(fake.rig.camera.position.distanceTo(fake.rig.controls.target)).toBeGreaterThan(near);
+      choose('ring');
+      run(1);
+      expect(fake.rig.tweenTo).toHaveBeenCalledTimes(2);
+      expect(fake.rig.camera.position.distanceTo(fake.rig.controls.target)).toBeCloseTo(near);
+    });
+
+    it('leaves the camera to a reader who moved it', () => {
+      fake.grab();
+      choose('ball');
+      run(1);
+      fake.resizeCard();
+      expect(fake.rig.tweenTo).not.toHaveBeenCalled();
+      expect(fake.rig.jumpTo).not.toHaveBeenCalled();
+    });
+
+    it('stays put for a pattern whose burst comes after a cut', () => {
+      store.setState({ packing: 'ball', phase: 18 });
+      push();
+      run(CURTAIN_S.close / 2);
+      expect(fake.rig.tweenTo).not.toHaveBeenCalled();
+      run(1);
+      expect(lastShown()[0]).toBe('ride');
+    });
+
+    it('makes room again when the card changes its size, in this view only', () => {
+      fake.resizeCard();
+      expect(fake.rig.tweenTo).toHaveBeenCalledOnce();
+      scrub(18);
+      run(1);
+      fake.rig.tweenTo.mockClear();
+      fake.resizeCard();
+      expect(fake.rig.tweenTo).not.toHaveBeenCalled();
+    });
   });
 
   it('cuts to the finale and back, and passes its flashes on through the gate', () => {

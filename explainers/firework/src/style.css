@@ -55,3 +55,56 @@
     max-width: 64px;
   }
 }
+
+.close-up-layer {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+.close-up {
+  position: absolute;
+  top: max(var(--stage-inset, 16px), env(safe-area-inset-top, 0px));
+  left: max(var(--stage-inset, 16px), env(safe-area-inset-left, 0px));
+  box-sizing: border-box;
+  width: clamp(152px, 18cqi, 200px);
+  margin: 0;
+  overflow: hidden;
+  border: 2px solid var(--close-up-frame);
+  border-radius: 10px;
+  background: var(--close-up-ground);
+}
+
+.close-up figcaption {
+  padding: 6px 5px 2px;
+  color: var(--close-up-frame);
+  font-family: var(--font-sans, 'Source Sans 3 Variable', system-ui, sans-serif);
+  font-size: clamp(0.75rem, 1.4cqi, 0.8125rem);
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.close-up-picture {
+  aspect-ratio: 1;
+}
+
+@container (max-width: 620px) {
+  .close-up {
+    width: 96px;
+  }
+
+  .close-up figcaption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

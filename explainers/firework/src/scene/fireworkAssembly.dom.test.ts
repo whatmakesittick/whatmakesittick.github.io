@@ -1,5 +1,5 @@
-import { Mesh, PointLight, Points, ShaderMaterial, Vector3 } from 'three';
-import type { Color, Object3D } from 'three';
+import { Box3, Mesh, PointLight, Points, ShaderMaterial, Vector3 } from 'three';
+import type { BufferGeometry, Color, Object3D } from 'three';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { MaterialLibrary } from '@core/scene/materials';
 import { runNow } from '@core/scene/pacing';
@@ -22,7 +22,6 @@ import {
   MOMENT_STILLS,
   REAL_SIZE,
   heightAt,
-  pairPlace,
   readShow,
   starList,
   isFlat,
@@ -38,6 +37,7 @@ const CLIMBING = 15;
 const EASED_S = 2;
 const FRAME_S = 0.05;
 const SMALL_MISS_M = 10;
+const MOST_OFF_CENTRE = 5;
 const ONE_BURNS_WHILE_OTHERS_CLIMB_S = 7.5;
 
 let assembly: Assembly;
@@ -79,13 +79,25 @@ function starCounts(): number[] {
   });
 }
 
-function fireHeat(): number {
-  let heat = -1;
+function fire(): Mesh<BufferGeometry, ShaderMaterial> {
+  const found: Mesh<BufferGeometry, ShaderMaterial>[] = [];
   assembly.root.traverse((object) => {
     if (!(object instanceof Mesh) || !(object.material instanceof ShaderMaterial)) return;
-    heat = (object.material.uniforms.uHeat?.value as number | undefined) ?? heat;
+    if ('uHeat' in object.material.uniforms) found.push(object);
   });
-  return heat;
+  return found[found.length - 1];
+}
+
+function fireHeat(): number {
+  return fire().material.uniforms.uHeat.value as number;
+}
+
+function haloOffsets(): Vector3[] {
+  const ember = label('ember').parent as Object3D;
+  const bead = ember.getWorldPosition(new Vector3());
+  return ember
+    .getObjectsByProperty('isSprite', true)
+    .map((halo) => halo.getWorldPosition(new Vector3()).sub(bead));
 }
 
 function shownAuras(): number {
@@ -137,6 +149,15 @@ function shellGroup(): Object3D {
   return label('casing').parent as Object3D;
 }
 
+function drawnBox(object: Object3D): Box3 {
+  const box = new Box3();
+  object.updateWorldMatrix(true, true);
+  object.traverseVisible((part) => {
+    if (part instanceof Mesh) box.union(new Box3().setFromObject(part));
+  });
+  return box;
+}
+
 function shownSets(): string[] {
   const sky = assembly.root.getObjectByProperty('isPoints', true)?.parent?.parent;
   const sets = {
@@ -184,7 +205,7 @@ describe('firework assembly', () => {
       shore: ['sky'],
       sky: ['sky'],
       skyWide: ['sky'],
-      pair: ['shell', 'sky'],
+      pair: ['sky'],
       starPair: ['sky', 'star'],
       finale: ['sky'],
     };
@@ -203,16 +224,6 @@ describe('firework assembly', () => {
     expect(assembly.anchor('shell').position.y).toBeCloseTo(heightAt(clock), 6);
     assembly.setState(stateAt(MOMENTS.starsLit));
     expect(shownSets()).toEqual(['sky']);
-  });
-
-  it('hangs the shell beside its burst', () => {
-    AREA_SHAPE_IDS.forEach((shape) => {
-      assembly.show('pair', shape);
-      const [x, y] = pairPlace(shape);
-      const { position } = assembly.anchor('shell');
-      expect(position.x).toBeCloseTo(x, 6);
-      expect(position.y).toBeCloseTo(heightAt(FUSE.default) + y, 6);
-    });
   });
 
   it.each(PACKING_IDS)('burns every star of the %s', (packing) => {
@@ -244,6 +255,33 @@ describe('firework assembly', () => {
     settle();
     expect(assembly.update(FRAME_S)).toBe(false);
     expect(shellGroup().rotation.y).toBeCloseTo(Math.PI / 2, 6);
+  });
+
+  it.each(['front', 'side'] as const)(
+    'shows the %s of the flying shell and its pieces',
+    (angle) => {
+      const turn = angle === 'side' ? Math.PI / 2 : 0;
+      assembly.show('ride', 'tall');
+      assembly.setState(stateAt(CLIMBING, { packing: 'heart', angle }));
+      settle();
+      expect(shellGroup().rotation.y).toBeCloseTo(turn, 6);
+      assembly.setState(stateAt(MOMENT_STILLS.caseBreaks, { packing: 'heart', angle }));
+      expect(fire().parent?.rotation.y).toBeCloseTo(turn, 6);
+    },
+  );
+
+  it('glows on the burning fuse, not beside it, from the front and from the side', () => {
+    assembly.show('ride', 'tall');
+    (['front', 'side'] as const).forEach((angle) => {
+      assembly.setState(stateAt(CLIMBING, { angle }));
+      settle();
+      const offsets = haloOffsets();
+      expect(offsets.length).toBeGreaterThan(0);
+      offsets.forEach(({ x, z }) => {
+        expect(x).toBeCloseTo(0, 6);
+        expect(z).toBeGreaterThan(0);
+      });
+    });
   });
 
   it('turns and opens at once for a reader who asked for less motion', () => {
@@ -361,6 +399,83 @@ describe('firework assembly', () => {
     expect(Math.abs(place.y - height)).toBeLessThan(SMALL_MISS_M);
     expect(nightLamp().position.distanceTo(place)).toBeCloseTo(0, 6);
     expect(shownAuras()).toBe(0);
+  });
+
+  describe('for the card', () => {
+    const view = { cut: true, tint: true, labels: true };
+
+    function lookOf(overrides: Partial<AssemblyState>, phase: number = MOMENTS.ballOpen): string {
+      assembly.setState(stateAt(phase, { packing: 'heart', ...overrides }));
+      settle();
+      return assembly.closeUp.look();
+    }
+
+    function whileAlone<Seen>(see: () => Seen): Seen {
+      const seen: Seen[] = [];
+      assembly.closeUp.showAlone(() => seen.push(see()));
+      expect(seen).toHaveLength(1);
+      return seen[0];
+    }
+
+    beforeEach(() => assembly.show('pair', 'tall'));
+
+    it('looks different for another pattern, cut, tint or angle, and for nothing else', () => {
+      const heart = lookOf({});
+      const others = [
+        lookOf({ packing: 'smiley' }),
+        lookOf({ view: { ...view, cut: false } }),
+        lookOf({ view: { ...view, tint: false } }),
+        lookOf({ angle: 'side' }),
+      ];
+      expect(new Set([heart, ...others]).size).toBe(others.length + 1);
+      expect(lookOf({}, MOMENT_STILLS.colourChange)).toBe(heart);
+      expect(lookOf({ view: { ...view, labels: false } })).toBe(heart);
+    });
+
+    it('keeps the look of the shell it has built when the state it holds is written over', () => {
+      const held = stateAt(MOMENTS.ballOpen, { packing: 'heart' });
+      assembly.setState(held);
+      const heart = assembly.closeUp.look();
+      Object.assign(held, stateAt(CLIMBING, { packing: 'ring' }));
+      expect(assembly.closeUp.look()).toBe(heart);
+      assembly.setState(held);
+      expect(assembly.closeUp.look()).not.toBe(heart);
+    });
+
+    it('changes its look step by step while the shell turns', () => {
+      const front = lookOf({});
+      assembly.setState(stateAt(MOMENTS.ballOpen, { packing: 'heart', angle: 'side' }));
+      assembly.update(FRAME_S);
+      const turning = assembly.closeUp.look();
+      settle();
+      expect(new Set([front, turning, assembly.closeUp.look()]).size).toBe(3);
+    });
+
+    it('shows the shell and nothing else, and then the burst as before', () => {
+      lookOf({});
+      const before = shownParts();
+      const { intensity } = nightLamp();
+      expect(intensity).toBeGreaterThan(0);
+      const alone = whileAlone(() => ({
+        sets: shownSets(),
+        lamp: isShown(nightLamp()),
+        power: nightLamp().intensity,
+        place: shellGroup().position.toArray(),
+        size: shellGroup().scale.x,
+      }));
+      expect(alone).toEqual({ sets: ['shell'], lamp: true, power: 0, place: [0, 0, 0], size: 1 });
+      expect(shownParts()).toEqual(before);
+      expect(nightLamp().intensity).toBe(intensity);
+      expect(shellGroup().position).toEqual(assembly.anchor('shell').position);
+    });
+
+    it.each([true, false])('keeps the shell in the middle from both sides (cut: %s)', (cut) => {
+      (['front', 'side'] as const).forEach((angle) => {
+        lookOf({ angle, view: { ...view, cut } });
+        const { min, max } = whileAlone(() => drawnBox(shellGroup()));
+        expect(Math.abs(min.x + max.x) / 2).toBeLessThan(MOST_OFF_CENTRE);
+      });
+    });
   });
 
   it('draws no picture of the burst on a software renderer', () => {

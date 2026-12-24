@@ -1,19 +1,13 @@
 import { describe, expect, it } from 'vitest';
+import { lerp } from '@core/math';
 import type { RegionSpec } from '@core/scene/regions';
-import { AREA_SHAPE_IDS, REGION_IDS } from '../ids';
+import { AREA_SHAPE_IDS, PACKING_IDS, REGION_IDS } from '../ids';
 import type { AirId, PackingId, Point } from '../ids';
 import { FUSE, climbSpeedAt, heightAt } from './flight';
-import {
-  OUTER,
-  REAL_SIZE,
-  SHELL,
-  SHELL_ON_STAND,
-  STAR_CUT_SCALE,
-  pairPlace,
-  starPlace,
-} from './geometry';
+import { OUTER, REAL_SIZE, SHELL, SHELL_ON_STAND, STAR_CUT_SCALE, starPlace } from './geometry';
 import { longestBurn, starList } from './packing';
-import { regionSpec } from './regions';
+import { BURST_FROM, CYCLE_UNITS, burstAge, timingOf } from './phases';
+import { burstReach, regionSpec } from './regions';
 import type { RegionFrame } from './regions';
 import { starPosition } from './starMotion';
 
@@ -54,7 +48,7 @@ describe('regions', () => {
 
   it('holds the whole burst to the end of a chapter', () => {
     const boxes = AREA_SHAPE_IDS.flatMap((shape) =>
-      (['burst', 'pairFrame', 'starFrame'] as const).map((id) => regionSpec(id, frame({ shape }))),
+      (['burst', 'starFrame'] as const).map((id) => regionSpec(id, frame({ shape }))),
     );
     burstPoints('ball', FUSE.default, 'on').forEach((point) =>
       boxes.forEach((box) => expect(holds(box, point)).toBe(true)),
@@ -75,16 +69,34 @@ describe('regions', () => {
       .forEach((point) => expect(holds(box, point)).toBe(true));
   });
 
-  it('holds the shell and the star that hang beside the burst', () => {
+  it('holds the star that hangs beside the burst', () => {
     AREA_SHAPE_IDS.forEach((shape) => {
-      const [shellX, shellY] = pairPlace(shape);
       const [starX, starY] = starPlace(shape);
       const starRadius = (OUTER.size / 2) * STAR_CUT_SCALE;
-      const pair = regionSpec('pairFrame', frame({ shape }));
       const star = regionSpec('starFrame', frame({ shape }));
-      expect(holds(pair, [shellX, shellY + TOP], SHELL.radius)).toBe(true);
       expect(holds(star, [starX, starY + TOP], starRadius)).toBe(true);
     });
+  });
+
+  it('knows how far every pattern reaches, from the front and from the side', () => {
+    const slack = (packing: PackingId) => {
+      const { radius, y: middle } = burstReach(packing);
+      const timing = timingOf({ fuse: FUSE.default, packing });
+      const conditions = { shellSpeed: climbSpeedAt(FUSE.default), air: 'on' } as const;
+      const farthest = Array.from({ length: SAMPLES + 1 }, (_, index) => {
+        const phase = lerp(BURST_FROM, CYCLE_UNITS, index / SAMPLES);
+        const age = burstAge(phase, timing) ?? 0;
+        return starList(packing)
+          .filter(({ burn }) => age <= burn)
+          .map((star) => starPosition(star, age, conditions))
+          .map(([x, y, z]) => Math.hypot(Math.max(Math.abs(x), Math.abs(z)), y - middle));
+      });
+      return radius - Math.max(...farthest.flat());
+    };
+    PACKING_IDS.forEach((packing) => expect(slack(packing)).toBeGreaterThanOrEqual(0));
+    (['ball', 'double', 'ring', 'heart', 'smiley', 'star'] as const).forEach((packing) =>
+      expect(slack(packing)).toBeLessThan(2),
+    );
   });
 
   it('follows the shell in the tube and on the climb', () => {

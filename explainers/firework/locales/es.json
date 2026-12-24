@@ -9,7 +9,8 @@
   },
   "stage": {
     "label": "Modelo interactivo de una carcasa de fuegos artificiales",
-    "gauge": "Esta carcasa"
+    "gauge": "Esta carcasa",
+    "closeUp": "La carcasa, de cerca"
   },
   "timeline": {
     "label": "Tiempo del espectáculo",
@@ -191,7 +192,7 @@
       "scale": "La estrella cortada no está a la misma escala que la bola de luz: la hemos dibujado unas 5000 veces más grande. En una carcasa de este tamaño, una estrella real es más o menos como una canica. La bola también se abre aquí a cámara lenta, y el punto donde acaba un color y empieza el siguiente lo hemos elegido nosotros."
     },
     "pattern": {
-      "scale": "La carcasa no está a la misma escala que el dibujo del cielo: la hemos hecho mil veces más grande. A su tamaño real ni la verías. El corazón y los demás dibujos planos tienen la cortesía de girarse hacia ti. Los de verdad nunca lo hacen a propósito. También hemos elegido nosotros cuántas estrellas hay en cada dibujo plano, en el anillo y en la bola de dentro."
+      "scale": "En el recuadro de la esquina ves la carcasa de cerca. A la misma escala que el dibujo del cielo, sería tan pequeña que ni la verías. El corazón y los demás dibujos planos tienen la cortesía de girarse hacia ti. Los de verdad nunca lo hacen a propósito. También hemos elegido nosotros cuántas estrellas hay en cada dibujo plano, en el anillo y en la bola de dentro."
     }
   },
   "parts": {

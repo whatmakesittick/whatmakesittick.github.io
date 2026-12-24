@@ -42,9 +42,9 @@ describe('firework bindings', () => {
     await bindStore(store, scene);
     expect(firework.views.frame.mock.lastCall?.slice(0, 2)).toEqual(['bench', false]);
     firework.views.frame.mockImplementation(() =>
-      expect(pushed.at(-1)).toMatchObject({ view: 'pair', state: { packing: 'heart' } }),
+      expect(pushed.at(-1)).toMatchObject({ view: 'ride', state: { packing: 'heart' } }),
     );
     store.getState().applyPreset('pattern');
-    expect(firework.views.frame.mock.lastCall?.slice(0, 2)).toEqual(['pair', true]);
+    expect(firework.views.frame.mock.lastCall?.slice(0, 2)).toEqual(['ride', true]);
   });
 });

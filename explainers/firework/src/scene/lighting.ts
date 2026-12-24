@@ -8,6 +8,7 @@ import type { CameraView, Point } from '../ids';
 
 export interface FireworkLight {
   show(view: CameraView): void;
+  asIn(view: CameraView, run: () => void): void;
   restore(): void;
 }
 
@@ -20,6 +21,11 @@ const DIRECTIONS: Readonly<Record<LightName, Point>> = {
 };
 
 export const KEY_DIRECTION = new Vector3(...DIRECTIONS.key).normalize();
+const UP = new Vector3(0, 1, 0);
+
+export function aimKey(key: Vector3, turn: number): void {
+  key.copy(KEY_DIRECTION).applyAxisAngle(UP, -turn);
+}
 
 const COLORS: Readonly<Record<LightName, string>> = {
   key: '#ffe3bf',
@@ -49,13 +55,22 @@ export function fireworkLight(lighting: Pick<Lighting, LightName>, scene: Scene)
     fill: settingOf('fill'),
     rim: settingOf('rim'),
   });
+  let mood = CLOSE;
+  const apply = ({ key, fill, rim, environment }: Mood) => {
+    lights.key.intensity = key;
+    lights.fill.intensity = fill;
+    lights.rim.intensity = rim;
+    scene.environmentIntensity = environment;
+  };
   return {
     show(view) {
-      const { key, fill, rim, environment } = moodOf(view);
-      lights.key.intensity = key;
-      lights.fill.intensity = fill;
-      lights.rim.intensity = rim;
-      scene.environmentIntensity = environment;
+      mood = moodOf(view);
+      apply(mood);
+    },
+    asIn(view, run) {
+      apply(moodOf(view));
+      run();
+      apply(mood);
     },
     restore() {
       restoreLights();

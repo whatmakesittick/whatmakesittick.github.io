@@ -120,10 +120,11 @@ describe('the finale in the store', () => {
     },
   );
 
-  it('plays the burst of a pattern chosen in the middle of it', () => {
+  it('goes to the shell of a pattern chosen in the middle of it, and on to its burst', () => {
     const store = inTheFinale();
     store.getState().setPacking('heart');
-    expect(store.getState()).toMatchObject({ playing: true, phase: MOMENTS.starsLit });
+    expect(store.getState()).toMatchObject({ playing: true, finale: null });
+    expect(viewOf(store.getState())).toBe('ride');
   });
 
   it('starts the show of the shell from the stand when the reader presses play', () => {

@@ -3,7 +3,7 @@ import type { Matrix4 } from 'three';
 import { FULL_TURN, clamp, lerp, smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
 import type { PackingId, Star } from '../../ids';
-import { FUSE_PATH, OUTER, SHEET, SHELL_INSIDE } from '../../model/geometry';
+import { FUSE_PATH, SHEET, SHELL_INSIDE } from '../../model/geometry';
 import { isFlat } from '../../model/packing';
 
 export interface Grain {
@@ -17,6 +17,7 @@ export interface Ball {
   readonly radius: number;
 }
 
+export const GRAIN_LIMIT = 1700;
 const SEED = 97;
 const STEP = 3.85;
 const LAYERS = 2;
@@ -28,12 +29,10 @@ const REACH = SHELL_INSIDE - 1.6;
 const ROOM = { least: 0.7, full: 2.6 } as const;
 const SMALLEST = 0.55;
 const FUSE_CLEARANCE = 1.8;
-const HIDDEN_DEPTH = OUTER.size * 0.9;
-const BARED_DEPTH = 13;
 const SHADOW = { edge: 1.35, dark: 0.34, depth: 0.5 } as const;
 
 export function starsInCut(stars: readonly Star[]): readonly Star[] {
-  return stars.filter(({ place, size }) => place[2] <= size / 2 && place[2] > -HIDDEN_DEPTH);
+  return stars.filter(({ place, size }) => Math.abs(place[2]) <= size / 2);
 }
 
 function roomAt(place: Vector3, stars: readonly Ball[], packing: PackingId): number {
@@ -43,7 +42,7 @@ function roomAt(place: Vector3, stars: readonly Ball[], packing: PackingId): num
   const sheet = isFlat(packing) ? Math.hypot(x, y) - SHEET.radius : Infinity;
   return stars.reduce(
     (room, { centre, radius }) => {
-      const covers = z > centre.z && centre.z > -BARED_DEPTH;
+      const covers = z > centre.z;
       const away = covers ? Math.hypot(x - centre.x, y - centre.y) : place.distanceTo(centre);
       return Math.min(room, away - radius);
     },

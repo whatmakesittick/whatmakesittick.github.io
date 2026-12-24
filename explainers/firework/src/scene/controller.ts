@@ -1,18 +1,23 @@
 import type { Box3, Object3D } from 'three';
 import { CameraViews } from '@core/scene/cameraViews';
+import type { CameraPose } from '@core/scene/frameBox';
 import { runPaced, yieldToMain } from '@core/scene/pacing';
-import type { ViewportSize } from '@core/scene/lens';
+import { NO_SAFE_AREA } from '@core/scene/lens';
+import type { FramingSlopes, ViewportSize } from '@core/scene/lens';
 import { regionFromSpec } from '@core/scene/regions';
 import type { SceneShell } from '@core/scene/shell';
 import { whenIdle } from '@core/scene/warmUp';
 import type { AreaShape, AssemblyState, CameraView, RegionId } from '../ids';
 import { finaleFlash } from '../model/finale';
 import { SHELL_ON_STAND, WATER } from '../model/geometry';
-import { finaleRegion, regionSpec } from '../model/regions';
+import { burstReach, finaleRegion, regionSpec } from '../model/regions';
+import type { BurstReach } from '../model/regions';
 import { areaShape } from '../model/shots';
 import { createAssembly } from './assembly';
-import type { Assembly } from './assembly';
+import type { Assembly, CloseUpSubject } from './assembly';
+import { poseBesideCard } from './burstRoom';
 import { MAX_POLAR_ANGLE, cameraViews, finaleShare, polarLimit } from './cameraViews';
+import type { CloseUpCard } from './closeUpCard';
 import { Curtain } from './curtain';
 import { FlashGate } from './flashGate';
 import type { ShownPicture } from './presentLabels';
@@ -22,7 +27,7 @@ import { ViewSwitch } from './viewSwitch';
 export type FireworkControllerDependencies = Pick<
   SceneShell,
   'scene' | 'materials' | 'textures' | 'labels' | 'rig' | 'viewport' | 'invalidate'
->;
+> & { card: Pick<CloseUpCard, 'area' | 'onResize'> };
 
 function wantedFlash({ finale, packing, reading }: AssemblyState): number {
   return finale === null ? reading.burst.flash : finaleFlash(packing, finale);
@@ -37,7 +42,7 @@ export class FireworkController {
   private readonly dependencies: FireworkControllerDependencies;
   private readonly still = prefersReducedMotion();
   private readonly cameraViews: CameraViews<CameraView, RegionId>;
-  private readonly curtain = new Curtain();
+  private readonly curtain: Curtain;
   private readonly flash = new FlashGate(this.still);
   private readonly removers: readonly (() => void)[];
   private assembly: Assembly | null = null;
@@ -45,7 +50,8 @@ export class FireworkController {
   private wanted: CameraView = 'bench';
   private viewSwitch: ViewSwitch | null = null;
   private shape: AreaShape;
-  private shareLeftOfGauge = 1;
+  private size: ViewportSize = { width: 1, height: 1, safe: NO_SAFE_AREA };
+  private framedReach: BurstReach | null = null;
   private movedByReader = false;
   private drawn = false;
   private framing = false;
@@ -53,11 +59,15 @@ export class FireworkController {
   private generation = 0;
 
   constructor(dependencies: FireworkControllerDependencies) {
-    const { rig, scene, viewport } = dependencies;
+    const { rig, scene, viewport, card } = dependencies;
     this.dependencies = dependencies;
     this.shape = areaShape(rig.framing());
+    this.curtain = new Curtain(rig.camera);
     this.cameraViews = new CameraViews<CameraView, RegionId>(rig, {
-      views: cameraViews((id) => this.region(id)),
+      views: cameraViews(
+        (id) => this.region(id),
+        (slopes) => this.poseBesideCard(slopes),
+      ),
       region: (id) => this.region(id),
       anchor: () => this.assembly?.anchor('shell') ?? null,
     });
@@ -65,6 +75,7 @@ export class FireworkController {
     this.removers = [
       rig.onChange(() => this.guardCamera()),
       viewport.onResize((size) => this.fitAgain(size)),
+      card.onResize(() => this.makeRoomForCard()),
       () => rig.controls.removeEventListener('start', this.leaveToReader),
     ];
     rig.controls.addEventListener('start', this.leaveToReader);
@@ -110,12 +121,18 @@ export class FireworkController {
     if (cut !== 'stay') {
       assembly.setState(state);
       this.present(viewSwitch.view, cut === 'glide');
+    } else if (this.hasOtherReach(viewSwitch, state)) {
+      this.present(viewSwitch.view, true);
     }
     this.curtain.close(viewSwitch.closed);
     assembly.setFlash(this.flash.advance(wantedFlash(state), deltaSeconds));
     this.guardCamera();
     const easing = assembly.update(deltaSeconds);
     return easing || viewSwitch.moving || this.flash.moving;
+  }
+
+  get closeUp(): CloseUpSubject | null {
+    return this.assembly?.closeUp ?? null;
   }
 
   get shown(): ShownPicture | null {
@@ -140,9 +157,24 @@ export class FireworkController {
   }
 
   private region(id: RegionId): Box3 {
-    if (id === 'finaleFrame') return regionFromSpec(finaleRegion(this.shareLeftOfGauge));
+    if (id === 'finaleFrame') return regionFromSpec(finaleRegion(finaleShare(this.size)));
     const frame = { shell: SHELL_ON_STAND, burstHeight: 0, shape: this.shape };
     return this.assembly?.region(id) ?? regionFromSpec(regionSpec(id, frame));
+  }
+
+  private poseBesideCard(slopes: FramingSlopes): CameraPose | null {
+    const { state, size, dependencies } = this;
+    return state && poseBesideCard(state, size, slopes, dependencies.card.area);
+  }
+
+  private hasOtherReach({ view, leaving }: ViewSwitch, { packing }: AssemblyState): boolean {
+    if (view !== 'pair' || leaving || this.movedByReader) return false;
+    return burstReach(packing) !== this.framedReach;
+  }
+
+  private makeRoomForCard(): void {
+    if (this.viewSwitch?.view !== 'pair' || this.movedByReader) return;
+    this.present('pair', this.drawn);
   }
 
   private frameAgain(animate: boolean): void {
@@ -161,12 +193,13 @@ export class FireworkController {
     this.dependencies.rig.controls.maxPolarAngle = MAX_POLAR_ANGLE;
     this.cameraViews.frame(view, animate && !this.still);
     this.framing = false;
+    this.framedReach = this.state && burstReach(this.state.packing);
     this.guardCamera();
     this.movedByReader = false;
   }
 
   private fitAgain(size: ViewportSize): void {
-    this.shareLeftOfGauge = finaleShare(size);
+    this.size = size;
     const shape = areaShape(this.dependencies.rig.framing());
     const reshaped = shape !== this.shape;
     this.shape = shape;

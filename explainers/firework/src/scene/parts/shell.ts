@@ -23,11 +23,11 @@ import { isFlat, starList } from '../../model/packing';
 import { STAR_COLORS } from '../../theme';
 import { FINISH } from '../finishes';
 import { paintedTexture, speckle } from '../geometry/canvas';
-import { packGrains, shadowNeighbour, starsInCut } from '../geometry/packed';
+import { GRAIN_LIMIT, packGrains, shadowNeighbour, starsInCut } from '../geometry/packed';
 import type { Ball } from '../geometry/packed';
 import { kraftTexture, layeredEdgeTexture, sphereSide } from '../geometry/paper';
 import { pellet } from '../geometry/pellets';
-import { KEY_DIRECTION } from '../lighting';
+import { KEY_DIRECTION, aimKey } from '../lighting';
 import { createCavityLight, shadeCavity } from './cavity';
 import { BOTH_SIDES, part } from './context';
 import { crowd } from './crowd';
@@ -52,14 +52,12 @@ const OUTSIDE = { turns: 48, rows: 30 } as const;
 const LINING = { turns: 40, rows: 24 } as const;
 const EDGE_TURNS = 96;
 const STAR_DETAIL = 2;
-const GRAIN_LIMIT = 1700;
 const FILLER_DEPTH = 7.4;
 const SHEET_SHADOW = { width: 17, slip: 5.4 } as const;
 const PLAIN_STAR = '#5b554e';
 const TINT_STRENGTH = 0.78;
 const GRAIN_TONES = { dark: '#2c2723', pale: '#7b6750' } as const;
 const FACE_OUT = new Vector3(0, 0, 1);
-const UP = new Vector3(0, 1, 0);
 
 function gritTexture(): CanvasTexture {
   return paintedTexture(128, 128, (context) => {
@@ -192,10 +190,12 @@ export function buildShell(context: PartContext): Shell {
     if (grains.instanceColor) grains.instanceColor.needsUpdate = true;
   };
 
+  const fuse = buildFuse(context, root, light);
+
   return {
     root,
     kraft,
-    fuse: buildFuse(context, root, light),
+    fuse,
     setPacking(packing) {
       if (packing === packed) return;
       packed = packing;
@@ -220,7 +220,8 @@ export function buildShell(context: PartContext): Shell {
     },
     setTurn(turn) {
       root.rotation.y = turn;
-      light.uKey.value.copy(KEY_DIRECTION).applyAxisAngle(UP, -turn);
+      aimKey(light.uKey.value, turn);
+      fuse.setTurn(turn);
     },
   };
 }

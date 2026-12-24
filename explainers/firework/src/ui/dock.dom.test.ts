@@ -3,6 +3,7 @@ import { t } from '@core/i18n';
 import { bindPhaseButtons, bindPhaseStatus, createPhaseButtons } from '@core/ui/scrubber';
 import { TEXT_REFRESH_INTERVAL_MS } from '@core/ui/throttle';
 import firework from '..';
+import { MOMENTS } from '../model/phases';
 import { initTestLocale } from './testing';
 
 const { timeline } = firework;
@@ -14,6 +15,7 @@ function mountDockStatus() {
   bindPhaseButtons(buttons, store, timeline);
   bindPhaseStatus(value, name, store, timeline);
   store.getState().applyPreset('pattern');
+  store.getState().setPhase(MOMENTS.ballOpen);
   return {
     store,
     lit: () =>

@@ -24,6 +24,7 @@ import { glowSprite } from './material';
 export interface Fuse {
   readonly ember: Group;
   set(share: number, lit: boolean): void;
+  setTurn(turn: number): void;
 }
 
 const RADIUS = FUSE_PATH.width / 2;
@@ -33,7 +34,7 @@ const CUT_ANGLE = Math.acos(CUT_AT / RADIUS);
 const WHOLE_END = 9;
 const CUT_BOTTOM = FUSE_PATH.bottom + WHOLE_END;
 const SEGMENTS = 28;
-const EMBER = { radius: 1.7, halo: 26, core: 9 } as const;
+const EMBER = { radius: 1.7, halo: 26, core: 9, haloAhead: 6 } as const;
 const COLLAR = { radius: 7.4, tube: 2.3 } as const;
 const BANDS: readonly (readonly [color: string, width: number])[] = [
   ['#d8bd8c', 64],
@@ -132,16 +133,14 @@ export function buildFuse(context: PartContext, root: Group, light: CavityLight)
   collar.position.y = -SHELL.radius - 0.6;
   const ember = new Group();
   const hot = registered(context, 'ember', new MeshBasicMaterial({ color: '#fff0c8' }));
+  const halos = new Group();
   const halo = (color: string, size: number) => {
     const sprite = glowSprite(context, 'ember', color, size);
-    sprite.position.z = 6;
+    sprite.position.z = EMBER.haloAhead;
     return sprite;
   };
-  ember.add(
-    mesh(new SphereGeometry(EMBER.radius, 14, 10), hot),
-    halo('#ff7a24', EMBER.halo),
-    halo('#ffd48a', EMBER.core),
-  );
+  halos.add(halo('#ff7a24', EMBER.halo), halo('#ffd48a', EMBER.core));
+  ember.add(mesh(new SphereGeometry(EMBER.radius, 14, 10), hot), halos);
   root.add(flank, end, cut, collar, ember);
   return {
     ember,
@@ -150,6 +149,9 @@ export function buildFuse(context: PartContext, root: Group, light: CavityLight)
       ember.visible = lit;
       ember.position.set(0, y, CUT_AT);
       uBurn.value = lit ? y : UNLIT;
+    },
+    setTurn(turn) {
+      halos.rotation.y = -turn;
     },
   };
 }

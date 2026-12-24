@@ -12,10 +12,10 @@ const CHARGE: Readonly<Record<PackingId, Point>> = {
   spiral: BESIDE_SHEET,
 };
 const BARE_SHEET: Partial<Readonly<Record<PackingId, Point>>> = {
-  heart: [24, -9, 1],
-  smiley: [43, -14, 1],
+  heart: [44, -36, 1],
+  smiley: [54, -31, 1],
   star: [46, -15, 1],
-  spiral: [35, -11, 1],
+  spiral: [46, -34, 1],
 };
 const CUT_STAR_AIM: Point = [0.9, 0.2, 0];
 const CUT_INNER_AIM: Point = [-0.75, 0.66, 0];
@@ -37,11 +37,10 @@ export function sheetPlace(packing: PackingId): Point | null {
 }
 
 function starToward(packing: PackingId, aim: Point, inner = false): Star {
-  const facing = ({ direction }: Star) =>
-    direction.reduce((sum, share, axis) => sum + share * aim[axis], 0);
+  const farthest = ({ place }: Star) => place.reduce((sum, at, axis) => sum + at * aim[axis], 0);
   return starList(packing)
     .filter(({ layer }) => (layer === 'inner') === inner)
-    .reduce((best, star) => (facing(star) > facing(best) ? star : best));
+    .reduce((best, star) => (farthest(star) > farthest(best) ? star : best));
 }
 
 export function cutStarPlace(packing: PackingId, inner: boolean): Point {

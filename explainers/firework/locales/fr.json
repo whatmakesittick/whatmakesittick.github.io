@@ -9,7 +9,8 @@
   },
   "stage": {
     "label": "Modèle interactif d’une bombe d’artifice",
-    "gauge": "La bombe en direct"
+    "gauge": "La bombe en direct",
+    "closeUp": "La bombe en gros plan"
   },
   "timeline": {
     "label": "Moment du tir",
@@ -191,7 +192,7 @@
       "scale": "Par rapport à la boule dans le ciel, l’étoile coupée est dessinée environ 5 000 fois trop grande. Dans une bombe de cette taille, une vraie étoile est à peu près aussi grosse qu’une bille de cour de récréation. Ici aussi, tout passe au ralenti, et c’est nous qui avons choisi l’endroit où une couleur s’arrête et où l’autre commence."
     },
     "pattern": {
-      "scale": "Par rapport à son dessin dans le ciel, la bombe est mille fois trop grande. À sa vraie taille, elle serait invisible. Le cœur et les autres dessins plats ont la politesse de se tourner vers vous, ce que les vrais ne font jamais exprès. Nous avons aussi choisi combien d’étoiles forment chaque dessin plat, l’anneau et la petite boule intérieure."
+      "scale": "Dans le coin de l’image, nous montrons la bombe en gros plan. À la même échelle que son dessin dans le ciel, elle serait trop petite pour être vue. Le cœur et les autres dessins plats ont la politesse de se tourner vers vous, ce que les vrais ne font jamais exprès. Nous avons aussi choisi combien d’étoiles forment chaque dessin plat, l’anneau et la petite boule intérieure."
     }
   },
   "parts": {

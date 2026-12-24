@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { PRESET_IDS } from '../ids';
-import { beatAt } from '../model/phases';
 import { viewFor } from '../model/shots';
 import { PRESETS } from './presets';
 
@@ -12,14 +11,14 @@ describe('firework presets', () => {
       [8.5, 0.75],
       [18.4, 0.75],
       [20.5, 0.5],
-      [20.5, 0.75],
+      [17.5, 0.75],
     ]);
   });
 
   it('names the view its shot plan opens with', () => {
     PRESET_IDS.forEach((id) => {
       const { camera, startAt, setup } = PRESETS[id];
-      expect(camera).toBe(viewFor(id, beatAt(startAt), setup.air));
+      expect(camera).toBe(viewFor(id, startAt, setup.air));
     });
   });
 

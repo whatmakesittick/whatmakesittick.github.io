@@ -8,22 +8,14 @@ import { compileHidden } from '@core/scene/warmUp';
 import type { AnchorId, AreaShape, AssemblyState, CameraView, PartId, Point, Star } from '../ids';
 import { PART_IDS } from '../ids';
 import { heightAt } from '../model/flight';
-import {
-  MM_PER_M,
-  REAL_SIZE,
-  SHELL,
-  SHELL_ON_STAND,
-  TUBE,
-  pairPlace,
-  starPlace,
-} from '../model/geometry';
+import { MM_PER_M, REAL_SIZE, SHELL, SHELL_ON_STAND, TUBE, starPlace } from '../model/geometry';
 import { FLASH, LAUNCH_FROM, REVEAL } from '../model/phases';
 import { starList } from '../model/packing';
 import { regionSpec } from '../model/regions';
 import { setOf } from '../model/shots';
 import { reach, starPosition } from '../model/starMotion';
 import { NIGHT } from '../theme';
-import type { Assembly, AssemblyResources } from './assembly';
+import type { Assembly, AssemblyResources, CloseUpSubject } from './assembly';
 import { PLACES, chargePlace, cutStarPlace, sheetPlace, skyStar, trailStar } from './labelPlaces';
 import {
   CLIMB_EMBERS,
@@ -68,7 +60,7 @@ import type { Wake } from './parts/wake';
 
 const QUARTER_TURN = Math.PI / 2;
 const SWAY = { from: toRadians(-14), to: toRadians(10) } as const;
-const SHOWS_SHELL: readonly CameraView[] = ['bench', 'tube', 'ride', 'pair'];
+const SHOWS_SHELL: readonly CameraView[] = ['bench', 'tube', 'ride'];
 const EASE_S = { turn: 0.9, cut: 0.5, tint: 0.4 } as const;
 const FLASH_ON_SKY = { far: FLASH_ON_FAR_SKY, close: 0.3 } as const;
 const EMBERS_ON_SKY = { climb: CLIMB_EMBERS, end: 0.3 } as const;
@@ -76,7 +68,7 @@ const TRAIL_LABEL_LAG_S = 0.32;
 const TRAIL_SHOWS_AT_S = 0.2;
 const EMBER_LIGHT = { power: 420, reach: 70, ahead: 12 } as const;
 const GAS_LIGHT = { power: 34000, reach: 620, below: 150, ahead: 40 } as const;
-const BURST_LIGHT = { shore: 2100, pair: 60, reach: 900 } as const;
+const BURST_LIGHT = { power: 2100, reach: 900 } as const;
 const LIGHT_DECAY = { shell: 2, burst: 1 } as const;
 const TUBE_LABEL = { above: 130, least: 260, most: 800, x: -81 } as const;
 const GAS_LABEL = { share: 0.42, side: 18, jet: 120, least: 24, ahead: 6 } as const;
@@ -86,6 +78,7 @@ const FACE_LIFT = 0.03;
 const CORE_LABEL: Point = [0.12, -0.12, FACE_LIFT];
 const FULL_WAKE_SPEED = 30;
 const LEAST_WAKE = 0.25;
+const HALF_SHELL_MIDDLE = 31;
 const WAKE_ENDS_AT = -6;
 
 type Eased = keyof typeof EASE_S;
@@ -144,6 +137,7 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
   let shape: AreaShape = 'tall';
   let flashStrength = 0;
   let finale: FinaleShow | null = null;
+  let shellLook = '';
 
   const settle = () => Object.assign(shares, wanted(state));
   const turnNow = () => easeInOutCubic(shares.turn) * QUARTER_TURN;
@@ -167,7 +161,6 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
     const { height, travel } = state.reading.shell;
     if (shown === 'bench') return SHELL_ON_STAND;
     if (shown === 'tube') return [0, TUBE.shellStart + travel, 0];
-    if (shown === 'pair') return plus(burstPlace(), pairPlace(shape));
     return [0, height, 0];
   };
 
@@ -216,7 +209,8 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
     shell.setLid(lidNow());
     shell.fuse.set(fuseShare, lit);
     if (shown === 'bench') shell.setTurn(swayNow());
-    else shell.setTurn(shown === 'pair' ? turnNow() : 0);
+    else shell.setTurn(shown === 'tube' ? 0 : turnNow());
+    shellLook = [state.packing, ...EASED.map((id) => shares[id])].join();
   };
 
   const emberShare = (burning: number) => {
@@ -281,6 +275,7 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
       phase,
       age,
       cut: view.cut,
+      turn: turnNow(),
       reach: reach(fastest.speed, fastest.size, age ?? 0) * MM_PER_M,
     });
     const least = LEAST_WAKE * smoothstep(speed, WAKE_ENDS_AT, 0);
@@ -316,7 +311,7 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
     const light = mergedLight(night.lights);
     glow.position.copy(light.place);
     glow.color.setRGB(...light.glow.toArray(), SRGBColorSpace);
-    glow.intensity = shown === 'pair' ? BURST_LIGHT.pair : BURST_LIGHT.shore;
+    glow.intensity = BURST_LIGHT.power;
     glow.distance = BURST_LIGHT.reach;
     glow.decay = LIGHT_DECAY.burst;
   };
@@ -335,7 +330,8 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
     const scale = shell.root.scale.x;
     const { position } = shell.fuse.ember;
     const drop = inGas ? Math.max(-GAS_LIGHT.below, 20 - y) : position.y;
-    glow.position.set(x, y + drop * scale, z + ahead * scale);
+    const [aheadX, , aheadZ] = turned([0, 0, ahead * scale], shell.root.rotation.y);
+    glow.position.set(x + aheadX, y + drop * scale, z + aheadZ);
     glow.intensity = (inGas ? tube.blaze() : Number(lit)) * power * scale * scale;
     glow.distance = far * scale;
     glow.decay = LIGHT_DECAY.shell;
@@ -403,6 +399,24 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
     refreshLabels();
   };
 
+  const closeUp: CloseUpSubject = {
+    look: () => shellLook,
+    showAlone(draw) {
+      const others = root.children.filter((part) => part.visible && part !== glow);
+      const { visible } = shell.root;
+      const { intensity } = glow;
+      others.forEach((part) => (part.visible = false));
+      shell.root.visible = true;
+      shell.root.position.set(HALF_SHELL_MIDDLE * Math.sin(turnNow()) * shares.cut, 0, 0);
+      glow.intensity = 0;
+      draw();
+      glow.intensity = intensity;
+      shell.root.position.set(...shellPlace());
+      others.forEach((part) => (part.visible = true));
+      shell.root.visible = visible;
+    },
+  };
+
   crack.root.scale.setScalar(REAL_SIZE);
   wake.root.scale.setScalar(REAL_SIZE);
   single.add(burst.root, smoke.root, climber.points, crack.root, wake.root);
@@ -415,6 +429,7 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
 
   return {
     root,
+    closeUp,
     setState(next) {
       state = next;
       if (still) settle();

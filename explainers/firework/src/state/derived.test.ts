@@ -20,6 +20,7 @@ describe('firework derived state', () => {
   it('looks for the view of the chapter, the beat and the air', () => {
     expect(viewOf({ preset: 'box', phase: 3, air: 'off', finale: null })).toBe('bench');
     expect(viewOf({ preset: 'fuse', phase: 19.5, air: 'on', finale: null })).toBe('ride');
+    expect(viewOf({ preset: 'pattern', phase: 18, air: 'on', finale: null })).toBe('ride');
     expect(viewOf({ preset: 'pattern', phase: 25, air: 'on', finale: null })).toBe('pair');
     expect(viewOf({ preset: 'pattern', phase: 35, air: 'on', finale: 0 })).toBe('finale');
     expect(viewOf({ preset: 'pattern', phase: 25, air: 'off', finale: null })).toBe('skyWide');
@@ -32,8 +33,8 @@ describe('firework derived state', () => {
     store.getState().applyPreset('pattern');
     expect(writeAssemblyState(buffer, store.getState())).toBe(buffer);
     expect(buffer.view).toBe(view);
-    expect(buffer).toMatchObject({ phase: 20.5, packing: 'heart', angle: 'front' });
+    expect(buffer).toMatchObject({ phase: 17.5, packing: 'heart', angle: 'front' });
     expect(buffer.view).toEqual(store.getState().view);
-    expect(buffer.reading.beat).toBe('open');
+    expect(buffer.reading.beat).toBe('climb');
   });
 });

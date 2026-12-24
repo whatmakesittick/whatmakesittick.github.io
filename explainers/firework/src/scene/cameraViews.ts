@@ -19,7 +19,11 @@ export interface Shot {
 
 export type RegionSource = (id: RegionId) => Box3;
 
-type Shots = Readonly<Record<CameraView, Shot>>;
+export type FramedView = Exclude<CameraView, 'pair'>;
+
+export type PoseSource = (slopes: FramingSlopes) => CameraPose | null;
+
+type Shots = Readonly<Record<FramedView, Shot>>;
 
 export const MAX_POLAR_ANGLE = 0.62 * Math.PI;
 
@@ -29,7 +33,6 @@ const CLEARANCE_SHARE = 0.05;
 
 const LEVEL: Direction = [0, 0, 1];
 const UP_AT_THE_PAIR: Direction = [0, -0.3, 1];
-const STRAIGHT_BELOW_THE_BURST: Direction = [0.17, -0.24, 1];
 
 const TALL: Shots = {
   bench: { region: 'stand', direction: [0.42, 0.16, 0.89], margin: 1 },
@@ -38,14 +41,12 @@ const TALL: Shots = {
   shore: { region: 'path', direction: LEVEL, margin: 1 },
   sky: { region: 'burst', direction: [0.1, -0.165, 0.98], margin: 0.96 },
   skyWide: { region: 'wideBurst', direction: [0.1, -0.12, 0.99], margin: 1 },
-  pair: { region: 'pairFrame', direction: UP_AT_THE_PAIR, margin: 1 },
   starPair: { region: 'starFrame', direction: UP_AT_THE_PAIR, margin: 1 },
   finale: { region: 'finaleFrame', direction: LEVEL, margin: 1 },
 };
 
 const WIDE: Shots = {
   ...TALL,
-  pair: { ...TALL.pair, direction: STRAIGHT_BELOW_THE_BURST },
   starPair: { ...TALL.starPair, margin: 1.07 },
 };
 
@@ -74,7 +75,7 @@ function fromHeight({ position, target }: CameraPose, height = position.y): Came
 }
 
 export function viewPose(
-  view: CameraView,
+  view: FramedView,
   region: RegionSource,
   slopes: FramingSlopes,
 ): CameraPose {
@@ -84,12 +85,15 @@ export function viewPose(
   return fromHeight(pose, EYE_HEIGHT[view]);
 }
 
-export function cameraViews(region: RegionSource): Record<CameraView, CustomView> {
+export function cameraViews(
+  region: RegionSource,
+  besideTheCard: PoseSource,
+): Record<CameraView, CustomView> {
   return Object.fromEntries(
     CAMERA_VIEW_IDS.map((view): [CameraView, CustomView] => [
       view,
       {
-        pose: (slopes) => viewPose(view, region, slopes),
+        pose: view === 'pair' ? besideTheCard : (slopes) => viewPose(view, region, slopes),
         distance: LIMITS[view],
         follow: WITH_THE_SHELL.includes(view) ? 'position' : undefined,
       },

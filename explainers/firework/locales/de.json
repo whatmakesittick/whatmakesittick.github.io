@@ -9,7 +9,8 @@
   },
   "stage": {
     "label": "Interaktives Modell einer Kugelbombe",
-    "gauge": "Diese Kugelbombe"
+    "gauge": "Diese Kugelbombe",
+    "closeUp": "Kugelbombe aus der Nähe"
   },
   "timeline": {
     "label": "Zeitleiste des Feuerwerks",
@@ -191,7 +192,7 @@
       "scale": "Verglichen mit der Kugel am Himmel ist der aufgeschnittene Stern etwa 5.000-mal zu groß gezeichnet. In einer Kugelbombe dieser Größe ist ein echter Stern ungefähr so dick wie eine Murmel. Auch hier läuft alles in Zeitlupe. Wo die eine Farbe aufhört und die nächste anfängt, haben wir selbst festgelegt."
     },
     "pattern": {
-      "scale": "Verglichen mit dem Bild am Himmel ist die Kugelbombe tausendmal zu groß gezeichnet. In wahrer Größe wäre sie gar nicht zu sehen. Das Herz und die anderen flachen Muster drehen sich Ihnen höflich zu. Echte tun das nie mit Absicht. Wie viele Sterne in den flachen Mustern, im Ring und in der inneren Kugel stecken, haben wir ebenfalls selbst festgelegt."
+      "scale": "Das kleine Bild in der Ecke zeigt die Kugelbombe aus der Nähe. Im selben Maßstab wie das Feuerwerk am Himmel wäre sie gar nicht zu sehen. Das Herz und die anderen flachen Muster drehen sich Ihnen höflich zu. Echte tun das nie mit Absicht. Wie viele Sterne in den flachen Mustern, im Ring und in der inneren Kugel stecken, haben wir ebenfalls selbst festgelegt."
     }
   },
   "parts": {

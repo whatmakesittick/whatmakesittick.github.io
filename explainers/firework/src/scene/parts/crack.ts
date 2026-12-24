@@ -1,19 +1,27 @@
-import { DoubleSide, Group, Mesh, PlaneGeometry } from 'three';
-import type { Texture, Vector3 } from 'three';
+import { DoubleSide, Group, Mesh, PlaneGeometry, Vector3 } from 'three';
+import type { Texture } from 'three';
 import { clamp, smoothstep } from '@core/math';
 import { SHELL } from '../../model/geometry';
 import { BURST_FROM } from '../../model/phases';
 import { shards } from '../geometry/shards';
-import { KEY_DIRECTION } from '../lighting';
+import { aimKey } from '../lighting';
 import type { PartContext } from './context';
 import { FlashGate } from '../flashGate';
 import { FACING_VERTEX, FIRE_TONE, NOISE } from './glsl';
 import { LAID_OVER, neverHit, shaded } from './material';
 import { give, numbers } from './uniforms';
 
+export interface CrackPose {
+  phase: number;
+  age: number | null;
+  cut: boolean;
+  turn: number;
+  reach: number;
+}
+
 export interface Crack {
   readonly root: Group;
-  set(pose: { phase: number; age: number | null; cut: boolean; reach: number }): void;
+  set(pose: CrackPose): void;
   update(deltaSeconds: number): boolean;
 }
 
@@ -87,7 +95,7 @@ export function buildCrack(context: PartContext, kraft: Texture): Crack {
     uHeat: 0,
     uTime: 0,
   });
-  const uKey: { value: Vector3 } = { value: KEY_DIRECTION };
+  const uKey = { value: new Vector3() };
   const pieces = new Mesh(
     context.tracker.track(shards(SHELL.radius)),
     shaded(
@@ -112,11 +120,13 @@ export function buildCrack(context: PartContext, kraft: Texture): Crack {
   let heat = 0;
   return {
     root,
-    set({ phase, age, cut, reach }) {
+    set({ phase, age, cut, turn, reach }) {
       const from = cut ? BURST_FROM : CRACK_FROM;
       const opening = smoothstep(phase, from, from + (cut ? OPENS_IN.cut : OPENS_IN.closed));
       const flown = age === null ? 0 : reach * PIECES_LEAD;
       root.visible = phase >= from && flown < PIECES_GONE_MM;
+      root.rotation.y = turn;
+      aimKey(uKey.value, turn);
       give(uniforms, {
         uSeam: opening * SEAM_MM,
         uFly: flown,

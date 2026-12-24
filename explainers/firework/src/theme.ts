@@ -25,6 +25,8 @@ export const NIGHT = {
   flash: '#ffe2b8',
 } as const;
 
+export const CLOSE_UP = { ground: '#101318', frame: '#d8dee6' } as const;
+
 export const SCHEME_COLORS: Readonly<Record<Scheme, FireworkColors>> = {
   dark: {
     phase: {

@@ -1,5 +1,4 @@
 import type { AssemblyState, CameraView, ShowReading } from '../ids';
-import { beatAt } from '../model/phases';
 import { readShow } from '../model/reading';
 import { viewFor } from '../model/shots';
 import type { FireworkState } from './store';
@@ -28,7 +27,7 @@ export function createShowReader(): ShowReader {
 export const liveShow: ShowReader = createShowReader();
 
 export function viewOf({ preset, phase, air, finale }: ViewSource): CameraView {
-  return finale !== null ? 'finale' : viewFor(preset, beatAt(phase), air);
+  return finale !== null ? 'finale' : viewFor(preset, phase, air);
 }
 
 function readings(source: AssemblySource): Omit<AssemblyState, 'view'> {

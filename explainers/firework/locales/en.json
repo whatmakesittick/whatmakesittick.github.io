@@ -9,7 +9,8 @@
   },
   "stage": {
     "label": "Interactive firework shell model",
-    "gauge": "This shell"
+    "gauge": "This shell",
+    "closeUp": "The shell, close up"
   },
   "timeline": {
     "label": "Time in the show",
@@ -191,7 +192,7 @@
       "scale": "Compared with the burst, the cut star is drawn about 5,000 times too big. In a shell of this size, a real star is about as wide as a marble. The burst runs in slow motion here too, and we chose the point where one colour ends and the next begins."
     },
     "pattern": {
-      "scale": "Compared with its burst, the shell is drawn a thousand times too big. At its true size you could not see it at all. The heart and the other flat patterns politely turn to face you, which no real one does on purpose. We also chose how many stars go into each flat pattern, the ring and the inner ball."
+      "scale": "The shell in the corner is a close-up. Drawn to the same scale as its burst, it would be too small to see. The heart and the other flat patterns politely turn to face you, which no real one does on purpose. We also chose how many stars go into each flat pattern, the ring and the inner ball."
     }
   },
   "parts": {

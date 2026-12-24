@@ -1,12 +1,21 @@
 import { lerp } from '@core/math';
 import type { Extent, RegionSpec } from '@core/scene/regions';
-import type { AreaShape, Point, RegionId } from '../ids';
+import type { AreaShape, PackingId, Point, RegionId } from '../ids';
+import { starList } from './packing';
 
 export interface RegionFrame {
   shell: Point;
   burstHeight: number;
   shape: AreaShape;
 }
+
+export interface BurstReach {
+  radius: number;
+  y: number;
+}
+
+const BALL_REACH: BurstReach = { radius: 78, y: -9.2 };
+const PATTERN_REACH: BurstReach = { radius: 64, y: -6.5 };
 
 const BURST_HALF_WIDTH = 82;
 const BURST_BELOW = -90;
@@ -38,11 +47,6 @@ const BURST: RegionSpec = {
   z: FLAT,
 };
 
-const WITH_THE_SHELL: Readonly<Record<AreaShape, RegionSpec>> = {
-  tall: { ...BURST, y: [BURST_BELOW, 235] },
-  wide: { x: [-243, BURST_HALF_WIDTH], y: [BURST_BELOW, 82], z: FLAT },
-};
-
 const WITH_THE_STAR: Readonly<Record<AreaShape, RegionSpec>> = {
   tall: { ...BURST, y: [BURST_BELOW, 168] },
   wide: { x: [-172, BURST_HALF_WIDTH], y: [BURST_BELOW, 82], z: FLAT },
@@ -54,6 +58,10 @@ function moved({ x, y, z }: RegionSpec, [byX, byY, byZ]: Point): RegionSpec {
     y: [y[0] + byY, y[1] + byY],
     z: [z[0] + byZ, z[1] + byZ],
   };
+}
+
+export function burstReach(packing: PackingId): BurstReach {
+  return starList(packing).some(({ layer }) => layer === 'outer') ? BALL_REACH : PATTERN_REACH;
 }
 
 export function finaleRegion(shareLeftOfGauge: number): RegionSpec {
@@ -76,8 +84,6 @@ export function regionSpec(id: RegionId, { shell, burstHeight, shape }: RegionFr
       return moved(BURST, burst);
     case 'wideBurst':
       return WIDE_BURST;
-    case 'pairFrame':
-      return moved(WITH_THE_SHELL[shape], burst);
     case 'starFrame':
       return moved(WITH_THE_STAR[shape], burst);
     case 'finaleFrame':

@@ -11,7 +11,6 @@ import {
   SHELL_ON_STAND,
   STAR_CUT_SCALE,
   TUBE,
-  pairPlace,
   starPlace,
 } from './geometry';
 
@@ -31,12 +30,10 @@ describe('geometry', () => {
     expect(TUBE.bore).toBeGreaterThan(2 * SHELL.radius);
   });
 
-  it('hangs the shell and the star clear of the burst', () => {
+  it('hangs the star clear of the burst', () => {
     AREA_SHAPE_IDS.forEach((shape) => {
-      const [shellX, shellY] = pairPlace(shape);
       const [starX, starY] = starPlace(shape);
       const starRadius = (OUTER.size / 2) * STAR_CUT_SCALE;
-      expect(Math.hypot(shellX, shellY)).toBeGreaterThan(SHELL.radius + WIDEST_BURST_REACH);
       expect(Math.hypot(starX, starY)).toBeGreaterThan(starRadius + WIDEST_BURST_REACH);
     });
   });

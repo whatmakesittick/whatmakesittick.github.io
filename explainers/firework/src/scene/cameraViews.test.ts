@@ -1,18 +1,18 @@
 import { PerspectiveCamera, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
-import { toRadians } from '@core/math';
 import { regionFromSpec } from '@core/scene/regions';
 import type { FramingSlopes } from '@core/scene/lens';
 import { AREA_SHAPE_IDS, CAMERA_VIEW_IDS, PACKING_IDS } from '../ids';
-import type { AreaShape, CameraView, Point } from '../ids';
+import type { AreaShape, Point } from '../ids';
 import { finaleShells } from '../model/finale';
 import { FUSE, climbSpeedAt, heightAt } from '../model/flight';
-import { JETTY, SHELL, SHELL_ON_STAND, pairPlace, starPlace } from '../model/geometry';
+import { JETTY, SHELL, SHELL_ON_STAND, starPlace } from '../model/geometry';
 import { starList } from '../model/packing';
 import { finaleRegion, regionSpec } from '../model/regions';
 import { areaShape } from '../model/shots';
 import { starPosition } from '../model/starMotion';
 import { MAX_POLAR_ANGLE, cameraViews, finaleShare, polarLimit, viewPose } from './cameraViews';
+import type { FramedView } from './cameraViews';
 
 const FOV = 45;
 const SLOPE = Math.tan((FOV * Math.PI) / 360);
@@ -20,12 +20,13 @@ const SLOPES: Readonly<Record<AreaShape, FramingSlopes>> = {
   tall: { vertical: SLOPE * 0.78, horizontal: SLOPE * 0.61 },
   wide: { vertical: SLOPE * 0.74, horizontal: SLOPE * 0.92 },
 };
+const FRAMED_VIEWS = CAMERA_VIEW_IDS.filter((view) => view !== 'pair');
 const EDGE = 1.02;
 const GAUGE_SLACK = 12;
 const AGES = [0.5, 1, 1.8, 2.4];
 const FUSES = [FUSE.min, 3, 4, FUSE.default, 7, FUSE.max];
 
-function framed(view: CameraView, shape: AreaShape, fuse: number, shell: Point = SHELL_ON_STAND) {
+function framed(view: FramedView, shape: AreaShape, fuse: number, shell: Point = SHELL_ON_STAND) {
   const burstHeight = heightAt(fuse);
   const slopes = SLOPES[shape];
   const pose = viewPose(
@@ -77,30 +78,20 @@ describe.each(AREA_SHAPE_IDS)('firework camera views in a %s area', (shape) => {
     ring(inTheAir, SHELL.radius / 1000).forEach((point) => expect(ride.fits(point)).toBe(true));
   });
 
-  it.each(['sky', 'pair', 'starPair'] as const)('keeps the whole burst in %s', (view) => {
+  it.each(['sky', 'starPair'] as const)('keeps the whole burst in %s', (view) => {
     const { fits, position } = framed(view, shape, FUSE.default);
     expect(position.y).toBeGreaterThan(0);
     expect(burstPlaces(FUSE.default).filter((point) => !fits(point))).toEqual([]);
-  });
-
-  it('sees the flat heart as a line from the side', () => {
-    const { position } = framed('pair', shape, FUSE.default);
-    expect(Math.abs(position.x / position.z)).toBeLessThan(Math.tan(toRadians(2)));
   });
 
   it('looks up at the burst of every fuse from above the water', () => {
     FUSES.forEach((fuse) => expect(framed('sky', shape, fuse).position.y).toBeGreaterThan(0));
   });
 
-  it('keeps the shell and the star beside their burst', () => {
-    const height = heightAt(FUSE.default);
-    const beside = ([x, y, z]: Point): Point => [x, y + height, z];
-    const pair = framed('pair', shape, FUSE.default);
-    const star = framed('starPair', shape, FUSE.default);
-    ring(beside(pairPlace(shape)), SHELL.radius).forEach((point) =>
-      expect(pair.fits(point)).toBe(true),
-    );
-    ring(beside(starPlace(shape)), 39).forEach((point) => expect(star.fits(point)).toBe(true));
+  it('keeps the star beside its burst', () => {
+    const [x, y, z] = starPlace(shape);
+    const { fits } = framed('starPair', shape, FUSE.default);
+    ring([x, y + heightAt(FUSE.default), z], 39).forEach((point) => expect(fits(point)).toBe(true));
   });
 
   it('sees the raft and the burst of every fuse from the shore', () => {
@@ -167,7 +158,10 @@ describe('the camera of the finale', () => {
 });
 
 describe('firework camera limits', () => {
-  const views = cameraViews(() => regionFromSpec({ x: [-1, 1], y: [-1, 1], z: [0, 0] }));
+  const views = cameraViews(
+    () => regionFromSpec({ x: [-1, 1], y: [-1, 1], z: [0, 0] }),
+    () => null,
+  );
 
   it('follows the shell only in the tube and beside it', () => {
     const following = CAMERA_VIEW_IDS.filter((view) => views[view].follow === 'position');
@@ -176,7 +170,7 @@ describe('firework camera limits', () => {
 
   it('opens every view inside its own zoom limits', () => {
     AREA_SHAPE_IDS.forEach((shape) =>
-      CAMERA_VIEW_IDS.forEach((view) => {
+      FRAMED_VIEWS.forEach((view) => {
         const { position, target } = framed(view, shape, FUSE.default);
         const { min = 0, max = Infinity } = views[view].distance ?? {};
         const distance = position.distanceTo(target);
@@ -188,7 +182,7 @@ describe('firework camera limits', () => {
 
   it('lets every opening pose pass the limit that keeps the eye above the water', () => {
     AREA_SHAPE_IDS.forEach((shape) =>
-      CAMERA_VIEW_IDS.forEach((view) => {
+      FRAMED_VIEWS.forEach((view) => {
         const { position, target } = framed(view, shape, FUSE.default);
         const distance = position.distanceTo(target);
         const angle = Math.acos((position.y - target.y) / distance);

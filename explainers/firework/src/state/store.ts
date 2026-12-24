@@ -12,7 +12,7 @@ import type {
   ViewOptions,
 } from '../ids';
 import { FUSE } from '../model/flight';
-import { CYCLE_UNITS, MOMENTS, MOMENT_STILLS, STILLS, phaseAt } from '../model/phases';
+import { BURST_FROM, CYCLE_UNITS, MOMENTS, MOMENT_STILLS, STILLS, phaseAt } from '../model/phases';
 import { prefersReducedMotion } from '../reducedMotion';
 import { BASE_TIMELINE } from '../timeline';
 import { viewOf } from './derived';
@@ -49,6 +49,7 @@ type Change = Partial<FireworkStoreState>;
 const START_PRESET = 'box' as const satisfies PresetId;
 const PLAYING_MOMENTS: readonly MomentId[] = ['climbing', 'caseBreaks', 'starsLit'];
 const VIEWS_WITH_SHELL: readonly CameraView[] = ['bench', 'ride', 'pair'];
+const PACKING_SEEN_FROM = BURST_FROM - 1;
 
 function resumesLater({ playing, pausedByPreset, phase }: FireworkStoreState): boolean {
   const ended = phase >= CYCLE_UNITS && !prefersReducedMotion();
@@ -63,20 +64,31 @@ function playFrom(phase: number): Change {
   return { phase, playing: true, pausedByPreset: false };
 }
 
+function staysStill({ playing }: FireworkStoreState): boolean {
+  return prefersReducedMotion() && !playing;
+}
+
 function replayBurst(state: FireworkStoreState): Change {
   if (phaseAt(state.phase) !== 'fade') return {};
-  const rests = prefersReducedMotion() && !state.playing;
-  return rests ? restAt(MOMENTS.ballOpen, state) : playFrom(MOMENTS.starsLit);
+  return staysStill(state) ? restAt(MOMENTS.ballOpen, state) : playFrom(MOMENTS.starsLit);
+}
+
+function replayPacking(state: FireworkStoreState): Change {
+  const { preset, phase, playing } = state;
+  if (preset !== 'pattern' || staysStill(state)) return replayBurst(state);
+  const passed = playing ? phase > PACKING_SEEN_FROM : phase >= CYCLE_UNITS;
+  return passed ? playFrom(PACKING_SEEN_FROM) : {};
 }
 
 function choose(
   change: Partial<Pick<FireworkStoreState, 'packing' | 'air' | 'angle'>>,
   state: FireworkStoreState,
+  replay: (state: FireworkStoreState) => Change = replayBurst,
 ): Change {
   const next = { ...state, ...change };
   const { packing, air, angle, finale } = state;
   const same = next.packing === packing && next.air === air && next.angle === angle;
-  return same && finale === null ? {} : { ...change, finale: null, ...replayBurst(state) };
+  return same && finale === null ? {} : { ...change, finale: null, ...replay(state) };
 }
 
 function momentChange(moment: MomentId, state: FireworkStoreState): Change {
@@ -149,7 +161,7 @@ export function createFireworkStore(
             fuse: clamp(seconds, FUSE.min, FUSE.max),
             ...restAt(MOMENTS.ballOpen, get()),
           }),
-        setPacking: (packing) => set(choose({ packing }, get())),
+        setPacking: (packing) => set(choose({ packing }, get(), replayPacking)),
         setAir: (air) => set(choose({ air }, get())),
         setAngle: (angle) => set(choose({ angle }, get())),
         showMoment: (moment) => set(momentChange(moment, get())),

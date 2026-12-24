@@ -11,17 +11,13 @@ const TRAILS_FROM_S = 0.2;
 const CURTAIN_CLOSES_LABELS = 0.05;
 const COLOUR_TURNED = 0.5;
 
-const BURST_VIEWS: readonly CameraView[] = ['shore', 'sky', 'skyWide', 'starPair'];
-const TRAIL_VIEWS: readonly CameraView[] = ['shore', 'sky', 'starPair'];
-const MOST_BESIDE_THE_BURST = 2;
-const FIRST_BESIDE_THE_BURST: Partial<Record<CameraView, readonly PartId[]>> = {
-  pair: ['stars', 'sheet', 'burstCharge'],
-  starPair: ['secondColour', 'burnFront'],
-};
+const BURST_VIEWS: readonly CameraView[] = ['shore', 'sky', 'skyWide', 'pair', 'starPair'];
+const TRAIL_VIEWS: readonly CameraView[] = ['shore', 'sky', 'pair', 'starPair'];
+const BESIDE_THE_STAR: readonly PartId[] = ['secondColour', 'burnFront'];
 const WITH_INNER_BALL: readonly AssemblyState['packing'][] = ['double', 'ring'];
 
 const shellInPicture: Shows = (view, { reading }) =>
-  view === 'bench' || view === 'pair' || (view === 'ride' && reading.shell.whole);
+  view === 'bench' || (view === 'ride' && reading.shell.whole);
 
 const insideTheShell: Shows = (view, state) => state.view.cut && shellInPicture(view, state);
 
@@ -71,10 +67,15 @@ export interface ShownPicture extends Picture {
   closed: number;
 }
 
+function hasRoomWhenWide(id: PartId, view: CameraView): boolean {
+  if (view === 'starPair') return BESIDE_THE_STAR.includes(id);
+  return view !== 'ride' || id !== 'casing';
+}
+
 export function partsInPicture({ view, state, shape }: Picture): readonly PartId[] {
-  const present = PART_IDS.filter((id) => IN_PICTURE[id](view, state));
-  const first = shape === 'wide' ? FIRST_BESIDE_THE_BURST[view] : undefined;
-  return first?.filter((id) => present.includes(id)).slice(0, MOST_BESIDE_THE_BURST) ?? present;
+  return PART_IDS.filter(
+    (id) => IN_PICTURE[id](view, state) && (shape === 'tall' || hasRoomWhenWide(id, view)),
+  );
 }
 
 function only(ids: ReadonlySet<string>, present: readonly string[]): ReadonlySet<string> {

@@ -35,19 +35,10 @@ export const WATER = { level: 0, radius: 1500 } as const;
 export const SKY = { nearHills: 1500, farHills: 2300, dome: 6000 } as const;
 export const JETTY = { from: 400, to: 440, eyeHeight: 2.6 } as const;
 
-const PAIR_PLACES: Readonly<Record<AreaShape, Point>> = {
-  tall: [0, 155, 0],
-  wide: [-165, 0, 0],
-};
-
 const STAR_PLACES: Readonly<Record<AreaShape, Point>> = {
   tall: [0, 125, 0],
   wide: [-130, 0, 0],
 };
-
-export function pairPlace(shape: AreaShape): Point {
-  return PAIR_PLACES[shape];
-}
 
 export function starPlace(shape: AreaShape): Point {
   return STAR_PLACES[shape];
