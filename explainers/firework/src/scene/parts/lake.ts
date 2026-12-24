@@ -32,7 +32,7 @@ void main() {
   float mirror = .05 + .95 * pow(1. - max(dot(-look, up), 0.), 4.);
   vec3 tone = skyTone(back) * (.3 + .62 * mirror);
   float bearing = atan(look.x + up.x * .2, -look.z);
-  float calmer = smoothstep(.25, .75, soft(vec2(bearing * 24., log(away) * 26. - uTime * .3)));
+  float calmer = smoothstep(.3, .7, cloud(vec2(bearing * 15., log(away) * 17. - uTime * .2)));
   float town = pow(soft(vec2(bearing * 31., 1.)), 5.) * exp(-bearing * bearing * 5. + look.y * 7.);
   tone += vec3(.95, .54, .23) * town * (.25 + .75 * calmer);
   vec3 toward = uBurst - vWorld, over = uBurst - cameraPosition;
@@ -41,7 +41,7 @@ void main() {
   float q = length(at * vec3(1., .42, 1.));
   float glint = (exp(-q * q * 1.3) + .32 * exp(-q * 1.1)) * smoothstep(0., uRadius, ahead);
   float side = (bearing - atan(over.x, -over.z)) * length(over.xz) / uRadius;
-  float path = exp(-side * side * .8) * (.12 + .5 * calmer) * step(0., -over.z);
+  float path = exp(-side * side * .8 + look.y * 2.5) * (.12 + .5 * calmer) * step(0., -over.z);
   tone += uGlow * (glint * (.3 + .7 * mirror) + path * .5) * min(1.1, 90. / uRadius);
   for (int i = 0; i < ${LAMPS}; i++) {
     vec3 lamp = uLamps[i] - vWorld;

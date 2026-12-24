@@ -78,7 +78,7 @@ void main() {
   float far = smoothstep(${SKY.nearHills}., ${SKY.farHills}., length(vSpot.xz));
   float rise = clamp(vSpot.y / 210., 0., 1.);
   vec3 tone = mix(vec3(.017, .021, .032), vec3(.04, .049, .078), far);
-  tone += vec3(.03, .018, .01) * exp(-vSpot.y / 26.);
+  tone += vec3(.03, .018, .01) * exp(-max(vSpot.y, 0.) / 26.);
   gl_FragColor = vec4(tone + uGlow * (.035 + .1 * rise), 1.);
 }
 `;
