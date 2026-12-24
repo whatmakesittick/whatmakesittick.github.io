@@ -1,0 +1,87 @@
+import { describe, expect, it } from 'vitest';
+import { PACKING_IDS } from '../ids';
+import type { ShowChoices } from '../ids';
+import { FUSE } from './flight';
+import { starList } from './packing';
+import { BURST_FROM, CYCLE_UNITS, LAUNCH_FROM, MOMENTS } from './phases';
+import { readShow } from './reading';
+
+const STEP = 0.05;
+const BALL: ShowChoices = { packing: 'ball', fuse: FUSE.default, air: 'on' };
+
+function run(choices: ShowChoices, from = 0) {
+  const count = Math.round((CYCLE_UNITS - from) / STEP);
+  return Array.from({ length: count + 1 }, (_, index) => readShow(from + index * STEP, choices));
+}
+
+describe('reading of the show', () => {
+  it('stands still before the launch', () => {
+    const { clock, burstAge, shell, burst } = readShow(3, BALL);
+    expect(clock).toBeNull();
+    expect(burstAge).toBeNull();
+    expect(shell).toMatchObject({ height: 0, speed: 0, travel: 0, fuseShare: 0, whole: true });
+    expect(burst).toMatchObject({ width: 0, starSpeed: 0, glow: 0, flash: 0 });
+  });
+
+  it('changes the clock with every step of the scrubber', () => {
+    const clocks = run(BALL, LAUNCH_FROM).map(({ clock }) => clock ?? 0);
+    clocks.slice(1).forEach((clock, index) => expect(clock).toBeGreaterThan(clocks[index]));
+  });
+
+  it('burns the fuse through at the burst, for every delay', () => {
+    [FUSE.min, FUSE.default, FUSE.max].forEach((fuse) => {
+      const choices = { ...BALL, fuse };
+      expect(readShow(BURST_FROM, choices).shell.fuseShare).toBeCloseTo(1, 6);
+      const shares = run(choices).map(({ shell }) => shell.fuseShare);
+      shares.slice(1).forEach((share, index) => {
+        expect(share).toBeGreaterThanOrEqual(shares[index]);
+      });
+    });
+  });
+
+  it('opens about 150 m wide at the height the shell reached', () => {
+    const last = readShow(CYCLE_UNITS, BALL);
+    expect(last.burst.width).toBeGreaterThan(145);
+    expect(last.burst.width).toBeLessThan(160);
+    expect(last.shell.height).toBeCloseTo(190, 0);
+    expect(last.burst.height).toBeLessThan(last.shell.height);
+    expect(last.shell.whole).toBe(false);
+  });
+
+  it('opens about three times as wide without air', () => {
+    const wide = readShow(CYCLE_UNITS, { ...BALL, air: 'off' }).burst;
+    const ratio = wide.width / readShow(CYCLE_UNITS, BALL).burst.width;
+    expect(ratio).toBeGreaterThan(2.8);
+    expect(ratio).toBeLessThan(3.4);
+    expect(wide.starSpeed).toBeGreaterThan(readShow(CYCLE_UNITS, BALL).burst.starSpeed);
+  });
+
+  it('is halfway through its colours at the moment of the change', () => {
+    const { changed } = readShow(MOMENTS.colourChange, BALL).burst;
+    expect(changed).toBeGreaterThan(0.3);
+    expect(changed).toBeLessThan(0.7);
+  });
+
+  it('lights the sky once per burst and never more than full', () => {
+    PACKING_IDS.forEach((packing) => {
+      const glows = run({ ...BALL, packing }).map(({ burst }) => burst.glow);
+      const peak = glows.indexOf(Math.max(...glows));
+      expect(Math.max(...glows)).toBeLessThanOrEqual(1);
+      glows.slice(1).forEach((glow, index) => {
+        const rose = glow - glows[index];
+        if (index + 1 <= peak) expect(rose).toBeGreaterThanOrEqual(0);
+        else expect(rose).toBeLessThanOrEqual(0);
+      });
+    });
+  });
+
+  it('ends with some stars still burning', () => {
+    PACKING_IDS.forEach((packing) => {
+      const age = readShow(CYCLE_UNITS, { ...BALL, packing }).burstAge ?? 0;
+      const largest = Math.max(...starList(packing).map(({ size }) => size));
+      const longest = starList(packing).filter(({ size }) => size === largest);
+      const lit = longest.filter(({ burn }) => burn > age);
+      expect(lit.length / longest.length).toBeGreaterThan(0.2);
+    });
+  });
+});
