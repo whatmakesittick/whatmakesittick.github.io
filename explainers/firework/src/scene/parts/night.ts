@@ -1,22 +1,14 @@
-import {
-  AdditiveBlending,
-  BackSide,
-  BufferAttribute,
-  BufferGeometry,
-  DoubleSide,
-  Group,
-  Mesh,
-  Points,
-  ShaderMaterial,
-  SphereGeometry,
-  Vector3,
-} from 'three';
+import { BackSide, DoubleSide, Group, Mesh, Points, SphereGeometry, Vector3 } from 'three';
+import type { BufferGeometry } from 'three';
 import { FULL_TURN, lerp } from '@core/math';
 import { seededRandom } from '@core/random';
 import type { Random } from '@core/random';
-import { registered } from '@core/scene/meshes';
 import { SKY, WATER } from '../../model/geometry';
+import { ribbonFaces, shaped } from '../geometry/attributes';
+import { onSphere } from '../geometry/sphere';
 import type { PartContext } from './context';
+import { NOISE, SPOT_VERTEX } from './glsl';
+import { ADDED, shaded } from './material';
 
 export interface NightLight {
   readonly uGlow: { value: Vector3 };
@@ -43,28 +35,20 @@ vec3 skyTone(vec3 look) {
 }
 `;
 
-const DOME_VERTEX = `
-varying vec3 vWorld;
-void main() {
-  vWorld = position;
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
-}
-`;
-
 const DOME_FRAGMENT = `
 uniform vec3 uGlow, uBurst;
 uniform float uRadius;
-varying vec3 vWorld;
+varying vec3 vSpot;
 ${SKY_TONE}
-float noise(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+${NOISE}
 void main() {
-  vec3 look = normalize(vWorld - cameraPosition);
+  vec3 look = normalize(vSpot - cameraPosition);
   vec3 toward = uBurst - cameraPosition;
   float off = length(cross(toward, look)) / (uRadius + 30.);
   float ahead = smoothstep(-.2, .3, dot(normalize(toward), look));
   vec3 lit = uGlow * (.052 * exp(-off * off * .9) + .03 * exp(-off * .8)) * ahead;
-  vec3 tone = skyTone(normalize(vWorld)) + lit;
-  gl_FragColor = vec4(tone + (noise(gl_FragCoord.xy) - .5) * .009, 1.);
+  vec3 tone = skyTone(normalize(vSpot)) + lit;
+  gl_FragColor = vec4(tone + (hash(gl_FragCoord.xy) - .5) * .009, 1.);
 }
 `;
 
@@ -87,25 +71,14 @@ void main() {
 }
 `;
 
-const HILL_VERTEX = `
-attribute float depth;
-varying vec3 vPlace;
-varying float vDepth;
-void main() {
-  vPlace = position;
-  vDepth = depth;
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
-}
-`;
-
 const HILL_FRAGMENT = `
 uniform vec3 uGlow;
-varying vec3 vPlace;
-varying float vDepth;
+varying vec3 vSpot;
 void main() {
-  vec3 near = vec3(.017, .021, .032), far = vec3(.04, .049, .078);
-  float rise = clamp(vPlace.y / 210., 0., 1.);
-  vec3 tone = mix(near, far, vDepth) + vec3(.03, .018, .01) * exp(-vPlace.y / 26.);
+  float far = smoothstep(${SKY.nearHills}., ${SKY.farHills}., length(vSpot.xz));
+  float rise = clamp(vSpot.y / 210., 0., 1.);
+  vec3 tone = mix(vec3(.017, .021, .032), vec3(.04, .049, .078), far);
+  tone += vec3(.03, .018, .01) * exp(-vSpot.y / 26.);
   gl_FragColor = vec4(tone + uGlow * (.02 + .05 * rise), 1.);
 }
 `;
@@ -133,38 +106,24 @@ function wavy(turn: number, shift: number): number {
 }
 
 function ridges(): BufferGeometry {
-  const places: number[] = [];
-  const depths: number[] = [];
-  const faces: number[] = [];
   const random = seededRandom(31);
-  RIDGES.forEach(({ radius, height, depth, trees }) => {
-    const first = depths.length;
-    for (let step = 0; step <= RIDGE_STEPS; step += 1) {
+  const places = RIDGES.flatMap(({ radius, height, depth, trees }) =>
+    Array.from({ length: RIDGE_STEPS + 1 }, (_, step) => {
       const turn = ((step % RIDGE_STEPS) / RIDGE_STEPS) * FULL_TURN;
       const x = Math.cos(turn) * radius;
       const z = Math.sin(turn) * radius;
       const top = height * (0.72 + wavy(turn, depth * 2.2) * 0.6) + random() * trees;
-      places.push(x, depth * -70 - 2, z, x, top, z);
-      depths.push(depth, depth);
-      if (step === RIDGE_STEPS) break;
-      const at = first + step * 2;
-      faces.push(at, at + 1, at + 2, at + 1, at + 3, at + 2);
-    }
-  });
-  const geometry = new BufferGeometry();
-  geometry.setAttribute('position', new BufferAttribute(new Float32Array(places), 3));
-  geometry.setAttribute('depth', new BufferAttribute(new Float32Array(depths), 1));
-  geometry.setIndex(faces);
-  return geometry;
+      return [x, depth * -70 - 2, z, x, top, z];
+    }).flat(),
+  );
+  const faces = [0, (RIDGE_STEPS + 1) * 2].flatMap((first) => ribbonFaces(RIDGE_STEPS, first));
+  return shaped({ position: [places, 3] }, faces);
 }
 
 type Light = readonly [place: Vector3, tone: readonly [number, number, number], size: number];
 
 function skyStar(random: Random): Light {
-  const turn = random() * FULL_TURN;
-  const y = 0.06 + random() * 0.94;
-  const flat = Math.sqrt(1 - y * y);
-  const place = new Vector3(Math.cos(turn) * flat, y, Math.sin(turn) * flat);
+  const place = onSphere(random, 0.06 + random() * 0.94);
   const bright = 0.12 + 0.62 * random() ** 4;
   const tone = [bright * lerp(0.85, 1, random()), bright * 0.94, bright] as const;
   return [place.multiplyScalar(SKY.dome * 0.95), tone, lerp(1.5, 2.6, bright)];
@@ -180,28 +139,19 @@ function townLight(random: Random): Light {
   return [place, [red * bright, green * bright, blue * bright], lerp(1.8, 3.6, random() ** 2)];
 }
 
-function lights(context: PartContext, all: readonly Light[], ratio: { value: number }): Points {
-  const geometry = context.tracker.track(new BufferGeometry());
-  const places = all.flatMap(([place]) => place.toArray());
-  const tones = all.flatMap(([, tone, size]) => [...tone, size]);
-  geometry.setAttribute('position', new BufferAttribute(new Float32Array(places), 3));
-  geometry.setAttribute('tone', new BufferAttribute(new Float32Array(tones), 4));
-  const material = registered(
-    context,
-    'backdrop',
-    new ShaderMaterial({
-      vertexShader: LIGHT_VERTEX,
-      fragmentShader: LIGHT_FRAGMENT,
-      uniforms: { uRatio: ratio },
-      transparent: true,
-      depthWrite: false,
-      blending: AdditiveBlending,
+function lights(context: PartContext, all: readonly Light[]): Points {
+  const uRatio = { value: 1 };
+  const geometry = context.tracker.track(
+    shaped({
+      position: [all.flatMap(([place]) => place.toArray()), 3],
+      tone: [all.flatMap(([, tone, size]) => [...tone, size]), 4],
     }),
   );
+  const material = shaded(context, 'backdrop', [LIGHT_VERTEX, LIGHT_FRAGMENT], { uRatio }, ADDED);
   const points = new Points(geometry, material);
   points.frustumCulled = false;
   points.onBeforeRender = (renderer) => {
-    ratio.value = renderer.getPixelRatio();
+    uRatio.value = renderer.getPixelRatio();
   };
   return points;
 }
@@ -209,42 +159,18 @@ function lights(context: PartContext, all: readonly Light[], ratio: { value: num
 export function buildNight(context: PartContext, light: NightLight): Group {
   const root = new Group();
   const { tracker } = context;
-  const shader = (
-    vertexShader: string,
-    fragmentShader: string,
-    side: typeof BackSide | typeof DoubleSide,
-  ) =>
-    registered(
-      context,
-      'backdrop',
-      new ShaderMaterial({
-        vertexShader,
-        fragmentShader,
-        side,
-        uniforms: { ...light },
-      }),
-    );
   const dome = new Mesh(
     tracker.track(new SphereGeometry(SKY.dome, 32, 20)),
-    shader(DOME_VERTEX, DOME_FRAGMENT, BackSide),
+    shaded(context, 'backdrop', [SPOT_VERTEX, DOME_FRAGMENT], light, { side: BackSide }),
   );
-  const hills = new Mesh(tracker.track(ridges()), shader(HILL_VERTEX, HILL_FRAGMENT, DoubleSide));
+  const hills = new Mesh(
+    tracker.track(ridges()),
+    shaded(context, 'backdrop', [SPOT_VERTEX, HILL_FRAGMENT], light, { side: DoubleSide }),
+  );
   hills.position.y = WATER.level;
   const random = seededRandom(47);
-  const ratio = { value: 1 };
-  root.add(
-    dome,
-    lights(
-      context,
-      Array.from({ length: SKY_STARS }, () => skyStar(random)),
-      ratio,
-    ),
-    hills,
-    lights(
-      context,
-      Array.from({ length: TOWN.lights }, () => townLight(random)),
-      ratio,
-    ),
-  );
+  const stars = Array.from({ length: SKY_STARS }, () => skyStar(random));
+  const town = Array.from({ length: TOWN.lights }, () => townLight(random));
+  root.add(dome, lights(context, stars), hills, lights(context, town));
   return root;
 }

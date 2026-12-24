@@ -18,8 +18,9 @@ import { woundTexture } from '../geometry/paper';
 import { pellet } from '../geometry/pellets';
 import { part } from './context';
 import type { PartContext } from './context';
-import { NOISE, UPRIGHT_VERTEX } from './glsl';
+import { FIRE_TONE, NOISE, UPRIGHT_VERTEX } from './glsl';
 import { LAID_OVER, shaded } from './material';
+import { give, numbers } from './uniforms';
 
 export interface LaunchTube {
   readonly root: Group;
@@ -46,6 +47,7 @@ const GAS = `
 uniform float uBlaze, uTop, uVent, uTime, uShell;
 varying vec2 vSpot;
 ${NOISE}
+${FIRE_TONE}
 void main() {
   float above = max(vSpot.y - ${TUBE.length}., 0.);
   float wide = ${INSIDE}. + above * .42;
@@ -57,17 +59,13 @@ void main() {
   vec2 p = vec2(vSpot.x * .018, vSpot.y * .0085 - uTime * 2.6);
   float swirl = cloud(p + cloud(p * 1.7 + uTime * .6) * 1.1);
   float jet = above / ${JET}.;
-  float dense = mix(1., .5, rise) * mix(1., .55, uVent) * exp(-jet * 1.7);
+  float dense = mix(1., .5, rise) * mix(1., .7, uVent) * exp(-jet * 1.1);
   float body = deep * dense * smoothstep(.1, .75, swirl + .32 * (1. - rise)) * uBlaze;
   body *= smoothstep(0., 26. + above * .3, uTop - vSpot.y + 8.);
-  float heat = clamp(body * 1.35 - uVent * .25 - jet * .55, 0., 1.);
-  vec3 fire = mix(vec3(.5, .1, .02), vec3(1., .46, .12), smoothstep(.08, .5, heat));
-  fire = mix(fire, vec3(1., .8, .46), smoothstep(.48, 1.05, heat));
-  vec2 cell = vec2(vSpot.x * .11, vSpot.y * .035 - uTime * 7.);
-  float spark = step(.985, hash(floor(cell))) * smoothstep(.45, .1, length(fract(cell) - .5));
+  float heat = clamp(body * 1.35 - uVent * .15 - jet * .4, 0., 1.);
   vec3 smoke = vec3(.36, .31, .28) * (.5 + .7 * swirl);
   float veil = clamp(body * .75, 0., .8);
-  gl_FragColor = vec4(fire * heat + smoke * veil * .55 + vec3(1., .72, .36) * spark * body, veil);
+  gl_FragColor = vec4(fireTone(heat) * heat + smoke * veil * .55, veil);
 }
 `;
 
@@ -120,13 +118,7 @@ export function buildLaunchTube(context: PartContext): LaunchTube {
   const root = new Group();
   const gas = new Group();
   const charge = new Group();
-  const uniforms = {
-    uBlaze: { value: 0 },
-    uTop: { value: 1 },
-    uVent: { value: 0 },
-    uTime: { value: 0 },
-    uShell: { value: 0 },
-  };
+  const uniforms = numbers({ uBlaze: 0, uTop: 1, uVent: 0, uTime: 0, uShell: 0 });
   const top = TUBE.length + JET;
   const sheet = new PlaneGeometry(JET_HALF_WIDTH * 2, top).translate(0, top / 2, 0);
   const plume = new Mesh(
@@ -151,14 +143,15 @@ export function buildLaunchTube(context: PartContext): LaunchTube {
     charge,
     blaze: () => uniforms.uBlaze.value * (1 - uniforms.uVent.value),
     set(phase, shellHeight) {
-      const vent = smoothstep(phase, TUBE_EXIT, CLIMB_FROM + 0.6);
       const inTube = shellHeight - TUBE.shellStart < TRAVEL_IN_TUBE;
       const escaped = clamp((phase - TUBE_EXIT) / (CLIMB_FROM - TUBE_EXIT), 0, 1);
-      uniforms.uBlaze.value = smoothstep(phase, GAS_FROM, GAS_FROM + GAS_FULL);
-      uniforms.uTop.value = inTube ? shellHeight : TUBE.length + 75 + escaped * (JET - 100);
-      uniforms.uVent.value = vent;
-      uniforms.uTime.value = phase;
-      uniforms.uShell.value = shellHeight;
+      give(uniforms, {
+        uBlaze: smoothstep(phase, GAS_FROM, GAS_FROM + GAS_FULL),
+        uTop: inTube ? shellHeight : TUBE.length + 75 + escaped * (JET - 100),
+        uVent: smoothstep(phase, TUBE_EXIT, CLIMB_FROM + 0.6),
+        uTime: phase,
+        uShell: shellHeight,
+      });
       gas.visible = phase >= GAS_FROM;
       charge.visible = phase < GAS_FROM;
     },

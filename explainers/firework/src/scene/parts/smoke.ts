@@ -1,29 +1,15 @@
-import {
-  Group,
-  InstancedBufferAttribute,
-  InstancedMesh,
-  Matrix4,
-  Mesh,
-  PlaneGeometry,
-  Vector3,
-} from 'three';
-import { FULL_TURN, lerp } from '@core/math';
+import { Group, InstancedBufferAttribute, InstancedMesh, Matrix4, PlaneGeometry } from 'three';
+import { lerp } from '@core/math';
 import { seededRandom } from '@core/random';
-import { NIGHT } from '../../theme';
+import { onSphere } from '../geometry/sphere';
 import type { PartContext } from './context';
-import { FACING_VERTEX, NOISE } from './glsl';
-import { ADDED, LAID_OVER, shaded } from './material';
+import { NOISE } from './glsl';
+import { LAID_OVER, shaded } from './material';
 import type { NightLight } from './night';
-import { shownColor } from './starShader';
 
 export interface Smoke {
   readonly root: Group;
   setAge(age: number | null): void;
-}
-
-export interface Flash {
-  readonly root: Group;
-  set(strength: number, radius: number): void;
 }
 
 const PUFFS = { full: 24, software: 9 } as const;
@@ -64,17 +50,6 @@ void main() {
 }
 `;
 
-const FLASH_FRAGMENT = `
-uniform vec3 uTone;
-uniform float uStrength;
-varying vec2 vSpot;
-void main() {
-  float d = length(vSpot);
-  float core = exp(-d * d * 26.), veil = pow(max(1. - d, 0.), 3.);
-  gl_FragColor = vec4((mix(uTone, vec3(1.), .5) * core + uTone * veil * .42) * uStrength, 1.);
-}
-`;
-
 export function buildSmoke(context: PartContext, light: NightLight): Smoke {
   const { tracker, software } = context;
   const count = software ? PUFFS.software : PUFFS.full;
@@ -82,11 +57,8 @@ export function buildSmoke(context: PartContext, light: NightLight): Smoke {
   const shape = tracker.track(new PlaneGeometry(2, 2));
   const random = seededRandom(61);
   const puffs = Array.from({ length: count }, () => {
-    const y = random() * 2 - 1;
-    const turn = random() * FULL_TURN;
-    const flat = Math.sqrt(1 - y * y);
-    const place = new Vector3(Math.cos(turn) * flat, y, Math.sin(turn) * flat);
-    return [...place.multiplyScalar(lerp(0.25, 1, random())).toArray(), random()];
+    const place = onSphere(random).multiplyScalar(lerp(0.25, 1, random()));
+    return [...place.toArray(), random()];
   }).flat();
   shape.setAttribute('puff', new InstancedBufferAttribute(new Float32Array(puffs), 4));
   const material = shaded(
@@ -107,32 +79,6 @@ export function buildSmoke(context: PartContext, light: NightLight): Smoke {
     setAge(age) {
       root.visible = age !== null;
       uAge.value = age ?? 0;
-    },
-  };
-}
-
-export function buildFlash(context: PartContext): Flash {
-  const root = new Group();
-  const uStrength = { value: 0 };
-  const uTone = { value: shownColor(NIGHT.flash) };
-  const glow = new Mesh(
-    context.tracker.track(new PlaneGeometry(2, 2)),
-    shaded(
-      context,
-      'backdrop',
-      [FACING_VERTEX, FLASH_FRAGMENT],
-      { uStrength, uTone, uBehind: { value: 0 } },
-      ADDED,
-    ),
-  );
-  glow.frustumCulled = false;
-  root.add(glow);
-  return {
-    root,
-    set(strength, radius) {
-      root.visible = strength > 0;
-      uStrength.value = strength;
-      glow.scale.setScalar(radius);
     },
   };
 }

@@ -4,6 +4,8 @@ import {
   OneFactor,
   OneMinusSrcAlphaFactor,
   ShaderMaterial,
+  Sprite,
+  SpriteMaterial,
 } from 'three';
 import type { ShaderMaterialParameters } from 'three';
 import { registered } from '@core/scene/meshes';
@@ -11,19 +13,13 @@ import type { Group, PartContext } from './context';
 
 type Uniforms = ShaderMaterialParameters['uniforms'];
 
-export const ADDED = {
-  transparent: true,
-  depthWrite: false,
-  blending: AdditiveBlending,
-} as const;
+const GLASSY = { transparent: true, depthWrite: false } as const;
 
-export const LAID_OVER = {
-  transparent: true,
-  depthWrite: false,
-  blending: CustomBlending,
-  blendSrc: OneFactor,
-  blendDst: OneMinusSrcAlphaFactor,
-} as const;
+export const ADDED = { ...GLASSY, blending: AdditiveBlending } as const;
+
+export const MIXED = { ...GLASSY, blending: CustomBlending, blendSrc: OneFactor } as const;
+
+export const LAID_OVER = { ...MIXED, blendDst: OneMinusSrcAlphaFactor } as const;
 
 export function shaded(
   context: PartContext,
@@ -43,4 +39,18 @@ export function shaded(
       uniforms: { ...uniforms } as Uniforms,
     }),
   );
+}
+
+export function glowSprite(
+  context: PartContext,
+  group: Group,
+  color: string,
+  size: number,
+): Sprite {
+  const map = context.textures.glow;
+  const sprite = new Sprite(
+    registered(context, group, new SpriteMaterial({ map, color, ...ADDED })),
+  );
+  sprite.scale.setScalar(size);
+  return sprite;
 }

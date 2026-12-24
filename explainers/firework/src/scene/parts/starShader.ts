@@ -12,6 +12,10 @@ const f = (value: number) => glslFloat(value, 6);
 
 export const STAR_MOTION = `
 uniform float uAir, uClimb, uTurn;
+vec3 turned(vec3 p) {
+  float c = cos(uTurn), s = sin(uTurn);
+  return vec3(p.x * c + p.z * s, p.y, p.z * c - p.x * s);
+}
 vec3 starAt(vec3 launch, float size, float age) {
   vec3 start = launch + vec3(0., uClimb, 0.);
   float speed = max(length(start), 1e-4);
@@ -22,14 +26,10 @@ vec3 starAt(vec3 launch, float size, float age) {
   float free = max(age, 0.);
   float far = mix(speed * free, braked, uAir);
   float fall = mix(${f(GRAVITY / 2)} * free * free, ${f(SINK.metres)} * pow(free, ${f(SINK.power)}), uAir);
-  vec3 p = start / speed * far - vec3(0., fall, 0.);
-  float c = cos(uTurn), s = sin(uTurn);
-  return vec3(p.x * c + p.z * s, p.y, p.z * c - p.x * s);
+  return turned(start / speed * far - vec3(0., fall, 0.));
 }
 vec3 placeOf(vec3 launch, float far) {
-  vec3 p = launch / max(length(launch), 1e-4) * far;
-  float c = cos(uTurn), s = sin(uTurn);
-  return vec3(p.x * c + p.z * s, p.y, p.z * c - p.x * s);
+  return turned(launch / max(length(launch), 1e-4) * far);
 }
 float hash(float x) { return fract(sin(x * 91.345) * 47453.5453); }
 `;
@@ -45,72 +45,29 @@ vec3 colourAt(float age) {
 }
 `;
 
-export interface StarUniforms {
-  readonly uAir: { value: number };
-  readonly uClimb: { value: number };
-  readonly uTurn: { value: number };
-  readonly uAge: { value: number };
-  readonly uPhase: { value: number };
-  readonly uFlicker: { value: number };
-  readonly uPixel: { value: number };
-  readonly uSize: { value: number };
-  readonly uFirst: { value: Vector3[] };
-  readonly uSecond: { value: Vector3[] };
-}
+type Layer = 'first' | 'second';
 
 export function shownColor(color: string): Vector3 {
   const { r, g, b } = new Color(color).convertLinearToSRGB();
   return new Vector3(r, g, b);
 }
 
-function shownColors(layer: 'first' | 'second'): Vector3[] {
-  return PALETTE_IDS.map((id) => shownColor(STAR_COLORS[id][layer]));
+function shownColors(layer: Layer): { value: Vector3[] } {
+  return { value: PALETTE_IDS.map((id) => shownColor(STAR_COLORS[id][layer])) };
 }
 
-interface MeanTone {
-  readonly first: Vector3;
-  readonly second: Vector3;
-}
-
-const means = new Map<PackingId, MeanTone>();
-
-export function meanTone(packing: PackingId): MeanTone {
-  const known = means.get(packing);
-  if (known) return known;
+export function meanTone(packing: PackingId, layer: Layer): Vector3 {
   const stars = starList(packing);
-  const mean = (layer: 'first' | 'second') =>
-    stars
-      .reduce((sum, { palette }) => sum.add(shownColor(STAR_COLORS[palette][layer])), new Vector3())
-      .divideScalar(stars.length);
-  const tone = { first: mean('first'), second: mean('second') };
-  means.set(packing, tone);
-  return tone;
+  return stars
+    .reduce((sum, { palette }) => sum.add(shownColor(STAR_COLORS[palette][layer])), new Vector3())
+    .divideScalar(stars.length);
 }
 
-export function createStarUniforms(): StarUniforms {
-  return {
-    uAir: { value: 1 },
-    uClimb: { value: 0 },
-    uTurn: { value: 0 },
-    uAge: { value: 0 },
-    uPhase: { value: 0 },
-    uFlicker: { value: 1 },
-    uPixel: { value: 1 },
-    uSize: { value: 1 },
-    uFirst: { value: shownColors('first') },
-    uSecond: { value: shownColors('second') },
-  };
+export function starColours() {
+  return { uFirst: shownColors('first'), uSecond: shownColors('second') };
 }
 
 const SEED_STEP = 0.6180339887;
-
-function launchOf({ direction, speed, size }: Star): readonly number[] {
-  return [...direction.map((share) => share * speed), size];
-}
-
-function timingOf({ id, burn, changeAt, place }: Star): readonly number[] {
-  return [(id * SEED_STEP) % 1, burn, changeAt, Math.hypot(...place) / MM_PER_M];
-}
 
 type Attribute = typeof BufferAttribute | typeof InstancedBufferAttribute;
 
@@ -119,24 +76,17 @@ export function giveStars(
   stars: readonly Star[],
   repeats: number,
   Kind: Attribute = BufferAttribute,
-): BufferGeometry {
-  const count = stars.length * repeats;
-  const launch = new Float32Array(count * 4);
-  const timing = new Float32Array(count * 4);
-  const palette = new Float32Array(count);
-  stars.forEach((star, index) => {
-    const flight = launchOf(star);
-    const times = timingOf(star);
-    const colour = PALETTE_IDS.indexOf(star.palette);
-    for (let copy = 0; copy < repeats; copy += 1) {
-      const at = index * repeats + copy;
-      launch.set(flight, at * 4);
-      timing.set(times, at * 4);
-      palette[at] = colour;
-    }
-  });
-  geometry.setAttribute('launch', new Kind(launch, 4));
-  geometry.setAttribute('timing', new Kind(timing, 4));
-  geometry.setAttribute('palette', new Kind(palette, 1));
-  return geometry;
+): void {
+  const give = (name: string, size: number, valuesOf: (star: Star) => readonly number[]) => {
+    const values = stars.flatMap((star) => Array<readonly number[]>(repeats).fill(valuesOf(star)));
+    geometry.setAttribute(name, new Kind(new Float32Array(values.flat()), size));
+  };
+  give('launch', 4, ({ direction, speed, size }) => [...direction.map((x) => x * speed), size]);
+  give('timing', 4, ({ id, burn, changeAt, place }) => [
+    (id * SEED_STEP) % 1,
+    burn,
+    changeAt,
+    Math.hypot(...place) / MM_PER_M,
+  ]);
+  give('palette', 1, ({ palette }) => [PALETTE_IDS.indexOf(palette)]);
 }

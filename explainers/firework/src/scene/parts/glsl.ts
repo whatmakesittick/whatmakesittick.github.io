@@ -8,6 +8,21 @@ float soft(vec2 p) {
 float cloud(vec2 p) { return soft(p) * .55 + soft(p * 2.3 + 7.) * .3 + soft(p * 5.1 + 3.) * .15; }
 `;
 
+export const FIRE_TONE = `
+vec3 fireTone(float heat) {
+  vec3 tone = mix(vec3(.6, .13, .02), vec3(1., .5, .16), smoothstep(.06, .5, heat));
+  return mix(tone, vec3(1., .84, .54), smoothstep(.46, 1., heat));
+}
+`;
+
+export const SPOT_VERTEX = `
+varying vec3 vSpot;
+void main() {
+  vSpot = position;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+}
+`;
+
 export const WORLD_VERTEX = `
 varying vec3 vWorld;
 void main() {

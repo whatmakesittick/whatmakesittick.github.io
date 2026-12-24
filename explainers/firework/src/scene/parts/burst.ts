@@ -1,8 +1,6 @@
 import {
-  AdditiveBlending,
   BufferAttribute,
   BufferGeometry,
-  CustomBlending,
   Group,
   InstancedBufferAttribute,
   InstancedMesh,
@@ -11,18 +9,18 @@ import {
   OneFactor,
   OneMinusSrcColorFactor,
   Points,
-  ShaderMaterial,
   Vector2,
 } from 'three';
 import type { Camera, Object3D, WebGLRenderer } from 'three';
-import { registered } from '@core/scene/meshes';
 import type { AirId, PackingId } from '../../ids';
 import { PACKING_IDS } from '../../ids';
 import { OUTER, REAL_SIZE } from '../../model/geometry';
 import { starList } from '../../model/packing';
 import type { PartContext } from './context';
-import { STAR_LOOKS, STAR_MOTION, createStarUniforms, giveStars } from './starShader';
-import type { StarUniforms } from './starShader';
+import { ribbonFaces, shaped } from '../geometry/attributes';
+import { ADDED, MIXED, shaded } from './material';
+import { STAR_LOOKS, STAR_MOTION, giveStars, starColours } from './starShader';
+import { give, numbers } from './uniforms';
 
 export interface BurstPose {
   readonly age: number | null;
@@ -199,75 +197,47 @@ void main() {
 }
 `;
 
-const SCREEN_LIGHT = {
-  transparent: true,
-  depthWrite: false,
-  blending: CustomBlending,
-  blendSrc: OneFactor,
-  blendDst: OneMinusSrcColorFactor,
-} as const;
-const BRIGHTEST_LIGHT = {
-  transparent: true,
-  depthWrite: false,
-  blending: CustomBlending,
-  blendEquation: MaxEquation,
-  blendSrc: OneFactor,
-  blendDst: OneFactor,
-} as const;
-const ADDED_LIGHT = { transparent: true, depthWrite: false, blending: AdditiveBlending } as const;
+const SCREEN_LIGHT = { ...MIXED, blendDst: OneMinusSrcColorFactor } as const;
+const BRIGHTEST_LIGHT = { ...MIXED, blendEquation: MaxEquation, blendDst: OneFactor } as const;
 
 function streakShape(): BufferGeometry {
-  const geometry = new BufferGeometry();
-  const places: number[] = [];
-  const faces: number[] = [];
-  for (let step = 0; step <= SEGMENTS; step += 1) {
+  const places = Array.from({ length: SEGMENTS + 1 }, (_, step) => {
     const share = (step / SEGMENTS) ** 1.3;
-    places.push(-1, share, 0, 1, share, 0);
-    if (step === SEGMENTS) break;
-    const at = step * 2;
-    faces.push(at, at + 1, at + 2, at + 1, at + 3, at + 2);
-  }
-  geometry.setAttribute('position', new BufferAttribute(new Float32Array(places), 3));
-  geometry.setIndex(faces);
-  return geometry;
+    return [-1, share, 0, 1, share, 0];
+  }).flat();
+  return shaped({ position: [places, 3] }, ribbonFaces(SEGMENTS));
 }
 
 export function buildBurst(context: PartContext): Burst {
   const { tracker, software, stillness } = context;
   const root = new Group();
-  const shared: StarUniforms = createStarUniforms();
   const uView = { value: new Vector2(1, 1) };
-  const uLife = { value: 1 };
-  const uGrain = { value: 90 };
-  const uWarm = { value: 0.12 };
-  const sparksEach = software ? SPARKS.software : SPARKS.full;
-  shared.uFlicker.value = stillness ? 0 : 1;
+  const uniforms = numbers({
+    uAir: 1,
+    uClimb: 0,
+    uTurn: 0,
+    uAge: 0,
+    uPhase: 0,
+    uFlicker: stillness ? 0 : 1,
+    uPixel: 1,
+    uSize: 1,
+    uLife: 1,
+    uGrain: 90,
+    uWarm: 0.12,
+    uCount: software ? SPARKS.software : SPARKS.full,
+    uGhost: 0,
+  });
+  const sparksEach = uniforms.uCount.value;
+  const shared = { ...uniforms, ...starColours(), uView };
   const measure = (renderer: WebGLRenderer, _: Object3D, camera: Camera) => {
     renderer.getDrawingBufferSize(uView.value);
-    shared.uPixel.value = (camera.projectionMatrix.elements[5] * uView.value.y) / 2;
+    uniforms.uPixel.value = (camera.projectionMatrix.elements[5] * uView.value.y) / 2;
   };
-  const material = (
-    group: 'stars' | 'trail',
-    vertexShader: string,
-    fragmentShader: string,
-    blending: object,
-    uniforms: object = {},
-  ) =>
-    registered(
-      context,
-      group,
-      new ShaderMaterial({
-        vertexShader,
-        fragmentShader,
-        ...blending,
-        uniforms: { ...shared, uView, uLife, uGrain, uWarm, ...uniforms },
-      }),
-    );
   const capacity = Math.max(...PACKING_IDS.map((id) => starList(id).length));
   const streaks = tracker.track(
     new InstancedMesh(
       tracker.track(streakShape()),
-      material('trail', STREAK_VERTEX, STREAK_FRAGMENT, SCREEN_LIGHT),
+      shaded(context, 'trail', [STREAK_VERTEX, STREAK_FRAGMENT], shared, SCREEN_LIGHT),
       capacity,
     ),
   );
@@ -275,19 +245,22 @@ export function buildBurst(context: PartContext): Burst {
   for (let index = 0; index < capacity; index += 1) streaks.setMatrixAt(index, still);
   const sparks = new Points(
     tracker.track(new BufferGeometry()),
-    material('trail', SPARK_VERTEX, SPARK_FRAGMENT, ADDED_LIGHT, { uCount: { value: sparksEach } }),
+    shaded(context, 'trail', [SPARK_VERTEX, SPARK_FRAGMENT], shared, ADDED),
   );
   const headShape = tracker.track(new BufferGeometry());
   const heads = new Points(
     headShape,
-    material('stars', HEAD_VERTEX, HEAD_FRAGMENT, BRIGHTEST_LIGHT, { uGhost: { value: 0 } }),
+    shaded(context, 'stars', [HEAD_VERTEX, HEAD_FRAGMENT], shared, BRIGHTEST_LIGHT),
   );
   const ghosts = new Points(
     headShape,
-    material('stars', HEAD_VERTEX, HEAD_FRAGMENT, SCREEN_LIGHT, {
-      uGhost: { value: 1 },
-      uAir: { value: 1 },
-    }),
+    shaded(
+      context,
+      'stars',
+      [HEAD_VERTEX, HEAD_FRAGMENT],
+      { ...shared, ...numbers({ uGhost: 1, uAir: 1 }) },
+      SCREEN_LIGHT,
+    ),
   );
   const drawn = [ghosts, sparks, streaks, heads];
   drawn.forEach((object) => {
@@ -316,19 +289,21 @@ export function buildBurst(context: PartContext): Burst {
       geometry.setAttribute('slot', new BufferAttribute(slots, 1));
       giveStars(streaks.geometry, stars, 1, InstancedBufferAttribute);
       streaks.count = stars.length;
-      uLife.value = TRAIL_LIFE[packing];
+      uniforms.uLife.value = TRAIL_LIFE[packing];
       scale = HEAD_SCALE[packing];
     },
     set({ age, phase, climb, air, turn, close, compared }) {
       root.visible = age !== null;
-      shared.uAge.value = age ?? 0;
-      shared.uPhase.value = phase;
-      shared.uClimb.value = climb;
-      shared.uAir.value = air === 'on' ? 1 : 0;
-      shared.uTurn.value = turn;
-      shared.uSize.value = close ? HEAD.close : HEAD.far * scale;
-      uGrain.value = close ? 9000 : 90;
-      uWarm.value = close ? 0.002 : 0.12;
+      give(uniforms, {
+        uAge: age ?? 0,
+        uPhase: phase,
+        uClimb: climb,
+        uAir: air === 'on' ? 1 : 0,
+        uTurn: turn,
+        uSize: close ? HEAD.close : HEAD.far * scale,
+        uGrain: close ? 9000 : 90,
+        uWarm: close ? 0.002 : 0.12,
+      });
       ghosts.visible = compared;
     },
   };

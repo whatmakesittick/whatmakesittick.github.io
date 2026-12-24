@@ -1,13 +1,9 @@
-import { BufferAttribute, BufferGeometry } from 'three';
-
-const SHARED = ['position', 'normal'] as const;
+import type { BufferGeometry } from 'three';
+import { shaped } from './attributes';
 
 export function merged(shapes: readonly BufferGeometry[]): BufferGeometry {
   const flat = shapes.map((shape) => (shape.index ? shape.toNonIndexed() : shape));
-  const whole = new BufferGeometry();
-  SHARED.forEach((name) => {
-    const values = flat.flatMap((shape) => Array.from(shape.getAttribute(name).array));
-    whole.setAttribute(name, new BufferAttribute(new Float32Array(values), 3));
-  });
-  return whole;
+  const joined = (name: string) =>
+    flat.flatMap((shape) => Array.from(shape.getAttribute(name).array));
+  return shaped({ position: [joined('position'), 3], normal: [joined('normal'), 3] });
 }

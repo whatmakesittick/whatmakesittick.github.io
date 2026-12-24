@@ -3,9 +3,10 @@ import { OUTER, STAR_CUT_SCALE } from '../../model/geometry';
 import { CHANGE_SHARE } from '../../model/starMotion';
 import { STAR_COLORS } from '../../theme';
 import type { PartContext } from './context';
-import { FACING_VERTEX, NOISE } from './glsl';
+import { FACING_VERTEX, NOISE, SPOT_VERTEX } from './glsl';
 import { ADDED, shaded } from './material';
 import { shownColor } from './starShader';
+import { give, numbers } from './uniforms';
 
 export interface CutStar {
   readonly root: Group;
@@ -16,15 +17,6 @@ export const STAR_RADIUS = (OUTER.size / 2) * STAR_CUT_SCALE;
 export const CORE_SHARE = 1 - CHANGE_SHARE;
 const HALO = 2.6;
 const POSED = [0.42, -0.34, 0] as const;
-const DULL = { first: '#8a8178', second: '#5f5952' } as const;
-
-const FACE_VERTEX = `
-varying vec3 vSpot;
-void main() {
-  vSpot = position;
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
-}
-`;
 
 const HOT = `
 uniform vec3 uFirst, uSecond;
@@ -33,7 +25,6 @@ vec3 burning() { return mix(uFirst, uSecond, uChanged); }
 `;
 
 const FACE = `
-uniform vec3 uDullFirst, uDullSecond;
 uniform float uTint;
 varying vec3 vSpot;
 ${HOT}
@@ -47,8 +38,7 @@ void main() {
   float grit = cloud(vSpot.xy * 13.) * .6 + hash(floor(vSpot.xy * 72.)) * .4;
   float seam = r - ${CORE_SHARE.toFixed(2)} - (cloud(vSpot.xy * 9.) - .5) * .02;
   float inner = smoothstep(.012, -.012, seam);
-  vec3 dyed = mix(uFirst, uSecond, inner) * .66, dull = mix(uDullFirst, uDullSecond, inner);
-  vec3 tone = mix(dull, dyed, uTint) * (.5 + .62 * grit);
+  vec3 tone = mix(vec3(.54, .5, .46) - inner * .18, mix(uFirst, uSecond, inner) * .66, uTint) * (.5 + .62 * grit);
   tone *= 1. - .55 * exp(-seam * seam * 2600.);
   tone *= .8 + .28 * smoothstep(-.9, .9, vSpot.y - vSpot.x);
   float depth = left - r;
@@ -64,8 +54,7 @@ ${HOT}
 ${NOISE}
 void main() {
   float flame = cloud(vSpot.xy * 5. + vSpot.z * 4. + uTime * .5);
-  vec3 tone = burning() * (.55 + .7 * flame) + vec3(1., .9, .7) * smoothstep(.55, .95, flame) * .6;
-  gl_FragColor = vec4(tone, 1.);
+  gl_FragColor = vec4(burning() * (.5 + flame) + smoothstep(.55, .95, flame) * .5, 1.);
 }
 `;
 
@@ -92,25 +81,20 @@ void main() {
 export function buildCutStar(context: PartContext): CutStar {
   const { tracker } = context;
   const root = new Group();
+  const shares = numbers({ uShare: 1, uChanged: 0, uTime: 0, uTint: 1, uBehind: 1.3 });
   const uniforms = {
+    ...shares,
     uFirst: { value: shownColor(STAR_COLORS.ball.first) },
     uSecond: { value: shownColor(STAR_COLORS.ball.second) },
-    uDullFirst: { value: shownColor(DULL.first) },
-    uDullSecond: { value: shownColor(DULL.second) },
-    uShare: { value: 1 },
-    uChanged: { value: 0 },
-    uTime: { value: 0 },
-    uTint: { value: 1 },
-    uBehind: { value: 1.3 },
   };
   const back = new Mesh(
     tracker.track(new SphereGeometry(1, 40, 24, Math.PI, Math.PI)),
-    shaded(context, 'burnFront', [FACE_VERTEX, BACK], uniforms),
+    shaded(context, 'burnFront', [SPOT_VERTEX, BACK], uniforms),
   );
   root.add(
     new Mesh(
       tracker.track(new CircleGeometry(1, 72)),
-      shaded(context, 'firstColour', [FACE_VERTEX, FACE], uniforms),
+      shaded(context, 'firstColour', [SPOT_VERTEX, FACE], uniforms),
     ),
     back,
   );
@@ -124,10 +108,7 @@ export function buildCutStar(context: PartContext): CutStar {
   return {
     root,
     set({ share, changed, phase, tint }) {
-      uniforms.uShare.value = share;
-      uniforms.uChanged.value = changed;
-      uniforms.uTime.value = phase;
-      uniforms.uTint.value = tint;
+      give(shares, { uShare: share, uChanged: changed, uTime: phase, uTint: tint });
       back.scale.setScalar(Math.max(share, 0.001));
       root.visible = share > 0;
     },

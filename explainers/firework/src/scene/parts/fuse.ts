@@ -1,5 +1,4 @@
 import {
-  AdditiveBlending,
   CylinderGeometry,
   Group,
   Mesh,
@@ -7,11 +6,9 @@ import {
   MeshStandardMaterial,
   PlaneGeometry,
   SphereGeometry,
-  Sprite,
-  SpriteMaterial,
   TorusGeometry,
 } from 'three';
-import type { CanvasTexture, CircleGeometry } from 'three';
+import type { BufferGeometry, CanvasTexture, Material } from 'three';
 import { lerp } from '@core/math';
 import { registered } from '@core/scene/meshes';
 import { chainShaderPatch, glslFloat } from '@core/scene/shaderPatch';
@@ -23,6 +20,7 @@ import { part } from './context';
 import type { PartContext } from './context';
 import { shadeCavity } from './cavity';
 import type { CavityLight } from './cavity';
+import { glowSprite } from './material';
 
 export interface Fuse {
   readonly ember: Group;
@@ -44,8 +42,7 @@ const UNLIT = FUSE_PATH.bottom - 100;
 const CORD = `
 #include <color_fragment>
 float twist = sin(atan(vSpot.x, -vSpot.z) * 5. + vSpot.y * 1.9);
-float weave = sin(atan(vSpot.x, -vSpot.z) * 5. - vSpot.y * 1.9);
-diffuseColor.rgb *= .78 + .2 * smoothstep(-.7, .6, twist) + .1 * smoothstep(.2, .9, weave);
+diffuseColor.rgb *= .78 + .24 * smoothstep(-.7, .6, twist);
 `;
 
 const BURNT = `
@@ -111,7 +108,7 @@ export function buildFuse(context: PartContext, root: Group, light: CavityLight)
   });
   const length = FUSE_PATH.top - CUT_BOTTOM;
   const middle = (FUSE_PATH.top + CUT_BOTTOM) / 2;
-  const mesh = (geometry: CylinderGeometry | CircleGeometry | PlaneGeometry, material = cord) =>
+  const mesh = (geometry: BufferGeometry, material: Material = cord) =>
     new Mesh(context.tracker.track(geometry), material);
   const flank = mesh(
     new CylinderGeometry(
@@ -143,24 +140,12 @@ export function buildFuse(context: PartContext, root: Group, light: CavityLight)
   const ember = new Group();
   const hot = registered(context, 'ember', new MeshBasicMaterial({ color: '#fff0c8' }));
   const halo = (color: string, size: number) => {
-    const material = registered(
-      context,
-      'ember',
-      new SpriteMaterial({
-        map: context.textures.glow,
-        color,
-        blending: AdditiveBlending,
-        depthWrite: false,
-        transparent: true,
-      }),
-    );
-    const sprite = new Sprite(material);
-    sprite.scale.setScalar(size);
+    const sprite = glowSprite(context, 'ember', color, size);
     sprite.position.z = 6;
     return sprite;
   };
   ember.add(
-    mesh(new SphereGeometry(EMBER.radius, 14, 10) as never, hot as never),
+    mesh(new SphereGeometry(EMBER.radius, 14, 10), hot),
     halo('#ff7a24', EMBER.halo),
     halo('#ffd48a', EMBER.core),
   );

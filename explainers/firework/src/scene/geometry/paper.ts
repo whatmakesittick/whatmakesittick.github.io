@@ -4,6 +4,7 @@ import { FULL_TURN, clamp, lerp } from '@core/math';
 import { seededRandom } from '@core/random';
 import type { Random } from '@core/random';
 import { paintedTexture } from './canvas';
+import { onSphere } from './sphere';
 
 const SEED = 811;
 const WIDTH = 1024;
@@ -19,16 +20,8 @@ const COPIES = [-WIDTH, 0, WIDTH];
 const EDGE_ROWS = 40;
 const POLE_HEIGHT = 0.93;
 const CAP_ROWS = 44;
-const CAP_FOLDS = 22;
 
 type Spot = readonly [x: number, y: number];
-
-function randomDirection(random: Random): Vector3 {
-  const y = random() * 2 - 1;
-  const turn = random() * FULL_TURN;
-  const flat = Math.sqrt(1 - y * y);
-  return new Vector3(Math.cos(turn) * flat, y, Math.sin(turn) * flat);
-}
 
 function spotOf({ x, y, z }: Vector3, beside: number): Spot {
   const raw = (Math.atan2(z, -x) / FULL_TURN) * WIDTH;
@@ -37,15 +30,14 @@ function spotOf({ x, y, z }: Vector3, beside: number): Spot {
 }
 
 function meetsPole(start: Vector3, side: Vector3, length: number): boolean {
-  return Array.from({ length: STRIP.steps + 1 }, (_, step) => {
-    const turn = (step / STRIP.steps) * length;
-    return Math.abs(start.y * Math.cos(turn) + side.y * Math.sin(turn));
-  }).some((height) => height > POLE_HEIGHT);
+  const peak = Math.atan2(side.y, start.y);
+  const passes = [peak - Math.PI, peak, peak + Math.PI].some((turn) => turn > 0 && turn < length);
+  return passes && Math.hypot(start.y, side.y) > POLE_HEIGHT;
 }
 
 function strip(random: Random): (across: number) => Spot[] {
-  const axis = randomDirection(random);
-  const along = new Vector3().crossVectors(axis, randomDirection(random)).normalize();
+  const axis = onSphere(random);
+  const along = new Vector3().crossVectors(axis, onSphere(random)).normalize();
   const side = new Vector3().crossVectors(axis, along);
   const length = lerp(STRIP.shortest, STRIP.longest, random());
   if (meetsPole(along, side, length)) return strip(random);
@@ -84,8 +76,6 @@ function paintStrip(context: CanvasRenderingContext2D, random: Random): void {
     context.lineWidth = 5;
     context.strokeStyle = 'rgba(48,29,10,.2)';
     context.stroke();
-    context.lineWidth = 2;
-    context.stroke();
     context.fill();
     context.lineWidth = 0.7;
     fibres.forEach((spots, index) => {
@@ -101,10 +91,6 @@ function paintCap(context: CanvasRenderingContext2D, top: number): void {
   context.fillRect(0, top - 2, WIDTH, CAP_ROWS + 4);
   context.fillStyle = CAP;
   context.fillRect(0, top, WIDTH, CAP_ROWS);
-  context.fillStyle = 'rgba(70,44,18,.22)';
-  for (let fold = 0; fold < CAP_FOLDS; fold += 1) {
-    context.fillRect((fold / CAP_FOLDS) * WIDTH, top, 5, CAP_ROWS);
-  }
 }
 
 export function woundTexture(): CanvasTexture {

@@ -1,9 +1,9 @@
-import { CircleGeometry, Mesh, ShaderMaterial, Vector3 } from 'three';
-import { registered } from '@core/scene/meshes';
+import { CircleGeometry, Mesh, Vector3 } from 'three';
 import { WATER } from '../../model/geometry';
 import type { Point } from '../../ids';
 import type { PartContext } from './context';
 import { NOISE, WORLD_VERTEX } from './glsl';
+import { shaded } from './material';
 import { SKY_TONE } from './night';
 import type { NightLight } from './night';
 
@@ -53,16 +53,9 @@ void main() {
 `;
 
 export function buildLake(context: PartContext, light: NightLight, lamps: readonly Point[]): Mesh {
-  const material = registered(
-    context,
-    'backdrop',
-    new ShaderMaterial({
-      vertexShader: WORLD_VERTEX,
-      fragmentShader: FRAGMENT,
-      uniforms: { ...light, uLamps: { value: lamps.map((place) => new Vector3(...place)) } },
-    }),
-  );
-  const lake = new Mesh(context.tracker.track(new CircleGeometry(WATER.radius, 72)), material);
+  const uLamps = { value: lamps.map((place) => new Vector3(...place)) };
+  const water = shaded(context, 'backdrop', [WORLD_VERTEX, FRAGMENT], { ...light, uLamps });
+  const lake = new Mesh(context.tracker.track(new CircleGeometry(WATER.radius, 72)), water);
   lake.rotation.x = -Math.PI / 2;
   lake.position.y = WATER.level;
   return lake;

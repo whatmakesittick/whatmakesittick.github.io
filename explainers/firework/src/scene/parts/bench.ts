@@ -1,15 +1,5 @@
-import {
-  CircleGeometry,
-  Color,
-  CylinderGeometry,
-  Group,
-  Mesh,
-  ShaderMaterial,
-  TorusGeometry,
-  Vector3,
-} from 'three';
+import { CircleGeometry, CylinderGeometry, Group, Mesh, TorusGeometry, Vector3 } from 'three';
 import { FULL_TURN } from '@core/math';
-import { registered } from '@core/scene/meshes';
 import { SHELL, SHELL_ON_STAND } from '../../model/geometry';
 import { NIGHT } from '../../theme';
 import { FINISH } from '../finishes';
@@ -17,6 +7,9 @@ import { KEY_DIRECTION } from '../lighting';
 import { part } from './context';
 import { NOISE, WORLD_VERTEX } from './glsl';
 import type { PartContext } from './context';
+import { shaded } from './material';
+import { shownColor } from './starShader';
+import { give, numbers } from './uniforms';
 
 export interface Bench {
   readonly root: Group;
@@ -31,16 +24,10 @@ const LEG = { wire: 2, spread: 13 } as const;
 const FOOT_RADIUS = RING.radius + LEG.spread;
 
 const FRAGMENT = `
-uniform vec3 uKey, uCentre, uRoom, uFeet[${LEGS}], uKnees[${LEGS}];
+uniform vec3 uKey, uCentre, uRoom, uFeet[${LEGS}];
 uniform float uTurn, uLid, uStand;
 varying vec3 vWorld;
 ${NOISE}
-float bar(vec2 p, vec3 a, vec3 b) {
-  vec2 from = a.xz - uKey.xz * a.y / uKey.y, to = b.xz - uKey.xz * b.y / uKey.y, d = to - from;
-  float t = clamp(dot(p - from, d) / dot(d, d), 0., 1.);
-  float blur = .8 + 5. * t;
-  return (1. - smoothstep(1.4, 2. + blur, length(p - from - d * t))) * mix(.85, .45, t);
-}
 float ball() {
   vec3 away = uCentre - vWorld;
   float along = dot(away, uKey);
@@ -57,16 +44,14 @@ float ball() {
 void main() {
   vec2 p = vWorld.xz;
   float shade = ball();
-  vec3 ringTop = vec3(0., ${RING.height.toFixed(1)}, 0.);
-  vec2 ring = p - ringTop.xz + uKey.xz * ringTop.y / uKey.y;
+  vec2 ring = p + uKey.xz * ${RING.height} / uKey.y;
   shade = max(shade, (1. - smoothstep(1.5, 6., abs(length(ring) - ${RING.radius}.))) * .6);
-  for (int i = 0; i < ${LEGS}; i++) shade = max(shade, bar(p, uFeet[i], uKnees[i]));
   float below = length(p) / 74.;
   float contact = .5 * exp(-below * below * 1.4);
   for (int i = 0; i < ${LEGS}; i++) contact = max(contact, .75 * exp(-length(p - uFeet[i].xz) * .28));
   shade *= uStand;
   contact = mix(.75 * exp(-below * below * 2.2), contact, uStand);
-  float pool = exp(-dot(p - vec2(-25., 30.), p - vec2(-25., 30.)) / 52000.);
+  float pool = exp(-pow(length(p - vec2(-25., 30.)) / 228., 2.));
   float plank = soft(p * vec2(.012, .22)) * .5 + soft(p * vec2(.03, .9)) * .32 + soft(p * vec2(.1, 2.6)) * .18;
   vec3 top = vec3(.285, .222, .168) * (.66 + .5 * plank);
   vec3 lit = top * (.2 + .95 * (1. - shade * .8)) * (1. - contact);
@@ -96,27 +81,14 @@ function leg(foot: Vector3, knee: Vector3): CylinderGeometry {
 export function buildBench(context: PartContext): Bench {
   const root = new Group();
   const { feet, knees } = legEnds();
-  const uTurn = { value: 0 };
-  const uLid = { value: 0 };
-  const uStand = { value: 1 };
-  const top = registered(
-    context,
-    'backdrop',
-    new ShaderMaterial({
-      vertexShader: WORLD_VERTEX,
-      fragmentShader: FRAGMENT,
-      uniforms: {
-        uKey: { value: KEY_DIRECTION },
-        uCentre: { value: new Vector3(...SHELL_ON_STAND) },
-        uRoom: { value: new Color(NIGHT.room).convertLinearToSRGB() },
-        uFeet: { value: feet },
-        uKnees: { value: knees },
-        uTurn,
-        uLid,
-        uStand,
-      },
-    }),
-  );
+  const pose = numbers({ uTurn: 0, uLid: 0, uStand: 1 });
+  const top = shaded(context, 'backdrop', [WORLD_VERTEX, FRAGMENT], {
+    ...pose,
+    uKey: { value: KEY_DIRECTION },
+    uCentre: { value: new Vector3(...SHELL_ON_STAND) },
+    uRoom: { value: shownColor(NIGHT.room) },
+    uFeet: { value: feet },
+  });
   const table = new Mesh(context.tracker.track(new CircleGeometry(TABLE_RADIUS, 48)), top);
   table.rotation.x = -Math.PI / 2;
   const ring = part(
@@ -132,20 +104,17 @@ export function buildBench(context: PartContext): Bench {
     ...feet.map((foot, index) => part(context, 'structure', leg(foot, knees[index]), FINISH.brass)),
   );
   root.add(table, stand);
-  const place = (floor: number, standing: boolean) => {
-    table.position.y = floor;
-    stand.visible = standing;
-    uStand.value = standing ? 1 : 0;
-  };
   return {
     root,
     set(turn, lid) {
-      place(0, true);
-      uTurn.value = turn;
-      uLid.value = lid;
+      table.position.y = 0;
+      stand.visible = true;
+      give(pose, { uTurn: turn, uLid: lid, uStand: 1 });
     },
     standIn(floor) {
-      place(floor, false);
+      table.position.y = floor;
+      stand.visible = false;
+      give(pose, { uStand: 0 });
     },
   };
 }

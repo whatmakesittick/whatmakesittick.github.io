@@ -1,4 +1,5 @@
 import { Group, Object3D, PointLight } from 'three';
+import type { Sprite } from 'three';
 import { clamp, easeInOutCubic, lerp, smoothstep, toRadians } from '@core/math';
 import type { MaterialLibrary, PartGroup } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
@@ -6,7 +7,7 @@ import { regionFromSpec } from '@core/scene/regions';
 import { ResourceTracker } from '@core/scene/resources';
 import { compileHidden } from '@core/scene/warmUp';
 import type { AnchorId, AreaShape, AssemblyState, CameraView, PartId, Point, Star } from '../ids';
-import { PART_IDS } from '../ids';
+import { PACKING_IDS, PART_IDS } from '../ids';
 import { heightAt } from '../model/flight';
 import {
   MM_PER_M,
@@ -44,8 +45,9 @@ import type { NightLight } from './parts/night';
 import { buildShell } from './parts/shell';
 import type { Shell } from './parts/shell';
 import { buildShoreline, lampPlaces } from './parts/shoreline';
-import { buildFlash, buildSmoke } from './parts/smoke';
-import type { Flash, Smoke } from './parts/smoke';
+import { glowSprite } from './parts/material';
+import { buildSmoke } from './parts/smoke';
+import type { Smoke } from './parts/smoke';
 import { meanTone, shownColor } from './parts/starShader';
 import { buildWake } from './parts/wake';
 import type { Wake } from './parts/wake';
@@ -54,14 +56,14 @@ const QUARTER_TURN = Math.PI / 2;
 const SWAY = { from: toRadians(-14), to: toRadians(10) } as const;
 const SHOWS_SHELL: readonly CameraView[] = ['bench', 'tube', 'ride', 'pair'];
 const EASE_S = { turn: 0.9, cut: 0.5, tint: 0.4 } as const;
-const FLASH_REACH_M = { far: 62, close: 0.16 } as const;
+const FLASH_WIDTH_M = { far: 110, close: 0.3 } as const;
 const FLASH_ON_SKY = 0.3;
 const FLASH_TONE = shownColor(NIGHT.flash);
 const FULL_GLOW_STARS = 220;
 const LEAST_GLOW_RADIUS_M = 8;
 const TRAIL_LABEL_LAG_S = 0.32;
 const TRAIL_SHOWS_AT_S = 0.2;
-const EMBER_LIGHT = { power: 420, reach: 70, ahead: 9 } as const;
+const EMBER_LIGHT = { power: 420, reach: 70, ahead: 12 } as const;
 const GAS_LIGHT = { power: 34000, reach: 620, below: 150, ahead: 40 } as const;
 const LIGHT_DECAY = 2;
 const TUBE_LABEL = { above: 130, least: 260, most: 800, x: -81 } as const;
@@ -69,6 +71,7 @@ const GAS_LABEL = { share: 0.42, side: 18, jet: 120, least: 24, ahead: 6 } as co
 const CHARGE_LABEL: Point = [22, 22, 12];
 const BURN_LABEL_TURN = toRadians(38);
 const FACE_LIFT = 0.03;
+const CORE_LABEL: Point = [0.12, -0.12, FACE_LIFT];
 const FULL_WAKE_SPEED = 30;
 const LEAST_WAKE = 0.25;
 
@@ -82,7 +85,7 @@ interface Parts {
   readonly tube: LaunchTube;
   readonly burst: Burst;
   readonly smoke: Smoke;
-  readonly flash: Flash;
+  readonly flash: Sprite;
   readonly climber: Climber;
   readonly crack: Crack;
   readonly wake: Wake;
@@ -117,6 +120,9 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
     cut: view.cut ? 1 : 0,
     tint: view.tint ? 1 : 0,
   });
+  const tones = Object.fromEntries(
+    PACKING_IDS.map((id) => [id, [meanTone(id, 'first'), meanTone(id, 'second')]]),
+  );
   const shares = wanted(first);
   let state = first;
   let shown: CameraView = 'bench';
@@ -162,27 +168,25 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
     if (at) label(id).position.set(...at);
   };
 
+  const hang = (id: PartId, home: Object3D, at?: Point) => {
+    home.add(label(id));
+    if (at) place(id, at);
+  };
+
   const hangLabels = () => {
-    const homes: Partial<Record<PartId, Object3D>> = {
-      casing: shell.root,
-      innerStars: shell.root,
-      burstCharge: shell.root,
-      sheet: shell.root,
-      fuse: shell.root,
-      ember: shell.fuse.ember,
-      tube: tube.root,
-      liftCharge: tube.charge,
-      gas: tube.gas,
-      firstColour: star.root,
-      secondColour: star.root,
-      burnFront: star.root,
-    };
-    PART_IDS.forEach((id) => (homes[id] ?? root).add(label(id)));
-    place('casing', PLACES.casing);
-    place('sheet', PLACES.sheet);
-    place('fuse', PLACES.fuse);
-    place('liftCharge', CHARGE_LABEL);
-    place('secondColour', [0.12, -0.12, FACE_LIFT]);
+    root.add(label('shell'), label('stars'), label('trail'));
+    hang('casing', shell.root, PLACES.casing);
+    hang('sheet', shell.root, PLACES.sheet);
+    hang('fuse', shell.root, PLACES.fuse);
+    hang('innerStars', shell.root);
+    hang('burstCharge', shell.root);
+    hang('ember', shell.fuse.ember);
+    hang('tube', tube.root);
+    hang('liftCharge', tube.charge, CHARGE_LABEL);
+    hang('gas', tube.gas);
+    hang('firstColour', star.root);
+    hang('secondColour', star.root, CORE_LABEL);
+    hang('burnFront', star.root);
   };
 
   const refreshShell = () => {
@@ -201,7 +205,7 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
 
   const refreshNight = () => {
     const { height, width, glow: light, changed } = state.reading.burst;
-    const { first: red, second: blue } = meanTone(state.packing);
+    const [red, blue] = tones[state.packing];
     const many = Math.sqrt(Math.min(starList(state.packing).length / FULL_GLOW_STARS, 1));
     night.uBurst.value.set(0, height, 0);
     night.uRadius.value = Math.max(width / 2, LEAST_GLOW_RADIUS_M);
@@ -213,8 +217,10 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
   };
 
   const refreshFlash = () => {
-    flash.root.position.set(...burstPlace());
-    flash.set(flashStrength, shown === 'ride' ? FLASH_REACH_M.close : FLASH_REACH_M.far);
+    flash.position.set(...burstPlace());
+    flash.scale.setScalar(shown === 'ride' ? FLASH_WIDTH_M.close : FLASH_WIDTH_M.far);
+    flash.material.opacity = flashStrength;
+    flash.visible = flashStrength > 0;
     refreshNight();
   };
 
@@ -257,18 +263,15 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
 
   const refreshGlow = () => {
     const [x, y, z] = shellPlace();
-    if (shown === 'tube' && tube.gas.visible) {
-      glow.position.set(x, Math.max(y - GAS_LIGHT.below, 20), z + GAS_LIGHT.ahead);
-      glow.intensity = GAS_LIGHT.power * tube.blaze();
-      glow.distance = GAS_LIGHT.reach;
-      return;
-    }
+    const inGas = shown === 'tube' && tube.gas.visible;
     const lit = shell.root.visible && state.reading.shell.lit && lidNow() < 1;
+    const { power, reach: far, ahead } = inGas ? GAS_LIGHT : EMBER_LIGHT;
     const scale = shell.root.scale.x;
     const { position } = shell.fuse.ember;
-    glow.position.set(x, y + position.y * scale, z + (position.z + EMBER_LIGHT.ahead) * scale);
-    glow.intensity = lit ? EMBER_LIGHT.power * scale * scale : 0;
-    glow.distance = EMBER_LIGHT.reach * scale;
+    const drop = inGas ? Math.max(-GAS_LIGHT.below, 20 - y) : position.y;
+    glow.position.set(x, y + drop * scale, z + ahead * scale);
+    glow.intensity = (inGas ? tube.blaze() : Number(lit)) * power * scale * scale;
+    glow.distance = far * scale;
   };
 
   const placeStarLabels = () => {
@@ -334,7 +337,7 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
   skySet.name = 'sky';
   crack.root.scale.setScalar(REAL_SIZE);
   wake.root.scale.setScalar(REAL_SIZE);
-  skySet.add(burst.root, smoke.root, flash.root, climber.points, crack.root, wake.root);
+  skySet.add(burst.root, smoke.root, flash, climber.points, crack.root, wake.root);
   root.add(bench.root, shell.root, tube.root, skySet, star.root, glow);
   root.add(anchors.shell, anchors.burst);
   hangLabels();
@@ -419,7 +422,7 @@ export function* composeFirework(
     tube,
     burst,
     smoke: buildSmoke(context, night),
-    flash: buildFlash(context),
+    flash: glowSprite(context, 'backdrop', NIGHT.flash, 1),
     climber: buildClimber(context),
     crack,
     wake: buildWake(context),

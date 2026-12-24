@@ -6,8 +6,9 @@ import { BURST_FROM } from '../../model/phases';
 import { shards } from '../geometry/shards';
 import { KEY_DIRECTION } from '../lighting';
 import type { PartContext } from './context';
-import { FACING_VERTEX, NOISE } from './glsl';
+import { FACING_VERTEX, FIRE_TONE, NOISE } from './glsl';
 import { LAID_OVER, shaded } from './material';
+import { give, numbers } from './uniforms';
 
 export interface Crack {
   readonly root: Group;
@@ -66,28 +67,27 @@ const FIRE = `
 uniform float uSize, uHeat, uTime;
 varying vec2 vSpot;
 ${NOISE}
+${FIRE_TONE}
 void main() {
   float d = length(vSpot) / uSize;
   float swirl = cloud(vSpot * (2.2 / uSize) + uTime * 3.) * .5 + cloud(vSpot * (5. / uSize) - uTime * 4.) * .5;
   float body = smoothstep(1., .35, d + (swirl - .5) * .7) * uHeat;
-  vec3 tone = mix(vec3(.75, .2, .04), vec3(1., .62, .24), smoothstep(.05, .5, body));
-  tone = mix(tone, vec3(1., .93, .76), smoothstep(.45, .95, body));
-  gl_FragColor = vec4(tone * body, body * .7);
+  gl_FragColor = vec4(fireTone(body) * body, body * .7);
 }
 `;
 
 export function buildCrack(context: PartContext, kraft: Texture): Crack {
   const root = new Group();
-  const numbers = {
-    uSeam: { value: 0 },
-    uSwell: { value: 0 },
-    uFly: { value: 0 },
-    uCut: { value: 0 },
-    uSize: { value: 1 },
-    uHeat: { value: 0 },
-    uTime: { value: 0 },
-    uBehind: { value: 0 },
-  };
+  const uniforms = numbers({
+    uSeam: 0,
+    uSwell: 0,
+    uFly: 0,
+    uCut: 0,
+    uSize: 1,
+    uHeat: 0,
+    uTime: 0,
+    uBehind: 0,
+  });
   const uKey: { value: Vector3 } = { value: KEY_DIRECTION };
   const pieces = new Mesh(
     context.tracker.track(shards(SHELL.radius)),
@@ -95,13 +95,13 @@ export function buildCrack(context: PartContext, kraft: Texture): Crack {
       context,
       'casing',
       [PIECE_VERTEX, PIECE_FRAGMENT],
-      { ...numbers, uKey, map: { value: kraft } },
+      { ...uniforms, uKey, map: { value: kraft } },
       { side: DoubleSide },
     ),
   );
   const fire = new Mesh(
     context.tracker.track(new PlaneGeometry(FIRE_HALF * 4, FIRE_HALF * 4)),
-    shaded(context, 'backdrop', [FACING_VERTEX, FIRE], numbers, LAID_OVER),
+    shaded(context, 'backdrop', [FACING_VERTEX, FIRE], uniforms, LAID_OVER),
   );
   [pieces, fire].forEach((mesh) => {
     mesh.frustumCulled = false;
@@ -113,13 +113,15 @@ export function buildCrack(context: PartContext, kraft: Texture): Crack {
       const opening = smoothstep(phase, CRACK_FROM, BURST_FROM + 0.05);
       const flown = age === null ? 0 : reach * PIECES_LEAD;
       root.visible = phase >= (cut ? BURST_FROM : CRACK_FROM) && flown < PIECES_GONE_MM;
-      numbers.uSeam.value = opening * SEAM_MM;
-      numbers.uSwell.value = opening * SWELL_MM;
-      numbers.uFly.value = flown;
-      numbers.uCut.value = cut ? 1 : 0;
-      numbers.uSize.value = SHELL.radius * 0.94 + flown * 0.42;
-      numbers.uHeat.value = opening * clamp(1.1 - flown / FIRE_GONE_MM, 0, 1) ** 1.6;
-      numbers.uTime.value = phase;
+      give(uniforms, {
+        uSeam: opening * SEAM_MM,
+        uSwell: opening * SWELL_MM,
+        uFly: flown,
+        uCut: cut ? 1 : 0,
+        uSize: SHELL.radius * 0.94 + flown * 0.42,
+        uHeat: opening * clamp(1.1 - flown / FIRE_GONE_MM, 0, 1) ** 1.6,
+        uTime: phase,
+      });
     },
   };
 }
