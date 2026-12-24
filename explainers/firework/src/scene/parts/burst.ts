@@ -42,13 +42,13 @@ const SEGMENTS = 26;
 const HEAD = { far: 2.5, close: OUTER.size * REAL_SIZE } as const;
 const TRAIL_LIFE: Readonly<Record<PackingId, number>> = {
   ball: 1.5,
-  double: 1.35,
+  double: 0.5,
   ring: 1.4,
   heart: 0.42,
 };
 const HEAD_SCALE: Readonly<Record<PackingId, number>> = {
   ball: 1,
-  double: 0.95,
+  double: 1.25,
   ring: 1.15,
   heart: 1.5,
 };

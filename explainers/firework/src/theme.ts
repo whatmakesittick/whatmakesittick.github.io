@@ -14,7 +14,7 @@ export interface StarColors {
 
 export const STAR_COLORS: Readonly<Record<PaletteId, StarColors>> = {
   ball: { first: '#ff4a3d', second: '#4d8dff' },
-  core: { first: '#ffc23d', second: '#5fe08a' },
+  core: { first: '#4fe58a', second: '#ffd23d' },
   ring: { first: '#ff9440', second: '#f4efe2' },
   heart: { first: '#ff6f9c', second: '#ff4a3d' },
 };
