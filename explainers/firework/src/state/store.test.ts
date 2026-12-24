@@ -66,6 +66,23 @@ describe('firework store', () => {
     expect(store.getState()).toMatchObject({ playing: false, phase: STILLS.round });
   });
 
+  it('shows the still when a chapter is paused before it has moved', () => {
+    PRESET_IDS.forEach((id) => {
+      const store = createFireworkStore();
+      store.getState().applyPreset(id);
+      store.getState().pause();
+      expect(store.getState()).toMatchObject({ playing: false, phase: STILLS[id] });
+    });
+  });
+
+  it('pauses in place once a chapter is under way', () => {
+    const store = createFireworkStore();
+    store.getState().applyPreset('star');
+    store.setState({ phase: 23 });
+    store.getState().pause();
+    expect(store.getState()).toMatchObject({ playing: false, phase: 23 });
+  });
+
   it('rests a paused reader on the still of every chapter, and plays on from there', () => {
     const store = createFireworkStore();
     store.getState().pause();

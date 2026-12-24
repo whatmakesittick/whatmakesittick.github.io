@@ -85,8 +85,13 @@ function playChapterAfterEnd(store: FireworkStore, cycle: number): FireworkStore
 }
 
 function restOnStills(store: FireworkStore): FireworkStore {
-  const { applyPreset } = store.getState();
+  const { applyPreset, pause } = store.getState();
   store.setState({
+    pause: () => {
+      pause();
+      const { phase, preset, setPhase } = store.getState();
+      if (phase === PRESETS[preset].startAt) setPhase(STILLS[preset]);
+    },
     applyPreset: (id) => {
       applyPreset(id);
       const { playing, preset, setPhase } = store.getState();
