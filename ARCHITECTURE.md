@@ -862,7 +862,7 @@ The catalogue masthead shows a silent loop of a turbofan that comes apart. It is
 hidden from assistive technology and without a link.
 
 - The files are in `public/hero/`, one set per scheme: the video, a poster (its first frame) and a still (the engine apart). Each render has the `--page` colour of its scheme as its ground and a keyframe every 10 frames; keep both in a new render.
-- `index.html` holds one `<picture>` per scheme and `src/site/hero.css` hides the one not in use. The loop stands beside the text from 760px, out of the flow, so the text alone sets the height of the masthead.
+- `index.html` holds one `<picture>` per scheme and `src/site/hero.css` hides the one not in use. The loop stands beside the text from 760px. It may reach `--reach-above` over the row and `--reach-below` under it and sets the height of the row with the rest, so it stays clear of the header controls and the tag filter in every language.
 - `src/site/heroLoop.ts` adds the video over the poster once the page is idle, pauses it out of view and swaps it when `data-theme` changes. With reduced motion, data saver or a 2G connection there is the still and no video.
 - `src/site/scrub.ts` lets a mouse drive the video: the pointer's horizontal position sets the time.
 
