@@ -29,8 +29,12 @@ export function runFinale(store: FireworkStore): FireworkStore {
   store.setState({
     tick: (deltaSeconds) => {
       const now = store.getState();
-      if (now.finale === null) state.tick(deltaSeconds);
-      else store.setState({ finale: nextClock(now, now.finale, deltaSeconds) });
+      if (now.finale === null) {
+        state.tick(deltaSeconds);
+        return;
+      }
+      const finale = nextClock(now, now.finale, deltaSeconds);
+      if (finale !== now.finale) store.setState({ finale });
     },
     play: leaving(state.play),
     pause: leaving(state.pause),

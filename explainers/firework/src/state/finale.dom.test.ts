@@ -82,7 +82,10 @@ describe('the finale in the store', () => {
   it('is one still picture for a reader who asked for less motion', () => {
     vi.stubGlobal('matchMedia', () => ({ matches: true }));
     const store = inTheFinale();
+    const redraw = vi.fn();
+    store.subscribe(redraw);
     store.getState().tick(FINALE.seconds);
+    expect(redraw).not.toHaveBeenCalled();
     expect(store.getState()).toMatchObject({ finale: FINALE.still, playing: false });
     store.getState().toggleFinale();
     expect(store.getState()).toMatchObject({
