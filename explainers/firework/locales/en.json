@@ -122,6 +122,7 @@
     "speedUp": "{{value}} km/h, going up",
     "speedDown": "{{value}} km/h, going down",
     "speedStar": "{{value}} km/h, each star",
+    "speedFastest": "{{value}} km/h, the fastest star",
     "still": "0 km/h",
     "notYet": "still to come",
     "burntOut": "burnt out",
