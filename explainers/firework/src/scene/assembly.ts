@@ -3,7 +3,7 @@ import type { MaterialLibrary } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
 import type { SceneTextures } from '@core/scene/textures';
 import type { AnchorId, AreaShape, AssemblyState, CameraView, PartId, RegionId } from '../ids';
-import { composePlaceholder } from './placeholderAssembly';
+import { composeFirework } from './fireworkAssembly';
 
 export type Compile = (object: Object3D) => Promise<unknown>;
 
@@ -32,5 +32,5 @@ export function createAssembly(
   resources: AssemblyResources,
   state: AssemblyState,
 ): Steps<Assembly> {
-  return composePlaceholder(resources, state);
+  return composeFirework(resources, state);
 }

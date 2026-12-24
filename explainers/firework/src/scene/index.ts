@@ -7,14 +7,10 @@ import type { FireworkStore } from '../state';
 import { bindStore } from './bindings';
 import { FireworkController } from './controller';
 import { LabelRoom } from './labelRoom';
+import { fireworkLight } from './lighting';
 import { PresentLabels } from './presentLabels';
 
 export { SCENE_OPTIONS } from './sceneOptions';
-
-const fireworkLight = (_lighting: SceneShell['lighting'], _scene: SceneShell['scene']) => ({
-  show: (_view: CameraView): void => {},
-  restore: (): void => {},
-});
 
 function onNewView(run: (view: CameraView) => void): (view: CameraView) => void {
   let last: CameraView | null = null;
