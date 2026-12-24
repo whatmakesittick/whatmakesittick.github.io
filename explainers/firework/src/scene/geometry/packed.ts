@@ -4,6 +4,7 @@ import { FULL_TURN, clamp, lerp, smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
 import type { PackingId, Star } from '../../ids';
 import { FUSE_PATH, OUTER, SHEET, SHELL_INSIDE } from '../../model/geometry';
+import { isFlat } from '../../model/packing';
 
 export interface Grain {
   readonly matrix: Matrix4;
@@ -39,7 +40,7 @@ function roomAt(place: Vector3, stars: readonly Ball[], packing: PackingId): num
   const { x, y, z } = place;
   const besideFuse = Math.abs(x) - FUSE_PATH.width / 2;
   const fuse = z > -FUSE_PATH.width ? Math.max(besideFuse, y - FUSE_PATH.top) : Infinity;
-  const sheet = packing === 'heart' ? Math.hypot(x, y) - SHEET.radius : Infinity;
+  const sheet = isFlat(packing) ? Math.hypot(x, y) - SHEET.radius : Infinity;
   return stars.reduce(
     (room, { centre, radius }) => {
       const covers = z > centre.z && centre.z > -BARED_DEPTH;

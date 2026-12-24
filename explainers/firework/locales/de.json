@@ -64,7 +64,10 @@
       "ball": "Kugel",
       "double": "Kugel in der Kugel",
       "ring": "Ring",
-      "heart": "Herz"
+      "heart": "Herz",
+      "smiley": "Smiley",
+      "star": "Five-pointed star",
+      "spiral": "Spiral"
     },
     "air": "Flug der Sterne",
     "airOptions": {

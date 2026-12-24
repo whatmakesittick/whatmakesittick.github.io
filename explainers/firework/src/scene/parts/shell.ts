@@ -18,7 +18,7 @@ import type { MaterialFinish } from '@core/scene/materials';
 import { registered } from '@core/scene/meshes';
 import type { PackingId, Star } from '../../ids';
 import { PACKING_IDS } from '../../ids';
-import { HEART, SHEET, SHELL, SHELL_INSIDE } from '../../model/geometry';
+import { PATTERN, SHEET, SHELL, SHELL_INSIDE } from '../../model/geometry';
 import { isFlat, starList } from '../../model/packing';
 import { STAR_COLORS } from '../../theme';
 import { FINISH } from '../finishes';
@@ -130,12 +130,12 @@ export function buildShell(context: PartContext): Shell {
       'sheet',
       new MeshBasicMaterial({ map: context.textures.shadow, opacity: 0.75, ...GLASSY }),
     ),
-    HEART.count,
+    Math.max(...PACKING_IDS.filter(isFlat).map((id) => starList(id).length)),
   );
   shadows.position
     .copy(KEY_DIRECTION)
     .multiplyScalar(-SHEET_SHADOW.slip / KEY_DIRECTION.z)
-    .setZ(SHEET.thickness - HEART.plane);
+    .setZ(SHEET.thickness - PATTERN.plane);
   const dark = inside('burstCharge', FINISH.filler);
   const floor = solid(new CircleGeometry(SHELL_INSIDE - 1, EDGE_TURNS), dark);
   floor.position.z = -FILLER_DEPTH;
@@ -165,7 +165,7 @@ export function buildShell(context: PartContext): Shell {
       instance.scale.setScalar(star.size / 2);
       instance.updateMatrix();
       stars.setMatrixAt(index, instance.matrix);
-      if (star.palette === 'heart') {
+      if (sheet.visible) {
         instance.matrix.makeTranslation(instance.position);
         shadows.setMatrixAt(index, instance.matrix);
       }
@@ -175,6 +175,7 @@ export function buildShell(context: PartContext): Shell {
     });
     stars.count = drawn.length;
     stars.instanceMatrix.needsUpdate = true;
+    if (sheet.visible) shadows.count = drawn.length;
     shadows.instanceMatrix.needsUpdate = true;
     beside.needsUpdate = true;
   };
@@ -198,13 +199,13 @@ export function buildShell(context: PartContext): Shell {
     setPacking(packing) {
       if (packing === packed) return;
       packed = packing;
+      sheet.visible = isFlat(packing);
+      shadows.visible = sheet.visible;
       drawn = starsInCut(starList(packing));
       const balls = drawn.map(ballOf);
       placeStars(balls);
       placeGrains(packing, balls);
       paint();
-      sheet.visible = isFlat(packing);
-      shadows.visible = sheet.visible;
     },
     setTint(share) {
       if (share === tinted) return;

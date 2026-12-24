@@ -64,7 +64,10 @@
       "ball": "球形",
       "double": "芯入り",
       "ring": "土星",
-      "heart": "ハート"
+      "heart": "ハート",
+      "smiley": "Smiley",
+      "star": "Five-pointed star",
+      "spiral": "Spiral"
     },
     "air": "空気の有無",
     "airOptions": {

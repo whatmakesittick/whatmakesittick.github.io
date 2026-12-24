@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { AREA_SHAPE_IDS } from '../ids';
 import {
   FUSE_PATH,
-  HEART,
+  PATTERN,
   INNER,
   OUTER,
   SHEET,
@@ -21,7 +21,7 @@ describe('geometry', () => {
   it('packs every layer inside the case', () => {
     expect(OUTER.orbit + OUTER.size / 2).toBeLessThanOrEqual(SHELL_INSIDE);
     expect(INNER.orbit + INNER.size / 2).toBeLessThan(OUTER.orbit - OUTER.size / 2);
-    expect(HEART.reach + HEART.size / 2).toBeLessThanOrEqual(SHEET.radius);
+    expect(PATTERN.reach + PATTERN.size / 2).toBeLessThanOrEqual(SHEET.radius);
     expect(SHEET.radius).toBeLessThan(SHELL_INSIDE);
   });
 

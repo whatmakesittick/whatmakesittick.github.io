@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { PACKING_IDS } from '../ids';
 import type { BurstConditions } from '../ids';
 import { INNER, OUTER } from './geometry';
-import { starList } from './packing';
+import { isFlat, starList } from './packing';
 import {
   GRAVITY,
   OUTER_BURN,
@@ -89,9 +90,9 @@ describe('star motion', () => {
     expect(Math.abs(inner - OUTER_SPEED / 2)).toBeLessThan(1);
   });
 
-  it('draws the heart in the sky exactly as it lies on the sheet', () => {
+  it.each(PACKING_IDS.filter(isFlat))('draws the %s in the sky as on the sheet', (packing) => {
     const scale = SHAPE_REACH / OUTER.orbit;
-    starList('heart').forEach((star) => {
+    starList(packing).forEach((star) => {
       const [x, y, z] = starPosition(star, SHAPE_TIME, AT_REST);
       expect(x).toBeCloseTo(star.place[0] * scale, 6);
       expect(y + sink(SHAPE_TIME, 'on')).toBeCloseTo(star.place[1] * scale, 6);

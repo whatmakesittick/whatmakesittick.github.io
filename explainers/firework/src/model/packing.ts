@@ -1,8 +1,8 @@
-import { FULL_TURN } from '@core/math';
+import { FULL_TURN, lerp } from '@core/math';
 import { seededRandom } from '@core/random';
 import type { Random } from '@core/random';
 import type { PackingId, PaletteId, Point, Star, StarLayer } from '../ids';
-import { HEART, INNER, OUTER, RING } from './geometry';
+import { FIVE_POINTED_STAR, HEART, INNER, OUTER, PATTERN, RING, SMILEY, SPIRAL } from './geometry';
 import { CHANGE_SHARE, launchSpeed, starBurn } from './starMotion';
 
 export const BURN_SPREAD = 0.15;
@@ -94,19 +94,71 @@ function heartOutline(share: number): Flat {
   return [-x, y];
 }
 
-function heartPlaces(): Point[] {
+function heartPicture(): Flat[] {
   const outline = Array.from({ length: HEART.count }, (_, index): Flat => {
     const [x, y] = heartOutline(index / HEART.count);
     return [x, y - HEART_MIDDLE];
   });
-  const scale = HEART.reach / Math.max(...outline.map(([x, y]) => Math.hypot(x, y)));
-  return outline.map(([x, y]) => [x * scale, y * scale, HEART.plane]);
+  const scale = PATTERN.reach / Math.max(...outline.map(([x, y]) => Math.hypot(x, y)));
+  return outline.map(([x, y]) => [x * scale, y * scale]);
+}
+
+function onCircle(orbit: number, turn: number): Flat {
+  return [Math.cos(turn) * orbit, Math.sin(turn) * orbit];
+}
+
+function smileyFace(): Flat[] {
+  const { count, orbit } = SMILEY.face;
+  return Array.from({ length: count }, (_, index) =>
+    onCircle(orbit, ((index + HALF_STEP) / count) * FULL_TURN),
+  );
+}
+
+function smileyFeatures(): Flat[] {
+  const { apart, low, high } = SMILEY.eyes;
+  const { count, orbit, middle, half } = SMILEY.mouth;
+  const mouth = Array.from({ length: count }, (_, index): Flat => {
+    const [x, y] = onCircle(orbit, lerp(-half, half, index / (count - 1)) - QUARTER_TURN);
+    return [x, y + middle];
+  });
+  return [[-apart, low], [-apart, high], [apart, low], [apart, high], ...mouth];
+}
+
+function starPicture(): Flat[] {
+  const { points, notch, fromTip, onEdge } = FIVE_POINTED_STAR;
+  const halfPoint = Math.PI / points;
+  return Array.from({ length: points }, (_, point) => {
+    const up = QUARTER_TURN + 2 * point * halfPoint;
+    const tip = onCircle(PATTERN.reach, up);
+    const edgeTo = (side: number): Flat[] => {
+      const inner = onCircle(notch, up + side * halfPoint);
+      const first = fromTip / Math.hypot(inner[0] - tip[0], inner[1] - tip[1]);
+      return Array.from({ length: onEdge }, (_, step) => {
+        const share = lerp(first, 1, step / (onEdge - 1));
+        return [lerp(tip[0], inner[0], share), lerp(tip[1], inner[1], share)];
+      });
+    };
+    return [tip, ...edgeTo(1), ...edgeTo(-1).slice(0, -1)];
+  }).flat();
+}
+
+function spiralPicture(): Flat[] {
+  const { count, end, turns } = SPIRAL;
+  return Array.from({ length: count }, (_, index) => {
+    const orbit = Math.sqrt(lerp(PATTERN.reach ** 2, end ** 2, index / (count - 1)));
+    const wound = (PATTERN.reach - orbit) / (PATTERN.reach - end);
+    return onCircle(orbit, QUARTER_TURN - wound * turns * FULL_TURN);
+  });
+}
+
+function onSheet(picture: readonly Flat[]): Point[] {
+  return picture.map(([x, y]) => [x, y, PATTERN.plane]);
 }
 
 const OUTER_KIND: Kind = { size: OUTER.size, layer: 'outer', palette: 'ball' };
 const INNER_KIND: Kind = { size: INNER.size, layer: 'inner', palette: 'core' };
 const RING_KIND: Kind = { size: RING.size, layer: 'pattern', palette: 'ring' };
-const HEART_KIND: Kind = { size: HEART.size, layer: 'pattern', palette: 'heart' };
+const PATTERN_KIND = { size: PATTERN.size, layer: 'pattern' } as const;
 
 const PLANS: Readonly<Record<PackingId, () => Plan>> = {
   ball: () => [{ ...OUTER_KIND, places: ballPlaces(OUTER.orbit, OUTER.size) }],
@@ -118,7 +170,13 @@ const PLANS: Readonly<Record<PackingId, () => Plan>> = {
     { ...RING_KIND, places: ringPlaces() },
     { ...INNER_KIND, places: ballPlaces(INNER.orbit, INNER.size) },
   ],
-  heart: () => [{ ...HEART_KIND, places: heartPlaces() }],
+  heart: () => [{ ...PATTERN_KIND, palette: 'heart', places: onSheet(heartPicture()) }],
+  smiley: () => [
+    { ...PATTERN_KIND, palette: 'core', places: onSheet(smileyFace()) },
+    { ...PATTERN_KIND, palette: 'heart', places: onSheet(smileyFeatures()) },
+  ],
+  star: () => [{ ...PATTERN_KIND, palette: 'ball', places: onSheet(starPicture()) }],
+  spiral: () => [{ ...PATTERN_KIND, palette: 'ring', places: onSheet(spiralPicture()) }],
 };
 
 function spread(random: Random, reachEitherWay: number): number {
@@ -161,13 +219,18 @@ const LONGEST_BURN: Readonly<Record<PackingId, number>> = {
   ball: starBurn(OUTER.size),
   double: starBurn(OUTER.size),
   ring: starBurn(RING.size),
-  heart: starBurn(HEART.size),
+  heart: starBurn(PATTERN.size),
+  smiley: starBurn(PATTERN.size),
+  star: starBurn(PATTERN.size),
+  spiral: starBurn(PATTERN.size),
 };
 
 export function longestBurn(packing: PackingId): number {
   return LONGEST_BURN[packing];
 }
 
+const FLAT: readonly PackingId[] = ['heart', 'smiley', 'star', 'spiral'];
+
 export function isFlat(packing: PackingId): boolean {
-  return packing === 'heart';
+  return FLAT.includes(packing);
 }

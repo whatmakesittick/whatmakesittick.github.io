@@ -64,7 +64,10 @@
       "ball": "圆球",
       "double": "双层球",
       "ring": "圆环",
-      "heart": "心形"
+      "heart": "心形",
+      "smiley": "Smiley",
+      "star": "Five-pointed star",
+      "spiral": "Spiral"
     },
     "air": "绽放环境",
     "airOptions": {

@@ -5,7 +5,14 @@ import { MaterialLibrary } from '@core/scene/materials';
 import { runNow } from '@core/scene/pacing';
 import { isShown } from '@core/scene/parts';
 import { createSceneTextures } from '@core/scene/textures';
-import { ANCHOR_IDS, AREA_SHAPE_IDS, CAMERA_VIEW_IDS, PART_IDS, REGION_IDS } from '../ids';
+import {
+  ANCHOR_IDS,
+  AREA_SHAPE_IDS,
+  CAMERA_VIEW_IDS,
+  PACKING_IDS,
+  PART_IDS,
+  REGION_IDS,
+} from '../ids';
 import type { AssemblyState, CameraView, PartId } from '../ids';
 import {
   CYCLE_UNITS,
@@ -17,6 +24,7 @@ import {
   pairPlace,
   readShow,
   starList,
+  isFlat,
 } from '../model';
 import type { Assembly } from './assembly';
 import { composeFirework } from './fireworkAssembly';
@@ -160,7 +168,7 @@ describe('firework assembly', () => {
     });
   });
 
-  it.each(['ball', 'double', 'ring', 'heart'] as const)('burns every star of the %s', (packing) => {
+  it.each(PACKING_IDS)('burns every star of the %s', (packing) => {
     assembly.show('sky', 'tall');
     assembly.setState(stateAt(MOMENTS.starsLit, { packing }));
     expect(starCounts()).toEqual([starList(packing).length]);
@@ -245,8 +253,10 @@ describe('firework assembly', () => {
     assembly.show('bench', 'tall');
     expect(isShown(label('sheet'))).toBe(false);
     expect(isShown(label('innerStars'))).toBe(false);
-    assembly.setState(stateAt(MOMENTS.ballOpen, { packing: 'heart' }));
-    expect(isShown(label('sheet'))).toBe(true);
+    PACKING_IDS.forEach((packing) => {
+      assembly.setState(stateAt(MOMENTS.ballOpen, { packing }));
+      expect(isShown(label('sheet'))).toBe(isFlat(packing));
+    });
     assembly.setState(stateAt(MOMENTS.ballOpen, { packing: 'double' }));
     expect(isShown(label('innerStars'))).toBe(true);
     assembly.show('starPair', 'tall');

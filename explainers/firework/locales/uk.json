@@ -64,7 +64,10 @@
       "ball": "Сфера",
       "double": "Сфера у сфері",
       "ring": "Кільце",
-      "heart": "Серце"
+      "heart": "Серце",
+      "smiley": "Smiley",
+      "star": "Five-pointed star",
+      "spiral": "Spiral"
     },
     "air": "Політ зірок",
     "airOptions": {

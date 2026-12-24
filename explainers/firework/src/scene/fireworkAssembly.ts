@@ -25,7 +25,7 @@ import { setOf } from '../model/shots';
 import { reach, starPosition } from '../model/starMotion';
 import { NIGHT, STAR_COLORS } from '../theme';
 import type { Assembly, AssemblyResources } from './assembly';
-import { PLACES, chargePlace, cutStarPlace, skyStar, trailStar } from './labelPlaces';
+import { PLACES, chargePlace, cutStarPlace, sheetPlace, skyStar, trailStar } from './labelPlaces';
 import { buildBench } from './parts/bench';
 import type { Bench } from './parts/bench';
 import { buildBurst } from './parts/burst';
@@ -176,8 +176,8 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
   const hangLabels = () => {
     root.add(label('shell'), label('stars'), label('trail'));
     hang('casing', shell.root, PLACES.casing);
-    hang('sheet', shell.root, PLACES.sheet);
     hang('fuse', shell.root, PLACES.fuse);
+    hang('sheet', shell.root);
     hang('innerStars', shell.root);
     hang('burstCharge', shell.root);
     hang('ember', shell.fuse.ember);
@@ -304,7 +304,7 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
     const hasInner = packing === 'double' || packing === 'ring';
     place('burstCharge', chargePlace(packing));
     place('innerStars', hasInner ? cutStarPlace(packing, true) : null);
-    label('sheet').visible = packing === 'heart';
+    place('sheet', sheetPlace(packing));
     const scale = shown === 'ride' ? REAL_SIZE : 1;
     const [ox, oy, oz] = PLACES.outside;
     const outside: Point = [ox * scale, oy * scale, oz * scale];

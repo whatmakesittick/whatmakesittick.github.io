@@ -64,7 +64,10 @@
       "ball": "Bola",
       "double": "Bola doble",
       "ring": "Anillo",
-      "heart": "Corazón"
+      "heart": "Corazón",
+      "smiley": "Smiley",
+      "star": "Five-pointed star",
+      "spiral": "Spiral"
     },
     "air": "Cielo",
     "airOptions": {

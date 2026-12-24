@@ -10,7 +10,15 @@ export const SHELL_INSIDE = SHELL.radius - SHELL.wall - SHELL.paper;
 export const OUTER = { orbit: 62, size: 15.5 } as const;
 export const INNER = { orbit: 34, size: 11 } as const;
 export const RING = { orbit: 56, size: 12, count: 28, tilt: toRadians(24) } as const;
-export const HEART = { reach: 56, size: 12, count: 26, plane: 6 } as const;
+export const PATTERN = { reach: 56, size: 12, plane: 6 } as const;
+export const HEART = { count: 26 } as const;
+export const SMILEY = {
+  face: { count: 24, orbit: PATTERN.reach },
+  eyes: { apart: 19, low: 13, high: 26 },
+  mouth: { count: 7, orbit: 34, middle: 2, half: toRadians(66) },
+} as const;
+export const FIVE_POINTED_STAR = { points: 5, notch: 28, fromTip: 13.4, onEdge: 3 } as const;
+export const SPIRAL = { count: 28, end: 22, turns: 1.4 } as const;
 export const SHEET = { radius: 64, thickness: 1 } as const;
 
 export const FUSE_PATH = { bottom: -92, top: -2, width: 11 } as const;
