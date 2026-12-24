@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "title": "Pourquoi la station spatiale peut surchauffer dans le froid de l’espace",
+    "eyebrow": "Station spatiale internationale",
+    "tagline": "L’espace est glacial, et pourtant la station spatiale doit lutter contre sa propre chaleur. Suivez cette chaleur, d’un ordinateur portable jusqu’aux grands radiateurs blancs. Puis une pompe s’arrête, et deux astronautes sortent la changer.",
+    "description": "La station spatiale en 3D : comment elle évacue sa chaleur, pourquoi c’est difficile malgré le froid et comment on change une pompe à ammoniac en panne.",
+    "summary": "L’espace est froid, mais la station spatiale lutte contre sa propre chaleur. Suivez cette chaleur jusqu’aux radiateurs, puis regardez deux astronautes changer une pompe.",
+    "socialAlt": "La Station spatiale internationale au soleil, au-dessus de la Terre bleue, avec six longs radiateurs blancs et des panneaux solaires sombres de part et d’autre, à côté du titre Pourquoi la station spatiale peut surchauffer dans le froid de l’espace"
+  },
+  "stage": {
+    "label": "Modèle interactif de la station spatiale",
+    "gauge": "La station en ce moment"
+  },
+  "timeline": {
+    "label": "Déroulement de la réparation",
+    "phases": "Aller à une étape de la réparation",
+    "speed": "Vitesse de lecture",
+    "value": "{{clock}}",
+    "before": "avant la panne",
+    "during": "{{clock}}, {{phase}}",
+    "speedValue": "×{{factor}}",
+    "speedDescribe": "un tour de la Terre en {{seconds}} s",
+    "speedNormal": "vitesse normale",
+    "phase": {
+      "steady": "Boucles en marche",
+      "trip": "Arrêt de la pompe",
+      "shift": "Transfert de chaleur",
+      "remove": "Retrait de la pompe",
+      "install": "Nouvelle pompe",
+      "restart": "Redémarrage"
+    },
+    "jump": {
+      "steady": "Aller aux jours qui précèdent la panne",
+      "trip": "Aller au moment où la pompe s’arrête",
+      "shift": "Aller au transfert de la chaleur vers la boucle A",
+      "remove": "Aller à la première sortie dans l’espace",
+      "install": "Aller à la deuxième sortie dans l’espace",
+      "restart": "Aller au redémarrage de la boucle B"
+    },
+    "detail": {
+      "steady": "les deux boucles tournent et évacuent la chaleur",
+      "trip": "la pompe de la boucle B s’est arrêtée et ne redémarre plus",
+      "shift": "des appareils s’éteignent et la chaleur bascule vers la boucle A",
+      "remove": "les astronautes retirent l’ancien module de pompe",
+      "install": "les astronautes installent le module de pompe de rechange",
+      "restart": "la pression remonte et la boucle B redémarre"
+    },
+    "moment": {
+      "nightfall": "Coucher du soleil",
+      "sunrise": "Lever du soleil",
+      "dayPass": "De jour",
+      "nightPass": "De nuit",
+      "pumpStops": "La pompe s’arrête",
+      "equipmentOff": "Appareils éteints",
+      "heatMoved": "La boucle A compense",
+      "linesOff": "Conduites débranchées",
+      "pumpOut": "Ancienne pompe retirée",
+      "spareIn": "Nouvelle pompe en place",
+      "flowReturns": "La boucle B repart"
+    }
+  },
+  "controls": {
+    "label": "Commandes du modèle",
+    "loopB": "Boucle B",
+    "loopBOptions": {
+      "running": "En marche",
+      "stopped": "À l’arrêt"
+    },
+    "look": "Vue",
+    "lookOptions": {
+      "normal": "Normale",
+      "infrared": "Infrarouge"
+    },
+    "framingOptions": {
+      "station": "Toute la station",
+      "wall": "La paroi",
+      "box": "Module de pompe",
+      "loops": "Les deux boucles",
+      "site": "Zone de travail"
+    },
+    "groups": {
+      "moment": "Aller à un moment",
+      "framing": "Angle de vue",
+      "look": "Vue normale ou infrarouge"
+    },
+    "views": {
+      "walls": {
+        "name": "Parois",
+        "short": "Parois",
+        "hint": "Afficher les parois des modules et le capot de la pompe (W)"
+      },
+      "coolant": {
+        "name": "Liquides",
+        "short": "Liquides",
+        "hint": "Afficher l’eau et l’ammoniac dans les tuyaux (C)"
+      },
+      "labels": {
+        "name": "Étiquettes",
+        "short": "Étiquettes",
+        "hint": "Afficher le nom des pièces (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Horloge de la réparation",
+    "light": "Le Soleil",
+    "heatIn": "Chaleur à évacuer",
+    "heatOut": "Les radiateurs évacuent",
+    "radiator": "Radiateurs, boucle B",
+    "equipment": "Appareils éteints"
+  },
+  "units": {
+    "notYet": "pas encore lancée",
+    "minutes": "{{value}} min",
+    "hours": "{{value}} h",
+    "day": "jour {{day}}",
+    "walk": "jour {{day}}, {{hours}} h {{minutes}} dehors",
+    "nightIn": "se couche dans {{value}} min",
+    "sunriseIn": "se lève dans {{value}} min",
+    "kilowatts": "environ {{value}} kW",
+    "possible": "{{value}} kW en théorie",
+    "theory": "{{value}} kW en théorie",
+    "degrees": "environ {{value}} °C",
+    "noFlow": "pas d’ammoniac chaud",
+    "offNone": "aucun",
+    "offSome": "ce qui peut attendre"
+  },
+  "chapters": {
+    "flask": {
+      "power": "Électricité des panneaux solaires",
+      "powerValue": "de 75 à 90 kW",
+      "cooling": "Refroidissement par les boucles A et B",
+      "coolingValue": "conçues pour 35 kW chacune",
+      "orbit": "Un tour de la Terre",
+      "orbitValue": "environ 90 minutes",
+      "scale": "Cette page a deux horloges. L’horloge de la réparation fait tenir environ deux semaines en un peu plus d’une minute. La lumière, elle, suit son propre rythme : ici, un tour de la Terre dure 20 secondes à vitesse normale. Chacune de nos sorties dans l’espace ne voit donc qu’un lever de soleil, alors qu’une vraie en voit de trois à cinq. Nous avons aussi ralenti le lever du soleil et le défilement du sol, rendu la nuit plus claire que la vraie et gardé le Soleil du côté gauche de la station. En réalité, sa course change d’une semaine à l’autre."
+    },
+    "wall": {
+      "water": "Boucles d’eau du laboratoire Destiny",
+      "waterValue": "4 °C et 17 °C",
+      "freezes": "L’ammoniac gèle à",
+      "freezesValue": "−77 °C",
+      "layers": "Couches d’un échangeur de chaleur",
+      "layersValue": "45, eau et ammoniac en alternance",
+      "scale": "Aucune caméra ne voit à travers les parois et les tuyaux : la coupe et les liquides sont donc dessinés. Les couleurs indiquent quel côté est le plus chaud, pas sa température. La station compte en tout dix échangeurs de ce genre, et nous en montrons deux. Le tracé des tuyaux et la disposition des racks autour d’eux sont des suppositions de notre part."
+    },
+    "box": {
+      "leaves": "L’ammoniac sort du caisson à",
+      "leavesValue": "environ 3 °C",
+      "radiatorShare": "Part vers les radiateurs",
+      "radiatorShareValue": "environ 15 à 20 %",
+      "bypassShare": "Passe par la dérivation",
+      "bypassShareValue": "environ 80 à 85 %",
+      "speed": "Vitesse de la pompe",
+      "speedValue": "environ 200 tours par seconde",
+      "scale": "Nous avons choisi nous-mêmes la disposition des pièces dans le caisson. Les tuyaux sont ouverts en coupe pour montrer l’ammoniac, et notre soufflet bouge plus que le vrai."
+    },
+    "shine": {
+      "temperature": "Température moyenne des panneaux",
+      "colder": "Plus froid",
+      "warmer": "Plus chaud",
+      "sent": "Trois radiateurs émettent",
+      "back": "Ils reçoivent de la Terre",
+      "net": "Il reste",
+      "scale": "La vue infrarouge est dessinée. Elle ne montre que la chaleur venue de l’intérieur de la station. Pour une vraie caméra thermique, la Terre brillerait aussi. Les calculs sont les nôtres et valent pour des panneaux parfaits, à la même température partout. Les vrais ne sont pas parfaits : pour évacuer autant de chaleur, ils doivent être un peu plus chauds. Et ils ne sont jamais tous aussi chauds qu’avec le curseur tout à droite."
+    },
+    "down": {
+      "in": "Chaleur à évacuer",
+      "out": "Les radiateurs évacuent",
+      "loopA": "La boucle A transporte",
+      "scale": "C’est nous qui avons choisi, à titre d’exemple, les 60 kW de chaleur, leur partage égal entre les boucles et les 35 kW pour la boucle A seule, car les vrais chiffres ne sont pas publiés."
+    },
+    "swap": {
+      "module": "Module de pompe",
+      "moduleValue": "354 kg, 1,75 m de long",
+      "lines": "À débrancher, puis à rebrancher",
+      "linesValue": "quatre conduites, cinq câbles",
+      "swap2010": "Le changement de pompe de 2010",
+      "swap2010Value": "3 sorties, 22 h 49 min",
+      "swap2013": "Le changement de pompe de 2013",
+      "swap2013Value": "2 sorties, 12 h 58 min",
+      "scale": "Cette réparation en assemble plusieurs, bien réelles. La boucle et son côté de la poutre sont ceux de décembre 2026. Le calendrier est celui de 2013 : une première sortie dix jours après la panne, une deuxième trois jours plus tard. Les deux changements précédents concernaient la boucle A, et en 2013 la pompe elle-même n’avait rien : une vanne du module s’était bloquée. La place exacte des modules, l’endroit où ils attendent, l’ordre des étapes, le rôle de chacun et la durée du travail : tout cela, c’est nous qui l’avons choisi. Nos astronautes ne représentent personne en particulier."
+    }
+  },
+  "parts": {
+    "truss": "poutre",
+    "modules": "modules habités",
+    "solarWings": "panneaux solaires",
+    "rollOutArrays": "nouveaux panneaux solaires",
+    "smallRadiators": "petits radiateurs",
+    "radiatorsA": "radiateurs de la boucle A",
+    "radiatorsB": "radiateurs de la boucle B",
+    "joint": "joint tournant",
+    "loopA": "boucle A, ammoniac",
+    "loopB": "boucle B, ammoniac",
+    "rack": "rack d’équipements",
+    "coldPlate": "plaque froide",
+    "waterLoop": "boucle d’eau",
+    "exchangerA": "échangeur de chaleur, boucle A",
+    "exchangerB": "échangeur de chaleur, boucle B",
+    "pumpModule": "module de pompe",
+    "pump": "pompe",
+    "tank": "vase d’expansion",
+    "valve": "vanne mélangeuse",
+    "bypass": "dérivation",
+    "fluidLines": "quatre conduites d’ammoniac",
+    "jumperBox": "boîtier de liaison",
+    "sparePump": "module de pompe de rechange",
+    "arm": "bras robotique",
+    "walkers": "astronautes en scaphandre"
+  },
+  "sections": {
+    "flask": {
+      "title": "Un thermos en plein soleil",
+      "p1": "La station spatiale file au-dessus de la Terre en plein soleil, et tout autour d’elle, l’espace est noir et glacial. On imagine volontiers un équipage occupé à se tenir au chaud. C’est tout l’inverse : sans refroidissement, les appareils à bord surchaufferaient. Mais comment peut-on surchauffer dans un froid pareil ?",
+      "p2": "Sur Terre, c’est l’air qui refroidit les choses. Au contact d’une tasse de café brûlant, il se réchauffe, puis s’éloigne, et de l’air plus frais prend sa place. Là-haut, il n’y a pas d’air pour faire ce travail. Versez maintenant ce café dans un thermos : il y reste chaud pendant des heures. Entre les deux parois de la bouteille, c’est presque le vide, et rien n’est là pour emporter la chaleur. La station flotte dans un vide du même genre, en beaucoup plus grand.",
+      "p3": "Et de la chaleur, elle en produit sans arrêt. Ses huit grands <strong>panneaux solaires</strong> fournissent de 75 à 90 kilowatts (kW) d’électricité, à peu près ce que consomment 40 chauffages d’appoint. Presque toute cette électricité se transforme en chaleur là où elle sert : dans les ordinateurs, les lampes, les ventilateurs et les pompes. Les sept personnes à bord ajoutent environ un kilowatt, par le simple fait d’être en vie.",
+      "p4": "Pour sortir, cette chaleur n’a plus qu’un moyen : la lumière. Tout ce qui est chaud en émet et, aux températures de la vie courante, c’est de l’infrarouge, que vos yeux ne voient pas. Pour en envoyer assez, la station a besoin de grandes surfaces. Cherchez les longs panneaux blancs derrière la <strong>poutre</strong>, la charpente qui porte les panneaux solaires. Ce sont les <strong>radiateurs</strong>.",
+      "p5": "Les trois de droite appartiennent à la boucle A, les trois de gauche à la boucle B. Une boucle, c’est un circuit fermé : une pompe y fait circuler un liquide dans des tuyaux. Chacune a sa propre pompe. Deux parties de la station se passent de ces boucles : l’installation électrique des panneaux solaires, qui a quatre radiateurs blancs plus petits, et les modules russes, à l’arrière, qui ont leur propre refroidissement.",
+      "p6": "Là-haut, la lumière ne reste jamais longtemps la même. La station fait le tour de la Terre en 90 minutes environ, ce qui lui vaut 16 levers et 16 couchers de soleil par jour. Appuyez sur « Coucher du soleil » et attendez la nuit. Puis appuyez sur « Lever du soleil » et regardez la lumière courir le long de la poutre.",
+      "p7": "Pour l’instant, les deux boucles tournent. Bientôt, la pompe de la boucle B va s’arrêter, et il faudra que quelqu’un sorte la changer. Pour comprendre ce qui est en jeu, suivez la chaleur jusqu’à la sortie. Quel chemin prend-elle pour aller d’un ordinateur portable à un radiateur, dehors ?"
+    },
+    "wall": {
+      "title": "L’eau dedans, l’ammoniac dehors",
+      "p1": "Vous voici à l’arrière de Harmony, un module habité situé près de l’avant de la station. Sa paroi est ouverte en coupe. Prenez un ordinateur portable. Sa chaleur passe dans l’air, mais en apesanteur, l’air chaud ne monte pas. Il resterait sur place si des ventilateurs ne le poussaient pas vers un refroidisseur où circule de l’eau froide. Les appareils plus gros, eux, sont logés dans un <strong>rack</strong>, une sorte d’armoire, et fixés sur une <strong>plaque froide</strong> en métal, parcourue par de l’eau.",
+      "p2": "Dans les deux cas, la chaleur finit dans l’eau, et une <strong>boucle d’eau</strong> l’emporte jusqu’à la paroi. Il en existe deux sortes : une froide pour le refroidisseur d’air, une autre moins froide pour la plupart des appareils. L’eau convient bien aux deux, car elle est sans danger pour l’équipage.",
+      "p3": "Alors pourquoi ne pas envoyer cette eau directement dans les radiateurs ? Parce qu’elle gèlerait dans les tuyaux : le liquide qui revient de là-bas peut être à −40 °C environ. Dehors, il faut de l’ammoniac, qui reste liquide jusqu’à −77 °C. Mais lui aussi a un défaut : il est toxique. D’après nos calculs, un seul grand verre, répandu sous forme de gaz dans toute la station, rendrait l’air dangereux à respirer.",
+      "p4": "L’eau reste donc avec l’équipage, l’ammoniac reste dehors, et la chaleur passe de l’une à l’autre. Le passage se fait dans l’<strong>échangeur de chaleur</strong>, une boîte de la taille d’une valise, fixée sur la face extérieure de la paroi. L’eau traverse la paroi pour y arriver. Dans la boîte se superposent 45 couches minces : de l’eau dans l’une, de l’ammoniac dans la suivante, et ainsi de suite. Les deux liquides circulent à contre-courant et ne se mélangent jamais. Seule la chaleur traverse le métal qui les sépare. L’eau revient froide à l’intérieur, et l’ammoniac emporte la chaleur jusqu’à la poutre.",
+      "p5": "Si la boîte est dehors, c’est par sécurité. Mais une de ses couches minces pourrait se fissurer. L’ammoniac, sous une pression bien plus forte que l’eau, s’engouffrerait alors dans la boucle d’eau et pourrait arriver ainsi jusque dans la cabine. La consigne, dans ce cas : enfiler les masques, se replier dans les modules russes, où il n’y a pas d’ammoniac, et fermer l’écoutille. En janvier 2015, une alarme a obligé l’équipage à y passer l’essentiel de la journée. Il n’y avait pourtant aucune fuite : un ordinateur avait envoyé un faux signal.",
+      "p6": "La chaleur est maintenant dans l’ammoniac. Encore faut-il qu’il aille jusqu’aux radiateurs et qu’il en revienne, sans jamais s’arrêter. Qu’est-ce qui le met en mouvement ?"
+    },
+    "box": {
+      "title": "Le caisson qui fait tout circuler",
+      "p1": "Un caisson s’en charge à lui seul : le module de pompe. Celui de la boucle B se trouve sur la moitié gauche de la poutre, du côté tourné vers l’avant. Il mesure 1,75 m de long, à peu près la taille d’une personne, et nous avons retiré son capot. Chaque seconde, plus d’un litre d’ammoniac passe par ici. Il reste liquide tout le long de la boucle. Rien ne bout, contrairement à ce qui se passe dans un réfrigérateur.",
+      "p2": "C’est la <strong>pompe</strong> qui pousse. Elle fait environ 200 tours par seconde : à l’image, nous l’avons beaucoup ralentie. Dans bien des pompes, l’axe sort à travers un joint d’étanchéité, qui peut s’user et fuir. Celle-ci n’a rien de tel. Le moteur tout entier tourne dans l’ammoniac, qui le refroidit et qui est aussi son seul lubrifiant.",
+      "p3": "Le <strong>vase d’expansion</strong>, lui, sert à faire de la place. L’ammoniac se dilate en se réchauffant : entre le point le plus froid et le point le plus chaud de la boucle, il prend environ un dixième de volume en plus. Dans des tuyaux fermés et pleins à ras bord, il n’aurait nulle part où aller. Le vase contient donc un soufflet en métal, plissé comme un accordéon, avec de l’ammoniac d’un côté et de l’azote, un gaz, de l’autre. Quand l’ammoniac se dilate, le gaz se laisse comprimer. Quand l’ammoniac se contracte, le gaz le repousse.",
+      "p4": "La tâche la plus délicate revient à la <strong>vanne mélangeuse</strong>. L’ammoniac qui revient des radiateurs peut être à −40 °C. Tel quel, il ferait geler l’eau dans les échangeurs de chaleur, et la glace peut en fendre les couches minces. La vanne ajoute donc de l’ammoniac chaud, qui n’est pas passé par les radiateurs mais par la <strong>dérivation</strong>. Elle fonctionne comme un mitigeur de douche, qui mélange l’eau chaude et l’eau froide. Ce qui sort du caisson est à 3 °C environ.",
+      "p5": "Le plus étonnant, c’est le dosage. Même à pleine charge, d’après nos calculs, seuls 15 à 20 % environ de l’ammoniac partent vers les radiateurs à chaque tour. Le reste prend la dérivation et retourne aussitôt dans la boucle. C’est donc cette petite fraction qui doit emporter toute la chaleur jusqu’aux radiateurs et l’y laisser. Comment est-ce possible, sans air autour des panneaux ?"
+    },
+    "shine": {
+      "title": "La chaleur s’en va en lumière",
+      "p1": "Comment un panneau peut-il se refroidir alors que rien ne le touche ? En rayonnant. Tout objet émet de la lumière, et plus il est chaud, plus il en émet. À −40 °C, cette lumière est infrarouge : personne ne peut la voir. Dans cette vue, nous l’avons dessinée pour vous. Le jaune marque les endroits d’où part le plus de chaleur, le violet foncé ceux d’où il n’en part presque pas. Appuyez sur « Normale », et les panneaux redeviennent tout blancs.",
+      "p2": "Chaque radiateur mesure 23 m de long. À l’intérieur, l’ammoniac coule dans de fins tubes et réchauffe les panneaux, qui rayonnent des deux côtés. Additionnez les deux faces de trois radiateurs, et vous obtenez presque la surface de deux courts de tennis. La peinture blanche aide aussi : elle n’absorbe que 15 % environ de la lumière du Soleil, mais elle laisse très bien partir l’infrarouge.",
+      "try": "À vous maintenant de réchauffer les panneaux, de −40 à 0 °C. Trois radiateurs émettent alors presque deux fois plus. Mais la Terre éclaire aussi les panneaux, avec son propre infrarouge et avec la lumière du Soleil qu’elle réfléchit. Cet apport-là ne change presque pas d’un cran à l’autre. Regardez donc ce qui reste, c’est-à-dire la chaleur dont ils se débarrassent vraiment. Elle est à peu près multipliée par trois.",
+      "p3": "Il y a un hic : les panneaux captent aussi de la chaleur. Peinture blanche ou pas, si les trois radiateurs se mettaient face au Soleil, ils en absorberaient près de 50 kW, d’après nos calculs. C’est plus que les 35 kW qu’ils sont là pour évacuer. De jour, ils peuvent donc ne présenter au Soleil que leur tranche. De nuit, dans l’ombre de la Terre, c’est le danger inverse qui guette : l’ammoniac pourrait geler. Ils tournent alors une face vers la Terre pour rester au chaud.",
+      "p4": "Un <strong>joint tournant</strong>, sur la poutre, fait pivoter les trois radiateurs ensemble. L’ammoniac le traverse dans des flexibles, si bien que ce joint ne peut pas tourner sans fin dans le même sens. Tôt ou tard, il doit revenir en arrière. Ici, nous laissons les radiateurs tourner tout le temps, pour que vous voyiez le mouvement : appuyez sur « De jour », puis sur « De nuit ». Sur la vraie station, ils restent le plus souvent immobiles, à un angle fixe, car chaque mouvement use le joint. Ils suivent la lumière surtout quand chaque kilowatt compte.",
+      "p5": "Et quand en arrive-t-on là ? Le jour où l’une des deux boucles lâche."
+    },
+    "down": {
+      "title": "Une boucle en moins",
+      "p1": "La pompe de la boucle B s’arrête, et l’horloge de la réparation démarre. Regardez à gauche. L’ammoniac ne bouge plus et, dans cette vue, les radiateurs s’assombrissent, car plus aucune chaleur ne leur arrive. L’équipage est en sécurité. Mais la station produit autant de chaleur qu’avant, et l’une des deux grandes voies pour l’évacuer est coupée. Que faire ?",
+      "p2": "La pompe de la boucle A pourrait-elle pousser aussi l’ammoniac de la boucle B ? Non : dehors, on ne peut pas relier les deux boucles, et aucune n’a de deuxième pompe. La première chose à faire est donc de produire moins de chaleur. Au sol, les équipes éteignent ce qui peut attendre, surtout des expériences et du matériel en double. Ce qui maintient l’équipage en vie reste en marche, tout comme les congélateurs remplis d’échantillons. Regardez les racks s’éteindre un à un dans les modules ouverts.",
+      "p3": "La deuxième étape consiste à faire passer de la chaleur vers la boucle qui tourne encore. Après une panne en 2013, toute la chaleur du laboratoire Destiny, du module Tranquility et du sas a pu sortir par une seule boucle. Harmony, lui, ne peut pas basculer ainsi : il faut donc y laisser plus d’appareils éteints. Appuyez sur « La boucle A compense », puis sur « La paroi », pour voir cela de près : le rack ouvert est éteint, et l’ammoniac de la boucle B ne bouge plus dans son échangeur de chaleur. En décembre 2026, l’équipage a aussi rebranché autrement ce que la NASA appelle des « jumper cables » (câbles de liaison), pour envoyer davantage de chaleur vers la boucle A. La NASA n’a pas précisé ce que ces câbles relient.",
+      "p4": "La boucle A transporte maintenant environ 35 kW, la charge pour laquelle elle a été conçue. Comme chaque kilowatt compte, ses radiateurs se mettent à suivre la lumière. En 2010, la station a vécu ainsi pendant 17 jours. Cela marche, mais sans filet. Si l’autre pompe était tombée en panne à son tour, la station aurait perdu presque tout son refroidissement. Seule la partie russe aurait gardé le sien, et l’équipage aurait peut-être dû partir.",
+      "p5": "Il faut donc changer la pompe en panne, et elle se trouve dehors. Qui va sortir, et comment s’y prendre ?"
+    },
+    "swap": {
+      "title": "Changer la pompe",
+      "p1": "Il faut trois personnes pour changer ce caisson. L’astronaute aux bandes rouges se tient au bout du <strong>bras robotique</strong> et porte le <strong>module de pompe</strong>. Son binôme reste attaché à la poutre. La troisième personne n’est pas à l’image : elle pilote le bras depuis l’intérieur de la station.",
+      "p2": "Le module est un caisson de 354 kg. Là-haut, il ne pèse rien, mais il garde toute sa masse. Imaginez-le sur une glace parfaitement lisse : on a du mal à le mettre en mouvement, et tout autant à l’arrêter. Poussez-le pendant une seconde, avec la force qu’il faut pour porter un sac de 5 kg, et il part à la dérive à 14 cm par seconde. Il gardera cette vitesse tant que personne ne l’arrêtera.",
+      "p3": "Avant de le déplacer, il faut débrancher cinq câbles et les <strong>quatre conduites d’ammoniac</strong>. Deux de ces conduites sont ensuite raccordées à un <strong>boîtier de liaison</strong>. Pourquoi ? Parce que l’ammoniac resté dans les tuyaux continue de se dilater au soleil et de se contracter à l’ombre, sans relâche. Le boîtier lui laisse un passage vers les grands réservoirs d’ammoniac, installés ailleurs sur la poutre, pour qu’il ait toujours où aller.",
+      "p4": "Une conduite peut donner du fil à retordre. En 2010, un raccord s’est coincé, puis s’est mis à fuir. L’ammoniac a gelé aussitôt et s’est envolé « comme de tout petits flocons de neige », a raconté l’astronaute Doug Wheelock, qui participait à la sortie. La pression dans la conduite dépassait celle d’une lance à incendie. Les équipes au sol l’ont fait baisser, et quatre jours plus tard, le raccord s’est détaché du premier coup. Mais l’ammoniac gelé se colle aussi aux scaphandres et, une fois dans la station, il se changerait en gaz. Personne ne rentre donc avant qu’il ait disparu.",
+      "p5": "Ensuite, il faut tout remonter. Le module de rechange prend la place de l’ancien, puis on remet les boulons, les câbles et les conduites. La pression augmente par paliers, et la nouvelle pompe démarre. Appuyez sur « La boucle B repart », puis sur « Toute la station », et passez la vue en « Infrarouge » : à gauche, les radiateurs rayonnent de nouveau. La chaleur d’un ordinateur portable a retrouvé son chemin vers l’extérieur : de l’air à l’eau, de l’eau à l’ammoniac, puis vers le noir de l’espace, sous forme de lumière."
+    }
+  },
+  "news": {
+    "title": "Décembre 2026",
+    "text": "Le 21 décembre 2026, la boucle B de la vraie station s’est arrêtée, et sa pompe n’a pas voulu redémarrer. Selon la NASA, l’équipage est en sécurité et la boucle A fonctionne normalement. Deux sorties dans l’espace sont prévues les 24 et 26 décembre, pour retirer le module de pompe et en installer un de rechange. Une troisième pourrait suivre le 29 décembre.",
+    "updated": "Écrit le 24 décembre 2026, avant la première sortie."
+  }
+}

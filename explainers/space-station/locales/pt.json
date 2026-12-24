@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "title": "Por que a estação espacial pode superaquecer no frio do espaço",
+    "eyebrow": "Estação Espacial Internacional",
+    "tagline": "O espaço é frio, mas na estação espacial sobra calor, e é preciso se livrar dele. Acompanhe esse calor de um notebook até os grandes radiadores brancos. Aí uma das bombas de amônia para de funcionar, e dois astronautas saem para trocá-la.",
+    "description": "Veja em 3D como a estação espacial se livra do calor, por que isso é difícil no frio do espaço e como astronautas trocam uma bomba de amônia com defeito.",
+    "summary": "O espaço é frio, mas na estação espacial sobra calor. Acompanhe esse calor de um notebook até os radiadores e veja dois astronautas trocarem uma bomba com defeito.",
+    "socialAlt": "A Estação Espacial Internacional ao sol, acima da Terra azul, com seis radiadores brancos e compridos e painéis solares escuros dos dois lados, ao lado do título “Por que a estação espacial pode superaquecer no frio do espaço”"
+  },
+  "stage": {
+    "label": "Modelo interativo da estação espacial",
+    "gauge": "A estação agora"
+  },
+  "timeline": {
+    "label": "Andamento do reparo",
+    "phases": "Ir para uma etapa do reparo",
+    "speed": "Velocidade de reprodução",
+    "value": "{{clock}}",
+    "before": "antes da falha",
+    "during": "{{clock}}, {{phase}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "uma volta na Terra em {{seconds}} s",
+    "speedNormal": "velocidade normal",
+    "phase": {
+      "steady": "Circuitos ativos",
+      "trip": "Parada da bomba",
+      "shift": "Troca de circuito",
+      "remove": "Retirada da bomba",
+      "install": "Bomba reserva",
+      "restart": "Religamento"
+    },
+    "jump": {
+      "steady": "Ir para os dias antes da falha",
+      "trip": "Ir para o momento em que a bomba para",
+      "shift": "Ir para o momento em que o calor passa para o circuito A",
+      "remove": "Ir para a primeira caminhada espacial",
+      "install": "Ir para a segunda caminhada espacial",
+      "restart": "Ir para o religamento do circuito B"
+    },
+    "detail": {
+      "steady": "os dois circuitos funcionam e levam o calor para fora",
+      "trip": "a bomba do circuito B parou e não volta a ligar",
+      "shift": "equipamentos são desligados, e o calor passa para o circuito A",
+      "remove": "os astronautas retiram o módulo da bomba antiga",
+      "install": "os astronautas instalam o módulo da bomba reserva",
+      "restart": "a pressão sobe, e o circuito B volta a funcionar"
+    },
+    "moment": {
+      "nightfall": "Pôr do sol",
+      "sunrise": "Nascer do sol",
+      "dayPass": "De dia",
+      "nightPass": "De noite",
+      "pumpStops": "Parada da bomba",
+      "equipmentOff": "Equipamentos desligados",
+      "heatMoved": "Mais calor no circuito A",
+      "linesOff": "Tubos soltos",
+      "pumpOut": "Saída da bomba antiga",
+      "spareIn": "Entrada da reserva",
+      "flowReturns": "Circuito B de volta"
+    }
+  },
+  "controls": {
+    "label": "Controles do modelo",
+    "loopB": "Circuito B",
+    "loopBOptions": {
+      "running": "Ativo",
+      "stopped": "Parado"
+    },
+    "look": "Vista",
+    "lookOptions": {
+      "normal": "Normal",
+      "infrared": "Infravermelho"
+    },
+    "framingOptions": {
+      "station": "Estação inteira",
+      "wall": "Junto à parede",
+      "box": "Módulo da bomba",
+      "loops": "Os dois circuitos",
+      "site": "Local do reparo"
+    },
+    "groups": {
+      "moment": "Ir para um momento",
+      "framing": "Ângulo da câmera",
+      "look": "Vista normal ou em infravermelho"
+    },
+    "views": {
+      "walls": {
+        "name": "Paredes",
+        "short": "Paredes",
+        "hint": "Mostrar as paredes dos módulos e a tampa da bomba (W)"
+      },
+      "coolant": {
+        "name": "Líquidos",
+        "short": "Líquidos",
+        "hint": "Mostrar a água e a amônia nos canos (C)"
+      },
+      "labels": {
+        "name": "Rótulos",
+        "short": "Rótulos",
+        "hint": "Mostrar os nomes das peças (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Relógio do reparo",
+    "light": "O Sol",
+    "heatIn": "Calor a eliminar",
+    "heatOut": "Radiadores eliminam",
+    "radiator": "Radiadores do circuito B",
+    "equipment": "Equipamento desligado"
+  },
+  "units": {
+    "notYet": "ainda parado",
+    "minutes": "{{value}} min",
+    "hours": "{{value}} h",
+    "day": "dia {{day}}",
+    "walk": "dia {{day}}, {{hours}}:{{minutes}} lá fora",
+    "nightIn": "se põe em {{value}} min",
+    "sunriseIn": "nasce em {{value}} min",
+    "kilowatts": "cerca de {{value}} kW",
+    "possible": "{{value}} kW, em tese",
+    "theory": "{{value}} kW, em tese",
+    "degrees": "cerca de {{value}} °C",
+    "noFlow": "sem amônia quente",
+    "offNone": "nenhum",
+    "offSome": "experimentos, reservas"
+  },
+  "chapters": {
+    "flask": {
+      "power": "Eletricidade dos painéis solares",
+      "powerValue": "75 a 90 kW",
+      "cooling": "Refrigeração pelos circuitos A e B",
+      "coolingValue": "35 kW cada um, pelo projeto",
+      "orbit": "Uma volta em torno da Terra",
+      "orbitValue": "cerca de 90 minutos",
+      "scale": "Esta página tem dois relógios. O do reparo espreme umas duas semanas em pouco mais de um minuto. Já a luz segue um ritmo próprio: aqui, uma volta em torno da Terra leva 20 segundos na velocidade normal. Por isso, cada caminhada espacial do modelo pega um só nascer do sol, enquanto uma de verdade pega de três a cinco. Também deixamos mais lentos o nascer do sol e a paisagem lá embaixo, tornamos a noite mais clara do que ela é e mantivemos o Sol sempre do lado esquerdo da estação. Na realidade, o caminho dele muda de uma semana para outra."
+    },
+    "wall": {
+      "water": "Circuitos de água do laboratório Destiny",
+      "waterValue": "4 °C e 17 °C",
+      "freezes": "A amônia congela a",
+      "freezesValue": "−77 °C",
+      "layers": "Camadas de um trocador de calor",
+      "layersValue": "45, com água e amônia alternadas",
+      "scale": "Nenhuma câmera enxerga através de paredes e canos. Por isso, o corte e os líquidos são um desenho nosso. As cores mostram qual lado está mais quente, e não a que temperatura ele está. A estação inteira tem dez trocadores de calor como estes, e nós mostramos dois. O caminho dos canos e a posição dos racks em volta deles são um palpite nosso."
+    },
+    "box": {
+      "leaves": "A amônia sai da caixa a",
+      "leavesValue": "cerca de 3 °C",
+      "radiatorShare": "Vai para os radiadores",
+      "radiatorShareValue": "cerca de 15% a 20%",
+      "bypassShare": "Vai pelo desvio",
+      "bypassShareValue": "cerca de 80% a 85%",
+      "speed": "Rotação da bomba",
+      "speedValue": "cerca de 200 voltas por segundo",
+      "scale": "A disposição das peças dentro da caixa é criação nossa. Cortamos os canos para mostrar a amônia, e o nosso fole se move mais que o de verdade."
+    },
+    "shine": {
+      "temperature": "Temperatura média dos painéis",
+      "colder": "Mais frios",
+      "warmer": "Mais quentes",
+      "sent": "Três radiadores emitem",
+      "back": "Chega da Terra",
+      "net": "O que sobra",
+      "scale": "A vista em infravermelho é um desenho. Ela mostra só o calor que vem de dentro da estação. Para uma câmera térmica de verdade, a Terra também brilharia. As contas são nossas e valem para painéis perfeitos, com a mesma temperatura em toda parte. Os de verdade não são perfeitos e por isso precisam estar um pouco mais quentes para irradiar o mesmo calor. No sistema real, os painéis nunca ficam todos tão quentes quanto na ponta direita do controle."
+    },
+    "down": {
+      "in": "Calor a eliminar",
+      "out": "Radiadores eliminam",
+      "loopA": "O circuito A leva",
+      "scale": "Os 60 kW de calor, a divisão por igual entre os circuitos e os 35 kW para o circuito A sozinho são um exemplo nosso, porque os números reais não são divulgados."
+    },
+    "swap": {
+      "module": "Módulo da bomba",
+      "moduleValue": "354 kg, 1,75 m de comprimento",
+      "lines": "Para soltar e prender de novo",
+      "linesValue": "quatro tubos, cinco cabos",
+      "swap2010": "A troca da bomba em 2010",
+      "swap2010Value": "3 caminhadas espaciais, 22 h 49 min",
+      "swap2013": "A troca da bomba em 2013",
+      "swap2013Value": "2 caminhadas espaciais, 12 h 58 min",
+      "scale": "Este reparo foi montado a partir de reparos reais. O circuito e o lado da treliça são os de dezembro de 2026. O calendário segue o de 2013, quando a primeira caminhada espacial aconteceu dez dias depois da falha, e a segunda, três dias depois da primeira. As duas trocas anteriores foram no circuito A, e em 2013 a bomba em si estava boa: o que tinha emperrado era uma válvula do módulo. O lugar exato em que os módulos ficam instalados ou à espera, a ordem das etapas, a divisão das tarefas e o tempo de cada uma são escolhas nossas. Nossos astronautas não representam ninguém em particular."
+    }
+  },
+  "parts": {
+    "truss": "treliça",
+    "modules": "módulos habitados",
+    "solarWings": "painéis solares",
+    "rollOutArrays": "painéis solares mais novos",
+    "smallRadiators": "radiadores menores",
+    "radiatorsA": "radiadores do circuito A",
+    "radiatorsB": "radiadores do circuito B",
+    "joint": "junta rotativa",
+    "loopA": "circuito A, amônia",
+    "loopB": "circuito B, amônia",
+    "rack": "rack de equipamentos",
+    "coldPlate": "placa fria",
+    "waterLoop": "circuito de água",
+    "exchangerA": "trocador de calor, circuito A",
+    "exchangerB": "trocador de calor, circuito B",
+    "pumpModule": "módulo da bomba",
+    "pump": "bomba",
+    "tank": "tanque de expansão",
+    "valve": "válvula misturadora",
+    "bypass": "desvio",
+    "fluidLines": "quatro tubos de amônia",
+    "jumperBox": "caixa de interligação",
+    "sparePump": "módulo da bomba reserva",
+    "arm": "braço robótico",
+    "walkers": "astronautas"
+  },
+  "sections": {
+    "flask": {
+      "title": "Uma garrafa térmica ao sol",
+      "p1": "A estação espacial desliza sobre a Terra em pleno sol, cercada por um espaço frio e escuro. Você talvez imagine que o difícil para a tripulação é se manter aquecida. É o contrário: sem refrigeração, os equipamentos superaqueceriam. Mas como alguma coisa pode superaquecer no frio?",
+      "p2": "Na Terra, quem esfria as coisas é o ar. Em volta de uma xícara de café quente, ele esquenta e vai embora, dando lugar a um ar mais fresco. No espaço, não há ar para fazer isso. Agora pense no mesmo café numa garrafa térmica. Ele continua quente por horas, porque a garrafa tem parede dupla e, no meio, um vão quase vazio, sem ar que leve o calor. A estação flutua num vazio como esse, só que muito maior.",
+      "p3": "E ela não para de produzir calor. Os oito grandes <strong>painéis solares</strong> fornecem de 75 a 90 quilowatts (kW) de eletricidade, mais ou menos o que consomem 15 chuveiros elétricos ligados ao mesmo tempo. Quase tudo isso vira calor no próprio lugar em que é usado: em notebooks, lâmpadas, ventiladores e bombas. As sete pessoas a bordo acrescentam cerca de um quilowatt, só por estarem vivas.",
+      "p4": "E ao calor só resta uma saída: a luz. Tudo o que é quente emite luz, e nas temperaturas do dia a dia essa luz é infravermelha, invisível aos nossos olhos. Para emitir o bastante, a estação precisa de superfícies grandes. Procure os longos painéis brancos atrás da <strong>treliça</strong>, a viga que sustenta os painéis solares. São os <strong>radiadores</strong>.",
+      "p5": "Os três da direita pertencem ao circuito A, e os três da esquerda, ao circuito B. Um circuito é um caminho fechado de canos por onde um líquido circula, empurrado por uma bomba. Cada circuito tem a sua. Duas partes da estação não dependem de nenhum dos dois: o sistema de energia solar, que tem quatro radiadores brancos menores, e os módulos russos, lá atrás, que cuidam da própria refrigeração.",
+      "p6": "Aqui fora, a luz nunca fica igual por muito tempo. A estação dá a volta na Terra em cerca de 90 minutos. Assim, num só dia, o Sol nasce 16 vezes e se põe outras 16. Aperte Pôr do sol e espere escurecer. Depois aperte Nascer do sol e veja a luz correr pela treliça.",
+      "p7": "Por enquanto, os dois circuitos funcionam. Daqui a pouco, a bomba do circuito B vai parar, e alguém terá de sair para trocá-la. Para entender por que isso importa, acompanhe o calor até a saída. Como ele sai de um notebook e chega a um painel do lado de fora?"
+    },
+    "wall": {
+      "title": "Água por dentro, amônia por fora",
+      "p1": "Você está agora na ponta de trás do Harmony, um módulo habitado perto da frente da estação, e nós abrimos a parede dele. Comece por um notebook. O calor dele passa para o ar, mas, onde nada tem peso, o ar quente não sobe. Ele ficaria ali parado se ventiladores não o soprassem até um resfriador, por onde passa água fria. Já os equipamentos maiores ficam num armário próprio, o <strong>rack</strong>, presos a uma <strong>placa fria</strong>, que é uma chapa de metal com água correndo por dentro.",
+      "p2": "Nos dois casos, o calor vai parar na água, e um <strong>circuito de água</strong> o leva até a parede. Esses circuitos são de dois tipos: um frio, para o resfriador de ar, e outro menos frio, para a maior parte dos equipamentos. A água é uma boa escolha para os dois, porque não oferece perigo a quem está a bordo.",
+      "p3": "Então por que não bombear a água direto para os radiadores? Porque o líquido pode voltar de lá a cerca de −40 °C, e a água congelaria nos canos. Por isso, do lado de fora quem circula é a amônia, que continua líquida até −77 °C. Só que ela também tem um defeito: é tóxica. Pelas nossas contas, um copo grande dela, transformado em gás e espalhado pela estação inteira, deixaria o ar perigoso de respirar.",
+      "p4": "A solução é dividir a tarefa: a água fica com a tripulação, a amônia fica do lado de fora, e o calor passa de uma para a outra. Isso acontece no <strong>trocador de calor</strong>, uma caixa do tamanho de uma mala, instalada na face externa da parede. A água atravessa a parede para chegar até ele. Lá dentro há 45 camadas finas: numa corre água, na seguinte, amônia, e assim por diante, em sentidos opostos. O calor atravessa o metal entre elas, mas os líquidos nunca se misturam. Depois, a água volta fria para dentro, e a amônia leva o calor até a treliça.",
+      "p5": "A caixa fica do lado de fora por segurança. Mesmo assim, uma das camadas finas poderia rachar. A amônia, que está sob uma pressão muito maior que a da água, invadiria então o circuito de água e, por ele, poderia chegar à cabine. Nesse caso, a regra é pôr as máscaras, ir para os módulos russos, onde não há amônia, e fechar a escotilha. Em janeiro de 2015, um alarme fez a tripulação passar a maior parte do dia lá. Mas não havia vazamento nenhum: um computador tinha enviado um sinal errado.",
+      "p6": "Agora o calor está na amônia. Alguma coisa precisa mantê-la circulando, até os radiadores e de volta. O quê?"
+    },
+    "box": {
+      "title": "A caixa que faz a amônia circular",
+      "p1": "Uma única caixa cuida disso: o módulo da bomba. O do circuito B fica no lado esquerdo da treliça, na face voltada para a frente. Ele tem 1,75 m de comprimento, mais ou menos a altura de uma pessoa, e aqui aparece sem a tampa. A cada segundo, passa mais de um litro de amônia por ele. Ela continua líquida no circuito inteiro: nada ferve, ao contrário do que acontece numa geladeira.",
+      "p2": "Quem empurra a amônia é a <strong>bomba</strong>. Ela dá cerca de 200 voltas por segundo, por isso nós a deixamos bem mais lenta aqui. Em muitas bombas, o eixo sai por uma vedação, que pode se desgastar e vazar. Esta aqui não precisa disso: o motor inteiro trabalha mergulhado na amônia, que o resfria e é também seu único lubrificante.",
+      "p3": "O <strong>tanque de expansão</strong> dá folga à amônia. Ela se dilata quando esquenta: entre a parte mais fria e a mais quente do circuito, o volume cresce cerca de um décimo. Em canos fechados e completamente cheios, ela não teria para onde ir. Por isso, dentro do tanque há um fole de metal, dobrado como o de uma sanfona, com amônia de um lado e gás nitrogênio do outro. Quando a amônia se dilata, o gás cede. Quando ela encolhe, o gás empurra de volta.",
+      "p4": "O trabalho mais delicado é o da <strong>válvula misturadora</strong>. A amônia que vem dos radiadores pode chegar a −40 °C. Se seguisse assim, congelaria a água nos trocadores de calor, e o gelo poderia rachar as camadas finas deles. Então a válvula acrescenta amônia quente, que não passou pelos radiadores e veio pelo <strong>desvio</strong>. É o que faz o misturador de uma torneira com a água quente e a fria. A amônia sai da caixa a cerca de 3 °C.",
+      "p5": "O que surpreende é a proporção. Mesmo com carga máxima, pelas nossas contas, só cerca de 15% a 20% da amônia vai até os radiadores a cada volta. O resto pega o desvio e segue direto pelo circuito. É aquela pequena parte que tem de levar todo o calor até os painéis e deixá-lo lá. Como isso funciona, se não há ar em volta deles?"
+    },
+    "shine": {
+      "title": "O calor vai embora como luz",
+      "p1": "Como um painel consegue esfriar se nada encosta nele? Emitindo luz. Todas as coisas fazem isso e, quanto mais quentes estão, mais luz emitem. A −40 °C, essa luz é infravermelha, e ninguém consegue vê-la. Nesta vista, nós a desenhamos para você. O amarelo marca os lugares por onde sai mais calor, e o roxo-escuro, aqueles por onde quase não sai nada. Aperte Normal, e os painéis voltam a ser simplesmente brancos.",
+      "p2": "Cada radiador tem 23 m de comprimento. A amônia corre por tubinhos dentro dele e aquece os painéis, que irradiam pelas duas faces. Some as duas faces dos três radiadores e você tem quase duas quadras de tênis. A tinta branca também ajuda: absorve só cerca de 15% da luz do Sol, mas deixa o infravermelho sair com facilidade.",
+      "try": "Agora é a sua vez: aqueça os painéis, de −40 a 0 °C. Os três radiadores passam a emitir quase o dobro. Mas os painéis também recebem luz da Terra: a infravermelha, que ela mesma emite, e a do Sol, que ela reflete. Essa quantidade é mais ou menos a mesma em qualquer posição do controle. Então repare no que sobra, que é o calor de que eles realmente se livram: esse valor mais ou menos triplica.",
+      "p3": "Só que há um problema: os painéis também recebem calor. Mesmo com a tinta branca, se os três radiadores ficassem de frente para o Sol, absorveriam quase 50 kW, pelas nossas contas. É mais do que os 35 kW que eles têm de eliminar. Por isso, de dia, eles podem ficar de perfil para o Sol, mostrando só a borda fina. De noite, na sombra da Terra, o perigo é o oposto: a amônia poderia congelar. Aí eles se viram de frente para a Terra, que os mantém aquecidos.",
+      "p4": "Uma <strong>junta rotativa</strong> na treliça gira os três de uma vez. A amônia passa por ela em mangueiras, então a junta não pode dar voltas sem fim: em algum momento, precisa girar no sentido contrário. Aqui deixamos os radiadores em movimento o tempo todo, para você ver como é: aperte De dia e depois De noite. Na estação real, eles ficam quase sempre parados num ângulo fixo, porque girar desgasta a junta. Acompanham a luz principalmente quando cada quilowatt conta.",
+      "p5": "E quando é que isso acontece? Quando um dos dois circuitos deixa de funcionar."
+    },
+    "down": {
+      "title": "Um circuito a menos",
+      "p1": "A bomba do circuito B para, e o relógio do reparo começa a correr. Olhe para o lado esquerdo. A amônia fica parada, e os radiadores escurecem nesta vista, porque não chega mais calor até eles. A tripulação está segura. Mas a estação continua produzindo o mesmo calor de antes e perdeu uma das duas grandes saídas que tinha para ele. O que dá para fazer?",
+      "p2": "A bomba do circuito A não poderia empurrar também a amônia do B? Não. Do lado de fora, não há como ligar um circuito ao outro, e nenhum dos dois tem uma segunda bomba. Então o primeiro passo é produzir menos calor. As equipes em terra desligam o que pode esperar, principalmente experimentos e equipamentos de reserva. O suporte de vida continua ligado, e os freezers com amostras também. Nos módulos abertos, veja os racks se apagarem um a um.",
+      "p3": "O segundo passo é mandar mais calor para o circuito que ainda funciona. Depois de uma falha em 2013, todo o calor do laboratório Destiny, do módulo Tranquility e da câmara de saída para as caminhadas espaciais pôde ir embora por um só circuito. O Harmony não permite essa mudança, então ali mais equipamentos precisam ficar desligados. Aperte Mais calor no circuito A e depois Junto à parede para ver de perto: o rack aberto está apagado, e a amônia do circuito B está parada no trocador de calor. Em dezembro de 2026, para passar mais calor ao circuito A, a tripulação também refez as ligações dos cabos que a NASA chama de “jumper cables”. A NASA não informou o que eles conectam.",
+      "p4": "O circuito A passa a levar cerca de 35 kW, que é a capacidade para a qual foi projetado. Agora cada quilowatt conta, e os radiadores dele começam a acompanhar a luz. Em 2010, a estação passou 17 dias assim. Funciona, mas não sobra nenhum circuito de reserva. Se a outra bomba também tivesse falhado, quase toda a refrigeração teria se perdido: só a parte russa tem a sua própria. A tripulação talvez tivesse de abandonar a estação.",
+      "p5": "Por isso, é preciso trocar a bomba que parou, e ela fica do lado de fora. Quem vai até lá, e como se faz essa troca?"
+    },
+    "swap": {
+      "title": "A troca da bomba",
+      "p1": "Trocar esta caixa é trabalho para três pessoas. Uma delas, a das listras vermelhas, vai em pé na ponta do <strong>braço robótico</strong> e carrega o <strong>módulo da bomba</strong>. Outra fica presa à treliça. A terceira não aparece na imagem: está dentro da estação, comandando o braço.",
+      "p2": "O módulo é uma caixa de 354 kg. Aqui em cima ele não pesa nada, mas a massa continua toda ali. Imagine a caixa sobre gelo perfeitamente liso: é difícil tirá-la do lugar e igualmente difícil fazê-la parar. Dê um empurrão de um segundo, com a mesma força que você faz para segurar um saco de arroz de 5 kg, e ela sai deslizando a 14 cm por segundo. E não perde velocidade até que alguém a pare.",
+      "p3": "Antes de tirar o módulo do lugar, é preciso soltar cinco cabos e os <strong>quatro tubos de amônia</strong>. Dois dos tubos soltos são então ligados a uma <strong>caixa de interligação</strong>. Para quê? A amônia que ficou nos canos continua se dilatando ao sol e encolhendo na sombra, volta após volta. A caixa de interligação mantém aberto o caminho entre os canos e os grandes tanques de amônia, que ficam em outro ponto da treliça. Assim, quando se dilata, a amônia tem para onde ir.",
+      "p4": "Nem sempre um tubo sai por bem. Em 2010, um engate emperrou e depois vazou. A amônia congelou na hora e saiu voando “como floquinhos de neve bem pequenininhos”, nas palavras do astronauta Doug Wheelock. A pressão no tubo era maior que a de uma mangueira de incêndio. As equipes em terra baixaram essa pressão e, quatro dias depois, o engate saiu na primeira tentativa. Mas a amônia congelada também gruda nos trajes e, dentro da estação, viraria gás. Por isso, ninguém volta para dentro enquanto ela não sumir.",
+      "p5": "Depois, é hora de remontar tudo. O módulo reserva desliza para o lugar, e os parafusos, cabos e tubos são presos de novo. A pressão sobe por etapas, e a bomba nova começa a funcionar. Aperte Circuito B de volta, depois Estação inteira, e mude a vista para Infravermelho: os radiadores da esquerda voltaram a irradiar. O calor de um notebook tem de novo por onde sair: do ar para a água, da água para a amônia e daí, como luz, para a escuridão lá fora."
+    }
+  },
+  "news": {
+    "title": "Dezembro de 2026",
+    "text": "Em 21 de dezembro de 2026, o circuito B da estação real se desligou, e a bomba dele não voltou a ligar. A NASA diz que a tripulação está segura e que o circuito A funciona normalmente. Estão previstas duas caminhadas espaciais, em 24 e 26 de dezembro, para retirar o módulo da bomba e instalar outro, de reserva. Uma terceira pode ocorrer em 29 de dezembro.",
+    "updated": "Escrito em 24 de dezembro de 2026, antes da primeira caminhada espacial."
+  }
+}
