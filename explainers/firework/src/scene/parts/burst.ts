@@ -41,9 +41,9 @@ const SPARKS = { full: 60, software: 24 } as const;
 const SEGMENTS = 26;
 const HEAD = { far: 2.5, close: OUTER.size * REAL_SIZE } as const;
 const TRAIL_LIFE: Readonly<Record<PackingId, number>> = {
-  ball: 1.15,
-  double: 1.1,
-  ring: 1.05,
+  ball: 1.5,
+  double: 1.35,
+  ring: 1.4,
   heart: 0.42,
 };
 const HEAD_SCALE: Readonly<Record<PackingId, number>> = {
@@ -70,11 +70,12 @@ void main() {
   float left = clamp(1. - age / burn, 0., 1.);
   float dip = 1. - .55 * exp(-pow((age - timing.z) / .03, 2.));
   float flicker = 1. - .1 * uFlicker * hash(floor(uPhase * 31. + timing.x * 7.) + timing.x * 97.);
-  vTone = mix(colourAt(age), vec3(.62, .64, .7), uGhost);
-  vLight = smoothstep(burn, burn - .32, age) * dip * flicker * mix(1., .4, uGhost);
+  float spent = smoothstep(burn - .2, burn, age);
+  vTone = mix(mix(colourAt(age), vec3(1., .5, .18), spent), vec3(.62, .64, .7), uGhost);
+  vLight = max(smoothstep(burn, burn - .32, age), .34 * spent * exp((burn - age) * 1.6)) * dip * flicker * mix(1., .4, uGhost);
   float young = mix(.4, 1., smoothstep(0., .45, age)) * step(.1, uSize) + step(uSize, .1);
-  float world = young * uSize * launch.w / ${OUTER.size.toFixed(1)} * mix(.62, 1., left) * mix(4.6, 1.6, uGhost);
-  vLight *= dry(place) * step(age, burn);
+  float world = young * uSize * launch.w / ${OUTER.size.toFixed(1)} * mix(.62, 1., left) * mix(9.5, 3.2, uGhost);
+  vLight *= dry(place);
   gl_PointSize = vLight > 0. ? clamp(world * uPixel / gl_Position.w, 2.5, 420.) : 0.;
 }
 `;
@@ -86,9 +87,9 @@ void main() {
   float d = length(gl_PointCoord - .5) * 2.;
   if (d > 1.) discard;
   float edge = 1. - d;
-  float body = exp(-d * d * 15.);
-  float halo = edge * edge * edge * .42;
-  float heart = exp(-d * d * 120.);
+  float body = exp(-d * d * 60.);
+  float halo = edge * edge * (.13 + .5 * exp(-d * 7.));
+  float heart = exp(-d * d * 420.);
   vec3 deep = pow(vTone, vec3(1.9));
   gl_FragColor = vec4((mix(deep, vTone, .35) * body + deep * halo + vec3(1., .93, .84) * heart * .8) * vLight, 1.);
 }
@@ -121,14 +122,14 @@ void main() {
   vec2 side = run > 1e-5 ? vec2(-along.y, along.x) / run : vec2(1., 0.);
   float age = uAge - shed;
   float fade = clamp(age / life, 0., 1.);
-  float width = uSize * .23 * pow(1. - fade, .6) * uPixel / max(here.w, 1e-4);
+  float width = uSize * .3 * pow(1. - fade, .7) * uPixel / max(here.w, 1e-4);
   float wide = clamp(width, 1.1, uView.y * .006);
   here.xy += side * position.x * wide * 2. / uView * here.w;
   vShare = position.x;
   vTone = colourAt(shed);
   float alive = step(oldest, newest) * step(.0001, newest - oldest) * step(0., here.w);
-  float burnt = smoothstep(0., .35, newest - oldest);
-  vTrail = vec4(shed, age, fade, alive * min(width / 1.1, 1.) * mix(.6, 1., burnt));
+  float burnt = smoothstep(0., .5, newest - oldest);
+  vTrail = vec4(shed, age, fade, alive * min(width / 1.1, 1.) * mix(.4, 1., burnt));
   gl_Position = here;
 }
 `;
@@ -148,7 +149,7 @@ void main() {
   vec3 gold = mix(vec3(1., .76, .42), vec3(.86, .34, .1), smoothstep(0., .65, x));
   gold = mix(gold, vec3(.42, .11, .035), smoothstep(.5, 1., x));
   vec3 tone = mix(vTone, gold, smoothstep(0., uWarm, vTrail.y));
-  float light = pow(1. - x, 1.25) * (.5 + .75 * grain * grain) * .9;
+  float light = (pow(1. - x, 1.5) + .7 * exp(-x * 9.)) * (.62 + .7 * grain * grain);
   gl_FragColor = vec4(tone * core * light * vTrail.w, 1.);
 }
 `;
@@ -175,7 +176,7 @@ void main() {
   place.y -= droop(age, 3. + 6.5 * kind) * step(.5, uSize);
   gl_Position = seenAt(place);
   float alive = step(gap, shed) * step(shed, timing.y - .08) * step(0., age);
-  float twinkle = .35 + 1.1 * pow(hash(turn * 5. + seed * 11. + floor(uPhase * 19. * uFlicker)), 2.);
+  float twinkle = .5 + 1.5 * pow(hash(turn * 5. + seed * 11. + floor(uPhase * 19. * uFlicker)), 2.);
   vec3 gold = mix(vec3(1., .8, .48), vec3(.8, .26, .07), x);
   float light = alive * pow(1. - x, 1.2) * twinkle * smoothstep(.0, .06, x);
   float size = uSize * mix(.25, .17, x) * uPixel / gl_Position.w;

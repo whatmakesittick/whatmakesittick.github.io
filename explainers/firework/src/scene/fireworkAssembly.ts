@@ -59,6 +59,8 @@ const EASE_S = { turn: 0.9, cut: 0.5, tint: 0.4 } as const;
 const FLASH_WIDTH_M = { far: 110, close: 0.3 } as const;
 const FLASH_ON_SKY = 0.3;
 const FLASH_TONE = shownColor(NIGHT.flash);
+const EMBER_TONE = shownColor(NIGHT.trail);
+const EMBERS_ON_SKY = 0.3;
 const FULL_GLOW_STARS = 220;
 const LEAST_GLOW_RADIUS_M = 8;
 const TRAIL_LABEL_LAG_S = 0.32;
@@ -211,7 +213,8 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
     night.uGlow.value
       .lerpVectors(shownColor(early), shownColor(late), changed)
       .multiplyScalar(light * many)
-      .addScaledVector(FLASH_TONE, flashStrength * FLASH_ON_SKY);
+      .addScaledVector(FLASH_TONE, flashStrength * FLASH_ON_SKY)
+      .addScaledVector(EMBER_TONE, (1 - light) * smoothstep(changed, 0, 1) * EMBERS_ON_SKY);
   };
 
   const refreshFlash = () => {

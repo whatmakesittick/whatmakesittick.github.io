@@ -46,7 +46,7 @@ void main() {
   vec3 toward = uBurst - cameraPosition;
   float off = length(cross(toward, look)) / (uRadius + 30.);
   float ahead = smoothstep(-.2, .3, dot(normalize(toward), look));
-  vec3 lit = uGlow * (.052 * exp(-off * off * .9) + .03 * exp(-off * .8)) * ahead;
+  vec3 lit = uGlow * (.1 * exp(-off * off * .7) + .06 * exp(-off * .7)) * ahead;
   vec3 tone = skyTone(normalize(vSpot)) + lit;
   gl_FragColor = vec4(tone + (hash(gl_FragCoord.xy) - .5) * .009, 1.);
 }
@@ -79,7 +79,7 @@ void main() {
   float rise = clamp(vSpot.y / 210., 0., 1.);
   vec3 tone = mix(vec3(.017, .021, .032), vec3(.04, .049, .078), far);
   tone += vec3(.03, .018, .01) * exp(-vSpot.y / 26.);
-  gl_FragColor = vec4(tone + uGlow * (.02 + .05 * rise), 1.);
+  gl_FragColor = vec4(tone + uGlow * (.035 + .1 * rise), 1.);
 }
 `;
 
