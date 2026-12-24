@@ -53,9 +53,10 @@ ${SKY_GLOW}
 ${NOISE}
 void main() {
   vec3 look = normalize(vSpot - cameraPosition);
-  vec2 high = look.xz / (max(look.y, 0.) + .22);
-  float veil = smoothstep(.42, .9, cloud(high * vec2(1.1, 2.3) + uTime * .012));
-  vec3 tone = skyTone(normalize(vSpot)) * (1. + veil * .3) + skyGlow(look, uBurst - cameraPosition, veil);
+  vec3 spot = normalize(vSpot);
+  vec2 high = spot.xz / (max(spot.y, 0.) + .22);
+  float veil = smoothstep(.42, .9, cloud(high * vec2(1.1, 2.3) + uTime * .012)) * smoothstep(-.02, .07, spot.y);
+  vec3 tone = skyTone(spot) * (1. + veil * .3) + skyGlow(look, uBurst - cameraPosition, veil);
   gl_FragColor = vec4(tone + (hash(gl_FragCoord.xy) - .5) * .009, 1.);
 }
 `;

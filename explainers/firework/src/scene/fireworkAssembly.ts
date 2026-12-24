@@ -61,13 +61,13 @@ const EASE_S = { turn: 0.9, cut: 0.5, tint: 0.4 } as const;
 const FLASH_ON_SKY = { far: 1.1, close: 0.3 } as const;
 const EMBER_TONE = shownColor(NIGHT.trail);
 const FLASH_TONE = shownColor(NIGHT.flash).lerp(EMBER_TONE, 0.5);
-const EMBERS_ON_SKY = 0.3;
+const EMBERS_ON_SKY = { climb: 0.22, end: 0.3 } as const;
 const LEAST_GLOW_RADIUS_M = 8;
 const TRAIL_LABEL_LAG_S = 0.32;
 const TRAIL_SHOWS_AT_S = 0.2;
 const EMBER_LIGHT = { power: 420, reach: 70, ahead: 12 } as const;
 const GAS_LIGHT = { power: 34000, reach: 620, below: 150, ahead: 40 } as const;
-const BURST_LIGHT = { shore: 3000, pair: 60, reach: 900 } as const;
+const BURST_LIGHT = { shore: 2100, pair: 60, reach: 900 } as const;
 const LIGHT_DECAY = { shell: 2, burst: 1 } as const;
 const TUBE_LABEL = { above: 130, least: 260, most: 800, x: -81 } as const;
 const GAS_LABEL = { share: 0.42, side: 18, jet: 120, least: 24, ahead: 6 } as const;
@@ -205,19 +205,25 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
     else shell.setTurn(shown === 'pair' ? turnNow() : 0);
   };
 
+  const emberShare = (burning: number) => {
+    const { shell: flying, burst: seen } = state.reading;
+    if (flying.whole) return shown === 'ride' ? 0 : EMBERS_ON_SKY.climb;
+    return (1 - burning) * smoothstep(seen.changed, 0, 1) * EMBERS_ON_SKY.end;
+  };
+
   const refreshNight = () => {
     const { reading, packing, phase } = state;
-    const { height, width, changed } = reading.burst;
     const { tone, burning } = burstLight(starList(packing), reading.burstAge ?? 0);
-    const embers = (1 - burning) * smoothstep(changed, 0, 1) * EMBERS_ON_SKY;
+    const { height } = reading.shell.whole ? reading.shell : reading.burst;
+    const flashShare = FLASH_ON_SKY[shown === 'ride' ? 'close' : 'far'];
     night.uBurst.value.set(0, height, 0);
     aura?.position.copy(night.uBurst.value);
-    night.uRadius.value = Math.max(width / 2, LEAST_GLOW_RADIUS_M);
+    night.uRadius.value = Math.max(reading.burst.width / 2, LEAST_GLOW_RADIUS_M);
     night.uTime.value = phase;
     night.uGlow.value
       .copy(tone)
-      .addScaledVector(FLASH_TONE, flashStrength * FLASH_ON_SKY[shown === 'ride' ? 'close' : 'far'])
-      .addScaledVector(EMBER_TONE, embers);
+      .addScaledVector(FLASH_TONE, flashStrength * flashShare)
+      .addScaledVector(EMBER_TONE, emberShare(burning));
   };
 
   const refreshFlash = () => {

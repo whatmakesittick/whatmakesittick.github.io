@@ -72,7 +72,7 @@ void main() {
   float side = (bearing - atan(over.x, -over.z)) * length(over.xz) / wide;
   float path = exp(-side * side * .8 + look.y * 2.5) * (.12 + .5 * calmer) * step(0., -over.z);
   float broken = .6 + .8 * smoothstep(.34, .66, cloud(vec2(bearing * 9. + uTime * .05, log(away) * 34. - uTime * .3)));
-  vec3 lit = uGlow * (glint * glintShare * (.3 + .7 * mirror) + path * .5) * min(1.1, 90. / wide);
+  vec3 lit = uGlow * (glint * glintShare * (.3 + .7 * mirror) + path * .7) * min(1.1, 90. / wide);
   tone += (lit + starsIn(look, up, away) * (.55 + .45 * mirror)) * broken;
   for (int i = 0; i < ${LAMPS}; i++) {
     vec3 lamp = uLamps[i] - vWorld;

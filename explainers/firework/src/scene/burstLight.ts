@@ -11,7 +11,7 @@ export interface BurstLight {
 }
 
 const FULL_LIGHT_STARS = 220;
-const LIGHTS_IN_S = 0.25;
+const LIGHTS_IN_S = 0.12;
 const DIMS_IN_S = 0.32;
 const CHANGES_IN_S = 0.07;
 const GREY_LEFT_OUT = 0.6;
