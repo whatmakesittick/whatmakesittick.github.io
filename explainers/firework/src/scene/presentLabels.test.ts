@@ -34,14 +34,14 @@ describe('firework labels', () => {
     expect(labelled('fuse', 15.5)).toEqual(['stars', 'innerStars', 'burstCharge', 'fuse', 'ember']);
   });
 
-  it('leaves the case unnamed beside the burst, where its label would cover the heart', () => {
-    const picture = stateAt('pattern', 25);
-    expect(wanted('pattern', { ...picture, shape: 'wide' })).toEqual([
-      'stars',
-      'burstCharge',
-      'sheet',
-    ]);
-    expect(wanted('box', { ...stateAt('box', 3), shape: 'wide' })).toContain('casing');
+  it('names at most two parts beside the burst in a wide area', () => {
+    const wide = (preset: PresetId, phase: number, changes?: Partial<FireworkStoreState>) =>
+      wanted(preset, { ...stateAt(preset, phase, changes), shape: 'wide' });
+    expect(wide('pattern', 25)).toEqual(['stars', 'sheet']);
+    expect(wide('pattern', 25, { packing: 'ring' })).toEqual(['stars', 'burstCharge']);
+    expect(wide('star', 22)).toEqual(['secondColour', 'burnFront']);
+    expect(wide('star', 35)).toEqual(['secondColour']);
+    expect(wide('box', 3)).toEqual(labelled('box', 3));
   });
 
   it('swaps the lift charge for the gas', () => {

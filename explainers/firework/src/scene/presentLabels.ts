@@ -12,6 +12,11 @@ const COLOUR_TURNED = 0.5;
 
 const BURST_VIEWS: readonly CameraView[] = ['shore', 'sky', 'skyWide', 'starPair'];
 const TRAIL_VIEWS: readonly CameraView[] = ['shore', 'sky', 'starPair'];
+const MOST_BESIDE_THE_BURST = 2;
+const FIRST_BESIDE_THE_BURST: Partial<Record<CameraView, readonly PartId[]>> = {
+  pair: ['stars', 'sheet', 'burstCharge'],
+  starPair: ['secondColour', 'burnFront'],
+};
 const WITH_INNER_BALL: readonly AssemblyState['packing'][] = ['double', 'ring'];
 
 const shellInPicture: Shows = (view, { reading }) =>
@@ -65,13 +70,10 @@ export interface ShownPicture extends Picture {
   closed: number;
 }
 
-function hasRoom(id: PartId, { view, shape }: Picture): boolean {
-  return id !== 'casing' || view !== 'pair' || shape === 'tall';
-}
-
-export function partsInPicture(picture: Picture): readonly PartId[] {
-  const { view, state } = picture;
-  return PART_IDS.filter((id) => IN_PICTURE[id](view, state) && hasRoom(id, picture));
+export function partsInPicture({ view, state, shape }: Picture): readonly PartId[] {
+  const present = PART_IDS.filter((id) => IN_PICTURE[id](view, state));
+  const first = shape === 'wide' ? FIRST_BESIDE_THE_BURST[view] : undefined;
+  return first?.filter((id) => present.includes(id)).slice(0, MOST_BESIDE_THE_BURST) ?? present;
 }
 
 function only(ids: ReadonlySet<string>, present: readonly string[]): ReadonlySet<string> {
