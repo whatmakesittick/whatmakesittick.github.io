@@ -20,7 +20,7 @@
     "before": "Before the launch",
     "during": "{{clock}}, {{phase}}",
     "speedValue": "{{factor}}×",
-    "speedDescribe": "{{factor}} times the normal speed of the page",
+    "speedDescribe": "{{factor}} times the normal speed",
     "speedNormal": "normal speed",
     "phase": {
       "packed": "On the stand",
@@ -52,21 +52,21 @@
       "climbing": "On the way up",
       "caseBreaks": "The case breaks",
       "starsLit": "The stars light up",
-      "ballOpen": "The burst is open",
+      "ballOpen": "The burst opens",
       "colourChange": "The colour changes",
       "lastLight": "The last light"
     }
   },
   "controls": {
     "label": "Model controls",
-    "packing": "Packing",
+    "packing": "Pattern",
     "packingOptions": {
       "ball": "Ball",
       "double": "Ball in a ball",
       "ring": "Ring",
       "heart": "Heart"
     },
-    "air": "Burst",
+    "air": "Air",
     "airOptions": {
       "on": "With air",
       "off": "Without air"
@@ -152,15 +152,15 @@
     "launch": {
       "speed": "Speed",
       "height": "Height of the shell",
-      "pace": "One second on screen shows"
+      "pace": "One second on screen"
     },
     "fuse": {
-      "delay": "The fuse burns for",
+      "delay": "Fuse burn time",
       "short": "Short fuse",
       "long": "Long fuse",
       "height": "Height of the burst",
       "speed": "Speed of the shell as it bursts",
-      "outcome": "The shell bursts",
+      "outcome": "Timing",
       "scale": "We drew the climbing shell cut open so that you can watch the fuse. A real one is closed. The climb is our own calculation. We chose the launch speed, and then we set the air resistance so that the shell climbs about 190 m. That is the height a Japanese guide gives for this size. The five and a half seconds follow from that."
     },
     "round": {
@@ -230,7 +230,7 @@
       "p6": "When the fuse is right, the shell is almost still as it bursts, and out comes a ball of light. Why a ball, of all shapes?"
     },
     "round": {
-      "title": "Why it is round",
+      "title": "Why the burst is round",
       "p1": "You are right beside the shell when the fuse burns through to the middle. Light shows first along the seam where the two halves of the <strong>case</strong> meet. Then the case flies apart and the <strong>stars</strong> race past you. A moment later you see the whole burst from far away. Every star draws a glowing <strong>trail</strong>, and together they make a ball.",
       "p2": "To see why, imagine a crowd of runners who all start from one spot. They run off in every direction, and all of them are equally fast. At any moment they form a circle, and the circle keeps growing. The stars do the same, except that they can also fly up and down, so they form a ball. That only works if they sit evenly around the charge and the case gives way evenly on all sides.",
       "p3": "A ball also looks round from every side. Somebody across the lake sees the same firework as you do.",
@@ -251,7 +251,7 @@
       "title": "Pack your own",
       "p1": "Set the stars out as a heart, and you get a heart in the sky. The stars sit on a flat <strong>sheet</strong> of paper or card, which burns away in the burst. Each one flies straight out from the middle, just as before.",
       "p2": "There is one catch. In a plain ball, all the stars leave at the same speed. If the stars of the heart did that too, they would all be equally far from the middle, and you would see a ring. To keep the picture, the stars farther out have to leave faster. The tip of the heart has to hurry, while the notch at the top can take its time. That is our own reasoning, and the model follows it.",
-      "p3": "Now it is your turn. Choose a packing, and watch the shell and the sky together. The ball in a ball has smaller stars inside. The air slows small stars more, so they stay closer to the middle. The ring has a ball in it too, and the two together look a bit like Saturn. The cut goes across the ring, so in the shell you see only a star or two of it on each side.",
+      "p3": "Now it is your turn. Choose a pattern, and watch the shell and the sky together. The ball in a ball has smaller stars inside. The air slows small stars more, so they stay closer to the middle. The ring has a ball in it too, and the two together look a bit like Saturn. The cut goes across the ring, so in the shell you see only a star or two of it on each side.",
       "p4": "Go back to the heart and look at it from the side. It is flat, so all you see is a line. No crew can choose which way a shell faces when it bursts. So they often fire several hearts, and hope that at least one of them faces you.",
       "p5": "How exact does the packing have to be? If one star sits even a millimetre out of place, says a Japanese maker, the fault is several thousand times bigger in the sky.",
       "p6": "The packing gives you the shape. What each light looks like depends on the star. A round burst without trails is called a peony. With trails, like the ball on this page, it is a chrysanthemum. And if the stars burn so long that they droop, it is a willow.",
