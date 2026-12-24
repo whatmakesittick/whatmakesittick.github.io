@@ -21,15 +21,15 @@ import { buildClimber } from './parts/climber';
 import type { Climber } from './parts/climber';
 import type { PartContext } from './parts/context';
 import type { Flash } from './parts/flash';
-import { MOST_LIGHTS, giveLights } from './parts/night';
-import type { NightLight, SkyLight } from './parts/night';
+import { MOST_LIGHTS } from './parts/night';
+import type { Night, SkyLight } from './parts/night';
 import type { PictureFrame } from './parts/picture';
 import { buildRaft } from './parts/shoreline';
 import { buildSmoke } from './parts/smoke';
 import type { Smoke } from './parts/smoke';
 
 export interface FinaleSky {
-  readonly night: NightLight;
+  readonly night: Night;
   readonly frame: PictureFrame;
   readonly flash: Flash;
   readonly shapesOf: ShapesOf;
@@ -106,19 +106,29 @@ export function buildFinaleShow(context: PartContext, sky: FinaleSky): FinaleSho
     context.software ? withFewerShells(finaleShells(last)) : finaleShells(last);
   const root = new Group();
   const lit = new Group();
-  const actors = chosen('ball').map((shell) => {
+  const actors = new Map<number, Actor>();
+  const raft = buildRaft(context);
+  chosen('ball').forEach(({ x, z }) => {
+    const moored = raft.clone();
+    moored.position.set(x, 0, z);
+    root.add(moored);
+  });
+  root.add(lit);
+
+  const bringIn = (shell: FinaleShell, index: number): Actor => {
+    const known = actors.get(index);
+    if (known) return known;
     const actor = stage(context, shapesOf);
     const { burst, smoke, climber } = actor;
-    const raft = buildRaft(context);
-    [raft, climber.points].forEach((object) => object.position.set(shell.x, 0, shell.z));
+    climber.points.position.set(shell.x, 0, shell.z);
     [burst.root, burst.bright, smoke.root].forEach((object) =>
       object.position.set(shell.x, shell.height, shell.z),
     );
-    root.add(raft, smoke.root, burst.root, climber.points);
+    root.add(smoke.root, burst.root, climber.points);
     lit.add(burst.bright);
+    actors.set(index, actor);
     return actor;
-  });
-  root.add(lit);
+  };
 
   const showShell = (shell: FinaleShell, { burst, smoke, climber }: Actor, clock: number) => {
     const { packing, climb, turn, burstAt, fuse } = shell;
@@ -152,14 +162,17 @@ export function buildFinaleShow(context: PartContext, sky: FinaleSky): FinaleSho
     set(clock, last, strength) {
       const shells = chosen(last);
       const lights = strongest(shells.flatMap((shell) => lightOf(shell, clock, strength)));
-      giveLights(night, lights);
+      night.give(lights);
       shells.forEach((shell, index) => {
-        showShell(shell, actors[index], clock);
-        lightHaze(actors[index].haze, shell, lights);
+        const waiting = clock < shell.burstAt - shell.fuse;
+        if (waiting && !actors.has(index)) return;
+        const actor = bringIn(shell, index);
+        showShell(shell, actor, clock);
+        lightHaze(actor.haze, shell, lights);
       });
       const flashing = shells.find((shell) => flashStrength(shell, clock) > 0);
       if (flashing) flash.root.position.set(flashing.x, flashing.height, flashing.z);
-      flash.set(flashing ? strength : 0, false);
+      flash.set(flashing && !context.software ? strength : 0, false);
       night.uTime.value = clock;
       frame.uMiddle.value.set(...FRAME.middle);
       frame.uReach.value = FRAME.reach;

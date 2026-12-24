@@ -54,10 +54,10 @@ import type { Flash } from './parts/flash';
 import { buildLake } from './parts/lake';
 import { TUBE_FOOT, buildLaunchTube } from './parts/launchTube';
 import type { LaunchTube } from './parts/launchTube';
-import { buildNight, createNightLight, giveLights } from './parts/night';
+import { buildNight, createNight } from './parts/night';
 import { createPictureFrame } from './parts/picture';
 import type { PictureFrame } from './parts/picture';
-import type { NightLight } from './parts/night';
+import type { Night } from './parts/night';
 import { buildShell } from './parts/shell';
 import type { Shell } from './parts/shell';
 import { buildShoreline, lampPlaces } from './parts/shoreline';
@@ -106,7 +106,7 @@ interface Parts {
   readonly wake: Wake;
   readonly star: CutStar;
   readonly skySet: Group;
-  readonly night: NightLight;
+  readonly night: Night;
   readonly frame: PictureFrame;
   readonly makeFinale: () => FinaleShow;
 }
@@ -235,7 +235,7 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
     tone
       .addScaledVector(FLASH_TONE, flashStrength * flashShare)
       .addScaledVector(EMBER_TONE, emberShare(burning));
-    giveLights(night, [{ glow: tone, place, radius }]);
+    night.give([{ glow: tone, place, radius }]);
     haze.copy(tone);
     night.uTime.value = phase;
     frame.uMiddle.value.copy(place);
@@ -313,9 +313,9 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
   };
 
   const lightFromBurst = () => {
-    const { tone, place } = mergedLight(night);
-    glow.position.copy(place);
-    glow.color.setRGB(...tone.toArray(), SRGBColorSpace);
+    const light = mergedLight(night.lights);
+    glow.position.copy(light.place);
+    glow.color.setRGB(...light.glow.toArray(), SRGBColorSpace);
     glow.intensity = shown === 'pair' ? BURST_LIGHT.pair : BURST_LIGHT.shore;
     glow.distance = BURST_LIGHT.reach;
     glow.decay = LIGHT_DECAY.burst;
@@ -395,6 +395,7 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
       tube.set(state.phase, TUBE.shellStart + state.reading.shell.travel);
     }
     single.visible = shown !== 'finale';
+    night.holdMany(shown === 'finale');
     if (finale) finale.root.visible = shown === 'finale';
     if (shown === 'finale') refreshFinale();
     else if (set === 'sky') refreshSky();
@@ -475,7 +476,7 @@ export function* composeFirework(
   yield;
   const tube = buildLaunchTube(context, shell.kraft);
   yield;
-  const night = createNightLight();
+  const night = createNight(context);
   const skySet = new Group();
   skySet.add(buildNight(context, night));
   yield;

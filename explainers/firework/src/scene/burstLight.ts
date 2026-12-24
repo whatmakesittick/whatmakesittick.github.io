@@ -3,7 +3,7 @@ import { smoothstep } from '@core/math';
 import { PALETTE_IDS } from '../ids';
 import type { PaletteId, Star } from '../ids';
 import { NIGHT, STAR_COLORS } from '../theme';
-import type { NightLight } from './parts/night';
+import type { SkyLight } from './parts/night';
 import { shownColor } from './parts/starShader';
 
 export interface BurstLight {
@@ -66,18 +66,15 @@ export function burstLight(stars: readonly Star[], age: number): BurstLight {
   };
 }
 
-export function mergedLight({ uLights, uGlow, uBurst }: NightLight): {
-  tone: Vector3;
-  place: Vector3;
-} {
-  const tone = new Vector3();
-  const place = new Vector3();
-  let whole = 0;
-  uGlow.value.slice(0, uLights.value).forEach((glow, index) => {
-    const weight = Math.max(glow.length(), Number.EPSILON);
-    tone.add(glow);
-    place.addScaledVector(uBurst.value[index], weight);
-    whole += weight;
+export function mergedLight(lights: readonly SkyLight[]): SkyLight {
+  const merged = { glow: new Vector3(), place: new Vector3(), radius: 0 };
+  const strengths = lights.map(({ glow }) => Math.max(glow.length(), Number.EPSILON));
+  const whole = strengths.reduce((sum, strength) => sum + strength, 0);
+  lights.forEach(({ glow, place, radius }, index) => {
+    const share = strengths[index] / whole;
+    merged.glow.add(glow);
+    merged.place.addScaledVector(place, share);
+    merged.radius += radius * share;
   });
-  return { tone, place: place.divideScalar(Math.max(whole, Number.EPSILON)) };
+  return merged;
 }

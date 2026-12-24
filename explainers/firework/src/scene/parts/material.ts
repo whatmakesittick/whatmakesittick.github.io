@@ -24,10 +24,12 @@ export const LAID_OVER = { ...MIXED, blendDst: OneMinusSrcAlphaFactor } as const
 
 export const SCREEN_LIGHT = { ...MIXED, blendDst: OneMinusSrcColorFactor } as const;
 
+export type Shaders = readonly [vertex: string, fragment: string];
+
 export function shaded(
   context: PartContext,
   group: PartName,
-  shaders: readonly [vertex: string, fragment: string],
+  shaders: Shaders,
   uniforms: object,
   options: ShaderMaterialParameters = {},
 ): ShaderMaterial {

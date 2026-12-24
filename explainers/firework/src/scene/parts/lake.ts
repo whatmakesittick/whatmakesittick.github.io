@@ -3,9 +3,8 @@ import { WATER } from '../../model/geometry';
 import type { Point } from '../../ids';
 import type { PartContext } from './context';
 import { NOISE, WORLD_VERTEX } from './glsl';
-import { shaded } from './material';
 import { EACH_LIGHT, SKY_GLOW, SKY_TONE } from './night';
-import type { NightLight } from './night';
+import type { Night } from './night';
 import { PICTURE_SPOT, createPicture } from './picture';
 import type { PictureFrame } from './picture';
 
@@ -93,15 +92,14 @@ void main() {
 
 export function buildLake(
   context: PartContext,
-  light: NightLight,
+  night: Night,
   lamps: readonly Point[],
   burst: PictureFrame | null,
 ): Mesh {
   const uLamps = { value: lamps.map((place) => new Vector3(...place)) };
   const picture = burst && createPicture(context, burst, PICTURE_SIZE);
   const fragment = waterFragment(picture ? MIRRORED : UNMIRRORED);
-  const water = shaded(context, 'backdrop', [WORLD_VERTEX, fragment], {
-    ...light,
+  const water = night.shaded([WORLD_VERTEX, fragment], {
     ...picture?.uniforms,
     ...(burst && { uMiddle: burst.uMiddle }),
     uLamps,

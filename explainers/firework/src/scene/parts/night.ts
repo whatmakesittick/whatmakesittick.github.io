@@ -1,14 +1,16 @@
 import { BackSide, DoubleSide, Group, Mesh, Points, SphereGeometry, Vector3 } from 'three';
-import type { BufferGeometry } from 'three';
+import type { BufferGeometry, ShaderMaterial, ShaderMaterialParameters } from 'three';
 import { FULL_TURN, lerp } from '@core/math';
 import { seededRandom } from '@core/random';
 import type { Random } from '@core/random';
 import { SKY, WATER } from '../../model/geometry';
+import { mergedLight } from '../burstLight';
 import { ribbonFaces, shaped } from '../geometry/attributes';
 import { onSphere } from '../geometry/sphere';
 import type { PartContext } from './context';
 import { NOISE, SPOT_VERTEX } from './glsl';
 import { ADDED, shaded } from './material';
+import type { Shaders } from './material';
 
 export interface SkyLight {
   readonly glow: Vector3;
@@ -24,13 +26,21 @@ export interface NightLight {
   readonly uTime: { value: number };
 }
 
+export interface Night {
+  readonly uTime: { value: number };
+  readonly lights: readonly SkyLight[];
+  give(lights: readonly SkyLight[]): void;
+  shaded(shaders: Shaders, more?: object, options?: ShaderMaterialParameters): ShaderMaterial;
+  holdMany(many: boolean): void;
+}
+
 export const MOST_LIGHTS = 6;
 
 function places(): { value: Vector3[] } {
   return { value: Array.from({ length: MOST_LIGHTS }, () => new Vector3()) };
 }
 
-export function createNightLight(): NightLight {
+function createNightLight(): NightLight {
   return {
     uLights: { value: 1 },
     uGlow: places(),
@@ -40,23 +50,59 @@ export function createNightLight(): NightLight {
   };
 }
 
-export function giveLights(night: NightLight, lights: readonly SkyLight[]): void {
-  night.uLights.value = Math.min(lights.length, MOST_LIGHTS);
-  lights.slice(0, MOST_LIGHTS).forEach(({ glow, place, radius }, index) => {
-    night.uGlow.value[index].copy(glow);
-    night.uBurst.value[index].copy(place);
-    night.uRadius.value[index] = radius;
-  });
+export function createNight(context: PartContext): Night {
+  const light = createNightLight();
+  const materials: ShaderMaterial[] = [];
+  let most = 1;
+  let given: readonly SkyLight[] = [];
+  return {
+    uTime: light.uTime,
+    get lights() {
+      return given;
+    },
+    give(lights) {
+      given = lights.length > most ? [mergedLight(lights)] : lights;
+      light.uLights.value = given.length;
+      given.forEach(({ glow, place, radius }, index) => {
+        light.uGlow.value[index].copy(glow);
+        light.uBurst.value[index].copy(place);
+        light.uRadius.value[index] = radius;
+      });
+    },
+    shaded(shaders, more = {}, options = {}) {
+      const defines = { LIGHTS: most };
+      const uniforms = { ...light, ...more };
+      const material = shaded(context, 'backdrop', shaders, uniforms, { ...options, defines });
+      materials.push(material);
+      return material;
+    },
+    holdMany(many) {
+      const wanted = many && !context.software ? MOST_LIGHTS : 1;
+      if (wanted === most) return;
+      most = wanted;
+      materials.forEach((material) => {
+        material.defines.LIGHTS = most;
+        material.needsUpdate = true;
+      });
+    },
+  };
 }
 
 export const LIGHTS = `
 uniform int uLights;
-uniform vec3 uGlow[${MOST_LIGHTS}], uBurst[${MOST_LIGHTS}];
-uniform float uRadius[${MOST_LIGHTS}], uTime;
+uniform vec3 uGlow[LIGHTS], uBurst[LIGHTS];
+uniform float uRadius[LIGHTS], uTime;
 `;
 
-export const EACH_LIGHT = `for (int i = 0; i < ${MOST_LIGHTS}; i++) {
-    if (i >= uLights) break;`;
+export const EACH_LIGHT = `
+#if LIGHTS > 1
+  for (int i = 0; i < LIGHTS; i++) {
+    if (i >= uLights) break;
+#else
+  {
+    const int i = 0;
+#endif
+`;
 
 export const SKY_TONE = `
 vec3 skyTone(vec3 look) {
@@ -202,16 +248,16 @@ function lights(context: PartContext, all: readonly Light[]): Points {
   return points;
 }
 
-export function buildNight(context: PartContext, light: NightLight): Group {
+export function buildNight(context: PartContext, night: Night): Group {
   const root = new Group();
   const { tracker } = context;
   const dome = new Mesh(
     tracker.track(new SphereGeometry(SKY.dome, 32, 20)),
-    shaded(context, 'backdrop', [SPOT_VERTEX, DOME_FRAGMENT], light, { side: BackSide }),
+    night.shaded([SPOT_VERTEX, DOME_FRAGMENT], {}, { side: BackSide }),
   );
   const hills = new Mesh(
     tracker.track(ridges()),
-    shaded(context, 'backdrop', [SPOT_VERTEX, HILL_FRAGMENT], light, { side: DoubleSide }),
+    night.shaded([SPOT_VERTEX, HILL_FRAGMENT], {}, { side: DoubleSide }),
   );
   hills.position.y = WATER.level;
   const random = seededRandom(47);
