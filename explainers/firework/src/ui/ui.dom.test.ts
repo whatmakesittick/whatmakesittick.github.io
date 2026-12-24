@@ -136,6 +136,19 @@ describe('firework controls', () => {
     expect(pressed('tint', 'coloured')).toBe('true');
   });
 
+  it('tells how to stop the finale only while it runs', () => {
+    mount('pattern');
+    const button = document.querySelector<HTMLElement>('[data-action="finale"]');
+    expect(pressed('finale', 'running')).toBe('false');
+    expect(button?.title).toBe('');
+    click('finale', 'running');
+    expect(pressed('finale', 'running')).toBe('true');
+    expect(button?.title).toBe(t('controls.finale.stop'));
+    click('finale', 'running');
+    expect(pressed('finale', 'running')).toBe('false');
+    expect(button?.hasAttribute('title')).toBe(false);
+  });
+
   it('jumps to a moment again and again', () => {
     mount('round');
     click('moment', 'caseBreaks');

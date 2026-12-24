@@ -29,5 +29,9 @@ export const CHAPTER_MARKUP = [
     chips('moment', ['starsLit', 'colourChange', 'lastLight']),
     readouts(['starLeft', 'starColour']),
   ]),
-  chapter('pattern', [chips('packing', PACKING_IDS), chips('angle', ANGLE_IDS)]),
+  chapter('pattern', [
+    chips('packing', PACKING_IDS),
+    chips('angle', ANGLE_IDS),
+    chips('finale', ['running']),
+  ]),
 ].join('');

@@ -2,8 +2,10 @@ import { t } from '@core/i18n';
 import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { mountLiveReadouts } from '@core/ui/liveReadouts';
+import { requireElement, setAttributes } from '@core/ui/dom';
 import { mountRangeWidget } from '@core/ui/rangeWidget';
 import { chapterElement } from '@core/ui/sections';
+import { watchLocalized } from '@core/ui/subscribe';
 import { FUSE, burstOutcome, climbSpeedAt, heightAt } from '../model/flight';
 import { OUTER } from '../model/geometry';
 import { timingOf } from '../model/phases';
@@ -76,8 +78,17 @@ function mountStar(root: Document, store: FireworkStore): Disposer {
   });
 }
 
+function mountFinale(root: Document, store: FireworkStore): Disposer {
+  const button = requireElement(chapterElement(root, 'pattern'), '[data-action="finale"]');
+  return watchLocalized(
+    store,
+    ({ finale }) => finale !== null,
+    (running) => setAttributes(button, { title: running && t('controls.finale.stop') }),
+  );
+}
+
 export function mountFireworkUi(root: Document, store: FireworkStore): Disposer {
   return disposeAll(
-    [mountLaunch, mountFuse, mountRound, mountStar].map((mount) => mount(root, store)),
+    [mountLaunch, mountFuse, mountRound, mountStar, mountFinale].map((mount) => mount(root, store)),
   );
 }
