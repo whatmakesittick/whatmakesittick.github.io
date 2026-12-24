@@ -1,0 +1,24 @@
+.chapter .readouts :is(dt, dd) {
+  hyphenate-limit-chars: 14;
+  text-wrap: balance;
+}
+
+.chapter .chip-row + p {
+  margin-top: 18px;
+}
+
+.chapter .aside {
+  margin: 0 0 16px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+@media (min-width: 900px) {
+  .gauge .readouts {
+    width: 160px;
+  }
+
+  .gauge .readout dd {
+    white-space: normal;
+  }
+}

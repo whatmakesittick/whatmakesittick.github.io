@@ -2,6 +2,7 @@ export * from './flight';
 export * from './geometry';
 export * from './packing';
 export * from './phases';
+export * from './playback';
 export * from './reading';
 export * from './regions';
 export * from './shots';
