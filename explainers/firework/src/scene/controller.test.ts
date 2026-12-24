@@ -1,0 +1,245 @@
+import { Box3, Object3D, Vector3 } from 'three';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { AreaShape, CameraView, PresetId } from '../ids';
+import { PRESETS, createAssemblyState, createFireworkStore, viewOf } from '../state';
+import type { FireworkStore } from '../state';
+import { FireworkController } from './controller';
+import type { FireworkControllerDependencies } from './controller';
+import { CURTAIN_S } from './viewSwitch';
+
+const FRAME_S = 0.02;
+const TALL = { vertical: 0.33, horizontal: 0.25 };
+const WIDE = { vertical: 0.3, horizontal: 0.38 };
+
+const assembly = vi.hoisted(() => ({ show: vi.fn(), setFlash: vi.fn(), setState: vi.fn() }));
+
+vi.mock('./assembly', async () => {
+  const { Group } = await import('three');
+  return {
+    createAssembly: () =>
+      (function* () {
+        yield;
+        return {
+          ...assembly,
+          root: new Group(),
+          update: () => false,
+          labelAnchors: () => new Map(),
+          anchor: () => new Object3D(),
+          region: () => new Box3(new Vector3(-80, 100, 0), new Vector3(80, 260, 0)),
+          dispose: () => {},
+        };
+      })(),
+  };
+});
+
+function fakeShell() {
+  const listeners = new Map<string, () => void>();
+  const resizes: (() => void)[] = [];
+  const camera = { position: new Vector3(0, 100, 400) };
+  const controls = {
+    target: new Vector3(0, 100, 0),
+    maxPolarAngle: 0,
+    addEventListener: (name: string, listener: () => void) => listeners.set(name, listener),
+    removeEventListener: (name: string) => listeners.delete(name),
+  };
+  const place = ({ position, target }: { position: Vector3; target: Vector3 }) => {
+    camera.position.copy(position);
+    controls.target.copy(target);
+  };
+  const rig = {
+    camera,
+    controls,
+    slopes: TALL,
+    jumpTo: vi.fn(place),
+    tweenTo: vi.fn(place),
+    update: vi.fn(),
+    onChange: () => () => {},
+    setBounds: vi.fn(),
+    framing: () => rig.slopes,
+    follow: vi.fn(),
+    setDistanceLimits: vi.fn(),
+  };
+  const shell = {
+    scene: { add: vi.fn() },
+    labels: { attach: vi.fn() },
+    rig,
+    viewport: {
+      quality: { software: true },
+      onResize: (listener: () => void) => {
+        listener();
+        resizes.push(listener);
+        return () => {};
+      },
+    },
+    invalidate: vi.fn(),
+  };
+  const resize = (slopes: typeof TALL) => {
+    rig.slopes = slopes;
+    resizes.forEach((listener) => listener());
+  };
+  return {
+    shell: shell as unknown as FireworkControllerDependencies,
+    rig,
+    resize,
+    grab: () => listeners.get('start')?.(),
+  };
+}
+
+describe('firework controller', () => {
+  let store: FireworkStore;
+  let fake: ReturnType<typeof fakeShell>;
+  let firework: FireworkController;
+
+  async function open(preset: PresetId = 'box'): Promise<void> {
+    vi.clearAllMocks();
+    store = createFireworkStore();
+    store.getState().applyPreset(preset);
+    fake = fakeShell();
+    firework = new FireworkController(fake.shell);
+    await firework.build(createAssemblyState(store.getState()));
+    push();
+    firework.views.frame(PRESETS[preset].camera, false);
+  }
+
+  beforeEach(() => open());
+  afterEach(() => vi.unstubAllGlobals());
+
+  function push(): void {
+    const state = store.getState();
+    firework.setState(createAssemblyState(state), viewOf(state));
+  }
+
+  function scrub(phase: number): void {
+    store.getState().setPhase(phase);
+    push();
+  }
+
+  function goTo(preset: PresetId): void {
+    store.getState().applyPreset(preset);
+    push();
+    firework.views.frame(PRESETS[preset].camera, true);
+  }
+
+  function run(seconds: number): boolean {
+    let moving = false;
+    for (let time = 0; time < seconds - FRAME_S / 2; time += FRAME_S) {
+      moving = firework.update(FRAME_S);
+    }
+    return moving;
+  }
+
+  function lastShown(): [CameraView, AreaShape] {
+    return assembly.show.mock.lastCall as [CameraView, AreaShape];
+  }
+
+  it.each(['box', 'fuse', 'star', 'pattern'] as const)(
+    'opens straight on the first view of %s, as the embed may',
+    async (preset) => {
+      await open(preset);
+      expect(assembly.show.mock.calls).toEqual([[PRESETS[preset].camera, 'tall']]);
+      expect(fake.rig.tweenTo).not.toHaveBeenCalled();
+      expect(run(FRAME_S)).toBe(false);
+      expect(firework.shown).toMatchObject({ view: PRESETS[preset].camera, closed: 0 });
+    },
+  );
+
+  it('plays through every cut of a chapter and rests lit on each view', () => {
+    const seen: CameraView[] = [];
+    [3, 7, 15, 25].forEach((phase) => {
+      scrub(phase);
+      run(1);
+      expect(firework.shown?.closed).toBe(0);
+      seen.push(lastShown()[0]);
+    });
+    expect(seen).toEqual(['bench', 'tube', 'shore', 'sky']);
+    expect(fake.rig.tweenTo).toHaveBeenCalledOnce();
+  });
+
+  it('keeps asking for frames until a paused scrub is lit again', () => {
+    scrub(8);
+    expect(firework.update(FRAME_S)).toBe(true);
+    expect(firework.shown?.view).toBe('bench');
+    expect(run(CURTAIN_S.close)).toBe(true);
+    expect(firework.shown?.view).toBe('tube');
+    expect(run(CURTAIN_S.open + FRAME_S)).toBe(false);
+    expect(firework.shown?.closed).toBe(0);
+  });
+
+  it('gives the new state to the assembly while the old view closes', () => {
+    scrub(15);
+    firework.update(FRAME_S);
+    expect(assembly.setState.mock.lastCall?.[0]).toMatchObject({ phase: 15 });
+    expect(lastShown()[0]).toBe('bench');
+  });
+
+  it('takes a new chapter in the middle of a change', () => {
+    scrub(8);
+    run(CURTAIN_S.close / 2);
+    goTo('pattern');
+    run(1);
+    expect(assembly.show.mock.calls.map(([view]) => view)).toEqual(['bench', 'pair']);
+    expect(firework.shown).toMatchObject({ view: 'pair', closed: 0 });
+  });
+
+  it('turns back to the open view when the scrubber returns in time', () => {
+    scrub(8);
+    run(CURTAIN_S.close / 2);
+    scrub(3);
+    run(1);
+    expect(assembly.show).toHaveBeenCalledOnce();
+    expect(firework.shown).toMatchObject({ view: 'bench', closed: 0 });
+  });
+
+  it('frames the shown view again for a chapter or a reset that stays there', () => {
+    scrub(25);
+    run(1);
+    fake.rig.tweenTo.mockClear();
+    fake.grab();
+    firework.views.frame('bench', true);
+    expect(lastShown()[0]).toBe('sky');
+    expect(fake.rig.tweenTo).toHaveBeenCalledOnce();
+  });
+
+  it('fits the picture again when the free area changes, unless the reader moved the camera', () => {
+    run(FRAME_S);
+    fake.rig.jumpTo.mockClear();
+    fake.resize({ ...TALL, vertical: 0.28 });
+    expect(fake.rig.tweenTo).toHaveBeenCalledOnce();
+    fake.grab();
+    fake.resize(TALL);
+    expect(fake.rig.tweenTo).toHaveBeenCalledOnce();
+    fake.resize(WIDE);
+    expect(lastShown()).toEqual(['bench', 'wide']);
+    expect(fake.rig.jumpTo).toHaveBeenCalledOnce();
+  });
+
+  it('passes the flash of the breaking case on through the gate', () => {
+    scrub(19.6);
+    run(1);
+    expect(assembly.setFlash.mock.lastCall?.[0]).toBeCloseTo(1);
+    scrub(21);
+    run(FRAME_S);
+    scrub(19.6);
+    run(0.5);
+    expect(assembly.setFlash).toHaveBeenLastCalledWith(0);
+  });
+
+  describe('for a reader who asked for less motion', () => {
+    beforeEach(async () => {
+      vi.stubGlobal('matchMedia', () => ({ matches: true }));
+      await open();
+    });
+
+    it('cuts at once, without a curtain, a camera move or a flash', () => {
+      [8, 15, 19.6, 25].forEach((phase) => {
+        scrub(phase);
+        expect(firework.update(FRAME_S)).toBe(false);
+        expect(firework.shown).toMatchObject({ view: viewOf(store.getState()), closed: 0 });
+        expect(assembly.setFlash).toHaveBeenLastCalledWith(0);
+      });
+      goTo('pattern');
+      expect(firework.update(FRAME_S)).toBe(false);
+      expect(fake.rig.tweenTo).not.toHaveBeenCalled();
+    });
+  });
+});

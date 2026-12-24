@@ -39,6 +39,8 @@ export class FireworkController {
   private wanted: CameraView = 'bench';
   private viewSwitch: ViewSwitch | null = null;
   private shape: AreaShape;
+  private movedByReader = false;
+  private drawn = false;
   private cancelWarmUp: () => void = () => {};
   private generation = 0;
 
@@ -54,8 +56,10 @@ export class FireworkController {
     scene.add(this.curtain.mesh);
     this.removers = [
       rig.onChange(() => this.guardCamera()),
-      viewport.onResize(() => this.followShape()),
+      viewport.onResize(() => this.fitAgain()),
+      () => rig.controls.removeEventListener('start', this.leaveToReader),
     ];
+    rig.controls.addEventListener('start', this.leaveToReader);
   }
 
   async build(state: AssemblyState): Promise<void> {
@@ -94,6 +98,7 @@ export class FireworkController {
   update(deltaSeconds: number): boolean {
     const { assembly, viewSwitch, state } = this;
     if (!assembly || !viewSwitch || !state) return false;
+    this.drawn = true;
     const cut = viewSwitch.advance(deltaSeconds);
     if (cut !== 'stay') this.present(viewSwitch.view, cut === 'glide');
     this.curtain.close(viewSwitch.closed);
@@ -143,14 +148,20 @@ export class FireworkController {
     this.dependencies.rig.controls.maxPolarAngle = MAX_POLAR_ANGLE;
     this.cameraViews.frame(view, animate && !this.still);
     this.guardCamera();
+    this.movedByReader = false;
   }
 
-  private followShape(): void {
+  private fitAgain(): void {
     const shape = areaShape(this.dependencies.rig.framing());
-    if (shape === this.shape) return;
+    const reshaped = shape !== this.shape;
     this.shape = shape;
-    if (this.viewSwitch) this.present(this.viewSwitch.view, false);
+    if (!this.viewSwitch || (this.movedByReader && !reshaped)) return;
+    this.present(this.viewSwitch.view, this.drawn && !reshaped);
   }
+
+  private readonly leaveToReader = (): void => {
+    this.movedByReader = true;
+  };
 
   private cameraDistance(): number {
     const { camera, controls } = this.dependencies.rig;

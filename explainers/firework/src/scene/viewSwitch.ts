@@ -45,8 +45,8 @@ export class ViewSwitch {
 
   private advanceCut(deltaSeconds: number): CutKind {
     if (this.still) return this.changeView();
-    const closesIn = (1 - this.shut) * CURTAIN_S.close;
-    this.closing ||= this.sinceCut + closesIn >= LEAST_BETWEEN_CUTS_S;
+    const leftToClose = (1 - this.shut) * CURTAIN_S.close - deltaSeconds;
+    this.closing ||= this.sinceCut + leftToClose >= LEAST_BETWEEN_CUTS_S;
     if (!this.closing) {
       this.open(deltaSeconds);
       return 'stay';
