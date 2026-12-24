@@ -5,11 +5,21 @@ import { FUSE_PATH, HEART, INNER, OUTER, RING, SHELL_INSIDE } from './geometry';
 import { isFlat, longestBurn, starList } from './packing';
 
 const TOUCHING = 0.96;
+const HIDDEN_WITHIN = 3;
 const LEAST_SPEED = 23;
 const MOST_SPEED = 115;
 
 function gap(a: Star, b: Star): number {
   return Math.hypot(...a.place.map((value, axis) => value - b.place[axis]));
+}
+
+type Seen = readonly [across: number, up: number];
+
+function hiddenShare(seen: readonly Seen[]): number {
+  const hidden = seen.filter(([x, y], index) =>
+    seen.some(([a, b], other) => other !== index && Math.hypot(a - x, b - y) < HIDDEN_WITHIN),
+  );
+  return hidden.length / seen.length;
 }
 
 describe('packing', () => {
@@ -44,6 +54,14 @@ describe('packing', () => {
   it('puts one row of the ball on the cut', () => {
     const onCut = starList('ball').filter(({ place }) => place[2] === 0);
     expect(onCut.length).toBeGreaterThan(20);
+  });
+
+  it('keeps the stars of the ball from hiding each other', () => {
+    const places = starList('ball').map(({ place }) => place);
+    const fromTheFront = places.map(([x, y]): Seen => [x, y]);
+    const fromTheSide = places.map(([, y, z]): Seen => [z, y]);
+    expect(hiddenShare(fromTheFront)).toBeLessThan(0.2);
+    expect(hiddenShare(fromTheSide)).toBeLessThan(0.4);
   });
 
   it('draws a heart with its tip down, the same on both sides', () => {

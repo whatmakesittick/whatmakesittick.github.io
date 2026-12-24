@@ -12,6 +12,8 @@ const SEED = 1733;
 const QUARTER_TURN = Math.PI / 2;
 const POLE_GAP_ROWS = 0.35;
 const ROW_SQUEEZE = 0.99;
+const FIRST_STAGGER = 0.25;
+const HALF_STEP = 0.5;
 const FUSE_SIDE = -QUARTER_TURN;
 const LOBE_RADIUS = 0.5;
 const HEART_CORNER = Math.SQRT1_2;
@@ -41,22 +43,25 @@ function rowOnCut(orbit: number, count: number): Point[] {
   });
 }
 
-function rowBeside(orbit: number, tilt: number, size: number, random: Random): Point[] {
+function staggerOf(row: number): number {
+  return FIRST_STAGGER + (row % 2) * HALF_STEP;
+}
+
+function rowBeside(orbit: number, tilt: number, size: number, stagger: number): Point[] {
   const rowRadius = orbit * Math.cos(tilt);
   const count = starsInRow(rowRadius, size);
-  const start = random() * FULL_TURN;
   return Array.from({ length: count }, (_, index) => {
-    const turn = start + (index / count) * FULL_TURN;
+    const turn = FUSE_SIDE + ((index + stagger) / count) * FULL_TURN;
     return [Math.cos(turn) * rowRadius, Math.sin(turn) * rowRadius, orbit * Math.sin(tilt)];
   });
 }
 
-function ballPlaces(orbit: number, size: number, random: Random): Point[] {
+function ballPlaces(orbit: number, size: number): Point[] {
   const rows = Math.floor((QUARTER_TURN * orbit) / (size * ROW_SQUEEZE));
   const step = QUARTER_TURN / (rows + POLE_GAP_ROWS);
-  const beside = Array.from({ length: rows }, (_, index) => (index + 1) * step).flatMap((tilt) => [
-    ...rowBeside(orbit, tilt, size, random),
-    ...rowBeside(orbit, -tilt, size, random),
+  const beside = Array.from({ length: rows }, (_, index) => index + 1).flatMap((row) => [
+    ...rowBeside(orbit, row * step, size, staggerOf(row)),
+    ...rowBeside(orbit, -row * step, size, staggerOf(row + 1)),
   ]);
   return [...rowOnCut(orbit, starsInRow(orbit, size)), ...beside];
 }
@@ -103,15 +108,15 @@ const INNER_KIND: Kind = { size: INNER.size, layer: 'inner', palette: 'core' };
 const RING_KIND: Kind = { size: RING.size, layer: 'pattern', palette: 'ring' };
 const HEART_KIND: Kind = { size: HEART.size, layer: 'pattern', palette: 'heart' };
 
-const PLANS: Readonly<Record<PackingId, (random: Random) => Plan>> = {
-  ball: (random) => [{ ...OUTER_KIND, places: ballPlaces(OUTER.orbit, OUTER.size, random) }],
-  double: (random) => [
-    { ...OUTER_KIND, places: ballPlaces(OUTER.orbit, OUTER.size, random) },
-    { ...INNER_KIND, places: ballPlaces(INNER.orbit, INNER.size, random) },
+const PLANS: Readonly<Record<PackingId, () => Plan>> = {
+  ball: () => [{ ...OUTER_KIND, places: ballPlaces(OUTER.orbit, OUTER.size) }],
+  double: () => [
+    { ...OUTER_KIND, places: ballPlaces(OUTER.orbit, OUTER.size) },
+    { ...INNER_KIND, places: ballPlaces(INNER.orbit, INNER.size) },
   ],
-  ring: (random) => [
+  ring: () => [
     { ...RING_KIND, places: ringPlaces() },
-    { ...INNER_KIND, places: ballPlaces(INNER.orbit, INNER.size, random) },
+    { ...INNER_KIND, places: ballPlaces(INNER.orbit, INNER.size) },
   ],
   heart: () => [{ ...HEART_KIND, places: heartPlaces() }],
 };
@@ -122,7 +127,7 @@ function spread(random: Random, reachEitherWay: number): number {
 
 function createStars(packing: PackingId): readonly Star[] {
   const random = seededRandom(SEED);
-  return PLANS[packing](random)
+  return PLANS[packing]()
     .flatMap(({ places, ...kind }) => places.map((place) => ({ ...kind, place })))
     .map(({ place, size, layer, palette }, id) => {
       const far = Math.hypot(...place);
