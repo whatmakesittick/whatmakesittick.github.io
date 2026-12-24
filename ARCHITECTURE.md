@@ -850,17 +850,13 @@ leaves it alone.
 
 ### Hero loop
 
-The catalogue masthead shows a silent 10 second loop of a turbofan that comes apart. It is
-decoration: hidden from assistive technology and without a link.
+The catalogue masthead shows a silent loop of a turbofan that comes apart. It is decoration:
+hidden from assistive technology and without a link.
 
-- The files are in `public/hero/`, one set per scheme: `<scheme>.mp4`, `<scheme>-poster.webp` (the first frame) and `<scheme>-still.webp` (the engine apart). Each render has the `--page` colour of its scheme as its ground, so a change of that token needs new renders.
-- `index.html` holds one `<picture>` per scheme and `src/site/hero.css` hides the one not in use. The images load lazily, so a hidden one is never fetched.
-- `src/site/heroLoop.ts` adds the video over the poster after the page has loaded and the browser is idle, for the scheme in use only. It pauses the video out of view and swaps it when `data-theme` changes.
-- A mouse over the loop drives the video: `src/site/scrub.ts` maps the pointer's horizontal position to a time, from the closed engine to all stages apart, and eases toward it with at most one seek at a time. The lit stage follows the pointer. The video plays on when the mouse leaves. Touch and pen do nothing. The videos have a keyframe every 10 frames, so a seek is quick; keep that in a new render.
-- The loop lies behind the text (`z-index: -1`), so the masthead lets pointer events through and its text and controls take them back. The loop takes them only while its video plays.
-- A reader who asked for less motion, or is on data saver or a 2G connection, gets the still and no video.
-- A browser may show the ground of the video two or three levels off the page. A CSS mask fades the edges, and `mix-blend-mode: darken` drops the rest of the difference on the light page.
-- The loop stands beside the text from 760px and under it below that. The text column is as wide as the title on one line, at most 70%, so a reader's large text wraps instead of pushing the page wide. Beside the text the loop is out of the flow and centred on it, so the text alone sets the height of the row. The size of the loop follows the free width, which changes when the web font arrives, and must not move the catalogue. Its widest size keeps the engine clear of the header controls and the tag chips in the languages with a short tagline.
+- The files are in `public/hero/`, one set per scheme: the video, a poster (its first frame) and a still (the engine apart). Each render has the `--page` colour of its scheme as its ground and a keyframe every 10 frames; keep both in a new render.
+- `index.html` holds one `<picture>` per scheme and `src/site/hero.css` hides the one not in use. The loop stands beside the text from 760px, out of the flow, so the text alone sets the height of the masthead.
+- `src/site/heroLoop.ts` adds the video over the poster once the page is idle, pauses it out of view and swaps it when `data-theme` changes. With reduced motion, data saver or a 2G connection there is the still and no video.
+- `src/site/scrub.ts` lets a mouse drive the video: the pointer's horizontal position sets the time.
 
 ## Translations
 
