@@ -69,9 +69,11 @@ void main() {
   vec3 at = (toward - back * ahead) / wide;
   float q = length(at * vec3(1., .42, 1.));
   float glint = (exp(-q * q * 1.3) + .32 * exp(-q * 1.1)) * smoothstep(-wide, wide * 1.6, ahead);
+  float level = smoothstep(-.92, -.45, look.y);
   float side = (bearing - atan(over.x, -over.z)) * length(over.xz) / wide;
-  float path = exp(-side * side * .8 + look.y * 2.5) * (.12 + .5 * calmer) * step(0., -over.z);
-  float broken = .7 + .8 * smoothstep(.34, .66, cloud(vec2(bearing * 9. + uTime * .05, log(away) * 34. - uTime * .3)));
+  float path = exp(-side * side * .8 + look.y * 2.5) * (.12 + .5 * calmer) * step(0., -over.z) * level;
+  float bands = smoothstep(.34, .66, cloud(vec2(bearing * 9. + uTime * .05, log(away) * 34. - uTime * .3)));
+  float broken = mix(1.1, .7 + .8 * bands, level);
   vec3 lit = uGlow * (glint * glintShare * (.3 + .7 * mirror) + path * .85) * min(1.1, 90. / wide);
   tone += (lit + starsIn(look, up, away) * (.55 + .45 * mirror)) * broken;
   for (int i = 0; i < ${LAMPS}; i++) {
