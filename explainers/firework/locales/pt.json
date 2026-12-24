@@ -65,9 +65,9 @@
       "double": "Bola dupla",
       "ring": "Anel",
       "heart": "Coração",
-      "smiley": "Smiley",
-      "star": "Star",
-      "spiral": "Spiral"
+      "smiley": "Carinha",
+      "star": "Estrela",
+      "spiral": "Espiral"
     },
     "air": "Voo das estrelas",
     "airOptions": {
@@ -185,7 +185,7 @@
       "scale": "Em comparação com a explosão, a estrela cortada está desenhada umas 5.000 vezes maior do que deveria. Numa bomba deste tamanho, uma estrela de verdade tem mais ou menos a largura de uma bola de gude. Aqui a explosão também passa em câmera lenta, e o ponto em que uma cor termina e a outra começa foi escolha nossa."
     },
     "pattern": {
-      "scale": "Em comparação com a explosão, a bomba está desenhada mil vezes maior do que deveria. No tamanho real, você nem a veria. O coração faz a gentileza de se virar para você, coisa que nenhum faz de propósito num show de verdade. Também fomos nós que escolhemos quantas estrelas vão no coração, no anel e na bola de dentro."
+      "scale": "Em comparação com a explosão, a bomba está desenhada mil vezes maior do que deveria. No tamanho real, você nem a veria. O coração e os outros desenhos planos fazem a gentileza de se virar para você, coisa que nenhum faz de propósito num show de verdade. Também fomos nós que escolhemos quantas estrelas vão em cada desenho plano, no anel e na bola de dentro."
     }
   },
   "parts": {
@@ -255,7 +255,7 @@
       "p1": "Arrume as estrelas em forma de coração, e um coração aparece no céu. Elas ficam sobre uma <strong>folha</strong> plana de papel ou cartolina, que queima na explosão. Cada uma voa em linha reta, do centro para fora, como antes.",
       "p2": "Só tem um porém. Numa bola simples, todas as estrelas saem com a mesma velocidade. Se as do coração também fizessem isso, ficariam todas à mesma distância do centro, e você veria um anel. Para manter o desenho, as estrelas mais afastadas precisam sair mais depressa. As da ponta do coração têm que correr, enquanto as do meio, lá em cima, onde as duas curvas se encontram, podem ir com calma. Esse raciocínio é nosso, e o modelo se baseia nele.",
       "p3": "Agora é a sua vez. Escolha um desenho e observe a bomba e o céu ao mesmo tempo. A bola dupla tem outra bola por dentro, com estrelas menores. O ar freia mais as estrelas pequenas, por isso elas ficam mais perto do centro. O anel também tem uma bola no meio, e os dois juntos lembram um pouco Saturno. Como o corte atravessa o anel, na bomba você só vê uma ou duas estrelas dele de cada lado.",
-      "p4": "Volte ao coração e olhe para ele de lado. Ele é plano, então só se vê uma linha. Nenhuma equipe consegue escolher para que lado a bomba vai estar virada quando explodir. Por isso, é comum lançar vários corações e torcer para que pelo menos um fique de frente para você.",
+      "p4": "Volte ao coração e olhe para ele de lado. Ele é plano, então só se vê uma linha. A carinha, a estrela de cinco pontas e a espiral também são planas. Nenhuma equipe consegue escolher para que lado a bomba vai estar virada quando explodir. Por isso, é comum lançar vários corações e torcer para que pelo menos um fique de frente para você.",
       "p5": "As estrelas precisam mesmo ficar no lugar exato? Um fabricante japonês diz que, se uma estrela ficar um milímetro que seja fora do lugar, no céu o erro aparece vários milhares de vezes maior.",
       "p6": "A posição das estrelas dá a forma. Já a aparência de cada luz depende da estrela. Uma explosão redonda sem rastros se chama peônia. Com rastros, como a bola desta página, é um crisântemo. E, se as estrelas queimam por tanto tempo que vão se curvando para baixo, é um salgueiro.",
       "p7": "Na próxima queima de fogos, escolha uma luz e siga o caminho dela. Poucos segundos antes, ela era uma bolinha numa bola de papel, e foi o lugar que ocupava ali dentro que decidiu o lugar dela no céu."

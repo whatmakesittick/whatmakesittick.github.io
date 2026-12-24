@@ -62,12 +62,12 @@
     "packing": "Muster",
     "packingOptions": {
       "ball": "Kugel",
-      "double": "Kugel in der Kugel",
+      "double": "Doppelkugel",
       "ring": "Ring",
       "heart": "Herz",
       "smiley": "Smiley",
-      "star": "Star",
-      "spiral": "Spiral"
+      "star": "Stern",
+      "spiral": "Spirale"
     },
     "air": "Flug der Sterne",
     "airOptions": {
@@ -185,7 +185,7 @@
       "scale": "Verglichen mit der Kugel am Himmel ist der aufgeschnittene Stern etwa 5.000-mal zu groß gezeichnet. In einer Kugelbombe dieser Größe ist ein echter Stern ungefähr so dick wie eine Murmel. Auch hier läuft alles in Zeitlupe. Wo die eine Farbe aufhört und die nächste anfängt, haben wir selbst festgelegt."
     },
     "pattern": {
-      "scale": "Verglichen mit dem Bild am Himmel ist die Kugelbombe tausendmal zu groß gezeichnet. In wahrer Größe wäre sie gar nicht zu sehen. Das Herz dreht sich Ihnen höflich zu. Ein echtes tut das nie mit Absicht. Wie viele Sterne im Herzen, im Ring und in der inneren Kugel stecken, haben wir ebenfalls selbst festgelegt."
+      "scale": "Verglichen mit dem Bild am Himmel ist die Kugelbombe tausendmal zu groß gezeichnet. In wahrer Größe wäre sie gar nicht zu sehen. Das Herz und die anderen flachen Muster drehen sich Ihnen höflich zu. Echte tun das nie mit Absicht. Wie viele Sterne in den flachen Mustern, im Ring und in der inneren Kugel stecken, haben wir ebenfalls selbst festgelegt."
     }
   },
   "parts": {
@@ -254,8 +254,8 @@
       "title": "Legen Sie Ihr eigenes Bild",
       "p1": "Legen Sie die Sterne zu einem Herzen, und Sie bekommen ein Herz am Himmel. Dafür liegen sie flach auf einem <strong>Papierbogen</strong> oder auf Pappe. Diese Unterlage verbrennt, wenn die Kugelbombe zündet. Jeder Stern fliegt von der Mitte geradewegs nach außen, genau wie bisher.",
       "p2": "Die Sache hat nur einen Haken. Bei einer einfachen Kugel starten alle Sterne gleich schnell. Würden sie das beim Herzen auch tun, wären alle gleich weit von der Mitte entfernt, und Sie sähen einen Ring. Damit das Bild erhalten bleibt, müssen die Sterne umso schneller starten, je weiter außen sie liegen. Die Spitze des Herzens muss sich beeilen, die Kerbe oben darf sich Zeit lassen. Das haben wir uns selbst so überlegt, und das Modell hält sich daran.",
-      "p3": "Jetzt sind Sie dran. Wählen Sie ein Muster und behalten Sie Kugelbombe und Himmel zugleich im Blick. Bei „Kugel in der Kugel“ sind die inneren Sterne kleiner. Kleine Sterne bremst die Luft stärker, darum bleiben sie näher an der Mitte. Auch im Ring steckt eine Kugel, und beide zusammen sehen ein bisschen aus wie der Saturn. Der Schnitt geht quer durch den Ring. Deshalb sehen Sie in der Kugelbombe auf jeder Seite nur ein oder zwei seiner Sterne.",
-      "p4": "Wählen Sie noch einmal das Herz und schauen Sie es von der Seite an. Es ist flach, darum sehen Sie nur einen Strich. Kein Feuerwerker kann bestimmen, wie eine Kugelbombe gedreht ist, wenn sie zündet. Deshalb schießt man oft mehrere Herzen in den Himmel und hofft, dass Sie wenigstens eines von vorn sehen.",
+      "p3": "Jetzt sind Sie dran. Wählen Sie ein Muster und behalten Sie Kugelbombe und Himmel zugleich im Blick. Bei der „Doppelkugel“ sind die inneren Sterne kleiner. Kleine Sterne bremst die Luft stärker, darum bleiben sie näher an der Mitte. Auch im Ring steckt eine Kugel, und beide zusammen sehen ein bisschen aus wie der Saturn. Der Schnitt geht quer durch den Ring. Deshalb sehen Sie in der Kugelbombe auf jeder Seite nur ein oder zwei seiner Sterne.",
+      "p4": "Wählen Sie noch einmal das Herz und schauen Sie es von der Seite an. Es ist flach, darum sehen Sie nur einen Strich. Auch der Smiley, der fünfzackige Stern und die Spirale sind flach. Kein Feuerwerker kann bestimmen, wie eine Kugelbombe gedreht ist, wenn sie zündet. Deshalb schießt man oft mehrere Herzen in den Himmel und hofft, dass Sie wenigstens eines von vorn sehen.",
       "p5": "Wie genau muss das alles sitzen? Liegt ein Stern auch nur einen Millimeter daneben, sagt ein japanischer Feuerwerker, dann ist der Fehler am Himmel mehrere Tausend Mal so groß.",
       "p6": "Das Muster bestimmt die Form. Wie jedes einzelne Licht aussieht, hängt vom Stern ab. Eine Kugel ohne Schweife heißt Päonie. Ziehen die Sterne Schweife hinter sich her, wie auf dieser Seite, ist es eine Chrysantheme. Und brennen sie so lange, dass die Schweife weit herabhängen, ist es eine Trauerweide.",
       "p7": "Suchen Sie sich beim nächsten Feuerwerk ein Licht aus und folgen Sie ihm mit den Augen. Ein paar Sekunden zuvor war es noch ein Kügelchen in einer Papierkugel, und sein Platz in dieser Kugel hat seinen Platz am Himmel bestimmt."

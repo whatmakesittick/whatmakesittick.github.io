@@ -65,9 +65,9 @@
       "double": "Bola doble",
       "ring": "Anillo",
       "heart": "Corazón",
-      "smiley": "Smiley",
-      "star": "Star",
-      "spiral": "Spiral"
+      "smiley": "Carita",
+      "star": "Estrella",
+      "spiral": "Espiral"
     },
     "air": "Cielo",
     "airOptions": {
@@ -185,7 +185,7 @@
       "scale": "La estrella cortada no está a la misma escala que la bola de luz: la hemos dibujado unas 5000 veces más grande. En una carcasa de este tamaño, una estrella real es más o menos como una canica. La bola también se abre aquí a cámara lenta, y el punto donde acaba un color y empieza el siguiente lo hemos elegido nosotros."
     },
     "pattern": {
-      "scale": "La carcasa no está a la misma escala que el dibujo del cielo: la hemos hecho mil veces más grande. A su tamaño real ni la verías. El corazón tiene la cortesía de girarse hacia ti. Los de verdad nunca lo hacen a propósito. También hemos elegido nosotros cuántas estrellas llevan el corazón, el anillo y la bola de dentro."
+      "scale": "La carcasa no está a la misma escala que el dibujo del cielo: la hemos hecho mil veces más grande. A su tamaño real ni la verías. El corazón y los demás dibujos planos tienen la cortesía de girarse hacia ti. Los de verdad nunca lo hacen a propósito. También hemos elegido nosotros cuántas estrellas hay en cada dibujo plano, en el anillo y en la bola de dentro."
     }
   },
   "parts": {
@@ -255,7 +255,7 @@
       "p1": "Coloca las estrellas en forma de corazón y tendrás un corazón en el cielo. Van sobre una <strong>lámina</strong> plana de papel o cartulina, que se quema en el estallido. Cada estrella sale en línea recta desde el centro, igual que antes.",
       "p2": "Pero hay una pega. En una bola normal, todas las estrellas salen a la misma velocidad. Si las del corazón hicieran lo mismo, quedarían todas a la misma distancia del centro y verías un anillo. Para conservar el dibujo, las que están más lejos del centro tienen que salir más rápido. La punta del corazón tiene que darse prisa, y el hueco de arriba puede tomárselo con calma. Este razonamiento es nuestro, y el modelo se basa en él.",
       "p3": "Ahora te toca a ti. Elige un dibujo y mira a la vez la carcasa y el cielo. La bola doble lleva dentro estrellas más pequeñas. El aire las frena más, y por eso se quedan más cerca del centro. El anillo también lleva una bola dentro, y juntos recuerdan un poco a Saturno. El corte atraviesa el anillo, así que en la carcasa solo verás una o dos de sus estrellas a cada lado.",
-      "p4": "Vuelve al corazón y míralo de lado. Es plano, así que solo verás una línea. Nadie puede elegir hacia dónde mira una carcasa cuando estalla. Por eso los pirotécnicos suelen disparar varios corazones, con la esperanza de que al menos uno mire hacia ti.",
+      "p4": "Vuelve al corazón y míralo de lado. Es plano, así que solo verás una línea. También son planas la carita, la estrella de cinco puntas y la espiral. Nadie puede elegir hacia dónde mira una carcasa cuando estalla. Por eso los pirotécnicos suelen disparar varios corazones, con la esperanza de que al menos uno mire hacia ti.",
       "p5": "¿Con cuánta precisión hay que colocar las estrellas? Según un pirotécnico japonés, si una queda fuera de su sitio, aunque solo sea un milímetro, en el cielo ese fallo es varios miles de veces mayor.",
       "p6": "La forma la pones tú al colocar las estrellas. El aspecto de cada luz, en cambio, depende de la propia estrella. Una bola de luces sin estelas se llama peonía. Con estelas, como la bola de esta página, es un crisantemo. Y si las estrellas arden tanto rato que se van descolgando, es un sauce.",
       "p7": "La próxima vez que veas fuegos artificiales, elige una luz y síguela. Unos segundos antes era una bolita dentro de una bola de papel, y su sitio en esa bola decidió su sitio en el cielo."
