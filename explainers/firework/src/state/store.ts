@@ -84,13 +84,13 @@ function playChapterAfterEnd(store: FireworkStore, cycle: number): FireworkStore
   return store;
 }
 
-function restWithoutMotion(store: FireworkStore): FireworkStore {
+function restOnStills(store: FireworkStore): FireworkStore {
   const { applyPreset } = store.getState();
   store.setState({
     applyPreset: (id) => {
       applyPreset(id);
       const { playing, preset, setPhase } = store.getState();
-      if (!playing && prefersReducedMotion()) setPhase(STILLS[preset]);
+      if (!playing) setPhase(STILLS[preset]);
     },
   });
   return store;
@@ -132,5 +132,5 @@ export function createFireworkStore(
     },
     { ...openingState(), ...overrides },
   );
-  return restWithoutMotion(playChapterAfterEnd(store, timeline.cycle));
+  return restOnStills(playChapterAfterEnd(store, timeline.cycle));
 }

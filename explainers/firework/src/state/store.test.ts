@@ -63,7 +63,18 @@ describe('firework store', () => {
     store.getState().setFuse(3);
     store.getState().showMoment('ballOpen');
     store.getState().applyPreset('round');
-    expect(store.getState()).toMatchObject({ playing: false, phase: 18.4 });
+    expect(store.getState()).toMatchObject({ playing: false, phase: STILLS.round });
+  });
+
+  it('rests a paused reader on the still of every chapter, and plays on from there', () => {
+    const store = createFireworkStore();
+    store.getState().pause();
+    PRESET_IDS.forEach((id) => {
+      store.getState().applyPreset(id);
+      expect(store.getState()).toMatchObject({ phase: STILLS[id], playing: false });
+    });
+    store.getState().play();
+    expect(store.getState()).toMatchObject({ phase: STILLS.pattern, playing: true });
   });
 
   it('plays three moments on and rests on the others', () => {
