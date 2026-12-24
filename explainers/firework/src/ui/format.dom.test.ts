@@ -48,7 +48,7 @@ describe('firework numbers', () => {
   });
 
   it.each(['double', 'ring', 'heart'] as const)('names the fastest star of %s', (packing) => {
-    expect(formatStarSpeed(100, packing)).toBe('350 km/h, the fastest star');
+    expect(formatStarSpeed(100, packing)).toBe('350 km/h at most');
   });
 
   it('writes the first second of the climb in more detail', () => {
