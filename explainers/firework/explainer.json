@@ -1,0 +1,13 @@
+{
+  "slug": "firework",
+  "tags": ["chemistry", "physics"],
+  "topic": "firework shell",
+  "cover": "cover.webp",
+  "entry": "src/index.ts",
+  "chapters": "chapters.html",
+  "locales": ["en", "zh", "es", "uk", "pt", "fr", "de", "ja"],
+  "social": {
+    "image": "social/og-image.png",
+    "alt": "A firework shell cut open to show the coloured stars inside, beside its own burst over a lake at night, next to the title How a firework paints the sky"
+  }
+}
