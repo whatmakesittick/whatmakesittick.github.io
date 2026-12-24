@@ -3,6 +3,7 @@ import {
   CustomBlending,
   OneFactor,
   OneMinusSrcAlphaFactor,
+  OneMinusSrcColorFactor,
   ShaderMaterial,
   Sprite,
   SpriteMaterial,
@@ -20,6 +21,8 @@ export const ADDED = { ...GLASSY, blending: AdditiveBlending } as const;
 export const MIXED = { ...GLASSY, blending: CustomBlending, blendSrc: OneFactor } as const;
 
 export const LAID_OVER = { ...MIXED, blendDst: OneMinusSrcAlphaFactor } as const;
+
+export const SCREEN_LIGHT = { ...MIXED, blendDst: OneMinusSrcColorFactor } as const;
 
 export function shaded(
   context: PartContext,

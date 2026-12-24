@@ -35,7 +35,7 @@ const TALL: Shots = {
   tube: { region: 'tubeFrame', direction: [0.25, 0.08, 0.96], margin: 1 },
   ride: { region: 'rideFrame', direction: [0.35, 0.08, 0.93], margin: 1 },
   shore: { region: 'path', direction: LEVEL, margin: 1 },
-  sky: { region: 'burst', direction: [0.1, -0.22, 0.97], margin: 1 },
+  sky: { region: 'burst', direction: [0.1, -0.165, 0.98], margin: 0.96 },
   skyWide: { region: 'wideBurst', direction: [0.1, -0.12, 0.99], margin: 1 },
   pair: { region: 'pairFrame', direction: UP_AT_THE_PAIR, margin: 1 },
   starPair: { region: 'starFrame', direction: UP_AT_THE_PAIR, margin: 1 },

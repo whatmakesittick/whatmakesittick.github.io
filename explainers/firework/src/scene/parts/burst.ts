@@ -5,7 +5,6 @@ import {
   InstancedBufferAttribute,
   MaxEquation,
   OneFactor,
-  OneMinusSrcColorFactor,
   Points,
   Vector2,
 } from 'three';
@@ -17,7 +16,7 @@ import { starList } from '../../model/packing';
 import type { PartContext } from './context';
 import { crowd } from './crowd';
 import { ribbonFaces, shaped } from '../geometry/attributes';
-import { ADDED, MIXED, shaded } from './material';
+import { ADDED, MIXED, SCREEN_LIGHT, shaded } from './material';
 import { STAR_LOOKS, STAR_MOTION, giveStars, starColours } from './starShader';
 import { give, numbers } from './uniforms';
 
@@ -33,6 +32,7 @@ export interface BurstPose {
 
 export interface Burst {
   readonly root: Group;
+  readonly bright: Group;
   setPacking(packing: PackingId): void;
   set(pose: BurstPose): void;
 }
@@ -151,7 +151,7 @@ void main() {
   gold = mix(gold, vec3(.42, .11, .035), smoothstep(.5, 1., x));
   vec3 tone = mix(vTone, gold, smoothstep(0., uWarm, vTrail.y));
   float light = (pow(1. - x, 1.5) + .7 * exp(-x * 9.)) * (.62 + .7 * grain * grain);
-  gl_FragColor = vec4(tone * core * light * vTrail.w, 1.);
+  gl_FragColor = vec4(min(tone * core * light * vTrail.w, 1.), 1.);
 }
 `;
 
@@ -194,7 +194,6 @@ void main() {
 }
 `;
 
-const SCREEN_LIGHT = { ...MIXED, blendDst: OneMinusSrcColorFactor } as const;
 const BRIGHTEST_LIGHT = { ...MIXED, blendEquation: MaxEquation, blendDst: OneFactor } as const;
 
 function streakShape(): BufferGeometry {
@@ -208,6 +207,7 @@ function streakShape(): BufferGeometry {
 export function buildBurst(context: PartContext): Burst {
   const { tracker, software, stillness } = context;
   const root = new Group();
+  const bright = new Group();
   const uView = { value: new Vector2(1, 1) };
   const uniforms = numbers({
     uAir: 1,
@@ -227,7 +227,9 @@ export function buildBurst(context: PartContext): Burst {
   const sparksEach = uniforms.uCount.value;
   const shared = { ...uniforms, ...starColours(), uView };
   const measure = (renderer: WebGLRenderer, _: Object3D, camera: Camera) => {
-    renderer.getDrawingBufferSize(uView.value);
+    const target = renderer.getRenderTarget();
+    if (target) uView.value.set(target.width, target.height);
+    else renderer.getDrawingBufferSize(uView.value);
     uniforms.uPixel.value = (camera.projectionMatrix.elements[5] * uView.value.y) / 2;
   };
   const capacity = Math.max(...PACKING_IDS.map((id) => starList(id).length));
@@ -256,17 +258,18 @@ export function buildBurst(context: PartContext): Burst {
       SCREEN_LIGHT,
     ),
   );
-  const drawn = [ghosts, sparks, streaks, heads];
-  drawn.forEach((object) => {
+  [ghosts, sparks, streaks, heads].forEach((object) => {
     object.frustumCulled = false;
     object.onBeforeRender = measure;
-    root.add(object);
   });
+  bright.add(streaks, heads);
+  root.add(ghosts, sparks, bright);
   let scale = 1;
   let life = 1;
   let shown: PackingId | null = null;
   return {
     root,
+    bright,
     setPacking(packing) {
       if (packing === shown) return;
       shown = packing;

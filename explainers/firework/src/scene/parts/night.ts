@@ -35,19 +35,27 @@ vec3 skyTone(vec3 look) {
 }
 `;
 
-const DOME_FRAGMENT = `
+export const SKY_GLOW = `
 uniform vec3 uGlow, uBurst;
-uniform float uRadius;
+uniform float uRadius, uTime;
+vec3 skyGlow(vec3 look, vec3 toward, float veil) {
+  float off = length(cross(toward, look)) / (uRadius + 30.);
+  float ahead = smoothstep(-.2, .3, dot(normalize(toward), look));
+  float low = exp(-max(look.y, 0.) * 4.5);
+  return uGlow * (.13 * exp(-off * off * .8) + (.07 + .1 * low + .1 * veil) * exp(-off * .62)) * ahead;
+}
+`;
+
+const DOME_FRAGMENT = `
 varying vec3 vSpot;
 ${SKY_TONE}
+${SKY_GLOW}
 ${NOISE}
 void main() {
   vec3 look = normalize(vSpot - cameraPosition);
-  vec3 toward = uBurst - cameraPosition;
-  float off = length(cross(toward, look)) / (uRadius + 30.);
-  float ahead = smoothstep(-.2, .3, dot(normalize(toward), look));
-  vec3 lit = uGlow * (.1 * exp(-off * off * .7) + .06 * exp(-off * .7)) * ahead;
-  vec3 tone = skyTone(normalize(vSpot)) + lit;
+  vec2 high = look.xz / (max(look.y, 0.) + .22);
+  float veil = smoothstep(.42, .9, cloud(high * vec2(1.1, 2.3) + uTime * .012));
+  vec3 tone = skyTone(normalize(vSpot)) * (1. + veil * .3) + skyGlow(look, uBurst - cameraPosition, veil);
   gl_FragColor = vec4(tone + (hash(gl_FragCoord.xy) - .5) * .009, 1.);
 }
 `;
@@ -79,11 +87,11 @@ void main() {
   float rise = clamp(vSpot.y / 210., 0., 1.);
   vec3 tone = mix(vec3(.017, .021, .032), vec3(.04, .049, .078), far);
   tone += vec3(.03, .018, .01) * exp(-max(vSpot.y, 0.) / 26.);
-  gl_FragColor = vec4(tone + uGlow * (.035 + .1 * rise), 1.);
+  gl_FragColor = vec4(tone + uGlow * (.05 + .14 * rise), 1.);
 }
 `;
 
-const SKY_STARS = 620;
+const SKY_STARS = 1100;
 const RIDGE_STEPS = 540;
 const RIDGES = [
   { radius: SKY.farHills, height: 215, depth: 1, trees: 0 },
@@ -119,11 +127,11 @@ type Light = readonly [place: Vector3, tone: readonly number[], size: number];
 
 function skyStar(random: Random): Light {
   const place = onSphere(random, 0.06 + random() * 0.94);
-  const bright = 0.12 + 0.62 * random() ** 4;
+  const bright = 0.16 + 0.84 * random() ** 5;
   return [
     place.multiplyScalar(SKY.dome * 0.95),
     [bright * 0.92, bright * 0.94, bright],
-    lerp(1.5, 2.6, bright),
+    lerp(1.5, 3, bright),
   ];
 }
 

@@ -5,7 +5,7 @@ import type { SceneOptions } from '@core/scene/shell';
 import { NIGHT } from '../theme';
 import { MAX_POLAR_ANGLE } from './cameraViews';
 
-const CAMERA = { fov: 45, near: 0.1, far: 7000, floorMargin: 0.5 } as const;
+const CAMERA = { fov: 45, near: 0.1, far: 8000, floorMargin: 0.5 } as const;
 
 export function blocksLabels(hit: Intersection): boolean {
   const material = hitMaterial(hit);

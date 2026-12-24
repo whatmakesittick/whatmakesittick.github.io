@@ -1,5 +1,5 @@
-import { Mesh, Points, ShaderMaterial, Vector3 } from 'three';
-import type { Object3D } from 'three';
+import { Mesh, PointLight, Points, ShaderMaterial, Vector3 } from 'three';
+import type { Color, Object3D } from 'three';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { MaterialLibrary } from '@core/scene/materials';
 import { runNow } from '@core/scene/pacing';
@@ -39,11 +39,11 @@ function stateAt(phase: number, overrides: Partial<AssemblyState> = {}): Assembl
   };
 }
 
-function build(phase: number, stillness = false): Assembly {
+function build(phase: number, stillness = false, software = false): Assembly {
   const resources = {
     materials: new MaterialLibrary(),
     textures: createSceneTextures(),
-    software: false,
+    software,
     stillness,
   };
   return runNow(composeFirework(resources, stateAt(phase)));
@@ -71,6 +71,26 @@ function fireHeat(): number {
     heat = (object.material.uniforms.uHeat?.value as number | undefined) ?? heat;
   });
   return heat;
+}
+
+function shownAuras(): number {
+  return shownParts().filter(
+    (object) =>
+      object instanceof Mesh &&
+      object.material instanceof ShaderMaterial &&
+      'uPicture' in object.material.uniforms &&
+      object.renderOrder > 0,
+  ).length;
+}
+
+function nightLamp(): PointLight {
+  const lamp = assembly.root.getObjectByProperty('isPointLight', true);
+  if (!(lamp instanceof PointLight)) throw new Error('lamp');
+  return lamp;
+}
+
+function hue(color: Color): number {
+  return color.getHSL({ h: 0, s: 0, l: 0 }).h;
 }
 
 function label(id: PartId): Object3D {
@@ -239,6 +259,32 @@ describe('firework assembly', () => {
     const dark = shownParts().length;
     assembly.setFlash(1);
     expect(shownParts()).toHaveLength(dark + 1);
+  });
+
+  it('glows around the stars in the sky but not beside the breaking shell', () => {
+    assembly.show('sky', 'tall');
+    expect(shownAuras()).toBe(1);
+    assembly.show('ride', 'tall');
+    expect(shownAuras()).toBe(0);
+    assembly.show('sky', 'tall');
+    assembly.setState(stateAt(CLIMBING));
+    expect(shownAuras()).toBe(0);
+  });
+
+  it('draws no picture of the burst on a software renderer', () => {
+    assembly.dispose();
+    assembly = build(MOMENTS.ballOpen, false, true);
+    assembly.show('sky', 'tall');
+    expect(shownAuras()).toBe(0);
+  });
+
+  it('lights the shore from the burst in the colour of the stars', () => {
+    assembly.show('shore', 'tall');
+    const lamp = nightLamp();
+    expect(lamp.position.y).toBeGreaterThan(heightAt(FUSE.default) * 0.9);
+    const red = hue(lamp.color);
+    assembly.setState(stateAt(MOMENT_STILLS.colourChange + 2));
+    expect(Math.abs(hue(lamp.color) - red)).toBeGreaterThan(0.2);
   });
 
   it('hides a label together with the part it names', () => {
