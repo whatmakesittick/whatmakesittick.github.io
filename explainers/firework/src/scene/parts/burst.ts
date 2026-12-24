@@ -46,6 +46,7 @@ const TRAIL_LIFE: Readonly<Record<PackingId, number>> = {
   ring: 1.4,
   heart: 0.42,
 };
+const COMPARED_TRAIL_LIFE = 0.35;
 const HEAD_SCALE: Readonly<Record<PackingId, number>> = {
   ball: 1,
   double: 1.25,
@@ -71,10 +72,10 @@ void main() {
   float dip = 1. - .55 * exp(-pow((age - timing.z) / .03, 2.));
   float flicker = 1. - .1 * uFlicker * hash(floor(uPhase * 31. + timing.x * 7.) + timing.x * 97.);
   float spent = smoothstep(burn - .2, burn, age);
-  vTone = mix(mix(colourAt(age), vec3(1., .5, .18), spent), vec3(.8, .82, .9), uGhost);
-  vLight = max(smoothstep(burn, burn - .32, age), .34 * spent * exp((burn - age) * 1.6)) * dip * flicker * mix(1., .75, uGhost);
+  vTone = mix(mix(colourAt(age), vec3(1., .5, .18), spent), vec3(.86, .9, 1.), uGhost);
+  vLight = max(smoothstep(burn, burn - .32, age), .34 * spent * exp((burn - age) * 1.6)) * dip * flicker * mix(1., 1.15, uGhost);
   float young = mix(.4, 1., smoothstep(0., .45, age)) * step(.1, uSize) + step(uSize, .1);
-  float world = young * uSize * launch.w / ${OUTER.size.toFixed(1)} * mix(.62, 1., left) * mix(9.5, 5., uGhost);
+  float world = young * uSize * launch.w / ${OUTER.size.toFixed(1)} * mix(.62, 1., left) * mix(9.5, 8.5, uGhost);
   vLight *= dry(place);
   gl_PointSize = vLight > 0. ? clamp(world * uPixel / gl_Position.w, 2.5, 420.) : 0.;
 }
@@ -262,6 +263,7 @@ export function buildBurst(context: PartContext): Burst {
     root.add(object);
   });
   let scale = 1;
+  let life = 1;
   let shown: PackingId | null = null;
   return {
     root,
@@ -282,7 +284,7 @@ export function buildBurst(context: PartContext): Burst {
       geometry.setAttribute('slot', new BufferAttribute(slots, 1));
       giveStars(streaks.geometry, stars, 1, InstancedBufferAttribute);
       streaks.count = stars.length;
-      uniforms.uLife.value = TRAIL_LIFE[packing];
+      life = TRAIL_LIFE[packing];
       scale = HEAD_SCALE[packing];
     },
     set({ age, phase, climb, air, turn, close, compared }) {
@@ -293,6 +295,7 @@ export function buildBurst(context: PartContext): Burst {
         uClimb: climb,
         uAir: air === 'on' ? 1 : 0,
         uTurn: turn,
+        uLife: compared ? COMPARED_TRAIL_LIFE : life,
         uSize: close ? HEAD.close : HEAD.far * scale,
         uGrain: close ? 9000 : 90,
         uWarm: close ? 0.002 : 0.12,
