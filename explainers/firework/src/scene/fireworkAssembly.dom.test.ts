@@ -27,14 +27,18 @@ import {
   starList,
   isFlat,
   finaleShells,
+  withFewerShells,
 } from '../model';
 import type { Assembly } from './assembly';
 import { composeFirework } from './fireworkAssembly';
 import { FLASH_REST_S, FLASH_RISE_S } from './flashGate';
+import { MOST_LIGHTS } from './parts/night';
 
 const CLIMBING = 15;
 const EASED_S = 2;
 const FRAME_S = 0.05;
+const SMALL_MISS_M = 10;
+const ONE_BURNS_WHILE_OTHERS_CLIMB_S = 7.5;
 
 let assembly: Assembly;
 
@@ -98,6 +102,25 @@ function nightLamp(): PointLight {
   const lamp = assembly.root.getObjectByProperty('isPointLight', true);
   if (!(lamp instanceof PointLight)) throw new Error('lamp');
   return lamp;
+}
+
+function skyShader(): ShaderMaterial {
+  const found: ShaderMaterial[] = [];
+  assembly.root.traverse((object) => {
+    if (!(object instanceof Mesh) || !(object.material instanceof ShaderMaterial)) return;
+    if ('uLights' in object.material.uniforms) found.push(object.material);
+  });
+  const [first, ...others] = found;
+  others.forEach(({ defines }) => expect(defines).toEqual(first.defines));
+  return first;
+}
+
+function lightsInSky(): number {
+  return skyShader().uniforms.uLights.value as number;
+}
+
+function lightsAllowed(): number {
+  return Number(skyShader().defines.LIGHTS);
 }
 
 function hue(color: Color): number {
@@ -304,6 +327,40 @@ describe('firework assembly', () => {
     assembly.setState(stateAt(CYCLE_UNITS, { finale: FINALE.seconds }));
     assembly.show('finale', 'tall');
     expect(nightLamp().color.getHSL({ h: 0, s: 0, l: 0 }).l).toBeCloseTo(0);
+  });
+
+  it('lights the sky from many shells only while the finale runs', () => {
+    assembly.show('pair', 'tall');
+    expect(lightsAllowed()).toBe(1);
+    assembly.setState(stateAt(CYCLE_UNITS, { finale: ONE_BURNS_WHILE_OTHERS_CLIMB_S }));
+    assembly.show('finale', 'tall');
+    expect(lightsAllowed()).toBe(MOST_LIGHTS);
+    expect(lightsInSky()).toBeGreaterThan(1);
+    assembly.setState(stateAt(CYCLE_UNITS));
+    assembly.show('pair', 'tall');
+    expect(lightsAllowed()).toBe(1);
+    expect(lightsInSky()).toBe(1);
+  });
+
+  it('puts the one light of a software renderer where the stars of the finale burn', () => {
+    assembly.dispose();
+    assembly = build(CYCLE_UNITS, false, true);
+    const clock = ONE_BURNS_WHILE_OTHERS_CLIMB_S;
+    assembly.setState(stateAt(CYCLE_UNITS, { finale: clock }));
+    assembly.show('finale', 'tall');
+    const fired = withFewerShells(finaleShells('ball')).filter(
+      ({ burstAt, fuse }) => burstAt - fuse < clock,
+    );
+    const alight = fired.filter(({ burstAt }) => burstAt <= clock && clock - burstAt < EASED_S);
+    expect(alight).toHaveLength(1);
+    expect(fired.filter(({ burstAt }) => burstAt > clock).length).toBeGreaterThan(1);
+    const [{ x, z, height }] = alight;
+    expect([lightsAllowed(), lightsInSky()]).toEqual([1, 1]);
+    const [place] = skyShader().uniforms.uBurst.value as Vector3[];
+    expect(Math.hypot(place.x - x, place.z - z)).toBeLessThan(SMALL_MISS_M);
+    expect(Math.abs(place.y - height)).toBeLessThan(SMALL_MISS_M);
+    expect(nightLamp().position.distanceTo(place)).toBeCloseTo(0, 6);
+    expect(shownAuras()).toBe(0);
   });
 
   it('draws no picture of the burst on a software renderer', () => {

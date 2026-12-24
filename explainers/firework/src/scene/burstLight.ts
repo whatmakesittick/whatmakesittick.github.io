@@ -66,12 +66,16 @@ export function burstLight(stars: readonly Star[], age: number): BurstLight {
   };
 }
 
+function weight({ glow, radius }: SkyLight): number {
+  return Math.max((glow.length() * radius ** 2) ** 2, Number.EPSILON);
+}
+
 export function mergedLight(lights: readonly SkyLight[]): SkyLight {
   const merged = { glow: new Vector3(), place: new Vector3(), radius: 0 };
-  const strengths = lights.map(({ glow }) => Math.max(glow.length(), Number.EPSILON));
-  const whole = strengths.reduce((sum, strength) => sum + strength, 0);
+  const weights = lights.map(weight);
+  const whole = weights.reduce((sum, each) => sum + each, 0);
   lights.forEach(({ glow, place, radius }, index) => {
-    const share = strengths[index] / whole;
+    const share = weights[index] / whole;
     merged.glow.add(glow);
     merged.place.addScaledVector(place, share);
     merged.radius += radius * share;

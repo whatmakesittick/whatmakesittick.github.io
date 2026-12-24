@@ -84,7 +84,7 @@ function climbingLight({ x, z }: FinaleShell, clock: number): SkyLight {
   };
 }
 
-function strongest(lights: SkyLight[]): SkyLight[] {
+export function strongest(lights: SkyLight[]): SkyLight[] {
   const chosen = lights.sort((a, b) => b.glow.lengthSq() - a.glow.lengthSq()).slice(0, MOST_LIGHTS);
   const whole = chosen.reduce((sum, { glow }) => sum + glow.length(), 0);
   const share = Math.min(MOST_GLOW / Math.max(whole, Number.EPSILON), 1);
