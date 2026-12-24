@@ -23,11 +23,11 @@ describe('firework presets', () => {
     });
   });
 
-  it('keeps every labelled part bright and the label toggle untouched', () => {
+  it('dims no part and leaves the label toggle untouched', () => {
     PRESET_IDS.forEach((id) => {
       const { labels, highlight, view } = PRESETS[id];
-      expect(new Set(highlight).size).toBe(highlight.length);
-      labels.forEach((part) => expect(highlight).toContain(part));
+      expect(new Set(labels).size).toBe(labels.length);
+      expect(highlight).toEqual([]);
       expect(view).not.toHaveProperty('labels');
     });
   });

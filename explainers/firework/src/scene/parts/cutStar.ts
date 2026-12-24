@@ -1,4 +1,5 @@
 import { CircleGeometry, Group, Mesh, PlaneGeometry, SphereGeometry } from 'three';
+import type { AreaShape, Point } from '../../ids';
 import { OUTER, STAR_CUT_SCALE } from '../../model/geometry';
 import { CHANGE_SHARE } from '../../model/starMotion';
 import { STAR_COLORS } from '../../theme';
@@ -17,7 +18,10 @@ export const STAR_RADIUS = (OUTER.size / 2) * STAR_CUT_SCALE;
 export const CORE_SHARE = 1 - CHANGE_SHARE;
 const HALO = 2.6;
 const UNDERNEATH = { ...ADDED, transparent: false } as const;
-const POSED = [0.42, -0.34, 0] as const;
+export const STAR_TURN: Readonly<Record<AreaShape, Point>> = {
+  tall: [0.42, -0.34, 0],
+  wide: [0.32, 0.12, 0],
+};
 
 const HOT = `
 uniform vec3 uFirst, uSecond;
@@ -105,7 +109,6 @@ export function buildCutStar(context: PartContext): CutStar {
   root.add(glow);
   root.children.forEach((mesh) => (mesh.renderOrder = mesh === glow ? 1 : 2));
   root.scale.setScalar(STAR_RADIUS);
-  root.rotation.set(...POSED);
   return {
     root,
     set({ share, changed, phase, tint }) {

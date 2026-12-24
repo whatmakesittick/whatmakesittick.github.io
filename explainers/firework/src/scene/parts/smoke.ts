@@ -10,7 +10,7 @@ import type { NightLight } from './night';
 
 export interface Smoke {
   readonly root: Group;
-  setAge(age: number | null): void;
+  set(age: number | null, amount: number): void;
 }
 
 const PUFFS = { full: 24, software: 9 } as const;
@@ -35,7 +35,7 @@ void main() {
 
 const PUFF_FRAGMENT = `
 uniform vec3 uGlow;
-uniform float uAge;
+uniform float uAge, uAmount;
 varying vec2 vSpot;
 varying float vSeed, vDepth;
 ${NOISE}
@@ -43,7 +43,7 @@ void main() {
   float d = length(vSpot);
   float body = cloud(vSpot * 1.9 + vSeed * 37. + uAge * .08);
   float thick = smoothstep(1., .15, d) * smoothstep(.28, .8, body);
-  float veil = thick * .3 * smoothstep(0., .25, uAge) * exp(-uAge * .12);
+  float veil = thick * .3 * uAmount * smoothstep(0., .25, uAge) * exp(-uAge * .12);
   vec3 lit = mix(vec3(dot(uGlow, vec3(.33))), uGlow, .22) * (.34 - vDepth * .13);
   gl_FragColor = vec4((vec3(.13, .119, .126) + lit) * veil, veil);
 }
@@ -52,6 +52,7 @@ void main() {
 export function buildSmoke(context: PartContext, light: NightLight): Smoke {
   const count = context.software ? PUFFS.software : PUFFS.full;
   const uAge = { value: 0 };
+  const uAmount = { value: 1 };
   const shape = new PlaneGeometry(2, 2);
   const random = seededRandom(61);
   const puffs = Array.from({ length: count }, () => {
@@ -63,7 +64,7 @@ export function buildSmoke(context: PartContext, light: NightLight): Smoke {
     context,
     'backdrop',
     [PUFF_VERTEX, PUFF_FRAGMENT],
-    { uGlow: light.uGlow, uAge },
+    { uGlow: light.uGlow, uAge, uAmount },
     LAID_OVER,
   );
   const cloud = crowd(context, shape, material, count);
@@ -72,9 +73,10 @@ export function buildSmoke(context: PartContext, light: NightLight): Smoke {
   root.add(cloud);
   return {
     root,
-    setAge(age) {
+    set(age, amount) {
       root.visible = age !== null;
       uAge.value = age ?? 0;
+      uAmount.value = amount;
     },
   };
 }

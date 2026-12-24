@@ -12,9 +12,9 @@ export interface Climber {
   set(clock: number | null): void;
 }
 
-const SPARKS = 120;
-const SIZE_M = 4.2;
-const TAIL_S = 0.95;
+const SPARKS = 170;
+const SIZE_M = 5.6;
+const TAIL_S = 1.3;
 const HEAD = 3;
 const DRIFT_M = 1.5;
 
@@ -30,7 +30,7 @@ export function buildClimber(context: PartContext): Climber {
   const strays = Array.from({ length: SPARKS }, () => [
     random() - 0.5,
     random() - 0.5,
-    0.08 + random() ** 2 / 2,
+    0.22 + random() ** 2 * 0.78,
   ]);
   return {
     points: cloud.points,

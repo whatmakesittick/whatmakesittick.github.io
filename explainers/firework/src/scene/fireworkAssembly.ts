@@ -35,7 +35,7 @@ import type { Climber } from './parts/climber';
 import type { PartContext } from './parts/context';
 import { CRACK_FROM, buildCrack } from './parts/crack';
 import type { Crack } from './parts/crack';
-import { CORE_SHARE, buildCutStar } from './parts/cutStar';
+import { CORE_SHARE, STAR_TURN, buildCutStar } from './parts/cutStar';
 import type { CutStar } from './parts/cutStar';
 import { buildLake } from './parts/lake';
 import { TUBE_FOOT, buildLaunchTube } from './parts/launchTube';
@@ -202,17 +202,18 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
     else shell.setTurn(shown === 'pair' ? turnNow() : 0);
   };
 
+  const fullness = () => Math.sqrt(Math.min(starList(state.packing).length / FULL_GLOW_STARS, 1));
+
   const refreshNight = () => {
     const { height, width, glow: light, changed } = state.reading.burst;
     const stars = starList(state.packing);
     const { first: early, second: late } = STAR_COLORS[stars[0].palette];
-    const many = Math.sqrt(Math.min(stars.length / FULL_GLOW_STARS, 1));
     night.uBurst.value.set(0, height, 0);
     night.uRadius.value = Math.max(width / 2, LEAST_GLOW_RADIUS_M);
     night.uTime.value = state.phase;
     night.uGlow.value
       .lerpVectors(shownColor(early), shownColor(late), changed)
-      .multiplyScalar(light * many)
+      .multiplyScalar(light * fullness())
       .addScaledVector(FLASH_TONE, flashStrength * FLASH_ON_SKY)
       .addScaledVector(EMBER_TONE, (1 - light) * smoothstep(changed, 0, 1) * EMBERS_ON_SKY);
   };
@@ -250,13 +251,14 @@ function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly 
     burst.setPacking(packing);
     const compared = shown === 'skyWide' && air === 'off';
     burst.set({ age, phase, climb, air, turn: turnNow(), close, compared });
-    smoke.setAge(close ? null : age);
+    smoke.set(close ? null : age, fullness());
     climber.set(beat === 'climb' && !close ? clock : null);
     crack.root.visible = false;
     wake.root.visible = false;
     if (close) refreshRide();
     if (shown === 'starPair') {
       star.root.position.set(...plus(burstPlace(), starPlace(shape)));
+      star.root.rotation.set(...STAR_TURN[shape]);
       star.set({ share, changed, phase, tint: shares.tint });
     }
     refreshFlash();

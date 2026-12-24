@@ -41,7 +41,11 @@ const TALL: Shots = {
   starPair: { region: 'starFrame', direction: UP_AT_THE_PAIR, margin: 1 },
 };
 
-const WIDE: Shots = { ...TALL, pair: { ...TALL.pair, direction: STRAIGHT_BELOW_THE_BURST } };
+const WIDE: Shots = {
+  ...TALL,
+  pair: { ...TALL.pair, direction: STRAIGHT_BELOW_THE_BURST },
+  starPair: { ...TALL.starPair, margin: 1.07 },
+};
 
 export const SHOTS: Readonly<Record<AreaShape, Shots>> = { tall: TALL, wide: WIDE };
 

@@ -42,12 +42,7 @@ function viewWith(...on: readonly ChapterViewId[]): ChapterView {
   return { cut: on.includes('cut'), tint: on.includes('tint') };
 }
 
-function tagged(
-  labels: readonly PartId[],
-  ...extra: readonly PartId[]
-): Pick<Preset, 'labels' | 'highlight'> {
-  return { labels, highlight: [...labels, ...extra] };
-}
+const ALL_BRIGHT: Pick<Preset, 'highlight'> = { highlight: [] };
 
 export const PRESETS: Readonly<Record<PresetId, Preset>> = {
   box: {
@@ -56,7 +51,8 @@ export const PRESETS: Readonly<Record<PresetId, Preset>> = {
     speed: THREE_QUARTER_SPEED,
     startAt: 0,
     setup: PLAIN_BALL,
-    ...tagged(['casing', 'stars', 'burstCharge', 'fuse', 'tube'], 'shell'),
+    labels: ['casing', 'stars', 'burstCharge', 'fuse', 'tube', 'shell'],
+    ...ALL_BRIGHT,
   },
   launch: {
     camera: 'tube',
@@ -64,7 +60,8 @@ export const PRESETS: Readonly<Record<PresetId, Preset>> = {
     speed: THREE_QUARTER_SPEED,
     startAt: LAUNCH_FROM,
     setup: PLAIN_BALL,
-    ...tagged(['shell', 'tube', 'liftCharge', 'gas']),
+    labels: ['shell', 'tube', 'liftCharge', 'gas'],
+    ...ALL_BRIGHT,
   },
   fuse: {
     camera: 'tube',
@@ -72,13 +69,8 @@ export const PRESETS: Readonly<Record<PresetId, Preset>> = {
     speed: THREE_QUARTER_SPEED,
     startAt: FUSE_START,
     setup: { ...PLAIN_BALL, packing: 'double' },
-    ...tagged(
-      ['fuse', 'ember', 'burstCharge', 'stars', 'innerStars'],
-      'casing',
-      'shell',
-      'tube',
-      'gas',
-    ),
+    labels: ['fuse', 'ember', 'burstCharge', 'stars', 'innerStars'],
+    ...ALL_BRIGHT,
   },
   round: {
     camera: 'ride',
@@ -86,7 +78,8 @@ export const PRESETS: Readonly<Record<PresetId, Preset>> = {
     speed: THREE_QUARTER_SPEED,
     startAt: ROUND_START,
     setup: PLAIN_BALL,
-    ...tagged(['shell', 'stars', 'trail'], 'casing'),
+    labels: ['shell', 'stars', 'trail'],
+    ...ALL_BRIGHT,
   },
   star: {
     camera: 'starPair',
@@ -94,7 +87,8 @@ export const PRESETS: Readonly<Record<PresetId, Preset>> = {
     speed: HALF_SPEED,
     startAt: OPEN_FROM,
     setup: PLAIN_BALL,
-    ...tagged(['firstColour', 'secondColour', 'burnFront', 'stars'], 'trail'),
+    labels: ['firstColour', 'secondColour', 'burnFront', 'stars', 'shell'],
+    ...ALL_BRIGHT,
   },
   pattern: {
     camera: 'pair',
@@ -102,6 +96,7 @@ export const PRESETS: Readonly<Record<PresetId, Preset>> = {
     speed: THREE_QUARTER_SPEED,
     startAt: OPEN_FROM,
     setup: { ...PLAIN_BALL, packing: 'heart' },
-    ...tagged(['stars', 'sheet', 'casing', 'burstCharge'], 'fuse'),
+    labels: ['stars', 'sheet', 'casing', 'burstCharge', 'shell'],
+    ...ALL_BRIGHT,
   },
 };
