@@ -2,7 +2,15 @@ import { LANGUAGES } from '../src/core/i18n/languages.ts';
 import type { LanguageCode } from '../src/core/i18n/languages.ts';
 import type { ExplainerMeta } from '../src/core/manifest.ts';
 import type { PageDates } from './dates.ts';
-import { AUTHOR, COVER_SIZE, SITE_NAME, SITE_SOCIAL, SOCIAL_IMAGE_SIZE, siteUrl } from './site.ts';
+import {
+  AUTHOR,
+  COVER_SIZE,
+  SITE_NAME,
+  SITE_SOCIAL,
+  SOCIAL_IMAGE_SIZE,
+  YOUTUBE_URL,
+  siteUrl,
+} from './site.ts';
 
 const CONTEXT = 'https://schema.org';
 const WEBSITE_ID = siteUrl('#website');
@@ -56,6 +64,7 @@ function website() {
     image: siteUrl(SITE_SOCIAL.image),
     inLanguage: LANGUAGES.map((language) => language.code),
     author: author(),
+    sameAs: [YOUTUBE_URL],
   };
 }
 
