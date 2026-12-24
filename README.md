@@ -14,6 +14,8 @@ around while the text walks through how it works. Eight languages.
 
 Live at https://whatmakesittick.github.io/
 
+Videos at https://www.youtube.com/channel/UCw0mqT2_sOmD1HWM4qbrapA
+
 ## Develop
 
 ```sh
