@@ -1,6 +1,7 @@
 import type { LabelPolicy } from '@core/scene/presetBinder';
 import { PART_IDS } from '../ids';
 import type { AreaShape, AssemblyState, CameraView, PartId } from '../ids';
+import { isFlat } from '../model/packing';
 import { CLIMB_FROM } from '../model/phases';
 
 type Shows = (view: CameraView, state: AssemblyState) => boolean;
@@ -36,7 +37,7 @@ const IN_PICTURE: Readonly<Record<PartId, Shows>> = {
   innerStars: (view, state) =>
     WITH_INNER_BALL.includes(state.packing) && insideTheShell(view, state),
   burstCharge: insideTheShell,
-  sheet: (view, state) => state.packing === 'heart' && insideTheShell(view, state),
+  sheet: (view, state) => isFlat(state.packing) && insideTheShell(view, state),
   fuse: (view, state) => state.view.cut && (view === 'tube' || shellInPicture(view, state)),
   ember: (view, { view: { cut }, reading }) =>
     cut && reading.shell.lit && (view === 'tube' || view === 'ride'),

@@ -64,7 +64,10 @@
       "ball": "Boule",
       "double": "Boule double",
       "ring": "Anneau",
-      "heart": "Cœur"
+      "heart": "Cœur",
+      "smiley": "Smiley",
+      "star": "Étoile",
+      "spiral": "Spirale"
     },
     "air": "Vol des étoiles",
     "airOptions": {
@@ -182,7 +185,7 @@
       "scale": "Par rapport à la boule dans le ciel, l’étoile coupée est dessinée environ 5 000 fois trop grande. Dans une bombe de cette taille, une vraie étoile est à peu près aussi grosse qu’une bille de cour de récréation. Ici aussi, tout passe au ralenti, et c’est nous qui avons choisi l’endroit où une couleur s’arrête et où l’autre commence."
     },
     "pattern": {
-      "scale": "Par rapport à son dessin dans le ciel, la bombe est mille fois trop grande. À sa vraie taille, elle serait invisible. Le cœur a la politesse de se tourner vers vous, ce qu’un vrai ne fait jamais exprès. Nous avons aussi choisi combien d’étoiles forment le cœur, l’anneau et la petite boule intérieure."
+      "scale": "Par rapport à son dessin dans le ciel, la bombe est mille fois trop grande. À sa vraie taille, elle serait invisible. Le cœur et les autres dessins plats ont la politesse de se tourner vers vous, ce que les vrais ne font jamais exprès. Nous avons aussi choisi combien d’étoiles forment chaque dessin plat, l’anneau et la petite boule intérieure."
     }
   },
   "parts": {
@@ -252,7 +255,7 @@
       "p1": "Disposez les étoiles en cœur, et vous obtenez un cœur dans le ciel. Dans la bombe, elles sont posées sur une <strong>feuille</strong> bien plate, en papier ou en carton, qui brûle entièrement quand la bombe éclate. Chaque étoile file tout droit depuis le centre, comme avant.",
       "p2": "Il y a quand même un piège. Dans une boule ordinaire, toutes les étoiles partent à la même vitesse. Si celles du cœur faisaient pareil, elles seraient toutes à la même distance du centre, et vous verriez un anneau. Pour que le dessin tienne, les étoiles les plus éloignées du centre doivent partir plus vite que les autres. La pointe du cœur doit se dépêcher, alors que le creux du haut peut prendre son temps. C’est notre propre raisonnement, et le modèle le suit.",
       "p3": "À votre tour. Choisissez un dessin, puis regardez en même temps la bombe et le ciel. Dans la boule double, il y a une petite boule au centre : les artificiers l’appellent le « pistil ». Ses étoiles sont plus petites. L’air les freine donc davantage, et elles restent plus près du centre. L’anneau contient lui aussi une boule, et l’ensemble ressemble un peu à Saturne. La coupe passe en travers de l’anneau. Dans la bombe, vous n’en voyez donc qu’une étoile ou deux de chaque côté.",
-      "p4": "Revenez au cœur et regardez-le de profil. Comme il est plat, vous ne voyez plus qu’une ligne. Aucun artificier ne peut choisir de quel côté une bombe sera tournée quand elle éclatera. On tire donc souvent plusieurs cœurs, en espérant qu’au moins l’un d’eux sera face à vous.",
+      "p4": "Revenez au cœur et regardez-le de profil. Comme il est plat, vous ne voyez plus qu’une ligne. L’étoile à cinq branches, la spirale et le smiley sont plats, eux aussi. Aucun artificier ne peut choisir de quel côté une bombe sera tournée quand elle éclatera. On tire donc souvent plusieurs cœurs, en espérant qu’au moins l’un d’eux sera face à vous.",
       "p5": "À quel point faut-il être précis ? Selon un artificier japonais, une étoile décalée d’un seul millimètre donne dans le ciel un défaut plusieurs milliers de fois plus grand.",
       "p6": "La forme vient de la place des étoiles. L’aspect de chaque point de lumière, lui, dépend de l’étoile elle-même. Une boule sans traînées s’appelle une pivoine. Avec des traînées, comme celle de cette page, c’est un chrysanthème. Et si les étoiles brûlent si longtemps qu’elles retombent, c’est un saule pleureur.",
       "p7": "La prochaine fois que vous regarderez un feu d’artifice, choisissez un point de lumière et suivez-le. Quelques secondes plus tôt, c’était une bille dans une boule en papier, et sa place dans cette boule a décidé de sa place dans le ciel."

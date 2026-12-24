@@ -73,7 +73,7 @@ export const CHAPTER_ACTION_IDS = ['moment', 'cut', 'tint', 'air', 'packing', 'a
 
 export type ChapterActionId = (typeof CHAPTER_ACTION_IDS)[number];
 
-export const PACKING_IDS = ['ball', 'double', 'ring', 'heart'] as const;
+export const PACKING_IDS = ['ball', 'double', 'ring', 'heart', 'smiley', 'star', 'spiral'] as const;
 
 export type PackingId = (typeof PACKING_IDS)[number];
 

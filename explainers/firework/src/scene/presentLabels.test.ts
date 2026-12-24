@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
+import { PACKING_IDS } from '../ids';
 import type { PresetId } from '../ids';
+import { isFlat } from '../model/packing';
 import { PRESETS, createAssemblyState, createFireworkStore, viewOf } from '../state';
 import type { FireworkStoreState } from '../state';
 import { PresentLabels, partsInPicture } from './presentLabels';
@@ -30,7 +32,9 @@ describe('firework labels', () => {
     expect(labelled('box', 3)).toEqual(['casing', 'stars', 'burstCharge', 'fuse']);
     expect(labelled('box', 3, { view: { cut: false, tint: false, labels: true } })).toEqual([]);
     expect(labelled('pattern', 25)).toEqual(['casing', 'stars', 'burstCharge', 'sheet']);
-    expect(labelled('pattern', 25, { packing: 'ring' })).not.toContain('sheet');
+    PACKING_IDS.forEach((packing) => {
+      expect(labelled('pattern', 25, { packing }).includes('sheet')).toBe(isFlat(packing));
+    });
     expect(labelled('fuse', 15.5)).toEqual(['stars', 'innerStars', 'burstCharge', 'fuse', 'ember']);
   });
 

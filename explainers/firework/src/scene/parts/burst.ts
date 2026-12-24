@@ -45,6 +45,9 @@ const TRAIL_LIFE: Readonly<Record<PackingId, number>> = {
   double: 0.5,
   ring: 1.4,
   heart: 0.42,
+  smiley: 0.3,
+  star: 0.42,
+  spiral: 0.3,
 };
 const COMPARED_TRAIL_LIFE = 0.35;
 const HEAD_SCALE: Readonly<Record<PackingId, number>> = {
@@ -52,6 +55,9 @@ const HEAD_SCALE: Readonly<Record<PackingId, number>> = {
   double: 1.25,
   ring: 1.15,
   heart: 1.5,
+  smiley: 1.4,
+  star: 1.4,
+  spiral: 1.4,
 };
 
 const DROOP = `

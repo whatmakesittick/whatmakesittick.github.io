@@ -13,6 +13,10 @@
   line-height: 1.4;
 }
 
+.segmented[data-choice='packing'] {
+  flex-wrap: wrap;
+}
+
 @media (min-width: 900px) {
   .gauge .readouts {
     width: 160px;
