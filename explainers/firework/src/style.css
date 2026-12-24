@@ -42,6 +42,18 @@
 }
 
 @media (min-width: 900px) {
+  .dock .segmented button {
+    padding-inline: 8px;
+  }
+
+  .speed-field .field-label {
+    word-break: keep-all;
+  }
+
+  .speed-field .field-value {
+    min-width: 8ch;
+  }
+
   .gauge .readouts {
     width: 160px;
   }
