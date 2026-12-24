@@ -860,7 +860,7 @@ decoration: hidden from assistive technology and without a link.
 - The loop lies behind the text (`z-index: -1`), so the masthead lets pointer events through and its text and controls take them back. The loop takes them only while its video plays.
 - A reader who asked for less motion, or is on data saver or a 2G connection, gets the still and no video.
 - A browser may show the ground of the video two or three levels off the page. A CSS mask fades the edges, and `mix-blend-mode: darken` drops the rest of the difference on the light page.
-- The loop stands beside the text from 760px and under it below that. The text column is as wide as the title on one line, at most 70%, so a reader's large text wraps instead of pushing the page wide.
+- The loop stands beside the text from 760px and under it below that. The text column is as wide as the title on one line, at most 70%, so a reader's large text wraps instead of pushing the page wide. Beside the text the loop is out of the flow and centred on it, so the text alone sets the height of the row. The size of the loop follows the free width, which changes when the web font arrives, and must not move the catalogue. Its widest size keeps the engine clear of the header controls and the tag chips in the languages with a short tagline.
 
 ## Translations
 
