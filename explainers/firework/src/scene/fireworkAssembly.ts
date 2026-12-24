@@ -1,22 +1,12 @@
 import { Group, Object3D, PointLight } from 'three';
-import type { Box3 } from 'three';
 import { clamp, easeInOutCubic, lerp, smoothstep, toRadians } from '@core/math';
 import type { MaterialLibrary, PartGroup } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
 import { regionFromSpec } from '@core/scene/regions';
 import { ResourceTracker } from '@core/scene/resources';
 import { compileHidden } from '@core/scene/warmUp';
-import type {
-  AnchorId,
-  AreaShape,
-  AssemblyState,
-  CameraView,
-  PartId,
-  Point,
-  RegionId,
-  Star,
-} from '../ids';
-import { ANCHOR_IDS, PART_IDS } from '../ids';
+import type { AnchorId, AreaShape, AssemblyState, CameraView, PartId, Point, Star } from '../ids';
+import { PART_IDS } from '../ids';
 import { heightAt } from '../model/flight';
 import {
   MM_PER_M,
@@ -27,13 +17,13 @@ import {
   pairPlace,
   starPlace,
 } from '../model/geometry';
-import { CLIMB_FROM, LAUNCH_FROM, REVEAL } from '../model/phases';
+import { LAUNCH_FROM, REVEAL } from '../model/phases';
 import { starList } from '../model/packing';
 import { regionSpec } from '../model/regions';
 import { setOf } from '../model/shots';
 import { reach, starPosition } from '../model/starMotion';
 import { NIGHT } from '../theme';
-import type { Assembly, AssemblyResources, Compile } from './assembly';
+import type { Assembly, AssemblyResources } from './assembly';
 import { PLACES, chargePlace, cutStarPlace, skyStar, trailStar } from './labelPlaces';
 import { buildBench } from './parts/bench';
 import type { Bench } from './parts/bench';
@@ -75,13 +65,15 @@ const EMBER_LIGHT = { power: 420, reach: 70, ahead: 9 } as const;
 const GAS_LIGHT = { power: 34000, reach: 620, below: 150, ahead: 40 } as const;
 const LIGHT_DECAY = 2;
 const TUBE_LABEL = { above: 130, least: 260, most: 800, x: -81 } as const;
-const GAS_LABEL = { share: 0.42, side: 18, jet: 120 } as const;
+const GAS_LABEL = { share: 0.42, side: 18, jet: 120, least: 24, ahead: 6 } as const;
 const CHARGE_LABEL: Point = [22, 22, 12];
 const BURN_LABEL_TURN = toRadians(38);
 const FACE_LIFT = 0.03;
-const OLDEST_WAKE_SPEED = 30;
+const FULL_WAKE_SPEED = 30;
+const LEAST_WAKE = 0.25;
 
 type Eased = keyof typeof EASE_S;
+const EASED = Object.keys(EASE_S) as Eased[];
 
 interface Parts {
   readonly tracker: ResourceTracker;
@@ -109,129 +101,68 @@ function turned([x, y, z]: Point, turn: number): Point {
   return [x * cos + z * sin, y, z * cos - x * sin];
 }
 
-class FireworkAssembly implements Assembly {
-  readonly root = new Group();
-  private readonly parts: Parts;
-  private readonly still: boolean;
-  private readonly glow = new PointLight(NIGHT.trail, 0, 1, LIGHT_DECAY);
-  private readonly anchors = new Map<AnchorId, Object3D>();
-  private readonly labels = new Map<PartId, Object3D>();
-  private readonly shares: Record<Eased, number>;
-  private state: AssemblyState;
-  private view: CameraView = 'bench';
-  private shape: AreaShape = 'tall';
-  private flashStrength = 0;
+function assemble(parts: Parts, first: AssemblyState, still: boolean): Assembly {
+  const { bench, shell, tube, burst, smoke, flash, climber, crack, wake, star, skySet, night } =
+    parts;
+  const root = new Group();
+  const glow = new PointLight(NIGHT.trail, 0, 1, LIGHT_DECAY);
+  const labels = new Map(PART_IDS.map((id) => [id, new Object3D()]));
+  const anchors: Readonly<Record<AnchorId, Object3D>> = {
+    shell: new Object3D(),
+    burst: new Object3D(),
+    star: star.root,
+  };
+  const wanted = ({ angle, view }: AssemblyState): Record<Eased, number> => ({
+    turn: angle === 'side' ? 1 : 0,
+    cut: view.cut ? 1 : 0,
+    tint: view.tint ? 1 : 0,
+  });
+  const shares = wanted(first);
+  let state = first;
+  let shown: CameraView = 'bench';
+  let shape: AreaShape = 'tall';
+  let flashStrength = 0;
 
-  constructor(parts: Parts, state: AssemblyState, still: boolean) {
-    this.parts = parts;
-    this.state = state;
-    this.still = still;
-    this.shares = this.wanted;
-    const { bench, shell, tube, crack, wake, star, skySet, burst } = parts;
-    ANCHOR_IDS.forEach((id) => this.anchors.set(id, new Object3D()));
-    this.anchors.set('star', star.root);
-    PART_IDS.forEach((id) => this.labels.set(id, new Object3D()));
-    shell.root.name = 'shell';
-    tube.root.name = 'tube';
-    skySet.name = 'sky';
-    star.root.name = 'star';
-    crack.root.scale.setScalar(REAL_SIZE);
-    wake.root.scale.setScalar(REAL_SIZE);
-    skySet.add(burst.root, parts.smoke.root, parts.flash.root, parts.climber.points);
-    skySet.add(crack.root, wake.root);
-    this.root.add(bench.root, shell.root, tube.root, skySet, star.root, this.glow);
-    this.root.add(this.anchor('shell'), this.anchor('burst'));
-    this.hangLabels();
-    this.refresh();
-  }
+  const settle = () => Object.assign(shares, wanted(state));
+  const turnNow = () => easeInOutCubic(shares.turn) * QUARTER_TURN;
+  const swayNow = () =>
+    still ? 0 : lerp(SWAY.from, SWAY.to, smoothstep(state.phase, 0, LAUNCH_FROM));
 
-  setState(state: AssemblyState): void {
-    this.state = state;
-    if (this.still) Object.assign(this.shares, this.wanted);
-    this.refresh();
-  }
+  const lidNow = () => {
+    const closed = 1 - shares.cut;
+    if (still || shown !== 'bench') return closed;
+    return Math.max(closed, 1 - smoothstep(state.phase, REVEAL.from, REVEAL.to));
+  };
 
-  show(view: CameraView, shape: AreaShape): void {
-    if (view !== this.view) Object.assign(this.shares, this.wanted);
-    this.view = view;
-    this.shape = shape;
-    this.refresh();
-  }
+  const showsCrack = () => {
+    const { phase, view, reading } = state;
+    return shown === 'ride' && (view.cut ? !reading.shell.whole : phase >= CRACK_FROM);
+  };
 
-  setFlash(strength: number): void {
-    if (strength === this.flashStrength) return;
-    this.flashStrength = strength;
-    this.refreshFlash();
-    this.refreshNight();
-  }
+  const burstPlace = (): Point => [0, heightAt(state.fuse), 0];
 
-  update(deltaSeconds: number): boolean {
-    const { wanted, shares } = this;
-    const moving = (Object.keys(EASE_S) as Eased[]).filter((id) => shares[id] !== wanted[id]);
-    if (moving.length === 0) return false;
-    moving.forEach((id) => {
-      const step = deltaSeconds / EASE_S[id];
-      shares[id] += clamp(wanted[id] - shares[id], -step, step);
-    });
-    this.refresh();
-    return moving.some((id) => shares[id] !== wanted[id]);
-  }
+  const shellPlace = (): Point => {
+    const { height, travel } = state.reading.shell;
+    if (shown === 'bench') return SHELL_ON_STAND;
+    if (shown === 'tube') return [0, TUBE.shellStart + travel, 0];
+    if (shown === 'pair') return plus(burstPlace(), pairPlace(shape));
+    return [0, height, 0];
+  };
 
-  labelAnchors(): ReadonlyMap<PartId, Object3D> {
-    return this.labels;
-  }
+  const starInSky = (seen: Star, age: number): Point => {
+    const { shellSpeed } = state.reading.burst;
+    const place = starPosition(seen, age, { shellSpeed, air: state.air });
+    return plus(turned(place, turnNow()), burstPlace());
+  };
 
-  anchor(id: AnchorId): Object3D {
-    return this.anchors.get(id) ?? this.root;
-  }
+  const label = (id: PartId) => labels.get(id) ?? root;
 
-  region(id: RegionId): Box3 {
-    return regionFromSpec(
-      regionSpec(id, {
-        shell: this.shellPlace(),
-        burstHeight: heightAt(this.state.fuse),
-        shape: this.shape,
-      }),
-    );
-  }
+  const place = (id: PartId, at: Point | null) => {
+    label(id).visible = at !== null;
+    if (at) label(id).position.set(...at);
+  };
 
-  warmUp(compile: Compile): void {
-    compileHidden(this.root, (object) => void compile(object));
-  }
-
-  dispose(): void {
-    this.root.removeFromParent();
-    this.glow.dispose();
-    this.parts.tracker.dispose();
-  }
-
-  private get wanted(): Record<Eased, number> {
-    const { angle, view } = this.state;
-    return { turn: angle === 'side' ? 1 : 0, cut: view.cut ? 1 : 0, tint: view.tint ? 1 : 0 };
-  }
-
-  private get turn(): number {
-    return easeInOutCubic(this.shares.turn) * QUARTER_TURN;
-  }
-
-  private get lid(): number {
-    const { cut } = this.shares;
-    if (this.still || this.view !== 'bench') return 1 - cut;
-    return Math.max(1 - cut, 1 - smoothstep(this.state.phase, REVEAL.from, REVEAL.to));
-  }
-
-  private get sway(): number {
-    if (this.still) return 0;
-    return lerp(SWAY.from, SWAY.to, smoothstep(this.state.phase, 0, LAUNCH_FROM));
-  }
-
-  private get showsCrack(): boolean {
-    const { phase, view, reading } = this.state;
-    return this.view === 'ride' && (view.cut ? !reading.shell.whole : phase >= CRACK_FROM);
-  }
-
-  private hangLabels(): void {
-    const { shell, tube, star } = this.parts;
+  const hangLabels = () => {
     const homes: Partial<Record<PartId, Object3D>> = {
       casing: shell.root,
       innerStars: shell.root,
@@ -246,220 +177,211 @@ class FireworkAssembly implements Assembly {
       secondColour: star.root,
       burnFront: star.root,
     };
-    PART_IDS.forEach((id) => (homes[id] ?? this.root).add(this.label(id)));
-    this.label('casing').position.set(...PLACES.casing);
-    this.label('sheet').position.set(...PLACES.sheet);
-    this.label('fuse').position.set(...PLACES.fuse);
-    this.label('liftCharge').position.set(...CHARGE_LABEL);
-    this.label('secondColour').position.set(0.12, -0.12, FACE_LIFT);
-  }
+    PART_IDS.forEach((id) => (homes[id] ?? root).add(label(id)));
+    place('casing', PLACES.casing);
+    place('sheet', PLACES.sheet);
+    place('fuse', PLACES.fuse);
+    place('liftCharge', CHARGE_LABEL);
+    place('secondColour', [0.12, -0.12, FACE_LIFT]);
+  };
 
-  private label(id: PartId): Object3D {
-    return this.labels.get(id) ?? this.root;
-  }
-
-  private place(id: PartId, place: Point | null): void {
-    const label = this.label(id);
-    label.visible = place !== null;
-    if (place) label.position.set(...place);
-  }
-
-  private shellPlace(): Point {
-    const { shell } = this.state.reading;
-    if (this.view === 'bench') return SHELL_ON_STAND;
-    if (this.view === 'tube') return [0, TUBE.shellStart + shell.travel, 0];
-    if (this.view === 'pair') return plus(this.burstPlace(), pairPlace(this.shape));
-    return [0, shell.height, 0];
-  }
-
-  private burstPlace(): Point {
-    return [0, heightAt(this.state.fuse), 0];
-  }
-
-  private starInSky(star: Star, age: number): Point {
-    const { air, reading } = this.state;
-    const { shellSpeed } = reading.burst;
-    return plus(turned(starPosition(star, age, { shellSpeed, air }), this.turn), this.burstPlace());
-  }
-
-  private refresh(): void {
-    const { bench, tube, skySet, star } = this.parts;
-    const set = setOf(this.view);
-    bench.root.visible = set !== 'sky';
-    tube.root.visible = set === 'tube';
-    skySet.visible = set === 'sky';
-    star.root.visible = this.view === 'starPair';
-    this.refreshShell();
-    if (set === 'bench') bench.set(this.sway, this.lid);
-    if (set === 'tube') this.refreshTube();
-    if (set === 'sky') this.refreshSky();
-    this.refreshGlow();
-    this.refreshLabels();
-  }
-
-  private refreshShell(): void {
-    const { shell } = this.parts;
-    const { reading, packing } = this.state;
-    const { fuseShare, lit } = reading.shell;
-    const { root } = shell;
-    root.visible = SHOWS_SHELL.includes(this.view) && !this.showsCrack;
-    root.position.set(...this.shellPlace());
-    root.scale.setScalar(this.view === 'ride' ? REAL_SIZE : 1);
-    this.anchor('shell').position.copy(root.position);
-    shell.setPacking(packing);
-    shell.setTint(this.shares.tint);
-    shell.setLid(this.lid);
+  const refreshShell = () => {
+    const { fuseShare, lit } = state.reading.shell;
+    shell.root.visible = SHOWS_SHELL.includes(shown) && !showsCrack();
+    shell.root.position.set(...shellPlace());
+    shell.root.scale.setScalar(shown === 'ride' ? REAL_SIZE : 1);
+    anchors.shell.position.copy(shell.root.position);
+    shell.setPacking(state.packing);
+    shell.setTint(shares.tint);
+    shell.setLid(lidNow());
     shell.fuse.set(fuseShare, lit);
-    if (this.view === 'bench') shell.setTurn(this.sway);
-    else shell.setTurn(this.view === 'pair' ? this.turn : 0);
-  }
+    if (shown === 'bench') shell.setTurn(swayNow());
+    else shell.setTurn(shown === 'pair' ? turnNow() : 0);
+  };
 
-  private refreshTube(): void {
-    const { bench, tube } = this.parts;
-    const { phase, reading } = this.state;
-    bench.standIn(TUBE_FOOT);
-    tube.set(phase, TUBE.shellStart + reading.shell.travel);
-  }
+  const refreshNight = () => {
+    const { height, width, glow: light, changed } = state.reading.burst;
+    const { first: red, second: blue } = meanTone(state.packing);
+    const many = Math.sqrt(Math.min(starList(state.packing).length / FULL_GLOW_STARS, 1));
+    night.uBurst.value.set(0, height, 0);
+    night.uRadius.value = Math.max(width / 2, LEAST_GLOW_RADIUS_M);
+    night.uTime.value = state.phase;
+    night.uGlow.value
+      .lerpVectors(red, blue, changed)
+      .multiplyScalar(light * many)
+      .addScaledVector(FLASH_TONE, flashStrength * FLASH_ON_SKY);
+  };
 
-  private refreshSky(): void {
-    const { burst, smoke, climber, crack, wake, star } = this.parts;
-    const { reading, packing, phase, air, view } = this.state;
-    const { burstAge: age, clock, beat } = reading;
-    const close = this.view === 'ride';
-    const place = this.burstPlace();
-    burst.setPacking(packing);
-    burst.root.position.set(...place);
-    burst.set({
-      age,
+  const refreshFlash = () => {
+    flash.root.position.set(...burstPlace());
+    flash.set(flashStrength, shown === 'ride' ? FLASH_REACH_M.close : FLASH_REACH_M.far);
+    refreshNight();
+  };
+
+  const refreshRide = () => {
+    const { reading, packing, phase, view } = state;
+    const { speed, whole, height } = reading.shell;
+    const [fastest] = starList(packing);
+    const age = reading.burstAge;
+    [crack.root, wake.root].forEach((group) => group.position.set(...shellPlace()));
+    crack.set({
       phase,
-      climb: reading.burst.shellSpeed,
-      air,
-      turn: this.turn,
-      close,
-      compared: this.view === 'skyWide' && air === 'off',
+      age,
+      cut: view.cut,
+      reach: reach(fastest.speed, fastest.size, age ?? 0) * MM_PER_M,
     });
-    smoke.root.position.set(...place);
+    wake.set(height, whole ? clamp(speed / FULL_WAKE_SPEED, LEAST_WAKE, 1) : 0);
+  };
+
+  const refreshSky = () => {
+    const { reading, packing, phase, air } = state;
+    const { burstAge: age, clock, beat } = reading;
+    const { shellSpeed: climb, radiusShare: share, changed } = reading.burst;
+    const close = shown === 'ride';
+    [burst.root, smoke.root, anchors.burst].forEach((group) => group.position.set(...burstPlace()));
+    anchors.burst.position.y = reading.burst.height;
+    burst.setPacking(packing);
+    const compared = shown === 'skyWide' && air === 'off';
+    burst.set({ age, phase, climb, air, turn: turnNow(), close, compared });
     smoke.setAge(close ? null : age);
     climber.set(beat === 'climb' && !close ? clock : null);
     crack.root.visible = false;
     wake.root.visible = false;
-    if (close) {
-      const [fastest] = starList(packing);
-      crack.root.position.set(...this.shellPlace());
-      crack.set({
-        phase,
-        age,
-        cut: view.cut,
-        reach: reach(fastest.speed, fastest.size, age ?? 0) * MM_PER_M,
-      });
-      wake.root.position.set(...this.shellPlace());
-      const { speed, whole } = reading.shell;
-      const flying = beat === 'climb' && whole && phase >= CLIMB_FROM;
-      wake.set(reading.shell.height, flying ? clamp(speed / OLDEST_WAKE_SPEED, 0.25, 1) : 0);
+    if (close) refreshRide();
+    if (shown === 'starPair') {
+      star.root.position.set(...plus(burstPlace(), starPlace(shape)));
+      star.set({ share, changed, phase, tint: shares.tint });
     }
-    if (this.view === 'starPair') {
-      star.root.position.set(...plus(place, starPlace(this.shape)));
-      const { radiusShare, changed } = reading.burst;
-      star.set({ share: radiusShare, changed, phase, tint: this.shares.tint });
-    }
-    this.refreshFlash();
-    this.refreshNight();
-  }
+    refreshFlash();
+  };
 
-  private refreshFlash(): void {
-    const { flash } = this.parts;
-    const close = this.view === 'ride';
-    flash.root.position.set(...this.burstPlace());
-    flash.set(this.flashStrength, close ? FLASH_REACH_M.close : FLASH_REACH_M.far);
-  }
-
-  private refreshNight(): void {
-    const { night } = this.parts;
-    const { reading, packing, phase } = this.state;
-    const { height, width, glow, changed } = reading.burst;
-    const { first, second } = meanTone(packing);
-    const many = Math.sqrt(Math.min(starList(packing).length / FULL_GLOW_STARS, 1));
-    night.uBurst.value.set(0, height, 0);
-    night.uRadius.value = Math.max(width / 2, LEAST_GLOW_RADIUS_M);
-    night.uTime.value = phase;
-    night.uGlow.value.lerpVectors(first, second, changed).multiplyScalar(glow * many);
-    night.uGlow.value.addScaledVector(FLASH_TONE, this.flashStrength * FLASH_ON_SKY);
-  }
-
-  private refreshGlow(): void {
-    const { shell, tube } = this.parts;
-    const { lit } = this.state.reading.shell;
-    const [x, y, z] = this.shellPlace();
-    if (this.view === 'tube' && tube.gas.visible) {
-      this.glow.position.set(x, Math.max(y - GAS_LIGHT.below, 20), z + GAS_LIGHT.ahead);
-      this.glow.intensity = GAS_LIGHT.power * tube.blaze;
-      this.glow.distance = GAS_LIGHT.reach;
+  const refreshGlow = () => {
+    const [x, y, z] = shellPlace();
+    if (shown === 'tube' && tube.gas.visible) {
+      glow.position.set(x, Math.max(y - GAS_LIGHT.below, 20), z + GAS_LIGHT.ahead);
+      glow.intensity = GAS_LIGHT.power * tube.blaze();
+      glow.distance = GAS_LIGHT.reach;
       return;
     }
-    const shown = shell.root.visible && lit && this.lid < 1;
+    const lit = shell.root.visible && state.reading.shell.lit && lidNow() < 1;
     const scale = shell.root.scale.x;
     const { position } = shell.fuse.ember;
-    this.glow.position.set(x, y + position.y * scale, z + (position.z + EMBER_LIGHT.ahead) * scale);
-    this.glow.intensity = shown ? EMBER_LIGHT.power * scale * scale : 0;
-    this.glow.distance = EMBER_LIGHT.reach * scale;
-  }
+    glow.position.set(x, y + position.y * scale, z + (position.z + EMBER_LIGHT.ahead) * scale);
+    glow.intensity = lit ? EMBER_LIGHT.power * scale * scale : 0;
+    glow.distance = EMBER_LIGHT.reach * scale;
+  };
 
-  private refreshLabels(): void {
-    const { packing, reading, view } = this.state;
-    const { tube } = this.parts;
-    const [x, y, z] = this.shellPlace();
-    this.place('burstCharge', chargePlace(packing));
-    this.place('innerStars', cutStarPlace(packing, true));
-    this.label('sheet').visible = packing === 'heart';
-    const scale = this.view === 'ride' ? REAL_SIZE : 1;
-    const outside = PLACES.outside.map((reachOut) => reachOut * scale);
-    const spark = this.view === 'shore';
-    this.place('shell', spark ? [x, y, z] : [x + outside[0], y + outside[1], z + outside[2]]);
-    const low = clamp(y + TUBE_LABEL.above, TUBE_LABEL.least, TUBE_LABEL.most);
-    this.place('tube', [TUBE_LABEL.x, low, 0]);
-    const free = tube.gasTop - (TUBE.length + SHELL.radius);
-    const gasAt = free > 0 ? TUBE.length + GAS_LABEL.jet : (y - SHELL.radius) * GAS_LABEL.share;
-    this.place('gas', [GAS_LABEL.side, Math.max(gasAt, 24), 6]);
-    this.placeStarLabels();
-    const { radiusShare } = reading.burst;
-    const first = radiusShare > CORE_SHARE + FACE_LIFT * 2;
-    this.place('firstColour', first ? [-(radiusShare + CORE_SHARE) / 2, 0.06, FACE_LIFT] : null);
-    this.place(
-      'burnFront',
-      radiusShare > 0
-        ? [
-            Math.cos(BURN_LABEL_TURN) * radiusShare,
-            Math.sin(BURN_LABEL_TURN) * radiusShare,
-            FACE_LIFT,
-          ]
-        : null,
-    );
-    if (!view.cut && this.view === 'ride') this.label('burstCharge').visible = false;
-  }
-
-  private placeStarLabels(): void {
-    const { packing, reading } = this.state;
-    const { root } = this.parts.shell;
-    const { burstAge: age } = reading;
-    if (root.visible && this.view !== 'tube') {
-      const spot = cutStarPlace(packing, false) ?? PLACES.casing;
-      const [x, y, z] = turned(spot, root.rotation.y);
-      const { scale, position } = root;
-      this.place('stars', [
-        position.x + x * scale.x,
-        position.y + y * scale.x,
-        position.z + z * scale.x,
-      ]);
+  const placeStarLabels = () => {
+    const { packing, reading } = state;
+    const age = reading.burstAge;
+    if (shell.root.visible && shown !== 'tube') {
+      const [x, y, z] = turned(cutStarPlace(packing, false), shell.root.rotation.y);
+      const scale = shell.root.scale.x;
+      place('stars', plus(shellPlace(), [x * scale, y * scale, z * scale]));
     } else {
-      const star = skyStar(packing);
-      const lit = age !== null && age < star.burn;
-      this.place('stars', lit ? this.starInSky(star, age) : null);
+      const seen = skyStar(packing);
+      place('stars', age !== null && age < seen.burn ? starInSky(seen, age) : null);
     }
-    const star = trailStar(packing);
+    const seen = trailStar(packing);
     const drawn = age !== null && age > TRAIL_SHOWS_AT_S;
-    const shed = drawn ? clamp(age - TRAIL_LABEL_LAG_S, 0.05, star.burn - 0.1) : 0;
-    this.place('trail', drawn ? this.starInSky(star, shed) : null);
-  }
+    const shed = clamp((age ?? 0) - TRAIL_LABEL_LAG_S, 0.05, seen.burn - 0.1);
+    place('trail', drawn ? starInSky(seen, shed) : null);
+  };
+
+  const refreshLabels = () => {
+    const { packing, reading } = state;
+    const { radiusShare: left } = reading.burst;
+    const spot = shellPlace();
+    const [, y] = spot;
+    const hasInner = packing === 'double' || packing === 'ring';
+    place('burstCharge', chargePlace(packing));
+    place('innerStars', hasInner ? cutStarPlace(packing, true) : null);
+    label('sheet').visible = packing === 'heart';
+    const scale = shown === 'ride' ? REAL_SIZE : 1;
+    const [ox, oy, oz] = PLACES.outside;
+    const outside: Point = [ox * scale, oy * scale, oz * scale];
+    place('shell', shown === 'shore' ? spot : plus(spot, outside));
+    const beside = clamp(y + TUBE_LABEL.above, TUBE_LABEL.least, TUBE_LABEL.most);
+    place('tube', [TUBE_LABEL.x, beside, 0]);
+    const isOut = y > TUBE.length + SHELL.radius;
+    const gasAt = isOut ? TUBE.length + GAS_LABEL.jet : (y - SHELL.radius) * GAS_LABEL.share;
+    place('gas', [GAS_LABEL.side, Math.max(gasAt, GAS_LABEL.least), GAS_LABEL.ahead]);
+    placeStarLabels();
+    const isFirstLeft = left > CORE_SHARE + FACE_LIFT * 2;
+    place('firstColour', isFirstLeft ? [-(left + CORE_SHARE) / 2, 0.06, FACE_LIFT] : null);
+    const [cos, sin] = [Math.cos(BURN_LABEL_TURN), Math.sin(BURN_LABEL_TURN)];
+    place('burnFront', left > 0 ? [cos * left, sin * left, FACE_LIFT] : null);
+  };
+
+  const refresh = () => {
+    const set = setOf(shown);
+    bench.root.visible = set !== 'sky';
+    tube.root.visible = set === 'tube';
+    skySet.visible = set === 'sky';
+    star.root.visible = shown === 'starPair';
+    refreshShell();
+    if (set === 'bench') bench.set(swayNow(), lidNow());
+    if (set === 'tube') {
+      bench.standIn(TUBE_FOOT);
+      tube.set(state.phase, TUBE.shellStart + state.reading.shell.travel);
+    }
+    if (set === 'sky') refreshSky();
+    refreshGlow();
+    refreshLabels();
+  };
+
+  Object.entries({ shell, tube, star }).forEach(([name, part]) => (part.root.name = name));
+  skySet.name = 'sky';
+  crack.root.scale.setScalar(REAL_SIZE);
+  wake.root.scale.setScalar(REAL_SIZE);
+  skySet.add(burst.root, smoke.root, flash.root, climber.points, crack.root, wake.root);
+  root.add(bench.root, shell.root, tube.root, skySet, star.root, glow);
+  root.add(anchors.shell, anchors.burst);
+  hangLabels();
+  refresh();
+
+  return {
+    root,
+    setState(next) {
+      state = next;
+      if (still) settle();
+      refresh();
+    },
+    show(view, area) {
+      if (view !== shown) settle();
+      shown = view;
+      shape = area;
+      refresh();
+    },
+    setFlash(strength) {
+      if (strength === flashStrength) return;
+      flashStrength = strength;
+      refreshFlash();
+    },
+    update(deltaSeconds) {
+      const goal = wanted(state);
+      const moving = EASED.filter((id) => shares[id] !== goal[id]);
+      if (moving.length === 0) return false;
+      moving.forEach((id) => {
+        const step = deltaSeconds / EASE_S[id];
+        shares[id] += clamp(goal[id] - shares[id], -step, step);
+      });
+      refresh();
+      return moving.some((id) => shares[id] !== goal[id]);
+    },
+    labelAnchors: () => labels,
+    anchor: (id) => anchors[id],
+    region(id) {
+      const [, burstHeight] = burstPlace();
+      return regionFromSpec(regionSpec(id, { shell: shellPlace(), burstHeight, shape }));
+    },
+    warmUp: (compile) => compileHidden(root, (object) => void compile(object)),
+    dispose() {
+      root.removeFromParent();
+      glow.dispose();
+      parts.tracker.dispose();
+    },
+  };
 }
 
 export function* composeFirework(
@@ -506,5 +428,5 @@ export function* composeFirework(
     night,
   };
   yield;
-  return new FireworkAssembly(parts, state, context.stillness);
+  return assemble(parts, state, context.stillness);
 }

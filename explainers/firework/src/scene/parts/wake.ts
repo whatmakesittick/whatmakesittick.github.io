@@ -20,16 +20,17 @@ ${NOISE}
 void main() {
   float down = ${FUSE_PATH.bottom.toFixed(1)} - vSpot.y;
   if (down < 0.) discard;
-  float wide = 4. + down * .085;
+  float wide = 5. + down * .11;
   float x = vSpot.x / wide;
   float along = vSpot.y + uTravel;
-  float body = exp(-x * x * 1.6) * cloud(vec2(vSpot.x * .06, along * .011)) * exp(-down * .0042);
+  float curl = cloud(vec2(vSpot.x * .045 + 3., along * .016));
+  float body = exp(-x * x * 1.6) * smoothstep(.38, .8, curl) * exp(-down * .0035);
   vec2 cell = vec2(vSpot.x * .34, along * .022);
-  float spark = step(.93, hash(floor(cell))) * smoothstep(.5, .1, abs(fract(cell.x) - .5) * 2.4);
+  float spark = step(.86, hash(floor(cell))) * smoothstep(.5, .1, abs(fract(cell.x) - .5) * 2.4);
   spark *= smoothstep(0., .3, fract(cell.y)) * smoothstep(1., .5, fract(cell.y)) * exp(-x * x) * exp(-down * .006);
-  float hot = exp(-down * .03) * exp(-x * x * 2.);
+  float hot = exp(-down * .055) * exp(-x * x * 2.);
   vec3 light = vec3(1., .6, .24) * (spark * 1.1 + hot * .75);
-  float veil = body * .34;
+  float veil = body * .3;
   gl_FragColor = vec4((light + vec3(.27, .26, .27) * veil) * uStrength, veil * uStrength);
 }
 `;

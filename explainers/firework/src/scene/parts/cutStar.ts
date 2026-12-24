@@ -79,10 +79,10 @@ void main() {
   float lick = cloud(vec2(turn * 3.2 + 20., r * 2.4 - uTime * .9));
   float near = max(away, 0.);
   float flame = exp(-near * (9. - 5. * lick)) * .8 + exp(-near * 2.6) * .2;
-  vec2 cell = vec2(turn * 13., r * 7. - uTime * 2.4);
+  vec2 cell = vec2(turn * 17., r * 4.2 - uTime * (1.4 + hash(vec2(floor(turn * 17.), 4.))));
   float seed = hash(floor(cell));
   vec2 at = fract(cell) - .5;
-  float spark = step(.9, seed) * smoothstep(.22, 0., length(at * vec2(r * .9, 1.3))) * exp(-near * 1.5);
+  float spark = step(.8, seed) * smoothstep(.34, 0., length(at * vec2(r * 2.1, .9))) * exp(-near * 1.7);
   float fade = smoothstep(${HALO.toFixed(1)}, 1.4, r) * smoothstep(0., .07, uShare);
   vec3 tone = burning() * flame + vec3(1., .74, .4) * spark * .9;
   gl_FragColor = vec4(tone * fade, 1.);

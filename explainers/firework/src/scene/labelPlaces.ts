@@ -33,32 +33,31 @@ function facing({ direction }: Star, aim: Aim): number {
   return direction.reduce((sum, share, axis) => sum + share * aim[axis], 0);
 }
 
-function starToward(packing: PackingId, aim: Aim, layers: readonly StarLayer[]): Star | undefined {
-  return starList(packing)
-    .filter(({ layer }) => layers.includes(layer))
-    .reduce<Star | undefined>(
-      (best, star) => (!best || facing(star, aim) > facing(best, aim) ? star : best),
-      undefined,
-    );
+function starToward(packing: PackingId, aim: Aim, layers: readonly StarLayer[]): Star {
+  const stars = starList(packing);
+  const wanted = stars.filter(({ layer }) => layers.includes(layer));
+  return (wanted.length > 0 ? wanted : stars).reduce((best, star) =>
+    facing(star, aim) > facing(best, aim) ? star : best,
+  );
 }
 
 function onTop({ place, size }: Star): Point {
   return [place[0], place[1], place[2] + size / 2];
 }
 
-export function cutStarPlace(packing: PackingId, inner: boolean): Point | null {
+export function cutStarPlace(packing: PackingId, inner: boolean): Point {
   const star = starToward(
     packing,
     inner ? CUT_INNER_AIM : CUT_STAR_AIM,
     inner ? INNER_LAYERS : MAIN_LAYERS,
   );
-  return star ? onTop(star) : null;
+  return onTop(star);
 }
 
 export function skyStar(packing: PackingId): Star {
-  return starToward(packing, SKY_STAR_AIM, MAIN_LAYERS) ?? starList(packing)[0];
+  return starToward(packing, SKY_STAR_AIM, MAIN_LAYERS);
 }
 
 export function trailStar(packing: PackingId): Star {
-  return starToward(packing, SKY_TRAIL_AIM, MAIN_LAYERS) ?? starList(packing)[0];
+  return starToward(packing, SKY_TRAIL_AIM, MAIN_LAYERS);
 }

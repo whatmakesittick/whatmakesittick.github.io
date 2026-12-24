@@ -16,7 +16,7 @@ varying vec3 vWorld;
 ${SKY_TONE}
 ${NOISE}
 float wave(vec2 p) {
-  return soft(p * .11 + uTime * .12) * 3.4 + soft(p * vec2(.42, .5) - uTime * .23) * 1.25 + soft(p * 1.6 + uTime * .4) * .34;
+  return soft(p * .11 + uTime * .12) * 3.4 + soft(p * vec2(.42, .5) - uTime * .23) * 1.25 + soft(p * 1.6 + uTime * .4) * .34 + soft(p * vec2(3.7, 4.9) - uTime * .7) * .13;
 }
 void main() {
   vec3 look = vWorld - cameraPosition;
@@ -40,11 +40,11 @@ void main() {
   float bearing = atan(back.x, -back.z);
   float town = exp(-back.y * 46.) * exp(-bearing * bearing * 5.) * pow(soft(vec2(bearing * 70., 1.)), 3.);
   tone += vec3(.62, .34, .14) * town * mirror;
-  tone += uGlow * glint * (.24 + .76 * mirror) * .8;
+  tone += uGlow * glint * (.3 + .7 * mirror) * 1.15;
   for (int i = 0; i < ${LAMPS}; i++) {
     vec3 lamp = uLamps[i] - vWorld;
-    float off = length(cross(lamp, back)) / (.5 + length(lamp) * .035);
-    tone += vec3(1., .62, .26) * .6 * exp(-off * off) * mirror;
+    float off = length(cross(lamp, back)) / (.35 + length(lamp) * .016);
+    tone += vec3(1., .62, .26) * .7 * exp(-off * off) * mirror;
   }
   float haze = smoothstep(500., ${WATER.radius}., away);
   tone = mix(tone, vec3(.05, .047, .062), haze * .45);

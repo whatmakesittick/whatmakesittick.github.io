@@ -1,4 +1,4 @@
-import { SphereGeometry, Vector3 } from 'three';
+import { RepeatWrapping, SphereGeometry, Vector3 } from 'three';
 import type { CanvasTexture } from 'three';
 import { FULL_TURN, clamp, lerp } from '@core/math';
 import { seededRandom } from '@core/random';
@@ -12,10 +12,14 @@ const STRIPS = 74;
 const STRIP = { halfWidth: 0.16, shortest: 0.9, longest: 1.7, steps: 14 } as const;
 const FIBRES = 7;
 const KRAFT = [178, 138, 88] as const;
-const BASE = '#8f6c40';
+const BASE = '#a37d4d';
+const CAP = '#b08a57';
 const TONE = { darkest: 0.8, lightest: 1.12 } as const;
 const COPIES = [-WIDTH, 0, WIDTH];
 const EDGE_ROWS = 40;
+const POLE_HEIGHT = 0.93;
+const CAP_ROWS = 44;
+const CAP_FOLDS = 22;
 
 type Spot = readonly [x: number, y: number];
 
@@ -32,11 +36,19 @@ function spotOf({ x, y, z }: Vector3, beside: number): Spot {
   return [wrapped, (Math.acos(clamp(y, -1, 1)) / Math.PI) * HEIGHT];
 }
 
+function meetsPole(start: Vector3, side: Vector3, length: number): boolean {
+  return Array.from({ length: STRIP.steps + 1 }, (_, step) => {
+    const turn = (step / STRIP.steps) * length;
+    return Math.abs(start.y * Math.cos(turn) + side.y * Math.sin(turn));
+  }).some((height) => height > POLE_HEIGHT);
+}
+
 function strip(random: Random): (across: number) => Spot[] {
   const axis = randomDirection(random);
   const along = new Vector3().crossVectors(axis, randomDirection(random)).normalize();
   const side = new Vector3().crossVectors(axis, along);
   const length = lerp(STRIP.shortest, STRIP.longest, random());
+  if (meetsPole(along, side, length)) return strip(random);
   return (across) => {
     let beside = spotOf(along, 0)[0];
     return Array.from({ length: STRIP.steps + 1 }, (_, step) => {
@@ -84,12 +96,42 @@ function paintStrip(context: CanvasRenderingContext2D, random: Random): void {
   });
 }
 
+function paintCap(context: CanvasRenderingContext2D, top: number): void {
+  context.fillStyle = 'rgba(48,29,10,.35)';
+  context.fillRect(0, top - 2, WIDTH, CAP_ROWS + 4);
+  context.fillStyle = CAP;
+  context.fillRect(0, top, WIDTH, CAP_ROWS);
+  context.fillStyle = 'rgba(70,44,18,.22)';
+  for (let fold = 0; fold < CAP_FOLDS; fold += 1) {
+    context.fillRect((fold / CAP_FOLDS) * WIDTH, top, 5, CAP_ROWS);
+  }
+}
+
+export function woundTexture(): CanvasTexture {
+  const texture = paintedTexture(64, 64, (context) => {
+    context.fillStyle = '#c8bfb4';
+    context.fillRect(0, 0, 64, 64);
+    context.lineWidth = 1.6;
+    [-64, 0, 64].forEach((shift) => {
+      context.beginPath();
+      context.moveTo(shift - 8, -8);
+      context.lineTo(shift + 72, 72);
+      context.strokeStyle = 'rgba(20,15,10,.75)';
+      context.stroke();
+    });
+  });
+  texture.wrapT = RepeatWrapping;
+  texture.repeat.set(2, 9);
+  return texture;
+}
+
 export function kraftTexture(): CanvasTexture {
   const random = seededRandom(SEED);
   return paintedTexture(WIDTH, HEIGHT, (context) => {
     context.fillStyle = BASE;
     context.fillRect(0, 0, WIDTH, HEIGHT);
     for (let count = 0; count < STRIPS; count += 1) paintStrip(context, random);
+    [0, HEIGHT - CAP_ROWS].forEach((top) => paintCap(context, top));
   });
 }
 

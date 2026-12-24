@@ -14,6 +14,7 @@ import { SHELL, TRAVEL_IN_TUBE, TUBE } from '../../model/geometry';
 import { CLIMB_FROM, LAUNCH_FROM, TUBE_EXIT } from '../../model/phases';
 import { FINISH } from '../finishes';
 import { merged } from '../geometry/merge';
+import { woundTexture } from '../geometry/paper';
 import { pellet } from '../geometry/pellets';
 import { part } from './context';
 import type { PartContext } from './context';
@@ -24,9 +25,8 @@ export interface LaunchTube {
   readonly root: Group;
   readonly gas: Group;
   readonly charge: Group;
-  readonly gasTop: number;
-  readonly blaze: number;
   set(phase: number, shellHeight: number): void;
+  blaze(): number;
 }
 
 export const TUBE_FOOT = -46;
@@ -62,12 +62,12 @@ void main() {
   body *= smoothstep(0., 26. + above * .3, uTop - vSpot.y + 8.);
   float heat = clamp(body * 1.35 - uVent * .25 - jet * .55, 0., 1.);
   vec3 fire = mix(vec3(.5, .1, .02), vec3(1., .46, .12), smoothstep(.08, .5, heat));
-  fire = mix(fire, vec3(1., .88, .62), smoothstep(.5, 1., heat));
+  fire = mix(fire, vec3(1., .8, .46), smoothstep(.48, 1.05, heat));
   vec2 cell = vec2(vSpot.x * .11, vSpot.y * .035 - uTime * 7.);
   float spark = step(.985, hash(floor(cell))) * smoothstep(.45, .1, length(fract(cell) - .5));
   vec3 smoke = vec3(.36, .31, .28) * (.5 + .7 * swirl);
   float veil = clamp(body * .75, 0., .8);
-  gl_FragColor = vec4(fire * heat * 1.1 + smoke * veil * .55 + vec3(1., .72, .36) * spark * body, veil);
+  gl_FragColor = vec4(fire * heat + smoke * veil * .55 + vec3(1., .72, .36) * spark * body, veil);
 }
 `;
 
@@ -136,9 +136,10 @@ export function buildLaunchTube(context: PartContext): LaunchTube {
   plume.frustumCulled = false;
   gas.add(plume);
   charge.add(chargeHeap(context));
+  const wound = context.tracker.track(woundTexture());
   root.add(
-    part(context, 'tube', halfTube(OUTSIDE), FINISH.tubeOutside),
-    part(context, 'tube', halfTube(INSIDE), FINISH.tubeInside),
+    part(context, 'tube', halfTube(OUTSIDE), { ...FINISH.tubeOutside, map: wound }),
+    part(context, 'tube', halfTube(INSIDE), { ...FINISH.tubeInside, map: wound }),
     part(context, 'tube', cutFaces(), FINISH.tubeCut),
     part(context, 'tube', plug(), FINISH.plug),
     charge,
@@ -148,12 +149,7 @@ export function buildLaunchTube(context: PartContext): LaunchTube {
     root,
     gas,
     charge,
-    get gasTop() {
-      return uniforms.uTop.value;
-    },
-    get blaze() {
-      return uniforms.uBlaze.value * (1 - uniforms.uVent.value);
-    },
+    blaze: () => uniforms.uBlaze.value * (1 - uniforms.uVent.value),
     set(phase, shellHeight) {
       const vent = smoothstep(phase, TUBE_EXIT, CLIMB_FROM + 0.6);
       const inTube = shellHeight - TUBE.shellStart < TRAVEL_IN_TUBE;
