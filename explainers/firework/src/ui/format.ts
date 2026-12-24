@@ -1,6 +1,6 @@
 import { formatFixed, formatNumber } from '@core/format';
 import { t } from '@core/i18n';
-import type { BeatId, BurstOutcome } from '../ids';
+import type { BeatId, BurstOutcome, PackingId } from '../ids';
 import { beatAt } from '../model/phases';
 
 const CLOCK_DIGITS: Readonly<Record<BeatId, number>> = {
@@ -13,6 +13,7 @@ const CLOCK_DIGITS: Readonly<Record<BeatId, number>> = {
   fade: 2,
 };
 
+const EARLY_CLIMB = { below: 1, digits: 2 } as const;
 const DETAILED_BELOW = 10;
 const DETAILED_DIGITS = 1;
 const FUSE_DIGITS = 1;
@@ -33,8 +34,14 @@ function shownSpeed(metresPerSecond: number): number {
   return Math.round(kmh / step) * step;
 }
 
+function clockDigits(beat: BeatId, clock: number): number {
+  const { below, digits } = EARLY_CLIMB;
+  const early = beat === 'climb' && Number(clock.toFixed(digits)) < below;
+  return early ? digits : CLOCK_DIGITS[beat];
+}
+
 export function clockSeconds(phase: number, clock: number): string {
-  return formatFixed(clock, CLOCK_DIGITS[beatAt(phase)]);
+  return formatFixed(clock, clockDigits(beatAt(phase), clock));
 }
 
 export function formatClock(phase: number, clock: number | null): string {
@@ -61,8 +68,9 @@ export function formatShellSpeed(metresPerSecond: number): string {
   return t(key, { value: formatNumber(shown) });
 }
 
-export function formatStarSpeed(metresPerSecond: number): string {
-  return t('units.speedStar', { value: formatNumber(shownSpeed(metresPerSecond)) });
+export function formatStarSpeed(metresPerSecond: number, packing: PackingId): string {
+  const key = packing === 'ball' ? 'units.speedStar' : 'units.speedFastest';
+  return t(key, { value: formatNumber(shownSpeed(metresPerSecond)) });
 }
 
 export function formatOutcome(outcome: BurstOutcome): string {

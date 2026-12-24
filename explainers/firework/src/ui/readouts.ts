@@ -25,7 +25,9 @@ export function shellHeightText(state: ReadoutState): string {
 
 export function speedText(state: ReadoutState): string {
   const { shell, burst } = liveShow(state);
-  return shell.whole ? formatShellSpeed(shell.speed) : formatStarSpeed(burst.starSpeed);
+  return shell.whole
+    ? formatShellSpeed(shell.speed)
+    : formatStarSpeed(burst.starSpeed, state.packing);
 }
 
 export function widthText(state: ReadoutState): string {
