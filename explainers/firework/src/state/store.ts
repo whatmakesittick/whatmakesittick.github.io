@@ -85,9 +85,13 @@ function playChapterAfterEnd(store: FireworkStore, cycle: number): FireworkStore
 }
 
 function restWithoutMotion(store: FireworkStore): FireworkStore {
-  store.subscribe((state, previous) => {
-    if (state.preset === previous.preset || state.playing || !prefersReducedMotion()) return;
-    state.setPhase(STILLS[state.preset]);
+  const { applyPreset } = store.getState();
+  store.setState({
+    applyPreset: (id) => {
+      applyPreset(id);
+      const { playing, preset, setPhase } = store.getState();
+      if (!playing && prefersReducedMotion()) setPhase(STILLS[preset]);
+    },
   });
   return store;
 }

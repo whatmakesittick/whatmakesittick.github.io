@@ -138,7 +138,7 @@ describe('firework store', () => {
       askForLessMotion();
       const store = createFireworkStore();
       expect(store.getState()).toMatchObject({ phase: STILLS.box, playing: false });
-      PRESET_IDS.slice(1).forEach((id) => {
+      PRESET_IDS.forEach((id) => {
         store.getState().applyPreset(id);
         expect(store.getState()).toMatchObject({ phase: STILLS[id], playing: false });
       });
