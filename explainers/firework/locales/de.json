@@ -18,7 +18,7 @@
     "value": "{{clock}}",
     "clock": "{{seconds}} s",
     "before": "Vor dem Abschuss",
-    "finale": "The finale",
+    "finale": "Das Finale",
     "during": "{{clock}}, {{phase}}",
     "speedValue": "{{factor}}×",
     "speedDescribe": "{{factor}}-faches Tempo",
@@ -88,9 +88,9 @@
       "side": "Von der Seite"
     },
     "finale": {
-      "fire": "Fire the finale",
-      "stop": "Press again to stop the show",
-      "note": "The pattern you chose comes last, in the middle."
+      "fire": "Finale zünden",
+      "stop": "Zum Beenden noch einmal drücken",
+      "note": "Ganz zum Schluss leuchtet in der Mitte Ihr Muster auf."
     },
     "groups": {
       "shell": "Die Kugelbombe",

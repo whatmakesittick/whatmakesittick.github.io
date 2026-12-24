@@ -18,7 +18,7 @@
     "value": "{{clock}}",
     "clock": "{{seconds}} с",
     "before": "Перед запуском",
-    "finale": "The finale",
+    "finale": "Фінал",
     "during": "{{clock}}, {{phase}}",
     "speedValue": "{{factor}}×",
     "speedDescribe": "{{factor}} від звичайної швидкості",
@@ -88,9 +88,9 @@
       "side": "Збоку"
     },
     "finale": {
-      "fire": "Fire the finale",
-      "stop": "Press again to stop the show",
-      "note": "The pattern you chose comes last, in the middle."
+      "fire": "Запустити фінальний феєрверк",
+      "stop": "Натисніть ще раз, щоб зупинити феєрверк",
+      "note": "Останнім, у самому центрі, засяє ваш малюнок."
     },
     "groups": {
       "shell": "Паперова куля",

@@ -18,7 +18,7 @@
     "value": "{{clock}}",
     "clock": "{{seconds}}秒",
     "before": "发射前",
-    "finale": "The finale",
+    "finale": "压轴烟花秀",
     "during": "{{clock}}，{{phase}}",
     "speedValue": "{{factor}}倍速",
     "speedDescribe": "正常速度的{{factor}}倍",
@@ -88,9 +88,9 @@
       "side": "从侧面看"
     },
     "finale": {
-      "fire": "Fire the finale",
-      "stop": "Press again to stop the show",
-      "note": "The pattern you chose comes last, in the middle."
+      "fire": "来一场压轴烟花秀",
+      "stop": "再点一次，停止燃放",
+      "note": "你选的花型最后登场，就在正中间。"
     },
     "groups": {
       "shell": "礼花弹",

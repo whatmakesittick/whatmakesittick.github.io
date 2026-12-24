@@ -18,7 +18,7 @@
     "value": "{{clock}}",
     "clock": "{{seconds}} s",
     "before": "Antes del disparo",
-    "finale": "The finale",
+    "finale": "La traca final",
     "during": "{{clock}}, {{phase}}",
     "speedValue": "{{factor}}×",
     "speedDescribe": "{{factor}} veces la velocidad normal",
@@ -88,9 +88,9 @@
       "side": "De lado"
     },
     "finale": {
-      "fire": "Fire the finale",
-      "stop": "Press again to stop the show",
-      "note": "The pattern you chose comes last, in the middle."
+      "fire": "Lanza la traca final",
+      "stop": "Pulsa otra vez para parar el espectáculo",
+      "note": "El dibujo que has elegido sale el último, en el centro."
     },
     "groups": {
       "shell": "La carcasa",

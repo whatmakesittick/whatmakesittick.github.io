@@ -18,7 +18,7 @@
     "value": "{{clock}}",
     "clock": "{{seconds}} s",
     "before": "Antes do lançamento",
-    "finale": "The finale",
+    "finale": "Gran finale",
     "during": "{{clock}}, {{phase}}",
     "speedValue": "{{factor}}×",
     "speedDescribe": "{{factor}} vezes a velocidade normal",
@@ -88,9 +88,9 @@
       "side": "De lado"
     },
     "finale": {
-      "fire": "Fire the finale",
-      "stop": "Press again to stop the show",
-      "note": "The pattern you chose comes last, in the middle."
+      "fire": "Solte o gran finale",
+      "stop": "Aperte de novo para parar o show",
+      "note": "O desenho que você escolheu fecha o show, bem no meio do céu."
     },
     "groups": {
       "shell": "A bomba",

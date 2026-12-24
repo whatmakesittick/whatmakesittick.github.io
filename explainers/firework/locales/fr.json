@@ -18,7 +18,7 @@
     "value": "{{clock}}",
     "clock": "{{seconds}} s",
     "before": "Avant le départ",
-    "finale": "The finale",
+    "finale": "Bouquet final",
     "during": "{{clock}}, {{phase}}",
     "speedValue": "×{{factor}}",
     "speedDescribe": "{{factor}} fois la vitesse normale",
@@ -88,9 +88,9 @@
       "side": "De profil"
     },
     "finale": {
-      "fire": "Fire the finale",
-      "stop": "Press again to stop the show",
-      "note": "The pattern you chose comes last, in the middle."
+      "fire": "Lancer le bouquet final",
+      "stop": "Appuyez de nouveau pour arrêter le spectacle",
+      "note": "Votre dessin arrive en dernier, au milieu du ciel."
     },
     "groups": {
       "shell": "La bombe",

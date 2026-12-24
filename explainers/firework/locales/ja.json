@@ -18,7 +18,7 @@
     "value": "{{clock}}",
     "clock": "{{seconds}}秒",
     "before": "打ち上げ前",
-    "finale": "The finale",
+    "finale": "フィナーレ",
     "during": "{{clock}}、{{phase}}",
     "speedValue": "{{factor}}倍",
     "speedDescribe": "標準の{{factor}}倍の速さ",
@@ -88,9 +88,9 @@
       "side": "横から"
     },
     "finale": {
-      "fire": "Fire the finale",
-      "stop": "Press again to stop the show",
-      "note": "The pattern you chose comes last, in the middle."
+      "fire": "フィナーレを打ち上げる",
+      "stop": "もう一度押すと、途中で止められます",
+      "note": "最後の1発は、あなたが選んだ形。真ん中に開きます。"
     },
     "groups": {
       "shell": "花火玉",
