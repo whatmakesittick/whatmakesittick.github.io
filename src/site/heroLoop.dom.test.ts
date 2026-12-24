@@ -76,6 +76,18 @@ function scrollTo(visible: boolean): void {
   ManualIntersectionObserver.latest?.show(visible);
 }
 
+function dispatchPointer(event: PointerEvent): void {
+  document.querySelector('[data-hero-loop]')?.dispatchEvent(event);
+}
+
+function movePointer(pointerType: string): void {
+  dispatchPointer(new PointerEvent('pointermove', { pointerType }));
+}
+
+function leavePointer(): void {
+  dispatchPointer(new PointerEvent('pointerleave', { pointerType: 'mouse' }));
+}
+
 describe('hero loop', () => {
   const play = vi.spyOn(HTMLMediaElement.prototype, 'play');
   const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause');
@@ -85,6 +97,7 @@ describe('hero loop', () => {
     pause.mockReset();
     ManualIntersectionObserver.latest = undefined;
     vi.stubGlobal('IntersectionObserver', ManualIntersectionObserver);
+    vi.stubGlobal('requestAnimationFrame', vi.fn());
     vi.stubGlobal('MutationObserver', DisposableMutationObserver);
     vi.stubGlobal('requestIdleCallback', (task: () => void) => task());
     document.body.innerHTML = PICTURES;
@@ -146,6 +159,43 @@ describe('hero loop', () => {
     scrollTo(true);
     setScheme('light');
     await vi.waitFor(() => expect(videoFiles()).toEqual(['/hero/light.mp4']));
+  });
+
+  it('hands the video to a mouse over the loop and plays on when it leaves', () => {
+    mount();
+    scrollTo(true);
+    videos()[0].dispatchEvent(new Event('playing'));
+    movePointer('mouse');
+    expect(pause).toHaveBeenCalledOnce();
+    scrollTo(true);
+    expect(play).toHaveBeenCalledOnce();
+    leavePointer();
+    expect(play).toHaveBeenCalledTimes(2);
+  });
+
+  it('ignores the mouse until the video plays', () => {
+    mount();
+    scrollTo(true);
+    movePointer('mouse');
+    expect(pause).not.toHaveBeenCalled();
+  });
+
+  it.each(['touch', 'pen'])('ignores %s', (pointerType) => {
+    mount();
+    scrollTo(true);
+    videos()[0].dispatchEvent(new Event('playing'));
+    movePointer(pointerType);
+    expect(pause).not.toHaveBeenCalled();
+  });
+
+  it('plays the new video when the scheme changes under the pointer', async () => {
+    mount();
+    scrollTo(true);
+    videos()[0].dispatchEvent(new Event('playing'));
+    movePointer('mouse');
+    setScheme('light');
+    await vi.waitFor(() => expect(videoFiles()).toEqual(['/hero/light.mp4']));
+    expect(play).toHaveBeenCalledTimes(2);
   });
 
   it('shows no video to a reader who asked for less motion', () => {
