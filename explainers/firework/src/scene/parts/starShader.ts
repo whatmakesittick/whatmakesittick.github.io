@@ -2,8 +2,9 @@ import type { BufferGeometry, InstancedBufferAttribute } from 'three';
 import { BufferAttribute, Color, Vector3 } from 'three';
 import { glslFloat } from '@core/scene/shaderPatch';
 import { PALETTE_IDS } from '../../ids';
-import type { Star } from '../../ids';
+import type { PackingId, Star } from '../../ids';
 import { MM_PER_M, OUTER } from '../../model/geometry';
+import { starList } from '../../model/packing';
 import { GRAVITY, OUTER_BURN, OUTER_DRAG, SHRINK_LOSS, SINK } from '../../model/starMotion';
 import { STAR_COLORS } from '../../theme';
 
@@ -57,11 +58,33 @@ export interface StarUniforms {
   readonly uSecond: { value: Vector3[] };
 }
 
+export function shownColor(color: string): Vector3 {
+  const { r, g, b } = new Color(color).convertLinearToSRGB();
+  return new Vector3(r, g, b);
+}
+
 function shownColors(layer: 'first' | 'second'): Vector3[] {
-  return PALETTE_IDS.map((id) => {
-    const { r, g, b } = new Color(STAR_COLORS[id][layer]).convertLinearToSRGB();
-    return new Vector3(r, g, b);
-  });
+  return PALETTE_IDS.map((id) => shownColor(STAR_COLORS[id][layer]));
+}
+
+interface MeanTone {
+  readonly first: Vector3;
+  readonly second: Vector3;
+}
+
+const means = new Map<PackingId, MeanTone>();
+
+export function meanTone(packing: PackingId): MeanTone {
+  const known = means.get(packing);
+  if (known) return known;
+  const stars = starList(packing);
+  const mean = (layer: 'first' | 'second') =>
+    stars
+      .reduce((sum, { palette }) => sum.add(shownColor(STAR_COLORS[palette][layer])), new Vector3())
+      .divideScalar(stars.length);
+  const tone = { first: mean('first'), second: mean('second') };
+  means.set(packing, tone);
+  return tone;
 }
 
 export function createStarUniforms(): StarUniforms {

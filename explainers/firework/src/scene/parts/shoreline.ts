@@ -10,6 +10,7 @@ import {
   Vector2,
 } from 'three';
 import type { BufferGeometry } from 'three';
+import { seededRandom } from '@core/random';
 import { registered } from '@core/scene/meshes';
 import type { Point } from '../../ids';
 import { JETTY, REAL_SIZE, TUBE } from '../../model/geometry';
@@ -24,15 +25,16 @@ interface Mooring {
 }
 
 const MOORINGS: readonly Mooring[] = [
-  { at: [-46, 0, 236], turn: 0.5 },
-  { at: [39, 0, 205], turn: -0.35 },
-  { at: [74, 0, 92], turn: 2.6 },
+  { at: [-31, 0, 318], turn: 0.5 },
+  { at: [24, 0, 296], turn: -0.35 },
+  { at: [58, 0, 208], turn: 2.6 },
 ];
 const LAMP: Point = [1.2, 2.35, 0];
-const LAMP_GLOW = 2.6;
+const LAMP_GLOW = 4.2;
 
 const DECK = { y: 0.95, width: 2.6, thickness: 0.14 } as const;
 const PIER_GAP = 5;
+const PLANK = 0.25;
 const RAIL = { height: 1.02, gap: 2.5, wire: 0.035 } as const;
 const RAFT = { size: 7, height: 0.7 } as const;
 
@@ -83,12 +85,14 @@ function jettyShape(): BufferGeometry {
     block([RAIL.wire * 2, RAIL.wire * 2, length], [half, DECK.y + height, middle]),
     block([DECK.width, RAIL.wire * 2, RAIL.wire * 2], [0, DECK.y + height, from]),
   ]);
-  return merged([
-    block([DECK.width + 0.2, DECK.thickness, length], [0, DECK.y, middle]),
-    ...piers,
-    ...posts,
-    ...rails,
-  ]);
+  const random = seededRandom(17);
+  const planks = Array.from({ length: Math.floor(length / PLANK) }, (_, index) =>
+    new BoxGeometry(DECK.width + 0.2 + random() * 0.12, DECK.thickness, PLANK - 0.035)
+      .rotateX((random() - 0.5) * 0.05)
+      .rotateZ((random() - 0.5) * 0.012)
+      .translate(0, DECK.y, from + (index + 0.5) * PLANK),
+  );
+  return merged([...planks, ...piers, ...posts, ...rails]);
 }
 
 function limb(from: Point, to: Point, radius: number): BufferGeometry {
@@ -146,7 +150,7 @@ export function buildShoreline(context: PartContext): Group {
   );
   lampPlaces().forEach((place, index) => {
     const { at, turn } = MOORINGS[index];
-    const drawn = part(context, 'backdrop', boat, FINISH.timber);
+    const drawn = part(context, 'backdrop', boat, FINISH.boat);
     drawn.position.set(...at);
     drawn.rotation.y = turn;
     const glow = new Sprite(lamp);

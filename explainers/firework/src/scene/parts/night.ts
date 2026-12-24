@@ -143,8 +143,8 @@ function ridges(): BufferGeometry {
       const turn = ((step % RIDGE_STEPS) / RIDGE_STEPS) * FULL_TURN;
       const x = Math.cos(turn) * radius;
       const z = Math.sin(turn) * radius;
-      const top = height * (0.56 + wavy(turn, depth * 2.2) * 0.62) + random() * trees;
-      places.push(x, -2, z, x, top, z);
+      const top = height * (0.72 + wavy(turn, depth * 2.2) * 0.6) + random() * trees;
+      places.push(x, depth * -70 - 2, z, x, top, z);
       depths.push(depth, depth);
       if (step === RIDGE_STEPS) break;
       const at = first + step * 2;

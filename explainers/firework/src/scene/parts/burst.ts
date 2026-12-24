@@ -7,6 +7,7 @@ import {
   InstancedBufferAttribute,
   InstancedMesh,
   Matrix4,
+  MaxEquation,
   OneFactor,
   OneMinusSrcColorFactor,
   Points,
@@ -74,7 +75,8 @@ void main() {
   float flicker = 1. - .1 * uFlicker * hash(floor(uPhase * 31. + timing.x * 7.) + timing.x * 97.);
   vTone = mix(colourAt(age), vec3(.62, .64, .7), uGhost);
   vLight = smoothstep(burn, burn - .32, age) * dip * flicker * mix(1., .4, uGhost);
-  float world = uSize * launch.w / ${OUTER.size.toFixed(1)} * mix(.62, 1., left) * mix(4.6, 1.6, uGhost);
+  float young = mix(.4, 1., smoothstep(0., .45, age)) * step(.1, uSize) + step(uSize, .1);
+  float world = young * uSize * launch.w / ${OUTER.size.toFixed(1)} * mix(.62, 1., left) * mix(4.6, 1.6, uGhost);
   float size = world * uPixel / max(-seen.z, 1e-4);
   vLight *= step(0., (modelMatrix * vec4(place, 1.)).y) * step(age, burn);
   gl_PointSize = vLight > 0. ? clamp(size, 2.5, 420.) : 0.;
@@ -126,7 +128,7 @@ void main() {
   float age = uAge - shed;
   float fade = clamp(age / life, 0., 1.);
   float width = uSize * .23 * pow(1. - fade, .6) * uPixel / max(here.w, 1e-4);
-  float wide = max(width, 1.1);
+  float wide = clamp(width, 1.1, uView.y * .009);
   here.xy += side * position.x * wide * 2. / uView * here.w;
   vShare = position.x;
   vTone = colourAt(shed);
@@ -204,6 +206,14 @@ const SCREEN_LIGHT = {
   blendSrc: OneFactor,
   blendDst: OneMinusSrcColorFactor,
 } as const;
+const BRIGHTEST_LIGHT = {
+  transparent: true,
+  depthWrite: false,
+  blending: CustomBlending,
+  blendEquation: MaxEquation,
+  blendSrc: OneFactor,
+  blendDst: OneFactor,
+} as const;
 const ADDED_LIGHT = { transparent: true, depthWrite: false, blending: AdditiveBlending } as const;
 
 function streakShape(): BufferGeometry {
@@ -270,7 +280,7 @@ export function buildBurst(context: PartContext): Burst {
   const headShape = tracker.track(new BufferGeometry());
   const heads = new Points(
     headShape,
-    material('stars', HEAD_VERTEX, HEAD_FRAGMENT, SCREEN_LIGHT, { uGhost: { value: 0 } }),
+    material('stars', HEAD_VERTEX, HEAD_FRAGMENT, BRIGHTEST_LIGHT, { uGhost: { value: 0 } }),
   );
   const ghosts = new Points(
     headShape,

@@ -33,7 +33,7 @@ const COLORS: Readonly<Record<LightName, string>> = {
 };
 
 const CLOSE: Mood = { key: 3.4, fill: 0.4, rim: 1.9, environment: 0.38 };
-const NIGHT: Mood = { key: 1.9, fill: 0.25, rim: 1.5, environment: 0.2 };
+const NIGHT: Mood = { key: 2.5, fill: 0.3, rim: 1.6, environment: 0.26 };
 const RIDE: Mood = { key: 1.15, fill: 0.2, rim: 1.5, environment: 0.14 };
 
 function moodOf(view: CameraView): Mood {

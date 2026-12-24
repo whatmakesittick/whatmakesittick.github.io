@@ -15,11 +15,13 @@ import { NIGHT } from '../../theme';
 import { FINISH } from '../finishes';
 import { KEY_DIRECTION } from '../lighting';
 import { part } from './context';
+import { NOISE, WORLD_VERTEX } from './glsl';
 import type { PartContext } from './context';
 
 export interface Bench {
   readonly root: Group;
   set(turn: number, lid: number): void;
+  standIn(floor: number): void;
 }
 
 const TABLE_RADIUS = 1400;
@@ -28,25 +30,11 @@ const LEGS = 3;
 const LEG = { wire: 2, spread: 13 } as const;
 const FOOT_RADIUS = RING.radius + LEG.spread;
 
-const VERTEX = `
-varying vec3 vWorld;
-void main() {
-  vec4 world = modelMatrix * vec4(position, 1.);
-  vWorld = world.xyz;
-  gl_Position = projectionMatrix * viewMatrix * world;
-}
-`;
-
 const FRAGMENT = `
 uniform vec3 uKey, uCentre, uRoom, uFeet[${LEGS}], uKnees[${LEGS}];
-uniform float uTurn, uLid;
+uniform float uTurn, uLid, uStand;
 varying vec3 vWorld;
-float grain(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-float soft(vec2 p) {
-  vec2 i = floor(p), f = fract(p);
-  f = f * f * (3. - 2. * f);
-  return mix(mix(grain(i), grain(i + vec2(1, 0)), f.x), mix(grain(i + vec2(0, 1)), grain(i + vec2(1, 1)), f.x), f.y);
-}
+${NOISE}
 float bar(vec2 p, vec3 a, vec3 b) {
   vec2 from = a.xz - uKey.xz * a.y / uKey.y, to = b.xz - uKey.xz * b.y / uKey.y, d = to - from;
   float t = clamp(dot(p - from, d) / dot(d, d), 0., 1.);
@@ -76,11 +64,13 @@ void main() {
   float below = length(p) / 74.;
   float contact = .5 * exp(-below * below * 1.4);
   for (int i = 0; i < ${LEGS}; i++) contact = max(contact, .75 * exp(-length(p - uFeet[i].xz) * .28));
+  shade *= uStand;
+  contact = mix(.75 * exp(-below * below * 2.2), contact, uStand);
   float pool = exp(-dot(p - vec2(-25., 30.), p - vec2(-25., 30.)) / 52000.);
   float plank = soft(p * vec2(.012, .22)) * .5 + soft(p * vec2(.03, .9)) * .32 + soft(p * vec2(.1, 2.6)) * .18;
   vec3 top = vec3(.285, .222, .168) * (.66 + .5 * plank);
   vec3 lit = top * (.2 + .95 * (1. - shade * .8)) * (1. - contact);
-  gl_FragColor = vec4(mix(uRoom, lit, pool) + (grain(gl_FragCoord.xy) - .5) * .008, 1.);
+  gl_FragColor = vec4(mix(uRoom, lit, pool) + (hash(gl_FragCoord.xy) - .5) * .008, 1.);
 }
 `;
 
@@ -108,11 +98,12 @@ export function buildBench(context: PartContext): Bench {
   const { feet, knees } = legEnds();
   const uTurn = { value: 0 };
   const uLid = { value: 0 };
+  const uStand = { value: 1 };
   const top = registered(
     context,
     'backdrop',
     new ShaderMaterial({
-      vertexShader: VERTEX,
+      vertexShader: WORLD_VERTEX,
       fragmentShader: FRAGMENT,
       uniforms: {
         uKey: { value: KEY_DIRECTION },
@@ -122,6 +113,7 @@ export function buildBench(context: PartContext): Bench {
         uKnees: { value: knees },
         uTurn,
         uLid,
+        uStand,
       },
     }),
   );
@@ -134,16 +126,26 @@ export function buildBench(context: PartContext): Bench {
     FINISH.brass,
   );
   ring.position.y = RING.height;
-  root.add(
-    table,
+  const stand = new Group();
+  stand.add(
     ring,
     ...feet.map((foot, index) => part(context, 'structure', leg(foot, knees[index]), FINISH.brass)),
   );
+  root.add(table, stand);
+  const place = (floor: number, standing: boolean) => {
+    table.position.y = floor;
+    stand.visible = standing;
+    uStand.value = standing ? 1 : 0;
+  };
   return {
     root,
     set(turn, lid) {
+      place(0, true);
       uTurn.value = turn;
       uLid.value = lid;
+    },
+    standIn(floor) {
+      place(floor, false);
     },
   };
 }

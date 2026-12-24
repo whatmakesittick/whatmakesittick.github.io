@@ -3,36 +3,20 @@ import { registered } from '@core/scene/meshes';
 import { WATER } from '../../model/geometry';
 import type { Point } from '../../ids';
 import type { PartContext } from './context';
+import { NOISE, WORLD_VERTEX } from './glsl';
 import { SKY_TONE } from './night';
 import type { NightLight } from './night';
 
 const LAMPS = 3;
-
-const VERTEX = `
-varying vec3 vWorld;
-void main() {
-  vec4 world = modelMatrix * vec4(position, 1.);
-  vWorld = world.xyz;
-  gl_Position = projectionMatrix * viewMatrix * world;
-}
-`;
 
 const FRAGMENT = `
 uniform vec3 uGlow, uBurst, uLamps[${LAMPS}];
 uniform float uRadius, uTime;
 varying vec3 vWorld;
 ${SKY_TONE}
-float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float soft(vec2 p) {
-  vec2 i = floor(p), f = fract(p);
-  f = f * f * (3. - 2. * f);
-  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
-}
+${NOISE}
 float wave(vec2 p) {
   return soft(p * .11 + uTime * .12) * 3.4 + soft(p * vec2(.42, .5) - uTime * .23) * 1.25 + soft(p * 1.6 + uTime * .4) * .34;
-}
-vec2 missOf(vec3 toward, vec3 look) {
-  return vec2(length(cross(toward, look)), dot(toward, look));
 }
 void main() {
   vec3 look = vWorld - cameraPosition;
@@ -45,11 +29,12 @@ void main() {
   vec3 up = normalize(vec3(-slope.x * .2 * calm, 1., -slope.y * .3 * calm));
   vec3 back = reflect(look, up);
   back.y = abs(back.y);
-  vec2 miss = missOf(uBurst - vWorld, back);
-  float q = miss.x / uRadius;
-  vec3 at = (uBurst - vWorld - back * miss.y) / uRadius;
+  vec3 toward = uBurst - vWorld;
+  float ahead = dot(toward, back);
+  vec3 at = (toward - back * ahead) / uRadius;
+  float q = length(at * vec3(1., .42, 1.));
   float lights = soft(at.xy * 7. + 11.) * soft(at.xy * 15. + 3.);
-  float glint = (exp(-q * q * 1.3) * (.35 + 2.6 * lights) + .32 * exp(-q * 1.1)) * step(0., miss.y);
+  float glint = (exp(-q * q * 1.3) * (.35 + 2.6 * lights) + .32 * exp(-q * 1.1)) * step(0., ahead);
   float mirror = .05 + .95 * pow(1. - max(dot(-look, up), 0.), 4.);
   vec3 tone = skyTone(back) * (.3 + .62 * mirror);
   float bearing = atan(back.x, -back.z);
@@ -57,8 +42,8 @@ void main() {
   tone += vec3(.62, .34, .14) * town * mirror;
   tone += uGlow * glint * (.24 + .76 * mirror) * .8;
   for (int i = 0; i < ${LAMPS}; i++) {
-    vec3 toward = uLamps[i] - vWorld;
-    float off = missOf(toward, back).x / (.5 + length(toward) * .035);
+    vec3 lamp = uLamps[i] - vWorld;
+    float off = length(cross(lamp, back)) / (.5 + length(lamp) * .035);
     tone += vec3(1., .62, .26) * .6 * exp(-off * off) * mirror;
   }
   float haze = smoothstep(500., ${WATER.radius}., away);
@@ -72,7 +57,7 @@ export function buildLake(context: PartContext, light: NightLight, lamps: readon
     context,
     'backdrop',
     new ShaderMaterial({
-      vertexShader: VERTEX,
+      vertexShader: WORLD_VERTEX,
       fragmentShader: FRAGMENT,
       uniforms: { ...light, uLamps: { value: lamps.map((place) => new Vector3(...place)) } },
     }),
