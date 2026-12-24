@@ -16,6 +16,7 @@ import {
 import type { AssemblyState, CameraView, PartId } from '../ids';
 import {
   CYCLE_UNITS,
+  FINALE,
   FUSE,
   MOMENTS,
   MOMENT_STILLS,
@@ -25,6 +26,7 @@ import {
   readShow,
   starList,
   isFlat,
+  finaleShells,
 } from '../model';
 import type { Assembly } from './assembly';
 import { composeFirework } from './fireworkAssembly';
@@ -42,6 +44,7 @@ function stateAt(phase: number, overrides: Partial<AssemblyState> = {}): Assembl
     phase,
     angle: 'front',
     view: { cut: true, tint: true, labels: true },
+    finale: null,
     ...choices,
     reading: readShow(phase, choices),
   };
@@ -160,6 +163,7 @@ describe('firework assembly', () => {
       skyWide: ['sky'],
       pair: ['shell', 'sky'],
       starPair: ['sky', 'star'],
+      finale: ['sky'],
     };
     assembly.setState(stateAt(CLIMBING));
     CAMERA_VIEW_IDS.forEach((view) => {
@@ -277,6 +281,29 @@ describe('firework assembly', () => {
     assembly.show('sky', 'tall');
     assembly.setState(stateAt(CLIMBING));
     expect(shownAuras()).toBe(0);
+  });
+
+  it('draws the finale with the stars of the page and leaves no trace of it', () => {
+    assembly.show('pair', 'tall');
+    assembly.setState(stateAt(CYCLE_UNITS));
+    const before = shownParts().length;
+    assembly.setState(stateAt(CYCLE_UNITS, { finale: FINALE.still, packing: 'heart' }));
+    assembly.show('finale', 'tall');
+    const drawn = finaleShells('heart').filter(({ burstAt }) => burstAt <= FINALE.still);
+    const alight = drawn.filter(({ burstAt }) => FINALE.still - burstAt < 2.5);
+    alight.forEach(({ packing }) => expect(starCounts()).toContain(starList(packing).length));
+    expect(shownAuras()).toBe(1);
+    expect(nightLamp().position.y).toBeGreaterThan(100);
+    assembly.setState(stateAt(CYCLE_UNITS, { packing: 'ball' }));
+    assembly.show('pair', 'tall');
+    expect(shownParts()).toHaveLength(before);
+    expect(starCounts()).toEqual([starList('ball').length]);
+  });
+
+  it('leaves the sky of the finale dark at its end', () => {
+    assembly.setState(stateAt(CYCLE_UNITS, { finale: FINALE.seconds }));
+    assembly.show('finale', 'tall');
+    expect(nightLamp().color.getHSL({ h: 0, s: 0, l: 0 }).l).toBeCloseTo(0);
   });
 
   it('draws no picture of the burst on a software renderer', () => {

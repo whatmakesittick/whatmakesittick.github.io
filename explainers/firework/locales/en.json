@@ -18,6 +18,7 @@
     "value": "{{clock}}",
     "clock": "{{seconds}} s",
     "before": "Before the launch",
+    "finale": "The finale",
     "during": "{{clock}}, {{phase}}",
     "speedValue": "{{factor}}×",
     "speedDescribe": "{{factor}} times the normal speed",
@@ -85,6 +86,11 @@
     "angleOptions": {
       "front": "From the front",
       "side": "From the side"
+    },
+    "finale": {
+      "fire": "Fire the finale",
+      "stop": "Press again to stop the show",
+      "note": "The pattern you chose comes last, in the middle."
     },
     "groups": {
       "shell": "The shell",

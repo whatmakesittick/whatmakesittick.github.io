@@ -1,12 +1,14 @@
 import type { Box3, Object3D } from 'three';
 import { CameraViews } from '@core/scene/cameraViews';
 import { runPaced, yieldToMain } from '@core/scene/pacing';
+import type { ViewportSize } from '@core/scene/lens';
 import { regionFromSpec } from '@core/scene/regions';
 import type { SceneShell } from '@core/scene/shell';
 import { whenIdle } from '@core/scene/warmUp';
 import type { AreaShape, AssemblyState, CameraView, RegionId } from '../ids';
+import { finaleFlash } from '../model/finale';
 import { SHELL_ON_STAND, WATER } from '../model/geometry';
-import { regionSpec } from '../model/regions';
+import { finaleRegion, regionSpec } from '../model/regions';
 import { areaShape } from '../model/shots';
 import { createAssembly } from './assembly';
 import type { Assembly } from './assembly';
@@ -21,6 +23,10 @@ export type FireworkControllerDependencies = Pick<
   SceneShell,
   'scene' | 'materials' | 'textures' | 'labels' | 'rig' | 'viewport' | 'invalidate'
 >;
+
+function wantedFlash({ finale, packing, reading }: AssemblyState): number {
+  return finale === null ? reading.burst.flash : finaleFlash(packing, finale);
+}
 
 export interface ViewFramer {
   frame(view: CameraView, animate: boolean): void;
@@ -39,6 +45,7 @@ export class FireworkController {
   private wanted: CameraView = 'bench';
   private viewSwitch: ViewSwitch | null = null;
   private shape: AreaShape;
+  private shareLeftOfGauge = 1;
   private movedByReader = false;
   private drawn = false;
   private framing = false;
@@ -57,7 +64,7 @@ export class FireworkController {
     scene.add(this.curtain.mesh);
     this.removers = [
       rig.onChange(() => this.guardCamera()),
-      viewport.onResize(() => this.fitAgain()),
+      viewport.onResize((size) => this.fitAgain(size)),
       () => rig.controls.removeEventListener('start', this.leaveToReader),
     ];
     rig.controls.addEventListener('start', this.leaveToReader);
@@ -105,7 +112,7 @@ export class FireworkController {
       this.present(viewSwitch.view, cut === 'glide');
     }
     this.curtain.close(viewSwitch.closed);
-    assembly.setFlash(this.flash.advance(state.reading.burst.flash, deltaSeconds));
+    assembly.setFlash(this.flash.advance(wantedFlash(state), deltaSeconds));
     this.guardCamera();
     const easing = assembly.update(deltaSeconds);
     return easing || viewSwitch.moving || this.flash.moving;
@@ -133,6 +140,7 @@ export class FireworkController {
   }
 
   private region(id: RegionId): Box3 {
+    if (id === 'finaleFrame') return regionFromSpec(finaleRegion(this.shareLeftOfGauge));
     const frame = { shell: SHELL_ON_STAND, burstHeight: 0, shape: this.shape };
     return this.assembly?.region(id) ?? regionFromSpec(regionSpec(id, frame));
   }
@@ -157,7 +165,8 @@ export class FireworkController {
     this.movedByReader = false;
   }
 
-  private fitAgain(): void {
+  private fitAgain({ width, safe }: ViewportSize): void {
+    this.shareLeftOfGauge = 1 - safe.right / Math.max(width - safe.left, 1);
     const shape = areaShape(this.dependencies.rig.framing());
     const reshaped = shape !== this.shape;
     this.shape = shape;

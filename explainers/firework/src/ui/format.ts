@@ -3,6 +3,8 @@ import { t } from '@core/i18n';
 import type { BeatId, BurstOutcome } from '../ids';
 import { beatAt } from '../model/phases';
 
+export const NO_VALUE = '–';
+
 const CLOCK_DIGITS: Readonly<Record<BeatId, number>> = {
   packed: 1,
   launch: 3,

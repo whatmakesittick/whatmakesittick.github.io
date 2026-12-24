@@ -11,9 +11,10 @@ import { clockSeconds } from './ui/format';
 export interface ClockChoices {
   fuse: number;
   packing: PackingId;
+  finale: number | null;
 }
 
-export const DEFAULT_CLOCK: ClockChoices = { fuse: FUSE.default, packing: 'ball' };
+export const DEFAULT_CLOCK: ClockChoices = { fuse: FUSE.default, packing: 'ball', finale: null };
 
 const SCRUBBER_STEP = 0.05;
 const FINE_STEP = 0.25;
@@ -26,10 +27,12 @@ function formatClock(phase: number, choices: ClockChoices): string {
 }
 
 export function formatPhase(phase: number, choices: ClockChoices): string {
+  if (choices.finale !== null) return t('timeline.finale');
   return t('timeline.value', { clock: formatClock(phase, choices) });
 }
 
 export function describePhase(phase: number, choices: ClockChoices): string {
+  if (choices.finale !== null) return t('timeline.finale');
   return t('timeline.during', {
     clock: formatClock(phase, choices),
     phase: t(`timeline.detail.${phaseAt(phase)}`),
@@ -65,8 +68,8 @@ export function createFireworkTimeline(getChoices: () => ClockChoices): Timeline
     formatPhase: (phase) => formatPhase(phase, getChoices()),
     describePhase: (phase) => describePhase(phase, getChoices()),
     formatInputs: () => {
-      const { fuse, packing } = getChoices();
-      return [fuse, packing];
+      const { fuse, packing, finale } = getChoices();
+      return [fuse, packing, finale !== null];
     },
     rate,
     phases: TIMELINE_PHASES,

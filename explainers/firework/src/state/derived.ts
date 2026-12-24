@@ -5,8 +5,8 @@ import { viewFor } from '../model/shots';
 import type { FireworkState } from './store';
 
 export type ShowSource = Pick<FireworkState, 'phase' | 'packing' | 'fuse' | 'air'>;
-export type AssemblySource = ShowSource & Pick<FireworkState, 'angle' | 'view'>;
-export type ViewSource = Pick<FireworkState, 'preset' | 'phase' | 'air'>;
+export type AssemblySource = ShowSource & Pick<FireworkState, 'angle' | 'view' | 'finale'>;
+export type ViewSource = Pick<FireworkState, 'preset' | 'phase' | 'air' | 'finale'>;
 
 export type ShowReader = (source: ShowSource) => ShowReading;
 
@@ -27,13 +27,13 @@ export function createShowReader(): ShowReader {
 
 export const liveShow: ShowReader = createShowReader();
 
-export function viewOf({ preset, phase, air }: ViewSource): CameraView {
-  return viewFor(preset, beatAt(phase), air);
+export function viewOf({ preset, phase, air, finale }: ViewSource): CameraView {
+  return finale !== null ? 'finale' : viewFor(preset, beatAt(phase), air);
 }
 
 function readings(source: AssemblySource): Omit<AssemblyState, 'view'> {
-  const { phase, packing, fuse, air, angle } = source;
-  return { phase, packing, fuse, air, angle, reading: liveShow(source) };
+  const { phase, packing, fuse, air, angle, finale } = source;
+  return { phase, packing, fuse, air, angle, finale, reading: liveShow(source) };
 }
 
 export function writeAssemblyState(target: AssemblyState, source: AssemblySource): AssemblyState {

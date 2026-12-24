@@ -1,6 +1,8 @@
 import { Box3, Object3D, Vector3 } from 'three';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ViewportSize } from '@core/scene/lens';
 import type { AreaShape, CameraView, PresetId } from '../ids';
+import { FINALE } from '../model/finale';
 import { PRESETS, createAssemblyState, createFireworkStore, viewOf } from '../state';
 import type { FireworkStore } from '../state';
 import { FireworkController } from './controller';
@@ -33,9 +35,15 @@ vi.mock('./assembly', async () => {
   };
 });
 
+const SIZE: ViewportSize = {
+  width: 800,
+  height: 900,
+  safe: { top: 0, right: 200, bottom: 0, left: 0 },
+};
+
 function fakeShell() {
   const listeners = new Map<string, () => void>();
-  const resizes: (() => void)[] = [];
+  const resizes: ((size: ViewportSize) => void)[] = [];
   const camera = { position: new Vector3(0, 100, 400) };
   const controls = {
     target: new Vector3(0, 100, 0),
@@ -66,8 +74,8 @@ function fakeShell() {
     rig,
     viewport: {
       quality: { software: true },
-      onResize: (listener: () => void) => {
-        listener();
+      onResize: (listener: (size: ViewportSize) => void) => {
+        listener(SIZE);
         resizes.push(listener);
         return () => {};
       },
@@ -76,7 +84,7 @@ function fakeShell() {
   };
   const resize = (slopes: typeof TALL) => {
     rig.slopes = slopes;
-    resizes.forEach((listener) => listener());
+    resizes.forEach((listener) => listener(SIZE));
   };
   return {
     shell: shell as unknown as FireworkControllerDependencies,
@@ -216,6 +224,30 @@ describe('firework controller', () => {
     fake.resize(WIDE);
     expect(lastShown()).toEqual(['bench', 'wide']);
     expect(fake.rig.jumpTo).toHaveBeenCalledOnce();
+  });
+
+  it('cuts to the finale and back, and passes its flashes on through the gate', () => {
+    goTo('pattern');
+    store.getState().toggleFinale();
+    push();
+    run(1);
+    expect(lastShown()?.[0]).toBe('finale');
+    let last = 0;
+    let rose = -Infinity;
+    for (let at = 0; at < FINALE.seconds; at += FRAME_S) {
+      store.getState().tick(FRAME_S);
+      push();
+      firework.update(FRAME_S);
+      const flash = assembly.setFlash.mock.lastCall?.[0] as number;
+      if (last === 0 && flash > 0) {
+        expect(at - rose).toBeGreaterThanOrEqual(1);
+        rose = at;
+      }
+      last = flash;
+    }
+    expect(rose).toBeGreaterThan(0);
+    run(1);
+    expect(lastShown()?.[0]).toBe('pair');
   });
 
   it('passes the flash of the breaking case on through the gate', () => {

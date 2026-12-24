@@ -2,13 +2,20 @@ import { Vector3 } from 'three';
 import { smoothstep } from '@core/math';
 import { PALETTE_IDS } from '../ids';
 import type { PaletteId, Star } from '../ids';
-import { STAR_COLORS } from '../theme';
+import { NIGHT, STAR_COLORS } from '../theme';
+import type { NightLight } from './parts/night';
 import { shownColor } from './parts/starShader';
 
 export interface BurstLight {
   readonly tone: Vector3;
   readonly burning: number;
 }
+
+export const EMBER_TONE = shownColor(NIGHT.trail);
+export const FLASH_TONE = shownColor(NIGHT.flash).lerp(EMBER_TONE, 0.5);
+export const CLIMB_EMBERS = 0.22;
+export const LEAST_GLOW_RADIUS_M = 8;
+export const FLASH_ON_FAR_SKY = 1.1;
 
 const FULL_LIGHT_STARS = 220;
 const LIGHTS_IN_S = 0.12;
@@ -57,4 +64,20 @@ export function burstLight(stars: readonly Star[], age: number): BurstLight {
     tone: tone.multiplyScalar(crowdShare(stars.length) / whole),
     burning: burning / whole,
   };
+}
+
+export function mergedLight({ uLights, uGlow, uBurst }: NightLight): {
+  tone: Vector3;
+  place: Vector3;
+} {
+  const tone = new Vector3();
+  const place = new Vector3();
+  let whole = 0;
+  uGlow.value.slice(0, uLights.value).forEach((glow, index) => {
+    const weight = Math.max(glow.length(), Number.EPSILON);
+    tone.add(glow);
+    place.addScaledVector(uBurst.value[index], weight);
+    whole += weight;
+  });
+  return { tone, place: place.divideScalar(Math.max(whole, Number.EPSILON)) };
 }

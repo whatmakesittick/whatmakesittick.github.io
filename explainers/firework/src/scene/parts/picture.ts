@@ -3,12 +3,30 @@ import {
   LinearMipmapLinearFilter,
   Matrix4,
   PerspectiveCamera,
+  Vector3,
   WebGLRenderTarget,
 } from 'three';
-import type { Object3D, Texture, Vector3, WebGLRenderer } from 'three';
+import type { Object3D, Texture, WebGLRenderer } from 'three';
 import { toDegrees } from '@core/math';
 import type { PartContext } from './context';
-import type { NightLight } from './night';
+
+export interface PictureFrame {
+  readonly uMiddle: { value: Vector3 };
+  readonly uReach: { value: number };
+  readonly uTight: { value: number };
+  subject: Object3D;
+  detail: number;
+}
+
+export function createPictureFrame(subject: Object3D): PictureFrame {
+  return {
+    uMiddle: { value: new Vector3() },
+    uReach: { value: 1 },
+    uTight: { value: 1 },
+    subject,
+    detail: 1,
+  };
+}
 
 export interface PictureUniforms {
   readonly uPicture: { value: Texture };
@@ -43,8 +61,7 @@ export function pictureAngle(radius: number, away: number): number {
 
 export function createPicture(
   { tracker }: PartContext,
-  subject: Object3D,
-  { uBurst, uRadius }: NightLight,
+  frame: PictureFrame,
   size: number,
 ): Picture {
   const target = tracker.track(
@@ -60,9 +77,11 @@ export function createPicture(
   return {
     uniforms: { uPicture: { value: target.texture }, uPlace },
     take(renderer, eye) {
+      const { uMiddle, uReach, subject, detail } = frame;
+      target.setSize(size * detail, size * detail);
       lens.position.copy(eye);
-      lens.lookAt(uBurst.value);
-      lens.fov = pictureAngle(uRadius.value, eye.distanceTo(uBurst.value));
+      lens.lookAt(uMiddle.value);
+      lens.fov = pictureAngle(uReach.value, eye.distanceTo(uMiddle.value));
       lens.updateProjectionMatrix();
       lens.updateMatrixWorld();
       uPlace.value.multiplyMatrices(lens.projectionMatrix, lens.matrixWorldInverse);

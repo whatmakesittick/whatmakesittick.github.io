@@ -69,7 +69,15 @@ export const PRESET_IDS = ['box', 'launch', 'fuse', 'round', 'star', 'pattern'] 
 
 export type PresetId = (typeof PRESET_IDS)[number];
 
-export const CHAPTER_ACTION_IDS = ['moment', 'cut', 'tint', 'air', 'packing', 'angle'] as const;
+export const CHAPTER_ACTION_IDS = [
+  'moment',
+  'cut',
+  'tint',
+  'air',
+  'packing',
+  'angle',
+  'finale',
+] as const;
 
 export type ChapterActionId = (typeof CHAPTER_ACTION_IDS)[number];
 
@@ -112,6 +120,7 @@ export const CAMERA_VIEW_IDS = [
   'skyWide',
   'pair',
   'starPair',
+  'finale',
 ] as const;
 
 export type CameraView = (typeof CAMERA_VIEW_IDS)[number];
@@ -137,6 +146,7 @@ export const REGION_IDS = [
   'wideBurst',
   'pairFrame',
   'starFrame',
+  'finaleFrame',
 ] as const;
 
 export type RegionId = (typeof REGION_IDS)[number];
@@ -211,6 +221,7 @@ export interface ShowReading {
 
 export interface AssemblyState extends ShowChoices {
   phase: number;
+  finale: number | null;
   angle: AngleId;
   reading: ShowReading;
   view: ViewOptions;

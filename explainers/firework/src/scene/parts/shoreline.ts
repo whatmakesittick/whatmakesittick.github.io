@@ -7,7 +7,7 @@ import {
   Vector2,
   Vector3,
 } from 'three';
-import type { BufferGeometry } from 'three';
+import type { BufferGeometry, Mesh } from 'three';
 import { seededRandom } from '@core/random';
 import type { Point } from '../../ids';
 import { JETTY, REAL_SIZE, TUBE } from '../../model/geometry';
@@ -123,6 +123,10 @@ function raftShape(): BufferGeometry {
   return merged([block([RAFT.size, RAFT.height, RAFT.size], [0, 0.1, 0]), ...tubes]);
 }
 
+export function buildRaft(context: PartContext): Mesh {
+  return part(context, 'backdrop', raftShape(), FINISH.timber);
+}
+
 export function buildShoreline(context: PartContext): Group {
   const root = new Group();
   const boat = boatShape();
@@ -140,9 +144,6 @@ export function buildShoreline(context: PartContext): Group {
     drawn.scale.setScalar(points ? 1 : 0.95);
     root.add(drawn);
   });
-  root.add(
-    part(context, 'backdrop', jettyShape(), FINISH.timber),
-    part(context, 'backdrop', raftShape(), FINISH.timber),
-  );
+  root.add(part(context, 'backdrop', jettyShape(), FINISH.timber), buildRaft(context));
   return root;
 }

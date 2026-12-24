@@ -18,10 +18,11 @@ describe('firework derived state', () => {
   });
 
   it('looks for the view of the chapter, the beat and the air', () => {
-    expect(viewOf({ preset: 'box', phase: 3, air: 'off' })).toBe('bench');
-    expect(viewOf({ preset: 'fuse', phase: 19.5, air: 'on' })).toBe('ride');
-    expect(viewOf({ preset: 'pattern', phase: 25, air: 'on' })).toBe('pair');
-    expect(viewOf({ preset: 'pattern', phase: 25, air: 'off' })).toBe('skyWide');
+    expect(viewOf({ preset: 'box', phase: 3, air: 'off', finale: null })).toBe('bench');
+    expect(viewOf({ preset: 'fuse', phase: 19.5, air: 'on', finale: null })).toBe('ride');
+    expect(viewOf({ preset: 'pattern', phase: 25, air: 'on', finale: null })).toBe('pair');
+    expect(viewOf({ preset: 'pattern', phase: 35, air: 'on', finale: 0 })).toBe('finale');
+    expect(viewOf({ preset: 'pattern', phase: 25, air: 'off', finale: null })).toBe('skyWide');
   });
 
   it('writes into the buffer and copies the view', () => {

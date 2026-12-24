@@ -16,6 +16,7 @@ import { CYCLE_UNITS, MOMENTS, MOMENT_STILLS, STILLS, phaseAt } from '../model/p
 import { prefersReducedMotion } from '../reducedMotion';
 import { BASE_TIMELINE } from '../timeline';
 import { viewOf } from './derived';
+import { finaleStart, runFinale } from './finale';
 import { PRESETS } from './presets';
 import type { Preset } from './presets';
 
@@ -23,9 +24,11 @@ export interface FireworkFields extends ShowChoices {
   angle: AngleId;
   view: ViewOptions;
   preset: PresetId;
+  finale: number | null;
 }
 
 export interface FireworkOwnActions {
+  toggleFinale(): void;
   setFuse(seconds: number): void;
   setPacking(packing: PackingId): void;
   setAir(air: AirId): void;
@@ -62,6 +65,16 @@ function replayBurst(state: FireworkStoreState): Change {
   if (phaseAt(state.phase) !== 'fade') return {};
   const rests = prefersReducedMotion() && !state.playing;
   return rests ? restAt(MOMENTS.ballOpen, state) : playFrom(MOMENTS.starsLit);
+}
+
+function choose(
+  change: Partial<Pick<FireworkStoreState, 'packing' | 'air' | 'angle'>>,
+  state: FireworkStoreState,
+): Change {
+  const next = { ...state, ...change };
+  const { packing, air, angle, finale } = state;
+  const same = next.packing === packing && next.air === air && next.angle === angle;
+  return same && finale === null ? {} : { ...change, finale: null, ...replayBurst(state) };
 }
 
 function momentChange(moment: MomentId, state: FireworkStoreState): Change {
@@ -121,20 +134,19 @@ export function createFireworkStore(
       defaults: { preset: START_PRESET, speed, view: { ...view, labels: true } },
       extend: (set, get) => ({
         ...setup,
+        finale: null,
+        toggleFinale: () => {
+          const { phase, finale } = finaleStart(get());
+          set(get().finale === null ? { ...restAt(phase, get()), finale } : { finale: null });
+        },
         setFuse: (seconds) =>
           set({
             fuse: clamp(seconds, FUSE.min, FUSE.max),
             ...restAt(MOMENTS.ballOpen, get()),
           }),
-        setPacking: (packing) => {
-          if (packing !== get().packing) set({ packing, ...replayBurst(get()) });
-        },
-        setAir: (air) => {
-          if (air !== get().air) set({ air, ...replayBurst(get()) });
-        },
-        setAngle: (angle) => {
-          if (angle !== get().angle) set({ angle, ...replayBurst(get()) });
-        },
+        setPacking: (packing) => set(choose({ packing }, get())),
+        setAir: (air) => set(choose({ air }, get())),
+        setAngle: (angle) => set(choose({ angle }, get())),
         showMoment: (moment) => set(momentChange(moment, get())),
         showInside: (cut) => set(shellChange({ cut }, get())),
         showTint: (tint) => set(shellChange({ tint }, get())),
@@ -143,5 +155,5 @@ export function createFireworkStore(
     },
     { ...openingState(), ...overrides },
   );
-  return restOnStills(playChapterAfterEnd(store, timeline.cycle));
+  return runFinale(restOnStills(playChapterAfterEnd(store, timeline.cycle)));
 }

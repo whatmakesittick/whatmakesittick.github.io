@@ -43,7 +43,8 @@ function fastestStar(packing: PackingId): Star {
   return starList(packing).reduce((fastest, star) => (star.speed > fastest.speed ? star : fastest));
 }
 
-function middleOfBurst(star: Star, age: number, conditions: BurstConditions): number {
+export function burstMiddle(packing: PackingId, age: number, conditions: BurstConditions): number {
+  const star = fastestStar(packing);
   const [top, bottom] = [1, -1].map((up) => {
     return starPosition({ ...star, direction: [0, up, 0] }, age, conditions)[1];
   });
@@ -81,7 +82,7 @@ function readBurst(
   const carried = Math.abs(shellSpeed);
   const fastestStart = fastest.speed + carried;
   return {
-    height: heightAt(fuse) + middleOfBurst(fastest, since, { shellSpeed, air }),
+    height: heightAt(fuse) + burstMiddle(packing, since, { shellSpeed, air }),
     shellSpeed,
     width: started ? burstWidth(packing, since, { shellSpeed, air }) : 0,
     starSpeed: started ? speedAfter(fastestStart, fastest.size, since, air) : 0,

@@ -1,3 +1,4 @@
+import { lerp } from '@core/math';
 import type { Extent, RegionSpec } from '@core/scene/regions';
 import type { AreaShape, Point, RegionId } from '../ids';
 
@@ -17,6 +18,8 @@ const RIDE_REACH_M = 0.1;
 const STAND: RegionSpec = { x: [-85, 85], y: [14, 204], z: THIN };
 const PATH: RegionSpec = { x: [-85, 85], y: [-20, 265], z: FLAT };
 const WIDE_BURST: RegionSpec = { x: [-245, 245], y: [-10, 410], z: FLAT };
+
+const FINALE = { half: 272, y: [5, 325] } as const;
 
 const AROUND_THE_SHELL: Readonly<Record<AreaShape, RegionSpec>> = {
   tall: { x: [-180, 180], y: [-180, 380], z: THIN },
@@ -53,6 +56,11 @@ function moved({ x, y, z }: RegionSpec, [byX, byY, byZ]: Point): RegionSpec {
   };
 }
 
+export function finaleRegion(shareLeftOfGauge: number): RegionSpec {
+  const { half, y } = FINALE;
+  return { x: [-half, lerp(-half, half, shareLeftOfGauge)], y, z: FLAT };
+}
+
 export function regionSpec(id: RegionId, { shell, burstHeight, shape }: RegionFrame): RegionSpec {
   const burst: Point = [0, burstHeight, 0];
   switch (id) {
@@ -72,5 +80,7 @@ export function regionSpec(id: RegionId, { shell, burstHeight, shape }: RegionFr
       return moved(WITH_THE_SHELL[shape], burst);
     case 'starFrame':
       return moved(WITH_THE_STAR[shape], burst);
+    case 'finaleFrame':
+      return finaleRegion(1);
   }
 }

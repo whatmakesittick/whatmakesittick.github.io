@@ -39,6 +39,7 @@ const TALL: Shots = {
   skyWide: { region: 'wideBurst', direction: [0.1, -0.12, 0.99], margin: 1 },
   pair: { region: 'pairFrame', direction: UP_AT_THE_PAIR, margin: 1 },
   starPair: { region: 'starFrame', direction: UP_AT_THE_PAIR, margin: 1 },
+  finale: { region: 'finaleFrame', direction: LEVEL, margin: 1 },
 };
 
 const WIDE: Shots = {
@@ -60,12 +61,15 @@ const LIMITS: Readonly<Record<CameraView, CameraDistance>> = {
   skyWide: SKY_LIMITS,
   pair: SKY_LIMITS,
   starPair: SKY_LIMITS,
+  finale: { ...SKY_LIMITS, max: 1450 },
 };
 
 const WITH_THE_SHELL: readonly CameraView[] = ['tube', 'ride'];
 
-function fromTheJetty({ position, target }: CameraPose): CameraPose {
-  return { position: position.clone().setY(JETTY.eyeHeight), target };
+const EYE_HEIGHT: Partial<Record<CameraView, number>> = { shore: JETTY.eyeHeight, finale: 40 };
+
+function fromHeight({ position, target }: CameraPose, height = position.y): CameraPose {
+  return { position: position.clone().setY(height), target };
 }
 
 export function viewPose(
@@ -76,7 +80,7 @@ export function viewPose(
   const shot = SHOTS[areaShape(slopes)][view];
   const direction = new Vector3(...shot.direction).normalize();
   const pose = frameBox(region(shot.region), direction, slopes, shot.margin);
-  return view === 'shore' ? fromTheJetty(pose) : pose;
+  return fromHeight(pose, EYE_HEIGHT[view]);
 }
 
 export function cameraViews(region: RegionSource): Record<CameraView, CustomView> {

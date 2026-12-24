@@ -18,6 +18,7 @@
     "value": "{{clock}}",
     "clock": "{{seconds}}秒",
     "before": "打ち上げ前",
+    "finale": "The finale",
     "during": "{{clock}}、{{phase}}",
     "speedValue": "{{factor}}倍",
     "speedDescribe": "標準の{{factor}}倍の速さ",
@@ -85,6 +86,11 @@
     "angleOptions": {
       "front": "正面から",
       "side": "横から"
+    },
+    "finale": {
+      "fire": "Fire the finale",
+      "stop": "Press again to stop the show",
+      "note": "The pattern you chose comes last, in the middle."
     },
     "groups": {
       "shell": "花火玉",

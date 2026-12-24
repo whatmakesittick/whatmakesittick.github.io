@@ -10,21 +10,53 @@ import type { PartContext } from './context';
 import { NOISE, SPOT_VERTEX } from './glsl';
 import { ADDED, shaded } from './material';
 
+export interface SkyLight {
+  readonly glow: Vector3;
+  readonly place: Vector3;
+  readonly radius: number;
+}
+
 export interface NightLight {
-  readonly uGlow: { value: Vector3 };
-  readonly uBurst: { value: Vector3 };
-  readonly uRadius: { value: number };
+  readonly uLights: { value: number };
+  readonly uGlow: { value: Vector3[] };
+  readonly uBurst: { value: Vector3[] };
+  readonly uRadius: { value: number[] };
   readonly uTime: { value: number };
+}
+
+export const MOST_LIGHTS = 6;
+
+function places(): { value: Vector3[] } {
+  return { value: Array.from({ length: MOST_LIGHTS }, () => new Vector3()) };
 }
 
 export function createNightLight(): NightLight {
   return {
-    uGlow: { value: new Vector3() },
-    uBurst: { value: new Vector3() },
-    uRadius: { value: 1 },
+    uLights: { value: 1 },
+    uGlow: places(),
+    uBurst: places(),
+    uRadius: { value: Array<number>(MOST_LIGHTS).fill(1) },
     uTime: { value: 0 },
   };
 }
+
+export function giveLights(night: NightLight, lights: readonly SkyLight[]): void {
+  night.uLights.value = Math.min(lights.length, MOST_LIGHTS);
+  lights.slice(0, MOST_LIGHTS).forEach(({ glow, place, radius }, index) => {
+    night.uGlow.value[index].copy(glow);
+    night.uBurst.value[index].copy(place);
+    night.uRadius.value[index] = radius;
+  });
+}
+
+export const LIGHTS = `
+uniform int uLights;
+uniform vec3 uGlow[${MOST_LIGHTS}], uBurst[${MOST_LIGHTS}];
+uniform float uRadius[${MOST_LIGHTS}], uTime;
+`;
+
+export const EACH_LIGHT = `for (int i = 0; i < ${MOST_LIGHTS}; i++) {
+    if (i >= uLights) break;`;
 
 export const SKY_TONE = `
 vec3 skyTone(vec3 look) {
@@ -36,13 +68,17 @@ vec3 skyTone(vec3 look) {
 `;
 
 export const SKY_GLOW = `
-uniform vec3 uGlow, uBurst;
-uniform float uRadius, uTime;
-vec3 skyGlow(vec3 look, vec3 toward, float veil) {
-  float off = length(cross(toward, look)) / (uRadius + 30.);
-  float ahead = smoothstep(-.2, .3, dot(normalize(toward), look));
+${LIGHTS}
+vec3 skyGlow(vec3 look, vec3 from, float veil) {
   float low = exp(-max(look.y, 0.) * 4.5);
-  return uGlow * (.13 * exp(-off * off * .8) + (.07 + .1 * low + .1 * veil) * exp(-off * .62)) * ahead;
+  vec3 glow = vec3(0.);
+  ${EACH_LIGHT}
+    vec3 toward = uBurst[i] - from;
+    float off = length(cross(toward, look)) / (uRadius[i] + 30.);
+    float ahead = smoothstep(-.2, .3, dot(normalize(toward), look));
+    glow += uGlow[i] * (.13 * exp(-off * off * .8) + (.07 + .1 * low + .1 * veil) * exp(-off * .62)) * ahead;
+  }
+  return glow;
 }
 `;
 
@@ -56,7 +92,7 @@ void main() {
   vec3 spot = normalize(vSpot);
   vec2 high = spot.xz / (max(spot.y, 0.) + .22);
   float veil = smoothstep(.42, .9, cloud(high * vec2(1.1, 2.3) + uTime * .012)) * smoothstep(-.02, .07, spot.y);
-  vec3 tone = skyTone(spot) * (1. + veil * .3) + skyGlow(look, uBurst - cameraPosition, veil);
+  vec3 tone = skyTone(spot) * (1. + veil * .3) + skyGlow(look, cameraPosition, veil);
   gl_FragColor = vec4(tone + (hash(gl_FragCoord.xy) - .5) * .009, 1.);
 }
 `;
@@ -81,14 +117,16 @@ void main() {
 `;
 
 const HILL_FRAGMENT = `
-uniform vec3 uGlow;
+${LIGHTS}
 varying vec3 vSpot;
 void main() {
+  vec3 glow = vec3(0.);
+  ${EACH_LIGHT} glow += uGlow[i]; }
   float far = smoothstep(${SKY.nearHills}., ${SKY.farHills}., length(vSpot.xz));
   float rise = clamp(vSpot.y / 210., 0., 1.);
   vec3 tone = mix(vec3(.017, .021, .032), vec3(.04, .049, .078), far);
   tone += vec3(.03, .018, .01) * exp(-max(vSpot.y, 0.) / 26.);
-  gl_FragColor = vec4(tone + uGlow * (.05 + .14 * rise), 1.);
+  gl_FragColor = vec4(tone + glow * (.05 + .14 * rise), 1.);
 }
 `;
 

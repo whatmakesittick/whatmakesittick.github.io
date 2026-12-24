@@ -1,17 +1,16 @@
 import { Group, InstancedBufferAttribute, PlaneGeometry } from 'three';
-import { lerp, smoothstep } from '@core/math';
+import type { Vector3 } from 'three';
+import { lerp } from '@core/math';
 import { seededRandom } from '@core/random';
-import { FLASH } from '../../model/phases';
 import { onSphere } from '../geometry/sphere';
 import type { PartContext } from './context';
 import { crowd } from './crowd';
 import { NOISE } from './glsl';
 import { LAID_OVER, shaded } from './material';
-import type { NightLight } from './night';
 
 export interface Smoke {
   readonly root: Group;
-  set(age: number | null, amount: number, phase: number): void;
+  set(age: number | null, amount: number): void;
 }
 
 const PUFFS = { full: 24, software: 9 } as const;
@@ -50,7 +49,7 @@ void main() {
 }
 `;
 
-export function buildSmoke(context: PartContext, light: NightLight): Smoke {
+export function buildSmoke(context: PartContext, glow: Vector3): Smoke {
   const count = context.software ? PUFFS.software : PUFFS.full;
   const uAge = { value: 0 };
   const uAmount = { value: 1 };
@@ -65,7 +64,7 @@ export function buildSmoke(context: PartContext, light: NightLight): Smoke {
     context,
     'backdrop',
     [PUFF_VERTEX, PUFF_FRAGMENT],
-    { uGlow: light.uGlow, uAge, uAmount },
+    { uGlow: { value: glow }, uAge, uAmount },
     LAID_OVER,
   );
   const cloud = crowd(context, shape, material, count);
@@ -74,10 +73,10 @@ export function buildSmoke(context: PartContext, light: NightLight): Smoke {
   root.add(cloud);
   return {
     root,
-    set(age, amount, phase) {
+    set(age, amount) {
       root.visible = age !== null;
       uAge.value = age ?? 0;
-      uAmount.value = amount * smoothstep(phase, FLASH.from, FLASH.peak);
+      uAmount.value = amount;
     },
   };
 }

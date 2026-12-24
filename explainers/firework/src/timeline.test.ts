@@ -76,8 +76,8 @@ describe('firework timeline', () => {
     let choices: ClockChoices = DEFAULT_CLOCK;
     const timeline = createFireworkTimeline(() => choices);
     const [burst, end] = [timeline.formatPhase(19), timeline.formatPhase(35)];
-    choices = { fuse: 9, packing: 'heart' };
-    expect(timeline.formatInputs?.()).toEqual([9, 'heart']);
+    choices = { fuse: 9, packing: 'heart', finale: null };
+    expect(timeline.formatInputs?.()).toEqual([9, 'heart', false]);
     expect(timeline.formatPhase(19)).toBe(after('9.000'));
     expect([timeline.formatPhase(19), timeline.formatPhase(35)]).not.toEqual([burst, end]);
     expect(timeline.phases).toBe(BASE_TIMELINE.phases);

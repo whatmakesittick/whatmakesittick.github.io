@@ -17,11 +17,12 @@ import type { FireworkStoreState } from '../state';
 type Action = ChapterAction<FireworkStoreState>;
 
 const NOTHING_CURRENT = '';
+const RUNNING = 'running';
 
 function unlessCurrent({ run, current }: Required<Action>): Action {
   return {
     run: (state, value) => {
-      if (current(state) !== value) run(state, value);
+      if (state.finale !== null || current(state) !== value) run(state, value);
     },
     current,
   };
@@ -64,4 +65,8 @@ export const CHAPTER_ACTIONS: Record<ChapterActionId, Action> = {
     run: (state, value) => state.setAngle(parseOption(value, ANGLE_IDS)),
     current: ({ angle }) => angle,
   }),
+  finale: {
+    run: (state) => state.toggleFinale(),
+    current: ({ finale }) => (finale === null ? NOTHING_CURRENT : RUNNING),
+  },
 };

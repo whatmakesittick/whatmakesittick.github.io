@@ -210,8 +210,49 @@ function streakShape(): BufferGeometry {
   return shaped({ position: [places, 3] }, ribbonFaces(SEGMENTS));
 }
 
-export function buildBurst(context: PartContext): Burst {
-  const { tracker, software, stillness } = context;
+interface StarShapes {
+  readonly heads: BufferGeometry;
+  readonly sparks: BufferGeometry;
+  readonly streaks: BufferGeometry;
+}
+
+export type ShapesOf = (packing: PackingId) => StarShapes;
+
+function sparksOf({ software }: PartContext): number {
+  return software ? SPARKS.software : SPARKS.full;
+}
+
+function startingPlaces(geometry: BufferGeometry): void {
+  geometry.setAttribute('position', geometry.getAttribute('launch'));
+}
+
+function makeShapes(packing: PackingId, sparksEach: number): StarShapes {
+  const stars = starList(packing);
+  const [heads, sparks, streaks] = [new BufferGeometry(), new BufferGeometry(), streakShape()];
+  const slots = Float32Array.from({ length: stars.length * sparksEach }, (_, i) => i % sparksEach);
+  giveStars(heads, stars, 1);
+  startingPlaces(heads);
+  giveStars(sparks, stars, sparksEach);
+  startingPlaces(sparks);
+  sparks.setAttribute('slot', new BufferAttribute(slots, 1));
+  giveStars(streaks, stars, 1, InstancedBufferAttribute);
+  return { heads, sparks, streaks };
+}
+
+export function starShapes(context: PartContext): ShapesOf {
+  const made = new Map<PackingId, StarShapes>();
+  return (packing) => {
+    const known = made.get(packing);
+    if (known) return known;
+    const shapes = makeShapes(packing, sparksOf(context));
+    Object.values(shapes).forEach((shape: BufferGeometry) => context.tracker.track(shape));
+    made.set(packing, shapes);
+    return shapes;
+  };
+}
+
+export function buildBurst(context: PartContext, shapesOf: ShapesOf): Burst {
+  const { stillness } = context;
   const root = new Group();
   const bright = new Group();
   const uView = { value: new Vector2(1, 1) };
@@ -227,10 +268,9 @@ export function buildBurst(context: PartContext): Burst {
     uLife: 1,
     uGrain: 90,
     uWarm: 0.12,
-    uCount: software ? SPARKS.software : SPARKS.full,
+    uCount: sparksOf(context),
     uGhost: 0,
   });
-  const sparksEach = uniforms.uCount.value;
   const shared = { ...uniforms, ...starColours(), uView };
   const measure = (renderer: WebGLRenderer, _: Object3D, camera: Camera) => {
     const target = renderer.getRenderTarget();
@@ -241,21 +281,20 @@ export function buildBurst(context: PartContext): Burst {
   const capacity = Math.max(...PACKING_IDS.map((id) => starList(id).length));
   const streaks = crowd(
     context,
-    streakShape(),
+    new BufferGeometry(),
     shaded(context, 'trail', [STREAK_VERTEX, STREAK_FRAGMENT], shared, SCREEN_LIGHT),
     capacity,
   );
   const sparks = new Points(
-    tracker.track(new BufferGeometry()),
+    new BufferGeometry(),
     shaded(context, 'trail', [SPARK_VERTEX, SPARK_FRAGMENT], shared, ADDED),
   );
-  const headShape = tracker.track(new BufferGeometry());
   const heads = new Points(
-    headShape,
+    new BufferGeometry(),
     shaded(context, 'stars', [HEAD_VERTEX, HEAD_FRAGMENT], shared, BRIGHTEST_LIGHT),
   );
   const ghosts = new Points(
-    headShape,
+    heads.geometry,
     shaded(
       context,
       'stars',
@@ -279,25 +318,18 @@ export function buildBurst(context: PartContext): Burst {
     setPacking(packing) {
       if (packing === shown) return;
       shown = packing;
-      [headShape, sparks.geometry, streaks.geometry].forEach((geometry) => geometry.dispose());
-      const stars = starList(packing);
-      const slots = Float32Array.from(
-        { length: stars.length * sparksEach },
-        (_, i) => i % sparksEach,
-      );
-      giveStars(headShape, stars, 1);
-      headShape.setAttribute('position', headShape.getAttribute('launch'));
-      const { geometry } = sparks;
-      giveStars(geometry, stars, sparksEach);
-      geometry.setAttribute('position', geometry.getAttribute('launch'));
-      geometry.setAttribute('slot', new BufferAttribute(slots, 1));
-      giveStars(streaks.geometry, stars, 1, InstancedBufferAttribute);
-      streaks.count = stars.length;
+      const shapes = shapesOf(packing);
+      heads.geometry = shapes.heads;
+      ghosts.geometry = shapes.heads;
+      sparks.geometry = shapes.sparks;
+      streaks.geometry = shapes.streaks;
+      streaks.count = starList(packing).length;
       life = TRAIL_LIFE[packing];
       scale = HEAD_SCALE[packing];
     },
     set({ age, phase, climb, air, turn, close, compared }) {
       root.visible = age !== null;
+      bright.visible = age !== null;
       give(uniforms, {
         uAge: age ?? 0,
         uPhase: phase,

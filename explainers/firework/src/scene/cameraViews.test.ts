@@ -3,12 +3,13 @@ import { describe, expect, it } from 'vitest';
 import { toRadians } from '@core/math';
 import { regionFromSpec } from '@core/scene/regions';
 import type { FramingSlopes } from '@core/scene/lens';
-import { AREA_SHAPE_IDS, CAMERA_VIEW_IDS } from '../ids';
+import { AREA_SHAPE_IDS, CAMERA_VIEW_IDS, PACKING_IDS } from '../ids';
 import type { AreaShape, CameraView, Point } from '../ids';
+import { finaleShells } from '../model/finale';
 import { FUSE, climbSpeedAt, heightAt } from '../model/flight';
 import { JETTY, SHELL, SHELL_ON_STAND, pairPlace, starPlace } from '../model/geometry';
 import { starList } from '../model/packing';
-import { regionSpec } from '../model/regions';
+import { finaleRegion, regionSpec } from '../model/regions';
 import { areaShape } from '../model/shots';
 import { starPosition } from '../model/starMotion';
 import { MAX_POLAR_ANGLE, cameraViews, polarLimit, viewPose } from './cameraViews';
@@ -20,6 +21,7 @@ const SLOPES: Readonly<Record<AreaShape, FramingSlopes>> = {
   wide: { vertical: SLOPE * 0.74, horizontal: SLOPE * 0.92 },
 };
 const EDGE = 1.02;
+const GAUGE_SLACK = 12;
 const AGES = [0.5, 1, 1.8, 2.4];
 const FUSES = [FUSE.min, 3, 4, FUSE.default, 7, FUSE.max];
 
@@ -118,6 +120,45 @@ describe.each(AREA_SHAPE_IDS)('firework camera views in a %s area', (shape) => {
     const above = burstPlaces(FUSE.default, 'off').filter(([, y]) => y > 0);
     const seen = above.filter(fits);
     expect(seen.length / above.length).toBeGreaterThan(0.95);
+  });
+});
+
+describe('the camera of the finale', () => {
+  const STAGES = {
+    desktop: { width: 834, height: 900, right: 210, bottom: 175, gaugeEndsAt: 268 },
+    phone: { width: 390, height: 420, right: 0, bottom: 95, gaugeEndsAt: 0 },
+  } as const;
+
+  it.each(Object.entries(STAGES))('holds every star of every shell on a %s', (_name, stage) => {
+    const free = { width: stage.width - stage.right, height: stage.height - stage.bottom };
+    const slopes = {
+      vertical: (SLOPE * free.height) / stage.height,
+      horizontal: (SLOPE * free.width) / stage.height,
+    };
+    const region = finaleRegion(free.width / stage.width);
+    const pose = viewPose('finale', () => regionFromSpec(region), slopes);
+    const camera = new PerspectiveCamera(FOV, 1, 0.1, 7000);
+    camera.position.copy(pose.position);
+    camera.lookAt(pose.target);
+    camera.updateMatrixWorld();
+    const scale = stage.height / (2 * SLOPE);
+    PACKING_IDS.forEach((last) =>
+      finaleShells(last).forEach(({ packing, x, z, height, climb, turn }) =>
+        starList(packing).forEach((star) => {
+          const [left, up, near] = starPosition(star, star.burn, { shellSpeed: climb, air: 'on' });
+          const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
+          const seen = camera.worldToLocal(
+            new Vector3(x + left * cos + near * sin, height + up, z + near * cos - left * sin),
+          );
+          const across = free.width / 2 + (seen.x / -seen.z) * scale;
+          const down = free.height / 2 - (seen.y / -seen.z) * scale;
+          expect(across).toBeGreaterThan(0);
+          expect(across).toBeLessThan(stage.width);
+          expect(down).toBeLessThan(free.height);
+          expect(down).toBeGreaterThan(across > free.width ? stage.gaugeEndsAt - GAUGE_SLACK : 0);
+        }),
+      ),
+    );
   });
 });
 

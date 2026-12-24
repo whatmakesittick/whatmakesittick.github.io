@@ -18,6 +18,7 @@
     "value": "{{clock}}",
     "clock": "{{seconds}}秒",
     "before": "发射前",
+    "finale": "The finale",
     "during": "{{clock}}，{{phase}}",
     "speedValue": "{{factor}}倍速",
     "speedDescribe": "正常速度的{{factor}}倍",
@@ -85,6 +86,11 @@
     "angleOptions": {
       "front": "从正面看",
       "side": "从侧面看"
+    },
+    "finale": {
+      "fire": "Fire the finale",
+      "stop": "Press again to stop the show",
+      "note": "The pattern you chose comes last, in the middle."
     },
     "groups": {
       "shell": "礼花弹",

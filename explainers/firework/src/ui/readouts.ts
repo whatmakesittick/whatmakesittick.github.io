@@ -4,7 +4,7 @@ import { clamp } from '@core/math';
 import { liveShow } from '../state';
 import type { FireworkStoreState } from '../state';
 import { THEME } from '../theme';
-import { formatClock, formatMetres, formatShellSpeed, formatStarSpeed } from './format';
+import { NO_VALUE, formatClock, formatMetres, formatShellSpeed, formatStarSpeed } from './format';
 
 export const FULL_WIDTH_M = 155;
 
@@ -34,18 +34,25 @@ export function widthText(state: FireworkStoreState): string {
 }
 
 function widthShare(state: FireworkStoreState): number {
+  if (state.finale !== null) return 0;
   return clamp(liveShow(state).burst.width / FULL_WIDTH_M, 0, 1);
 }
 
+type Text = (state: FireworkStoreState) => string;
+
+function ofTheShell(text: Text): Text {
+  return (state) => (state.finale === null ? text(state) : NO_VALUE);
+}
+
 export const FIREWORK_READOUTS: readonly Readout<FireworkStoreState>[] = [
-  { id: 'clock', labelKey: 'readouts.clock', numeric: true, value: clockText },
-  { id: 'height', labelKey: 'readouts.height', numeric: true, value: heightText },
-  { id: 'speed', labelKey: 'readouts.speed', numeric: true, value: speedText },
+  { id: 'clock', labelKey: 'readouts.clock', numeric: true, value: ofTheShell(clockText) },
+  { id: 'height', labelKey: 'readouts.height', numeric: true, value: ofTheShell(heightText) },
+  { id: 'speed', labelKey: 'readouts.speed', numeric: true, value: ofTheShell(speedText) },
   {
     id: 'width',
     labelKey: 'readouts.width',
     numeric: true,
-    value: widthText,
+    value: ofTheShell(widthText),
     meter: { share: widthShare, fill: THEME.width },
   },
 ];

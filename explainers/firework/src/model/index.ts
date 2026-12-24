@@ -1,3 +1,4 @@
+export * from './finale';
 export * from './flight';
 export * from './geometry';
 export * from './packing';

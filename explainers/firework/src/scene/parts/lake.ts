@@ -1,13 +1,13 @@
 import { CircleGeometry, Mesh, Vector3 } from 'three';
-import type { Object3D } from 'three';
 import { WATER } from '../../model/geometry';
 import type { Point } from '../../ids';
 import type { PartContext } from './context';
 import { NOISE, WORLD_VERTEX } from './glsl';
 import { shaded } from './material';
-import { SKY_GLOW, SKY_TONE } from './night';
+import { EACH_LIGHT, SKY_GLOW, SKY_TONE } from './night';
 import type { NightLight } from './night';
 import { PICTURE_SPOT, createPicture } from './picture';
+import type { PictureFrame } from './picture';
 
 const LAMPS = 3;
 const PICTURE_SIZE = 256;
@@ -15,6 +15,7 @@ const LEAST_GLINT_M = 36;
 
 const MIRRORED = `
 const float glintShare = 1.1;
+uniform vec3 uMiddle;
 ${PICTURE_SPOT}
 vec3 starsIn(vec3 look, vec3 up, float away) {
   vec3 seen = vec3(0.);
@@ -23,7 +24,7 @@ vec3 starsIn(vec3 look, vec3 up, float away) {
   for (int i = -3; i <= 3; i++) {
     float tilt = float(i) / 3.;
     vec3 back = reflect(look, normalize(up - lean * tilt * spread));
-    float ahead = dot(uBurst - vWorld, back);
+    float ahead = dot(uMiddle - vWorld, back);
     vec3 at = spotOf(vWorld + back * max(ahead, 1.));
     seen += textureLod(uPicture, at.xy, .8).rgb * at.z * step(0., back.y) * exp(-tilt * tilt * 1.4);
   }
@@ -58,23 +59,26 @@ void main() {
   vec3 back = reflect(look, up);
   back.y = abs(back.y) + .05;
   float mirror = .05 + .95 * pow(1. - max(dot(-look, up), 0.), 4.);
-  vec3 toward = uBurst - vWorld, over = uBurst - cameraPosition;
-  vec3 tone = (skyTone(back) + skyGlow(back, toward, 0.) * 1.3) * (.3 + .62 * mirror);
+  vec3 tone = (skyTone(back) + skyGlow(back, vWorld, 0.) * 1.3) * (.3 + .62 * mirror);
   float bearing = atan(look.x + up.x * .2, -look.z);
   float calmer = smoothstep(.3, .7, cloud(vec2(bearing * 15., log(away) * 17. - uTime * .2)));
   float town = pow(soft(vec2(bearing * 31., 1.)), 5.) * exp(-bearing * bearing * 5. + look.y * 7.);
   tone += vec3(.95, .54, .23) * town * (.25 + .75 * calmer);
-  float ahead = dot(toward, back);
-  float wide = max(uRadius, ${LEAST_GLINT_M}.);
-  vec3 at = (toward - back * ahead) / wide;
-  float q = length(at * vec3(1., .42, 1.));
-  float glint = (exp(-q * q * 1.3) + .32 * exp(-q * 1.1)) * smoothstep(-wide, wide * 1.6, ahead);
   float level = smoothstep(-.92, -.45, look.y);
-  float side = (bearing - atan(over.x, -over.z)) * length(over.xz) / wide;
-  float path = exp(-side * side * .8 + look.y * 2.5) * (.12 + .5 * calmer) * step(0., -over.z) * level;
+  vec3 lit = vec3(0.);
+  ${EACH_LIGHT}
+    vec3 toward = uBurst[i] - vWorld, over = uBurst[i] - cameraPosition;
+    float ahead = dot(toward, back);
+    float wide = max(uRadius[i], ${LEAST_GLINT_M}.);
+    vec3 at = (toward - back * ahead) / wide;
+    float q = length(at * vec3(1., .42, 1.));
+    float glint = (exp(-q * q * 1.3) + .32 * exp(-q * 1.1)) * smoothstep(-wide, wide * 1.6, ahead);
+    float side = (bearing - atan(over.x, -over.z)) * length(over.xz) / wide;
+    float path = exp(-side * side * .8 + look.y * 2.5) * (.12 + .5 * calmer) * step(0., -over.z) * level;
+    lit += uGlow[i] * (glint * glintShare * (.3 + .7 * mirror) + path * .85) * min(1.1, 90. / wide);
+  }
   float bands = smoothstep(.34, .66, cloud(vec2(bearing * 9. + uTime * .05, log(away) * 34. - uTime * .3)));
   float broken = mix(1.1, .7 + .8 * bands, level);
-  vec3 lit = uGlow * (glint * glintShare * (.3 + .7 * mirror) + path * .85) * min(1.1, 90. / wide);
   tone += (lit + starsIn(look, up, away) * (.55 + .45 * mirror)) * broken;
   for (int i = 0; i < ${LAMPS}; i++) {
     vec3 lamp = uLamps[i] - vWorld;
@@ -91,14 +95,15 @@ export function buildLake(
   context: PartContext,
   light: NightLight,
   lamps: readonly Point[],
-  burst: Object3D | null,
+  burst: PictureFrame | null,
 ): Mesh {
   const uLamps = { value: lamps.map((place) => new Vector3(...place)) };
-  const picture = burst && createPicture(context, burst, light, PICTURE_SIZE);
+  const picture = burst && createPicture(context, burst, PICTURE_SIZE);
   const fragment = waterFragment(picture ? MIRRORED : UNMIRRORED);
   const water = shaded(context, 'backdrop', [WORLD_VERTEX, fragment], {
     ...light,
     ...picture?.uniforms,
+    ...(burst && { uMiddle: burst.uMiddle }),
     uLamps,
   });
   const lake = new Mesh(context.tracker.track(new CircleGeometry(WATER.radius, 72)), water);
