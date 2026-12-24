@@ -57,6 +57,10 @@ const TIMELINE_PHASES: readonly Phase[] = PHASES.map(({ id, start, end }) => ({
   tone: phaseTone(id),
 }));
 
+const WHILE_FINALE: readonly Phase[] = [
+  { id: '', start: 0, end: CYCLE_UNITS, labelKey: '', jumpLabelKey: '', tone: phaseTone('burst') },
+];
+
 export function createFireworkTimeline(getChoices: () => ClockChoices): Timeline {
   return {
     cycle: CYCLE_UNITS,
@@ -72,7 +76,9 @@ export function createFireworkTimeline(getChoices: () => ClockChoices): Timeline
       return [fuse, packing, finale !== null];
     },
     rate,
-    phases: TIMELINE_PHASES,
+    get phases() {
+      return getChoices().finale === null ? TIMELINE_PHASES : WHILE_FINALE;
+    },
     speed: {
       min: SPEED_RANGE.min,
       max: SPEED_RANGE.max,
