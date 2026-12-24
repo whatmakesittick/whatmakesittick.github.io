@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Como os fogos de artifício pintam o céu",
+    "title": "Como os fogos de artifício formam desenhos no céu",
     "eyebrow": "Bomba de fogos",
     "tagline": "Corte uma bomba de fogos ao meio: o desenho inteiro já está lá dentro, com uma bolinha para cada luz. Acompanhe a bomba desde o suporte até o último brilho sobre o lago. Depois, monte o seu próprio desenho.",
-    "description": "Veja em 3D uma bomba de fogos por dentro e suba com ela: como ela sabe a hora de explodir, por que abre redonda, como muda de cor e desenha um coração.",
-    "summary": "O desenho inteiro já está dentro da bomba. Acompanhe a viagem do lançamento ao último brilho, veja por que ela abre redonda e depois monte o seu próprio coração.",
-    "socialAlt": "Uma bomba de fogos cortada ao meio, com as estrelas coloridas à mostra, ao lado da própria explosão sobre um lago à noite e do título “Como os fogos de artifício pintam o céu”"
+    "description": "Veja uma bomba de fogos por dentro em 3D e suba com ela: como sabe a hora de explodir, por que vira uma bola de luz, como muda de cor e desenha um coração.",
+    "summary": "O desenho inteiro já está dentro da bomba. Acompanhe a viagem do lançamento ao último brilho, descubra por que os fogos são redondos e depois monte o seu próprio coração.",
+    "socialAlt": "Uma bomba de fogos cortada ao meio, com as estrelas coloridas à mostra, ao lado da bola de luz que ela forma sobre um lago à noite e do título “Como os fogos de artifício formam desenhos no céu”"
   },
   "stage": {
     "label": "Modelo interativo de uma bomba de fogos de artifício",
@@ -20,7 +20,7 @@
     "before": "Antes do lançamento",
     "during": "{{clock}}, {{phase}}",
     "speedValue": "{{factor}}×",
-    "speedDescribe": "{{factor}} vezes a velocidade normal da página",
+    "speedDescribe": "{{factor}} vezes a velocidade normal",
     "speedNormal": "velocidade normal",
     "phase": {
       "packed": "No suporte",
@@ -66,7 +66,7 @@
       "ring": "Anel",
       "heart": "Coração"
     },
-    "air": "Explosão",
+    "air": "Voo das estrelas",
     "airOptions": {
       "on": "Com ar",
       "off": "Sem ar"
@@ -87,9 +87,9 @@
       "shell": "A bomba",
       "tint": "Dentro da bomba",
       "moment": "Ir para um momento",
-      "air": "A explosão",
-      "packing": "Como as estrelas são arrumadas",
-      "angle": "De onde você olha"
+      "air": "Voo das estrelas",
+      "packing": "Disposição das estrelas",
+      "angle": "Ângulo de visão"
     },
     "views": {
       "cut": {
@@ -126,8 +126,8 @@
     "still": "0 km/h",
     "notYet": "nada ainda",
     "burntOut": "já queimou toda",
-    "pace": "{{value}} ms da vida real",
-    "paceSeconds": "{{value}} s da vida real",
+    "pace": "{{value}} ms na vida real",
+    "paceSeconds": "{{value}} s na vida real",
     "outcome": {
       "early": "cedo demais, ainda subindo depressa",
       "near": "na hora certa, perto do topo",
@@ -141,27 +141,27 @@
   },
   "chapters": {
     "box": {
-      "size": "Bomba",
-      "sizeValue": "15 cm de diâmetro",
-      "stars": "Estrelas lá dentro",
-      "starsValue": "cerca de 200 nesta",
+      "size": "Diâmetro da bomba",
+      "sizeValue": "15 cm",
+      "stars": "Número de estrelas",
+      "starsValue": "cerca de 200 nesta bomba",
       "wall": "Espessura da casca",
-      "wallValue": "3,5 mm nesta",
+      "wallValue": "3,5 mm nesta bomba",
       "colours": "Com as estrelas coloridas, cada uma aparece na bomba com a primeira cor que vai ter no céu. Assim fica fácil ligar uma coisa à outra. Sem cor, todas ficam no mesmo tom neutro. Nenhuma das duas opções mostra como são as estrelas de verdade antes de queimar."
     },
     "launch": {
       "speed": "Velocidade",
       "height": "Altura da bomba",
-      "pace": "Um segundo na tela mostra"
+      "pace": "Cada segundo na tela"
     },
     "fuse": {
-      "delay": "O pavio queima por",
+      "delay": "Tempo de queima do pavio",
       "short": "Pavio curto",
       "long": "Pavio longo",
       "height": "Altura da explosão",
       "speed": "Velocidade da bomba ao explodir",
-      "outcome": "A bomba explode",
-      "scale": "Desenhamos em corte a bomba que sobe, para você poder acompanhar o pavio. Uma bomba de verdade é fechada. A subida é um cálculo nosso. Escolhemos a velocidade de lançamento e depois ajustamos a resistência do ar para a bomba subir cerca de 190 m. É a altura que um guia japonês indica para esse tamanho. Os cinco segundos e meio saem daí."
+      "outcome": "Momento da explosão",
+      "scale": "Na subida, a bomba aparece em corte para você acompanhar o pavio. Uma bomba de verdade é fechada. A subida é um cálculo nosso. Escolhemos a velocidade de lançamento e depois ajustamos a resistência do ar para a bomba subir cerca de 190 m. É a altura que um guia japonês indica para esse tamanho. Os cinco segundos e meio saem daí."
     },
     "round": {
       "width": "Largura no céu",
@@ -169,8 +169,8 @@
       "scale": "Tudo isso passa em câmera lenta. A casca se rompe centenas de vezes mais devagar do que na vida real, e depois a bola se abre várias vezes mais devagar. Fomos nós que escolhemos a velocidade das estrelas. Ela está dentro da faixa medida em explosões reais e dá uma bola com cerca de 150 m de largura, a medida certa para uma bomba deste tamanho. A explosão sem ar é um experimento mental."
     },
     "star": {
-      "left": "A estrela agora",
-      "colour": "A luz dela",
+      "left": "Tamanho da estrela",
+      "colour": "Luz da estrela",
       "red": "Vermelho",
       "redValue": "estrôncio",
       "green": "Verde",
@@ -206,7 +206,7 @@
     "box": {
       "title": "Um desenho embrulhado em papel",
       "p1": "Esta bola de papel tem 15 cm de diâmetro. Cabe nas duas mãos. Poucos segundos depois do lançamento, ela se abre numa bola de luz com cerca de 150 m de largura, mil vezes mais larga do que agora. Onde se esconde tanta luz?",
-      "p2": "Quem faz fogos de artifício chama uma bola de papel dessas de <strong>bomba</strong>. Repare como a frente da <strong>casca de papel</strong> vai sumindo. Atrás do papel há fileiras de bolinhas. São as <strong>estrelas</strong>, embora nada brilhe por enquanto. Elas também são conhecidas no ramo como baladas. No meio fica a <strong>carga de abertura</strong>, que também preenche os vãos entre as estrelas. Quando ela explode, rompe a casca, acende as estrelas e joga todas para fora.",
+      "p2": "Quem faz fogos de artifício chama uma bola de papel dessas de <strong>bomba</strong>. Repare como a frente da <strong>casca de papel</strong> vai sumindo. Atrás do papel há fileiras de bolinhas. São as <strong>estrelas</strong>, embora nada brilhe por enquanto. No meio fica a <strong>carga de abertura</strong>, que também preenche os vãos entre as estrelas. Quando ela explode, rompe a casca, acende as estrelas e joga todas para fora.",
       "p3": "Agora escolha uma estrela e guarde bem o lugar dela. Se ela estiver perto do topo da bomba, vai voar para cima. Se estiver do lado esquerdo, vai para a esquerda. Toda estrela voa em linha reta, do centro para fora, e vira uma luz no céu. Ou seja, o desenho já está pronto lá dentro antes que alguém acenda qualquer coisa.",
       "p4": "As bombas variam muito de tamanho, e as estrelas também. Uma estrela pode ser pequena como uma ervilha ou grande como uma bola de golfe. A maior bomba já registrada pesava 1.268 kg, mais ou menos o peso de um carro pequeno. Ela foi embrulhada em mais de 82 km de fita de papel e subiu ao céu do Colorado, nos Estados Unidos, em fevereiro de 2020.",
       "p5": "Só que, se você olhar de novo dentro da bomba, não vai achar motor nenhum. Então como ela chega ao céu?"
@@ -230,18 +230,18 @@
       "p6": "Com o pavio certo, a bomba está quase parada quando explode, e dela sai uma bola de luz. Mas por que justamente uma bola?"
     },
     "round": {
-      "title": "Por que ela abre redonda",
+      "title": "Por que os fogos são redondos",
       "p1": "Você está bem ao lado da bomba quando o fogo do pavio chega ao centro dela. A luz aparece primeiro na emenda, onde as duas metades da <strong>casca</strong> se encontram. Aí a casca se despedaça e as <strong>estrelas</strong> passam por você em disparada. Um instante depois, você vê a explosão inteira de longe. Cada estrela deixa um <strong>rastro</strong> brilhante, e juntas elas formam uma bola.",
       "p2": "Para entender por quê, imagine uma multidão de corredores que largam todos do mesmo ponto. Cada um vai para um lado, e todos correm na mesma velocidade. Em qualquer instante, eles formam um círculo, que não para de crescer. Com as estrelas é a mesma coisa, só que elas também voam para cima e para baixo, e por isso formam uma bola. Mas isso só dá certo se elas estiverem bem distribuídas em volta da carga e se a casca ceder por igual em todos os lados.",
       "p3": "E uma bola parece redonda de qualquer ângulo. Quem está na outra margem do lago vê o mesmo que você.",
       "p4": "Então por que a bola para de crescer? Um dos motivos é o ar. Aqui as estrelas saem a uns 350 km/h e, pelos nossos cálculos, perdem cerca de metade disso no primeiro meio segundo. Agora tire o ar. As estrelas seguem em disparada até se apagar, e a bola fica umas três vezes mais larga. A bola pálida que aparece no meio mostra até onde elas chegam quando há ar.",
       "p5": "O outro motivo é que as estrelas queimam até acabar. Elas brilham por pouco mais de dois segundos e ainda estão em movimento quando se apagam. A borda da bola, portanto, é só o lugar onde as luzes se apagaram. E a bola nunca fica totalmente parada: enquanto brilha, ela desce alguns metros.",
-      "p6": "Você reparou no que aconteceu no caminho? A bola inteira passou do vermelho para o azul, quase de uma vez só. Como é que 200 estrelas, cada uma por si, acertam a hora juntas?"
+      "p6": "Você reparou no que aconteceu enquanto a bola se abria? Ela passou inteira do vermelho para o azul, quase de uma vez só. Como é que 200 estrelas, cada uma por si, mudam de cor na mesma hora?"
     },
     "star": {
       "title": "Uma estrela, duas cores",
       "p1": "Ninguém dá um sinal para as 200 estrelas. Cada uma muda de cor por conta própria, e elas mudam juntas porque são todas iguais. Para ver como isso funciona, é preciso olhar dentro de uma delas.",
-      "p2": "Aqui está uma única estrela, cortada ao meio, junto com a explosão de que ela faz parte. A estrela queima de fora para dentro. A <strong>superfície em chamas</strong> vai comendo a camada de fora, que dá a <strong>primeira cor</strong>. Por baixo há outra camada, que dá a <strong>segunda cor</strong>. Quando o fogo chega ali, a luz muda. Talvez você já tenha chupado uma daquelas balas que mudam de cor na boca. Com a estrela acontece quase a mesma coisa.",
+      "p2": "Aqui você vê uma única estrela, cortada ao meio, junto com a bola de luz que ela ajuda a formar. A estrela queima de fora para dentro. A <strong>superfície em chamas</strong> vai comendo a camada de fora, que dá a <strong>primeira cor</strong>. Por baixo há outra camada, que dá a <strong>segunda cor</strong>. Quando o fogo chega ali, a luz muda. Talvez você já tenha chupado uma daquelas balas que mudam de cor na boca. Com a estrela acontece quase a mesma coisa.",
       "p3": "Nesta bola, todas as estrelas têm o mesmo tamanho e queimam no mesmo ritmo, por isso chegam juntas à segunda camada. Alguns fabricantes japoneses põem uma camada escura entre duas cores. A estrela parece se apagar e, um instante depois, acende de novo em outra cor.",
       "p4": "E a cor, de onde vem? De um metal dentro da estrela. Quando esquenta o bastante na chama, cada metal brilha com uma cor só dele.",
       "p5": "Até o fim do século XIX, os fogos no Japão só brilhavam num laranja avermelhado e sem vida. As cores vivas vieram depois, e o azul continua sendo a mais difícil de todas. A chama precisa estar quente na medida certa. Se falta calor, o azul sai fraco. Se sobra, ele desbota. Além disso, o próprio céu da noite é um pouco azul, e uma estrela azul se destaca menos. Quando você vir um azul profundo e limpo, saiba que ele deu muito trabalho a alguém.",
@@ -253,8 +253,8 @@
       "p2": "Só tem um porém. Numa bola simples, todas as estrelas saem com a mesma velocidade. Se as do coração também fizessem isso, ficariam todas à mesma distância do centro, e você veria um anel. Para manter o desenho, as estrelas mais afastadas precisam sair mais depressa. As da ponta do coração têm que correr, enquanto as do meio, lá em cima, onde as duas curvas se encontram, podem ir com calma. Esse raciocínio é nosso, e o modelo se baseia nele.",
       "p3": "Agora é a sua vez. Escolha um desenho e observe a bomba e o céu ao mesmo tempo. A bola dupla tem outra bola por dentro, com estrelas menores. O ar freia mais as estrelas pequenas, por isso elas ficam mais perto do centro. O anel também tem uma bola no meio, e os dois juntos lembram um pouco Saturno. Como o corte atravessa o anel, na bomba você só vê uma ou duas estrelas dele de cada lado.",
       "p4": "Volte ao coração e olhe para ele de lado. Ele é plano, então só se vê uma linha. Nenhuma equipe consegue escolher para que lado a bomba vai estar virada quando explodir. Por isso, é comum lançar vários corações e torcer para que pelo menos um fique de frente para você.",
-      "p5": "Até que ponto a arrumação precisa ser exata? Um fabricante japonês diz que, se uma estrela ficar um milímetro que seja fora do lugar, no céu o erro aparece vários milhares de vezes maior.",
-      "p6": "A arrumação dá a forma. Já a aparência de cada luz depende da estrela. Uma explosão redonda sem rastros se chama peônia. Com rastros, como a bola desta página, é um crisântemo. E, se as estrelas queimam por tanto tempo que vão se curvando para baixo, é um salgueiro.",
+      "p5": "As estrelas precisam mesmo ficar no lugar exato? Um fabricante japonês diz que, se uma estrela ficar um milímetro que seja fora do lugar, no céu o erro aparece vários milhares de vezes maior.",
+      "p6": "A posição das estrelas dá a forma. Já a aparência de cada luz depende da estrela. Uma explosão redonda sem rastros se chama peônia. Com rastros, como a bola desta página, é um crisântemo. E, se as estrelas queimam por tanto tempo que vão se curvando para baixo, é um salgueiro.",
       "p7": "Na próxima queima de fogos, escolha uma luz e siga o caminho dela. Poucos segundos antes, ela era uma bolinha numa bola de papel, e foi o lugar que ocupava ali dentro que decidiu o lugar dela no céu."
     }
   }

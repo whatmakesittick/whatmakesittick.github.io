@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Cómo pintan el cielo los fuegos artificiales",
+    "title": "Cómo funcionan los fuegos artificiales",
     "eyebrow": "Carcasa pirotécnica",
     "tagline": "Abre por la mitad una carcasa de fuegos artificiales y verás que el dibujo entero ya está dentro, con una bolita por cada luz. Acompáñala desde su soporte hasta el último resplandor sobre el lago. Y después crea tu propio dibujo.",
     "description": "Abre en 3D una carcasa pirotécnica y sube con ella: cómo sabe cuándo estallar, por qué forma una bola, cómo cambia de color y cómo dibuja un corazón.",
-    "summary": "El dibujo entero viaja dentro de la carcasa. Síguela desde el disparo hasta la última luz, descubre por qué el estallido es redondo y luego dibuja tu propio corazón en el cielo.",
-    "socialAlt": "Una carcasa de fuegos artificiales abierta por la mitad deja ver las estrellas de colores que lleva dentro. Al lado, su estallido sobre un lago de noche y el título «Cómo pintan el cielo los fuegos artificiales»"
+    "summary": "El dibujo entero viaja dentro de la carcasa. Síguela desde el disparo hasta la última luz, descubre por qué los fuegos artificiales son redondos y luego dibuja tu propio corazón en el cielo.",
+    "socialAlt": "Una carcasa de fuegos artificiales abierta por la mitad deja ver las estrellas de colores que lleva dentro. Al lado, la bola de luz que forma sobre un lago de noche y el título «Cómo funcionan los fuegos artificiales»"
   },
   "stage": {
     "label": "Modelo interactivo de una carcasa de fuegos artificiales",
@@ -20,7 +20,7 @@
     "before": "Antes del disparo",
     "during": "{{clock}}, {{phase}}",
     "speedValue": "{{factor}}×",
-    "speedDescribe": "{{factor}} veces la velocidad normal de la página",
+    "speedDescribe": "{{factor}} veces la velocidad normal",
     "speedNormal": "velocidad normal",
     "phase": {
       "packed": "En el soporte",
@@ -52,7 +52,7 @@
       "climbing": "En plena subida",
       "caseBreaks": "Se rompe la envoltura",
       "starsLit": "Se encienden las estrellas",
-      "ballOpen": "Estallido completo",
+      "ballOpen": "Bola de luz completa",
       "colourChange": "Cambia el color",
       "lastLight": "La última luz"
     }
@@ -66,7 +66,7 @@
       "ring": "Anillo",
       "heart": "Corazón"
     },
-    "air": "Estallido",
+    "air": "Cielo",
     "airOptions": {
       "on": "Con aire",
       "off": "Sin aire"
@@ -85,11 +85,11 @@
     },
     "groups": {
       "shell": "La carcasa",
-      "tint": "Dentro de la carcasa",
+      "tint": "Color de las estrellas",
       "moment": "Ir a un momento",
-      "air": "El estallido",
-      "packing": "Cómo se colocan las estrellas",
-      "angle": "Desde dónde miras"
+      "air": "El cielo",
+      "packing": "Elige un dibujo",
+      "angle": "Punto de vista"
     },
     "views": {
       "cut": {
@@ -113,7 +113,7 @@
     "clock": "Tiempo de vuelo",
     "height": "Altura",
     "speed": "Velocidad",
-    "width": "Anchura del estallido"
+    "width": "Anchura en el cielo"
   },
   "units": {
     "seconds": "{{value}} s",
@@ -129,9 +129,9 @@
     "pace": "{{value}} ms de tiempo real",
     "paceSeconds": "{{value}} s de tiempo real",
     "outcome": {
-      "early": "demasiado pronto, aún sube muy rápido",
+      "early": "demasiado pronto, en plena subida",
       "near": "a tiempo, cerca del punto más alto",
-      "late": "demasiado tarde, ya está cayendo"
+      "late": "demasiado tarde, en plena caída"
     },
     "starColour": {
       "first": "primer color",
@@ -144,33 +144,33 @@
       "size": "Carcasa",
       "sizeValue": "15 cm de diámetro",
       "stars": "Número de estrellas",
-      "starsValue": "unas 200 en esta",
+      "starsValue": "unas 200 en esta carcasa",
       "wall": "Grosor de la envoltura",
-      "wallValue": "3,5 mm en esta",
+      "wallValue": "3,5 mm en esta carcasa",
       "colours": "Con el color activado, cada estrella de la carcasa lleva el primer color que tendrá en el cielo, y así puedes ver cuál es cuál. Sin él, todas tienen el mismo tono neutro. En ninguno de los dos casos se ven como son de verdad antes de arder."
     },
     "launch": {
       "speed": "Velocidad",
       "height": "Altura de la carcasa",
-      "pace": "En un segundo de pantalla pasan"
+      "pace": "Un segundo en pantalla"
     },
     "fuse": {
-      "delay": "La mecha arde durante",
+      "delay": "Duración de la mecha",
       "short": "Mecha corta",
       "long": "Mecha larga",
       "height": "Altura del estallido",
-      "speed": "Velocidad de la carcasa al estallar",
-      "outcome": "La carcasa estalla",
+      "speed": "Velocidad al estallar",
+      "outcome": "Momento del estallido",
       "scale": "La carcasa que sube está dibujada abierta para que puedas ver la mecha. Las de verdad van cerradas. La subida la hemos calculado nosotros. Elegimos la velocidad de salida y luego ajustamos la resistencia del aire para que la carcasa suba unos 190 m, que es la altura que da una guía japonesa para este tamaño. De ahí salen los cinco segundos y medio."
     },
     "round": {
-      "width": "Anchura del estallido",
+      "width": "Anchura en el cielo",
       "starSpeed": "Velocidad actual",
-      "scale": "Aquí todo va a cámara lenta. La envoltura tarda en romperse cientos de veces más que en la realidad, y luego la bola se abre varias veces más despacio. La velocidad de las estrellas la hemos elegido nosotros. Está dentro de lo que se ha medido en estallidos reales y da una bola de unos 150 m de ancho, lo normal en una carcasa de este tamaño. El estallido sin aire es un experimento mental."
+      "scale": "Aquí todo va a cámara lenta. La envoltura tarda en romperse cientos de veces más que en la realidad, y luego la bola se abre varias veces más despacio. La velocidad de las estrellas la hemos elegido nosotros. Está dentro de lo que se ha medido en fuegos artificiales reales y da una bola de unos 150 m de ancho, lo normal en una carcasa de este tamaño. Lo de quitar el aire es solo un experimento mental."
     },
     "star": {
-      "left": "La estrella ahora",
-      "colour": "Su luz",
+      "left": "Estrella",
+      "colour": "Luz",
       "red": "Rojo",
       "redValue": "estroncio",
       "green": "Verde",
@@ -179,10 +179,10 @@
       "yellowValue": "sodio",
       "blue": "Azul",
       "blueValue": "cobre",
-      "scale": "La estrella cortada no está a la misma escala que el estallido: la hemos dibujado unas 5000 veces más grande. En una carcasa de este tamaño, una estrella real es más o menos como una canica. El estallido también va aquí a cámara lenta, y el punto donde acaba un color y empieza el siguiente lo hemos elegido nosotros."
+      "scale": "La estrella cortada no está a la misma escala que la bola de luz: la hemos dibujado unas 5000 veces más grande. En una carcasa de este tamaño, una estrella real es más o menos como una canica. La bola también se abre aquí a cámara lenta, y el punto donde acaba un color y empieza el siguiente lo hemos elegido nosotros."
     },
     "pattern": {
-      "scale": "La carcasa no está a la misma escala que su estallido: la hemos dibujado mil veces más grande. A su tamaño real ni la verías. El corazón tiene la cortesía de girarse hacia ti. Los de verdad nunca lo hacen a propósito. También hemos elegido nosotros cuántas estrellas llevan el corazón, el anillo y la bola de dentro."
+      "scale": "La carcasa no está a la misma escala que el dibujo del cielo: la hemos hecho mil veces más grande. A su tamaño real ni la verías. El corazón tiene la cortesía de girarse hacia ti. Los de verdad nunca lo hacen a propósito. También hemos elegido nosotros cuántas estrellas llevan el corazón, el anillo y la bola de dentro."
     }
   },
   "parts": {
@@ -230,7 +230,7 @@
       "p6": "Con la mecha adecuada, la carcasa está casi quieta cuando estalla, y de ella sale una bola de luz. ¿Por qué una bola, con la de formas que hay?"
     },
     "round": {
-      "title": "Por qué sale redonda",
+      "title": "Por qué los fuegos artificiales son redondos",
       "p1": "Estás justo al lado de la carcasa cuando el fuego de la mecha llega al centro. La luz asoma primero por la junta entre las dos mitades de la <strong>envoltura</strong>. Luego la envoltura salta en pedazos y las <strong>estrellas</strong> pasan volando a tu lado. Un momento después lo ves todo desde lejos. Cada estrella dibuja una <strong>estela</strong> brillante, y entre todas forman una bola.",
       "p2": "Para entenderlo, imagina a un montón de corredores que salen del mismo punto, cada uno en una dirección y todos igual de rápido. En todo momento forman un círculo que no deja de crecer. Las estrellas hacen lo mismo, pero también pueden volar hacia arriba y hacia abajo, y por eso forman una bola. Eso sí, solo funciona si están bien repartidas alrededor de la carga y si la envoltura cede por igual en todos los lados.",
       "p3": "Además, una bola se ve redonda desde cualquier sitio. Quien mira desde la otra orilla del lago ve lo mismo que tú.",
@@ -241,7 +241,7 @@
     "star": {
       "title": "Dos colores en una estrella",
       "p1": "Nadie les da la señal a las 200 estrellas. Cada una cambia de color por su cuenta, y si todas lo hacen a la vez es porque son iguales. Para entenderlo, hay que mirar dentro de una.",
-      "p2": "Aquí tienes una sola estrella, cortada por la mitad, junto al estallido del que forma parte. Las estrellas arden de fuera hacia dentro. La <strong>superficie que arde</strong> se va comiendo la capa exterior, que da el <strong>primer color</strong>. Debajo hay otra capa, que da el <strong>segundo color</strong>. Cuando el fuego llega a ella, la luz cambia. A lo mejor has probado alguna vez un caramelo que cambiaba de color mientras lo chupabas. Con una estrella pasa algo muy parecido.",
+      "p2": "Aquí tienes una sola estrella, cortada por la mitad, junto a la bola de luz de la que forma parte. Las estrellas arden de fuera hacia dentro. La <strong>superficie que arde</strong> se va comiendo la capa exterior, que da el <strong>primer color</strong>. Debajo hay otra capa, que da el <strong>segundo color</strong>. Cuando el fuego llega a ella, la luz cambia. A lo mejor has probado alguna vez un caramelo que cambiaba de color mientras lo chupabas. Con una estrella pasa algo muy parecido.",
       "p3": "Todas las estrellas de esta bola tienen el mismo tamaño y arden al mismo ritmo, así que llegan a la segunda capa a la vez. Algunos pirotécnicos japoneses ponen una capa oscura entre dos colores. La estrella parece apagarse y, un momento después, vuelve a encenderse con un color nuevo.",
       "p4": "¿Y de dónde sale el color? De un metal que lleva la estrella. Cada metal da una luz de un color distinto cuando la llama lo calienta lo suficiente.",
       "p5": "Hasta finales del siglo XIX, los fuegos artificiales de Japón solo daban un naranja rojizo y apagado. Los colores vivos llegaron después, y el azul sigue siendo el más difícil. La llama tiene que estar en su punto. Si le falta calor, el azul sale débil. Si le sobra, el azul queda desvaído. Además, el cielo nocturno tiene algo de azul, así que una estrella azul destaca menos. Cuando veas un azul intenso y limpio, piensa que a alguien le ha costado mucho trabajo.",
@@ -254,7 +254,7 @@
       "p3": "Ahora te toca a ti. Elige un dibujo y mira a la vez la carcasa y el cielo. La bola doble lleva dentro estrellas más pequeñas. El aire las frena más, y por eso se quedan más cerca del centro. El anillo también lleva una bola dentro, y juntos recuerdan un poco a Saturno. El corte atraviesa el anillo, así que en la carcasa solo verás una o dos de sus estrellas a cada lado.",
       "p4": "Vuelve al corazón y míralo de lado. Es plano, así que solo verás una línea. Nadie puede elegir hacia dónde mira una carcasa cuando estalla. Por eso los pirotécnicos suelen disparar varios corazones, con la esperanza de que al menos uno mire hacia ti.",
       "p5": "¿Con cuánta precisión hay que colocar las estrellas? Según un pirotécnico japonés, si una queda fuera de su sitio, aunque solo sea un milímetro, en el cielo ese fallo es varios miles de veces mayor.",
-      "p6": "La forma la pones tú al colocar las estrellas. El aspecto de cada luz, en cambio, depende de la propia estrella. Un estallido redondo sin estelas se llama peonía. Con estelas, como la bola de esta página, es un crisantemo. Y si las estrellas arden tanto rato que se van descolgando, es un sauce.",
+      "p6": "La forma la pones tú al colocar las estrellas. El aspecto de cada luz, en cambio, depende de la propia estrella. Una bola de luces sin estelas se llama peonía. Con estelas, como la bola de esta página, es un crisantemo. Y si las estrellas arden tanto rato que se van descolgando, es un sauce.",
       "p7": "La próxima vez que veas fuegos artificiales, elige una luz y síguela. Unos segundos antes era una bolita dentro de una bola de papel, y su sitio en esa bola decidió su sitio en el cielo."
     }
   }
