@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BEAT_IDS, MOMENT_IDS, PACKING_IDS, PHASE_IDS, PRESET_IDS } from '../ids';
 import { FUSE, TUBE_EXIT_AT } from './flight';
+import { starList } from './packing';
 import {
   BEATS,
   BURST_FROM,
@@ -99,5 +100,12 @@ describe('phases', () => {
     expect(flashAt(BURST_FROM)).toBe(0);
     expect(flashAt(FLASH.gone)).toBe(0);
     expect(FLASH.peak - FLASH.from).toBeGreaterThanOrEqual(0.4);
+  });
+
+  it('rests on the open burst before the first inner star changes colour', () => {
+    const timing = timingOf({ fuse: FUSE.default, packing: 'double' });
+    const age = burstAge(MOMENTS.ballOpen, timing) ?? Infinity;
+    const inner = starList('double').filter(({ layer }) => layer === 'inner');
+    expect(age).toBeLessThan(Math.min(...inner.map(({ changeAt }) => changeAt)));
   });
 });

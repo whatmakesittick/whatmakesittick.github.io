@@ -50,7 +50,7 @@ export const MOMENTS: Readonly<Record<MomentId, number>> = {
   climbing: CLIMB_FROM,
   caseBreaks: 18.6,
   starsLit: OPEN_FROM,
-  ballOpen: 25,
+  ballOpen: 24.5,
   colourChange: 27.3,
   lastLight: 34,
 };

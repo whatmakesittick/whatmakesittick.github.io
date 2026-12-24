@@ -75,7 +75,11 @@ describe('firework controls', () => {
     mount('fuse');
     const outcomes = [2, 3, 5.5, 8, 9].map((seconds) => {
       slide('fuse', seconds);
-      expect(store.getState()).toMatchObject({ fuse: seconds, phase: 25, playing: false });
+      expect(store.getState()).toMatchObject({
+        fuse: seconds,
+        phase: MOMENTS.ballOpen,
+        playing: false,
+      });
       return [readout('fuseHeight'), readout('fuseSpeed'), readout('fuseOutcome')];
     });
     expect(outcomes).toEqual([
@@ -86,7 +90,7 @@ describe('firework controls', () => {
       ['136 m', '110 km/h, going down', t('units.outcome.late')],
     ]);
     expect(document.querySelector('output')?.textContent).toBe('9.0 s');
-    expect(gauge('height')).toBe('133 m');
+    expect(gauge('height')).toBe('134 m');
   });
 
   it('burns the star down through its two colours', () => {
