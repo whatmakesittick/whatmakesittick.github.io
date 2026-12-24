@@ -27,6 +27,7 @@ const DOCK = '[data-dock]';
 const GAUGE = '[data-gauge]';
 const DOCK_PARTS =
   '[data-dock] :is(button, input, select, label:not(.visually-hidden), .field-value-number, .segmented)';
+const MASTHEAD_ROW = '.masthead-row';
 const DOCK_MORE = '[data-dock] [data-control="more"]';
 
 function isUntranslated(value: string | undefined, key: string): boolean {
@@ -185,6 +186,33 @@ export function gaugeProblems(page: Page): Promise<string[]> {
     return shown
       .filter((child) => child.scrollWidth > child.clientWidth + 1)
       .map((child) => `${child.className} is wider than the gauge`);
+  });
+}
+
+export function mastheadProblems(page: Page): Promise<string[]> {
+  return page.$eval(MASTHEAD_ROW, (row) => {
+    const rowBox = row.getBoundingClientRect();
+    const controls = [...row.querySelectorAll('.masthead-actions > *')];
+    const boxes = controls.map((control) => control.getBoundingClientRect());
+    const labels = [...row.querySelectorAll('.masthead-link-label')];
+    const shownLabels = labels.filter((label) => label.checkVisibility());
+    const checks: [boolean, string][] = [
+      [boxes.some(({ top }) => Math.abs(top - boxes[0].top) > 1), 'the controls wrap'],
+      [boxes.some(({ right }) => right > rowBox.right + 1), 'a control sticks out of the row'],
+      [
+        shownLabels.length > 0 && shownLabels.length < labels.length,
+        'only one of the links shows its label',
+      ],
+    ];
+    return checks.filter(([failed]) => failed).map(([, problem]) => problem);
+  });
+}
+
+export function isEyebrowBesideControls(page: Page): Promise<boolean> {
+  return page.$eval(MASTHEAD_ROW, (row) => {
+    const eyebrow = row.querySelector('.eyebrow')?.getBoundingClientRect();
+    const actions = row.querySelector('.masthead-actions')?.getBoundingClientRect();
+    return Boolean(eyebrow && actions && eyebrow.right <= actions.left);
   });
 }
 

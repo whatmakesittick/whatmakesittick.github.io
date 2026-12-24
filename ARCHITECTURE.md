@@ -758,7 +758,7 @@ escaping and nesting both share.
 `vite/structuredData.ts` writes the JSON-LD, a `@graph` on every page that starts with
 the same `WebSite` node, whose `@id` is `https://whatmakesittick.github.io/#website`; every
 page points at it with `isPartOf`. Its `sameAs` is the YouTube channel, `YOUTUBE_URL` in
-`vite/site.ts`, which the shared footer links too. An explainer page is a `WebPage` and
+`vite/site.ts`, which the header and the shared footer link too. An explainer page is a `WebPage` and
 `TechArticle` with its translated title and description, its own URL, `inLanguage`,
 the author, `datePublished` and `dateModified`, and as `image` the social image
 (1200 × 630) and the cover (932 × 699). A `BreadcrumbList` leads from the catalogue in the
@@ -838,6 +838,13 @@ page in the page's language, and at runtime `mountSiteLinks` from
 `src/core/i18n/paths.ts`, which adds the base path and keeps a `?lang=` query, so an
 English page translated by the query opens the English catalogue or about page in
 the same language.
+
+The header controls (`src/core/partials/header-actions.html`) are the theme toggle, the
+language select and the GitHub and YouTube links, on one line from 320 px up at the normal
+text size. `.masthead-row` is a size container: the two links show their labels together when it is at least 38rem wide, enough
+for the eyebrow beside all four controls, and only their icons below that. The width of the row
+decides, not that of the window, since the column of an explainer is narrower on a desktop
+than on a tablet. `e2e/masthead.spec.ts` checks the row from 320 to 1440 px.
 
 Explainers also link to each other. After the chapters, every explainer page ends
 with "More explainers" (`page.moreExplainers`): three other explainers as small

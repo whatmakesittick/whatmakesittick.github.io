@@ -90,7 +90,8 @@ const template = [
 ].join('\n');
 
 const partials = {
-  'header-actions': '<select data-language-select>{{languageOptions}}</select>',
+  'header-actions':
+    '<select data-language-select>{{languageOptions}}</select><a class="channel" href="{{youtubeUrl}}">YouTube</a>',
   footer:
     '<footer>{{licenseUrl}}<a class="feed" href="{{feedUrl}}">Feed</a><a class="youtube" href="{{youtubeUrl}}">YouTube</a><ul>{{languageLinks}}</ul></footer>',
 };
@@ -224,10 +225,10 @@ describe('renderPage', () => {
     expect(html).toContain('<footer>https://github.com/whatmakesittick/');
   });
 
-  it('links the YouTube channel from the footer', () => {
-    expect(html).toContain(
-      '<a class="youtube" href="https://www.youtube.com/channel/UCw0mqT2_sOmD1HWM4qbrapA">',
-    );
+  it('links the YouTube channel from the header and the footer', () => {
+    const channel = 'https://www.youtube.com/channel/UCw0mqT2_sOmD1HWM4qbrapA';
+    expect(html).toContain(`<a class="channel" href="${channel}">`);
+    expect(html).toContain(`<a class="youtube" href="${channel}">`);
   });
 
   it('links back to the catalogue in the language of the page', () => {
