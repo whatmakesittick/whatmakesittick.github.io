@@ -23,7 +23,7 @@ built into a page at `/<slug>/`.
 | `src/core/embed/`         | The embed API: one explainer mounted into another page, see "Embed"             |
 | `e2e/`                    | Browser smoke test run by Playwright against the production build               |
 | `mcp/`                    | The MCP app: server and chat widget built on the embeds, see `mcp/README.md`    |
-| `public/`                 | Site-wide static files: favicon, icons, web manifest, catalogue link preview    |
+| `public/`                 | Site-wide static files: favicon, icons, web manifest, link preview, hero loop   |
 | `scripts/`                | `social-images.sh` renders the icons, `favicon.ico` and `scripts/cards/*.html`  |
 | `.github/workflows/`      | `ci.yml` on pull requests, `deploy.yml` on `main`, `smoke.yml` by hand          |
 
@@ -77,7 +77,7 @@ explainers/engine/
 
 The slug must match the folder and must not clash with a root folder
 (`assets`, `src`, `public` and the like) or with a name published from the root
-`public/` (`icons`, `social`). `tags` lists at least one tag, none twice, each
+`public/` (`hero`, `icons`, `social`). `tags` lists at least one tag, none twice, each
 from `TAGS` in `src/core/manifest.ts`: mechanics, engines, vehicles, aircraft, flight, physics,
 weather, home, tools, weapons, optics, energy, earth, biology, chemistry, space, computing and sound. Every tag has a label under
 `catalogue.tags.<id>` in all eight core locales, which a test enforces, so a new
@@ -672,7 +672,8 @@ build and the runtime. A page is rendered in two steps:
    choice. The theme toggle in the header (`mountThemeToggle` in `src/core/ui/themeToggle.ts`,
    on every page with the header) stores the other scheme and reloads the page: the scheme is
    fixed for a page's lifetime, since the explainers read their three.js colours from `THEME`
-   once, when their modules load.
+   once, when their modules load. The catalogue has no scene, so it passes `IN_PLACE` and
+   switches without a reload.
 2. `vite/translateHtml.ts` parses the result with `node-html-parser` and translates
    every `data-i18n` (as text), `data-i18n-html` (as markup) and `data-i18n-attr`
    element, in that order, the way `translateDom` does at runtime. A `data-i18n` element
@@ -756,7 +757,8 @@ escaping and nesting both share.
 
 `vite/structuredData.ts` writes the JSON-LD, a `@graph` on every page that starts with
 the same `WebSite` node, whose `@id` is `https://whatmakesittick.github.io/#website`; every
-page points at it with `isPartOf`. An explainer page is a `WebPage` and
+page points at it with `isPartOf`. Its `sameAs` is the YouTube channel, `YOUTUBE_URL` in
+`vite/site.ts`, which the header and the shared footer link too. An explainer page is a `WebPage` and
 `TechArticle` with its translated title and description, its own URL, `inLanguage`,
 the author, `datePublished` and `dateModified`, and as `image` the social image
 (1200 × 630) and the cover (932 × 699). A `BreadcrumbList` leads from the catalogue in the
@@ -837,6 +839,13 @@ page in the page's language, and at runtime `mountSiteLinks` from
 English page translated by the query opens the English catalogue or about page in
 the same language.
 
+The header controls (`src/core/partials/header-actions.html`) are the theme toggle, the
+language select and the GitHub and YouTube links, on one line from 320 px up at the normal
+text size. `.masthead-row` is a size container: the two links show their labels together when it is at least 38rem wide, enough
+for the eyebrow beside all four controls, and only their icons below that. The width of the row
+decides, not that of the window, since the column of an explainer is narrower on a desktop
+than on a tablet. `e2e/masthead.spec.ts` checks the row from 320 to 1440 px.
+
 Explainers also link to each other. After the chapters, every explainer page ends
 with "More explainers" (`page.moreExplainers`): three other explainers as small
 cards with the cover and the title in the page's language, each linked like a
@@ -846,6 +855,16 @@ by how many tags they share with the page, the newest first among equals. The
 build fills the list into the `{{moreExplainers}}` hook of `src/core/page.html`
 with the cover and link helpers of `src/site/catalogueMarkup.ts`; the runtime
 leaves it alone.
+
+### Hero loop
+
+The catalogue masthead shows a silent loop of a turbofan that comes apart. It is decoration:
+hidden from assistive technology and without a link.
+
+- The files are in `public/hero/`, one set per scheme: the video, a poster (its first frame) and a still (the engine apart). Each render has the `--page` colour of its scheme as its ground and a keyframe every 10 frames; keep both in a new render.
+- `index.html` holds one `<picture>` per scheme and `src/site/hero.css` hides the one not in use. The loop stands beside the text from 760px, out of the flow, so the text alone sets the height of the masthead.
+- `src/site/heroLoop.ts` adds the video over the poster once the page is idle, pauses it out of view and swaps it when `data-theme` changes. With reduced motion, data saver or a 2G connection there is the still and no video.
+- `src/site/scrub.ts` lets a mouse drive the video: the pointer's horizontal position sets the time.
 
 ## Translations
 

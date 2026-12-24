@@ -90,9 +90,10 @@ const template = [
 ].join('\n');
 
 const partials = {
-  'header-actions': '<select data-language-select>{{languageOptions}}</select>',
+  'header-actions':
+    '<select data-language-select>{{languageOptions}}</select><a class="channel" href="{{youtubeUrl}}">YouTube</a>',
   footer:
-    '<footer>{{licenseUrl}}<a class="feed" href="{{feedUrl}}">Feed</a><ul>{{languageLinks}}</ul></footer>',
+    '<footer>{{licenseUrl}}<a class="feed" href="{{feedUrl}}">Feed</a><a class="youtube" href="{{youtubeUrl}}">YouTube</a><ul>{{languageLinks}}</ul></footer>',
 };
 
 const english: Record<string, string> = {
@@ -140,6 +141,7 @@ const WEBSITE = {
   '@type': 'WebSite',
   '@id': 'https://whatmakesittick.github.io/#website',
   url: 'https://whatmakesittick.github.io/',
+  sameAs: ['https://www.youtube.com/channel/UCw0mqT2_sOmD1HWM4qbrapA'],
 };
 
 function hreflangs(html: string): string[] {
@@ -221,6 +223,12 @@ describe('renderPage', () => {
   it('links the source folder and fills the shared partials', () => {
     expect(html).toContain('/tree/main/explainers/thing">What makes it tick</a>');
     expect(html).toContain('<footer>https://github.com/whatmakesittick/');
+  });
+
+  it('links the YouTube channel from the header and the footer', () => {
+    const channel = 'https://www.youtube.com/channel/UCw0mqT2_sOmD1HWM4qbrapA';
+    expect(html).toContain(`<a class="channel" href="${channel}">`);
+    expect(html).toContain(`<a class="youtube" href="${channel}">`);
   });
 
   it('links back to the catalogue in the language of the page', () => {

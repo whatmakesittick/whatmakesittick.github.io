@@ -1,5 +1,6 @@
 import { t } from '../i18n';
 import { formatAttributeKeys } from '../i18n/markup';
+import { pinScheme } from '../pinScheme';
 import { otherScheme, storeScheme } from '../scheme';
 import type { Scheme } from '../scheme';
 import { activeScheme } from '../theme';
@@ -7,7 +8,7 @@ import { queryAll } from './dom';
 
 export interface ThemeToggleEnvironment {
   storage(): { setItem(key: string, value: string): void };
-  reload(): void;
+  apply(scheme: Scheme): void;
 }
 
 const TOGGLE_SELECTOR = '[data-theme-toggle]';
@@ -17,9 +18,16 @@ const SWITCH_KEYS: Readonly<Record<Scheme, string>> = {
   dark: 'header.themeDark',
 };
 
-const BROWSER: ThemeToggleEnvironment = {
-  storage: () => window.localStorage,
-  reload: () => window.location.reload(),
+const storage = () => window.localStorage;
+
+const RELOAD: ThemeToggleEnvironment = {
+  storage,
+  apply: () => window.location.reload(),
+};
+
+export const IN_PLACE: ThemeToggleEnvironment = {
+  storage,
+  apply: (scheme) => pinScheme(document, scheme),
 };
 
 function label(button: HTMLButtonElement, key: string): void {
@@ -31,13 +39,19 @@ function label(button: HTMLButtonElement, key: string): void {
 
 export function mountThemeToggle(
   root: Document,
-  environment: ThemeToggleEnvironment = BROWSER,
+  environment: ThemeToggleEnvironment = RELOAD,
 ): void {
-  const next = otherScheme(activeScheme());
-  queryAll<HTMLButtonElement>(root, TOGGLE_SELECTOR).forEach((button) => {
-    label(button, SWITCH_KEYS[next]);
-    button.addEventListener('click', () => {
-      if (storeScheme(environment.storage, next)) environment.reload();
-    });
-  });
+  const buttons = queryAll<HTMLButtonElement>(root, TOGGLE_SELECTOR);
+  const offerNext = () => {
+    const key = SWITCH_KEYS[otherScheme(activeScheme())];
+    buttons.forEach((button) => label(button, key));
+  };
+  const switchScheme = () => {
+    const next = otherScheme(activeScheme());
+    if (!storeScheme(environment.storage, next)) return;
+    environment.apply(next);
+    offerNext();
+  };
+  buttons.forEach((button) => button.addEventListener('click', switchScheme));
+  offerNext();
 }

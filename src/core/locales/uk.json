@@ -44,6 +44,8 @@
   "footer": {
     "catalogue": "Усі пояснення",
     "about": "Про сайт",
+    "youtube": "YouTube",
+    "youtubeLabel": "Канал на YouTube",
     "source": "Вихідний код",
     "license": "Ліцензія MIT",
     "builtWith": "Зроблено на Three.js",
