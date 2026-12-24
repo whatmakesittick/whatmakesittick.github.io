@@ -28,6 +28,7 @@ const CLEARANCE_SHARE = 0.05;
 
 const LEVEL: Direction = [0, 0, 1];
 const UP_AT_THE_PAIR: Direction = [0, -0.3, 1];
+const STRAIGHT_BELOW_THE_BURST: Direction = [0.17, -0.24, 1];
 
 const TALL: Shots = {
   bench: { region: 'stand', direction: [0.42, 0.16, 0.89], margin: 1 },
@@ -40,7 +41,9 @@ const TALL: Shots = {
   starPair: { region: 'starFrame', direction: UP_AT_THE_PAIR, margin: 1 },
 };
 
-export const SHOTS: Readonly<Record<AreaShape, Shots>> = { tall: TALL, wide: TALL };
+const WIDE: Shots = { ...TALL, pair: { ...TALL.pair, direction: STRAIGHT_BELOW_THE_BURST } };
+
+export const SHOTS: Readonly<Record<AreaShape, Shots>> = { tall: TALL, wide: WIDE };
 
 const SKY_LIMITS: CameraDistance = { min: 120, max: 1300 };
 

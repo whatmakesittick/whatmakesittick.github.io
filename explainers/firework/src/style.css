@@ -21,4 +21,9 @@
   .gauge .readout dd {
     white-space: normal;
   }
+
+  .gauge .meter {
+    flex: 1 1 24px;
+    max-width: 64px;
+  }
 }

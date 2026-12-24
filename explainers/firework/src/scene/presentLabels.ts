@@ -1,6 +1,6 @@
 import type { LabelPolicy } from '@core/scene/presetBinder';
 import { PART_IDS } from '../ids';
-import type { AssemblyState, CameraView, PartId } from '../ids';
+import type { AreaShape, AssemblyState, CameraView, PartId } from '../ids';
 import { CLIMB_FROM } from '../model/phases';
 
 type Shows = (view: CameraView, state: AssemblyState) => boolean;
@@ -55,14 +55,23 @@ const IN_PICTURE: Readonly<Record<PartId, Shows>> = {
     state.reading.burst.radiusShare > 0,
 };
 
-export function partsInPicture(view: CameraView, state: AssemblyState): readonly PartId[] {
-  return PART_IDS.filter((id) => IN_PICTURE[id](view, state));
-}
-
-export interface ShownPicture {
+export interface Picture {
   view: CameraView;
   state: AssemblyState;
+  shape: AreaShape;
+}
+
+export interface ShownPicture extends Picture {
   closed: number;
+}
+
+function hasRoom(id: PartId, { view, shape }: Picture): boolean {
+  return id !== 'casing' || view !== 'pair' || shape === 'tall';
+}
+
+export function partsInPicture(picture: Picture): readonly PartId[] {
+  const { view, state } = picture;
+  return PART_IDS.filter((id) => IN_PICTURE[id](view, state) && hasRoom(id, picture));
 }
 
 function only(ids: ReadonlySet<string>, present: readonly string[]): ReadonlySet<string> {
@@ -87,7 +96,7 @@ export class PresentLabels implements LabelPolicy {
 
   refresh(shown: ShownPicture | null): void {
     const open = shown !== null && shown.closed <= CURTAIN_CLOSES_LABELS;
-    const present = open ? partsInPicture(shown.view, shown.state) : [];
+    const present = open ? partsInPicture(shown) : [];
     if (present.join() === this.present.join()) return;
     this.present = present;
     this.apply();

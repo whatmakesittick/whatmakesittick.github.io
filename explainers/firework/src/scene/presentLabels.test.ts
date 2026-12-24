@@ -1,23 +1,28 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { AssemblyState, CameraView, PresetId } from '../ids';
+import type { PresetId } from '../ids';
 import { PRESETS, createAssemblyState, createFireworkStore, viewOf } from '../state';
 import type { FireworkStoreState } from '../state';
 import { PresentLabels, partsInPicture } from './presentLabels';
+import type { Picture } from './presentLabels';
 
 function stateAt(
   preset: PresetId,
   phase: number,
   changes: Partial<FireworkStoreState> = {},
-): { view: CameraView; state: AssemblyState } {
+): Picture {
   const store = createFireworkStore();
   store.getState().applyPreset(preset);
   store.setState({ phase, ...changes });
-  return { view: viewOf(store.getState()), state: createAssemblyState(store.getState()) };
+  const state = store.getState();
+  return { view: viewOf(state), state: createAssemblyState(state), shape: 'tall' };
+}
+
+function wanted(preset: PresetId, picture: Picture) {
+  return partsInPicture(picture).filter((id) => PRESETS[preset].labels.includes(id));
 }
 
 function labelled(preset: PresetId, phase: number, changes?: Partial<FireworkStoreState>) {
-  const { view, state } = stateAt(preset, phase, changes);
-  return partsInPicture(view, state).filter((id) => PRESETS[preset].labels.includes(id));
+  return wanted(preset, stateAt(preset, phase, changes));
 }
 
 describe('firework labels', () => {
@@ -27,6 +32,16 @@ describe('firework labels', () => {
     expect(labelled('pattern', 25)).toEqual(['casing', 'stars', 'burstCharge', 'sheet']);
     expect(labelled('pattern', 25, { packing: 'ring' })).not.toContain('sheet');
     expect(labelled('fuse', 15.5)).toEqual(['stars', 'innerStars', 'burstCharge', 'fuse', 'ember']);
+  });
+
+  it('leaves the case unnamed beside the burst, where its label would cover the heart', () => {
+    const picture = stateAt('pattern', 25);
+    expect(wanted('pattern', { ...picture, shape: 'wide' })).toEqual([
+      'stars',
+      'burstCharge',
+      'sheet',
+    ]);
+    expect(wanted('box', { ...stateAt('box', 3), shape: 'wide' })).toContain('casing');
   });
 
   it('swaps the lift charge for the gas', () => {
@@ -54,9 +69,9 @@ describe('firework labels', () => {
   it('shows no label behind the curtain', () => {
     const policy = { setWanted: vi.fn() };
     const labels = new PresentLabels(policy);
-    const wanted = new Set<string>(PRESETS.box.labels);
+    const named = new Set<string>(PRESETS.box.labels);
     const shown = () => [...(policy.setWanted.mock.lastCall?.[0] ?? [])];
-    labels.setWanted(wanted, wanted);
+    labels.setWanted(named, named);
     labels.refresh({ ...stateAt('box', 3), closed: 0 });
     expect(shown()).toContain('casing');
     labels.refresh({ ...stateAt('box', 3), closed: 0.4 });

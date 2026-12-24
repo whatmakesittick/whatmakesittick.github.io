@@ -1,5 +1,6 @@
 import { PerspectiveCamera, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
+import { toRadians } from '@core/math';
 import { regionFromSpec } from '@core/scene/regions';
 import type { FramingSlopes } from '@core/scene/lens';
 import { AREA_SHAPE_IDS, CAMERA_VIEW_IDS } from '../ids';
@@ -78,6 +79,11 @@ describe.each(AREA_SHAPE_IDS)('firework camera views in a %s area', (shape) => {
     const { fits, position } = framed(view, shape, FUSE.default);
     expect(position.y).toBeGreaterThan(0);
     expect(burstPlaces(FUSE.default).filter((point) => !fits(point))).toEqual([]);
+  });
+
+  it('sees the flat heart as a line from the side', () => {
+    const { position } = framed('pair', shape, FUSE.default);
+    expect(Math.abs(position.x / position.z)).toBeLessThan(Math.tan(toRadians(2)));
   });
 
   it('looks up at the burst of every fuse from above the water', () => {

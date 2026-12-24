@@ -109,8 +109,9 @@ export class FireworkController {
   }
 
   get shown(): ShownPicture | null {
-    const { state, viewSwitch } = this;
-    return state && viewSwitch && { state, view: viewSwitch.view, closed: viewSwitch.closed };
+    const { state, viewSwitch, shape } = this;
+    if (!state || !viewSwitch) return null;
+    return { state, shape, view: viewSwitch.view, closed: viewSwitch.closed };
   }
 
   dispose(): void {
