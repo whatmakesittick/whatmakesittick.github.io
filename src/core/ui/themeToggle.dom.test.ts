@@ -1,18 +1,23 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { initI18n } from '../i18n';
-import { SCHEME_STORAGE_KEY } from '../scheme';
-import { mountThemeToggle } from './themeToggle';
+import { SCHEME_STORAGE_KEY, THEME_COLOR } from '../scheme';
+import { IN_PLACE, mountThemeToggle } from './themeToggle';
+import type { ThemeToggleEnvironment } from './themeToggle';
 
 const TOGGLE = '<button type="button" data-theme-toggle></button>';
 
-function mount(theme: 'dark' | 'light', storage: Storage = localStorage) {
+function mountIn(theme: 'dark' | 'light', environment: ThemeToggleEnvironment): HTMLButtonElement {
   document.documentElement.dataset.theme = theme;
   document.body.innerHTML = TOGGLE;
-  const reload = vi.fn();
-  mountThemeToggle(document, { storage: () => storage, reload });
+  mountThemeToggle(document, environment);
   const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
   if (!button) throw new Error('no toggle');
-  return { button, reload };
+  return button;
+}
+
+function mount(theme: 'dark' | 'light', storage: Storage = localStorage) {
+  const apply = vi.fn();
+  return { button: mountIn(theme, { storage: () => storage, apply }), apply };
 }
 
 describe('theme toggle', () => {
@@ -25,32 +30,47 @@ describe('theme toggle', () => {
     delete document.documentElement.dataset.theme;
   });
 
-  it('offers the light theme on a dark page and stores it before reloading', () => {
-    const { button, reload } = mount('dark');
+  it('offers the light theme on a dark page and stores it before applying it', () => {
+    const { button, apply } = mount('dark');
     expect(button.getAttribute('aria-label')).toBe('Switch to the light theme');
     expect(button.title).toBe('Switch to the light theme');
     button.click();
     expect(localStorage.getItem(SCHEME_STORAGE_KEY)).toBe('light');
-    expect(reload).toHaveBeenCalledOnce();
+    expect(apply).toHaveBeenCalledExactlyOnceWith('light');
   });
 
   it('offers the dark theme on a light page and keeps the label translatable', () => {
-    const { button, reload } = mount('light');
+    const { button, apply } = mount('light');
     expect(button.getAttribute('aria-label')).toBe('Switch to the dark theme');
     expect(button.dataset.i18nAttr).toBe('aria-label:header.themeDark;title:header.themeDark');
     button.click();
     expect(localStorage.getItem(SCHEME_STORAGE_KEY)).toBe('dark');
-    expect(reload).toHaveBeenCalledOnce();
+    expect(apply).toHaveBeenCalledExactlyOnceWith('dark');
   });
 
-  it('does not reload when the choice cannot be stored', () => {
+  it('applies nothing when the choice cannot be stored', () => {
     const blocked = {
       setItem: () => {
         throw new Error('blocked');
       },
     } as unknown as Storage;
-    const { button, reload } = mount('dark', blocked);
+    const { button, apply } = mount('dark', blocked);
     button.click();
-    expect(reload).not.toHaveBeenCalled();
+    expect(apply).not.toHaveBeenCalled();
+  });
+
+  it('switches back and forth in place, with the theme colour of the browser', () => {
+    document.head.innerHTML = '<meta name="theme-color" content="">';
+    const themeColor = document.head.querySelector('meta');
+    const button = mountIn('dark', IN_PLACE);
+    button.click();
+    expect(document.documentElement.dataset.theme).toBe('light');
+    expect(themeColor?.content).toBe(THEME_COLOR.light);
+    expect(button.title).toBe('Switch to the dark theme');
+    button.click();
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(themeColor?.content).toBe(THEME_COLOR.dark);
+    expect(button.title).toBe('Switch to the light theme');
+    expect(localStorage.getItem(SCHEME_STORAGE_KEY)).toBe('dark');
   });
 });
