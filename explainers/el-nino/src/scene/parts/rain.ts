@@ -1,6 +1,8 @@
 import { Color, Mesh, PlaneGeometry, Vector4 } from 'three';
 import { seededRandom } from '@core/random';
 import type { Random } from '@core/random';
+import { glslFloat } from '@core/scene/shaderPatch';
+import { BAY } from '../../model/layout';
 import { rainAt } from '../../model/water';
 import { xToLon } from '../../model/scale';
 import { AIR } from '../../theme';
@@ -33,6 +35,7 @@ void main() {
   float strength = uStrengths[home];
   bool streak = aKind.y > .5;
   vec3 at = vec3(rain.x + aDrop.x * rain.w, 0., rain.z + aDrop.y * rain.w * .7);
+  at.z = min(at.z, (at.x < ${glslFloat(BAY.west, 1)} ? 0. : ${glslFloat(BAY.south, 1)}) - .08);
   float ground = surfaceY(clamp(at.x, -12.2, 12.3), at.z);
   float top = rain.y + (streak ? .16 : .55);
   vec3 right = normalize(vec3(viewMatrix[0][0], 0., viewMatrix[2][0]));

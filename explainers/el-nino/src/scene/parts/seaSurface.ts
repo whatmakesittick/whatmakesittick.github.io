@@ -78,7 +78,7 @@ void main() {
   float close = smoothstep(44., 12., distance(cameraPosition, vWorld));
   float crest = broad.z * .18 + fine.z * .34 + (tiny.z * .42 + sparks.z * .4) * mix(.35, 1., close);
   float body = smoothstep(-.75, .8, crest + (sun - .6) * 1.1);
-  vec3 colour = water * mix(vec3(.5, .56, .64), vec3(1.02), body) * (1. - .6 * shade);
+  vec3 colour = water * mix(vec3(.56, .62, .7), vec3(1.14), body) * (1. - .6 * shade);
   colour += water * water * smoothstep(.1, .9, crest) * .3 * (1. - .7 * shade);
   colour += mix(water, vec3(.45, .95, .92), .6) * clamp(abs(vCarried.y) / 26., 0., 1.) * .16 * uRelief;
 

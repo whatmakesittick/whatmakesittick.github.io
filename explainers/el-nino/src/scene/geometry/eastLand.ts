@@ -127,11 +127,11 @@ function rangeKm(inland: number, lat: number, x: number, z: number): number {
   const at = lerp(first.at, narrows.at, thin);
   const front = ridge(inland - at, lerp(first.half, narrows.half, thin));
   const back = ridge(inland - second.at, second.half) * second.share * (1 - thin);
-  const rough = ridges(x * 2.3, z * 1.25, 5);
-  const fine = hills(x * 6.5, z * 4.2, 3);
+  const rough = 0.72 * ridges(x * 1.9, z * 1.1, 3) + 0.28 * hills(x * 4.4, z * 3.1, 3);
+  const fine = ridges(x * 5.2, z * 4.4, 3);
   const crest = clampedCurve(CREST_KM, lat) / ANDES.peakKm;
   const shape = Math.max(front, back) * 0.86 + Math.min(front, back) * 0.3;
-  return ANDES.peakKm * crest * shape * (0.5 + 0.66 * rough + 0.16 * (fine - 0.5));
+  return ANDES.peakKm * crest * shape * (0.46 + 0.72 * rough + 0.2 * (fine - 0.4));
 }
 
 export function inlandAt(x: number, z: number): number {

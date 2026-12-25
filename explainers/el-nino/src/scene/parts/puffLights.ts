@@ -22,7 +22,7 @@ type Direction = readonly [x: number, y: number, z: number];
 const TYPICAL = { foot: 1.5, height: 4.4 } as const;
 const SHADES = { sun: 1, sky: 0.62, spread: 0.7 } as const;
 const THIN_LETS_THROUGH = 0.75;
-const FAIR_LIGHT = { share: 0.7, sun: 1, sky: 1.5 } as const;
+const FAIR_LIGHT = { share: 0.7, sun: 1, sky: 2.1 } as const;
 const UP: Direction = [0, 1, 0];
 
 function ballOf({ at, size, thin }: Puff): Ball {
