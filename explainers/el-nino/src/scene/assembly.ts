@@ -3,7 +3,7 @@ import type { MaterialLibrary } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
 import type { SceneTextures } from '@core/scene/textures';
 import type { AreaShape, AssemblyState, PartId, RegionId } from '../ids';
-import { composePlaceholder } from './placeholderAssembly';
+import { composeElNino } from './elNinoAssembly';
 
 export type Compile = (object: Object3D) => void;
 
@@ -28,5 +28,5 @@ export function createAssembly(
   resources: AssemblyResources,
   state: AssemblyState,
 ): Steps<Assembly> {
-  return composePlaceholder(resources, state);
+  return composeElNino(resources, state);
 }

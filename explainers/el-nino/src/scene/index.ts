@@ -1,24 +1,18 @@
-import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { yieldToMain } from '@core/scene/pacing';
 import { createLabelVisibility } from '@core/scene/presetBinder';
-import type { SceneOptions, SceneShell } from '@core/scene/shell';
+import type { SceneShell } from '@core/scene/shell';
 import { LABEL_PRIORITY } from '../ids';
 import type { ElNinoStore } from '../state';
-import { SEA } from '../theme';
 import { bindStore } from './bindings';
 import { ElNinoController } from './controller';
+import { elNinoLight } from './lighting';
 import { PresentLabels } from './presentLabels';
 
-export const SCENE_OPTIONS: SceneOptions = {
-  background: SEA.room,
-  stage: false,
-  gaugeSide: 'top',
-  camera: { fov: 34, near: 0.1, far: 600, maxPolarAngle: Math.PI / 2 },
-  highlight: { dim: { saturation: 0.35, brightness: 0.42 }, undimmed: [UNDIMMED_GROUP] },
-};
+export { SCENE_OPTIONS } from './sceneOptions';
 
 export async function mountElNinoScene(shell: SceneShell, store: ElNinoStore): Promise<() => void> {
   const elNino = new ElNinoController(shell);
+  const restoreLight = elNinoLight(shell.lighting, shell.scene);
   const labelVisibility = createLabelVisibility(shell, LABEL_PRIORITY);
   const presentLabels = new PresentLabels(labelVisibility);
   const refreshLabels = () => presentLabels.refresh(store.getState(), elNino.small);
@@ -30,6 +24,7 @@ export async function mountElNinoScene(shell: SceneShell, store: ElNinoStore): P
   const release = () => {
     removeFrame();
     labelVisibility.dispose();
+    restoreLight();
     elNino.dispose();
   };
   try {
