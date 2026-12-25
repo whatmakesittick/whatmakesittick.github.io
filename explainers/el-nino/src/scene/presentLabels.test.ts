@@ -47,8 +47,19 @@ describe('el nino labels', () => {
     );
   });
 
+  it('names Piura in its own view, in place of South America', () => {
+    [true, false].forEach((small) => {
+      const labels = labelsOf(source('storms', 'piura'), small);
+      const usual = labelsOf(source('storms'), small);
+      expect(labels).toContain('piura');
+      expect(labels).toEqual(usual.map((part) => (part === 'southAmerica' ? 'piura' : part)));
+      expect(labelsOf(source('storms', 'piura', REAL), small)).not.toContain('piura');
+    });
+    PRESET_IDS.forEach((preset) => expect(PRESETS[preset].labels).not.toContain('piura'));
+  });
+
   it('names Indonesia on a phone that looks at it', () => {
-    PLACE_IDS.forEach((place) =>
+    PLACE_IDS.filter((place) => place !== 'piura').forEach((place) =>
       expect(labelsOf(source('storms', place), true)).toEqual(
         place === 'indonesia' ? ['indonesia', 'warmLayer'] : PRESETS.storms.smallLabels,
       ),

@@ -8,6 +8,16 @@ const SMALL_AREA_PX = 400;
 const REAL_PROPORTIONS_LABELS: readonly PartId[] = ['wholeOcean', 'indonesia', 'southAmerica'];
 const SMALL_WEST_LABELS: readonly PartId[] = ['indonesia', 'warmLayer'];
 
+function namePiura(labels: readonly PartId[]): readonly PartId[] {
+  return labels.map((part) => (part === 'southAmerica' ? 'piura' : part));
+}
+
+const { storms } = PRESETS;
+const PIURA_LABELS = {
+  labels: namePiura(storms.labels),
+  smallLabels: namePiura(storms.smallLabels),
+};
+
 export function isSmall({ width, height, safe }: ViewportSize): boolean {
   const across = width - safe.left - safe.right;
   const down = height - safe.top - safe.bottom;
@@ -15,7 +25,7 @@ export function isSmall({ width, height, safe }: ViewportSize): boolean {
 }
 
 export function labelsOf(source: ViewSource, small: boolean): readonly PartId[] {
-  const { labels, smallLabels } = PRESETS[source.preset];
+  const { labels, smallLabels } = source.place === 'piura' ? PIURA_LABELS : PRESETS[source.preset];
   const view = viewOf(source);
   if (view === 'sheet') return REAL_PROPORTIONS_LABELS;
   if (!small) return labels;
