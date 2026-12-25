@@ -55,7 +55,7 @@ export const PRESETS: Readonly<Record<PresetId, Preset>> = {
     pauseAt: OPENING_MONTH,
     setup: setupFor(),
     labels: ['warmLayer', 'thermocline', 'coldWater', 'tradeWind', 'indonesia', 'southAmerica'],
-    smallLabels: ['warmLayer', 'coldWater', 'tradeWind', 'southAmerica'],
+    smallLabels: ['warmLayer', 'coldWater', 'thermocline', 'tradeWind'],
     ...ALL_BRIGHT,
   },
   cold: {
@@ -73,7 +73,7 @@ export const PRESETS: Readonly<Record<PresetId, Preset>> = {
     startAt: ONE_WAVE_SPAN.start,
     setup: setupFor(),
     labels: ['windBurst', 'kelvinWave', 'floats', 'thermocline', 'southAmerica'],
-    smallLabels: ['windBurst', 'kelvinWave', 'floats'],
+    smallLabels: ['windBurst', 'kelvinWave', 'floats', 'thermocline'],
     ...ALL_BRIGHT,
   },
   loop: {
@@ -100,7 +100,7 @@ export const PRESETS: Readonly<Record<PresetId, Preset>> = {
     startAt: ENDING_START,
     setup: setupFor(),
     labels: ['buoys', 'argo', 'satellite', 'rossbyWave', 'kelvinWave', 'thermocline'],
-    smallLabels: ['buoys', 'argo', 'satellite'],
+    smallLabels: ['buoys', 'argo', 'satellite', 'rossbyWave', 'kelvinWave'],
     ...ALL_BRIGHT,
   },
 };

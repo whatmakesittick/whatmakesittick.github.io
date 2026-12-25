@@ -9,7 +9,7 @@ import { EVERY_STAGE } from './stages.testkit';
 const { view: STRETCHED } = createElNinoStore().getState();
 const REAL = { ...STRETCHED, trueShape: true };
 const FEWEST = 2;
-const MOST_ON_A_PHONE = 4;
+const MOST_ON_A_PHONE = 5;
 
 function source(preset: PresetId, place: PlaceId | null = null, view = STRETCHED): ViewSource {
   return { preset, place, view };

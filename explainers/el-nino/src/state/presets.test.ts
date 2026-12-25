@@ -31,6 +31,13 @@ describe('el nino presets', () => {
     });
   });
 
+  it('names on a phone the words that the chapter sets in bold', () => {
+    const { tilt, wave, ending } = PRESETS;
+    expect(tilt.smallLabels).toEqual(['warmLayer', 'coldWater', 'thermocline', 'tradeWind']);
+    expect(wave.smallLabels).toEqual(['windBurst', 'kelvinWave', 'floats', 'thermocline']);
+    expect(ending.smallLabels).toEqual(['buoys', 'argo', 'satellite', 'rossbyWave', 'kelvinWave']);
+  });
+
   it('dims no part, stretches the height and leaves the label toggle untouched', () => {
     PRESET_IDS.forEach((id) => {
       const { labels, smallLabels, highlight, view } = PRESETS[id];
