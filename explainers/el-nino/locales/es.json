@@ -126,6 +126,7 @@
     "centimetres": "unos {{value}} cm",
     "metresPerSecond": "{{value}} m/s",
     "degrees": "unos {{value}} °C",
+    "none": "sin diferencia",
     "above": "{{value}} °C sobre lo normal",
     "below": "{{value}} °C bajo lo normal",
     "normal": "normal",
@@ -155,47 +156,49 @@
       "stronger": "Más fuerte",
       "boundary": "Termoclina, más honda en el oeste",
       "level": "Mar, más alto en el oeste",
-      "scale": "Hemos estirado esta imagen, porque si no, no habría nada que ver. En los primeros 250 m, las alturas están estiradas unas 11 000 veces. Todo lo que hay más abajo está apretado en la franja oscura del fondo. La pendiente de la superficie del mar está estirada otras 80 veces más. El cielo tiene su propia escala, y hemos encogido el océano de izquierda a derecha para que quepa. El control deslizante muestra un océano que ya se ha asentado, y el de verdad nunca llega a hacerlo. La capa cálida del panel se mide muy lejos de la costa, donde suele tener unos 60 m de grosor."
+      "scale": "Hemos estirado esta imagen, porque si no, no habría nada que ver. En los primeros 250 m, las alturas están estiradas unas 11 000 veces, y la pendiente de la superficie del mar, otras 80 veces más. Todo lo que hay más abajo está apretado en la franja oscura del fondo. El cielo tiene su propia escala, y hemos encogido el océano de izquierda a derecha para que quepa. El océano de verdad nunca llega a estar tan asentado como el del control deslizante. El dato de la capa cálida corresponde a un punto muy lejos de la costa, donde suele tener unos 60 m de grosor."
     },
     "cold": {
-      "depth": "Capa cálida en el este",
+      "depth": "Capa cálida, mar adentro",
       "below": "Junto a la costa, a 50 m",
-      "rise": "En el ecuador, el agua sube",
+      "rise": "En el ecuador, el agua suele subir",
       "riseValue": "de uno a dos metros al día",
       "catch": "Pesca de anchoveta, de 1997 a 1998",
       "catchValue": "un 78 % menos",
       "scale": "Los peces están dibujados demasiado grandes, porque si no, no los verías. Cuántos aparecen en cada tipo de año es una estimación nuestra, igual que todo el año de La Niña."
     },
     "wave": {
-      "push": "Termoclina hundida",
+      "push": "Termoclina, más honda de lo normal hasta en",
       "speed": "Velocidad de una onda de Kelvin",
       "speedValue": "unos 10 km/h",
       "crossing": "De la racha a Sudamérica",
       "crossingValue": "unos dos meses",
-      "bump": "Bulto en la superficie",
+      "bump": "Subida de la superficie",
       "bumpValue": "de 15 a 20 cm",
-      "scale": "El bulto de la superficie está mucho más estirado que la onda de abajo, y los flotadores están dibujados demasiado grandes. Las fechas exactas de las rachas las hemos elegido nosotros."
+      "scale": "La subida de la superficie está mucho más estirada que la onda de abajo, y los flotadores están dibujados demasiado grandes. Las fechas de las rachas las hemos elegido nosotros."
     },
     "loop": {
       "wind": "Viento alisio",
       "layer": "Capa cálida en el este",
       "surface": "Superficie, centro",
       "edge": "Borde del agua cálida",
-      "scale": "Solo ves la mitad norte del recuadro, porque hemos quitado la mitad sur del océano. Sus temperaturas son valores mensuales reales. El grosor de la capa cálida es un cálculo nuestro a partir del calor medido. La fuerza de los alisios en cada mes es una estimación nuestra."
+      "scale": "Hemos quitado la mitad sur del océano, así que solo ves la mitad del recuadro. Sus temperaturas son valores mensuales reales. El grosor de la capa cálida es un cálculo nuestro a partir del calor medido. La fuerza de los alisios es una estimación nuestra."
     },
     "storms": {
       "effect": "Qué pasó",
       "when": "Cuándo",
-      "scale": "El cielo está mucho menos estirado que el agua. Con el mismo estirón, las nubes no cabrían en ninguna pantalla. Dónde están las tormentas cada mes y qué altura alcanzan es una estimación nuestra."
+      "scale": "El cielo está mucho menos estirado que el agua, porque si no, las nubes no cabrían en ninguna pantalla. Dónde están las tormentas cada mes y qué altura alcanzan es una estimación nuestra."
     },
     "ending": {
+      "surface": "Superficie, centro",
+      "layer": "Capa cálida en el este",
       "buoys": "Boyas",
       "buoysValue": "casi 70, completas en diciembre de 1994",
       "argo": "Flotadores Argo",
       "argoValue": "unos 4000, bajan a 2000 m y suben cada 10 días",
       "satellite": "Satélite",
       "satelliteValue": "un mapa del nivel del mar cada 10 días",
-      "scale": "Las boyas, el flotador Argo y el satélite están dibujados demasiado grandes. Además, el satélite vuela demasiado bajo, y tanto él como el flotador se mueven mucho más despacio que el calendario. El flotador Argo está aquí de invitado, porque los primeros llegaron al mar después de este episodio. Las temperaturas de la superficie son medidas reales. El grosor de la capa cálida es un cálculo nuestro a partir del calor medido. Las fechas y el tamaño de las ondas que vuelven los hemos elegido nosotros."
+      "scale": "Las boyas, el flotador Argo y el satélite están dibujados demasiado grandes. El satélite vuela demasiado bajo, y tanto él como el flotador van demasiado despacio para el calendario. Los primeros flotadores Argo llegaron al mar después de este episodio, así que el nuestro está aquí de invitado. Las temperaturas de la superficie son medidas reales. El grosor de la capa cálida es un cálculo nuestro a partir del calor medido, sin las ondas sueltas. Las fechas y el tamaño de las ondas que vuelven los hemos elegido nosotros."
     },
     "graph": {
       "label": "Gráfico con dos curvas a lo largo de dos años. La de arriba muestra cuánto se aparta la superficie de lo normal; la de abajo, hasta qué profundidad llega la capa cálida en el este. En los años de El Niño, la curva de abajo cambia de rumbo meses antes que la de arriba.",
@@ -221,6 +224,7 @@
     "thermometer": "Niño 3.4",
     "indonesia": "Indonesia",
     "southAmerica": "Sudamérica",
+    "piura": "Piura",
     "buoys": "boyas",
     "argo": "flotador Argo",
     "satellite": "satélite",
@@ -229,51 +233,51 @@
   "sections": {
     "tilt": {
       "title": "El océano que inclina el viento",
-      "p1": "Este es el océano Pacífico, abierto a lo largo del ecuador. Estás mirando hacia el norte. Indonesia queda a la izquierda, Sudamérica a la derecha, y entre las dos hay unos 17 000 km de agua. Ninguna cámara puede hacer esta foto, así que la hemos construido para ti. Cada dos a siete años, el mar del centro y de la derecha se calienta más de lo normal durante un año, más o menos. También cambia el aire que tiene encima y, con él, el tiempo en muchas partes del mundo. Eso es El Niño. Aquí es enero de 1997, justo antes de que empiece uno.",
-      "p2": "Fíjate en el corte. Arriba brilla una capa de <strong>agua cálida</strong>. Debajo hay <strong>agua fría</strong>, hasta el fondo. La línea clara que las separa es la <strong>termoclina</strong>, la frontera entre lo cálido y lo frío. La dibujamos donde el agua está a 20 °C. Ahora sigue la línea de izquierda a derecha y verás que sube. Cerca de Indonesia está a unos 150 m de profundidad. Cerca de Sudamérica suele estar a solo unos 30 a 50 m.",
-      "p3": "El agua tiende a quedarse plana, así que algo tiene que mantenerla inclinada. Es el viento. A lo largo del ecuador soplan sin descanso los <strong>alisios</strong>. Vienen del este, o sea, aquí de la derecha, a unos 20 km/h. Empujan el agua cálida, y esta se amontona en el oeste. Hasta la superficie está en cuesta: cerca de Indonesia, el mar está más o menos medio metro más alto que cerca de Perú.",
-      "p4": "¿Y si cambia el viento? Mueve el control deslizante y lo verás. Te enseña el océano unos meses después, cuando el agua ya ha tenido tiempo de seguirlo. Quita el viento, y las dos pendientes desaparecen. Dale más fuerza, y a la izquierda se amontona todavía más agua cálida.",
-      "p5": "Pulsa ahora «Proporción real». El Pacífico mide unos 17 000 km de ancho, pero de media solo unos 4 km de profundidad. Es decir, es más de 4000 veces más ancho que profundo. Para su tamaño, es más fino que una hoja de papel, y la capa cálida es apenas una película por encima. ¿A quién le importa entonces lo gruesa que sea esa película? Vamos a preguntárselo a los peces de Perú."
+      "p1": "Este es el océano Pacífico, abierto a lo largo del ecuador. Estás mirando hacia el norte. Indonesia queda a la izquierda, Sudamérica a la derecha, y entre las dos hay unos 17 000 km de agua. Cada dos a siete años, el mar del centro y de la derecha se calienta más de lo normal durante un año, más o menos. Entonces cambia el tiempo en muchas partes del mundo. Eso es El Niño. Aquí es enero de 1997, justo antes de que empiece uno.",
+      "p2": "Fíjate en el corte. Arriba brilla una capa de <strong>agua cálida</strong> y debajo está el <strong>agua fría</strong>. La línea clara que las separa es la <strong>termoclina</strong>. La dibujamos donde el agua está a 20 °C. Síguela de izquierda a derecha y verás que sube. Cerca de Indonesia está a unos 150 m de profundidad; cerca de Sudamérica suele estar a solo unos 30 a 50 m.",
+      "p3": "El agua tiende a quedarse plana, así que algo tiene que mantenerla inclinada. Es el viento. Los <strong>alisios</strong> vienen del este, o sea, aquí soplan de derecha a izquierda. A unos 20 km/h empujan el agua cálida hacia el oeste, y allí se amontona. Mueve el control deslizante para cambiar el viento.",
+      "p4": "Quita el viento, y la inclinación desaparece. Dale más fuerza, y a la izquierda se amontona todavía más agua cálida. Siempre ves el océano unos meses después, cuando el agua ya ha tenido tiempo de seguir al viento. Hasta la superficie está en cuesta: cerca de Indonesia, el mar suele estar más o menos medio metro más alto que cerca de Perú.",
+      "p5": "Pulsa ahora «Proporción real». El Pacífico mide unos 17 000 km de ancho, pero de media solo unos 4 km de profundidad. Para su tamaño, es más fino que una hoja de papel, y la capa cálida es apenas una película por encima. ¿A quién le importa entonces lo gruesa que sea esa película? A los peces de Perú."
     },
     "cold": {
       "title": "El agua fría de abajo",
-      "p1": "Ahora estás frente a la costa de Perú, en el extremo derecho del modelo. Perú queda al sur del ecuador, y por eso el océano da aquí un paso hacia ti. El año es de lo más normal. Mira lo cerca de la superficie que llega el agua fría y azul.",
-      "p2": "No está ahí quieta. Los alisios se llevan el agua de la superficie, y desde abajo sube agua fría a ocupar su lugar. Las flechas lo muestran. Se llama <strong>afloramiento</strong> y es muy lento: en el ecuador, el agua sube solo de uno a dos metros al día.",
-      "p3": "Por lento que sea, todo un mundo vive de él. El agua fría trae nutrientes, que funcionan como un abono. De ellos vive el plancton, seres diminutos que van a la deriva por el mar. Y del plancton vive un pececillo plateado, la <strong>anchoveta</strong>. Es uno de los peces más pescados del mundo.",
-      "p4": "Ahora cambia el año a «El Niño». La capa cálida se vuelve tan gruesa que el agua fría queda fuera de alcance. Todavía sube algo de agua, pero ahora es cálida y trae poco alimento. Prueba luego con «La Niña», lo contrario de El Niño. Los alisios soplan con más fuerza de lo normal, y el agua fría espera a solo unos 30 m.",
-      "p5": "Los barcos de pesca lo notaron. De 1997 a 1998, la pesca de anchoveta cayó un 78 %. Después, el pez se recuperó deprisa. Los pescadores de aquí conocían el agua cálida mucho antes que los científicos. Se notaba sobre todo hacia la Navidad, y de ahí le viene el nombre: El Niño es el Niño Jesús. Pero ¿qué hace que la capa cálida se vuelva tan gruesa? La respuesta empieza al otro lado del océano."
+      "p1": "Ahora estás frente a la costa de Perú, en el extremo derecho del modelo. Perú queda al sur del ecuador, y por eso el océano da aquí un paso hacia ti. Es un año normal, y el agua fría y azul llega cerca de la superficie.",
+      "p2": "Los alisios se llevan el agua de la superficie, y desde abajo sube agua fría a ocupar su lugar. Las flechas lo muestran. Se llama <strong>afloramiento</strong> y es muy lento: en el ecuador, el agua sube solo de uno a dos metros al día.",
+      "p3": "Todo un mundo vive de él. El agua fría trae nutrientes, que funcionan como un abono. De ellos vive el plancton, seres diminutos que van a la deriva por el mar. Y del plancton vive un pececillo plateado, la <strong>anchoveta</strong>. Es uno de los peces más pescados del mundo.",
+      "p4": "Pulsa ahora «El Niño». La capa cálida se vuelve tan gruesa que el agua fría queda fuera de alcance. Todavía sube algo de agua, pero es cálida y trae poco alimento. Pulsa luego «La Niña», lo contrario. Los alisios soplan con más fuerza de lo normal. Mar adentro, donde medimos, el agua fría empieza a solo unos 30 m de profundidad, la mitad de lo normal.",
+      "p5": "Los barcos de pesca lo notaron. De 1997 a 1998, la pesca de anchoveta cayó un 78 %, aunque el pez se recuperó deprisa. Los pescadores de aquí conocían el agua cálida mucho antes que los científicos. Se notaba sobre todo hacia la Navidad, y de ahí le viene el nombre: El Niño es el Niño Jesús. Pero ¿qué hace que la capa cálida se vuelva tan gruesa?"
     },
     "wave": {
       "title": "El viento afloja",
-      "p1": "Vigila el lado izquierdo. De vez en cuando aparecen allí unas estelas naranjas. Es viento que sopla al revés. Durante una semana, más o menos, viene del oeste, a 6 o 7 metros por segundo, en un tramo de unos 2000 km. Es una <strong>racha del oeste</strong>. Casi todos los años hay alguna, pero son más frecuentes antes y durante El Niño.",
-      "p2": "La racha empuja la termoclina hacia abajo y deja un hoyo. Cuando el viento se calma, el hoyo no se queda donde está. Echa a andar hacia el este, él solo. Es una <strong>onda de Kelvin</strong>, y puedes seguir su brillo turquesa a lo largo de la línea. Avanza a unos 10 km/h, como quien corre sin prisa. Tarda unos dos meses en llegar a Sudamérica.",
-      "p3": "Entonces, ¿el agua cálida cruza a toda prisa el océano entero? No. Pulsa «Una onda» y no pierdas de vista los <strong>flotadores</strong> naranjas. La onda pasa por debajo. Ellos se mueven un poco y luego se quedan atrás. Es como la ola en un estadio: da la vuelta a las gradas, pero nadie se mueve de su asiento.",
-      "p4": "Una sola racha fuerte hunde la termoclina entre 20 y 30 m. Eso solo no basta para provocar El Niño. Pulsa ahora «Varias ondas». A comienzos de 1997 llegó una racha tras otra, y sus ondas se fueron sumando. A finales de año, la termoclina del este estaba más de 90 m más honda de lo normal.",
-      "p5": "¿Y la superficie? Sube solo de 15 a 20 cm al pasar una onda. Desde un barco no notarías nada. Lo importante ocurre abajo, donde nadie lo ve. Recuérdalo, porque al final hará falta. Pero una onda cruza el océano en dos meses, y un El Niño dura cerca de un año. ¿Qué lo mantiene en marcha?"
+      "p1": "Vigila el lado izquierdo. De vez en cuando aparecen allí unas estelas naranjas. Es una <strong>racha del oeste</strong>: viento que sopla al revés. Durante una semana, más o menos, la diferencia con el viento normal es de 6 a 7 metros por segundo, en un tramo de unos 2000 km. Pasa casi todos los años, pero más a menudo antes y durante El Niño. Pulsa «Varias ondas», más abajo, para verlo otra vez.",
+      "p2": "La racha empuja la termoclina hacia abajo y deja un hoyo. Cuando el viento se calma, el hoyo echa a andar hacia el este, él solo. Es una <strong>onda de Kelvin</strong>, y puedes seguir su brillo turquesa a lo largo de la línea. Avanza a unos 10 km/h, como quien corre sin prisa, y llega a Sudamérica en unos dos meses.",
+      "p3": "Entonces, ¿el agua cálida cruza a toda prisa el océano entero? No. Pulsa «Una onda» y fíjate en los <strong>flotadores</strong> naranjas. La onda pasa por debajo. Ellos se mueven un poco y se quedan atrás. Es como la ola en un estadio: da la vuelta a las gradas, pero nadie se mueve de su asiento.",
+      "p4": "Una sola racha fuerte hunde la termoclina entre 20 y 30 m. Eso solo no basta para provocar El Niño. Pulsa ahora «Varias ondas». Al empezar 1997, la capa cálida ya era un poco más gruesa de lo normal, y entonces llegó una racha tras otra. Sus ondas se fueron sumando. A finales de año, la termoclina del este estaba más de 90 m más honda de lo normal.",
+      "p5": "¿Y la superficie? Sube solo de 15 a 20 cm al pasar una onda. Desde un barco no notarías nada. Lo importante ocurre abajo, donde nadie lo ve. Pero una onda cruza en unos dos meses, y un El Niño dura cerca de un año. ¿Qué lo mantiene en marcha?"
     },
     "loop": {
       "title": "El círculo que se alimenta solo",
-      "p1": "Mira hacia el cielo. En un año normal, el aire sube sobre el agua cálida, cerca de Indonesia. Allá arriba viaja hacia el este. Sobre el agua fresca del este vuelve a bajar, y a ras de mar sopla de regreso hacia el oeste. Ese último tramo son los alisios. El círculo completo se llama <strong>circulación de Walker</strong>.",
+      "p1": "Mira hacia el cielo. En un año normal, el aire sube sobre el agua cálida, cerca de Indonesia, y allá arriba viaja hacia el este. Sobre el agua más fría de allí vuelve a bajar, y a ras de mar sopla de regreso hacia el oeste. Ese último tramo son los alisios. El círculo completo se llama <strong>circulación de Walker</strong>.",
       "p2": "Así que el viento da forma al océano, y el océano mueve el viento. Los alisios soplan porque el oeste es más cálido que el este, normalmente unos 8 °C. ¿Qué pasa cuando esa diferencia se encoge? Pulsa los cuatro botones, uno tras otro, y fíjate en lo que se ilumina.",
-      "p3": "Cuando los alisios se debilitan, en el este llega menos agua fría a la superficie. Así que el este se calienta. Las <strong>nubes de tormenta</strong> siguen al agua cálida, y con ellas se va el aire que sube. Ahora el este está casi tan cálido como el oeste. Los alisios no se paran, pero se debilitan todavía más, y ya estás otra vez en el primer botón. En los años sesenta, el científico Jacob Bjerknes describió este círculo. Lo llamó reacción en cadena.",
-      "p4": "¿Cómo se sabe que es de verdad El Niño? Tomándole la temperatura al mar. El contorno claro sobre el agua marca el lugar. Es un recuadro que se llama <strong>Niño 3.4</strong>, y de ahí sale el dato de la superficie que ves en el panel. Lo normal es la media de ese mes. Si el recuadro pasa meses al menos 0,5 °C por encima, se considera El Niño. A partir de 1,5 °C es fuerte, y a partir de 2,0 °C, muy fuerte. En noviembre de 1997 fueron 2,4 °C.",
-      "p5": "De junio a noviembre de 1997, el agua muy cálida, de 28 °C o más, llegó unos 6000 km más al este que antes. Las grandes nubes de tormenta necesitan agua más o menos así de cálida, de modo que se fueron con ella. Y adonde van las tormentas, va la lluvia. ¿A quién le toca ahora y quién se queda sin ella?"
+      "p3": "Cuando los alisios se debilitan, en el este llega menos agua fría a la superficie, y el este se calienta. Las <strong>nubes de tormenta</strong> siguen al agua cálida. La diferencia entre el oeste y el este se encoge, y eso debilita todavía más los alisios. Ya estás otra vez en el primer botón. A finales de 1997, la diferencia casi había desaparecido. En los años sesenta, el científico Jacob Bjerknes llamó a este círculo una reacción en cadena.",
+      "p4": "¿Es de verdad El Niño? Para saberlo, los científicos miden la temperatura del mar en el recuadro de contorno claro, <strong>Niño 3.4</strong>. De ahí sale el dato «Superficie, centro». Lo normal es la media de ese mes. Si el recuadro pasa meses al menos 0,5 °C por encima, es El Niño. A partir de 1,5 °C es fuerte, y a partir de 2,0 °C, muy fuerte. En noviembre de 1997 estaba 2,4 °C por encima de lo normal.",
+      "p5": "De junio a noviembre de 1997, el agua de 28 °C o más llegó unos 6000 km más al este que antes. En diciembre ya llegaba de lado a lado. Las grandes nubes de tormenta necesitan agua más o menos así de cálida, de modo que se fueron con ella, y la lluvia también. ¿A quién le toca ahora y quién se queda sin ella?"
     },
     "storms": {
       "title": "Cuando las tormentas se mudan",
-      "p1": "Las nubes de tormenta crecen donde el agua está más cálida. Allí el aire sube y levanta torres de unos 15 a 17 km de alto. En un año normal están sobre Indonesia. Búscalas ahora: están lejos, sobre el océano. Para la gente de tierra firme, eso puede significar demasiada lluvia o demasiado poca. Elige un lugar.",
-      "p2": "Piura es una ciudad del norte de Perú. Una temporada de lluvias normal deja allí unos 60 mm. En la de 1997-98 cayó unas 30 veces más. El agua cálida había llegado a la costa, y con ella llegó la lluvia.",
-      "p3": "Al otro lado del océano, la lluvia no apareció. De marzo a diciembre de 1997, Indonesia recibió solo cerca de la mitad de su lluvia normal. Los bosques y los campos resecos arden con facilidad. En 2015, durante otro El Niño muy fuerte, ardieron allí 26 000 kilómetros cuadrados entre junio y octubre. El Niño no encendió esos fuegos, pero los empeoró.",
-      "p4": "Los efectos llegan mucho más allá del Pacífico. Sobre el Atlántico, El Niño cambia los vientos de las alturas, y a los huracanes les cuesta más formarse. En 1997 hubo allí 7 tormentas lo bastante fuertes para recibir un nombre. La media es de 9 a 10. Además, el mundo entero se calienta un poco por un tiempo, hasta unos 0,2 °C. Eso se suma al calentamiento a largo plazo.",
-      "p5": "Entonces, ¿El Niño decide el tiempo que hace? No, solo cambia las probabilidades, como un dado trucado. Australia, por ejemplo, suele sufrir sequías en esos años. Sin embargo, El Niño de 1997-98, que fue muy fuerte, apenas se notó en la mayor parte del país. Aun así, según una estimación, costó más de 22 000 vidas en todo el mundo. En enero de 1998, la superficie del mar sigue casi tan cálida como en el punto máximo. Nada parece estar acabando. ¿O hay una señal que todavía no has visto?"
+      "p1": "Las nubes de tormenta crecen donde el agua está más cálida. Allí el aire sube y levanta torres de unos 15 a 17 km de alto. En un año normal están sobre Indonesia. Ahora están lejos, sobre el océano. En tierra firme, eso puede significar demasiada lluvia o demasiado poca. Elige un lugar.",
+      "p2": "Piura es una ciudad del norte de Perú. Una temporada de lluvias normal deja allí unos 60 mm. En la de 1997-98, el agua cálida llegó a la costa y cayó unas 30 veces más.",
+      "p3": "Al otro lado del océano, Indonesia recibió solo cerca de la mitad de su lluvia normal de marzo a diciembre de 1997. Los bosques y los campos secos arden con facilidad. En 2015, durante otro El Niño muy fuerte, ardieron allí 26 000 kilómetros cuadrados de junio a octubre. El Niño no encendió esos fuegos, pero los empeoró.",
+      "p4": "El Atlántico queda más a la derecha, fuera de nuestro modelo. En las alturas, El Niño cambia los vientos, y a los huracanes les cuesta más formarse. En 1997, solo 7 tormentas fueron allí lo bastante fuertes para recibir un nombre. La media es de 9 a 10. Además, el mundo entero se calienta hasta unos 0,2 °C por un tiempo, y eso se suma al calentamiento a largo plazo.",
+      "p5": "Entonces, ¿El Niño decide el tiempo que hace? No, solo cambia las probabilidades, como un dado trucado. Australia suele sufrir sequías en esos años. Sin embargo, El Niño de 1997-98, que fue muy fuerte, apenas se notó en la mayor parte del país. Aun así, según una estimación, costó más de 22 000 vidas en todo el mundo. En enero de 1998, el mar sigue casi tan cálido como en el punto máximo. ¿O hay una señal del final que se te ha escapado?"
     },
     "ending": {
       "title": "El agua de abajo lo sabe primero",
-      "p1": "Pulsa el segundo botón, «Capa cálida delgada». Te lleva a enero de 1998. Mira ahora los dos datos del panel. La superficie sigue 2,4 °C por encima de lo normal, más o menos como en el punto máximo. Pero la capa cálida del este se ha encogido. Ha vuelto a su grosor normal, y el agua fría está otra vez cerca de la superficie. Desde arriba, nadie puede verlo. Pero el agua de abajo ya sabe cómo acaba esto. Lo sabe meses antes que la superficie. El gráfico también lo muestra: la curva de abajo cambia de rumbo primero.",
-      "p2": "¿Por qué adelgazó la capa cálida? Por un lado, el agua cálida se va alejando del ecuador. En este episodio se perdió casi una cuarta parte. Por otro, vuelven ondas. Una <strong>onda de Rossby</strong> viaja hacia el oeste, unas tres veces más despacio que una onda de Kelvin, y rebota en el borde occidental del océano. Los vientos del este, en el extremo oeste, también lanzan ondas. Cuando todas ellas llegan al este, levantan el agua fría.",
-      "p3": "Después, el viento da el último empujón. A mediados de mayo de 1998, los alisios volvieron de repente, y el agua fría esperaba justo debajo. En un punto del ecuador, la superficie se enfrió 8 °C en 30 días. Ningún pronóstico lo había visto venir. Con el impulso, el océano se fue directo a La Niña. Pasa a menudo, pero no siempre. Desde 1950 han venido y se han ido ocho El Niño fuertes, y a cinco les siguió La Niña antes de un año.",
-      "p4": "¿Cómo se puede ver bajo la superficie? En 1982, un El Niño muy fuerte estaba ya cerca de su punto máximo cuando los científicos lo reconocieron. Por eso tendieron una cadena de <strong>boyas</strong> de lado a lado del Pacífico, con termómetros colgados de largos cables. Quedó completa a finales de 1994, a tiempo para este episodio. Los <strong>satélites</strong> miden la altura del mar desde 1992. Los <strong>flotadores Argo</strong> llegaron después de este episodio. Se sumergen, miden la temperatura del agua y vuelven a subir.",
-      "p5": "Entonces, ¿podemos ver venir un El Niño? En parte. El agua cálida de abajo le lleva unos siete meses de ventaja a la superficie, y eso ayuda. Pero un pronóstico que tiene que mirar más allá de abril, mayo y junio sigue siendo claramente menos fiable. En esos meses las señales son débiles. Y no hay calendario: El Niño vuelve cada dos a siete años, pero nunca con la puntualidad de un reloj.",
+      "p1": "Pulsa el botón «Capa cálida delgada». Ahora es enero de 1998. Mira los dos datos que hay debajo de los botones. La superficie sigue 2,4 °C por encima de lo normal. Pero la capa cálida del este ha vuelto a su grosor normal, y el agua fría está otra vez cerca de la superficie. Desde arriba, nadie puede verlo. El agua de abajo conoce el final meses antes que la superficie. En el gráfico, la curva de abajo cambia de rumbo primero.",
+      "p2": "¿Por qué adelgazó la capa cálida? Primero, el agua cálida se alejó del ecuador: se fue casi una cuarta parte. Segundo, volvieron algunas ondas. Una <strong>onda de Rossby</strong> viaja hacia el oeste, unas tres veces más despacio que una onda de Kelvin, y rebota en el borde del océano. Puedes seguir su brillo violeta a lo largo de la línea. Los vientos del este, en el extremo oeste, también lanzan ondas. Cuando todas ellas llegan al este, levantan el agua fría.",
+      "p3": "Después, el viento dio el último empujón. A mediados de mayo de 1998, los alisios volvieron de repente, y el agua fría esperaba justo debajo. En un punto del ecuador, la superficie se enfrió 8 °C en 30 días. Ningún pronóstico lo había visto venir. Con el impulso, el océano se fue directo a La Niña. No siempre pasa. Según el índice oficial de hoy, desde 1950 han venido y se han ido ocho episodios fuertes de El Niño. A cinco de ellos les siguió La Niña antes de un año.",
+      "p4": "¿Cómo se puede ver bajo la superficie? En 1982, un El Niño muy fuerte estaba ya cerca de su punto máximo cuando los científicos lo reconocieron. Por eso tendieron una cadena de <strong>boyas</strong> de lado a lado del Pacífico, con termómetros colgados de largos cables. Quedó lista a tiempo para este episodio. Los <strong>satélites</strong> miden la altura del mar desde 1992. Los <strong>flotadores Argo</strong>, que se sumergen y miden la temperatura, llegaron más tarde.",
+      "p5": "Entonces, ¿podemos ver venir un El Niño? En parte. El agua cálida de abajo le lleva unos siete meses de ventaja a la superficie, y eso ayuda. Pero un pronóstico que tiene que mirar más allá de abril, mayo y junio sigue siendo claramente menos fiable, porque entonces las señales son débiles. El Niño vuelve cada dos a siete años, pero nunca con la puntualidad de un reloj.",
       "p6": "El Niño de 2026-27 está entre los más fuertes desde 1950; según algunas medidas, es el más fuerte. Así que, la próxima vez que oigas que el mar está en su momento más cálido, pregunta qué pasa debajo. Puede que allí abajo ya haya empezado el final."
     }
   }
