@@ -72,7 +72,11 @@ function mountStorms(root: Document, store: ElNinoStore): Disposer {
 }
 
 function mountEnding(root: Document, store: ElNinoStore): Disposer {
-  return mountEnsoGraph(chapterElement(root, 'ending'), store);
+  const chapter = chapterElement(root, 'ending');
+  return disposeAll([
+    mountLiveReadouts(chapter, store, { endSurface: surfaceText, endLayer: layerText }),
+    mountEnsoGraph(chapter, store),
+  ]);
 }
 
 export function mountElNinoUi(root: Document, store: ElNinoStore): Disposer {

@@ -25,5 +25,9 @@ export const CHAPTER_MARKUP = [
     readouts(['loopWind', 'loopLayer', 'loopSurface', 'loopEdge']),
   ]),
   chapter('storms', [chips('place', PLACE_IDS), readouts(['placeEffect', 'placeWhen'])]),
-  chapter('ending', [chips('moment', MOMENT_IDS), ENSO_GRAPH]),
+  chapter('ending', [
+    chips('moment', MOMENT_IDS),
+    readouts(['endSurface', 'endLayer']),
+    ENSO_GRAPH,
+  ]),
 ].join('');

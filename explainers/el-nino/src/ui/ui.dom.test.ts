@@ -27,6 +27,8 @@ const LIVE_ROWS = [
   'loopEdge',
   'placeEffect',
   'placeWhen',
+  'endSurface',
+  'endLayer',
 ];
 const MONTHS = [0, 0.5, 1.9, 3.2, 4, 7, 10.5, 12.5, 16.5, 17.5, 20, 24];
 
@@ -66,7 +68,9 @@ describe('el nino controls', () => {
         LIVE_ROWS.forEach((id) => expect(isFilled(readout(id)), id).toBe(true));
         expect(readout('coldDepth')).toBe(gauge('layer'));
         expect(readout('loopLayer')).toBe(gauge('layer'));
+        expect(readout('endLayer')).toBe(gauge('layer'));
         expect(readout('loopSurface')).toBe(gauge('surface'));
+        expect(readout('endSurface')).toBe(gauge('surface'));
         expect(readout('loopWind')).toBe(sliderInput().getAttribute('aria-valuetext'));
         expect(isFilled(gauge('month'))).toBe(true);
       });
