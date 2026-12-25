@@ -21,10 +21,7 @@ export async function mountElNinoScene(shell: SceneShell, store: ElNinoStore): P
   const elNino = new ElNinoController(shell);
   const labelVisibility = createLabelVisibility(shell, LABEL_PRIORITY);
   const presentLabels = new PresentLabels(labelVisibility);
-  const refreshLabels = () => {
-    const { preset, view } = store.getState();
-    presentLabels.refresh({ preset, trueShape: view.trueShape, small: elNino.small });
-  };
+  const refreshLabels = () => presentLabels.refresh(store.getState(), elNino.small);
   refreshLabels();
   const removeFrame = shell.onFrame((deltaSeconds) => {
     refreshLabels();

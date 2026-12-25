@@ -1,16 +1,12 @@
 import type { ViewportSize } from '@core/scene/lens';
 import type { LabelPolicy } from '@core/scene/presetBinder';
-import type { PartId, PresetId } from '../ids';
-import { PRESETS } from '../state';
+import type { PartId } from '../ids';
+import { PRESETS, viewOf } from '../state';
+import type { ViewSource } from '../state';
 
 const SMALL_AREA_PX = 400;
 const REAL_PROPORTIONS_LABELS: readonly PartId[] = ['wholeOcean', 'indonesia', 'southAmerica'];
-
-export interface Picture {
-  preset: PresetId;
-  trueShape: boolean;
-  small: boolean;
-}
+const SMALL_WEST_LABELS: readonly PartId[] = ['indonesia', 'warmLayer'];
 
 export function isSmall({ width, height, safe }: ViewportSize): boolean {
   const across = width - safe.left - safe.right;
@@ -18,9 +14,12 @@ export function isSmall({ width, height, safe }: ViewportSize): boolean {
   return Math.min(across, down) <= SMALL_AREA_PX;
 }
 
-export function labelsOf({ preset, trueShape, small }: Picture): readonly PartId[] {
-  if (trueShape) return REAL_PROPORTIONS_LABELS;
-  return small ? PRESETS[preset].smallLabels : PRESETS[preset].labels;
+export function labelsOf(source: ViewSource, small: boolean): readonly PartId[] {
+  const { labels, smallLabels } = PRESETS[source.preset];
+  const view = viewOf(source);
+  if (view === 'sheet') return REAL_PROPORTIONS_LABELS;
+  if (!small) return labels;
+  return view === 'west' ? SMALL_WEST_LABELS : smallLabels;
 }
 
 const NO_LABELS: ReadonlySet<string> = new Set();
@@ -39,8 +38,8 @@ export class PresentLabels implements LabelPolicy {
     this.apply();
   }
 
-  refresh(picture: Picture): void {
-    const present = labelsOf(picture);
+  refresh(source: ViewSource, small: boolean): void {
+    const present = labelsOf(source, small);
     if (present === this.present) return;
     this.present = present;
     this.apply();

@@ -31,6 +31,49 @@
   --tone: var(--enso-surface);
 }
 
+.speed-field .field-value-note {
+  display: none;
+}
+
+@container (min-width: 621px) {
+  .gauge {
+    --strip-clearance: calc(var(--stage-button-size) + var(--stage-overlay-gap));
+
+    top: var(--stage-button-top);
+    right: calc(var(--stage-inset) + var(--strip-clearance));
+    max-width: calc(100% - 2 * var(--stage-inset) - var(--strip-clearance));
+    padding: 6px 14px 7px;
+    line-height: 1.35;
+  }
+
+  .gauge .readouts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+
+  .gauge .readout-value {
+    display: block;
+    min-width: var(--value-width);
+  }
+
+  .gauge [data-readout='month'] {
+    --value-width: 16ch;
+  }
+
+  .gauge [data-readout='surface'] {
+    --value-width: 19ch;
+  }
+
+  .gauge [data-readout='layer'] {
+    --value-width: 11ch;
+  }
+
+  .gauge .meter {
+    flex: 0 0 48px;
+  }
+}
+
 .enso-graph {
   max-width: 480px;
   margin: 20px 0 16px;
