@@ -22,6 +22,16 @@ function askForLessMotion(): void {
   vi.stubGlobal('matchMedia', () => ({ matches: true }));
 }
 
+type Store = ReturnType<typeof storeOn>;
+
+const AWAY: readonly (readonly [string, (store: Store) => void])[] = [
+  ['scrubbing', (store) => store.getState().setPhase(6)],
+  ['a step', (store) => store.getState().step(0.25)],
+  ['a jump', (store) => store.getState().jumpToPhase('peak')],
+  ['playing', (store) => store.getState().play()],
+  ['the play button', (store) => store.getState().togglePlaying()],
+];
+
 describe('el nino store', () => {
   afterEach(() => vi.unstubAllGlobals());
 
@@ -92,22 +102,13 @@ describe('el nino store', () => {
       expect(store.getState().playing).toBe(false);
     });
 
-    it.each([
-      ['scrubbing', (store) => store.getState().setPhase(6)],
-      ['a step', (store) => store.getState().step(0.25)],
-      ['a jump', (store) => store.getState().jumpToPhase('peak')],
-      ['playing', (store) => store.getState().play()],
-      ['the play button', (store) => store.getState().togglePlaying()],
-    ] satisfies [string, (store: ReturnType<typeof storeOn>) => void][])(
-      'hands the wind back to the calendar on %s',
-      (_name, act) => {
-        const store = storeOn('tilt');
-        store.getState().setWind(0);
-        act(store);
-        expect(store.getState().wind).toBeNull();
-        expect(liveOcean(store.getState()).run).toBe('event');
-      },
-    );
+    it.each(AWAY)('hands the wind back to the calendar on %s', (_name, act) => {
+      const store = storeOn('tilt');
+      store.getState().setWind(0);
+      act(store);
+      expect(store.getState().wind).toBeNull();
+      expect(liveOcean(store.getState()).run).toBe('event');
+    });
 
     it('plays on from the month it stopped at', () => {
       const store = storeOn('tilt');
@@ -273,9 +274,17 @@ describe('el nino store', () => {
     it('goes back to the view of the chapter on a second press, in place', () => {
       const store = storeOn('storms');
       store.getState().showPlace('indonesia');
-      store.getState().setPhase(9);
       store.getState().showPlace('indonesia');
-      expect(store.getState()).toMatchObject({ place: null, phase: 9, playing: false });
+      expect(store.getState()).toMatchObject({ place: null, phase: 8.5, playing: false });
+    });
+
+    it.each(AWAY)('leaves the place with its month on %s', (_name, act) => {
+      const store = storeOn('storms');
+      PLACE_IDS.forEach((place) => {
+        store.getState().showPlace(place);
+        act(store);
+        expect(store.getState().place).toBeNull();
+      });
     });
   });
 

@@ -21,14 +21,15 @@ function restAfterWave({ phase }: ElNinoStoreState): Change {
   };
 }
 
-function releaseWind(store: ElNinoStore): void {
-  if (store.getState().wind !== null) store.setState({ wind: null });
+function handTheClockBack(store: ElNinoStore): void {
+  const { wind, place } = store.getState();
+  if (wind !== null || place !== null) store.setState({ wind: null, place: null });
 }
 
 function playingRules(store: ElNinoStore, timeline: Timeline): Playing {
   const { tick, play, togglePlaying } = store.getState();
   const again = (action: () => void) => () => {
-    releaseWind(store);
+    handTheClockBack(store);
     if (waveHasPassed(store.getState())) store.setState(playFrom(ONE_WAVE_SPAN.start));
     else action();
   };
@@ -49,14 +50,14 @@ function playingRules(store: ElNinoStore, timeline: Timeline): Playing {
 function seekingRules(store: ElNinoStore): Seeking {
   const { setPhase, step, jumpToPhase, applyPreset } = store.getState();
   const released = (action: (value: number) => void) => (value: number) => {
-    releaseWind(store);
+    handTheClockBack(store);
     action(value);
   };
   return {
     setPhase: released(setPhase),
     step: released(step),
     jumpToPhase: (id) => {
-      if (runOf(store.getState()) !== 'event') store.setState({ ...THE_EVENT, place: null });
+      store.setState({ ...THE_EVENT, place: null });
       jumpToPhase(id);
     },
     applyPreset: (id) => {
