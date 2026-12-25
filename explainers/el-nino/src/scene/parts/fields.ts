@@ -73,11 +73,16 @@ float layerY(float depth, float level) {
   float follows = 1. - smoothstep(${f(BORDER_RULE.from)}, ${f(BORDER_RULE.to)}, depth);
   return level * follows - depth * ${f(UNITS_PER_LAYER_METRE)};
 }
+float galeAt(vec2 at) {
+  float across = 1. - smoothstep(.7, 2.3, abs(at.x - uBurst.x));
+  return smoothstep(0., .2, uBurst.y) * across * smoothstep(-5.6, -3.4, at.y);
+}
 float rippleAt(vec2 at) {
   float wind = abs(airAt(at.x).g);
-  float rough = uBurst.y * smoothstep(1.6, .2, abs(at.x - uBurst.x));
-  float size = .0045 + .0011 * min(wind, 6.) + .009 * rough;
-  return size * (sin(at.x * 5.1 + at.y * 2.3 + uTime * 1.1)
+  float rough = galeAt(at);
+  float size = .0045 + .0011 * min(wind, 6.);
+  float chop = sin(at.x * 13.7 + at.y * 6.1 - uTime * 3.4) + .8 * sin(at.x * -9.1 + at.y * 11.3 - uTime * 2.6);
+  return .016 * rough * chop + size * (sin(at.x * 5.1 + at.y * 2.3 + uTime * 1.1)
     + .7 * sin(at.x * -3.3 + at.y * 5.7 + uTime * .83)
     + .6 * sin(at.x * 8.7 - at.y * 1.9 - uTime * 1.6));
 }
