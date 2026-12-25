@@ -5,6 +5,7 @@ import { ANDES, SLAB, eastCoastX } from '../../model/layout';
 import type { MapPoint } from '../../model/layout';
 import { altitudeToY, latToZ, lonToX, zToLat } from '../../model/scale';
 import { hills, ridges } from './noise';
+import { TOWN, townDistance } from './town';
 
 type LatKeys = readonly Key<number>[];
 
@@ -80,6 +81,7 @@ const SHORE = {
 } as const;
 const LOWLAND_KM = { least: 0.12, more: 0.45 } as const;
 const DESERT = { from: -2.6, to: -4.6, half: 0.9 } as const;
+const TOWN_BEACH = { from: 0.03, to: 0.15 } as const;
 const COAST_WOBBLE = 0.035;
 export const CARIBBEAN_Y = -0.02;
 export const CARIBBEAN_BED_Y = CARIBBEAN_Y - 0.05;
@@ -158,7 +160,10 @@ export function eastLandY(x: number, z: number): number {
   const lowland = LOWLAND_KM.least + LOWLAND_KM.more * hills(x * 1.7, z * 1.7, 4) ** 2;
   const km = (rangeKm(inland, lat, x, z) + lowland * rises) * smoothstep(sea, 0, 0.32);
   const y = shoreY(inland) + altitudeToY(km);
-  return dry === 1 ? y : lerp(CARIBBEAN_BED_Y, y, dry);
+  const beach = 1 - smoothstep(inland, TOWN_BEACH.from, TOWN_BEACH.to);
+  const wild = smoothstep(townDistance(x, z), TOWN.flat, TOWN.fades);
+  const settled = lerp(TOWN.y, y, Math.max(wild, beach));
+  return dry === 1 ? settled : lerp(CARIBBEAN_BED_Y, y, dry);
 }
 
 export function desertAt(x: number, z: number): number {

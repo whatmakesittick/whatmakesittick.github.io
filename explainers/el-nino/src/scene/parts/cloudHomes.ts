@@ -1,8 +1,9 @@
 import { clamp, lerp, smoothstep, wrapInto } from '@core/math';
-import { ISLANDS, PIURA } from '../../model/layout';
+import { ISLANDS } from '../../model/layout';
 import { altitudeToY, latToZ, lonToX } from '../../model/scale';
 import { TOWERS } from '../constants';
 import type { DrawnOcean } from '../drawnOcean';
+import { TOWN } from '../geometry/town';
 
 interface TowerPlan {
   readonly across: number;
@@ -64,7 +65,7 @@ const ISLANDS_WET = 0.85;
 
 const [SULAWESI, , MINDANAO] = ISLANDS;
 const LOCALS = [
-  { x: lonToX(PIURA[0]) + 0.05, z: latToZ(PIURA[1]) - 0.35, y: 2.6, foot: 1.05, height: 1.9 },
+  { x: TOWN.x + 0.1, z: TOWN.z - 1.75, y: 3.1, foot: 0.98, height: 1.75 },
   {
     x: lonToX(SULAWESI.lonE) + 0.2,
     z: latToZ(SULAWESI.latN) - 0.5,

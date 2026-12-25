@@ -5,16 +5,15 @@ import { finishMesh, meshOf, registered } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import { namedGroup } from '@core/scene/parts';
 import { chainShaderPatch, glslFloat } from '@core/scene/shaderPatch';
-import { PIURA } from '../../model/layout';
-import { altitudeToY, latToZ, lonToX } from '../../model/scale';
+import { altitudeToY } from '../../model/scale';
 import { LAND, SEA } from '../../theme';
 import { FINISHES } from '../finishes';
 import { eastGrid, otherSeaGrid, wallStrips, westGrid } from '../geometry/landGrids';
+import { TOWN } from '../geometry/town';
 import type { PartContext, PartName } from './context';
 import { NOISE_GLSL, OCEAN_GLSL } from './fields';
+import { buildTown } from './town';
 import { SEAM_GLSL } from './waterFaces';
-
-export const TOWN_INLAND = 0.2;
 
 const f = (value: number) => glslFloat(value, 4);
 
@@ -35,6 +34,7 @@ uniform vec3 uSnow;
 uniform vec3 uFoam;
 uniform vec3 uOtherSea;
 uniform vec2 uTown;
+uniform float uCoastRain;
 varying vec3 vGround;
 varying vec3 vUpward;
 varying float vDesert;
@@ -65,9 +65,16 @@ vec3 groundColour(float relief, vec3 upward) {
   float wash = .014 + .012 * noise2(vGround.xz * 9. + uTime * .25);
   colour = mix(colour, uFoam * 1.1, smoothstep(wash + .02, wash, above) * uRelief);
   vec2 town = vGround.xz - uTown;
-  float streets = step(.42, hash21(floor(town * 62.)));
-  float spread = length(town) + .04 * (noise2(town * 30.) - .5);
-  colour = mix(colour, vec3(1., .95, .86) * 1.15, smoothstep(.085, .05, spread) * mix(.25, 1., streets));
+  float away = length(town) + .05 * (noise2(town * 14.) - .5);
+  vec2 plot = floor(mat2(.92, .39, -.39, .92) * town * vec2(13., 9.));
+  vec3 crops = mix(uForest * 1.2, uSand * vec3(.86, .92, .5), hash21(plot));
+  float farmed = smoothstep(.62, .5, away) * step(.3, hash21(plot + 4.)) * step(.02, vDesert);
+  colour = mix(colour, crops * mix(.85, 1.1, relief), farmed * .8);
+  colour = mix(colour, uSand * vec3(1.12, 1.02, .86), smoothstep(.37, .3, away));
+  float bends = uTown.y - .47 + .09 * sin(vGround.x * 5.) + .03 * sin(vGround.x * 13.);
+  float river = smoothstep(.034 + .03 * uCoastRain, .018 + .03 * uCoastRain, abs(vGround.z - bends));
+  river *= smoothstep(.62, .4, vGround.y) * step(town.x, 1.);
+  colour = mix(colour, mix(vec3(.14, .42, .5), vec3(.32, .24, .13), uCoastRain * .6), river);
   return mix(colour, uOtherSea, smoothstep(-.4, -.6, vDesert));
 }
 `;
@@ -96,7 +103,7 @@ function groundMaterial(context: PartContext, group: PartName): MeshStandardMate
       uSnow: { value: new Color(LAND.snow) },
       uFoam: { value: new Color(SEA.foam) },
       uOtherSea: { value: new Color(FINISHES.otherSea.color) },
-      uTown: { value: new Vector2(lonToX(PIURA[0]) + TOWN_INLAND, latToZ(PIURA[1])) },
+      uTown: { value: new Vector2(TOWN.x, TOWN.z) },
     });
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>\n${GROUND_VERTEX}`)
@@ -183,6 +190,7 @@ export function* buildLand(context: PartContext): Steps<Land> {
   const piura = namedGroup('piura', root);
   const ground = (group: PartName, geometry: BufferGeometry) =>
     meshOf(context, geometry, groundMaterial(context, group));
+  piura.add(buildTown(context));
   southAmerica.add(ground('southAmerica', yield* eastGrid(coarseness)));
   yield;
   indonesia.add(ground('indonesia', yield* westGrid(coarseness)));

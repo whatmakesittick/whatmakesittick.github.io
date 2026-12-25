@@ -173,6 +173,7 @@ export class OceanFields {
     uPixel: { value: number };
     uStorms: { value: Vector4[] };
     uBurst: { value: Vector2 };
+    uCoastRain: { value: number };
   };
   private readonly size = new Vector2();
   private readonly pixels = new Uint16Array(WIDTH * ROWS * CHANNELS);
@@ -196,10 +197,12 @@ export class OceanFields {
       uPixel: { value: 0 },
       uStorms: { value: Array.from({ length: TOWERS }, () => new Vector4()) },
       uBurst: { value: new Vector2() },
+      uCoastRain: { value: 0 },
     };
   }
 
-  write({ depthM, kelvinM, rossbyM, levelCm, surfaceC, windMs }: DrawnOcean): void {
+  write({ depthM, kelvinM, rossbyM, levelCm, surfaceC, windMs, coastRain }: DrawnOcean): void {
+    this.uniforms.uCoastRain.value = coastRain;
     const rows = [
       [depthM, kelvinM, rossbyM, levelCm],
       [surfaceC, windMs],
