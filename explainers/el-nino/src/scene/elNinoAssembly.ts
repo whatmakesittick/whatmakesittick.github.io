@@ -2,9 +2,11 @@ import type { MaterialLibrary, PartGroup } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
 import { compileHidden } from '@core/scene/warmUp';
-import type { AssemblyState, PartId } from '../ids';
+import type { AssemblyState, PartId, WaveKind } from '../ids';
 import { lonToX } from '../model/scale';
+import { leadPulse } from '../model/waves';
 import { createAnchors } from './anchors';
+import type { Leads } from './anchors';
 import type { Assembly, AssemblyResources } from './assembly';
 import { SettlingOcean } from './drawnOcean';
 import { Flattening } from './flattening';
@@ -19,6 +21,18 @@ const LIFTS = { land: 0.012, sky: 0.03 } as const;
 const LEAST_BURST = 0.001;
 const FIRST_DISTANCE = 40;
 
+type Kept = Pick<AssemblyState, 'extras' | 'kit' | 'view'> & { readonly leads: Leads };
+
+function kept({ ocean, extras, kit, view }: AssemblyState): Kept {
+  const leadE = (kind: WaveKind) => leadPulse(ocean.pulses, kind)?.lonE ?? null;
+  return {
+    extras: { ...extras },
+    kit: { ...kit },
+    view: { ...view },
+    leads: { kelvin: leadE('kelvin'), rossby: leadE('rossby') },
+  };
+}
+
 function assemble(parts: Parts, context: PartContext, first: AssemblyState): Assembly {
   const { homes, groups, air, gear, edge } = parts;
   const { fields, stillness, tracker } = context;
@@ -27,7 +41,7 @@ function assemble(parts: Parts, context: PartContext, first: AssemblyState): Ass
   const { drawn } = settling;
   const flattening = new Flattening(first.view.trueShape);
   const anchors = createAnchors(parts);
-  let state = first;
+  let state = kept(first);
   let clock = 0;
   let distance = FIRST_DISTANCE;
   let shape: Shape = flattening.shape;
@@ -80,7 +94,7 @@ function assemble(parts: Parts, context: PartContext, first: AssemblyState): Ass
   };
 
   const refreshMoving = () => {
-    const { extras, kit, view } = state;
+    const { extras, kit, view, leads } = state;
     air.clouds.set(drawn, clock);
     air.rain.set(air.clouds.homes, drawn);
     if (!view.clouds) uniforms.uStorms.value.forEach((shadow) => shadow.setW(0));
@@ -91,7 +105,7 @@ function assemble(parts: Parts, context: PartContext, first: AssemblyState): Ass
       gear.argo.set(kit, drawn, shape.small);
       gear.satellite.set(kit, shape.small);
     }
-    anchors.place(state, drawn);
+    anchors.place(drawn, leads);
     edge.set(shape.edge, distance);
   };
 
@@ -116,7 +130,7 @@ function assemble(parts: Parts, context: PartContext, first: AssemblyState): Ass
   return {
     root: homes.root,
     setState(next) {
-      state = next;
+      state = kept(next);
       settling.take(next.ocean);
       flattening.aim(next.view.trueShape, stillness);
       refresh();

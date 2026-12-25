@@ -1,4 +1,4 @@
-import { clamp, easeInOutCubic, lerp, smoothstep } from '@core/math';
+import { easeInOutCubic, lerp, smoothstep } from '@core/math';
 import type { OceanReading } from '../ids';
 import { SAMPLE_COUNT, UNITS_PER_LAYER_METRE, levelToY, sampleAt } from '../model/scale';
 import { FLOAT_HOMES_E } from '../model/waves';
@@ -56,9 +56,7 @@ const SIZE = SCALARS_FROM + SCALAR_IDS.length;
 
 export const SETTLE_SECONDS = 0.9;
 const LONGEST_STEP_MONTHS = 1;
-const FOLLOWS_SURFACE_M = { from: 40, to: 130 } as const;
-
-export const BORDER_RULE = FOLLOWS_SURFACE_M;
+export const BORDER_RULE = { from: 40, to: 130 } as const;
 
 function viewsOf(values: Float32Array): DrawnOcean {
   const arrays: Partial<Record<ArrayId, Float32Array>> = {};
@@ -152,7 +150,7 @@ export function surfaceYAt({ levelCm }: DrawnOcean, lonE: number): number {
 }
 
 export function layerY(depthM: number, surfaceY: number): number {
-  const follows = 1 - smoothstep(depthM, FOLLOWS_SURFACE_M.from, FOLLOWS_SURFACE_M.to);
+  const follows = 1 - smoothstep(depthM, BORDER_RULE.from, BORDER_RULE.to);
   return surfaceY * follows - depthM * UNITS_PER_LAYER_METRE;
 }
 
@@ -162,8 +160,4 @@ export function borderYAt(ocean: DrawnOcean, lonE: number): number {
 
 export function largestOf(values: ArrayLike<number>): number {
   return Array.from(values).reduce((most, value) => Math.max(most, Math.abs(value)), 0);
-}
-
-export function heldLon(lonE: number, from: number, to: number): number {
-  return clamp(lonE, from, to);
 }

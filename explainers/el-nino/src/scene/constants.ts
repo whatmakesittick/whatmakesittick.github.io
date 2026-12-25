@@ -11,7 +11,6 @@ export const LAYERS = {
   thermometer: 6,
   rising: 7,
   wind: 8,
-  rain: 9,
   glow: 10,
   edge: 11,
 } as const;

@@ -1,6 +1,5 @@
 import { BackSide, Color, Mesh, SphereGeometry, Vector3 } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
-import { neverHit } from './hits';
 import { SEA } from '../../theme';
 import { LAYERS } from '../constants';
 import { shaded } from './context';
@@ -64,7 +63,7 @@ export function buildRoom(context: PartContext): Mesh {
   mesh.name = 'room';
   mesh.renderOrder = LAYERS.room;
   mesh.frustumCulled = false;
-  mesh.raycast = neverHit;
+  mesh.raycast = () => undefined;
   mesh.onBeforeRender = (renderer, _scene, camera) => context.fields.measure(renderer, camera);
   return mesh;
 }

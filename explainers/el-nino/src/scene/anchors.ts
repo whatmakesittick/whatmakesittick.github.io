@@ -1,10 +1,11 @@
 import type { Object3D } from 'three';
+import { clamp } from '@core/math';
 import { anchorAt } from '@core/scene/parts';
 import { PART_IDS } from '../ids';
-import type { AssemblyState, PartId, Point, WaveKind } from '../ids';
+import type { PartId, Point, WaveKind } from '../ids';
 import { BEHIND_GLASS_Z, BUOY_LONS_E, SCHOOL, THERMOMETER_BOX, UPWELLING_X } from '../model/layout';
 import { EAST_EDGE_E, UNITS_PER_LAYER_METRE, WEST_EDGE_E, lonToX, xToLon } from '../model/scale';
-import { FLOAT_HOMES_E, leadPulse } from '../model/waves';
+import { FLOAT_HOMES_E } from '../model/waves';
 import { borderYAt, surfaceYAt } from './drawnOcean';
 import type { DrawnOcean } from './drawnOcean';
 import { LOOP_TOP_Y, LOOP_Z } from './parts/airLoop';
@@ -31,9 +32,11 @@ const WAVES: readonly (readonly [PartId, WaveKind])[] = [
   ['rossbyWave', 'rossby'],
 ];
 
+export type Leads = Readonly<Record<WaveKind, number | null>>;
+
 export interface Anchors {
   readonly all: ReadonlyMap<PartId, Object3D>;
-  place(state: AssemblyState, ocean: DrawnOcean): void;
+  place(ocean: DrawnOcean, leads: Leads): void;
 }
 
 export function createAnchors({ groups, air, gear }: Parts): Anchors {
@@ -79,23 +82,23 @@ export function createAnchors({ groups, air, gear }: Parts): Anchors {
     all.get('satellite')?.position.set(0, 0, 0);
   };
 
-  const placeWaves = ({ ocean }: AssemblyState, drawn: DrawnOcean) =>
+  const placeWaves = (ocean: DrawnOcean, leads: Leads) =>
     WAVES.forEach(([id, kind]) => {
-      const pulse = leadPulse(ocean.pulses, kind);
+      const leadE = leads[kind];
       const anchor = all.get(id);
-      if (anchor) anchor.visible = pulse !== null;
-      if (!pulse) return;
-      const lonE = Math.min(Math.max(pulse.lonE, WEST_EDGE_E), EAST_EDGE_E);
-      move(id, [lonToX(lonE), borderYAt(drawn, lonE), FACE_Z]);
+      if (anchor) anchor.visible = leadE !== null;
+      if (leadE === null) return;
+      const lonE = clamp(leadE, WEST_EDGE_E, EAST_EDGE_E);
+      move(id, [lonToX(lonE), borderYAt(ocean, lonE), FACE_Z]);
     });
 
   return {
     all,
-    place(state, ocean) {
+    place(ocean, leads) {
       placeWater(ocean);
       placeAir(ocean);
       placeGear(ocean);
-      placeWaves(state, ocean);
+      placeWaves(ocean, leads);
     },
   };
 }

@@ -1,4 +1,4 @@
-import { AdditiveBlending, Color, Mesh } from 'three';
+import { AdditiveBlending, Color, Mesh, Vector2 } from 'three';
 import { LAYERS } from '../constants';
 import { largestOf } from '../drawnOcean';
 import type { DrawnOcean } from '../drawnOcean';
@@ -13,13 +13,13 @@ type WavePart = 'kelvinWave' | 'rossbyWave';
 interface WaveTone {
   readonly deeper: string;
   readonly shallower: string;
-  readonly channel: 'g' | 'b';
+  readonly share: readonly [kelvin: number, rossby: number];
   readonly way: 1 | -1;
 }
 
 const TONES: Readonly<Record<WavePart, WaveTone>> = {
-  kelvinWave: { deeper: '#5ff3e4', shallower: '#58a6ff', channel: 'g', way: 1 },
-  rossbyWave: { deeper: '#b594ff', shallower: '#b594ff', channel: 'b', way: -1 },
+  kelvinWave: { deeper: '#5ff3e4', shallower: '#58a6ff', share: [1, 0], way: 1 },
+  rossbyWave: { deeper: '#b594ff', shallower: '#b594ff', share: [0, 1], way: -1 },
 };
 const LEVELS = [-0.62, 0.62];
 const FULL_GLOW_M = 22;
@@ -27,6 +27,7 @@ const LEAST_SEEN_M = 0.6;
 
 const VERTEX = /* glsl */ `
 ${OCEAN_GLSL}
+uniform vec2 uShare;
 varying float vOff;
 varying float vAlong;
 varying float vPush;
@@ -35,7 +36,7 @@ void main() {
   float border = layerY(depthAt(water, position.z), levelAt(water, position.z));
   vOff = position.y;
   vAlong = position.x + max(position.z, 0.);
-  vPush = water.CHANNEL;
+  vPush = dot(water.gb, uShare);
   vec3 at = position + normal * .006;
   at.y = border + position.y;
   gl_Position = projectionMatrix * modelViewMatrix * vec4(at, 1.);
@@ -68,7 +69,7 @@ export interface WaveGlow {
 }
 
 export function buildWaveGlow(context: PartContext, part: WavePart): WaveGlow {
-  const { deeper, shallower, channel, way } = TONES[part];
+  const { deeper, shallower, share, way } = TONES[part];
   const material = shaded(
     context,
     part,
@@ -76,9 +77,10 @@ export function buildWaveGlow(context: PartContext, part: WavePart): WaveGlow {
       uDeeper: { value: new Color(deeper) },
       uShallower: { value: new Color(shallower) },
       uWay: { value: way },
+      uShare: { value: new Vector2(...share) },
     },
     {
-      vertexShader: VERTEX.replace('CHANNEL', channel),
+      vertexShader: VERTEX,
       fragmentShader: FRAGMENT,
       transparent: true,
       depthWrite: false,
