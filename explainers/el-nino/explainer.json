@@ -1,0 +1,13 @@
+{
+  "slug": "el-nino",
+  "tags": ["earth", "weather", "physics"],
+  "topic": "El Niño",
+  "cover": "cover.webp",
+  "entry": "src/index.ts",
+  "chapters": "chapters.html",
+  "locales": ["en", "zh", "es", "uk", "pt", "fr", "de", "ja"],
+  "social": {
+    "image": "social/og-image.png",
+    "alt": "A slab of the Pacific Ocean cut open along the equator, with warm water in orange on top of cold blue water, next to the title How El Niño tips an ocean"
+  }
+}

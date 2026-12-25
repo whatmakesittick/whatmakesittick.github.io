@@ -1,0 +1,72 @@
+:root {
+  --enso-surface: #ff8a66;
+  --enso-layer: #5cc4d6;
+}
+
+:root[data-theme='light'] {
+  --enso-surface: #c2411f;
+  --enso-layer: #17708a;
+}
+
+.chapter .readouts :is(dt, dd) {
+  hyphenate-limit-chars: 14;
+  text-wrap: balance;
+}
+
+.chapter .chip-row + p {
+  margin-top: 18px;
+}
+
+.chapter .aside {
+  margin: 0 0 16px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.chip:is([data-action='shape'], [data-action='waves']) {
+  --tone: var(--enso-layer);
+}
+
+.chip:is([data-action='year'], [data-action='moment']) {
+  --tone: var(--enso-surface);
+}
+
+.enso-graph {
+  max-width: 480px;
+  margin: 20px 0 16px;
+}
+
+.enso-graph__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.enso-graph__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.enso-graph__legend [data-series]::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 3px;
+  margin-right: 6px;
+  border-radius: 2px;
+  vertical-align: middle;
+  background: var(--series);
+}
+
+.enso-graph__legend [data-series='surface'] {
+  --series: var(--enso-surface);
+}
+
+.enso-graph__legend [data-series='layer'] {
+  --series: var(--enso-layer);
+}
