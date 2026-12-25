@@ -7,7 +7,7 @@ import { AIR } from '../../theme';
 import { LAYERS, TOWERS } from '../constants';
 import type { DrawnOcean } from '../drawnOcean';
 import { instancesOf } from '../geometry/attributes';
-import { FAIR_CLOUDS, LOCAL_CLOUDS } from './cloudHomes';
+import { FAIR_CLOUDS, LOCAL_CLOUDS, localRains } from './cloudHomes';
 import type { CloudHome } from './cloudHomes';
 import { SEE_THROUGH, shaded } from './context';
 import type { PartContext } from './context';
@@ -134,8 +134,9 @@ export function buildRain(context: PartContext): Rain {
   mesh.renderOrder = LAYERS.rainBehind;
   return {
     mesh,
-    set(homes, { stormsE, stormsHalfWidth, coastRain, islandRain }) {
-      const local = [coastRain, islandRain, islandRain];
+    set(homes, ocean) {
+      const { stormsE, stormsHalfWidth } = ocean;
+      const local = localRains(ocean);
       rains.forEach((rain, index) => {
         const isTower = index < TOWERS;
         const { x, y, z, foot } = homes[isTower ? index : index + FAIR_CLOUDS];

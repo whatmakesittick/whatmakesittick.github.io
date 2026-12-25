@@ -19,7 +19,7 @@ const GOLDEN_TURN = FULL_TURN * 0.381966;
 const TOWER = { body: 52, bumps: 40, anvil: 30 } as const;
 const LOCAL = { body: 24, bumps: 14, anvil: 12 } as const;
 const SHELF = { puffs: 11, reach: 1.08, thick: 0.2 } as const;
-const HEAP = { puffs: 10, spread: 0.74 } as const;
+const HEAP = { puffs: 10, spread: 0.74, lit: 0.7, sky: 1.5 } as const;
 const DEPTH_SHARE = 0.78;
 const ANVIL = { from: 0.8, thick: 0.17, reach: 1.62, leans: 0.62, dome: 0.16 } as const;
 
@@ -206,7 +206,7 @@ export interface PuffLight {
 }
 
 const TYPICAL = { foot: 1.5, height: 4.4 } as const;
-const SHADES = { sun: 1.15, sky: 0.62, spread: 0.7 } as const;
+const SHADES = { sun: 1, sky: 0.62, spread: 0.7 } as const;
 
 function shadeToward(
   direction: readonly number[],
@@ -256,6 +256,10 @@ export function puffLights(puffs: readonly Puff[], key: readonly number[]): Puff
       shared.sky += own[near].sky * weight;
       shared.weight += weight;
     });
-    return { sun: shared.sun / shared.weight, sky: shared.sky / shared.weight };
+    const lit = home >= TOWERS && home < TOWERS + FAIR_CLOUDS ? HEAP.lit : 0;
+    return {
+      sun: lerp(shared.sun / shared.weight, 1, lit),
+      sky: lerp(shared.sky / shared.weight, HEAP.sky, lit),
+    };
   });
 }

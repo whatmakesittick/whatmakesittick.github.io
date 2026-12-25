@@ -102,7 +102,7 @@ void main() {
   float lump = broad.r * .62 + fine.r * .38;
   float wisp = broad.g * .55 + fine.g * .45;
   float edge = 1. - far - mix((1. - lump) * .46, (1. - wisp) * .85, thin);
-  float alpha = smoothstep(0., mix(.13, .5, thin), edge) * mix(1., .72, thin);
+  float alpha = smoothstep(0., mix(.2, .5, thin), edge) * mix(1., .72, thin);
   alpha *= smoothstep(0., .5, vLook.z) * smoothstep(.01, .12, uRelief);
   alpha *= smoothstep(-.1, .06, vGlow.z + (lump - .5) * .24);
   if (alpha < .004) discard;
@@ -120,8 +120,8 @@ void main() {
   float sky = vGlow.y * (.62 + .38 * normal.y);
   vec3 dark = uShade * mix(.34, 1.02, sky) * mix(.74, 1.16, lump);
   vec3 warm = uLit * mix(.9, 1.04, lump);
-  vec3 colour = mix(dark, mix(uShade, uLit, .46) * vec3(.9, .98, 1.1), smoothstep(0., .42, sun));
-  colour = mix(colour, warm, smoothstep(.26, .82, sun));
+  vec3 colour = mix(dark, mix(uShade, uLit, .4) * vec3(.88, .98, 1.14), smoothstep(0., .42, sun));
+  colour = mix(colour, warm, smoothstep(.2, .7, sun));
   colour *= mix(.58, 1., smoothstep(-.05, .55, vGlow.z));
   vec3 sea = temperatureColour(surfaceC(vSpot.x, vSpot.z));
   colour += sea * (.6 - .6 * normal.y) * exp(-max(vGlow.z, 0.) / .6) * .22 * uTemperature;

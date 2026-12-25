@@ -13,5 +13,5 @@ export const FINISHES = {
   argo: { color: MARKERS.argo, roughness: 0.35, metalness: 0.05 },
   dark: { color: '#1c222b', roughness: 0.45, metalness: 0.4 },
   gold: { color: '#e2b04c', roughness: 0.3, metalness: 0.85 },
-  panel: { color: '#25407c', roughness: 0.25, metalness: 0.5, side: DoubleSide },
+  panel: { color: '#2a4d9c', roughness: 0.5, metalness: 0.1, side: DoubleSide },
 } as const satisfies Record<string, MaterialFinish>;

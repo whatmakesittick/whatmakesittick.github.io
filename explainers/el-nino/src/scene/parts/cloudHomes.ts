@@ -60,6 +60,7 @@ const WEST_SOFTNESS = 1.6;
 const EAST_LIMIT = 10.4;
 
 const ISLANDS_DRY = 0.36;
+const ISLANDS_WET = 0.85;
 
 const [SULAWESI, , MINDANAO] = ISLANDS;
 const LOCALS = [
@@ -120,9 +121,13 @@ export function placeFairClouds(homes: CloudHome[], ocean: DrawnOcean, clock: nu
   }
 }
 
-export function placeLocalClouds(homes: CloudHome[], { coastRain, islandRain }: DrawnOcean): void {
-  const wet = smoothstep(islandRain, ISLANDS_DRY, 0.85);
-  const strengths = [coastRain, wet, wet];
+export function localRains({ coastRain, islandRain }: DrawnOcean): readonly number[] {
+  const overIslands = smoothstep(islandRain, ISLANDS_DRY, ISLANDS_WET);
+  return [coastRain, overIslands, overIslands];
+}
+
+export function placeLocalClouds(homes: CloudHome[], ocean: DrawnOcean): void {
+  const strengths = localRains(ocean);
   LOCALS.forEach(({ x, y, z, foot, height }, index) => {
     const home = homes[TOWERS + FAIR.count + index];
     const strength = smoothstep(strengths[index], 0, 1);

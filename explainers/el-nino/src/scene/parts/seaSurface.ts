@@ -83,11 +83,17 @@ void main() {
   ray.y = abs(ray.y);
   vec3 sky = mix(skyAt(ray), uCloud * .34, shade * .55);
   colour = mix(colour, sky, fresnel);
-  vec3 sharp = normalize(normal + vec3(tiny.y, 0., tiny.x) * .3 + vec3(fine.y, 0., fine.x) * .12);
+  vec2 turned = mat2(.8, .6, -.6, .8) * vSpot.xz;
+  vec2 shaken = turned * vec2(1.13, 2.05) + broad.xy * .35 - drift * 2.7;
+  vec3 sparks = texture2D(uRipples, shaken).xyz * 2. - 1.;
+  vec3 sharp = normalize(normal + vec3(sparks.y, 0., sparks.x) * .32 + vec3(tiny.y, 0., tiny.x) * .16);
   vec3 bounced = reflect(-view, sharp);
   float path = smoothstep(.986, 1., dot(bounced, normalize(vec3(.5, .34, -.8))));
   path = max(path, smoothstep(.986, 1., dot(bounced, normalize(vec3(-.52, .36, -.78)))));
-  colour += mix(water, vec3(1., .97, .92), .7) * path * .62 * (1. - shade);
+  float patches = smoothstep(.3, .75, noise2(vSpot.xz * vec2(.9, 1.5) + drift * 6.));
+  float close = mix(1., .5, smoothstep(14., 44., distance(cameraPosition, vWorld)));
+  path *= sqrt(path) * mix(.35, 1., patches) * close * (1. - shade) * uRelief;
+  colour += mix(water, vec3(1., .97, .92), .7) * path * .72;
 
   float edge = smoothstep(.09, .0, -vSpot.z) * step(vSpot.x, 8.5);
   colour += water * edge * .22;

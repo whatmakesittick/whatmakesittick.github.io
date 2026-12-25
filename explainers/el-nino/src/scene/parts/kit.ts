@@ -67,7 +67,7 @@ varying vec2 vBeam;
 void main() {
   float sides = 1. - smoothstep(.72, 1., abs(vBeam.x));
   float rays = .8 + .2 * sin(vBeam.x * 24.);
-  float light = mix(.05, .32, vBeam.y * vBeam.y) * sides * rays * uFade;
+  float light = mix(.13, .3, vBeam.y) * sides * rays * uFade;
   gl_FragColor = vec4(dimmed(uColour) * light, 1.);
   #include <colorspace_fragment>
 }
@@ -287,7 +287,7 @@ export function buildSatellite(context: PartContext): Satellite {
       },
     ),
   );
-  fan.renderOrder = LAYERS.glow;
+  fan.renderOrder = LAYERS.rainBehind;
   body.add(fan);
   const track = { value: 0 };
   const over = { value: 0 };
