@@ -55,7 +55,8 @@ function* instruments(context: PartContext) {
 }
 
 function* weather(context: PartContext) {
-  const clouds = buildClouds(context, context.tracker.track(yield* billowTexture()));
+  const billows = context.tracker.track(yield* billowTexture());
+  const clouds = yield* buildClouds(context, billows);
   yield;
   const rain = buildRain(context);
   const trades = buildWind(context, 'tradeWind');
@@ -72,6 +73,7 @@ export interface Parts {
   readonly air: Returned<ReturnType<typeof weather>>;
   readonly gear: Returned<ReturnType<typeof instruments>>;
   readonly edge: ReturnType<typeof buildFrontEdge>;
+  readonly otherSea: Object3D;
 }
 
 export function* buildParts(context: PartContext): Steps<Parts> {
@@ -126,5 +128,5 @@ export function* buildParts(context: PartContext): Steps<Parts> {
   homes.ocean.add(gear.satellite.track);
   homes.land.add(...land.root.children);
   root.add(buildRoom(context));
-  return { homes, groups, air, gear, edge };
+  return { homes, groups, air, gear, edge, otherSea: land.otherSea };
 }

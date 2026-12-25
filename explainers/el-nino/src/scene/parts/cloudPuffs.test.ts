@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import { runNow } from '@core/scene/pacing';
 import type { DrawnOcean } from '../drawnOcean';
 import { TOWERS } from '../constants';
 import { HOMES, createHomes, placeTowers } from './cloudHomes';
-import { cloudPuffs, puffLights } from './cloudPuffs';
+import { cloudPuffs } from './cloudPuffs';
+import { puffLights } from './puffLights';
 
-const KEY = [-1, 0, 0];
+const KEY = [-1, 0, 0] as const;
 
 function stormsAt(stormsE: number, stormsShift: number): DrawnOcean {
   return { stormsE, stormsHalfWidth: 30, stormsTopKm: 15, stormsShift } as DrawnOcean;
@@ -19,7 +21,8 @@ describe('the clouds', () => {
 
   it('are lit on the side of the sun', () => {
     const puffs = cloudPuffs(1);
-    const lights = puffLights(puffs, KEY);
+    const lights = runNow(puffLights(puffs, KEY));
+    expect(lights).toHaveLength(puffs.length);
     const side = (isSunny: boolean) => {
       const values = puffs.flatMap(({ at, home }, index) =>
         home < TOWERS && at[0] < -0.5 === isSunny && at[1] < 0.6 ? [lights[index].sun] : [],

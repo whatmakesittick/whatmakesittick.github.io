@@ -19,7 +19,7 @@ const GOLDEN_TURN = FULL_TURN * 0.381966;
 const TOWER = { body: 52, bumps: 40, anvil: 30 } as const;
 const LOCAL = { body: 32, bumps: 22, anvil: 0 } as const;
 const SHELF = { puffs: 11, reach: 1.08, thick: 0.2 } as const;
-const HEAP = { puffs: 10, spread: 0.74, lit: 0.7, sky: 1.5 } as const;
+const HEAP = { puffs: 10, spread: 0.74 } as const;
 const DEPTH_SHARE = 0.78;
 const ANVIL = { from: 0.8, thick: 0.17, reach: 1.62, leans: 0.62, dome: 0.16 } as const;
 
@@ -209,68 +209,4 @@ export function cloudPuffs(share: number): Puff[] {
     ...homes(FAIR_CLOUDS, TOWERS).flatMap((home) => heap(home, random)),
     ...homes(LOCAL_CLOUDS, TOWERS + FAIR_CLOUDS).flatMap((home) => tall(home, LOCAL)),
   ];
-}
-
-export interface PuffLight {
-  readonly sun: number;
-  readonly sky: number;
-}
-
-const TYPICAL = { foot: 1.5, height: 4.4 } as const;
-const SHADES = { sun: 1, sky: 0.62, spread: 0.7 } as const;
-
-function shadeToward(
-  direction: readonly number[],
-  spot: readonly number[],
-  others: readonly (readonly number[])[],
-): number {
-  return others.reduce((sum, other) => {
-    const away = [0, 1, 2].map((axis) => other[axis] - spot[axis]);
-    const along = away.reduce((total, value, axis) => total + value * direction[axis], 0);
-    if (along <= 0) return sum;
-    const beside = away.reduce((total, value) => total + value * value, 0) - along * along;
-    const radius = other[3];
-    const cover = Math.exp(-beside / (radius * radius * SHADES.spread));
-    return sum + cover * Math.min(along / radius, 1) * other[4];
-  }, 0);
-}
-
-export function puffLights(puffs: readonly Puff[], key: readonly number[]): PuffLight[] {
-  const { foot, height } = TYPICAL;
-  const up = [0, 1, 0];
-  const balls = puffs.map(({ at, size, thin }) => [
-    at[0] * foot,
-    at[1] * height,
-    at[2] * foot,
-    Math.sqrt(size[0] * size[1]) * foot,
-    1 - 0.75 * thin,
-  ]);
-  const byHome = new Map<number, number[][]>();
-  puffs.forEach(({ home }, index) => {
-    byHome.set(home, [...(byHome.get(home) ?? []), balls[index]]);
-  });
-  const own = puffs.map(({ home }, index) => {
-    const others = byHome.get(home) ?? [];
-    return {
-      sun: Math.exp(-shadeToward(key, balls[index], others) * SHADES.sun),
-      sky: Math.exp(-shadeToward(up, balls[index], others) * SHADES.sky),
-    };
-  });
-  return puffs.map(({ home }, index) => {
-    const shared = { sun: 0, sky: 0, weight: 0 };
-    puffs.forEach((other, near) => {
-      if (other.home !== home) return;
-      const [x, y, z, radius] = balls[index];
-      const [toX, toY, toZ] = balls[near];
-      const weight = Math.exp(-((x - toX) ** 2 + (y - toY) ** 2 + (z - toZ) ** 2) / radius ** 2);
-      shared.sun += own[near].sun * weight;
-      shared.sky += own[near].sky * weight;
-      shared.weight += weight;
-    });
-    const lit = home >= TOWERS && home < TOWERS + FAIR_CLOUDS ? HEAP.lit : 0;
-    return {
-      sun: lerp(shared.sun / shared.weight, 1, lit),
-      sky: lerp(shared.sky / shared.weight, HEAP.sky, lit),
-    };
-  });
 }

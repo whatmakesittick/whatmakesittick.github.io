@@ -81,7 +81,8 @@ const SHORE = {
 const LOWLAND_KM = { least: 0.12, more: 0.45 } as const;
 const DESERT = { from: -2.6, to: -4.6, half: 0.9 } as const;
 const COAST_WOBBLE = 0.035;
-const OTHER_SEA_Y = -0.02;
+export const CARIBBEAN_Y = -0.02;
+export const CARIBBEAN_BED_Y = CARIBBEAN_Y - 0.05;
 const OTHER_SHORE = 0.09;
 
 function ridge(offset: number, half: number): number {
@@ -157,7 +158,7 @@ export function eastLandY(x: number, z: number): number {
   const lowland = LOWLAND_KM.least + LOWLAND_KM.more * hills(x * 1.7, z * 1.7, 4) ** 2;
   const km = (rangeKm(inland, lat, x, z) + lowland * rises) * smoothstep(sea, 0, 0.32);
   const y = shoreY(inland) + altitudeToY(km);
-  return dry === 1 ? y : lerp(OTHER_SEA_Y - 0.05, y, dry);
+  return dry === 1 ? y : lerp(CARIBBEAN_BED_Y, y, dry);
 }
 
 export function desertAt(x: number, z: number): number {
@@ -165,5 +166,3 @@ export function desertAt(x: number, z: number): number {
   const south = smoothstep(-lat, -DESERT.from, -DESERT.to);
   return south * (1 - smoothstep(inlandAt(x, z), DESERT.half * 0.55, DESERT.half));
 }
-
-export const CARIBBEAN_Y = OTHER_SEA_Y;

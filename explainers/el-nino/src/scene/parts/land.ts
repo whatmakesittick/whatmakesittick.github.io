@@ -1,5 +1,5 @@
 import { Color, Vector2 } from 'three';
-import type { BufferGeometry, Group, MeshStandardMaterial } from 'three';
+import type { BufferGeometry, Group, Mesh, MeshStandardMaterial } from 'three';
 import { STRUCTURE_GROUP, createMaterial } from '@core/scene/materials';
 import { finishMesh, meshOf, registered } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
@@ -33,6 +33,7 @@ uniform vec3 uSand;
 uniform vec3 uRidge;
 uniform vec3 uSnow;
 uniform vec3 uFoam;
+uniform vec3 uOtherSea;
 uniform vec2 uTown;
 varying vec3 vGround;
 varying vec3 vUpward;
@@ -50,7 +51,7 @@ vec3 groundColour(float relief, vec3 upward) {
   forest = mix(forest, vec3(.32, .36, .12), smoothstep(.55, .9, patches) * .5);
   vec3 sand = uSand * mix(.72, 1.14, relief + .2 * patches);
   vec3 rock = uRidge * mix(.5, 1.25, relief);
-  vec3 colour = mix(forest, sand, vDesert);
+  vec3 colour = mix(forest, sand, max(vDesert, 0.));
   float bare = smoothstep(1.9, 3.1, km + (relief - .5) * 1.6) * mix(.55, 1., vDesert);
   colour *= mix(.72, 1.12, smoothstep(.2, .75, relief));
   colour = mix(colour, rock, clamp(bare + smoothstep(.72, .9, steep) * .5 * step(.6, km), 0., 1.));
@@ -58,6 +59,7 @@ vec3 groundColour(float relief, vec3 upward) {
   colour = mix(colour, uSnow, snow);
   float level = levelAt(waterAt(vGround.x), vGround.z);
   float above = vGround.y - level;
+  if (above < -.02 - uRelief * 4. && vDesert > -.5) discard;
   float beach = smoothstep(.13, .06, above) * step(steep, .995);
   colour = mix(colour, uSand * 1.12, beach * .85);
   float wash = .014 + .012 * noise2(vGround.xz * 9. + uTime * .25);
@@ -66,7 +68,7 @@ vec3 groundColour(float relief, vec3 upward) {
   float streets = step(.42, hash21(floor(town * 62.)));
   float spread = length(town) + .04 * (noise2(town * 30.) - .5);
   colour = mix(colour, vec3(1., .95, .86) * 1.15, smoothstep(.085, .05, spread) * mix(.25, 1., streets));
-  return colour;
+  return mix(colour, uOtherSea, smoothstep(-.4, -.6, vDesert));
 }
 `;
 
@@ -93,6 +95,7 @@ function groundMaterial(context: PartContext, group: PartName): MeshStandardMate
       uRidge: { value: new Color(LAND.ridge) },
       uSnow: { value: new Color(LAND.snow) },
       uFoam: { value: new Color(SEA.foam) },
+      uOtherSea: { value: new Color(FINISHES.otherSea.color) },
       uTown: { value: new Vector2(lonToX(PIURA[0]) + TOWN_INLAND, latToZ(PIURA[1])) },
     });
     shader.vertexShader = shader.vertexShader
@@ -168,6 +171,7 @@ export interface Land {
   readonly root: Group;
   readonly southAmerica: Group;
   readonly indonesia: Group;
+  readonly otherSea: Mesh;
 }
 
 export function* buildLand(context: PartContext): Steps<Land> {
@@ -181,9 +185,7 @@ export function* buildLand(context: PartContext): Steps<Land> {
   yield;
   indonesia.add(ground('indonesia', yield* westGrid(coarseness)));
   yield;
-  root.add(
-    meshOf(context, wallStrips(), rockMaterial(context)),
-    finishMesh(context, otherSeaGrid(), STRUCTURE_GROUP, FINISHES.otherSea),
-  );
-  return { root, southAmerica, indonesia };
+  const otherSea = finishMesh(context, otherSeaGrid(), STRUCTURE_GROUP, FINISHES.otherSea);
+  root.add(meshOf(context, wallStrips(), rockMaterial(context)), otherSea);
+  return { root, southAmerica, indonesia, otherSea };
 }

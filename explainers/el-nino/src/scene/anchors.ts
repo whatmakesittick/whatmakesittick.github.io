@@ -79,7 +79,7 @@ export function createAnchors({ groups, air, gear }: Parts): Anchors {
     move('buoys', [lonToX(buoyE), surfaceYAt(ocean, buoyE) + BUOY_LIFT, BEHIND_GLASS_Z]);
     move('anchoveta', gear.school.middle.toArray());
     move('argo', gear.argo.body.position.toArray());
-    all.get('satellite')?.position.set(0, 0, 0);
+    move('satellite', gear.satellite.body.position.toArray());
   };
 
   const placeWaves = (ocean: DrawnOcean, leads: Leads) =>

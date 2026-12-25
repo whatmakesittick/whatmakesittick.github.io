@@ -5,7 +5,7 @@ import type { Point } from '../../ids';
 import { BAY, SLAB, eastCoastX, westCoastX } from '../../model/layout';
 import { zToLat } from '../../model/scale';
 import { gridFaces, shaped } from './attributes';
-import { CARIBBEAN_Y, desertAt, eastLandY } from './eastLand';
+import { CARIBBEAN_BED_Y, CARIBBEAN_Y, desertAt, eastLandY } from './eastLand';
 import { mainlandY, westLandY } from './westLand';
 import { BAY_COAST_X } from './faceLines';
 
@@ -19,6 +19,7 @@ const HIDDEN_BELOW_Y = -0.36;
 const BEHIND_WATER = 0.01;
 const OTHER_SEA = { rows: 40, columns: 4, south: -3.35, inland: 0.2 } as const;
 const ROWS_PER_SLICE = 24;
+const UNDER_THE_CARIBBEAN = -1;
 const WALL_STEP = 0.055;
 const BEFORE_WATER = 0.014;
 const SLOPE_WIDTH = 0.75;
@@ -45,8 +46,9 @@ export function* eastGrid(coarseness: number): Steps<BufferGeometry> {
     const coast = eastCoastX(zToLat(z));
     for (let column = 0; column <= columns; column += 1) {
       const x = coast + eastInland(column, columns, SLAB.east - coast);
-      positions.push(x, eastLandY(x, z), z);
-      deserts.push(desertAt(x, z));
+      const y = eastLandY(x, z);
+      positions.push(x, y, z);
+      deserts.push(y === CARIBBEAN_BED_Y ? UNDER_THE_CARIBBEAN : desertAt(x, z));
     }
     if (row % ROWS_PER_SLICE === 0) yield;
   }

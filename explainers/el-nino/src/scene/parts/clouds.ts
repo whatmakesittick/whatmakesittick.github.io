@@ -9,6 +9,7 @@ import {
   Vector4,
 } from 'three';
 import type { Camera, Texture, InstancedBufferAttribute } from 'three';
+import type { Steps } from '@core/scene/pacing';
 import { AIR } from '../../theme';
 import { CLOUD_KEY_DIRECTION, LAYERS, RIM_DIRECTION } from '../constants';
 import type { DrawnOcean } from '../drawnOcean';
@@ -22,8 +23,9 @@ import {
   placeTowers,
 } from './cloudHomes';
 import type { CloudHome } from './cloudHomes';
-import { cloudPuffs, puffLights } from './cloudPuffs';
+import { cloudPuffs } from './cloudPuffs';
 import type { Puff } from './cloudPuffs';
+import { puffLights } from './puffLights';
 import { SEE_THROUGH, shaded } from './context';
 import type { PartContext } from './context';
 import { OCEAN_GLSL } from './fields';
@@ -145,10 +147,10 @@ export interface Clouds {
   set(ocean: DrawnOcean, clock: number): void;
 }
 
-function puffTexture(puffs: readonly Puff[]): DataTexture {
+function* puffTexture(puffs: readonly Puff[]): Steps<DataTexture> {
   const places = puffs.flatMap(({ at, home }) => [...at, home]);
   const looks = puffs.flatMap(({ size, seed, thin }) => [...size, seed, thin]);
-  const lights = puffLights(puffs, PUFF_LIGHT_DIRECTION).flatMap(({ sun, sky }) => [
+  const lights = (yield* puffLights(puffs, PUFF_LIGHT_DIRECTION)).flatMap(({ sun, sky }) => [
     sun,
     sky,
     0,
@@ -181,7 +183,7 @@ function farthestFirst(
   };
 }
 
-export function buildClouds(context: PartContext, billows: Texture): Clouds {
+export function* buildClouds(context: PartContext, billows: Texture): Steps<Clouds> {
   const puffs = cloudPuffs(PUFF_SHARE[context.software ? 'software' : 'full']);
   const geometry = instancesOf(new PlaneGeometry(1, 1), puffs.length, {
     aPuff: [puffs.map((_, index) => index), 1],
@@ -194,7 +196,7 @@ export function buildClouds(context: PartContext, billows: Texture): Clouds {
     context,
     'stormClouds',
     {
-      uPuffs: { value: context.tracker.track(puffTexture(puffs)) },
+      uPuffs: { value: context.tracker.track(yield* puffTexture(puffs)) },
       uBillows: { value: billows },
       uHomes: { value: places },
       uShapes: { value: shapes },

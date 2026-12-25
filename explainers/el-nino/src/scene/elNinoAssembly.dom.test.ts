@@ -266,6 +266,13 @@ describe('the El Nino assembly', () => {
     expect(placeOf('thermocline').y).toBeLessThan(-1);
   });
 
+  it('keeps the satellite label with the satellite', () => {
+    build(stateAt(13, { extras: EVERYTHING }));
+    const body = assembly.root.getObjectByName('satellite');
+    expect(body).toBeDefined();
+    expect(placeOf('satellite').distanceTo(body?.position ?? new Vector3())).toBeLessThan(0.01);
+  });
+
   it('compiles what is hidden and puts it back', () => {
     build(stateAt(0.5));
     const before = shownIds();

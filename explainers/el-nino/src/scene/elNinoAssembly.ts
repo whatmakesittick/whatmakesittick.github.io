@@ -18,6 +18,7 @@ import { OceanFields } from './parts/fields';
 import { regionOf } from './regions';
 
 const LIFTS = { land: 0.012, sky: 0.03 } as const;
+const TOO_FLAT_FOR_TWO_SEAS = 0.12;
 const LEAST_BURST = 0.001;
 const FIRST_DISTANCE = 40;
 
@@ -34,7 +35,7 @@ function kept({ ocean, extras, kit, view }: AssemblyState): Kept {
 }
 
 function assemble(parts: Parts, context: PartContext, first: AssemblyState): Assembly {
-  const { homes, groups, air, gear, edge } = parts;
+  const { homes, groups, air, gear, edge, otherSea } = parts;
   const { fields, stillness, tracker } = context;
   const { uniforms } = fields;
   const settling = new SettlingOcean(first.ocean, stillness);
@@ -80,6 +81,7 @@ function assemble(parts: Parts, context: PartContext, first: AssemblyState): Ass
     homes.sky.scale.y = shape.sky;
     homes.land.position.y = LIFTS.land * shape.share;
     homes.sky.position.y = LIFTS.sky * shape.share;
+    otherSea.visible = shape.ocean > TOO_FLAT_FOR_TWO_SEAS;
     uniforms.uRelief.value = shape.ocean;
     uniforms.uFade.value = shape.small;
   };
