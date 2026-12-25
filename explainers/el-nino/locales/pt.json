@@ -72,7 +72,7 @@
       "trades": "Alísios mais fracos",
       "upwelling": "Menos água fria",
       "surface": "Leste mais quente",
-      "storms": "Tempestades a leste"
+      "storms": "Tempestades vão para leste"
     },
     "placeOptions": {
       "piura": "Piura, Peru",
@@ -126,6 +126,7 @@
     "centimetres": "cerca de {{value}} cm",
     "metresPerSecond": "{{value}} m/s",
     "degrees": "cerca de {{value}} °C",
+    "none": "sem diferença",
     "above": "{{value}} °C acima do normal",
     "below": "{{value}} °C abaixo do normal",
     "normal": "normal",
@@ -155,47 +156,49 @@
       "stronger": "Mais forte",
       "boundary": "Termoclina, mais funda no oeste",
       "level": "Mar, mais alto no oeste",
-      "scale": "Esticamos esta imagem, senão não haveria nada para ver. Nos primeiros 250 m, as alturas foram esticadas cerca de 11.000 vezes. Tudo o que fica mais fundo está espremido na faixa escura de baixo. A inclinação da superfície do mar foi esticada mais 80 vezes. O céu tem uma escala própria, e encolhemos o oceano da esquerda para a direita para ele caber na imagem. O controle mostra um oceano que já se acomodou, coisa que o de verdade nunca faz. A camada quente do painel é medida longe da costa, onde costuma ter uns 60 m de espessura."
+      "scale": "Esticamos esta imagem, senão não haveria nada para ver. Nos primeiros 250 m, as alturas foram esticadas cerca de 11.000 vezes, e a inclinação da superfície do mar, outras 80 vezes mais. Tudo o que fica mais fundo está espremido na faixa escura de baixo. O céu tem uma escala própria, e encolhemos o oceano da esquerda para a direita para ele caber na imagem. O oceano de verdade nunca fica tão acomodado quanto o do controle. O valor da camada quente é de um ponto bem longe da costa, onde ela costuma ter uns 60 m de espessura."
     },
     "cold": {
-      "depth": "Camada quente no leste",
+      "depth": "Camada quente, em alto-mar",
       "below": "Perto da costa, a 50 m",
-      "rise": "No equador, a água sobe",
+      "rise": "No equador, a água costuma subir",
       "riseValue": "de um a dois metros por dia",
       "catch": "Pesca de anchoveta, de 1997 a 1998",
       "catchValue": "queda de 78%",
       "scale": "Os peixes estão desenhados grandes demais, senão você não os veria. Quantos aparecem em cada tipo de ano é uma estimativa nossa, assim como o ano inteiro de La Niña."
     },
     "wave": {
-      "push": "Termoclina empurrada para baixo",
+      "push": "Termoclina mais funda que o normal, em até",
       "speed": "Velocidade de uma onda de Kelvin",
       "speedValue": "cerca de 10 km/h",
       "crossing": "Da rajada até a América do Sul",
       "crossingValue": "cerca de dois meses",
       "bump": "Elevação na superfície",
       "bumpValue": "de 15 a 20 cm",
-      "scale": "A elevação na superfície está muito mais esticada que a onda lá embaixo, e os flutuadores estão desenhados grandes demais. As datas exatas das rajadas são escolha nossa."
+      "scale": "A elevação na superfície está muito mais esticada que a onda lá embaixo, e os flutuadores estão desenhados grandes demais. As datas das rajadas são escolha nossa."
     },
     "loop": {
       "wind": "Vento alísio",
       "layer": "Camada quente no leste",
       "surface": "Superfície, centro",
       "edge": "Borda da água quente",
-      "scale": "Você só vê a metade norte do retângulo, porque tiramos a metade sul do oceano. As temperaturas dele são valores mensais reais. A espessura da camada quente é um cálculo nosso, feito a partir do calor medido. A força dos alísios em cada mês é uma estimativa nossa."
+      "scale": "Tiramos a metade sul do oceano, por isso você só vê metade do retângulo. As temperaturas dele são valores mensais reais. A espessura da camada quente é um cálculo nosso, feito a partir do calor medido. A força dos alísios é uma estimativa nossa."
     },
     "storms": {
       "effect": "O que aconteceu",
       "when": "Quando",
-      "scale": "O céu está muito menos esticado que a água. Com a mesma escala, as nuvens não caberiam em tela nenhuma. O lugar das tempestades em cada mês e a altura que elas atingem são estimativas nossas."
+      "scale": "O céu está muito menos esticado que a água, senão as nuvens não caberiam em tela nenhuma. O lugar das tempestades em cada mês e a altura que elas atingem são estimativas nossas."
     },
     "ending": {
+      "surface": "Superfície, centro",
+      "layer": "Camada quente no leste",
       "buoys": "Boias",
       "buoysValue": "quase 70, completas em dezembro de 1994",
       "argo": "Flutuadores Argo",
       "argoValue": "cerca de 4.000, vão a 2.000 m e sobem a cada 10 dias",
       "satellite": "Satélite",
       "satelliteValue": "um mapa do nível do mar a cada 10 dias",
-      "scale": "As boias, o flutuador Argo e o satélite estão desenhados grandes demais. Além disso, o satélite voa baixo demais, e tanto ele quanto o flutuador andam bem mais devagar que o calendário. O flutuador Argo está aqui como convidado, porque os primeiros só foram para o mar depois deste episódio. As temperaturas da superfície foram medidas. A espessura da camada quente é um cálculo nosso, feito a partir do calor medido. As datas e o tamanho das ondas que voltam são escolha nossa."
+      "scale": "As boias, o flutuador Argo e o satélite estão desenhados grandes demais. O satélite voa baixo demais, e tanto ele quanto o flutuador andam devagar demais para o calendário. Os primeiros flutuadores Argo só foram para o mar depois deste episódio, então o nosso está aqui como convidado. As temperaturas da superfície foram medidas. A espessura da camada quente é um cálculo nosso, feito a partir do calor medido, sem as ondas isoladas. As datas e o tamanho das ondas que voltam são escolha nossa."
     },
     "graph": {
       "label": "Gráfico com duas curvas ao longo de dois anos. A de cima mostra quanto a superfície está acima ou abaixo do normal; a de baixo, até que profundidade vai a camada quente no leste. Nos anos de El Niño, a curva de baixo vira meses antes da de cima.",
@@ -221,6 +224,7 @@
     "thermometer": "Niño 3.4",
     "indonesia": "Indonésia",
     "southAmerica": "América do Sul",
+    "piura": "Piura",
     "buoys": "boias",
     "argo": "flutuador Argo",
     "satellite": "satélite",
@@ -229,51 +233,51 @@
   "sections": {
     "tilt": {
       "title": "O oceano que o vento inclina",
-      "p1": "Este é o Oceano Pacífico, cortado ao longo do equador. Você está olhando para o norte. A Indonésia fica à esquerda, a América do Sul à direita, e entre as duas há cerca de 17.000 km de água. Nenhuma câmera consegue tirar esta foto, então nós a construímos para você. A cada dois a sete anos, o mar do meio e da direita esquenta mais que o normal, por mais ou menos um ano. O ar acima dele também muda e, com ele, o tempo em muitas partes do mundo. Isso é o El Niño. Aqui é janeiro de 1997, pouco antes de um deles começar.",
-      "p2": "Olhe para o corte. Em cima brilha uma camada de <strong>água quente</strong>. Embaixo dela há <strong>água fria</strong>, até o fundo. A linha clara entre as duas é a <strong>termoclina</strong>, a fronteira entre o quente e o frio. Nós a traçamos onde a água está a 20 °C. Agora siga a linha da esquerda para a direita. Ela sobe. Perto da Indonésia, fica a cerca de 150 m de profundidade. Perto da América do Sul, costuma ficar a apenas uns 30 a 50 m.",
-      "p3": "A água gosta de ficar plana, então alguma coisa tem que mantê-la inclinada. É o vento. Ao longo do equador sopram sem parar os <strong>ventos alísios</strong>, ou só alísios. Eles vêm do leste, ou seja, aqui da direita, a uns 20 km/h. Vão empurrando a água quente, e ela se acumula no oeste. Até a superfície fica inclinada: perto da Indonésia, o mar está cerca de meio metro mais alto do que perto do Peru.",
-      "p4": "E se o vento mudar? Arraste o controle para descobrir. Ele mostra o oceano alguns meses depois, quando a água já teve tempo de acompanhar. Tire o vento, e as duas inclinações somem. Deixe-o mais forte, e ainda mais água quente se acumula à esquerda.",
-      "p5": "Agora aperte “Proporção real”. O Pacífico tem cerca de 17.000 km de largura, mas em média só uns 4 km de profundidade. Ou seja, é mais de 4.000 vezes mais largo do que fundo. Para o tamanho que tem, é mais fino que uma folha de papel, e a camada quente é só uma película por cima. Então, que diferença faz a espessura dessa película? Pergunte aos peixes do Peru. É para lá que vamos."
+      "p1": "Este é o Oceano Pacífico, cortado ao longo do equador. Você está olhando para o norte. A Indonésia fica à esquerda, a América do Sul à direita, e entre as duas há cerca de 17.000 km de água. A cada dois a sete anos, o mar do meio e da direita esquenta mais que o normal, por mais ou menos um ano. Aí o tempo muda em muitas partes do mundo. Isso é o El Niño. Aqui é janeiro de 1997, pouco antes de um deles começar.",
+      "p2": "Olhe para o corte. Em cima brilha uma camada de <strong>água quente</strong>, e embaixo dela fica a <strong>água fria</strong>. A linha clara entre as duas é a <strong>termoclina</strong>. Nós a traçamos onde a água está a 20 °C. Siga a linha da esquerda para a direita: ela sobe. Perto da Indonésia, fica a cerca de 150 m de profundidade. Perto da América do Sul, costuma ficar a apenas uns 30 a 50 m.",
+      "p3": "A água gosta de ficar plana, então alguma coisa tem que mantê-la inclinada. É o vento. Os <strong>ventos alísios</strong>, ou só alísios, vêm do leste, então aqui sopram da direita para a esquerda. A uns 20 km/h, eles empurram a água quente para o oeste, e ela se acumula ali. Arraste o controle para mudar o vento.",
+      "p4": "Tire o vento, e a inclinação some. Deixe-o mais forte, e ainda mais água quente se acumula à esquerda. Você sempre vê o oceano alguns meses depois, quando a água já teve tempo de acompanhar. Até a superfície fica inclinada: perto da Indonésia, o mar costuma estar cerca de meio metro mais alto do que perto do Peru.",
+      "p5": "Agora aperte “Proporção real”. O Pacífico tem cerca de 17.000 km de largura, mas em média só uns 4 km de profundidade. Para o tamanho que tem, é mais fino que uma folha de papel, e a camada quente é só uma película por cima. Então, que diferença faz a espessura dessa película? Pergunte aos peixes do Peru."
     },
     "cold": {
       "title": "A água fria lá embaixo",
-      "p1": "Agora você está em frente à costa do Peru, na ponta direita do modelo. O Peru fica ao sul do equador, por isso o oceano dá aqui um passo na sua direção. É um ano normal. Veja como a água fria e azul chega perto da superfície.",
-      "p2": "Ela não fica parada ali. Os alísios levam embora a água da superfície, e água fria sobe de baixo para ocupar o lugar. As setas mostram isso. O nome é <strong>ressurgência</strong>, e ela é bem lenta: no equador, a água sobe só de um a dois metros por dia.",
-      "p3": "Mesmo lenta assim, ela sustenta um mundo inteiro. A água fria traz nutrientes, que funcionam como adubo. Deles vive o plâncton, seres minúsculos que ficam à deriva no mar. E do plâncton vive um peixinho prateado, a <strong>anchoveta</strong>. É um dos peixes mais pescados do mundo.",
-      "p4": "Agora mude o ano para “El Niño”. A camada quente fica tão grossa que a água fria fica fora de alcance. Um pouco de água ainda sobe, mas agora ela é quente e traz pouco alimento. Depois experimente “La Niña”, o contrário do El Niño. Os alísios sopram mais forte que o normal, e a água fria fica a apenas uns 30 m da superfície.",
-      "p5": "Os barcos de pesca sentiram. De 1997 a 1998, a pesca da anchoveta caiu 78%. Depois disso, o peixe se recuperou depressa. Os pescadores daqui conheciam a água quente muito antes dos cientistas. Ela chamava mais atenção perto do Natal, e é daí que vem o nome: em espanhol, El Niño quer dizer “o menino”, o Menino Jesus. Mas o que deixa a camada quente tão grossa? A resposta começa do outro lado do oceano."
+      "p1": "Agora você está em frente à costa do Peru, na ponta direita do modelo. O Peru fica ao sul do equador, por isso o oceano dá aqui um passo na sua direção. É um ano normal, e a água fria e azul chega perto da superfície.",
+      "p2": "Os alísios levam embora a água da superfície, e água fria sobe de baixo para ocupar o lugar. As setas mostram isso. O nome é <strong>ressurgência</strong>, e ela é bem lenta: no equador, a água sobe só de um a dois metros por dia.",
+      "p3": "Um mundo inteiro vive dela. A água fria traz nutrientes, que funcionam como adubo. Deles vive o plâncton, seres minúsculos que ficam à deriva no mar. E do plâncton vive um peixinho prateado, a <strong>anchoveta</strong>. É um dos peixes mais pescados do mundo.",
+      "p4": "Agora aperte “El Niño”. A camada quente fica tão grossa que a água fria sai do alcance. Um pouco de água ainda sobe, mas ela é quente e traz pouco alimento. Depois aperte “La Niña”, o contrário. Os alísios sopram mais forte que o normal. Em alto-mar, onde medimos, a água fria começa a apenas uns 30 m de profundidade, a metade do normal.",
+      "p5": "Os barcos de pesca sentiram. De 1997 a 1998, a pesca da anchoveta caiu 78%, mas o peixe se recuperou depressa. Os pescadores daqui conheciam a água quente muito antes dos cientistas. Ela chamava mais atenção perto do Natal, e é daí que vem o nome: em espanhol, El Niño quer dizer “o menino”, o Menino Jesus. Mas o que deixa a camada quente tão grossa?"
     },
     "wave": {
       "title": "O vento afrouxa",
-      "p1": "Fique de olho no lado esquerdo. De vez em quando aparecem ali uns riscos alaranjados. É vento soprando ao contrário. Por mais ou menos uma semana, ele vem do oeste, a 6 ou 7 metros por segundo, num trecho de uns 2.000 km. É uma <strong>rajada de oeste</strong>. Quase todo ano tem alguma, mas elas são mais comuns antes e durante um El Niño.",
-      "p2": "A rajada empurra a termoclina para baixo e deixa ali uma cova. Quando o vento passa, a cova não fica no lugar. Ela parte para o leste, sozinha. É uma <strong>onda de Kelvin</strong>, e você pode seguir o brilho turquesa dela ao longo da linha. Ela anda a uns 10 km/h, o ritmo de uma corrida leve. Leva cerca de dois meses para chegar à América do Sul.",
-      "p3": "Então a água quente atravessa correndo o oceano inteiro? Não. Aperte “Uma onda” e não tire os olhos dos <strong>flutuadores</strong> alaranjados. A onda passa por baixo deles. Eles se mexem um pouco e depois ficam para trás. É como a ola no estádio: ela dá a volta na arquibancada, mas ninguém sai do lugar.",
-      "p4": "Uma rajada forte sozinha empurra a termoclina de 20 a 30 m para baixo. Isso não basta para fazer um El Niño. Agora aperte “Várias ondas”. No começo de 1997, uma rajada veio atrás da outra, e as ondas foram se somando. No fim do ano, a termoclina do leste estava mais de 90 m abaixo do normal.",
-      "p5": "E a superfície? Ela sobe só de 15 a 20 cm quando uma onda passa. De um navio, você não notaria nada. Tudo o que importa acontece embaixo, longe dos olhos. Guarde isso, porque vai fazer diferença no final. Mas uma onda cruza o oceano em dois meses, e um El Niño dura cerca de um ano. O que o mantém vivo?"
+      "p1": "Fique de olho no lado esquerdo. De vez em quando aparecem ali uns riscos alaranjados. É uma <strong>rajada de oeste</strong>: vento soprando ao contrário. Por mais ou menos uma semana, a diferença em relação ao vento normal é de 6 a 7 metros por segundo, num trecho de uns 2.000 km. Isso acontece na maioria dos anos, mas é mais comum antes e durante um El Niño. Para ver de novo, aperte “Várias ondas”, mais abaixo.",
+      "p2": "A rajada empurra a termoclina para baixo e deixa ali um afundamento. Quando o vento passa, o afundamento não fica no lugar: parte para o leste, sozinho. É uma <strong>onda de Kelvin</strong>, e você pode seguir o brilho turquesa dela ao longo da linha. A uns 10 km/h, o ritmo de uma corrida leve, ela chega à América do Sul em cerca de dois meses.",
+      "p3": "Então a água quente atravessa correndo o oceano inteiro? Não. Aperte “Uma onda” e observe os <strong>flutuadores</strong> alaranjados. A onda passa por baixo deles. Eles se mexem um pouco e ficam para trás. É como a ola no estádio: ela dá a volta na arquibancada, mas ninguém sai do lugar.",
+      "p4": "Uma rajada forte sozinha empurra a termoclina de 20 a 30 m para baixo. Isso não basta para fazer um El Niño. Agora aperte “Várias ondas”. No começo de 1997, a camada quente já estava um pouco mais grossa que o normal, e então uma rajada veio atrás da outra. As ondas foram se somando. No fim do ano, a termoclina do leste estava mais de 90 m abaixo do normal.",
+      "p5": "E a superfície? Ela sobe só de 15 a 20 cm quando uma onda passa. De um navio, você não notaria nada. Tudo o que importa acontece embaixo, longe dos olhos. Mas uma onda atravessa em cerca de dois meses, e um El Niño dura cerca de um ano. O que o mantém vivo?"
     },
     "loop": {
       "title": "O ciclo que se alimenta sozinho",
-      "p1": "Olhe para o céu. Num ano normal, o ar sobe sobre a água quente, perto da Indonésia. Lá no alto, ele segue para o leste. Sobre a água fresca do leste, desce de novo e, rente ao mar, sopra de volta para o oeste. Esse último trecho são os ventos alísios. O ciclo completo se chama <strong>circulação de Walker</strong>.",
+      "p1": "Olhe para o céu. Num ano normal, o ar sobe sobre a água quente, perto da Indonésia, e segue lá no alto para o leste. Sobre a água mais fria do leste, desce de novo e, rente ao mar, sopra de volta para o oeste. Esse último trecho são os ventos alísios. O ciclo completo se chama <strong>circulação de Walker</strong>.",
       "p2": "Então o vento molda o oceano, e o oceano move o vento. Os alísios sopram porque o oeste é mais quente que o leste, normalmente uns 8 °C. O que acontece quando essa diferença diminui? Aperte os quatro botões, um depois do outro, e veja o que se acende.",
-      "p3": "Quando os alísios enfraquecem, menos água fria chega à superfície no leste. Então o leste esquenta. As <strong>tempestades</strong> vão atrás da água quente, e o ar que sobe vai junto. Agora o leste está quase tão quente quanto o oeste. Os alísios não param, mas ficam ainda mais fracos, e pronto: você está de volta ao primeiro botão. Nos anos 1960, o cientista Jacob Bjerknes descreveu esse ciclo. Ele o chamou de reação em cadeia.",
-      "p4": "Como saber que é mesmo um El Niño? Medindo a temperatura do mar. O contorno claro sobre a água marca o lugar. É um retângulo chamado <strong>Niño 3.4</strong>, e é de lá que vem o valor da superfície no painel. Normal quer dizer a média daquele mês. Se o retângulo passa meses pelo menos 0,5 °C acima dela, é El Niño. A partir de 1,5 °C, ele é forte; a partir de 2,0 °C, muito forte. Em novembro de 1997, foram 2,4 °C.",
-      "p5": "De junho a novembro de 1997, a água bem quente, de 28 °C ou mais, chegou cerca de 6.000 km mais a leste do que antes. As grandes nuvens de tempestade precisam de água mais ou menos assim, e por isso foram junto. E, quando as tempestades mudam de lugar, a chuva muda com elas. Quem fica com ela agora, e quem fica sem?"
+      "p3": "Quando os alísios enfraquecem, menos água fria chega à superfície no leste, e o leste esquenta. As <strong>tempestades</strong> vão atrás da água quente. A diferença entre o oeste e o leste diminui, e isso enfraquece ainda mais os alísios. Pronto: você está de volta ao primeiro botão. No fim de 1997, a diferença tinha quase sumido. Nos anos 1960, o cientista Jacob Bjerknes chamou esse ciclo de reação em cadeia.",
+      "p4": "É mesmo um El Niño? Para descobrir, os cientistas medem a temperatura do mar no retângulo de contorno claro, o <strong>Niño 3.4</strong>. É de lá que vem o valor “Superfície, centro”. Normal quer dizer a média daquele mês. Se o retângulo passa meses pelo menos 0,5 °C acima dela, é El Niño. A partir de 1,5 °C, ele é forte; a partir de 2,0 °C, muito forte. Em novembro de 1997, estava 2,4 °C acima do normal.",
+      "p5": "De junho a novembro de 1997, a água de 28 °C ou mais chegou cerca de 6.000 km mais a leste do que antes. Em dezembro, ela já ia de um lado ao outro. As grandes nuvens de tempestade precisam de água mais ou menos assim, por isso foram junto, e a chuva também. Quem fica com ela agora, e quem fica sem?"
     },
     "storms": {
       "title": "Quando as tempestades se mudam",
-      "p1": "As nuvens de tempestade crescem onde a água está mais quente. Ali o ar sobe e ergue torres de uns 15 a 17 km de altura. Num ano normal, elas ficam sobre a Indonésia. Agora procure: estão longe, no meio do oceano. Para quem vive em terra, isso pode significar chuva demais ou chuva de menos. Escolha um lugar.",
-      "p2": "Piura é uma cidade no norte do Peru. Numa estação chuvosa normal, caem ali uns 60 mm de chuva. Na de 1997-98, foram cerca de 30 vezes mais. A água quente tinha chegado à costa, e a chuva veio com ela.",
-      "p3": "Do outro lado do oceano, a chuva não veio. De março a dezembro de 1997, a Indonésia recebeu só cerca de metade da chuva normal. Florestas e plantações secas pegam fogo com facilidade. Em 2015, durante outro El Niño muito forte, 26.000 quilômetros quadrados queimaram ali entre junho e outubro. O El Niño não acendeu esses incêndios, mas piorou a situação.",
-      "p4": "Os efeitos vão muito além do Pacífico. Sobre o Atlântico, o El Niño muda os ventos lá no alto, e fica mais difícil um furacão se formar. Em 1997, 7 tempestades ali ficaram fortes o bastante para ganhar um nome. A média é de 9 a 10. O mundo inteiro também fica um pouco mais quente por um tempo, até cerca de 0,2 °C. Isso se soma ao aquecimento de longo prazo.",
-      "p5": "Então é o El Niño que decide o tempo? Não, ele só muda as chances, como um dado viciado. A Austrália, por exemplo, costuma sofrer com a seca nesses anos. Mas o El Niño de 1997-98, que foi muito forte, teve pouco efeito na maior parte do país. Mesmo assim, segundo uma estimativa, ele custou mais de 22.000 vidas no mundo todo. Em janeiro de 1998, a superfície do mar continua quase tão quente quanto no pico. Nada parece estar acabando. Ou será que existe um sinal que você ainda não viu?"
+      "p1": "As nuvens de tempestade crescem onde a água está mais quente. Ali o ar sobe e ergue torres de uns 15 a 17 km de altura. Num ano normal, elas ficam sobre a Indonésia. Agora estão longe, no meio do oceano. Em terra, isso pode significar chuva demais ou chuva de menos. Escolha um lugar.",
+      "p2": "Piura é uma cidade no norte do Peru. Numa estação chuvosa normal, caem ali uns 60 mm de chuva. Na de 1997-98, a água quente chegou à costa, e choveu cerca de 30 vezes mais.",
+      "p3": "Do outro lado do oceano, a Indonésia recebeu só cerca de metade da chuva normal de março a dezembro de 1997. Florestas e plantações secas pegam fogo com facilidade. Em 2015, durante outro El Niño muito forte, 26.000 quilômetros quadrados queimaram ali de junho a outubro. O El Niño não acendeu esses incêndios, mas piorou a situação.",
+      "p4": "O Atlântico fica mais à direita, fora do nosso modelo. Lá no alto, o El Niño muda os ventos sobre ele, e fica mais difícil um furacão se formar. Em 1997, só 7 tempestades ali ficaram fortes o bastante para ganhar um nome. A média é de 9 a 10. O mundo inteiro também esquenta por um tempo, até cerca de 0,2 °C, e isso se soma ao aquecimento de longo prazo.",
+      "p5": "Então é o El Niño que decide o tempo? Não, ele só muda as probabilidades, como um dado viciado. A Austrália costuma sofrer com a seca nesses anos. Mas o El Niño de 1997-98, que foi muito forte, teve pouco efeito na maior parte do país. Mesmo assim, segundo uma estimativa, ele custou mais de 22.000 vidas no mundo todo. Em janeiro de 1998, o mar continua quase tão quente quanto no pico. Ou será que existe um sinal do fim que você deixou passar?"
     },
     "ending": {
       "title": "A água de baixo sabe primeiro",
-      "p1": "Aperte o segundo botão, “Camada quente fina”. Ele leva você a janeiro de 1998. Agora olhe para os dois valores do painel. A superfície ainda está 2,4 °C acima do normal, mais ou menos como no pico. Mas a camada quente do leste encolheu. Voltou à espessura normal, e a água fria está de novo perto da superfície. De cima, ninguém consegue ver. Mas a água lá embaixo já sabe como isso termina. Sabe meses antes da superfície. O gráfico também mostra: a curva de baixo vira primeiro.",
-      "p2": "Por que a camada quente ficou tão fina? Primeiro, a água quente escoa para longe do equador. Neste episódio, quase um quarto dela se perdeu. Segundo, algumas ondas voltam. Uma <strong>onda de Rossby</strong> viaja para o oeste, umas três vezes mais devagar que uma onda de Kelvin, e bate e volta na borda oeste do oceano. Ventos de leste, no extremo oeste, também lançam ondas. Quando elas chegam ao leste, levantam a água fria.",
-      "p3": "Aí o vento dá o último empurrão. Em meados de maio de 1998, os alísios voltaram de repente, e a água fria esperava logo abaixo. Num ponto do equador, a superfície esfriou 8 °C em 30 dias. Nenhuma previsão tinha visto isso chegar. No embalo, o oceano foi direto para a La Niña. Isso acontece bastante, mas nem sempre. Desde 1950, oito El Niños fortes vieram e foram embora, e cinco deles foram seguidos por uma La Niña em menos de um ano.",
-      "p4": "Como dá para enxergar abaixo da superfície? Em 1982, um El Niño muito forte já estava perto do pico quando os cientistas o reconheceram. Por isso, eles estenderam uma cadeia de <strong>boias</strong> de um lado a outro do Pacífico, com termômetros presos a cabos compridos. Ela ficou completa no fim de 1994, a tempo deste episódio. Os <strong>satélites</strong> medem a altura do mar desde 1992. Os <strong>flutuadores Argo</strong> só chegaram depois deste episódio. Eles mergulham, medem a temperatura da água e sobem de novo.",
-      "p5": "Então dá para ver um El Niño chegando? Em parte. A água quente lá embaixo está uns sete meses à frente da superfície, e isso ajuda. Mas uma previsão que precisa olhar para além de abril, maio e junho ainda é claramente menos confiável. Nesses meses, os sinais são fracos. E não existe calendário marcado. O El Niño volta a cada dois a sete anos, mas nunca com a pontualidade de um relógio.",
+      "p1": "Aperte o botão “Camada quente fina”. Agora é janeiro de 1998. Olhe para os dois valores logo abaixo dos botões. A superfície ainda está 2,4 °C acima do normal. Mas a camada quente do leste voltou à espessura normal, e a água fria está de novo perto da superfície. De cima, ninguém consegue ver. A água lá embaixo sabe do fim meses antes da superfície. No gráfico, a curva de baixo vira primeiro.",
+      "p2": "Por que a camada quente ficou tão fina? Primeiro, a água quente escoou para longe do equador: quase um quarto dela foi embora. Segundo, algumas ondas voltaram. Uma <strong>onda de Rossby</strong> viaja para o oeste, umas três vezes mais devagar que uma onda de Kelvin, e bate e volta na borda do oceano. Você pode seguir o brilho violeta dela ao longo da linha. Ventos de leste, no extremo oeste, também lançam ondas. Quando elas chegam ao leste, levantam a água fria.",
+      "p3": "Aí o vento deu o último empurrão. Em meados de maio de 1998, os alísios voltaram de repente, e a água fria esperava logo abaixo. Num ponto do equador, a superfície esfriou 8 °C em 30 dias. Nenhuma previsão tinha visto isso chegar. No embalo, o oceano foi direto para a La Niña. Nem sempre é assim. Pelo índice oficial de hoje, oito El Niños fortes vieram e foram embora desde 1950. Cinco deles foram seguidos por uma La Niña em menos de um ano.",
+      "p4": "Como dá para enxergar abaixo da superfície? Em 1982, um El Niño muito forte já estava perto do pico quando os cientistas o reconheceram. Por isso, eles estenderam uma cadeia de <strong>boias</strong> de um lado a outro do Pacífico, com termômetros presos a cabos compridos. Ela ficou pronta a tempo deste episódio. Os <strong>satélites</strong> medem a altura do mar desde 1992. Os <strong>flutuadores Argo</strong>, que mergulham e medem a temperatura, só chegaram mais tarde.",
+      "p5": "Então dá para ver um El Niño chegando? Em parte. A água quente lá embaixo está uns sete meses à frente da superfície, e isso ajuda. Mas uma previsão que precisa olhar para além de abril, maio e junho ainda é claramente menos confiável, porque nessa época os sinais são fracos. O El Niño volta a cada dois a sete anos, mas nunca com a pontualidade de um relógio.",
       "p6": "O El Niño de 2026-27 está entre os mais fortes desde 1950; por algumas medidas, é o mais forte. Então, na próxima vez que você ouvir que o mar está no auge do calor, pergunte o que está acontecendo lá embaixo. Pode ser que o fim já tenha começado."
     }
   }
