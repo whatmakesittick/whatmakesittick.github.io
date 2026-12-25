@@ -43,8 +43,8 @@ export const SHOTS: Readonly<Record<CameraView, ViewShots>> = {
     distance: { min: 6, max: 45 },
   },
   crossing: {
-    wide: wide(-0.3, 0.2, 1),
-    tall: { ...tall(-0.9, 0.35, 1), margin: 1.2 },
+    wide: { ...wide(-0.3, 0.2, 1), margin: 1.12 },
+    tall: { ...tall(-0.9, 0.35, 1), margin: 1.14 },
     distance: { min: 14, max: 90 },
   },
   sky: {
@@ -53,8 +53,8 @@ export const SHOTS: Readonly<Record<CameraView, ViewShots>> = {
     distance: { min: 20, max: 120 },
   },
   storms: {
-    wide: wide(-0.4, 0.2, 1),
-    tall: tall(-0.5, 0.2, 1),
+    wide: { ...wide(-0.4, 0.2, 1), margin: 1.12 },
+    tall: { ...tall(-1, 0.34, 1), margin: 1.2 },
     distance: { min: 15, max: 100 },
   },
   watch: {

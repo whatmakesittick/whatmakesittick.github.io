@@ -19,6 +19,8 @@ import {
 
 const GLASS_Z = 0;
 const BURST_KM = 1.5;
+const FIRST_BURST = { west: 156, east: 174 } as const;
+const STORMS_AT_HOME = { west: 122, middle: 132 } as const;
 const { fov, near, far } = { ...SCENE_OPTIONS.camera };
 
 function borderAt(lonE: number, metres: number): Point {
@@ -46,9 +48,22 @@ const MUST_BE_SEEN: Readonly<Record<CameraView, readonly Point[]>> = {
     [UPWELLING_X, depthToY(60), SCHOOL.z],
     COAST_ON_THE_GLASS,
   ],
-  crossing: [skyAt(165, BURST_KM), borderAt(165, 160), borderAt(280, 40), COAST_ON_THE_GLASS],
+  crossing: [
+    skyAt(FIRST_BURST.west, BURST_KM),
+    skyAt(FIRST_BURST.east, BURST_KM),
+    borderAt(165, 160),
+    borderAt(280, 40),
+    COAST_ON_THE_GLASS,
+  ],
   sky: [skyAt(190, 15), skyAt(270, 12), borderAt(150, 160), borderAt(280, 40), COAST_ON_THE_GLASS],
-  storms: [skyAt(200, 15), borderAt(170, 150), borderAt(270, 60), COAST_ON_THE_GLASS],
+  storms: [
+    skyAt(STORMS_AT_HOME.west, 12),
+    skyAt(STORMS_AT_HOME.middle, 15),
+    skyAt(200, 15),
+    borderAt(170, 150),
+    borderAt(270, 60),
+    COAST_ON_THE_GLASS,
+  ],
   watch: [
     borderAt(170, 150),
     borderAt(265, 50),
