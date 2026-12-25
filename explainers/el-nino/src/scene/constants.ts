@@ -24,3 +24,5 @@ export const KEY_DIRECTION = [-0.66, 0.66, 0.42] as const;
 
 export const RIM_DIRECTION = [0.35, 0.42, -0.9] as const;
 export const CLOUD_KEY_DIRECTION = [-0.86, 0.5, -0.06] as const;
+
+export const WAVE_TONES = { kelvin: '#2ef2dc', rossby: '#b45cff' } as const;

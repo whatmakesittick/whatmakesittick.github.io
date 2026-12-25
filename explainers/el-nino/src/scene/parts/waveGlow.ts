@@ -1,5 +1,5 @@
-import { AdditiveBlending, Color, Mesh, NormalBlending, Vector2 } from 'three';
-import { LAYERS } from '../constants';
+import { Color, CustomBlending, Mesh, OneFactor, OneMinusSrcAlphaFactor, Vector2 } from 'three';
+import { LAYERS, WAVE_TONES } from '../constants';
 import { largestOf } from '../drawnOcean';
 import type { DrawnOcean } from '../drawnOcean';
 import { FRONT_LINES } from '../geometry/faceLines';
@@ -13,16 +13,31 @@ type WavePart = 'kelvinWave' | 'rossbyWave';
 interface WaveTone {
   readonly deeper: string;
   readonly shallower: string;
+  readonly cover: number;
   readonly share: readonly [kelvin: number, rossby: number];
   readonly way: 1 | -1;
   readonly fullM: number;
 }
 
 const TONES: Readonly<Record<WavePart, WaveTone>> = {
-  kelvinWave: { deeper: '#5ff3e4', shallower: '#58a6ff', share: [1, 0], way: 1, fullM: 22 },
-  rossbyWave: { deeper: '#a87bff', shallower: '#a87bff', share: [0, 1], way: -1, fullM: 5 },
+  kelvinWave: {
+    deeper: WAVE_TONES.kelvin,
+    shallower: '#58a6ff',
+    cover: 0.7,
+    share: [1, 0],
+    way: 1,
+    fullM: 20,
+  },
+  rossbyWave: {
+    deeper: WAVE_TONES.rossby,
+    shallower: WAVE_TONES.rossby,
+    cover: 1,
+    share: [0, 1],
+    way: -1,
+    fullM: 4.6,
+  },
 };
-const LEVELS = [-0.62, 0.62];
+const LEVELS = [-0.85, 0.85];
 const LEAST_SEEN_M = 0.6;
 
 const VERTEX = /* glsl */ `
@@ -49,19 +64,23 @@ uniform vec3 uDeeper;
 uniform vec3 uShallower;
 uniform float uWay;
 uniform float uFull;
-uniform float uSolid;
+uniform float uCover;
 varying float vOff;
 varying float vAlong;
 varying float vPush;
 void main() {
-  float power = clamp(abs(vPush) / uFull, 0., 1.4);
-  float pulse = .78 + .22 * sin((vAlong * uWay - uTime * .9) * 5.2);
-  float spread = mix(.1, .24, min(power, 1.));
-  float glow = exp(-pow(vOff / spread, 2.)) * .5 + exp(-abs(vOff) / .035) * .8;
-  glow *= 1. - smoothstep(.42, .62, abs(vOff));
+  float power = pow(clamp(abs(vPush) / uFull, 0., 1.3), .75);
+  float run = vAlong * uWay * .85 - uTime * .75;
+  float bead = pow(.5 + .5 * cos(run * 6.2831853), 2.);
+  float spread = mix(.16, .3, min(power, 1.));
+  float bloom = exp(-pow(vOff / spread, 2.)) * mix(.5, .66, bead);
+  float veil = exp(-abs(vOff) / .3) * .16;
+  float core = exp(-pow(vOff / .06, 2.));
+  float shut = 1. - smoothstep(.55, .85, abs(vOff));
+  float light = min((bloom + veil + core * mix(.2, .45, bead)) * power, 1.) * shut * uFade;
   vec3 tone = vPush < 0. ? uShallower : uDeeper;
-  float light = glow * power * pulse * uFade;
-  gl_FragColor = uSolid > .5 ? vec4(dimmed(tone), min(light * 1.25, .95)) : vec4(dimmed(tone) * light * .85, 1.);
+  vec3 colour = mix(tone, vec3(1.), core * mix(.1, .5, bead));
+  gl_FragColor = vec4(dimmed(colour) * light, light * uCover);
   #include <colorspace_fragment>
 }
 `;
@@ -72,8 +91,7 @@ export interface WaveGlow {
 }
 
 export function buildWaveGlow(context: PartContext, part: WavePart): WaveGlow {
-  const { deeper, shallower, share, way, fullM } = TONES[part];
-  const isViolet = part === 'rossbyWave';
+  const { deeper, shallower, cover, share, way, fullM } = TONES[part];
   const material = shaded(
     context,
     part,
@@ -82,7 +100,7 @@ export function buildWaveGlow(context: PartContext, part: WavePart): WaveGlow {
       uShallower: { value: new Color(shallower) },
       uWay: { value: way },
       uFull: { value: fullM },
-      uSolid: { value: Number(isViolet) },
+      uCover: { value: cover },
       uShare: { value: new Vector2(...share) },
     },
     {
@@ -90,7 +108,10 @@ export function buildWaveGlow(context: PartContext, part: WavePart): WaveGlow {
       fragmentShader: FRAGMENT,
       transparent: true,
       depthWrite: false,
-      blending: isViolet ? NormalBlending : AdditiveBlending,
+      premultipliedAlpha: true,
+      blending: CustomBlending,
+      blendSrc: OneFactor,
+      blendDst: OneMinusSrcAlphaFactor,
     },
   );
   const mesh = new Mesh(context.tracker.track(stripAlong(FRONT_LINES, LEVELS)), material);

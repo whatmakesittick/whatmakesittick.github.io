@@ -4,7 +4,7 @@ import { glslFloat } from '@core/scene/shaderPatch';
 import { UNITS_PER_LAYER_METRE, UPPER_HEIGHT } from '../../model/scale';
 import { SLAB } from '../../model/layout';
 import { MARKERS, SEA } from '../../theme';
-import { LAYERS, SEAM, WATER_FADE } from '../constants';
+import { LAYERS, SEAM, WATER_FADE, WAVE_TONES } from '../constants';
 import { gridFaces, shaped } from '../geometry/attributes';
 import { ALL_LINES, pointsOf } from '../geometry/faceLines';
 import type { FaceLine } from '../geometry/faceLines';
@@ -186,28 +186,34 @@ const LINE_VERTEX = /* glsl */ `
 ${OCEAN_GLSL}
 varying vec3 vSpot;
 varying float vOff;
-varying float vCarried;
+varying vec2 vCarried;
 void main() {
   vec4 water = waterAt(position.x);
   float border = layerY(depthAt(water, position.z), levelAt(water, position.z));
   vOff = position.y;
   vSpot = position + normal * .008;
   vSpot.y = border + position.y;
-  vCarried = water.g;
+  vCarried = water.gb;
   gl_Position = projectionMatrix * modelViewMatrix * vec4(vSpot, 1.);
 }
 `;
 
 const LINE_FRAGMENT = /* glsl */ `
 uniform vec3 uColour;
+uniform vec3 uKelvin;
+uniform vec3 uRossby;
 varying float vOff;
+varying vec2 vCarried;
 void main() {
   float pixel = max(fwidth(vOff), .0005);
-  float wide = max(.0175, pixel * .85);
+  float kelvin = smoothstep(2., 15., vCarried.x);
+  float rossby = smoothstep(.8, 4., abs(vCarried.y));
+  float wide = max(.0175, pixel * .85) * (1. + .35 * max(kelvin, rossby));
   float off = abs(vOff);
   float core = 1. - smoothstep(wide - pixel * .5, wide + pixel * .5, off);
   float halo = exp(-pow(off / .075, 1.3)) * .34 * (1. - smoothstep(.2, .3, off));
-  gl_FragColor = vec4(dimmed(uColour), max(core, halo));
+  vec3 tone = mix(mix(uColour, mix(uKelvin, vec3(1.), .75), kelvin), mix(uRossby, vec3(1.), .7), rossby);
+  gl_FragColor = vec4(dimmed(tone), max(core, halo));
   #include <colorspace_fragment>
 }
 `;
@@ -249,7 +255,11 @@ export function buildWaterFaces(context: PartContext): WaterFaces {
     shaded(
       context,
       'thermocline',
-      { uColour: { value: new Color(MARKERS.thermocline) } },
+      {
+        uColour: { value: new Color(MARKERS.thermocline) },
+        uKelvin: { value: new Color(WAVE_TONES.kelvin) },
+        uRossby: { value: new Color(WAVE_TONES.rossby) },
+      },
       {
         vertexShader: LINE_VERTEX,
         fragmentShader: LINE_FRAGMENT,

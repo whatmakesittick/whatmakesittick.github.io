@@ -4,6 +4,7 @@ import { anchorAt } from '@core/scene/parts';
 import { PART_IDS } from '../ids';
 import type { PartId, Point, WaveKind } from '../ids';
 import {
+  BAY,
   BEHIND_GLASS_Z,
   BUOY_LONS_E,
   PIURA,
@@ -33,11 +34,13 @@ const COLD_LABEL_M = 215;
 const RISING_LABEL_M = 72;
 const WIND_LABEL = { fromE: 208, toE: 250, y: 0.95, z: -2 } as const;
 const BURST_LABEL = { ahead: 0.9, y: 1.85, z: -0.6 } as const;
+const STEP_PASSED_WITHIN = 1.4;
+const LEAST_LABELLED_BURST = 0.05;
 const LEAD_TOWER = 3;
 const TOWER_LABEL_SHARE = 0.8;
 const LABELLED_BUOY = 6;
 const LABELLED_FLOAT = 4;
-const FLOAT_LIFT = 0.14;
+const FLOAT_LIFT = 0.2;
 const BUOY_LIFT = 0.36;
 const LANDMARKS = {
   indonesia: [-12.95, 0.86, -1.3],
@@ -49,6 +52,18 @@ const WAVES: readonly (readonly [PartId, WaveKind])[] = [
   ['kelvinWave', 'kelvin'],
   ['rossbyWave', 'rossby'],
 ];
+
+export function onTheCut(ocean: DrawnOcean, lonE: number): Point {
+  const x = lonToX(lonE);
+  if (x <= BAY.west) return [x, borderYAt(ocean, lonE), FACE_Z];
+  const passed = clamp((x - BAY.west) / STEP_PASSED_WITHIN, 0, 1) * 2;
+  if (passed < 1) {
+    const z = lerp(BAY.north, BAY.south, passed);
+    return [BAY.west - FACE_Z, borderYAt(ocean, xToLon(BAY.west)), z + FACE_Z];
+  }
+  const caughtUp = lerp(BAY.west, x, passed - 1);
+  return [caughtUp, borderYAt(ocean, xToLon(caughtUp)), BAY.south + FACE_Z];
+}
 
 export type Leads = Readonly<Record<WaveKind, number | null>>;
 
@@ -92,6 +107,7 @@ export function createAnchors({ groups, air, gear }: Parts): Anchors {
     move('tradeWind', [lonToX(windE), WIND_LABEL.y, WIND_LABEL.z]);
     show('tradeWind', Math.min(...ocean.windMs) < -CALM_MS);
     move('windBurst', [lonToX(ocean.burstE) + BURST_LABEL.ahead, BURST_LABEL.y, BURST_LABEL.z]);
+    show('windBurst', ocean.burstStrength > LEAST_LABELLED_BURST);
     const loopMiddle = (lonToX(ocean.stormsE) + lonToX(LABELS_E.loopSinks)) / 2;
     move('airLoop', [loopMiddle, LOOP_TOP_Y, LOOP_Z]);
   };
@@ -112,7 +128,7 @@ export function createAnchors({ groups, air, gear }: Parts): Anchors {
       show(id, leadE !== null);
       if (leadE === null) return;
       const lonE = clamp(leadE, WEST_EDGE_E, EAST_EDGE_E);
-      move(id, [lonToX(lonE), borderYAt(ocean, lonE), FACE_Z]);
+      move(id, onTheCut(ocean, lonE));
     });
 
   return {
