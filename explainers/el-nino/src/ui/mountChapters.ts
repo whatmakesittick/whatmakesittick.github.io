@@ -18,9 +18,13 @@ import {
 } from './format';
 import { layerText, surfaceText } from './readouts';
 
+function westernLead(difference: number): number {
+  return Math.max(0, difference);
+}
+
 function windOf(state: ElNinoStoreState) {
   const { tradeMs, tiltM, levelTiltCm } = liveOcean(state);
-  return [sliderWind(state), tradeMs, tiltM, levelTiltCm] as const;
+  return [sliderWind(state), tradeMs, westernLead(tiltM), westernLead(levelTiltCm)] as const;
 }
 
 function mountTilt(root: Document, store: ElNinoStore): Disposer {

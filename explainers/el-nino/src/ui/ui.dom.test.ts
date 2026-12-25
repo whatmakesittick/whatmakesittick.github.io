@@ -7,6 +7,7 @@ import { CHAPTER_ACTION_IDS, LINK_IDS, PLACE_IDS, WAVES_IDS, YEAR_IDS } from '..
 import type { PresetId } from '../ids';
 import { MOMENTS } from '../model/calendar';
 import { NORMAL_TRADE_MS } from '../model/wind';
+import { liveOcean } from '../state';
 import type { ElNinoStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
 import { formatDepth, formatLevel, formatPush, formatWind } from './format';
@@ -99,6 +100,14 @@ describe('el nino controls', () => {
     expect(gauge('month')).toBe(t('timeline.settled'));
     store.getState().play();
     expect(sliderInput().value).toBe('5.5');
+  });
+
+  it('calls the ocean level while a wave holds the east deeper than the west', () => {
+    mount();
+    store.getState().setPhase(9.15);
+    expect(liveOcean(store.getState()).tiltM).toBeLessThan(0);
+    expect(readout('windTilt')).toBe(formatDepth(0));
+    expect(readout('windLevel')).toBe(formatLevel(0));
   });
 
   it('lights the chip of the state it shows', () => {

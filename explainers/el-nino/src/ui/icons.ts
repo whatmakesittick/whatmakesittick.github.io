@@ -5,4 +5,4 @@ export const CLOUDS_ICON =
 export const TEMPERATURE_ICON =
   '<path d="M9.5 13.6V5.5a2.5 2.5 0 0 1 5 0v8.1a4.2 4.2 0 1 1-5 0Z" /><circle class="icon-fill" cx="12" cy="17" r="2" />';
 export const TRUE_SHAPE_ICON =
-  '<path d="M2.5 12.5 7 9.5h14.5L17 12.5Z" /><path d="M2.5 12.5v2H17l4.5-3v-2" /><path d="M17 12.5v2" />';
+  '<path d="M3 12h18" /><path d="M12 2.5v6" /><path d="m9.2 6 2.8 2.8L14.8 6" /><path d="M12 21.5v-6" /><path d="m9.2 18 2.8-2.8 2.8 2.8" />';
