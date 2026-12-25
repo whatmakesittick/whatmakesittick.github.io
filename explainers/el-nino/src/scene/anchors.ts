@@ -7,23 +7,15 @@ import {
   BAY,
   BEHIND_GLASS_Z,
   BUOY_LONS_E,
-  PIURA,
   SCHOOL,
   THERMOMETER_BOX,
   UPWELLING_X,
 } from '../model/layout';
-import {
-  EAST_EDGE_E,
-  UNITS_PER_LAYER_METRE,
-  WEST_EDGE_E,
-  latToZ,
-  lonToX,
-  xToLon,
-} from '../model/scale';
+import { EAST_EDGE_E, UNITS_PER_LAYER_METRE, WEST_EDGE_E, lonToX, xToLon } from '../model/scale';
 import { FLOAT_HOMES_E } from '../model/waves';
 import { borderYAt, surfaceYAt } from './drawnOcean';
 import type { DrawnOcean } from './drawnOcean';
-import { TOWN_INLAND } from './parts/land';
+import { TOWN } from './geometry/town';
 import { LOOP_TOP_Y, LOOP_Z } from './parts/airLoop';
 import type { Parts } from './parts';
 import { CALM_MS } from './parts/wind';
@@ -31,10 +23,11 @@ import { CALM_MS } from './parts/wind';
 const FACE_Z = 0.1;
 const LABELS_E = { layer: 150, cold: 175, line: 205, loopSinks: 262 } as const;
 const COLD_LABEL_M = 215;
-const RISING_LABEL_M = 72;
+const RISING_LABEL_M = 84;
 const WIND_LABEL = { fromE: 208, toE: 250, y: 0.95, z: -2 } as const;
 const BURST_LABEL = { ahead: 0.9, y: 1.85, z: -0.6 } as const;
 const STEP_PASSED_WITHIN = 1.4;
+const SCHOOL_LABEL = { west: 0.62, above: 0.17, leastAmount: 0.12 } as const;
 const LEAST_LABELLED_BURST = 0.05;
 const LEAD_TOWER = 3;
 const TOWER_LABEL_SHARE = 0.8;
@@ -44,8 +37,8 @@ const FLOAT_LIFT = 0.2;
 const BUOY_LIFT = 0.36;
 const LANDMARKS = {
   indonesia: [-12.95, 0.86, -1.3],
-  southAmerica: [12.95, 1.45, 1.4],
-  piura: [lonToX(PIURA[0]) + TOWN_INLAND, 0.12, latToZ(PIURA[1])],
+  southAmerica: [13.35, 0.9, 3.35],
+  piura: [TOWN.x, TOWN.y + 0.1, TOWN.z],
 } as const satisfies Partial<Record<PartId, Point>>;
 
 const WAVES: readonly (readonly [PartId, WaveKind])[] = [
@@ -94,7 +87,7 @@ export function createAnchors({ groups, air, gear }: Parts): Anchors {
     move('seaSurface', [0, surfaceYAt(ocean, xToLon(0)), -3]);
     move('wholeOcean', [0, 0, FACE_Z]);
     const rising = surfaceYAt(ocean, EAST_EDGE_E) - RISING_LABEL_M * UNITS_PER_LAYER_METRE;
-    move('upwelling', [UPWELLING_X, rising, SCHOOL.z + FACE_Z]);
+    move('upwelling', [UPWELLING_X + 0.06, rising, SCHOOL.z + FACE_Z]);
     const { west, east, north } = THERMOMETER_BOX;
     const middle = (west + east) / 2;
     move('thermometer', [middle, surfaceYAt(ocean, xToLon(middle)) + 0.05, north / 2]);
@@ -117,7 +110,10 @@ export function createAnchors({ groups, air, gear }: Parts): Anchors {
     move('floats', [lonToX(floatE), surfaceYAt(ocean, floatE) + FLOAT_LIFT, BEHIND_GLASS_Z]);
     const buoyE = BUOY_LONS_E[LABELLED_BUOY];
     move('buoys', [lonToX(buoyE), surfaceYAt(ocean, buoyE) + BUOY_LIFT, BEHIND_GLASS_Z]);
-    move('anchoveta', gear.school.middle.toArray());
+    const { x, y, z } = gear.school.middle;
+    const reach =
+      SCHOOL.halfWidth * Math.sqrt(Math.max(ocean.fishAmount, SCHOOL_LABEL.leastAmount));
+    move('anchoveta', [x - reach * SCHOOL_LABEL.west, y + SCHOOL_LABEL.above, z]);
     move('argo', gear.argo.body.position.toArray());
     move('satellite', gear.satellite.body.position.toArray());
   };

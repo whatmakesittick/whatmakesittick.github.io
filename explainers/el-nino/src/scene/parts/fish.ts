@@ -20,11 +20,12 @@ import type { PartContext } from './context';
 
 const COUNT = { full: 120, software: 60 } as const;
 const SEED = 77;
-const FISH = { length: 0.066, tall: 0.29, thick: 0.17 } as const;
+const FISH = { length: 0.076, tall: 0.29, thick: 0.17 } as const;
 const RING = { least: 0.12, tall: 0.3, deep: 0.15, before: 0.19, width: 0.86 } as const;
 const TURN_SPEED = 0.55;
 const OUTER_FROM = 0.45;
 const LEAST_COVER = 0.26;
+const WEST_OF_THE_ARROWS = 0.4;
 const UP = new Vector3(0, 1, 0);
 
 interface Fish {
@@ -82,7 +83,7 @@ export function buildSchool(context: PartContext): School {
   context.tracker.track(mesh);
   mesh.frustumCulled = false;
   const lonE = xToLon(SCHOOL.x);
-  const middle = new Vector3(SCHOOL.x, 0, SCHOOL.z + RING.before);
+  const middle = new Vector3(SCHOOL.x - WEST_OF_THE_ARROWS, 0, SCHOOL.z + RING.before);
   const matrix = new Matrix4();
   const place = new Vector3();
   const heading = new Quaternion();
