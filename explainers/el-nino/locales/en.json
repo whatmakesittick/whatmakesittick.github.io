@@ -1,0 +1,280 @@
+{
+  "meta": {
+    "title": "How El Niño tips an ocean",
+    "eyebrow": "El Niño",
+    "tagline": "The wind holds the warm water of the Pacific in place. In 1997 it let go. Cut the ocean open, follow a hidden wave from west to east, and find out why the water below knew the ending months before the surface did.",
+    "description": "Cut the Pacific open in 3D and follow the El Niño of 1997-98: how the wind tilts the warm water, why the storms move and why the deep knows the end first.",
+    "summary": "The wind lets go, a hidden wave crosses the Pacific, and the storms move out to sea. Follow the El Niño of 1997-98 below the surface, where its end shows up first.",
+    "socialAlt": "A block of the Pacific Ocean cut open, with a glowing layer of warm water on top of deep blue cold water and tall storm clouds far out at sea, next to the title How El Niño tips an ocean"
+  },
+  "stage": {
+    "label": "Interactive model of the Pacific Ocean",
+    "gauge": "The Pacific that month"
+  },
+  "timeline": {
+    "label": "Time in the two years",
+    "phases": "Jump to a part of the story",
+    "speed": "Playback speed",
+    "otherYear": "{{month}}, year {{year}}",
+    "settled": "Months later",
+    "during": "{{date}}, {{phase}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}} times the normal speed",
+    "speedNormal": "normal speed",
+    "phase": {
+      "tilted": "Tilted",
+      "bursts": "Wind bursts",
+      "growing": "Growing",
+      "peak": "Peak",
+      "draining": "Draining",
+      "snapBack": "Snap back"
+    },
+    "jump": {
+      "tilted": "Jump to early 1997, before it begins",
+      "bursts": "Jump to the wind bursts",
+      "growing": "Jump to the months when it grows",
+      "peak": "Jump to the peak",
+      "draining": "Jump to the months when the warm water drains away",
+      "snapBack": "Jump to the return of the trade winds"
+    },
+    "detail": {
+      "tilted": "the trade winds hold the warm water in the west",
+      "bursts": "bursts of westerly wind send waves across the ocean",
+      "growing": "the east warms up and the trade winds weaken",
+      "peak": "the storms stand far out over the ocean",
+      "draining": "the warm layer in the east is thin while the surface is still warm",
+      "snapBack": "the trade winds are back and the surface cools into La Niña"
+    },
+    "moment": {
+      "peak": "The surface peaks",
+      "layerThin": "The warm layer is thin",
+      "tradesReturn": "The trades come back",
+      "laNina": "La Niña"
+    }
+  },
+  "controls": {
+    "label": "Model controls",
+    "year": "Year",
+    "yearOptions": {
+      "el-nino": "El Niño",
+      "normal": "Normal",
+      "la-nina": "La Niña"
+    },
+    "shapeOptions": {
+      "stretched": "Stretched",
+      "real": "Real proportions"
+    },
+    "wavesOptions": {
+      "one": "One wave",
+      "series": "Several waves"
+    },
+    "linkOptions": {
+      "trades": "Weaker trades",
+      "upwelling": "Less cold water",
+      "surface": "Warmer east",
+      "storms": "Storms move east"
+    },
+    "placeOptions": {
+      "piura": "Piura, Peru",
+      "indonesia": "Indonesia",
+      "atlantic": "Atlantic",
+      "world": "The world"
+    },
+    "groups": {
+      "shape": "Shape of the ocean",
+      "year": "Kind of year",
+      "waves": "Number of waves",
+      "link": "The four links of the loop",
+      "place": "Choose a place",
+      "moment": "Jump to a moment"
+    },
+    "views": {
+      "wind": {
+        "name": "Wind",
+        "short": "Wind",
+        "hint": "Show the wind over the sea (W)"
+      },
+      "clouds": {
+        "name": "Storm clouds",
+        "short": "Clouds",
+        "hint": "Show the storm clouds (C)"
+      },
+      "temperature": {
+        "name": "Water temperature",
+        "short": "Heat",
+        "hint": "Colour the water by its temperature (T)"
+      },
+      "trueShape": {
+        "name": "Real proportions",
+        "short": "Real shape",
+        "hint": "Show the ocean without the stretching (S)"
+      },
+      "labels": {
+        "name": "Labels",
+        "short": "Labels",
+        "hint": "Show part labels (L)"
+      }
+    }
+  },
+  "readouts": {
+    "month": "Month",
+    "surface": "Surface, mid-ocean",
+    "layer": "Warm layer, east"
+  },
+  "units": {
+    "metres": "about {{value}} m",
+    "centimetres": "about {{value}} cm",
+    "metresPerSecond": "{{value}} m/s",
+    "degrees": "about {{value}} °C",
+    "above": "{{value}} °C above normal",
+    "below": "{{value}} °C below normal",
+    "normal": "normal",
+    "furtherEast": "about {{value}} km further east",
+    "furtherWest": "about {{value}} km further west",
+    "usualPlace": "in its usual place",
+    "toTheCoast": "all the way to South America",
+    "placeEffect": {
+      "none": "choose a place first",
+      "piura": "about 30 times the normal rain",
+      "indonesia": "about half the normal rain",
+      "atlantic": "7 named storms, 9 to 10 are average",
+      "world": "up to about 0.2 °C warmer for a while"
+    },
+    "placeWhen": {
+      "none": "choose a place first",
+      "piura": "the rainy season of 1997-98",
+      "indonesia": "March to December 1997",
+      "atlantic": "the hurricane season of 1997",
+      "world": "mostly in the second year"
+    }
+  },
+  "chapters": {
+    "tilt": {
+      "wind": "Trade wind",
+      "weaker": "Weaker",
+      "stronger": "Stronger",
+      "boundary": "Thermocline deeper in the west by",
+      "level": "Sea higher in the west by",
+      "scale": "We stretched this picture, or there would be nothing to see. In the top 250 m, heights are stretched about 11,000 times. Everything deeper is squeezed into the dark strip at the bottom. The slope of the sea surface is stretched another 80 times on top of that. The sky has a scale of its own, and from left to right we squeezed the ocean to make it fit. The slider shows an ocean that has settled, and the real one never does. The gauge reads the warm layer far out at sea, where it is usually about 60 m thick."
+    },
+    "cold": {
+      "depth": "Warm layer in the east",
+      "below": "Off the coast, 50 m down",
+      "rise": "Water on the equator rises",
+      "riseValue": "one to two metres a day",
+      "catch": "Anchoveta catch, 1997 to 1998",
+      "catchValue": "down 78%",
+      "scale": "The fish are drawn far too big, or you could not see them. How many of them you see in each kind of year is our guess, and so is the whole La Niña year."
+    },
+    "wave": {
+      "push": "Thermocline pushed down by",
+      "speed": "Speed of a Kelvin wave",
+      "speedValue": "about 10 km/h",
+      "crossing": "From the burst to South America",
+      "crossingValue": "about two months",
+      "bump": "Bump on the surface",
+      "bumpValue": "15 to 20 cm",
+      "scale": "The bump on the surface is stretched far more than the wave below, and the floats are drawn far too big. We chose the exact dates of the bursts ourselves."
+    },
+    "loop": {
+      "wind": "Trade wind",
+      "layer": "Warm layer in the east",
+      "surface": "Surface, mid-ocean",
+      "edge": "Edge of the warm water",
+      "scale": "You see only the northern half of the box, because we cut the southern half of the ocean away. The temperatures in it are real monthly values. The depth of the warm layer is our own calculation from measured heat. The strength of the trade winds in each month is our estimate."
+    },
+    "storms": {
+      "effect": "What happened",
+      "when": "When",
+      "scale": "The sky is stretched far less than the water. With the same stretch, the clouds would not fit on any screen. Where the storms stand each month, and how high they reach, is our estimate."
+    },
+    "ending": {
+      "buoys": "Buoys",
+      "buoysValue": "nearly 70, complete in December 1994",
+      "argo": "Argo floats",
+      "argoValue": "about 4,000, down to 2,000 m, up every 10 days",
+      "satellite": "Satellite",
+      "satelliteValue": "maps the sea level every 10 days",
+      "scale": "The buoys, the Argo float and the satellite are drawn far too big. The satellite also flies far too low, and it and the float move much more slowly than the calendar. The Argo float is a guest here, because the first ones went to sea only after this event. The surface temperatures are measured. The depth of the warm layer is our own calculation from measured heat. We chose the dates and sizes of the returning waves ourselves."
+    },
+    "graph": {
+      "label": "Chart with two curves over two years. The upper one shows how far the surface is above or below normal, the lower one how deep the warm layer in the east goes. In the El Niño years the lower curve turns months before the upper one.",
+      "surface": "Surface against normal, °C",
+      "layer": "Warm layer in the east, m",
+      "year": "Year {{year}}"
+    }
+  },
+  "parts": {
+    "warmLayer": "warm water",
+    "thermocline": "thermocline",
+    "coldWater": "cold water",
+    "seaSurface": "sea surface",
+    "tradeWind": "trade winds",
+    "windBurst": "westerly burst",
+    "stormClouds": "storm clouds",
+    "airLoop": "Walker circulation",
+    "kelvinWave": "Kelvin wave",
+    "rossbyWave": "Rossby wave",
+    "floats": "floats",
+    "upwelling": "rising water",
+    "anchoveta": "anchoveta",
+    "thermometer": "Niño 3.4",
+    "indonesia": "Indonesia",
+    "southAmerica": "South America",
+    "buoys": "buoys",
+    "argo": "Argo float",
+    "satellite": "satellite",
+    "wholeOcean": "the whole ocean"
+  },
+  "sections": {
+    "tilt": {
+      "title": "The ocean the wind tilts",
+      "p1": "This is the Pacific Ocean, cut open along the equator. You are looking north. Indonesia is on the left, South America is on the right, and about 17,000 km of water lie between them. No camera can take this picture, so we built it for you. Every two to seven years, the sea in the middle and on the right gets unusually warm for about a year. The air above it changes too, and with it the weather in many parts of the world. That is El Niño. Here it is January 1997, just before one begins.",
+      "p2": "Look at the cut. On top glows a layer of <strong>warm water</strong>. Under it lies <strong>cold water</strong>, all the way down. The bright line between them is the <strong>thermocline</strong>. That is the border between warm and cold, and we draw it where the water is 20 °C. Now follow the line from left to right. It climbs. Near Indonesia it is about 150 m down. Near South America it is usually only about 30 to 50 m down.",
+      "p3": "Water likes to lie flat, so something must be holding it at a tilt. It is the wind. The <strong>trade winds</strong>, or trades for short, blow steadily along the equator. They come from the east, so here they blow from right to left, at around 20 km/h. They push the warm water ahead of them, and it piles up in the west. Even the surface slopes. The sea near Indonesia stands about half a metre higher than the sea near Peru.",
+      "p4": "What if the wind changes? Drag the slider to find out. It shows you the ocean some months later, when the water has had time to follow. Take the wind away, and both slopes go flat. Make it stronger, and even more warm water piles up on the left.",
+      "p5": "Now press Real proportions. The Pacific is about 17,000 km wide, but on average only about 4 km deep. That makes it more than 4,000 times as wide as it is deep. For its size, it is thinner than a sheet of paper, and the warm layer is just a film on top. So why should anyone care how thick that film is? To find out, visit the fish off Peru."
+    },
+    "cold": {
+      "title": "The cold water below",
+      "p1": "You are now off the coast of Peru, at the right end of the model. Peru lies south of the equator, so here the ocean takes a step towards you. The year is a normal one. Look how close the cold, blue water comes to the surface.",
+      "p2": "It does not just lie there. The trade winds push the water at the surface away, and cold water comes up from below to take its place. The arrows show this <strong>rising water</strong>. Scientists call it upwelling. It is very slow. On the equator, the water climbs only one to two metres a day.",
+      "p3": "Slow as it is, a whole world lives on it. The cold water carries nutrients, which work like fertiliser. Plankton, tiny life that drifts in the sea, grows on them. And the plankton feeds a small silver anchovy, the <strong>anchoveta</strong>. It is one of the most caught fish in the world.",
+      "p4": "Now switch the year to El Niño. The warm layer gets so thick that the cold water is out of reach. Some water still rises, but now it is warm, and it brings little food. Then try La Niña, the opposite of El Niño. The trade winds blow harder than normal, and the cold water waits only about 30 m down.",
+      "p5": "The fishing boats felt it. From 1997 to 1998 the anchoveta catch fell by 78%. After that, the fish recovered quickly. Fishermen here knew the warm water long before scientists did. It was easiest to notice around Christmas, and that is where the name comes from: El Niño is Spanish for the boy child. But what makes the warm layer so thick? The answer starts on the other side of the ocean."
+    },
+    "wave": {
+      "title": "The wind lets go",
+      "p1": "Watch the left side. Every now and then, orange streaks appear there. That is wind blowing the wrong way. For about a week it blows from the west, at 6 to 7 metres a second, over a stretch of around 2,000 km. This is a <strong>westerly burst</strong>. There are some in most years, but there are more of them before and during an El Niño.",
+      "p2": "The burst presses the thermocline down and leaves a dent. When the wind dies away, the dent does not stay where it is. It sets off to the east, all by itself. This is a <strong>Kelvin wave</strong>, and you can follow its turquoise glow along the line. It moves at about 10 km/h, the pace of a slow run. It takes about two months to reach South America.",
+      "p3": "So does the warm water race across the whole ocean? No. Press One wave, and keep your eyes on the orange <strong>floats</strong>. The wave passes below them. They drift a little, and then they stay behind. You may know this from a stadium. The wave runs round the stands, but everybody keeps their seat.",
+      "p4": "One strong burst pushes the thermocline down by 20 to 30 m. That alone does not make an El Niño. Now press Several waves. In early 1997 one burst followed another, and their waves added up. Late that year, the thermocline in the east lay more than 90 m deeper than normal.",
+      "p5": "And the surface? It rises by only 15 to 20 cm as a wave goes by. From a ship you would never notice. All the big changes happen below, out of sight. Remember that, because it will matter at the end. But a wave has crossed the ocean after two months, and an El Niño lasts about a year. What keeps it going?"
+    },
+    "loop": {
+      "title": "The loop that feeds itself",
+      "p1": "Look up into the sky. In a normal year, air rises over the warm water near Indonesia. High up it flows east. Over the cool water in the east it sinks again, and along the surface it blows back to the west. That last part is the trade wind. The whole loop is called the <strong>Walker circulation</strong>.",
+      "p2": "So the wind shapes the ocean, and the ocean drives the wind. The trade winds blow because the west is warmer than the east, normally by about 8 °C. What happens when that difference shrinks? Press the four buttons one after another, and watch what lights up.",
+      "p3": "When the trade winds weaken, less cold water reaches the surface in the east. So the east gets warmer. The <strong>storm clouds</strong> follow the warm water, and the rising air goes with them. Now the east is almost as warm as the west. The trade winds do not stop, but they weaken even more, and you are back at the first button. In the 1960s, the scientist Jacob Bjerknes described this loop. He called it a chain reaction.",
+      "p4": "How do you know that it is really an El Niño? You take the temperature of the sea. The bright outline on the water marks the place. It is a box called <strong>Niño 3.4</strong>, and the surface number in the gauge comes from there. Normal means the average for that month. If the box stays at least 0.5 °C above normal for months, it counts as an El Niño. From 1.5 °C it is a strong one, from 2.0 °C a very strong one. In November 1997 it was 2.4 °C.",
+      "p5": "From June to November 1997, very warm water, 28 °C and more, reached about 6,000 km further east than before. Tall storm clouds need water about that warm, so they moved as well. And when storms move, the rain moves with them. Who gets it now, and who goes without?"
+    },
+    "storms": {
+      "title": "When the storms move",
+      "p1": "Storm clouds grow where the water is warmest. The air rises there and builds towers about 15 to 17 km high. In a normal year they stand over Indonesia. Now look for them: they are far out over the ocean. For people on land that can mean far too much rain, or far too little. Choose a place.",
+      "p2": "Piura is a city in the north of Peru. A normal rainy season there brings about 60 mm of rain. In 1997-98 it was about 30 times as much. The warm water had reached the coast, and the rain came with it.",
+      "p3": "On the other side of the ocean, the rain stayed away. From March to December 1997, Indonesia got only about half of its normal rain. Forests and fields that dry out burn easily. In 2015, during another very strong El Niño, 26,000 square kilometres burned there between June and October. El Niño did not light those fires, but it made them worse.",
+      "p4": "The effects reach far beyond the Pacific. Over the Atlantic, El Niño changes the winds high up, and that makes it harder for hurricanes to form. In 1997 there were 7 storms strong enough to get a name. The average is 9 to 10. The whole world also gets a little warmer for a while, by up to about 0.2 °C. That comes on top of the long-term warming.",
+      "p5": "Does El Niño decide the weather, then? No, it only shifts the odds, like loaded dice. Australia, for example, often gets a drought in such years. Yet the very strong El Niño of 1997-98 did little in most of the country. Even so, one estimate puts the worldwide toll of that event at more than 22,000 lives. In January 1998 the surface of the sea is still about as warm as at the peak. Nothing seems to be ending. Or is there a sign that you have not seen yet?"
+    },
+    "ending": {
+      "title": "The water below knows first",
+      "p1": "Press the second button, The warm layer is thin. It takes you to January 1998. Now look at the two numbers in the gauge. The surface is still 2.4 °C above normal, about as warm as at the peak. But the warm layer in the east has shrunk. It is back at its normal depth, and the cold water is close to the surface again. From above, nobody can tell. But the water below already knows how this ends. It knows months before the surface does. The chart shows it too: the lower curve turns first.",
+      "p2": "What made the warm layer thin? For one thing, warm water drains away from the equator. In this event, nearly a quarter of it was lost. For another, waves come back. A <strong>Rossby wave</strong> travels west, about three times slower than a Kelvin wave, and bounces off the western edge of the ocean. Easterly winds in the far west send out waves as well. When these waves reach the east, they lift the cold water up.",
+      "p3": "Then the wind gives the final push. In mid-May 1998 the trade winds suddenly came back, and the cold water was waiting just below. At one spot on the equator, the surface cooled by 8 °C in 30 days. No forecast had seen it coming. The ocean swung right over into La Niña. That happens often, but not always. Of the eight strong El Niños that have come and gone since 1950, five were followed by La Niña within a year.",
+      "p4": "How can anybody look below the surface? In 1982 a very strong El Niño was close to its peak before scientists recognised it. So they set out a chain of <strong>buoys</strong> across the Pacific, with thermometers hanging on long lines. It was complete at the end of 1994, in time for this event. <strong>Satellites</strong> have measured the height of the sea since 1992. The <strong>Argo floats</strong> came only after this event. They dive, take the temperature of the water and come back up.",
+      "p5": "So can we see an El Niño coming? Partly. The warm water below runs about seven months ahead of the surface, and that helps. But a forecast that has to look past April, May and June is still clearly less reliable. In those months the signs are faint. And there is no timetable. El Niño comes back every two to seven years, but never like clockwork.",
+      "p6": "The El Niño of 2026-27 is among the strongest since 1950; by some measures it is the strongest. So the next time you hear that the sea is at its warmest, ask what is going on below. Down there, the ending may already have begun."
+    }
+  }
+}
