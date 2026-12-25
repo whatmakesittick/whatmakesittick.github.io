@@ -19,7 +19,7 @@ export interface FacePoint {
 
 const STEP = 0.1;
 const FAR_FROM_CORNER = 100;
-const UNDER_THE_LAND = 0.12;
+export const UNDER_THE_LAND = 0.26;
 
 export const WATER_WEST_X = westCoastX(0) - UNDER_THE_LAND;
 export const BAY_COAST_X = eastCoastX(zToLat(BAY.south));

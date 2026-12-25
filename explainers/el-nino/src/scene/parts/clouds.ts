@@ -22,7 +22,7 @@ import {
   placeTowers,
 } from './cloudHomes';
 import type { CloudHome } from './cloudHomes';
-import { cloudPuffs } from './cloudPuffs';
+import { cloudPuffs, puffLights } from './cloudPuffs';
 import type { Puff } from './cloudPuffs';
 import { SEE_THROUGH, shaded } from './context';
 import type { PartContext } from './context';
@@ -42,10 +42,12 @@ varying vec3 vRight;
 varying vec3 vUpward;
 varying vec3 vToward;
 varying float vHidden;
+varying vec3 vGlow;
 void main() {
   int puff = int(aPuff + .5);
   vec4 at = texelFetch(uPuffs, ivec2(puff, 0), 0);
   vec4 look = texelFetch(uPuffs, ivec2(puff, 1), 0);
+  vec4 glow = texelFetch(uPuffs, ivec2(puff, 2), 0);
   int home = int(at.w + .5);
   vec4 place = uHomes[home];
   vec4 shape = uShapes[home];
@@ -65,6 +67,7 @@ void main() {
   vSpot = middle + off;
   vStand = (vSpot - place.xyz) / vec3(shape.x, max(shape.y, .01), shape.x);
   vHidden = shape.w;
+  vGlow = vec3(glow.xy, vSpot.y - place.y);
   vLook = vec4(look.z, look.w, shape.z, size.x);
   gl_Position = projectionMatrix * viewMatrix * world;
 }
@@ -87,6 +90,7 @@ varying vec3 vRight;
 varying vec3 vUpward;
 varying vec3 vToward;
 varying float vHidden;
+varying vec3 vGlow;
 void main() {
   float far = length(vUv);
   if (far > 1.18) discard;
@@ -100,39 +104,39 @@ void main() {
   float edge = 1. - far - mix((1. - lump) * .46, (1. - wisp) * .85, thin);
   float alpha = smoothstep(0., mix(.13, .5, thin), edge) * mix(1., .72, thin);
   alpha *= smoothstep(0., .5, vLook.z) * smoothstep(.01, .12, uRelief);
+  alpha *= smoothstep(-.1, .06, vGlow.z + (lump - .5) * .24);
   if (alpha < .004) discard;
 
-  vec2 slope = (broad.ba - .5) * 1.7 + (fine.ba - .5) * 1.3;
-  vec2 lean = vUv * .72 - slope * mix(1., .35, thin);
+  vec2 slope = (broad.ba - .5) * 1.7 + (fine.ba - .5) * 1.4;
+  vec2 lean = vUv * .74 - slope * mix(1., .35, thin);
   vec3 ball = vRight * lean.x + vUpward * lean.y + vToward * sqrt(max(1. - dot(lean, lean), .06));
-  vec3 outward = normalize(vec3(vStand.x, mix(-.1, .5, smoothstep(.5, 1., vStand.y)), vStand.z) + .001);
-  vec3 normal = normalize(mix(ball, outward, .5));
+  vec3 outward = normalize(vec3(vStand.x, mix(0., .6, smoothstep(.5, 1., vStand.y)), vStand.z) + .001);
+  vec3 normal = normalize(mix(ball, outward, .3));
 
   float height = clamp(vStand.y, 0., 1.);
-  float sun = smoothstep(-.3, .95, dot(normal, uKey) + (lump - .5) * .5);
-  sun *= 1. - vHidden * (1. - smoothstep(.55, .95, height));
-  float low = smoothstep(-.02, .5, height);
-  float under = smoothstep(.6, .8, height) * (1. - smoothstep(.84, .93, height)) * (1. - thin);
-  float light = sun * mix(.35, 1., low) * (1. - .45 * under);
-  light = mix(light, .38 + .5 * sun, thin);
-  vec3 dark = uShade * mix(.3, .62, low) * mix(.72, 1.1, lump);
-  vec3 middle = mix(uShade, uLit, .32);
-  vec3 colour = mix(dark, middle, smoothstep(0., .5, light));
-  colour = mix(colour, uLit, smoothstep(.34, .98, light));
-  colour += vec3(.03, .055, .09) * (normal.y * .5 + .5) * low;
+  float open = vGlow.x * (1. - vHidden * (1. - smoothstep(.55, .95, height)));
+  float sun = smoothstep(-.25, .9, dot(normal, uKey) + (lump - .5) * .4) * mix(.16, 1., open);
+  sun = mix(sun, .3 + .55 * open, thin * .7);
+  float sky = vGlow.y * (.62 + .38 * normal.y);
+  vec3 dark = uShade * mix(.34, 1.02, sky) * mix(.74, 1.16, lump);
+  dark *= mix(.62, 1., smoothstep(0., .45, vGlow.z));
+  vec3 warm = uLit * mix(.9, 1.04, lump);
+  vec3 colour = mix(dark, mix(uShade, uLit, .46) * vec3(.9, .98, 1.1), smoothstep(0., .42, sun));
+  colour = mix(colour, warm, smoothstep(.26, .82, sun));
   vec3 sea = temperatureColour(surfaceC(vSpot.x, vSpot.z));
-  colour += sea * (.7 - .5 * normal.y) * exp(-max(vSpot.y - .3, 0.) / .7) * .26 * uTemperature;
+  colour += sea * (.6 - .6 * normal.y) * exp(-max(vGlow.z, 0.) / .6) * .22 * uTemperature;
   float lining = (1. - smoothstep(0., .22, edge)) * max(dot(normal, uRim), 0.);
   colour += vec3(.62, .76, .95) * lining * .4;
   vec3 off = (vSpot - uFlash.xyz) / vec3(1.15, 1.4, 1.15);
-  colour += uSpark * uFlash.w * exp(-dot(off, off) * 1.5) * (.5 + .8 * lump);
+  colour += uSpark * uFlash.w * exp(-dot(off, off) * 2.6) * (.25 + .7 * lump);
   gl_FragColor = vec4(dimmed(colour), alpha);
   #include <colorspace_fragment>
 }
 `;
 
 const PUFF_SHARE = { full: 1, software: 0.5 } as const;
-const ROWS = 2;
+const ROWS = 3;
+const PUFF_LIGHT_DIRECTION = new Vector3(...CLOUD_KEY_DIRECTION).normalize().toArray();
 
 export interface Clouds {
   readonly mesh: Mesh;
@@ -144,7 +148,13 @@ export interface Clouds {
 function puffTexture(puffs: readonly Puff[]): DataTexture {
   const places = puffs.flatMap(({ at, home }) => [...at, home]);
   const looks = puffs.flatMap(({ size, seed, thin }) => [...size, seed, thin]);
-  const values = Float32Array.from([...places, ...looks]);
+  const lights = puffLights(puffs, PUFF_LIGHT_DIRECTION).flatMap(({ sun, sky }) => [
+    sun,
+    sky,
+    0,
+    0,
+  ]);
+  const values = Float32Array.from([...places, ...looks, ...lights]);
   const texture = new DataTexture(values, puffs.length, ROWS, RGBAFormat, FloatType);
   texture.needsUpdate = true;
   return texture;

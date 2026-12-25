@@ -65,8 +65,8 @@ const CREST_KM: LatKeys = [
 ];
 
 const RANGE = {
-  first: { at: 0.52, half: 0.27 },
-  second: { at: 0.98, half: 0.25, share: 0.82 },
+  first: { at: 0.86, half: 0.25 },
+  second: { at: 1.36, half: 0.27, share: 0.86 },
   narrows: { from: 7, to: 10, at: 0.34, half: 0.2 },
 } as const;
 
@@ -74,12 +74,12 @@ const SHORE = {
   below: -0.52,
   brink: -0.4,
   top: 0.1,
-  climb: 0.13,
+  climb: 0.26,
   outer: -0.12,
   shelf: 0.55,
 } as const;
 const LOWLAND_KM = { least: 0.12, more: 0.45 } as const;
-const DESERT = { from: -2.6, to: -4.6, half: 0.42 } as const;
+const DESERT = { from: -2.6, to: -4.6, half: 0.9 } as const;
 const COAST_WOBBLE = 0.035;
 const OTHER_SEA_Y = -0.02;
 const OTHER_SHORE = 0.09;
@@ -153,7 +153,7 @@ export function eastLandY(x: number, z: number): number {
   if (inland <= 0) return shoreY(inland);
   const sea = otherSeaDistance(x, z);
   const dry = smoothstep(sea, 0, OTHER_SHORE);
-  const rises = smoothstep(inland, 0.02, 0.3);
+  const rises = smoothstep(inland, 0.1, 0.5);
   const lowland = LOWLAND_KM.least + LOWLAND_KM.more * hills(x * 1.7, z * 1.7, 4) ** 2;
   const km = (rangeKm(inland, lat, x, z) + lowland * rises) * smoothstep(sea, 0, 0.32);
   const y = shoreY(inland) + altitudeToY(km);

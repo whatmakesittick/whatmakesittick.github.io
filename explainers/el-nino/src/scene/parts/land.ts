@@ -14,6 +14,8 @@ import type { PartContext, PartName } from './context';
 import { NOISE_GLSL, OCEAN_GLSL } from './fields';
 import { SEAM_GLSL } from './waterFaces';
 
+const TOWN_INLAND = 0.2;
+
 const f = (value: number) => glslFloat(value, 4);
 
 const GROUND_VERTEX = /* glsl */ `
@@ -36,7 +38,7 @@ varying vec3 vGround;
 varying vec3 vUpward;
 varying float vDesert;
 float reliefAt(vec3 at) {
-  vec2 p = at.xz + vec2(at.y * .7, at.y * 1.3);
+  vec2 p = at.xz + at.y * vec2(.16, .22);
   return noise2(p * 5.) * .46 + noise2(p * 12.) * .28 + noise2(p * 29.) * .2;
 }
 vec3 groundColour(float relief, vec3 upward) {
@@ -48,7 +50,8 @@ vec3 groundColour(float relief, vec3 upward) {
   vec3 sand = uSand * mix(.72, 1.14, relief + .2 * patches);
   vec3 rock = uRidge * mix(.5, 1.25, relief);
   vec3 colour = mix(forest, sand, vDesert);
-  float bare = smoothstep(1.7, 3., km + (relief - .5) * 1.6) * mix(.55, 1., vDesert);
+  float bare = smoothstep(1.9, 3.1, km + (relief - .5) * 1.6) * mix(.55, 1., vDesert);
+  colour *= mix(.72, 1.12, smoothstep(.2, .75, relief));
   colour = mix(colour, rock, clamp(bare + smoothstep(.72, .9, steep) * .5 * step(.6, km), 0., 1.));
   float snow = smoothstep(4.1, 4.75, km + (relief - .5) * 1.9 - steep * .5);
   colour = mix(colour, uSnow, snow);
@@ -58,9 +61,10 @@ vec3 groundColour(float relief, vec3 upward) {
   colour = mix(colour, uSand * 1.12, beach * .85);
   float wash = .014 + .012 * noise2(vGround.xz * 9. + uTime * .25);
   colour = mix(colour, uFoam * 1.1, smoothstep(wash + .02, wash, above) * uRelief);
-  vec2 town = (vGround.xz - uTown) / vec2(1., 1.6);
-  float streets = step(.35, hash21(floor(town * 90.)));
-  colour = mix(colour, vec3(.95, .9, .82), smoothstep(.075, .045, length(town)) * mix(.55, 1., streets));
+  vec2 town = vGround.xz - uTown;
+  float streets = step(.42, hash21(floor(town * 62.)));
+  float spread = length(town) + .04 * (noise2(town * 30.) - .5);
+  colour = mix(colour, vec3(1., .95, .86) * 1.15, smoothstep(.085, .05, spread) * mix(.25, 1., streets));
   return colour;
 }
 `;
@@ -88,7 +92,7 @@ function groundMaterial(context: PartContext, group: PartName): MeshStandardMate
       uRidge: { value: new Color(LAND.ridge) },
       uSnow: { value: new Color(LAND.snow) },
       uFoam: { value: new Color(SEA.foam) },
-      uTown: { value: new Vector2(lonToX(PIURA[0]), latToZ(PIURA[1])) },
+      uTown: { value: new Vector2(lonToX(PIURA[0]) + TOWN_INLAND, latToZ(PIURA[1])) },
     });
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>\n${GROUND_VERTEX}`)

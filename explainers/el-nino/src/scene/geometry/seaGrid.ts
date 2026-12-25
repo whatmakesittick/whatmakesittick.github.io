@@ -3,9 +3,8 @@ import { lerp } from '@core/math';
 import { BAY, SLAB, eastCoastX, westCoastX } from '../../model/layout';
 import { zToLat } from '../../model/scale';
 import { gridFaces, shaped } from './attributes';
-import { WATER_WEST_X, pointsOf, FRONT_LINES } from './faceLines';
+import { FRONT_LINES, UNDER_THE_LAND, WATER_WEST_X, pointsOf } from './faceLines';
 
-const UNDER_THE_LAND = 0.12;
 const [SOUTH, BAY_WEST, BAY_SOUTH] = FRONT_LINES;
 const COLUMNS_IN_BAY = BAY_SOUTH.steps;
 const ROWS = { ocean: 44, bay: BAY_WEST.steps } as const;

@@ -69,12 +69,12 @@ void main() {
     float across = vUv.x * 9. + vLook.z * 40.;
     float veil = noise2(vec2(across, vUv.y * 1.6 + uTime * 1.3)) * .6 + noise2(vec2(across * 3.3, vUv.y * 2.6 + uTime * 2.4)) * .4;
     float sides = 1. - smoothstep(.35, 1., abs(vUv.x));
-    alpha = vLook.x * sides * mix(.2, .85, smoothstep(.25, .8, veil)) * smoothstep(1., .6, vUv.y) * .72;
+    alpha = vLook.x * sides * mix(.2, .85, smoothstep(.25, .8, veil)) * smoothstep(1., .75, vUv.y) * .95;
     alpha *= mix(.75, 1., smoothstep(0., .3, vUv.y));
   }
   alpha *= uFade;
   if (alpha < .004) discard;
-  gl_FragColor = vec4(dimmed(uColour * .82), alpha);
+  gl_FragColor = vec4(dimmed(uColour * mix(.62, .9, vLook.y)), alpha);
   #include <colorspace_fragment>
 }
 `;

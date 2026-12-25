@@ -22,13 +22,13 @@ export interface CloudHome {
 }
 
 const TOWER_PLANS: readonly TowerPlan[] = [
-  { across: -0.8, z: -1.9, foot: 1.2, height: 0.82, delay: 0.95 },
-  { across: -0.52, z: -0.95, foot: 1.12, height: 0.46, delay: 0.7 },
-  { across: -0.26, z: -2.7, foot: 1.5, height: 1, delay: 0.75 },
-  { across: 0.08, z: -1.25, foot: 1.5, height: 0.94, delay: 0.25 },
-  { across: 0.34, z: -3.1, foot: 1.2, height: 0.56, delay: 0.35 },
-  { across: 0.58, z: -1.9, foot: 1.36, height: 0.86, delay: 0 },
-  { across: 0.9, z: -1.1, foot: 1, height: 0.38, delay: 0.1 },
+  { across: -0.74, z: -2.5, foot: 1.5, height: 0.78, delay: 0.95 },
+  { across: -0.46, z: -1.35, foot: 1.3, height: 0.44, delay: 0.8 },
+  { across: -0.3, z: -2.9, foot: 1.7, height: 0.96, delay: 0.7 },
+  { across: 0.2, z: -1.6, foot: 1.76, height: 1, delay: 0.25 },
+  { across: 0.42, z: -3.1, foot: 1.4, height: 0.6, delay: 0.3 },
+  { across: 0.62, z: -1.9, foot: 1.5, height: 0.84, delay: 0 },
+  { across: 0.94, z: -1.3, foot: 1.12, height: 0.34, delay: 0.1 },
 ];
 
 const ANVIL_FROM = 0.75;
@@ -53,7 +53,7 @@ export const FAIR_CLOUDS = FAIR.count;
 export const LOCAL_CLOUDS = 3;
 export const HOMES = TOWERS + FAIR.count + LOCAL_CLOUDS;
 
-const TOWER_BASE_KM = 1.15;
+const TOWER_BASE_KM = 1.5;
 const MOST_DELAY = 1.7;
 const WEST_LIMIT = -13;
 const WEST_SOFTNESS = 1.6;
@@ -63,15 +63,15 @@ const ISLANDS_DRY = 0.36;
 
 const [SULAWESI, , MINDANAO] = ISLANDS;
 const LOCALS = [
-  { x: lonToX(PIURA[0]) + 0.05, z: latToZ(PIURA[1]) - 0.35, y: 2.6, foot: 0.86, height: 2.1 },
+  { x: lonToX(PIURA[0]) + 0.05, z: latToZ(PIURA[1]) - 0.35, y: 2.6, foot: 1.05, height: 1.9 },
   {
     x: lonToX(SULAWESI.lonE) + 0.2,
     z: latToZ(SULAWESI.latN) - 0.5,
     y: 2.5,
-    foot: 0.8,
-    height: 2.5,
+    foot: 1,
+    height: 2.2,
   },
-  { x: lonToX(MINDANAO.lonE), z: latToZ(MINDANAO.latN) - 0.2, y: 2.3, foot: 0.72, height: 1.9 },
+  { x: lonToX(MINDANAO.lonE), z: latToZ(MINDANAO.latN) - 0.2, y: 2.3, foot: 0.9, height: 1.7 },
 ] as const;
 
 function softly(x: number): number {
@@ -135,7 +135,7 @@ export function placeLocalClouds(homes: CloudHome[], { coastRain, islandRain }: 
   });
 }
 
-const SHADOW = { near: 0.7, far: 3.6, across: 1.15, most: 0.8 } as const;
+const SHADOW = { near: 0.7, far: 3.4, across: 1.2, most: 0.62 } as const;
 
 export function hiddenFromSun(home: CloudHome, homes: readonly CloudHome[]): number {
   return homes.reduce((most, { x, z, height, shown }) => {
