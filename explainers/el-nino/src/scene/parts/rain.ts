@@ -38,7 +38,7 @@ void main() {
   vec3 right = normalize(vec3(viewMatrix[0][0], 0., viewMatrix[2][0]));
   vUv = vec2(position.x * 2., position.y + .5);
   float height = top - ground;
-  float reach = .5 * rain.w * aDrop.w;
+  float reach = .62 * rain.w * aDrop.w;
   if (streak) {
     float fall = fract(aDrop.z + uTime * (.75 + .5 * aDrop.w));
     float tall = .1 + .1 * aDrop.w;
@@ -69,12 +69,12 @@ void main() {
     float across = vUv.x * 9. + vLook.z * 40.;
     float veil = noise2(vec2(across, vUv.y * 1.6 + uTime * 1.3)) * .6 + noise2(vec2(across * 3.3, vUv.y * 2.6 + uTime * 2.4)) * .4;
     float sides = 1. - smoothstep(.35, 1., abs(vUv.x));
-    alpha = vLook.x * sides * mix(.2, .85, smoothstep(.25, .8, veil)) * smoothstep(1., .75, vUv.y) * .95;
-    alpha *= mix(.75, 1., smoothstep(0., .3, vUv.y));
+    alpha = vLook.x * sides * mix(.42, 1., smoothstep(.3, .75, veil)) * smoothstep(1., .85, vUv.y);
+    alpha *= mix(.55, .92, smoothstep(0., .7, vUv.y));
   }
   alpha *= uFade;
   if (alpha < .004) discard;
-  gl_FragColor = vec4(dimmed(uColour * mix(.62, .9, vLook.y)), alpha);
+  gl_FragColor = vec4(dimmed(uColour * mix(.5, 1., vLook.y)), alpha);
   #include <colorspace_fragment>
 }
 `;

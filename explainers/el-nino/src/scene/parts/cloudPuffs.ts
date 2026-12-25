@@ -238,11 +238,24 @@ export function puffLights(puffs: readonly Puff[], key: readonly number[]): Puff
   puffs.forEach(({ home }, index) => {
     byHome.set(home, [...(byHome.get(home) ?? []), balls[index]]);
   });
-  return puffs.map(({ home }, index) => {
+  const own = puffs.map(({ home }, index) => {
     const others = byHome.get(home) ?? [];
     return {
       sun: Math.exp(-shadeToward(key, balls[index], others) * SHADES.sun),
       sky: Math.exp(-shadeToward(up, balls[index], others) * SHADES.sky),
     };
+  });
+  return puffs.map(({ home }, index) => {
+    const shared = { sun: 0, sky: 0, weight: 0 };
+    puffs.forEach((other, near) => {
+      if (other.home !== home) return;
+      const [x, y, z, radius] = balls[index];
+      const [toX, toY, toZ] = balls[near];
+      const weight = Math.exp(-((x - toX) ** 2 + (y - toY) ** 2 + (z - toZ) ** 2) / radius ** 2);
+      shared.sun += own[near].sun * weight;
+      shared.sky += own[near].sky * weight;
+      shared.weight += weight;
+    });
+    return { sun: shared.sun / shared.weight, sky: shared.sky / shared.weight };
   });
 }

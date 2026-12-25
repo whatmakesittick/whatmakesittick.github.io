@@ -20,8 +20,8 @@ import type { PartContext } from './context';
 
 const COUNT = { full: 120, software: 60 } as const;
 const SEED = 77;
-const FISH = { length: 0.095, tall: 0.3, thick: 0.17 } as const;
-const RING = { least: 0.3, tall: 0.2, deep: 0.13, before: 0.19 } as const;
+const FISH = { length: 0.066, tall: 0.29, thick: 0.17 } as const;
+const RING = { least: 0.12, tall: 0.3, deep: 0.15, before: 0.19, width: 0.86 } as const;
 const TURN_SPEED = 0.55;
 const OUTER_FROM = 0.45;
 const LEAST_COVER = 0.26;
@@ -55,7 +55,7 @@ function fishGeometry(): BufferGeometry {
   const colors = new Float32Array(position.count * 3);
   for (let index = 0; index < position.count; index += 1) {
     const back = clamp(position.getY(index) / (length * tall) + 0.45, 0, 1);
-    colors.set([lerp(1, 0.22, back), lerp(1, 0.42, back), lerp(1, 0.6, back)], index * 3);
+    colors.set([lerp(1, 0.1, back), lerp(1, 0.25, back), lerp(1, 0.4, back)], index * 3);
   }
   merged.setAttribute('color', new BufferAttribute(colors, 3));
   return merged;
@@ -67,7 +67,7 @@ function schoolOf(count: number): Fish[] {
     turn: index * FULL_TURN * 0.381966 + random() * 0.4,
     reach: lerp(RING.least, 1, Math.sqrt((index + random()) / count)),
     lift: (random() + random() - 1) * RING.tall,
-    size: 0.78 + 0.44 * random(),
+    size: 0.72 + 0.56 * random(),
     wag: random() * FULL_TURN,
   }));
 }
@@ -99,8 +99,8 @@ export function buildSchool(context: PartContext): School {
         const at = turn + clock * TURN_SPEED * (1.25 - 0.4 * reach);
         const outer = clamp((reach - OUTER_FROM) / (1 - OUTER_FROM), 0, 1) * fishSouth;
         place.set(
-          middle.x + Math.cos(at) * reach * SCHOOL.halfWidth,
-          middle.y + lift * (1.2 - reach * 0.5) + 0.02 * Math.sin(clock * 0.9 + wag),
+          middle.x + Math.cos(at) * reach * SCHOOL.halfWidth * RING.width,
+          middle.y + lift * Math.sqrt(1.02 - reach * reach) + 0.02 * Math.sin(clock * 0.9 + wag),
           middle.z + Math.sin(at) * RING.deep * reach + outer * SCHOOL.southward,
         );
         const yaw = Math.atan2(-Math.cos(at) * RING.deep, -Math.sin(at) * SCHOOL.halfWidth);

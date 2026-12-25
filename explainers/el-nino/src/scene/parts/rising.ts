@@ -1,5 +1,6 @@
 import { Color, Mesh, PlaneGeometry } from 'three';
 import { smoothstep } from '@core/math';
+import { glslFloat } from '@core/scene/shaderPatch';
 import { BAY, BEFORE_GLASS, UPWELLING_X } from '../../model/layout';
 import { UNITS_PER_LAYER_METRE } from '../../model/scale';
 import { LAYERS } from '../constants';
@@ -21,19 +22,23 @@ interface Stream {
 
 const COAST_Z = BAY.south + BEFORE_GLASS;
 const STREAMS: readonly Stream[] = [
-  { x: UPWELLING_X, z: COAST_Z + 0.02, arrows: 5, width: 0.1, opacity: 1, offshore: 0.55 },
-  { x: UPWELLING_X - 0.2, z: COAST_Z, arrows: 4, width: 0.07, opacity: 0.75, offshore: 0.8 },
+  { x: UPWELLING_X, z: COAST_Z + 0.02, arrows: 5, width: 0.085, opacity: 1, offshore: 0.62 },
+  { x: UPWELLING_X - 0.2, z: COAST_Z, arrows: 4, width: 0.06, opacity: 0.75, offshore: 0.7 },
   { x: 3.1, z: BEFORE_GLASS, arrows: 4, width: 0.06, opacity: 0.42, offshore: 0.1 },
   { x: 5.6, z: BEFORE_GLASS, arrows: 4, width: 0.06, opacity: 0.42, offshore: 0.1 },
   { x: 7.9, z: BEFORE_GLASS, arrows: 4, width: 0.06, opacity: 0.42, offshore: 0.1 },
 ];
 const FROM_M = 110;
 const TO_M = 10;
-const ARROW_LENGTH = 0.36;
+const ARROW_SHARE = 0.2;
+const BEND = { climb: 1.7, away: 3.4 } as const;
 const STEPS_ALONG = 12;
 const CLIMBS_PER_SECOND = 0.17;
 const PALER = 0.42;
+const STAGGER = 0.37;
 const BYTE = 255;
+
+const f = (value: number) => glslFloat(value, 4);
 
 const VERTEX = /* glsl */ `
 ${OCEAN_GLSL}
@@ -41,25 +46,28 @@ ${SCREEN_GLSL}
 uniform float uClimb;
 uniform float uFlow;
 attribute vec4 aStream;
-attribute vec3 aArrow;
+attribute vec2 aArrow;
 varying vec2 vUv;
 varying float vShown;
+vec3 pathAt(float share) {
+  float climbed = 1. - pow(max(1. - share, 0.), ${f(BEND.climb)});
+  float metres = mix(${f(FROM_M)}, ${f(TO_M)}, climbed);
+  float away = pow(max(share, 0.), ${f(BEND.away)}) * aArrow.y;
+  vec3 at = vec3(aStream.x - away, 0., aStream.y);
+  at.y = levelAt(waterAt(at.x), at.z) - metres * ${f(UNITS_PER_LAYER_METRE)};
+  return at;
+}
 void main() {
   float share = fract(aArrow.x + uClimb);
   float along = position.y + .5;
-  float up = clamp(share + (along - .5) * ${(ARROW_LENGTH / ((FROM_M - TO_M) * UNITS_PER_LAYER_METRE)).toFixed(4)}, -.2, 1.2);
-  float metres = mix(${FROM_M.toFixed(1)}, ${TO_M.toFixed(1)}, up);
-  vec3 at = vec3(aStream.x, 0., aStream.y);
-  float turnsAway = smoothstep(.55, 1.1, up);
-  at.x -= turnsAway * turnsAway * aArrow.y;
-  float lean = turnsAway * aArrow.y * 1.2;
-  at.y = levelAt(waterAt(at.x), at.z) - metres * ${UNITS_PER_LAYER_METRE.toFixed(4)} * mix(1., .8, turnsAway);
-  vec2 side = normalize(vec2(1., lean));
+  float spot = clamp(share + (along - .5) * ${f(ARROW_SHARE)}, 0., 1.);
+  vec3 at = pathAt(spot);
+  vec2 ahead = normalize(pathAt(spot + .01).xy - pathAt(spot - .01).xy);
   vec4 world = modelMatrix * vec4(at, 1.);
   float wide = max(aStream.z, pixelAt(world.xyz) * 2.2);
-  world.xy += side * position.x * 2. * wide;
+  world.xy += vec2(ahead.y, -ahead.x) * position.x * 2. * wide;
   vUv = vec2(along, position.x * 2.);
-  vShown = aStream.w * smoothstep(0., .2, share) * smoothstep(1., .82, share) * mix(.45, 1., uFlow) * uFade;
+  vShown = aStream.w * smoothstep(.02, .2, share) * smoothstep(.98, .8, share) * mix(.45, 1., uFlow) * uFade;
   gl_Position = projectionMatrix * viewMatrix * world;
 }
 `;
@@ -88,12 +96,12 @@ export function buildRisingWater(context: PartContext): RisingWater {
   const arrows = STREAMS.flatMap(({ x, z, arrows, width, opacity, offshore }, stream) =>
     Array.from({ length: arrows }, (_, index) => ({
       stream: [x, z, width, opacity],
-      arrow: [(index + stream * 0.37) / arrows, offshore, stream],
+      arrow: [(index + stream * STAGGER) / arrows, offshore],
     })),
   );
   const geometry = instancesOf(new PlaneGeometry(1, 1, 1, STEPS_ALONG), arrows.length, {
     aStream: [arrows.flatMap(({ stream }) => stream), 4],
-    aArrow: [arrows.flatMap(({ arrow }) => arrow), 3],
+    aArrow: [arrows.flatMap(({ arrow }) => arrow), 2],
   });
   const colour = new Color();
   const white = new Color(1, 1, 1);

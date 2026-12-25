@@ -69,8 +69,8 @@ vec3 withSeam(vec3 colour, float y, float along) {
   float line = 1. - smoothstep(.006, .006 + soft * 1.4, abs(abs(off) - ${f(SEAM.half + 0.014)}));
   float below = smoothstep(${f(-UPPER_HEIGHT)}, ${f(SLAB.floor)}, y);
   colour = mix(colour, uRoom, below * .92);
-  colour = mix(colour, uRoom * .35, dark);
-  return colour + vec3(.32, .46, .56) * line * .42;
+  colour = mix(colour, uRoom * .5, dark * .9);
+  return colour + vec3(.32, .46, .56) * line * .34;
 }
 `;
 
