@@ -1,16 +1,18 @@
 import type { InstancedBufferAttribute } from 'three';
-import { Color, Mesh, PlaneGeometry } from 'three';
+import { Color, Group, Mesh, PlaneGeometry } from 'three';
 import { clamp, lerp, smoothstep, wrapInto } from '@core/math';
 import { seededRandom } from '@core/random';
+import type { Random } from '@core/random';
+import { BAY } from '../../model/layout';
 import { HALF_WIDTH, lonToX, sampleAt, xToLon } from '../../model/scale';
 import { BURST_HALF_WIDTH_DEG, BURST_PEAK_MS } from '../../model/waves';
 import { AIR } from '../../theme';
 import { LAYERS } from '../constants';
 import type { DrawnOcean } from '../drawnOcean';
 import { instancesOf } from '../geometry/attributes';
-import { SEE_THROUGH, shaded } from './context';
+import { SEE_THROUGH, shaded, spotlightOn } from './context';
 import type { PartContext } from './context';
-import { ARROW_GLSL, OCEAN_GLSL, SCREEN_GLSL } from './fields';
+import { RIBBON_FRAGMENT, RIBBON_VERTEX } from './windLook';
 
 type WindPart = 'tradeWind' | 'windBurst';
 
@@ -21,128 +23,153 @@ interface WindPlan {
   readonly near: number;
   readonly far: number;
   readonly width: number;
-  readonly opacity: number;
+  readonly longest: number;
+  readonly unitsPerMs: number;
+  readonly ages: readonly [least: number, perMs: number];
+  readonly hot: string;
+}
+
+interface Ribbon {
+  readonly low: number;
+  readonly span: number;
+  share: number;
 }
 
 const PLANS: Readonly<Record<WindPart, WindPlan>> = {
-  tradeWind: { count: 62, low: 0.34, high: 1, near: -0.3, far: -5.4, width: 0.05, opacity: 0.85 },
-  windBurst: { count: 24, low: 0.3, high: 1, near: -0.2, far: -4.2, width: 0.1, opacity: 1 },
+  tradeWind: {
+    count: 46,
+    low: 0.32,
+    high: 1.55,
+    near: -0.35,
+    far: -5.6,
+    width: 0.13,
+    longest: 9,
+    unitsPerMs: 0.2,
+    ages: [0.15, 0.03],
+    hot: '#ffffff',
+  },
+  windBurst: {
+    count: 20,
+    low: 0.3,
+    high: 1.75,
+    near: -0.2,
+    far: -3.6,
+    width: 0.25,
+    longest: 2.6,
+    unitsPerMs: 0.22,
+    ages: [0.45, 0.04],
+    hot: '#ffd98a',
+  },
 };
+const WESTERLY = '#ff7d12';
+const BAY_LANE = { every: 7, west: BAY.west + 0.7, east: 12.1, near: 3.9, far: 0.5, longest: 1.7 };
 const SEEDS: Readonly<Record<WindPart, number>> = { tradeWind: 12, windBurst: 34 };
-const UNITS_PER_MS = 0.13;
-const BURST_FULL = 0.5;
-const BURST_CORE = 0.52;
-const BURST_BIRTHS = 0.6;
-const CALM_MS = 0.3;
-const LIVES = { least: 0.16, perMs: 0.028 } as const;
+const BURST_FULL = 0.16;
+const BURST_CORE = 0.95;
+const BURST_BIRTHS = 0.55;
+export const CALM_MS = 0.3;
 const EDGE = HALF_WIDTH - 0.4;
-const STEPS_ALONG = 18;
-
-const VERTEX = /* glsl */ `
-${OCEAN_GLSL}
-${SCREEN_GLSL}
-uniform vec3 uTrade;
-uniform vec3 uWesterly;
-uniform vec4 uPlan;
-attribute vec4 aRibbon;
-attribute float aLife;
-varying vec2 vUv;
-varying vec4 vColour;
-void main() {
-  float wind = airAt(aRibbon.x).g;
-  float size = wind > 0. ? max(wind, uPlan.w) : abs(wind);
-  float way = wind < 0. ? -1. : 1.;
-  float along = position.x + .5;
-  float reach = .3 + .19 * size;
-  vec3 at = aRibbon.xyz;
-  at.x += position.x * reach * way;
-  at.y += levelAt(waterAt(at.x), at.z) + .035 * sin(at.x * 2.6 + aRibbon.w * 6.3 + uTime * way * -1.1);
-  at.z += .05 * sin(at.x * 1.4 + aRibbon.w * 17.);
-  vec4 world = modelMatrix * vec4(at, 1.);
-  vec3 toward = normalize(cameraPosition - world.xyz);
-  vec3 side = normalize(cross(vec3(way, 0., 0.), toward));
-  float wide = max(uPlan.x * (.7 + .3 * clamp(size / 5., 0., 1.)), pixelAt(world.xyz) * 2.1);
-  world.xyz += side * position.y * 2. * wide;
-  vUv = vec2(along, position.y * 2.);
-  float shown = smoothstep(.3, uPlan.w > 0. ? .9 : 1.5, uPlan.w > 0. ? wind : abs(wind)) * smoothstep(0., .22, aLife) * smoothstep(1., .72, aLife);
-  shown *= mix(.62, 1., clamp(size / 5., 0., 1.)) * uPlan.y * uPlan.z * uFade;
-  vColour = vec4(wind < 0. ? uTrade : uWesterly, shown);
-  gl_Position = projectionMatrix * viewMatrix * world;
-}
-`;
-
-const FRAGMENT = /* glsl */ `
-${OCEAN_GLSL}
-${ARROW_GLSL}
-varying vec2 vUv;
-varying vec4 vColour;
-void main() {
-  float tail = mix(.02, 1., smoothstep(0., .85, vUv.x));
-  float core = arrowAt(vec2(vUv.x * 1.03, vUv.y * 1.32), .8);
-  float alpha = max(core, arrowAt(vUv, .8) * .55) * tail * vColour.a;
-  if (alpha < .004) discard;
-  gl_FragColor = vec4(dimmed(vColour.rgb * mix(.22, 1.12, core)), alpha);
-  #include <colorspace_fragment>
-}
-`;
+const STEPS_ALONG = 26;
+const GOLDEN = 0.618;
 
 export interface Wind {
+  readonly root: Group;
   readonly mesh: Mesh;
   set(ocean: DrawnOcean): void;
   update(deltaSeconds: number, ocean: DrawnOcean): void;
 }
 
+function isOverBay(part: WindPart, index: number): boolean {
+  return part === 'tradeWind' && index % BAY_LANE.every === BAY_LANE.every - 1;
+}
+
+function ribbonsOf(part: WindPart, random: Random): Ribbon[] {
+  const { count } = PLANS[part];
+  return Array.from({ length: count }, (_, index) => {
+    const share = wrapInto((index + 0.5) / count + (random() - 0.5) / count, 1);
+    if (isOverBay(part, index)) {
+      return { low: BAY_LANE.west, span: BAY_LANE.east - BAY_LANE.west, share };
+    }
+    return { low: -EDGE, span: 2 * EDGE, share };
+  });
+}
+
+function placesOf(part: WindPart, random: Random): number[] {
+  const { count, low, high, near, far } = PLANS[part];
+  return Array.from({ length: count }, (_, index) => {
+    const across = wrapInto(index * GOLDEN + 0.1, 1);
+    const z = isOverBay(part, index)
+      ? lerp(BAY_LANE.far, BAY_LANE.near, across)
+      : lerp(near, far, across ** 1.25);
+    return [0, lerp(low, high, random() ** 1.4), z, random()];
+  }).flat();
+}
+
+function lanesOf(part: WindPart): number[] {
+  const { count, longest } = PLANS[part];
+  return Array.from({ length: count }, (_, index) => [
+    isOverBay(part, index) ? BAY_LANE.longest : longest,
+    wrapInto(index * GOLDEN * GOLDEN + 0.05, 1),
+  ]).flat();
+}
+
 export function buildWind(context: PartContext, part: WindPart): Wind {
   const plan = PLANS[part];
-  const { count, low, high, near, far } = plan;
+  const [least, perMs] = plan.ages;
   const random = seededRandom(SEEDS[part]);
   const isBurst = part === 'windBurst';
-  const shares = Float32Array.from({ length: count }, (_, index) =>
-    wrapInto((index + 0.5) / count + (random() - 0.5) / count, 1),
-  );
-  const ribbons = new Float32Array(count * 4);
-  const lives = Float32Array.from({ length: count }, (_, index) =>
-    context.stillness ? 0.5 : wrapInto(index * 0.618, 1),
-  );
-  shares.forEach((_, index) => {
-    const height = lerp(low, high, random() ** 1.4);
-    ribbons.set(
-      [0, height, lerp(near, far, wrapInto(index * 0.618 + 0.1, 1)), random()],
-      index * 4,
-    );
-  });
-  const geometry = instancesOf(new PlaneGeometry(1, 1, STEPS_ALONG, 1), count, {
-    aRibbon: [ribbons, 4],
+  const ribbons = ribbonsOf(part, random);
+  const lives = ribbons.map((_, index) => (context.stillness ? 0.5 : wrapInto(index * GOLDEN, 1)));
+  const geometry = instancesOf(new PlaneGeometry(1, 1, STEPS_ALONG, 1), plan.count, {
+    aRibbon: [placesOf(part, random), 4],
+    aLane: [lanesOf(part), 2],
     aLife: [lives, 1],
   });
+  context.tracker.track(geometry);
   const placed = geometry.getAttribute('aRibbon') as InstancedBufferAttribute;
   const aged = geometry.getAttribute('aLife') as InstancedBufferAttribute;
-  const strength = { value: { x: plan.width, y: plan.opacity, z: 1, w: 0 } };
-  const material = shaded(
-    context,
-    part,
-    {
-      uTrade: { value: new Color(AIR.trade) },
-      uWesterly: { value: new Color(AIR.westerly) },
-      uPlan: strength,
-    },
-    { vertexShader: VERTEX, fragmentShader: FRAGMENT, ...SEE_THROUGH },
-  );
-  const mesh = new Mesh(context.tracker.track(geometry), material);
-  mesh.name = part;
-  mesh.frustumCulled = false;
-  mesh.renderOrder = LAYERS.wind;
+  const strength = { value: { x: plan.width, y: 1, z: 1, w: 0 } };
+  const spot = { value: 0 };
+  const layer = (name: string, isShadow: boolean) => {
+    const material = shaded(
+      context,
+      part,
+      {
+        uTrade: { value: new Color(AIR.trade) },
+        uWesterly: { value: new Color(WESTERLY) },
+        uHot: { value: new Color(plan.hot) },
+        uPlan: strength,
+        uSpot: spot,
+        uShadow: { value: Number(isShadow) },
+        uGale: { value: Number(isBurst) },
+      },
+      { vertexShader: RIBBON_VERTEX, fragmentShader: RIBBON_FRAGMENT, ...SEE_THROUGH },
+    );
+    const mesh = new Mesh(geometry, material);
+    mesh.name = name;
+    mesh.frustumCulled = false;
+    mesh.renderOrder = isShadow ? LAYERS.shadows : LAYERS.wind;
+    mesh.onBeforeRender = () => {
+      spot.value = spotlightOn(context, part);
+    };
+    return mesh;
+  };
+  const mesh = layer(part, false);
+  const root = new Group();
+  root.add(layer(`${part}Shadow`, true), mesh);
   const burstHalf = lonToX(BURST_HALF_WIDTH_DEG) - lonToX(0);
-  const reach = isBurst ? burstHalf * BURST_CORE : EDGE;
-  const middleOf = ({ burstE }: DrawnOcean) => (isBurst ? lonToX(burstE) : 0);
+  const reach = burstHalf * BURST_CORE;
+  const lowOf = ({ low }: Ribbon, { burstE }: DrawnOcean) =>
+    isBurst ? lonToX(burstE) - reach : low;
+  const spanOf = ({ span }: Ribbon) => (isBurst ? 2 * reach : span);
+  const xOf = (ribbon: Ribbon, ocean: DrawnOcean) =>
+    clamp(lowOf(ribbon, ocean) + ribbon.share * spanOf(ribbon), -EDGE, BAY_LANE.east);
   const place = (ocean: DrawnOcean) => {
-    const middle = middleOf(ocean);
-    shares.forEach((share, index) => {
-      placed.setX(index, clamp(middle + (share * 2 - 1) * reach, -EDGE, EDGE));
-    });
+    ribbons.forEach((ribbon, index) => placed.setX(index, xOf(ribbon, ocean)));
     placed.needsUpdate = true;
   };
   return {
+    root,
     mesh,
     set(ocean) {
       strength.value.z = isBurst ? smoothstep(ocean.burstStrength, 0, BURST_FULL) : 1;
@@ -150,15 +177,14 @@ export function buildWind(context: PartContext, part: WindPart): Wind {
       place(ocean);
     },
     update(deltaSeconds, ocean) {
-      const middle = middleOf(ocean);
-      shares.forEach((share, index) => {
-        const wind = sampleAt(ocean.windMs, xToLon(middle + (share * 2 - 1) * reach));
-        const drawn = wind > 0 ? Math.max(wind, strength.value.w) : wind;
-        const life =
-          aged.getX(index) + deltaSeconds * (LIVES.least + LIVES.perMs * Math.abs(drawn));
-        const moved = share + (drawn * UNITS_PER_MS * deltaSeconds) / (2 * reach);
-        const isOver = life >= 1 || (isBurst && wind < CALM_MS);
-        shares[index] = isOver ? random() * (isBurst ? BURST_BIRTHS : 1) : clamp(moved, 0, 1);
+      ribbons.forEach((ribbon, index) => {
+        const wind = sampleAt(ocean.windMs, xToLon(xOf(ribbon, ocean)));
+        const drawn = isBurst ? Math.max(wind, strength.value.w) : wind;
+        const life = aged.getX(index) + deltaSeconds * (least + perMs * Math.abs(drawn));
+        const isOver = life >= 1;
+        ribbon.share = isOver
+          ? random() * (isBurst ? BURST_BIRTHS : 1)
+          : clamp(ribbon.share + (drawn * plan.unitsPerMs * deltaSeconds) / spanOf(ribbon), 0, 1);
         aged.setX(index, isOver ? 0 : life);
       });
       aged.needsUpdate = true;

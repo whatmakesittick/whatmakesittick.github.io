@@ -149,6 +149,14 @@ describe('the El Nino assembly', () => {
     );
   });
 
+  it('names the trade winds only while they blow', () => {
+    build(stateAt(0.5, {}, { wind: 0 }));
+    expect(shownIds()).not.toContain('tradeWind');
+    assembly.setState(stateAt(0.5, {}, { wind: 1 }));
+    run(BLEND_S * 2);
+    expect(shownIds()).toContain('tradeWind');
+  });
+
   it('shows a burst and a wave only while there is one', () => {
     build(stateAt(0.5, {}, { year: 'normal' }));
     expect(shownIds()).not.toContain('windBurst');

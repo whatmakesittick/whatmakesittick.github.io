@@ -1,5 +1,5 @@
 import type { Object3D } from 'three';
-import { clamp } from '@core/math';
+import { clamp, lerp } from '@core/math';
 import { anchorAt } from '@core/scene/parts';
 import { PART_IDS } from '../ids';
 import type { PartId, Point, WaveKind } from '../ids';
@@ -25,12 +25,14 @@ import type { DrawnOcean } from './drawnOcean';
 import { TOWN_INLAND } from './parts/land';
 import { LOOP_TOP_Y, LOOP_Z } from './parts/airLoop';
 import type { Parts } from './parts';
+import { CALM_MS } from './parts/wind';
 
 const FACE_Z = 0.1;
-const LABELS_E = { layer: 150, cold: 175, line: 205, wind: 226, loopSinks: 262 } as const;
+const LABELS_E = { layer: 150, cold: 175, line: 205, loopSinks: 262 } as const;
 const COLD_LABEL_M = 215;
 const RISING_LABEL_M = 72;
-const WIND_LABEL = { y: 0.66, z: -0.8 } as const;
+const WIND_LABEL = { fromE: 208, toE: 250, y: 0.95, z: -2 } as const;
+const BURST_LABEL = { ahead: 0.9, y: 1.85, z: -0.6 } as const;
 const LEAD_TOWER = 3;
 const TOWER_LABEL_SHARE = 0.8;
 const LABELLED_BUOY = 6;
@@ -62,6 +64,10 @@ export function createAnchors({ groups, air, gear }: Parts): Anchors {
     if (group) all.set(id, anchorAt(group, 0, 0, 0));
   });
   const move = (id: PartId, [x, y, z]: Point) => all.get(id)?.position.set(x, y, z);
+  const show = (id: PartId, visible: boolean) => {
+    const anchor = all.get(id);
+    if (anchor) anchor.visible = visible;
+  };
   Object.entries(LANDMARKS).forEach(([id, at]) => move(id as PartId, at));
 
   const placeWater = (ocean: DrawnOcean) => {
@@ -82,8 +88,10 @@ export function createAnchors({ groups, air, gear }: Parts): Anchors {
   const placeAir = (ocean: DrawnOcean) => {
     const { x, y, z, foot, height } = air.clouds.homes[LEAD_TOWER];
     move('stormClouds', [x, y + height * TOWER_LABEL_SHARE, z + foot * 0.5]);
-    move('tradeWind', [lonToX(LABELS_E.wind), WIND_LABEL.y, WIND_LABEL.z]);
-    move('windBurst', [lonToX(ocean.burstE), WIND_LABEL.y, WIND_LABEL.z]);
+    const windE = lerp(WIND_LABEL.fromE, WIND_LABEL.toE, clamp(ocean.stormsShift, 0, 1));
+    move('tradeWind', [lonToX(windE), WIND_LABEL.y, WIND_LABEL.z]);
+    show('tradeWind', Math.min(...ocean.windMs) < -CALM_MS);
+    move('windBurst', [lonToX(ocean.burstE) + BURST_LABEL.ahead, BURST_LABEL.y, BURST_LABEL.z]);
     const loopMiddle = (lonToX(ocean.stormsE) + lonToX(LABELS_E.loopSinks)) / 2;
     move('airLoop', [loopMiddle, LOOP_TOP_Y, LOOP_Z]);
   };
@@ -101,8 +109,7 @@ export function createAnchors({ groups, air, gear }: Parts): Anchors {
   const placeWaves = (ocean: DrawnOcean, leads: Leads) =>
     WAVES.forEach(([id, kind]) => {
       const leadE = leads[kind];
-      const anchor = all.get(id);
-      if (anchor) anchor.visible = leadE !== null;
+      show(id, leadE !== null);
       if (leadE === null) return;
       const lonE = clamp(leadE, WEST_EDGE_E, EAST_EDGE_E);
       move(id, [lonToX(lonE), borderYAt(ocean, lonE), FACE_Z]);

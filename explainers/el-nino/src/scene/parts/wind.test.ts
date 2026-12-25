@@ -76,4 +76,28 @@ describe('the wind ribbons', () => {
     const material = (burst.mesh as Mesh<Mesh['geometry'], ShaderMaterial>).material;
     expect((material.uniforms.uPlan.value as { z: number }).z).toBeGreaterThan(0.9);
   });
+
+  it('never gathers the ribbons of a burst at its end', () => {
+    const ocean = oceanAt(2.25, { year: 'el-nino', waves: 'series', wind: null });
+    const burst = buildWind(contextOf(), 'windBurst');
+    burst.set(ocean);
+    for (let step = 0; step < 300; step += 1) burst.update(STEP_S, ocean);
+    const places = placesOf(burst);
+    const end = Math.max(...places);
+    expect(places.filter((x) => end - x < 0.05).length).toBeLessThan(places.length / 3);
+  });
+
+  it('light up only while the rest of the scene is dimmed', () => {
+    const context = contextOf();
+    const { mesh } = buildWind(context, 'tradeWind');
+    const spot = () => {
+      mesh.onBeforeRender(...([] as unknown as Parameters<Mesh['onBeforeRender']>));
+      return (mesh.material as ShaderMaterial).uniforms.uSpot.value as number;
+    };
+    expect(spot()).toBe(0);
+    context.materials.setEmphasis('seaSurface', 0);
+    expect(spot()).toBe(1);
+    context.materials.setEmphasis('tradeWind', 0);
+    expect(spot()).toBe(0);
+  });
 });

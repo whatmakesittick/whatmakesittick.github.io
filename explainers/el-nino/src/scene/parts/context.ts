@@ -1,6 +1,7 @@
 import { Color, DoubleSide, NormalBlending, ShaderMaterial } from 'three';
 import type { IUniform, ShaderMaterialParameters } from 'three';
 import type { PartGroup } from '@core/scene/materials';
+import { clamp } from '@core/math';
 import { registered } from '@core/scene/meshes';
 import type { MeshContext } from '@core/scene/meshes';
 import type { SceneTextures } from '@core/scene/textures';
@@ -56,4 +57,8 @@ export function shaded(
     uniforms: { ...context.fields.uniforms, ...uniforms, uTone: { value: color } },
   });
   return registered(context, group, Object.assign(material, { color }));
+}
+
+export function spotlightOn({ materials }: PartContext, part: PartId): number {
+  return clamp(materials.emphasisOf(part) - materials.emphasisOf('seaSurface'), 0, 1);
 }

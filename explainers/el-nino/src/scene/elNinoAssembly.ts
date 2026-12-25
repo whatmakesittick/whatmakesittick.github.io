@@ -8,12 +8,13 @@ import { leadPulse } from '../model/waves';
 import { createAnchors } from './anchors';
 import type { Leads } from './anchors';
 import type { Assembly, AssemblyResources } from './assembly';
-import { SettlingOcean } from './drawnOcean';
+import { SettlingOcean, largestOf } from './drawnOcean';
 import { Flattening } from './flattening';
 import type { Shape } from './flattening';
 import { buildParts } from './parts';
 import type { Parts } from './parts';
 import type { PartContext } from './parts/context';
+import { CALM_MS } from './parts/wind';
 import { OceanFields } from './parts/fields';
 import { regionOf } from './regions';
 
@@ -55,7 +56,7 @@ function assemble(parts: Parts, context: PartContext, first: AssemblyState): Ass
   const refreshView = () => {
     const { view, extras } = state;
     const small = shape.small > 0;
-    show('tradeWind', view.wind && small);
+    show('tradeWind', view.wind && small && largestOf(drawn.windMs) > CALM_MS);
     show('windBurst', view.wind && small && drawn.burstStrength > LEAST_BURST);
     show('airLoop', view.wind && small && extras.airLoop);
     show('stormClouds', view.clouds);

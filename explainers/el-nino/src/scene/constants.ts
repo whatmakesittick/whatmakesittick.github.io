@@ -2,6 +2,7 @@ export const TOWERS = 7;
 
 export const LAYERS = {
   room: -10,
+  shadows: 0.5,
   rainBehind: 1,
   clouds: 2,
   loop: 2.5,
