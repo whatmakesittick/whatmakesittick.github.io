@@ -20,14 +20,21 @@ describe('el nino numbers', () => {
     [formatDepth, 74, 'metres', '70'],
     [formatDepth, 75.2, 'metres', '80'],
     [formatPush, 32.4, 'metres', '30'],
-    [formatPush, 0.4, 'metres', '0'],
-    [formatPush, -0.4, 'metres', '0'],
     [formatLevel, 42, 'centimetres', '40'],
     [formatWind, 5.46, 'metresPerSecond', '5.5'],
     [formatWind, 0, 'metresPerSecond', '0.0'],
     [formatWater, 17.4, 'degrees', '17'],
   ] as const)('rounds as the reading allows', (format, value, unit, shown) => {
     expect(format(value)).toBe(t(`units.${unit}`, { value: shown }));
+  });
+
+  it.each([
+    [formatDepth, 4.9],
+    [formatPush, 0.4],
+    [formatPush, -0.4],
+    [formatLevel, 0],
+  ] as const)('says none instead of about zero', (format, value) => {
+    expect(format(value)).toBe(t('units.none'));
   });
 
   it('says on which side of normal the surface is', () => {

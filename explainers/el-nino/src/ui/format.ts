@@ -13,20 +13,21 @@ function rounded(value: number, step: number): number {
   return Math.round(value / step) * step;
 }
 
-function metres(value: number, step: number): string {
-  return t('units.metres', { value: formatNumber(rounded(value, step)) });
+function amount(unit: 'metres' | 'centimetres', value: number, step: number): string {
+  const shown = rounded(value, step);
+  return shown === 0 ? t('units.none') : t(`units.${unit}`, { value: formatNumber(shown) });
 }
 
 export function formatDepth(depthM: number): string {
-  return metres(depthM, DEPTH_STEP_M);
+  return amount('metres', depthM, DEPTH_STEP_M);
 }
 
 export function formatPush(deeperM: number): string {
-  return metres(deeperM, PUSH_STEP_M);
+  return amount('metres', deeperM, PUSH_STEP_M);
 }
 
 export function formatLevel(centimetres: number): string {
-  return t('units.centimetres', { value: formatNumber(rounded(centimetres, LEVEL_STEP_CM)) });
+  return amount('centimetres', centimetres, LEVEL_STEP_CM);
 }
 
 export function formatWind(metresPerSecond: number): string {

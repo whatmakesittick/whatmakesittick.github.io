@@ -111,8 +111,8 @@ describe('el nino controls', () => {
     expect(readout('windLevel')).toBe(formatLevel(40));
     slide('wind', 0);
     expect(store.getState().wind).toBe(0);
-    expect(readout('windTilt')).toBe(formatDepth(0));
-    expect(readout('windLevel')).toBe(formatLevel(0));
+    expect(readout('windTilt')).toBe(t('units.none'));
+    expect(readout('windLevel')).toBe(t('units.none'));
     expect(readout('loopWind')).toBe(formatWind(0));
     expect(gauge('month')).toBe(t('timeline.settled'));
     store.getState().play();
@@ -123,8 +123,8 @@ describe('el nino controls', () => {
     mount();
     store.getState().setPhase(9.15);
     expect(liveOcean(store.getState()).tiltM).toBeLessThan(0);
-    expect(readout('windTilt')).toBe(formatDepth(0));
-    expect(readout('windLevel')).toBe(formatLevel(0));
+    expect(readout('windTilt')).toBe(t('units.none'));
+    expect(readout('windLevel')).toBe(t('units.none'));
   });
 
   it('lights the chip of the state it shows', () => {
@@ -146,7 +146,9 @@ describe('el nino controls', () => {
     click('waves', 'one');
     expect(lit()).toEqual(['one']);
     expect(store.getState()).toMatchObject({ phase: 1.9, playing: true });
-    expect(readout('wavePush')).toBe(formatPush(0));
+    expect(readout('wavePush')).toBe(t('units.none'));
+    store.getState().setPhase(3);
+    expect(readout('wavePush')).toBe(formatPush(25));
     store.getState().setYear('normal');
     expect(lit()).toEqual([]);
     store.getState().setWind(3);
