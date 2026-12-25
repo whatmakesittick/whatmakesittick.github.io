@@ -9,7 +9,7 @@ export interface EnsoCurves {
   readonly layer: readonly number[];
 }
 
-export const SAMPLES_PER_MONTH = 20;
+export const SAMPLES_PER_MONTH = 4;
 const SAMPLE_COUNT = CYCLE_MONTHS * SAMPLES_PER_MONTH + 1;
 
 const scratch: OceanReading = createOcean();
@@ -22,12 +22,12 @@ export function graphedYear(choices: OceanChoices): YearId {
 function readCurves(year: YearId): EnsoCurves {
   const samples = Array.from({ length: SAMPLE_COUNT }, (_, index) => {
     const choices = { year, waves: 'series', wind: null } as const;
-    const { anomalyC, eastDepthM } = readOcean(index / SAMPLES_PER_MONTH, choices, scratch);
-    return { anomalyC, eastDepthM };
+    const { anomalyC, eastMeanM } = readOcean(index / SAMPLES_PER_MONTH, choices, scratch);
+    return { anomalyC, eastMeanM };
   });
   return {
     surface: samples.map(({ anomalyC }) => anomalyC),
-    layer: samples.map(({ eastDepthM }) => eastDepthM),
+    layer: samples.map(({ eastMeanM }) => eastMeanM),
   };
 }
 

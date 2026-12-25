@@ -73,9 +73,9 @@ describe('the curves of two years', () => {
       const { surface, layer } = curvesOf(year);
       expect(layer).toHaveLength(24 * SAMPLES_PER_MONTH + 1);
       for (let month = 0; month <= 24; month += 0.13) {
-        const { anomalyC, eastDepthM } = readOcean(month, { ...EVENT, year });
+        const { anomalyC, eastMeanM } = readOcean(month, { ...EVENT, year });
         expect(Math.abs(valueAt(surface, month) - anomalyC)).toBeLessThan(0.05);
-        expect(Math.abs(valueAt(layer, month) - eastDepthM)).toBeLessThan(1);
+        expect(Math.abs(valueAt(layer, month) - eastMeanM)).toBeLessThan(1);
       }
       expect(valueAt(layer, 24)).toBe(layer.at(-1));
     });
@@ -135,12 +135,12 @@ describe('the graph of the two curves', () => {
         [x, bottom.bottom],
       ],
     });
-    const { anomalyC, eastDepthM } = readOcean(10.5, EVENT);
+    const { anomalyC, eastMeanM } = readOcean(10.5, EVENT);
     const [, surfaceDot, , layerDot] = dots;
     expect(surfaceDot.color).toBe(SERIES[0].color);
     expect(layerDot.color).toBe(SERIES[1].color);
     expect(surfaceDot.points[0][1]).toBeCloseTo(yOf(top, anomalyC), 0);
-    expect(layerDot.points[0][1]).toBeCloseTo(yOf(bottom, eastDepthM), 0);
+    expect(layerDot.points[0][1]).toBeCloseTo(yOf(bottom, eastMeanM), 0);
   });
 
   it('writes the years of the event and counts the years of the others', () => {

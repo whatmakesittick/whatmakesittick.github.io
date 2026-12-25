@@ -31,6 +31,8 @@ const LIVE_ROWS = [
   'endLayer',
 ];
 const MONTHS = [0, 0.5, 1.9, 3.2, 4, 7, 10.5, 12.5, 16.5, 17.5, 20, 24];
+const STEPS_INTO_1998 = Array.from({ length: 26 }, (_, step) => step);
+const { timeline } = elNino;
 
 describe('el nino controls', () => {
   let store: ElNinoStore;
@@ -75,6 +77,17 @@ describe('el nino controls', () => {
         expect(isFilled(gauge('month'))).toBe(true);
       });
     });
+  });
+
+  it('counts the warm layer down without a jump while single waves pass', () => {
+    mount('ending');
+    const texts = STEPS_INTO_1998.map((step) => {
+      store.getState().setPhase(12 + step * timeline.step);
+      return gauge('layer');
+    });
+    expect(texts.filter((text, index) => text !== texts[index - 1])).toEqual(
+      [70, 60, 50].map(formatDepth),
+    );
   });
 
   it('fills the meter of the warm layer by its depth', () => {

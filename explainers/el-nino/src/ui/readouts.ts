@@ -17,11 +17,11 @@ export function surfaceText(state: ElNinoStoreState): string {
 }
 
 export function layerText(state: ElNinoStoreState): string {
-  return formatDepth(liveOcean(state).eastDepthM);
+  return formatDepth(liveOcean(state).eastMeanM);
 }
 
 function layerShare(state: ElNinoStoreState): number {
-  return clamp(liveOcean(state).eastDepthM / FULL_METER_M, 0, 1);
+  return clamp(liveOcean(state).eastMeanM / FULL_METER_M, 0, 1);
 }
 
 export const EL_NINO_READOUTS: readonly Readout<ElNinoStoreState>[] = [
