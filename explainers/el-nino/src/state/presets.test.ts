@@ -15,7 +15,7 @@ describe('el nino presets', () => {
       [undefined, 1.9, 0.5, 'crossing'],
       [undefined, 4, 0.5, 'sky'],
       [undefined, 9, 0.5, 'storms'],
-      [undefined, 12, 0.5, 'watch'],
+      [undefined, 12.25, 0.5, 'watch'],
     ]);
   });
 

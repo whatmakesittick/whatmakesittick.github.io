@@ -33,7 +33,7 @@ const HALF_SPEED = 0.5;
 
 const LOOP_START = 4;
 const STORMS_START = 9;
-const ENDING_START = 12;
+const ENDING_START = 12.25;
 
 const EVERYTHING_SHOWN: ChapterView = {
   wind: true,
