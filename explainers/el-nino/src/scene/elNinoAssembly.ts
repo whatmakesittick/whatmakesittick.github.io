@@ -102,7 +102,7 @@ function assemble(parts: Parts, context: PartContext, first: AssemblyState): Ass
     air.rain.set(air.clouds.homes, drawn);
     if (!view.clouds) uniforms.uStorms.value.forEach((shadow) => shadow.setW(0));
     gear.school.set(drawn, clock, shape.small);
-    if (extras.floats) gear.floats.set(drawn, clock, shape.small);
+    if (extras.floats) gear.floats.set(drawn, clock, shape.small, distance);
     if (extras.kit) {
       gear.buoys.set(drawn, clock, shape.small);
       gear.argo.set(kit, drawn, shape.small);
@@ -141,7 +141,7 @@ function assemble(parts: Parts, context: PartContext, first: AssemblyState): Ass
     update(deltaSeconds, cameraDistance) {
       distance = cameraDistance;
       if (stillness) {
-        edge.set(shape.edge, distance);
+        refreshMoving();
         return false;
       }
       const settles = settling.advance(deltaSeconds);
