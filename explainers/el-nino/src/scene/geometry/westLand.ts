@@ -15,7 +15,7 @@ const BORNEO = { km: 1.7, far: 1.1, lowKm: 0.18 } as const;
 const COAST_WOBBLE = 0.07;
 const BEHIND_GLASS = { from: -0.26, sinks: 2 } as const;
 const ISLAND_WOBBLE = 0.3;
-const ISLAND_HEIGHT = 0.32;
+const ISLAND_HEIGHT = 0.27;
 const ISLAND_SPREAD = { x: 1.5, z: 1.25 } as const;
 
 const PLACES = ISLANDS.map(({ lonE, latN, halfLon, halfLat, heightKm }) => ({
@@ -54,8 +54,8 @@ function island(
   const wobble = (hills(x * 4.6 + place.z, z * 4.6, 4) - 0.5) * 2 * ISLAND_WOBBLE;
   const inside = 1 - off + wobble - BEHIND_GLASS.sinks * smoothstep(z, BEHIND_GLASS.from, 0);
   const inland = inside * Math.min(halfX, halfZ);
-  const rough = 0.25 + 0.95 * ridges(x * 3.1 + place.x, z * 2.7, 4);
-  const rises = 0.3 * smoothstep(inside, 0.05, 0.4) + 0.7 * smoothstep(inside, 0.2, 0.95);
+  const rough = 0.5 + 0.5 * ridges(x * 1.9 + place.x, z * 1.7, 4);
+  const rises = 0.45 * smoothstep(inside, 0.05, 0.5) + 0.55 * smoothstep(inside, 0.15, 1.15);
   return [inland, heightKm * ISLAND_HEIGHT * rises * rough];
 }
 
