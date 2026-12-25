@@ -12,6 +12,7 @@ const ARGO_SHARES = {
 } as const;
 
 const SATELLITE_PASS_MONTHS = 3;
+const SATELLITE_LEAD_MONTHS = 1;
 const SATELLITE_FROM_X = -15.5;
 const SATELLITE_TO_X = 16;
 
@@ -25,7 +26,8 @@ export function argoDepth(month: number): number {
 }
 
 export function satelliteX(month: number): number {
-  const share = wrapInto(month, SATELLITE_PASS_MONTHS) / SATELLITE_PASS_MONTHS;
+  const share =
+    wrapInto(month + SATELLITE_LEAD_MONTHS, SATELLITE_PASS_MONTHS) / SATELLITE_PASS_MONTHS;
   return lerp(SATELLITE_FROM_X, SATELLITE_TO_X, share);
 }
 

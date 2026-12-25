@@ -79,6 +79,15 @@ describe('the event of 1997', () => {
     });
   });
 
+  it('smooths single waves out of the monthly mean depth', () => {
+    const daily = Array.from({ length: 721 }, (_, day) => readOcean(day / 30, EVENT).eastMeanM);
+    const jumps = daily.slice(1).map((depth, day) => Math.abs(depth - daily[day]));
+    expect(Math.max(...jumps)).toBeLessThan(2);
+    monthly(({ eastMeanM }) => eastMeanM).forEach((depth, month) => {
+      expect(Math.abs(depth - fittedEastDepth(EVENT_HEAT_C[month]))).toBeLessThan(6);
+    });
+  });
+
   it('reaches 120 to 150 m in the east, over 90 m deeper than normal somewhere', () => {
     const oceans = fromMonth(8, 11).map((month) => readOcean(month, EVENT));
     const deepest = Math.max(...oceans.map(({ eastDepthM }) => eastDepthM));

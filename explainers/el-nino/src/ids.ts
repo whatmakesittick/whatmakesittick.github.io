@@ -15,6 +15,7 @@ export const PART_IDS = [
   'thermometer',
   'indonesia',
   'southAmerica',
+  'piura',
   'buoys',
   'argo',
   'satellite',
@@ -30,6 +31,7 @@ export const LABEL_PRIORITY: readonly PartId[] = [
   'thermocline',
   'warmLayer',
   'anchoveta',
+  'piura',
   'stormClouds',
   'tradeWind',
   'upwelling',
@@ -70,7 +72,7 @@ export const PRESET_IDS = ['tilt', 'cold', 'wave', 'loop', 'storms', 'ending'] a
 
 export type PresetId = (typeof PRESET_IDS)[number];
 
-export const YEAR_IDS = ['el-nino', 'normal', 'la-nina'] as const;
+export const YEAR_IDS = ['normal', 'el-nino', 'la-nina'] as const;
 
 export type YearId = (typeof YEAR_IDS)[number];
 
@@ -172,6 +174,7 @@ export interface OceanReading {
   month: number;
   anomalyC: number;
   eastDepthM: number;
+  eastMeanM: number;
   tiltM: number;
   levelTiltCm: number;
   deepeningM: number;

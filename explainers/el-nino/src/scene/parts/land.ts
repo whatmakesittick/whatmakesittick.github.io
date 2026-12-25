@@ -14,7 +14,7 @@ import type { PartContext, PartName } from './context';
 import { NOISE_GLSL, OCEAN_GLSL } from './fields';
 import { SEAM_GLSL } from './waterFaces';
 
-const TOWN_INLAND = 0.2;
+export const TOWN_INLAND = 0.2;
 
 const f = (value: number) => glslFloat(value, 4);
 
@@ -171,6 +171,7 @@ export interface Land {
   readonly root: Group;
   readonly southAmerica: Group;
   readonly indonesia: Group;
+  readonly piura: Group;
   readonly otherSea: Mesh;
 }
 
@@ -179,6 +180,7 @@ export function* buildLand(context: PartContext): Steps<Land> {
   const root = namedGroup('land');
   const southAmerica = namedGroup('southAmerica', root);
   const indonesia = namedGroup('indonesia', root);
+  const piura = namedGroup('piura', root);
   const ground = (group: PartName, geometry: BufferGeometry) =>
     meshOf(context, geometry, groundMaterial(context, group));
   southAmerica.add(ground('southAmerica', yield* eastGrid(coarseness)));
@@ -187,5 +189,5 @@ export function* buildLand(context: PartContext): Steps<Land> {
   yield;
   const otherSea = finishMesh(context, otherSeaGrid(), STRUCTURE_GROUP, FINISHES.otherSea);
   root.add(meshOf(context, wallStrips(), rockMaterial(context)), otherSea);
-  return { root, southAmerica, indonesia, otherSea };
+  return { root, southAmerica, indonesia, piura, otherSea };
 }

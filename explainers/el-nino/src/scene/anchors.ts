@@ -3,11 +3,26 @@ import { clamp } from '@core/math';
 import { anchorAt } from '@core/scene/parts';
 import { PART_IDS } from '../ids';
 import type { PartId, Point, WaveKind } from '../ids';
-import { BEHIND_GLASS_Z, BUOY_LONS_E, SCHOOL, THERMOMETER_BOX, UPWELLING_X } from '../model/layout';
-import { EAST_EDGE_E, UNITS_PER_LAYER_METRE, WEST_EDGE_E, lonToX, xToLon } from '../model/scale';
+import {
+  BEHIND_GLASS_Z,
+  BUOY_LONS_E,
+  PIURA,
+  SCHOOL,
+  THERMOMETER_BOX,
+  UPWELLING_X,
+} from '../model/layout';
+import {
+  EAST_EDGE_E,
+  UNITS_PER_LAYER_METRE,
+  WEST_EDGE_E,
+  latToZ,
+  lonToX,
+  xToLon,
+} from '../model/scale';
 import { FLOAT_HOMES_E } from '../model/waves';
 import { borderYAt, surfaceYAt } from './drawnOcean';
 import type { DrawnOcean } from './drawnOcean';
+import { TOWN_INLAND } from './parts/land';
 import { LOOP_TOP_Y, LOOP_Z } from './parts/airLoop';
 import type { Parts } from './parts';
 
@@ -25,6 +40,7 @@ const BUOY_LIFT = 0.36;
 const LANDMARKS = {
   indonesia: [-12.95, 0.86, -1.3],
   southAmerica: [12.95, 1.45, 1.4],
+  piura: [lonToX(PIURA[0]) + TOWN_INLAND, 0.12, latToZ(PIURA[1])],
 } as const satisfies Partial<Record<PartId, Point>>;
 
 const WAVES: readonly (readonly [PartId, WaveKind])[] = [

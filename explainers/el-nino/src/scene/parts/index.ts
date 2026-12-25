@@ -117,6 +117,7 @@ export function* buildParts(context: PartContext): Steps<Parts> {
   const groups = new Map<PartId, Object3D>([
     ['southAmerica', land.southAmerica],
     ['indonesia', land.indonesia],
+    ['piura', land.piura],
   ]);
   PART_IDS.forEach((id) => {
     const inside = contents[id];

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import * as ids from './ids';
 
-const PART_COUNT = 20;
+const PART_COUNT = 21;
 const CHAPTER_COUNT = 6;
 
 describe('ids', () => {

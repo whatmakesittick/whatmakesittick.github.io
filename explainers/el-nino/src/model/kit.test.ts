@@ -18,8 +18,13 @@ describe('kit', () => {
   });
 
   it('passes the satellite over the whole ocean', () => {
-    expect(satelliteX(0)).toBeLessThan(SLAB.west);
-    expect(satelliteX(2.99)).toBeGreaterThan(SLAB.east);
+    expect(satelliteX(2)).toBeLessThan(SLAB.west);
+    expect(satelliteX(1.99)).toBeGreaterThan(SLAB.east);
+  });
+
+  it('has the satellite over the water when the last chapter opens', () => {
+    expect(satelliteX(12)).toBeGreaterThan(-8);
+    expect(satelliteX(12)).toBeLessThan(0);
   });
 
   it('writes into the reading it is given', () => {

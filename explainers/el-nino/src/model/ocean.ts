@@ -274,12 +274,17 @@ function warmEdge(surfaceAt: (index: number) => number): number {
   return lerp(SAMPLE_LONS[first - 1], SAMPLE_LONS[first], (warm - WARM_POOL_C) / (warm - cool));
 }
 
+function monthlyEastDepth({ run, month, eastDepthM, kelvinM }: OceanReading): number {
+  return eastDepthM - sampleAt(kelvinM, GAUGE_E) + wavesInMonthlyMean(run, month);
+}
+
 function writeSummary(target: OceanReading, drivers: Drivers): void {
   const { month, tradeMs } = drivers;
   const { depthM, levelCm, surfaceC, storms } = target;
   const last = SAMPLE_COUNT - 1;
   target.anomalyC = boxMean(surfaceC) - normalBoxAt(month);
   target.eastDepthM = sampleAt(depthM, GAUGE_E);
+  target.eastMeanM = monthlyEastDepth(target);
   target.tiltM = depthM[0] - depthM[last];
   target.levelTiltCm = levelCm[0] - levelCm[last];
   target.deepeningM = largestDeepening(depthM);
@@ -305,6 +310,7 @@ export function createOcean(): OceanReading {
     month: 0,
     anomalyC: 0,
     eastDepthM: 0,
+    eastMeanM: 0,
     tiltM: 0,
     levelTiltCm: 0,
     deepeningM: 0,
