@@ -175,7 +175,7 @@ describe('el nino controls', () => {
     expect(readout('placeEffect')).toBe(t('units.placeEffect.none'));
   });
 
-  it('lights a moment only while the timeline is on it', () => {
+  it('lights a moment only while the clock rests on it', () => {
     mount('ending');
     click('moment', 'peak');
     expect(store.getState().phase).toBe(MOMENTS.peak);
@@ -194,6 +194,17 @@ describe('el nino controls', () => {
     expect(pressed('moment', 'laNina')).toBe('true');
     store.getState().setYear('la-nina');
     expect(pressed('moment', 'laNina')).toBe('false');
+  });
+
+  it('lights no moment that playback only passes', () => {
+    mount('ending');
+    (['peak', 'layerThin', 'laNina'] as const).forEach((moment) => {
+      click('moment', moment);
+      store.getState().play();
+      expect(pressed('moment', moment)).toBe('false');
+      store.getState().pause();
+      expect(pressed('moment', moment)).toBe('true');
+    });
   });
 
   it('switches between the stretched height and the real proportions', () => {

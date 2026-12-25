@@ -13,14 +13,16 @@ const NOTHING_CURRENT = '';
 const ROUNDING = 1e-6;
 const AT_THE_MOMENT = 0.05 + ROUNDING;
 
-function isAt(moment: MomentId, phase: number): boolean {
-  if (moment !== 'tradesReturn') return Math.abs(phase - MOMENTS[moment]) <= AT_THE_MOMENT;
-  return phase >= MOMENTS.tradesReturn && phase <= TRADES_BACK_STILL;
+function isAt(moment: MomentId, { phase, playing }: ElNinoStoreState): boolean {
+  if (moment === 'tradesReturn') {
+    return phase >= MOMENTS.tradesReturn && phase <= TRADES_BACK_STILL;
+  }
+  return !playing && Math.abs(phase - MOMENTS[moment]) <= AT_THE_MOMENT;
 }
 
 function shownMoment(state: ElNinoStoreState): string {
   if (runOf(state) !== 'event') return NOTHING_CURRENT;
-  return MOMENT_IDS.find((moment) => isAt(moment, state.phase)) ?? NOTHING_CURRENT;
+  return MOMENT_IDS.find((moment) => isAt(moment, state)) ?? NOTHING_CURRENT;
 }
 
 function shownWaves(state: ElNinoStoreState): string {
