@@ -4,7 +4,7 @@ import { glslFloat } from '@core/scene/shaderPatch';
 import { UNITS_PER_LAYER_METRE, UPPER_HEIGHT } from '../../model/scale';
 import { SLAB } from '../../model/layout';
 import { MARKERS, SEA } from '../../theme';
-import { SEAM, WATER_FADE } from '../constants';
+import { LAYERS, SEAM, WATER_FADE } from '../constants';
 import { gridFaces, shaped } from '../geometry/attributes';
 import { ALL_LINES, pointsOf } from '../geometry/faceLines';
 import type { FaceLine } from '../geometry/faceLines';
@@ -258,6 +258,7 @@ export function buildWaterFaces(context: PartContext): WaterFaces {
       },
     ),
   );
+  line.renderOrder = LAYERS.thermocline;
   return {
     warm: drawnMesh(context, strip, face('warmLayer')),
     cold: drawnMesh(context, strip, face('coldWater')),

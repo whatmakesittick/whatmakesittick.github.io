@@ -122,10 +122,10 @@ void main() {
   sun = mix(sun, .3 + .55 * open, thin * .7);
   float sky = vGlow.y * (.62 + .38 * normal.y);
   vec3 dark = uShade * mix(.34, 1.02, sky) * mix(.74, 1.16, lump);
-  vec3 warm = uLit * mix(.68, 1.05, smoothstep(.15, .8, lump));
+  vec3 warm = uLit * mix(.8, 1.06, smoothstep(.15, .8, lump));
   vec3 colour = mix(dark, mix(uShade, uLit, .4) * vec3(.88, .98, 1.14), smoothstep(0., .42, sun));
-  colour = mix(colour, warm, smoothstep(.2, .8, sun));
-  colour *= mix(mix(.72, .9, thin), 1., smoothstep(.1, .75, dot(ball, vToward)));
+  colour = mix(colour, warm, smoothstep(.18, .7, sun));
+  colour *= mix(mix(.8, .94, thin), 1., smoothstep(.1, .75, dot(ball, vToward)));
   colour *= mix(.58, 1., smoothstep(-.05, .55, vGlow.z));
   vec3 sea = temperatureColour(surfaceC(vSpot.x, vSpot.z));
   colour += sea * (.6 - .6 * normal.y) * exp(-max(vGlow.z, 0.) / .6) * .22 * uTemperature;
