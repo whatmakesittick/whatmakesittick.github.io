@@ -34,7 +34,7 @@ const TOWER_PLANS: readonly TowerPlan[] = [
 const ANVIL_FROM = 0.75;
 
 export function hasAnvil(home: number): boolean {
-  return home < TOWERS ? TOWER_PLANS[home].height > ANVIL_FROM : home >= TOWERS + FAIR_CLOUDS;
+  return home < TOWERS && TOWER_PLANS[home].height > ANVIL_FROM;
 }
 
 const FAIR = {

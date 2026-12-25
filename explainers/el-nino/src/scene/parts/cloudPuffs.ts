@@ -17,7 +17,7 @@ export interface Puff {
 const SEED = 98;
 const GOLDEN_TURN = FULL_TURN * 0.381966;
 const TOWER = { body: 52, bumps: 40, anvil: 30 } as const;
-const LOCAL = { body: 24, bumps: 14, anvil: 12 } as const;
+const LOCAL = { body: 32, bumps: 22, anvil: 0 } as const;
 const SHELF = { puffs: 11, reach: 1.08, thick: 0.2 } as const;
 const HEAP = { puffs: 10, spread: 0.74, lit: 0.7, sky: 1.5 } as const;
 const DEPTH_SHARE = 0.78;
@@ -88,13 +88,14 @@ interface Column {
   readonly count: number;
   readonly reach: readonly [least: number, most: number];
   readonly size: readonly [low: number, high: number];
+  readonly tallest: number;
 }
 
 function column(home: number, turret: Turret, plan: Column, random: Random): Puff[] {
-  const { count, reach, size } = plan;
+  const { count, reach, size, tallest } = plan;
   const shape = turret.height === 1 && hasAnvil(home) ? FLARED : ROUNDED;
   return Array.from({ length: count }, (_, index) => {
-    const height = 0.04 + 0.92 * ((index + random()) / count);
+    const height = 0.04 + tallest * ((index + random()) / count);
     const radius = turret.radius * clampedCurve(shape, height);
     const [x, z] = around(
       index * GOLDEN_TURN + turret.x * 9,
@@ -117,13 +118,23 @@ function tower(home: number, body: number, bumps: number, random: Random): Puff[
     ...column(
       home,
       turret,
-      { count: Math.round(body * turret.share), reach: [0, 0.74], size: [0.64, 0.5] },
+      {
+        count: Math.round(body * turret.share),
+        reach: [0, 0.74],
+        size: [0.64, 0.52],
+        tallest: 0.92,
+      },
       random,
     ),
     ...column(
       home,
       turret,
-      { count: Math.round(bumps * turret.share), reach: [0.66, 0.92], size: [0.38, 0.26] },
+      {
+        count: Math.round(bumps * turret.share),
+        reach: [0.62, 0.88],
+        size: [0.38, 0.28],
+        tallest: 0.76,
+      },
       random,
     ),
   ]);

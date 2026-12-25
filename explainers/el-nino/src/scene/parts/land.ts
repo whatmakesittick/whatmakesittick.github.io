@@ -38,8 +38,9 @@ varying vec3 vGround;
 varying vec3 vUpward;
 varying float vDesert;
 float reliefAt(vec3 at) {
-  vec2 p = at.xz + at.y * vec2(.16, .22);
-  return noise2(p * 5.) * .46 + noise2(p * 12.) * .28 + noise2(p * 29.) * .2;
+  float broad = noise3(at * vec3(5., 3.4, 5.));
+  float gullies = 1. - abs(2. * noise3(at * vec3(13., 5., 13.) + 7.) - 1.);
+  return broad * .42 + gullies * .3 + noise3(at * 34.) * .26;
 }
 vec3 groundColour(float relief, vec3 upward) {
   float km = vGround.y / ${f(altitudeToY(1))};
@@ -79,7 +80,7 @@ diffuseColor.rgb *= ground;
 
 const GROUND_NORMAL = /* glsl */ `
 #include <normal_fragment_maps>
-vec2 bump = vec2(reliefAt(vGround + vec3(.02, 0., 0.)), reliefAt(vGround + vec3(0., 0., .02))) - relief;
+vec2 bump = vec2(reliefAt(vGround + vec3(.012, 0., 0.)), reliefAt(vGround + vec3(0., 0., .012))) - relief;
 normal = normalize(normal - (viewMatrix * vec4(bump.x, 0., bump.y, 0.)).xyz * 2.4 * uRelief);
 `;
 

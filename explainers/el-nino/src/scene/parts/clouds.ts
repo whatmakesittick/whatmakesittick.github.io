@@ -96,13 +96,13 @@ void main() {
   if (far > 1.18) discard;
   float thin = vLook.y;
   vec2 seed = vec2(vLook.x * 17.3, vLook.x * 9.7);
-  vec2 lie = vUv * vec2(mix(1., 1.7, thin), mix(1., .45, thin));
+  vec2 lie = vUv * vec2(mix(1., .95, thin), mix(1., .8, thin));
   vec4 broad = texture2D(uBillows, lie * .13 * (1. + vLook.w * .5) + seed + vec2(uTime * .0012, 0.));
   vec4 fine = texture2D(uBillows, lie * .34 * (1. + vLook.w * .5) - seed.yx + vec2(0., uTime * -.0016));
   float lump = broad.r * .62 + fine.r * .38;
   float wisp = broad.g * .55 + fine.g * .45;
   float edge = 1. - far - mix((1. - lump) * .46, (1. - wisp) * .85, thin);
-  float alpha = smoothstep(0., mix(.2, .5, thin), edge) * mix(1., .72, thin);
+  float alpha = smoothstep(0., mix(.2, .5, thin), edge) * mix(1., .62, thin);
   alpha *= smoothstep(0., .5, vLook.z) * smoothstep(.01, .12, uRelief);
   alpha *= smoothstep(-.1, .06, vGlow.z + (lump - .5) * .24);
   if (alpha < .004) discard;

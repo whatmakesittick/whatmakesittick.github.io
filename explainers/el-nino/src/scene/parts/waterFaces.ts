@@ -118,6 +118,13 @@ vec3 roomAt(vec3 ray) {
   return uSheen * (.25 + panel * side);
 }
 
+float glassAt(vec3 ray) {
+  float slant = ray.x * 1.5 - ray.y * .8;
+  float wide = smoothstep(.1, .16, slant) * smoothstep(.46, .4, slant);
+  float slim = smoothstep(.5, .53, slant) * smoothstep(.6, .57, slant);
+  return wide * .7 + slim * .5;
+}
+
 void main() {
   float top = vLayer.x, border = vLayer.y, layer = vLayer.z;
   float under = max(top - vSpot.y, 0.);
@@ -160,6 +167,7 @@ void main() {
   vec3 sheen = roomAt(south ? ray : ray.zyx * vec3(1., 1., -1.));
   float deep = 1. - .75 * smoothstep(-3.2, -4.9, vSpot.y);
   colour += sheen * (.05 + .75 * pow(1. - facing, 4.)) * deep;
+  colour += vec3(.34, .7, .95) * glassAt(south ? ray : ray.zyx * vec3(1., 1., -1.)) * .036 * deep;
 
   float soft = max(fwidth(under), .003);
   float rim = 1. - smoothstep(.02, .02 + soft * 1.5, under);

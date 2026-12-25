@@ -66,33 +66,32 @@ void main() {
   float wind = clamp(abs(vCarried.z) / 6., .25, 1.);
   vec2 chop = (broad.xy * .1 + fine.yx * .12 + tiny.xy * .1) * (.55 + .45 * wind + 1.1 * rough);
   vec3 normal = normalize(vec3(-(vSlope * 1.15 + chop) * uRelief, 1.).xzy);
-  vec3 view = normalize(cameraPosition - vWorld);
-  float facing = max(dot(normal, view), .02);
-  float fresnel = .04 + .5 * pow(1. - facing, 4.);
-
-  vec3 water = mix(uPlain, temperatureColour(vCarried.x), uTemperature);
-  float shade = cloudShade(vSpot.xz) * uRelief;
-  float sun = max(dot(normal, uKey), 0.);
-  float crest = broad.z * .4 + fine.z * .45 + tiny.z * .3;
-  float body = smoothstep(-.75, .8, crest + (sun - .6) * 1.1);
-  vec3 colour = water * mix(.44, .98, body) * (1. - .6 * shade);
-  colour += water * water * smoothstep(.1, .9, crest) * .3 * (1. - .7 * shade);
-  colour += mix(water, vec3(.45, .95, .92), .6) * clamp(abs(vCarried.y) / 26., 0., 1.) * .16 * uRelief;
-
-  vec3 ray = reflect(-view, normal);
-  ray.y = abs(ray.y);
-  vec3 sky = mix(skyAt(ray), uCloud * .34, shade * .55);
-  colour = mix(colour, sky, fresnel);
   vec2 turned = mat2(.8, .6, -.6, .8) * vSpot.xz;
   vec2 shaken = turned * vec2(1.13, 2.05) + broad.xy * .35 - drift * 2.7;
   vec3 sparks = texture2D(uRipples, shaken).xyz * 2. - 1.;
   vec3 sharp = normalize(normal + vec3(sparks.y, 0., sparks.x) * .32 + vec3(tiny.y, 0., tiny.x) * .16);
+  vec3 view = normalize(cameraPosition - vWorld);
+
+  vec3 water = mix(uPlain, temperatureColour(vCarried.x), uTemperature);
+  float shade = cloudShade(vSpot.xz) * uRelief;
+  float sun = max(dot(normal, uKey), 0.);
+  float close = smoothstep(44., 12., distance(cameraPosition, vWorld));
+  float crest = broad.z * .18 + fine.z * .34 + (tiny.z * .42 + sparks.z * .4) * mix(.35, 1., close);
+  float body = smoothstep(-.75, .8, crest + (sun - .6) * 1.1);
+  vec3 colour = water * mix(vec3(.5, .56, .64), vec3(1.02), body) * (1. - .6 * shade);
+  colour += water * water * smoothstep(.1, .9, crest) * .3 * (1. - .7 * shade);
+  colour += mix(water, vec3(.45, .95, .92), .6) * clamp(abs(vCarried.y) / 26., 0., 1.) * .16 * uRelief;
+
+  vec3 ray = reflect(-view, sharp);
+  ray.y = abs(ray.y);
+  float fresnel = .04 + .6 * pow(1. - max(dot(sharp, view), .02), 4.);
+  vec3 sky = mix(skyAt(ray), uCloud * .34, shade * .55);
+  colour = mix(colour, sky, fresnel);
   vec3 bounced = reflect(-view, sharp);
   float path = smoothstep(.986, 1., dot(bounced, normalize(vec3(.5, .34, -.8))));
   path = max(path, smoothstep(.986, 1., dot(bounced, normalize(vec3(-.52, .36, -.78)))));
   float patches = smoothstep(.3, .75, noise2(vSpot.xz * vec2(.9, 1.5) + drift * 6.));
-  float close = mix(1., .5, smoothstep(14., 44., distance(cameraPosition, vWorld)));
-  path *= sqrt(path) * mix(.35, 1., patches) * close * (1. - shade) * uRelief;
+  path *= sqrt(path) * mix(.35, 1., patches) * mix(.5, 1., close) * (1. - shade) * uRelief;
   colour += mix(water, vec3(1., .97, .92), .7) * path * .72;
 
   float edge = smoothstep(.09, .0, -vSpot.z) * step(vSpot.x, 8.5);
