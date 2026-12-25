@@ -54,7 +54,7 @@ export const FAIR_CLOUDS = FAIR.count;
 export const LOCAL_CLOUDS = 3;
 export const HOMES = TOWERS + FAIR.count + LOCAL_CLOUDS;
 
-const TOWER_BASE_KM = 1.9;
+const TOWER_BASE_KM = 2.9;
 const MOST_DELAY = 1.7;
 const WEST_LIMIT = -12.3;
 const WEST_SOFTNESS = 1.6;
