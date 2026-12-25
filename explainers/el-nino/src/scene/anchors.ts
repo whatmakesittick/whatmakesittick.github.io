@@ -1,0 +1,101 @@
+import type { Object3D } from 'three';
+import { anchorAt } from '@core/scene/parts';
+import { PART_IDS } from '../ids';
+import type { AssemblyState, PartId, Point, WaveKind } from '../ids';
+import { BEHIND_GLASS_Z, BUOY_LONS_E, SCHOOL, THERMOMETER_BOX, UPWELLING_X } from '../model/layout';
+import { EAST_EDGE_E, UNITS_PER_LAYER_METRE, WEST_EDGE_E, lonToX, xToLon } from '../model/scale';
+import { FLOAT_HOMES_E, leadPulse } from '../model/waves';
+import { borderYAt, surfaceYAt } from './drawnOcean';
+import type { DrawnOcean } from './drawnOcean';
+import { LOOP_TOP_Y, LOOP_Z } from './parts/airLoop';
+import type { Parts } from './parts';
+
+const FACE_Z = 0.1;
+const LABELS_E = { layer: 150, cold: 175, line: 205, wind: 226, loopSinks: 262 } as const;
+const COLD_LABEL_M = 215;
+const RISING_LABEL_M = 72;
+const WIND_LABEL = { y: 0.66, z: -0.8 } as const;
+const LEAD_TOWER = 3;
+const TOWER_LABEL_SHARE = 0.8;
+const LABELLED_BUOY = 6;
+const LABELLED_FLOAT = 4;
+const FLOAT_LIFT = 0.14;
+const BUOY_LIFT = 0.36;
+const LANDMARKS = {
+  indonesia: [-12.95, 0.86, -1.3],
+  southAmerica: [12.95, 1.45, 1.4],
+} as const satisfies Partial<Record<PartId, Point>>;
+
+const WAVES: readonly (readonly [PartId, WaveKind])[] = [
+  ['kelvinWave', 'kelvin'],
+  ['rossbyWave', 'rossby'],
+];
+
+export interface Anchors {
+  readonly all: ReadonlyMap<PartId, Object3D>;
+  place(state: AssemblyState, ocean: DrawnOcean): void;
+}
+
+export function createAnchors({ groups, air, gear }: Parts): Anchors {
+  const all = new Map<PartId, Object3D>();
+  PART_IDS.forEach((id) => {
+    const group = groups.get(id);
+    if (group) all.set(id, anchorAt(group, 0, 0, 0));
+  });
+  const move = (id: PartId, [x, y, z]: Point) => all.get(id)?.position.set(x, y, z);
+  Object.entries(LANDMARKS).forEach(([id, at]) => move(id as PartId, at));
+
+  const placeWater = (ocean: DrawnOcean) => {
+    const surface = surfaceYAt(ocean, LABELS_E.layer);
+    const border = borderYAt(ocean, LABELS_E.layer);
+    move('warmLayer', [lonToX(LABELS_E.layer), (surface + border) / 2, FACE_Z]);
+    move('thermocline', [lonToX(LABELS_E.line), borderYAt(ocean, LABELS_E.line), FACE_Z]);
+    move('coldWater', [lonToX(LABELS_E.cold), -COLD_LABEL_M * UNITS_PER_LAYER_METRE, FACE_Z]);
+    move('seaSurface', [0, surfaceYAt(ocean, xToLon(0)), -3]);
+    move('wholeOcean', [0, 0, FACE_Z]);
+    const rising = surfaceYAt(ocean, EAST_EDGE_E) - RISING_LABEL_M * UNITS_PER_LAYER_METRE;
+    move('upwelling', [UPWELLING_X, rising, SCHOOL.z + FACE_Z]);
+    const { west, east, north } = THERMOMETER_BOX;
+    const middle = (west + east) / 2;
+    move('thermometer', [middle, surfaceYAt(ocean, xToLon(middle)) + 0.05, north / 2]);
+  };
+
+  const placeAir = (ocean: DrawnOcean) => {
+    const { x, y, z, foot, height } = air.clouds.homes[LEAD_TOWER];
+    move('stormClouds', [x, y + height * TOWER_LABEL_SHARE, z + foot * 0.5]);
+    move('tradeWind', [lonToX(LABELS_E.wind), WIND_LABEL.y, WIND_LABEL.z]);
+    move('windBurst', [lonToX(ocean.burstE), WIND_LABEL.y, WIND_LABEL.z]);
+    const loopMiddle = (lonToX(ocean.stormsE) + lonToX(LABELS_E.loopSinks)) / 2;
+    move('airLoop', [loopMiddle, LOOP_TOP_Y, LOOP_Z]);
+  };
+
+  const placeGear = (ocean: DrawnOcean) => {
+    const floatE = ocean.floatsE[LABELLED_FLOAT] ?? FLOAT_HOMES_E[LABELLED_FLOAT];
+    move('floats', [lonToX(floatE), surfaceYAt(ocean, floatE) + FLOAT_LIFT, BEHIND_GLASS_Z]);
+    const buoyE = BUOY_LONS_E[LABELLED_BUOY];
+    move('buoys', [lonToX(buoyE), surfaceYAt(ocean, buoyE) + BUOY_LIFT, BEHIND_GLASS_Z]);
+    move('anchoveta', gear.school.middle.toArray());
+    move('argo', gear.argo.body.position.toArray());
+    all.get('satellite')?.position.set(0, 0, 0);
+  };
+
+  const placeWaves = ({ ocean }: AssemblyState, drawn: DrawnOcean) =>
+    WAVES.forEach(([id, kind]) => {
+      const pulse = leadPulse(ocean.pulses, kind);
+      const anchor = all.get(id);
+      if (anchor) anchor.visible = pulse !== null;
+      if (!pulse) return;
+      const lonE = Math.min(Math.max(pulse.lonE, WEST_EDGE_E), EAST_EDGE_E);
+      move(id, [lonToX(lonE), borderYAt(drawn, lonE), FACE_Z]);
+    });
+
+  return {
+    all,
+    place(state, ocean) {
+      placeWater(ocean);
+      placeAir(ocean);
+      placeGear(ocean);
+      placeWaves(state, ocean);
+    },
+  };
+}

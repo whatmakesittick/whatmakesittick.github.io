@@ -1,0 +1,123 @@
+import { Color, Mesh, PlaneGeometry } from 'three';
+import { smoothstep } from '@core/math';
+import { BAY, BEFORE_GLASS, UPWELLING_X } from '../../model/layout';
+import { UNITS_PER_LAYER_METRE } from '../../model/scale';
+import { LAYERS } from '../constants';
+import type { DrawnOcean } from '../drawnOcean';
+import { instancesOf } from '../geometry/attributes';
+import { SEE_THROUGH, shaded } from './context';
+import type { PartContext } from './context';
+import { ARROW_GLSL, OCEAN_GLSL, SCREEN_GLSL } from './fields';
+import { temperatureBytes } from './palette';
+
+interface Stream {
+  readonly x: number;
+  readonly z: number;
+  readonly arrows: number;
+  readonly width: number;
+  readonly opacity: number;
+  readonly offshore: number;
+}
+
+const COAST_Z = BAY.south + BEFORE_GLASS;
+const STREAMS: readonly Stream[] = [
+  { x: UPWELLING_X, z: COAST_Z + 0.02, arrows: 5, width: 0.1, opacity: 1, offshore: 0.55 },
+  { x: UPWELLING_X - 0.2, z: COAST_Z, arrows: 4, width: 0.07, opacity: 0.75, offshore: 0.8 },
+  { x: 3.1, z: BEFORE_GLASS, arrows: 4, width: 0.06, opacity: 0.42, offshore: 0.1 },
+  { x: 5.6, z: BEFORE_GLASS, arrows: 4, width: 0.06, opacity: 0.42, offshore: 0.1 },
+  { x: 7.9, z: BEFORE_GLASS, arrows: 4, width: 0.06, opacity: 0.42, offshore: 0.1 },
+];
+const FROM_M = 110;
+const TO_M = 10;
+const ARROW_LENGTH = 0.36;
+const STEPS_ALONG = 12;
+const CLIMBS_PER_SECOND = 0.17;
+const PALER = 0.42;
+const BYTE = 255;
+
+const VERTEX = /* glsl */ `
+${OCEAN_GLSL}
+${SCREEN_GLSL}
+uniform float uClimb;
+uniform float uFlow;
+attribute vec4 aStream;
+attribute vec3 aArrow;
+varying vec2 vUv;
+varying float vShown;
+void main() {
+  float share = fract(aArrow.x + uClimb);
+  float along = position.y + .5;
+  float up = clamp(share + (along - .5) * ${(ARROW_LENGTH / ((FROM_M - TO_M) * UNITS_PER_LAYER_METRE)).toFixed(4)}, -.2, 1.2);
+  float metres = mix(${FROM_M.toFixed(1)}, ${TO_M.toFixed(1)}, up);
+  vec3 at = vec3(aStream.x, 0., aStream.y);
+  float turnsAway = smoothstep(.55, 1.1, up);
+  at.x -= turnsAway * turnsAway * aArrow.y;
+  float lean = turnsAway * aArrow.y * 1.2;
+  at.y = levelAt(waterAt(at.x), at.z) - metres * ${UNITS_PER_LAYER_METRE.toFixed(4)} * mix(1., .8, turnsAway);
+  vec2 side = normalize(vec2(1., lean));
+  vec4 world = modelMatrix * vec4(at, 1.);
+  float wide = max(aStream.z, pixelAt(world.xyz) * 2.2);
+  world.xy += side * position.x * 2. * wide;
+  vUv = vec2(along, position.x * 2.);
+  vShown = aStream.w * smoothstep(0., .2, share) * smoothstep(1., .82, share) * mix(.45, 1., uFlow) * uFade;
+  gl_Position = projectionMatrix * viewMatrix * world;
+}
+`;
+
+const FRAGMENT = /* glsl */ `
+${OCEAN_GLSL}
+${ARROW_GLSL}
+uniform vec3 uColour;
+varying vec2 vUv;
+varying float vShown;
+void main() {
+  float alpha = arrowAt(vUv, .55) * mix(.1, 1., smoothstep(0., .6, vUv.x)) * vShown;
+  if (alpha < .004) discard;
+  gl_FragColor = vec4(dimmed(uColour), alpha);
+  #include <colorspace_fragment>
+}
+`;
+
+export interface RisingWater {
+  readonly mesh: Mesh;
+  set(ocean: DrawnOcean): void;
+  update(deltaSeconds: number, ocean: DrawnOcean): void;
+}
+
+export function buildRisingWater(context: PartContext): RisingWater {
+  const arrows = STREAMS.flatMap(({ x, z, arrows, width, opacity, offshore }, stream) =>
+    Array.from({ length: arrows }, (_, index) => ({
+      stream: [x, z, width, opacity],
+      arrow: [(index + stream * 0.37) / arrows, offshore, stream],
+    })),
+  );
+  const geometry = instancesOf(new PlaneGeometry(1, 1, 1, STEPS_ALONG), arrows.length, {
+    aStream: [arrows.flatMap(({ stream }) => stream), 4],
+    aArrow: [arrows.flatMap(({ arrow }) => arrow), 3],
+  });
+  const colour = new Color();
+  const white = new Color(1, 1, 1);
+  const climb = { value: 0.06 };
+  const flow = { value: 1 };
+  const material = shaded(
+    context,
+    'upwelling',
+    { uColour: { value: colour }, uClimb: climb, uFlow: flow },
+    { vertexShader: VERTEX, fragmentShader: FRAGMENT, ...SEE_THROUGH },
+  );
+  const mesh = new Mesh(context.tracker.track(geometry), material);
+  mesh.name = 'upwelling';
+  mesh.frustumCulled = false;
+  mesh.renderOrder = LAYERS.rising;
+  return {
+    mesh,
+    set({ risingC, upwelling }) {
+      const [red, green, blue] = temperatureBytes(risingC);
+      colour.setRGB(red / BYTE, green / BYTE, blue / BYTE, 'srgb').lerp(white, PALER);
+      flow.value = smoothstep(upwelling, 0.1, 0.9);
+    },
+    update(deltaSeconds, { upwelling }) {
+      climb.value = (climb.value + deltaSeconds * CLIMBS_PER_SECOND * upwelling) % 1;
+    },
+  };
+}
