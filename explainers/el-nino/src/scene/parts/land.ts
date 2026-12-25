@@ -73,7 +73,7 @@ vec3 groundColour(float relief, vec3 upward) {
   colour = mix(colour, uSand * vec3(1.12, 1.02, .86), smoothstep(.37, .3, away));
   float bends = uTown.y - .47 + .09 * sin(vGround.x * 5.) + .03 * sin(vGround.x * 13.);
   float river = smoothstep(.034 + .03 * uCoastRain, .018 + .03 * uCoastRain, abs(vGround.z - bends));
-  river *= smoothstep(.62, .4, vGround.y) * step(town.x, 1.);
+  river *= smoothstep(.34, .2, vGround.y);
   colour = mix(colour, mix(vec3(.14, .42, .5), vec3(.32, .24, .13), uCoastRain * .6), river);
   return mix(colour, uOtherSea, smoothstep(-.4, -.6, vDesert));
 }
