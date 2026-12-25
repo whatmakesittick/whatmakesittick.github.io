@@ -23,6 +23,7 @@ const TYPICAL = { foot: 1.5, height: 4.4 } as const;
 const SHADES = { sun: 1, sky: 0.62, spread: 0.7 } as const;
 const THIN_LETS_THROUGH = 0.75;
 const FAIR_LIGHT = { share: 0.7, sun: 1, sky: 2.1 } as const;
+const SHARED_SPREAD = 2.4;
 const UP: Direction = [0, 1, 0];
 
 function ballOf({ at, size, thin }: Puff): Ball {
@@ -57,7 +58,7 @@ function sharedLight(spot: Ball, balls: readonly Ball[], lights: readonly PuffLi
   let total = 0;
   balls.forEach(({ x, y, z }, index) => {
     const apart = (x - spot.x) ** 2 + (y - spot.y) ** 2 + (z - spot.z) ** 2;
-    const weight = Math.exp(-apart / spot.radius ** 2);
+    const weight = Math.exp(-apart / (spot.radius ** 2 * SHARED_SPREAD));
     sun += lights[index].sun * weight;
     sky += lights[index].sky * weight;
     total += weight;

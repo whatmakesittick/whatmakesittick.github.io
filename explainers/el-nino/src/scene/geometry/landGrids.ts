@@ -14,7 +14,7 @@ type HeightAt = (x: number, z: number) => number;
 const EAST = { rows: 176, columns: 62, shoreColumns: 14, shoreFrom: -0.2, shoreTo: 0.2 } as const;
 const EAST_ROWS_DENSER = 1.25;
 const EAST_COLUMNS_DENSER = 1.35;
-const WEST = { rows: 132, columns: 64, east: -10.35 } as const;
+const WEST = { rows: 132, columns: 74, east: -9.9 } as const;
 const HIDDEN_BELOW_Y = -0.36;
 const BEHIND_WATER = 0.01;
 const OTHER_SEA = { rows: 40, columns: 4, south: -3.35, inland: 0.2 } as const;

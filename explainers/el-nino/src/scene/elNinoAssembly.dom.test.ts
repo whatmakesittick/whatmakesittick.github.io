@@ -1,5 +1,11 @@
 import { InstancedMesh, Mesh, Scene, Vector3 } from 'three';
-import type { BufferGeometry, Object3D, Vector4, ShaderMaterial } from 'three';
+import type {
+  BufferGeometry,
+  InstancedBufferGeometry,
+  Object3D,
+  Vector4,
+  ShaderMaterial,
+} from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MaterialLibrary } from '@core/scene/materials';
 import { runNow } from '@core/scene/pacing';
@@ -94,8 +100,8 @@ function meshNamed(name: string): Mesh<BufferGeometry, ShaderMaterial> {
   return mesh as Mesh<BufferGeometry, ShaderMaterial>;
 }
 
-function countOf(name: string, attribute: string): number {
-  return meshNamed(name).geometry.getAttribute(attribute).count;
+function instancesOf(name: string): number {
+  return (meshNamed(name).geometry as InstancedBufferGeometry).instanceCount;
 }
 
 function flash(): number {
@@ -237,11 +243,11 @@ describe('the El Nino assembly', () => {
 
   it('draws less in software', () => {
     build(stateAt(0.5));
-    const full = { puffs: countOf('clouds', 'aPuff'), drops: countOf('rain', 'aDrop') };
+    const full = { puffs: instancesOf('clouds'), drops: instancesOf('rain') };
     assembly.dispose();
     build(stateAt(0.5), { software: true });
-    expect(countOf('clouds', 'aPuff')).toBeLessThan(full.puffs * 0.7);
-    expect(countOf('rain', 'aDrop')).toBeLessThan(full.drops * 0.7);
+    expect(instancesOf('clouds')).toBeLessThan(full.puffs * 0.7);
+    expect(instancesOf('rain')).toBeLessThan(full.drops * 0.7);
   });
 
   it('keeps the floats near home while a wave passes', () => {

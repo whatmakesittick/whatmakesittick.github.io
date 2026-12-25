@@ -5,10 +5,11 @@ import {
   Mesh,
   PlaneGeometry,
   RGBAFormat,
+  RedFormat,
   Vector3,
   Vector4,
 } from 'three';
-import type { Camera, Texture, InstancedBufferAttribute } from 'three';
+import type { Camera, Texture } from 'three';
 import type { Steps } from '@core/scene/pacing';
 import { AIR } from '../../theme';
 import { CLOUD_KEY_DIRECTION, LAYERS, RIM_DIRECTION } from '../constants';
@@ -33,9 +34,9 @@ import { OCEAN_GLSL } from './fields';
 const VERTEX = /* glsl */ `
 ${OCEAN_GLSL}
 uniform sampler2D uPuffs;
+uniform sampler2D uOrder;
 uniform vec4 uHomes[${HOMES}];
 uniform vec4 uShapes[${HOMES}];
-attribute float aPuff;
 varying vec2 vUv;
 varying vec4 vLook;
 varying vec3 vSpot;
@@ -46,7 +47,7 @@ varying vec3 vToward;
 varying float vHidden;
 varying vec3 vGlow;
 void main() {
-  int puff = int(aPuff + .5);
+  int puff = int(texelFetch(uOrder, ivec2(gl_InstanceID, 0), 0).r + .5);
   vec4 at = texelFetch(uPuffs, ivec2(puff, 0), 0);
   vec4 look = texelFetch(uPuffs, ivec2(puff, 1), 0);
   vec4 glow = texelFetch(uPuffs, ivec2(puff, 2), 0);
@@ -121,9 +122,10 @@ void main() {
   sun = mix(sun, .3 + .55 * open, thin * .7);
   float sky = vGlow.y * (.62 + .38 * normal.y);
   vec3 dark = uShade * mix(.34, 1.02, sky) * mix(.74, 1.16, lump);
-  vec3 warm = uLit * mix(.9, 1.04, lump);
+  vec3 warm = uLit * mix(.68, 1.05, smoothstep(.15, .8, lump));
   vec3 colour = mix(dark, mix(uShade, uLit, .4) * vec3(.88, .98, 1.14), smoothstep(0., .42, sun));
-  colour = mix(colour, warm, smoothstep(.2, .7, sun));
+  colour = mix(colour, warm, smoothstep(.2, .8, sun));
+  colour *= mix(mix(.72, .9, thin), 1., smoothstep(.1, .75, dot(ball, vToward)));
   colour *= mix(.58, 1., smoothstep(-.05, .55, vGlow.z));
   vec3 sea = temperatureColour(surfaceC(vSpot.x, vSpot.z));
   colour += sea * (.6 - .6 * normal.y) * exp(-max(vGlow.z, 0.) / .6) * .22 * uTemperature;
@@ -162,10 +164,17 @@ function* puffTexture(puffs: readonly Puff[]): Steps<DataTexture> {
   return texture;
 }
 
+function orderTexture(count: number): DataTexture {
+  const values = Float32Array.from({ length: count }, (_, index) => index);
+  const texture = new DataTexture(values, count, 1, RedFormat, FloatType);
+  texture.needsUpdate = true;
+  return texture;
+}
+
 function farthestFirst(
   puffs: readonly Puff[],
   homes: readonly CloudHome[],
-  order: InstancedBufferAttribute,
+  order: DataTexture,
 ): (camera: Camera) => void {
   const depths = new Float32Array(puffs.length);
   const ranked = puffs.map((_, index) => index);
@@ -178,16 +187,15 @@ function farthestFirst(
         (x + at[0] * foot) * eye.x + (y + at[1] * height) * eye.y + (z + at[2] * foot) * eye.z;
     });
     ranked.sort((one, other) => depths[other] - depths[one]);
-    order.set(ranked);
+    (order.image.data as Float32Array).set(ranked);
     order.needsUpdate = true;
   };
 }
 
 export function* buildClouds(context: PartContext, billows: Texture): Steps<Clouds> {
   const puffs = cloudPuffs(PUFF_SHARE[context.software ? 'software' : 'full']);
-  const geometry = instancesOf(new PlaneGeometry(1, 1), puffs.length, {
-    aPuff: [puffs.map((_, index) => index), 1],
-  });
+  const geometry = instancesOf(new PlaneGeometry(1, 1), puffs.length, {});
+  const order = context.tracker.track(orderTexture(puffs.length));
   const homes = createHomes();
   const places = homes.map(() => new Vector4());
   const shapes = homes.map(() => new Vector4());
@@ -197,6 +205,7 @@ export function* buildClouds(context: PartContext, billows: Texture): Steps<Clou
     'stormClouds',
     {
       uPuffs: { value: context.tracker.track(yield* puffTexture(puffs)) },
+      uOrder: { value: order },
       uBillows: { value: billows },
       uHomes: { value: places },
       uShapes: { value: shapes },
@@ -213,7 +222,6 @@ export function* buildClouds(context: PartContext, billows: Texture): Steps<Clou
   mesh.name = 'clouds';
   mesh.frustumCulled = false;
   mesh.renderOrder = LAYERS.clouds;
-  const order = geometry.getAttribute('aPuff') as InstancedBufferAttribute;
   const sort = farthestFirst(puffs, homes, order);
   mesh.onBeforeRender = (_renderer, _scene, camera) => sort(camera);
   return {
