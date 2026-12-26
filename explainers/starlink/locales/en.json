@@ -100,7 +100,7 @@
       "height": "Height of the satellite",
       "race": "Choose a distance for the race",
       "net": "How many satellites to show",
-      "stage": "Choose a part of the satellite’s life"
+      "stage": "Choose a stage of the flight"
     },
     "views": {
       "beams": {
@@ -241,7 +241,7 @@
     "life": {
       "when": "When",
       "fact": "What happens",
-      "scale": "The heights are true to scale, but the satellites are drawn thousands of times too big. We squeezed a life of more than five years into 42 seconds and chose ourselves how long each part takes. The piece of rocket is our own invention, and so is how far the satellite moves aside for it."
+      "scale": "The heights are true to scale, but the satellites are drawn thousands of times too big. We squeezed more than five years into 42 seconds and chose ourselves how long each part takes. The piece of rocket is our own invention, and so is how far the satellite moves aside for it."
     }
   },
   "parts": {
@@ -287,7 +287,7 @@
       "p5": "There is another catch: a low satellite cannot stay above one place. It flies at about 27,000 km/h and goes round the whole Earth in about an hour and a half, so the one above your boat will soon drop below the horizon. How do you stay connected?"
     },
     "choice": {
-      "title": "A new choice every 15 seconds",
+      "title": "Staying connected",
       "p1": "At about 27,000 km/h, will the satellite be gone before your answer is back? No, because in 50 ms it moves only about 400 metres. For your message, the satellites are almost standing still. But you want to stay connected for much longer than 50 ms, and that is long enough for them to disappear.",
       "p2": "There are always several dozen satellites above your boat, and all of them are moving. The beam shows you which one your dish is using right now. Drag the slider to see what happens in four minutes. No satellite stays with you for long: after at most about 4 minutes it is too low in the sky, and most are gone even sooner.",
       "p3": "So the network has to keep choosing. Every 15 seconds it decides which satellite works with which dish, everywhere on Earth at the same moment. That does not always mean a new satellite, because the network can also stay with the same one. It prefers satellites that are high in the sky.",
@@ -311,7 +311,7 @@
       "p5": "Every one of these satellites had to get up there first, and none of them will stay forever. How do they get there, and what happens to them in the end?"
     },
     "life": {
-      "title": "The life of a satellite",
+      "title": "From launch to burn-up",
       "p1": "One Falcon 9 rocket carries up to 29 satellites at a time. They lie flat on top of each other in a tall stack. About 300 km up, the rods that hold the stack let go, and the satellites slowly drift apart. Use the buttons to see what comes next.",
       "p2": "Each satellite unfolds its <strong>solar wings</strong>, large panels that turn sunlight into electricity. From tip to tip it is now about 30 m wide. Then it climbs with its <strong>ion engine</strong>. This engine runs on electricity: it throws out a gas called argon, and that pushes the satellite forward. The push is tiny, only as strong as the weight of about 17 grams in your hand, so the climb to 480 km takes about two months.",
       "p3": "Even 480 km up there is still a trace of air. It slows the satellite down, and the satellite slowly sinks. To stay up, it turns its engine on about once a day. Otherwise it would fall within a few months. That has a good side: a broken satellite is soon out of the way. At 550 km, where many of them flew until 2026, it would take years.",
