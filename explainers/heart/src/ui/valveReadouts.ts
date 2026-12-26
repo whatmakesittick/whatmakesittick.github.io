@@ -1,24 +1,19 @@
 import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
 import { setText } from '@core/ui/dom';
+import { mountLiveReadouts } from '@core/ui/liveReadouts';
 import { watchLocalized } from '@core/ui/subscribe';
 import { valveFacts, valveMoment } from '../model';
-import type { ValveMoment } from '../model';
 import { timeOf } from '../state';
-import type { HeartState, HeartStore } from '../state';
+import type { HeartStore } from '../state';
 import { formatBetween, formatCount, formatMs, formatValveMoment } from './format';
 import { readoutElement } from './readoutElement';
-
-function momentOf(state: HeartState): ValveMoment {
-  return valveMoment(state.valve, timeOf(state));
-}
 
 export function mountValveReadouts(root: Document, store: HeartStore): Disposer {
   const between = readoutElement(root, 'valve-between');
   const leaflets = readoutElement(root, 'valve-leaflets');
   const opens = readoutElement(root, 'valve-opens');
   const closes = readoutElement(root, 'valve-closes');
-  const now = readoutElement(root, 'valve-now');
   return disposeAll([
     watchLocalized(
       store,
@@ -31,6 +26,8 @@ export function mountValveReadouts(root: Document, store: HeartStore): Disposer 
         setText(closes, formatMs(facts.closesAtMs));
       },
     ),
-    watchLocalized(store, momentOf, (moment) => setText(now, formatValveMoment(moment))),
+    mountLiveReadouts(root, store, {
+      'valve-now': (state) => formatValveMoment(valveMoment(state.valve, timeOf(state))),
+    }),
   ]);
 }
