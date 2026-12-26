@@ -125,7 +125,7 @@ void main() {
   }
 
   vec3 biome = textureGrad(uBiomes, at, across, down).rgb;
-  vec3 soil = biome * (.62 + .5 * broad.r + .42 * (fine.g - .5));
+  vec3 soil = biome * (.62 + .5 * broad.r + .3 * (fine.g - .5));
   vec3 sea = SEA_DAY * (.3 + .28 * broad.g) + SHALLOW * shallow * 1.6;
 
   vec3 lit = sunAt(mu, 1.) * pow(max(mu, 0.), .8) * 2.1;
@@ -139,7 +139,7 @@ void main() {
   vec3 seaNight = SEA_NIGHT * (.3 + .3 * broad.g) * moon + SHALLOW * shallow * .16;
   vec3 landNight = LAND_NIGHT * (.55 + .75 * (broad.r - .3) + .5 * (fine.r - .5)) * moon;
   vec3 water = sea * (lit + blue) + glint + seaNight;
-  vec3 ground = soil * (lit * (1. + relief * 7.) + blue) * 1.15 + landNight;
+  vec3 ground = soil * (lit * (1. + relief * 2.6) + blue) * 1.15 + landNight;
   vec3 colour = mix(water, ground, land);
 
 #ifdef CLOUDS
