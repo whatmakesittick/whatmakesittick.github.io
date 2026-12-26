@@ -2,7 +2,7 @@
 
 You design the contract that three agents build against in parallel. Work in the main checkout on `feat/<slug>` (already checked out).
 
-Read first: `ARCHITECTURE.md` (the contract), the newest package under `explainers/` (the conventions; its `ids.ts`, `model/*`, `scene/assembly.ts`, `state/presets.ts`, `timeline.ts`, `chapters.html` and `locales/en.json`), the facts sheet at `<scratchpad>/<slug>-facts.md`, and the pitch: <the coordinator's paragraph with the corrections folded in>.
+Read first: the sections of `ARCHITECTURE.md` that its table "What to read" lists for planning an explainer, the newest package under `explainers/` (the conventions; its `ids.ts`, `model/*`, `scene/assembly.ts`, `state/presets.ts`, `timeline.ts`, `chapters.html` and `locales/en.json`), the facts sheet at `<scratchpad>/<slug>-facts.md`, and the pitch: <the coordinator's paragraph with the corrections folded in>.
 
 ## Part one: the spec
 

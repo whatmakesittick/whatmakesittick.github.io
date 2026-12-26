@@ -2,7 +2,7 @@
 
 You review the <slug> explainer package. Do not edit, commit or create files inside the repository; write your report to `<scratchpad>/<slug>-review.md` and summarise it in your final message. Main checkout, branch `feat/<slug>`. The 3D scene may still be the placeholder; review the visuals only when the coordinator says the real scene is in.
 
-Read first: `ARCHITECTURE.md`, the spec at `<scratchpad>/<slug>-spec.md`, the facts sheet next to it, `CLAUDE.md`, and the newest other explainer for conventions.
+Read first: the sections of `ARCHITECTURE.md` that its table "What to read" lists for a review, the spec at `<scratchpad>/<slug>-spec.md`, the facts sheet next to it, `CLAUDE.md`, and the newest other explainer for conventions.
 
 Report, with file and line references, in three lists ranked by severity: code items (for a fixer), copy items (for the writer: `chapters.html` and `locales/*.json`), frozen-file items (for the coordinator). Cover:
 

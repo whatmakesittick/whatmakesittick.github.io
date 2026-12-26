@@ -6,6 +6,19 @@ the build that turns every explainer into a page. `src/site` is the catalogue an
 the about page. An explainer is a content package under `explainers/<slug>/`,
 built into a page at `/<slug>/`.
 
+## What to read
+
+Work on an explainer needs only a few sections of this file. Read these in full and look up the rest when a question comes up.
+
+| Work                                              | Sections                                                                          |
+| ------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Plan an explainer: the spec and the frozen files  | Explainer package, Contract, Scene toolkit, UI toolkit                            |
+| Build the page: store, timeline, widgets, cameras | Explainer package, Contract, Scene toolkit, UI toolkit, Conventions               |
+| Model the 3D scene                                | Contract, Scene toolkit, and Figure toolkit for a scene with people               |
+| Write or translate the copy                       | Explainer package, UI toolkit, Translations                                       |
+| Review an explainer                               | Explainer package, Contract, UI toolkit, Site check, Conventions                  |
+| Fix findings of a review                          | Contract, UI toolkit, and Scene toolkit when a finding is about cameras or labels |
+
 ## Repository layout
 
 | Path                      | Owns                                                                            |

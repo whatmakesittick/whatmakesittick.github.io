@@ -2,7 +2,7 @@
 
 You write the <slug> explainer package around the frozen contract: the entry, timeline, store, model, UI widgets, readouts, camera views, controller and bindings. A modeller builds the 3D assembly in another checkout and a writer writes the chapters and translations in a third; you never touch their files.
 
-Main checkout, branch `feat/<slug>`. Read first: `ARCHITECTURE.md`, the spec at `<scratchpad>/<slug>-spec.md` (sections 2, 4 to 11 and 13 are yours), the facts sheet next to it (every readout number comes from it), the frozen files, and the newest explainer as the pattern for every file you write.
+Main checkout, branch `feat/<slug>`. Read first: the sections of `ARCHITECTURE.md` that its table "What to read" lists for building the page, the spec at `<scratchpad>/<slug>-spec.md` (sections 2, 4 to 11 and 13 are yours), the facts sheet next to it (every readout number comes from it), the frozen files, and the newest explainer as the pattern for every file you write.
 
 You own, under `explainers/<slug>/`: `explainer.json` (a placeholder `social.alt`; the coordinator replaces it with the writer's text), `src/index.ts`, `src/timeline.ts`, `src/model/**` except the frozen modules (plus `model/index.ts` re-exporting all of them), `src/state/**`, `src/ui/**`, `src/style.css`, `src/scene/index.ts`, `controller.ts`, `bindings.ts`, `cameraViews.ts`, `partInfo.ts`, placeholder `public/cover.webp` (932 × 699) and `public/social/og-image.png` (1200 × 630), and `scripts/cards/<slug>.html` from the newest card. Tests next to every pure module and DOM tests for the UI mounts, with the helpers of `@core/ui/page.testkit`.
 
