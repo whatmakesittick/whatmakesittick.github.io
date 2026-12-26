@@ -1,0 +1,55 @@
+{
+  "model_id": "music_v2_5",
+  "store_for_inpainting": true,
+  "composition_plan": {
+    "chunks": [
+      {
+        "text": "[<the opening in a few words>]\n{instrumental, no vocals}",
+        "duration_ms": "<length of this part in the video, plus 2000>",
+        "positive_styles": [
+          "<genre>",
+          "<mood>",
+          "<two or three mid-range instruments and what they play>",
+          "<tempo> BPM",
+          "<key>",
+          "instrumental only",
+          "starts immediately at full strength",
+          "polished production"
+        ],
+        "negative_styles": [
+          "vocals",
+          "spoken word",
+          "only sub bass",
+          "muffled",
+          "busy lead melody",
+          "quiet start",
+          "fade in"
+        ],
+        "context_adherence": "high"
+      },
+      {
+        "text": "[<this part in a few words>]\n{instrumental, no vocals}",
+        "duration_ms": "<length of this part in the video>",
+        "positive_styles": [
+          "<what keeps playing>",
+          "<what comes in, drops out or changes>",
+          "<mood of this part>"
+        ],
+        "negative_styles": ["vocals", "spoken word", "only sub bass", "muffled", "silence"],
+        "context_adherence": "high"
+      },
+      {
+        "text": "[<the ending in a few words>]\n{instrumental, no vocals}",
+        "duration_ms": "<length of this part in the video, plus 6000>",
+        "positive_styles": [
+          "<how the opening's sound returns>",
+          "<mood of the payoff>",
+          "steady pulse keeps going to the end",
+          "full arrangement until the last bar"
+        ],
+        "negative_styles": ["vocals", "spoken word", "only sub bass", "fade out", "silence"],
+        "context_adherence": "high"
+      }
+    ]
+  }
+}
