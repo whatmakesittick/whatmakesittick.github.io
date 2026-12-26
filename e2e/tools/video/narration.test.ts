@@ -42,6 +42,16 @@ describe('takeFor', () => {
     expect(takeFor('Hello.', voiceOf(), 'voice').audio).toBe('voice/b5befca28d217e87.wav');
   });
 
+  it('names a piper take after its model and speed', () => {
+    const cori = voiceOf({ provider: 'piper', model: 'cori.onnx' });
+    const audio = takeFor('Hello.', cori, 'voice').audio;
+    expect(audio).toMatch(/\.wav$/);
+    for (const change of [{ model: 'alan.onnx' }, { speed: 1.1 }]) {
+      const other = voiceOf({ provider: 'piper', model: 'cori.onnx', ...change });
+      expect(takeFor('Hello.', other, 'voice').audio).not.toBe(audio);
+    }
+  });
+
   it('names a take after the line and the voice', () => {
     const voice = voiceOf();
     expect(takeFor('Hello.', voice, 'voice')).not.toEqual(takeFor('Goodbye.', voice, 'voice'));

@@ -11,7 +11,9 @@ description: Make a narrated video from an explainer, a vertical Short (YouTube 
 QA_PORT=<port> node e2e/tools/video.ts <folder>/<format>.<lang>.json <folder>/<format>.<lang>.mp4 [--draft]
 ```
 
-It needs the dev server (`npx vite --port <port>`, the built site has no director hook), `ffmpeg`, a Mac (Chromium draws on the GPU through Metal) and, for the `elevenlabs` voice, `ELEVENLABS_API_KEY`. Storyboards and renders stay outside the repository, in `../planning/<slug>/video/`. Next to the video the tool writes `.srt` subtitles, a `.sheet.png` contact sheet and a `voice/` folder of takes. `--draft` renders half size at 30 fps.
+It needs the dev server (`npx vite --port <port>`, the built site has no director hook), `ffmpeg` 5.1 or newer, Playwright's Chromium and a voice, see "Voice". If Playwright does not find its browser, set `QA_BROWSER` to the path of a Chromium that is installed, or run `npx playwright install chromium`. Storyboards and renders stay outside the repository, in `../planning/<slug>/video/`. Next to the video the tool writes `.srt` subtitles, a `.sheet.png` contact sheet and a `voice/` folder of takes. `--draft` renders half size at 30 fps.
+
+A Mac draws on its GPU, any other machine in software, at the page's full quality too. A frame then takes 0.1 to 0.4 s and a final Short 10 to 20 minutes, so run it in the background and read the progress lines.
 
 It makes two formats. Agree which one with the user first.
 
@@ -27,11 +29,11 @@ A take is made once per line and voice and then reused. A changed line or voice 
 1. **Angle.** Pick one surprising claim the explainer's copy already makes and agree it with the user in one line. It becomes the first spoken line and the title on the first shot. Choose the opening with it, see "Hook". A Short stays on that one claim. A landscape video opens with it and then walks the explainer's chapters in order.
 2. **Read.** From the package take only what the storyboard needs: the preset ids and what each shows (`src/state/presets.ts`), the timeline's phases, their ranges and the moments of its key events, the store actions, the readout ids, and the chapter copy in `locales/en.json` for the facts.
 3. **Script.** Write the English lines first, one per shot. See "Script rules".
-4. **Views.** Try the views before you write the storyboard. Render a test storyboard with `--draft`: one silent shot of `"seconds": 0.6` per view, with a title that names it and `"phase": [p - 1, p]` for the moment `p` it shows. Tile it, one frame per shot: `ffmpeg -i t.mp4 -vf "select='eq(mod(n\,18)\,14)',scale=300:-1,tile=7x2" -frames:v 1 -vsync 0 views.png`. Do the same for the start and the end camera of each planned shot.
-5. **Storyboard.** Write `../planning/<slug>/video/<format>.en.json`, one shot per line. See "Camera" and "Storyboard". Start from `templates/storyboard.json`: replace every `<...>`, repeat the middle shot for each step, and treat the camera numbers as starting points. It is set up as a Short with the `say` voice. For a landscape video change `format` and put a `chapter` on the first shot of each chapter.
+4. **Views.** Try the views before you write the storyboard. Render a test storyboard with `--draft`: one silent shot of `"seconds": 0.6` per view, with a title that names it and `"phase": [p - 1, p]` for the moment `p` it shows. Tile it, one frame per shot: `ffmpeg -i t.mp4 -vf "select='eq(mod(n\,18)\,14)',scale=300:-1,tile=7x2" -frames:v 1 -fps_mode passthrough views.png`. Do the same for the start and the end camera of each planned shot.
+5. **Storyboard.** Write `../planning/<slug>/video/<format>.en.json`, one shot per line. See "Camera" and "Storyboard". Start from `templates/storyboard.json`: replace every `<...>`, repeat the middle shot for each step, and treat the camera numbers as starting points. It is set up as a Short with the `say` voice: change `voice` if this machine has no `say`. For a landscape video change `format` and put a `chapter` on the first shot of each chapter.
 6. **Draft.** Render with `--draft` and go through the draft checks. Repeat until they pass.
 7. **Voice.** Set the real `voice` and render the draft again. Then time the picture to the words: the word times are in `voice/*.json`, the shot times in the `.srt`. Set each shot's `phase` so its event lands on its word, and render again.
-8. **Final.** Render without `--draft`. Cut off the lead shot (`ffmpeg -ss 1 -i in.mp4 -c:v libx264 -crf 15 -pix_fmt yuv420p -c:a aac -movflags +faststart out.mp4`) and shift the `.srt` by the same second. Go through the final checks and give the user the path. You cannot hear the voice: the user judges it, and the pronunciation in other languages.
+8. **Final.** Render without `--draft`. Cut off the lead shot (`ffmpeg -ss 1 -i in.mp4 -c:v libx264 -crf 15 -pix_fmt yuv420p -c:a aac -movflags +faststart out.mp4`) and shift the `.srt` by the same second. Go through the final checks and give the user the video file. Keep the storyboard and `voice/` with it, the paid takes are in there. You cannot hear the voice: the user judges it, and the pronunciation in other languages.
 9. **Languages.** After the user approves the English, copy the storyboard to `<format>.<lang>.json` and change `language`, the voice, every `say` and every `title`. The page follows the language, so the part labels and the chip are translated already. Each language is its own upload, since the voice, the labels and a Short's captions are part of the video.
 10. **Upload text.** For each language give a title that carries the hook, a two-line description and the link to the explainer page in that language. For a landscape video add the chapter list to the description and upload the `.srt` as subtitles.
 
@@ -72,16 +74,14 @@ Make clear what the subject is first, and move between views instead of cutting.
 
 Top level:
 
-| Field      | Meaning                                                                                       |
-| ---------- | --------------------------------------------------------------------------------------------- |
-| `slug`     | The explainer                                                                                 |
-| `format`   | `short` or `landscape`; `landscape` by default                                                |
-| `language` | A site language code; `en` by default                                                         |
-| `readout`  | Short only: a gauge readout id; the chip then shows the phase name and that value             |
-| `voice`    | `{ "provider": "elevenlabs", "voiceId", "model", "languageCode" }` or `{ "provider": "say" }` |
-| `shots`    | The shots in order                                                                            |
-
-The `say` voice is the Mac's own, free and the default. Voices used so far on `eleven_v3`: George `JBFqnCBsd6RMkjVDRZzb`, Alice `Xb7hH8MSUJpSbSDYk0k2`. Set `languageCode` for every language but English.
+| Field      | Meaning                                                                           |
+| ---------- | --------------------------------------------------------------------------------- |
+| `slug`     | The explainer                                                                     |
+| `format`   | `short` or `landscape`; `landscape` by default                                    |
+| `language` | A site language code; `en` by default                                             |
+| `readout`  | Short only: a gauge readout id; the chip then shows the phase name and that value |
+| `voice`    | See "Voice"                                                                       |
+| `shots`    | The shots in order                                                                |
 
 A shot:
 
@@ -104,6 +104,28 @@ Every shot starts from its preset's own view, so a `view` lasts for that shot on
 
 `rise` moves the aim up by that share of the camera distance, which moves the subject down in the frame. At zoom 4 even 0.01 moves it 5 % of the frame, so leave it at 0 there. In a Short a preset frames its subject into the upper part, between the title (the top 13 %) and the chip (at about 0.65 of the height), with the captions under the chip and the bottom strip clear for the app's own title and buttons. In a landscape video the page looks as it does on a desktop screen. The measurements are in `FORMATS` in `e2e/tools/video/storyboard.ts`.
 
+## Voice
+
+Draft with a free voice, `say` or `piper`. Both guess the word times from the length of the words, `elevenlabs` returns the real ones.
+
+| `voice`                                                            | Needs                                                            |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| `{ "provider": "say", "name", "rate" }`                            | A Mac; the default                                               |
+| `{ "provider": "piper", "model": "<path to the .onnx>", "speed" }` | Any system with the `piper` command on the `PATH`                |
+| `{ "provider": "elevenlabs", "voiceId", "model", "languageCode" }` | `ELEVENLABS_API_KEY`, unless a proxy adds the key to the request |
+
+For `piper`, install the package, download a voice and put the command on the `PATH` of each render:
+
+```
+python3 -m venv ../planning/piper && ../planning/piper/bin/pip install piper-tts
+../planning/piper/bin/python -m piper_tts.download_voices en_GB-cori-medium --data-dir ../planning/piper
+PATH="../planning/piper/bin:$PATH" QA_PORT=<port> node e2e/tools/video.ts ...
+```
+
+`download_voices` without a name lists the voices; there is one for every site language. Each has its own licence, so read its `MODEL_CARD` on huggingface.co/rhasspy/piper-voices before a video with it is published.
+
+Voices used so far on `eleven_v3`: George `JBFqnCBsd6RMkjVDRZzb`, Alice `Xb7hH8MSUJpSbSDYk0k2`. Set `languageCode` for every language but English. If the network goes through a proxy, start the render with `NODE_USE_ENV_PROXY=1`, or the request goes around it.
+
 ## Checks
 
 Draft, on the contact sheet (`.sheet.png`):
@@ -116,7 +138,7 @@ Draft, on the contact sheet (`.sheet.png`):
 
 Final, since the 30 fps draft can miss a one-frame fault:
 
-- The whole video at 2 fps: `ffmpeg -i v -vf "fps=2,scale=216:-1,tile=14x4" -vsync 0 scan%d.png`. Small tiles can show ghost copies of fast parts: check a full-size frame before you change anything.
+- The whole video at 2 fps: `ffmpeg -i v -vf "fps=2,scale=216:-1,tile=14x4" -fps_mode passthrough scan%d.png`. Small tiles can show ghost copies of fast parts: check a full-size frame before you change anything.
 - The last 0.6 s: `ffmpeg -sseof -0.6 -i v -vf "fps=10,scale=216:-1,tile=6x1" -frames:v 1 end.png`.
 - Two or three frames at full size.
 - Short: the chip on the first frame of every shot. It updates one frame late and can show the old value.
