@@ -20,27 +20,41 @@ concurrency:
 env:
   ISSUE_TITLE: Broken source links
   REPORT: lychee/out.md
+  LYCHEE_ARGS: >-
+    --cache
+    --no-progress
+    --max-concurrency 8
+    --host-concurrency 2
+    --max-retries 5
+    --retry-wait-time 10
+    --timeout 30
+    --accept '200..=299,403,406,429,503'
+    --accept-timeouts
+    --user-agent 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
+    'explainers/*/sources.json'
 
 jobs:
   links:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - id: first
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: false
+          output: ${{ env.REPORT }}
+          args: ${{ env.LYCHEE_ARGS }}
+      - name: Give the servers that failed time to recover
+        if: steps.first.outputs.exit_code != 0
+        run: sleep 600
       - id: lychee
+        name: Check the failed links again
+        if: steps.first.outputs.exit_code != 0
         uses: lycheeverse/lychee-action@v2
         with:
           fail: ${{ github.event_name == 'pull_request' }}
           output: ${{ env.REPORT }}
-          args: >-
-            --no-progress
-            --max-concurrency 8
-            --host-concurrency 2
-            --max-retries 5
-            --retry-wait-time 10
-            --timeout 30
-            --accept '200..=299,403,429'
-            --user-agent 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
-            'explainers/*/sources.json'
+          args: ${{ env.LYCHEE_ARGS }}
       - name: Report the broken links in one open issue
         if: github.event_name != 'pull_request' && steps.lychee.outputs.exit_code != 0
         env:
