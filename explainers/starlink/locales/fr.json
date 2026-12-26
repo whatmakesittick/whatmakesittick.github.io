@@ -1,0 +1,323 @@
+{
+  "meta": {
+    "title": "Comment Starlink vous connecte en plein océan",
+    "eyebrow": "Starlink",
+    "tagline": "Sur un voilier, loin de toute côte, vous appuyez sur « Envoyer ». Avant même que vous ayez cligné des yeux, la réponse est là. Suivez votre message : il monte vers un satellite, en rejoint d’autres par laser et redescend vers Londres.",
+    "description": "Suivez en 3D un message d’un voilier à Londres et retour. Comment vise une parabole plate ? Pourquoi des milliers de satellites Starlink, et si bas ?",
+    "summary": "Loin au large, vous appuyez sur « Envoyer ». Relayé par laser d’un satellite à l’autre, votre message file à Londres. La réponse arrive en 50 ms environ.",
+    "socialAlt": "Un voilier au crépuscule sur un Atlantique sombre, à l’horizon courbe. Une ligne lumineuse monte vers un satellite doré, passe par deux autres et redescend en Irlande, à côté du titre « Comment Starlink vous connecte en plein océan »"
+  },
+  "stage": {
+    "label": "Modèle interactif : le trajet d’un message par les satellites Starlink",
+    "gauge": "Votre message"
+  },
+  "timeline": {
+    "label": "Déroulement du trajet",
+    "phases": "Aller à une étape du trajet",
+    "speed": "Vitesse de lecture",
+    "during": "{{ms}} ms, {{phase}}",
+    "speedValue": "×{{factor}}",
+    "speedDescribe": "environ {{slower}} fois plus lent qu’en réalité",
+    "phase": {
+      "send": "Dans la parabole",
+      "up": "Montée",
+      "space": "Dans l’espace",
+      "down": "Descente",
+      "london": "Londres",
+      "back": "Retour",
+      "race": "Course",
+      "launch": "Lancement",
+      "climb": "Ascension",
+      "work": "En service",
+      "dodge": "Évitement",
+      "fall": "Descente"
+    },
+    "jump": {
+      "send": "Aller à l’attente dans la parabole",
+      "up": "Aller à la montée vers le satellite",
+      "space": "Aller au trajet dans l’espace",
+      "down": "Aller à la descente vers l’Irlande",
+      "london": "Aller à Londres",
+      "back": "Aller au retour vers le voilier",
+      "launch": "Aller à la séparation des satellites",
+      "climb": "Aller à l’ascension",
+      "work": "Aller aux années de service",
+      "dodge": "Aller à la manœuvre d’évitement",
+      "fall": "Aller à la descente finale"
+    },
+    "detail": {
+      "send": "le message attend son tour dans la parabole",
+      "up": "le message monte par radio jusqu’au premier satellite",
+      "space": "le message est relayé dans l’espace",
+      "down": "le message redescend vers la station au sol, en Irlande",
+      "london": "le message file à Londres par la fibre optique, et la réponse se met en route",
+      "back": "la réponse revient au voilier par le même chemin",
+      "race": "la lumière dans l’espace fait la course avec la lumière dans la fibre",
+      "launch": "les satellites de la pile se séparent",
+      "climb": "le satellite monte grâce à son moteur ionique",
+      "work": "le satellite vole à son altitude de service et allume son moteur de temps en temps",
+      "dodge": "le satellite s’écarte pour éviter un débris de fusée",
+      "fall": "le satellite descend et brûle dans l’atmosphère"
+    }
+  },
+  "controls": {
+    "label": "Commandes du modèle",
+    "route": "Trajet",
+    "routeOptions": {
+      "ocean": "En plein océan",
+      "near": "Près de l’Irlande"
+    },
+    "antennasOptions": {
+      "one": "1 antenne",
+      "few": "4 antennes",
+      "many": "16 antennes"
+    },
+    "heightOptions": {
+      "low": "480 km",
+      "middle": "1 200 km",
+      "far": "35 786 km"
+    },
+    "raceOptions": {
+      "short": "De l’Irlande à Londres",
+      "middle": "Du voilier à l’Irlande",
+      "long": "De New York à Londres"
+    },
+    "netOptions": {
+      "one": "Un satellite",
+      "orbit": "Une orbite",
+      "shell": "Un groupe",
+      "all": "Tous"
+    },
+    "stageOptions": {
+      "launch": "Lancement",
+      "climb": "Ascension",
+      "work": "En service",
+      "dodge": "Évitement",
+      "fall": "Descente"
+    },
+    "groups": {
+      "antennas": "Nombre d’antennes",
+      "height": "Altitude du satellite",
+      "race": "Choisir une distance pour la course",
+      "net": "Nombre de satellites à afficher",
+      "stage": "Choisir une étape du vol"
+    },
+    "views": {
+      "beams": {
+        "name": "Faisceaux radio",
+        "short": "Radio",
+        "hint": "Afficher les faisceaux radio (B)"
+      },
+      "lasers": {
+        "name": "Faisceaux laser",
+        "short": "Lasers",
+        "hint": "Afficher les faisceaux laser entre les satellites (S)"
+      },
+      "net": {
+        "name": "Tous les satellites",
+        "short": "Satellites",
+        "hint": "Afficher tous les autres satellites (N)"
+      },
+      "labels": {
+        "name": "Étiquettes",
+        "short": "Étiquettes",
+        "hint": "Afficher le nom des éléments (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Temps",
+    "distance": "Distance",
+    "where": "Étape"
+  },
+  "units": {
+    "ms": "{{value}} ms",
+    "aboutMs": "environ {{value}} ms",
+    "clock": "{{now}} sur {{total}} ms",
+    "kilometres": "{{value}} km",
+    "aboutKilometres": "environ {{value}} km",
+    "up": "{{value}} km d’altitude",
+    "degrees": "{{value}}°",
+    "aboutDegrees": "environ {{value}}°",
+    "aboutPercent": "environ {{value}} %",
+    "trillionths": "{{value}} billionièmes de seconde",
+    "seconds": "{{value}} s",
+    "atLeast": "au moins {{value}}",
+    "about": "environ {{value}}",
+    "changes": "{{changed}} fois sur {{total}}",
+    "mostlyNone": "le plus souvent aucun",
+    "never": "aucun",
+    "pickRace": "choisissez d’abord une distance",
+    "where": {
+      "dish": "dans la parabole",
+      "up": "en montée",
+      "satellite": "à bord d’un satellite",
+      "laser": "entre deux satellites",
+      "down": "en descente",
+      "station": "à la station au sol",
+      "cable": "dans la fibre optique",
+      "server": "au centre de données",
+      "race": "en pleine course",
+      "launch": "se détache de la pile",
+      "climb": "en ascension",
+      "work": "à son altitude de service",
+      "dodge": "s’écarte",
+      "fall": "en descente"
+    },
+    "age": {
+      "launch": "après une heure environ",
+      "climb": "les deux premiers mois",
+      "work": "tous les jours",
+      "dodge": "de temps en temps",
+      "fall": "après 5 ans environ"
+    },
+    "netCount": {
+      "one": "1",
+      "orbit": "environ 80",
+      "shell": "environ 4 400",
+      "all": "environ 9 800"
+    },
+    "stageWhen": {
+      "launch": "environ une heure après le décollage",
+      "climb": "pendant les deux premiers mois environ",
+      "work": "pendant cinq ans environ",
+      "dodge": "quand le risque de collision dépasse 3 sur 10 millions environ",
+      "fall": "pendant les trois ou quatre derniers mois environ"
+    },
+    "stageFact": {
+      "launch": "jusqu’à 29 satellites s’éloignent lentement les uns des autres, à environ 300 km d’altitude",
+      "climb": "un moteur ionique fait monter le satellite de 300 à 480 km d’altitude",
+      "work": "le peu d’air qui reste freine le satellite, qui allume son moteur environ une fois par jour",
+      "dodge": "de décembre 2025 à mai 2026, les satellites Starlink ont dû s’écarter environ 207 000 fois en tout",
+      "fall": "le satellite brûle presque entièrement"
+    }
+  },
+  "chapters": {
+    "dish": {
+      "aim": "Inclinaison du faisceau",
+      "left": "Vers la gauche",
+      "right": "Vers la droite",
+      "delay": "Retard d’une antenne à la suivante",
+      "width": "Largeur du vrai faisceau",
+      "strength": "Force du signal, par rapport à un faisceau vertical",
+      "scale": "La vraie parabole compte plus d’un millier d’antennes. Nous en dessinons 16 au maximum, sur une seule rangée. Leurs ondes sont ici environ trois fois trop longues, et leur faisceau environ trois fois trop large. Les vraies ondes avancent aussi environ 20 milliards de fois plus vite, et personne ne pourrait les voir. Avec 1 ou 4 antennes, nous avons rendu les ondes plus lumineuses, sinon vous les remarqueriez à peine. Les chiffres sous le curseur, eux, valent pour la vraie parabole : nous les avons calculés avec les formules habituelles pour ce type d’antennes. Quand vous appuyez sur « Lancer », le voilier et les satellites sont dessinés des milliers de fois trop grands, pour que vous puissiez les trouver."
+    },
+    "low": {
+      "height": "Altitude du satellite",
+      "lower": "Plus bas",
+      "higher": "Plus haut",
+      "trip": "Aller-retour de la lumière jusqu’au satellite",
+      "across": "Largeur de la zone de couverture",
+      "fewest": "Satellites nécessaires pour couvrir toute la Terre, en théorie",
+      "scale": "La Terre et l’altitude du satellite sont ici à l’échelle, mais le voilier et le satellite lui-même sont dessinés des milliers de fois trop grands. Le satellite que vous déplacez est fictif, il ne sert qu’à faire des essais. À 35 786 km d’altitude, un vrai satellite se trouverait au-dessus de l’équateur, et non à la verticale de votre voilier. Nous considérons que vous êtes dans la zone de couverture d’un satellite quand il se trouve à au moins 25° au-dessus de votre horizon, une limite courante pour ce type d’internet."
+    },
+    "choice": {
+      "time": "Temps écoulé",
+      "now": "Maintenant",
+      "later": "Quatre minutes plus tard",
+      "distance": "Distance jusqu’à votre satellite",
+      "elevation": "Angle au-dessus de l’horizon",
+      "changes": "Changement de satellite",
+      "trip": "Trajet complet, aller et retour",
+      "scale": "Quels satellites le vrai réseau choisirait-il ? Nous ne le savons pas, alors nous avons fixé notre propre règle : un nouveau choix toutes les 15 secondes, avec une préférence pour les satellites hauts dans le ciel. Nous avons aussi calculé nous-mêmes leur position, si bien que les vrais satellites sont aujourd’hui ailleurs. Dans ce chapitre, la rotation de la Terre est laissée de côté. Enfin, votre message suit un chemin parmi beaucoup d’autres. Sur un moins bon, l’aller-retour peut prendre 100 ms ou plus."
+    },
+    "laser": {
+      "reach": "Distance maximale sans laser",
+      "reachValue": "environ 1 700 km",
+      "speed": "Lumière dans l’espace, comparée à la fibre",
+      "speedValue": "presque une fois et demie plus rapide",
+      "space": "Trajet par l’espace",
+      "glass": "Trajet par la fibre",
+      "scale": "Pendant 24 ms environ, votre message n’avance pas, il attend. Où exactement ? Ce n’est pas publié : la répartition de cette attente le long du trajet est donc une estimation de notre part. De côté, les ondes radio et les faisceaux laser sont en réalité invisibles, c’est nous qui les avons rendus visibles. Dans la course, le câble est parfaitement droit, alors qu’aucun vrai câble ne l’est. Nous avons aussi choisi nous-mêmes combien de satellites participent à la course."
+    },
+    "net": {
+      "latitude": "Votre latitude",
+      "equator": "Équateur",
+      "pole": "Vers le pôle",
+      "count": "Satellites affichés, chiffres de décembre 2026",
+      "inView": "Satellites à portée de votre parabole, en moyenne",
+      "scale": "Ici, tous les satellites volent à 480 km d’altitude. En réalité, chaque groupe vole à sa propre altitude, entre 460 et 490 km environ. Le nombre d’orbites par groupe n’est pas publié : nous l’avons donc choisi nous-mêmes, tout comme les satellites que relient les lignes fines. Les points sont beaucoup trop gros. Tout va 60 fois plus vite qu’en réalité, y compris la rotation de la Terre. Mais celle-ci, nous la montrons autrement : à l’image, la Terre reste immobile, et ce sont les orbites qui glissent lentement vers l’ouest."
+    },
+    "life": {
+      "when": "Quand",
+      "fact": "Ce qui se passe",
+      "scale": "Les altitudes sont à l’échelle, mais les satellites sont dessinés des milliers de fois trop grands. Nous avons fait tenir plus de cinq ans en 42 secondes et choisi nous-mêmes la durée de chaque étape. Le débris de fusée est une invention de notre part, tout comme la distance dont le satellite s’écarte pour l’éviter."
+    }
+  },
+  "parts": {
+    "message": "votre message",
+    "boat": "votre voilier",
+    "london": "Londres",
+    "station": "station au sol",
+    "newYork": "New York",
+    "firstSatellite": "premier satellite",
+    "lastSatellite": "dernier satellite",
+    "laser": "faisceau laser",
+    "cable": "fibre optique",
+    "radio": "faisceau radio",
+    "ladderSatellite": "satellite fictif",
+    "area": "zone de couverture",
+    "lowOrbit": "480 km d’altitude",
+    "reader": "vous",
+    "net": "satellites",
+    "antennas": "petites antennes",
+    "waves": "ondes radio",
+    "dish": "parabole",
+    "stack": "pile de satellites",
+    "engine": "moteur ionique",
+    "wings": "panneaux solaires",
+    "debris": "débris de fusée",
+    "glow": "satellite qui brûle"
+  },
+  "sections": {
+    "dish": {
+      "title": "Comment la parabole capte le signal du satellite",
+      "p1": "Vous voici sur un voilier au milieu de l’Atlantique Nord, à environ 2 400 km de l’Irlande. Vous écrivez un message et appuyez sur « Envoyer ». Il file vers un centre de données à Londres, un grand bâtiment rempli d’ordinateurs, et la réponse revient jusqu’à vous. Le tout prend environ 50 millisecondes (ms), soit 50 millièmes de seconde. Même votre clignement d’œil le plus rapide dure deux fois plus longtemps : nous avons donc ralenti le trajet 400 fois. Appuyez sur « Lancer » pour suivre votre message, ou prenez d’abord le temps de regarder autour de vous, sur le pont.",
+      "p2": "La <strong>parabole</strong> devant vous est plate comme un plateau. Elle mesure 59 cm sur 38, pèse 2,9 kg et n’a aucun moteur : elle ne peut donc pas tourner. Pourtant, loin au-dessus d’elle, un satellite file à travers le ciel, et c’est exactement là que votre message doit aller. Alors, comment fait-elle pour viser ?",
+      "p3": "À l’intérieur se cachent plus d’un millier de <strong>petites antennes</strong>, et toutes émettent la même onde radio. Comme les vagues sur l’eau, les ondes radio ont des crêtes et des creux, et celles de toutes les antennes se superposent au-dessus de la parabole. Là où deux crêtes se rencontrent, le signal se renforce. Là où une crête tombe sur un creux, les deux s’annulent. Au bout du compte, le signal n’est fort que dans une seule direction : c’est le <strong>faisceau</strong>. Quand toutes les antennes émettent au même moment, il pointe droit vers le haut. Mais si celles de droite émettent avec un tout petit retard, il penche vers la droite. Déplacez le curseur, et vous le verrez par vous-même.",
+      "p4": "Ce retard est minuscule. Pour que le faisceau penche de 34°, il suffit que chaque antenne attende environ 24 billionièmes de seconde de plus que la précédente. Et pourquoi tant d’antennes ? Appuyez sur « 1 antenne » : les ondes partent dans toutes les directions. Passez ensuite à « 4 antennes », puis à « 16 antennes », et vous verrez un faisceau prendre forme. Plus il y a d’antennes côte à côte, plus il est étroit. Celui de la vraie parabole ne fait qu’environ 2 à 3 degrés de large.",
+      "p5": "Poussez maintenant le curseur tout au bout. Le faisceau s’élargit et perd de sa force. C’est pourquoi la parabole ne l’incline jamais de plus de 55°. Le satellite qu’elle vise n’est qu’à 480 km d’altitude, alors que les satellites internet plus anciens volent environ 75 fois plus haut. Pourquoi Starlink reste-t-il si bas ?"
+    },
+    "low": {
+      "title": "Pourquoi Starlink vole si bas",
+      "p1": "Vous voyez maintenant votre voilier de côté, avec un satellite juste au-dessus, à 480 km d’altitude. La plupart des satellites Starlink volent à peu près à cette hauteur. Cela paraît très loin, et pourtant, la côte sud de l’Irlande est encore plus loin de Londres. Si la Terre était un globe de 30 cm de diamètre, le satellite passerait à un centimètre environ de sa surface.",
+      "p2": "Les satellites internet plus anciens volent bien plus haut, à 35 786 km, et ce n’est pas un hasard. Là-haut, un satellite fait le tour de la Terre dans le temps exact qu’il faut à la Terre pour tourner une fois sur elle-même. Vu du sol, il semble donc toujours suspendu au même point du ciel, et il suffit d’orienter la parabole une fois pour toutes. Cela paraît bien pratique. Appuyez sur « 35 786 km », ou déplacez lentement le curseur vers la droite, et suivez des yeux les petits points de lumière.",
+      "p3": "Votre message monte sous forme d’onde radio, et les ondes radio vont aussi vite que la lumière : 300 000 km par seconde. Rien n’est plus rapide. Monter à 480 km et redescendre prend 3,2 ms, mais à 35 786 km, il en faut 239. Et le signal doit faire ce chemin deux fois, d’abord avec votre message, puis avec la réponse. À lui seul, le voyage dure donc près d’une demi-seconde, et avec tout le reste, la réponse se fait attendre plus d’une demi-seconde.",
+      "p4": "Alors, plus c’est bas, mieux c’est ? Pas tout à fait, car un satellite qui vole bas ne couvre qu’un petit morceau de la Terre. À 480 km, sa zone de couverture est un cercle d’environ 1 700 km de large, soit seulement 0,4 % de la surface terrestre. Pour couvrir la planète entière, il faudrait en théorie environ 230 satellites, au minimum. À 35 786 km, cinq suffiraient, toujours en théorie. Mais ceux-là restent tous au-dessus de l’équateur et, en pratique, leur signal n’atteint pas les pôles.",
+      "p5": "Il y a un autre inconvénient : un satellite bas ne peut pas rester au-dessus d’un même endroit. Il file à environ 27 000 km/h et fait le tour de la Terre en une heure et demie à peu près. Celui qui survole votre voilier passera donc bientôt sous l’horizon. Comment rester connecté ?"
+    },
+    "choice": {
+      "title": "Garder la connexion",
+      "p1": "À environ 27 000 km/h, le satellite ne sera-t-il pas parti avant que la réponse arrive ? Non, car en 50 ms, il n’avance que de 400 mètres environ. Pour votre message, les satellites sont presque immobiles. Mais vous, vous voulez rester connecté bien plus longtemps que 50 ms, et cela leur laisse le temps de disparaître.",
+      "p2": "Il y a toujours plusieurs dizaines de satellites au-dessus de votre voilier, et tous se déplacent. Le faisceau vous montre lequel votre parabole utilise en ce moment. Déplacez le curseur pour voir ce qui se passe en quatre minutes. Au mieux, un satellite reste à portée pendant 4 minutes environ. Ensuite, il est trop bas dans le ciel, et la plupart disparaissent même plus tôt.",
+      "p3": "Le réseau doit donc sans cesse refaire son choix. Toutes les 15 secondes, il attribue un satellite à chaque parabole, et cela partout sur Terre au même moment. Vous ne changez pas forcément de satellite à chaque fois, car le réseau peut aussi garder le même. Il préfère les satellites qui sont hauts dans le ciel.",
+      "p4": "Qu’ont-ils de mieux ? Regardez la distance. Un satellite juste au-dessus de vous est à 480 km, alors qu’un satellite bas dans le ciel est à environ 1 000 km : le signal a deux fois plus de chemin à faire. Quand le réseau choisit un autre satellite, le faisceau saute vers lui, mais sur le pont, la parabole ne bouge pas du tout.",
+      "p5": "Votre message a donc atteint un satellite. Mais c’est à Londres qu’il doit aller, et le chemin passe par une <strong>station au sol</strong>, sur la côte irlandaise : un groupe de grandes antennes, relié par câble à l’internet ordinaire. Or votre satellite est trop loin pour communiquer avec cette station. Où envoie-t-il alors votre message ?"
+    },
+    "laser": {
+      "title": "Traverser l’océan par laser",
+      "p1": "Un satellite peut renvoyer votre message directement vers une station au sol, à condition que votre voilier et la station soient tous les deux dans sa zone de couverture. Les deux ne doivent donc pas être à plus de 1 700 km environ l’un de l’autre. Or la station irlandaise est à environ 2 400 km de votre voilier : un seul satellite ne suffit pas.",
+      "p2": "Le premier satellite transmet donc votre message à un deuxième, qui le passe à un troisième. Entre eux, tout passe par un <strong>faisceau laser</strong>, un seul rayon de lumière, très fin. Le troisième satellite, lui, couvre l’Irlande, et il envoie le message à la station au sol, dans le comté de Cork. De là, le message rejoint Londres par la <strong>fibre optique</strong>, un câble fait de minces fils de verre où circule de la lumière. Tous les messages n’ont pourtant pas besoin de laser. Choisissez le trajet « Près de l’Irlande » : un seul satellite suffit alors, et l’aller-retour prend environ 36 ms.",
+      "p3": "Dans les câbles posés au fond de la mer, c’est aussi de la lumière qui circule, mais le verre la ralentit. Dans l’espace, elle va presque une fois et demie plus vite. Laquelle arrive donc la première, celle qui passe par l’espace ou celle qui passe par la fibre ? Choisissez une distance et lancez la course.",
+      "p4": "De l’Irlande à Londres, c’est la fibre qui gagne. Dans l’espace, la lumière doit d’abord monter de 480 km, puis redescendre, et sur une courte distance, ce détour prend trop de temps. De votre voilier à l’Irlande, soit environ 2 400 km, c’est match nul. De New York à Londres, la lumière qui passe par l’espace arrive environ 4 ms plus tôt.",
+      "p5": "Starlink est-il donc plus rapide qu’un câble ? Non, car seule la lumière participait à cette course. Votre message et sa réponse mettent environ 50 ms, mais ils ne sont vraiment en route que pendant 26 ms environ. Le reste du temps, soit à peu près 24 ms, ils attendent leur tour ou sont traités par des machines. À la maison, une bonne connexion par câble reste donc plus rapide. Mais aucun câble n’arrive jusqu’à votre voilier, alors qu’un satellite passe au-dessus. Combien de satellites faut-il pour qu’il y en ait toujours un ?"
+    },
+    "net": {
+      "title": "Pourquoi autant de satellites",
+      "p1": "Voici la Terre entière, et chaque point autour d’elle est un satellite. Le temps passe ici 60 fois plus vite. Tant qu’un satellite est dans le cercle, votre parabole peut le joindre. Appuyez sur « Un satellite ». En réalité, la traversée du cercle dure au maximum quatre minutes environ, et ensuite, vous n’avez plus de connexion. Appuyez maintenant sur « Une orbite ». Une <strong>orbite</strong>, c’est le chemin que suit un satellite autour de la Terre, et sur celle-ci, environ 80 satellites se suivent. Tant qu’elle passe au-dessus de vous, le prochain satellite n’est jamais loin. Mais en dessous, la Terre continue de tourner. L’orbite s’éloigne donc lentement de vous, et la plupart du temps, vous n’avez toujours pas de connexion.",
+      "p2": "Il faut donc beaucoup d’orbites. Appuyez sur « Un groupe » : il compte environ 4 400 satellites, et toutes leurs orbites sont inclinées de 53° par rapport à l’équateur. Appuyez ensuite sur « Tous ». En décembre 2026, environ 9 800 satellites étaient en service. Il y en avait environ 11 000 en orbite, mais la plupart des autres étaient encore en train de monter ou déjà en train de descendre. Et vous, où habitez-vous ? Votre <strong>latitude</strong> indique à quelle distance de l’équateur vous êtes : 0° à l’équateur, 90° aux pôles. Réglez le curseur sur la vôtre.",
+      "p3": "Avez-vous vu changer le nombre de satellites à portée ? Cela tient à l’inclinaison des orbites. Sur une orbite inclinée de 53°, un satellite va jusqu’à 53° nord et 53° sud, mais pas plus loin. Il passe le plus de temps près de ces deux limites, et c’est donc là que les satellites sont le plus serrés. Prenez maintenant tous les groupes ensemble. C’est entre 40° et 47° environ qu’une parabole a le plus de satellites à portée. À l’équateur, elle en a à peu près deux fois moins, et le minimum se trouve vers 60°. Plus près des pôles, leur nombre remonte un peu, car certaines orbites passent presque au-dessus des pôles.",
+      "p4": "Mais si environ 230 satellites suffisent en théorie, pourquoi des milliers ? D’abord, un satellite ne peut pas s’arrêter au-dessus d’une grande ville. Il doit continuer sa route, et la plupart du temps, il est ailleurs. Ensuite, tous les gens qui se trouvent sous un satellite se partagent sa connexion, et plus ils sont nombreux à l’utiliser en même temps, moins il en reste pour chacun. Alors, plus il y a de satellites, mieux c’est pour tout le monde.",
+      "p5": "Il a d’abord fallu envoyer là-haut chacun de ces satellites, et aucun n’y restera pour toujours. Comment y arrivent-ils, et que deviennent-ils à la fin ?"
+    },
+    "life": {
+      "title": "Du lancement à la désintégration",
+      "p1": "Une seule fusée Falcon 9 emporte jusqu’à 29 satellites, posés à plat les uns sur les autres en une haute pile. À environ 300 km d’altitude, les tiges qui tiennent la pile se détachent, et les satellites s’éloignent lentement les uns des autres. Utilisez les boutons pour découvrir la suite.",
+      "p2": "Chaque satellite déploie ses <strong>panneaux solaires</strong>, de grandes surfaces qui transforment la lumière du Soleil en électricité. D’un bout à l’autre, il mesure maintenant environ 30 m. Puis il monte grâce à son <strong>moteur ionique</strong>. Ce moteur fonctionne à l’électricité : il éjecte un gaz, l’argon, et cela pousse le satellite vers l’avant. La poussée est minuscule : elle équivaut au poids d’environ 17 grammes dans votre main. L’ascension jusqu’à 480 km dure donc environ deux mois.",
+      "p3": "Même à 480 km d’altitude, il reste des traces d’air. Elles freinent le satellite, qui perd peu à peu de l’altitude. Pour se maintenir, il allume son moteur environ une fois par jour, sans quoi il tomberait en quelques mois. Cela a aussi du bon : un satellite en panne ne gêne pas longtemps. À 550 km, où beaucoup volaient jusqu’en 2026, il mettrait des années à tomber.",
+      "p4": "Beaucoup d’autres objets volent là-haut, des satellites comme des débris de vieilles fusées. Quand le risque de collision dépasse environ 3 sur 10 millions, le satellite s’écarte de lui-même. De décembre 2025 à mai 2026, les satellites Starlink ont dû le faire environ 207 000 fois.",
+      "p5": "Au bout de cinq ans environ, le satellite arrive en fin de service. À l’aide de son moteur, il descend peu à peu, vise l’océan, loin des côtes, et brûle presque entièrement, très haut dans l’atmosphère. Restent deux sujets d’inquiétude. D’abord, le satellite laisse une fine poussière de métal, dont les chercheurs commencent à peine à découvrir les effets là-haut. Ensuite, les satellites réfléchissent la lumière du Soleil, ce qui gâche les images des astronomes. La plupart des satellites actuels brillent moins que les premiers, mais presque tous restent plus brillants que ne le demandent les astronomes.",
+      "p6": "Et votre réponse ? Elle est arrivée sur le voilier depuis longtemps. La prochaine fois que vous ouvrirez une page loin en mer, ou dans un village sans fibre, pensez à ces 50 ms : une parabole qui vise sans bouger, trois satellites reliés par laser, une station sur la côte, et beaucoup d’attente."
+    }
+  }
+}

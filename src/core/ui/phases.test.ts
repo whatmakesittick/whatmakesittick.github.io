@@ -3,6 +3,7 @@ import type { Timeline } from '../explainer';
 import {
   createPhases,
   phaseAt,
+  jumpablePhases,
   phaseBands,
   phaseColumns,
   phaseKey,
@@ -88,6 +89,18 @@ describe('phases', () => {
     expect(phaseColumns(thirds)).toBe(
       'minmax(var(--phase-min-width, 0px), 33.33fr) minmax(var(--phase-min-width, 0px), 66.67fr)',
     );
+  });
+
+  it('keeps the last phases that can be jumped to', () => {
+    const [first] = timeline.phases;
+    const live = { phases: timeline.phases };
+    const jumpable = jumpablePhases(live);
+    expect(jumpable()).toBe(timeline.phases);
+    const others = [{ ...first, id: 'other' }];
+    live.phases = others;
+    expect(jumpable()).toBe(others);
+    live.phases = [{ ...first, jumpLabelKey: '' }];
+    expect(jumpable()).toBe(others);
   });
 
   it('offers digit shortcuts for the first nine phases only', () => {

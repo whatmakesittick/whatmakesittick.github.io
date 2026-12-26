@@ -78,6 +78,19 @@ describe('key handler', () => {
     expect(playback.setSpeed).toHaveBeenCalledWith(3);
   });
 
+  it('jumps with the digits to the phases of the moment', () => {
+    const jumpToPhase = vi.fn();
+    const digitStore = { getState: () => ({ jumpToPhase }) } as unknown as ExplainerStore;
+    const timeline = { ...explainer.timeline, phases: [{ id: 'in', jumpLabelKey: 'jump.in' }] };
+    const changing = { ...explainer, timeline } as unknown as Explainer;
+    const handle = createKeyHandler(digitStore, changing);
+    expect(handle(key('1'))).toBe(true);
+    expect(handle(key('2'))).toBe(false);
+    timeline.phases = [{ id: 'launch', jumpLabelKey: 'jump.launch' }];
+    expect(handle(key('1'))).toBe(true);
+    expect(jumpToPhase.mock.calls).toEqual([['in'], ['launch']]);
+  });
+
   it('leaves keys to a focused field, to modifiers and to unbound keys', () => {
     const handle = createKeyHandler(playbackStore, explainer);
     const inField = key('ArrowRight', {}, document.createElement('input'));

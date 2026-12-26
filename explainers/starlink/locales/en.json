@@ -1,0 +1,323 @@
+{
+  "meta": {
+    "title": "How Starlink reaches you",
+    "eyebrow": "Starlink",
+    "tagline": "You press send on a boat in the middle of the ocean. Follow your message up to a satellite, on by laser and down to London, and find out why the answer is back before you can blink.",
+    "description": "Follow a message from a boat to London and back in 3D: how a flat dish aims, why Starlink satellites fly so low and why it takes thousands of them.",
+    "summary": "You press send on a boat far out at sea. Follow your message to a satellite, on by laser and down to London, and see how the answer is back in about 50 ms.",
+    "socialAlt": "A sailing boat at dusk on a dark, curved Atlantic, with a glowing line of light that rises to a golden satellite, goes on to two more and comes down in Ireland, next to the title How Starlink reaches you"
+  },
+  "stage": {
+    "label": "Interactive model of a message travelling over Starlink satellites",
+    "gauge": "The message now"
+  },
+  "timeline": {
+    "label": "Time of the trip",
+    "phases": "Jump to a part of the trip",
+    "speed": "Playback speed",
+    "during": "{{ms}} ms, {{phase}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "about {{slower}} times slower than in reality",
+    "phase": {
+      "send": "In the dish",
+      "up": "Way up",
+      "space": "In space",
+      "down": "Way down",
+      "london": "London",
+      "back": "Way back",
+      "race": "Race",
+      "launch": "Launch",
+      "climb": "Climb",
+      "work": "At work",
+      "dodge": "Moving aside",
+      "fall": "Fall"
+    },
+    "jump": {
+      "send": "Jump to the wait in the dish",
+      "up": "Jump to the way up to the satellite",
+      "space": "Jump to the part in space",
+      "down": "Jump to the way down to Ireland",
+      "london": "Jump to London",
+      "back": "Jump to the way back to the boat",
+      "launch": "Jump to the moment the stack comes apart",
+      "climb": "Jump to the climb",
+      "work": "Jump to the years at work",
+      "dodge": "Jump to the moment the satellite moves aside",
+      "fall": "Jump to the fall"
+    },
+    "detail": {
+      "send": "the question waits in the dish for its turn",
+      "up": "the question travels up to the first satellite by radio",
+      "space": "the question passes through the satellites",
+      "down": "the question travels down to the ground station in Ireland",
+      "london": "the question goes to London through glass fibre, and the answer sets off",
+      "back": "the answer travels back to the boat the same way",
+      "race": "light in space and light in glass race each other",
+      "launch": "the stack of satellites comes apart",
+      "climb": "the satellite climbs with its ion engine",
+      "work": "the satellite is at its working height, and its engine fires now and then",
+      "dodge": "the satellite moves aside for a piece of an old rocket",
+      "fall": "the satellite sinks and burns up in the air"
+    }
+  },
+  "controls": {
+    "label": "Model controls",
+    "route": "Route",
+    "routeOptions": {
+      "ocean": "Open ocean",
+      "near": "Near Ireland"
+    },
+    "antennasOptions": {
+      "one": "1 antenna",
+      "few": "4 antennas",
+      "many": "16 antennas"
+    },
+    "heightOptions": {
+      "low": "480 km",
+      "middle": "1,200 km",
+      "far": "35,786 km"
+    },
+    "raceOptions": {
+      "short": "Ireland to London",
+      "middle": "Boat to Ireland",
+      "long": "New York to London"
+    },
+    "netOptions": {
+      "one": "One satellite",
+      "orbit": "One orbit",
+      "shell": "One group",
+      "all": "All of them"
+    },
+    "stageOptions": {
+      "launch": "Launch",
+      "climb": "Climb",
+      "work": "At work",
+      "dodge": "Moving aside",
+      "fall": "Fall"
+    },
+    "groups": {
+      "antennas": "Number of antennas",
+      "height": "Height of the satellite",
+      "race": "Choose a distance for the race",
+      "net": "How many satellites to show",
+      "stage": "Choose a stage of the flight"
+    },
+    "views": {
+      "beams": {
+        "name": "Radio beams",
+        "short": "Radio",
+        "hint": "Show the radio beams (B)"
+      },
+      "lasers": {
+        "name": "Laser light",
+        "short": "Lasers",
+        "hint": "Show the laser light between satellites (S)"
+      },
+      "net": {
+        "name": "All satellites",
+        "short": "Satellites",
+        "hint": "Show all the other satellites (N)"
+      },
+      "labels": {
+        "name": "Labels",
+        "short": "Labels",
+        "hint": "Show part labels (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Time",
+    "distance": "Distance",
+    "where": "Where"
+  },
+  "units": {
+    "ms": "{{value}} ms",
+    "aboutMs": "about {{value}} ms",
+    "clock": "{{now}} of {{total}} ms",
+    "kilometres": "{{value}} km",
+    "aboutKilometres": "about {{value}} km",
+    "up": "{{value}} km up",
+    "degrees": "{{value}}°",
+    "aboutDegrees": "about {{value}}°",
+    "aboutPercent": "about {{value}}%",
+    "trillionths": "{{value}} trillionths of a second",
+    "seconds": "{{value}} s",
+    "atLeast": "at least {{value}}",
+    "about": "about {{value}}",
+    "changes": "{{changed}} of {{total}}",
+    "mostlyNone": "none, most of the time",
+    "never": "none",
+    "pickRace": "choose a distance first",
+    "where": {
+      "dish": "in the dish",
+      "up": "on the way up",
+      "satellite": "in a satellite",
+      "laser": "between satellites",
+      "down": "on the way down",
+      "station": "in the ground station",
+      "cable": "in the glass fibre",
+      "server": "in the data centre",
+      "race": "in the race",
+      "launch": "leaving the stack",
+      "climb": "climbing",
+      "work": "at its working height",
+      "dodge": "moving aside",
+      "fall": "falling"
+    },
+    "age": {
+      "launch": "after about an hour",
+      "climb": "first two months",
+      "work": "every day",
+      "dodge": "now and then",
+      "fall": "after about 5 years"
+    },
+    "netCount": {
+      "one": "1",
+      "orbit": "about 80",
+      "shell": "about 4,400",
+      "all": "about 9,800"
+    },
+    "stageWhen": {
+      "launch": "about an hour after liftoff",
+      "climb": "in the first two months or so",
+      "work": "for about five years",
+      "dodge": "when a crash is likelier than about 3 in 10 million",
+      "fall": "in the last three to four months or so"
+    },
+    "stageFact": {
+      "launch": "up to 29 satellites drift apart, about 300 km up",
+      "climb": "an ion engine lifts it from 300 to 480 km",
+      "work": "the engine fires about once a day against the thin air",
+      "dodge": "all satellites together did this about 207,000 times in the six months to May 2026",
+      "fall": "it burns up almost completely"
+    }
+  },
+  "chapters": {
+    "dish": {
+      "aim": "How far the beam leans",
+      "left": "To the left",
+      "right": "To the right",
+      "delay": "Delay from one antenna to the next",
+      "width": "Width of the real beam",
+      "strength": "Signal strength, compared with straight up",
+      "scale": "The real dish has more than a thousand antennas. We draw at most 16, in a single row. Their waves are about three times too long here, and the beam is about three times too wide. Real waves also move about 20 billion times faster, and nobody could see them. With 1 or 4 antennas we made the waves brighter, because otherwise you would hardly notice them. The numbers under the slider are for the real dish, and we worked them out with the usual formulas for such antennas. When you press Play, the boat and the satellites are drawn thousands of times too big, so that you can find them."
+    },
+    "low": {
+      "height": "Height of the satellite",
+      "lower": "Lower",
+      "higher": "Higher",
+      "trip": "Time light needs, up and down once",
+      "across": "Width of the circle the satellite sees",
+      "fewest": "Satellites needed to see the whole Earth, in theory",
+      "scale": "The Earth and the height of the satellite are true to scale here, but the boat and the satellite itself are drawn thousands of times too big. The satellite that you move is not a real one. It is only there to try things out. A real one at 35,786 km would hang above the equator, not straight above your boat. We say that a satellite sees you when it is at least 25° above your horizon, which is a typical limit for this kind of internet."
+    },
+    "choice": {
+      "time": "Time that has passed",
+      "now": "Now",
+      "later": "Four minutes later",
+      "distance": "Distance to your satellite",
+      "elevation": "Angle above the horizon",
+      "changes": "Times the satellite changed",
+      "trip": "Whole trip, there and back",
+      "scale": "We do not know which satellites the real network would choose, so we made our own rule: every 15 seconds it chooses again, and it prefers satellites high in the sky. We also worked out ourselves where they fly, so the real satellites are somewhere else today. The turning of the Earth is left out in this chapter. The path of your message is only one of many. With a worse one, the trip can take 100 ms or more."
+    },
+    "laser": {
+      "reach": "Longest distance without lasers",
+      "reachValue": "about 1,700 km",
+      "speed": "Light in space, compared with glass",
+      "speedValue": "almost one and a half times as fast",
+      "space": "Light through space",
+      "glass": "Light through glass",
+      "scale": "For about 24 ms your message is just waiting. Where exactly is not published, so how we share this time out along the way is our own estimate. Radio waves and laser light cannot really be seen from the side, so we made them visible. The cable in the race is perfectly straight, which no real cable is. We also chose how many satellites take part in the race."
+    },
+    "net": {
+      "latitude": "Your latitude",
+      "equator": "Equator",
+      "pole": "Towards the pole",
+      "count": "Satellites shown here, as of December 2026",
+      "inView": "Satellites in view of your dish, on average",
+      "scale": "Here all satellites fly 480 km up, while in reality the groups fly at different heights, between about 460 and 490 km. How many orbits each group has is not published, so we chose the number ourselves. We also chose which satellites the thin lines connect. The dots are far too big. Everything runs 60 times faster than in reality, and so does the turning of the Earth. We show that in a different way, though: the Earth stands still in the picture, and the orbits slowly slide to the west instead."
+    },
+    "life": {
+      "when": "When",
+      "fact": "What happens",
+      "scale": "The heights are true to scale, but the satellites are drawn thousands of times too big. We squeezed more than five years into 42 seconds and chose ourselves how long each part takes. The piece of rocket is our own invention, and so is how far the satellite moves aside for it."
+    }
+  },
+  "parts": {
+    "message": "your message",
+    "boat": "your boat",
+    "london": "London",
+    "station": "ground station",
+    "newYork": "New York",
+    "firstSatellite": "first satellite",
+    "lastSatellite": "last satellite",
+    "laser": "laser light",
+    "cable": "glass fibre",
+    "radio": "radio beam",
+    "ladderSatellite": "test satellite",
+    "area": "area it can see",
+    "lowOrbit": "480 km up",
+    "reader": "you",
+    "net": "satellites",
+    "antennas": "small antennas",
+    "waves": "radio waves",
+    "dish": "dish",
+    "stack": "stack of satellites",
+    "engine": "ion engine",
+    "wings": "solar wings",
+    "debris": "piece of an old rocket",
+    "glow": "satellite burning up"
+  },
+  "sections": {
+    "dish": {
+      "title": "How the dish picks up a satellite signal",
+      "p1": "You are on a sailing boat in the middle of the North Atlantic, about 2,400 km from Ireland. You type a message and press send. It goes to a data centre in London, a big building full of computers, and the answer comes back to you. All of this takes about 50 milliseconds (ms), or 50 thousandths of a second. Even your quickest blink takes twice as long, so we play the trip 400 times slower. Press Play to follow your message, or take a look around the deck first.",
+      "p2": "The <strong>dish</strong> in front of you is as flat as a tray. It measures 59 by 38 cm, weighs 2.9 kg and has no motors, so it cannot turn. Yet high above it a satellite is racing across the sky, and your message has to go exactly there. So how does the dish aim?",
+      "p3": "Inside are more than a thousand <strong>small antennas</strong>, and they all send the same radio wave. Radio waves have crests and troughs, just like waves on water, and above the dish the waves of all the antennas overlap. Where two crests meet, the signal gets stronger. Where a crest meets a trough, they cancel each other out. In the end the signal is strong in only one direction, and that is the <strong>beam</strong>. If all the antennas send at the same moment, it points straight up. If the ones on the right send a tiny bit later, it leans to the right. Drag the slider and see for yourself.",
+      "p4": "The delay is tiny. To lean the beam by 34°, each antenna waits about 24 trillionths of a second longer than the one before it. And why so many antennas? Press 1 antenna, and the waves spread out in all directions. Then press 4 antennas and 16 antennas, and you can watch a beam take shape. The more antennas there are side by side, the narrower it gets. The beam of the real dish is only about 2 to 3 degrees wide.",
+      "p5": "Now drag the slider all the way to one side. The beam gets wider and weaker, which is why the dish never leans it by more than 55°. The satellite it aims at is only 480 km up, while older internet satellites fly about 75 times higher. So why does Starlink stay so low?"
+    },
+    "low": {
+      "title": "Why Starlink flies low",
+      "p1": "Now you see your boat from the side, with a satellite 480 km straight above it. Most Starlink satellites fly at about this height. That sounds far away, but the south coast of Ireland is even further from London. If the Earth were a globe 30 cm across, the satellite would fly only about a centimetre above it.",
+      "p2": "Older internet satellites fly much higher, at 35,786 km, and for a good reason. Up there, a satellite goes round the Earth in exactly the time that the Earth takes to turn once. Seen from the ground, it seems to hang at one point in the sky, so you have to aim your dish only once. That sounds very practical. Press 35,786 km, or drag the slider slowly to the right, and watch the small pulses of light.",
+      "p3": "Your message travels up as a radio wave, and radio waves are as fast as light: 300,000 km in a second. Nothing is faster. Going up to 480 km and back down takes 3.2 ms, but going up to 35,786 km and back down takes 239 ms. And the signal has to do this twice, first with your message and then with the answer. That is nearly half a second for the journey alone, and with everything else on top you wait more than half a second for an answer.",
+      "p4": "So is lower always better? Not quite, because a low satellite does not see much. From 480 km it sees a circle about 1,700 km across, which is only 0.4% of the Earth. To see all of it, you would need at least about 230 satellites in theory. From 35,786 km, five would be enough in theory. But they all hang above the equator, so in practice they do not reach the poles.",
+      "p5": "There is another catch: a low satellite cannot stay above one place. It flies at about 27,000 km/h and goes round the whole Earth in about an hour and a half, so the one above your boat will soon drop below the horizon. How do you stay connected?"
+    },
+    "choice": {
+      "title": "Staying connected",
+      "p1": "At about 27,000 km/h, will the satellite be gone before your answer is back? No, because in 50 ms it moves only about 400 metres. For your message, the satellites are almost standing still. But you want to stay connected for much longer than 50 ms, and that is long enough for them to disappear.",
+      "p2": "There are always several dozen satellites above your boat, and all of them are moving. The beam shows you which one your dish is using right now. Drag the slider to see what happens in four minutes. No satellite stays with you for long: after at most about 4 minutes it is too low in the sky, and most are gone even sooner.",
+      "p3": "So the network has to keep choosing. Every 15 seconds it decides which satellite works with which dish, everywhere on Earth at the same moment. That does not always mean a new satellite, because the network can also stay with the same one. It prefers satellites that are high in the sky.",
+      "p4": "What makes those better? Watch the distance. A satellite straight above you is 480 km away, but one that is low in the sky is about 1,000 km away, so the signal has to travel twice as far. When the network chooses a different satellite, the beam jumps to it, while the dish on your deck does not move at all.",
+      "p5": "Your message has now reached a satellite. But it has to get to London, and the way there leads through a <strong>ground station</strong> on the coast of Ireland. That is a group of large antennas with a cable to the ordinary internet. Your satellite is too far away to see this station. So where does it send your message?"
+    },
+    "laser": {
+      "title": "Across the ocean by laser",
+      "p1": "A satellite can send your message straight down to a ground station, but only if it can see your boat and the station at the same time. For that, the two may be at most about 1,700 km apart. The station in Ireland is about 2,400 km away from your boat, so one satellite is not enough.",
+      "p2": "So the first satellite passes your message on to a second one, and the second one to a third. They do this with <strong>laser light</strong>, a single, very thin ray of light. The third satellite can see Ireland and sends the message down to the ground station in County Cork. From there it goes to London through <strong>glass fibre</strong>, a cable with thin threads of glass that carry light. Not every message needs lasers, though. Set the route to Near Ireland: there one satellite is enough, and the whole trip takes about 36 ms.",
+      "p3": "The cables on the sea floor carry light too, but glass slows it down. In space, light is almost one and a half times as fast. So which one arrives first, the light in space or the light in the cable? Choose a distance and let them race.",
+      "p4": "From Ireland to London, the cable wins. The light in space first has to go 480 km up and later come down again, and over a short distance that takes too long. From your boat to Ireland, about 2,400 km, it is a draw. From New York to London, the light in space arrives about 4 ms earlier.",
+      "p5": "So is Starlink faster than a cable? No, because only light took part in this race. Your message and its answer need about 50 ms, but they are really travelling for only about 26 ms. For the other 24 or so, they are waiting for their turn or being processed. So a good cable at home is still faster. But there is no cable to your boat, and there is a satellite above it. How many satellites does it take so that there is always one?"
+    },
+    "net": {
+      "title": "Why so many satellites",
+      "p1": "This is the whole Earth, and every dot around it is a satellite. Time runs 60 times faster here. While a satellite is inside the circle, your dish can reach it. Press One satellite. In reality it needs at most about four minutes to cross the circle, and after that you have no connection. Now press One orbit. An <strong>orbit</strong> is the path of a satellite round the Earth, and about 80 satellites follow each other on this one. As long as it leads over you, the next satellite is always on its way. But the Earth keeps turning below it, so the orbit slowly slides away from you, and most of the time you still have no connection.",
+      "p2": "So it takes many orbits. Press One group: these are about 4,400 satellites, and all their orbits are tilted by 53° against the equator. Then press All of them. In December 2026, about 9,800 satellites were at work. About 11,000 were in orbit, but most of the others were still on their way up or already on their way down. And where do you live? Your <strong>latitude</strong> says how far you are from the equator: 0° is the equator, 90° is a pole. Set the slider to your own.",
+      "p3": "Did you notice how the number of satellites in view changed? The tilt of the orbits is the reason. On an orbit that is tilted by 53°, a satellite gets as far as 53° north and 53° south, and no further. It spends the most time near these two limits, so that is where the satellites fly closest together. Now take all the groups together. A dish sees the most satellites at about 40° to 47°. At the equator it sees about half as many, and near 60° it sees the fewest. Closer to the poles the number goes up a little again, because some orbits lead almost over the poles.",
+      "p4": "But if about 230 satellites are enough in theory, why thousands? First, a satellite cannot stop above a big city. It has to keep flying, and most of the time it is somewhere else. Second, all the people below a satellite share its connection, and the more of them use it at the same time, the less there is for each. So the more satellites there are, the better for everybody.",
+      "p5": "Every one of these satellites had to get up there first, and none of them will stay forever. How do they get there, and what happens to them in the end?"
+    },
+    "life": {
+      "title": "From launch to burn-up",
+      "p1": "One Falcon 9 rocket carries up to 29 satellites at a time. They lie flat on top of each other in a tall stack. About 300 km up, the rods that hold the stack let go, and the satellites slowly drift apart. Use the buttons to see what comes next.",
+      "p2": "Each satellite unfolds its <strong>solar wings</strong>, large panels that turn sunlight into electricity. From tip to tip it is now about 30 m wide. Then it climbs with its <strong>ion engine</strong>. This engine runs on electricity: it throws out a gas called argon, and that pushes the satellite forward. The push is tiny, only as strong as the weight of about 17 grams in your hand, so the climb to 480 km takes about two months.",
+      "p3": "Even 480 km up there is still a trace of air. It slows the satellite down, and the satellite slowly sinks. To stay up, it turns its engine on about once a day. Otherwise it would fall within a few months. That has a good side: a broken satellite is soon out of the way. At 550 km, where many of them flew until 2026, it would take years.",
+      "p4": "Many other things fly up there too, from other satellites to pieces of old rockets. When the risk of a crash is higher than about 3 in 10 million, the satellite moves aside by itself. From December 2025 to May 2026, Starlink satellites had to do this about 207,000 times.",
+      "p5": "After about five years the work is done. The satellite uses its engine to fly lower and lower, heads for the open ocean and burns up almost completely, high up in the air. But two worries remain. Fine metal dust stays behind, and researchers are only beginning to find out what it does up there. Satellites also reflect sunlight, which spoils the pictures that astronomers take. Most of today’s satellites are fainter than the first ones, but almost all are still brighter than astronomers ask for.",
+      "p6": "And your answer? It has been back on the boat for a long time. The next time you open a page far out at sea, or in a village without a cable, think of those 50 ms: a dish that aims without moving, three satellites linked by lasers, a station on the coast, and a lot of waiting."
+    }
+  }
+}

@@ -1,0 +1,81 @@
+:root {
+  --starlink-radio: #c99a4b;
+  --starlink-laser: #9fe4ff;
+  --starlink-answer: #62f0b0;
+}
+
+:root[data-theme='light'] {
+  --starlink-radio: #7d5a12;
+  --starlink-laser: #1b6a8e;
+  --starlink-answer: #14704c;
+}
+
+.chapter .readouts :is(dt, dd) {
+  hyphenate-limit-chars: 14;
+  text-wrap: balance;
+}
+
+.chapter .chip-row + p {
+  margin-top: 18px;
+}
+
+.chapter .aside {
+  margin: 0 0 16px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.chip[data-action='antennas'] {
+  --tone: var(--starlink-radio);
+}
+
+.chip[data-action='race'] {
+  --tone: var(--starlink-laser);
+}
+
+.chip[data-action='stage'] {
+  --tone: var(--starlink-answer);
+}
+
+.speed-field .field-value-note {
+  display: none;
+}
+
+@container (min-width: 621px) {
+  .gauge {
+    --strip-clearance: calc(var(--stage-button-size) + var(--stage-overlay-gap));
+
+    top: var(--stage-button-top);
+    right: calc(var(--stage-inset) + var(--strip-clearance));
+    max-width: calc(100% - 2 * var(--stage-inset) - var(--strip-clearance));
+    padding: 6px 14px 7px;
+    line-height: 1.35;
+  }
+
+  .gauge .readouts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+
+  .gauge .readout-value {
+    display: block;
+    min-width: var(--value-width);
+  }
+
+  .gauge [data-readout='clock'] {
+    --value-width: 14ch;
+  }
+
+  .gauge [data-readout='distance'] {
+    --value-width: 9ch;
+  }
+
+  .gauge [data-readout='where'] {
+    --value-width: 21ch;
+  }
+
+  .gauge .meter {
+    flex: 0 0 48px;
+  }
+}

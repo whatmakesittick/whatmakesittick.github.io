@@ -34,6 +34,15 @@ export function phaseAt(
   return phases.find((candidate) => phase >= candidate.start && phase < candidate.end) ?? phases[0];
 }
 
+export function jumpablePhases(timeline: Pick<Timeline, 'phases'>): () => readonly Phase[] {
+  let latest: readonly Phase[] = timeline.phases;
+  return () => {
+    const { phases } = timeline;
+    if (phases.every((phase) => phase.jumpLabelKey !== '')) latest = phases;
+    return latest;
+  };
+}
+
 export function scrubberMax(timeline: Pick<Timeline, 'cycle' | 'step' | 'loop'>): number {
   return isLooping(timeline) ? timeline.cycle - timeline.step : timeline.cycle;
 }

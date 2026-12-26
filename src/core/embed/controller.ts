@@ -3,6 +3,7 @@ import type { Explainer, ExplainerStore, Playback } from '../explainer';
 import { currentLanguage, t } from '../i18n';
 import { clamp } from '../math';
 import { createKeyHandler } from '../ui/keyboard';
+import { phaseAt } from '../ui/phases';
 import type {
   EmbedChapterOutline,
   EmbedController,
@@ -64,12 +65,6 @@ export function describeExplainer<S extends Playback>(
   };
 }
 
-function phaseIndexAt(info: EmbedInfo, phase: number): number {
-  const index = info.phases.findIndex((entry) => phase >= entry.start && phase < entry.end);
-  if (index >= 0) return index;
-  return phase >= (info.phases.at(-1)?.end ?? 0) ? info.phases.length - 1 : 0;
-}
-
 export interface ControllerTranslation {
   apply(language: string): Promise<unknown>;
   describe(): EmbedInfo;
@@ -93,7 +88,7 @@ export function createController<S extends Playback>(
   const snapshot = (): EmbedState => {
     const source = store.getState();
     if (cached?.source === source) return cached.state;
-    const phase = info.phases[phaseIndexAt(info, source.phase)];
+    const phase = phaseAt(explainer.timeline, source.phase);
     const selected: Record<string, string> = {};
     for (const choice of explainer.dock.choices) selected[choice.id] = choice.select(source);
     const state: EmbedState = {
@@ -101,8 +96,8 @@ export function createController<S extends Playback>(
       playing: source.playing,
       phase: source.phase,
       progress: info.cycle > 0 ? clamp(source.phase / info.cycle, 0, 1) : 0,
-      phaseId: phase?.id ?? '',
-      phaseLabel: phase?.label ?? '',
+      phaseId: phase.id,
+      phaseLabel: phase.labelKey === '' ? '' : t(phase.labelKey),
       speed: source.speed,
       view: { ...source.view },
       choices: selected,
