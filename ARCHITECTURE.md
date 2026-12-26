@@ -669,7 +669,8 @@ build and the runtime. A page is rendered in two steps:
    checks every listed link each Saturday with lychee and reports the dead ones in one issue,
    "Broken source links"; on a pull request that changes the workflow or `.lycheeignore` it fails
    the check instead. A 403, 406, 429 or 503 counts as alive, since many publishers block
-   scripts, a timeout alone does not open the issue, and `.lycheeignore` lists the hosts that
+   scripts, and a timeout alone does not open the issue. The links that failed are checked again
+   ten minutes later and only that second result counts. `.lycheeignore` lists the hosts that
    refuse the connection from GitHub's servers.
    That check shows only that a server answers. `node e2e/tools/sources.ts <out dir> [slug]...`
    opens each link in Chromium as a reader would, saves a screenshot of the page, and names the
