@@ -271,7 +271,7 @@
   },
   "sections": {
     "dish": {
-      "title": "Una antena que apunta sin moverse",
+      "title": "Cómo capta la antena la señal del satélite",
       "p1": "Vas en un velero en medio del Atlántico Norte, a unos 2400 km de Irlanda. Escribes un mensaje, pulsas «Enviar» y sale rumbo a un centro de datos de Londres, un gran edificio lleno de ordenadores. De allí te llega la respuesta, y en total han pasado unos 50 milisegundos (ms), o sea, 50 milésimas de segundo. Hasta el más rápido de tus parpadeos dura el doble, así que aquí mostramos el viaje 400 veces más lento. Pulsa «Reproducir» para seguir tu mensaje o, si lo prefieres, echa antes un vistazo a la cubierta.",
       "p2": "La <strong>antena</strong> que tienes delante es plana como una bandeja. Mide 59 por 38 cm, pesa 2,9 kg y no lleva motores, así que no puede girar. Sin embargo, muy por encima de ti un satélite cruza el cielo a toda velocidad, y tu mensaje tiene que salir justo hacia él. ¿Cómo se las arregla la antena para apuntar?",
       "p3": "En su interior hay más de mil <strong>miniantenas</strong>, y todas emiten la misma onda de radio. Las ondas de radio tienen crestas y valles, igual que las olas, y encima de la antena se superponen las de todas las miniantenas. Donde coinciden dos crestas, la señal se refuerza, y donde una cresta coincide con un valle, las dos ondas se anulan. Al final solo queda una dirección en la que la señal es fuerte: ese es el <strong>haz</strong>. Si todas las miniantenas emiten a la vez, el haz sale recto hacia arriba. Si las de la derecha emiten un poquito más tarde, se inclina hacia la derecha. Mueve el control deslizante y compruébalo.",

@@ -271,7 +271,7 @@
   },
   "sections": {
     "dish": {
-      "title": "Como a antena mira sem se mexer",
+      "title": "Como a antena capta o sinal do satélite",
       "p1": "Você está num veleiro no meio do Atlântico Norte, a cerca de 2.400 km da Irlanda. Escreve uma mensagem e aperta “Enviar”. Ela vai para um data center em Londres, um prédio grande cheio de computadores, e de lá a resposta volta até você. Tudo isso leva cerca de 50 milissegundos (ms), ou seja, 50 milésimos de segundo. Como até a piscada mais rápida dura o dobro disso, aqui mostramos a viagem 400 vezes mais devagar. Aperte “Reproduzir” para acompanhar a mensagem ou, antes, dê uma olhada no convés.",
       "p2": "A <strong>antena</strong> à sua frente é plana como uma bandeja. Mede 59 por 38 cm, pesa 2,9 kg e não tem motor, por isso não consegue girar. Só que, lá no alto, um satélite cruza o céu em disparada, e é exatamente para ele que a sua mensagem precisa ir. Como, então, a antena mira?",
       "p3": "Dentro dela há mais de mil <strong>anteninhas</strong>, e todas emitem a mesma onda de rádio. Assim como as ondas do mar, as de rádio têm cristas e vales, e acima da antena as ondas de todas as anteninhas se sobrepõem. Onde duas cristas se encontram, o sinal ganha força. Onde uma crista encontra um vale, os dois se anulam. No fim, o sinal só é forte numa direção, e é isso que se chama de <strong>feixe</strong>. Se todas as anteninhas emitem ao mesmo tempo, ele aponta direto para cima. Se as da direita emitem um tiquinho depois, ele se inclina para a direita. Arraste o controle e veja você mesmo.",

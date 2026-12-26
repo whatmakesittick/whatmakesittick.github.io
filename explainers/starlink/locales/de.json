@@ -271,7 +271,7 @@
   },
   "sections": {
     "dish": {
-      "title": "Wie die Schüssel ohne Motor zielt",
+      "title": "Wie die Schüssel das Satellitensignal empfängt",
       "p1": "Sie sind auf einem Segelboot mitten im Nordatlantik, rund 2.400 km von Irland entfernt. Sie tippen eine Nachricht und drücken auf „Senden“, und schon geht sie nach London in ein Rechenzentrum, ein großes Gebäude voller Computer. Von dort kommt die Antwort zu Ihnen zurück. Das alles dauert etwa 50 Millisekunden (ms), also 50 Tausendstelsekunden. Selbst das schnellste Blinzeln dauert doppelt so lange, deshalb zeigen wir die Reise 400-mal langsamer. Drücken Sie auf „Abspielen“ und reisen Sie Ihrer Nachricht hinterher, oder sehen Sie sich erst einmal an Deck um.",
       "p2": "Die <strong>Schüssel</strong> vor Ihnen ist flach wie ein Tablett, misst 59 mal 38 cm und wiegt 2,9 kg. Motoren hat sie keine, sie kann sich also nicht drehen. Hoch oben aber rast ein Satellit über den Himmel, und genau dorthin muss Ihre Nachricht. Wie kann die Schüssel da überhaupt zielen?",
       "p3": "In ihr stecken mehr als tausend <strong>kleine Antennen</strong>, und alle senden die gleiche Funkwelle aus. Funkwellen haben Berge und Täler, genau wie Wellen auf dem Wasser, und über der Schüssel überlagern sich die Wellen aller Antennen. Wo zwei Wellenberge zusammentreffen, wird das Signal stärker. Wo ein Wellenberg auf ein Wellental trifft, löschen sich die beiden gegenseitig aus. Am Ende ist das Signal nur in einer einzigen Richtung stark, und das ist der <strong>Strahl</strong>. Senden alle Antennen im selben Moment, zeigt er senkrecht nach oben. Senden die Antennen rechts einen winzigen Augenblick später, neigt er sich nach rechts. Ziehen Sie am Regler, dann sehen Sie es selbst.",

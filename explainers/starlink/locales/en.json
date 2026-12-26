@@ -271,7 +271,7 @@
   },
   "sections": {
     "dish": {
-      "title": "Aiming without moving",
+      "title": "How the dish picks up a satellite signal",
       "p1": "You are on a sailing boat in the middle of the North Atlantic, about 2,400 km from Ireland. You type a message and press send. It goes to a data centre in London, a big building full of computers, and the answer comes back to you. All of this takes about 50 milliseconds (ms), or 50 thousandths of a second. Even your quickest blink takes twice as long, so we play the trip 400 times slower. Press Play to follow your message, or take a look around the deck first.",
       "p2": "The <strong>dish</strong> in front of you is as flat as a tray. It measures 59 by 38 cm, weighs 2.9 kg and has no motors, so it cannot turn. Yet high above it a satellite is racing across the sky, and your message has to go exactly there. So how does the dish aim?",
       "p3": "Inside are more than a thousand <strong>small antennas</strong>, and they all send the same radio wave. Radio waves have crests and troughs, just like waves on water, and above the dish the waves of all the antennas overlap. Where two crests meet, the signal gets stronger. Where a crest meets a trough, they cancel each other out. In the end the signal is strong in only one direction, and that is the <strong>beam</strong>. If all the antennas send at the same moment, it points straight up. If the ones on the right send a tiny bit later, it leans to the right. Drag the slider and see for yourself.",
