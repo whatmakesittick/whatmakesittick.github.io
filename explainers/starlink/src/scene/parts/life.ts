@@ -42,6 +42,7 @@ const TRAIL_TONES = { climb: new Color('#8d95ff'), fall: new Color('#ff8a3c') } 
 const TRAIL_FROM = { climb: 0.2, fall: 0.34 } as const;
 const HEAT = { px: 26, size: 1.15, tumble: 2.6 } as const;
 const SCRAP = { size: 0.15, from: -2, to: 2, aside: -0.1, turns: 5.2 } as const;
+const ENGINE_LABEL_ALONG = 0.16;
 const TUMBLE_AXIS = new Vector3(0.4, 0.3, 0.86).normalize();
 const SCRAP_AXIS = new Vector3(0.3, 0.35, 0.89).normalize();
 const SCRAP_LIES = new Quaternion().setFromEuler(new Euler(0.35, -2.2, 1.05, 'ZXY'));
@@ -150,7 +151,11 @@ export class Life {
     this.debris.add(finishMesh(context, scrapGeometry(), 'debris', FINISHES.debris));
     this.group.add(this.launch.group, this.trail.mesh, this.debris);
     anchors.set('wings', anchorAt(this.body, ...WING_LABEL));
-    anchors.set('engine', anchorAt(this.craft, ...this.nozzle.toArray()));
+    const inThePlume = vector(PLUME_WAY)
+      .normalize()
+      .multiplyScalar(ENGINE_LABEL_ALONG)
+      .add(this.nozzle);
+    anchors.set('engine', anchorAt(this.craft, ...inThePlume.toArray()));
     anchors.set('debris', anchorAt(this.debris, 0, 0, 0));
     anchors.set('glow', anchorAt(this.emberHome, 0, 0, 0));
   }
