@@ -164,6 +164,14 @@ describe('starlink assembly', () => {
     expect(shownParts(parts)).toEqual(['boat']);
   });
 
+  it('marks the places only where a trip or a race needs them', () => {
+    build(stateOn('ocean'), true);
+    const places: readonly PartId[] = ['station', 'london', 'newYork'];
+    expect(shownParts(places)).toEqual(places);
+    assembly.setState(stateOn('ocean', { view: 'globe' }));
+    expect(shownParts(places)).toEqual([]);
+  });
+
   it('leaves the deck over a moment and then rests', () => {
     build(stateOn('ocean', { view: 'deck' }));
     expect(assembly.update(FRAME_S, DISTANCE)).toBe(true);

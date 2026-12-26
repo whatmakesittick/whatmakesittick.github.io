@@ -49,7 +49,7 @@ export function buildLandmarks(context: PartContext, presence: IUniform<number>)
     beacon.mesh.position.y = BEACON_LIFT;
     const anchor = anchorAt(stand, 0, 0, 0);
     context.anchors.set(id, anchor);
-    return { id, beacon, anchor };
+    return { id, stand, beacon, anchor };
   });
   return {
     group,
@@ -57,6 +57,9 @@ export function buildLandmarks(context: PartContext, presence: IUniform<number>)
       const height = STATION_HEIGHT[route];
       station.scale.setScalar(Math.max(height * smoothstep(level), 1e-5));
       station.visible = level > 0;
+      stands.forEach(({ stand }) => {
+        stand.visible = level > 0;
+      });
       stands
         .filter(({ id }) => id === 'station')
         .forEach(({ beacon, anchor }) => {

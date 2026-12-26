@@ -144,6 +144,7 @@ export class Trip {
     this.drawFibre(state);
     this.drawMessage(state);
     this.marks.last.visible = nodes.includes('last');
+    this.drawRipple();
   }
 
   advance(deltaSeconds: number): boolean {
