@@ -1,6 +1,6 @@
 ---
 name: explainer-video
-description: Make a narrated video from an explainer, a vertical Short (YouTube Shorts, Reels) or a landscape video with chapters - a hook and script from the explainer's own copy, a storyboard, an AI voice, a draft, a frame check, the final render and its other languages.
+description: Make a narrated video from an explainer, a vertical Short (YouTube Shorts, Reels) or a landscape video with chapters - a hook and script from the explainer's own copy, a storyboard, an AI voice, a draft, a frame check, the final render, music and its other languages.
 ---
 
 # Explainer video
@@ -34,8 +34,9 @@ A take is made once per line and voice and then reused. A changed line or voice 
 6. **Draft.** Render with `--draft` and go through the draft checks. Repeat until they pass.
 7. **Voice.** Set the real `voice` and render the draft again. Then time the picture to the words: the word times are in `voice/*.json`, the shot times in the `.srt`. Set each shot's `phase` so its event lands on its word, and render again.
 8. **Final.** Render without `--draft`. Cut off the lead shot (`ffmpeg -ss 1 -i in.mp4 -c:v libx264 -crf 15 -pix_fmt yuv420p -c:a aac -movflags +faststart out.mp4`) and shift the `.srt` by the same second. Go through the final checks and give the user the video file. Keep the storyboard and `voice/` with it, the paid takes are in there. You cannot hear the voice: the user judges it, and the pronunciation in other languages.
-9. **Languages.** After the user approves the English, copy the storyboard to `<format>.<lang>.json` and change `language`, the voice, every `say` and every `title`. The page follows the language, so the part labels and the chip are translated already. Each language is its own upload, since the voice, the labels and a Short's captions are part of the video.
-10. **Upload text.** For each language give a title that carries the hook, a two-line description and the link to the explainer page in that language. For a landscape video add the chapter list to the description and upload the `.srt` as subtitles.
+9. **Music.** If the user wants it, add it after they approve the final, since the track follows its cuts. See "Music".
+10. **Languages.** After the user approves the English, copy the storyboard to `<format>.<lang>.json` and change `language`, the voice, every `say` and every `title`. The page follows the language, so the part labels and the chip are translated already. Each language is its own upload, since the voice, the labels and a Short's captions are part of the video. Reuse the music track: set `seconds` to the English length of each shot, so the cuts stay in place.
+11. **Upload text.** For each language give a title that carries the hook, a two-line description and the link to the explainer page in that language. For a landscape video add the chapter list to the description and upload the `.srt` as subtitles. With a music track, add the line `Music: Eleven Music`.
 
 ## Hook
 
@@ -125,6 +126,38 @@ PATH="../planning/piper/bin:$PATH" QA_PORT=<port> node e2e/tools/video.ts ...
 `download_voices` without a name lists the voices; there is one for every site language. Each has its own licence, so read its `MODEL_CARD` on huggingface.co/rhasspy/piper-voices before a video with it is published.
 
 Voices used so far on `eleven_v3`: George `JBFqnCBsd6RMkjVDRZzb`, Alice `Xb7hH8MSUJpSbSDYk0k2`. Set `languageCode` for every language but English. If the network goes through a proxy, start the render with `NODE_USE_ENV_PROXY=1`, or the request goes around it.
+
+## Music
+
+Make one track, mix it in and give the user the video. Make another only when they ask for it after listening, and change only what they name. ElevenLabs charges about 400 credits a minute.
+
+**Plan.** Copy `templates/music.json` to `music/plan.json` next to the storyboard. Write one chunk per part of the story, 3 seconds or longer, starting on a cut. The mix cuts off the extra seconds at both ends.
+
+- Choose instruments a phone can play, such as plucked strings, marimba or violins. It can't play deep bass.
+- Put a big hit at the end of a chunk.
+- For a quiet part ask for fewer instruments, not for silence.
+
+**Request.**
+
+```
+curl -sS --fail-with-body -o music/track.mp3 -H "xi-api-key: $ELEVENLABS_API_KEY" -H "Content-Type: application/json" -d @music/plan.json https://api.elevenlabs.io/v1/music
+```
+
+**Check.** You cannot hear the track. This prints its loudness, then its loudness above 250 Hz, which is what a phone plays, and draws that part as a wave:
+
+```
+ffmpeg -y -hide_banner -nostats -i music/track.mp3 -filter_complex "ebur128=framelog=quiet,highpass=f=250,ebur128=framelog=quiet,aformat=channel_layouts=mono,showwavespic=s=1200x200:scale=sqrt" music/wave.png 2>&1 | grep "I:"
+```
+
+The second number is at most 3 below the first, and the wave rises, drops and hits where the plan says. Where it is almost flat, nobody hears the music. Repair what you can in the mix and tell the user about the rest.
+
+**Mix.** `<voice>` is -14.2 minus the loudness of the video (`ffmpeg -i in.mp4 -af ebur128 -f null -`), `<music>` is -18.2 minus the loudness of the track. `<start>` is about 2.5: set it so that the main hit lands on its cut. `<fade>` is the length of the video minus 0.3.
+
+```
+ffmpeg -i in.mp4 -i music/track.mp3 -filter_complex "[0:a]volume=<voice>dB,aformat=channel_layouts=stereo,asplit[voice][key];[1:a]atrim=start=<start>,asetpts=PTS-STARTPTS,volume=<music>dB,afade=t=out:st=<fade>:d=0.3[music];[music][key]sidechaincompress=threshold=0.03:ratio=1.6:attack=20:release=400[bed];[voice][bed]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.8:level=0[mix]" -map 0:v -map "[mix]" -c:v copy -c:a aac -b:a 192k -movflags +faststart out.mp4
+```
+
+To raise a quiet part, add `volume=6dB:enable='between(t,28,36)'` before `afade`. The result measures about -14 LUFS.
 
 ## Checks
 

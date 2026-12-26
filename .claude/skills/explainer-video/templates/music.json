@@ -1,0 +1,32 @@
+{
+  "model_id": "music_v2_5",
+  "composition_plan": {
+    "chunks": [
+      {
+        "text": "[<the opening in a few words>]\n{instrumental, no vocals}",
+        "duration_ms": "<length of this part, plus 2000>",
+        "positive_styles": [
+          "<genre>",
+          "<mood>",
+          "<two or three instruments and what they play>",
+          "<tempo> BPM",
+          "<key>",
+          "starts immediately at full strength"
+        ],
+        "negative_styles": ["vocals", "only sub bass", "busy lead melody", "fade in"]
+      },
+      {
+        "text": "[<this part in a few words>]\n{instrumental, no vocals}",
+        "duration_ms": "<length of this part>",
+        "positive_styles": ["<what keeps playing>", "<what changes>", "<mood of this part>"],
+        "negative_styles": ["vocals", "only sub bass", "silence"]
+      },
+      {
+        "text": "[<the ending in a few words>]\n{instrumental, no vocals}",
+        "duration_ms": "<length of this part, plus 6000>",
+        "positive_styles": ["<how the opening returns>", "full arrangement until the last bar"],
+        "negative_styles": ["vocals", "only sub bass", "fade out"]
+      }
+    ]
+  }
+}
