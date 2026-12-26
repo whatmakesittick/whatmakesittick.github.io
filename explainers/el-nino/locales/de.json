@@ -3,13 +3,13 @@
     "title": "Wie El Niño den Pazifik ins Kippen bringt",
     "eyebrow": "El Niño",
     "tagline": "Der Wind hält das warme Wasser des Pazifiks an seinem Platz. 1997 ließ er los. Schneiden Sie den Ozean auf, folgen Sie einer verborgenen Welle von West nach Ost und finden Sie heraus, warum das Wasser in der Tiefe das Ende Monate früher kannte als die Oberfläche.",
-    "description": "El Niño 1997/98 in 3D: Schneiden Sie den Pazifik auf und sehen Sie, wie der Wind ihn schräg hält, warum die Gewitter wandern und wo sich das Ende zeigt.",
-    "summary": "Der Wind lässt los, eine verborgene Welle quert den Pazifik, und die Gewitter ziehen aufs Meer. Folgen Sie dem El Niño von 1997/98 unter die Oberfläche, wo sich sein Ende zuerst zeigt.",
+    "description": "El Niño 1997/98 in 3D: Schneiden Sie den Pazifik auf. Sehen Sie, wie der Wind ihn schräg hält, warum Gewitter wandern und wo sich das Ende zuerst zeigt.",
+    "summary": "Der Wind lässt los, eine verborgene Welle durchquert den Pazifik, und die Gewitter ziehen aufs Meer hinaus. Folgen Sie dem El Niño von 1997/98 unter die Oberfläche, wo sich sein Ende zuerst zeigt.",
     "socialAlt": "Ein Block aus dem Pazifik, aufgeschnitten: oben eine leuchtende Schicht warmes Wasser, darunter tiefblaues kaltes Wasser und weit draußen hohe Gewitterwolken, daneben der Titel „Wie El Niño den Pazifik ins Kippen bringt“"
   },
   "stage": {
     "label": "Interaktives Modell des Pazifiks",
-    "gauge": "Pazifik im gezeigten Monat"
+    "gauge": "Der Pazifik in diesem Monat"
   },
   "timeline": {
     "label": "Zeitleiste der zwei Jahre",
@@ -119,7 +119,7 @@
   "readouts": {
     "month": "Monat",
     "surface": "Oberfläche, Mitte",
-    "layer": "Warmschicht, Osten"
+    "layer": "Warme Schicht, Osten"
   },
   "units": {
     "metres": "etwa {{value}} m",
@@ -154,16 +154,16 @@
       "wind": "Passatwind",
       "weaker": "Schwächer",
       "stronger": "Stärker",
-      "boundary": "Thermokline im Westen tiefer um",
-      "level": "Meer im Westen höher um",
-      "scale": "Wir haben dieses Bild gestreckt, sonst gäbe es nichts zu sehen. In den oberen 250 m sind die Höhen etwa 11.000-fach gestreckt, die Schräge der Meeresoberfläche noch einmal 80-mal stärker. Alles, was tiefer liegt, drängt sich im dunklen Streifen am Boden. Der Himmel hat einen eigenen Maßstab, und von links nach rechts haben wir den Ozean zusammengeschoben, damit er ins Bild passt. So ruhig wie beim Regler wird der echte Ozean nie. Der Wert für die warme Schicht gilt weit draußen auf dem Meer, wo sie normalerweise etwa 60 m dick ist."
+      "boundary": "So viel tiefer liegt die Thermokline im Westen",
+      "level": "So viel höher steht das Meer im Westen",
+      "scale": "Wir haben dieses Bild gestreckt, sonst gäbe es nichts zu sehen. In den oberen 250 m sind die Höhen etwa 11.000-fach gestreckt, die Schräge der Meeresoberfläche noch einmal 80-mal stärker. Alles, was tiefer liegt, ist in den dunklen Streifen am Boden gepresst. Der Himmel hat einen eigenen Maßstab, und von links nach rechts haben wir den Ozean zusammengeschoben, damit er ins Bild passt. So ruhig wie beim Regler wird der echte Ozean nie. Der Wert für die warme Schicht gilt weit draußen auf dem Meer, wo sie normalerweise etwa 60 m dick ist."
     },
     "cold": {
       "depth": "Warme Schicht, weit draußen",
       "below": "Vor der Küste, 50 m tief",
       "rise": "Am Äquator steigt Wasser normalerweise",
       "riseValue": "ein bis zwei Meter am Tag",
-      "catch": "Fang von Anchovetas, 1997 auf 1998",
+      "catch": "Anchoveta-Fang, 1997 auf 1998",
       "catchValue": "78 % weniger",
       "scale": "Die Fische sind viel zu groß gezeichnet, sonst wären sie gar nicht zu sehen. Wie viele Sie in welchem Jahr sehen, haben wir geschätzt, ebenso das ganze La-Niña-Jahr."
     },
@@ -175,7 +175,7 @@
       "crossingValue": "etwa zwei Monate",
       "bump": "Beule an der Oberfläche",
       "bumpValue": "15 bis 20 cm",
-      "scale": "Die Beule an der Oberfläche ist viel stärker überhöht als die Welle darunter, und die Schwimmer sind viel zu groß gezeichnet. Wann die Westwinde ausbrechen, haben wir selbst festgelegt."
+      "scale": "Die Beule an der Oberfläche ist viel stärker gestreckt als die Welle darunter, und die Schwimmer sind viel zu groß gezeichnet. Wann die Westwinde ausbrechen, haben wir selbst festgelegt."
     },
     "loop": {
       "wind": "Passatwind",
@@ -198,7 +198,7 @@
       "argoValue": "etwa 4.000, bis 2.000 m tief, alle 10 Tage oben",
       "satellite": "Satellit",
       "satelliteValue": "alle 10 Tage eine Karte des Meeresspiegels",
-      "scale": "Die Bojen, die Argo-Treibboje und der Satellit sind viel zu groß gezeichnet. Der Satellit fliegt viel zu tief, und er und die Treibboje sind viel langsamer, als es zum Kalender passt. Die ersten Argo-Treibbojen kamen erst nach diesem El Niño ins Meer, unsere ist also nur zu Gast. Die Temperaturen der Oberfläche sind gemessen. Die Dicke der warmen Schicht haben wir aus der gemessenen Wärme selbst berechnet, ohne die einzelnen Wellen. Wann die Wellen zurückkommen und wie groß sie sind, haben wir festgelegt."
+      "scale": "Die Bojen, die Argo-Treibboje und der Satellit sind viel zu groß gezeichnet. Der Satellit fliegt viel zu tief, und er und die Treibboje bewegen sich zu langsam für den Kalender. Die ersten Argo-Treibbojen kamen erst nach diesem El Niño ins Meer, unsere ist also nur zu Gast. Die Temperaturen der Oberfläche sind gemessen. Die Dicke der warmen Schicht haben wir aus der gemessenen Wärme selbst berechnet, ohne die einzelnen Wellen. Wann die Wellen zurückkommen und wie groß sie sind, haben wir festgelegt."
     },
     "graph": {
       "label": "Diagramm mit zwei Kurven über zwei Jahre. Die obere zeigt, wie weit die Oberfläche über oder unter normal liegt, die untere, wie tief die warme Schicht im Osten reicht. In den El-Niño-Jahren dreht die untere Kurve Monate vor der oberen.",
@@ -233,15 +233,15 @@
   "sections": {
     "tilt": {
       "title": "Der Wind hält den Ozean schräg",
-      "p1": "Das ist der Pazifik, am Äquator aufgeschnitten. Sie schauen nach Norden. Links liegt Indonesien, rechts Südamerika, und dazwischen sind rund 17.000 km Wasser. Alle zwei bis sieben Jahre wird das Meer in der Mitte und rechts ungewöhnlich warm, ungefähr ein Jahr lang. Dann ändert sich das Wetter in vielen Teilen der Welt. Das ist El Niño. Hier ist es Januar 1997, kurz bevor einer beginnt.",
+      "p1": "Das ist der Pazifik, am Äquator entlang aufgeschnitten. Sie schauen nach Norden. Links liegt Indonesien, rechts Südamerika, und dazwischen sind rund 17.000 km Wasser. Alle zwei bis sieben Jahre wird das Meer in der Mitte und rechts ungewöhnlich warm, ungefähr ein Jahr lang. Dann ändert sich das Wetter in vielen Teilen der Welt. Das ist El Niño. Hier ist es Januar 1997, kurz bevor einer beginnt.",
       "p2": "Sehen Sie sich die Schnittfläche an. Oben leuchtet eine Schicht <strong>warmes Wasser</strong>, darunter liegt <strong>kaltes Wasser</strong>. Die helle Linie dazwischen ist die <strong>Thermokline</strong>. Wir zeichnen sie dort ein, wo das Wasser 20 °C hat. Folgen Sie ihr von links nach rechts: Sie steigt an. Bei Indonesien liegt sie etwa 150 m tief, vor Südamerika meist nur etwa 30 bis 50 m.",
       "p3": "Wasser will eigentlich flach liegen. Irgendetwas muss es also schräg halten, und das ist der Wind. Die <strong>Passatwinde</strong>, kurz Passate, kommen aus dem Osten, hier also von rechts. Mit rund 20 km/h schieben sie das warme Wasser nach Westen, und dort staut es sich. Ändern Sie den Wind mit dem Regler.",
-      "p4": "Nehmen Sie den Wind ganz weg, und die Schräge verschwindet. Machen Sie ihn stärker, und links staut sich noch mehr warmes Wasser. Sie sehen den Ozean immer einige Monate später, wenn das Wasser Zeit hatte zu folgen. Sogar die Oberfläche ist schief: Bei Indonesien steht das Meer normalerweise etwa einen halben Meter höher als vor Peru.",
+      "p4": "Nehmen Sie den Wind ganz weg, und die Schräge verschwindet. Machen Sie ihn stärker, und links staut sich noch mehr warmes Wasser. Sie sehen den Ozean immer einige Monate später, wenn das Wasser Zeit hatte, dem Wind zu folgen. Sogar die Oberfläche ist schief: Bei Indonesien steht das Meer normalerweise etwa einen halben Meter höher als vor Peru.",
       "p5": "Drücken Sie jetzt auf „Echte Proportionen“. Der Pazifik ist rund 17.000 km breit, im Schnitt aber nur etwa 4 km tief. Gemessen an seiner Größe ist er dünner als ein Blatt Papier, und die warme Schicht ist nur ein Film obendrauf. Wen kümmert es da, wie dick dieser Film ist? Die Fische vor Peru."
     },
     "cold": {
       "title": "Das kalte Wasser darunter",
-      "p1": "Sie sind jetzt vor der Küste Perus, am rechten Ende des Modells. Peru liegt südlich des Äquators, deshalb macht der Ozean hier eine Stufe auf Sie zu. Es ist ein normales Jahr, und das kalte, blaue Wasser kommt nah an die Oberfläche.",
+      "p1": "Sie sind jetzt vor der Küste Perus, am rechten Ende des Modells. Peru liegt südlich des Äquators, deshalb kommt Ihnen der Ozean hier eine Stufe entgegen. Es ist ein normales Jahr, und das kalte, blaue Wasser kommt nah an die Oberfläche.",
       "p2": "Die Passatwinde schieben das Wasser an der Oberfläche weg, und von unten rückt kaltes nach. Fachleute nennen das <strong>Auftrieb</strong>, und die Pfeile zeigen ihn. Er ist sehr langsam: Am Äquator steigt das Wasser nur ein bis zwei Meter am Tag.",
       "p3": "Eine ganze Welt lebt davon. Das kalte Wasser bringt Nährstoffe mit, und die wirken wie Dünger. Davon lebt das Plankton: winzige Lebewesen, die im Meer treiben. Und vom Plankton lebt eine kleine, silbrige Sardelle, die <strong>Anchoveta</strong>. Sie gehört zu den meistgefangenen Fischen der Welt.",
       "p4": "Drücken Sie jetzt auf „El Niño“. Die warme Schicht wird so dick, dass das kalte Wasser außer Reichweite gerät. Etwas Wasser steigt noch auf, aber es ist warm und bringt wenig Nahrung mit. Drücken Sie danach auf „La Niña“, das Gegenstück dazu. Die Passate wehen stärker als normal. Weit draußen, wo wir messen, beginnt das kalte Wasser schon in etwa 30 m Tiefe, halb so tief wie sonst.",
@@ -249,11 +249,11 @@
     },
     "wave": {
       "title": "Der Wind lässt los",
-      "p1": "Behalten Sie die linke Seite im Auge. Ab und zu tauchen dort orangefarbene Streifen auf. Das ist ein <strong>Westwindausbruch</strong>: Wind aus der falschen Richtung, aus Westen. Etwa eine Woche lang ändert sich der Wind um 6 bis 7 Meter pro Sekunde, auf einer Strecke von rund 2.000 km. Das gibt es in den meisten Jahren, aber öfter vor und während eines El Niño. Drücken Sie weiter unten auf „Mehrere Wellen“, dann sehen Sie es noch einmal.",
+      "p1": "Behalten Sie die linke Seite im Auge. Ab und zu tauchen dort orangefarbene Streifen auf. Das ist ein <strong>Westwindausbruch</strong>: Wind aus der falschen Richtung, aus Westen. Etwa eine Woche lang weicht der Wind um 6 bis 7 Meter pro Sekunde vom üblichen ab, auf einer Strecke von rund 2.000 km. Das gibt es in den meisten Jahren, vor und während El Niño aber öfter. Drücken Sie weiter unten auf „Mehrere Wellen“, dann sehen Sie es noch einmal.",
       "p2": "Der Ausbruch drückt die Thermokline nach unten, und es entsteht eine Delle. Wenn der Wind nachlässt, macht sich die Delle ganz von allein auf den Weg nach Osten. Das ist eine <strong>Kelvinwelle</strong>, und Sie erkennen sie am türkisen Leuchten auf der Linie. Mit etwa 10 km/h ist sie so schnell wie ein gemütlicher Jogger. Nach etwa zwei Monaten erreicht sie Südamerika.",
-      "p3": "Rast also das warme Wasser quer über den ganzen Ozean? Nein. Drücken Sie auf „Eine Welle“ und achten Sie auf die orangefarbenen <strong>Schwimmer</strong>. Die Welle läuft unter ihnen durch. Sie treiben ein Stück mit, dann bleiben sie zurück. So ist es auch im Stadion: Die Welle läuft über alle Ränge, aber jeder bleibt an seinem Platz.",
-      "p4": "Ein starker Ausbruch drückt die Thermokline um 20 bis 30 m nach unten. Das allein macht noch keinen El Niño. Drücken Sie jetzt auf „Mehrere Wellen“. Anfang 1997 war die warme Schicht schon etwas dicker als normal, und dann folgte ein Ausbruch auf den anderen. Ihre Wellen summierten sich. Gegen Ende des Jahres lag die Thermokline im Osten mehr als 90 m tiefer als normal.",
-      "p5": "Und die Oberfläche? Sie hebt sich nur um 15 bis 20 cm, wenn eine Welle vorbeizieht. Vom Schiff aus würden Sie nichts merken. Alles Große geschieht unten, wo es niemand sieht. Aber eine Welle ist nach etwa zwei Monaten drüben, und ein El Niño dauert etwa ein Jahr. Was hält ihn so lange am Leben?"
+      "p3": "Rast also das warme Wasser quer über den ganzen Ozean? Nein. Drücken Sie auf „Eine Welle“ und achten Sie auf die orangefarbenen Kugeln, die <strong>Schwimmer</strong>. Die Welle läuft unter ihnen durch. Sie treiben ein Stück mit, dann bleiben sie zurück. Es ist wie bei der La-Ola-Welle im Stadion: Sie läuft über alle Ränge, aber jeder bleibt an seinem Platz.",
+      "p4": "Ein starker Ausbruch drückt die Thermokline um 20 bis 30 m nach unten. Das allein macht noch keinen El Niño. Drücken Sie jetzt auf „Mehrere Wellen“. Anfang 1997 war die warme Schicht schon etwas dicker als normal, und dann folgte Ausbruch auf Ausbruch. Ihre Wellen summierten sich. Gegen Ende des Jahres lag die Thermokline im Osten mehr als 90 m tiefer als normal.",
+      "p5": "Und die Oberfläche? Sie hebt sich nur um 15 bis 20 cm, wenn eine Welle vorbeizieht. Vom Schiff aus würden Sie nichts merken. Die großen Veränderungen geschehen unten, wo niemand sie sieht. Aber eine Welle ist nach etwa zwei Monaten drüben, und ein El Niño dauert etwa ein Jahr. Was hält ihn so lange am Leben?"
     },
     "loop": {
       "title": "Der Kreislauf, der sich selbst antreibt",
@@ -273,8 +273,8 @@
     },
     "ending": {
       "title": "Das Wasser unten weiß es zuerst",
-      "p1": "Drücken Sie auf „Warme Schicht ist dünn“. Jetzt ist es Januar 1998. Schauen Sie auf die beiden Werte unter den Knöpfen. Die Oberfläche liegt noch immer 2,4 °C über normal. Aber die warme Schicht im Osten ist wieder so dick wie in einem normalen Jahr, und das kalte Wasser ist der Oberfläche wieder nah. Von oben kann das niemand sehen. Das Wasser unten kennt das Ende Monate vor der Oberfläche. Im Diagramm dreht die untere Kurve zuerst.",
-      "p2": "Warum ist die warme Schicht so dünn geworden? Erstens floss warmes Wasser vom Äquator ab, fast ein Viertel davon. Zweitens kamen Wellen zurück. Eine <strong>Rossbywelle</strong> läuft nach Westen, etwa dreimal langsamer als eine Kelvinwelle, und prallt am Rand des Ozeans ab. Sie erkennen sie am violetten Leuchten auf der Linie. Auch Ostwinde weit im Westen schicken Wellen los. Wenn diese Wellen im Osten ankommen, heben sie das kalte Wasser an.",
+      "p1": "Drücken Sie auf „Warme Schicht ist dünn“. Jetzt ist es Januar 1998. Schauen Sie auf die beiden Werte unter den Knöpfen. Die Oberfläche liegt noch immer 2,4 °C über normal. Aber die warme Schicht im Osten ist wieder so dick wie in einem normalen Jahr, und das kalte Wasser ist wieder nah an der Oberfläche. Von oben kann das niemand sehen. Das Wasser unten kennt das Ende Monate vor der Oberfläche. Im Diagramm dreht die untere Kurve zuerst.",
+      "p2": "Warum ist die warme Schicht so dünn geworden? Erstens floss warmes Wasser vom Äquator ab, fast ein Viertel davon. Zweitens kamen Wellen zurück. Eine <strong>Rossbywelle</strong> läuft nach Westen, nur etwa ein Drittel so schnell wie eine Kelvinwelle, und prallt am Rand des Ozeans ab. Sie erkennen sie am violetten Leuchten auf der Linie. Auch Ostwinde weit im Westen schicken Wellen los. Wenn diese Wellen im Osten ankommen, heben sie das kalte Wasser an.",
       "p3": "Den letzten Stoß gab dann der Wind. Mitte Mai 1998 waren die Passate plötzlich wieder da, und das kalte Wasser wartete dicht unter der Oberfläche. An einer Stelle am Äquator kühlte sie sich in 30 Tagen um 8 °C ab. Keine Vorhersage hatte damit gerechnet. Der Ozean schwang gleich weiter bis zu La Niña. Das passiert nicht immer. Nach dem heutigen amtlichen Index sind seit 1950 acht starke El Niños gekommen und wieder gegangen. Auf fünf davon folgte innerhalb eines Jahres eine La Niña.",
       "p4": "Wie kann man überhaupt unter die Oberfläche schauen? 1982 war ein sehr starker El Niño schon fast auf dem Höhepunkt, als die Forschung ihn erkannte. Also legte man eine Kette von <strong>Bojen</strong> quer über den Pazifik aus, mit Thermometern an langen Leinen. Sie war rechtzeitig für diesen El Niño fertig. <strong>Satelliten</strong> messen seit 1992, wie hoch das Meer steht. Die <strong>Argo-Treibbojen</strong>, die abtauchen und die Temperatur messen, kamen erst später dazu.",
       "p5": "Können wir einen El Niño also kommen sehen? Zum Teil. Das warme Wasser unten ist der Oberfläche etwa sieben Monate voraus, und das hilft. Muss eine Vorhersage aber über April, Mai und Juni hinausblicken, ist sie noch immer deutlich unsicherer, denn dann sind die Anzeichen schwach. El Niño kommt alle zwei bis sieben Jahre wieder, aber nie pünktlich wie ein Uhrwerk.",
