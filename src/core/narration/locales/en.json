@@ -1,0 +1,14 @@
+{
+  "narration": {
+    "label": "Voice",
+    "listen": "Listen",
+    "listenFor": "Listen · {{minutes}} min",
+    "note": "AI voice",
+    "pause": "Pause the voice",
+    "resume": "Continue listening",
+    "previous": "Previous chapter",
+    "next": "Next chapter",
+    "speed": "Voice speed",
+    "stop": "Stop listening"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "narration": {
+    "label": "Stimme",
+    "listen": "Anhören",
+    "listenFor": "Anhören · {{minutes}} Min.",
+    "note": "KI-Stimme",
+    "pause": "Stimme pausieren",
+    "resume": "Weiter anhören",
+    "previous": "Vorheriges Kapitel",
+    "next": "Nächstes Kapitel",
+    "speed": "Sprechtempo",
+    "stop": "Stimme ausschalten"
+  }
+}

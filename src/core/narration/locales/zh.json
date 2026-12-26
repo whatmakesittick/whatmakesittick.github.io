@@ -1,0 +1,14 @@
+{
+  "narration": {
+    "label": "语音",
+    "listen": "收听",
+    "listenFor": "收听 · {{minutes}} 分钟",
+    "note": "AI 语音",
+    "pause": "暂停语音",
+    "resume": "继续收听",
+    "previous": "上一章",
+    "next": "下一章",
+    "speed": "语音速度",
+    "stop": "停止收听"
+  }
+}

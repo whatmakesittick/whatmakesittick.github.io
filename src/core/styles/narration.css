@@ -1,0 +1,336 @@
+/* Voice */
+
+.listen,
+.listen-chapter {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  border-radius: var(--radius-small);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.listen > *,
+.listen-chapter > * {
+  pointer-events: none;
+}
+
+.listen {
+  min-height: 42px;
+  margin-top: 20px;
+  padding: 0 16px 0 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--text);
+  font-size: 0.9375rem;
+}
+
+.listen .icon {
+  color: var(--accent);
+}
+
+.listen[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.listen[aria-busy],
+.listen-chapter[aria-busy] {
+  opacity: 0.6;
+}
+
+.listen-note {
+  margin-left: 12px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.chapter-index:has(.listen-chapter) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.listen-chapter {
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 10px 0 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.listen-chapter .icon {
+  width: 16px;
+  height: 16px;
+}
+
+::highlight(narration) {
+  background-color: color-mix(in srgb, var(--accent) 26%, transparent);
+  color: var(--text);
+}
+
+[data-narrated] {
+  color: var(--text);
+}
+
+:root[data-narrating] .masthead h1,
+:root[data-narrating] .masthead .tagline,
+:root[data-narrating] .chapter h2,
+:root[data-narrating] .chapter > p:not(.aside, .chapter-index) {
+  cursor: pointer;
+}
+
+.is-performed {
+  animation: narration-touch 0.9s ease-out;
+}
+
+.range-widget.is-performed {
+  animation: none;
+  outline: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  outline-offset: 8px;
+  border-radius: var(--radius-small);
+}
+
+@keyframes narration-touch {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+
+  to {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+
+.narration {
+  --share: 0;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.narration-progress {
+  position: relative;
+  height: 14px;
+  margin: -4px 0 -6px;
+  cursor: pointer;
+}
+
+.narration-progress::before,
+.narration-progress::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 0;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.narration-progress::before {
+  width: 100%;
+  background: var(--wash-strong);
+}
+
+.narration-progress::after {
+  width: calc(var(--share) * 100%);
+  background: var(--accent);
+}
+
+.narration-marks span {
+  position: absolute;
+  top: 5px;
+  left: calc(var(--share) * 100%);
+  z-index: 1;
+  width: 2px;
+  height: 4px;
+  background: var(--surface);
+}
+
+.narration-caption {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.7em;
+  margin: 2px 0 0;
+  color: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+:root[data-stage-expanded] .narration-caption {
+  display: flex;
+}
+
+.narration-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+}
+
+.narration-row button {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--text);
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.narration-row button > * {
+  pointer-events: none;
+}
+
+.narration-row .narration-toggle {
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  border-radius: 50%;
+  color: var(--accent);
+}
+
+.narration-step .icon,
+.narration-toggle .icon {
+  fill: currentColor;
+}
+
+.narration-toggle .icon {
+  stroke: none;
+}
+
+.narration[data-playing='true'] .icon-play,
+.narration[data-playing='false'] .icon-pause {
+  display: none;
+}
+
+.narration-place,
+.narration-action {
+  display: flex;
+  flex: 1 1 0;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  margin: 0 0 0 6px;
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+.narration-place .icon,
+.narration-action .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+
+.narration-index {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.narration-index:empty {
+  display: none;
+}
+
+.narration-title,
+.narration-action span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.narration-title {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.narration-action {
+  flex: 0 1 auto;
+  padding: 4px 10px 4px 8px;
+  border-radius: var(--radius-small);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.narration-action[hidden] {
+  display: none;
+}
+
+.narration-action .icon {
+  color: currentColor;
+}
+
+.narration-row .narration-speed {
+  width: auto;
+  min-width: 44px;
+  padding: 0 6px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.narration + .dock-main {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+@media (hover: hover) {
+  .listen:hover {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+
+  .listen-chapter:hover {
+    border-color: var(--line);
+    background: var(--wash);
+    color: var(--accent);
+  }
+
+  .narration-row button:hover {
+    background: var(--wash);
+    color: var(--accent);
+  }
+}
+
+@media (max-width: 899px) {
+  :root[data-narrating] .dock-main,
+  :root[data-narrating] .dock-extra {
+    display: none;
+  }
+
+  .narration-row button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .narration-place .icon {
+    display: none;
+  }
+
+  .narration-action:not([hidden]) {
+    flex: 1 1 0;
+  }
+
+  .narration-place:has(+ .narration-action:not([hidden])) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-performed {
+    animation: none;
+  }
+}

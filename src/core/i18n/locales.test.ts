@@ -54,6 +54,12 @@ const aboutLocales = byLocale(
     import: 'default',
   }),
 ).get('about');
+const narrationLocales = byLocale(
+  import.meta.glob<Dictionary>('/src/core/narration/locales/*.json', {
+    eager: true,
+    import: 'default',
+  }),
+).get('narration');
 const explainerLocales = byLocale(
   import.meta.glob<Dictionary>('/explainers/*/locales/*.json', { eager: true, import: 'default' }),
 );
@@ -101,6 +107,16 @@ describe('about locales', () => {
       expect(description.length, description).toBeLessThanOrEqual(descriptionLimit(code));
     },
   );
+});
+
+describe('narration locales', () => {
+  const english = narrationLocales?.get(DEFAULT_LANGUAGE) ?? {};
+
+  it.each(LANGUAGES.map((language) => language.code))('%s matches the English keys', (code) => {
+    const dictionary = narrationLocales?.get(code);
+    expect(dictionary, code).toBeDefined();
+    expectSameShape(dictionary ?? {}, english);
+  });
 });
 
 describe.each(Object.values(manifests).map((manifest) => [manifest.slug, manifest] as const))(

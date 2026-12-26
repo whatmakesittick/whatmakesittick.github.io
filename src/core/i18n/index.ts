@@ -29,8 +29,8 @@ async function addLanguage(code: LanguageCode): Promise<void> {
   i18next.addResourceBundle(code, NAMESPACE, await loadDictionary(code));
 }
 
-export async function initI18n(locales: LocaleLoaders = {}): Promise<void> {
-  loadDictionary = createDictionaryLoader([CORE_LOCALES, locales]);
+export async function initI18n(...locales: LocaleLoaders[]): Promise<void> {
+  loadDictionary = createDictionaryLoader([CORE_LOCALES, ...locales]);
   const fallback = await loadDictionary(DEFAULT_LANGUAGE);
   await i18next.use(detector).init({
     ...TRANSLATION_OPTIONS,

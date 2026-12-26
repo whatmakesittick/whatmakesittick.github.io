@@ -1,4 +1,5 @@
 import type { Mutate, StoreApi } from 'zustand/vanilla';
+import type { NarrationScript } from './narration/script';
 import type { LabelSide } from './scene/labelLayout';
 import type { SceneOptions, SceneShell } from './scene/shell';
 
@@ -142,6 +143,7 @@ export interface Explainer<S extends Playback = Playback> {
   readouts: readonly Readout<S>[];
   actions?: Readonly<Record<string, ChapterAction<S>>>;
   shortcuts?: Readonly<Record<string, (state: S) => void>>;
+  narration?: NarrationScript;
   scene?: SceneOptions;
   mountScene(shell: SceneShell, store: ExplainerStore<S>): SceneUnmount | Promise<SceneUnmount>;
   mountGauge?(gauge: HTMLElement, store: ExplainerStore<S>): () => void;

@@ -3,6 +3,7 @@ import './scene/scene.css';
 import type { Explainer, ExplainerStore, Playback } from './explainer';
 import { initI18n, shippedLanguages } from './i18n';
 import type { LocaleLoaders } from './i18n';
+import type { Listen } from './narration/listen';
 import { runPaced, yieldToMain } from './scene/pacing';
 import { exposeDirector } from './scene/director';
 import { createSceneHost } from './scene/shell';
@@ -56,12 +57,17 @@ async function mountScene<S extends Playback>(
   };
 }
 
+export interface PageExtras {
+  listen?: Listen;
+}
+
 export async function mountExplainer<S extends Playback>(
   explainer: Explainer<S>,
   locales: LocaleLoaders,
+  extras: PageExtras = {},
 ): Promise<() => void> {
   followSystemTextSize();
-  await initI18n(locales);
+  await initI18n(locales, extras.listen?.locales ?? {});
   const languages = shippedLanguages(locales);
   const store = explainer.createStore();
   respectReducedMotion(store);
@@ -77,12 +83,20 @@ export async function mountExplainer<S extends Playback>(
   await yieldToMain();
   const stage = mountStageExpansion(document);
   const unmountKeyboard = mountKeyboard(document, store, explainer, stageShortcuts(stage));
-  mountSections(document, store, Object.keys(explainer.presets), stage);
+  const sections = mountSections(document, store, Object.keys(explainer.presets), stage);
   mountSafeArea(document, explainer.scene?.gaugeSide);
+  const unmountListen = extras.listen?.mount({
+    root: document,
+    store,
+    explainer,
+    stage,
+    sections,
+  });
   await yieldToMain();
   const unmountScene = await mountScene(document, store, explainer);
   return () => {
     unmountScene();
+    unmountListen?.();
     unmountKeyboard();
     stage.dispose();
     unmountGauge?.();
