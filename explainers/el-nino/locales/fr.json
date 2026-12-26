@@ -2,9 +2,9 @@
   "meta": {
     "title": "Comment El Niño fait basculer l’océan",
     "eyebrow": "El Niño",
-    "tagline": "Le vent retient à sa place l’eau chaude du Pacifique. En 1997, il a lâché prise. Ouvrez l’océan en deux, suivez une vague cachée d’ouest en est et découvrez pourquoi l’eau des profondeurs a su que la fin approchait, des mois avant la surface.",
+    "tagline": "Le vent retient à sa place l’eau chaude du Pacifique. En 1997, il a lâché prise. Ouvrez l’océan en deux, suivez une onde cachée d’ouest en est et découvrez pourquoi l’eau des profondeurs a su que la fin approchait, des mois avant la surface.",
     "description": "El Niño 1997-98 en 3D : ouvrez le Pacifique et voyez comment le vent l’incline, pourquoi les orages se déplacent et où la fin s’annonce d’abord.",
-    "summary": "Le vent lâche prise, une vague cachée traverse le Pacifique et les orages partent au large. Suivez El Niño 1997-98 sous la surface, là où sa fin s’annonce d’abord.",
+    "summary": "Le vent lâche prise, une onde cachée traverse le Pacifique et les orages partent au large. Suivez El Niño 1997-98 sous la surface, là où sa fin s’annonce d’abord.",
     "socialAlt": "Un bloc d’océan Pacifique vu en coupe, avec une couche d’eau chaude lumineuse posée sur l’eau froide d’un bleu profond et de grands nuages d’orage au large, à côté du titre « Comment El Niño fait basculer l’océan »"
   },
   "stage": {
@@ -23,7 +23,7 @@
     "speedNormal": "vitesse normale",
     "phase": {
       "tilted": "Incliné",
-      "bursts": "Coups de vent d’ouest",
+      "bursts": "Coups de vent",
       "growing": "Montée",
       "peak": "Pic",
       "draining": "Reflux",
@@ -39,7 +39,7 @@
     },
     "detail": {
       "tilted": "les alizés retiennent l’eau chaude à l’ouest",
-      "bursts": "des coups de vent d’ouest envoient des vagues à travers l’océan",
+      "bursts": "des coups de vent d’ouest envoient des ondes à travers l’océan",
       "growing": "l’est se réchauffe et les alizés faiblissent",
       "peak": "les orages se tiennent loin au large",
       "draining": "à l’est, la couche chaude est mince, mais la surface reste chaude",
@@ -47,7 +47,7 @@
     },
     "moment": {
       "peak": "Pic en surface",
-      "layerThin": "La couche est mince",
+      "layerThin": "Couche chaude mince",
       "tradesReturn": "Retour des alizés",
       "laNina": "La Niña"
     }
@@ -154,9 +154,9 @@
       "wind": "Alizé",
       "weaker": "Plus faible",
       "stronger": "Plus fort",
-      "boundary": "Thermocline plus profonde à l’ouest de",
-      "level": "Mer plus haute à l’ouest de",
-      "scale": "Nous avons étiré cette image, sinon il n’y aurait rien à voir. Dans les 250 premiers mètres, les hauteurs sont étirées environ 11 000 fois, et la pente de la surface encore 80 fois plus. Tout ce qui est plus profond est tassé dans la bande sombre du bas. Le ciel a sa propre échelle, et nous avons resserré l’océan de gauche à droite pour qu’il tienne dans l’image. Le vrai océan n’est jamais aussi bien équilibré que celui du curseur. La valeur de la couche chaude est prise loin au large, où l’épaisseur est d’habitude d’environ 60 m."
+      "boundary": "Thermocline : profondeur en plus à l’ouest",
+      "level": "Mer : hauteur en plus à l’ouest",
+      "scale": "Nous avons étiré cette image, sinon il n’y aurait rien à voir. Dans les 250 premiers mètres, les hauteurs sont étirées environ 11 000 fois, et la pente de la surface encore 80 fois plus. Tout ce qui est plus profond est tassé dans la bande sombre du bas. Le ciel a sa propre échelle, et nous avons resserré l’océan de gauche à droite pour qu’il tienne dans l’image. Le vrai océan n’est jamais aussi calme que celui du curseur. La valeur de la couche chaude est prise loin au large, où cette couche mesure d’habitude environ 60 m d’épaisseur."
     },
     "cold": {
       "depth": "Couche chaude, loin au large",
@@ -165,10 +165,10 @@
       "riseValue": "un à deux mètres par jour",
       "catch": "Pêche d’anchoveta, de 1997 à 1998",
       "catchValue": "en baisse de 78 %",
-      "scale": "Les poissons sont dessinés beaucoup trop grands, sinon vous ne les verriez pas. Leur nombre selon les années est une estimation de notre part, tout comme l’année La Niña entière."
+      "scale": "Les poissons sont dessinés beaucoup trop grands, sinon vous ne les verriez pas. Leur nombre selon les années est une estimation de notre part, tout comme l’ensemble de l’année La Niña."
     },
     "wave": {
-      "push": "Thermocline plus profonde que la normale, jusqu’à",
+      "push": "Enfoncement maximal de la thermocline",
       "speed": "Vitesse d’une onde de Kelvin",
       "speedValue": "environ 10 km/h",
       "crossing": "Du coup de vent à l’Amérique du Sud",
@@ -198,7 +198,7 @@
       "argoValue": "environ 4 000, jusqu’à 2 000 m, un cycle de 10 jours",
       "satellite": "Satellite",
       "satelliteValue": "une carte du niveau de la mer tous les 10 jours",
-      "scale": "Les bouées, le flotteur Argo et le satellite sont dessinés beaucoup trop grands. Le satellite vole beaucoup trop bas, et lui comme le flotteur avancent trop lentement pour le calendrier. Les premiers flotteurs Argo n’ont été mis à l’eau qu’après cet épisode : le nôtre est donc un invité. Les températures de surface sont mesurées. L’épaisseur de la couche chaude est notre propre calcul, à partir de la chaleur mesurée, sans les ondes isolées. Nous avons choisi nous-mêmes les dates et la taille des ondes qui reviennent."
+      "scale": "Les bouées, le flotteur Argo et le satellite sont dessinés beaucoup trop grands. Le satellite vole beaucoup trop bas, et lui comme le flotteur avancent trop lentement pour le calendrier. Les premiers flotteurs Argo n’ont été mis à l’eau qu’après cet épisode : le nôtre est donc un invité. Les températures de surface sont mesurées. L’épaisseur de la couche chaude est notre propre calcul, à partir de la chaleur mesurée, sans le détail de chaque onde. Nous avons choisi nous-mêmes les dates et la taille des ondes qui reviennent."
     },
     "graph": {
       "label": "Graphique avec deux courbes sur deux ans. Celle du haut montre l’écart de la surface par rapport à la normale, celle du bas la profondeur de la couche chaude à l’est. Pendant les années El Niño, la courbe du bas change de sens des mois avant celle du haut.",
@@ -236,15 +236,15 @@
       "p1": "Voici l’océan Pacifique, coupé le long de l’équateur. Vous regardez vers le nord. L’Indonésie est à gauche, l’Amérique du Sud à droite, et environ 17 000 km d’eau les séparent. Tous les deux à sept ans, la mer devient anormalement chaude au milieu et à droite, pendant un an environ. Le temps change alors dans bien des régions du monde. C’est cela, El Niño. Ici, nous sommes en janvier 1997, juste avant qu’un épisode commence.",
       "p2": "Regardez la coupe. Une couche d’<strong>eau chaude</strong> brille au-dessus de l’<strong>eau froide</strong>. La ligne claire entre les deux s’appelle la <strong>thermocline</strong>. Nous la traçons là où l’eau est à 20 °C. Suivez-la de gauche à droite : elle remonte. Près de l’Indonésie, elle est à environ 150 m de profondeur. Près de l’Amérique du Sud, elle n’est d’habitude qu’entre 30 et 50 m environ.",
       "p3": "L’eau aime rester à plat. Si elle penche, c’est que quelque chose la retient : le vent. Les <strong>alizés</strong> viennent de l’est, ils soufflent donc ici de droite à gauche. À environ 20 km/h, ils poussent l’eau chaude vers l’ouest, où elle s’accumule. Déplacez le curseur pour changer le vent.",
-      "p4": "Supprimez le vent, et la pente disparaît. Renforcez-le, et il s’accumule encore plus d’eau chaude à gauche. Vous voyez toujours l’océan quelques mois plus tard, quand l’eau a eu le temps de suivre. Même la surface penche : près de l’Indonésie, la mer est d’habitude environ un demi-mètre plus haute que près du Pérou.",
-      "p5": "Appuyez maintenant sur « Vraies proportions ». Le Pacifique mesure environ 17 000 km de large, mais il n’a en moyenne qu’environ 4 km de profondeur. À son échelle, il est plus mince qu’une feuille de papier, et la couche chaude n’est qu’une pellicule posée dessus. Alors, qui se soucie de l’épaisseur de cette pellicule ? Les poissons du Pérou."
+      "p4": "Supprimez le vent, et la pente disparaît. Renforcez-le, et encore plus d’eau chaude s’accumule à gauche. Vous voyez toujours l’océan quelques mois plus tard, quand l’eau a eu le temps de suivre. Même la surface penche : près de l’Indonésie, la mer est d’habitude environ un demi-mètre plus haute que près du Pérou.",
+      "p5": "Appuyez maintenant sur « Vraies proportions ». Le Pacifique mesure environ 17 000 km de large, mais il n’a en moyenne qu’environ 4 km de profondeur. Toutes proportions gardées, il est plus mince qu’une feuille de papier, et la couche chaude n’est qu’une pellicule posée dessus. Alors, qui se soucie de l’épaisseur de cette pellicule ? Les poissons du Pérou."
     },
     "cold": {
       "title": "L’eau froide d’en dessous",
       "p1": "Vous voici au large du Pérou, tout à droite du modèle. Le Pérou se trouve au sud de l’équateur, c’est pourquoi l’océan avance ici d’une marche vers vous. C’est une année normale, et l’eau froide et bleue arrive près de la surface.",
-      "p2": "Les alizés chassent l’eau de la surface, et de l’eau froide monte d’en bas pour la remplacer. Les flèches montrent cette <strong>remontée d’eau</strong>, que les scientifiques appellent aussi « upwelling ». Elle est très lente : à l’équateur, l’eau ne monte que d’un à deux mètres par jour.",
-      "p3": "Tout un monde en vit. L’eau froide apporte des nutriments, qui agissent comme de l’engrais. Le plancton, fait de minuscules êtres vivants qui dérivent dans la mer, s’en nourrit. Et du plancton se nourrit un petit anchois argenté, l’<strong>anchoveta</strong>. C’est l’un des poissons les plus pêchés au monde.",
-      "p4": "Appuyez maintenant sur « El Niño ». La couche chaude devient si épaisse que l’eau froide est hors d’atteinte. Un peu d’eau remonte encore, mais elle est chaude et apporte peu de nourriture. Appuyez ensuite sur « La Niña », le contraire. Les alizés soufflent plus fort que d’habitude. Loin au large, là où nous mesurons, l’eau froide commence dès 30 m de profondeur environ, la moitié de la normale.",
+      "p2": "Les alizés chassent l’eau de surface, et de l’eau froide monte d’en bas pour la remplacer. Les flèches montrent cette <strong>remontée d’eau</strong>, que les scientifiques appellent aussi « upwelling ». Elle est très lente : à l’équateur, l’eau ne monte que d’un à deux mètres par jour.",
+      "p3": "Tout un monde en vit. L’eau froide apporte des nutriments, qui agissent comme de l’engrais. Le plancton, fait de minuscules êtres vivants qui dérivent dans la mer, s’en nourrit. Et le plancton nourrit à son tour un petit anchois argenté, l’<strong>anchoveta</strong>. C’est l’un des poissons les plus pêchés au monde.",
+      "p4": "Appuyez maintenant sur « El Niño ». La couche chaude devient si épaisse que l’eau froide est hors d’atteinte. Un peu d’eau remonte encore, mais elle est chaude et apporte peu de nourriture. Appuyez ensuite sur « La Niña » : c’est l’inverse. Les alizés soufflent plus fort que d’habitude. Loin au large, là où nous mesurons, l’eau froide commence dès 30 m de profondeur environ, soit la moitié de la normale.",
       "p5": "Les pêcheurs l’ont bien senti. De 1997 à 1998, la pêche d’anchoveta a chuté de 78 %, mais le poisson est vite revenu. Ici, les pêcheurs connaissaient cette eau chaude bien avant les scientifiques. On la remarquait surtout vers Noël, et c’est de là que vient le nom : en espagnol, El Niño veut dire « le petit garçon », l’Enfant Jésus. Mais qu’est-ce qui rend la couche chaude si épaisse ?"
     },
     "wave": {
@@ -252,20 +252,20 @@
       "p1": "Surveillez le côté gauche. De temps en temps, des traînées orange y apparaissent. C’est un <strong>coup de vent d’ouest</strong> : un vent qui souffle à l’envers. Pendant une semaine environ, l’écart avec le vent habituel est de 6 à 7 mètres par seconde, sur une distance d’environ 2 000 km. Cela arrive la plupart des années, mais plus souvent avant et pendant un épisode El Niño. Pour le revoir, appuyez sur « Plusieurs ondes », plus bas.",
       "p2": "Le coup de vent enfonce la thermocline et y laisse un creux. Quand le vent tombe, ce creux part vers l’est, tout seul. C’est une <strong>onde de Kelvin</strong>, et vous pouvez suivre sa lueur turquoise le long de la ligne. À environ 10 km/h, l’allure d’un petit footing, elle atteint l’Amérique du Sud en deux mois environ.",
       "p3": "L’eau chaude traverse-t-elle donc tout l’océan à cette allure ? Non. Appuyez sur « Une seule onde » et regardez les <strong>flotteurs</strong> orange. L’onde passe sous eux. Ils dérivent un peu, puis restent en arrière. C’est comme la ola dans un stade : elle fait le tour des tribunes, mais chacun garde sa place.",
-      "p4": "Un seul coup de vent, s’il est fort, enfonce la thermocline de 20 à 30 m. Cela ne suffit pas à faire un El Niño. Appuyez maintenant sur « Plusieurs ondes ». Début 1997, la couche chaude était déjà un peu plus épaisse que la normale, puis les coups de vent se sont suivis. Leurs ondes se sont ajoutées. À la fin de l’année, la thermocline à l’est se trouvait plus de 90 m plus bas que d’habitude.",
-      "p5": "Et la surface ? Elle ne se soulève que de 15 à 20 cm au passage d’une onde. Depuis un bateau, vous ne remarqueriez rien. Tout ce qui compte se passe en dessous, à l’abri des regards. Mais une onde traverse en deux mois environ, alors qu’un El Niño dure à peu près un an. Qu’est-ce qui l’entretient ?"
+      "p4": "Un seul coup de vent, s’il est fort, enfonce la thermocline de 20 à 30 m. Cela ne suffit pas à faire un El Niño. Appuyez maintenant sur « Plusieurs ondes ». Début 1997, la couche chaude était déjà un peu plus épaisse que la normale, puis les coups de vent se sont suivis. Leurs ondes se sont ajoutées. À la fin de l’année, dans l’est, la thermocline se trouvait plus de 90 m en dessous de son niveau habituel.",
+      "p5": "Et la surface ? Elle ne se soulève que de 15 à 20 cm au passage d’une onde. Depuis un bateau, vous ne remarqueriez rien. Les grands changements se passent en dessous, à l’abri des regards. Mais une onde traverse en deux mois environ, alors qu’un El Niño dure à peu près un an. Qu’est-ce qui l’entretient ?"
     },
     "loop": {
       "title": "La boucle qui se nourrit d’elle-même",
       "p1": "Levez les yeux vers le ciel. Une année normale, l’air monte au-dessus de l’eau chaude, près de l’Indonésie, puis file vers l’est, tout en haut. Au-dessus de l’eau plus fraîche de l’est, il redescend, puis il revient vers l’ouest au ras de la mer. Cette dernière partie, ce sont les alizés. La boucle entière s’appelle la <strong>circulation de Walker</strong>.",
       "p2": "Le vent façonne donc l’océan, et l’océan entraîne le vent. Les alizés soufflent parce que l’ouest est plus chaud que l’est, de 8 °C environ en temps normal. Que se passe-t-il quand cet écart se réduit ? Appuyez sur les quatre boutons, l’un après l’autre, et regardez ce qui s’éclaire.",
       "p3": "Quand les alizés faiblissent, moins d’eau froide arrive à la surface à l’est, et l’est se réchauffe. Les <strong>nuages d’orage</strong> suivent l’eau chaude. L’écart entre l’ouest et l’est se réduit, ce qui affaiblit encore les alizés. Vous revoilà au premier bouton. Fin 1997, l’écart avait presque disparu. Dans les années 1960, le chercheur Jacob Bjerknes parlait déjà d’une réaction en chaîne.",
-      "p4": "Est-ce vraiment El Niño ? Pour le savoir, les scientifiques prennent la température de la mer dans le rectangle au contour clair, <strong>Niño 3.4</strong>. C’est de là que vient la valeur « Surface, au centre ». La normale, c’est la moyenne pour ce mois-là. Si le rectangle la dépasse d’au moins 0,5 °C pendant des mois, c’est El Niño. À partir de 1,5 °C, il est fort, et à partir de 2,0 °C, très fort. En novembre 1997, on était à 2,4 °C au-dessus de la normale.",
+      "p4": "Est-ce vraiment El Niño ? Pour le savoir, les scientifiques prennent la température de la mer dans le rectangle au contour clair, <strong>Niño 3.4</strong>. C’est de là que vient la valeur « Surface, au centre ». La normale, c’est la moyenne pour ce mois-là. Si la température y reste au moins 0,5 °C au-dessus de cette moyenne pendant des mois, c’est El Niño. À partir de 1,5 °C, il est fort, et à partir de 2,0 °C, très fort. En novembre 1997, on était à 2,4 °C au-dessus de la normale.",
       "p5": "De juin à novembre 1997, l’eau à 28 °C et plus s’étendait environ 6 000 km plus à l’est qu’avant. En décembre, elle allait d’un bord à l’autre. Les grands nuages d’orage ont besoin d’une eau à peu près aussi chaude : ils ont donc suivi, et la pluie avec eux. Qui la reçoit maintenant, et qui en manque ?"
     },
     "storms": {
       "title": "Quand les orages déménagent",
-      "p1": "Les nuages d’orage poussent là où l’eau est la plus chaude. L’air y monte et dresse des tours hautes d’environ 15 à 17 km. Une année normale, elles se tiennent au-dessus de l’Indonésie. Maintenant, elles sont loin au large. À terre, cela peut vouloir dire beaucoup trop de pluie, ou beaucoup trop peu. Choisissez un lieu.",
+      "p1": "Les nuages d’orage poussent là où l’eau est la plus chaude. L’air y monte et dresse des tours hautes d’environ 15 à 17 km. Une année normale, elles se tiennent au-dessus de l’Indonésie. Maintenant, elles sont loin au large. À terre, cela peut vouloir dire beaucoup trop de pluie, ou bien trop peu. Choisissez un lieu.",
       "p2": "Piura est une ville du nord du Pérou. Une saison des pluies normale y apporte environ 60 mm d’eau. En 1997-98, l’eau chaude a atteint la côte, et il a plu environ 30 fois plus.",
       "p3": "De l’autre côté de l’océan, l’Indonésie n’a reçu que la moitié environ de sa pluie habituelle de mars à décembre 1997. Les forêts et les champs secs brûlent facilement. En 2015, pendant un autre El Niño très fort, 26 000 kilomètres carrés y ont brûlé de juin à octobre. El Niño n’a pas allumé ces feux, mais il les a aggravés.",
       "p4": "L’Atlantique est plus à droite, hors de notre modèle. Très haut au-dessus de lui, El Niño modifie les vents, et les ouragans ont plus de mal à se former. En 1997, seules 7 tempêtes y ont été assez fortes pour recevoir un nom. La moyenne est de 9 à 10. Le monde entier se réchauffe aussi pour un temps, de 0,2 °C environ au maximum, et cela s’ajoute au réchauffement à long terme.",
@@ -273,12 +273,12 @@
     },
     "ending": {
       "title": "L’eau du dessous le sait en premier",
-      "p1": "Appuyez sur « La couche est mince ». Nous voici en janvier 1998. Regardez les deux valeurs sous les boutons. La surface est encore à 2,4 °C au-dessus de la normale. Mais à l’est, la couche chaude a retrouvé son épaisseur normale, et l’eau froide est de nouveau tout près de la surface. D’en haut, personne ne peut le voir. L’eau du dessous sait que la fin approche, des mois avant la surface. Sur le graphique, la courbe du bas change de sens la première.",
-      "p2": "Pourquoi la couche chaude s’est-elle amincie ? D’abord, l’eau chaude s’est écoulée loin de l’équateur : près d’un quart est parti. Ensuite, des ondes sont revenues. Une <strong>onde de Rossby</strong> va vers l’ouest, environ trois fois plus lentement qu’une onde de Kelvin, et rebondit sur le bord de l’océan. Vous pouvez suivre sa lueur violette le long de la ligne. Des vents d’est, tout à l’ouest, lancent aussi des ondes. Quand elles arrivent à l’est, elles soulèvent l’eau froide.",
-      "p3": "Puis le vent a donné la dernière poussée. À la mi-mai 1998, les alizés sont revenus d’un coup, et l’eau froide attendait juste en dessous. En un point de l’équateur, la surface a perdu 8 °C en 30 jours. Aucune prévision ne l’avait vu venir. Dans son élan, l’océan a basculé jusqu’à La Niña. Cela n’arrive pas toujours. Selon l’indice officiel d’aujourd’hui, huit El Niño forts sont venus et repartis depuis 1950. Cinq d’entre eux ont été suivis de La Niña dans l’année.",
+      "p1": "Appuyez sur « Couche chaude mince ». Nous voici en janvier 1998. Regardez les deux valeurs sous les boutons. La surface est encore à 2,4 °C au-dessus de la normale. Mais à l’est, la couche chaude a retrouvé son épaisseur normale, et l’eau froide est de nouveau tout près de la surface. D’en haut, personne ne peut le voir. L’eau du dessous sait que la fin approche, des mois avant la surface. Sur le graphique, la courbe du bas change de sens la première.",
+      "p2": "Pourquoi la couche chaude s’est-elle amincie ? D’abord, l’eau chaude s’est écoulée loin de l’équateur : près d’un quart est parti. Ensuite, des ondes sont revenues. Une <strong>onde de Rossby</strong> va vers l’ouest, environ trois fois plus lentement qu’une onde de Kelvin, et rebondit sur le bord de l’océan. Vous pouvez suivre sa lueur violette le long de la ligne. Des vents d’est, tout à l’ouest, font aussi naître des ondes. Quand elles arrivent à l’est, elles soulèvent l’eau froide.",
+      "p3": "Puis le vent a donné la dernière poussée. À la mi-mai 1998, les alizés sont revenus d’un coup, et l’eau froide attendait juste en dessous. En un point de l’équateur, la surface a perdu 8 °C en 30 jours. Aucune prévision ne l’avait vu venir. Dans son élan, l’océan a basculé jusqu’à La Niña. Cela n’arrive pas toujours. Selon l’indice officiel d’aujourd’hui, huit El Niño forts sont venus et repartis depuis 1950. Cinq d’entre eux ont été suivis de La Niña en moins d’un an.",
       "p4": "Comment voir sous la surface ? En 1982, un très fort El Niño était presque à son pic quand les scientifiques l’ont reconnu. Ils ont donc installé une chaîne de <strong>bouées</strong> à travers le Pacifique, avec des thermomètres accrochés à de longs câbles. Elle était prête à temps pour cet épisode. Des <strong>satellites</strong> mesurent la hauteur de la mer depuis 1992. Les <strong>flotteurs Argo</strong>, qui plongent et prennent la température, ne sont arrivés que plus tard.",
       "p5": "Peut-on donc voir venir El Niño ? En partie. L’eau chaude du dessous a environ sept mois d’avance sur la surface, et cela aide. Mais une prévision qui doit voir au-delà d’avril, mai et juin reste nettement moins fiable, car les signes sont alors faibles. El Niño revient tous les deux à sept ans, mais jamais avec la régularité d’une horloge.",
-      "p6": "El Niño 2026-27 est parmi les plus forts depuis 1950 ; selon certaines mesures, c’est le plus fort. Alors, la prochaine fois que vous entendrez dire que la mer est au plus chaud, demandez ce qui se passe en dessous. Tout en bas, la fin a peut-être déjà commencé."
+      "p6": "El Niño 2026-27 compte parmi les plus forts depuis 1950 ; selon certaines mesures, c’est le plus fort. Alors, la prochaine fois que vous entendrez dire que la mer est au plus chaud, demandez-vous ce qui se passe en dessous. Tout en bas, la fin a peut-être déjà commencé."
     }
   }
 }
