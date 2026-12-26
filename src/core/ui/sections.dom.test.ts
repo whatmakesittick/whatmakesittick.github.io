@@ -84,6 +84,43 @@ describe('reading-line sections beside an expanded stage', () => {
   });
 });
 
+describe('reading-line sections while something else leads the page', () => {
+  const expansion = { expanded: false, onChange: () => () => {} };
+
+  beforeEach(() => {
+    vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver);
+    state.applyPreset.mockClear();
+    document.body.innerHTML = `
+      <section data-stage></section>
+      <section class="chapter" data-preset="intro"></section>
+      <section class="chapter" data-preset="detail"></section>
+    `;
+  });
+
+  afterAll(() => vi.unstubAllGlobals());
+
+  it('stops following the scroll and picks it up again', () => {
+    const sections = mountSections(document, store, PRESETS, expansion);
+    sections.follow(false);
+    latestObserver().cross(chapter('detail'));
+    expect(state.applyPreset).not.toHaveBeenCalled();
+
+    const whileResting = latestObserver();
+    sections.follow(true);
+    expect(latestObserver()).not.toBe(whileResting);
+    latestObserver().cross(chapter('detail'));
+    expect(state.applyPreset).toHaveBeenCalledWith('detail');
+  });
+
+  it('marks a chapter as the active one without touching the model', () => {
+    const sections = mountSections(document, store, PRESETS, expansion);
+    sections.mark('detail');
+    expect(chapter('detail').classList.contains('is-active')).toBe(true);
+    expect(chapter('intro').classList.contains('is-active')).toBe(false);
+    expect(state.applyPreset).not.toHaveBeenCalled();
+  });
+});
+
 describe('chapter lookup', () => {
   it('finds a chapter by its preset', () => {
     document.body.innerHTML = '<section class="chapter" data-preset="detail"></section>';

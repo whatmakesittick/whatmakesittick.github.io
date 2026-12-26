@@ -16,6 +16,11 @@ interface Chapter {
 
 type ExpandableStage = Pick<StageExpansion, 'expanded' | 'onChange'>;
 
+export interface Sections {
+  follow(following: boolean): void;
+  mark(preset: string): void;
+}
+
 export function chapterElement(root: ParentNode, preset: string): HTMLElement {
   return requireElement(root, `.chapter[data-preset="${preset}"]`);
 }
@@ -37,7 +42,7 @@ export function mountSections(
   store: ExplainerStore,
   presetIds: readonly string[],
   expansion: ExpandableStage,
-): void {
+): Sections {
   const stage = requireElement(root, '[data-stage]');
   const chapters: Chapter[] = queryAll(root, '[data-preset]').map((element) => ({
     element,
@@ -45,6 +50,8 @@ export function mountSections(
   }));
   const desktop = window.matchMedia(DESKTOP_QUERY);
   let observer: IntersectionObserver | undefined;
+  let following = true;
+  const resting = () => expansion.expanded || !following;
 
   const activate = (chapter: Chapter) => {
     markActive(chapters, chapter);
@@ -53,14 +60,14 @@ export function mountSections(
   };
 
   const onIntersect = (entries: IntersectionObserverEntry[]) => {
-    if (expansion.expanded) return;
+    if (resting()) return;
     const crossing = entries.filter((entry) => entry.isIntersecting).at(-1);
     const chapter = chapters.find((candidate) => candidate.element === crossing?.target);
     if (chapter) activate(chapter);
   };
 
   const observe = () => {
-    if (expansion.expanded) return;
+    if (resting()) return;
     observer?.disconnect();
     observer = new IntersectionObserver(onIntersect, {
       rootMargin: readingLineMargin(stage, desktop.matches),
@@ -76,4 +83,14 @@ export function mountSections(
   expansion.onChange((expanded) => {
     if (!expanded) observe();
   });
+  return {
+    follow(wanted) {
+      following = wanted;
+      observe();
+    },
+    mark(preset) {
+      const chapter = chapters.find((candidate) => candidate.preset === preset);
+      if (chapter) markActive(chapters, chapter);
+    },
+  };
 }
