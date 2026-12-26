@@ -14,6 +14,7 @@ const LIFTS_AT = [0.2, 0.5, 0.8] as const;
 const DODGE_AT = 0.18;
 const DEBRIS = { from: 0.25, for: 0.5 } as const;
 const STEP_ASIDE = { units: 0.25, from: 0.1, full: 0.4, returning: 0.75 } as const;
+const LOWERS_AT = [0.1, 0.25, 0.4] as const;
 const FALL = { km: 400, landsAt: 0.95, forward: 2.3 } as const;
 const HEAT_KM = { full: 85, none: 125 } as const;
 const BURNING_OUT = { from: 0.88, to: 0.96 } as const;
@@ -37,6 +38,10 @@ function pulse(share: number, centre: number): number {
   return 1 - smoothstep(Math.abs(share - centre), 0, PULSE_HALF_WIDTH);
 }
 
+function pulses(share: number, centres: readonly number[]): number {
+  return Math.max(...centres.map((centre) => pulse(share, centre)));
+}
+
 function launch(share: number): Partial<Moving> {
   return {
     heightKm: RELEASE_HEIGHT_KM,
@@ -57,7 +62,7 @@ function climb(share: number): Partial<Moving> {
 }
 
 function work(share: number): Partial<Moving> {
-  return { thrust: Math.max(...LIFTS_AT.map((centre) => pulse(share, centre))), air: 1 };
+  return { thrust: pulses(share, LIFTS_AT), air: 1 };
 }
 
 function dodge(share: number): Partial<Moving> {
@@ -75,6 +80,7 @@ function fall(share: number): Partial<Moving> {
   return {
     heightKm,
     x: FALL.forward * way * way,
+    thrust: pulses(share, LOWERS_AT),
     heat: 1 - smoothstep(heightKm, HEAT_KM.full, HEAT_KM.none),
     burnt: smoothstep(share, BURNING_OUT.from, BURNING_OUT.to),
   };

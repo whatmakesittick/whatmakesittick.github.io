@@ -119,6 +119,8 @@ function settledHeight(drawnKm: number, targetKm: number, deltaSeconds: number):
   return Math.abs(left) < HEIGHT_WITHIN ? targetKm : targetKm * Math.exp(left);
 }
 
+const GLOBE_LEAD_S = 180;
+
 class Conductor {
   drawnKm: number;
   private readonly parts: Parts;
@@ -151,6 +153,9 @@ class Conductor {
   }
 
   show(state: AssemblyState, jump: boolean): void {
+    if (this.isGlobe && state.view === 'globe' && state.net !== this.state.net) {
+      this.parts.net.restart(state.skySeconds - GLOBE_LEAD_S);
+    }
     this.state = state;
     const shown = setsShown(state.view, state.race !== null);
     FADING_SETS.forEach((id) => {

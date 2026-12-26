@@ -51,6 +51,8 @@ describe('life', () => {
     expect(at('fall', 0.97).burnt).toBe(1);
     expect(at('fall', 0.96).x).toBeCloseTo(2.3);
     expect(at('fall', 0.5).heat).toBe(0);
+    [0.1, 0.25, 0.4].forEach((share) => expect(at('fall', share).thrust).toBeCloseTo(1));
+    expect(at('fall', 0.5).thrust).toBe(0);
   });
 
   it('only ever falls in the last stage', () => {

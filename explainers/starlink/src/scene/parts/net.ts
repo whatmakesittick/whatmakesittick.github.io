@@ -37,6 +37,7 @@ const REACH = EARTH_RADIUS + ORBIT_HEIGHT;
 const GLOBE_CLOCK = 60;
 const EARTH_TURN_RATE = FULL_TURN / 86_164;
 const LABEL_WEST_DEG = 25;
+const LABEL_TOP_DEG = 45;
 const LABEL_IN_SKY: Point = [-6.5, 4.4, -2];
 const POINT_PX = { most: 7, least: 1.5, few: 5.5 } as const;
 const WEB_LEVELS: Readonly<Record<NetId, number>> = { one: 0, orbit: 0.6, shell: 0.24, all: 0.17 };
@@ -288,7 +289,7 @@ export class Net {
     this.uniforms.uNear.value = Number(isGlobe);
     this.uniforms.uReader.value.set(...geographic(latitude, READER_LON_E));
     const [parent, spot] = isGlobe
-      ? [this.holder, geographic(latitude, READER_LON_E - LABEL_WEST_DEG)]
+      ? [this.holder, geographic(Math.min(latitude, LABEL_TOP_DEG), READER_LON_E - LABEL_WEST_DEG)]
       : [this.group, LABEL_IN_SKY];
     parent.add(this.label);
     this.label.position.set(...spot).multiplyScalar(isGlobe ? REACH : 1);

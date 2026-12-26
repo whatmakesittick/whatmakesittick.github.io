@@ -3,7 +3,7 @@ import type { Group, IUniform, Quaternion } from 'three';
 import { anchorAt, namedGroup } from '@core/scene/parts';
 import { groundAngleRad } from '../../model/coverage';
 import { READER_LON_E } from '../../model/layout';
-import { EARTH_RADIUS, ORBIT_HEIGHT_KM, geographic } from '../../model/scale';
+import { EARTH_RADIUS, ORBIT_HEIGHT, ORBIT_HEIGHT_KM, geographic } from '../../model/scale';
 import { MESSAGE, NET } from '../../theme';
 import { LAYERS } from '../constants';
 import type { PartContext } from './context';
@@ -12,7 +12,7 @@ import { GroundCircle } from './groundCircle';
 import { EARTH_MIDDLE } from './places';
 
 const MARK_PX = 26;
-const CIRCLE_LIFT = 0.45;
+const MARK_LIFT = 0.45;
 const UP = new Vector3(0, 1, 0);
 
 export class Reader {
@@ -28,10 +28,10 @@ export class Reader {
       { color: MESSAGE.question, leastPx: MARK_PX, order: LAYERS.glow, fragment: BEACON_GLSL },
       presence,
     );
-    mark.mesh.position.y = EARTH_RADIUS + CIRCLE_LIFT;
+    mark.mesh.position.y = EARTH_RADIUS + MARK_LIFT;
     const circle = new GroundCircle(context, 'reader', NET.inView, presence);
     circle.angle = groundAngleRad(ORBIT_HEIGHT_KM);
-    circle.lift = CIRCLE_LIFT;
+    circle.lift = ORBIT_HEIGHT;
     this.spot.add(mark.mesh, circle.mesh);
     context.anchors.set('reader', anchorAt(this.spot, 0, EARTH_RADIUS, 0));
   }
