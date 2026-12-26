@@ -70,7 +70,10 @@ explainers/engine/
   src/timeline.ts     the Timeline: cycle, loop, phases, speed range, formatting
   src/scene/          geometry, assembly or diorama, controller, regions, camera view table
   src/ui/             dock choices and toggles, readouts, chapter actions, widgets
+  src/narration.ts    optional: what the page does while the voice reads, see "Narration"
+  narration/uk.json   optional: sentences written out by hand for the voice of a language
   public/             cover image, social card and other static files, served under /<slug>/
+  public/narration/   optional: the recordings and their tracks, written by the narrate tool
 ```
 
 `explainer.json`:
@@ -1002,6 +1005,46 @@ the steps.
 The tool drives the page through `window.wmitDirector`, which `src/core/scene/director.ts` sets
 in the dev server only, so it runs against `npx vite`. That file declares the part of the scene
 shell the tool uses: changing that part fails the type check.
+
+## Narration
+
+An explainer can be read aloud. `node e2e/tools/narrate.ts <slug> <language>` records it: it
+takes the headings and paragraphs of `chapters.html` in the words of the locale, without the
+asides, splits them into sentences, has a voice read each one and joins the takes into one
+audio file per chapter, after the title and the tagline as an introduction. It writes the
+track, `explainers/<slug>/public/narration/<language>.json`, and the audio beside it in
+`<language>/<chapter>.<hash>.m4a`. The track holds, for every block, a digest of its text and
+the place and the time of each sentence. `e2e/tools/narrate/README.md` says how to set up a
+voice.
+
+A voice needs some text in another form than the page shows it. Units and signs become words
+by the rules of the language in `e2e/tools/narrate/spoken.ts`. A sentence that needs more is
+written out by hand in `explainers/<slug>/narration/<language>.json`, as
+`{ "<key>": { "of": "<digest of the block>", "say": { "<sentence number>": "<spoken text>" } } }`.
+Neither changes the page.
+
+The build reads the tracks (`vite/narration.ts`). Only the generated entry of an explainer that
+has one imports `offerNarration` from `src/core/narration/listen.ts` and passes it to
+`mountExplainer` with the folder and the lengths of its tracks, so a page without a recording
+loads none of this code and none of its strings (`src/core/narration/locales/`). `listen.ts`
+adds a Listen button below the tagline and one to every chapter, in the languages that have a
+track. The player (`narrator.ts`) loads on the first press. While the voice plays it leads the
+page: `mountSections` stops following the scroll, each chapter's preset is applied when its
+recording starts, the sentence that is being read is highlighted and kept in view, and a click
+on a sentence continues from there. Its controls sit in the dock. On a small screen the stage
+opens full screen and shows the sentence as a caption.
+
+An explainer can perform its text as well: `narration: { cues }` in `defineExplainer` lists
+`NarrationCue`s (`src/core/narration/script.ts`). A cue names a block, optionally one of its
+sentences, and the steps to take when the voice gets there: press a chapter button, make a
+dock choice, drag a slider, play, pause, jump to a phase, reset the chapter or wait. `at` takes
+the moment from the label of a control where the text names it, so one cue serves every
+language. `hold` keeps the voice waiting until the steps are done, `repeat` runs them again
+until the next cue. The steps go through the buttons and inputs a reader would use.
+
+`e2e/tools/narrate/tracks.test.ts` fails when a recording no longer matches the text on the
+page, or when a cue points at a block, a sentence or a label that is not there. Record again
+after changing a narrated text.
 
 ## Embed
 
