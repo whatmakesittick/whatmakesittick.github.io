@@ -1,6 +1,6 @@
 ---
 name: explainer-video
-description: Make a narrated video from an explainer, a vertical Short (YouTube Shorts, Reels) or a landscape video with chapters - a hook and script from the explainer's own copy, a storyboard, an AI voice, a draft, a frame check, the final render, one music track and its other languages.
+description: Make a narrated video from an explainer, a vertical Short (YouTube Shorts, Reels) or a landscape video with chapters - a hook and script from the explainer's own copy, a storyboard, an AI voice, a draft, a frame check, the final render, music and its other languages.
 ---
 
 # Explainer video
@@ -34,8 +34,8 @@ A take is made once per line and voice and then reused. A changed line or voice 
 6. **Draft.** Render with `--draft` and go through the draft checks. Repeat until they pass.
 7. **Voice.** Set the real `voice` and render the draft again. Then time the picture to the words: the word times are in `voice/*.json`, the shot times in the `.srt`. Set each shot's `phase` so its event lands on its word, and render again.
 8. **Final.** Render without `--draft`. Cut off the lead shot (`ffmpeg -ss 1 -i in.mp4 -c:v libx264 -crf 15 -pix_fmt yuv420p -c:a aac -movflags +faststart out.mp4`) and shift the `.srt` by the same second. Go through the final checks and give the user the video file. Keep the storyboard and `voice/` with it, the paid takes are in there. You cannot hear the voice: the user judges it, and the pronunciation in other languages.
-9. **Music.** Only if the user wants it, and only once they approve the final: the track is cut to its shot times. Plan it well, make one track, mix it in and give the user the video. Make another track only when they ask for it after they have listened. See "Music".
-10. **Languages.** After the user approves the English, copy the storyboard to `<format>.<lang>.json` and change `language`, the voice, every `say` and every `title`. The page follows the language, so the part labels and the chip are translated already. Each language is its own upload, since the voice, the labels and a Short's captions are part of the video. The music track is reused, not made again: give each shot at least its English length in `seconds` and shorten a line that runs longer, so the cuts stay where the track expects them.
+9. **Music.** If the user wants it, add it after they approve the final, since the track follows its cuts. See "Music".
+10. **Languages.** After the user approves the English, copy the storyboard to `<format>.<lang>.json` and change `language`, the voice, every `say` and every `title`. The page follows the language, so the part labels and the chip are translated already. Each language is its own upload, since the voice, the labels and a Short's captions are part of the video. Reuse the music track: set `seconds` to the English length of each shot, so the cuts stay in place.
 11. **Upload text.** For each language give a title that carries the hook, a two-line description and the link to the explainer page in that language. For a landscape video add the chapter list to the description and upload the `.srt` as subtitles. With a music track, add the line `Music: Eleven Music`.
 
 ## Hook
@@ -129,66 +129,35 @@ Voices used so far on `eleven_v3`: George `JBFqnCBsd6RMkjVDRZzb`, Alice `Xb7hH8M
 
 ## Music
 
-One track has to be enough, so the work goes into the plan. Send one request. Another one, whether a variant, a sample or a new version of one part, waits until the user has listened to the video with the first track and asks for it. Only a request that ends in an error may be sent again.
+Make one track, mix it in and give the user the video. Make another only when they ask for it after listening, and change only what they name. ElevenLabs charges about 400 credits a minute.
 
-The track comes from ElevenLabs, with the key set up as for the voice. A minute costs about 400 credits. Before the request, check that enough are left (`character_limit` minus `character_count`): `curl -sS -H "xi-api-key: $ELEVENLABS_API_KEY" https://api.elevenlabs.io/v1/user/subscription`.
+**Plan.** Copy `templates/music.json` to `music/plan.json` next to the storyboard. Write one chunk per part of the story, 3 seconds or longer, starting on a cut. The mix cuts off the extra seconds at both ends.
 
-### Plan
+- Choose instruments a phone can play, such as plucked strings, marimba or violins. It can't play deep bass.
+- Put a big hit at the end of a chunk.
+- For a quiet part ask for fewer instruments, not for silence.
 
-Copy `templates/music.json` to `../planning/<slug>/video/music/plan.json` and replace every `<...>`. Repeat the middle chunk for each part of the story.
-
-- One chunk per part of the story, 3 seconds or longer, so join short shots. A chunk starts on the cut where its part starts. A shot starts 0.12 s before its line in the `.srt`, 0.3 s in a landscape video.
-- The first chunk gets 2 s more than its part and the last one 6 s more. The model starts softly and ends early, and the mix cuts both ends off.
-- The first chunk sets the sound of the whole track. Decide the genre, the mood, the instruments, the tempo and the key there. Write all styles in English and name no artist or song.
-- Choose instruments a phone can play, such as plucked strings, marimba, violins and light percussion. Bass and drones may support them, but alone they are silent on a phone.
-- No lead melody, it competes with the voice.
-- Each later chunk says what keeps playing and what changes, so the music turns where the picture turns. Put a big hit at the very end of a chunk. It lands about half a second late, which `<start>` in the mix corrects.
-- For a quiet part ask for fewer instruments that stay clearly audible. "Near silence" comes out too quiet to hear.
-- End on the full arrangement. A fade or a reverb tail leaves the last seconds empty.
-
-Before you send it, check that the durations add up to the video plus 8 s and that every chunk starts on its cut.
-
-### Request
-
-If `music/track.mp3` exists, use it. Otherwise:
+**Request.**
 
 ```
-curl -sS --fail-with-body -D music/track.headers -o music/track.mp3 -H "xi-api-key: $ELEVENLABS_API_KEY" -H "Content-Type: application/json" -d @music/plan.json https://api.elevenlabs.io/v1/music
+curl -sS --fail-with-body -o music/track.mp3 -H "xi-api-key: $ELEVENLABS_API_KEY" -H "Content-Type: application/json" -d @music/plan.json https://api.elevenlabs.io/v1/music
 ```
 
-After an error `track.mp3` holds the message: read it and delete the file. Keep `plan.json` and `track.headers` with the track. With the `song-id` from the headers a later plan can keep the good parts: a chunk `{ "song_id": "...", "range": { "start_ms": 0, "end_ms": 9000 } }` repeats that stretch unchanged.
-
-### Track checks
-
-You cannot hear the track, so measure what a phone plays of it, the sound above 250 Hz:
+**Check.** You cannot hear the track. This prints its loudness, then its loudness above 250 Hz, which is what a phone plays, and draws that part as a wave:
 
 ```
-ffmpeg -hide_banner -nostats -i music/track.mp3 -af ebur128 -f null - 2>&1 | grep "I:" | tail -1
-ffmpeg -hide_banner -nostats -i music/track.mp3 -af highpass=f=250,ebur128 -f null - 2>&1 | grep "I:" | tail -1
-ffmpeg -hide_banner -nostats -i music/track.mp3 -af highpass=f=250,silencedetect=n=-30dB:d=0.4 -f null - 2>&1 | grep silence_
-ffmpeg -y -loglevel error -i music/track.mp3 -filter_complex "aformat=channel_layouts=mono,highpass=f=250,showwavespic=s=1200x200:scale=sqrt" music/wave.png
+ffmpeg -y -hide_banner -nostats -i music/track.mp3 -filter_complex "ebur128=framelog=quiet,highpass=f=250,ebur128=framelog=quiet,aformat=channel_layouts=mono,showwavespic=s=1200x200:scale=sqrt" music/wave.png 2>&1 | grep "I:"
 ```
 
-- The second loudness is at most 3 LU below the first. A bigger drop means mostly bass.
-- No silence between the first 2 s and the end of the video, unless the plan has a break there.
-- The wave rises, drops and hits where the plan says. Where it is almost flat, the music is too quiet to hear under a voice.
+The second number is at most 3 below the first, and the wave rises, drops and hits where the plan says. Where it is almost flat, nobody hears the music. Repair what you can in the mix and tell the user about the rest.
 
-Repair what you can in the mix. A track that fails and can't be repaired is still mixed in and shown to the user.
-
-### Mix
-
-The picture is copied, so this needs no new render. `<voice gain>` is -14.2 minus the loudness of the video and `<music gain>` is -18.2 minus the loudness of the track, both from the first check command. `<start>` is where the video begins in the track, about 2.5: set it so that the most important hit lands on its cut. To see the hit up close, add `-ss` and `-t` before `-i` in the wave command. `<fade>` is the length of the video minus 0.3.
+**Mix.** `<voice>` is -14.2 minus the loudness of the video (`ffmpeg -i in.mp4 -af ebur128 -f null -`), `<music>` is -18.2 minus the loudness of the track. `<start>` is about 2.5: set it so that the main hit lands on its cut. `<fade>` is the length of the video minus 0.3.
 
 ```
-ffmpeg -i in.mp4 -i music/track.mp3 -filter_complex "[0:a]volume=<voice gain>dB,aformat=channel_layouts=stereo,asplit[voice][key];[1:a]atrim=start=<start>,asetpts=PTS-STARTPTS,volume=<music gain>dB,afade=t=out:st=<fade>:d=0.3[music];[music][key]sidechaincompress=threshold=0.03:ratio=1.6:attack=20:release=400[bed];[voice][bed]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.8:level=0[mix]" -map 0:v -map "[mix]" -c:v copy -c:a aac -b:a 192k -movflags +faststart out.mp4
+ffmpeg -i in.mp4 -i music/track.mp3 -filter_complex "[0:a]volume=<voice>dB,aformat=channel_layouts=stereo,asplit[voice][key];[1:a]atrim=start=<start>,asetpts=PTS-STARTPTS,volume=<music>dB,afade=t=out:st=<fade>:d=0.3[music];[music][key]sidechaincompress=threshold=0.03:ratio=1.6:attack=20:release=400[bed];[voice][bed]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.8:level=0[mix]" -map 0:v -map "[mix]" -c:v copy -c:a aac -b:a 192k -movflags +faststart out.mp4
 ```
 
-The music then sits about 12 dB under the voice and rises in the pauses. Repairs go into the `[music]` chain, before `afade`:
-
-- A part that is too quiet: `volume=6dB:enable='between(t,28,36)'`, in seconds of the video.
-- An ending that comes too late: cut a stretch out of a steady part with two `atrim` and join them with `acrossfade=d=0.06`.
-
-Check that the result measures -14 LUFS, give or take 1, and is as long as the video. Then ask the user to listen on a phone, and tell them which checks failed, what you repaired and what another track would cost. If they ask for one, change only what they name in the plan.
+To raise a quiet part, add `volume=6dB:enable='between(t,28,36)'` before `afade`. The result measures about -14 LUFS.
 
 ## Checks
 
