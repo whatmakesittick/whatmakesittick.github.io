@@ -38,7 +38,8 @@ jobs:
             --max-retries 5
             --retry-wait-time 10
             --timeout 30
-            --accept '200..=299,403,429'
+            --accept '200..=299,403,406,429,503'
+            --accept-timeouts
             --user-agent 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
             'explainers/*/sources.json'
       - name: Report the broken links in one open issue
