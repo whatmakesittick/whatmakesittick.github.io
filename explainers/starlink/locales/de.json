@@ -1,15 +1,15 @@
 {
   "meta": {
-    "title": "Wie Starlink Sie erreicht",
+    "title": "Wie Starlink das Internet aufs Meer bringt",
     "eyebrow": "Starlink",
-    "tagline": "Auf einem Segelboot mitten im Ozean drücken Sie auf „Senden“. Folgen Sie Ihrer Nachricht hinauf zu einem Satelliten, per Laser weiter und hinunter nach London. Und finden Sie heraus, warum die Antwort da ist, bevor Sie blinzeln können.",
-    "description": "Folgen Sie einer Nachricht in 3D vom Boot nach London und zurück: wie eine flache Schüssel zielt und warum Tausende Starlink-Satelliten so tief fliegen.",
-    "summary": "Weit draußen auf dem Meer drücken Sie auf „Senden“. Folgen Sie Ihrer Nachricht zu einem Satelliten, per Laser weiter und hinunter nach London. Nach etwa 50 ms ist die Antwort da.",
-    "socialAlt": "Ein Segelboot in der Dämmerung auf dem dunklen, gewölbten Atlantik. Eine leuchtende Linie steigt zu einem goldenen Satelliten auf, läuft über zwei weitere und endet in Irland, daneben der Titel „Wie Starlink Sie erreicht“"
+    "tagline": "Sie sitzen in einem Boot mitten auf dem Ozean und drücken auf „Senden“. Noch bevor Sie blinzeln können, ist die Antwort da. Wie geht das? Folgen Sie Ihrer Nachricht hinauf zu einem Satelliten, per Laser weiter und hinunter nach London.",
+    "description": "Folgen Sie in 3D einer Nachricht vom Boot nach London und zurück: wie die Schüssel zielt, warum Starlink so tief fliegt und Tausende Satelliten braucht.",
+    "summary": "Auf einem Boot auf hoher See drücken Sie auf „Senden“. Ihre Nachricht geht zu einem Satelliten, per Laser weiter und hinunter nach London. Nach etwa 50 ms ist die Antwort da.",
+    "socialAlt": "Ein Segelboot in der Dämmerung auf dem dunklen, gewölbten Atlantik. Eine leuchtende Linie steigt zu einem goldenen Satelliten auf, führt über zwei weitere und endet in Irland, daneben der Titel „Wie Starlink das Internet aufs Meer bringt“"
   },
   "stage": {
-    "label": "Interaktives Modell einer Nachricht, die über Starlink-Satelliten reist",
-    "gauge": "Ihre Nachricht"
+    "label": "Interaktives Modell vom Weg einer Nachricht über Starlink-Satelliten",
+    "gauge": "Wo Ihre Nachricht gerade ist"
   },
   "timeline": {
     "label": "Verlauf der Reise",
@@ -28,9 +28,9 @@
       "race": "Wettrennen",
       "launch": "Start",
       "climb": "Aufstieg",
-      "work": "Im Dienst",
+      "work": "Im Einsatz",
       "dodge": "Ausweichen",
-      "fall": "Verglühen"
+      "fall": "Abstieg"
     },
     "jump": {
       "send": "Zur Wartezeit in der Schüssel springen",
@@ -39,23 +39,23 @@
       "down": "Zum Weg hinunter nach Irland springen",
       "london": "Nach London springen",
       "back": "Zum Rückweg zum Boot springen",
-      "launch": "Zu dem Moment springen, in dem der Stapel auseinandertreibt",
+      "launch": "Zum Aussetzen der Satelliten springen",
       "climb": "Zum Aufstieg springen",
-      "work": "Zu den Jahren im Dienst springen",
-      "dodge": "Zu dem Moment springen, in dem der Satellit ausweicht",
-      "fall": "Zum Verglühen springen"
+      "work": "Zu den Jahren im Einsatz springen",
+      "dodge": "Zum Ausweichmanöver springen",
+      "fall": "Zum Abstieg springen"
     },
     "detail": {
-      "send": "die Frage wartet in der Schüssel, bis sie an der Reihe ist",
-      "up": "die Frage geht per Funk hinauf zum ersten Satelliten",
-      "space": "die Frage läuft über die Satelliten",
-      "down": "die Frage geht hinunter zur Bodenstation in Irland",
-      "london": "die Frage läuft durch Glasfaser nach London, und die Antwort macht sich auf den Weg",
+      "send": "die Nachricht wartet in der Schüssel, bis sie an der Reihe ist",
+      "up": "die Nachricht geht per Funk hinauf zum ersten Satelliten",
+      "space": "die Nachricht läuft über die Satelliten",
+      "down": "die Nachricht geht hinunter zur Bodenstation in Irland",
+      "london": "die Nachricht läuft durch Glasfaser nach London, und die Antwort macht sich auf den Weg",
       "back": "die Antwort kommt auf demselben Weg zum Boot zurück",
-      "race": "Licht im All und Licht im Glas laufen um die Wette",
-      "launch": "der Satellitenstapel treibt auseinander",
+      "race": "das Licht im All und das Licht im Kabel laufen um die Wette",
+      "launch": "die Satelliten lösen sich vom Stapel und treiben auseinander",
       "climb": "der Satellit steigt mit seinem Ionentriebwerk auf",
-      "work": "der Satellit ist auf seiner Arbeitshöhe, ab und zu läuft das Triebwerk",
+      "work": "der Satellit ist auf seiner Einsatzhöhe und schaltet ab und zu das Triebwerk ein",
       "dodge": "der Satellit weicht einem alten Raketenteil aus",
       "fall": "der Satellit sinkt und verglüht in der Atmosphäre"
     }
@@ -91,16 +91,16 @@
     "stageOptions": {
       "launch": "Start",
       "climb": "Aufstieg",
-      "work": "Im Dienst",
+      "work": "Im Einsatz",
       "dodge": "Ausweichen",
-      "fall": "Verglühen"
+      "fall": "Abstieg"
     },
     "groups": {
       "antennas": "Anzahl der Antennen",
       "height": "Höhe des Satelliten",
       "race": "Strecke für das Wettrennen wählen",
-      "net": "Wie viele Satelliten zu sehen sind",
-      "stage": "Abschnitt im Leben des Satelliten wählen"
+      "net": "Zahl der gezeigten Satelliten",
+      "stage": "Flugabschnitt wählen"
     },
     "views": {
       "beams": {
@@ -140,29 +140,29 @@
     "degrees": "{{value}}°",
     "aboutDegrees": "etwa {{value}}°",
     "aboutPercent": "etwa {{value}} %",
-    "trillionths": "{{value}} billionstel Sekunden",
+    "trillionths": "{{value}} Billionstelsekunden",
     "seconds": "{{value}} s",
     "atLeast": "mindestens {{value}}",
     "about": "etwa {{value}}",
     "changes": "{{changed}} von {{total}}",
-    "mostlyNone": "meistens keinen",
-    "never": "keinen",
+    "mostlyNone": "meistens keiner",
+    "never": "keiner",
     "pickRace": "erst eine Strecke wählen",
     "where": {
       "dish": "in der Schüssel",
-      "up": "auf dem Weg hinauf",
+      "up": "auf dem Weg nach oben",
       "satellite": "in einem Satelliten",
       "laser": "zwischen Satelliten",
-      "down": "auf dem Weg hinunter",
+      "down": "auf dem Weg nach unten",
       "station": "in der Bodenstation",
       "cable": "in der Glasfaser",
       "server": "im Rechenzentrum",
-      "race": "im Wettrennen",
-      "launch": "beim Lösen vom Stapel",
-      "climb": "im Aufstieg",
-      "work": "auf Arbeitshöhe",
+      "race": "beim Wettrennen",
+      "launch": "löst sich vom Stapel",
+      "climb": "beim Aufstieg",
+      "work": "auf Einsatzhöhe",
       "dodge": "beim Ausweichen",
-      "fall": "im Sinkflug"
+      "fall": "beim Abstieg"
     },
     "age": {
       "launch": "nach etwa einer Stunde",
@@ -179,69 +179,69 @@
     },
     "stageWhen": {
       "launch": "etwa eine Stunde nach dem Abheben",
-      "climb": "ungefähr in den ersten zwei Monaten",
+      "climb": "etwa in den ersten zwei Monaten",
       "work": "etwa fünf Jahre lang",
-      "dodge": "wenn ein Zusammenstoß wahrscheinlicher ist als etwa 3 zu 10 Millionen",
-      "fall": "ungefähr in den letzten drei bis vier Monaten"
+      "dodge": "wenn das Risiko eines Zusammenstoßes höher ist als etwa 3 zu 10 Millionen",
+      "fall": "etwa in den letzten drei bis vier Monaten"
     },
     "stageFact": {
-      "launch": "bis zu 29 Satelliten treiben auseinander, in etwa 300 km Höhe",
-      "climb": "ein Ionentriebwerk hebt ihn von 300 auf 480 km",
-      "work": "dünne Luft bremst ihn, deshalb läuft das Triebwerk etwa einmal am Tag",
-      "dodge": "alle Satelliten zusammen sind im halben Jahr bis Mai 2026 etwa 207.000-mal ausgewichen",
-      "fall": "er verglüht fast vollständig"
+      "launch": "bis zu 29 Satelliten treiben in etwa 300 km Höhe auseinander",
+      "climb": "das Ionentriebwerk bringt den Satelliten von 300 auf 480 km Höhe",
+      "work": "die dünne Luft bremst den Satelliten, deshalb läuft etwa einmal am Tag das Triebwerk",
+      "dodge": "im halben Jahr bis Mai 2026 sind alle Satelliten zusammen etwa 207.000-mal ausgewichen",
+      "fall": "am Ende verglüht der Satellit fast vollständig"
     }
   },
   "chapters": {
     "dish": {
-      "aim": "So weit neigt sich der Strahl",
+      "aim": "Neigung des Strahls",
       "left": "Nach links",
       "right": "Nach rechts",
-      "delay": "Verzögerung von einer Antenne zur nächsten",
+      "delay": "Verzögerung von Antenne zu Antenne",
       "width": "Breite des echten Strahls",
-      "strength": "Signalstärke, verglichen mit senkrecht nach oben",
-      "scale": "Wir zeichnen höchstens 16 Antennen, und zwar in einer einzigen Reihe. Die Wellen sind hier etwa dreimal so lang wie in Wirklichkeit, und der Strahl ist etwa dreimal so breit. Echte Wellen bewegen sich rund 20 Milliarden Mal schneller, und niemand könnte sie sehen. Bei 1 oder 4 Antennen haben wir die Wellen heller gemacht, sonst wären sie kaum zu sehen. Die Zahlen unter dem Regler gelten für die echte Schüssel. Wir haben sie mit den üblichen Formeln für solche Antennen berechnet. Wenn Sie auf „Abspielen“ drücken, zeichnen wir das Boot und die Satelliten viele Tausend Mal größer, als sie sind. Sonst wären sie nicht zu finden."
+      "strength": "Signalstärke im Vergleich zum senkrechten Strahl",
+      "scale": "In der echten Schüssel stecken mehr als tausend Antennen. Wir zeichnen höchstens 16, und zwar in einer einzigen Reihe. Die Wellen sind hier etwa dreimal so lang wie in Wirklichkeit, und auch der Strahl ist etwa dreimal so breit. Echte Wellen sind außerdem rund 20 Milliarden Mal schneller, und sehen könnte sie niemand. Bei 1 oder 4 Antennen haben wir die Wellen heller gezeichnet, weil sie sonst kaum auffallen würden. Die Zahlen unter dem Regler gelten dagegen für die echte Schüssel. Wir haben sie mit den üblichen Formeln für solche Antennen berechnet. Wenn Sie auf „Abspielen“ drücken, sind das Boot und die Satelliten viele Tausend Mal größer gezeichnet als in Wirklichkeit, damit Sie sie überhaupt finden."
     },
     "low": {
       "height": "Höhe des Satelliten",
       "lower": "Tiefer",
       "higher": "Höher",
-      "trip": "So lange braucht Licht einmal hinauf und hinunter",
-      "across": "So breit ist der Kreis, den der Satellit sieht",
-      "fewest": "Nötige Satelliten für die ganze Erde, theoretisch",
-      "scale": "Die Erde und die Höhe des Satelliten sind hier maßstabsgetreu. Das Boot und den Satelliten selbst zeichnen wir viele Tausend Mal größer, als sie sind. Der Satellit, den Sie verschieben, ist nur zum Ausprobieren da. In 35.786 km Höhe stünde ein echter Satellit über dem Äquator und nicht genau über Ihrem Boot. Wir rechnen so: Ein Satellit sieht Sie, wenn er mindestens 25° über Ihrem Horizont steht. Das ist eine typische Grenze für diese Art von Internet."
+      "trip": "So lange braucht Licht hinauf und wieder hinunter",
+      "across": "Durchmesser des abgedeckten Gebiets",
+      "fewest": "Satelliten für die ganze Erde, rein theoretisch",
+      "scale": "Die Erde und die Höhe des Satelliten sind hier maßstabsgetreu, das Boot und der Satellit selbst dagegen viele Tausend Mal größer gezeichnet als in Wirklichkeit. Den Satelliten, den Sie verschieben, gibt es nicht. Er ist nur zum Ausprobieren da. In 35.786 km Höhe würde ein echter Satellit über dem Äquator stehen und nicht senkrecht über Ihrem Boot. In Reichweite ist ein Satellit bei uns, wenn er mindestens 25° über Ihrem Horizont steht. Das ist eine typische Grenze für diese Art von Internet."
     },
     "choice": {
       "time": "Vergangene Zeit",
       "now": "Jetzt",
-      "later": "Vier Minuten später",
-      "distance": "Entfernung zu Ihrem Satelliten",
+      "later": "In vier Minuten",
+      "distance": "Entfernung zum Satelliten",
       "elevation": "Winkel über dem Horizont",
-      "changes": "So oft fiel die Wahl auf einen neuen Satelliten",
+      "changes": "Satellitenwechsel bisher",
       "trip": "Ganze Reise, hin und zurück",
-      "scale": "Welche Satelliten das echte Netz wählen würde, wissen wir nicht. Die Regel hier ist unsere eigene: Alle 15 Sekunden wird neu gewählt, am liebsten ein Satellit hoch am Himmel. Die Satelliten stehen dort, wo unsere Rechnung sie hinsetzt, und nicht dort, wo die echten heute sind. Die Drehung der Erde haben wir in diesem Kapitel weggelassen. Der Weg Ihrer Nachricht ist nur einer von vielen möglichen. Auf einem schlechteren kann die Reise 100 ms oder länger dauern."
+      "scale": "Welche Satelliten das echte Netz wählen würde, wissen wir nicht. Deshalb haben wir uns eine eigene Regel ausgedacht: Alle 15 Sekunden wird neu gewählt, und Satelliten hoch am Himmel haben Vorrang. Auch wo die Satelliten fliegen, haben wir selbst berechnet, die echten sind heute also woanders. Die Drehung der Erde lassen wir in diesem Kapitel weg. Der Weg Ihrer Nachricht ist nur einer von vielen möglichen, und auf einem schlechteren kann die Reise 100 ms oder länger dauern."
     },
     "laser": {
-      "reach": "Längste Strecke ohne Laser",
+      "reach": "Größte Entfernung ohne Laser",
       "reachValue": "etwa 1.700 km",
-      "speed": "Licht im All, verglichen mit Glas",
+      "speed": "Licht im All, verglichen mit Licht in Glas",
       "speedValue": "fast anderthalbmal so schnell",
-      "space": "Licht durchs All",
-      "glass": "Licht durch Glas",
-      "scale": "Wo genau die Nachricht ihre 24 ms Wartezeit verbringt, ist nicht veröffentlicht. Wie wir sie auf den Weg verteilen, ist unsere eigene Schätzung. Funkwellen und Laserlicht sind von der Seite unsichtbar, deshalb haben wir sie sichtbar gemacht. Das Glasfaserkabel im Wettrennen ist vollkommen gerade. So ein Kabel gibt es nicht. Auch die Zahl der Satelliten im Wettrennen haben wir selbst festgelegt."
+      "space": "Licht im All",
+      "glass": "Licht im Kabel",
+      "scale": "Etwa 24 ms lang kommt Ihre Nachricht gar nicht voran. Wo genau das geschieht, ist nicht veröffentlicht, und wie wir diese Zeit auf den Weg verteilen, ist deshalb unsere eigene Schätzung. Funkwellen und Laserlicht kann man von der Seite eigentlich nicht sehen, also haben wir sie sichtbar gemacht. Das Kabel im Wettrennen ist schnurgerade, so eines gibt es in Wirklichkeit nicht. Auch wie viele Satelliten am Wettrennen teilnehmen, haben wir selbst festgelegt."
     },
     "net": {
       "latitude": "Ihr Breitengrad",
       "equator": "Äquator",
       "pole": "Richtung Pol",
       "count": "Gezeigte Satelliten, Stand Dezember 2026",
-      "inView": "Davon sieht Ihre Schüssel im Durchschnitt",
-      "scale": "Hier fliegen alle Satelliten in 480 km Höhe. In Wirklichkeit fliegen die Gruppen in etwa 460 bis 490 km Höhe. Wie viele Umlaufbahnen jede Gruppe hat, ist nicht veröffentlicht, deshalb haben wir die Zahl selbst gewählt. Auch welche Satelliten durch die dünnen Linien verbunden sind, haben wir festgelegt. Die Punkte sind viel zu groß. Alles läuft 60-mal schneller als in Wirklichkeit, auch die Drehung der Erde. Die zeigen wir nur anders: Die Erde steht im Bild still, und dafür wandern die Umlaufbahnen langsam nach Westen."
+      "inView": "Davon im Schnitt in Reichweite Ihrer Schüssel",
+      "scale": "Hier fliegen alle Satelliten in 480 km Höhe. In Wirklichkeit sind es je nach Gruppe etwa 460 bis 490 km. Wie viele Umlaufbahnen jede Gruppe hat, ist nicht veröffentlicht, deshalb haben wir die Zahl selbst festgelegt. Auch welche Satelliten die dünnen Linien verbinden, haben wir uns ausgesucht. Die Punkte sind viel zu groß. Alles läuft 60-mal schneller ab als in Wirklichkeit, auch die Drehung der Erde. Die zeigen wir nur anders: Im Bild steht die Erde still, und stattdessen wandern die Umlaufbahnen langsam nach Westen."
     },
     "life": {
       "when": "Wann",
-      "fact": "Was geschieht",
-      "scale": "Die Höhen sind maßstabsgetreu. Die Satelliten zeichnen wir viele Tausend Mal größer, als sie sind. Ein Leben von mehr als fünf Jahren haben wir in 42 Sekunden gepresst, und wie lange jeder Abschnitt hier dauert, haben wir selbst festgelegt. Auch das Raketenteil haben wir uns ausgedacht, und ebenso, wie weit der Satellit ihm ausweicht."
+      "fact": "Was passiert",
+      "scale": "Die Höhen sind maßstabsgetreu, die Satelliten dagegen viele Tausend Mal größer gezeichnet als in Wirklichkeit. Mehr als fünf Jahre haben wir auf 42 Sekunden zusammengedrängt und dabei selbst festgelegt, wie lange jeder Abschnitt dauert. Auch das Raketenteil haben wir erfunden, und ebenso, wie weit der Satellit ihm ausweicht."
     }
   },
   "parts": {
@@ -255,8 +255,8 @@
     "laser": "Laserlicht",
     "cable": "Glasfaser",
     "radio": "Funkstrahl",
-    "ladderSatellite": "Testsatellit",
-    "area": "Blickfeld des Satelliten",
+    "ladderSatellite": "gedachter Satellit",
+    "area": "abgedecktes Gebiet",
     "lowOrbit": "480 km Höhe",
     "reader": "Sie",
     "net": "Satelliten",
@@ -271,53 +271,53 @@
   },
   "sections": {
     "dish": {
-      "title": "Zielen, ohne sich zu bewegen",
-      "p1": "Sie sind auf einem Segelboot mitten im Nordatlantik, rund 2.400 km von Irland entfernt. Sie schreiben eine Nachricht und drücken auf „Senden“. Die Nachricht geht nach London in ein Rechenzentrum, ein Gebäude voller Computer, und von dort kommt die Antwort zu Ihnen zurück. Das alles dauert etwa 50 Millisekunden (ms), also 50 Tausendstelsekunden. Selbst das kürzeste Blinzeln dauert doppelt so lange. Wir zeigen die Reise 400-mal langsamer. Drücken Sie auf „Abspielen“ und folgen Sie Ihrer Nachricht, oder bleiben Sie erst einmal an Deck.",
-      "p2": "Die <strong>Schüssel</strong> vor Ihnen ist so flach wie ein Tablett. Sie misst 59 mal 38 cm, wiegt 2,9 kg und hat keinen Motor. Hoch über ihr rast ein Satellit über den Himmel, und genau dorthin muss die Schüssel Ihre Nachricht schicken. Wie kann sie zielen, wenn sie sich nicht drehen kann?",
-      "p3": "In ihr stecken mehr als tausend <strong>kleine Antennen</strong>, und alle senden dieselbe Funkwelle. Wie eine Welle im Wasser geht sie auf und ab. Über der Schüssel treffen die Wellen aller Antennen zusammen. Wo Wellenberg auf Wellenberg trifft, wird das Signal stärker. Wo ein Wellenberg auf ein Wellental trifft, löschen sie sich gegenseitig aus. Übrig bleibt ein <strong>Strahl</strong>: eine Richtung, in der das Signal stark ist. Senden alle Antennen gleichzeitig, zeigt der Strahl senkrecht nach oben. Senden die rechten einen winzigen Moment später, neigt er sich nach rechts. Probieren Sie es mit dem Regler aus.",
-      "p4": "Wie viel später? Neigt sich der Strahl um 34°, wartet jede Antenne etwa 24 billionstel Sekunden länger als die vor ihr. Und warum so viele Antennen? Drücken Sie auf „1 Antenne“, und die Wellen laufen in alle Richtungen. Drücken Sie auf „4 Antennen“, dann auf „16 Antennen“, und ein Strahl entsteht. Je mehr Antennen nebeneinanderliegen, desto schmaler wird er. Der Strahl der echten Schüssel ist nur etwa 2 bis 3 Grad breit.",
-      "p5": "Schieben Sie den Regler jetzt ganz zur Seite. Der Strahl wird breiter und schwächer. Deshalb arbeitet die Schüssel nur bis 55° zu jeder Seite. Der Satellit, auf den sie zielt, fliegt nur 480 km hoch. Ältere Internetsatelliten fliegen etwa 75-mal so hoch. Warum bleibt Starlink so tief?"
+      "title": "Wie die Schüssel ohne Motor zielt",
+      "p1": "Sie sind auf einem Segelboot mitten im Nordatlantik, rund 2.400 km von Irland entfernt. Sie tippen eine Nachricht und drücken auf „Senden“, und schon geht sie nach London in ein Rechenzentrum, ein großes Gebäude voller Computer. Von dort kommt die Antwort zu Ihnen zurück. Das alles dauert etwa 50 Millisekunden (ms), also 50 Tausendstelsekunden. Selbst das schnellste Blinzeln dauert doppelt so lange, deshalb zeigen wir die Reise 400-mal langsamer. Drücken Sie auf „Abspielen“ und reisen Sie Ihrer Nachricht hinterher, oder sehen Sie sich erst einmal an Deck um.",
+      "p2": "Die <strong>Schüssel</strong> vor Ihnen ist flach wie ein Tablett, misst 59 mal 38 cm und wiegt 2,9 kg. Motoren hat sie keine, sie kann sich also nicht drehen. Hoch oben aber rast ein Satellit über den Himmel, und genau dorthin muss Ihre Nachricht. Wie kann die Schüssel da überhaupt zielen?",
+      "p3": "In ihr stecken mehr als tausend <strong>kleine Antennen</strong>, und alle senden die gleiche Funkwelle aus. Funkwellen haben Berge und Täler, genau wie Wellen auf dem Wasser, und über der Schüssel überlagern sich die Wellen aller Antennen. Wo zwei Wellenberge zusammentreffen, wird das Signal stärker. Wo ein Wellenberg auf ein Wellental trifft, löschen sich die beiden gegenseitig aus. Am Ende ist das Signal nur in einer einzigen Richtung stark, und das ist der <strong>Strahl</strong>. Senden alle Antennen im selben Moment, zeigt er senkrecht nach oben. Senden die Antennen rechts einen winzigen Augenblick später, neigt er sich nach rechts. Ziehen Sie am Regler, dann sehen Sie es selbst.",
+      "p4": "Die Verzögerung ist winzig: Damit sich der Strahl um 34° neigt, sendet jede Antenne nur etwa 24 Billionstelsekunden später als ihre Nachbarin. Und warum sind es so viele Antennen? Drücken Sie auf „1 Antenne“, und die Wellen laufen in alle Richtungen auseinander. Drücken Sie dann auf „4 Antennen“ und auf „16 Antennen“, und Sie können zusehen, wie ein Strahl entsteht. Je mehr Antennen nebeneinanderliegen, desto schmaler wird er. Bei der echten Schüssel ist er nur etwa 2 bis 3 Grad breit.",
+      "p5": "Schieben Sie den Regler jetzt ganz zur Seite. Dabei wird der Strahl breiter und schwächer, und deshalb neigt ihn die Schüssel nie um mehr als 55°. Der Satellit, auf den sie zielt, fliegt nur 480 km hoch, ältere Internetsatelliten dagegen etwa 75-mal so hoch. Warum bleibt Starlink so nah an der Erde?"
     },
     "low": {
-      "title": "Warum Starlink so tief fliegt",
-      "p1": "Jetzt sehen Sie Ihr Boot von außen und senkrecht darüber einen Satelliten in 480 km Höhe. Ungefähr in dieser Höhe fliegen die meisten Starlink-Satelliten. Das klingt nach viel, aber von der Südküste Irlands bis nach London ist es weiter. Wäre die Erde ein Globus mit 30 cm Durchmesser, würde der Satellit nur etwa einen Zentimeter darüber fliegen.",
-      "p2": "Älteres Satelliteninternet kommt von viel weiter oben, aus 35.786 km Höhe. Diese Höhe ist etwas Besonderes. Ein Satellit umrundet die Erde dort genauso schnell, wie sie sich selbst dreht. Vom Boden aus steht er deshalb immer an derselben Stelle am Himmel, und Sie müssen Ihre Schüssel nur einmal ausrichten. Das klingt sehr praktisch. Drücken Sie auf „35.786 km“, oder ziehen Sie den Regler langsam nach rechts, und achten Sie auf die kleinen Lichtpunkte.",
-      "p3": "Ihre Nachricht fliegt als Funkwelle nach oben, und Funkwellen sind so schnell wie Licht: 300.000 km in einer Sekunde. Schneller ist nichts. Für 480 km hinauf und wieder hinunter braucht sie 3,2 ms. Für 35.786 km hinauf und wieder hinunter sind es 239 ms. Und einmal reicht nicht: Erst geht Ihre Frage hinauf und hinunter, dann die Antwort. Das ist fast eine halbe Sekunde, nur für den Weg. Mit allem, was noch dazukommt, dauert es bei dieser Art von Internet mehr als eine halbe Sekunde bis zur Antwort.",
-      "p4": "Ist tiefer also immer besser? Nein, denn ein tiefer Satellit sieht nicht viel. Aus 480 km Höhe sieht er einen Kreis mit etwa 1.700 km Durchmesser. Das sind nur 0,4 % der Erde. Um sie ganz zu sehen, bräuchte man theoretisch mindestens etwa 230 Satelliten. Aus 35.786 km Höhe genügen theoretisch fünf. Aber die stehen alle über dem Äquator, und bis zu den Polen sehen sie in der Praxis nicht.",
-      "p5": "Es gibt noch ein zweites Problem. Ein tiefer Satellit kann nicht über einem Ort stehen bleiben. Er fliegt mit etwa 27.000 km/h und ist in ungefähr anderthalb Stunden einmal um die ganze Erde. Der Satellit über Ihrem Boot ist also bald weg. Wie bleiben Sie trotzdem verbunden?"
+      "title": "Warum die Satelliten so tief fliegen",
+      "p1": "Jetzt sehen Sie Ihr Boot von der Seite, und senkrecht darüber fliegt in 480 km Höhe ein Satellit. Ungefähr so hoch fliegen die meisten Starlink-Satelliten. Das klingt weit weg, doch von der Südküste Irlands bis nach London ist es noch weiter. Wäre die Erde ein Globus mit 30 cm Durchmesser, würde der Satellit nur etwa einen Zentimeter darüber fliegen.",
+      "p2": "Ältere Internetsatelliten fliegen viel höher, in 35.786 km Höhe, und das aus gutem Grund. Dort oben braucht ein Satellit für eine Runde um die Erde genauso lange wie die Erde für eine Drehung um sich selbst. Vom Boden aus gesehen steht er deshalb immer an derselben Stelle am Himmel, und Sie müssen Ihre Schüssel nur ein einziges Mal ausrichten. Das klingt sehr praktisch. Drücken Sie auf „35.786 km“ oder ziehen Sie den Regler langsam nach rechts, und achten Sie dabei auf die kleinen Lichtpunkte.",
+      "p3": "Ihre Nachricht reist als Funkwelle nach oben, und Funkwellen sind so schnell wie das Licht: 300.000 km in einer Sekunde. Schneller geht es nicht. Bis auf 480 km Höhe und wieder zurück dauert es 3,2 ms, bis auf 35.786 km und wieder zurück dagegen 239 ms. Und diesen Weg muss das Signal zweimal zurücklegen, erst mit Ihrer Nachricht und dann mit der Antwort. Das macht fast eine halbe Sekunde allein für die Strecke. Weil noch einiges dazukommt, warten Sie am Ende mehr als eine halbe Sekunde auf eine Antwort.",
+      "p4": "Also je tiefer, desto besser? Nicht ganz, denn ein tief fliegender Satellit deckt nur einen kleinen Teil der Erde ab. Aus 480 km Höhe erreicht er einen Kreis von etwa 1.700 km Durchmesser, gerade einmal 0,4 % der Erdoberfläche. Für die ganze Erde bräuchte man theoretisch mindestens rund 230 Satelliten. In 35.786 km Höhe würden theoretisch fünf genügen. Die stehen allerdings alle über dem Äquator, und deshalb reicht ihr Signal in der Praxis nicht bis zu den Polen.",
+      "p5": "Die Sache hat noch einen Haken: Ein tief fliegender Satellit kann nicht über einem Ort stehen bleiben. Er ist mit etwa 27.000 km/h unterwegs und umrundet die Erde in ungefähr anderthalb Stunden. Der Satellit über Ihrem Boot verschwindet also bald hinter dem Horizont. Wie bleiben Sie trotzdem verbunden?"
     },
     "choice": {
-      "title": "Alle 15 Sekunden eine neue Wahl",
-      "p1": "Ist der Satellit bei etwa 27.000 km/h nicht schon weg, bevor Ihre Antwort da ist? Nein. In 50 ms kommt er nur etwa 400 Meter weit. Für Ihre Nachricht stehen die Satelliten fast still. Für Sie nicht, denn Sie wollen länger als 50 ms verbunden bleiben.",
-      "p2": "Über Ihrem Boot sind immer mehrere Dutzend Satelliten in Sicht, und alle bewegen sich. Der Strahl zeigt Ihnen, welchen davon Ihre Schüssel gerade nutzt. Ziehen Sie am Regler und lassen Sie vier Minuten vergehen. Kein Satellit bleibt lange bei Ihnen. Spätestens nach etwa 4 Minuten steht er zu tief am Himmel, und die meisten sind noch früher weg.",
-      "p3": "Das Netz muss also immer wieder neu wählen. Alle 15 Sekunden entscheidet es, welcher Satellit welche Schüssel versorgt, und das überall auf der Erde im selben Moment. Es muss nicht jedes Mal ein neuer Satellit sein. Das Netz kann auch noch einmal denselben nehmen. Am liebsten sind ihm Satelliten, die hoch am Himmel stehen.",
-      "p4": "Warum gerade die? Achten Sie auf die Entfernung. Ein Satellit direkt über Ihnen ist 480 km entfernt. Bei einem, der tief am Himmel steht, sind es etwa 1.000 km, und das Signal muss doppelt so weit. Wählt das Netz einen neuen Satelliten, springt der Strahl zu ihm. An Deck bewegt sich nichts.",
-      "p5": "Ihre Nachricht ist jetzt bei einem Satelliten. Sie muss aber nach London, und der Weg dorthin führt über eine <strong>Bodenstation</strong> an der irischen Küste. Das ist eine Gruppe großer Antennen, von der ein Kabel ins normale Internet führt. Ihr Satellit ist zu weit weg, um diese Station zu sehen. Wohin schickt er Ihre Nachricht also?"
+      "title": "Damit die Verbindung nicht abreißt",
+      "p1": "Ist der Satellit bei etwa 27.000 km/h nicht längst weg, bevor Ihre Antwort da ist? Nein, denn in 50 ms kommt er nur etwa 400 Meter weit. Für Ihre Nachricht stehen die Satelliten also fast still. Sie selbst möchten aber viel länger als 50 ms verbunden bleiben, und in dieser Zeit verschwindet ein Satellit nach dem anderen.",
+      "p2": "Über Ihrem Boot sind immer mehrere Dutzend Satelliten, und alle sind in Bewegung. Der Strahl zeigt Ihnen, mit welchem davon Ihre Schüssel gerade Kontakt hat. Ziehen Sie am Regler und sehen Sie, was in den nächsten vier Minuten passiert. Lange bleibt kein Satellit bei Ihnen: Nach höchstens etwa 4 Minuten steht er zu tief am Himmel, und die meisten sind schon früher weg.",
+      "p3": "Das Netz muss also ständig neu wählen. Alle 15 Sekunden legt es fest, welcher Satellit welche Schüssel versorgt, und zwar überall auf der Erde im selben Moment. Das muss nicht jedes Mal ein anderer sein, denn das Netz kann auch bei demselben Satelliten bleiben. Vorrang haben Satelliten, die hoch am Himmel stehen.",
+      "p4": "Was ist an ihnen besser? Achten Sie auf die Entfernung. Ein Satellit senkrecht über Ihnen ist 480 km entfernt, einer tief am Himmel dagegen etwa 1.000 km, und das Signal hat dann einen doppelt so langen Weg. Wählt das Netz einen anderen Satelliten, springt der Strahl zu ihm hinüber. Die Schüssel an Deck rührt sich dabei überhaupt nicht.",
+      "p5": "Ihre Nachricht ist jetzt bei einem Satelliten angekommen. Sie soll aber nach London, und der Weg dorthin führt über eine <strong>Bodenstation</strong> an der irischen Küste. Das ist eine Gruppe großer Antennen, die per Kabel mit dem normalen Internet verbunden sind. Ihr Satellit ist aber zu weit weg, um diese Station zu erreichen. Wohin schickt er die Nachricht dann?"
     },
     "laser": {
-      "title": "Licht zwischen Satelliten",
-      "p1": "Ein Satellit kann Ihre Nachricht direkt zu einer Bodenstation hinunterschicken. Das klappt aber nur, wenn er beide gleichzeitig sieht, Ihr Boot und die Station. Dafür dürfen die zwei höchstens etwa 1.700 km auseinanderliegen. Die Station in Irland ist aber rund 2.400 km von Ihrem Boot entfernt. Das ist zu weit für einen einzigen Satelliten.",
-      "p2": "Deshalb gibt der erste Satellit Ihre Nachricht an einen zweiten weiter, und der zweite an einen dritten. Dafür nutzen sie <strong>Laserlicht</strong>, also Licht in einem einzigen, sehr dünnen Strahl. Der dritte Satellit kann Irland sehen und schickt die Nachricht hinunter zur Bodenstation in der Grafschaft Cork. Weiter nach London geht es durch <strong>Glasfaser</strong>. Das ist ein Kabel mit dünnen Fäden aus Glas, durch die Licht läuft. Nicht jede Nachricht braucht Laser. Stellen Sie die Route auf „Vor Irland“: Jetzt genügt ein Satellit, und die ganze Reise dauert etwa 36 ms.",
-      "p3": "Auch durch die Kabel am Meeresgrund läuft Licht. Aber das Glas bremst es. Im All ist Licht fast anderthalbmal so schnell. Was kommt also zuerst an, das Licht im All oder das Licht im Glasfaserkabel? Wählen Sie eine Strecke und starten Sie das Wettrennen.",
-      "p4": "Von Irland nach London gewinnt das Glas. Das Licht im All muss zuerst 480 km hinauf und später wieder hinunter. Auf einer kurzen Strecke kostet das zu viel Zeit. Auf den etwa 2.400 km von Ihrem Boot bis Irland kommen beide gleichzeitig an. Von New York nach London ist das Licht im All etwa 4 ms früher da.",
-      "p5": "Ist Starlink also schneller als ein Kabel? Nein. In diesem Wettrennen zählt nur das Licht. Ihre Nachricht braucht etwa 50 ms, und nur etwa 26 davon ist sie wirklich unterwegs. In den übrigen rund 24 wartet sie, bis sie an der Reihe ist, oder sie wird verarbeitet. Eine gute Leitung zu Hause ist immer noch schneller. Aber zu Ihrem Boot führt kein Kabel, einen Satelliten dagegen gibt es. Wie viele Satelliten sind nötig, damit immer einer da ist?"
+      "title": "Per Laser über den Ozean",
+      "p1": "Ein Satellit kann Ihre Nachricht direkt zu einer Bodenstation hinunterschicken, aber nur, wenn Ihr Boot und die Station gleichzeitig in seiner Reichweite sind. Dafür dürfen die beiden höchstens etwa 1.700 km voneinander entfernt sein. Von Ihrem Boot bis zur Station in Irland sind es jedoch rund 2.400 km. Ein einziger Satellit genügt also nicht.",
+      "p2": "Deshalb gibt der erste Satellit Ihre Nachricht an einen zweiten weiter und der zweite an einen dritten. Das geschieht mit <strong>Laserlicht</strong>, also mit Licht, das zu einem einzigen, sehr dünnen Strahl gebündelt ist. Der dritte Satellit erreicht Irland und schickt die Nachricht hinunter zur Bodenstation in der Grafschaft Cork. Von dort geht es durch <strong>Glasfaser</strong> weiter nach London, also durch ein Kabel mit dünnen Glasfäden, die Licht leiten. Laser sind allerdings nicht für jede Nachricht nötig. Stellen Sie die Route auf „Vor Irland“: Dort genügt ein Satellit, und die ganze Reise dauert etwa 36 ms.",
+      "p3": "Auch durch die Kabel am Meeresgrund läuft Licht, doch das Glas bremst es. Im All ist Licht fast anderthalbmal so schnell. Was kommt also zuerst an, das Licht im All oder das Licht im Kabel? Wählen Sie eine Strecke und lassen Sie die beiden um die Wette laufen.",
+      "p4": "Von Irland nach London gewinnt das Kabel. Im All muss das Licht erst 480 km hinauf und später wieder hinunter, und auf einer kurzen Strecke kostet das zu viel Zeit. Von Ihrem Boot bis Irland, also auf etwa 2.400 km, geht das Rennen unentschieden aus. Von New York nach London ist das Licht im All etwa 4 ms früher da.",
+      "p5": "Ist Starlink also schneller als ein Kabel? Nein, denn in diesem Wettrennen ist nur das Licht angetreten. Ihre Nachricht und die Antwort brauchen zusammen etwa 50 ms, aber nur etwa 26 davon sind sie wirklich unterwegs. In den übrigen rund 24 warten sie, bis sie an der Reihe sind, oder sie werden gerade verarbeitet. Eine gute Leitung zu Hause ist deshalb immer noch schneller. Aber zu Ihrem Boot führt nun einmal kein Kabel, und über ihm fliegt ein Satellit. Wie viele Satelliten braucht es, damit immer einer in Reichweite ist?"
     },
     "net": {
-      "title": "Warum es so viele sind",
-      "p1": "Das ist die ganze Erde, und jeder Punkt ist ein Satellit. Die Zeit läuft hier 60-mal schneller. Ist ein Satellit im Kreis, kann Ihre Schüssel ihn erreichen. Drücken Sie auf „Ein Satellit“. In Wirklichkeit braucht er höchstens etwa vier Minuten durch den Kreis, und danach haben Sie keinen mehr. Drücken Sie jetzt auf „Eine Umlaufbahn“. Eine <strong>Umlaufbahn</strong> ist der Weg eines Satelliten um die Erde. Auf dieser hier fliegen etwa 80 Satelliten hintereinander. Solange die Umlaufbahn über Sie hinwegführt, ist der nächste Satellit immer schon unterwegs. Aber die Erde dreht sich darunter weiter, und so rückt die Umlaufbahn langsam von Ihnen weg. Meistens ist immer noch kein Satellit da.",
-      "p2": "Man braucht also viele Umlaufbahnen. Drücken Sie auf „Eine Gruppe“. Das sind etwa 4.400 Satelliten, und alle ihre Umlaufbahnen sind um 53° gegen den Äquator geneigt. Drücken Sie dann auf „Alle zusammen“. Im Dezember 2026 waren etwa 9.800 Satelliten im Dienst. Insgesamt waren rund 11.000 im All, und von den übrigen waren die meisten gerade auf dem Weg nach oben oder nach unten. Wo wohnen Sie? Der <strong>Breitengrad</strong> sagt, wie weit Sie vom Äquator entfernt sind: 0° ist der Äquator, 90° ist ein Pol. Stellen Sie am Regler Ihren eigenen ein.",
-      "p3": "Hat sich die Zahl der sichtbaren Satelliten geändert? Eine Umlaufbahn, die um 53° geneigt ist, reicht bis 53° Nord und 53° Süd, aber nicht weiter. In der Nähe dieser beiden Grenzen verbringt jeder Satellit die meiste Zeit, deshalb fliegen sie dort am dichtesten beieinander. Nehmen Sie jetzt alle Gruppen zusammen. Dann sieht eine Schüssel bei etwa 40° bis 47° die meisten Satelliten. Am Äquator sind es ungefähr halb so viele. Am wenigsten sind es bei etwa 60°. Näher an den Polen werden es wieder etwas mehr, denn einige Umlaufbahnen führen fast über die Pole.",
-      "p4": "Theoretisch genügen etwa 230 Satelliten. Warum dann Tausende? Ein Satellit kann nicht über einer Großstadt anhalten. Er muss weiterfliegen, und die meiste Zeit ist er woanders. Außerdem teilen sich alle Menschen unter einem Satelliten seine Verbindung. Je mehr Menschen sie gleichzeitig nutzen, desto weniger bleibt für jeden. Mehr Satelliten bedeuten mehr für alle.",
-      "p5": "Jeder dieser Satelliten musste erst einmal dort hinauf, und keiner bleibt für immer. Wie kommt ein Satellit nach oben, und was wird am Ende aus ihm?"
+      "title": "Wozu so viele Satelliten?",
+      "p1": "Das ist die ganze Erde, und jeder Punkt um sie herum ist ein Satellit. Die Zeit vergeht hier 60-mal schneller. Solange ein Satellit im Kreis ist, kann Ihre Schüssel ihn erreichen. Drücken Sie auf „Ein Satellit“. In Wirklichkeit durchquert er den Kreis in höchstens etwa vier Minuten, und danach haben Sie keine Verbindung mehr. Drücken Sie jetzt auf „Eine Umlaufbahn“. Eine <strong>Umlaufbahn</strong> ist der Weg eines Satelliten um die Erde, und auf dieser hier fliegen etwa 80 Satelliten hintereinander. Solange sie über Ihnen verläuft, ist der nächste Satellit immer schon im Anflug. Aber die Erde dreht sich darunter weiter, und so rückt die Umlaufbahn langsam von Ihnen weg. Die meiste Zeit haben Sie deshalb immer noch keine Verbindung.",
+      "p2": "Es braucht also viele Umlaufbahnen. Drücken Sie auf „Eine Gruppe“: Das sind etwa 4.400 Satelliten, und alle ihre Umlaufbahnen sind um 53° gegen den Äquator geneigt. Drücken Sie dann auf „Alle zusammen“. Im Dezember 2026 waren etwa 9.800 Satelliten im Einsatz. Insgesamt waren rund 11.000 im All, doch die übrigen waren größtenteils noch auf dem Weg nach oben oder schon auf dem Weg nach unten. Und wo wohnen Sie? Der <strong>Breitengrad</strong> gibt an, wie weit Sie vom Äquator entfernt sind: 0° ist der Äquator, 90° ist ein Pol. Stellen Sie am Regler Ihren eigenen ein.",
+      "p3": "Haben Sie bemerkt, wie sich die Zahl der Satelliten in Reichweite geändert hat? Das liegt an der Neigung der Umlaufbahnen. Auf einer Umlaufbahn, die um 53° geneigt ist, kommt ein Satellit bis 53° Nord und 53° Süd, aber nicht weiter. In der Nähe dieser beiden Grenzen hält er sich am längsten auf, und deshalb fliegen die Satelliten dort am dichtesten. Nehmen Sie nun alle Gruppen zusammen. Dann hat eine Schüssel bei etwa 40° bis 47° die meisten Satelliten in Reichweite. Am Äquator sind es ungefähr halb so viele, und am wenigsten sind es bei etwa 60°. Näher an den Polen werden es wieder etwas mehr, weil einige Umlaufbahnen fast über die Pole führen.",
+      "p4": "Aber wenn theoretisch etwa 230 Satelliten genügen, warum sind es dann Tausende? Zum einen kann ein Satellit nicht über einer Großstadt anhalten. Er muss weiterfliegen, und die meiste Zeit ist er woanders. Zum anderen teilen sich alle Menschen, über die er gerade hinwegfliegt, seine Verbindung. Je mehr von ihnen gleichzeitig online sind, desto weniger bleibt für jeden. Deshalb haben alle etwas davon, wenn es mehr Satelliten gibt.",
+      "p5": "Jeder dieser Satelliten musste erst einmal ins All, und keiner bleibt für immer dort. Wie kommen sie hinauf, und was wird am Ende aus ihnen?"
     },
     "life": {
-      "title": "Das Leben eines Satelliten",
-      "p1": "Eine Falcon-9-Rakete bringt bis zu 29 Satelliten auf einmal nach oben. Die Satelliten liegen flach aufeinander, in einem hohen Stapel. In etwa 300 km Höhe lösen sich die Stangen, die den Stapel zusammenhalten, und die Satelliten treiben langsam auseinander. Mit den Knöpfen sehen Sie, wie es weitergeht.",
-      "p2": "Jeder Satellit klappt seine <strong>Solarflügel</strong> aus, große Paneele, die aus Sonnenlicht Strom machen. Von Spitze zu Spitze misst er jetzt etwa 30 m. Dann steigt er mit einem <strong>Ionentriebwerk</strong> höher. Es stößt mithilfe von Strom ein Gas namens Argon aus, und das schiebt den Satelliten vorwärts. Der Schub ist winzig: Er drückt nur so stark wie etwa 17 Gramm auf Ihrer Hand. Der Aufstieg bis auf 480 km dauert etwa zwei Monate.",
-      "p3": "Selbst in 480 km Höhe gibt es noch einen Hauch Luft. Sie bremst den Satelliten, und er sinkt ein wenig. Um oben zu bleiben, schaltet er etwa einmal am Tag sein Triebwerk ein. Ohne Triebwerk würde er innerhalb weniger Monate abstürzen. Das hat auch etwas Gutes: Ein kaputter Satellit ist bald aus dem Weg. In 550 km Höhe, wo viele von ihnen bis 2026 flogen, würde das Jahre dauern.",
-      "p4": "Dort oben fliegt auch vieles andere herum, von fremden Satelliten bis zu Teilen alter Raketen. Ist das Risiko eines Zusammenstoßes höher als etwa 3 zu 10 Millionen, weicht der Satellit von selbst aus. Von Dezember 2025 bis Mai 2026 sind alle Satelliten zusammen etwa 207.000-mal ausgewichen.",
-      "p5": "Nach etwa fünf Jahren ist die Arbeit getan. Der Satellit fliegt mit seinem Triebwerk immer tiefer und steuert den offenen Ozean an. Hoch oben in der Luft verglüht er fast vollständig. Zwei Dinge machen noch Sorgen. Feiner Metallstaub bleibt zurück, und die Forschung findet erst langsam heraus, was er dort oben bewirkt. Und Satelliten werfen Sonnenlicht zurück. Das stört, wenn Teleskope den Himmel fotografieren. Die meisten heutigen Satelliten leuchten schwächer als die ersten, aber fast alle sind noch heller, als Astronomen es sich wünschen.",
-      "p6": "Und Ihre Antwort? Die ist längst auf dem Boot angekommen. Wenn das nächste Mal weit draußen auf dem Meer eine Internetseite aufgeht, oder in einem Dorf ohne Kabel, dann denken Sie an die 50 ms: an eine Schüssel, die zielt, ohne sich zu bewegen, an drei Satelliten mit Laserlicht dazwischen, an eine Station an der Küste und an jede Menge Wartezeit."
+      "title": "Vom Start bis zum Verglühen",
+      "p1": "Eine Falcon-9-Rakete bringt bis zu 29 Satelliten auf einmal ins All. Sie liegen flach übereinander und bilden einen hohen Stapel. In etwa 300 km Höhe lösen sich die Stangen, die den Stapel zusammenhalten, und die Satelliten treiben langsam auseinander. Wie es danach weitergeht, zeigen Ihnen die Knöpfe.",
+      "p2": "Jeder Satellit klappt nun seine <strong>Solarflügel</strong> aus, große Paneele, die aus Sonnenlicht Strom machen. Damit hat er eine Spannweite von etwa 30 m. Dann beginnt der Aufstieg mit dem <strong>Ionentriebwerk</strong>. Es läuft mit Strom, stößt ein Gas namens Argon aus und schiebt den Satelliten so vorwärts. Der Schub ist allerdings winzig, nur so stark wie das Gewicht von etwa 17 Gramm auf Ihrer Hand. Deshalb dauert der Aufstieg auf 480 km etwa zwei Monate.",
+      "p3": "Selbst in 480 km Höhe gibt es noch einen Hauch von Luft. Der bremst den Satelliten, und so sinkt er langsam. Um oben zu bleiben, schaltet der Satellit etwa einmal am Tag sein Triebwerk ein, sonst würde er innerhalb weniger Monate abstürzen. Das hat auch sein Gutes: Ein defekter Satellit ist bald aus dem Weg. In 550 km Höhe, wo viele von ihnen bis 2026 flogen, würde das Jahre dauern.",
+      "p4": "Dort oben ist auch sonst viel unterwegs, von fremden Satelliten bis zu Teilen alter Raketen. Ist das Risiko eines Zusammenstoßes höher als etwa 3 zu 10 Millionen, weicht der Satellit von selbst aus. Von Dezember 2025 bis Mai 2026 mussten die Starlink-Satelliten das etwa 207.000-mal tun.",
+      "p5": "Nach etwa fünf Jahren hat der Satellit ausgedient. Mithilfe seines Triebwerks sinkt er immer tiefer, nimmt Kurs auf den offenen Ozean und verglüht hoch oben in der Atmosphäre fast vollständig. Zwei Sorgen bleiben aber. Beim Verglühen entsteht feiner Metallstaub, der dort oben zurückbleibt, und die Forschung findet gerade erst heraus, was er bewirkt. Außerdem werfen Satelliten Sonnenlicht zurück und verderben Astronomen damit die Aufnahmen. Die meisten heutigen Satelliten sind zwar nicht mehr so hell wie die ersten, aber fast alle sind immer noch heller, als die Astronomie es fordert.",
+      "p6": "Und Ihre Antwort? Die ist längst auf dem Boot angekommen. Wenn Sie das nächste Mal weit draußen auf dem Meer eine Internetseite öffnen, oder in einem Dorf, zu dem kein Kabel führt, dann denken Sie an diese 50 ms: an eine Schüssel, die zielt, ohne sich zu bewegen, an drei Satelliten, die per Laser verbunden sind, an eine Station an der Küste und an jede Menge Wartezeit."
     }
   }
 }
