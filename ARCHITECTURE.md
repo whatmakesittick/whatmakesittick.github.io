@@ -599,6 +599,12 @@ Helpers that more than one explainer's widgets share:
 - `mountLiveReadouts(root, store, readouts)` in `src/core/ui/liveReadouts.ts` keeps each
   `data-readout` element in a chapter showing its text from the store, in the current language,
   and hands back one unmount.
+- `steadyText(element, rehearse)` in `src/core/ui/steadyText.ts` keeps the text around a changing
+  value still. It reserves room, with hidden copies in the same grid cell, for every text the value
+  takes over a cycle, so a longer one never pushes the page down while someone reads.
+  `mountLiveReadouts` and `mountRangeWidget` use it, and `store.rehearse(preset)` gives them the
+  states of a cycle. New text in a chapter that follows the phase goes through one of these two, never
+  through a bare `setText`. A readout function reads only the state it is given.
 - `viewToggle(view, shortcut, icon)` in `src/core/ui/viewToggles.ts` makes a dock toggle with its
   text keys, and `LABELS_ICON` in `src/core/ui/icons.ts` is the icon of the labels toggle.
 - `createPhases(ids, ranges, tones)` in `src/core/ui/phases.ts` makes the phases of a timeline and

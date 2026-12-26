@@ -31,10 +31,15 @@ export interface PlaybackActions {
 
 export type Playback = PlaybackState & PlaybackActions;
 
+export interface Rehearsal<S> {
+  rehearse(preset?: string): readonly S[];
+}
+
 export type ExplainerStore<S extends Playback = Playback> = Mutate<
   StoreApi<S>,
   [['zustand/subscribeWithSelector', never]]
->;
+> &
+  Rehearsal<S>;
 
 export interface Phase {
   id: string;
