@@ -15,6 +15,7 @@ export interface NarratedBlock {
   key: string;
   digest: string;
   sentences: readonly SentenceSpan[];
+  english?: readonly number[];
 }
 
 export interface NarratedChapter {

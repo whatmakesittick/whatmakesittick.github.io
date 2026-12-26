@@ -1,11 +1,13 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { labelTime } from '../../../src/core/narration/cues.ts';
+import { DEFAULT_LANGUAGE } from '../../../src/core/i18n/languages.ts';
+import { labelTime, sentenceNamed } from '../../../src/core/narration/cues.ts';
 import type { NarrationCue, NarrationScript } from '../../../src/core/narration/script.ts';
 import { TRACK_FOLDER, digest } from '../../../src/core/narration/track.ts';
 import type { NarratedBlock, NarrationTrack } from '../../../src/core/narration/track.ts';
 import { narratedChapters } from './blocks.ts';
+import { splitSentences } from './sentences.ts';
 
 const EXPLAINERS = 'explainers';
 
@@ -52,10 +54,10 @@ function cueProblem(
   dictionary: unknown,
 ): string | undefined {
   if (!block) return `${cue.in} is not read aloud`;
-  if (cue.sentence !== undefined && !block.sentences.at(cue.sentence))
+  if (cue.sentence !== undefined && !sentenceNamed(block, cue.sentence))
     return `${cue.in} has no sentence ${cue.sentence}`;
   if (cue.at === undefined) return undefined;
-  const named = labelTime(cue, text, block.sentences, (key) => lookup(dictionary, key));
+  const named = labelTime(cue, text, block, (key) => lookup(dictionary, key));
   return named === undefined ? `${cue.in} does not name ${cue.at}` : undefined;
 }
 
@@ -70,10 +72,8 @@ describe.each(recordings())('the $language narration of $slug', ({ slug, languag
   const explainer = join(EXPLAINERS, slug);
   const track = readJson(join(folder, `${language}.json`)) as NarrationTrack;
   const dictionary = readJson(join(explainer, 'locales', `${language}.json`));
-  const chapters = narratedChapters(
-    readFileSync(join(explainer, 'chapters.html'), 'utf8'),
-    dictionary,
-  );
+  const page = readFileSync(join(explainer, 'chapters.html'), 'utf8');
+  const chapters = narratedChapters(page, dictionary);
 
   it('reads every chapter of the page, in order', () => {
     expect(track.chapters.map((chapter) => chapter.id)).toEqual(
@@ -116,6 +116,26 @@ describe.each(recordings())('the $language narration of $slug', ({ slug, languag
     const problems = (await cuesOf(slug)).flatMap(
       (cue) => cueProblem(cue, blocks.get(cue.in), texts.get(cue.in) ?? '', dictionary) ?? [],
     );
+    expect(problems).toEqual([]);
+  });
+
+  it('says which sentences match the English ones where a cue counts them', async () => {
+    const english = new Map(
+      narratedChapters(page, readJson(join(explainer, 'locales', `${DEFAULT_LANGUAGE}.json`)))
+        .flatMap((chapter) => chapter.blocks)
+        .map((block) => [block.key, splitSentences(block.text, DEFAULT_LANGUAGE).length]),
+    );
+    const counted = new Set(
+      (await cuesOf(slug)).filter((cue) => cue.sentence !== undefined).map((cue) => cue.in),
+    );
+    const problems = track.chapters
+      .flatMap((chapter) => chapter.blocks)
+      .filter((block) => block.english !== undefined || counted.has(block.key))
+      .flatMap((block) => {
+        const matched = block.english?.length ?? block.sentences.length;
+        const written = english.get(block.key);
+        return matched === written ? [] : `${block.key}: ${matched} for ${written} in English`;
+      });
     expect(problems).toEqual([]);
   });
 });

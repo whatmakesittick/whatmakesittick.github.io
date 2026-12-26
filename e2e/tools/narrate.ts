@@ -8,10 +8,10 @@ import { TRACK_FOLDER, trackFile } from '../../src/core/narration/track.ts';
 import { assembleChapter } from './narrate/assemble.ts';
 import { narratedChapters } from './narrate/blocks.ts';
 import type { BlockText, ChapterText } from './narrate/blocks.ts';
+import { loadNotes, notedBlock } from './narrate/notes.ts';
+import type { NarrationNotes } from './narrate/notes.ts';
 import { splitSentences } from './narrate/sentences.ts';
 import type { TextSpan } from './narrate/sentences.ts';
-import { loadSpokenForms, spokenSentences } from './narrate/spokenForms.ts';
-import type { SpokenForms } from './narrate/spokenForms.ts';
 import { VOICES, synthesize, voiceName } from './narrate/voices.ts';
 import type { Line, Voice } from './narrate/voices.ts';
 import { readClip, writeClip } from './narrate/wave.ts';
@@ -28,6 +28,7 @@ const MILLISECONDS = 1000;
 interface SpokenBlock extends BlockText {
   sentences: TextSpan[];
   lines: Line[];
+  english?: readonly number[];
 }
 
 interface Spoken {
@@ -45,13 +46,13 @@ function speak(
   language: string,
   voice: Voice,
   cache: string,
-  forms: SpokenForms,
+  notes: NarrationNotes,
 ): Spoken {
   const blocks = chapter.blocks.map(({ key, text }) => {
     const sentences = splitSentences(text, language);
-    const spoken = spokenSentences({ key, text }, sentences, language, forms);
+    const { spoken, english } = notedBlock({ key, text }, sentences, language, notes);
     const lines = spoken.map((line) => ({ text: line, file: takeFile(cache, voice, line) }));
-    return { key, text, sentences, lines };
+    return { key, text, sentences, lines, english };
   });
   return { chapter, blocks };
 }
@@ -67,10 +68,11 @@ async function record(
   work: string,
 ): Promise<NarratedChapter> {
   const assembled = assembleChapter(
-    blocks.map(({ key, text, sentences, lines }) => ({
+    blocks.map(({ key, text, sentences, lines, english }) => ({
       key,
       text,
       sentences,
+      english,
       clips: lines.map(({ file }) => readClip(file)),
     })),
   );
@@ -112,8 +114,8 @@ async function main(): Promise<void> {
   const folder = join(root, language);
   for (const directory of [work, folder]) mkdirSync(directory, { recursive: true });
 
-  const forms = loadSpokenForms(join(explainer, TRACK_FOLDER, `${language}.json`));
-  const spoken = chapters.map((chapter) => speak(chapter, language, voice, cache, forms));
+  const notes = loadNotes(join(explainer, TRACK_FOLDER, `${language}.json`));
+  const spoken = chapters.map((chapter) => speak(chapter, language, voice, cache, notes));
   const lines = spoken.flatMap(({ blocks }) => blocks.flatMap((block) => block.lines));
   await synthesize(lines, voice);
 

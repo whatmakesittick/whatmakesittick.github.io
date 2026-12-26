@@ -42,6 +42,19 @@ describe('timedCues', () => {
     expect(times([{ in: 'p1', sentence: -1, steps: PRESS }])).toEqual([5]);
   });
 
+  it('counts the English sentences where a translation says which ones match', () => {
+    const [title, paragraph] = CHAPTER.blocks;
+    const translated = { ...CHAPTER, blocks: [title, { ...paragraph, english: [0, 0, 1] }] };
+    const time = (sentence: number) =>
+      timedCues(
+        translated,
+        ['Title', TEXT],
+        [{ in: 'p1', sentence, steps: PRESS }],
+        (key) => key,
+      )[0].time;
+    expect([0, 1, 2, -1].map(time)).toEqual([2, 2, 5, 5]);
+  });
+
   it('moves a cue into its sentence by a share of it', () => {
     expect(times([{ in: 'p1', sentence: 1, share: 0.5, steps: PRESS }])).toEqual([7]);
   });

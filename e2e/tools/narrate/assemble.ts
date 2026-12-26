@@ -13,6 +13,7 @@ export interface SpokenBlock {
   text: string;
   sentences: readonly TextSpan[];
   clips: readonly Clip[];
+  english?: readonly number[];
 }
 
 export interface AssembledChapter {
@@ -35,7 +36,7 @@ export function assembleChapter(blocks: readonly SpokenBlock[]): AssembledChapte
     parts.push(silence(seconds, sampleRate));
     clock += seconds;
   };
-  const narrated = blocks.map(({ key, text, sentences, clips }, blockIndex) => {
+  const narrated = blocks.map(({ key, text, sentences, clips, english }, blockIndex) => {
     if (blockIndex > 0) pause(PAUSES.block);
     const spans = sentences.map(({ start, end }, index): SentenceSpan => {
       const clip = clips[index];
@@ -46,7 +47,7 @@ export function assembleChapter(blocks: readonly SpokenBlock[]): AssembledChapte
       clock += secondsOf(clip);
       return [start, end, rounded(from), rounded(clock)];
     });
-    return { key, digest: digest(text), sentences: spans };
+    return { key, digest: digest(text), sentences: spans, ...(english && { english }) };
   });
   pause(PAUSES.tail);
   return {

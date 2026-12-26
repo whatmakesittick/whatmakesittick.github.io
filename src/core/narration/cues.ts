@@ -1,5 +1,5 @@
 import type { NarrationCue, NarrationStep } from './script';
-import type { NarratedChapter, SentenceSpan } from './track';
+import type { NarratedBlock, NarratedChapter, SentenceSpan } from './track';
 
 const AFTER_SENTENCE_SECONDS = 0.1;
 
@@ -11,6 +11,11 @@ export interface TimedCue {
 }
 
 export type Translate = (key: string) => string;
+
+export function sentenceNamed(block: NarratedBlock, sentence: number): SentenceSpan | undefined {
+  const index = block.english ? block.english.at(sentence) : sentence;
+  return index === undefined ? undefined : block.sentences.at(index);
+}
 
 function spanAt(spans: readonly SentenceSpan[], position: number): SentenceSpan | undefined {
   return spans.find(([start, end]) => position >= start && position < end);
@@ -24,31 +29,31 @@ function timeWithin([start, end, from, to]: SentenceSpan, position: number): num
 export function labelTime(
   cue: NarrationCue,
   text: string,
-  spans: readonly SentenceSpan[],
+  block: NarratedBlock,
   translate: Translate,
 ): number | undefined {
   if (cue.at === undefined) return undefined;
   const label = translate(cue.at);
-  const [from, to] = regionOf(cue, spans) ?? [0, text.length];
+  const [from, to] = regionOf(cue, block) ?? [0, text.length];
   const position = text.toLowerCase().indexOf(label.toLowerCase(), from);
   if (label === '' || position < 0 || position >= to) return undefined;
-  const span = spanAt(spans, position);
+  const span = spanAt(block.sentences, position);
   return span && timeWithin(span, position);
 }
 
-function regionOf(cue: NarrationCue, spans: readonly SentenceSpan[]): SentenceSpan | undefined {
-  return cue.sentence === undefined ? undefined : spans.at(cue.sentence);
+function regionOf(cue: NarrationCue, block: NarratedBlock): SentenceSpan | undefined {
+  return cue.sentence === undefined ? undefined : sentenceNamed(block, cue.sentence);
 }
 
 function cueTime(
   cue: NarrationCue,
   text: string,
-  spans: readonly SentenceSpan[],
+  block: NarratedBlock,
   translate: Translate,
 ): number | undefined {
-  const spoken = labelTime(cue, text, spans, translate);
+  const spoken = labelTime(cue, text, block, translate);
   if (spoken !== undefined) return spoken;
-  const span = regionOf(cue, spans) ?? spans[0];
+  const span = regionOf(cue, block) ?? block.sentences[0];
   if (!span) return undefined;
   if (cue.after) return span[3] + AFTER_SENTENCE_SECONDS;
   return span[2] + (cue.share ?? 0) * (span[3] - span[2]);
@@ -63,7 +68,7 @@ export function timedCues(
   const timed = cues.flatMap((cue): TimedCue[] => {
     const index = chapter.blocks.findIndex((block) => block.key === cue.in);
     if (index < 0) return [];
-    const time = cueTime(cue, texts[index] ?? '', chapter.blocks[index].sentences, translate);
+    const time = cueTime(cue, texts[index] ?? '', chapter.blocks[index], translate);
     if (time === undefined) return [];
     const hold = cue.hold ?? false;
     return [{ time, hold, repeat: !hold && (cue.repeat ?? false), steps: cue.steps }];

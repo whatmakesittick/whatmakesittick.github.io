@@ -71,7 +71,7 @@ explainers/engine/
   src/scene/          geometry, assembly or diorama, controller, regions, camera view table
   src/ui/             dock choices and toggles, readouts, chapter actions, widgets
   src/narration.ts    optional: what the page does while the voice reads, see "Narration"
-  narration/uk.json   optional: sentences written out by hand for the voice of a language
+  narration/uk.json   optional: notes for the voice of a language, see "Narration"
   public/             cover image, social card and other static files, served under /<slug>/
   public/narration/   optional: the recordings and their tracks, written by the narrate tool
 ```
@@ -1019,8 +1019,8 @@ voice.
 
 A voice needs some text in another form than the page shows it. Units and signs become words
 by the rules of the language in `e2e/tools/narrate/spoken.ts`. A sentence that needs more is
-written out by hand in `explainers/<slug>/narration/<language>.json`, as
-`{ "<key>": { "of": "<digest of the block>", "say": { "<sentence number>": "<spoken text>" } } }`.
+written out by hand in the notes of the language, `explainers/<slug>/narration/<language>.json`,
+as `{ "<key>": { "of": "<digest of the block>", "say": { "<sentence number>": "<spoken text>" } } }`.
 Neither changes the page.
 
 The build reads the tracks (`vite/narration.ts`). Only the generated entry of an explainer that
@@ -1042,8 +1042,15 @@ the moment from the label of a control where the text names it, so one cue serve
 language. `hold` keeps the voice waiting until the steps are done, `repeat` runs them again
 until the next cue. The steps go through the buttons and inputs a reader would use.
 
+A cue counts the sentences of the English text. Where a translation splits a paragraph into
+other sentences, the notes of that language say which ones match:
+`"english": [0, 1, 3]` on a block reads "the English sentences 0, 1 and 2 are said here by the
+sentences 0, 1 and 3". The tool copies the list into the track, and the page looks a sentence
+up through it.
+
 `e2e/tools/narrate/tracks.test.ts` fails when a recording no longer matches the text on the
-page, or when a cue points at a block, a sentence or a label that is not there. Record again
+page, when a cue points at a block, a sentence or a label that is not there, or when a
+translation has other sentences than the English text under a cue and no list. Record again
 after changing a narrated text.
 
 ## Embed
