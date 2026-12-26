@@ -73,3 +73,24 @@ activity differently on large vs small aquatic animals, Dryad, doi:10.5061/dryad
 
 The stroke period, body nod, heave and surge constants in `explainers/sperm-whale/src/model/motion.ts` were measured from
 the tag data of six sperm whales (1,195 strokes). The data itself is not shipped.
+
+## Starlink coastlines and cities
+
+Made with Natural Earth, public domain (https://www.naturalearthdata.com/about/terms-of-use/). The coastlines were taken
+from the npm package `world-atlas` 2.0.2, Copyright 2013-2019 Michael Bostock, ISC licence; the cities from
+https://github.com/nvkelso/natural-earth-vector.
+
+`explainers/starlink/src/scene/geometry/earth.data.ts` is generated from them by `scripts/starlink-earth/build.ts`. The
+data was changed: the coastlines were simplified and small islands dropped, only the 2,500 largest cities were kept,
+positions were rounded to 0.04° and 0.1°, and populations to 16 steps.
+
+The ISC licence of `world-atlas`:
+
+> Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted,
+> provided that the above copyright notice and this permission notice appear in all copies.
+>
+> THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL
+> IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+> INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+> ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+> THIS SOFTWARE.
