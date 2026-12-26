@@ -165,7 +165,7 @@ interface Timeline {
   describePhase(phase: number): string; // scrubber value text, "402°, power stroke"
   formatInputs?(): unknown[]; // other values the two texts read; a change re-renders them at the same phase
   rate(speed: number): number; // phase units per second at this speed
-  phases: { id; start; end; labelKey; jumpLabelKey; tone }[]; // tone is a CSS colour
+  phases: { id; start; end; labelKey; jumpLabelKey; tone }[]; // tone is a CSS colour; may be a getter over constant arrays
   speed: { min; max; step; labelKey; format(speed): string; describe(speed): string };
 }
 
@@ -619,7 +619,9 @@ chips together are wider than the scrubber, as with many phases or long labels,
 `mountDock` calls `wrapPhaseButtons` (`src/core/ui/phaseWrap.ts`), which sets
 `data-wrap` on the group: the chips flow onto a second row at their full width,
 left aligned, so no label is cut and the dock never spills past the stage, on the
-page and in the embed. A chip's accessible name is its visible label; `jumpLabelKey` becomes its `title`. The dock
+page and in the embed. A chip's accessible name is its visible label; `jumpLabelKey` becomes its `title`. When
+`timeline.phases` is a getter that returns another array, the chips, the bands and the digit keys
+follow it; phases with an empty `jumpLabelKey` leave the last ones in place. The dock
 stays hidden until `mountDock` has added the explainer's choices and toggles, so it
 never grows in front of the reader.
 

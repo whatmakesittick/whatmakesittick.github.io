@@ -83,6 +83,37 @@ describe('mountDock', () => {
     expect(chips.some((chip) => chip.hasAttribute('aria-label'))).toBe(false);
   });
 
+  it('follows a timeline that changes its phases, and keeps the chips it can jump to', () => {
+    const store = createStore();
+    const [only] = timeline.phases;
+    const other = [{ ...only, id: 'other', end: 100, labelKey: 'phase.other', tone: 'green' }];
+    const unnamed = [{ ...only, id: '', end: 100, labelKey: '', jumpLabelKey: '', tone: 'grey' }];
+    const live = { ...timeline };
+    const unmount = mountDock(document, store, { ...explainer, timeline: live });
+    const ids = () =>
+      [...document.querySelectorAll<HTMLElement>('[data-phase]')].map((chip) => chip.dataset.phase);
+    const bands = () =>
+      document
+        .querySelector<HTMLElement>('[data-control="scrubber"]')
+        ?.style.getPropertyValue('--phase-bands');
+    const step = (phases: Timeline['phases']) => {
+      live.phases = phases;
+      store.getState().step(1);
+    };
+    expect(ids()).toEqual(['in', 'out']);
+    step(other);
+    expect(ids()).toEqual(['other']);
+    expect(bands()).toContain('green');
+    expect(document.querySelector('[data-phase="other"]')?.getAttribute('aria-pressed')).toBe(
+      'true',
+    );
+    step(unnamed);
+    expect(ids()).toEqual(['other']);
+    unmount();
+    step(timeline.phases);
+    expect(ids()).toEqual(['other']);
+  });
+
   it('stops following the store once unmounted', () => {
     const store = createStore();
     const unmount = mountDock(document, store, explainer);
