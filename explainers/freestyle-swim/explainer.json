@@ -1,7 +1,7 @@
 {
   "slug": "freestyle-swim",
   "tags": ["biology", "physics"],
-  "topic": "freestyle swimming stroke",
+  "topic": "freestyle swimming",
   "cover": "cover.webp",
   "entry": "src/index.ts",
   "chapters": "chapters.html",

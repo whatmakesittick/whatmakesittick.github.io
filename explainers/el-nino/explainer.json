@@ -1,0 +1,13 @@
+{
+  "slug": "el-nino",
+  "tags": ["earth", "weather", "physics"],
+  "topic": "El Niño",
+  "cover": "cover.webp",
+  "entry": "src/index.ts",
+  "chapters": "chapters.html",
+  "locales": ["en", "zh", "es", "uk", "pt", "fr", "de", "ja"],
+  "social": {
+    "image": "social/og-image.png",
+    "alt": "A block of the Pacific Ocean cut open, with a glowing layer of warm water on top of deep blue cold water and tall storm clouds far out at sea, next to the title How El Niño tips an ocean"
+  }
+}

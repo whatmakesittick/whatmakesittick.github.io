@@ -1,0 +1,284 @@
+{
+  "meta": {
+    "title": "Wie El Niño den Pazifik umkrempelt",
+    "eyebrow": "El Niño",
+    "tagline": "Der Wind hält das warme Wasser des Pazifiks an seinem Platz. 1997 ließ er nach. Schneiden Sie den Ozean auf, folgen Sie einer verborgenen Welle von West nach Ost und finden Sie heraus, warum sich das Ende in der Tiefe schon Monate früher abzeichnete als an der Oberfläche.",
+    "description": "El Niño 1997/98 in 3D: Schneiden Sie den Pazifik auf. Sehen Sie, wie der Wind ihn schräg hält, warum Gewitter wandern und wo sich das Ende zuerst zeigt.",
+    "summary": "Der Wind lässt nach, eine verborgene Welle durchquert den Pazifik, und die Gewitter ziehen aufs Meer hinaus. Folgen Sie dem El Niño von 1997/98 unter die Oberfläche, wo sich sein Ende zuerst zeigt.",
+    "socialAlt": "Ein Block aus dem Pazifik, aufgeschnitten: oben eine leuchtende Schicht warmes Wasser, darunter tiefblaues kaltes Wasser und weit draußen hohe Gewitterwolken, daneben der Titel „Wie El Niño den Pazifik umkrempelt“"
+  },
+  "stage": {
+    "label": "Interaktives Modell des Pazifiks",
+    "gauge": "Der Pazifik in diesem Monat"
+  },
+  "timeline": {
+    "label": "Zeitleiste über zwei Jahre",
+    "phases": "Zu einer Phase springen",
+    "speed": "Wiedergabetempo",
+    "otherYear": "{{month}}, Jahr {{year}}",
+    "settled": "Monate später",
+    "during": "{{date}}, {{phase}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}}-faches Tempo",
+    "speedNormal": "Normaltempo",
+    "phase": {
+      "tilted": "Schräglage",
+      "bursts": "Westwinde",
+      "growing": "Aufbau",
+      "peak": "Höhepunkt",
+      "draining": "Rückzug",
+      "snapBack": "Umschwung"
+    },
+    "jump": {
+      "tilted": "Zum Anfang von 1997 springen, bevor es losgeht",
+      "bursts": "Zu den Westwindausbrüchen springen",
+      "growing": "Zu den Monaten springen, in denen El Niño wächst",
+      "peak": "Zum Höhepunkt springen",
+      "draining": "Zu den Monaten springen, in denen das warme Wasser abfließt",
+      "snapBack": "Zur Rückkehr der Passatwinde springen"
+    },
+    "detail": {
+      "tilted": "die Passatwinde halten das warme Wasser im Westen",
+      "bursts": "Westwindausbrüche schicken Wellen über den Ozean",
+      "growing": "der Osten wird wärmer, und die Passatwinde werden schwächer",
+      "peak": "die Gewitter stehen weit draußen über dem Ozean",
+      "draining": "die warme Schicht im Osten ist dünn, die Oberfläche noch warm",
+      "snapBack": "die Passatwinde sind zurück, die Oberfläche kühlt ab, und La Niña beginnt"
+    },
+    "moment": {
+      "peak": "Oberfläche am wärmsten",
+      "layerThin": "Warme Schicht ist dünn",
+      "tradesReturn": "Passate sind zurück",
+      "laNina": "La Niña"
+    }
+  },
+  "controls": {
+    "label": "Steuerung des Modells",
+    "year": "Jahr",
+    "yearOptions": {
+      "el-nino": "El Niño",
+      "normal": "Normal",
+      "la-nina": "La Niña"
+    },
+    "shapeOptions": {
+      "stretched": "Gestreckt",
+      "real": "Echte Proportionen"
+    },
+    "wavesOptions": {
+      "one": "Eine Welle",
+      "series": "Mehrere Wellen"
+    },
+    "linkOptions": {
+      "trades": "Schwächere Passate",
+      "upwelling": "Weniger kaltes Wasser",
+      "surface": "Osten wird wärmer",
+      "storms": "Gewitter wandern"
+    },
+    "placeOptions": {
+      "piura": "Piura, Peru",
+      "indonesia": "Indonesien",
+      "atlantic": "Atlantik",
+      "world": "Weltweit"
+    },
+    "groups": {
+      "shape": "Form des Ozeans",
+      "year": "Jahr wählen",
+      "waves": "Anzahl der Wellen",
+      "link": "Die vier Glieder des Kreislaufs",
+      "place": "Ort wählen",
+      "moment": "Zu einem Moment springen"
+    },
+    "views": {
+      "wind": {
+        "name": "Wind",
+        "short": "Wind",
+        "hint": "Wind über dem Meer zeigen (W)"
+      },
+      "clouds": {
+        "name": "Gewitterwolken",
+        "short": "Wolken",
+        "hint": "Gewitterwolken zeigen (C)"
+      },
+      "temperature": {
+        "name": "Wassertemperatur",
+        "short": "Wärme",
+        "hint": "Wasser nach Temperatur einfärben (T)"
+      },
+      "trueShape": {
+        "name": "Echte Proportionen",
+        "short": "Echte Form",
+        "hint": "Ozean ohne Streckung zeigen (S)"
+      },
+      "labels": {
+        "name": "Beschriftungen",
+        "short": "Namen",
+        "hint": "Namen der Teile zeigen (L)"
+      }
+    }
+  },
+  "readouts": {
+    "month": "Monat",
+    "surface": "Oberfläche in der Mitte",
+    "layer": "Warme Schicht im Osten"
+  },
+  "units": {
+    "metres": "etwa {{value}} m",
+    "centimetres": "etwa {{value}} cm",
+    "metresPerSecond": "{{value}} m/s",
+    "degrees": "etwa {{value}} °C",
+    "none": "kein Unterschied",
+    "above": "{{value}} °C über normal",
+    "below": "{{value}} °C unter normal",
+    "normal": "normal",
+    "furtherEast": "etwa {{value}} km weiter östlich",
+    "furtherWest": "etwa {{value}} km weiter westlich",
+    "usualPlace": "am üblichen Platz",
+    "toTheCoast": "reicht bis nach Südamerika",
+    "placeEffect": {
+      "none": "erst einen Ort wählen",
+      "piura": "etwa 30-mal so viel Regen wie normal",
+      "indonesia": "etwa halb so viel Regen wie normal",
+      "atlantic": "7 Stürme mit Namen, üblich sind 9 bis 10",
+      "world": "zeitweise bis zu etwa 0,2 °C wärmer"
+    },
+    "placeWhen": {
+      "none": "erst einen Ort wählen",
+      "piura": "in der Regenzeit 1997/98",
+      "indonesia": "von März bis Dezember 1997",
+      "atlantic": "in der Hurrikansaison 1997",
+      "world": "vor allem im zweiten Jahr"
+    }
+  },
+  "chapters": {
+    "tilt": {
+      "wind": "Passatwind",
+      "weaker": "Schwächer",
+      "stronger": "Stärker",
+      "boundary": "So viel tiefer liegt die Thermokline im Westen",
+      "level": "So viel höher steht das Meer im Westen",
+      "scale": "Wir haben dieses Bild gestreckt, sonst gäbe es nichts zu sehen. In den oberen 250 m sind die Höhen etwa 11.000-fach gestreckt, die Schräge der Meeresoberfläche noch einmal 80-mal stärker. Alles, was tiefer liegt, ist in den dunklen Streifen am Boden gepresst. Der Himmel hat einen eigenen Maßstab, und von links nach rechts haben wir den Ozean zusammengeschoben, damit er ins Bild passt. So ruhig wie hier am Regler pendelt sich der echte Ozean nie ein. Der Wert für die warme Schicht gilt weit draußen auf dem Meer, wo sie normalerweise etwa 60 m dick ist."
+    },
+    "cold": {
+      "depth": "Warme Schicht, weit draußen",
+      "below": "Vor der Küste, in 50 m Tiefe",
+      "rise": "Normaler Auftrieb am Äquator",
+      "riseValue": "ein bis zwei Meter am Tag",
+      "catch": "Anchoveta-Fang, 1997 auf 1998",
+      "catchValue": "78 % weniger",
+      "scale": "Die Fische sind viel zu groß gezeichnet, sonst wären sie gar nicht zu sehen. Wie viele Sie in welchem Jahr sehen, haben wir geschätzt, ebenso das ganze La-Niña-Jahr."
+    },
+    "wave": {
+      "push": "Größte Absenkung der Thermokline",
+      "speed": "Tempo einer Kelvinwelle",
+      "speedValue": "etwa 10 km/h",
+      "crossing": "Vom Windausbruch bis Südamerika",
+      "crossingValue": "etwa zwei Monate",
+      "bump": "Beule an der Oberfläche",
+      "bumpValue": "15 bis 20 cm",
+      "scale": "Die Beule an der Oberfläche ist viel stärker gestreckt als die Welle darunter, und die Schwimmkugeln sind viel zu groß gezeichnet. Die Zeitpunkte der Westwindausbrüche haben wir selbst festgelegt."
+    },
+    "loop": {
+      "wind": "Passatwind",
+      "layer": "Warme Schicht im Osten",
+      "surface": "Oberfläche in der Mitte",
+      "edge": "Rand des warmen Wassers",
+      "scale": "Die südliche Hälfte des Ozeans haben wir weggeschnitten, deshalb sehen Sie nur die Hälfte der Region Niño 3.4. Die Temperaturen darin sind echte Monatswerte. Die Dicke der warmen Schicht haben wir selbst aus der gemessenen Wärme berechnet. Die Stärke der Passatwinde ist unsere Schätzung."
+    },
+    "storms": {
+      "effect": "Was geschah",
+      "when": "Wann",
+      "scale": "Der Himmel ist viel weniger gestreckt als das Wasser, sonst würden die Wolken auf keinen Bildschirm passen. Wo die Gewitter in welchem Monat stehen und wie hoch sie reichen, ist unsere Schätzung."
+    },
+    "ending": {
+      "surface": "Oberfläche in der Mitte",
+      "layer": "Warme Schicht im Osten",
+      "buoys": "Bojen",
+      "buoysValue": "fast 70, vollständig seit Dezember 1994",
+      "argo": "Argo-Treibbojen",
+      "argoValue": "etwa 4.000, bis 2.000 m tief, alle 10 Tage oben",
+      "satellite": "Satellit",
+      "satelliteValue": "alle 10 Tage eine Karte des Meeresspiegels",
+      "scale": "Die Bojen, die Argo-Treibboje und der Satellit sind viel zu groß gezeichnet. Der Satellit fliegt viel zu tief. Und im Vergleich zum Kalender bewegen sich Satellit und Treibboje zu langsam. Die ersten Argo-Treibbojen kamen erst nach diesem El Niño ins Meer. Unsere dürfte hier also eigentlich noch gar nicht schwimmen. Die Temperaturen der Oberfläche sind gemessen. Die Dicke der warmen Schicht haben wir selbst aus der gemessenen Wärme berechnet, ohne die einzelnen Wellen. Wann die Wellen zurückkommen und wie groß sie sind, haben wir festgelegt."
+    },
+    "graph": {
+      "label": "Diagramm mit zwei Kurven über zwei Jahre. Die obere zeigt, wie viel wärmer oder kälter als normal die Oberfläche ist, die untere, wie tief die warme Schicht im Osten reicht. In den El-Niño-Jahren ändert die untere Kurve ihre Richtung Monate früher als die obere.",
+      "surface": "Oberfläche, Abweichung vom Normalwert, °C",
+      "layer": "Warme Schicht im Osten, m",
+      "year": "Jahr {{year}}"
+    }
+  },
+  "parts": {
+    "warmLayer": "warmes Wasser",
+    "thermocline": "Thermokline",
+    "coldWater": "kaltes Wasser",
+    "seaSurface": "Oberfläche",
+    "tradeWind": "Passatwinde",
+    "windBurst": "Westwindausbruch",
+    "stormClouds": "Gewitterwolken",
+    "airLoop": "Walker-Zirkulation",
+    "kelvinWave": "Kelvinwelle",
+    "rossbyWave": "Rossbywelle",
+    "floats": "Schwimmkugeln",
+    "upwelling": "Auftrieb",
+    "anchoveta": "Anchoveta",
+    "thermometer": "Niño 3.4",
+    "indonesia": "Indonesien",
+    "southAmerica": "Südamerika",
+    "piura": "Piura",
+    "buoys": "Bojen",
+    "argo": "Argo-Treibboje",
+    "satellite": "Satellit",
+    "wholeOcean": "der ganze Ozean"
+  },
+  "sections": {
+    "tilt": {
+      "title": "Der Wind hält den Ozean schräg",
+      "p1": "Das ist der Pazifik, am Äquator entlang aufgeschnitten. Sie schauen nach Norden. Links liegt Indonesien, rechts Südamerika, und dazwischen sind rund 17.000 km Wasser. Alle zwei bis sieben Jahre ist das Meer in der Mitte und rechts ungefähr ein Jahr lang ungewöhnlich warm. Dann ändert sich das Wetter in vielen Teilen der Welt. Das ist El Niño. Hier ist es Januar 1997, kurz bevor einer beginnt.",
+      "p2": "Sehen Sie sich die Schnittfläche an. Oben leuchtet eine Schicht <strong>warmes Wasser</strong>, darunter liegt <strong>kaltes Wasser</strong>. Die helle Linie dazwischen ist die <strong>Thermokline</strong>. Wir zeichnen sie dort ein, wo das Wasser 20 °C hat. Folgen Sie ihr von links nach rechts: Sie steigt an. Bei Indonesien liegt sie etwa 150 m tief, vor Südamerika meist nur etwa 30 bis 50 m.",
+      "p3": "Eigentlich müsste das Wasser waagerecht liegen. Irgendetwas hält es also schräg, und das ist der Wind. Die <strong>Passatwinde</strong>, kurz Passate, kommen aus dem Osten, hier also von rechts. Mit rund 20 km/h schieben sie das warme Wasser nach Westen, und dort staut es sich. Ändern Sie den Wind mit dem Regler.",
+      "p4": "Nehmen Sie den Wind ganz weg, verschwindet die Schräge. Machen Sie ihn stärker, staut sich links noch mehr warmes Wasser. Sie sehen den Ozean immer einige Monate später, wenn er sich auf den neuen Wind eingestellt hat. Sogar die Oberfläche ist schief: Bei Indonesien steht das Meer normalerweise etwa einen halben Meter höher als vor Peru.",
+      "p5": "Drücken Sie jetzt auf „Echte Proportionen“. Der Pazifik ist rund 17.000 km breit, im Schnitt aber nur etwa 4 km tief. Gemessen an seiner Größe ist er dünner als ein Blatt Papier, und die warme Schicht ist nur ein Film obendrauf. Wen kümmert es da, wie dick dieser Film ist? Die Fische vor Peru."
+    },
+    "cold": {
+      "title": "Kaltes Wasser aus der Tiefe",
+      "p1": "Sie sind jetzt vor der Küste Perus, am rechten Ende des Modells. Peru liegt südlich des Äquators, deshalb ragt der Ozean hier ein Stück weiter nach vorn. Es ist ein normales Jahr, und das kalte, blaue Wasser kommt nah an die Oberfläche.",
+      "p2": "Die Passatwinde schieben das Wasser an der Oberfläche weg, und von unten rückt kaltes nach. Fachleute nennen das <strong>Auftrieb</strong>, und die Pfeile zeigen ihn. Er ist sehr langsam: Am Äquator steigt das Wasser nur ein bis zwei Meter am Tag.",
+      "p3": "Vom Auftrieb hängt eine ganze Nahrungskette ab. Das kalte Wasser bringt Nährstoffe mit, und die wirken wie Dünger. Davon lebt das Plankton: winzige Lebewesen, die im Meer treiben. Und vom Plankton lebt eine kleine, silbrige Sardelle, die <strong>Anchoveta</strong>. Sie gehört zu den meistgefangenen Fischen der Welt.",
+      "p4": "Drücken Sie jetzt auf „El Niño“. Die warme Schicht wird so dick, dass das kalte Wasser nicht mehr nach oben gelangt. Etwas Wasser steigt noch auf, aber es ist warm und bringt wenig Nahrung mit. Drücken Sie danach auf „La Niña“, das Gegenstück dazu. Die Passate wehen stärker als normal. Weit draußen, wo wir messen, beginnt das kalte Wasser schon in etwa 30 m Tiefe, halb so tief wie sonst.",
+      "p5": "Die Fischer bekamen das zu spüren. Von 1997 auf 1998 brach der Anchoveta-Fang um 78 % ein, doch der Bestand erholte sich schnell. Die Fischer hier kannten das warme Wasser lange vor der Wissenschaft. Am deutlichsten war es um Weihnachten, und daher kommt auch der Name: El Niño ist Spanisch und bedeutet „der kleine Junge“, gemeint ist das Christkind. Doch was macht die warme Schicht so dick?"
+    },
+    "wave": {
+      "title": "Der Wind dreht",
+      "p1": "Behalten Sie die linke Seite im Auge. Ab und zu tauchen dort orangefarbene Streifen auf. Das ist ein <strong>Westwindausbruch</strong>: Wind aus der falschen Richtung, aus Westen. Etwa eine Woche lang weicht der Wind um 6 bis 7 Meter pro Sekunde vom üblichen ab, auf einer Strecke von rund 2.000 km. Das gibt es in den meisten Jahren, vor und während eines El Niño aber öfter. Drücken Sie weiter unten auf „Mehrere Wellen“, dann sehen Sie es noch einmal.",
+      "p2": "Der Ausbruch drückt die Thermokline nach unten, und es entsteht eine Delle. Wenn der Wind nachlässt, macht sich die Delle ganz von allein auf den Weg nach Osten. Das ist eine <strong>Kelvinwelle</strong>, und Sie erkennen sie am türkisfarbenen Leuchten auf der Linie. Mit etwa 10 km/h ist sie so schnell wie ein gemütlicher Jogger. Nach etwa zwei Monaten erreicht sie Südamerika.",
+      "p3": "Rast also das warme Wasser quer über den ganzen Ozean? Nein. Drücken Sie auf „Eine Welle“ und achten Sie auf die orangefarbenen <strong>Schwimmkugeln</strong>. Die Welle läuft unter ihnen durch. Sie treiben ein Stück mit, dann bleiben sie zurück. Es ist wie bei der La-Ola-Welle im Stadion: Sie läuft über alle Ränge, aber jeder bleibt an seinem Platz.",
+      "p4": "Ein starker Ausbruch drückt die Thermokline um 20 bis 30 m nach unten. Das allein macht noch keinen El Niño. Drücken Sie jetzt auf „Mehrere Wellen“. Anfang 1997 war die warme Schicht schon etwas dicker als normal, und dann folgte Ausbruch auf Ausbruch. Ihre Wellen summierten sich. Gegen Ende des Jahres lag die Thermokline im Osten mehr als 90 m tiefer als normal.",
+      "p5": "Und die Oberfläche? Sie hebt sich nur um 15 bis 20 cm, wenn eine Welle vorbeizieht. Vom Schiff aus würden Sie nichts merken. Die großen Veränderungen geschehen unten, wo niemand sie sieht. Aber eine Welle ist nach etwa zwei Monaten drüben, und ein El Niño dauert etwa ein Jahr. Was hält ihn so lange am Leben?"
+    },
+    "loop": {
+      "title": "Der Kreislauf, der sich selbst antreibt",
+      "p1": "Schauen Sie hinauf in den Himmel. In einem normalen Jahr steigt über dem warmen Wasser bei Indonesien Luft auf und strömt weit oben nach Osten. Über dem kühlen Wasser dort sinkt sie wieder ab, und dicht über dem Meer weht sie zurück nach Westen. Dieses letzte Stück ist der Passatwind. Der ganze Kreislauf heißt <strong>Walker-Zirkulation</strong>.",
+      "p2": "Der Wind formt also den Ozean, und der Ozean treibt den Wind an. Die Passate wehen, weil der Westen wärmer ist als der Osten, normalerweise um etwa 8 °C. Was passiert, wenn dieser Unterschied schrumpft? Drücken Sie nacheinander auf die vier Knöpfe und achten Sie darauf, was aufleuchtet.",
+      "p3": "Werden die Passate schwächer, gelangt im Osten weniger kaltes Wasser an die Oberfläche, und es wird dort wärmer. Die <strong>Gewitterwolken</strong> folgen dem warmen Wasser. Der Unterschied zwischen West und Ost schrumpft, und das schwächt die Passate noch mehr. Schon sind Sie wieder beim ersten Knopf. Ende 1997 war der Unterschied fast verschwunden. Der Forscher Jacob Bjerknes nannte diesen Kreislauf in den 1960er-Jahren eine Kettenreaktion.",
+      "p4": "Ist es wirklich ein El Niño? Um das herauszufinden, misst man die Meerestemperatur in der hell umrandeten Region <strong>Niño 3.4</strong>. Von dort stammt der Wert „Oberfläche in der Mitte“. Normal ist der Durchschnitt für den jeweiligen Monat. Ist das Wasser dort monatelang mindestens 0,5 °C wärmer, spricht man von einem El Niño. Ab 1,5 °C ist er stark, ab 2,0 °C sehr stark. Im November 1997 waren es 2,4 °C mehr als normal.",
+      "p5": "Von Juni bis November 1997 reichte Wasser mit 28 °C und mehr rund 6.000 km weiter nach Osten als zuvor. Im Dezember reichte es quer über den ganzen Ozean. Hohe Gewitterwolken brauchen ungefähr so warmes Wasser, also zogen sie mit, und der Regen zog mit ihnen. Wer bekommt ihn jetzt, und wem fehlt er?"
+    },
+    "storms": {
+      "title": "Wenn die Gewitter wandern",
+      "p1": "Gewitterwolken wachsen dort, wo das Wasser am wärmsten ist. Dort steigt die Luft auf, und die Wolken türmen sich etwa 15 bis 17 km hoch. In einem normalen Jahr stehen sie über Indonesien. Jetzt stehen sie weit draußen über dem Ozean. An Land kann das viel zu viel Regen bedeuten oder viel zu wenig. Wählen Sie einen Ort.",
+      "p2": "Piura ist eine Stadt im Norden Perus. In einer normalen Regenzeit fallen dort etwa 60 mm Regen. 1997/98 erreichte das warme Wasser die Küste, und es regnete rund 30-mal so viel.",
+      "p3": "Auf der anderen Seite des Ozeans bekam Indonesien von März bis Dezember 1997 nur etwa die Hälfte der üblichen Regenmenge. Trockene Wälder und Felder brennen leicht. 2015, während eines weiteren sehr starken El Niño, verbrannten dort von Juni bis Oktober 26.000 Quadratkilometer Land. El Niño hat diese Feuer nicht gelegt, aber er hat sie schlimmer gemacht.",
+      "p4": "Der Atlantik liegt weiter rechts, außerhalb unseres Modells. Hoch über ihm verändert El Niño die Winde, und Hurrikane entstehen dann nicht so leicht. 1997 waren dort nur 7 Stürme stark genug für einen Namen. Im Schnitt sind es 9 bis 10. Auch die ganze Welt wird für eine Weile bis zu etwa 0,2 °C wärmer, und das kommt zur langfristigen Erwärmung noch hinzu.",
+      "p5": "Bestimmt also El Niño das Wetter? Nein, er verschiebt nur die Wahrscheinlichkeiten, wie ein gezinkter Würfel. Australien leidet in solchen Jahren oft unter Dürre. Doch der sehr starke El Niño von 1997/98 hatte im größten Teil des Landes kaum Folgen. Trotzdem kostete er einer Schätzung zufolge weltweit mehr als 22.000 Menschen das Leben. Im Januar 1998 ist das Meer noch immer etwa so warm wie auf dem Höhepunkt. Aber haben Sie vielleicht ein Zeichen für das Ende übersehen?"
+    },
+    "ending": {
+      "title": "Das Ende beginnt in der Tiefe",
+      "p1": "Drücken Sie auf „Warme Schicht ist dünn“. Jetzt ist es Januar 1998. Schauen Sie auf die beiden Werte unter den Knöpfen. Die Oberfläche ist noch immer 2,4 °C wärmer als normal. Aber die warme Schicht im Osten ist wieder so dick wie in einem normalen Jahr, und das kalte Wasser ist wieder nah an der Oberfläche. Von oben kann das niemand sehen. Das Ende zeigt sich in der Tiefe Monate früher als an der Oberfläche. Im Diagramm ändert zuerst die untere Kurve ihre Richtung.",
+      "p2": "Warum ist die warme Schicht so dünn geworden? Erstens floss warmes Wasser vom Äquator ab, fast ein Viertel davon. Zweitens kamen Wellen zurück. Eine <strong>Rossbywelle</strong> läuft nach Westen, nur etwa ein Drittel so schnell wie eine Kelvinwelle, und prallt am Rand des Ozeans ab. Sie erkennen sie am violetten Leuchten auf der Linie. Auch Ostwinde weit im Westen lösen Wellen aus. Wenn diese Wellen im Osten ankommen, heben sie das kalte Wasser an.",
+      "p3": "Den letzten Anstoß gab dann der Wind. Mitte Mai 1998 waren die Passate plötzlich wieder da, und das kalte Wasser wartete dicht unter der Oberfläche. An einer Stelle am Äquator kühlte sie sich in 30 Tagen um 8 °C ab. Keine Vorhersage hatte damit gerechnet. El Niño ging direkt in La Niña über. Das passiert nicht immer. Nach dem heutigen amtlichen Index sind seit 1950 acht starke El Niños gekommen und wieder gegangen. Auf fünf davon folgte innerhalb eines Jahres eine La Niña.",
+      "p4": "Wie kann man überhaupt unter die Oberfläche schauen? 1982 war ein sehr starker El Niño schon fast auf dem Höhepunkt, als die Forschung ihn erkannte. Also legte man eine Kette von <strong>Bojen</strong> quer über den Pazifik aus, mit Thermometern an langen Leinen. Sie war rechtzeitig für den El Niño von 1997/98 fertig. <strong>Satelliten</strong> messen seit 1992, wie hoch das Meer steht. Die <strong>Argo-Treibbojen</strong>, die abtauchen und die Temperatur messen, kamen erst später dazu.",
+      "p5": "Können wir einen El Niño also kommen sehen? Zum Teil. Das warme Wasser unten ist der Oberfläche etwa sieben Monate voraus, und das hilft. Muss eine Vorhersage aber über April, Mai und Juni hinausblicken, ist sie noch immer deutlich unsicherer, denn in diesen Monaten sind die Anzeichen schwach. El Niño kommt alle zwei bis sieben Jahre wieder, aber nie nach Fahrplan.",
+      "p6": "Der El Niño von 2026/27 gehört zu den stärksten seit 1950, nach manchen Maßstäben ist er der stärkste. Wenn Sie also das nächste Mal hören, El Niño habe seinen Höhepunkt erreicht, dann fragen Sie, was in der Tiefe geschieht. Dort unten hat das Ende vielleicht schon begonnen."
+    }
+  }
+}

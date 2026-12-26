@@ -1,0 +1,549 @@
+<section class="chapter" data-preset="tilt" aria-labelledby="tilt-title">
+  <p class="chapter-index">01</p>
+  <h2 id="tilt-title" data-i18n="sections.tilt.title">How the wind tilts the ocean</h2>
+  <p data-i18n-html="sections.tilt.p1">
+    This is the Pacific Ocean, cut open along the equator. You are looking north. Indonesia is on
+    the left, South America is on the right, and about 17,000 km of water lie between them. Every
+    two to seven years, the sea in the middle and on the right gets unusually warm for about a year.
+    Then the weather changes in many parts of the world. That is El Niño. In the model it is now
+    January 1997, just before an El Niño begins.
+  </p>
+  <p data-i18n-html="sections.tilt.p2">
+    Look at the cut. A layer of <strong>warm water</strong> glows on top of
+    <strong>cold water</strong>. The bright line between them is the <strong>thermocline</strong>.
+    We draw it where the water is 20 °C. Follow it from left to right, and it climbs. Near Indonesia
+    it is about 150 m down, near South America usually only about 30 to 50 m.
+  </p>
+  <p data-i18n-html="sections.tilt.p3">
+    Water likes to lie flat, so something must be holding it at a tilt: the wind. The
+    <strong>trade winds</strong>, or trades for short, come from the east, so here they blow from
+    right to left. At around 20 km/h they push the warm water into the west, and it piles up there.
+    Drag the slider to change the wind.
+  </p>
+  <div class="range-widget">
+    <div class="range-widget__header">
+      <label for="trade-wind" data-i18n="chapters.tilt.wind">Trade wind</label
+      ><output class="number" for="trade-wind">5.5 m/s</output>
+    </div>
+    <input
+      id="trade-wind"
+      type="range"
+      class="range"
+      data-control="wind"
+      min="0"
+      max="7"
+      step="0.5"
+    />
+    <div class="range-widget__scale" aria-hidden="true">
+      <span data-i18n="chapters.tilt.weaker">Weaker</span
+      ><span data-i18n="chapters.tilt.stronger">Stronger</span>
+    </div>
+    <dl class="range-widget__readouts">
+      <div>
+        <dt data-i18n="chapters.tilt.boundary">Thermocline deeper in the west by</dt>
+        <dd class="number" data-readout="windTilt">about 110 m</dd>
+      </div>
+      <div>
+        <dt data-i18n="chapters.tilt.level">Sea higher in the west by</dt>
+        <dd class="number" data-readout="windLevel">about 40 cm</dd>
+      </div>
+    </dl>
+  </div>
+  <p data-i18n-html="sections.tilt.p4">
+    Take the wind away, and the tilt is gone. Make it stronger, and even more warm water piles up on
+    the left. The model always shows the ocean a few months after the change, when the water has had
+    time to follow. Even the surface slopes: near Indonesia, the sea normally stands about half a
+    metre higher than near Peru.
+  </p>
+  <p class="aside" data-i18n="chapters.tilt.scale">
+    We stretched this picture, or there would be nothing to see. Heights in the top 250 m are
+    stretched about 11,000 times, and the slope of the sea surface 80 times more than that.
+    Everything deeper is squeezed into the dark strip at the bottom. The sky has its own scale, and
+    we squeezed the ocean from left to right to make it fit. A real ocean never settles as calmly as
+    the one you move with the slider. The number for the warm layer is taken far out at sea, where
+    the layer is usually about 60 m thick.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:controls.groups.shape">
+    <button
+      type="button"
+      class="chip"
+      data-action="shape"
+      data-value="stretched"
+      data-i18n="controls.shapeOptions.stretched"
+    >
+      Stretched</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="shape"
+      data-value="real"
+      data-i18n="controls.shapeOptions.real"
+    >
+      Real proportions
+    </button>
+  </div>
+  <p data-i18n-html="sections.tilt.p5">
+    Now press Real proportions. The Pacific is about 17,000 km wide, but on average only about 4 km
+    deep. For its size, it is thinner than a sheet of paper, and the warm layer is just a film on
+    top. So why care how thick that film is? Ask the fish off Peru.
+  </p>
+</section>
+<section class="chapter" data-preset="cold" aria-labelledby="cold-title">
+  <p class="chapter-index">02</p>
+  <h2 id="cold-title" data-i18n="sections.cold.title">The cold water below</h2>
+  <p data-i18n-html="sections.cold.p1">
+    You are now off the coast of Peru, at the right end of the model. Peru lies south of the
+    equator, so here the model comes a step closer to you. It is a normal year, and the cold, blue
+    water comes close to the surface.
+  </p>
+  <p data-i18n-html="sections.cold.p2">
+    The trade winds push the water at the surface away, and cold water comes up from below to take
+    its place. The arrows show this <strong>rising water</strong>. Scientists call it upwelling. It
+    is very slow: on the equator, it climbs only one to two metres a day.
+  </p>
+  <p data-i18n-html="sections.cold.p3">
+    A whole world of life depends on this cold water. It carries nutrients, which work like
+    fertiliser. They feed plankton, tiny life that drifts in the sea. And plankton feeds the
+    <strong>anchoveta</strong>, a small silver anchovy. It is one of the most caught fish in the
+    world.
+  </p>
+  <p data-i18n-html="sections.cold.p4">
+    Now press El Niño. The warm layer gets so thick that the cold water is out of reach. Some water
+    still rises, but it is warm and brings little food. Then press La Niña, the opposite. The trade
+    winds blow harder than normal. Far out at sea, where we measure, the cold water starts only
+    about 30 m down, half as deep as normal.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:controls.groups.year">
+    <button
+      type="button"
+      class="chip"
+      data-action="year"
+      data-value="normal"
+      data-i18n="controls.yearOptions.normal"
+    >
+      Normal</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="year"
+      data-value="el-nino"
+      data-i18n="controls.yearOptions.el-nino"
+    >
+      El Niño</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="year"
+      data-value="la-nina"
+      data-i18n="controls.yearOptions.la-nina"
+    >
+      La Niña
+    </button>
+  </div>
+  <dl class="readouts">
+    <div>
+      <dt data-i18n="chapters.cold.depth">Warm layer, far out at sea</dt>
+      <dd class="number" data-readout="coldDepth">about 60 m</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.cold.below">Off the coast, 50 m down</dt>
+      <dd class="number" data-readout="coldBelow">about 17 °C</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.cold.rise">On the equator, water normally rises</dt>
+      <dd class="number" data-i18n="chapters.cold.riseValue">one to two metres a day</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.cold.catch">Anchoveta catch, 1997 to 1998</dt>
+      <dd class="number" data-i18n="chapters.cold.catchValue">down 78%</dd>
+    </div>
+  </dl>
+  <p class="aside" data-i18n="chapters.cold.scale">
+    The fish are drawn far too big, or you could not see them. How many you see in each kind of year
+    is our guess, and so is the whole La Niña year.
+  </p>
+  <p data-i18n-html="sections.cold.p5">
+    The fishing boats felt it. From 1997 to 1998 the anchoveta catch fell by 78%, but the fish
+    recovered quickly. Fishermen here knew about the warm water long before scientists did. They
+    noticed it most around Christmas, and so it got its name: El Niño is Spanish for the boy child,
+    the baby Jesus. But what makes the warm layer so thick?
+  </p>
+</section>
+<section class="chapter" data-preset="wave" aria-labelledby="wave-title">
+  <p class="chapter-index">03</p>
+  <h2 id="wave-title" data-i18n="sections.wave.title">The wind lets go</h2>
+  <p data-i18n-html="sections.wave.p1">
+    Watch the left side. Now and then, orange streaks appear there. That is a
+    <strong>westerly burst</strong>: wind that blows the wrong way, from the west. For about a week
+    the wind changes by 6 to 7 metres a second, over a stretch of around 2,000 km. This happens in
+    most years, but more often before and during an El Niño. Press Several waves below to see it
+    again.
+  </p>
+  <p data-i18n-html="sections.wave.p2">
+    The burst presses the thermocline down and leaves a dent. When the wind dies away, the dent sets
+    off to the east by itself. This is a <strong>Kelvin wave</strong>, and you can follow its
+    turquoise glow along the thermocline. At about 10 km/h, the pace of a slow run, it reaches South
+    America in about two months.
+  </p>
+  <p data-i18n-html="sections.wave.p3">
+    So does the warm water race across the whole ocean? No. Press One wave, and watch the orange
+    <strong>floats</strong>. The wave passes below them. They drift a little and stay behind. It is
+    like the wave in a stadium: it runs round the stands, but nobody changes seats.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:controls.groups.waves">
+    <button
+      type="button"
+      class="chip"
+      data-action="waves"
+      data-value="one"
+      data-i18n="controls.wavesOptions.one"
+    >
+      One wave</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="waves"
+      data-value="series"
+      data-i18n="controls.wavesOptions.series"
+    >
+      Several waves
+    </button>
+  </div>
+  <p data-i18n-html="sections.wave.p4">
+    One strong burst pushes the thermocline down by 20 to 30 m. That alone does not make an El Niño.
+    Now press Several waves. As 1997 began, the warm layer was already a little thicker than normal,
+    and then one burst followed another. Their waves added up. Late that year, the thermocline in
+    the east lay more than 90 m deeper than normal.
+  </p>
+  <dl class="readouts">
+    <div>
+      <dt data-i18n="chapters.wave.push">Thermocline deeper than normal by up to</dt>
+      <dd class="number" data-readout="wavePush">about 30 m</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.wave.speed">Speed of a Kelvin wave</dt>
+      <dd class="number" data-i18n="chapters.wave.speedValue">about 10 km/h</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.wave.crossing">From the burst to South America</dt>
+      <dd class="number" data-i18n="chapters.wave.crossingValue">about two months</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.wave.bump">Bump on the surface</dt>
+      <dd class="number" data-i18n="chapters.wave.bumpValue">15 to 20 cm</dd>
+    </div>
+  </dl>
+  <p class="aside" data-i18n="chapters.wave.scale">
+    The bump on the surface is stretched far more than the wave below, and the floats are drawn far
+    too big. We chose the dates of the bursts ourselves.
+  </p>
+  <p data-i18n-html="sections.wave.p5">
+    And the surface? It rises by only 15 to 20 cm as a wave goes by. From a ship you would never
+    notice. The big changes happen below, out of sight. But a wave crosses the ocean in about two
+    months, and an El Niño lasts about a year. What keeps it going?
+  </p>
+</section>
+<section class="chapter" data-preset="loop" aria-labelledby="loop-title">
+  <p class="chapter-index">04</p>
+  <h2 id="loop-title" data-i18n="sections.loop.title">The loop that feeds itself</h2>
+  <p data-i18n-html="sections.loop.p1">
+    Look up into the sky. In a normal year, air rises over the warm water near Indonesia and flows
+    east, high up. Over the cool water in the east it sinks again, and along the surface it blows
+    back to the west. That last part is the trade wind. The whole loop is called the
+    <strong>Walker circulation</strong>.
+  </p>
+  <p data-i18n-html="sections.loop.p2">
+    So the wind shapes the ocean, and the ocean drives the wind. The trade winds blow because the
+    west is warmer than the east, normally by about 8 °C. What happens when that difference shrinks?
+    Press the four buttons one after another, and watch what lights up.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:controls.groups.link">
+    <button
+      type="button"
+      class="chip"
+      data-action="link"
+      data-value="trades"
+      data-i18n="controls.linkOptions.trades"
+    >
+      Weaker trades</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="link"
+      data-value="upwelling"
+      data-i18n="controls.linkOptions.upwelling"
+    >
+      Less cold water</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="link"
+      data-value="surface"
+      data-i18n="controls.linkOptions.surface"
+    >
+      Warmer east</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="link"
+      data-value="storms"
+      data-i18n="controls.linkOptions.storms"
+    >
+      Storms move east
+    </button>
+  </div>
+  <p data-i18n-html="sections.loop.p3">
+    When the trade winds weaken, less cold water reaches the surface in the east, and the east gets
+    warmer. The <strong>storm clouds</strong> follow the warm water. The difference between west and
+    east shrinks, and that weakens the trade winds even more. You are back at the first button. By
+    the end of 1997 the difference was almost gone. In the 1960s, the scientist Jacob Bjerknes
+    called this loop a chain reaction.
+  </p>
+  <dl class="readouts">
+    <div>
+      <dt data-i18n="chapters.loop.wind">Trade wind</dt>
+      <dd class="number" data-readout="loopWind">4.3 m/s</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.loop.layer">Warm layer in the east</dt>
+      <dd class="number" data-readout="loopLayer">about 120 m</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.loop.surface">Surface, mid-ocean</dt>
+      <dd class="number" data-readout="loopSurface">0.4 °C above normal</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.loop.edge">Edge of the warm water</dt>
+      <dd class="number" data-readout="loopEdge">about 1,000 km further east</dd>
+    </div>
+  </dl>
+  <p data-i18n-html="sections.loop.p4">
+    But is this really an El Niño? Scientists take the temperature of the sea in the box with the
+    bright outline, <strong>Niño 3.4</strong>. The number called Surface, mid-ocean comes from
+    there. Normal means the average for the time of year. If the box stays at least 0.5 °C above
+    normal for months, it is an El Niño. From 1.5 °C it is a strong one, from 2.0 °C a very strong
+    one. In November 1997 the box was 2.4 °C above normal.
+  </p>
+  <p class="aside" data-i18n="chapters.loop.scale">
+    We cut away the southern half of the ocean, so you see only half of the Niño 3.4 box. The
+    temperatures in the box are real monthly values. The depth of the warm layer is our own
+    calculation from measured heat. The strength of the trade winds is our estimate.
+  </p>
+  <p data-i18n-html="sections.loop.p5">
+    From June to November 1997, water of 28 °C or more reached about 6,000 km further east than
+    before. By December it reached all the way across. Tall storm clouds need water about that warm,
+    so they followed, and the rain came with them. Who gets it now, and who goes without?
+  </p>
+</section>
+<section class="chapter" data-preset="storms" aria-labelledby="storms-title">
+  <p class="chapter-index">05</p>
+  <h2 id="storms-title" data-i18n="sections.storms.title">When the storms move</h2>
+  <p data-i18n-html="sections.storms.p1">
+    Storm clouds grow where the water is warmest. The air rises there, and the clouds grow into
+    towers about 15 to 17 km high. In a normal year they stand over Indonesia. Now they are far out
+    over the ocean. On land that can mean far too much rain, or far too little. Choose a place.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:controls.groups.place">
+    <button
+      type="button"
+      class="chip"
+      data-action="place"
+      data-value="piura"
+      data-i18n="controls.placeOptions.piura"
+    >
+      Piura, Peru</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="place"
+      data-value="indonesia"
+      data-i18n="controls.placeOptions.indonesia"
+    >
+      Indonesia</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="place"
+      data-value="atlantic"
+      data-i18n="controls.placeOptions.atlantic"
+    >
+      Atlantic</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="place"
+      data-value="world"
+      data-i18n="controls.placeOptions.world"
+    >
+      The world
+    </button>
+  </div>
+  <dl class="readouts">
+    <div>
+      <dt data-i18n="chapters.storms.effect">What happened</dt>
+      <dd class="number" data-readout="placeEffect">choose a place first</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.storms.when">When</dt>
+      <dd class="number" data-readout="placeWhen">choose a place first</dd>
+    </div>
+  </dl>
+  <p data-i18n-html="sections.storms.p2">
+    Piura is a city in the north of Peru. A normal rainy season brings about 60 mm of rain. In
+    1997-98 the warm water reached the coast, and about 30 times as much rain fell.
+  </p>
+  <p data-i18n-html="sections.storms.p3">
+    On the other side of the ocean, Indonesia got only about half of its normal rain from March to
+    December 1997. Dry forests and fields burn easily. In 2015, during another very strong El Niño,
+    26,000 square kilometres burned there from June to October. El Niño did not light those fires,
+    but it made them worse.
+  </p>
+  <p data-i18n-html="sections.storms.p4">
+    The Atlantic is off to the right, outside our model. High above it, El Niño changes the winds,
+    and hurricanes find it harder to form. In 1997 only 7 Atlantic storms were strong enough to get
+    a name. The average is 9 to 10. The whole world also gets up to about 0.2 °C warmer for a while,
+    on top of the long-term warming.
+  </p>
+  <p class="aside" data-i18n="chapters.storms.scale">
+    The sky is stretched far less than the water, or the clouds would not fit on any screen. Where
+    the storms stand each month, and how high they reach, is our estimate.
+  </p>
+  <p data-i18n-html="sections.storms.p5">
+    Does El Niño decide the weather, then? No, it only shifts the odds, like loaded dice. Australia
+    often gets a drought in such years. Yet the very strong El Niño of 1997-98 did little in most of
+    the country. Even so, by one estimate this El Niño cost more than 22,000 lives around the world.
+    In January 1998 the sea is still about as warm as at the peak. But is there a sign of the end
+    that you have missed?
+  </p>
+</section>
+<section class="chapter" data-preset="ending" aria-labelledby="ending-title">
+  <p class="chapter-index">06</p>
+  <h2 id="ending-title" data-i18n="sections.ending.title">The water below knows first</h2>
+  <p data-i18n-html="sections.ending.p1">
+    Press the button called The warm layer is thin. Now it is January 1998. Look at the two numbers
+    below the buttons. The surface is still 2.4 °C above normal. The warm layer in the east is back
+    at its normal depth, and the cold water is close to the surface again. From above, nobody can
+    see that anything has changed. But the water below knows how this ends, months before the
+    surface does. In the chart, the lower curve turns first.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:controls.groups.moment">
+    <button
+      type="button"
+      class="chip"
+      data-action="moment"
+      data-value="peak"
+      data-i18n="timeline.moment.peak"
+    >
+      The surface peaks</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="moment"
+      data-value="layerThin"
+      data-i18n="timeline.moment.layerThin"
+    >
+      The warm layer is thin</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="moment"
+      data-value="tradesReturn"
+      data-i18n="timeline.moment.tradesReturn"
+    >
+      The trades come back</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="moment"
+      data-value="laNina"
+      data-i18n="timeline.moment.laNina"
+    >
+      La Niña
+    </button>
+  </div>
+  <dl class="readouts">
+    <div>
+      <dt data-i18n="chapters.ending.surface">Surface, mid-ocean</dt>
+      <dd class="number" data-readout="endSurface">2.4 °C above normal</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.ending.layer">Warm layer in the east</dt>
+      <dd class="number" data-readout="endLayer">about 60 m</dd>
+    </div>
+  </dl>
+  <figure class="enso-graph" data-graph="enso">
+    <canvas
+      class="enso-graph__canvas"
+      width="320"
+      height="240"
+      role="img"
+      data-i18n-attr="aria-label:chapters.graph.label"
+    ></canvas>
+    <figcaption class="enso-graph__legend">
+      <span data-series="surface" data-i18n="chapters.graph.surface"
+        >Surface against normal, °C</span
+      >
+      <span data-series="layer" data-i18n="chapters.graph.layer">Warm layer in the east, m</span>
+    </figcaption>
+  </figure>
+  <p data-i18n-html="sections.ending.p2">
+    What made the warm layer thin? First, nearly a quarter of the warm water drained away from the
+    equator. Second, waves came back. A <strong>Rossby wave</strong> travels west, about three times
+    slower than a Kelvin wave, and bounces off the edge of the ocean. You can follow its violet glow
+    along the thermocline. Easterly winds in the far west send out waves too. When these waves reach
+    the east, they lift the cold water up.
+  </p>
+  <p data-i18n-html="sections.ending.p3">
+    Then the wind gave the final push. In mid-May 1998 the trade winds suddenly came back, and the
+    cold water was waiting just below. At one spot on the equator, the surface cooled by 8 °C in 30
+    days. No forecast had seen it coming. The ocean swung right over into La Niña. That does not
+    always happen. By today’s official index, eight strong El Niños have come and gone since 1950.
+    Five of them were followed by La Niña within a year.
+  </p>
+  <p data-i18n-html="sections.ending.p4">
+    How can anybody look below the surface? In 1982 a very strong El Niño was close to its peak
+    before scientists recognised it. So they set out a chain of <strong>buoys</strong> across the
+    Pacific, with thermometers on long lines. The chain was ready in time for the El Niño of 1997.
+    <strong>Satellites</strong> have measured the height of the sea since 1992. The
+    <strong>Argo floats</strong>, which dive and take the temperature, came only later.
+  </p>
+  <dl class="readouts">
+    <div>
+      <dt data-i18n="chapters.ending.buoys">Buoys</dt>
+      <dd class="number" data-i18n="chapters.ending.buoysValue">
+        nearly 70, complete in December 1994
+      </dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.ending.argo">Argo floats</dt>
+      <dd class="number" data-i18n="chapters.ending.argoValue">
+        about 4,000, down to 2,000 m, up every 10 days
+      </dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.ending.satellite">Satellite</dt>
+      <dd class="number" data-i18n="chapters.ending.satelliteValue">
+        maps the sea level every 10 days
+      </dd>
+    </div>
+  </dl>
+  <p data-i18n-html="sections.ending.p5">
+    So can we see an El Niño coming? Partly. The warm water below changes about seven months before
+    the surface does, and that helps. But a forecast that has to look past April, May and June is
+    still clearly less reliable, because the signs are faint then. El Niño comes back every two to
+    seven years, but never like clockwork.
+  </p>
+  <p class="aside" data-i18n="chapters.ending.scale">
+    The buoys, the Argo float and the satellite are drawn far too big. The satellite flies far too
+    low. Compared with the calendar, the satellite and the float move too slowly. The first Argo
+    floats went to sea only after this El Niño, so ours does not really belong here. The surface
+    temperatures are measured. The depth of the warm layer is our own calculation from measured
+    heat, and it leaves out the individual waves. We chose the dates and sizes of the returning
+    waves ourselves.
+  </p>
+  <p data-i18n-html="sections.ending.p6">
+    The El Niño of 2026-27 is among the strongest since 1950; by some measures it is the strongest.
+    So the next time you hear that the sea is at its warmest, ask what is going on below. The ending
+    may already have begun there.
+  </p>
+</section>
