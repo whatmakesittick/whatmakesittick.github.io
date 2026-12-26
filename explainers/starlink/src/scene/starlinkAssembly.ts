@@ -360,7 +360,7 @@ export function* composeStarlink(
     uSources: { value: 1 },
     uPower: { value: 1 },
   };
-  const boat = buildBoat(context, waves, presence.dish);
+  const boat = yield* buildBoat(context, waves, presence.dish);
   yield;
   const deck = yield* buildDeck(context, waves, presence, globe.noise);
   yield;

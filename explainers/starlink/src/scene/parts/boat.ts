@@ -1,6 +1,7 @@
 import type { Group, IUniform } from 'three';
 import { lerp, smoothstep } from '@core/math';
 import { finishMesh } from '@core/scene/meshes';
+import type { Steps } from '@core/scene/pacing';
 import { anchorAt, namedGroup } from '@core/scene/parts';
 import { DECK, DECK_UNITS_PER_METRE, DISH_ENLARGEMENT } from '../../model/layout';
 import { FINISHES } from '../finishes';
@@ -30,25 +31,30 @@ export interface Boat {
   readonly dishY: number;
 }
 
-export function buildBoat(
+export function* buildBoat(
   context: PartContext,
   waves: WaveUniforms,
   onDeck: IUniform<number>,
-): Boat {
+): Steps<Boat> {
   const group = namedGroup('boat');
   const hull = namedGroup('hull', group);
   hull.rotation.y = HEADING;
   hull.scale.setScalar(DECK_UNITS_PER_METRE);
   const fittings = finishMesh(context, fittingsGeometry(), 'boat', FINISHES.steel);
+  yield;
+  hull.add(finishMesh(context, hullGeometry(), 'boat', FINISHES.hull), fittings);
+  yield;
   hull.add(
-    finishMesh(context, hullGeometry(), 'boat', FINISHES.hull),
     planked(context, finishMesh(context, teakGeometry(), 'boat', FINISHES.teak)),
     stitched(context, finishMesh(context, sailsGeometry(), 'boat', FINISHES.sails)),
+  );
+  yield;
+  hull.add(
     finishMesh(context, sparsGeometry(), 'boat', FINISHES.spars),
     finishMesh(context, mountGeometry(), 'boat', FINISHES.steel),
     finishMesh(context, lampsGeometry(), 'boat', FINISHES.lamps),
-    fittings,
   );
+  yield;
   const dish = buildDish(context, waves, onDeck);
   dish.group.rotation.y = HEADING;
   group.add(dish.group);

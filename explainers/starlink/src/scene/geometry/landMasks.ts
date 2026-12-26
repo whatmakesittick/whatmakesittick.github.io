@@ -55,6 +55,10 @@ function outlineOf(
   return path;
 }
 
+function drawNow(context: CanvasRenderingContext2D): void {
+  context.getImageData(0, 0, 1, 1);
+}
+
 export function* landMask(
   rings: readonly (readonly LonLat[])[],
   { window, shoreWidths }: MaskPlan,
@@ -62,11 +66,12 @@ export function* landMask(
 ): Steps<CanvasTexture> {
   const shrink = software ? 2 : 1;
   const canvas = canvasOf(MASK_SIZE.width / shrink, MASK_SIZE.height / shrink);
-  const context = canvas.getContext('2d');
+  const context = canvas.getContext('2d', { willReadFrequently: true });
   if (context) {
     const outline = outlineOf(rings, window, canvas);
     context.fillStyle = LAND;
     context.fill(outline, 'evenodd');
+    drawNow(context);
     context.globalCompositeOperation = 'lighten';
     context.lineJoin = 'round';
     for (const [order, width] of shoreWidths.entries()) {
@@ -75,6 +80,7 @@ export function* landMask(
       context.strokeStyle = `rgb(0 ${level} 0)`;
       context.lineWidth = width / shrink;
       context.stroke(outline);
+      drawNow(context);
     }
   }
   const texture = new CanvasTexture(canvas);

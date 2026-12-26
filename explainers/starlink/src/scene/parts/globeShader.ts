@@ -41,21 +41,31 @@ vec3 whirl(vec3 at, vec3 centre, float size, float turn) {
   float c = cos(angle);
   return at * c + cross(centre, at) * sin(angle) + centre * dot(centre, at) * (1. - c);
 }
-vec2 cloudAt(vec3 g, float fine) {
+struct Sky { vec3 spot; float cover; };
+vec4 noiseAt(vec3 at, float scale, float unit) {
+  return textureLod(uNoise, at, max(log2(unit * scale * .7), 0.));
+}
+Sky skyOver(vec3 g, float unit) {
   vec3 p = whirl(g, STORM_A, .17, .95);
   p = whirl(p, STORM_B, .18, .9);
   p = whirl(p, STORM_C, .18, -.95);
-  vec4 wide = texture(uNoise, p * .62 + .13);
+  vec4 wide = noiseAt(p * .62 + .13, .62, unit);
   p += (wide.rgb - .5) * .16;
-  vec4 mid = texture(uNoise, p * vec3(1.5, 1.5, 2.3) + .41);
-  vec4 close = texture(uNoise, mix(p, g, .45) * vec3(4.6, 4.6, 6.8) + mid.rgb * .12);
-  vec4 tiny = texture(uNoise, mix(p, g, .8) * 17.);
   float north = abs(g.z);
   float belts = .16 * exp(-pow((north - .08) / .1, 2.)) + .1 * smoothstep(.45, .72, north) - .24 * exp(-pow((north - .4) / .15, 2.));
-  float cover = belts + (wide.a - .5) * .9 + (wide.r - .5) * 1.4 + (mid.g - .5) * .8;
-  float grain = (mid.b - .5) * .6 + (close.r - .5) * 1. + ((tiny.r - .5) * .5 + (tiny.a - .5) * .3) * fine;
-  float thick = cover + grain;
+  return Sky(p, belts + (wide.a - .5) * .9 + (wide.r - .5) * 1.4);
+}
+vec2 cloudAt(Sky sky, vec3 g, vec3 shift, float unit) {
+  vec4 mid = noiseAt((sky.spot + shift) * vec3(1.5, 1.5, 2.3) + .41, 1.9, unit);
+  vec4 close = noiseAt((mix(sky.spot, g, .45) + shift) * vec3(4.6, 4.6, 6.8) + mid.rgb * .12, 5.6, unit);
+  float thick = sky.cover + (mid.g - .5) * .8 + (mid.b - .5) * .6 + (close.r - .5);
   return vec2(smoothstep(.02, .55, thick), thick);
+}
+float wispAt(Sky sky, vec3 g, float unit) {
+  vec4 tiny = noiseAt(mix(sky.spot, g, .8) * 17., 17., unit);
+  float wisp = (tiny.r - .5) * .5 + (tiny.a - .5) * .3;
+  if (unit > .05) return wisp;
+  return wisp + (noiseAt(mix(sky.spot, g, .9) * 67., 67., unit).r - .5) * .55 * smoothstep(.05, .012, unit);
 }
 `;
 
@@ -105,10 +115,14 @@ void main() {
   float land = smoothstep(.5 - edge, .5 + edge, coast.r);
   float shallow = coast.g * coast.g;
 
-  vec4 broad = texture(uNoise, g * 3.1);
-  vec4 fine = texture(uNoise, g * 21.);
+  vec4 broad = noiseAt(g * 3.1, 3.1, unit);
+  vec4 fine = unit < .8 ? noiseAt(g * 21., 21., unit) : vec4(.5);
   vec3 toSun = normalize(uToGround * (SUN - n * mu) + 1e-4);
-  float relief = (fine.r - texture(uNoise, (g + toSun * .0028) * 21.).r) * smoothstep(.4, .05, unit);
+  float relief = 0.;
+  if (unit < .4 && land > 0. && mu > 0.) {
+    float beyond = noiseAt((g + toSun * .0028) * 21., 21., unit).r;
+    relief = (fine.r - beyond) * smoothstep(.4, .05, unit);
+  }
 
   vec3 biome = textureGrad(uBiomes, at, across, down).rgb;
   vec3 soil = biome * (.62 + .5 * broad.r + .42 * (fine.g - .5));
@@ -130,8 +144,11 @@ void main() {
 
 #ifdef CLOUDS
   float detail = smoothstep(.5, .08, unit);
-  vec2 here = cloudAt(g, detail);
-  vec2 there = cloudAt(g + toSun * .012, detail);
+  Sky sky = skyOver(g, unit);
+  vec2 here = cloudAt(sky, g, vec3(0.), unit);
+  vec2 there = mu > -.12 ? cloudAt(sky, g, toSun * .012, unit) : here;
+  float wisp = detail > 0. ? wispAt(sky, g, unit) * detail : 0.;
+  here = vec2(smoothstep(.02, .55, here.y + wisp), here.y + wisp);
   float cloud = here.x;
   float ahead = there.x;
   float calm = mix(.3, 1., smoothstep(.12, .5, distance(g, ROUTE)));
