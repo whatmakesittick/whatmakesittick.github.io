@@ -114,9 +114,11 @@ async function visitAll(browser: Browser, links: Link[]): Promise<Visit[]> {
   return visits.sort((a, b) => a.slug.localeCompare(b.slug) || a.position - b.position);
 }
 
+const links = listLinks();
+if (links.length === 0) throw new Error('no links to open: check the slug');
 mkdirSync(outDir, { recursive: true });
 const browser = await chromium.launch();
-const visits = await visitAll(browser, listLinks());
+const visits = await visitAll(browser, links);
 await browser.close();
 
 const doubtful = visits.filter(({ problems }) => problems.length > 0);
