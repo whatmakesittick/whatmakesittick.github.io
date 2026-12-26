@@ -73,13 +73,13 @@ export const PRESETS: Readonly<Record<PresetId, Preset>> = {
     camera: 'ladder',
     pauseAt: 0,
     labels: ['ladderSatellite', 'area', 'lowOrbit', 'boat'],
-    smallLabels: ['ladderSatellite', 'lowOrbit'],
+    smallLabels: ['ladderSatellite'],
   },
   choice: {
     ...COMMON,
     camera: 'sky',
     pauseAt: ON_THE_WAY_UP,
-    labels: ['firstSatellite', 'boat', 'radio', 'net'],
+    labels: ['firstSatellite', 'boat', 'net'],
     smallLabels: ['firstSatellite', 'boat'],
   },
   laser: {

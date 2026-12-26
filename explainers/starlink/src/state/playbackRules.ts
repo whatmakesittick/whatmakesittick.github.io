@@ -77,7 +77,9 @@ function showingRules(store: StarlinkStore): Showing {
   return {
     toggleView: (key) => {
       const view = parseOption(key, VIEW_IDS);
-      if (!canShow(viewOf(store.getState()), view)) store.setState({ trip: true });
+      if (!canShow(viewOf(store.getState()), view)) {
+        store.setState(view === 'lasers' ? { route: 'ocean', trip: true } : { trip: true });
+      }
       toggleView(view);
     },
   };

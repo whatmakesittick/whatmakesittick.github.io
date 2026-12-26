@@ -24,6 +24,7 @@ export type RunSource = Pick<StarlinkState, 'race' | 'preset' | 'trip'>;
 export type ClockSource = PathSource & RunSource;
 export type MomentSource = ClockSource & Pick<StarlinkState, 'phase'>;
 export type ViewSource = RunSource & Pick<StarlinkState, 'route' | 'phase'>;
+export type LabelSource = ViewSource & Pick<StarlinkState, 'height' | 'net'>;
 
 const pathOf = remembered(readPath);
 const messageOf = remembered(readMessage);

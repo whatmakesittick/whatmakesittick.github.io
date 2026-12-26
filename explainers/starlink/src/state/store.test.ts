@@ -313,6 +313,15 @@ describe('starlink store', () => {
       });
     });
 
+    it('brings the route with the lasers when the lasers are switched near Ireland', () => {
+      const store = storeOn('laser');
+      store.getState().setRoute('near');
+      store.getState().toggleView('beams');
+      expect(store.getState().route).toBe('near');
+      store.getState().toggleView('lasers');
+      expect(store.getState()).toMatchObject({ route: 'ocean', view: { lasers: false } });
+    });
+
     it('stays in the last chapter for the labels and the net', () => {
       const store = storeOn('life');
       (['labels', 'net'] as const).forEach((id) => store.getState().toggleView(id));
