@@ -16,6 +16,7 @@ export const THREE_CHUNK = 'three';
 export const SCENE_CHUNK = 'scene';
 export const FIGURE_MODULES = /[\\/]src[\\/]core[\\/]figure[\\/]/;
 export const RIG_MODULES = /[\\/]src[\\/]core[\\/]rig[\\/]/;
+export const NARRATION_MODULES = /[\\/]src[\\/]core[\\/]narration[\\/]/;
 const PROJECT_ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 export function dependsOn(id: string, target: RegExp, graph: ModuleGraph): boolean {

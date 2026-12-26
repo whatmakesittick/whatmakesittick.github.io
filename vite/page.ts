@@ -1,6 +1,7 @@
 import { DEFAULT_LANGUAGE, LANGUAGES, LANGUAGE_CODES } from '../src/core/i18n/languages.ts';
 import type { LanguageCode } from '../src/core/i18n/languages.ts';
 import { languagePath } from '../src/core/i18n/paths.ts';
+import { TRACK_FOLDER } from '../src/core/narration/track.ts';
 import { PAGE_LANGUAGES_SEPARATOR } from '../src/core/i18n/redirect.ts';
 import { compareNewestFirst } from '../src/core/manifest.ts';
 import type { CatalogueEntry, ExplainerMeta } from '../src/core/manifest.ts';
@@ -10,6 +11,7 @@ import { alternateLinks, analyticsTag, imageType, jsonLd, localeTags, schemeTags
 import type { PageLanguage } from './i18n.ts';
 import type { LoadedExplainer } from './manifest.ts';
 import { renderMoreExplainers } from './moreExplainers.ts';
+import type { NarrationSeconds } from './narration.ts';
 import { renderSources } from './sources.ts';
 import type { LoadedAbout } from './about.ts';
 import { ABOUT_ENTRY } from './about.ts';
@@ -41,6 +43,7 @@ import { translateHtml } from './translateHtml.ts';
 
 export const CORE_ALIAS = '@core';
 export const MOUNT_MODULE = `${CORE_ALIAS}/mount`;
+export const LISTEN_MODULE = `${CORE_ALIAS}/narration/listen`;
 export const PAGE_ENTRY = 'main.ts';
 
 export const CATALOGUE_MODULE = 'virtual:explainer-catalogue';
@@ -316,17 +319,28 @@ export function localeLoader(localesRoot: string, code: LanguageCode): string {
     : `  ${code}: () => import('${localesRoot}/${code}.json').then((module) => module.default),`;
 }
 
-export function renderEntry(manifest: LoadedExplainer['manifest']): string {
+function listenExtra(slug: string, narration: NarrationSeconds): string {
+  const folder = `\${import.meta.env.BASE_URL}${slug}/${TRACK_FOLDER}/`;
+  const offer = `{ folder: \`${folder}\`, seconds: ${JSON.stringify(narration)} }`;
+  return `, { listen: offerNarration(${offer}) }`;
+}
+
+export function renderEntry(
+  manifest: LoadedExplainer['manifest'],
+  narration: NarrationSeconds = {},
+): string {
   const explainerRoot = `../explainers/${manifest.slug}`;
   const localesRoot = `${explainerRoot}/locales`;
+  const narrated = Object.keys(narration).length > 0;
   return [
     `import { mountExplainer } from '${MOUNT_MODULE}';`,
+    ...(narrated ? [`import { offerNarration } from '${LISTEN_MODULE}';`] : []),
     `import explainer from '${explainerRoot}/${manifest.entry}';`,
     `import ${DEFAULT_LANGUAGE} from '${localesRoot}/${DEFAULT_LANGUAGE}.json';`,
     '',
     'await mountExplainer(explainer, {',
     ...manifest.locales.map((code) => localeLoader(localesRoot, code)),
-    '});',
+    `}${narrated ? listenExtra(manifest.slug, narration) : ''});`,
     '',
   ].join('\n');
 }

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { dependsOn, isExplainerOnlyPackage, ownChunkOf, sharedByPages } from './chunks.ts';
+import {
+  NARRATION_MODULES,
+  dependsOn,
+  isExplainerOnlyPackage,
+  ownChunkOf,
+  sharedByPages,
+} from './chunks.ts';
 import type { ModuleGraph } from './chunks.ts';
 
 const THREE = /node_modules\/three\//;
@@ -213,5 +219,17 @@ describe('ownChunkOf', () => {
     const isRoot = (id: string) => id.startsWith('/explainers/');
     expect(sharedByPages('/src/core/figure/figure.ts', pages, isRoot)).toBe(true);
     expect(ownChunkOf('/src/core/figure/figure.ts')).toBe('figure');
+  });
+});
+
+describe('NARRATION_MODULES', () => {
+  it('matches the narration of the core, which only the pages with recordings load', () => {
+    expect(NARRATION_MODULES.test('/src/core/narration/listen.ts')).toBe(true);
+    expect(NARRATION_MODULES.test('C:\\repo\\src\\core\\narration\\narrator.ts')).toBe(true);
+  });
+
+  it('leaves the rest of the core and the scripts of the explainers alone', () => {
+    expect(NARRATION_MODULES.test('/src/core/ui/sections.ts')).toBe(false);
+    expect(NARRATION_MODULES.test('/explainers/starlink/src/narration.ts')).toBe(false);
   });
 });

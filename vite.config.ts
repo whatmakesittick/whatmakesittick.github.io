@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import {
   FIGURE_MODULES,
+  NARRATION_MODULES,
   RIG_MODULES,
   SCENE_CHUNK,
   THREE_CHUNK,
@@ -29,6 +30,7 @@ const needsScene = (id: string, graph: ModuleGraph) =>
 const isPageRoot = (id: string) => embedEntrySlug(id) === undefined;
 const pageChunk = (id: string, graph: ModuleGraph) =>
   ownChunkOf(id) === undefined &&
+  !NARRATION_MODULES.test(id) &&
   !isExplainerOnlyPackage(id, graph) &&
   sharedByPages(id, graph, isPageRoot);
 

@@ -9,6 +9,7 @@ import type { Dictionaries } from './i18n.ts';
 import { loadExplainers } from './manifest.ts';
 import type { LoadedExplainer } from './manifest.ts';
 import { pickMoreExplainers } from './moreExplainers.ts';
+import { narrationSeconds } from './narration.ts';
 import {
   PAGE_ENTRY,
   catalogueCards,
@@ -109,7 +110,8 @@ function explainerFolders(
   const { manifest } = explainer;
   const dictionaries = mergeLocales(sources.core, explainer.dictionaries);
   const moreExplainers = pickMoreExplainers(cards, manifest);
-  const entry = { [PAGE_ENTRY]: renderEntry(manifest) };
+  const narration = narrationSeconds(explainer.directory, manifest.locales);
+  const entry = { [PAGE_ENTRY]: renderEntry(manifest, narration) };
   return manifest.locales.map((code) => ({
     path: pageFolder(code, manifest.slug),
     files: {

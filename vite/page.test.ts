@@ -597,6 +597,15 @@ describe('renderEntry', () => {
       ].join('\n'),
     );
   });
+
+  it('adds the offer to listen only to a page with recordings, with their folder and length', () => {
+    const entry = renderEntry(explainer.manifest, { en: 781, uk: 802 });
+    expect(entry).toContain("import { offerNarration } from '@core/narration/listen';");
+    expect(entry).toContain(
+      '}, { listen: offerNarration({ folder: `${import.meta.env.BASE_URL}thing/narration/`, seconds: {"en":781,"uk":802} }) });',
+    );
+    expect(renderEntry(explainer.manifest)).not.toContain('narration');
+  });
 });
 
 describe('catalogueCards', () => {
