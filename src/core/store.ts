@@ -26,6 +26,8 @@ export interface ExplainerStoreOptions<E extends object, P extends Preset> {
   presetState?(preset: P, state: Playback & E): Partial<E>;
 }
 
+const REHEARSAL_STEPS = 120;
+
 export function clampPhase(phase: number, cycle: number): number {
   return clamp(phase, 0, cycle);
 }
@@ -72,7 +74,19 @@ export function createExplainerStore<E extends object, P extends Preset>(
     return phase.start;
   };
 
-  return createStore<Playback & E>()(
+  const presetChanges = (id: string, state: Playback & E) => {
+    const preset = findPreset(presets, id);
+    return {
+      preset: id,
+      ...options.presetState?.(preset, state),
+      view: mergeView(state.view, preset.view),
+      speed: preset.speed ?? state.speed,
+      phase: place(preset.pauseAt ?? preset.startAt ?? state.phase),
+      ...playbackForPreset(state, preset),
+    } as Partial<Playback & E>;
+  };
+
+  const store = createStore<Playback & E>()(
     subscribeWithSelector((set, get) => {
       const patch = (partial: Partial<Playback>) => set(partial as Partial<Playback & E>);
       const play = () =>
@@ -102,21 +116,21 @@ export function createExplainerStore<E extends object, P extends Preset>(
         setView: (view) => patch({ view: mergeView(get().view, view) }),
         toggleView: (key) => patch({ view: { ...get().view, [key]: !get().view[key] } }),
 
-        applyPreset: (id) => {
-          const preset = findPreset(presets, id);
-          const state = get();
-          set({
-            preset: id,
-            ...options.presetState?.(preset, state),
-            view: mergeView(state.view, preset.view),
-            speed: preset.speed ?? state.speed,
-            phase: place(preset.pauseAt ?? preset.startAt ?? state.phase),
-            ...playbackForPreset(state, preset),
-          } as Partial<Playback & E>);
-        },
+        applyPreset: (id) => set(presetChanges(id, get())),
         resetCamera: () => patch({ cameraResetToken: get().cameraResetToken + 1 }),
       };
       return { ...playback, ...options.extend(set, get), ...overrides } as Playback & E;
     }),
   );
+
+  const rehearse = (id?: string): (Playback & E)[] => {
+    const state = store.getState();
+    const start = id === undefined ? state : { ...state, ...presetChanges(id, state) };
+    return Array.from({ length: REHEARSAL_STEPS + 1 }, (_, step) => ({
+      ...start,
+      phase: place((step / REHEARSAL_STEPS) * timeline.cycle),
+    }));
+  };
+
+  return Object.assign(store, { rehearse });
 }

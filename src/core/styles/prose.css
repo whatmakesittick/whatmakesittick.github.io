@@ -290,6 +290,26 @@
   color: var(--accent);
 }
 
+/* Text that changes while the model plays keeps the room of its longest version */
+
+.steady-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.steady-text > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.steady-text > [data-reserve] {
+  visibility: hidden;
+}
+
+.steady-text > [data-reserve]::before {
+  content: attr(data-reserve);
+}
+
 /* Range widget */
 
 .range-widget {
@@ -325,9 +345,11 @@
 }
 
 .range-widget__header output {
+  margin-left: auto;
   color: var(--accent);
   font-size: 1.25rem;
   font-weight: 500;
+  text-align: end;
 }
 
 .range-widget .range {

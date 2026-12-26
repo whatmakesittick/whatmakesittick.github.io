@@ -180,6 +180,24 @@ describe('createExplainerStore', () => {
     expect(store.getState()).toMatchObject({ colour: 'black', cameraResetToken: 1 });
   });
 
+  it('rehearses the whole cycle of a preset without touching the state', () => {
+    const store = createTestStore({ phase: 40 });
+    const before = store.getState();
+    const states = store.rehearse('paint');
+    expect(states.every(({ preset, colour }) => preset === 'paint' && colour === 'green')).toBe(
+      true,
+    );
+    expect(states[0]?.phase).toBe(0);
+    expect(Math.max(...states.map(({ phase }) => phase))).toBeGreaterThan(CYCLE * 0.99);
+    expect(store.getState()).toBe(before);
+  });
+
+  it('rehearses the current state when no preset is named', () => {
+    const store = createTestStore();
+    store.getState().paint('blue');
+    expect(store.rehearse().every(({ colour }) => colour === 'blue')).toBe(true);
+  });
+
   it('rejects unknown presets and phases', () => {
     const store = createTestStore();
     expect(() => store.getState().applyPreset('missing')).toThrow('Unknown preset');
