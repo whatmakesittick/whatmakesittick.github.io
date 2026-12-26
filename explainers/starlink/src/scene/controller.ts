@@ -27,7 +27,8 @@ export interface ViewFramer {
 const LOWEST_FLOOR = -200;
 
 async function loadEarth(): Promise<EarthData> {
-  return { coast: '', cities: '' };
+  const { earthData } = await import('./geometry/earth.data');
+  return earthData;
 }
 
 export class StarlinkController {

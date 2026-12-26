@@ -1,25 +1,21 @@
 import { yieldToMain } from '@core/scene/pacing';
 import { createLabelVisibility } from '@core/scene/presetBinder';
-import type { SceneOptions, SceneShell } from '@core/scene/shell';
+import type { SceneShell } from '@core/scene/shell';
 import { LABEL_PRIORITY } from '../model/layout';
 import type { StarlinkStore } from '../state';
-import { AIR } from '../theme';
 import { bindStore } from './bindings';
 import { StarlinkController } from './controller';
+import { starlinkLight } from './lighting';
 import { PresentLabels } from './presentLabels';
 
-export const SCENE_OPTIONS: SceneOptions = {
-  background: AIR.room,
-  stage: false,
-  gaugeSide: 'top',
-  camera: { fov: 34, near: 0.05, far: 3200, maxPolarAngle: Math.PI, floorMargin: 0 },
-};
+export { SCENE_OPTIONS } from './sceneOptions';
 
 export async function mountStarlinkScene(
   shell: SceneShell,
   store: StarlinkStore,
 ): Promise<() => void> {
   const starlink = new StarlinkController(shell);
+  const restoreLight = starlinkLight(shell.lighting, shell.scene);
   const labelVisibility = createLabelVisibility(shell, LABEL_PRIORITY);
   const presentLabels = new PresentLabels(labelVisibility);
   const refreshLabels = () => presentLabels.refresh(store.getState(), starlink.small);
@@ -31,6 +27,7 @@ export async function mountStarlinkScene(
   const release = () => {
     removeFrame();
     labelVisibility.dispose();
+    restoreLight();
     starlink.dispose();
   };
   try {

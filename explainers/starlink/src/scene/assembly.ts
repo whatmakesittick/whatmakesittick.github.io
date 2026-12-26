@@ -3,7 +3,7 @@ import type { MaterialLibrary } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
 import type { SceneTextures } from '@core/scene/textures';
 import type { AreaShape, AssemblyState, EarthData, PartId, RegionId } from '../ids';
-import { composePlaceholder } from './placeholderAssembly';
+import { composeStarlink } from './starlinkAssembly';
 
 export type Compile = (object: Object3D) => void;
 
@@ -30,5 +30,5 @@ export function createAssembly(
   resources: AssemblyResources,
   state: AssemblyState,
 ): Steps<Assembly> {
-  return composePlaceholder(resources, state);
+  return composeStarlink(resources, state);
 }
