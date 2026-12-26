@@ -3,9 +3,9 @@
     "title": "Cómo te llega la señal de Starlink",
     "eyebrow": "Starlink",
     "tagline": "Estás en un velero en medio del océano y pulsas «Enviar». Sigue tu mensaje hasta un satélite, de ahí por láser y luego hasta Londres. Y descubre por qué la respuesta vuelve antes de que te dé tiempo a parpadear.",
-    "description": "Sigue en 3D un mensaje de un velero a Londres y vuelta: cómo apunta una antena plana, por qué Starlink vuela tan bajo y necesita miles de satélites.",
-    "summary": "Lejos de la costa, pulsas «Enviar». Sigue tu mensaje hasta un satélite, por láser y hasta Londres. La respuesta vuelve en unos 50 ms.",
-    "socialAlt": "Un velero al anochecer en un Atlántico oscuro y curvo. Una línea de luz sube hasta un satélite dorado, sigue por otros dos y baja en Irlanda. Al lado, el título «Cómo te llega la señal de Starlink»"
+    "description": "Sigue en 3D un mensaje de un velero a Londres y de vuelta: cómo apunta una antena plana, por qué Starlink vuela tan bajo y necesita miles de satélites.",
+    "summary": "En alta mar pulsas «Enviar». Tu mensaje sube a un satélite, sigue por láser y baja a Londres. La respuesta vuelve en unos 50 ms.",
+    "socialAlt": "Un velero al anochecer en un Atlántico oscuro y curvo. Una línea de luz sube hasta un satélite dorado, pasa por otros dos y baja hasta Irlanda. Al lado, el título «Cómo te llega la señal de Starlink»"
   },
   "stage": {
     "label": "Modelo interactivo de un mensaje que viaja por los satélites de Starlink",
@@ -68,9 +68,9 @@
       "near": "Cerca de Irlanda"
     },
     "antennasOptions": {
-      "one": "1 antena",
-      "few": "4 antenas",
-      "many": "16 antenas"
+      "one": "1 miniantena",
+      "few": "4 miniantenas",
+      "many": "16 miniantenas"
     },
     "heightOptions": {
       "low": "480 km",
@@ -96,7 +96,7 @@
       "fall": "Caída"
     },
     "groups": {
-      "antennas": "Número de antenas pequeñas",
+      "antennas": "Número de miniantenas",
       "height": "Altura del satélite",
       "race": "Elige una distancia para la carrera",
       "net": "Cuántos satélites mostrar",
@@ -136,7 +136,7 @@
     "clock": "{{now}} de {{total}} ms",
     "kilometres": "{{value}} km",
     "aboutKilometres": "unos {{value}} km",
-    "up": "a {{value}} km de altura",
+    "up": "{{value}} km de altura",
     "degrees": "{{value}}°",
     "aboutDegrees": "unos {{value}}°",
     "aboutPercent": "alrededor del {{value}} %",
@@ -147,7 +147,7 @@
     "changes": "{{changed}} de {{total}}",
     "mostlyNone": "casi siempre ninguno",
     "never": "ninguno",
-    "pickRace": "elige antes una distancia",
+    "pickRace": "elige primero una distancia",
     "where": {
       "dish": "en la antena",
       "up": "subiendo",
@@ -158,7 +158,7 @@
       "cable": "en la fibra óptica",
       "server": "en el centro de datos",
       "race": "en plena carrera",
-      "launch": "sale de la pila",
+      "launch": "saliendo de la pila",
       "climb": "ascendiendo",
       "work": "a su altura de trabajo",
       "dodge": "apartándose",
@@ -181,14 +181,14 @@
       "launch": "más o menos una hora después del despegue",
       "climb": "más o menos los dos primeros meses",
       "work": "durante unos cinco años",
-      "dodge": "cuando el riesgo de choque supera unas 3 posibilidades entre 10 millones",
+      "dodge": "cuando el riesgo de choque supera más o menos las 3 posibilidades entre 10 millones",
       "fall": "más o menos los últimos tres o cuatro meses"
     },
     "stageFact": {
       "launch": "hasta 29 satélites se separan a unos 300 km de altura",
       "climb": "un motor iónico lo sube de 300 a 480 km",
-      "work": "el aire, aunque escaso, lo frena, y el motor se enciende más o menos una vez al día",
-      "dodge": "entre todos los satélites lo hicieron unas 207 000 veces en los seis meses hasta mayo de 2026",
+      "work": "el poco aire que queda lo frena, y el motor se enciende más o menos una vez al día",
+      "dodge": "entre todos los satélites se apartaron unas 207 000 veces de diciembre de 2025 a mayo de 2026",
       "fall": "se quema casi por completo"
     }
   },
@@ -197,10 +197,10 @@
       "aim": "Cuánto se inclina el haz",
       "left": "Hacia la izquierda",
       "right": "Hacia la derecha",
-      "delay": "Retraso de una antena a la siguiente",
+      "delay": "Retraso de una miniantena a la siguiente",
       "width": "Ancho del haz real",
-      "strength": "Fuerza de la señal, comparada con la vertical",
-      "scale": "Dibujamos como máximo 16 antenas, en una sola fila. Aquí sus ondas son unas tres veces más largas de lo que deberían, y el haz es unas tres veces más ancho. Las ondas reales se mueven unos 20 000 millones de veces más rápido, y nadie podría verlas. Con 1 o 4 antenas hemos hecho las ondas más brillantes, porque si no, apenas las notarías. Los números de debajo del control deslizante son los de la antena real. Los hemos calculado con las fórmulas habituales para este tipo de antenas. Cuando pulsas «Reproducir», el velero y los satélites están dibujados miles de veces más grandes, para que puedas encontrarlos."
+      "strength": "Fuerza de la señal, frente a un haz vertical",
+      "scale": "Dibujamos como máximo 16 miniantenas, en una sola fila. Aquí sus ondas son unas tres veces más largas de lo que deberían, y el haz es unas tres veces más ancho. Las ondas reales se mueven unos 20 000 millones de veces más rápido, y nadie podría verlas. Con 1 o 4 miniantenas hemos hecho las ondas más brillantes, porque si no, apenas las verías. Los números de debajo del control deslizante son los de la antena real. Los hemos calculado con las fórmulas habituales para este tipo de antenas. Cuando pulsas «Reproducir», el velero y los satélites están dibujados miles de veces más grandes, para que puedas encontrarlos."
     },
     "low": {
       "height": "Altura del satélite",
@@ -209,7 +209,7 @@
       "trip": "Lo que tarda la luz en subir y bajar una vez",
       "across": "Ancho del círculo que ve el satélite",
       "fewest": "Satélites para ver toda la Tierra, en teoría",
-      "scale": "La Tierra y la altura del satélite están a escala. El velero y el propio satélite están dibujados miles de veces más grandes. El satélite que mueves está ahí solo para hacer pruebas. Decimos que un satélite te ve cuando está al menos 25° por encima de tu horizonte. Es un límite típico para este tipo de internet."
+      "scale": "La Tierra y la altura del satélite están a escala. El velero y el propio satélite están dibujados miles de veces más grandes. El satélite que mueves está ahí solo para hacer pruebas. A 35 786 km de altura, un satélite real estaría sobre el ecuador, no justo encima de tu velero. Decimos que un satélite te ve cuando está al menos 25° por encima de tu horizonte. Es un límite típico para este tipo de internet."
     },
     "choice": {
       "time": "Tiempo transcurrido",
@@ -217,38 +217,38 @@
       "later": "Cuatro minutos después",
       "distance": "Distancia a tu satélite",
       "elevation": "Ángulo sobre el horizonte",
-      "changes": "Elecciones que trajeron un satélite nuevo",
+      "changes": "Veces que la red eligió otro satélite",
       "trip": "Viaje completo, ida y vuelta",
-      "scale": "No sabemos qué satélites elegiría la red real. La regla es nuestra: elige de nuevo cada 15 segundos y prefiere los satélites que están altos en el cielo. Los satélites están donde los pone nuestro cálculo, no donde están hoy los de verdad. En este capítulo tampoco hemos tenido en cuenta el giro de la Tierra. El camino de tu mensaje es solo uno de los posibles. Con uno peor, el viaje puede durar 100 ms o más."
+      "scale": "No sabemos qué satélites elegiría la red real. La regla es nuestra: cada 15 segundos se elige de nuevo, y tienen preferencia los satélites que están altos en el cielo. Los satélites están donde los pone nuestro cálculo, no donde están hoy los de verdad. En este capítulo tampoco hemos tenido en cuenta el giro de la Tierra. El camino de tu mensaje es solo uno de los posibles. Con uno peor, el viaje puede durar 100 ms o más."
     },
     "laser": {
       "reach": "Distancia máxima sin láseres",
       "reachValue": "unos 1700 km",
-      "speed": "La luz en el espacio, frente al vidrio",
-      "speedValue": "casi una vez y media más rápida",
+      "speed": "Velocidad de la luz en el espacio",
+      "speedValue": "casi una vez y media la del vidrio",
       "space": "Luz por el espacio",
       "glass": "Luz por el vidrio",
-      "scale": "Nadie ha publicado dónde pasa exactamente el mensaje sus 24 ms de espera. Cómo los repartimos por el camino es una estimación nuestra. Las ondas de radio y la luz láser no se ven de lado, así que las hemos hecho visibles. El cable de vidrio de la carrera es completamente recto. No existe ningún cable así. También hemos elegido nosotros cuántos satélites participan en la carrera."
+      "scale": "Nadie ha publicado dónde pasa exactamente el mensaje sus 24 ms de espera. Cómo los repartimos por el camino es una estimación nuestra. Las ondas de radio y la luz láser no se ven desde un lado, así que las hemos hecho visibles. El cable de fibra óptica de la carrera es completamente recto. No existe ningún cable así. También hemos elegido nosotros cuántos satélites participan en la carrera."
     },
     "net": {
       "latitude": "Tu latitud",
       "equator": "Ecuador",
       "pole": "Hacia el polo",
-      "count": "Satélites que se muestran, en diciembre de 2026",
-      "inView": "Satélites a la vista de tu antena, de media",
-      "scale": "Aquí todos los satélites vuelan a 480 km de altura. En realidad, los grupos vuelan más o menos entre 460 y 490 km. No se ha publicado cuántas órbitas tiene cada grupo, así que el número lo hemos elegido nosotros. También hemos elegido qué satélites unen las líneas finas. Los puntos son demasiado grandes. Todo va 60 veces más rápido que en la realidad, también el giro de la Tierra. Pero lo mostramos de otra manera: en la imagen, la Tierra está quieta y son las órbitas las que se deslizan poco a poco hacia el oeste."
+      "count": "Satélites en la imagen, datos de diciembre de 2026",
+      "inView": "Satélites que ve tu antena, de media",
+      "scale": "Aquí todos los satélites vuelan a 480 km de altura. En realidad, los grupos vuelan más o menos entre 460 y 490 km. No se ha publicado cuántas órbitas tiene cada grupo, así que el número lo hemos elegido nosotros. También hemos elegido qué satélites unen las líneas finas. Los puntos son demasiado grandes. Todo va 60 veces más rápido que en la realidad, también el giro de la Tierra. Pero ese giro lo mostramos de otra manera: en la imagen, la Tierra está quieta y son las órbitas las que se deslizan poco a poco hacia el oeste."
     },
     "life": {
       "when": "Cuándo",
       "fact": "Qué pasa",
-      "scale": "Las alturas están a escala. Los satélites están dibujados miles de veces más grandes. Hemos metido una vida de más de cinco años en 42 segundos, y la duración de cada etapa la hemos elegido nosotros. El trozo de cohete también es cosa nuestra, igual que cuánto se aparta de él el satélite."
+      "scale": "Las alturas están a escala. Los satélites están dibujados miles de veces más grandes. Hemos metido una vida de más de cinco años en 42 segundos, y la duración de cada etapa la hemos elegido nosotros. También hemos elegido nosotros el trozo de cohete y cuánto se aparta de él el satélite."
     }
   },
   "parts": {
     "message": "tu mensaje",
     "boat": "tu velero",
-    "london": "centro de datos en Londres",
-    "station": "estación terrestre en Irlanda",
+    "london": "Londres",
+    "station": "estación terrestre",
     "newYork": "Nueva York",
     "firstSatellite": "primer satélite",
     "lastSatellite": "último satélite",
@@ -260,7 +260,7 @@
     "lowOrbit": "480 km de altura",
     "reader": "tú",
     "net": "satélites",
-    "antennas": "antenas pequeñas",
+    "antennas": "miniantenas",
     "waves": "ondas de radio",
     "dish": "antena",
     "stack": "pila de satélites",
@@ -273,15 +273,15 @@
     "dish": {
       "title": "Apuntar sin moverse",
       "p1": "Estás en un velero en medio del Atlántico Norte, a unos 2400 km de Irlanda. Escribes un mensaje y pulsas «Enviar». Va a un centro de datos de Londres, un edificio lleno de ordenadores, y la respuesta vuelve hasta ti. Todo eso tarda unos 50 milisegundos (ms), es decir, 50 milésimas de segundo. Hasta el parpadeo más corto dura el doble. Aquí mostramos el viaje 400 veces más lento. Pulsa «Reproducir» para seguir tu mensaje, o quédate antes un rato en cubierta.",
-      "p2": "La <strong>antena</strong> que tienes delante es plana como una bandeja. Mide 59 por 38 cm, pesa 2,9 kg y no tiene motores. Muy por encima, un satélite cruza el cielo a toda velocidad, y la antena tiene que enviar tu mensaje justo ahí. ¿Cómo puede apuntar si no puede girar?",
-      "p3": "Dentro hay más de mil <strong>antenas pequeñas</strong>, y todas emiten la misma onda de radio. Como una ola en el agua, la onda sube y baja. Encima se juntan las ondas de todas las antenas pequeñas. Donde coinciden dos crestas, la señal se hace más fuerte. Donde una cresta coincide con un valle, se anulan. Lo que queda es un <strong>haz</strong>: una dirección en la que la señal es fuerte. Si todas las antenas emiten a la vez, el haz apunta recto hacia arriba. Si las de la derecha emiten un poquito más tarde, el haz se inclina hacia la derecha. Mueve el control deslizante y pruébalo.",
-      "p4": "¿Cuánto más tarde? Cuando el haz se inclina 34°, cada antena espera unas 24 billonésimas de segundo más que la anterior. ¿Y por qué hay tantas? Pulsa «1 antena» y las ondas salen en todas direcciones. Pulsa «4 antenas» y luego «16 antenas», y verás aparecer un haz. Cuantas más antenas hay juntas, más estrecho es. El haz de la antena real mide solo unos 2 o 3 grados de ancho.",
-      "p5": "Ahora lleva el control hasta un extremo. El haz se vuelve más ancho y más débil. Por eso la antena solo trabaja hasta 55° a cada lado. El satélite al que apunta está a solo 480 km de altura. Los satélites de internet más antiguos están unas 75 veces más arriba. ¿Por qué Starlink se queda tan abajo?"
+      "p2": "La <strong>antena</strong> que tienes delante es plana como una bandeja. Mide 59 por 38 cm, pesa 2,9 kg y no tiene motores. Muy por encima, un satélite cruza el cielo a toda velocidad, y la antena tiene que enviar tu mensaje justo hacia él. ¿Cómo puede apuntar si no puede girar?",
+      "p3": "Dentro hay más de mil <strong>miniantenas</strong>, y todas emiten la misma onda de radio. Como una ola en el agua, la onda sube y baja. Encima de la antena se juntan las ondas de todas las miniantenas. Donde coinciden dos crestas, la señal se hace más fuerte. Donde una cresta coincide con un valle, se anulan. Lo que queda es un <strong>haz</strong>: una dirección en la que la señal es fuerte. Si todas las miniantenas emiten a la vez, el haz apunta recto hacia arriba. Si las de la derecha emiten un poquito más tarde, el haz se inclina hacia la derecha. Mueve el control deslizante y pruébalo.",
+      "p4": "¿Cuánto más tarde? Cuando el haz se inclina 34°, cada miniantena espera unas 24 billonésimas de segundo más que la anterior. ¿Y por qué hay tantas? Pulsa «1 miniantena» y las ondas salen en todas direcciones. Pulsa «4 miniantenas» y luego «16 miniantenas», y verás aparecer un haz. Cuantas más miniantenas hay juntas, más estrecho es el haz. El haz de la antena real mide solo unos 2 o 3 grados de ancho.",
+      "p5": "Ahora lleva el control hasta un extremo. El haz se vuelve más ancho y más débil. Por eso la antena solo apunta hasta 55° a cada lado. El satélite al que apunta está a solo 480 km de altura. Los satélites de internet tradicionales están unas 75 veces más arriba. ¿Por qué Starlink se queda tan abajo?"
     },
     "low": {
       "title": "Por qué vuela tan bajo",
       "p1": "Ahora ves tu velero desde fuera, con un satélite justo encima, a 480 km de altura. La mayoría de los satélites de Starlink vuelan más o menos a esa altura. Parece mucho, pero hay más distancia de la costa sur de Irlanda a Londres. Si la Tierra fuera un globo terráqueo de 30 cm de diámetro, el satélite volaría a solo un centímetro, más o menos, de su superficie.",
-      "p2": "El internet por satélite más antiguo llega desde mucho más arriba, desde 35 786 km. Esa altura es especial. Allí, un satélite da la vuelta a la Tierra tan rápido como gira la propia Tierra. Visto desde el suelo, está siempre en el mismo punto del cielo, así que basta con orientar la antena una sola vez. Suena muy práctico. Pulsa «35 786 km», o mueve el control despacio hacia la derecha, y fíjate en los pequeños destellos de luz.",
+      "p2": "El internet por satélite tradicional llega desde mucho más arriba, desde 35 786 km. Esa altura es especial. Allí, un satélite da la vuelta a la Tierra tan rápido como gira la propia Tierra. Visto desde el suelo, está siempre en el mismo punto del cielo, así que basta con orientar la antena una sola vez. Suena muy práctico. Pulsa «35 786 km», o mueve el control despacio hacia la derecha, y fíjate en los pequeños destellos de luz.",
       "p3": "Tu mensaje sube como onda de radio, y las ondas de radio van tan rápido como la luz: 300 000 km en un segundo. No hay nada más rápido. Subir a 480 km y volver a bajar le lleva 3,2 ms. Subir a 35 786 km y volver a bajar le lleva 239 ms. Y con una vez no basta: primero sube y baja tu pregunta, y luego sube y baja la respuesta. Eso es casi medio segundo solo de camino. Con todo lo demás, este tipo de internet tarda más de medio segundo en responder.",
       "p4": "Entonces, ¿cuanto más bajo, mejor? No, porque un satélite bajo no ve gran cosa. Desde 480 km ve un círculo de unos 1700 km de ancho. Eso es solo el 0,4 % de la Tierra. Para verla entera harían falta, en teoría, al menos unos 230 satélites. Desde 35 786 km bastan cinco, en teoría. Pero todos ellos están sobre el ecuador, así que en la práctica no llegan a los polos.",
       "p5": "Hay un segundo problema. Un satélite bajo no puede quedarse encima de un mismo lugar. Vuela a unos 27 000 km/h y da la vuelta entera a la Tierra en más o menos una hora y media. Así que el satélite que está sobre tu velero pronto se habrá ido. ¿Cómo sigues conectado?"
@@ -290,23 +290,23 @@
       "title": "Una elección cada 15 segundos",
       "p1": "A unos 27 000 km/h, ¿no se habrá ido el satélite antes de que vuelva tu respuesta? No. En 50 ms avanza solo unos 400 metros. Para tu mensaje, los satélites están casi quietos. Para ti no, porque quieres seguir conectado más de 50 ms.",
       "p2": "Sobre tu velero hay siempre varias decenas de satélites a la vista, y todos se mueven. El haz te muestra cuál está usando tu antena. Mueve el control y deja que pasen cuatro minutos. Ningún satélite se queda mucho tiempo contigo. A los 4 minutos, como mucho, está ya demasiado bajo en el cielo, y la mayoría se va incluso antes.",
-      "p3": "Por eso la red tiene que elegir una y otra vez. Cada 15 segundos decide qué satélite trabaja con qué antena, y lo hace en toda la Tierra al mismo tiempo. No siempre toca un satélite nuevo: la red también puede volver a elegir el mismo. Prefiere los que están altos en el cielo.",
+      "p3": "Por eso la red tiene que elegir una y otra vez. Cada 15 segundos decide qué satélite se ocupa de cada antena, y lo hace en toda la Tierra al mismo tiempo. No siempre toca un satélite nuevo: la red también puede volver a elegir el mismo. Prefiere los que están altos en el cielo.",
       "p4": "¿Por qué los altos? Fíjate en la distancia. Un satélite justo encima de ti está a 480 km. Uno que está bajo en el cielo queda a unos 1000 km, así que la señal tiene que recorrer el doble. Cuando la red elige un satélite nuevo, el haz salta hacia él. En cubierta no se mueve nada.",
-      "p5": "Tu mensaje ya ha llegado a un satélite. Pero tiene que ir a Londres, y el camino pasa por una <strong>estación terrestre</strong> en la costa de Irlanda. Es un grupo de antenas grandes con un cable que va al internet normal. Tu satélite está demasiado lejos para ver esa estación. Entonces, ¿adónde envía tu mensaje?"
+      "p5": "Tu mensaje ya ha llegado a un satélite. Pero tiene que ir a Londres, y el camino pasa por una <strong>estación terrestre</strong> en la costa de Irlanda. Es un grupo de antenas grandes conectadas por cable al internet normal. Tu satélite está demasiado lejos para ver esa estación. Entonces, ¿adónde envía tu mensaje?"
     },
     "laser": {
       "title": "Luz entre satélites",
-      "p1": "Un satélite puede enviar tu mensaje directamente a una estación terrestre. Pero solo funciona si ve las dos cosas a la vez: tu velero y la estación. Para eso, entre los dos puede haber como mucho unos 1700 km. Y la estación de Irlanda está a unos 2400 km de tu velero. Es demasiado lejos para un solo satélite.",
+      "p1": "Un satélite puede enviar tu mensaje directamente a una estación terrestre. Pero eso solo funciona si ve las dos cosas a la vez: tu velero y la estación. Para eso, entre los dos puede haber como mucho unos 1700 km. Y la estación de Irlanda está a unos 2400 km de tu velero. Es demasiado lejos para un solo satélite.",
       "p2": "Por eso el primer satélite pasa tu mensaje a otro, y ese a un tercero. Lo hacen con <strong>luz láser</strong>, que es luz en un solo rayo muy fino. El tercer satélite ya ve Irlanda y envía el mensaje a la estación terrestre del condado de Cork. De ahí va a Londres por <strong>fibra óptica</strong>, un cable con hilos finos de vidrio por los que viaja la luz. No todos los mensajes necesitan láseres. Pon la ruta en «Cerca de Irlanda»: ahora basta un satélite, y el viaje completo tarda unos 36 ms.",
-      "p3": "Por los cables del fondo del mar también viaja luz. Pero el vidrio la frena. En el espacio, la luz es casi una vez y media más rápida. Entonces, ¿cuál llega primero, la luz del espacio o la del cable de vidrio? Elige una distancia y ponlas a competir.",
-      "p4": "De Irlanda a Londres gana el vidrio. La luz que va por el espacio tiene que subir primero 480 km y luego volver a bajar. En una distancia corta, eso lleva demasiado tiempo. De tu velero a Irlanda, unos 2400 km, las dos llegan a la vez. De Nueva York a Londres, la luz del espacio llega unos 4 ms antes.",
+      "p3": "Por los cables del fondo del mar también viaja luz. Pero el vidrio la frena. En el espacio, la velocidad de la luz es casi una vez y media la que tiene en el vidrio. Entonces, ¿cuál llega primero, la luz que va por el espacio o la que va por el cable? Elige una distancia y ponlas a competir.",
+      "p4": "De Irlanda a Londres gana el vidrio. La luz que va por el espacio tiene que subir primero 480 km y luego volver a bajar. En una distancia corta, eso lleva demasiado tiempo. De tu velero a Irlanda hay unos 2400 km, y las dos llegan a la vez. De Nueva York a Londres, la luz que va por el espacio llega unos 4 ms antes.",
       "p5": "Entonces, ¿Starlink es más rápido que un cable? No. En esta carrera solo cuenta la luz. Tu mensaje tarda unos 50 ms, y solo unos 26 los pasa de verdad en camino. Durante los otros 24, más o menos, espera su turno o lo están procesando. Un buen cable en casa sigue siendo más rápido. Pero a tu velero no llega ningún cable, y la señal de un satélite sí. ¿Cuántos satélites hacen falta para que siempre haya uno?"
     },
     "net": {
       "title": "Por qué son tantos",
-      "p1": "Esta es la Tierra entera, y cada punto es un satélite. Aquí el tiempo pasa 60 veces más rápido. Cuando un satélite está dentro del círculo, tu antena puede conectar con él. Pulsa «Un satélite». En realidad cruza el círculo en unos cuatro minutos como mucho, y después te quedas sin ninguno. Pulsa ahora «Una órbita». Una <strong>órbita</strong> es el camino de un satélite alrededor de la Tierra, y en esta van unos 80 satélites, uno detrás de otro. Mientras pasa por encima de ti, el siguiente satélite siempre está en camino. Pero la Tierra sigue girando debajo, y la órbita se va alejando poco a poco de ti. La mayor parte del tiempo sigues sin tener ninguno.",
-      "p2": "Así que hacen falta muchas órbitas. Pulsa «Un grupo». Son unos 4400 satélites, y todas sus órbitas están inclinadas 53° respecto al ecuador. Luego pulsa «Todos». En diciembre de 2026 había unos 9800 satélites en servicio. En órbita había unos 11 000, y la mayoría de los demás estaban subiendo o bajando. ¿Dónde vives? Tu <strong>latitud</strong> dice a qué distancia estás del ecuador: 0° es el ecuador y 90° es un polo. Pon el control en la tuya.",
-      "p3": "¿Ha cambiado el número de satélites a la vista? Una órbita inclinada 53° llega hasta 53° norte y 53° sur, y no más allá. Cerca de esos dos límites es donde cada satélite pasa más tiempo, así que ahí vuelan más juntos. Cuenta ahora todos los grupos. Donde una antena ve más satélites es entre unos 40° y 47°. En el ecuador ve más o menos la mitad. Donde menos ve es cerca de 60°. Más cerca de los polos vuelve a haber algunos más, porque ciertas órbitas pasan casi por encima de los polos.",
+      "p1": "Esta es la Tierra entera, y cada punto es un satélite. Aquí el tiempo pasa 60 veces más rápido. Cuando un satélite está dentro del círculo, tu antena puede conectar con él. Pulsa «Un satélite». En la realidad tarda como mucho unos cuatro minutos en cruzar el círculo, y después te quedas sin ninguno. Pulsa ahora «Una órbita». Una <strong>órbita</strong> es el camino de un satélite alrededor de la Tierra, y en esta van unos 80 satélites, uno detrás de otro. Mientras la órbita pasa por encima de ti, siempre hay otro satélite en camino. Pero la Tierra sigue girando debajo, y esa órbita se va alejando poco a poco de ti. La mayor parte del tiempo sigues sin tener ninguno.",
+      "p2": "Así que hacen falta muchas órbitas. Pulsa «Un grupo». Son unos 4400 satélites, y todas sus órbitas están inclinadas 53° respecto al ecuador. Luego pulsa «Todos». En diciembre de 2026 había unos 9800 satélites en servicio. En total había en órbita unos 11 000. De los que no estaban en servicio, la mayoría estaba subiendo o bajando. ¿Dónde vives? Tu <strong>latitud</strong> dice a qué distancia estás del ecuador: 0° es el ecuador y 90° es un polo. Pon el control en la tuya.",
+      "p3": "¿Ha cambiado el número de satélites a la vista? Una órbita inclinada 53° llega hasta 53° norte y 53° sur, y no más allá. Cerca de esos dos límites es donde cada satélite pasa más tiempo, así que ahí vuelan más juntos. Ahora ten en cuenta todos los grupos. Una antena ve más satélites entre los 40° y los 47°, más o menos. En el ecuador ve más o menos la mitad. Donde menos ve es cerca de los 60°. Más cerca de los polos vuelve a haber algunos más, porque ciertas órbitas pasan casi por encima de los polos.",
       "p4": "En teoría bastan unos 230 satélites. ¿Por qué hay miles, entonces? Un satélite no puede pararse encima de una gran ciudad. Tiene que seguir volando, y la mayor parte del tiempo está en otro sitio. Además, toda la gente que está debajo de un satélite comparte su conexión. Cuantos más la usan a la vez, menos queda para cada uno. Con más satélites hay más para todos.",
       "p5": "Primero hubo que subir hasta allí cada uno de estos satélites, y ninguno se queda para siempre. ¿Cómo llega un satélite ahí arriba, y qué pasa con él al final?"
     },
@@ -314,9 +314,9 @@
       "title": "La vida de un satélite",
       "p1": "En un solo cohete Falcon 9 suben hasta 29 satélites. Van tumbados uno sobre otro, en una pila alta. A unos 300 km de altura, las barras que sujetan la pila se sueltan, y los satélites se separan poco a poco. Usa los botones para ver qué viene después.",
       "p2": "Cada satélite despliega sus <strong>paneles solares</strong>, que convierten la luz del sol en electricidad. De punta a punta mide ahora unos 30 m. Luego sube con un <strong>motor iónico</strong>. Este motor usa electricidad para expulsar un gas llamado argón, y eso empuja el satélite hacia delante. El empuje es diminuto, como el peso de unos 17 gramos en tu mano. El ascenso hasta 480 km dura unos dos meses.",
-      "p3": "Incluso a 480 km de altura queda un rastro de aire. Ese aire frena el satélite, que baja un poco. Para mantenerse arriba, enciende el motor más o menos una vez al día. Sin motor, caería en unos pocos meses. Eso también tiene su lado bueno: un satélite averiado no estorba mucho tiempo. Desde 550 km, donde muchos volaban hasta 2026, tardaría años.",
-      "p4": "Allí arriba vuelan muchas más cosas, desde satélites ajenos hasta trozos de cohetes viejos. Cuando el riesgo de choque supera unas 3 posibilidades entre 10 millones, el satélite se aparta solo. De diciembre de 2025 a mayo de 2026, entre todos los satélites lo hicieron unas 207 000 veces.",
-      "p5": "A los cinco años, más o menos, se acaba el trabajo. El satélite baja cada vez más con su motor y apunta al océano abierto. En lo alto de la atmósfera se quema casi por completo. Quedan dos preocupaciones. Deja un polvo fino de metal, y los científicos apenas empiezan a averiguar qué efecto tiene allí arriba. Y los satélites reflejan la luz del sol, lo que estropea las fotos de los astrónomos. La mayoría de los satélites de hoy brillan menos que los primeros, pero casi todos siguen brillando más de lo que piden los astrónomos.",
+      "p3": "Incluso a 480 km de altura queda un rastro de aire. Ese aire frena el satélite, que baja un poco. Para mantenerse arriba, enciende el motor más o menos una vez al día. Sin motor, caería en unos pocos meses. Eso también tiene su lado bueno: un satélite averiado no estorba mucho tiempo. Desde 550 km, donde muchos volaban hasta 2026, tardaría años en caer.",
+      "p4": "Allí arriba vuelan muchas más cosas, desde otros satélites hasta trozos de cohetes viejos. Cuando el riesgo de choque supera más o menos las 3 posibilidades entre 10 millones, el satélite se aparta solo. De diciembre de 2025 a mayo de 2026, entre todos los satélites lo hicieron unas 207 000 veces.",
+      "p5": "A los cinco años, más o menos, se acaba el trabajo. El satélite usa el motor para bajar cada vez más y apunta al océano abierto. En lo alto de la atmósfera se quema casi por completo. Quedan dos preocupaciones. Al quemarse, el satélite deja un polvo fino de metal, y los científicos apenas empiezan a averiguar qué efecto tiene allí arriba. Y los satélites reflejan la luz del sol, lo que estropea las fotos de los astrónomos. La mayoría de los satélites de hoy brillan menos que los primeros, pero casi todos siguen brillando por encima del límite que piden los astrónomos.",
       "p6": "¿Y tu respuesta? Hace mucho que volvió al velero. La próxima vez que una página se abra en alta mar, o en un pueblo sin cable, piensa en esos 50 ms: una antena que apunta sin moverse, tres satélites con luz láser entre ellos, una estación en la costa y mucha espera."
     }
   }

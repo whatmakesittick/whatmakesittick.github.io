@@ -209,7 +209,7 @@
       "trip": "Time light needs, up and down once",
       "across": "Width of the circle the satellite sees",
       "fewest": "Satellites needed to see the whole Earth, in theory",
-      "scale": "The Earth and the height of the satellite are true to scale here. The boat and the satellite itself are drawn thousands of times too big. The satellite that you move is only there to try things out. We say that a satellite sees you when it stands at least 25° above your horizon. That is a typical limit for this kind of internet."
+      "scale": "The Earth and the height of the satellite are true to scale here. The boat and the satellite itself are drawn thousands of times too big. The satellite that you move is only there to try things out. A real satellite at 35,786 km would stand above the equator, not straight above your boat. We say that a satellite sees you when it stands at least 25° above your horizon. That is a typical limit for this kind of internet."
     },
     "choice": {
       "time": "Time that has passed",
@@ -247,8 +247,8 @@
   "parts": {
     "message": "your message",
     "boat": "your boat",
-    "london": "data centre in London",
-    "station": "ground station in Ireland",
+    "london": "London",
+    "station": "ground station",
     "newYork": "New York",
     "firstSatellite": "first satellite",
     "lastSatellite": "last satellite",
