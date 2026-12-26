@@ -89,16 +89,22 @@ async function record(
   };
 }
 
+function forgetTakes(spoken: readonly Spoken[], keys: readonly string[]): void {
+  const named = spoken.flatMap(({ blocks }) => blocks).filter(({ key }) => keys.includes(key));
+  for (const { file } of named.flatMap((block) => block.lines)) rmSync(file, { force: true });
+}
+
 function removeStale(folder: string, track: NarrationTrack): void {
   const kept = new Set(track.chapters.map(({ audio }) => audio.split('/').at(-1)));
   for (const file of readdirSync(folder)) if (!kept.has(file)) rmSync(join(folder, file));
 }
 
 async function main(): Promise<void> {
-  const [slug, language] = process.argv.slice(2);
+  const [slug, language, ...again] = process.argv.slice(2);
   const voice = VOICES[language ?? ''];
   if (!slug || !language || !voice) {
-    throw new Error(`usage: node e2e/tools/narrate.ts <slug> <${Object.keys(VOICES).join('|')}>`);
+    const languages = Object.keys(VOICES).join('|');
+    throw new Error(`usage: node e2e/tools/narrate.ts <slug> <${languages}> [block to redo]`);
   }
   const explainer = join(EXPLAINERS, slug);
   const dictionary: unknown = JSON.parse(
@@ -116,6 +122,7 @@ async function main(): Promise<void> {
 
   const notes = loadNotes(join(explainer, TRACK_FOLDER, `${language}.json`));
   const spoken = chapters.map((chapter) => speak(chapter, language, voice, cache, notes));
+  forgetTakes(spoken, again);
   const lines = spoken.flatMap(({ blocks }) => blocks.flatMap((block) => block.lines));
   await synthesize(lines, voice);
 

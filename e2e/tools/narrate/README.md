@@ -47,7 +47,11 @@ language in `spoken.ts` when the same thing will come up again, or write the sen
 `explainers/<slug>/narration/<language>.json`, and record again.
 
 Supertonic says a sentence a little differently on every run, and now and then a word comes out unclear. Check its new
-takes every time.
+takes every time. A paragraph that came out wrong often comes out right the next time. Name it to record it again:
+
+```
+node e2e/tools/narrate.ts starlink uk sections.low.title
+```
 
 ## Another language or voice
 
