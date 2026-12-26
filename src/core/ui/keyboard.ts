@@ -1,6 +1,6 @@
 import type { Explainer, ExplainerStore, Playback } from '../explainer';
 import { nextOption } from './choices';
-import { phaseShortcut } from './phases';
+import { jumpablePhases, phaseShortcut } from './phases';
 
 type KeyHandler<S extends Playback> = (state: S, event: KeyboardEvent) => void;
 type KeyBindings<S extends Playback> = Record<string, KeyHandler<S>>;
@@ -14,14 +14,11 @@ const ACTIVATABLE_SELECTOR = 'button, a[href], summary, [role="button"]';
 const ACTIVATION_KEYS = new Set([' ', 'Enter']);
 
 function explainerBindings<S extends Playback>(explainer: Explainer<S>): KeyBindings<S> {
-  const { timeline, dock, shortcuts = {} } = explainer;
+  const { dock, shortcuts = {} } = explainer;
   const bindings: KeyBindings<S> = {};
   const bind = (key: string | undefined, handler: KeyHandler<S>) => {
     if (key) bindings[key.toLowerCase()] = handler;
   };
-  timeline.phases.forEach((phase, index) =>
-    bind(phaseShortcut(index), (state) => state.jumpToPhase(phase.id)),
-  );
   dock.toggles.forEach((toggle) => bind(toggle.shortcut, (state) => state.toggleView(toggle.view)));
   dock.choices.forEach((choice) =>
     bind(choice.shortcut, (state) => choice.apply(state, nextOption(choice, state))),
@@ -66,10 +63,15 @@ export function createKeyHandler<S extends Playback>(
   shellKeys: ShellKeys = {},
 ): KeyboardHandler {
   const bindings = keyBindings(explainer);
+  const phases = jumpablePhases(explainer.timeline);
+  const phaseJump = (key: string): KeyHandler<S> | undefined => {
+    const phase = phases().find((_, index) => phaseShortcut(index) === key);
+    return phase && ((state) => state.jumpToPhase(phase.id));
+  };
   const handle = (event: KeyboardEvent): boolean => {
     const key = event.key.toLowerCase();
     if (shellKeys[key]?.()) return true;
-    const handler = bindings[key];
+    const handler = bindings[key] ?? phaseJump(key);
     handler?.(store.getState(), event);
     return handler !== undefined;
   };

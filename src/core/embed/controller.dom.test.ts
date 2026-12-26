@@ -90,6 +90,23 @@ describe('embed controller', () => {
     expect(info.choices[0]?.options.map((option) => option.label)).toEqual(['Small', 'Large']);
   });
 
+  it('names the phase of the moment when the timeline changes its phases', () => {
+    const store = createStore();
+    const live = { ...timeline };
+    const changing = { ...explainer, timeline: live };
+    const info = describeExplainer('demo', changing, []);
+    const controller = createController(info, changing, store, undefined, () => undefined);
+    controller.seek(0.75);
+    expect(controller.getState()).toMatchObject({ phaseId: 'out', phaseLabel: 'Out' });
+    live.phases = [{ ...timeline.phases[0], id: 'whole', end: 100 }];
+    controller.seek(0.8);
+    expect(controller.getState()).toMatchObject({ phaseId: 'whole', phaseLabel: 'In' });
+    live.phases = [{ ...timeline.phases[0], id: '', end: 100, labelKey: '' }];
+    controller.seek(0.7);
+    expect(controller.getState()).toMatchObject({ phaseId: '', phaseLabel: '' });
+    controller.dispose();
+  });
+
   it('drives the store and reports its state', () => {
     const store = createStore();
     const info = describeExplainer('demo', explainer, []);
