@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Starlink Constellation Altitudes",
+    "publisher": "Starlink, SpaceX",
+    "url": "https://space-safety.starlink.com/docs/space-safety-articles/constellation_altitudes/"
+  },
+  {
+    "title": "Improving Starlink’s Latency",
+    "publisher": "Starlink, SpaceX",
+    "url": "https://www.starlink.com/public-files/StarlinkLatency.pdf"
+  },
+  {
+    "title": "Especificaciones del kit Standard 4",
+    "publisher": "Starlink, SpaceX",
+    "url": "https://starlink.com/public-files/specification_sheet_standard4_es-ES.pdf"
+  },
+  {
+    "title": "Starlink Statistics",
+    "publisher": "Jonathan McDowell, Jonathan’s Space Report",
+    "url": "https://planet4589.org/space/con/star/stats.html"
+  },
+  {
+    "title": "Making Sense of Constellations: Methodologies for Understanding Starlink’s Scheduling Algorithms",
+    "publisher": "Tanveer et al., arXiv",
+    "url": "https://arxiv.org/html/2307.00402"
+  },
+  {
+    "title": "A First Look at Starlink In-Flight Performance: An Intercontinental Empirical Study",
+    "publisher": "Asad Ullah et al., arXiv",
+    "url": "https://arxiv.org/html/2508.09839"
+  },
+  {
+    "title": "SpaceX Gen 1 and Gen 2 Semi-Annual Reports",
+    "publisher": "SpaceX, Federal Communications Commission",
+    "url": "https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/bff0244acfb947505791bf252f851ce6"
+  },
+  {
+    "title": "Starlink Constellation: Deployment, Configuration, and Dynamics",
+    "publisher": "Ali et al., arXiv",
+    "url": "https://arxiv.org/html/2603.25835"
+  },
+  {
+    "title": "Order and Authorization and Order on Reconsideration, FCC 21-48",
+    "publisher": "Federal Communications Commission",
+    "url": "https://docs.fcc.gov/public/attachments/FCC-21-48A1.txt"
+  },
+  {
+    "title": "SpaceX Shares Details of Higher Bandwidth V2 Mini Starlink Satellites",
+    "publisher": "Via Satellite",
+    "url": "https://www.satellitetoday.com/technology/2023/02/27/spacex-shares-details-of-higher-bandwidth-v2-mini-starlink-satellites/"
+  },
+  {
+    "title": "The Brightness of Starlink Version 3 Satellites",
+    "publisher": "Mallama et al., arXiv",
+    "url": "https://arxiv.org/abs/2612.15623"
+  },
+  {
+    "title": "Within 15 years, plummeting satellites could release enough aluminum to alter winds, temps in the stratosphere",
+    "publisher": "NOAA Chemical Sciences Laboratory",
+    "url": "https://csl.noaa.gov/news/2025/427_0428.html"
+  }
+]

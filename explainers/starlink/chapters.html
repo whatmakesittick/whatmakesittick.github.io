@@ -1,0 +1,583 @@
+<section class="chapter" data-preset="dish" aria-labelledby="dish-title">
+  <p class="chapter-index">01</p>
+  <h2 id="dish-title" data-i18n="sections.dish.title">Aiming without moving</h2>
+  <p data-i18n-html="sections.dish.p1">
+    You are on a sailing boat in the middle of the North Atlantic, about 2,400 km from Ireland. You
+    write a message and press send. It goes to a data centre in London, a building full of
+    computers, and the answer comes back to you. All of this takes about 50 milliseconds (ms), or 50
+    thousandths of a second. Even the shortest blink takes twice as long. We play the trip 400 times
+    slower. Press Play to follow your message, or stay on deck first.
+  </p>
+  <p data-i18n-html="sections.dish.p2">
+    The flat plate in front of you is the <strong>dish</strong>. People call it that, although it is
+    as flat as a tray. It measures 59 by 38 cm, weighs 2.9 kg and has no motors. High above it, a
+    satellite is racing across the sky. The dish has to send your message in exactly that direction.
+    How can it aim if it cannot turn?
+  </p>
+  <p data-i18n-html="sections.dish.p3">
+    Inside are more than a thousand <strong>small antennas</strong>, and they all send the same
+    radio wave. Above the dish these waves meet. Where a high point meets a high point, the signal
+    gets stronger. Where a high point meets a low point, the two cancel each other out. What is left
+    is a <strong>beam</strong>: one direction in which the signal is strong. If all antennas send at
+    the same moment, the beam points straight up. If those on the right send a tiny bit later, it
+    leans to the right. Drag the slider and try it.
+  </p>
+  <div class="range-widget">
+    <div class="range-widget__header">
+      <label for="beam-aim" data-i18n="chapters.dish.aim">How far the beam leans</label
+      ><output class="number" for="beam-aim">34°</output>
+    </div>
+    <input
+      id="beam-aim"
+      type="range"
+      class="range"
+      data-control="aim"
+      min="-55"
+      max="55"
+      step="5"
+    />
+    <div class="range-widget__scale" aria-hidden="true">
+      <span data-i18n="chapters.dish.left">To the left</span
+      ><span data-i18n="chapters.dish.right">To the right</span>
+    </div>
+    <dl class="range-widget__readouts">
+      <div>
+        <dt data-i18n="chapters.dish.delay">Delay from one antenna to the next</dt>
+        <dd class="number" data-readout="aimDelay">24 trillionths of a second</dd>
+      </div>
+      <div>
+        <dt data-i18n="chapters.dish.width">Width of the real beam</dt>
+        <dd class="number" data-readout="aimWidth">about 2.7°</dd>
+      </div>
+      <div>
+        <dt data-i18n="chapters.dish.strength">Strength, compared with straight up</dt>
+        <dd class="number" data-readout="aimStrength">about 85%</dd>
+      </div>
+    </dl>
+  </div>
+  <p data-i18n-html="sections.dish.p4">
+    How much is a tiny bit? When the beam leans by 34°, each antenna waits about 24 trillionths of a
+    second longer than the one before it. And why are there so many antennas? Press 1 antenna, and
+    the waves go out in all directions. Press 4 antennas, then 16 antennas, and you see a beam
+    appear. The more antennas there are side by side, the narrower the beam gets. The beam of the
+    real dish is only about 2 to 3 degrees wide.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:controls.groups.antennas">
+    <button
+      type="button"
+      class="chip"
+      data-action="antennas"
+      data-value="one"
+      data-i18n="controls.antennasOptions.one"
+    >
+      1 antenna</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="antennas"
+      data-value="few"
+      data-i18n="controls.antennasOptions.few"
+    >
+      4 antennas</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="antennas"
+      data-value="many"
+      data-i18n="controls.antennasOptions.many"
+    >
+      16 antennas
+    </button>
+  </div>
+  <p class="aside" data-i18n="chapters.dish.scale">
+    We draw only 16 antennas in one row. Their waves are about three times too long here, and the
+    beam is about three times too wide. Real waves move about 20 billion times faster, and nobody
+    could see them. With 1 or 4 antennas we made the waves brighter, or you would hardly notice
+    them. The numbers under the slider are for the real dish. We calculated them with the usual
+    rules for such antennas. When you press Play, the boat and the satellites are drawn thousands of
+    times too big, so that you can find them.
+  </p>
+  <p data-i18n-html="sections.dish.p5">
+    Now drag the slider all the way to one side. There the beam gets wider and weaker. That is why
+    the dish only works up to 55° to each side. Within this range the beam can point anywhere, and
+    the dish itself does not have to turn. The satellite it aims at is only 480 km up. Older
+    internet satellites are about 75 times higher. Why does Starlink stay so low?
+  </p>
+</section>
+<section class="chapter" data-preset="low" aria-labelledby="low-title">
+  <p class="chapter-index">02</p>
+  <h2 id="low-title" data-i18n="sections.low.title">Why Starlink flies low</h2>
+  <p data-i18n-html="sections.low.p1">
+    Now you see your boat from outside, with a satellite straight above it, 480 km up. Most Starlink
+    satellites fly at about this height. It sounds like a lot, but the south coast of Ireland is
+    further away from London than that. On a globe 30 cm across, the satellite would fly only about
+    a centimetre above the surface.
+  </p>
+  <p data-i18n-html="sections.low.p2">
+    Older satellite internet works from 35,786 km. That height is special. Up there, a satellite
+    needs exactly as long for one trip round the Earth as the Earth needs to turn once. So it always
+    stays above the same place, and you have to aim your dish only once. That sounds very practical.
+    Press 35,786 km, or drag the slider up slowly, and watch the small pulses of light.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:controls.groups.height">
+    <button
+      type="button"
+      class="chip"
+      data-action="height"
+      data-value="low"
+      data-i18n="controls.heightOptions.low"
+    >
+      480 km</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="height"
+      data-value="middle"
+      data-i18n="controls.heightOptions.middle"
+    >
+      1,200 km</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="height"
+      data-value="far"
+      data-i18n="controls.heightOptions.far"
+    >
+      35,786 km
+    </button>
+  </div>
+  <div class="range-widget">
+    <div class="range-widget__header">
+      <label for="orbit-height" data-i18n="chapters.low.height">Height of the satellite</label
+      ><output class="number" for="orbit-height">480 km</output>
+    </div>
+    <input
+      id="orbit-height"
+      type="range"
+      class="range"
+      data-control="height"
+      min="0"
+      max="100"
+      step="1"
+    />
+    <div class="range-widget__scale" aria-hidden="true">
+      <span data-i18n="chapters.low.lower">Lower</span
+      ><span data-i18n="chapters.low.higher">Higher</span>
+    </div>
+    <dl class="range-widget__readouts">
+      <div>
+        <dt data-i18n="chapters.low.trip">Time that light needs, up and down once</dt>
+        <dd class="number" data-readout="heightTrip">3.2 ms</dd>
+      </div>
+      <div>
+        <dt data-i18n="chapters.low.across">Width of the circle the satellite sees</dt>
+        <dd class="number" data-readout="heightAcross">about 1,700 km</dd>
+      </div>
+      <div>
+        <dt data-i18n="chapters.low.fewest">Satellites needed to see the whole Earth, in theory</dt>
+        <dd class="number" data-readout="heightFewest">at least 230</dd>
+      </div>
+    </dl>
+  </div>
+  <p data-i18n-html="sections.low.p3">
+    From up there, even light takes a while. It travels 300,000 km in a second, and nothing is
+    faster. Up to 480 km and back down, it needs 3.2 ms. Up to 35,786 km and back down, it needs 239
+    ms. And one trip is not enough. First your question goes up and down, then the answer goes up
+    and down. That makes nearly half a second for the light alone. With everything else on top, this
+    kind of internet needs more than half a second for an answer.
+  </p>
+  <p data-i18n-html="sections.low.p4">
+    So is lower always better? No, because a low satellite does not see much. From 480 km it sees a
+    circle about 1,700 km across. That is only 0.4% of the Earth. To see all of it, you would need
+    at least about 230 satellites in theory. From 35,786 km, five are enough in theory. But those
+    all stay above the equator, so in practice they do not reach the poles.
+  </p>
+  <p class="aside" data-i18n="chapters.low.scale">
+    The Earth and the height of the satellite are true to scale here. The boat and the satellite
+    itself are drawn thousands of times too big. The satellite you move is only there to try things
+    out. We say that a satellite sees you when it stands at least 25° above your horizon. That is a
+    typical limit for this kind of internet.
+  </p>
+  <p data-i18n-html="sections.low.p5">
+    There is a second problem. A low satellite cannot stay above one place. It flies at about 27,000
+    km/h, and after about an hour and a half it has been all the way round the Earth. So the
+    satellite above your boat will soon be gone. How do you stay connected?
+  </p>
+</section>
+<section class="chapter" data-preset="choice" aria-labelledby="choice-title">
+  <p class="chapter-index">03</p>
+  <h2 id="choice-title" data-i18n="sections.choice.title">A choice every 15 seconds</h2>
+  <p data-i18n-html="sections.choice.p1">
+    A satellite flies at about 27,000 km/h. Will it be gone before your answer is back? No. In 50 ms
+    it moves only about 400 metres. For your message, the satellites are almost standing still. For
+    you they are not, because you want to stay connected for longer than 50 ms.
+  </p>
+  <p data-i18n-html="sections.choice.p2">
+    At any moment, several dozen satellites are in view above your boat, and all of them are moving.
+    The beam shows you which one your dish is using. Drag the slider and let four minutes pass. No
+    satellite stays with you for long. After at most about 4 minutes it is too low in the sky, and
+    most are gone even sooner.
+  </p>
+  <div class="range-widget">
+    <div class="range-widget__header">
+      <label for="sky-seconds" data-i18n="chapters.choice.time">Time that has passed</label
+      ><output class="number" for="sky-seconds">0 s</output>
+    </div>
+    <input
+      id="sky-seconds"
+      type="range"
+      class="range"
+      data-control="sky"
+      min="0"
+      max="240"
+      step="5"
+    />
+    <div class="range-widget__scale" aria-hidden="true">
+      <span data-i18n="chapters.choice.now">Now</span
+      ><span data-i18n="chapters.choice.later">Four minutes later</span>
+    </div>
+    <dl class="range-widget__readouts">
+      <div>
+        <dt data-i18n="chapters.choice.distance">Distance to your satellite</dt>
+        <dd class="number" data-readout="skyDistance">about 570 km</dd>
+      </div>
+      <div>
+        <dt data-i18n="chapters.choice.elevation">Angle above the horizon</dt>
+        <dd class="number" data-readout="skyElevation">56°</dd>
+      </div>
+      <div>
+        <dt data-i18n="chapters.choice.changes">Choices that brought a new satellite</dt>
+        <dd class="number" data-readout="skyChanges">0 of 0</dd>
+      </div>
+      <div>
+        <dt data-i18n="chapters.choice.trip">Whole trip, there and back</dt>
+        <dd class="number" data-readout="skyTrip">about 50 ms</dd>
+      </div>
+    </dl>
+  </div>
+  <p data-i18n-html="sections.choice.p3">
+    So the network has to keep choosing. Every 15 seconds it decides which satellite works with
+    which dish. It does this everywhere on Earth at the same moment. That does not always mean a new
+    satellite. The network can also choose the same one again. And it prefers satellites that stand
+    high in the sky.
+  </p>
+  <p data-i18n-html="sections.choice.p4">
+    Why high ones? Watch the distance. A satellite straight above you is 480 km away. A satellite
+    low in the sky is about 1,000 km away, so the signal has to travel twice as far. When the
+    network chooses a new satellite, the beam jumps to it. On deck, nothing moves.
+  </p>
+  <p class="aside" data-i18n="chapters.choice.scale">
+    We do not know which satellites the real network would choose. Our rule is our own: it chooses
+    every 15 seconds and prefers satellites high in the sky. The satellites stand where our
+    calculation puts them, not where the real ones are today. We also left out the turning of the
+    Earth. The path of your message is one possible path. With a worse one, the trip can take 100 ms
+    or more.
+  </p>
+  <p data-i18n-html="sections.choice.p5">
+    Your message has now reached a satellite. But it has to get to London, and the way there leads
+    through a <strong>ground station</strong> on the coast of Ireland. That is a group of large
+    antennas with a cable to the normal internet. Your satellite is too far away to see this
+    station. So where does it send your message?
+  </p>
+</section>
+<section class="chapter" data-preset="laser" aria-labelledby="laser-title">
+  <p class="chapter-index">04</p>
+  <h2 id="laser-title" data-i18n="sections.laser.title">Light between satellites</h2>
+  <p data-i18n-html="sections.laser.p1">
+    A satellite can send your message straight down to a ground station. But this only works if it
+    can see both at the same time, you and the station. For that, the station may be at most about
+    1,700 km away from you. The one in Ireland is about 2,400 km away from your boat. That is too
+    far for one satellite.
+  </p>
+  <p data-i18n-html="sections.laser.p2">
+    So the first satellite passes your message on to a second one, and the second one to a third.
+    They use <strong>laser light</strong>, which is light in a single, very thin ray. The third
+    satellite can see Ireland and sends the message down to the ground station in County Cork. From
+    there it goes to London through <strong>glass fibre</strong>, a cable with thin threads of glass
+    that carry light. Not every message needs lasers. Set the route to Near Ireland: now one
+    satellite is enough, and the whole trip takes about 36 ms.
+  </p>
+  <dl class="readouts">
+    <div>
+      <dt data-i18n="chapters.laser.reach">Longest distance without lasers</dt>
+      <dd class="number" data-i18n="chapters.laser.reachValue">about 1,700 km</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.laser.speed">Light in space, compared with glass</dt>
+      <dd class="number" data-i18n="chapters.laser.speedValue">
+        almost one and a half times as fast
+      </dd>
+    </div>
+  </dl>
+  <p data-i18n-html="sections.laser.p3">
+    Light also travels through the cables on the sea floor. But glass slows it down. In space, light
+    is almost one and a half times as fast. So which one arrives first, the light in space or the
+    light in the glass cable? Choose a distance and let them race.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:controls.groups.race">
+    <button
+      type="button"
+      class="chip"
+      data-action="race"
+      data-value="short"
+      data-i18n="controls.raceOptions.short"
+    >
+      Ireland to London</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="race"
+      data-value="middle"
+      data-i18n="controls.raceOptions.middle"
+    >
+      Boat to Ireland</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="race"
+      data-value="long"
+      data-i18n="controls.raceOptions.long"
+    >
+      New York to London
+    </button>
+  </div>
+  <dl class="readouts">
+    <div>
+      <dt data-i18n="chapters.laser.space">Light through space</dt>
+      <dd class="number" data-readout="raceSpace">choose a distance first</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.laser.glass">Light through glass</dt>
+      <dd class="number" data-readout="raceGlass">choose a distance first</dd>
+    </div>
+  </dl>
+  <p data-i18n-html="sections.laser.p4">
+    From Ireland to London, glass wins. The light in space first has to go 480 km up and later down
+    again. That takes too long when the distance is short. From your boat to Ireland, about 2,400
+    km, both arrive at the same time. From New York to London, the light in space arrives about 4 ms
+    earlier.
+  </p>
+  <p class="aside" data-i18n="chapters.laser.scale">
+    It is not published how the 24 ms of waiting are shared out along the way. What you see here is
+    our own estimate. Radio waves and laser light are invisible from the side, so we made them
+    visible. The glass cable in the race is perfectly straight. No such cable exists. We also chose
+    how many satellites take part in the race.
+  </p>
+  <p data-i18n-html="sections.laser.p5">
+    So is Starlink faster than a cable? No. In this race only light counts. Your message needs about
+    50 ms, and light is on its way for only about 26 of them. For the other 24 or so, the message is
+    waiting for its turn or being processed. A good cable at home is still faster. But there is no
+    cable to your boat, and there is a satellite. How many does it take, so that there is always
+    one?
+  </p>
+</section>
+<section class="chapter" data-preset="net" aria-labelledby="net-title">
+  <p class="chapter-index">05</p>
+  <h2 id="net-title" data-i18n="sections.net.title">Why so many satellites</h2>
+  <p data-i18n-html="sections.net.p1">
+    This is the whole Earth, and every dot is a satellite. When a satellite is inside the circle,
+    your dish can reach it. Press One satellite. It crosses the circle in at most about four
+    minutes, and then you have none. Now press One orbit. An <strong>orbit</strong> is the path of a
+    satellite round the Earth, and about 80 satellites follow each other on this one. Right now it
+    leads over your boat. But the Earth turns below it, so a few hours later it leads over other
+    places. Most of the time you still have none.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:controls.groups.net">
+    <button
+      type="button"
+      class="chip"
+      data-action="net"
+      data-value="one"
+      data-i18n="controls.netOptions.one"
+    >
+      One satellite</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="net"
+      data-value="orbit"
+      data-i18n="controls.netOptions.orbit"
+    >
+      One orbit</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="net"
+      data-value="shell"
+      data-i18n="controls.netOptions.shell"
+    >
+      One group</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="net"
+      data-value="all"
+      data-i18n="controls.netOptions.all"
+    >
+      All of them
+    </button>
+  </div>
+  <p data-i18n-html="sections.net.p2">
+    So it takes many orbits. Press One group. These are about 4,400 satellites, and all their orbits
+    are tilted by 53° against the equator. Then press All of them. In December 2026, about 9,800
+    satellites were at work. About 11,000 were in orbit, and most of the others were on their way up
+    or down. Where do you live? Your <strong>latitude</strong> says how far you are from the
+    equator: 0° is the equator, 90° is a pole. Drag the slider to your own.
+  </p>
+  <div class="range-widget">
+    <div class="range-widget__header">
+      <label for="reader-latitude" data-i18n="chapters.net.latitude">Your latitude</label
+      ><output class="number" for="reader-latitude">40°</output>
+    </div>
+    <input
+      id="reader-latitude"
+      type="range"
+      class="range"
+      data-control="latitude"
+      min="0"
+      max="75"
+      step="1"
+    />
+    <div class="range-widget__scale" aria-hidden="true">
+      <span data-i18n="chapters.net.equator">Equator</span
+      ><span data-i18n="chapters.net.pole">Towards the pole</span>
+    </div>
+    <dl class="range-widget__readouts">
+      <div>
+        <dt data-i18n="chapters.net.count">Satellites shown here, as of December 2026</dt>
+        <dd class="number" data-readout="netCount">about 9,800</dd>
+      </div>
+      <div>
+        <dt data-i18n="chapters.net.inView">Satellites in view of your dish, on average</dt>
+        <dd class="number" data-readout="netInView">about 70</dd>
+      </div>
+    </dl>
+  </div>
+  <p data-i18n-html="sections.net.p3">
+    Did the number change? An orbit that is tilted by 53° goes no further north than 53°, and no
+    further south than 53°. Near these two lines the satellites spend the most time, so there they
+    fly closest together. Now count all groups. A dish sees the most satellites at about 40° to 47°.
+    At the equator it sees about half as many. The fewest are near 60°. Even closer to the poles
+    there are a few more again, because some orbits lead almost over the poles.
+  </p>
+  <p data-i18n-html="sections.net.p4">
+    In theory, about 230 satellites are enough. So why thousands? A satellite cannot stop above a
+    big city. It has to keep flying, and most of the time it is somewhere else. Also, all the people
+    below a satellite share what it can carry. The more people use it at the same time, the less
+    there is for each of them. More satellites mean more for everybody.
+  </p>
+  <p class="aside" data-i18n="chapters.net.scale">
+    Here all satellites fly 480 km up. In reality the groups fly between about 460 and 490 km. It is
+    not published how many orbits each group has, so we chose the number ourselves. We also chose
+    which satellites the thin lines connect. The dots are far too big, and the satellites move 60
+    times faster than in reality. The Earth does not turn in this picture, but the average under the
+    slider takes its turning into account.
+  </p>
+  <p data-i18n-html="sections.net.p5">
+    So thousands of satellites fly around the Earth, and every one of them had to get up there
+    first. None of them stays forever. How does a satellite get up there, and what happens to it in
+    the end?
+  </p>
+</section>
+<section class="chapter" data-preset="life" aria-labelledby="life-title">
+  <p class="chapter-index">06</p>
+  <h2 id="life-title" data-i18n="sections.life.title">The life of a satellite</h2>
+  <p data-i18n-html="sections.life.p1">
+    Up to 29 satellites go up together on one Falcon 9 rocket. They lie flat on top of each other,
+    in a tall stack. About 300 km up, the rods that hold the stack let go. No springs push the
+    satellites. They simply drift apart. Use the buttons to see what comes next.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:controls.groups.stage">
+    <button
+      type="button"
+      class="chip"
+      data-action="stage"
+      data-value="launch"
+      data-i18n="controls.stageOptions.launch"
+    >
+      Launch</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="stage"
+      data-value="climb"
+      data-i18n="controls.stageOptions.climb"
+    >
+      Climb</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="stage"
+      data-value="work"
+      data-i18n="controls.stageOptions.work"
+    >
+      At work</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="stage"
+      data-value="dodge"
+      data-i18n="controls.stageOptions.dodge"
+    >
+      Moving aside</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="stage"
+      data-value="fall"
+      data-i18n="controls.stageOptions.fall"
+    >
+      Fall
+    </button>
+  </div>
+  <dl class="readouts">
+    <div>
+      <dt data-i18n="chapters.life.when">When</dt>
+      <dd class="number" data-readout="stageWhen">about an hour after liftoff</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.life.fact">What happens</dt>
+      <dd class="number" data-readout="stageFact">
+        up to 29 satellites drift apart, about 300 km up
+      </dd>
+    </div>
+  </dl>
+  <p data-i18n-html="sections.life.p2">
+    Each satellite unfolds its <strong>solar wings</strong>. From tip to tip it is now about 30 m
+    wide. Then it climbs with an <strong>ion engine</strong>. This engine uses electricity to throw
+    out a gas called argon, and that pushes the satellite forward. The push is tiny: it is as strong
+    as the weight of about 17 grams in your hand. The climb to 480 km takes about two months.
+  </p>
+  <p data-i18n-html="sections.life.p3">
+    Then the work begins. But even 480 km up there is still a trace of air. It brakes the satellite,
+    and so the satellite sinks a little. To stay up, it turns its engine on about once a day.
+    Without the engine it would fall down within a few months. That is also a good thing, because a
+    broken satellite does not stay in the way for long. At 550 km, where many of them flew until
+    2026, it would take years.
+  </p>
+  <p data-i18n-html="sections.life.p4">
+    Why would it be in the way? Because many things fly up there, such as other satellites and
+    pieces of old rockets. When the risk of a crash is higher than about 3 in 10 million, the
+    satellite moves aside by itself. From December 2025 to May 2026, all the satellites together did
+    this about 207,000 times.
+  </p>
+  <p data-i18n-html="sections.life.p5">
+    After about five years the work is done. The satellite uses its engine to fly lower and lower,
+    and aims for the open ocean. High up in the air it burns up almost completely. Two questions are
+    still open. Fine metal dust stays behind, and researchers are only beginning to find out what it
+    does up there. And the satellites reflect sunlight, which disturbs the pictures that astronomers
+    take. Most of today’s satellites are fainter than the first ones, but almost all are still
+    brighter than astronomers ask for.
+  </p>
+  <p class="aside" data-i18n="chapters.life.scale">
+    The heights are true to scale. The satellites are drawn thousands of times too big. We pressed a
+    life of more than five years into 42 seconds, and we chose ourselves how long each part takes
+    here. The piece of rocket, and how far the satellite moves aside for it, are our choice as well.
+  </p>
+  <p data-i18n-html="sections.life.p6">
+    And your message? Its answer has been back on the boat for a long time. So the next time a page
+    opens far out at sea, or in a village without a cable, think of those 50 ms: a dish that aims
+    without moving, three satellites, laser light between them, a station on the coast, and a lot of
+    waiting.
+  </p>
+</section>
