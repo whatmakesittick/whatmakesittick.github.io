@@ -71,6 +71,10 @@ export function alignedWords(alignment: Alignment): Word[] {
   return words;
 }
 
+async function writeEstimatedWords(text: string, take: Take): Promise<void> {
+  writeFileSync(take.words, JSON.stringify(estimatedWords(text, await duration(take.audio))));
+}
+
 const say: Synthesizer<Extract<Voice, { provider: 'say' }>> = async (text, voice, take) => {
   await run('say', [
     '-v',
@@ -82,7 +86,21 @@ const say: Synthesizer<Extract<Voice, { provider: 'say' }>> = async (text, voice
     take.audio,
     text,
   ]);
-  writeFileSync(take.words, JSON.stringify(estimatedWords(text, await duration(take.audio))));
+  await writeEstimatedWords(text, take);
+};
+
+const piper: Synthesizer<Extract<Voice, { provider: 'piper' }>> = async (text, voice, take) => {
+  await run('piper', [
+    '-m',
+    voice.model,
+    '--length-scale',
+    String(1 / voice.speed),
+    '-f',
+    take.audio,
+    '--',
+    text,
+  ]);
+  await writeEstimatedWords(text, take);
 };
 
 const elevenlabs: Synthesizer<Extract<Voice, { provider: 'elevenlabs' }>> = async (
@@ -91,11 +109,10 @@ const elevenlabs: Synthesizer<Extract<Voice, { provider: 'elevenlabs' }>> = asyn
   take,
 ) => {
   const key = process.env[ELEVENLABS_KEY];
-  if (!key) throw new Error(`set ${ELEVENLABS_KEY} to use the elevenlabs voice`);
   const url = `${ELEVENLABS_URL}/${voice.voiceId}/with-timestamps?output_format=${ELEVENLABS_FORMAT}`;
   const response = await fetch(url, {
     method: 'POST',
-    headers: { 'xi-api-key': key, 'Content-Type': 'application/json' },
+    headers: { ...(key ? { 'xi-api-key': key } : {}), 'Content-Type': 'application/json' },
     body: JSON.stringify({
       text,
       model_id: voice.model,
@@ -103,8 +120,10 @@ const elevenlabs: Synthesizer<Extract<Voice, { provider: 'elevenlabs' }>> = asyn
       ...(voice.languageCode ? { language_code: voice.languageCode } : {}),
     }),
   });
-  if (!response.ok)
-    throw new Error(`elevenlabs answered ${response.status}: ${await response.text()}`);
+  if (!response.ok) {
+    const hint = key ? '' : ` (${ELEVENLABS_KEY} is not set)`;
+    throw new Error(`elevenlabs answered ${response.status}${hint}: ${await response.text()}`);
+  }
   const { audio_base64: audio, alignment } = (await response.json()) as {
     audio_base64: string;
     alignment: Alignment;
@@ -113,15 +132,24 @@ const elevenlabs: Synthesizer<Extract<Voice, { provider: 'elevenlabs' }>> = asyn
   writeFileSync(take.words, JSON.stringify(alignedWords(alignment)));
 };
 
-const EXTENSIONS: Record<Voice['provider'], string> = { say: 'wav', elevenlabs: 'mp3' };
+const EXTENSIONS: Record<Voice['provider'], string> = {
+  say: 'wav',
+  piper: 'wav',
+  elevenlabs: 'mp3',
+};
 
 function synthesize(text: string, voice: Voice, take: Take): Promise<void> {
-  return voice.provider === 'say' ? say(text, voice, take) : elevenlabs(text, voice, take);
+  if (voice.provider === 'say') return say(text, voice, take);
+  if (voice.provider === 'piper') return piper(text, voice, take);
+  return elevenlabs(text, voice, take);
 }
 
 function spokenWith(voice: Voice): Record<string, unknown> {
   if (voice.provider === 'say') {
     return { provider: voice.provider, name: voice.name, rate: voice.rate };
+  }
+  if (voice.provider === 'piper') {
+    return { provider: voice.provider, model: voice.model, speed: voice.speed };
   }
   return {
     provider: voice.provider,

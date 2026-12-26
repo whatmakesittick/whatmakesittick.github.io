@@ -21,12 +21,11 @@ import {
 import type { Layout, Storyboard } from './video/storyboard.ts';
 
 const DEV_PORT = process.env.QA_PORT ?? '5180';
-const BROWSER_FLAGS = [
-  '--use-angle=metal',
-  '--ignore-gpu-blocklist',
-  '--enable-gpu',
-  '--disable-frame-rate-limit',
-];
+const GRAPHICS_FLAGS =
+  process.platform === 'darwin'
+    ? ['--use-angle=metal', '--enable-gpu']
+    : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
+const BROWSER_FLAGS = [...GRAPHICS_FLAGS, '--ignore-gpu-blocklist', '--disable-frame-rate-limit'];
 const WARM_UP_MS = 3000;
 const DRAIN_MS = 1000;
 const FINAL = { fps: 60, shrink: 1, quality: 16, preset: 'slow', image: 'png' } as const;
@@ -143,7 +142,10 @@ async function record(page: Page, pageErrors: readonly Error[]): Promise<void> {
   }
 }
 
-const browser = await chromium.launch({ args: BROWSER_FLAGS });
+const browser = await chromium.launch({
+  args: BROWSER_FLAGS,
+  executablePath: process.env.QA_BROWSER,
+});
 try {
   const { width, height, scale } = storyboard.layout;
   const page = await browser.newPage({

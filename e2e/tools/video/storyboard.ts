@@ -64,6 +64,11 @@ const voiceSchema = z.discriminatedUnion('provider', [
     rate: z.number().positive().default(175),
   }),
   z.strictObject({
+    provider: z.literal('piper'),
+    model: z.string().min(1),
+    speed: z.number().positive().default(1),
+  }),
+  z.strictObject({
     provider: z.literal('elevenlabs'),
     voiceId: z.string().min(1),
     model: z.string().default('eleven_v3'),
