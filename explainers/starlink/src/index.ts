@@ -1,6 +1,7 @@
 import './style.css';
 import { defineExplainer } from '@core/explainer';
 import type { Timeline } from '@core/explainer';
+import { NARRATION } from './narration';
 import { SCENE_OPTIONS, mountStarlinkScene } from './scene';
 import { PART_INFO } from './scene/partInfo';
 import { PRESETS, createStarlinkStore } from './state';
@@ -40,6 +41,7 @@ export default defineExplainer<StarlinkStoreState>({
   dock: { choices: STARLINK_CHOICES, toggles: VIEW_TOGGLES },
   readouts: STARLINK_READOUTS,
   actions: CHAPTER_ACTIONS,
+  narration: NARRATION,
   scene: SCENE_OPTIONS,
   mountScene: mountStarlinkScene,
   mountUi: mountStarlinkUi,
