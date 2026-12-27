@@ -265,7 +265,7 @@
   },
   "news": {
     "title": "December 2026",
-    "text": "On 21 December 2026, loop B of the real station shut down, and its pump would not start again. On 24 December, two spacewalkers worked outside for 6 hours and 20 minutes. They took off two of the four ammonia lines and three of the five cables of the pump module. On the third line, a clamp got stuck, so the old module is still in its place. The next spacewalk is planned for 27 December at the earliest, and a third will follow if it is needed. NASA says the crew is safe, and loop A is working normally.",
-    "updated": "Written on 26 December 2026, before the second spacewalk."
+    "text": "On 21 December 2026, loop B of the real station shut down, and its pump would not start again. On 24 December, two spacewalkers went out to change the pump module, but a stuck clamp on one of the ammonia lines held them up. On 27 December they got the clamp off, took out the old module and put the spare in its place. In a short test, the new pump turned. Loop B is not running yet, because the four ammonia lines still have to be connected. That is the job of a third spacewalk, on 29 December at the earliest. The crew is safe, and until then loop A works alone.",
+    "updated": "Written on 27 December 2026, after the second spacewalk."
   }
 }
