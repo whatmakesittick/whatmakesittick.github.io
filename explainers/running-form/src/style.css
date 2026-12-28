@@ -62,7 +62,7 @@
 
 .scene-label__text {
   width: max-content;
-  max-width: 9.5rem;
+  max-width: 11.7em;
   white-space: normal;
   text-wrap: balance;
 }

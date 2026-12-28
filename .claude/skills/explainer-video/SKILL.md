@@ -103,7 +103,7 @@ A shot:
 
 Every shot starts from its preset's own view, so a `view` lasts for that shot only. A `highlight` stays until the preset changes: the next shot on the same preset needs its own. What `calls` change stays for the rest of the video, unless a preset sets the same control: then repeat the call on each shot. A shot that plays carries on from where the shot before left the timeline, and the first one starts at zero.
 
-`rise` moves the aim up by that share of the camera distance, which moves the subject down in the frame. At zoom 4 even 0.01 moves it 5 % of the frame, so leave it at 0 there. In a Short a preset frames its subject into the upper part, between the title (the top 13 %) and the chip (at about 0.65 of the height), with the captions under the chip and the bottom strip clear for the app's own title and buttons. In a landscape video the page looks as it does on a desktop screen. The measurements are in `FORMATS` in `e2e/tools/video/storyboard.ts`.
+`rise` moves the aim up by that share of the camera distance, which moves the subject down in the frame. At zoom 4 even 0.01 moves it 5 % of the frame, so leave it at 0 there. In a Short a preset frames its subject into the upper part, between the title (the top 13 %) and the chip (at about 0.65 of the height), with the captions under the chip and the bottom strip clear for the app's own title and buttons. In a landscape video the page looks as it does on a desktop screen. In both formats the part labels are larger than on the page, so they read on a phone. The measurements are in `FORMATS` in `e2e/tools/video/storyboard.ts`.
 
 ## Voice
 
@@ -165,6 +165,7 @@ Draft, on the contact sheet (`.sheet.png`):
 
 - The first two seconds work without sound: something happens or is about to.
 - The subject is not cut by the frame, something moves in every shot and the titles read against the scene.
+- Every part the voice names has its label. The page drops a label that finds no free spot: zoom in or turn the camera.
 - Short: the subject sits above the chip, the chip shows what the voice says at that moment and every caption fits.
 - Landscape: the gauge does not cover the subject.
 - No glide passes through scenery. Look at each one at 10 fps: `ffmpeg -ss <start> -t <move> -i v -vf "fps=10,scale=216:-1,tile=10x3" -frames:v 1 glide.png`.

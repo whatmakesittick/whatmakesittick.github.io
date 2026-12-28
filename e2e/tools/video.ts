@@ -47,11 +47,18 @@ if (!storyboardFile || !outFile?.endsWith(VIDEO_SUFFIX)) {
 }
 const { fps, shrink, quality, preset, image } = values.draft ? DRAFT : FINAL;
 
-function stageCss({ hidden, safe }: Layout): string {
+function stageCss({ hidden, safe, labelSize }: Layout): string {
   const insets = Object.entries(safe)
     .filter(([, inset]) => inset > 0)
     .map(([side, inset]) => `--scene-safe-${side}: ${inset}px !important;`);
-  return `${hidden.join(', ')} { display: none !important } ${SCENE_SELECTOR} { ${insets.join(' ')} }`;
+  return `
+    ${hidden.join(', ')} { display: none !important }
+    ${SCENE_SELECTOR} { ${insets.join(' ')} }
+    .scene-label { font-size: ${labelSize}px }
+    .scene-label__text { padding: 0.23em 0.62em; border-radius: 0.23em; font-size: inherit }
+    .scene-label__dot { left: -0.31em; top: -0.31em; width: 0.62em; height: 0.62em }
+    .scene-label__leader { height: 0.08em }
+  `;
 }
 
 async function requireOnPage(page: Page, selectors: readonly string[]): Promise<void> {
