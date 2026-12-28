@@ -19,6 +19,7 @@ export interface Layout {
   scale: number;
   hidden: string[];
   safe: Insets;
+  labelSize: number;
   captions: Insets | null;
   lead: number;
   tail: number;
@@ -31,6 +32,7 @@ const FORMATS = {
     scale: 1,
     hidden: ['.stage-expand', '[data-dock]'],
     safe: { top: 0, right: 0, bottom: 0, left: 0 },
+    labelSize: 28,
     captions: null,
     lead: 0.3,
     tail: 0.45,
@@ -41,6 +43,7 @@ const FORMATS = {
     scale: 2,
     hidden: ['.stage-expand', '[data-dock]', '[data-gauge]'],
     safe: { top: 130, right: 0, bottom: 350, left: 0 },
+    labelSize: 16,
     captions: { top: 655, right: 56, bottom: 185, left: 56 },
     lead: 0.12,
     tail: 0.22,
