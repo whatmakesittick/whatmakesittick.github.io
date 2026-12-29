@@ -145,11 +145,6 @@ export interface Place {
   readonly lonE: number;
 }
 
-export interface EarthData {
-  readonly coast: string;
-  readonly cities: string;
-}
-
 export interface SatellitePick {
   readonly shell: ShellId;
   readonly plane: number;

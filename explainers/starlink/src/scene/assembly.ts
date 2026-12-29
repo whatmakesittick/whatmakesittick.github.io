@@ -1,8 +1,9 @@
 import type { Box3, Group, Object3D } from 'three';
+import type { EarthData } from '@core/earth/earthData';
 import type { MaterialLibrary } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
 import type { SceneTextures } from '@core/scene/textures';
-import type { AreaShape, AssemblyState, EarthData, PartId, RegionId } from '../ids';
+import type { AreaShape, AssemblyState, PartId, RegionId } from '../ids';
 import { composeStarlink } from './starlinkAssembly';
 
 export type Compile = (object: Object3D) => void;

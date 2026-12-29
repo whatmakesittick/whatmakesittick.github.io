@@ -1,5 +1,10 @@
 export type LonLat = readonly [lonE: number, latN: number];
 
+export interface EarthData {
+  readonly coast: string;
+  readonly cities: string;
+}
+
 export interface City {
   readonly at: LonLat;
   readonly size: number;

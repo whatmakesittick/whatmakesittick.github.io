@@ -1,7 +1,7 @@
-# Starlink coastlines and cities
+# Coastlines and cities
 
-`explainers/starlink/src/scene/geometry/earth.data.ts` holds the coastlines and the 2,500 largest cities of the Earth as
-two short texts. The page draws the land and the city lights from them. Both come from Natural Earth, which is in the
+`src/core/earth/earth.data.ts` holds the coastlines and the 2,500 largest cities of the Earth as
+two short texts. A page draws the land and the city lights from them. Both come from Natural Earth, which is in the
 public domain.
 
 | Source file                              | Where from                                                                                        | What was done                                                                                                                                       |
@@ -15,5 +15,5 @@ and north, as zigzag varints. A city is its step east, its step north and one by
 To rebuild, download the two source files and run:
 
 ```
-node scripts/starlink-earth/build.ts <land-50m.json> <ne_10m_populated_places_simple.geojson>
+node scripts/earth-data/build.ts <land-50m.json> <ne_10m_populated_places_simple.geojson>
 ```

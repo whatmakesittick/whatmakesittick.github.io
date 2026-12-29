@@ -1,7 +1,7 @@
 import { CanvasTexture, NoColorSpace, RGFormat, RepeatWrapping, SRGBColorSpace } from 'three';
+import type { LonLat } from '@core/earth/earthData';
 import { toRadians } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
-import type { LonLat } from './earthData';
 
 export interface MapWindow {
   readonly west: number;

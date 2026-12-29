@@ -1,5 +1,7 @@
 import { AdditiveBlending, BufferAttribute, BufferGeometry, Points } from 'three';
 import type { IUniform, Texture } from 'three';
+import { readCities } from '@core/earth/earthData';
+import type { City } from '@core/earth/earthData';
 import { FULL_TURN, toRadians } from '@core/math';
 import { seededRandom } from '@core/random';
 import type { Random } from '@core/random';
@@ -7,8 +9,6 @@ import { STRUCTURE_GROUP } from '@core/scene/materials';
 import { geographic } from '../../model/scale';
 import { EARTH } from '../../theme';
 import { LAYERS } from '../constants';
-import { readCities } from '../geometry/earthData';
-import type { City } from '../geometry/earthData';
 import { shaded } from './context';
 import type { PartContext } from './context';
 import { EARTH_GLSL, toneOf } from './glsl';

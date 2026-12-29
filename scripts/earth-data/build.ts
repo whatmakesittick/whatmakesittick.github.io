@@ -3,7 +3,7 @@ import { gzipSync } from 'node:zlib';
 import { format, resolveConfig } from 'prettier';
 
 const [, , atlasFile, placesFile] = process.argv;
-const OUTPUT_FILE = 'explainers/starlink/src/scene/geometry/earth.data.ts';
+const OUTPUT_FILE = 'src/core/earth/earth.data.ts';
 
 const DEGREES_PER_HALF_TURN = 180;
 const DETAIL = { west: -82, east: 16, south: 26, north: 67 } as const;
@@ -47,7 +47,7 @@ interface PlaceCollection {
 }
 
 if (!atlasFile || !placesFile) {
-  throw new Error('usage: node scripts/starlink-earth/build.ts <land-50m.json> <places.geojson>');
+  throw new Error('usage: node scripts/earth-data/build.ts <land-50m.json> <places.geojson>');
 }
 
 function readJson<T>(file: string): T {
@@ -204,7 +204,7 @@ function citiesFrom(file: string): readonly City[] {
 const rings = coastFrom(atlasFile);
 const cities = citiesFrom(placesFile);
 const data = { coast: packCoast(rings), cities: packCities(cities) };
-const text = `import type { EarthData } from '../../ids';\n\nexport const earthData: EarthData = ${JSON.stringify(data)};\n`;
+const text = `import type { EarthData } from './earthData';\n\nexport const earthData: EarthData = ${JSON.stringify(data)};\n`;
 const options = (await resolveConfig(OUTPUT_FILE)) ?? {};
 writeFileSync(OUTPUT_FILE, await format(text, { ...options, filepath: OUTPUT_FILE }));
 

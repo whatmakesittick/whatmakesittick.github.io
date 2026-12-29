@@ -197,6 +197,13 @@ describe('ownChunkOf', () => {
     expect(ownChunkOf('C:\\repo\\src\\core\\rig\\ik.ts')).toBe('rig');
   });
 
+  it('keeps the Earth data and its reader out of the shared and scene chunks', () => {
+    expect(ownChunkOf('/src/core/earth/earth.data.ts')).toBe('earth');
+    expect(ownChunkOf('/src/core/earth/earthData.ts')).toBe('earth');
+    expect(ownChunkOf('C:\\repo\\src\\core\\earth\\earthData.ts')).toBe('earth');
+    expect(ownChunkOf('/explainers/a/src/scene/earth/globe.ts')).toBeUndefined();
+  });
+
   it('leaves every other module to the shared, scene and embed groups', () => {
     expect(ownChunkOf('/src/core/scene/shell.ts')).toBeUndefined();
     expect(ownChunkOf('/src/core/embed/runtime.ts')).toBeUndefined();

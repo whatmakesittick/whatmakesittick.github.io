@@ -1,4 +1,4 @@
-import type { EarthData } from '../../ids';
+import type { EarthData } from './earthData';
 
 export const earthData: EarthData = {
   coast:

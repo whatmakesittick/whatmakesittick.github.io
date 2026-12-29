@@ -16,6 +16,7 @@ export const THREE_CHUNK = 'three';
 export const SCENE_CHUNK = 'scene';
 export const FIGURE_MODULES = /[\\/]src[\\/]core[\\/]figure[\\/]/;
 export const RIG_MODULES = /[\\/]src[\\/]core[\\/]rig[\\/]/;
+export const EARTH_MODULES = /[\\/]src[\\/]core[\\/]earth[\\/]/;
 const PROJECT_ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 export function dependsOn(id: string, target: RegExp, graph: ModuleGraph): boolean {
@@ -96,10 +97,11 @@ export function sharedByPages(
   return false;
 }
 
-export type OwnChunk = 'figure' | 'rig';
+export type OwnChunk = 'figure' | 'rig' | 'earth';
 
 export function ownChunkOf(id: string): OwnChunk | undefined {
   if (FIGURE_MODULES.test(id)) return 'figure';
   if (RIG_MODULES.test(id)) return 'rig';
+  if (EARTH_MODULES.test(id)) return 'earth';
   return undefined;
 }
