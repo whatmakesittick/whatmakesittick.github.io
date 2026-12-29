@@ -185,7 +185,8 @@ function paintName(context: CanvasRenderingContext2D, plot: Plot, curve: ChartCu
   const above = curve.nameSide === 'above';
   const share = context.measureText(name).width / (plot.right - plot.left);
   const starts = above ? curve.end : CHART_END * (1 - share);
-  const y = yOf(plot, speedAt(curve, starts)) + (above ? -TEXT_GAP : TEXT_GAP);
+  const height = yOf(plot, speedAt(curve, starts));
+  const y = above ? Math.min(height, plot.top) - TEXT_GAP : height + TEXT_GAP;
   context.fillStyle = curve.color;
   context.textAlign = 'right';
   context.textBaseline = above ? 'bottom' : 'top';
