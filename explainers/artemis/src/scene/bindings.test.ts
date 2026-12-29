@@ -25,7 +25,7 @@ describe('the bindings', () => {
     const { scene, artemis, pushed } = targets();
     const unbind = await bindStore(store, scene);
     expect(artemis.build).toHaveBeenCalledOnce();
-    expect(pushed.at(-1)).toMatchObject({ playing: true, state: { view: 'pad', unit: 7 } });
+    expect(pushed.at(-1)).toMatchObject({ playing: true, state: { view: 'pad', unit: 8 } });
     store.getState().setPhase(26);
     const before = pushed.at(-1)?.state;
     store.getState().step(1);

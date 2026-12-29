@@ -4,7 +4,6 @@ import { createExplainerStore } from '@core/store';
 import type { EngineId, FramingId, LookId, PresetId, SealId, StagingId, ViewOptions } from '../ids';
 import {
   CYCLE,
-  OPENING_UNIT,
   PASS_RANGE,
   REAL_PASS,
   REST_UNITS,
@@ -52,7 +51,7 @@ const START_PRESET = 'cold' as const satisfies PresetId;
 export const TRIP: Span = { from: 54.5, to: CYCLE };
 const FITTING_SHOWN: Span = { from: 1, to: 8 };
 const ENGINES_SHOWN: Span = { from: 15.5, to: 43.5 };
-const BEHIND_THE_MOON: Span = { from: 67.6, to: 76 };
+const EARTH_STILL_UP: Span = { from: 67.6, to: REST_UNITS.moon };
 
 const FITTING_UNIT = 3;
 const ENGINES_UNIT = 36;
@@ -120,16 +119,12 @@ function framingChange(framing: FramingId, state: ArtemisStoreState): Change {
   if (framing === 'path') {
     return onTheWay && within(state.phase, TRIP) ? wanted : { ...wanted, phase: PATH_UNIT };
   }
-  if (onTheWay && within(state.phase, BEHIND_THE_MOON)) return wanted;
-  return { ...wanted, ...playFrom(BESIDE_UNIT, BESIDE_STILL, { ...state, framing }) };
+  const phase = onTheWay && within(state.phase, EARTH_STILL_UP) ? state.phase : BESIDE_UNIT;
+  return { ...wanted, ...playFrom(phase, BESIDE_STILL, { ...state, framing }) };
 }
 
 function openingState(): Change {
-  const still = prefersReducedMotion();
-  return {
-    phase: still ? REST_UNITS[START_PRESET] : OPENING_UNIT,
-    playing: !still,
-  };
+  return { phase: REST_UNITS[START_PRESET], playing: !prefersReducedMotion() };
 }
 
 export function createArtemisStore(

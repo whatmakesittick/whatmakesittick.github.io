@@ -7,7 +7,7 @@ import { viewOf } from './derived';
 
 describe('the presets', () => {
   it('start each chapter where its story starts, with the flight as it was', () => {
-    expect(PRESET_IDS.map((id) => PRESETS[id].startAt)).toEqual([7, 12, 30, 28, 60, 81.5]);
+    expect(PRESET_IDS.map((id) => PRESETS[id].startAt)).toEqual([8, 12, 30, 28, 60, 81.5]);
     expect(PRESET_IDS.map((id) => PRESETS[id].speed)).toEqual([1, 1, 0.5, 0.5, 1, 1]);
     PRESET_IDS.forEach((id) => {
       const { setup, startAt, highlight, labels } = PRESETS[id];

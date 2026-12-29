@@ -10,7 +10,7 @@ import type {
   StagingId,
   ViewOptions,
 } from '../ids';
-import { OPENING_UNIT, REAL_PASS } from '../model';
+import { REAL_PASS, REST_UNITS } from '../model';
 
 export type ChapterView = Omit<ViewOptions, 'labels'>;
 
@@ -51,7 +51,7 @@ export const PRESETS: Readonly<Record<PresetId, Preset>> = {
   cold: {
     camera: 'pad',
     speed: FULL_SPEED,
-    startAt: OPENING_UNIT,
+    startAt: REST_UNITS.cold,
     setup: AS_FLOWN,
     view: NOTHING_ADDED,
     labels: ['boosters', 'coreStage', 'upperStage', 'orion', 'escapeTower', 'launchTower'],

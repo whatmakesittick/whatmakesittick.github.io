@@ -105,7 +105,7 @@ describe('the store', () => {
     expect(createArtemisStore().getState()).toMatchObject({
       ...PRESETS.cold.setup,
       preset: 'cold',
-      phase: 7,
+      phase: 8,
       playing: true,
       pausedByPreset: false,
       speed: 1,
@@ -232,7 +232,7 @@ describe('the close views', () => {
   it('show the seals at a moment when the pipe is there', () => {
     const store = storeOn('cold');
     store.getState().setSeal('two');
-    expect(store.getState()).toMatchObject({ seal: 'two', detail: true, phase: 7, playing: false });
+    expect(store.getState()).toMatchObject({ seal: 'two', detail: true, phase: 8, playing: false });
     expect(viewOf(store.getState())).toBe('fitting');
     store.getState().setPhase(50);
     expect(viewOf(store.getState())).toBe('upper');
@@ -340,12 +340,15 @@ describe('another pass of the Moon', () => {
     expect(store.getState()).toMatchObject({ framing: 'beside', phase: 70, playing: true });
   });
 
-  it('stays where it is when Orion is behind the Moon anyway', () => {
+  it('shows the Earth sink behind the Moon beside Orion, also straight from the slider', () => {
     const store = storeOn('moon');
-    store.getState().setFraming('path');
-    store.getState().setPhase(73);
+    store.getState().setPass(REAL_PASS);
     store.getState().setFraming('beside');
-    expect(store.getState()).toMatchObject({ framing: 'beside', phase: 73 });
+    expect(store.getState()).toMatchObject({ framing: 'beside', phase: 70, playing: true });
+    store.getState().pause();
+    store.getState().setPhase(68);
+    store.getState().setFraming('beside');
+    expect(store.getState()).toMatchObject({ framing: 'beside', phase: 68, playing: true });
   });
 });
 
