@@ -77,11 +77,11 @@ void main() {
   vec4 patch_ = siteNoise(m, 23., unit);
   vec4 bubbles = siteNoise(m - uTime * .2 + lace.rg, 1.7, unit);
   float web = 1. - abs(lace.g - .5) * 2.6 - abs(bubbles.r - .5) * 1.6;
-  float foam = smoothstep(.45, .75, vCrest * .6 + (patch_.r - .5) * 1.1 + (lace.r - .5) * .6 - .05) * .5;
+  float foam = smoothstep(.55, .95, vCrest * .62 + (patch_.r - .5) * .9 + (lace.r - .5) * .9 + (bubbles.g - .5) * .7) * .32;
   float landed = step(.0001, uSplash);
-  float rim = landed * exp(-pow(max(r - 2.6, 0.) / (1.1 + uSplash * 5.), 2.)) * smoothstep(.3, .8, web + .55 * exp(-max(r - 2.6, 0.) * .55));
-  foam = clamp(foam + rim * (1.1 - .55 * uSplash), 0., 1.) * smoothstep(1.2, .05, unit);
-  colour = mix(colour, vec3(.85) * (uSunTone * .3183 * (.3 + .7 * max(dot(n, uSun), 0.)) + uSkyHigh * .8 + uSkyLow * .3), foam);
+  float rim = landed * exp(-pow(max(r - 2.6, 0.) / (1.1 + uSplash * 3.2), 2.)) * smoothstep(.38, .95, web + .5 * exp(-max(r - 2.6, 0.) * .8));
+  foam = clamp(foam + rim * (1.05 - .5 * uSplash), 0., 1.) * smoothstep(1.2, .05, unit);
+  colour = mix(colour, vec3(.72, .84, .94) * (uSunTone * .3183 * (.3 + .7 * max(dot(n, uSun), 0.)) + uSkyHigh * .8 + uSkyLow * .3), foam);
   gl_FragColor = vec4(colour, 1.);
   ${OUTPUT_GLSL}
   gl_FragColor.rgb = dithered(gl_FragColor.rgb);

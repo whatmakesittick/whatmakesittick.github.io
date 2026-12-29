@@ -15,7 +15,7 @@ import { buildPieces, placePieces } from './pieces';
 import { buildUpper } from './upper';
 import type { Steps } from '@core/scene/pacing';
 
-const CHARRING = { from: 30, to: 190 } as const;
+const CHARRING = { from: 0, to: 55 } as const;
 const OPENING_S = 0.35;
 
 export interface Rocket extends SceneUnit {

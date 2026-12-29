@@ -24,8 +24,21 @@ import { buildStars } from './parts/stars';
 import { buildTrail } from './parts/trail';
 import { buildSunlight } from './parts/sunlight';
 import { regionBox } from './pose';
+import { PAD_FOCUS } from '../model/scale';
 import type { MaterialLibrary } from '@core/scene/materials';
 import type { SceneGroup } from './parts/context';
+
+const STILL_TIME = 3.7;
+const LAP_S = 600;
+const WAVES_KM = 1.5;
+const FIRE_KINDS = ['boosters', 'upper', 'orion', 'heat'] as const;
+
+function isAlive({ fire, view, map, place, pose, chutes }: AssemblyState): boolean {
+  if (map !== null || view === 'fitting') return true;
+  if (FIRE_KINDS.some((kind) => fire[kind] > 0) || Math.max(...fire.engines) > 0) return true;
+  const atSea = pose.focus !== PAD_FOCUS && place.heightKm < WAVES_KM;
+  return atSea || chutes.drogues + chutes.mains > 0;
+}
 
 export function* composeArtemis(
   { materials, textures, software, stillness, earth, moon }: AssemblyResources,
@@ -99,6 +112,9 @@ export function* composeArtemis(
     flames,
     labels,
   ];
+  const lively = !stillness && !software;
+  const { uTime } = air.uniforms;
+  uTime.value = STILL_TIME;
   let state = first;
   let waiting = true;
   void maps.moonArrives.then(() => {
@@ -119,7 +135,9 @@ export function* composeArtemis(
       units.forEach((unit) => {
         if (unit.update?.(deltaSeconds)) moving = true;
       });
-      return moving;
+      if (!lively || !isAlive(state)) return moving;
+      uTime.value = (uTime.value + deltaSeconds) % LAP_S;
+      return true;
     },
     labelAnchors: () => context.anchors,
     region: (id) => regionBox(id, state.pose),

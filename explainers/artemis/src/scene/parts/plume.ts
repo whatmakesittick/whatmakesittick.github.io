@@ -14,7 +14,6 @@ const LENGTH = { engines: 34, boosters: 105, wide: 60 } as const;
 const LIGHT = { along: -14, power: 6000, core: 0.05, reach: 260 } as const;
 const GLOW = { along: -20, boosters: 5.5, engines: 0.9 } as const;
 const LIGHT_TONE = '#ffa04d';
-const STILL_TIME = 3.7;
 
 export interface Glow {
   readonly at: { value: Vector3 };
@@ -54,7 +53,6 @@ export function buildPlume(context: PartContext, axis: Group): Plume {
   const light = new PointLight(LIGHT_TONE, 0, LIGHT.reach, 1.6);
   const at = vector();
   const power = level(0);
-  context.air.uniforms.uTime.value = STILL_TIME;
   return {
     light,
     glow: { at, power },

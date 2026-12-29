@@ -420,8 +420,8 @@ export function buildCabin(context: PartContext, { holder, cover, burn }: CabinP
       ).translate(0, -cover.pivot, 0),
       '#aeb8be',
     ),
-    { ...FINISHES.parts, metalness: 0.45, roughness: 0.4 },
-    PAINT,
+    { ...FINISHES.parts, metalness: 0.2, roughness: 0.6 },
+    burntLook(PAINT, burn, CABIN.span[0] - cover.pivot),
   );
   cover.group.add(lid);
   context.anchors.set('cabin', anchorAt(group, -0.9, 85, 1.5));

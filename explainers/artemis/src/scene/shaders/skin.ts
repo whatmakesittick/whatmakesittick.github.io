@@ -165,7 +165,7 @@ export interface Burn {
 export function burntLook(base: SkinLook, burn: Burn, bottom: number): SkinLook {
   const low = bottom.toFixed(2);
   return {
-    key: `burnt-${base.key}`,
+    key: `burnt-${base.key}-${low}`,
     rough: base.rough,
     uniforms: { ...burn },
     head: `uniform float uChar;\nuniform float uEmber;\nuniform float uTime;`,
@@ -176,9 +176,9 @@ export function burntLook(base: SkinLook, burn: Burn, bottom: number): SkinLook 
       float around = atan(vPlace.z, vPlace.x);
       vec4 runs = texture(uNoise, vec3(cos(around) * .9, up * .09, sin(around) * .9));
       vec4 spots = texture(uNoise, vPlace * .55);
-      float soot = smoothstep(3.3, -.2, up + (runs.r - .5) * 5. + (spots.g - .5) * 1.4);
-      vec3 toasted = mix(vec3(.30, .19, .11), vec3(.055, .045, .04), smoothstep(.35, .85, soot));
-      diffuseColor.rgb = mix(diffuseColor.rgb, toasted * (.7 + .6 * spots.r), uChar * clamp(soot * 1.25, 0., .95));
+      float soot = max(smoothstep(3.6, -.2, up + (runs.r - .5) * 5. + (spots.g - .5) * 1.4), .42 + .5 * smoothstep(2.7, 3.1, up) + .3 * (spots.r - .5));
+      vec3 toasted = mix(vec3(.25, .155, .09), vec3(.045, .036, .032), smoothstep(.35, .85, soot));
+      diffuseColor.rgb = mix(diffuseColor.rgb, toasted * (.7 + .6 * spots.r), uChar * clamp(soot * 1.35, 0., .96));
     }
     `,
     glow: /* glsl */ `
@@ -188,7 +188,7 @@ export function burntLook(base: SkinLook, burn: Burn, bottom: number): SkinLook 
       float graze = pow(1. - abs(dot(normal, normalize(vViewPosition))), 1.6);
       float licks = texture(uNoise, vec3(vPlace.x * .5, up * .16 - uTime * 1.7, vPlace.z * .5)).r;
       float wash = exp(-up * .95) * (.25 + 1.5 * graze) * (.35 + 1.3 * smoothstep(.35, .7, licks));
-      totalEmissiveRadiance += (vec3(1., .40, .11) * hot * hot * 3.4 + vec3(1., .33, .07) * wash * .55) * uEmber;
+      totalEmissiveRadiance += (vec3(1., .40, .11) * hot * hot * 3.4 + vec3(1., .36, .06) * wash * .5) * uEmber;
     }
     `,
   };
