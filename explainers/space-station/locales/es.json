@@ -179,6 +179,8 @@
       "swap2010Value": "3 caminatas, 22 h 49 min",
       "swap2013": "El cambio de bomba de 2013",
       "swap2013Value": "2 caminatas, 12 h 58 min",
+      "swap2026": "El cambio de bomba de 2026",
+      "swap2026Value": "3 caminatas, 18 h 56 min",
       "scale": "Esta reparación combina varias que ocurrieron de verdad. El circuito y su lado de la viga son los de diciembre de 2026. Los días son los de 2013, cuando la primera caminata espacial llegó diez días después de la avería y la segunda, tres días más tarde. Los dos cambios anteriores se hicieron en el circuito A, y en 2013 la bomba en sí estaba bien: se había atascado una válvula del módulo. Dónde están exactamente los módulos y dónde esperan, en qué orden van los pasos, quién hace cada cosa y cuánto tarda lo hemos decidido nosotros. Las dos personas que ves trabajar fuera no representan a nadie en concreto."
     }
   },
@@ -265,7 +267,7 @@
   },
   "news": {
     "title": "Diciembre de 2026",
-    "text": "El 21 de diciembre de 2026 se apagó el circuito B de la estación real, y su bomba no volvió a arrancar. El día 24, dos astronautas salieron a cambiar el módulo de bombeo, pero una abrazadera atascada en uno de los conductos de amoniaco les complicó el trabajo. El 27 de diciembre lograron soltarla, retiraron el módulo viejo y colocaron el de repuesto. En una prueba breve, la bomba nueva giró sin problemas. Aun así, el circuito B sigue parado, porque falta conectar los cuatro conductos de amoniaco. Eso se hará en una tercera caminata espacial, como pronto el 29 de diciembre. La tripulación está a salvo y, mientras tanto, el circuito A trabaja solo.",
-    "updated": "Escrito el 27 de diciembre de 2026, después de la segunda caminata espacial."
+    "text": "El 21 de diciembre de 2026 se apagó el circuito B de la estación real, y su bomba no volvió a arrancar. Para cambiarla, dos astronautas tuvieron que salir tres veces. El día 24 los frenó una abrazadera atascada en uno de los conductos de amoniaco. El 27 lograron soltarla, retiraron el módulo de bombeo viejo y colocaron el de repuesto. El 29 conectaron los cuatro conductos de amoniaco, y la bomba nueva se puso en marcha. Ocho días después de la avería, el circuito B vuelve a funcionar con normalidad.",
+    "updated": "Escrito el 29 de diciembre de 2026, después de la tercera caminata espacial."
   }
 }

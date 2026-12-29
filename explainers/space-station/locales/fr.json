@@ -179,6 +179,8 @@
       "swap2010Value": "3 sorties, 22 h 49 min",
       "swap2013": "Le changement de pompe de 2013",
       "swap2013Value": "2 sorties, 12 h 58 min",
+      "swap2026": "Le changement de pompe de 2026",
+      "swap2026Value": "3 sorties, 18 h 56 min",
       "scale": "Cette réparation en assemble plusieurs, bien réelles. La boucle et son côté de la poutre sont ceux de décembre 2026. Le calendrier est celui de 2013 : une première sortie dix jours après la panne, une deuxième trois jours plus tard. Les deux changements précédents concernaient la boucle A, et en 2013 la pompe elle-même n’avait rien : une vanne du module s’était bloquée. La place exacte des modules, l’endroit où ils attendent, l’ordre des étapes, le rôle de chacun et la durée du travail : tout cela, c’est nous qui l’avons choisi. Nos astronautes ne représentent personne en particulier."
     }
   },
@@ -265,7 +267,7 @@
   },
   "news": {
     "title": "Décembre 2026",
-    "text": "Le 21 décembre 2026, la boucle B de la vraie station s’est arrêtée, et sa pompe n’a pas voulu redémarrer. Le 24 décembre, deux astronautes sont sortis changer le module de pompe, mais une attache coincée sur une conduite d’ammoniac les a bloqués. Le 27 décembre, ils ont réussi à la retirer. Ils ont ensuite démonté l’ancien module et installé celui de rechange. Lors d’un court essai, la nouvelle pompe a bien tourné. La boucle B reste pourtant à l’arrêt : il faut encore raccorder les quatre conduites d’ammoniac. Ce sera le travail d’une troisième sortie, le 29 décembre au plus tôt. L’équipage est en sécurité et, en attendant, la boucle A travaille seule.",
-    "updated": "Écrit le 27 décembre 2026, après la deuxième sortie."
+    "text": "Le 21 décembre 2026, la boucle B de la vraie station s’est arrêtée, et sa pompe n’a pas voulu redémarrer. Pour la changer, deux astronautes ont dû sortir trois fois. Le 24 décembre, une attache coincée sur une conduite d’ammoniac les a bloqués. Le 27 décembre, ils ont réussi à la retirer, puis ils ont remplacé l’ancien module de pompe par celui de rechange. Le 29 décembre, ils ont raccordé les quatre conduites d’ammoniac, et la nouvelle pompe a démarré. Huit jours après la panne, la boucle B fonctionne de nouveau normalement.",
+    "updated": "Écrit le 29 décembre 2026, après la troisième sortie."
   }
 }
