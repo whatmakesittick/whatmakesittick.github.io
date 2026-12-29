@@ -1,0 +1,185 @@
+import {
+  BufferAttribute,
+  BufferGeometry,
+  CanvasTexture,
+  LinearFilter,
+  LinearMipmapLinearFilter,
+  Matrix3,
+  Matrix4,
+  Mesh,
+  NoColorSpace,
+  RepeatWrapping,
+  SRGBColorSpace,
+  Texture,
+  Vector3,
+} from 'three';
+import { readCities, readCoast } from '@core/earth/earthData';
+import type { EarthData } from '@core/earth/earthData';
+import { MASK_PLANS, biomeMap, landMask } from '@core/earth/landMasks';
+import { UNDIMMED_GROUP } from '@core/scene/materials';
+import type { Steps } from '@core/scene/pacing';
+import type { SkyReading } from '../../ids';
+import { cross } from '../../model/vectors';
+import { LAYERS } from '../constants';
+import type { MoonData } from '../geometry/moonData';
+import { readMoon } from '../geometry/moonData';
+import { noiseVolume } from '../geometry/noiseVolume';
+import { DOME_FRAGMENT, DOME_VERTEX } from '../shaders/domeShader';
+import { LAUNCH_SHORES, LAUNCH_WINDOW } from '../shaders/earth';
+import { level, shaded, unpicked, vector } from './context';
+import type { PartContext, SceneUnit, Uniforms } from './context';
+
+const COVERING_TRIANGLE = new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]);
+const AXES = 3;
+const STEPS_OF_AIR = { full: 14, software: 8 } as const;
+const CITY_MAP = { width: 2048, height: 1024, small: 1.1, large: 4.2 } as const;
+
+function* cityMap(data: string): Steps<Texture> {
+  const canvas = document.createElement('canvas');
+  canvas.width = CITY_MAP.width;
+  canvas.height = CITY_MAP.height;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  if (context) {
+    context.fillStyle = '#000';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.globalCompositeOperation = 'lighter';
+    const cities = readCities(data);
+    for (const [index, { at, size }] of cities.entries()) {
+      const x = ((at[0] + 180) / 360) * canvas.width;
+      const y = ((90 - at[1]) / 180) * canvas.height;
+      const radius = CITY_MAP.small + size * CITY_MAP.large;
+      const glow = context.createRadialGradient(x, y, 0, x, y, radius);
+      glow.addColorStop(0, `rgba(255,255,255,${0.35 + 0.65 * size})`);
+      glow.addColorStop(1, 'rgba(255,255,255,0)');
+      context.fillStyle = glow;
+      context.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
+      if (index % 400 === 0) yield;
+    }
+  }
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = NoColorSpace;
+  texture.wrapS = RepeatWrapping;
+  return texture;
+}
+
+export interface SkyMaps {
+  readonly uniforms: Uniforms;
+  readonly moonArrives: Promise<void>;
+}
+
+function pictureOf(image: ImageBitmap, isColour: boolean): Texture {
+  const texture = new Texture(image);
+  texture.colorSpace = isColour ? SRGBColorSpace : NoColorSpace;
+  texture.wrapS = RepeatWrapping;
+  texture.magFilter = LinearFilter;
+  texture.minFilter = LinearMipmapLinearFilter;
+  texture.flipY = false;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+export function* skyMaps(
+  { tracker, software, air }: PartContext,
+  earth: EarthData,
+  moon: MoonData,
+): Steps<SkyMaps> {
+  air.uniforms.uNoise.value = tracker.track(yield* noiseVolume(software));
+  yield;
+  const rings = readCoast(earth.coast);
+  yield;
+  const world = tracker.track(yield* landMask(rings, MASK_PLANS.world, software));
+  yield;
+  const launch = { window: LAUNCH_WINDOW, shoreWidths: LAUNCH_SHORES };
+  const launchMap = tracker.track(yield* landMask(rings, launch, software));
+  yield;
+  const biomes = tracker.track(biomeMap());
+  yield;
+  const cities = tracker.track(yield* cityMap(earth.cities));
+  const uMoonColour = { value: tracker.track(new Texture()) as Texture };
+  const uMoonRelief = { value: tracker.track(new Texture()) as Texture };
+  const uMoonReady = level(0);
+  const moonArrives = readMoon(moon).then(
+    ({ color, relief }) => {
+      uMoonColour.value = tracker.track(pictureOf(color, true));
+      uMoonRelief.value = tracker.track(pictureOf(relief, false));
+      uMoonReady.value = 1;
+    },
+    () => undefined,
+  );
+  return {
+    moonArrives,
+    uniforms: {
+      uWorld: { value: world },
+      uLaunchMap: { value: launchMap },
+      uBiomes: { value: biomes },
+      uCities: { value: cities },
+      uMoonColour,
+      uMoonRelief,
+      uMoonReady,
+      uReliefKm: level(moon.highestKm - moon.lowestKm),
+    },
+  };
+}
+
+export function globeTurn(matrix: Matrix3, { earthPole, earthPrime }: SkyReading): Matrix3 {
+  const east = cross(earthPole, earthPrime);
+  return matrix.set(...earthPrime, ...east, ...earthPole);
+}
+
+export interface Dome extends SceneUnit {
+  readonly mesh: Mesh;
+}
+
+export function buildDome(context: PartContext, maps: SkyMaps): Dome {
+  const { air, tracker, software } = context;
+  const uToGlobe = { value: new Matrix3() };
+  const uMoon = vector();
+  const uMoonFace = vector();
+  const uMoonNorth = vector();
+  const uMoonKm = level(1);
+  const uUnproject = { value: new Matrix4() };
+  const uCameraWorld = { value: new Matrix4() };
+  const material = shaded(
+    context,
+    UNDIMMED_GROUP,
+    {
+      ...maps.uniforms,
+      uToGlobe,
+      uMoon,
+      uMoonFace,
+      uMoonNorth,
+      uMoonKm,
+      uUnproject,
+      uCameraWorld,
+      uGlare: air.glare,
+    },
+    {
+      vertexShader: DOME_VERTEX,
+      fragmentShader: DOME_FRAGMENT,
+      depthWrite: false,
+      defines: { AIR_STEPS: software ? STEPS_OF_AIR.software : STEPS_OF_AIR.full },
+    },
+  );
+  const geometry = tracker.track(new BufferGeometry());
+  geometry.setAttribute('position', new BufferAttribute(COVERING_TRIANGLE, AXES));
+  const mesh = unpicked(new Mesh(geometry, material));
+  mesh.name = 'dome';
+  mesh.renderOrder = LAYERS.dome;
+  mesh.onBeforeRender = (renderer, scene, camera) => {
+    air.measure(renderer, scene, camera);
+    uUnproject.value.copy(camera.projectionMatrixInverse);
+    uCameraWorld.value.copy(camera.matrixWorld);
+  };
+  const face = new Vector3();
+  return {
+    mesh,
+    setState({ sky, map }) {
+      mesh.visible = map === null;
+      globeTurn(uToGlobe.value, sky);
+      uMoon.value.set(...sky.moon);
+      uMoonFace.value.copy(face.set(...sky.moonFace));
+      uMoonNorth.value.set(...sky.north);
+      uMoonKm.value = sky.moonKm;
+    },
+  };
+}
