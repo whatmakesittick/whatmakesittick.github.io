@@ -271,7 +271,9 @@ void main() {
   }
   if (moonFirst) colour = mix(colour, moon, moonHere);
   float off = acos(clamp(ahead, -1., 1.));
-  colour += uGlare * (.9 * exp(-off * 42.) + .16 * exp(-off * 11.) + .035 * exp(-off * 3.2));
+  float airless = smoothstep(40., 160., h);
+  vec3 blaze = vec3(.9 * exp(-off * 42.)) + vec3(1., .86, .68) * .35 * airless * exp(-off * 24.);
+  colour += uGlare * (blaze + (1. - airless * .8) * .16 * exp(-off * 11.) + (1. - airless) * .035 * exp(-off * 3.2));
   gl_FragColor = vec4(colour, 1.);
   ${OUTPUT_GLSL}
   gl_FragColor.rgb = dithered(gl_FragColor.rgb);
