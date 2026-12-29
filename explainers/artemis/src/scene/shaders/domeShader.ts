@@ -151,6 +151,7 @@ void main() {
       vec4 tiny = noiseLod(g * 460., lodOf(km, 460.));
       vec3 biome = textureLod(uBiomes, at, max(log2(km * .0128), 0.)).rgb;
       vec3 soil = biome * (.5 + .5 * broad.r + .45 * (fine.g - .5) + .35 * (tiny.r - .5));
+      vec3 calm = biome * (.62 + .5 * broad.r + .12 * (fine.g - .5));
       vec3 seaBody = SEA_DEEP * (.75 + .5 * broad.g) + SEA_SHALLOW * shallow * .55;
       vec3 bent = normalize(n + (uUp * 0. + (tiny.rgb - .5)) * .06 * smoothstep(6., .5, km));
       vec3 surface = mix(seaLit(seaBody, bent, d, sunIn, fill, .78, .8 + .5 * fine.r), soil * (sunIn * max(mus, 0.) + fill) * .3183, land);
@@ -160,7 +161,7 @@ void main() {
         float streets = mix(smoothstep(.38, .72, tiny.r * .6 + fine.g * .4) * 2.4, 1., smoothstep(3., 14., km));
         surface += CITY * lamps * lamps * dark * streets * 2.2;
         float moonUp = max(dot(n, uMoon), 0.) * uMoonShine;
-        surface += dark * (vec3(.003, .006, .013) + MOONLIGHT * moonUp * mix(vec3(.028, .035, .045), .01 + mix(vec3(dot(soil, vec3(.33))), soil, .45) * .36, land));
+        surface += dark * (vec3(.003, .006, .013) + MOONLIGHT * moonUp * mix(vec3(.028, .035, .045), .012 + mix(vec3(dot(calm, vec3(.33))), calm, .45) * .36, land));
         surface += MOONLIGHT * uMoonShine * dark * (1. - land) * pow(max(dot(reflect(d, n), uMoon), 0.), 22.) * .3;
       }
       if (uOpenSea > 0. && ground.x < 160.) {
@@ -202,6 +203,7 @@ void main() {
         Weather sky = weatherAt(g, km);
         vec3 toSun = uToGlobe * normalize(uSun - n * mus + 1e-4);
         float reach = clamp(km * 1.6, .35, 45.) / R_KM;
+        sky.cover += .09 * smoothstep(14., 40., h) * (1. - smoothstep(400., 3000., h));
         float thick = cloudThick(sky, g, vec3(0.), km);
         float beyond = cloudThick(sky, g, toSun * reach, km);
         float cover = smoothstep(.06, .5, thick) * mix(.55, 1., smoothstep(400., 3000., h)) ;
@@ -213,6 +215,9 @@ void main() {
         deckLight = CLOUD_LIT * .3183 * (warm * graze * (.72 + relief * (.5 + low * .8)) * shadeSide * 1.15 + skyFill(mus) * uSunLight * 1.9);
         float moonOver = max(dot(n, uMoon), 0.) * uMoonShine;
         float darkness = smoothstep(.05, -.12, mus);
+        float bright = smoothstep(14., 34., h) * smoothstep(.02, .16, sunUp);
+        deckLight = mix(deckLight, dot(deckLight, vec3(.34)) * vec3(1.04, 1.06, 1.1) * 1.1, bright * .85);
+        deckLight *= 1. + uEvening * vec3(1.3, .85, .55) * (h < ${f(CLOUD_KM)} ? .45 : 1.);
         deckLight += (vec3(.006, .010, .020) + MOONLIGHT * moonOver * .26 * (.8 + relief)) * darkness;
         deck = cover * .93;
         if (lands) colour *= 1. - .38 * smoothstep(.05, .5, beyond) * smoothstep(0., .3, mus);
@@ -220,6 +225,14 @@ void main() {
     }
     AirLight air = airAlong(hh, mm, su, ahead, start, to);
     air.glow *= mix(vec3(1.), uGoldSky, exp(-max(mu, 0.) * 5.)) * mix(1., mix(.82, .5, smoothstep(.02, .32, -mu - .0) * float(lands)), smoothstep(12., 80., h));
+    float azure = smoothstep(14., 34., h) * smoothstep(.02, .16, sunUp) * (1. - smoothstep(600., 6000., h));
+    if (azure > 0.) {
+      float level_ = dot(air.glow, vec3(.3, .42, .28));
+      float close = lands ? smoothstep(.06, .4, -mu) : 0.;
+      vec3 clean = level_ * mix(vec3(.42, .90, 1.75), vec3(.26, .74, 1.5), close) * mix(1., .55, close);
+      air.glow = mix(air.glow, clean, azure * .88);
+    }
+    if (!lands) air.glow = mix(air.glow, eveningSky(max(mu, 0.), .5 + .5 * dot(d, uGlowWay)), uEvening * .85);
     if (deck > .004 && !lands) {
       AirLight near = airAlong(hh, mm, su, ahead, start, deckFar);
       colour = mix(colour * air.through + air.glow, deckLight * near.through + near.glow, deck);
@@ -229,9 +242,9 @@ void main() {
   }
   if (h < 30.) {
     float rise = mu + sqrt(2. * h / R_KM);
-    float thin = rise < 0. ? mix(46., 24., smoothstep(.1, 4., h)) : 38.;
+    float thin = rise < 0. ? mix(mix(46., 105., uEvening), 24., smoothstep(.1, 4., h)) : 38.;
     float veil = exp(-abs(rise) * thin) * (1. - smoothstep(6., 30., h));
-    colour = mix(colour, hazeAt(d), veil * .94);
+    colour = mix(colour, hazeAt(d), veil * mix(.94, .8, uEvening));
   }
   float tangent = r * across - R_KM;
   if (!lands && h > 60.) {

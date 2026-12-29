@@ -1,12 +1,16 @@
+import { EVENING_GLSL } from './evening';
+
 export const SEA_GLSL = /* glsl */ `
+${EVENING_GLSL}
 vec3 hazeAt(vec3 d) {
   float sunny = .5 + .5 * dot(d, uGlowWay);
-  return mix(uSkyLow, uSkyGlow, sunny * sunny);
+  return mix(mix(uSkyLow, uSkyGlow, sunny * sunny), eveningSky(0., sunny) * .9, uEvening * .85);
 }
 
 vec3 skyMirror(vec3 d, vec3 up) {
   float rise = max(dot(d, up), 0.);
-  return mix(hazeAt(d), uSkyHigh, 1. - exp(-rise * 3.2));
+  vec3 sky = mix(hazeAt(d), uSkyHigh, 1. - exp(-rise * 3.2));
+  return mix(sky, eveningSky(rise, .5 + .5 * dot(d, uGlowWay)), uEvening * .85);
 }
 
 vec2 waveOf(vec2 m, float size, float turn, float unit) {
@@ -26,7 +30,7 @@ vec3 seaLit(vec3 body, vec3 n, vec3 d, vec3 sunIn, vec3 fill, float rough, float
   vec3 mirror = reflect(d, n);
   float facing = max(dot(-d, n), .02);
   float fresnel = .02 + .98 * pow(1. - facing, 5.) * (1. - rough * .55);
-  vec3 bright = skyMirror(mirror, uUp) * fresnel;
+  vec3 bright = skyMirror(normalize(mirror + uUp * rough * .5), uUp) * fresnel;
   float shine = max(dot(mirror, uSun), 0.);
   float wide = mix(420., 46., rough);
   float glint = (pow(shine, wide) * (wide + 2.) * .006 + pow(shine, wide * .18) * .05) * spark;

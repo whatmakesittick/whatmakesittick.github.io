@@ -27,7 +27,8 @@ export class Skins {
     const known = this.made.get(key);
     if (known) return known;
     const material = materials.get(part, { ...finish });
-    const { uUp, uSkyLow, uSkyHigh, uSkyGlow, uGroundTone, uGlowWay, uNoise } = air.uniforms;
+    const { uUp, uSkyLow, uSkyHigh, uSkyGlow, uGroundTone, uGlowWay, uNoise, uShade, uRim, uSun } =
+      air.uniforms;
     const uniforms = {
       uUp,
       uSkyLow,
@@ -36,6 +37,9 @@ export class Skins {
       uGroundTone,
       uGlowWay,
       uNoise,
+      uShade,
+      uRim,
+      uSun,
       uFade: this.fade,
       uFill: level(FILL),
     };

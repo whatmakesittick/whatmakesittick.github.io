@@ -270,9 +270,9 @@ function paintTiles(sheet: Sheet): void {
     }
   }
   const window = (x: number, y: number, wide: number, high: number) => {
-    context.fillStyle = '#d7d9da';
+    context.fillStyle = '#727a80';
     context.beginPath();
-    context.roundRect(x - wide / 2 - 0.09, y - high / 2 - 0.09, wide + 0.18, high + 0.18, 0.2);
+    context.roundRect(x - wide / 2 - 0.05, y - high / 2 - 0.05, wide + 0.1, high + 0.1, 0.17);
     context.fill();
     context.fillStyle = '#10151c';
     context.beginPath();

@@ -68,8 +68,8 @@ void main() {
   vec2 m = vWorld.xz;
   float r = length(m);
   float unit = far * uPixel / sqrt(max(-d.y, .02));
-  vec2 chop = waveOf(m, 7.3, .3, unit) * .55 + waveOf(m, 19., 1.9, unit) * .5 + waveOf(m, 2.9, 2.6, unit) * .45;
-  vec3 broad = swellAt(m, unit) * .6;
+  vec2 chop = waveOf(m, 7.3, .3, unit) * .55 + waveOf(m, 19., 1.9, unit) * .34 + waveOf(m, 1.13, 1.2, unit) * .4 + waveOf(m, 2.9, 2.6, unit) * .45;
+  vec3 broad = swellAt(m, unit) * .34;
   vec3 n = normalize(vec3(broad.xz + chop - vSlope * .8, 1.).xzy);
   vec3 fill = (uSkyHigh + uSkyLow) * 1.4;
   vec3 colour = openSea(m, n, d, uSunTone, fill, unit);

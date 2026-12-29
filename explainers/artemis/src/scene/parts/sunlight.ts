@@ -7,7 +7,7 @@ import type { Air } from './air';
 const MAP_SIZE = 2048;
 const DISTANCE = 300;
 const REACH = { pad: 78, climb: 62, space: 13, chutes: 60 } as const;
-const MOON = { tone: '#9dbcff', power: 0.75, outshone: 0.02 } as const;
+const MOON = { tone: '#9dbcff', power: 1.9, outshone: 0.02 } as const;
 const BIAS = { normal: 0.6, depth: -0.0004 } as const;
 
 function reachAt({ unit, run, view }: AssemblyState): number {

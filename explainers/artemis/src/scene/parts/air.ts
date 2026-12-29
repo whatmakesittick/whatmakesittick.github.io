@@ -15,9 +15,13 @@ const GLARE = 0.55;
 const OPEN_SEA_KM = { full: 12, gone: 30 } as const;
 const MOONLIT = 0.95;
 const LEAST_FILL = [0.055, 0.066, 0.092] as const;
-const NIGHT_FILL = [0.075, 0.115, 0.2] as const;
-const GOLD = { sun: [1.55, 1.12, 0.66], sky: [1.5, 0.96, 0.86] } as const;
-const GOLD_SPAN = { risen: 0.1, high: 0.62, low: 3, top: 26 } as const;
+const DEEP_FILL = [0.11, 0.115, 0.13] as const;
+const DEEP_KM = { from: 20_000, to: 90_000 } as const;
+const HOMEWARD_GOLD = 0.8;
+const RIM = { dusk: [0.95, 0.62, 0.42], day: 0.16 } as const;
+const NIGHT_FILL = [0.11, 0.16, 0.27] as const;
+const GOLD = { sun: [2.5, 1.62, 0.8], sky: [1.12, 1, 0.94], shade: [0.62, 0.84, 1.22] } as const;
+const GOLD_SPAN = { risen: 0.1, high: 0.85, low: 2, top: 15 } as const;
 const STARS_DIMMED = { from: 0.004, to: 0.05 } as const;
 
 function goldenAt(heightKm: number, sunUp: number): number {
@@ -61,6 +65,9 @@ export class Air {
     uRocketUp: { value: 0 },
     uGoldSun: { value: new Vector3(1, 1, 1) },
     uGoldSky: { value: new Vector3(1, 1, 1) },
+    uRim: { value: new Color() },
+    uShade: { value: new Vector3(1, 1, 1) },
+    uEvening: { value: 0 },
     uStars: { value: 0 },
     uOpenSea: { value: 0 },
     uMoonShine: { value: 0 },
@@ -88,11 +95,17 @@ export class Air {
     uniforms.uUp.value.set(...up);
     uniforms.uHeightKm.value = heightKm;
     this.sunSeen = 1 - this.shadowOf(sky);
-    const golden = goldenAt(heightKm, mu);
+    const home = pose.focus !== PAD_FOCUS && place.heightKm < OPEN_SEA_KM.gone;
+    const { low, top } = GOLD_SPAN;
+    const golden = home
+      ? HOMEWARD_GOLD * (1 - smoothstep(heightKm, low, top))
+      : goldenAt(heightKm, mu);
     const goldSun = gilded(golden, GOLD.sun);
     const goldSky = gilded(golden, GOLD.sky);
     uniforms.uGoldSun.value.set(...goldSun);
     uniforms.uGoldSky.value.set(...goldSky);
+    uniforms.uShade.value.set(...gilded(golden, GOLD.shade));
+    uniforms.uEvening.value = golden;
     const lit = this.sunSeen * SUN_LIGHT;
     const through = times(scaled(sunThrough(heightKm, mu), lit), goldSun);
     const brightness = Math.max(...around.high) * SUN_LIGHT;
@@ -110,11 +123,24 @@ export class Air {
       );
     tone(uniforms.uSkyLow.value, times(around.low, goldSky));
     tone(uniforms.uSkyHigh.value, around.high);
+    const deep = smoothstep(place.heightKm, DEEP_KM.from, DEEP_KM.to);
+    const { r, g, b } = uniforms.uSkyHigh.value;
+    uniforms.uSkyHigh.value.setRGB(
+      r + deep * DEEP_FILL[0],
+      g + deep * DEEP_FILL[1],
+      b + deep * DEEP_FILL[2],
+    );
+    const space = smoothstep(place.heightKm, 60, 200);
+    const day = RIM.day * space * this.sunSeen;
+    uniforms.uRim.value.setRGB(
+      day * through[0] + space * dusk * RIM.dusk[0],
+      day * through[1] + space * dusk * RIM.dusk[1],
+      day * through[2] + space * dusk * RIM.dusk[2],
+    );
     tone(uniforms.uSkyGlow.value, times(around.glowing, goldSky));
     tone(uniforms.uGroundTone.value, around.below);
     uniforms.uGlowWay.value.set(...around.glowWay);
     uniforms.uPadAt.value.set(pad.groundX, 0);
-    const home = !(pose.focus === PAD_FOCUS);
     uniforms.uOpenSea.value = home
       ? 1 - smoothstep(place.heightKm, OPEN_SEA_KM.full, OPEN_SEA_KM.gone)
       : 0;

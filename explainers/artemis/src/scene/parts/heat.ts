@@ -43,6 +43,7 @@ export function buildHeat(context: PartContext): Heat {
   group.name = 'heat';
   const uHeat = level(0);
   const uNoseWay = vector();
+  const uAcross = vector();
   const { ahead, behind, wide } = HEAT;
   const box = new BoxGeometry(ahead + behind, wide * 2, wide * 2);
   box.translate((ahead - behind) / 2, 0, 0);
@@ -52,7 +53,7 @@ export function buildHeat(context: PartContext): Heat {
       shaded(
         context,
         UNDIMMED_GROUP,
-        { uHeat, uNoseWay },
+        { uHeat, uNoseWay, uAcross },
         {
           vertexShader: HEAT_VERTEX,
           fragmentShader: HEAT_FRAGMENT,
@@ -86,6 +87,14 @@ export function buildHeat(context: PartContext): Heat {
   );
   sparks.renderOrder = LAYERS.glow;
   group.add(glow, sparks);
+  glow.onBeforeRender = (_renderer, _scene, camera) => {
+    uAcross.value
+      .copy(camera.position)
+      .sub(group.position)
+      .cross(way)
+      .normalize()
+      .applyQuaternion(turnBack);
+  };
   const way = new Vector3();
   const turnBack = group.quaternion.clone();
   return {

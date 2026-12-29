@@ -28,20 +28,20 @@ const VALUES = 4;
 const AXES = 3;
 
 type Hang = readonly [turn: number, tilt: number, length: number, radius: number];
-type Fall = readonly [turn: number, tilt: number, spare: number, drogue: 0 | 1];
+type Fall = readonly [turn: number, tilt: number, late: number, drogue: 0 | 1];
 
 const HANGS: readonly (readonly [Hang, Fall])[] = [
   [
     [-1.42, 0.31, MAIN_HANG, MAIN_RADIUS],
-    [-2.25, 1.55, 0, 0],
+    [-2.2, 1.56, 0, 0],
   ],
   [
     [1.5, 0.3, MAIN_HANG, MAIN_RADIUS],
-    [2.35, 1.55, 0, 0],
+    [2.5, 1.5, 0.12, 0],
   ],
   [
     [0.05, 0.24, MAIN_HANG, MAIN_RADIUS],
-    [3.1, 1.55, 0, 0],
+    [3.02, 1.44, 0.2, 0],
   ],
   [
     [-1.3, 0.16, CHUTES.droguesAboveCabin, DROGUE_RADIUS],

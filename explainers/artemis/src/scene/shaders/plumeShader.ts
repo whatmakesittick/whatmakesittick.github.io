@@ -36,7 +36,7 @@ varying vec3 vEye;
 ${AROUND_GLSL}
 const vec3 HOT = ${toneOf(FIRE.core)};
 const vec3 MIDDLE = ${toneOf(FIRE.middle)};
-const vec3 EDGE = ${toneOf(FIRE.edge)};
+const vec3 EDGE = mix(${toneOf(FIRE.edge)}, ${toneOf(FIRE.middle)}, .42);
 const vec3 HYDROGEN = ${toneOf(FIRE.hydrogen)};
 const vec3 DIAMOND = ${toneOf(FIRE.diamond)};
 const float SIDE = ${f(BOOSTER.offset)};
@@ -117,7 +117,7 @@ void main() {
       float cell = s / 5.2 - .42;
       float knot = pow(.5 + .5 * cos(6.2831853 * cell), 10.) * exp(-dist * dist * 9.) * exp(-s / 15.) * step(.05, s) * smoothstep(2., .4, open_) / (1. + open_ * 1.8);
       float along = exp(-s / (15. + 5. * open_)) / (1. + open_ * .75);
-      blue += (mix(HYDROGEN, vec3(.55, .62, 1.), .3) * (body * .2 + rim * .10) * along + DIAMOND * knot * .8 + HOT * exp(-s * 1.1) * body * .5) * fire;
+      blue += (mix(HYDROGEN, vec3(.62, .66, 1.), .45) * (body * .13 + rim * .04) * along + DIAMOND * knot * .5 + HOT * exp(-s * 1.1) * body * .5) * fire;
     }
     float brim = length(p.xz) / mix(uTopWide, uWide, share);
     light += clear * smoothstep(1., .6, brim) * blue * stride * mix(.2, .075, clamp(open_ * .4, 0., 1.)) * smoothstep(1., .55, share);

@@ -4,7 +4,7 @@ import { f, toneOf } from './glsl';
 
 export const LAUNCH_WINDOW: MapWindow = { west: -94, east: -54, south: 16, north: 36 };
 export const LAUNCH_SHORES = [52, 36, 24, 14, 7, 3] as const;
-export const CLOUD_KM = 3;
+export const CLOUD_KM = 1.5;
 
 const { west, east, south, north } = LAUNCH_WINDOW;
 
@@ -88,6 +88,10 @@ float cloudThick(Weather sky, vec3 g, vec3 shift, float km) {
     vec4 near = noiseLod((g + shift) * 531., lodOf(km, 531.));
     thick += ((near.r - .5) * .7 + (near.a - .5) * .2) * smoothstep(.8, .2, km);
   }
+  if (km < .16) {
+    vec4 wisp = noiseLod((g + shift) * 2900., lodOf(km, 2900.));
+    thick += ((wisp.r - .5) * .62 + (wisp.a - .5) * .25) * smoothstep(.16, .04, km);
+  }
   return thick;
 }
 `;
@@ -130,7 +134,8 @@ Land landAt(vec2 m, float unit) {
   vec3 grass = mix(vec3(.15, .16, .065), vec3(.24, .215, .11), clamp(.5 + (patch_.b - .5) * 2. + (leaf.r - .5), 0., 1.));
   float woody = smoothstep(.44, .62, patch_.g * .6 + bush.g * .4 + (wide.b - .5) * .4);
   vec3 tone = mix(grass, scrub, woody);
-  tone *= .75 + .5 * leaf.g;
+  vec4 blade = siteNoise(m, 5.3, unit);
+  tone *= .62 + .5 * leaf.g + .3 * blade.r;
   float round_ = length(m);
   float lagoonBed = wide.r * .62 + patch_.r * .38 + .09 * smoothstep(500., 1500., -m.y) + .05 * smoothstep(300., 1200., -m.x) - .5 * smoothstep(420., 250., round_);
   float lagoon = smoothstep(.555, .575, lagoonBed) * smoothstep(-90., -150., shore);
@@ -150,7 +155,7 @@ Land landAt(vec2 m, float unit) {
   tone = mix(tone, sand * .45, wet * dune);
   float sea = smoothstep(2., 8., shore);
   float shallow = exp(-max(shore, 0.) / 210.);
-  vec3 water = mix(vec3(.010, .034, .058), vec3(.05, .19, .19), shallow * .9);
+  vec3 water = mix(vec3(.006, .048, .092), vec3(.045, .24, .25), shallow * .9);
   water = mix(water, vec3(.028, .044, .04), lagoon * (1. - sea));
   float surf = 0.;
   if (shore > -4. && shore < 170.) {

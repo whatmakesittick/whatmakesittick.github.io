@@ -10,7 +10,8 @@ uniform float uSlack;
 uniform float uTime;
 uniform float uSeaY;
 vec3 hungAt(vec3 local) {
-  float down = smoothstep(0., .8, uSlack);
+  float down = smoothstep(aFall.z, aFall.z + .62, uSlack);
+  float rest = mix(.10, .8, clamp(aFall.z * 3., 0., 1.));
   float turn = mix(aHang.x, aFall.x, down);
   float sway = sin(uTime * .7 + aHang.x * 3.) * .012;
   float tilt = mix(aHang.y + sway, aFall.y, down * down);
@@ -21,7 +22,10 @@ vec3 hungAt(vec3 local) {
   float st = sin(turn);
   p = vec3(p.x * ct + p.z * st, p.y, -p.x * st + p.z * ct);
   float over = p.y - uSeaY;
-  p.y = mix(p.y, uSeaY + max(over, 0.) * .3 + .25, down * down * smoothstep(8., 40., length(p.xz)));
+  float lying = down * down * smoothstep(8., 40., length(p.xz));
+  float folds = (sin(p.x * .9 + aHang.x) * sin(p.z * .7) + .6 * sin(p.x * .31 + p.z * .43)) * .55;
+  p.y = mix(p.y, uSeaY + max(over, 0.) * rest + .3 + folds * (1. - rest), lying);
+  p.xz += vec2(sin(p.z * .4), cos(p.x * .37)) * lying * 1.3 * (1. - rest);
   return p;
 }
 float openOf() { return aFall.w < .5 ? uOpen.x : uOpen.y; }

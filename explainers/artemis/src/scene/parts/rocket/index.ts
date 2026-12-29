@@ -14,7 +14,7 @@ import { buildPieces, placePieces } from './pieces';
 import { buildUpper } from './upper';
 import type { Steps } from '@core/scene/pacing';
 
-const CHARRING = { from: 60, to: 420 } as const;
+const CHARRING = { from: 30, to: 190 } as const;
 
 export interface Rocket extends SceneUnit {
   readonly group: Group;
@@ -34,7 +34,7 @@ export function* buildRocket(context: PartContext): Steps<Rocket> {
   const wings = buildModule(context, pieces.module);
   yield;
   const cabin = namedGroup('cabin', axis);
-  const burn = { uChar: level(0), uEmber: level(0) };
+  const burn = { uChar: level(0), uEmber: level(0), uTime: context.air.uniforms.uTime };
   const skins = new Skins(context, level(1));
   buildCabin(context, { group: cabin, skins, cover: pieces.cover, burn });
   yield;
@@ -52,7 +52,7 @@ export function* buildRocket(context: PartContext): Steps<Rocket> {
       const { run, seconds, fire } = state;
       const charred = smoothstep(seconds - MOMENTS.air, CHARRING.from, CHARRING.to);
       burn.uChar.value = run.kind === 'flight' ? charred : 0;
-      burn.uEmber.value = fire.heat;
+      burn.uEmber.value = Math.min(1, 1.6 * fire.heat);
       const { spread, turn } = state.pieces.panels;
       pieces.panels.group.rotateZ(-turn);
       panels.show(spread, turn);

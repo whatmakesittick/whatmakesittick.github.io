@@ -28,6 +28,9 @@ uniform vec3 uSkyHigh;
 uniform vec3 uSkyGlow;
 uniform vec3 uGroundTone;
 uniform vec3 uGlowWay;
+uniform vec3 uShade;
+uniform vec3 uRim;
+uniform vec3 uSun;
 uniform float uFade;
 float fadeAt(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
 vec3 aroundAt(vec3 way, float blur) {
@@ -35,7 +38,7 @@ vec3 aroundAt(vec3 way, float blur) {
   float sunny = .5 + .5 * dot(way, uGlowWay);
   vec3 low = mix(uSkyLow, uSkyGlow, sunny * sunny);
   vec3 sky = mix(low, uSkyHigh, 1. - exp(-max(rise, 0.) * 3.));
-  return mix(uGroundTone, sky, smoothstep(-.05 - blur, .05 + blur, rise));
+  return uShade * mix(uGroundTone, sky, smoothstep(-.05 - blur, .05 + blur, rise));
 }
 vec3 bumped(vec3 n, vec3 at, vec3 slope) {
   vec3 dx = dFdx(at);
@@ -55,6 +58,10 @@ const AMBIENT = /* glsl */ `
   vec3 mirror = inverseTransformDirection(reflect(-geometryViewDir, geometryNormal), viewMatrix);
   iblIrradiance += aroundAt(outward, .95) * PI * uFill;
   radiance += aroundAt(mirror, material.roughness) * uFill;
+  float turned = 1. - clamp(dot(geometryNormal, geometryViewDir), 0., 1.);
+  vec3 rimWay = normalize(uSun + uUp * .35);
+  float towards = smoothstep(-.35, .75, dot(outward, rimWay));
+  iblIrradiance += uRim * PI * (turned * turned * turned * 1.6 + .1) * towards;
 }
 `;
 
@@ -149,6 +156,7 @@ export const STEEL: SkinLook = {
 export interface Burn {
   readonly uChar: { value: number };
   readonly uEmber: { value: number };
+  readonly uTime: { value: number };
 }
 
 export function burntLook(base: SkinLook, burn: Burn, bottom: number): SkinLook {
@@ -157,7 +165,7 @@ export function burntLook(base: SkinLook, burn: Burn, bottom: number): SkinLook 
     key: `burnt-${base.key}`,
     rough: base.rough,
     uniforms: { ...burn },
-    head: `uniform float uChar;\nuniform float uEmber;`,
+    head: `uniform float uChar;\nuniform float uEmber;\nuniform float uTime;`,
     tone: /* glsl */ `
     ${base.tone ?? ''}
     {
@@ -167,14 +175,17 @@ export function burntLook(base: SkinLook, burn: Burn, bottom: number): SkinLook 
       vec4 spots = texture(uNoise, vPlace * .55);
       float soot = smoothstep(3.3, -.2, up + (runs.r - .5) * 5. + (spots.g - .5) * 1.4);
       vec3 toasted = mix(vec3(.30, .19, .11), vec3(.055, .045, .04), smoothstep(.35, .85, soot));
-      diffuseColor.rgb = mix(diffuseColor.rgb, toasted * (.7 + .6 * spots.r), uChar * clamp(soot * 1.15, 0., .94));
+      diffuseColor.rgb = mix(diffuseColor.rgb, toasted * (.7 + .6 * spots.r), uChar * clamp(soot * 1.25, 0., .95));
     }
     `,
     glow: /* glsl */ `
     {
       float up = vPlace.y - ${low};
-      float hot = smoothstep(.55, -.1, up);
-      totalEmissiveRadiance += (vec3(1., .42, .12) * hot * 3.2 + vec3(1., .3, .08) * .22 * smoothstep(3.4, 0., up)) * uEmber;
+      float hot = smoothstep(.42, -.05, up);
+      float graze = pow(1. - abs(dot(normal, normalize(vViewPosition))), 1.6);
+      float licks = texture(uNoise, vec3(vPlace.x * .5, up * .16 - uTime * 1.7, vPlace.z * .5)).r;
+      float wash = exp(-up * .95) * (.25 + 1.5 * graze) * (.35 + 1.3 * smoothstep(.35, .7, licks));
+      totalEmissiveRadiance += (vec3(1., .40, .11) * hot * hot * 3.4 + vec3(1., .33, .07) * wash * .55) * uEmber;
     }
     `,
   };
