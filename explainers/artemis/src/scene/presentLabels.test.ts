@@ -53,13 +53,28 @@ describe('the labels of a view', () => {
   });
 
   it('name only those ghosts that are there', () => {
-    expect(labelsOf(source('whole', { unit: 50 }), true)).toEqual([
+    expect(labelsOf(source('whole', { unit: 50 }), false)).toEqual([
       'goneBoosters',
       'goneTower',
       'goneCore',
       'cabin',
     ]);
-    expect(labelsOf(source('standing', { unit: 100 }), true)).toHaveLength(6);
+    expect(labelsOf(source('standing', { unit: 100 }), false)).toHaveLength(6);
+  });
+
+  it('leave out the long name of the tower on a small stage', () => {
+    expect(labelsOf(source('whole', { unit: 100 }), true)).toEqual([
+      'goneBoosters',
+      'goneCore',
+      'goneUpper',
+      'goneModule',
+      'cabin',
+    ]);
+    expect(labelsOf(source('standing', { unit: 100 }), true)).toEqual([
+      'cabin',
+      'goneCore',
+      'goneBoosters',
+    ]);
   });
 });
 

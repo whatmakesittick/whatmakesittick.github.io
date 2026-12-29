@@ -32,7 +32,14 @@ const IN_THE_CLIMB = [
   'orion',
 ] as const satisfies readonly PartId[];
 const UNDER_CHUTES = always('drogues', 'mains', 'cabin');
-const GONE = always('goneBoosters', 'goneTower', 'goneCore', 'goneUpper', 'goneModule', 'cabin');
+const EVERY_GHOST = [
+  'goneBoosters',
+  'goneTower',
+  'goneCore',
+  'goneUpper',
+  'goneModule',
+  'cabin',
+] as const satisfies readonly PartId[];
 
 const LABELS: Readonly<Record<CameraView, LabelSet>> = {
   pad: {
@@ -55,8 +62,11 @@ const LABELS: Readonly<Record<CameraView, LabelSet>> = {
   capsule: { wide: ['cabin', 'heatShield', 'module'], small: ['heatShield', 'cabin'] },
   chutes: UNDER_CHUTES,
   sea: UNDER_CHUTES,
-  whole: GONE,
-  standing: GONE,
+  whole: {
+    wide: EVERY_GHOST,
+    small: ['goneBoosters', 'goneCore', 'goneUpper', 'goneModule', 'cabin'],
+  },
+  standing: { wide: EVERY_GHOST, small: ['cabin', 'goneCore', 'goneBoosters'] },
   booster: {
     wide: ['propellant', 'hollow', 'star', 'igniter', 'nozzle'],
     small: ['propellant', 'hollow', 'star'],
