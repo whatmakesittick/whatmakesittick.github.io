@@ -10,7 +10,7 @@ import { ArtemisController, GLIDE_S } from './controller';
 import type { ArtemisControllerDependencies } from './controller';
 import { regionBox } from './pose';
 import { SCENE_OPTIONS } from './sceneOptions';
-import { DESKTOP, PHONE_EXPANDED, PHONE_PAGE, slopesOf } from './stages.testkit';
+import { DESKTOP, PHONE_EXPANDED, PHONE_PAGE, areaOf } from './stages.testkit';
 import { CURTAIN_S } from './worldSwitch';
 
 const FRAME_S = 0.02;
@@ -89,7 +89,7 @@ describe('the controller', () => {
 
   function offCourse(): number {
     const { view, pose } = createAssemblyState(store.getState());
-    const goal = viewPose(view, pose, regionBox(view, pose), slopesOf(stage));
+    const goal = viewPose(view, pose, regionBox(view, pose), areaOf(stage));
     const { camera, controls } = fake.rig;
     return camera.position.distanceTo(goal.position) + controls.target.distanceTo(goal.target);
   }

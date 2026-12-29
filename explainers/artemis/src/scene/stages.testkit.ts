@@ -1,9 +1,14 @@
 import { framingSlopes, lensSlope } from '@core/scene/lens';
-import type { FramingSlopes, ViewportSize } from '@core/scene/lens';
+import type { ViewportSize } from '@core/scene/lens';
+import type { ViewArea } from './cameraViews';
+import { isSmall } from './presentLabels';
 import { SCENE_OPTIONS } from './sceneOptions';
 
-export function slopesOf(size: ViewportSize): FramingSlopes {
-  return framingSlopes(size, lensSlope(SCENE_OPTIONS.camera?.fov));
+export function areaOf(size: ViewportSize): ViewArea {
+  return {
+    slopes: framingSlopes(size, lensSlope(SCENE_OPTIONS.camera?.fov)),
+    small: isSmall(size),
+  };
 }
 
 const PHONE_SAFE = { top: 10, right: 0, bottom: 95, left: 0 } as const;

@@ -2,6 +2,7 @@ import { Box3, Vector3 } from 'three';
 import { frameBox } from '@core/scene/frameBox';
 import type { CameraPose } from '@core/scene/frameBox';
 import type { FramingSlopes } from '@core/scene/lens';
+import { regionFromSpec } from '@core/scene/regions';
 import type { AreaShape, CameraView, Direction, PoseReading } from '../ids';
 import {
   EARTH_RADIUS_KM,
@@ -18,6 +19,11 @@ import {
 } from '../model';
 import { axisPoint, viewDirection } from './pose';
 
+export interface ViewArea {
+  readonly slopes: FramingSlopes;
+  readonly small: boolean;
+}
+
 export interface ViewShot {
   readonly margin: number;
   readonly reach: Readonly<Record<'least' | 'most', number>>;
@@ -27,6 +33,8 @@ const LOOSE = { least: 0.5, most: 2.2 } as const;
 const CLOSE = { least: 0.7, most: 1.8 } as const;
 const MARGIN = 1.03;
 const PATH_MARGIN = 1.08;
+const PAD_MARGIN = 0.915;
+const ROOM_PER_METRE_OF_LIFT = 0.0135;
 
 const UP = new Vector3(0, 1, 0);
 
@@ -34,7 +42,7 @@ const SHOT: ViewShot = { margin: MARGIN, reach: LOOSE };
 const CLOSE_SHOT: ViewShot = { margin: MARGIN, reach: CLOSE };
 
 export const SHOTS: Readonly<Record<CameraView, ViewShot>> = {
-  pad: SHOT,
+  pad: { margin: PAD_MARGIN, reach: LOOSE },
   climb: SHOT,
   upper: SHOT,
   orbit: SHOT,
@@ -109,6 +117,8 @@ export function moonPose(slopes: FramingSlopes): CameraPose {
   return { target, position: target.clone().addScaledVector(look, -distance) };
 }
 
+const CAPSULE_ALONE = regionFromSpec({ x: [-5.6, 4.6], y: [-3.7, 3.7], z: [-2.2, 2.2] });
+
 const BESIDE_AXIS = [-1, 1] as const;
 const BREADTH: Readonly<Partial<Record<CameraView, number>>> = { booster: 9, core: 9, whole: 9 };
 
@@ -130,9 +140,11 @@ export function viewPose(
   view: CameraView,
   pose: PoseReading,
   box: Box3,
-  slopes: FramingSlopes,
+  { slopes, small }: ViewArea,
 ): CameraPose {
   if (view === 'moon') return moonPose(slopes);
   const direction = new Vector3(...viewDirection(view, areaShape(slopes), pose));
-  return frameBox(closeBox(view, pose, box), direction, slopes, SHOTS[view].margin);
+  const margin = SHOTS[view].margin + (view === 'pad' ? pose.lift * ROOM_PER_METRE_OF_LIFT : 0);
+  const subject = small && view === 'capsule' ? CAPSULE_ALONE : closeBox(view, pose, box);
+  return frameBox(subject, direction, slopes, margin);
 }

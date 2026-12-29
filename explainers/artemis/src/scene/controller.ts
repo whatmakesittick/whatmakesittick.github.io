@@ -163,10 +163,11 @@ export class ArtemisController {
   }
 
   private aim(): CameraPose | null {
-    const { assembly, drawnState, shape, dependencies } = this;
+    const { assembly, drawnState, shape, size, dependencies } = this;
     if (!assembly || !drawnState) return null;
     const { view, pose } = drawnState;
-    return viewPose(view, pose, assembly.region(view, shape), dependencies.rig.framing());
+    const area = { slopes: dependencies.rig.framing(), small: isSmall(size) };
+    return viewPose(view, pose, assembly.region(view, shape), area);
   }
 
   private present(animate: boolean): void {

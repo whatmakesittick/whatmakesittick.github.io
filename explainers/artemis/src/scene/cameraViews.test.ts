@@ -6,6 +6,7 @@ import type { ViewportSize } from '@core/scene/lens';
 import { CAMERA_VIEW_IDS } from '../ids';
 import type { CameraView, Direction } from '../ids';
 import {
+  CABIN,
   CORE,
   FLIGHT,
   MOMENTS,
@@ -23,17 +24,19 @@ import {
   DESKTOP,
   EVERY_STAGE,
   LAPTOP,
+  PHONE_EXPANDED,
   PHONE_PAGE,
   TALL_PHONE_PAGE,
-  slopesOf,
+  areaOf,
 } from './stages.testkit';
 
+const PHONES = [PHONE_PAGE, TALL_PHONE_PAGE, PHONE_EXPANDED];
 const TOLERANCE_PX = 1;
 const FAR = 7000;
 
 function poseOf(view: CameraView, unit: number, size: ViewportSize): CameraPose {
   const pose = poseAt(unit, FLIGHT);
-  return viewPose(view, pose, regionBox(view, pose), slopesOf(size));
+  return viewPose(view, pose, regionBox(view, pose), areaOf(size));
 }
 
 function pixel(
@@ -113,6 +116,35 @@ describe('the views', () => {
         [-CORE.radius, CORE.radius].forEach((side) =>
           expectClear(new Vector3(...axisPoint(rocket, along, side)), camera, size),
         ),
+      );
+    });
+  });
+
+  it.each(EVERY_STAGE)('fill most of the height with the waiting rocket on %s', (_name, size) => {
+    const rocket = poseAt(8, FLIGHT);
+    const camera = poseOf('pad', 8, size);
+    const [foot, tip] = [0, TOWER.span[1]].map(
+      (along) => pixel(new Vector3(...axisPoint(rocket, along)), camera, size)[1],
+    );
+    const share = (foot - tip) / (size.height - size.safe.top - size.safe.bottom);
+    expect(share).toBeGreaterThan(0.76);
+    expect(share).toBeLessThan(0.84);
+  });
+
+  it('come closer to the capsule on a phone, and leave it whole', () => {
+    const rocket = poseAt(88, FLIGHT);
+    PHONES.forEach((size) => {
+      const camera = poseOf('capsule', 88, size);
+      const corners = CABIN.span.flatMap((along) =>
+        [-CABIN.bottomRadius, CABIN.bottomRadius].map(
+          (side) => new Vector3(...axisPoint(rocket, along, side)),
+        ),
+      );
+      corners.forEach((corner) => expectClear(corner, camera, size));
+      const box = regionBox('capsule', rocket);
+      const loose = viewPose('capsule', rocket, box, { ...areaOf(size), small: false });
+      expect(camera.position.distanceTo(camera.target)).toBeLessThan(
+        0.8 * loose.position.distanceTo(loose.target),
       );
     });
   });
