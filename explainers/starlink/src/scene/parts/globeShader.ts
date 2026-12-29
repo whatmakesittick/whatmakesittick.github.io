@@ -1,6 +1,6 @@
 import { BOAT_AT } from '../../model/layout';
 import { EARTH } from '../../theme';
-import { NORTH_ATLANTIC } from '../geometry/landMasks';
+import { NORTH_ATLANTIC } from '@core/earth/landMasks';
 import { DISPLAY_GLSL, EARTH_GLSL, GRAIN_GLSL, f, toneOf } from './glsl';
 
 const { west, east, south, north } = NORTH_ATLANTIC;

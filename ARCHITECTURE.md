@@ -532,8 +532,8 @@ the MHR forward pass: parameter transform, forward kinematics, pose correctives 
 ## Earth data
 
 `src/core/earth` holds what every page with a globe shares: the coastlines and the 2,500 largest cities of the Earth
-(`earth.data.ts`, made by `scripts/earth-data`) and `readCoast` and `readCities`, which unpack them. The rest of the globe
-stays in the explainer. The data is large, so load it only with `await import('@core/earth/earth.data')` in the scene's
+(`earth.data.ts`, made by `scripts/earth-data`), `readCoast` and `readCities`, which unpack them, and `landMasks.ts`, which
+paints them into textures. The rest of the globe stays in the explainer. The data is large, so load it only with `await import('@core/earth/earth.data')` in the scene's
 controller: it then has a lazy chunk of its own. `ownChunkOf` in `vite/chunks.ts` keeps the reader out of the `shared`
 and `scene` chunks, so only the pages with a globe pay for it. `THIRD_PARTY_NOTICES.md` carries the notice.
 

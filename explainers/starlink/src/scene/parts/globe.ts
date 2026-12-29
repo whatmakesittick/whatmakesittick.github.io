@@ -7,7 +7,7 @@ import { meshOf } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import { EARTH_RADIUS } from '../../model/scale';
 import { globeGrid } from '../geometry/globeGrid';
-import { MASK_PLANS, biomeMap, landMask } from '../geometry/landMasks';
+import { MASK_PLANS, biomeMap, landMask } from '@core/earth/landMasks';
 import { noiseVolume } from '../geometry/noiseVolume';
 import { shaded } from './context';
 import type { PartContext } from './context';
