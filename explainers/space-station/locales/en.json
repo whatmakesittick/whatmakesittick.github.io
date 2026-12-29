@@ -179,6 +179,8 @@
       "swap2010Value": "3 spacewalks, 22 h 49 min",
       "swap2013": "The pump change of 2013",
       "swap2013Value": "2 spacewalks, 12 h 58 min",
+      "swap2026": "The pump change of 2026",
+      "swap2026Value": "3 spacewalks, 18 h 56 min",
       "scale": "This repair is put together from real ones. The loop and its side of the truss are those of December 2026. The days follow 2013, when the first spacewalk came ten days after the failure and the second one three days later. Both earlier changes were on loop A, and in 2013 the pump itself was fine: a valve in the module had stuck. Where exactly the modules sit and wait, the order of the steps, who does what and how long it takes is our choice. Our spacewalkers are nobody in particular."
     }
   },
@@ -265,7 +267,7 @@
   },
   "news": {
     "title": "December 2026",
-    "text": "On 21 December 2026, loop B of the real station shut down, and its pump would not start again. On 24 December, two spacewalkers went out to change the pump module, but a stuck clamp on one of the ammonia lines held them up. On 27 December they got the clamp off, took out the old module and put the spare in its place. In a short test, the new pump turned. Loop B is not running yet, because the four ammonia lines still have to be connected. That is the job of a third spacewalk, on 29 December at the earliest. The crew is safe, and until then loop A works alone.",
-    "updated": "Written on 27 December 2026, after the second spacewalk."
+    "text": "On 21 December 2026, loop B of the real station shut down, and its pump would not start again. It took two spacewalkers three trips outside to change it. On 24 December, a stuck clamp on one of the ammonia lines held them up. On 27 December they got the clamp off, took out the old module and put the spare in its place. On 29 December they connected the four ammonia lines, and the new pump started. Eight days after it stopped, loop B is working normally again.",
+    "updated": "Written on 29 December 2026, after the third spacewalk."
   }
 }
