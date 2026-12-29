@@ -143,9 +143,15 @@ export function armsGeometry(): BufferGeometry {
           0.12,
         );
     }
-    if (room) works.box([x, y, far - 1.4], [3, 3, 2.8], '#e6e7e6');
-    else {
-      works.box([x, y, far - 0.35], [1.5, tall, 0.5], '#d2d4d4');
+    if (room) {
+      works.box([x, y, far - 1.4], [3, 3, 2.8], '#d9dbda');
+      works.box([x, y - 0.1, far - 2.83], [1.8, 2.4, 0.08], '#2f3439');
+      [-0.9, 0.9].forEach((rib) =>
+        works.box([x, y, far - 1.4 + rib], [3.14, 3.14, 0.16], '#8f959a'),
+      );
+    } else {
+      works.box([x, y, far - 0.35], [1.5, tall, 0.5], '#a7acaf');
+      works.box([x, y, far - 0.63], [1.12, tall - 0.42, 0.08], '#3b4045');
       works.add(
         pipe(
           [
