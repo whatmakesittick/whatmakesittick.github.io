@@ -1,6 +1,6 @@
 ---
 name: explainer-video
-description: Make a narrated video from an explainer, a vertical Short (YouTube Shorts, Reels) or a landscape video with chapters - a hook and script from the explainer's own copy, a storyboard, an AI voice, a draft, a frame check, the final render, music, its other languages and subtitles in every site language.
+description: Make a narrated video from an explainer, a vertical Short (YouTube Shorts, Reels) or a landscape video with chapters - a hook and script from the explainer's own copy, a storyboard, an AI voice, a draft, a frame check, the final render, music, its other languages and, when asked for, translated subtitles.
 ---
 
 # Explainer video
@@ -36,8 +36,8 @@ A take is made once per line and voice and then reused. A changed line or voice 
 8. **Final.** Render without `--draft`. Cut off the lead shot (`ffmpeg -ss 1 -i in.mp4 -c:v libx264 -crf 15 -pix_fmt yuv420p -c:a aac -movflags +faststart out.mp4`) and shift the `.srt` by the same second. Go through the final checks and give the user the video file. Keep the storyboard and `voice/` with it, the paid takes are in there. You cannot hear the voice: the user judges it, and the pronunciation in other languages.
 9. **Music.** If the user wants it, add it after they approve the final, since the track follows its cuts. See "Music".
 10. **Languages.** After the user approves the English, copy the storyboard to `<format>.<lang>.json` and change `language`, the voice, every `say` and every `title`. The page follows the language, so the part labels and the chip are translated already. Each language is its own upload, since the voice, the labels and a Short's captions are part of the video. Reuse the music track: set `seconds` to the English length of each shot, so the cuts stay in place.
-11. **Upload text.** For each language give a title that carries the hook, a two-line description and the link to the explainer page in that language. For a landscape video add the chapter list to the description. With a music track, add the line `Music: Eleven Music`.
-12. **Subtitles.** Every video gets subtitles in every site language (`src/core/i18n/languages.ts`), also when its voice is in one language only. See "Subtitles".
+11. **Upload text.** For each language give a title that carries the hook, a two-line description and the link to the explainer page in that language. For a landscape video add the chapter list to the description and upload the `.srt` as subtitles. With a music track, add the line `Music: Eleven Music`.
+12. **Subtitles.** If the user wants subtitles in other languages, or their instructions call for them, make them now. See "Subtitles".
 
 ## Hook
 
@@ -162,13 +162,13 @@ To raise a quiet part, add `volume=6dB:enable='between(t,28,36)'` before `afade`
 
 ## Subtitles
 
-A viewer should find and follow the video in their own language, also when the voice is English. So each upload gets one subtitle file per site language, and a title and a description in each language that has no video of its own.
+Translated subtitles are optional. Make them only when the user asks for them or their instructions call for them, and only in the languages they name. With them a viewer can follow the video in their own language, also when the voice is English. The site's languages are listed in `src/core/i18n/languages.ts`.
 
 - **Captions.** Start from the video's `.srt`. Make one caption per sentence, since the tool breaks a long line in the middle of a sentence. Cut where the voice pauses. Let a caption stay up to 0.6 s after its last word, and end it before the next one starts.
 - **Translation.** Translate caption by caption, so every language has the same captions at the same times. Follow the script rules for other languages, but keep numbers as digits. Every number, name and unit stays as in the English.
 - **Reading speed.** Count the characters a second of each caption. Above about 20, or about 10 in Japanese and Chinese, shorten the caption.
-- **Files.** Save `<format>.<lang>.srt` next to the video, one per site language, and upload each as subtitles with timing in its language.
-- **Title and description.** For a language without its own video, translate the upload text, link the explainer page in that language and say in one line that the voice is English with subtitles in that language.
+- **Files.** Save `<format>.<lang>.srt` next to the video, one per language, and upload each as subtitles with timing in its language.
+- **Title and description.** If the user wants these too, translate the upload text for each language without its own video, link the explainer page in that language and say in one line that the voice is English with subtitles in that language.
 
 ## Checks
 
