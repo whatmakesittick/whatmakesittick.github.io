@@ -76,8 +76,8 @@ describe('the timeline', () => {
   });
 
   it('describes the moment and the speed for screen readers', () => {
-    expect(describePhase(30, FLIGHT)).toBe('2 min 9 s: the core engines go on alone');
-    expect(describePhase(60, KEPT)).toContain('the rocket is too heavy and falls back');
+    expect(describePhase(30, FLIGHT)).toBe(`2 min 9 s: ${t('timeline.detail.climb')}`);
+    expect(describePhase(60, KEPT)).toContain(t('timeline.detail.fall'));
     expect(formatPlaybackSpeed(0.5)).toBe('0.5×');
     expect(describePlaybackSpeed(2)).toBe('2 times the normal playback speed');
     expect(BASE_TIMELINE.formatInputs?.()).toEqual(['flight', REAL_PASS]);
