@@ -20,7 +20,7 @@ export const FAR = { m: 4000 } as const;
 
 const DEGREE = Math.PI / 180;
 
-export const CORE_CUT = { from: 5 * DEGREE, to: 95 * DEGREE, tunnel: -38 * DEGREE } as const;
+export const CORE_CUT = { from: -60 * DEGREE, to: 30 * DEGREE, tunnel: -80 * DEGREE } as const;
 export const BOOSTER_CUT = { from: -64 * DEGREE, to: 26 * DEGREE } as const;
 export const CABIN_CUT = { from: -50 * DEGREE, to: 40 * DEGREE } as const;
 

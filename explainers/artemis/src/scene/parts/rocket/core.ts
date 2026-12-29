@@ -1,7 +1,7 @@
-import type { BufferGeometry, Mesh } from 'three';
-import { anchorAt } from '@core/scene/parts';
+import { Vector3 } from 'three';
+import type { BufferGeometry } from 'three';
 import { ENGINE_IDS } from '../../../ids';
-import type { EngineId, PartId, Point } from '../../../ids';
+import type { AssemblyState, EngineId, PartId, Point } from '../../../ids';
 import { CONE, CORE, ENGINE, ENGINE_PLACES, OXYGEN_PIPE } from '../../../model/scale';
 import { ROCKET } from '../../../theme';
 import { CORE_CUT } from '../../constants';
@@ -10,8 +10,12 @@ import { band, checker, flag, paintedSheet, patch, streaks } from '../../geometr
 import type { Sheet } from '../../geometry/paint';
 import { around, box, joined, lathe, pipe, rod, tinted } from '../../geometry/solids';
 import type { Profile } from '../../geometry/solids';
+import { nozzleLook } from '../../shaders/nozzle';
 import { FOAM, PAINT } from '../../shaders/skin';
+import { level } from '../context';
 import type { PartContext } from '../context';
+import { buildCoreInside } from './coreInside';
+import { Opening } from './opening';
 import type { Piece } from './pieces';
 
 const { radius: R } = CORE;
@@ -98,22 +102,25 @@ function aftGeometry(): BufferGeometry {
 
 const PIPE_TOP = OXYGEN_PIPE.span[1];
 
+function bracketsOn(side: number): readonly BufferGeometry[] {
+  return Array.from({ length: 13 }, (_, index) => OXYGEN_PIPE.span[0] + 2 + index * 3.2).map((at) =>
+    tinted(box([0, at, side * (R + 0.24)], [0.62, 0.16, 0.5]), '#f0e6d2'),
+  );
+}
+
 function pipesGeometry(): BufferGeometry {
   const { span, offset, radius } = OXYGEN_PIPE;
   const parts = [1, -1].flatMap((side) => {
     const route: Point[] = [
-      [0, PIPE_TOP + 1.2, side * (R - 0.4)],
-      [0, PIPE_TOP + 0.2, side * (offset - 0.05)],
-      [0, PIPE_TOP - 1, side * offset],
+      [0, PIPE_TOP - 0.3, side * (R - 0.4)],
+      [0, PIPE_TOP - 0.36, side * (offset - 0.12)],
+      [0, PIPE_TOP - 0.9, side * offset],
       [0, (span[0] + PIPE_TOP) / 2, side * offset],
       [0, span[0] + 1, side * offset],
       [0, span[0] - 0.2, side * (offset - 0.05)],
       [0, span[0] - 1.4, side * (R - 0.5)],
     ];
-    const brackets = Array.from({ length: 13 }, (_, index) => span[0] + 2 + index * 3.2).map((at) =>
-      tinted(box([0, at, side * (R + 0.16)], [0.62, 0.18, 0.5]), '#f0e6d2'),
-    );
-    return [tinted(pipe(route, radius, 40, 12), '#c77f3c'), ...brackets];
+    return [tinted(pipe(route, radius, 40, 12), '#c77f3c'), ...bracketsOn(side)];
   });
   return joined(parts);
 }
@@ -219,10 +226,20 @@ const NAMED: Readonly<Record<EngineId, PartId>> = {
   e2061: 'engine2061',
 };
 
+const ENGINE_REACH = 1.45;
+
+function enginesGeometry(): BufferGeometry {
+  return joined(
+    ENGINE_IDS.map((id) => {
+      const [x, z] = ENGINE_PLACES[id];
+      return bellGeometry().translate(x, 0, z);
+    }),
+  );
+}
+
 export interface CoreBody {
-  readonly closed: Mesh;
-  readonly door: Mesh;
-  readonly engines: Readonly<Record<EngineId, Mesh>>;
+  show(open: number): void;
+  setState(state: AssemblyState, open: number): void;
 }
 
 export function buildCore(context: PartContext, piece: Piece): CoreBody {
@@ -234,58 +251,69 @@ export function buildCore(context: PartContext, piece: Piece): CoreBody {
   const aftMap = context.tracker.track(
     paintedSheet({ bottom: 4.9, top: 11.8, radius: R, width: 1024, height: 256 }, paintAft),
   );
-  const foam = { ...FINISHES.foam, map: foamMap };
-  const { from, to } = CORE_CUT;
-  const closed = skins.mesh(
-    'coreStage',
-    place(lathe(SKIN, { from: to, to: from + 2 * Math.PI, segments: 96 })),
-    foam,
-    FOAM,
-  );
-  const door = skins.mesh('coreStage', place(lathe(SKIN, { from, to, segments: 96 })), foam, FOAM);
+  const opening = new Opening(context, piece, {
+    part: 'coreStage',
+    finish: { ...FINISHES.foam, map: foamMap },
+    look: FOAM,
+    range: CORE_CUT,
+    shape: (from, to) => lathe(SKIN, { from, to, segments: 96 }),
+  });
   const aft = skins.mesh(
     'coreStage',
     place(aftGeometry()),
     { ...FINISHES.paint, map: aftMap },
     PAINT,
   );
-  const pipes = skins.mesh('oxygenPipe', place(pipesGeometry()), FINISHES.parts, PAINT);
-  const fittings = skins.mesh(
-    'coreStage',
-    place(
-      joined([
-        tunnelGeometry(),
-        tinted(
-          lathe(
-            [
-              [3.6, 0],
-              [3.55, 3.5],
-            ],
-            { inside: false, segments: 40 },
-          ),
-          '#5b5753',
-        ),
-      ]),
+  const floor = tinted(
+    lathe(
+      [
+        [3.6, 0],
+        [3.55, 3.5],
+      ],
+      { segments: 40 },
     ),
+    '#5b5753',
+  );
+  const fittings = skins.mesh(
+    'oxygenPipe',
+    place(joined([pipesGeometry(), tunnelGeometry(), floor])),
     FINISHES.parts,
     PAINT,
   );
-  group.add(closed, door, aft, pipes, fittings);
-  const bell = bellGeometry();
-  const engines = Object.fromEntries(
-    ENGINE_IDS.map((id) => {
-      const [x, z] = ENGINE_PLACES[id];
-      const mesh = skins.mesh(NAMED[id], bell, FINISHES.nozzle, PAINT);
-      mesh.position.set(x, -pivot, z);
-      group.add(mesh);
-      context.anchors.set(NAMED[id], anchorAt(mesh, x > 0 ? 0.8 : -0.8, 0.1, z > 0 ? 0.8 : -0.8));
-      return [id, mesh];
-    }),
-  ) as Record<EngineId, Mesh>;
+  const uChosen = { value: new Vector3() };
+  const uFire = level(0);
+  const engines = skins.mesh(
+    'engines',
+    place(enginesGeometry()),
+    FINISHES.nozzle,
+    nozzleLook({ uChosen, uFire }, { key: 'engines', bottom: -pivot, reach: ENGINE_REACH }),
+  );
+  group.add(aft, fittings, engines);
+  ENGINE_IDS.forEach((id) => {
+    const [x, z] = ENGINE_PLACES[id];
+    piece.anchor(NAMED[id], 0.1, x + Math.sign(x) * 0.8, z + Math.sign(z) * 0.8);
+  });
+  const inside = buildCoreInside(skins, SKIN);
+  opening.addInside(...inside.meshes);
   piece.anchor('coreStage', 40, -R * 0.4, R * 0.92);
-  piece.anchor('hydrogenTank', 28, 2, 1);
-  piece.anchor('oxygenTank', 56.6, 2, 1);
+  piece.anchor('hydrogenTank', 28, 0, 1.5);
+  piece.anchor('oxygenTank', 56.6, 0, 1.5);
   piece.anchor('oxygenPipe', 30, 0, OXYGEN_PIPE.offset + OXYGEN_PIPE.radius);
   piece.anchor('engines', 1.6, 0, ENGINE.spacing + 1);
-  return { closed, door, engines };
+  let latest: AssemblyState | undefined;
+  const show = (open: number) => {
+    opening.show(open);
+    if (latest) inside.fill(latest, open > 0);
+  };
+  return {
+    show,
+    setState(state, open) {
+      latest = state;
+      const { engine, fire } = state;
+      const [x, z] = engine ? ENGINE_PLACES[engine] : [0, 0];
+      uChosen.value.set(x, engine ? 1 : 0, z);
+      uFire.value = Math.max(...fire.engines);
+      show(open);
+    },
+  };
 }

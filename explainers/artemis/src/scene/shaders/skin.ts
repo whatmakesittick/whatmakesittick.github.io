@@ -67,6 +67,8 @@ const AMBIENT = /* glsl */ `
 
 export interface SkinLook {
   readonly key: string;
+  readonly vertexHead?: string;
+  readonly vertex?: string;
   readonly head?: string;
   readonly tone?: string;
   readonly normal?: string;
@@ -79,7 +81,8 @@ export function skinPatch(look: SkinLook, uniforms: Uniforms): ShaderPatch {
   return (shader) => {
     Object.assign(shader.uniforms, uniforms, look.uniforms);
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', VERTEX_HEAD)
+      .replace('#include <common>', `${look.vertexHead ?? ''}\n${VERTEX_HEAD}`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>\n${look.vertex ?? ''}`)
       .replace('#include <project_vertex>', VERTEX_BODY);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `uniform float uFill;\n${FRAGMENT_HEAD}\n${look.head ?? ''}`)

@@ -1,4 +1,6 @@
-import type { BufferGeometry, Mesh } from 'three';
+import { Vector3 } from 'three';
+import type { BufferGeometry } from 'three';
+import type { AssemblyState } from '../../../ids';
 import { BOOSTER, CORE } from '../../../model/scale';
 import { ROCKET } from '../../../theme';
 import { BOOSTER_CUT } from '../../constants';
@@ -7,8 +9,12 @@ import { band, checker, flag, paintedSheet, patch, streaks, wormUp } from '../..
 import type { Sheet } from '../../geometry/paint';
 import { around, box, joined, lathe, rod, tinted } from '../../geometry/solids';
 import type { Profile } from '../../geometry/solids';
+import { nozzleLook } from '../../shaders/nozzle';
 import { PAINT } from '../../shaders/skin';
+import { level } from '../context';
 import type { PartContext } from '../context';
+import { boosterInsides } from './boosterInside';
+import { Opening } from './opening';
 import type { Piece, Pieces } from './pieces';
 
 const { radius: R, segments, offset } = BOOSTER;
@@ -146,52 +152,64 @@ function bellGeometry(): BufferGeometry {
   ]);
 }
 
-export interface BoosterBody {
-  readonly closed: Mesh;
-  readonly door: Mesh;
-  readonly bell: Mesh;
+const NEVER_CHOSEN = 0;
+
+export interface Boosters {
+  show(open: number): void;
+  setState(state: AssemblyState, open: number): void;
 }
 
-export function buildBoosters(
-  context: PartContext,
-  pieces: Pieces,
-): Readonly<Record<'west' | 'east', BoosterBody>> {
+export function buildBoosters(context: PartContext, pieces: Pieces): Boosters {
   const map = context.tracker.track(
     paintedSheet({ bottom: 1, top: TOP, radius: R, width: 1024, height: 2048 }, paintHull),
   );
   const finish = { ...FINISHES.paint, map };
-  const { from, to } = BOOSTER_CUT;
-  const bell = bellGeometry();
-  const build = (piece: Piece, towardsCore: 1 | -1): BoosterBody => {
+  const insides = boosterInsides(context, HULL);
+  const uFire = level(0);
+  const uChosen = { value: new Vector3() };
+  const build = (piece: Piece, towardsCore: 1 | -1) => {
     const { group, skins, pivot } = piece;
-    const place = (geometry: BufferGeometry) => geometry.translate(0, -pivot, 0);
-    const sweep = { segments: 64, map: [1, TOP] as const };
-    const closed = skins.mesh(
-      'boosters',
-      place(lathe(HULL, { ...sweep, from: to, to: from + 2 * Math.PI })),
+    const opening = new Opening(context, piece, {
+      part: 'boosters',
       finish,
-      PAINT,
-    );
-    const door = skins.mesh('boosters', place(lathe(HULL, { ...sweep, from, to })), finish, PAINT);
-    const detail = skins.mesh(
-      'boosters',
-      place(detailGeometry(towardsCore)),
+      look: PAINT,
+      range: BOOSTER_CUT,
+      shape: (from, to) => lathe(HULL, { from, to, segments: 64, map: [1, TOP] }),
+    });
+    const details = skins.mesh(
+      'nozzle',
+      joined([detailGeometry(towardsCore), bellGeometry()]).translate(0, -pivot, 0),
       FINISHES.parts,
-      PAINT,
+      nozzleLook({ uFire, uChosen }, { key: 'booster', bottom: -pivot, reach: NEVER_CHOSEN }),
     );
-    const nozzle = skins.mesh('nozzle', bell, FINISHES.nozzle, PAINT);
-    nozzle.position.y = -pivot;
-    group.add(closed, door, detail, nozzle);
-    return { closed, door, bell: nozzle };
+    group.add(details);
+    const [frame, grain] = insides.meshes(skins);
+    opening.addInside(frame, grain);
+    return { opening, grain };
   };
-  const west = build(pieces.boosterWest, 1);
-  const east = build(pieces.boosterEast, -1);
+  const both = [build(pieces.boosterWest, 1), build(pieces.boosterEast, -1)];
   const { boosterWest } = pieces;
   boosterWest.anchor('boosters', 33, -R * 0.7, R * 0.7);
-  boosterWest.anchor('propellant', 14, -1, 1);
-  boosterWest.anchor('hollow', 27, 0, 0.3);
-  boosterWest.anchor('star', 40, 0, 0.3);
+  boosterWest.anchor('propellant', 14, -1.1, 0.6);
+  boosterWest.anchor('hollow', 27, 0, 0.1);
+  boosterWest.anchor('star', 40, 0, 0.1);
   boosterWest.anchor('igniter', LAST + 0.6, 0, 0.3);
   boosterWest.anchor('nozzle', FIRST - 4, -1.2, 1);
-  return { west, east };
+  let latest: AssemblyState | undefined;
+  const show = (open: number) => {
+    const left = latest !== undefined && insides.left(latest);
+    both.forEach(({ opening, grain }) => {
+      opening.show(open);
+      grain.visible = open > 0 && left;
+    });
+  };
+  return {
+    show,
+    setState(state, open) {
+      latest = state;
+      insides.setState(state);
+      uFire.value = Math.min(1, state.fire.boosters * 2);
+      show(open);
+    },
+  };
 }

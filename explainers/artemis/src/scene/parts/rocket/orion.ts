@@ -1,5 +1,5 @@
-import { DoubleSide } from 'three';
-import type { BufferGeometry, Group, Mesh } from 'three';
+import { DoubleSide, InstancedMesh, Matrix4, Object3D } from 'three';
+import type { BufferGeometry, Mesh } from 'three';
 import { smoothstep } from '@core/math';
 import { anchorAt, namedGroup } from '@core/scene/parts';
 import { CABIN, MODULE, WINGS } from '../../../model/scale';
@@ -18,11 +18,14 @@ import {
 import type { Sheet } from '../../geometry/paint';
 import { around, box, joined, lathe, rod, tinted } from '../../geometry/solids';
 import type { Profile } from '../../geometry/solids';
+import { INSIDE, LIVED_IN } from '../../shaders/inside';
 import { PAINT, burntLook } from '../../shaders/skin';
 import type { Burn } from '../../shaders/skin';
 import type { PartContext } from '../context';
-import type { Skins } from '../skin';
+import { Opening } from './opening';
+import type { Holder } from './opening';
 import type { Piece } from './pieces';
+import { cabinInside, coverInside } from './seats';
 
 const [LOW, HIGH] = MODULE.body;
 const { bottomRadius, topRadius } = MODULE;
@@ -146,6 +149,49 @@ export interface Wings {
 const WING_LAG = 0.16;
 const STOWED = Math.PI / 2;
 const FOLDED = Math.PI * 0.985;
+const ARM = 0.7;
+const TIP = 0.7;
+
+function armGeometry(): BufferGeometry {
+  return joined([
+    tinted(rod([-0.4, 0, 0], [ARM, 0, 0], 0.08, 8), '#b9b5ac'),
+    tinted(rod([0.05, 0, 0], [ARM, 0, 0.7], 0.045, 6), '#b9b5ac'),
+    tinted(rod([0.05, 0, 0], [ARM, 0, -0.7], 0.045, 6), '#b9b5ac'),
+  ]);
+}
+
+function instanced(mesh: Mesh, count: number): InstancedMesh {
+  const many = new InstancedMesh(mesh.geometry, mesh.material, count);
+  many.castShadow = true;
+  many.receiveShadow = true;
+  many.frustumCulled = false;
+  return many;
+}
+
+interface Wing {
+  readonly swing: Object3D;
+  readonly hinges: readonly Object3D[];
+}
+
+function wingFrames(holder: Object3D, start: number, step: number): readonly Wing[] {
+  const { count, panels } = WINGS;
+  return Array.from({ length: count }, (_, index) => {
+    const turntable = new Object3D();
+    turntable.rotation.y = ((index + 0.5) * Math.PI) / 2;
+    const swing = new Object3D();
+    swing.position.x = start;
+    holder.add(turntable.add(swing));
+    let parent = swing;
+    const hinges = Array.from({ length: panels }, (__, order) => {
+      const hinge = new Object3D();
+      hinge.position.x = order === 0 ? ARM : step;
+      parent.add(hinge);
+      parent = hinge;
+      return hinge;
+    });
+    return { swing, hinges };
+  });
+}
 
 function buildWings(context: PartContext, module: Piece): Wings {
   const { skins, group, pivot } = module;
@@ -159,43 +205,38 @@ function buildWings(context: PartContext, module: Piece): Wings {
   const front = { ...FINISHES.wing, map, side: DoubleSide };
   const holder = namedGroup('wings', group);
   holder.position.y = root - pivot;
-  const start = tipToTip / 2 - length;
-  const step = (length - 0.7) / panels;
+  const step = (length - TIP) / panels;
+  const frames = new Object3D();
+  const wings = wingFrames(frames, tipToTip / 2 - length, step);
   const sheet = box([step / 2, 0, 0], [step - PANEL.gap, 0.045, PANEL.width]);
-  const arm = joined([
-    tinted(rod([-0.4, 0, 0], [0.7, 0, 0], 0.08, 8), '#b9b5ac'),
-    tinted(rod([0.05, 0, 0], [0.7, 0, 0.7], 0.045, 6), '#b9b5ac'),
-    tinted(rod([0.05, 0, 0], [0.7, 0, -0.7], 0.045, 6), '#b9b5ac'),
-  ]);
-  const wings = Array.from({ length: count }, (_, index) => {
-    const turntable = namedGroup(`wing ${index}`, holder);
-    turntable.rotation.y = ((index + 0.5) * Math.PI) / 2;
-    const swing = namedGroup('swing', turntable);
-    swing.position.x = start;
-    swing.add(skins.mesh('wings', arm, FINISHES.parts, PAINT));
-    let parent: Group = swing;
-    const hinges = Array.from({ length: panels }, (__, order) => {
-      const hinge = namedGroup(`panel ${order}`, parent);
-      hinge.position.x = order === 0 ? 0.7 : step;
-      hinge.add(skins.mesh('wings', sheet, front, PAINT));
-      parent = hinge;
-      return hinge;
-    });
-    return { swing, hinges };
-  });
+  const arms = instanced(skins.mesh('wings', armGeometry(), FINISHES.parts, PAINT), count);
+  const sheets = instanced(skins.mesh('wings', sheet, front, PAINT), count * panels);
+  holder.add(arms, sheets);
+  context.tracker.track(arms);
+  context.tracker.track(sheets);
   context.anchors.set('wings', anchorAt(holder, tipToTip * 0.27, 0.05, -tipToTip * 0.27));
+  let shown = -1;
   return {
     show(open) {
-      holder.visible = module.group.visible;
+      if (open === shown) return;
+      shown = open;
       wings.forEach(({ swing, hinges }, index) => {
-        const from = index * WING_LAG;
-        const share = (open - from) / (1 - WING_LAG * (count - 1));
+        const share = (open - index * WING_LAG) / (1 - WING_LAG * (count - 1));
         swing.rotation.z = STOWED * (1 - smoothstep(share, 0, 0.45));
         hinges.forEach((hinge, order) => {
           const fold = 1 - smoothstep(share, 0.4 + order * 0.12, 0.75 + order * 0.12);
           hinge.rotation.z = order === 0 ? 0 : (order % 2 ? 1 : -1) * FOLDED * fold;
         });
       });
+      frames.updateMatrixWorld(true);
+      wings.forEach(({ swing, hinges }, index) => {
+        arms.setMatrixAt(index, swing.matrixWorld);
+        hinges.forEach((hinge, order) =>
+          sheets.setMatrixAt(index * panels + order, hinge.matrixWorld),
+        );
+      });
+      arms.instanceMatrix.needsUpdate = true;
+      sheets.instanceMatrix.needsUpdate = true;
     },
   };
 }
@@ -224,8 +265,7 @@ export function buildModule(context: PartContext, piece: Piece): Wings {
       { ...FINISHES.paint, map, metalness: 0.25, roughness: 0.4 },
       PAINT,
     ),
-    skins.mesh('module', place(moduleDetails()), FINISHES.parts, PAINT),
-    skins.mesh('module', place(engineGeometry()), FINISHES.nozzle, PAINT),
+    skins.mesh('module', place(joined([moduleDetails(), engineGeometry()])), FINISHES.parts, PAINT),
   );
   piece.anchor('module', 80.6, 0, topRadius);
   return buildWings(context, piece);
@@ -297,19 +337,44 @@ function paintTiles(sheet: Sheet): void {
 }
 
 export interface Cabin {
-  readonly door: Mesh;
-  readonly closed: Mesh;
-  readonly shield: Mesh;
+  show(open: number, covered: boolean): void;
 }
 
 export interface CabinPlan {
-  readonly group: Group;
-  readonly skins: Skins;
+  readonly holder: Holder;
   readonly cover: Piece;
   readonly burn: Burn;
 }
 
-export function buildCabin(context: PartContext, { group, skins, cover, burn }: CabinPlan): Cabin {
+function roofGeometry(top: number): BufferGeometry {
+  return joined([
+    tinted(
+      lathe(
+        [
+          [top - 0.35, CABIN.topRadius],
+          [top - 0.3, 0.5],
+        ],
+        { segments: 40 },
+      ),
+      '#5d6167',
+    ),
+    tinted(
+      lathe(
+        [
+          [top - 0.32, 0.5],
+          [top - 0.05, 0.48],
+          [top - 0.02, 0.4],
+          [top - 0.02, 0],
+        ],
+        { segments: 32 },
+      ),
+      '#8d9298',
+    ),
+  ]);
+}
+
+export function buildCabin(context: PartContext, { holder, cover, burn }: CabinPlan): Cabin {
+  const { group, skins } = holder;
   const burnt = burntLook(PAINT, burn, CABIN.span[0]);
   const map = context.tracker.track(
     paintedSheet(
@@ -323,47 +388,24 @@ export function buildCabin(context: PartContext, { group, skins, cover, burn }: 
       paintTiles,
     ),
   );
-  const finish = { ...FINISHES.tiles, map };
-  const { from, to } = CABIN_CUT;
-  const closed = skins.mesh(
-    'cabin',
-    lathe(CABIN_SKIN, { from: to, to: from + 2 * Math.PI, segments: 72 }),
-    finish,
+  const opening = new Opening(context, holder, {
+    part: 'cabin',
+    finish: { ...FINISHES.tiles, map },
+    look: burnt,
+    range: CABIN_CUT,
+    shape: (from, to) => lathe(CABIN_SKIN, { from, to, segments: 72 }),
+  });
+  opening.addInside(
+    skins.mesh('cabin', cabinInside(CABIN_SKIN.slice(0, 3)), FINISHES.inside, LIVED_IN),
+  );
+  const top = CABIN.span[1];
+  const ends = skins.mesh(
+    'heatShield',
+    joined([tinted(lathe(SHIELD, { segments: 72 }), ROCKET.shield), roofGeometry(top)]),
+    FINISHES.scorched,
     burnt,
   );
-  const door = skins.mesh('cabin', lathe(CABIN_SKIN, { from, to, segments: 72 }), finish, burnt);
-  const shield = skins.mesh('heatShield', lathe(SHIELD, { segments: 72 }), FINISHES.shield, burnt);
-  const top = CABIN.span[1];
-  const roof = skins.mesh(
-    'cabin',
-    joined([
-      tinted(
-        lathe(
-          [
-            [top - 0.35, CABIN.topRadius],
-            [top - 0.3, 0.5],
-          ],
-          { segments: 40 },
-        ),
-        '#5d6167',
-      ),
-      tinted(
-        lathe(
-          [
-            [top - 0.32, 0.5],
-            [top - 0.05, 0.48],
-            [top - 0.02, 0.4],
-            [top - 0.02, 0],
-          ],
-          { segments: 32 },
-        ),
-        '#8d9298',
-      ),
-    ]),
-    FINISHES.parts,
-    PAINT,
-  );
-  group.add(closed, door, shield, roof);
+  group.add(ends);
   const lid = cover.skins.mesh(
     'cabin',
     tinted(
@@ -384,7 +426,14 @@ export function buildCabin(context: PartContext, { group, skins, cover, burn }: 
   cover.group.add(lid);
   context.anchors.set('cabin', anchorAt(group, -0.9, 85, 1.5));
   context.anchors.set('heatShield', anchorAt(group, 1.2, CABIN.span[0] - 0.05, 0.6));
-  return { door, closed, shield };
+  return {
+    show(open, covered) {
+      const shown = !covered || open > 0;
+      opening.show(open, shown);
+      ends.visible = shown;
+      lid.visible = shown;
+    },
+  };
 }
 
 function paintCover(sheet: Sheet): void {
@@ -396,7 +445,7 @@ function paintCover(sheet: Sheet): void {
   band(sheet, 83.12, 83.2, '#6d6a64');
 }
 
-export function buildTower(context: PartContext, tower: Piece): void {
+export function buildTower(context: PartContext, tower: Piece): Opening {
   const { group, skins, pivot } = tower;
   const place = (geometry: BufferGeometry) => geometry.translate(0, -pivot, 0);
   const shell: Profile = [
@@ -413,7 +462,14 @@ export function buildTower(context: PartContext, tower: Piece): void {
   const map = context.tracker.track(
     paintedSheet({ bottom: 83.1, top: 89.2, radius: 2.6, width: 1024, height: 512 }, paintCover),
   );
-  group.add(skins.mesh('escapeTower', place(lathe(shell)), { ...FINISHES.paint, map }, PAINT));
+  const opening = new Opening(context, tower, {
+    part: 'escapeTower',
+    finish: { ...FINISHES.paint, map },
+    look: PAINT,
+    range: CABIN_CUT,
+    shape: (from, to) => lathe(shell, { from, to }),
+  });
+  opening.addInside(skins.mesh('escapeTower', coverInside(shell), FINISHES.inside, INSIDE));
   const parts: BufferGeometry[] = [];
   const add = (geometry: BufferGeometry, color: string) => parts.push(tinted(geometry, color));
   add(
@@ -463,6 +519,7 @@ export function buildTower(context: PartContext, tower: Piece): void {
   }
   group.add(skins.mesh('escapeTower', place(joined(parts)), FINISHES.parts, PAINT));
   tower.anchor('escapeTower', 95, 0.4, 0.2);
+  return opening;
 }
 
 export interface Panels {
@@ -485,19 +542,17 @@ export function buildPanels(piece: Piece): Panels {
     0,
   );
   const finish = { color: ROCKET.white, roughness: 0.5, metalness: 0, side: DoubleSide };
-  const holders = [0, 1, 2].map((index) => {
-    const holder = namedGroup(`panel ${index}`, group);
-    holder.rotation.y = index * THIRD + 0.35;
-    const mesh = skins.mesh('module', outer, finish, PAINT);
-    holder.add(mesh);
-    return mesh;
-  });
+  const thirds = instanced(skins.mesh('module', outer, finish, PAINT), 3);
+  group.add(thirds);
+  const [placed, moved] = [new Matrix4(), new Matrix4()];
   return {
     show(spread, turn) {
-      holders.forEach((mesh) => {
-        mesh.position.z = spread;
-        mesh.rotation.x = turn;
+      [0, 1, 2].forEach((index) => {
+        moved.makeRotationX(turn).setPosition(0, 0, spread);
+        placed.makeRotationY(index * THIRD + 0.35).multiply(moved);
+        thirds.setMatrixAt(index, placed);
       });
+      thirds.instanceMatrix.needsUpdate = true;
     },
   };
 }

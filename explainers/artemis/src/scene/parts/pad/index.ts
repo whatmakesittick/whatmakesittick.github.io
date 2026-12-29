@@ -67,13 +67,15 @@ export function* buildPad(context: PartContext): Steps<Pad> {
   anchors.set('launchTower', anchorAt(group, -5.6, 92, LAUNCHER.tower.z + 6));
   return {
     group,
-    setState({ pad, map, pose }) {
+    setState({ pad, map, pose, view }) {
       const near = map === null && pose.focus === PAD_FOCUS;
       group.visible = near && pad.groundY > LOWEST_M;
       group.position.set(pad.groundX, pad.groundY, 0);
+      deck.visible = view !== 'engines';
       arms.rotation.y = -ARMS_SWING * pad.arms;
       masts.forEach(({ hinge, side }) => {
         hinge.rotation.x = side * MAST_SWING * pad.arms;
+        hinge.visible = deck.visible && !(view === 'fitting' && side > 0);
       });
     },
   };
