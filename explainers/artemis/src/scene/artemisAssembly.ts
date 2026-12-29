@@ -9,6 +9,7 @@ import { Air } from './parts/air';
 import type { PartContext, SceneUnit } from './parts/context';
 import { buildDome, skyMaps } from './parts/dome';
 import { buildChutes } from './parts/chutes';
+import { buildFitting } from './parts/fitting';
 import { buildHeat } from './parts/heat';
 import { buildPlume } from './parts/plume';
 import { buildSmoke } from './parts/smoke';
@@ -46,6 +47,9 @@ export function* composeArtemis(
   const pad = yield* buildPad(context);
   root.add(pad.group);
   yield;
+  const fitting = buildFitting(context);
+  root.add(fitting.group);
+  yield;
   const plume = buildPlume(context, rocket.axis);
   const smoke = buildSmoke(context, plume.glow);
   const stars = buildStars(context);
@@ -57,7 +61,19 @@ export function* composeArtemis(
   const sun = buildSunlight(air);
   const sunLight = sun.light;
   root.add(sunLight, sunLight.target);
-  const units: SceneUnit[] = [sun, dome, rocket, pad, plume, smoke, stars, heat, sea, chutes];
+  const units: SceneUnit[] = [
+    sun,
+    dome,
+    rocket,
+    pad,
+    fitting,
+    plume,
+    smoke,
+    stars,
+    heat,
+    sea,
+    chutes,
+  ];
   let state = first;
   let waiting = true;
   void maps.moonArrives.then(() => {

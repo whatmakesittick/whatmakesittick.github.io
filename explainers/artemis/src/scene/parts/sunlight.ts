@@ -1,17 +1,20 @@
 import { DirectionalLight } from 'three';
 import { lerp, smoothstep } from '@core/math';
-import type { AssemblyState } from '../../ids';
-import { scaled } from '../../model/vectors';
+import type { AssemblyState, Point } from '../../ids';
+import { PIPE } from '../../model/scale';
+import { scaled, sum } from '../../model/vectors';
 import type { Air } from './air';
 
 const MAP_SIZE = 2048;
 const DISTANCE = 300;
-const REACH = { pad: 78, climb: 62, space: 13, chutes: 60 } as const;
+const REACH = { pad: 78, climb: 62, space: 13, chutes: 60, fitting: 1.7 } as const;
+const CENTRE: Point = [0, 0, 0];
 const MOON = { tone: '#9dbcff', power: 1.9, outshone: 0.02 } as const;
 const BIAS = { normal: 0.6, depth: -0.0004 } as const;
 
 function reachAt({ unit, run, view }: AssemblyState): number {
   if (view === 'whole') return REACH.climb;
+  if (view === 'fitting') return REACH.fitting;
   if (run.kind === 'kept') return unit < 17 ? REACH.pad : REACH.climb;
   const off = smoothstep(unit, 16, 18);
   const free = smoothstep(unit, 45, 50);
@@ -49,7 +52,10 @@ export function buildSunlight(air: Air): Sunlight {
       const byMoon = day === 0 && shine > 0;
       if (byMoon) light.color.set(MOON.tone).multiplyScalar(shine);
       else light.color.setRGB(r, g, b);
-      light.position.set(...scaled(byMoon ? state.sky.moon : state.sky.sun, DISTANCE));
+      const from = scaled(byMoon ? state.sky.moon : state.sky.sun, DISTANCE);
+      const at = state.view === 'fitting' ? PIPE.at : CENTRE;
+      light.position.set(...sum(from, at));
+      light.target.position.set(...at);
     },
   };
 }
