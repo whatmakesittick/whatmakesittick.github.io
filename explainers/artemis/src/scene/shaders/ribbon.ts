@@ -3,12 +3,12 @@ import { OUTPUT_GLSL } from './glsl';
 export const RIBBON_VERTEX = /* glsl */ `
 attribute vec3 aBefore;
 attribute vec3 aAfter;
-attribute vec3 aTone;
+attribute vec4 aTone;
 attribute vec4 aLine;
 attribute float aSide;
 uniform vec2 uView;
 uniform float uDots;
-varying vec3 vTone;
+varying vec4 vTone;
 varying vec4 vLine;
 varying float vSide;
 varying float vCore;
@@ -35,7 +35,7 @@ export const RIBBON_FRAGMENT = /* glsl */ `
 uniform float uReached;
 uniform float uTime;
 uniform float uPower;
-varying vec3 vTone;
+varying vec4 vTone;
 varying vec4 vLine;
 varying float vSide;
 varying float vCore;
@@ -46,8 +46,8 @@ void main() {
   float round_ = sqrt(max(0., 1. - pow(away / (vCore + .6), 2.)));
   float glow = exp(-away / max(vCore, .8) * 1.15);
   float dashed = vLine.w > 0. ? smoothstep(.02, .08, abs(fract(vLine.w * 1.) - .5) - .16) : 1.;
-  float power = uPower * mix(1., mix(.3, dashed, step(.0001, vLine.w)), coming);
-  vec3 light = vTone * (core * (.55 + .75 * round_) + glow * .22) + vec3(1., .96, .86) * core * pow(round_, 6.) * .12 * (1. - coming);
+  float power = uPower * vTone.w * mix(1., mix(.3, dashed, step(.0001, vLine.w)), coming);
+  vec3 light = vTone.rgb * (core * (.55 + .75 * round_) + glow * .22) + vec3(1., .96, .86) * core * pow(round_, 6.) * .12 * (1. - coming);
   gl_FragColor = vec4(light * power, 1.);
   ${OUTPUT_GLSL}
   gl_FragColor.a = core * power * .85;

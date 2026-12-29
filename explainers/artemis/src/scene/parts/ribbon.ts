@@ -34,6 +34,7 @@ export interface Strand {
   readonly pixels: number;
   readonly metres?: number;
   shareAt?(index: number): number;
+  strengthAt?(index: number): number;
   dashAt?(index: number): number;
 }
 
@@ -56,8 +57,8 @@ export class Ribbon {
         name,
         new BufferAttribute(new Float32Array(total * SIDES.length * width), width),
       );
-    ['position', 'aBefore', 'aAfter', 'aTone'].forEach((name) => add(name, AXES));
-    add('aLine', FACTS);
+    ['position', 'aBefore', 'aAfter'].forEach((name) => add(name, AXES));
+    ['aTone', 'aLine'].forEach((name) => add(name, FACTS));
     add('aSide', 1);
     const index = sizes.flatMap((size, line) =>
       Array.from({ length: size - 1 }, (_, step) => {
@@ -88,12 +89,13 @@ export class Ribbon {
     const color = new Color(tone).multiplyScalar(power);
     const last = points.length - 1;
     points.forEach((point, step) => {
+      const strength = strand.strengthAt?.(step) ?? 1;
       SIDES.forEach((side, second) => {
         const at = (this.starts[line] + step) * SIDES.length + second;
         attributes.position.setXYZ(at, ...point);
         attributes.aBefore.setXYZ(at, ...points[Math.max(0, step - 1)]);
         attributes.aAfter.setXYZ(at, ...points[Math.min(last, step + 1)]);
-        attributes.aTone.setXYZ(at, color.r, color.g, color.b);
+        attributes.aTone.setXYZW(at, color.r, color.g, color.b, strength);
         const share = strand.shareAt?.(step) ?? NEVER_COMING;
         attributes.aLine.setXYZW(at, share, pixels, metres, strand.dashAt?.(step) ?? 0);
         attributes.aSide.setX(at, side);
