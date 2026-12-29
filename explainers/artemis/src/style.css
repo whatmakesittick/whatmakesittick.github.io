@@ -1,0 +1,104 @@
+:root {
+  --artemis-hydrogen: #8fdcff;
+  --artemis-path: #ffd36b;
+}
+
+:root[data-theme='light'] {
+  --artemis-hydrogen: #1a6585;
+  --artemis-path: #7a5a00;
+}
+
+.chapter .readouts :is(dt, dd) {
+  hyphenate-limit-chars: 14;
+  text-wrap: balance;
+}
+
+.chapter :is(.chip-row, .readouts, .climb-chart) + p {
+  margin-top: 18px;
+}
+
+.chapter .aside {
+  margin: 0 0 16px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.chip[data-action='seal'] {
+  --tone: var(--artemis-hydrogen);
+}
+
+.chip[data-action='framing'] {
+  --tone: var(--artemis-path);
+}
+
+.speed-field .field-value-note {
+  display: none;
+}
+
+.gauge-stack__room {
+  height: 0;
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.stack {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.stack__hull {
+  fill: currentColor;
+  fill-opacity: 0.1;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-width: 1;
+}
+
+.stack__wall {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.45;
+  stroke-width: 0.6;
+}
+
+.stack [data-piece='cabin'] .stack__hull {
+  fill-opacity: 1;
+}
+
+.stack__piece--gone .stack__hull {
+  fill: none;
+  stroke-dasharray: 1.6 2.2;
+  stroke-opacity: 0.5;
+  stroke-width: 0.8;
+}
+
+.stack__piece--gone :is(.stack__tank, .stack__solid) {
+  display: none;
+}
+
+.climb-chart {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  max-width: 520px;
+  margin: 20px 0 16px;
+}
+
+.climb-chart__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
+@container (max-width: 620px) {
+  .gauge {
+    display: none;
+  }
+}
