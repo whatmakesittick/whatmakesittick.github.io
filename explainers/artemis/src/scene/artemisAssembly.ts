@@ -10,13 +10,18 @@ import type { PartContext, SceneUnit } from './parts/context';
 import { buildDome, skyMaps } from './parts/dome';
 import { buildChutes } from './parts/chutes';
 import { buildFitting } from './parts/fitting';
+import { buildFlames } from './parts/flames';
+import { buildGhosts } from './parts/ghosts';
 import { buildHeat } from './parts/heat';
+import { buildMap } from './parts/map';
 import { buildPlume } from './parts/plume';
+import { buildSkyAnchors } from './parts/skyAnchors';
 import { buildSmoke } from './parts/smoke';
 import { buildPad } from './parts/pad';
 import { buildRocket } from './parts/rocket';
 import { buildSea } from './parts/sea';
 import { buildStars } from './parts/stars';
+import { buildTrail } from './parts/trail';
 import { buildSunlight } from './parts/sunlight';
 import { regionBox } from './pose';
 import type { MaterialLibrary } from '@core/scene/materials';
@@ -56,7 +61,22 @@ export function* composeArtemis(
   const heat = buildHeat(context);
   const sea = buildSea(context);
   const chutes = buildChutes(context);
-  root.add(plume.light, smoke.mesh, stars.points, heat.group, sea.mesh, chutes.group);
+  const map = buildMap(context);
+  const ghosts = buildGhosts(context);
+  const trail = buildTrail(context);
+  const flames = buildFlames(context, rocket.axis);
+  const labels = buildSkyAnchors(context, root);
+  root.add(
+    map.group,
+    ghosts.group,
+    trail.mesh,
+    plume.light,
+    smoke.mesh,
+    stars.points,
+    heat.group,
+    sea.mesh,
+    chutes.group,
+  );
   yield;
   const sun = buildSunlight(air);
   const sunLight = sun.light;
@@ -73,6 +93,11 @@ export function* composeArtemis(
     heat,
     sea,
     chutes,
+    map,
+    ghosts,
+    trail,
+    flames,
+    labels,
   ];
   let state = first;
   let waiting = true;

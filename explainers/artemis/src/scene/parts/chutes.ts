@@ -8,9 +8,10 @@ import {
   Vector2,
 } from 'three';
 import type { BufferGeometry } from 'three';
-import { FULL_TURN } from '@core/math';
+import { FULL_TURN, lerp, smoothstep } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
-import type { AssemblyState } from '../../ids';
+import { anchorAt } from '@core/scene/parts';
+import type { AssemblyState, Point } from '../../ids';
 import { CABIN, CHUTES } from '../../model/scale';
 import { LAYERS } from '../constants';
 import { axisPoint } from '../pose';
@@ -91,6 +92,21 @@ function cords(): BufferGeometry {
   return hung(geometry);
 }
 
+const LABELLED = { mains: 1, drogues: 4 } as const;
+const SINK_SHARE = 0.62;
+const LEAST_ABOVE_SEA = 1.5;
+
+function crownAt([hang, fall]: readonly [Hang, Fall], slack: number, seaY: number): Point {
+  const [turn, tilt, length, radius] = hang;
+  const [turned, fallen, late] = fall;
+  const down = smoothstep(slack, late, late + SINK_SHARE);
+  const [round, lean] = [lerp(turn, turned, down), lerp(tilt, fallen, down * down)];
+  const reach = length + radius * FULL_OPEN;
+  const aside = reach * Math.sin(lean);
+  const height = Math.max(reach * Math.cos(lean), seaY + LEAST_ABOVE_SEA);
+  return [aside * Math.sin(round), height, aside * Math.cos(round)];
+}
+
 export interface Chutes extends SceneUnit {
   readonly group: Group;
 }
@@ -126,6 +142,11 @@ export function buildChutes(context: PartContext): Chutes {
   lines.frustumCulled = false;
   lines.raycast = () => undefined;
   group.add(unpicked(canopy), lines);
+  const labels = {
+    mains: anchorAt(group, 0, 0, 0),
+    drogues: anchorAt(group, 0, 0, 0),
+  };
+  context.anchors.set('mains', labels.mains).set('drogues', labels.drogues);
   return {
     group,
     setState({ chutes, pose, map, pad }: AssemblyState) {
@@ -136,6 +157,11 @@ export function buildChutes(context: PartContext): Chutes {
       uOpen.value.set(mains, drogues);
       uSlack.value = slack;
       uSeaY.value = pad.groundY - group.position.y;
+      labels.mains.visible = mains > 0;
+      labels.drogues.visible = drogues > 0;
+      (['mains', 'drogues'] as const).forEach((part) =>
+        labels[part].position.set(...crownAt(HANGS[LABELLED[part]], slack, uSeaY.value)),
+      );
     },
   };
 }

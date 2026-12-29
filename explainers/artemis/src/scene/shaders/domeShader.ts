@@ -6,6 +6,8 @@ import { SEA_GLSL } from './sea';
 import { MOUND } from '../constants';
 import { SHADE_GLSL } from './shade';
 
+export const BAND_TILT = 1.05;
+
 export const DOME_VERTEX = /* glsl */ `
 varying vec3 vRay;
 uniform mat4 uUnproject;
@@ -66,6 +68,8 @@ const float MOUND_M = ${f(MOUND.height)};
 uniform mat3 uToGlobe;
 uniform vec3 uGlare;
 uniform float uMoonShine;
+uniform float uStars;
+uniform mat3 uSpace;
 const vec3 MOONLIGHT = vec3(.36, .52, .9);
 uniform float uPixel;
 uniform float uNearPad;
@@ -87,6 +91,17 @@ ${DITHER_GLSL}
 
 ${SEA_GLSL}
 
+vec3 milkyWay(vec3 d) {
+  vec3 s = d * uSpace;
+  float rise = dot(s, vec3(0., ${f(Math.cos(BAND_TILT))}, ${f(Math.sin(BAND_TILT))}));
+  float band = exp(-rise * rise * 26.);
+  vec4 wide = noiseLod(s * .7 + .2, 0.);
+  vec4 fine = noiseLod(s * 2.6 + wide.rgb * .2, 0.);
+  float dust = smoothstep(.42, .7, wide.g * .6 + fine.r * .5) * exp(-rise * rise * 130.);
+  float glow = band * (.35 + 1.1 * smoothstep(.3, .75, wide.r * .65 + fine.g * .45));
+  return mix(vec3(.62, .74, 1.), vec3(1., .86, .72), fine.a) * glow * (1. - .8 * dust) * .0125;
+}
+
 void main() {
   vec3 d = normalize(vRay);
   float h = max(uHeightKm + dot(cameraPosition, uUp) * .001, .002);
@@ -103,6 +118,8 @@ void main() {
   vec3 behind = vec3(0.);
   float disc = smoothstep(.99998, .9999893, ahead);
   behind += vec3(1., .96, .9) * disc * 90.;
+
+  if (uStars > 0.) behind += milkyWay(d) * uStars;
 
   float moonAcross = uMoonKm * length(cross(d, uMoon));
   float moonAlong = uMoonKm * dot(d, uMoon);

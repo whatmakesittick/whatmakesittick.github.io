@@ -11,15 +11,14 @@ import {
   RepeatWrapping,
   SRGBColorSpace,
   Texture,
-  Vector3,
 } from 'three';
 import { readCities, readCoast } from '@core/earth/earthData';
 import type { EarthData } from '@core/earth/earthData';
 import { MASK_PLANS, biomeMap, landMask } from '@core/earth/landMasks';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
-import type { SkyReading } from '../../ids';
-import { cross } from '../../model/vectors';
+import type { AssemblyState, Direction, SkyReading } from '../../ids';
+import { cross, scaled, sum } from '../../model/vectors';
 import { LAYERS } from '../constants';
 import type { MoonData } from '../geometry/moonData';
 import { readMoon } from '../geometry/moonData';
@@ -121,7 +120,19 @@ export function* skyMaps(
   };
 }
 
-export function globeTurn(matrix: Matrix3, { earthPole, earthPrime }: SkyReading): Matrix3 {
+type Globe = Pick<SkyReading, 'earthPole' | 'earthPrime'>;
+
+function onMap({ sky, place }: AssemblyState): Globe {
+  const reach = Math.hypot(place.moonX, place.moonY);
+  const [cos, sin] = [place.moonX / reach, place.moonY / reach];
+  const turned = (way: Direction): Direction => {
+    const [x, y, north] = sum(...sky.axes.map((axis, at) => scaled(axis, way[at])));
+    return [x * cos + y * sin, north, x * sin - y * cos];
+  };
+  return { earthPole: turned(sky.earthPole), earthPrime: turned(sky.earthPrime) };
+}
+
+export function globeTurn(matrix: Matrix3, { earthPole, earthPrime }: Globe): Matrix3 {
   const east = cross(earthPole, earthPrime);
   return matrix.set(...earthPrime, ...east, ...earthPole);
 }
@@ -133,10 +144,8 @@ export interface Dome extends SceneUnit {
 export function buildDome(context: PartContext, maps: SkyMaps): Dome {
   const { air, tracker, software } = context;
   const uToGlobe = { value: new Matrix3() };
-  const uMoon = vector();
   const uMoonFace = vector();
   const uMoonNorth = vector();
-  const uMoonKm = level(1);
   const uUnproject = { value: new Matrix4() };
   const uCameraWorld = { value: new Matrix4() };
   const material = shaded(
@@ -145,13 +154,14 @@ export function buildDome(context: PartContext, maps: SkyMaps): Dome {
     {
       ...maps.uniforms,
       uToGlobe,
-      uMoon,
+      uMoon: air.moon.way,
       uMoonFace,
       uMoonNorth,
-      uMoonKm,
+      uMoonKm: air.moon.km,
       uUnproject,
       uCameraWorld,
       uGlare: air.glare,
+      uSpace: air.space,
     },
     {
       vertexShader: DOME_VERTEX,
@@ -170,16 +180,18 @@ export function buildDome(context: PartContext, maps: SkyMaps): Dome {
     uUnproject.value.copy(camera.projectionMatrixInverse);
     uCameraWorld.value.copy(camera.matrixWorld);
   };
-  const face = new Vector3();
   return {
     mesh,
-    setState({ sky, map }) {
-      mesh.visible = map === null;
-      globeTurn(uToGlobe.value, sky);
-      uMoon.value.set(...sky.moon);
-      uMoonFace.value.copy(face.set(...sky.moonFace));
+    setState(state) {
+      const { sky } = state;
+      globeTurn(uToGlobe.value, state.map ? onMap(state) : sky);
+      if (state.map) {
+        uMoonFace.value.set(-1, 0, 0);
+        uMoonNorth.value.set(0, 1, 0);
+        return;
+      }
+      uMoonFace.value.set(...sky.moonFace);
       uMoonNorth.value.set(...sky.north);
-      uMoonKm.value = sky.moonKm;
     },
   };
 }

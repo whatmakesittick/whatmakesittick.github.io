@@ -1,18 +1,37 @@
-import { AdditiveBlending, BufferAttribute, BufferGeometry, Matrix3, Points } from 'three';
+import {
+  AdditiveBlending,
+  BufferAttribute,
+  BufferGeometry,
+  Matrix3,
+  Matrix4,
+  Points,
+  Quaternion,
+  Vector3,
+} from 'three';
 import { FULL_TURN } from '@core/math';
 import { seededRandom } from '@core/random';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import type { AssemblyState } from '../../ids';
 import { EARTH_RADIUS_KM, MOON_RADIUS_KM } from '../../model/scale';
 import { LAYERS } from '../constants';
+import { BAND_TILT } from '../shaders/domeShader';
 import { f } from '../shaders/glsl';
-import { level, shaded, vector } from './context';
+import { level, shaded } from './context';
 import type { PartContext, SceneUnit } from './context';
 
 const STARS = 1800;
 const SEED = 1969;
 const AXES = 3;
-const BAND = { share: 0.42, width: 0.24, tilt: 1.05 } as const;
+const BAND = { share: 0.42, width: 0.24, tilt: BAND_TILT } as const;
+
+const OVER_MAP = new Matrix3().setFromMatrix4(
+  new Matrix4().makeRotationFromQuaternion(
+    new Quaternion().setFromUnitVectors(
+      new Vector3(0, Math.cos(BAND.tilt), Math.sin(BAND.tilt)),
+      new Vector3(0.35, -0.42, 0.86).normalize(),
+    ),
+  ),
+);
 
 const VERTEX = /* glsl */ `
 attribute float aBright;
@@ -38,7 +57,7 @@ void main() {
   float size = 1.1 + 1.9 * aBright;
   gl_PointSize = size * uDots;
   float warmth = fract(position.x * 91.7);
-  vTone = mix(vec3(.72, .84, 1.), vec3(1., .87, .72), warmth * warmth) * (.3 + 1.5 * aBright) * clear * uStars;
+  vTone = mix(vec3(.72, .84, 1.), vec3(1., .87, .72), warmth * warmth) * (.4 + 1.8 * aBright) * clear * uStars;
   vec4 place = projectionMatrix * vec4(mat3(viewMatrix) * way, 1.);
   gl_Position = clear * uStars < .01 ? vec4(2., 2., 2., 1.) : place.xyww;
 }
@@ -78,14 +97,12 @@ export interface Stars extends SceneUnit {
 }
 
 export function buildStars(context: PartContext): Stars {
-  const uSpace = { value: new Matrix3() };
-  const uMoon = vector();
-  const uMoonKm = level(1);
+  const uSpace = context.air.space;
   const uDots = level(1);
   const material = shaded(
     context,
     UNDIMMED_GROUP,
-    { uSpace, uMoon, uMoonKm, uDots },
+    { uSpace, uMoon: context.air.moon.way, uMoonKm: context.air.moon.km, uDots },
     {
       vertexShader: VERTEX,
       fragmentShader: FRAGMENT,
@@ -106,10 +123,9 @@ export function buildStars(context: PartContext): Stars {
     points,
     setState({ sky, map }: AssemblyState) {
       const [right, up, toViewer] = sky.axes;
-      uSpace.value.set(...right, ...up, ...toViewer);
-      uMoon.value.set(...sky.moon);
-      uMoonKm.value = sky.moonKm;
-      points.visible = map === null && context.air.uniforms.uStars.value > 0;
+      if (map) uSpace.value.copy(OVER_MAP);
+      else uSpace.value.set(...right, ...up, ...toViewer);
+      points.visible = context.air.uniforms.uStars.value > 0;
     },
   };
 }

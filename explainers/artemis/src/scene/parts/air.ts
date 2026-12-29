@@ -1,8 +1,14 @@
-import { Color, Vector2, Vector3 } from 'three';
+import { Color, Matrix3, Vector2, Vector3 } from 'three';
 import type { Camera, Texture, WebGLRenderer } from 'three';
 import { smoothstep } from '@core/math';
-import type { AssemblyState, Direction, SkyReading } from '../../ids';
-import { EARTH_RADIUS_KM, METRES_PER_KM, MOON_RADIUS_KM, PAD_FOCUS } from '../../model/scale';
+import type { AssemblyState, Direction, MapReading, SkyReading } from '../../ids';
+import {
+  EARTH_RADIUS_KM,
+  MAP_KM,
+  METRES_PER_KM,
+  MOON_RADIUS_KM,
+  PAD_FOCUS,
+} from '../../model/scale';
 import { cross, dot, scaled } from '../../model/vectors';
 import { sunThrough, surroundingsOf } from '../airLight';
 import { MOUND } from '../constants';
@@ -74,6 +80,9 @@ export class Air {
     uNoise: { value: null as Texture | null },
   };
   readonly glare = { value: new Color() };
+  readonly space = { value: new Matrix3() };
+  readonly moon = { way: { value: new Vector3() }, km: { value: 1 } };
+  private overMap: MapReading | null = null;
   sunSeen = 1;
   moonSeen = 1;
   private readonly size = new Vector2();
@@ -81,10 +90,44 @@ export class Air {
   readonly measure = (renderer: WebGLRenderer, _scene: unknown, camera: Camera): void => {
     const { height } = renderer.getDrawingBufferSize(this.size);
     this.uniforms.uPixel.value = 2 / (camera.projectionMatrix.elements[5] * height);
+    if (this.overMap) this.lookOver(this.overMap, camera.position);
   };
 
-  setState({ sky, pad, place, pose }: AssemblyState): void {
+  private lookOver({ moon }: MapReading, from: Vector3): void {
+    const { uUp, uHeightKm } = this.uniforms;
+    uUp.value.copy(from).normalize();
+    uHeightKm.value = from.length() * MAP_KM - EARTH_RADIUS_KM;
+    const { way, km } = this.moon;
+    way.value.set(...moon).sub(from);
+    km.value = way.value.length() * MAP_KM;
+    way.value.normalize();
+  }
+
+  private showMap(map: MapReading): void {
     const { uniforms } = this;
+    this.overMap = map;
+    uniforms.uSun.value.set(...map.sun);
+    [uniforms.uGoldSun, uniforms.uGoldSky, uniforms.uShade].forEach(({ value }) =>
+      value.set(1, 1, 1),
+    );
+    [uniforms.uEvening, uniforms.uNearPad, uniforms.uOpenSea, uniforms.uMoonShine].forEach(
+      (uniform) => {
+        uniform.value = 0;
+      },
+    );
+    uniforms.uStars.value = 1;
+    this.glare.value.setRGB(0, 0, 0);
+  }
+
+  setState({ sky, pad, place, pose, map }: AssemblyState): void {
+    const { uniforms } = this;
+    this.moon.way.value.set(...sky.moon);
+    this.moon.km.value = sky.moonKm;
+    this.overMap = null;
+    if (map) {
+      this.showMap(map);
+      return;
+    }
     const up = scaled(sky.earth, -1);
     const onLand = place.heightKm < EARTH_RADIUS_KM && pose.focus === PAD_FOCUS;
     const below = onLand ? MOUND.height : 0;

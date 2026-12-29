@@ -1,6 +1,6 @@
 import type { Group } from 'three';
 import { smoothstep } from '@core/math';
-import { anchorAt, namedGroup } from '@core/scene/parts';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
 import { MOMENTS } from '../../../model/moments';
 import { applyPose } from '../../pose';
@@ -47,7 +47,6 @@ export function* buildRocket(context: PartContext): Steps<Rocket> {
   yield;
   const tower = buildTower(context, pieces.tower);
   const panels = buildPanels(pieces.panels);
-  context.anchors.set('orion', anchorAt(axis, 0, 83, 2.4));
   const cut = new Easing(OPENING_S, context.stillness);
   let covered = true;
   const showOrion = (open: number) => {
