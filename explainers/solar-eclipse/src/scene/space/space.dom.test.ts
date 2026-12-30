@@ -19,6 +19,8 @@ import { earthsBetween } from './parts/row';
 import { ARRIVING } from './shaders/row';
 
 const FRAME_S = 0.05;
+const SLIDE_UNITS = 0.05;
+const HOP = 0.02;
 const LABEL_ROOM_PX = { top: 44, side: 20 } as const;
 const PARTS = PART_IDS.slice(0, PART_IDS.indexOf('moonAugust') + 1);
 const MONTHS: Inputs = { ...OPENING, preset: 'months' };
@@ -318,6 +320,38 @@ describe('the space world', () => {
     expect(shown(world, 'pinKyiv')).toBe(true);
     expect(shown(world, 'trackNow')).toBe(true);
     world.update(1, 5);
+    expect(world.update(FRAME_S, 5)).toBe(false);
+  });
+
+  it.each([
+    ['aug2', 14, 83],
+    ['last', 24, 60],
+  ] as const)('slides the name of the path of %s along without a hop', (event, from, to) => {
+    const { world, show } = open({}, { ...TRACK, event }, from);
+    const part = event === 'last' ? 'trackLast' : 'trackNow';
+    const places = Array.from({ length: Math.round((to - from) / SLIDE_UNITS) }, (_, step) => {
+      show({ ...TRACK, event }, from + step * SLIDE_UNITS);
+      return [placeOf(world, part), placeOf(world, 'spot')];
+    });
+    const paces = places.slice(1).map((now, at) => {
+      const [name, spot] = now.map((place, which) => place.distanceTo(places[at][which]));
+      return name / spot;
+    });
+    const hops = paces.slice(1).map((pace, at) => Math.abs(pace - paces[at]));
+    expect(Math.max(...hops)).toBeLessThan(HOP);
+  });
+
+  it('takes the name of the path away while it changes to the other side of the spot', () => {
+    const { world, show } = open({ stillness: false }, TRACK, 80);
+    world.update(1, 5);
+    expect(shown(world, 'trackNow')).toBe(true);
+    const ahead = placeOf(world, 'trackNow');
+    show(TRACK, 84);
+    expect(world.update(FRAME_S, 5)).toBe(true);
+    expect(shown(world, 'trackNow')).toBe(false);
+    expect(placeOf(world, 'trackNow').distanceTo(ahead)).toBeGreaterThan(0.5);
+    world.update(1, 5);
+    expect(shown(world, 'trackNow')).toBe(true);
     expect(world.update(FRAME_S, 5)).toBe(false);
   });
 

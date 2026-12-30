@@ -1,5 +1,6 @@
 import { Color, DoubleSide, Mesh } from 'three';
 import type { Group, Object3D, Vector3 } from 'three';
+import { clamp } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { anchorAt } from '@core/scene/parts';
 import type { SpaceReading } from '../../../ids';
@@ -24,6 +25,7 @@ const TRACKS = [
 ] as const satisfies readonly { event: DrawnTrackId; tone: string; rests: number }[];
 
 type Track = (typeof TRACKS)[number];
+type BuiltTrack = ReturnType<typeof buildTrack>;
 
 function buildTrack(context: SpaceContext, globe: Group, { event, tone, rests }: Track) {
   const { middle, north, south } = trackOf(event);
@@ -62,13 +64,55 @@ function buildTrack(context: SpaceContext, globe: Group, { event, tone, rests }:
   };
 }
 
-function pointAhead(points: readonly Vector3[], spot: Vector3): Vector3 {
-  let nearest = 0;
-  points.forEach((point, at) => {
-    if (point.distanceToSquared(spot) < points[nearest].distanceToSquared(spot)) nearest = at;
-  });
-  const isAway = (point: Vector3) => point.distanceTo(spot) >= AHEAD;
-  return points.slice(nearest).find(isAway) ?? points.findLast(isAway) ?? points[nearest];
+type Side = 'ahead' | 'behind' | 'rest';
+
+interface Berth {
+  readonly side: Side;
+  readonly at: Vector3;
+}
+
+function awayFrom(spot: Vector3, points: readonly Vector3[]): Vector3 | null {
+  const gaps = points.map((point) => point.distanceTo(spot));
+  const nearest = gaps.indexOf(Math.min(...gaps));
+  const next = gaps.findIndex((gap, at) => at > nearest && gap >= AHEAD);
+  if (next < 0) return null;
+  const share = (AHEAD - gaps[next - 1]) / (gaps[next] - gaps[next - 1]);
+  return points[next - 1].clone().lerp(points[next], clamp(share, 0, 1));
+}
+
+function berthBeside(spot: Vector3, { points, rest }: BuiltTrack): Berth {
+  const ahead = awayFrom(spot, points);
+  if (ahead) return { side: 'ahead', at: ahead };
+  const behind = awayFrom(spot, points.toReversed());
+  return behind ? { side: 'behind', at: behind } : { side: 'rest', at: rest };
+}
+
+class Buoy {
+  readonly anchor: Object3D;
+  private side: Side | null = null;
+  private readonly surfacing: Ease;
+
+  constructor(globe: Group, stillness: boolean) {
+    this.anchor = anchorAt(globe, 0, 0, 0);
+    this.surfacing = new Ease(EASE_S.mark, stillness, 1);
+  }
+
+  get isUp(): boolean {
+    return this.surfacing.settled;
+  }
+
+  moor({ side, at }: Berth, isFirst: boolean): void {
+    if (side !== this.side && !isFirst) {
+      this.surfacing.restart();
+      this.surfacing.aim(1);
+    }
+    this.side = side;
+    this.anchor.position.copy(at);
+  }
+
+  advance(deltaSeconds: number): boolean {
+    return this.surfacing.advance(deltaSeconds);
+  }
 }
 
 export interface Tracks {
@@ -78,34 +122,38 @@ export interface Tracks {
 
 export function buildTracks(context: SpaceContext, globe: Group): Tracks {
   const tracks = TRACKS.map((track) => buildTrack(context, globe, track));
-  const anchors: Partial<Record<DrawnTrackId, Object3D>> = {
-    aug2: anchorAt(globe, 0, 0, 0),
-    last: anchorAt(globe, 0, 0, 0),
-  };
-  context.anchors.set('trackNow', anchors.aug2 as Object3D);
-  context.anchors.set('trackLast', anchors.last as Object3D);
+  const [now, last] = [0, 1].map(() => new Buoy(globe, context.stillness));
+  const buoys: Partial<Record<DrawnTrackId, Buoy>> = { aug2: now, last };
+  context.anchors.set('trackNow', now.anchor);
+  context.anchors.set('trackLast', last.anchor);
   const paint = () =>
     tracks.forEach(({ event, mesh, uPower, ease }) => {
       uPower.value = ease.value;
       mesh.visible = ease.value > 0;
-      const anchor = anchors[event];
-      if (anchor) anchor.visible = mesh.visible;
+      const buoy = buoys[event];
+      if (buoy) buoy.anchor.visible = mesh.visible && buoy.isUp;
     });
   return {
     setState({ tracks: { shown, chosen }, spot, axes }, isFirst) {
       const alone = chosen === 'feb6';
       const under = spot && vectorOf(onEarth(axes, spot.at));
-      tracks.forEach(({ event, points, rest, ease }) => {
+      tracks.forEach((track) => {
+        const { event, rest, ease } = track;
         const isHere = shown && (event === 'feb6') === alone;
         const power = event === chosen ? POWER.chosen : POWER.other;
         ease.aim(isHere ? power : 0);
         if (isFirst) ease.finish();
-        anchors[event]?.position.copy(under && event === chosen ? pointAhead(points, under) : rest);
+        const follows = under !== null && event === chosen;
+        buoys[event]?.moor(
+          follows ? berthBeside(under, track) : { side: 'rest', at: rest },
+          isFirst,
+        );
       });
       paint();
     },
     update(deltaSeconds) {
-      const moving = tracks.filter(({ ease }) => ease.advance(deltaSeconds)).length > 0;
+      const eases = [...tracks.map(({ ease }) => ease), now, last];
+      const moving = eases.filter((ease) => ease.advance(deltaSeconds)).length > 0;
       if (moving) paint();
       return moving;
     },
