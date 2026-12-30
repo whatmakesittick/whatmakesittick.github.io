@@ -22,7 +22,7 @@ export const RIM_LIGHT = { depth: 2500 / SUN_KM, thicker: 2, thickerBelow: 4 } a
 export const EXPOSURE = {
   middle: 6,
   corona: 2.2,
-  latitude: 0.66,
+  latitude: { shorter: 0.9, longer: 0.66 },
   skyLatitude: 0.25,
   whitens: { from: 5, to: 11 },
   earthshine: { from: 6, to: 10 },
@@ -38,6 +38,8 @@ export const GLARE = {
   star: 1.3,
   starReach: 0.36,
 } as const;
+
+export const SLIVER = { from: 0.97, to: 0.995, glow: 0.3 } as const;
 
 export const CLOSENESS = { distance: 11.5, power: 1.28, least: 0.03, most: 1.5 } as const;
 

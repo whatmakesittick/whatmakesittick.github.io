@@ -149,8 +149,10 @@ void main() {
     col = 1. - (1. - col) * exp(-glareAt(p, r) * vec3(1., .96, .895));
   }
   vec3 filtered = vec3(pow(shine, .28), .76 * pow(shine, .62), .35 * pow(shine, 1.15)) * open;
+  if (uFilter > 0.) filtered = 1. - (1. - filtered) * exp(-glareAt(p, r) * vec3(1., .5, .13));
   float hair = clamp(1.2 - abs(up) / px, 0., 1.) * (1. - open) * uOutline * (1. - .3 * uFilter);
-  col = mix(mix(col, filtered, uFilter), vec3(1., .72, .32), hair);
+  vec3 line = mix(vec3(1., .72, .32), vec3(.38, .45, .56), uFilter);
+  col = mix(mix(col, filtered, uFilter), line, hair);
   gl_FragColor = vec4(col + (hash(gl_FragCoord.xy) - .5) / 170., 1);
 }
 `;

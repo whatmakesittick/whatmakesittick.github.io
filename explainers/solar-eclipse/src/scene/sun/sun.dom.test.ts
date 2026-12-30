@@ -121,6 +121,20 @@ describe('the Sun through a telescope', () => {
     );
   });
 
+  it('lets the thin piece beside a moved Moon glow, but no wide one and no total one', () => {
+    const { world, uniforms } = open(50, { stillness: false });
+    const glow = (moonKm: number | null, unit = 50) => {
+      world.setState(...read(unit, { preset: 'discs', place: 'luxor', moonKm }));
+      return uniforms.uGlints.value[0].z;
+    };
+    expect(glow(382_000)).toBeGreaterThan(0);
+    expect(glow(385_000)).toBeGreaterThan(0);
+    expect([glow(382_000, 10), glow(403_000), glow(357_000)]).toEqual([0, 0, 0]);
+    glow(382_000);
+    for (let step = 0; step < 10; step += 1) world.update(FRAME_S, CROWN_DISTANCE);
+    expect(world.update(FRAME_S, CROWN_DISTANCE)).toBe(false);
+  });
+
   it('stays still in the dark and shimmers only while beads shine', () => {
     const { world } = open(50, { stillness: false });
     expect(world.update(FRAME_S, CROWN_DISTANCE)).toBe(false);

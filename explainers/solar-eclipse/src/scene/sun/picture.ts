@@ -16,7 +16,7 @@ import type { Texture } from 'three';
 import { clamp, lerp } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { ResourceTracker } from '@core/scene/resources';
-import type { SunReading } from '../../ids';
+import type { LocalLook, SunReading } from '../../ids';
 import { EARTH_KM, MOON_RADIUS, beadsAt, diamondOf } from '../../model';
 import type { Bead, RimProfile } from '../../model';
 import type { WorldResources } from '../worlds';
@@ -29,6 +29,7 @@ import {
   OUTLINE,
   PLANE_SIZE,
   RIM_LIGHT,
+  SLIVER,
   SOLAR_NORTH,
 } from './constants';
 import { FLAME_SHAPES } from './flames';
@@ -82,6 +83,10 @@ function shareOf(value: number, { from, to }: { readonly from: number; readonly 
   return clamp((value - from) / (to - from), 0, 1);
 }
 
+function sliverOf({ kind, covered }: LocalLook): number {
+  return kind === 'total' ? 0 : shareOf(covered, SLIVER);
+}
+
 export class SunPicture {
   readonly mesh: Mesh;
   brightest: Bead | null = null;
@@ -123,8 +128,10 @@ export class SunPicture {
     uMoon.value.set(look.offset[0], look.offset[1], look.ratio / (MOON_RADIUS * EARTH_KM));
     uTurns.value.set(zenithAngle - SOLAR_NORTH, zenithAngle);
     uOutline.value = outline ? OUTLINE : 0;
-    const beads = !filter && canGlint(look) ? beadsAt(this.rim, look, zenithAngle) : [];
-    this.shine(beads, outline ? GLARE.clean : 1);
+    const sliver = filter && outline ? sliverOf(look) : 0;
+    const shines = (!filter || sliver > 0) && canGlint(look);
+    const beads = shines ? beadsAt(this.rim, look, zenithAngle) : [];
+    this.shine(beads, sliver > 0 ? SLIVER.glow * sliver : outline ? GLARE.clean : 1);
     this.wanted = { filter: Number(filter), exposure };
     if (this.jumps) this.shown = { ...this.wanted };
     this.develop();
@@ -143,7 +150,7 @@ export class SunPicture {
       shown.exposure = approach(shown.exposure, wanted.exposure, deltaSeconds / EASE_S.exposure);
       this.develop();
     }
-    const flickers = this.shimmers && this.light > 0;
+    const flickers = this.shimmers && this.light > 0 && shown.filter < 1;
     if (flickers) this.uniforms.uTime.value += deltaSeconds;
     return eases || flickers;
   }
@@ -169,7 +176,8 @@ export class SunPicture {
     const stops = exposure - EXPOSURE.middle;
     const iris = 1 + (this.light / IRIS.light) ** IRIS.power;
     uFilter.value = filter;
-    uGain.value = (EXPOSURE.corona * 2 ** (stops * EXPOSURE.latitude)) / iris;
+    const latitude = EXPOSURE.latitude[stops < 0 ? 'shorter' : 'longer'];
+    uGain.value = (EXPOSURE.corona * 2 ** (stops * latitude)) / iris;
     uSky.value = 2 ** (stops * EXPOSURE.skyLatitude) / iris;
     uFace.value = shareOf(exposure, EXPOSURE.earthshine) / iris;
     uWhite.value = shareOf(exposure, EXPOSURE.whitens);
