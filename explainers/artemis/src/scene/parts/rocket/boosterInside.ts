@@ -16,7 +16,8 @@ const WALL = 0.13;
 const CASING = R - WALL;
 const [FIRST] = segments;
 const LAST = segments[segments.length - 1];
-const LEAST_THICK = 0.02;
+const LEAST_THICK = 0.01;
+const BURNED_SHARE = (CASING - hollowRadius) / (BOOSTER.propellantRadius - hollowRadius);
 const STAR = { reach: 0.78, seconds: 30 } as const;
 const TONES = {
   wall: '#6f6a63',
@@ -81,6 +82,10 @@ function frameGeometry(hull: Profile) {
   ]);
 }
 
+function shownHollow({ fire }: AssemblyState): number {
+  return hollowRadius + (fire.hollowRadius - hollowRadius) * BURNED_SHARE;
+}
+
 export interface BoosterFill {
   setState(state: AssemblyState): void;
 }
@@ -115,11 +120,12 @@ export function boosterInsides(context: PartContext, hull: Profile) {
         skins.mesh('propellant', grain, finish, look),
       ] as const;
     },
-    setState({ fire, seconds }: AssemblyState) {
-      uHollow.value = fire.hollowRadius;
+    setState(state: AssemblyState) {
+      const { fire, seconds } = state;
+      uHollow.value = shownHollow(state);
       uStar.value = 1 - Math.min(1, Math.max(0, seconds / STAR.seconds));
       uBurn.value = Math.min(1, fire.boosters * 2.5);
     },
-    left: ({ fire }: AssemblyState) => fire.hollowRadius < CASING - LEAST_THICK,
+    left: (state: AssemblyState) => shownHollow(state) < CASING - LEAST_THICK,
   };
 }
