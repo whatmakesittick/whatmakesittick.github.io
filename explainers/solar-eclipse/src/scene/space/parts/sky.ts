@@ -1,0 +1,105 @@
+import { BackSide, CylinderGeometry, Mesh, Points, SphereGeometry, Vector2, Vector3 } from 'three';
+import type { Group } from 'three';
+import { FULL_TURN } from '@core/math';
+import { seededRandom } from '@core/random';
+import { UNDIMMED_GROUP } from '@core/scene/materials';
+import type { Shadow } from '../../../ids';
+import { MOON_RADIUS, coneRadius } from '../../../model';
+import type { ConeId } from '../../../model';
+import { AIR, LAYERS } from '../constants';
+import { COVERING, GLOWING, level, shaded, unpicked } from '../context';
+import type { SpaceContext } from '../context';
+import { AIR_FRAGMENT, AIR_VERTEX } from '../shaders/air';
+import { CONE_FRAGMENT, CONE_VERTEX } from '../shaders/cones';
+import { STARS_FRAGMENT, STARS_VERTEX } from '../shaders/stars';
+import { geometryOf } from './strip';
+
+const SHELL_SEGMENTS = [64, 40] as const;
+const STARS = { count: 1400, seed: 1919 } as const;
+const CONE = { sides: 28, steps: { full: 14, small: 10, software: 7 } } as const;
+
+export function buildAir(context: SpaceContext, stage: Group): { value: Vector3 } {
+  const uPole = { value: new Vector3() };
+  const material = shaded(
+    context,
+    UNDIMMED_GROUP,
+    { uPole },
+    { vertexShader: AIR_VERTEX, fragmentShader: AIR_FRAGMENT, side: BackSide, ...GLOWING },
+  );
+  const geometry = context.tracker.track(new SphereGeometry(AIR.shell, ...SHELL_SEGMENTS));
+  const mesh = unpicked(new Mesh(geometry, material), LAYERS.air);
+  mesh.name = 'air';
+  stage.add(mesh);
+  return uPole;
+}
+
+export interface ConeReach {
+  readonly ground: number;
+  readonly end: number;
+  readonly lands: number;
+}
+
+export interface Cones {
+  draw(shadow: Omit<Shadow, 'd' | 'mu'>, moon: Vector3, reach: ConeReach): void;
+}
+
+export function buildCones(context: SpaceContext, stage: Group): Cones {
+  const uniforms = {
+    uMoon: { value: new Vector3() },
+    uSpread: { value: new Vector2() },
+    uEnd: level(),
+    uLands: level(1),
+  };
+  const geometry = new CylinderGeometry(1, 1, 1, CONE.sides);
+  geometry.rotateX(Math.PI / 2).translate(0, 0, 0.5);
+  const { full, small, software } = CONE.steps;
+  const steps = context.small ? small : full;
+  const material = shaded(context, UNDIMMED_GROUP, uniforms, {
+    vertexShader: CONE_VERTEX,
+    fragmentShader: CONE_FRAGMENT,
+    defines: { STEPS: context.software ? software : steps },
+    ...COVERING,
+    side: BackSide,
+    depthTest: false,
+  });
+  const mesh = unpicked(new Mesh(context.tracker.track(geometry), material), LAYERS.cones);
+  mesh.name = 'cones';
+  stage.add(mesh);
+  return {
+    draw(shadow, moon, { ground, end, lands }) {
+      uniforms.uMoon.value.copy(moon);
+      uniforms.uEnd.value = end;
+      uniforms.uLands.value = lands;
+      const spread = (cone: ConeId) =>
+        (coneRadius(shadow as Shadow, cone, ground) - MOON_RADIUS) / (moon.z - ground);
+      uniforms.uSpread.value.set(spread('pale'), spread('dark'));
+    },
+  };
+}
+
+export function buildStars(context: SpaceContext, root: Group): Points {
+  const random = seededRandom(STARS.seed);
+  const [places, bright]: [number[], number[]] = [[], []];
+  for (let star = 0; star < STARS.count; star += 1) {
+    const [turn, rise] = [random() * FULL_TURN, 2 * random() - 1];
+    const wide = Math.sqrt(1 - rise * rise);
+    places.push(wide * Math.cos(turn), rise, wide * Math.sin(turn));
+    bright.push(random() ** 6);
+  }
+  const geometry = geometryOf({ position: [3, places], aBright: [1, bright] }, []);
+  geometry.setIndex(null);
+  const uDots = level(1);
+  const material = shaded(
+    context,
+    UNDIMMED_GROUP,
+    { uDots },
+    { vertexShader: STARS_VERTEX, fragmentShader: STARS_FRAGMENT, ...GLOWING },
+  );
+  const points = unpicked(new Points(context.tracker.track(geometry), material), LAYERS.stars);
+  points.name = 'stars';
+  points.onBeforeRender = (renderer) => {
+    uDots.value = renderer.getPixelRatio();
+  };
+  root.add(points);
+  return points;
+}
