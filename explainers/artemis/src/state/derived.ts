@@ -124,9 +124,9 @@ const VIEWS: Readonly<Record<Run['kind'], readonly ViewUntil[]>> = {
 };
 
 const GHOST_VIEWS: Readonly<Record<Run['kind'], readonly ViewUntil[]>> = {
-  flight: [PAD_UNTIL, [45, 'climb'], [93.1, 'whole'], [99, 'chutes'], [Infinity, 'standing']],
+  flight: [PAD_UNTIL, CLIMB_UNTIL, [93.1, 'whole'], [99, 'chutes'], [Infinity, 'standing']],
   kept: VIEWS.kept,
-  aimed: [PAD_UNTIL, [45, 'climb'], [Infinity, 'whole']],
+  aimed: [PAD_UNTIL, CLIMB_UNTIL, [Infinity, 'whole']],
 };
 
 const BOOSTER_VIEW = { from: 12, to: 30 } as const;
