@@ -8,6 +8,15 @@
   --artemis-path: #7a5a00;
 }
 
+@media (max-width: 899px) {
+  .scene-label__text {
+    width: max-content;
+    max-width: 10.9em;
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
 .chapter .readouts :is(dt, dd) {
   hyphenate-limit-chars: 14;
   text-wrap: balance;
