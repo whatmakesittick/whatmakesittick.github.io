@@ -20,13 +20,7 @@ import {
 import { SHOTS, viewPose } from './cameraViews';
 import { axisPoint, regionBox } from './pose';
 import { SCENE_OPTIONS } from './sceneOptions';
-import {
-  EVERY_STAGE,
-  PHONE_EXPANDED,
-  PHONE_PAGE,
-  TALL_PHONE_PAGE,
-  areaOf,
-} from './stages.testkit';
+import { EVERY_STAGE, PHONE_EXPANDED, PHONE_PAGE, TALL_PHONE_PAGE, areaOf } from './stages.testkit';
 
 const PHONES = [PHONE_PAGE, TALL_PHONE_PAGE, PHONE_EXPANDED];
 const TOLERANCE_PX = 1;
