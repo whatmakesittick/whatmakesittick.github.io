@@ -74,6 +74,12 @@ describe('the speed of the dark spot', () => {
     expect(liveSpeed(at(50))).toBeGreaterThan(2000);
     expect(liveSpeed(at(50, { event: 'feb6' }))).toBeNull();
   });
+
+  it('is gone when the Moon is too far out for a dark spot', () => {
+    const luxor = { sight: 'sun', place: 'luxor' } as const;
+    expect(liveSpeed(at(50, { ...luxor, moonKm: 360_000 }))).toBeGreaterThan(2000);
+    expect(liveSpeed(at(50, { ...luxor, moonKm: 400_000 }))).toBeNull();
+  });
 });
 
 describe('the days of the chapters', () => {

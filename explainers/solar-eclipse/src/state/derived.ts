@@ -97,8 +97,12 @@ export const seenSun = remembered<SeenSun>((run, ut, probeKm) =>
     : sunAtTheMarker(run, ut, probeKm),
 );
 
-export const liveSpeed = remembered<number | null>(({ event }, ut) =>
-  spotAt(event, ut)?.dark ? spotSpeed(event, ut) : null,
+function reachesTheGround({ event, place, moonKm }: Run): boolean {
+  return moonKm === null || circumstancesOf(event, place, moonKm).kind === 'total';
+}
+
+export const liveSpeed = remembered<number | null>((run, ut) =>
+  spotAt(run.event, ut)?.dark && reachesTheGround(run) ? spotSpeed(run.event, ut) : null,
 );
 
 export function shareCovered(state: MomentSource): number {
