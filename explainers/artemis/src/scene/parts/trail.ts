@@ -2,7 +2,7 @@ import type { Mesh } from 'three';
 import { smoothstep } from '@core/math';
 import type { AssemblyState, Direction, PieceId, Point, TrailPoint } from '../../ids';
 import { MOMENTS } from '../../model/moments';
-import { CABIN, CORE, MODULE, TOWER, UPPER } from '../../model/scale';
+import { BOOSTER, CABIN, CORE, MODULE, TOWER, UPPER } from '../../model/scale';
 import { dot, scaled } from '../../model/vectors';
 import { ROUTE } from '../../theme';
 import { LAYERS } from '../constants';
@@ -28,6 +28,7 @@ const CLOSE_M = 0.5;
 const CLEAR = 1.2;
 const FLAME_M = { boosters: 110, engines: 60, upper: 16, orion: 9, grows: 4 } as const;
 const LEAST = 1e-3;
+const ROUNDED = 0.7;
 
 interface Leg {
   readonly points: readonly Point[];
@@ -43,11 +44,12 @@ interface Leaving {
 type Ends = Readonly<Record<'flown' | 'coming', Leaving>>;
 
 function endsOf(state: AssemblyState): Ends {
-  const { pieces, pose } = state;
-  const isOn = (piece: PieceId) => pieces[piece].state === 'on';
-  const foot = FEET.find(({ piece }) => isOn(piece))?.at ?? CABIN.span[0];
-  const tip = isOn('tower') ? TOWER.span[1] : CABIN.span[1];
-  const girth = isOn('core') ? CORE.radius : UPPER.radius;
+  const { pieces, pose, show } = state;
+  const isSeen = (piece: PieceId) => show.gone || pieces[piece].state === 'on';
+  const foot = FEET.find(({ piece }) => isSeen(piece))?.at ?? CABIN.span[0];
+  const tip = isSeen('tower') ? TOWER.span[1] : CABIN.span[1];
+  const single = isSeen('core') ? CORE.radius : UPPER.radius;
+  const girth = show.gone ? BOOSTER.offset + BOOSTER.radius : single;
   return {
     flown: { end: pose.focus - foot, girth, flame: flameLength(state) },
     coming: { end: tip - pose.focus, girth, flame: CLOSE_M },
@@ -118,6 +120,10 @@ export function buildTrail(context: PartContext): Trail {
       const look = { ...LOOK, tone: ROUTE.real };
       const { nose } = state.pose;
       const ends = endsOf(state);
+      const { uFoot, uTip, uGirth } = ribbon.hull;
+      uGirth.value = ends.flown.girth;
+      uFoot.value.set(...scaled(nose, ROUNDED * uGirth.value - ends.flown.end));
+      uTip.value.set(...scaled(nose, ends.coming.end - ROUNDED * uGirth.value));
       const flown = legOf(trail.slice(0, HALF).toReversed(), nose, ends.flown);
       const coming = legOf(trail.slice(HALF), nose, ends.coming);
       ribbon.write(0, {
