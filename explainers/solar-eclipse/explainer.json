@@ -1,0 +1,13 @@
+{
+  "slug": "solar-eclipse",
+  "tags": ["space", "earth", "physics"],
+  "topic": "solar eclipse",
+  "cover": "cover.webp",
+  "entry": "src/index.ts",
+  "chapters": "chapters.html",
+  "locales": ["en", "zh", "es", "uk", "pt", "fr", "de", "ja"],
+  "social": {
+    "image": "social/og-image.png",
+    "alt": "The Moon and its dark shadow on the sunlit Earth over Spain and North Africa, next to the title How a solar eclipse works"
+  }
+}
