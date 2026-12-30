@@ -8,7 +8,13 @@ function meta(title: string): CardMeta {
 
 function entry(slug: string): CatalogueCard {
   return {
-    manifest: { slug, tags: ['mechanics'], cover: 'cover.webp', locales: ['en', 'uk'] },
+    manifest: {
+      slug,
+      tags: ['mechanics'],
+      topic: slug,
+      cover: 'cover.webp',
+      locales: ['en', 'uk'],
+    },
     published: '2026-03-10T09:00:00Z',
   };
 }

@@ -5,7 +5,7 @@ import { pickMoreExplainers, renderMoreExplainers } from './moreExplainers.ts';
 
 function card(slug: string, tags: Tag[], locales: CatalogueCard['manifest']['locales'] = ['en']) {
   return {
-    manifest: { slug, tags, cover: 'cover.webp', locales },
+    manifest: { slug, tags, topic: slug, cover: 'cover.webp', locales },
     published: '2026-03-10T09:00:00Z',
   } satisfies CatalogueCard;
 }

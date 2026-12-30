@@ -336,8 +336,8 @@ function cardMeta({ title, eyebrow, summary }: ExplainerMeta): CardMeta {
 }
 
 function catalogueCard({ manifest, dates }: LoadedExplainer): CatalogueCard {
-  const { slug, tags, cover, locales } = manifest;
-  return { manifest: { slug, tags, cover, locales }, published: dates.published };
+  const { slug, tags, topic, cover, locales } = manifest;
+  return { manifest: { slug, tags, topic, cover, locales }, published: dates.published };
 }
 
 export function catalogueCards(explainers: readonly LoadedExplainer[]): CatalogueCard[] {
