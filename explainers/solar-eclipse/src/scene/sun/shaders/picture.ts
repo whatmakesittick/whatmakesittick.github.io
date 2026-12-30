@@ -148,8 +148,8 @@ void main() {
     }
     col = 1. - (1. - col) * exp(-glareAt(p, r) * vec3(1., .96, .895));
   }
-  vec3 filtered = vec3(pow(shine, .4), .75 * pow(shine, .78), .35 * pow(shine, 1.3)) * open;
-  float hair = clamp(1.2 - abs(up) / px, 0., 1.) * (1. - open) * uOutline * (1. - .5 * uFilter);
+  vec3 filtered = vec3(pow(shine, .28), .76 * pow(shine, .62), .35 * pow(shine, 1.15)) * open;
+  float hair = clamp(1.2 - abs(up) / px, 0., 1.) * (1. - open) * uOutline * (1. - .3 * uFilter);
   col = mix(mix(col, filtered, uFilter), vec3(1., .72, .32), hair);
   gl_FragColor = vec4(col + (hash(gl_FragCoord.xy) - .5) / 170., 1);
 }
