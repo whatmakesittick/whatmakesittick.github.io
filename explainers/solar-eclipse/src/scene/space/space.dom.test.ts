@@ -1,5 +1,5 @@
 import { PerspectiveCamera, Scene, ShaderMaterial, Vector3 } from 'three';
-import type { Mesh, Object3D, Points } from 'three';
+import type { BufferGeometry, Mesh, Object3D, Points } from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { earthData } from '@core/earth/earth.data';
 import { MaterialLibrary } from '@core/scene/materials';
@@ -81,6 +81,11 @@ function shown(world: SpaceWorld, part: PartId): boolean {
   return isShown(world.labelAnchors().get(part) as Object3D);
 }
 
+function cloudDrift({ root }: SpaceWorld): number {
+  const earth = root.getObjectByName('earth') as Mesh<BufferGeometry, ShaderMaterial>;
+  return earth.material.uniforms.uDrift.value;
+}
+
 function picture() {
   return { width: 2, height: 1, close: vi.fn() } as unknown as ImageBitmap;
 }
@@ -114,10 +119,23 @@ describe('the space world', () => {
     });
   });
 
-  it('stands still for a reader who wants no motion and in software', () => {
-    expect(open().world.update(FRAME_S, 5)).toBe(false);
-    expect(open({ stillness: false }).world.update(FRAME_S, 5)).toBe(false);
-    expect(open({ stillness: false, software: false }).world.update(FRAME_S, 5)).toBe(true);
+  it.each([OPENING, { ...OPENING, distance: 'true' }, MONTHS, TRACK] satisfies Inputs[])(
+    'draws nothing more once a paused picture has settled',
+    (inputs) => {
+      const { world } = open({ stillness: false, software: false }, inputs);
+      world.update(1, 5);
+      expect(world.update(FRAME_S, 5)).toBe(false);
+    },
+  );
+
+  it('lets the wind carry the clouds with the clock', () => {
+    const { world, show } = open();
+    const drifts = [10, 50, 90].map((unit) => {
+      show(OPENING, unit);
+      return cloudDrift(world);
+    });
+    expect(drifts).toEqual(drifts.toSorted((a, b) => b - a));
+    expect(new Set(drifts).size).toBe(3);
   });
 
   it('puts the spot on the Strait and hides its label when the shadow misses', () => {

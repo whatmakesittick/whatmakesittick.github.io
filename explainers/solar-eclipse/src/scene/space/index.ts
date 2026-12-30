@@ -10,7 +10,7 @@ import { MOON_DISTANCE_SHRINK, SHRINK_S, drawnDistance } from '../../model';
 import { createShadowUniforms, setShadow } from '../shadowGlsl';
 import { moonOnStage, turnEarth, turnMoon, vectorOf } from '../stage';
 import type { SpaceWorld, WorldResources } from '../worlds';
-import { DRIFT, EASE_S, PAST_THE_EARTH } from './constants';
+import { EASE_S, PAST_THE_EARTH, WIND } from './constants';
 import type { SpaceContext } from './context';
 import { Ease } from './easing';
 import { buildEarth } from './parts/earth';
@@ -67,7 +67,7 @@ export function* composeSpace(
   _firstView: SpaceView,
   coasts: EarthData,
 ): Steps<SpaceWorld> {
-  const { software, stillness } = resources;
+  const { stillness } = resources;
   const tracker = new ResourceTracker();
   const context: SpaceContext = {
     ...resources,
@@ -107,7 +107,6 @@ export function* composeSpace(
   let reading: SpaceReading | null = null;
   let from = glideOf(first);
   let drawn = from;
-  let drifting = 0;
 
   const draw = () => {
     if (!reading) return;
@@ -150,6 +149,7 @@ export function* composeSpace(
     shareTrue.aim(next.distance === 'true' ? 1 : 0);
     if (isFirst) shareTrue.finish();
     earth.turn(next.axes);
+    earth.drift.value = -WIND * Math.sin(next.shadow.mu);
     earth.bold.value = next.months ? BOLD_IN_MONTHS : 1;
     spotMark.visible = next.spot !== null;
     if (next.spot) spotMark.position.copy(vectorOf(next.spot.at));
@@ -183,12 +183,7 @@ export function* composeSpace(
       const dresses = dressed.advance(deltaSeconds);
       if (dresses) show();
       const marks = [tracks.update(deltaSeconds), markers.update(deltaSeconds)].some(Boolean);
-      const drifts = !stillness && !software;
-      if (drifts) {
-        drifting += deltaSeconds;
-        earth.drift.value = DRIFT.reach * Math.sin(drifting * DRIFT.perSecond);
-      }
-      return moves || dresses || marks || drifts;
+      return moves || dresses || marks;
     },
     labelAnchors: () => context.anchors,
     *dress(maps) {
