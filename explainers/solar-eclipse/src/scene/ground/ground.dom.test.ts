@@ -3,6 +3,7 @@ import type { Mesh, Object3D, ShaderMaterial } from 'three';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MaterialLibrary } from '@core/scene/materials';
 import { runNow } from '@core/scene/pacing';
+import { isShown } from '@core/scene/parts';
 import { createSceneTextures } from '@core/scene/textures';
 import type { GroundReading, GroundView, Inputs, PartId } from '../../ids';
 import { OPENING, assemblyStateOf } from '../../model';
@@ -104,9 +105,23 @@ describe('the ground world', () => {
     if (!venus) throw new Error('no Venus');
     const sun = azel(look.azimuthDeg, look.altitudeDeg);
     expect(directionOf(anchors.get('groundSun')).angleTo(sun)).toBeLessThan(0.04);
-    expect(directionOf(anchors.get('groundSun')).y).toBeGreaterThan(sun.y);
     const seen = azel(venus.azimuthDeg, venus.altitudeDeg);
     expect(directionOf(anchors.get('venus')).angleTo(seen)).toBeLessThan(1e-6);
+  });
+
+  it('points at the last light of the Sun, also behind the glasses', () => {
+    open({}, { ...HORIZON, view: { ...HORIZON.view, glasses: true } }, 39);
+    world.root.updateMatrixWorld(true);
+    const label = world.labelAnchors().get('groundSun')!;
+    expect(isShown(label)).toBe(true);
+    const pointsUp = (unit: number) => {
+      const [reading, view] = stateAt(HORIZON, unit);
+      world.setState(reading, view);
+      world.root.updateMatrixWorld(true);
+      const { azimuthDeg, altitudeDeg } = reading.look;
+      return directionOf(label).y > azel(azimuthDeg, altitudeDeg).y;
+    };
+    expect([39, 60].map(pointsUp)).toEqual([false, true]);
   });
 
   it('shows the same picture for the same state, whatever came before', () => {

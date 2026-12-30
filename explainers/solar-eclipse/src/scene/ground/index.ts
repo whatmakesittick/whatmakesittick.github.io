@@ -5,7 +5,7 @@ import { STRUCTURE_GROUP, UNDIMMED_GROUP } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
 import { anchorAt, namedGroup } from '@core/scene/parts';
 import { ResourceTracker } from '@core/scene/resources';
-import type { GroundReading, GroundView, PartId } from '../../ids';
+import type { GroundReading, GroundView, LocalLook, PartId } from '../../ids';
 import { STANDPOINT } from '../../model';
 import { FLOOR } from '../framing';
 import type { StraitGrid } from '../geometry/straitData';
@@ -47,9 +47,11 @@ const LIGHTHOUSE_LABEL_M = 22;
 const FAR_LABELS = {
   morocco: [123, 2.1],
   spain: [62, 0.75],
-  glow: [84, 4],
+  glow: [94, 4],
 } as const satisfies Partial<Record<PartId, readonly [azimuthDeg: number, altitudeDeg: number]>>;
 const EYE = new Vector3(0, STANDPOINT.eyeM, 0);
+const UP = new Vector3(0, 1, 0);
+const LEAST_APART = 1e-3;
 
 function towards(azimuthDeg: number, altitudeDeg: number, away = FAR_LABEL_M): Vector3 {
   return azel(azimuthDeg, altitudeDeg).multiplyScalar(away).add(EYE);
@@ -106,7 +108,15 @@ function* buildOutside(context: GroundContext, strait: StraitGrid): Steps<Mesh[]
   return [land, shore, tower, terrace, floor, ...boats];
 }
 
-function placeAnchors(parent: Object3D): Map<PartId, Object3D> {
+function litEdge({ azimuthDeg, altitudeDeg, offset, separation }: LocalLook): Vector3 {
+  const sun = azel(azimuthDeg, altitudeDeg);
+  const right = new Vector3().crossVectors(sun, UP).normalize();
+  const up = new Vector3().crossVectors(right, sun);
+  const reach = -DRAWN_SUN / Math.max(separation, LEAST_APART);
+  return sun.addScaledVector(right, offset[0] * reach).addScaledVector(up, offset[1] * reach);
+}
+
+function placeAnchors(root: Object3D, parent: Object3D): Map<PartId, Object3D> {
   const anchors = new Map<PartId, Object3D>();
   const mark = (part: PartId, { x, y, z }: Vector3) => anchors.set(part, anchorAt(parent, x, y, z));
   const [x, y, z] = TOWER_AT;
@@ -115,7 +125,7 @@ function placeAnchors(parent: Object3D): Map<PartId, Object3D> {
   mark('spain', towards(...FAR_LABELS.spain));
   mark('glow', towards(...FAR_LABELS.glow));
   mark('crescents', azel(FLOOR.azimuthDeg, 0).multiplyScalar(FLOOR.awayM).setY(FLOOR_M));
-  mark('groundSun', EYE);
+  anchors.set('groundSun', anchorAt(root, 0, EYE.y, 0));
   SKY_PARTS.forEach((part) => mark(part, EYE));
   return anchors;
 }
@@ -150,7 +160,7 @@ export function* composeGround(
   [dome, ...meshes].forEach((mesh) => {
     mesh.onBeforeRender = () => maps.draw();
   });
-  const anchors = placeAnchors(outside);
+  const anchors = placeAnchors(root, outside);
   yield;
 
   const ambient = !stillness && !software;
@@ -167,9 +177,7 @@ export function* composeGround(
     light(uniforms, reading, view);
     maps.spoil();
     lights.setBodies(bodies);
-    const top = azel(look.azimuthDeg, look.altitudeDeg);
-    top.y += DRAWN_SUN * Math.hypot(top.x, top.z);
-    anchors.get('groundSun')?.position.copy(top.multiplyScalar(DOME_M).add(EYE));
+    anchors.get('groundSun')?.position.copy(litEdge(look).multiplyScalar(DOME_M).add(EYE));
     bodies.forEach(({ id, azimuthDeg, altitudeDeg }) => {
       const part = SKY_PARTS.find((each) => each === id);
       if (part) anchors.get(part)?.position.copy(towards(azimuthDeg, altitudeDeg, DOME_M));
