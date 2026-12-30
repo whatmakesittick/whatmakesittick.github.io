@@ -101,10 +101,10 @@ void main() {
   vec3 sea = mix(DEEP, SHELF, shelf * .75) + max(picture - vec3(.0035, .0035, .033), 0.) * water * .5;
   vec3 half_ = normalize(toEye + vec3(0., 0., 1.));
   float shine = max(dot(half_, n), 0.);
-  float rough = 1. + (close + tiny) * .5;
-  float glint = (pow(shine, 60.) * .1 + pow(shine, 420.) * .34) * rough;
+  float rough = 1. + close * 1.6 + tiny * .8;
+  float glint = (pow(shine, 14.) * .042 + pow(shine, 70.) * .05) * rough;
   float mirror = .02 + .98 * pow(1. - facing, 5.);
-  sea = sea * (sun * max(up, 0.) + fill) + sun * glint * smoothstep(0., .2, up) + fill * mirror * .25;
+  sea = sea * (sun * max(up, 0.) + fill) + sun * vec3(1., .94, .82) * glint * smoothstep(0., .2, up) + fill * mirror * .25;
   vec3 ground = mix(land * (sun * max(up, 0.) + fill), sea, water);
   float ice = sky.g * water * (.82 + tiny * .5 + close * .5);
   ground = mix(ground, ICE * (sun * max(up, 0.) + fill), clamp(ice, 0., 1.));
