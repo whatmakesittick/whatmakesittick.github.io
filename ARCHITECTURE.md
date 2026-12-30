@@ -529,13 +529,16 @@ the MHR forward pass: parameter transform, forward kinematics, pose correctives 
   measured once in the rest pose, and a material patch paints the garment colour where they are positive. Colours that
   must dim with their part are registered with the material library as colour swatches of the same group.
 
-## Earth data
+## Earth and Moon data
 
 `src/core/earth` holds what every page with a globe shares: the coastlines and the 2,500 largest cities of the Earth
 (`earth.data.ts`, made by `scripts/earth-data`), `readCoast` and `readCities`, which unpack them, and `landMasks.ts`, which
 paints them into textures. The rest of the globe stays in the explainer. The data is large, so load it only with `await import('@core/earth/earth.data')` in the scene's
 controller: it then has a lazy chunk of its own. `ownChunkOf` in `vite/chunks.ts` keeps the reader out of the `shared`
 and `scene` chunks, so only the pages with a globe pay for it. `THIRD_PARTY_NOTICES.md` carries the notice.
+
+`src/core/moon` holds the colour and the relief of the whole Moon in the same way (`moon.data.ts`, made by
+`scripts/moon-data`), with `readMoon`, which turns them into two pictures. Load it with `await import('@core/moon/moon.data')`.
 
 ## UI toolkit
 

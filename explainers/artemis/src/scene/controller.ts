@@ -13,7 +13,7 @@ import type { Assembly } from './assembly';
 import { CameraGlide } from './cameraGlide';
 import { SHOTS, areaShape, viewPose } from './cameraViews';
 import { Curtain } from './curtain';
-import type { MoonData } from './geometry/moonData';
+import type { MoonData } from '@core/moon/moonData';
 import { isSmall } from './presentLabels';
 import type { ShownPicture } from './presentLabels';
 import { WorldSwitch } from './worldSwitch';
@@ -36,7 +36,7 @@ const ANY_DISTANCE = { min: 0, max: Infinity } as const;
 async function loadMaps(): Promise<Readonly<{ earth: EarthData; moon: MoonData }>> {
   const [{ earthData }, { moonData }] = await Promise.all([
     import('@core/earth/earth.data'),
-    import('./geometry/moon.data'),
+    import('@core/moon/moon.data'),
   ]);
   return { earth: earthData, moon: moonData };
 }

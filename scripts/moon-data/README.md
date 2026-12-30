@@ -1,7 +1,7 @@
 # Moon maps
 
-`explainers/artemis/src/scene/geometry/moon.data.ts` holds the colour and the relief of the whole Moon as two small WebP
-images in base64. The page draws the Moon from them when Orion passes behind it. Both come from the CGI Moon Kit of
+`src/core/moon/moon.data.ts` holds the colour and the relief of the whole Moon as two small WebP
+images in base64. Every page that shows the Moon draws it from them. Both come from the CGI Moon Kit of
 NASA's Scientific Visualization Studio, https://svs.gsfc.nasa.gov/4720, made by Ernie Wright (USRA) with
 Noah Petro (NASA/GSFC) from data of the Lunar Reconnaissance Orbiter. NASA content is generally not subject to copyright in
 the United States (https://www.nasa.gov/nasa-brand-center/images-and-media/).
@@ -19,5 +19,5 @@ The files are listed on the page of the kit and can be fetched from
 (1.3.2 was used), download the two files and run:
 
 ```
-node scripts/artemis-moon/build.ts <lroc_color_2k.jpg> <ldem_4_uint.tif>
+node scripts/moon-data/build.ts <lroc_color_2k.jpg> <ldem_4_uint.tif>
 ```

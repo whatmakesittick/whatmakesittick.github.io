@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { format, resolveConfig } from 'prettier';
 
 const [, , colorFile, heightFile] = process.argv;
-const OUTPUT_FILE = 'explainers/artemis/src/scene/geometry/moon.data.ts';
+const OUTPUT_FILE = 'src/core/moon/moon.data.ts';
 
 const COLOR = { width: 1024, height: 512, quality: 30 } as const;
 const RELIEF_QUALITY = 30;
@@ -28,9 +28,7 @@ const PLAIN = 1;
 const DEPTH = 16;
 
 if (!colorFile || !heightFile) {
-  throw new Error(
-    'usage: node scripts/artemis-moon/build.ts <lroc_color_2k.jpg> <ldem_4_uint.tif>',
-  );
+  throw new Error('usage: node scripts/moon-data/build.ts <lroc_color_2k.jpg> <ldem_4_uint.tif>');
 }
 
 interface HeightMap {
@@ -95,7 +93,7 @@ function webp(input: string, quality: number, options: readonly string[] = []): 
   return readFileSync(output);
 }
 
-const workshop = mkdtempSync(join(tmpdir(), 'artemis-moon-'));
+const workshop = mkdtempSync(join(tmpdir(), 'moon-data-'));
 const greyFile = join(workshop, 'relief.pgm');
 const colorCopy = join(workshop, 'color.jpg');
 writeFileSync(greyFile, greyImage(readHeights(heightFile)));
