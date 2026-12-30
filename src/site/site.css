@@ -43,6 +43,7 @@
 
 .catalogue {
   flex: 1;
+  min-height: 100svh;
   padding-bottom: clamp(48px, 8vh, 96px);
 }
 

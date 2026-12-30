@@ -115,7 +115,10 @@ function storeView({ tag, query }: View): void {
 }
 
 function revealStart(container: HTMLElement): void {
-  if (container.getBoundingClientRect().top < 0) container.scrollIntoView({ block: 'start' });
+  const filter = container.querySelector(FILTER_SELECTOR) ?? container;
+  if (filter.getBoundingClientRect().bottom >= 0) return;
+  container.scrollIntoView({ block: 'start' });
+  revealPressedChip(container);
 }
 
 function isTyping({ target, ctrlKey, metaKey, altKey }: KeyboardEvent): boolean {
@@ -142,7 +145,6 @@ export async function mountCards(
   const show = () => {
     showSelection(container, view.tag);
     showCards(container, cards, view);
-    revealPressedChip(container);
   };
   const fillSearch = () => (searchInput(container).value = view.query);
   let latestRequest = 0;
@@ -153,6 +155,7 @@ export async function mountCards(
     render(container, cards, metas, code);
     fillSearch();
     show();
+    revealPressedChip(container);
   };
   let pendingStore = 0;
   const change = (next: View) => {
@@ -209,6 +212,7 @@ export async function mountCards(
   else {
     fillSearch();
     show();
+    revealPressedChip(container);
   }
   storeView(view);
 }
