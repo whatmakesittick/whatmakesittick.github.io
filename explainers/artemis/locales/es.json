@@ -1,0 +1,311 @@
+{
+  "meta": {
+    "title": "Cómo Artemis va hasta la Luna y vuelve",
+    "eyebrow": "Misión Artemis II",
+    "tagline": "Despega un cohete de unas 2600 toneladas y a casa vuelven solo unas 9. Rodea la Luna con Artemis II y descubre dónde se queda todo lo demás.",
+    "description": "Sigue a Artemis II en 3D desde la rampa hasta el mar, pasando por detrás de la Luna: por qué el cohete suelta partes y cómo frena la cápsula sin motor.",
+    "summary": "Despegan unas 2600 toneladas y solo vuelven unas 9. Rodea la Luna con Artemis II y mira dónde se queda todo lo demás.",
+    "socialAlt": "El cohete Artemis, naranja y blanco, en su plataforma de lanzamiento con la luz dorada de la tarde y el mar detrás, junto al título «Cómo Artemis va hasta la Luna y vuelve»"
+  },
+  "stage": {
+    "label": "Modelo interactivo del vuelo de Artemis II, desde la plataforma de lanzamiento, alrededor de la Luna y hasta el mar",
+    "gauge": "El vuelo ahora"
+  },
+  "timeline": {
+    "label": "Desarrollo del vuelo",
+    "phases": "Ir a una parte del vuelo",
+    "speed": "Velocidad de reproducción",
+    "describe": "{{time}}: {{detail}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}} veces la velocidad normal",
+    "phase": {
+      "fuel": "Cuenta atrás",
+      "boost": "Propulsores",
+      "climb": "Ascenso",
+      "orbit": "En órbita",
+      "moon": "Vuelta a la Luna",
+      "home": "Amerizaje",
+      "fall": "Caída",
+      "arrival": "Regreso"
+    },
+    "jump": {
+      "fuel": "Ir al llenado de los tanques",
+      "boost": "Ir al despegue",
+      "climb": "Ir al momento en que se sueltan los propulsores",
+      "orbit": "Ir a la primera vuelta a la Tierra",
+      "moon": "Ir al impulso hacia la Luna",
+      "home": "Ir al amerizaje",
+      "fall": "Ir al momento en que el cohete pesado vuelve a caer",
+      "arrival": "Ir al regreso a la Tierra"
+    },
+    "detail": {
+      "fuel": "se llenan los tanques y después arrancan los motores",
+      "boost": "los propulsores y los cuatro motores empujan juntos el cohete",
+      "climb": "los cuatro motores siguen empujando solos",
+      "orbit": "Orion da una vuelta a la Tierra",
+      "moon": "Orion rodea la Luna y vuelve sin usar el motor",
+      "home": "la cápsula frena en el aire y cae al mar",
+      "fall": "el cohete va demasiado lento y vuelve a caer",
+      "arrival": "Orion vuelve a la Tierra, pero no por el camino correcto"
+    }
+  },
+  "controls": {
+    "label": "Controles del modelo",
+    "look": "Aspecto",
+    "lookOptions": {
+      "outside": "Por fuera",
+      "cut": "En sección"
+    },
+    "sealOptions": {
+      "one": "Una junta",
+      "two": "Dos juntas"
+    },
+    "engineOptions": {
+      "e2047": "2047",
+      "e2059": "2059",
+      "e2062": "2062",
+      "e2061": "2061"
+    },
+    "stagingOptions": {
+      "drop": "Soltar lo que sobra",
+      "keep": "Quedarse con todo"
+    },
+    "framingOptions": {
+      "beside": "Junto a Orion",
+      "path": "Todo el camino"
+    },
+    "groups": {
+      "seal": "Juntas de la conexión",
+      "engine": "Elige un motor",
+      "staging": "Qué hacer con las partes vacías",
+      "framing": "Desde dónde mirar"
+    },
+    "views": {
+      "path": {
+        "name": "Trayectoria",
+        "short": "Trayectoria",
+        "hint": "Mostrar la trayectoria (P)"
+      },
+      "gone": {
+        "name": "Lo que ya no está",
+        "short": "Lo que ya no está",
+        "hint": "Mostrar las partes que ya no están (G)"
+      },
+      "labels": {
+        "name": "Etiquetas",
+        "short": "Etiquetas",
+        "hint": "Mostrar los nombres de las partes (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Tiempo",
+    "height": "Altura sobre la Tierra",
+    "speed": "Velocidad",
+    "mass": "Masa que queda"
+  },
+  "units": {
+    "tonnes": "{{value}} t",
+    "aboutTonnes": "unas {{value}} t",
+    "tank": "{{value}} t, al {{percent}} %",
+    "kilometres": "{{value}} km",
+    "kmh": "{{value}} km/h",
+    "aboutKmh": "unos {{value}} km/h",
+    "aboutPercent": "alrededor del {{value}} %",
+    "aboutKilonewtons": "unos {{value}} kN",
+    "seconds": "{{value}} s",
+    "duration": "{{hours}} h {{minutes}} min",
+    "minutesShort": "{{value}} min",
+    "toSplash": "{{minutes}} min {{seconds}} s",
+    "inWater": "en el agua",
+    "clock": {
+      "toHours": "{{hours}} h {{minutes}} min para el despegue",
+      "toMinutes": "{{minutes}} min para el despegue",
+      "toSeconds": "{{seconds}} s para el despegue",
+      "seconds": "{{seconds}} s",
+      "minutes": "{{minutes}} min {{seconds}} s",
+      "hours": "{{hours}} h {{minutes}} min",
+      "days": "{{days}} d {{hours}} h"
+    },
+    "engineFlights": {
+      "e2047": "15 vuelos en transbordadores",
+      "e2059": "5 vuelos en transbordadores",
+      "e2062": "ninguno, era nuevo",
+      "e2061": "2 vuelos en transbordadores",
+      "none": "elige un motor"
+    },
+    "engineStory": {
+      "e2047": "voló también en el último viaje de un transbordador",
+      "e2059": "hasta este vuelo, siempre había vuelto del espacio",
+      "e2062": "se construyó con piezas de la época de los transbordadores",
+      "e2061": "sustituyó a otro motor que tenía una fuga",
+      "none": "elige un motor"
+    },
+    "outcome": {
+      "miss": "pasa de largo a unos {{value}} km de la Tierra",
+      "home": "vuelve a casa",
+      "steep": "entra en el aire con demasiada inclinación, a unos {{value}}°"
+    },
+    "push": {
+      "same": "igual que en el vuelo real",
+      "slower": "{{value}} km/h menos",
+      "faster": "{{value}} km/h más"
+    },
+    "brake": {
+      "none": "casi nada todavía",
+      "air": "el aire",
+      "drogues": "dos paracaídas pequeños",
+      "mains": "tres paracaídas principales",
+      "water": "el mar"
+    }
+  },
+  "chapters": {
+    "cold": {
+      "fill": "Tiempo desde que empezó el llenado",
+      "empty": "Vacíos",
+      "full": "Llenos",
+      "hydrogen": "Hidrógeno",
+      "oxygen": "Oxígeno",
+      "rocket": "Cohete entero",
+      "scale": "Aquí el reloj no va siempre al mismo ritmo. Ocho minutos de ascenso y nueve días de vuelo tienen que caber en la misma barra, así que unas partes pasan mucho más deprisa que otras. La NASA informó de cuándo empezó y terminó el llenado de cada tanque, y los niveles intermedios los hemos dibujado nosotros. En la realidad no verías ni el hidrógeno que se escapa ni el helio que lo arrastra, y apenas la llama de los cuatro motores, por eso los hemos hecho un poco visibles. También hemos aclarado algo las sombras, porque en el espacio serían casi negras."
+    },
+    "boosters": {
+      "burn": "Segundos desde el despegue",
+      "lit": "Recién encendidos",
+      "empty": "Agotados",
+      "thrust": "Empuje de los dos propulsores",
+      "share": "Parte del empuje total",
+      "left": "Propelente que queda",
+      "scale": "La NASA no ha publicado los datos exactos del ascenso de Artemis II. Por eso la altura y la velocidad siguen el plan previsto para este vuelo, y la masa, los datos de un cohete igual que voló en 2022. Entre los valores conocidos del empuje, la línea la hemos trazado nosotros. No encontramos ninguna cifra sobre la anchura del hueco, así que lo que ves es una estimación nuestra."
+    },
+    "core": {
+      "drink": "Lo que gastan los cuatro motores",
+      "drinkValue": "unos 5700 litros por segundo",
+      "burn": "Cuánto tiempo funcionan",
+      "burnValue": "unos 8 minutos",
+      "flights": "Vuelos antes de este",
+      "story": "Su historia",
+      "scale": "Para la comparación hemos contado 150 litros por bañera. La altura y la velocidad siguen el plan de la NASA para Artemis II, porque los datos exactos del vuelo no se han publicado. De día, la llama de estos motores se ve todavía menos que aquí, así que la hemos hecho un poco más brillante."
+    },
+    "keep": {
+      "chart": "Gráfico de la velocidad a lo largo del tiempo. En el vuelo real, el cohete alcanza unos 28 400 km/h al cabo de unos 8 minutos. Si se queda con todo, solo llega a unos 19 400 km/h y no alcanza los 26 600 km/h que necesita para no caer.",
+      "need": "para no caer",
+      "lineDrop": "vuelo real",
+      "lineKeep": "con todo a cuestas",
+      "mass": "Masa al apagarse los motores",
+      "speed": "Velocidad al apagarse los motores",
+      "needed": "Velocidad para no caer",
+      "neededValue": "unos 26 600 km/h",
+      "scale": "Un cohete que se quede con todo no ha volado nunca, así que hemos calculado su vuelo nosotros, con el mismo propelente y los mismos tiempos de funcionamiento. El modelo se detiene a unos 60 km de altura, cuando el cohete todavía está cayendo. La línea del vuelo real sigue el plan de la NASA. La velocidad necesaria para no caer también es un cálculo nuestro. Aquí todas las velocidades están medidas respecto al suelo."
+    },
+    "moon": {
+      "pass": "Distancia mínima a la superficie de la Luna",
+      "closer": "Más cerca",
+      "wider": "Más lejos",
+      "outcome": "Qué ocurre",
+      "push": "El gran impulso, comparado con el real",
+      "back": "De vuelta en la Tierra después de",
+      "scale": "Hemos calculado esta trayectoria nosotros a partir de la gravedad de la Tierra y de la Luna, y la hemos dejado plana, como en una hoja de papel. Casi todos los días coincide con el vuelo real con una diferencia máxima del 1 %. El control solo cambia la fuerza del gran impulso, y no hemos incluido las correcciones que haría una tripulación de verdad. Aquí la velocidad se mide respecto al centro de la Tierra, no respecto al suelo. Los días pasan en segundos. Cuando pulsas «Todo el camino», la Tierra, la Luna y la distancia entre ellas están a escala."
+    },
+    "home": {
+      "descent": "Tiempo hasta el amerizaje",
+      "top": "Entra en el aire",
+      "sea": "En el mar",
+      "height": "Altura",
+      "speed": "Velocidad",
+      "brake": "Qué la frena",
+      "scale": "Para la bajada, la NASA solo dio la altura y la velocidad en unos pocos momentos, y el resto lo hemos completado nosotros. Las partes que se sueltan se alejan aquí más despacio que en la realidad, para que te dé tiempo a verlas. Y el cohete de línea discontinua que hay detrás de la cápsula solo está ahí para comparar."
+    }
+  },
+  "parts": {
+    "orion": "Orion",
+    "cabin": "cápsula",
+    "moon": "la Luna",
+    "earth": "la Tierra",
+    "goneBoosters": "propulsores, 190 t menos",
+    "goneCore": "etapa central, 123 t menos",
+    "goneUpper": "etapa superior, 10,5 t menos",
+    "goneModule": "módulo de servicio, 12 t menos",
+    "goneTower": "torre y paneles, 8 t menos",
+    "hydrogenTank": "hidrógeno, −253 °C",
+    "oxygenTank": "oxígeno, −183 °C",
+    "propellant": "propelente sólido",
+    "hollow": "hueco",
+    "star": "hueco en forma de estrella",
+    "igniter": "encendedor",
+    "nozzle": "tobera orientable",
+    "oxygenPipe": "tubería de oxígeno",
+    "engines": "cuatro motores",
+    "hydrogenPipe": "tubería de hidrógeno",
+    "engine2047": "motor 2047",
+    "engine2059": "motor 2059",
+    "engine2062": "motor 2062",
+    "engine2061": "motor 2061",
+    "boosters": "propulsores",
+    "coreStage": "etapa central",
+    "upperStage": "etapa superior",
+    "escapeTower": "torre de escape",
+    "launchTower": "torre de lanzamiento",
+    "module": "módulo de servicio",
+    "wings": "paneles solares",
+    "heatShield": "escudo térmico",
+    "drogues": "paracaídas pequeños",
+    "mains": "paracaídas principales",
+    "firstDay": "primera vuelta a la Tierra",
+    "flownPath": "trayectoria del vuelo",
+    "seals": "juntas",
+    "rocketPlate": "lado del cohete",
+    "groundPlate": "lado del suelo"
+  },
+  "sections": {
+    "cold": {
+      "title": "Tanto frío que el tanque encoge",
+      "p1": "Es la tarde del 1 de abril de 2026 en Florida. Casi en lo más alto de este cohete hay cuatro personas a punto de salir hacia la Luna. Pasarán por detrás de ella y volverán, en un vuelo llamado <strong>Artemis II</strong>. El cohete mide 98 metros de alto y pesa unas 2600 toneladas, pero nueve días después solo regresarán a casa unas 9, es decir, una de cada 280. ¿Dónde se queda el resto? Sigue el vuelo y lo verás, aquí dura alrededor de un minuto y medio.",
+      "p2": "La mayor parte se quema por el camino. Alrededor del 88 % de las 2600 toneladas es <strong>propelente</strong>, o sea, combustible y el oxígeno que necesita para arder, porque en el espacio no hay aire. En los dos propulsores blancos es sólido. En cambio, la parte naranja del centro funciona con dos líquidos: 2 millones de litros de hidrógeno a −253 °C y 740 000 litros de oxígeno a −183 °C. Están demasiado fríos para guardarlos mucho tiempo en un cohete, así que no se cargan hasta el último día. Arrastra el control deslizante hacia atrás, hasta la mañana, y llena los tanques tú mismo.",
+      "p3": "El hidrógeno es tan ligero que ocupa casi el triple que el oxígeno, y sin embargo pesa unas seis veces menos. Como los dos líquidos se evaporan sin parar, los tanques se van rellenando hasta los últimos minutos antes del despegue. Los protege del aire cálido una capa de espuma que al principio era amarilla clara y que el sol ha vuelto naranja. Aun así, el metal se enfría tanto que se encoge: un tanque de hidrógeno lleno es unos 15 cm más corto que uno vacío, más o menos lo que mide un bolígrafo.",
+      "p4": "El frío también da problemas al pie del cohete, donde una tubería lleva el hidrógeno a bordo. Esa tubería tiene que soltarse al despegar, por eso los dos lados de la conexión solo están apretados uno contra otro, con un anillo blando en medio, la <strong>junta</strong>. Con el frío, la junta cambia de forma, y al hidrógeno le basta la rendija más pequeña, porque sus moléculas están entre las más diminutas que existen. Fugas así impidieron un lanzamiento del primer cohete Artemis en 2022 y retrasaron este vuelo un mes. Pulsa los botones para mirar dentro de la conexión.",
+      "p5": "«Una junta» muestra la conexión de este vuelo, en la que un poco de hidrógeno se cuela junto al anillo. «Dos juntas» muestra la nueva, con un segundo anillo para detener lo que deja pasar el primero. La NASA la construyó para el siguiente vuelo, Artemis III, y a finales de 2026 llevó el nuevo cohete a la plataforma de lanzamiento para probarla, porque solo el frío de verdad demuestra si una junta aguanta. Ahora los tanques están llenos. Pero la mayor parte del empuje del despegue no viene de estos líquidos."
+    },
+    "boosters": {
+      "title": "Dos propulsores que nadie puede apagar",
+      "p1": "Al despegar, el cohete empuja con tanta fuerza como unos 36 aviones jumbo a plena potencia. Alrededor del 80 % de esa fuerza viene de los dos <strong>propulsores</strong> blancos, los cohetes altos y delgados que lleva a los lados. También sostienen todo lo demás: en la plataforma de lanzamiento, el cohete entero se apoya en ellos. Aquí están abiertos para que puedas mirar dentro.",
+      "p2": "No encontrarás ningún líquido. El propelente es sólido y se parece un poco a una goma de borrar, porque lo que lo mantiene unido es caucho. El combustible es polvo de aluminio, y el oxígeno lo pone una especie de sal. Por el centro, de arriba abajo, corre un hueco. El encendedor, situado arriba, prende toda la pared del hueco a la vez, y a partir de ahí el fuego avanza hacia fuera. Arrastra el control y mira cómo se ensancha el hueco.",
+      "p3": "¿Te has fijado en lo que pasa con el empuje? Al principio se mantiene más o menos igual, luego baja y más tarde sube otra vez, antes de que el fuego se vaya apagando. Todo está previsto. El empuje depende de cuánta superficie arde, y eso lo decide la forma del hueco. Por eso en la parte de arriba el hueco es una estrella de 12 puntas, y por eso el empuje afloja al cabo de unos 70 segundos, justo cuando el aire aprieta más contra el cohete.",
+      "p4": "Cada propulsor quema unas 5 toneladas por segundo durante unos dos minutos, y nadie puede pararlo. Como el fuego lleva su propio oxígeno, no hay forma de ahogarlo. Los cuatro motores del centro, en cambio, sí se pueden apagar. Por eso arrancan primero, unos 6 segundos antes del despegue: si algo va mal, todavía da tiempo a pararlos. Los propulsores solo se encienden cuando los cuatro funcionan a plena potencia, y entonces ya no hay vuelta atrás.",
+      "p5": "A los 2 minutos y 9 segundos, los propulsores están agotados. El cohete está ya a unos 48 km de altura y vuela a unos 5100 km/h. Unos motores pequeños apartan las dos carcasas vacías, que caen al Atlántico. Nadie las recoge: con paracaídas y todo lo que hace falta para usarlos, el cohete pesaría unas 9 toneladas más y podría llevar menos carga a la Luna. Así que ahora la parte naranja del centro tiene que seguir empujando sola."
+    },
+    "core": {
+      "title": "Motores de transbordador hacia la Luna",
+      "p1": "La parte naranja del cohete se llama <strong>etapa central</strong>. Una etapa es una parte del cohete con tanques y motores propios. Esta tiene cuatro motores abajo y, encima, dos tanques enormes, el de oxígeno arriba y el de hidrógeno debajo. Aquí los tanques están abiertos y puedes ver cómo se vacían.",
+      "p2": "Para llegar a los motores, el oxígeno tiene que rodear el tanque de hidrógeno, y por eso sus dos tuberías bajan por fuera del cohete. Por ellas pasa muchísimo líquido. Entre los cuatro, los motores se tragan cada segundo unos 5700 litros de oxígeno e hidrógeno, suficientes para llenar unas 38 bañeras. Así, incluso unos tanques tan grandes están casi vacíos al cabo de unos 8 minutos.",
+      "p3": "De unos motores así esperarías una llama enorme y brillante. Pero fíjate bien: es pálida y cuesta verla. Cuando el hidrógeno arde, se convierte en vapor de agua, sin hollín ni humo. El fuego brillante del despegue era el de los propulsores.",
+      "p4": "Este tipo de motor es más antiguo que el cohete. Se creó para el transbordador espacial de Estados Unidos, que volaba al espacio, aterrizaba en una pista como un avión y traía sus motores de vuelta. Tres de los cuatro motores de este cohete ya habían hecho ese viaje. Pulsa un número y descubre cuántas veces ha volado cada uno.",
+      "p5": "Esta vez nadie los trae de vuelta. Al cabo de unos 8 minutos los motores se apagan, a unos 156 km de altura y a unos 28 400 km/h. Unos segundos después se desprende la etapa entera, unas 123 toneladas, con los motores puestos. La mayor parte se quema en el aire y el resto cae al Pacífico. Antes, motores como estos volvían del espacio una y otra vez. ¿Por qué tirarlos ahora?"
+    },
+    "keep": {
+      "title": "Por qué el cohete suelta lo que sobra",
+      "p1": "Un tanque vacío ya no sirve de nada, pero los motores tienen que seguir empujándolo. Por eso el cohete se deshace de todo lo que ya no necesita. Primero se van los propulsores, luego la torre de la punta y al final incluso la etapa naranja con sus motores. ¿Y si se quedara con todo?",
+      "p2": "Pulsa «Quedarse con todo» y pruébalo. El propelente y los motores son los mismos, pero ahora viajan también casi 200 toneladas de partes vacías. El gráfico muestra cómo acelera el cohete en los dos casos, y la línea discontinua marca la velocidad que necesita para no caer. Después pulsa «Soltar lo que sobra» y compara.",
+      "p3": "Al principio las dos líneas van muy juntas. Pero cuando los motores se apagan, el cohete ligero vuela a unos 28 400 km/h y el pesado solo a unos 19 400 km/h. Es más o menos un tercio menos, y no basta. El cohete pesado empieza a bajar y acabaría cayendo al océano. Ni siquiera los motores más pequeños que lleva más arriba podrían salvarlo.",
+      "p4": "¿Y por qué tiene que ir tan rápido, si ya está tan alto? Porque todo lo que está en lo alto vuelve a caer. Por eso el cohete no sube recto sin más, sino que vuela sobre todo en horizontal. Entre el minuto 4 y el minuto 7, aproximadamente, solo sube unos 33 km, pero acaba yendo casi tres veces más rápido. A unos 26 600 km/h sigue cayendo, pero la Tierra es redonda, y su superficie se curva bajo él con la misma rapidez. Así que cae alrededor de la Tierra y nunca llega al suelo. Eso se llama <strong>órbita</strong>.",
+      "p5": "Cada parte se suelta, pues, en cuanto termina su trabajo: los propulsores a los 2 minutos más o menos, la torre a los 3 y la etapa naranja a los 8. La torre está ahí para alejar a la tripulación si algo va mal al principio del vuelo. Para ver todo lo que el cohete ha perdido hasta aquí, usa «Lo que ya no está», el botón con el cohete de línea discontinua, que puedes activar y desactivar. De las 2600 toneladas quedan unas 61. Pero la Luna todavía está a unos 400 000 km. ¿Bastan para llegar?"
+    },
+    "moon": {
+      "title": "Cómo la Luna hace volver a Orion",
+      "p1": "Bastan, pero <strong>Orion</strong>, la nave en la que viaja la tripulación, no va directa a la Luna. Primero da una vuelta muy larga a la Tierra, que la aleja unos 70 000 km. El impulso para llegar tan lejos se lo dio la etapa superior, la última parte del cohete, que se quedó atrás menos de tres horas y media después del despegue. La vuelta dura casi un día entero, y la tripulación la aprovecha para probar el suministro de aire, los mandos y la radio mientras la Tierra está a solo unas horas.",
+      "p2": "Al final de la vuelta, Orion pasa otra vez a toda velocidad junto a la Tierra y enciende su propio motor durante 5 minutos y 50 segundos. Gasta unas 3 toneladas de propelente y gana unos 1400 km/h. No hace falta más, porque el cohete ya ha hecho casi todo el trabajo. Desde aquí, Orion sigue por inercia durante unos ocho días, hasta la Luna y de vuelta. En todo el viaje solo hay cuatro correcciones minúsculas, que juntas cambian su velocidad en apenas unos 23 km/h.",
+      "p3": "¿Y cómo da la vuelta sin otro gran impulso? De eso se encarga la Luna. La trayectoria está calculada para que la gravedad de la Luna la curve y mande a Orion de regreso a la Tierra. Aunque el motor principal hubiera fallado después del gran impulso, la tripulación habría vuelto a casa, solo con pequeñas correcciones. El vuelo real pasó a 6545 km de la superficie de la Luna. Prueba otra distancia con el control, pulsa «Reproducir» y sigue a Orion hasta el final.",
+      "p4": "De todas las distancias del control, solo la real lleva a casa. Si Orion pasa más cerca, la Luna curva demasiado la trayectoria y la nave pasa de largo junto a la Tierra. Si pasa más lejos, la curva demasiado poco y la nave entra en el aire con demasiada inclinación. Y hace falta muy poco para fallar: en el gran impulso, un error de alrededor de 1 km/h ya es demasiado. Para eso sirven las pequeñas correcciones del camino.",
+      "p5": "Vuelve a poner el control en 6545 km y pulsa «Junto a Orion». Lo que ves es la cara oculta de la Luna, que nadie puede ver nunca desde la Tierra. Pronto la pequeña Tierra se esconde tras el borde de la Luna, y durante unos 40 minutos no hay contacto por radio. En mitad de ese silencio, Reid Wiseman, Victor Glover, Christina Koch y Jeremy Hansen están a 406 771 km de la Tierra, más lejos que nadie antes que ellos. Aquí es donde Orion va más despacio, a unos 1500 km/h. Pero ahora cae hacia la Tierra durante cuatro días, cada vez más rápido. ¿Cómo se frena algo así?"
+    },
+    "home": {
+      "title": "Cómo frena la cápsula sin motor",
+      "p1": "Unos 34 minutos antes del amerizaje, Orion suelta su parte trasera, el <strong>módulo de servicio</strong>. Ya ha hecho su trabajo y se quema en el aire, junto con el motor principal y los paneles solares. Queda la cápsula, con las cuatro personas dentro. Mide 5 metros de ancho y ya no tiene un motor grande con el que frenar.",
+      "p2": "Pero tiene el aire. La cápsula pone por delante su lado plano y se encuentra con el aire a 122 km de altura, a unos 38 400 km/h, unas 40 veces más rápido que un avión de pasajeros. Para pararla con un motor haría falta una cantidad enorme de propelente, y todo ese propelente también habría tenido que rodear la Luna. El aire, en cambio, ya está ahí. Recorre con el control los últimos 14 minutos y fíjate en la velocidad.",
+      "p3": "La cápsula va tan rápido que al aire de delante no le da tiempo a apartarse. Se comprime y se calienta tanto que brilla, a más de 2200 °C. En el lado plano está el <strong>escudo térmico</strong>, hecho para gastarse: se carboniza y se desgasta poco a poco, y así se lleva el calor. Detrás, la cabina se mantiene a unos 24 °C. Eso sí, durante unos 6 minutos ninguna señal de radio atraviesa el aire incandescente.",
+      "p4": "Pero el escudo también puede perder más de lo previsto. Cuando la primera cápsula Artemis volvió en 2022, sin tripulación, le faltaban trozos carbonizados en 103 puntos. Dentro del material caliente se había formado gas que no podía salir y lo agrietó. Aun así, la cabina se mantuvo segura. Más tarde, Artemis II voló con el mismo tipo de escudo, pero hizo un recorrido más corto por el aire, y esta vez solo hubo 9 puntos así.",
+      "p5": "A unos 7 km sobre el mar se abren dos paracaídas pequeños y, un minuto después, los tres principales, de 35 metros de ancho cada uno. Al final la cápsula baja a solo unos 30 km/h, como alguien con prisa en bicicleta. Y entonces cae al Pacífico, 9 días, 1 hora y 32 minutos después del despegue.",
+      "p6": "Cuando la cápsula flote en el agua, pulsa «Lo que ya no está», el botón con el cohete de línea discontinua. Detrás de la cápsula aparece todo lo que despegó en Florida, con sus 98 metros de altura. De las 2600 toneladas solo han vuelto a casa unas 9, más o menos lo que pesan seis coches. El resto se quemó o se quedó por el camino, y para el próximo vuelo hace falta un cohete completamente nuevo. Así que la próxima vez que veas subir un cohete como este en la luz de la tarde, busca la pequeña cápsula cerca de la punta. Es lo único que vuelve."
+    }
+  }
+}
