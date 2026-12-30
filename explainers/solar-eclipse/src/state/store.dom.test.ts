@@ -179,6 +179,24 @@ describe('the store', () => {
     });
   });
 
+  it('looks up at the Sun with the glasses, and at the ground without them', () => {
+    act((state) => state.setGaze('floor'));
+    expect(act((state) => state.toggleView('glasses'))).toMatchObject({
+      gaze: 'sky',
+      view: { glasses: true },
+    });
+    expect(act((state) => state.setGaze('floor'))).toMatchObject({
+      gaze: 'floor',
+      view: { glasses: false },
+    });
+    act((state) => state.setPhase(50));
+    expect(act((state) => state.setGlasses('on'))).toMatchObject({
+      phase: 50,
+      gaze: 'sky',
+      view: { glasses: true },
+    });
+  });
+
   it('takes the glasses to the ground and the track to space', () => {
     expect(act((state) => state.toggleView('glasses'))).toMatchObject({
       sight: 'ground',

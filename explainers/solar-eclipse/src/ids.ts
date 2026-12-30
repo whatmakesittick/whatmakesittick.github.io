@@ -101,6 +101,10 @@ export const GAZE_IDS = ['sky', 'floor'] as const;
 
 export type GazeId = (typeof GAZE_IDS)[number];
 
+export const GLASSES_IDS = ['off', 'on'] as const;
+
+export type GlassesId = (typeof GLASSES_IDS)[number];
+
 export const MOMENT_IDS = ['beads', 'diamond', 'crown', 'back'] as const;
 
 export type MomentId = (typeof MOMENT_IDS)[number];
@@ -109,7 +113,15 @@ export const PRESET_IDS = ['shadow', 'discs', 'months', 'track', 'ground', 'coro
 
 export type PresetId = (typeof PRESET_IDS)[number];
 
-export const CHAPTER_ACTION_IDS = ['distance', 'date', 'place', 'track', 'gaze', 'moment'] as const;
+export const CHAPTER_ACTION_IDS = [
+  'distance',
+  'date',
+  'place',
+  'track',
+  'gaze',
+  'glasses',
+  'moment',
+] as const;
 
 export type ChapterActionId = (typeof CHAPTER_ACTION_IDS)[number];
 

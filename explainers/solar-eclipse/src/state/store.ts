@@ -7,6 +7,7 @@ import type {
   DateId,
   DistanceId,
   GazeId,
+  GlassesId,
   Inputs,
   MomentId,
   SightId,
@@ -53,6 +54,7 @@ export interface EclipseOwnActions {
   setTrack(track: TrackId): void;
   setCountdown(step: number): void;
   setGaze(gaze: GazeId): void;
+  setGlasses(glasses: GlassesId): void;
   setMoment(moment: MomentId): void;
   setExposure(step: number): void;
 }
@@ -104,7 +106,8 @@ function trackChange(event: TrackId, state: EclipseStoreState): Change {
 }
 
 function gazeChange(gaze: GazeId, state: EclipseStoreState): Change {
-  const next = changed(state, { sight: 'ground', gaze });
+  const view = gaze === 'floor' ? { glasses: false } : {};
+  const next = changed(state, { sight: 'ground', gaze, view });
   const gone = gaze === 'floor' && within(next.phase, NO_CRESCENTS);
   return gone ? { ...next, phase: START_UNITS.ground } : next;
 }
@@ -185,6 +188,10 @@ export function createEclipseStore(
         setTrack: (track) => set(trackChange(track, get())),
         setCountdown: (step) => set(still(get(), { sight: 'ground' }, countdownUnit(step))),
         setGaze: (gaze) => set(gazeChange(gaze, get())),
+        setGlasses: (glasses) =>
+          set(
+            changed(get(), { sight: 'ground', gaze: 'sky', view: { glasses: glasses === 'on' } }),
+          ),
         setMoment: (moment) => set(still(get(), TELESCOPE_AT_TARIFA, MOMENT_UNITS[moment])),
         setExposure: (step) => set(exposureChange(inRange(step, EXPOSURE_RANGE), get())),
       }),

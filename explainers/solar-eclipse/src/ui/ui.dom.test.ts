@@ -10,6 +10,7 @@ import {
   DISTANCE_IDS,
   EVENT_IDS,
   GAZE_IDS,
+  GLASSES_IDS,
   MOMENT_IDS,
   PRESET_IDS,
   TRACK_IDS,
@@ -158,10 +159,10 @@ describe('the widgets of the chapters', () => {
     store.getState().play();
     expect(slider('probe').value).toBe('0');
 
-    slide('moon', 400_000);
     slide('moon', 385_000);
     expect(shown('moonSize')).toBe(t('units.size.same'));
     expect(shown('moonOutcome')).toBe(t('units.outcome.sliver'));
+    slide('moon', 400_000);
     expect(store.getState()).toMatchObject({ sight: 'sun', moonKm: 400_000 });
     expect(shown('moonOutcome')).toBe(t('units.outcome.ring'));
     click('date', 'feb6');
@@ -218,6 +219,25 @@ describe('the widgets of the chapters', () => {
     });
     store.getState().setPhase(42);
     expect(lit('moment', MOMENT_IDS)).toEqual([]);
+  });
+
+  it('put the glasses on and off beside the lighthouse', () => {
+    mount('ground');
+    expect(lit('glasses', GLASSES_IDS)).toEqual(['off']);
+    click('glasses', 'on');
+    expect(store.getState()).toMatchObject({ sight: 'ground', view: { glasses: true } });
+    expect(lit('glasses', GLASSES_IDS)).toEqual(['on']);
+    store.getState().toggleView('glasses');
+    expect(lit('glasses', GLASSES_IDS)).toEqual(['off']);
+    store.getState().setSight('space');
+    expect(lit('glasses', GLASSES_IDS)).toEqual([]);
+    GLASSES_IDS.forEach((id) =>
+      (['space', 'sun'] as const).forEach((sight) => {
+        store.getState().setSight(sight);
+        click('glasses', id);
+        expect(store.getState()).toMatchObject({ sight: 'ground', view: { glasses: id === 'on' } });
+      }),
+    );
   });
 
   it('do not take a chip that does not exist', () => {

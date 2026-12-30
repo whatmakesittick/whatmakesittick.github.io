@@ -1,7 +1,15 @@
 import type { ChapterAction } from '@core/explainer';
 import { parseOption } from '@core/ui/parse';
-import { CITY_IDS, DATE_IDS, DISTANCE_IDS, GAZE_IDS, MOMENT_IDS, TRACK_IDS } from '../ids';
-import type { ChapterActionId, MomentId } from '../ids';
+import {
+  CITY_IDS,
+  DATE_IDS,
+  DISTANCE_IDS,
+  GAZE_IDS,
+  GLASSES_IDS,
+  MOMENT_IDS,
+  TRACK_IDS,
+} from '../ids';
+import type { ChapterActionId, GlassesId, MomentId } from '../ids';
 import { MOMENT_UNITS, TARIFA_RUN } from '../model';
 import { liveRun } from '../state';
 import type { EclipseStoreState } from '../state';
@@ -15,6 +23,11 @@ const TELESCOPE_AT_TARIFA = liveRun({ ...TARIFA_RUN, sight: 'sun' });
 function shownMoment(state: EclipseStoreState): MomentId | undefined {
   if (state.sight !== 'sun' || liveRun(state) !== TELESCOPE_AT_TARIFA) return undefined;
   return MOMENT_IDS.find((id) => Math.abs(state.phase - MOMENT_UNITS[id]) <= AT_THE_MOMENT);
+}
+
+function wornGlasses({ sight, view }: EclipseStoreState): GlassesId | undefined {
+  if (sight !== 'ground') return undefined;
+  return view.glasses ? 'on' : 'off';
 }
 
 export const CHAPTER_ACTIONS: Record<ChapterActionId, Action> = {
@@ -38,6 +51,10 @@ export const CHAPTER_ACTIONS: Record<ChapterActionId, Action> = {
   gaze: {
     run: (state, value) => state.setGaze(parseOption(value, GAZE_IDS)),
     current: ({ sight, gaze }) => (sight === 'ground' ? gaze : NOTHING_CURRENT),
+  },
+  glasses: {
+    run: (state, value) => state.setGlasses(parseOption(value, GLASSES_IDS)),
+    current: (state) => wornGlasses(state) ?? NOTHING_CURRENT,
   },
   moment: {
     run: (state, value) => state.setMoment(parseOption(value, MOMENT_IDS)),

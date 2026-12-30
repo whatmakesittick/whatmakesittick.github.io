@@ -53,7 +53,7 @@ function seekingRules(store: EclipseStore, timeline: Timeline): Seeking {
 }
 
 function sightFor(view: Wish['view'], { sight }: EclipseStoreState): Wish {
-  if (view?.glasses && sight === 'space') return { view, sight: 'ground' };
+  if (view?.glasses) return { view, gaze: 'sky', sight: sight === 'space' ? 'ground' : sight };
   return view?.track && sight !== 'space' ? { view, sight: 'space' } : { view };
 }
 

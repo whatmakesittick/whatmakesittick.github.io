@@ -1,7 +1,15 @@
 import { initI18n } from '@core/i18n';
 import { chapter, chips, readouts } from '@core/ui/page.testkit';
 import en from '../../locales/en.json';
-import { CITY_IDS, DATE_IDS, DISTANCE_IDS, GAZE_IDS, MOMENT_IDS, TRACK_IDS } from '../ids';
+import {
+  CITY_IDS,
+  DATE_IDS,
+  DISTANCE_IDS,
+  GAZE_IDS,
+  GLASSES_IDS,
+  MOMENT_IDS,
+  TRACK_IDS,
+} from '../ids';
 
 export function initTestLocale(): Promise<void> {
   return initI18n({ en: () => Promise.resolve(en) });
@@ -31,6 +39,7 @@ export const CHAPTER_MARKUP = [
   chapter('ground', [
     rangeWidget('countdown', ['countdownCovered', 'countdownLight', 'countdownFeel']),
     chips('gaze', GAZE_IDS),
+    chips('glasses', GLASSES_IDS),
   ]),
   chapter('corona', [
     chips('moment', MOMENT_IDS),
