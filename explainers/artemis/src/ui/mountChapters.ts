@@ -18,7 +18,6 @@ import {
   PASS_RANGE,
   REAL_PASS,
   brakeAt,
-  entryAt,
   massAt,
   outcomeOf,
   passExtraKmh,
@@ -26,7 +25,7 @@ import {
   thrustReading,
   trackOf,
 } from '../model';
-import { burnSeconds, descentSeconds, fillMinutes, liveRun } from '../state';
+import { burnSeconds, descentReading, descentSeconds, fillMinutes, liveRun } from '../state';
 import type { ArtemisStore, ArtemisStoreState } from '../state';
 import { mountClimbChart } from './climbChart';
 import {
@@ -149,8 +148,8 @@ function mountHome(root: Document, store: ArtemisStore): Disposer {
     format: ([since]) => formatToSplash(DESCENT_RANGE.max - since),
     set: (state, since) => state.setDescent(since),
     readouts: {
-      descentHeight: ([since]) => formatHeight(entryAt(since).heightKm),
-      descentSpeed: ([since]) => formatSpeed(entryAt(since).speedKmh),
+      descentHeight: ([since]) => formatHeight(descentReading(since).heightKm),
+      descentSpeed: ([since]) => formatSpeed(descentReading(since).speedKmh),
       descentBrake: ([since]) => t(`units.brake.${brakeAt(since)}`),
     },
   });

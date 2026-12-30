@@ -15,6 +15,7 @@ import {
   MINUTE,
   MOMENTS,
   chutesAt,
+  entryAt,
   fireAt,
   mapAt,
   massAt,
@@ -29,6 +30,7 @@ import {
   trailAt,
   wingsAt,
 } from '../model';
+import type { EntryReading } from '../model';
 import type { ArtemisState } from './store';
 
 export type MomentSource = RunInputs & Pick<ArtemisState, 'phase'>;
@@ -65,7 +67,13 @@ function live<Value>(read: (seconds: number, run: Run) => Value): (state: Moment
   };
 }
 
-export const livePlace: (state: MomentSource) => PlaceReading = live(placeAt);
+function placeNow(seconds: number, run: Run): PlaceReading {
+  const place = placeAt(seconds, run);
+  const afloat = run.kind === 'flight' && seconds >= MOMENTS.splash;
+  return afloat ? { ...place, speedKmh: 0 } : place;
+}
+
+export const livePlace: (state: MomentSource) => PlaceReading = live(placeNow);
 export const liveMass: (state: MomentSource) => MassReading = live(massAt);
 
 export function fillMinutes(state: MomentSource): number {
@@ -82,6 +90,11 @@ export function descentSeconds(state: MomentSource): number {
   if (liveRun(state).kind !== 'flight') return DESCENT_RANGE.min;
   const since = secondsAt(phase, liveRun(state)) - MOMENTS.air;
   return clamp(since, DESCENT_RANGE.min, DESCENT_RANGE.max);
+}
+
+export function descentReading(since: number): EntryReading {
+  const reading = entryAt(since);
+  return since < DESCENT_RANGE.max ? reading : { ...reading, speedKmh: 0 };
 }
 
 type ViewUntil = readonly [end: number, view: CameraView];

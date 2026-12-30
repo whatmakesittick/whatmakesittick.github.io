@@ -157,12 +157,17 @@ describe('artemis controls', () => {
     store.getState().applyPreset('home');
     slide('descent', DESCENT_RANGE.max);
     expect(shown('descentBrake')).toBe(t('units.brake.water'));
-    expect(shown('descentHeight')).toBe(gauge('height'));
     expect(slider('burn').value).toBe(String(BURN_RANGE.max));
+  });
 
-    store.getState().setPhase(90);
-    expect(shown('descentHeight')).toBe(gauge('height'));
-    expect(shown('descentSpeed')).toBe(gauge('speed'));
+  it('reads the way down like the gauge, and stands still in the sea', () => {
+    mount('home');
+    [86, 90, 94, 98.9, 99, 100].forEach((unit) => {
+      store.getState().setPhase(unit);
+      expect(shown('descentHeight')).toBe(gauge('height'));
+      expect(shown('descentSpeed')).toBe(gauge('speed'));
+      expect(gauge('speed') === about('kmh', '0')).toBe(unit >= 99);
+    });
   });
 
   it('brings the real flight back for the descent', () => {
