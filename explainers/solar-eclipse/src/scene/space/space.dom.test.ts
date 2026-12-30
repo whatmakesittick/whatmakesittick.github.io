@@ -187,7 +187,7 @@ describe('the space world', () => {
     expect(pins()).toHaveLength(0);
   });
 
-  it('keeps the labels of the Moon and the Earth on their limbs', () => {
+  it('keeps the labels on the limbs and the cones clear of the Earth', () => {
     const { world } = open();
     const pose = poseOf(assemblyStateOf(OPENING, 26), {
       slopes: { horizontal: 0.4, vertical: 0.3 },
@@ -215,6 +215,10 @@ describe('the space world', () => {
     const across = (point: Vector3) => point.clone().project(camera).x;
     expect(across(moonLabel)).toBeLessThan(across(moon));
     expect(across(earthLabel)).toBeGreaterThan(across(new Vector3()));
+    (['umbra', 'penumbra'] as const).forEach((part) => {
+      const sight = placeOf(world, part).sub(camera.position).normalize();
+      expect(camera.position.clone().cross(sight).length()).toBeGreaterThan(1);
+    });
   });
 
   it('puts the maps on and keeps them', () => {
