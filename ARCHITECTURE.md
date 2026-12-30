@@ -358,7 +358,9 @@ same from directions and one distance. An explainer's `PartContext` extends
 `MeshContext` from `meshes.ts`: `finishMesh` makes a mesh from a finish, `meshOf`
 from a material, and `registered` registers and tracks a material the explainer
 made. `namedGroup` in `parts.ts` makes a group with a name. `DoubleBuffer` in
-`doubleBuffer.ts` gives `bindings.ts` two scene states to write in turn. The
+`doubleBuffer.ts` gives `bindings.ts` two scene states to write in turn. `Curtain`
+in `curtain.ts` closes to black over the picture of one camera by a share from 0 to
+1, so that a scene can change its world behind it. The
 material library caches one material per emphasis group and finish, where a
 finish is a plain `MeshStandardMaterialParameters` object the explainer owns;
 `register` adds a material the explainer made itself, such as points, lines or a

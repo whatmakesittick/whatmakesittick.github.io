@@ -1,5 +1,6 @@
 import type { Box3, Object3D } from 'three';
 import { CameraViews } from '@core/scene/cameraViews';
+import { Curtain } from '@core/scene/curtain';
 import type { CameraPose } from '@core/scene/frameBox';
 import { runPaced, yieldToMain } from '@core/scene/pacing';
 import { NO_SAFE_AREA } from '@core/scene/lens';
@@ -18,7 +19,6 @@ import type { Assembly, CloseUpSubject } from './assembly';
 import { poseBesideCard } from './burstRoom';
 import { MAX_POLAR_ANGLE, cameraViews, finaleShare, followsShell, polarLimit } from './cameraViews';
 import type { CloseUpCard } from './closeUpCard';
-import { Curtain } from './curtain';
 import { FlashGate } from './flashGate';
 import { isSmall } from './presentLabels';
 import type { ShownPicture } from './presentLabels';

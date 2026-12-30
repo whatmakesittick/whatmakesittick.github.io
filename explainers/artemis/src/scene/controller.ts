@@ -1,6 +1,7 @@
 import { Object3D } from 'three';
 import type { EarthData } from '@core/earth/earthData';
 import { clamp } from '@core/math';
+import { Curtain } from '@core/scene/curtain';
 import type { CameraPose } from '@core/scene/frameBox';
 import { NO_SAFE_AREA } from '@core/scene/lens';
 import type { ViewportSize } from '@core/scene/lens';
@@ -12,7 +13,6 @@ import { prefersReducedMotion } from '../reducedMotion';
 import type { Assembly } from './assembly';
 import { CameraGlide } from './cameraGlide';
 import { SHOTS, areaShape, viewPose } from './cameraViews';
-import { Curtain } from './curtain';
 import type { MoonData } from '@core/moon/moonData';
 import { isSmall } from './presentLabels';
 import type { ShownPicture } from './presentLabels';

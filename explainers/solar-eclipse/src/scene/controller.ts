@@ -1,4 +1,5 @@
 import { Object3D } from 'three';
+import { Curtain } from '@core/scene/curtain';
 import { NO_SAFE_AREA } from '@core/scene/lens';
 import type { ViewportSize } from '@core/scene/lens';
 import type { SceneShell } from '@core/scene/shell';
@@ -10,7 +11,6 @@ import type { RimProfile } from '../model';
 import { prefersReducedMotion } from '../reducedMotion';
 import { CameraGlide } from './cameraGlide';
 import type { GlidePose } from './cameraGlide';
-import { Curtain } from './curtain';
 import { REACH, areaOf, isSmall, poseOf } from './framing';
 import type { ViewPose } from './framing';
 import { openTheMarks } from './openMarks';
