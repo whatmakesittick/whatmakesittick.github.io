@@ -1,13 +1,13 @@
 import { Matrix3, Matrix4, Quaternion } from 'three';
 import type { Texture, Mesh } from 'three';
+import { readCoast } from '@core/earth/earthData';
+import type { EarthData } from '@core/earth/earthData';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
 import { meshOf } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
-import type { EarthData } from '../../ids';
 import { EARTH_RADIUS } from '../../model/scale';
-import { readCoast } from '../geometry/earthData';
 import { globeGrid } from '../geometry/globeGrid';
-import { MASK_PLANS, biomeMap, landMask } from '../geometry/landMasks';
+import { MASK_PLANS, biomeMap, landMask } from '@core/earth/landMasks';
 import { noiseVolume } from '../geometry/noiseVolume';
 import { shaded } from './context';
 import type { PartContext } from './context';

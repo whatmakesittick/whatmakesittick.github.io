@@ -74,13 +74,13 @@ activity differently on large vs small aquatic animals, Dryad, doi:10.5061/dryad
 The stroke period, body nod, heave and surge constants in `explainers/sperm-whale/src/model/motion.ts` were measured from
 the tag data of six sperm whales (1,195 strokes). The data itself is not shipped.
 
-## Starlink coastlines and cities
+## Coastlines and cities
 
 Made with Natural Earth, public domain (https://www.naturalearthdata.com/about/terms-of-use/). The coastlines were taken
 from the npm package `world-atlas` 2.0.2, Copyright 2013-2019 Michael Bostock, ISC licence; the cities from
 https://github.com/nvkelso/natural-earth-vector.
 
-`explainers/starlink/src/scene/geometry/earth.data.ts` is generated from them by `scripts/starlink-earth/build.ts`. The
+`src/core/earth/earth.data.ts` is generated from them by `scripts/earth-data/build.ts`. The
 data was changed: the coastlines were simplified and small islands dropped, only the 2,500 largest cities were kept,
 positions were rounded to 0.04° and 0.1°, and populations to 16 steps.
 
@@ -94,3 +94,13 @@ The ISC licence of `world-atlas`:
 > INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 > ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 > THIS SOFTWARE.
+
+## Moon maps
+
+CGI Moon Kit by NASA's Scientific Visualization Studio, https://svs.gsfc.nasa.gov/4720. Visualizer: Ernie Wright (USRA),
+scientist: Noah Petro (NASA/GSFC), data: Lunar Reconnaissance Orbiter, LROC wide camera and LOLA. NASA content is generally
+not subject to copyright in the United States (https://www.nasa.gov/nasa-brand-center/images-and-media/).
+
+`explainers/artemis/src/scene/geometry/moon.data.ts` is generated from it by `scripts/artemis-moon/build.ts`. The maps were
+changed: the colour was reduced to 1,024 × 512 points, the heights were turned into 256 grey steps, and both were
+compressed.

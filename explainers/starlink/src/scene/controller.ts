@@ -1,11 +1,12 @@
 import type { Box3, Object3D } from 'three';
+import type { EarthData } from '@core/earth/earthData';
 import { CameraViews } from '@core/scene/cameraViews';
 import { NO_SAFE_AREA } from '@core/scene/lens';
 import type { ViewportSize } from '@core/scene/lens';
 import { runPaced, yieldToMain } from '@core/scene/pacing';
 import type { SceneShell } from '@core/scene/shell';
 import { whenIdle } from '@core/scene/warmUp';
-import type { AreaShape, AssemblyState, CameraView, EarthData, RegionId } from '../ids';
+import type { AreaShape, AssemblyState, CameraView, RegionId } from '../ids';
 import { ORBIT_HEIGHT_KM } from '../model/scale';
 import { prefersReducedMotion } from '../reducedMotion';
 import { createAssembly } from './assembly';
@@ -27,7 +28,7 @@ export interface ViewFramer {
 const LOWEST_FLOOR = -200;
 
 async function loadEarth(): Promise<EarthData> {
-  const { earthData } = await import('./geometry/earth.data');
+  const { earthData } = await import('@core/earth/earth.data');
   return earthData;
 }
 

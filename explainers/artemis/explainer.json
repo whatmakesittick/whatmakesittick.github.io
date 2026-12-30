@@ -1,0 +1,13 @@
+{
+  "slug": "artemis",
+  "tags": ["space", "engines", "physics"],
+  "topic": "Artemis moon rocket",
+  "cover": "cover.webp",
+  "entry": "src/index.ts",
+  "chapters": "chapters.html",
+  "locales": ["en", "zh", "es", "uk", "pt", "fr", "de", "ja"],
+  "social": {
+    "image": "social/og-image.png",
+    "alt": "The orange and white Artemis rocket lifting off from its launch pad in golden evening light, with the sea behind it, next to the title How Artemis flies to the Moon and back"
+  }
+}

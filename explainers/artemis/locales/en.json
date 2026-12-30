@@ -1,0 +1,311 @@
+{
+  "meta": {
+    "title": "How Artemis flies to the Moon and back",
+    "eyebrow": "NASA’s Artemis II",
+    "tagline": "A rocket of about 2,600 tonnes lifts off, and only about 9 tonnes come home. Fly round the far side of the Moon with Artemis II and find out where all the rest goes.",
+    "description": "Follow Artemis II in 3D from the launch pad round the Moon to the sea: why the rocket drops its parts, and how the capsule brakes without an engine.",
+    "summary": "About 2,600 tonnes lift off, and only about 9 come home. Fly round the Moon with Artemis II and find out where all the rest goes.",
+    "socialAlt": "The orange and white Artemis rocket lifting off from its launch pad in golden evening light, with the sea behind it, next to the title How Artemis flies to the Moon and back"
+  },
+  "stage": {
+    "label": "Interactive model of the Artemis II flight, from the launch pad round the Moon to the sea",
+    "gauge": "The flight now"
+  },
+  "timeline": {
+    "label": "Time of the flight",
+    "phases": "Jump to a part of the flight",
+    "speed": "Playback speed",
+    "describe": "{{time}}: {{detail}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}} times the normal playback speed",
+    "phase": {
+      "fuel": "Countdown",
+      "boost": "Boosters",
+      "climb": "Climb",
+      "orbit": "Round the Earth",
+      "moon": "Round the Moon",
+      "home": "Landing",
+      "fall": "Falling back",
+      "arrival": "Near the Earth"
+    },
+    "jump": {
+      "fuel": "Jump to the filling of the tanks",
+      "boost": "Jump to the liftoff",
+      "climb": "Jump to the moment the boosters fall away",
+      "orbit": "Jump to the first lap round the Earth",
+      "moon": "Jump to the push to the Moon",
+      "home": "Jump to the landing",
+      "fall": "Jump to the moment the heavy rocket falls back",
+      "arrival": "Jump to the return to the Earth"
+    },
+    "detail": {
+      "fuel": "the tanks are being filled, and then the engines start",
+      "boost": "the boosters and the four engines push the rocket up together",
+      "climb": "the four engines push on alone",
+      "orbit": "Orion goes round the Earth once",
+      "moon": "Orion coasts round the Moon and back",
+      "home": "the capsule brakes in the air and lands in the sea",
+      "fall": "the rocket is too slow and falls back",
+      "arrival": "Orion comes back to the Earth, but not on the right path"
+    }
+  },
+  "controls": {
+    "label": "Model controls",
+    "look": "Look",
+    "lookOptions": {
+      "outside": "Outside",
+      "cut": "Cut open"
+    },
+    "sealOptions": {
+      "one": "One seal",
+      "two": "Two seals"
+    },
+    "engineOptions": {
+      "e2047": "2047",
+      "e2059": "2059",
+      "e2062": "2062",
+      "e2061": "2061"
+    },
+    "stagingOptions": {
+      "drop": "Drop the empty parts",
+      "keep": "Keep everything"
+    },
+    "framingOptions": {
+      "beside": "Beside Orion",
+      "path": "The whole path"
+    },
+    "groups": {
+      "seal": "Seals in the joint",
+      "engine": "Choose an engine",
+      "staging": "What happens to the empty parts",
+      "framing": "Where to watch from"
+    },
+    "views": {
+      "path": {
+        "name": "Flight path",
+        "short": "Path",
+        "hint": "Show the flight path (P)"
+      },
+      "gone": {
+        "name": "What is gone",
+        "short": "What is gone",
+        "hint": "Show the parts that are gone (G)"
+      },
+      "labels": {
+        "name": "Labels",
+        "short": "Labels",
+        "hint": "Show part labels (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Time",
+    "height": "Height above Earth",
+    "speed": "Speed",
+    "mass": "Mass"
+  },
+  "units": {
+    "tonnes": "{{value}} t",
+    "aboutTonnes": "about {{value}} t",
+    "tank": "{{value}} t, {{percent}}% full",
+    "kilometres": "{{value}} km",
+    "kmh": "{{value}} km/h",
+    "aboutKmh": "about {{value}} km/h",
+    "aboutPercent": "about {{value}}%",
+    "aboutKilonewtons": "about {{value}} kN",
+    "seconds": "{{value}} s",
+    "duration": "{{hours}} h {{minutes}} min",
+    "minutesShort": "{{value}} min",
+    "toSplash": "{{minutes}} min {{seconds}} s",
+    "inWater": "in the water",
+    "clock": {
+      "toHours": "{{hours}} h {{minutes}} min to liftoff",
+      "toMinutes": "{{minutes}} min to liftoff",
+      "toSeconds": "{{seconds}} s to liftoff",
+      "seconds": "{{seconds}} s",
+      "minutes": "{{minutes}} min {{seconds}} s",
+      "hours": "{{hours}} h {{minutes}} min",
+      "days": "{{days}} d {{hours}} h"
+    },
+    "engineFlights": {
+      "e2047": "15 Shuttle flights",
+      "e2059": "5 Shuttle flights",
+      "e2062": "none, it was new",
+      "e2061": "2 Shuttle flights",
+      "none": "choose an engine"
+    },
+    "engineStory": {
+      "e2047": "it was on the very last flight of the Shuttle",
+      "e2059": "it came back from space every time, until this flight",
+      "e2062": "it was built from parts made in Shuttle times",
+      "e2061": "it replaced another engine that had a leak",
+      "none": "choose an engine"
+    },
+    "outcome": {
+      "miss": "misses the Earth by about {{value}} km",
+      "home": "comes home",
+      "steep": "dives into the air far too steeply, at about {{value}}°"
+    },
+    "push": {
+      "same": "exactly as flown",
+      "slower": "{{value}} km/h less",
+      "faster": "{{value}} km/h more"
+    },
+    "brake": {
+      "none": "almost nothing yet",
+      "air": "the air",
+      "drogues": "two small parachutes",
+      "mains": "three main parachutes",
+      "water": "the sea"
+    }
+  },
+  "chapters": {
+    "cold": {
+      "fill": "Time since filling began",
+      "empty": "Empty",
+      "full": "Full",
+      "hydrogen": "Hydrogen",
+      "oxygen": "Oxygen",
+      "rocket": "Whole rocket",
+      "scale": "The clock runs unevenly here. Eight minutes of climb and nine days of flight have to fit on the same bar, so some parts go by much faster than others. NASA reported when the filling of each tank began and ended, and we drew the levels in between ourselves. In reality you would not see the leaking hydrogen or the helium that flushes it away, and hardly the flame of the four engines, so we made them faintly visible. We also put a soft light into the shadows, because in space they would be almost black."
+    },
+    "boosters": {
+      "burn": "Seconds since liftoff",
+      "lit": "Just lit",
+      "empty": "Burned out",
+      "thrust": "Push of both boosters",
+      "share": "Share of the whole push",
+      "left": "Propellant left",
+      "scale": "NASA has not published the exact climb of Artemis II. So height and speed follow NASA’s plan for this flight, and the mass follows the same type of rocket on its flight in 2022. We joined the known points of the push ourselves. We found no figure for the width of the hollow, so what you see is our guess."
+    },
+    "core": {
+      "drink": "What the four engines drink",
+      "drinkValue": "about 5,700 litres a second",
+      "burn": "How long they burn",
+      "burnValue": "about 8 minutes",
+      "flights": "Flights before this one",
+      "story": "Its story",
+      "scale": "For the bathtubs we counted 150 litres each. Height and speed follow NASA’s plan for Artemis II, because the exact figures of the flight have not been published. The flame of these engines is even harder to see in daylight than here, so we made it a little brighter."
+    },
+    "keep": {
+      "chart": "Chart of the speed over time. As flown, the rocket reaches about 28,400 km/h after about 8 minutes. If it keeps everything, it reaches only about 19,400 km/h and stays below the 26,600 km/h that it needs to stay up.",
+      "need": "needed to stay up",
+      "lineDrop": "as flown",
+      "lineKeep": "keeps everything",
+      "mass": "Mass when the engines stop",
+      "speed": "Speed when the engines stop",
+      "needed": "Speed needed to stay up",
+      "neededValue": "about 26,600 km/h",
+      "scale": "Nobody has ever flown the rocket that keeps everything, so we worked out its flight ourselves, with the same propellant and the same burn times. The model stops while it is still falling, about 60 km up. The line for the real flight follows NASA’s plan. The speed needed to stay up is our own calculation too. All speeds here are measured over the ground."
+    },
+    "moon": {
+      "pass": "Closest distance to the Moon’s surface",
+      "closer": "Closer",
+      "wider": "Further out",
+      "outcome": "What happens",
+      "push": "Big push, compared with the real one",
+      "back": "Back at the Earth after",
+      "scale": "We worked out this path ourselves from the gravity of the Earth and the Moon, and we kept it flat, as if on a sheet of paper. On almost every day it agrees with the tracked flight to within 1%. The slider changes only the strength of the big push, and we left out the corrections that a real crew would make. Speed out here is measured from the centre of the Earth, not over the ground. Days go by in seconds. When you press “The whole path”, the Earth, the Moon and the distance between them are true to scale."
+    },
+    "home": {
+      "descent": "Time to splashdown",
+      "top": "Meets the air",
+      "sea": "In the sea",
+      "height": "Height",
+      "speed": "Speed",
+      "brake": "What slows it down",
+      "scale": "For the way down, NASA gave the height and speed at only a few points, and we joined them ourselves. Parts that fall away drift off more slowly here than in reality, so that you have time to see them. And the see-through rocket behind the capsule is only drawn there for comparison."
+    }
+  },
+  "parts": {
+    "orion": "Orion",
+    "cabin": "capsule",
+    "moon": "the Moon",
+    "earth": "the Earth",
+    "goneBoosters": "boosters, 190 t gone",
+    "goneCore": "core stage, 123 t gone",
+    "goneUpper": "upper stage, 10.5 t gone",
+    "goneModule": "service module, 12 t gone",
+    "goneTower": "tower and panels, 8 t gone",
+    "hydrogenTank": "hydrogen, −253 °C",
+    "oxygenTank": "oxygen, −183 °C",
+    "propellant": "solid propellant",
+    "hollow": "hollow",
+    "star": "star-shaped hollow",
+    "igniter": "igniter",
+    "nozzle": "nozzle that swivels",
+    "oxygenPipe": "oxygen pipe",
+    "engines": "four engines",
+    "hydrogenPipe": "hydrogen pipe",
+    "engine2047": "engine 2047",
+    "engine2059": "engine 2059",
+    "engine2062": "engine 2062",
+    "engine2061": "engine 2061",
+    "boosters": "boosters",
+    "coreStage": "core stage",
+    "upperStage": "upper stage",
+    "escapeTower": "escape tower",
+    "launchTower": "launch tower",
+    "module": "service module",
+    "wings": "solar wings",
+    "heatShield": "heat shield",
+    "drogues": "small parachutes",
+    "mains": "main parachutes",
+    "firstDay": "first lap round the Earth",
+    "flownPath": "path of the flight",
+    "seals": "seals",
+    "rocketPlate": "rocket side",
+    "groundPlate": "ground side"
+  },
+  "sections": {
+    "cold": {
+      "title": "Fuel so cold that the tank shrinks",
+      "p1": "It is the evening of 1 April 2026 in Florida, and four people are sitting in the Orion capsule near the top of this rocket. They are about to fly round the far side of the Moon, on a flight called <strong>Artemis II</strong>. The rocket is 98 metres tall and weighs about 2,600 tonnes, but nine days later only about 9 tonnes will come home, 1 part in 280. Where does the rest go? Follow the flight and see, in about a minute and a half.",
+      "p2": "Most of it is burned on the way. About 88% of the 2,600 tonnes is <strong>propellant</strong>: fuel, and the oxygen it needs to burn, because there is no air in space. In the two white boosters it is solid. But the orange part in the middle runs on two liquids, 2 million litres of hydrogen at −253 °C and 740,000 litres of oxygen at −183 °C. They are far too cold to keep in a rocket for long, so they come on board only on the last day. Drag the slider back to the morning and fill the tanks yourself.",
+      "p3": "Hydrogen is so light that it takes up almost three times as much space as the oxygen but weighs only about a sixth as much. Both liquids keep boiling away, so the tanks are topped up until the last minutes before liftoff. The foam that protects them from the warm air was light yellow at first, and the sunlight has turned it orange. Even so, the metal gets so cold that it shrinks: a full hydrogen tank is about 15 cm shorter than an empty one, roughly the length of a pen.",
+      "p4": "The cold also causes trouble at the foot of the rocket, where a pipe brings the hydrogen on board. This pipe has to come off at liftoff, so its two sides are only pressed together, with a soft ring between them, the <strong>seal</strong>. In the cold the seal changes its shape, and hydrogen finds the smallest gap, because its molecules are among the tiniest there are. Such leaks stopped a launch of the first Artemis rocket in 2022 and delayed this flight by a month. Press the buttons to look inside the joint.",
+      "p5": "“One seal” shows the joint of this flight, where a little hydrogen slips past the ring. “Two seals” shows the new one, with a second ring to stop what the first lets through. NASA built it for the next flight, Artemis III, and at the end of 2026 the new rocket went to the launch pad to try it out. Only the real cold shows whether a seal holds. Now the tanks are full. But most of the push at liftoff does not come from these liquids at all."
+    },
+    "boosters": {
+      "title": "Two boosters nobody can switch off",
+      "p1": "At liftoff the rocket pushes as hard as about 36 jumbo jets at full power. About 80% of that comes from the two white <strong>boosters</strong>, the tall, slim rockets on either side. They also carry the rest: on the launch pad, the whole rocket stands on them. Here they are cut open, so that you can look inside.",
+      "p2": "You will not find any liquid in there. The propellant is solid and a bit like an eraser, because rubber holds it together. The fuel is aluminium powder, and a kind of salt supplies the oxygen. A hollow runs down the middle, from the top to the bottom. The igniter at the top lights the whole hollow at once, and from then on the fire works its way outwards. Drag the slider and watch the hollow grow.",
+      "p3": "Did you notice what happens to the push? At first it stays about the same, then it drops, and later it rises once more before the fire dies down. All of this is planned. The push depends on how much surface is burning, and the shape of the hollow decides that. This is why the hollow in the top part is a star with 12 points, and why the push is weaker after about 70 seconds, just when the air presses hardest against the rocket.",
+      "p4": "Each booster burns about 5 tonnes every second, for about two minutes, and nobody can stop it. The fire brings its own oxygen, so there is no way to smother it. The four engines in the middle are different, because they can be switched off. That is why they start first, about 6 seconds before liftoff. If something is wrong, there is still time to stop them. Only when all four are running at full power do the boosters light, and then the rocket has to go.",
+      "p5": "After 2 minutes and 9 seconds the boosters are burned out. The rocket is now about 48 km up and flying at about 5,100 km/h. Small motors push the two empty cases away, and they fall into the Atlantic. Nobody collects them. Parachutes and the gear for them would make the rocket about 9 tonnes heavier, and then it could carry less to the Moon. So now the orange part in the middle has to push on alone."
+    },
+    "core": {
+      "title": "Shuttle engines on a Moon rocket",
+      "p1": "The orange part of the rocket is called the <strong>core stage</strong>. A stage is a part of a rocket with its own tanks and engines. This one has four engines at the bottom and two huge tanks above them, with the oxygen on top and the hydrogen below it. Here the tanks are cut open, so you can watch them empty.",
+      "p2": "The oxygen has to get past the hydrogen tank to reach the engines, so its two pipes run down the outside of the rocket. A lot flows through them. Together the four engines drink about 5,700 litres of oxygen and hydrogen every second, enough to fill about 38 bathtubs. That is why even tanks as big as these are almost empty after about 8 minutes.",
+      "p3": "With engines like these you would expect a huge, bright flame. But look closely: it is pale and hard to see. When hydrogen burns, it turns into water vapour, and there is no soot and no smoke. The bright fire at liftoff came from the boosters.",
+      "p4": "This type of engine is older than the rocket. It was made for the Space Shuttle, which flew into space, landed on a runway like a plane and brought its engines back with it. Three of the four engines on this rocket had already made that trip. Press a number to find out how often each of them has flown.",
+      "p5": "This time nobody brings them back. After about 8 minutes the engines stop, about 156 km up and at about 28,400 km/h. A few seconds later the whole stage falls away, about 123 tonnes, with the engines still on it. Most of it burns up in the air, and the rest falls into the Pacific. Engines like these used to come back from space again and again. So why throw them away now?"
+    },
+    "keep": {
+      "title": "Why the rocket drops its empty parts",
+      "p1": "An empty tank is of no use any more, but the engines still have to push it. So the rocket gets rid of everything it no longer needs. First the boosters go, then the tower at the top, and in the end even the orange stage with its engines. What if it kept everything?",
+      "p2": "Press “Keep everything” to try it. The propellant stays the same, and so do the engines, but almost 200 tonnes of empty parts now travel along. The chart shows how the rocket gets faster in both cases. The dashed line is the speed it needs to stay up. Then press “Drop the empty parts” and compare.",
+      "p3": "At first the two lines are close together. But when the engines stop, the light rocket is flying at about 28,400 km/h and the heavy one at only about 19,400 km/h. That is about a third less, and it is not enough. The heavy rocket sinks back towards the air and would fall into the ocean. Even the smaller engines further up could not save it.",
+      "p4": "But why does it need to be so fast, if it is already so high up? Because everything that is high up falls down again. That is why the rocket does not simply fly straight up, but mostly sideways. Between about minute 4 and minute 7 it climbs only about 33 km higher but gets almost three times as fast. At about 26,600 km/h it still falls, but the Earth is round and curves away under it just as quickly. So it falls round the Earth and never reaches the ground. This is called an <strong>orbit</strong>.",
+      "p5": "So each part goes as soon as its work is done: the boosters after about 2 minutes, the tower after about 3 and the orange stage after about 8. The escape tower is there to pull the crew away if something goes wrong early on. To see everything that is missing by now, use “What is gone”, the button with the dashed rocket. On a phone you will find it behind the button with the two small sliders. Of the 2,600 tonnes, about 61 are left. But the Moon is still about 400,000 km away. Is that enough to get there?"
+    },
+    "moon": {
+      "title": "How the Moon bends the path home",
+      "p1": "It is enough, but <strong>Orion</strong>, the spacecraft with the crew, does not fly to the Moon straight away. First it goes once round the Earth, on a long path that leads about 70,000 km out. The upper stage, the last part of the rocket, gave it the push for that and was then left behind, less than three and a half hours after liftoff. The lap takes almost a whole day. The crew uses it to test the air supply, the controls and the radio while home is still only hours away.",
+      "p2": "At the end of the lap Orion races past the Earth once more, and now it fires its own engine for 5 minutes and 50 seconds. That uses about 3 tonnes of propellant and makes it about 1,400 km/h faster. More is not needed, because the rocket has already done most of the work. From here on Orion coasts for about eight days, to the Moon and back. On the whole way there are only four tiny corrections, and together they change its speed by only about 23 km/h.",
+      "p3": "So how does it turn round without a big push? The Moon does that. The path is aimed so that the Moon’s gravity bends it round and sends Orion back towards the Earth. Even if the main engine had failed after the big push, the crew would still have come home, with only small corrections. The real flight passed 6,545 km above the surface of the Moon. Drag the slider to try another distance, then press the play button and follow Orion to the end.",
+      "p4": "On this slider only the real distance leads home. If Orion passes closer, the Moon bends the path too much, and Orion misses the Earth. If it passes further out, the Moon bends the path too little, and Orion dives into the air far too steeply. And it takes very little to go wrong: at the big push, about 1 km/h more or less is already too much. That is what the small corrections on the way are for.",
+      "p5": "Set the slider back to 6,545 km and press “Beside Orion”. You are looking at the far side of the Moon, which nobody can ever see from the Earth. Soon the small Earth sinks behind the edge of the Moon, and for about 40 minutes there is no radio contact. In the middle of this silence Reid Wiseman, Victor Glover, Christina Koch and Jeremy Hansen are 406,771 km from the Earth, further away than anyone before them. Out here Orion is at its slowest, at about 1,500 km/h. But now it falls back towards the Earth for four days, faster and faster. How do you stop something like that?"
+    },
+    "home": {
+      "title": "How the capsule brakes without an engine",
+      "p1": "About 34 minutes before splashdown, Orion drops its rear part, the <strong>service module</strong>. Its work is done, and it burns up in the air, together with the main engine and the solar wings. What is left is the capsule with the four people inside. It is 5 metres wide, and it has no big engine to brake with any more.",
+      "p2": "But it has the air. The capsule turns its flat side forward and meets the air 122 km up, at about 38,400 km/h. That is about 40 times as fast as an airliner. An engine would need a huge amount of propellant to stop it, and all of that would have had to fly round the Moon as well. The air is already there. Drag the slider through the last 14 minutes and watch the speed.",
+      "p3": "The capsule is so fast that the air in front of it cannot get out of the way. It is squeezed together and gets so hot that it glows, at more than 2,200 °C. The <strong>heat shield</strong> on the flat side is made to be used up. It slowly chars and wears away, and so it carries the heat off with it. Behind it, the cabin stays at about 24 °C. But for about 6 minutes no radio signal gets through the glowing air.",
+      "p4": "But the shield can also lose more than planned. When the first Artemis capsule came back in 2022, without a crew, charred pieces were missing in 103 places. Gas had formed inside the hot material and cracked it, because it could not get out. Even so, the cabin had stayed safe. Later, Artemis II flew with the same kind of shield but took a shorter path through the air, and this time there were only 9 such places.",
+      "p5": "About 7 km above the sea two small parachutes open, and a minute later the three main parachutes, each 35 metres wide. In the end the capsule sinks at only about 30 km/h, as fast as someone in a hurry on a bicycle. Then it splashes into the Pacific, 9 days, 1 hour and 32 minutes after liftoff.",
+      "p6": "When the capsule is floating in the water, press “What is gone”, the button with the dashed rocket. Behind the capsule stands everything that lifted off in Florida, 98 metres tall. Of the 2,600 tonnes only about 9 have come home, as much as about six family cars. The rest was burned or left behind on the way, and the next flight needs a whole new rocket. So when you next see a rocket like this rise into the evening light, look for the small capsule near the top. It is the only part that comes back."
+    }
+  }
+}

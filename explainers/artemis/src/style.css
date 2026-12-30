@@ -1,0 +1,138 @@
+:root {
+  --artemis-hydrogen: #8fdcff;
+  --artemis-path: #ffd36b;
+}
+
+:root[data-theme='light'] {
+  --artemis-hydrogen: #1a6585;
+  --artemis-path: #7a5a00;
+}
+
+@media (max-width: 899px) {
+  .scene-label__text {
+    width: max-content;
+    max-width: 10.9em;
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
+.chapter .readouts :is(dt, dd) {
+  hyphenate-limit-chars: 14;
+  text-wrap: balance;
+}
+
+.chapter :is(.chip-row, .readouts, .climb-chart) + p {
+  margin-top: 18px;
+}
+
+.chapter .aside {
+  margin: 0 0 16px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.chip[data-action='seal'] {
+  --tone: var(--artemis-hydrogen);
+}
+
+.chip[data-action='framing'] {
+  --tone: var(--artemis-path);
+}
+
+.chapter dl > :has([data-readout='engineStory'], [data-readout='passOutcome']) {
+  grid-column: 1 / -1;
+}
+
+.speed-field .field-value-note {
+  display: none;
+}
+
+.gauge-stack__room {
+  height: 0;
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.stack {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.stack__hull {
+  fill: currentColor;
+  fill-opacity: 0.1;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-width: 1;
+}
+
+.stack__wall {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.45;
+  stroke-width: 0.6;
+}
+
+.stack [data-piece='cabin'] .stack__hull {
+  fill-opacity: 1;
+}
+
+.stack__piece--gone .stack__hull {
+  fill: none;
+  stroke-dasharray: 1.6 2.2;
+  stroke-opacity: 0.5;
+  stroke-width: 0.8;
+}
+
+.stack__piece--gone :is(.stack__tank, .stack__solid) {
+  display: none;
+}
+
+.climb-chart {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  max-width: 520px;
+  margin: 20px 0 16px;
+  container: climb-chart / inline-size;
+}
+
+.climb-chart__canvas {
+  flex: 1 1 260px;
+  display: block;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
+@container climb-chart (max-width: 380px) {
+  .climb-chart__stack {
+    position: relative;
+    flex: none;
+    width: 100%;
+    height: 17cqi;
+  }
+
+  .climb-chart__stack .stack {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: auto;
+    max-width: none;
+    height: 100cqi;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+
+@container (max-width: 620px) {
+  .gauge {
+    display: none;
+  }
+}

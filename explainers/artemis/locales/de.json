@@ -1,0 +1,311 @@
+{
+  "meta": {
+    "title": "Wie Artemis zum Mond und zurück fliegt",
+    "eyebrow": "NASA-Mission Artemis II",
+    "tagline": "Beim Abheben wiegt die Rakete etwa 2.600 Tonnen, zurück kommen nur etwa 9. Umrunden Sie mit Artemis II den Mond und finden Sie heraus, wo der ganze Rest bleibt.",
+    "description": "Fliegen Sie mit Artemis II in 3D von der Startrampe um den Mond bis ins Meer: warum die Rakete Teile abwirft und wie die Kapsel ohne Triebwerk bremst.",
+    "summary": "Etwa 2.600 Tonnen heben ab, nur etwa 9 kommen zurück. Umrunden Sie mit Artemis II den Mond und sehen Sie, wo der Rest bleibt.",
+    "socialAlt": "Die orange-weiße Artemis-Rakete hebt im goldenen Abendlicht von ihrer Startrampe ab, dahinter das Meer, daneben der Titel „Wie Artemis zum Mond und zurück fliegt“"
+  },
+  "stage": {
+    "label": "Interaktives Modell des Flugs von Artemis II, von der Startrampe um den Mond bis zur Wasserung",
+    "gauge": "Live-Flugdaten"
+  },
+  "timeline": {
+    "label": "Verlauf des Flugs",
+    "phases": "Zu einem Abschnitt des Flugs springen",
+    "speed": "Wiedergabetempo",
+    "describe": "{{time}}: {{detail}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}}-faches Tempo",
+    "phase": {
+      "fuel": "Countdown",
+      "boost": "Mit Boostern",
+      "climb": "Aufstieg",
+      "orbit": "Um die Erde",
+      "moon": "Um den Mond",
+      "home": "Landung",
+      "fall": "Absturz",
+      "arrival": "In Erdnähe"
+    },
+    "jump": {
+      "fuel": "Zum Betanken springen",
+      "boost": "Zum Abheben springen",
+      "climb": "Zur Abtrennung der Booster springen",
+      "orbit": "Zur ersten Runde um die Erde springen",
+      "moon": "Zum Schub in Richtung Mond springen",
+      "home": "Zur Landung springen",
+      "fall": "Zu dem Moment springen, in dem die schwere Rakete zurückfällt",
+      "arrival": "Zur Rückkehr zur Erde springen"
+    },
+    "detail": {
+      "fuel": "die Tanks werden gefüllt, dann starten die Triebwerke",
+      "boost": "die Booster und die vier Triebwerke schieben die Rakete gemeinsam nach oben",
+      "climb": "die vier Triebwerke schieben allein weiter",
+      "orbit": "Orion fliegt einmal um die Erde",
+      "moon": "Orion fliegt ohne Antrieb um den Mond und zurück",
+      "home": "die Luft bremst die Kapsel, dann landet sie im Meer",
+      "fall": "die Rakete ist zu langsam und fällt zurück",
+      "arrival": "Orion kommt zur Erde zurück, aber nicht auf der richtigen Bahn"
+    }
+  },
+  "controls": {
+    "label": "Steuerung des Modells",
+    "look": "Ansicht",
+    "lookOptions": {
+      "outside": "Außen",
+      "cut": "Aufgeschnitten"
+    },
+    "sealOptions": {
+      "one": "Eine Dichtung",
+      "two": "Zwei Dichtungen"
+    },
+    "engineOptions": {
+      "e2047": "2047",
+      "e2059": "2059",
+      "e2062": "2062",
+      "e2061": "2061"
+    },
+    "stagingOptions": {
+      "drop": "Leere Teile abwerfen",
+      "keep": "Alles behalten"
+    },
+    "framingOptions": {
+      "beside": "Neben Orion",
+      "path": "Die ganze Bahn"
+    },
+    "groups": {
+      "seal": "Dichtungen im Anschluss",
+      "engine": "Triebwerk auswählen",
+      "staging": "Was mit den leeren Teilen geschieht",
+      "framing": "Kameraansicht"
+    },
+    "views": {
+      "path": {
+        "name": "Flugbahn",
+        "short": "Bahn",
+        "hint": "Flugbahn zeigen (P)"
+      },
+      "gone": {
+        "name": "Was fehlt",
+        "short": "Was fehlt",
+        "hint": "Abgeworfene Teile zeigen (G)"
+      },
+      "labels": {
+        "name": "Beschriftungen",
+        "short": "Namen",
+        "hint": "Namen der Teile zeigen (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Zeit",
+    "height": "Höhe über der Erde",
+    "speed": "Geschwindigkeit",
+    "mass": "Masse"
+  },
+  "units": {
+    "tonnes": "{{value}} t",
+    "aboutTonnes": "etwa {{value}} t",
+    "tank": "{{value}} t, zu {{percent}} % voll",
+    "kilometres": "{{value}} km",
+    "kmh": "{{value}} km/h",
+    "aboutKmh": "etwa {{value}} km/h",
+    "aboutPercent": "etwa {{value}} %",
+    "aboutKilonewtons": "etwa {{value}} kN",
+    "seconds": "{{value}} s",
+    "duration": "{{hours}} h {{minutes}} min",
+    "minutesShort": "{{value}} min",
+    "toSplash": "{{minutes}} min {{seconds}} s",
+    "inWater": "im Wasser",
+    "clock": {
+      "toHours": "noch {{hours}} h {{minutes}} min bis zum Start",
+      "toMinutes": "noch {{minutes}} min bis zum Start",
+      "toSeconds": "noch {{seconds}} s bis zum Start",
+      "seconds": "{{seconds}} s",
+      "minutes": "{{minutes}} min {{seconds}} s",
+      "hours": "{{hours}} h {{minutes}} min",
+      "days": "{{days}} d {{hours}} h"
+    },
+    "engineFlights": {
+      "e2047": "15 Shuttle-Flüge",
+      "e2059": "5 Shuttle-Flüge",
+      "e2062": "keine, es war neu",
+      "e2061": "2 Shuttle-Flüge",
+      "none": "Triebwerk auswählen"
+    },
+    "engineStory": {
+      "e2047": "es war beim allerletzten Shuttle-Flug dabei",
+      "e2059": "es kam jedes Mal aus dem All zurück, nur diesmal nicht",
+      "e2062": "es wurde aus Teilen der Shuttle-Zeit gebaut",
+      "e2061": "es sprang für ein Triebwerk mit Leck ein",
+      "none": "Triebwerk auswählen"
+    },
+    "outcome": {
+      "miss": "verfehlt die Erde um etwa {{value}} km",
+      "home": "kommt nach Hause",
+      "steep": "trifft viel zu steil auf die Atmosphäre, mit etwa {{value}}°"
+    },
+    "push": {
+      "same": "genau wie beim echten Flug",
+      "slower": "{{value}} km/h weniger",
+      "faster": "{{value}} km/h mehr"
+    },
+    "brake": {
+      "none": "noch fast nichts",
+      "air": "die Luft",
+      "drogues": "zwei kleine Bremsschirme",
+      "mains": "drei Hauptfallschirme",
+      "water": "das Meer"
+    }
+  },
+  "chapters": {
+    "cold": {
+      "fill": "Zeit seit Beginn der Betankung",
+      "empty": "Leer",
+      "full": "Voll",
+      "hydrogen": "Wasserstoff",
+      "oxygen": "Sauerstoff",
+      "rocket": "Ganze Rakete",
+      "scale": "Die Uhr läuft hier ungleichmäßig. Acht Minuten Aufstieg und neun Tage Flug müssen auf dieselbe Leiste passen, deshalb vergehen manche Abschnitte viel schneller als andere. Wann das Füllen der einzelnen Tanks begann und endete, hat die NASA mitgeteilt, die Füllstände dazwischen haben wir selbst ergänzt. In Wirklichkeit könnten Sie weder den austretenden Wasserstoff sehen noch das Helium, das ihn wegspült, und auch die Flamme der vier Triebwerke wäre kaum zu erkennen. Deshalb haben wir all das schwach sichtbar gemacht. Außerdem haben wir die Schatten etwas aufgehellt, denn im All wären sie fast schwarz."
+    },
+    "boosters": {
+      "burn": "Sekunden seit dem Abheben",
+      "lit": "Frisch gezündet",
+      "empty": "Ausgebrannt",
+      "thrust": "Schub beider Booster",
+      "share": "Anteil am gesamten Schub",
+      "left": "Restlicher Treibstoff",
+      "scale": "Wie Artemis II genau aufgestiegen ist, hat die NASA nicht veröffentlicht. Höhe und Geschwindigkeit folgen deshalb ihrem Plan für diesen Flug, die Masse dem Flug einer baugleichen Rakete im Jahr 2022. Vom Schub sind nur einzelne Werte bekannt, den Verlauf dazwischen haben wir selbst ergänzt. Wie breit der Kanal ist, konnten wir nicht herausfinden, deshalb ist er hier nur geschätzt."
+    },
+    "core": {
+      "drink": "Verbrauch der vier Triebwerke",
+      "drinkValue": "etwa 5.700 Liter pro Sekunde",
+      "burn": "Brenndauer",
+      "burnValue": "etwa 8 Minuten",
+      "flights": "Frühere Flüge",
+      "story": "Vorgeschichte",
+      "scale": "Bei den Badewannen haben wir mit je 150 Litern gerechnet. Höhe und Geschwindigkeit folgen dem Plan der NASA für Artemis II, weil die genauen Werte des Flugs nicht veröffentlicht sind. In Wirklichkeit ist die Flamme dieser Triebwerke bei Tageslicht noch schlechter zu sehen als hier, denn wir haben sie etwas heller gemacht."
+    },
+    "keep": {
+      "chart": "Diagramm der Geschwindigkeit im Lauf der Zeit. Beim echten Flug erreicht die Rakete nach etwa 8 Minuten etwa 28.400 km/h. Behält sie alles, schafft sie nur etwa 19.400 km/h und bleibt unter den 26.600 km/h, die sie braucht, um oben zu bleiben.",
+      "need": "nötig, um oben zu bleiben",
+      "lineDrop": "echter Flug",
+      "lineKeep": "alles behalten",
+      "mass": "Masse beim Abschalten der Triebwerke",
+      "speed": "Tempo beim Abschalten der Triebwerke",
+      "needed": "Nötiges Tempo, um oben zu bleiben",
+      "neededValue": "etwa 26.600 km/h",
+      "scale": "Eine Rakete, die alles behält, ist nie geflogen. Ihren Flug haben wir deshalb selbst berechnet, mit demselben Treibstoff und denselben Brennzeiten. Das Modell hält in etwa 60 km Höhe an, während die Rakete noch fällt. Die Linie des echten Flugs folgt dem Plan der NASA. Auch das Tempo, das nötig ist, um oben zu bleiben, haben wir selbst ausgerechnet. Alle Geschwindigkeiten beziehen sich hier auf den Erdboden."
+    },
+    "moon": {
+      "pass": "Kleinster Abstand zur Mondoberfläche",
+      "closer": "Näher",
+      "wider": "Weiter weg",
+      "outcome": "Was passiert",
+      "push": "Der große Schub im Vergleich zum echten",
+      "back": "Wieder bei der Erde nach",
+      "scale": "Diese Bahn haben wir selbst aus der Schwerkraft von Erde und Mond berechnet, und zwar flach wie auf einem Blatt Papier. An fast allen Tagen stimmt sie bis auf 1 % mit der gemessenen Bahn überein. Der Regler ändert nur die Stärke des großen Schubs. Die Korrekturen, die eine echte Crew vornehmen würde, haben wir weggelassen. Die Geschwindigkeit bezieht sich hier draußen auf den Mittelpunkt der Erde, nicht auf den Boden. Tage vergehen in Sekunden. Wenn Sie auf „Die ganze Bahn“ drücken, sind Erde, Mond und der Abstand zwischen ihnen maßstabsgetreu."
+    },
+    "home": {
+      "descent": "Zeit bis zur Wasserung",
+      "top": "Wiedereintritt",
+      "sea": "Im Meer",
+      "height": "Höhe",
+      "speed": "Geschwindigkeit",
+      "brake": "Was die Kapsel bremst",
+      "scale": "Für den Weg nach unten hat die NASA Höhe und Geschwindigkeit nur an wenigen Punkten genannt, den Verlauf dazwischen haben wir selbst ergänzt. Abgeworfene Teile treiben hier langsamer davon als in Wirklichkeit, damit Sie Zeit haben, sie zu sehen. Und die durchscheinende Rakete hinter der Kapsel ist nur zum Vergleich eingezeichnet."
+    }
+  },
+  "parts": {
+    "orion": "Orion",
+    "cabin": "Kapsel",
+    "moon": "Mond",
+    "earth": "Erde",
+    "goneBoosters": "Booster, 190 t weg",
+    "goneCore": "Kernstufe, 123 t weg",
+    "goneUpper": "Oberstufe, 10,5 t weg",
+    "goneModule": "Servicemodul, 12 t weg",
+    "goneTower": "Turm und Verkleidung, 8 t weg",
+    "hydrogenTank": "Wasserstoff, −253 °C",
+    "oxygenTank": "Sauerstoff, −183 °C",
+    "propellant": "fester Treibstoff",
+    "hollow": "Kanal",
+    "star": "sternförmiger Kanal",
+    "igniter": "Zünder",
+    "nozzle": "schwenkbare Düse",
+    "oxygenPipe": "Sauerstoffleitung",
+    "engines": "vier Triebwerke",
+    "hydrogenPipe": "Wasserstoffleitung",
+    "engine2047": "Triebwerk 2047",
+    "engine2059": "Triebwerk 2059",
+    "engine2062": "Triebwerk 2062",
+    "engine2061": "Triebwerk 2061",
+    "boosters": "Booster",
+    "coreStage": "Kernstufe",
+    "upperStage": "Oberstufe",
+    "escapeTower": "Rettungsturm",
+    "launchTower": "Startturm",
+    "module": "Servicemodul",
+    "wings": "Solarflügel",
+    "heatShield": "Hitzeschild",
+    "drogues": "Bremsschirme",
+    "mains": "Hauptfallschirme",
+    "firstDay": "erste Runde um die Erde",
+    "flownPath": "Flugbahn",
+    "seals": "Dichtungen",
+    "rocketPlate": "Raketenseite",
+    "groundPlate": "Bodenseite"
+  },
+  "sections": {
+    "cold": {
+      "title": "So kalt, dass der Tank schrumpft",
+      "p1": "Es ist der Abend des 1. April 2026 in Florida. In der Raumkapsel Orion, fast ganz oben auf dieser Rakete, sitzen vier Menschen. Gleich geht es los, einmal um die Rückseite des Mondes herum. Der Flug heißt <strong>Artemis II</strong>. Die Rakete ist 98 Meter hoch und wiegt etwa 2.600 Tonnen, doch neun Tage später kommen nur etwa 9 Tonnen nach Hause, von je 280 Tonnen also nur eine einzige. Wo bleibt der Rest? Fliegen Sie mit, dann sehen Sie es. Hier dauert die Reise nur etwa anderthalb Minuten.",
+      "p2": "Das meiste wird unterwegs verbrannt, denn etwa 88 % der 2.600 Tonnen sind <strong>Treibstoff</strong>. Dazu zählt neben dem Brennstoff auch der Sauerstoff, den er zum Verbrennen braucht, denn im All gibt es keine Luft. In den beiden weißen Boostern ist der Treibstoff fest. Der orangefarbene Teil in der Mitte dagegen tankt zwei Flüssigkeiten: 2 Millionen Liter Wasserstoff mit −253 °C und 740.000 Liter Sauerstoff mit −183 °C. Beide sind viel zu kalt, um lange in einer Rakete zu bleiben, deshalb wird erst am Tag des Starts getankt. Ziehen Sie den Regler zurück zum Morgen und füllen Sie die Tanks selbst.",
+      "p3": "Der Wasserstoff ist so leicht, dass er fast dreimal so viel Platz braucht wie der Sauerstoff und trotzdem nur etwa ein Sechstel davon wiegt. Von beiden Flüssigkeiten verdampft ständig etwas, deshalb wird bis in die letzten Minuten vor dem Abheben nachgefüllt. Vor der warmen Luft schützt die Tanks eine Schicht Schaumstoff. Anfangs war sie hellgelb, erst die Sonne hat sie orange gefärbt. Doch auch unter dem Schaumstoff wird das Metall so kalt, dass es sich zusammenzieht: Ein voller Wasserstofftank ist etwa 15 cm kürzer als ein leerer, das ist ungefähr die Länge eines Kugelschreibers.",
+      "p4": "Auch am Fuß der Rakete macht die Kälte Ärger. Dort fließt der Wasserstoff durch eine Leitung an Bord, und diese Leitung muss sich beim Abheben lösen. Deshalb sind die beiden Seiten des Anschlusses nur aneinandergepresst, mit einem weichen Ring dazwischen, der <strong>Dichtung</strong>. In der Kälte verformt sie sich, und dann findet der Wasserstoff noch den kleinsten Spalt, denn seine Moleküle gehören zu den winzigsten, die es gibt. Solche Lecks haben 2022 einen Start der ersten Artemis-Rakete verhindert und auch diesen Flug um einen Monat verzögert. Drücken Sie auf die Knöpfe und schauen Sie in den Anschluss hinein.",
+      "p5": "„Eine Dichtung“ zeigt den Anschluss bei diesem Flug: Ein wenig Wasserstoff schlüpft am Ring vorbei. „Zwei Dichtungen“ zeigt den neuen Anschluss, bei dem ein zweiter Ring aufhalten soll, was der erste durchlässt. Die NASA hat ihn für den nächsten Flug gebaut, Artemis III, und Ende 2026 wurde die neue Rakete auf die Startrampe gebracht, um ihn zu testen. Ob eine Dichtung hält, zeigt sich nämlich erst in der echten Kälte. Inzwischen sind die Tanks voll. Doch der größte Teil des Schubs beim Abheben kommt gar nicht von diesen Flüssigkeiten."
+    },
+    "boosters": {
+      "title": "Diese Booster kann niemand abschalten",
+      "p1": "Beim Abheben entwickelt die Rakete so viel Schub wie etwa 36 Jumbojets mit Vollgas. Rund 80 % davon liefern die beiden weißen <strong>Booster</strong>, die hohen, schlanken Raketen links und rechts. Sie tragen auch die ganze Last: Auf der Startrampe steht die gesamte Rakete auf ihnen. Hier sind sie aufgeschnitten, damit Sie hineinsehen können.",
+      "p2": "Flüssiges finden Sie darin nicht. Der Treibstoff ist fest und erinnert ein bisschen an einen Radiergummi, denn Gummi hält ihn zusammen. Als Brennstoff dient Aluminiumpulver, und den Sauerstoff liefert eine Art Salz. Mitten hindurch führt von oben bis unten ein Kanal. Der Zünder an der Spitze setzt ihn auf ganzer Länge zugleich in Brand, und von da an frisst sich das Feuer nach außen. Ziehen Sie am Regler und sehen Sie zu, wie der Kanal immer breiter wird.",
+      "p3": "Ist Ihnen aufgefallen, was dabei mit dem Schub passiert? Erst bleibt er ungefähr gleich, dann lässt er nach, und später nimmt er noch einmal zu, bevor das Feuer erlischt. Das alles ist so geplant. Der Schub hängt nämlich davon ab, wie viel Fläche gerade brennt, und darüber entscheidet die Form des Kanals. Deshalb ist er im obersten Teil ein Stern mit 12 Zacken, und deshalb ist der Schub nach etwa 70 Sekunden schwächer, genau dann, wenn die Luft am stärksten gegen die Rakete drückt.",
+      "p4": "Jeder Booster verbrennt etwa zwei Minuten lang rund 5 Tonnen pro Sekunde, und niemand kann ihn stoppen. Das Feuer bringt seinen eigenen Sauerstoff mit, deshalb lässt es sich nicht ersticken. Bei den vier Triebwerken in der Mitte ist das anders, denn sie kann man abschalten. Darum starten sie auch zuerst, etwa 6 Sekunden vor dem Abheben: Stimmt etwas nicht, ist noch Zeit, sie zu stoppen. Erst wenn alle vier mit voller Kraft laufen, zünden die Booster, und dann gibt es kein Zurück mehr.",
+      "p5": "Nach 2 Minuten und 9 Sekunden sind die Booster ausgebrannt. Die Rakete fliegt jetzt in etwa 48 km Höhe und ist etwa 5.100 km/h schnell. Kleine Motoren stoßen die beiden leeren Hüllen ab, und sie stürzen in den Atlantik. Niemand holt sie dort heraus. Mit Fallschirmen und allem, was dazugehört, wäre die Rakete nämlich etwa 9 Tonnen schwerer und könnte weniger zum Mond bringen. Von nun an muss der orangefarbene Teil in der Mitte allein weiterschieben."
+    },
+    "core": {
+      "title": "Shuttle-Triebwerke für die Mondrakete",
+      "p1": "Der orangefarbene Teil der Rakete heißt <strong>Kernstufe</strong>. Eine Stufe ist ein Teil einer Rakete, der eigene Tanks und eigene Triebwerke hat. Bei der Kernstufe sitzen unten vier Triebwerke und darüber zwei riesige Tanks, oben der für den Sauerstoff und darunter der für den Wasserstoff. Hier sind die Tanks aufgeschnitten, damit Sie zusehen können, wie sie leer werden.",
+      "p2": "Auf dem Weg zu den Triebwerken muss der Sauerstoff am Wasserstofftank vorbei, deshalb laufen seine beiden Leitungen außen an der Rakete hinunter. Und der Durst ist gewaltig: Zusammen schlucken die vier Triebwerke pro Sekunde etwa 5.700 Liter Sauerstoff und Wasserstoff, genug, um etwa 38 Badewannen zu füllen. So sind selbst diese riesigen Tanks nach etwa 8 Minuten fast leer.",
+      "p3": "Bei solchen Triebwerken erwartet man eine riesige, helle Flamme. Doch schauen Sie genau hin: Sie ist blass und kaum zu sehen. Wenn Wasserstoff verbrennt, wird daraus nämlich Wasserdampf, ganz ohne Ruß und Rauch. Das helle Feuer beim Abheben kam von den Boostern.",
+      "p4": "Die Bauart dieser Triebwerke ist älter als die Rakete selbst. Entwickelt wurden sie für das Space Shuttle, das ins All flog, wie ein Flugzeug auf einer Landebahn aufsetzte und seine Triebwerke wieder mitbrachte. Drei der vier Triebwerke hier haben diese Reise schon hinter sich. Drücken Sie auf eine Nummer und finden Sie heraus, wie oft jedes von ihnen geflogen ist.",
+      "p5": "Diesmal bringt sie niemand zurück. Nach etwa 8 Minuten werden die Triebwerke abgeschaltet, in etwa 156 km Höhe und bei etwa 28.400 km/h. Ein paar Sekunden später trennt sich die ganze Stufe ab, etwa 123 Tonnen, und die Triebwerke hängen noch daran. Das meiste verglüht in der Atmosphäre, der Rest fällt in den Pazifik. Früher kamen solche Triebwerke immer wieder aus dem All zurück. Warum also wirft man sie jetzt weg?"
+    },
+    "keep": {
+      "title": "Warum die Rakete leere Teile abwirft",
+      "p1": "Ein leerer Tank nützt nichts mehr, aber die Triebwerke müssen ihn trotzdem mitschleppen. Deshalb trennt sich die Rakete von allem, was sie nicht mehr braucht: zuerst von den Boostern, dann vom Rettungsturm an der Spitze und am Ende sogar von der orangefarbenen Stufe mitsamt ihren Triebwerken. Was wäre, wenn sie alles behielte?",
+      "p2": "Drücken Sie auf „Alles behalten“ und probieren Sie es aus. Treibstoff und Triebwerke sind dieselben, aber jetzt fliegen fast 200 Tonnen leere Teile mit. Das Diagramm zeigt für beide Fälle, wie die Rakete immer schneller wird. Die gestrichelte Linie ist das Tempo, das sie braucht, um oben zu bleiben. Drücken Sie danach auf „Leere Teile abwerfen“ und vergleichen Sie.",
+      "p3": "Anfangs verlaufen die beiden Linien dicht beieinander. Doch wenn die Triebwerke abschalten, ist die leichte Rakete etwa 28.400 km/h schnell und die schwere nur etwa 19.400 km/h. Das ist rund ein Drittel weniger, und das reicht nicht. Die schwere Rakete sinkt zurück in Richtung Atmosphäre und würde ins Meer stürzen. Auch die kleineren Triebwerke weiter oben könnten sie nicht mehr retten.",
+      "p4": "Aber warum muss sie so schnell sein, wenn sie doch schon so hoch oben ist? Weil alles, was oben ist, auch wieder herunterfällt. Deshalb fliegt die Rakete nicht einfach senkrecht nach oben, sondern vor allem zur Seite. Etwa zwischen Minute 4 und Minute 7 steigt sie nur rund 33 km höher, wird dabei aber fast dreimal so schnell. Auch bei etwa 26.600 km/h fällt sie noch, doch die Erde ist rund, und ihre Oberfläche krümmt sich genauso schnell unter der Rakete weg. So fällt sie immer weiter um die Erde herum und kommt nie unten an. Das nennt man eine <strong>Umlaufbahn</strong>.",
+      "p5": "Darum wird jedes Teil abgeworfen, sobald es seine Arbeit getan hat: die Booster nach etwa 2 Minuten, der Rettungsturm nach etwa 3 und die orangefarbene Stufe nach etwa 8. Der Rettungsturm ist dazu da, die Crew von der Rakete wegzuziehen, falls am Anfang des Flugs etwas schiefgeht. Welche Teile inzwischen weg sind, zeigt Ihnen „Was fehlt“, der Knopf mit der gestrichelten Rakete. Auf dem Handy finden Sie ihn hinter dem Knopf mit den zwei kleinen Reglern. Von den 2.600 Tonnen sind noch etwa 61 übrig. Bis zum Mond sind es aber noch etwa 400.000 km. Reicht das?"
+    },
+    "moon": {
+      "title": "Wie der Mond Orion zurückschickt",
+      "p1": "Es reicht, aber <strong>Orion</strong>, das Raumschiff mit der Crew, fliegt nicht auf direktem Weg zum Mond. Erst dreht es eine Runde um die Erde, die etwa 70.000 km weit hinausführt. Den Schwung dafür gibt ihm die Oberstufe, der letzte Teil der Rakete. Danach bleibt sie zurück, keine dreieinhalb Stunden nach dem Abheben. Die Runde dauert fast einen ganzen Tag. Die Crew nutzt sie, um Luftversorgung, Steuerung und Funk zu testen, solange es nach Hause nur ein paar Stunden sind.",
+      "p2": "Am Ende der Runde rast Orion noch einmal an der Erde vorbei und zündet dabei für 5 Minuten und 50 Sekunden sein eigenes Triebwerk. Das verbraucht etwa 3 Tonnen Treibstoff und macht das Raumschiff etwa 1.400 km/h schneller. Mehr ist nicht nötig, denn die meiste Arbeit hat die Rakete schon erledigt. Von da an fliegt Orion rund acht Tage lang ohne Antrieb, zum Mond und wieder zurück. Auf dem ganzen Weg gibt es nur vier winzige Korrekturen, und alle zusammen ändern das Tempo nur um etwa 23 km/h.",
+      "p3": "Aber wie kehrt Orion dann um, ganz ohne großen Schub? Das übernimmt der Mond. Die Bahn ist so gewählt, dass seine Schwerkraft sie herumbiegt und das Raumschiff zurück in Richtung Erde lenkt. Selbst wenn das Haupttriebwerk nach dem großen Schub ausgefallen wäre, hätte die Crew allein mit kleinen Korrekturen nach Hause gefunden. Beim echten Flug kam Orion bis auf 6.545 km an die Mondoberfläche heran. Stellen Sie mit dem Regler einen anderen Abstand ein, drücken Sie auf den Knopf mit dem Dreieck und folgen Sie Orion bis zum Schluss.",
+      "p4": "Von allen Abständen am Regler führt nur der echte nach Hause. Fliegt Orion näher am Mond vorbei, wird die Bahn zu stark gebogen, und das Raumschiff verfehlt die Erde. Fliegt es weiter draußen vorbei, wird sie zu wenig gebogen, und Orion tritt viel zu steil in die Atmosphäre ein. Dafür braucht es nicht viel: Schon wenn der große Schub das Raumschiff um etwa 1 km/h zu schnell oder zu langsam macht, geht es schief. Genau deshalb gibt es unterwegs die kleinen Korrekturen.",
+      "p5": "Stellen Sie den Regler wieder auf 6.545 km und drücken Sie auf „Neben Orion“. Vor Ihnen liegt die Rückseite des Mondes, die man von der Erde aus nie zu sehen bekommt. Bald versinkt die kleine Erde hinter dem Mondrand, und etwa 40 Minuten lang gibt es keinen Funkkontakt. Mitten in dieser Stille sind Reid Wiseman, Victor Glover, Christina Koch und Jeremy Hansen 406.771 km von der Erde entfernt, weiter als je ein Mensch vor ihnen. Hier draußen ist Orion am langsamsten, mit etwa 1.500 km/h. Doch von nun an fällt das Raumschiff vier Tage lang auf die Erde zu und wird dabei immer schneller. Wie bremst man so etwas?"
+    },
+    "home": {
+      "title": "Wie die Kapsel ohne Triebwerk bremst",
+      "p1": "Etwa 34 Minuten vor der Wasserung wirft Orion seinen hinteren Teil ab, das <strong>Servicemodul</strong>. Es hat seine Arbeit getan und verglüht in der Atmosphäre, mitsamt Haupttriebwerk und Solarflügeln. Übrig bleibt die Kapsel mit den vier Menschen darin. Sie ist 5 Meter breit, und ein großes Triebwerk zum Bremsen hat sie nicht mehr.",
+      "p2": "Dafür hat sie die Luft. Die Kapsel dreht ihre flache Seite nach vorn und taucht in 122 km Höhe in die Atmosphäre ein, mit etwa 38.400 km/h. Das ist rund 40-mal so schnell wie ein Verkehrsflugzeug. Um sie mit einem Triebwerk abzubremsen, bräuchte man riesige Mengen Treibstoff, und die hätten auch noch mit um den Mond fliegen müssen. Die Luft dagegen ist schon da. Ziehen Sie den Regler durch die letzten 14 Minuten und achten Sie auf die Geschwindigkeit.",
+      "p3": "Die Kapsel ist so schnell, dass ihr die Luft nicht ausweichen kann. Vor ihrer flachen Seite wird die Luft zusammengepresst und dabei so heiß, dass sie glüht, bei über 2.200 °C. Genau dort sitzt der <strong>Hitzeschild</strong>, und er ist dafür gemacht, sich zu verbrauchen: Er verkohlt langsam, wird nach und nach abgetragen und nimmt so die Hitze mit. In der Kabine dahinter bleibt es bei etwa 24 °C. Nur der Funk schweigt, denn etwa 6 Minuten lang dringt kein Signal durch die glühende Luft.",
+      "p4": "Der Schild kann aber auch mehr verlieren als geplant. Als 2022 die erste Artemis-Kapsel zurückkam, noch ohne Crew, fehlten an 103 Stellen verkohlte Stücke. Im heißen Material hatte sich Gas gebildet, und weil es nicht entweichen konnte, bekam der Schild Risse. Die Kabine blieb trotzdem sicher. Artemis II flog später mit einem Schild derselben Bauart, nahm aber einen kürzeren Weg durch die Atmosphäre, und diesmal gab es nur 9 solche Stellen.",
+      "p5": "Etwa 7 km über dem Meer gehen zwei kleine Bremsschirme auf und eine Minute später die drei Hauptfallschirme, jeder 35 Meter breit. Am Ende sinkt die Kapsel nur noch mit etwa 30 km/h, so schnell wie jemand, der es auf dem Fahrrad eilig hat. Dann platscht sie in den Pazifik, 9 Tage, 1 Stunde und 32 Minuten nach dem Abheben.",
+      "p6": "Wenn die Kapsel im Wasser schwimmt, drücken Sie auf „Was fehlt“, den Knopf mit der gestrichelten Rakete. Hinter der Kapsel steht dann alles, was in Florida abgehoben hat, 98 Meter hoch. Von den 2.600 Tonnen sind nur etwa 9 nach Hause gekommen, so viel, wie rund sechs Familienautos wiegen. Der Rest ist verbrannt oder unterwegs zurückgeblieben, und für den nächsten Flug braucht man eine ganz neue Rakete. Wenn Sie also das nächste Mal sehen, wie so eine Rakete in den Abendhimmel steigt, suchen Sie nahe der Spitze die kleine Kapsel. Nur sie kommt zurück."
+    }
+  }
+}
