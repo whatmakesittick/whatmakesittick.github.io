@@ -179,6 +179,7 @@ export function createEclipseStore(
               {
                 sight: 'space',
                 event: MONTH_IDS[inRange(index, MONTH_RANGE)],
+                place: DATE_PLACES.aug2,
                 distance: 'near',
                 ...LOOSE,
               },

@@ -42,7 +42,8 @@ describe('the texts of the numbers', () => {
   it('round the speed of the spot', () => {
     expect(speedText(2437)).toBe(t('units.kmh', { value: '2,400' }));
     expect(speedText(43_600)).toBe(t('units.kmh', { value: '44,000' }));
-    expect(speedText(null)).toBe(t('units.offEarth'));
+    expect(speedText('edge')).toBe(t('units.atEdge'));
+    expect(speedText('gone')).toBe(t('units.offEarth'));
     expect(aboutSpeedText(2437)).toBe(t('units.aboutKmh', { value: '2,400' }));
   });
 

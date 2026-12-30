@@ -102,6 +102,13 @@ export function spotAt(event: EventId, ut: number): Spot | null {
   };
 }
 
+export function darkConeTouches(event: EventId, ut: number): boolean {
+  const shadow = shadowAt(event, ut);
+  const { x, y, l2 } = shadow;
+  const inward = 1 + l2 / Math.hypot(x, y);
+  return l2 < 0 && groundUnder(axesOf(shadow), x * inward, y * inward) !== null;
+}
+
 function spotVelocity(event: EventId, ut: number): Vec3 | null {
   const [before, after] = [spotAt(event, ut - 0.5), spotAt(event, ut + 0.5)];
   if (before === null || after === null) return null;

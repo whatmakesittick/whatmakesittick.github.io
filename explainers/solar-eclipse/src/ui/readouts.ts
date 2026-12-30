@@ -1,10 +1,9 @@
 import type { Readout } from '@core/explainer';
-import { t } from '@core/i18n';
 import { liveSpeed, seenSun, shareCovered } from '../state';
 import type { EclipseStoreState } from '../state';
 import { THEME } from '../theme';
 import { gaugeClock } from './clockText';
-import { percentText, speedText } from './format';
+import { glassesText, percentText, speedText } from './format';
 
 export const ECLIPSE_READOUTS: readonly Readout<EclipseStoreState>[] = [
   { id: 'clock', labelKey: 'readouts.clock', numeric: true, value: gaugeClock },
@@ -19,7 +18,7 @@ export const ECLIPSE_READOUTS: readonly Readout<EclipseStoreState>[] = [
     id: 'glasses',
     labelKey: 'readouts.glasses',
     numeric: false,
-    value: (state) => t(`units.glasses.${seenSun(state).eyes}`),
+    value: (state) => glassesText(seenSun(state).eyes),
   },
   {
     id: 'speed',

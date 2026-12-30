@@ -61,6 +61,11 @@ describe('what fits together', () => {
       view: { glasses: false },
     });
   });
+
+  it('sees February from the ship also in space', () => {
+    expect(fitted({ ...OPENING, event: 'feb6', place: 'luxor' }).place).toBe('atlantic');
+    expect(fitted({ ...OPENING, event: 'mar8', place: 'luxor' }).place).toBe('luxor');
+  });
 });
 
 describe('the one clock', () => {

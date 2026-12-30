@@ -1,8 +1,10 @@
 import { formatFixed, formatNumber } from '@core/format';
 import { t } from '@core/i18n';
-import type { EclipseKind } from '../ids';
+import type { EclipseKind, EyesId } from '../ids';
 import type { BestView } from '../model';
+import type { SpotPace } from '../state';
 
+const NO_VALUE = '–';
 const PERCENT = 100;
 const MINUTE = 60;
 const TENTHS = 1;
@@ -65,10 +67,15 @@ export function kilometresText(kilometres: number): string {
   return t('units.kilometres', { value: formatNumber(kilometres) });
 }
 
-export function speedText(kmh: number | null): string {
-  if (kmh === null) return t('units.offEarth');
-  const step = kmh < FAST_FROM_KMH ? SLOW_STEP_KMH : FAST_STEP_KMH;
-  return t('units.kmh', { value: formatNumber(rounded(kmh, step)) });
+export function speedText(pace: SpotPace): string {
+  if (pace === 'edge') return t('units.atEdge');
+  if (pace === 'gone') return t('units.offEarth');
+  const step = pace < FAST_FROM_KMH ? SLOW_STEP_KMH : FAST_STEP_KMH;
+  return t('units.kmh', { value: formatNumber(rounded(pace, step)) });
+}
+
+export function glassesText(eyes: EyesId | null): string {
+  return eyes === null ? NO_VALUE : t(`units.glasses.${eyes}`);
 }
 
 function minutesAndSeconds(seconds: number): Record<'minutes' | 'seconds', string> {

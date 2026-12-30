@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MONTH_IDS } from '../ids';
-import { EVENTS, OPENING, circumstancesOf, secondsAt } from '../model';
+import { EVENTS, OPENING, bestView, circumstancesOf, secondsAt, unitAt } from '../model';
 import {
   deepestLook,
   discsDay,
@@ -68,19 +68,50 @@ describe('the Sun of the gauge', () => {
       0.9,
     );
   });
+
+  it('is the whole Sun, without advice, when the shadow misses', () => {
+    MONTH_IDS.filter((month) => EVENTS[month].result === 'miss').forEach((event) =>
+      [0, 50, 100].forEach((phase) => {
+        const missed = at(phase, { event, place: 'luxor' });
+        expect(seenSun(missed)).toMatchObject({ covered: 0, dark: false, eyes: null });
+        expect(shareCovered(missed)).toBe(0);
+      }),
+    );
+  });
+
+  it('is not covered any more once it has set', () => {
+    const mecca = at(78, { event: 'last', place: 'mecca' });
+    expect(seenSun(mecca)).toMatchObject({ eyes: 'set' });
+    expect(seenSun(mecca).covered).toBeGreaterThan(0.1);
+    expect(shareCovered(mecca)).toBe(0);
+  });
 });
 
 describe('the speed of the dark spot', () => {
   it('is there only while the spot is on the Earth', () => {
-    expect(liveSpeed(at(2))).toBeNull();
+    expect(liveSpeed(at(2))).toBe('gone');
     expect(liveSpeed(at(50))).toBeGreaterThan(2000);
-    expect(liveSpeed(at(50, { event: 'feb6' }))).toBeNull();
+    expect(liveSpeed(at(50, { event: 'feb6' }))).toBe('gone');
+    expect(liveSpeed(at(50, { event: 'mar8' }))).toBe('gone');
+  });
+
+  it('has an edge of the Earth on both ends', () => {
+    const paces = Array.from({ length: 1001 }, (_, step) => liveSpeed(at(step / 10)));
+    const kinds = paces.map((pace) => (typeof pace === 'number' ? 'moving' : pace));
+    const turns = kinds.filter((kind, index) => kind !== kinds[index - 1]);
+    expect(turns).toEqual(['gone', 'edge', 'moving', 'edge', 'gone']);
+  });
+
+  it('knows the edge of the Earth at the best moment of Madrid', () => {
+    const run = { event: 'last', place: 'madrid', pinned: true } as const;
+    const unit = unitAt(bestView('last', 'madrid').ut, liveRun(at(0, run)));
+    expect(liveSpeed(at(unit, run))).toBe('edge');
   });
 
   it('is gone when the Moon is too far out for a dark spot', () => {
     const luxor = { sight: 'sun', place: 'luxor' } as const;
     expect(liveSpeed(at(50, { ...luxor, moonKm: 360_000 }))).toBeGreaterThan(2000);
-    expect(liveSpeed(at(50, { ...luxor, moonKm: 400_000 }))).toBeNull();
+    expect(liveSpeed(at(50, { ...luxor, moonKm: 400_000 }))).toBe('gone');
   });
 });
 

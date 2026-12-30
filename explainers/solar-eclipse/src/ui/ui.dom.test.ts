@@ -12,6 +12,7 @@ import {
   GAZE_IDS,
   GLASSES_IDS,
   MOMENT_IDS,
+  MONTH_IDS,
   PRESET_IDS,
   TRACK_IDS,
 } from '../ids';
@@ -198,6 +199,33 @@ describe('the widgets of the chapters', () => {
     expect(shown('placeHeight')).toBe(t('units.sunDown'));
     expect(shown('placeTime')).toBe(t('units.sunDown'));
     expect(gauge('glasses')).toBe(t('units.glasses.set'));
+    expect(gauge('covered')).toBe(t('units.percent', { value: '0' }));
+    click('place', 'kyiv');
+    expect(gauge('covered')).toBe(shown('placeCovered'));
+    expect(gauge('glasses')).toBe(t('units.glasses.on'));
+    click('place', 'madrid');
+    expect(gauge('covered')).toBe(shown('placeCovered'));
+    expect(gauge('speed')).toBe(t('units.atEdge'));
+  });
+
+  it('say the same as the gauge about every month', () => {
+    mount('months');
+    const seen = MONTH_IDS.map((month, index) => {
+      slide('month', index);
+      return [month, shown('monthResult'), gauge('covered'), gauge('glasses')];
+    });
+    const percent = (value: string) => t('units.percent', { value });
+    const expected = {
+      feb6: [t('units.result.ring'), percent('86'), t('units.glasses.on')],
+      aug2: [t('units.result.total'), percent('100'), t('units.glasses.off')],
+    };
+    const missed = [t('units.result.miss'), percent('0'), '–'];
+    expect(seen).toEqual(
+      MONTH_IDS.map((month) => [
+        month,
+        ...(month === 'feb6' || month === 'aug2' ? expected[month] : missed),
+      ]),
+    );
   });
 
   it('light the chip of what is on, and none beside its own sight', () => {

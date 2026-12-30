@@ -25,10 +25,15 @@ export function dayAtTheTelescope({ event, place }: Day): Day {
     : { event, place };
 }
 
+function placeInSpace({ event, place }: Day): PlaceId {
+  if (event === 'feb6') return FEBRUARY_PLACE;
+  return place === FEBRUARY_PLACE ? THE_DAY.place : place;
+}
+
 function inSpace(inputs: Inputs): Inputs {
   return {
     ...inputs,
-    place: inputs.place === FEBRUARY_PLACE ? THE_DAY.place : inputs.place,
+    place: placeInSpace(inputs),
     gaze: 'sky',
     moonKm: null,
     view: { ...inputs.view, glasses: false },

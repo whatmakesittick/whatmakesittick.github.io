@@ -14,12 +14,14 @@ import type {
   Vec2,
 } from '../ids';
 import {
+  EVENTS,
   START_UNITS,
   TARIFA_RUN,
   assemblyStateOf,
   axesOf,
   basisAt,
   circumstancesOf,
+  darkConeTouches,
   inPicture,
   lightLeft,
   lookAt,
@@ -30,7 +32,6 @@ import {
   secondsAt,
   shadowAt,
   siteOf,
-  spotAt,
   spotSpeed,
 } from '../model';
 
@@ -43,8 +44,18 @@ export interface SeenSun {
   readonly covered: number;
   readonly left: number;
   readonly dark: boolean;
-  readonly eyes: EyesId;
+  readonly eyes: EyesId | null;
 }
+
+const FULL_SUN: SeenSun = {
+  kind: 'none',
+  offset: [0, 4],
+  ratio: 1,
+  covered: 0,
+  left: 1,
+  dark: false,
+  eyes: null,
+};
 
 const runs = new Map<string, Run>();
 
@@ -95,22 +106,28 @@ function sunAtTheMarker({ event }: Run, ut: number, km: number): SeenSun {
   };
 }
 
-export const seenSun = remembered<SeenSun>((run, ut, probeKm) =>
-  probeKm === null
+export const seenSun = remembered<SeenSun>((run, ut, probeKm) => {
+  if (EVENTS[run.event].result === 'miss') return FULL_SUN;
+  return probeKm === null
     ? lookAt(run.event, run.place, ut, run.moonKm)
-    : sunAtTheMarker(run, ut, probeKm),
-);
+    : sunAtTheMarker(run, ut, probeKm);
+});
 
 function reachesTheGround({ event, place, moonKm }: Run): boolean {
   return moonKm === null || circumstancesOf(event, place, moonKm).kind === 'total';
 }
 
-export const liveSpeed = remembered<number | null>((run, ut) =>
-  spotAt(run.event, ut)?.dark && reachesTheGround(run) ? spotSpeed(run.event, ut) : null,
-);
+export type SpotPace = number | 'edge' | 'gone';
+
+export const liveSpeed = remembered<SpotPace>((run, ut) => {
+  const { event } = run;
+  if (!darkConeTouches(event, ut) || !reachesTheGround(run)) return 'gone';
+  return spotSpeed(event, ut) ?? 'edge';
+});
 
 export function shareCovered(state: MomentSource): number {
-  const { dark, covered } = seenSun(state);
+  const { dark, covered, eyes } = seenSun(state);
+  if (eyes === 'set') return 0;
   return dark ? 1 : covered;
 }
 

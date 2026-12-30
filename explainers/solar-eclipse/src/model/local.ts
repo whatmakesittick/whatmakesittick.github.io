@@ -12,6 +12,8 @@ import type { Discs, Site } from './shadow';
 export const HORIZON_DEG = -0.6;
 export const GLASSES_MARGIN_S = 3;
 
+const BEFORE_SUNSET_S = 1;
+
 const BEADS_S: Readonly<Record<string, readonly [last: number, first: number]>> = {
   'aug2 tarifa': [-0.2, -1.4],
   'aug2 luxor': [-0.1, -3.15],
@@ -232,11 +234,11 @@ export function bestView(event: EventId, place: PlaceId): BestView {
   if (c1 === null || sunset === null || sunset <= c1) {
     return { ut: max, covered: 0, altitudeDeg, seconds: 0, sunIsUp: false };
   }
-  const atSunset = lookAt(event, place, sunset);
+  const { ut, ...last } = lookAt(event, place, sunset - BEFORE_SUNSET_S);
   return {
-    ut: sunset,
-    covered: atSunset.covered,
-    altitudeDeg: Math.max(0, atSunset.altitudeDeg),
+    ut,
+    covered: last.covered,
+    altitudeDeg: Math.max(0, last.altitudeDeg),
     seconds: 0,
     sunIsUp: true,
   };

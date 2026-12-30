@@ -4,7 +4,7 @@ import { html } from '@core/ui/dom';
 import { CITY_IDS } from '../ids';
 import type { EclipseStore } from '../state';
 import { atPlace } from './clockText';
-import { speedText } from './format';
+import { glassesText, speedText } from './format';
 import { mountSunPicture } from './sunPicture';
 
 const WIDEST_TIME = '00:00:00';
@@ -17,12 +17,13 @@ function widestNumbers(): readonly string[] {
     t('units.clock.marker', { time: WIDEST_WORLD_TIME }),
     t('units.clock.ut', { time: WIDEST_WORLD_TIME }),
     speedText(FASTEST_KMH),
-    speedText(null),
+    speedText('edge'),
+    speedText('gone'),
   ];
 }
 
 function widestWords(): readonly string[] {
-  return ['on', 'off', 'set'].map((eyes) => t(`units.glasses.${eyes}`));
+  return (['on', 'off', 'set'] as const).map(glassesText);
 }
 
 export function mountGauge(gauge: HTMLElement, store: EclipseStore): Disposer {

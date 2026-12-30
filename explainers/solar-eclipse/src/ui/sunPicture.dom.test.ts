@@ -74,10 +74,19 @@ describe('the picture of the Sun', () => {
   it('shows the marker, and the horizon when the Sun is down', () => {
     act((state) => state.setProbe(3500));
     expect(discs().moon[2]).toBeGreaterThan(SUN_RADIUS);
-    act((state) => state.setMonth(0));
+    act((state) => state.setTrack('last'));
+    act((state) => state.setPlace('mecca'));
     expect([part('up').style.display, part('down').style.display]).toEqual(['none', '']);
-    act((state) => state.setMonth(7));
+    act((state) => state.setPlace('leon'));
     expect([part('up').style.display, part('down').style.display]).toEqual(['', 'none']);
+  });
+
+  it('shows the whole Sun and no Moon when the shadow misses', () => {
+    act((state) => state.setMonth(0));
+    expect(part('down').style.display).toBe('none');
+    const { moon } = discs();
+    expect(MIDDLE - moon[1] - moon[2]).toBeGreaterThan(MIDDLE);
+    expect(lastLight()).toBe(0);
   });
 
   it('is a picture beside the words, and leaves nothing behind', () => {

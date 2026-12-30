@@ -95,7 +95,7 @@ describe('the store', () => {
     });
     expect(act((state) => state.setSight('space'))).toMatchObject({
       event: 'feb6',
-      place: 'tarifa',
+      place: 'atlantic',
     });
     act((state) => state.setDate('feb6'));
     expect(act((state) => state.setMoon(400_000))).toMatchObject({
