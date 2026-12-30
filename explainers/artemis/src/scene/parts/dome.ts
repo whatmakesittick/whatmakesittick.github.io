@@ -97,8 +97,19 @@ export function* skyMaps(
   const uMoonColour = { value: tracker.track(new Texture()) as Texture };
   const uMoonRelief = { value: tracker.track(new Texture()) as Texture };
   const uMoonReady = level(0);
+  let gone = false;
+  tracker.track({
+    dispose() {
+      gone = true;
+    },
+  });
   const moonArrives = readMoon(moon).then(
     ({ color, relief }) => {
+      if (gone) {
+        color.close();
+        relief.close();
+        return;
+      }
       uMoonColour.value = tracker.track(pictureOf(color, true));
       uMoonRelief.value = tracker.track(pictureOf(relief, false));
       uMoonReady.value = 1;
