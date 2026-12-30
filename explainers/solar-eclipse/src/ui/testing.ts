@@ -8,6 +8,7 @@ import {
   GAZE_IDS,
   GLASSES_IDS,
   MOMENT_IDS,
+  SIGHT_IDS,
   TRACK_IDS,
 } from '../ids';
 
@@ -27,6 +28,7 @@ export const CHAPTER_MARKUP = [
   chapter('shadow', [
     rangeWidget('probe', ['probeCovered', 'probeWhere']),
     chips('distance', DISTANCE_IDS),
+    chips('sight', SIGHT_IDS),
   ]),
   chapter('discs', [rangeWidget('moon', ['moonSize', 'moonOutcome']), chips('date', DATE_IDS)]),
   chapter('months', [rangeWidget('month', ['monthMiss', 'monthResult'])]),

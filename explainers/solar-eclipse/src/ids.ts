@@ -114,6 +114,7 @@ export const PRESET_IDS = ['shadow', 'discs', 'months', 'track', 'ground', 'coro
 export type PresetId = (typeof PRESET_IDS)[number];
 
 export const CHAPTER_ACTION_IDS = [
+  'sight',
   'distance',
   'date',
   'place',

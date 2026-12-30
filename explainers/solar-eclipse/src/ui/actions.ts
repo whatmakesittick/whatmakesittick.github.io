@@ -7,6 +7,7 @@ import {
   GAZE_IDS,
   GLASSES_IDS,
   MOMENT_IDS,
+  SIGHT_IDS,
   TRACK_IDS,
 } from '../ids';
 import type { ChapterActionId, GlassesId, MomentId } from '../ids';
@@ -31,6 +32,10 @@ function wornGlasses({ sight, view }: EclipseStoreState): GlassesId | undefined 
 }
 
 export const CHAPTER_ACTIONS: Record<ChapterActionId, Action> = {
+  sight: {
+    run: (state, value) => state.setSight(parseOption(value, SIGHT_IDS)),
+    current: ({ sight }) => sight,
+  },
   distance: {
     run: (state, value) => state.setDistance(parseOption(value, DISTANCE_IDS)),
     current: ({ sight, distance }) => (sight === 'space' ? distance : NOTHING_CURRENT),

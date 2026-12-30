@@ -14,12 +14,15 @@ import {
   MOMENT_IDS,
   MONTH_IDS,
   PRESET_IDS,
+  SIGHT_IDS,
   TRACK_IDS,
 } from '../ids';
 import type { ChapterActionId, PresetId } from '../ids';
 import { EXPOSURE_RANGE, MONTH_RANGE, MOON_RANGE, PROBE_RANGE } from '../model';
+import { liveUt } from '../state';
 import type { EclipseStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
+import { ECLIPSE_CHOICES } from './dock';
 import { mountEclipseUi } from './mountChapters';
 import { ECLIPSE_READOUTS } from './readouts';
 import { CHAPTER_MARKUP, initTestLocale } from './testing';
@@ -262,6 +265,21 @@ describe('the widgets of the chapters', () => {
     });
     store.getState().setPhase(42);
     expect(lit('moment', MOMENT_IDS)).toEqual([]);
+  });
+
+  it('change the sight with the chips of the text and the dock alike', () => {
+    mount('corona');
+    expect(lit('sight', SIGHT_IDS)).toEqual(['sun']);
+    click('moment', 'crown');
+    const moment = liveUt(store.getState());
+    SIGHT_IDS.forEach((id) => {
+      click('sight', id);
+      expect(lit('sight', SIGHT_IDS)).toEqual([id]);
+      expect(ECLIPSE_CHOICES[0].select(store.getState())).toBe(id);
+      expect(liveUt(store.getState())).toBeCloseTo(moment, 3);
+    });
+    ECLIPSE_CHOICES[0].apply(store.getState(), 'space');
+    expect(lit('sight', SIGHT_IDS)).toEqual(['space']);
   });
 
   it('put the glasses on and off beside the lighthouse', () => {
