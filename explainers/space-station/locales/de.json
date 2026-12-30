@@ -179,6 +179,8 @@
       "swap2010Value": "3 Einsätze, 22 h 49 min",
       "swap2013": "Der Pumpentausch von 2013",
       "swap2013Value": "2 Einsätze, 12 h 58 min",
+      "swap2026": "Der Pumpentausch von 2026",
+      "swap2026Value": "3 Einsätze, 18 h 56 min",
       "scale": "Diese Reparatur haben wir aus echten Reparaturen zusammengesetzt. Der Kreislauf und die Seite der Gitterstruktur sind dieselben wie beim Ausfall vom Dezember 2026. Der Zeitplan richtet sich nach 2013: Damals fand der erste Außenbordeinsatz zehn Tage nach dem Ausfall statt und der zweite drei Tage später. 2010 und 2013 war beide Male Kreislauf A betroffen, und beim zweiten Mal war die Pumpe selbst in Ordnung: Im Modul klemmte ein Ventil. Wo genau die Module sitzen und bereitliegen, in welcher Reihenfolge die Schritte ablaufen, wer was tut und wie lange es dauert, haben wir selbst festgelegt. Die beiden Crewmitglieder im Modell stellen keine bestimmten Personen dar."
     }
   },
@@ -265,7 +267,7 @@
   },
   "news": {
     "title": "Dezember 2026",
-    "text": "Am 21. Dezember 2026 hat sich Kreislauf B der echten Station abgeschaltet, und seine Pumpe ließ sich nicht wieder starten. Am 24. Dezember stiegen zwei Crewmitglieder aus, um das Pumpenmodul zu tauschen. Doch an einer der Ammoniakleitungen saß eine Klemme fest, und sie kamen nicht weiter. Am 27. Dezember ließ sich die Klemme endlich lösen. Das alte Modul ist jetzt ausgebaut, das Ersatzmodul sitzt an seinem Platz, und bei einem kurzen Test lief die neue Pumpe an. Kreislauf B steht trotzdem noch still, denn die vier Ammoniakleitungen müssen erst wieder angeschlossen werden. Das soll bei einem dritten Außenbordeinsatz geschehen, frühestens am 29. Dezember. Die Crew ist in Sicherheit, und bis dahin arbeitet Kreislauf A allein.",
-    "updated": "Stand: 27. Dezember 2026, nach dem zweiten Außenbordeinsatz."
+    "text": "Am 21. Dezember 2026 hat sich Kreislauf B der echten Station abgeschaltet, und seine Pumpe ließ sich nicht wieder starten. Für den Tausch waren drei Außenbordeinsätze nötig. Am 24. Dezember kamen zwei Crewmitglieder nicht weiter, weil an einer der Ammoniakleitungen eine Klemme festsaß. Am 27. Dezember ließ sie sich endlich lösen, und das Ersatzmodul kam an die Stelle des alten. Am 29. Dezember schlossen die beiden die vier Ammoniakleitungen an, und die neue Pumpe lief an. Acht Tage nach dem Ausfall arbeitet Kreislauf B wieder normal.",
+    "updated": "Stand: 29. Dezember 2026, nach dem dritten Außenbordeinsatz."
   }
 }

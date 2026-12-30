@@ -179,6 +179,8 @@
       "swap2010Value": "3 caminhadas espaciais, 22 h 49 min",
       "swap2013": "A troca da bomba em 2013",
       "swap2013Value": "2 caminhadas espaciais, 12 h 58 min",
+      "swap2026": "A troca da bomba em 2026",
+      "swap2026Value": "3 caminhadas espaciais, 18 h 56 min",
       "scale": "Este reparo foi montado a partir de reparos reais. O circuito e o lado da treliça são os de dezembro de 2026. O calendário segue o de 2013, quando a primeira caminhada espacial aconteceu dez dias depois da falha, e a segunda, três dias depois da primeira. As duas trocas anteriores foram no circuito A, e em 2013 a bomba em si estava boa: o que tinha emperrado era uma válvula do módulo. O lugar exato em que os módulos ficam instalados ou à espera, a ordem das etapas, a divisão das tarefas e o tempo de cada uma são escolhas nossas. Nossos astronautas não representam ninguém em particular."
     }
   },
@@ -265,7 +267,7 @@
   },
   "news": {
     "title": "Dezembro de 2026",
-    "text": "Em 21 de dezembro de 2026, o circuito B da estação real se desligou, e a bomba dele não voltou a ligar. No dia 24, dois astronautas saíram para trocar o módulo da bomba, mas uma braçadeira emperrada em um dos tubos de amônia atrapalhou o trabalho. No dia 27, eles conseguiram soltá-la, retiraram o módulo antigo e instalaram o reserva. Em um teste rápido, a bomba nova girou normalmente. Mesmo assim, o circuito B continua parado, porque ainda falta ligar os quatro tubos de amônia. Isso ficou para uma terceira caminhada espacial, que não será antes de 29 de dezembro. A tripulação está segura e, enquanto isso, o circuito A trabalha sozinho.",
-    "updated": "Escrito em 27 de dezembro de 2026, depois da segunda caminhada espacial."
+    "text": "Em 21 de dezembro de 2026, o circuito B da estação real se desligou, e a bomba dele não voltou a ligar. Para trocá-la, dois astronautas precisaram sair três vezes. No dia 24, uma braçadeira emperrada em um dos tubos de amônia atrapalhou o trabalho. No dia 27, eles conseguiram soltá-la, retiraram o módulo antigo e instalaram o reserva. No dia 29, ligaram os quatro tubos de amônia, e a bomba nova começou a funcionar. Oito dias depois da falha, o circuito B voltou ao normal.",
+    "updated": "Escrito em 29 de dezembro de 2026, depois da terceira caminhada espacial."
   }
 }
