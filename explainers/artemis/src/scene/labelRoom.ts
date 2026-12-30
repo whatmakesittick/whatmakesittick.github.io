@@ -1,6 +1,7 @@
 import { Vector3 } from 'three';
 import type { Camera, Object3D } from 'three';
-import type { Rect } from '@core/scene/labelLayout';
+import { MAX_SHIFT_PX, TEXT_OFFSET_PX, TEXT_RISE_PX } from '@core/scene/labelLayout';
+import type { Point, Rect } from '@core/scene/labelLayout';
 import type { LabelLayer } from '@core/scene/labels';
 import { isShown } from '@core/scene/parts';
 import type { Viewport } from '@core/scene/viewport';
@@ -11,6 +12,8 @@ import { FAR } from './constants';
 const DOT_HALF_PX = 5;
 const MOVE_TOLERANCE_PX = 1;
 const UPRIGHT_SCALE = 5;
+const RIM_REACH_PX = MAX_SHIFT_PX + 2 * TEXT_RISE_PX;
+const RIM_DEPTH_PX = 2 * TEXT_OFFSET_PX;
 
 type SeenSky = Pick<AssemblyState, 'view' | 'sky'>;
 
@@ -25,6 +28,10 @@ function sameRects(a: readonly Rect[], b: readonly Rect[]): boolean {
         Math.abs(top - b[index].top) <= MOVE_TOLERANCE_PX,
     )
   );
+}
+
+function square({ x, y }: Point, half: number): Rect {
+  return { left: x - half, right: x + half, top: y - half, bottom: y + half };
 }
 
 function settingPlace({ earth, moon, moonKm }: SkyReading): Direction {
@@ -64,22 +71,29 @@ export class LabelRoom {
   }
 
   private dotOf(anchor: Object3D, camera: Camera): Rect[] {
-    return this.around(this.point.setFromMatrixPosition(anchor.matrixWorld), DOT_HALF_PX, camera);
+    const at = this.onStage(this.point.setFromMatrixPosition(anchor.matrixWorld), camera);
+    return at ? [square(at, DOT_HALF_PX)] : [];
   }
 
   private earthOf({ sky }: SeenSky, camera: Camera): Rect[] {
+    const earth = this.onStage(this.far(sky.earth), camera);
+    const rim = this.onStage(this.far(settingPlace(sky)), camera);
+    if (!earth || !rim) return [];
     const wide = Math.tan(Math.asin(EARTH_RADIUS_KM / sky.radiusKm));
     const half = (wide * camera.projectionMatrix.elements[UPRIGHT_SCALE] * this.size.height) / 2;
-    return [sky.earth, settingPlace(sky)].flatMap((direction) =>
-      this.around(this.point.set(...direction).multiplyScalar(FAR.m), half, camera),
-    );
+    return [
+      square(earth, half),
+      { ...square(rim, RIM_REACH_PX), left: rim.x - RIM_DEPTH_PX, right: rim.x },
+    ];
   }
 
-  private around(point: Vector3, half: number, camera: Camera): Rect[] {
+  private far(direction: Direction): Vector3 {
+    return this.point.set(...direction).multiplyScalar(FAR.m);
+  }
+
+  private onStage(point: Vector3, camera: Camera): Point | undefined {
     const { x, y, z } = point.project(camera);
-    if (Math.abs(z) > 1) return [];
-    const across = ((x + 1) / 2) * this.size.width;
-    const down = ((1 - y) / 2) * this.size.height;
-    return [{ left: across - half, right: across + half, top: down - half, bottom: down + half }];
+    if (Math.abs(z) > 1) return undefined;
+    return { x: ((x + 1) / 2) * this.size.width, y: ((1 - y) / 2) * this.size.height };
   }
 }

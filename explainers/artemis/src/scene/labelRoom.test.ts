@@ -1,5 +1,6 @@
 import { Object3D, PerspectiveCamera } from 'three';
 import { describe, expect, it, vi } from 'vitest';
+import { MAX_SHIFT_PX } from '@core/scene/labelLayout';
 import type { Rect } from '@core/scene/labelLayout';
 import { NO_SAFE_AREA } from '@core/scene/lens';
 import type { ViewportSize } from '@core/scene/lens';
@@ -70,7 +71,7 @@ describe('the room round the markers', () => {
     expect(update()).toHaveLength(1);
   });
 
-  it('holds the small Earth and the place where it sets, while it has a name', () => {
+  it('holds the small Earth and the rim where it sets, while it has a name', () => {
     const { camera, wanted, update } = build(new Map([['earth', marker(0)]]));
     const sky = skyAt(secondsAt(70.8, FLIGHT), FLIGHT);
     camera.lookAt(...sky.earth);
@@ -81,6 +82,7 @@ describe('the room round the markers', () => {
     const half = Math.atan(((earth.bottom - earth.top) / SIZE.height) * Math.tan(Math.PI / 9));
     expect(Math.sin(half) * sky.radiusKm).toBeCloseTo(EARTH_RADIUS_KM);
     expect(rim.right).toBeLessThan(earth.left);
+    expect(rim.bottom - rim.top).toBeGreaterThan(2 * MAX_SHIFT_PX);
     expect(update({ view: 'orbit', sky })).toHaveLength(1);
     wanted.delete('earth');
     expect(update({ view: 'moon', sky })).toHaveLength(0);
