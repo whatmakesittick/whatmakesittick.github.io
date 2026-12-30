@@ -10,7 +10,8 @@ import type {
   SunView,
 } from '../ids';
 import { OPENING, START_UNITS, assemblyStateOf } from '../model';
-import { loadSpaceMaps, openGround, openSpace, openSun } from './worlds';
+import type { RimProfile } from '../model';
+import { loadRim, loadSpaceMaps, openGround, openSpace, openSun } from './worlds';
 import type { Compile, SpaceWorld, World, WorldResources } from './worlds';
 
 export interface OpenWorld {
@@ -41,9 +42,9 @@ function asOpen<Reading, View>(
   };
 }
 
-const RETRY_MS = 3000;
+export const RETRY_MS = 3000;
 
-function pause(milliseconds: number): Promise<void> {
+export function pause(milliseconds: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, milliseconds));
 }
 
@@ -62,11 +63,21 @@ export class WorldShelf {
   private readonly worlds = new Map<SightId, OpenWorld>();
   private readonly built: OpenWorld[] = [];
   private space: SpaceWorld | null = null;
+  private moonRim: RimProfile | null = null;
+  private hasPictures = false;
   private closed = false;
 
   constructor(resources: WorldResources, hang: Hang) {
     this.resources = resources;
     this.hang = hang;
+  }
+
+  get rim(): RimProfile | null {
+    return this.moonRim;
+  }
+
+  get dressed(): boolean {
+    return this.hasPictures;
   }
 
   get(sight: SightId): OpenWorld | undefined {
@@ -87,9 +98,12 @@ export class WorldShelf {
   }
 
   async dress(): Promise<void> {
-    if (!this.space) return;
+    const { space } = this;
+    if (!space || this.hasPictures) return;
     const maps = await loadSpaceMaps();
-    if (!this.closed) await runPaced(this.space.dress(maps));
+    if (this.closed) return;
+    this.hasPictures = true;
+    await runPaced(space.dress(maps));
   }
 
   dispose(): void {
@@ -122,7 +136,9 @@ export class WorldShelf {
       const world = await runPaced(await openGround(resources, read(ground), view as GroundView));
       return asOpen(world, (state) => state.ground);
     }
-    const world = await runPaced(await openSun(resources, read(sun), view as SunView));
+    const rim = loadRim();
+    const world = await runPaced(await openSun(resources, read(sun), view as SunView, rim));
+    this.moonRim = await rim;
     return asOpen(world, (state) => state.sun);
   }
 }

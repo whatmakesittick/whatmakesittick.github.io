@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { OPENING, assemblyStateOf } from '../model';
 import { fakeWorlds } from './fakeWorlds.testkit';
-import { WorldShelf } from './worldShelf';
+import { RETRY_MS, WorldShelf } from './worldShelf';
 import type { WorldResources } from './worlds';
 
 const worlds = vi.hoisted(() => ({ fake: null as ReturnType<typeof fakeWorlds> | null }));
@@ -61,9 +61,30 @@ describe('the shelf of the three worlds', () => {
     const shelf = new WorldShelf(RESOURCES, async () => {});
     await shelf.dress();
     expect(fake.dressed).not.toHaveBeenCalled();
+    expect(shelf.dressed).toBe(false);
     await shelf.open('space');
     await shelf.dress();
+    await shelf.dress();
     expect(fake.dressed).toHaveBeenCalledOnce();
+    expect(shelf.dressed).toBe(true);
+  });
+
+  it('dresses the space later when the pictures did not come', async () => {
+    const shelf = new WorldShelf(RESOURCES, async () => {});
+    await shelf.open('space');
+    fake.gate.noPictures = true;
+    await expect(shelf.dress()).rejects.toThrow('no pictures');
+    expect(shelf.dressed).toBe(false);
+    fake.gate.noPictures = false;
+    await shelf.dress();
+    expect(shelf.dressed).toBe(true);
+  });
+
+  it('has the rim of the Moon together with the Sun', async () => {
+    const shelf = new WorldShelf(RESOURCES, async () => {});
+    expect(shelf.rim).toBeNull();
+    await shelf.open('sun');
+    expect(shelf.rim?.heights).toHaveLength(720);
   });
 
   it('tries again some time after a lost connection', async () => {
@@ -76,6 +97,22 @@ describe('the shelf of the three worlds', () => {
     fake.gate.failing = false;
     await shelf.open('sun');
     expect(shelf.get('sun')).toBeDefined();
+  });
+
+  it('asks for the rim of the Moon at the same pace', async () => {
+    vi.useFakeTimers();
+    const shelf = new WorldShelf(RESOURCES, async () => {});
+    fake.gate.noRim = true;
+    const lost = expect(shelf.open('sun')).rejects.toThrow('no rim');
+    await vi.advanceTimersByTimeAsync(RETRY_MS - 1);
+    void shelf.open('sun').catch(() => undefined);
+    expect(fake.module.loadRim).toHaveBeenCalledOnce();
+    await vi.advanceTimersByTimeAsync(1);
+    await lost;
+    fake.gate.noRim = false;
+    await shelf.open('sun');
+    expect(fake.module.loadRim).toHaveBeenCalledTimes(2);
+    expect(shelf.rim).not.toBeNull();
   });
 
   it('throws away what it holds, and what comes too late', async () => {

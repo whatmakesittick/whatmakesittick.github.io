@@ -110,7 +110,8 @@ export async function openSun(
   resources: WorldResources,
   first: SunReading,
   view: SunView,
+  loadingRim: Promise<RimProfile>,
 ): Promise<Steps<SunWorld>> {
-  const [{ composeSun }, rim] = await Promise.all([import('./sun'), loadRim()]);
+  const [{ composeSun }, rim] = await Promise.all([import('./sun'), loadingRim]);
   return composeSun(resources, first, view, rim);
 }

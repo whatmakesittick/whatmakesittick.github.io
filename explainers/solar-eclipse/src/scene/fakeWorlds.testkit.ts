@@ -14,10 +14,25 @@ type Reading = AssemblyState['space'] | AssemblyState['ground'] | AssemblyState[
 export function fakeWorlds() {
   const opened = new Map<SightId, FakeWorld>();
   const dressed = vi.fn();
-  const gate = { failing: false, hold: null as Promise<void> | null };
+  const gate = {
+    failing: false,
+    noRim: false,
+    noPictures: false,
+    hold: null as Promise<void> | null,
+  };
+  const loadRim = vi.fn(async () => {
+    if (gate.noRim) throw new Error('no rim');
+    return { heights: new Float32Array(720) };
+  });
+  const loadSpaceMaps = vi.fn(async () => {
+    if (gate.noPictures) throw new Error('no pictures');
+    return {};
+  });
 
   const open =
-    (sight: SightId) => async (_resources: unknown, first: Reading, view: CameraView) => {
+    (sight: SightId) =>
+    async (_resources: unknown, first: Reading, view: CameraView, rim?: Promise<unknown>) => {
+      await rim;
       if (gate.failing) throw new Error('no connection');
       await gate.hold;
       return (function* () {
@@ -53,8 +68,8 @@ export function fakeWorlds() {
     openSpace: open('space'),
     openGround: open('ground'),
     openSun: open('sun'),
-    loadSpaceMaps: async () => ({}),
-    loadRim: async () => ({ heights: new Float32Array(720) }),
+    loadSpaceMaps,
+    loadRim,
   };
   return { module, opened, dressed, gate };
 }

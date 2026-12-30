@@ -11,6 +11,7 @@ import { fakeWorlds } from './fakeWorlds.testkit';
 import { REACH, areaOf, poseOf } from './framing';
 import { SCENE_OPTIONS } from './sceneOptions';
 import { DESKTOP, PHONE_EXPANDED, PHONE_PAGE } from './stages.testkit';
+import { RETRY_MS } from './worldShelf';
 import { CURTAIN_S } from './worldSwitch';
 
 const FRAME_S = 0.02;
@@ -117,7 +118,11 @@ describe('the controller', () => {
   }
 
   beforeEach(() => openAll());
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
 
   it('opens straight on the shadow, and the other worlds after the first picture', async () => {
     await open();
@@ -212,6 +217,46 @@ describe('the controller', () => {
     await settled();
     expect(shelf.dressed).toHaveBeenCalledOnce();
     expect(visible()).toEqual(['ground']);
+  });
+
+  it('asks for a lost rim at a slow pace, and goes to the Sun when it is there', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await open();
+    vi.useFakeTimers();
+    shelf.gate.noRim = true;
+    act((state) => state.setSight('sun'));
+    for (let passed = 0; passed < RETRY_MS; passed += RETRY_MS / 50) {
+      frames(FRAME_S);
+      await vi.advanceTimersByTimeAsync(RETRY_MS / 50);
+    }
+    expect(shelf.module.loadRim.mock.calls.length).toBeLessThanOrEqual(2);
+    expect(eclipse.shown?.closed).toBe(1);
+    shelf.gate.noRim = false;
+    for (let turn = 0; turn < 3; turn += 1) {
+      frames(FRAME_S);
+      await vi.advanceTimersByTimeAsync(RETRY_MS);
+    }
+    frames(CURTAIN_S.open + 2 * FRAME_S);
+    expect(visible()).toEqual(['sun']);
+    expect(warn).toHaveBeenCalled();
+  });
+
+  it('opens the other worlds without the pictures, and hangs those up later', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await open();
+    vi.useFakeTimers();
+    shelf.gate.noPictures = true;
+    frames(FRAME_S);
+    await vi.advanceTimersByTimeAsync(2 * RETRY_MS);
+    expect([...shelf.opened.keys()]).toEqual(['space', 'ground', 'sun']);
+    expect(shelf.module.loadSpaceMaps).toHaveBeenCalledTimes(3);
+    expect(warn).toHaveBeenCalledTimes(3);
+    expect(shelf.dressed).not.toHaveBeenCalled();
+    shelf.gate.noPictures = false;
+    await vi.advanceTimersByTimeAsync(RETRY_MS);
+    expect(shelf.dressed).toHaveBeenCalledOnce();
+    await vi.advanceTimersByTimeAsync(2 * RETRY_MS);
+    expect(shelf.module.loadSpaceMaps).toHaveBeenCalledTimes(4);
   });
 
   it('leaves the camera to the reader until the next view, but takes it along', () => {

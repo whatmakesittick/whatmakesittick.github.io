@@ -7,7 +7,7 @@ import { createSceneTextures } from '@core/scene/textures';
 import { PART_IDS } from '../ids';
 import type { Inputs, PartId } from '../ids';
 import { OPENING, assemblyStateOf } from '../model';
-import { openGround, openSpace, openSun } from './worlds';
+import { loadRim, openGround, openSpace, openSun } from './worlds';
 import type { WorldResources } from './worlds';
 
 const FRAME_S = 0.05;
@@ -60,7 +60,7 @@ const OPENERS = {
       const { sun, view } = assemblyStateOf(inputs, unit);
       return [sun ?? missing(), view as Parameters<typeof openSun>[2]] as const;
     };
-    const world = runNow(await openSun(resources, ...read(SUN, 26)));
+    const world = runNow(await openSun(resources, ...read(SUN, 26), loadRim()));
     return { ...world, show: (inputs, unit) => world.setState(...read(inputs, unit)) };
   },
 };

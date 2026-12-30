@@ -7,7 +7,6 @@ import { whenIdle } from '@core/scene/warmUp';
 import { SIGHT_IDS } from '../ids';
 import type { AssemblyState, CameraView, SightId } from '../ids';
 import { SHRINK_S, beadsAt, diamondOf } from '../model';
-import type { RimProfile } from '../model';
 import { prefersReducedMotion } from '../reducedMotion';
 import { CameraGlide } from './cameraGlide';
 import type { GlidePose } from './cameraGlide';
@@ -16,10 +15,9 @@ import type { ViewPose } from './framing';
 import { openTheMarks } from './openMarks';
 import type { LightAtTheRim, ShownPicture } from './presentLabels';
 import { ReaderHand } from './readerHand';
-import { WorldShelf } from './worldShelf';
+import { RETRY_MS, WorldShelf, pause } from './worldShelf';
 import type { OpenWorld } from './worldShelf';
 import { WorldSwitch } from './worldSwitch';
-import { loadRim } from './worlds';
 
 export type EclipseControllerDependencies = Pick<
   SceneShell,
@@ -37,6 +35,10 @@ const LONG_ENOUGH_S = 10;
 
 function untilIdle(): Promise<void> {
   return new Promise((resolve) => whenIdle(resolve));
+}
+
+function reportFailure(error: unknown): void {
+  console.warn('A part of the eclipse could not be opened yet', error);
 }
 
 export class EclipseController {
@@ -60,7 +62,6 @@ export class EclipseController {
   private drawn = false;
   private movedByReader = false;
   private disposed = false;
-  private rim: RimProfile | null = null;
   private readonly fetching = new Set<SightId>();
 
   constructor(dependencies: EclipseControllerDependencies) {
@@ -273,21 +274,18 @@ export class EclipseController {
   };
 
   private lightAtTheRim({ view, sun }: AssemblyState): LightAtTheRim {
-    if (!this.rim || !sun || view === 'disc') return null;
-    const beads = beadsAt(this.rim, sun.look, sun.zenithAngle);
+    const { rim } = this.shelf;
+    if (!rim || !sun || view === 'disc') return null;
+    const beads = beadsAt(rim, sun.look, sun.zenithAngle);
     if (diamondOf(beads)) return 'diamond';
     return beads.length > 0 ? 'bead' : null;
   }
 
   private async fetch(sight: SightId, state?: AssemblyState): Promise<void> {
     this.fetching.add(sight);
-    try {
-      if (sight === 'sun') this.rim ??= await loadRim();
-      await this.shelf.open(sight, state);
-    } finally {
-      this.fetching.delete(sight);
-    }
-    this.dependencies.invalidate();
+    await this.shelf.open(sight, state).catch(reportFailure);
+    this.fetching.delete(sight);
+    if (!this.disposed) this.dependencies.invalidate();
   }
 
   private async openTheRest(): Promise<void> {
@@ -297,14 +295,18 @@ export class EclipseController {
       await this.fetch(sight);
       if (sight === 'space') await this.dressSpace();
     }
+    while (!this.shelf.dressed && !this.disposed) {
+      await pause(RETRY_MS);
+      await this.dressSpace();
+    }
   }
 
   private async dressSpace(): Promise<void> {
-    await this.shelf.dress();
-    if (this.disposed) return;
-    this.dependencies.invalidate();
+    await this.shelf.dress().catch(reportFailure);
     const space = this.shelf.get('space');
-    if (space) await this.compile(space);
+    if (!this.shelf.dressed || !space || this.disposed) return;
+    this.dependencies.invalidate();
+    await this.compile(space).catch(reportFailure);
   }
 
   private async hang(world: OpenWorld): Promise<void> {
