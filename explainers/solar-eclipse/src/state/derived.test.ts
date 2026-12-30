@@ -1,0 +1,101 @@
+import { describe, expect, it } from 'vitest';
+import { MONTH_IDS } from '../ids';
+import { EVENTS, OPENING, circumstancesOf, secondsAt } from '../model';
+import {
+  discsDay,
+  livePhase,
+  liveRun,
+  liveSpeed,
+  liveUt,
+  monthOf,
+  seenSun,
+  shareCovered,
+  sizeOfTheMoon,
+  tarifaUt,
+  trackDayOf,
+} from './derived';
+import type { MomentSource } from './derived';
+
+function at(phase: number, change: Partial<MomentSource> = {}): MomentSource {
+  return { ...OPENING, phase, ...change };
+}
+
+describe('the run that is on', () => {
+  it('is one object for as long as it is the same run', () => {
+    expect(liveRun(at(3))).toBe(liveRun(at(90, { preset: 'track', probeKm: 5 })));
+    expect(liveRun(at(3))).not.toBe(liveRun(at(3, { sight: 'sun' })));
+  });
+
+  it('knows its phase', () => {
+    expect(livePhase(at(30))).toBe('africa');
+    expect(livePhase(at(30, { sight: 'ground' }))).toBe('thin');
+    expect(livePhase(at(50, { event: 'mar8' }))).toBe('miss');
+  });
+});
+
+describe('the Sun of the gauge', () => {
+  it('is the Sun of the place, the same in every sight', () => {
+    const space = at(33);
+    const ut = liveUt(space);
+    const seen = seenSun(space);
+    (['ground', 'sun'] as const).forEach((sight) => {
+      const run = liveRun({ ...space, sight });
+      let [low, high] = [0, 100];
+      for (let turn = 0; turn < 50; turn += 1) {
+        const middle = (low + high) / 2;
+        if (secondsAt(middle, run) < ut) low = middle;
+        else high = middle;
+      }
+      const there = seenSun(at(low, { sight }));
+      expect(there.covered).toBeCloseTo(seen.covered, 5);
+      expect(there.offset[0]).toBeCloseTo(seen.offset[0], 4);
+    });
+  });
+
+  it('is the Sun of the marker while there is one', () => {
+    const covered = [0, 500, 1500, 3500].map((probeKm) => seenSun(at(50, { probeKm })).covered);
+    expect(covered).toEqual(covered.toSorted((a, b) => b - a));
+    expect(seenSun(at(50, { probeKm: 0 }))).toMatchObject({ dark: true, eyes: 'off' });
+    expect(seenSun(at(50, { probeKm: 500 }))).toMatchObject({ dark: false, eyes: 'on' });
+  });
+
+  it('counts as covered whole only in the dark', () => {
+    expect(shareCovered(at(50, { sight: 'ground' }))).toBe(1);
+    expect(shareCovered(at(40.9, { sight: 'ground' }))).toBeLessThan(1);
+    expect(shareCovered(at(50, { sight: 'sun', event: 'feb6', place: 'atlantic' }))).toBeLessThan(
+      0.9,
+    );
+  });
+});
+
+describe('the speed of the dark spot', () => {
+  it('is there only while the spot is on the Earth', () => {
+    expect(liveSpeed(at(2))).toBeNull();
+    expect(liveSpeed(at(50))).toBeGreaterThan(2000);
+    expect(liveSpeed(at(50, { event: 'feb6' }))).toBeNull();
+  });
+});
+
+describe('the days of the chapters', () => {
+  it('compare the two eclipses of the year from the middle of the track', () => {
+    expect(discsDay(OPENING)).toEqual({ event: 'aug2', place: 'luxor' });
+    expect(discsDay({ ...OPENING, sight: 'sun' })).toEqual({ event: 'aug2', place: 'tarifa' });
+    expect(discsDay({ ...OPENING, sight: 'sun', place: 'paris' }).place).toBe('luxor');
+    expect(discsDay({ ...OPENING, event: 'feb6' })).toEqual({ event: 'feb6', place: 'atlantic' });
+    expect(sizeOfTheMoon({ event: 'aug2', place: 'luxor' }, null)).toBeGreaterThan(1.07);
+    expect(sizeOfTheMoon({ event: 'feb6', place: 'atlantic' }, null)).toBeLessThan(0.94);
+  });
+
+  it('give every event a month and a track', () => {
+    expect(monthOf('last')).toBe('aug2');
+    expect(MONTH_IDS.map(monthOf)).toEqual(MONTH_IDS);
+    expect([trackDayOf('last'), trackDayOf('mar8')]).toEqual(['last', 'aug2']);
+    expect(MONTH_IDS.filter((month) => EVENTS[month].result !== 'miss')).toHaveLength(2);
+  });
+
+  it('count down to Tarifa from its own moment, or from the start of the chapter', () => {
+    const { c2 } = circumstancesOf('aug2', 'tarifa');
+    expect(tarifaUt(at(41, { sight: 'ground' }))).toBeCloseTo(c2 ?? 0);
+    expect(tarifaUt(at(80, { event: 'last' }))).toBe(tarifaUt(at(10, { event: 'mar8' })));
+  });
+});
