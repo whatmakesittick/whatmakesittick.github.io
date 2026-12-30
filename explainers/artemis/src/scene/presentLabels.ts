@@ -1,8 +1,10 @@
 import type { ViewportSize } from '@core/scene/lens';
 import type { LabelPolicy } from '@core/scene/presetBinder';
-import type { AssemblyState, CameraView, EngineId, MassPartId, PartId } from '../ids';
+import type { AssemblyState, CameraView, EngineId, MassPartId, PartId, SkyReading } from '../ids';
+import { EARTH_RADIUS_KM, MOON_RADIUS_KM, dot } from '../model';
 
 const SMALL_AREA_PX = 400;
+const EARTH_NAMED_FROM_RADII = 4;
 
 interface LabelSet {
   readonly wide: readonly PartId[];
@@ -34,10 +36,7 @@ const LABELS: Readonly<Record<CameraView, LabelSet>> = {
   },
   upper: { wide: ['upperStage', 'orion', 'earth'], small: ['upperStage', 'orion'] },
   orbit: { wide: ['cabin', 'module', 'wings', 'earth'], small: ['cabin', 'module', 'earth'] },
-  moon: {
-    wide: ['cabin', 'module', 'wings', 'moon', 'earth'],
-    small: ['moon', 'earth', 'cabin'],
-  },
+  moon: { wide: ['cabin', 'moon', 'earth'], small: ['cabin', 'earth'] },
   capsule: { wide: ['cabin', 'heatShield', 'module'], small: ['heatShield', 'cabin'] },
   chutes: UNDER_CHUTES,
   sea: UNDER_CHUTES,
@@ -82,7 +81,7 @@ const ENGINE_LABELS: Readonly<Record<EngineId, PartId>> = {
   e2061: 'engine2061',
 };
 
-export type LabelSource = Pick<AssemblyState, 'view' | 'look' | 'show' | 'mass' | 'engine'>;
+export type LabelSource = Pick<AssemblyState, 'view' | 'look' | 'show' | 'mass' | 'sky' | 'engine'>;
 
 export interface ShownPicture {
   readonly state: LabelSource;
@@ -94,6 +93,16 @@ export function isSmall({ width, height, safe }: ViewportSize): boolean {
   const across = width - safe.left - safe.right;
   const down = height - safe.top - safe.bottom;
   return Math.min(across, down) <= SMALL_AREA_PX;
+}
+
+function moonHidesEarth({ earth, moon, moonKm }: SkyReading): boolean {
+  return dot(earth, moon) > Math.sqrt(1 - (MOON_RADIUS_KM / moonKm) ** 2);
+}
+
+function namesEarth({ view, sky }: LabelSource): boolean {
+  if (view === 'path') return true;
+  const fillsTheView = view === 'orbit' && sky.radiusKm < EARTH_NAMED_FROM_RADII * EARTH_RADIUS_KM;
+  return !fillsTheView && !moonHidesEarth(sky);
 }
 
 function chosen({ view, look, engine }: LabelSource, small: boolean): readonly PartId[] {
@@ -114,7 +123,9 @@ export function labelsOf(source: LabelSource, small: boolean): readonly PartId[]
     return ghost !== undefined && left(ghost) ? ghost : part;
   };
   const tipTaken = view === 'climb' && (show.gone || mass.parts.tower > 0);
-  const free = (part: PartId) => !(part === 'upperStage' && tipTaken);
+  const earthNamed = namesEarth(source);
+  const free = (part: PartId) =>
+    !(part === 'upperStage' && tipTaken) && (part !== 'earth' || earthNamed);
   return chosen(source, small).filter(free).map(renamed).filter(left);
 }
 

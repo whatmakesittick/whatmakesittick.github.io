@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { CAMERA_VIEW_IDS } from '../ids';
 import type { CameraView, EngineId, LookId, PartId, Run } from '../ids';
-import { FLIGHT, KEPT, massAt, secondsAt } from '../model';
+import { FLIGHT, KEPT, massAt, secondsAt, skyAt } from '../model';
 import { PresentLabels, isSmall, labelsOf } from './presentLabels';
 import type { LabelSource } from './presentLabels';
 import { DESKTOP, LAPTOP, PHONE_EXPANDED, PHONE_PAGE } from './stages.testkit';
@@ -22,6 +22,7 @@ function source(view: CameraView, moment: Moment = {}): LabelSource {
     look,
     show: { path: false, gone, labels: true },
     mass: massAt(seconds, run),
+    sky: skyAt(seconds, run),
     engine,
   };
 }
@@ -67,6 +68,26 @@ describe('the labels of a view', () => {
     expect([28, 33, 40].map((unit) => named(unit))).toEqual([false, false, true]);
     expect(named(40, { gone: true })).toBe(false);
     expect(named(90, { run: KEPT })).toBe(false);
+  });
+
+  it('drop the Earth while the Moon hides it, but not on the map', () => {
+    const named = (view: CameraView, unit: number, small: boolean) =>
+      labelsOf(source(view, { unit }), small).includes('earth');
+    [true, false].forEach((small) => {
+      expect([70.4, 71.2, 72, 72.6].map((unit) => named('moon', unit, small))).toEqual([
+        true,
+        true,
+        false,
+        false,
+      ]);
+      expect(named('moon', 73.5, small)).toBe(true);
+      expect(named('path', 72, small)).toBe(true);
+    });
+  });
+
+  it('name the Earth beside Orion only while it is small', () => {
+    const named = (unit: number) => labelsOf(source('orbit', { unit }), false).includes('earth');
+    expect([58, 62, 66, 81, 82.6].map(named)).toEqual([true, false, true, false, false]);
   });
 
   it('name only those ghosts that are there', () => {

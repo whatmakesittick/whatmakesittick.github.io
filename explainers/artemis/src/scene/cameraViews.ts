@@ -92,7 +92,7 @@ export function areaShape({ horizontal, vertical }: FramingSlopes): AreaShape {
 
 function lookAtTheMoon({ horizontal, vertical }: FramingSlopes): Vector3 {
   const { x, y, radius } = MOON_SEEN;
-  const wholeMoon = Math.min(0, x - radius - SKY_MARGIN + horizontal);
+  const wholeMoon = x - radius - SKY_MARGIN + horizontal;
   const earthToo = EARTH_SEEN.x + EARTH_SEEN.radius + SKY_MARGIN - horizontal;
   const top = Math.max(0, y + radius + SKY_MARGIN - vertical);
   return new Vector3(Math.max(wholeMoon, earthToo), Math.min(top, y), -1).normalize();
