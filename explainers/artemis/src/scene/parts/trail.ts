@@ -1,7 +1,9 @@
-import { Vector3 } from 'three';
 import type { Mesh } from 'three';
-import { lerp, smoothstep } from '@core/math';
-import type { AssemblyState, Point, TrailPoint } from '../../ids';
+import { smoothstep } from '@core/math';
+import type { AssemblyState, Direction, PieceId, Point, TrailPoint } from '../../ids';
+import { MOMENTS } from '../../model/moments';
+import { CABIN, CORE, MODULE, TOWER, UPPER } from '../../model/scale';
+import { dot, scaled } from '../../model/vectors';
 import { ROUTE } from '../../theme';
 import { LAYERS } from '../constants';
 import type { PartContext, SceneUnit } from './context';
@@ -9,47 +11,93 @@ import { Ribbon, refined } from './ribbon';
 
 const FINE = 5;
 const HALF = 24;
-const POINTS = (HALF - 1) * FINE + 1;
+const NEAREST = 7;
+const POINTS = NEAREST * FINE + 1;
 const DASHES_PER_POINT = 2.4;
 const LOOK = { power: 0.62, pixels: 1.05 } as const;
-const UNDER_PARACHUTES = 0.16;
-const WIDEST_TURN = 2;
-const BENT = { from: 0.04, to: 0.3 } as const;
-const LEAST_REACH = 1e-3;
+const FADES_M = { from: 150, to: 1100 } as const;
+const MOON_NEAR_KM = { from: 49_000, to: 62_000 } as const;
+const FALLING_KM = { from: 118, to: 200 } as const;
+const LEAVING_S = { from: 2, to: 9 } as const;
+const FEET: readonly Readonly<{ piece: PieceId; at: number }>[] = [
+  { piece: 'core', at: 0 },
+  { piece: 'upper', at: UPPER.span[0] },
+  { piece: 'module', at: MODULE.engine[0] },
+];
+const CLOSE_M = 0.5;
+const CLEAR = 1.2;
+const FLAME_M = { boosters: 110, engines: 60, upper: 16, orion: 9, grows: 4 } as const;
+const LEAST = 1e-3;
 
 interface Leg {
   readonly points: readonly Point[];
   readonly strengths: readonly number[];
 }
 
-function legOf(trail: readonly TrailPoint[], nearest: number): Leg {
-  const reaches = trail.map(({ at }) => Math.max(LEAST_REACH, Math.hypot(...at)));
-  const turns = trail.map(({ at }) => new Vector3(...at).normalize());
-  const ways = refined(
-    turns.map(({ x, y, z }): Point => [x, y, z]),
-    FINE,
-  ).map((way) => new Vector3(...way).normalize());
-  const seen = trail.map((point) => Number(point.seen));
-  const between = (step: number, values: readonly number[]) => {
-    const from = Math.min(Math.floor(step / FINE), HALF - 2);
-    return lerp(values[from], values[from + 1], step / FINE - from);
-  };
-  const jumps = (step: number) => {
-    const from = Math.floor(step / FINE);
-    return step % FINE > 0 && turns[from].angleTo(turns[from + 1]) > WIDEST_TURN;
-  };
-  const farness = reaches.map(Math.log);
+interface Leaving {
+  readonly end: number;
+  readonly girth: number;
+  readonly flame: number;
+}
+
+type Ends = Readonly<Record<'flown' | 'coming', Leaving>>;
+
+function endsOf(state: AssemblyState): Ends {
+  const { pieces, pose } = state;
+  const isOn = (piece: PieceId) => pieces[piece].state === 'on';
+  const foot = FEET.find(({ piece }) => isOn(piece))?.at ?? CABIN.span[0];
+  const tip = isOn('tower') ? TOWER.span[1] : CABIN.span[1];
+  const girth = isOn('core') ? CORE.radius : UPPER.radius;
   return {
-    points: ways.map((way, step) => {
-      const { x, y, z } = way.clone().multiplyScalar(Math.exp(between(step, farness)));
-      return [x, y, z];
-    }),
-    strengths: ways.map((way, step) => {
-      if (jumps(step)) return 0;
-      const bent = smoothstep(way.angleTo(turns[nearest]), BENT.from, BENT.to);
-      return between(step, seen) * (1 - bent);
-    }),
+    flown: { end: pose.focus - foot, girth, flame: flameLength(state) },
+    coming: { end: tip - pose.focus, girth, flame: CLOSE_M },
   };
+}
+
+function gapOf(way: Point, nose: Direction, { end, girth }: Leaving): number {
+  const along = Math.abs(dot(way, nose)) / Math.max(CLOSE_M, Math.hypot(...way));
+  const aside = Math.sqrt(Math.max(0, 1 - along * along));
+  return Math.max(CLOSE_M, Math.min(end / Math.max(along, LEAST), girth / Math.max(aside, LEAST)));
+}
+
+function flameLength({ fire }: AssemblyState): number {
+  const { boosters, engines, upper, orion, grows } = FLAME_M;
+  return Math.max(
+    boosters * Math.min(1, fire.boosters * grows),
+    engines * Math.max(...fire.engines),
+    upper * fire.upper,
+    orion * fire.orion,
+    CLOSE_M,
+  );
+}
+
+function legOf(fromVehicle: readonly TrailPoint[], nose: Direction, leaving: Leaving): Leg {
+  const [first] = fromVehicle;
+  const gap = gapOf(first.at, nose, leaving);
+  const start = scaled(first.at, gap / Math.max(CLOSE_M, Math.hypot(...first.at)));
+  const near = fromVehicle
+    .map(({ at }) => at)
+    .filter((at) => Math.hypot(...at) > gap * CLEAR)
+    .slice(0, NEAREST);
+  const last = near[near.length - 1] ?? start;
+  const missing = Array.from({ length: NEAREST - near.length }, () => last);
+  const points = refined([start, ...near, ...missing], FINE);
+  const strengths = points.map((point) => {
+    const reach = Math.hypot(...point);
+    return (
+      smoothstep(reach, gap, gap + leaving.flame) *
+      (1 - smoothstep(reach, FADES_M.from, FADES_M.to))
+    );
+  });
+  return { points, strengths };
+}
+
+function strengthAt({ sky, place, seconds, run }: AssemblyState): number {
+  const awayFromMoon = smoothstep(sky.moonKm, MOON_NEAR_KM.from, MOON_NEAR_KM.to);
+  const leaving = smoothstep(seconds, LEAVING_S.from, LEAVING_S.to);
+  const falling = run.kind === 'flight' && seconds > MOMENTS.module;
+  const home = falling ? smoothstep(place.heightKm, FALLING_KM.from, FALLING_KM.to) : 1;
+  return leaving * awayFromMoon * home;
 }
 
 export interface Trail extends SceneUnit {
@@ -62,13 +110,16 @@ export function buildTrail(context: PartContext): Trail {
   ribbon.mesh.name = 'trail';
   return {
     mesh: ribbon.mesh,
-    setState({ show, map, trail, chutes }: AssemblyState) {
-      ribbon.mesh.visible = show.path && map === null;
+    setState(state: AssemblyState) {
+      const { show, map, trail } = state;
+      ribbon.power.value = strengthAt(state);
+      ribbon.mesh.visible = show.path && map === null && ribbon.power.value > 0;
       if (!ribbon.mesh.visible) return;
-      ribbon.power.value = lerp(1, UNDER_PARACHUTES, Math.max(chutes.drogues, chutes.mains));
       const look = { ...LOOK, tone: ROUTE.real };
-      const flown = legOf(trail.slice(0, HALF), HALF - 1);
-      const coming = legOf(trail.slice(HALF), 0);
+      const { nose } = state.pose;
+      const ends = endsOf(state);
+      const flown = legOf(trail.slice(0, HALF).toReversed(), nose, ends.flown);
+      const coming = legOf(trail.slice(HALF), nose, ends.coming);
       ribbon.write(0, {
         ...look,
         points: flown.points,
