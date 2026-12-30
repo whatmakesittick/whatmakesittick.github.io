@@ -2,18 +2,22 @@ import { PerspectiveCamera, Scene, ShaderMaterial, Vector3 } from 'three';
 import type { BufferGeometry, Mesh, Object3D, Points } from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { earthData } from '@core/earth/earth.data';
+import { applyLens, lensSlope } from '@core/scene/lens';
+import type { ViewportSize } from '@core/scene/lens';
 import { MaterialLibrary } from '@core/scene/materials';
 import { runNow } from '@core/scene/pacing';
 import { isShown } from '@core/scene/parts';
 import { createSceneTextures } from '@core/scene/textures';
-import { PART_IDS } from '../../ids';
+import { MONTH_IDS, PART_IDS } from '../../ids';
 import type { Inputs, PartId, SpaceReading, SpaceView } from '../../ids';
 import { MOON_RADIUS, OPENING, SHRINK_S, assemblyStateOf } from '../../model';
-import { poseOf } from '../framing';
+import { FIELD_DEG, areaOf, poseOf } from '../framing';
+import { DESKTOP, LAPTOP, PHONE_PAGE } from '../stages.testkit';
 import type { SpaceMaps, SpaceWorld, WorldResources } from '../worlds';
 import { composeSpace } from '.';
 
 const FRAME_S = 0.05;
+const LABEL_ROOM_PX = { top: 44, side: 20 } as const;
 const PARTS = PART_IDS.slice(0, PART_IDS.indexOf('moonAugust') + 1);
 const MONTHS: Inputs = { ...OPENING, preset: 'months' };
 const TRACK: Inputs = { ...OPENING, preset: 'track', view: { ...OPENING.view, track: true } };
@@ -81,6 +85,19 @@ function shown(world: SpaceWorld, part: PartId): boolean {
   return isShown(world.labelAnchors().get(part) as Object3D);
 }
 
+function onStage(point: Vector3, inputs: Inputs, size: ViewportSize) {
+  const { position, target, zoom, near, far } = poseOf(assemblyStateOf(inputs, 50), areaOf(size));
+  const camera = new PerspectiveCamera();
+  applyLens(camera, size, lensSlope(FIELD_DEG));
+  Object.assign(camera, { zoom, near, far });
+  camera.updateProjectionMatrix();
+  camera.position.copy(position);
+  camera.lookAt(target);
+  camera.updateMatrixWorld();
+  const { x, y } = point.project(camera);
+  return { x: ((x + 1) / 2) * size.width, y: ((1 - y) / 2) * size.height };
+}
+
 function cloudDrift({ root }: SpaceWorld): number {
   const earth = root.getObjectByName('earth') as Mesh<BufferGeometry, ShaderMaterial>;
   return earth.material.uniforms.uDrift.value;
@@ -136,6 +153,26 @@ describe('the space world', () => {
     });
     expect(drifts).toEqual(drifts.toSorted((a, b) => b - a));
     expect(new Set(drifts).size).toBe(3);
+  });
+
+  it.each([
+    ['orbit', PHONE_PAGE],
+    ['orbit', LAPTOP],
+    ['orbit', DESKTOP],
+    ['sunLine', LAPTOP],
+    ['sunLine', DESKTOP],
+  ] as const)('keeps the label %s on the stage in every month', (part, size) => {
+    const { world, show } = open({}, MONTHS, 50);
+    MONTH_IDS.forEach((event) => {
+      const inputs = { ...MONTHS, event };
+      show(inputs, 50);
+      expect(shown(world, part)).toBe(true);
+      const { x, y } = onStage(placeOf(world, part), inputs, size);
+      expect(x).toBeGreaterThan(size.safe.left + LABEL_ROOM_PX.side);
+      expect(x).toBeLessThan(size.width - size.safe.right - LABEL_ROOM_PX.side);
+      expect(y).toBeGreaterThan(size.safe.top + LABEL_ROOM_PX.top);
+      expect(y).toBeLessThan(size.height - size.safe.bottom - LABEL_ROOM_PX.side);
+    });
   });
 
   it('puts the spot on the Strait and hides its label when the shadow misses', () => {

@@ -18,7 +18,14 @@ import { registered } from '@core/scene/meshes';
 import { anchorAt, namedGroup } from '@core/scene/parts';
 import { MONTH_IDS } from '../../../ids';
 import type { MonthId, Vec3 } from '../../../ids';
-import { EARTH_KM, EVENTS, MOON_DISTANCE_SHRINK, MOON_RADIUS, pathHeight } from '../../../model';
+import {
+  EARTH_KM,
+  EVENTS,
+  MOON_DISTANCE_SHRINK,
+  MOON_RADIUS,
+  TILT_TOP,
+  pathHeight,
+} from '../../../model';
 import { SPACE } from '../../../theme';
 import { LAYERS } from '../constants';
 import { BRIGHTEST, COVERING, GLOWING, level, shaded, unpicked } from '../context';
@@ -33,13 +40,28 @@ const PLANE_SIDES = 48;
 const PLANE_REACH = 1.35;
 const LINE_PIXELS = { ring: 0.85, level: 0.5, sun: 0.75 } as const;
 const LINE_POWER = { ring: 1.6, level: 0.17 } as const;
-const SUN_LINE = { from: 15, to: 0.9, label: 7.6 } as const;
+const SUN_LINE = { from: 15, to: 0.9, label: 3.6 } as const;
 const SUN_GLOW = { size: 30, opacity: 0.32 } as const;
 const GOLD = '#ffa92b';
 const GOLD_GLOW = { size: 1.5, opacity: 0.4 } as const;
 const GHOST_SEGMENTS = [28, 18] as const;
 const GHOST_POWER = { hit: 0.95, miss: 0.6 } as const;
-const ORBIT_LABEL_TURN = Math.PI * 0.3;
+const ORBIT_LABEL = { turn: Math.PI * 0.3, step: Math.PI * 0.02, highest: TILT_TOP * 0.4 } as const;
+const ORBIT_LABEL_STEPS = { back: 4, ahead: 22 } as const;
+const ORBIT_LABEL_TURNS = Array.from(
+  { length: ORBIT_LABEL_STEPS.back + ORBIT_LABEL_STEPS.ahead + 1 },
+  (_, at) => at - ORBIT_LABEL_STEPS.back,
+)
+  .sort((a, b) => Math.abs(a) - Math.abs(b))
+  .map((steps) => ORBIT_LABEL.turn + steps * ORBIT_LABEL.step);
+
+function orbitLabelTurn(node: number): number {
+  const offLevel = (turn: number) => Math.abs(pathHeight(turn, node));
+  return (
+    ORBIT_LABEL_TURNS.find((turn) => offLevel(turn) <= ORBIT_LABEL.highest) ??
+    ORBIT_LABEL_TURNS.reduce((best, turn) => (offLevel(turn) < offLevel(best) ? turn : best))
+  );
+}
 
 function ghostPlace(id: MonthId): Vec3 {
   const { missKm, moonKm } = EVENTS[id];
@@ -201,11 +223,8 @@ export function buildMonths(
       ring.power.value = power * LINE_POWER.ring;
       ring.mesh.visible = power > 0;
       orbit.visible = ring.mesh.visible;
-      orbit.position.set(
-        away * Math.sin(ORBIT_LABEL_TURN),
-        pathHeight(ORBIT_LABEL_TURN, node),
-        away * Math.cos(ORBIT_LABEL_TURN),
-      );
+      const turn = orbitLabelTurn(node);
+      orbit.position.set(away * Math.sin(turn), pathHeight(turn, node), away * Math.cos(turn));
     },
   };
 }
