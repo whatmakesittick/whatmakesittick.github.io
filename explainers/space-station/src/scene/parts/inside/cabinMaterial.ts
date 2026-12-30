@@ -76,7 +76,7 @@ float corner = smoothstep(0.55, 1.0, abs(vRoom.y)) * smoothstep(0.45, 1.0, vRoom
 vec3 toRack = vSpace - vec3(${OPEN_RACK.map(f).join(', ')});
 float keyLight = ${f(OPEN_RACK_LIGHT)} * smoothstep(${f(OPEN_RACK_RUNS_ABOVE - SWITCHING)}, ${f(OPEN_RACK_RUNS_ABOVE + SWITCHING)}, uEquipment);
 vec3 lit = cabinLight() * uLamps * (1.0 + keyLight * exp(-1.6 * dot(toRack, toRack))) * (1.0 - 0.6 * behind) * (1.0 - 0.28 * corner);
-iblIrradiance = PI * lit;
+irradiance = PI * lit;
 radiance = (0.35 + 0.65 * smoothstep(-0.6, 0.8, mirrored.y)) * lit;
 totalEmissiveRadiance += diffuseColor.rgb * vShine * uLamps;
 `;

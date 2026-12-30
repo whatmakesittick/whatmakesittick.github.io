@@ -749,7 +749,8 @@ the `shared` chunk.
 Only the HTML is per language. Every language page of an explainer loads the same
 `/<slug>/main.ts`, and every catalogue page loads `/src/site/main.ts`, so the
 scripts, styles and images are shared. Code used by two pages is split into
-three chunks. `three` is Three.js. `scene` is `src/core/scene`, `three-mesh-bvh` and
+three chunks. `three` is Three.js without the addons that only one explainer imports; those go
+in that explainer's chunk (`isExplainerOnlyPackage`). `scene` is `src/core/scene`, `three-mesh-bvh` and
 every core module that imports them, such as `mount.ts`: `dependsOn` in
 `vite/chunks.ts` follows a module's static imports. `shared` is the rest of
 `src/core`, `node_modules` and Vite's helpers, so it never imports `scene` or

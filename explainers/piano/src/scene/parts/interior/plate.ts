@@ -31,7 +31,7 @@ export const PLATE_SLABS: readonly PlateSlab[] = [
 
 function shapeOf(rings: readonly Ring[]): Shape {
   const shape = planShape(rings[0]);
-  shape.holes = rings.slice(1).map(planHole);
+  shape.holes.push(...rings.slice(1).map(planHole));
   return shape;
 }
 
