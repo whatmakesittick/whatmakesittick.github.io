@@ -112,7 +112,7 @@ function lane(box: LabelBox, side: LabelSide, board: Board): Lane {
 
 function isFree(place: Lane, shift: number, gap: number = LABEL_GAP_PX): boolean {
   if (Math.abs(shift) > MAX_SHIFT_PX) return false;
-  const rect = pillRect(place.box, place.side, Math.round(shift));
+  const rect = pillRect(place.box, place.side, shift);
   return (
     rect.top >= 0 &&
     rect.bottom <= place.floor &&
@@ -122,8 +122,8 @@ function isFree(place: Lane, shift: number, gap: number = LABEL_GAP_PX): boolean
 
 function candidateShifts(natural: Rect, obstacles: readonly Rect[]): number[] {
   const shifts = obstacles.flatMap((other) => [
-    other.bottom + LABEL_GAP_PX - natural.top,
-    other.top - LABEL_GAP_PX - natural.bottom,
+    Math.ceil(other.bottom + LABEL_GAP_PX - natural.top),
+    Math.floor(other.top - LABEL_GAP_PX - natural.bottom),
   ]);
   return [0, ...shifts].sort((a, b) => Math.abs(a) - Math.abs(b) || b - a);
 }
@@ -162,9 +162,7 @@ function search(box: LabelBox, board: Board, own: LabelSide): Placement {
     box,
     sides.map((side) => ({ side, shift: nearestShift(lane(box, side, board)) })),
   );
-  return spot
-    ? { side: spot.side, shift: Math.round(spot.shift) }
-    : { side: sides[0], shift: 0, hidden: true };
+  return spot ? { side: spot.side, shift: spot.shift } : { side: sides[0], shift: 0, hidden: true };
 }
 
 export function layoutLabels(
