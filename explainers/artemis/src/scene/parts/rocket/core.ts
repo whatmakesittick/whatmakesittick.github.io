@@ -296,7 +296,7 @@ export function buildCore(context: PartContext, piece: Piece): CoreBody {
   const inside = buildCoreInside(skins, SKIN);
   opening.addInside(...inside.meshes);
   piece.anchor('coreStage', 40, -R * 0.4, R * 0.92);
-  piece.anchor('hydrogenTank', 28, 0, 1.5);
+  piece.anchor('hydrogenTank', 18, 0, 1.5);
   piece.anchor('oxygenTank', 56.6, 0, 1.5);
   piece.anchor('oxygenPipe', 30, 0, OXYGEN_PIPE.offset + OXYGEN_PIPE.radius);
   piece.anchor('engines', 1.6, 0, ENGINE.spacing + 1);
