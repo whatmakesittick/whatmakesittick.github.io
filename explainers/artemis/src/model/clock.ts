@@ -7,7 +7,6 @@ import { REAL_PASS, trackOf } from './moonPath';
 
 export const CYCLE = 100;
 export const SPEED_RANGE = { min: 0.25, max: 4, step: 0.25, default: 1 } as const;
-export const OPENING_UNIT = 7;
 export const FALL_PACE = 5;
 
 export const FLIGHT: Run = { kind: 'flight', pass: REAL_PASS };

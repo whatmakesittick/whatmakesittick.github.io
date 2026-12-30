@@ -8,7 +8,6 @@ import {
   FILL_RANGE,
   FLIGHT,
   KEPT,
-  OPENING_UNIT,
   REST_UNITS,
   aimedRun,
   burnUnit,
@@ -91,8 +90,8 @@ describe('clock', () => {
   });
 
   it('opens with ten seconds that end after liftoff', () => {
-    expect(phaseAt(OPENING_UNIT, FLIGHT)).toBe('fuel');
-    expect(phaseAt(OPENING_UNIT + 10, FLIGHT)).toBe('boost');
+    expect(phaseAt(REST_UNITS.cold, FLIGHT)).toBe('fuel');
+    expect(phaseAt(REST_UNITS.cold + 10, FLIGHT)).toBe('boost');
     PRESET_IDS.forEach((id) => expect(REST_UNITS[id]).toBeLessThan(CYCLE));
   });
 

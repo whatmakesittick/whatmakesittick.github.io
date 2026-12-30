@@ -5,7 +5,7 @@ import type { Steps } from '@core/scene/pacing';
 import type { SceneTextures } from '@core/scene/textures';
 import type { AreaShape, AssemblyState, PartId, RegionId } from '../ids';
 import type { MoonData } from './geometry/moonData';
-import { composePlaceholder } from './placeholderAssembly';
+import { composeArtemis } from './artemisAssembly';
 
 export type Compile = (object: Object3D) => void;
 
@@ -33,5 +33,5 @@ export function createAssembly(
   resources: AssemblyResources,
   state: AssemblyState,
 ): Steps<Assembly> {
-  return composePlaceholder(resources, state);
+  return composeArtemis(resources, state);
 }

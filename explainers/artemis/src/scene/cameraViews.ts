@@ -33,8 +33,8 @@ const LOOSE = { least: 0.5, most: 2.2 } as const;
 const CLOSE = { least: 0.7, most: 1.8 } as const;
 const MARGIN = 1.03;
 const PATH_MARGIN = 1.08;
-const PAD_MARGIN = 0.915;
-const ROOM_PER_METRE_OF_LIFT = 0.0135;
+const PAD_MARGIN = 0.87;
+const ROOM_PER_METRE_OF_LIFT = 0.014;
 
 const UP = new Vector3(0, 1, 0);
 
@@ -136,6 +136,12 @@ export function closeBox(view: CameraView, pose: PoseReading, box: Box3): Box3 {
   return new Box3().setFromPoints(corners);
 }
 
+function marginOf(view: CameraView, { lift }: PoseReading): number {
+  const { margin } = SHOTS[view];
+  if (view !== 'pad') return margin;
+  return Math.min(MARGIN, margin + lift * ROOM_PER_METRE_OF_LIFT);
+}
+
 export function viewPose(
   view: CameraView,
   pose: PoseReading,
@@ -144,7 +150,6 @@ export function viewPose(
 ): CameraPose {
   if (view === 'moon') return moonPose(slopes);
   const direction = new Vector3(...viewDirection(view, areaShape(slopes), pose));
-  const margin = SHOTS[view].margin + (view === 'pad' ? pose.lift * ROOM_PER_METRE_OF_LIFT : 0);
   const subject = small && view === 'capsule' ? CAPSULE_ALONE : closeBox(view, pose, box);
-  return frameBox(subject, direction, slopes, margin);
+  return frameBox(subject, direction, slopes, marginOf(view, pose));
 }

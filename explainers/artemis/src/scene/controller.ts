@@ -9,7 +9,6 @@ import type { SceneShell } from '@core/scene/shell';
 import { whenIdle } from '@core/scene/warmUp';
 import type { AreaShape, AssemblyState, CameraView } from '../ids';
 import { prefersReducedMotion } from '../reducedMotion';
-import { createAssembly } from './assembly';
 import type { Assembly } from './assembly';
 import { CameraGlide } from './cameraGlide';
 import { SHOTS, areaShape, viewPose } from './cameraViews';
@@ -81,7 +80,11 @@ export class ArtemisController {
     const { scene, materials, textures, labels, rig, viewport } = this.dependencies;
     this.clear();
     const generation = this.generation;
-    const [maps] = await Promise.all([loadMaps(), yieldToMain()]);
+    const [maps, { createAssembly }] = await Promise.all([
+      loadMaps(),
+      import('./assembly'),
+      yieldToMain(),
+    ]);
     if (generation !== this.generation) return;
     const resources = {
       materials,

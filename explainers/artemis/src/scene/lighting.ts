@@ -4,7 +4,7 @@ import type { LightName, Lighting } from '@core/scene/lighting';
 
 type ShadowRenderer = Pick<WebGLRenderer, 'shadowMap'>;
 
-const ENVIRONMENT = 0.16;
+const ENVIRONMENT = 0;
 
 export function artemisLight(
   lighting: Pick<Lighting, LightName>,
