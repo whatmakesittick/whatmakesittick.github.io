@@ -146,6 +146,7 @@
     "kmh": "{{value}} km/h",
     "aboutKmh": "unos {{value}} km/h",
     "offEarth": "no toca la Tierra",
+    "atEdge": "en el borde de la Tierra",
     "degrees": "{{value}}°",
     "minutes": "{{minutes}} min {{seconds}} s",
     "minutesOnly": "{{minutes}} min",
@@ -229,7 +230,7 @@
       "far": "Más lejos",
       "size": "La Luna se ve",
       "outcome": "Qué pasa",
-      "scale": "El control solo cambia la distancia a la Luna. Todo lo demás se queda como en Luxor el 2 de agosto de 2027. Por eso los 403 000 km del control no equivalen del todo al 6 de febrero real: ese día también el Sol está más cerca, y el anillo es más ancho. Para esa fecha te mostramos lo que se ve desde un barco en el Atlántico Sur. Los 385 000 km los hemos calculado nosotros. El borde de la Luna es el real, con sus montañas y sus valles, y en el último capítulo verás lo que provocan."
+      "scale": "El control solo cambia la distancia a la Luna. Todo lo demás se queda como en Luxor el 2 de agosto de 2027. Por eso los 403 000 km del control no equivalen del todo al 6 de febrero real: ese día también el Sol está más cerca, y el anillo es más ancho. Para esa fecha te mostramos lo que se ve desde un barco en el Atlántico Sur. Los 385 000 km los hemos calculado nosotros. El borde de la Luna, con sus montañas y sus valles, es en todas las fechas el del 2 de agosto de 2027, y en el último capítulo verás lo que provocan."
     },
     "months": {
       "month": "Luna nueva de 2027",

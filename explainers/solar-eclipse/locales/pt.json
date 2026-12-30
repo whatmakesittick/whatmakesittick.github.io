@@ -146,6 +146,7 @@
     "kmh": "{{value}} km/h",
     "aboutKmh": "cerca de {{value}} km/h",
     "offEarth": "fora da Terra",
+    "atEdge": "na borda da Terra",
     "degrees": "{{value}}°",
     "minutes": "{{minutes}} min {{seconds}} s",
     "minutesOnly": "{{minutes}} min",
@@ -229,7 +230,7 @@
       "far": "Mais longe",
       "size": "A Lua parece",
       "outcome": "O que acontece",
-      "scale": "O controle muda só a distância até a Lua. Todo o resto fica como em Luxor no dia 2 de agosto de 2027. Por isso, os 403.000 km do controle não correspondem exatamente ao 6 de fevereiro real, quando o Sol também está mais perto e o anel é mais largo. Para essa data, você vê a cena de um navio no Atlântico Sul. Os 385.000 km são um cálculo nosso. A borda da Lua é a verdadeira, com montanhas e vales, e o último capítulo mostra o que eles fazem com a luz."
+      "scale": "O controle muda só a distância até a Lua. Todo o resto fica como em Luxor no dia 2 de agosto de 2027. Por isso, os 403.000 km do controle não correspondem exatamente ao 6 de fevereiro real, quando o Sol também está mais perto e o anel é mais largo. Para essa data, você vê a cena de um navio no Atlântico Sul. Os 385.000 km são um cálculo nosso. A borda da Lua, com montanhas e vales, é em todas as datas a de 2 de agosto de 2027, e o último capítulo mostra o que eles fazem com a luz."
     },
     "months": {
       "month": "Lua nova de 2027",

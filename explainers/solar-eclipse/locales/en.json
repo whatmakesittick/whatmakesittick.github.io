@@ -146,6 +146,7 @@
     "kmh": "{{value}} km/h",
     "aboutKmh": "about {{value}} km/h",
     "offEarth": "not on the Earth",
+    "atEdge": "at the edge of the Earth",
     "degrees": "{{value}}°",
     "minutes": "{{minutes}} min {{seconds}} s",
     "minutesOnly": "{{minutes}} min",
@@ -229,7 +230,7 @@
       "far": "Furthest",
       "size": "The Moon looks",
       "outcome": "What happens",
-      "scale": "The slider changes only the distance to the Moon. Everything else stays as it is in Luxor on 2 August 2027, so 403,000 km on the slider is not quite the real 6 February, when the Sun is closer too and the ring is wider. For that day you see the view from a ship in the South Atlantic. We worked out the 385,000 km ourselves. The edge of the Moon is the real one, with its mountains and valleys, and the last chapter shows what they do."
+      "scale": "The slider changes only the distance to the Moon. Everything else stays as it is in Luxor on 2 August 2027, so 403,000 km on the slider is not quite the real 6 February, when the Sun is closer too and the ring is wider. For that day you see the view from a ship in the South Atlantic. We worked out the 385,000 km ourselves. For every date we use the real edge of the Moon as it stands on 2 August 2027, and the last chapter shows what its mountains and valleys do."
     },
     "months": {
       "month": "New Moon of 2027",

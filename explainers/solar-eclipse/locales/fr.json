@@ -146,6 +146,7 @@
     "kmh": "{{value}} km/h",
     "aboutKmh": "environ {{value}} km/h",
     "offEarth": "hors de la Terre",
+    "atEdge": "au bord de la Terre",
     "degrees": "{{value}}°",
     "minutes": "{{minutes}} min {{seconds}} s",
     "minutesOnly": "{{minutes}} min",
@@ -229,7 +230,7 @@
       "far": "Au plus loin",
       "size": "La Lune paraît",
       "outcome": "Ce qui se passe",
-      "scale": "Le curseur ne change que la distance de la Lune. Tout le reste est comme à Louxor le 2 août 2027. Quand il indique 403 000 km, vous ne retrouvez donc pas tout à fait le vrai 6 février : ce jour-là, le Soleil est plus proche lui aussi, et l’anneau est plus large. Pour cette date, vous voyez l’éclipse depuis un bateau dans l’Atlantique Sud. La distance de 385 000 km vient de nos propres calculs. Le bord de la Lune est le vrai, avec ses montagnes et ses vallées, et le dernier chapitre montre ce qu’elles provoquent."
+      "scale": "Le curseur ne change que la distance de la Lune. Tout le reste est comme à Louxor le 2 août 2027. Quand il indique 403 000 km, vous ne retrouvez donc pas tout à fait le vrai 6 février : ce jour-là, le Soleil est plus proche lui aussi, et l’anneau est plus large. Pour cette date, vous voyez l’éclipse depuis un bateau dans l’Atlantique Sud. La distance de 385 000 km vient de nos propres calculs. Le bord de la Lune, avec ses montagnes et ses vallées, est à toutes les dates celui du 2 août 2027, et le dernier chapitre montre ce qu’elles provoquent."
     },
     "months": {
       "month": "Nouvelle lune de 2027",

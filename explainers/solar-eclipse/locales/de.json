@@ -146,6 +146,7 @@
     "kmh": "{{value}} km/h",
     "aboutKmh": "etwa {{value}} km/h",
     "offEarth": "nicht auf der Erde",
+    "atEdge": "am Rand der Erde",
     "degrees": "{{value}}°",
     "minutes": "{{minutes}} min {{seconds}} s",
     "minutesOnly": "{{minutes}} min",
@@ -229,7 +230,7 @@
       "far": "Am weitesten weg",
       "size": "Der Mond wirkt im Durchmesser",
       "outcome": "Was passiert",
-      "scale": "Der Regler ändert nur die Entfernung des Mondes. Alles andere bleibt so wie am 2. August 2027 in Luxor. Deshalb entsprechen 403.000 km am Regler nicht ganz dem echten 6. Februar, denn an diesem Tag ist auch die Sonne näher und der Ring breiter. Wenn Sie den 6. Februar wählen, sehen Sie den Blick von einem Schiff im Südatlantik. Die 385.000 km haben wir selbst berechnet. Der Mondrand ist der echte, mit seinen Bergen und Tälern. Was sie bewirken, sehen Sie im letzten Kapitel."
+      "scale": "Der Regler ändert nur die Entfernung des Mondes. Alles andere bleibt so wie am 2. August 2027 in Luxor. Deshalb entsprechen 403.000 km am Regler nicht ganz dem echten 6. Februar, denn an diesem Tag ist auch die Sonne näher und der Ring breiter. Wenn Sie den 6. Februar wählen, sehen Sie den Blick von einem Schiff im Südatlantik. Die 385.000 km haben wir selbst berechnet. Den Mondrand zeigen wir bei jedem Datum so, wie er am 2. August 2027 aussieht. Was seine Berge und Täler bewirken, sehen Sie im letzten Kapitel."
     },
     "months": {
       "month": "Neumond 2027",
