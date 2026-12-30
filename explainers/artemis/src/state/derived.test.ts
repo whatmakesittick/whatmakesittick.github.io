@@ -112,6 +112,11 @@ describe('the view', () => {
     ]);
   });
 
+  it('holds the climb until the core stage has a gap behind it', () => {
+    expect([46.9, 47].map((phase) => viewOf({ ...SOURCE, phase }))).toEqual(['climb', 'upper']);
+    expect(viewOf({ ...SOURCE, phase: 47, view: GHOSTS })).toBe('whole');
+  });
+
   it('stays with the rocket that keeps everything, and with Orion on another path', () => {
     expect(viewsAlong({ staging: 'keep' })).toEqual(['pad', 'climb']);
     expect(viewsAlong({ staging: 'keep', view: GHOSTS })).toEqual(['pad', 'climb']);

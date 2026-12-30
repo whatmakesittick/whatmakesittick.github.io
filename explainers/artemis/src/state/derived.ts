@@ -100,7 +100,7 @@ export function descentReading(since: number): EntryReading {
 type ViewUntil = readonly [end: number, view: CameraView];
 
 const PAD_UNTIL: ViewUntil = [15.5, 'pad'];
-const CLIMB_UNTIL: ViewUntil = [45.6, 'climb'];
+const CLIMB_UNTIL: ViewUntil = [47, 'climb'];
 const MOON_ENDS = 76;
 
 const OUTBOUND_VIEWS: readonly ViewUntil[] = [
