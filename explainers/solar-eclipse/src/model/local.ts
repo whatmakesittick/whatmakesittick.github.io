@@ -12,7 +12,7 @@ import type { Discs, Site } from './shadow';
 export const HORIZON_DEG = -0.6;
 export const GLASSES_MARGIN_S = 3;
 
-const BEFORE_SUNSET_S = 1;
+const BEFORE_SUNSET_S = 0.1;
 
 const BEADS_S: Readonly<Record<string, readonly [last: number, first: number]>> = {
   'aug2 tarifa': [-0.2, -1.4],
