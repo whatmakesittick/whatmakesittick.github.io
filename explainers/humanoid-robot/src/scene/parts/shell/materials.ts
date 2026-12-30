@@ -89,7 +89,7 @@ function dissolveNear<M extends Material>(material: M): M {
 export function lifted<M extends Material>(material: M, scheme: Scheme): M {
   const lift = WHITE_LIFT[scheme];
   return patched(material, `shell-lift${lift}`, {}, [
-    ['#include <lights_fragment_maps>', `iblIrradiance *= ${lift.toFixed(2)};`],
+    ['#include <lights_fragment_maps>', `irradiance *= ${lift.toFixed(2)};`],
   ]);
 }
 
