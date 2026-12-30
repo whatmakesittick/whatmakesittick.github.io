@@ -290,16 +290,18 @@ export const PICTURE_HALF: Readonly<Record<SunView, number>> = {
 };
 
 const EDGE_CENTRE = 0.93;
+const CROWN_ASIDE = 0.35;
 
 function sunPose(
   view: SunView,
   { contacts }: SunReading,
   unit: number,
-  { slopes }: ViewArea,
+  { slopes, small }: ViewArea,
 ): CameraPose {
   const contact = unit < 50 ? contacts?.second : contacts?.third;
   const [right, up] = view === 'edge' && contact !== undefined ? atAngle(contact) : [0, 0];
   const target = new Vector3(right, up, 0).multiplyScalar(EDGE_CENTRE);
+  if (small && view === 'crown') target.x -= CROWN_ASIDE;
   const distance = PICTURE_HALF[view] / Math.min(slopes.horizontal, slopes.vertical);
   return { position: target.clone().setZ(distance), target };
 }

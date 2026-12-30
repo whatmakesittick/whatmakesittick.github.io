@@ -24,6 +24,7 @@ const PINS: Readonly<Record<CityId, PartId>> = {
 
 const APART = 0.12;
 const PLAIN_TO_SEE = 0.5;
+const CRESCENTS_GONE = 0.997;
 const MOST_LABELS = 6;
 
 type Parts = readonly PartId[];
@@ -88,7 +89,7 @@ function skyLabels(
     const body = bodies.find((candidate) => candidate.id === id);
     return body && body.shown > PLAIN_TO_SEE ? [id] : [];
   };
-  if (small) return ['glow', ...outToSee('venus')];
+  if (small) return ['glow', ...outToSee('jupiter')];
   const aside = turned ? [...outToSee('sirius'), ...outToSee('saturn'), 'spain' as const] : [];
   return [
     'glow',
@@ -103,7 +104,7 @@ function skyLabels(
 
 function groundLabels(shown: ShownPicture, ground: GroundReading): Parts {
   if (shown.state.view === 'horizon') return skyLabels(ground, shown);
-  return ground.look.dark || ground.glasses ? [] : ['crescents'];
+  return ground.look.covered > CRESCENTS_GONE || ground.glasses ? [] : ['crescents'];
 }
 
 function sunLabels({ state, small, light }: ShownPicture): Parts {
@@ -113,9 +114,9 @@ function sunLabels({ state, small, light }: ShownPicture): Parts {
   const atTheRim: Parts = light ? [light] : [];
   if (view === 'edge') return small ? atTheRim : [...atTheRim, 'pinkRim'];
   const diamond = light === 'diamond' ? atTheRim : [];
-  return small
-    ? [...diamond, 'corona', 'prominence']
-    : [...diamond, 'corona', 'streamer', 'prominence', 'pinkRim'];
+  if (small) return [...diamond, 'corona', 'prominence'];
+  const besideTheGlare: Parts = light ? diamond : ['pinkRim'];
+  return ['corona', 'streamer', 'prominence', ...besideTheGlare];
 }
 
 export function labelsOf(shown: ShownPicture): Parts {

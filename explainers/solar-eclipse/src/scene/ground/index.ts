@@ -52,6 +52,7 @@ const FAR_LABELS = {
 const EYE = new Vector3(0, STANDPOINT.eyeM, 0);
 const UP = new Vector3(0, 1, 0);
 const LEAST_APART = 1e-3;
+const SUN_LABEL_AT = { small: 1.9, full: 1.25 } as const;
 
 function towards(azimuthDeg: number, altitudeDeg: number, away = FAR_LABEL_M): Vector3 {
   return azel(azimuthDeg, altitudeDeg).multiplyScalar(away).add(EYE);
@@ -108,11 +109,14 @@ function* buildOutside(context: GroundContext, strait: StraitGrid): Steps<Mesh[]
   return [land, shore, tower, terrace, floor, ...boats];
 }
 
-function litEdge({ azimuthDeg, altitudeDeg, offset, separation }: LocalLook): Vector3 {
+function besideTheSun(
+  { azimuthDeg, altitudeDeg, offset, separation }: LocalLook,
+  away: number,
+): Vector3 {
   const sun = azel(azimuthDeg, altitudeDeg);
   const right = new Vector3().crossVectors(sun, UP).normalize();
   const up = new Vector3().crossVectors(right, sun);
-  const reach = -DRAWN_SUN / Math.max(separation, LEAST_APART);
+  const reach = (-away * DRAWN_SUN) / Math.max(separation, LEAST_APART);
   return sun.addScaledVector(right, offset[0] * reach).addScaledVector(up, offset[1] * reach);
 }
 
@@ -164,6 +168,7 @@ export function* composeGround(
   yield;
 
   const ambient = !stillness && !software;
+  const sunLabelAt = small ? SUN_LABEL_AT.small : SUN_LABEL_AT.full;
   let worn = first.glasses ? 1 : 0;
   let wanted = worn;
   let seconds = 0;
@@ -177,7 +182,9 @@ export function* composeGround(
     light(uniforms, reading, view);
     maps.spoil();
     lights.setBodies(bodies);
-    anchors.get('groundSun')?.position.copy(litEdge(look).multiplyScalar(DOME_M).add(EYE));
+    anchors
+      .get('groundSun')
+      ?.position.copy(besideTheSun(look, sunLabelAt).multiplyScalar(DOME_M).add(EYE));
     bodies.forEach(({ id, azimuthDeg, altitudeDeg }) => {
       const part = SKY_PARTS.find((each) => each === id);
       if (part) anchors.get(part)?.position.copy(towards(azimuthDeg, altitudeDeg, DOME_M));

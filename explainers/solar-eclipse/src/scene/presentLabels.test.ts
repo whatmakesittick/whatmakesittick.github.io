@@ -82,7 +82,7 @@ describe('the names in a picture', () => {
     expect(names(GROUND, 50)).toEqual(expect.arrayContaining(['glow', 'venus', 'jupiter']));
     expect(names(GROUND, 50)).not.toContain('sirius');
     expect(names(GROUND, 50, { turned: true })).toContain('sirius');
-    expect(onPhone(GROUND, 50)).toEqual(['glow', 'venus']);
+    expect(onPhone(GROUND, 50)).toEqual(['glow', 'jupiter']);
   });
 
   it('name nothing where there is nothing to see', () => {
@@ -93,10 +93,11 @@ describe('the names in a picture', () => {
     expect(names({ ...TELESCOPE, view: GLASSES }, 50)).toEqual([]);
   });
 
-  it('name the last light at the rim, and the diamond first', () => {
+  it('name the last light at the rim, and the pink rim beside no diamond', () => {
     expect(names(TELESCOPE, 37, { light: 'bead' })).toEqual(['bead', 'pinkRim']);
     expect(onPhone(TELESCOPE, 37)).toEqual([]);
-    expect(names(TELESCOPE, 39.5, { light: 'diamond' })[0]).toBe('diamond');
+    expect(names(TELESCOPE, 39.5, { light: 'diamond' })).toContain('diamond');
+    expect(names(TELESCOPE, 39.5, { light: 'diamond' })).not.toContain('pinkRim');
     expect(names(TELESCOPE, 50)).toEqual(['corona', 'streamer', 'prominence', 'pinkRim']);
   });
 });
