@@ -1,5 +1,5 @@
 import { PerspectiveCamera, Scene, ShaderMaterial, Vector3 } from 'three';
-import type { BufferGeometry, Mesh, Object3D, Points } from 'three';
+import type { BufferGeometry, Mesh, Object3D, Points, Vector2 } from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { earthData } from '@core/earth/earth.data';
 import { applyLens, lensSlope } from '@core/scene/lens';
@@ -12,9 +12,11 @@ import { MONTH_IDS, PART_IDS } from '../../ids';
 import type { Inputs, PartId, SpaceReading, SpaceView } from '../../ids';
 import { MOON_RADIUS, OPENING, SHRINK_S, assemblyStateOf } from '../../model';
 import { FIELD_DEG, areaOf, poseOf } from '../framing';
-import { DESKTOP, LAPTOP, PHONE_PAGE } from '../stages.testkit';
+import { DESKTOP, EVERY_STAGE, LAPTOP, PHONE_PAGE } from '../stages.testkit';
 import type { SpaceMaps, SpaceWorld, WorldResources } from '../worlds';
 import { composeSpace } from '.';
+import { earthsBetween } from './parts/row';
+import { ARRIVING } from './shaders/row';
 
 const FRAME_S = 0.05;
 const LABEL_ROOM_PX = { top: 44, side: 20 } as const;
@@ -85,8 +87,8 @@ function shown(world: SpaceWorld, part: PartId): boolean {
   return isShown(world.labelAnchors().get(part) as Object3D);
 }
 
-function onStage(point: Vector3, inputs: Inputs, size: ViewportSize) {
-  const { position, target, zoom, near, far } = poseOf(assemblyStateOf(inputs, 50), areaOf(size));
+function cameraOf(inputs: Inputs, unit: number, size: ViewportSize): PerspectiveCamera {
+  const { position, target, zoom, near, far } = poseOf(assemblyStateOf(inputs, unit), areaOf(size));
   const camera = new PerspectiveCamera();
   applyLens(camera, size, lensSlope(FIELD_DEG));
   Object.assign(camera, { zoom, near, far });
@@ -94,8 +96,35 @@ function onStage(point: Vector3, inputs: Inputs, size: ViewportSize) {
   camera.position.copy(position);
   camera.lookAt(target);
   camera.updateMatrixWorld();
-  const { x, y } = point.project(camera);
-  return { x: ((x + 1) / 2) * size.width, y: ((1 - y) / 2) * size.height };
+  return camera;
+}
+
+function face({ root }: SpaceWorld, camera: PerspectiveCamera, height: number): void {
+  const { onBeforeRender, geometry, material } = root.getObjectByName('stars') as Points;
+  const getSize = (size: Vector2) => size.set(0, height);
+  const renderer = { getPixelRatio: () => 1, getSize } as never;
+  root.updateMatrixWorld(true);
+  onBeforeRender(renderer, new Scene(), camera, geometry, material as never, null as never);
+}
+
+function expectRoomForLabel(point: Vector3, camera: PerspectiveCamera, size: ViewportSize): void {
+  const { width, height, safe } = size;
+  const at = point.project(camera);
+  const [x, y] = [((at.x + 1) / 2) * width, ((1 - at.y) / 2) * height];
+  expect(x).toBeGreaterThan(safe.left + LABEL_ROOM_PX.side);
+  expect(x).toBeLessThan(width - safe.right - LABEL_ROOM_PX.side);
+  expect(y).toBeGreaterThan(safe.top + LABEL_ROOM_PX.top);
+  expect(y).toBeLessThan(height - safe.bottom - LABEL_ROOM_PX.side);
+}
+
+function rowOf({ root }: SpaceWorld) {
+  const { visible, geometry, material } = root.getObjectByName('row') as Mesh<
+    BufferGeometry,
+    ShaderMaterial
+  >;
+  const earths = geometry.drawRange.count / 6;
+  const counted = Math.max(0, material.uniforms.uCounted.value - ARRIVING + 1);
+  return { visible, earths, counted };
 }
 
 function cloudDrift({ root }: SpaceWorld): number {
@@ -140,10 +169,46 @@ describe('the space world', () => {
     'draws nothing more once a paused picture has settled',
     (inputs) => {
       const { world } = open({ stillness: false, software: false }, inputs);
-      world.update(1, 5);
+      world.update(2, 5);
       expect(world.update(FRAME_S, 5)).toBe(false);
     },
   );
+
+  it('lays Earths side by side up to the Moon once it is at its true distance', () => {
+    const { world, show } = open({ stillness: false });
+    expect(rowOf(world).visible).toBe(false);
+    show({ ...OPENING, distance: 'true' }, 26);
+    world.update(SHRINK_S * 0.9, 5);
+    expect(rowOf(world).visible).toBe(false);
+    world.update(SHRINK_S * 0.2, 5);
+    expect(rowOf(world).visible).toBe(true);
+    const counts = Array.from({ length: 4 }, () => {
+      world.update(0.4, 5);
+      return rowOf(world).counted;
+    });
+    expect(counts).toEqual(counts.toSorted((a, b) => a - b));
+    expect(rowOf(world)).toMatchObject({ earths: 27, counted: 27 });
+    expect(world.update(FRAME_S, 5)).toBe(false);
+    show(OPENING, 26);
+    world.update(1, 5);
+    expect(rowOf(world).visible).toBe(false);
+  });
+
+  it('simply has the row of Earths for a reader who wants no motion', () => {
+    const { world, show } = open();
+    show({ ...OPENING, distance: 'true' }, 26);
+    expect(rowOf(world)).toEqual({ visible: true, earths: 27, counted: 27 });
+    show(OPENING, 26);
+    expect(rowOf(world).visible).toBe(false);
+  });
+
+  it('counts the Earths that fit between the two surfaces', () => {
+    const { moon } = read({ ...OPENING, distance: 'true' }, 50)[0];
+    const between = moon.distance - 1 - MOON_RADIUS;
+    expect(between / 2).toBeCloseTo(27.4, 1);
+    expect(earthsBetween(moon.distance)).toBe(27);
+    expect(moon.distance / 2).toBeCloseTo(28, 1);
+  });
 
   it('lets the wind carry the clouds with the clock', () => {
     const { world, show } = open();
@@ -167,11 +232,20 @@ describe('the space world', () => {
       const inputs = { ...MONTHS, event };
       show(inputs, 50);
       expect(shown(world, part)).toBe(true);
-      const { x, y } = onStage(placeOf(world, part), inputs, size);
-      expect(x).toBeGreaterThan(size.safe.left + LABEL_ROOM_PX.side);
-      expect(x).toBeLessThan(size.width - size.safe.right - LABEL_ROOM_PX.side);
-      expect(y).toBeGreaterThan(size.safe.top + LABEL_ROOM_PX.top);
-      expect(y).toBeLessThan(size.height - size.safe.bottom - LABEL_ROOM_PX.side);
+      expectRoomForLabel(placeOf(world, part), cameraOf(inputs, 50, size), size);
+    });
+  });
+
+  it.each(EVERY_STAGE)('leaves room for the labels at the true distance on %s', (_name, size) => {
+    const inputs: Inputs = { ...OPENING, distance: 'true' };
+    const { world, show } = open({}, inputs);
+    [0, 26, 50, 100].forEach((unit) => {
+      show(inputs, unit);
+      const camera = cameraOf(inputs, unit, size);
+      face(world, camera, size.height);
+      (['earth', 'moon', 'umbra'] as const).forEach((part) =>
+        expectRoomForLabel(placeOf(world, part), camera, size),
+      );
     });
   });
 
@@ -261,23 +335,14 @@ describe('the space world', () => {
     const { world } = open();
     const pose = poseOf(assemblyStateOf(OPENING, 26), {
       slopes: { horizontal: 0.4, vertical: 0.3 },
+      pixel: 0.002,
       small: true,
     });
     const camera = new PerspectiveCamera();
     camera.position.copy(pose.position);
     camera.lookAt(pose.target);
     camera.updateMatrixWorld();
-    world.root.updateMatrixWorld(true);
-    const stars = world.root.getObjectByName('stars') as Points;
-    const renderer = { getPixelRatio: () => 1 };
-    stars.onBeforeRender(
-      renderer as never,
-      new Scene(),
-      camera,
-      stars.geometry,
-      stars.material as never,
-      null as never,
-    );
+    face(world, camera, 900);
     const moon = (world.root.getObjectByName('moon') as Mesh).position;
     const [earthLabel, moonLabel] = [placeOf(world, 'earth'), placeOf(world, 'moon')];
     expect(earthLabel.length()).toBeCloseTo(1);

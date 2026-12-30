@@ -19,7 +19,7 @@ export const LAYERS = {
   pins: 9,
 } as const;
 
-export const EASE_S = { month: 0.35, mark: 0.25, track: 0.3, dress: 0.5 } as const;
+export const EASE_S = { month: 0.35, mark: 0.25, track: 0.3, dress: 0.5, count: 1.5 } as const;
 
 export const PAST_THE_EARTH = -6;
 export const WIND = 0.006;

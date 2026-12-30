@@ -18,6 +18,7 @@ import { buildLimbs } from './parts/limbs';
 import { buildMonths } from './parts/months';
 import { buildMoon } from './parts/moon';
 import { buildMarkers } from './parts/pins';
+import { buildRow } from './parts/row';
 import { DUST, buildAir, buildCones, buildStars, dustBetween } from './parts/sky';
 import { buildTracks } from './parts/tracks';
 import { uploader } from './parts/upload';
@@ -92,6 +93,7 @@ export function* composeSpace(
   const months = buildMonths(context, root, moon.colour, cones.shade);
   const markers = buildMarkers(context, stage, globe);
   const limbs = buildLimbs(context, stage);
+  const row = buildRow(context, root);
   const spotMark = new Group();
   stage.add(spotMark);
   context.anchors.set('spot', spotMark);
@@ -128,6 +130,7 @@ export function* composeSpace(
     turnMoon(moon.mesh, moonOnStage(reading, 1), reading.axes);
     const dust = reading.months ? DUST.months : dustBetween(apart);
     cones.draw(drawn, new Vector3(middle.x, middle.y, away), drawn.ground, dust);
+    row.place(moon.mesh.position, apart === 1 && reading.distance === 'true');
     limbs.place({
       moon: moon.mesh.position,
       ground: drawn.end,
@@ -184,7 +187,7 @@ export function* composeSpace(
       if (moves) draw();
       const dresses = dressed.advance(deltaSeconds);
       if (dresses) show();
-      const marks = [tracks.update(deltaSeconds), markers.update(deltaSeconds)].some(Boolean);
+      const marks = [tracks, markers, row].map((part) => part.update(deltaSeconds)).some(Boolean);
       return moves || dresses || marks;
     },
     labelAnchors: () => context.anchors,

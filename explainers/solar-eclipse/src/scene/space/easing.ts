@@ -24,6 +24,10 @@ export class Ease {
     this.value = this.goal;
   }
 
+  restart(): void {
+    this.value = this.goal = 0;
+  }
+
   advance(deltaSeconds: number): boolean {
     if (this.settled) return false;
     const gap = this.goal - this.value;
