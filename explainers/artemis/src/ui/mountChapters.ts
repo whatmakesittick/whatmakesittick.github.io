@@ -5,6 +5,7 @@ import { requireElement } from '@core/ui/dom';
 import { mountLiveReadouts } from '@core/ui/liveReadouts';
 import { mountRangeWidget } from '@core/ui/rangeWidget';
 import { chapterElement } from '@core/ui/sections';
+import { ENGINE_IDS } from '../ids';
 import type { EngineId } from '../ids';
 import {
   BURN_RANGE,
@@ -15,6 +16,7 @@ import {
   MINUTE,
   MOMENTS,
   PASS_RANGE,
+  REAL_PASS,
   brakeAt,
   entryAt,
   massAt,
@@ -50,6 +52,17 @@ import { mountStack } from './stackDrawing';
 
 const STACK_HOST = '[data-stack]';
 const NO_ENGINE = 'none';
+
+const EVERY_ENGINE = [null, ...ENGINE_IDS].map((engine) => ({ engine }));
+const WIDEST_PASSES = [PASS_RANGE.min, REAL_PASS, PASS_RANGE.max].map((pass) => ({ pass }));
+
+function rehearsing(
+  store: ArtemisStore,
+  choices: readonly Partial<ArtemisStoreState>[],
+): ArtemisStore {
+  const rehearse = () => choices.map((choice) => ({ ...store.getState(), ...choice }));
+  return { ...store, rehearse };
+}
 
 function filledMass(minutes: number): ReturnType<typeof massAt> {
   return massAt(MOMENTS.filling + minutes * MINUTE, FLIGHT);
@@ -93,7 +106,7 @@ function shownEngine({ engine }: ArtemisStoreState): EngineId | typeof NO_ENGINE
 }
 
 function mountCore(root: Document, store: ArtemisStore): Disposer {
-  return mountLiveReadouts(chapterElement(root, 'core'), store, {
+  return mountLiveReadouts(chapterElement(root, 'core'), rehearsing(store, EVERY_ENGINE), {
     engineFlights: (state) => t(`units.engineFlights.${shownEngine(state)}`),
     engineStory: (state) => t(`units.engineStory.${shownEngine(state)}`),
   });
@@ -112,7 +125,7 @@ function mountKeep(root: Document, store: ArtemisStore): Disposer {
 }
 
 function mountMoon(root: Document, store: ArtemisStore): Disposer {
-  return mountRangeWidget(chapterElement(root, 'moon'), store, {
+  return mountRangeWidget(chapterElement(root, 'moon'), rehearsing(store, WIDEST_PASSES), {
     control: 'pass',
     range: PASS_RANGE,
     select: ({ pass }) => [pass] as const,

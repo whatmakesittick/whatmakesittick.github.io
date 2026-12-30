@@ -31,6 +31,10 @@
   --tone: var(--artemis-path);
 }
 
+.chapter dl > :has([data-readout='engineStory'], [data-readout='passOutcome']) {
+  grid-column: 1 / -1;
+}
+
 .speed-field .field-value-note {
   display: none;
 }
