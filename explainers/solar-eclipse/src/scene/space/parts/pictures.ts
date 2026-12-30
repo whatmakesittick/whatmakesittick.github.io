@@ -18,8 +18,9 @@ import { ANISOTROPY } from '../constants';
 type Rings = readonly (readonly LonLat[])[];
 
 const PICTURE = { width: 1536, height: 768 } as const;
-const CITY_MAP = { width: 2048, height: 1024, small: 0.8, large: 2.6, batch: 250 } as const;
+const CITY_MAP = { width: 2048, height: 1024, small: 0.8, large: 2.6, batch: 120 } as const;
 const SUBURBS = { seed: 512, fewest: 5, most: 26, reach: 15 } as const;
+const LAMP = 8;
 const SEA = '#0a0a33';
 
 export function pictureOf(
@@ -94,6 +95,17 @@ export function* paintedMaps(rings: Rings, box: MapWindow, software: boolean): S
   return { whole, track };
 }
 
+function lampPicture(): HTMLCanvasElement {
+  const { canvas, context } = canvasOf(2 * LAMP, 2 * LAMP);
+  if (!context) return canvas;
+  const glow = context.createRadialGradient(LAMP, LAMP, 0, LAMP, LAMP, LAMP);
+  glow.addColorStop(0, 'rgba(255,255,255,1)');
+  glow.addColorStop(1, 'rgba(255,255,255,0)');
+  context.fillStyle = glow;
+  context.fillRect(0, 0, 2 * LAMP, 2 * LAMP);
+  return canvas;
+}
+
 export function* cityMap(data: string, software: boolean): Steps<Texture> {
   const { width, height, small, large, batch } = CITY_MAP;
   const { canvas, context } = canvasOf(width, height);
@@ -101,20 +113,19 @@ export function* cityMap(data: string, software: boolean): Steps<Texture> {
     context.fillStyle = 'black';
     context.fillRect(0, 0, width, height);
     context.globalCompositeOperation = 'lighter';
+    context.fillStyle = 'white';
+    const lamp = lampPicture();
     const random = seededRandom(SUBURBS.seed);
     for (const [index, { at, size }] of readCities(data).entries()) {
       const [x, y] = [((at[0] + 180) / 360) * width, ((90 - at[1]) / 180) * height];
       const radius = small + size * large;
-      const glow = context.createRadialGradient(x, y, 0, x, y, radius);
-      glow.addColorStop(0, `rgba(255,255,255,${0.35 + 0.65 * size})`);
-      glow.addColorStop(1, 'rgba(255,255,255,0)');
-      context.fillStyle = glow;
-      context.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
+      context.globalAlpha = 0.35 + 0.65 * size;
+      context.drawImage(lamp, x - radius, y - radius, 2 * radius, 2 * radius);
       const suburbs = SUBURBS.fewest + size * SUBURBS.most;
       for (let suburb = 0; suburb < suburbs; suburb += 1) {
         const [turn, away] = [random() * FULL_TURN, SUBURBS.reach * random() ** 1.6];
         const wide = away / Math.cos(toRadians(at[1]));
-        context.fillStyle = `rgba(255,255,255,${0.12 + 0.4 * random() * size})`;
+        context.globalAlpha = 0.12 + 0.4 * random() * size;
         context.fillRect(x + Math.cos(turn) * wide, y + Math.sin(turn) * away, 1, 1);
       }
       if (index % batch === 0) yield;

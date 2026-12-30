@@ -21,10 +21,10 @@ import { buildMarkers } from './parts/pins';
 import { buildAir, buildCones, buildStars } from './parts/sky';
 import { buildTracks } from './parts/tracks';
 import { uploader } from './parts/upload';
-import { weatherMap } from './parts/weather';
 
 const SUN_AWAY = 20;
 const SUNLIGHT = 3;
+const BOLD_IN_MONTHS = 3;
 
 interface Glide extends Omit<Shadow, 'd' | 'mu'> {
   readonly distance: number;
@@ -81,8 +81,7 @@ export function* composeSpace(
   const root = namedGroup('space');
   const stage = namedGroup('stage', root);
   const globe = namedGroup('globe', stage);
-  const weather = yield* weatherMap(context);
-  const earth = yield* buildEarth(context, globe, coasts, weather);
+  const earth = yield* buildEarth(context, globe, coasts);
   yield;
   const moon = yield* buildMoon(context, stage);
   yield;
@@ -156,6 +155,7 @@ export function* composeSpace(
     shareTrue.aim(next.distance === 'true' ? 1 : 0);
     if (isFirst) shareTrue.finish();
     earth.turn(next.axes);
+    earth.bold.value = next.months ? BOLD_IN_MONTHS : 1;
     spotMark.visible = next.spot !== null;
     if (next.spot) spotMark.position.copy(vectorOf(next.spot.at));
     months.choose(next.months?.chosen ?? null);

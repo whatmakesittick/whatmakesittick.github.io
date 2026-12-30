@@ -223,8 +223,9 @@ describe('the space world', () => {
 
   it('puts the maps on and keeps them', () => {
     const { world } = open({ stillness: false });
-    runNow(world.dress(MAPS));
     const { uniforms } = (world.root.getObjectByName('earth') as Mesh).material as ShaderMaterial;
+    const drawnClouds = uniforms.uWeather.value;
+    runNow(world.dress(MAPS));
     expect(uniforms.uWhole.value.image).toBe(MAPS.earth.whole);
     expect(uniforms.uDressed.value).toBe(0);
     expect(world.update(0.25, 5)).toBe(true);
@@ -232,14 +233,16 @@ describe('the space world', () => {
     world.update(1, 5);
     expect(uniforms.uDressed.value).toBe(1);
     expect(uniforms.uWholeWas.value).toBe(uniforms.uWhole.value);
+    expect(uniforms.uWeather.value).not.toBe(drawnClouds);
+    expect(uniforms.uWeatherWas.value).toBe(uniforms.uWeather.value);
   });
 
   it('paints the weather once and hands every map over before the first frame', () => {
     const { world, renderer } = open({ software: false });
-    const [strips, painted, real] = [8, 4, 5];
+    const [strips, painted, real, realStrips] = [4, 4, 6, 16];
     expect(renderer.render).toHaveBeenCalledTimes(strips + painted);
     runNow(world.dress(MAPS));
-    expect(renderer.render).toHaveBeenCalledTimes(strips + painted + real);
+    expect(renderer.render).toHaveBeenCalledTimes(strips + painted + real + realStrips);
     expect(renderer.setRenderTarget).toHaveBeenLastCalledWith(null);
   });
 

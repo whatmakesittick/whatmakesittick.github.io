@@ -13,9 +13,10 @@ vec3 airGlow(float amount, float up, float ahead) {
   vec3 blue = vec3(.02, .06, .17) * smoothstep(-.3, .05, up);
   return (1. - exp(-LIMB * amount)) * ((.8 + .3 * ahead * ahead) * sunny + dusk + blue);
 }
+float rimAt(float left) { return (1. - exp(-left * 70.)) * exp(-left * 13.); }
 vec3 eclipsed(float left) {
   vec3 warm = mix(vec3(1.), vec3(1.12, .8, .54), smoothstep(.5, .0, left));
-  float seen = pow(left, mix(.86, 1.6, smoothstep(0., .45, left)));
-  return seen * warm + vec3(.12, .052, .017) * (1. - exp(-left * 400.)) * exp(-left * 9.);
+  float seen = pow(left, mix(1.15, 1.95, smoothstep(.05, .6, left)));
+  return seen * warm + vec3(.13, .056, .018) * rimAt(left);
 }
 `;

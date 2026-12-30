@@ -22,10 +22,12 @@ uniform sampler2D uTrack;
 uniform sampler2D uWholeWas;
 uniform sampler2D uTrackWas;
 uniform sampler2D uWeather;
+uniform sampler2D uWeatherWas;
 uniform sampler2D uCities;
 uniform vec4 uTrackBox;
 uniform float uDressed;
 uniform float uDrift;
+uniform float uBold;
 uniform vec3 uSun;
 varying vec3 vPlace;
 varying vec3 vOut;
@@ -36,6 +38,7 @@ ${DEVELOP}
 ${SUNLIGHT}
 const vec3 DEEP = vec3(.0045, .021, .058);
 const vec3 SHELF = vec3(.018, .085, .115);
+const vec3 ICE = vec3(.56, .64, .7);
 const vec3 LAMP = ${toneOf(SPACE.cityLight)};
 const vec3 CLOUD = ${toneOf(LAND.cloud)};
 
@@ -53,13 +56,18 @@ vec3 pictureAt(sampler2D whole, sampler2D track, vec2 at, vec2 across, vec2 down
   return mix(wide, textureGrad(track, spot, across * scale, down * scale).rgb, near);
 }
 
+vec4 skyAt(vec2 at, vec2 across, vec2 down) {
+  vec4 sky = textureGrad(uWeather, at, across, down);
+  return uDressed < 1. ? mix(textureGrad(uWeatherWas, at, across, down), sky, uDressed) : sky;
+}
+
 void main() {
   vec3 n = normalize(vOut);
   vec3 g = normalize(vGround);
   vec3 toEye = normalize(cameraPosition - vPlace);
   float up = n.z;
   float facing = max(dot(n, toEye), 0.);
-  float left = leftAt(vPlace);
+  float left = pow(leftAt(vPlace), uBold);
 
   vec2 at = mapAt(g);
   vec2 across = wrapped(dFdx(at));
@@ -75,7 +83,7 @@ void main() {
   float bright = dot(picture, vec3(.3, .55, .15));
   vec3 land = mix(vec3(bright), picture, .88) * vec3(1.02, .88, .7) / (1. + .95 * bright);
   vec2 drift = vec2(uDrift, 0.);
-  vec4 sky = textureGrad(uWeather, at + drift, across, down);
+  vec4 sky = skyAt(at + drift, across, down);
   float close = textureGrad(uWeather, tiled(at + drift, 7.), across * 7., down * 7.).b - .5;
 #ifdef PLAIN
   float tiny = 0.;
@@ -94,24 +102,27 @@ void main() {
   float mirror = .02 + .98 * pow(1. - facing, 5.);
   sea = sea * (sun * max(up, 0.) + fill) + sun * glint * smoothstep(0., .2, up) + fill * mirror * .25;
   vec3 ground = mix(land * (sun * max(up, 0.) + fill), sea, water);
+  float ice = sky.g * water * (.82 + tiny * .5 + close * .5);
+  ground = mix(ground, ICE * (sun * max(up, 0.) + fill), clamp(ice, 0., 1.));
 
   vec2 beyond = wrapped(mapAt(normalize(g + normalize(uSun - g * up + 1e-4) * .0055)) - at);
-  float ahead = textureGrad(uWeather, at + drift + beyond, across, down).r;
-  float grain = close * .42 + tiny * .17;
-  float thick = sky.r + grain;
-  float body = max(thick - .4, 0.);
-  float cover = 1. - exp(-body * body * 26. - body * 1.2);
-  float veil = 1. - exp(-max(sky.g + close * .3 + tiny * .1, 0.) * .85);
-  float all = 1. - (1. - cover) * (1. - veil);
-  float relief = clamp((sky.r - ahead) * 2.6 + grain * .5, -.45, .5);
-  ground *= 1. - .55 * smoothstep(.4, .75, ahead) * smoothstep(0., .25, up);
-  vec3 white = CLOUD * (sun * (.16 + .95 * max(up, 0.)) * (.74 + .24 * min(body * 3., 1.) + relief * (1.15 - .6 * up)) + fill * 1.5);
+  float ahead = skyAt(at + drift + beyond, across * 2., down * 2.).r;
+  float body = sky.r;
+  float grain = close * .75 + tiny * .3;
+  float thick = body + grain * (.08 * smoothstep(.0, .12, body) + 1.9 * body * (1. - body));
+  float all = smoothstep(.04, .86, thick) * .97;
+  float low = clamp(sky.a * 1.15 + grain * .9 * sky.a, 0., 1.) * water * (1. - .6 * shelf) * .5;
+  all = 1. - (1. - all) * (1. - low);
+  float relief = clamp((body - ahead) * 1.5 + grain * .6, -.45, .5);
+  ground *= 1. - .6 * smoothstep(.15, .75, ahead) * smoothstep(0., .25, up);
+  vec3 white = CLOUD * (sun * (.16 + .95 * max(up, 0.)) * (.8 + .18 * body + relief * (1.1 - .6 * up)) + fill * 1.5);
   vec3 light = mix(ground, white, all);
 
   float amount = .03 / (facing + .045);
   float rim = 1. - facing;
   light = light * exp(-LIMB * amount * .2) + airGlow(amount, up, 0.) * mix(.3, .95, rim * rim * rim * rim * rim);
   light *= eclipsed(left);
+  light += vec3(.034, .0165, .0085) * rimAt(left) * smoothstep(0., .3, up);
 
   float dark = smoothstep(.04, -.12, up);
   float lamps = dark + .025 * smoothstep(.003, .0, left);

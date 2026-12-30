@@ -1,52 +1,11 @@
-import { fixedNormal } from '../../../model';
-import { f, vec3 } from './glsl';
-
-type Storm = readonly [latitude: number, longitude: number, size: number];
-
-const STORMS: readonly Storm[] = [
-  [57, -27, 0.2],
-  [63, 18, 0.13],
-  [52, -152, 0.2],
-  [46, 158, 0.16],
-  [-50, -12, 0.23],
-  [-55, 52, 0.24],
-  [-48, 104, 0.2],
-  [-56, 165, 0.24],
-  [-52, -78, 0.22],
-  [-44, -128, 0.2],
-  [19, -61, 0.07],
-  [21, 132, 0.08],
-];
-
-const CLEAR: readonly (readonly [latitude: number, longitude: number, degrees: number])[] = [
-  [27, -2, 15],
-  [27, 18, 15],
-  [24, 34, 13],
-  [22, 47, 14],
-  [38, -3, 9],
-  [36, 14, 12],
-  [35, 32, 11],
-  [32, 55, 12],
-  [-22, 20, 9],
-  [-24, 133, 12],
-];
-
-const storms = STORMS.map(
-  ([latitude, longitude, size]) =>
-    `storm(p, bands, ${vec3(fixedNormal({ latitude, longitude }))}, ${f(size)}, ${f(latitude < 0 ? -1 : 1)});`,
-).join('\n  ');
-
-const clear = CLEAR.map(
-  ([latitude, longitude, degrees]) =>
-    `clear = max(clear, smoothstep(${f(Math.cos((degrees * 1.45 * Math.PI) / 180))}, ${f(Math.cos((degrees * 0.55 * Math.PI) / 180))}, dot(g, ${vec3(fixedNormal({ latitude, longitude }))})));`,
-).join('\n  ');
-
 export const WEATHER_VERTEX = /* glsl */ `
 void main() { gl_Position = vec4(position.xy, 0., 1.); }
 `;
 
 export const WEATHER_FRAGMENT = /* glsl */ `
+uniform sampler2D uClouds;
 uniform vec2 uSize;
+uniform float uRough;
 vec3 cornerAt(vec3 p) {
   p = fract(p * vec3(.1031, .1030, .0973));
   p += dot(p, p.yxz + 33.33);
@@ -74,53 +33,32 @@ float cloudy(vec3 p, int octaves, float gain) {
   }
   return all;
 }
-void storm(inout vec3 p, inout float bands, vec3 centre, float size, float sense) {
-  vec3 away = p - centre;
-  float r = length(away) / size;
-  if (r > 3.) return;
-  vec3 east = normalize(cross(vec3(0., 1., 0.), centre));
-  float angle = atan(dot(away, cross(centre, east)), dot(away, east)) * sense;
-  float arm = cos(angle - 2.7 * log(r + .06) + 1.);
-  bands += smoothstep(-.1, .9, arm) * smoothstep(1.9, .7, r) * smoothstep(.02, .3, r) * .62;
-  bands -= smoothstep(.2, 1., -arm) * smoothstep(1.7, .6, r) * .32;
-  float turn = sense * 2.1 * exp(-r * r * .9) / (r + .4);
-  p = p * cos(turn) + cross(centre, p) * sin(turn) + centre * dot(centre, p) * (1. - cos(turn));
-}
 void main() {
   vec2 at = gl_FragCoord.xy / uSize;
   float latitude = (.5 - at.y) * 3.14159265;
   float longitude = (at.x - .5) * 6.2831853;
   vec3 g = vec3(cos(latitude) * cos(longitude), sin(latitude), -cos(latitude) * sin(longitude));
-  vec3 p = g;
-  float bands = 0.;
-  ${storms}
-  float streak = 0.;
-  for (int i = 0; i < 7; i++) {
-    vec3 q = p * 2.3 + 1.7;
-    vec2 e = vec2(.08, 0.);
-    float here = noiseAt(q) + .4 * noiseAt(q * 2.6);
-    vec3 slope = vec3(noiseAt(q + e.xyy) + .4 * noiseAt((q + e.xyy) * 2.6), noiseAt(q + e.yxy) + .4 * noiseAt((q + e.yxy) * 2.6), noiseAt(q + e.yyx) + .4 * noiseAt((q + e.yyx) * 2.6)) - here;
-    p += cross(g, slope) * .16;
-    streak += noiseAt(p * 33.);
-  }
-  float clear = 0.;
-  ${clear}
-  float north = sin(latitude);
-  float rain = exp(-pow((north - .14 - .3 * cloudy(g * 1.9 + 31., 2, .5)) / .1, 2.));
-  float dry = exp(-pow((north - .46) / .13, 2.)) + exp(-pow((north + .36) / .15, 2.));
-  float poles = smoothstep(.62, .85, abs(north));
-  float wide = cloudy(p * 2.1 + 5., 3, .5);
-  float middle = cloudy(p * vec3(6., 8., 6.), 5, .62);
-  float fold = 1. - 2. * abs(cloudy(p * vec3(3.4, 4.6, 3.4) + 11., 4, .55));
-  float puffs = cloudy(g * 23. + p * 9., 4, .68);
-  float cells = 1. - 2.6 * abs(cloudy(g * 47. + middle * .6, 3, .6));
-  float thick = .33 + wide * .8 + middle * .62 + bands * .9 + .12 * poles - .2 * dry;
-  thick += .26 * (fold - .72) + rain * (.03 + .75 * puffs + .3 * wide);
-  thick += .34 * puffs + .13 * (cells - .45);
-  thick -= clear * .55;
-  float thread = 1. - 3.4 * abs(cloudy(p * vec3(4., 8., 4.) + 21., 5, .62));
-  float high = .5 * thread + streak * .3 + .5 * wide + .35 * puffs - .17 - .16 * clear;
-  float fine = .5 + .55 * cloudy(g * 34. + p * 8., 5, .66);
-  gl_FragColor = vec4(clamp(vec3(thick, high, fine), 0., 1.), 1.);
+  float wide = cloudy(g * 3.1 + 5., 3, .55);
+  float middle = cloudy(g * vec3(9., 13., 9.) + wide * 1.6, 5, .6);
+  float fine = cloudy(g * 34. + middle * 2., 5, .66);
+
+  float seen = texture2D(uClouds, at + vec2(wide, middle) * .012 * uRough).r;
+  float drawn = smoothstep(.16, .8, seen + (middle * .9 + fine * .35) * smoothstep(.02, .3, seen));
+  float cover = mix(seen, drawn, uRough);
+
+  float degrees_ = latitude * 57.29578;
+  float beyond = smoothstep(55., 64., degrees_ + middle * 9.) + smoothstep(-52., -59., degrees_ + middle * 9.);
+  float thread = cloudy(g * vec3(5., 9., 5.) + wide * 1.5 + 21., 5, .6);
+  float quiet = smoothstep(-.12, .75, wide * .7 + thread * .9 + fine * .22) * .62;
+  cover = max(cover, quiet * beyond);
+
+  float north = degrees_ - 79.5 - 3.2 * cos(longitude - .7);
+  float south = -degrees_ - 62.5 - 2. * cos(longitude + 2.);
+  float ice = smoothstep(-1., 1.6, max(north, south) + wide * 5. + middle * 4.);
+  float field = smoothstep(-.12, .5, wide * .8 + middle * .5) * smoothstep(63., 45., abs(degrees_));
+  float cells = smoothstep(-.02, .5, fine * .8 + cloudy(g * 71. + middle * 3., 3, .6) * .7);
+  vec2 dry = (vec2(longitude * 57.29578, degrees_) - vec2(22., 30.)) / vec2(42., 17.);
+  float low = field * cells * smoothstep(.75, 1.3, dot(dry, dry));
+  gl_FragColor = vec4(cover, ice * (.8 + .35 * middle), .5 + .55 * fine, low);
 }
 `;
