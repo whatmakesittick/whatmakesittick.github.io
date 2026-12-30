@@ -1,6 +1,6 @@
 import type { ViewportSize } from '@core/scene/lens';
 import type { LabelPolicy } from '@core/scene/presetBinder';
-import type { AssemblyState, CameraView, MassPartId, PartId } from '../ids';
+import type { AssemblyState, CameraView, EngineId, MassPartId, PartId } from '../ids';
 
 const SMALL_AREA_PX = 400;
 
@@ -16,42 +16,21 @@ function always(...labels: readonly PartId[]): LabelSet {
 }
 
 const TANKS = ['hydrogenTank', 'oxygenTank'] as const satisfies readonly PartId[];
-const ON_THE_PAD = [
-  'boosters',
-  'coreStage',
-  'upperStage',
-  'orion',
-  'escapeTower',
-  'launchTower',
-] as const satisfies readonly PartId[];
-const IN_THE_CLIMB = [
-  'boosters',
-  'escapeTower',
-  'coreStage',
-  'upperStage',
-  'orion',
-] as const satisfies readonly PartId[];
 const UNDER_CHUTES = always('drogues', 'mains', 'cabin');
-const EVERY_GHOST = [
-  'goneBoosters',
-  'goneTower',
-  'goneCore',
-  'goneUpper',
-  'goneModule',
-  'cabin',
-] as const satisfies readonly PartId[];
+const FEW_GHOSTS = ['goneCore', 'goneBoosters', 'cabin'] as const satisfies readonly PartId[];
 
 const LABELS: Readonly<Record<CameraView, LabelSet>> = {
   pad: {
-    wide: ON_THE_PAD,
+    wide: ['boosters', 'coreStage', 'upperStage', 'orion', 'escapeTower', 'launchTower'],
     small: ['orion', 'coreStage', 'boosters'],
-    cutWide: [...ON_THE_PAD, ...TANKS],
+    cutWide: ['boosters', 'orion', 'escapeTower', 'launchTower', ...TANKS],
     cutSmall: TANKS,
   },
   climb: {
-    wide: IN_THE_CLIMB,
+    wide: ['boosters', 'escapeTower', 'coreStage', 'upperStage', 'orion'],
     small: ['boosters', 'coreStage', 'orion'],
-    cutWide: [...IN_THE_CLIMB, ...TANKS],
+    cutWide: ['boosters', 'escapeTower', 'orion', ...TANKS],
+    cutSmall: TANKS,
   },
   upper: { wide: ['upperStage', 'orion', 'earth'], small: ['upperStage', 'orion'] },
   orbit: { wide: ['cabin', 'module', 'wings', 'earth'], small: ['cabin', 'module', 'earth'] },
@@ -62,21 +41,21 @@ const LABELS: Readonly<Record<CameraView, LabelSet>> = {
   capsule: { wide: ['cabin', 'heatShield', 'module'], small: ['heatShield', 'cabin'] },
   chutes: UNDER_CHUTES,
   sea: UNDER_CHUTES,
-  whole: {
-    wide: EVERY_GHOST,
-    small: ['goneBoosters', 'goneCore', 'goneUpper', 'goneModule', 'cabin'],
+  whole: { wide: ['goneBoosters', 'goneCore', 'goneUpper', 'cabin'], small: FEW_GHOSTS },
+  standing: {
+    wide: ['goneBoosters', 'goneTower', 'goneCore', 'goneUpper', 'goneModule', 'cabin'],
+    small: FEW_GHOSTS,
   },
-  standing: { wide: EVERY_GHOST, small: ['cabin', 'goneCore', 'goneBoosters'] },
   booster: {
     wide: ['propellant', 'hollow', 'star', 'igniter', 'nozzle'],
     small: ['propellant', 'hollow', 'star'],
   },
-  core: always('oxygenTank', 'hydrogenTank', 'oxygenPipe', 'engines'),
-  engines: always('engine2047', 'engine2059', 'engine2062', 'engine2061'),
-  fitting: {
-    wide: ['hydrogenPipe', 'seals', 'rocketPlate', 'groundPlate'],
-    small: ['seals', 'hydrogenPipe'],
+  core: {
+    wide: ['oxygenTank', 'hydrogenTank', 'oxygenPipe', 'engines'],
+    small: ['oxygenTank', 'hydrogenTank', 'oxygenPipe'],
   },
+  engines: always('engine2047', 'engine2059', 'engine2062', 'engine2061'),
+  fitting: { wide: ['hydrogenPipe', 'seals', 'rocketPlate', 'groundPlate'], small: ['seals'] },
   path: {
     wide: ['earth', 'moon', 'orion', 'firstDay', 'flownPath'],
     small: ['earth', 'moon', 'orion'],
@@ -96,7 +75,14 @@ const GONE_IN_THE_CLIMB: Readonly<Partial<Record<PartId, PartId>>> = {
   escapeTower: 'goneTower',
 };
 
-export type LabelSource = Pick<AssemblyState, 'view' | 'look' | 'show' | 'mass'>;
+const ENGINE_LABELS: Readonly<Record<EngineId, PartId>> = {
+  e2047: 'engine2047',
+  e2059: 'engine2059',
+  e2062: 'engine2062',
+  e2061: 'engine2061',
+};
+
+export type LabelSource = Pick<AssemblyState, 'view' | 'look' | 'show' | 'mass' | 'engine'>;
 
 export interface ShownPicture {
   readonly state: LabelSource;
@@ -110,7 +96,8 @@ export function isSmall({ width, height, safe }: ViewportSize): boolean {
   return Math.min(across, down) <= SMALL_AREA_PX;
 }
 
-function chosen({ view, look }: LabelSource, small: boolean): readonly PartId[] {
+function chosen({ view, look, engine }: LabelSource, small: boolean): readonly PartId[] {
+  if (view === 'engines' && small && engine) return [ENGINE_LABELS[engine]];
   const { wide, small: few, cutWide = wide, cutSmall = few } = LABELS[view];
   if (look === 'cut') return small ? cutSmall : cutWide;
   return small ? few : wide;
@@ -126,7 +113,9 @@ export function labelsOf(source: LabelSource, small: boolean): readonly PartId[]
     const ghost = view === 'climb' && show.gone ? GONE_IN_THE_CLIMB[part] : undefined;
     return ghost !== undefined && left(ghost) ? ghost : part;
   };
-  return chosen(source, small).map(renamed).filter(left);
+  const tipTaken = view === 'climb' && (show.gone || mass.parts.tower > 0);
+  const free = (part: PartId) => !(part === 'upperStage' && tipTaken);
+  return chosen(source, small).filter(free).map(renamed).filter(left);
 }
 
 const NO_LABELS: ReadonlySet<string> = new Set();
