@@ -18,7 +18,7 @@ import { buildLimbs } from './parts/limbs';
 import { buildMonths } from './parts/months';
 import { buildMoon } from './parts/moon';
 import { buildMarkers } from './parts/pins';
-import { buildAir, buildCones, buildStars } from './parts/sky';
+import { DUST, buildAir, buildCones, buildStars, dustBetween } from './parts/sky';
 import { buildTracks } from './parts/tracks';
 import { uploader } from './parts/upload';
 
@@ -122,10 +122,12 @@ export function* composeSpace(
     setShadow(context.shadow, { ...reading.shadow, ...drawn });
     middle.set(drawn.x, drawn.y).rotateAround(new Vector2(), -drawn.roll);
     context.shadow.uShadow.value.setX(middle.x).setY(middle.y);
-    const away = drawnDistance(drawn.distance, easeInOutCubic(shareTrue.value));
+    const apart = easeInOutCubic(shareTrue.value);
+    const away = drawnDistance(drawn.distance, apart);
     moon.mesh.position.set(drawn.x, drawn.y, away);
     turnMoon(moon.mesh, moonOnStage(reading, 1), reading.axes);
-    cones.draw(drawn, new Vector3(middle.x, middle.y, away), drawn.ground, reading.months !== null);
+    const dust = reading.months ? DUST.months : dustBetween(apart);
+    cones.draw(drawn, new Vector3(middle.x, middle.y, away), drawn.ground, dust);
     limbs.place({
       moon: moon.mesh.position,
       ground: drawn.end,
