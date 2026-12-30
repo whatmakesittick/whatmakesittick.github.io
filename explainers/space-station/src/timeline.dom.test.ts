@@ -28,7 +28,7 @@ describe('space station timeline', () => {
   });
 
   it('reads the repair clock in the words of the moment', () => {
-    const clock = (key: string, values?: Record<string, string>) =>
+    const clock = (key: string, values: Record<string, string> = {}) =>
       t('timeline.value', { clock: t(key, values) });
     expect(formatPhase(0)).toBe(clock('timeline.before'));
     expect(formatPhase(51)).toBe(clock('units.minutes', { value: '10' }));
