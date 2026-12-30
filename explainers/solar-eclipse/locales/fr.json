@@ -1,0 +1,361 @@
+{
+  "meta": {
+    "title": "Comment se produit une éclipse solaire",
+    "eyebrow": "L’éclipse du 2 août 2027",
+    "tagline": "Une tache d’ombre d’environ 250 km de large file sur la Terre et, à son passage, le jour tourne au crépuscule. Suivez-la depuis l’espace, depuis la côte espagnole et au télescope.",
+    "description": "Suivez en 3D l’éclipse totale de Soleil du 2 août 2027, depuis l’espace, au sol et au télescope, et voyez pourquoi il n’y en a pas tous les mois.",
+    "summary": "Une tache d’ombre d’environ 250 km de large file sur la Terre. Suivez l’éclipse du 2 août 2027 depuis l’espace, sur la côte espagnole et au télescope.",
+    "socialAlt": "La Lune éclairée par le Soleil dans l’espace et, derrière elle, la Terre, où une petite ombre noire se dessine entre l’Espagne et le Maroc, à côté du titre « Comment se produit une éclipse solaire »"
+  },
+  "stage": {
+    "label": "Modèle interactif de l’éclipse solaire du 2 août 2027, vue depuis l’espace, depuis le sol et au télescope",
+    "gauge": "Le Soleil en ce moment"
+  },
+  "timeline": {
+    "label": "Déroulement de l’éclipse",
+    "phases": "Aller à une étape de l’éclipse",
+    "speed": "Vitesse de lecture",
+    "describe": "{{time}} : {{detail}}",
+    "speedValue": "×{{factor}}",
+    "speedDescribe": "{{factor}} fois la vitesse normale",
+    "phase": {
+      "outer": "Pénombre",
+      "atlantic": "Atlantique",
+      "africa": "Afrique du Nord",
+      "arabia": "Arabie",
+      "spot": "Tache d’ombre",
+      "leave": "L’ombre s’en va",
+      "miss": "Passage à côté",
+      "bite": "Soleil croqué",
+      "thin": "Mince croissant",
+      "dark": "Obscurité",
+      "ring": "Anneau",
+      "back": "Retour du Soleil"
+    },
+    "jump": {
+      "outer": "Aller au moment où la pénombre touche la Terre",
+      "atlantic": "Aller à l’arrivée de la tache d’ombre sur l’Atlantique",
+      "africa": "Aller au passage de la tache d’ombre sur le détroit de Gibraltar",
+      "arabia": "Aller au moment où la tache d’ombre file vers l’Arabie",
+      "spot": "Aller à l’arrivée de la tache d’ombre sur la Terre",
+      "leave": "Aller au moment où l’ombre quitte la Terre",
+      "miss": "Aller au moment où l’ombre passe à côté de la Terre",
+      "bite": "Aller au moment où la Lune commence à croquer le Soleil",
+      "thin": "Aller au moment où il ne reste qu’un mince croissant",
+      "dark": "Aller au début de l’obscurité",
+      "ring": "Aller au moment où l’anneau se forme",
+      "back": "Aller au retour du Soleil"
+    },
+    "detail": {
+      "outer": "la pénombre atteint la Terre",
+      "atlantic": "la tache d’ombre traverse l’Atlantique vers le détroit de Gibraltar",
+      "africa": "la tache d’ombre longe l’Afrique du Nord",
+      "arabia": "la tache d’ombre traverse l’Arabie, puis s’éloigne sur l’océan Indien",
+      "spot": "la tache d’ombre est sur la Terre",
+      "leave": "la pénombre quitte peu à peu la Terre",
+      "miss": "l’ombre passe à côté de la Terre sans la toucher",
+      "bite": "la Lune cache une part de plus en plus grande du Soleil",
+      "thin": "il ne reste qu’un mince croissant de Soleil",
+      "dark": "la Lune cache tout le Soleil",
+      "ring": "un anneau de Soleil brille autour de la Lune",
+      "back": "le Soleil revient"
+    }
+  },
+  "controls": {
+    "label": "Commandes du modèle",
+    "sight": "Votre point de vue",
+    "sightOptions": {
+      "space": "Dans l’espace",
+      "ground": "Au sol",
+      "sun": "Au télescope"
+    },
+    "distanceOptions": {
+      "near": "Lune rapprochée",
+      "true": "À l’échelle"
+    },
+    "dateOptions": {
+      "aug2": "2 août 2027",
+      "feb6": "6 février 2027"
+    },
+    "placeOptions": {
+      "tarifa": "Tarifa",
+      "luxor": "Louxor",
+      "mecca": "La Mecque",
+      "leon": "León",
+      "madrid": "Madrid",
+      "paris": "Paris",
+      "berlin": "Berlin",
+      "kyiv": "Kyiv"
+    },
+    "trackOptions": {
+      "last": "12 août 2026",
+      "aug2": "2 août 2027"
+    },
+    "gazeOptions": {
+      "sky": "Regarder le ciel",
+      "floor": "Regarder le sol"
+    },
+    "glassesOptions": {
+      "off": "Sans lunettes",
+      "on": "Avec lunettes"
+    },
+    "momentOptions": {
+      "beads": "Grains de Baily",
+      "diamond": "Anneau de diamant",
+      "crown": "La couronne",
+      "back": "Le Soleil revient"
+    },
+    "groups": {
+      "distance": "Distance de la Lune dans le modèle",
+      "date": "Choisir l’une des deux éclipses de 2027",
+      "place": "Choisir un lieu",
+      "track": "Comparer deux éclipses totales",
+      "gaze": "Où regarder",
+      "moment": "Aller à un moment précis",
+      "glasses": "Avec ou sans lunettes d’éclipse"
+    },
+    "views": {
+      "track": {
+        "name": "Trajet de la tache d’ombre",
+        "short": "Trajet",
+        "hint": "Afficher le trajet de la tache d’ombre (T)"
+      },
+      "glasses": {
+        "name": "Lunettes d’éclipse",
+        "short": "Lunettes",
+        "hint": "Regarder à travers des lunettes d’éclipse (G)"
+      },
+      "labels": {
+        "name": "Étiquettes",
+        "short": "Étiquettes",
+        "hint": "Afficher le nom des éléments (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Heure",
+    "covered": "Soleil caché",
+    "glasses": "Lunettes d’éclipse",
+    "speed": "Vitesse de l’ombre"
+  },
+  "units": {
+    "percent": "{{value}} %",
+    "almostNone": "moins de 0,01 %",
+    "kilometres": "{{value}} km",
+    "aboutKilometres": "environ {{value}} km",
+    "kmh": "{{value}} km/h",
+    "aboutKmh": "environ {{value}} km/h",
+    "offEarth": "hors de la Terre",
+    "degrees": "{{value}}°",
+    "minutes": "{{minutes}} min {{seconds}} s",
+    "minutesOnly": "{{minutes}} min",
+    "seconds": "{{seconds}} s",
+    "lasts": "environ {{minutes}} min {{seconds}} s",
+    "neverDark": "à aucun moment",
+    "sunDown": "le Soleil est couché",
+    "darkNow": "l’obscurité est là",
+    "darkOver": "l’obscurité est passée",
+    "exposure": "{{value}} s",
+    "clock": {
+      "ut": "{{time}} TU",
+      "dateUt": "{{date}}, {{time}} TU",
+      "local": "{{time}}",
+      "at": "{{time}} à {{place}}",
+      "marker": "{{time}} TU au repère"
+    },
+    "glasses": {
+      "on": "gardez-les",
+      "off": "vous pouvez les ôter",
+      "set": "Soleil couché"
+    },
+    "where": {
+      "dark": "dans le cône d’ombre",
+      "pale": "dans le cône de pénombre",
+      "outside": "hors de l’ombre"
+    },
+    "size": {
+      "wider": "{{percent}} % plus large que le Soleil",
+      "same": "aussi large que le Soleil",
+      "narrower": "{{percent}} % moins large que le Soleil"
+    },
+    "outcome": {
+      "total": "le Soleil est entièrement caché",
+      "sliver": "un mince morceau de Soleil dépasse",
+      "ring": "un anneau de Soleil reste visible"
+    },
+    "miss": {
+      "above": "à {{value}} km au-dessus du centre de la Terre",
+      "below": "à {{value}} km au-dessous du centre de la Terre"
+    },
+    "result": {
+      "total": "une éclipse totale",
+      "ring": "une éclipse annulaire",
+      "miss": "pas d’éclipse"
+    },
+    "feel": {
+      "unnoticed": "vous ne remarquez peut-être encore rien",
+      "thin": "la lumière pâlit",
+      "overcast": "comme par temps couvert",
+      "falling": "il fait plus sombre à chaque seconde",
+      "twilight": "comme à la fin du crépuscule",
+      "rising": "il fait plus clair à chaque seconde",
+      "after": "de nouveau presque un jour ordinaire"
+    },
+    "shows": {
+      "pink": "le liseré rose et les nuages de gaz",
+      "inner": "l’intérieur brillant de la couronne",
+      "streamers": "les grands jets",
+      "outer": "l’extérieur pâle de la couronne"
+    },
+    "lost": {
+      "pink": "presque toute la couronne",
+      "inner": "les grands jets",
+      "streamers": "les détails près du bord",
+      "outer": "tout ce qui est près du bord"
+    }
+  },
+  "chapters": {
+    "shadow": {
+      "probe": "Distance au centre de l’ombre",
+      "middle": "Au centre",
+      "edge": "Au bord",
+      "covered": "Soleil caché",
+      "where": "Vous êtes",
+      "scale": "Tant que vous n’appuyez pas sur « À l’échelle », la Lune est dessinée dix fois plus près de la Terre qu’en réalité. Sa taille, la largeur de l’ombre au sol et l’endroit où elle tombe sont justes. Dans l’espace, vous ne pourriez pas voir les deux cônes : nous les avons donc rendus légèrement visibles. Comme cinq heures doivent tenir sur une seule barre, l’horloge avance lentement autour du détroit de Gibraltar et plus vite ailleurs. Elle donne le temps universel (TU), sur lequel l’heure d’été espagnole a deux heures d’avance. Le curseur mesure la distance en ligne droite à travers l’ombre. Sur le sol, qui est arrondi, le chemin est donc un peu plus long."
+    },
+    "discs": {
+      "moon": "Distance de la Lune",
+      "near": "Au plus près",
+      "far": "Au plus loin",
+      "size": "La Lune paraît",
+      "outcome": "Ce qui se passe",
+      "scale": "Le curseur ne change que la distance de la Lune. Tout le reste est comme à Louxor le 2 août 2027. Quand il indique 403 000 km, vous ne retrouvez donc pas tout à fait le vrai 6 février : ce jour-là, le Soleil est plus proche lui aussi, et l’anneau est plus large. Pour cette date, vous voyez l’éclipse depuis un bateau dans l’Atlantique Sud. La distance de 385 000 km vient de nos propres calculs. Le bord de la Lune est le vrai, avec ses montagnes et ses vallées, et le dernier chapitre montre ce qu’elles provoquent."
+    },
+    "months": {
+      "month": "Nouvelle lune de 2027",
+      "first": "Janvier",
+      "last": "Décembre",
+      "miss": "L’ombre passe",
+      "result": "Ce qui se passe",
+      "scale": "L’orbite de la Lune n’est inclinée que d’environ 5°, mais elle paraît ici bien plus penchée. C’est que nous avons dessiné la Lune dix fois plus près qu’en réalité, alors que l’écart entre l’ombre et la Terre garde sa vraie taille. Vous pouvez ainsi voir si l’ombre nous touche ou non. Les Lunes pâles marquent les autres nouvelles lunes de l’année. Toutes les dates sont en temps universel : chez vous, une nouvelle lune peut donc tomber la veille ou le lendemain."
+    },
+    "track": {
+      "dark": "Soleil entièrement caché",
+      "covered": "Soleil caché au maximum",
+      "time": "Maximum de l’éclipse, heure locale",
+      "height": "Hauteur du Soleil dans le ciel",
+      "longest": "Obscurité la plus longue",
+      "width": "Largeur de la tache d’ombre à cet endroit",
+      "speed": "Vitesse de la tache d’ombre à cet endroit",
+      "moon": "Distance de la Lune",
+      "scale": "Les nuages sont bien réels, mais ils datent d’un autre jour : n’y voyez pas une prévision. Près des pôles, nous les avons dessinés nous-mêmes. Les lumières des villes brillent faiblement jusque dans la tache d’ombre, mais personne ne sait où les lampadaires s’allument vraiment. Nous avons calculé nous-mêmes les heures et les pourcentages à partir des données publiées pour chaque éclipse. Les heures sont justes à quelques secondes près, les pourcentages à environ 1 % près. La largeur de la tache d’ombre est mesurée en travers du cône, au plus court. En 2026, l’ombre est tombée de biais sur le sol, et la bande plongée dans l’obscurité près de l’Islande était donc plus large que le cône : environ 294 km."
+    },
+    "ground": {
+      "countdown": "Temps avant l’obscurité",
+      "early": "Soleil à demi caché",
+      "dark": "Obscurité",
+      "covered": "Soleil caché",
+      "light": "Lumière solaire restante",
+      "feel": "Ambiance",
+      "scale": "Le Soleil, la Lune et la lueur qui les entoure sont dessinés six fois plus grands qu’ils ne paraissent dans le ciel, sinon vous auriez du mal à les trouver dans une image aussi large. Les montagnes, elles, paraissent aussi basses qu’en réalité. La luminosité est celle que perçoit un œil qui s’habitue à l’obscurité, et « Lumière solaire restante » ne compte que la lumière qui vient directement du Soleil, pas celle du ciel. Les montagnes au bord de la Lune peuvent décaler de quelques secondes le début et la fin de l’obscurité. Quant au moment où le phare et les bateaux s’allument, c’est nous qui l’avons choisi."
+    },
+    "corona": {
+      "exposure": "Temps de pose de l’appareil photo",
+      "short": "Court",
+      "long": "Long",
+      "shows": "Ce qui ressort le mieux",
+      "lost": "Ce qui manque à l’image",
+      "scale": "Personne ne peut prévoir l’aspect de la couronne le 2 août 2027. Celle-ci est un exemple, tout comme les nuages de gaz. Le bord de la Lune, en revanche, est le vrai. Ses montagnes et ses vallées viennent de mesures d’altitude, et nous les avons orientées comme on les voit de Tarifa ce jour-là. À vitesse normale, les 12 dernières secondes avant l’obscurité durent aussi longtemps que dans la réalité. Les minutes d’avant et d’après passent beaucoup plus vite."
+    }
+  },
+  "parts": {
+    "spot": "tache d’ombre",
+    "moon": "Lune",
+    "earth": "Terre",
+    "umbra": "cône d’ombre",
+    "penumbra": "cône de pénombre",
+    "probe": "vous",
+    "pinTarifa": "Tarifa",
+    "pinLuxor": "Louxor",
+    "pinMecca": "La Mecque",
+    "pinLeon": "León",
+    "pinMadrid": "Madrid",
+    "pinParis": "Paris",
+    "pinBerlin": "Berlin",
+    "pinKyiv": "Kyiv",
+    "trackNow": "trajet de 2027",
+    "trackLast": "trajet de 2026",
+    "orbit": "orbite de la Lune",
+    "sunLine": "vers le Soleil",
+    "moonFebruary": "6 février",
+    "moonAugust": "2 août",
+    "corona": "couronne",
+    "diamond": "anneau de diamant",
+    "bead": "grains de Baily",
+    "pinkRim": "liseré rose",
+    "prominence": "protubérance",
+    "streamer": "grand jet",
+    "moonDisc": "Lune",
+    "sunDisc": "Soleil",
+    "glow": "lumière du jour hors de l’ombre",
+    "venus": "Vénus",
+    "jupiter": "Jupiter",
+    "mercury": "Mercure",
+    "lighthouse": "phare de Tarifa",
+    "morocco": "Maroc",
+    "spain": "Espagne",
+    "crescents": "images du Soleil",
+    "sirius": "Sirius",
+    "saturn": "Saturne",
+    "groundSun": "Soleil"
+  },
+  "sections": {
+    "shadow": {
+      "title": "L’ombre de la Lune arrive jusqu’à nous",
+      "p1": "Cette petite tache d’ombre posée sur la Terre, c’est la Lune qui la projette. Nous sommes le matin du 2 août 2027 et, à 10 h 47, heure espagnole, la tache traverse le détroit de Gibraltar. Ceux qui se trouvent à l’intérieur voient la Lune cacher tout le Soleil, et pendant quelques minutes, le jour fait place à un profond crépuscule. C’est une <strong>éclipse totale de Soleil</strong>. La Lune projette toujours une telle ombre : un long cône pointé à l’opposé du Soleil, à peu près aussi long que le chemin jusqu’à la Terre. Le plus souvent, il se termine quelque part dans le vide, mais ce jour-là, il arrive jusqu’à nous.",
+      "p2": "En réalité, il y a deux ombres, l’une dans l’autre. Dans l’étroit <strong>cône d’ombre</strong>, la Lune cache tout le Soleil. Dans le large <strong>cône de pénombre</strong> qui l’entoure, elle n’en cache qu’une partie, et un peu de lumière du Soleil passe encore. Au sol, le cône d’ombre mesure environ 250 km de large et le cône de pénombre environ 6 700 km, soit un peu plus de la moitié de la largeur de la Terre. Déplacez le curseur pour quitter la tache d’ombre en marchant vers le nord. L’horloge saute alors au moment où la tache est au-dessus de l’Égypte, et la petite image ronde montre le Soleil tel qu’on le voit de là où vous êtes.",
+      "p3": "Avez-vous remarqué avec quelle lenteur le Soleil revient ? À 500 km du centre, il est encore caché à 87 %, et à 1 000 km, aux deux tiers environ. C’est pourquoi une grande partie du monde voit ce jour-là un Soleil croqué par la Lune, alors que la tache d’ombre passe sur moins de 1 % de la surface de la Terre. Jusqu’ici, l’image montrait la Lune bien plus près qu’elle ne l’est. Appuyez sur « À l’échelle » pour voir la vraie distance : entre la Terre et la Lune, on pourrait aligner environ 28 Terres. Quant aux deux cônes, ils sont fins comme des aiguilles.",
+      "p4": "Un cône aussi fin arrive tout juste jusqu’à nous. De la Lune au sol, il y a environ 351 000 km. Environ 28 000 km de plus, et le cône d’ombre se terminerait déjà en pointe. Entre le moment où la pénombre touche la Terre et celui où elle la quitte, il se passe un peu plus de 5 heures. La tache d’ombre, elle, reste sur la Terre pendant presque trois heures et demie. Les boutons « Au sol » et « Au télescope » vous montrent le même instant depuis deux autres endroits. Mais que se passerait-il si la Lune était un peu plus loin ?"
+    },
+    "discs": {
+      "title": "Comment la Lune cache le Soleil",
+      "p1": "Vous voici derrière un télescope à Louxor, en Égypte, peu après 13 heures. Le disque noir, c’est la Lune, et la fine ligne à l’intérieur montre où se cache le bord du Soleil. Comment la petite Lune peut-elle masquer un astre aussi énorme ? Le Soleil est 400 fois plus large qu’elle, mais il est aussi, en moyenne, 389 fois plus loin. Or plus une chose est loin, plus elle paraît petite. Dans notre ciel, la Lune et le Soleil ont donc presque la même taille.",
+      "p2": "Presque, mais pas exactement. La Lune ne décrit pas un cercle parfait autour de la Terre, et la Terre n’en décrit pas un non plus autour du Soleil. Les distances changent donc sans cesse. La Lune paraît tantôt quelques pour cent plus large que le Soleil, tantôt quelques pour cent moins large, et c’est ce petit écart qui décide du spectacle. Déplacez le curseur pour éloigner la Lune, et regardez son bord se rapprocher de plus en plus de la fine ligne.",
+      "p3": "Quand la Lune est proche, elle cache le Soleil avec un peu de marge. À environ 385 000 km, les deux semblent avoir la même taille, et il suffit alors d’un petit pas de côté pour qu’un peu de Soleil dépasse. Encore plus loin, la Lune est trop petite, et un anneau de Soleil éclatant reste visible tout autour. C’est une <strong>éclipse annulaire</strong>, autrement dit une éclipse en forme d’anneau, et il s’en produit même un peu plus souvent que des éclipses totales. L’année 2027 en compte une de chaque sorte. Appuyez sur les deux dates pour les comparer.",
+      "p4": "Le 6 février 2027, la Lune est à environ 403 000 km. Le Soleil, lui, est plus près de nous qu’en août et paraît un peu plus grand, si bien que la Lune semble cette fois 7 % moins large que lui. Dans certaines régions d’Argentine, d’Uruguay et du Ghana, on peut voir l’anneau, pendant presque 8 minutes au maximum. Le 2 août, la Lune n’est qu’à environ 357 000 km et paraît 8 % plus large que le Soleil : elle le cache donc en entier. Si vous comptez observer l’anneau, n’oubliez pas qu’une partie du Soleil éclatant reste toujours visible. Sans lunettes d’éclipse, le regarder est donc dangereux à tout moment.",
+      "p5": "À cela s’ajoute que la Lune s’éloigne lentement de nous, de 3,8 cm par an. Selon une estimation, dans plus de 600 millions d’années, elle sera trop loin pour cacher tout le Soleil, même au plus près de la Terre, et plus personne sur Terre ne verra d’éclipse totale. Aujourd’hui, le cône d’ombre est encore assez long, et la Lune passe entre le Soleil et nous environ une fois par mois. Alors, pourquoi n’y a-t-il pas d’éclipse tous les mois ?"
+    },
+    "months": {
+      "title": "Pourquoi il n’y a pas d’éclipse tous les mois",
+      "p1": "Tous les 29,5 jours, la Lune passe entre le Soleil et nous. C’est la <strong>nouvelle lune</strong>, et la Lune est alors invisible, car le Soleil n’éclaire que son autre côté, celui que nous ne voyons pas. Sur cette image, le Soleil est loin à gauche, et la fine ligne autour de la Terre est l’orbite de la Lune, le chemin qu’elle suit. Si cette orbite était à plat, au niveau de la ligne qui va vers le Soleil, l’ombre toucherait la Terre à chaque passage, et nous aurions une éclipse à chaque nouvelle lune.",
+      "p2": "Seulement voilà, l’orbite est inclinée d’environ 5°. Cela paraît très peu, mais la Lune est si loin qu’elle peut ainsi passer jusqu’à 34 500 km au-dessus ou au-dessous de la ligne qui va vers le Soleil. C’est plus de cinq fois la distance entre le centre de la Terre et sa surface : l’ombre passe alors à côté de nous et se perd dans le vide. En 2027, il y a 13 nouvelles lunes. Parcourez l’année avec le curseur et regardez où va l’ombre à chaque fois.",
+      "p3": "Onze fois, l’ombre manque la Terre. Le plus proche de ces passages a lieu le 31 août, et même ce jour-là, le centre de l’ombre reste à 14 800 km du centre de la Terre : le cône de pénombre, pourtant si large, ne nous touche pas non plus. L’ombre ne nous atteint que le 6 février et le 2 août, et si ces deux dates sont à environ six mois d’écart, ce n’est pas un hasard. À chaque tour de la Terre, la Lune franchit deux fois le niveau du Soleil, une fois en montant et une fois en descendant. L’ombre ne peut nous atteindre que si l’un de ces points de passage se trouve près de la ligne qui va vers le Soleil, et cela arrive tous les 173 jours environ.",
+      "p4": "Les éclipses ne sont donc pas rares du tout. Chaque année, il y en a au moins deux quelque part sur Terre, et une éclipse totale se produit environ tous les 18 mois. Ce qui est rare, c’est d’en avoir une totale chez soi. La tache d’ombre est si petite qu’il faut en moyenne attendre environ 370 ans pour qu’elle passe à un endroit donné. L’Espagne a de la chance : la tache a traversé le nord du pays en août 2026, elle passe sur sa pointe sud en août 2027, et une éclipse annulaire suit en janvier 2028. Mais même là-bas, il faut être au bon endroit. Alors, où passe l’ombre en 2027 ?"
+    },
+    "track": {
+      "title": "La course de l’ombre sur la Terre",
+      "p1": "Loin au large, dans l’Atlantique, là où le Soleil se lève à peine, la tache d’ombre touche la Terre pour la première fois. Ici, l’ombre ne fait qu’effleurer la Terre, qui est ronde. La tache balaie donc l’océan à des dizaines de milliers de km/h, comme la lumière d’une lampe de poche que l’on passe d’un geste sur un mur. Plus elle avance vers l’est, plus l’ombre tombe droit sur le sol, et plus la tache ralentit. Il lui faut pourtant à peine plus de 20 minutes pour atteindre Tarifa, à la pointe sud de l’Espagne. Là, elle file encore à environ 4 600 km/h, cinq fois plus vite qu’un avion de ligne.",
+      "p2": "Depuis Tarifa, la tache suit la côte de l’Afrique du Nord, traverse l’Égypte et l’Arabie, puis quitte la Terre au-dessus de l’océan Indien, là où le Soleil se couche. Elle a alors parcouru quelque 15 200 km. Environ 90 millions de personnes vivent sur son trajet et ont droit à quelques minutes d’obscurité. Plus au nord et plus au sud, on ne voit qu’une partie du Soleil disparaître. Choisissez un lieu pour découvrir ce qu’on y voit.",
+      "p3": "À Louxor, l’obscurité dure plus de 6 minutes, contre seulement 4 min 39 s environ à Tarifa. C’est surtout parce qu’au-dessus de l’Égypte, la tache n’avance qu’à environ 2 400 km/h. L’ombre y tombe presque à la verticale, et le sol lui-même, emporté par la rotation de la Terre, va dans le même sens à environ 1 500 km/h : pendant un moment, il accompagne l’ombre. C’est à environ 200 km au nord-ouest de Louxor que l’obscurité est la plus longue : 6 min 23 s environ. Il faut attendre juin 2114 pour qu’une éclipse totale dure plus longtemps, où que ce soit sur Terre. L’éclipse totale précédente, le 12 août 2026, a été bien plus courte. Appuyez sur les deux dates pour les comparer.",
+      "p4": "En 2026, l’obscurité a duré 2 min 18 s au maximum. La Lune était presque 10 000 km plus loin : le cône d’ombre a donc touché le sol plus près de sa pointe, et la tache était environ deux fois moins large. Elle allait aussi plus vite, car elle passait par le Grand Nord, où la rotation de la Terre entraîne le sol plus lentement. Le soir, elle a atteint l’Espagne, et tant que l’année 2026 est sélectionnée, les lieux ci-dessus vous montrent cette journée-là. À León, le Soleil a disparu pendant environ 1 min 45 s. À Madrid, il en est resté un minuscule morceau, alors que plus de 99 % du Soleil était caché. Un si petit morceau change-t-il vraiment quelque chose ? Descendez au sol pour le savoir."
+    },
+    "ground": {
+      "title": "Au cœur de l’ombre",
+      "p1": "Vous êtes à côté du phare de Tarifa, à la pointe sud de l’Europe continentale, et vous regardez vers l’est. L’Espagne est à votre gauche, les montagnes du Maroc sont à votre droite, et entre les deux, la mer ne fait qu’environ 14 km de large à l’endroit le plus étroit. Faites glisser l’image pour regarder autour de vous. Voilà environ une heure que la Lune avance devant le Soleil. Pourtant, vous ne remarquerez peut-être rien avant qu’environ trois quarts du Soleil soient cachés, car vos yeux s’habituent à la lumière qui baisse.",
+      "p2": "Ensuite, tout va de plus en plus vite. La lumière pâlit et prend un reflet un peu argenté, alors qu’il n’y a presque aucun nuage dans le ciel. Mais le changement qu’on ressent vraiment n’arrive que dans la dernière minute. Parcourez avec le curseur les 27 dernières minutes avant l’obscurité, et observez ce qu’il reste de lumière solaire.",
+      "p3": "Surprenant, non ? Une minute avant l’obscurité, environ 99 % du Soleil est caché, et pourtant, il ne fait pas plus sombre que par temps couvert. Le dernier petit morceau compte donc vraiment. Entre-temps, les ombres autour de vous sont devenues étonnamment nettes, car la lumière vient maintenant d’un mince croissant, et non plus du Soleil tout entier. Et sous un arbre, chaque trou entre les feuilles fonctionne comme un appareil photo tout simple et projette une petite image du Soleil sur le sol. En ce moment, toutes ces images sont des croissants. Appuyez sur « Regarder le sol » pour les voir.",
+      "p4": "Puis l’obscurité arrive de l’ouest, par la mer, dans votre dos, et en quelques secondes, le jour s’éteint. On se croirait à la fin du crépuscule plutôt qu’en pleine nuit, car la lumière du jour arrive encore de l’extérieur de l’ombre et laisse une lueur orange tout autour de l’horizon. Vénus apparaît juste au-dessus du Soleil noir, et Jupiter plus bas. À Tarifa, l’obscurité dure environ 4 min 39 s. L’air se rafraîchit de quelques degrés, mais c’est seulement quelques minutes plus tard qu’il fait le plus frais, quand le Soleil revient déjà et que beaucoup d’oiseaux chantent comme au petit matin.",
+      "p5": "<strong>Quand pouvez-vous ôter vos lunettes d’éclipse ?</strong> Uniquement si vous êtes sur le trajet de la tache d’ombre, et uniquement quand le dernier grain de lumière éclatante a disparu au bord de la Lune. À partir de ce moment-là, vous ne voyez plus rien du tout du Soleil à travers les lunettes. Remettez-les dès que le premier grain de lumière éclatante réapparaît, ou un peu avant. Partout ailleurs, en dehors de ce trajet, gardez-les tout le temps que vous regardez le Soleil, même quand il est caché à 99 %. Le mince morceau qui reste peut encore vous brûler les yeux, et vous ne le sentiriez pas. Vos lunettes doivent être conformes à la norme ISO 12312-2, car même des lunettes de soleil très foncées ne vous protègent pas. Et ne regardez jamais dans des jumelles, un télescope ou un appareil photo avec des lunettes d’éclipse sur le nez : ces instruments ont besoin de leur propre filtre solaire, placé devant l’objectif.",
+      "p6": "Faites l’essai ici. Avec les lunettes, vous voyez un Soleil orange qui s’amincit de plus en plus et, dans l’obscurité, plus rien du tout. Mais si vous les ôtez pendant l’obscurité, vous voyez autour de la Lune noire quelque chose que l’éclat du Soleil cache tous les autres jours. Qu’est-ce que c’est ?"
+    },
+    "corona": {
+      "title": "La lueur autour du Soleil caché",
+      "p1": "Vous revoici au télescope, cette fois à Tarifa, à quelques secondes de l’obscurité. Le bord de la Lune a des montagnes et des vallées, et c’est par ces vallées que passe la dernière lumière du Soleil. On dirait un chapelet de points éclatants : ce sont les <strong>grains de Baily</strong>, du nom de l’astronome qui les a rendus célèbres. Ils s’éteignent l’un après l’autre, et le dernier brille à côté de la première lueur pâle autour du Soleil, comme la pierre d’une bague. C’est l’<strong>anneau de diamant</strong>. À l’écran, vous pouvez regarder aussi longtemps que vous voulez. Dehors, tout cela est encore du Soleil éclatant : gardez donc vos lunettes jusqu’à ce que le dernier grain ait disparu. Appuyez sur les boutons pour passer d’un moment à l’autre.",
+      "p2": "Une fois le dernier grain éteint, un fin liseré rose apparaît au bord de la Lune, mais pour quelques secondes seulement. C’est une couche d’hydrogène lumineux, posée sur la surface brillante du Soleil. Par endroits, des nuages de gaz s’élèvent bien au-dessus d’elle : les <strong>protubérances</strong>. Des champs magnétiques les maintiennent là-haut, souvent pendant des jours, voire des semaines, et beaucoup sont plus hautes que la Terre n’est large.",
+      "p3": "Et tout autour de la Lune noire, vous voyez la <strong>couronne</strong>, la couche extérieure du Soleil, faite d’un gaz très ténu. Il y fait plus d’un million de degrés, alors que la surface brillante n’est qu’à environ 5 500 °C. Pourquoi ne la voit-on jamais les autres jours ? Parce que, même près du Soleil, elle est environ un million de fois moins lumineuse que cette surface, et que le ciel bleu brille plus fort qu’elle. Plus loin, elle pâlit vite, ce qui la rend difficile à photographier. Changez le temps de pose, c’est-à-dire la durée pendant laquelle l’appareil photo recueille la lumière, et jugez par vous-même.",
+      "p4": "Avec un temps de pose court, on voit le liseré rose et les nuages de gaz, mais presque rien de la couronne. Avec un temps de pose long, ses grands jets s’étirent très loin, mais tout ce qui est près du bord se noie dans le blanc. Aucune photo ne peut donc tout montrer à elle seule. Et une question reste ouverte : pourquoi la couronne est-elle des centaines de fois plus chaude que la surface en dessous ? Cela pourrait venir d’innombrables éruptions minuscules, ou bien d’ondes dans le champ magnétique, mais personne ne le sait encore avec certitude.",
+      "p5": "Des minutes comme celles-là nous ont beaucoup appris. L’éclipse de 1868 a mené à la découverte de l’hélium, que l’on a trouvé sur le Soleil avant de le trouver sur la Terre. En 1919, deux équipes ont profité d’une éclipse pour mesurer comment le Soleil dévie la lumière des étoiles. Il fallait pour cela des étoiles qui paraissent proches de lui dans le ciel, et en plein jour, on ne peut pas les voir. C’était un premier test pour la nouvelle théorie de la gravitation d’Einstein.",
+      "p6": "À Tarifa, l’obscurité prend fin au bout d’environ 4 min 39 s. Le premier grain de lumière éclatante réapparaît près du haut de la Lune, les lunettes retournent sur le nez, et l’ombre est déjà au large, sur la Méditerranée, en route vers l’Algérie. Appuyez maintenant sur « La couronne », puis sur « Dans l’espace ». L’horloge reste au même instant, mais le Soleil noir de Tarifa devient une petite tache d’ombre sur le détroit de Gibraltar. En dehors de cette page, personne ne peut voir les deux à la fois. Pour ceux qui sont dans la tache, le ciel tout entier se transforme. Mais vu d’ici, depuis l’espace, ce n’est qu’une ombre qui passe. Alors, si vous avez un jour la chance de vous trouver dedans, emportez vos lunettes, et levez les yeux."
+    }
+  }
+}
