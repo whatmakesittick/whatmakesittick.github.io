@@ -191,7 +191,9 @@
       "thin": "the light looks thin",
       "overcast": "like an overcast day",
       "falling": "it gets darker by the second",
-      "twilight": "like deep twilight"
+      "twilight": "like deep twilight",
+      "rising": "it gets light by the second",
+      "after": "almost like an ordinary day again"
     },
     "shows": {
       "pink": "the pink rim and the clouds of gas",
@@ -204,7 +206,8 @@
       "inner": "the long streamers",
       "streamers": "the detail near the edge",
       "outer": "everything near the edge"
-    }
+    },
+    "darkOver": "the dark is over"
   },
   "chapters": {
     "shadow": {
