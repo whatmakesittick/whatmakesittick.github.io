@@ -19,8 +19,6 @@ export const TRACK_FACTS: Readonly<Record<TrackId, TrackFacts>> = {
 
 export type DrawnTrackId = TrackId | 'feb6';
 
-export const DRAWN_TRACK_IDS = ['aug2', 'last', 'feb6'] as const satisfies readonly EventId[];
-
 export interface TrackLines {
   readonly middle: readonly Site[];
   readonly north: readonly Site[];

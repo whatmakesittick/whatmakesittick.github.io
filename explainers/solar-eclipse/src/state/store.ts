@@ -1,4 +1,4 @@
-import type { ExplainerStore, Playback, PlaybackState, Timeline } from '@core/explainer';
+import type { ExplainerStore, Playback, Timeline } from '@core/explainer';
 import { clamp } from '@core/math';
 import { createExplainerStore } from '@core/store';
 import { MONTH_IDS } from '../ids';
@@ -59,7 +59,6 @@ export interface EclipseOwnActions {
   setExposure(step: number): void;
 }
 
-export type EclipseState = PlaybackState & EclipseFields;
 export type EclipseStoreState = Playback & EclipseFields & EclipseOwnActions;
 export type EclipseStore = ExplainerStore<EclipseStoreState>;
 export type Change = Partial<EclipseStoreState>;

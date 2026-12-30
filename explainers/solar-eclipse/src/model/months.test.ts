@@ -3,7 +3,7 @@ import { toDegrees } from '@core/math';
 import { EVENT_IDS, MONTH_IDS } from '../ids';
 import type { EventId } from '../ids';
 import { shadowAt } from './elements';
-import { EVENTS, missDegrees, moonPath, pathHeight, rollOf } from './months';
+import { EVENTS, moonPath, pathHeight, rollOf } from './months';
 import { EARTH_KM, TILT_TOP } from './scale';
 
 const PALE_REACH_KM = 10_000;
@@ -19,10 +19,6 @@ describe('months', () => {
     MONTH_IDS.filter((id) => EVENTS[id].result === 'miss').forEach((id) =>
       expect(Math.abs(EVENTS[id].missKm)).toBeGreaterThan(PALE_REACH_KM),
     );
-  });
-
-  it('stay inside the tilt of the path of the Moon', () => {
-    EVENT_IDS.forEach((id) => expect(Math.abs(missDegrees(id))).toBeLessThan(5.3));
   });
 });
 

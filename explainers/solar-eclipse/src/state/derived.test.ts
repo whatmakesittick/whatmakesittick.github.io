@@ -4,7 +4,6 @@ import { EVENTS, OPENING, bestView, circumstancesOf, secondsAt, unitAt } from '.
 import {
   deepestLook,
   discsDay,
-  livePhase,
   liveRun,
   liveSpeed,
   liveUt,
@@ -24,12 +23,6 @@ describe('the run that is on', () => {
   it('is one object for as long as it is the same run', () => {
     expect(liveRun(at(3))).toBe(liveRun(at(90, { preset: 'track', probeKm: 5 })));
     expect(liveRun(at(3))).not.toBe(liveRun(at(3, { sight: 'sun' })));
-  });
-
-  it('knows its phase', () => {
-    expect(livePhase(at(30))).toBe('africa');
-    expect(livePhase(at(30, { sight: 'ground' }))).toBe('thin');
-    expect(livePhase(at(50, { event: 'mar8' }))).toBe('miss');
   });
 });
 

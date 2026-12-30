@@ -8,7 +8,6 @@ export const SUN_KM = 696_000;
 export const MOON_DISTANCE_SHRINK = 10;
 export const TILT_TOP = 5.41;
 export const OBLIQUITY_DEG = 23.436;
-export const NOON_LUX = 100_000;
 export const TWILIGHT = 5e-5;
 
 export const SHRINK_S = 1.8;

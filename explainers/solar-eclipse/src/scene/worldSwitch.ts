@@ -18,10 +18,6 @@ export class WorldSwitch {
     return this.shut;
   }
 
-  get goal(): SightId {
-    return this.wanted;
-  }
-
   get leaving(): boolean {
     return this.shown !== this.wanted;
   }

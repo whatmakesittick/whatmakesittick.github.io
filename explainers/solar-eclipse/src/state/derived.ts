@@ -7,7 +7,6 @@ import type {
   Inputs,
   LocalLook,
   MonthId,
-  PhaseId,
   PlaceId,
   Run,
   TrackId,
@@ -26,7 +25,6 @@ import {
   lightLeft,
   lookAt,
   onEarth,
-  phaseAt,
   probeAt,
   runOf,
   secondsAt,
@@ -70,10 +68,6 @@ export function liveRun(state: Pick<Inputs, 'sight' | 'event' | 'place' | 'moonK
 
 export function liveUt(state: MomentSource): number {
   return secondsAt(state.phase, liveRun(state));
-}
-
-export function livePhase(state: MomentSource): PhaseId {
-  return phaseAt(state.phase, liveRun(state));
 }
 
 function remembered<Value>(

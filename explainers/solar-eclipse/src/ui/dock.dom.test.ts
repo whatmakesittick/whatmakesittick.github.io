@@ -8,7 +8,8 @@ import { TEXT_REFRESH_INTERVAL_MS } from '@core/ui/throttle';
 import eclipse from '..';
 import { SIGHT_IDS, VIEW_IDS } from '../ids';
 import type { PhaseId, SightId } from '../ids';
-import { livePhase, liveRun, liveUt } from '../state';
+import { phaseAt } from '../model';
+import { liveRun, liveUt } from '../state';
 import type { EclipseStore } from '../state';
 import { clockText } from './clockText';
 import { ECLIPSE_CHOICES, VIEW_TOGGLES } from './dock';
@@ -60,7 +61,7 @@ describe('the dock', () => {
   const expectAgreement = () => {
     vi.advanceTimersByTime(TEXT_REFRESH_INTERVAL_MS + 1);
     const state = store.getState();
-    const phase = livePhase(state);
+    const phase = phaseAt(state.phase, liveRun(state));
     expect(lit()).toEqual([phase]);
     expect(textOf('[data-status="phase"]')).toBe(clockText(liveRun(state), state.phase));
     expect(textOf('[data-status="name"]')).toBe(t(`timeline.phase.${phase}`));

@@ -1,4 +1,4 @@
-import { toDegrees, toRadians } from '@core/math';
+import { toRadians } from '@core/math';
 import { EVENT_IDS } from '../ids';
 import type { EventId, MonthId } from '../ids';
 import { ELEMENTS } from './elements';
@@ -84,9 +84,4 @@ export function moonPath(event: EventId): MoonPath {
 
 export function pathHeight(theta: number, node: number): number {
   return TILT_TOP * Math.sin(theta + node);
-}
-
-export function missDegrees(event: EventId): number {
-  const { missKm, moonKm } = EVENTS[event];
-  return toDegrees(Math.asin(missKm / moonKm));
 }

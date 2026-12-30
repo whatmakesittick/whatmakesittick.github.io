@@ -12,61 +12,36 @@ export interface EclipseColors {
 
 export const SPACE = {
   room: '#02040b',
-  star: '#dfe8ff',
-  umbra: '#22386e',
-  penumbra: '#7f9fe0',
   trackNow: '#ffcf6b',
   trackLast: '#9db4e8',
   orbit: '#7f8db0',
   sunLine: '#ffd98a',
   ghost: '#8c95ab',
   cityLight: '#ffc978',
-  airDay: '#6fb2ff',
   airDusk: '#ff8f4f',
-  spotRim: '#c98a5a',
 } as const;
 
 export const LAND = {
-  ocean: '#17426b',
-  coast: '#9fc3a0',
-  green: '#6f8f55',
-  desert: '#d3b27c',
-  ice: '#eef3f6',
   cloud: '#f6f4ef',
 } as const;
 
 export const SKY = {
   noon: '#3f7fc4',
-  noonLow: '#cfe4f2',
   steel: '#54708f',
   twilight: '#0d1430',
-  glow: '#ff9a55',
-  peach: '#ffc79a',
   sea: '#1d4f68',
-  haze: '#a9bfcf',
   limestone: '#b9ad97',
   dryGrass: '#a08e5f',
   pine: '#46553c',
-  plaster: '#f3efe6',
-  lantern: '#57636b',
-  window: '#ffd08a',
-  lamp: '#fff4d6',
 } as const;
 
 export const SUN = {
-  face: '#fff8ea',
-  filter: '#ffb347',
-  glasses: '#ff9a3c',
   corona: '#eef2ff',
-  pink: '#ff5a7a',
-  prominence: '#ff6f86',
   bead: '#fffaf0',
   moon: '#05060a',
 } as const;
 
 export const MOON = {
-  light: '#ded8cc',
-  shade: '#2a2b30',
   earthshine: '#5a7396',
 } as const;
 

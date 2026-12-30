@@ -3,7 +3,7 @@ import { TRACK_IDS } from '../ids';
 import { EVENTS } from './months';
 import { fixedPoint, spotAt, spotSpeed } from './shadow';
 import type { Site } from './shadow';
-import { DRAWN_TRACK_IDS, TRACK_FACTS, trackOf } from './track';
+import { TRACK_FACTS, trackOf } from './track';
 
 const EARTH_KM = 6378.137;
 
@@ -41,7 +41,7 @@ describe('trackOf', () => {
   });
 
   it('closes its strip at both ends, with one southern point for every northern one', () => {
-    DRAWN_TRACK_IDS.forEach((id) => {
+    ([...TRACK_IDS, 'feb6'] as const).forEach((id) => {
       const { north, south } = trackOf(id);
       expect(south).toHaveLength(north.length);
       expect(between(north[0], south[0])).toBeLessThan(1);

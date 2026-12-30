@@ -20,7 +20,7 @@ describe('the way from one world to the next', () => {
     expect(worlds.advance(5, false)).toBe(false);
     expect(worlds).toMatchObject({ closed: 1, leaving: true });
     expect(worlds.advance(0.01, true)).toBe(true);
-    expect(worlds.goal).toBe('sun');
+    expect(worlds.leaving).toBe(false);
   });
 
   it('opens again without a change when the reader goes back at once', () => {

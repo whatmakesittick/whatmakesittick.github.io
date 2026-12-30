@@ -148,12 +148,8 @@ export const PHASE_IDS = [
 
 export type PhaseId = (typeof PHASE_IDS)[number];
 
-export const RUN_KINDS = ['world', 'local'] as const;
-
-export type RunKind = (typeof RUN_KINDS)[number];
-
 export interface Run {
-  readonly kind: RunKind;
+  readonly kind: 'world' | 'local';
   readonly event: EventId;
   readonly place: PlaceId;
   readonly moonKm: number | null;
