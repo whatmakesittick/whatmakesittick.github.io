@@ -16,7 +16,7 @@ void main() {
 `;
 
 export const GHOST_FRAGMENT = (tone: string): string => /* glsl */ `
-uniform float uTime;
+uniform float uShown;
 varying vec3 vFacing;
 varying vec3 vToEye;
 varying float vAlong;
@@ -24,7 +24,7 @@ void main() {
   float facing = abs(dot(normalize(vFacing), normalize(vToEye)));
   float rim = pow(1. - facing, 3.2);
   float line = smoothstep(.72, .97, 1. - facing);
-  float power = .035 + .22 * rim + .5 * line;
+  float power = (.035 + .22 * rim + .5 * line) * uShown;
   gl_FragColor = vec4(${toneOf(tone)} * power, 1.);
   ${OUTPUT_GLSL}
   gl_FragColor.a = power * .3;
