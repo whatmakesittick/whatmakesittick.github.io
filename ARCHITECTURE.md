@@ -954,6 +954,10 @@ default, no all-caps text, `data-i18n`, `data-i18n-html`, `data-i18n-attr` and
 `readout`, `slide`, `chips`) and `lighting.testkit.ts` (`src/core/scene`), tokens in `src/core/styles/tokens.css` mirrored by `src/core/theme.ts`. Modules shared with the Vite config
 (`vite/`, `src/core/manifest.ts`) import with explicit `.ts` extensions.
 
+Two TypeScript versions are installed. `tsc` is TypeScript 7 (`@typescript/native`). The name `typescript` points to
+version 6 (`@typescript/typescript6`), because typescript-eslint needs its API. Drop the alias when typescript-eslint
+supports version 7.
+
 `src/core/style.css` imports the parts of `src/core/styles/` in cascade order: tokens, base,
 primitives, layout, the full screen toggle (`stage-expand.css`, which the chat widget reuses), controls, the phone dock rules under `(max-width: 899px)`, prose, and the
 touch sizes of the controls under `(pointer: coarse)`. The controls parts style only the dock and
