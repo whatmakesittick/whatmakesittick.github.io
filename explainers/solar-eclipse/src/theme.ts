@@ -18,6 +18,7 @@ export const SPACE = {
   sunLine: '#ffd98a',
   ghost: '#8c95ab',
   cityLight: '#ffc978',
+  airDay: '#6fb2ff',
   airDusk: '#ff8f4f',
 } as const;
 
