@@ -95,6 +95,10 @@
       "sky": "Look up",
       "floor": "Look at the ground"
     },
+    "glassesOptions": {
+      "off": "Without glasses",
+      "on": "With glasses"
+    },
     "momentOptions": {
       "beads": "The last beads",
       "diamond": "Diamond ring",
@@ -107,7 +111,8 @@
       "place": "Choose a place",
       "track": "Compare two total eclipses",
       "gaze": "Where to look",
-      "moment": "Jump to a moment"
+      "moment": "Jump to a moment",
+      "glasses": "Eclipse glasses on or off"
     },
     "views": {
       "track": {
@@ -149,6 +154,7 @@
     "neverDark": "never completely",
     "sunDown": "the Sun has set",
     "darkNow": "it is dark",
+    "darkOver": "the dark is over",
     "exposure": "{{value}} s",
     "clock": {
       "ut": "{{time}} UT",
@@ -174,7 +180,7 @@
     },
     "outcome": {
       "total": "the whole Sun is hidden",
-      "fit": "almost an exact fit",
+      "sliver": "a thin piece of the Sun stays",
       "ring": "a ring of the Sun stays"
     },
     "miss": {
@@ -206,8 +212,7 @@
       "inner": "the long streamers",
       "streamers": "the detail near the edge",
       "outer": "everything near the edge"
-    },
-    "darkOver": "the dark is over"
+    }
   },
   "chapters": {
     "shadow": {
@@ -243,7 +248,7 @@
       "width": "Width of the dark spot there",
       "speed": "Speed of the dark spot there",
       "moon": "Distance to the Moon",
-      "scale": "The clouds are made up and not a forecast. The city lights shine faintly inside the dark spot too, but nobody knows where the street lights really come on. We worked out the times and percentages ourselves from the published data for each eclipse. The times are right to within a few seconds, the percentages to within about 1%. The width of the dark spot is measured straight across the cone. In 2026 the shadow fell on the ground at a slant, so the strip that went dark near Iceland was wider than the cone, about 294 km."
+      "scale": "The clouds are real ones, but from another day, so they are not a forecast. The city lights shine faintly inside the dark spot too, but nobody knows where the street lights really come on. We worked out the times and percentages ourselves from the published data for each eclipse. The times are right to within a few seconds, the percentages to within about 1%. The width of the dark spot is measured straight across the cone. In 2026 the shadow fell on the ground at a slant, so the strip that went dark near Iceland was wider than the cone, about 294 km."
     },
     "ground": {
       "countdown": "Time until dark",
@@ -341,7 +346,7 @@
       "p3": "Did that surprise you? One minute before the dark, about 99% of the Sun is covered, and it is still only as dim as on an overcast day. So the last tiny piece does matter. Meanwhile the shadows around you have become unusually sharp, because the light now comes from a thin crescent instead of the whole round Sun. And under a tree, every gap between the leaves works like a simple camera and throws a small picture of the Sun on the ground. Now all these pictures are crescents. Press “Look at the ground” to see them.",
       "p4": "Then the dark comes from the west, across the sea behind you, and within seconds the day is gone. It feels like deep twilight and not like night, because daylight still shines in from outside the shadow and leaves an orange glow all round the horizon. Venus appears just above the black Sun, and Jupiter further down. In Tarifa the dark lasts about 4 min 39 s. The air cools by a few degrees, but it is coldest only some minutes later, when the Sun is already coming back and many birds sing as if it were morning.",
       "p5": "<strong>When can you take your eclipse glasses off?</strong> Only inside the path of the dark spot, and only when the last bright bead of sunlight at the edge of the Moon is gone. From then on you see nothing at all of the Sun through the glasses. Put them back on as soon as the first bright bead returns, or a little before. Everywhere else, keep them on the whole time you look at the Sun, even when 99% of it is covered. The thin piece that is left can still burn your eyes, and you would not feel it. Your glasses must meet the standard ISO 12312-2, because even very dark sunglasses are not safe. And never look through binoculars, a telescope or a camera with eclipse glasses on. These need their own solar filter in front of the lens.",
-      "p6": "Press “Glasses” to try them here. On a phone you will find this button behind the one with the two small sliders. You see an orange Sun that gets thinner and thinner, and in the dark you see nothing at all. But when you take them off in the dark, you see something round the black Moon that the bright Sun hides on all other days. What is it?"
+      "p6": "Try it here. With the glasses on, you see an orange Sun that gets thinner and thinner, and in the dark you see nothing at all. But when you take them off in the dark, you see something round the black Moon that the bright Sun hides on all other days. What is it?"
     },
     "corona": {
       "title": "What glows round the hidden Sun",
