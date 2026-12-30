@@ -46,7 +46,7 @@ void main() {
   vec2 slope = slopeAt(uRelief, at, pixel, across, down) / (pixel * vec2(squeeze, .5)) * .0068;
   float fine = 5.;
   vec2 fold = vec2(1., sign(.5 - fract(at.y * fine * 1.136)) * -1.);
-  slope += fold * slopeAt(uRelief, tiled(at, fine), pixel * fine, across * fine, down * fine) / (pixel * vec2(squeeze, .5)) * .0015;
+  slope += fold * slopeAt(uRelief, tiled(at, vec2(fine)), pixel * fine, across * fine, down * fine) / (pixel * vec2(squeeze, .5)) * .0015;
   vec3 colour = textureGrad(uColour, at, across, down).rgb;
   if (uDressed < 1.) colour = mix(textureGrad(uColourWas, at, across, down).rgb, colour, uDressed);
   vec3 east = normalize(cross(vec3(0., 1., 0.), g));

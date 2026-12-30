@@ -40,7 +40,8 @@ void main() {
   vec3 g = vec3(cos(latitude) * cos(longitude), sin(latitude), -cos(latitude) * sin(longitude));
   float wide = cloudy(g * 3.1 + 5., 3, .55);
   float middle = cloudy(g * vec3(9., 13., 9.) + wide * 1.6, 5, .6);
-  float fine = cloudy(g * 34. + middle * 2., 5, .66);
+  float thread = cloudy(g * vec3(5., 9., 5.) + wide * 1.5 + 21., 5, .6);
+  float fine = cloudy(g * 24. + vec3(middle, thread, wide) * 5., 5, .5);
 
   float seen = texture2D(uClouds, at + vec2(wide, middle) * .012 * uRough).r;
   float drawn = smoothstep(.16, .8, seen + (middle * .9 + fine * .35) * smoothstep(.02, .3, seen));
@@ -48,7 +49,6 @@ void main() {
 
   float degrees_ = latitude * 57.29578;
   float beyond = smoothstep(55., 64., degrees_ + middle * 9.) + smoothstep(-52., -59., degrees_ + middle * 9.);
-  float thread = cloudy(g * vec3(5., 9., 5.) + wide * 1.5 + 21., 5, .6);
   float quiet = smoothstep(-.12, .75, wide * .7 + thread * .9 + fine * .22) * .62;
   cover = max(cover, quiet * beyond);
 
@@ -56,7 +56,7 @@ void main() {
   float south = -degrees_ - 62.5 - 2. * cos(longitude + 2.);
   float ice = smoothstep(-1., 1.6, max(north, south) + wide * 5. + middle * 4.);
   float field = smoothstep(-.12, .5, wide * .8 + middle * .5) * smoothstep(63., 45., abs(degrees_));
-  float cells = smoothstep(-.02, .5, fine * .8 + cloudy(g * 71. + middle * 3., 3, .6) * .7);
+  float cells = smoothstep(-.12, .75, fine * .8 + cloudy(g * 71. + middle * 3., 3, .6) * .7);
   vec2 dry = (vec2(longitude * 57.29578, degrees_) - vec2(22., 30.)) / vec2(42., 17.);
   float low = field * cells * smoothstep(.75, 1.3, dot(dry, dry));
   gl_FragColor = vec4(cover, ice * (.8 + .35 * middle), .5 + .55 * fine, low);

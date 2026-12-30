@@ -39,6 +39,10 @@ ${SUNLIGHT}
 const vec3 DEEP = vec3(.0045, .021, .058);
 const vec3 SHELF = vec3(.018, .085, .115);
 const vec3 ICE = vec3(.56, .64, .7);
+const float SOFT = 3.;
+const vec2 STREAKS = vec2(5., 8.);
+const vec2 FLECKS = vec2(19., 31.);
+const vec2 BLOWN = vec2(.0034, .0012);
 const vec3 LAMP = ${toneOf(SPACE.cityLight)};
 const vec3 CLOUD = ${toneOf(LAND.cloud)};
 
@@ -83,14 +87,14 @@ void main() {
   float bright = dot(picture, vec3(.3, .55, .15));
   vec3 land = mix(vec3(bright), picture, .88) * vec3(1.02, .88, .7) / (1. + .95 * bright);
   vec2 drift = vec2(uDrift, 0.);
-  vec4 sky = skyAt(at + drift, across, down);
-  float close = textureGrad(uWeather, tiled(at + drift, 7.), across * 7., down * 7.).b - .5;
+  float close = textureGrad(uWeather, tiled(at + drift, STREAKS), across * STREAKS * SOFT, down * STREAKS * SOFT).b - .5;
 #ifdef PLAIN
   float tiny = 0.;
 #else
-  float tiny = textureGrad(uWeather, tiled(at + drift, 31.), across * 31., down * 31.).b - .5;
+  float tiny = textureGrad(uWeather, tiled(at + drift, FLECKS), across * FLECKS, down * FLECKS).b - .5;
 #endif
   land *= 1. + close * .45 + tiny * .18;
+  vec4 sky = skyAt(at + drift + close * BLOWN, across, down);
 
   vec3 sun = sunAt(up);
   vec3 fill = vec3(.05, .085, .15) * smoothstep(-.12, .35, up);
@@ -108,10 +112,10 @@ void main() {
   vec2 beyond = wrapped(mapAt(normalize(g + normalize(uSun - g * up + 1e-4) * .0055)) - at);
   float ahead = skyAt(at + drift + beyond, across * 2., down * 2.).r;
   float body = sky.r;
-  float grain = close * .75 + tiny * .3;
+  float grain = close * .8 + tiny * .16;
   float thick = body + grain * (.08 * smoothstep(.0, .12, body) + 1.9 * body * (1. - body));
   float all = smoothstep(.04, .86, thick) * .97;
-  float low = clamp(sky.a * 1.15 + grain * .9 * sky.a, 0., 1.) * water * (1. - .6 * shelf) * .5;
+  float low = clamp(sky.a * 1.15 + grain * .9 * sky.a, 0., 1.) * water * (1. - .6 * shelf) * .45;
   all = 1. - (1. - all) * (1. - low);
   float relief = clamp((body - ahead) * 1.5 + grain * .6, -.45, .5);
   ground *= 1. - .6 * smoothstep(.15, .75, ahead) * smoothstep(0., .25, up);

@@ -33,7 +33,7 @@ vec2 mapAt(vec3 g) {
   return vec2(atan(-g.z, g.x) * .15915494 + .5, .5 - asin(clamp(g.y, -1., 1.)) * .31830989);
 }
 vec2 wrapped(vec2 step_) { return vec2(step_.x - floor(step_.x + .5), step_.y); }
-vec2 tiled(vec2 at, float times) {
-  return vec2(at.x * times, .5 + .22 * (4. * abs(fract(at.y * times * 1.136) - .5) - 1.));
+vec2 tiled(vec2 at, vec2 times) {
+  return vec2(at.x * times.x, .5 + .22 * (4. * abs(fract(at.y * times.y * 1.136) - .5) - 1.));
 }
 `;
