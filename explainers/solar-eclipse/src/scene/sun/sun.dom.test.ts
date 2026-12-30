@@ -1,12 +1,13 @@
 import { Mesh, Scene } from 'three';
 import type { IUniform, ShaderMaterial } from 'three';
 import { describe, expect, it, vi } from 'vitest';
+import { FULL_TURN } from '@core/math';
 import { MaterialLibrary, UNDIMMED_GROUP } from '@core/scene/materials';
 import { runNow } from '@core/scene/pacing';
 import { isShown } from '@core/scene/parts';
 import { createSceneTextures } from '@core/scene/textures';
 import type { Inputs, PartId, SunReading, SunView } from '../../ids';
-import { OPENING, assemblyStateOf } from '../../model';
+import { OPENING, angleOf, assemblyStateOf } from '../../model';
 import { loadRim } from '../worlds';
 import type { WorldResources } from '../worlds';
 import { composeSun } from '.';
@@ -93,6 +94,31 @@ describe('the Sun through a telescope', () => {
     expect(at(43)).toEqual([false, true]);
     expect(at(50)).toEqual([false, false]);
     expect(at(57)).toEqual([false, true]);
+  });
+
+  it('points at pink beside the glare, and at a prominence that the Moon does not cover', () => {
+    const { world } = open(50);
+    const angle = (part: PartId) => {
+      const { x, y } = world.labelAnchors().get(part)!.position;
+      return angleOf([x, y]);
+    };
+    [36, 38, 39.5, 58, 59.5, 62].forEach((unit) => {
+      world.setState(...read(unit));
+      expect(Math.abs(angle('pinkRim') - angle('bead')) % FULL_TURN, `${unit}`).toBeGreaterThan(
+        0.13,
+      );
+    });
+    const height = (unit: number) => {
+      const [reading, view] = read(unit);
+      world.setState(reading, view);
+      const { x, y } = world.labelAnchors().get('prominence')!.position;
+      return (
+        Math.hypot(x - reading.look.offset[0], y - reading.look.offset[1]) - reading.look.ratio
+      );
+    };
+    [30, 41, 45, 50, 55, 59.5, 70].forEach((unit) =>
+      expect(height(unit), `${unit}`).toBeGreaterThan(0.02),
+    );
   });
 
   it('stays still in the dark and shimmers only while beads shine', () => {
