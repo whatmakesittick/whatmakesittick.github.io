@@ -21,6 +21,7 @@ import { clockText } from './ui/format';
 const SCRUBBER_STEP = 0.1;
 const FINE_STEP = 1;
 const COARSE_STEP = 5;
+const EARTH_SINKS = { from: 70, to: 71.5, pace: 0.5 } as const;
 
 type Spans = Record<PhaseId, PhaseSpan>;
 
@@ -49,6 +50,11 @@ export function describePhase(unit: number, run: Run): string {
   });
 }
 
+function paceAt(unit: number, { kind }: Run): number {
+  const { from, to, pace } = EARTH_SINKS;
+  return kind === 'flight' && unit >= from && unit < to ? pace : 1;
+}
+
 export function formatPlaybackSpeed(speed: number): string {
   return t('timeline.speedValue', { factor: formatNumber(speed) });
 }
@@ -71,7 +77,7 @@ export function createArtemisTimeline(getRun: () => Run): Timeline {
       const { kind, pass } = getRun();
       return [kind, pass];
     },
-    rate: (speed, unit = 0) => rateAt(speed, unit, getRun()),
+    rate: (speed, unit = 0) => rateAt(speed, unit, getRun()) * paceAt(unit, getRun()),
     get phases() {
       return PHASES_OF_RUN[getRun().kind];
     },

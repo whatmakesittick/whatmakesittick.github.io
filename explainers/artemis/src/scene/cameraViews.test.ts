@@ -21,9 +21,7 @@ import { SHOTS, viewPose } from './cameraViews';
 import { axisPoint, regionBox } from './pose';
 import { SCENE_OPTIONS } from './sceneOptions';
 import {
-  DESKTOP,
   EVERY_STAGE,
-  LAPTOP,
   PHONE_EXPANDED,
   PHONE_PAGE,
   TALL_PHONE_PAGE,
@@ -158,6 +156,8 @@ describe('the views', () => {
   });
 });
 
+const SLIVER_PX = 20;
+
 describe('the view behind the Moon', () => {
   it.each(EVERY_STAGE)('holds Orion with its wings, lower left, on %s', (_name, size) => {
     const camera = poseOf('moon', 71.2, size);
@@ -173,9 +173,14 @@ describe('the view behind the Moon', () => {
     expect(y).toBeGreaterThan((size.height - size.safe.bottom + size.safe.top) / 2);
   });
 
-  it('holds the whole Moon on a tall phone, and all but a sliver on a short one', () => {
+  it('holds the Moon on a phone, all but a sliver', () => {
     const tall = poseOf('moon', 72, TALL_PHONE_PAGE);
-    moonLimb(72, tall).forEach((limb) => expectClear(limb, tall, TALL_PHONE_PAGE));
+    moonLimb(72, tall).forEach((limb) => {
+      const [x, y] = pixel(limb, tall, TALL_PHONE_PAGE);
+      expect(x).toBeGreaterThan(-SLIVER_PX);
+      expect(x).toBeLessThan(TALL_PHONE_PAGE.width);
+      expect(y).toBeGreaterThan(0);
+    });
     const short = poseOf('moon', 72, PHONE_PAGE);
     moonLimb(72, short).forEach((limb) => {
       const [, y] = pixel(limb, short, PHONE_PAGE);
@@ -184,11 +189,15 @@ describe('the view behind the Moon', () => {
     });
   });
 
-  it('shows the Earth beside the rim before it sets', () => {
-    [PHONE_PAGE, TALL_PHONE_PAGE, LAPTOP, DESKTOP].forEach((size) => {
-      const camera = poseOf('moon', 71.2, size);
-      const { earth } = skyAt(secondsAt(71.2, FLIGHT), FLIGHT);
+  it.each(EVERY_STAGE)('shows the Earth free beside the rim until it sets on %s', (_name, size) => {
+    [70.4, 70.8, 71.2].forEach((unit) => {
+      const camera = poseOf('moon', unit, size);
+      const { earth } = skyAt(secondsAt(unit, FLIGHT), FLIGHT);
+      const [x] = pixel(inTheSky(earth, camera), camera, size);
       expectClear(inTheSky(earth, camera), camera, size);
+      moonLimb(unit, camera).forEach((limb) =>
+        expect(x).toBeGreaterThan(pixel(limb, camera, size)[0]),
+      );
     });
     expect(secondsAt(71.2, FLIGHT)).toBeLessThan(MOMENTS.closest);
   });

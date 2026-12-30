@@ -349,6 +349,9 @@ describe('another pass of the Moon', () => {
     store.getState().setPhase(68);
     store.getState().setFraming('beside');
     expect(store.getState()).toMatchObject({ framing: 'beside', phase: 68, playing: true });
+    store.getState().setPhase(71);
+    store.getState().setFraming('beside');
+    expect(store.getState()).toMatchObject({ framing: 'beside', phase: 70, playing: true });
   });
 });
 

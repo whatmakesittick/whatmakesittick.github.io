@@ -67,6 +67,14 @@ describe('the timeline', () => {
     expect(BASE_TIMELINE.rate(2)).toBe(2);
   });
 
+  it('takes its time while the Earth sinks behind the Moon', () => {
+    const sinking = [70, 70.7, 71.3];
+    expect(sinking.map((unit) => BASE_TIMELINE.rate(1, unit))).toEqual([0.5, 0.5, 0.5]);
+    expect([69.9, 71.5].map((unit) => BASE_TIMELINE.rate(1, unit))).toEqual([1, 1]);
+    const kept = createArtemisTimeline(() => KEPT);
+    expect(kept.rate(1, 70)).toBe(5);
+  });
+
   it('says the time of the run that is on', () => {
     expect(formatPhase(7, FLIGHT)).toBe('2 h 19 min to liftoff');
     expect(formatPhase(30, FLIGHT)).toBe('2 min 9 s');

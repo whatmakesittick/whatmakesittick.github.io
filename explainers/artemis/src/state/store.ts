@@ -51,13 +51,13 @@ const START_PRESET = 'cold' as const satisfies PresetId;
 export const TRIP: Span = { from: 54.5, to: CYCLE };
 const FITTING_SHOWN: Span = { from: 1, to: 8 };
 const ENGINES_SHOWN: Span = { from: 15.5, to: 43.5 };
-const EARTH_STILL_UP: Span = { from: 67.6, to: REST_UNITS.moon };
 
 const FITTING_UNIT = 3;
 const ENGINES_UNIT = 36;
 const STAGING_UNIT = 30;
 const PATH_UNIT = 63;
 const BESIDE_UNIT = 70;
+const EARTH_STILL_UP: Span = { from: 67.6, to: BESIDE_UNIT };
 
 export const STAGING_STILL = 43.6;
 export const BESIDE_STILL = REST_UNITS.moon;

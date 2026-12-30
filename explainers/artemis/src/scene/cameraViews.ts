@@ -11,7 +11,6 @@ import {
   MOON_RADIUS_KM,
   MOON_VIEW,
   REGIONS,
-  REST_UNITS,
   WINGS,
   secondsAt,
   shapeOf,
@@ -62,6 +61,7 @@ export const SHOTS: Readonly<Record<CameraView, ViewShot>> = {
 const HALF_ORION = (MARGIN * WINGS.tipToTip) / 2;
 const MOST_ASIDE = 0.5;
 const SKY_MARGIN = 0.012;
+const EARTH_IN_SIGHT_FROM = 70.4;
 
 interface Disc {
   readonly x: number;
@@ -79,7 +79,7 @@ function moonAtClosest(): Disc {
 }
 
 function earthBeforeItSets(): Disc {
-  const { earth, radiusKm } = skyAt(secondsAt(REST_UNITS.moon, FLIGHT), FLIGHT);
+  const { earth, radiusKm } = skyAt(secondsAt(EARTH_IN_SIGHT_FROM, FLIGHT), FLIGHT);
   return discOf(earth, radiusKm, EARTH_RADIUS_KM);
 }
 
@@ -93,7 +93,7 @@ export function areaShape({ horizontal, vertical }: FramingSlopes): AreaShape {
 function lookAtTheMoon({ horizontal, vertical }: FramingSlopes): Vector3 {
   const { x, y, radius } = MOON_SEEN;
   const wholeMoon = Math.min(0, x - radius - SKY_MARGIN + horizontal);
-  const earthToo = Math.min(0, EARTH_SEEN.x + EARTH_SEEN.radius + SKY_MARGIN - horizontal);
+  const earthToo = EARTH_SEEN.x + EARTH_SEEN.radius + SKY_MARGIN - horizontal;
   const top = Math.max(0, y + radius + SKY_MARGIN - vertical);
   return new Vector3(Math.max(wholeMoon, earthToo), Math.min(top, y), -1).normalize();
 }
