@@ -11,9 +11,11 @@ import {
   COUNTDOWN_RANGE,
   EVENTS,
   EXPOSURE_RANGE,
+  MIDDLE_UNIT,
   MONTH_RANGE,
   MOON_RANGE,
   PROBE_RANGE,
+  START_UNITS,
   TRACK_FACTS,
   bestView,
   clockHoursOf,
@@ -21,11 +23,12 @@ import {
   probeAt,
 } from '../model';
 import type { BestView, TrackFacts } from '../model';
-import { deepestLook, discsDay, monthOf, tarifaUt, trackDayOf } from '../state';
+import { PRESETS, deepestLook, discsDay, monthOf, tarifaUt, trackDayOf } from '../state';
 import type { EclipseStore, EclipseStoreState } from '../state';
 import {
   aboutSpeedText,
   exposureText,
+  glassesText,
   heightText,
   kilometresText,
   lastsText,
@@ -58,9 +61,10 @@ const EVERY_PLACE: Choices = [
   { event: 'last', place: 'madrid' },
   { event: 'last', place: 'mecca' },
 ];
-const EVERY_EXPOSURE: Choices = Array.from({ length: EXPOSURE_RANGE.max + 1 }, (_, exposure) => ({
-  exposure,
-}));
+const EVERY_EXPOSURE: Choices = [
+  ...Array.from({ length: EXPOSURE_RANGE.max + 1 }, (_, exposure) => ({ exposure })),
+  ...[START_UNITS.corona, MIDDLE_UNIT].map((phase) => ({ ...PRESETS.corona.setup, phase })),
+];
 
 function rehearsing(store: EclipseStore, choices: Choices): EclipseStore {
   const rehearse = () => choices.map((choice) => ({ ...store.getState(), ...choice }));
@@ -173,6 +177,7 @@ function mountGround(root: Document, store: EclipseStore): Disposer {
       },
       countdownLight: ([ut]) => lightText(lookAtTarifa(ut).left),
       countdownFeel: ([ut]) => feelText(ut),
+      countdownGlasses: ([ut]) => glassesText(lookAtTarifa(ut).eyes),
     },
   });
 }
@@ -192,13 +197,14 @@ function mountCorona(root: Document, store: EclipseStore): Disposer {
   return mountRangeWidget(chapterElement(root, 'corona'), rehearsing(store, EVERY_EXPOSURE), {
     control: 'exposure',
     range: EXPOSURE_RANGE,
-    select: ({ exposure }) => [exposure] as const,
+    select: (state) => [state.exposure, lookAtTarifa(tarifaUt(state)).eyes] as const,
     value: ([exposure]) => exposure,
     format: ([exposure]) => exposureText(exposure),
     set: (state, exposure) => state.setExposure(exposure),
     readouts: {
       exposureShows: ([exposure]) => t(`units.shows.${shownBest(exposure)}`),
       exposureLost: ([exposure]) => t(`units.lost.${shownBest(exposure)}`),
+      exposureGlasses: ([, eyes]) => glassesText(eyes),
     },
   });
 }

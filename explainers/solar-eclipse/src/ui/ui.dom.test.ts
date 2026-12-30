@@ -42,8 +42,10 @@ const ROWS = [
   'countdownCovered',
   'countdownLight',
   'countdownFeel',
+  'countdownGlasses',
   'exposureShows',
   'exposureLost',
+  'exposureGlasses',
 ];
 const UNITS = [0, 10, 26, 33, 41, 50, 59.5, 75, 100];
 const ABOUT_KM = 'units.aboutKilometres';
@@ -108,7 +110,8 @@ describe('the widgets of the chapters', () => {
   it('open with the numbers that stand in the markup', () => {
     mount();
     const percent = (value: string) => t('units.percent', { value });
-    const elsewhere = ROWS.filter((id) => !id.startsWith('countdown'));
+    const ofTheMoment = (id: string) => id.startsWith('countdown') || id === 'exposureGlasses';
+    const elsewhere = ROWS.filter((id) => !ofTheMoment(id));
     expect(elsewhere.map(shown)).toEqual([
       percent('100'),
       t('units.where.dark'),
@@ -128,11 +131,14 @@ describe('the widgets of the chapters', () => {
       t('units.lost.streamers'),
     ]);
     store.getState().applyPreset('ground');
-    expect(['countdownCovered', 'countdownLight', 'countdownFeel'].map(shown)).toEqual([
+    expect(ROWS.filter((id) => id.startsWith('countdown')).map(shown)).toEqual([
       percent('91'),
       percent('5.9'),
       t('units.feel.thin'),
+      t('units.glasses.on'),
     ]);
+    store.getState().applyPreset('corona');
+    expect(shown('exposureGlasses')).toBe(t('units.glasses.on'));
   });
 
   it('say the same as the gauge about the Sun', () => {
@@ -140,7 +146,16 @@ describe('the widgets of the chapters', () => {
     UNITS.forEach((unit) => {
       store.getState().setPhase(unit);
       expect(shown('countdownCovered')).toBe(gauge('covered'));
+      expect(shown('countdownGlasses')).toBe(gauge('glasses'));
     });
+    store.getState().applyPreset('corona');
+    const advice = [33, 39.5, 41, 50, 57.7, 59.5].map((unit) => {
+      store.getState().setPhase(unit);
+      expect(shown('exposureGlasses')).toBe(gauge('glasses'));
+      return gauge('glasses');
+    });
+    const [on, off] = ['on', 'off'].map((eyes) => t(`units.glasses.${eyes}`));
+    expect(advice).toEqual([on, on, off, off, on, on]);
     store.getState().applyPreset('shadow');
     [0, 500, 1500, 3500].forEach((kilometres) => {
       slide('probe', kilometres);

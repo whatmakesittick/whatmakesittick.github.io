@@ -37,12 +37,17 @@ export const CHAPTER_MARKUP = [
     readouts(['trackLongest', 'trackWidth', 'trackSpeed', 'trackMoon']),
   ]),
   chapter('ground', [
-    rangeWidget('countdown', ['countdownCovered', 'countdownLight', 'countdownFeel']),
+    rangeWidget('countdown', [
+      'countdownCovered',
+      'countdownLight',
+      'countdownFeel',
+      'countdownGlasses',
+    ]),
     chips('gaze', GAZE_IDS),
     chips('glasses', GLASSES_IDS),
   ]),
   chapter('corona', [
     chips('moment', MOMENT_IDS),
-    rangeWidget('exposure', ['exposureShows', 'exposureLost']),
+    rangeWidget('exposure', ['exposureShows', 'exposureLost', 'exposureGlasses']),
   ]),
 ].join('');
