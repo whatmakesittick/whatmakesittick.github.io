@@ -2,14 +2,14 @@
   "meta": {
     "title": "Comment Artemis va jusqu’à la Lune et revient",
     "eyebrow": "Mission Artemis II",
-    "tagline": "Une fusée d’environ 2 600 tonnes décolle, et seules 9 tonnes environ reviennent. Contournez la Lune avec Artemis II et découvrez où passe tout le reste.",
+    "tagline": "Une fusée d’environ 2 600 tonnes décolle, et il n’en revient que 9 environ. Passez derrière la Lune avec Artemis II et découvrez où va tout le reste.",
     "description": "Suivez Artemis II en 3D, du pas de tir à l’océan en passant derrière la Lune : pourquoi la fusée s’allège et comment la capsule freine sans moteur.",
-    "summary": "Environ 2 600 tonnes décollent, 9 à peine reviennent. Contournez la Lune avec Artemis II et voyez où passe le reste.",
-    "socialAlt": "La fusée Artemis orange et blanche sur son pas de tir, dans la lumière dorée du soir, avec la mer derrière elle, à côté du titre « Comment Artemis va jusqu’à la Lune et revient »"
+    "summary": "Environ 2 600 tonnes au départ, environ 9 au retour. Contournez la Lune avec Artemis II et voyez où va le reste.",
+    "socialAlt": "La fusée Artemis, orange et blanche, sur son pas de tir dans la lumière dorée du soir, avec la mer en arrière-plan, à côté du titre « Comment Artemis va jusqu’à la Lune et revient »"
   },
   "stage": {
     "label": "Modèle interactif du vol d’Artemis II, du pas de tir à l’amerrissage en passant derrière la Lune",
-    "gauge": "Le vol en ce moment"
+    "gauge": "Où en est le vol"
   },
   "timeline": {
     "label": "Déroulement du vol",
@@ -19,7 +19,7 @@
     "speedValue": "{{factor}}×",
     "speedDescribe": "{{factor}} fois la vitesse normale",
     "phase": {
-      "fuel": "Avant le départ",
+      "fuel": "Compte à rebours",
       "boost": "Propulseurs",
       "climb": "Montée",
       "orbit": "Tour de la Terre",
@@ -33,25 +33,25 @@
       "boost": "Aller au décollage",
       "climb": "Aller au largage des propulseurs",
       "orbit": "Aller au premier tour de la Terre",
-      "moon": "Aller à la poussée vers la Lune",
+      "moon": "Aller à la grande poussée vers la Lune",
       "home": "Aller à l’amerrissage",
       "fall": "Aller au moment où la fusée trop lourde retombe",
-      "arrival": "Aller au retour près de la Terre"
+      "arrival": "Aller au moment où Orion revient près de la Terre"
     },
     "detail": {
       "fuel": "les réservoirs se remplissent, puis les moteurs démarrent",
-      "boost": "les propulseurs et les quatre moteurs poussent ensemble la fusée",
+      "boost": "les propulseurs et les quatre moteurs poussent la fusée ensemble",
       "climb": "les quatre moteurs continuent seuls",
       "orbit": "Orion fait une fois le tour de la Terre",
-      "moon": "Orion contourne la Lune sur son élan et revient",
-      "home": "la capsule freine dans l’air et se pose en mer",
-      "fall": "la fusée est trop lente et retombe",
+      "moon": "Orion file sur son élan, contourne la Lune et revient",
+      "home": "la capsule freine dans l’air et amerrit",
+      "fall": "la fusée ne va pas assez vite et retombe",
       "arrival": "Orion revient vers la Terre, mais pas sur la bonne trajectoire"
     }
   },
   "controls": {
     "label": "Commandes du modèle",
-    "look": "Aspect",
+    "look": "Vue",
     "lookOptions": {
       "outside": "Extérieur",
       "cut": "En coupe"
@@ -78,7 +78,7 @@
       "seal": "Joints du raccord",
       "engine": "Choisir un moteur",
       "staging": "Que faire des parties vides",
-      "framing": "D’où regarder"
+      "framing": "Angle de vue"
     },
     "views": {
       "path": {
@@ -102,7 +102,7 @@
     "clock": "Temps",
     "height": "Altitude",
     "speed": "Vitesse",
-    "mass": "Masse restante"
+    "mass": "Masse"
   },
   "units": {
     "tonnes": "{{value}} t",
@@ -117,7 +117,7 @@
     "duration": "{{hours}} h {{minutes}} min",
     "minutesShort": "{{value}} min",
     "toSplash": "{{minutes}} min {{seconds}} s",
-    "inWater": "dans l’eau",
+    "inWater": "déjà dans l’eau",
     "clock": {
       "toHours": "{{hours}} h {{minutes}} min avant le départ",
       "toMinutes": "{{minutes}} min avant le départ",
@@ -128,31 +128,31 @@
       "days": "{{days}} j {{hours}} h"
     },
     "engineFlights": {
-      "e2047": "15 vols sur des navettes",
-      "e2059": "5 vols sur des navettes",
+      "e2047": "15 vols avec la navette",
+      "e2059": "5 vols avec la navette",
       "e2062": "aucun, il était neuf",
-      "e2061": "2 vols sur des navettes",
+      "e2061": "2 vols avec la navette",
       "none": "choisissez un moteur"
     },
     "engineStory": {
-      "e2047": "il était du tout dernier vol d’une navette",
+      "e2047": "il a participé au tout dernier vol d’une navette",
       "e2059": "jusqu’à ce vol, il était toujours revenu de l’espace",
       "e2062": "il a été construit avec des pièces de l’époque des navettes",
-      "e2061": "il a remplacé un autre moteur, qui avait une fuite",
+      "e2061": "il a remplacé un autre moteur, qui fuyait",
       "none": "choisissez un moteur"
     },
     "outcome": {
-      "miss": "manque la Terre d’environ {{value}} km",
-      "home": "rentre à la maison",
-      "steep": "plonge dans l’air selon une pente bien trop raide, environ {{value}}°"
+      "miss": "Orion manque la Terre d’environ {{value}} km",
+      "home": "Orion rentre à la maison",
+      "steep": "Orion plonge dans l’air sur une pente bien trop raide, d’environ {{value}}°"
     },
     "push": {
-      "same": "identique au vrai vol",
+      "same": "exactement la même",
       "slower": "{{value}} km/h de moins",
       "faster": "{{value}} km/h de plus"
     },
     "brake": {
-      "none": "presque rien encore",
+      "none": "encore presque rien",
       "air": "l’air",
       "drogues": "deux petits parachutes",
       "mains": "trois grands parachutes",
@@ -161,13 +161,13 @@
   },
   "chapters": {
     "cold": {
-      "fill": "Temps écoulé depuis le début du remplissage",
+      "fill": "Depuis le début du remplissage",
       "empty": "Vide",
       "full": "Plein",
       "hydrogen": "Hydrogène",
       "oxygen": "Oxygène",
       "rocket": "Fusée entière",
-      "scale": "Le temps n’avance pas ici à une allure régulière. Huit minutes de montée et neuf jours de vol doivent tenir sur la même barre, si bien que certaines étapes défilent beaucoup plus vite que d’autres. La NASA a indiqué quand le remplissage de chaque réservoir a commencé et s’est terminé, et nous avons tracé nous-mêmes les niveaux entre les deux. En réalité, vous ne verriez ni l’hydrogène qui s’échappe, ni l’hélium qui le chasse, et à peine la flamme des quatre moteurs. Nous les avons donc rendus légèrement visibles. Nous avons aussi éclairci un peu les ombres, car dans l’espace elles seraient presque noires."
+      "scale": "Ici, le temps n’avance pas toujours à la même allure. Huit minutes de montée et neuf jours de vol doivent tenir sur la même barre, et certaines étapes défilent donc beaucoup plus vite que d’autres. La NASA a indiqué quand le remplissage de chaque réservoir a commencé et quand il s’est terminé. Entre les deux, c’est nous qui avons tracé les niveaux. En réalité, vous ne verriez ni l’hydrogène qui fuit, ni l’hélium qui le chasse, et à peine la flamme des quatre moteurs : nous les avons donc rendus légèrement visibles. Nous avons aussi un peu éclairci les ombres, car dans l’espace, elles seraient presque noires."
     },
     "boosters": {
       "burn": "Secondes depuis le décollage",
@@ -176,7 +176,7 @@
       "thrust": "Poussée des deux propulseurs",
       "share": "Part de la poussée totale",
       "left": "Propergol restant",
-      "scale": "La NASA n’a pas publié le détail de la montée d’Artemis II. L’altitude et la vitesse suivent donc le plan prévu pour ce vol, et la masse celle d’une fusée du même modèle lors de son vol de 2022. Entre les valeurs connues de la poussée, nous avons tracé la courbe nous-mêmes. Nous n’avons trouvé aucun chiffre sur la largeur du creux, celle que vous voyez est donc une estimation."
+      "scale": "La NASA n’a pas publié le détail de la montée d’Artemis II. Pour l’altitude et la vitesse, nous suivons donc son plan de vol, et pour la masse, le vol d’une fusée du même modèle en 2022. Entre les valeurs connues de la poussée, nous avons tracé la courbe nous-mêmes. Quant à la largeur du canal, nous n’avons trouvé aucun chiffre : celle que vous voyez est une estimation de notre part."
     },
     "core": {
       "drink": "Consommation des quatre moteurs",
@@ -185,36 +185,36 @@
       "burnValue": "environ 8 minutes",
       "flights": "Vols avant celui-ci",
       "story": "Son histoire",
-      "scale": "Pour la comparaison, nous avons compté 150 litres par baignoire. L’altitude et la vitesse suivent le plan de la NASA pour Artemis II, car les chiffres exacts du vol n’ont pas été publiés. En plein jour, la flamme de ces moteurs se voit encore moins qu’ici, nous l’avons donc rendue un peu plus lumineuse."
+      "scale": "Pour les baignoires, nous avons compté 150 litres chacune. L’altitude et la vitesse suivent le plan de la NASA pour Artemis II, car les chiffres exacts du vol n’ont pas été publiés. En plein jour, la flamme de ces moteurs est encore plus difficile à voir qu’ici : nous l’avons rendue un peu plus lumineuse."
     },
     "keep": {
       "chart": "Graphique de la vitesse au cours du temps. Lors du vrai vol, la fusée atteint environ 28 400 km/h au bout de 8 minutes environ. Si elle garde tout, elle n’atteint qu’environ 19 400 km/h et reste sous les 26 600 km/h qu’il lui faut pour ne pas retomber.",
       "need": "pour ne pas retomber",
       "lineDrop": "vrai vol",
-      "lineKeep": "garde tout",
+      "lineKeep": "en gardant tout",
       "mass": "Masse à l’arrêt des moteurs",
       "speed": "Vitesse à l’arrêt des moteurs",
       "needed": "Vitesse pour ne pas retomber",
       "neededValue": "environ 26 600 km/h",
-      "scale": "Une fusée qui garde tout n’a jamais volé. Nous avons donc calculé son vol nous-mêmes, avec le même propergol et les mêmes durées de fonctionnement. Le modèle s’arrête vers 60 km d’altitude, alors que la fusée tombe encore. La courbe du vrai vol suit le plan de la NASA. La vitesse nécessaire pour ne pas retomber est elle aussi le résultat de notre calcul. Ici, toutes les vitesses sont mesurées par rapport au sol."
+      "scale": "Personne n’a jamais fait voler une fusée qui garde tout. Nous avons donc calculé son vol nous-mêmes, avec le même propergol et les mêmes durées de fonctionnement. Le modèle s’arrête alors que la fusée tombe encore, à 60 km d’altitude environ. La courbe du vrai vol suit le plan de la NASA. La vitesse nécessaire pour ne pas retomber vient elle aussi de nos calculs. Ici, toutes les vitesses sont mesurées par rapport au sol."
     },
     "moon": {
       "pass": "Distance minimale à la surface de la Lune",
       "closer": "Plus près",
       "wider": "Plus loin",
-      "outcome": "Ce qui se passe",
-      "push": "La grande poussée, comparée à la vraie",
-      "back": "Retour près de la Terre après",
-      "scale": "Nous avons calculé cette trajectoire nous-mêmes à partir de la gravité de la Terre et de la Lune, et nous l’avons gardée plate, comme sur une feuille de papier. Presque tous les jours, elle correspond au vrai vol à 1 % près. Le curseur ne change que la force de la grande poussée, et nous avons laissé de côté les corrections que ferait un véritable équipage. Ici, la vitesse est mesurée par rapport au centre de la Terre, et non au sol. Les jours passent en quelques secondes. Quand vous appuyez sur « Tout le trajet », la Terre, la Lune et la distance qui les sépare sont à l’échelle."
+      "outcome": "Résultat",
+      "push": "Grande poussée, par rapport à la vraie",
+      "back": "De retour près de la Terre après",
+      "scale": "Nous avons calculé cette trajectoire nous-mêmes à partir de la gravité de la Terre et de la Lune, et nous l’avons tracée à plat, comme sur une feuille de papier. Pour presque chaque jour du vol, elle correspond à 1 % près à la trajectoire réelle. Le curseur ne change que la force de la grande poussée, et nous avons laissé de côté les corrections que ferait un véritable équipage. Ici, la vitesse est mesurée par rapport au centre de la Terre, et non au sol. Des jours entiers passent en quelques secondes. Quand vous appuyez sur « Tout le trajet », la Terre, la Lune et la distance qui les sépare sont à l’échelle."
     },
     "home": {
       "descent": "Temps avant l’amerrissage",
       "top": "Entrée dans l’air",
-      "sea": "En mer",
+      "sea": "Dans l’eau",
       "height": "Altitude",
       "speed": "Vitesse",
-      "brake": "Ce qui la freine",
-      "scale": "Pour la descente, la NASA n’a donné l’altitude et la vitesse qu’à quelques instants, et nous avons complété le reste. Les parties larguées s’éloignent ici plus lentement qu’en réalité, pour vous laisser le temps de les voir. Et la fusée en pointillés derrière la capsule n’est là que pour comparer."
+      "brake": "Ce qui freine la capsule",
+      "scale": "Pour la descente, la NASA n’a donné l’altitude et la vitesse qu’à quelques instants précis, et nous avons relié ces points nous-mêmes. Les parties larguées s’éloignent ici plus lentement qu’en réalité, pour vous laisser le temps de les voir. Quant à la fusée transparente derrière la capsule, elle n’est là que pour comparer."
     }
   },
   "parts": {
@@ -226,12 +226,12 @@
     "goneCore": "étage principal, 123 t en moins",
     "goneUpper": "étage supérieur, 10,5 t en moins",
     "goneModule": "module de service, 12 t en moins",
-    "goneTower": "tour et panneaux, 8 t en moins",
+    "goneTower": "tour et carénage, 8 t en moins",
     "hydrogenTank": "hydrogène, −253 °C",
     "oxygenTank": "oxygène, −183 °C",
     "propellant": "propergol solide",
-    "hollow": "creux",
-    "star": "creux en étoile",
+    "hollow": "canal",
+    "star": "canal en étoile",
     "igniter": "allumeur",
     "nozzle": "tuyère orientable",
     "oxygenPipe": "conduite d’oxygène",
@@ -260,52 +260,52 @@
   "sections": {
     "cold": {
       "title": "Si froid que le réservoir raccourcit",
-      "p1": "Nous sommes en Floride, le soir du 1er avril 2026. Presque au sommet de cette fusée, quatre personnes s’apprêtent à passer derrière la Lune, puis à revenir. Leur vol s’appelle <strong>Artemis II</strong>. La fusée mesure 98 mètres de haut et pèse environ 2 600 tonnes, mais neuf jours plus tard, il n’en rentrera qu’environ 9, soit une tonne sur 280. Où passe tout le reste ? Suivez le vol pour le découvrir, il ne dure ici qu’une minute et demie environ.",
-      "p2": "L’essentiel est brûlé en route, car environ 88 % des 2 600 tonnes sont du <strong>propergol</strong>, c’est-à-dire du carburant et l’oxygène qu’il lui faut pour brûler, puisqu’il n’y a pas d’air dans l’espace. Dans les deux propulseurs blancs, il est solide. La partie orange, au milieu, fonctionne au contraire avec deux liquides : 2 millions de litres d’hydrogène à −253 °C et 740 000 litres d’oxygène à −183 °C. Ils sont bien trop froids pour rester longtemps dans une fusée, on ne les embarque donc que le dernier jour. Ramenez le curseur au matin et remplissez les réservoirs vous-même.",
-      "p3": "L’hydrogène est si léger qu’il prend presque trois fois plus de place que l’oxygène, tout en pesant environ six fois moins. Comme les deux liquides s’évaporent sans cesse, on complète les réservoirs jusqu’aux dernières minutes avant le décollage. Une mousse les protège de l’air chaud. Elle était jaune clair au départ, et c’est le soleil qui l’a rendue orange. Malgré elle, le métal devient si froid qu’il se contracte : plein, le réservoir d’hydrogène mesure environ 15 cm de moins que vide, à peu près la longueur d’un stylo.",
-      "p4": "Le froid pose aussi problème au pied de la fusée, là où une conduite amène l’hydrogène à bord. Comme elle doit se détacher au décollage, les deux côtés du raccord sont simplement pressés l’un contre l’autre, avec entre eux un anneau souple, le <strong>joint</strong>. Au froid, ce joint se déforme, et l’hydrogène profite du moindre interstice, car ses molécules sont parmi les plus petites qui soient. Des fuites de ce genre ont empêché un lancement de la première fusée Artemis en 2022 et retardé ce vol d’un mois. Appuyez sur les boutons pour regarder à l’intérieur du raccord.",
-      "p5": "« Un joint » montre le raccord de ce vol, où un peu d’hydrogène se faufile le long de l’anneau. « Deux joints » montre le nouveau, avec un second anneau chargé d’arrêter ce que le premier laisse passer. La NASA l’a fabriqué pour le vol suivant, Artemis III, et fin 2026, la nouvelle fusée a rejoint le pas de tir pour l’essayer. Car seul le vrai froid montre si un joint tient. Voilà les réservoirs pleins. Pourtant, au décollage, l’essentiel de la poussée ne vient pas du tout de ces liquides."
+      "p1": "Nous sommes en Floride, le soir du 1er avril 2026. Presque tout en haut de cette fusée, quatre personnes sont installées dans la capsule Orion. Leur vol, <strong>Artemis II</strong>, va bientôt les emmener derrière la Lune. La fusée mesure 98 mètres de haut et pèse environ 2 600 tonnes. Pourtant, neuf jours plus tard, il n’en reviendra que 9 environ, soit une sur 280. Où passe tout le reste ? Suivez le vol pour le découvrir : ici, il ne dure qu’une minute et demie environ.",
+      "p2": "L’essentiel est brûlé en route. Sur ces 2 600 tonnes, environ 88 % sont du <strong>propergol</strong>, c’est-à-dire du carburant et l’oxygène qu’il lui faut pour brûler, car dans l’espace, il n’y a pas d’air. Dans les deux propulseurs blancs, ce propergol est solide. La partie orange, au milieu, fonctionne en revanche avec deux liquides : 2 millions de litres d’hydrogène à −253 °C et 740 000 litres d’oxygène à −183 °C. Des liquides aussi froids ne se gardent pas longtemps dans une fusée : on ne fait donc le plein que le dernier jour. Ramenez le curseur au matin et remplissez vous-même les réservoirs.",
+      "p3": "L’hydrogène est si léger qu’il prend presque trois fois plus de place que l’oxygène, tout en pesant environ six fois moins. Comme les deux liquides s’évaporent sans cesse, on complète les réservoirs jusqu’aux dernières minutes avant le décollage. Une mousse les protège de l’air chaud. Jaune clair au départ, elle est devenue orange au soleil. Malgré cette mousse, le métal devient si froid qu’il se contracte : une fois plein, le réservoir d’hydrogène mesure environ 15 cm de moins que lorsqu’il est vide, à peu près la longueur d’un stylo.",
+      "p4": "Le froid cause aussi des soucis au pied de la fusée, là où une conduite amène l’hydrogène à bord. Comme elle doit se détacher au décollage, les deux côtés du raccord sont simplement plaqués l’un contre l’autre, avec un anneau souple entre les deux : le <strong>joint</strong>. Or le froid déforme ce joint, et l’hydrogène se glisse dans le moindre interstice, car ses molécules sont parmi les plus petites qui soient. En 2022, des fuites de ce genre ont fait annuler un lancement de la première fusée Artemis, puis elles ont retardé ce vol-ci d’un mois. Appuyez sur les boutons pour regarder à l’intérieur du raccord.",
+      "p5": "« Un joint » montre le raccord de ce vol : un peu d’hydrogène réussit à franchir l’anneau. « Deux joints » montre le nouveau modèle, où un second anneau doit arrêter ce que le premier laisse passer. La NASA l’a construit pour le vol suivant, Artemis III, et fin 2026, la nouvelle fusée a rejoint le pas de tir pour le mettre à l’essai. Car seul le vrai froid permet de savoir si un joint tient. Voilà, les réservoirs sont pleins. Pourtant, au décollage, le gros de la poussée ne vient pas du tout de ces liquides."
     },
     "boosters": {
       "title": "Des propulseurs impossibles à éteindre",
-      "p1": "Au décollage, la fusée pousse aussi fort qu’environ 36 gros-porteurs à pleine puissance. Près de 80 % de cette force vient des deux <strong>propulseurs d’appoint</strong>, les hautes fusées blanches et minces placées de chaque côté. Ce sont aussi eux qui portent le reste : sur le pas de tir, toute la fusée repose sur eux. Ici, ils sont en coupe pour que vous puissiez voir à l’intérieur.",
-      "p2": "Vous n’y trouverez aucun liquide. Le propergol est solide et ressemble un peu à une gomme, car c’est du caoutchouc qui le lie. Le carburant est de la poudre d’aluminium, et une sorte de sel fournit l’oxygène. Un creux traverse le tout de haut en bas. L’allumeur, au sommet, enflamme d’un seul coup toute la paroi de ce creux, et le feu progresse ensuite vers l’extérieur. Déplacez le curseur et regardez le creux s’élargir.",
-      "p3": "Avez-vous remarqué ce que fait la poussée ? Elle reste d’abord à peu près stable, puis elle baisse, et plus tard elle remonte encore une fois avant que le feu ne faiblisse. Tout cela est voulu. La poussée dépend de la surface qui brûle, et c’est la forme du creux qui décide de cette surface. Voilà pourquoi, tout en haut, il dessine une étoile à 12 branches, et pourquoi la poussée faiblit après 70 secondes environ, juste quand l’air appuie le plus fort sur la fusée.",
-      "p4": "Chaque propulseur brûle environ 5 tonnes par seconde pendant à peu près deux minutes, et personne ne peut l’arrêter. Impossible d’étouffer ce feu, puisqu’il apporte son propre oxygène. Les quatre moteurs du milieu, eux, peuvent être coupés. C’est pour cela qu’ils démarrent en premier, environ 6 secondes avant le décollage : si quelque chose ne va pas, on a encore le temps de les arrêter. Les propulseurs ne s’allument que lorsque les quatre tournent à pleine puissance, et à partir de là, il faut partir.",
-      "p5": "Au bout de 2 minutes et 9 secondes, les propulseurs sont épuisés. La fusée se trouve alors à environ 48 km d’altitude et file à environ 5 100 km/h. De petits moteurs écartent les deux enveloppes vides, qui tombent dans l’Atlantique. Personne ne va les chercher. Avec des parachutes et tout ce qui va avec, la fusée pèserait environ 9 tonnes de plus et pourrait emporter moins de charge vers la Lune. Désormais, la partie orange du milieu doit donc pousser toute seule."
+      "p1": "Au décollage, la fusée pousse aussi fort qu’environ 36 gros-porteurs à pleine puissance. Environ 80 % de cette force vient des deux <strong>propulseurs d’appoint</strong>, les hautes fusées blanches et minces placées de chaque côté. Ils portent aussi tout le reste : sur le pas de tir, c’est sur eux que repose la fusée entière. Nous les avons ouverts en coupe pour que vous puissiez regarder à l’intérieur.",
+      "p2": "Vous n’y trouverez aucun liquide. Ici, le propergol est solide et ressemble un peu à une gomme, car c’est du caoutchouc qui lie le tout. Le carburant, c’est de la poudre d’aluminium, et l’oxygène vient d’une sorte de sel. Un canal vide traverse ce mélange en son milieu, de haut en bas. Au sommet, l’allumeur enflamme d’un seul coup toute la paroi de ce canal, puis le feu gagne peu à peu vers l’extérieur. Déplacez le curseur et regardez le canal s’élargir.",
+      "p3": "Avez-vous remarqué comment évolue la poussée ? Elle reste d’abord à peu près stable, puis elle baisse, et elle remonte encore une fois avant que le feu ne faiblisse. Tout cela est voulu. La poussée dépend de la surface qui brûle, et cette surface dépend de la forme du canal. Voilà pourquoi, dans la partie haute, le canal dessine une étoile à 12 branches, et pourquoi la poussée est plus faible au bout de 70 secondes environ, juste au moment où l’air appuie le plus fort sur la fusée.",
+      "p4": "Chaque propulseur brûle environ 5 tonnes par seconde pendant à peu près deux minutes, et personne ne peut l’arrêter. Le feu apporte son propre oxygène, il est donc impossible de l’étouffer. Les quatre moteurs du milieu, eux, peuvent être coupés. C’est pour cela qu’ils démarrent en premier, environ 6 secondes avant le décollage : si quelque chose ne va pas, il est encore temps de les arrêter. Les propulseurs ne s’allument qu’une fois les quatre moteurs à pleine puissance, et dès cet instant, la fusée doit partir.",
+      "p5": "Au bout de 2 minutes et 9 secondes, les propulseurs ont tout brûlé. La fusée est alors à environ 48 km d’altitude et file à environ 5 100 km/h. De petits moteurs écartent les deux enveloppes vides, qui tombent dans l’Atlantique. Personne ne va les repêcher. Avec les parachutes et l’équipement qu’il faudrait pour cela, la fusée pèserait environ 9 tonnes de plus et pourrait emporter moins de charge vers la Lune. C’est donc à la partie orange, au milieu, de pousser seule désormais."
     },
     "core": {
       "title": "Des moteurs de navette pour la Lune",
-      "p1": "La partie orange de la fusée s’appelle l’<strong>étage principal</strong>. Un étage est une partie de fusée qui a ses propres réservoirs et ses propres moteurs. Celui-ci a quatre moteurs en bas et, au-dessus, deux immenses réservoirs, celui d’oxygène en haut et celui d’hydrogène en dessous. Ils sont ici en coupe, et vous pouvez les regarder se vider.",
-      "p2": "Pour atteindre les moteurs, l’oxygène doit contourner le réservoir d’hydrogène. C’est pourquoi ses deux conduites descendent à l’extérieur de la fusée. Il y passe énormément de liquide : ensemble, les quatre moteurs avalent chaque seconde environ 5 700 litres d’oxygène et d’hydrogène, de quoi remplir à peu près 38 baignoires. Même des réservoirs aussi grands sont donc presque vides au bout de 8 minutes environ.",
-      "p3": "Avec de tels moteurs, on s’attend à une immense flamme éclatante. Mais regardez bien : elle est pâle et se voit à peine. Quand l’hydrogène brûle, il donne de la vapeur d’eau, sans suie ni fumée. Le feu si vif du décollage venait des propulseurs.",
-      "p4": "Ce type de moteur est plus ancien que la fusée. Il a été conçu pour la navette spatiale américaine, qui partait dans l’espace, se posait sur une piste comme un avion et rapportait ses moteurs. Trois des quatre moteurs de cette fusée avaient déjà fait ce voyage. Appuyez sur un numéro pour savoir combien de fois chacun a volé.",
-      "p5": "Cette fois, personne ne les rapporte. Au bout de 8 minutes environ, les moteurs s’arrêtent, à environ 156 km d’altitude et à environ 28 400 km/h. Quelques secondes plus tard, l’étage entier se détache, soit environ 123 tonnes, moteurs compris. Il brûle en grande partie dans l’air, et le reste tombe dans le Pacifique. Autrefois, de tels moteurs revenaient de l’espace vol après vol. Pourquoi les jeter maintenant ?"
+      "p1": "La partie orange de la fusée s’appelle l’<strong>étage principal</strong>. Un étage, c’est une partie de fusée qui a ses propres réservoirs et ses propres moteurs. Celui-ci a quatre moteurs en bas et, au-dessus, deux immenses réservoirs : l’oxygène en haut, l’hydrogène en dessous. Ici, ils sont ouverts en coupe, et vous pouvez les regarder se vider.",
+      "p2": "Pour arriver aux moteurs, l’oxygène doit contourner le réservoir d’hydrogène. C’est pourquoi ses deux conduites descendent le long de la fusée, à l’extérieur. Et le débit est énorme : à eux quatre, les moteurs avalent chaque seconde environ 5 700 litres d’oxygène et d’hydrogène, de quoi remplir à peu près 38 baignoires. Voilà pourquoi même des réservoirs aussi grands sont presque vides au bout de 8 minutes environ.",
+      "p3": "Avec de tels moteurs, on s’attend à une immense flamme éclatante. Mais regardez bien : elle est pâle et se voit à peine. En brûlant, l’hydrogène se transforme en vapeur d’eau, sans suie ni fumée. Le feu si vif du décollage, lui, venait des propulseurs.",
+      "p4": "Ce type de moteur est plus ancien que la fusée elle-même. Il a été conçu pour la navette spatiale américaine, qui partait dans l’espace, se posait sur une piste comme un avion et ramenait ses moteurs avec elle. Sur les quatre moteurs de cette fusée, trois avaient déjà fait ce voyage. Appuyez sur un numéro pour savoir combien de fois chacun a volé.",
+      "p5": "Cette fois, personne ne les ramène. Au bout de 8 minutes environ, les moteurs s’arrêtent. La fusée est alors à environ 156 km d’altitude et file à environ 28 400 km/h. Quelques secondes plus tard, l’étage entier se détache avec ses moteurs, soit environ 123 tonnes. La plus grande partie brûle dans l’air, et le reste tombe dans le Pacifique. Autrefois, de tels moteurs revenaient de l’espace vol après vol. Alors pourquoi les jeter maintenant ?"
     },
     "keep": {
       "title": "Pourquoi la fusée s’allège en route",
-      "p1": "Un réservoir vide ne sert plus à rien, mais les moteurs doivent continuer à le pousser. La fusée se débarrasse donc de tout ce dont elle n’a plus besoin : d’abord les propulseurs, puis la tour au sommet, et pour finir même l’étage orange avec ses moteurs. Et si elle gardait tout ?",
-      "p2": "Appuyez sur « Tout garder » pour essayer. Le propergol et les moteurs restent les mêmes, mais la fusée emporte maintenant près de 200 tonnes de parties vides. Le graphique montre comment elle accélère dans les deux cas, et la ligne en pointillés indique la vitesse qu’il lui faut pour ne pas retomber. Appuyez ensuite sur « S’alléger en route » et comparez.",
-      "p3": "Au début, les deux courbes se suivent de près. Mais quand les moteurs s’arrêtent, la fusée légère vole à environ 28 400 km/h, et la lourde à environ 19 400 km/h seulement. C’est à peu près un tiers de moins, et cela ne suffit pas. La fusée lourde redescend et finirait dans l’océan. Même les moteurs plus petits, situés plus haut, ne pourraient pas la sauver.",
-      "p4": "Mais pourquoi faut-il aller si vite, puisqu’elle est déjà si haut ? Parce que tout ce qui est en hauteur finit par retomber. La fusée ne monte donc pas simplement tout droit, elle file surtout à l’horizontale. Entre la 4e et la 7e minute environ, elle ne gagne qu’à peu près 33 km d’altitude, mais elle va presque trois fois plus vite. À environ 26 600 km/h, elle tombe toujours, mais la Terre est ronde, et sa surface s’incurve tout aussi vite sous elle. Elle tombe ainsi autour de la Terre sans jamais toucher le sol. C’est ce qu’on appelle une <strong>orbite</strong>.",
-      "p5": "Chaque partie s’en va donc dès que son travail est fini : les propulseurs après 2 minutes environ, la tour après 3 et l’étage orange après 8. La tour est là pour éloigner l’équipage de la fusée si les choses tournent mal au début du vol. Pour voir tout ce qui a déjà disparu, utilisez « Ce qui manque », le bouton avec la fusée en pointillés, que vous pouvez activer et désactiver. Des 2 600 tonnes, il en reste environ 61. Or la Lune est encore à 400 000 km environ. Est-ce assez pour y aller ?"
+      "p1": "Un réservoir vide ne sert plus à rien, mais les moteurs doivent quand même le pousser. La fusée se débarrasse donc de tout ce dont elle n’a plus besoin : d’abord les propulseurs, puis la tour au sommet, et pour finir l’étage orange lui-même, avec ses moteurs. Et si elle gardait tout ?",
+      "p2": "Appuyez sur « Tout garder » pour voir. Le propergol et les moteurs restent les mêmes, mais la fusée traîne maintenant près de 200 tonnes de parties vides. Le graphique montre comment elle prend de la vitesse dans les deux cas. La ligne en pointillés, c’est la vitesse qu’il lui faut pour ne pas retomber. Appuyez ensuite sur « S’alléger en route » et comparez.",
+      "p3": "Au début, les deux courbes se suivent de près. Mais quand les moteurs s’arrêtent, la fusée légère vole à environ 28 400 km/h, et la lourde à environ 19 400 km/h seulement. C’est à peu près un tiers de moins, et cela ne suffit pas. La fusée lourde redescend vers l’atmosphère et finirait dans l’océan. Même les moteurs plus petits, placés plus haut dans la fusée, ne pourraient pas la sauver.",
+      "p4": "Mais pourquoi faut-il aller si vite, puisqu’elle est déjà si haut ? Parce que tout ce qui est en hauteur finit par retomber. C’est pourquoi la fusée ne monte pas simplement tout droit : elle file surtout à l’horizontale. Entre la 4e et la 7e minute environ, elle ne gagne qu’à peu près 33 km d’altitude, mais elle va presque trois fois plus vite. À environ 26 600 km/h, elle tombe toujours, mais comme la Terre est ronde, sa surface se dérobe tout aussi vite sous la fusée. Celle-ci tombe donc autour de la Terre sans jamais toucher le sol. C’est ce qu’on appelle une <strong>orbite</strong>.",
+      "p5": "Chaque partie s’en va donc dès qu’elle a fini son travail : les propulseurs au bout de 2 minutes environ, la tour au bout de 3 et l’étage orange au bout de 8. Cette tour, la tour de sauvetage, est là pour arracher l’équipage à la fusée si les choses tournent mal au début du vol. Pour voir tout ce qui a déjà disparu, utilisez « Ce qui manque », le bouton avec la fusée en pointillés. Sur un téléphone, il se trouve derrière le bouton aux deux petits curseurs. Sur les 2 600 tonnes, il en reste environ 61. Or la Lune est encore à 400 000 km environ. Est-ce suffisant pour y aller ?"
     },
     "moon": {
-      "title": "La Lune fait faire demi-tour à Orion",
-      "p1": "C’est assez, mais <strong>Orion</strong>, le vaisseau de l’équipage, ne part pas tout de suite vers la Lune. Il fait d’abord un long tour de la Terre, qui l’en éloigne d’environ 70 000 km. C’est l’étage supérieur, la dernière partie de la fusée, qui l’a lancé sur ce chemin avant de rester en arrière, moins de trois heures et demie après le décollage. Ce tour dure presque une journée entière. L’équipage en profite pour tester l’alimentation en air, les commandes et la radio, tant que la Terre n’est qu’à quelques heures.",
-      "p2": "À la fin de ce tour, Orion repasse à toute allure près de la Terre et allume cette fois son propre moteur, pendant 5 minutes et 50 secondes. Il y consomme environ 3 tonnes de propergol et gagne environ 1 400 km/h. Il n’en faut pas plus, car la fusée a déjà fait le plus gros du travail. Orion continue ensuite sur son élan pendant huit jours environ, jusqu’à la Lune et retour. En chemin, il n’y a que quatre minuscules corrections, qui ne changent sa vitesse que d’environ 23 km/h en tout.",
-      "p3": "Comment fait-il alors demi-tour sans grande poussée ? C’est la Lune qui s’en charge. La trajectoire est calculée pour que sa gravité la courbe et renvoie Orion vers la Terre. Même si le moteur principal était tombé en panne après la grande poussée, l’équipage serait rentré, avec seulement de petites corrections. Le vrai vol est passé à 6 545 km de la surface de la Lune. Choisissez une autre distance avec le curseur, puis appuyez sur « Lancer » et suivez Orion jusqu’au bout.",
-      "p4": "De toutes les distances du curseur, seule la vraie ramène l’équipage chez lui. Si Orion passe plus près, la Lune courbe trop sa trajectoire, et il manque la Terre. S’il passe plus loin, elle ne la courbe pas assez, et il plonge dans l’air selon une pente bien trop raide. Et il suffit de très peu : au moment de la grande poussée, environ 1 km/h de plus ou de moins, c’est déjà trop. Voilà à quoi servent les petites corrections en chemin.",
-      "p5": "Remettez le curseur sur 6 545 km et appuyez sur « À côté d’Orion ». Vous avez sous les yeux la face cachée de la Lune, que l’on ne voit jamais depuis la Terre. Bientôt, la petite Terre disparaît derrière le bord de la Lune, et pendant environ 40 minutes, il n’y a plus de contact radio. Au milieu de ce silence, Reid Wiseman, Victor Glover, Christina Koch et Jeremy Hansen se trouvent à 406 771 km de la Terre, plus loin que quiconque avant eux. C’est là qu’Orion est le plus lent, à environ 1 500 km/h. Mais à partir de maintenant, il retombe vers la Terre pendant quatre jours, de plus en plus vite. Comment arrêter un tel bolide ?"
+      "title": "La Lune renvoie Orion vers la Terre",
+      "p1": "Oui, cela suffit. Mais <strong>Orion</strong>, le vaisseau de l’équipage, ne part pas tout de suite vers la Lune. Il fait d’abord un long tour de la Terre et s’en éloigne jusqu’à environ 70 000 km. C’est l’étage supérieur, la dernière partie de la fusée, qui l’a lancé sur ce chemin, avant d’être largué à son tour, moins de trois heures et demie après le décollage. Ce tour dure presque une journée entière. L’équipage en profite pour tester l’alimentation en air, les commandes et la radio, tant que la Terre n’est qu’à quelques heures.",
+      "p2": "À la fin de ce tour, Orion repasse à toute allure près de la Terre. Cette fois, c’est son propre moteur qui le pousse, pendant 5 minutes et 50 secondes. Le vaisseau consomme environ 3 tonnes de propergol et gagne environ 1 400 km/h. Il n’en faut pas plus, car la fusée a déjà fait le plus gros du travail. À partir de là, Orion file sur son élan pendant huit jours environ, jusqu’à la Lune et retour. Sur tout ce trajet, il n’y a que quatre minuscules corrections, qui ne changent sa vitesse que d’environ 23 km/h au total.",
+      "p3": "Mais alors, comment fait-il demi-tour sans grande poussée ? C’est la Lune qui s’en charge. La trajectoire est calculée pour que la gravité de la Lune la courbe et renvoie Orion vers la Terre. Même si le moteur principal était tombé en panne après la grande poussée, l’équipage serait rentré quand même, avec seulement de petites corrections. Le vrai vol est passé à 6 545 km de la surface de la Lune. Choisissez une autre distance avec le curseur, puis appuyez sur le bouton de lecture et suivez Orion jusqu’au bout.",
+      "p4": "De toutes les distances du curseur, seule la vraie ramène l’équipage à la maison. Si Orion passe plus près, la Lune courbe trop sa trajectoire, et il manque la Terre. S’il passe plus loin, elle ne la courbe pas assez, et il plonge dans l’air sur une pente bien trop raide. Et il suffit de très peu : au moment de la grande poussée, environ 1 km/h de plus ou de moins, c’est déjà trop. C’est à cela que servent les petites corrections en route.",
+      "p5": "Remettez le curseur sur 6 545 km et appuyez sur « À côté d’Orion ». Vous avez sous les yeux la face cachée de la Lune, que personne ne peut jamais voir depuis la Terre. Bientôt, la Terre, toute petite, disparaît derrière le bord de la Lune, et pendant environ 40 minutes, il n’y a plus de contact radio. Au milieu de ce silence, Reid Wiseman, Victor Glover, Christina Koch et Jeremy Hansen se trouvent à 406 771 km de la Terre, plus loin que quiconque avant eux. C’est là qu’Orion est le plus lent, à environ 1 500 km/h. Mais à partir de maintenant, il retombe vers la Terre pendant quatre jours, de plus en plus vite. Comment arrêter un tel bolide ?"
     },
     "home": {
       "title": "Comment la capsule freine sans moteur",
-      "p1": "Environ 34 minutes avant l’amerrissage, Orion largue sa partie arrière, le <strong>module de service</strong>. Celui-ci a fini son travail et brûle dans l’air, avec le moteur principal et les panneaux solaires. Il ne reste que la capsule et les quatre personnes à son bord. Elle mesure 5 mètres de large et n’a plus de gros moteur pour freiner.",
-      "p2": "Mais elle a l’air. La capsule tourne son côté plat vers l’avant et rencontre l’air à 122 km d’altitude, à environ 38 400 km/h, soit à peu près 40 fois la vitesse d’un avion de ligne. Pour l’arrêter avec un moteur, il faudrait une quantité énorme de propergol, et tout cela aurait dû faire aussi le tour de la Lune. L’air, lui, est déjà sur place. Faites défiler les 14 dernières minutes avec le curseur et observez la vitesse.",
-      "p3": "La capsule va si vite que l’air devant elle n’a pas le temps de s’écarter. Il se comprime et devient si chaud qu’il brille, à plus de 2 200 °C. Sur le côté plat, le <strong>bouclier thermique</strong> est fait pour s’user : il se carbonise et s’érode lentement, en emportant la chaleur avec lui. Derrière lui, la cabine reste à environ 24 °C. En revanche, pendant 6 minutes environ, aucun signal radio ne traverse cet air brûlant.",
-      "p4": "Mais le bouclier peut aussi perdre plus de matière que prévu. Quand la première capsule Artemis est revenue en 2022, sans équipage, il manquait des morceaux carbonisés à 103 endroits. Du gaz s’était formé dans le matériau brûlant et l’avait fissuré, faute de pouvoir s’échapper. La cabine était malgré tout restée sûre. Artemis II a ensuite volé avec le même type de bouclier, mais en traversant l’air par un chemin plus court, et cette fois il n’y avait que 9 endroits de ce genre.",
-      "p5": "À environ 7 km au-dessus de la mer, deux petits parachutes s’ouvrent, suivis une minute plus tard des trois grands, larges de 35 mètres chacun. À la fin, la capsule ne descend plus qu’à environ 30 km/h, l’allure d’un cycliste pressé. Puis elle touche l’eau du Pacifique, 9 jours, 1 heure et 32 minutes après le décollage.",
-      "p6": "Quand la capsule flotte sur l’eau, appuyez sur « Ce qui manque », le bouton avec la fusée en pointillés. Derrière la capsule se dresse alors tout ce qui a décollé de Floride, sur 98 mètres de haut. Des 2 600 tonnes, seules 9 environ sont rentrées, à peu près autant que six voitures. Le reste a brûlé ou est resté en chemin, et le prochain vol aura besoin d’une fusée entièrement neuve. Alors, la prochaine fois que vous verrez une telle fusée s’élever dans la lumière du soir, cherchez la petite capsule près du sommet. C’est la seule partie qui revient."
+      "p1": "Environ 34 minutes avant l’amerrissage, Orion largue sa partie arrière, le <strong>module de service</strong>. Celui-ci a fini son travail et brûle dans l’air, avec le moteur principal et les panneaux solaires. Il ne reste plus que la capsule, avec les quatre personnes à son bord. Elle mesure 5 mètres de large et n’a plus de gros moteur pour freiner.",
+      "p2": "Mais il lui reste l’air. La capsule tourne son côté plat vers l’avant et atteint les premières couches d’air à 122 km d’altitude, à environ 38 400 km/h. C’est à peu près 40 fois la vitesse d’un avion de ligne. Pour arrêter la capsule avec un moteur, il faudrait une quantité énorme de propergol, et il aurait fallu emporter tout cela autour de la Lune. L’air, lui, est déjà sur place. Parcourez les 14 dernières minutes avec le curseur et observez la vitesse.",
+      "p3": "La capsule va si vite que l’air devant elle n’a pas le temps de s’écarter. Il se comprime et devient si chaud qu’il brille, à plus de 2 200 °C. Sur le côté plat, le <strong>bouclier thermique</strong> est fait pour s’user : il se carbonise, s’érode lentement et emporte ainsi la chaleur. Derrière lui, dans la cabine, il fait toujours environ 24 °C. En revanche, pendant 6 minutes environ, aucun signal radio ne traverse cet air incandescent.",
+      "p4": "Mais le bouclier peut aussi perdre plus de matière que prévu. Quand la première capsule Artemis est revenue en 2022, sans équipage, des morceaux carbonisés manquaient à 103 endroits. Du gaz s’était formé dans le matériau brûlant et, faute de pouvoir s’échapper, l’avait fissuré. Malgré cela, la cabine était restée sûre. Artemis II a ensuite volé avec le même type de bouclier, mais en prenant un chemin plus court à travers l’air, et cette fois, il n’y avait que 9 endroits de ce genre.",
+      "p5": "À environ 7 km au-dessus de la mer, deux petits parachutes s’ouvrent, suivis une minute plus tard des trois grands, larges de 35 mètres chacun. À la fin, la capsule ne descend plus qu’à environ 30 km/h, l’allure d’un cycliste pressé. Puis elle amerrit dans le Pacifique, 9 jours, 1 heure et 32 minutes après le décollage.",
+      "p6": "Quand la capsule flotte sur l’eau, appuyez sur « Ce qui manque », le bouton avec la fusée en pointillés. Derrière elle se dresse alors, sur 98 mètres de haut, tout ce qui a décollé de Floride. Sur les 2 600 tonnes, seules 9 environ sont rentrées, à peu près le poids de six voitures familiales. Le reste a brûlé ou est resté en chemin, et pour le vol suivant, il faudra une fusée entièrement neuve. Alors, la prochaine fois que vous verrez une telle fusée s’élever dans la lumière du soir, cherchez la petite capsule, près du sommet. C’est la seule partie qui revient."
     }
   }
 }
