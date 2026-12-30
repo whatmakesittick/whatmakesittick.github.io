@@ -25,6 +25,7 @@ type Random = () => number;
 const SEED = 414;
 const SMALL_SHARE = 0.24;
 const SOFTEST = 14;
+export const WISP = -1;
 
 function many<T>(count: number, make: (share: number, index: number) => T): readonly T[] {
   return Array.from({ length: count }, (_, index) => make(index / count, index));
@@ -206,44 +207,55 @@ interface Vent {
   readonly side: number;
   readonly front: number;
   readonly drift: Point;
-  readonly count: number;
   readonly size: number;
+  readonly widen: number;
+  readonly cover: number;
 }
 
 const VENTS: readonly Vent[] = [
-  { along: 62.6, side: 3.6, front: 2.6, drift: [30, 2.5, 13], count: 30, size: 1.5 },
-  { along: 75.2, side: 2, front: 1.8, drift: [20, 1, 9], count: 18, size: 0.9 },
-  { along: 47.4, side: 3.2, front: 3, drift: [22, -7, 12], count: 18, size: 1.1 },
-  { along: 7.4, side: 3.5, front: 3.2, drift: [20, -8, 15], count: 18, size: 1.9 },
-  { along: 7.4, side: -3.5, front: 3.2, drift: [-13, -8, 17], count: 16, size: 1.7 },
+  { along: 62.6, side: 3.2, front: 2.4, drift: [44, -5, 15], size: 1.4, widen: 0.2, cover: 1 },
+  { along: 75.2, side: 1.8, front: 1.6, drift: [27, -2, 9], size: 0.8, widen: 0.16, cover: 0.9 },
+  { along: 47.4, side: 3.1, front: 2.9, drift: [30, -10, 12], size: 1, widen: 0.19, cover: 0.95 },
+  { along: 7.4, side: 3.3, front: 3.1, drift: [30, -9, 17], size: 1.8, widen: 0.27, cover: 1 },
+  { along: 7.4, side: -3.3, front: 3.1, drift: [-18, -9, 19], size: 1.7, widen: 0.29, cover: 1 },
+  { along: 5.6, side: 0.6, front: 4.4, drift: [8, -8, 28], size: 1.8, widen: 0.28, cover: 0.9 },
 ];
-const VENT_LAP = 11;
+const VENT_LAP = 13;
+const PUFFS_APART = { full: 0.55, few: 0.8 } as const;
+const BILLOW = { turns: 5, wide: 0.42 } as const;
 const FUELLED_FROM = MOMENTS.filling + 4000;
 
 function vapour(random: Random, scale: number): Emitter {
-  const puffs = VENTS.flatMap((vent) =>
-    many(Math.max(2, Math.round(vent.count * scale)), (share) => ({
+  const apart = scale < 1 ? PUFFS_APART.few : PUFFS_APART.full;
+  const puffs = VENTS.flatMap((vent) => {
+    const reach = Math.hypot(...vent.drift);
+    const growth = 1 + (vent.widen * reach) / vent.size;
+    return many(Math.ceil(Math.log(growth) / Math.log1p(apart * vent.widen)), (share) => ({
       vent,
+      growth,
       share,
       sway: random() * FULL_TURN,
-      wide: 0.75 + 0.5 * random(),
-    })),
-  );
+      wide: 0.9 + 0.35 * random(),
+    }));
+  });
   return ({ seconds, pad, pose }, clock) => {
     if (pad.vapour <= 0 || seconds < FUELLED_FROM || pose.focus !== PAD_FOCUS) return [];
-    return puffs.map(({ vent, share, sway, wide }) => {
+    return puffs.map(({ vent, growth, share, sway, wide }) => {
       const lap = (share + clock / VENT_LAP) % 1;
-      const [dx, dy, dz] = scaled(vent.drift, lap ** 0.85);
+      const grown = growth ** lap;
+      const out = (grown - 1) / (growth - 1);
+      const [dx, dy, dz] = scaled(vent.drift, out);
       const [x, y, z] = axisPoint(pose, vent.along, vent.side, vent.front);
-      const swing = lap * 1.7;
+      const size = vent.size * grown * wide;
+      const billow = BILLOW.wide * vent.size * (grown - 1);
       return {
-        x: x + dx + Math.sin(sway + lap * 5) * swing * 0.5,
-        y: y + dy + Math.cos(sway * 2 + lap * 4) * swing,
-        z: z + dz + Math.sin(sway * 3 + lap * 3) * swing * 0.6,
-        size: vent.size * wide * (0.7 + 4.4 * lap ** 0.8),
+        x: x + dx + Math.sin(sway + lap * BILLOW.turns) * billow * 0.5,
+        y: y + dy + Math.cos(sway * 2 + lap * BILLOW.turns) * billow,
+        z: z + dz + Math.sin(sway * 3 + lap * BILLOW.turns) * billow * 0.6,
+        size,
         age: SOFTEST,
-        cover: smoothstep(lap, 0, 0.05) * (1 - lap) ** 1.1 * 0.78 * pad.vapour,
-        dirt: 0,
+        cover: smoothstep(lap, 0, 0.04) * (1 - smoothstep(lap, 0.4, 1)) * vent.cover * pad.vapour,
+        dirt: WISP,
         glow: 0,
       };
     });
