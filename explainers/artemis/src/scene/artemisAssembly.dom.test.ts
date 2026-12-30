@@ -115,7 +115,10 @@ function framesUntilStill(): number {
   return Infinity;
 }
 
-afterEach(() => assembly.dispose());
+afterEach(() => {
+  assembly.dispose();
+  vi.unstubAllGlobals();
+});
 
 describe('the Artemis scene', () => {
   it('has every anchor inside its root', () => {
@@ -173,6 +176,64 @@ describe('the Artemis scene', () => {
     expect(core.z).toBeLessThan(-15);
     expect(tower.y).toBeGreaterThan(core.y + 50);
     expect(isShown(named('pad'))).toBe(false);
+  });
+
+  it('hides the ghosts under the parachutes', () => {
+    build(stateAt(92, 'whole', { gone: true }), true);
+    expect(isShown(named('ghosts'))).toBe(true);
+    assembly.setState(stateAt(96, 'chutes', { gone: true }));
+    expect(isShown(named('ghosts'))).toBe(false);
+    assembly.setState(stateAt(99.8, 'standing', { gone: true }));
+    expect(isShown(named('ghosts'))).toBe(true);
+  });
+
+  it('draws the flight path only where it is clean', () => {
+    build(stateAt(50, 'upper', { path: true }));
+    const isDrawn = (unit: number, view: CameraView) => {
+      assembly.setState(stateAt(unit, view, { path: true }));
+      return isShown(named('trail'));
+    };
+    expect(isDrawn(8, 'pad')).toBe(false);
+    expect(isDrawn(62, 'orbit')).toBe(true);
+    expect(isDrawn(72, 'moon')).toBe(false);
+    expect(isDrawn(80, 'orbit')).toBe(true);
+    [88, 93.5, 95, 97, 99.5].forEach((unit) =>
+      expect(isDrawn(unit, 'chutes'), `${unit}`).toBe(false),
+    );
+  });
+
+  it('shows propellant in the open boosters until they burn out', () => {
+    build(stateAt(26.5, 'booster', { look: 'cut' }), true);
+    expect(isShown(anchor('propellant'))).toBe(true);
+    const full = shownMeshes();
+    assembly.setState(stateAt(28.5, 'booster', { look: 'cut' }));
+    expect(shownMeshes()).toBe(full - 2);
+  });
+
+  it('turns Orion slowly before the capsule leaves, and turns the capsule back', () => {
+    build(stateAt(77.9, 'orbit'));
+    const turnOf = (unit: number, name: string) => {
+      assembly.setState(stateAt(unit, 'orbit'));
+      return named(name).rotation.y;
+    };
+    expect(turnOf(78, 'cabin')).toBe(0);
+    let last = 0;
+    for (let unit = 78; unit <= 82; unit += 0.05) {
+      const turn = turnOf(unit, 'cabin');
+      expect(turn - last).toBeLessThan(0.02);
+      last = turn;
+    }
+    expect(last).toBeCloseTo(Math.PI / 4, 3);
+    expect(turnOf(88, 'cabin')).toBeCloseTo(0, 6);
+  });
+
+  it('lets go of Moon pictures that arrive after the end', async () => {
+    const close = vi.fn();
+    vi.stubGlobal('createImageBitmap', async () => ({ close }));
+    build(stateAt(0));
+    assembly.dispose();
+    await settle();
+    expect(close).toHaveBeenCalledTimes(2);
   });
 
   it('moves the Earth, the Moon and Orion onto the map in the path view', () => {
