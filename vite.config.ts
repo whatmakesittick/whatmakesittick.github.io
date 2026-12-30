@@ -45,7 +45,11 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
-            { name: THREE_CHUNK, test: THREE_MODULES },
+            {
+              name: (id, context) => (isExplainerOnlyPackage(id, context) ? null : THREE_CHUNK),
+              debugName: THREE_CHUNK,
+              test: THREE_MODULES,
+            },
             {
               name: (id, context) =>
                 !pageChunk(id, context) || needsScene(id, context) ? null : 'shared',

@@ -71,8 +71,8 @@ export function fullShape(profile: SectionProfile): Shape {
   const { boundary, openings } = profile;
   const mirror = mirrored(boundary).reverse().slice(1, -1);
   const shape = new Shape([...boundary, ...mirror]);
-  shape.holes = openings.map((opening) =>
-    circlePath(new Vector2(opening.center, 0), opening.radius),
+  shape.holes.push(
+    ...openings.map((opening) => circlePath(new Vector2(opening.center, 0), opening.radius)),
   );
   return shape;
 }

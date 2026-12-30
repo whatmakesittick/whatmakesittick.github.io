@@ -39,13 +39,14 @@ function toothedOutline(): Vector2[] {
 
 function discGeometry(): BufferGeometry {
   const shape = new Shape(toothedOutline());
-  shape.holes = Array.from({ length: FLYWHEEL.holeCount }, (_, index) => {
+  const holes = Array.from({ length: FLYWHEEL.holeCount }, (_, index) => {
     const angle = (Math.PI * 2 * (index + HOLE_PHASE)) / FLYWHEEL.holeCount;
     const center = new Vector2(Math.cos(angle), Math.sin(angle)).multiplyScalar(
       FLYWHEEL.holeCircleRadius,
     );
     return circlePath(center, FLYWHEEL.holeRadius);
   });
+  shape.holes.push(...holes);
   const half = FLYWHEEL.thickness / 2;
   return extrudeBetween(shape, PLANE_FRAME, -half, half, { bevel: FLYWHEEL.bevel });
 }

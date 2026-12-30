@@ -127,10 +127,13 @@ function outwardFacing(index: number[], positions: ArrayLike<number>): number[] 
   return flipped;
 }
 
-function soup(cubes: MarchingCubes, cube: GridCube): BufferGeometry {
-  const count = cubes.count;
-  const positions = new Float32Array(count * XYZ);
-  for (let vertex = 0; vertex < count; vertex += 1) {
+function surface(cubes: MarchingCubes, cube: GridCube): BufferGeometry {
+  const { count } = cubes.geometry.drawRange;
+  const index = cubes.indexArray.slice(0, count);
+  let vertices = 0;
+  for (const vertex of index) vertices = Math.max(vertices, vertex + 1);
+  const positions = new Float32Array(vertices * XYZ);
+  for (let vertex = 0; vertex < vertices; vertex += 1) {
     for (let axis = 0; axis < XYZ; axis += 1) {
       const offset = vertex * XYZ + axis;
       positions[offset] = cube.centre[axis] + cube.halfSize * cubes.positionArray[offset];
@@ -138,6 +141,7 @@ function soup(cubes: MarchingCubes, cube: GridCube): BufferGeometry {
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new BufferAttribute(positions, XYZ));
+  geometry.setIndex(new BufferAttribute(index, 1));
   return geometry;
 }
 
@@ -148,7 +152,7 @@ export function* polygonise(field: Field, cube: GridCube): Steps<BufferGeometry>
   cubes.isolation = 0;
   cubes.update();
   yield;
-  const raw = soup(cubes, cube);
+  const raw = surface(cubes, cube);
   cubes.geometry.dispose();
   material.dispose();
   const welded = mergeVertices(raw, WELD_TOLERANCE);
