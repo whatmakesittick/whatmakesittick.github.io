@@ -6,7 +6,7 @@ import { namedGroup } from '@core/scene/parts';
 import { ResourceTracker } from '@core/scene/resources';
 import { compileHidden } from '@core/scene/warmUp';
 import type { Shadow, SpaceReading, SpaceView } from '../../ids';
-import { MOON_DISTANCE_SHRINK, SHRINK_S, coneRadius, drawnDistance } from '../../model';
+import { MOON_DISTANCE_SHRINK, SHRINK_S, drawnDistance } from '../../model';
 import { createShadowUniforms, setShadow } from '../shadowGlsl';
 import { moonOnStage, turnEarth, turnMoon, vectorOf } from '../stage';
 import type { SpaceWorld, WorldResources } from '../worlds';
@@ -30,7 +30,6 @@ interface Glide extends Omit<Shadow, 'd' | 'mu'> {
   readonly distance: number;
   readonly ground: number;
   readonly end: number;
-  readonly lands: number;
   readonly roll: number;
   readonly node: number;
   readonly ring: number;
@@ -48,8 +47,7 @@ function glideOf({ shadow, moon, spot, months }: SpaceReading): Glide {
     tanF2,
     distance: moon.distance,
     ground,
-    end: spot ? ground : PAST_THE_EARTH,
-    lands: spot ? 1 : 0,
+    end: spot || !months ? ground : PAST_THE_EARTH,
     roll: months?.roll ?? 0,
     node: months?.node ?? 0,
     ring: months?.ring ?? 0,
@@ -91,7 +89,7 @@ export function* composeSpace(
   yield;
   const tracks = buildTracks(context, globe);
   yield;
-  const months = buildMonths(context, root, moon.colour);
+  const months = buildMonths(context, root, moon.colour, cones.shade);
   const markers = buildMarkers(context, stage, globe);
   const limbs = buildLimbs(context, stage);
   const spotMark = new Group();
@@ -128,14 +126,11 @@ export function* composeSpace(
     const away = drawnDistance(drawn.distance, easeInOutCubic(shareTrue.value));
     moon.mesh.position.set(drawn.x, drawn.y, away);
     turnMoon(moon.mesh, moonOnStage(reading, 1), reading.axes);
-    cones.draw(drawn, new Vector3(middle.x, middle.y, away), drawn);
+    cones.draw(drawn, new Vector3(middle.x, middle.y, away), drawn.ground, reading.months !== null);
     limbs.place({
       moon: moon.mesh.position,
       ground: drawn.end,
-      radii: {
-        umbra: Math.abs(coneRadius({ ...reading.shadow, ...drawn }, 'dark', drawn.ground)),
-        penumbra: coneRadius({ ...reading.shadow, ...drawn }, 'pale', drawn.ground),
-      },
+      spread: cones.shade.uSpread.value,
     });
     months.group.visible = reading.months !== null;
     if (reading.months) months.bend(drawn.distance / MOON_DISTANCE_SHRINK, drawn.node, drawn.ring);

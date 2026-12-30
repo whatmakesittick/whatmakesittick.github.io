@@ -28,7 +28,7 @@ void main() {
   vec2 at = mapAt(vec3(-n.z, n.y, n.x));
   float mottled = pow(textureGrad(uColour, at, wrapped(dFdx(at)), wrapped(dFdy(at))).g, 1.6) * 2.3;
   float rim = pow(1. - facing, 3.);
-  gl_FragColor = vec4(vTone.rgb * (.05 + lit * mottled + rim * .16) * vTone.a, 1.);
+  gl_FragColor = vec4(vTone.rgb * (.07 + lit * mottled + rim * .22) * vTone.a, 1.);
   ${FINISH}
   gl_FragColor.a = .2 + .8 * vTone.a;
 }

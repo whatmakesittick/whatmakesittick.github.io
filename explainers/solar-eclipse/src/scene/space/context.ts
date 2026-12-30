@@ -2,6 +2,7 @@ import {
   AdditiveBlending,
   CustomBlending,
   DoubleSide,
+  MaxEquation,
   OneFactor,
   OneMinusSrcAlphaFactor,
   ShaderMaterial,
@@ -33,6 +34,15 @@ export const GLOWING = {
   transparent: true,
   depthWrite: false,
   blending: AdditiveBlending,
+} as const;
+
+export const BRIGHTEST = {
+  transparent: true,
+  depthWrite: false,
+  blending: CustomBlending,
+  blendEquation: MaxEquation,
+  blendSrc: OneFactor,
+  blendDst: OneFactor,
 } as const;
 
 export const COVERING = {

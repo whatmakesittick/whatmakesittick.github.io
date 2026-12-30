@@ -1,19 +1,21 @@
 import { Vector3 } from 'three';
-import type { Camera, Object3D } from 'three';
+import type { Camera, Object3D, Vector2 } from 'three';
 import { anchorAt } from '@core/scene/parts';
 import { MOON_RADIUS } from '../../../model';
 import type { SpaceContext } from '../context';
 
 const SAGS = new Vector3(0, -0.12, 0);
-const CONE_LABELS = { umbra: 0.45, penumbra: 0.6 } as const;
-const INSIDE = 0.86;
+const CONE_LABELS = {
+  umbra: { share: 0.24, dark: 0.35, pale: 0 },
+  penumbra: { share: 0.5, dark: 0.5, pale: 0.5 },
+} as const;
 const LONGEST_WAY = 14;
 const STEP_BACK = { share: 0.05, times: 6, clearance: 1.04 } as const;
 
 export interface Balls {
   readonly moon: Vector3;
   readonly ground: number;
-  readonly radii: Readonly<Record<keyof typeof CONE_LABELS, number>>;
+  readonly spread: Vector2;
 }
 
 export interface Limbs {
@@ -47,23 +49,32 @@ export function buildLimbs({ anchors }: SpaceContext, stage: Object3D): Limbs {
     toEye.copy(place).sub(eye).normalize();
     return out.copy(eye).cross(toEye).length() < STEP_BACK.clearance;
   };
-  const onCone = (anchor: Object3D, share: number, radius: number, tries: number) => {
+  const onCone = (
+    anchor: Object3D,
+    cone: keyof typeof CONE_LABELS,
+    share: number,
+    tries: number,
+  ) => {
     if (!balls) return;
-    const z = balls.moon.z + (balls.ground - balls.moon.z) * share;
-    out.set(-(eye.y - balls.moon.y), eye.x - balls.moon.x, 0);
+    const { moon: from, ground, spread } = balls;
+    const { dark, pale } = CONE_LABELS[cone];
+    const down = (from.z - ground) * share;
+    const darkRadius = Math.max(MOON_RADIUS + spread.y * down, 0);
+    const paleRadius = MOON_RADIUS + spread.x * down;
+    out.set(-(eye.y - from.y), eye.x - from.x, 0);
     if (out.y < 0) out.negate();
-    out.setLength(MOON_RADIUS + (radius - MOON_RADIUS) * share).multiplyScalar(INSIDE);
-    anchor.position.set(balls.moon.x + out.x, balls.moon.y + out.y, z);
+    out.setLength(darkRadius * dark + paleRadius * pale);
+    anchor.position.set(from.x + out.x, from.y + out.y, from.z - down);
     if (tries > 0 && coversEarth(anchor.position))
-      onCone(anchor, share - STEP_BACK.share, radius, tries - 1);
+      onCone(anchor, cone, share - STEP_BACK.share, tries - 1);
   };
   const settle = () => {
     if (!balls) return;
     const near = Math.min(1, LONGEST_WAY / (balls.moon.z - balls.ground));
     onLimb(earth, origin, 1);
     onLimb(moon, balls.moon, MOON_RADIUS);
-    onCone(umbra, CONE_LABELS.umbra * near, balls.radii.umbra, STEP_BACK.times);
-    onCone(penumbra, CONE_LABELS.penumbra * near, balls.radii.penumbra, STEP_BACK.times);
+    onCone(umbra, 'umbra', CONE_LABELS.umbra.share * near, STEP_BACK.times);
+    onCone(penumbra, 'penumbra', CONE_LABELS.penumbra.share * near, STEP_BACK.times);
     [earth, moon, umbra, penumbra].forEach((anchor) => anchor.updateMatrixWorld());
   };
   eye.set(-4, 3, 9);

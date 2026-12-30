@@ -1,6 +1,8 @@
 import {
+  CircleGeometry,
   Color,
   DoubleSide,
+  FrontSide,
   InstancedBufferAttribute,
   InstancedMesh,
   Matrix4,
@@ -19,19 +21,24 @@ import type { MonthId, Vec3 } from '../../../ids';
 import { EARTH_KM, EVENTS, MOON_DISTANCE_SHRINK, MOON_RADIUS, pathHeight } from '../../../model';
 import { SPACE } from '../../../theme';
 import { LAYERS } from '../constants';
-import { COVERING, GLOWING, level, shaded, unpicked } from '../context';
-import type { SpaceContext } from '../context';
+import { BRIGHTEST, COVERING, GLOWING, level, shaded, unpicked } from '../context';
+import type { SpaceContext, Uniforms } from '../context';
 import { GHOST_FRAGMENT, GHOST_VERTEX } from '../shaders/ghosts';
-import { LINE_FRAGMENT, LINE_VERTEX } from '../shaders/lines';
+import { LINE_FRAGMENT, LINE_VERTEX, PLANE_FRAGMENT, PLANE_VERTEX } from '../shaders/lines';
 import { geometryOf, stripIndex } from './strip';
 
 const LINE_STEPS = 256;
-const LINE_PIXELS = { ring: 0.7, sun: 0.6 } as const;
-const SUN_LINE = { from: 15, to: -7.5, label: 7.6 } as const;
+const GOLDEN = ['feb6', 'aug2'] as const;
+const PLANE_SIDES = 48;
+const PLANE_REACH = 1.35;
+const LINE_PIXELS = { ring: 0.85, level: 0.5, sun: 0.75 } as const;
+const LINE_POWER = { ring: 1.6, level: 0.17 } as const;
+const SUN_LINE = { from: 15, to: 0.9, label: 7.6 } as const;
 const SUN_GLOW = { size: 30, opacity: 0.32 } as const;
-const PLANE_GLOW = { size: 24, opacity: 0.075 } as const;
+const GOLD = '#ffa92b';
+const GOLD_GLOW = { size: 1.5, opacity: 0.4 } as const;
 const GHOST_SEGMENTS = [28, 18] as const;
-const GHOST_POWER = { hit: 0.85, miss: 0.3 } as const;
+const GHOST_POWER = { hit: 0.95, miss: 0.6 } as const;
 const ORBIT_LABEL_TURN = Math.PI * 0.3;
 
 function ghostPlace(id: MonthId): Vec3 {
@@ -41,6 +48,7 @@ function ghostPlace(id: MonthId): Vec3 {
 
 function buildLine(
   context: SpaceContext,
+  shade: Uniforms,
   tone: string,
   pixels: number,
   defines: Record<string, number>,
@@ -55,6 +63,7 @@ function buildLine(
     stripIndex(steps.length),
   );
   const uniforms = {
+    ...shade,
     uPath: { value: new Vector2() },
     uTone: { value: new Color(tone) },
     uPower: level(1),
@@ -66,8 +75,8 @@ function buildLine(
     vertexShader: LINE_VERTEX,
     fragmentShader: LINE_FRAGMENT,
     defines,
+    ...BRIGHTEST,
     side: DoubleSide,
-    ...GLOWING,
   });
   const mesh = unpicked(new Mesh(context.tracker.track(geometry), material), LAYERS.lines);
   mesh.onBeforeRender = (renderer) => {
@@ -80,7 +89,7 @@ function buildLine(
 function buildGlow(
   context: SpaceContext,
   color: string,
-  { size, opacity }: typeof SUN_GLOW | typeof PLANE_GLOW,
+  { size, opacity }: typeof SUN_GLOW | typeof GOLD_GLOW,
 ) {
   const material = new MeshBasicMaterial({
     map: context.textures.glow,
@@ -91,7 +100,29 @@ function buildGlow(
     ...GLOWING,
   });
   const plane = context.tracker.track(new PlaneGeometry(size, size));
-  return unpicked(new Mesh(plane, registered(context, UNDIMMED_GROUP, material)), LAYERS.lines);
+  const glow = unpicked(
+    new Mesh(plane, registered(context, UNDIMMED_GROUP, material)),
+    LAYERS.lines,
+  );
+  glow.onBeforeRender = (_renderer, _scene, camera) => {
+    glow.quaternion.copy(camera.quaternion);
+    glow.updateMatrixWorld();
+    glow.modelViewMatrix.multiplyMatrices(camera.matrixWorldInverse, glow.matrixWorld);
+  };
+  return glow;
+}
+
+function buildPlane(context: SpaceContext, shade: Uniforms) {
+  const material = shaded(
+    context,
+    UNDIMMED_GROUP,
+    { ...shade, uTone: { value: new Color(SPACE.sunLine) } },
+    { vertexShader: PLANE_VERTEX, fragmentShader: PLANE_FRAGMENT, side: DoubleSide, ...GLOWING },
+  );
+  const disc = context.tracker.track(new CircleGeometry(1, PLANE_SIDES));
+  const mesh = unpicked(new Mesh(disc, material), LAYERS.lines);
+  mesh.rotation.x = -Math.PI / 2;
+  return mesh;
 }
 
 function buildGhosts(context: SpaceContext, uColour: IUniform<Texture>) {
@@ -102,7 +133,7 @@ function buildGhosts(context: SpaceContext, uColour: IUniform<Texture>) {
     context,
     UNDIMMED_GROUP,
     { uColour },
-    { vertexShader: GHOST_VERTEX, fragmentShader: GHOST_FRAGMENT, ...COVERING },
+    { vertexShader: GHOST_VERTEX, fragmentShader: GHOST_FRAGMENT, ...COVERING, side: FrontSide },
   );
   const ghosts = context.tracker.track(new InstancedMesh(geometry, material, MONTH_IDS.length));
   ghosts.name = 'ghosts';
@@ -122,22 +153,24 @@ export function buildMonths(
   context: SpaceContext,
   root: Group,
   moonColour: IUniform<Texture>,
+  shade: Uniforms,
 ): Months {
   const group = namedGroup('months', root);
-  const ring = buildLine(context, SPACE.orbit, LINE_PIXELS.ring, {});
-  const sunLine = buildLine(context, SPACE.sunLine, LINE_PIXELS.sun, { STRAIGHT: 1 });
+  const ring = buildLine(context, shade, SPACE.orbit, LINE_PIXELS.ring, {});
+  const sunLine = buildLine(context, shade, SPACE.sunLine, LINE_PIXELS.sun, { STRAIGHT: 1 });
   sunLine.path.set(SUN_LINE.from, SUN_LINE.to);
-  const plane = buildGlow(context, SPACE.orbit, PLANE_GLOW);
-  plane.rotation.x = -Math.PI / 2;
+  const flat = buildLine(context, shade, SPACE.sunLine, LINE_PIXELS.level, { LEVEL: 1 });
+  flat.power.value = LINE_POWER.level;
+  const plane = buildPlane(context, shade);
   const sun = buildGlow(context, SPACE.sunLine, SUN_GLOW);
   sun.position.z = SUN_LINE.from;
-  sun.onBeforeRender = (_renderer, _scene, camera) => {
-    sun.quaternion.copy(camera.quaternion);
-    sun.updateMatrixWorld();
-    sun.modelViewMatrix.multiplyMatrices(camera.matrixWorldInverse, sun.matrixWorld);
-  };
   const { ghosts, tones } = buildGhosts(context, moonColour);
-  group.add(plane, sun, ghosts, sunLine.mesh, ring.mesh);
+  const halos = GOLDEN.map((id) => {
+    const halo = buildGlow(context, GOLD, GOLD_GLOW);
+    halo.position.set(...ghostPlace(id));
+    return halo;
+  });
+  group.add(plane, sun, ...halos, ghosts, sunLine.mesh, flat.mesh, ring.mesh);
   const golden = {
     feb6: anchorAt(group, ...ghostPlace('feb6')),
     aug2: anchorAt(group, ...ghostPlace('aug2')),
@@ -152,17 +185,20 @@ export function buildMonths(
     choose(chosen) {
       MONTH_IDS.forEach((id, at) => {
         const isHit = id in golden;
-        const { r, g, b } = new Color(isHit ? SPACE.trackNow : SPACE.ghost);
+        const { r, g, b } = new Color(isHit ? GOLD : SPACE.ghost);
         const power = isHit ? GHOST_POWER.hit : GHOST_POWER.miss;
         tones.setXYZW(at, r, g, b, id === chosen ? 0 : power);
       });
       tones.needsUpdate = true;
-      golden.feb6.visible = chosen !== 'feb6';
-      golden.aug2.visible = chosen !== 'aug2';
+      GOLDEN.forEach((id, at) => {
+        golden[id].visible = halos[at].visible = chosen !== id;
+      });
     },
     bend(away, node, power) {
       ring.path.set(away, node);
-      ring.power.value = power;
+      flat.path.set(away, 0);
+      plane.scale.setScalar(away * PLANE_REACH);
+      ring.power.value = power * LINE_POWER.ring;
       ring.mesh.visible = power > 0;
       orbit.visible = ring.mesh.visible;
       orbit.position.set(

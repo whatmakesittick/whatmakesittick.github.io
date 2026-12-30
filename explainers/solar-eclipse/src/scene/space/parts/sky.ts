@@ -1,4 +1,14 @@
-import { BackSide, CylinderGeometry, Mesh, Points, SphereGeometry, Vector2, Vector3 } from 'three';
+import {
+  BackSide,
+  CylinderGeometry,
+  Mesh,
+  Points,
+  Quaternion,
+  SphereGeometry,
+  Vector2,
+  Vector3,
+  Vector4,
+} from 'three';
 import type { Group } from 'three';
 import { FULL_TURN } from '@core/math';
 import { seededRandom } from '@core/random';
@@ -8,14 +18,19 @@ import { MOON_RADIUS, coneRadius } from '../../../model';
 import type { ConeId } from '../../../model';
 import { AIR, LAYERS } from '../constants';
 import { COVERING, GLOWING, level, shaded, unpicked } from '../context';
-import type { SpaceContext } from '../context';
+import type { SpaceContext, Uniforms } from '../context';
 import { AIR_FRAGMENT, AIR_VERTEX } from '../shaders/air';
 import { CONE_FRAGMENT, CONE_VERTEX } from '../shaders/cones';
 import { STARS_FRAGMENT, STARS_VERTEX } from '../shaders/stars';
 import { geometryOf } from './strip';
 
 const SHELL_SEGMENTS = [64, 40] as const;
-const STARS = { count: 1400, seed: 1919 } as const;
+const STARS = { count: 4200, seed: 1919, inTheBand: 0.45, spread: 0.16 } as const;
+const BAND = new Vector3(0.42, 0.74, -0.52).normalize();
+const DUST = {
+  near: { behind: 1.8, ahead: 3, width: 1.27, light: 0.03, fade: 3.4 },
+  months: { behind: 24, ahead: 26, width: 7, light: 0.019, fade: 19 },
+} as const;
 const CONE = { sides: 28, steps: { full: 14, small: 10, software: 7 } } as const;
 
 export function buildAir(context: SpaceContext, stage: Group): { value: Vector3 } {
@@ -33,22 +48,17 @@ export function buildAir(context: SpaceContext, stage: Group): { value: Vector3 
   return uPole;
 }
 
-export interface ConeReach {
-  readonly ground: number;
-  readonly end: number;
-  readonly lands: number;
-}
-
 export interface Cones {
-  draw(shadow: Omit<Shadow, 'd' | 'mu'>, moon: Vector3, reach: ConeReach): void;
+  readonly shade: Pick<Uniforms, 'uMoon' | 'uSpread'>;
+  draw(shadow: Omit<Shadow, 'd' | 'mu'>, moon: Vector3, ground: number, wide: boolean): void;
 }
 
 export function buildCones(context: SpaceContext, stage: Group): Cones {
   const uniforms = {
     uMoon: { value: new Vector3() },
     uSpread: { value: new Vector2() },
-    uEnd: level(),
-    uLands: level(1),
+    uDust: { value: new Vector4() },
+    uFade: level(),
   };
   const geometry = new CylinderGeometry(1, 1, 1, CONE.sides);
   geometry.rotateX(Math.PI / 2).translate(0, 0, 0.5);
@@ -65,11 +75,14 @@ export function buildCones(context: SpaceContext, stage: Group): Cones {
   const mesh = unpicked(new Mesh(context.tracker.track(geometry), material), LAYERS.cones);
   mesh.name = 'cones';
   stage.add(mesh);
+  const { uMoon, uSpread } = uniforms;
   return {
-    draw(shadow, moon, { ground, end, lands }) {
+    shade: { uMoon, uSpread },
+    draw(shadow, moon, ground, wide) {
+      const { behind, ahead, width, light, fade } = wide ? DUST.months : DUST.near;
       uniforms.uMoon.value.copy(moon);
-      uniforms.uEnd.value = end;
-      uniforms.uLands.value = lands;
+      uniforms.uDust.value.set(-behind, moon.z + ahead, width, light);
+      uniforms.uFade.value = fade;
       const spread = (cone: ConeId) =>
         (coneRadius(shadow as Shadow, cone, ground) - MOON_RADIUS) / (moon.z - ground);
       uniforms.uSpread.value.set(spread('pale'), spread('dark'));
@@ -80,13 +93,19 @@ export function buildCones(context: SpaceContext, stage: Group): Cones {
 export function buildStars(context: SpaceContext, root: Group): Points {
   const random = seededRandom(STARS.seed);
   const [places, bright]: [number[], number[]] = [[], []];
+  const tilt = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), BAND);
+  const place = new Vector3();
   for (let star = 0; star < STARS.count; star += 1) {
-    const [turn, rise] = [random() * FULL_TURN, 2 * random() - 1];
+    const turn = random() * FULL_TURN;
+    const inTheBand = random() < STARS.inTheBand;
+    const spread = STARS.spread * (random() + random() + random() - 1.5);
+    const rise = inTheBand ? spread : 2 * random() - 1;
     const wide = Math.sqrt(1 - rise * rise);
-    places.push(wide * Math.cos(turn), rise, wide * Math.sin(turn));
-    bright.push(random() ** 6);
+    place.set(wide * Math.cos(turn), rise, wide * Math.sin(turn)).applyQuaternion(tilt);
+    places.push(...place);
+    bright.push(random() ** (inTheBand ? 11 : 6), random());
   }
-  const geometry = geometryOf({ position: [3, places], aBright: [1, bright] }, []);
+  const geometry = geometryOf({ position: [3, places], aBright: [2, bright] }, []);
   geometry.setIndex(null);
   const uDots = level(1);
   const material = shaded(

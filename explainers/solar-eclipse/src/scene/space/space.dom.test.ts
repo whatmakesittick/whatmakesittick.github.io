@@ -157,6 +157,21 @@ describe('the space world', () => {
     expect(october).toBeLessThan(-4.5);
   });
 
+  it('puts the names of the two cones where the shadow is seen', () => {
+    const { world, show } = open();
+    [OPENING, { ...MONTHS, event: 'may6' } as Inputs].forEach((inputs) => {
+      show(inputs, 5);
+      const moon = placeOf(world, 'moon');
+      const axis = (world.root.getObjectByName('moon') as Mesh).getWorldPosition(new Vector3());
+      const [dark, pale] = [placeOf(world, 'umbra'), placeOf(world, 'penumbra')];
+      const away = ({ x, y }: Vector3) => Math.hypot(x - axis.x, y - axis.y);
+      expect(away(dark)).toBeLessThan(MOON_RADIUS / 2);
+      expect(away(pale)).toBeGreaterThan(away(dark));
+      expect(dark.z).toBeLessThan(moon.z);
+      expect(pale.z).toBeLessThan(dark.z);
+    });
+  });
+
   it('gives the golden ghost of the chosen month up for the Moon', () => {
     const { world, show } = open({}, MONTHS, 50);
     expect(shown(world, 'moonAugust')).toBe(false);
