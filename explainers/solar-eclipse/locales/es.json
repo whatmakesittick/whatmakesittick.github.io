@@ -203,7 +203,7 @@
       "after": "casi parece otra vez un día normal"
     },
     "shows": {
-      "pink": "el ribete rosado y las nubes de gas",
+      "pink": "la cromosfera y las protuberancias",
       "inner": "la corona interior, muy brillante",
       "streamers": "los largos rayos de la corona",
       "outer": "la corona exterior, muy tenue"
@@ -293,7 +293,7 @@
     "corona": "corona",
     "diamond": "anillo de diamantes",
     "bead": "perlas de Baily",
-    "pinkRim": "ribete rosado",
+    "pinkRim": "cromosfera",
     "prominence": "protuberancia",
     "streamer": "rayo de la corona",
     "moonDisc": "la Luna",
@@ -352,9 +352,9 @@
     "corona": {
       "title": "Qué brilla alrededor del Sol oculto",
       "p1": "Estás otra vez al telescopio, ahora en Tarifa, y faltan solo unos segundos para la totalidad. El borde de la Luna tiene montañas y valles, y por los valles se cuela la última luz del Sol, como una hilera de perlas brillantes. Son las <strong>perlas de Baily</strong>, que llevan el nombre del astrónomo que las hizo famosas. Se van apagando una tras otra hasta que solo queda la última, que brilla junto al primer resplandor tenue alrededor del Sol como la piedra de un <strong>anillo de diamantes</strong>. En la pantalla puedes mirar todo el tiempo que quieras. Al aire libre, en cambio, tanto las perlas como el diamante son todavía luz directa del Sol, así que no te quites las gafas hasta que desaparezca la última perla. Pulsa los botones para ir de un momento a otro.",
-      "p2": "En cuanto se apaga la última perla, en el borde de la Luna aparece un fino ribete rosado, pero solo durante unos segundos. Es una capa de hidrógeno incandescente que cubre la superficie brillante del Sol. En algunos puntos se alzan muy por encima de ella nubes de gas, las <strong>protuberancias</strong>. Las sostienen campos magnéticos, a menudo durante días o incluso semanas, y muchas miden más de alto que la Tierra de ancho.",
+      "p2": "En cuanto se apaga la última perla, en el borde de la Luna aparece un fino ribete rosado, pero solo durante unos segundos. Es la <strong>cromosfera</strong>, una capa de hidrógeno incandescente que cubre la superficie brillante del Sol. En algunos puntos se alzan muy por encima de ella nubes de gas, las <strong>protuberancias</strong>. Las sostienen campos magnéticos, a menudo durante días o incluso semanas, y muchas miden más de alto que la Tierra de ancho.",
       "p3": "Y alrededor de toda la Luna negra ves la <strong>corona</strong>, la capa exterior de gas, muy tenue, que rodea el Sol. Está a más de un millón de grados, mientras que la superficie brillante está a solo unos 5500 °C. Entonces, ¿por qué no la ves nunca los demás días? Porque, incluso muy cerca del Sol, brilla alrededor de un millón de veces menos que la superficie, y se pierde en el azul del cielo, que es más brillante. Más lejos del Sol se apaga enseguida, y por eso es difícil de fotografiar. Cambia el tiempo de exposición, es decir, el tiempo durante el que la cámara recoge luz, y compruébalo.",
-      "p4": "Con una exposición corta salen el ribete rosado y las nubes de gas, pero casi nada de la corona. Con una larga aparecen sus rayos, que llegan muy lejos, pero todo lo que está cerca del borde queda completamente blanco, así que ninguna foto lo recoge todo. Y hay una pregunta que sigue abierta: ¿por qué la corona está cientos de veces más caliente que la superficie que tiene debajo? Quizá se deba a un sinfín de erupciones diminutas, o a ondas en el campo magnético, pero todavía nadie lo sabe con seguridad.",
+      "p4": "Con una exposición corta salen la cromosfera y las protuberancias, pero casi nada de la corona. Con una larga aparecen sus rayos, que llegan muy lejos, pero todo lo que está cerca del borde queda completamente blanco, así que ninguna foto lo recoge todo. Y hay una pregunta que sigue abierta: ¿por qué la corona está cientos de veces más caliente que la superficie que tiene debajo? Quizá se deba a un sinfín de erupciones diminutas, o a ondas en el campo magnético, pero todavía nadie lo sabe con seguridad.",
       "p5": "Minutos como estos nos han enseñado mucho. El eclipse de 1868 llevó al descubrimiento del helio, que se encontró en el Sol antes que en la Tierra. En 1919, dos equipos aprovecharon un eclipse para medir cuánto desvía el Sol la luz de las estrellas que están a su lado en el cielo y que a plena luz del día no se ven. Fue un primer examen para la nueva teoría de la gravedad de Einstein.",
       "p6": "En Tarifa la totalidad termina al cabo de unos 4 minutos y 39 segundos. La primera perla brillante asoma casi en lo más alto del borde de la Luna, toca ponerse otra vez las gafas, y la sombra ya va por el Mediterráneo, camino de Argelia. Pulsa ahora «La corona» y después «En el espacio». El reloj se queda en el mismo momento, pero el Sol negro sobre Tarifa se convierte en una pequeña mancha oscura sobre el estrecho de Gibraltar. Fuera de esta página, nadie puede ver las dos cosas a la vez. A quienes están dentro de la mancha les cambia el cielo entero, mientras que desde aquí fuera no es más que una sombra que pasa. Así que, si algún día tienes la oportunidad de estar ahí dentro, llévate las gafas y mira hacia arriba."
     }

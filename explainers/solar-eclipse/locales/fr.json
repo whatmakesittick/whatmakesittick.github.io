@@ -203,7 +203,7 @@
       "after": "de nouveau presque un jour ordinaire"
     },
     "shows": {
-      "pink": "le liseré rose et les nuages de gaz",
+      "pink": "la chromosphère et les protubérances",
       "inner": "la couronne brillante, près du Soleil",
       "streamers": "les longs jets de la couronne",
       "outer": "la couronne pâle, loin du Soleil"
@@ -293,7 +293,7 @@
     "corona": "couronne",
     "diamond": "anneau de diamant",
     "bead": "grains de Baily",
-    "pinkRim": "liseré rose",
+    "pinkRim": "chromosphère",
     "prominence": "protubérance",
     "streamer": "jet de la couronne",
     "moonDisc": "Lune",
@@ -352,9 +352,9 @@
     "corona": {
       "title": "La lueur autour du Soleil caché",
       "p1": "Vous revoici au télescope, cette fois à Tarifa, à quelques secondes de l’obscurité. Le bord de la Lune a des montagnes et des vallées, et c’est par ces vallées que passe la dernière lumière du Soleil. On dirait un chapelet de points éclatants : ce sont les <strong>grains de Baily</strong>, du nom de l’astronome qui les a rendus célèbres. Ils s’éteignent l’un après l’autre, et le dernier brille à côté de la première lueur pâle autour du Soleil, comme la pierre d’une bague. C’est l’<strong>anneau de diamant</strong>. À l’écran, vous pouvez regarder aussi longtemps que vous voulez. Mais dehors, tout cela, c’est encore le Soleil éclatant : gardez donc vos lunettes jusqu’à ce que le dernier grain ait disparu. Appuyez sur les boutons pour passer d’un moment à l’autre.",
-      "p2": "Une fois le dernier grain éteint, un fin liseré rose apparaît au bord de la Lune, mais pour quelques secondes seulement. C’est une couche d’hydrogène lumineux, posée sur la surface brillante du Soleil. Par endroits, des nuages de gaz s’élèvent bien au-dessus d’elle : les <strong>protubérances</strong>. Des champs magnétiques les maintiennent là-haut, souvent pendant des jours, voire des semaines, et beaucoup sont plus hautes que la Terre n’est large.",
+      "p2": "Une fois le dernier grain éteint, un fin liseré rose apparaît au bord de la Lune, mais pour quelques secondes seulement. C’est la <strong>chromosphère</strong>, une couche d’hydrogène lumineux posée sur la surface brillante du Soleil. Par endroits, des nuages de gaz s’élèvent bien au-dessus d’elle : les <strong>protubérances</strong>. Des champs magnétiques les maintiennent là-haut, souvent pendant des jours, voire des semaines, et beaucoup sont plus hautes que la Terre n’est large.",
       "p3": "Et tout autour de la Lune noire, vous voyez la <strong>couronne</strong>, la couche extérieure du Soleil, faite d’un gaz très ténu. Il y fait plus d’un million de degrés, alors que la surface brillante n’est qu’à environ 5 500 °C. Pourquoi ne la voit-on jamais les autres jours ? Parce que, même près du Soleil, elle est environ un million de fois moins lumineuse que cette surface, et que le ciel bleu brille plus fort qu’elle. Plus loin, elle pâlit vite, ce qui la rend difficile à photographier. Changez le temps de pose, c’est-à-dire la durée pendant laquelle l’appareil photo recueille la lumière, et jugez par vous-même.",
-      "p4": "Avec un temps de pose court, on voit le liseré rose et les nuages de gaz, mais presque rien de la couronne. Avec un temps de pose long, la couronne étire ses longs jets très loin, mais tout ce qui est près du bord de la Lune se noie dans le blanc. Aucune photo ne peut donc tout montrer à elle seule. Et une question reste ouverte : pourquoi la couronne est-elle des centaines de fois plus chaude que la surface en dessous ? Cela pourrait venir d’innombrables éruptions minuscules, ou bien d’ondes dans le champ magnétique, mais personne ne le sait encore avec certitude.",
+      "p4": "Avec un temps de pose court, on voit la chromosphère et les protubérances, mais presque rien de la couronne. Avec un temps de pose long, la couronne étire ses longs jets très loin, mais tout ce qui est près du bord de la Lune se noie dans le blanc. Aucune photo ne peut donc tout montrer à elle seule. Et une question reste ouverte : pourquoi la couronne est-elle des centaines de fois plus chaude que la surface en dessous ? Cela pourrait venir d’innombrables éruptions minuscules, ou bien d’ondes dans le champ magnétique, mais personne ne le sait encore avec certitude.",
       "p5": "Des minutes comme celles-là nous ont beaucoup appris. L’éclipse de 1868 a mené à la découverte de l’hélium, que l’on a trouvé sur le Soleil avant de le trouver sur la Terre. En 1919, deux équipes ont profité d’une éclipse pour mesurer comment le Soleil dévie la lumière des étoiles. Il fallait pour cela des étoiles qui paraissent proches de lui dans le ciel, et en plein jour, on ne peut pas les voir. C’était un premier test pour la nouvelle théorie de la gravitation d’Einstein.",
       "p6": "À Tarifa, l’obscurité prend fin au bout d’environ 4 min 39 s. Le premier grain de lumière éclatante réapparaît vers le haut de la Lune, vous remettez vos lunettes, et l’ombre est déjà au large, sur la Méditerranée, en route vers l’Algérie. Appuyez maintenant sur « La couronne », puis sur « Dans l’espace ». L’horloge reste au même instant, mais le Soleil noir de Tarifa devient une petite tache d’ombre sur le détroit de Gibraltar. En dehors de cette page, personne ne peut voir les deux à la fois. Pour ceux qui sont dans la tache, le ciel tout entier se transforme. Mais vu d’ici, depuis l’espace, ce n’est qu’une ombre qui passe. Alors, si vous avez un jour la chance de vous trouver dans cette ombre, emportez vos lunettes, et levez les yeux."
     }

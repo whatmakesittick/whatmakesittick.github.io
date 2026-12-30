@@ -203,7 +203,7 @@
       "after": "é quase um dia comum de novo"
     },
     "shows": {
-      "pink": "a borda rosa e as nuvens de gás",
+      "pink": "a cromosfera e as proeminências",
       "inner": "a parte interna da coroa, mais brilhante",
       "streamers": "os raios longos da coroa",
       "outer": "a parte externa da coroa, bem fraca"
@@ -293,7 +293,7 @@
     "corona": "coroa",
     "diamond": "anel de diamante",
     "bead": "pérolas de Baily",
-    "pinkRim": "borda rosa",
+    "pinkRim": "cromosfera",
     "prominence": "proeminência",
     "streamer": "raio da coroa",
     "moonDisc": "a Lua",
@@ -352,9 +352,9 @@
     "corona": {
       "title": "O que brilha em volta do Sol escondido",
       "p1": "Você está de novo olhando pelo telescópio, desta vez em Tarifa, e faltam só alguns segundos para a escuridão. A borda da Lua tem montanhas e vales, e a última luz do Sol passa pelos vales e forma uma fileira de pontos brilhantes. São as <strong>pérolas de Baily</strong>, que levam o nome do astrônomo que as tornou famosas. Elas vão se apagando uma a uma, até sobrar só a última. Nessa hora, um brilho suave começa a surgir em volta do Sol, e ela parece a pedra de um <strong>anel de diamante</strong>. Na tela, você pode olhar o quanto quiser. Já ao vivo, quando você olha para o céu, tudo isso ainda é luz forte do Sol, então mantenha os óculos de eclipse no rosto até a última pérola sumir. Aperte os botões para ir de um momento a outro.",
-      "p2": "Quando a última pérola some, surge no contorno da Lua uma borda rosa bem fina, mas só por alguns segundos. É uma camada de hidrogênio luminoso que fica sobre a superfície brilhante do Sol. Em alguns pontos, nuvens de gás chamadas <strong>proeminências</strong> sobem muito além dela. Quem as sustenta são campos magnéticos, frequentemente por dias ou até semanas, e muitas delas são mais altas que a Terra inteira.",
+      "p2": "Quando a última pérola some, surge no contorno da Lua uma borda rosa bem fina, mas só por alguns segundos. É a <strong>cromosfera</strong>, uma camada de hidrogênio luminoso que fica sobre a superfície brilhante do Sol. Em alguns pontos, nuvens de gás chamadas <strong>proeminências</strong> sobem muito além dela. Quem as sustenta são campos magnéticos, frequentemente por dias ou até semanas, e muitas delas são mais altas que a Terra inteira.",
       "p3": "E, em toda a volta da Lua preta, você vê a <strong>coroa</strong>, a camada externa do Sol, feita de gás muito rarefeito. Ela passa de um milhão de graus, enquanto a superfície brilhante tem só cerca de 5.500 °C. Então por que você nunca vê a coroa nos outros dias? Porque, mesmo perto do Sol, ela brilha cerca de um milhão de vezes menos que a superfície, e o azul do céu brilha mais que ela. Mais para fora, ela enfraquece depressa, e isso a torna difícil de fotografar. Mude o tempo de exposição, ou seja, por quanto tempo a câmera recebe luz, e veja você mesmo.",
-      "p4": "Com uma exposição curta, aparecem a borda rosa e as nuvens de gás, mas quase nada da coroa. Com uma longa, os raios da coroa vão bem longe, mas tudo o que está perto da borda some num clarão branco. Por isso, nenhuma foto sozinha mostra tudo. E uma pergunta continua sem resposta: por que a coroa é centenas de vezes mais quente que a superfície logo abaixo? A causa pode estar em incontáveis explosões minúsculas ou em ondas no campo magnético, mas ainda ninguém sabe ao certo.",
+      "p4": "Com uma exposição curta, aparecem a cromosfera e as proeminências, mas quase nada da coroa. Com uma longa, os raios da coroa vão bem longe, mas tudo o que está perto da borda some num clarão branco. Por isso, nenhuma foto sozinha mostra tudo. E uma pergunta continua sem resposta: por que a coroa é centenas de vezes mais quente que a superfície logo abaixo? A causa pode estar em incontáveis explosões minúsculas ou em ondas no campo magnético, mas ainda ninguém sabe ao certo.",
       "p5": "Minutos como esses já nos ensinaram muita coisa. O eclipse de 1868 levou à descoberta do hélio, que foi encontrado no Sol antes que alguém o encontrasse na Terra. Em 1919, duas equipes aproveitaram um eclipse para medir como o Sol desvia a luz das estrelas que aparecem perto dele no céu e que a claridade do dia normalmente esconde. Foi um primeiro teste da nova teoria da gravidade de Einstein.",
       "p6": "Em Tarifa, a escuridão termina depois de cerca de 4 minutos e 39 segundos. A primeira pérola brilhante reaparece perto do topo da Lua, é hora de colocar os óculos de novo, e a sombra já está sobre o Mediterrâneo, a caminho da Argélia. Agora aperte “A coroa” e depois “Do espaço”. O relógio continua no mesmo momento, mas o Sol preto sobre Tarifa vira uma pequena mancha escura no Estreito de Gibraltar. Fora desta página, ninguém consegue ver as duas coisas ao mesmo tempo. Para quem está dentro da mancha, o céu inteiro muda, mas, vista daqui de fora, ela é só uma sombra que passa. Então, se um dia você tiver a chance de estar dentro dela, leve os seus óculos e olhe para cima."
     }

@@ -203,7 +203,7 @@
       "after": "almost like an ordinary day again"
     },
     "shows": {
-      "pink": "the pink rim and the clouds of gas",
+      "pink": "the chromosphere and the prominences",
       "inner": "the bright inner corona",
       "streamers": "the long streamers",
       "outer": "the faint outer corona"
@@ -293,7 +293,7 @@
     "corona": "corona",
     "diamond": "diamond ring",
     "bead": "Baily’s beads",
-    "pinkRim": "pink rim",
+    "pinkRim": "chromosphere",
     "prominence": "prominence",
     "streamer": "streamer",
     "moonDisc": "the Moon",
@@ -352,9 +352,9 @@
     "corona": {
       "title": "What glows round the hidden Sun",
       "p1": "Now you are back at the telescope, this time in Tarifa, and the dark is only seconds away. The edge of the Moon has mountains and valleys, so the last sunlight comes through the valleys as a row of bright beads, called <strong>Baily’s beads</strong> after the astronomer who made them famous. One after another they go out, until the last one shines beside the first faint glow round the Sun, like the stone of a <strong>diamond ring</strong>. On the screen you can look as long as you like. Outside, all this is still bright Sun, so your glasses stay on until the last bead is gone. Press the buttons to jump from moment to moment.",
-      "p2": "Once the last bead is gone, a thin pink rim shows at the edge of the Moon, but only for a few seconds. It is a layer of glowing hydrogen that lies on the bright surface of the Sun. In some places clouds of gas, the <strong>prominences</strong>, rise far above it. Magnetic fields hold them up, often for days or even weeks, and many of them are taller than the Earth is wide.",
+      "p2": "Once the last bead is gone, a thin pink rim shows at the edge of the Moon, but only for a few seconds. It is the <strong>chromosphere</strong>, a layer of glowing hydrogen that lies on the bright surface of the Sun. In some places clouds of gas, the <strong>prominences</strong>, rise far above it. Magnetic fields hold them up, often for days or even weeks, and many of them are taller than the Earth is wide.",
       "p3": "And all around the black Moon you see the <strong>corona</strong>, the thin outer layer of gas round the Sun. It is more than a million degrees hot, while the bright surface has only about 5,500 °C. So why do you never see it on other days? Because even close to the Sun it is about a million times fainter than the bright surface, and the blue sky outshines it. Further out it fades quickly, which makes it hard to photograph. Change the exposure time, which is how long the camera collects light, and see for yourself.",
-      "p4": "With a short exposure you get the pink rim and the clouds of gas, but almost nothing of the corona. With a long one its streamers reach far out, but everything near the edge drowns in white, so no single picture catches all of it. And one question is still open: why is the corona hundreds of times hotter than the surface below it? Countless tiny flares could be the reason, or waves in the magnetic field, but nobody knows for sure yet.",
+      "p4": "With a short exposure you get the chromosphere and the prominences, but almost nothing of the corona. With a long one its streamers reach far out, but everything near the edge drowns in white, so no single picture catches all of it. And one question is still open: why is the corona hundreds of times hotter than the surface below it? Countless tiny flares could be the reason, or waves in the magnetic field, but nobody knows for sure yet.",
       "p5": "Minutes like these have taught us a lot. The eclipse of 1868 led to the discovery of helium, which was found on the Sun before anyone found it on the Earth. In 1919 two teams used an eclipse to measure how the Sun bends the light of stars that stand close to it in the sky, which you cannot see in bright daylight. That was a first test of Einstein’s new theory of gravity.",
       "p6": "In Tarifa the dark ends after about 4 min 39 s. The first bright bead comes back near the top, the glasses go on again, and the shadow is already out over the Mediterranean, on its way to Algeria. Now press “The corona” and then “In space”. The clock stays at the same moment, but the black Sun over Tarifa becomes a small dark spot on the Strait of Gibraltar. Outside this page nobody can see both at once. For the people in the spot the whole sky changes, and from out here it is only a shadow passing by. So if you ever get the chance to stand in it, take your glasses with you, and look up."
     }

@@ -203,7 +203,7 @@
       "after": "fast wieder wie an einem normalen Tag"
     },
     "shows": {
-      "pink": "der rosa Saum und die Gaswolken",
+      "pink": "die Chromosphäre und die Protuberanzen",
       "inner": "die helle innere Korona",
       "streamers": "die langen Strahlen",
       "outer": "die blasse äußere Korona"
@@ -293,7 +293,7 @@
     "corona": "Korona",
     "diamond": "Diamantring",
     "bead": "Baily-Perlen",
-    "pinkRim": "rosa Saum",
+    "pinkRim": "Chromosphäre",
     "prominence": "Protuberanz",
     "streamer": "Koronastrahl",
     "moonDisc": "Mond",
@@ -352,9 +352,9 @@
     "corona": {
       "title": "Was um die verdeckte Sonne leuchtet",
       "p1": "Jetzt sind Sie wieder am Teleskop, diesmal in Tarifa, und bis zur Dunkelheit sind es nur noch Sekunden. Am Rand des Mondes gibt es Berge und Täler. Durch die Täler scheint das letzte Sonnenlicht, und so entsteht eine Reihe heller Perlen. Man nennt sie <strong>Baily-Perlen</strong>, nach dem Astronomen, der sie bekannt gemacht hat. Eine nach der anderen erlischt, bis nur noch eine übrig ist. Rund um die Sonne zeigt sich dann schon ein erster schwacher Schimmer, und die letzte Perle funkelt daran wie der Stein an einem <strong>Diamantring</strong>. Am Bildschirm können Sie hinschauen, solange Sie möchten. Draußen aber ist all das noch grelles Sonnenlicht, deshalb bleibt Ihre Brille auf, bis die letzte Perle verschwunden ist. Mit den Knöpfen springen Sie von Moment zu Moment.",
-      "p2": "Ist die letzte Perle erloschen, zeigt sich am Mondrand ein dünner rosa Saum, aber nur für ein paar Sekunden. Das ist eine Schicht aus leuchtendem Wasserstoff, die auf der hellen Oberfläche der Sonne liegt. An manchen Stellen ragen Gaswolken weit darüber hinaus, die <strong>Protuberanzen</strong>. Magnetfelder halten sie oben, oft tagelang oder sogar wochenlang, und viele von ihnen sind höher, als die Erde breit ist.",
+      "p2": "Ist die letzte Perle erloschen, zeigt sich am Mondrand ein dünner rosa Saum, aber nur für ein paar Sekunden. Das ist die <strong>Chromosphäre</strong>, eine Schicht aus leuchtendem Wasserstoff, die auf der hellen Oberfläche der Sonne liegt. An manchen Stellen ragen Gaswolken weit darüber hinaus, die <strong>Protuberanzen</strong>. Magnetfelder halten sie oben, oft tagelang oder sogar wochenlang, und viele von ihnen sind höher, als die Erde breit ist.",
       "p3": "Und rund um den schwarzen Mond sehen Sie die <strong>Korona</strong>, die dünne äußere Gashülle der Sonne. Sie ist mehr als eine Million Grad heiß, die helle Oberfläche dagegen nur etwa 5.500 °C. Warum sehen Sie die Korona dann an anderen Tagen nie? Weil sie selbst dicht an der Sonne etwa eine Million Mal schwächer leuchtet als die helle Oberfläche und weil der blaue Himmel sie überstrahlt. Weiter außen wird sie schnell noch schwächer, und deshalb ist sie schwer zu fotografieren. Ändern Sie die Belichtungszeit, also die Zeit, in der die Kamera Licht sammelt, und sehen Sie selbst.",
-      "p4": "Bei kurzer Belichtung bekommen Sie den rosa Saum und die Gaswolken aufs Bild, aber fast nichts von der Korona. Bei langer Belichtung reichen ihre Strahlen weit hinaus, doch nah am Mondrand versinkt alles in Weiß. Kein einzelnes Bild fängt also die ganze Korona ein. Und eine Frage ist noch offen: Warum ist sie mehrere Hundert Mal so heiß wie die Oberfläche darunter? Unzählige winzige Ausbrüche könnten der Grund sein oder auch Wellen im Magnetfeld, aber sicher weiß es bisher niemand.",
+      "p4": "Bei kurzer Belichtung bekommen Sie die Chromosphäre und die Protuberanzen aufs Bild, aber fast nichts von der Korona. Bei langer Belichtung reichen ihre Strahlen weit hinaus, doch nah am Mondrand versinkt alles in Weiß. Kein einzelnes Bild fängt also die ganze Korona ein. Und eine Frage ist noch offen: Warum ist sie mehrere Hundert Mal so heiß wie die Oberfläche darunter? Unzählige winzige Ausbrüche könnten der Grund sein oder auch Wellen im Magnetfeld, aber sicher weiß es bisher niemand.",
       "p5": "Aus solchen Minuten haben wir viel gelernt. Die Sonnenfinsternis von 1868 führte zur Entdeckung des Heliums, das man zuerst auf der Sonne fand und erst später auf der Erde. Und 1919 nutzten zwei Teams eine Finsternis, um zu messen, wie die Sonne das Licht von Sternen ablenkt, die am Himmel dicht neben ihr stehen und bei hellem Tageslicht nicht zu sehen sind. Das war ein erster Test für Einsteins neue Theorie der Schwerkraft.",
       "p6": "In Tarifa endet die Dunkelheit nach etwa 4 Minuten und 39 Sekunden. Fast ganz oben am Mondrand kehrt die erste helle Perle zurück, die Brille kommt wieder auf die Nase, und der Schatten ist schon draußen über dem Mittelmeer, auf dem Weg nach Algerien. Drücken Sie jetzt auf „Die Korona“ und dann auf „Im All“. Es bleibt derselbe Moment, doch aus der schwarzen Sonne über Tarifa wird ein kleiner dunkler Fleck auf der Straße von Gibraltar. Außerhalb dieser Seite kann niemand beides zugleich sehen. Für die Menschen im Fleck verwandelt sich der ganze Himmel, doch von hier draußen ist es nur ein Schatten, der vorüberzieht. Wenn Sie also je die Gelegenheit bekommen, selbst in einem solchen Schatten zu stehen, nehmen Sie Ihre SoFi-Brille mit und schauen Sie nach oben."
     }
