@@ -29,7 +29,6 @@ const vec3 BETA_R = ${vec3(AIR.rayleigh)};
 const float BETA_M = ${f(AIR.mie)};
 const float MIE_LOSS = ${f(AIR.mieLoss)};
 const vec3 BETA_O = ${vec3(AIR.ozone)};
-const float PI_ = 3.14159265;
 
 float slantOf(float x, float height, float mu) {
   float c = sqrt(1.5707963 * (x + height));

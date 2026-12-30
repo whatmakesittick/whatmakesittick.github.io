@@ -171,7 +171,7 @@ void main() {
       vec3 soil = biome * (.5 + .5 * broad.r + .45 * (fine.g - .5) + .35 * (tiny.r - .5));
       vec3 calm = biome * (.62 + .5 * broad.r + .12 * (fine.g - .5));
       vec3 seaBody = SEA_DEEP * (.75 + .5 * broad.g) + SEA_SHALLOW * shallow * .55;
-      vec3 bent = normalize(n + (uUp * 0. + (tiny.rgb - .5)) * .06 * smoothstep(6., .5, km));
+      vec3 bent = normalize(n + (tiny.rgb - .5) * .06 * smoothstep(6., .5, km));
       vec3 surface = mix(seaLit(seaBody, bent, d, sunIn, fill, .78, .8 + .5 * fine.r), soil * (sunIn * max(mus, 0.) + fill) * .3183, land);
 #ifndef LAUNCH_SKY
       float dark = smoothstep(.05, -.12, mus);
@@ -256,7 +256,7 @@ void main() {
       near = air;
       air = airAlong(hh, mm, su, ahead, start, i == 0 ? deckFar : to);
     }
-    air.glow *= mix(vec3(1.), uGoldSky, exp(-max(mu, 0.) * 5.)) * mix(1., mix(.82, .5, smoothstep(.02, .32, -mu - .0) * float(lands)), smoothstep(12., 80., h));
+    air.glow *= mix(vec3(1.), uGoldSky, exp(-max(mu, 0.) * 5.)) * mix(1., mix(.82, .5, smoothstep(.02, .32, -mu) * float(lands)), smoothstep(12., 80., h));
 #ifndef LAUNCH_SKY
     float azure = smoothstep(14., 34., h) * smoothstep(.02, .16, sunUp) * (1. - smoothstep(600., 6000., h));
     if (azure > 0.) {

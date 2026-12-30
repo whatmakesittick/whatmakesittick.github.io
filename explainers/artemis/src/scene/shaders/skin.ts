@@ -152,8 +152,6 @@ export const PAINT: SkinLook = {
   `,
 };
 
-export const PLAIN: SkinLook = { key: 'plain' };
-
 export const STEEL: SkinLook = {
   key: 'steel',
   tone: /* glsl */ `

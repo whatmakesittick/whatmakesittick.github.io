@@ -120,11 +120,7 @@ export const SITE = {
 
 export const SITE_GLSL = /* glsl */ `
 uniform vec2 uPadAt;
-const vec3 FLATS = ${toneOf(GROUND.flats)};
 const vec3 SAND = ${toneOf(GROUND.sand)};
-const vec3 WATER = ${toneOf(GROUND.water)};
-const vec3 SEA = ${toneOf(GROUND.sea)};
-const vec3 CONCRETE = ${toneOf(GROUND.concrete)};
 
 struct Land { vec3 tone; float water; float bump; float open; };
 

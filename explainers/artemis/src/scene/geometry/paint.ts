@@ -1,4 +1,4 @@
-import { CanvasTexture, NoColorSpace, RepeatWrapping, SRGBColorSpace } from 'three';
+import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from 'three';
 import { FULL_TURN } from '@core/math';
 import { seededRandom } from '@core/random';
 import { ROCKET } from '../../theme';
@@ -146,9 +146,4 @@ export function streaks(
     context.fillStyle = tones[Math.floor(random() * tones.length)];
     context.fillRect(x, y, 0.03 + random() * 0.16, Math.min(tall, to - y));
   }
-}
-
-export function plainTexture(texture: CanvasTexture): CanvasTexture {
-  texture.colorSpace = NoColorSpace;
-  return texture;
 }

@@ -1,5 +1,4 @@
 import type { BufferGeometry, IUniform, Mesh, MeshStandardMaterial } from 'three';
-import { DoubleSide } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
 import { meshOf } from '@core/scene/meshes';
 import { chainShaderPatch } from '@core/scene/shaderPatch';
@@ -63,5 +62,3 @@ export class Skins {
     return mesh;
   }
 }
-
-export const BOTH_SIDES = { side: DoubleSide } as const;
