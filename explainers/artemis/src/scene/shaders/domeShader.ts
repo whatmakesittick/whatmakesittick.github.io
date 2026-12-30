@@ -256,6 +256,7 @@ void main() {
       colour = mix(colour, deckLight, deck) * air.through + air.glow;
     }
   }
+  if (lands) colour = mix(colour, hazeAt(d) * .9, uEvening * .6 * (1. - exp(-ground.x * .09)) * smoothstep(1.5, .2, h));
   if (h < 30.) {
     float rise = mu + sqrt(2. * h / R_KM);
     float thin = rise < 0. ? mix(mix(46., 105., uEvening), 24., smoothstep(.1, 4., h)) : 38.;
