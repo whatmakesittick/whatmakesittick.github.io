@@ -1,0 +1,656 @@
+<section class="chapter" data-preset="shadow" aria-labelledby="shadow-title">
+  <p class="chapter-index">01</p>
+  <h2 id="shadow-title" data-i18n="sections.shadow.title">
+    How the Moon’s shadow reaches the Earth
+  </h2>
+  <p data-i18n-html="sections.shadow.p1">
+    The small dark spot on the Earth is the shadow of the Moon. It is the morning of 2 August 2027,
+    and at 10:47 Spanish time the spot is crossing the Strait of Gibraltar. People who stand inside
+    it see the Moon cover the whole Sun, and for a few minutes the day turns into deep twilight.
+    This is a <strong>total solar eclipse</strong>. The Moon always casts such a shadow, a long cone
+    that points away from the Sun and is about as long as the way to the Earth. Most of the time it
+    ends somewhere in empty space, but on this day it reaches us.
+  </p>
+  <p data-i18n-html="sections.shadow.p2">
+    There are really two shadows, one inside the other. In the narrow <strong>dark cone</strong> the
+    Moon hides the whole Sun. In the wide <strong>pale cone</strong> around it, the Moon hides only
+    a part, so some sunlight still gets through. On the ground the dark cone is about 250 km wide
+    and the pale one about 6,700 km, a little more than half the width of the Earth. Drag the slider
+    to walk north out of the dark spot. The clock jumps ahead to the time when the spot is over
+    Egypt, and the small round picture shows the Sun as you see it from there.
+  </p>
+  <div class="range-widget">
+    <div class="range-widget__header">
+      <label for="probe-km" data-i18n="chapters.shadow.probe"
+        >Distance from the middle of the shadow</label
+      ><output class="number" for="probe-km">0 km</output>
+    </div>
+    <input
+      id="probe-km"
+      type="range"
+      class="range"
+      data-control="probe"
+      min="0"
+      max="3500"
+      step="50"
+    />
+    <div class="range-widget__scale" aria-hidden="true">
+      <span data-i18n="chapters.shadow.middle">In the middle</span
+      ><span data-i18n="chapters.shadow.edge">At the edge</span>
+    </div>
+    <dl class="range-widget__readouts">
+      <div>
+        <dt data-i18n="chapters.shadow.covered">Sun covered</dt>
+        <dd class="number" data-readout="probeCovered">100%</dd>
+      </div>
+      <div>
+        <dt data-i18n="chapters.shadow.where">You are</dt>
+        <dd class="number" data-readout="probeWhere">in the dark cone</dd>
+      </div>
+    </dl>
+  </div>
+  <p data-i18n-html="sections.shadow.p3">
+    Did you notice how slowly the Sun comes back? Even 500 km from the middle, 87% of it is still
+    covered, and at 1,000 km it is about two thirds. That is why a large part of the world sees a
+    bite taken out of the Sun that day, while the dark spot passes over less than 1% of the Earth’s
+    surface. So far the picture showed the Moon much closer than it really is. Press “True to scale”
+    to see the real distance: about 28 Earths would fit side by side in between, and both cones are
+    as thin as needles.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:controls.groups.distance">
+    <button
+      type="button"
+      class="chip"
+      data-action="distance"
+      data-value="near"
+      data-i18n="controls.distanceOptions.near"
+    >
+      Drawn closer</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="distance"
+      data-value="true"
+      data-i18n="controls.distanceOptions.true"
+    >
+      True to scale
+    </button>
+  </div>
+  <p data-i18n-html="sections.shadow.p4">
+    A cone as thin as this only just gets here. It is about 351,000 km from the Moon to the ground,
+    and only about 28,000 km further on the dark cone would end in a tip. From the first touch of
+    the pale cone to the last it takes a little over 5 hours, and for almost three and a half of
+    them the dark spot is on the Earth. The buttons “On the ground” and “At the telescope” show you
+    the same moment from two other places. But what would happen if the Moon were a little further
+    away?
+  </p>
+  <p class="aside" data-i18n="chapters.shadow.scale">
+    We drew the Moon ten times closer to the Earth than it really is, unless you press “True to
+    scale”. Its size, the width of the shadow on the ground and the place where it falls are right.
+    In space you could not see the two cones, so we made them faintly visible. Five hours have to
+    fit on one bar, so the clock runs slowly around the Strait of Gibraltar and faster elsewhere. It
+    shows Universal Time (UT), and Spanish summer time is two hours ahead of it. The slider measures
+    straight across the shadow, so over the round ground the way is a little longer.
+  </p>
+</section>
+<section class="chapter" data-preset="discs" aria-labelledby="discs-title">
+  <p class="chapter-index">02</p>
+  <h2 id="discs-title" data-i18n="sections.discs.title">How the Moon can hide the Sun</h2>
+  <p data-i18n-html="sections.discs.p1">
+    Now you are looking through a telescope in Luxor, in Egypt, shortly after one in the afternoon.
+    The black disc is the Moon, and the thin line inside it shows where the edge of the Sun is
+    hidden. How can the small Moon cover something as huge as the Sun? The Sun is 400 times as wide
+    as the Moon, but on average it is also 389 times as far away. Things look smaller the further
+    away they are, so in our sky the two end up almost the same size.
+  </p>
+  <p data-i18n-html="sections.discs.p2">
+    Almost, but not exactly. Neither the Moon’s path round the Earth nor the Earth’s path round the
+    Sun is a perfect circle, so the distances keep changing. Sometimes the Moon looks a few per cent
+    wider than the Sun and sometimes a few per cent narrower, and this small difference decides what
+    you get to see. Drag the slider to move the Moon further away, and watch its edge come closer
+    and closer to the thin line.
+  </p>
+  <div class="range-widget">
+    <div class="range-widget__header">
+      <label for="moon-km" data-i18n="chapters.discs.moon">Distance to the Moon</label
+      ><output class="number" for="moon-km">357,000 km</output>
+    </div>
+    <input
+      id="moon-km"
+      type="range"
+      class="range"
+      data-control="moon"
+      min="357000"
+      max="407000"
+      step="1000"
+    />
+    <div class="range-widget__scale" aria-hidden="true">
+      <span data-i18n="chapters.discs.near">Closest</span
+      ><span data-i18n="chapters.discs.far">Furthest</span>
+    </div>
+    <dl class="range-widget__readouts">
+      <div>
+        <dt data-i18n="chapters.discs.size">The Moon looks</dt>
+        <dd class="number" data-readout="moonSize">8% wider than the Sun</dd>
+      </div>
+      <div>
+        <dt data-i18n="chapters.discs.outcome">What happens</dt>
+        <dd class="number" data-readout="moonOutcome">the whole Sun is hidden</dd>
+      </div>
+    </dl>
+  </div>
+  <p data-i18n-html="sections.discs.p3">
+    When the Moon is close, it covers the Sun with some room to spare. At about 385,000 km the two
+    look the same size, and then even a small step to the side lets a little sunlight past the Moon.
+    Further out the Moon is too small, and a bright ring of the Sun stays all round it. This is a
+    <strong>ring eclipse</strong>, which astronomers call annular, and it is even a little more
+    common than a total one. The year 2027 has one of each. Press the two dates to compare them.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:controls.groups.date">
+    <button
+      type="button"
+      class="chip"
+      data-action="date"
+      data-value="aug2"
+      data-i18n="controls.dateOptions.aug2"
+    >
+      2 August 2027</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="date"
+      data-value="feb6"
+      data-i18n="controls.dateOptions.feb6"
+    >
+      6 February 2027
+    </button>
+  </div>
+  <p data-i18n-html="sections.discs.p4">
+    On 6 February 2027 the Moon is about 403,000 km away. The Sun is closer to us than in August and
+    looks a little bigger, so the Moon now looks 7% narrower than the Sun. People in parts of
+    Argentina, Uruguay and Ghana can see the ring, for almost 8 minutes at most. On 2 August the
+    Moon is only about 357,000 km away and looks 8% wider, so it hides the whole Sun. If you plan to
+    watch the ring, remember that a part of the bright Sun is always left, so it is never safe to
+    look without eclipse glasses.
+  </p>
+  <p data-i18n-html="sections.discs.p5">
+    The Moon is also slowly leaving us, by 3.8 cm every year. In more than 600 million years, by one
+    estimate, it will be too far away to cover the whole Sun even at its closest, and nobody on the
+    Earth will see a total eclipse any more. Today the dark cone is still long enough, and the Moon
+    passes between us and the Sun about once a month. So why do we not get an eclipse every month?
+  </p>
+  <p class="aside" data-i18n="chapters.discs.scale">
+    The slider changes only the distance to the Moon. Everything else stays as it is in Luxor on 2
+    August 2027, so 403,000 km on the slider is not quite the real 6 February, when the Sun is
+    closer too and the ring is wider. For that day you see the view from a ship in the South
+    Atlantic. We worked out the 385,000 km ourselves. The Moon is a perfect circle here. Its real
+    edge comes in the last chapter.
+  </p>
+</section>
+<section class="chapter" data-preset="months" aria-labelledby="months-title">
+  <p class="chapter-index">03</p>
+  <h2 id="months-title" data-i18n="sections.months.title">Why eclipses do not come every month</h2>
+  <p data-i18n-html="sections.months.p1">
+    Every 29.5 days the Moon passes between us and the Sun. This is called
+    <strong>new Moon</strong>, and you cannot see the Moon then, because the Sun shines only on the
+    side that is turned away from us. In this picture the Sun is far away to the left, and the thin
+    line round the Earth is the path of the Moon. If this path lay level with the line to the Sun,
+    the shadow would hit the Earth every time, and we would have an eclipse at every new Moon.
+  </p>
+  <p data-i18n-html="sections.months.p2">
+    But the path is tilted by about 5°. That sounds like very little, but the Moon is so far away
+    that it can pass up to 34,500 km above or below the line to the Sun. That is more than five
+    times the distance from the middle of the Earth to its surface, so the shadow goes past us into
+    empty space. In 2027 there are 13 new Moons. Drag the slider through the year and see where the
+    shadow goes each time.
+  </p>
+  <div class="range-widget">
+    <div class="range-widget__header">
+      <label for="month-index" data-i18n="chapters.months.month">New Moon of 2027</label
+      ><output class="number" for="month-index">2 August</output>
+    </div>
+    <input
+      id="month-index"
+      type="range"
+      class="range"
+      data-control="month"
+      min="0"
+      max="12"
+      step="1"
+    />
+    <div class="range-widget__scale" aria-hidden="true">
+      <span data-i18n="chapters.months.first">January</span
+      ><span data-i18n="chapters.months.last">December</span>
+    </div>
+    <dl class="range-widget__readouts">
+      <div>
+        <dt data-i18n="chapters.months.miss">The shadow passes</dt>
+        <dd class="number" data-readout="monthMiss">900 km above the middle of the Earth</dd>
+      </div>
+      <div>
+        <dt data-i18n="chapters.months.result">What happens</dt>
+        <dd class="number" data-readout="monthResult">a total eclipse</dd>
+      </div>
+    </dl>
+  </div>
+  <p data-i18n-html="sections.months.p3">
+    Eleven times it misses. The closest miss is on 31 August, and even then the middle of the shadow
+    passes 14,800 km from the middle of the Earth, so not even the wide pale cone touches us. Only
+    the new Moons in February and August hit, and it is no accident that they are about half a year
+    apart. On each trip round the Earth, the Moon crosses the level of the Sun twice, once going up
+    and once going down. The shadow can only reach us when one of these crossing points lies near
+    the line to the Sun, and that happens about every 173 days.
+  </p>
+  <p data-i18n-html="sections.months.p4">
+    So eclipses are not rare at all. Somewhere on the Earth there are at least two of them every
+    year, and a total one comes about every 18 months. What is rare is to have a total one where you
+    live. At any one place you wait about 370 years for it on average, because the dark spot is so
+    small. Spain is lucky: the spot crossed its north in August 2026 and crosses its southern tip in
+    August 2027, and a ring eclipse follows in January 2028. But even there you have to stand in the
+    right place. So where does the shadow go in 2027?
+  </p>
+  <p class="aside" data-i18n="chapters.months.scale">
+    The path of the Moon is tilted by only about 5°, but it looks much steeper here. We drew the
+    Moon ten times closer than it is but left the gap between the shadow and the Earth at its real
+    size, so that you can see whether the shadow hits. The faint Moons mark the other new Moons of
+    the year. All dates are in Universal Time, so where you live a new Moon can fall on the day
+    before or after.
+  </p>
+</section>
+<section class="chapter" data-preset="track" aria-labelledby="track-title">
+  <p class="chapter-index">04</p>
+  <h2 id="track-title" data-i18n="sections.track.title">How fast the shadow crosses the Earth</h2>
+  <p data-i18n-html="sections.track.p1">
+    Far out on the Atlantic, where the Sun is just rising, the dark spot touches the Earth for the
+    first time. The shadow only grazes the round Earth here, so the spot sweeps across the water at
+    tens of thousands of km/h, like the light of a torch when you swing it along a wall. The further
+    east it gets, the more steeply the shadow falls, and the slower the spot becomes. Even so, it
+    reaches Tarifa, at the southern tip of Spain, after a little over 20 minutes. There it still
+    moves at about 4,600 km/h, five times as fast as an airliner.
+  </p>
+  <p data-i18n-html="sections.track.p2">
+    From Tarifa the spot follows the coast of North Africa, crosses Egypt and Arabia, and leaves the
+    Earth over the Indian Ocean, where the Sun is just setting. By then it has covered about 15,200
+    km. About 90 million people live along this path. They get a few minutes of darkness, while
+    everybody to the north and south of it sees only a part of the Sun covered. Choose a place and
+    find out what people see there.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:controls.groups.place">
+    <button
+      type="button"
+      class="chip"
+      data-action="place"
+      data-value="tarifa"
+      data-i18n="controls.placeOptions.tarifa"
+    >
+      Tarifa</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="place"
+      data-value="luxor"
+      data-i18n="controls.placeOptions.luxor"
+    >
+      Luxor</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="place"
+      data-value="mecca"
+      data-i18n="controls.placeOptions.mecca"
+    >
+      Mecca</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="place"
+      data-value="leon"
+      data-i18n="controls.placeOptions.leon"
+    >
+      León</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="place"
+      data-value="madrid"
+      data-i18n="controls.placeOptions.madrid"
+    >
+      Madrid</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="place"
+      data-value="paris"
+      data-i18n="controls.placeOptions.paris"
+    >
+      Paris</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="place"
+      data-value="berlin"
+      data-i18n="controls.placeOptions.berlin"
+    >
+      Berlin</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="place"
+      data-value="kyiv"
+      data-i18n="controls.placeOptions.kyiv"
+    >
+      Kyiv
+    </button>
+  </div>
+  <dl class="readouts">
+    <div>
+      <dt data-i18n="chapters.track.dark">Whole Sun hidden</dt>
+      <dd class="number" data-readout="placeDark">about 4 min 39 s</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.track.covered">Sun covered at most</dt>
+      <dd class="number" data-readout="placeCovered">100%</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.track.time">Best moment, local time</dt>
+      <dd class="number" data-readout="placeTime">10:47</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.track.height">Sun above the horizon</dt>
+      <dd class="number" data-readout="placeHeight">38°</dd>
+    </div>
+  </dl>
+  <p data-i18n-html="sections.track.p3">
+    Luxor gets more than 6 minutes, but Tarifa only about 4 min 39 s, mainly because the spot moves
+    at only about 2,400 km/h over Egypt. The shadow falls almost straight down there, and the ground
+    itself turns with the Earth in the same direction, at about 1,500 km/h, so it keeps up with the
+    shadow for a while. The dark lasts longest about 200 km north-west of Luxor, about 6 min 23 s,
+    and no total eclipse anywhere lasts longer until June 2114. The last one before it, on 12 August
+    2026, was much shorter. Press the two dates to compare them.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:controls.groups.track">
+    <button
+      type="button"
+      class="chip"
+      data-action="track"
+      data-value="last"
+      data-i18n="controls.trackOptions.last"
+    >
+      12 August 2026</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="track"
+      data-value="aug2"
+      data-i18n="controls.trackOptions.aug2"
+    >
+      2 August 2027
+    </button>
+  </div>
+  <dl class="readouts">
+    <div>
+      <dt data-i18n="chapters.track.longest">Longest darkness</dt>
+      <dd class="number" data-readout="trackLongest">about 6 min 23 s</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.track.width">Width of the dark spot there</dt>
+      <dd class="number" data-readout="trackWidth">about 255 km</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.track.speed">Speed of the dark spot there</dt>
+      <dd class="number" data-readout="trackSpeed">about 2,400 km/h</dd>
+    </div>
+    <div>
+      <dt data-i18n="chapters.track.moon">Distance to the Moon</dt>
+      <dd class="number" data-readout="trackMoon">about 357,000 km</dd>
+    </div>
+  </dl>
+  <p data-i18n-html="sections.track.p4">
+    In 2026 the dark lasted 2 min 18 s at most. The Moon was almost 10,000 km further away, so the
+    dark cone was closer to its tip when it met the ground, and the spot was only about half as
+    wide. It was also faster, because it passed through the far north, where the turning Earth
+    carries the ground along more slowly. In the evening it reached Spain, and while 2026 is chosen,
+    the places above show you that day. In León the Sun was gone for about 1 min 45 s. In Madrid a
+    tiny piece of it stayed, although more than 99% was covered. Does such a tiny piece really
+    matter? Go down to the ground and see.
+  </p>
+  <p class="aside" data-i18n="chapters.track.scale">
+    The clouds are made up and not a forecast. The city lights shine faintly inside the dark spot
+    too, but nobody knows where the street lights really come on. We worked out the times and
+    percentages ourselves from the published data for each eclipse. The times are right to within a
+    few seconds, the percentages to within about 1%. The width of the dark spot is measured straight
+    across the cone. In 2026 the shadow fell on the ground at a slant, so the strip that went dark
+    near Iceland was wider than the cone, about 294 km.
+  </p>
+</section>
+<section class="chapter" data-preset="ground" aria-labelledby="ground-title">
+  <p class="chapter-index">05</p>
+  <h2 id="ground-title" data-i18n="sections.ground.title">What it is like in the shadow</h2>
+  <p data-i18n-html="sections.ground.p1">
+    You are standing next to the lighthouse of Tarifa, at the southern tip of mainland Europe, and
+    you are looking east. Spain is on your left, the mountains of Morocco are on your right, and at
+    its narrowest the sea between them is only about 14 km wide. Drag the picture to look around.
+    The Moon has been moving across the Sun for about an hour now. Even so, you may not notice
+    anything until about three quarters of the Sun is covered, because your eyes get used to the
+    fading light.
+  </p>
+  <p data-i18n-html="sections.ground.p2">
+    After that it goes faster and faster. The light turns thin and a little silvery, although there
+    is hardly a cloud in the sky. But the change that you really feel comes only in the last minute.
+    Drag the slider through the last 27 minutes before the dark, and watch how much sunlight is
+    left.
+  </p>
+  <div class="range-widget">
+    <div class="range-widget__header">
+      <label for="countdown-step" data-i18n="chapters.ground.countdown">Time until dark</label
+      ><output class="number" for="countdown-step">5 min 30 s</output>
+    </div>
+    <input
+      id="countdown-step"
+      type="range"
+      class="range"
+      data-control="countdown"
+      min="0"
+      max="100"
+      step="1"
+    />
+    <div class="range-widget__scale" aria-hidden="true">
+      <span data-i18n="chapters.ground.early">Half covered</span
+      ><span data-i18n="chapters.ground.dark">Dark</span>
+    </div>
+    <dl class="range-widget__readouts">
+      <div>
+        <dt data-i18n="chapters.ground.covered">Sun covered</dt>
+        <dd class="number" data-readout="countdownCovered">91%</dd>
+      </div>
+      <div>
+        <dt data-i18n="chapters.ground.light">Sunlight left</dt>
+        <dd class="number" data-readout="countdownLight">5.9%</dd>
+      </div>
+      <div>
+        <dt data-i18n="chapters.ground.feel">What it is like</dt>
+        <dd class="number" data-readout="countdownFeel">the light looks thin</dd>
+      </div>
+    </dl>
+  </div>
+  <p data-i18n-html="sections.ground.p3">
+    Did that surprise you? One minute before the dark, about 99% of the Sun is covered, and it is
+    still only as dim as on an overcast day. So the last tiny piece does matter. Meanwhile the
+    shadows around you have become unusually sharp, because the light now comes from a thin crescent
+    instead of the whole round Sun. And under a tree, every gap between the leaves works like a
+    simple camera and throws a small picture of the Sun on the ground. Now all these pictures are
+    crescents. Press “Look at the ground” to see them.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:controls.groups.gaze">
+    <button
+      type="button"
+      class="chip"
+      data-action="gaze"
+      data-value="sky"
+      data-i18n="controls.gazeOptions.sky"
+    >
+      Look up</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="gaze"
+      data-value="floor"
+      data-i18n="controls.gazeOptions.floor"
+    >
+      Look at the ground
+    </button>
+  </div>
+  <p data-i18n-html="sections.ground.p4">
+    Then the dark comes from the west, across the sea behind you, and within seconds the day is
+    gone. It feels like deep twilight and not like night, because daylight still shines in from
+    outside the shadow and leaves an orange glow all round the horizon. Venus appears just above the
+    black Sun, and Jupiter further down. In Tarifa the dark lasts about 4 min 39 s. The air cools by
+    a few degrees, but it is coldest only some minutes later, when the Sun is already coming back
+    and many birds sing as if it were morning.
+  </p>
+  <p data-i18n-html="sections.ground.p5">
+    <strong>When can you take your eclipse glasses off?</strong> Only inside the path of the dark
+    spot, and only when the last bright bead of sunlight at the edge of the Moon is gone. From then
+    on you see nothing at all of the Sun through the glasses. Put them back on as soon as the first
+    bright bead returns, or a little before. Everywhere else, keep them on the whole time you look
+    at the Sun, even when 99% of it is covered. The thin piece that is left can still burn your
+    eyes, and you would not feel it. Your glasses must meet the standard ISO 12312-2, because even
+    very dark sunglasses are not safe. And never look through binoculars, a telescope or a camera
+    with eclipse glasses on. These need their own solar filter in front of the lens.
+  </p>
+  <p data-i18n-html="sections.ground.p6">
+    Press “Glasses” to try them here. On a phone you will find this button behind the one with the
+    two small sliders. You see an orange Sun that gets thinner and thinner, and in the dark you see
+    nothing at all. But when you take them off in the dark, you see something round the black Moon
+    that the bright Sun hides on all other days. What is it?
+  </p>
+  <p class="aside" data-i18n="chapters.ground.scale">
+    The Sun, the Moon and the glow around them are drawn six times as large as they look in the sky,
+    because you would hardly find them in such a wide picture. The mountains are as low as they
+    really look. The brightness follows an eye that gets used to the dark, and “Sunlight left”
+    counts only the light that comes straight from the Sun, not the glow of the sky. The mountains
+    at the edge of the Moon can shift the start and the end of the dark by a few seconds. We decided
+    ourselves when the lighthouse and the boats switch on their lights.
+  </p>
+</section>
+<section class="chapter" data-preset="corona" aria-labelledby="corona-title">
+  <p class="chapter-index">06</p>
+  <h2 id="corona-title" data-i18n="sections.corona.title">What glows round the hidden Sun</h2>
+  <p data-i18n-html="sections.corona.p1">
+    Now you are back at the telescope, this time in Tarifa, and the dark is only seconds away. The
+    edge of the Moon has mountains and valleys, so the last sunlight comes through the valleys as a
+    row of bright beads, called <strong>Baily’s beads</strong> after the astronomer who made them
+    famous. One after another they go out, until the last one shines beside the first faint glow
+    round the Sun, like the stone of a <strong>diamond ring</strong>. On the screen you can look as
+    long as you like. Outside, all this is still bright Sun, so your glasses stay on until the last
+    bead is gone. Press the buttons to jump from moment to moment.
+  </p>
+  <div class="chip-row" role="group" data-i18n-attr="aria-label:controls.groups.moment">
+    <button
+      type="button"
+      class="chip"
+      data-action="moment"
+      data-value="beads"
+      data-i18n="controls.momentOptions.beads"
+    >
+      The last beads</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="moment"
+      data-value="diamond"
+      data-i18n="controls.momentOptions.diamond"
+    >
+      Diamond ring</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="moment"
+      data-value="crown"
+      data-i18n="controls.momentOptions.crown"
+    >
+      The corona</button
+    ><button
+      type="button"
+      class="chip"
+      data-action="moment"
+      data-value="back"
+      data-i18n="controls.momentOptions.back"
+    >
+      The Sun returns
+    </button>
+  </div>
+  <p data-i18n-html="sections.corona.p2">
+    Once the last bead is gone, a thin pink rim shows at the edge of the Moon, but only for a few
+    seconds. It is a layer of glowing hydrogen that lies on the bright surface of the Sun. In some
+    places clouds of gas, the <strong>prominences</strong>, rise far above it. Magnetic fields hold
+    them up, often for days or even weeks, and many of them are taller than the Earth is wide.
+  </p>
+  <p data-i18n-html="sections.corona.p3">
+    And all around the black Moon you see the <strong>corona</strong>, the thin outer layer of gas
+    round the Sun. It is more than a million degrees hot, while the bright surface has only about
+    5,500 °C. So why do you never see it on other days? Because even close to the Sun it is about a
+    million times fainter than the bright surface, and the blue sky outshines it. Further out it
+    fades quickly, which makes it hard to photograph. Change the exposure time, which is how long
+    the camera collects light, and see for yourself.
+  </p>
+  <div class="range-widget">
+    <div class="range-widget__header">
+      <label for="exposure-step" data-i18n="chapters.corona.exposure"
+        >Exposure time of the camera</label
+      ><output class="number" for="exposure-step">1/15 s</output>
+    </div>
+    <input
+      id="exposure-step"
+      type="range"
+      class="range"
+      data-control="exposure"
+      min="0"
+      max="10"
+      step="1"
+    />
+    <div class="range-widget__scale" aria-hidden="true">
+      <span data-i18n="chapters.corona.short">Short</span
+      ><span data-i18n="chapters.corona.long">Long</span>
+    </div>
+    <dl class="range-widget__readouts">
+      <div>
+        <dt data-i18n="chapters.corona.shows">What shows best</dt>
+        <dd class="number" data-readout="exposureShows">the long streamers</dd>
+      </div>
+      <div>
+        <dt data-i18n="chapters.corona.lost">What is lost</dt>
+        <dd class="number" data-readout="exposureLost">the detail near the edge</dd>
+      </div>
+    </dl>
+  </div>
+  <p data-i18n-html="sections.corona.p4">
+    With a short exposure you get the pink rim and the clouds of gas, but almost nothing of the
+    corona. With a long one its streamers reach far out, but everything near the edge drowns in
+    white, so no single picture catches all of it. And one question is still open: why is the corona
+    hundreds of times hotter than the surface below it? Countless tiny flares could be the reason,
+    or waves in the magnetic field, but nobody knows for sure yet.
+  </p>
+  <p data-i18n-html="sections.corona.p5">
+    Minutes like these have taught us a lot. The eclipse of 1868 led to the discovery of helium,
+    which was found on the Sun before anyone found it on the Earth. In 1919 two teams used an
+    eclipse to measure how the Sun bends the light of stars that stand close to it in the sky, which
+    you cannot see in bright daylight. That was a first test of Einstein’s new theory of gravity.
+  </p>
+  <p data-i18n-html="sections.corona.p6">
+    In Tarifa the dark ends after about 4 min 39 s. The first bright bead comes back near the top,
+    the glasses go on again, and the shadow is already out over the Mediterranean, on its way to
+    Algeria. Now press “The corona” and then “In space”. The clock stays at the same moment, but the
+    black Sun over Tarifa becomes a small dark spot on the Strait of Gibraltar. Outside this page
+    nobody can see both at once. For the people in the spot the whole sky changes, and from out here
+    it is only a shadow passing by. So if you ever get the chance to stand in it, take your glasses
+    with you, and look up.
+  </p>
+  <p class="aside" data-i18n="chapters.corona.scale">
+    Nobody can know what the corona will look like on 2 August 2027. This one is an example, and so
+    are the clouds of gas. But the edge of the Moon is the real one. Its mountains and valleys come
+    from height measurements, and we turned them the way you see them from Tarifa on that day. At
+    normal speed, the last 12 seconds before the dark take as long as in reality. The minutes before
+    and after go by much faster.
+  </p>
+</section>
