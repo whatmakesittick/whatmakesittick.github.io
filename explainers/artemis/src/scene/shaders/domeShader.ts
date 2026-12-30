@@ -271,7 +271,7 @@ void main() {
   if (moonFirst) colour = mix(colour, moon, moonHere);
   float off = acos(clamp(ahead, -1., 1.));
   float airless = smoothstep(40., 160., h);
-  vec3 blaze = vec3(.9 * exp(-off * 42.)) + vec3(1., .86, .68) * .35 * airless * exp(-off * 24.);
+  vec3 blaze = mix(vec3(.9 * exp(-off * 42.)), vec3(1.2, .98, .74) * (.8 * exp(-off * 75.) + .22 * exp(-off * 26.)), airless);
   colour += uGlare * (blaze + (1. - airless * .8) * .16 * exp(-off * 11.) + (1. - airless) * .035 * exp(-off * 3.2));
   gl_FragColor = vec4(colour, 1.);
   ${OUTPUT_GLSL}
