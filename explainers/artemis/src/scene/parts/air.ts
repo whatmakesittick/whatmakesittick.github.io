@@ -26,7 +26,7 @@ const DEEP_KM = { from: 20_000, to: 90_000 } as const;
 const HOMEWARD_GOLD = 0.8;
 const RIM = { dusk: [0.95, 0.62, 0.42], day: 0.16 } as const;
 const NIGHT_FILL = [0.11, 0.16, 0.27] as const;
-const GOLD = { sun: [2.5, 1.62, 0.8], sky: [1.12, 1, 0.94], shade: [0.62, 0.84, 1.22] } as const;
+const GOLD = { sun: [2.85, 1.66, 0.7], sky: [1.12, 1, 0.94], shade: [0.62, 0.84, 1.22] } as const;
 const GOLD_SPAN = { risen: 0.1, high: 0.85, low: 2, top: 15 } as const;
 const STARS_DIMMED = { from: 0.004, to: 0.05 } as const;
 

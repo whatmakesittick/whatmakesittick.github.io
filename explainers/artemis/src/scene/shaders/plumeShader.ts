@@ -28,6 +28,8 @@ uniform vec4 uEngines;
 uniform float uSpread;
 uniform float uTime;
 uniform float uSmoky;
+uniform float uInside;
+uniform float uAfar;
 uniform vec3 uSunTone;
 uniform vec3 uSun;
 uniform vec3 uUp;
@@ -50,16 +52,18 @@ vec2 coneHits(vec3 o, vec3 d) {
   float b = dot(o.xz, d.xz) - w * k;
   float c = dot(o.xz, o.xz) - w * w;
   float gap = b * b - a * c;
-  if (gap < 0.) return vec2(1., -1.);
-  float q = sqrt(gap);
-  vec2 hits = a > 0. ? vec2(-b - q, -b + q) / a : vec2(-b + q, -b - q) / a;
   float topAt = (0. - o.y) / d.y;
   float endAt = (-uLength - o.y) / d.y;
   vec2 slab = vec2(min(topAt, endAt), max(topAt, endAt));
-  return vec2(max(hits.x, slab.x), min(hits.y, slab.y));
+  if (gap < 0.) return a > 0. ? vec2(1., -1.) : slab;
+  float q = sqrt(gap);
+  if (a > 0.) return vec2(max((-b - q) / a, slab.x), min((-b + q) / a, slab.y));
+  vec2 gone = vec2(-b + q, -b - q) / a;
+  return slab.x < gone.x ? vec2(slab.x, min(gone.x, slab.y)) : vec2(max(gone.y, slab.x), slab.y);
 }
 
 void main() {
+  if (gl_FrontFacing == (uInside > .5)) discard;
   vec3 d = normalize(vLocal - vEye);
   vec2 hits = coneHits(vEye, d);
   float from = max(hits.x, 0.);
@@ -93,8 +97,9 @@ void main() {
       float thin = 1. / (1. + open_ * 1.1 + open_ * open_ * .5);
       vec3 flame = mix(EDGE, MIDDLE, smoothstep(.15, .65, hot * (.4 + cool)));
       flame = mix(flame, HOT * 1.25, smoothstep(.3, .95, hot * (.35 + cool * 1.15)));
-      float burn = body * (cool * 1.5 + .22 * exp(-s / 70.)) * (.55 + 1.3 * hot) * uBoosters * thin;
-      float soot = body * smoothstep(12., 60., s) * uSmoky * .16 * uBoosters;
+      float ends = smoothstep(1., .62, share);
+      float burn = ends * body * (cool * 1.5 + .22 * exp(-s / 70.)) * (.55 + 1.3 * hot) * uBoosters * thin;
+      float soot = ends * body * smoothstep(12., 60., s) * uSmoky * .16 * uBoosters;
       float lit = .45 + .55 * clamp(.5 + turbulence - .6 * dot(near / wide, uSun.xz), 0., 1.);
       vec3 smoke = vec3(.86, .82, .78) * (uSunTone * .3183 * lit * 1.1 + aroundAt(uUp, 1.) * vec3(.5, .42, .36)) + EDGE * exp(-s / 30.) * 1.6;
       float dense = burn * .34 + soot;
@@ -116,11 +121,11 @@ void main() {
       float rim = exp(-pow((dist - .85) / .22, 2.));
       float cell = s / 5.2 - .42;
       float knot = pow(.5 + .5 * cos(6.2831853 * cell), 10.) * exp(-dist * dist * 9.) * exp(-s / 15.) * step(.05, s) * smoothstep(2., .4, open_) / (1. + open_ * 1.8);
-      float along = exp(-s / (15. + 5. * open_)) / (1. + open_ * .75);
-      blue += (mix(HYDROGEN, vec3(.62, .66, 1.), .45) * (body * .13 + rim * .04) * along + DIAMOND * knot * .5 + HOT * exp(-s * 1.1) * body * .5) * fire;
+      float along = exp(-s / (15. + 5. * open_)) / (1. + mix(open_ * .75, min(open_, 1.) * .4, uAfar));
+      blue += (mix(HYDROGEN, vec3(.62, .66, 1.), .45) * (body * .13 + rim * .04) * along + DIAMOND * knot * .5 + HOT * mix(exp(-s * .45) * .2, exp(-s * 1.1) * .5, uAfar) * body) * fire;
     }
     float brim = length(p.xz) / mix(uTopWide, uWide, share);
-    light += clear * smoothstep(1., .6, brim) * blue * stride * mix(.2, .075, clamp(open_ * .4, 0., 1.)) * smoothstep(1., .55, share);
+    light += clear * smoothstep(1., .6, brim) * blue * stride * mix(.2, mix(.075, .16, uAfar), clamp(open_ * .4, 0., 1.)) * smoothstep(1., .55, share);
   }
   gl_FragColor = vec4(light, 1.);
   ${OUTPUT_GLSL}

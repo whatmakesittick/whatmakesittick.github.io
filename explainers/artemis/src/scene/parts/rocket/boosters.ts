@@ -180,7 +180,7 @@ export function buildBoosters(context: PartContext, pieces: Pieces): Boosters {
       'nozzle',
       joined([detailGeometry(towardsCore), bellGeometry()]).translate(0, -pivot, 0),
       FINISHES.parts,
-      nozzleLook({ uFire, uChosen }, { key: 'booster', bottom: -pivot, reach: NEVER_CHOSEN }),
+      nozzleLook({ uFire, uChosen }, { bottom: -pivot, reach: NEVER_CHOSEN }),
     );
     group.add(details);
     const [frame, grain] = insides.meshes(skins);
@@ -188,8 +188,8 @@ export function buildBoosters(context: PartContext, pieces: Pieces): Boosters {
     return { opening, grain };
   };
   const both = [build(pieces.boosterWest, 1), build(pieces.boosterEast, -1)];
-  const { boosterWest } = pieces;
-  boosterWest.anchor('boosters', 33, -R * 0.7, R * 0.7);
+  const { boosterEast, boosterWest } = pieces;
+  boosterEast.anchor('boosters', 33, R * 0.7, R * 0.7);
   boosterWest.anchor('propellant', 14, -1.1, 0.6);
   boosterWest.anchor('hollow', 27, 0, 0.1);
   boosterWest.anchor('star', 40, 0, 0.1);

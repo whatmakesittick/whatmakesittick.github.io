@@ -1,5 +1,4 @@
 import type { BufferGeometry, IUniform, Mesh, MeshStandardMaterial } from 'three';
-import { DoubleSide } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
 import { meshOf } from '@core/scene/meshes';
 import { chainShaderPatch } from '@core/scene/shaderPatch';
@@ -27,8 +26,9 @@ export class Skins {
     const known = this.made.get(key);
     if (known) return known;
     const material = materials.get(part, { ...finish });
-    const { uUp, uSkyLow, uSkyHigh, uSkyGlow, uGroundTone, uGlowWay, uNoise, uShade, uRim, uSun } =
+    const { uUp, uSkyLow, uSkyHigh, uSkyGlow, uGroundTone, uGlowWay, uNoise, uShade, uRim } =
       air.uniforms;
+    const { uSun, uStars } = air.uniforms;
     const uniforms = {
       uUp,
       uSkyLow,
@@ -40,6 +40,7 @@ export class Skins {
       uShade,
       uRim,
       uSun,
+      uStars,
       uFade: this.fade,
       uFill: level(FILL),
     };
@@ -61,5 +62,3 @@ export class Skins {
     return mesh;
   }
 }
-
-export const BOTH_SIDES = { side: DoubleSide } as const;

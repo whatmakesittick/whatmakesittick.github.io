@@ -10,7 +10,7 @@ import {
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import type { Point } from '../../ids';
 import { RIBBON_FRAGMENT, RIBBON_VERTEX } from '../shaders/ribbon';
-import { COVERING, level, shaded, unpicked } from './context';
+import { COVERING, level, shaded, unpicked, vector } from './context';
 import type { PartContext } from './context';
 
 const SIDES = [-1, 1] as const;
@@ -42,6 +42,7 @@ export class Ribbon {
   readonly mesh: Mesh<BufferGeometry>;
   readonly reached = level(1);
   readonly power = level(1);
+  readonly hull = { uFoot: vector(), uTip: vector(), uGirth: level(0) };
   private readonly starts: readonly number[];
 
   constructor(context: PartContext, sizes: readonly number[], layer: number) {
@@ -72,7 +73,7 @@ export class Ribbon {
     const material = shaded(
       context,
       UNDIMMED_GROUP,
-      { uView, uDots, uReached: this.reached, uPower: this.power },
+      { uView, uDots, uReached: this.reached, uPower: this.power, ...this.hull },
       { vertexShader: RIBBON_VERTEX, fragmentShader: RIBBON_FRAGMENT, ...COVERING },
     );
     this.mesh = unpicked(new Mesh(context.tracker.track(geometry), material));

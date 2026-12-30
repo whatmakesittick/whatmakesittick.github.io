@@ -58,6 +58,22 @@ vec3 whirl(vec3 at, vec3 centre, float size, float turn) {
   return at * c + cross(centre, at) * sin(angle) + centre * dot(centre, at) * (1. - c);
 }
 
+const mat3 ASLANT = mat3(.36, .48, -.8, -.8, .6, 0., .48, .64, .6);
+vec3 cityLights(vec3 g, float lamps, vec4 fine, float km) {
+  vec3 at = ASLANT * g;
+  vec4 town = noiseLod(at * 67. + fine.rgb * .35, lodOf(km, 67.));
+  vec4 street = noiseLod(at.zxy * 157. + town.rgb * .3, lodOf(km, 157.));
+  float grain = town.r * .55 + street.g * .45;
+  float rare = mix(.71, .43, smoothstep(0., .75, lamps));
+  float sparks = smoothstep(rare, rare + .14, grain);
+  float veins = pow(1. - abs(street.r * 2. - 1.), 9.) * smoothstep(.12, .6, lamps * (.5 + town.b));
+  float uneven = .35 + 1.5 * smoothstep(.35, .7, fine.a);
+  float near = (sparks * sparks * (.35 + 2.6 * lamps * lamps) + veins * .35 * lamps) * uneven + .10 * lamps * lamps;
+  float power = mix(near, lamps * lamps * 1.05, smoothstep(5., 22., km));
+  vec3 warm = mix(CITY * vec3(1., .82, .62), vec3(1., .86, .66), smoothstep(.25, 1.6, near));
+  return warm * power * 2.1;
+}
+
 struct Weather { vec3 spot; float cover; };
 Weather weatherAt(vec3 g, float km) {
   vec3 p = whirl(g, STORM_A, .17, .95);
@@ -104,11 +120,7 @@ export const SITE = {
 
 export const SITE_GLSL = /* glsl */ `
 uniform vec2 uPadAt;
-const vec3 FLATS = ${toneOf(GROUND.flats)};
 const vec3 SAND = ${toneOf(GROUND.sand)};
-const vec3 WATER = ${toneOf(GROUND.water)};
-const vec3 SEA = ${toneOf(GROUND.sea)};
-const vec3 CONCRETE = ${toneOf(GROUND.concrete)};
 
 struct Land { vec3 tone; float water; float bump; float open; };
 

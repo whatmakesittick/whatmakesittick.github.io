@@ -119,8 +119,8 @@ void main() {
   float disc = smoothstep(.99998, .9999893, ahead);
   behind += vec3(1., .96, .9) * disc * 90.;
 
+#ifndef LAUNCH_SKY
   if (uStars > 0.) behind += milkyWay(d) * uStars;
-
   float moonAcross = uMoonKm * length(cross(d, uMoon));
   float moonAlong = uMoonKm * dot(d, uMoon);
   float moonPixel = uMoonKm * uPixel;
@@ -134,6 +134,7 @@ void main() {
   }
   bool moonFirst = moonHere > 0. && moonAlong < (lands ? ground.x : r);
   if (!moonFirst) behind = mix(behind, moon, moonHere);
+#endif
 
   vec3 colour = lands ? vec3(0.) : behind;
   if (inAir) {
@@ -170,13 +171,13 @@ void main() {
       vec3 soil = biome * (.5 + .5 * broad.r + .45 * (fine.g - .5) + .35 * (tiny.r - .5));
       vec3 calm = biome * (.62 + .5 * broad.r + .12 * (fine.g - .5));
       vec3 seaBody = SEA_DEEP * (.75 + .5 * broad.g) + SEA_SHALLOW * shallow * .55;
-      vec3 bent = normalize(n + (uUp * 0. + (tiny.rgb - .5)) * .06 * smoothstep(6., .5, km));
+      vec3 bent = normalize(n + (tiny.rgb - .5) * .06 * smoothstep(6., .5, km));
       vec3 surface = mix(seaLit(seaBody, bent, d, sunIn, fill, .78, .8 + .5 * fine.r), soil * (sunIn * max(mus, 0.) + fill) * .3183, land);
+#ifndef LAUNCH_SKY
       float dark = smoothstep(.05, -.12, mus);
       if (dark > 0.) {
         float lamps = textureLod(uCities, at, max(log2(km * ${f(2048 / 40074)}), 0.)).r;
-        float streets = mix(smoothstep(.38, .72, tiny.r * .6 + fine.g * .4) * 2.4, 1., smoothstep(3., 14., km));
-        surface += CITY * lamps * lamps * dark * streets * 2.2;
+        if (lamps > .004) surface += cityLights(g, lamps, fine, km) * dark;
         float moonUp = max(dot(n, uMoon), 0.) * uMoonShine;
         surface += dark * (vec3(.003, .006, .013) + MOONLIGHT * moonUp * mix(vec3(.028, .035, .045), .012 + mix(vec3(dot(calm, vec3(.33))), calm, .45) * .36, land));
         surface += MOONLIGHT * uMoonShine * dark * (1. - land) * pow(max(dot(reflect(d, n), uMoon), 0.), 22.) * .3;
@@ -186,14 +187,20 @@ void main() {
         float unit = ground.x * 1000. * uPixel / sqrt(max(facing, .02));
         surface = mix(surface, openSea(m, swellAt(m, unit), d, sunIn, fill, unit), uOpenSea);
       }
+#endif
       if (uNearPad > 0. && ground.x < 90.) {
         vec3 spot = cameraPosition + d * ground.x * 1000.;
         vec2 m = spot.xz - uPadAt;
         float unit = ground.x * 1000. * uPixel / sqrt(max(facing, .02));
         float here = uNearPad * smoothstep(80000., 30000., length(m));
         if (here > 0.) {
-          Land site = landAt(m, unit);
-          vec2 slope = vec2(landAt(m + vec2(unit * .7 + 1.5, 0.), unit).bump, landAt(m + vec2(0., unit * .7 + 1.5), unit).bump) - site.bump;
+          Land site;
+          vec3 bumps;
+          for (int i = 2; i >= 0; i--) {
+            site = landAt(m + vec2(i == 1, i == 2) * (unit * .7 + 1.5), unit);
+            bumps[i] = site.bump;
+          }
+          vec2 slope = bumps.yz - bumps.x;
           vec3 bump = normalize(vec3(-slope.x, .55 + unit * .06, -slope.y));
           float shade = siteShade(vec3(m.x, -MOUND_M, m.y), unit);
           vec3 wave = swellAt(m, unit);
@@ -221,8 +228,10 @@ void main() {
         vec3 toSun = uToGlobe * normalize(uSun - n * mus + 1e-4);
         float reach = clamp(km * 1.6, .35, 45.) / R_KM;
         sky.cover += .09 * smoothstep(14., 40., h) * (1. - smoothstep(400., 3000., h));
-        float thick = cloudThick(sky, g, vec3(0.), km);
-        float beyond = cloudThick(sky, g, toSun * reach, km);
+        vec2 thickness;
+        for (int i = 0; i < 2; i++) thickness[i] = cloudThick(sky, g, toSun * (reach * float(i)), km);
+        float thick = thickness.x;
+        float beyond = thickness.y;
         float cover = smoothstep(.06, .5, thick) * mix(.55, 1., smoothstep(400., 3000., h)) ;
         float relief = clamp((thick - beyond) * 1.5, -.75, .9);
         float low = 1. - clamp(mus * 1.8, 0., 1.);
@@ -240,8 +249,15 @@ void main() {
         if (lands) colour *= 1. - .38 * smoothstep(.05, .5, beyond) * smoothstep(0., .3, mus);
       }
     }
-    AirLight air = airAlong(hh, mm, su, ahead, start, to);
-    air.glow *= mix(vec3(1.), uGoldSky, exp(-max(mu, 0.) * 5.)) * mix(1., mix(.82, .5, smoothstep(.02, .32, -mu - .0) * float(lands)), smoothstep(12., 80., h));
+    AirLight air = AirLight(vec3(0.), vec3(1.));
+    AirLight near = air;
+    bool cloudy = deck > .004 && !lands;
+    for (int i = cloudy ? 0 : 1; i < 2; i++) {
+      near = air;
+      air = airAlong(hh, mm, su, ahead, start, i == 0 ? deckFar : to);
+    }
+    air.glow *= mix(vec3(1.), uGoldSky, exp(-max(mu, 0.) * 5.)) * mix(1., mix(.82, .5, smoothstep(.02, .32, -mu) * float(lands)), smoothstep(12., 80., h));
+#ifndef LAUNCH_SKY
     float azure = smoothstep(14., 34., h) * smoothstep(.02, .16, sunUp) * (1. - smoothstep(600., 6000., h));
     if (azure > 0.) {
       float level_ = dot(air.glow, vec3(.3, .42, .28));
@@ -249,20 +265,22 @@ void main() {
       vec3 clean = level_ * mix(vec3(.42, .90, 1.75), vec3(.26, .74, 1.5), close) * mix(1., .55, close);
       air.glow = mix(air.glow, clean, azure * .88);
     }
+#endif
     if (!lands) air.glow = mix(air.glow, eveningSky(max(mu, 0.), .5 + .5 * dot(d, uGlowWay)), uEvening * .85);
-    if (deck > .004 && !lands) {
-      AirLight near = airAlong(hh, mm, su, ahead, start, deckFar);
+    if (cloudy) {
       colour = mix(colour * air.through + air.glow, deckLight * near.through + near.glow, deck);
     } else {
       colour = mix(colour, deckLight, deck) * air.through + air.glow;
     }
   }
+  if (lands) colour = mix(colour, hazeAt(d) * .9, uEvening * .6 * (1. - exp(-ground.x * .09)) * smoothstep(1.5, .2, h));
   if (h < 30.) {
     float rise = mu + sqrt(2. * h / R_KM);
     float thin = rise < 0. ? mix(mix(46., 105., uEvening), 24., smoothstep(.1, 4., h)) : 38.;
     float veil = exp(-abs(rise) * thin) * (1. - smoothstep(6., 30., h));
     colour = mix(colour, hazeAt(d), veil * mix(.94, .8, uEvening));
   }
+#ifndef LAUNCH_SKY
   float tangent = r * across - R_KM;
   if (!lands && h > 60.) {
     float under = r * sunUp - r * mu * ahead;
@@ -270,9 +288,10 @@ void main() {
     colour += night * (vec3(.006, .014, .030) * exp(-max(tangent, 0.) / 22.) + vec3(.010, .024, .014) * exp(-pow((tangent - 92.) / 12., 2.)) * .7);
   }
   if (moonFirst) colour = mix(colour, moon, moonHere);
+#endif
   float off = acos(clamp(ahead, -1., 1.));
   float airless = smoothstep(40., 160., h);
-  vec3 blaze = vec3(.9 * exp(-off * 42.)) + vec3(1., .86, .68) * .35 * airless * exp(-off * 24.);
+  vec3 blaze = mix(vec3(.9 * exp(-off * 42.)), vec3(1.2, .98, .74) * (.8 * exp(-off * 75.) + .22 * exp(-off * 26.)), airless);
   colour += uGlare * (blaze + (1. - airless * .8) * .16 * exp(-off * 11.) + (1. - airless) * .035 * exp(-off * 3.2));
   gl_FragColor = vec4(colour, 1.);
   ${OUTPUT_GLSL}

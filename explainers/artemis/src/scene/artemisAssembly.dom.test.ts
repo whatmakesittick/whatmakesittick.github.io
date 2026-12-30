@@ -65,7 +65,7 @@ function stateAt(unit: number, view: CameraView = 'pad', extra: Extra = {}): Ass
   };
 }
 
-function build(state: AssemblyState, stillness = false, software = false): void {
+function build(state: AssemblyState, stillness = false, software = false, warm = true): void {
   const resources = {
     materials: new MaterialLibrary(),
     textures: createSceneTextures(),
@@ -76,6 +76,13 @@ function build(state: AssemblyState, stillness = false, software = false): void 
   };
   assembly = runNow(composeArtemis(resources, state));
   new Scene().add(assembly.root);
+  if (warm) warmUpAtOnce();
+}
+
+function warmUpAtOnce(compile: () => void = () => undefined): void {
+  const clock = vi.spyOn(performance, 'now').mockReturnValue(0);
+  assembly.warmUp(compile);
+  clock.mockRestore();
 }
 
 function anchor(id: PartId): Object3D {
@@ -108,6 +115,7 @@ async function settle(): Promise<void> {
   await new Promise((resolve) => {
     setTimeout(resolve, 0);
   });
+  assembly.update(FRAME, DISTANCE);
 }
 
 function framesUntilStill(): number {
@@ -115,7 +123,10 @@ function framesUntilStill(): number {
   return Infinity;
 }
 
-afterEach(() => assembly.dispose());
+afterEach(() => {
+  assembly.dispose();
+  vi.unstubAllGlobals();
+});
 
 describe('the Artemis scene', () => {
   it('has every anchor inside its root', () => {
@@ -126,6 +137,29 @@ describe('the Artemis scene', () => {
       while (top.parent && top !== assembly.root) top = top.parent;
       expect(top, id).toBe(assembly.root);
     });
+  });
+
+  it('adds what is hidden only once it shows or the page is idle', () => {
+    build(stateAt(8), false, false, false);
+    const isIn = (name: string) => assembly.root.getObjectByName(name) !== undefined;
+    expect(['pad', 'smoke'].every(isIn)).toBe(true);
+    expect(['ghosts', 'map', 'heat', 'sea', 'fitting'].some(isIn)).toBe(false);
+    assembly.setState(stateAt(8, 'fitting', { gone: true }));
+    expect(['ghosts', 'fitting'].every(isIn)).toBe(true);
+    expect(isIn('sea')).toBe(false);
+    warmUpAtOnce();
+    expect(['map', 'heat', 'sea'].every(isIn)).toBe(true);
+  });
+
+  it('draws the Moon as soon as its pictures arrive', async () => {
+    vi.stubGlobal('createImageBitmap', async () => ({ close: vi.fn() }));
+    build(stateAt(70, 'moon'), true, false, false);
+    expect(assembly.update(FRAME, DISTANCE)).toBe(true);
+    await new Promise((resolve) => {
+      setTimeout(resolve, 0);
+    });
+    expect(assembly.update(FRAME, DISTANCE)).toBe(true);
+    expect(assembly.update(FRAME, DISTANCE)).toBe(false);
   });
 
   it('has a region for every view and shape', () => {
@@ -173,6 +207,64 @@ describe('the Artemis scene', () => {
     expect(core.z).toBeLessThan(-15);
     expect(tower.y).toBeGreaterThan(core.y + 50);
     expect(isShown(named('pad'))).toBe(false);
+  });
+
+  it('hides the ghosts under the parachutes', () => {
+    build(stateAt(92, 'whole', { gone: true }), true);
+    expect(isShown(named('ghosts'))).toBe(true);
+    assembly.setState(stateAt(96, 'chutes', { gone: true }));
+    expect(isShown(named('ghosts'))).toBe(false);
+    assembly.setState(stateAt(99.8, 'standing', { gone: true }));
+    expect(isShown(named('ghosts'))).toBe(true);
+  });
+
+  it('draws the flight path only where it is clean', () => {
+    build(stateAt(50, 'upper', { path: true }));
+    const isDrawn = (unit: number, view: CameraView) => {
+      assembly.setState(stateAt(unit, view, { path: true }));
+      return isShown(named('trail'));
+    };
+    expect(isDrawn(8, 'pad')).toBe(false);
+    expect(isDrawn(62, 'orbit')).toBe(true);
+    expect(isDrawn(72, 'moon')).toBe(false);
+    expect(isDrawn(80, 'orbit')).toBe(true);
+    [88, 93.5, 95, 97, 99.5].forEach((unit) =>
+      expect(isDrawn(unit, 'chutes'), `${unit}`).toBe(false),
+    );
+  });
+
+  it('shows propellant in the open boosters until they burn out', () => {
+    build(stateAt(26.5, 'booster', { look: 'cut' }), true);
+    expect(isShown(anchor('propellant'))).toBe(true);
+    const full = shownMeshes();
+    assembly.setState(stateAt(28.5, 'booster', { look: 'cut' }));
+    expect(shownMeshes()).toBe(full - 2);
+  });
+
+  it('turns Orion slowly before the capsule leaves, and turns the capsule back', () => {
+    build(stateAt(77.9, 'orbit'));
+    const turnOf = (unit: number, name: string) => {
+      assembly.setState(stateAt(unit, 'orbit'));
+      return named(name).rotation.y;
+    };
+    expect(turnOf(78, 'cabin')).toBe(0);
+    let last = 0;
+    for (let unit = 78; unit <= 82; unit += 0.05) {
+      const turn = turnOf(unit, 'cabin');
+      expect(turn - last).toBeLessThan(0.02);
+      last = turn;
+    }
+    expect(last).toBeCloseTo(Math.PI / 4, 3);
+    expect(turnOf(88, 'cabin')).toBeCloseTo(0, 6);
+  });
+
+  it('lets go of Moon pictures that arrive after the end', async () => {
+    const close = vi.fn();
+    vi.stubGlobal('createImageBitmap', async () => ({ close }));
+    build(stateAt(0));
+    assembly.dispose();
+    await settle();
+    expect(close).toHaveBeenCalledTimes(2);
   });
 
   it('moves the Earth, the Moon and Orion onto the map in the path view', () => {
@@ -233,10 +325,13 @@ describe('the Artemis scene', () => {
   });
 
   it('compiles once and lets go of everything', () => {
-    build(stateAt(0));
+    build(stateAt(0), false, false, false);
     const compile = vi.fn();
-    assembly.warmUp(compile);
-    expect(compile).toHaveBeenCalled();
+    warmUpAtOnce(compile);
+    const { length } = compile.mock.calls;
+    expect(length).toBeGreaterThan(10);
+    warmUpAtOnce(compile);
+    expect(compile).toHaveBeenCalledTimes(length);
     assembly.dispose();
     expect(assembly.root.parent).toBeNull();
   });

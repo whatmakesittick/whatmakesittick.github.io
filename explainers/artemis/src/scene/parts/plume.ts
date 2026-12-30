@@ -1,6 +1,6 @@
-import { CylinderGeometry, Mesh, PointLight, Vector4 } from 'three';
-import type { Group, Vector3 } from 'three';
-import { clamp, smoothstep } from '@core/math';
+import { CylinderGeometry, Mesh, PointLight, Vector3, Vector4 } from 'three';
+import type { Group } from 'three';
+import { clamp, lerp, smoothstep } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import type { AssemblyState } from '../../ids';
 import { LAYERS } from '../constants';
@@ -14,6 +14,8 @@ const LENGTH = { engines: 34, boosters: 105, wide: 60 } as const;
 const LIGHT = { along: -14, power: 6000, core: 0.05, reach: 260 } as const;
 const GLOW = { along: -20, boosters: 5.5, engines: 0.9 } as const;
 const LIGHT_TONE = '#ffa04d';
+const AFAR_M = { from: 35, to: 90 } as const;
+const LEAST_ROOM = 0.6;
 
 export interface Glow {
   readonly at: { value: Vector3 };
@@ -33,15 +35,16 @@ export function buildPlume(context: PartContext, axis: Group): Plume {
   const uEngines = { value: new Vector4() };
   const uSpread = level(1);
   const uSmoky = level(1);
+  const uInside = level(0);
+  const uAfar = level(1);
   const material = shaded(
     context,
     UNDIMMED_GROUP,
-    { uLength, uTopWide, uWide, uBoosters, uEngines, uSpread, uSmoky },
+    { uLength, uTopWide, uWide, uBoosters, uEngines, uSpread, uSmoky, uInside, uAfar },
     {
       vertexShader: PLUME_VERTEX,
       fragmentShader: PLUME_FRAGMENT,
       ...COVERING,
-      side: 0,
       defines: { PLUME_STEPS: context.software ? STEPS.software : STEPS.full },
     },
   );
@@ -50,6 +53,15 @@ export function buildPlume(context: PartContext, axis: Group): Plume {
   mesh.name = 'plume';
   mesh.renderOrder = LAYERS.plume;
   axis.add(mesh);
+  const eye = new Vector3();
+  mesh.onBeforeRender = (_renderer, _scene, camera) => {
+    mesh.worldToLocal(eye.setFromMatrixPosition(camera.matrixWorld));
+    const share = clamp(-eye.y / uLength.value, 0, 1);
+    const wide = lerp(uTopWide.value, uWide.value, share) + LEAST_ROOM;
+    const beside = -eye.y > -LEAST_ROOM && -eye.y < uLength.value + LEAST_ROOM;
+    uInside.value = beside && Math.hypot(eye.x, eye.z) < wide ? 1 : 0;
+    uAfar.value = smoothstep(eye.length(), AFAR_M.from, AFAR_M.to);
+  };
   const light = new PointLight(LIGHT_TONE, 0, LIGHT.reach, 1.6);
   const at = vector();
   const power = level(0);

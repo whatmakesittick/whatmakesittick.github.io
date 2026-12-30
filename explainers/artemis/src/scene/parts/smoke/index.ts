@@ -12,7 +12,7 @@ import { SMOKE_FRAGMENT, SMOKE_VERTEX } from '../../shaders/smokeShader';
 import { COVERING, level, shaded, unpicked } from '../context';
 import type { PartContext, SceneUnit } from '../context';
 import type { Glow } from '../plume';
-import { emittersOf } from './puffs';
+import { WISP, emittersOf } from './puffs';
 import type { Spot } from './puffs';
 
 const MOST = 256;
@@ -21,7 +21,7 @@ const LIGHTS = 2;
 const FIRST_EYE = [-160, 30, 280] as const;
 const RESORT = 0.06;
 const STILL_CLOCK = 2.3;
-const DENSITY = { sun: 0.5, fire: 0.34 } as const;
+const DENSITY = { sun: 0.5, wisp: 0.12, fire: 0.34 } as const;
 const FIRE_REACH = 40;
 
 export interface Smoke extends SceneUnit {
@@ -93,7 +93,8 @@ export function buildSmoke(context: PartContext, glow: Glow): Smoke {
       const spot = spots[index];
       place.setXYZW(at, spot.x, spot.y, spot.z, spot.size);
       look.setXYZW(at, seeds[index], spot.age, spot.cover, spot.dirt);
-      const sunny = Math.exp(-DENSITY.sun * shadeOf(spots, spot, sun, Infinity));
+      const density = spot.dirt === WISP ? DENSITY.wisp : DENSITY.sun;
+      const sunny = Math.exp(-density * shadeOf(spots, spot, sun, Infinity));
       light.setXY(at, sunny, fireOn(spot));
     });
     geometry.instanceCount = order.length;

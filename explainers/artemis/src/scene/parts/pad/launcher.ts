@@ -158,19 +158,38 @@ export function trenchGeometry(): BufferGeometry {
   return works.build();
 }
 
+const BALL_ROWS = 24;
+
 function tank(works: Works, [x, z]: readonly [number, number], radius: number): void {
   const low = -MOUND.height;
   const points: [number, number][] = [];
-  for (let step = 0; step <= 14; step += 1) {
-    const turn = (Math.PI * step) / 14;
+  for (let row = 0; row <= BALL_ROWS; row += 1) {
+    const turn = (Math.PI * row) / BALL_ROWS;
     points.push([low + radius + 3 - radius * Math.cos(turn), radius * Math.sin(turn)]);
   }
-  works.add(lathe(points, { segments: 28 }).translate(x, 0, z), '#eceeec');
+  works.add(lathe(points, { segments: 48 }).translate(x, 0, z), '#eceeec');
   for (let leg = 0; leg < 8; leg += 1) {
     const turn = (leg * Math.PI) / 4;
     const [dx, dz] = [Math.sin(turn) * radius * 0.92, Math.cos(turn) * radius * 0.92];
     works.beam([x + dx, low, z + dz], [x + dx, low + radius + 3, z + dz], 0.5, '#cfd2d2');
   }
+}
+
+const WATER_TANK = { low: 63, high: 73, radius: 7.8, bowl: 7.5, dome: 5.6, rows: 10 } as const;
+const WALKWAY: readonly (readonly [number, number])[] = [
+  [62.8, 7.8],
+  [62.8, 8.9],
+  [63.1, 8.9],
+  [63.1, 7.8],
+];
+
+function waterTankProfile(): readonly (readonly [number, number])[] {
+  const { low, high, radius, bowl, dome, rows } = WATER_TANK;
+  const turns = Array.from({ length: rows + 1 }, (_, row) => (row * Math.PI) / 2 / rows);
+  return [
+    ...turns.map((turn) => [low - bowl * Math.cos(turn), radius * Math.sin(turn)] as const),
+    ...turns.map((turn) => [high + dome * Math.sin(turn), radius * Math.cos(turn)] as const),
+  ];
 }
 
 export function yardGeometry(): BufferGeometry {
@@ -197,22 +216,8 @@ export function yardGeometry(): BufferGeometry {
       );
     });
   }
-  works.add(
-    lathe(
-      [
-        [56, 0.5],
-        [58, 4.6],
-        [61, 7.2],
-        [64, 7.8],
-        [74, 7.8],
-        [77, 6.4],
-        [79, 3],
-        [79.6, 0],
-      ],
-      { segments: 32 },
-    ).translate(water[0], 0, water[2]),
-    '#e9ebea',
-  );
+  works.add(lathe(waterTankProfile()).translate(water[0], 0, water[2]), '#e9ebea');
+  works.add(lathe(WALKWAY, { segments: 48 }).translate(water[0], 0, water[2]), '#c5c9ca');
   works.add(rod([water[0], low, water[2]], [water[0], 58, water[2]], 1.3, 14), '#d9dcdc');
   tank(works, [196, -150], 12);
   tank(works, [-176, -128], 10.5);

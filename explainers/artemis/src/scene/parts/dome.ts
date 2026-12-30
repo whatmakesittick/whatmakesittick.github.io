@@ -12,16 +12,20 @@ import {
   SRGBColorSpace,
   Texture,
 } from 'three';
+import type { Group } from 'three';
 import { readCities, readCoast } from '@core/earth/earthData';
 import type { EarthData } from '@core/earth/earthData';
 import { MASK_PLANS, biomeMap, landMask } from '@core/earth/landMasks';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
+import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, Direction, SkyReading } from '../../ids';
+import { PAD_FOCUS } from '../../model/scale';
 import { cross, scaled, sum } from '../../model/vectors';
 import { LAYERS } from '../constants';
 import type { MoonData } from '../geometry/moonData';
 import { readMoon } from '../geometry/moonData';
+import type { MoonImages } from '../geometry/moonData';
 import { noiseVolume } from '../geometry/noiseVolume';
 import { DOME_FRAGMENT, DOME_VERTEX } from '../shaders/domeShader';
 import { LAUNCH_SHORES, LAUNCH_WINDOW } from '../shaders/earth';
@@ -31,6 +35,7 @@ import type { PartContext, SceneUnit, Uniforms } from './context';
 const COVERING_TRIANGLE = new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]);
 const AXES = 3;
 const STEPS_OF_AIR = { full: 14, software: 8 } as const;
+const LAUNCH_SKY_KM = 9;
 const CITY_MAP = { width: 2048, height: 1024, small: 1.1, large: 4.2 } as const;
 
 function* cityMap(data: string): Steps<Texture> {
@@ -61,9 +66,14 @@ function* cityMap(data: string): Steps<Texture> {
   return texture;
 }
 
+export interface MoonPictures {
+  fetch(): void;
+  isComing(): boolean;
+}
+
 export interface SkyMaps {
   readonly uniforms: Uniforms;
-  readonly moonArrives: Promise<void>;
+  readonly moon: MoonPictures;
 }
 
 function pictureOf(image: ImageBitmap, isColour: boolean): Texture {
@@ -97,16 +107,42 @@ export function* skyMaps(
   const uMoonColour = { value: tracker.track(new Texture()) as Texture };
   const uMoonRelief = { value: tracker.track(new Texture()) as Texture };
   const uMoonReady = level(0);
-  const moonArrives = readMoon(moon).then(
-    ({ color, relief }) => {
-      uMoonColour.value = tracker.track(pictureOf(color, true));
-      uMoonRelief.value = tracker.track(pictureOf(relief, false));
-      uMoonReady.value = 1;
+  let gone = false;
+  let asked = false;
+  let arrived = false;
+  let shown = false;
+  tracker.track({
+    dispose() {
+      gone = true;
     },
-    () => undefined,
-  );
+  });
+  const show = ({ color, relief }: MoonImages) => {
+    if (gone) {
+      color.close();
+      relief.close();
+      return;
+    }
+    uMoonColour.value = tracker.track(pictureOf(color, true));
+    uMoonRelief.value = tracker.track(pictureOf(relief, false));
+    uMoonReady.value = 1;
+  };
   return {
-    moonArrives,
+    moon: {
+      isComing() {
+        const coming = asked && !shown;
+        shown = arrived;
+        return coming;
+      },
+      fetch() {
+        if (asked) return;
+        asked = true;
+        void readMoon(moon)
+          .then(show, () => undefined)
+          .finally(() => {
+            arrived = true;
+          });
+      },
+    },
     uniforms: {
       uWorld: { value: world },
       uLaunchMap: { value: launchMap },
@@ -138,7 +174,11 @@ export function globeTurn(matrix: Matrix3, { earthPole, earthPrime }: Globe): Ma
 }
 
 export interface Dome extends SceneUnit {
-  readonly mesh: Mesh;
+  readonly group: Group;
+}
+
+function isLaunch({ map, pose, place }: AssemblyState): boolean {
+  return map === null && pose.focus === PAD_FOCUS && place.heightKm < LAUNCH_SKY_KM;
 }
 
 export function buildDome(context: PartContext, maps: SkyMaps): Dome {
@@ -148,42 +188,41 @@ export function buildDome(context: PartContext, maps: SkyMaps): Dome {
   const uMoonNorth = vector();
   const uUnproject = { value: new Matrix4() };
   const uCameraWorld = { value: new Matrix4() };
-  const material = shaded(
-    context,
-    UNDIMMED_GROUP,
-    {
-      ...maps.uniforms,
-      uToGlobe,
-      uMoon: air.moon.way,
-      uMoonFace,
-      uMoonNorth,
-      uMoonKm: air.moon.km,
-      uUnproject,
-      uCameraWorld,
-      uGlare: air.glare,
-      uSpace: air.space,
-    },
-    {
-      vertexShader: DOME_VERTEX,
-      fragmentShader: DOME_FRAGMENT,
-      depthWrite: false,
-      defines: { AIR_STEPS: software ? STEPS_OF_AIR.software : STEPS_OF_AIR.full },
-    },
-  );
+  const uniforms = {
+    ...maps.uniforms,
+    uToGlobe,
+    uMoon: air.moon.way,
+    uMoonFace,
+    uMoonNorth,
+    uMoonKm: air.moon.km,
+    uUnproject,
+    uCameraWorld,
+    uGlare: air.glare,
+    uSpace: air.space,
+  };
+  const steps = { AIR_STEPS: software ? STEPS_OF_AIR.software : STEPS_OF_AIR.full };
   const geometry = tracker.track(new BufferGeometry());
   geometry.setAttribute('position', new BufferAttribute(COVERING_TRIANGLE, AXES));
-  const mesh = unpicked(new Mesh(geometry, material));
-  mesh.name = 'dome';
-  mesh.renderOrder = LAYERS.dome;
-  mesh.onBeforeRender = (renderer, scene, camera) => {
-    air.measure(renderer, scene, camera);
-    uUnproject.value.copy(camera.projectionMatrixInverse);
-    uCameraWorld.value.copy(camera.matrixWorld);
-  };
+  const group = namedGroup('dome');
+  const [whole, launch] = [steps, { ...steps, LAUNCH_SKY: 1 }].map((defines) => {
+    const shaders = { vertexShader: DOME_VERTEX, fragmentShader: DOME_FRAGMENT };
+    const look = { ...shaders, depthWrite: false, defines };
+    const mesh = unpicked(new Mesh(geometry, shaded(context, UNDIMMED_GROUP, uniforms, look)));
+    mesh.renderOrder = LAYERS.dome;
+    mesh.onBeforeRender = (renderer, scene, camera) => {
+      air.measure(renderer, scene, camera);
+      uUnproject.value.copy(camera.projectionMatrixInverse);
+      uCameraWorld.value.copy(camera.matrixWorld);
+    };
+    group.add(mesh);
+    return mesh;
+  });
   return {
-    mesh,
+    group,
     setState(state) {
       const { sky } = state;
+      launch.visible = isLaunch(state);
+      whole.visible = !launch.visible;
       globeTurn(uToGlobe.value, state.map ? onMap(state) : sky);
       if (state.map) {
         uMoonFace.value.set(-1, 0, 0);

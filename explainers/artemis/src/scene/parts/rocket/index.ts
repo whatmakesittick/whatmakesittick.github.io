@@ -17,6 +17,19 @@ import type { Steps } from '@core/scene/pacing';
 
 const CHARRING = { from: 0, to: 55 } as const;
 const OPENING_S = 0.35;
+const ROLL = {
+  angle: Math.PI / 4,
+  from: 78,
+  to: 81.6,
+  backFrom: 83.6,
+  backTo: 86.5,
+} as const;
+
+function rollAt({ run, unit }: AssemblyState): Readonly<Record<'module' | 'cabin', number>> {
+  if (run.kind !== 'flight') return { module: 0, cabin: 0 };
+  const module = ROLL.angle * smoothstep(unit, ROLL.from, ROLL.to);
+  return { module, cabin: module * (1 - smoothstep(unit, ROLL.backFrom, ROLL.backTo)) };
+}
 
 export interface Rocket extends SceneUnit {
   readonly group: Group;
@@ -72,6 +85,9 @@ export function* buildRocket(context: PartContext): Steps<Rocket> {
       group.visible = state.map === null;
       applyPose(axis, state.pose);
       placePieces(pieces, state);
+      const roll = rollAt(state);
+      pieces.module.group.rotateY(roll.module);
+      holder.group.rotation.y = roll.cabin;
       wings.show(state.wings);
       const { run, seconds, fire } = state;
       const charred = smoothstep(seconds - MOMENTS.air, CHARRING.from, CHARRING.to);

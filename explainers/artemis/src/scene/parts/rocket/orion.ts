@@ -425,7 +425,7 @@ export function buildCabin(context: PartContext, { holder, cover, burn }: CabinP
   );
   cover.group.add(lid);
   context.anchors.set('cabin', anchorAt(group, -0.9, 85, 1.5));
-  context.anchors.set('heatShield', anchorAt(group, 1.2, CABIN.span[0] - 0.05, 0.6));
+  context.anchors.set('heatShield', anchorAt(group, 0.9, CABIN.span[0] + 0.1, 2.35));
   return {
     show(open, covered) {
       const shown = !covered || open > 0;
@@ -536,23 +536,21 @@ export function buildPanels(piece: Piece): Panels {
     [83, 2.62],
     [83.12, 2.62],
   ];
-  const outer = lathe(shape, { from: -THIRD / 2 + 0.006, to: THIRD / 2 - 0.006 }).translate(
-    0,
-    -pivot,
-    0,
-  );
-  const finish = { color: ROCKET.white, roughness: 0.5, metalness: 0, side: DoubleSide };
-  const thirds = instanced(skins.mesh('module', outer, finish, PAINT), 3);
-  group.add(thirds);
-  const [placed, moved] = [new Matrix4(), new Matrix4()];
+  const [from, to] = [0.006 - THIRD / 2, THIRD / 2 - 0.006];
+  const third = joined(
+    [false, true].map((inside) => tinted(lathe(shape, { from, to, inside }), ROCKET.white)),
+  ).translate(0, -pivot, 0);
+  const first = skins.mesh('module', third, FINISHES.parts, PAINT);
+  const thirds = [first, first.clone(), first.clone()];
+  group.add(...thirds);
+  const moved = new Matrix4();
   return {
     show(spread, turn) {
-      [0, 1, 2].forEach((index) => {
-        moved.makeRotationX(turn).setPosition(0, 0, spread);
-        placed.makeRotationY(index * THIRD + 0.35).multiply(moved);
-        thirds.setMatrixAt(index, placed);
+      moved.makeRotationX(turn).setPosition(0, 0, spread);
+      thirds.forEach((mesh, index) => {
+        mesh.matrix.makeRotationY(index * THIRD + 0.35).multiply(moved);
+        mesh.matrix.decompose(mesh.position, mesh.quaternion, mesh.scale);
       });
-      thirds.instanceMatrix.needsUpdate = true;
     },
   };
 }

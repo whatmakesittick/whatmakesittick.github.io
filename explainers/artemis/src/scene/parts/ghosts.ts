@@ -12,7 +12,9 @@ import { applyPose } from '../pose';
 import { GHOST_FRAGMENT, GHOST_VERTEX } from '../shaders/ghost';
 import { COVERING, level, shaded, unpicked } from './context';
 import type { PartContext, SceneUnit } from './context';
+import { Easing } from './easing';
 
+const APPEARS_S = 0.4;
 const STANDS_AT: Point = [0, SEA_Y, -25];
 const BELL: Profile = [
   [0, 1.2],
@@ -139,10 +141,12 @@ export interface Ghosts extends SceneUnit {
 export function buildGhosts(context: PartContext): Ghosts {
   const group = namedGroup('ghosts');
   const uBehind = level(1);
+  const uShown = level(1);
+  const shown = new Easing(APPEARS_S, context.stillness);
   const material = shaded(
     context,
     UNDIMMED_GROUP,
-    { uBehind },
+    { uBehind, uShown },
     {
       vertexShader: GHOST_VERTEX,
       fragmentShader: GHOST_FRAGMENT(ROUTE.ghost),
@@ -157,10 +161,22 @@ export function buildGhosts(context: PartContext): Ghosts {
     group.add(mesh);
     return { mesh, piece };
   });
+  let wanted = false;
+  const appear = () => {
+    uShown.value = shown.value;
+    group.visible = wanted && uShown.value > 0;
+  };
   return {
     group,
+    update(deltaSeconds) {
+      if (!shown.advance(deltaSeconds)) return false;
+      appear();
+      return true;
+    },
     setState({ show, map, pose, pieces, view }: AssemblyState) {
-      group.visible = show.gone && map === null;
+      wanted = show.gone && map === null;
+      shown.aim(view === 'chutes' ? 0 : 1);
+      appear();
       if (!group.visible) return;
       const standing = view === 'standing';
       uBehind.value = standing ? 0 : 1;

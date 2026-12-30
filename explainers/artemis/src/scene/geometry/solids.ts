@@ -192,7 +192,3 @@ export function pipe(
 export function around(radius: number, turn: number, along: number): Point {
   return [radius * Math.sin(turn), along, radius * Math.cos(turn)];
 }
-
-export function shifted(profile: Profile, along: number): Profile {
-  return profile.map(([at, radius]) => [at + along, radius] as const);
-}
