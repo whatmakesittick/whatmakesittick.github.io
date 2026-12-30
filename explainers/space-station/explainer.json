@@ -1,7 +1,7 @@
 {
   "slug": "space-station",
   "tags": ["space", "physics", "energy"],
-  "topic": "space station cooling",
+  "topic": "space station",
   "cover": "cover.webp",
   "entry": "src/index.ts",
   "chapters": "chapters.html",

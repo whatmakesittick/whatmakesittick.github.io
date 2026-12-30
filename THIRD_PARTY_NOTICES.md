@@ -101,6 +101,28 @@ CGI Moon Kit by NASA's Scientific Visualization Studio, https://svs.gsfc.nasa.go
 scientist: Noah Petro (NASA/GSFC), data: Lunar Reconnaissance Orbiter, LROC wide camera and LOLA. NASA content is generally
 not subject to copyright in the United States (https://www.nasa.gov/nasa-brand-center/images-and-media/).
 
-`explainers/artemis/src/scene/geometry/moon.data.ts` is generated from it by `scripts/artemis-moon/build.ts`. The maps were
+`src/core/moon/moon.data.ts` is generated from it by `scripts/moon-data/build.ts`. The maps were
 changed: the colour was reduced to 1,024 × 512 points, the heights were turned into 256 grey steps, and both were
 compressed.
+
+`explainers/solar-eclipse/src/scene/geometry/moonRim.data.ts` is generated from the height map of the same kit by
+`scripts/solar-eclipse-data/build.py`: it holds only the height of the Moon's rim as seen from Tarifa on 2 August 2027.
+
+## Earth pictures
+
+Blue Marble by NASA's Scientific Visualization Studio, https://svs.gsfc.nasa.gov/2915 and
+https://svs.gsfc.nasa.gov/3615, from data of the MODIS instrument.
+NASA content is generally not subject to copyright in the United States
+(https://www.nasa.gov/nasa-brand-center/images-and-media/).
+
+`explainers/solar-eclipse/src/scene/geometry/earth.data.ts` is generated from it by `scripts/solar-eclipse-data/build.py`.
+The picture was reduced, one piece was cut out, the clouds were taken out of a second one, and all were compressed.
+
+## Heights round the Strait of Gibraltar
+
+Terrain Tiles by Mapzen and Tilezen on AWS, https://registry.opendata.aws/terrain-tiles/. SRTM and GMTED2010 terrain data
+courtesy of the U.S. Geological Survey. Europe terrain data produced using Copernicus data and information funded by the
+European Union, EU-DEM layers. Global ETOPO1 terrain data by the U.S. National Oceanic and Atmospheric Administration.
+
+`explainers/solar-eclipse/src/scene/geometry/strait.data.ts` is generated from them by
+`scripts/solar-eclipse-data/build.py`. The heights were gathered on rings round one point and reduced to 256 steps.

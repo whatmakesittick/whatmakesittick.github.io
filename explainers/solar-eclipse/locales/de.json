@@ -1,0 +1,362 @@
+{
+  "meta": {
+    "title": "Wie eine Sonnenfinsternis entsteht",
+    "eyebrow": "Finsternis am 2. August 2027",
+    "tagline": "Ein etwa 250 km breiter dunkler Fleck rast über die Erde, und in ihm wird es mitten am Tag dämmrig. Sehen Sie zu: aus dem All, von der spanischen Küste und durch ein Teleskop.",
+    "description": "Erleben Sie die totale Sonnenfinsternis vom 2. August 2027 in 3D: im All, am Boden und am Teleskop. Und sehen Sie, warum es nicht jeden Monat eine gibt.",
+    "summary": "Ein etwa 250 km breiter dunkler Fleck rast über die Erde. Erleben Sie die Finsternis vom 2. August 2027 im All, an Spaniens Küste und am Teleskop.",
+    "socialAlt": "Die schwarze Mondscheibe vor der Sonne, ringsum die weißen Strahlen der Korona, daneben der Titel „Wie eine Sonnenfinsternis entsteht“"
+  },
+  "stage": {
+    "label": "Interaktives Modell der Sonnenfinsternis vom 2. August 2027, gesehen aus dem All, vom Boden und durch ein Teleskop",
+    "gauge": "Die Sonne in diesem Moment"
+  },
+  "timeline": {
+    "label": "Verlauf der Finsternis",
+    "phases": "Zu einem Abschnitt der Finsternis springen",
+    "speed": "Wiedergabetempo",
+    "describe": "{{time}}: {{detail}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}}-faches Tempo",
+    "phase": {
+      "outer": "Halbschatten",
+      "atlantic": "Atlantik",
+      "africa": "Nordafrika",
+      "arabia": "Arabien",
+      "spot": "Dunkler Fleck",
+      "leave": "Schatten weicht",
+      "miss": "Geht daneben",
+      "bite": "Sonne schwindet",
+      "thin": "Schmale Sichel",
+      "dark": "Dunkelheit",
+      "ring": "Der Ring",
+      "back": "Wieder Sonne"
+    },
+    "jump": {
+      "outer": "Zu dem Moment springen, in dem der Halbschatten die Erde berührt",
+      "atlantic": "Zur Ankunft des dunklen Flecks auf dem Atlantik springen",
+      "africa": "Zum dunklen Fleck an der Straße von Gibraltar springen",
+      "arabia": "Zum dunklen Fleck auf dem Weg nach Arabien springen",
+      "spot": "Zur Ankunft des dunklen Flecks auf der Erde springen",
+      "leave": "Zu dem Moment springen, in dem der Schatten die Erde verlässt",
+      "miss": "Zu dem Moment springen, in dem der Schatten die Erde verfehlt",
+      "bite": "Zu dem Moment springen, in dem sich der Mond vor die Sonne schiebt",
+      "thin": "Zur schmalen Sonnensichel springen",
+      "dark": "Zum Beginn der Dunkelheit springen",
+      "ring": "Zum Beginn des Rings springen",
+      "back": "Zur Rückkehr der Sonne springen"
+    },
+    "detail": {
+      "outer": "der Halbschatten erreicht die Erde",
+      "atlantic": "der dunkle Fleck zieht über den Atlantik auf die Straße von Gibraltar zu",
+      "africa": "der dunkle Fleck zieht über Nordafrika hinweg",
+      "arabia": "der dunkle Fleck überquert Arabien und zieht auf den Indischen Ozean hinaus",
+      "spot": "der dunkle Fleck ist auf der Erde",
+      "leave": "der Halbschatten verlässt die Erde",
+      "miss": "der Schatten zieht an der Erde vorbei, ohne sie zu berühren",
+      "bite": "der Mond verdeckt immer mehr von der Sonne",
+      "thin": "von der Sonne ist nur noch eine schmale Sichel übrig",
+      "dark": "der Mond verdeckt die ganze Sonne",
+      "ring": "rund um den Mond leuchtet noch ein Ring aus Sonnenlicht",
+      "back": "die Sonne kommt wieder hervor"
+    }
+  },
+  "controls": {
+    "label": "Steuerung des Modells",
+    "sight": "Ihr Standort",
+    "sightOptions": {
+      "space": "Im All",
+      "ground": "Am Boden",
+      "sun": "Am Teleskop"
+    },
+    "distanceOptions": {
+      "near": "Näher gezeichnet",
+      "true": "Maßstabsgetreu"
+    },
+    "dateOptions": {
+      "aug2": "2. August 2027",
+      "feb6": "6. Februar 2027"
+    },
+    "placeOptions": {
+      "tarifa": "Tarifa",
+      "luxor": "Luxor",
+      "mecca": "Mekka",
+      "leon": "León",
+      "madrid": "Madrid",
+      "paris": "Paris",
+      "berlin": "Berlin",
+      "kyiv": "Kyjiw"
+    },
+    "trackOptions": {
+      "last": "12. August 2026",
+      "aug2": "2. August 2027"
+    },
+    "gazeOptions": {
+      "sky": "Zum Himmel schauen",
+      "floor": "Zum Boden schauen"
+    },
+    "glassesOptions": {
+      "off": "Ohne Brille",
+      "on": "Mit Brille"
+    },
+    "momentOptions": {
+      "beads": "Die letzten Perlen",
+      "diamond": "Der Diamantring",
+      "crown": "Die Korona",
+      "back": "Die Sonne kehrt zurück"
+    },
+    "groups": {
+      "distance": "Wie weit weg der Mond gezeichnet ist",
+      "date": "Eine der beiden Finsternisse von 2027 wählen",
+      "place": "Ort wählen",
+      "track": "Zwei totale Finsternisse vergleichen",
+      "gaze": "Blickrichtung",
+      "moment": "Zu einem Moment springen",
+      "glasses": "SoFi-Brille auf- oder absetzen"
+    },
+    "views": {
+      "track": {
+        "name": "Pfad des dunklen Flecks",
+        "short": "Pfad",
+        "hint": "Pfad des dunklen Flecks zeigen (T)"
+      },
+      "glasses": {
+        "name": "SoFi-Brille",
+        "short": "Brille",
+        "hint": "Durch die SoFi-Brille schauen (G)"
+      },
+      "labels": {
+        "name": "Beschriftungen",
+        "short": "Namen",
+        "hint": "Namen der Teile zeigen (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Zeit",
+    "covered": "Sonne verdeckt",
+    "glasses": "SoFi-Brille",
+    "speed": "Tempo des dunklen Flecks"
+  },
+  "units": {
+    "percent": "{{value}} %",
+    "almostNone": "weniger als 0,01 %",
+    "kilometres": "{{value}} km",
+    "aboutKilometres": "etwa {{value}} km",
+    "kmh": "{{value}} km/h",
+    "aboutKmh": "etwa {{value}} km/h",
+    "offEarth": "nicht auf der Erde",
+    "atEdge": "am Rand der Erde",
+    "degrees": "{{value}}°",
+    "minutes": "{{minutes}} min {{seconds}} s",
+    "minutesOnly": "{{minutes}} min",
+    "seconds": "{{seconds}} s",
+    "lasts": "etwa {{minutes}} min {{seconds}} s",
+    "neverDark": "hier nicht",
+    "sunDown": "die Sonne ist untergegangen",
+    "darkNow": "es ist dunkel",
+    "darkOver": "die Dunkelheit ist vorbei",
+    "exposure": "{{value}} s",
+    "clock": {
+      "ut": "{{time}} UT",
+      "dateUt": "{{date}}, {{time}} UT",
+      "local": "{{time}} Uhr",
+      "at": "{{time}} Uhr in {{place}}",
+      "marker": "{{time}} UT an der Markierung"
+    },
+    "glasses": {
+      "on": "aufbehalten",
+      "off": "darf jetzt ab",
+      "set": "Sonne untergegangen"
+    },
+    "where": {
+      "dark": "im Kernschatten",
+      "pale": "im Halbschatten",
+      "outside": "außerhalb des Schattens"
+    },
+    "size": {
+      "wider": "{{percent}} % größer als die Sonne",
+      "same": "so groß wie die Sonne",
+      "narrower": "{{percent}} % kleiner als die Sonne"
+    },
+    "outcome": {
+      "total": "die ganze Sonne ist verdeckt",
+      "sliver": "von der Sonne bleibt ein schmaler Rest",
+      "ring": "von der Sonne bleibt ein heller Ring"
+    },
+    "miss": {
+      "above": "{{value}} km über dem Erdmittelpunkt",
+      "below": "{{value}} km unter dem Erdmittelpunkt"
+    },
+    "result": {
+      "total": "eine totale Finsternis",
+      "ring": "eine ringförmige Finsternis",
+      "miss": "keine Finsternis"
+    },
+    "feel": {
+      "unnoticed": "vielleicht merken Sie noch nichts",
+      "thin": "das Licht wirkt fahl",
+      "overcast": "wie an einem trüben Tag",
+      "falling": "es wird von Sekunde zu Sekunde dunkler",
+      "twilight": "wie in tiefer Dämmerung",
+      "rising": "es wird von Sekunde zu Sekunde heller",
+      "after": "fast wieder wie an einem normalen Tag"
+    },
+    "shows": {
+      "pink": "die Chromosphäre und die Protuberanzen",
+      "inner": "die helle innere Korona",
+      "streamers": "die langen Strahlen",
+      "outer": "die blasse äußere Korona"
+    },
+    "lost": {
+      "pink": "fast die ganze Korona",
+      "inner": "die langen Strahlen",
+      "streamers": "die Einzelheiten am Mondrand",
+      "outer": "alles nah am Mondrand"
+    }
+  },
+  "chapters": {
+    "shadow": {
+      "probe": "Abstand von der Mitte des Schattens",
+      "middle": "In der Mitte",
+      "edge": "Am Rand",
+      "covered": "Sonne verdeckt",
+      "where": "Sie sind",
+      "scale": "Solange Sie nicht auf „Maßstabsgetreu“ drücken, ist der Mond hier zehnmal näher an der Erde gezeichnet, als er wirklich ist. Seine Größe, die Breite des Schattens am Boden und die Stelle, auf die er fällt, stimmen. Im All könnten Sie die beiden Schattenkegel nicht sehen, deshalb haben wir sie schwach sichtbar gemacht. Fünf Stunden müssen auf eine einzige Leiste passen. Deshalb läuft die Uhr langsam, während der Fleck in der Nähe der Straße von Gibraltar ist, und sonst schneller. Sie zeigt die Weltzeit (UT), und die spanische Sommerzeit ist ihr zwei Stunden voraus. Der Regler misst in gerader Linie quer durch den Schatten. Am Boden ist der Weg etwas länger, weil die Erde rund ist."
+    },
+    "discs": {
+      "moon": "Entfernung des Mondes",
+      "near": "Am nächsten",
+      "far": "Am weitesten weg",
+      "size": "Der Mond am Himmel",
+      "outcome": "Was passiert",
+      "scale": "Der Regler ändert nur die Entfernung des Mondes. Alles andere bleibt so wie am 2. August 2027 in Luxor. Deshalb entsprechen 403.000 km am Regler nicht ganz dem echten 6. Februar, denn an diesem Tag ist auch die Sonne näher und der Ring breiter. Wenn Sie den 6. Februar wählen, sehen Sie den Blick von einem Schiff im Südatlantik. Die 385.000 km haben wir selbst berechnet. Den Mondrand zeigen wir bei jedem Datum so, wie er am 2. August 2027 aussieht. Was seine Berge und Täler bewirken, sehen Sie im letzten Kapitel."
+    },
+    "months": {
+      "month": "Neumond 2027",
+      "first": "Januar",
+      "last": "Dezember",
+      "miss": "Der Schatten verläuft",
+      "result": "Was passiert",
+      "scale": "Die Bahn des Mondes ist nur um etwa 5° geneigt, sieht hier aber viel steiler aus. Wir haben den Mond zehnmal näher gezeichnet, als er ist, den Abstand zwischen Schatten und Erde aber in echter Größe gelassen. So können Sie sehen, ob der Schatten trifft. Die blassen Monde stehen für die anderen Neumonde des Jahres. Alle Tage sind in Weltzeit angegeben. Dort, wo Sie wohnen, kann ein Neumond deshalb auf den Tag davor oder danach fallen."
+    },
+    "track": {
+      "dark": "Ganze Sonne verdeckt",
+      "covered": "Größte Bedeckung der Sonne",
+      "time": "Höhepunkt, Ortszeit",
+      "height": "Höhe der Sonne am Himmel",
+      "longest": "Längste Dunkelheit",
+      "width": "Breite des dunklen Flecks dort",
+      "speed": "Tempo des dunklen Flecks dort",
+      "moon": "Entfernung des Mondes",
+      "scale": "Die Wolken sind echt, stammen aber von einem anderen Tag und sind deshalb keine Vorhersage. In der Nähe der Pole haben wir sie selbst ergänzt. Die Lichter der Städte schimmern auch im dunklen Fleck, doch wo die Straßenlaternen wirklich angehen, weiß niemand. Die Zeiten und Prozentwerte haben wir selbst aus den veröffentlichten Daten der jeweiligen Finsternis berechnet. Die Zeiten stimmen bis auf ein paar Sekunden, die Prozentwerte bis auf etwa 1 %. Die Breite des dunklen Flecks ist quer durch den Kernschatten gemessen. 2026 fiel der Schatten schräg auf den Boden. Deshalb war der Streifen, in dem es bei Island dunkel wurde, breiter als der Schattenkegel selbst, nämlich etwa 294 km."
+    },
+    "ground": {
+      "countdown": "Zeit bis zur Dunkelheit",
+      "early": "Halb verdeckt",
+      "dark": "Dunkel",
+      "covered": "Sonne verdeckt",
+      "light": "Restliches Sonnenlicht",
+      "feel": "So fühlt es sich an",
+      "scale": "Die Sonne, der Mond und das Leuchten um sie herum sind sechsmal so groß gezeichnet, wie sie am Himmel aussehen, denn in einem so weiten Bild würden Sie sie sonst kaum finden. Die Berge dagegen sind so niedrig gezeichnet, wie sie wirklich aussehen. Das Bild ist so hell, wie es ein Auge wahrnimmt, das sich an die Dunkelheit gewöhnt. „Restliches Sonnenlicht“ zählt nur das Licht, das direkt von der Sonne kommt, nicht das Leuchten des Himmels. Die Berge am Mondrand können Anfang und Ende der Dunkelheit um ein paar Sekunden verschieben. Wann der Leuchtturm und die Boote ihre Lichter einschalten, haben wir selbst festgelegt."
+    },
+    "corona": {
+      "exposure": "Belichtungszeit der Kamera",
+      "short": "Kurz",
+      "long": "Lang",
+      "shows": "Am besten zu sehen",
+      "lost": "Was verloren geht",
+      "scale": "Wie die Korona am 2. August 2027 aussieht, kann niemand wissen. Diese hier ist ein Beispiel, und auch die Gaswolken sind nur Beispiele. Der Rand des Mondes dagegen ist echt: Seine Berge und Täler stammen aus Höhenmessungen, und wir haben ihn so gedreht, wie man ihn an diesem Tag von Tarifa aus sieht. Bei normalem Tempo dauern die letzten 12 Sekunden vor der Dunkelheit so lange wie in Wirklichkeit. Die Minuten davor und danach vergehen viel schneller."
+    }
+  },
+  "parts": {
+    "spot": "dunkler Fleck",
+    "moon": "Mond",
+    "earth": "Erde",
+    "umbra": "Kernschatten",
+    "penumbra": "Halbschatten",
+    "probe": "Sie",
+    "pinTarifa": "Tarifa",
+    "pinLuxor": "Luxor",
+    "pinMecca": "Mekka",
+    "pinLeon": "León",
+    "pinMadrid": "Madrid",
+    "pinParis": "Paris",
+    "pinBerlin": "Berlin",
+    "pinKyiv": "Kyjiw",
+    "trackNow": "Pfad 2027",
+    "trackLast": "Pfad 2026",
+    "orbit": "Mondbahn",
+    "sunLine": "zur Sonne",
+    "moonFebruary": "6. Februar",
+    "moonAugust": "2. August",
+    "corona": "Korona",
+    "diamond": "Diamantring",
+    "bead": "Baily-Perlen",
+    "pinkRim": "Chromosphäre",
+    "prominence": "Protuberanz",
+    "streamer": "Koronastrahl",
+    "moonDisc": "Mond",
+    "sunDisc": "Sonne",
+    "glow": "Tageslicht jenseits des Schattens",
+    "venus": "Venus",
+    "jupiter": "Jupiter",
+    "mercury": "Merkur",
+    "lighthouse": "Leuchtturm von Tarifa",
+    "morocco": "Marokko",
+    "spain": "Spanien",
+    "crescents": "Bilder der Sonne",
+    "sirius": "Sirius",
+    "saturn": "Saturn",
+    "groundSun": "Sonne"
+  },
+  "sections": {
+    "shadow": {
+      "title": "Wie der Mondschatten die Erde trifft",
+      "p1": "Der kleine dunkle Fleck auf der Erde ist der Schatten des Mondes. Es ist der 2. August 2027, 10:47 Uhr vormittags in Spanien, und der Fleck zieht gerade über die Straße von Gibraltar. Wer jetzt darin steht, sieht, wie der Mond die Sonne ganz verdeckt und der Tag für ein paar Minuten zur tiefen Dämmerung wird. Das ist eine <strong>totale Sonnenfinsternis</strong>. Einen solchen Schatten wirft der Mond immer: einen langen Kegel, der von der Sonne wegzeigt und ungefähr so lang ist wie der Weg zur Erde. Meistens endet er irgendwo im leeren All, doch an diesem Tag reicht er bis zu uns.",
+      "p2": "Eigentlich sind es sogar zwei Schatten, und der eine steckt im anderen. Im schmalen <strong>Kernschatten</strong> verdeckt der Mond die ganze Sonne. Im breiten <strong>Halbschatten</strong> ringsum verdeckt er nur einen Teil von ihr, und etwas Sonnenlicht kommt noch durch. Am Boden ist der Kernschatten etwa 250 km breit: Das ist unser dunkler Fleck. Der Halbschatten misst dagegen etwa 6.700 km, etwas mehr als der halbe Durchmesser der Erde. Ziehen Sie am Regler und wandern Sie aus dem dunklen Fleck hinaus nach Norden. Die Uhr springt dabei vor zu dem Zeitpunkt, an dem der Fleck über Ägypten ist, und das kleine runde Bild zeigt, wie die Sonne dort aussieht, wo Sie gerade sind.",
+      "p3": "Ist Ihnen aufgefallen, wie langsam die Sonne zurückkommt? Selbst 500 km von der Mitte entfernt sind noch 87 % von ihr verdeckt, und bei 1.000 km sind es etwa zwei Drittel. Deshalb sieht an diesem Tag ein großer Teil der Welt eine angeknabberte Sonne, während der dunkle Fleck über weniger als 1 % der Erdoberfläche zieht. Bisher war der Mond im Bild viel näher, als er wirklich ist. Drücken Sie auf „Maßstabsgetreu“, dann sehen Sie die echte Entfernung: Etwa 27 Erden würden nebeneinander dazwischenpassen, und beide Schattenkegel sind so dünn wie Nadeln.",
+      "p4": "Ein so dünner Kegel reicht nur knapp bis zu uns. Vom Mond bis zum Boden sind es etwa 351.000 km, und nur etwa 28.000 km weiter würde der Kernschatten in einer Spitze enden. Der Halbschatten berührt die Erde insgesamt etwas mehr als 5 Stunden lang, und fast dreieinhalb davon ist auch der dunkle Fleck auf der Erde. Mit den Knöpfen „Am Boden“ und „Am Teleskop“ erleben Sie denselben Moment von zwei anderen Orten aus. Aber was würde passieren, wenn der Mond ein bisschen weiter weg wäre?"
+    },
+    "discs": {
+      "title": "Wie der Mond die Sonne verdecken kann",
+      "p1": "Jetzt stehen Sie in Luxor in Ägypten und schauen durch ein Teleskop. Es ist kurz nach ein Uhr mittags. Die schwarze Scheibe ist der Mond, und die dünne Linie darin zeigt, wo sich der Rand der Sonne verbirgt. Wie kann der kleine Mond etwas so Riesiges wie die Sonne verdecken? Die Sonne ist zwar 400-mal so breit wie der Mond, aber im Schnitt auch 389-mal so weit weg. Und je weiter etwas entfernt ist, desto kleiner sieht es aus. Deshalb sind die beiden an unserem Himmel fast gleich groß.",
+      "p2": "Fast, aber eben nicht genau. Weder die Bahn des Mondes um die Erde noch die Bahn der Erde um die Sonne ist ein perfekter Kreis, und so ändern sich die Entfernungen ständig. Mal sieht der Mond ein paar Prozent größer aus als die Sonne, mal ein paar Prozent kleiner, und dieser kleine Unterschied entscheidet, was Sie zu sehen bekommen. Rücken Sie den Mond mit dem Regler weiter weg und achten Sie darauf, wie sein Rand der dünnen Linie immer näher kommt.",
+      "p3": "Ist der Mond nah, verdeckt er die Sonne und ragt ringsum noch ein Stück über sie hinaus. Bei etwa 385.000 km sehen beide gleich groß aus, und dann genügt schon ein kleiner Schritt zur Seite, damit ein wenig Sonnenlicht am Mond vorbeikommt. Noch weiter draußen wirkt der Mond zu klein, und rund um ihn bleibt von der Sonne ein heller Ring übrig. Astronomen nennen das eine <strong>ringförmige Sonnenfinsternis</strong>, und sie kommt sogar etwas häufiger vor als eine totale. Im Jahr 2027 gibt es von jeder Art eine. Wechseln Sie mit den Knöpfen zwischen den beiden Tagen und vergleichen Sie.",
+      "p4": "Am 6. Februar 2027 ist der Mond etwa 403.000 km entfernt. Weil uns die Sonne zugleich näher ist als im August, sieht sie etwas größer aus, und der Mond wirkt nun im Durchmesser 7 % kleiner als sie. In Teilen von Argentinien, Uruguay und Ghana ist der Ring zu sehen, im besten Fall fast 8 Minuten lang. Am 2. August ist der Mond dagegen nur etwa 357.000 km entfernt und wirkt 8 % größer als die Sonne, also verdeckt er sie ganz. Falls Sie sich den Ring ansehen möchten, denken Sie daran: Ein Teil der hellen Sonne bleibt dabei immer frei. Ohne Sonnenfinsternisbrille, kurz SoFi-Brille, dürfen Sie deshalb nie hinschauen.",
+      "p5": "Übrigens entfernt sich der Mond ganz langsam von uns, jedes Jahr um 3,8 cm. Einer Schätzung zufolge ist er in mehr als 600 Millionen Jahren selbst am erdnächsten Punkt seiner Bahn zu weit weg, um die ganze Sonne zu verdecken. Eine totale Sonnenfinsternis sieht dann niemand auf der Erde mehr. Heute ist der Kernschatten noch lang genug, und etwa einmal im Monat zieht der Mond zwischen uns und der Sonne hindurch. Warum gibt es dann nicht jeden Monat eine Finsternis?"
+    },
+    "months": {
+      "title": "Warum der Schatten uns meist verfehlt",
+      "p1": "Alle 29,5 Tage zieht der Mond zwischen uns und der Sonne hindurch. Das nennt man <strong>Neumond</strong>. Sehen können Sie den Mond dann nicht, denn die Sonne bescheint nur die Seite, die von uns abgewandt ist. Die Sonne müssen Sie sich in diesem Bild weit draußen auf der linken Seite denken. Die dünne Linie um die Erde ist die Bahn des Mondes. Läge diese Bahn auf gleicher Höhe mit der Linie zur Sonne, würde der Schatten die Erde jedes Mal treffen, und wir hätten bei jedem Neumond eine Finsternis.",
+      "p2": "Die Bahn ist aber um etwa 5° geneigt. Das klingt nach sehr wenig, doch der Mond ist so weit weg, dass er bis zu 34.500 km über oder unter der Linie zur Sonne vorbeiziehen kann. Das ist mehr als fünfmal so weit wie vom Erdmittelpunkt bis zur Erdoberfläche, und so geht der Schatten an uns vorbei ins Leere. Im Jahr 2027 ist 13-mal Neumond. Ziehen Sie den Regler durch das Jahr und sehen Sie, wohin der Schatten jedes Mal fällt.",
+      "p3": "Elfmal geht er daneben. Am knappsten ist es am 31. August, doch selbst dann verläuft die Mitte des Schattens 14.800 km vom Erdmittelpunkt entfernt, und nicht einmal der breite Halbschatten streift uns. Nur am 6. Februar und am 2. August trifft der Schatten die Erde, und dass etwa ein halbes Jahr dazwischenliegt, ist kein Zufall. Bei jeder Runde um die Erde kommt der Mond zweimal auf die Höhe der Sonne, einmal auf dem Weg nach oben und einmal auf dem Weg nach unten. Der Schatten kann uns nur erreichen, wenn eine dieser beiden Stellen nahe an der Linie zur Sonne liegt, und das ist etwa alle 173 Tage der Fall.",
+      "p4": "Sonnenfinsternisse sind also gar nicht selten. Irgendwo auf der Erde gibt es jedes Jahr mindestens zwei, und etwa alle 18 Monate ist eine totale dabei. Selten ist nur, dass man eine totale Finsternis dort erlebt, wo man wohnt. Weil der dunkle Fleck so klein ist, wartet man an ein und demselben Ort im Schnitt etwa 370 Jahre darauf. Spanien hat Glück: Im August 2026 zog der Fleck über den Norden des Landes, im August 2027 zieht er über die Südspitze, und im Januar 2028 folgt eine ringförmige Finsternis. Aber selbst dort müssen Sie an der richtigen Stelle stehen. Wo also zieht der Schatten 2027 entlang?"
+    },
+    "track": {
+      "title": "Wie schnell der Schatten ist",
+      "p1": "Weit draußen auf dem Atlantik, wo gerade die Sonne aufgeht, erscheint der dunkle Fleck zum ersten Mal auf der Erde. Der Schatten streift die runde Erde hier nur, deshalb fegt der Fleck mit mehreren Zehntausend km/h übers Wasser, wie der Lichtfleck an einer Wand, wenn Sie eine Taschenlampe schwenken. Je weiter er nach Osten kommt, desto steiler fällt der Schatten ein und desto langsamer wird der Fleck. Trotzdem erreicht er schon nach etwas mehr als 20 Minuten Tarifa an der Südspitze Spaniens. Dort ist er immer noch etwa 4.600 km/h schnell, fünfmal so schnell wie ein Verkehrsflugzeug.",
+      "p2": "Von Tarifa aus folgt der Fleck der Küste Nordafrikas, überquert Ägypten und Arabien und verlässt die Erde über dem Indischen Ozean, wo gerade die Sonne untergeht. Bis dahin hat er etwa 15.200 km zurückgelegt. Auf seinem Pfad leben etwa 90 Millionen Menschen. Bei ihnen wird es für ein paar Minuten dunkel, während man weiter nördlich und südlich nur sieht, wie ein Teil der Sonne verdeckt wird. Wählen Sie einen Ort und finden Sie heraus, was es dort zu sehen gibt.",
+      "p3": "In Luxor dauert die Dunkelheit mehr als 6 Minuten, in Tarifa nur etwa 4 Minuten und 39 Sekunden. Das liegt vor allem daran, dass der Fleck über Ägypten nur etwa 2.400 km/h schnell ist. Denn der Schatten fällt dort fast senkrecht ein, und der Boden dreht sich mit der Erde in dieselbe Richtung, mit etwa 1.500 km/h. So wandert der Boden eine Weile mit dem Schatten mit. Am längsten dunkel bleibt es etwa 200 km nordwestlich von Luxor, nämlich etwa 6 Minuten und 23 Sekunden. Bis Juni 2114 dauert nirgendwo auf der Erde eine totale Sonnenfinsternis länger. Die vorige totale Finsternis, am 12. August 2026, war viel kürzer. Wechseln Sie mit den Knöpfen zwischen den beiden Tagen und vergleichen Sie.",
+      "p4": "Im Jahr 2026 blieb es höchstens 2 Minuten und 18 Sekunden lang dunkel. Der Mond war fast 10.000 km weiter weg, deshalb traf der Kernschatten näher an seiner Spitze auf den Boden, und der Fleck war nur etwa halb so breit. Er war auch schneller, denn er zog durch den hohen Norden, wo die Drehung der Erde den Boden langsamer mitnimmt. Am Abend erreichte er Spanien. Solange 2026 ausgewählt ist, können Sie weiter oben bei jedem Ort nachsehen, was dort an jenem Tag zu sehen war. In León war die Sonne etwa 1 Minute und 45 Sekunden lang ganz verschwunden. In Madrid blieb ein winziges Stück von ihr übrig, obwohl mehr als 99 % verdeckt waren. Macht so ein winziges Stück wirklich etwas aus? Gehen Sie hinunter auf den Boden und sehen Sie selbst."
+    },
+    "ground": {
+      "title": "Was Sie im Schatten erleben",
+      "p1": "Sie stehen neben dem Leuchtturm von Tarifa, an der Südspitze des europäischen Festlands, und schauen nach Osten. Links von Ihnen liegt Spanien, rechts erheben sich die Berge Marokkos, und an der engsten Stelle ist das Meer dazwischen nur etwa 14 km breit. Ziehen Sie am Bild, um sich umzusehen. Seit etwa einer Stunde schiebt sich der Mond nun schon vor die Sonne. Trotzdem merken Sie vielleicht erst etwas davon, wenn sie zu etwa drei Vierteln verdeckt ist, denn Ihre Augen gewöhnen sich an das schwindende Licht.",
+      "p2": "Danach geht es immer schneller. Das Licht wird fahl und ein wenig silbrig, obwohl kaum eine Wolke am Himmel steht. Doch richtig spürbar wird die Veränderung erst in der letzten Minute. Ziehen Sie den Regler durch die letzten 27 Minuten vor der Dunkelheit und achten Sie darauf, wie viel Sonnenlicht noch übrig ist.",
+      "p3": "Hat Sie das überrascht? Eine Minute vor der Dunkelheit sind etwa 99 % der Sonne verdeckt, und trotzdem ist es erst so dunkel wie an einem trüben Tag. Das letzte winzige Stück macht also sehr wohl etwas aus. Inzwischen sind die Schatten um Sie herum ungewöhnlich scharf geworden, denn das Licht kommt jetzt von einer schmalen Sichel statt von der ganzen runden Sonne. Und unter einem Baum funktioniert jede Lücke zwischen den Blättern wie eine einfache Lochkamera und wirft ein kleines Bild der Sonne auf den Boden. Jetzt sind all diese Bilder kleine Sicheln. Drücken Sie auf „Zum Boden schauen“, dann entdecken Sie sie.",
+      "p4": "Dann kommt die Dunkelheit von Westen, über das Meer hinter Ihnen, und binnen Sekunden ist der Tag verschwunden. Es fühlt sich an wie tiefe Dämmerung und nicht wie Nacht, denn von außerhalb des Schattens dringt noch Tageslicht herein und lässt den Horizont ringsum orange leuchten. Knapp über der schwarzen Sonne erscheint die Venus, weiter unten der Jupiter. In Tarifa dauert die Dunkelheit etwa 4 Minuten und 39 Sekunden. Die Luft kühlt um ein paar Grad ab, aber am kältesten wird es erst einige Minuten später, wenn die Sonne schon zurückkommt und viele Vögel singen, als würde es gerade Tag.",
+      "p5": "<strong>Wann dürfen Sie die SoFi-Brille abnehmen?</strong> Nur dort, wo der dunkle Fleck über Sie hinwegzieht, und auch dort erst, wenn die letzte helle Perle aus Sonnenlicht am Mondrand verschwunden ist. Von da an sehen Sie durch die Brille überhaupt nichts mehr von der Sonne. Setzen Sie die Brille wieder auf, sobald die erste helle Perle zurückkehrt, oder schon kurz davor. An allen anderen Orten bleibt die Brille immer auf, wenn Sie zur Sonne schauen, selbst dann, wenn 99 % der Sonne verdeckt sind. Das schmale Stück, das übrig bleibt, kann Ihnen immer noch die Augen verbrennen, und Sie würden es nicht spüren. Ihre Brille muss die Norm ISO 12312-2 erfüllen, denn selbst sehr dunkle Sonnenbrillen sind nicht sicher. Und auch mit der SoFi-Brille dürfen Sie niemals durch ein Fernglas, ein Teleskop oder eine Kamera zur Sonne schauen. Solche Geräte brauchen einen eigenen Sonnenfilter, der vor dem Objektiv sitzt.",
+      "p6": "Probieren Sie es hier aus. Mit Brille sehen Sie eine orangefarbene Sonne, die immer schmaler wird, und in der Dunkelheit sehen Sie gar nichts mehr. Nehmen Sie die Brille in der Dunkelheit aber ab, dann erscheint rund um den schwarzen Mond etwas, das an allen anderen Tagen im hellen Sonnenlicht verborgen bleibt. Was ist das?"
+    },
+    "corona": {
+      "title": "Was um die verdeckte Sonne leuchtet",
+      "p1": "Jetzt sind Sie wieder am Teleskop, diesmal in Tarifa, und bis zur Dunkelheit sind es nur noch Sekunden. Am Rand des Mondes gibt es Berge und Täler. Durch die Täler scheint das letzte Sonnenlicht, und so entsteht eine Reihe heller Perlen. Man nennt sie <strong>Baily-Perlen</strong>, nach dem Astronomen, der sie bekannt gemacht hat. Eine nach der anderen erlischt, bis nur noch eine übrig ist. Rund um die Sonne zeigt sich dann schon ein erster schwacher Schimmer, und die letzte Perle funkelt daran wie der Stein an einem <strong>Diamantring</strong>. Am Bildschirm können Sie hinschauen, solange Sie möchten. Draußen aber ist all das noch grelles Sonnenlicht, deshalb bleibt Ihre Brille auf, bis die letzte Perle verschwunden ist. Mit den Knöpfen springen Sie von Moment zu Moment.",
+      "p2": "Ist die letzte Perle erloschen, zeigt sich am Mondrand ein dünner rosa Saum, aber nur für ein paar Sekunden. Das ist die <strong>Chromosphäre</strong>, eine Schicht aus leuchtendem Wasserstoff, die auf der hellen Oberfläche der Sonne liegt. An manchen Stellen ragen Gaswolken weit darüber hinaus, die <strong>Protuberanzen</strong>. Magnetfelder halten sie oben, oft tagelang oder sogar wochenlang, und viele von ihnen sind höher, als die Erde breit ist.",
+      "p3": "Und rund um den schwarzen Mond sehen Sie die <strong>Korona</strong>, die dünne äußere Gashülle der Sonne. Sie ist mehr als eine Million Grad heiß, die helle Oberfläche dagegen nur etwa 5.500 °C. Warum sehen Sie die Korona dann an anderen Tagen nie? Weil sie selbst dicht an der Sonne etwa eine Million Mal schwächer leuchtet als die helle Oberfläche und weil der blaue Himmel sie überstrahlt. Weiter außen wird sie schnell noch schwächer, und deshalb ist sie schwer zu fotografieren. Ändern Sie die Belichtungszeit, also die Zeit, in der die Kamera Licht sammelt, und sehen Sie selbst.",
+      "p4": "Bei kurzer Belichtung bekommen Sie die Chromosphäre und die Protuberanzen aufs Bild, aber fast nichts von der Korona. Bei langer Belichtung reichen ihre Strahlen weit hinaus, doch nah am Mondrand versinkt alles in Weiß. Kein einzelnes Bild fängt also die ganze Korona ein. Und eine Frage ist noch offen: Warum ist sie mehrere Hundert Mal so heiß wie die Oberfläche darunter? Unzählige winzige Ausbrüche könnten der Grund sein oder auch Wellen im Magnetfeld, aber sicher weiß es bisher niemand.",
+      "p5": "Aus solchen Minuten haben wir viel gelernt. Die Sonnenfinsternis von 1868 führte zur Entdeckung des Heliums, das man zuerst auf der Sonne fand und erst später auf der Erde. Und 1919 nutzten zwei Teams eine Finsternis, um zu messen, wie die Sonne das Licht von Sternen ablenkt, die am Himmel dicht neben ihr stehen und bei hellem Tageslicht nicht zu sehen sind. Das war ein erster Test für Einsteins neue Theorie der Schwerkraft.",
+      "p6": "In Tarifa endet die Dunkelheit nach etwa 4 Minuten und 39 Sekunden. Fast ganz oben am Mondrand kehrt die erste helle Perle zurück, die Brille kommt wieder auf die Nase, und der Schatten ist schon draußen über dem Mittelmeer, auf dem Weg nach Algerien. Drücken Sie jetzt auf „Die Korona“ und dann auf „Im All“. Es bleibt derselbe Moment, doch aus der schwarzen Sonne über Tarifa wird ein kleiner dunkler Fleck auf der Straße von Gibraltar. Außerhalb dieser Seite kann niemand beides zugleich sehen. Für die Menschen im Fleck verwandelt sich der ganze Himmel, doch von hier draußen ist es nur ein Schatten, der vorüberzieht. Wenn Sie also je die Gelegenheit bekommen, selbst in einem solchen Schatten zu stehen, nehmen Sie Ihre SoFi-Brille mit und schauen Sie nach oben."
+    }
+  }
+}

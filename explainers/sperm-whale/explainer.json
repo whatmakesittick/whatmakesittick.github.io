@@ -1,7 +1,7 @@
 {
   "slug": "sperm-whale",
   "tags": ["biology", "sound", "physics"],
-  "topic": "sperm whale deep dive",
+  "topic": "sperm whale",
   "cover": "cover.webp",
   "entry": "src/index.ts",
   "chapters": "chapters.html",

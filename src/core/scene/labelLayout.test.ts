@@ -71,6 +71,23 @@ describe('layoutLabels', () => {
     expect(placement?.shift).toBeLessThan(0);
   });
 
+  it('finds the spot beside an obstacle at any fraction of a pixel', () => {
+    const fractions = Array.from({ length: 21 }, (_, step) => step / 20);
+    fractions.forEach((fraction) =>
+      [-6, 6].forEach((apart) => {
+        const area = { left: 0, right: 400, top: 100 + fraction, bottom: 124 + fraction };
+        const item = box('a', 200, 112 + TEXT_RISE_PX + apart);
+        const crowded = { ...bounds, keepOut: [area] };
+        const placement = layoutLabels([item], crowded).get('a');
+        expect(placement?.hidden).toBeUndefined();
+        expect(Number.isInteger(placement?.shift)).toBe(true);
+        expect(Math.sign(placement?.shift ?? 0)).toBe(Math.sign(apart));
+        const { top, bottom } = pill(item, placement ?? { side: 'left', shift: 0 });
+        expect(Math.max(area.top - bottom, top - area.bottom)).toBeGreaterThanOrEqual(4);
+      }),
+    );
+  });
+
   it('flips to the other side when its own nearest free spot is far away', () => {
     const wall = { left: 60, right: 190, top: 0, bottom: 300 };
     const placements = layoutLabels([box('far', 200, 100, 'left')], { ...bounds, keepOut: [wall] });

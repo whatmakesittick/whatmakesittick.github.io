@@ -1,0 +1,362 @@
+{
+  "meta": {
+    "title": "Como acontece um eclipse solar",
+    "eyebrow": "Eclipse de agosto de 2027",
+    "tagline": "Uma mancha escura de uns 250 km de largura corre pela Terra e, dentro dela, o dia vira crepúsculo. Veja tudo do espaço, do litoral da Espanha e por um telescópio.",
+    "description": "Acompanhe em 3D o eclipse solar total de 2 de agosto de 2027, do espaço, do chão e pelo telescópio, e entenda por que não há um eclipse todo mês.",
+    "summary": "Uma mancha escura de uns 250 km de largura corre pela Terra. Veja o eclipse de 2 de agosto de 2027 do espaço, do litoral da Espanha e pelo telescópio.",
+    "socialAlt": "O disco preto da Lua na frente do Sol, cercado pelos raios brancos da coroa, ao lado do título “Como acontece um eclipse solar”"
+  },
+  "stage": {
+    "label": "Modelo interativo do eclipse solar de 2 de agosto de 2027, visto do espaço, do chão e pelo telescópio",
+    "gauge": "O Sol agora"
+  },
+  "timeline": {
+    "label": "Linha do tempo do eclipse",
+    "phases": "Ir para uma etapa do eclipse",
+    "speed": "Velocidade de reprodução",
+    "describe": "{{time}}: {{detail}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}} vezes a velocidade normal",
+    "phase": {
+      "outer": "Sombra clara",
+      "atlantic": "A mancha chega",
+      "africa": "Norte da África",
+      "arabia": "Arábia",
+      "spot": "Mancha escura",
+      "leave": "A sombra sai",
+      "miss": "Passa ao lado",
+      "bite": "Primeira mordida",
+      "thin": "Fatia fina",
+      "dark": "Escuridão",
+      "ring": "O anel",
+      "back": "O Sol volta"
+    },
+    "jump": {
+      "outer": "Ir para o momento em que a sombra clara toca a Terra",
+      "atlantic": "Ir para a chegada da mancha escura ao Atlântico",
+      "africa": "Ir para a mancha escura no Estreito de Gibraltar",
+      "arabia": "Ir para a mancha escura a caminho da Arábia",
+      "spot": "Ir para a chegada da mancha escura à Terra",
+      "leave": "Ir para o momento em que a sombra deixa a Terra",
+      "miss": "Ir para a passagem da sombra ao lado da Terra",
+      "bite": "Ir para a primeira mordida no Sol",
+      "thin": "Ir para a fatia fina de Sol",
+      "dark": "Ir para o começo da escuridão",
+      "ring": "Ir para o começo do anel",
+      "back": "Ir para a volta do Sol"
+    },
+    "detail": {
+      "outer": "a sombra clara chega à Terra",
+      "atlantic": "a mancha escura cruza o Atlântico rumo ao Estreito de Gibraltar",
+      "africa": "a mancha escura percorre o norte da África",
+      "arabia": "a mancha escura atravessa a Arábia e segue pelo oceano Índico",
+      "spot": "a mancha escura está sobre a Terra",
+      "leave": "a sombra clara vai deixando a Terra",
+      "miss": "a sombra passa ao lado da Terra sem tocá-la",
+      "bite": "a Lua cobre uma parte cada vez maior do Sol",
+      "thin": "só resta uma fatia fina do Sol",
+      "dark": "a Lua esconde o Sol inteiro",
+      "ring": "um anel de Sol brilha em volta da Lua",
+      "back": "o Sol está voltando"
+    }
+  },
+  "controls": {
+    "label": "Controles do modelo",
+    "sight": "De onde você vê",
+    "sightOptions": {
+      "space": "Do espaço",
+      "ground": "Do chão",
+      "sun": "Pelo telescópio"
+    },
+    "distanceOptions": {
+      "near": "Distância encurtada",
+      "true": "Distância real"
+    },
+    "dateOptions": {
+      "aug2": "2 de agosto de 2027",
+      "feb6": "6 de fevereiro de 2027"
+    },
+    "placeOptions": {
+      "tarifa": "Tarifa",
+      "luxor": "Luxor",
+      "mecca": "Meca",
+      "leon": "León",
+      "madrid": "Madri",
+      "paris": "Paris",
+      "berlin": "Berlim",
+      "kyiv": "Kiev"
+    },
+    "trackOptions": {
+      "last": "12 de agosto de 2026",
+      "aug2": "2 de agosto de 2027"
+    },
+    "gazeOptions": {
+      "sky": "Olhar para o céu",
+      "floor": "Olhar para o chão"
+    },
+    "glassesOptions": {
+      "off": "Sem óculos",
+      "on": "Com óculos"
+    },
+    "momentOptions": {
+      "beads": "Últimas pérolas",
+      "diamond": "Anel de diamante",
+      "crown": "A coroa",
+      "back": "O Sol volta"
+    },
+    "groups": {
+      "distance": "Como mostrar a distância da Lua",
+      "date": "Escolha um dos dois eclipses de 2027",
+      "place": "Escolha um lugar",
+      "track": "Compare dois eclipses totais",
+      "gaze": "Para onde olhar",
+      "moment": "Ir para um momento",
+      "glasses": "Colocar ou tirar os óculos de eclipse"
+    },
+    "views": {
+      "track": {
+        "name": "Caminho da mancha escura",
+        "short": "Caminho",
+        "hint": "Mostrar o caminho da mancha escura (T)"
+      },
+      "glasses": {
+        "name": "Óculos de eclipse",
+        "short": "Óculos",
+        "hint": "Olhar pelos óculos de eclipse (G)"
+      },
+      "labels": {
+        "name": "Rótulos",
+        "short": "Rótulos",
+        "hint": "Mostrar os nomes das partes (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Hora",
+    "covered": "Sol coberto",
+    "glasses": "Óculos de eclipse",
+    "speed": "Velocidade da mancha"
+  },
+  "units": {
+    "percent": "{{value}}%",
+    "almostNone": "menos de 0,01%",
+    "kilometres": "{{value}} km",
+    "aboutKilometres": "cerca de {{value}} km",
+    "kmh": "{{value}} km/h",
+    "aboutKmh": "cerca de {{value}} km/h",
+    "offEarth": "fora da Terra",
+    "atEdge": "na borda da Terra",
+    "degrees": "{{value}}°",
+    "minutes": "{{minutes}} min {{seconds}} s",
+    "minutesOnly": "{{minutes}} min",
+    "seconds": "{{seconds}} s",
+    "lasts": "cerca de {{minutes}} min {{seconds}} s",
+    "neverDark": "em nenhum momento",
+    "sunDown": "o Sol já se pôs",
+    "darkNow": "já está escuro",
+    "darkOver": "a escuridão já passou",
+    "exposure": "{{value}} s",
+    "clock": {
+      "ut": "{{time}} UT",
+      "dateUt": "{{date}}, {{time}} UT",
+      "local": "{{time}}",
+      "at": "{{place}}, {{time}}",
+      "marker": "{{time}} UT no ponto marcado"
+    },
+    "glasses": {
+      "on": "não tire",
+      "off": "pode tirar",
+      "set": "o Sol já se pôs"
+    },
+    "where": {
+      "dark": "no cone escuro",
+      "pale": "no cone claro",
+      "outside": "fora da sombra"
+    },
+    "size": {
+      "wider": "{{percent}}% mais larga que o Sol",
+      "same": "tão larga quanto o Sol",
+      "narrower": "{{percent}}% mais estreita que o Sol"
+    },
+    "outcome": {
+      "total": "o Sol inteiro fica escondido",
+      "sliver": "sobra um pedacinho do Sol",
+      "ring": "sobra um anel de Sol"
+    },
+    "miss": {
+      "above": "{{value}} km acima do centro da Terra",
+      "below": "{{value}} km abaixo do centro da Terra"
+    },
+    "result": {
+      "total": "um eclipse total",
+      "ring": "um eclipse anular",
+      "miss": "nenhum eclipse"
+    },
+    "feel": {
+      "unnoticed": "talvez nada ainda",
+      "thin": "a luz está mais fraca",
+      "overcast": "parece um dia nublado",
+      "falling": "escurece a cada segundo",
+      "twilight": "parece o fim do crepúsculo",
+      "rising": "clareia a cada segundo",
+      "after": "é quase um dia comum de novo"
+    },
+    "shows": {
+      "pink": "a cromosfera e as proeminências",
+      "inner": "a parte interna da coroa, mais brilhante",
+      "streamers": "os raios longos da coroa",
+      "outer": "a parte externa da coroa, bem fraca"
+    },
+    "lost": {
+      "pink": "quase toda a coroa",
+      "inner": "os raios longos da coroa",
+      "streamers": "os detalhes perto da borda",
+      "outer": "tudo o que está perto da borda"
+    }
+  },
+  "chapters": {
+    "shadow": {
+      "probe": "Distância até o centro da sombra",
+      "middle": "No centro",
+      "edge": "Na borda",
+      "covered": "Sol coberto",
+      "where": "Você está",
+      "scale": "Aqui a Lua aparece dez vezes mais perto da Terra do que está na realidade, a não ser que você aperte “Distância real”. Já o tamanho dela, a largura da sombra no chão e o lugar onde a sombra cai estão certos. No espaço, você não conseguiria ver os dois cones, então nós os deixamos levemente visíveis. As cinco horas do eclipse precisam caber numa barra só, por isso o relógio anda devagar perto do Estreito de Gibraltar e mais depressa no resto do caminho. Ele mostra o Tempo Universal (UT), e o horário de verão da Espanha está duas horas à frente. O controle mede a distância em linha reta através da sombra. Pelo chão, que é curvo, o caminho é um pouco mais longo."
+    },
+    "discs": {
+      "moon": "Distância até a Lua",
+      "near": "Mais perto",
+      "far": "Mais longe",
+      "size": "A Lua parece",
+      "outcome": "O que acontece",
+      "scale": "O controle muda só a distância até a Lua. Todo o resto fica como em Luxor no dia 2 de agosto de 2027. Por isso, os 403.000 km do controle não mostram exatamente o que acontece em 6 de fevereiro, quando o Sol também está mais perto e o anel é mais largo. Nessa data, você vê o eclipse como quem está num navio no Atlântico Sul. Os 385.000 km são um cálculo nosso. A borda da Lua é a verdadeira, sempre como fica em 2 de agosto de 2027, seja qual for a data escolhida. No último capítulo, você vê o que as montanhas e os vales dela fazem com a luz."
+    },
+    "months": {
+      "month": "Lua nova de 2027",
+      "first": "Janeiro",
+      "last": "Dezembro",
+      "miss": "A sombra passa",
+      "result": "O que acontece",
+      "scale": "A inclinação da órbita da Lua é de apenas cerca de 5°, mas aqui parece bem maior. Desenhamos a Lua dez vezes mais perto do que ela está, mas deixamos no tamanho real o espaço entre a sombra e a Terra, para você ver se a sombra acerta ou não. As Luas mais apagadas marcam as outras luas novas do ano. Todas as datas estão em Tempo Universal, então, onde você mora, uma lua nova pode cair no dia anterior ou no dia seguinte."
+    },
+    "track": {
+      "dark": "Sol todo escondido",
+      "covered": "Sol coberto no auge",
+      "time": "Auge do eclipse, hora local",
+      "height": "Altura do Sol no céu",
+      "longest": "Escuridão mais longa",
+      "width": "Largura da mancha escura nesse ponto",
+      "speed": "Velocidade da mancha escura nesse ponto",
+      "moon": "Distância até a Lua",
+      "scale": "As nuvens são reais, mas de outro dia, então não servem de previsão do tempo. Perto dos polos, nós mesmos as desenhamos. As luzes das cidades também brilham um pouco dentro da mancha escura, mas ninguém sabe em que lugares a iluminação das ruas acende mesmo. Os horários e as porcentagens são cálculos nossos, feitos a partir dos dados publicados de cada eclipse. Nos horários, a margem de erro é de alguns segundos, e nas porcentagens, de cerca de 1%. A largura da mancha escura é medida de um lado ao outro do cone, em linha reta. Em 2026, a sombra caiu inclinada sobre o chão, e por isso a faixa que ficou no escuro perto da Islândia era mais larga que o cone: tinha cerca de 294 km."
+    },
+    "ground": {
+      "countdown": "Tempo até a escuridão",
+      "early": "Metade coberta",
+      "dark": "Escuridão",
+      "covered": "Sol coberto",
+      "light": "Luz do Sol que resta",
+      "feel": "O que você percebe",
+      "scale": "O Sol, a Lua e o brilho em volta deles aparecem aqui seis vezes maiores do que no céu, porque numa imagem tão ampla você mal os encontraria. Já as montanhas são baixas assim mesmo. A claridade da cena é a que você perceberia com os olhos se acostumando ao escuro, e “Luz do Sol que resta” conta só a luz que vem direto do Sol, sem o brilho do céu. As montanhas na borda da Lua podem mudar em alguns segundos o começo e o fim da escuridão. O momento em que o farol e os barcos acendem as luzes foi escolha nossa."
+    },
+    "corona": {
+      "exposure": "Tempo de exposição da câmera",
+      "short": "Curto",
+      "long": "Longo",
+      "shows": "O que aparece melhor",
+      "lost": "O que se perde",
+      "scale": "Ninguém tem como saber de antemão como será a coroa em 2 de agosto de 2027. Esta aqui é um exemplo, e as nuvens de gás também são. Já a borda da Lua é a verdadeira. As montanhas e os vales vêm de medições do relevo, e nós os giramos para que apareçam como são vistos de Tarifa nesse dia. Na velocidade normal, os últimos 12 segundos antes da escuridão duram o mesmo que na realidade. Os minutos antes e depois passam bem mais depressa."
+    }
+  },
+  "parts": {
+    "spot": "mancha escura",
+    "moon": "a Lua",
+    "earth": "a Terra",
+    "umbra": "cone escuro",
+    "penumbra": "cone claro",
+    "probe": "você",
+    "pinTarifa": "Tarifa",
+    "pinLuxor": "Luxor",
+    "pinMecca": "Meca",
+    "pinLeon": "León",
+    "pinMadrid": "Madri",
+    "pinParis": "Paris",
+    "pinBerlin": "Berlim",
+    "pinKyiv": "Kiev",
+    "trackNow": "caminho de 2027",
+    "trackLast": "caminho de 2026",
+    "orbit": "órbita da Lua",
+    "sunLine": "direção do Sol",
+    "moonFebruary": "6 de fevereiro",
+    "moonAugust": "2 de agosto",
+    "corona": "coroa",
+    "diamond": "anel de diamante",
+    "bead": "pérolas de Baily",
+    "pinkRim": "cromosfera",
+    "prominence": "proeminência",
+    "streamer": "raio da coroa",
+    "moonDisc": "a Lua",
+    "sunDisc": "o Sol",
+    "glow": "luz do dia, de fora da sombra",
+    "venus": "Vênus",
+    "jupiter": "Júpiter",
+    "mercury": "Mercúrio",
+    "lighthouse": "farol de Tarifa",
+    "morocco": "Marrocos",
+    "spain": "Espanha",
+    "crescents": "imagens do Sol",
+    "sirius": "estrela Sirius",
+    "saturn": "Saturno",
+    "groundSun": "o Sol"
+  },
+  "sections": {
+    "shadow": {
+      "title": "Como a sombra da Lua chega à Terra",
+      "p1": "Esta pequena mancha escura na Terra é a sombra da Lua. É a manhã de 2 de agosto de 2027 e, às 10:47 no horário da Espanha, ela está atravessando o Estreito de Gibraltar. Quem está dentro da mancha vê a Lua cobrir o Sol inteiro, e por alguns minutos o dia fica escuro como no fim do crepúsculo. Isso é um <strong>eclipse solar total</strong>. A Lua sempre projeta uma sombra assim: um cone comprido, que aponta para o lado oposto ao Sol e tem mais ou menos o comprimento do caminho até a Terra. Quase sempre ele termina em algum ponto do espaço vazio, mas neste dia chega até nós.",
+      "p2": "Na verdade são duas sombras, uma dentro da outra. No <strong>cone escuro</strong>, que é estreito, a Lua esconde o Sol inteiro. Em volta dele há um cone bem mais largo, o <strong>cone claro</strong>. Nele a Lua esconde só uma parte do Sol, e um pouco de luz ainda passa. Quando chega ao chão, o cone escuro tem cerca de 250 km de largura, e o claro, cerca de 6.700 km, um pouco mais da metade da largura da Terra. Arraste o controle para andar rumo ao norte e sair da mancha escura. O relógio salta para a hora em que ela está sobre o Egito, e a pequena imagem redonda mostra o Sol visto do ponto em que você está.",
+      "p3": "Percebeu como o Sol vai voltando aos poucos? Mesmo a 500 km do centro, 87% dele continua coberto, e a 1.000 km ainda são cerca de dois terços. É por isso que, nesse dia, uma grande parte do mundo vê o Sol com uma mordida, enquanto a mancha escura passa por menos de 1% da superfície da Terra. Até agora, a imagem mostrava a Lua muito mais perto do que ela realmente está. Aperte “Distância real” e veja a diferença: entre a Terra e a Lua caberiam cerca de 27 Terras lado a lado, e os dois cones ficam finos como agulhas.",
+      "p4": "Um cone fino assim só chega até nós por um triz. Da Lua até o chão são cerca de 351.000 km, e apenas uns 28.000 km mais adiante o cone escuro terminaria numa ponta. Entre o primeiro e o último toque do cone claro na Terra passam pouco mais de 5 horas, e durante quase três horas e meia desse tempo a mancha escura está na superfície. Os botões “Do chão” e “Pelo telescópio” mostram este mesmo momento visto de outros dois lugares. Mas o que aconteceria se a Lua estivesse um pouco mais longe?"
+    },
+    "discs": {
+      "title": "Como a Lua esconde o Sol",
+      "p1": "Agora você está olhando por um telescópio em Luxor, no Egito, pouco depois da uma da tarde. O disco preto é a Lua, e a linha fina dentro dele mostra onde fica a borda do Sol, que está escondida. Como é que a Lua, tão pequena, cobre uma coisa tão imensa quanto o Sol? Ele é 400 vezes mais largo que a Lua, mas também está, em média, 389 vezes mais longe. E, quanto mais longe uma coisa está, menor ela parece. Por isso, no nosso céu, os dois acabam ficando quase do mesmo tamanho.",
+      "p2": "Quase, mas não exatamente. Nem a órbita da Lua em volta da Terra nem a da Terra em volta do Sol é um círculo perfeito, então as distâncias mudam o tempo todo. Às vezes a Lua parece um pouco mais larga que o Sol, às vezes um pouco mais estreita. A diferença é de poucos por cento, mas é ela que decide o que você vai ver. Arraste o controle para afastar a Lua e repare como a borda dela chega cada vez mais perto da linha fina.",
+      "p3": "Quando está perto, a Lua cobre o Sol com folga. Com ela a cerca de 385.000 km, os dois parecem do mesmo tamanho, e aí basta um passinho para o lado e já escapa um pouco de luz do Sol pela borda da Lua. Mais longe ainda, a Lua fica pequena demais, e em volta dela sobra um anel brilhante de Sol. É o <strong>eclipse anular</strong>, ou seja, em forma de anel, e ele é até um pouco mais comum que o total. Em 2027 há um de cada. Aperte as duas datas para comparar.",
+      "p4": "Em 6 de fevereiro de 2027, a Lua está a cerca de 403.000 km. O Sol está mais perto de nós do que em agosto e parece um pouco maior, e com isso a Lua parece 7% mais estreita que ele. O anel pode ser visto em partes da Argentina, do Uruguai e de Gana, e chega a durar quase 8 minutos. Já em 2 de agosto, a Lua está a apenas cerca de 357.000 km e parece 8% mais larga que o Sol, e assim o esconde inteiro. Se você pretende ver o anel, lembre-se de que sempre sobra uma parte do Sol brilhando. Por isso, em nenhum momento é seguro olhar sem os óculos de eclipse.",
+      "p5": "Além disso, a Lua está se afastando de nós bem devagar, 3,8 cm por ano. Daqui a mais de 600 milhões de anos, segundo uma estimativa, ela estará longe demais para cobrir o Sol inteiro, até mesmo no ponto da órbita em que chega mais perto, e ninguém na Terra verá mais um eclipse total. Hoje o cone escuro ainda é comprido o bastante, e a Lua passa entre nós e o Sol mais ou menos uma vez por mês. Então por que não há um eclipse todo mês?"
+    },
+    "months": {
+      "title": "Por que não há eclipse todo mês",
+      "p1": "A cada 29,5 dias, a Lua passa entre nós e o Sol. É a <strong>lua nova</strong>, e nesses dias não dá para ver a Lua, porque o Sol só ilumina o lado que não está virado para nós. Nesta imagem, o Sol está bem longe, à esquerda, e a linha fina em volta da Terra é a órbita da Lua. Se essa órbita ficasse no mesmo nível da linha que nos liga ao Sol, a sombra acertaria a Terra todas as vezes, e teríamos um eclipse a cada lua nova.",
+      "p2": "Só que a órbita tem uma inclinação de cerca de 5°. Parece bem pouco, mas a Lua está tão longe que pode passar até 34.500 km acima ou abaixo da linha que nos liga ao Sol. Isso é mais de cinco vezes a distância do centro da Terra até a superfície, então a sombra passa direto por nós e segue para o espaço vazio. Em 2027 há 13 luas novas. Arraste o controle ao longo do ano e veja por onde a sombra passa em cada uma delas.",
+      "p3": "Em 11 das 13 vezes, a sombra não acerta a Terra. Mesmo em 31 de agosto, quando passa mais perto sem acertar, o centro dela fica a 14.800 km do centro da Terra, tão longe que nem o cone claro, com toda a sua largura, nos toca. Ela só acerta em 6 de fevereiro e em 2 de agosto, e não é por acaso que há mais ou menos meio ano entre as duas datas. A cada volta, a Lua cruza duas vezes o nível em que estão a Terra e o Sol, uma vez subindo e outra descendo. A sombra só consegue nos alcançar quando um desses pontos de cruzamento está perto da linha que nos liga ao Sol, e isso acontece mais ou menos a cada 173 dias.",
+      "p4": "Ou seja, eclipses solares não são nada raros. Em algum lugar da Terra há pelo menos dois por ano, e um total acontece mais ou menos a cada 18 meses. Raro mesmo é ter um eclipse total onde você mora. Como a mancha escura é muito pequena, a espera num mesmo lugar é, em média, de uns 370 anos. A Espanha tem sorte: a mancha cruzou o norte do país em agosto de 2026 e cruza o extremo sul em agosto de 2027, e em janeiro de 2028 vem um eclipse anular. Mas mesmo na Espanha é preciso estar no lugar certo. Então, por onde a sombra passa em 2027?"
+    },
+    "track": {
+      "title": "A que velocidade a sombra cruza a Terra",
+      "p1": "Bem longe, no meio do Atlântico, onde o Sol está nascendo, a mancha escura encosta na Terra pela primeira vez. Como o planeta é redondo, ali a sombra só pega de raspão, e a mancha varre o mar a dezenas de milhares de km/h, como a luz de uma lanterna que você passa depressa por uma parede. Conforme avança para o leste, a sombra cai cada vez menos inclinada, e a mancha vai ficando mais lenta. Mesmo assim, em pouco mais de 20 minutos ela chega a Tarifa, no extremo sul da Espanha. Ali ainda vai a cerca de 4.600 km/h, cinco vezes a velocidade de um avião de passageiros.",
+      "p2": "De Tarifa, a mancha acompanha o litoral do norte da África, atravessa o Egito e a Arábia e deixa a Terra sobre o oceano Índico, onde o Sol está se pondo. Até ali, já percorreu cerca de 15.200 km. Uns 90 milhões de pessoas moram ao longo desse caminho. Para elas, o dia escurece por alguns minutos, enquanto quem está mais ao norte ou mais ao sul vê só uma parte do Sol coberta. Escolha um lugar e descubra o que se vê de lá.",
+      "p3": "Em Luxor, a escuridão dura mais de 6 minutos, mas em Tarifa são só cerca de 4 minutos e 39 segundos. O principal motivo é que, no Egito, a mancha anda a apenas cerca de 2.400 km/h. Lá a sombra cai quase na vertical, e o próprio chão, levado pela rotação da Terra, vai no mesmo sentido que a sombra, a cerca de 1.500 km/h. Com isso, ele a acompanha por um tempo. A escuridão mais longa acontece uns 200 km a noroeste de Luxor e dura cerca de 6 minutos e 23 segundos. Nenhum eclipse total, em lugar nenhum, dura mais que isso até junho de 2114. O eclipse total anterior, em 12 de agosto de 2026, foi bem mais curto. Aperte as duas datas para comparar.",
+      "p4": "Em 2026, a escuridão durou no máximo 2 minutos e 18 segundos. A Lua estava quase 10.000 km mais longe, então o cone escuro chegou ao chão mais perto da ponta, onde é mais fino, e a mancha tinha só cerca de metade da largura. Ela também andou mais rápido, porque passou pelo extremo norte do planeta, onde o chão se move mais devagar com a rotação da Terra. No fim do dia, chegou à Espanha. Enquanto a data de 2026 estiver selecionada, os lugares acima mostram aquele dia. Em León, o Sol sumiu por cerca de 1 minuto e 45 segundos. Em Madri sobrou um pedacinho dele, embora mais de 99% do Sol estivesse coberto. Será que um pedacinho desses faz mesmo diferença? Desça até o chão e veja."
+    },
+    "ground": {
+      "title": "Como é estar dentro da sombra",
+      "p1": "Você está ao lado do farol de Tarifa, no extremo sul da Europa continental, olhando para o leste. A Espanha fica à sua esquerda, e as montanhas do Marrocos, à sua direita. No ponto mais estreito, o mar entre os dois lados tem só cerca de 14 km de largura. Arraste a imagem para olhar em volta. Faz mais ou menos uma hora que a Lua está passando na frente do Sol. Mesmo assim, talvez você não note nada até que uns três quartos do Sol estejam cobertos, porque os seus olhos vão se acostumando com a luz que diminui.",
+      "p2": "Daí em diante, tudo acontece cada vez mais rápido. A luz fica fraca e um pouco prateada, embora quase não haja nuvens no céu. Mas a mudança que você sente de verdade só vem no último minuto. Arraste o controle pelos últimos 27 minutos antes da escuridão e repare em quanta luz do Sol ainda resta.",
+      "p3": "Surpreendente, não é? Um minuto antes da escuridão, cerca de 99% do Sol está coberto, e mesmo assim a claridade ainda é a de um dia nublado. Ou seja, aquele último pedacinho faz diferença, sim. Enquanto isso, as sombras à sua volta ficaram muito mais nítidas que o normal, porque a luz agora vem de uma fatia fina, em forma de lua crescente, e não mais do Sol redondo inteiro. E, debaixo de uma árvore, cada vão entre as folhas funciona como uma câmera bem simples e projeta no chão uma pequena imagem do Sol. Agora todas essas imagens têm a mesma forma de lua crescente. Aperte “Olhar para o chão” para vê-las.",
+      "p4": "Então a escuridão vem do oeste, por cima do mar às suas costas, e em poucos segundos o dia se vai. É como o fim do crepúsculo, mas não chega a ser noite, porque a luz do dia ainda entra de fora da sombra e deixa um brilho alaranjado ao longo de todo o horizonte. Vênus aparece logo acima do Sol preto, e Júpiter, mais abaixo. Em Tarifa, a escuridão dura cerca de 4 minutos e 39 segundos. O ar esfria alguns graus, mas o momento mais frio só chega alguns minutos depois, quando o Sol já está voltando e muitos pássaros cantam como se estivesse amanhecendo.",
+      "p5": "<strong>Quando você pode tirar os óculos de eclipse?</strong> Só dentro do caminho da mancha escura, e só depois que sumir a última pérola brilhante de luz do Sol na borda da Lua. A partir daí, pelos óculos, você não vê mais nada do Sol. Coloque os óculos de volta assim que a primeira pérola brilhante reaparecer, ou um pouco antes. Em qualquer outro lugar, não tire os óculos em nenhum momento enquanto estiver olhando para o Sol, nem mesmo com 99% dele coberto. A fatia fina que sobra ainda pode queimar os seus olhos, e você não sentiria nada. Os seus óculos precisam atender à norma ISO 12312-2, porque nem mesmo óculos de sol muito escuros são seguros. E nunca olhe para o Sol por binóculos, telescópio ou câmera, nem mesmo com os óculos de eclipse. Esses aparelhos precisam de um filtro próprio para observar o Sol, colocado na frente da lente.",
+      "p6": "Experimente aqui. Com os óculos, você vê um Sol alaranjado que vai ficando cada vez mais fino e, na escuridão, não vê absolutamente nada. Mas, se você tirar os óculos durante a escuridão, aparece em volta da Lua preta uma coisa que o brilho do Sol esconde em todos os outros dias. O que será?"
+    },
+    "corona": {
+      "title": "O que brilha em volta do Sol escondido",
+      "p1": "Você está de novo olhando pelo telescópio, desta vez em Tarifa, e faltam só alguns segundos para a escuridão. A borda da Lua tem montanhas e vales, e a última luz do Sol passa pelos vales e forma uma fileira de pontos brilhantes. São as <strong>pérolas de Baily</strong>, que levam o nome do astrônomo que as tornou famosas. Elas vão se apagando uma a uma, até sobrar só a última. Nessa hora, um brilho suave começa a surgir em volta do Sol, e ela parece a pedra de um <strong>anel de diamante</strong>. Na tela, você pode olhar o quanto quiser. Já ao vivo, quando você olha para o céu, tudo isso ainda é luz forte do Sol, então mantenha os óculos de eclipse no rosto até a última pérola sumir. Aperte os botões para ir de um momento a outro.",
+      "p2": "Quando a última pérola some, surge no contorno da Lua uma borda rosa bem fina, mas só por alguns segundos. É a <strong>cromosfera</strong>, uma camada de hidrogênio luminoso que fica sobre a superfície brilhante do Sol. Em alguns pontos, nuvens de gás chamadas <strong>proeminências</strong> sobem muito além dela. Quem as sustenta são campos magnéticos, frequentemente por dias ou até semanas, e muitas delas são mais altas que a Terra inteira.",
+      "p3": "E, em toda a volta da Lua preta, você vê a <strong>coroa</strong>, a camada externa do Sol, feita de gás muito rarefeito. Ela passa de um milhão de graus, enquanto a superfície brilhante tem só cerca de 5.500 °C. Então por que você nunca vê a coroa nos outros dias? Porque, mesmo perto do Sol, ela brilha cerca de um milhão de vezes menos que a superfície, e o azul do céu brilha mais que ela. Mais para fora, ela enfraquece depressa, e isso a torna difícil de fotografar. Mude o tempo de exposição, ou seja, por quanto tempo a câmera recebe luz, e veja você mesmo.",
+      "p4": "Com uma exposição curta, aparecem a cromosfera e as proeminências, mas quase nada da coroa. Com uma longa, os raios da coroa vão bem longe, mas tudo o que está perto da borda some num clarão branco. Por isso, nenhuma foto sozinha mostra tudo. E uma pergunta continua sem resposta: por que a coroa é centenas de vezes mais quente que a superfície logo abaixo? A causa pode estar em incontáveis explosões minúsculas ou em ondas no campo magnético, mas ainda ninguém sabe ao certo.",
+      "p5": "Minutos como esses já nos ensinaram muita coisa. O eclipse de 1868 levou à descoberta do hélio, que foi encontrado no Sol antes que alguém o encontrasse na Terra. Em 1919, duas equipes aproveitaram um eclipse para medir como o Sol desvia a luz das estrelas que aparecem perto dele no céu e que a claridade do dia normalmente esconde. Foi um primeiro teste da nova teoria da gravidade de Einstein.",
+      "p6": "Em Tarifa, a escuridão termina depois de cerca de 4 minutos e 39 segundos. A primeira pérola brilhante reaparece perto do topo da Lua, é hora de colocar os óculos de novo, e a sombra já está sobre o Mediterrâneo, a caminho da Argélia. Agora aperte “A coroa” e depois “Do espaço”. O relógio continua no mesmo momento, mas o Sol preto sobre Tarifa vira uma pequena mancha escura no Estreito de Gibraltar. Fora desta página, ninguém consegue ver as duas coisas ao mesmo tempo. Para quem está dentro da mancha, o céu inteiro muda, mas, vista daqui de fora, ela é só uma sombra que passa. Então, se um dia você tiver a chance de estar dentro dela, leve os seus óculos e olhe para cima."
+    }
+  }
+}
