@@ -53,5 +53,5 @@ export function pageLanguage(dictionaries: Dictionaries, code: LanguageCode): Pa
     lng: code,
     resources: resources(dictionaries),
   });
-  return { code, translate: (key, values) => instance.t(key, values) };
+  return { code, translate: (key, values = {}) => instance.t(key, values) };
 }
