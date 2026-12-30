@@ -68,6 +68,7 @@ const START_PRESET = 'shadow';
 const TELESCOPE_AT_TARIFA = { sight: 'sun', event: 'aug2', place: 'tarifa', moonKm: null } as const;
 const NO_CRESCENTS = { from: 30, to: 70 } as const;
 const CORONA_SHOWN = { from: 44, to: 56 } as const;
+const PINK_RIM_UNIT = 44;
 
 function within(unit: number, { from, to }: Readonly<Record<'from' | 'to', number>>): boolean {
   return unit >= from && unit <= to;
@@ -114,7 +115,7 @@ function gazeChange(gaze: GazeId, state: EclipseStoreState): Change {
 
 function exposureChange(exposure: number, state: EclipseStoreState): Change {
   const next = changed(state, { ...TELESCOPE_AT_TARIFA, exposure });
-  const phase = within(next.phase, CORONA_SHOWN) ? next.phase : MIDDLE_UNIT;
+  const phase = within(next.phase, CORONA_SHOWN) ? next.phase : PINK_RIM_UNIT;
   return { ...next, ...resting(state), phase };
 }
 

@@ -174,7 +174,7 @@ describe('the store', () => {
     expect(act((state) => state.setExposure(2))).toMatchObject({ phase: 47, exposure: 2 });
     act((state) => state.setMoment('beads'));
     expect(act((state) => state.setExposure(99))).toMatchObject({
-      phase: MIDDLE_UNIT,
+      phase: 44,
       exposure: 10,
     });
   });
