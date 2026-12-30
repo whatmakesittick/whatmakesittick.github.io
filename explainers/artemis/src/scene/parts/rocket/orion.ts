@@ -425,7 +425,7 @@ export function buildCabin(context: PartContext, { holder, cover, burn }: CabinP
   );
   cover.group.add(lid);
   context.anchors.set('cabin', anchorAt(group, -0.9, 85, 1.5));
-  context.anchors.set('heatShield', anchorAt(group, 1.2, CABIN.span[0] - 0.05, 0.6));
+  context.anchors.set('heatShield', anchorAt(group, 0.9, CABIN.span[0] + 0.1, 2.35));
   return {
     show(open, covered) {
       const shown = !covered || open > 0;
