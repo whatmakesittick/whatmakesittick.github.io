@@ -2,10 +2,10 @@ import type { Object3D } from 'three';
 import type { Steps } from '@core/scene/pacing';
 import { namedGroup } from '@core/scene/parts';
 import { ResourceTracker } from '@core/scene/resources';
-import { compileHidden } from '@core/scene/warmUp';
 import type { AssemblyState, PartId } from '../ids';
 import type { Assembly, AssemblyResources } from './assembly';
 import { Air } from './parts/air';
+import { Backstage } from './parts/backstage';
 import type { PartContext, SceneUnit } from './parts/context';
 import { buildDome, skyMaps } from './parts/dome';
 import { buildChutes } from './parts/chutes';
@@ -31,6 +31,7 @@ import type { SceneGroup } from './parts/context';
 const STILL_TIME = 3.7;
 const LAP_S = 600;
 const WAVES_KM = 1.5;
+const MOONLESS_KM = 20;
 const FIRE_KINDS = ['boosters', 'upper', 'orion', 'heat'] as const;
 
 function isAlive({ fire, view, map, place, pose, chutes }: AssemblyState): boolean {
@@ -38,6 +39,10 @@ function isAlive({ fire, view, map, place, pose, chutes }: AssemblyState): boole
   if (FIRE_KINDS.some((kind) => fire[kind] > 0) || Math.max(...fire.engines) > 0) return true;
   const atSea = pose.focus !== PAD_FOCUS && place.heightKm < WAVES_KM;
   return atSea || chutes.drogues + chutes.mains > 0;
+}
+
+function needsMoon({ map, place }: AssemblyState): boolean {
+  return map !== null || place.heightKm > MOONLESS_KM;
 }
 
 export function* composeArtemis(
@@ -59,7 +64,7 @@ export function* composeArtemis(
   const maps = yield* skyMaps(context, earth, moon);
   yield;
   const dome = buildDome(context, maps);
-  root.add(dome.mesh);
+  root.add(dome.group);
   const rocket = yield* buildRocket(context);
   root.add(rocket.group);
   const pad = yield* buildPad(context);
@@ -116,34 +121,40 @@ export function* composeArtemis(
   const { uTime } = air.uniforms;
   uTime.value = STILL_TIME;
   let state = first;
-  let waiting = true;
-  void maps.moonArrives.then(() => {
-    waiting = false;
-  });
-  const setState = (next: AssemblyState) => {
+  const takeState = (next: AssemblyState) => {
     state = next;
     air.setState(state);
     units.forEach((unit) => unit.setState(state));
+    if (needsMoon(state)) maps.moon.fetch();
   };
-  setState(first);
+  takeState(first);
+  const backstage = new Backstage(root);
   return {
     root,
     sunLight,
-    setState,
+    setState(next) {
+      takeState(next);
+      backstage.enterShown();
+    },
     update(deltaSeconds) {
-      let moving = waiting;
+      let moving = maps.moon.isComing();
       units.forEach((unit) => {
         if (unit.update?.(deltaSeconds)) moving = true;
       });
+      backstage.enterShown();
       if (!lively || !isAlive(state)) return moving;
       uTime.value = (uTime.value + deltaSeconds) % LAP_S;
       return true;
     },
     labelAnchors: () => context.anchors,
     region: (id) => regionBox(id, state.pose),
-    warmUp: (compile) => compileHidden(root, compile),
+    warmUp(compile) {
+      maps.moon.fetch();
+      backstage.enterWhenIdle(compile);
+    },
     dispose() {
       root.removeFromParent();
+      backstage.close();
       sunLight.dispose();
       tracker.dispose();
     },

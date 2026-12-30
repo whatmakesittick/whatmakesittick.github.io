@@ -65,7 +65,7 @@ function stateAt(unit: number, view: CameraView = 'pad', extra: Extra = {}): Ass
   };
 }
 
-function build(state: AssemblyState, stillness = false, software = false): void {
+function build(state: AssemblyState, stillness = false, software = false, warm = true): void {
   const resources = {
     materials: new MaterialLibrary(),
     textures: createSceneTextures(),
@@ -76,6 +76,13 @@ function build(state: AssemblyState, stillness = false, software = false): void 
   };
   assembly = runNow(composeArtemis(resources, state));
   new Scene().add(assembly.root);
+  if (warm) warmUpAtOnce();
+}
+
+function warmUpAtOnce(compile: () => void = () => undefined): void {
+  const clock = vi.spyOn(performance, 'now').mockReturnValue(0);
+  assembly.warmUp(compile);
+  clock.mockRestore();
 }
 
 function anchor(id: PartId): Object3D {
@@ -108,6 +115,7 @@ async function settle(): Promise<void> {
   await new Promise((resolve) => {
     setTimeout(resolve, 0);
   });
+  assembly.update(FRAME, DISTANCE);
 }
 
 function framesUntilStill(): number {
@@ -129,6 +137,29 @@ describe('the Artemis scene', () => {
       while (top.parent && top !== assembly.root) top = top.parent;
       expect(top, id).toBe(assembly.root);
     });
+  });
+
+  it('adds what is hidden only once it shows or the page is idle', () => {
+    build(stateAt(8), false, false, false);
+    const isIn = (name: string) => assembly.root.getObjectByName(name) !== undefined;
+    expect(['pad', 'smoke'].every(isIn)).toBe(true);
+    expect(['ghosts', 'map', 'heat', 'sea', 'fitting'].some(isIn)).toBe(false);
+    assembly.setState(stateAt(8, 'fitting', { gone: true }));
+    expect(['ghosts', 'fitting'].every(isIn)).toBe(true);
+    expect(isIn('sea')).toBe(false);
+    warmUpAtOnce();
+    expect(['map', 'heat', 'sea'].every(isIn)).toBe(true);
+  });
+
+  it('draws the Moon as soon as its pictures arrive', async () => {
+    vi.stubGlobal('createImageBitmap', async () => ({ close: vi.fn() }));
+    build(stateAt(70, 'moon'), true, false, false);
+    expect(assembly.update(FRAME, DISTANCE)).toBe(true);
+    await new Promise((resolve) => {
+      setTimeout(resolve, 0);
+    });
+    expect(assembly.update(FRAME, DISTANCE)).toBe(true);
+    expect(assembly.update(FRAME, DISTANCE)).toBe(false);
   });
 
   it('has a region for every view and shape', () => {
@@ -294,10 +325,13 @@ describe('the Artemis scene', () => {
   });
 
   it('compiles once and lets go of everything', () => {
-    build(stateAt(0));
+    build(stateAt(0), false, false, false);
     const compile = vi.fn();
-    assembly.warmUp(compile);
-    expect(compile).toHaveBeenCalled();
+    warmUpAtOnce(compile);
+    const { length } = compile.mock.calls;
+    expect(length).toBeGreaterThan(10);
+    warmUpAtOnce(compile);
+    expect(compile).toHaveBeenCalledTimes(length);
     assembly.dispose();
     expect(assembly.root.parent).toBeNull();
   });
