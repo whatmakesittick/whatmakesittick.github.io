@@ -93,10 +93,7 @@ export async function openSpace(
   first: SpaceReading,
   view: SpaceView,
 ): Promise<Steps<SpaceWorld>> {
-  const [{ composeSpace }, coasts] = await Promise.all([
-    import('./space'),
-    loadCoasts(),
-  ]);
+  const [{ composeSpace }, coasts] = await Promise.all([import('./space'), loadCoasts()]);
   return composeSpace(resources, first, view, coasts);
 }
 
@@ -105,10 +102,7 @@ export async function openGround(
   first: GroundReading,
   view: GroundView,
 ): Promise<Steps<GroundWorld>> {
-  const [{ composeGround }, strait] = await Promise.all([
-    import('./ground'),
-    loadStrait(),
-  ]);
+  const [{ composeGround }, strait] = await Promise.all([import('./ground'), loadStrait()]);
   return composeGround(resources, first, view, strait);
 }
 
