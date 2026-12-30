@@ -44,7 +44,7 @@ function monthLabels({ months }: SpaceReading, small: boolean): Parts {
     ...(months?.chosen === 'feb6' ? [] : ['moonFebruary' as const]),
     ...(months?.chosen === 'aug2' ? [] : ['moonAugust' as const]),
   ];
-  if (!small) return ['orbit', 'sunLine', 'moon', 'earth', ...ghosts];
+  if (!small) return ['orbit', 'sunLine', 'moon', ...ghosts];
   return ghosts.length < 2 ? ['orbit', 'moon', ...ghosts] : ['orbit', ...ghosts];
 }
 

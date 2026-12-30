@@ -66,6 +66,7 @@ describe('the names in a picture', () => {
     expect(months('aug2')).toContain('moonFebruary');
     expect(months('aug2')).not.toContain('moonAugust');
     expect(months('feb6')).not.toContain('moonFebruary');
+    expect(months('oct29')).not.toContain('earth');
     expect(months('oct29')).toEqual(expect.arrayContaining(['moon', 'moonFebruary', 'moonAugust']));
   });
 
