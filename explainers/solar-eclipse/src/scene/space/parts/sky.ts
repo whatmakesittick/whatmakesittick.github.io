@@ -28,8 +28,8 @@ const SHELL_SEGMENTS = [64, 40] as const;
 const STARS = { count: 4200, seed: 1919, inTheBand: 0.45, spread: 0.16 } as const;
 const BAND = new Vector3(0.42, 0.74, -0.52).normalize();
 const DUST = {
-  near: { behind: 1.8, ahead: 3, width: 1.27, light: 0.03, fade: 3.4 },
-  months: { behind: 24, ahead: 26, width: 7, light: 0.019, fade: 19 },
+  near: { behind: 1.8, ahead: 3, width: 1.27, light: 0.03, fade: 3.4, warm: 1 },
+  months: { behind: 24, ahead: 26, width: 7, light: 0.014, fade: 19, warm: 0.12 },
 } as const;
 const CONE = { sides: 28, steps: { full: 14, small: 10, software: 7 } } as const;
 
@@ -59,6 +59,7 @@ export function buildCones(context: SpaceContext, stage: Group): Cones {
     uSpread: { value: new Vector2() },
     uDust: { value: new Vector4() },
     uFade: level(),
+    uWarm: level(),
   };
   const geometry = new CylinderGeometry(1, 1, 1, CONE.sides);
   geometry.rotateX(Math.PI / 2).translate(0, 0, 0.5);
@@ -79,10 +80,11 @@ export function buildCones(context: SpaceContext, stage: Group): Cones {
   return {
     shade: { uMoon, uSpread },
     draw(shadow, moon, ground, wide) {
-      const { behind, ahead, width, light, fade } = wide ? DUST.months : DUST.near;
+      const { behind, ahead, width, light, fade, warm } = wide ? DUST.months : DUST.near;
       uniforms.uMoon.value.copy(moon);
       uniforms.uDust.value.set(-behind, moon.z + ahead, width, light);
       uniforms.uFade.value = fade;
+      uniforms.uWarm.value = warm;
       const spread = (cone: ConeId) =>
         (coneRadius(shadow as Shadow, cone, ground) - MOON_RADIUS) / (moon.z - ground);
       uniforms.uSpread.value.set(spread('pale'), spread('dark'));

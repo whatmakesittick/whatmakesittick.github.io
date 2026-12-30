@@ -91,7 +91,7 @@ ${BEHIND_THE_MOON}
 ${DITHER}
 void main() {
   float r = length(vAt);
-  float body = (.013 + .013 * smoothstep(.1, .74, r)) * behindTheMoon(vPlace).x;
+  float body = (.008 + .011 * smoothstep(.1, .74, r)) * behindTheMoon(vPlace).x;
   float beside = length(cross(cameraPosition, normalize(vPlace - cameraPosition)));
   gl_FragColor = vec4(uTone * body * smoothstep(1., .55, r) * smoothstep(1., 1.06, beside), 1.);
   ${FINISH}

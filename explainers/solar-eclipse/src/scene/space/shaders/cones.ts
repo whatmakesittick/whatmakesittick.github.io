@@ -20,6 +20,7 @@ void main() {
 export const CONE_FRAGMENT = /* glsl */ `
 uniform vec4 uDust;
 uniform float uFade;
+uniform float uWarm;
 varying vec3 vPlace;
 ${BEHIND_THE_MOON}
 ${DITHER}
@@ -71,7 +72,7 @@ void main() {
   light *= share;
   vec2 place = (eye.xy + d.xy * middle) * 1.7;
   light *= 1. + .06 * (sin(place.x + 1.7 * sin(place.y * .8 + 1.)) + sin(place.y * 1.4 + 1.3 * sin(place.x * .9)));
-  gl_FragColor = vec4(mix(COOL, WARM, smoothstep(0., .55, light)) * light * uDust.w * mix(1., .25, over), 1.);
+  gl_FragColor = vec4(mix(COOL, WARM, uWarm * smoothstep(0., .55, light)) * light * uDust.w * mix(1., .25, over), 1.);
   ${FINISH}
   gl_FragColor.a = deep * share * .2 * over;
 }
