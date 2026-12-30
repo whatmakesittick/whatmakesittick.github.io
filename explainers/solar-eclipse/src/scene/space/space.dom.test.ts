@@ -86,7 +86,7 @@ function picture() {
 }
 
 const MAPS: SpaceMaps = {
-  earth: { whole: picture(), track: picture() },
+  earth: { whole: picture(), track: picture(), clouds: picture() },
   trackBox: [-25, 6, 63, 50],
   moon: { color: picture(), relief: picture() },
   moonHeights: { lowestKm: -9, highestKm: 10.75 },

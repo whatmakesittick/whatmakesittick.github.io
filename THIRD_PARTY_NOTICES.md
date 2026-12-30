@@ -110,12 +110,13 @@ compressed.
 
 ## Earth pictures
 
-Blue Marble by NASA's Scientific Visualization Studio, https://svs.gsfc.nasa.gov/2915, from data of the MODIS instrument.
+Blue Marble by NASA's Scientific Visualization Studio, https://svs.gsfc.nasa.gov/2915 and
+https://svs.gsfc.nasa.gov/3615, from data of the MODIS instrument.
 NASA content is generally not subject to copyright in the United States
 (https://www.nasa.gov/nasa-brand-center/images-and-media/).
 
 `explainers/solar-eclipse/src/scene/geometry/earth.data.ts` is generated from it by `scripts/solar-eclipse-data/build.py`.
-The picture was reduced, one piece was cut out, and both were compressed.
+The picture was reduced, one piece was cut out, the clouds were taken out of a second one, and all were compressed.
 
 ## Heights round the Strait of Gibraltar
 

@@ -8,26 +8,27 @@ import { readRimHeights } from './moonRimData';
 import { straitData } from './strait.data';
 import { strait } from './strait.testkit';
 
-const MOST_PICTURE_BYTES = 125_000;
+const MOST_PICTURE_BYTES = 180_000;
 const JEBEL_MUSA = { azimuth: 123, km: 20.5 } as const;
 
 describe('Earth pictures', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it('stay small together and cover the path of the shadow over land', () => {
-    expect(webpOf(earthData.whole).size + webpOf(earthData.track).size).toBeLessThan(
-      MOST_PICTURE_BYTES,
-    );
+    const pictures = [earthData.whole, earthData.track, earthData.clouds];
+    const bytes = pictures.reduce((sum, picture) => sum + webpOf(picture).size, 0);
+    expect(bytes).toBeLessThan(MOST_PICTURE_BYTES);
     const [west, south, east, north] = earthData.trackBox;
     expect([west < -6, south < 13, east > 52, north > 49]).toEqual([true, true, true, true]);
   });
 
   it('decode into the whole Earth and the sharper piece', async () => {
     vi.stubGlobal('createImageBitmap', (blob: Blob) => Promise.resolve({ size: blob.size }));
-    const { whole, track } = await readEarth(earthData);
-    expect([whole, track]).toEqual([
+    const { whole, track, clouds } = await readEarth(earthData);
+    expect([whole, track, clouds]).toEqual([
       { size: webpOf(earthData.whole).size },
       { size: webpOf(earthData.track).size },
+      { size: webpOf(earthData.clouds).size },
     ]);
   });
 });

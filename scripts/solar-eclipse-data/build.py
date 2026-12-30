@@ -17,6 +17,10 @@ Image.MAX_IMAGE_PIXELS = None
 
 WHOLE = dict(width=1536, height=768, quality=42)
 TRACK_BOX = (-25, 6, 63, 50)
+CLOUDS = dict(width=1536, height=768, quality=34)
+CLEAR_SKY, FULL_CLOUD = 0.26, 0.86
+SNOW = 0.72
+
 TRACK = dict(width=1536, height=768, quality=42)
 
 TILES = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'
@@ -53,7 +57,18 @@ def encoded(picture, quality):
         return target.read_bytes()
 
 
-def earth_pictures(west, east):
+def cloud_picture(clouded, clear):
+    above, below = (
+        np.asarray(Image.open(name).convert('RGB'), dtype=float) / 255 for name in (clouded, clear)
+    )
+    cover = np.median((above - below) / np.maximum(1 - below, 0.08), axis=2)
+    cover[below.min(axis=2) > SNOW] = 0
+    share = np.clip((cover - CLEAR_SKY) / (FULL_CLOUD - CLEAR_SKY), 0, 1)
+    picture = Image.fromarray(np.round(share * 255).astype(np.uint8))
+    return picture.resize((CLOUDS['width'], CLOUDS['height']), Image.Resampling.LANCZOS)
+
+
+def earth_pictures(west, east, clouded, clear):
     halves = [Image.open(name).convert('RGB') for name in (west, east)]
     size = halves[0].width
     world = Image.new('RGB', (2 * size, size))
@@ -70,6 +85,7 @@ def earth_pictures(west, east):
     return dict(
         whole=text_of(encoded(whole, WHOLE['quality'])),
         track=text_of(encoded(track, TRACK['quality'])),
+        clouds=text_of(encoded(cloud_picture(clouded, clear), CLOUDS['quality'])),
         trackBox=list(TRACK_BOX),
     )
 
@@ -201,7 +217,7 @@ def write(name, kind, reader, data):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--earth', nargs=2, metavar=('WEST', 'EAST'))
+    parser.add_argument('--earth', nargs=4, metavar=('WEST', 'EAST', 'CLOUDED', 'CLEAR'))
     parser.add_argument('--strait', metavar='TILE_FOLDER')
     parser.add_argument('--rim', metavar='LDEM_16_UINT')
     given = parser.parse_args()
