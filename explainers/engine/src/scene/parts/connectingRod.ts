@@ -58,11 +58,11 @@ function rodGeometry(length: number): BufferGeometry {
   const halfWidth = ROD.width / 2;
   const halfWeb = ROD.webThickness / 2;
   const frame = new Shape(outline(length));
-  frame.holes = [
+  frame.holes.push(
     circlePath(new Vector2(0, 0), PISTON.pinRadius),
     circlePath(new Vector2(0, -length), CRANK.pinRadius),
     new Shape(pocket(length)),
-  ];
+  );
   const web = new Shape(pocket(length));
   const parts = [
     extrudeBetween(frame, PLANE_FRAME, -halfWidth, halfWidth, { bevel: ROD.bevel }),

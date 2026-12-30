@@ -57,12 +57,12 @@ const AMBIENT = /* glsl */ `
 {
   vec3 outward = inverseTransformDirection(geometryNormal, viewMatrix);
   vec3 mirror = inverseTransformDirection(reflect(-geometryViewDir, geometryNormal), viewMatrix);
-  iblIrradiance += aroundAt(outward, .95) * PI * uFill;
+  irradiance += aroundAt(outward, .95) * PI * uFill;
   radiance += aroundAt(mirror, material.roughness) * uFill;
   float turned = 1. - clamp(dot(geometryNormal, geometryViewDir), 0., 1.);
   vec3 rimWay = normalize(uSun + uUp * .35);
   float towards = smoothstep(-.35, .75, dot(outward, rimWay));
-  iblIrradiance += uRim * PI * (turned * turned * turned * 1.6 + .1) * towards;
+  irradiance += uRim * PI * (turned * turned * turned * 1.6 + .1) * towards;
 }
 `;
 

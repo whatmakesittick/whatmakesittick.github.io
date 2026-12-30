@@ -168,16 +168,16 @@ float open = openToEarth(spaceNormal);
 `;
 
 export const EARTH_BODY = /* glsl */ `
-iblIrradiance += earthOn(spaceNormal) * open + dawnOn(spaceNormal) + moonOn(spaceNormal);
+irradiance += earthOn(spaceNormal) * open + dawnOn(spaceNormal) + moonOn(spaceNormal);
 #ifndef SOFT
-if (uNight > 0.0) iblIrradiance += uNight * lampsOn(spaceNormal);
+if (uNight > 0.0) irradiance += uNight * lampsOn(spaceNormal);
 #endif
 radiance += earthAt(mirrored, 0.03 + material.roughness * 0.75) * mix(open, 1.0, 0.3);
 #ifdef SPILL
 vec3 toLamp = vec3(${EXCHANGER_LAMP.at.map(f).join(', ')}) - vSpace;
 float lampDistance = length(toLamp);
 float spill = uSpill * ${f(EXCHANGER_LAMP.level)} / (1.0 + lampDistance * lampDistance * ${f(EXCHANGER_LAMP.fade)});
-iblIrradiance += spill * vec3(1.0, 0.94, 0.86) * (0.25 + 0.75 * max(0.0, dot(spaceNormal, toLamp / lampDistance)));
+irradiance += spill * vec3(1.0, 0.94, 0.86) * (0.25 + 0.75 * max(0.0, dot(spaceNormal, toLamp / lampDistance)));
 radiance += spill * 0.12;
 #endif
 `;
