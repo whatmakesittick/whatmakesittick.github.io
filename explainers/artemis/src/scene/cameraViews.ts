@@ -117,11 +117,14 @@ export function moonPose(slopes: FramingSlopes): CameraPose {
   return { target, position: target.clone().addScaledVector(look, -distance) };
 }
 
-const CAPSULE_ALONE = regionFromSpec({ x: [-5.6, 4.6], y: [-3.7, 3.7], z: [-2.2, 2.2] });
+const CAPSULE_ALONE = regionFromSpec({ x: [-3, 7.2], y: [-3.7, 3.7], z: [-2.2, 2.2] });
 
 const BESIDE_AXIS = [-1, 1] as const;
 const BREADTH: Readonly<Partial<Record<CameraView, number>>> = { booster: 9, core: 9, whole: 9 };
-const ROOM_FOR_LABELS: Readonly<Partial<Record<CameraView, number>>> = { booster: -3 };
+const ROOM_FOR_LABELS: Readonly<Partial<Record<CameraView, number>>> = {
+  booster: -3,
+  capsule: 2.4,
+};
 
 export function closeBox(view: CameraView, pose: PoseReading, box: Box3): Box3 {
   const { axis, box: plan } = REGIONS[view];

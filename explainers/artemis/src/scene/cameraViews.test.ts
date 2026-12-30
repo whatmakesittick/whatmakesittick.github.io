@@ -1,6 +1,7 @@
 import { PerspectiveCamera, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import type { CameraPose } from '@core/scene/frameBox';
+import { TEXT_OFFSET_PX } from '@core/scene/labelLayout';
 import { applyLens, lensSlope } from '@core/scene/lens';
 import type { ViewportSize } from '@core/scene/lens';
 import { CAMERA_VIEW_IDS } from '../ids';
@@ -24,6 +25,8 @@ import { EVERY_STAGE, PHONE_EXPANDED, PHONE_PAGE, TALL_PHONE_PAGE, areaOf } from
 
 const PHONES = [PHONE_PAGE, TALL_PHONE_PAGE, PHONE_EXPANDED];
 const TOLERANCE_PX = 1;
+const LONGEST_NAME_PX = 142;
+const SHIELD_MARK = [0.9, 2.35] as const;
 const FAR = 7000;
 
 function poseOf(view: CameraView, unit: number, size: ViewportSize): CameraPose {
@@ -140,6 +143,15 @@ describe('the views', () => {
       );
     });
   });
+
+  it.each(EVERY_STAGE)(
+    'leave room for the longest name of the heat shield on %s',
+    (_name, size) => {
+      const rim = new Vector3(...axisPoint(poseAt(88, FLIGHT), CABIN.span[0], ...SHIELD_MARK));
+      const [x] = pixel(rim, poseOf('capsule', 88, size), size);
+      expect(x + TEXT_OFFSET_PX + LONGEST_NAME_PX).toBeLessThan(size.width - size.safe.right);
+    },
+  );
 
   it('come closer to a leaning rocket than its cube would allow', () => {
     const upright = poseOf('core', 12, PHONE_PAGE);
