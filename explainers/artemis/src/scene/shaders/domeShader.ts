@@ -175,8 +175,7 @@ void main() {
       float dark = smoothstep(.05, -.12, mus);
       if (dark > 0.) {
         float lamps = textureLod(uCities, at, max(log2(km * ${f(2048 / 40074)}), 0.)).r;
-        float streets = mix(smoothstep(.38, .72, tiny.r * .6 + fine.g * .4) * 2.4, 1., smoothstep(3., 14., km));
-        surface += CITY * lamps * lamps * dark * streets * 2.2;
+        if (lamps > .004) surface += cityLights(g, lamps, fine, km) * dark;
         float moonUp = max(dot(n, uMoon), 0.) * uMoonShine;
         surface += dark * (vec3(.003, .006, .013) + MOONLIGHT * moonUp * mix(vec3(.028, .035, .045), .012 + mix(vec3(dot(calm, vec3(.33))), calm, .45) * .36, land));
         surface += MOONLIGHT * uMoonShine * dark * (1. - land) * pow(max(dot(reflect(d, n), uMoon), 0.), 22.) * .3;
