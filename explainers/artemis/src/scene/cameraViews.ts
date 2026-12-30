@@ -121,6 +121,7 @@ const CAPSULE_ALONE = regionFromSpec({ x: [-5.6, 4.6], y: [-3.7, 3.7], z: [-2.2,
 
 const BESIDE_AXIS = [-1, 1] as const;
 const BREADTH: Readonly<Partial<Record<CameraView, number>>> = { booster: 9, core: 9, whole: 9 };
+const ROOM_FOR_LABELS: Readonly<Partial<Record<CameraView, number>>> = { booster: -3 };
 
 export function closeBox(view: CameraView, pose: PoseReading, box: Box3): Box3 {
   const { axis, box: plan } = REGIONS[view];
@@ -150,6 +151,10 @@ export function viewPose(
 ): CameraPose {
   if (view === 'moon') return moonPose(slopes);
   const direction = new Vector3(...viewDirection(view, areaShape(slopes), pose));
-  const subject = small && view === 'capsule' ? CAPSULE_ALONE : closeBox(view, pose, box);
+  const aside = new Vector3(ROOM_FOR_LABELS[view] ?? 0, 0, 0);
+  const subject =
+    small && view === 'capsule'
+      ? CAPSULE_ALONE
+      : closeBox(view, pose, box).clone().translate(aside);
   return frameBox(subject, direction, slopes, marginOf(view, pose));
 }
