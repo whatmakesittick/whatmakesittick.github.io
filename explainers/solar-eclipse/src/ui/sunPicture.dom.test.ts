@@ -46,17 +46,17 @@ describe('the picture of the Sun', () => {
     });
   });
 
-  it('has a corona only in the dark, and a last spark just before it', () => {
-    act((state) => state.setSight('sun'));
-    const seen = [27, 40.5, 41.2].map((unit) => {
+  it('brings the corona up with the last spark, and all of it in the dark', () => {
+    const seen = (unit: number) => {
       act((state) => state.setPhase(unit));
-      return [discs().corona.style.display, Math.round(lastLight())];
-    });
-    expect(seen).toEqual([
-      ['none', 0],
-      ['none', 1],
-      ['', 0],
-    ]);
+      return [Number(discs().corona.getAttribute('opacity')), Math.round(lastLight())];
+    };
+    act((state) => state.setSight('sun'));
+    expect(seen(27)).toEqual([0, 0]);
+    expect(seen(40.5)).toEqual([0.6, 1]);
+    expect(seen(41.2)).toEqual([1, 0]);
+    act((state) => state.setMoon(383_000));
+    expect(seen(50)[0]).toBe(0);
   });
 
   it('puts the spark on the edge of the Sun that is still free', () => {

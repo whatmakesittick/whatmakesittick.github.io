@@ -25,6 +25,7 @@ const LAST_LIGHT_STOPS = [
   [0.4, 0.35],
   [1, 0],
 ] as const;
+const CORONA_BESIDE_THE_LIGHT = 0.6;
 const HORIZON_Y = 62;
 const NIGHT = { sky: '#626c79', ground: '#2b3037', line: '#9aa3ae' } as const;
 
@@ -35,8 +36,8 @@ function lastLight(covered: number, dark: boolean): number {
 }
 
 function selectSun(state: EclipseStoreState) {
-  const { offset, ratio, covered, dark, eyes } = seenSun(state);
-  return [...offset, ratio, covered, dark, eyes === 'set'] as const;
+  const { kind, offset, ratio, covered, dark, eyes } = seenSun(state);
+  return [...offset, ratio, covered, dark, eyes === 'set', kind === 'total'] as const;
 }
 
 function glow(
@@ -86,20 +87,26 @@ export function mountSunPicture(host: HTMLElement, store: EclipseStore): Dispose
   ]);
   const frame = html('div', { class: 'sun-picture' }, [picture]);
   host.append(frame);
-  const unwatch = watchShallow(store, selectSun, ([right, up, ratio, covered, dark, isDown]) => {
-    sky.setAttribute('fill', isDown ? NIGHT.sky : skyColour(daylight(dark ? 1 : covered)));
-    above.style.display = isDown ? 'none' : '';
-    below.style.display = isDown ? '' : 'none';
-    corona.style.display = dark ? '' : 'none';
-    setAttributes(moon, {
-      cx: MIDDLE + right * SUN_RADIUS,
-      cy: MIDDLE - up * SUN_RADIUS,
-      r: ratio * SUN_RADIUS,
-    });
-    const away = Math.hypot(right, up) || 1;
-    const [x, y] = [MIDDLE - (right / away) * SUN_RADIUS, MIDDLE + (up / away) * SUN_RADIUS];
-    setAttributes(spark, { opacity: lastLight(covered, dark), transform: `translate(${x} ${y})` });
-  });
+  const unwatch = watchShallow(
+    store,
+    selectSun,
+    ([right, up, ratio, covered, dark, isDown, total]) => {
+      const last = lastLight(covered, dark);
+      const glowing = total ? last * CORONA_BESIDE_THE_LIGHT : 0;
+      sky.setAttribute('fill', isDown ? NIGHT.sky : skyColour(daylight(dark ? 1 : covered)));
+      above.style.display = isDown ? 'none' : '';
+      below.style.display = isDown ? '' : 'none';
+      corona.setAttribute('opacity', `${dark ? 1 : glowing}`);
+      setAttributes(moon, {
+        cx: MIDDLE + right * SUN_RADIUS,
+        cy: MIDDLE - up * SUN_RADIUS,
+        r: ratio * SUN_RADIUS,
+      });
+      const away = Math.hypot(right, up) || 1;
+      const [x, y] = [MIDDLE - (right / away) * SUN_RADIUS, MIDDLE + (up / away) * SUN_RADIUS];
+      setAttributes(spark, { opacity: last, transform: `translate(${x} ${y})` });
+    },
+  );
   return () => {
     unwatch();
     frame.remove();

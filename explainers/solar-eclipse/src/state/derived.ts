@@ -1,6 +1,7 @@
 import type {
   AssemblyState,
   DateId,
+  EclipseKind,
   EventId,
   EyesId,
   Inputs,
@@ -36,6 +37,7 @@ import {
 export type MomentSource = Inputs & { readonly phase: number };
 
 export interface SeenSun {
+  readonly kind: EclipseKind;
   readonly offset: Vec2;
   readonly ratio: number;
   readonly covered: number;
@@ -83,6 +85,7 @@ function sunAtTheMarker({ event }: Run, ut: number, km: number): SeenSun {
   const [east, north] = at ? basisAt(axes, siteOf(onEarth(axes, at))).up : [0, 1];
   const dark = where === 'dark';
   return {
+    kind: dark ? 'total' : 'partial',
     offset: inPicture(offset, Math.atan2(east, north)),
     ratio,
     covered,
