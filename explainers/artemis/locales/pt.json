@@ -1,0 +1,311 @@
+{
+  "meta": {
+    "title": "Como a Artemis vai até a Lua e volta",
+    "eyebrow": "Missão Artemis II",
+    "tagline": "Um foguete de cerca de 2.600 toneladas decola, e só umas 9 voltam para casa. Dê a volta na Lua com a Artemis II e descubra onde fica todo o resto.",
+    "description": "Siga a Artemis II em 3D da plataforma até o mar, passando por trás da Lua: por que o foguete solta partes e como a cápsula freia sem motor.",
+    "summary": "Cerca de 2.600 toneladas decolam, e só umas 9 voltam. Dê a volta na Lua com a Artemis II e veja onde fica todo o resto.",
+    "socialAlt": "O foguete Artemis, laranja e branco, na plataforma de lançamento sob a luz dourada do fim da tarde, com o mar ao fundo, ao lado do título “Como a Artemis vai até a Lua e volta”"
+  },
+  "stage": {
+    "label": "Modelo interativo do voo da Artemis II, da plataforma de lançamento, em volta da Lua e até o mar",
+    "gauge": "O voo agora"
+  },
+  "timeline": {
+    "label": "Andamento do voo",
+    "phases": "Ir para uma parte do voo",
+    "speed": "Velocidade de reprodução",
+    "describe": "{{time}}: {{detail}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}} vezes a velocidade normal",
+    "phase": {
+      "fuel": "Contagem",
+      "boost": "Propulsores",
+      "climb": "Subida",
+      "orbit": "Volta na Terra",
+      "moon": "Volta na Lua",
+      "home": "Pouso",
+      "fall": "Queda",
+      "arrival": "Perto da Terra"
+    },
+    "jump": {
+      "fuel": "Ir para o abastecimento dos tanques",
+      "boost": "Ir para a decolagem",
+      "climb": "Ir para o momento em que os propulsores se soltam",
+      "orbit": "Ir para a primeira volta em torno da Terra",
+      "moon": "Ir para o impulso rumo à Lua",
+      "home": "Ir para o pouso",
+      "fall": "Ir para o momento em que o foguete pesado cai de volta",
+      "arrival": "Ir para a volta à Terra"
+    },
+    "detail": {
+      "fuel": "os tanques são abastecidos e depois os motores ligam",
+      "boost": "os propulsores e os quatro motores empurram o foguete juntos",
+      "climb": "os quatro motores continuam empurrando sozinhos",
+      "orbit": "a Orion dá uma volta em torno da Terra",
+      "moon": "a Orion contorna a Lua e volta, no embalo",
+      "home": "a cápsula freia no ar e pousa no mar",
+      "fall": "o foguete está lento demais e cai de volta",
+      "arrival": "a Orion volta para perto da Terra, mas não pelo caminho certo"
+    }
+  },
+  "controls": {
+    "label": "Controles do modelo",
+    "look": "Aparência",
+    "lookOptions": {
+      "outside": "Por fora",
+      "cut": "Em corte"
+    },
+    "sealOptions": {
+      "one": "Uma vedação",
+      "two": "Duas vedações"
+    },
+    "engineOptions": {
+      "e2047": "2047",
+      "e2059": "2059",
+      "e2062": "2062",
+      "e2061": "2061"
+    },
+    "stagingOptions": {
+      "drop": "Soltar o que sobra",
+      "keep": "Ficar com tudo"
+    },
+    "framingOptions": {
+      "beside": "Ao lado da Orion",
+      "path": "O caminho todo"
+    },
+    "groups": {
+      "seal": "Vedações da conexão",
+      "engine": "Escolha um motor",
+      "staging": "O que fazer com as partes vazias",
+      "framing": "De onde olhar"
+    },
+    "views": {
+      "path": {
+        "name": "Trajetória",
+        "short": "Trajetória",
+        "hint": "Mostrar a trajetória (P)"
+      },
+      "gone": {
+        "name": "O que já se foi",
+        "short": "O que já se foi",
+        "hint": "Mostrar as partes que já se foram (G)"
+      },
+      "labels": {
+        "name": "Rótulos",
+        "short": "Rótulos",
+        "hint": "Mostrar os nomes das partes (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Tempo",
+    "height": "Altura acima da Terra",
+    "speed": "Velocidade",
+    "mass": "Massa que resta"
+  },
+  "units": {
+    "tonnes": "{{value}} t",
+    "aboutTonnes": "cerca de {{value}} t",
+    "tank": "{{value}} t, {{percent}}% cheio",
+    "kilometres": "{{value}} km",
+    "kmh": "{{value}} km/h",
+    "aboutKmh": "cerca de {{value}} km/h",
+    "aboutPercent": "cerca de {{value}}%",
+    "aboutKilonewtons": "cerca de {{value}} kN",
+    "seconds": "{{value}} s",
+    "duration": "{{hours}} h {{minutes}} min",
+    "minutesShort": "{{value}} min",
+    "toSplash": "{{minutes}} min {{seconds}} s",
+    "inWater": "na água",
+    "clock": {
+      "toHours": "{{hours}} h {{minutes}} min para a decolagem",
+      "toMinutes": "{{minutes}} min para a decolagem",
+      "toSeconds": "{{seconds}} s para a decolagem",
+      "seconds": "{{seconds}} s",
+      "minutes": "{{minutes}} min {{seconds}} s",
+      "hours": "{{hours}} h {{minutes}} min",
+      "days": "{{days}} d {{hours}} h"
+    },
+    "engineFlights": {
+      "e2047": "15 voos em ônibus espaciais",
+      "e2059": "5 voos em ônibus espaciais",
+      "e2062": "nenhum, ele era novo",
+      "e2061": "2 voos em ônibus espaciais",
+      "none": "escolha um motor"
+    },
+    "engineStory": {
+      "e2047": "voou até na última viagem de um ônibus espacial",
+      "e2059": "até este voo, sempre tinha voltado do espaço",
+      "e2062": "foi montado com peças da época dos ônibus espaciais",
+      "e2061": "substituiu outro motor, que tinha um vazamento",
+      "none": "escolha um motor"
+    },
+    "outcome": {
+      "miss": "passa direto, a cerca de {{value}} km da Terra",
+      "home": "volta para casa",
+      "steep": "entra no ar inclinada demais, a cerca de {{value}}°"
+    },
+    "push": {
+      "same": "igual ao do voo real",
+      "slower": "{{value}} km/h a menos",
+      "faster": "{{value}} km/h a mais"
+    },
+    "brake": {
+      "none": "quase nada ainda",
+      "air": "o ar",
+      "drogues": "dois paraquedas pequenos",
+      "mains": "três paraquedas principais",
+      "water": "o mar"
+    }
+  },
+  "chapters": {
+    "cold": {
+      "fill": "Tempo desde o início do abastecimento",
+      "empty": "Vazios",
+      "full": "Cheios",
+      "hydrogen": "Hidrogênio",
+      "oxygen": "Oxigênio",
+      "rocket": "Foguete inteiro",
+      "scale": "Aqui o relógio não anda sempre no mesmo ritmo. Oito minutos de subida e nove dias de voo precisam caber na mesma barra, por isso algumas partes passam bem mais depressa que outras. A NASA informou quando o abastecimento de cada tanque começou e terminou, e os níveis entre esses momentos foram desenhados por nós. Na realidade, você não veria nem o hidrogênio que vaza nem o hélio que o leva embora, e mal veria a chama dos quatro motores, então deixamos tudo isso levemente visível. Também clareamos um pouco as sombras, porque no espaço elas seriam quase pretas."
+    },
+    "boosters": {
+      "burn": "Segundos desde a decolagem",
+      "lit": "Recém-acesos",
+      "empty": "Esgotados",
+      "thrust": "Empuxo dos dois propulsores",
+      "share": "Parte do empuxo total",
+      "left": "Propelente que resta",
+      "scale": "A NASA não publicou os dados exatos da subida da Artemis II. Por isso, a altura e a velocidade seguem o plano deste voo, e a massa segue a de um foguete do mesmo modelo no voo de 2022. Entre os valores conhecidos do empuxo, a linha foi traçada por nós. Não encontramos nenhum número para a largura do vão, então o que você vê é uma estimativa nossa."
+    },
+    "core": {
+      "drink": "Consumo dos quatro motores",
+      "drinkValue": "cerca de 5.700 litros por segundo",
+      "burn": "Quanto tempo funcionam",
+      "burnValue": "cerca de 8 minutos",
+      "flights": "Voos antes deste",
+      "story": "A história dele",
+      "scale": "Para a comparação, contamos 150 litros por banheira. A altura e a velocidade seguem o plano da NASA para a Artemis II, porque os números exatos do voo não foram publicados. À luz do dia, a chama desses motores é ainda mais difícil de ver do que aqui, então a deixamos um pouco mais brilhante."
+    },
+    "keep": {
+      "chart": "Gráfico da velocidade ao longo do tempo. No voo real, o foguete chega a cerca de 28.400 km/h depois de uns 8 minutos. Se ficar com tudo, chega só a cerca de 19.400 km/h e não alcança os 26.600 km/h de que precisa para não cair.",
+      "need": "para não cair",
+      "lineDrop": "voo real",
+      "lineKeep": "fica com tudo",
+      "mass": "Massa quando os motores param",
+      "speed": "Velocidade quando os motores param",
+      "needed": "Velocidade para não cair",
+      "neededValue": "cerca de 26.600 km/h",
+      "scale": "Um foguete que fica com tudo nunca voou, então nós mesmos calculamos o voo dele, com o mesmo propelente e os mesmos tempos de funcionamento. O modelo para a cerca de 60 km de altura, com o foguete ainda caindo. A linha do voo real segue o plano da NASA. A velocidade necessária para não cair também é um cálculo nosso. Aqui, todas as velocidades são medidas em relação ao solo."
+    },
+    "moon": {
+      "pass": "Menor distância até a superfície da Lua",
+      "closer": "Mais perto",
+      "wider": "Mais longe",
+      "outcome": "O que acontece",
+      "push": "O grande impulso, comparado ao real",
+      "back": "De volta à Terra depois de",
+      "scale": "Nós mesmos calculamos esta trajetória a partir da gravidade da Terra e da Lua, e a deixamos plana, como numa folha de papel. Em quase todos os dias, ela bate com o voo real com uma diferença de até 1%. O controle só muda a força do grande impulso, e deixamos de fora as correções que uma tripulação de verdade faria. Aqui a velocidade é medida em relação ao centro da Terra, e não ao solo. Os dias passam em segundos. Quando você aperta “O caminho todo”, a Terra, a Lua e a distância entre elas aparecem em escala."
+    },
+    "home": {
+      "descent": "Tempo até o pouso no mar",
+      "top": "Encontra o ar",
+      "sea": "No mar",
+      "height": "Altura",
+      "speed": "Velocidade",
+      "brake": "O que freia a cápsula",
+      "scale": "Para a descida, a NASA só informou a altura e a velocidade em alguns momentos, e o resto foi completado por nós. As partes que se soltam se afastam aqui mais devagar do que na realidade, para dar tempo de você ver. E o foguete tracejado atrás da cápsula só está ali para comparação."
+    }
+  },
+  "parts": {
+    "orion": "Orion",
+    "cabin": "cápsula",
+    "moon": "a Lua",
+    "earth": "a Terra",
+    "goneBoosters": "propulsores, menos 190 t",
+    "goneCore": "estágio central, menos 123 t",
+    "goneUpper": "estágio superior, menos 10,5 t",
+    "goneModule": "módulo de serviço, menos 12 t",
+    "goneTower": "torre e painéis, menos 8 t",
+    "hydrogenTank": "hidrogênio, −253 °C",
+    "oxygenTank": "oxigênio, −183 °C",
+    "propellant": "propelente sólido",
+    "hollow": "vão",
+    "star": "vão em forma de estrela",
+    "igniter": "ignitor",
+    "nozzle": "bocal móvel",
+    "oxygenPipe": "tubo de oxigênio",
+    "engines": "quatro motores",
+    "hydrogenPipe": "tubo de hidrogênio",
+    "engine2047": "motor 2047",
+    "engine2059": "motor 2059",
+    "engine2062": "motor 2062",
+    "engine2061": "motor 2061",
+    "boosters": "propulsores",
+    "coreStage": "estágio central",
+    "upperStage": "estágio superior",
+    "escapeTower": "torre de escape",
+    "launchTower": "torre de lançamento",
+    "module": "módulo de serviço",
+    "wings": "painéis solares",
+    "heatShield": "escudo térmico",
+    "drogues": "paraquedas pequenos",
+    "mains": "paraquedas principais",
+    "firstDay": "primeira volta em torno da Terra",
+    "flownPath": "trajetória do voo",
+    "seals": "vedações",
+    "rocketPlate": "lado do foguete",
+    "groundPlate": "lado do solo"
+  },
+  "sections": {
+    "cold": {
+      "title": "Tão frio que o tanque encolhe",
+      "p1": "É fim de tarde na Flórida, no dia 1º de abril de 2026. Quase no topo deste foguete, quatro pessoas estão prestes a partir para a Lua. Elas vão passar por trás dela e voltar, num voo chamado <strong>Artemis II</strong>. O foguete tem 98 metros de altura e pesa cerca de 2.600 toneladas, mas nove dias depois só umas 9 vão voltar para casa, ou seja, uma em cada 280. Para onde vai o resto? Acompanhe o voo e veja, aqui ele dura mais ou menos um minuto e meio.",
+      "p2": "A maior parte é queimada no caminho. Cerca de 88% das 2.600 toneladas são <strong>propelente</strong>, isto é, combustível e o oxigênio de que ele precisa para queimar, porque no espaço não há ar. Nos dois propulsores brancos, ele é sólido. Já a parte laranja do meio funciona com dois líquidos: 2 milhões de litros de hidrogênio a −253 °C e 740 mil litros de oxigênio a −183 °C. Eles são frios demais para ficar muito tempo guardados num foguete, por isso só são colocados a bordo no último dia. Arraste o controle de volta até a manhã e encha os tanques você mesmo.",
+      "p3": "O hidrogênio é tão leve que ocupa quase o triplo do espaço do oxigênio, mas pesa só cerca de um sexto. Como os dois líquidos evaporam o tempo todo, os tanques são completados até os últimos minutos antes da decolagem. Uma camada de espuma os protege do ar quente. No começo ela era amarelo-clara, e foi o sol que a deixou laranja. Mesmo assim, o metal esfria tanto que encolhe: um tanque de hidrogênio cheio fica uns 15 cm mais curto do que um vazio, mais ou menos o comprimento de uma caneta.",
+      "p4": "O frio também dá trabalho ao pé do foguete, onde um tubo leva o hidrogênio a bordo. Como esse tubo precisa se soltar na decolagem, os dois lados da conexão ficam só pressionados um contra o outro, com um anel macio no meio, a <strong>vedação</strong>. No frio, a vedação muda de forma, e o hidrogênio escapa pela menor fresta, porque suas moléculas estão entre as menores que existem. Vazamentos assim impediram um lançamento do primeiro foguete Artemis em 2022 e atrasaram este voo em um mês. Aperte os botões para ver a conexão por dentro.",
+      "p5": "“Uma vedação” mostra a conexão deste voo, em que um pouco de hidrogênio passa pelo anel. “Duas vedações” mostra a nova, com um segundo anel para deter o que o primeiro deixa passar. A NASA a construiu para o próximo voo, a Artemis III, e no fim de 2026 levou o novo foguete para a plataforma de lançamento para testá-la, porque só o frio de verdade mostra se uma vedação aguenta. Agora os tanques estão cheios. Mas a maior parte da força da decolagem não vem desses líquidos."
+    },
+    "boosters": {
+      "title": "Dois propulsores que ninguém desliga",
+      "p1": "Na decolagem, o foguete empurra com a força de uns 36 jumbos em potência máxima. Cerca de 80% dela vem dos dois <strong>propulsores</strong> brancos, os foguetes altos e finos que ficam dos lados. Eles também sustentam o resto: na plataforma de lançamento, o foguete inteiro se apoia neles. Aqui eles estão em corte, para você ver o que há dentro.",
+      "p2": "Líquido você não vai encontrar. O propelente é sólido e lembra um pouco uma borracha de apagar, porque é borracha que o mantém unido. O combustível é pó de alumínio, e o oxigênio vem de uma espécie de sal. Pelo meio, de cima a baixo, passa um vão. O ignitor, lá no alto, acende a parede inteira do vão de uma vez, e a partir daí o fogo avança para fora. Arraste o controle e veja o vão crescer.",
+      "p3": "Percebeu o que acontece com o empuxo, a força que empurra o foguete? No começo ele fica quase igual, depois cai e mais tarde sobe outra vez, antes de o fogo ir se apagando. Está tudo planejado. O empuxo depende de quanta superfície está queimando, e quem decide isso é a forma do vão. É por isso que, na parte de cima, ele é uma estrela de 12 pontas, e é por isso que o empuxo fica mais fraco depois de uns 70 segundos, bem na hora em que o ar mais aperta o foguete.",
+      "p4": "Cada propulsor queima cerca de 5 toneladas por segundo durante uns dois minutos, e ninguém consegue parar isso. O fogo traz o próprio oxigênio, então não há como abafá-lo. Já os quatro motores do meio podem ser desligados. Por isso eles ligam primeiro, cerca de 6 segundos antes da decolagem: se algo estiver errado, ainda dá tempo de desligar. Os propulsores só acendem quando os quatro estão em potência máxima, e aí não tem mais volta.",
+      "p5": "Depois de 2 minutos e 9 segundos, os propulsores se esgotam. O foguete já está a cerca de 48 km de altura e voa a cerca de 5.100 km/h. Pequenos motores empurram para longe as duas carcaças vazias, que caem no Atlântico. Ninguém vai buscá-las. Com paraquedas e todo o equipamento para usá-los, o foguete pesaria cerca de 9 toneladas a mais e levaria menos carga para a Lua. Agora a parte laranja do meio tem que continuar empurrando sozinha."
+    },
+    "core": {
+      "title": "Motores de ônibus espacial rumo à Lua",
+      "p1": "A parte laranja do foguete se chama <strong>estágio central</strong>. Um estágio é uma parte do foguete com tanques e motores próprios. Este tem quatro motores embaixo e, acima deles, dois tanques enormes, o de oxigênio no alto e o de hidrogênio logo abaixo. Aqui os tanques estão em corte, e você pode vê-los se esvaziando.",
+      "p2": "Para chegar aos motores, o oxigênio precisa contornar o tanque de hidrogênio, por isso seus dois tubos descem pelo lado de fora do foguete. E passa muita coisa por eles. Juntos, os quatro motores engolem cerca de 5.700 litros de oxigênio e hidrogênio por segundo, o bastante para encher umas 38 banheiras. É por isso que até tanques tão grandes estão quase vazios depois de uns 8 minutos.",
+      "p3": "De motores assim, você esperaria uma chama enorme e brilhante. Mas olhe com atenção: ela é pálida e difícil de ver. Quando o hidrogênio queima, vira vapor de água, sem fuligem nem fumaça. O fogo forte da decolagem vinha dos propulsores.",
+      "p4": "Esse tipo de motor é mais antigo que o foguete. Ele foi criado para o ônibus espacial americano, que ia ao espaço, pousava numa pista como um avião e trazia os motores de volta. Três dos quatro motores deste foguete já tinham feito essa viagem. Aperte um número e descubra quantas vezes cada um voou.",
+      "p5": "Desta vez ninguém vai trazê-los de volta. Depois de uns 8 minutos os motores param, a cerca de 156 km de altura e a cerca de 28.400 km/h. Alguns segundos depois, o estágio inteiro se solta, com cerca de 123 toneladas, motores incluídos. A maior parte queima no ar, e o resto cai no Pacífico. Antigamente, motores como esses voltavam do espaço várias e várias vezes. Então por que jogá-los fora agora?"
+    },
+    "keep": {
+      "title": "Por que o foguete solta o que sobra",
+      "p1": "Um tanque vazio não serve para mais nada, mas os motores ainda têm que empurrá-lo. Por isso o foguete se livra de tudo de que não precisa mais. Primeiro vão os propulsores, depois a torre no topo e, no fim, até o estágio laranja com seus motores. E se ele ficasse com tudo?",
+      "p2": "Aperte “Ficar com tudo” e experimente. O propelente e os motores são os mesmos, mas agora quase 200 toneladas de partes vazias vão junto. O gráfico mostra como o foguete ganha velocidade nos dois casos, e a linha tracejada é a velocidade de que ele precisa para não cair. Depois aperte “Soltar o que sobra” e compare.",
+      "p3": "No começo, as duas linhas andam bem próximas. Mas, quando os motores param, o foguete leve está a cerca de 28.400 km/h e o pesado, a só cerca de 19.400 km/h. É cerca de um terço a menos, e não basta. O foguete pesado começa a descer e acabaria caindo no oceano. Nem os motores menores, que ficam mais acima, conseguiriam salvá-lo.",
+      "p4": "Mas por que ele precisa ser tão rápido, se já está tão alto? Porque tudo o que está no alto cai de volta. Por isso o foguete não sobe simplesmente em linha reta, ele voa principalmente na horizontal. Mais ou menos entre o minuto 4 e o minuto 7, ele sobe só uns 33 km, mas fica quase três vezes mais rápido. A cerca de 26.600 km/h ele continua caindo, só que a Terra é redonda, e a superfície se curva embaixo dele com a mesma rapidez. Assim ele cai em volta da Terra e nunca chega ao chão. Isso se chama <strong>órbita</strong>.",
+      "p5": "Então cada parte vai embora assim que termina seu trabalho: os propulsores depois de uns 2 minutos, a torre depois de uns 3 e o estágio laranja depois de uns 8. A torre existe para puxar a tripulação para longe se algo der errado no começo do voo. Para ver tudo o que já não está lá, use “O que já se foi”, o botão com o foguete tracejado, que você pode ligar e desligar. Das 2.600 toneladas, restam cerca de 61. Mas a Lua ainda está a uns 400 mil km. Será que isso basta para chegar lá?"
+    },
+    "moon": {
+      "title": "Como a Lua manda a Orion de volta",
+      "p1": "Basta, mas a <strong>Orion</strong>, a nave com a tripulação, não vai direto para a Lua. Primeiro ela dá uma volta bem comprida em torno da Terra, que a leva a uns 70 mil km de distância. Quem deu o impulso para isso foi o estágio superior, a última parte do foguete, que ficou para trás menos de três horas e meia depois da decolagem. A volta leva quase um dia inteiro. A tripulação aproveita para testar o fornecimento de ar, os comandos e o rádio enquanto a Terra ainda está a poucas horas de viagem.",
+      "p2": "No fim da volta, a Orion passa outra vez em disparada pela Terra e agora liga o próprio motor por 5 minutos e 50 segundos. Isso gasta cerca de 3 toneladas de propelente e a deixa cerca de 1.400 km/h mais rápida. Não é preciso mais, porque o foguete já fez a maior parte do trabalho. Daí em diante a Orion segue no embalo por uns oito dias, até a Lua e de volta. No caminho todo há só quatro correções minúsculas, que juntas mudam a velocidade em apenas uns 23 km/h.",
+      "p3": "E como ela dá meia-volta sem outro grande impulso? Quem faz isso é a Lua. A trajetória é calculada para que a gravidade da Lua a curve e mande a Orion de volta para a Terra. Mesmo que o motor principal tivesse falhado depois do grande impulso, a tripulação teria voltado para casa, só com pequenas correções. O voo real passou a 6.545 km da superfície da Lua. Arraste o controle para testar outra distância, aperte “Reproduzir” e siga a Orion até o fim.",
+      "p4": "De todas as distâncias do controle, só a real leva para casa. Se a Orion passa mais perto, a Lua curva demais a trajetória, e a nave passa direto pela Terra. Se passa mais longe, a Lua curva de menos, e a nave entra no ar inclinada demais. E basta muito pouco para dar errado: no grande impulso, cerca de 1 km/h a mais ou a menos já é demais. É para isso que servem as pequenas correções do caminho.",
+      "p5": "Volte o controle para 6.545 km e aperte “Ao lado da Orion”. Você está vendo o lado oculto da Lua, que nunca se vê da Terra. Logo a pequena Terra some atrás da borda da Lua, e por cerca de 40 minutos não há contato por rádio. No meio desse silêncio, Reid Wiseman, Victor Glover, Christina Koch e Jeremy Hansen estão a 406.771 km da Terra, mais longe do que qualquer pessoa antes deles. É aqui que a Orion fica mais lenta, a cerca de 1.500 km/h. Mas agora ela cai em direção à Terra por quatro dias, cada vez mais rápido. Como é que se freia uma coisa dessas?"
+    },
+    "home": {
+      "title": "Como a cápsula freia sem motor",
+      "p1": "Cerca de 34 minutos antes de chegar ao mar, a Orion solta a parte de trás, o <strong>módulo de serviço</strong>. O trabalho dele acabou, e ele queima no ar junto com o motor principal e os painéis solares. Sobra a cápsula, com as quatro pessoas dentro. Ela tem 5 metros de largura e não tem mais um motor grande para frear.",
+      "p2": "Mas tem o ar. A cápsula vira o lado plano para a frente e encontra o ar a 122 km de altura, a cerca de 38.400 km/h, umas 40 vezes mais rápido que um avião de passageiros. Para pará-la com um motor, seria preciso uma quantidade enorme de propelente, e tudo isso também teria que ter dado a volta na Lua. O ar já está lá. Arraste o controle pelos últimos 14 minutos e fique de olho na velocidade.",
+      "p3": "A cápsula é tão rápida que o ar à frente dela não consegue sair do caminho. Ele é comprimido e fica tão quente que brilha, a mais de 2.200 °C. No lado plano fica o <strong>escudo térmico</strong>, feito para se gastar: ele vai se carbonizando e se desgastando aos poucos, e assim leva o calor embora. Atrás dele, a cabine continua a cerca de 24 °C. Só que, por uns 6 minutos, nenhum sinal de rádio atravessa esse ar incandescente.",
+      "p4": "Mas o escudo também pode perder mais do que o previsto. Quando a primeira cápsula Artemis voltou, em 2022, sem tripulação, faltavam pedaços carbonizados em 103 pontos. Dentro do material quente tinha se formado gás, que não conseguiu sair e abriu rachaduras. Mesmo assim, a cabine continuou segura. Depois, a Artemis II voou com o mesmo tipo de escudo, mas fez um caminho mais curto pelo ar, e desta vez foram só 9 pontos assim.",
+      "p5": "A cerca de 7 km do mar, abrem-se dois paraquedas pequenos e, um minuto depois, os três principais, cada um com 35 metros de largura. No fim, a cápsula desce a apenas uns 30 km/h, a velocidade de alguém com pressa numa bicicleta. E então ela pousa no Pacífico, 9 dias, 1 hora e 32 minutos depois da decolagem.",
+      "p6": "Quando a cápsula estiver boiando na água, aperte “O que já se foi”, o botão com o foguete tracejado. Atrás da cápsula aparece tudo o que decolou da Flórida, com 98 metros de altura. Das 2.600 toneladas, só umas 9 voltaram para casa, mais ou menos o peso de seis carros. O resto queimou ou ficou pelo caminho, e o próximo voo precisa de um foguete inteiramente novo. Então, da próxima vez que você vir um foguete como este subir na luz do fim da tarde, procure a pequena cápsula perto do topo. É a única parte que volta."
+    }
+  }
+}
