@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { MONTH_IDS } from '../ids';
 import { EVENTS, OPENING, circumstancesOf, secondsAt } from '../model';
 import {
+  deepestLook,
   discsDay,
   livePhase,
   liveRun,
@@ -10,7 +11,6 @@ import {
   monthOf,
   seenSun,
   shareCovered,
-  sizeOfTheMoon,
   tarifaUt,
   trackDayOf,
 } from './derived';
@@ -83,13 +83,22 @@ describe('the speed of the dark spot', () => {
 });
 
 describe('the days of the chapters', () => {
+  const luxor = { event: 'aug2', place: 'luxor' } as const;
+
   it('compare the two eclipses of the year from the middle of the track', () => {
-    expect(discsDay(OPENING)).toEqual({ event: 'aug2', place: 'luxor' });
+    expect(discsDay(OPENING)).toEqual(luxor);
     expect(discsDay({ ...OPENING, sight: 'sun' })).toEqual({ event: 'aug2', place: 'tarifa' });
     expect(discsDay({ ...OPENING, sight: 'sun', place: 'paris' }).place).toBe('luxor');
     expect(discsDay({ ...OPENING, event: 'feb6' })).toEqual({ event: 'feb6', place: 'atlantic' });
-    expect(sizeOfTheMoon({ event: 'aug2', place: 'luxor' }, null)).toBeGreaterThan(1.07);
-    expect(sizeOfTheMoon({ event: 'feb6', place: 'atlantic' }, null)).toBeLessThan(0.94);
+    expect(deepestLook(luxor, null).ratio).toBeGreaterThan(1.07);
+    expect(deepestLook({ event: 'feb6', place: 'atlantic' }, null).ratio).toBeLessThan(0.94);
+  });
+
+  it('lose the dark first and find the ring last, as the Moon moves away', () => {
+    const kinds = [381_000, 382_000, 385_000, 388_000, 389_000].map(
+      (moonKm) => deepestLook(luxor, moonKm).kind,
+    );
+    expect(kinds).toEqual(['total', 'partial', 'partial', 'partial', 'ring']);
   });
 
   it('give every event a month and a track', () => {

@@ -4,6 +4,7 @@ import type {
   EventId,
   EyesId,
   Inputs,
+  LocalLook,
   MonthId,
   PhaseId,
   PlaceId,
@@ -130,8 +131,8 @@ export function discsDay({ sight, event, place }: Inputs): SeenDay {
   return { event: day, place: inTheMiddle ? place : DATE_PLACES[day] };
 }
 
-export function sizeOfTheMoon({ event, place }: SeenDay, moonKm: number | null): number {
-  return lookAt(event, place, circumstancesOf(event, place).max, moonKm).ratio;
+export function deepestLook({ event, place }: SeenDay, moonKm: number | null): LocalLook {
+  return lookAt(event, place, circumstancesOf(event, place, moonKm).max, moonKm);
 }
 
 export function monthOf(event: EventId): MonthId {

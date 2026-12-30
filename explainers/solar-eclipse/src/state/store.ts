@@ -148,7 +148,18 @@ export function createEclipseStore(
           ),
         setDistance: (distance) => set(changed(get(), { sight: 'space', distance, ...LOOSE })),
         setMoon: (kilometres) =>
-          set(still(get(), { sight: 'sun', moonKm: inRange(kilometres, MOON_RANGE) }, MIDDLE_UNIT)),
+          set(
+            still(
+              get(),
+              {
+                sight: 'sun',
+                event: 'aug2',
+                place: DATE_PLACES.aug2,
+                moonKm: inRange(kilometres, MOON_RANGE),
+              },
+              MIDDLE_UNIT,
+            ),
+          ),
         setDate: (event) =>
           set(
             still(

@@ -21,7 +21,7 @@ import {
   probeAt,
 } from '../model';
 import type { BestView, TrackFacts } from '../model';
-import { discsDay, monthOf, sizeOfTheMoon, tarifaUt, trackDayOf } from '../state';
+import { deepestLook, discsDay, monthOf, tarifaUt, trackDayOf } from '../state';
 import type { EclipseStore, EclipseStoreState } from '../state';
 import {
   aboutSpeedText,
@@ -97,7 +97,8 @@ function mountDiscs(root: Document, store: EclipseStore): Disposer {
       const day = discsDay(state);
       return [
         state.moonKm ?? rounded(EVENTS[day.event].moonKm, MOON_RANGE.step),
-        sizeOfTheMoon(day, state.moonKm),
+        deepestLook(day, state.moonKm).ratio,
+        deepestLook(day, state.moonKm).kind,
       ] as const;
     },
     value: ([kilometres]) => kilometres,
@@ -105,7 +106,7 @@ function mountDiscs(root: Document, store: EclipseStore): Disposer {
     set: (state, kilometres) => state.setMoon(kilometres),
     readouts: {
       moonSize: ([, ratio]) => sizeText(ratio),
-      moonOutcome: ([, ratio]) => outcomeText(ratio),
+      moonOutcome: ([, , kind]) => outcomeText(kind),
     },
   });
 }

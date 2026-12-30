@@ -1,5 +1,6 @@
 import { formatFixed, formatNumber } from '@core/format';
 import { t } from '@core/i18n';
+import type { EclipseKind } from '../ids';
 import type { BestView } from '../model';
 
 const PERCENT = 100;
@@ -99,9 +100,8 @@ export function sizeText(ratio: number): string {
   return t(ratio > 1 ? 'units.size.wider' : 'units.size.narrower', { percent: text });
 }
 
-export function outcomeText(ratio: number): string {
-  if (Math.abs(ratio - 1) < SAME_SIZE) return t('units.outcome.fit');
-  return t(ratio > 1 ? 'units.outcome.total' : 'units.outcome.ring');
+export function outcomeText(kind: EclipseKind): string {
+  return t(`units.outcome.${kind === 'total' || kind === 'ring' ? kind : 'sliver'}`);
 }
 
 export function missText(kilometres: number): string {

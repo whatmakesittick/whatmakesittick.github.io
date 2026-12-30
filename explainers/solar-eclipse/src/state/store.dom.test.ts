@@ -97,6 +97,12 @@ describe('the store', () => {
       event: 'feb6',
       place: 'tarifa',
     });
+    act((state) => state.setDate('feb6'));
+    expect(act((state) => state.setMoon(400_000))).toMatchObject({
+      event: 'aug2',
+      place: 'luxor',
+      moonKm: 400_000,
+    });
   });
 
   it('goes through the months in space', () => {

@@ -159,6 +159,9 @@ describe('the widgets of the chapters', () => {
     expect(slider('probe').value).toBe('0');
 
     slide('moon', 400_000);
+    slide('moon', 385_000);
+    expect(shown('moonSize')).toBe(t('units.size.same'));
+    expect(shown('moonOutcome')).toBe(t('units.outcome.sliver'));
     expect(store.getState()).toMatchObject({ sight: 'sun', moonKm: 400_000 });
     expect(shown('moonOutcome')).toBe(t('units.outcome.ring'));
     click('date', 'feb6');

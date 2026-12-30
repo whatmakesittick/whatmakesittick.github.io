@@ -65,8 +65,8 @@ describe('the texts of the numbers', () => {
     expect(sizeText(1.004)).toBe(t('units.size.wider', { percent: '0.4' }));
     expect(sizeText(1.0024)).toBe(t('units.size.same'));
     expect(sizeText(0.93)).toBe(t('units.size.narrower', { percent: '7' }));
-    expect([1.01, 0.999, 0.99].map(outcomeText)).toEqual(
-      ['total', 'fit', 'ring'].map((id) => t(`units.outcome.${id}`)),
+    expect((['total', 'partial', 'ring'] as const).map(outcomeText)).toEqual(
+      ['total', 'sliver', 'ring'].map((id) => t(`units.outcome.${id}`)),
     );
   });
 
