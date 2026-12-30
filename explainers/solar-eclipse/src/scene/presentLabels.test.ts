@@ -99,6 +99,7 @@ describe('the names in a picture', () => {
     expect(names(TELESCOPE, 39.5, { light: 'diamond' })).toContain('diamond');
     expect(names(TELESCOPE, 39.5, { light: 'diamond' })).not.toContain('pinkRim');
     expect(names(TELESCOPE, 50)).toEqual(['corona', 'streamer', 'prominence', 'pinkRim']);
+    expect(names({ ...TELESCOPE, exposure: 1 }, 50)).not.toContain('streamer');
   });
 });
 

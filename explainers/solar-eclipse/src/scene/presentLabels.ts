@@ -25,6 +25,7 @@ const PINS: Readonly<Record<CityId, PartId>> = {
 const APART = 0.12;
 const PLAIN_TO_SEE = 0.5;
 const CRESCENTS_GONE = 0.997;
+const STREAMERS_FROM = 3;
 const MOST_LABELS = 6;
 
 type Parts = readonly PartId[];
@@ -116,7 +117,8 @@ function sunLabels({ state, small, light }: ShownPicture): Parts {
   const diamond = light === 'diamond' ? atTheRim : [];
   if (small) return [...diamond, 'corona', 'prominence'];
   const besideTheGlare: Parts = light ? diamond : ['pinkRim'];
-  return ['corona', 'streamer', 'prominence', ...besideTheGlare];
+  const faint: Parts = sun && sun.exposure < STREAMERS_FROM ? [] : ['streamer'];
+  return ['corona', ...faint, 'prominence', ...besideTheGlare];
 }
 
 export function labelsOf(shown: ShownPicture): Parts {
