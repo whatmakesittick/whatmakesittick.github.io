@@ -32,6 +32,7 @@ uniform vec3 uShade;
 uniform vec3 uRim;
 uniform vec3 uSun;
 uniform float uFade;
+uniform float uStars;
 float fadeAt(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
 vec3 aroundAt(vec3 way, float blur) {
   float rise = dot(way, uUp);
@@ -63,6 +64,11 @@ const AMBIENT = /* glsl */ `
   float towards = smoothstep(-.35, .75, dot(outward, rimWay));
   iblIrradiance += uRim * PI * (turned * turned * turned * 1.6 + .1) * towards;
 }
+`;
+
+const LEAVING = /* glsl */ `
+outgoingLight *= mix(1., smoothstep(0., .5, uFade), uStars);
+#include <opaque_fragment>
 `;
 
 export interface SkinLook {
@@ -104,7 +110,8 @@ export function skinPatch(look: SkinLook, uniforms: Uniforms): ShaderPatch {
         '#include <emissivemap_fragment>',
         `#include <emissivemap_fragment>\n${look.glow ?? ''}`,
       )
-      .replace('#include <lights_fragment_maps>', AMBIENT);
+      .replace('#include <lights_fragment_maps>', AMBIENT)
+      .replace('#include <opaque_fragment>', LEAVING);
   };
 }
 
