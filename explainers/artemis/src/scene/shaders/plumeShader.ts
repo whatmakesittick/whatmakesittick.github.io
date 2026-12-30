@@ -93,8 +93,9 @@ void main() {
       float thin = 1. / (1. + open_ * 1.1 + open_ * open_ * .5);
       vec3 flame = mix(EDGE, MIDDLE, smoothstep(.15, .65, hot * (.4 + cool)));
       flame = mix(flame, HOT * 1.25, smoothstep(.3, .95, hot * (.35 + cool * 1.15)));
-      float burn = body * (cool * 1.5 + .22 * exp(-s / 70.)) * (.55 + 1.3 * hot) * uBoosters * thin;
-      float soot = body * smoothstep(12., 60., s) * uSmoky * .16 * uBoosters;
+      float ends = smoothstep(1., .62, share);
+      float burn = ends * body * (cool * 1.5 + .22 * exp(-s / 70.)) * (.55 + 1.3 * hot) * uBoosters * thin;
+      float soot = ends * body * smoothstep(12., 60., s) * uSmoky * .16 * uBoosters;
       float lit = .45 + .55 * clamp(.5 + turbulence - .6 * dot(near / wide, uSun.xz), 0., 1.);
       vec3 smoke = vec3(.86, .82, .78) * (uSunTone * .3183 * lit * 1.1 + aroundAt(uUp, 1.) * vec3(.5, .42, .36)) + EDGE * exp(-s / 30.) * 1.6;
       float dense = burn * .34 + soot;
