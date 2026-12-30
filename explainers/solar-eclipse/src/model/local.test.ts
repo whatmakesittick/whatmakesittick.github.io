@@ -56,6 +56,14 @@ describe('circumstancesOf', () => {
 describe('lookAt', () => {
   const at = (ut: number) => lookAt('aug2', 'tarifa', ut);
 
+  it('keeps a spark of light until the last bead is gone, and none in the dark', () => {
+    const { from, to } = tarifa.dark ?? { from: 0, to: 0 };
+    expect([from + 0.01, tarifa.max, to - 0.01].map((ut) => at(ut).left)).toEqual([0, 0, 0]);
+    expect([from - 0.5, to + 0.5, tarifa.c3 ?? 0].every((ut) => at(ut).left > 0)).toBe(true);
+    expect(at(to + 0.5).covered).toBeLessThan(1);
+    expect(at(to + 0.5).dark).toBe(false);
+  });
+
   it('puts the Sun where it stands over Tarifa', () => {
     const { altitudeDeg, azimuthDeg } = at(tarifa.max);
     expect(Math.abs(altitudeDeg - 38.2)).toBeLessThan(0.3);
@@ -72,15 +80,17 @@ describe('lookAt', () => {
     expect(Math.abs(toDegrees(angleOf([-backRight, -backUp])) - 5)).toBeLessThan(1);
   });
 
-  it('lets nobody look before the last bead is gone or after the first is near', () => {
-    const [second, third] = [tarifa.c2 ?? 0, tarifa.c3 ?? 0];
-    expect([second - 1, second + 2, third - 2, third + 1].map((ut) => at(ut).eyes)).toEqual([
+  it('lets nobody look while a bead shines or the first one is near', () => {
+    const { from, to } = tarifa.dark ?? { from: 0, to: 0 };
+    expect([from - 0.1, from + 0.1, to - 3.1, to - 2.9].map((ut) => at(ut).eyes)).toEqual([
       'on',
-      'on',
-      'on',
+      'off',
+      'off',
       'on',
     ]);
-    expect(at(second + 3.1).eyes).toBe('off');
+    const moved = circumstancesOf('aug2', 'luxor', 381_000);
+    expect(lookAt('aug2', 'luxor', moved.c2 ?? 0, 381_000).eyes).toBe('on');
+    expect(lookAt('aug2', 'luxor', moved.max, 381_000).eyes).toBe('off');
     expect(lookAt('feb6', 'atlantic', 57_576).eyes).toBe('on');
     expect(lookAt('aug2', 'madrid', 31_876).eyes).toBe('on');
     expect(lookAt('last', 'luxor', 66_575).eyes).toBe('set');

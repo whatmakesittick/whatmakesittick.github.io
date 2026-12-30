@@ -18,20 +18,20 @@ describe('the way into the dark and out of it', () => {
       t('units.minutes', { minutes: '3', seconds: '23' }),
     );
     expect(countdownText(at(countdownUnit(COUNTDOWN_RANGE.max)))).toBe(t('units.darkNow'));
-    expect(countdownText(at(58.9))).toBe(t('units.darkNow'));
-    expect(countdownText(at(59.1))).toBe(t('units.darkOver'));
+    expect(countdownText(at(57.4))).toBe(t('units.darkNow'));
+    expect(countdownText(at(57.9))).toBe(t('units.darkOver'));
   });
 
   it('tells what it is like on the way in', () => {
-    const units = [2, 21, 27, 40.9, 41.1, 50];
+    const units = [2, 21, 27, 40.6, 41, 50];
     expect(units.map((unit) => feelText(at(unit)))).toEqual(
       ['unnoticed', 'thin', 'overcast', 'falling', 'twilight', 'twilight'].map(feel),
     );
   });
 
   it('never says that it gets dark on the way out', () => {
-    expect(isOver(at(59.1))).toBe(true);
-    const units = [59.1, 73, 79, 99];
+    expect(isOver(at(57.9))).toBe(true);
+    const units = [57.9, 73, 79, 99];
     expect(units.map((unit) => feelText(at(unit)))).toEqual(
       ['rising', 'overcast', 'thin', 'after'].map(feel),
     );

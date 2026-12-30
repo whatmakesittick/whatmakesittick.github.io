@@ -61,7 +61,9 @@ describe('the Sun of the gauge', () => {
 
   it('counts as covered whole only in the dark', () => {
     expect(shareCovered(at(50, { sight: 'ground' }))).toBe(1);
-    expect(shareCovered(at(40.9, { sight: 'ground' }))).toBeLessThan(1);
+    [40.7, 57.9].forEach((unit) =>
+      expect(shareCovered(at(unit, { sight: 'ground' })), `${unit}`).toBeLessThan(1),
+    );
     expect(shareCovered(at(50, { sight: 'sun', event: 'feb6', place: 'atlantic' }))).toBeLessThan(
       0.9,
     );

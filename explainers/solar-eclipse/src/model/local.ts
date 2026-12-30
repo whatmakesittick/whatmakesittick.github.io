@@ -1,4 +1,4 @@
-import { toDegrees, toRadians, wrapInto } from '@core/math';
+import { clamp, toDegrees, toRadians, wrapInto } from '@core/math';
 import type { EclipseKind, EventId, EyesId, LocalLook, PlaceId, Shadow, Vec2 } from '../ids';
 import { coveredShare, lightLeft } from './cover';
 import { shadowAt } from './elements';
@@ -12,9 +12,24 @@ import type { Discs, Site } from './shadow';
 export const HORIZON_DEG = -0.6;
 export const GLASSES_MARGIN_S = 3;
 
+const BEADS_S: Readonly<Record<string, readonly [last: number, first: number]>> = {
+  'aug2 tarifa': [-0.2, -1.4],
+  'aug2 luxor': [-0.1, -3.15],
+  'aug2 mecca': [0, -6.95],
+  'last leon': [0.2, -3.3],
+};
+const BEADS_NEAR_S = 7;
+const BEAD_LIGHT = 2.8e-5;
+const BEAD_SWELLS_S = 1;
+
 const REACH_S = 3 * 3600;
 const SCAN_S = 60;
 const DEGREES = 360;
+
+export interface Span {
+  readonly from: number;
+  readonly to: number;
+}
 
 export interface Circumstances {
   readonly kind: EclipseKind;
@@ -23,6 +38,8 @@ export interface Circumstances {
   readonly c3: number | null;
   readonly c4: number | null;
   readonly max: number;
+  readonly dark: Span | null;
+  readonly glassesOff: Span | null;
   readonly seconds: number;
   readonly margin: number;
   readonly covered: number;
@@ -89,6 +106,20 @@ function kindOf(ratio: number, separation: number): EclipseKind {
   return ratio >= 1 ? 'total' : 'ring';
 }
 
+function spansOf(
+  c2: number,
+  c3: number,
+  beads: readonly [last: number, first: number] | undefined,
+): Pick<Circumstances, 'dark' | 'glassesOff'> {
+  const quarter = (c3 - c2) / 4;
+  if (!beads) {
+    const near = Math.min(BEADS_NEAR_S, quarter);
+    return { dark: { from: c2, to: c3 }, glassesOff: { from: c2 + near, to: c3 - near } };
+  }
+  const [from, to] = [c2 + beads[0], c3 + beads[1]];
+  return { dark: { from, to }, glassesOff: { from, to: to - Math.min(GLASSES_MARGIN_S, quarter) } };
+}
+
 function work(event: EventId, place: PlaceId, moonKm: number | null): Circumstances {
   const site = PLACES[place];
   const seen = (ut: number) => discsAt(event, site, ut, moonKm);
@@ -104,6 +135,11 @@ function work(event: EventId, place: PlaceId, moonKm: number | null): Circumstan
   const inner = kind === 'total' || kind === 'ring';
   const [c2, c3] = inner ? [enters(open), leaves(open)] : [null, null];
   const seconds = c2 === null || c3 === null ? 0 : c3 - c2;
+  const beads = moonKm === null ? BEADS_S[`${event} ${place}`] : undefined;
+  const spans =
+    kind === 'total' && c2 !== null && c3 !== null
+      ? spansOf(c2, c3, beads)
+      : { dark: null, glassesOff: null };
   const isDown = (ut: number) => altitudeAt(event, site, ut) < HORIZON_DEG;
   const [start, end] = [max - REACH_S, max + REACH_S];
   const sets = !isDown(start) && isDown(end);
@@ -114,6 +150,7 @@ function work(event: EventId, place: PlaceId, moonKm: number | null): Circumstan
     c3,
     c4: bites ? leaves(apart) : null,
     max,
+    ...spans,
     seconds,
     margin: Math.min(GLASSES_MARGIN_S, seconds / 4),
     covered: coveredShare(ratio, separation),
@@ -143,14 +180,19 @@ export function inPicture([east, north]: Vec2, zenithAngle: number): Vec2 {
   return [north * sine - east * cosine, east * sine + north * cosine];
 }
 
-function isWithin(ut: number, { c2, c3 }: Circumstances, margin: number): boolean {
-  return c2 !== null && c3 !== null && ut >= c2 + margin && ut <= c3 - margin;
+function isWithin(ut: number, span: Span | null): boolean {
+  return span !== null && ut >= span.from && ut <= span.to;
 }
 
-function eyesOf(ut: number, altitudeDeg: number, circumstances: Circumstances): EyesId {
+function eyesOf(ut: number, altitudeDeg: number, { glassesOff }: Circumstances): EyesId {
   if (altitudeDeg < HORIZON_DEG) return 'set';
-  const { kind, margin } = circumstances;
-  return kind === 'total' && isWithin(ut, circumstances, margin) ? 'off' : 'on';
+  return isWithin(ut, glassesOff) ? 'off' : 'on';
+}
+
+function coveredAt(ut: number, share: number, { dark }: Circumstances): number {
+  if (!dark) return share;
+  const beyond = Math.max(dark.from - ut, ut - dark.to);
+  return Math.min(share, 1 - BEAD_LIGHT * clamp(beyond / BEAD_SWELLS_S, 0, 1));
 }
 
 export function lookAt(
@@ -163,7 +205,8 @@ export function lookAt(
   const circumstances = circumstancesOf(event, place, moonKm);
   const { offset, ratio, separation } = discsAt(event, site, ut, moonKm);
   const altitudeDeg = altitudeAt(event, site, ut);
-  const covered = coveredShare(ratio, separation);
+  const covered = coveredAt(ut, coveredShare(ratio, separation), circumstances);
+  const dark = isWithin(ut, circumstances.dark);
   return {
     ut,
     kind: circumstances.kind,
@@ -171,10 +214,10 @@ export function lookAt(
     separation,
     offset: inPicture(offset, circumstances.zenithAngle),
     covered,
-    left: lightLeft(covered),
+    left: dark ? 0 : lightLeft(covered),
     altitudeDeg,
     azimuthDeg: azimuthAt(event, site, ut),
-    dark: circumstances.kind === 'total' && isWithin(ut, circumstances, 0),
+    dark,
     eyes: eyesOf(ut, altitudeDeg, circumstances),
   };
 }

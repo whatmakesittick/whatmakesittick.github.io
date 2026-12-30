@@ -16,7 +16,7 @@ export function lookAtTarifa(ut: number): LocalLook {
 }
 
 export function isOver(ut: number): boolean {
-  return ut > (circumstancesOf(TARIFA_RUN.event, TARIFA_RUN.place).c3 ?? Infinity);
+  return ut > (circumstancesOf(TARIFA_RUN.event, TARIFA_RUN.place).dark?.to ?? Infinity);
 }
 
 export function countdownText(ut: number): string {
