@@ -5,7 +5,7 @@ import { OPEN_MARK_CLASS, isOpenMark, openTheMarks } from './openMarks';
 import { PART_INFO } from './partInfo';
 
 describe('the open marks', () => {
-  it('leave the dark spot and the places to be seen, and only them', () => {
+  it('leave what is small to be seen, and only that', () => {
     const labels = new LabelLayer(PART_INFO);
     const anchors = new Map(Object.keys(PART_INFO).map((id) => [id, new Object3D()]));
     labels.attach(anchors);
@@ -15,7 +15,7 @@ describe('the open marks', () => {
       expect(label.element.classList.contains(OPEN_MARK_CLASS), id).toBe(isOpenMark(id));
     });
     expect([...anchors.keys()].filter(isOpenMark)).toEqual(
-      expect.arrayContaining(['spot', 'probe', 'pinTarifa', 'pinKyiv']),
+      expect.arrayContaining(['spot', 'probe', 'pinTarifa', 'pinKyiv', 'venus', 'prominence']),
     );
     expect(isOpenMark('moon')).toBe(false);
     labels.dispose();

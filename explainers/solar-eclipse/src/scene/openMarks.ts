@@ -15,6 +15,13 @@ const OPEN_MARKS: ReadonlySet<string> = new Set<PartId>([
   'pinParis',
   'pinBerlin',
   'pinKyiv',
+  'venus',
+  'jupiter',
+  'mercury',
+  'saturn',
+  'sirius',
+  'prominence',
+  'pinkRim',
 ]);
 
 export function isOpenMark(id: string): boolean {
