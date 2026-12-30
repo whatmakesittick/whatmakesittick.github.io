@@ -1,5 +1,5 @@
 import { Vector3 } from 'three';
-import { clamp, toRadians } from '@core/math';
+import { clamp, toDegrees, toRadians } from '@core/math';
 import type { CameraPose } from '@core/scene/frameBox';
 import { framingSlopes, lensSlope } from '@core/scene/lens';
 import type { FramingSlopes, ViewportSize } from '@core/scene/lens';
@@ -61,7 +61,7 @@ export const PLANES = {
 export const MARGIN = 1.06;
 
 export const HEADINGS = {
-  shadow: { small: [-30, 12], wide: [-18, 22] },
+  shadow: { small: [-18, 7], wide: [-10, 17] },
   far: { small: [-3.2, 1.2], wide: [-1.4, 2.2] },
   months: { small: [74, 9], wide: [66, 12] },
   globe: { small: [-10, 18], wide: [-10, 18] },
@@ -182,6 +182,8 @@ const PROBE_HEADING = { aside: -25, height: 30 } as const;
 const ABOVE_THE_SPOT = new Vector3(0, -0.75, 0.15);
 const SPOT_DISTANCE = { small: 1.7, wide: 2 } as const;
 const PAIR_APART = 0.5;
+const SHADOW_MARGIN = 1.03;
+const FOLLOWS_THE_MOON = 0.8;
 
 function earth(radius: number): Ball {
   return { at: ORIGIN, radius };
@@ -211,6 +213,11 @@ function besideTheProbe({ spot }: SpaceReading): Vector3 {
   return headingVector([facing + PROBE_HEADING.aside, PROBE_HEADING.height]);
 }
 
+function besideTheMoon([aside, height]: Heading, reading: SpaceReading): Heading {
+  const { x, z } = vectorOf(moonOnStage(reading, 0));
+  return [aside + FOLLOWS_THE_MOON * toDegrees(Math.atan2(x, z)), height];
+}
+
 function placeTarget({ pin, spot }: SpaceReading): Vector3 {
   const from = vectorOf(pin?.at ?? spot?.at ?? [0, 0, 1]);
   if (!pin || !spot) return from;
@@ -229,7 +236,12 @@ function spacePose(view: SpaceView, reading: SpaceReading, area: ViewArea): Came
   });
   switch (view) {
     case 'shadow':
-      return fit(HEADINGS.shadow[size], [earth(EARTH_ROOM.shadow), moon(0)]);
+      return fitSpheres(
+        headingVector(besideTheMoon(HEADINGS.shadow[size], reading)),
+        [earth(EARTH_ROOM.shadow), moon(0)],
+        slopes,
+        SHADOW_MARGIN,
+      );
     case 'far':
       return fit(
         HEADINGS.far[size],

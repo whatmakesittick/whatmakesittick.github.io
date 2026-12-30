@@ -122,6 +122,13 @@ describe('views from space', () => {
     });
   });
 
+  it.each(EVERY_STAGE)('keep the Earth almost as large all day on %s', (_name, size) => {
+    const distances = statesOf('shadow').map((state) =>
+      poseOf(state, areaOf(size)).position.length(),
+    );
+    expect(Math.min(...distances) / Math.max(...distances)).toBeGreaterThan(0.8);
+  });
+
   it.each(EVERY_STAGE)('hold the whole Earth for the marker on %s', (_name, size) => {
     (['probe', 'globe'] as const).flatMap(statesOf).forEach((state) => {
       const limb = limbOf(new Vector3(), EARTH_AIR, poseOf(state, areaOf(size)));
