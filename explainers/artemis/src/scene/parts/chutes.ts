@@ -15,7 +15,13 @@ import type { AssemblyState, Point } from '../../ids';
 import { CABIN, CHUTES } from '../../model/scale';
 import { LAYERS } from '../constants';
 import { axisPoint } from '../pose';
-import { CANOPY_FRAGMENT, CANOPY_VERTEX, CORD_FRAGMENT, CORD_VERTEX } from '../shaders/chuteShader';
+import {
+  CANOPY_FRAGMENT,
+  CANOPY_VERTEX,
+  CORD_FRAGMENT,
+  CORD_VERTEX,
+  LYING,
+} from '../shaders/chuteShader';
 import { COVERING, level, shaded, unpicked } from './context';
 import type { PartContext, SceneUnit } from './context';
 
@@ -34,15 +40,15 @@ type Fall = readonly [turn: number, tilt: number, late: number, drogue: 0 | 1];
 const HANGS: readonly (readonly [Hang, Fall])[] = [
   [
     [-1.42, 0.31, MAIN_HANG, MAIN_RADIUS],
-    [-2.2, 1.56, 0, 0],
+    [-2.98, 1.56, 0, 0],
   ],
   [
     [1.5, 0.3, MAIN_HANG, MAIN_RADIUS],
-    [2.5, 1.5, 0.12, 0],
+    [2.45, 1.53, 0.08, 0],
   ],
   [
     [0.05, 0.24, MAIN_HANG, MAIN_RADIUS],
-    [3.02, 1.44, 0.2, 0],
+    [2.89, 1.5, LYING.last, 0],
   ],
   [
     [-1.3, 0.16, CHUTES.droguesAboveCabin, DROGUE_RADIUS],
@@ -94,16 +100,18 @@ function cords(): BufferGeometry {
 
 const LABELLED = { mains: 1, drogues: 4 } as const;
 const SINK_SHARE = 0.62;
-const LEAST_ABOVE_SEA = 1.5;
+const LEAST_ABOVE_SEA = 2;
 
 function crownAt([hang, fall]: readonly [Hang, Fall], slack: number, seaY: number): Point {
   const [turn, tilt, length, radius] = hang;
   const [turned, fallen, late] = fall;
   const down = smoothstep(slack, late, late + SINK_SHARE);
   const [round, lean] = [lerp(turn, turned, down), lerp(tilt, fallen, down * down)];
-  const reach = length + radius * FULL_OPEN;
+  const nearer = lerp(1, lerp(LYING.nearer, 1, late / LYING.last), down * down);
+  const reach = (length + radius * FULL_OPEN) * nearer;
   const aside = reach * Math.sin(lean);
-  const height = Math.max(reach * Math.cos(lean), seaY + LEAST_ABOVE_SEA);
+  const floats = lerp(reach * Math.cos(lean), seaY + LEAST_ABOVE_SEA, down ** 4);
+  const height = Math.max(floats, seaY + LEAST_ABOVE_SEA);
   return [aside * Math.sin(round), height, aside * Math.cos(round)];
 }
 

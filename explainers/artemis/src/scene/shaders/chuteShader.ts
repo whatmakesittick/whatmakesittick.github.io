@@ -1,8 +1,12 @@
 import { ROCKET } from '../../theme';
 import { AROUND_GLSL } from './around';
-import { OUTPUT_GLSL, toneOf } from './glsl';
+import { OUTPUT_GLSL, f, toneOf } from './glsl';
+
+export const LYING = { shrunk: 0.72, nearer: 0.84, last: 0.2 } as const;
 
 const HANG_GLSL = /* glsl */ `
+const float SHRUNK = ${f(LYING.shrunk)};
+const float NEARER = ${f(LYING.nearer)};
 attribute vec4 aHang;
 attribute vec4 aFall;
 uniform vec2 uOpen;
@@ -11,10 +15,12 @@ uniform float uTime;
 uniform float uSeaY;
 vec3 hungAt(vec3 local) {
   float down = smoothstep(aFall.z, aFall.z + .62, uSlack);
-  float rest = mix(.10, .8, clamp(aFall.z * 3., 0., 1.));
+  float rest = mix(.22, .3, aFall.z * ${f(1 / LYING.last)});
+  float sunk = down * down;
+  local *= mix(vec3(1.), vec3(SHRUNK, mix(NEARER, 1., aFall.z * ${f(1 / LYING.last)}), SHRUNK), sunk);
   float turn = mix(aHang.x, aFall.x, down);
   float sway = sin(uTime * .7 + aHang.x * 3.) * .012;
-  float tilt = mix(aHang.y + sway, aFall.y, down * down);
+  float tilt = mix(aHang.y + sway, aFall.y, sunk);
   float c = cos(tilt);
   float s = sin(tilt);
   vec3 p = vec3(local.x, local.y * c - local.z * s, local.y * s + local.z * c);
@@ -22,7 +28,7 @@ vec3 hungAt(vec3 local) {
   float st = sin(turn);
   p = vec3(p.x * ct + p.z * st, p.y, -p.x * st + p.z * ct);
   float over = p.y - uSeaY;
-  float lying = down * down * smoothstep(8., 40., length(p.xz));
+  float lying = sunk * smoothstep(8., 40., length(p.xz));
   float folds = (sin(p.x * .9 + aHang.x) * sin(p.z * .7) + .6 * sin(p.x * .31 + p.z * .43)) * .55;
   p.y = mix(p.y, uSeaY + max(over, 0.) * rest + .3 + folds * (1. - rest), lying);
   p.xz += vec2(sin(p.z * .4), cos(p.x * .37)) * lying * 1.3 * (1. - rest);
