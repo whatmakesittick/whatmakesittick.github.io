@@ -202,7 +202,7 @@ export function* composeGround(
       const step = deltaSeconds / GLASSES_S;
       const easing = worn !== wanted;
       if (easing) wear(worn + clamp(wanted - worn, -step, step));
-      if (!ambient) return easing;
+      if (!ambient || !outside.visible) return easing;
       seconds = (seconds + deltaSeconds) % CLOCK_WRAP_S;
       uniforms.uTime.value = seconds;
       uniforms.uFlash.value = uniforms.uLamp.value * flashAt(seconds);

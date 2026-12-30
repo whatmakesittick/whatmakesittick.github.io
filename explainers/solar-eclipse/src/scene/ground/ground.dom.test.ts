@@ -174,6 +174,15 @@ describe('the ground world', () => {
     expect(world.update(FRAME_S, 1)).toBe(false);
   });
 
+  it('rests behind the glasses, where nothing moves', () => {
+    open();
+    world.setState(...stateAt(GLASSES, 26));
+    expect(world.update(GLASSES_S * 2, 1)).toBe(true);
+    expect(world.update(FRAME_S, 1)).toBe(false);
+    world.setState(...stateAt(HORIZON, 26));
+    expect(world.update(FRAME_S, 1)).toBe(true);
+  });
+
   it('asks a slow machine for frames only while the glasses move', () => {
     open({ software: true });
     expect(world.update(FRAME_S, 1)).toBe(false);
