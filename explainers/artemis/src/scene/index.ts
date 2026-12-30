@@ -5,6 +5,7 @@ import { PART_IDS } from '../ids';
 import type { ArtemisStore } from '../state';
 import { bindStore } from './bindings';
 import { ArtemisController } from './controller';
+import { LabelRoom } from './labelRoom';
 import { artemisLight } from './lighting';
 import { PresentLabels } from './presentLabels';
 
@@ -18,13 +19,16 @@ export async function mountArtemisScene(
   const restoreLight = artemisLight(shell.lighting, shell.scene, shell.viewport.renderer);
   const labelVisibility = createLabelVisibility(shell, PART_IDS);
   const presentLabels = new PresentLabels(labelVisibility);
+  const labelRoom = new LabelRoom(shell.labels, shell.viewport);
   const removeFrame = shell.onFrame((deltaSeconds) => {
     const moving = artemis.update(deltaSeconds);
     presentLabels.refresh(artemis.shown);
+    labelRoom.update(shell.rig.camera, artemis.shown?.state);
     return moving;
   });
   const release = () => {
     removeFrame();
+    labelRoom.dispose();
     labelVisibility.dispose();
     restoreLight();
     artemis.dispose();
