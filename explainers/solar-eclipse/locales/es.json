@@ -1,0 +1,361 @@
+{
+  "meta": {
+    "title": "Cómo se produce un eclipse de Sol",
+    "eyebrow": "El eclipse de agosto de 2027",
+    "tagline": "Una mancha oscura de unos 250 km de ancho recorre la Tierra y, por donde pasa, anochece en pleno día. Míralo desde el espacio, desde la costa de Tarifa y con un telescopio.",
+    "description": "Sigue en 3D el eclipse total de Sol del 2 de agosto de 2027 desde el espacio, desde Tarifa y con un telescopio, y descubre por qué no hay uno cada mes.",
+    "summary": "Una mancha oscura de unos 250 km de ancho recorre la Tierra. Sigue el eclipse del 2 de agosto de 2027 desde el espacio, desde Tarifa y con telescopio.",
+    "socialAlt": "La Luna en el espacio, iluminada por el Sol, y detrás la Tierra, con una pequeña sombra negra entre España y Marruecos. Al lado, el título «Cómo se produce un eclipse de Sol»"
+  },
+  "stage": {
+    "label": "Modelo interactivo del eclipse total de Sol del 2 de agosto de 2027, visto desde el espacio, desde tierra y con un telescopio",
+    "gauge": "El Sol ahora"
+  },
+  "timeline": {
+    "label": "Tiempo del eclipse",
+    "phases": "Ir a una parte del eclipse",
+    "speed": "Velocidad de reproducción",
+    "describe": "{{time}}: {{detail}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}} veces la velocidad normal",
+    "phase": {
+      "outer": "Penumbra",
+      "atlantic": "Llega la mancha",
+      "africa": "Norte de África",
+      "arabia": "Arabia",
+      "spot": "Mancha oscura",
+      "leave": "Se va la sombra",
+      "miss": "Pasa de largo",
+      "bite": "Primer mordisco",
+      "thin": "Un hilo de Sol",
+      "dark": "Totalidad",
+      "ring": "El anillo",
+      "back": "Vuelve el Sol"
+    },
+    "jump": {
+      "outer": "Ir al momento en que la penumbra toca la Tierra",
+      "atlantic": "Ir a la llegada de la mancha oscura al Atlántico",
+      "africa": "Ir al paso de la mancha oscura por el estrecho de Gibraltar",
+      "arabia": "Ir al momento en que la mancha oscura va camino de Arabia",
+      "spot": "Ir a la llegada de la mancha oscura",
+      "leave": "Ir al momento en que la sombra abandona la Tierra",
+      "miss": "Ir al momento en que la sombra pasa de largo junto a la Tierra",
+      "bite": "Ir al primer mordisco al Sol",
+      "thin": "Ir al momento en que del Sol solo queda una fina media luna",
+      "dark": "Ir al principio de la totalidad",
+      "ring": "Ir al momento en que se forma el anillo",
+      "back": "Ir a la vuelta del Sol"
+    },
+    "detail": {
+      "outer": "la penumbra llega a la Tierra",
+      "atlantic": "la mancha oscura cruza el Atlántico hacia el estrecho de Gibraltar",
+      "africa": "la mancha oscura recorre el norte de África",
+      "arabia": "la mancha oscura cruza Arabia y sigue por el océano Índico",
+      "spot": "la mancha oscura está sobre la Tierra",
+      "leave": "la penumbra abandona la Tierra",
+      "miss": "la sombra pasa junto a la Tierra sin tocarla",
+      "bite": "la Luna va tapando el Sol cada vez más",
+      "thin": "del Sol solo queda una fina media luna",
+      "dark": "la Luna tapa el Sol entero",
+      "ring": "un anillo de Sol brilla alrededor de la Luna",
+      "back": "el Sol vuelve poco a poco"
+    }
+  },
+  "controls": {
+    "label": "Controles del modelo",
+    "sight": "Dónde estás",
+    "sightOptions": {
+      "space": "En el espacio",
+      "ground": "En tierra",
+      "sun": "Al telescopio"
+    },
+    "distanceOptions": {
+      "near": "Luna acercada",
+      "true": "Distancia real"
+    },
+    "dateOptions": {
+      "aug2": "2 de agosto de 2027",
+      "feb6": "6 de febrero de 2027"
+    },
+    "placeOptions": {
+      "tarifa": "Tarifa",
+      "luxor": "Luxor",
+      "mecca": "La Meca",
+      "leon": "León",
+      "madrid": "Madrid",
+      "paris": "París",
+      "berlin": "Berlín",
+      "kyiv": "Kiev"
+    },
+    "trackOptions": {
+      "last": "12 de agosto de 2026",
+      "aug2": "2 de agosto de 2027"
+    },
+    "gazeOptions": {
+      "sky": "Mirar al cielo",
+      "floor": "Mirar al suelo"
+    },
+    "glassesOptions": {
+      "off": "Sin gafas",
+      "on": "Con gafas"
+    },
+    "momentOptions": {
+      "beads": "Las últimas perlas",
+      "diamond": "Anillo de diamantes",
+      "crown": "La corona",
+      "back": "Vuelve el Sol"
+    },
+    "groups": {
+      "distance": "A qué distancia se dibuja la Luna",
+      "date": "Elige uno de los dos eclipses de 2027",
+      "place": "Elige un lugar",
+      "track": "Compara dos eclipses totales",
+      "gaze": "Hacia dónde mirar",
+      "moment": "Ir a un momento",
+      "glasses": "Mirar con o sin gafas de eclipse"
+    },
+    "views": {
+      "track": {
+        "name": "Franja de totalidad",
+        "short": "Franja",
+        "hint": "Mostrar la franja por la que pasa la mancha oscura (T)"
+      },
+      "glasses": {
+        "name": "Gafas de eclipse",
+        "short": "Gafas",
+        "hint": "Mirar con las gafas de eclipse (G)"
+      },
+      "labels": {
+        "name": "Etiquetas",
+        "short": "Etiquetas",
+        "hint": "Mostrar los nombres de las partes (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Hora",
+    "covered": "Sol tapado",
+    "glasses": "Gafas de eclipse",
+    "speed": "Velocidad de la mancha"
+  },
+  "units": {
+    "percent": "{{value}} %",
+    "almostNone": "menos del 0,01 %",
+    "kilometres": "{{value}} km",
+    "aboutKilometres": "unos {{value}} km",
+    "kmh": "{{value}} km/h",
+    "aboutKmh": "unos {{value}} km/h",
+    "offEarth": "no toca la Tierra",
+    "degrees": "{{value}}°",
+    "minutes": "{{minutes}} min {{seconds}} s",
+    "minutesOnly": "{{minutes}} min",
+    "seconds": "{{seconds}} s",
+    "lasts": "unos {{minutes}} min {{seconds}} s",
+    "neverDark": "en ningún momento",
+    "sunDown": "el Sol ya se ha puesto",
+    "darkNow": "ya ha empezado",
+    "darkOver": "ya ha terminado",
+    "exposure": "{{value}} s",
+    "clock": {
+      "ut": "{{time}} TU",
+      "dateUt": "{{date}}, {{time}} TU",
+      "local": "{{time}}",
+      "at": "{{time}} en {{place}}",
+      "marker": "{{time}} TU en tu posición"
+    },
+    "glasses": {
+      "on": "no te las quites",
+      "off": "puedes quitártelas",
+      "set": "el Sol se ha puesto"
+    },
+    "where": {
+      "dark": "en el cono de sombra",
+      "pale": "en el cono de penumbra",
+      "outside": "fuera de los dos conos"
+    },
+    "size": {
+      "wider": "un {{percent}} % más ancha que el Sol",
+      "same": "igual de ancha que el Sol",
+      "narrower": "un {{percent}} % más estrecha que el Sol"
+    },
+    "outcome": {
+      "total": "el Sol queda tapado entero",
+      "sliver": "queda a la vista un trocito de Sol",
+      "ring": "queda a la vista un anillo de Sol"
+    },
+    "miss": {
+      "above": "{{value}} km por encima del centro de la Tierra",
+      "below": "{{value}} km por debajo del centro de la Tierra"
+    },
+    "result": {
+      "total": "hay eclipse total",
+      "ring": "hay eclipse anular",
+      "miss": "no hay eclipse"
+    },
+    "feel": {
+      "unnoticed": "quizá nada todavía",
+      "thin": "la luz pierde fuerza",
+      "overcast": "parece un día nublado",
+      "falling": "oscurece por segundos",
+      "twilight": "parece el final del anochecer",
+      "rising": "clarea por segundos",
+      "after": "casi parece otra vez un día normal"
+    },
+    "shows": {
+      "pink": "el ribete rosado y las nubes de gas",
+      "inner": "la corona interior, muy brillante",
+      "streamers": "los largos penachos de la corona",
+      "outer": "la corona exterior, muy tenue"
+    },
+    "lost": {
+      "pink": "casi toda la corona",
+      "inner": "los largos penachos de la corona",
+      "streamers": "los detalles cerca del borde",
+      "outer": "todo lo que hay cerca del borde"
+    }
+  },
+  "chapters": {
+    "shadow": {
+      "probe": "Distancia al centro de la sombra",
+      "middle": "En el centro",
+      "edge": "En el borde",
+      "covered": "Sol tapado",
+      "where": "Estás",
+      "scale": "Hemos dibujado la Luna diez veces más cerca de la Tierra de lo que está, salvo que pulses «Distancia real». Su tamaño, el ancho de la sombra en el suelo y el lugar donde cae son los correctos. En el espacio no podrías ver los dos conos, así que los hemos hecho un poco visibles. En una sola barra tienen que caber cinco horas, y por eso el reloj va despacio cerca del estrecho de Gibraltar y más deprisa en el resto. Marca el tiempo universal (TU), y el horario de verano de la España peninsular va dos horas por delante. El control mide en línea recta a través de la sombra, así que sobre el suelo, que es curvo, el camino es un poco más largo."
+    },
+    "discs": {
+      "moon": "Distancia a la Luna",
+      "near": "Más cerca",
+      "far": "Más lejos",
+      "size": "La Luna se ve",
+      "outcome": "Qué pasa",
+      "scale": "El control solo cambia la distancia a la Luna. Todo lo demás se queda como en Luxor el 2 de agosto de 2027. Por eso los 403 000 km del control no equivalen del todo al 6 de febrero real: ese día también el Sol está más cerca, y el anillo es más ancho. Para esa fecha te mostramos lo que se ve desde un barco en el Atlántico Sur. Los 385 000 km los hemos calculado nosotros. El borde de la Luna es el real, con sus montañas y sus valles, y en el último capítulo verás lo que provocan."
+    },
+    "months": {
+      "month": "Luna nueva de 2027",
+      "first": "Enero",
+      "last": "Diciembre",
+      "miss": "La sombra pasa",
+      "result": "Qué pasa",
+      "scale": "El camino de la Luna está inclinado solo unos 5°, aunque aquí lo ves mucho más empinado. Hemos dibujado la Luna diez veces más cerca de lo que está, pero la separación entre la sombra y la Tierra tiene su tamaño real, para que puedas ver si la sombra acierta o no. Las lunas tenues marcan las demás lunas nuevas del año. Todas las fechas están en tiempo universal, así que, donde tú vives, una luna nueva puede caer en el día anterior o en el siguiente."
+    },
+    "track": {
+      "dark": "Sol tapado del todo",
+      "covered": "Sol tapado, como máximo",
+      "time": "Mejor momento, hora local",
+      "height": "Altura del Sol sobre el horizonte",
+      "longest": "Duración máxima de la totalidad",
+      "width": "Ancho de la mancha en ese punto",
+      "speed": "Velocidad de la mancha en ese punto",
+      "moon": "Distancia a la Luna",
+      "scale": "Las nubes son reales, pero de otro día, así que no son un pronóstico. Cerca de los polos las hemos dibujado nosotros. Las luces de las ciudades también brillan un poco dentro de la mancha oscura, aunque nadie sabe dónde se encenderán de verdad las farolas. Los tiempos y los porcentajes los hemos calculado nosotros a partir de los datos publicados de cada eclipse. En los tiempos puede haber un error de unos segundos, y en los porcentajes, de alrededor de un 1 %. El ancho de la mancha oscura está medido de lado a lado del cono. En 2026 la sombra cayó inclinada sobre el suelo, y por eso la franja que quedó a oscuras cerca de Islandia era más ancha que el cono: unos 294 km."
+    },
+    "ground": {
+      "countdown": "Tiempo hasta la totalidad",
+      "early": "Sol medio tapado",
+      "dark": "Totalidad",
+      "covered": "Sol tapado",
+      "light": "Luz del Sol que queda",
+      "feel": "Qué se nota",
+      "scale": "El Sol, la Luna y el resplandor que los rodea están dibujados seis veces más grandes de como se ven en el cielo, porque en una imagen tan amplia te costaría encontrarlos. Las montañas, en cambio, son tan bajas como las verías allí. El brillo de la imagen cambia como lo notaría un ojo que se va acostumbrando a la oscuridad, y «Luz del Sol que queda» cuenta solo la luz que llega directamente del Sol, no la claridad del cielo. Las montañas del borde de la Luna pueden adelantar o retrasar unos segundos el principio y el final de la totalidad. Cuándo encienden sus luces el faro y los barcos lo hemos decidido nosotros."
+    },
+    "corona": {
+      "exposure": "Tiempo de exposición de la cámara",
+      "short": "Corto",
+      "long": "Largo",
+      "shows": "Lo que mejor se ve",
+      "lost": "Lo que se pierde",
+      "scale": "Nadie puede saber cómo será la corona el 2 de agosto de 2027. Esta es solo un ejemplo, y las nubes de gas también. En cambio, el borde de la Luna es el de verdad. Sus montañas y sus valles salen de mediciones de altura, y los hemos girado para que queden como se ven ese día desde Tarifa. A velocidad normal, los últimos 12 segundos antes de la totalidad duran lo mismo que en la realidad. Los minutos de antes y de después pasan mucho más deprisa."
+    }
+  },
+  "parts": {
+    "spot": "mancha oscura",
+    "moon": "la Luna",
+    "earth": "la Tierra",
+    "umbra": "cono de sombra",
+    "penumbra": "cono de penumbra",
+    "probe": "tú",
+    "pinTarifa": "Tarifa",
+    "pinLuxor": "Luxor",
+    "pinMecca": "La Meca",
+    "pinLeon": "León",
+    "pinMadrid": "Madrid",
+    "pinParis": "París",
+    "pinBerlin": "Berlín",
+    "pinKyiv": "Kiev",
+    "trackNow": "franja de 2027",
+    "trackLast": "franja de 2026",
+    "orbit": "camino de la Luna",
+    "sunLine": "hacia el Sol",
+    "moonFebruary": "6 de febrero",
+    "moonAugust": "2 de agosto",
+    "corona": "corona",
+    "diamond": "anillo de diamantes",
+    "bead": "perlas de Baily",
+    "pinkRim": "ribete rosado",
+    "prominence": "protuberancia",
+    "streamer": "penacho",
+    "moonDisc": "la Luna",
+    "sunDisc": "el Sol",
+    "glow": "luz del día, fuera de la sombra",
+    "venus": "Venus",
+    "jupiter": "Júpiter",
+    "mercury": "Mercurio",
+    "lighthouse": "faro de Tarifa",
+    "morocco": "Marruecos",
+    "spain": "España",
+    "crescents": "imágenes del Sol",
+    "sirius": "Sirio",
+    "saturn": "Saturno",
+    "groundSun": "el Sol"
+  },
+  "sections": {
+    "shadow": {
+      "title": "Cómo nos llega la sombra de la Luna",
+      "p1": "La pequeña mancha oscura que ves sobre la Tierra es la sombra de la Luna. Es la mañana del 2 de agosto de 2027 y, a las 10:47, hora peninsular española, la mancha está cruzando el estrecho de Gibraltar. Quien está dentro ve cómo la Luna tapa el Sol por completo, y durante unos minutos parece que anochece en pleno día. Es un <strong>eclipse total de Sol</strong>, y a esos minutos se les llama totalidad. La Luna siempre proyecta una sombra así: un cono que apunta en dirección contraria al Sol y es más o menos tan largo como la distancia que la separa de la Tierra. Casi siempre termina en algún lugar del espacio vacío, pero ese día llega hasta nosotros.",
+      "p2": "En realidad son dos sombras, una dentro de la otra. En el centro está la más estrecha, el <strong>cono de sombra</strong>: allí la Luna tapa el Sol entero. Alrededor está la otra, mucho más ancha, el <strong>cono de penumbra</strong>: allí tapa solo una parte, así que sigue llegando algo de luz del Sol. En el suelo, el cono de sombra mide unos 250 km de ancho y el de penumbra, unos 6700 km, algo más de la mitad del ancho de la Tierra. Arrastra el control deslizante para salir andando de la mancha oscura hacia el norte. El reloj se adelanta hasta el momento en que la mancha está sobre Egipto, y la pequeña imagen redonda te enseña cómo se ve el Sol desde donde estás.",
+      "p3": "¿Has visto lo despacio que vuelve el Sol? A 500 km del centro sigue tapado un 87 %, y a 1000 km, unos dos tercios. Por eso ese día gran parte del mundo ve el Sol con un mordisco, mientras que la mancha oscura pasa por menos del 1 % de la superficie de la Tierra. Hasta ahora, la imagen mostraba la Luna mucho más cerca de lo que está. Pulsa «Distancia real» y verás lo lejos que queda: entre la Luna y la Tierra cabrían unas 28 Tierras en fila, y los dos conos son finos como agujas.",
+      "p4": "Un cono tan fino nos alcanza por los pelos. De la Luna al suelo hay unos 351 000 km, y solo unos 28 000 km más allá el cono de sombra terminaría en punta. Desde que la penumbra toca la Tierra hasta que la abandona pasan algo más de 5 horas, y durante casi tres horas y media de ese tiempo la mancha oscura está sobre la Tierra. Los botones «En tierra» y «Al telescopio» te enseñan ese mismo momento desde otros dos lugares. Pero ¿qué pasaría si la Luna estuviera un poco más lejos?"
+    },
+    "discs": {
+      "title": "Cómo logra la Luna tapar el Sol",
+      "p1": "Ahora miras por un telescopio en Luxor, en Egipto, poco después de la una de la tarde. El disco negro es la Luna, y la línea fina que hay dentro marca por dónde va el borde del Sol, que está escondido detrás. ¿Cómo puede la Luna, tan pequeña, tapar algo tan enorme? El Sol es 400 veces más ancho que ella, pero también está, de media, 389 veces más lejos. Y como las cosas se ven más pequeñas cuanto más lejos están, en nuestro cielo los dos acaban teniendo casi el mismo tamaño.",
+      "p2": "Casi, pero no del todo. Ni el camino de la Luna alrededor de la Tierra ni el de la Tierra alrededor del Sol son círculos perfectos, así que las distancias cambian sin parar. Unas veces la Luna se ve un poco más ancha que el Sol y otras, un poco más estrecha. La diferencia es de un pequeño tanto por ciento, pero de ella depende lo que llegas a ver. Arrastra el control para alejar la Luna y fíjate en cómo su borde se acerca cada vez más a la línea fina.",
+      "p3": "Cuando la Luna está cerca, tapa el Sol y todavía le sobra un poco. A unos 385 000 km los dos se ven del mismo tamaño, y entonces basta un pequeño paso a un lado para que asome algo de luz. Más lejos, la Luna se queda pequeña y a su alrededor sigue brillando un anillo de Sol. Es un <strong>eclipse anular</strong>, es decir, en forma de anillo, y es incluso un poco más frecuente que uno total. En 2027 hay uno de cada. Pulsa las dos fechas para compararlos.",
+      "p4": "El 6 de febrero de 2027, la Luna está a unos 403 000 km. El Sol, en cambio, está más cerca de nosotros que en agosto y se ve un poco más grande, de modo que la Luna se ve un 7 % más estrecha que él. En zonas de Argentina, Uruguay y Ghana se puede ver el anillo, durante casi 8 minutos como mucho. El 2 de agosto, la Luna está a solo unos 357 000 km y se ve un 8 % más ancha, así que tapa el Sol entero. Si piensas ir a ver el anillo, recuerda que siempre queda a la vista una parte brillante del Sol, y por eso nunca es seguro mirarlo sin gafas de eclipse.",
+      "p5": "Además, la Luna se nos va alejando poco a poco, 3,8 cm cada año. Según una estimación, dentro de más de 600 millones de años estará demasiado lejos para tapar el Sol entero, incluso cuando más se acerque, y nadie en la Tierra volverá a ver un eclipse total. Hoy el cono de sombra todavía es lo bastante largo, y la Luna pasa entre el Sol y nosotros más o menos una vez al mes. Entonces, ¿por qué no tenemos un eclipse cada mes?"
+    },
+    "months": {
+      "title": "Por qué no hay un eclipse cada mes",
+      "p1": "Cada 29,5 días, la Luna pasa entre el Sol y nosotros. Es la <strong>luna nueva</strong>, y entonces no la puedes ver, porque el Sol solo ilumina la cara que no vemos desde aquí. En esta imagen, el Sol está muy lejos, a la izquierda, y la línea fina que rodea la Tierra es el camino de la Luna. Si ese camino estuviera al mismo nivel que la línea que va al Sol, la sombra daría en la Tierra todas las veces, y tendríamos un eclipse en cada luna nueva.",
+      "p2": "Pero el camino está inclinado unos 5°. Aunque parece muy poco, la Luna está tan lejos que puede pasar hasta 34 500 km por encima o por debajo de la línea que va al Sol. Eso es más de cinco veces la distancia que hay del centro de la Tierra a la superficie, así que la sombra pasa de largo y se pierde en el espacio. En 2027 hay 13 lunas nuevas. Recorre el año con el control y mira por dónde pasa la sombra cada vez.",
+      "p3": "Once veces pasa de largo. Cuando más se acerca es el 31 de agosto, y aun así el centro de la sombra pasa a 14 800 km del centro de la Tierra, de modo que ni siquiera nos roza el ancho cono de penumbra. Solo nos alcanza el 6 de febrero y el 2 de agosto, y no es casualidad que entre las dos fechas haya cerca de medio año. En cada vuelta a la Tierra, la Luna cruza dos veces el nivel en el que está el Sol, una al subir y otra al bajar. La sombra solo puede alcanzarnos cuando uno de esos puntos de cruce queda cerca de la línea que va al Sol, y eso ocurre cada 173 días, más o menos.",
+      "p4": "Así que los eclipses de Sol no son nada raros. En algún lugar de la Tierra hay al menos dos cada año, y uno total más o menos cada 18 meses. Lo raro es que un eclipse total pase justo por donde vives. En un mismo lugar hay que esperar, de media, unos 370 años, porque la mancha oscura es muy pequeña. España está de suerte: la mancha cruzó el norte en agosto de 2026, cruza la punta sur de la península en agosto de 2027, y en enero de 2028 llega un eclipse anular. Pero incluso en España hay que estar en el sitio justo. ¿Y por dónde pasa la sombra en 2027?"
+    },
+    "track": {
+      "title": "A qué velocidad viaja la sombra",
+      "p1": "En medio del Atlántico, donde está saliendo el Sol, la mancha oscura toca la Tierra por primera vez. Como la Tierra es redonda, ahí la sombra solo la roza, y por eso la mancha barre el agua a decenas de miles de km/h, igual que la luz de una linterna cuando la pasas deprisa a lo largo de una pared. Cuanto más avanza hacia el este, más de frente cae la sombra y más despacio va la mancha. Aun así, llega a Tarifa, en la punta sur de la península ibérica, en poco más de 20 minutos. Allí todavía va a unos 4600 km/h, cinco veces la velocidad de un avión de pasajeros.",
+      "p2": "Desde Tarifa, la mancha sigue la costa del norte de África, cruza Egipto y Arabia y abandona la Tierra en el océano Índico, donde el Sol se está poniendo. Para entonces ha recorrido unos 15 200 km. La franja por la que pasa se llama franja de totalidad, y en ella viven unos 90 millones de personas. A ellas les tocan unos minutos de oscuridad, mientras que al norte y al sur de la franja el Sol solo queda tapado en parte. Elige un lugar y descubre qué se ve desde allí.",
+      "p3": "En Luxor la totalidad dura más de 6 minutos y en Tarifa, solo unos 4 minutos y 39 segundos, sobre todo porque en Egipto la mancha va a solo unos 2400 km/h. Allí la sombra cae casi en vertical, y además el propio suelo, que gira con la Tierra, se mueve en el mismo sentido a unos 1500 km/h, así que la acompaña durante un rato. Donde más dura es a unos 200 km al noroeste de Luxor: unos 6 minutos y 23 segundos. Hasta junio de 2114 no habrá en todo el mundo ningún eclipse total más largo. El anterior, el del 12 de agosto de 2026, fue mucho más corto. Pulsa las dos fechas para compararlos.",
+      "p4": "En 2026 la totalidad duró 2 minutos y 18 segundos como máximo. La Luna estaba casi 10 000 km más lejos, así que el cono de sombra llegó al suelo más cerca de su punta, y la mancha medía solo más o menos la mitad de ancho. También iba más rápido, porque pasó muy al norte, donde el suelo se mueve más despacio al girar la Tierra. Al atardecer llegó a España. Mientras tengas elegido 2026, los lugares de más arriba te enseñan lo que se vio aquel día. En León el Sol desapareció durante cerca de 1 minuto y 45 segundos. En Madrid quedó a la vista un trocito minúsculo, aunque estaba tapado más del 99 %. ¿De verdad importa un trocito así? Baja a tierra y compruébalo."
+    },
+    "ground": {
+      "title": "Qué se siente dentro de la sombra",
+      "p1": "Estás junto al faro de Tarifa, en la punta sur de la Europa continental, y miras hacia el este. A la izquierda tienes España y a la derecha, las montañas de Marruecos. El mar que hay en medio mide solo unos 14 km en su punto más estrecho. Arrastra la imagen para mirar a tu alrededor. La Luna lleva ya cerca de una hora pasando por delante del Sol. Aun así, quizá no notes nada hasta que haya tapado unas tres cuartas partes, porque tus ojos se van acostumbrando a que haya menos luz.",
+      "p2": "A partir de ahí, todo va cada vez más deprisa. La luz pierde fuerza y se vuelve un poco plateada, aunque apenas hay nubes en el cielo. Pero el cambio que de verdad se nota no llega hasta el último minuto. Recorre con el control los últimos 27 minutos antes de la totalidad y fíjate en cuánta luz del Sol queda.",
+      "p3": "¿Te ha sorprendido? Un minuto antes de la totalidad, la Luna tapa alrededor del 99 % del Sol y todavía hay tanta luz como en un día nublado. Así que ese último trocito sí que importa. Mientras tanto, las sombras a tu alrededor se han vuelto más nítidas de lo normal, porque la luz ya no viene del disco entero del Sol, sino de una fina media luna. Y debajo de un árbol, cada hueco entre las hojas funciona como una cámara muy sencilla y proyecta en el suelo una pequeña imagen del Sol. Ahora todas esas imágenes tienen forma de media luna. Pulsa «Mirar al suelo» para verlas.",
+      "p4": "Entonces llega la oscuridad desde el oeste, por el mar que tienes a la espalda, y en unos segundos el día ha desaparecido. Se parece al final del anochecer y no a la noche, porque desde fuera de la sombra sigue entrando luz del día, que deja un resplandor anaranjado por todo el horizonte. Justo encima del Sol negro aparece Venus y, más abajo, Júpiter. En Tarifa la totalidad dura unos 4 minutos y 39 segundos. El aire se enfría unos pocos grados, pero el momento más fresco llega unos minutos después, con el Sol ya de vuelta y muchos pájaros cantando como si amaneciera.",
+      "p5": "<strong>¿Cuándo puedes quitarte las gafas de eclipse?</strong> Solo dentro de la franja de totalidad, es decir, por donde pasa la mancha oscura, y solo cuando haya desaparecido la última perla de luz brillante en el borde de la Luna. A partir de ese momento, con las gafas puestas ya no ves absolutamente nada del Sol. Vuelve a ponértelas en cuanto aparezca de nuevo la primera perla brillante, o un poco antes. En cualquier otro lugar, llévalas puestas todo el tiempo que mires al Sol, incluso cuando esté tapado el 99 %. El trocito que queda todavía puede quemarte los ojos, y no lo notarías. Tus gafas tienen que cumplir la norma ISO 12312-2, porque ni siquiera unas gafas de sol muy oscuras son seguras. Y nunca mires por unos prismáticos, un telescopio o una cámara con las gafas de eclipse puestas. Esos aparatos necesitan su propio filtro solar, colocado delante del objetivo.",
+      "p6": "Pruébalo aquí. Con las gafas puestas ves un Sol naranja cada vez más fino y, durante la totalidad, nada de nada. Pero si te las quitas entonces, alrededor de la Luna negra aparece algo que el brillo del Sol esconde todos los demás días. ¿Qué es?"
+    },
+    "corona": {
+      "title": "Qué brilla alrededor del Sol oculto",
+      "p1": "Estás otra vez al telescopio, ahora en Tarifa, y faltan solo unos segundos para la totalidad. El borde de la Luna tiene montañas y valles, y por los valles se cuela la última luz del Sol, como una hilera de perlas brillantes. Son las <strong>perlas de Baily</strong>, que llevan el nombre del astrónomo que las hizo famosas. Se van apagando una tras otra hasta que solo queda la última, que brilla junto al primer resplandor tenue alrededor del Sol como la piedra de un <strong>anillo de diamantes</strong>. En la pantalla puedes mirar todo el tiempo que quieras. Al aire libre, en cambio, esas perlas todavía son luz directa del Sol, así que no te quites las gafas hasta que desaparezca la última perla. Pulsa los botones para ir de un momento a otro.",
+      "p2": "En cuanto se apaga la última perla, en el borde de la Luna aparece un fino ribete rosado, pero solo durante unos segundos. Es una capa de hidrógeno incandescente que cubre la superficie brillante del Sol. En algunos puntos se alzan muy por encima de ella nubes de gas, las <strong>protuberancias</strong>. Las sostienen campos magnéticos, a menudo durante días o incluso semanas, y muchas miden más de alto que la Tierra de ancho.",
+      "p3": "Y alrededor de toda la Luna negra ves la <strong>corona</strong>, la capa exterior de gas, muy tenue, que rodea el Sol. Está a más de un millón de grados, mientras que la superficie brillante está a solo unos 5500 °C. Entonces, ¿por qué no la ves nunca los demás días? Porque, incluso muy cerca del Sol, brilla alrededor de un millón de veces menos que la superficie, y se pierde en el azul del cielo, que es más brillante. Más lejos del Sol se apaga enseguida, y por eso es difícil de fotografiar. Cambia el tiempo de exposición, es decir, el tiempo durante el que la cámara recoge luz, y compruébalo.",
+      "p4": "Con una exposición corta salen el ribete rosado y las nubes de gas, pero casi nada de la corona. Con una larga aparecen sus penachos, que llegan muy lejos, pero todo lo que está cerca del borde queda completamente blanco, así que ninguna foto lo recoge todo. Y hay una pregunta que sigue abierta: ¿por qué la corona está cientos de veces más caliente que la superficie que tiene debajo? Quizá se deba a un sinfín de erupciones diminutas, o a ondas en el campo magnético, pero todavía nadie lo sabe con seguridad.",
+      "p5": "Minutos como estos nos han enseñado mucho. El eclipse de 1868 llevó al descubrimiento del helio, que se encontró en el Sol antes que en la Tierra. En 1919, dos equipos aprovecharon un eclipse para medir cuánto desvía el Sol la luz de las estrellas que están a su lado en el cielo y que a plena luz del día no se ven. Fue una primera prueba de la nueva teoría de la gravedad de Einstein.",
+      "p6": "En Tarifa la totalidad termina al cabo de unos 4 minutos y 39 segundos. La primera perla brillante vuelve a asomar casi arriba del todo, toca ponerse otra vez las gafas, y la sombra ya va por el Mediterráneo, camino de Argelia. Pulsa ahora «La corona» y después «En el espacio». El reloj se queda en el mismo momento, pero el Sol negro sobre Tarifa se convierte en una pequeña mancha oscura sobre el estrecho de Gibraltar. Fuera de esta página, nadie puede ver las dos cosas a la vez. A quienes están dentro de la mancha les cambia el cielo entero, y desde aquí fuera es solo una sombra que pasa. Así que, si algún día tienes la oportunidad de estar ahí dentro, llévate las gafas y mira hacia arriba."
+    }
+  }
+}
