@@ -102,7 +102,7 @@ export function* composeSpace(
   const shareTrue = new Ease(SHRINK_S, stillness);
   const monthly = new Ease(EASE_S.month, stillness);
   const dressed = new Ease(EASE_S.dress, stillness);
-  const middle = new Vector2();
+  const [middle, size] = [new Vector2(), new Vector2()];
   const [turnedFrom, turned] = [new Quaternion(), new Quaternion()];
   let reading: SpaceReading | null = null;
   let from = glideOf(first);
@@ -169,7 +169,7 @@ export function* composeSpace(
     (measure) =>
     (...frame: Parameters<typeof measure>) => {
       measure(...frame);
-      limbs.face(frame[2]);
+      limbs.face(frame[2], frame[0].getSize(size).y);
     }
   )(stars.onBeforeRender);
   setState(first);
