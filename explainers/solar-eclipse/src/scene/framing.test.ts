@@ -1,6 +1,6 @@
 import { PerspectiveCamera, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
-import { FULL_TURN } from '@core/math';
+import { FULL_TURN, easeInOutCubic } from '@core/math';
 import { applyLens, lensSlope } from '@core/scene/lens';
 import type { ViewportSize } from '@core/scene/lens';
 import { MONTH_IDS } from '../ids';
@@ -14,6 +14,7 @@ import {
   drawnDistance,
   pathHeight,
 } from '../model';
+import { CameraGlide } from './cameraGlide';
 import { FIELD_DEG, areaOf, isSmall, poseOf } from './framing';
 import type { ViewPose } from './framing';
 import { azel, moonOnStage, vectorOf } from './stage';
@@ -25,6 +26,7 @@ const TOLERANCE_PX = 1;
 const SKY_M = 100_000;
 const SUN_DEG = 0.27;
 const EARTH_AIR = 1.01;
+const GLIDE_STEPS = 24;
 
 const STATES: Readonly<Record<CameraView, readonly [Change, units: readonly number[]]>> = {
   shadow: [{}, [0, 14, 26, 50, 88, 100]],
@@ -59,11 +61,21 @@ function cameraFor({ position, target, zoom, near, far }: ViewPose, size: Viewpo
   return camera;
 }
 
+function onStage(point: Vector3, pose: ViewPose, size: ViewportSize) {
+  const { x, y, z } = point.clone().project(cameraFor(pose, size));
+  const [across, down] = [((x + 1) / 2) * size.width, ((1 - y) / 2) * size.height];
+  return { across, down, inFront: Math.abs(z) < 1 };
+}
+
+function isOnStage(point: Vector3, pose: ViewPose, size: ViewportSize): boolean {
+  const { across, down, inFront } = onStage(point, pose, size);
+  return inFront && across > 0 && across < size.width && down > 0 && down < size.height;
+}
+
 function expectClear(point: Vector3, state: AssemblyState, size: ViewportSize): void {
   const { width, height, safe } = size;
-  const { x, y, z } = point.clone().project(cameraFor(poseOf(state, areaOf(size)), size));
-  const [across, down] = [((x + 1) / 2) * width, ((1 - y) / 2) * height];
-  expect(Math.abs(z)).toBeLessThan(1);
+  const { across, down, inFront } = onStage(point, poseOf(state, areaOf(size)), size);
+  expect(inFront).toBe(true);
   expect(across).toBeGreaterThan(safe.left - TOLERANCE_PX);
   expect(across).toBeLessThan(width - safe.right + TOLERANCE_PX);
   expect(down).toBeGreaterThan(safe.top - TOLERANCE_PX);
@@ -128,6 +140,49 @@ describe('views from space', () => {
     );
     expect(Math.min(...distances) / Math.max(...distances)).toBeGreaterThan(0.8);
   });
+
+  it.each(EVERY_STAGE)(
+    'lay the true distance across the stage in sunlight on %s',
+    (_name, size) => {
+      const { width, height, safe } = size;
+      const room = Math.hypot(width - safe.left - safe.right, height - safe.top - safe.bottom);
+      statesOf('far').forEach((state) => {
+        const pose = poseOf(state, areaOf(size));
+        const moon = vectorOf(moonOnStage(spaceOf(state), 1));
+        const [here, there] = [new Vector3(), moon].map((point) => onStage(point, pose, size));
+        const length = Math.hypot(there.across - here.across, there.down - here.down);
+        expect(length / room).toBeGreaterThan(0.7);
+        const away = pose.position.clone().sub(moon.clone().multiplyScalar(0.5)).normalize();
+        expect(away.z).toBeGreaterThan(0);
+        expect(away.z).toBeLessThan(0.5);
+      });
+    },
+  );
+
+  it.each(EVERY_STAGE)(
+    'never lose both bodies on the way to the true distance on %s',
+    (_name, size) => {
+      const area = areaOf(size);
+      [14, 26, 50, 80].forEach((unit) => {
+        const [near, far] = [OPENING, { ...OPENING, distance: 'true' } as const].map((inputs) =>
+          assemblyStateOf(inputs, unit),
+        );
+        [
+          { from: near, to: far, shareAt: (gone: number) => gone },
+          { from: far, to: near, shareAt: (gone: number) => 1 - gone },
+        ].forEach(({ from, to, shareAt }) => {
+          const goal = poseOf(to, area);
+          const glide = new CameraGlide(poseOf(from, area), goal, 1);
+          for (let step = 1; step <= GLIDE_STEPS; step += 1) {
+            const pose = { ...goal, ...glide.towards(goal, 1 / GLIDE_STEPS) };
+            const share = easeInOutCubic(shareAt(step / GLIDE_STEPS));
+            const moon = vectorOf(moonOnStage(spaceOf(to), share));
+            expect([new Vector3(), moon].some((point) => isOnStage(point, pose, size))).toBe(true);
+          }
+        });
+      });
+    },
+  );
 
   it.each(EVERY_STAGE)('hold the whole Earth for the marker on %s', (_name, size) => {
     (['probe', 'globe'] as const).flatMap(statesOf).forEach((state) => {

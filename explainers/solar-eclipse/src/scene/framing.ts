@@ -23,6 +23,7 @@ export interface Ball {
 
 export interface ViewArea {
   readonly slopes: FramingSlopes;
+  readonly pixel: number;
   readonly small: boolean;
 }
 
@@ -49,7 +50,12 @@ export function isSmall({ width, height, safe }: ViewportSize): boolean {
 }
 
 export function areaOf(size: ViewportSize): ViewArea {
-  return { slopes: framingSlopes(size, lensSlope(FIELD_DEG)), small: isSmall(size) };
+  const slope = lensSlope(FIELD_DEG);
+  return {
+    slopes: framingSlopes(size, slope),
+    pixel: (2 * slope) / size.height,
+    small: isSmall(size),
+  };
 }
 
 export const PLANES = {
@@ -62,7 +68,6 @@ export const MARGIN = 1.06;
 
 export const HEADINGS = {
   shadow: { small: [-18, 7], wide: [-10, 17] },
-  far: { small: [-3.2, 1.2], wide: [-1.4, 2.2] },
   months: { small: [74, 9], wide: [66, 12] },
   globe: { small: [-10, 18], wide: [-10, 18] },
 } as const satisfies Partial<Record<SpaceView, Record<'small' | 'wide', Heading>>>;
@@ -73,7 +78,7 @@ const PICTURE: Reach = { least: 0.4, most: 2.5 };
 
 export const REACH: Readonly<Record<CameraView, Reach>> = {
   shadow: LOOSE,
-  far: { least: 0.985, most: 1.3 },
+  far: LOOSE,
   months: LOOSE,
   probe: LOOSE,
   spot: LOOSE,
@@ -175,7 +180,6 @@ export function fitSpheres(
 
 const EARTH_ROOM = { shadow: 1.02, probe: 1.05, globe: 1.04, months: 1.1 } as const;
 const MOON_ROOM = MOON_RADIUS * 1.03;
-const BESIDE_THE_MOON = 0.6;
 const PATH_TOP = { height: 5.3, along: 6.4, radius: 0.3 } as const;
 const PATH_POINTS = 24;
 const PROBE_HEADING = { aside: -25, height: 30 } as const;
@@ -184,6 +188,8 @@ const SPOT_DISTANCE = { small: 1.7, wide: 2 } as const;
 const PAIR_APART = 0.5;
 const SHADOW_MARGIN = 1.03;
 const FOLLOWS_THE_MOON = 0.8;
+const TOWARDS_THE_SUN = { small: 0.42, wide: 0.28 } as const;
+const FAR_ROOM_PX = { top: 48, right: 34, bottom: 12, left: 12 } as const;
 
 function earth(radius: number): Ball {
   return { at: ORIGIN, radius };
@@ -218,6 +224,37 @@ function besideTheMoon([aside, height]: Heading, reading: SpaceReading): Heading
   return [aside + FOLLOWS_THE_MOON * toDegrees(Math.atan2(x, z)), height];
 }
 
+function acrossTheStage({ horizontal, vertical }: FramingSlopes, sunwards: number): Vector3 {
+  const steepness = (vertical / horizontal) ** 2;
+  const across = Math.sqrt((steepness + sunwards ** 2) / (1 + steepness));
+  const flat = sunwards / across;
+  const aside = -Math.sqrt(1 - across ** 2);
+  return new Vector3(aside * flat, Math.sqrt(1 - flat ** 2), sunwards);
+}
+
+function fromTheSide(moon: Ball, { slopes, pixel, small }: ViewArea): CameraPose {
+  const { top, right, bottom, left } = FAR_ROOM_PX;
+  const room: FramingSlopes = {
+    horizontal: slopes.horizontal - (pixel * (left + right)) / 2,
+    vertical: slopes.vertical - (pixel * (top + bottom)) / 2,
+  };
+  const direction = acrossTheStage(room, TOWARDS_THE_SUN[small ? 'small' : 'wide']);
+  const middle = moon.at.clone().multiplyScalar(0.5);
+  const balls = [earth(EARTH_ROOM.shadow), moon].map(({ at, radius }) => ({
+    at: at.clone().sub(middle),
+    radius,
+  }));
+  const { position, target } = fitSpheres(direction, balls, room, 1);
+  const look = target.clone().sub(position);
+  const depth = look.length();
+  const aside = look.clone().cross(UP).normalize();
+  const above = aside.clone().cross(look).normalize();
+  target
+    .addScaledVector(aside, (depth * pixel * (right - left)) / 2)
+    .addScaledVector(above, (depth * pixel * (top - bottom)) / 2);
+  return { position: position.add(middle), target: target.add(middle) };
+}
+
 function placeTarget({ pin, spot }: SpaceReading): Vector3 {
   const from = vectorOf(pin?.at ?? spot?.at ?? [0, 0, 1]);
   if (!pin || !spot) return from;
@@ -243,11 +280,7 @@ function spacePose(view: SpaceView, reading: SpaceReading, area: ViewArea): Came
         SHADOW_MARGIN,
       );
     case 'far':
-      return fit(
-        HEADINGS.far[size],
-        [earth(EARTH_ROOM.shadow), moon(1)],
-        reading.moon.distance + BESIDE_THE_MOON,
-      );
+      return fromTheSide(moon(1), area);
     case 'months':
       return fitSpheres(headingVector(HEADINGS.months[size]), PATH_BALLS, {
         horizontal: slopes.horizontal / PATH_LENS,
