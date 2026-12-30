@@ -1,10 +1,10 @@
-import { InstancedMesh, Matrix4 } from 'three';
 import type { Group } from 'three';
 import type { Steps } from '@core/scene/pacing';
 import { anchorAt, namedGroup } from '@core/scene/parts';
 import { LAUNCHER, PAD_FOCUS } from '../../../model/scale';
 import { LAYERS, LIGHTNING_PLACES } from '../../constants';
 import { FINISHES } from '../../finishes';
+import { joined } from '../../geometry/solids';
 import { STEEL } from '../../shaders/skin';
 import type { PartContext, SceneUnit } from '../context';
 import { Skins } from '../skin';
@@ -21,7 +21,7 @@ export interface Pad extends SceneUnit {
 }
 
 export function* buildPad(context: PartContext): Steps<Pad> {
-  const { tracker, anchors } = context;
+  const { anchors } = context;
   const skins = new Skins(context);
   const group = namedGroup('pad');
   const steel = (geometry: Parameters<Skins['mesh']>[1]) =>
@@ -54,15 +54,9 @@ export function* buildPad(context: PartContext): Steps<Pad> {
     hinge.add(mast);
     return { hinge, side };
   });
-  const single = steel(lightningGeometry());
-  const poles = tracker.track(
-    new InstancedMesh(single.geometry, single.material, LIGHTNING_PLACES.length),
-  );
-  const at = new Matrix4();
-  LIGHTNING_PLACES.forEach(([x, z], index) =>
-    poles.setMatrixAt(index, at.makeTranslation(x, 0, z)),
-  );
-  poles.receiveShadow = true;
+  const pole = lightningGeometry();
+  const poles = steel(joined(LIGHTNING_PLACES.map(([x, z]) => pole.clone().translate(x, 0, z))));
+  poles.castShadow = false;
   group.add(mound, tower, arms, deck, trench, yard, poles);
   anchors.set('launchTower', anchorAt(group, -5.6, 92, LAUNCHER.tower.z + 6));
   return {

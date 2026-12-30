@@ -180,7 +180,7 @@ export function buildBoosters(context: PartContext, pieces: Pieces): Boosters {
       'nozzle',
       joined([detailGeometry(towardsCore), bellGeometry()]).translate(0, -pivot, 0),
       FINISHES.parts,
-      nozzleLook({ uFire, uChosen }, { key: 'booster', bottom: -pivot, reach: NEVER_CHOSEN }),
+      nozzleLook({ uFire, uChosen }, { bottom: -pivot, reach: NEVER_CHOSEN }),
     );
     group.add(details);
     const [frame, grain] = insides.meshes(skins);

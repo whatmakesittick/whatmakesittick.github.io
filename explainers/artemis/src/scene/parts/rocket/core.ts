@@ -286,7 +286,7 @@ export function buildCore(context: PartContext, piece: Piece): CoreBody {
     'engines',
     place(enginesGeometry()),
     FINISHES.nozzle,
-    nozzleLook({ uChosen, uFire }, { key: 'engines', bottom: -pivot, reach: ENGINE_REACH }),
+    nozzleLook({ uChosen, uFire }, { bottom: -pivot, reach: ENGINE_REACH }),
   );
   group.add(aft, fittings, engines);
   ENGINE_IDS.forEach((id) => {
