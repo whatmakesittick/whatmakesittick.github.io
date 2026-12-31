@@ -1,10 +1,7 @@
-import { FLOOR_SAMPLES_M, TALLEST_M } from '../constants';
-import { AIR_GLSL, DICE_GLSL, FIRE_GLSL, GRAIN_GLSL, SCALE_GLSL, f } from './glsl';
+import { TALLEST_M } from '../constants';
+import { AIR_GLSL, DICE_GLSL, FIRE_GLSL, GRAIN_GLSL, LAND_GLSL, SCALE_GLSL, f } from './glsl';
 
-const [FLOOR_NEAR_M, FLOOR_FAR_M] = FLOOR_SAMPLES_M;
-
-const FLIGHT_GLSL = /* glsl */ `
-uniform highp sampler3D uNoise;
+const FOUNTAIN_GLSL = /* glsl */ `
 uniform float uHeight;
 uniform float uFoot;
 uniform float uVent;
@@ -14,7 +11,15 @@ uniform float uSeed;
 uniform vec2 uLean;
 uniform vec2 uView;
 uniform float uPixel;
-const float JETS = 8.;
+const float TURN = 6.2831853;
+vec2 tiltOf(float seed) { return vec2(cos(seed * 2.4), sin(seed * 2.4)); }
+float foldAt(float turn, float drop) {
+  return texture(uNoise, vec3(turn * 1.7, drop * .0016, uSeed * .31)).g - .5;
+}
+`;
+
+const FLIGHT_GLSL = /* glsl */ `
+const float JETS = 9.;
 float lull(float at, float lane) {
   return textureLod(uNoise, vec3(at * .031, lane * .377 + uSeed * .13, .37), 0.).g * 2. - 1.;
 }
@@ -24,20 +29,13 @@ float fallen(float seconds, float limit) {
 }
 `;
 
-const FOLD_GLSL = /* glsl */ `
-vec2 tiltOf(float seed) { return vec2(cos(seed * 2.4), sin(seed * 2.4)); }
-float foldAt(float turn, float drop) {
-  return texture(uNoise, vec3(turn * 1.7, drop * .0016, uSeed * .31)).g - .5;
-}
-`;
-
 export const CLOT_VERTEX = /* glsl */ `
 ${SCALE_GLSL}
 ${AIR_GLSL}
 ${DICE_GLSL}
 ${FIRE_GLSL}
+${FOUNTAIN_GLSL}
 ${FLIGHT_GLSL}
-${FOLD_GLSL}
 varying vec3 vTone;
 varying vec4 vShape;
 varying float vCover;
@@ -52,23 +50,24 @@ void main() {
   vec4 a = dice(vec2(id, turn + uSeed));
   vec4 b = dice(vec2(id + 7.3, turn * 1.7 + uSeed));
   float jet = floor(a.x * JETS);
-  float stray = step(.55, a.y);
+  float stray = step(.6, a.y);
   float turnBy = jet * 2.399963 + uSeed + .7 * lull(born * .3, jet + 20.);
   vec2 lane = vec2(cos(turnBy), sin(turnBy)) * sqrt((jet + .3) / JETS);
-  float spin = a.z * 6.2831853;
+  float spin = a.z * TURN;
   vec2 wide = vec2(cos(spin), sin(spin)) * sqrt(a.w);
-  vec2 way = mix(lane * .86 + wide * .3, wide * mix(.92, 1.3, a.w * a.w * a.w), stray);
+  vec2 way = mix(lane * .92 + wide * .27, wide * mix(.92, 1.36, a.w * a.w * a.w), stray);
   float aside = length(way);
-  float swing = lull(born, jet) * .8 + lull(born * 3.1, jet + 9.) * .4;
+  float swing = lull(born, jet) * .8 + lull(born * 3.1, jet + 9.) * .5;
   float speed = .99 * sqrt(2. * GRAVITY * uHeight) * (1. - .15 * aside * aside - .11 * dot(way, tiltOf(uSeed))) * (1. + uSwing * swing);
-  speed *= mix(.5, 1.03, pow(b.x, mix(.27, .2, frail))) + .06 * step(.985, b.y);
+  speed *= mix(.5, 1.03, pow(b.x, mix(.24, .2, frail))) + .06 * step(.985, b.y);
   float apex = speed / GRAVITY;
   float falling = max(age - apex, 0.);
   float rising = min(age, apex);
   float limit = mix(80., 9., pow(frail, .4)) * mix(.8, 1.15, b.z);
   float up = speed * rising - .5 * GRAVITY * rising * rising - fallen(falling, limit);
   float whole = 2. * sqrt(2. * uHeight / GRAVITY);
-  vec2 drift = way * uVent + (way * (uFoot - uVent) + uLean * uHeight) * age / whole;
+  float flight = age / whole;
+  vec2 drift = way * uVent + (way * (uFoot - uVent) + uLean * uHeight) * flight * (.62 + .38 * flight);
   drift += uWind * falling * frail * (.7 + .6 * b.y);
   vec3 swirl = textureLod(uNoise, vec3(way * .35, born * .021) + uSeed * .17, 0.).gra - .5;
   vec3 at = vec3(drift.x, up, drift.y) + swirl * vec3(1.6, .8, 1.6) * min(age, 12.) * min(uHeight / 120., 1.);
@@ -78,7 +77,7 @@ void main() {
   vec4 next = projectionMatrix * modelViewMatrix * vec4((at + speedAt * .04) * METRE, 1.);
   vec2 run = (next.xy / next.w - here.xy / here.w) * uView * .5;
   float rag = step(.97, a.y) * smoothstep(.4, .9, aside);
-  float lump = mix(.32, 1.15, b.w * b.w * b.w) * (1. + 1.4 * rag) * mix(1., .5, sqrt(frail));
+  float lump = mix(.3, 1.05, b.w * b.w * b.w) * (1. + 1.3 * rag) * mix(1., .5, sqrt(frail));
   lump *= mix(.4, 1., clamp(uHeight / 160., 0., 1.));
   float size = lump * METRE * uPixel / here.w;
   float shown = max(size, 1.1);
@@ -89,7 +88,7 @@ void main() {
   vec2 along = pull > .01 ? run / pull : vec2(0., 1.);
   float cooling = mix(.02, .044, aside * aside) * mix(1.3, .75, b.w) + .09 * frail;
   float bright = 1.02 - age * cooling + .3 * (b.y - .5) - .12 * aside + .3 * lull(born * .4 + 60., jet + 4.);
-  bright += 1.1 * foldAt(atan(drift.y, drift.x) / 6.2831853, up + uTime * 42.) * smoothstep(0., .5, aside);
+  bright += 1.1 * foldAt(atan(drift.y, drift.x) / TURN, up + uTime * 42.) * smoothstep(0., .5, aside);
   bright -= .2 * smoothstep(.35, 1., up / max(uHeight, 1.)) * (1. - .7 * uNight);
   bright += uHeat + .24 * exp(-max(up, 0.) / 13.);
   float among = smoothstep(1.1, .5, length(drift) / uFoot);
@@ -97,7 +96,7 @@ void main() {
   vTone = fireTone(felt * mix(.77, 1.12, uNight));
   vShape = vec4(along, reach / shown, fract(b.x * 7. + b.z));
   vCover = min(size / shown, 1.) * mix(1., smoothstep(-.35, .1, bright), uNight);
-  float alive = step(.0001, uHeight) * step(-60., up) * step(0., here.w);
+  float alive = step(1., uHeight) * step(-60., up) * step(0., here.w);
   gl_Position = alive > .5 ? here : vec4(2., 2., 2., 1.);
   gl_PointSize = reach + 1.;
 }
@@ -123,70 +122,80 @@ void main() {
 export const BODY_VERTEX = /* glsl */ `
 ${SCALE_GLSL}
 ${AIR_GLSL}
-uniform float uHeight;
-uniform float uFoot;
-uniform vec2 uLean;
-varying vec2 vAt;
-varying float vTurn;
-varying float vLean;
-const float BELOW = 30.;
+${LAND_GLSL}
+${FOUNTAIN_GLSL}
+uniform float uSheer;
+varying vec3 vPlace;
+varying vec3 vOut;
+varying vec3 vSeen;
+varying float vOver;
+float wideAt(float h) {
+  float back = sqrt(1. - h);
+  float wide = uVent + (uFoot - uVent) * (.5 + .5 * back) * (.8 + .2 * back);
+  return wide * min(1., sqrt(max(1. - sqrt(h), 0.) / .17)) * (1. + .3 * exp(-h * uHeight / 14.));
+}
 void main() {
-  vec3 middle = modelMatrix[3].xyz;
-  vec2 away = cameraPosition.xz - middle.xz;
-  vec2 across = normalize(vec2(away.y, -away.x));
-  vLean = dot(across, uLean) * uHeight;
-  vTurn = atan(across.y, across.x) / 6.2831853;
-  vAt = vec2(position.x * (uFoot * 1.25 + abs(vLean)) + vLean * .5, mix(-BELOW, uHeight * 1.08, position.y));
-  float low = 1. - clamp(vAt.y / uHeight, 0., 1.);
-  vec2 drift = across * vAt.x + normalize(away) * uFoot * .85 * low * low * low;
-  vec3 at = middle + vec3(drift.x, vAt.y, drift.y) * METRE;
-  gl_Position = projectionMatrix * viewMatrix * vec4(at, 1.);
+  float angle = position.x * TURN;
+  float h = position.y;
+  vec2 way = vec2(cos(angle), sin(angle));
+  float bulge = textureLod(uNoise, vec3(way * .28 + uSeed, uTime * .05 + h * .3), 0.).g - .5;
+  float tall = uHeight * (1.03 - .16 * dot(way, tiltOf(uSeed)) * (1. - h));
+  float wide = wideAt(h) * mix(.92, 1.24, uSheer) * (1. + bulge * .5);
+  vec2 lean = uLean * uHeight * (1. - .5 * h);
+  vec2 off = way * wide + lean;
+  vec4 middle = modelMatrix * vec4(0., 0., 0., 1.);
+  float base = (landAt(middle.xz + off * METRE) - middle.y) / METRE;
+  float up = mix(base - 3., tall, h);
+  float slope = (wideAt(min(h + .03, 1.)) - wideAt(max(h - .03, 0.))) / max(.06 * uHeight, 1.);
+  vOut = normalize(vec3(way.x, -slope, way.y));
+  vPlace = vec3(position.x, up, h);
+  vOver = up - base;
+  vec4 world = middle + vec4(vec3(off.x, up, off.y) * METRE, 0.);
+  vSeen = cameraPosition - world.xyz;
+  gl_Position = projectionMatrix * viewMatrix * world;
 }
 `;
 
 export const BODY_FRAGMENT = /* glsl */ `
 ${AIR_GLSL}
 ${FIRE_GLSL}
-uniform highp sampler3D uNoise;
-uniform float uHeight;
-uniform float uFoot;
-uniform float uVent;
-uniform float uHeat;
-uniform float uSeed;
-varying vec2 vAt;
-varying float vTurn;
-varying float vLean;
-${FOLD_GLSL}
+${FOUNTAIN_GLSL}
+uniform float uSheer;
+varying vec3 vPlace;
+varying vec3 vOut;
+varying vec3 vSeen;
+varying float vOver;
 float speckle(vec2 at, float finest, float layer) {
-  return textureLod(uNoise, vec3(at * vec2(.05, .034) * finest, layer), 0.).a * .62 + texture(uNoise, vec3(at * vec2(.0145, .0075), layer + .4)).a * .38;
+  return textureLod(uNoise, vec3(at * vec2(.06, .036) * finest, layer), 0.).a * .62 + texture(uNoise, vec3(at * vec2(.0165, .0075), layer + .4)).a * .38;
 }
 void main() {
-  float h = clamp(vAt.y / uHeight, 0., 1.);
-  float back = sqrt(1. - h);
-  float wide = (uVent + (uFoot - uVent) * (1. + back) * .5) * .9;
-  float x = (vAt.x - vLean * (1. + back) * .5) / wide;
-  float bulge = asin(clamp(x, -.999, .999)) / 6.2831853;
-  float turn = bulge + vTurn;
-  vec2 shell = vec2(turn * 300., vAt.y + uTime * 42.);
-  vec2 heart = vec2(vAt.x + vTurn * 300., vAt.y - uTime * 55.);
+  float facing = clamp(dot(normalize(vOut), normalize(vSeen)), 0., 1.);
+  float open = facing * facing;
+  float turn = vPlace.x;
+  float h = vPlace.z;
+  vec2 right = normalize(vec2(vSeen.z, -vSeen.x));
+  float x = dot(vOut.xz, right) * uFoot;
+  vec2 shell = vec2(turn * 330., vPlace.y + uTime * mix(42., 34., uSheer));
+  vec2 heart = vec2(x + uSeed * 90., vPlace.y - uTime * 55.);
   float fold = foldAt(turn, shell.y);
-  float jet = texture(uNoise, vec3(vAt.x * .009 + uSeed, heart.y * .0021, .7)).g;
-  float finest = min(1., .95 / max(fwidth(vAt.y), .001));
-  float near = speckle(shell, finest, uSeed * .23);
+  float jet = texture(uNoise, vec3(x * .009 + uSeed, heart.y * .0021, .7)).g;
+  float finest = min(1., .95 / max(fwidth(vPlace.y), .001));
+  float near = speckle(shell, finest, uSeed * .23 + uSheer * .37);
   float deep = mix(.5, speckle(heart, finest, uSeed * .23 + .5), mix(.6, 1., finest));
-  float open = 1. - x * x;
-  float crown = texture(uNoise, vec3(vAt.x * .015 + uSeed, uTime * .06, .2)).g - .5;
-  float top = 1.06 - .4 * x * x - .2 * x * dot(vec2(cos(vTurn * 6.2831853), sin(vTurn * 6.2831853)), tiltOf(uSeed)) + crown * .24 + (jet - .5) * .2;
-  float ends = (top - h) * 4.;
-  float solid = min(open * 1.5 - 2. * smoothstep(60., 25., uHeight), ends) + (near - .5) * mix(3.8, 2., clamp(ends, 0., 1.)) + fold * .25;
+  float crown = texture(uNoise, vec3(turn * 1.4 + uSeed, uTime * .06, .2)).g - .5;
+  float ends = (1. + crown * .5 + (jet - .5) * .3 - h) * mix(4., 2.6, uSheer);
+  float low = smoothstep(60., 25., uHeight) * 2.;
+  float rooted = smoothstep(-1., 9., vOver + (near - .5) * 14.);
+  float solid = min(open * 1.7 + .12 - low, ends) + (near - .5) * mix(3.8, 2., clamp(ends, 0., 1.)) + fold * .25;
+  float sheer = (near - .5) * 3.4 + fold * 1.4 + min(ends, 1.) * .5 - .5 - low;
+  solid = mix(solid, sheer, uSheer) - (1. - rooted) * 1.6;
   float cover = clamp((solid - .66) / max(fwidth(solid), .02) + .5, 0., 1.);
   if (cover < .1) discard;
   float hot = .22 + .7 * open + 1.3 * (jet - .5) - .12 * h + (deep - .5) * .9;
   float cool = .1 + .42 * open + (near - .5) * 1.1 + fold * 1.1;
   float veil = smoothstep(.34, .6, near + fold * .5 - .12 * open);
-  float bright = mix(hot, cool, veil * .7) + uHeat + .24 * exp(-max(vAt.y, 0.) / 13.);
-  vec3 tone = fireTone(bright * mix(.77, 1.12, uNight));
-  gl_FragColor = vec4(tone, cover);
+  float bright = mix(mix(hot, cool, veil * .7), cool - .06 + .2 * uNight, uSheer) + uHeat + .26 * exp(-max(vOver, 0.) / 13.);
+  gl_FragColor = vec4(fireTone(bright * mix(.77, 1.12, uNight)), cover);
 }
 `;
 
@@ -195,13 +204,8 @@ ${SCALE_GLSL}
 ${AIR_GLSL}
 ${DICE_GLSL}
 ${FIRE_GLSL}
-attribute vec2 floors;
-uniform float uHeight;
-uniform float uFoot;
-uniform float uHeat;
-uniform float uSeed;
-uniform vec2 uView;
-uniform float uPixel;
+${LAND_GLSL}
+${FOUNTAIN_GLSL}
 varying vec3 vTone;
 varying vec4 vShape;
 varying float vCover;
@@ -212,14 +216,15 @@ void main() {
   vec4 a = dice(vec2(position.x, turn + uSeed));
   vec4 b = dice(vec2(position.x + 3.1, turn + uSeed));
   float force = sqrt(clamp(uHeight / ${f(TALLEST_M)}, 0., 1.4));
-  float ring = mix(mix(.2, .62, force), mix(.85, 1.18, force), pow(a.x, .7));
+  float ring = mix(mix(.2, .62, force), mix(.95, 1.5, force), pow(a.x, .8));
   float far = uFoot * ring;
   vec2 way = vec2(cos(position.z), sin(position.z));
-  float ground = mix(floors.x, floors.y, clamp((far - ${f(FLOOR_NEAR_M)}) / ${f(FLOOR_FAR_M - FLOOR_NEAR_M)}, 0., 1.2));
+  vec4 middle = modelMatrix * vec4(0., 0., 0., 1.);
   float rise = mix(3., 17., a.y * a.y * a.y) * (.35 + .65 * force);
   vec2 aside = (way * a.z + (b.xy - .5) * 1.4) * rise * .55;
   float up = rise * age - .5 * GRAVITY * age * age;
   vec2 drift = way * far + aside * age;
+  float ground = (landAt(middle.xz + way * far * METRE) - middle.y) / METRE;
   vec4 here = projectionMatrix * modelViewMatrix * vec4(vec3(drift.x, ground + up, drift.y) * METRE, 1.);
   float next = up + (rise - GRAVITY * age) * .05;
   vec4 then = projectionMatrix * modelViewMatrix * vec4(vec3(drift.x + aside.x * .05, ground + next, drift.y + aside.y * .05) * METRE, 1.);
@@ -267,9 +272,9 @@ void main() {
 export const DOME_VERTEX = /* glsl */ `
 ${SCALE_GLSL}
 ${AIR_GLSL}
-uniform highp sampler3D uNoise;
+${LAND_GLSL}
 uniform float uDome;
-uniform float uVent;
+uniform float uDomeWide;
 uniform float uSeed;
 varying vec3 vWell;
 varying vec3 vTurn;
@@ -283,19 +288,19 @@ float domeAt(vec2 at) {
 void main() {
   vec2 at = position.xz;
   float up = domeAt(at);
-  float side = uVent * 1.25;
   vec2 gap = vec2(.05, 0.);
-  vec3 n = normalize(vec3(up - domeAt(at + gap.xy), .05 * side, up - domeAt(at + gap.yx)));
+  vec3 n = normalize(vec3(up - domeAt(at + gap.xy), .05 * uDomeWide, up - domeAt(at + gap.yx)));
   vWell = vec3(at, up);
   vTurn = n;
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(vec3(at.x * side, up, at.y * side) * METRE, 1.);
+  vec4 world = modelMatrix * vec4(vec3(at.x, 0., at.y) * uDomeWide * METRE, 1.);
+  world.y = max(world.y, landAt(world.xz)) + up * METRE;
+  gl_Position = projectionMatrix * viewMatrix * world;
 }
 `;
 
 export const DOME_FRAGMENT = /* glsl */ `
 ${AIR_GLSL}
 ${FIRE_GLSL}
-uniform highp sampler3D uNoise;
 uniform float uHeat;
 uniform float uSeed;
 varying vec3 vWell;
@@ -310,5 +315,33 @@ void main() {
   float bright = 1.3 - .34 * r * r + (skin - .5) * .8 + (streak - .5) * .2 - smoothstep(.3, .05, tears) * .2;
   bright += .22 * (vTurn.y - .8) + uHeat;
   gl_FragColor = vec4(fireTone(bright * mix(.8, 1.1, uNight)), 1.);
+}
+`;
+
+export const FLAME_VERTEX = /* glsl */ `
+${SCALE_GLSL}
+uniform float uFlame;
+varying vec2 vAt;
+void main() {
+  vAt = position.xy;
+  vec4 seen = modelViewMatrix * vec4(0., 0., 0., 1.);
+  seen.xy += position.xy * vec2(9., 26.) * METRE * (.4 + .6 * uFlame);
+  gl_Position = projectionMatrix * seen;
+}
+`;
+
+export const FLAME_FRAGMENT = /* glsl */ `
+${AIR_GLSL}
+uniform float uFlame;
+uniform float uSeed;
+varying vec2 vAt;
+void main() {
+  float up = vAt.y;
+  vec4 lick = texture(uNoise, vec3(vAt.x * .3 + uSeed, up * .35 - uTime * .55, uTime * .1));
+  float x = vAt.x + (lick.g - .5) * 1.5 * up;
+  float body = 1. - abs(x) / max(.55 * (1. - up) * (.5 + lick.r), .001);
+  float glow = clamp(body, 0., 1.) * smoothstep(0., .12, up) * smoothstep(1., .35, up);
+  vec3 tone = mix(vec3(.16, .34, 1.), vec3(1., .72, .25), smoothstep(.15, .6, up + (lick.a - .5) * .4));
+  gl_FragColor = vec4(tone * glow * uFlame * mix(.35, .9, uNight), 1.);
 }
 `;

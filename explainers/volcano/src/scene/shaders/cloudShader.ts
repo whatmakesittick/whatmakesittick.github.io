@@ -1,4 +1,13 @@
-import { AIR_GLSL, FIRELIGHT_GLSL, GRAIN_GLSL, HAZE_GLSL, SCALE_GLSL, SEEN_GLSL, f } from './glsl';
+import {
+  AIR_GLSL,
+  FIRELIGHT_GLSL,
+  GRAIN_GLSL,
+  LAND_GLSL,
+  SCALE_GLSL,
+  SEEN_GLSL,
+  SKY_GLSL,
+  f,
+} from './glsl';
 
 const FAR_M = 400000;
 
@@ -11,9 +20,7 @@ void main() {
 `;
 
 const SHAPE_GLSL = /* glsl */ `
-uniform highp sampler3D uNoise;
-uniform sampler2D uGround;
-uniform vec4 uGroundBox;
+const float SLANT = .42;
 uniform vec3 uStem;
 uniform vec2 uFoot;
 uniform vec2 uSpan;
@@ -22,12 +29,12 @@ uniform vec4 uCap;
 uniform vec4 uVeil;
 uniform vec4 uDust;
 uniform float uDustFrom;
-uniform vec2 uWay;
 uniform float uDense;
 uniform float uPace;
 uniform float uThin;
+uniform float uThick;
 
-float groundAt(vec2 at) { return texture(uGround, (at - uGroundBox.xy) * uGroundBox.zw).r; }
+float groundAt(vec2 at) { return landAt(inBox(at * METRE)) / METRE; }
 float lumpsAt(vec3 spot, bool fine) {
   vec4 big = texture(uNoise, spot);
   if (!fine) return big.r;
@@ -57,7 +64,10 @@ Gas gasPlace(vec3 p) {
   float far = sqrt(dot(gas.off, gas.off) / (gas.wide * gas.wide) + head * head + below * below);
   if (uCap.w > 0.) {
     float aside = length(p.xz - middleAt(uCap.x - uStem.y)) / uCap.z;
-    far = min(far, length(vec2(aside, (p.y - uCap.x) / (uCap.y * mix(1.15, .55, min(aside, 1.))))));
+    float over = (p.y - uCap.x) / uCap.y;
+    over /= over > 0. ? mix(1.35, .9, smoothstep(0., .42, aside)) : .85;
+    float rim = aside * aside;
+    far = min(far, sqrt(rim * rim + over * over));
   }
   gas.coat = 1. - far;
   return gas;
@@ -66,7 +76,7 @@ Gas gasPlace(vec3 p) {
 float gasDense(Gas gas, bool fine) {
   float grown = uBody.z > .001 ? log(gas.wide / uBody.x) / uBody.z : gas.up / uBody.x;
   vec3 spot = vec3(gas.from.x / gas.wide, grown - uTime * uPace, gas.from.y / gas.wide) * .36;
-  float thin = mix(uThin, 1., smoothstep(.0, .22, gas.up / uBody.y));
+  float thin = mix(uThin, uThick, smoothstep(.0, .22, gas.up / uBody.y));
   float lumps = lumpsAt(spot, fine);
   float dense = gas.coat * 1.2 + (lumps - .5) * mix(2.6, 1.9, thin);
   return clamp(dense * mix(1.2, 3., thin), 0., 1.) * thin;
@@ -80,17 +90,20 @@ vec2 leeOf(vec3 p) {
 float veilPlace(vec3 p, vec2 lee) {
   float down = max(lee.x, 0.);
   float roof = uStem.y + uBody.y * pow(clamp(down / (uBody.w * uBody.y), 0., 1.2), .6667);
-  float side = abs(lee.y) / (uVeil.z + .4 * down);
-  return max(max(side, max(p.y - roof, 0.) / (uBody.x + down * .3)), max(uVeil.w - lee.x, 0.) / 60.);
+  float side = abs(lee.y) / (uVeil.z + .42 * down);
+  float early = max(uVeil.w - lee.x, 0.) / (uVeil.w * .6);
+  return max(length(vec2(side, early)), (p.y - roof) / (uBody.x + down * .6) + .45);
 }
 
 float veilDense(vec3 p, vec2 lee, float place) {
+  float left = lee.x + p.y * SLANT;
   float fall = p.y + uTime * 22.;
-  vec4 broad = texture(uNoise, vec3(lee.y * .0019, fall * .00035, lee.x * .0013));
-  float streak = broad.g * .7 + broad.r * .3;
-  float thread = texture(uNoise, vec3(lee.y * .0067, fall * .0009, lee.x * .0031)).g;
-  float amount = .1 + 2.4 * smoothstep(.34, .66, streak * .5 + thread * .5);
-  return uVeil.x * amount * smoothstep(1., .45, place + (thread - .5) * .7 + (broad.g - .5) * .7) * exp(-max(lee.x, 0.) / uVeil.y);
+  float sheet = texture(uNoise, vec3(lee.y * .0016, left * .0021, fall * .00012)).g;
+  float streak = texture(uNoise, vec3(lee.y * .0058, left * .0066, fall * .0004 + .4)).g;
+  float thread = texture(uNoise, vec3(lee.y * .0021, left * .0024, fall * .0006 + .7)).a;
+  float body = smoothstep(1., .1, place + (sheet - .5) * .9);
+  float amount = smoothstep(.42, .72, sheet * .45 + streak * .4 + thread * .15) * 3.4 + .12;
+  return uVeil.x * amount * body * body * exp(-max(lee.x, 0.) / uVeil.y);
 }
 
 float dustPlace(vec2 lee, float above) {
@@ -115,15 +128,17 @@ ${SCALE_GLSL}
 ${AIR_GLSL}
 ${SEEN_GLSL}
 ${FIRELIGHT_GLSL}
-${HAZE_GLSL}
+${SKY_GLSL}
+${LAND_GLSL}
 ${SHAPE_GLSL}
 uniform vec3 uEye;
 uniform mat4 uRays;
-uniform vec3 uLow;
-uniform vec3 uHigh;
+uniform vec3 uFrom;
+uniform vec3 uUpTo;
 uniform vec3 uGasTone;
 uniform vec3 uAshTone;
 uniform vec3 uDustTone;
+uniform int uSteps;
 varying vec2 vAt;
 
 float pairOf(vec2 at) { return fract(at.x * .5 + at.y * at.y * .75); }
@@ -132,8 +147,8 @@ float forward(float c, float g) { return (1. - g * g) / pow(1. + g * g - 2. * g 
 void main() {
   vec4 end = uRays * vec4(vAt, 1., 1.);
   vec3 d = normalize(end.xyz / end.w);
-  vec3 a = (uLow - uEye) / d;
-  vec3 b = (uHigh - uEye) / d;
+  vec3 a = (uFrom - uEye) / d;
+  vec3 b = (uUpTo - uEye) / d;
   vec3 near = min(a, b);
   vec3 past = max(a, b);
   float at = max(max(max(near.x, near.y), near.z), 0.);
@@ -149,7 +164,7 @@ void main() {
   float clear = 1.;
   float farSum = 0.;
   bool fresh = true;
-  for (int i = 0; i < STEPS && at < last; i++) {
+  for (int i = 0; i < uSteps && at < last; i++) {
     vec3 p = uEye + d * at;
     Gas gas = gasPlace(p);
     vec2 lee = leeOf(p);
@@ -179,7 +194,7 @@ void main() {
     float dustLoss = dustIs * 7. / uDust.z * smoothstep(-40., 130., lee.x - uDustFrom);
     float loss = gasLoss + dustLoss + veilLoss;
     if (loss * stride > .004) {
-      float shade = veilLoss > 0. ? 1.1 : 0.;
+      float shade = veilLoss > 0. ? .25 + 1.5 * smoothstep(.9, .1, veil) : 0.;
       float airy = .75;
       if (gasLoss > 0.) {
         shade += gasDense(gasPlace(p + uSun * gas.wide * .14), true) * uDense * .15;
@@ -195,8 +210,10 @@ void main() {
       }
       vec3 tone = (uGasTone * gasLoss + uDustTone * dustLoss + uAshTone * mix(.6, 1.2, smoothstep(60., 1000., lee.x)) * veilLoss) / loss;
       float sunny = exp(-shade) * .85 + exp(-shade * .2) * .17;
-      vec3 lit = uSunTone * sunny * glint * .62 + mix(uEarthTone, uSkyTone, airy) * airy * .62;
+      float high = smoothstep(uShadowM - 3200., uShadowM + 3800., p.y);
+      vec3 lit = mix(uSunTone, uHighSunTone, high) * sunny * glint * .62 + mix(uEarthTone, uSkyTone, airy) * airy * .62;
       vec3 n = normalize(vec3(gas.off.x, gas.wide * .3, gas.off.y));
+      lit += uHighSunTone * high * uNight * airy * airy * .2;
       vec3 warm = fireOn(p, gasLoss > 0. ? n : vec3(0., 1., 0.), 1.) * mix(2.2, .5, dustLoss / loss);
       if (gasLoss > 0. && warm.r > .01) {
         vec3 toFire = normalize(uFires[0].xyz - p);
@@ -204,7 +221,7 @@ void main() {
       }
       lit += warm;
       float take = 1. - exp(-loss * (gasIs > .05 ? min(stride, gas.wide * .085) : stride));
-      light += clear * take * hazed(tone * lit, at);
+      light += clear * take * tone * lit;
       farSum += clear * take * at;
       clear *= 1. - take;
       if (clear < .03) {
@@ -217,7 +234,7 @@ void main() {
   float cover = 1. - clear;
   if (cover < .003) return;
   float far = min(sqrt(farSum / cover / ${f(FAR_M)}), .999);
-  outLight = vec4(seen(light / cover) * cover, cover);
+  outLight = vec4(hazed(seen(light / cover), d, farSum / cover) * cover, cover);
   outFar = vec4(floor(far * 255.) / 255., fract(far * 255.), cover, 1.);
 }
 `;
@@ -237,12 +254,30 @@ uniform sampler2D uLight;
 uniform sampler2D uFar;
 uniform mat4 uRays;
 uniform mat4 uLens;
+uniform mat4 uDrawn;
+uniform vec3 uEye;
 uniform vec3 uAhead;
 uniform vec2 uTexel;
 uniform float uAmount;
+uniform float uMoved;
 varying vec2 vAt;
+vec2 drawnAt(vec3 p) {
+  vec4 clip = uDrawn * vec4(p, 1.);
+  return clip.xy / max(clip.w, 1e-3) * .5 + .5;
+}
+float farAt(vec2 at) {
+  vec2 texel = texture(uFar, at).rg;
+  float far = texel.r + texel.g / 255.;
+  return far * far * ${f(FAR_M)};
+}
 void main() {
   vec2 at = vAt * .5 + .5;
+  vec4 end = uRays * vec4(vAt, 1., 1.);
+  vec3 d = normalize(end.xyz / end.w);
+  if (uMoved > 0.) {
+    at = drawnAt(uEye + d * 1e6);
+    at = drawnAt(uEye + d * farAt(at));
+  }
   vec2 cell = at / uTexel - .5;
   vec2 part = fract(cell);
   vec2 corner = floor(cell) - .5;
@@ -254,8 +289,6 @@ void main() {
   for (int tap = 0; tap < 9; tap++)
     light += texture(uLight, vec2(row[tap % 3], column[tap / 3]) * uTexel) * across[tap % 3] * up[tap / 3];
   if (light.a < .004) discard;
-  vec4 end = uRays * vec4(vAt, 1., 1.);
-  vec3 d = normalize(end.xyz / end.w);
   float far = 0.;
   float whole = 1e-5;
   for (int side = 0; side < 4; side++) {

@@ -1,9 +1,9 @@
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildCloud } from './cloud';
 import type { CloudLook, CloudShape } from './cloudShape';
-import { createCamera, createEffectContext, createFakeRenderer, show } from './testing';
+import { createCamera, createPartContext, createFakeRenderer, show } from './testing';
 
-const context = createEffectContext();
+const context = createPartContext();
 const render = vi.fn();
 const renderer = createFakeRenderer(render);
 
@@ -21,6 +21,7 @@ const LOOK: CloudLook = {
   amount: 1,
   density: 14,
   thinStart: 0.02,
+  thinEnd: 1,
   pace: 0.05,
   tone: '#ffffff',
   ashTone: '#6c5640',
@@ -32,13 +33,13 @@ const LOOK: CloudLook = {
 afterAll(() => context.tracker.dispose());
 
 describe('cloud', () => {
-  const cloud = buildCloud(context, 'cloud', () => 0);
+  const cloud = buildCloud(context);
   const camera = createCamera();
+  const { uTime } = context.air.uniforms;
 
   beforeEach(() => {
-    cloud.setShape(SHAPE);
-    cloud.setLook(LOOK);
-    context.air.setTime(10);
+    cloud.show(SHAPE, LOOK);
+    uTime.value = 10;
     show(cloud.mesh, camera, renderer);
     show(cloud.mesh, camera, renderer);
     render.mockClear();
@@ -56,19 +57,24 @@ describe('cloud', () => {
   });
 
   it('draws again when the look changes while time stands still', () => {
-    cloud.setLook({ ...LOOK, density: 5 });
+    cloud.show(SHAPE, { ...LOOK, density: 5 });
     show(cloud.mesh, camera, renderer);
     expect(render).toHaveBeenCalledOnce();
   });
 
   it('draws again when time goes on', () => {
-    context.air.setTime(11);
+    uTime.value = 11;
     show(cloud.mesh, camera, renderer);
     expect(render).toHaveBeenCalledOnce();
   });
 
+  it('steps down from the full picture, never below the simplest', () => {
+    const rich = buildCloud({ ...context, quality: 'full' });
+    expect([rich.simplify(), rich.simplify(), rich.simplify()]).toEqual([true, true, false]);
+  });
+
   it('is hidden when there is none', () => {
-    cloud.setLook({ ...LOOK, amount: 0 });
+    cloud.show(SHAPE, { ...LOOK, amount: 0 });
     expect(cloud.mesh.visible).toBe(false);
   });
 });

@@ -1,5 +1,5 @@
 import type { ColorRepresentation } from 'three';
-import type { Point } from './air';
+import type { Point } from '../../ids';
 
 export interface CloudCap {
   readonly atM: number;
@@ -37,6 +37,7 @@ export interface CloudLook {
   readonly amount: number;
   readonly density: number;
   readonly thinStart: number;
+  readonly thinEnd: number;
   readonly pace: number;
   readonly tone: ColorRepresentation;
   readonly ashTone: ColorRepresentation;

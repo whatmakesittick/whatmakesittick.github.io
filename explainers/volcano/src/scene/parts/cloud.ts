@@ -1,20 +1,13 @@
 import {
-  BufferAttribute,
-  BufferGeometry,
   Camera,
   Color,
   CustomBlending,
-  DataTexture,
-  DataUtils,
   GLSL3,
-  HalfFloatType,
-  LinearFilter,
   Matrix4,
   Mesh,
   NearestFilter,
   OneFactor,
   OneMinusSrcAlphaFactor,
-  RedFormat,
   Scene,
   Vector2,
   Vector3,
@@ -22,49 +15,47 @@ import {
   WebGLRenderTarget,
 } from 'three';
 import type { WebGLRenderer } from 'three';
+import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { LAYERS, METRE } from '../constants';
+import { coveringTriangle } from '../geometry/fullscreen';
 import { FLAT_VERTEX, LAID_FRAGMENT, LAID_VERTEX, MARCH_FRAGMENT } from '../shaders/cloudShader';
-import type { Air } from './air';
 import { cloudRoom } from './cloudShape';
 import type { CloudLook, CloudShape } from './cloudShape';
 import { shaded, unpicked } from './context';
-import type { EffectContext, GroundAt } from './context';
+import type { PartContext, Quality } from './context';
 
 export interface Cloud {
   readonly mesh: Mesh;
-  prepare(renderer: WebGLRenderer): Promise<void>;
-  setShape(shape: CloudShape): void;
-  setLook(look: CloudLook): void;
-  setWay(east: number, south: number): void;
+  isUnfinished(): boolean;
+  simplify(): boolean;
+  show(shape: CloudShape, look: CloudLook): void;
 }
 
-const PIXELS = { software: 40_000, full: 190_000 } as const;
-const STEPS = { software: 26, full: 56 } as const;
-const GROUND = { cells: 128, halfM: 1800 } as const;
-const PICTURES_PER_SECOND = 20;
-
-function sheet(): BufferGeometry {
-  const corners = new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]);
-  return new BufferGeometry().setAttribute('position', new BufferAttribute(corners, 3));
+interface Effort {
+  readonly pixels: number;
+  readonly steps: number;
+  readonly picturesPerSecond: number;
+  readonly framesPerPicture: number;
 }
 
-function groundMap(groundAt: GroundAt): DataTexture {
-  const { cells, halfM } = GROUND;
-  const placeOf = (cell: number) => (((cell + 0.5) / cells) * 2 - 1) * halfM;
-  const heights = Uint16Array.from({ length: cells * cells }, (_, index) =>
-    DataUtils.toHalfFloat(groundAt(placeOf(index % cells), placeOf(Math.floor(index / cells)))),
-  );
-  const map = new DataTexture(heights, cells, cells, RedFormat, HalfFloatType);
-  map.minFilter = LinearFilter;
-  map.magFilter = LinearFilter;
-  map.needsUpdate = true;
-  return map;
-}
+const EFFORTS: Readonly<Record<Quality, readonly Effort[]>> = {
+  software: [{ pixels: 36_000, steps: 26, picturesPerSecond: 5, framesPerPicture: 1 }],
+  small: [
+    { pixels: 90_000, steps: 38, picturesPerSecond: 12, framesPerPicture: 3 },
+    { pixels: 55_000, steps: 30, picturesPerSecond: 8, framesPerPicture: 4 },
+    { pixels: 32_000, steps: 24, picturesPerSecond: 5, framesPerPicture: 5 },
+  ],
+  full: [
+    { pixels: 200_000, steps: 58, picturesPerSecond: 20, framesPerPicture: 2 },
+    { pixels: 110_000, steps: 44, picturesPerSecond: 14, framesPerPicture: 3 },
+    { pixels: 55_000, steps: 32, picturesPerSecond: 8, framesPerPicture: 4 },
+  ],
+};
 
 function shapeUniforms() {
   return {
-    uLow: { value: new Vector3() },
-    uHigh: { value: new Vector3() },
+    uFrom: { value: new Vector3() },
+    uUpTo: { value: new Vector3() },
     uStem: { value: new Vector3() },
     uFoot: { value: new Vector2() },
     uSpan: { value: new Vector2() },
@@ -73,87 +64,122 @@ function shapeUniforms() {
     uVeil: { value: new Vector4() },
     uDust: { value: new Vector4() },
     uDustFrom: { value: 0 },
-    uWay: { value: new Vector2(1, 0) },
     uDense: { value: 1 },
     uPace: { value: 0 },
     uThin: { value: 1 },
+    uThick: { value: 1 },
     uGasTone: { value: new Color() },
     uAshTone: { value: new Color() },
     uDustTone: { value: new Color() },
   };
 }
 
-function eyeUniforms() {
-  return {
-    uRays: { value: new Matrix4() },
-    uLens: { value: new Matrix4() },
-    uEye: { value: new Vector3() },
-    uAhead: { value: new Vector3() },
-    uTexel: { value: new Vector2() },
-  };
+type ShapeUniforms = ReturnType<typeof shapeUniforms>;
+
+function takeShape(form: ShapeUniforms, shape: CloudShape): void {
+  const { from, foot, span, startM, topM, growth, bend, cap } = shape;
+  form.uStem.value.set(...from);
+  form.uFoot.value.set(...foot);
+  form.uSpan.value.set(...span);
+  form.uBody.value.set(startM, topM, growth, bend);
+  if (cap) form.uCap.value.set(cap.atM, cap.thickM, cap.spreadM, 1);
+  else form.uCap.value.w = 0;
 }
 
-function createWatch(air: Air) {
-  const seenFrom = new Matrix4();
-  const lens = new Matrix4();
-  let drawnVersion = -1;
-  let drawnTick = -1;
-  let lastTime = Number.NaN;
-  return (camera: Camera, version: number): number | null => {
-    const time: number = air.uniforms.uTime.value;
-    const isPaused = time === lastTime;
-    const tick = Math.floor(time * PICTURES_PER_SECOND);
-    const hasMoved = !seenFrom.equals(camera.matrixWorld) || !lens.equals(camera.projectionMatrix);
-    lastTime = time;
-    if (!hasMoved && tick === drawnTick && (version === drawnVersion || !isPaused)) return null;
-    drawnVersion = version;
-    drawnTick = tick;
-    seenFrom.copy(camera.matrixWorld);
-    lens.copy(camera.projectionMatrix);
-    return tick / PICTURES_PER_SECOND;
-  };
+function takeLook(form: ShapeUniforms, look: CloudLook): void {
+  const { ash, dust } = look;
+  form.uDense.value = look.density;
+  form.uThin.value = look.thinStart;
+  form.uThick.value = look.thinEnd;
+  form.uPace.value = look.pace;
+  form.uGasTone.value.set(look.tone);
+  form.uAshTone.value.set(look.ashTone);
+  form.uDustTone.value.set(look.dustTone);
+  form.uVeil.value.set(ash.amount, ash.reachM, ash.wideM, ash.fromM);
+  form.uDust.value.set(dust.amount, dust.reachM, dust.highM, dust.wideM);
+  form.uDustFrom.value = dust.fromM;
 }
 
-export function buildCloud(context: EffectContext, group: string, groundAt: GroundAt): Cloud {
-  const { air, tracker, software } = context;
-  const quality = software ? 'software' : 'full';
+class Sight {
+  readonly rays = new Matrix4();
+  readonly lens = new Matrix4();
+  readonly eye = new Vector3();
+  readonly ahead = new Vector3();
+  private readonly turn = new Matrix4();
+  private readonly world = new Matrix4();
+  private readonly inMetres = new Matrix4().makeScale(METRE, METRE, METRE);
+
+  takes(camera: Camera): boolean {
+    if (this.world.equals(camera.matrixWorld) && this.lens.equals(camera.projectionMatrix))
+      return false;
+    this.world.copy(camera.matrixWorld);
+    this.lens.copy(camera.projectionMatrix);
+    this.turn.extractRotation(this.world);
+    this.rays.multiplyMatrices(this.turn, camera.projectionMatrixInverse);
+    this.eye.setFromMatrixPosition(this.world).divideScalar(METRE);
+    this.ahead.set(0, 0, -1).applyMatrix4(this.turn);
+    return true;
+  }
+
+  isLike(other: Sight): boolean {
+    return this.world.equals(other.world) && this.lens.equals(other.lens);
+  }
+
+  clipOfMetres(camera: Camera, into: Matrix4): Matrix4 {
+    return into
+      .multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
+      .multiply(this.inMetres);
+  }
+}
+
+export function buildCloud(context: PartContext): Cloud {
+  const { air, tracker, quality } = context;
+  const efforts = EFFORTS[quality];
+  let level = 0;
   const target = tracker.track(new WebGLRenderTarget(1, 1, { count: 2, depthBuffer: false }));
   const [lightMap, farMap] = target.textures;
   farMap.minFilter = NearestFilter;
   farMap.magFilter = NearestFilter;
-  const eye = eyeUniforms();
   const form = shapeUniforms();
+  const now = new Sight();
+  const drawn = new Sight();
   const uTime = { value: 0 };
   const uAmount = { value: 1 };
-  const { halfM } = GROUND;
+  const uSteps = { value: efforts[0].steps };
+  const uTexel = { value: new Vector2(1, 1) };
+  const uDrawn = { value: new Matrix4() };
+  const uMoved = { value: 0 };
   const march = shaded(
     context,
-    group,
-    {
-      ...form,
-      uTime,
-      uRays: eye.uRays,
-      uEye: eye.uEye,
-      uGround: { value: tracker.track(groundMap(groundAt)) },
-      uGroundBox: { value: new Vector4(-halfM, -halfM, 0.5 / halfM, 0.5 / halfM) },
-    },
+    UNDIMMED_GROUP,
+    { ...form, uTime, uSteps, uRays: { value: now.rays }, uEye: { value: now.eye } },
     {
       vertexShader: FLAT_VERTEX,
       fragmentShader: MARCH_FRAGMENT,
       glslVersion: GLSL3,
-      defines: { STEPS: STEPS[quality] },
       depthTest: false,
       depthWrite: false,
     },
   );
-  const geometry = tracker.track(sheet());
+  const geometry = tracker.track(coveringTriangle());
   const pass = new Scene();
   pass.add(unpicked(new Mesh(geometry, march)));
-  const flatCamera = new Camera();
+  const flat = new Camera();
   const laid = shaded(
     context,
-    group,
-    { ...eye, uLight: { value: lightMap }, uFar: { value: farMap }, uAmount },
+    UNDIMMED_GROUP,
+    {
+      uLight: { value: lightMap },
+      uFar: { value: farMap },
+      uRays: { value: now.rays },
+      uLens: { value: now.lens },
+      uEye: { value: now.eye },
+      uAhead: { value: now.ahead },
+      uDrawn,
+      uMoved,
+      uTexel,
+      uAmount,
+    },
     {
       vertexShader: LAID_VERTEX,
       fragmentShader: LAID_FRAGMENT,
@@ -165,6 +191,7 @@ export function buildCloud(context: EffectContext, group: string, groundAt: Grou
     },
   );
   const mesh = unpicked(new Mesh(geometry, laid));
+  mesh.name = 'cloud';
   mesh.renderOrder = LAYERS.cloud;
 
   const size = new Vector2();
@@ -172,82 +199,78 @@ export function buildCloud(context: EffectContext, group: string, groundAt: Grou
     const shown = renderer.getRenderTarget();
     if (shown) size.set(shown.width, shown.height);
     else renderer.getDrawingBufferSize(size);
-    const share = Math.sqrt(PIXELS[quality] / (size.x * size.y));
-    size.multiplyScalar(Math.min(1, share)).floor().clampScalar(1, PIXELS[quality]);
+    const { pixels } = efforts[level];
+    const share = Math.sqrt(pixels / (size.x * size.y));
+    size.multiplyScalar(Math.min(1, share)).floor().clampScalar(1, pixels);
     if (target.width === size.x && target.height === size.y) return false;
     target.setSize(size.x, size.y);
-    eye.uTexel.value.set(1 / size.x, 1 / size.y);
+    uTexel.value.set(1 / size.x, 1 / size.y);
     return true;
   };
   const into = <T>(renderer: WebGLRenderer, draw: () => T): T => {
     const shown = renderer.getRenderTarget();
     renderer.setRenderTarget(target);
-    const drawn = draw();
+    const result = draw();
     renderer.setRenderTarget(shown);
-    return drawn;
+    return result;
   };
 
-  let version = 0;
-  const watch = createWatch(air);
-  const turn = new Matrix4();
+  let changes = 0;
+  let drawnVersion = -1;
+  let drawnTick = -1;
+  let frames = 0;
+  let lastTime = Number.NaN;
+  let waiting = false;
+  const isDue = (moving: boolean, tick: number, version: number, isPaused: boolean): boolean => {
+    if (drawnVersion < 0) return true;
+    if (moving) return frames >= efforts[level].framesPerPicture;
+    if (!now.isLike(drawn)) return true;
+    return tick !== drawnTick || (version !== drawnVersion && isPaused);
+  };
   mesh.onBeforeRender = (renderer, _scene, camera) => {
-    if (fit(renderer)) version += 1;
-    const time = watch(camera, version + air.version());
-    if (time === null) return;
-    uTime.value = time;
-    turn.extractRotation(camera.matrixWorld);
-    eye.uRays.value.multiplyMatrices(turn, camera.projectionMatrixInverse);
-    eye.uLens.value.copy(camera.projectionMatrix);
-    eye.uEye.value.setFromMatrixPosition(camera.matrixWorld).divideScalar(METRE);
-    eye.uAhead.value.set(0, 0, -1).applyMatrix4(turn);
-    into(renderer, () => renderer.render(pass, flatCamera));
+    if (fit(renderer)) drawnVersion = -1;
+    const time: number = air.uniforms.uTime.value;
+    const isPaused = time === lastTime;
+    lastTime = time;
+    const { picturesPerSecond } = efforts[level];
+    const tick = Math.floor(time * picturesPerSecond);
+    const version = changes + air.version;
+    const moving = now.takes(camera);
+    frames += 1;
+    if (isDue(moving, tick, version, isPaused)) {
+      frames = 0;
+      drawnVersion = version;
+      drawnTick = tick;
+      uTime.value = tick / picturesPerSecond;
+      drawn.takes(camera);
+      drawn.clipOfMetres(camera, uDrawn.value);
+      into(renderer, () => renderer.render(pass, flat));
+    }
+    waiting = !now.isLike(drawn) || (isPaused && version !== drawnVersion);
+    uMoved.value = now.isLike(drawn) ? 0 : 1;
   };
 
-  let shape: CloudShape | null = null;
-  let look: CloudLook | null = null;
-  const changed = () => {
-    version += 1;
-    if (!shape || !look) return;
-    const { x, y } = form.uWay.value;
-    const { low, high } = cloudRoom(shape, look, [x, y]);
-    form.uLow.value.set(...low);
-    form.uHigh.value.set(...high);
-  };
   return {
     mesh,
-    async prepare(renderer) {
-      await into(renderer, () => renderer.compileAsync(pass, flatCamera));
+    isUnfinished: () => mesh.visible && waiting,
+    simplify() {
+      if (level + 1 >= efforts.length) return false;
+      level += 1;
+      uSteps.value = efforts[level].steps;
+      drawnVersion = -1;
+      return true;
     },
-    setShape(next) {
-      shape = next;
-      const { from, foot, span, startM, topM, growth, bend, cap } = next;
-      form.uStem.value.set(...from);
-      form.uFoot.value.set(...foot);
-      form.uSpan.value.set(...span);
-      form.uBody.value.set(startM, topM, growth, bend);
-      if (cap) form.uCap.value.set(cap.atM, cap.thickM, cap.spreadM, 1);
-      else form.uCap.value.w = 0;
-      changed();
-    },
-    setLook(next) {
-      look = next;
-      const { ash, dust } = next;
-      mesh.visible = next.amount > 0;
-      uAmount.value = next.amount;
-      form.uDense.value = next.density;
-      form.uThin.value = next.thinStart;
-      form.uPace.value = next.pace;
-      form.uGasTone.value.set(next.tone);
-      form.uAshTone.value.set(next.ashTone);
-      form.uDustTone.value.set(next.dustTone);
-      form.uVeil.value.set(ash.amount, ash.reachM, ash.wideM, ash.fromM);
-      form.uDust.value.set(dust.amount, dust.reachM, dust.highM, dust.wideM);
-      form.uDustFrom.value = dust.fromM;
-      changed();
-    },
-    setWay(east, south) {
-      form.uWay.value.set(east, south).normalize();
-      changed();
+    show(shape, look) {
+      changes += 1;
+      mesh.visible = look.amount > 0;
+      uAmount.value = look.amount;
+      if (!mesh.visible) return;
+      takeShape(form, shape);
+      takeLook(form, look);
+      const { x, y } = air.uniforms.uWay.value;
+      const { low, high } = cloudRoom(shape, look, [x, y]);
+      form.uFrom.value.set(...low);
+      form.uUpTo.value.set(...high);
     },
   };
 }
