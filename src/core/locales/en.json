@@ -31,15 +31,33 @@
     "resetCameraHint": "Reset camera (R)"
   },
   "keyboard": {
+    "title": "Keyboard shortcuts",
+    "close": "Close",
+    "groups": {
+      "model": "Model",
+      "page": "Page"
+    },
     "keys": {
       "space": "Space",
       "drag": "Drag",
-      "scroll": "Scroll or pinch"
+      "scroll": "Scroll or pinch",
+      "shift": "Shift",
+      "enter": "Enter",
+      "escape": "Esc"
     },
     "playPause": "Play or pause",
     "speed": "Speed up or slow down",
+    "labels": "Labels on or off",
     "resetCamera": "Reset the camera",
-    "zoom": "Zoom in and out"
+    "zoom": "Zoom in and out",
+    "stepTime": "Step back or forward, further with Shift",
+    "chapters": "Next or previous chapter",
+    "explainers": "Next or previous explainer",
+    "moveCards": "Move between explainers",
+    "openCard": "Open the explainer",
+    "list": "Show this list",
+    "characterKeys": "Letter, number and symbol keys",
+    "characterKeysHint": "Turn them off if voice control presses them by accident."
   },
   "footer": {
     "catalogue": "All explainers",

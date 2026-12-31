@@ -104,22 +104,22 @@
       "nozzles": {
         "name": "Nozzle directions",
         "short": "Nozzles",
-        "hint": "Nozzle directions (N)"
+        "hint": "Nozzle directions"
       },
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Forces (F)"
+        "hint": "Forces"
       },
       "tank": {
         "name": "Tank cutaway",
         "short": "Tank",
-        "hint": "Tank cutaway (T)"
+        "hint": "Tank cutaway"
       },
       "ghost": {
         "name": "Ghost path",
         "short": "Path",
-        "hint": "Ghost path (G)"
+        "hint": "Ghost path"
       },
       "labels": {
         "name": "Labels",

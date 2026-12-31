@@ -37,15 +37,14 @@ describe('air taxi dock', () => {
       playing: false,
     });
     expect(propellerChoice.select(store.getState())).toBe('twoStopped');
-    expect(propellerChoice.shortcut).toBe('P');
   });
 
-  it('toggles forces, airflow, cutaway and labels with their own keys and icons', () => {
-    expect(VIEW_TOGGLES.map(({ view, shortcut }) => `${view}:${shortcut}`)).toEqual([
-      'forces:F',
-      'airflow:A',
-      'cutaway:C',
-      'labels:L',
+  it('toggles forces, airflow, cutaway and labels with their own icons', () => {
+    expect(VIEW_TOGGLES.map(({ view }) => view)).toEqual([
+      'forces',
+      'airflow',
+      'cutaway',
+      'labels',
     ]);
     expect(new Set(VIEW_TOGGLES.map(({ icon }) => icon)).size).toBe(VIEW_TOGGLES.length);
   });

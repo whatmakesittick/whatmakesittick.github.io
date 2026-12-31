@@ -102,17 +102,17 @@
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Afficher les forces (F)"
+        "hint": "Afficher les forces"
       },
       "path": {
         "name": "Trajectoire",
         "short": "Trajectoire",
-        "hint": "Afficher la trajectoire (P)"
+        "hint": "Afficher la trajectoire"
       },
       "arms": {
         "name": "Bras mécaniques",
         "short": "Bras",
-        "hint": "Estomper la tour pour voir les bras (A)"
+        "hint": "Estomper la tour pour voir les bras"
       },
       "labels": {
         "name": "Étiquettes",

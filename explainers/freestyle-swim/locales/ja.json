@@ -68,17 +68,17 @@
       "forces": {
         "name": "力の矢印",
         "short": "力",
-        "hint": "手と体にかかる力 (F)"
+        "hint": "手と体にかかる力"
       },
       "underwater": {
         "name": "水を透明に",
         "short": "透明",
-        "hint": "水を透かして見る (U)"
+        "hint": "水を透かして見る"
       },
       "handPath": {
         "name": "手の軌跡",
         "short": "軌跡",
-        "hint": "手の軌跡 (H)"
+        "hint": "手の軌跡"
       }
     }
   },

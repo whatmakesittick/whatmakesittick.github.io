@@ -24,7 +24,6 @@ export const EUV_CHOICES: readonly Choice<EuvStoreState>[] = [
   {
     id: 'machine',
     labelKey: 'controls.machine',
-    shortcut: 'M',
     options: MACHINE_IDS.map((id) => ({ value: id, labelKey: `controls.machineOptions.${id}` })),
     select: (state) => state.machine,
     apply: applyMachineChoice,
@@ -32,9 +31,9 @@ export const EUV_CHOICES: readonly Choice<EuvStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle<DockViewId>[] = [
-  viewToggle('beam', 'B', BEAM_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
-  viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('inset', 'I', INSET_ICON),
-  viewToggle('follow', 'F', FOLLOW_ICON),
+  viewToggle('beam', BEAM_ICON),
+  viewToggle('labels', LABELS_ICON),
+  viewToggle('cutaway', CUTAWAY_ICON),
+  viewToggle('inset', INSET_ICON),
+  viewToggle('follow', FOLLOW_ICON),
 ];

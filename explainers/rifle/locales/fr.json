@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "Vue en coupe",
         "short": "Coupe",
-        "hint": "Vue en coupe (C)"
+        "hint": "Vue en coupe"
       },
       "gas": {
         "name": "Gaz chauds",
         "short": "Gaz",
-        "hint": "Gaz chauds (G)"
+        "hint": "Gaz chauds"
       },
       "trail": {
         "name": "Traînée de la balle",
         "short": "Traînée",
-        "hint": "Traînée de la balle (T)"
+        "hint": "Traînée de la balle"
       },
       "labels": {
         "name": "Étiquettes",

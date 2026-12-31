@@ -87,22 +87,22 @@
       "magnets": {
         "name": "磁体",
         "short": "磁体",
-        "hint": "显示磁体和整台机器（M）"
+        "hint": "显示磁体和整台机器"
       },
       "plasma": {
         "name": "等离子体",
         "short": "等离子体",
-        "hint": "显示等离子体的光（P）"
+        "hint": "显示等离子体的光"
       },
       "fieldLines": {
         "name": "磁力线",
         "short": "磁力线",
-        "hint": "显示磁力线（F）"
+        "hint": "显示磁力线"
       },
       "particles": {
         "name": "粒子",
         "short": "粒子",
-        "hint": "显示单个粒子，画得比实际大得多（C）"
+        "hint": "显示单个粒子，画得比实际大得多"
       },
       "labels": {
         "name": "标签",

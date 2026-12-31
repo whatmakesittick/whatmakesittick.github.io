@@ -68,17 +68,17 @@
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Forces sur les mains et le corps (F)"
+        "hint": "Forces sur les mains et le corps"
       },
       "underwater": {
         "name": "Eau claire",
         "short": "Eau claire",
-        "hint": "Voir sous l’eau (U)"
+        "hint": "Voir sous l’eau"
       },
       "handPath": {
         "name": "Trajet de la main",
         "short": "Trajet",
-        "hint": "Trajet de la main (H)"
+        "hint": "Trajet de la main"
       }
     }
   },

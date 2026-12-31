@@ -87,17 +87,17 @@
       "ground": {
         "name": "地层",
         "short": "地层",
-        "hint": "显示地层和江水（G）"
+        "hint": "显示地层和江水"
       },
       "flow": {
         "name": "泥浆流动",
         "short": "流动",
-        "hint": "显示泥浆和浆液的流动（S）"
+        "hint": "显示泥浆和浆液的流动"
       },
       "forces": {
         "name": "受力",
         "short": "受力",
-        "hint": "显示受力（F）"
+        "hint": "显示受力"
       },
       "labels": {
         "name": "标签",

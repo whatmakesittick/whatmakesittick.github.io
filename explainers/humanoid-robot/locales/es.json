@@ -92,17 +92,17 @@
       "shell": {
         "name": "Carcasa",
         "short": "Carcasa",
-        "hint": "Mostrar la carcasa blanca sobre los actuadores (S)"
+        "hint": "Mostrar la carcasa blanca sobre los actuadores"
       },
       "forces": {
         "name": "Fuerzas",
         "short": "Fuerzas",
-        "hint": "Mostrar el empuje del suelo y los puntos de equilibrio (F)"
+        "hint": "Mostrar el empuje del suelo y los puntos de equilibrio"
       },
       "cables": {
         "name": "Cables",
         "short": "Cables",
-        "hint": "Mostrar los cables que tiran de los dedos (C)"
+        "hint": "Mostrar los cables que tiran de los dedos"
       },
       "labels": {
         "name": "Etiquetas",

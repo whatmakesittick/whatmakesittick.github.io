@@ -31,15 +31,33 @@
     "resetCameraHint": "Réinitialiser la vue (R)"
   },
   "keyboard": {
+    "title": "Raccourcis clavier",
+    "close": "Fermer",
+    "groups": {
+      "model": "Modèle",
+      "page": "Page"
+    },
     "keys": {
       "space": "Espace",
       "drag": "Glisser",
-      "scroll": "Défiler ou pincer"
+      "scroll": "Défiler ou pincer",
+      "shift": "Maj",
+      "enter": "Entrée",
+      "escape": "Échap"
     },
     "playPause": "Lancer ou mettre en pause",
     "speed": "Accélérer ou ralentir",
+    "labels": "Activer ou désactiver les étiquettes",
     "resetCamera": "Réinitialiser la vue",
-    "zoom": "Zoomer et dézoomer"
+    "zoom": "Zoomer et dézoomer",
+    "stepTime": "Reculer ou avancer un peu, davantage avec Maj",
+    "chapters": "Chapitre suivant ou précédent",
+    "explainers": "Explication suivante ou précédente",
+    "moveCards": "Se déplacer entre les explications",
+    "openCard": "Ouvrir l’explication",
+    "list": "Afficher cette liste",
+    "characterKeys": "Touches de lettres, chiffres et symboles",
+    "characterKeysHint": "Désactivez-les si la commande vocale les déclenche par erreur."
   },
   "footer": {
     "catalogue": "Toutes les explications",

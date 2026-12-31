@@ -74,17 +74,17 @@
       "sound": {
         "name": "声音",
         "short": "声音",
-        "hint": "按着键时听音管发声（S）"
+        "hint": "按着键时听音管发声"
       },
       "wind": {
         "name": "气流",
         "short": "气流",
-        "hint": "显示流动的空气（W）"
+        "hint": "显示流动的空气"
       },
       "cutaway": {
         "name": "剖开",
         "short": "剖开",
-        "hint": "把管风琴剖开（C）"
+        "hint": "把管风琴剖开"
       },
       "labels": {
         "name": "标签",

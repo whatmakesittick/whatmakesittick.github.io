@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "Coração aberto",
         "short": "Corte",
-        "hint": "Coração aberto (C)"
+        "hint": "Coração aberto"
       },
       "flow": {
         "name": "Fluxo sanguíneo",
         "short": "Fluxo",
-        "hint": "Fluxo sanguíneo (F)"
+        "hint": "Fluxo sanguíneo"
       },
       "conduction": {
         "name": "Sistema elétrico",
         "short": "Sinal",
-        "hint": "Sistema elétrico (E)"
+        "hint": "Sistema elétrico"
       },
       "labels": {
         "name": "Rótulos",

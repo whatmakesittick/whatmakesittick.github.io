@@ -87,17 +87,17 @@
       "ground": {
         "name": "Solo",
         "short": "Solo",
-        "hint": "Mostrar o solo e o rio (G)"
+        "hint": "Mostrar o solo e o rio"
       },
       "flow": {
         "name": "Fluxo de lama",
         "short": "Fluxo",
-        "hint": "Mostrar o fluxo da lama e da argamassa (S)"
+        "hint": "Mostrar o fluxo da lama e da argamassa"
       },
       "forces": {
         "name": "Forças",
         "short": "Forças",
-        "hint": "Mostrar as forças (F)"
+        "hint": "Mostrar as forças"
       },
       "labels": {
         "name": "Rótulos",

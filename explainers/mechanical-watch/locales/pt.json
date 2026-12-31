@@ -37,17 +37,17 @@
       "dial": {
         "name": "Caixa e mostrador",
         "short": "Mostrador",
-        "hint": "Caixa e mostrador (D)"
+        "hint": "Caixa e mostrador"
       },
       "bridges": {
         "name": "Pontes",
         "short": "Pontes",
-        "hint": "Pontes (B)"
+        "hint": "Pontes"
       },
       "energy": {
         "name": "Caminho da energia",
         "short": "Energia",
-        "hint": "Caminho da energia (E)"
+        "hint": "Caminho da energia"
       },
       "labels": {
         "name": "Rótulos",

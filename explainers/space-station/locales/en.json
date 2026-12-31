@@ -87,12 +87,12 @@
       "walls": {
         "name": "Walls",
         "short": "Walls",
-        "hint": "Show the walls of the modules and the cover of the pump (W)"
+        "hint": "Show the walls of the modules and the cover of the pump"
       },
       "coolant": {
         "name": "Coolant",
         "short": "Coolant",
-        "hint": "Show the water and the ammonia in the pipes (C)"
+        "hint": "Show the water and the ammonia in the pipes"
       },
       "labels": {
         "name": "Labels",

@@ -182,17 +182,10 @@ describe('search', () => {
     expect(disabled).toEqual([false, true, false, false]);
   });
 
-  it('focuses the box on a slash and clears it on Escape', async () => {
+  it('clears the search on Escape', async () => {
     await mount('/uk/');
-    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '/', bubbles: true }));
-    expect(document.activeElement).toBe(searchBox());
     type('двигун');
     searchBox().dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-    searchBox().blur();
-    document.body.dispatchEvent(
-      new KeyboardEvent('keydown', { key: '.', code: 'Slash', bubbles: true }),
-    );
-    expect(document.activeElement).toBe(searchBox());
     expect(searchBox().value).toBe('');
     expect(visibleTitles()).toHaveLength(2);
   });

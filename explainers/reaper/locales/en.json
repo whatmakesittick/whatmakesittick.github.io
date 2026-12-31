@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "Cutaway",
         "short": "Cutaway",
-        "hint": "Cutaway (C)"
+        "hint": "Cutaway"
       },
       "links": {
         "name": "Radio links",
         "short": "Links",
-        "hint": "Radio links (K)"
+        "hint": "Radio links"
       },
       "track": {
         "name": "Flight track",
         "short": "Track",
-        "hint": "Flight track (T)"
+        "hint": "Flight track"
       },
       "labels": {
         "name": "Labels",

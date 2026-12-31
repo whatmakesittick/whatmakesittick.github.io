@@ -51,7 +51,7 @@
     "reading": {
       "title": "Cómo leer una explicación",
       "p1": "Baja por la página y el modelo sigue al texto. Pulsa Reproducir para ponerlo en marcha, arrastra la línea de tiempo para recorrer un ciclo paso a paso o ralentízalo al máximo para ver lo que ocurre en un parpadeo. El indicador de la esquina muestra datos en tiempo real que cambian mientras el modelo funciona.",
-      "p2": "Arrastra para girar el modelo, usa la rueda o pellizca para acercar o alejar, y pulsa R para devolver la cámara a su sitio. La barra espaciadora sirve para reproducir y pausar, las flechas mueven un poco la línea de tiempo y las teclas de número te llevan a cada fase. La X pone el modelo a pantalla completa. Aunque no tengas JavaScript, verás una imagen fija del modelo y todo el texto."
+      "p2": "Arrastra para girar el modelo, usa la rueda o pellizca para acercar o alejar, y pulsa R para devolver la cámara a su sitio. La barra espaciadora sirve para reproducir y pausar, las flechas mueven un poco la línea de tiempo y las teclas de número te llevan a cada fase. La F pone el modelo a pantalla completa y ? muestra todas las teclas. Aunque no tengas JavaScript, verás una imagen fija del modelo y todo el texto."
     },
     "open": {
       "title": "Código abierto",

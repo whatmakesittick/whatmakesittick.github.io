@@ -108,11 +108,8 @@ describe('chapter actions and dock', () => {
     expect(() => CHAPTER_ACTIONS.sound.run(store.getState(), 'loud')).toThrow();
   });
 
-  it('offers the touch and pedal choices and the six view toggles with their keys', () => {
-    expect(PIANO_CHOICES.map((entry) => [entry.id, entry.shortcut])).toEqual([
-      ['touch', 'T'],
-      ['pedal', 'P'],
-    ]);
+  it('offers the touch and pedal choices and the six view toggles', () => {
+    expect(PIANO_CHOICES.map((entry) => entry.id)).toEqual(['touch', 'pedal']);
     expect(choice('touch')).toMatchObject({ labelKey: 'controls.touch' });
     expect(choice('touch').options).toEqual(
       TOUCH_IDS.map((id) => ({ value: id, labelKey: `controls.touchOptions.${id}` })),
@@ -121,14 +118,6 @@ describe('chapter actions and dock', () => {
     expect(choice('pedal').options).toEqual(
       PEDAL_IDS.map((id) => ({ value: id, labelKey: `controls.pedalOptions.${id}` })),
     );
-    expect(VIEW_TOGGLES.map((toggle) => [toggle.view, toggle.shortcut])).toEqual([
-      ['sound', 'S'],
-      ['wave', 'W'],
-      ['inset', 'I'],
-      ['ghost', 'G'],
-      ['follow', 'F'],
-      ['labels', 'L'],
-    ]);
     expect(VIEW_TOGGLES.map((toggle) => toggle.view)).toEqual([...DOCK_VIEW_IDS]);
     VIEW_TOGGLES.forEach((toggle) => {
       expect(toggle).toMatchObject({

@@ -5,10 +5,8 @@ import { createRunStore } from '../state';
 import { PACE_CHOICES, VIEW_TOGGLES } from './dock';
 
 describe('dock', () => {
-  it('has one toggle per view with its own shortcut', () => {
+  it('has one toggle per view', () => {
     expect(VIEW_TOGGLES.map((toggle) => toggle.view)).toEqual([...VIEW_IDS]);
-    const shortcuts = VIEW_TOGGLES.map((toggle) => toggle.shortcut);
-    expect(new Set(shortcuts).size).toBe(shortcuts.length);
     VIEW_TOGGLES.forEach((toggle) => expect(toggle.icon).toContain('<'));
   });
 

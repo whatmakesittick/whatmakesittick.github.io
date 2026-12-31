@@ -30,12 +30,12 @@
       "rays": {
         "name": "光線",
         "short": "光線",
-        "hint": "光線（Y）"
+        "hint": "光線"
       },
       "cutaway": {
         "name": "断面表示",
         "short": "断面",
-        "hint": "断面表示（C）"
+        "hint": "断面表示"
       },
       "labels": {
         "name": "ラベル",

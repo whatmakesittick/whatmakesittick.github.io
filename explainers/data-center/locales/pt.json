@@ -85,17 +85,17 @@
       "power": {
         "name": "Caminho da energia",
         "short": "Energia",
-        "hint": "Caminho da energia (P)"
+        "hint": "Caminho da energia"
       },
       "heat": {
         "name": "Caminho do calor",
         "short": "Calor",
-        "hint": "Caminho do calor (H)"
+        "hint": "Caminho do calor"
       },
       "packets": {
         "name": "Tráfego de rede",
         "short": "Dados",
-        "hint": "Tráfego de rede (N)"
+        "hint": "Tráfego de rede"
       },
       "labels": {
         "name": "Nomes das partes",
@@ -105,12 +105,12 @@
       "cutaway": {
         "name": "Vista em corte",
         "short": "Corte",
-        "hint": "Vista em corte (C)"
+        "hint": "Vista em corte"
       },
       "follow": {
         "name": "Seguir a energia",
         "short": "Seguir",
-        "hint": "Seguir a energia (F)"
+        "hint": "Seguir a energia"
       }
     }
   },

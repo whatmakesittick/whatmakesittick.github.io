@@ -24,7 +24,6 @@ export const STATION_CHOICES: readonly Choice<StationStoreState>[] = [
   {
     id: 'loopB',
     labelKey: 'controls.loopB',
-    shortcut: 'B',
     options: options('loopBOptions', LOOP_OPTION_IDS),
     select: loopOf,
     apply: (state, value) => state.setLoopB(parseOption(value, LOOP_OPTION_IDS)),
@@ -32,7 +31,6 @@ export const STATION_CHOICES: readonly Choice<StationStoreState>[] = [
   {
     id: 'look',
     labelKey: 'controls.look',
-    shortcut: 'I',
     options: options('lookOptions', LOOK_IDS),
     select: lookOf,
     apply: applyLook,
@@ -40,7 +38,7 @@ export const STATION_CHOICES: readonly Choice<StationStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
-  viewToggle('walls', 'W', WALLS_ICON),
-  viewToggle('coolant', 'C', COOLANT_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('walls', WALLS_ICON),
+  viewToggle('coolant', COOLANT_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

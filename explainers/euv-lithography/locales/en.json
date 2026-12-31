@@ -74,7 +74,7 @@
       "beam": {
         "name": "Light beam",
         "short": "Beam",
-        "hint": "Light beam (B)"
+        "hint": "Light beam"
       },
       "labels": {
         "name": "Labels",
@@ -84,17 +84,17 @@
       "cutaway": {
         "name": "Cutaway",
         "short": "Cutaway",
-        "hint": "Cutaway (C)"
+        "hint": "Cutaway"
       },
       "inset": {
         "name": "Magnified view",
         "short": "Zoom",
-        "hint": "Magnified view (I)"
+        "hint": "Magnified view"
       },
       "follow": {
         "name": "Follow the flash",
         "short": "Follow",
-        "hint": "Follow the flash (F)"
+        "hint": "Follow the flash"
       }
     }
   },

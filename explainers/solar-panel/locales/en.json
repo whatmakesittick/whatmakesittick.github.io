@@ -17,17 +17,17 @@
       "sun": {
         "name": "Sun path",
         "short": "Sun",
-        "hint": "Sun path (S)"
+        "hint": "Sun path"
       },
       "slice": {
         "name": "Magnified cell",
         "short": "Cell",
-        "hint": "Magnified cell (M)"
+        "hint": "Magnified cell"
       },
       "flow": {
         "name": "Current flow",
         "short": "Flow",
-        "hint": "Current flow (F)"
+        "hint": "Current flow"
       },
       "labels": {
         "name": "Labels",

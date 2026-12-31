@@ -17,17 +17,17 @@
       "sun": {
         "name": "Recorrido del sol",
         "short": "Sol",
-        "hint": "Recorrido del sol (S)"
+        "hint": "Recorrido del sol"
       },
       "slice": {
         "name": "Célula ampliada",
         "short": "Célula",
-        "hint": "Célula ampliada (M)"
+        "hint": "Célula ampliada"
       },
       "flow": {
         "name": "Flujo de corriente",
         "short": "Flujo",
-        "hint": "Flujo de corriente (F)"
+        "hint": "Flujo de corriente"
       },
       "labels": {
         "name": "Etiquetas",

@@ -69,7 +69,7 @@
       "cutaway": {
         "name": "Cutaway",
         "short": "Cut",
-        "hint": "Cut the machines open (C)"
+        "hint": "Cut the machines open"
       },
       "labels": {
         "name": "Labels",

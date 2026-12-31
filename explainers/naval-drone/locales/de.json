@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "Schnittansicht",
         "short": "Schnitt",
-        "hint": "Schnittansicht (C)"
+        "hint": "Schnittansicht"
       },
       "flow": {
         "name": "Wasserströmung",
         "short": "Strömung",
-        "hint": "Wasserströmung (W)"
+        "hint": "Wasserströmung"
       },
       "links": {
         "name": "Funkverbindungen",
         "short": "Funk",
-        "hint": "Funkverbindungen (K)"
+        "hint": "Funkverbindungen"
       },
       "labels": {
         "name": "Beschriftungen",
@@ -235,7 +235,7 @@
     "overview": {
       "title": "Ein Speedboot ohne Menschen an Bord",
       "p1": "Das ist eine <strong>Magura V5</strong>, eine ukrainische Seedrohne: ein schnelles Boot ohne Menschen an Bord. Die staatliche Firma SpetsTechnoExport baut es für den GUR, den Militärgeheimdienst der Ukraine. Erstmals gezeigt wurde es im Juli 2023. Das Boot ist 5,5 m lang, ragt nur 0,5 m aus dem Wasser und wiegt unter einer Tonne. Ein Pilot steuert es aus der Ferne per Satellit.",
-      "p2": "Außen sehen Sie einen niedrigen grauen <strong>Rumpf</strong> aus Verbundwerkstoff, also Fasergewebe in Harz. Auf dem erhöhten Aufbau hinten sitzen zwei <strong>Starlink-Antennen</strong> und eine <strong>Reserve-Satellitenantenne</strong>. Weiter vorn gibt es eine niedrige <strong>Kuppel</strong> mit Wärmebildkamera und eine feste <strong>Bugkamera</strong>. Der <strong>Wasserstrahlantrieb</strong> am Heck treibt das Boot an. Innen liegen ein Nutzlastraum für bis zu 320 kg, die Tanks und der Motor in einer schaumgepolsterten Wanne, darüber die Elektronik. Schalten Sie die Schnittansicht (C) ein, um sie zu sehen, oder warten Sie auf das Kapitel zum Antrieb.",
+      "p2": "Außen sehen Sie einen niedrigen grauen <strong>Rumpf</strong> aus Verbundwerkstoff, also Fasergewebe in Harz. Auf dem erhöhten Aufbau hinten sitzen zwei <strong>Starlink-Antennen</strong> und eine <strong>Reserve-Satellitenantenne</strong>. Weiter vorn gibt es eine niedrige <strong>Kuppel</strong> mit Wärmebildkamera und eine feste <strong>Bugkamera</strong>. Der <strong>Wasserstrahlantrieb</strong> am Heck treibt das Boot an. Innen liegen ein Nutzlastraum für bis zu 320 kg, die Tanks und der Motor in einer schaumgepolsterten Wanne, darüber die Elektronik. Schalten Sie die Schnittansicht ein, um sie zu sehen, oder warten Sie auf das Kapitel zum Antrieb.",
       "p3": "Das Modell begleitet eine <strong>Fahrt</strong>. Das Boot verlässt eine Slipanlage, kommt ins Gleiten und fährt mit 22 Knoten, etwa 41 km/h. Ein Knoten ist eine Seemeile pro Stunde. Dann sprintet es mit 42 Knoten, etwa 78 km/h. Zwei weitere Boote fahren mit, bis sein Bug ein graues Schiff vor Anker erreicht.",
       "p4": "Bei normalem Tempo fährt das Boot so schnell wie ein echtes, doch die Fahrt ist auf zwei Minuten gekürzt. Eine Reisefahrt von etwa 20 Stunden über die vollen 450 Seemeilen, rund 800 km, dauert hier 42 Sekunden, und auch der Sprint ist kürzer. Das Schiff liegt 1,5 km entfernt, nicht Hunderte Kilometer. Die Uhr zählt Modellzeit. Ziehen Sie an der Zeitleiste, um zu springen.",
       "mode": "Rumpf",

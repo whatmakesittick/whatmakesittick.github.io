@@ -75,13 +75,11 @@ export interface EmbedToggleInfo {
   short: string;
   hint: string;
   icon: string;
-  shortcut: string;
 }
 
 export interface EmbedChoiceInfo {
   id: string;
   label: string;
-  shortcut?: string;
   options: { value: string; label: string }[];
 }
 

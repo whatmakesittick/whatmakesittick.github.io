@@ -118,12 +118,12 @@
       "track": {
         "name": "Trajet de la tache d’ombre",
         "short": "Trajet",
-        "hint": "Afficher le trajet de la tache d’ombre (T)"
+        "hint": "Afficher le trajet de la tache d’ombre"
       },
       "glasses": {
         "name": "Lunettes d’éclipse",
         "short": "Lunettes",
-        "hint": "Regarder à travers des lunettes d’éclipse (G)"
+        "hint": "Regarder à travers des lunettes d’éclipse"
       },
       "labels": {
         "name": "Étiquettes",

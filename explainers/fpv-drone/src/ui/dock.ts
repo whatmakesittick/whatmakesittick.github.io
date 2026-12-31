@@ -15,7 +15,6 @@ export const FPV_CHOICES: readonly Choice<FpvStoreState>[] = [
   {
     id: 'video',
     labelKey: 'controls.video.label',
-    shortcut: 'V',
     options: VIDEO_IDS.map((video) => ({
       value: video,
       labelKey: `controls.videoOptions.${video}`,
@@ -26,8 +25,8 @@ export const FPV_CHOICES: readonly Choice<FpvStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('links', 'K', LINKS_ICON),
-  viewToggle('track', 'T', TRACK_ICON),
-  viewToggle('arrows', 'A', ARROWS_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('links', LINKS_ICON),
+  viewToggle('track', TRACK_ICON),
+  viewToggle('arrows', ARROWS_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

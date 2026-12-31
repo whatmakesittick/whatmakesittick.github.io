@@ -90,27 +90,27 @@
       "sound": {
         "name": "声音",
         "short": "声音",
-        "hint": "声音（S）"
+        "hint": "声音"
       },
       "wave": {
         "name": "琴弦振动",
         "short": "振动",
-        "hint": "琴弦振动（W）"
+        "hint": "琴弦振动"
       },
       "inset": {
         "name": "脱开特写",
         "short": "特写",
-        "hint": "脱开特写（I）"
+        "hint": "脱开特写"
       },
       "ghost": {
         "name": "立式击弦机虚影",
         "short": "立式",
-        "hint": "立式击弦机虚影（G）"
+        "hint": "立式击弦机虚影"
       },
       "follow": {
         "name": "跟随弦槌",
         "short": "跟随",
-        "hint": "跟随弦槌（F）"
+        "hint": "跟随弦槌"
       },
       "labels": {
         "name": "标签",

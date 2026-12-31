@@ -84,12 +84,12 @@
       "path": {
         "name": "Flugbahn",
         "short": "Bahn",
-        "hint": "Flugbahn zeigen (P)"
+        "hint": "Flugbahn zeigen"
       },
       "gone": {
         "name": "Was fehlt",
         "short": "Was fehlt",
-        "hint": "Abgeworfene Teile zeigen (G)"
+        "hint": "Abgeworfene Teile zeigen"
       },
       "labels": {
         "name": "Beschriftungen",

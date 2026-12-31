@@ -87,22 +87,22 @@
       "magnets": {
         "name": "Magnete",
         "short": "Magnete",
-        "hint": "Magnete und feste Teile der Maschine zeigen (M)"
+        "hint": "Magnete und feste Teile der Maschine zeigen"
       },
       "plasma": {
         "name": "Plasma",
         "short": "Plasma",
-        "hint": "Leuchten des Plasmas zeigen (P)"
+        "hint": "Leuchten des Plasmas zeigen"
       },
       "fieldLines": {
         "name": "Feldlinien",
         "short": "Linien",
-        "hint": "Magnetische Feldlinien zeigen (F)"
+        "hint": "Magnetische Feldlinien zeigen"
       },
       "particles": {
         "name": "Teilchen",
         "short": "Teilchen",
-        "hint": "Einzelne Teilchen zeigen, viel zu groß gezeichnet (C)"
+        "hint": "Einzelne Teilchen zeigen, viel zu groß gezeichnet"
       },
       "labels": {
         "name": "Beschriftungen",

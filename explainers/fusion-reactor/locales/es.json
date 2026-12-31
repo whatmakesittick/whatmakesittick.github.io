@@ -87,22 +87,22 @@
       "magnets": {
         "name": "Imanes",
         "short": "Imanes",
-        "hint": "Mostrar los imanes y el resto de la máquina (M)"
+        "hint": "Mostrar los imanes y el resto de la máquina"
       },
       "plasma": {
         "name": "Plasma",
         "short": "Plasma",
-        "hint": "Mostrar el brillo del plasma (P)"
+        "hint": "Mostrar el brillo del plasma"
       },
       "fieldLines": {
         "name": "Líneas de campo",
         "short": "Líneas",
-        "hint": "Mostrar las líneas del campo magnético (F)"
+        "hint": "Mostrar las líneas del campo magnético"
       },
       "particles": {
         "name": "Partículas",
         "short": "Partículas",
-        "hint": "Mostrar partículas sueltas, dibujadas mucho más grandes de lo que son (C)"
+        "hint": "Mostrar partículas sueltas, dibujadas mucho más grandes de lo que son"
       },
       "labels": {
         "name": "Etiquetas",

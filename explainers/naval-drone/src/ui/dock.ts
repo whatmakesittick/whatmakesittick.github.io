@@ -15,7 +15,6 @@ export const NAVAL_DRONE_CHOICES: readonly Choice<NavalDroneStoreState>[] = [
   {
     id: 'fit',
     labelKey: 'controls.fit.label',
-    shortcut: 'F',
     options: FIT_IDS.map((fit) => ({ value: fit, labelKey: `controls.fitOptions.${fit}` })),
     select: (state) => state.fit,
     apply: (state, value) => state.setFit(parseOption(value, FIT_IDS)),
@@ -23,8 +22,8 @@ export const NAVAL_DRONE_CHOICES: readonly Choice<NavalDroneStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('flow', 'W', FLOW_ICON),
-  viewToggle('links', 'K', LINKS_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('cutaway', CUTAWAY_ICON),
+  viewToggle('flow', FLOW_ICON),
+  viewToggle('links', LINKS_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

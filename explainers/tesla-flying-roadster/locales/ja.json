@@ -104,22 +104,22 @@
       "nozzles": {
         "name": "ノズルの向き",
         "short": "ノズル",
-        "hint": "ノズルの向き（N）"
+        "hint": "ノズルの向き"
       },
       "forces": {
         "name": "力の矢印",
         "short": "力",
-        "hint": "力の矢印（F）"
+        "hint": "力の矢印"
       },
       "tank": {
         "name": "タンクの断面",
         "short": "タンク",
-        "hint": "タンクの断面（T）"
+        "hint": "タンクの断面"
       },
       "ghost": {
         "name": "車の軌道",
         "short": "軌道",
-        "hint": "車の軌道（G）"
+        "hint": "車の軌道"
       },
       "labels": {
         "name": "ラベル",

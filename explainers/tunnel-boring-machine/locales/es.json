@@ -87,17 +87,17 @@
       "ground": {
         "name": "Terreno",
         "short": "Terreno",
-        "hint": "Mostrar el terreno y el río (G)"
+        "hint": "Mostrar el terreno y el río"
       },
       "flow": {
         "name": "Flujo de lodo",
         "short": "Flujo",
-        "hint": "Mostrar cómo circulan el lodo y el mortero (S)"
+        "hint": "Mostrar cómo circulan el lodo y el mortero"
       },
       "forces": {
         "name": "Fuerzas",
         "short": "Fuerzas",
-        "hint": "Mostrar las fuerzas (F)"
+        "hint": "Mostrar las fuerzas"
       },
       "labels": {
         "name": "Etiquetas",

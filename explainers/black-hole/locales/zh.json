@@ -17,12 +17,12 @@
       "disc": {
         "name": "吸积盘",
         "short": "吸积盘",
-        "hint": "吸积盘（D）"
+        "hint": "吸积盘"
       },
       "sheet": {
         "name": "橡皮膜",
         "short": "橡皮膜",
-        "hint": "橡皮膜（S）"
+        "hint": "橡皮膜"
       },
       "labels": {
         "name": "标注",

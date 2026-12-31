@@ -12,7 +12,6 @@ export const GLIDER_CHOICES: readonly Choice<GliderStoreState>[] = [
   {
     id: 'glider',
     labelKey: 'controls.glider',
-    shortcut: 'G',
     options: GLIDER_TYPES.map((type) => ({ value: type, labelKey: GLIDER_KEYS[type] })),
     select: (state) => state.glider,
     apply: (state, value) => state.setGlider(parseOption(value, GLIDER_TYPES)),
@@ -20,7 +19,7 @@ export const GLIDER_CHOICES: readonly Choice<GliderStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('forces', 'F', FORCES_ICON),
-  viewToggle('air', 'A', AIR_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('forces', FORCES_ICON),
+  viewToggle('air', AIR_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

@@ -102,17 +102,17 @@
       "forces": {
         "name": "Fuerzas",
         "short": "Fuerzas",
-        "hint": "Mostrar las fuerzas (F)"
+        "hint": "Mostrar las fuerzas"
       },
       "path": {
         "name": "Trayectoria",
         "short": "Ruta",
-        "hint": "Mostrar la trayectoria (P)"
+        "hint": "Mostrar la trayectoria"
       },
       "arms": {
         "name": "Brazos mecánicos",
         "short": "Brazos",
-        "hint": "Atenuar la torre para ver los brazos (A)"
+        "hint": "Atenuar la torre para ver los brazos"
       },
       "labels": {
         "name": "Etiquetas",

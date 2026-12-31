@@ -17,12 +17,12 @@
       "disc": {
         "name": "Disco de gás",
         "short": "Disco",
-        "hint": "Disco de gás (D)"
+        "hint": "Disco de gás"
       },
       "sheet": {
         "name": "Malha elástica",
         "short": "Malha",
-        "hint": "Malha elástica (S)"
+        "hint": "Malha elástica"
       },
       "labels": {
         "name": "Rótulos",

@@ -84,12 +84,12 @@
       "path": {
         "name": "Trajectoire",
         "short": "Trajectoire",
-        "hint": "Afficher la trajectoire (P)"
+        "hint": "Afficher la trajectoire"
       },
       "gone": {
         "name": "Ce qui manque",
         "short": "Ce qui manque",
-        "hint": "Afficher les parties larguées (G)"
+        "hint": "Afficher les parties larguées"
       },
       "labels": {
         "name": "Étiquettes",

@@ -88,17 +88,17 @@
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Afficher le poids et la portance sous forme de flèches (F)"
+        "hint": "Afficher le poids et la portance sous forme de flèches"
       },
       "airflow": {
         "name": "Flux d’air",
         "short": "Air",
-        "hint": "Afficher l’air qui traverse les hélices et longe l’aile (A)"
+        "hint": "Afficher l’air qui traverse les hélices et longe l’aile"
       },
       "cutaway": {
         "name": "Vue en coupe",
         "short": "Intérieur",
-        "hint": "Voir les moteurs, les batteries et les biellettes à l’intérieur (C)"
+        "hint": "Voir les moteurs, les batteries et les biellettes à l’intérieur"
       },
       "labels": {
         "name": "Étiquettes",

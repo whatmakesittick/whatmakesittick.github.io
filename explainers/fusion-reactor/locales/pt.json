@@ -87,22 +87,22 @@
       "magnets": {
         "name": "Ímãs",
         "short": "Ímãs",
-        "hint": "Mostrar os ímãs e a estrutura da máquina (M)"
+        "hint": "Mostrar os ímãs e a estrutura da máquina"
       },
       "plasma": {
         "name": "Plasma",
         "short": "Plasma",
-        "hint": "Mostrar o brilho do plasma (P)"
+        "hint": "Mostrar o brilho do plasma"
       },
       "fieldLines": {
         "name": "Linhas de campo",
         "short": "Linhas",
-        "hint": "Mostrar as linhas do campo magnético (F)"
+        "hint": "Mostrar as linhas do campo magnético"
       },
       "particles": {
         "name": "Partículas",
         "short": "Partículas",
-        "hint": "Mostrar partículas isoladas, em tamanho muito exagerado (C)"
+        "hint": "Mostrar partículas isoladas, em tamanho muito exagerado"
       },
       "labels": {
         "name": "Rótulos",

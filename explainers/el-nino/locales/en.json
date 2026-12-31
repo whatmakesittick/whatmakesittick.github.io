@@ -92,22 +92,22 @@
       "wind": {
         "name": "Wind",
         "short": "Wind",
-        "hint": "Show the wind over the sea (W)"
+        "hint": "Show the wind over the sea"
       },
       "clouds": {
         "name": "Storm clouds",
         "short": "Clouds",
-        "hint": "Show the storm clouds (C)"
+        "hint": "Show the storm clouds"
       },
       "temperature": {
         "name": "Water temperature",
         "short": "Heat",
-        "hint": "Colour the water by its temperature (T)"
+        "hint": "Colour the water by its temperature"
       },
       "trueShape": {
         "name": "Real proportions",
         "short": "Real shape",
-        "hint": "Show the ocean without the stretching (S)"
+        "hint": "Show the ocean without the stretching"
       },
       "labels": {
         "name": "Labels",

@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "Aufgeschnitten",
         "short": "Schnitt",
-        "hint": "Aufgeschnitten (C)"
+        "hint": "Aufgeschnitten"
       },
       "flow": {
         "name": "Blutfluss",
         "short": "Fluss",
-        "hint": "Blutfluss (F)"
+        "hint": "Blutfluss"
       },
       "conduction": {
         "name": "Reizleitung",
         "short": "Signal",
-        "hint": "Reizleitung (E)"
+        "hint": "Reizleitung"
       },
       "labels": {
         "name": "Beschriftungen",

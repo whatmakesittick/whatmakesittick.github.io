@@ -53,12 +53,12 @@
       "pulses": {
         "name": "Anéis de estalos",
         "short": "Anéis",
-        "hint": "Mostrar estalos e ecos como anéis (P)"
+        "hint": "Mostrar estalos e ecos como anéis"
       },
       "sound": {
         "name": "Som",
         "short": "Som",
-        "hint": "Ouvir estalos gravados, um zumbido e uma coda, com um sopro e água feitos no computador (S)"
+        "hint": "Ouvir estalos gravados, um zumbido e uma coda, com um sopro e água feitos no computador"
       }
     }
   },

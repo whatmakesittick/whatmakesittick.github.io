@@ -16,7 +16,6 @@ export const SCALE_CHOICES: readonly Choice<FlavorStoreState>[] = [
   {
     id: 'scale',
     labelKey: 'controls.scale',
-    shortcut: 'V',
     options: SCALE_IDS.map((id) => ({ value: id, labelKey: `controls.scaleOptions.${id}` })),
     select: (state) => state.scale,
     apply: applyScale,
@@ -24,6 +23,6 @@ export const SCALE_CHOICES: readonly Choice<FlavorStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('labels', 'L', LABELS_ICON),
-  viewToggle('pinched', 'N', PINCH_ICON),
+  viewToggle('labels', LABELS_ICON),
+  viewToggle('pinched', PINCH_ICON),
 ];

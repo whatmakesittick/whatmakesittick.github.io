@@ -93,9 +93,7 @@ describe('starlink dock', () => {
     expect(() => ROUTE.apply(store.getState(), 'moon')).toThrow();
   });
 
-  it('gives every view a toggle with a key of its own', () => {
+  it('gives every view a toggle', () => {
     expect(VIEW_TOGGLES.map(({ view }) => view)).toEqual([...VIEW_IDS]);
-    const keys = [...VIEW_TOGGLES, ...STARLINK_CHOICES].map(({ shortcut }) => shortcut);
-    expect(new Set(keys).size).toBe(keys.length);
   });
 });

@@ -89,7 +89,6 @@ export interface ChoiceOption {
 export interface Choice<S extends Playback = Playback> {
   id: string;
   labelKey: string;
-  shortcut?: string;
   options: readonly ChoiceOption[];
   select(state: S): string;
   apply(state: S, value: string): void;
@@ -97,7 +96,6 @@ export interface Choice<S extends Playback = Playback> {
 
 export interface ViewToggle<View extends string = string> {
   view: View;
-  shortcut: string;
   nameKey: string;
   shortKey: string;
   hintKey: string;
@@ -141,7 +139,6 @@ export interface Explainer<S extends Playback = Playback> {
   };
   readouts: readonly Readout<S>[];
   actions?: Readonly<Record<string, ChapterAction<S>>>;
-  shortcuts?: Readonly<Record<string, (state: S) => void>>;
   scene?: SceneOptions;
   mountScene(shell: SceneShell, store: ExplainerStore<S>): SceneUnmount | Promise<SceneUnmount>;
   mountGauge?(gauge: HTMLElement, store: ExplainerStore<S>): () => void;

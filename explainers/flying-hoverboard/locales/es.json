@@ -75,17 +75,17 @@
       "airflow": {
         "name": "Flujo de aire",
         "short": "Aire",
-        "hint": "El aire que pasa por las hélices (A)"
+        "hint": "El aire que pasa por las hélices"
       },
       "forces": {
         "name": "Fuerzas",
         "short": "Fuerzas",
-        "hint": "Peso, empuje y resistencia del aire (F)"
+        "hint": "Peso, empuje y resistencia del aire"
       },
       "centreOfMass": {
         "name": "Centro de masas",
         "short": "Equilibrio",
-        "hint": "Punto de equilibrio de la tabla y la persona (C)"
+        "hint": "Punto de equilibrio de la tabla y la persona"
       },
       "labels": {
         "name": "Etiquetas",

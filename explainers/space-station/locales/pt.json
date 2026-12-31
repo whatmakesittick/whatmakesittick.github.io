@@ -87,12 +87,12 @@
       "walls": {
         "name": "Paredes",
         "short": "Paredes",
-        "hint": "Mostrar as paredes dos módulos e a tampa da bomba (W)"
+        "hint": "Mostrar as paredes dos módulos e a tampa da bomba"
       },
       "coolant": {
         "name": "Líquidos",
         "short": "Líquidos",
-        "hint": "Mostrar a água e a amônia nos canos (C)"
+        "hint": "Mostrar a água e a amônia nos canos"
       },
       "labels": {
         "name": "Rótulos",

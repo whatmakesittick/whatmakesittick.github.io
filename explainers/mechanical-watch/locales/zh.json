@@ -37,17 +37,17 @@
       "dial": {
         "name": "表壳与表盘",
         "short": "表盘",
-        "hint": "表壳与表盘（D）"
+        "hint": "表壳与表盘"
       },
       "bridges": {
         "name": "夹板",
         "short": "夹板",
-        "hint": "夹板（B）"
+        "hint": "夹板"
       },
       "energy": {
         "name": "能量路径",
         "short": "能量",
-        "hint": "能量路径（E）"
+        "hint": "能量路径"
       },
       "labels": {
         "name": "标注",

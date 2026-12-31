@@ -35,20 +35,14 @@ describe('humanoid robot dock', () => {
     fitChoice.apply(store.getState(), 'miss');
     expect(store.getState()).toMatchObject({ fit: 'miss', phase: FIT_S, playing: false });
     expect(fitChoice.select(store.getState())).toBe('miss');
-    expect(fitChoice.shortcut).toBe('P');
     expect(fitChoice.options.map(({ labelKey }) => labelKey)).toEqual([
       'controls.fitOptions.clean',
       'controls.fitOptions.miss',
     ]);
   });
 
-  it('toggles shell, forces, cables and labels with their own keys and icons', () => {
-    expect(VIEW_TOGGLES.map(({ view, shortcut }) => `${view}:${shortcut}`)).toEqual([
-      'shell:S',
-      'forces:F',
-      'cables:C',
-      'labels:L',
-    ]);
+  it('toggles shell, forces, cables and labels with their own icons', () => {
+    expect(VIEW_TOGGLES.map(({ view }) => view)).toEqual(['shell', 'forces', 'cables', 'labels']);
     expect(new Set(VIEW_TOGGLES.map(({ icon }) => icon)).size).toBe(VIEW_TOGGLES.length);
   });
 

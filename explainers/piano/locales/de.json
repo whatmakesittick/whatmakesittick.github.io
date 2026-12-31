@@ -90,27 +90,27 @@
       "sound": {
         "name": "Ton",
         "short": "Ton",
-        "hint": "Ton (S)"
+        "hint": "Ton"
       },
       "wave": {
         "name": "Saitenschwingung",
         "short": "Schwingung",
-        "hint": "Saitenschwingung (W)"
+        "hint": "Saitenschwingung"
       },
       "inset": {
         "name": "Auslösung unter der Lupe",
         "short": "Lupe",
-        "hint": "Auslösung unter der Lupe (I)"
+        "hint": "Auslösung unter der Lupe"
       },
       "ghost": {
         "name": "Klaviermechanik zum Vergleich",
         "short": "Klavier",
-        "hint": "Klaviermechanik zum Vergleich (G)"
+        "hint": "Klaviermechanik zum Vergleich"
       },
       "follow": {
         "name": "Dem Hammer folgen",
         "short": "Folgen",
-        "hint": "Dem Hammer folgen (F)"
+        "hint": "Dem Hammer folgen"
       },
       "labels": {
         "name": "Teilenamen",

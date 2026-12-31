@@ -19,7 +19,6 @@ export const SEWING_CHOICES: readonly Choice<SewingStoreState>[] = [
   {
     id: 'tension',
     labelKey: 'controls.tension',
-    shortcut: 'T',
     options: TENSIONS.map((tension) => ({ value: tension, labelKey: TENSION_KEYS[tension] })),
     select: (state) => state.tension,
     apply: (state, value) => state.setTension(parseOption(value, TENSIONS)),
@@ -27,7 +26,6 @@ export const SEWING_CHOICES: readonly Choice<SewingStoreState>[] = [
   {
     id: 'stitch-length',
     labelKey: 'controls.stitchLength',
-    shortcut: 'S',
     options: STITCH_LENGTH_CHOICES.map((choice) => ({
       value: choice,
       labelKey: STITCH_LENGTH_KEYS[choice],
@@ -39,6 +37,6 @@ export const SEWING_CHOICES: readonly Choice<SewingStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('labels', 'L', LABELS_ICON),
-  viewToggle('cutaway', 'C', CUTAWAY_ICON),
+  viewToggle('labels', LABELS_ICON),
+  viewToggle('cutaway', CUTAWAY_ICON),
 ];

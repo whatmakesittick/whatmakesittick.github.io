@@ -75,17 +75,17 @@
       "airflow": {
         "name": "Luftströmung",
         "short": "Luft",
-        "hint": "Luft durch die Propeller (A)"
+        "hint": "Luft durch die Propeller"
       },
       "forces": {
         "name": "Kräfte",
         "short": "Kräfte",
-        "hint": "Gewicht, Schub und Luftwiderstand (F)"
+        "hint": "Gewicht, Schub und Luftwiderstand"
       },
       "centreOfMass": {
         "name": "Schwerpunkt",
         "short": "Balance",
-        "hint": "Schwerpunkt von Board und Person (C)"
+        "hint": "Schwerpunkt von Board und Person"
       },
       "labels": {
         "name": "Teilenamen",

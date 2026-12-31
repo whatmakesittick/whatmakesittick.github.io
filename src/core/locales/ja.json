@@ -31,15 +31,33 @@
     "resetCameraHint": "視点をリセット（R）"
   },
   "keyboard": {
+    "title": "キーボードショートカット",
+    "close": "閉じる",
+    "groups": {
+      "model": "モデル",
+      "page": "ページ"
+    },
     "keys": {
       "space": "スペース",
       "drag": "ドラッグ",
-      "scroll": "スクロール／ピンチ"
+      "scroll": "スクロール／ピンチ",
+      "shift": "Shift",
+      "enter": "Enter",
+      "escape": "Esc"
     },
     "playPause": "再生／一時停止",
-    "speed": "回転を速く／遅くする",
+    "speed": "動きを速く／遅くする",
+    "labels": "ラベルのオン／オフ",
     "resetCamera": "視点をリセット",
-    "zoom": "拡大・縮小"
+    "zoom": "拡大・縮小",
+    "stepTime": "少し戻す／進める（Shiftを押すと大きく）",
+    "chapters": "次の章／前の章",
+    "explainers": "次の解説／前の解説",
+    "moveCards": "解説を選ぶ",
+    "openCard": "解説を開く",
+    "list": "この一覧を表示",
+    "characterKeys": "文字・数字・記号のキー",
+    "characterKeysHint": "音声操作で勝手に押されてしまうときは、オフにしてください。"
   },
   "footer": {
     "catalogue": "すべての解説",

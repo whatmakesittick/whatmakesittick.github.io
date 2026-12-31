@@ -92,17 +92,17 @@
       "shell": {
         "name": "Shell",
         "short": "Shell",
-        "hint": "Show the white shell over the actuators (S)"
+        "hint": "Show the white shell over the actuators"
       },
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Show the push of the floor and the balance points (F)"
+        "hint": "Show the push of the floor and the balance points"
       },
       "cables": {
         "name": "Cables",
         "short": "Cables",
-        "hint": "Show the cables that pull the fingers (C)"
+        "hint": "Show the cables that pull the fingers"
       },
       "labels": {
         "name": "Labels",

@@ -17,22 +17,22 @@
       "cutaway": {
         "name": "Vista en corte",
         "short": "Corte",
-        "hint": "Vista en corte (C)"
+        "hint": "Vista en corte"
       },
       "flow": {
         "name": "Flujo de propelentes",
         "short": "Flujo",
-        "hint": "Flujo de propelentes (F)"
+        "hint": "Flujo de propelentes"
       },
       "flame": {
         "name": "Llama",
         "short": "Llama",
-        "hint": "Llama (P)"
+        "hint": "Llama"
       },
       "cluster": {
         "name": "Propulsor",
         "short": "Propulsor",
-        "hint": "Propulsor (B)"
+        "hint": "Propulsor"
       },
       "labels": {
         "name": "Etiquetas",

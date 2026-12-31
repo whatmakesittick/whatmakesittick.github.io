@@ -90,27 +90,27 @@
       "sound": {
         "name": "Som",
         "short": "Som",
-        "hint": "Som (S)"
+        "hint": "Som"
       },
       "wave": {
         "name": "Vibração das cordas",
         "short": "Vibração",
-        "hint": "Vibração das cordas (W)"
+        "hint": "Vibração das cordas"
       },
       "inset": {
         "name": "Zoom no escape",
         "short": "Zoom",
-        "hint": "Zoom no escape (I)"
+        "hint": "Zoom no escape"
       },
       "ghost": {
         "name": "Mecanismo vertical fantasma",
         "short": "Vertical",
-        "hint": "Mecanismo vertical fantasma (G)"
+        "hint": "Mecanismo vertical fantasma"
       },
       "follow": {
         "name": "Seguir o martelo",
         "short": "Seguir",
-        "hint": "Seguir o martelo (F)"
+        "hint": "Seguir o martelo"
       },
       "labels": {
         "name": "Nomes das peças",

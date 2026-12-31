@@ -36,17 +36,17 @@
       "cutaway": {
         "name": "剖视",
         "short": "剖视",
-        "hint": "剖视（C）"
+        "hint": "剖视"
       },
       "mud": {
         "name": "钻井液循环",
         "short": "钻井液",
-        "hint": "钻井液循环（M）"
+        "hint": "钻井液循环"
       },
       "flow": {
         "name": "完井投产",
         "short": "投产",
-        "hint": "完井投产（F）"
+        "hint": "完井投产"
       },
       "labels": {
         "name": "标注",

@@ -82,12 +82,12 @@
       "cutaway": {
         "name": "Vue écorchée",
         "short": "Écorché",
-        "hint": "Vue écorchée (C)"
+        "hint": "Vue écorchée"
       },
       "fieldLines": {
         "name": "Lignes de champ",
         "short": "Champ",
-        "hint": "Lignes de champ (F)"
+        "hint": "Lignes de champ"
       },
       "labels": {
         "name": "Étiquettes",
@@ -208,7 +208,7 @@
       "title": "Un tunnel qui écoute votre corps",
       "p1": "Voici un <strong>appareil d’IRM</strong>. IRM signifie imagerie par résonance magnétique. Son aimant produit un champ de 1,5 tesla. Le <strong>tesla</strong> est l’unité qui mesure l’intensité d’un champ magnétique. Vous vous allongez sur la <strong>table</strong>, qui vous fait glisser dans le <strong>tunnel</strong>, large d’environ 70 cm. La machine qui l’entoure mesure de 1,6 à 1,9 m de long environ et pèse de 3 à 6 tonnes.",
       "p2": "Pour un examen du cerveau, une <strong>antenne tête</strong> vous entoure la tête comme une cage. Elle porte de 20 à 64 petits récepteurs. Ils guettent un faible écho radio venu de votre corps. La salle est tapissée de feuilles de cuivre, pour que les ondes radio de l’extérieur ne couvrent pas cet écho. Ici, pas de rayons X. Les ondes radio de l’appareil transportent environ 50 millions de fois moins d’énergie qu’il n’en faut pour arracher un électron à un atome.",
-      "p3": "Sous le <strong>capot</strong> blanc, les pièces s’emboîtent les unes dans les autres, comme des anneaux. De l’extérieur vers l’intérieur, on trouve l’aimant dans son enveloppe froide, trois <strong>bobines de gradient</strong>, puis l’<strong>antenne corps</strong>, qui émet les ondes radio. Activez la vue écorchée (C) : une part de l’aimant s’ouvre et les laisse voir. Les chapitres suivants les présentent une à une.",
+      "p3": "Sous le <strong>capot</strong> blanc, les pièces s’emboîtent les unes dans les autres, comme des anneaux. De l’extérieur vers l’intérieur, on trouve l’aimant dans son enveloppe froide, trois <strong>bobines de gradient</strong>, puis l’<strong>antenne corps</strong>, qui émet les ondes radio. Activez la vue écorchée : une part de l’aimant s’ouvre et les laisse voir. Les chapitres suivants les présentent une à une.",
       "p4": "Le modèle montre une seule <strong>répétition</strong>. C’est un cycle court, que l’examen reprend encore et encore pour construire une image. Ici, une répétition dure de 0,5 à 2,5 s en temps réel, mais les impulsions radio qu’elle contient ne se comptent qu’en millisecondes. La barre de lecture n’est donc pas à l’échelle. Les quelques millisecondes d’impulsions et d’écho en occupent environ les deux tiers, et la longue pause est comprimée dans le dernier tiers. La barre indique l’étape en cours, et les mesures en direct donnent le temps réel. Un examen complet de la tête, avec de nombreuses images, dure de 30 à 45 minutes environ."
     },
     "magnet": {

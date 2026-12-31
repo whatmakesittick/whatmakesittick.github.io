@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "Cutaway",
         "short": "Cutaway",
-        "hint": "Cutaway (C)"
+        "hint": "Cutaway"
       },
       "flow": {
         "name": "Water flow",
         "short": "Flow",
-        "hint": "Water flow (W)"
+        "hint": "Water flow"
       },
       "links": {
         "name": "Radio links",
         "short": "Links",
-        "hint": "Radio links (K)"
+        "hint": "Radio links"
       },
       "labels": {
         "name": "Labels",
@@ -235,7 +235,7 @@
     "overview": {
       "title": "A speedboat with no one aboard",
       "p1": "This is a <strong>Magura V5</strong>, a Ukrainian naval drone: a fast boat with nobody on board. The state firm SpetsTechnoExport builds it for GUR, Ukraine's defence intelligence; it was first shown in July 2023. It is 5.5 m long, sits just 0.5 m above the water and weighs under one tonne. A pilot far away steers it by satellite.",
-      "p2": "Outside you see a low grey <strong>hull</strong> of composite, fibre cloth set in resin. On the raised fairing at the back sit two <strong>Starlink antennas</strong> and a <strong>backup satellite antenna</strong>; toward the bow, a low <strong>dome</strong> with a thermal camera and a fixed <strong>bow camera</strong>. The <strong>waterjet</strong> at the stern drives it. Inside are a payload bay for up to 320 kg, fuel tanks, and the engine in a foam-bedded tub with the electronics above. Switch on the cutaway (C) to see them, or wait for the jet chapter.",
+      "p2": "Outside you see a low grey <strong>hull</strong> of composite, fibre cloth set in resin. On the raised fairing at the back sit two <strong>Starlink antennas</strong> and a <strong>backup satellite antenna</strong>; toward the bow, a low <strong>dome</strong> with a thermal camera and a fixed <strong>bow camera</strong>. The <strong>waterjet</strong> at the stern drives it. Inside are a payload bay for up to 320 kg, fuel tanks, and the engine in a foam-bedded tub with the electronics above. Switch on the cutaway to see them, or wait for the jet chapter.",
       "p3": "The model follows one <strong>run</strong>. The boat leaves a slipway, rises onto the plane and cruises at 22 knots, about 41 km/h; a knot is one nautical mile an hour. It then sprints at 42 knots, about 78 km/h, with two more boats, until its bow reaches a grey ship at anchor.",
       "p4": "At normal speed the boat moves as fast as a real one, but the trip is cut to two minutes: a cruise of about 20 hours over its full 450 nautical miles, about 800 km, takes 42 seconds here, and the sprint is shorter too. The ship lies 1.5 km away, not hundreds of kilometres. The clock counts model time; drag the timeline to jump.",
       "mode": "Hull",

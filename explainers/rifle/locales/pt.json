@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "Vista em corte",
         "short": "Corte",
-        "hint": "Vista em corte (C)"
+        "hint": "Vista em corte"
       },
       "gas": {
         "name": "Gás quente",
         "short": "Gás",
-        "hint": "Gás quente (G)"
+        "hint": "Gás quente"
       },
       "trail": {
         "name": "Rastro do projétil",
         "short": "Rastro",
-        "hint": "Rastro do projétil (T)"
+        "hint": "Rastro do projétil"
       },
       "labels": {
         "name": "Rótulos",

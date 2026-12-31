@@ -23,12 +23,12 @@
       "forces": {
         "name": "受力",
         "short": "受力",
-        "hint": "受力（F）"
+        "hint": "受力"
       },
       "air": {
         "name": "空气流动",
         "short": "气流",
-        "hint": "空气流动（A）"
+        "hint": "空气流动"
       },
       "labels": {
         "name": "标注",

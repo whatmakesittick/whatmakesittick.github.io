@@ -66,17 +66,17 @@
       "cutaway": {
         "name": "Cutaway",
         "short": "Cut",
-        "hint": "Cutaway (C)"
+        "hint": "Cutaway"
       },
       "flow": {
         "name": "Gas and oil flow",
         "short": "Flow",
-        "hint": "Gas and oil flow (F)"
+        "hint": "Gas and oil flow"
       },
       "zone": {
         "name": "Kickback zone",
         "short": "Zone",
-        "hint": "Kickback zone (K)"
+        "hint": "Kickback zone"
       },
       "labels": {
         "name": "Labels",
@@ -278,7 +278,7 @@
       "p2": "The <strong>piston</strong> does two jobs at once. Its top works in the <strong>cylinder</strong>, where the fuel burns. Its underside pumps the <strong>crankcase</strong>, the closed box round the crankshaft below. As the piston rises, the crankcase gets bigger and draws in fresh mixture, fuel and air mixed together. As the piston falls, the crankcase gets smaller and squeezes that mixture.",
       "p3": "Follow the turn on the coloured bar under the model. Near the top, the spark lights the squeezed mixture. The burning gas pushes the piston down. The <strong>connecting rod</strong> turns that push into a spin. This is the power stroke. On the way down, the piston uncovers openings in the cylinder wall, called ports. The <strong>exhaust port</strong> opens first, and the burnt gas rushes out to the <strong>muffler</strong>.",
       "p4": "A moment later, the <strong>transfer ports</strong> open too. They are channels that lead up from the crankcase. The squeezed fresh mixture flows up through them. It sweeps the last burnt gas out of the exhaust port. This is called <strong>scavenging</strong>. On the way back up, the ports close and the piston squeezes the new mixture. At the same time, underneath, the crankcase draws the next mixture in through the <strong>intake</strong>.",
-      "p5": "At 9,900 rpm, the spark fires 165 times a second. It jumps a gap of 0.5 mm between the plug's two tips. Makers do not publish exactly when the ports open or when the spark fires. So the model's timing is its own, and the bar shows how far into the turn you are, not an exact angle. Cutaway (C) opens the engine. Gas and oil flow (F) shows where the gases go."
+      "p5": "At 9,900 rpm, the spark fires 165 times a second. It jumps a gap of 0.5 mm between the plug's two tips. Makers do not publish exactly when the ports open or when the spark fires. So the model's timing is its own, and the bar shows how far into the turn you are, not an exact angle. The Cutaway button opens the engine. The Gas and oil flow button shows where the gases go."
     },
     "fuel": {
       "title": "Fuel that runs at any angle",
@@ -293,7 +293,7 @@
       "p2": "A cold engine needs help. The <strong>choke lever</strong> closes the choke and sets that slightly open throttle. Bigger saws also have a <strong>decompression valve</strong>. Pressed in, it lets a little of the squeezed air out of the cylinder, so the cord pulls more easily. It closes by itself the moment the engine fires. Then you press the <strong>primer bulb</strong> about 6 times, or at least 10 on some saws. It does not squirt fuel into the cylinder. It pushes air out of the fuel line and draws fuel up to the carburettor.",
       "p3": "Now take the <strong>starter grip</strong>. Its <strong>starter cord</strong> is wound on a <strong>rope pulley</strong>. Small hooks called <strong>pawls</strong> lock the pulley to the <strong>flywheel</strong>, a wheel on the end of the crankshaft. Pull slowly until you feel them catch, then pull fast. Each pull turns the crank a few times. Never wrap the cord round your hand, and never pull it out to its end. Do not let it snap back either: guide it in while a spring rewinds it. And never drop-start a saw, pushing it away from you as you pull.",
       "p4": "The flywheel does more than spin. Its vanes are the fan that cools the engine. Magnets in it sweep past the <strong>ignition coil</strong>, just 0.25 mm away, and make the spark. So the saw needs no battery. Pick Start a cold saw to watch a whole start. The first pull ends in a pop: the engine fires once and stops. That pop tells you to switch the choke off, because a saw never runs on full choke. If you keep pulling on full choke after the pop, you flood the engine with fuel.",
-      "p5": "The second pull starts the engine at fast idle, a little faster than normal idle, with the brake still on. Blip the throttle trigger, and the engine drops to idle. Only then do you release the brake. If the chain still turns at idle, the saw needs adjusting. The model shows the steps, not their real timing. The pull plays at a pace you can follow, and the slow motion begins once the engine runs. Makers do not publish how fast a pull turns the engine, or the fast idle speed, so the gauge shows words there. Cutaway (C) takes the starter cover off, and the coil gap is drawn wider than life so you can see it."
+      "p5": "The second pull starts the engine at fast idle, a little faster than normal idle, with the brake still on. Blip the throttle trigger, and the engine drops to idle. Only then do you release the brake. If the chain still turns at idle, the saw needs adjusting. The model shows the steps, not their real timing. The pull plays at a pace you can follow, and the slow motion begins once the engine runs. Makers do not publish how fast a pull turns the engine, or the fast idle speed, so the gauge shows words there. The Cutaway button takes the starter cover off, and the coil gap is drawn wider than life so you can see it."
     },
     "clutch": {
       "title": "Why the chain stops at idle",
@@ -312,7 +312,7 @@
     },
     "kickback": {
       "title": "The upper quarter of the nose",
-      "p1": "The most dangerous part of a saw is the top quarter of the bar nose, the <strong>kickback zone</strong>. Kickback zone (K) paints it red. If the moving chain touches wood there, the cutters can catch. The bar is then flung up and back toward you in a flash. This is <strong>kickback</strong>. Measurements show a gasoline saw can spin at over 1,000° a second.",
+      "p1": "The most dangerous part of a saw is the top quarter of the bar nose, the <strong>kickback zone</strong>. The Kickback zone button paints it red. If the moving chain touches wood there, the cutters can catch. The bar is then flung up and back toward you in a flash. This is <strong>kickback</strong>. Measurements show a gasoline saw can spin at over 1,000° a second.",
       "p2": "A person needs about 0.1 to 0.2 s to react. By then, the bar can already have swung far enough to reach you. So reflexes alone cannot save you. Kickback has two cousins too. If the chain on the bottom of the bar snags, <strong>pull-in</strong> drags the saw forward. If the chain on top snags, <strong>pushback</strong> drives the saw straight back.",
       "p3": "The <strong>chain brake</strong> is the answer. A steel <strong>brake band</strong> wraps round the clutch drum. When your left hand pushes the <strong>front hand guard</strong> forward, a spring snaps the band tight. The band grips the drum, and the chain stops within a fraction of a second. In a strong kickback, the guard can trip by itself. The saw flips up, but the guard keeps moving by inertia, the way a moving thing tends to keep going. So it swings forward. This is the inertia brake.",
       "p4": "Pick Show a kickback to see a strong one, slowed down and smaller than life. Watch the guard snap forward and the band clamp the drum. In the model, the chain stops at once. Not every kickback trips the brake on its own, though. A milder one may need your hand. The brake lowers the risk, but it cannot stop the kickback itself. The <strong>chain catcher</strong>, a hook under the bar, catches a chain that breaks or jumps off. Low-kickback chain, sold with a green label in North America, lowers the risk too.",

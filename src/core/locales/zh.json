@@ -31,15 +31,33 @@
     "resetCameraHint": "重置视角（R）"
   },
   "keyboard": {
+    "title": "键盘快捷键",
+    "close": "关闭",
+    "groups": {
+      "model": "模型",
+      "page": "页面"
+    },
     "keys": {
       "space": "空格",
       "drag": "拖动",
-      "scroll": "滚动或双指缩放"
+      "scroll": "滚动或双指缩放",
+      "shift": "Shift",
+      "enter": "Enter",
+      "escape": "Esc"
     },
     "playPause": "播放或暂停",
     "speed": "加速或减速",
+    "labels": "打开或关闭标注",
     "resetCamera": "重置视角",
-    "zoom": "放大或缩小"
+    "zoom": "放大或缩小",
+    "stepTime": "后退或前进一点，按住 Shift 幅度更大",
+    "chapters": "下一章或上一章",
+    "explainers": "下一篇或上一篇图解",
+    "moveCards": "在图解之间移动",
+    "openCard": "打开图解",
+    "list": "显示这个列表",
+    "characterKeys": "字母、数字和符号键",
+    "characterKeysHint": "如果语音控制会误触这些键，可以把它们关掉。"
   },
   "footer": {
     "catalogue": "全部图解",

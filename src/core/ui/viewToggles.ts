@@ -7,14 +7,9 @@ import { watch } from './subscribe';
 
 const ICON_VIEW_BOX = '0 0 24 24';
 
-export function viewToggle<View extends string>(
-  view: View,
-  shortcut: string,
-  icon: string,
-): ViewToggle<View> {
+export function viewToggle<View extends string>(view: View, icon: string): ViewToggle<View> {
   return {
     view,
-    shortcut,
     nameKey: `controls.views.${view}.name`,
     shortKey: `controls.views.${view}.short`,
     hintKey: `controls.views.${view}.hint`,
@@ -31,7 +26,7 @@ function createToggleButton(toggle: ViewToggle): HTMLButtonElement {
       type: 'button',
       class: 'toggle',
       'data-view': toggle.view,
-      'aria-keyshortcuts': toggle.shortcut,
+      'aria-keyshortcuts': toggle.view === 'labels' ? 'L' : undefined,
       'data-i18n-attr': `aria-label:${toggle.nameKey};title:${toggle.hintKey}`,
     },
     [icon, html('span', { class: 'toggle-label', 'data-i18n': toggle.shortKey })],

@@ -1,0 +1,123 @@
+/* Keyboard shortcuts panel */
+
+.shortcut-panel {
+  width: min(52rem, 100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+.shortcut-panel::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.shortcut-panel form {
+  padding: 24px 28px;
+  outline: none;
+}
+
+.shortcut-panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.shortcut-panel h2 {
+  margin: 0;
+  font: 600 1.375rem/1.3 var(--font-display);
+}
+
+.shortcut-panel h3 {
+  margin: 20px 0 4px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.shortcut-panel__close {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: transparent;
+  font-size: 0.875rem;
+}
+
+.shortcut-panel__close:hover {
+  border-color: var(--line-strong);
+  color: var(--accent);
+}
+
+.shortcut-panel__groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: 0 40px;
+}
+
+.shortcut-panel dl {
+  margin: 0;
+}
+
+.shortcut-panel dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+
+.shortcut-panel dl > div:last-child {
+  border-bottom: 0;
+}
+
+.shortcut-panel dd {
+  display: flex;
+  flex-wrap: wrap;
+  flex: none;
+  justify-content: flex-end;
+  gap: 4px 10px;
+  max-width: 65%;
+  margin: 0;
+}
+
+.shortcut-panel__keys {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.shortcut-panel__switch {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-strong);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.shortcut-panel__switch input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  flex: none;
+  accent-color: var(--accent);
+}
+
+.shortcut-panel__switch small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+button.footer-link {
+  padding: 0;
+  border: 0;
+  background: none;
+}

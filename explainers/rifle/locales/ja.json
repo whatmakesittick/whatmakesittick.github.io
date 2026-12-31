@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "断面表示",
         "short": "断面",
-        "hint": "断面表示（C）"
+        "hint": "断面表示"
       },
       "gas": {
         "name": "高温のガス",
         "short": "ガス",
-        "hint": "高温のガス（G）"
+        "hint": "高温のガス"
       },
       "trail": {
         "name": "弾丸の軌跡",
         "short": "軌跡",
-        "hint": "弾丸の軌跡（T）"
+        "hint": "弾丸の軌跡"
       },
       "labels": {
         "name": "ラベル",

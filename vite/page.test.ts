@@ -62,6 +62,8 @@ const articleTags = [
 const coverTag =
   '<noscript><img src="{{coverUrl}}" width="{{coverWidth}}" height="{{coverHeight}}" alt="{{coverAlt}}" /></noscript>';
 
+const NEARBY =
+  '<ul data-next="{{nextUrl}}" data-previous="{{previousUrl}}">{{moreExplainers}}</ul>';
 const template = [
   '<html lang="{{lang}}">',
   '<title>{{documentTitle}}</title>',
@@ -82,7 +84,7 @@ const template = [
   '<main>',
   '  {{chapters}}',
   '</main>',
-  '<ul>{{moreExplainers}}</ul>',
+  NEARBY,
   '<!-- partial:header-actions -->',
   '<!-- partial:footer -->',
   '<script type="module" src="{{entry}}"></script>',
@@ -165,9 +167,10 @@ const CITED = `${template}\n{{sources}}`;
 
 describe('renderPage', () => {
   const more = catalogueCards([pump, kettle]);
+  const nearby = { more, next: more[0], previous: more[1] };
   const metas = catalogueMetas([pump, kettle]);
-  const html = renderPage(template, partials, explainer, language('en'), more, metas);
-  const ukrainian = renderPage(template, partials, explainer, language('uk'), more, metas);
+  const html = renderPage(template, partials, explainer, language('en'), nearby, metas);
+  const ukrainian = renderPage(template, partials, explainer, language('uk'), nearby, metas);
 
   it('escapes the explainer copy into the head', () => {
     expect(html).toContain('<title>How a &quot;thing&quot; works · What makes it tick</title>');
@@ -205,7 +208,7 @@ describe('renderPage', () => {
       url: 'https://pumps.example/handbook',
     };
     const cited = { ...explainer, sources: [handbook] };
-    const page = renderPage(CITED, partials, cited, language('uk'), more, metas);
+    const page = renderPage(CITED, partials, cited, language('uk'), nearby, metas);
     expect(page).toContain(
       '<h2 id="sources-title" class="sources-title" data-i18n="page.sources">Джерела</h2>',
     );
@@ -218,6 +221,11 @@ describe('renderPage', () => {
     expect(ukrainian).toContain(
       '<noscript><img src="/thing/cover.webp" width="932" height="699" alt="Як працює річ: знімок моделі" /></noscript>',
     );
+  });
+
+  it('names the next and the previous explainer in the language of the page', () => {
+    const [next, previous] = more.map(({ manifest }) => manifest);
+    expect(html).toContain(`data-next="/${next.slug}/" data-previous="/${previous.slug}/"`);
   });
 
   it('links the source folder and fills the shared partials', () => {
@@ -367,7 +375,7 @@ describe('renderCatalogue', () => {
     .replace(articleTags, '')
     .replace(coverTag, '')
     .replace('{{chapters}}', '{{catalogue}}')
-    .replace('{{moreExplainers}}', '')
+    .replace(NEARBY, '')
     .replace('{{entry}}', '/main.ts');
   const gearbox: LoadedExplainer = {
     ...explainer,

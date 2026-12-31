@@ -105,12 +105,12 @@
       "cut": {
         "name": "Carcasa abierta",
         "short": "Abierta",
-        "hint": "Mostrar la carcasa abierta por la mitad (O)"
+        "hint": "Mostrar la carcasa abierta por la mitad"
       },
       "tint": {
         "name": "Estrellas con color",
         "short": "Color",
-        "hint": "Mostrar las estrellas de la carcasa con el color que tendrán en el cielo (C)"
+        "hint": "Mostrar las estrellas de la carcasa con el color que tendrán en el cielo"
       },
       "labels": {
         "name": "Etiquetas",

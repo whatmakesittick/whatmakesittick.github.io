@@ -91,20 +91,12 @@ describe('chapter actions and dock', () => {
     expect(CHAPTER_ACTIONS.moment.current?.(store.getState())).toBe('');
   });
 
-  it('offers the top speed choice and the four view toggles with their keys', () => {
-    expect(MAGLEV_TRAIN_CHOICES.map((entry) => [entry.id, entry.shortcut])).toEqual([
-      ['topSpeed', 'T'],
-    ]);
+  it('offers the top speed choice and the four view toggles', () => {
+    expect(MAGLEV_TRAIN_CHOICES.map((entry) => entry.id)).toEqual(['topSpeed']);
     expect(topSpeedChoice()).toMatchObject({ labelKey: 'controls.topSpeed' });
     expect(topSpeedChoice().options).toEqual([
       { value: 'kmh430', labelKey: 'controls.topSpeedOptions.kmh430' },
       { value: 'kmh300', labelKey: 'controls.topSpeedOptions.kmh300' },
-    ]);
-    expect(VIEW_TOGGLES.map((toggle) => [toggle.view, toggle.shortcut])).toEqual([
-      ['wave', 'W'],
-      ['gap', 'G'],
-      ['ghost', 'H'],
-      ['labels', 'L'],
     ]);
     expect(VIEW_TOGGLES.map((toggle) => toggle.view)).toEqual([...DOCK_VIEW_IDS]);
     VIEW_TOGGLES.forEach((toggle) => {

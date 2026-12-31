@@ -72,12 +72,12 @@
       "person": {
         "name": "Person als Größenvergleich",
         "short": "Person",
-        "hint": "Person als Größenvergleich (P)"
+        "hint": "Person als Größenvergleich"
       },
       "reverser": {
         "name": "Schubumkehr ausfahren",
         "short": "Schubumkehr",
-        "hint": "Schubumkehr ausfahren (D)"
+        "hint": "Schubumkehr ausfahren"
       }
     }
   },
@@ -227,7 +227,7 @@
       "title": "Anlassen und Schubumkehr",
       "p1": "Bevor das Triebwerk anläuft, steht der Kern still. Um ihn in Drehung zu versetzen, braucht es einen <strong>Druckluftanlasser</strong>. Die Druckluft dafür kann von der APU kommen, einem kleinen Hilfstriebwerk im Flugzeug, von einem Bodenaggregat oder vom anderen Triebwerk. Der Anlasser dreht die Kernwelle über ein kleines Getriebe und eine Antriebswelle. Es ist das einzige Getriebe im Triebwerk: Zwischen Turbine und Fan sitzt keins, denn der Fan wird direkt angetrieben. Danach kommen Kraftstoff und Feuer hinzu, und die Turbinen übernehmen. Wie ein echter Anlassvorgang im Einzelnen abläuft, ist nicht veröffentlicht, deshalb lässt das Modell diese Schritte weg. Wo das Getriebe sitzt, hat das Modell selbst festgelegt, ebenso die Rohre und Anschlüsse am Kern. Eine Zeichnung von GE liegt dem nicht zugrunde. Wähle unten Anlasser, um das Getriebe und den Anlasser zu sehen.",
       "p2": "Nach der Landung hat das Triebwerk eine zweite Aufgabe: das Flugzeug abzubremsen. Eine <strong>Schubumkehr</strong> lenkt dazu einen Teil der Luft nach vorn um. So drückt das Triebwerk das Flugzeug nach hinten statt nach vorn. Bei Triebwerken wie diesem lenkt die Schubumkehr nur den kalten Strom um, und so zeigt es auch das Modell. Für das GE9X hat GE das allerdings nicht bestätigt, sieh es also als Darstellung des Modells.",
-      "p3": "Im Modell bewegt sich die Schubumkehr Schritt für Schritt wie ein echter Mechanismus. Zuerst gleitet der hintere Teil der Gondel nach hinten. Dann schwenken Klappen herunter und versperren den Weg um den Kern. Dadurch kommt ein Band aus kleinen, gebogenen Schaufeln zum Vorschein, die <strong>Umlenkgitter</strong>. Durch sie werden die kalten Linien nach außen und nach vorn gelenkt, während der heiße Strom weiter geradeaus nach hinten strömt. Zu Beginn dieses Kapitels ist die Schubumkehr ausgefahren. Fahr sie zum Vergleich ein und wieder aus oder drück D, und sieh zu, wie die Schubanzeige unter null fällt. Dann steht dort „Umkehr“ mit einem Prozentwert. Solange die Schubumkehr offen ist, begrenzt das Modell die Triebwerksleistung. Wie stark der Umkehrschub ist und wie die Bewegung zeitlich abläuft, hat das Modell selbst gewählt, denn dazu sind keine Zahlen veröffentlicht.",
+      "p3": "Im Modell bewegt sich die Schubumkehr Schritt für Schritt wie ein echter Mechanismus. Zuerst gleitet der hintere Teil der Gondel nach hinten. Dann schwenken Klappen herunter und versperren den Weg um den Kern. Dadurch kommt ein Band aus kleinen, gebogenen Schaufeln zum Vorschein, die <strong>Umlenkgitter</strong>. Durch sie werden die kalten Linien nach außen und nach vorn gelenkt, während der heiße Strom weiter geradeaus nach hinten strömt. Zu Beginn dieses Kapitels ist die Schubumkehr ausgefahren. Fahr sie zum Vergleich ein und wieder aus, und sieh zu, wie die Schubanzeige unter null fällt. Dann steht dort „Umkehr“ mit einem Prozentwert. Solange die Schubumkehr offen ist, begrenzt das Modell die Triebwerksleistung. Wie stark der Umkehrschub ist und wie die Bewegung zeitlich abläuft, hat das Modell selbst gewählt, denn dazu sind keine Zahlen veröffentlicht.",
       "p4": "Passagiere hat dieses Triebwerk noch nicht befördert. Die Boeing 777-9 ist noch nicht im Liniendienst, und ihre erste Auslieferung ist für 2027 geplant. Bis dahin fliegen nur Testflugzeuge damit."
     }
   }

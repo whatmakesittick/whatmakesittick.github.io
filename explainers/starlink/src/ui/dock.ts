@@ -11,7 +11,6 @@ export const STARLINK_CHOICES: readonly Choice<StarlinkStoreState>[] = [
   {
     id: 'route',
     labelKey: 'controls.route',
-    shortcut: 'P',
     options: ROUTE_IDS.map((id) => ({ value: id, labelKey: `controls.routeOptions.${id}` })),
     select: ({ route }) => route,
     apply: (state, value) => state.setRoute(parseOption(value, ROUTE_IDS)),
@@ -19,8 +18,8 @@ export const STARLINK_CHOICES: readonly Choice<StarlinkStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
-  viewToggle('beams', 'B', BEAMS_ICON),
-  viewToggle('lasers', 'S', LASERS_ICON),
-  viewToggle('net', 'N', NET_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('beams', BEAMS_ICON),
+  viewToggle('lasers', LASERS_ICON),
+  viewToggle('net', NET_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

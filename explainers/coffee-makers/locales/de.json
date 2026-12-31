@@ -69,7 +69,7 @@
       "cutaway": {
         "name": "Schnittmodell",
         "short": "Schnitt",
-        "hint": "Maschinen aufschneiden (C)"
+        "hint": "Maschinen aufschneiden"
       },
       "labels": {
         "name": "Teilenamen",

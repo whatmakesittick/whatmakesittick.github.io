@@ -92,17 +92,17 @@
       "shell": {
         "name": "Hülle",
         "short": "Hülle",
-        "hint": "Weiße Hülle über den Aktuatoren zeigen (S)"
+        "hint": "Weiße Hülle über den Aktuatoren zeigen"
       },
       "forces": {
         "name": "Kräfte",
         "short": "Kräfte",
-        "hint": "Gegendruck des Bodens und Gleichgewichtspunkte zeigen (F)"
+        "hint": "Gegendruck des Bodens und Gleichgewichtspunkte zeigen"
       },
       "cables": {
         "name": "Seilzüge",
         "short": "Seilzüge",
-        "hint": "Seilzüge zeigen, die an den Fingern ziehen (C)"
+        "hint": "Seilzüge zeigen, die an den Fingern ziehen"
       },
       "labels": {
         "name": "Beschriftungen",

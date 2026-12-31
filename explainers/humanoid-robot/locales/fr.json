@@ -92,17 +92,17 @@
       "shell": {
         "name": "Coque",
         "short": "Coque",
-        "hint": "Afficher la coque blanche par-dessus les actionneurs (S)"
+        "hint": "Afficher la coque blanche par-dessus les actionneurs"
       },
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Afficher la poussée du sol et les points d’équilibre (F)"
+        "hint": "Afficher la poussée du sol et les points d’équilibre"
       },
       "cables": {
         "name": "Câbles",
         "short": "Câbles",
-        "hint": "Afficher les câbles qui tirent les doigts (C)"
+        "hint": "Afficher les câbles qui tirent les doigts"
       },
       "labels": {
         "name": "Étiquettes",

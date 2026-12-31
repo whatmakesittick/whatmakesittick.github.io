@@ -51,7 +51,7 @@
     "reading": {
       "title": "Mode d’emploi",
       "p1": "Faites défiler la page : le modèle suit le texte. Appuyez sur Lancer pour le mettre en marche. Faites glisser le curseur du temps pour parcourir un cycle pas à pas. Vous pouvez aussi le ralentir au maximum, pour voir ce qui se joue en un clin d’œil. Dans le coin, le cadran affiche des mesures en direct, qui évoluent pendant que le modèle tourne.",
-      "p2": "Faites glisser le modèle pour le tourner, faites défiler ou pincez pour zoomer, et appuyez sur R pour remettre la caméra en place. La barre d’espace lance et met en pause. Les flèches déplacent le curseur du temps par petits pas, et les touches numériques sautent directement à une phase. X passe le modèle en plein écran. Sans JavaScript, vous gardez une image fixe du modèle et tout le texte."
+      "p2": "Faites glisser le modèle pour le tourner, faites défiler ou pincez pour zoomer, et appuyez sur R pour remettre la caméra en place. La barre d’espace lance et met en pause. Les flèches déplacent le curseur du temps par petits pas, et les touches numériques sautent directement à une phase. F passe le modèle en plein écran, et ? affiche toutes les touches. Sans JavaScript, vous gardez une image fixe du modèle et tout le texte."
     },
     "open": {
       "title": "Open source",

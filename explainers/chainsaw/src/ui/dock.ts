@@ -28,7 +28,6 @@ export const CHAINSAW_CHOICES: readonly Choice<ChainsawStoreState>[] = [
   {
     id: 'throttle',
     labelKey: 'controls.throttle',
-    shortcut: 'T',
     options: THROTTLE_CHOICE_IDS.map((id) => ({
       value: id,
       labelKey: `controls.throttleOptions.${id}`,
@@ -39,8 +38,8 @@ export const CHAINSAW_CHOICES: readonly Choice<ChainsawStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('flow', 'F', FLOW_ICON),
-  viewToggle('zone', 'K', ZONE_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('cutaway', CUTAWAY_ICON),
+  viewToggle('flow', FLOW_ICON),
+  viewToggle('zone', ZONE_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

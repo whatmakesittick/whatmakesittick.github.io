@@ -13,7 +13,6 @@ export const MRI_SCANNER_CHOICES: readonly Choice<MriScannerStoreState>[] = [
   {
     id: 'field',
     labelKey: 'controls.field',
-    shortcut: 'B',
     options: FIELD_IDS.map((field) => ({
       value: field,
       labelKey: `controls.fieldOptions.${field}`,
@@ -24,7 +23,6 @@ export const MRI_SCANNER_CHOICES: readonly Choice<MriScannerStoreState>[] = [
   {
     id: 'weighting',
     labelKey: 'controls.weighting',
-    shortcut: 'W',
     options: WEIGHTING_IDS.map((weighting) => ({
       value: weighting,
       labelKey: `controls.weightingOptions.${weighting}`,
@@ -35,7 +33,7 @@ export const MRI_SCANNER_CHOICES: readonly Choice<MriScannerStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('fieldLines', 'F', FIELD_LINES_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('cutaway', CUTAWAY_ICON),
+  viewToggle('fieldLines', FIELD_LINES_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

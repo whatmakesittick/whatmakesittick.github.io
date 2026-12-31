@@ -69,17 +69,17 @@
       "streamlines": {
         "name": "Fluxo de ar",
         "short": "Ar",
-        "hint": "Fluxo de ar (F)"
+        "hint": "Fluxo de ar"
       },
       "wakes": {
         "name": "Esteiras",
         "short": "Esteiras",
-        "hint": "Esteiras (K)"
+        "hint": "Esteiras"
       },
       "cables": {
         "name": "Cabos",
         "short": "Cabos",
-        "hint": "Cabos (C)"
+        "hint": "Cabos"
       },
       "labels": {
         "name": "Rótulos",
@@ -254,14 +254,14 @@
     },
     "wakes": {
       "title": "Por que as turbinas ficam tão afastadas",
-      "p1": "Uma turbina tira energia do vento, então o ar atrás dela fica mais lento. Esse rastro de ar lento e agitado se chama <strong>esteira</strong>, como o rastro que um barco deixa na água. A opção Esteiras (K) desenha uma pluma atrás de cada rotor que está girando. Desligue para comparar. As esteiras são mais fortes com ventos médios, quando o rotor segura mais ar. Com vento mais forte, as pás deixam passar mais ar, e as esteiras vão sumindo.",
+      "p1": "Uma turbina tira energia do vento, então o ar atrás dela fica mais lento. Esse rastro de ar lento e agitado se chama <strong>esteira</strong>, como o rastro que um barco deixa na água. A opção Esteiras desenha uma pluma atrás de cada rotor que está girando. Desligue para comparar. As esteiras são mais fortes com ventos médios, quando o rotor segura mais ar. Com vento mais forte, as pás deixam passar mais ar, e as esteiras vão sumindo.",
       "p2": "Aqui, as esteiras seguem o <strong>modelo de Jensen</strong>, uma receita simples que os engenheiros usam muito. Ele trata cada esteira como um cone que vai se abrindo e, aos poucos, volta a se encher de ar mais rápido. Um único número define a rapidez com que o cone se abre: aqui, 0,075, o valor usual em terra firme. A 8 m/s, uma turbina 7 D mais adiante, no sentido do vento, ainda recebe ar cerca de 13% mais lento. Como a potência segue o cubo da velocidade, essa turbina perde cerca de um terço da potência.",
       "p3": "Ao longo de um ano, as esteiras tiram de um parque cerca de 5% a 15% da energia. Em um parque que a Vestas usa como exemplo, com 24 dessas turbinas, a perda fica em cerca de 6%. Quando o vento vem de uma direção azarada, em que as turbinas ficam alinhadas uma atrás da outra, a perda pode passar de 30%. Por isso, as fileiras costumam ficar entre 5 e 9 D umas das outras no sentido do vento, e as turbinas de uma mesma fileira, entre 3 e 5 D. Experimente 5 D, 7 D e 9 D: com mais espaço, as esteiras roubam menos energia, mas o parque precisa de mais terra. Neste modelo, a direção do vento também oscila alguns graus em torno do oeste ao longo do dia, por isso as naceles giram um pouco.",
-      "p4": "O vento também fica mais forte com a altura, porque o chão freia o ar que passa perto dele. A opção Fluxo de ar (F) mostra isso: a parte de cima do rotor recebe vento mais rápido que a parte de baixo. As plumas e as setas são só desenhos. O modelo de esteiras também simplifica as coisas. Ele trata o terreno como plano, não deixa esteira atrás de um rotor parado e soma só de forma aproximada as esteiras que se sobrepõem."
+      "p4": "O vento também fica mais forte com a altura, porque o chão freia o ar que passa perto dele. A opção Fluxo de ar mostra isso: a parte de cima do rotor recebe vento mais rápido que a parte de baixo. As plumas e as setas são só desenhos. O modelo de esteiras também simplifica as coisas. Ele trata o terreno como plano, não deixa esteira atrás de um rotor parado e soma só de forma aproximada as esteiras que se sobrepõem."
     },
     "grid": {
       "title": "O caminho até a rede",
-      "p1": "Cada gerador produz energia a 800 volts (V). A tensão, ou voltagem, é o empurrão que faz a eletricidade andar pelo fio. Depois do conversor, o <strong>transformador</strong> da própria turbina eleva a tensão. Com um empurrão mais forte, a mesma potência precisa de menos corrente, que é o fluxo de eletricidade. Menos corrente quer dizer que os cabos desperdiçam menos energia em forma de calor. A opção Cabos (C) mostra o caminho da energia das turbinas até a rede.",
+      "p1": "Cada gerador produz energia a 800 volts (V). A tensão, ou voltagem, é o empurrão que faz a eletricidade andar pelo fio. Depois do conversor, o <strong>transformador</strong> da própria turbina eleva a tensão. Com um empurrão mais forte, a mesma potência precisa de menos corrente, que é o fluxo de eletricidade. Menos corrente quer dizer que os cabos desperdiçam menos energia em forma de calor. A opção Cabos mostra o caminho da energia das turbinas até a rede.",
       "p2": "Os <strong>cabos coletores</strong>, a 36.000 volts, ou 36 quilovolts (kV), ligam as turbinas à <strong>subestação</strong>. Lá, outro transformador eleva a tensão mais uma vez, para 110 kV, e a energia segue pela <strong>linha de transmissão</strong>. Esses valores de tensão vêm de um parque na Alemanha que a Vestas usa como exemplo.",
       "p3": "Um megawatt-hora (MWh) é a energia gerada com um megawatt de potência durante uma hora. Na potência máxima, uma turbina gera 4,2 MWh a cada hora. Mas o vento nem sempre é forte. Ao longo de um ano, uma turbina produz em média cerca de 40% da sua potência máxima. Essa porcentagem é o <strong>fator de capacidade</strong>. Em um ano, uma turbina gera cerca de 14.700 MWh, o bastante para umas 1.400 casas nos Estados Unidos. No local típico e no local ventoso, o dia inventado do modelo tem mais vento que um dia médio de verdade, por isso o fator de capacidade que ele mostra sai mais alto.",
       "p4": "Construir uma turbina também gasta energia e emite carbono. Ao longo de toda a vida útil, ela é responsável por cerca de 7 g de CO2e para cada quilowatt-hora (kWh) que gera. O CO2e conta todos os gases de efeito estufa como se fossem dióxido de carbono. Em cerca de 8 meses, a turbina devolve a energia gasta para construí-la. Ela é projetada para durar 20 anos e muitas vezes vai além. As pás, porém, ainda são difíceis de reciclar. Escolha Local calmo, Local típico ou Local ventoso para ver o quanto o vento de todo dia faz diferença. Só muda o vento de todo dia. A tempestade do começo da noite é a mesma nos três locais."

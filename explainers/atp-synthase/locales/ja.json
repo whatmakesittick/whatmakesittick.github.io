@@ -17,17 +17,17 @@
       "membrane": {
         "name": "膜",
         "short": "膜",
-        "hint": "膜（M）"
+        "hint": "膜"
       },
       "cutaway": {
         "name": "頭部を透かして見る",
         "short": "内部",
-        "hint": "頭部を透かして見る（C）"
+        "hint": "頭部を透かして見る"
       },
       "flow": {
         "name": "プロトンと分子",
         "short": "流れ",
-        "hint": "プロトンと分子（F）"
+        "hint": "プロトンと分子"
       },
       "labels": {
         "name": "ラベル",

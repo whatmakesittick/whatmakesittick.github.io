@@ -17,17 +17,17 @@
       "sun": {
         "name": "Course du soleil",
         "short": "Soleil",
-        "hint": "Course du soleil (S)"
+        "hint": "Course du soleil"
       },
       "slice": {
         "name": "Cellule agrandie",
         "short": "Cellule",
-        "hint": "Cellule agrandie (M)"
+        "hint": "Cellule agrandie"
       },
       "flow": {
         "name": "Flux de courant",
         "short": "Flux",
-        "hint": "Flux de courant (F)"
+        "hint": "Flux de courant"
       },
       "labels": {
         "name": "Étiquettes",

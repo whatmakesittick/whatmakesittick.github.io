@@ -74,7 +74,7 @@
       "beam": {
         "name": "Feixe de luz",
         "short": "Feixe",
-        "hint": "Feixe de luz (B)"
+        "hint": "Feixe de luz"
       },
       "labels": {
         "name": "Rótulos",
@@ -84,17 +84,17 @@
       "cutaway": {
         "name": "Corte",
         "short": "Corte",
-        "hint": "Corte (C)"
+        "hint": "Corte"
       },
       "inset": {
         "name": "Vista ampliada",
         "short": "Zoom",
-        "hint": "Vista ampliada (I)"
+        "hint": "Vista ampliada"
       },
       "follow": {
         "name": "Seguir o clarão",
         "short": "Seguir",
-        "hint": "Seguir o clarão (F)"
+        "hint": "Seguir o clarão"
       }
     }
   },

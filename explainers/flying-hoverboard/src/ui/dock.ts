@@ -22,7 +22,6 @@ export const HOVERBOARD_CHOICES: readonly Choice<HoverboardStoreState>[] = [
   {
     id: 'rider',
     labelKey: 'controls.rider',
-    shortcut: 'M',
     options: RIDER_OPTIONS.map((value) => ({
       value,
       labelKey: `controls.riderOptions.${value}`,
@@ -33,7 +32,6 @@ export const HOVERBOARD_CHOICES: readonly Choice<HoverboardStoreState>[] = [
   {
     id: 'motors',
     labelKey: 'controls.motors',
-    shortcut: 'O',
     options: MOTORS_CHOICES.map((value) => ({
       value,
       labelKey: `controls.motorsOptions.${value}`,
@@ -44,8 +42,8 @@ export const HOVERBOARD_CHOICES: readonly Choice<HoverboardStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
-  viewToggle('airflow', 'A', AIRFLOW_ICON),
-  viewToggle('forces', 'F', FORCES_ICON),
-  viewToggle('centreOfMass', 'C', CENTRE_OF_MASS_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('airflow', AIRFLOW_ICON),
+  viewToggle('forces', FORCES_ICON),
+  viewToggle('centreOfMass', CENTRE_OF_MASS_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

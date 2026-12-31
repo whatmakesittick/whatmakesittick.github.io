@@ -1,6 +1,7 @@
 import { DEFAULT_LANGUAGE, currentLanguage, onLanguageChanged, t } from '@core/i18n';
 import type { LanguageCode } from '@core/i18n';
 import { queryAll, requireElement, setText } from '@core/ui/dom';
+import { mountCardKeys } from './cardKeys';
 import type { CardMetaLoader, CardMetas, CatalogueCard } from './catalogue';
 import {
   CARD_ITEM_SELECTOR,
@@ -24,10 +25,7 @@ const SEARCH_SELECTOR = '.catalogue-search';
 const STORE_DELAY = 300;
 const FOUND_KEY = 'catalogue.found';
 const SEARCHING_ATTRIBUTE = 'data-searching';
-const FOCUS_SEARCH_KEY = '/';
-const FOCUS_SEARCH_CODE = 'Slash';
 const CLEAR_SEARCH_KEY = 'Escape';
-const TYPING_SELECTOR = 'input, textarea, select, [contenteditable]';
 
 interface View {
   tag: TagSelection;
@@ -59,7 +57,7 @@ function cardText(item: HTMLElement | undefined): SearchText {
   return { name: `${title} ${topic} ${eyebrow}`, details: item?.textContent ?? '' };
 }
 
-function searchInput(root: ParentNode): HTMLInputElement {
+export function searchInput(root: ParentNode): HTMLInputElement {
   return requireElement<HTMLInputElement>(root, `${SEARCH_SELECTOR} input`);
 }
 
@@ -118,12 +116,6 @@ function revealToolbar(container: HTMLElement): void {
   if (container.getBoundingClientRect().top >= 0) return;
   container.scrollIntoView({ block: 'start' });
   revealPressedChip(container);
-}
-
-function isTyping({ target, ctrlKey, metaKey, altKey }: KeyboardEvent): boolean {
-  return (
-    ctrlKey || metaKey || altKey || (target instanceof Element && target.matches(TYPING_SELECTOR))
-  );
 }
 
 function clicked(event: Event, selector: string): HTMLElement | undefined {
@@ -187,15 +179,10 @@ export async function mountCards(
     change({ ...view, query: searchInput(root).value.trim() });
     pendingStore = window.setTimeout(() => storeView(view), STORE_DELAY);
   });
-  root.addEventListener('keydown', (event) => {
-    const input = searchInput(root);
-    const asksForSearch = event.key === FOCUS_SEARCH_KEY || event.code === FOCUS_SEARCH_CODE;
-    if (asksForSearch && !isTyping(event)) {
-      event.preventDefault();
-      input.focus();
-    }
-    if (event.key === CLEAR_SEARCH_KEY && event.target === input && view.query) clearSearch();
+  form.addEventListener('keydown', (event) => {
+    if (event.key === CLEAR_SEARCH_KEY && !event.isComposing && view.query) clearSearch();
   });
+  mountCardKeys(root, container, searchInput(root));
   form.addEventListener('reset', (event) => {
     event.preventDefault();
     clearSearch();

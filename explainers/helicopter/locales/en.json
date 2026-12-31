@@ -28,7 +28,7 @@
       "flow": {
         "name": "Airflow",
         "short": "Airflow",
-        "hint": "Airflow (F)"
+        "hint": "Airflow"
       }
     }
   },

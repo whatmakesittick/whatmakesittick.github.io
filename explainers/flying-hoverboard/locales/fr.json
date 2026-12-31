@@ -75,17 +75,17 @@
       "airflow": {
         "name": "Flux d’air",
         "short": "Air",
-        "hint": "L’air qui traverse les hélices (A)"
+        "hint": "L’air qui traverse les hélices"
       },
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Poids, poussée et traînée (F)"
+        "hint": "Poids, poussée et traînée"
       },
       "centreOfMass": {
         "name": "Centre de gravité",
         "short": "Équilibre",
-        "hint": "Point d’équilibre de la planche et du surfeur (C)"
+        "hint": "Point d’équilibre de la planche et du surfeur"
       },
       "labels": {
         "name": "Étiquettes",

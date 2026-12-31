@@ -24,7 +24,6 @@ export const TUNNEL_CHOICES: readonly Choice<TunnelStoreState>[] = [
   {
     id: 'soil',
     labelKey: 'controls.soil',
-    shortcut: 'O',
     options: SOIL_IDS.map((id) => ({ value: id, labelKey: `controls.soilOptions.${id}` })),
     select: soilOf,
     apply: applySoil,
@@ -32,8 +31,8 @@ export const TUNNEL_CHOICES: readonly Choice<TunnelStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
-  viewToggle('ground', 'G', GROUND_ICON),
-  viewToggle('flow', 'S', FLOW_ICON),
-  viewToggle('forces', 'F', FORCES_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('ground', GROUND_ICON),
+  viewToggle('flow', FLOW_ICON),
+  viewToggle('forces', FORCES_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

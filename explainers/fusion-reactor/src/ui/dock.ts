@@ -38,7 +38,6 @@ export const FUSION_CHOICES: readonly Choice<FusionStoreState>[] = [
   {
     id: 'twist',
     labelKey: 'controls.twist',
-    shortcut: 'T',
     options: TWIST_OPTION_IDS.map((id) => ({
       value: id,
       labelKey: `controls.twistOptions.${id}`,
@@ -49,7 +48,6 @@ export const FUSION_CHOICES: readonly Choice<FusionStoreState>[] = [
   {
     id: 'ending',
     labelKey: 'controls.ending',
-    shortcut: 'E',
     options: ENDING_IDS.map((id) => ({
       value: id,
       labelKey: `controls.endingOptions.${id}`,
@@ -60,9 +58,9 @@ export const FUSION_CHOICES: readonly Choice<FusionStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
-  viewToggle('magnets', 'M', MAGNETS_ICON),
-  viewToggle('plasma', 'P', PLASMA_ICON),
-  viewToggle('fieldLines', 'F', FIELD_LINES_ICON),
-  viewToggle('particles', 'C', PARTICLES_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('magnets', MAGNETS_ICON),
+  viewToggle('plasma', PLASMA_ICON),
+  viewToggle('fieldLines', FIELD_LINES_ICON),
+  viewToggle('particles', PARTICLES_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

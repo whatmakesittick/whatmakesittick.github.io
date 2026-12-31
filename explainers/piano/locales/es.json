@@ -90,27 +90,27 @@
       "sound": {
         "name": "Sonido",
         "short": "Sonido",
-        "hint": "Sonido (S)"
+        "hint": "Sonido"
       },
       "wave": {
         "name": "Vibración de las cuerdas",
         "short": "Vibración",
-        "hint": "Vibración de las cuerdas (W)"
+        "hint": "Vibración de las cuerdas"
       },
       "inset": {
         "name": "Lupa sobre el escape",
         "short": "Lupa",
-        "hint": "Lupa sobre el escape (I)"
+        "hint": "Lupa sobre el escape"
       },
       "ghost": {
         "name": "Mecánica vertical fantasma",
         "short": "Vertical",
-        "hint": "Mecánica vertical fantasma (G)"
+        "hint": "Mecánica vertical fantasma"
       },
       "follow": {
         "name": "Seguir el macillo",
         "short": "Seguir",
-        "hint": "Seguir el macillo (F)"
+        "hint": "Seguir el macillo"
       },
       "labels": {
         "name": "Etiquetas",

@@ -85,17 +85,17 @@
       "power": {
         "name": "Power path",
         "short": "Power",
-        "hint": "Power path (P)"
+        "hint": "Power path"
       },
       "heat": {
         "name": "Heat path",
         "short": "Heat",
-        "hint": "Heat path (H)"
+        "hint": "Heat path"
       },
       "packets": {
         "name": "Network traffic",
         "short": "Data",
-        "hint": "Network traffic (N)"
+        "hint": "Network traffic"
       },
       "labels": {
         "name": "Labels",
@@ -105,12 +105,12 @@
       "cutaway": {
         "name": "Cutaway",
         "short": "Cutaway",
-        "hint": "Cutaway (C)"
+        "hint": "Cutaway"
       },
       "follow": {
         "name": "Follow the energy",
         "short": "Follow",
-        "hint": "Follow the energy (F)"
+        "hint": "Follow the energy"
       }
     }
   },

@@ -17,22 +17,22 @@
       "cutaway": {
         "name": "Aufgeschnitten",
         "short": "Schnitt",
-        "hint": "Aufgeschnitten (C)"
+        "hint": "Aufgeschnitten"
       },
       "flow": {
         "name": "Treibstofffluss",
         "short": "Fluss",
-        "hint": "Treibstofffluss (F)"
+        "hint": "Treibstofffluss"
       },
       "flame": {
         "name": "Flamme",
         "short": "Flamme",
-        "hint": "Flamme (P)"
+        "hint": "Flamme"
       },
       "cluster": {
         "name": "Booster",
         "short": "Booster",
-        "hint": "Booster (B)"
+        "hint": "Booster"
       },
       "labels": {
         "name": "Beschriftungen",

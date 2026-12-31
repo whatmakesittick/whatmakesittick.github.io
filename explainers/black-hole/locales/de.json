@@ -17,12 +17,12 @@
       "disc": {
         "name": "Gasscheibe",
         "short": "Scheibe",
-        "hint": "Gasscheibe (D)"
+        "hint": "Gasscheibe"
       },
       "sheet": {
         "name": "Gummituch",
         "short": "Tuch",
-        "hint": "Gummituch (S)"
+        "hint": "Gummituch"
       },
       "labels": {
         "name": "Beschriftungen",

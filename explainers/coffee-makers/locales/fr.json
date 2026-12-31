@@ -69,7 +69,7 @@
       "cutaway": {
         "name": "Coupe",
         "short": "Coupe",
-        "hint": "Ouvrir les machines en coupe (C)"
+        "hint": "Ouvrir les machines en coupe"
       },
       "labels": {
         "name": "Étiquettes",

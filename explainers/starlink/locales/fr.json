@@ -106,17 +106,17 @@
       "beams": {
         "name": "Faisceaux radio",
         "short": "Radio",
-        "hint": "Afficher les faisceaux radio (B)"
+        "hint": "Afficher les faisceaux radio"
       },
       "lasers": {
         "name": "Faisceaux laser",
         "short": "Lasers",
-        "hint": "Afficher les faisceaux laser entre les satellites (S)"
+        "hint": "Afficher les faisceaux laser entre les satellites"
       },
       "net": {
         "name": "Tous les satellites",
         "short": "Satellites",
-        "hint": "Afficher tous les autres satellites (N)"
+        "hint": "Afficher tous les autres satellites"
       },
       "labels": {
         "name": "Étiquettes",

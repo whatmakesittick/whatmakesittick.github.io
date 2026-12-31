@@ -36,17 +36,17 @@
       "cutaway": {
         "name": "Schnittansicht",
         "short": "Schnitt",
-        "hint": "Schnittansicht (C)"
+        "hint": "Schnittansicht"
       },
       "mud": {
         "name": "Spülungsfluss",
         "short": "Spülung",
-        "hint": "Spülungsfluss (M)"
+        "hint": "Spülungsfluss"
       },
       "flow": {
         "name": "Fertige Bohrung",
         "short": "Fertig",
-        "hint": "Fertige Bohrung (F)"
+        "hint": "Fertige Bohrung"
       },
       "labels": {
         "name": "Beschriftungen",

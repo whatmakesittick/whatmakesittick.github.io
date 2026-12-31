@@ -104,22 +104,22 @@
       "nozzles": {
         "name": "喷嘴方向",
         "short": "喷嘴",
-        "hint": "喷嘴方向（N）"
+        "hint": "喷嘴方向"
       },
       "forces": {
         "name": "受力",
         "short": "受力",
-        "hint": "受力（F）"
+        "hint": "受力"
       },
       "tank": {
         "name": "气罐剖面",
         "short": "气罐",
-        "hint": "气罐剖面（T）"
+        "hint": "气罐剖面"
       },
       "ghost": {
         "name": "运动轨迹",
         "short": "轨迹",
-        "hint": "运动轨迹（G）"
+        "hint": "运动轨迹"
       },
       "labels": {
         "name": "标签",

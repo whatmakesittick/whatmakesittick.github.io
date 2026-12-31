@@ -82,12 +82,12 @@
       "cutaway": {
         "name": "Schnittansicht",
         "short": "Schnitt",
-        "hint": "Schnittansicht (C)"
+        "hint": "Schnittansicht"
       },
       "fieldLines": {
         "name": "Feldlinien",
         "short": "Feld",
-        "hint": "Feldlinien (F)"
+        "hint": "Feldlinien"
       },
       "labels": {
         "name": "Beschriftungen",
@@ -208,7 +208,7 @@
       "title": "Eine Röhre, die Ihrem Körper zuhört",
       "p1": "Das ist ein <strong>MRT-Gerät</strong>, auch Kernspintomograf genannt. MRT steht für Magnetresonanztomografie. Sein Magnet ist 1,5 Tesla stark. Die Einheit <strong>Tesla</strong> gibt an, wie stark ein Magnetfeld ist. Sie legen sich auf die <strong>Liege</strong>, die Sie in die <strong>Röhre</strong> fährt. Dieser Tunnel ist etwa 70 cm breit. Das Gerät drumherum ist etwa 1,6 bis 1,9 m lang und wiegt 3 bis 6 Tonnen.",
       "p2": "Für eine Untersuchung des Gehirns sitzt eine <strong>Kopfspule</strong> wie ein Käfig um Ihren Kopf. Die Spule ist eine Antenne mit 20 bis 64 kleinen Empfängern. Diese lauschen auf ein schwaches Funkecho aus Ihrem Körper. Der Raum ist mit Kupferblech ausgekleidet, damit Funkwellen von außen dieses Echo nicht übertönen. Röntgenstrahlen gibt es hier keine. Um ein Elektron aus einem Atom zu schlagen, bräuchten die Funkwellen des Geräts etwa 50 Millionen Mal so viel Energie.",
-      "p3": "Unter der weißen <strong>Verkleidung</strong> stecken die Bauteile ineinander wie Ringe. Von außen nach innen finden Sie den Magneten in seinem kalten Mantel, drei <strong>Gradientenspulen</strong> und die <strong>Körperspule</strong>, eine Funkantenne. Schalten Sie die Schnittansicht (C) ein. Dann öffnet sich ein Keil im Magneten, und Sie sehen die Schichten. Die nächsten Kapitel stellen sie nacheinander vor.",
+      "p3": "Unter der weißen <strong>Verkleidung</strong> stecken die Bauteile ineinander wie Ringe. Von außen nach innen finden Sie den Magneten in seinem kalten Mantel, drei <strong>Gradientenspulen</strong> und die <strong>Körperspule</strong>, eine Funkantenne. Schalten Sie die Schnittansicht ein. Dann öffnet sich ein Keil im Magneten, und Sie sehen die Schichten. Die nächsten Kapitel stellen sie nacheinander vor.",
       "p4": "Das Modell spielt eine <strong>Wiederholung</strong> ab. Das ist der kurze Ablauf, den ein Scan immer wieder durchläuft, um ein Bild aufzubauen. Eine Wiederholung dauert hier in Wirklichkeit 0,5 bis 2,5 s, die Funkimpulse darin aber nur Millisekunden. Deshalb ist die Zeitleiste nicht maßstabsgetreu. Die wenigen Millisekunden mit Impulsen und Echo füllen etwa zwei Drittel davon, die lange Pause ist ins letzte Drittel gestaucht. Die Zeitleiste zeigt, welcher Schritt gerade läuft. Die Live-Messwerte zeigen die echte Zeit. Eine ganze Untersuchung des Kopfes mit vielen Bildern dauert etwa 30 bis 45 Minuten."
     },
     "magnet": {

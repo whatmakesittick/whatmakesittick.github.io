@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "Vista en corte",
         "short": "Corte",
-        "hint": "Vista en corte (C)"
+        "hint": "Vista en corte"
       },
       "gas": {
         "name": "Gas caliente",
         "short": "Gas",
-        "hint": "Gas caliente (G)"
+        "hint": "Gas caliente"
       },
       "trail": {
         "name": "Estela de la bala",
         "short": "Estela",
-        "hint": "Estela de la bala (T)"
+        "hint": "Estela de la bala"
       },
       "labels": {
         "name": "Etiquetas",

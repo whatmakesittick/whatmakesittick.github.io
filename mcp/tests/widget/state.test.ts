@@ -321,9 +321,7 @@ describe('model context', () => {
     cycle: 1,
     loop: true,
     speed: { min: 0.25, max: 2, step: 0.25, label: 'Speed' },
-    toggles: [
-      { id: 'cutaway', label: 'Cutaway', short: 'Cutaway', hint: '', icon: '', shortcut: 'C' },
-    ],
+    toggles: [{ id: 'cutaway', label: 'Cutaway', short: 'Cutaway', hint: '', icon: '' }],
     choices: [{ id: 'field', label: 'Field strength', options: [{ value: '3', label: '3 T' }] }],
   };
   const state: EmbedState = {

@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "Vue en coupe",
         "short": "Coupe",
-        "hint": "Vue en coupe (C)"
+        "hint": "Vue en coupe"
       },
       "flow": {
         "name": "Flux d’eau",
         "short": "Flux",
-        "hint": "Flux d’eau (W)"
+        "hint": "Flux d’eau"
       },
       "links": {
         "name": "Liaisons radio",
         "short": "Liaisons",
-        "hint": "Liaisons radio (K)"
+        "hint": "Liaisons radio"
       },
       "labels": {
         "name": "Étiquettes",
@@ -235,7 +235,7 @@
     "overview": {
       "title": "Une vedette rapide sans personne à bord",
       "p1": "Voici un <strong>Magura V5</strong>, un drone naval ukrainien : un bateau rapide sans personne à bord. L’entreprise d’État SpetsTechnoExport le construit pour le GUR, le renseignement militaire ukrainien ; il a été dévoilé en juillet 2023. Long de 5,5 m, il ne dépasse l’eau que de 0,5 m et pèse moins d’une tonne. Un pilote, très loin, le dirige par satellite.",
-      "p2": "À l’extérieur, une <strong>coque</strong> basse et grise en composite : du tissu de fibres pris dans de la résine. Sur le carénage surélevé, à l’arrière, se trouvent deux <strong>antennes Starlink</strong> et une <strong>antenne satellite de secours</strong> ; vers l’avant, un <strong>dôme</strong> bas avec une caméra thermique, et une <strong>caméra avant</strong> fixe. À la poupe, l’<strong>hydrojet</strong> fait avancer le bateau. À l’intérieur : une soute qui peut recevoir jusqu’à 320 kg, les réservoirs, et le moteur, dans un bac calé par de la mousse, sous l’électronique. Activez la vue en coupe (C) pour les voir, ou attendez le chapitre sur l’hydrojet.",
+      "p2": "À l’extérieur, une <strong>coque</strong> basse et grise en composite : du tissu de fibres pris dans de la résine. Sur le carénage surélevé, à l’arrière, se trouvent deux <strong>antennes Starlink</strong> et une <strong>antenne satellite de secours</strong> ; vers l’avant, un <strong>dôme</strong> bas avec une caméra thermique, et une <strong>caméra avant</strong> fixe. À la poupe, l’<strong>hydrojet</strong> fait avancer le bateau. À l’intérieur : une soute qui peut recevoir jusqu’à 320 kg, les réservoirs, et le moteur, dans un bac calé par de la mousse, sous l’électronique. Activez la vue en coupe pour les voir, ou attendez le chapitre sur l’hydrojet.",
       "p3": "Le modèle suit un seul <strong>trajet</strong>. Le bateau quitte une cale, se met à planer et file à 22 nœuds, environ 41 km/h ; un nœud vaut un mille marin par heure. Puis il fonce à 42 nœuds, environ 78 km/h, avec deux autres bateaux, jusqu’à ce que sa proue atteigne un navire gris à l’ancre.",
       "p4": "À vitesse normale, le bateau va aussi vite qu’un vrai, mais le trajet est réduit à deux minutes : une croisière d’environ 20 heures, sur toute son autonomie de 450 milles marins (environ 800 km), dure ici 42 secondes, et le sprint est aussi écourté. Le navire est à 1,5 km, et non à des centaines de kilomètres. L’horloge compte le temps du modèle ; faites glisser la barre de lecture pour vous déplacer.",
       "mode": "Coque",

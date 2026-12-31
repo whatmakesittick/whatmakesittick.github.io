@@ -68,22 +68,19 @@ describe('chapter actions and dock', () => {
     expect(CHAPTER_ACTIONS.moment.current?.(store.getState())).toBe('');
   });
 
-  it('offers the gas and tank choices and the five view toggles with their keys', () => {
-    expect(THRUSTER_CAR_CHOICES.map((entry) => [entry.id, entry.shortcut])).toEqual([
-      ['gas', 'A'],
-      ['tank', 'V'],
-    ]);
+  it('offers the gas and tank choices and the five view toggles', () => {
+    expect(THRUSTER_CAR_CHOICES.map((entry) => entry.id)).toEqual(['gas', 'tank']);
     expect(choice('gas').options.map((option) => option.value)).toEqual([...GAS_IDS]);
     expect(choice('tank').options).toEqual([
       { value: '400', labelKey: 'controls.tankOptions.400' },
       { value: '600', labelKey: 'controls.tankOptions.600' },
     ]);
-    expect(VIEW_TOGGLES.map((toggle) => [toggle.view, toggle.shortcut])).toEqual([
-      ['nozzles', 'N'],
-      ['forces', 'F'],
-      ['tank', 'T'],
-      ['ghost', 'G'],
-      ['labels', 'L'],
+    expect(VIEW_TOGGLES.map((toggle) => toggle.view)).toEqual([
+      'nozzles',
+      'forces',
+      'tank',
+      'ghost',
+      'labels',
     ]);
     VIEW_TOGGLES.forEach((toggle) =>
       expect(toggle.hintKey).toBe(`controls.views.${toggle.view}.hint`),

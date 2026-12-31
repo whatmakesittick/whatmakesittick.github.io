@@ -92,22 +92,22 @@
       "wind": {
         "name": "風",
         "short": "風",
-        "hint": "海の上の風を表示（W）"
+        "hint": "海の上の風を表示"
       },
       "clouds": {
         "name": "積乱雲",
         "short": "雲",
-        "hint": "積乱雲を表示（C）"
+        "hint": "積乱雲を表示"
       },
       "temperature": {
         "name": "水温",
         "short": "水温",
-        "hint": "水を温度で色分け（T）"
+        "hint": "水を温度で色分け"
       },
       "trueShape": {
         "name": "実際の比率",
         "short": "実際の形",
-        "hint": "引き伸ばさずに海を表示（S）"
+        "hint": "引き伸ばさずに海を表示"
       },
       "labels": {
         "name": "ラベル",

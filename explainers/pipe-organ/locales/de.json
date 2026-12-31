@@ -74,17 +74,17 @@
       "sound": {
         "name": "Klang",
         "short": "Klang",
-        "hint": "Pfeifen hören, solange die Taste gedrückt ist (S)"
+        "hint": "Pfeifen hören, solange die Taste gedrückt ist"
       },
       "wind": {
         "name": "Wind",
         "short": "Wind",
-        "hint": "Strömende Luft zeigen (W)"
+        "hint": "Strömende Luft zeigen"
       },
       "cutaway": {
         "name": "Schnittmodell",
         "short": "Schnitt",
-        "hint": "Orgel aufschneiden (C)"
+        "hint": "Orgel aufschneiden"
       },
       "labels": {
         "name": "Teilenamen",

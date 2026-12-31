@@ -19,7 +19,6 @@ export const AIR_TAXI_CHOICES: readonly Choice<AirTaxiStoreState>[] = [
   {
     id: 'propellers',
     labelKey: 'controls.propellers',
-    shortcut: 'P',
     options: PROPELLER_SET_IDS.map((id) => ({
       value: id,
       labelKey: `controls.propellerOptions.${id}`,
@@ -30,8 +29,8 @@ export const AIR_TAXI_CHOICES: readonly Choice<AirTaxiStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
-  viewToggle('forces', 'F', FORCES_ICON),
-  viewToggle('airflow', 'A', AIRFLOW_ICON),
-  viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('forces', FORCES_ICON),
+  viewToggle('airflow', AIRFLOW_ICON),
+  viewToggle('cutaway', CUTAWAY_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

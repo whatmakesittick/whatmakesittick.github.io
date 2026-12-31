@@ -41,7 +41,6 @@ const TOGGLES: EmbedToggleInfo[] = [
     short: 'Cutaway',
     hint: 'Open the wedge',
     icon: ICONS.cutaway,
-    shortcut: 'C',
   },
   {
     id: 'fieldLines',
@@ -49,7 +48,6 @@ const TOGGLES: EmbedToggleInfo[] = [
     short: 'Field',
     hint: 'Show the field lines',
     icon: ICONS.field,
-    shortcut: 'F',
   },
   {
     id: 'labels',
@@ -57,7 +55,6 @@ const TOGGLES: EmbedToggleInfo[] = [
     short: 'Labels',
     hint: 'Show the labels',
     icon: ICONS.labels,
-    shortcut: 'L',
   },
 ];
 
@@ -65,7 +62,6 @@ const CHOICES: EmbedChoiceInfo[] = [
   {
     id: 'field',
     label: 'Field strength',
-    shortcut: 'B',
     options: [
       { value: '1.5', label: '1.5 T' },
       { value: '3', label: '3 T' },
@@ -74,7 +70,6 @@ const CHOICES: EmbedChoiceInfo[] = [
   {
     id: 'weighting',
     label: 'Picture type',
-    shortcut: 'W',
     options: [
       { value: 't1', label: 'T1-weighted' },
       { value: 't2', label: 'T2-weighted' },

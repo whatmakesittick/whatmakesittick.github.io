@@ -19,7 +19,6 @@ export const PACE_CHOICES: readonly Choice<SwimStoreState>[] = [
   {
     id: 'pace',
     labelKey: 'controls.pace',
-    shortcut: 'P',
     options: PACE_IDS.map((id) => ({ value: id, labelKey: `controls.paceOptions.${id}` })),
     select: (state) => state.pace,
     apply: applyPace,
@@ -27,8 +26,8 @@ export const PACE_CHOICES: readonly Choice<SwimStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('labels', 'L', LABELS_ICON),
-  viewToggle('forces', 'F', FORCES_ICON),
-  viewToggle('underwater', 'U', UNDERWATER_ICON),
-  viewToggle('handPath', 'H', HAND_PATH_ICON),
+  viewToggle('labels', LABELS_ICON),
+  viewToggle('forces', FORCES_ICON),
+  viewToggle('underwater', UNDERWATER_ICON),
+  viewToggle('handPath', HAND_PATH_ICON),
 ];

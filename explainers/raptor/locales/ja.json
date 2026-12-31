@@ -17,22 +17,22 @@
       "cutaway": {
         "name": "断面表示",
         "short": "断面",
-        "hint": "断面表示（C）"
+        "hint": "断面表示"
       },
       "flow": {
         "name": "推進剤の流れ",
         "short": "流れ",
-        "hint": "推進剤の流れ（F）"
+        "hint": "推進剤の流れ"
       },
       "flame": {
         "name": "炎",
         "short": "炎",
-        "hint": "炎（P）"
+        "hint": "炎"
       },
       "cluster": {
         "name": "ブースター",
         "short": "ブースター",
-        "hint": "ブースター（B）"
+        "hint": "ブースター"
       },
       "labels": {
         "name": "ラベル",

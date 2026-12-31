@@ -74,17 +74,17 @@
       "sound": {
         "name": "Son",
         "short": "Son",
-        "hint": "Écouter les tuyaux tant que la touche est enfoncée (S)"
+        "hint": "Écouter les tuyaux tant que la touche est enfoncée"
       },
       "wind": {
         "name": "Vent",
         "short": "Vent",
-        "hint": "Montrer l’air en mouvement (W)"
+        "hint": "Montrer l’air en mouvement"
       },
       "cutaway": {
         "name": "Vue en coupe",
         "short": "Coupe",
-        "hint": "Ouvrir l’orgue en coupe (C)"
+        "hint": "Ouvrir l’orgue en coupe"
       },
       "labels": {
         "name": "Étiquettes",

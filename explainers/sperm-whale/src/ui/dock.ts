@@ -18,7 +18,6 @@ export const BODY_CHOICES: readonly Choice<WhaleStoreState>[] = [
   {
     id: 'body',
     labelKey: 'controls.body',
-    shortcut: 'B',
     options: BODY_IDS.map((id) => ({ value: id, labelKey: `controls.bodyOptions.${id}` })),
     select: (state) => state.body,
     apply: applyBody,
@@ -26,7 +25,7 @@ export const BODY_CHOICES: readonly Choice<WhaleStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('labels', 'L', LABELS_ICON),
-  viewToggle('pulses', 'P', PULSES_ICON),
-  viewToggle('sound', 'S', SOUND_ICON),
+  viewToggle('labels', LABELS_ICON),
+  viewToggle('pulses', PULSES_ICON),
+  viewToggle('sound', SOUND_ICON),
 ];

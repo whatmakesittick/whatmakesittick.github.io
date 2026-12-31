@@ -15,7 +15,6 @@ export const CLOCK_CHOICES: readonly Choice<ClockStoreState>[] = [
   {
     id: 'scale',
     labelKey: 'controls.scale',
-    shortcut: 'M',
     options: SCALE_IDS.map((id) => ({ value: id, labelKey: `controls.scaleOptions.${id}` })),
     select: (state) => state.scale,
     apply: applyScale,
@@ -23,6 +22,6 @@ export const CLOCK_CHOICES: readonly Choice<ClockStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('water', 'W', WATER_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('water', WATER_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "剖面",
         "short": "剖面",
-        "hint": "剖面（C）"
+        "hint": "剖面"
       },
       "flow": {
         "name": "血流",
         "short": "血流",
-        "hint": "血流（F）"
+        "hint": "血流"
       },
       "conduction": {
         "name": "传导系统",
         "short": "电信号",
-        "hint": "传导系统（E）"
+        "hint": "传导系统"
       },
       "labels": {
         "name": "标注",

@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "Cut open",
         "short": "Cut",
-        "hint": "Cut open (C)"
+        "hint": "Cut open"
       },
       "flow": {
         "name": "Blood flow",
         "short": "Flow",
-        "hint": "Blood flow (F)"
+        "hint": "Blood flow"
       },
       "conduction": {
         "name": "Electrical system",
         "short": "Signal",
-        "hint": "Electrical system (E)"
+        "hint": "Electrical system"
       },
       "labels": {
         "name": "Labels",

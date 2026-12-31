@@ -20,7 +20,6 @@ export const PACE_CHOICES: readonly Choice<RunStoreState>[] = [
   {
     id: 'pace',
     labelKey: 'controls.pace',
-    shortcut: 'P',
     options: PACE_IDS.map((id) => ({ value: id, labelKey: `controls.paceOptions.${id}` })),
     select: (state) => state.pace,
     apply: applyPace,
@@ -28,9 +27,9 @@ export const PACE_CHOICES: readonly Choice<RunStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('labels', 'L', LABELS_ICON),
-  viewToggle('forces', 'F', FORCES_ICON),
-  viewToggle('formLines', 'G', FORM_LINES_ICON),
-  viewToggle('footPath', 'H', FOOT_PATH_ICON),
-  viewToggle('follow', 'O', FOLLOW_ICON),
+  viewToggle('labels', LABELS_ICON),
+  viewToggle('forces', FORCES_ICON),
+  viewToggle('formLines', FORM_LINES_ICON),
+  viewToggle('footPath', FOOT_PATH_ICON),
+  viewToggle('follow', FOLLOW_ICON),
 ];

@@ -37,17 +37,17 @@
       "dial": {
         "name": "ケースと文字盤",
         "short": "文字盤",
-        "hint": "ケースと文字盤（D）"
+        "hint": "ケースと文字盤"
       },
       "bridges": {
         "name": "受け",
         "short": "受け",
-        "hint": "受け（B）"
+        "hint": "受け"
       },
       "energy": {
         "name": "エネルギーの流れ",
         "short": "エネルギー",
-        "hint": "エネルギーの流れ（E）"
+        "hint": "エネルギーの流れ"
       },
       "labels": {
         "name": "ラベル",

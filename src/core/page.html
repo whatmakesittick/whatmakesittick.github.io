@@ -92,7 +92,7 @@
           class="stage-expand"
           data-control="expand"
           aria-pressed="false"
-          aria-keyshortcuts="X"
+          aria-keyshortcuts="F"
           aria-label="Show the model full screen"
           title="Show the model full screen"
           data-i18n-attr="aria-label:stage.expand;title:stage.expand"
@@ -113,7 +113,12 @@
       <main id="explainer" class="prose">
         {{chapters}}
 
-        <nav class="more-explainers" aria-labelledby="more-explainers-title">
+        <nav
+          class="more-explainers"
+          aria-labelledby="more-explainers-title"
+          data-next-explainer="{{nextUrl}}"
+          data-previous-explainer="{{previousUrl}}"
+        >
           <h2
             id="more-explainers-title"
             class="more-explainers-title"

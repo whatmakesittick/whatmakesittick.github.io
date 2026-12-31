@@ -11,7 +11,6 @@ export const MACHINE_CHOICES: readonly Choice<CoffeeStoreState>[] = [
   {
     id: 'machine',
     labelKey: 'controls.machine',
-    shortcut: 'M',
     options: MACHINE_IDS.map((id) => ({ value: id, labelKey: `controls.machineOptions.${id}` })),
     select: (state) => state.machine,
     apply: (state, value) => state.setMachine(parseOption(value, MACHINE_IDS)),
@@ -19,6 +18,6 @@ export const MACHINE_CHOICES: readonly Choice<CoffeeStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('cutaway', CUTAWAY_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

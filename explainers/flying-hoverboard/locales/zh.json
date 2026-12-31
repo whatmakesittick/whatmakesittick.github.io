@@ -75,17 +75,17 @@
       "airflow": {
         "name": "气流",
         "short": "气流",
-        "hint": "流过螺旋桨的空气（A）"
+        "hint": "流过螺旋桨的空气"
       },
       "forces": {
         "name": "受力",
         "short": "受力",
-        "hint": "重力、推力和阻力（F）"
+        "hint": "重力、推力和阻力"
       },
       "centreOfMass": {
         "name": "重心",
         "short": "重心",
-        "hint": "滑板和滑手整体的平衡点（C）"
+        "hint": "滑板和滑手整体的平衡点"
       },
       "labels": {
         "name": "标注",

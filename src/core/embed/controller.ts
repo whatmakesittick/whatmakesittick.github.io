@@ -54,12 +54,10 @@ export function describeExplainer<S extends Playback>(
       short: t(toggle.shortKey),
       hint: t(toggle.hintKey),
       icon: toggle.icon,
-      shortcut: toggle.shortcut,
     })),
     choices: dock.choices.map((choice) => ({
       id: choice.id,
       label: t(choice.labelKey),
-      ...(choice.shortcut === undefined ? {} : { shortcut: choice.shortcut }),
       options: choice.options.map((option) => ({ value: option.value, label: t(option.labelKey) })),
     })),
   };

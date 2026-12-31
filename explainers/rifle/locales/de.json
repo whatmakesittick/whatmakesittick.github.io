@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "Schnittansicht",
         "short": "Schnitt",
-        "hint": "Schnittansicht (C)"
+        "hint": "Schnittansicht"
       },
       "gas": {
         "name": "Heißes Gas",
         "short": "Gas",
-        "hint": "Heißes Gas (G)"
+        "hint": "Heißes Gas"
       },
       "trail": {
         "name": "Geschossspur",
         "short": "Spur",
-        "hint": "Geschossspur (T)"
+        "hint": "Geschossspur"
       },
       "labels": {
         "name": "Beschriftungen",

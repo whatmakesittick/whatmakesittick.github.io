@@ -82,12 +82,12 @@
       "cutaway": {
         "name": "Vista em corte",
         "short": "Corte",
-        "hint": "Vista em corte (C)"
+        "hint": "Vista em corte"
       },
       "fieldLines": {
         "name": "Linhas de campo",
         "short": "Campo",
-        "hint": "Linhas de campo (F)"
+        "hint": "Linhas de campo"
       },
       "labels": {
         "name": "Rótulos",
@@ -208,7 +208,7 @@
       "title": "Um túnel que escuta o seu corpo",
       "p1": "Este é um <strong>aparelho de ressonância magnética</strong>. O ímã dele tem uma força de 1,5 tesla. O <strong>tesla</strong> é a unidade que mede a força de um campo magnético. Você se deita na <strong>mesa</strong>, e ela desliza com você para dentro do <strong>túnel</strong>, que tem cerca de 70 cm de largura. A máquina em volta tem cerca de 1,6 a 1,9 m de comprimento e pesa de 3 a 6 toneladas.",
       "p2": "Num exame do cérebro, uma <strong>bobina de cabeça</strong> fica em volta da sua cabeça como uma gaiola. É uma antena com 20 a 64 pequenos receptores. Eles escutam um eco de rádio bem fraco que vem do seu corpo. A sala é revestida com chapas de cobre, para que as ondas de rádio de fora não abafem esse eco. Aqui não há raios X. As ondas de rádio do aparelho carregam cerca de 50 milhões de vezes menos energia do que seria preciso para arrancar um elétron de um átomo.",
-      "p3": "Sob a <strong>carcaça</strong> branca, as peças ficam umas dentro das outras, como anéis. De fora para dentro, você encontra o ímã envolto na sua capa fria, três <strong>bobinas de gradiente</strong> e a <strong>bobina de corpo</strong>, uma antena de rádio. Ligue a vista em corte (C) para abrir uma cunha no ímã e ver essas peças. Os próximos capítulos mostram uma de cada vez.",
+      "p3": "Sob a <strong>carcaça</strong> branca, as peças ficam umas dentro das outras, como anéis. De fora para dentro, você encontra o ímã envolto na sua capa fria, três <strong>bobinas de gradiente</strong> e a <strong>bobina de corpo</strong>, uma antena de rádio. Ligue a vista em corte para abrir uma cunha no ímã e ver essas peças. Os próximos capítulos mostram uma de cada vez.",
       "p4": "O modelo mostra uma <strong>repetição</strong>. É o ciclo curto que o exame repete muitas vezes para montar uma imagem. Aqui, uma repetição dura de 0,5 a 2,5 s em tempo real, mas os pulsos de rádio dentro dela levam só milissegundos. Por isso a linha do tempo não está em escala. Os poucos milissegundos de pulsos e eco ocupam cerca de dois terços dela, e o longo descanso fica espremido no último terço. A linha do tempo mostra qual etapa está em andamento, e as leituras ao vivo mostram o tempo real. Um exame completo da cabeça, com muitas imagens, leva cerca de 30 a 45 minutos."
     },
     "magnet": {

@@ -72,12 +72,12 @@
       "person": {
         "name": "Personne pour l’échelle",
         "short": "Personne",
-        "hint": "Personne pour l’échelle (P)"
+        "hint": "Personne pour l’échelle"
       },
       "reverser": {
         "name": "Déployer l’inverseur",
         "short": "Inverseur",
-        "hint": "Déployer l’inverseur (D)"
+        "hint": "Déployer l’inverseur"
       }
     }
   },
@@ -227,7 +227,7 @@
       "title": "Démarrage et inversion de poussée",
       "p1": "Avant le démarrage, le cœur est à l’arrêt. Pour le lancer, on utilise un <strong>démarreur pneumatique</strong>, une turbine entraînée par de l’air comprimé. Cet air peut venir du petit moteur auxiliaire de l’avion, l’APU, d’un groupe de démarrage au sol ou de l’autre moteur. Le démarreur fait tourner l’arbre du cœur par l’intermédiaire d’un petit boîtier d’engrenages et d’un arbre de transmission. C’est le seul boîtier d’engrenages du moteur : il n’y a rien entre la turbine et la soufflante, car celle-ci est entraînée directement. Ensuite, le carburant et le feu entrent en jeu, et les turbines prennent le relais. Les détails d’un vrai démarrage ne sont pas publiés, alors le modèle les passe sous silence. L’emplacement du boîtier, comme les tuyaux et les raccords sur le cœur, suit la disposition propre au modèle, pas un plan de GE. Choisis Démarreur plus bas pour voir le boîtier d’engrenages et le démarreur.",
       "p2": "Après l’atterrissage, le moteur a une deuxième mission : ralentir l’avion. Un <strong>inverseur de poussée</strong> renvoie une partie de l’air vers l’avant, si bien que le moteur pousse l’avion vers l’arrière au lieu de le pousser vers l’avant. Sur un moteur de ce type, l’inverseur ne dévie que le flux froid, et c’est ce que montre le modèle. GE ne l’a pas confirmé pour le GE9X : prends-le donc comme une hypothèse du modèle.",
-      "p3": "Dans le modèle, l’inverseur s’anime comme un vrai mécanisme. D’abord, l’arrière de la nacelle recule en glissant. Ensuite, des volets basculent vers le bas et bloquent le passage autour du cœur. Cela découvre une bande de petites aubes courbes, les <strong>grilles</strong>. Les lignes froides les traversent et ressortent vers l’avant, tandis que le flux chaud continue tout droit vers l’arrière. Ce chapitre commence avec l’inverseur sorti. Rentre-le puis redéploie-le pour comparer, ou appuie sur D, et regarde la poussée affichée passer sous zéro : l’affichage indique alors Poussée inverse, suivi d’un pourcentage. Le modèle limite la puissance du moteur tant que l’inverseur est ouvert. L’intensité de la poussée inverse et le rythme du mouvement sont des choix du modèle, car aucun chiffre n’est publié.",
+      "p3": "Dans le modèle, l’inverseur s’anime comme un vrai mécanisme. D’abord, l’arrière de la nacelle recule en glissant. Ensuite, des volets basculent vers le bas et bloquent le passage autour du cœur. Cela découvre une bande de petites aubes courbes, les <strong>grilles</strong>. Les lignes froides les traversent et ressortent vers l’avant, tandis que le flux chaud continue tout droit vers l’arrière. Ce chapitre commence avec l’inverseur sorti. Rentre-le puis redéploie-le pour comparer, et regarde la poussée affichée passer sous zéro : l’affichage indique alors Poussée inverse, suivi d’un pourcentage. Le modèle limite la puissance du moteur tant que l’inverseur est ouvert. L’intensité de la poussée inverse et le rythme du mouvement sont des choix du modèle, car aucun chiffre n’est publié.",
       "p4": "Ce moteur attend encore ses premiers passagers. Le Boeing 777-9 n’est pas encore en service, et sa première livraison est prévue pour 2027. D’ici là, le moteur ne vole que sur des avions d’essai."
     }
   }

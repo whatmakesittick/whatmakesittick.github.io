@@ -78,17 +78,17 @@
       "wave": {
         "name": "Wanderfeld",
         "short": "Feld",
-        "hint": "Wanderfeld (W)"
+        "hint": "Wanderfeld"
       },
       "gap": {
         "name": "Spalt unter der Lupe",
         "short": "Spalt",
-        "hint": "Spalt unter der Lupe (G)"
+        "hint": "Spalt unter der Lupe"
       },
       "ghost": {
         "name": "Geisterzug auf Rädern",
         "short": "Geisterzug",
-        "hint": "Geisterzug auf Rädern (H)"
+        "hint": "Geisterzug auf Rädern"
       },
       "labels": {
         "name": "Teilenamen",

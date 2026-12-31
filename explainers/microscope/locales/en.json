@@ -30,12 +30,12 @@
       "rays": {
         "name": "Light rays",
         "short": "Rays",
-        "hint": "Light rays (Y)"
+        "hint": "Light rays"
       },
       "cutaway": {
         "name": "Cutaway",
         "short": "Cutaway",
-        "hint": "Cutaway (C)"
+        "hint": "Cutaway"
       },
       "labels": {
         "name": "Labels",

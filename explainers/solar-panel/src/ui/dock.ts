@@ -11,8 +11,8 @@ const FLOW_ICON = '<path d="M4 8h13l-3-3" /><path d="M20 16H7l3 3" />';
 export const SOLAR_PANEL_CHOICES: readonly Choice<SolarPanelStoreState>[] = [];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('sun', 'S', SUN_ICON),
-  viewToggle('slice', 'M', SLICE_ICON),
-  viewToggle('flow', 'F', FLOW_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('sun', SUN_ICON),
+  viewToggle('slice', SLICE_ICON),
+  viewToggle('flow', FLOW_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

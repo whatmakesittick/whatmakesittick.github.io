@@ -53,12 +53,12 @@
       "pulses": {
         "name": "Anillos de clics",
         "short": "Anillos",
-        "hint": "Dibujar los clics y sus ecos como anillos (P)"
+        "hint": "Dibujar los clics y sus ecos como anillos"
       },
       "sound": {
         "name": "Sonido",
         "short": "Sonido",
-        "hint": "Oír clics, un zumbido y una coda grabados, y un soplo y agua hechos por ordenador (S)"
+        "hint": "Oír clics, un zumbido y una coda grabados, y un soplo y agua hechos por ordenador"
       }
     }
   },

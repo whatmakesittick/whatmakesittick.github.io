@@ -10,8 +10,8 @@ const ENERGY_ICON = '<path d="M13 3 5.5 13.5H11L10 21l7.5-10.5H12Z" />';
 export const WATCH_CHOICES: readonly Choice<WatchStoreState>[] = [];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('dial', 'D', DIAL_ICON),
-  viewToggle('bridges', 'B', BRIDGES_ICON),
-  viewToggle('energy', 'E', ENERGY_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('dial', DIAL_ICON),
+  viewToggle('bridges', BRIDGES_ICON),
+  viewToggle('energy', ENERGY_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

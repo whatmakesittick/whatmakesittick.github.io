@@ -105,12 +105,12 @@
       "cut": {
         "name": "Aufgeschnittene Kugelbombe",
         "short": "Schnitt",
-        "hint": "Kugelbombe aufgeschnitten zeigen (O)"
+        "hint": "Kugelbombe aufgeschnitten zeigen"
       },
       "tint": {
         "name": "Sterne in Farbe",
         "short": "Farbe",
-        "hint": "Sterne in der Kugelbombe so färben, wie sie am Himmel leuchten (C)"
+        "hint": "Sterne in der Kugelbombe so färben, wie sie am Himmel leuchten"
       },
       "labels": {
         "name": "Beschriftungen",

@@ -17,17 +17,17 @@
       "sun": {
         "name": "太阳轨迹",
         "short": "太阳",
-        "hint": "太阳轨迹（S）"
+        "hint": "太阳轨迹"
       },
       "slice": {
         "name": "放大的电池片",
         "short": "电池片",
-        "hint": "放大的电池片（M）"
+        "hint": "放大的电池片"
       },
       "flow": {
         "name": "电流流动",
         "short": "流动",
-        "hint": "电流流动（F）"
+        "hint": "电流流动"
       },
       "labels": {
         "name": "标注",

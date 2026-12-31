@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "Vue en coupe",
         "short": "Coupe",
-        "hint": "Vue en coupe (C)"
+        "hint": "Vue en coupe"
       },
       "flow": {
         "name": "Circulation du sang",
         "short": "Sang",
-        "hint": "Circulation du sang (F)"
+        "hint": "Circulation du sang"
       },
       "conduction": {
         "name": "Système électrique",
         "short": "Signal",
-        "hint": "Système électrique (E)"
+        "hint": "Système électrique"
       },
       "labels": {
         "name": "Étiquettes",

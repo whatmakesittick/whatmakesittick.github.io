@@ -17,12 +17,12 @@
       "disc": {
         "name": "降着円盤",
         "short": "円盤",
-        "hint": "降着円盤（D）"
+        "hint": "降着円盤"
       },
       "sheet": {
         "name": "ゴムシート",
         "short": "シート",
-        "hint": "ゴムシート（S）"
+        "hint": "ゴムシート"
       },
       "labels": {
         "name": "ラベル",

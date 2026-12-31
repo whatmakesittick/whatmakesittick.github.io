@@ -7,10 +7,12 @@ import { mountSiteLinks } from '@core/ui/siteLinks';
 import { mountCardClips } from '@core/ui/cardClips';
 import { requireElement } from '@core/ui/dom';
 import { mountFooter } from '@core/ui/footer';
+import { mountShortcuts } from '@core/ui/shortcuts';
 import { followSystemTextSize } from '@core/ui/textSize';
 import { mountLanguage } from '@core/ui/language';
 import { IN_PLACE, mountThemeToggle } from '@core/ui/themeToggle';
-import { CATALOGUE_SELECTOR, mountCards } from './cards';
+import { catalogueShortcuts } from './cardKeys';
+import { CATALOGUE_SELECTOR, mountCards, searchInput } from './cards';
 import { mountHeroLoop } from './heroLoop';
 import { warmEngine } from './warmEngine';
 
@@ -24,6 +26,7 @@ function mountCatalogue(): void {
   mountLanguage(document, CATALOGUE_LANGUAGES);
   mountSiteLinks(document);
   mountFooter(document, TITLE_KEY);
+  mountShortcuts(document, catalogueShortcuts(searchInput(document)));
 }
 
 followSystemTextSize();

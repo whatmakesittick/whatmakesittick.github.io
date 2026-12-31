@@ -75,17 +75,17 @@
       "airflow": {
         "name": "Fluxo de ar",
         "short": "Ar",
-        "hint": "O ar que passa pelas hélices (A)"
+        "hint": "O ar que passa pelas hélices"
       },
       "forces": {
         "name": "Forças",
         "short": "Forças",
-        "hint": "Peso, empuxo e arrasto (F)"
+        "hint": "Peso, empuxo e arrasto"
       },
       "centreOfMass": {
         "name": "Centro de massa",
         "short": "Equilíbrio",
-        "hint": "Ponto de equilíbrio da prancha com a pessoa (C)"
+        "hint": "Ponto de equilíbrio da prancha com a pessoa"
       },
       "labels": {
         "name": "Rótulos",

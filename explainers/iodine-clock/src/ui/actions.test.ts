@@ -12,7 +12,7 @@ describe('chapter actions and dock', () => {
   it('flips the scale from a chip or the dock', () => {
     const store = createClockStore();
     const [choice] = CLOCK_CHOICES;
-    expect(choice).toMatchObject({ id: 'scale', shortcut: 'M', labelKey: 'controls.scale' });
+    expect(choice).toMatchObject({ id: 'scale', labelKey: 'controls.scale' });
     CHAPTER_ACTIONS.scale.run(store.getState(), 'molecules');
     expect(store.getState().scale).toBe('molecules');
     expect(CHAPTER_ACTIONS.scale.current?.(store.getState())).toBe('molecules');
@@ -29,11 +29,8 @@ describe('chapter actions and dock', () => {
     expect(() => CHAPTER_ACTIONS.mix.run(store.getState(), 'twice')).toThrow();
   });
 
-  it('offers the water and labels toggles with their keys', () => {
-    expect(VIEW_TOGGLES.map((toggle) => [toggle.view, toggle.shortcut])).toEqual([
-      ['water', 'W'],
-      ['labels', 'L'],
-    ]);
+  it('offers the water and labels toggles', () => {
+    expect(VIEW_TOGGLES.map((toggle) => toggle.view)).toEqual(['water', 'labels']);
     VIEW_TOGGLES.forEach((toggle) =>
       expect(toggle.nameKey).toBe(`controls.views.${toggle.view}.name`),
     );

@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "Vue en coupe",
         "short": "Coupe",
-        "hint": "Vue en coupe (C)"
+        "hint": "Vue en coupe"
       },
       "links": {
         "name": "Liaisons radio",
         "short": "Liaisons",
-        "hint": "Liaisons radio (K)"
+        "hint": "Liaisons radio"
       },
       "track": {
         "name": "Trajectoire de vol",
         "short": "Trajectoire",
-        "hint": "Trajectoire de vol (T)"
+        "hint": "Trajectoire de vol"
       },
       "labels": {
         "name": "Étiquettes",

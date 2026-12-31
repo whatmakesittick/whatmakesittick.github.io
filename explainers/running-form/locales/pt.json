@@ -68,22 +68,22 @@
       "forces": {
         "name": "Forças",
         "short": "Forças",
-        "hint": "Força do solo sobre o pé (F)"
+        "hint": "Força do solo sobre o pé"
       },
       "formLines": {
         "name": "Linhas da técnica",
         "short": "Linhas",
-        "hint": "Linha do corpo, linha da canela e ângulos das articulações (G)"
+        "hint": "Linha do corpo, linha da canela e ângulos das articulações"
       },
       "footPath": {
         "name": "Trajeto do pé",
         "short": "Pé",
-        "hint": "Trajeto do pé direito ao lado do quadril (H)"
+        "hint": "Trajeto do pé direito ao lado do quadril"
       },
       "follow": {
         "name": "Acompanhar o corredor",
         "short": "Acompanhar",
-        "hint": "A câmera acompanha o corredor (O)"
+        "hint": "A câmera acompanha o corredor"
       }
     },
     "stepRate": {
@@ -158,7 +158,7 @@
     },
     "touchdown": {
       "title": "O contato com o solo",
-      "p1": "A imagem para no <strong>contato inicial</strong>, o primeiro instante em que o pé encontra a estrada. O pé pisa à frente do quadril, com o joelho um pouco dobrado, de 11 a 13 graus, e o pé quase plano ou com o calcanhar primeiro. As forças e as linhas da técnica estão ligadas: a seta mostra o que a estrada faz com você, e a linha acompanha a canela. A tecla F desliga as forças e a G, as linhas.",
+      "p1": "A imagem para no <strong>contato inicial</strong>, o primeiro instante em que o pé encontra a estrada. O pé pisa à frente do quadril, com o joelho um pouco dobrado, de 11 a 13 graus, e o pé quase plano ou com o calcanhar primeiro. As forças e as linhas da técnica estão ligadas: a seta mostra o que a estrada faz com você, e a linha acompanha a canela. Os botões Forças e Linhas da técnica desligam as duas.",
       "p2": "Por um instante, a estrada empurra você para trás. É a <strong>frenagem</strong>, e ela é pequena. Aqui, 1 <strong>peso corporal</strong> é a força que o seu próprio peso faz sobre o chão. No pico, a frenagem fica entre 0,2 e 0,4 desse valor. O empurrão para cima é bem maior, como mostra o próximo capítulo.",
       "p3": "Há quem pise primeiro com o calcanhar, com o meio do pé ou com a ponta. Cerca de 9 em cada 10 corredores recreativos de rua pisam de calcanhar. Entre os maratonistas homens de elite de um Mundial, eram de 55 a 70 por cento. O corredor do modelo pisa mais para o lado do calcanhar, como o corredor médio dos dados.",
       "p4": "Nenhum jeito de pisar mostrou ser melhor. Corredores de estilos diferentes gastavam quase a mesma energia, e quem pisava de calcanhar e foi levado a mudar gastou mais por um tempo. A pisada de calcanhar causa um primeiro pico de força mais agudo, mas com tênis de corrida ele sobe quase tão devagar quanto na pisada de antepé. Não se sabe se isso importa para as lesões.",
@@ -167,7 +167,7 @@
     },
     "spring": {
       "title": "A mola",
-      "p1": "Depois do contato, a perna não fica dura. O joelho dobra, o corpo desce e a perna empurra de volta, como uma mola com você em cima. Nestes dados, o joelho dobra no máximo de 43 a 45 graus. As forças estão ligadas, e a tecla F as desliga. Percorra o apoio e veja a seta crescer e sumir.",
+      "p1": "Depois do contato, a perna não fica dura. O joelho dobra, o corpo desce e a perna empurra de volta, como uma mola com você em cima. Nestes dados, o joelho dobra no máximo de 43 a 45 graus. As forças estão ligadas. Percorra o apoio e veja a seta crescer e sumir.",
       "p2": "No pico, a estrada empurra você para cima com cerca de 2,3 a 2,6 vezes o peso corporal, um pouco mais nos ritmos mais rápidos. O pico vem um pouco antes do meio do apoio. O contato dura cerca de um quarto de segundo: de 0,23 a 0,30 s pela conta do modelo. A linha de força no painel segue a curva dos próprios dados.",
       "p3": "Numa simulação de computador com dez corredores de fundo, os músculos da coxa fizeram a maior parte da frenagem no amortecimento, e os músculos da panturrilha, a maior parte do empurrão. A 5 m/s, só o sóleo, um músculo da panturrilha, já empurrava para cima com cerca de 2 vezes o peso corporal.",
       "p4": "Os tendões também ajudam. O tendão de Aquiles e o arco do pé se esticam no começo do passo, guardam energia e a devolvem depois, como uma bola que quica. Isso poupa trabalho dos músculos. Não há uma medida confiável de quanto eles poupam, por isso esta página não mostra número.",
@@ -176,8 +176,8 @@
     "liftoff": {
       "title": "Impulsão e fase aérea",
       "p1": "Na segunda metade do apoio, a perna impulsiona você para cima e para a frente, e a panturrilha faz boa parte do trabalho. O quadril se abre só um pouco. A linha do ângulo do quadril mostra o ângulo da articulação, entre a coxa e a pelve. O zero é o quadril de quem está em pé, reto, e menos significa que ele abriu mais. A pelve se inclina para a frente quando você corre, então a coxa já aponta para trás no zero. A linha chega a cerca de menos 10 graus no ritmo rápido, logo depois que o pé sai do chão.",
-      "p2": "Agora os dois pés estão no ar, e o corpo voa como uma bola arremessada. Pela conta do modelo, cada fase aérea dura de 0,07 a 0,11 s. A câmera fica atrás de você e o trajeto do pé está ligado: o caminho do pé direito visto do quadril, uma volta, e não o caminho sobre a estrada. A tecla H o desliga.",
-      "p3": "O corpo também quica. O modelo estima a subida em cerca de 8 cm por passo no ritmo moderado, calculada a partir da força medida. Estudos de laboratório mediram de 8 a 9 cm. Neste capítulo a câmera fica parada em relação à estrada, então você vê o quique contra ela. A tecla O prende a câmera ao corredor.",
+      "p2": "Agora os dois pés estão no ar, e o corpo voa como uma bola arremessada. Pela conta do modelo, cada fase aérea dura de 0,07 a 0,11 s. A câmera fica atrás de você e o trajeto do pé está ligado: o caminho do pé direito visto do quadril, uma volta, e não o caminho sobre a estrada. O botão Trajeto do pé o desliga.",
+      "p3": "O corpo também quica. O modelo estima a subida em cerca de 8 cm por passo no ritmo moderado, calculada a partir da força medida. Estudos de laboratório mediram de 8 a 9 cm. Neste capítulo a câmera fica parada em relação à estrada, então você vê o quique contra ela. O botão Acompanhar o corredor faz a câmera seguir com ele.",
       "p4": "De novo o controle deslizante. Com 10 por cento mais passos na mesma velocidade, o quique ficou 16 por cento menor num estudo de laboratório, e o joelho absorveu cerca de um terço menos energia no contato. Com menos passos, mais longos, o quique aumentou. A estimativa do modelo dá quase a mesma mudança. O estudo usou 45 corredores recreativos, testes curtos, e as lesões ficaram de fora.",
       "p5": "<strong>Experimente:</strong> dê passos um pouco mais rápidos e curtos em vez de longos e saltados, e empurre para trás o bastante, não o máximo possível. Somar 5 a 10 por cento à cadência por algumas corridas reduziu a carga no joelho em testes curtos de laboratório. Uma revisão liga menos extensão da perna na saída do pé a uma economia melhor, ou seja, menos energia gasta na mesma velocidade. Mais curto nem sempre é melhor: num teste antigo, cada corredor já escolhia um passo perto do mais econômico."
     },

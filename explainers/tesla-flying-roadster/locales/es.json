@@ -104,22 +104,22 @@
       "nozzles": {
         "name": "Dirección de las toberas",
         "short": "Toberas",
-        "hint": "Dirección de las toberas (N)"
+        "hint": "Dirección de las toberas"
       },
       "forces": {
         "name": "Fuerzas",
         "short": "Fuerzas",
-        "hint": "Fuerzas (F)"
+        "hint": "Fuerzas"
       },
       "tank": {
         "name": "Tanque por dentro",
         "short": "Tanque",
-        "hint": "Tanque por dentro (T)"
+        "hint": "Tanque por dentro"
       },
       "ghost": {
         "name": "Trayectoria del coche",
         "short": "Trayectoria",
-        "hint": "Trayectoria del coche (G)"
+        "hint": "Trayectoria del coche"
       },
       "labels": {
         "name": "Etiquetas",

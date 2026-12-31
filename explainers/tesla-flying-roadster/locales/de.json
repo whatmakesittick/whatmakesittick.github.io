@@ -104,22 +104,22 @@
       "nozzles": {
         "name": "Düsenrichtungen",
         "short": "Düsen",
-        "hint": "Düsenrichtungen (N)"
+        "hint": "Düsenrichtungen"
       },
       "forces": {
         "name": "Kräfte",
         "short": "Kräfte",
-        "hint": "Kräfte (F)"
+        "hint": "Kräfte"
       },
       "tank": {
         "name": "Blick in den Tank",
         "short": "Tank",
-        "hint": "Blick in den Tank (T)"
+        "hint": "Blick in den Tank"
       },
       "ghost": {
         "name": "Bahnkurve",
         "short": "Bahn",
-        "hint": "Bahnkurve (G)"
+        "hint": "Bahnkurve"
       },
       "labels": {
         "name": "Teilenamen",

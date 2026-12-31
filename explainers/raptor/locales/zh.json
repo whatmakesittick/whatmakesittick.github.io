@@ -17,22 +17,22 @@
       "cutaway": {
         "name": "剖面",
         "short": "剖面",
-        "hint": "剖面（C）"
+        "hint": "剖面"
       },
       "flow": {
         "name": "推进剂流动",
         "short": "流动",
-        "hint": "推进剂流动（F）"
+        "hint": "推进剂流动"
       },
       "flame": {
         "name": "火焰",
         "short": "火焰",
-        "hint": "火焰（P）"
+        "hint": "火焰"
       },
       "cluster": {
         "name": "助推器",
         "short": "助推器",
-        "hint": "助推器（B）"
+        "hint": "助推器"
       },
       "labels": {
         "name": "标注",

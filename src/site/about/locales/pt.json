@@ -51,7 +51,7 @@
     "reading": {
       "title": "Como ler uma explicação",
       "p1": "Role a página, e o modelo acompanha o texto. Aperte Reproduzir para o modelo começar a se mexer. Arraste a linha do tempo para ver um ciclo passo a passo, ou reduza bem a velocidade para flagrar o que acontece num piscar de olhos. O mostrador no canto traz leituras ao vivo, que mudam enquanto o modelo roda.",
-      "p2": "Arraste para girar o modelo. Use a rolagem ou o movimento de pinça para dar zoom, e aperte R para a câmera voltar ao lugar. A barra de espaço inicia e pausa, as setas empurram a linha do tempo um pouquinho e as teclas de número pulam direto para uma fase. A tecla X mostra o modelo em tela cheia. Sem JavaScript, você ainda vê uma imagem estática do modelo e o texto completo."
+      "p2": "Arraste para girar o modelo. Use a rolagem ou o movimento de pinça para dar zoom, e aperte R para a câmera voltar ao lugar. A barra de espaço inicia e pausa, as setas empurram a linha do tempo um pouquinho e as teclas de número pulam direto para uma fase. A tecla F mostra o modelo em tela cheia, e ? mostra todas as teclas. Sem JavaScript, você ainda vê uma imagem estática do modelo e o texto completo."
     },
     "open": {
       "title": "Código aberto",

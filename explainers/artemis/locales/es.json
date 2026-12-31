@@ -84,12 +84,12 @@
       "path": {
         "name": "Trayectoria",
         "short": "Trayectoria",
-        "hint": "Mostrar la trayectoria (P)"
+        "hint": "Mostrar la trayectoria"
       },
       "gone": {
         "name": "Lo que falta",
         "short": "Lo que falta",
-        "hint": "Mostrar las partes que le faltan al cohete (G)"
+        "hint": "Mostrar las partes que le faltan al cohete"
       },
       "labels": {
         "name": "Etiquetas",

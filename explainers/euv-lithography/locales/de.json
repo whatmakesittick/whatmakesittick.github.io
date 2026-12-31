@@ -74,7 +74,7 @@
       "beam": {
         "name": "Lichtstrahl",
         "short": "Strahl",
-        "hint": "Lichtstrahl (B)"
+        "hint": "Lichtstrahl"
       },
       "labels": {
         "name": "Beschriftungen",
@@ -84,17 +84,17 @@
       "cutaway": {
         "name": "Schnittansicht",
         "short": "Schnitt",
-        "hint": "Schnittansicht (C)"
+        "hint": "Schnittansicht"
       },
       "inset": {
         "name": "Vergrößerung",
         "short": "Lupe",
-        "hint": "Vergrößerung (I)"
+        "hint": "Vergrößerung"
       },
       "follow": {
         "name": "Dem Blitz folgen",
         "short": "Folgen",
-        "hint": "Dem Blitz folgen (F)"
+        "hint": "Dem Blitz folgen"
       }
     }
   },

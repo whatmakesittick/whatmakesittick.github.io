@@ -20,7 +20,6 @@ export const MAGLEV_TRAIN_CHOICES: readonly Choice<MaglevTrainStoreState>[] = [
   {
     id: 'topSpeed',
     labelKey: 'controls.topSpeed',
-    shortcut: 'T',
     options: TOP_SPEED_IDS.map((id) => ({ value: id, labelKey: `controls.topSpeedOptions.${id}` })),
     select: (state) => state.topSpeed,
     apply: applyTopSpeedChoice,
@@ -28,8 +27,8 @@ export const MAGLEV_TRAIN_CHOICES: readonly Choice<MaglevTrainStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle<DockViewId>[] = [
-  viewToggle('wave', 'W', WAVE_ICON),
-  viewToggle('gap', 'G', GAP_ICON),
-  viewToggle('ghost', 'H', GHOST_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('wave', WAVE_ICON),
+  viewToggle('gap', GAP_ICON),
+  viewToggle('ghost', GHOST_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

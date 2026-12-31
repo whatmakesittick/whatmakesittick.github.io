@@ -78,17 +78,17 @@
       "wave": {
         "name": "行波磁场",
         "short": "行波",
-        "hint": "行波磁场（W）"
+        "hint": "行波磁场"
       },
       "gap": {
         "name": "间隙特写",
         "short": "间隙",
-        "hint": "间隙特写（G）"
+        "hint": "间隙特写"
       },
       "ghost": {
         "name": "高铁虚影",
         "short": "虚影",
-        "hint": "高铁虚影（H）"
+        "hint": "高铁虚影"
       },
       "labels": {
         "name": "标签",

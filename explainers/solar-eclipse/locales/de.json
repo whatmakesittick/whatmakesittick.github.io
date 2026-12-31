@@ -118,12 +118,12 @@
       "track": {
         "name": "Pfad des dunklen Flecks",
         "short": "Pfad",
-        "hint": "Pfad des dunklen Flecks zeigen (T)"
+        "hint": "Pfad des dunklen Flecks zeigen"
       },
       "glasses": {
         "name": "SoFi-Brille",
         "short": "Brille",
-        "hint": "Durch die SoFi-Brille schauen (G)"
+        "hint": "Durch die SoFi-Brille schauen"
       },
       "labels": {
         "name": "Beschriftungen",

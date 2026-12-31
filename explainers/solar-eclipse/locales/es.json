@@ -118,12 +118,12 @@
       "track": {
         "name": "Franja de totalidad",
         "short": "Franja",
-        "hint": "Mostrar la franja por la que pasa la mancha oscura (T)"
+        "hint": "Mostrar la franja por la que pasa la mancha oscura"
       },
       "glasses": {
         "name": "Gafas de eclipse",
         "short": "Gafas",
-        "hint": "Mirar con las gafas de eclipse (G)"
+        "hint": "Mirar con las gafas de eclipse"
       },
       "labels": {
         "name": "Etiquetas",

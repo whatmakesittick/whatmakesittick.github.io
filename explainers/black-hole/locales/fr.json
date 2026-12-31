@@ -17,12 +17,12 @@
       "disc": {
         "name": "Disque de gaz",
         "short": "Disque",
-        "hint": "Disque de gaz (D)"
+        "hint": "Disque de gaz"
       },
       "sheet": {
         "name": "Toile élastique",
         "short": "Toile",
-        "hint": "Toile élastique (S)"
+        "hint": "Toile élastique"
       },
       "labels": {
         "name": "Étiquettes",

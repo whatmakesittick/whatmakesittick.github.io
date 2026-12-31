@@ -39,12 +39,12 @@
       "cutaway": {
         "name": "Vue en coupe",
         "short": "Coupe",
-        "hint": "Vue en coupe (C)"
+        "hint": "Vue en coupe"
       },
       "gas": {
         "name": "Couleurs des gaz",
         "short": "Gaz",
-        "hint": "Couleurs des gaz (G)"
+        "hint": "Couleurs des gaz"
       },
       "labels": {
         "name": "Étiquettes",
@@ -54,7 +54,7 @@
       "flow": {
         "name": "Flux des gaz",
         "short": "Flux",
-        "hint": "Flux des gaz (F)"
+        "hint": "Flux des gaz"
       }
     }
   },
@@ -225,12 +225,6 @@
   "keyboard": {
     "jumpToStroke": "Aller à l’admission, la compression, la combustion ou l’échappement",
     "step": "Faire tourner le vilebrequin par pas de 2°, ou de 15° avec <kbd>Maj</kbd>",
-    "cutaway": "Activer ou désactiver la vue en coupe",
-    "gas": "Activer ou désactiver les couleurs des gaz",
-    "labels": "Activer ou désactiver les étiquettes",
-    "flow": "Activer ou désactiver les flèches de flux des gaz",
-    "engineType": "Basculer entre essence et diesel",
-    "layout": "Basculer entre un cylindre et le quatre-cylindres en ligne",
     "orbit": "Tourner autour du moteur"
   },
   "diagrams": {

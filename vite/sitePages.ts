@@ -8,7 +8,7 @@ import { loadCoreDictionaries, mergeLocales, pageLanguage } from './i18n.ts';
 import type { Dictionaries } from './i18n.ts';
 import { loadExplainers } from './manifest.ts';
 import type { LoadedExplainer } from './manifest.ts';
-import { pickMoreExplainers } from './moreExplainers.ts';
+import { nearbyExplainers } from './moreExplainers.ts';
 import {
   PAGE_ENTRY,
   catalogueCards,
@@ -108,7 +108,7 @@ function explainerFolders(
 ): PageFolder[] {
   const { manifest } = explainer;
   const dictionaries = mergeLocales(sources.core, explainer.dictionaries);
-  const moreExplainers = pickMoreExplainers(cards, manifest);
+  const nearby = nearbyExplainers(cards, manifest);
   const entry = { [PAGE_ENTRY]: renderEntry(manifest) };
   return manifest.locales.map((code) => ({
     path: pageFolder(code, manifest.slug),
@@ -118,7 +118,7 @@ function explainerFolders(
         sources.partials,
         explainer,
         pageLanguage(dictionaries, code),
-        moreExplainers,
+        nearby,
         metas,
       ),
       ...(code === DEFAULT_LANGUAGE ? entry : {}),
