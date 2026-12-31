@@ -33,7 +33,7 @@ const STONES: Readonly<Record<Exclude<PieceKind, 'hair'>, Stone>> = {
   reticulite: { ragged: 0.35, squat: 0.1, glowing: 0, pores: 0.62, pored: 0, open: 1 },
 };
 const PIECE_RADIUS = 1.3;
-const LUMP_DETAIL = 14;
+const LUMP_DETAIL = 10;
 const HAIR = { strands: 34, long: 1.55, spread: 0.55, bow: 0.5, thick: 0.03, steps: 12, sides: 3 };
 const HAIR_SEED = 11;
 
@@ -95,6 +95,8 @@ export function buildPieces(context: PartContext): Pieces {
       { vertexShader: HAIR_VERTEX, fragmentShader: HAIR_FRAGMENT },
     ),
   );
+  lump.name = 'lump';
+  hair.name = 'strands';
   return {
     root,
     show(kind) {

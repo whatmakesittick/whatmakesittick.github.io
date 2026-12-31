@@ -23,7 +23,7 @@ import {
   downwindPoint,
   toMetres,
 } from '../../model';
-import type { AssemblyState } from '../../ids';
+import type { AssemblyState, CameraView } from '../../ids';
 import { DRAWING } from '../../theme';
 import { LAYERS } from '../constants';
 import {
@@ -186,6 +186,7 @@ export function buildFallout(context: PartContext, riders: Riders): Marks {
   };
 }
 
+const LEVEL_VIEWS: readonly CameraView[] = ['depths', 'upper'];
 const LEVEL = { reach: 0.5, thick: 0.045, dash: 1.1, steps: 220, before: 0.03 } as const;
 
 function buildLevel(context: PartContext): Mesh {
@@ -248,9 +249,9 @@ export function buildSwelling(context: PartContext, riders: Riders): Marks {
   root.add(level);
   return {
     root,
-    setState({ show, phase, minutes, look }: AssemblyState) {
+    setState({ show, phase, minutes, look, view }: AssemblyState) {
       root.visible = show.ground;
-      level.visible = look === 'cut';
+      level.visible = look === 'cut' && LEVEL_VIEWS.includes(view);
       const sinks = phase === 'fountain' || (phase === 'stop' && minutes < 588);
       arrows.forEach((arrow, index) => {
         arrow.rotation.x = sinks ? Math.PI : 0;
