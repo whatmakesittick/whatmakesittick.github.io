@@ -59,7 +59,7 @@ describe('the labels of the views', () => {
   it('are few on a phone, and always some of those on a wide stage', () => {
     CAMERA_VIEW_IDS.forEach((view) => {
       const { wide, small } = VIEW_LABELS[view];
-      expect(small.length).toBeGreaterThan(0);
+      expect(small.length > 0).toBe(view !== 'pipe');
       expect(small.length).toBeLessThanOrEqual(MOST_ON_A_PHONE);
       small.forEach((part) => expect(wide).toContain(part));
       expect(new Set(wide).size).toBe(wide.length);
@@ -67,6 +67,6 @@ describe('the labels of the views', () => {
   });
 
   it('leave the round picture free on a phone', () => {
-    expect(VIEW_LABELS.pipe.small).toEqual(['firstBubbles', 'fragmentation']);
+    expect(VIEW_LABELS.pipe.small).toEqual([]);
   });
 });

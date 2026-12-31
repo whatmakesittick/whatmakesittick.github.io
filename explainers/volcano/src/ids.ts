@@ -57,7 +57,6 @@ export const LEFT_LABEL_PARTS: readonly PartId[] = [
   'southVent',
   'southFountain',
   'plume',
-  'eiffel',
   'firstBubbles',
   'fragmentation',
   'groundLift',

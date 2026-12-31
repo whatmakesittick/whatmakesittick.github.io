@@ -9,7 +9,7 @@
   },
   "stage": {
     "label": "Modelo interactivo de la cima del Kīlauea, con el terreno cortado hasta unos 6 km de profundidad",
-    "gauge": "El Kīlauea en el momento que estás viendo"
+    "gauge": "Lecturas del modelo"
   },
   "gauge": {
     "tilt": "Inclinación del terreno",
@@ -23,7 +23,7 @@
     "describe": "{{time}}: {{detail}}",
     "speedValue": "{{factor}}×",
     "speedDescribe": "{{factor}} veces la velocidad normal",
-    "trial": "La velocidad de salida que has elegido",
+    "trial": "Tu velocidad de salida",
     "phase": {
       "refill": "Días de calma",
       "overflow": "Desbordamientos",
@@ -46,7 +46,7 @@
       "episode43": "10 de marzo de 2026",
       "iki1959": "Kīlauea Iki, 1959"
     },
-    "otherWind": "Con el viento del 10 de marzo"
+    "otherWind": "Viento del 10 de marzo"
   },
   "controls": {
     "label": "Controles del modelo",

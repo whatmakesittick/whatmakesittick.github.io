@@ -9,7 +9,7 @@
   },
   "stage": {
     "label": "Modèle interactif du sommet du Kīlauea, avec le sous-sol ouvert en coupe jusqu’à environ 6 km de profondeur",
-    "gauge": "Le Kīlauea à l’instant affiché"
+    "gauge": "Valeurs du modèle"
   },
   "gauge": {
     "tilt": "Inclinaison du sol",
@@ -23,7 +23,7 @@
     "describe": "{{time}} : {{detail}}",
     "speedValue": "×{{factor}}",
     "speedDescribe": "{{factor}} fois la vitesse normale",
-    "trial": "La vitesse que vous avez choisie",
+    "trial": "Votre vitesse de départ",
     "phase": {
       "refill": "Jours calmes",
       "overflow": "Débordements",
@@ -46,7 +46,7 @@
       "episode43": "10 mars 2026",
       "iki1959": "Kīlauea Iki, 1959"
     },
-    "otherWind": "Avec le vent du 10 mars"
+    "otherWind": "Vent du 10 mars"
   },
   "controls": {
     "label": "Commandes du modèle",

@@ -9,7 +9,7 @@
   },
   "stage": {
     "label": "Interactive model of the summit of Kīlauea, with the ground cut open to a depth of about 6 km",
-    "gauge": "Kīlauea at the time shown"
+    "gauge": "Readings of the model"
   },
   "gauge": {
     "tilt": "Tilt of the ground",
@@ -46,7 +46,7 @@
       "episode43": "10 March 2026",
       "iki1959": "Kīlauea Iki, 1959"
     },
-    "otherWind": "With the wind of 10 March"
+    "otherWind": "Wind of 10 March"
   },
   "controls": {
     "label": "Model controls",

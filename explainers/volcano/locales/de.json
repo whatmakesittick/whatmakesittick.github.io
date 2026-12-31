@@ -9,7 +9,7 @@
   },
   "stage": {
     "label": "Interaktives Modell vom Gipfel des Kīlauea, der Boden ist bis in etwa 6 km Tiefe aufgeschnitten",
-    "gauge": "Der Kīlauea zur angezeigten Zeit"
+    "gauge": "Messwerte des Modells"
   },
   "gauge": {
     "tilt": "Neigung des Bodens",
@@ -23,7 +23,7 @@
     "describe": "{{time}}: {{detail}}",
     "speedValue": "{{factor}}×",
     "speedDescribe": "{{factor}}-faches Tempo",
-    "trial": "Ihre eigene Startgeschwindigkeit",
+    "trial": "Ihre Startgeschwindigkeit",
     "phase": {
       "refill": "Ruhige Tage",
       "overflow": "Lava läuft über",
@@ -46,7 +46,7 @@
       "episode43": "10. März 2026",
       "iki1959": "Kīlauea Iki, 1959"
     },
-    "otherWind": "Mit dem Wind vom 10. März"
+    "otherWind": "Wind vom 10. März"
   },
   "controls": {
     "label": "Steuerung des Modells",

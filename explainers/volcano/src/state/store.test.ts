@@ -293,7 +293,7 @@ describe('the chips', () => {
     expect(store.getState().speed).toBe(1);
     run(store, CYCLE - unitOf('dusk') - 1);
     expect(store.getState().phase).toBeGreaterThan(98);
-    expect(createAssemblyState(store.getState())).toMatchObject({ view: 'crater', phase: 'stop' });
+    expect(createAssemblyState(store.getState())).toMatchObject({ view: 'vents', phase: 'stop' });
   });
 });
 
