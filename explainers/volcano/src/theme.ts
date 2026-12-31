@@ -81,7 +81,6 @@ export const PIECE = {
 } as const;
 
 export const DRAWING = {
-  steel: '#6f665d',
   line: '#ffe2b0',
   arrow: '#ffc46b',
   mark: '#7fe0d0',

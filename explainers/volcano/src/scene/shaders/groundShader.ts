@@ -16,6 +16,15 @@ import {
 } from './glsl';
 import { FLOOR_GLSL } from './lavaShader';
 
+const HAZE_DEEP = 9;
+
+const HAZE_GLSL = /* glsl */ `
+float thinned(float high) {
+  float deep = max(high, .01) / ${f(HAZE_DEEP)};
+  return (1. - exp(-deep)) / deep;
+}
+`;
+
 const PLAIN_GLSL = /* glsl */ `
 float plainAt(vec2 p, float away) {
   return -.6 - away * .012 * smoothstep(-.6, .6, p.y / (abs(p.x) + abs(p.y) + 1.));
@@ -46,6 +55,7 @@ ${SEEN_GLSL}
 ${FIRE_GLSL}
 ${FIRELIGHT_GLSL}
 ${FLOOR_GLSL}
+${HAZE_GLSL}
 uniform sampler2D uShade;
 uniform sampler2D uColours;
 uniform float uLaid;
@@ -54,7 +64,7 @@ void main() {
   vec2 p = vAt.xz;
   vec2 near = inBox(p);
   float away = distance(p, near);
-  float pixel = max(length(fwidth(p)), 1e-4);
+  float pixel = max(sqrt(length(dFdx(p)) * length(dFdy(p))) * 1.3, 1e-4);
   float cover = uCut < ${f(BLOCK.south)} ? clamp((uCut - p.y) / fwidth(p.y) + .5, 0., 1.) : 1.;
   if (away > 0.) {
     float ragged = uPlain < ${f(OUTER)} ? noiseBy(vec3(p * .013, .2), pixel * .013).g : .5;
@@ -64,7 +74,7 @@ void main() {
   vec3 look = vAt - cameraPosition;
   float far = length(look);
   vec3 d = look / far;
-  float inside = 1. - smoothstep(1., 20., away);
+  float inside = 1. - smoothstep(0., 12., away);
   vec4 broad = noiseBy(vec3(p * .031, .37), pixel * .031);
   vec4 fine = noiseBy(vec3(p * .31, .61 + slant(p)), pixel * .31);
   vec4 grit = pixel < .3 ? noiseBy(vec3(p * 1.9, .13 + slant(p)), pixel * 1.9) : vec4(.5);
@@ -79,36 +89,59 @@ void main() {
     vec2 texels = vec2(textureSize(uColours, 0)) * uBox.zw;
     float spread = sqrt(length(dFdx(p) * texels) * length(dFdy(p) * texels)) * (1. + .2 * away);
     photo = textureLod(uColours, same, log2(max(spread, 1.)) - .25).rgb;
-    photo = mix(vec3(dot(photo, vec3(.3, .6, .1))), photo, .55) * 1.15;
-    photo += vec3(.026, .023, .0215) * smoothstep(.028, .0, dot(photo, vec3(.3, .6, .1)));
+    float bright = dot(photo, vec3(.3, .6, .1));
+    photo = max(mix(vec3(bright), photo, 1.15), 0.) * 1.5 + vec3(.004);
+    photo /= 1. + 9. * max(max(photo.g, bright) - .06, 0.);
+    photo *= mix(1., .02 / max(bright, .02), .85 * uNight);
   }
   vec3 n = vec3(-relief.y, 1., -relief.z);
   float steep = length(n.xz);
+  n.xz *= 1. + .8 * smoothstep(.06, .16, pixel);
   n.xz += ((fine.ga - .5) * .5 + (grit.ga - .5) * .5) * (.35 + .8 * min(steep, 1.));
-  n = normalize(n);
   float mottled = .55 + .5 * broad.g + .5 * (fine.a - .5) + .5 * (grit.a - .5);
+  float cliff = smoothstep(.45, 1., steep) * smoothstep(.3, .08, pixel);
+  if (cliff > 0.) {
+    vec4 beds = noiseBy(vec3(vAt.y * 1.1 + (fine.g - .5) * .12, (p.x + p.y) * .05, .27), pixel * .8);
+    float ledge = beds.g + .4 * (grit.a - .5);
+    mottled *= 1. + cliff * (smoothstep(.35, .65, ledge) * 1.1 - .55);
+    n.y += cliff * (beds.a - .5) * 1.6 * min(steep, 1.);
+  }
+  float closer = smoothstep(.075, .02, pixel);
+  float worn = 1.;
+  if (closer > 0.) {
+    vec4 slabs = noiseBy(vec3(p.x * 1.3 + fine.g * .2, vAt.y * 1.3, p.y * 1.3), pixel * 1.3);
+    vec4 stones = noiseBy(vec3(p.x, vAt.y, p.y) * 4.7 + slabs.gar * .2, pixel * 4.7);
+    float gaps = smoothstep(.2, .02, stones.b) * .5 + smoothstep(.12, .02, slabs.b) * .4;
+    worn += closer * ((stones.a - .5) * 1.1 + (slabs.a - .5) * .7 - gaps);
+    n.xz += closer * ((stones.ga - .5) * 1.1 + (slabs.ga - .5) * .8);
+  }
+  n = normalize(n);
   vec3 rock = mix(${rgb(ROCK.plain)}, ${rgb(ROCK.tephra)}, smoothstep(.3, .7, broad.g));
   rock = mix(rock, ${rgb(ROCK.crustOld)}, smoothstep(.35, 1., steep));
-  float beyond = smoothstep(2., 20., away + (broad.g - .5) * 12.) * step(.001, away);
+  vec2 margin = min(p - uBox.xy, uBox.xy + 1. / uBox.zw - p);
+  float past = away > 0. ? away : -min(margin.x, margin.y);
+  float beyond = smoothstep(-3., 3., past + (broad.g - .5) * 15. + (fine.g - .5) * 7.);
   if (beyond > 0.) {
     vec2 slanted = vec2(p.x * .8 + p.y * .6, p.y * .8 - p.x * .6);
     float green = noiseBy(vec3(slanted * .0031, .71), pixel * .0031).g * .5 + noiseBy(vec3(p.yx * .0113, .33), pixel * .0113).g * .3 + noiseBy(vec3(slanted.yx * .043, .5), pixel * .043).g * .2;
-    vec3 wild = mix(${rgb('#3f372f')}, ${rgb('#2f3429')}, smoothstep(.4, .62, green)) * (.7 + .3 * broad.a + .4 * (fine.g - .3));
+    vec3 wild = mix(${rgb('#3d3029')}, ${rgb('#222c1b')}, smoothstep(.4, .62, green)) * (.7 + .3 * broad.a + .4 * (fine.g - .3));
     photo = mix(photo, wild, beyond);
   }
-  rock = mix(rock * mottled * 1.3, photo * (.45 + .75 * mottled), uLaid);
+  rock = mix(rock * mottled * .75, photo * (.45 + .75 * mottled), uLaid);
   rock *= clamp(1. + relief.a * 1.2 * inside, .55, 1.35);
-  Floor floor_ = floorAt(p, relief.r, pixel);
+  rock *= worn;
+  Floor floor_ = floorAt(p, relief, pixel);
+  floor_.tone *= mix(1., worn, .8);
   rock = mix(rock, floor_.tone, floor_.cover);
   n = normalize(n + vec3(floor_.bump.x, 0., floor_.bump.y) * floor_.cover * smoothstep(.14, .02, pixel));
   vec3 light = uSunTone * max(dot(n, uSun), 0.) * mix(1., shade.r, smoothstep(6., 0., away));
   light += mix(uEarthTone, uSkyTone, .5 + .5 * n.y);
   light += fireReach(vAt * ${UNIT_M}, n, .35, 700000.) * mix(.1, 1., shade.g) * 9.;
-  light += uRoom * vec3(.62, .74, 1.) * mix(.35, 2.6, uNight) * (max(dot(n, normalize(vec3(-.6, .5, -.55))), 0.) * .8 + .2);
+  light += uRoom * vec3(.62, .74, 1.) * mix(.35, 1.9, uNight) * (max(dot(n, normalize(vec3(-.6, .5, -.55))), 0.) * .8 + .2);
   light += vec3(.5, .62, 1.) * .65 * uNight * uNight * uNight * (1. - uRoom) * (.55 + .45 * n.y);
   vec3 tone = seen(rock * light);
   tone = mix(tone, fireTone(floor_.heat * mix(.98, 1.1, uNight)), floor_.glow);
-  float clear = exp(-far * ${UNIT_M} / uHazeM) * smoothstep(.95, .45, length(p) / ${f(OUTER)});
+  float clear = exp(-far * ${UNIT_M} / uHazeM * thinned(cameraPosition.y)) * smoothstep(.95, .1, length(p) / ${f(OUTER)});
   tone = mix(skyAt(d), tone, clear);
   gl_FragColor = vec4(tone, cover);
 }

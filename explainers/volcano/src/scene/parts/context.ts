@@ -22,6 +22,7 @@ export interface PartContext extends MeshContext<SceneGroup> {
 export interface SceneUnit {
   setState(state: AssemblyState): void;
   update?(deltaSeconds: number): boolean;
+  run?(deltaSeconds: number): void;
 }
 
 export interface Shading extends ShaderMaterialParameters {

@@ -1,10 +1,11 @@
-import { CircleGeometry, Group, Mesh, PlaneGeometry } from 'three';
+import { CircleGeometry, Group, Mesh, PlaneGeometry, Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { lerp, smoothstep } from '@core/math';
 import type { AssemblyState } from '../../ids';
 import { PIPE_CLOSE_UP } from '../../model';
 import { FADE_S, LAYERS } from '../constants';
+import type { Cover } from '../labelRoom';
 import type { PipeAnchor } from '../pose';
 import {
   CLOSE_UP_FRAGMENT,
@@ -19,11 +20,13 @@ import { Easing } from './easing';
 const SIDES = 96;
 const RING = 0.17;
 const ON_FACE = 0.02;
+const RIM_PX = { left: -3, right: 3, top: -3, bottom: 3 } as const;
 const LIFTED = { from: -30, to: -1 } as const;
 const RISE = { slow: 0.05, fast: 1.1, lap: 640 } as const;
 
 export interface CloseUp extends SceneUnit {
   readonly root: Group;
+  covers(): readonly Cover[];
 }
 
 export function buildCloseUp(context: PartContext, pipe: PipeAnchor): CloseUp {
@@ -72,8 +75,14 @@ export function buildCloseUp(context: PartContext, pipe: PipeAnchor): CloseUp {
     const { x, y, z } = pipe.object.position;
     root.position.y = air.liftAt(x, z) * smoothstep(y, LIFTED.from, LIFTED.to);
   };
+  const covers = [{ at: new Vector3(), radius, aroundPx: RIM_PX }];
   return {
     root,
+    covers() {
+      if (!root.visible) return [];
+      pane.getWorldPosition(covers[0].at);
+      return covers;
+    },
     setState({ froth }: AssemblyState) {
       root.visible = froth !== null;
       if (!froth) return;
@@ -85,12 +94,14 @@ export function buildCloseUp(context: PartContext, pipe: PipeAnchor): CloseUp {
       ride();
     },
     update(deltaSeconds) {
-      uRise.value = (uRise.value + deltaSeconds * lerp(RISE.slow, RISE.fast, share)) % RISE.lap;
       const tears = tearing.advance(deltaSeconds);
       uTorn.value = tearing.value;
       const glides = pipe.update(deltaSeconds);
       ride();
       return glides || tears;
+    },
+    run(deltaSeconds) {
+      uRise.value = (uRise.value + deltaSeconds * lerp(RISE.slow, RISE.fast, share)) % RISE.lap;
     },
   };
 }

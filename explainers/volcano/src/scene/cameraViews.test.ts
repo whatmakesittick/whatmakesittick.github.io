@@ -14,7 +14,9 @@ import {
   RECORDS,
   TOWER,
   VENTS,
+  blockEdgeM,
   depthOf,
+  downwindPoint,
   pipePoint,
   toUnits,
 } from '../model';
@@ -23,6 +25,7 @@ import { regionBox } from './pose';
 import { DESKTOP, EVERY_STAGE, PHONE_PAGE, slopesOf } from './stages.testkit';
 
 const TOLERANCE_PX = 1;
+const LABELS_ENTER_PX = 50;
 const AT_THE_VENT = new Vector3(...pipePoint(0));
 
 function poseOf(
@@ -31,7 +34,7 @@ function poseOf(
   size: ViewportSize,
   pipeAt = AT_THE_VENT,
 ): CameraPose {
-  return viewPose({ view, look }, regionBox(view, pipeAt), slopesOf(size));
+  return viewPose({ view, look, phase: 'fountain' }, regionBox(view, pipeAt), slopesOf(size));
 }
 
 function pixel(
@@ -84,6 +87,15 @@ describe('the views', () => {
     const top = south.clone();
     top.y += toUnits(RECORDS.iki1959);
     expectClear(top, camera, size);
+  });
+
+  it.each(EVERY_STAGE)('hold the way of the pieces beside the gauge on %s', (_name, size) => {
+    const camera = poseOf('downwindNe', 'whole', size);
+    const [foot, edge] = [0, blockEdgeM('southwest')].map(
+      (metres) => new Vector3(...downwindPoint('southwest', metres)),
+    );
+    [foot, edge].forEach((point) => expectClear(point, camera, size));
+    expect(pixel(edge, camera, size)[1]).toBeGreaterThan(LABELS_ENTER_PX);
   });
 
   it.each(EVERY_STAGE)('hold an ash column from its foot to its top on %s', (_name, size) => {

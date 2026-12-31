@@ -2,10 +2,11 @@ export const METRE = 0.01;
 export const GRAVITY = 9.81;
 export const TALLEST_M = 395;
 
-export const LAYERS = { prelude: -10, sky: 5, glass: 1, halo: 2, cloud: 3, marks: 4 } as const;
+export const LAYERS = { sky: 5, glass: 1, halo: 2, cloud: 3, marks: 4 } as const;
 
 export const FADE_S = {
   look: 1.1,
+  plain: 0.6,
   ground: 0.5,
   laid: 0.6,
   tower: 0.4,

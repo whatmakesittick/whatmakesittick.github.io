@@ -71,10 +71,12 @@ export function buildRock(context: PartContext): Rock {
       uRising.value = rising;
       place();
     },
-    update(deltaSeconds) {
-      uRun.value += deltaSeconds * lerp(RISE.slow, RISE.fast, uRising.value ** 2);
+    update() {
       place();
       return false;
+    },
+    run(deltaSeconds) {
+      uRun.value += deltaSeconds * lerp(RISE.slow, RISE.fast, uRising.value ** 2);
     },
   };
 }

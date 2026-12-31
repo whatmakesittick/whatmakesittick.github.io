@@ -69,12 +69,38 @@ afterEach(() => assembly.dispose());
 
 describe('the scene of the volcano', () => {
   it('rests while the crater is quiet and moves while the fountains play', () => {
-    const quiet = { look: 'whole', view: { ...OPENING.view, cloud: false } } as const;
-    build(quiet, QUIET_UNIT);
+    build({}, QUIET_UNIT);
     for (let frame = 0; frame < SETTLED; frame += 1) assembly.update(FRAME, DISTANCE);
     expect(assembly.update(FRAME, DISTANCE)).toBe(false);
-    show(quiet, 72);
+    expect(assembly.update(FRAME, DISTANCE, true)).toBe(true);
+    show({}, 72);
     expect(assembly.update(FRAME, DISTANCE)).toBe(true);
+  });
+
+  it('names the changes in the magma and each fountain only while they last', () => {
+    build({}, 72);
+    const named = ['firstBubbles', 'fragmentation', 'southFountain', 'northFountain'] as const;
+    const shown = () =>
+      named.filter((part) => {
+        const anchor = assembly.labelAnchors().get(part);
+        return anchor !== undefined && isShown(anchor);
+      });
+    expect(shown()).toEqual(named);
+    show({}, QUIET_UNIT);
+    expect(shown()).toEqual([]);
+  });
+
+  it('points up while the ground rises, down while it sinks and nowhere while it rests', () => {
+    build({ look: 'whole' }, QUIET_UNIT);
+    const label = () => assembly.labelAnchors().get('groundLift') as Object3D;
+    const pointsUp = () => label().parent?.rotation.x === 0;
+    expect([isShown(label()), pointsUp()]).toEqual([true, true]);
+    show({ look: 'whole' }, 40);
+    expect(isShown(label())).toBe(false);
+    show({ look: 'whole' }, 72);
+    expect([isShown(label()), pointsUp()]).toEqual([true, false]);
+    show({}, 72);
+    expect(isShown(label())).toBe(false);
   });
 
   it('stands still for a reader who asked for less motion', () => {

@@ -5,8 +5,6 @@ export interface AshColumn {
   readonly umbrellaRadius: number;
 }
 
-export const COLUMN_FOOT_RADIUS = 3;
-export const COLUMN_WIDENING = 0.125;
 export const UMBRELLA_SHARE = 0.12;
 export const COLUMN_MARK_M = 10_000;
 

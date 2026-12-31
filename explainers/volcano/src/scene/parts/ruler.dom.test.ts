@@ -1,3 +1,4 @@
+import { Object3D } from 'three';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { initI18n, setLanguage } from '@core/i18n';
 import type { AssemblyState } from '../../ids';
@@ -10,7 +11,7 @@ const saying = (kilometres: string) => () => Promise.resolve({ units: { kilometr
 afterAll(() => context.tracker.dispose());
 
 describe('the numbers on the ruler', () => {
-  const ruler = buildRuler(context);
+  const ruler = buildRuler(context, new Object3D());
   const shown = () =>
     ruler.mesh.children
       .filter(({ visible }) => visible)

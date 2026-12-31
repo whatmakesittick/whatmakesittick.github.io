@@ -148,16 +148,23 @@ export class Terrain {
 
   readonly groundAt: GroundAt = (x, z) => this.readHeight(x, z);
 
+  landAt(x: number, z: number, inSeconds: number): number {
+    const { air } = this;
+    return air.isOpen(x, z, inSeconds) ? -Infinity : this.groundAt(x, z) + air.liftAt(x, z);
+  }
+
   lay({ box, columns, rows, heights, colours, groundAt }: SummitGround): void {
     this.readHeight = groundAt;
-    if (!box || !heights) return;
     const { uniforms } = this.reliefLook;
     const { z, w } = boxUniform(box);
     uniforms.uNew.value = this.tracker.track(
       heightMap(columns, (column, row) => heights[row * columns + column]),
     );
     uniforms.uCell.value.set(1 / z / columns, 1 / w / rows);
-    if (colours) this.uniforms.uColours.value = this.tracker.track(pictureOf(colours));
+    if (colours) {
+      this.uniforms.uColours.value = this.tracker.track(pictureOf(colours));
+      this.tracker.track({ dispose: () => colours.close() });
+    }
     this.laid.restart();
     this.spread(colours !== null);
   }
@@ -166,6 +173,10 @@ export class Terrain {
     if (!this.laid.advance(deltaSeconds)) return false;
     this.spread(this.uniforms.uColours.value.image !== null);
     return true;
+  }
+
+  forget(): void {
+    this.stale = true;
   }
 
   private spread(hasColours: boolean): void {

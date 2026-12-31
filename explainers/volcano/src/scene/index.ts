@@ -5,6 +5,7 @@ import { LABEL_PRIORITY } from '../ids';
 import type { VolcanoStore } from '../state';
 import { bindStore } from './bindings';
 import { VolcanoController } from './controller';
+import { LabelRoom } from './labelRoom';
 import { volcanoLight } from './lighting';
 import { PresentLabels } from './presentLabels';
 
@@ -18,13 +19,16 @@ export async function mountVolcanoScene(
   const volcano = new VolcanoController(shell);
   const labelVisibility = createLabelVisibility(shell, LABEL_PRIORITY);
   const presentLabels = new PresentLabels(labelVisibility);
+  const labelRoom = new LabelRoom(shell);
   const removeFrame = shell.onFrame((deltaSeconds) => {
     const moving = volcano.update(deltaSeconds);
     presentLabels.refresh(volcano.shown);
+    labelRoom.keepClear(volcano.covers);
     return moving;
   });
   const release = () => {
     removeFrame();
+    labelRoom.dispose();
     labelVisibility.dispose();
     volcano.dispose();
     restoreLight();

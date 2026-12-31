@@ -51,29 +51,16 @@ function qualityOf({ software, small }: AssemblyResources): Quality {
   return small ? 'small' : 'full';
 }
 
-function isAlive({
-  vents,
-  plume,
-  column,
-  show,
-  froth,
-  piece,
-  rising,
-  look,
-}: AssemblyState): boolean {
+function moves({ vents, column, froth, piece, rising }: AssemblyState): boolean {
   const burns = VENT_IDS.some((vent) => {
     const { fountainM, domeM, spill, flame } = vents[vent];
     return fountainM + domeM + spill + flame > 0;
   });
-  return (
-    burns ||
-    column !== null ||
-    froth !== null ||
-    piece !== null ||
-    rising > 0 ||
-    look === 'cut' ||
-    (show.cloud && plume.strength > 0)
-  );
+  return burns || column !== null || froth !== null || piece !== null || rising > 0;
+}
+
+function breathes({ look, show, plume }: AssemblyState): boolean {
+  return look === 'cut' || (show.cloud && plume.strength > 0);
 }
 
 export function* composeVolcano(
@@ -123,7 +110,7 @@ export function* composeVolcano(
     });
     riders.lift(fountain.root);
     summit.add(fountain.root);
-    named(context, ventPart, summit, VENTS[vent]);
+    riders.lift(named(context, ventPart, summit, VENTS[vent]));
     const label = named(context, fountainPart, fountain.root.children[0]);
     return { vent, fountain, label };
   });
@@ -139,16 +126,18 @@ export function* composeVolcano(
   const tower = buildTower(context);
   const fallout = buildFallout(context, riders);
   const swelling = buildSwelling(context, riders);
-  const ruler = buildRuler(context);
+  const ruler = buildRuler(context, fountains[0].label);
   yield;
-  named(context, 'crater', summit, [CRATER.x + 5, CRATER.floorY, CRATER.z - 3]);
-  named(context, 'uekahuna', summit, UEKAHUNA);
+  riders.lift(named(context, 'crater', summit, [CRATER.x + 5, CRATER.floorY, CRATER.z - 3]));
+  riders.lift(named(context, 'uekahuna', summit, UEKAHUNA));
   named(context, 'upperReservoir', underground, [UPPER.center[0], UPPER.center[1], 0]);
   named(context, 'mainReservoir', underground, [MAIN.center[0], MAIN.center[1], 0]);
   named(context, 'mantle', underground, [16.5, -52, 0]);
   named(context, 'lavaFill', underground, [CRATER.x - 5, CRATER.floorY - 1.4, 0]);
-  named(context, 'firstBubbles', underground, pipePoint(FIRST_BUBBLES_M));
-  named(context, 'fragmentation', underground, pipePoint(FRAGMENTATION_M));
+  const changes = [
+    named(context, 'firstBubbles', underground, pipePoint(FIRST_BUBBLES_M)),
+    named(context, 'fragmentation', underground, pipePoint(FRAGMENTATION_M)),
+  ];
   const conduit = named(context, 'conduit', underground);
   root.add(
     sky,
@@ -179,10 +168,11 @@ export function* composeVolcano(
     state = next;
     units.forEach((unit) => unit.setState(next));
     underground.visible = next.look === 'cut';
+    changes.forEach((change) => (change.visible = next.rising > 0));
     fountains.forEach(({ vent, fountain, label }) => {
       const reading = next.vents[vent];
-      fountain.set(reading, next.column !== null);
-      label.position.y = toUnits(reading.fountainM) * LABEL_SHARE;
+      fountain.set(reading, next.column !== null || next.view === 'depths');
+      label.position.set(0, toUnits(reading.fountainM) * LABEL_SHARE, 0);
     });
     third.set({ fountainM: next.vents.north.fountainM * THIRD.height, domeM: 0, flame: 0 });
     conduit.position.set(...pipePoint(conduitLabelM(next)));
@@ -192,8 +182,9 @@ export function* composeVolcano(
   return {
     root,
     groundAt: (x, z) => terrain.groundAt(x, z),
+    landAt: (x, z, inSeconds) => terrain.landAt(x, z, inSeconds),
     setState: takeState,
-    update(deltaSeconds) {
+    update(deltaSeconds, _cameraDistance, playing) {
       if (!stillness && plume.mesh.visible) pace.watch(deltaSeconds);
       let moving = false;
       units.forEach((unit) => {
@@ -201,17 +192,19 @@ export function* composeVolcano(
       });
       if (terrain.update(deltaSeconds)) moving = true;
       if (moving) riders.place();
-      if (stillness || !isAlive(state)) return moving;
-      air.run(deltaSeconds);
+      if (stillness || !(moves(state) || (playing && breathes(state)))) return moving;
+      units.forEach((unit) => unit.run?.(deltaSeconds));
       return true;
     },
     labelAnchors: () => anchors,
+    covers: () => [...closeUp.covers(), ...ruler.covers()],
     region: (id) => regionBox(id, pipe.object.position),
     chaseTarget: () => pipe.object,
     layGround(fine) {
       terrain.lay(fine);
       riders.place();
     },
+    redraw: () => terrain.forget(),
     warmUp(compile) {
       compileHidden(root, compile);
       plume.cloud.warmUp();

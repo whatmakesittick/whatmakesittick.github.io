@@ -178,8 +178,10 @@ void main() {
   float half_ = max(.011, pixel * .6);
   float ring = abs(length(vAt) - uFrom);
   float line = vAt.x > uFrom ? abs(vAt.y - uSlope * vAt.x) : 9.;
-  float share = 1. - smoothstep(half_, half_ + pixel, min(ring, line));
-  if (share < .02) discard;
-  gl_FragColor = vec4(${shown(DRAWING.line)}, share * .9);
+  float away = min(ring, line);
+  float share = 1. - smoothstep(half_, half_ + pixel, away);
+  float rim = 1. - smoothstep(half_ + pixel, half_ + pixel * 2.5, away);
+  if (rim < .02) discard;
+  gl_FragColor = vec4(mix(${shown(ROCK.crust)}, ${shown(DRAWING.line)}, share), max(share * .95, rim * .7));
 }
 `;

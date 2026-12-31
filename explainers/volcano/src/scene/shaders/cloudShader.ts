@@ -205,7 +205,7 @@ void main() {
     float veilLoss = veil <= 1. ? veilDense(p, lee, veil) : 0.;
     float gasLoss = gasIs * uDense / gas.wide;
     float dustLoss = dustIs * 7. / uDust.z * mix(.5, 1., smoothstep(0., 260., lee.x - uDustFrom));
-    float clearing = smoothstep(60., 700., at);
+    float clearing = smoothstep(60., 700., at) * (1. - uRoom * smoothstep(-80., 60., p.z));
     dustLoss *= clearing;
     veilLoss *= clearing;
     float loss = gasLoss + dustLoss + veilLoss;

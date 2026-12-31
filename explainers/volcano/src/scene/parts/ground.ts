@@ -15,7 +15,7 @@ import { namedGroup } from '@core/scene/parts';
 import { smoothstep } from '@core/math';
 import { VENT_IDS } from '../../ids';
 import type { AssemblyState, PhaseId } from '../../ids';
-import { VENTS, toUnits } from '../../model';
+import { DOME_M, VENTS, toUnits } from '../../model';
 import { LAYERS } from '../constants';
 import { FLOW_BOX, FLOW_CELLS, flowMap } from '../geometry/flowMap';
 import type { FlowMap } from '../geometry/flowMap';
@@ -89,6 +89,7 @@ export function* buildGround(context: PartContext, terrain: Terrain): Steps<Grou
   const uFloor = { value: new Vector4() };
   const uVents = { value: VENT_IDS.map((vent) => new Vector4(VENTS[vent][0], VENTS[vent][2])) };
   const uShare = { value: 0 };
+  const uEmbers = { value: 0 };
   const material = shaded(
     context,
     UNDIMMED_GROUP,
@@ -98,6 +99,7 @@ export function* buildGround(context: PartContext, terrain: Terrain): Steps<Grou
       uFlowBox: { value: new Vector4(west, north, 1 / width, 1 / depth) },
       uFloor,
       uVents,
+      uEmbers,
     },
     {
       vertexShader: GROUND_VERTEX,
@@ -146,13 +148,15 @@ export function* buildGround(context: PartContext, terrain: Terrain): Steps<Grou
     root,
     setState({ floor, vents, view, phase }: AssemblyState) {
       const { covered, heat, age, channel } = floor;
-      uFloor.value.set(covered, seenHeat(phase, heat), age, channel);
+      const seen = seenHeat(phase, heat);
+      uFloor.value.set(covered, seen, age, channel);
+      uEmbers.value = phase === 'fountain' ? 0 : heat * (1 - seen);
       VENT_IDS.forEach((vent, index) => {
         const { fountainM, domeM, spill, glow } = vents[vent];
         const at = uVents.value[index];
         at.z = Math.max(
           Math.min(1, fountainM / HOT_FOUNTAIN_M),
-          Math.min(1, domeM / 7.5) * 0.8,
+          Math.min(1, domeM / DOME_M) * 0.8,
           glow * 0.35,
         );
         at.w = Math.max(spill, Math.min(1, toUnits(fountainM) * 2));
