@@ -2,6 +2,7 @@ export * from './air';
 export * from './assemblyState';
 export * from './burst';
 export * from './clock';
+export * from './curve';
 export * from './electrons';
 export * from './eye';
 export * from './flux';

@@ -50,6 +50,50 @@ export const SIGHT_IDS = ['ground', 'orbit', 'field'] as const;
 
 export type SightId = (typeof SIGHT_IDS)[number];
 
+export const WORLD_PARTS: Readonly<Record<SightId, readonly PartId[]>> = {
+  ground: ['arc', 'corona', 'rays', 'patch', 'fieldLine', 'polaris', 'vega'],
+  orbit: [
+    'oval',
+    'pole',
+    'pinChurchill',
+    'pinTromso',
+    'pinReykjavik',
+    'pinEdinburgh',
+    'pinBerlin',
+    'pinKyiv',
+    'pinNewYork',
+    'pinTokyo',
+    'pinGillam',
+    'pinRankin',
+    'airglow',
+    'green',
+    'red',
+    'violet',
+    'pinkHem',
+    'station',
+    'airliner',
+    'height100',
+    'height200',
+    'height300',
+  ],
+  field: [
+    'reconnection',
+    'jet',
+    'plasmoid',
+    'solarWind',
+    'magnetotail',
+    'magnetopause',
+    'bowShock',
+    'imf',
+    'earth',
+    'p1',
+    'p2',
+    'p3',
+    'p4',
+    'p5',
+  ],
+};
+
 export const PRESET_IDS = ['curtains', 'colours', 'wind', 'tail', 'ring', 'watch'] as const;
 
 export type PresetId = (typeof PRESET_IDS)[number];
@@ -96,6 +140,17 @@ export const CITY_IDS = [
 ] as const;
 
 export type CityId = (typeof CITY_IDS)[number];
+
+export const CITY_PINS = {
+  churchill: 'pinChurchill',
+  tromso: 'pinTromso',
+  reykjavik: 'pinReykjavik',
+  edinburgh: 'pinEdinburgh',
+  berlin: 'pinBerlin',
+  kyiv: 'pinKyiv',
+  newYork: 'pinNewYork',
+  tokyo: 'pinTokyo',
+} as const satisfies Record<CityId, PartId>;
 
 export const FILTER_IDS = ['all', 'green', 'red', 'violet'] as const;
 
