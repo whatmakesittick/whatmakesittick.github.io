@@ -2,16 +2,7 @@ import { Object3D } from 'three';
 import type { Group, Vector3 } from 'three';
 import { CITY_PINS, WORLD_PARTS } from '../../ids';
 import type { AssemblyState, PartId } from '../../ids';
-import {
-  HEIGHT_MARKS_KM,
-  POLE,
-  dipoleOf,
-  hourAngleOf,
-  placeAt,
-  ringAt,
-  ringPlace,
-  stopKm,
-} from '../../model';
+import { HEIGHT_MARKS_KM, POLE, placeAt, ringAt, ringPlace, stopKm } from '../../model';
 import type { MagneticPlace } from '../../model';
 import { auroraPlace, radiiAt, siteOn } from '../stage';
 import { AIRGLOW_KM, LIFT_KM, PIN_HEAD_RADII } from './constants';
@@ -21,12 +12,14 @@ import { PIN_SITES } from './parts/pins';
 const RED_KM = 235;
 const PINK_BELOW_KM = 105;
 const FITTED_KEV = 5;
-const OVAL_OVER_THE_BAY = dipoleOf({ latitude: 63, longitude: -103 });
-const OVAL_HOURS = [-1, 1, -1.6, 1.6] as const;
+const OVAL_OVER_THE_BAY = auroraPlace(190, 20, 170);
+const OVAL_HOURS = [0.8, -1.1, 1.3] as const;
 const TRUSTED_KP = 5;
 const UNNAMED = 14;
-const NEAR_AIRGLOW = { latitude: 76, longitude: -110 } as const;
-const FAR_AIRGLOW_LATITUDE = 47;
+const NEAR_AIRGLOW = { latitude: 65.1, longitude: -77.5 } as const;
+const FAR_AIRGLOW = { latitude: -17, east: 38 } as const;
+
+const isStation = (part: PartId) => part === 'pinGillam' || part === 'pinRankin';
 
 export function freeHour({ ring }: Pick<AssemblyState, 'ring'>): number {
   const { edge, poleward } = ringAt({ kp: TRUSTED_KP, city: ring.city, turned: ring.turned });
@@ -63,15 +56,10 @@ export function buildAnchors(root: Group) {
       const { ring, view, light, arcs } = state;
       const isFar = view === 'ring';
       const head = 1 + PIN_HEAD_RADII[view === 'ring' ? 'ring' : 'bay'];
-      PIN_SITES.forEach(([part, site]) => put(part, siteOn(site, head)));
-      put(
-        'oval',
-        onTheRing(
-          ringPlace(ring, 0.5, isFar ? freeHour(state) : hourAngleOf(ring, OVAL_OVER_THE_BAY)),
-        ),
-      );
+      PIN_SITES.forEach(([part, site]) => put(part, siteOn(site, isStation(part) ? 1 : head)));
+      put('oval', isFar ? onTheRing(ringPlace(ring, 0.5, freeHour(state))) : OVAL_OVER_THE_BAY);
       const glowing = isFar
-        ? { latitude: FAR_AIRGLOW_LATITUDE, longitude: ring.midnightDeg + 180 }
+        ? { latitude: FAR_AIRGLOW.latitude, longitude: ring.midnightDeg + FAR_AIRGLOW.east }
         : NEAR_AIRGLOW;
       put('airglow', siteOn(glowing, radiiAt(AIRGLOW_KM)));
       const stop = stopKm(light.energyKeV ?? FITTED_KEV);

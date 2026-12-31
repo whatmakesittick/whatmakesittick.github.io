@@ -149,6 +149,13 @@ describe('the orbit world', () => {
     expect(level('globe', 'uShown')).toBe(1);
   });
 
+  it('splits green and red strictly only for a set energy', () => {
+    const { world, level } = open(CURTAIN);
+    expect(level('globe', 'uPure')).toBe(0);
+    world.setState(assemblyStateOf({ ...CURTAIN, energyStep: 0 }, 52, false));
+    expect(level('globe', 'uPure')).toBe(1);
+  });
+
   it('hands the eye of the camera to the shaders', () => {
     const { look, level } = open();
     look();

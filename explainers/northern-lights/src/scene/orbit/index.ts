@@ -12,7 +12,7 @@ import type { NightEarthImages } from '../geometry/nightEarthData';
 import { siteOn } from '../stage';
 import type { World, WorldResources } from '../worlds';
 import { buildAnchors } from './anchors';
-import { EASE_S, FILM } from './constants';
+import { EASE_S, FILM, HEM } from './constants';
 import type { OrbitContext, Shared } from './context';
 import { Glide, nearestTurn } from './easing';
 import { fieldLines } from './parts/fieldLines';
@@ -37,6 +37,12 @@ function follow({ shared, renderer }: OrbitContext, camera: Camera): void {
     .setFromMatrix4(camera.matrixWorld)
     .multiply(lens.set(1 / across, 0, aside / across, 0, 1 / up, over / up, 0, 0, -1));
   uPixel.value = 2 / (camera.projectionMatrix.elements[5] * uView.value.y);
+}
+
+function folded(state: AssemblyState, share: number): AssemblyState {
+  if (share === 0) return state;
+  const arcs = state.arcs.map((arc) => ({ ...arc, fold: arc.fold + HEM.fold * share }));
+  return { ...state, arcs, unit: state.unit + HEM.nudge * share };
 }
 
 export function* composeOrbit(
@@ -77,7 +83,9 @@ export function* composeOrbit(
   const filmOf = ({ view }: AssemblyState) =>
     FILM[view === 'ring' || view === 'curtain' ? view : 'bay'];
   const film = filmOf(first).map((value) => new Glide(value, EASE_S.film, stillness));
-  const glides = [kp, midnight, storm, lined, ...film];
+  const hem = new Glide(first.view === 'curtain' ? 1 : 0, EASE_S.film, stillness);
+  const pure = new Glide(first.light.energyKeV === null ? 0 : 1, EASE_S.light, stillness);
+  const glides = [kp, midnight, storm, lined, hem, pure, ...film];
   let state = first;
 
   const shownRing = (): RingReading => {
@@ -94,9 +102,10 @@ export function* composeOrbit(
 
   const draw = (): void => {
     const ring = shownRing();
-    const shown = { ...state, ring };
+    const shown = folded({ ...state, ring }, hem.value);
     aurora.setState(shown);
     globe.uShown.value = Math.abs(storm.value * 2 - 1);
+    globe.uPure.value = pure.value;
     globe.uFilm.value.fromArray(film.map(({ value }) => value));
     globe.uSun.value.copy(siteOn(sunAt(ring)));
     const passed = state.place.siderealDeg - SIDEREAL_DEG;
@@ -117,6 +126,8 @@ export function* composeOrbit(
     midnight.aim(nearestTurn(next.ring.midnightDeg, midnight.value));
     storm.aim(next.ring.night ? 0 : 1);
     lined.aim(next.lines ? 1 : 0);
+    pure.aim(next.light.energyKeV === null ? 0 : 1);
+    hem.aim(next.view === 'curtain' ? 1 : 0);
     filmOf(next).forEach((value, index) => film[index].aim(value));
     draw();
   };
