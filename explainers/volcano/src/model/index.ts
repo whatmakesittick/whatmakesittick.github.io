@@ -3,6 +3,7 @@ export * from './clock';
 export * from './columns';
 export * from './episode';
 export * from './fallout';
+export * from './forecast';
 export * from './froth';
 export * from './ground';
 export * from './launch';

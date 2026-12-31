@@ -1,0 +1,7 @@
+{
+  "preset": "height",
+  "calls": [["setTower", "hide"]],
+  "phase": [71.2, 73.2],
+  "zoom": 0.95,
+  "sway": 5
+}
