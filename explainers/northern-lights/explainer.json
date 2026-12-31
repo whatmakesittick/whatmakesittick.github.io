@@ -1,0 +1,13 @@
+{
+  "slug": "northern-lights",
+  "tags": ["earth", "space", "physics"],
+  "topic": "northern lights",
+  "cover": "cover.webp",
+  "entry": "src/index.ts",
+  "chapters": "chapters.html",
+  "locales": ["en", "zh", "es", "uk", "pt", "fr", "de", "ja"],
+  "social": {
+    "image": "social/og-image.png",
+    "alt": "Green and violet curtains of northern lights over a frozen lake and a small cabin, next to the title What causes the northern lights"
+  }
+}
