@@ -850,11 +850,11 @@ runtime `src/site` hydrates it, binding the toolbar to the cards already there. 
 grid carries its language in `data-language`; the runtime renders it again only
 when that is not the page's language, as after an old `?lang=` link.
 
-Each card is an `a.card` with the cover and the title, and its tags as plain text buttons
-below. The tags sit beside the link in the card's `li`, never inside it, so each one is a
-button of its own; a phone hides them. The eyebrow and the summary lie over the cover and
-show on hover or focus. A touch screen leaves them out, so the title must say what the
-explainer is about. Every cover is 932 × 699 and says so in its `width` and `height`; the
+Each card is an `a.card` with the cover, the title and the summary cut to two lines, and its
+tags as plain text buttons below. The tags sit beside the link in the card's `li`, never
+inside it, so each one is a button of its own. A phone hides the summary and the tags, so the
+title must say what the explainer is about. The eyebrow is not shown; the card carries it in
+`data-eyebrow` for the search. Every cover is 932 × 699 and says so in its `width` and `height`; the
 first four load at once with `fetchpriority="high"`, the rest lazily.
 
 The page uses the full width up to 120rem: two columns on a phone, four on a laptop, five at
@@ -874,9 +874,9 @@ on a wide window and scroll sideways in one row on a phone, with the pressed one
 pure part lives in `src/site/tagFilter.ts`.
 
 The search (`src/site/search.ts`) runs as the reader types, over the text already on the page
-in its language and the English `topic` of the manifest, which each card carries in
-`data-topic`. It ignores case and accents and needs every word. Cards that match in the title
-or the topic come before those that match only in the summary. It works together with the
+in its language, the eyebrow and the English `topic` of the manifest, which each card carries
+in `data-eyebrow` and `data-topic`. It ignores case and accents and needs every word. Cards
+that match in the title, the eyebrow or the topic come before those that match only in the summary. It works together with the
 filter, a line under the chips says how many cards are left (`catalogue.found`), and an empty
 result offers to show everything. A slash focuses the box; Escape or the cross in the box clears it.
 

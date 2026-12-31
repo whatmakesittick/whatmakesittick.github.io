@@ -54,7 +54,8 @@ async function loadMetas(load: CardMetaLoader, code: LanguageCode): Promise<Card
 
 function cardText(item: HTMLElement): SearchText {
   const title = item.querySelector(CARD_TITLE_SELECTOR)?.textContent ?? '';
-  return { name: `${title} ${item.dataset.topic ?? ''}`, details: item.textContent ?? '' };
+  const { topic = '', eyebrow = '' } = item.dataset;
+  return { name: `${title} ${topic} ${eyebrow}`, details: item.textContent ?? '' };
 }
 
 function searchInput(container: HTMLElement): HTMLInputElement {

@@ -80,7 +80,7 @@ describe('renderCatalogueGrid', () => {
   it('has a labelled search box and carries the topic of each card for it', () => {
     expect(html).toContain('<form class="catalogue-search" role="search">');
     expect(html).toMatch(/<input type="search" name="q" [^>]*aria-label="\[catalogue.search\]"/);
-    expect(html).toContain('data-slug="watch" data-topic="watch topic"');
+    expect(html).toContain('data-slug="watch" data-topic="watch topic" data-eyebrow="Opened up"');
   });
 
   it('hides the message for an empty result', () => {

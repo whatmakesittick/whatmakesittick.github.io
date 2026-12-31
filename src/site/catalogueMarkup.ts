@@ -164,14 +164,9 @@ function cardLink(
 ): Markup {
   const href = explainerHref(card, context.code, context.base);
   return element('a', { class: 'card', href }, [
-    element('span', { class: 'card-cover' }, [
-      coverImage(card, meta.title, context.base, loading),
-      element('span', { class: 'card-details' }, [
-        element('span', { class: 'card-eyebrow' }, [meta.eyebrow]),
-        element('span', { class: 'card-summary' }, [meta.summary]),
-      ]),
-    ]),
+    element('span', { class: 'card-cover' }, [coverImage(card, meta.title, context.base, loading)]),
     element('h2', { class: 'card-title' }, [meta.title]),
+    element('span', { class: 'card-summary' }, [meta.summary]),
   ]);
 }
 
@@ -179,10 +174,13 @@ function cardItem(listed: ListedCard, index: number, context: MarkupContext): Ma
   const { slug, topic } = listed.card.manifest;
   const link = cardLink(listed, index < EAGER_COVERS ? 'eager' : 'lazy', context);
   const tags = cardTags(cardGroups(listed.card), context);
-  return element('li', { class: CARD_ITEM_CLASS, 'data-slug': slug, 'data-topic': topic }, [
-    link,
-    tags,
-  ]);
+  const attributes = {
+    class: CARD_ITEM_CLASS,
+    'data-slug': slug,
+    'data-topic': topic,
+    'data-eyebrow': listed.meta.eyebrow,
+  };
+  return element('li', attributes, [link, tags]);
 }
 
 function listedCards(
