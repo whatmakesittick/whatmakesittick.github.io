@@ -27,6 +27,7 @@ import {
   vec,
 } from './glsl';
 
+const SUNK = 1.7;
 const PIT_LAST = PIT_PROFILE.elevationsM.length - 1;
 
 function bodyOf({ center, soaked, core }: Body): string {
@@ -71,6 +72,8 @@ uniform float uRising;
 uniform float uRun;
 ${PIPE_GLSL}
 
+const mat3 TURN = mat3(.36, .48, -.8, -.8, .6, 0., .48, .64, .6);
+
 struct Stone {
   vec3 tone;
   vec2 bump;
@@ -78,97 +81,111 @@ struct Stone {
 };
 
 float pitAt(float x) { return texture(uPit, vec2((x - ${f(toUnits(PIT_PROFILE.fromM))}) / ${f(toUnits(PIT_PROFILE.stepM) * PIT_LAST)} * ${f(PIT_LAST / (PIT_LAST + 1))} + ${f(0.5 / (PIT_LAST + 1))}, .5)).r; }
-
 float lotOf(float id) { return fract(sin(id * 127.1 + 3.7) * 43758.5453); }
 
-struct Bed {
-  float id;
-  float part;
-  float tall;
-};
-
-Bed bedAt(float level, float pack) {
-  float stack = level / pack + .8 * texture(uNoise, vec3(.31, level * .009, .77)).g;
-  float id = floor(stack);
-  float beds = floor(2.5 + 6.5 * pow(lotOf(id), 1.6));
-  float inner = (stack - id) * beds;
-  Bed bed;
-  bed.id = id * 13. + floor(inner);
-  bed.part = fract(inner);
-  bed.tall = pack / beds;
-  return bed;
+float dikeAt(vec3 p, float depth, float bend, float pixel, float every, float share) {
+  float sheet = p.x + p.y * .1 + bend;
+  float id = floor(sheet / every);
+  float across = abs(fract(sheet / every) - .2 - .6 * lotOf(id)) * every;
+  float wide = .05 + .1 * lotOf(id + 9.);
+  float upTo = 3. + 24. * lotOf(id + 31.);
+  return smoothstep(wide + pixel, wide - pixel * .5, across) * step(1. - share, lotOf(id + 57.)) * smoothstep(upTo, upTo + 2., depth) * min(1., 1.6 * wide / pixel);
 }
 
 Stone stoneAt(vec3 p, float depth, float pixel) {
-  float deep = smoothstep(8., 50., depth);
-  vec4 roll = texture(uNoise, p * vec3(.0062, .0035, .0062) + vec3(.3, .1, .6));
-  vec4 wave = texture(uNoise, p * vec3(.021, .012, .021) + vec3(.7, .4, .2));
-  vec4 lump = texture(uNoise, p * vec3(.075, .11, .075) + vec3(.1, .6, .9));
-  vec4 grit = texture(uNoise, p * vec3(.42, .6, .42));
-  float level = p.y + p.x * .035 + (roll.g - .5) * 9. + (wave.g - .5) * mix(2.2, 3.4, deep) + (lump.g - .5) * .5 + (grit.g - .5) * .16;
-  level += (texture(uNoise, vec3(p.x * .027, p.y * .13, p.z * .027 + .3)).g - .5) * .95;
-  Bed bed = bedAt(level, mix(6.4, 7.6, deep));
-  float lot = lotOf(bed.id);
-  float other = lotOf(bed.id + 71.);
-  float seen_ = smoothstep(.5, .16, pixel / bed.tall);
-  float rough = .1 + .16 * lump.a;
-  float low = smoothstep(0., rough, bed.part);
-  float high = smoothstep(1., 1. - rough * 1.6, bed.part);
-  float body = low * high;
-  float lobes = texture(uNoise, vec3(p.x * .055 + lot, level * .36, p.z * .055)).b;
-  float lobed = smoothstep(.62, .4, other) * smoothstep(.2, .02, lobes) * body;
-  float joints = texture(uNoise, vec3(p.x * .21 + other + (grit.g - .5) * .03, level * .035 + lot * 5., p.z * .21)).b;
-  float jointed = smoothstep(.6, .9, other) * smoothstep(.16, .0, joints) * body;
-  vec3 massive = mix(${rgb(ROCK.face)}, ${rgb(ROCK.layer)}, lot * lot);
-  massive = mix(massive, ${rgb(ROCK.faceDeep)}, max(deep * .5, smoothstep(.5, .95, other) * .75));
-  vec3 baked_ = mix(${rgb(ROCK.faceDeep)}, ${rgb(ROCK.warm)}, .22) * .7;
-  vec3 rubble = mix(${rgb(ROCK.faceDeep)} * .5, baked_, smoothstep(.5, .85, lotOf(bed.id + 23.)) * (1. - .7 * deep) * smoothstep(.35, .65, wave.a));
-  vec3 tone = mix(rubble, massive, mix(.62, body, seen_));
-  tone *= 1. - max(.5 * jointed, .62 * lobed) * seen_;
-  tone *= .42 + .85 * grit.a + .3 * lump.a;
-  tone *= .72 + .62 * wave.r;
-  float sheet = p.x + p.y * .16 + (wave.g - .5) * 2.4 + (lump.g - .5) * .5;
-  float dike = floor(sheet / 7.3);
-  float across_ = abs(fract(sheet / 7.3) - .2 - .6 * lotOf(dike)) * 7.3;
-  float wide = .1 + .16 * lotOf(dike + 9.);
-  float upTo = 6. + 26. * lotOf(dike + 31.);
-  float dyke = smoothstep(wide + pixel, wide - pixel, across_) * step(.6, lotOf(dike + 57.)) * smoothstep(upTo, upTo + 1., depth) * min(1., wide / pixel);
-  tone = mix(tone, mix(${rgb(ROCK.faceDeep)}, ${rgb(ROCK.layer)}, .5 * smoothstep(wide * .55, wide, across_)) * (.35 + .6 * grit.a), dyke * .75);
+  vec4 roll = texture(uNoise, p * vec3(.0062, .004, .0062) + vec3(.3, .1, .6));
+  vec4 lump = texture(uNoise, p * vec3(.07, .1, .07) + vec3(.1, .6, .9));
+  vec4 grit = texture(uNoise, p * vec3(.4, .52, .4));
+  float level = p.y + p.x * .03 + (roll.g - .5) * 8. + (lump.g - .5) * .7;
+  float massive = smoothstep(13., 27., depth + (roll.r - .4) * 14. + (lump.g - .5) * 5.);
+  vec4 pack = texture(uNoise, vec3(p.x * .009, level * .11, p.z * .009 + .2));
+  vec4 flows = texture(uNoise, vec3(p.x * .021 + pack.g * .2, level * .34, p.z * .021 + .5));
+  vec4 thin = texture(uNoise, vec3(p.x * .055 + flows.g * .15, level * .95, p.z * .055 + .8));
+  float small = smoothstep(.35, .1, pixel);
+  float edge = flows.g - .5;
+  float faint = smoothstep(.42, .66, pack.a + (lump.a - .5) * .5);
+  float seam = smoothstep(.045, .008, abs(edge)) * faint;
+  float hair = smoothstep(.05, .01, abs(thin.g - .52)) * smoothstep(.45, .65, lump.r + .2) * small;
+  float bright = (pack.g - .5) * .9 + (flows.a - .5) * .55 + (thin.g - .5) * .5 * small;
+  vec3 layered = ${rgb(ROCK.face)} * (1. + 1.5 * bright);
+  layered = mix(layered, ${rgb(ROCK.layer)}, smoothstep(.52, .72, pack.g + (thin.a - .5) * .3) * .7);
+  layered = mix(layered, mix(${rgb(ROCK.face)}, ${rgb(ROCK.warm)}, .3), smoothstep(.0, .03, edge) * smoothstep(.1, .03, edge) * smoothstep(.42, .6, pack.b * .4 + lump.g * .6) * .75);
+  layered *= (1. - .42 * seam) * (1. - .2 * hair);
+  vec3 q = TURN * p;
+  vec4 coarse = texture(uNoise, q * .013 + vec3(.4, .3, .1));
+  vec4 blocks = texture(uNoise, q * .041 + (coarse.gar - .5) * .1 + vec3(.8, .2, .4));
+  vec4 grains = texture(uNoise, q * .31);
+  float kind = smoothstep(.47, .53, coarse.g * .7 + blocks.g * .3);
+  float joint = texture(uNoise, q * vec3(.019, .031, .019) + (blocks.gar - .5) * .05 + vec3(.1, .7, .2)).b;
+  float cracks = smoothstep(.02 + pixel * .06, .0, joint) * smoothstep(.45, .7, coarse.r + blocks.a * .35);
+  vec3 deep = mix(${rgb(ROCK.faceDeep)} * 1.15, ${rgb(ROCK.face)} * .92, kind * .3 + .4 * smoothstep(.2, .8, blocks.a));
+  deep = mix(deep, ${rgb('#3b2f2a')}, smoothstep(.45, .75, blocks.r) * .5);
+  deep *= (.66 + .24 * coarse.r + .5 * mix(.5, grains.g * .4 + grains.a * .6, small)) * (1. - .3 * cracks);
+  vec3 tone = mix(layered, deep, massive);
+  float bend = (roll.a - .5) * 3. + (lump.g - .5) * .5;
+  float dike = max(dikeAt(p, depth, bend, pixel, 8.7, .4), .75 * dikeAt(p, depth, bend + 31., pixel, 5.3, .22));
+  tone = mix(tone, ${rgb(ROCK.faceDeep)} * .75, dike * .7);
+  tone *= .62 + .5 * grit.a + .26 * lump.a;
+  float closer = smoothstep(.05, .012, pixel);
+  if (closer > 0.) {
+    vec4 pores = texture(uNoise, TURN * p * vec3(2.1, 2.1, 2.1) + lump.gar * .1);
+    vec4 dust = texture(uNoise, TURN * p.zxy * 5.7 + pores.gar * .1);
+    tone *= mix(1., (.6 + .4 * pores.a + .45 * dust.a) * (1. - .5 * smoothstep(.62, .78, pores.r) * smoothstep(.4, .7, lump.a)), closer);
+    grit.ga = mix(grit.ga, grit.ga * .5 + vec2(pores.a, dust.a) * .3 + .1, closer);
+  }
   Stone stone;
-  stone.tone = tone * .84;
-  stone.bump = vec2((grit.a - .5) * 1.1 + (lump.a - .5) * .8 - (jointed + lobed) * .4, ((1. - high) - (1. - low)) * .95 * seen_ + (grit.g - .5) * .8 + (lobes - .5) * .5 * (1. - dyke));
-  stone.gloss = .25 + .5 * lump.g * body;
+  stone.tone = tone;
+  float ledge = (smoothstep(-.09, .0, edge) - smoothstep(.0, .09, edge)) * sign(edge) * faint;
+  stone.bump = vec2((grit.a - .5) * .9 + (lump.a - .5) * .7 - cracks * massive * .3, mix(ledge * .5 + (thin.g - .5) * .9 * small + (flows.a - .5) * .5, (blocks.g - .5) * 1.1 + (grains.g - .5) * .8 * small - cracks * .3, massive) + (grit.g - .5) * .7);
+  stone.gloss = .2 + .4 * lump.g;
   return stone;
 }
 
-Stone filling(vec3 p, float depth, float over, vec4 broad) {
-  float level = p.y + (broad.g - .5) * .5;
-  vec4 lens = texture(uNoise, vec3(p.x * .05, level * .95, p.z * .05 + .4));
-  vec4 thin = texture(uNoise, vec3(p.x * .16, level * 2.6, .3));
-  vec4 grit = texture(uNoise, vec3(p.x * .7, level * 2., .8));
-  float seam = smoothstep(.02, .22, lens.b);
+Stone filling(vec3 p, float over, float pixel) {
+  vec4 lump = texture(uNoise, p * vec3(.09, .16, .09) + vec3(.5, .1, .3));
+  float level = p.y + (lump.g - .5) * .16;
+  vec4 beds = texture(uNoise, vec3(p.x * .012, level * .42, .4));
+  vec4 thin = texture(uNoise, vec3(p.x * .04, level * 1.5, .7));
+  vec4 grit = texture(uNoise, vec3(p.x * .6, level * 1.3, .8));
+  float seam = smoothstep(.05, .012, abs(beds.g - .5));
   Stone stone;
-  stone.tone = mix(${rgb(ROCK.crust)}, ${rgb(ROCK.crustOld)}, .05 + .3 * lens.g) * mix(.5, 1.1, seam) * (.6 + .8 * grit.a);
-  stone.tone *= mix(.62, 1., smoothstep(0., .22, over));
-  stone.bump = vec2(thin.a - .5, (seam - .7) * .8 + (thin.b - .4) * .6);
-  stone.gloss = .7;
+  stone.tone = mix(${rgb(ROCK.crust)}, ${rgb(ROCK.crustOld)}, .12 + .3 * smoothstep(.3, .7, beds.g) + .16 * (thin.g - .3)) * (.6 + .65 * grit.a) * (1. - .45 * seam);
+  float rubble = smoothstep(.5, .0, over + (lump.a - .5) * .5);
+  stone.tone = mix(stone.tone, ${rgb(ROCK.crustOld)} * (.35 + .7 * grit.g), rubble * .55);
+  stone.bump = vec2((grit.a - .5) * .8, (thin.g - .5) * .7 - seam * .3);
+  stone.gloss = .5;
   return stone;
 }
 
 vec2 bodyAt(vec3 p, vec3 middle, vec3 soaked, vec3 core, vec4 broad) {
   vec3 q = p - middle;
-  float bent = (broad.g - .5) * .6 + (broad.r - .5) * .3;
-  return vec2(1. - smoothstep(.3, 1.28, length(q / soaked) + bent * .6), 1. - length(q / core) + bent * .8);
+  float bent = (broad.g - .5) * .62 + (broad.r - .5) * .3;
+  return vec2(1. - smoothstep(.3, 1.3, length(q / soaked) + bent * .7), 1. - length(q / core) + bent * .7);
 }
 
-vec2 veinsAt(vec3 p, float hot) {
-  vec4 a = texture(uNoise, p * .062 + vec3(.1, .7, .3));
-  vec4 b = texture(uNoise, p * .19 + a.gar * .12 + vec3(.6, .2, .9));
-  float wide = hot * hot;
-  float large = 1. - smoothstep(.02 + .12 * wide, .05 + .3 * wide, a.b + (b.a - .5) * .12);
-  float small = 1. - smoothstep(.02 + .16 * wide, .08 + .3 * wide, b.b);
-  float seep = smoothstep(.62 - .34 * wide, .82 - .3 * wide, b.g);
-  return vec2(max(large, small * smoothstep(.12, .55, hot)), seep * smoothstep(.3, .8, hot));
+struct Mush {
+  float glow;
+  float heat;
+  float dark;
+};
+
+Mush mushAt(vec3 p, float hot, float pixel) {
+  vec4 bend = texture(uNoise, p * .11 + vec3(.1, .7, .3));
+  vec4 wide = texture(uNoise, p * .052 + (bend.gar - .5) * .1 + vec3(.2, .5, .1));
+  vec4 cells = texture(uNoise, p * .125 + (bend.gar - .5) * .12 + vec3(.6, .2, .9));
+  vec4 grains = texture(uNoise, p * .37 + vec3(.3, .9, .2));
+  float reach = smoothstep(.05, .5, hot);
+  float crack = smoothstep(.04 + .07 * reach + pixel * .05, .01, wide.b + (bend.a - .5) * .06) * smoothstep(.6 - .45 * reach, .74 - .4 * reach, bend.g + .15) * smoothstep(.02, .2, hot);
+  float melt = smoothstep(.3, 1.02, hot + (bend.a - .5) * .16);
+  float gap = .02 + .5 * melt * melt * melt;
+  float soft = .05 + pixel * .3;
+  float between = smoothstep(gap + soft, gap - soft * .3, cells.b + (grains.a - .5) * .12) * smoothstep(.0, .3, melt);
+  float fine = smoothstep(.55 * gap + soft, .55 * gap - soft, grains.b) * smoothstep(.25, .7, melt);
+  Mush mush;
+  mush.glow = max(max(crack * .9, between), fine * .75);
+  mush.heat = mix(.3 + .3 * hot, .16 + .66 * hot * hot + .22 * (bend.g - .5), max(between, fine));
+  mush.dark = smoothstep(.0, .35, melt) * (1. - mush.glow);
+  return mush;
 }
 
 struct Melt {
@@ -258,36 +275,43 @@ void main() {
   float front = step(.5, face.z);
   float floor_ = pitAt(p.x) + (broad.a - .5) * .1;
   float over = p.y - floor_;
-  float filled = front * smoothstep(0., max(pixel, .03), over) * smoothstep(.0, .1, landAt(vec2(p.x, 0.)) - floor_);
+  float dug = front * smoothstep(.0, .1, landAt(vec2(p.x, 0.)) - floor_);
+  float filled = dug * smoothstep(-.5 * pixel, .5 * pixel, over);
+  float rim = dug * smoothstep(max(.09, 1.3 * pixel), .0, abs(over));
   if (filled > 0.) {
-    Stone young = filling(p, depth, over, broad);
+    Stone young = filling(p, over, pixel);
     stone.tone = mix(stone.tone, young.tone, filled);
     stone.bump = mix(stone.bump, young.bump, filled);
   }
-  vec3 slant = d / max(-dot(d, face), .3);
+  stone.tone = mix(stone.tone, ${rgb(ROCK.layer)} * .9, rim * .55);
+  vec3 slant = d / max(-dot(d, face), .35);
   Melt melt = Melt(0., 0.);
-  float baked = 0.;
-  float through = 1.;
-  for (int layer = 0; layer < LAYERS; layer++) {
-    float inward = float(layer) * (.35 + .25 * float(layer));
-    vec3 q = p + slant * inward;
-    vec4 bend = layer == 0 ? broad : texture(uNoise, q * vec3(.021, .03, .021) + vec3(.3, .1, .6));
-    vec2 upper = bodyAt(q, ${vec(...UPPER.center)}, ${vec(...UPPER.soaked)}, ${vec(...UPPER.core)} * mix(.86, 1.08, uFill), bend);
-    vec2 lower = bodyAt(q, ${bodyOf(MAIN)}, bend);
-    float hot = max(upper.x * mix(.84, 1., uFill), lower.x);
-    if (layer == 0) baked = hot;
-    if (hot < .01) break;
-    vec2 veins = veinsAt(q, hot);
-    vec4 swirl = texture(uNoise, q * vec3(.11, .16, .11) + vec3(0., -uTime * .006, uTime * .004));
-    float core = max(upper.y * mix(.8, 1., uFill), lower.y);
-    float liquid = smoothstep(-.02, .2, core + (swirl.r - .5) * .35);
-    float crystal = smoothstep(.62, .8, swirl.a) * (1. - smoothstep(.1, .6, core));
-    float glow = max(liquid * (1. - .5 * crystal), max(veins.x, veins.y * .85) * smoothstep(.03, .5, hot));
-    float heat = mix(.24 + .6 * hot, .84 + .34 * smoothstep(0., .8, core) + (swirl.g - .5) * .55, liquid);
-    heat *= mix(.86, 1.02, lower.y > upper.y ? 1. : uFill);
-    pour(melt, heat - .1 * float(layer), glow * through);
-    through *= 1. - glow;
-    through *= .62;
+  vec3 upperCore = ${vec(...UPPER.core)} * mix(.84, 1.1, uFill);
+  vec2 upper = bodyAt(p, ${vec(...UPPER.center)}, ${vec(...UPPER.soaked)}, upperCore, broad);
+  vec2 lower = bodyAt(p, ${bodyOf(MAIN)}, broad);
+  float full = lower.x > upper.x ? 1. : uFill;
+  float baked = max(upper.x * mix(.88, 1., uFill), lower.x);
+  if (baked > .01) {
+    Mush mush = mushAt(p, baked, pixel);
+    melt = Melt(mush.heat * mix(.8, 1., full), mush.glow);
+    stone.tone = mix(stone.tone, ${rgb(ROCK.crust)} * (.8 + .8 * broad.a), mush.dark * .8);
+    float mouth = max(upper.y, lower.y);
+    vec3 sunk = p + slant * ${f(SUNK)};
+    vec4 bend = texture(uNoise, sunk * vec3(.021, .03, .021) + vec3(.3, .1, .6));
+    float pool = max(bodyAt(sunk, ${vec(...UPPER.center)}, ${vec(...UPPER.soaked)}, upperCore, bend).y, bodyAt(sunk, ${bodyOf(MAIN)}, bend).y);
+    vec4 drift = texture(uNoise, sunk * vec3(.05, .07, .05) + vec3(0., -uTime * .004, uTime * .003));
+    vec4 swirl = texture(uNoise, sunk * vec3(.09, .14, .09) + (drift.gar - .5) * .22 + vec3(uTime * .003, 0., 0.));
+    vec4 torn = texture(uNoise, TURN * p * .07 + .3);
+    float ragged = (torn.g - .5) * .5 + (torn.a - .5) * .28;
+    float open_ = smoothstep(-.02, .04, mouth + ragged);
+    float liquid = smoothstep(-.03, .06, pool + ragged * .8);
+    float roof = max(bodyAt(p + vec3(0., 1.1, 0.), ${vec(...UPPER.center)}, ${vec(...UPPER.soaked)}, upperCore, broad).y, bodyAt(p + vec3(0., 1.1, 0.), ${bodyOf(MAIN)}, broad).y) + ragged;
+    float shade = smoothstep(.12, -.2, roof);
+    float streams = smoothstep(.3, .7, swirl.g * .65 + drift.g * .35);
+    float heat = mix(.66, .86, full) + .3 * streams + .16 * smoothstep(0., .6, pool) - .42 * shade;
+    float inner = mix(.5 + .34 * smoothstep(-.4, .0, pool + ragged * .8) + .16 * (swirl.a - .5) - .3 * shade, heat, liquid);
+    pour(melt, inner, open_);
+    melt.heat = mix(melt.heat, inner, open_);
   }
   float wall = 0.;
   float onFace = front * smoothstep(1., .2, uCut);
@@ -303,22 +327,21 @@ void main() {
     pour(melt, .34, branch * .3 * uRising * onFace);
   }
   vec3 tone = stone.tone;
-  tone = mix(tone, ${rgb(ROCK.warm)} * (.5 + 1. * stone.gloss), smoothstep(.02, .55, baked) * .8);
-  tone = mix(tone, ${rgb(ROCK.hot)} * .8, smoothstep(.5, 1., baked) * .5);
+  tone = mix(tone, ${rgb(ROCK.warm)} * (.5 + stone.gloss), smoothstep(.1, .7, baked) * .4);
   tone *= 1. - .6 * wall;
   vec3 across = abs(face.x) > .5 ? vec3(0., 0., 1.) : vec3(1., 0., 0.);
   vec3 n = normalize(face + across * stone.bump.x * .7 + vec3(0., stone.bump.y * .8, 0.));
   vec3 lamp = normalize(vec3(-.45, .62, .75));
   float shiny = pow(max(dot(n, normalize(lamp - d)), 0.), 22.) * stone.gloss;
-  vec3 light = vec3(1., .93, .86) * (max(dot(n, lamp), 0.) * 1.15 + .16) + shiny * 1.6;
+  vec3 light = vec3(1., .93, .86) * (max(dot(n, lamp), 0.) * 1.3 + .14) + shiny * 1.6;
   light += uSunTone * max(dot(n, uSun), 0.) * .5 + uSkyTone * (.35 + .35 * n.y);
   light += fireOn(vAt * ${UNIT_M}, n, .3) * 3.;
-  float near = exp(-length((p.xy - ${vec(UPPER.center[0], UPPER.center[1])}) / vec2(9., 8.))) * mix(.6, 1., uFill);
-  near += exp(-length((p.xy - ${vec(MAIN.center[0], MAIN.center[1])}) / vec2(12., 11.))) * 1.2;
-  light += vec3(1., .34, .1) * near * 5.5 * (.5 + .8 * max(n.y, 0.));
+  float near = mix(.55, 1., uFill) * exp(-1.25 * max(length((p - ${vec(...UPPER.center)}) / ${vec(...UPPER.soaked)}) - .5, 0.));
+  near += 1.5 * exp(-1.15 * max(length((p - ${vec(...MAIN.center)}) / ${vec(...MAIN.soaked)}) - .5, 0.));
+  light += vec3(1., .33, .09) * near * 2.4 * (.55 + .8 * max(n.y * sign(${f(MAIN.center[1])} - p.y) * -1., 0.) + .3 * stone.bump.x);
   vec3 color = seen(tone * light);
   color = mix(color, fireTone(melt.heat * 1.06), clamp(melt.glow, 0., 1.));
-  color += vec3(.2, .05, .01) * baked * baked * (1. - melt.glow);
+  color += vec3(.07, .012, .003) * baked * baked * (1. - melt.glow);
   float line = 1. - smoothstep(.6, 1.6, depth / max(fwidth(depth), 1e-4));
   float soil = smoothstep(.16, .02, depth);
   color = mix(color, color * .55, soil * (1. - line));

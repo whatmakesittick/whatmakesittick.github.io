@@ -20,7 +20,6 @@ import type { PartContext, SceneUnit } from './context';
 
 const TOP = 4;
 const RISE = { slow: 0.05, fast: 3.2 } as const;
-const LAYERS_DEEP = { software: 2, small: 3, full: 5 } as const;
 
 function pitLine(): DataTexture {
   const heights = Uint16Array.from(PIT_PROFILE.elevationsM, (elevation) =>
@@ -58,7 +57,6 @@ export function buildRock(context: PartContext): Rock {
       vertexShader: BLOCK_VERTEX,
       fragmentShader: ROCK_FRAGMENT,
       alphaToCoverage: quality !== 'software',
-      defines: { LAYERS: LAYERS_DEEP[quality] },
     },
   );
   const mesh = unpicked(new Mesh(tracker.track(new BoxGeometry()), material));
