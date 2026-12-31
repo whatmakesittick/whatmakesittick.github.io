@@ -126,3 +126,14 @@ European Union, EU-DEM layers. Global ETOPO1 terrain data by the U.S. National O
 
 `explainers/solar-eclipse/src/scene/geometry/strait.data.ts` is generated from them by
 `scripts/solar-eclipse-data/build.py`. The heights were gathered on rings round one point and reduced to 256 steps.
+
+## Summit of Kīlauea
+
+Digital elevation model of Kīlauea Volcano, Hawaiʻi, based on July 2019 airborne lidar surveys, Mosbrucker AR, Zoeller MH,
+Ramsey DW (2020), U.S. Geological Survey data release, https://doi.org/10.5066/P9F1ZU8O, and the 3D Elevation Program of
+the U.S. Geological Survey. Both are in the public domain. The colours contain modified Copernicus Sentinel data
+2025 and 2026.
+
+`summit.data.ts`, `summitSmall.ts` and `pitProfile.ts` in `explainers/volcano/src/scene/geometry/` are generated from them by
+`scripts/volcano-data/build.py`. The heights were reduced and changed to the state of February 2026 and the pictures were
+cleaned of clouds, see `scripts/volcano-data/README.md`.
