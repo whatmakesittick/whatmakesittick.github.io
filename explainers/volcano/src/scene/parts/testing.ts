@@ -1,24 +1,24 @@
 import { PerspectiveCamera } from 'three';
 import type { Object3D, Vector2, WebGLRenderer } from 'three';
-import { runNow } from '@core/scene/pacing';
 import { MaterialLibrary } from '@core/scene/materials';
 import { ResourceTracker } from '@core/scene/resources';
-import { noiseVolume } from '../geometry/noiseVolume';
-import { createAir } from './air';
-import type { EffectContext } from './context';
+import { Air } from './air';
+import type { PartContext, SceneGroup } from './context';
 
-export function createEffectContext(): EffectContext {
-  const tracker = new ResourceTracker();
+const SCREEN = { width: 800, height: 500 } as const;
+
+export function createPartContext(): PartContext {
+  const air = new Air(true);
   return {
-    tracker,
-    materials: new MaterialLibrary(),
-    air: createAir(),
-    noise: tracker.track(runNow(noiseVolume(true))),
-    software: true,
+    tracker: new ResourceTracker(),
+    materials: new MaterialLibrary<SceneGroup>(),
+    quality: 'software',
+    stillness: true,
+    air,
+    shared: { ...air.uniforms },
+    anchors: new Map(),
   };
 }
-
-const SCREEN = { width: 800, height: 500 };
 
 export function createFakeRenderer(render = () => undefined): WebGLRenderer {
   return {

@@ -1,3 +1,6 @@
+import { Color } from 'three';
+import { LIFT_SOURCE, METRES_PER_UNIT, toMetres } from '../../model';
+import { ROOM } from '../../theme';
 import { GRAVITY, METRE } from '../constants';
 
 const DIGITS = 6;
@@ -5,6 +8,18 @@ const DIGITS = 6;
 export function f(value: number): string {
   const text = String(Number(value.toPrecision(DIGITS)));
   return /[.e]/.test(text) ? text : `${text}.`;
+}
+
+export function vec(...values: readonly number[]): string {
+  return `vec${values.length}(${values.map(f).join(', ')})`;
+}
+
+export function rgb(tone: string): string {
+  return vec(...new Color(tone).toArray());
+}
+
+export function shown(tone: string): string {
+  return vec(...new Color(tone).convertLinearToSRGB().toArray());
 }
 
 export const SCALE_GLSL = /* glsl */ `
@@ -44,34 +59,85 @@ vec3 seen(vec3 light) {
 `;
 
 export const AIR_GLSL = /* glsl */ `
+uniform highp sampler3D uNoise;
 uniform float uTime;
 uniform float uNight;
 uniform vec3 uSun;
 uniform vec3 uSunTone;
+uniform vec3 uHighSunTone;
+uniform float uShadowM;
 uniform vec3 uSkyTone;
 uniform vec3 uEarthTone;
-uniform vec3 uHazeTone;
 uniform float uHazeM;
 uniform vec2 uWind;
+uniform vec2 uWay;
 uniform vec4 uFires[2];
+uniform float uCut;
+uniform float uPlain;
+uniform float uRoom;
+`;
+
+export const SKY_GLSL = /* glsl */ `
+uniform vec3 uTop;
+uniform vec3 uLow;
+uniform vec3 uBand;
+uniform vec3 uMiddle;
+uniform float uGlow;
+vec3 roomAt(vec3 d) {
+  float wall = exp(-pow(d.y * 1.9 + .22, 2.) * 3.);
+  return mix(${shown(ROOM.dark)}, ${shown(ROOM.glow)}, wall);
+}
+vec3 openSky(vec3 d) {
+  float up = max(d.y, 0.);
+  vec2 way = d.xz / max(length(d.xz), 1e-4);
+  float side = .5 + .5 * dot(way, uSun.xz / max(length(uSun.xz), 1e-4));
+  vec3 tone = mix(uLow, uTop, 1. - exp(-up * 3.4));
+  float near = side * side;
+  tone = mix(tone, uMiddle, uGlow * exp(-pow((up - .12) * 6., 2.)) * (.15 + .75 * near));
+  return mix(tone, uBand, uGlow * exp(-up * 13.) * (.06 + .94 * near * near));
+}
+vec3 skyAt(vec3 d) {
+  vec3 sky = openSky(d);
+  return mix(sky, mix(roomAt(d), sky, .1), uRoom);
+}
+vec3 hazed(vec3 tone, vec3 d, float farM) { return mix(skyAt(d), tone, exp(-farM / uHazeM)); }
+`;
+
+const [SOURCE_X, SOURCE_Y, SOURCE_Z] = LIFT_SOURCE;
+
+export const LAND_GLSL = /* glsl */ `
+uniform sampler2D uRelief;
+uniform vec4 uBox;
+uniform float uLift;
+vec2 onMap(vec2 p) { return (p - uBox.xy) * uBox.zw; }
+vec2 inBox(vec2 p) { return clamp(p, uBox.xy, uBox.xy + 1. / uBox.zw); }
+float liftAt(vec2 p) {
+  vec2 away = (p - ${vec(SOURCE_X, SOURCE_Z)}) / ${f(-SOURCE_Y)};
+  float spread = 1. + dot(away, away);
+  return uLift / (spread * sqrt(spread));
+}
+float landAt(vec2 p) { return texture(uRelief, onMap(p)).r + liftAt(p); }
 `;
 
 export const FIRELIGHT_GLSL = /* glsl */ `
 const vec3 FIRE_NEAR = vec3(1., .33, .07);
 const vec3 FIRE_FAR = vec3(1., .16, .025);
-vec3 fireOn(vec3 at, vec3 n, float wrap) {
+vec3 fireReach(vec3 at, vec3 n, float wrap, float reach) {
   vec3 light = vec3(0.);
   for (int fire = 0; fire < 2; fire++) {
     vec3 to = uFires[fire].xyz - at;
     float far = max(length(to), 1.);
     float facing = max((dot(n, to / far) + wrap) / (1. + wrap), 0.);
-    float fall = uFires[fire].w / (1. + far * far / 60000.);
+    float fall = uFires[fire].w / (1. + far * far / reach);
     light += mix(FIRE_FAR, FIRE_NEAR, clamp(fall, 0., 1.)) * fall * facing;
   }
   return light;
 }
+vec3 fireOn(vec3 at, vec3 n, float wrap) { return fireReach(at, n, wrap, 60000.); }
 `;
 
-export const HAZE_GLSL = /* glsl */ `
-vec3 hazed(vec3 light, float farM) { return mix(uHazeTone, light, exp(-farM / uHazeM)); }
-`;
+export const UNIT_M = f(METRES_PER_UNIT);
+
+export function metres(units: number): string {
+  return f(toMetres(units));
+}
