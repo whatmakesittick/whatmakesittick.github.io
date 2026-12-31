@@ -29,6 +29,7 @@ import {
   liveMinutes,
   sliderDay,
   southFountainM,
+  toldSpeed,
 } from '../state';
 import type { Change, VolcanoStore, VolcanoStoreState } from '../state';
 import { dateTimeText } from '../timeline';
@@ -129,14 +130,14 @@ function mountHeight(root: Document, store: VolcanoStore): Disposer {
     mountRangeWidget(chapter, rehearsed, {
       control: 'launch',
       range: LAUNCH_RANGE,
-      select: (state) => [launchNow(state), southFountainM(state)] as const,
+      select: (state) => [launchNow(state), toldSpeed(state), southFountainM(state)] as const,
       value: ([speed]) => launchSlider(speed),
-      format: ([speed, height]) => launchText(speed, height),
+      format: ([, speed, height]) => launchText(speed, height),
       set: (state, speed) => state.setLaunch(speed),
       readouts: {
-        launchHeight: ([, height]) => heightText(height),
-        launchTowers: ([, height]) => towersText(height),
-        launchAir: ([speed, height]) => airText(speed, height),
+        launchHeight: ([, , height]) => heightText(height),
+        launchTowers: ([, , height]) => towersText(height),
+        launchAir: ([, speed, height]) => airText(speed, height),
       },
     }),
     letThumbGlide(chapter, 'launch'),

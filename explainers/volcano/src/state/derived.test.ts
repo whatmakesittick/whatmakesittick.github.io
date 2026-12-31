@@ -6,13 +6,17 @@ import {
   LAUNCH_RANGE,
   MOMENTS,
   PAUSE_START,
+  RECORDS,
   forecastOn,
+  heightOf,
   minutesAt,
   minutesOfDay,
   pauseDay,
   speedOf,
+  unitOf,
 } from '../model';
 import {
+  createAssemblyState,
   dayNow,
   launchNow,
   launchSlider,
@@ -22,6 +26,7 @@ import {
   sliderDay,
   southFountainM,
   tallestShownM,
+  toldSpeed,
 } from './derived';
 import { createVolcanoStore } from './store';
 
@@ -73,6 +78,22 @@ describe('the fountain on the page', () => {
     expect(launchNow(launched)).toBe(60);
     expect(southFountainM(launched)).toBeCloseTo((60 * 60) / (2 * 9.81), 0);
     expect(launchSlider(0)).toBe(LAUNCH_RANGE.min);
+  });
+
+  it('has one height for each speed that the page writes, and the scene still glides', () => {
+    const live = at(unitOf('southTop'));
+    const heights = [43.5, 44, 44.2, 44.49].map((launchMs) => {
+      const state = { ...live, launchMs };
+      expect(toldSpeed(state)).toBe(44);
+      expect(createAssemblyState(state).vents.south.fountainM).toBeCloseTo(heightOf(launchMs));
+      return southFountainM(state);
+    });
+    expect(new Set(heights).size).toBe(1);
+    const record = { ...live, launchMs: speedOf(RECORDS.episode43) };
+    expect([toldSpeed(record), southFountainM(record)]).toEqual([
+      record.launchMs,
+      expect.closeTo(RECORDS.episode43),
+    ]);
   });
 
   it('is read at the taller of the two vents', () => {

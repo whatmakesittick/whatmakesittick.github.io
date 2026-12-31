@@ -1,5 +1,6 @@
 import { clamp, lerp } from '@core/math';
-import type { AssemblyState, VolcanoInputs } from '../ids';
+import { RECORD_IDS } from '../ids';
+import type { AssemblyState, RecordId, VolcanoInputs } from '../ids';
 import {
   DAY_RANGE,
   FORECAST_RANGE,
@@ -7,6 +8,7 @@ import {
   MINUTES_PER_DAY,
   PAUSE_DAYS,
   PAUSE_START,
+  RECORDS,
   assemblyStateOf,
   forecastOn,
   minutesAt,
@@ -53,8 +55,17 @@ export function liveForecast(state: Pick<MomentSource, 'phase'>): Forecast | nul
   return forecastOn(pauseDay(liveMinutes(state)));
 }
 
+export function recordOf(launchMs: number): RecordId | null {
+  return RECORD_IDS.find((id) => speedOf(RECORDS[id]) === launchMs) ?? null;
+}
+
+function toldLaunch({ launchMs }: Pick<VolcanoInputs, 'launchMs'>): number | null {
+  if (launchMs === null || recordOf(launchMs) !== null) return launchMs;
+  return Math.round(launchMs);
+}
+
 export function southFountainM(state: MomentSource): number {
-  return shownFountainM(state, 'south', liveMinutes(state));
+  return shownFountainM({ launchMs: toldLaunch(state) }, 'south', liveMinutes(state));
 }
 
 export function tallestShownM(state: MomentSource): number {
@@ -69,6 +80,10 @@ export function isFountain(heightM: number): boolean {
 
 export function launchNow(state: MomentSource): number {
   return state.launchMs ?? speedOf(southFountainM(state));
+}
+
+export function toldSpeed(state: MomentSource): number {
+  return toldLaunch(state) ?? launchNow(state);
 }
 
 export function launchSlider(speedMs: number): number {
