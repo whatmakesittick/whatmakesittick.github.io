@@ -23,7 +23,6 @@
     "speedValue": "{{factor}}×",
     "speedDescribe": "{{factor}} vezes a velocidade normal",
     "trial": "Velocidade escolhida por você",
-    "imagined": "Um experimento mental",
     "phase": {
       "refill": "Dias calmos",
       "overflow": "Transbordamentos",
@@ -242,10 +241,8 @@
     "southFountain": "fonte sul",
     "northFountain": "fonte norte",
     "plume": "pluma vulcânica",
-    "fallout": "tefra caindo",
     "crater": "cratera Halemaʻumaʻu",
     "lavaFill": "lava acumulada desde 2020",
-    "cone": "cone formado pelas fontes",
     "uekahuna": "Uēkahuna",
     "groundLift": "movimento do solo, 1.000 vezes maior",
     "firstBubbles": "primeiras bolhas de vapor de água",

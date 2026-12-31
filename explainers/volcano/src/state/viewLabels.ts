@@ -23,23 +23,23 @@ export const VIEW_LABELS: Readonly<Record<CameraView, LabelSet>> = {
     small: ['southFountain', 'fragmentation'],
   },
   fountain: {
-    wide: ['southFountain', 'northFountain', 'eiffel', 'cone', 'plume'],
+    wide: ['southFountain', 'northFountain', 'eiffel', 'plume'],
     small: ['southFountain', 'northFountain', 'eiffel'],
   },
   vents: {
-    wide: ['southVent', 'northVent', 'cone'],
+    wide: ['southVent', 'northVent'],
     small: ['southVent', 'northVent'],
   },
   crater: {
-    wide: ['crater', 'southFountain', 'northFountain', 'cone', 'plume'],
+    wide: ['crater', 'southFountain', 'northFountain', 'plume'],
     small: ['crater', 'southFountain'],
   },
   downwindSw: {
-    wide: ['landing', 'nearZone', 'plume', 'fallout', 'uekahuna', 'pahala'],
+    wide: ['landing', 'nearZone', 'plume', 'uekahuna', 'pahala'],
     small: ['landing', 'nearZone', 'pahala'],
   },
   downwindNe: {
-    wide: ['landing', 'nearZone', 'plume', 'fallout', 'uekahuna', 'hilo'],
+    wide: ['landing', 'nearZone', 'plume', 'uekahuna', 'hilo'],
     small: ['landing', 'uekahuna', 'hilo'],
   },
   helens: { wide: ['helens', 'southFountain'], small: ['helens', 'southFountain'] },

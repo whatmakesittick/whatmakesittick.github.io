@@ -23,7 +23,6 @@
     "speedValue": "{{factor}}倍速",
     "speedDescribe": "正常速度的{{factor}}倍",
     "trial": "你自己选的喷射速度",
-    "imagined": "假想的画面",
     "phase": {
       "refill": "平静期",
       "overflow": "熔岩溢出",
@@ -242,10 +241,8 @@
     "southFountain": "南喷泉",
     "northFountain": "北喷泉",
     "plume": "喷发柱",
-    "fallout": "落下的火山碎屑",
     "crater": "哈雷茂茂火山口",
     "lavaFill": "2020年以来的熔岩",
-    "cone": "喷泉堆成的火山锥",
     "uekahuna": "乌埃卡胡纳",
     "groundLift": "地面升降，放大到1,000倍",
     "firstBubbles": "最早的水蒸气气泡",

@@ -23,7 +23,6 @@
     "speedValue": "×{{factor}}",
     "speedDescribe": "{{factor}} fois la vitesse normale",
     "trial": "La vitesse que vous avez choisie",
-    "imagined": "Une expérience de pensée",
     "phase": {
       "refill": "Jours calmes",
       "overflow": "Débordements",
@@ -242,10 +241,8 @@
     "southFountain": "fontaine sud",
     "northFountain": "fontaine nord",
     "plume": "panache",
-    "fallout": "téphras qui retombent",
     "crater": "cratère Halemaʻumaʻu",
     "lavaFill": "lave accumulée depuis 2020",
-    "cone": "cône bâti par les fontaines",
     "uekahuna": "Uēkahuna",
     "groundLift": "mouvement du sol, agrandi 1 000 fois",
     "firstBubbles": "premières bulles de vapeur d’eau",

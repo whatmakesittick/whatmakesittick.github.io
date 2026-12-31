@@ -142,7 +142,6 @@ export function* composeVolcano(
   const ruler = buildRuler(context);
   yield;
   named(context, 'crater', summit, [CRATER.x + 5, CRATER.floorY, CRATER.z - 3]);
-  named(context, 'cone', summit, [-2, 0.8, -1.5]);
   named(context, 'uekahuna', summit, UEKAHUNA);
   named(context, 'upperReservoir', underground, [UPPER.center[0], UPPER.center[1], 0]);
   named(context, 'mainReservoir', underground, [MAIN.center[0], MAIN.center[1], 0]);

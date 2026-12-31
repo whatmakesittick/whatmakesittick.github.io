@@ -68,7 +68,6 @@ export const CLOUD = {
   shade: '#8d8790',
   dust: '#9a7a5c',
   ash: '#5f5a58',
-  fallout: '#2c2726',
 } as const;
 
 export const PIECE = {

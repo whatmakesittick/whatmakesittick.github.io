@@ -135,7 +135,6 @@ export function buildFallout(context: PartContext, riders: Riders): Marks {
   arc.renderOrder = LAYERS.marks;
   root.add(arc);
   const near = riders.stand(named(context, 'nearZone', root));
-  const fall = riders.stand(named(context, 'fallout', root), 3);
   const lands = riders.stand(new Group());
   root.add(lands);
   named(context, 'landing', lands, [0, 0.3, 0]);
@@ -178,7 +177,6 @@ export function buildFallout(context: PartContext, riders: Riders): Marks {
       moveTo(falls, at);
       moveTo(edge, at);
       moveTo(near, downwindPoint(wind, toMetres(NEAR_ZONE_RADIUS)));
-      moveTo(fall, downwindPoint(wind, toMetres(NEAR_ZONE_RADIUS) / 2));
       edge.rotation.y = -Math.atan2(at[2], at[0]);
       piece.show(kind);
       drawArc(new Vector3(at[0], PIECE_AT, at[2]));

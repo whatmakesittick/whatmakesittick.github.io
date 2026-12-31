@@ -23,7 +23,6 @@
     "speedValue": "{{factor}}倍",
     "speedDescribe": "標準の{{factor}}倍の速さ",
     "trial": "自分で選んだ速さの噴泉",
-    "imagined": "思考実験",
     "phase": {
       "refill": "静かな日々",
       "overflow": "あふれ出す溶岩",
@@ -242,10 +241,8 @@
     "southFountain": "南の噴泉",
     "northFountain": "北の噴泉",
     "plume": "噴煙",
-    "fallout": "降ってくるテフラ",
     "crater": "ハレマウマウ火口",
     "lavaFill": "2020年以降にたまった溶岩",
-    "cone": "噴泉が作った火砕丘",
     "uekahuna": "ウエカフナ",
     "groundLift": "地面の動き、1,000倍に拡大",
     "firstBubbles": "最初にできる水蒸気の泡",

@@ -23,7 +23,6 @@
     "speedValue": "{{factor}}×",
     "speedDescribe": "{{factor}}-faches Tempo",
     "trial": "Ihre eigene Startgeschwindigkeit",
-    "imagined": "Ein Gedankenexperiment",
     "phase": {
       "refill": "Ruhige Tage",
       "overflow": "Lava läuft über",
@@ -242,10 +241,8 @@
     "southFountain": "südliche Fontäne",
     "northFountain": "nördliche Fontäne",
     "plume": "Eruptionswolke",
-    "fallout": "herabfallende Tephra",
     "crater": "Halemaʻumaʻu-Krater",
     "lavaFill": "Lava seit 2020",
-    "cone": "von den Fontänen aufgetürmter Kegel",
     "uekahuna": "Uēkahuna",
     "groundLift": "Bodenbewegung, 1.000-fach vergrößert",
     "firstBubbles": "erste Blasen aus Wasserdampf",

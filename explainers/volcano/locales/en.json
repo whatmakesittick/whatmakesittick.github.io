@@ -13,7 +13,8 @@
   },
   "gauge": {
     "tilt": "Tilt of the ground",
-    "chart": "Curve of the tilt of the ground. It climbs through the quiet days, falls during the fountain and turns upward again when the fountain stops. The point marks the time shown."
+    "chart": "Curve of the tilt of the ground. It climbs through the quiet days, falls during the fountain and turns upward again when the fountain stops. The point marks the time shown.",
+    "short": "Tilt"
   },
   "timeline": {
     "label": "Time of the eruption",
@@ -23,7 +24,6 @@
     "speedValue": "{{factor}}×",
     "speedDescribe": "{{factor}} times the normal playback speed",
     "trial": "Your own launch speed",
-    "imagined": "A thought experiment",
     "phase": {
       "refill": "Quiet days",
       "overflow": "Overflows",
@@ -40,8 +40,13 @@
       "refill": "new magma arrives from below, and the ground slowly rises",
       "overflow": "lava wells up in the vents, spills over and sinks back",
       "fountain": "two lava fountains shoot up from the crater, and the ground sinks",
-      "stop": "the fountains go out, and the ground begins to rise again"
-    }
+      "stop": "the fountains stop, and the ground begins to rise again"
+    },
+    "record": {
+      "episode43": "10 March 2026",
+      "iki1959": "Kīlauea Iki, 1959"
+    },
+    "otherWind": "With the wind of 10 March"
   },
   "controls": {
     "label": "Model controls",
@@ -102,7 +107,9 @@
   "readouts": {
     "clock": "Time in Hawaiʻi",
     "height": "Height of the fountain",
-    "output": "Lava per second"
+    "output": "Lava per second",
+    "shown": "Shown here",
+    "column": "Height of the column"
   },
   "units": {
     "dateTime": "{{date}}, {{time}}",
@@ -172,7 +179,8 @@
         "helens": "about 1 km³",
         "pinatubo": "more than 5 km³"
       }
-    }
+    },
+    "kilometres": "{{value}} km"
   },
   "chapters": {
     "reservoir": {
@@ -218,7 +226,7 @@
       "tilt": "Tilt regained",
       "window": "Our forecast",
       "real": "The real start",
-      "chart": "Chart of the tilt of the ground from the end of January to the middle of February, with a dashed line that carries the recent rise on to the level of last time",
+      "chart": "Chart of the tilt of the ground from the end of January to 20 February, with a dashed line that carries the recent rise on to the level of last time",
       "legendMeasured": "measured",
       "legendLine": "our line",
       "legendWindow": "our forecast",
@@ -233,8 +241,8 @@
     }
   },
   "parts": {
-    "upperReservoir": "upper magma reservoir",
-    "mainReservoir": "main magma reservoir",
+    "upperReservoir": "upper reservoir",
+    "mainReservoir": "main reservoir",
     "conduit": "conduit",
     "mantle": "new magma from the mantle",
     "southVent": "south vent",
@@ -242,10 +250,8 @@
     "southFountain": "south fountain",
     "northFountain": "north fountain",
     "plume": "plume",
-    "fallout": "falling tephra",
     "crater": "Halemaʻumaʻu crater",
     "lavaFill": "lava since 2020",
-    "cone": "cone built by the fountains",
     "uekahuna": "Uēkahuna",
     "groundLift": "ground movement, 1,000 times larger",
     "firstBubbles": "first bubbles of water vapour",
@@ -266,13 +272,13 @@
       "p2": "The two glowing patches deep in the rock are the <strong>magma reservoirs</strong>. You might expect two caves full of liquid, but this is hot rock that has soaked up magma the way a sponge soaks up water, and only a small core in the middle is all liquid. The upper reservoir lies about 1 to 2 km below the crater, and the main one about 3 to 5 km down. A narrow pipe, the <strong>conduit</strong>, leads from the upper one to the fountains. The magma itself forms much deeper, many tens of kilometres down in the Earth’s mantle, the thick layer of hot rock under the crust. That is far below the bottom of this picture.",
       "p3": "In the two years after December 2024 Kīlauea did this more than 50 times. Most of the fountains were over in less than half a day, and then the volcano was usually quiet for days or weeks. But it was quiet only at the surface. Down here new magma keeps arriving, first in the main reservoir and then in the upper one, so the upper one swells, and the ground above it rises as if the volcano were breathing in. Drag the slider through the 22 quiet days before this fountain and watch the ground.",
       "p4": "Would you have noticed it if you had stood there? The rim of the crater rose by only about 3 to 5 cm, the width of two or three fingers, and you see it here only because we drew the movement 1,000 times larger. To catch something so small on a whole volcano, scientists use a <strong>tiltmeter</strong>, an instrument that feels when the ground leans even a tiny bit. It measures in <strong>microradians</strong>, or µrad for short. If you lift one end of a beam 1 km long by 1 mm, it leans by one microradian. While the upper reservoir filled, the ground next to it slowly tilted outwards, by about 31 of them.",
-      "p5": "The curve beside the model follows this <strong>tilt</strong> the whole time. It climbs for weeks, and once the lava flies it falls within hours. So the ground shows when magma is gathering down there. But what throws it hundreds of metres into the air? To find out, you have to look into the conduit."
+      "p5": "The small curve in the picture follows this <strong>tilt</strong> the whole time. It climbs for weeks, and once the lava flies it falls within hours. So the ground shows when magma is gathering down there. But what throws it hundreds of metres into the air? To find out, you have to look into the conduit."
     },
     "gas": {
       "title": "How gas shoots lava into the air",
       "p1": "Most of the work is done by gas, and the magma brings it along. About 0.4% of its weight is water. That may sound strange for melted rock at more than 1,000 °C, but deep down the pressure is so high that the water cannot turn into vapour. It stays dissolved in the magma, like the gas in a closed bottle of cola. You cannot see that gas either, until somebody opens the bottle. Then the pressure drops, and suddenly there are bubbles everywhere.",
       "p2": "The same thing happens to magma on its way up. You are looking into the conduit, the pipe that leads from the upper reservoir to the <strong>vent</strong>, the opening in the ground. The round picture next to it shows what the magma looks like at this depth. Drag the slider all the way back to the reservoir first, and then rise slowly with the magma. The higher it gets, the less magma lies on top of it, so the pressure keeps dropping.",
-      "p3": "Did you notice how late the bubbles come? For more than a kilometre you see no change at all. Another gas, carbon dioxide, has mostly left the magma much deeper down, but the water stays dissolved until the last few hundred metres. In our model its first bubbles appear about 350 m below the vent, and from there everything speeds up. The bubbles make the magma lighter, so it rises faster, the pressure drops faster too, and the bubbles grow even more. Only about 50 m further up the magma has turned into a froth, and three quarters of it is gas.",
+      "p3": "Did you notice how late the bubbles come? For more than a kilometre the magma looks exactly the same. Another gas, carbon dioxide, has mostly left the magma much deeper down, but the water stays dissolved until the last few hundred metres. In our model its first bubbles appear about 350 m below the vent, and from there everything speeds up. The bubbles make the magma lighter, so it rises faster, the pressure drops faster too, and the bubbles grow even more. Only about 50 m further up the magma has turned into a froth, and three quarters of it is gas.",
       "p4": "That is more than the froth can take. The thin walls between the bubbles break, and it tears apart into glowing drops that fly along in the hot gas. This is called <strong>fragmentation</strong>. You might think that it happens up in the air, but it happens inside the conduit, in our model almost 300 m below the vent. So what shoots out of the ground is already a spray, a little like the spray from a can.",
       "p5": "The first lava that comes out does not fly at all, though. It has stood in the conduit since the previous fountain and has lost most of its gas, so it sits on the fresh magma like a cork in a bottle. Before the magma pushes it out for good, this old lava wells up in the vent, spills over and sinks back, about a dozen times in the 24 hours before this fountain. Press “A small overflow” to watch one, and “The froth in the conduit” to come back here. Why the lava goes up and down like this, and what exactly sets off the fountain in the end, is still being studied."
     },
@@ -287,26 +293,26 @@
       "title": "What falls from the sky around Kīlauea",
       "p1": "Most of the lava does not get far. More than 95% of it comes down close to the vents, and much of that is still so hot that it flows on across the crater floor. Some of it has piled up into a cone beside the vents. But a small part is so light that the hot gas carries it up into the cloud, which volcanologists call the <strong>plume</strong>. At 15:00 the plume is 10,600 m high, more than 25 times as high as the fountains, and everything solid in it has to come down again.",
       "p2": "All the pieces that a volcano throws into the air are called <strong>tephra</strong>, from big lumps to the finest ash. How far a piece travels depends on how long it stays in the air. A heavy one falls quickly, so the wind has hardly any time to move it, but a light one sinks slowly and can go a long way. On this day the <strong>trade wind</strong> is blowing, the steady wind from the north-east that you usually get here. Drag the slider from the heavy lumps to the threads of glass and see where each piece lands.",
-      "p3": "You have just gone through five kinds of tephra. <strong>Spatter</strong> comes down next to the vent while it is still soft, so the lumps stick together. <strong>Cinder</strong> is full of bubbles, and <strong>pumice</strong> has so many of them that it floats on water. The lightest rock of all is <strong>reticulite</strong>, which is up to 98% bubbles. You would expect it to float best of all, but it sinks, because its bubbles are open and fill with water.",
-      "p4": "At the end of the slider comes <strong>Pele’s hair</strong>, which carries the name of the deity whose home this crater is. When a flying blob of lava is torn apart, thin threads stretch between the pieces and cool into glass. They are less than 1 mm thick, often longer than 1 m, and the wind can carry them 15 km and further. Some of the threads from this fountain came down in Pāhala, about 30 km away. They shine like golden hair, but it is better not to touch them, because tiny splinters of the glass can get into your skin and your eyes.",
+      "p3": "There are five kinds of tephra on the slider. <strong>Spatter</strong> comes down next to the vent while it is still soft, so the lumps stick together. <strong>Cinder</strong> is full of bubbles, and <strong>pumice</strong> has so many of them that it floats on water. The lightest rock of all is <strong>reticulite</strong>, which is up to 98% bubbles. You would expect it to float best of all, but it sinks, because its bubbles are open and fill with water.",
+      "p4": "At the end of the slider comes <strong>Pele’s hair</strong>, which carries the name of the deity whose home this crater is. When molten lava is torn apart in the air, it is pulled out into thin threads that cool into glass. They are often less than 1 mm thick but can be more than 1 m long, and the wind can carry them 15 km and further. Some of the threads from this fountain came down in Pāhala, about 30 km away. They shine like golden hair, but it is better not to touch them, because tiny splinters of the glass can get into your skin and your eyes.",
       "p5": "On 10 March 2026 the wind was different. It blew lightly from the south-west and carried the tephra the other way, towards the places where visitors stand and people live. At Uēkahuna, the highest point of the volcano, 10 to 18 cm of it piled up, and part of a highway had to be closed. Press the two winds to compare where the same piece comes down.",
       "p6": "Not everything in the plume is a solid piece. It also carries sulfur dioxide, a gas, and while the fountains are running the volcano gives off at least ten times as much of it as on a quiet day. In the air it turns into a haze called <strong>vog</strong>, short for volcanic smog, which can make it harder to breathe downwind. For the people who live here it is a great help to know when the next fountain is coming."
     },
     "forecast": {
       "title": "How to forecast the next fountain",
       "p1": "It is late in the evening of 15 February, and the fountains have been going for more than eight hours. Since the start the ground above the upper reservoir has been sinking, because the magma that held it up is flying through the air as lava. By the time the fountains stop, the tilt will have dropped by about 34 microradians, a little more than it had gained in the 22 days before. So what took three weeks to build up is gone in less than ten hours.",
-      "p2": "The end comes very suddenly. At 23:33 the south fountain is still 180 m high, and four minutes later it is gone. A minute after that the north one goes out too, and only small flames of burning gas are left in the vents. And in those same minutes the ground, which has been sinking for almost ten hours, starts to rise again. Nobody knows for sure what ends a fountain. If you missed the moment, press “Watch the fountain stop”.",
+      "p2": "The end comes very suddenly. At 23:33 the south fountain is still 180 m high, and four minutes later it is gone. A minute after that the north one stops too, and only small flames of burning gas are left in the vents. And in those same minutes the ground, which has been sinking for almost ten hours, starts to rise again. Nobody knows for sure what ends a fountain. If you missed the moment, press “Watch the fountain stop”.",
       "p3": "So when does the next one come? The scientists of the Hawaiian Volcano Observatory look at the tilt, because the next fountain often starts when the ground is back at about the level of last time. They draw a line through the latest measurements, extend it until it reaches that level and read off the days when this should happen. You can do the same here. The slider takes you back into the 22 quiet days before this fountain, and for each day the chart draws the line.",
-      "p4": "Did you see how the forecast moves? On day 5 it says 5 to 7 February, but the real fountain came more than a week later. The ground rises fastest in the first days and then slows down, so an early line is much too steep. Day by day the forecast moves to later dates, and from day 17 on it includes the right one, 15 February. The observatory had it right as well: on 12 February it expected the fountain between the 13th and the 17th.",
-      "p5": "Still, the level is only a guide and not a switch. Some fountains started a little below it and some a little above, and in the autumn of 2026 the ground moved so irregularly that for weeks the tilt gave no forecast at all. After this fountain it took about 22 days again, and then came the one that reached 538 m. That sounds enormous, but it is tiny compared with what some other volcanoes do."
+      "p4": "Did you see how the forecast moves? On day 5 it says 5 to 7 February, but the real fountain came more than a week later. The ground rises fastest in the first days and then slows down, so an early line is much too steep. Little by little the forecast moves to later dates, and from day 17 on it includes the right one, 15 February. The observatory had it right as well: on 12 February it expected the fountain between the 13th and the 17th.",
+      "p5": "Still, the level is only a guide and not a switch. Some fountains started a little below it and some a little above, and in September and October 2026 the ground moved so irregularly that for weeks the tilt gave no forecast at all. After this fountain it took about 22 days again, and then came the one that reached 538 m. That sounds enormous, but it is tiny compared with what some other volcanoes do."
     },
     "others": {
       "title": "Why some volcanoes explode",
-      "p1": "This never happened here. We only put two eruptions side by side, so that you can compare their size. The grey column is the ash cloud of Mount St. Helens, a volcano in the north-west of the United States, as high as it was on 18 May 1980: more than 24 km. It rose that high in less than 15 minutes. Now look at its foot. The small bright spots are the two fountains of Kīlauea, the ones that were higher than the Eiffel Tower. Why does one volcano make a fountain, while another one explodes?",
+      "p1": "This never happened here. We only put two eruptions side by side, so that you can compare their size. The grey column is the ash cloud of Mount St. Helens, a volcano in the north-west of the United States, as high as it was on 18 May 1980: more than 24 km. It rose that high in less than 15 minutes. Now look at its foot. That small glow is the two fountains of Kīlauea, the ones that were higher than the Eiffel Tower. Why does one volcano make a fountain, while another one explodes?",
       "p2": "Both are driven by the same thing, water that turns into bubbles in the rising magma. But the magma of Mount St. Helens held about ten times as much water, about 4% of its weight. It was also much stickier, because it contained more <strong>silica</strong>, the substance that glass is mostly made of: about 64%, compared with about 52% at Kīlauea. In runny magma the bubbles can grow and let their gas out, so the froth only breaks up into soft drops. In sticky magma they are held fast, so the pressure inside them stays high until they burst and blow the magma apart into fine ash.",
       "p3": "Does sticky magma always explode, then? No, and in June 1991 Pinatubo in the Philippines showed why. At first its magma came out slowly and piled up into a harmless dome, because it had lost its gas on the way, like cola that has gone flat. Then the same magma came up with its gas still inside. On 15 June the volcano exploded, the ash rose 35 km high, and more than 5 km³ of material came out, over 400 times as much as Kīlauea threw out on 15 February. Press “Pinatubo, 1991” to see that column.",
       "p4": "But do not think that Kīlauea is harmless. In 1790 it exploded as well, and hot clouds of gas and ash killed several hundred people. In 1924 it had explosions for 17 days, which threw blocks weighing many tonnes up to a kilometre away. For a long time people thought that groundwater had got in and turned into steam, but today scientists are not so sure, and the question is still open.",
-      "p5": "Now press “Kīlauea, 2026” and then the play button, and let the night go by until three in the morning. By then the lava on the crater floor has a dark crust, small gas flames stand in the vents, and it looks as if everything is over. But watch the curve beside the model, because it is climbing again. Deep under the crater new magma is arriving, and above it the ground is already rising towards the next fountain."
+      "p5": "Now press “Kīlauea, 2026” and drag the time bar under the model to its end, to three in the morning. By then the lava on the crater floor has a dark crust, small gas flames stand in the vents, and it looks as if everything is over. But the ground has already begun to rise again. Deep under the crater new magma is arriving, and with it the next fountain is on its way."
     }
   }
 }
