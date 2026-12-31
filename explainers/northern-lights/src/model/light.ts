@@ -20,11 +20,11 @@ function redShare({ oxygen, oxygenPairs, nitrogen, all, kelvin }: Air): number {
     2e-11 * Math.exp(111 / kelvin) * nitrogen +
     2.9e-11 * Math.exp(67 / kelvin) * oxygenPairs +
     8e-12 * oxygen;
-  return ((1.7 * oxygen) / all + 0.1) * (0.0091 / (0.0091 + lost));
+  return ((5.4 * oxygen) / all + 0.32) * (0.0091 / (0.0091 + lost));
 }
 
 function violetShare({ nitrogen, all }: Air): number {
-  return (0.55 * nitrogen) / all;
+  return (0.15 * nitrogen) / all;
 }
 
 const HEM_PER_CM3 = 2.2e13;
@@ -58,6 +58,23 @@ export const FILTER_WEIGHTS: Readonly<Record<FilterId, ChannelValues>> = {
   violet: [0, 0, 1, 0],
 };
 
+const FULL_GREEN = { keV: 5, km: 114 } as const;
+const FILTER_POWER = 0.7;
+const SAMPLE_KM = 5;
+
+function brightest(channel: number, keV: number): number {
+  let most = 0;
+  for (let km = TABLE.lowestKm; km <= TABLE.highestKm; km += SAMPLE_KM) {
+    most = Math.max(most, emissionAt(keV, km)[channel]);
+  }
+  return most / emissionAt(FULL_GREEN.keV, FULL_GREEN.km)[0];
+}
+
+export function filterGain(filter: FilterId, keV: number): number {
+  if (filter === 'all' || filter === 'green') return 1;
+  return brightest(CHANNELS.indexOf(filter), keV) ** -FILTER_POWER;
+}
+
 export const TABLE = {
   rows: 160,
   columns: 48,
@@ -86,8 +103,6 @@ export function columnOfKeV(keV: number): number {
   const share = Math.log(keV / TABLE.leastKeV) / Math.log(TABLE.mostKeV / TABLE.leastKeV);
   return (TABLE.columns - 1) * share;
 }
-
-const FULL_GREEN = { keV: 5, km: 114 } as const;
 
 export function emissionTable(): Float32Array {
   const { rows, columns } = TABLE;

@@ -14,7 +14,7 @@ describe('the state of the scene', () => {
     expect([sight, view]).toEqual(['ground', 'sky']);
     expect(place.site.latitude).toBeCloseTo(CHURCHILL.latitude, 1);
     expect(burst.kilorayleigh).toBeGreaterThan(200);
-    expect(light).toEqual({ energyKeV: null, filter: 'all' });
+    expect(light).toEqual({ energyKeV: null, filter: 'all', gain: 1 });
   });
 
   it('shows the same moment in all three worlds', () => {

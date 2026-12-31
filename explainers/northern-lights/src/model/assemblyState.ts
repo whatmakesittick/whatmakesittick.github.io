@@ -3,6 +3,7 @@ import { arcsAt, burstAt } from './burst';
 import { secondsAt } from './clock';
 import { ENERGY_STEPS } from './electrons';
 import { captureAt } from './eye';
+import { filterGain } from './light';
 import { ringAt, sunAt } from './ring';
 import { NIGHT_STAND_KM, SIDEREAL_DEG, SIDEREAL_DEG_PER_S, WIND_RANGE } from './scale';
 import { tailAt } from './tail';
@@ -35,6 +36,7 @@ export function assemblyStateOf(inputs: Inputs, unit: number, playing: boolean):
   const seconds = secondsAt(unit);
   const burst = burstAt(unit, south);
   const ring = ringAt(inputs);
+  const energyKeV = inputs.energyStep === null ? null : ENERGY_STEPS[inputs.energyStep];
   const standKm = inputs.standKm ?? NIGHT_STAND_KM;
   return {
     unit,
@@ -46,8 +48,9 @@ export function assemblyStateOf(inputs: Inputs, unit: number, playing: boolean):
     burst,
     arcs: arcsAt(burst),
     light: {
-      energyKeV: inputs.energyStep === null ? null : ENERGY_STEPS[inputs.energyStep],
+      energyKeV,
       filter: inputs.filter,
+      gain: filterGain(inputs.filter, energyKeV ?? burst.energyKeV),
     },
     place: { standKm, site: siteAt(standKm), siderealDeg: siderealAt(seconds) },
     capture: captureAt(inputs, burst.kilorayleigh),

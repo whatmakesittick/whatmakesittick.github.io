@@ -207,6 +207,7 @@ export interface ArcReading {
 export interface LightReading {
   readonly energyKeV: number | null;
   readonly filter: FilterId;
+  readonly gain: number;
 }
 
 export interface PlaceReading {
