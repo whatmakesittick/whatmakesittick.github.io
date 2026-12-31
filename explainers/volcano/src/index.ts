@@ -27,7 +27,11 @@ function bindTimelineToStore(): BoundVolcano {
   const timeline = createVolcanoTimeline(() => getPicture());
   const createStore = () => {
     const store = createVolcanoStore({}, timeline);
-    getPicture = store.getState;
+    const speakOfThisStore = () => {
+      getPicture = store.getState;
+    };
+    speakOfThisStore();
+    store.subscribe(speakOfThisStore);
     return store;
   };
   return { timeline, createStore };

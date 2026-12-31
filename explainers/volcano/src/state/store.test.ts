@@ -15,7 +15,7 @@ import {
   unitOf,
   viewOf,
 } from '../model';
-import { otherPictureKey } from '../timeline';
+import { formatPhase, otherPictureKey } from '../timeline';
 import { createAssemblyState, dayNow, followsClock, liveMinutes, southFountainM } from './derived';
 import { PRESETS } from './presets';
 import { createVolcanoStore } from './store';
@@ -30,6 +30,11 @@ function storeOn(preset: PresetId): Store {
   const store = volcano.createStore();
   store.getState().applyPreset(preset);
   return store;
+}
+
+function describedBy(store: Store): string {
+  const state = store.getState();
+  return formatPhase(state.phase, state);
 }
 
 function askForLessMotion(): void {
@@ -123,6 +128,21 @@ describe('the store', () => {
       });
       expectAgreement(store);
     });
+  });
+
+  it('writes its own times when a second volcano stands on the same page', () => {
+    const stores = [storeOn('others'), storeOn('height')];
+    const said = stores.map((store) => {
+      let text = '';
+      store.subscribe(({ phase }) => (text = volcano.timeline.formatPhase(phase)));
+      return () => text;
+    });
+    stores[0].getState().setVolcano('pinatubo');
+    stores[1].getState().setPhase(60);
+    expect(said[0]()).toBe(describedBy(stores[0]));
+    expect(said[1]()).toBe(describedBy(stores[1]));
+    stores[0].getState().setVolcano('helens');
+    expect(said[0]()).toBe(describedBy(stores[0]));
   });
 
   it('goes round and round', () => {
