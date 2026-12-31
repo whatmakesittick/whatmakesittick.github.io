@@ -141,7 +141,7 @@ void main() {
   vec4 glow = vec4(0.);
   if (coarse < COARSE) glow = glowOf(vKm, energy, tall);
   else for (float tap = -.5; tap < .6; tap += .2) glow += glowOf(vKm + tap * coarse, energy, tall) / 6.;
-  glow.ga *= vec2(mix(1.6, .15, vStrand.y), vHem);
+  glow.ga *= vec2(mix(2.6, .05, vStrand.y), vHem);
   gl_FragColor = vec4((uTints * glow).rgb * (vStrand.w * light * covered / wide * vPacked / lean), 1.);
 }
 `;

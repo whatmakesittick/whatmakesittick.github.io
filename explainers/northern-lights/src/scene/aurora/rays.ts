@@ -124,6 +124,40 @@ export function layRays(
   }
 }
 
+const PATCH = { cell: 74, width: [16, 52], period: [6, 15], fill: 0.72 } as const;
+const BLINK = { start: -0.35, end: 0.6 } as const;
+
+export function layPatches(
+  strip: RayStrip,
+  reach: Reach,
+  patch: number,
+  unit: number,
+  seed: number,
+): void {
+  const { light, soft, keen, tall } = strip;
+  const last = light.length - 1;
+  const calm = 1 - smoothstep(patch, 0, 0.5);
+  light.fill(calm);
+  keen.fill(0);
+  tall.fill(1);
+  const [from, to] = [alongAt(reach, 0), alongAt(reach, 1)];
+  for (let cell = Math.floor(from / PATCH.cell) - 1; cell * PATCH.cell < to; cell += 1) {
+    if (chance(cell, seed) > PATCH.fill) continue;
+    const place = (cell + chance(cell, seed + 1)) * PATCH.cell;
+    const width = lerp(...PATCH.width, chance(cell, seed + 2));
+    const period = lerp(...PATCH.period, chance(cell, seed + 3));
+    const beat = Math.sin((unit / period + chance(cell, seed + 4)) * FULL_TURN);
+    const much = (1 - calm) * 2.4 * smoothstep(beat, BLINK.start, BLINK.end);
+    const left = Math.max(0, Math.ceil(shareAt(reach, place - width) * last));
+    const right = Math.min(last, shareAt(reach, place + width) * last);
+    for (let column = left; column <= right; column += 1) {
+      const away = (alongAt(reach, column / last) - place) / width;
+      light[column] += much * (1 - away * away) ** 2;
+    }
+  }
+  soft.set(light);
+}
+
 export function packRays({ light, soft, keen, tall }: RayStrip, into: Uint8Array, row: number) {
   const columns = light.length;
   let at = row * columns * RAY_CHANNELS;

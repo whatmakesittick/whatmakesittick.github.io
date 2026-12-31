@@ -60,7 +60,7 @@ uniform vec2 uStep;
 varying vec2 vAt;
 vec3 kept(vec2 at) {
   vec3 light = texture2D(uFrom, at).rgb;
-  return light / (1. + .22 * max(light.r, max(light.g, light.b)));
+  return light * 1.7 / (1. + .7 * max(light.r, max(light.g, light.b)));
 }
 void main() {
   vec3 sum = kept(vAt) * .1963;

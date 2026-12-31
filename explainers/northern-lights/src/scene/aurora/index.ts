@@ -1,21 +1,21 @@
 import { Vector2 } from 'three';
 import type { Color, Matrix4, PerspectiveCamera, Texture, Vector3 } from 'three';
-import { lerp, wrapInto } from '@core/math';
+import { lerp, smoothstep, wrapInto } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
 import type { AssemblyState } from '../../ids';
-import { ARC_COUNT, CHANNELS, COLOURS } from '../../model';
+import { ARC_COUNT, CHANNELS, COLOURS, PATCH_ARC } from '../../model';
 import type { ChannelValues } from '../../model';
 import type { Compile, MapRenderer, WorldResources } from '../worlds';
 import { buildBand } from './band';
-import { COUNT, FAINTEST, FOOT_KM, PICTURE_SHARE, SMEAR } from './constants';
+import { COUNT, FAINTEST, FOOT_KM, PICTURE_SHARE, SMEAR_UNITS } from './constants';
 import { FORMS } from './forms';
 import { SkyLight } from './light';
 import { EasedLook, columnAt, scaled } from './look';
 import { buildPass } from './pass';
 import { buildGlow, picture } from './passes';
 import { emptyPath, glowAt, layPath, reachOf } from './path';
-import { addStrip, emptyStrip, layRays, packRays, scaleStrip } from './rays';
+import { addStrip, emptyStrip, layPatches, layRays, packRays, scaleStrip } from './rays';
 import { RING_KEV, RING_STRANDS, layRing, layRingRays, leanOfDipole, ringLight } from './ring';
 import { ARC_LEAN, STRANDS, emptyTrack, trackOf, writeTrack } from './strands';
 import { buildTable } from './table';
@@ -42,6 +42,7 @@ const SHIMMER_WRAP_S = 600;
 const PRIMARIES = 3;
 const BAND_SHARE = 0.3;
 const HEART_KM = 30;
+const PINK_KR = { from: 8, full: 90 } as const;
 
 const pathKey = ({ unit, sight, burst, ring, capture }: AssemblyState): string =>
   [
@@ -68,7 +69,7 @@ export function* createAurora(
   const pointsFor = ({ fine }: { readonly fine: boolean }) => (fine ? count.core : count.veil);
   const most =
     STRANDS.reduce(
-      (sum, strand) => sum + (strand.fine ? SMEAR.moments : 1) * pointsFor(strand),
+      (sum, strand) => sum + (strand.fine ? count.moments : 1) * pointsFor(strand),
       0,
     ) +
     RING_STRANDS.length * count.ring;
@@ -101,7 +102,7 @@ export function* createAurora(
   const layStrips = (moments: readonly number[]): void => {
     const { arcs, burst } = state;
     arcs.forEach((arc, index) => {
-      if (arc.weight < FAINTEST) return;
+      if (index === PATCH_ARC || arc.weight < FAINTEST) return;
       const reach = reachOf(FORMS[index], arc, burst);
       layRays(strips[index], reach, burst, moments[0], arc.seed);
       moments.slice(1).forEach((unit) => {
@@ -119,7 +120,10 @@ export function* createAurora(
       const arc = arcs[strand.arc];
       const form = FORMS[strand.arc];
       if (arc.weight * strand.light < FAINTEST) return;
-      packRays(strips[strand.arc], pass.rays, index);
+      if (strand.arc === PATCH_ARC) {
+        layPatches(spare, reachOf(form, arc, burst), burst.patch, unit, arc.seed + index);
+        packRays(spare, pass.rays, index);
+      } else packRays(strips[strand.arc], pass.rays, index);
       const kind = strand.fine ? 'core' : 'veil';
       const [path, track] = [paths[kind], tracks[kind]];
       const times = strand.fine ? moments : [unit];
@@ -177,8 +181,13 @@ export function* createAurora(
       const top = FOOT_KM + (high - FOOT_KM) * lerp(1, TALLEST, rays);
       uniforms.uReach.value[index].set(low, top, level, lerp(hem, 1, now.purity));
     };
+    const pink = smoothstep(burst.kilorayleigh, PINK_KR.from, PINK_KR.full);
     STRANDS.forEach((strand, index) =>
-      set(index, arcs[strand.arc].energyKeV * strand.energy, { ...strand, level: 1 }),
+      set(index, arcs[strand.arc].energyKeV * strand.energy, {
+        ...strand,
+        hem: strand.hem * pink,
+        level: 1,
+      }),
     );
     const level = ringLight(ring) / exposed;
     const ringColumn = lerp(columnAt(RING_KEV), now.column, now.purity);
@@ -195,8 +204,8 @@ export function* createAurora(
     const moments =
       capture.smear > 0
         ? Array.from(
-            { length: SMEAR.moments },
-            (_, index) => unit - (SMEAR.units * capture.smear * index) / (SMEAR.moments - 1),
+            { length: count.moments },
+            (_, index) => unit - (SMEAR_UNITS * capture.smear * index) / (count.moments - 1),
           )
         : [unit];
     const inOrbit = sight === 'orbit';

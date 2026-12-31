@@ -1,8 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { arcsAt, burstAt } from '../../model';
+import { PATCH_ARC, arcsAt, burstAt } from '../../model';
 import { FORMS } from './forms';
 import { reachOf } from './path';
-import { RAY_CHANNELS, addStrip, emptyStrip, layRays, packRays, scaleStrip } from './rays';
+import {
+  RAY_CHANNELS,
+  addStrip,
+  emptyStrip,
+  layPatches,
+  layRays,
+  packRays,
+  scaleStrip,
+} from './rays';
 
 const COLUMNS = 512;
 
@@ -10,6 +18,14 @@ function stripAt(unit: number) {
   const burst = burstAt(unit, true);
   const strip = emptyStrip(COLUMNS);
   layRays(strip, reachOf(FORMS[0], arcsAt(burst)[0], burst), burst, unit, 11);
+  return strip;
+}
+
+function patchesAt(unit: number) {
+  const burst = burstAt(unit, true);
+  const strip = emptyStrip(COLUMNS);
+  const reach = reachOf(FORMS[PATCH_ARC], arcsAt(burst)[PATCH_ARC], burst);
+  layPatches(strip, reach, burst.patch, unit, 11);
   return strip;
 }
 
@@ -47,5 +63,13 @@ describe('the rays along an arc', () => {
       bytes.subarray(index * COLUMNS * RAY_CHANNELS, (index + 1) * COLUMNS * RAY_CHANNELS);
     expect(Math.max(...row(0), ...row(2))).toBe(0);
     expect(Math.max(...row(1))).toBeGreaterThan(100);
+  });
+
+  it('become patches with dark gaps that blink late in the night', () => {
+    expect(Math.min(...patchesAt(5).light)).toBe(1);
+    const [now, later] = [patchesAt(90).light, patchesAt(93).light];
+    expect(Math.min(...now)).toBeLessThan(0.1);
+    expect(Math.max(...now)).toBeGreaterThan(1);
+    expect(Math.max(...now.map((light, at) => Math.abs(light - later[at])))).toBeGreaterThan(0.3);
   });
 });
