@@ -1,4 +1,4 @@
-import { ShaderMaterial, Vector2 } from 'three';
+import { Color, ShaderMaterial, Vector2 } from 'three';
 import type { Camera, IUniform, Object3D, ShaderMaterialParameters, WebGLRenderer } from 'three';
 import type { PartGroup } from '@core/scene/materials';
 import { registered } from '@core/scene/meshes';
@@ -46,6 +46,10 @@ export function shaded(
       uniforms: { ...context.shared, ...uniforms },
     }),
   );
+}
+
+export function displayTone(tone: string): Color {
+  return new Color(tone).convertLinearToSRGB();
 }
 
 export function unpicked<O extends Object3D>(object: O): O {

@@ -1,12 +1,11 @@
 import {
   BufferAttribute,
   BufferGeometry,
-  Color,
   ConeGeometry,
   CylinderGeometry,
   Group,
-  IcosahedronGeometry,
   Mesh,
+  PlaneGeometry,
   Points,
   QuadraticBezierCurve3,
   RingGeometry,
@@ -15,9 +14,17 @@ import {
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { namedGroup } from '@core/scene/parts';
-import { VENTS, NEAR_ZONE_RADIUS, blockEdgeM, downwindPoint, toMetres } from '../../model';
+import {
+  BLOCK,
+  CUT_Z,
+  NEAR_ZONE_RADIUS,
+  VENTS,
+  blockEdgeM,
+  downwindPoint,
+  toMetres,
+} from '../../model';
 import type { AssemblyState } from '../../ids';
-import { DRAWING, PIECE } from '../../theme';
+import { DRAWING } from '../../theme';
 import { LAYERS } from '../constants';
 import {
   DOT_FRAGMENT,
@@ -25,20 +32,20 @@ import {
   DRAPED_VERTEX,
   FLAT_FRAGMENT,
   FLAT_VERTEX,
+  LEVEL_FRAGMENT,
+  LEVEL_VERTEX,
   RING_FRAGMENT,
 } from '../shaders/markShader';
-import { named, shaded, unpicked } from './context';
+import { displayTone, named, shaded, unpicked } from './context';
 import type { PartContext, SceneUnit } from './context';
+import { buildPieces } from './pieces';
 import { moveTo } from './riders';
 import type { Riders } from './riders';
 
 const MARK = { radius: 1.1, thick: 0.13, reach: 1.6 } as const;
-const PIECE_AT = 3.2;
-const ARC = { dots: 44, high: 9 } as const;
-
-export function displayTone(tone: string): Color {
-  return new Color(tone).convertLinearToSRGB();
-}
+const PIECE_AT = 3.8;
+const EDGE_ARROW = 2.4;
+const ARC = { dots: 17, high: 9, sizePx: 6 } as const;
 
 function arrowGeometry(): BufferGeometry {
   const shaft = new CylinderGeometry(0.09, 0.09, 1.1, 12).translate(0, 0.55, 0);
@@ -102,8 +109,13 @@ export function buildFallout(context: PartContext, riders: Riders): Marks {
   const mark = ringOf(MARK.radius, MARK.thick, MARK.radius * 0.9, DRAWING.mark, 0);
   landing.add(mark);
   root.add(landing);
-  const piece = flat(new IcosahedronGeometry(1, 3), PIECE.cinder);
-  const arrow = flat(arrowGeometry().rotateZ(-Math.PI / 2), DRAWING.mark);
+  const piece = buildPieces(context);
+  const arrow = flat(
+    arrowGeometry()
+      .rotateZ(-Math.PI / 2)
+      .scale(EDGE_ARROW, EDGE_ARROW, EDGE_ARROW),
+    DRAWING.mark,
+  );
   const arcPlaces = new BufferAttribute(new Float32Array(ARC.dots * 3), 3);
   const arc = unpicked(
     new Points(
@@ -114,7 +126,7 @@ export function buildFallout(context: PartContext, riders: Riders): Marks {
         {
           uTone: { value: displayTone(DRAWING.line) },
           uShare: { value: 0.8 },
-          uSize: { value: 5 },
+          uSize: { value: ARC.sizePx },
         },
         { ...see, vertexShader: DOT_VERTEX, fragmentShader: DOT_FRAGMENT },
       ),
@@ -135,8 +147,9 @@ export function buildFallout(context: PartContext, riders: Riders): Marks {
     southwest: named(context, outward.southwest, edge),
   };
   edge.add(arrow);
-  lands.add(piece);
-  piece.position.y = PIECE_AT;
+  const falls = riders.stand(new Group(), PIECE_AT);
+  falls.add(piece.root);
+  root.add(falls);
   const drawArc = (to: Vector3) => {
     const from = new Vector3(VENTS.south[0], ARC.high, VENTS.south[2]);
     const over = new Vector3()
@@ -162,15 +175,48 @@ export function buildFallout(context: PartContext, riders: Riders): Marks {
       const at = downwindPoint(wind, onBlock ? landsM : blockEdgeM(wind));
       moveTo(landing, at);
       moveTo(lands, at);
+      moveTo(falls, at);
       moveTo(edge, at);
       moveTo(near, downwindPoint(wind, toMetres(NEAR_ZONE_RADIUS)));
       moveTo(fall, downwindPoint(wind, toMetres(NEAR_ZONE_RADIUS) / 2));
       edge.rotation.y = -Math.atan2(at[2], at[0]);
-      const { uTone } = (piece.material as ReturnType<typeof shaded>).uniforms;
-      uTone.value = displayTone(PIECE[kind]);
-      drawArc(new Vector3(at[0], onBlock ? PIECE_AT : 2, at[2]));
+      piece.show(kind);
+      drawArc(new Vector3(at[0], PIECE_AT, at[2]));
     },
   };
+}
+
+const LEVEL = { reach: 0.5, thick: 0.045, dash: 1.1, steps: 220, before: 0.03 } as const;
+
+function buildLevel(context: PartContext): Mesh {
+  const wide = BLOCK.east - BLOCK.west;
+  const strip = new PlaneGeometry(wide, LEVEL.reach * 2, LEVEL.steps, 1);
+  strip.translate((BLOCK.east + BLOCK.west) / 2, 0, CUT_Z + LEVEL.before);
+  const mesh = unpicked(
+    new Mesh(
+      context.tracker.track(strip),
+      shaded(
+        context,
+        UNDIMMED_GROUP,
+        {
+          uTone: { value: displayTone(DRAWING.line) },
+          uShare: { value: 0.75 },
+          uThick: { value: LEVEL.thick },
+          uDash: { value: LEVEL.dash },
+        },
+        {
+          transparent: true,
+          depthWrite: false,
+          depthTest: false,
+          vertexShader: LEVEL_VERTEX,
+          fragmentShader: LEVEL_FRAGMENT,
+        },
+      ),
+    ),
+  );
+  mesh.name = 'oldLevel';
+  mesh.renderOrder = LAYERS.marks;
+  return mesh;
 }
 
 const ARROWS_AT = [
@@ -198,10 +244,13 @@ export function buildSwelling(context: PartContext, riders: Riders): Marks {
     return arrow;
   });
   named(context, 'groundLift', arrows[1], [0, 2.1, 0]);
+  const level = buildLevel(context);
+  root.add(level);
   return {
     root,
     setState({ show, phase, minutes, look }: AssemblyState) {
       root.visible = show.ground;
+      level.visible = look === 'cut';
       const sinks = phase === 'fountain' || (phase === 'stop' && minutes < 588);
       arrows.forEach((arrow, index) => {
         arrow.rotation.x = sinks ? Math.PI : 0;

@@ -2,6 +2,7 @@ import { DRAWING } from '../../theme';
 import { AIR_GLSL, FIRELIGHT_GLSL, LAND_GLSL, SEEN_GLSL, SKY_GLSL, UNIT_M, rgb } from './glsl';
 
 export const TOWER_VERTEX = /* glsl */ `
+uniform float uForward;
 varying vec3 vAt;
 varying vec3 vTurn;
 varying vec2 vGrid;
@@ -11,6 +12,9 @@ void main() {
   vec4 world = modelMatrix * vec4(position, 1.);
   vAt = world.xyz;
   gl_Position = projectionMatrix * viewMatrix * world;
+  vec3 toward = normalize(cameraPosition - world.xyz) * uForward;
+  vec4 nearer = projectionMatrix * viewMatrix * vec4(world.xyz + toward, 1.);
+  gl_Position.z = nearer.z / nearer.w * gl_Position.w;
 }
 `;
 
@@ -76,10 +80,64 @@ void main() {
 `;
 
 export const FLAT_VERTEX = /* glsl */ `
-void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }
+varying vec3 vTurn;
+void main() {
+  vTurn = normalMatrix * normal;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+}
 `;
 
 export const FLAT_FRAGMENT = /* glsl */ `
+uniform vec3 uTone;
+uniform float uShare;
+varying vec3 vTurn;
+void main() {
+  float light = dot(normalize(vTurn), normalize(vec3(-.55, .5, .67)));
+  gl_FragColor = vec4(uTone * (.8 + .32 * light), uShare);
+}
+`;
+
+export const LEVEL_VERTEX = /* glsl */ `
+${LAND_GLSL}
+varying vec2 vPlace;
+void main() {
+  vPlace = position.xy;
+  float level = texture(uRelief, onMap(vec2(position.x, 0.))).r;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position.x, level + position.y, position.z, 1.);
+}
+`;
+
+export const LEVEL_FRAGMENT = /* glsl */ `
+uniform vec3 uTone;
+uniform float uShare;
+uniform float uThick;
+uniform float uDash;
+varying vec2 vPlace;
+void main() {
+  float pixel = max(fwidth(vPlace.y), 1e-4);
+  float thick = max(uThick, pixel * .8);
+  float line = 1. - smoothstep(thick - pixel * .5, thick + pixel * .5, abs(vPlace.y));
+  float soft = fwidth(vPlace.x) / uDash;
+  float dash = smoothstep(.3 + soft, .3 - soft, abs(fract(vPlace.x / uDash) - .5));
+  float share = line * dash * uShare;
+  if (share < .02) discard;
+  gl_FragColor = vec4(uTone, share);
+}
+`;
+
+export const RULER_VERTEX = /* glsl */ `
+uniform float uPixel;
+uniform float uBeside;
+void main() {
+  vec4 foot = modelViewMatrix * vec4(0., position.y, 0., 1.);
+  foot.x += uBeside + position.x;
+  float half_ = max(position.z, .8 * -foot.z / uPixel);
+  foot.xy += uv * half_;
+  gl_Position = projectionMatrix * foot;
+}
+`;
+
+export const RULER_FRAGMENT = /* glsl */ `
 uniform vec3 uTone;
 uniform float uShare;
 void main() { gl_FragColor = vec4(uTone, uShare); }

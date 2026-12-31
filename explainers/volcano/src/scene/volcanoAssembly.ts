@@ -31,6 +31,7 @@ import { buildFallout, buildSwelling } from './parts/marks';
 import { buildPlume } from './parts/plume';
 import { Riders } from './parts/riders';
 import { buildRock } from './parts/rock';
+import { buildRuler } from './parts/ruler';
 import { buildSky } from './parts/sky';
 import { Terrain } from './parts/terrain';
 import { buildTower } from './parts/tower';
@@ -49,7 +50,16 @@ function qualityOf({ software, small }: AssemblyResources): Quality {
   return small ? 'small' : 'full';
 }
 
-function isAlive({ vents, plume, column, show, froth, rising, look }: AssemblyState): boolean {
+function isAlive({
+  vents,
+  plume,
+  column,
+  show,
+  froth,
+  piece,
+  rising,
+  look,
+}: AssemblyState): boolean {
   const burns = VENT_IDS.some((vent) => {
     const { fountainM, domeM, spill, flame } = vents[vent];
     return fountainM + domeM + spill + flame > 0;
@@ -58,6 +68,7 @@ function isAlive({ vents, plume, column, show, froth, rising, look }: AssemblySt
     burns ||
     column !== null ||
     froth !== null ||
+    piece !== null ||
     rising > 0 ||
     look === 'cut' ||
     (show.cloud && plume.strength > 0)
@@ -127,6 +138,7 @@ export function* composeVolcano(
   const tower = buildTower(context);
   const fallout = buildFallout(context, riders);
   const swelling = buildSwelling(context, riders);
+  const ruler = buildRuler(context);
   yield;
   named(context, 'crater', summit, [CRATER.x + 5, CRATER.floorY, CRATER.z - 3]);
   named(context, 'cone', summit, [-2, 0.8, -1.5]);
@@ -147,8 +159,19 @@ export function* composeVolcano(
     tower.mesh,
     fallout.root,
     swelling.root,
+    ruler.mesh,
   );
-  const units: readonly SceneUnit[] = [air, ground, rock, plume, closeUp, tower, fallout, swelling];
+  const units: readonly SceneUnit[] = [
+    air,
+    ground,
+    rock,
+    plume,
+    closeUp,
+    tower,
+    fallout,
+    swelling,
+    ruler,
+  ];
   air.uniforms.uTime.value = STILL_TIME;
   let state = first;
   const takeState = (next: AssemblyState): void => {

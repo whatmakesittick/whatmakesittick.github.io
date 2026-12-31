@@ -9,6 +9,8 @@ import { named, shaded, unpicked } from './context';
 import type { PartContext, SceneUnit } from './context';
 import { Easing } from './easing';
 
+const IN_FRONT = 2.8;
+
 export interface Tower extends SceneUnit {
   readonly mesh: Mesh;
 }
@@ -19,7 +21,7 @@ export function buildTower(context: PartContext): Tower {
   const material = shaded(
     context,
     UNDIMMED_GROUP,
-    { uShare },
+    { uShare, uForward: { value: IN_FRONT } },
     {
       vertexShader: TOWER_VERTEX,
       fragmentShader: TOWER_FRAGMENT,
