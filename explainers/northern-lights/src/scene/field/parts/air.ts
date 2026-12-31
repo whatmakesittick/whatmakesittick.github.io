@@ -13,6 +13,7 @@ import { WIND_FRAGMENT, WIND_RANGE_RE, WIND_VERTEX } from '../shaders/wind';
 const STREAKS = {
   full: 4000,
   small: 2400,
+  near: 40,
   seed: 386,
   widest: 31,
   inward: 0.62,
@@ -36,7 +37,11 @@ export function buildWind(context: FieldContext, scene: Scene): (travelRe: numbe
       lookedAcross(random() * FULL_TURN),
       random(),
     );
-    looks.push(STREAK_RE.least + (STREAK_RE.most - STREAK_RE.least) * random(), random());
+    looks.push(
+      STREAK_RE.least + (STREAK_RE.most - STREAK_RE.least) * random(),
+      random(),
+      streak < STREAKS.near ? 1 : 0,
+    );
   }
   const uTravel = level();
   const material = shaded(
@@ -44,7 +49,7 @@ export function buildWind(context: FieldContext, scene: Scene): (travelRe: numbe
     { uTravel, uFlow: { value: context.flow.texture } },
     { vertexShader: WIND_VERTEX, fragmentShader: WIND_FRAGMENT, ...GLOWING },
   );
-  const geometry = instancedOf(quad(), { aSeed: [4, seeds], aLook: [2, looks] });
+  const geometry = instancedOf(quad(), { aSeed: [4, seeds], aLook: [3, looks] });
   scene.add(drawn(context, geometry, material, 'wind', LAYERS.wind));
   return (travelRe) => {
     uTravel.value = travelRe;
@@ -71,8 +76,8 @@ function shellGeometry(): BufferGeometry {
 }
 
 const SHELLS = {
-  shock: { color: FIELD.shock, look: [1.9, 15, 1.7, 0.034] },
-  shield: { color: FIELD.edge, look: [1.3, 14, 2.2, 0.042] },
+  shock: { color: '#c4deff', look: [1.25, 1.1, 1.75, 9] },
+  shield: { color: FIELD.edge, look: [0.72, 1.1, 2.2, 7] },
 } as const;
 
 export function buildShells(context: FieldContext, scene: Scene): (wind: WindReading) => void {

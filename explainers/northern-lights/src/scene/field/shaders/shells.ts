@@ -35,7 +35,7 @@ void main() {
   vAngle = angle;
   vInward = position.y;
   gl_Position = projectionMatrix * modelViewMatrix * vec4(vPlace, 1.);
-  vScale = projectionMatrix[1][1] * uView.y * .5 / gl_Position.w * uReach * .22;
+  vScale = projectionMatrix[1][1] * uView.y * .5 / gl_Position.w * max(ring.y, uReach) * .5 / max(uView.y / 600., 1.);
 }
 `;
 
@@ -49,12 +49,12 @@ varying float vInward;
 varying float vScale;
 void main() {
   float facing = abs(dot(normalize(vOut), normalize(cameraPosition - vPlace)));
-  float square = facing * facing;
-  float edge = min(square * vScale, 1.);
-  float glass = pow(max(1. - facing * 1.35, 0.), 4.);
-  float line = exp(-facing * uLook.y);
-  float fades = exp(-pow(vAngle / uLook.z, 3.));
-  float ripple = .82 + .18 * sin(vAngle * 23. + sin(vAngle * 61.) * 1.3);
-  gl_FragColor = vec4(uTone * uLook.x * (glass * uLook.w + line * ripple) * fades * edge * smoothstep(${f(BAND)}, ${f(BAND * 0.35)}, vInward), 1.);
+  float inside = facing * facing * vScale;
+  float edge = smoothstep(0., 1.4, inside);
+  float line = exp(-inside / uLook.y);
+  float glass = exp(-facing * uLook.w);
+  float fades = exp(-pow(vAngle / uLook.z, 3.)) * smoothstep(${f(BAND)}, ${f(BAND * 0.4)}, vInward);
+  float ripple = .8 + .2 * sin(vAngle * 23. + sin(vAngle * 61.) * 1.3);
+  gl_FragColor = vec4(uTone * (uLook.x * line * ripple + .02 * glass) * fades * edge, 1.);
 }
 `;

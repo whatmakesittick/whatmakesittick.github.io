@@ -1,6 +1,6 @@
 import { FIELD } from '../../../theme';
 import { NOSE_RE, SHOCK_RE } from '../../../model';
-import { COVER_VERTEX, GRAIN, f, tone } from './glsl';
+import { COVER_VERTEX, GRAIN, PLASMA_TONE, f, tone } from './glsl';
 
 export { COVER_VERTEX };
 
@@ -64,6 +64,7 @@ float puff(vec3 ray, vec3 middle, vec3 size) {
   float b = dot(from, way);
   return 1.7725 / sqrt(a) * exp(b * b / a - dot(from, from));
 }
+${PLASMA_TONE}
 float sheetAt(float x) { return -2.781 * tanh(abs(x) / 9.); }
 vec2 through(float reach, vec3 ray) {
   float open = 2.3 * reach;
@@ -87,51 +88,49 @@ void main() {
   vec2 shield = through(uNose, ray);
   float path = max(shock.y - shock.x, 0.) - max(shield.y - shield.x, 0.);
   float middle = (uEye + ray * (shock.x + shock.y) * .5).x;
-  light += ${tone(FIELD.shock)} * path * .00062 * exp(-pow(max(middle + uNose, 0.) / 17., 1.5));
-  light += ${tone(FIELD.edge)} * max(shield.y - shield.x, 0.) * .00012 * exp(-max(middle, 0.) / 26.);
+  light += vec3(.55, .2, .11) * path * .00042 * exp(-pow(max(middle + uNose, 0.) / 14., 1.5));
 
   float at = 0.;
   float x = 15.;
   float thick = 1.5;
   for (int round_ = 0; round_ < 3; round_ += 1) {
-    thick = mix(2.5, mix(1.5, .55, uStretch), smoothstep(5., 15., x));
+    thick = mix(2.4, mix(1.4, .55, uStretch), smoothstep(5., 15., x));
     vec2 from = vec2((uEye.y - sheetAt(x)) / thick, uEye.z / 9.);
     vec2 way = vec2(ray.y / thick, ray.z / 9.);
     at = -dot(from, way) / dot(way, way);
     x = uEye.x + ray.x * at;
   }
   vec3 here = uEye + ray * at;
-  float sheet = puff(ray, vec3(x, sheetAt(x), 0.), vec3(1e3, thick, 9.)) * .6 + puff(ray, vec3(x, sheetAt(x), 0.), vec3(1e3, thick * .4, 5.)) * 1.3;
-  float thread = puff(ray, vec3(x, sheetAt(x), 0.), vec3(1e3, .1, 1.1));
-  float grain = .55 + .9 * noise(vec2(here.x * .35 + here.z * .2, here.y * 2.2 + here.z * .5)) * noise(vec2(here.x * .12, here.z * .3 + 7.));
-  float down = smoothstep(4., 13., x) * exp(-max(x - 10., 0.) / 22.);
+  vec3 heart = vec3(x, sheetAt(x), 0.);
+  float cloud = puff(ray, heart, vec3(1e3, thick, 8.)) * .7 + puff(ray, heart, vec3(1e3, thick * .38, 5.)) * 1.5;
+  float thread = puff(ray, heart, vec3(1e3, .09, 1.1));
+  float grain = .5 + noise(vec2(here.x * .35 + here.z * .2, here.y * 2.2 + here.z * .5)) * noise(vec2(here.x * .12, here.z * .3 + 7.)) + .35 * noise(vec2(here.x * .8 + uTravel, here.y * 5.));
+  float down = smoothstep(4., 12., x) * exp(-max(x - 10., 0.) / 20.);
   float cleared = 1. - uCut * exp(-pow((x - uKnot.x) / 5., 2.)) * .55;
-  light += ${tone('#ff8560')} * sheet * grain * down * cleared * .012;
-  light += mix(${tone(FIELD.jet)}, ${tone(FIELD.snap)}, .35) * thread * uStretch * uStretch * (1. - uCut) * smoothstep(8., 17., x) * smoothstep(33., 21., x) * .42;
+  float heat = cloud * grain * down * cleared * .021;
+  heat += thread * uStretch * uStretch * (1. - uCut) * smoothstep(9., 18., x) * smoothstep(36., 21., x) * .62;
 
-  float ring = puff(ray, vec3(0., 0., 0.), vec3(4.2, 2.2, 4.2));
-  light += ${tone(FIELD.closed)} * ring * .0022;
-
-  for (int pole = 0; pole < 2; pole += 1) {
-    vec3 at_ = uGlow[pole].xyz;
-    light += ${tone('#5cf0a0')} * uGlow[pole].w * (puff(ray, at_, vec3(.22)) * 1.2 + puff(ray, at_, vec3(.75)) * .16);
-  }
   vec3 knot = vec3(uKnot.x, uKnot.y, 0.);
-light += uKnot.z * (${tone(FIELD.snap)} * puff(ray, knot, vec3(.5, .34, 3.)) * .9
-    + mix(${tone(FIELD.snap)}, ${tone(FIELD.jet)}, .6) * puff(ray, knot, vec3(2., 1.1, 3.)) * .1
-    + ${tone(FIELD.jet)} * puff(ray, knot, vec3(5., 3.4, 5.)) * .018);
+  heat += uKnot.z * (puff(ray, knot, vec3(.5, .34, 3.)) * 1.1 + puff(ray, knot, vec3(2., .9, 3.)) * .12 + puff(ray, knot, vec3(5., 3., 5.)) * .016);
   if (uJet.z > 0.) {
-    float front = puff(ray, vec3(uJet.x + .5, sheetAt(uJet.x), 0.), vec3(.75, 1.25, 3.6));
+    float front = puff(ray, vec3(uJet.x + .5, sheetAt(uJet.x), 0.), vec3(.8, 1.2, 3.4));
     float middle_ = (uJet.x + uKnot.x) * .5;
     float half_ = max((uKnot.x - uJet.x) * .5, .4);
-    float body = puff(ray, vec3(middle_, sheetAt(middle_), 0.), vec3(half_ * 1.05, .62, 3.4));
-    light += ${tone(FIELD.jet)} * uJet.z * (front * .1 + body * .075 * (.5 + noise(vec2(here.x * .9 - uTravel * 2., here.y * 3.))));
+    float body = puff(ray, vec3(middle_, sheetAt(middle_), 0.), vec3(half_ * 1.05, .6, 3.4));
+    heat += uJet.z * (front * .12 + body * .1 * (.5 + noise(vec2(here.x * .9 - uTravel * 2., here.y * 3.))));
   }
   if (uBubble.z > 0.) {
-    vec3 heart = vec3(uBubble.x, sheetAt(uBubble.x), 0.);
-    float body = puff(ray, heart, vec3(uBubble.w, uBubble.y, 6.));
-    float core = puff(ray, heart, vec3(uBubble.w * .4, uBubble.y * .4, 5.));
-    light += ${tone(FIELD.jet)} * uBubble.z * (body * .02 * (.6 + .8 * noise(vec2(here.x * .6, here.y * 1.6))) + core * .03);
+    vec3 core_ = vec3(uBubble.x, sheetAt(uBubble.x), 0.);
+    float body = puff(ray, core_, vec3(uBubble.w, uBubble.y, 6.));
+    float core = puff(ray, core_, vec3(uBubble.w * .4, uBubble.y * .4, 5.));
+    heat += uBubble.z * (body * .032 * (.6 + .8 * noise(vec2(here.x * .6, here.y * 1.6))) + core * .06);
+  }
+  light += plasmaTone(heat);
+
+  light += ${tone(FIELD.closed)} * puff(ray, vec3(0.), vec3(3.6, 2., 3.6)) * .0016;
+  for (int pole = 0; pole < 2; pole += 1) {
+    vec3 spot = uGlow[pole].xyz;
+    light += ${tone('#5cf0a0')} * uGlow[pole].w * (puff(ray, spot, vec3(.22)) * 1.2 + puff(ray, spot, vec3(.75)) * .16);
   }
   gl_FragColor = vec4(light, 1.);
 }
@@ -145,8 +144,9 @@ ${GRAIN}
 void main() {
   vec3 ray = rayAt(vAt);
   float sunward = -ray.x;
-  vec3 light = ${tone(FIELD.room)} * (.55 + .5 * smoothstep(-.6, .5, sunward));
-  light += vec3(1., .82, .58) * (.05 * pow(max(sunward, 0.), 3.) + .4 * pow(max(sunward, 0.), 70.) + 30. * smoothstep(.99994, .99997, sunward));
+  vec3 light = mix(vec3(.00035, .0008, .0032), vec3(.0011, .0026, .0085), smoothstep(-.7, .55, sunward));
+  float near = max(sunward, 0.);
+  light += vec3(1., .86, .66) * (.035 * pow(near, 4.) + .4 * pow(near, 70.) + 30. * smoothstep(.99994, .99997, sunward));
   light += texture2D(uSharp, vAt).rgb + texture2D(uSoft, vAt).rgb;
   vec2 aside = vAt - .5;
   light *= 1. - .5 * dot(aside, aside);

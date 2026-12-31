@@ -1,5 +1,5 @@
 import { CylinderGeometry, FrontSide } from 'three';
-import type { Scene } from 'three';
+import type { Scene, Vector3 } from 'three';
 import { seededRandom } from '@core/random';
 import { PROBE_IDS } from '../../../ids';
 import { FELT_S, PROBES, tailAt } from '../../../model';
@@ -10,6 +10,8 @@ import type { FieldContext, Uniforms } from '../context';
 import {
   BODY_FRAGMENT,
   BODY_VERTEX,
+  BOOM_FRAGMENT,
+  BOOM_VERTEX,
   JET_FRAGMENT,
   MARK_FRAGMENT,
   MARK_VERTEX,
@@ -22,7 +24,19 @@ import type { JetPath } from '../shaders/snap';
 const JETS = { full: 620, small: 380, seed: 22, homeward: 0.62 } as const;
 const JET_ENDS_S = 300;
 const DRUM = { radius: 0.5, high: 0.62, sides: 8 } as const;
-const DRUM_RE = 0.46;
+const DRUM_RE = 0.4;
+const BOOMS = [
+  [1.55, 0, 0.35],
+  [-1.55, 0, -0.35],
+  [-0.35, 0, 1.55],
+  [0.35, 0, -1.55],
+  [0, 0.95, 0],
+  [0, -0.95, 0],
+] as const;
+
+function boomsAt(place: Vector3): number[] {
+  return BOOMS.flatMap(() => [...place]);
+}
 
 function jetPath(): JetPath {
   const front = (seconds: number) => tailAt(0, seconds, true).jetRe;
@@ -77,6 +91,16 @@ export function buildSnap(context: FieldContext, scene: Scene, uKnot: Uniforms[s
     { vertexShader: MARK_VERTEX, fragmentShader: MARK_FRAGMENT, ...GLOWING },
   );
   scene.add(drawn(context, marks, marked, 'marks', LAYERS.craft));
+  const booms = instancedOf(quad(), {
+    aAt: [3, places.flatMap(boomsAt)],
+    aWay: [3, places.flatMap(() => BOOMS.flat())],
+  });
+  const thin = shaded(
+    context,
+    { uSize: level(DRUM_RE) },
+    { vertexShader: BOOM_VERTEX, fragmentShader: BOOM_FRAGMENT, ...GLOWING },
+  );
+  scene.add(drawn(context, booms, thin, 'booms', LAYERS.craft));
   const drum = new CylinderGeometry(DRUM.radius, DRUM.radius, DRUM.high, DRUM.sides);
   const bodies = instancedOf(drum.toNonIndexed(), {
     aAt: [3, places.flatMap((place) => [...place])],

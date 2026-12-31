@@ -37,6 +37,15 @@ vec4 widened(vec4 here, vec4 before, vec4 after, float side, float reach) {
 float pixelsAt(float w) { return projectionMatrix[1][1] * uView.y * .5 / w; }
 `;
 
+export const PLASMA_TONE = /* glsl */ `
+vec3 plasmaTone(float heat) {
+  float gold = min(heat, 1.);
+  float green = mix(.05, .6, gold * gold * (3. - 2. * gold)) + .2 * smoothstep(1., 3.5, heat);
+  float blue = .2 * exp(-heat * 6.) + .03 + .1 * gold + .55 * smoothstep(.9, 3.5, heat);
+  return heat * vec3(1., green, blue);
+}
+`;
+
 export const COVER_VERTEX = /* glsl */ `
 varying vec2 vAt;
 void main() {

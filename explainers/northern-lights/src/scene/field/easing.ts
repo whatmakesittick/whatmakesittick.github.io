@@ -1,20 +1,27 @@
 import { smoothstep } from '@core/math';
 
+export type Ease = (share: number) => number;
+
+const softBothWays: Ease = (share) => smoothstep(share);
+export const quickToAnswer: Ease = (share) => 1 - (1 - share) ** 3;
+
 export class Fade {
   private share: number;
   private goal: number;
   private readonly seconds: number;
   private readonly jumps: boolean;
+  private readonly ease: Ease;
 
-  constructor(seconds: number, jumps: boolean, value = 1) {
+  constructor(seconds: number, jumps: boolean, value = 1, ease = softBothWays) {
     this.seconds = seconds;
     this.jumps = jumps;
     this.share = value;
     this.goal = value;
+    this.ease = ease;
   }
 
   get value(): number {
-    return smoothstep(this.share);
+    return this.ease(this.share);
   }
 
   get rests(): boolean {

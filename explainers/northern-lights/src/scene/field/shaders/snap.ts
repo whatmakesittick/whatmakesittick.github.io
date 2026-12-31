@@ -1,5 +1,5 @@
 import { FIELD } from '../../../theme';
-import { BESIDE_THE_EARTH, STRETCHED, f, tone } from './glsl';
+import { BESIDE_THE_EARTH, PLASMA_TONE, STRETCHED, f, tone } from './glsl';
 
 export const JET_CYCLE_S = 190;
 
@@ -23,6 +23,7 @@ varying vec3 vTone;
 varying float vCore;
 ${STRETCHED}
 ${BESIDE_THE_EARTH}
+${PLASMA_TONE}
 float sheetAt(float x) { return -2.781 * tanh(abs(x) / 9.); }
 float homeward(float age) {
   return age < ${f(path.turnsAt)}
@@ -59,7 +60,7 @@ void main() {
   vAt = vec2(position.x, position.y * reach);
   vCore = core;
   float fresh = exp(-age / 45.);
-  vTone = mix(${tone(FIELD.jet)}, ${tone(FIELD.snap)}, fresh) * shown * (.55 + 1.6 * fresh) * (.35 + aSeed.w) * clearOfTheEarth(head);
+  vTone = plasmaTone(.5 + 1.7 * fresh) * shown * (.45 + 1.1 * aSeed.w) * clearOfTheEarth(head);
   gl_Position = here;
 }
 `;
@@ -114,10 +115,10 @@ varying vec3 vRings;
 uniform vec2 uView;
 void main() {
   vec4 here = projectionMatrix * modelViewMatrix * vec4(aCraft.xyz, 1.);
-  float size = max(uView.y * .0145, projectionMatrix[1][1] * uView.y * .5 / here.w * .42 * uClose);
+  float size = max(uView.y * .0145, projectionMatrix[1][1] * uView.y * .5 / here.w * .5 * uClose);
   float since = uSeconds - aFelt;
   float wave = since < 0. || aFelt < 0. ? 0. : 1. - exp(-since / 22.);
-  float spread = mix(1., 5.5, wave);
+  float spread = mix(1.35, 5., wave);
   float fades = since < 0. || aFelt < 0. ? 0. : exp(-since / 19.);
   float reach = 6.;
   vAt = position.xy * reach;
@@ -136,7 +137,7 @@ float ringOf(float r, float at, float wide) {
 }
 void main() {
   float r = length(vAt);
-  float mark = ringOf(r, .9, .05) * .75;
+  float mark = ringOf(r, 1.35, .045) * .6;
   float wave = ringOf(r, vRings.x, .06) * vRings.y * 1.6 + exp(-abs(r - vRings.x) * 3.) * vRings.y * .25 * step(r, vRings.x + .6);
   gl_FragColor = vec4(${tone(FIELD.probe)} * mark + ${tone(FIELD.snap)} * wave, 1.);
 }
@@ -145,12 +146,14 @@ void main() {
 export const BODY_VERTEX = /* glsl */ `
 attribute vec3 aAt;
 uniform float uSize;
+uniform vec2 uView;
 varying vec3 vOut;
 varying vec3 vLocal;
 void main() {
   vOut = normal;
   vLocal = position;
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(aAt + position * uSize, 1.);
+  float pixels = projectionMatrix[1][1] * uView.y * .5 / (projectionMatrix * modelViewMatrix * vec4(aAt, 1.)).w;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(aAt + position * max(uSize, uView.y * .0125 / pixels), 1.);
 }
 `;
 
@@ -164,5 +167,32 @@ void main() {
   float band = smoothstep(.2, .16, abs(vLocal.y));
   vec3 skin = mix(vec3(.78, .6, .3), mix(vec3(.5, .5, .52), vec3(.05, .09, .3), band), side);
   gl_FragColor = vec4(skin * (sun * 2.4 + .22 + .3 * max(n.z, 0.)), 1.);
+}
+`;
+
+export const BOOM_VERTEX = /* glsl */ `
+attribute vec3 aAt;
+attribute vec3 aWay;
+uniform float uSize;
+varying vec2 vAt;
+varying float vWide;
+${STRETCHED}
+void main() {
+  mat4 toClip = projectionMatrix * modelViewMatrix;
+  float shown = max(uSize, uView.y * .0125 / pixelsAt((toClip * vec4(aAt, 1.)).w));
+  vec4 from = toClip * vec4(aAt + aWay * shown * .3, 1.);
+  vec4 to = toClip * vec4(aAt + aWay * shown, 1.);
+  vWide = max(uView.y / 1100., .55);
+  vAt = vec2(position.x * .5 + .5, position.y * (vWide + 1.));
+  gl_Position = widened(position.x < 0. ? from : to, from, to, position.y, vWide + 1.);
+}
+`;
+
+export const BOOM_FRAGMENT = /* glsl */ `
+varying vec2 vAt;
+varying float vWide;
+void main() {
+  float tip = smoothstep(.93, .97, vAt.x);
+  gl_FragColor = vec4(vec3(.62, .7, .82) * smoothstep(vWide + .5, vWide - .5, abs(vAt.y)) * (.55 + tip), 1.);
 }
 `;
