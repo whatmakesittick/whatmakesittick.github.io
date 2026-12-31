@@ -90,17 +90,17 @@ vec3 snowAt(vec3 view, float far, vec2 wind, vec4 broad, vec4 rib, vec4 fine) {
   float hollow = smoothstep(.36, .49, drift) * (1. - smoothstep(.49, .5 + width, drift));
   float low = 1. - max(view.y, 0.);
   float toward = dot(-normalize(view.xz), uFrom) * uShade;
-  float share = mix(.1, 1.25, low * low * low) * (1. + .55 * toward);
+  float share = mix(.12, 1.7, low * low * low * low) * (1. + .6 * toward);
   vec3 aurora = max(uSky + uSkyX * n.x + uSkyY * n.y + uSkyZ * n.z, 0.);
-  float form = (.45 + .55 * rib.b + .5 * broad.b) * (1. + .6 * crest - .3 * hollow);
+  float form = (.45 + .55 * rib.b + .5 * broad.b) * (1. + .9 * crest - .35 * hollow);
 #ifdef PLAIN
   form *= vLit;
 #else
   form *= litAt(vAt.xz);
 #endif
   vec3 light = (aurora * share + uStarlight * (.7 + .3 * n.y)) * form;
-  float glint = step(.9955, chance(floor(vAt.xz * 46.))) * exp(-far * .16);
-  return ${SNOW_TONE} * (light + glint * (aurora * 2.2 + uStarlight * 4.));
+  float glint = step(.9955, chance(floor(vAt.xz * 46.))) * exp(-far * .11);
+  return ${SNOW_TONE} * (light + glint * (aurora * 6. + uStarlight * 5.));
 }
 void main() {
   vec3 to = cameraPosition - vAt;

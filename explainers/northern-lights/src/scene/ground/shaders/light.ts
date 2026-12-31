@@ -25,7 +25,7 @@ vec3 landFilm(vec3 light) {
   float full = max(max(light.r, light.g), max(light.b, 1e-6));
   float seen = 1. - exp(-full);
   vec3 tint = light / full;
-  return eyed(seen * mix(tint, vec3(1.), .14 * seen * seen), full);
+  return eyed(seen * mix(tint, vec3(1.), .14 * seen * seen), full) * mix(vec3(1.), vec3(.76, .95, 1.24), uEye);
 }
 vec3 skyTone(float height) {
   float up = clamp(height, 0., 1.);

@@ -8,7 +8,7 @@ const value = <T>(first: T): IUniform<T> => ({ value: first });
 
 const STARLIGHT = new Color(0.014, 0.036, 0.092);
 const WARM = new Color(1.1, 0.46, 0.12);
-const SNOW_PER_LIGHT = 0.42;
+const SNOW_PER_LIGHT = 0.24;
 const SHADE = { most: 0.6, from: 0.01, full: 0.2 } as const;
 const LONG_S = 8;
 const LONG_POWER = 0.6;

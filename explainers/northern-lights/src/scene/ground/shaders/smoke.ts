@@ -18,7 +18,7 @@ void main() {
   at.y += ${f(SMOKE.risesM)} * pow(age, .62) + .16 * sin(spin * 1.7 + age * 7.) * age;
   at.z += .8 * age + .3 * sin(spin * 2.3) * age;
   float size = .16 + 1.5 * pow(age, .8);
-  vThin = smoothstep(0., .05, age) * pow(1. - age, 1.5) * .3;
+  vThin = smoothstep(0., .05, age) * pow(1. - age, 1.5) * .46;
   vWarm = exp(-age * 9.);
   vec4 place = viewMatrix * vec4(upright(at), 1.);
   gl_Position = projectionMatrix * place;
