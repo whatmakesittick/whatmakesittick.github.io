@@ -52,8 +52,8 @@ const SHELL: Readonly<Record<Quality, readonly [around: number, up: number]>> = 
   small: [40, 18],
   full: [64, 28],
 };
-const VENT_M = { low: 24, high: 20 } as const;
-const FOOT_M = { low: 30, high: 64 } as const;
+const VENT_M = { low: 24, high: 26 } as const;
+const FOOT_M = { low: 32, high: 86 } as const;
 const SWING = 0.15;
 const FULL_CROWD_PX = 260;
 const FEWEST = 0.22;

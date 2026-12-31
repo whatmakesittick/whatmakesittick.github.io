@@ -55,15 +55,15 @@ void main() {
   vec2 lane = vec2(cos(turnBy), sin(turnBy)) * sqrt((jet + .3) / JETS);
   float spin = a.z * TURN;
   vec2 wide = vec2(cos(spin), sin(spin)) * sqrt(a.w);
-  vec2 way = mix(lane * .92 + wide * .27, wide * mix(.92, 1.36, a.w * a.w * a.w), stray);
+  vec2 way = mix(lane * .9 + wide * .42, wide * mix(.95, 1.5, a.w * a.w * a.w), stray);
   float aside = length(way);
-  float swing = lull(born, jet) * .8 + lull(born * 3.1, jet + 9.) * .5;
-  float speed = .99 * sqrt(2. * GRAVITY * uHeight) * (1. - .15 * aside * aside - .11 * dot(way, tiltOf(uSeed))) * (1. + uSwing * swing);
+  float swing = lull(born, jet) * .8 + lull(born * 3.1, jet + 9.) * .5 - 1.3 * fract(jet * .618 + uSeed * .37);
+  float speed = .99 * sqrt(2. * GRAVITY * uHeight) * (1. - .17 * aside * aside - .11 * dot(way, tiltOf(uSeed))) * (1. + uSwing * swing);
   speed *= mix(.5, 1.03, pow(b.x, mix(.24, .2, frail))) + .06 * step(.985, b.y);
   float apex = speed / GRAVITY;
   float falling = max(age - apex, 0.);
   float rising = min(age, apex);
-  float limit = mix(80., 9., pow(frail, .4)) * mix(.8, 1.15, b.z);
+  float limit = mix(74., 9., pow(frail, .4)) * mix(.8, 1.15, b.z);
   float up = speed * rising - .5 * GRAVITY * rising * rising - fallen(falling, limit);
   float whole = 2. * sqrt(2. * uHeight / GRAVITY);
   float flight = age / whole;
@@ -130,9 +130,8 @@ varying vec3 vOut;
 varying vec3 vSeen;
 varying float vOver;
 float wideAt(float h) {
-  float back = sqrt(1. - h);
-  float wide = uVent + (uFoot - uVent) * (.5 + .5 * back) * (.8 + .2 * back);
-  return wide * min(1., sqrt(max(1. - sqrt(h), 0.) / .17)) * (1. + .3 * exp(-h * uHeight / 14.));
+  float wide = uVent + (uFoot - uVent) * mix(1., .46, pow(h, 1.2));
+  return wide * (1. - .3 * smoothstep(.72, 1., h)) * (1. + .42 * exp(-h * uHeight / 13.));
 }
 void main() {
   float angle = position.x * TURN;
@@ -182,8 +181,9 @@ void main() {
   float finest = min(1., .95 / max(fwidth(vPlace.y), .001));
   float near = speckle(shell, finest, uSeed * .23 + uSheer * .37);
   float deep = mix(.5, speckle(heart, finest, uSeed * .23 + .5), mix(.6, 1., finest));
-  float crown = texture(uNoise, vec3(turn * 1.4 + uSeed, uTime * .06, .2)).g - .5;
-  float ends = (1. + crown * .5 + (jet - .5) * .3 - h) * mix(4., 2.6, uSheer);
+  float crown = texture(uNoise, vec3(turn * 1.1 + uSeed, uTime * .05, .2)).g;
+  float tufts = texture(uNoise, vec3(turn * 1.5 + uSeed, h * .35 - uTime * .22, .6)).a;
+  float ends = (.985 - .45 * smoothstep(.34, .72, crown) - .34 * (tufts - .5) - h) * mix(5., 3., uSheer);
   float low = smoothstep(60., 25., uHeight) * 2.;
   float rooted = smoothstep(-1., 9., vOver + (near - .5) * 14.);
   float solid = min(open * 1.7 + .12 - low, ends) + (near - .5) * mix(3.8, 2., clamp(ends, 0., 1.)) + fold * .25;
@@ -192,7 +192,7 @@ void main() {
   float cover = clamp((solid - .66) / max(fwidth(solid), .02) + .5, 0., 1.);
   if (cover < .1) discard;
   float hot = .22 + .7 * open + 1.3 * (jet - .5) - .12 * h + (deep - .5) * .9;
-  float cool = .1 + .42 * open + (near - .5) * 1.1 + fold * 1.1;
+  float cool = .19 + .4 * open + (near - .5) * 1.1 + fold * 1.1;
   float veil = smoothstep(.34, .6, near + fold * .5 - .12 * open);
   float bright = mix(mix(hot, cool, veil * .7), cool - .06 + .2 * uNight, uSheer) + uHeat + .26 * exp(-max(vOver, 0.) / 13.);
   gl_FragColor = vec4(fireTone(bright * mix(.77, 1.12, uNight)), cover);
@@ -280,7 +280,7 @@ varying vec3 vWell;
 varying vec3 vTurn;
 float domeAt(vec2 at) {
   float r = length(at);
-  float body = pow(max(1. - r * r, 0.), .7);
+  float body = pow(max(1. - r * r, 0.), .55);
   float boil = textureLod(uNoise, vec3(at * .16 + uSeed, uTime * .035), 0.).g - .5;
   float lumps = textureLod(uNoise, vec3(at * .37 + uSeed, uTime * .06), 0.).r - .5;
   return uDome * body * (1. + boil * 1.3 + lumps * .16) - 3. * smoothstep(.93, 1., r);
@@ -307,13 +307,13 @@ varying vec3 vWell;
 varying vec3 vTurn;
 void main() {
   float r = length(vWell.xy);
-  vec2 way = vWell.xy / max(r, .001);
-  float slide = r * 1.1 - uTime * .16;
-  float tears = texture(uNoise, vec3(way * r * .55, uTime * .02 + uSeed)).b;
-  float streak = texture(uNoise, vec3(way * 1.1, slide * .3)).a;
-  float skin = texture(uNoise, vec3(way * r * .3 - way * uTime * .015, uTime * .012)).g;
-  float bright = 1.3 - .34 * r * r + (skin - .5) * .8 + (streak - .5) * .2 - smoothstep(.3, .05, tears) * .2;
-  bright += .22 * (vTurn.y - .8) + uHeat;
+  vec4 broad = textureLod(uNoise, vec3(vWell.xy * .13, uTime * .02 + uSeed), 0.);
+  vec2 q = vWell.xy * (.55 + .1 * r) + (broad.ga - .5) * .7;
+  vec4 skin = texture(uNoise, vec3(q * .42, uTime * .012 + uSeed));
+  vec4 creased = texture(uNoise, vec3(q * 1.3 + skin.ga * .3, uTime * .02));
+  float patches = smoothstep(.46, .62, skin.g + (creased.g - .5) * .3 + .16 * r * r - .05);
+  float bright = 1.12 + (creased.a - .5) * .45 - patches * (.6 + .5 * (creased.g - .5)) * smoothstep(1., .75, r);
+  bright += .85 * (max(vTurn.y, .5) - .96) * smoothstep(1., .8, r) - .12 * smoothstep(.8, 1., r) + uHeat;
   gl_FragColor = vec4(fireTone(bright * mix(.8, 1.1, uNight)), 1.);
 }
 `;
@@ -325,7 +325,7 @@ varying vec2 vAt;
 void main() {
   vAt = position.xy;
   vec4 seen = modelViewMatrix * vec4(0., 0., 0., 1.);
-  seen.xy += position.xy * vec2(9., 26.) * METRE * (.4 + .6 * uFlame);
+  seen.xy += position.xy * vec2(38., 58.) * METRE * (.5 + .5 * uFlame);
   gl_Position = projectionMatrix * seen;
 }
 `;
@@ -337,11 +337,16 @@ uniform float uSeed;
 varying vec2 vAt;
 void main() {
   float up = vAt.y;
-  vec4 lick = texture(uNoise, vec3(vAt.x * .3 + uSeed, up * .35 - uTime * .55, uTime * .1));
-  float x = vAt.x + (lick.g - .5) * 1.5 * up;
-  float body = 1. - abs(x) / max(.55 * (1. - up) * (.5 + lick.r), .001);
-  float glow = clamp(body, 0., 1.) * smoothstep(0., .12, up) * smoothstep(1., .35, up);
-  vec3 tone = mix(vec3(.16, .34, 1.), vec3(1., .72, .25), smoothstep(.15, .6, up + (lick.a - .5) * .4));
-  gl_FragColor = vec4(tone * glow * uFlame * mix(.35, .9, uNight), 1.);
+  float lane = floor(vAt.x * 1.5 + .5);
+  float mine = fract(lane * .618 + uSeed * .27);
+  float flares = textureLod(uNoise, vec3(lane * .31 + uSeed, uTime * .11, .4), 0.).g;
+  float tall = (.3 + .5 * mine + .9 * (flares - .4)) * (1. - .2 * abs(lane));
+  vec4 lick = texture(uNoise, vec3(vAt.x * .8 + uSeed, up * .5 - uTime * .6, uTime * .1 + mine));
+  float x = vAt.x * 1.5 - lane - (mine - .5) * .4 + (lick.g - .5) * 1.8 * up;
+  float h = up / tall;
+  float body = 1. - abs(x) / max((.2 + .22 * mine) * pow(max(1. - h, 0.), .7) * (.5 + lick.r), .001);
+  float glow = clamp(body * 1.6, 0., 1.) * smoothstep(0., .1, h) * smoothstep(1., .45, h) * step(abs(lane), 1.);
+  vec3 tone = mix(vec3(.12, .34, 1.), vec3(1., .66, .26), smoothstep(.15, .6, h + (lick.a - .5) * .5));
+  gl_FragColor = vec4(tone * glow * uFlame * mix(.5, 1.25, uNight), 1.);
 }
 `;
