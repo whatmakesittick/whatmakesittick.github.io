@@ -6,12 +6,12 @@ uniform float uHeight;
 uniform float uFoot;
 uniform float uVent;
 uniform float uSwing;
-uniform float uHeat;
 uniform float uSeed;
 uniform vec2 uLean;
 uniform vec2 uView;
 uniform float uPixel;
 const float TURN = 6.2831853;
+float seenHeat(float bright) { return mix(bright * 1.42 - .36, bright * 1.12, uNight); }
 vec2 tiltOf(float seed) { return vec2(cos(seed * 2.4), sin(seed * 2.4)); }
 float foldAt(float turn, float drop) {
   return texture(uNoise, vec3(turn * 1.7, drop * .0016, uSeed * .31)).g - .5;
@@ -44,6 +44,7 @@ void main() {
   float late = position.y;
   float frail = pow(position.z, 5.5);
   float lap = mix(27.5, 46., smoothstep(.15, .7, frail));
+  frail = mix(pow(position.z, 2.8), frail, uNight);
   float turn = floor(uTime / lap + late);
   float born = (turn - late) * lap;
   float age = uTime - born;
@@ -90,15 +91,51 @@ void main() {
   float bright = 1.02 - age * cooling + .3 * (b.y - .5) - .12 * aside + .3 * lull(born * .4 + 60., jet + 4.);
   bright += 1.1 * foldAt(atan(drift.y, drift.x) / TURN, up + uTime * 42.) * smoothstep(0., .5, aside);
   bright -= .2 * smoothstep(.35, 1., up / max(uHeight, 1.)) * (1. - .7 * uNight);
-  bright += uHeat + .24 * exp(-max(up, 0.) / 13.);
+  bright += .24 * exp(-max(up, 0.) / 13.);
   float among = smoothstep(1.1, .5, length(drift) / uFoot);
   float felt = mix(bright, max(bright, .46 * among + .14 * b.y), uNight);
-  vTone = fireTone(felt * mix(.77, 1.12, uNight));
+  vTone = fireTone(seenHeat(felt));
   vShape = vec4(along, reach / shown, fract(b.x * 7. + b.z));
   vCover = min(size / shown, 1.) * mix(1., smoothstep(-.35, .1, bright), uNight);
   float alive = step(1., uHeight) * step(-60., up) * step(0., here.w);
   gl_Position = alive > .5 ? here : vec4(2., 2., 2., 1.);
   gl_PointSize = reach + 1.;
+}
+`;
+
+export const CINDER_VERTEX = /* glsl */ `
+${SCALE_GLSL}
+${AIR_GLSL}
+${DICE_GLSL}
+${FIRE_GLSL}
+${LAND_GLSL}
+${FOUNTAIN_GLSL}
+varying vec3 vTone;
+varying vec4 vShape;
+varying float vCover;
+const float LAP = 58.;
+void main() {
+  float turn = floor(uTime / LAP + position.y);
+  float age = uTime - (turn - position.y) * LAP;
+  vec4 a = dice(vec2(position.x + .7, turn + uSeed));
+  vec4 b = dice(vec2(position.x + 5.9, turn + uSeed));
+  float limit = mix(7., 17., a.x * a.x);
+  float up = uHeight * mix(.3, 1.06, sqrt(a.y)) - limit * age;
+  vec2 way = vec2(cos(position.z), sin(position.z)) * sqrt(a.w) * .9;
+  vec3 swirl = textureLod(uNoise, vec3(way * .3, age * .012) + b.x * .4, 0.).gra - .5;
+  vec2 drift = way * uFoot + uWind * age * mix(.75, 1.35, b.y) + swirl.xz * min(age, 20.) * 5.;
+  vec4 middle = modelMatrix * vec4(0., 0., 0., 1.);
+  float ground = (landAt(middle.xz + drift * METRE) - middle.y) / METRE;
+  vec4 here = projectionMatrix * modelViewMatrix * vec4(vec3(drift.x, up, drift.y) * METRE, 1.);
+  float size = mix(.9, 2.6, b.z * b.z * b.z) * METRE * uPixel / here.w;
+  float shown = max(size, 1.2);
+  float spin = b.w * TURN + age * mix(-3., 3., a.z);
+  vTone = fireTone(.24 - age * .06);
+  vShape = vec4(cos(spin), sin(spin), 1.6, b.x);
+  vCover = min(size / shown + .25, 1.) * smoothstep(.75, .2, uNight) * smoothstep(0., 3., age);
+  float alive = step(40., uHeight) * step(ground, up) * step(0., here.w) * step(.1, vCover);
+  gl_Position = alive > .5 ? here : vec4(2., 2., 2., 1.);
+  gl_PointSize = shown * 1.6 + 1.;
 }
 `;
 
@@ -194,8 +231,8 @@ void main() {
   float hot = .22 + .7 * open + 1.3 * (jet - .5) - .12 * h + (deep - .5) * .9;
   float cool = .19 + .4 * open + (near - .5) * 1.1 + fold * 1.1;
   float veil = smoothstep(.34, .6, near + fold * .5 - .12 * open);
-  float bright = mix(mix(hot, cool, veil * .7), cool - .06 + .2 * uNight, uSheer) + uHeat + .26 * exp(-max(vOver, 0.) / 13.);
-  gl_FragColor = vec4(fireTone(bright * mix(.77, 1.12, uNight)), cover);
+  float bright = mix(mix(hot, cool, veil * .7), cool - .06 + .2 * uNight, uSheer) + .26 * exp(-max(vOver, 0.) / 13.);
+  gl_FragColor = vec4(fireTone(seenHeat(bright)), cover);
 }
 `;
 
@@ -233,7 +270,7 @@ void main() {
   float shown = max(size, 1.);
   float pull = length(run);
   float reach = shown * 1.2 + min(pull, shown * 3.);
-  float bright = 1.12 - age * mix(.12, .4, b.w) - .25 * a.w + uHeat;
+  float bright = 1.12 - age * mix(.12, .4, b.w) - .25 * a.w;
   vTone = fireTone(bright * mix(.84, 1.12, uNight));
   vShape = vec4(pull > .01 ? run / pull : vec2(0., 1.), reach / shown, b.x);
   vCover = min(size / shown, 1.);
@@ -269,6 +306,39 @@ void main() {
 }
 `;
 
+export const EMBER_VERTEX = /* glsl */ `
+${SCALE_GLSL}
+uniform float uHeight;
+uniform vec2 uView;
+uniform float uPixel;
+uniform vec2 uOpen;
+varying vec2 vAt;
+varying float vShare;
+const float LEAST = .021;
+void main() {
+  vAt = position.xy;
+  vec4 middle = modelMatrix * vec4(0., uHeight * .45 * METRE, 0., 1.);
+  vec4 seen = viewMatrix * middle;
+  float tall = uHeight * METRE * uPixel / -seen.z / uView.y;
+  vec2 toward = normalize(cameraPosition.xz - middle.xz);
+  vShare = smoothstep(.05, .02, tall) * smoothstep(-.35, .1, dot(toward, uOpen));
+  seen.xy += position.xy * max(LEAST, tall) * uView.y * -seen.z / uPixel;
+  gl_Position = projectionMatrix * seen;
+}
+`;
+
+export const EMBER_FRAGMENT = /* glsl */ `
+uniform float uNight;
+varying vec2 vAt;
+varying float vShare;
+void main() {
+  float far = dot(vAt, vAt);
+  float edge = smoothstep(1., .5, far);
+  vec3 tone = vec3(1., .3, .05) * exp(-far * 4.5) * .75 + vec3(.9, .62, .24) * exp(-far * 22.);
+  gl_FragColor = vec4(tone * edge * vShare * mix(.55, 1., uNight), 1.);
+}
+`;
+
 export const DOME_VERTEX = /* glsl */ `
 ${SCALE_GLSL}
 ${AIR_GLSL}
@@ -301,7 +371,6 @@ void main() {
 export const DOME_FRAGMENT = /* glsl */ `
 ${AIR_GLSL}
 ${FIRE_GLSL}
-uniform float uHeat;
 uniform float uSeed;
 varying vec3 vWell;
 varying vec3 vTurn;
@@ -313,7 +382,7 @@ void main() {
   vec4 creased = texture(uNoise, vec3(q * 1.3 + skin.ga * .3, uTime * .02));
   float patches = smoothstep(.46, .62, skin.g + (creased.g - .5) * .3 + .16 * r * r - .05);
   float bright = 1.12 + (creased.a - .5) * .45 - patches * (.6 + .5 * (creased.g - .5)) * smoothstep(1., .75, r);
-  bright += .85 * (max(vTurn.y, .5) - .96) * smoothstep(1., .8, r) - .12 * smoothstep(.8, 1., r) + uHeat;
+  bright += .85 * (max(vTurn.y, .5) - .96) * smoothstep(1., .8, r) - .12 * smoothstep(.8, 1., r);
   gl_FragColor = vec4(fireTone(bright * mix(.8, 1.1, uNight)), 1.);
 }
 `;

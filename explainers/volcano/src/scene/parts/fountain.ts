@@ -9,6 +9,7 @@ import {
   PlaneGeometry,
   Points,
   RingGeometry,
+  Vector2,
   Vector3,
 } from 'three';
 import type { ShaderMaterial } from 'three';
@@ -19,10 +20,13 @@ import { LAYERS, METRE, TALLEST_M } from '../constants';
 import {
   BODY_FRAGMENT,
   BODY_VERTEX,
+  CINDER_VERTEX,
   CLOT_FRAGMENT,
   CLOT_VERTEX,
   DOME_FRAGMENT,
   DOME_VERTEX,
+  EMBER_FRAGMENT,
+  EMBER_VERTEX,
   FLAME_FRAGMENT,
   FLAME_VERTEX,
   HALO_FRAGMENT,
@@ -42,11 +46,12 @@ export interface FountainSite {
 
 export interface Fountain {
   readonly root: Group;
-  set(state: Pick<VentState, 'fountainM' | 'domeM' | 'flame'>): void;
+  set(state: Pick<VentState, 'fountainM' | 'domeM' | 'flame'>, isFar?: boolean): void;
 }
 
 const CLOTS: Readonly<Record<Quality, number>> = { software: 9000, small: 17_000, full: 37_000 };
 const SPARKS: Readonly<Record<Quality, number>> = { software: 1200, small: 2500, full: 5000 };
+const CINDERS: Readonly<Record<Quality, number>> = { software: 1200, small: 2400, full: 5000 };
 const SHELL: Readonly<Record<Quality, readonly [around: number, up: number]>> = {
   software: [32, 14],
   small: [40, 18],
@@ -60,6 +65,8 @@ const FEWEST = 0.22;
 const DOME = { mostM: 20, fromM: 40, goneM: 200, wideM: 34, rings: 22, sides: 72 } as const;
 const HALO_SIDES = 24;
 const LEAST_M = 1;
+const OVER_CLOUD = LAYERS.cloud + 0.5;
+const AWAY_FROM_COLUMN = new Vector2(0.97, 0.26);
 
 function clots(count: number, seed: number): BufferGeometry {
   const random = seededRandom(seed);
@@ -100,7 +107,6 @@ export function buildFountain(
     uDome,
     uPower,
     uFlame,
-    uHeat: { value: 0 },
     uDomeWide: { value: DOME.wideM * width },
     uSwing: { value: SWING },
     uSeed: { value: seed },
@@ -159,20 +165,34 @@ export function buildFountain(
       material({ vertexShader: FLAME_VERTEX, fragmentShader: FLAME_FRAGMENT, ...glowing }),
     ),
   );
+  const ember = unpicked(
+    new Mesh(
+      halo.geometry,
+      material(
+        { vertexShader: EMBER_VERTEX, fragmentShader: EMBER_FRAGMENT, ...glowing },
+        { uOpen: { value: AWAY_FROM_COLUMN } },
+      ),
+    ),
+  );
+  ember.onBeforeRender = (renderer, _scene, camera) => lens.measure(renderer, camera);
   halo.renderOrder = LAYERS.halo;
+  ember.renderOrder = OVER_CLOUD;
   flame.renderOrder = LAYERS.halo;
   const jet = new Group();
   jet.add(
     pointsOf(clots(Math.round(CLOTS[quality] * share), seed), CLOT_VERTEX),
     pointsOf(sparks(Math.round(SPARKS[quality] * share), seed), SPARK_VERTEX),
+    pointsOf(sparks(Math.round(CINDERS[quality] * share), seed), CINDER_VERTEX),
     bodyOf(0),
     bodyOf(1),
     halo,
+    ember,
   );
   root.add(jet, dome, flame);
   return {
     root,
-    set({ fountainM, domeM, flame: burning }) {
+    set({ fountainM, domeM, flame: burning }, isFar = false) {
+      ember.visible = isFar;
       const strength = clamp(fountainM / TALLEST_M, 0, 1);
       jet.visible = fountainM > LEAST_M;
       uHeight.value = fountainM;

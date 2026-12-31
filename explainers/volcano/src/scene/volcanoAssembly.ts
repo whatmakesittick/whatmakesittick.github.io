@@ -181,7 +181,7 @@ export function* composeVolcano(
     underground.visible = next.look === 'cut';
     fountains.forEach(({ vent, fountain, label }) => {
       const reading = next.vents[vent];
-      fountain.set(reading);
+      fountain.set(reading, next.column !== null);
       label.position.y = toUnits(reading.fountainM) * LABEL_SHARE;
     });
     third.set({ fountainM: next.vents.north.fountainM * THIRD.height, domeM: 0, flame: 0 });

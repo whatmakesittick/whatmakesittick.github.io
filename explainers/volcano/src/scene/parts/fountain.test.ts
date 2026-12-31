@@ -36,6 +36,14 @@ describe('fountain', () => {
     expect(dome.visible).toBe(true);
   });
 
+  it('glows from afar only beside an ash column', () => {
+    const ember = jet.children.at(-1)!;
+    fountain.set({ ...REST, fountainM: TALLEST_M });
+    expect(ember.visible).toBe(false);
+    fountain.set({ ...REST, fountainM: TALLEST_M }, true);
+    expect(ember.visible).toBe(true);
+  });
+
   it('draws fewer clots from far away', () => {
     fountain.set({ ...REST, fountainM: TALLEST_M });
     const near = drawnFrom(500);
