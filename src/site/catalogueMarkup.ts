@@ -27,6 +27,8 @@ const CHIP_CLASS = 'tag-chip';
 const FILTER_CLASS = 'tag-filter';
 const CARD_TAGS_CLASS = 'card-tags';
 const CARD_ITEM_CLASS = 'card-item';
+const CARD_CLASS = 'card';
+const CARD_COVER_CLASS = 'card-cover';
 const GRID_CLASS = 'cards';
 
 export const CHIP_SELECTOR = `.${CHIP_CLASS}`;
@@ -34,6 +36,8 @@ export const FILTER_SELECTOR = `.${FILTER_CLASS}`;
 export const COUNT_SELECTOR = `.${COUNT_CLASS}`;
 export const EMPTY_SELECTOR = `.${EMPTY_CLASS}`;
 export const CARD_ITEM_SELECTOR = `.${CARD_ITEM_CLASS}`;
+export const CARD_SELECTOR = `.${CARD_CLASS}`;
+export const CARD_COVER_SELECTOR = `.${CARD_COVER_CLASS}`;
 export const CARD_TITLE_SELECTOR = '.card-title';
 export const PLACEHOLDER_SELECTOR = '.card-placeholder';
 export const GRID_SELECTOR = `.${GRID_CLASS}`;
@@ -131,8 +135,10 @@ function cardLink(
   context: MarkupContext,
 ): Markup {
   const href = explainerHref(card, context.code, context.base);
-  return element('a', { class: 'card', href }, [
-    element('span', { class: 'card-cover' }, [coverImage(card, meta.title, context.base, loading)]),
+  return element('a', { class: CARD_CLASS, href }, [
+    element('span', { class: CARD_COVER_CLASS }, [
+      coverImage(card, meta.title, context.base, loading),
+    ]),
     element('h2', { class: 'card-title' }, [meta.title]),
     element('span', { class: 'card-summary' }, [meta.summary]),
   ]);
