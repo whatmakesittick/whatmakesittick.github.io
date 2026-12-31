@@ -74,7 +74,7 @@ void main() {
   vec3 look = vAt - cameraPosition;
   float far = length(look);
   vec3 d = look / far;
-  float inside = 1. - smoothstep(1., 20., away);
+  float inside = 1. - smoothstep(0., 12., away);
   vec4 broad = noiseBy(vec3(p * .031, .37), pixel * .031);
   vec4 fine = noiseBy(vec3(p * .31, .61 + slant(p)), pixel * .31);
   vec4 grit = pixel < .3 ? noiseBy(vec3(p * 1.9, .13 + slant(p)), pixel * 1.9) : vec4(.5);
@@ -118,7 +118,9 @@ void main() {
   n = normalize(n);
   vec3 rock = mix(${rgb(ROCK.plain)}, ${rgb(ROCK.tephra)}, smoothstep(.3, .7, broad.g));
   rock = mix(rock, ${rgb(ROCK.crustOld)}, smoothstep(.35, 1., steep));
-  float beyond = smoothstep(2., 20., away + (broad.g - .5) * 12.) * step(.001, away);
+  vec2 margin = min(p - uBox.xy, uBox.xy + 1. / uBox.zw - p);
+  float past = away > 0. ? away : -min(margin.x, margin.y);
+  float beyond = smoothstep(-3., 3., past + (broad.g - .5) * 15. + (fine.g - .5) * 7.);
   if (beyond > 0.) {
     vec2 slanted = vec2(p.x * .8 + p.y * .6, p.y * .8 - p.x * .6);
     float green = noiseBy(vec3(slanted * .0031, .71), pixel * .0031).g * .5 + noiseBy(vec3(p.yx * .0113, .33), pixel * .0113).g * .3 + noiseBy(vec3(slanted.yx * .043, .5), pixel * .043).g * .2;

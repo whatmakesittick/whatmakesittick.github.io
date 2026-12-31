@@ -12,18 +12,21 @@ import {
   Vector3,
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { clamp, lerp } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { namedGroup } from '@core/scene/parts';
 import {
   BLOCK,
   CUT_Z,
+  LEVEL_URAD,
+  MOMENTS,
   NEAR_ZONE_RADIUS,
   VENTS,
   blockEdgeM,
   downwindPoint,
   toMetres,
 } from '../../model';
-import type { AssemblyState, CameraView } from '../../ids';
+import type { AssemblyState, CameraView, Point } from '../../ids';
 import { DRAWING } from '../../theme';
 import { LAYERS } from '../constants';
 import {
@@ -185,7 +188,7 @@ export function buildFallout(context: PartContext, riders: Riders): Marks {
 }
 
 const LEVEL_VIEWS: readonly CameraView[] = ['depths', 'upper'];
-const LEVEL = { reach: 0.5, thick: 0.045, dash: 1.1, steps: 220, before: 0.03 } as const;
+const LEVEL = { reach: 0.5, thick: 0.045, dash: 1.1, steps: 220, before: 0.03, fill: 0.5 } as const;
 
 function buildLevel(context: PartContext): Mesh {
   const wide = BLOCK.east - BLOCK.west;
@@ -200,6 +203,7 @@ function buildLevel(context: PartContext): Mesh {
         {
           uTone: { value: displayTone(DRAWING.line) },
           uShare: { value: 0.75 },
+          uFill: { value: LEVEL.fill },
           uThick: { value: LEVEL.thick },
           uDash: { value: LEVEL.dash },
         },
@@ -218,6 +222,8 @@ function buildLevel(context: PartContext): Mesh {
   return mesh;
 }
 
+const GROWS = { from: 0.35, to: 1.7 } as const;
+const AT_THE_CUT: Point = [5.4, 0, -0.9];
 const ARROWS_AT = [
   [2, 7.2],
   [15, -13.6],
@@ -234,27 +240,32 @@ export function buildSwelling(context: PartContext, riders: Riders): Marks {
     { uTone: { value: displayTone(DRAWING.arrow) }, uShare: { value: 1 } },
     { vertexShader: FLAT_VERTEX, fragmentShader: FLAT_FRAGMENT },
   );
-  const arrows = ARROWS_AT.map(([x, z]) => {
-    const post = riders.stand(new Group(), 0.5);
-    moveTo(post, [x, 0, z]);
+  const places = ARROWS_AT.map(([x, z]): Point => [x, 0, z]);
+  const arrows = places.map((place) => {
+    const post = riders.stand(new Group(), 0.1);
+    moveTo(post, place);
     const arrow = unpicked(new Mesh(geometry, material));
     post.add(arrow);
     root.add(post);
     return arrow;
   });
-  named(context, 'groundLift', arrows[1], [0, 2.1, 0]);
+  named(context, 'groundLift', arrows[0], [0, 1, 0]);
+  const [nearest] = arrows;
   const level = buildLevel(context);
   root.add(level);
   return {
     root,
-    setState({ show, phase, minutes, look, view }: AssemblyState) {
+    setState({ show, phase, minutes, tilt, look, view }: AssemblyState) {
       root.visible = show.ground;
       level.visible = look === 'cut' && LEVEL_VIEWS.includes(view);
-      const sinks = phase === 'fountain' || (phase === 'stop' && minutes < 588);
-      arrows.forEach((arrow, index) => {
+      const rests = phase === 'overflow';
+      const sinks = phase === 'fountain' || (phase === 'stop' && minutes < MOMENTS.out);
+      if (nearest.parent) moveTo(nearest.parent, look === 'cut' ? AT_THE_CUT : places[0]);
+      arrows.forEach((arrow) => {
         arrow.rotation.x = sinks ? Math.PI : 0;
+        arrow.scale.y = sinks ? 1 : lerp(GROWS.from, GROWS.to, clamp(tilt / LEVEL_URAD, 0, 1));
         arrow.position.y = sinks ? 1.9 : 0;
-        arrow.visible = look === 'whole' || index !== 0;
+        arrow.visible = !rests;
       });
     },
   };

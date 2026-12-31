@@ -54,10 +54,16 @@ void main() {
 export const LEVEL_VERTEX = /* glsl */ `
 ${LAND_GLSL}
 varying vec2 vPlace;
+varying float vRise;
+varying float vFar;
 void main() {
-  vPlace = position.xy;
-  float level = texture(uRelief, onMap(vec2(position.x, 0.))).r;
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(position.x, level + position.y, position.z, 1.);
+  vec2 at = vec2(position.x, 0.);
+  vRise = liftAt(at);
+  vPlace = vec2(position.x, position.y + (position.y > 0. ? 1. : -1.) * abs(vRise));
+  float level = texture(uRelief, onMap(at)).r;
+  vec4 seen = modelViewMatrix * vec4(position.x, level + vPlace.y, position.z, 1.);
+  vFar = -seen.z;
+  gl_Position = projectionMatrix * seen;
 }
 `;
 
@@ -66,14 +72,19 @@ uniform vec3 uTone;
 uniform float uShare;
 uniform float uThick;
 uniform float uDash;
+uniform float uFill;
 varying vec2 vPlace;
+varying float vRise;
+varying float vFar;
 void main() {
   float pixel = max(fwidth(vPlace.y), 1e-4);
-  float thick = max(uThick, pixel * .8);
+  float thick = min(uThick, pixel) * .5 + pixel * .5;
   float line = 1. - smoothstep(thick - pixel * .5, thick + pixel * .5, abs(vPlace.y));
   float soft = fwidth(vPlace.x) / uDash;
   float dash = smoothstep(.3 + soft, .3 - soft, abs(fract(vPlace.x / uDash) - .5));
-  float share = line * dash * uShare;
+  float up = vPlace.y * sign(vRise);
+  float gap = clamp(up / pixel + .5, 0., 1.) * clamp((abs(vRise) - up) / pixel + .5, 0., 1.);
+  float share = max(line * dash * uShare, gap * uFill) * smoothstep(16., 32., vFar);
   if (share < .02) discard;
   gl_FragColor = vec4(uTone, share);
 }

@@ -184,7 +184,7 @@ describe('the controller', () => {
 
   it.each([
     ['a touch', grab],
-    ['a drag on the scrubber', () => act((state) => state.setPhase(20))],
+    ['a drag on the scrubber', () => act((state) => state.setPhase(40))],
     ['a stop of the clock', () => act((state) => state.pause())],
   ])('ends the opening at %s', async (_name, interrupt) => {
     await arrive();
@@ -263,7 +263,7 @@ describe('the controller', () => {
     frames(FRAME_S);
     grab();
     fake.rig.camera.position.x -= 12;
-    act((state) => state.setPhase(20));
+    act((state) => state.setPhase(40));
     frames(1);
     expect(offCourse()).toBeGreaterThan(5);
     act((state) => state.setLook('whole'));

@@ -7,7 +7,7 @@ import type {
   RegionId,
   VolcanoInputs,
 } from '../ids';
-import { WATCHES, isFountaining, isWithin } from './clock';
+import { WATCHES, isFountaining, isWithin, phaseAt } from './clock';
 
 export type Extent = readonly [min: number, max: number];
 export type RegionBox = Readonly<Record<'x' | 'y' | 'z', Extent>>;
@@ -25,7 +25,7 @@ export const REGIONS: Readonly<Record<RegionId, RegionBox>> = {
   vents: { x: [-1, 1.5], y: [-0.5, 1.3], z: [-2.2, 0.7] },
   crater: { x: [-6, 24], y: [-2, 7], z: [-14, 8] },
   downwindSw: { x: [-36, 8], y: [-1, 6], z: [-8, 36] },
-  downwindNe: { x: [-8, 30], y: [-1, 6], z: [-42, 8] },
+  downwindNe: { x: [-4, 42], y: [-1, 3], z: [-53, 3] },
   helens: { x: [-90, 74], y: [-34, 254], z: [-94, 92] },
   pinatubo: { x: [-130, 114], y: [-34, 368], z: [-134, 132] },
 };
@@ -43,13 +43,15 @@ const DIRECTIONS: Readonly<Record<RegionId, Direction>> = {
   vents: [0.95, 0.35, -0.3],
   crater: [0.93, 0.22, -0.36],
   downwindSw: FROM_ABOVE,
-  downwindNe: FROM_ABOVE,
+  downwindNe: [0.05, 0.95, 0.85],
   helens: [0.93, 0.1, -0.36],
   pinatubo: [0.93, 0.1, -0.36],
 };
 
 const FAR_CUT_DIRECTION: Direction = [0.45, 0.1, 0.9];
 const FAR_VIEWS: readonly CameraView[] = ['helens', 'pinatubo'];
+
+const FLAMES_FROM = 94;
 
 const CUT_VIEWS: Readonly<Record<PresetId, CameraView>> = {
   reservoir: 'depths',
@@ -83,6 +85,7 @@ function watchView({ watch, look }: VolcanoInputs): CameraView {
 
 function cutView(preset: PresetId, unit: number): CameraView {
   const view = CUT_VIEWS[preset];
+  if (preset === 'reservoir' && phaseAt(unit) === 'refill') return 'upper';
   return view === 'pipe' && !isFountaining(unit) ? 'upper' : view;
 }
 
@@ -90,6 +93,7 @@ export function viewOf(inputs: VolcanoInputs, unit: number): CameraView {
   const { preset, look, volcano, wind } = inputs;
   if (watchedNow(inputs, unit)) return watchView(inputs);
   if (volcano !== 'kilauea') return volcano;
+  if (preset === 'others' && unit >= FLAMES_FROM) return look === 'cut' ? 'throat' : 'vents';
   if (preset === 'fallout') return wind === 'trade' ? 'downwindSw' : 'downwindNe';
   if (look === 'cut') return cutView(preset, unit);
   return preset === 'height' ? 'fountain' : 'crater';

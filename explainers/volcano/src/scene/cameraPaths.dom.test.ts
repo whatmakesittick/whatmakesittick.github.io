@@ -40,7 +40,7 @@ function show([view, look]: Stand): void {
 }
 
 function poseOf([view, look]: Stand, size: ViewportSize): CameraPose {
-  return viewPose({ view, look }, assembly.region(view, 'wide'), slopesOf(size));
+  return viewPose({ ...DEEP, view, look }, assembly.region(view, 'wide'), slopesOf(size));
 }
 
 function above({ x, y, z }: Vector3): number {

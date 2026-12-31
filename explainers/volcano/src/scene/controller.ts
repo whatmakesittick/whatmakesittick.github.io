@@ -11,7 +11,7 @@ import { BLOCK, CAMERA, CUT_Z, followsPipe } from '../model';
 import { prefersReducedMotion } from '../reducedMotion';
 import type { Assembly } from './assembly';
 import { CameraGlide } from './cameraGlide';
-import { SHOTS, areaShape, titlePose, viewPose } from './cameraViews';
+import { SHOTS, areaShape, titlePose, viewPose, watchesTheGround } from './cameraViews';
 import { loadSummit } from './geometry/summitGround';
 import { isSmall } from './presentLabels';
 import type { ShownPicture } from './presentLabels';
@@ -39,6 +39,14 @@ const LOWEST_AT_THE_FACE = Math.cos(toRadians(100));
 
 function isFar(view: CameraView): boolean {
   return view === 'helens' || view === 'pinatubo';
+}
+
+function isReframed(from: AssemblyState, to: AssemblyState): boolean {
+  return (
+    from.view !== to.view ||
+    from.look !== to.look ||
+    watchesTheGround(from) !== watchesTheGround(to)
+  );
 }
 
 type Shown = Pick<AssemblyState, 'view' | 'look'>;
@@ -123,7 +131,7 @@ export class VolcanoController {
     this.playing = playing;
     this.assembly.setState(state);
     if (!this.framed) return;
-    if (state.view !== before.view || state.look !== before.look) this.present(true, before);
+    if (isReframed(before, state)) this.present(true, before);
     else {
       if (this.opening && this.isScrubbed(before, state, wasPlaying)) this.cutShort();
       this.keepFramed();
