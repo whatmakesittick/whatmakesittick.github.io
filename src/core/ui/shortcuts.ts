@@ -1,6 +1,6 @@
 import { t } from '../i18n';
 import { characterKeysOn, setCharacterKeys } from './characterKeys';
-import { html, queryAll } from './dom';
+import { html, queryAll, requireElement } from './dom';
 import { mountShellKeys, pageKey } from './keys';
 import type { ShellKeys } from './keys';
 
@@ -16,7 +16,7 @@ export interface ShortcutGroup {
 }
 
 const LIST_KEY = '?';
-const BUTTON_SELECTOR = '[data-shortcuts-button]';
+const ENTRY_SELECTOR = '[data-shortcuts-entry]';
 const TITLE_ID = 'shortcuts-title';
 const COMBINATION_SEPARATOR = '+';
 const NAMED_KEYS: Readonly<Record<string, string>> = {
@@ -114,6 +114,9 @@ export function mountShortcuts(
   const open = createPanel(root, () =>
     model ? [{ titleKey: 'keyboard.groups.model', shortcuts: model() }, pageGroup] : [pageGroup],
   );
-  queryAll(root, BUTTON_SELECTOR).forEach((button) => button.addEventListener('click', open));
+  queryAll(root, ENTRY_SELECTOR).forEach((entry) => {
+    entry.hidden = false;
+    requireElement(entry, 'button').addEventListener('click', open);
+  });
   return mountShellKeys(root, shortcutKeys(pageGroup.shortcuts));
 }

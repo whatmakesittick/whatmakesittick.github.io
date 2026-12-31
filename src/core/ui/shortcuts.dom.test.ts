@@ -3,7 +3,7 @@ import type { Timeline } from '../explainer';
 import { initI18n } from '../i18n';
 import { characterKeysOn, setCharacterKeys } from './characterKeys';
 import { requireElement } from './dom';
-import { explainerShortcuts, modelShortcuts, openSearch } from './pageShortcuts';
+import { explainerShortcuts, modelShortcuts } from './pageShortcuts';
 import { mountShortcuts } from './shortcuts';
 
 const chapters = { next: vi.fn(() => true), previous: vi.fn(() => true) };
@@ -38,9 +38,8 @@ describe('keyboard shortcuts', () => {
     vi.clearAllMocks();
     vi.spyOn(window.location, 'assign').mockImplementation(assign);
     document.body.innerHTML = `
-      <a data-catalogue-link href="https://site.example/uk/"></a>
       <nav data-next-explainer="/heart/" data-previous-explainer="/piano/"></nav>
-      <button data-shortcuts-button></button>
+      <li data-shortcuts-entry hidden><button></button></li>
     `;
     unmount = mountShortcuts(
       document,
@@ -65,13 +64,8 @@ describe('keyboard shortcuts', () => {
     expect(assign.mock.calls).toEqual([['/heart/'], ['/piano/']]);
   });
 
-  it('opens the search of the home page in the page language', () => {
-    press('/');
-    openSearch(document);
-    expect(assign.mock.calls).toEqual([
-      ['https://site.example/uk/#search'],
-      ['https://site.example/uk/#search'],
-    ]);
+  it('shows the button in the footer', () => {
+    expect(requireElement(document, '[data-shortcuts-entry]').hidden).toBe(false);
   });
 
   it('lists every key of the model and of the page', () => {
@@ -87,7 +81,6 @@ describe('keyboard shortcuts', () => {
       'F',
       'J K',
       'Shift N Shift P',
-      '/',
       '?',
     ]);
   });
@@ -101,7 +94,7 @@ describe('keyboard shortcuts', () => {
   });
 
   it('turns the character keys off and on from the list', () => {
-    requireElement(document, '[data-shortcuts-button]').click();
+    requireElement(document, '[data-shortcuts-entry] button').click();
     const toggle = () => requireElement<HTMLInputElement>(panel(), '[role="switch"]');
     toggle().click();
     expect(characterKeysOn()).toBe(false);
@@ -110,7 +103,7 @@ describe('keyboard shortcuts', () => {
     press('?');
     expect(chapters.next).not.toHaveBeenCalled();
     expect(panel().open).toBe(false);
-    requireElement(document, '[data-shortcuts-button]').click();
+    requireElement(document, '[data-shortcuts-entry] button').click();
     expect(toggle().checked).toBe(false);
     toggle().click();
     expect(characterKeysOn()).toBe(true);

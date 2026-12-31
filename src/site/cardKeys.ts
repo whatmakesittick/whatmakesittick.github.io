@@ -6,12 +6,21 @@ import { CARD_ITEM_SELECTOR } from './catalogueMarkup';
 const CARD_SELECTOR = '.card';
 const SHOWN_CARDS_SELECTOR = `${CARD_ITEM_SELECTOR}:not([hidden]) ${CARD_SELECTOR}`;
 
-export const CARD_SHORTCUTS: readonly Shortcut[] = [
-  { labelKey: 'keyboard.enterCards', keys: ['↓'] },
-  { labelKey: 'keyboard.moveCards', keys: ['←', '→', '↑', '↓'] },
-  { labelKey: 'keyboard.openCard', keys: ['Enter'] },
-  { labelKey: 'catalogue.clearSearch', keys: ['Escape'] },
-];
+export function catalogueShortcuts(search: HTMLInputElement): Shortcut[] {
+  return [
+    {
+      labelKey: 'catalogue.search',
+      keys: ['/'],
+      run: () => {
+        search.focus();
+        return true;
+      },
+    },
+    { labelKey: 'keyboard.moveCards', keys: ['←', '→', '↑', '↓'] },
+    { labelKey: 'keyboard.openCard', keys: ['Enter'] },
+    { labelKey: 'catalogue.clearSearch', keys: ['Escape'] },
+  ];
+}
 
 function columnCount(cards: readonly HTMLElement[]): number {
   const top = (card: HTMLElement) => card.getBoundingClientRect().top;
@@ -25,35 +34,38 @@ function cardBelow(cards: readonly HTMLElement[], index: number): HTMLElement | 
   return isLastRow ? undefined : (cards[index + columns] ?? cards.at(-1));
 }
 
-export function mountCardKeys(container: HTMLElement, search: HTMLInputElement): void {
+function firstInView(cards: readonly HTMLElement[]): HTMLElement | undefined {
+  return cards.find((card) => card.getBoundingClientRect().top >= 0);
+}
+
+const STEPS: Readonly<
+  Record<string, (cards: readonly HTMLElement[], index: number) => HTMLElement | undefined>
+> = {
+  arrowleft: (cards, index) => cards[index - 1],
+  arrowright: (cards, index) => cards[index + 1],
+  arrowup: (cards, index) => cards[index - columnCount(cards)],
+  arrowdown: cardBelow,
+};
+
+export function mountCardKeys(
+  root: Document,
+  container: HTMLElement,
+  search: HTMLInputElement,
+): void {
   const shownCards = () => queryAll(container, SHOWN_CARDS_SELECTOR);
 
-  const neighbour = (card: HTMLElement, key: string | undefined): HTMLElement | undefined => {
-    const cards = shownCards();
-    const index = cards.indexOf(card);
-    switch (key) {
-      case 'arrowleft':
-        return cards[index - 1];
-      case 'arrowright':
-        return cards[index + 1];
-      case 'arrowdown':
-        return cardBelow(cards, index);
-      case 'arrowup':
-        return cards[index - columnCount(cards)] ?? search;
-      default:
-        return undefined;
-    }
-  };
-
-  const moveTo = (element: HTMLElement | undefined, event: KeyboardEvent) => {
-    if (!element) return;
+  const moveTo = (card: HTMLElement | undefined, event: KeyboardEvent) => {
+    if (!card) return;
     event.preventDefault();
-    element.focus();
+    card.focus();
   };
 
-  container.addEventListener('keydown', (event) => {
-    if (!(event.target instanceof HTMLElement) || !event.target.matches(CARD_SELECTOR)) return;
-    moveTo(neighbour(event.target, pageKey(event)), event);
+  root.addEventListener('keydown', (event) => {
+    const step = STEPS[pageKey(event) ?? ''];
+    if (!step || event.shiftKey) return;
+    const cards = shownCards();
+    const index = cards.findIndex((card) => card === root.activeElement);
+    moveTo(index === -1 ? firstInView(cards) : step(cards, index), event);
   });
   search.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowDown' && !event.isComposing) moveTo(shownCards()[0], event);

@@ -339,8 +339,9 @@ touch screens.
 | F, Escape             | Explainers | Full screen                                         |
 | J, K                  | Explainers | Next and previous chapter                           |
 | Shift+N, Shift+P      | Explainers | Next and previous explainer, in the home page order |
-| `/`, `?`              | Every page | Search, list of the shortcuts                       |
-| Down, then arrows     | Home page  | From the search into the cards, over the cards      |
+| `/`                   | Home page  | Search                                              |
+| Arrows                | Home page  | Over the cards, from anywhere on the page           |
+| `?`                   | Both       | List of the shortcuts                               |
 
 - The keys are the same in every explainer; an explainer never adds its own. So every dock has a `labels` toggle, and
   its hint is the only one that names a key; `shortcutHints.dom.test.ts` checks it.

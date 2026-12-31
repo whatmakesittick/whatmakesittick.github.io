@@ -182,7 +182,7 @@ export async function mountCards(
   form.addEventListener('keydown', (event) => {
     if (event.key === CLEAR_SEARCH_KEY && !event.isComposing && view.query) clearSearch();
   });
-  mountCardKeys(container, searchInput(root));
+  mountCardKeys(root, container, searchInput(root));
   form.addEventListener('reset', (event) => {
     event.preventDefault();
     clearSearch();

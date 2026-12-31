@@ -4,27 +4,7 @@ import { jumpablePhases, phaseShortcut } from './phases';
 import type { ChapterSteps } from './sections';
 import type { Shortcut } from './shortcuts';
 
-export const SEARCH_HASH = '#search';
-
-const CATALOGUE_LINK_SELECTOR = 'a[data-catalogue-link]';
 const NEIGHBOURS_SELECTOR = '[data-next-explainer]';
-const SEARCH_LABEL_KEY = 'catalogue.search';
-
-export function searchShortcut(search: () => void): Shortcut {
-  return {
-    labelKey: SEARCH_LABEL_KEY,
-    keys: ['/'],
-    run: () => {
-      search();
-      return true;
-    },
-  };
-}
-
-export function openSearch(root: Document): void {
-  const { href } = requireElement<HTMLAnchorElement>(root, CATALOGUE_LINK_SELECTOR);
-  window.location.assign(`${href}${SEARCH_HASH}`);
-}
 
 export function explainerShortcuts(root: Document, chapters: ChapterSteps): Shortcut[] {
   const { nextExplainer = '', previousExplainer = '' } = requireElement(
@@ -45,7 +25,6 @@ export function explainerShortcuts(root: Document, chapters: ChapterSteps): Shor
         return true;
       },
     },
-    searchShortcut(() => openSearch(root)),
   ];
 }
 

@@ -6,8 +6,6 @@ import type { Dictionary, LocaleLoaders } from '@core/i18n';
 import { loadersByLanguage } from '@core/i18n/loader';
 import { mountFooter } from '@core/ui/footer';
 import { mountLanguage } from '@core/ui/language';
-import { openSearch, searchShortcut } from '@core/ui/pageShortcuts';
-import { mountShortcuts } from '@core/ui/shortcuts';
 import { mountSiteLinks } from '@core/ui/siteLinks';
 import { mountThemeToggle } from '@core/ui/themeToggle';
 import { followSystemTextSize } from '@core/ui/textSize';
@@ -29,7 +27,6 @@ function mountAbout(): void {
   mountLanguage(document, ABOUT_LANGUAGES);
   mountSiteLinks(document);
   mountFooter(document, TITLE_KEY);
-  mountShortcuts(document, [searchShortcut(() => openSearch(document))]);
 }
 
 followSystemTextSize();
