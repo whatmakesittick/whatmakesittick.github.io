@@ -173,7 +173,7 @@ export function* composeVolcano(
     ruler,
   ];
   air.uniforms.uTime.value = STILL_TIME;
-  const pace = new Pace(() => plume.cloud.simplify());
+  const pace = new Pace(plume.cloud);
   let state = first;
   const takeState = (next: AssemblyState): void => {
     state = next;
@@ -194,7 +194,7 @@ export function* composeVolcano(
     groundAt: (x, z) => terrain.groundAt(x, z),
     setState: takeState,
     update(deltaSeconds) {
-      if (!stillness) pace.watch(deltaSeconds);
+      if (!stillness && plume.mesh.visible) pace.watch(deltaSeconds);
       let moving = false;
       units.forEach((unit) => {
         if (unit.update?.(deltaSeconds)) moving = true;
