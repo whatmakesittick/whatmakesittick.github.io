@@ -23,6 +23,7 @@ const fakes = vi.hoisted(() => ({
   pipeAt: null as unknown as () => Vector3,
   warmUp: vi.fn(),
   layGround: vi.fn(),
+  redraw: vi.fn(),
   dispose: vi.fn(),
   loadSummit: vi.fn(),
 }));
@@ -49,6 +50,8 @@ vi.mock('./assembly', () => ({
         region: (id: CameraView) => regionBox(id, pipe.object.position),
         chaseTarget: () => pipe.object,
         layGround: fakes.layGround,
+        redraw: fakes.redraw,
+        covers: () => [],
         warmUp: fakes.warmUp,
         dispose: fakes.dispose,
       };
@@ -57,7 +60,8 @@ vi.mock('./assembly', () => ({
 
 function fakeShell(size: ViewportSize) {
   const resizes = new Set<(size: ViewportSize) => void>();
-  const rig = new CameraRig(document.createElement('canvas'), {
+  const canvas = document.createElement('canvas');
+  const rig = new CameraRig(canvas, {
     fov: CAMERA.fov,
     near: CAMERA.near,
     far: CAMERA.far,
@@ -70,7 +74,7 @@ function fakeShell(size: ViewportSize) {
   const invalidate = vi.fn();
   const viewport = {
     quality: { software: true },
-    renderer: { compileAsync: vi.fn(async () => {}) },
+    renderer: { compileAsync: vi.fn(async () => {}), domElement: canvas },
     onResize: (listener: (size: ViewportSize) => void) => {
       listener(size);
       resizes.add(listener);
@@ -83,7 +87,7 @@ function fakeShell(size: ViewportSize) {
   };
   const parts = { scene, labels, rig, viewport, invalidate };
   const shell = parts as unknown as VolcanoControllerDependencies;
-  return { shell, scene, labels, rig, resizes, resize, invalidate };
+  return { shell, scene, labels, rig, resizes, resize, invalidate, canvas };
 }
 
 describe('the controller', () => {
@@ -337,6 +341,30 @@ describe('the controller', () => {
     await vi.waitFor(() => expect(warned).toHaveBeenCalledOnce());
     expect(fakes.layGround).not.toHaveBeenCalled();
     warned.mockRestore();
+  });
+
+  it('closes the picture of the ground that comes too late', async () => {
+    await arrive();
+    const close = vi.fn();
+    let land = (_ground: unknown): void => {};
+    fakes.loadSummit.mockReturnValue(new Promise((resolve) => (land = resolve)));
+    frames(FRAME_S);
+    await vi.waitFor(() => expect(fakes.loadSummit).toHaveBeenCalled());
+    volcano.dispose();
+    land({ colours: { close } });
+    await vi.waitFor(() => expect(close).toHaveBeenCalledOnce());
+    expect(fakes.layGround).not.toHaveBeenCalled();
+  });
+
+  it('draws the ground again after the browser took the graphics away', () => {
+    const { canvas, invalidate } = fake;
+    invalidate.mockClear();
+    canvas.dispatchEvent(new Event('webglcontextrestored'));
+    expect(fakes.redraw).toHaveBeenCalledOnce();
+    expect(invalidate).toHaveBeenCalledOnce();
+    volcano.dispose();
+    canvas.dispatchEvent(new Event('webglcontextrestored'));
+    expect(fakes.redraw).toHaveBeenCalledOnce();
   });
 
   it('cleans up after itself', () => {

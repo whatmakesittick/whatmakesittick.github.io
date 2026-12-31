@@ -28,6 +28,7 @@ export interface Assembly {
   region(id: RegionId, shape: AreaShape): Box3;
   chaseTarget(): Object3D;
   layGround(ground: SummitGround): void;
+  redraw(): void;
   warmUp(compile: Compile): void;
   dispose(): void;
 }

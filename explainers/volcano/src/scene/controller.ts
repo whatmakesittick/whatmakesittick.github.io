@@ -32,6 +32,7 @@ export const OPENING_S = { hold: 1.5, back: 4 } as const;
 const OPENING_TOTAL_S = OPENING_S.hold + OPENING_S.back;
 const CREEP = 0.035;
 const CLOCK_STEP = 0.5;
+const RESTORED = 'webglcontextrestored';
 const ABOVE_GROUND = 0.15;
 const LOWEST_OVER_LAND = Math.sin(toRadians(5));
 const ANY_DISTANCE = { min: 0, max: Infinity } as const;
@@ -89,12 +90,15 @@ export class VolcanoController {
 
   constructor(dependencies: VolcanoControllerDependencies) {
     const { rig, viewport } = dependencies;
+    const canvas = viewport.renderer.domElement;
     this.dependencies = dependencies;
     this.shape = areaShape(rig.framing());
     this.removers = [
       viewport.onResize((size) => this.fitAgain(size)),
       () => rig.controls.removeEventListener('start', this.leaveToReader),
+      () => canvas.removeEventListener(RESTORED, this.drawAnew),
     ];
+    canvas.addEventListener(RESTORED, this.drawAnew);
     rig.controls.addEventListener('start', this.leaveToReader);
   }
 
@@ -189,7 +193,10 @@ export class VolcanoController {
 
   private async layFineGround(assembly: Assembly): Promise<void> {
     const ground = await loadSummit();
-    if (this.assembly !== assembly) return;
+    if (this.assembly !== assembly) {
+      ground.colours?.close();
+      return;
+    }
     assembly.layGround(ground);
     this.dependencies.invalidate();
   }
@@ -330,6 +337,11 @@ export class VolcanoController {
     } else if (reshaped || !this.movedByReader) this.present(!reshaped, this.state ?? undefined);
     else this.holdLimits();
   }
+
+  private readonly drawAnew = (): void => {
+    this.assembly?.redraw();
+    this.dependencies.invalidate();
+  };
 
   private readonly leaveToReader = (): void => {
     if (this.opening) {

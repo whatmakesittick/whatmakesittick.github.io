@@ -89,9 +89,19 @@ describe('assembly', () => {
     build();
     expect(assembly.groundAt(0, 0)).toBe(0);
     expect(assembly.groundAt(12, -5)).toBeLessThan(-0.6);
-    const fine = { groundAt: () => 0.7, colours: null } as unknown as SummitGround;
+    const close = vi.fn();
+    const fine: SummitGround = {
+      box: { westM: 100, eastM: 100, northM: 100, southM: 100 },
+      columns: 2,
+      rows: 2,
+      heights: new Float32Array(4).fill(0.7),
+      colours: { width: 1, height: 1, close },
+      groundAt: () => 0.7,
+    };
     assembly.layGround(fine);
     expect(assembly.groundAt(12, -5)).toBe(0.7);
+    assembly.dispose();
+    expect(close).toHaveBeenCalledOnce();
   });
 
   it('compiles something hidden before it is needed', () => {

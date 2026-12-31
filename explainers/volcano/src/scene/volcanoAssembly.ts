@@ -204,6 +204,7 @@ export function* composeVolcano(
       terrain.lay(fine);
       riders.place();
     },
+    redraw: () => terrain.forget(),
     warmUp(compile) {
       compileHidden(root, compile);
       plume.cloud.warmUp();
