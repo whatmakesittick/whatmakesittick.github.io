@@ -39,16 +39,16 @@ interface Effort {
 }
 
 const EFFORTS: Readonly<Record<Quality, readonly Effort[]>> = {
-  software: [{ pixels: 30_000, steps: 24, picturesPerSecond: 5, framesPerPicture: 1 }],
+  software: [{ pixels: 30_000, steps: 46, picturesPerSecond: 5, framesPerPicture: 1 }],
   small: [
-    { pixels: 72_000, steps: 34, picturesPerSecond: 12, framesPerPicture: 3 },
-    { pixels: 48_000, steps: 28, picturesPerSecond: 8, framesPerPicture: 4 },
-    { pixels: 32_000, steps: 24, picturesPerSecond: 5, framesPerPicture: 5 },
+    { pixels: 72_000, steps: 42, picturesPerSecond: 12, framesPerPicture: 3 },
+    { pixels: 48_000, steps: 38, picturesPerSecond: 8, framesPerPicture: 4 },
+    { pixels: 32_000, steps: 34, picturesPerSecond: 5, framesPerPicture: 5 },
   ],
   full: [
     { pixels: 150_000, steps: 50, picturesPerSecond: 18, framesPerPicture: 2 },
-    { pixels: 90_000, steps: 40, picturesPerSecond: 14, framesPerPicture: 3 },
-    { pixels: 55_000, steps: 32, picturesPerSecond: 8, framesPerPicture: 4 },
+    { pixels: 90_000, steps: 44, picturesPerSecond: 14, framesPerPicture: 3 },
+    { pixels: 55_000, steps: 38, picturesPerSecond: 8, framesPerPicture: 4 },
   ],
 };
 
@@ -86,7 +86,7 @@ function takeShape(form: ShapeUniforms, shape: CloudShape): void {
   form.uFoot.value.set(...foot);
   form.uSpan.value.set(...span);
   form.uBody.value.set(startM, topM, growth, bend);
-  if (cap) form.uCap.value.set(cap.atM, cap.thickM, cap.spreadM, 1);
+  if (cap) form.uCap.value.set(cap.atM, cap.thickM, cap.spreadM, cap.settled);
   else form.uCap.value.w = 0;
 }
 
@@ -229,13 +229,27 @@ export function buildCloud(context: PartContext): Cloud {
   let frames = 0;
   let lastTime = Number.NaN;
   let waiting = false;
+  let readiness: 'cold' | 'warming' | 'ready' = 'cold';
+  const warm = (renderer: WebGLRenderer): void => {
+    readiness = 'warming';
+    void into(renderer, () => renderer.compileAsync(pass, flat)).then(() => {
+      readiness = 'ready';
+    });
+  };
   const isDue = (moving: boolean, tick: number, version: number, isPaused: boolean): boolean => {
     if (drawnVersion < 0) return true;
-    if (moving) return frames >= efforts[level].framesPerPicture;
+    const rested = frames >= efforts[level].framesPerPicture;
+    if (moving) return rested;
     if (!now.isLike(drawn)) return true;
-    return tick !== drawnTick || (version !== drawnVersion && isPaused);
+    if (isPaused) return tick !== drawnTick || version !== drawnVersion;
+    return rested && tick !== drawnTick;
   };
   mesh.onBeforeRender = (renderer, _scene, camera) => {
+    if (readiness !== 'ready') {
+      waiting = true;
+      if (readiness === 'cold') warm(renderer);
+      return;
+    }
     if (fit(renderer)) drawnVersion = -1;
     const time: number = air.uniforms.uTime.value;
     const isPaused = time === lastTime;

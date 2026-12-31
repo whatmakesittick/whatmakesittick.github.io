@@ -41,9 +41,11 @@ describe('cloud', () => {
   const camera = createCamera();
   const { uTime } = context.air.uniforms;
 
-  beforeEach(() => {
+  beforeEach(async () => {
     cloud.show(SHAPE, LOOK);
     uTime.value = 10;
+    show(cloud.mesh, camera, renderer);
+    await Promise.resolve();
     show(cloud.mesh, camera, renderer);
     show(cloud.mesh, camera, renderer);
     render.mockClear();
@@ -70,6 +72,18 @@ describe('cloud', () => {
     uTime.value = 11;
     show(cloud.mesh, camera, renderer);
     expect(render).toHaveBeenCalledOnce();
+  });
+
+  it('waits for its shader before the first picture', async () => {
+    const cold = buildCloud(context);
+    cold.show(SHAPE, LOOK);
+    show(cold.mesh, camera, renderer);
+    expect(render).not.toHaveBeenCalled();
+    expect(cold.isUnfinished()).toBe(true);
+    await Promise.resolve();
+    show(cold.mesh, camera, renderer);
+    expect(render).toHaveBeenCalledOnce();
+    expect(cold.isUnfinished()).toBe(false);
   });
 
   it('steps down from the full picture, never below the simplest', () => {

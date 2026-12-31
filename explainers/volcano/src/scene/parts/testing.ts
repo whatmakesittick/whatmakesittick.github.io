@@ -25,6 +25,7 @@ export function createFakeRenderer(render = () => undefined): WebGLRenderer {
     getRenderTarget: () => null,
     setRenderTarget: () => undefined,
     getDrawingBufferSize: (size: Vector2) => size.set(SCREEN.width, SCREEN.height),
+    compileAsync: () => Promise.resolve(),
     render,
   } as unknown as WebGLRenderer;
 }

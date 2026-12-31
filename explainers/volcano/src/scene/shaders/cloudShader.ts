@@ -62,7 +62,7 @@ Gas gasPlace(vec3 p) {
   gas.off = gas.from;
   vec2 span = uSpan * smoothstep(.5, 0., gas.up / uBody.y);
   gas.off -= span * clamp(dot(gas.off, span) / max(dot(span, span), 1.), -.5, .5);
-  float head = max(gas.up / uBody.y - .62, 0.) / .38;
+  float head = max(gas.up / uBody.y - mix(.62, .88, uCap.w), 0.) / mix(.38, .13, uCap.w);
   float below = max(-gas.up, 0.) / (uBody.x * 1.5);
   float far = sqrt(dot(gas.off, gas.off) / (gas.wide * gas.wide) + head * head + below * below);
   if (uCap.w > 0.) {
@@ -169,6 +169,7 @@ void main() {
   float clear = 1.;
   float farSum = 0.;
   bool fresh = true;
+  float longer = max(1., 46. / float(uSteps));
   for (int i = 0; i < uSteps && at < last; i++) {
     vec3 p = uEye + d * at;
     Gas gas = gasPlace(p);
@@ -180,13 +181,14 @@ void main() {
     float dust = uDust.x > 0. ? dustPlace(lee, above) : 9.;
     float gap = min(gasGap, min(uDust.x > 0. ? (dust - 1.42) * uDust.z * .6 : 1e6, uVeil.x > 0. ? (veil - 1.) * 50. : 1e6));
     if (gap > 0.) {
-      at += max(gap * .85, 10.);
+      at += max(gap * .85, 10. * longer);
       fresh = true;
       continue;
     }
     float stride = gasGap <= 0. ? gas.wide * .15 : 1e6;
     if (dust <= 1.42) stride = min(stride, uDust.z * .13);
     if (veil <= 1.) stride = min(stride, 38.);
+    stride *= longer;
     if (fresh) {
       fresh = false;
       at += stride * jitter;
@@ -226,7 +228,7 @@ void main() {
         warm *= .12 + 1.1 * exp(-gasDense(gasPlace(p + toFire * gas.wide * .16), true) * uDense * .16);
       }
       lit += warm;
-      float take = 1. - exp(-loss * (gasIs > .05 ? min(stride, gas.wide * .085) : stride));
+      float take = 1. - exp(-loss * (gasIs > .05 ? min(stride, gas.wide * .085 * longer) : stride));
       light += clear * take * tone * lit;
       farSum += clear * take * at;
       clear *= 1. - take;
@@ -235,7 +237,7 @@ void main() {
         break;
       }
     }
-    at += gasIs > .05 ? min(stride, gas.wide * .085) : stride;
+    at += gasIs > .05 ? min(stride, gas.wide * .085 * longer) : stride;
   }
   float cover = 1. - clear;
   if (cover < .003) return;

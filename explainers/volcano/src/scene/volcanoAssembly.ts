@@ -28,6 +28,7 @@ import type { PartContext, Quality, SceneGroup, SceneUnit } from './parts/contex
 import { buildFountain } from './parts/fountain';
 import { buildGround } from './parts/ground';
 import { buildFallout, buildSwelling } from './parts/marks';
+import { Pace } from './parts/pace';
 import { buildPlume } from './parts/plume';
 import { Riders } from './parts/riders';
 import { buildRock } from './parts/rock';
@@ -173,6 +174,7 @@ export function* composeVolcano(
     ruler,
   ];
   air.uniforms.uTime.value = STILL_TIME;
+  const pace = new Pace(() => plume.cloud.simplify());
   let state = first;
   const takeState = (next: AssemblyState): void => {
     state = next;
@@ -193,6 +195,7 @@ export function* composeVolcano(
     groundAt: (x, z) => terrain.groundAt(x, z),
     setState: takeState,
     update(deltaSeconds) {
+      if (!stillness) pace.watch(deltaSeconds);
       let moving = false;
       units.forEach((unit) => {
         if (unit.update?.(deltaSeconds)) moving = true;

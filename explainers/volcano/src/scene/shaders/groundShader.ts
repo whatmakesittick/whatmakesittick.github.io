@@ -76,7 +76,9 @@ void main() {
     relief = textureLod(uRelief, same, 0.);
     relief.yz *= inside * mix(vec2(1.), vec2(-1.), step(.001, abs(p - near)));
     shade = textureLod(uShade, onMap(near), 0.);
-    photo = textureGrad(uColours, same, dFdx(p) * uBox.zw, dFdy(p) * uBox.zw * (1. + .2 * away)).rgb;
+    vec2 texels = vec2(textureSize(uColours, 0)) * uBox.zw;
+    float spread = sqrt(length(dFdx(p) * texels) * length(dFdy(p) * texels)) * (1. + .2 * away);
+    photo = textureLod(uColours, same, log2(max(spread, 1.)) - .25).rgb;
     photo = mix(vec3(dot(photo, vec3(.3, .6, .1))), photo, .55) * 1.15;
     photo += vec3(.026, .023, .0215) * smoothstep(.028, .0, dot(photo, vec3(.3, .6, .1)));
   }

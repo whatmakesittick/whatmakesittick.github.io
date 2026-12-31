@@ -37,7 +37,6 @@ const SHADES: Readonly<Record<Quality, { readonly side: number; readonly steps: 
   full: { side: 384, steps: 28 },
 };
 const SUN_MOVED = 0.006;
-const ANISOTROPY = 2;
 
 function boxUniform({ westM, northM, eastM, southM }: SummitBox): Vector4 {
   return new Vector4(
@@ -76,7 +75,6 @@ function pictureOf(image: ImageBitmap): Texture {
   picture.flipY = false;
   picture.minFilter = LinearMipmapLinearFilter;
   picture.magFilter = LinearFilter;
-  picture.anisotropy = ANISOTROPY;
   picture.needsUpdate = true;
   return picture;
 }
@@ -191,9 +189,5 @@ export class Terrain {
     renderer.setRenderTarget(before);
     this.shadedFor.copy(sun);
     this.stale = false;
-  }
-
-  prepare(renderer: WebGLRenderer): void {
-    this.passes.forEach((pass) => renderer.compile(pass, this.flat));
   }
 }
