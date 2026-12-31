@@ -56,7 +56,7 @@ void main() {
   if (${is(KIND.rock)}) {
     n = normalize(n + (vec3(fine.r, fine.b, fine.g) - .5) * .7);
     tone *= .6 + .8 * fine.b;
-    crown = smoothstep(.22, .5, vNormal.y + (fine.a - .5) * .7);
+    crown = smoothstep(.1, .34, vNormal.y - .12 * vNormal.x + (fine.a - .5) * .5);
     tone *= 1.6;
   } else if (${is(KIND.log)}) {
     tone *= .6 + .8 * fine.a;

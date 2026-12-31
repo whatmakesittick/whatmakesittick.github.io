@@ -18,7 +18,7 @@ uniform sampler2D uPicture, uGlow, uNoise;
 uniform vec2 uPictureSize;
 ${LIGHT_GLSL}
 vec3 smoothly(sampler2D from, vec2 at) {
-#ifdef COARSE
+#ifdef PLAIN
   vec2 place = at * uPictureSize - .5;
   vec2 cell = floor(place), part = place - cell;
   vec2 low = part * (part * (.5 - part / 6.) - .5) + 1. / 6.;

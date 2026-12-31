@@ -1,7 +1,12 @@
-export const EYE = { small: 1.6 } as const;
+import { Vector3 } from 'three';
+import { EYE_M } from '../../model';
+
+export const EYE = new Vector3(0, EYE_M, 0);
 export const SHRINK = 1e-2;
 export const STARS_M = 12_000;
 export const NOISE_TILE = 128;
+export const SHARP = { full: 8, software: 1 } as const;
+export const DOTS = { high: 560, most: 2.4 } as const;
 
 export const LAYERS = {
   solids: 1,
@@ -37,3 +42,13 @@ export const CLEAR_ICE = [
 
 export const CLOCK_WRAP_S = 3600;
 export const EASE_S = { stand: 0.25, eye: 0.6, lines: 0.3 } as const;
+
+export const SHADOWS = [
+  { azimuthDeg: 352, metres: 46, wide: 3.4, long: 13 },
+  { azimuthDeg: 60, metres: 11, wide: 1, long: 13 },
+  { azimuthDeg: 70, metres: 13, wide: 1.1, long: 14 },
+  { azimuthDeg: 56, metres: 9.4, wide: 1, long: 2.6 },
+  { azimuthDeg: 38, metres: 3.2, wide: 0.2, long: 2.6 },
+] as const;
+
+export const SMOKE = { puffs: 26, blownM: 9, risesM: 2.6 } as const;

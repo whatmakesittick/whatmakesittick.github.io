@@ -49,7 +49,7 @@ export interface Noise {
   at(x: number, y: number): number;
 }
 
-export function* noiseTile(): Steps<Noise> {
+export function* noiseTile(anisotropy: number): Steps<Noise> {
   const random = seededRandom(SEED);
   const fields = OCTAVES.map((cells) => gradientField(cells, random));
   const grain = gradientField(GRAIN_CELLS, random);
@@ -80,7 +80,7 @@ export function* noiseTile(): Steps<Noise> {
   texture.magFilter = LinearFilter;
   texture.minFilter = LinearMipmapLinearFilter;
   texture.generateMipmaps = true;
-  texture.anisotropy = 8;
+  texture.anisotropy = anisotropy;
   texture.needsUpdate = true;
   return {
     texture,

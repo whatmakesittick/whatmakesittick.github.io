@@ -5,7 +5,7 @@ import { toneOf } from './glsl';
 export const LIGHT_GLSL = /* glsl */ `
 uniform vec3 uSky, uSkyX, uSkyY, uSkyZ;
 uniform vec3 uStarlight;
-uniform float uBright, uEye, uPerKr;
+uniform float uNight, uEye, uPerKr;
 uniform vec3 uWindow;
 const vec3 LUMA = vec3(.24, .67, .09);
 ${AURORA_FILM}
@@ -22,13 +22,13 @@ vec3 eyed(vec3 tone, float light) {
 }
 vec3 landFilm(vec3 light) {
   float full = max(max(light.r, light.g), max(light.b, 1e-6));
-  float seen = 1. - exp(-full * uBright);
+  float seen = 1. - exp(-full);
   vec3 tint = light / full;
   return eyed(seen * mix(tint, vec3(1.), .28 * seen * seen), full);
 }
 vec3 skyTone(float height) {
   float up = clamp(height, 0., 1.);
-  return mix(${toneOf(SKY.horizon)}, ${toneOf(SKY.zenith)}, 1. - exp(-up * 3.4)) * uBright;
+  return mix(${toneOf(SKY.horizon)}, ${toneOf(SKY.zenith)}, 1. - exp(-up * 3.4)) * uNight;
 }
 vec3 hazed(vec3 tone, float metres) {
   return mix(skyTone(0.) * .8, tone, exp(-metres * .00085));

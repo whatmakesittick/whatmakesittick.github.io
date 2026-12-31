@@ -24,7 +24,7 @@ const NEAR: readonly Boulder[] = [
 ];
 const FAR = { count: 26, from: 292, spread: 110 } as const;
 const RINGS = [0, 0.2, 0.45, 0.68, 0.86, 0.97, 1] as const;
-const SIDES = { near: 14, far: 7 } as const;
+const SIDES = { near: 20, far: 7 } as const;
 const SEED = 77;
 
 function stone(solids: Solids, noise: Noise, size: number, sides: number, seed: number): void {
@@ -34,10 +34,10 @@ function stone(solids: Solids, noise: Noise, size: number, sides: number, seed: 
     return Array.from({ length: sides }, (_, side) => {
       const turn = (-FULL_TURN * side) / sides;
       const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
-      const rough = 1 + 0.42 * noise.at(cos * 9 + seed * 7 + y * 6, sin * 9 + seed * 3 - y * 5);
+      const rough = 1 + 0.6 * noise.at(cos * 7 + seed * 7 + y * 6, sin * 7 + seed * 3 - y * 5);
       return [
-        cos * out * rough * size * 1.3,
-        (y * rough - 0.25) * size * 0.72,
+        cos * out * rough * size * 1.12,
+        (y * rough - 0.22) * size * 0.86,
         sin * out * rough * size,
       ];
     });

@@ -12,17 +12,17 @@ export interface GroundContext extends MeshContext<PartGroup<PartId>> {
   readonly uniforms: GroundUniforms;
   readonly noise: Noise;
   readonly relief: Relief;
-  readonly plain: boolean;
+  readonly software: boolean;
+  readonly small: boolean;
 }
 
 export function shaded(
   context: Pick<GroundContext, 'materials' | 'tracker' | 'uniforms'>,
   group: PartGroup<PartId>,
   shading: ShaderMaterialParameters,
-  uniforms: Record<string, IUniform> = {},
 ): ShaderMaterial {
-  const all = { ...context.uniforms, ...uniforms };
-  return registered(context, group, new ShaderMaterial({ ...shading, uniforms: all }));
+  const uniforms: Record<string, IUniform> = { ...context.uniforms };
+  return registered(context, group, new ShaderMaterial({ ...shading, uniforms }));
 }
 
 export function drawn(

@@ -62,7 +62,7 @@ export function reliefOf({ at }: Noise): Relief {
   };
 }
 
-const FIRST_M = 1.2;
+const FIRST_M = 0.15;
 const LAST_M = 620;
 const ROUND = { full: 220, plain: 150 } as const;
 const OUT = { full: 74, plain: 52 } as const;
