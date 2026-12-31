@@ -34,7 +34,7 @@ export const GLOWING = {
 } as const;
 
 export function shaded(
-  context: Pick<FieldContext, 'materials' | 'tracker' | 'shared'>,
+  context: MeshContext & { readonly shared: Uniforms },
   uniforms: Uniforms,
   shading: ShaderMaterialParameters,
 ): ShaderMaterial {
@@ -91,7 +91,7 @@ export function ribbon(steps: number): BufferGeometry {
 }
 
 export function drawn(
-  context: Pick<FieldContext, 'tracker'>,
+  context: Pick<MeshContext, 'tracker'>,
   geometry: BufferGeometry,
   material: ShaderMaterial,
   name: string,
