@@ -77,7 +77,8 @@ void main() {
   float inside = 1. - smoothstep(0., 12., away);
   vec4 broad = noiseBy(vec3(p * .031, .37), pixel * .031);
   vec4 fine = noiseBy(vec3(p * .31, .61 + slant(p)), pixel * .31);
-  vec4 grit = pixel < .3 ? noiseBy(vec3(p * 1.9, .13 + slant(p)), pixel * 1.9) : vec4(.5);
+  vec4 grit = pixel < .3 ? noiseBy(vec3(p * 1.9, dot(p, vec2(.43, -.61))), pixel * 1.9) : vec4(.5);
+  grit = mix(vec4(.5), grit, smoothstep(.09, .03, pixel));
   vec4 relief = vec4(-1., 0., 0., 0.);
   vec4 shade = vec4(1.);
   vec3 photo = vec3(0.);
@@ -109,8 +110,8 @@ void main() {
   float closer = smoothstep(.075, .02, pixel);
   float worn = 1.;
   if (closer > 0.) {
-    vec4 slabs = noiseBy(vec3(p.x * 1.3 + fine.g * .2, vAt.y * 1.3, p.y * 1.3), pixel * 1.3);
-    vec4 stones = noiseBy(vec3(p.x, vAt.y, p.y) * 4.7 + slabs.gar * .2, pixel * 4.7);
+    vec4 slabs = noiseBy(vec3(p.x, vAt.y, p.y) * 1.3 + vec3(fine.g * .2, dot(p, vec2(-.37, .29)), 0.), pixel * 1.3);
+    vec4 stones = noiseBy(vec3(p.x, vAt.y, p.y) * 4.7 + vec3(0., dot(p, vec2(1.27, -.93)), 0.) + slabs.gar * .2, pixel * 4.7);
     float gaps = smoothstep(.2, .02, stones.b) * .5 + smoothstep(.12, .02, slabs.b) * .4;
     worn += closer * ((stones.a - .5) * 1.1 + (slabs.a - .5) * .7 - gaps);
     n.xz += closer * ((stones.ga - .5) * 1.1 + (slabs.ga - .5) * .8);

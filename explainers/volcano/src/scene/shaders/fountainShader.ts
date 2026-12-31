@@ -94,9 +94,11 @@ void main() {
   bright += .24 * exp(-max(up, 0.) / 13.);
   float among = smoothstep(1.1, .5, length(drift) / uFoot);
   float felt = mix(bright, max(bright, .46 * among + .14 * b.y), uNight);
-  vTone = fireTone(seenHeat(felt));
+  float fullness = min(size / shown, 1.);
+  float crown = smoothstep(.45, 1., up / max(uHeight, 1.));
+  vTone = fireTone(seenHeat(felt) - .34 * (1. - fullness) - .24 * uNight * crown);
   vShape = vec4(along, reach / shown, fract(b.x * 7. + b.z));
-  vCover = min(size / shown, 1.) * mix(1., smoothstep(-.35, .1, bright), uNight);
+  vCover = fullness * mix(1., smoothstep(-.35, .1, bright), uNight);
   float alive = step(1., uHeight) * step(-60., up) * step(0., here.w);
   gl_Position = alive > .5 ? here : vec4(2., 2., 2., 1.);
   gl_PointSize = reach + 1.;
