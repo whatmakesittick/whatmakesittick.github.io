@@ -2,7 +2,7 @@ import { DEFAULT_LANGUAGE } from '../src/core/i18n/languages.ts';
 import type { ExplainerManifest } from '../src/core/manifest.ts';
 import { localizedMeta } from '../src/site/catalogue.ts';
 import type { CardMetas, CatalogueCard } from '../src/site/catalogue.ts';
-import { coverImage, explainerHref } from '../src/site/catalogueMarkup.ts';
+import { cardCover, explainerHref } from '../src/site/catalogueMarkup.ts';
 import type { MarkupContext } from '../src/site/catalogueMarkup.ts';
 import { element } from '../src/site/html.ts';
 import type { Markup } from '../src/site/html.ts';
@@ -50,9 +50,12 @@ function moreExplainer(
   const meta = localizedMeta(card, metas, code, DEFAULT_LANGUAGE);
   if (!meta) return [];
   const link = element('a', { class: 'more-explainer', href: explainerHref(card, code, base) }, [
-    element('span', { class: 'more-explainer-cover' }, [
-      coverImage(card, DECORATIVE_ALT, base, 'lazy'),
-    ]),
+    cardCover(card, {
+      className: 'more-explainer-cover',
+      alt: DECORATIVE_ALT,
+      base,
+      loading: 'lazy',
+    }),
     element('span', { class: 'more-explainer-title' }, [meta.title]),
   ]);
   return [element('li', {}, [link])];

@@ -1,6 +1,7 @@
 import { DEFAULT_LANGUAGE } from '../core/i18n/languages.ts';
 import type { LanguageCode } from '../core/i18n/languages.ts';
 import { languagePath } from '../core/i18n/paths.ts';
+import { CARD_CLIP_FILE } from '../core/manifest.ts';
 import type { TagGroup } from '../core/manifest.ts';
 import { localizedMeta, pageLanguage } from './catalogue.ts';
 import type { CardMeta, CardMetas, CatalogueCard } from './catalogue.ts';
@@ -27,8 +28,6 @@ const CHIP_CLASS = 'tag-chip';
 const FILTER_CLASS = 'tag-filter';
 const CARD_TAGS_CLASS = 'card-tags';
 const CARD_ITEM_CLASS = 'card-item';
-const CARD_CLASS = 'card';
-const CARD_COVER_CLASS = 'card-cover';
 const GRID_CLASS = 'cards';
 
 export const CHIP_SELECTOR = `.${CHIP_CLASS}`;
@@ -36,8 +35,6 @@ export const FILTER_SELECTOR = `.${FILTER_CLASS}`;
 export const COUNT_SELECTOR = `.${COUNT_CLASS}`;
 export const EMPTY_SELECTOR = `.${EMPTY_CLASS}`;
 export const CARD_ITEM_SELECTOR = `.${CARD_ITEM_CLASS}`;
-export const CARD_SELECTOR = `.${CARD_CLASS}`;
-export const CARD_COVER_SELECTOR = `.${CARD_COVER_CLASS}`;
 export const CARD_TITLE_SELECTOR = '.card-title';
 export const PLACEHOLDER_SELECTOR = '.card-placeholder';
 export const GRID_SELECTOR = `.${GRID_CLASS}`;
@@ -63,20 +60,26 @@ export function explainerHref(card: CatalogueCard, code: LanguageCode, base: str
   return `${base}${languagePath(language, card.manifest.slug)}`;
 }
 
-export function coverImage(
-  card: CatalogueCard,
-  alt: string,
-  base: string,
-  loading: CoverLoading,
+export interface CoverOptions {
+  className: string;
+  alt: string;
+  base: string;
+  loading: CoverLoading;
+}
+
+export function cardCover(
+  { manifest: { slug, cover } }: CatalogueCard,
+  { className, alt, base, loading }: CoverOptions,
 ): Markup {
-  return element('img', {
-    src: `${base}${card.manifest.slug}/${card.manifest.cover}`,
+  const image = element('img', {
+    src: `${base}${slug}/${cover}`,
     alt,
     width: COVER_SIZE.width,
     height: COVER_SIZE.height,
     decoding: 'async',
     ...COVER_LOADING[loading],
   });
+  return element('span', { class: className, 'data-clip': `${slug}/${CARD_CLIP_FILE}` }, [image]);
 }
 
 interface ChipState {
@@ -135,10 +138,8 @@ function cardLink(
   context: MarkupContext,
 ): Markup {
   const href = explainerHref(card, context.code, context.base);
-  return element('a', { class: CARD_CLASS, href }, [
-    element('span', { class: CARD_COVER_CLASS }, [
-      coverImage(card, meta.title, context.base, loading),
-    ]),
+  return element('a', { class: 'card', href }, [
+    cardCover(card, { className: 'card-cover', alt: meta.title, base: context.base, loading }),
     element('h2', { class: 'card-title' }, [meta.title]),
     element('span', { class: 'card-summary' }, [meta.summary]),
   ]);

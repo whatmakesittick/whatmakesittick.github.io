@@ -4,14 +4,14 @@ import { mountCardClips } from './cardClips';
 const REST_MS = 100;
 const FADE_MS = 220;
 const PAGE = `
-  <main data-catalogue>
+  <main>
     <ul>
-      <li class="card-item" data-slug="glider">
-        <a class="card" href="/glider/"><span class="card-cover"></span><h2>Glider</h2></a>
+      <li>
+        <a href="/glider/"><span data-clip="glider/card.mp4"></span><h2>Glider</h2></a>
         <button>Flight</button>
       </li>
-      <li class="card-item" data-slug="engine">
-        <a class="card" href="/engine/"><span class="card-cover"></span><h2>Engine</h2></a>
+      <li>
+        <a href="/engine/"><span data-clip="engine/card.mp4"></span><h2>Engine</h2></a>
       </li>
     </ul>
   </main>`;
@@ -42,11 +42,11 @@ function restOn(selector: string, pointerType?: string): void {
 function mount({ reducedMotion = false, connection = {} } = {}): void {
   vi.stubGlobal('matchMedia', () => ({ matches: reducedMotion }));
   vi.stubGlobal('navigator', { connection });
-  mountCardClips(document);
+  mountCardClips(find('main'));
 }
 
-const GLIDER = '[data-slug="glider"] h2';
-const ENGINE = '[data-slug="engine"] h2';
+const GLIDER = '[href="/glider/"] h2';
+const ENGINE = '[href="/engine/"] h2';
 
 describe('card clips', () => {
   const play = vi.spyOn(HTMLMediaElement.prototype, 'play');
@@ -78,7 +78,7 @@ describe('card clips', () => {
     restOn(GLIDER);
     expect(clipFiles()).toEqual(['/glider/card.mp4']);
     const [clip] = clips();
-    expect(clip.parentElement?.className).toBe('card-cover');
+    expect(clip.parentElement).toBe(find('[data-clip="glider/card.mp4"]'));
     expect(clip.muted).toBe(true);
     expect(clip.loop).toBe(true);
     expect(play).toHaveBeenCalledOnce();
@@ -96,7 +96,7 @@ describe('card clips', () => {
   it('keeps one clip while the pointer moves inside the card', () => {
     mount();
     restOn(GLIDER);
-    restOn('[data-slug="glider"] .card-cover');
+    restOn('[href="/glider/"] [data-clip]');
     expect(clips()).toHaveLength(1);
   });
 
@@ -130,7 +130,7 @@ describe('card clips', () => {
 
   it('plays for a card that the keyboard reaches', () => {
     mount();
-    const card = find('[data-slug="engine"] .card');
+    const card = find('[href="/engine/"]');
     vi.spyOn(card, 'matches').mockImplementation((selector) => selector === ':focus-visible');
     card.focus();
     vi.advanceTimersByTime(REST_MS);

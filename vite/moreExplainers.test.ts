@@ -84,9 +84,9 @@ describe('renderMoreExplainers', () => {
     expect(html).toContain('<span class="more-explainer-title">Як працює solar</span>');
   });
 
-  it('shows a sized, lazy cover that the title already names', () => {
+  it('shows a sized, lazy cover that the title already names and that can play its clip', () => {
     expect(html).toContain(
-      '<img src="/solar/cover.webp" alt="" width="932" height="699" decoding="async" loading="lazy">',
+      '<span class="more-explainer-cover" data-clip="solar/card.mp4"><img src="/solar/cover.webp" alt="" width="932" height="699" decoding="async" loading="lazy">',
     );
   });
 });

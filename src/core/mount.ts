@@ -9,6 +9,7 @@ import { createSceneHost } from './scene/shell';
 import { activeScheme } from './theme';
 import { mountActions } from './ui/actions';
 import { mountSiteLinks } from './ui/siteLinks';
+import { mountCardClips } from './ui/cardClips';
 import { mountDock } from './ui/dock';
 import { requireElement } from './ui/dom';
 import { mountFooter } from './ui/footer';
@@ -29,6 +30,7 @@ import { followSystemTextSize } from './ui/textSize';
 const SITE_NAME_KEY = 'catalogue.title';
 const SCENE_SELECTOR = '#scene';
 const GAUGE_SELECTOR = '[data-gauge]';
+const MORE_EXPLAINERS_SELECTOR = '.more-explainers';
 
 async function mountScene<S extends Playback>(
   root: Document,
@@ -74,6 +76,7 @@ export async function mountExplainer<S extends Playback>(
   mountThemeToggle(document);
   mountLanguage(document, languages);
   mountSiteLinks(document);
+  mountCardClips(requireElement(document, MORE_EXPLAINERS_SELECTOR));
   mountFooter(document, SITE_NAME_KEY);
   explainer.mountUi?.(document, store);
   mountActions(document, store, explainer.actions);

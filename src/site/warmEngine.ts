@@ -1,4 +1,4 @@
-import { readerConnection, savesData } from './connection';
+import { readerConnection, savesData } from '@core/connection';
 import { ENGINE_CHUNKS_META, splitEngineChunks } from './engineChunks';
 import { whenIdle } from './idle';
 

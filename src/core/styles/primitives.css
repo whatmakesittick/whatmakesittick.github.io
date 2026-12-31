@@ -25,3 +25,21 @@
   stroke-linejoin: round;
   flex: none;
 }
+
+[data-clip] {
+  position: relative;
+}
+
+.card-clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.card-clip.is-playing {
+  opacity: 1;
+}
