@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Tag } from '../core/manifest.ts';
 import type { CardMetas, CatalogueCard } from './catalogue.ts';
-import { coverImage, explainerHref, renderCatalogueGrid } from './catalogueMarkup.ts';
+import { cardCover, explainerHref, renderCatalogueGrid } from './catalogueMarkup.ts';
 
 function card(
   slug: string,
@@ -98,10 +98,13 @@ describe('explainerHref', () => {
   });
 });
 
-describe('coverImage', () => {
-  it('points at the cover of the explainer', () => {
-    expect(coverImage(cards[1], 'Glider', '/', 'lazy').html).toBe(
-      '<img src="/glider/cover.webp" alt="Glider" width="932" height="699" decoding="async" loading="lazy">',
+describe('cardCover', () => {
+  it('points at the cover and the clip of the explainer', () => {
+    const options = { className: 'card-cover', alt: 'Glider', base: '/', loading: 'lazy' } as const;
+    expect(cardCover(cards[1], options).html).toBe(
+      '<span class="card-cover" data-clip="glider/card.mp4">' +
+        '<img src="/glider/cover.webp" alt="Glider" width="932" height="699" decoding="async" loading="lazy">' +
+        '</span>',
     );
   });
 });

@@ -336,7 +336,6 @@
 }
 
 .card-cover {
-  position: relative;
   display: block;
   aspect-ratio: 4 / 3;
   overflow: hidden;
@@ -349,20 +348,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.card-clip {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 220ms ease;
-}
-
-.card-clip.is-playing {
-  opacity: 1;
 }
 
 .card-title {

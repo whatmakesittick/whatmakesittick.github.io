@@ -858,7 +858,7 @@ when that is not the page's language, as after an old `?lang=` link.
   `fetchpriority="high"`, the rest lazily.
 - Clip: `card.mp4`, a silent 4 s loop, plays over the cover when a mouse rests on the card or the
   keyboard reaches it. Nothing is fetched before that. Touch, reduced motion, data saver and 2G
-  get no clip.
+  get no clip. `mountCardClips` plays it for any link that holds a `[data-clip]` cover.
 - `node e2e/tools/card.ts <slug>...` renders both from `card.json`, with the dev server running.
   The cover is the first picture of the clip, so never replace one without the other.
 - Filter: by `TAG_GROUPS`, not by single tags. Physics and optics are in no group.
@@ -900,8 +900,8 @@ catalogue card, to its page in that language when it ships it and to the English
 page otherwise. `pickMoreExplainers` in `vite/moreExplainers.ts` ranks the others
 by how many tags they share with the page, the newest first among equals. The
 build fills the list into the `{{moreExplainers}}` hook of `src/core/page.html`
-with the cover and link helpers of `src/site/catalogueMarkup.ts`; the runtime
-leaves it alone.
+with the cover and link helpers of `src/site/catalogueMarkup.ts`. The runtime
+only plays the clip of a card, as on the catalogue.
 
 ### Hero loop
 
