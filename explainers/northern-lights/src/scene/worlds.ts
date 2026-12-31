@@ -46,7 +46,7 @@ export async function openGround(
   resources: WorldResources,
   first: AssemblyState,
 ): Promise<Steps<GroundWorld>> {
-  const { composeGround } = await import('./placeholder/ground');
+  const { composeGround } = await import('./ground');
   return composeGround(resources, first);
 }
 
@@ -54,17 +54,18 @@ export async function openOrbit(
   resources: WorldResources,
   first: AssemblyState,
 ): Promise<Steps<World>> {
-  const [{ composeOrbit }, { earthData }] = await Promise.all([
-    import('./placeholder/orbit'),
-    import('@core/earth/earth.data'),
+  const [{ composeOrbit }, { readNightEarth }, { nightEarthData }] = await Promise.all([
+    import('./orbit'),
+    import('./geometry/nightEarthData'),
+    import('./geometry/nightEarth.data'),
   ]);
-  return composeOrbit(resources, first, earthData);
+  return composeOrbit(resources, first, await readNightEarth(nightEarthData));
 }
 
 export async function openField(
   resources: WorldResources,
   first: AssemblyState,
 ): Promise<Steps<World>> {
-  const { composeField } = await import('./placeholder/field');
+  const { composeField } = await import('./field');
   return composeField(resources, first);
 }
