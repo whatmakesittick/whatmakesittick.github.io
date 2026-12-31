@@ -35,8 +35,11 @@ export interface GroundWorld extends World {
 }
 
 export async function loadStars(): Promise<StarCatalogue> {
-  const { brightStars } = await import('./placeholder/stars');
-  return brightStars();
+  const [{ starsData }, { readStars }] = await Promise.all([
+    import('./geometry/stars.data'),
+    import('./geometry/starData'),
+  ]);
+  return readStars(starsData);
 }
 
 export async function openGround(

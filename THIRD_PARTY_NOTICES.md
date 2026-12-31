@@ -126,3 +126,19 @@ European Union, EU-DEM layers. Global ETOPO1 terrain data by the U.S. National O
 
 `explainers/solar-eclipse/src/scene/geometry/strait.data.ts` is generated from them by
 `scripts/solar-eclipse-data/build.py`. The heights were gathered on rings round one point and reduced to 256 steps.
+
+## Night pictures of the Earth and stars for the northern lights
+
+Black Marble 2016 and Blue Marble Next Generation by NASA's Earth Observatory,
+https://science.nasa.gov/earth/earth-observatory/. NASA content is generally not subject to copyright in the United
+States (https://www.nasa.gov/nasa-brand-center/images-and-media/).
+
+Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. and Stafford, T. Sea Ice Index, Version 4. National
+Snow and Ice Data Center, https://nsidc.org/data/g02135. Day used: 25 February 2008.
+
+Hoffleit, D. and Warren, W. H. Jr. The Bright Star Catalogue, 5th revised edition, 1991, Yale University Observatory,
+http://tdc-www.harvard.edu/catalogs/bsc5.html.
+
+The files in `explainers/northern-lights/src/scene/geometry/` are generated from them by
+`scripts/northern-lights-data/build.py`. The pictures were reduced, the ice was laid over the sea, only the lights were
+kept of the night picture, and faint stars were left out.
