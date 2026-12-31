@@ -1,0 +1,7 @@
+{
+  "preset": "thrust",
+  "phase": [0, 1000],
+  "cycle": 1000,
+  "zoom": 0.95,
+  "sway": 8
+}

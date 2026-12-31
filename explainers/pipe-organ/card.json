@@ -1,0 +1,6 @@
+{
+  "preset": "instrument",
+  "phase": [0, 1000],
+  "cycle": 1000,
+  "sway": 12
+}

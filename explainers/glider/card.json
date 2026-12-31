@@ -1,0 +1,9 @@
+{
+  "preset": "glide",
+  "view": {
+    "forces": false
+  },
+  "phase": [860, 980],
+  "sway": 8,
+  "zoom": 1.5
+}

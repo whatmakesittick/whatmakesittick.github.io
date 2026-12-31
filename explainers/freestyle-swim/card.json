@@ -1,0 +1,10 @@
+{
+  "preset": "stroke",
+  "view": {
+    "forces": false
+  },
+  "phase": [0, 2000],
+  "cycle": 1000,
+  "zoom": 0.85,
+  "sway": 6
+}

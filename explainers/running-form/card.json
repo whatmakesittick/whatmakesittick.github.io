@@ -1,0 +1,7 @@
+{
+  "preset": "stride",
+  "phase": [200, 5200],
+  "cycle": 1000,
+  "zoom": 0.85,
+  "sway": 8
+}

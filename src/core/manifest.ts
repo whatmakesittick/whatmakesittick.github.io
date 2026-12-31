@@ -43,6 +43,8 @@ export type TagGroup = keyof typeof TAG_GROUPS;
 
 export const TAG_GROUP_IDS = Object.keys(TAG_GROUPS) as TagGroup[];
 
+export const CARD_CLIP_FILE = 'card.mp4';
+
 export interface SocialImage {
   image: string;
   alt: string;

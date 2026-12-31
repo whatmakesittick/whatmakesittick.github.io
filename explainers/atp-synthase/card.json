@@ -1,0 +1,6 @@
+{
+  "preset": "overview",
+  "phase": [0, 360],
+  "cycle": 360,
+  "sway": 8
+}

@@ -1,0 +1,10 @@
+{
+  "preset": "overview",
+  "view": {
+    "flow": false
+  },
+  "phase": [0, 720],
+  "cycle": 360,
+  "zoom": 1.05,
+  "sway": 10
+}

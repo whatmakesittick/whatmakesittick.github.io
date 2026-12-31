@@ -1,0 +1,10 @@
+{
+  "preset": "hover",
+  "view": {
+    "airflow": false,
+    "forces": false
+  },
+  "phase": [2, 11],
+  "zoom": 0.85,
+  "sway": 8
+}

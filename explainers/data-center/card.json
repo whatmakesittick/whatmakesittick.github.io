@@ -1,0 +1,6 @@
+{
+  "preset": "compare",
+  "phase": [600, 930],
+  "zoom": 0.95,
+  "sway": 8
+}

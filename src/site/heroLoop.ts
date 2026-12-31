@@ -1,30 +1,16 @@
 import type { Scheme } from '@core/scheme';
 import { activeScheme } from '@core/theme';
-import { html, queryAll, requireElement } from '@core/ui/dom';
+import { queryAll, requireElement } from '@core/ui/dom';
 import { REDUCED_MOTION_QUERY } from '@core/ui/motion';
 import { readerConnection, savesData } from './connection';
 import { whenIdle } from './idle';
 import { createScrubber, scrubTime } from './scrub';
 import type { Scrubber } from './scrub';
+import { PLAYING_CLASS, createSilentLoop } from './silentLoop';
 
 const LOOP_SELECTOR = '[data-hero-loop]';
 const MOTION_SOURCE_SELECTOR = 'source[media]';
-const SIZE = { width: 960, height: 540 } as const;
-const PLAYING_CLASS = 'is-playing';
-
-function createVideo(scheme: Scheme): HTMLVideoElement {
-  const video = html('video', {
-    ...SIZE,
-    class: 'hero-video',
-    src: `${import.meta.env.BASE_URL}hero/${scheme}.mp4`,
-    loop: true,
-    playsinline: true,
-    disablepictureinpicture: true,
-  });
-  video.muted = true;
-  video.addEventListener('playing', () => video.classList.add(PLAYING_CLASS), { once: true });
-  return video;
-}
+const VIDEO_ATTRIBUTES = { class: 'hero-video', width: 960, height: 540 } as const;
 
 function showStills(loop: HTMLElement): void {
   queryAll(loop, MOTION_SOURCE_SELECTOR).forEach((source) => source.removeAttribute('media'));
@@ -46,7 +32,7 @@ function playOnScreen(root: Document, loop: HTMLElement): void {
     videoScheme = undefined;
   };
   const addVideo = (scheme: Scheme) => {
-    video = loop.appendChild(createVideo(scheme));
+    video = loop.appendChild(createSilentLoop(`hero/${scheme}.mp4`, VIDEO_ATTRIBUTES));
     videoScheme = scheme;
     scrubber = createScrubber(video);
   };

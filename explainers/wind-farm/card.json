@@ -1,0 +1,6 @@
+{
+  "preset": "nacelle",
+  "phase": [780, 1140],
+  "zoom": 0.6,
+  "sway": 8
+}

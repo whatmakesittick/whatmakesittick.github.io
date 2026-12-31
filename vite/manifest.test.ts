@@ -2,6 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import { CARD_CLIP_FILE } from '../src/core/manifest.ts';
 import { loadExplainers, parseManifest, parseMeta, reservedSlugs } from './manifest.ts';
 import { checkFormerSlugs } from './manifestSchema.ts';
 
@@ -169,6 +170,7 @@ describe('loadExplainers', () => {
       valid.entry,
       valid.chapters,
       `public/${valid.cover}`,
+      `public/${CARD_CLIP_FILE}`,
       `public/${valid.social.image}`,
     ];
     for (const file of files) {

@@ -63,6 +63,7 @@ explainers/engine/
   locales/en.json …   everything the explainer says, including meta.title, meta.eyebrow,
                       meta.tagline, meta.description, meta.summary and the optional
                       meta.socialAlt
+  card.json           the scene of the catalogue card, read by `e2e/tools/card.ts`
   src/index.ts        export default defineExplainer({ … }), imports src/style.css
   src/style.css       styles for the explainer's own widgets and tones
   src/model/          pure simulation, unit tested
@@ -70,7 +71,7 @@ explainers/engine/
   src/timeline.ts     the Timeline: cycle, loop, phases, speed range, formatting
   src/scene/          geometry, assembly or diorama, controller, regions, camera view table
   src/ui/             dock choices and toggles, readouts, chapter actions, widgets
-  public/             cover image, social card and other static files, served under /<slug>/
+  public/             cover image, card.mp4, social card and other static files, served under /<slug>/
 ```
 
 `explainer.json`:
@@ -801,7 +802,8 @@ page points at it with `isPartOf`. Its `sameAs` is the YouTube channel, `YOUTUBE
 the author, `datePublished` and `dateModified`, and as `image` the social image
 (1200 × 630) and the cover (932 × 699). A `BreadcrumbList` leads from the catalogue in the
 page's language to the explainer. `vite/dates.ts` reads them with
-git: the first and the last commit that touched `explainers/<slug>/`. Without git
+git: the first and the last commit that touched `explainers/<slug>/`, leaving out the card's
+`card.json`, cover and clip. Without git
 history, or in a shallow clone, both fall back to the build date, which is why the
 workflows check out with `fetch-depth: 0`. Each catalogue page is a `CollectionPage` in
 its language whose `mainEntity` is an `ItemList` of the explainers in catalogue order,
@@ -854,6 +856,11 @@ when that is not the page's language, as after an old `?lang=` link.
   beside the link in the `li`, never inside it. A phone shows only the cover and the title.
 - Covers are 932 × 699 and say so in `width` and `height`. The first four load with
   `fetchpriority="high"`, the rest lazily.
+- Clip: `card.mp4`, a silent 4 s loop, plays over the cover when a mouse rests on the card or the
+  keyboard reaches it. Nothing is fetched before that. Touch, reduced motion, data saver and 2G
+  get no clip.
+- `node e2e/tools/card.ts <slug>...` renders both from `card.json`, with the dev server running.
+  The cover is the first picture of the clip, so never replace one without the other.
 - Filter: by `TAG_GROUPS`, not by single tags. Physics and optics are in no group.
 - One group at a time. The selected chip pressed again, or "All", clears it. Cards are hidden,
   not rebuilt, and every chip keeps `aria-pressed`.

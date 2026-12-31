@@ -1,0 +1,8 @@
+{
+  "preset": "flight",
+  "view": {
+    "links": false
+  },
+  "phase": [38, 46],
+  "sway": 5
+}

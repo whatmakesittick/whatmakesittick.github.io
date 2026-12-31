@@ -8,6 +8,7 @@ import { mountFooter } from '@core/ui/footer';
 import { followSystemTextSize } from '@core/ui/textSize';
 import { mountLanguage } from '@core/ui/language';
 import { IN_PLACE, mountThemeToggle } from '@core/ui/themeToggle';
+import { mountCardClips } from './cardClips';
 import { mountCards } from './cards';
 import { mountHeroLoop } from './heroLoop';
 import { warmEngine } from './warmEngine';
@@ -17,6 +18,7 @@ const CATALOGUE_LANGUAGES = LANGUAGES.map((language) => language.code);
 
 function mountCatalogue(): void {
   void mountCards(document, entries, metaLoader);
+  mountCardClips(document);
   mountThemeToggle(document, IN_PLACE);
   mountLanguage(document, CATALOGUE_LANGUAGES);
   mountSiteLinks(document);

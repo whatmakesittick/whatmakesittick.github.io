@@ -1,0 +1,10 @@
+{
+  "preset": "overview",
+  "view": {
+    "cutaway": true
+  },
+  "phase": [0.3, 4],
+  "zoom": 0.8,
+  "rise": 0.02,
+  "sway": 14
+}
