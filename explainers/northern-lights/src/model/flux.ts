@@ -149,7 +149,7 @@ export interface Foot {
   readonly fromPoleDeg: number;
 }
 
-const DAY_FEET_DEG = [4, 8, 11.5, 14.5, 17, 20, 25, 31] as const;
+const DAY_FEET_DEG = [4, 8, 13.7, 15.4, 17.5, 20.5, 25, 31] as const;
 const NIGHT_FEET_DEG = [
   3, 6, 9, 12, 14.5, 16.6, 17.4, 18, 18.5, 19, 19.4, 19.8, 20.4, 21.2, 22.5, 25, 29, 35,
 ] as const;
