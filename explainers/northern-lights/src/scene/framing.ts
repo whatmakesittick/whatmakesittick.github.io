@@ -4,8 +4,8 @@ import { frameBox } from '@core/scene/frameBox';
 import type { CameraPose } from '@core/scene/frameBox';
 import { framingSlopes, lensSlope } from '@core/scene/lens';
 import type { FramingSlopes, ViewportSize } from '@core/scene/lens';
-import type { AssemblyState, CameraView, Site } from '../ids';
-import { EYE_M, FLARE, KM_PER_DEGREE, STAND_RANGE, smoothCurve } from '../model';
+import type { AssemblyState, CameraView, RingReading, Site } from '../ids';
+import { CITIES, EYE_M, FLARE, KM_PER_DEGREE, STAND_RANGE, smoothCurve } from '../model';
 import type { Curve } from '../model';
 import { azel, radiiAt, siteOn } from './stage';
 
@@ -107,9 +107,9 @@ export const CURTAIN_KM = { south: 700, up: 200, middle: 185 } as const;
 
 const ORBIT_LOOKS: Readonly<Record<'bay' | 'curtain', OrbitLook>> = {
   bay: {
-    from: { latitude: 44, longitude: -97, heightKm: 1300 },
-    to: { latitude: 58.5, longitude: -93.5, heightKm: 60 },
-    half: { small: { high: 19, wide: 14 }, wide: { high: 21, wide: 14 } },
+    from: { latitude: 50.4, longitude: -96.8, heightKm: 420 },
+    to: { latitude: 59.6, longitude: -92.6, heightKm: 100 },
+    half: { small: { high: 13, wide: 17 }, wide: { high: 17, wide: 15 } },
   },
   curtain: {
     from: {
@@ -123,9 +123,11 @@ const ORBIT_LOOKS: Readonly<Record<'bay' | 'curtain', OrbitLook>> = {
 };
 
 const RING_LOOK = {
-  from: { latitude: 58, radii: 4.2 },
-  to: { latitude: 66, radii: 0.55 },
-  half: { high: 17, wide: 18.4 },
+  latitude: 40,
+  south: 5,
+  radii: 2.6,
+  small: { to: { latitude: 70, radii: 0.76 }, half: { high: 12, wide: 19.9 } },
+  wide: { to: { latitude: 56, radii: 0.4 }, half: { high: 21, wide: 19.6 } },
 } as const;
 
 function orbitPose(view: 'bay' | 'curtain', { slopes, small }: ViewArea): ViewPose {
@@ -138,12 +140,14 @@ function orbitPose(view: 'bay' | 'curtain', { slopes, small }: ViewArea): ViewPo
   };
 }
 
-function ringPose(longitude: number, { slopes }: ViewArea): ViewPose {
-  const { from, to, half } = RING_LOOK;
+function ringPose({ midnightDeg, city, turned }: RingReading, area: ViewArea): ViewPose {
+  const { to, half } = RING_LOOK[area.small ? 'small' : 'wide'];
+  const lowest = turned ? CITIES[city].latitude - RING_LOOK.south : RING_LOOK.latitude;
+  const latitude = Math.min(RING_LOOK.latitude, lowest);
   return {
-    position: siteOn({ latitude: from.latitude, longitude }, from.radii),
-    target: siteOn({ latitude: to.latitude, longitude }, to.radii),
-    zoom: lensFor(slopes, half).zoom,
+    position: siteOn({ latitude, longitude: midnightDeg }, RING_LOOK.radii),
+    target: siteOn({ latitude: to.latitude, longitude: midnightDeg }, to.radii),
+    zoom: lensFor(area.slopes, half).zoom,
     ...PLANES.orbit,
   };
 }
@@ -192,7 +196,7 @@ export function poseOf({ view, place, ring }: AssemblyState, area: ViewArea): Vi
     case 'curtain':
       return orbitPose(view, area);
     case 'ring':
-      return ringPose(ring.midnightDeg, area);
+      return ringPose(ring, area);
     case 'whole':
     case 'tail':
       return fieldPose(view, area);

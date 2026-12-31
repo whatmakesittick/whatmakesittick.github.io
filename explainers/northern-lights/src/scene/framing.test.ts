@@ -12,6 +12,7 @@ import type { AssemblyState, Inputs, ProbeId } from '../ids';
 import {
   CITIES,
   CROWN,
+  EARTH_KM,
   FLARE,
   OPENING,
   POLE,
@@ -111,6 +112,18 @@ describe('the views from orbit', () => {
     expectInside(seen(auroraPlace(0, 545, 300), bay, size), 5);
   });
 
+  it('looks at the bay from the height of the space station', () => {
+    const { position } = poseOf(bay, areaOf(DESKTOP));
+    expect((position.length() - 1) * EARTH_KM).toBeCloseTo(420, 0);
+  });
+
+  it.each(EVERY_STAGE)('stands the curtain tall in the upper half on %s', (_name, size) => {
+    const [hem, top] = [100, 300].map((km) => seen(auroraPlace(0, 0, km), bay, size)[1]);
+    expect(hem).toBeLessThan(65);
+    expect(hem - top).toBeGreaterThan(14);
+    expect(top).toBeGreaterThan(5);
+  });
+
   it('keeps the horizon level over the bay', () => {
     const [west, east] = [-300, 300].map((km) => seen(auroraPlace(km, 0, 100), bay, PHONE_PAGE)[1]);
     expect(Math.abs(west - east)).toBeLessThan(15);
@@ -139,7 +152,7 @@ describe('the views from orbit', () => {
 
   it.each(EVERY_STAGE)('shows the whole ring on %s', (_name, size) => {
     [0, 2, 5, 9].forEach((kp) =>
-      (['churchill', 'berlin', 'tokyo'] as const).forEach((city) => {
+      (['churchill', 'berlin', 'newYork', 'tokyo'] as const).forEach((city) => {
         const at = state({ sight: 'orbit', preset: 'ring', kp, city, turned: true });
         const camera = cameraFor(at, size);
         for (let hour = -6; hour <= 6; hour += 1) {
@@ -150,6 +163,20 @@ describe('the views from orbit', () => {
         expectInside(onStage(siteOn(CITIES[city]), camera, size), 5);
       }),
     );
+  });
+
+  it('fills two thirds of a phone with a strong ring', () => {
+    (['churchill', 'berlin', 'newYork'] as const).forEach((city) => {
+      const at = state({ sight: 'orbit', preset: 'ring', kp: 5, city, turned: true });
+      const camera = cameraFor(at, PHONE_PAGE);
+      const across = Array.from({ length: 49 }, (_, step) => {
+        const place = placeAt(ringPlace(at.ring, 0, (step / 24 - 1) * Math.PI));
+        return onStage(siteOn(place, radiiAt(110)), camera, PHONE_PAGE)[0];
+      });
+      const wide = Math.max(...across) - Math.min(...across);
+      expect(wide).toBeGreaterThan(62);
+      expect(wide).toBeLessThan(75);
+    });
   });
 
   it('has evening on the left and morning on the right', () => {
