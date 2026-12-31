@@ -8,8 +8,8 @@ import { EYE, STARS_M } from '../constants';
 import type { FarPlace } from './lines';
 
 const FAR_MARKS = [
-  { part: 'arc', arc: 0, eastKm: 0, heightKm: 112 },
-  { part: 'rays', arc: 0, eastKm: 34, heightKm: 175 },
+  { part: 'arc', arc: 0, eastKm: 42, heightKm: 102 },
+  { part: 'rays', arc: 0, eastKm: 76, heightKm: 112 },
   { part: 'patch', arc: PATCH_ARC, eastKm: -40, heightKm: 112 },
   { part: 'fieldLine', arc: 0, eastKm: 55, heightKm: 260 },
 ] as const satisfies readonly { part: PartId; arc: number; eastKm: number; heightKm: number }[];

@@ -4,7 +4,10 @@ export const DOME_VERTEX = /* glsl */ `
 uniform mat4 uLensBack;
 varying vec3 vWay;
 varying vec2 vAt;
+flat varying vec3 vGlow;
+${LIGHT_GLSL}
 void main() {
+  vGlow = landFilm(uSky * .16);
   vAt = position.xy * .5 + .5;
   vWay = (uLensBack * vec4(position.xy, 0., 1.)).xyz;
   gl_Position = vec4(position.xy, .99999, 1.);
@@ -14,11 +17,13 @@ void main() {
 export const DOME_FRAGMENT = /* glsl */ `
 varying vec3 vWay;
 varying vec2 vAt;
+flat varying vec3 vGlow;
 uniform sampler2D uPicture, uGlow, uNoise;
 uniform vec2 uPictureSize;
+uniform float uTime;
 ${LIGHT_GLSL}
 vec3 smoothly(sampler2D from, vec2 at) {
-#ifdef PLAIN
+#ifdef SMOOTH
   vec2 place = at * uPictureSize - .5;
   vec2 cell = floor(place), part = place - cell;
   vec2 low = part * (part * (.5 - part / 6.) - .5) + 1. / 6.;
@@ -34,6 +39,28 @@ vec3 smoothly(sampler2D from, vec2 at) {
   return texture2D(from, at).rgb;
 #endif
 }
+float chance(float cell) {
+  return fract(sin(cell * 91.7) * 4375.85);
+}
+float woodsAt(vec3 way) {
+  float turn = atan(way.x, -way.z);
+  float clump = texture2D(uNoise, vec2(turn * .9, .31)).b;
+  float place = turn * 310.;
+  float tree = chance(floor(place));
+  float tip = tree * tree * (1. - abs(fract(place) * 2. - 1.));
+  float high = .005 + .008 * smoothstep(.36, .62, clump) + .012 * tip * smoothstep(.3, .5, clump);
+  float soft = max(fwidth(way.y), 1e-4) * .7;
+  return smoothstep(high + soft, high - soft, way.y);
+}
+float cloudAt(vec3 way) {
+  if (way.y > .24 || way.y < .03 || way.x > .12) return 0.;
+  float turn = atan(way.x, -way.z);
+  float west = smoothstep(.12, -.35, turn) * smoothstep(-2.2, -1.2, turn);
+  float low = smoothstep(.03, .07, way.y) * smoothstep(.24, .1, way.y);
+  if (west * low <= 0.) return 0.;
+  float thin = texture2D(uNoise, vec2(turn * .35 + uTime * .0002, way.y * 2.6)).b + .4 * texture2D(uNoise, vec2(turn * 1.3, way.y * 9.)).b;
+  return west * low * smoothstep(.68, .98, thin);
+}
 void main() {
   vec3 way = normalize(vWay);
   float up = max(way.y, 0.);
@@ -41,9 +68,13 @@ void main() {
   light *= exp(-.075 / (up + .035));
   float full = max(max(light.r, light.g), light.b);
   vec3 aurora = eyed(auroraFilm(light), full);
-  vec3 tone = skyTone(way.y);
-  tone = 1. - (1. - tone) * (1. - aurora);
-  float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+  float clear = (1. - up) * (1. - up);
+  float cloud = cloudAt(way);
+  vec3 tone = skyTone(way.y) + vGlow * clear * clear * clear * clear;
+  tone = 1. - (1. - tone) * (1. - aurora * (1. - .55 * cloud));
+  if (cloud > 0.) tone = mix(tone, max(landFilm(uSky * .55 + uStarlight * .9), tone * .6), cloud * .5);
+  if (way.y < .035) tone = mix(tone, landFilm(uSky * .02 + uStarlight * .06), woodsAt(way));
+  float grain = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));
   gl_FragColor = vec4(tone, 1.);
   #include <colorspace_fragment>
   gl_FragColor.rgb += (grain - .5) / 255.;

@@ -8,8 +8,8 @@ import { STARS_FRAGMENT, STARS_VERTEX } from '../shaders/stars';
 import { shaded } from './context';
 import type { GroundContext } from './context';
 
-const FULL_MAGNITUDE = 2.6;
-const PER_MAGNITUDE = 0.72;
+const FULL_MAGNITUDE = 2.45;
+const PER_MAGNITUDE = 0.92;
 const BLUEST = [0.72, 0.83, 1] as const;
 const WHITE = [1, 0.97, 0.94] as const;
 const REDDEST = [1, 0.72, 0.48] as const;

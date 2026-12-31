@@ -1,14 +1,14 @@
-import { Mesh, ShaderMaterial } from 'three';
+import { Mesh, ShaderMaterial, Vector3 } from 'three';
 import type { Vector2 } from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MaterialLibrary } from '@core/scene/materials';
 import { runNow } from '@core/scene/pacing';
-import { DESKTOP } from '@core/scene/stages.testkit';
+import { DESKTOP, PHONE_PAGE } from '@core/scene/stages.testkit';
 import { createSceneTextures } from '@core/scene/textures';
 import { WORLD_PARTS } from '../../ids';
 import type { Inputs } from '../../ids';
 import { OPENING, assemblyStateOf } from '../../model';
-import { cameraFor } from '../framing.testkit';
+import { cameraFor, onStage } from '../framing.testkit';
 import { loadStars } from '../worlds';
 import type { GroundWorld, WorldResources } from '../worlds';
 import type { GroundUniforms } from './lighting';
@@ -53,6 +53,13 @@ function uniformsOf(name = 'land'): GroundUniforms {
   const { material } = meshOf(name);
   if (!(material instanceof ShaderMaterial)) throw new Error(name);
   return material.uniforms as GroundUniforms;
+}
+
+function lookAt(unit: number, standKm = 82): void {
+  const camera = cameraFor(stateAt(unit, { standKm }), DESKTOP);
+  meshOf('land').onBeforeRender(
+    ...([renderer, null, camera] as unknown as Parameters<Mesh['onBeforeRender']>),
+  );
 }
 
 afterEach(() => {
@@ -119,14 +126,39 @@ describe('the ground world', () => {
     expect(world.update(FRAME_S, 1)).toBe(false);
   });
 
-  it('draws the aurora before the first part that shows it', () => {
+  it('keeps the labels of the curtain in the picture on both devices', () => {
     open();
-    const camera = cameraFor(stateAt(52), DESKTOP);
-    const land = meshOf('land');
-    land.onBeforeRender(
-      ...([renderer, null, camera] as unknown as Parameters<Mesh['onBeforeRender']>),
-    );
+    [20, 47, 52, 58, 66, 80].forEach((unit) => {
+      const state = stateAt(unit);
+      world.setState(state);
+      world.root.updateMatrixWorld(true);
+      [DESKTOP, PHONE_PAGE].forEach((size) => {
+        const camera = cameraFor(state, size);
+        (['arc', 'rays'] as const).forEach((part) => {
+          const at = world.labelAnchors().get(part)?.getWorldPosition(new Vector3());
+          const [across, down] = onStage(at ?? new Vector3(), camera, size);
+          [across, down].forEach((place) => {
+            expect(place, `${part} at ${unit}`).toBeGreaterThan(5);
+            expect(place, `${part} at ${unit}`).toBeLessThan(95);
+          });
+        });
+      });
+    });
+  });
+
+  it('draws the aurora and its mirror before the first part that shows them', () => {
+    open();
+    lookAt(52);
     expect(renderer.render).toHaveBeenCalled();
     expect(uniformsOf().uPictureSize.value.toArray()).toEqual([480, 300]);
+    expect(uniformsOf().uMirror.value).not.toBeNull();
+  });
+
+  it('keeps its things upright at the horizon and lets them lean on the way up', () => {
+    open();
+    lookAt(52, 82);
+    expect(uniformsOf().uShift.value).toBeGreaterThan(0.8);
+    lookAt(52, 0);
+    expect(uniformsOf().uShift.value).toBe(0);
   });
 });

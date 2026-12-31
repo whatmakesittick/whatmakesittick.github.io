@@ -1,6 +1,6 @@
 import { Matrix4, Vector2, Vector3 } from 'three';
 import type { Camera, Object3D, PerspectiveCamera } from 'three';
-import { clamp, wrapInto } from '@core/math';
+import { clamp, smoothstep, wrapInto } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
 import { namedGroup } from '@core/scene/parts';
 import { ResourceTracker } from '@core/scene/resources';
@@ -10,7 +10,7 @@ import { createAurora } from '../aurora';
 import type { Aurora } from '../aurora';
 import { auroraPlace, earthToGround, skyToGround } from '../stage';
 import type { GroundWorld, MapRenderer, WorldResources } from '../worlds';
-import { CLOCK_WRAP_S, DOTS, EYE, SHARP, SHRINK } from './constants';
+import { CLOCK_WRAP_S, DOTS, EYE, SHARP, SHRINK, UPRIGHT } from './constants';
 import { eased, sameShown, wantedOf } from './easing';
 import { noiseTile } from './geometry/noise';
 import { reliefOf } from './geometry/relief';
@@ -21,6 +21,8 @@ import type { GroundContext } from './parts/context';
 import { buildLines } from './parts/lines';
 import type { FarPlace } from './parts/lines';
 import { buildMarks } from './parts/marks';
+import { buildMirror } from './parts/mirror';
+import type { Mirror } from './parts/mirror';
 import { buildSmoke } from './parts/smoke';
 import { buildStars } from './parts/stars';
 import { buildDome, buildLand, buildThings, buildTrees } from './parts/surfaces';
@@ -42,6 +44,7 @@ function* prepareContext(
 function follow(
   uniforms: GroundUniforms,
   aurora: Aurora,
+  mirror: Mirror,
   renderer: MapRenderer,
   toEarth: Matrix4,
 ): (first: unknown, second: unknown, camera: Camera) => void {
@@ -52,7 +55,12 @@ function follow(
     lens.copy(matrixWorldInverse).setPosition(0, 0, 0);
     uniforms.uLens.value.multiplyMatrices(projectionMatrix, lens);
     uniforms.uLensBack.value.copy(uniforms.uLens.value).invert();
+    const right = uniforms.uRight.value.setFromMatrixColumn(camera.matrixWorld, 0);
+    const ahead = uniforms.uAhead.value.setFromMatrixColumn(camera.matrixWorld, 2).negate();
+    uniforms.uShift.value = UPRIGHT.most * smoothstep(ahead.y, UPRIGHT.none, UPRIGHT.from);
+    right.setY(0).normalize();
     aurora.draw(renderer, camera as PerspectiveCamera, toEarth);
+    mirror.draw(renderer);
     const { width, height } = aurora.picture.image as { width: number; height: number };
     uniforms.uPictureSize.value.set(width, height);
     const { y } = renderer.getDrawingBufferSize(drawing);
@@ -87,6 +95,7 @@ export function* composeGround(
   const smoke = buildSmoke(context, new Vector3(...PIPE_TOP).applyMatrix4(cabin));
   const root = namedGroup('ground');
   root.add(land, things, trees, dome, stars.root, lines.object, smoke);
+  const mirror = buildMirror(context);
   const marks = buildMarks(root);
   yield;
 
@@ -116,7 +125,7 @@ export function* composeGround(
   };
   setState(first);
 
-  const prepare = follow(uniforms, aurora, renderer, toEarth);
+  const prepare = follow(uniforms, aurora, mirror, renderer, toEarth);
   [land, things, trees, dome].forEach((mesh) => {
     mesh.onBeforeRender = prepare;
   });
@@ -138,6 +147,7 @@ export function* composeGround(
     labelAnchors: () => marks.anchors,
     warmUp(compile) {
       aurora.warmUp(renderer, compile);
+      compile(mirror.mesh);
       root.traverse((object: Object3D) => {
         if ('material' in object) compile(object);
       });

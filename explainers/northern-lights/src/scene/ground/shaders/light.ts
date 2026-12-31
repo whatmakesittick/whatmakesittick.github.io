@@ -14,6 +14,7 @@ vec3 litBy(vec3 n) {
   return aurora + uStarlight * (.7 + .3 * n.y);
 }
 vec3 eyed(vec3 tone, float light) {
+  if (uEye <= 0.) return tone;
   float share = smoothstep(.3, 1.7, log(max(light / uPerKr, 1e-3)) / 2.302585);
   float grey = dot(tone, LUMA);
   vec3 pale = mix(vec3(grey), tone, .72);
@@ -24,11 +25,11 @@ vec3 landFilm(vec3 light) {
   float full = max(max(light.r, light.g), max(light.b, 1e-6));
   float seen = 1. - exp(-full);
   vec3 tint = light / full;
-  return eyed(seen * mix(tint, vec3(1.), .28 * seen * seen), full);
+  return eyed(seen * mix(tint, vec3(1.), .14 * seen * seen), full);
 }
 vec3 skyTone(float height) {
   float up = clamp(height, 0., 1.);
-  return mix(${toneOf(SKY.horizon)}, ${toneOf(SKY.zenith)}, 1. - exp(-up * 3.4)) * uNight;
+  return mix(${toneOf(SKY.horizon)}, ${toneOf(SKY.zenith)}, up * (3. - up * (3. - up))) * uNight;
 }
 vec3 hazed(vec3 tone, float metres) {
   return mix(skyTone(0.) * .8, tone, exp(-metres * .00085));

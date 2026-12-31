@@ -18,7 +18,7 @@ void main() {
   float beat = 1. + uTwinkle * .35 * (1. - way.y) * sin(uTime * (5. + aShine.y * 6.) + aShine.y * 80.);
   float light = aShine.x * veiled * air * beat * uStarGain;
   float size = 1.15 + 2.1 * smoothstep(.25, 3., light) + 1.4 * smoothstep(3., 12., light);
-  vTint = aTint * min(light, 2.2) * smoothstep(-.002, .02, way.y);
+  vTint = aTint * min(light, 2.2) * smoothstep(.012, .03, way.y);
   vHeart = size;
   gl_PointSize = (size + 1.) * uDots;
   if (light < .02 || way.y < 0.) gl_Position = vec4(2., 2., 2., 1.);

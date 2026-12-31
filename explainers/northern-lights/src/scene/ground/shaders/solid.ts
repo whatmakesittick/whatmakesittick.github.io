@@ -1,5 +1,6 @@
 import { KIND } from '../finishes';
 import { f } from './glsl';
+import { UPRIGHT_GLSL } from './upright';
 import { LIGHT_GLSL } from './light';
 
 export const SOLID_VERTEX = /* glsl */ `
@@ -8,12 +9,13 @@ varying vec3 vAt;
 varying vec3 vNormal;
 varying vec3 vPaint;
 varying float vKind;
+${UPRIGHT_GLSL}
 void main() {
   vAt = position;
   vNormal = normal;
   vPaint = aTone.rgb;
   vKind = aTone.a * 255.;
-  gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.);
+  gl_Position = projectionMatrix * viewMatrix * vec4(upright(position), 1.);
 }
 `;
 

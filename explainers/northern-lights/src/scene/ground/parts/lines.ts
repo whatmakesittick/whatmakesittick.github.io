@@ -6,7 +6,7 @@ import { LAYERS } from '../constants';
 import type { GroundContext } from './context';
 
 const RAYS = { count: 25, apartKm: 22, lowKm: 100, highKm: 420 } as const;
-const STRENGTH = 0.34;
+const STRENGTH = 0.5;
 const ENDS = [RAYS.lowKm, RAYS.highKm] as const;
 
 export type FarPlace = (eastKm: number, northKm: number, heightKm: number) => Vector3;

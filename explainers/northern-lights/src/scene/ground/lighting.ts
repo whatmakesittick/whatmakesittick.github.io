@@ -6,9 +6,9 @@ import type { Aurora } from '../aurora';
 
 const value = <T>(first: T): IUniform<T> => ({ value: first });
 
-const STARLIGHT = new Color(0.03, 0.052, 0.1);
+const STARLIGHT = new Color(0.014, 0.036, 0.092);
 const WARM = new Color(1.1, 0.46, 0.12);
-const SNOW_PER_LIGHT = 0.5;
+const SNOW_PER_LIGHT = 0.42;
 const SHADE = { most: 0.6, from: 0.01, full: 0.2 } as const;
 const LONG_S = 8;
 const LONG_POWER = 0.6;
@@ -24,6 +24,10 @@ export function groundUniforms() {
     uPictureSize: value(new Vector2(1, 1)),
     uLens: value(new Matrix4()),
     uLensBack: value(new Matrix4()),
+    uMirror: value<Texture | null>(null),
+    uRight: value(new Vector3(1, 0, 0)),
+    uAhead: value(new Vector3(0, 0, -1)),
+    uShift: value(0),
     uSky: value(new Vector3()),
     uSkyX: value(new Vector3()),
     uSkyY: value(new Vector3()),

@@ -10,30 +10,21 @@ export interface Tree extends Spot {
 }
 
 const NEAR: readonly Tree[] = [
-  { azimuthDeg: 60, metres: 11, high: 7 },
-  { azimuthDeg: 70, metres: 13, high: 7.8 },
-  { azimuthDeg: 65, metres: 16, high: 4.4 },
-  { azimuthDeg: 54.5, metres: 15.5, high: 3.1 },
-  { azimuthDeg: 57, metres: 19, high: 4.4 },
-  { azimuthDeg: 78, metres: 11, high: 4.2 },
-  { azimuthDeg: 84, metres: 14, high: 6.9 },
-  { azimuthDeg: 342.5, metres: 53, high: 7.6 },
-  { azimuthDeg: 345, metres: 58, high: 5.2 },
-  { azimuthDeg: 340.3, metres: 49, high: 4.1 },
-  { azimuthDeg: 334, metres: 56, high: 8 },
-  { azimuthDeg: 332.4, metres: 50, high: 4.6 },
-  { azimuthDeg: 327, metres: 62, high: 7.8 },
-  { azimuthDeg: 324, metres: 55, high: 3.6 },
-  { azimuthDeg: 336.5, metres: 66, high: 7.2 },
-  { azimuthDeg: 358.5, metres: 60, high: 6.8 },
-  { azimuthDeg: 1.8, metres: 66, high: 3.2 },
-  { azimuthDeg: 4.4, metres: 71, high: 6.4 },
-  { azimuthDeg: 355.5, metres: 68, high: 7.8 },
-  { azimuthDeg: 6.2, metres: 78, high: 3 },
+  { azimuthDeg: 66, metres: 16, high: 8.2 },
+  { azimuthDeg: 56.5, metres: 23, high: 4.6 },
+  { azimuthDeg: 342.5, metres: 55, high: 6.6 },
+  { azimuthDeg: 345, metres: 60, high: 4.2 },
+  { azimuthDeg: 334, metres: 58, high: 7.4 },
+  { azimuthDeg: 331.6, metres: 54, high: 4.2 },
+  { azimuthDeg: 326, metres: 64, high: 6.8 },
+  { azimuthDeg: 336.5, metres: 70, high: 5.4 },
+  { azimuthDeg: 359.4, metres: 62, high: 6.2 },
+  { azimuthDeg: 2.2, metres: 68, high: 3.4 },
+  { azimuthDeg: 5.6, metres: 75, high: 5.6 },
 ];
-const FAR = { count: 760, clumps: 60, from: 4, spread: 120, narrow: 9, loose: 0.3 } as const;
+const FAR = { count: 420, clumps: 44, from: 2, spread: 60, narrow: 9, loose: 0.3 } as const;
 const BEHIND = { count: 26, from: 120, spread: 160, near: 22, deep: 45 } as const;
-const HALF_WIDE = 0.33;
+const HALF_WIDE = 0.3;
 const SEED = 1906;
 
 export function forest({ inland, shoreAt }: Relief): Tree[] {

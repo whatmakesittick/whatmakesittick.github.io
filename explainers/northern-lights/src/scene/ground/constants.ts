@@ -6,6 +6,7 @@ export const SHRINK = 1e-2;
 export const STARS_M = 12_000;
 export const NOISE_TILE = 128;
 export const SHARP = { full: 8, software: 1 } as const;
+export const UPRIGHT = { most: 0.88, from: 0.62, none: 0.93 } as const;
 export const DOTS = { high: 560, most: 2.4 } as const;
 
 export const LAYERS = {
@@ -34,8 +35,8 @@ export const LAKE = {
 } as const;
 
 export const CLEAR_ICE = [
-  { azimuthDeg: 15, metres: 9, wide: 4.6, deep: 5.4 },
-  { azimuthDeg: 5, metres: 25, wide: 9, deep: 9 },
+  { azimuthDeg: 12, metres: 8.4, wide: 6.2, deep: 5.2 },
+  { azimuthDeg: 6, metres: 23, wide: 11, deep: 11 },
   { azimuthDeg: 31, metres: 36, wide: 13, deep: 12 },
   { azimuthDeg: 17, metres: 90, wide: 34, deep: 32 },
 ] as const;
@@ -45,10 +46,17 @@ export const EASE_S = { stand: 0.25, eye: 0.6, lines: 0.3 } as const;
 
 export const SHADOWS = [
   { azimuthDeg: 352, metres: 46, wide: 3.4, long: 13 },
-  { azimuthDeg: 60, metres: 11, wide: 1, long: 13 },
-  { azimuthDeg: 70, metres: 13, wide: 1.1, long: 14 },
+  { azimuthDeg: 66, metres: 16, wide: 1.1, long: 14 },
   { azimuthDeg: 56, metres: 9.4, wide: 1, long: 2.6 },
   { azimuthDeg: 38, metres: 3.2, wide: 0.2, long: 2.6 },
 ] as const;
 
 export const SMOKE = { puffs: 26, blownM: 9, risesM: 2.6 } as const;
+
+export const MIRROR = {
+  wide: 1.9,
+  high: 0.75,
+  streak: 0.85,
+  full: { width: 420, height: 64, taps: 24 },
+  software: { width: 200, height: 32, taps: 12 },
+} as const;

@@ -1,15 +1,17 @@
 import { SNOW } from '../../../theme';
 import { toneOf } from './glsl';
+import { UPRIGHT_GLSL } from './upright';
 import { LIGHT_GLSL, SNOW_TONE } from './light';
 
 export const TREE_VERTEX = /* glsl */ `
 attribute vec4 aCard;
 varying vec4 vCard;
 varying float vFar;
+${UPRIGHT_GLSL}
 void main() {
   vCard = aCard;
   vFar = distance(position, cameraPosition);
-  gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.);
+  gl_Position = projectionMatrix * viewMatrix * vec4(upright(position), 1.);
 }
 `;
 
@@ -31,13 +33,15 @@ vec2 boughs(vec2 at, float levels, float seed, float soft) {
   float row = floor(level), part = level - row;
   float high = clamp(row / levels, 0., 1.);
   float lucky = chance(vec2(row + side * 71., seed));
-  float reach = (side > .5 ? .225 : .115) * pow(1.01 - high, .72) * (.4 + .85 * lucky * lucky + .2 * lucky);
+  float lee = .22 * pow(1.01 - high, .9) * (1. + .35 * sin(high * 17. + seed));
+  float wind = mix(.2, .035, smoothstep(.1, .24, high)) * pow(1.01 - high, .5);
+  float reach = (side > .5 ? lee : wind) * (.5 + .6 * lucky);
   reach *= smoothstep(-.02, .12, high);
   float along = out_ / max(reach, 1e-3);
   float taper = sqrt(max(1. - along, 0.));
   float place = out_ * 96. + lucky * 7. - part * .5;
   float long_ = chance(vec2(floor(place), row * 3. + seed));
-  float hang = (.1 + (.2 + .85 * long_ * long_) * sqrt(1. - abs(fract(place) * 2. - 1.))) * taper;
+  float hang = (.1 + (.15 + .55 * long_ * long_) * sqrt(1. - abs(fract(place) * 2. - 1.))) * taper;
   float over = .05 + .11 * taper;
   float aside = part - .62;
   float cover = smoothstep(-soft, soft, min(over - aside, aside + hang)) * step(along, 1.);
@@ -46,7 +50,7 @@ vec2 boughs(vec2 at, float levels, float seed, float soft) {
 void main() {
   float seed = vCard.z;
   vec2 at = vCard.xy;
-  at.x -= .02 * sin(at.y * 4.3 + seed) * at.y + .012 * at.y * at.y;
+  at.x -= (.012 * sin(at.y * 9. + seed) + .02 * sin(at.y * 4.3 + seed)) * at.y + .03 * at.y * at.y;
   float px = max(fwidth(vCard.y), 1e-4);
   float levels = 23. + floor(9. * chance(vec2(seed, 1.)));
   float soft = clamp(px * levels, .02, .5);

@@ -16,16 +16,10 @@ import type { GroundContext } from './context';
 import { forest, treeCards } from './trees';
 import { addTripod } from './tripod';
 
-const COVER = new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]);
-const TAPS = { full: 9, small: 6, software: 4 } as const;
+export const COVER = new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]);
 
 const plainOnly = ({ software }: GroundContext): Record<string, number> =>
   software ? { PLAIN: 1 } : {};
-
-function tapsOf({ software, small }: GroundContext): number {
-  if (software) return TAPS.software;
-  return small ? TAPS.small : TAPS.full;
-}
 
 export function* buildLand(context: GroundContext): Steps<Mesh> {
   const { relief, software, small } = context;
@@ -33,7 +27,7 @@ export function* buildLand(context: GroundContext): Steps<Mesh> {
   const material = shaded(context, UNDIMMED_GROUP, {
     vertexShader: LAND_VERTEX,
     fragmentShader: LAND_FRAGMENT,
-    defines: { TAPS: tapsOf(context), ...plainOnly(context) },
+    defines: plainOnly(context),
   });
   return drawn(context, 'land', geometry, material, LAYERS.land);
 }
@@ -71,7 +65,7 @@ export function buildDome(context: GroundContext): Mesh {
     vertexShader: DOME_VERTEX,
     fragmentShader: DOME_FRAGMENT,
     depthWrite: false,
-    defines: plainOnly(context),
+    defines: { SMOOTH: 1 },
   });
   return drawn(context, 'dome', geometry, material, LAYERS.dome);
 }
