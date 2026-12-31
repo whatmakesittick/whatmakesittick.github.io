@@ -99,16 +99,25 @@ describe('the aurora', () => {
     const wanted = (share: number) => share * green;
     aurora.setState(stateAt(47, { filter: 'red' }));
     expect(lightOnGround(aurora, above, above).g).toBeCloseTo(green);
-    expect(aurora.advance(0.15)).toBe(true);
+    expect(aurora.advance(0.15, false)).toBe(true);
     expect(lightOnGround(aurora, above, above).g).toBeLessThan(wanted(0.7));
-    expect(aurora.advance(1)).toBe(true);
-    expect(aurora.advance(1)).toBe(false);
+    expect(aurora.advance(1, false)).toBe(true);
+    expect(aurora.advance(1, false)).toBe(false);
     const { r, g } = lightOnGround(aurora, above, above);
     expect(r).toBeGreaterThan(5 * g);
     aurora.dispose();
     open(47);
     aurora.setState(stateAt(47, { filter: 'red' }));
-    expect(aurora.advance(0.1)).toBe(false);
+    expect(aurora.advance(0.1, false)).toBe(false);
+  });
+
+  it('draws the shimmer again only while the clock runs', () => {
+    open(47, false);
+    drawAt(47);
+    expect(aurora.advance(0.1, false)).toBe(false);
+    expect(drawAt(47)).toBe(0);
+    aurora.advance(0.1, true);
+    expect(drawAt(47)).toBeGreaterThan(0);
   });
 
   it('smears the folds when the camera stays open for long', () => {

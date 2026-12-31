@@ -146,7 +146,7 @@ export function* composeOrbit(
       const moves = glides.filter((glide) => glide.advance(deltaSeconds)).length > 0;
       if (moves) draw();
       const isLively = !stillness && state.playing;
-      const relit = aurora.advance(isLively ? deltaSeconds : 0);
+      const relit = aurora.advance(deltaSeconds, isLively);
       return moves || relit || isLively;
     },
     labelAnchors: () => anchors.map,

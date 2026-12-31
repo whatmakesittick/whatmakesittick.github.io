@@ -17,6 +17,7 @@ import { composeGround } from '.';
 const TRIANGLES = 120_000;
 const FRAME_S = 0.05;
 const STILL_PERCENT = 1;
+const MOST_FRAMES = 100;
 
 const renderer = {
   render: vi.fn(),
@@ -119,6 +120,17 @@ describe('the ground world', () => {
     expect(world.update(FRAME_S, 1)).toBe(false);
     world.setState(stateAt(52, { standKm: 300 }, true));
     expect(world.update(FRAME_S, 1)).toBe(true);
+  });
+
+  it('changes to the eye while the clock is paused, and then rests', () => {
+    open(52, { stillness: false });
+    const camera = uniformsOf().uSky.value.toArray();
+    world.setState(stateAt(52, { capture: 'eye' }));
+    let frames = 0;
+    while (world.update(FRAME_S, 1) && frames < MOST_FRAMES) frames += 1;
+    expect(frames).toBeGreaterThan(5);
+    expect(frames).toBeLessThan(MOST_FRAMES);
+    expect(uniformsOf().uSky.value.toArray()).not.toEqual(camera);
   });
 
   it('stands still when the reader wants stillness', () => {

@@ -28,7 +28,7 @@ export interface Aurora {
   readonly picture: Texture;
   readonly glow: Texture;
   setState(state: AssemblyState): boolean;
-  advance(deltaSeconds: number): boolean;
+  advance(deltaSeconds: number, shimmers: boolean): boolean;
   draw(renderer: MapRenderer, camera: PerspectiveCamera, toEarth: Matrix4): void;
   readonly hearts: Pick<Hearts, 'places' | 'count'>;
   toneOfHeart(heart: number, into: Color): Color;
@@ -262,12 +262,12 @@ export function* createAurora(
     picture: target.texture,
     glow: glow.texture,
     setState,
-    advance(deltaSeconds) {
-      const { value } = uniforms.uShimmer;
-      uniforms.uShimmer.value = wrapInto(value + deltaSeconds, SHIMMER_WRAP_S);
+    advance(deltaSeconds, shimmers) {
+      const { uShimmer } = uniforms;
+      if (shimmers) uShimmer.value = wrapInto(uShimmer.value + deltaSeconds, SHIMMER_WRAP_S);
       const easing = look.advance(deltaSeconds);
       if (easing) apply();
-      spoiled = true;
+      spoiled ||= shimmers;
       return easing;
     },
     draw(renderer, camera, toEarth) {
