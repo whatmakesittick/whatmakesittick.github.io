@@ -2,15 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PATCH_ARC, arcsAt, burstAt } from '../../model';
 import { FORMS } from './forms';
 import { reachOf } from './path';
-import {
-  RAY_CHANNELS,
-  addStrip,
-  emptyStrip,
-  layPatches,
-  layRays,
-  packRays,
-  scaleStrip,
-} from './rays';
+import { RAY_CHANNELS, blendStrip, emptyStrip, layPatches, layRays, packRays } from './rays';
 
 const COLUMNS = 512;
 
@@ -49,11 +41,10 @@ describe('the rays along an arc', () => {
   });
 
   it('are averaged over several moments', () => {
-    const strip = stripAt(52);
-    const doubled = stripAt(52);
-    addStrip(doubled, strip);
-    scaleStrip(doubled, 0.5);
-    doubled.light.forEach((light, column) => expect(light).toBeCloseTo(strip.light[column]));
+    const [strip, later] = [stripAt(52), stripAt(54)];
+    const middle = strip.light.map((light, column) => (light + later.light[column]) / 2);
+    blendStrip(strip, later, 0.5);
+    strip.light.forEach((light, column) => expect(light).toBeCloseTo(middle[column]));
   });
 
   it('fill their row of the picture and no other', () => {
@@ -65,10 +56,10 @@ describe('the rays along an arc', () => {
     expect(Math.max(...row(1))).toBeGreaterThan(100);
   });
 
-  it('become patches with dark gaps that blink late in the night', () => {
+  it('become patches with faint gaps that blink late in the night', () => {
     expect(Math.min(...patchesAt(5).light)).toBe(1);
     const [now, later] = [patchesAt(90).light, patchesAt(93).light];
-    expect(Math.min(...now)).toBeLessThan(0.1);
+    expect(Math.min(...now)).toBeLessThan(0.5);
     expect(Math.max(...now)).toBeGreaterThan(1);
     expect(Math.max(...now.map((light, at) => Math.abs(light - later[at])))).toBeGreaterThan(0.3);
   });

@@ -49,7 +49,7 @@ const veil = (arc: number, change: Change = {}): Strand => ({
   ...change,
 });
 
-const PATCH_ASIDE_KM = [-34, -8, 22, 48] as const;
+const PATCH_ASIDE_KM = [-30, 4, 38, 72] as const;
 
 export const STRANDS: readonly Strand[] = [
   core(0),
@@ -94,12 +94,14 @@ export function emptyTrack(points: number): Track {
 
 export function trackOf({ east, north }: Path, aside: number, into: Track): void {
   const last = east.length - 1;
-  for (let index = 0; index <= last; index += 1) {
-    const [before, after] = [Math.max(index - 1, 0), Math.min(index + 1, last)];
+  const every = last / (into.north.length - 1);
+  for (let index = 0; index <= last; index += every) {
+    const [before, after] = [Math.max(index - every, 0), Math.min(index + every, last)];
     const [dx, dy] = [east[after] - east[before], north[after] - north[before]];
     const shift = aside / (Math.hypot(dx, dy) || 1);
-    into.north[index] = ANCHOR_NORTH + (north[index] + dx * shift) * NORTH_PER_KM;
-    into.turn[index] = ANCHOR_TURN + (east[index] - dy * shift) * TURN_PER_KM;
+    const at = index / every;
+    into.north[at] = ANCHOR_NORTH + (north[index] + dx * shift) * NORTH_PER_KM;
+    into.turn[at] = ANCHOR_TURN + (east[index] - dy * shift) * TURN_PER_KM;
   }
 }
 

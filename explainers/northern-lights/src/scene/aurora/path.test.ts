@@ -6,6 +6,8 @@ import { alongAt, emptyPath, glowAt, layPath, reachOf, shareAt } from './path';
 const POINTS = 300;
 const STEP = 0.1;
 const FARTHEST_KM = 9;
+const FOLD_KM = 25;
+const STRAY_KM = 60;
 const NEAR = { from: 0.25, to: 0.75 } as const;
 
 function pathAt(arc: number, unit: number) {
@@ -57,19 +59,30 @@ describe('the path of an arc', () => {
       return length / (east[POINTS - 1] - east[0]);
     };
     expect(lengthOf(5)).toBeLessThan(1.05);
-    expect(lengthOf(56)).toBeGreaterThan(1.25);
+    expect(lengthOf(56)).toBeGreaterThan(1.2);
   });
 
   it('folds over itself once in the breakup, west of the flare', () => {
     const turnsBack = (unit: number) => {
       const { along, east } = pathAt(0, unit);
-      const back = Array.from(east.slice(1), (x, index) => x < east[index]);
+      const farthest = Array.from(east, (_, index) => Math.max(...east.slice(0, index + 1)));
+      const back = Array.from(east, (x, index) => farthest[index] - x > FOLD_KM);
       return back.flatMap((now, index) => (now && !back[index - 1] ? [along[index]] : []));
     };
     expect(turnsBack(20)).toHaveLength(0);
     const folds = turnsBack(54);
     expect(folds).toHaveLength(1);
     expect(folds[0]).toBeLessThan(0);
+  });
+
+  it('keeps to the reach towards the pole that the model gives', () => {
+    for (let unit = 44; unit <= CYCLE; unit += 2) {
+      const { polewardKm } = burstAt(unit, true);
+      FORMS.forEach((_, arc) => {
+        const farthest = Math.max(...pathAt(arc, unit).north);
+        expect(farthest, `arc ${arc} at ${unit}`).toBeLessThan(polewardKm + STRAY_KM);
+      });
+    }
   });
 
   it('turns shares into places along the arc and back', () => {

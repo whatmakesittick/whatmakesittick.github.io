@@ -59,17 +59,12 @@ export function emptyStrip(columns: number): RayStrip {
 
 const rowsOf = ({ light, soft, keen, tall }: RayStrip) => [light, soft, keen, tall];
 
-export function addStrip(to: RayStrip, from: RayStrip): void {
+export function blendStrip(to: RayStrip, from: RayStrip, share: number): void {
   const added = rowsOf(from);
   rowsOf(to).forEach((row, index) => {
-    for (let column = 0; column < row.length; column += 1) row[column] += added[index][column];
-  });
-}
-
-export function scaleStrip(strip: RayStrip, by: number): void {
-  if (by === 1) return;
-  rowsOf(strip).forEach((row) => {
-    for (let column = 0; column < row.length; column += 1) row[column] *= by;
+    for (let column = 0; column < row.length; column += 1) {
+      row[column] += (added[index][column] - row[column]) * share;
+    }
   });
 }
 
@@ -83,14 +78,14 @@ function strike(strip: RayStrip, reach: Reach, size: RaySize, unit: number, seed
   const final = Math.ceil((to - moved) / size.cell);
   for (let cell = first; cell <= final; cell += 1) {
     const salt = seed + size.cell;
+    if (chance(cell, salt + 5) > size.fill) continue;
     const place = (cell + chance(cell, salt)) * size.cell + moved;
+    const cluster = smoothstep(groupAt(place, unit, seed), CLUSTER.from, CLUSTER.full);
+    if (cluster === 0) continue;
     const width = lerp(...size.width, chance(cell, salt + 1) ** 3);
     const left = shareAt(reach, place - width) * last;
     const right = shareAt(reach, place + width) * last;
     if (right < 0 || left > last || right - left < 1.2) continue;
-    if (chance(cell, salt + 5) > size.fill) continue;
-    const cluster = smoothstep(groupAt(place, unit, seed), CLUSTER.from, CLUSTER.full);
-    if (cluster === 0) continue;
     const beat = fraction(unit / size.period + chance(cell, salt + 2));
     const force =
       cluster * chance(cell, salt + 3) ** 1.4 * Math.sin(beat * Math.PI) ** 2 * size.light;
@@ -144,7 +139,7 @@ export function layRays(
   }
 }
 
-const PATCH = { cell: 74, width: [16, 52], period: [6, 15], fill: 0.72 } as const;
+const PATCH = { cell: 82, width: [48, 96], period: [6, 15], fill: 0.72, between: 0.35 } as const;
 const BLINK = { start: -0.35, end: 0.6 } as const;
 
 export function layPatches(
@@ -157,7 +152,7 @@ export function layPatches(
   const { light, soft, keen, tall } = strip;
   const last = light.length - 1;
   const calm = 1 - smoothstep(patch, 0, 0.5);
-  light.fill(calm);
+  light.fill(Math.max(calm, PATCH.between));
   keen.fill(0);
   tall.fill(1);
   const [from, to] = [alongAt(reach, 0), alongAt(reach, 1)];
@@ -167,7 +162,7 @@ export function layPatches(
     const width = lerp(...PATCH.width, chance(cell, seed + 2));
     const period = lerp(...PATCH.period, chance(cell, seed + 3));
     const beat = Math.sin((unit / period + chance(cell, seed + 4)) * FULL_TURN);
-    const much = (1 - calm) * 2.4 * smoothstep(beat, BLINK.start, BLINK.end);
+    const much = (1 - calm) * 1.1 * smoothstep(beat, BLINK.start, BLINK.end);
     const left = Math.max(0, Math.ceil(shareAt(reach, place - width) * last));
     const right = Math.min(last, shareAt(reach, place + width) * last);
     for (let column = left; column <= right; column += 1) {

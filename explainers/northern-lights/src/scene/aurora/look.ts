@@ -14,12 +14,10 @@ export interface Look {
 export const columnAt = (keV: number): number =>
   columnOfKeV(clamp(keV, TABLE.leastKeV, TABLE.mostKeV));
 
-function mapped(
-  [green, red, violet, pink]: ChannelValues,
+const mapped = (
+  weights: ChannelValues,
   change: (weight: number, index: number) => number,
-): ChannelValues {
-  return [change(green, 0), change(red, 1), change(violet, 2), change(pink, 3)];
-}
+): ChannelValues => weights.map(change) as unknown as ChannelValues;
 
 export const scaled = (weights: ChannelValues, by: number): ChannelValues =>
   mapped(weights, (weight) => weight * by);
@@ -43,45 +41,36 @@ const mixOf = (from: Look, to: Look, light: number, capture: number): Look => ({
 const lightKeyOf = ({ light }: AssemblyState) => `${light.energyKeV} ${light.filter}`;
 const captureKeyOf = ({ capture }: AssemblyState) => `${capture.mode} ${capture.seconds}`;
 
-export class EasedLook {
-  private readonly jumps: boolean;
-  private wanted: Look;
-  private from: Look;
-  private light = 1;
-  private capture = 1;
-  private lightKey: string;
-  private captureKey: string;
+export interface EasedLook {
+  now(): Look;
+  aim(state: AssemblyState): void;
+  advance(deltaSeconds: number): boolean;
+}
 
-  constructor(state: AssemblyState, jumps: boolean) {
-    this.jumps = jumps;
-    this.wanted = wantedOf(state);
-    this.from = this.wanted;
-    this.lightKey = lightKeyOf(state);
-    this.captureKey = captureKeyOf(state);
-  }
-
-  get now(): Look {
-    return mixOf(this.from, this.wanted, smoothstep(this.light), smoothstep(this.capture));
-  }
-
-  aim(state: AssemblyState): void {
-    const [lightKey, captureKey] = [lightKeyOf(state), captureKeyOf(state)];
-    const relit = lightKey !== this.lightKey;
-    const taken = captureKey !== this.captureKey;
-    if (!this.jumps && (relit || taken)) {
-      this.from = this.now;
-      this.light = relit || this.light < 1 ? 0 : 1;
-      this.capture = taken || this.capture < 1 ? 0 : 1;
-    }
-    this.lightKey = lightKey;
-    this.captureKey = captureKey;
-    this.wanted = wantedOf(state);
-  }
-
-  advance(deltaSeconds: number): boolean {
-    if (this.light === 1 && this.capture === 1) return false;
-    this.light = Math.min(1, this.light + deltaSeconds / EASE_S.light);
-    this.capture = Math.min(1, this.capture + deltaSeconds / EASE_S.capture);
-    return true;
-  }
+export function easedLook(first: AssemblyState, jumps: boolean): EasedLook {
+  let wanted = wantedOf(first);
+  let from = wanted;
+  let [light, capture] = [1, 1];
+  let [lightKey, captureKey] = [lightKeyOf(first), captureKeyOf(first)];
+  const now = () => mixOf(from, wanted, smoothstep(light), smoothstep(capture));
+  return {
+    now,
+    aim(state) {
+      const relit = lightKey !== lightKeyOf(state);
+      const taken = captureKey !== captureKeyOf(state);
+      if (!jumps && (relit || taken)) {
+        from = now();
+        light = relit || light < 1 ? 0 : 1;
+        capture = taken || capture < 1 ? 0 : 1;
+      }
+      [lightKey, captureKey] = [lightKeyOf(state), captureKeyOf(state)];
+      wanted = wantedOf(state);
+    },
+    advance(deltaSeconds) {
+      if (light === 1 && capture === 1) return false;
+      light = Math.min(1, light + deltaSeconds / EASE_S.light);
+      capture = Math.min(1, capture + deltaSeconds / EASE_S.capture);
+      return true;
+    },
+  };
 }

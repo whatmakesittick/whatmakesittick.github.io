@@ -3,6 +3,7 @@ import type { IUniform, Texture } from 'three';
 import { lerp, smoothstep } from '@core/math';
 import type { AssemblyState } from '../../ids';
 import type { Aurora } from '../aurora';
+import { lightOnGround } from './skyLight';
 
 const value = <T>(first: T): IUniform<T> => ({ value: first });
 
@@ -47,6 +48,8 @@ export function groundUniforms() {
     uTwinkle: value(0),
     uDots: value(1),
     uStarGain: value(1),
+    uLines: value(0),
+    uHush: value(1),
   };
 }
 
@@ -62,7 +65,7 @@ export function lightLand(
 ): void {
   const site = eye.clone().applyMatrix4(toEarth);
   const lightFrom = (normal: Vector3) => {
-    const { r, g, b } = aurora.lightOnGround(site, normal.clone().transformDirection(toEarth));
+    const { r, g, b } = lightOnGround(aurora, site, normal.clone().transformDirection(toEarth));
     return new Vector3(r, g, b).multiplyScalar(SNOW_PER_LIGHT);
   };
   const middle = uniforms.uSky.value.set(0, 0, 0);

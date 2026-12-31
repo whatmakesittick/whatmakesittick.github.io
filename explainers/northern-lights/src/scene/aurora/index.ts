@@ -1,6 +1,6 @@
 import { Vector2 } from 'three';
-import type { Color, Matrix4, PerspectiveCamera, Texture, Vector3 } from 'three';
-import { lerp, smoothstep, wrapInto } from '@core/math';
+import type { Color, Matrix4, PerspectiveCamera, Texture } from 'three';
+import { clamp, lerp, smoothstep, wrapInto } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
 import type { AssemblyState } from '../../ids';
@@ -8,19 +8,21 @@ import { ARC_COUNT, CHANNELS, COLOURS, PATCH_ARC } from '../../model';
 import type { ChannelValues } from '../../model';
 import type { Compile, MapRenderer, WorldResources } from '../worlds';
 import { buildBand } from './band';
-import { COUNT, FAINTEST, FOOT_KM, LEAST_WIDE_PX, PICTURE_SHARE, SMEAR_UNITS } from './constants';
+import { FAINTEST, FOOT_KM, PROFILES, SMEAR_UNITS } from './constants';
 import { FORMS } from './forms';
-import { SkyLight } from './light';
-import { EasedLook, columnAt, scaled } from './look';
+import { HEART_FIELDS, Hearts } from './light';
+import { columnAt, easedLook, scaled } from './look';
 import { buildPass } from './pass';
 import { buildGlow, picture } from './passes';
-import { emptyPath, glowAt, layPath, reachOf } from './path';
-import { addStrip, emptyStrip, layPatches, layRays, packRays, scaleStrip } from './rays';
+import { emptyPath, glowAt, layPath, reachOf, shareAt } from './path';
+import { blendStrip, emptyStrip, layPatches, layRays, packRays } from './rays';
 import { RING_KEV, RING_STRANDS, layRing, layRingRays, leanOfDipole, ringLight } from './ring';
-import { ARC_LEAN, STRANDS, emptyTrack, trackOf, writeTrack } from './strands';
+import { ARC_LEAN, STRANDS, STRIDE, emptyTrack, trackOf, writeTrack } from './strands';
 import { buildTable } from './table';
 
+export { FOOT_KM, HEART_FIELDS, STRIDE };
 export { AURORA_FILM } from './shaders/film';
+export { ORIGIN_KM } from './strands';
 
 export interface Aurora {
   readonly picture: Texture;
@@ -28,13 +30,16 @@ export interface Aurora {
   setState(state: AssemblyState): boolean;
   advance(deltaSeconds: number): boolean;
   draw(renderer: MapRenderer, camera: PerspectiveCamera, toEarth: Matrix4): void;
-  lightOnGround(site: Vector3, normal: Vector3): Color;
+  readonly hearts: Pick<Hearts, 'places' | 'count'>;
+  toneOfHeart(heart: number, into: Color): Color;
+  readonly points: Float32Array;
+  pointAt(alongKm: number): number;
   resize(width: number, height: number): void;
   warmUp(renderer: MapRenderer, compile: Compile): void;
   dispose(): void;
 }
 
-export type AuroraResources = Pick<WorldResources, 'software' | 'stillness'>;
+export type AuroraResources = Pick<WorldResources, 'software' | 'small' | 'stillness'>;
 
 const KEEN_COLUMNS = 1.6;
 const TALLEST = 1.7;
@@ -54,18 +59,18 @@ const pathKey = (state: AssemblyState): string =>
   ].join();
 
 export function* createAurora(
-  { software, stillness }: AuroraResources,
+  { software, small, stillness }: AuroraResources,
   first: AssemblyState,
 ): Steps<Aurora> {
   const tracker = new ResourceTracker();
-  const profile = software ? 'software' : 'full';
-  const count = COUNT[profile];
+  const count = PROFILES[software ? 'software' : small ? 'small' : 'full'];
   const table = buildTable();
   tracker.track(table.texture);
   yield;
 
   const strandCount = STRANDS.length + RING_STRANDS.length;
-  const pointsFor = ({ fine }: { readonly fine: boolean }) => (fine ? count.core : count.veil);
+  const veil = (count.core - 1) / count.every + 1;
+  const pointsFor = ({ fine }: { readonly fine: boolean }) => (fine ? count.core : veil);
   const most =
     STRANDS.reduce(
       (sum, strand) => sum + (strand.fine && !software ? count.moments : 1) * pointsFor(strand),
@@ -76,7 +81,7 @@ export function* createAurora(
     points: most,
     strands: strandCount,
     columns: count.rays,
-    leastPx: LEAST_WIDE_PX[profile],
+    leastPx: count.leastPx,
   });
   const { uniforms } = pass;
   const band = buildBand(tracker, uniforms);
@@ -85,10 +90,10 @@ export function* createAurora(
   const glow = buildGlow(tracker, target.texture);
   yield;
 
-  const look = new EasedLook(first, stillness);
-  const light = new SkyLight(most);
-  const paths = { core: emptyPath(count.core), veil: emptyPath(count.veil) };
-  const tracks = { core: emptyTrack(count.core), veil: emptyTrack(count.veil) };
+  const look = easedLook(first, stillness);
+  const hearts = new Hearts(most);
+  const path = emptyPath(count.core);
+  const tracks = { core: emptyTrack(count.core), veil: emptyTrack(veil) };
   const strips = Array.from({ length: ARC_COUNT }, () => emptyStrip(count.rays));
   const spare = emptyStrip(count.rays);
   const ringTracks = RING_STRANDS.map(() => emptyTrack(count.ring));
@@ -104,18 +109,16 @@ export function* createAurora(
     arcs.forEach((arc, index) => {
       if (index === PATCH_ARC || arc.weight < FAINTEST) return;
       const reach = reachOf(FORMS[index], arc, burst);
-      layRays(strips[index], reach, burst, moments[0], arc.seed);
-      moments.slice(1).forEach((unit) => {
+      moments.forEach((unit, moment) => {
         layRays(spare, reach, burst, unit, arc.seed);
-        addStrip(strips[index], spare);
+        blendStrip(strips[index], spare, 1 / (moment + 1));
       });
-      scaleStrip(strips[index], 1 / moments.length);
     });
   };
 
   const layArcs = (moments: readonly number[]): number => {
     const { arcs, burst, unit } = state;
-    const held = { core: '', veil: '' };
+    let held = '';
     let start = 0;
     STRANDS.forEach((strand, index) => {
       const arc = arcs[strand.arc];
@@ -126,19 +129,21 @@ export function* createAurora(
         layPatches(spare, reach, burst.patch, unit, arc.seed + index);
         packRays(spare, pass.rays, index);
       } else packRays(strips[strand.arc], pass.rays, index);
-      const kind = strand.fine ? 'core' : 'veil';
-      const [path, track] = [paths[kind], tracks[kind]];
+      const track = strand.fine ? tracks.core : tracks.veil;
+      const every = strand.fine ? 1 : count.every;
       const times = strand.fine && !software ? moments : [unit];
       const lightAt = (place: number) =>
-        (arc.weight * strand.light * glowAt(form, arc, path.along[place] / reach.gain, unit)) /
+        (arc.weight *
+          strand.light *
+          glowAt(form, arc, path.along[place * every] / reach.gain, unit)) /
         times.length;
       times.forEach((time) => {
         const key = `${strand.arc} ${time}`;
-        if (held[kind] !== key) layPath(form, arc, burst, time, path);
-        held[kind] = key;
+        if (held !== key) layPath(form, arc, burst, time, path);
+        held = key;
         trackOf(path, strand.aside, track);
         const end = writeTrack(track, index, () => ARC_LEAN, lightAt, pass.points, start);
-        light.gather(pass.points, start, end, columnAt(arc.energyKeV * strand.energy));
+        hearts.gather(pass.points, start, end, columnAt(arc.energyKeV * strand.energy));
         start = end;
       });
     });
@@ -163,7 +168,7 @@ export function* createAurora(
   };
 
   const apply = (): void => {
-    const now = look.now;
+    const now = look.now();
     const { arcs, burst, ring } = state;
     const exposed = burst.kilorayleigh * Math.exp(now.capture);
     weights = scaled(now.weights, exposed);
@@ -215,14 +220,14 @@ export function* createAurora(
           )
         : [unit];
     const inOrbit = sight === 'orbit';
-    light.clear();
+    hearts.count = 0;
     layStrips(moments);
     const arcs = inOrbit && !ring.night ? 0 : layArcs(moments);
     pass.show(inOrbit ? layRings(arcs) : arcs);
   };
 
   const resize = (width: number, height: number): void => {
-    const share = PICTURE_SHARE[profile];
+    const { share } = count;
     const next = { width: Math.ceil(width / share), height: Math.ceil(height / share) };
     if (next.width === size.width && next.height === size.height) return;
     size = next;
@@ -279,7 +284,14 @@ export function* createAurora(
         glow.draw(renderer);
       });
     },
-    lightOnGround: (site, normal) => light.onGround(site, normal, table, weights),
+    hearts,
+    toneOfHeart: (heart, into) =>
+      table.toneOf(hearts.places[heart * HEART_FIELDS + 4], weights, into),
+    points: pass.points,
+    pointAt(alongKm) {
+      const reach = reachOf(FORMS[0], state.arcs[0], state.burst);
+      return clamp(shareAt(reach, alongKm), 0, 1) * (count.core - 1);
+    },
     resize,
     warmUp(renderer, compile) {
       into(renderer, () => {

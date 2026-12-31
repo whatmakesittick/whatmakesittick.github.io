@@ -6,6 +6,7 @@ import { PHONE_PAGE } from '@core/scene/stages.testkit';
 import type { Inputs } from '../../ids';
 import { CHURCHILL, OPENING, assemblyStateOf } from '../../model';
 import { cameraFor } from '../framing.testkit';
+import { lightOnGround } from '../ground/skyLight';
 import { earthToGround, siteOn } from '../stage';
 import { createAurora } from '.';
 import type { Aurora } from '.';
@@ -23,7 +24,7 @@ const stateAt = (unit: number, change: Partial<Inputs> = {}) =>
 let aurora: Aurora;
 
 function open(unit = 52, stillness = true, change: Partial<Inputs> = {}): Aurora {
-  aurora = runNow(createAurora({ software: true, stillness }, stateAt(unit, change)));
+  aurora = runNow(createAurora({ software: true, small: true, stillness }, stateAt(unit, change)));
   return aurora;
 }
 
@@ -38,7 +39,7 @@ const above = siteOn(CHURCHILL);
 
 function lightAt(unit: number, change: Partial<Inputs> = {}) {
   aurora.setState(stateAt(unit, change));
-  return aurora.lightOnGround(above, above);
+  return lightOnGround(aurora, above, above);
 }
 
 afterEach(() => {
@@ -76,7 +77,8 @@ describe('the aurora', () => {
     open();
     lightAt(52);
     const facing = (east: number, south: number) =>
-      aurora.lightOnGround(
+      lightOnGround(
+        aurora,
         above,
         new Vector3(east, 0.2, south)
           .normalize()
@@ -93,15 +95,15 @@ describe('the aurora', () => {
 
   it('eases a change of the light, and jumps when the reader wants stillness', () => {
     open(47, false);
-    const green = aurora.lightOnGround(above, above).g;
+    const green = lightOnGround(aurora, above, above).g;
     const wanted = (share: number) => share * green;
     aurora.setState(stateAt(47, { filter: 'red' }));
-    expect(aurora.lightOnGround(above, above).g).toBeCloseTo(green);
+    expect(lightOnGround(aurora, above, above).g).toBeCloseTo(green);
     expect(aurora.advance(0.15)).toBe(true);
-    expect(aurora.lightOnGround(above, above).g).toBeLessThan(wanted(0.7));
+    expect(lightOnGround(aurora, above, above).g).toBeLessThan(wanted(0.7));
     expect(aurora.advance(1)).toBe(true);
     expect(aurora.advance(1)).toBe(false);
-    const { r, g } = aurora.lightOnGround(above, above);
+    const { r, g } = lightOnGround(aurora, above, above);
     expect(r).toBeGreaterThan(5 * g);
     aurora.dispose();
     open(47);

@@ -101,7 +101,7 @@ export function buildPass(
   const material = new ShaderMaterial({
     vertexShader: STRAND_VERTEX,
     fragmentShader: STRAND_FRAGMENT,
-    defines: strandDefines(strands, columns, leastPx),
+    defines: strandDefines(strands, leastPx),
     uniforms,
     ...ADDED,
   });

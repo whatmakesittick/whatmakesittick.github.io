@@ -12,7 +12,7 @@ import {
   Vector2,
   WebGLRenderTarget,
 } from 'three';
-import type { IUniform, Texture } from 'three';
+import type { Texture } from 'three';
 import type { ResourceTracker } from '@core/scene/resources';
 import type { MapRenderer } from '../worlds';
 
@@ -58,20 +58,12 @@ const BLUR_FRAGMENT = blurring('light');
 const SOFTEN_FRAGMENT = blurring('light * 1.7 / (1. + .7 * max(light.r, max(light.g, light.b)))');
 
 const JOIN_FRAGMENT = /* glsl */ `
-uniform sampler2D uNear, uWide;
+uniform sampler2D uFrom, uWide;
 varying vec2 vAt;
 void main() {
-  gl_FragColor = vec4(texture2D(uNear, vAt).rgb * .5 + texture2D(uWide, vAt).rgb * .5, 1.);
+  gl_FragColor = vec4((texture2D(uFrom, vAt).rgb + texture2D(uWide, vAt).rgb) * .5, 1.);
 }
 `;
-
-interface Pass {
-  readonly into: WebGLRenderTarget;
-  readonly share: number;
-  readonly scene: Scene;
-  readonly mesh: Mesh;
-  resize(): void;
-}
 
 const NEAR_SHARE = 4;
 const WIDE_SHARE = 14;
@@ -90,14 +82,17 @@ export function buildGlow(tracker: ResourceTracker, from: Texture): Glow {
   const cover = (
     share: number,
     fragmentShader: string,
-    uniforms: Record<string, IUniform>,
-    resize = () => undefined as void,
-  ): Pass => {
+    source: Texture,
+    down = 0,
+    wide: Texture | null = null,
+  ) => {
+    const into = tracker.track(picture());
+    const step = new Vector2();
     const material = tracker.track(
       new ShaderMaterial({
         vertexShader: COVER_VERTEX,
         fragmentShader,
-        uniforms,
+        uniforms: { uFrom: { value: source }, uWide: { value: wide }, uStep: { value: step } },
         depthTest: false,
         depthWrite: false,
         blending: NoBlending,
@@ -105,31 +100,18 @@ export function buildGlow(tracker: ResourceTracker, from: Texture): Glow {
     );
     const mesh = new Mesh(geometry, material);
     mesh.frustumCulled = false;
-    return { into: tracker.track(picture()), share, scene: new Scene().add(mesh), mesh, resize };
+    const resize = (width: number, height: number) => {
+      into.setSize(Math.ceil(width / share), Math.ceil(height / share));
+      step.set((1 - down) / into.width, down / into.height);
+    };
+    return { into, scene: new Scene().add(mesh), mesh, resize };
   };
-  const blur = (source: Texture, share: number, first = BLUR_FRAGMENT): Pass[] => {
-    const steps = [new Vector2(), new Vector2()];
-    const across = cover(
-      share,
-      first,
-      { uFrom: { value: source }, uStep: { value: steps[0] } },
-      () => steps[0].set(1 / across.into.width, 0),
-    );
-    const down = cover(
-      share,
-      BLUR_FRAGMENT,
-      { uFrom: { value: across.into.texture }, uStep: { value: steps[1] } },
-      () => steps[1].set(0, 1 / down.into.height),
-    );
-    return [across, down];
-  };
-  const near = blur(from, NEAR_SHARE, SOFTEN_FRAGMENT);
-  const wide = blur(near[1].into.texture, WIDE_SHARE);
-  const join = cover(NEAR_SHARE, JOIN_FRAGMENT, {
-    uNear: { value: near[1].into.texture },
-    uWide: { value: wide[1].into.texture },
-  });
-  const passes = [...near, ...wide, join];
+  const softened = cover(NEAR_SHARE, SOFTEN_FRAGMENT, from);
+  const near = cover(NEAR_SHARE, BLUR_FRAGMENT, softened.into.texture, 1);
+  const across = cover(WIDE_SHARE, BLUR_FRAGMENT, near.into.texture);
+  const wide = cover(WIDE_SHARE, BLUR_FRAGMENT, across.into.texture, 1);
+  const join = cover(NEAR_SHARE, JOIN_FRAGMENT, near.into.texture, 0, wide.into.texture);
+  const passes = [softened, near, across, wide, join];
   return {
     texture: join.into.texture,
     meshes: passes.map(({ mesh }) => mesh),
@@ -139,11 +121,6 @@ export function buildGlow(tracker: ResourceTracker, from: Texture): Glow {
         renderer.render(scene, camera);
       });
     },
-    resize(width, height) {
-      passes.forEach(({ into, share, resize }) => {
-        into.setSize(Math.ceil(width / share), Math.ceil(height / share));
-        resize();
-      });
-    },
+    resize: (width, height) => passes.forEach(({ resize }) => resize(width, height)),
   };
 }
