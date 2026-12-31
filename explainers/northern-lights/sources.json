@@ -1,0 +1,62 @@
+[
+  {
+    "title": "NASA Satellites Discover What Powers Northern Lights",
+    "publisher": "NASA",
+    "url": "https://www.nasa.gov/news-release/nasa-satellites-discover-what-powers-northern-lights"
+  },
+  {
+    "title": "Tail Reconnection Triggering Substorm Onset",
+    "publisher": "Angelopoulos et al., Science",
+    "url": "https://agris.fao.org/search/en/records/65df8efb0f3e94b9e5d9da20"
+  },
+  {
+    "title": "THEMIS Observations of Magnetotail Reconnection Initiated Substorms on February 26, 2008",
+    "publisher": "Pu et al., THEMIS Science Nuggets",
+    "url": "https://themis.igpp.ucla.edu/nuggets/nuggets_2010/pu/pu_10.html"
+  },
+  {
+    "title": "OMNI 1-minute solar wind data, February 2008",
+    "publisher": "NASA Space Physics Data Facility",
+    "url": "https://cdaweb.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200802.asc"
+  },
+  {
+    "title": "Aurora Tutorial",
+    "publisher": "NOAA Space Weather Prediction Center",
+    "url": "https://www.swpc.noaa.gov/content/aurora-tutorial"
+  },
+  {
+    "title": "Tips on Viewing the Aurora",
+    "publisher": "NOAA Space Weather Prediction Center",
+    "url": "https://www.swpc.noaa.gov/content/tips-viewing-aurora"
+  },
+  {
+    "title": "The Magnetopause",
+    "publisher": "NASA Goddard Space Flight Center",
+    "url": "https://pwg.gsfc.nasa.gov/Education/wmpause.html"
+  },
+  {
+    "title": "Statistical study of inverted-V structures in FAST data",
+    "publisher": "Partamies et al., Annales Geophysicae",
+    "url": "https://angeo.copernicus.org/articles/26/1439/2008/angeo-26-1439-2008.pdf"
+  },
+  {
+    "title": "The Auroral 6300 Å Emission: Observations and Modeling",
+    "publisher": "Solomon et al., Journal of Geophysical Research",
+    "url": "https://download.hao.ucar.edu/pub/stans/glow/refs/SolomonJGR1988.pdf"
+  },
+  {
+    "title": "The Gannon Storm: citizen science observations during the geomagnetic superstorm of 10 May 2024",
+    "publisher": "Grandin et al., Geoscience Communication",
+    "url": "https://gc.copernicus.org/articles/7/297/2024/gc-7-297-2024.pdf"
+  },
+  {
+    "title": "SWFO-L1, Renamed SOLAR-1, Reaches Final Destination One Million Miles from Earth",
+    "publisher": "NOAA NESDIS",
+    "url": "https://www.nesdis.noaa.gov/news/swfo-l1-renamed-solar-1-reaches-final-destination-one-million-miles-earth"
+  },
+  {
+    "title": "Auroras",
+    "publisher": "Met Office",
+    "url": "https://weather.metoffice.gov.uk/learn-about/space-weather/auroras"
+  }
+]
