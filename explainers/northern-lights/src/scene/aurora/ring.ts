@@ -55,7 +55,7 @@ const GRID = { hours: 96, shares: [-0.4, 0, 0.5, 1, 1.6] } as const;
 
 export type NorthAt = (hour: number, share: number) => number;
 
-export function northOf(ring: Ring): NorthAt {
+function gridOf(ring: Ring): NorthAt {
   const { hours, shares } = GRID;
   const rows = shares.map((share) =>
     Array.from({ length: hours + 1 }, (_, step) => {
@@ -74,6 +74,14 @@ export function northOf(ring: Ring): NorthAt {
     const at = (values: readonly number[]) => lerp(values[cell], values[cell + 1], step - cell);
     return lerp(at(rows[row]), at(rows[row + 1]), across);
   };
+}
+
+const grids = new WeakMap<Ring, NorthAt>();
+
+export function northOf(ring: Ring): NorthAt {
+  const grid = grids.get(ring) ?? gridOf(ring);
+  grids.set(ring, grid);
+  return grid;
 }
 
 const WANDER = [
