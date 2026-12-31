@@ -144,7 +144,7 @@ export class VolcanoController {
     if (!assembly) return false;
     if (!this.drawn) this.finishWhenIdle(assembly);
     this.drawn = true;
-    const easing = assembly.update(deltaSeconds, this.cameraDistance());
+    const easing = assembly.update(deltaSeconds, this.cameraDistance(), this.playing);
     if (this.state && followsPipe(this.state.view)) this.keepFramed();
     const gliding = this.glide !== null;
     this.advanceGlide(deltaSeconds);

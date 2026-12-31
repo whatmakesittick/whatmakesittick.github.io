@@ -22,7 +22,7 @@ export interface Assembly {
   readonly groundAt: GroundAt;
   landAt(x: number, z: number, inSeconds: number): number;
   setState(state: AssemblyState): void;
-  update(deltaSeconds: number, cameraDistance: number): boolean;
+  update(deltaSeconds: number, cameraDistance: number, playing?: boolean): boolean;
   labelAnchors(): ReadonlyMap<PartId, Object3D>;
   covers(): readonly Cover[];
   region(id: RegionId, shape: AreaShape): Box3;

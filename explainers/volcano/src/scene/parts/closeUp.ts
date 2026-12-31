@@ -94,12 +94,14 @@ export function buildCloseUp(context: PartContext, pipe: PipeAnchor): CloseUp {
       ride();
     },
     update(deltaSeconds) {
-      uRise.value = (uRise.value + deltaSeconds * lerp(RISE.slow, RISE.fast, share)) % RISE.lap;
       const tears = tearing.advance(deltaSeconds);
       uTorn.value = tearing.value;
       const glides = pipe.update(deltaSeconds);
       ride();
       return glides || tears;
+    },
+    run(deltaSeconds) {
+      uRise.value = (uRise.value + deltaSeconds * lerp(RISE.slow, RISE.fast, share)) % RISE.lap;
     },
   };
 }

@@ -51,29 +51,16 @@ function qualityOf({ software, small }: AssemblyResources): Quality {
   return small ? 'small' : 'full';
 }
 
-function isAlive({
-  vents,
-  plume,
-  column,
-  show,
-  froth,
-  piece,
-  rising,
-  look,
-}: AssemblyState): boolean {
+function moves({ vents, column, froth, piece, rising }: AssemblyState): boolean {
   const burns = VENT_IDS.some((vent) => {
     const { fountainM, domeM, spill, flame } = vents[vent];
     return fountainM + domeM + spill + flame > 0;
   });
-  return (
-    burns ||
-    column !== null ||
-    froth !== null ||
-    piece !== null ||
-    rising > 0 ||
-    look === 'cut' ||
-    (show.cloud && plume.strength > 0)
-  );
+  return burns || column !== null || froth !== null || piece !== null || rising > 0;
+}
+
+function breathes({ look, show, plume }: AssemblyState): boolean {
+  return look === 'cut' || (show.cloud && plume.strength > 0);
 }
 
 export function* composeVolcano(
@@ -197,7 +184,7 @@ export function* composeVolcano(
     groundAt: (x, z) => terrain.groundAt(x, z),
     landAt: (x, z, inSeconds) => terrain.landAt(x, z, inSeconds),
     setState: takeState,
-    update(deltaSeconds) {
+    update(deltaSeconds, _cameraDistance, playing) {
       if (!stillness && plume.mesh.visible) pace.watch(deltaSeconds);
       let moving = false;
       units.forEach((unit) => {
@@ -205,8 +192,8 @@ export function* composeVolcano(
       });
       if (terrain.update(deltaSeconds)) moving = true;
       if (moving) riders.place();
-      if (stillness || !isAlive(state)) return moving;
-      air.run(deltaSeconds);
+      if (stillness || !(moves(state) || (playing && breathes(state)))) return moving;
+      units.forEach((unit) => unit.run?.(deltaSeconds));
       return true;
     },
     labelAnchors: () => anchors,
