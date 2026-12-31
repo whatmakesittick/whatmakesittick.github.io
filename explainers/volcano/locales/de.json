@@ -1,0 +1,312 @@
+{
+  "meta": {
+    "title": "Warum ein Vulkan ausbricht",
+    "eyebrow": "Kīlauea, Hawaii",
+    "tagline": "Am 15. Februar 2026 schoss am Kīlauea Lava 395 Meter hoch, höher als der Eiffelturm. Schneiden Sie den Vulkan auf und folgen Sie dem Magma nach oben, bis Gas es zur Fontäne macht.",
+    "description": "Schneiden Sie den Kīlauea in 3D auf und begleiten Sie eine Lavafontäne, höher als der Eiffelturm, vom Magma in der Tiefe bis zu ihrer letzten Minute.",
+    "summary": "Stundenlang schießt am Kīlauea Lava bis zu 395 Meter hoch, dann ist binnen Minuten Schluss. Folgen Sie ihr vom Magma in der Tiefe bis in die Wolke.",
+    "socialAlt": "Zwei glühende Lavafontänen in der Abenddämmerung auf dem Gipfel des Kīlauea, der aufgeschnitten ist und das Magma tief im Gestein zeigt, daneben der Titel „Warum ein Vulkan ausbricht“"
+  },
+  "stage": {
+    "label": "Interaktives Modell vom Gipfel des Kīlauea, der Boden ist bis in etwa 6 km Tiefe aufgeschnitten",
+    "gauge": "Der Kīlauea zur angezeigten Zeit"
+  },
+  "gauge": {
+    "tilt": "Neigung des Bodens",
+    "chart": "Kurve der Neigung des Bodens. In den ruhigen Tagen steigt sie, während der Fontäne fällt sie, und wenn die Fontäne endet, dreht sie wieder nach oben. Der Punkt markiert die angezeigte Zeit."
+  },
+  "timeline": {
+    "label": "Verlauf des Ausbruchs",
+    "phases": "Zu einem Abschnitt des Ausbruchs springen",
+    "speed": "Wiedergabetempo",
+    "describe": "{{time}}: {{detail}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}}-faches Tempo",
+    "trial": "Ihre eigene Startgeschwindigkeit",
+    "imagined": "Ein Gedankenexperiment",
+    "phase": {
+      "refill": "Ruhige Tage",
+      "overflow": "Lava läuft über",
+      "fountain": "Fontäne",
+      "stop": "Das Ende"
+    },
+    "jump": {
+      "refill": "Zu den ruhigen Tagen springen",
+      "overflow": "Zu dem Moment springen, in dem zum ersten Mal ein wenig Lava überläuft",
+      "fountain": "Zum Beginn der Fontäne springen",
+      "stop": "Zu den Minuten springen, in denen die Fontäne endet"
+    },
+    "detail": {
+      "refill": "von unten kommt neues Magma an, und der Boden hebt sich langsam",
+      "overflow": "in den Öffnungen quillt Lava hoch, läuft über und sinkt wieder zurück",
+      "fountain": "zwei Lavafontänen schießen aus dem Krater empor, und der Boden senkt sich",
+      "stop": "die Fontänen erlöschen, und der Boden beginnt, sich wieder zu heben"
+    }
+  },
+  "controls": {
+    "label": "Steuerung des Modells",
+    "look": "Ansicht",
+    "lookOptions": {
+      "whole": "Ganz",
+      "cut": "Aufgeschnitten"
+    },
+    "watchOptions": {
+      "froth": "Der Schaum im Schlot",
+      "overflow": "Die Lava läuft über",
+      "stop": "Das Ende der Fontäne ansehen"
+    },
+    "launchOptions": {
+      "episode42": "15. Februar 2026, 395 m",
+      "episode43": "10. März 2026, 538 m",
+      "iki1959": "1959, etwa 580 m"
+    },
+    "towerOptions": {
+      "show": "Mit Eiffelturm",
+      "hide": "Ohne Turm"
+    },
+    "windOptions": {
+      "trade": "Passatwind, 15. Februar",
+      "southwest": "Südwestwind, 10. März"
+    },
+    "volcanoOptions": {
+      "helens": "Mount St. Helens, 1980",
+      "pinatubo": "Pinatubo, 1991",
+      "kilauea": "Kīlauea, 2026"
+    },
+    "groups": {
+      "watch": "Auswählen, was Sie sehen möchten",
+      "launch": "Fontäne auswählen",
+      "tower": "Eiffelturm neben der Fontäne",
+      "wind": "Wind auswählen",
+      "stop": "Zusehen, wie die Fontäne endet",
+      "volcano": "Vulkan auswählen"
+    },
+    "views": {
+      "ground": {
+        "name": "Bodenbewegung",
+        "short": "Boden",
+        "hint": "Zeigen, wie sich der Boden hebt und senkt, 1.000-fach vergrößert"
+      },
+      "cloud": {
+        "name": "Wolke aus Gas und Asche",
+        "short": "Wolke",
+        "hint": "Wolke aus Gas und Asche zeigen"
+      },
+      "labels": {
+        "name": "Beschriftungen",
+        "short": "Namen",
+        "hint": "Namen der Teile zeigen (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Zeit auf Hawaii",
+    "height": "Höhe der Fontäne",
+    "output": "Lava pro Sekunde"
+  },
+  "units": {
+    "dateTime": "{{date}}, {{time}} Uhr",
+    "metres": "{{value}} m",
+    "noFountain": "keine Fontäne",
+    "perSecond": "etwa {{value}} m³",
+    "little": "ein wenig",
+    "none": "keine",
+    "unknown": "nicht berechnet",
+    "tilt": "{{value}} µrad",
+    "tiltOf": "{{value}} von {{level}} µrad",
+    "centimetres": "etwa {{value}} cm",
+    "percent": "{{value}} %",
+    "day": "Tag {{day}}, {{date}}",
+    "dayOver": "die ruhigen Tage sind vorbei",
+    "depth": "{{value}} m unter der Öffnung",
+    "atVent": "an der Öffnung",
+    "pressure": "etwa das {{value}}-Fache des normalen Luftdrucks",
+    "airPressure": "normaler Luftdruck",
+    "density": "etwa {{value}} kg",
+    "froth": {
+      "melt": "flüssig, noch ohne Blasen",
+      "bubbles": "ein Schaum aus wachsenden Blasen",
+      "torn": "Tropfen, die in heißem Gas fliegen"
+    },
+    "launch": "{{speed}} m/s, {{kmh}} km/h",
+    "towers": "{{value}}-mal so hoch wie der Eiffelturm",
+    "seconds": "etwa {{value}} s",
+    "minutes": "etwa {{value}} min",
+    "underMinute": "weniger als eine Minute",
+    "piece": {
+      "spatter": "Schweißschlacken",
+      "cinder": "Schlacke",
+      "pumice": "Bims",
+      "reticulite": "Retikulit",
+      "hair": "Peles Haar"
+    },
+    "size": {
+      "centimetres": "etwa {{value}} cm groß",
+      "thin": "etwa {{value}} mm dick"
+    },
+    "lands": {
+      "metres": "etwa {{value}} m von der Öffnung entfernt",
+      "kilometres": "etwa {{value}} km von der Öffnung entfernt"
+    },
+    "window": "{{from}} bis {{to}}",
+    "tooEarly": "noch zu früh für eine Vorhersage",
+    "realLater": "Regler auf den letzten Tag ziehen",
+    "column": {
+      "height": {
+        "kilauea": "395 m Lava",
+        "helens": "mehr als 24 km Asche",
+        "pinatubo": "35 km Asche"
+      },
+      "magma": {
+        "kilauea": "dünnflüssig",
+        "helens": "zähflüssig",
+        "pinatubo": "zähflüssig"
+      },
+      "water": {
+        "kilauea": "etwa 0,4 %",
+        "helens": "etwa 4 %",
+        "pinatubo": "etwa 6 %"
+      },
+      "amount": {
+        "kilauea": "etwa 0,01 km³",
+        "helens": "etwa 1 km³",
+        "pinatubo": "mehr als 5 km³"
+      }
+    }
+  },
+  "chapters": {
+    "reservoir": {
+      "day": "Zeit seit der vorigen Fontäne",
+      "first": "Vorige Fontäne endet",
+      "last": "Nächste beginnt",
+      "tilt": "Neigung seitdem",
+      "rim": "Hebung des Kraterrands",
+      "scale": "Der Berg, die Fontänen und die Tiefe der Reservoire sind im selben Maßstab gezeichnet. Nur die Bewegung des Bodens ist 1.000-fach vergrößert, und der Schlot ist viel zu breit, denn den echten würden Sie hier gar nicht finden, so eng ist er. In den Vulkan hineingesehen hat noch niemand. Wie sich der Schlot biegt, wo genau die Reservoire liegen und wie groß ihre flüssigen Kerne sind, haben wir deshalb selbst geschätzt. Die Uhr läuft ungleichmäßig: 22 Tage und die letzten paar Minuten müssen auf eine einzige Leiste passen. Darum rasen die ruhigen Tage vorbei, und ihre Nächte haben wir weggelassen."
+    },
+    "gas": {
+      "depth": "Wo das Magma ist",
+      "deep": "Im Reservoir",
+      "vent": "An der Öffnung",
+      "pressure": "Druck",
+      "bubbles": "Anteil der Blasen",
+      "density": "Gewicht eines Kubikmeters",
+      "state": "So sieht es aus",
+      "scale": "Das runde Bild zeigt nur ein paar Zentimeter des Schlots, dafür vergrößert. Den Druck haben wir aus dem Gewicht des Magmas berechnet, das darüber steht, und dabei so getan, als stünde es still. Echtes Magma reibt sich auf dem Weg nach oben auch am Gestein. Die Tiefen hier sind also eine gute Schätzung und keine Messung."
+    },
+    "height": {
+      "launch": "Geschwindigkeit an der Öffnung",
+      "slow": "Langsam",
+      "fast": "Schnell",
+      "height": "Erreichte Höhe",
+      "towers": "Zum Vergleich",
+      "air": "Zeit hinauf und hinunter",
+      "scale": "Der Turm und die Fontänen sind im selben Maßstab gezeichnet. Den Luftwiderstand haben wir weggelassen. Echte Lava muss also noch schneller starten, als der Regler anzeigt. Die Höhen vom 15. Februar sind gemessen, aber wie unruhig die Fontänen auf und ab tanzen, haben wir selbst gestaltet. Die Fontäne von 1959 stand nicht hier, sondern am Kīlauea Iki, einem Krater ganz in der Nähe. Für das Schwimmbecken haben wir mit 2.500 m³ Wasser gerechnet."
+    },
+    "fallout": {
+      "piece": "Was herunterfällt",
+      "heavy": "Schwere Brocken",
+      "light": "Fäden aus Glas",
+      "size": "Größe",
+      "lands": "Landung",
+      "falls": "Zeit in der Luft",
+      "scale": "Die Entfernungen stammen aus einem einfachen eigenen Modell, in dem der Wind immer gleich weht. Nehmen Sie sie also nur als groben Anhaltspunkt. Wie stark der schwache Wind am 10. März war, mussten wir schätzen. Das Stück, das Sie über seiner Landestelle sehen, ist viel größer gezeichnet, als es wirklich ist. Landet es außerhalb des Bildes, zeigt Ihnen ein Pfeil die Richtung."
+    },
+    "forecast": {
+      "day": "Zeit seit der vorigen Fontäne",
+      "first": "Tag 5",
+      "last": "Fontäne beginnt",
+      "tilt": "Wieder erreichte Neigung",
+      "window": "Unsere Vorhersage",
+      "real": "Der wirkliche Beginn",
+      "chart": "Diagramm der Neigung des Bodens von Ende Januar bis Mitte Februar. Eine gestrichelte Linie verlängert den jüngsten Anstieg bis zum Stand vom letzten Mal",
+      "legendMeasured": "gemessen",
+      "legendLine": "unsere Linie",
+      "legendWindow": "unsere Vorhersage",
+      "scale": "Wir ziehen die Linie so, wie das Observatorium es beschreibt, aber mit nur einem Messwert pro Tag. Für seine eigenen Vorhersagen nutzt es mehr als das. Wie viel Lava pro Sekunde austrat, ist nur als Höchstwert und als Durchschnitt veröffentlicht, die Kurve dazwischen ist von uns. Ist die Uhr am Ende angekommen, springt das Modell zurück zu den ruhigen Tagen vor derselben Fontäne und beginnt von vorn."
+    },
+    "others": {
+      "height": "Höhe",
+      "magma": "Magma",
+      "water": "Wasser im Magma",
+      "amount": "Ausgeworfenes Material",
+      "scale": "Die beiden Aschesäulen sind so hoch gezeichnet, wie sie wirklich waren. Wo sie stehen und wie breit sie sind, haben wir dagegen selbst festgelegt. Der Anteil des Wassers bezieht sich auf das Gewicht. Die ausgeworfenen Mengen lassen sich nur grob vergleichen, denn lockere Asche braucht mehr Platz als Lava."
+    }
+  },
+  "parts": {
+    "upperReservoir": "oberes Magmareservoir",
+    "mainReservoir": "Hauptreservoir",
+    "conduit": "Schlot",
+    "mantle": "neues Magma aus dem Erdmantel",
+    "southVent": "südliche Öffnung",
+    "northVent": "nördliche Öffnung",
+    "southFountain": "südliche Fontäne",
+    "northFountain": "nördliche Fontäne",
+    "plume": "Eruptionswolke",
+    "fallout": "herabfallende Tephra",
+    "crater": "Halemaʻumaʻu-Krater",
+    "lavaFill": "Lava seit 2020",
+    "cone": "von den Fontänen aufgetürmter Kegel",
+    "uekahuna": "Uēkahuna",
+    "groundLift": "Bodenbewegung, 1.000-fach vergrößert",
+    "firstBubbles": "erste Blasen aus Wasserdampf",
+    "fragmentation": "Fragmentierung",
+    "closeUp": "vergrößert",
+    "eiffel": "Eiffelturm, 330 m",
+    "nearZone": "bis hierher fällt die meiste Tephra",
+    "landing": "hier landet das Stück",
+    "pahala": "nach Pāhala, etwa 30 km",
+    "hilo": "nach Hilo",
+    "helens": "Mount St. Helens, 1980: über 24 km",
+    "pinatubo": "Pinatubo, 1991: 35 km"
+  },
+  "sections": {
+    "reservoir": {
+      "title": "Wo sich das Magma sammelt",
+      "p1": "Sie sehen den Gipfel des Kīlauea, eines Vulkans auf Hawaii, am Abend des 15. Februar 2026. Seit dem frühen Nachmittag schießen zwei Lavafontänen in die Luft. Sie stehen am Rand eines weiten Kraters, des Halemaʻumaʻu. Er ist in der hawaiianischen Tradition das Zuhause von Pele, der Gottheit der Vulkane. Damit Sie sehen können, woher all die Lava kommt, haben wir einen Block aus dem Boden geschnitten, 8 km breit und 6 km tief. Solange das geschmolzene Gestein unter der Erde ist, heißt es <strong>Magma</strong>. Erst wenn es herauskommt, nennt man es <strong>Lava</strong>.",
+      "p2": "Die beiden glühenden Flecken tief im Gestein sind die <strong>Magmareservoire</strong>. Vielleicht stellen Sie sich darunter zwei Höhlen voller Flüssigkeit vor. In Wirklichkeit ist es heißes Gestein, das sich mit Magma vollgesogen hat wie ein Schwamm mit Wasser, und nur ein kleiner Kern in der Mitte ist ganz flüssig. Das obere Reservoir liegt etwa 1 bis 2 km unter dem Krater, das Hauptreservoir in etwa 3 bis 5 km Tiefe. Vom oberen führt eine enge Röhre hinauf zu den Fontänen, der <strong>Schlot</strong>. Das Magma selbst entsteht noch viel weiter unten, viele Dutzend Kilometer tief im Erdmantel, der dicken Schicht aus heißem Gestein unter der Erdkruste. So weit reicht dieses Bild bei Weitem nicht hinunter.",
+      "p3": "In den zwei Jahren nach Dezember 2024 ist das am Kīlauea mehr als 50-mal passiert. Meistens war die Fontäne nach weniger als einem halben Tag vorbei, und danach blieb der Vulkan in der Regel tage- oder wochenlang ruhig. Ruhig war es aber nur an der Oberfläche. Hier unten kommt ständig neues Magma an, zuerst im Hauptreservoir und dann im oberen. Das schwillt dadurch an, und der Boden darüber hebt sich, als würde der Vulkan einatmen. Ziehen Sie den Regler durch die 22 ruhigen Tage vor dieser Fontäne und achten Sie auf den Boden.",
+      "p4": "Hätten Sie das bemerkt, wenn Sie dort gestanden hätten? Der Kraterrand hob sich nur um etwa 3 bis 5 cm, so viel, wie zwei oder drei Finger breit sind. Hier sehen Sie es nur, weil wir die Bewegung 1.000-fach vergrößert haben. Um an einem ganzen Vulkan etwas so Kleines aufzuspüren, nutzen Fachleute einen <strong>Neigungsmesser</strong>. Das Gerät spürt, wenn sich der Boden auch nur ein winziges bisschen neigt. Es misst in <strong>Mikroradiant</strong>, kurz µrad. Heben Sie einen 1 km langen Balken an einem Ende um 1 mm an, dann ist er um 1 Mikroradiant geneigt. Während sich das obere Reservoir füllte, neigte sich der Boden daneben langsam nach außen, um etwa 31 Mikroradiant.",
+      "p5": "Die Kurve neben dem Modell zeigt Ihnen diese <strong>Neigung</strong> die ganze Zeit. Wochenlang steigt sie, und sobald die Lava fliegt, fällt sie binnen Stunden. Der Boden verrät also, wann sich dort unten Magma sammelt. Aber was schleudert die Lava dann Hunderte Meter hoch in die Luft? Um das herauszufinden, müssen Sie in den Schlot hineinschauen."
+    },
+    "gas": {
+      "title": "Wie Gas die Lava in die Luft schleudert",
+      "p1": "Den größten Teil der Arbeit erledigt Gas, und das Magma bringt es selbst mit. Etwa 0,4 % seines Gewichts sind nämlich Wasser. Das klingt seltsam bei geschmolzenem Gestein, das mehr als 1.000 °C heiß ist. Doch tief unten ist der Druck so hoch, dass das Wasser nicht zu Dampf werden kann. Es bleibt im Magma gelöst, wie die Kohlensäure in einer geschlossenen Flasche Cola. Auch die sehen Sie erst, wenn jemand die Flasche öffnet. Dann sinkt der Druck, und plötzlich sind überall Bläschen.",
+      "p2": "Genauso geht es dem Magma auf seinem Weg nach oben. Sie schauen jetzt in den Schlot. Er führt vom oberen Reservoir hinauf zur <strong>Öffnung</strong> im Boden, aus der die Lava austritt. Das runde Bild daneben zeigt, wie das Magma in dieser Tiefe aussieht. Ziehen Sie den Regler zuerst ganz zurück bis zum Reservoir und steigen Sie dann langsam mit dem Magma auf. Je höher es kommt, desto weniger Magma lastet auf ihm, und so sinkt der Druck immer weiter.",
+      "p3": "Ist Ihnen aufgefallen, wie spät die Blasen kommen? Mehr als einen Kilometer lang sehen Sie überhaupt keine Veränderung. Ein anderes Gas, das Kohlendioxid, ist zum größten Teil schon viel tiefer unten entwichen. Das Wasser aber bleibt gelöst, bis nur noch ein paar Hundert Meter fehlen. In unserem Modell zeigen sich seine ersten Blasen etwa 350 m unter der Öffnung, und von da an geht alles immer schneller. Die Blasen machen das Magma leichter, also steigt es schneller. Dadurch sinkt auch der Druck schneller, und die Blasen wachsen noch stärker. Nur etwa 50 m weiter oben ist das Magma zu einem Schaum geworden, der zu drei Vierteln aus Gas besteht.",
+      "p4": "So viel Gas hält der Schaum nicht aus. Die dünnen Wände zwischen den Blasen brechen, und er zerreißt in glühende Tropfen, die im heißen Gas mitfliegen. Das nennt man <strong>Fragmentierung</strong>. Vielleicht denken Sie, dass das erst oben in der Luft geschieht. Es passiert aber schon im Schlot, in unserem Modell fast 300 m unter der Öffnung. Was aus dem Boden schießt, ist also längst zerstäubt, ein bisschen wie der Strahl aus einer Spraydose.",
+      "p5": "Die erste Lava, die herauskommt, fliegt allerdings überhaupt nicht. Sie steht seit der vorigen Fontäne im Schlot und hat ihr Gas größtenteils verloren. Nun sitzt sie auf dem frischen Magma wie ein Korken in der Flasche. Bevor das Magma diese alte Lava endgültig hinausdrückt, quillt sie in der Öffnung hoch, läuft über und sinkt wieder zurück. In den 24 Stunden vor dieser Fontäne geschieht das etwa ein Dutzend Mal. Wenn Sie dabei zusehen möchten, drücken Sie auf „Die Lava läuft über“. Mit „Der Schaum im Schlot“ kommen Sie hierher zurück. Warum die Lava so steigt und wieder sinkt und was die Fontäne am Ende genau auslöst, wird noch erforscht."
+    },
+    "height": {
+      "title": "Lava, die den Eiffelturm überragt",
+      "p1": "Es ist 15:51 Uhr. Seit zwei Stunden fliegt die Lava, und gerade hat die Fontäne der <strong>südlichen Öffnung</strong> ihre größte Höhe erreicht: 395 m. Der Eiffelturm, den wir danebengestellt haben, ist nur 330 m hoch. Selbst die kleinere Fontäne der <strong>nördlichen Öffnung</strong> war vor einer Stunde mit 335 m ein wenig höher als der Turm. Gemessen wird dabei nur so weit nach oben, wie die Fontäne zusammenhängt. Einzelne Lavabrocken fliegen noch höher.",
+      "p2": "Wie schnell muss Lava sein, um so hoch zu kommen? Sie muss mit etwa 88 Metern pro Sekunde aus der Öffnung schießen. Das sind über 300 km/h, ungefähr so viel, wie die schnellsten Züge Japans fahren. Danach wird sie kaum noch angeschoben. Sie wird immer langsamer, bleibt ganz oben einen Moment stehen und fällt wieder herunter. Hinauf und wieder hinunter braucht sie etwa 18 Sekunden. Ziehen Sie am Regler und bestimmen Sie die Geschwindigkeit selbst.",
+      "p3": "Probieren Sie es mit der halben Geschwindigkeit. Bei 44 Metern pro Sekunde würde man die halbe Höhe erwarten, doch die Lava kommt nur etwa 100 m hoch, und das ist ein Viertel. Umgekehrt gilt das genauso: Schon ein bisschen mehr Geschwindigkeit macht viel aus. Am 10. März 2026 schoss die Lava aus der südlichen Öffnung 538 m hoch. Das ist der Rekord der ersten zwei Jahre dieses Ausbruchs, und dafür musste sie nur etwa 15 Meter pro Sekunde schneller sein als am 15. Februar. Die höchste Fontäne, die je am Kīlauea gemessen wurde, erreichte 1959 etwa 580 m. Drücken Sie auf ein Datum, um die jeweilige Fontäne zu sehen, oder nehmen Sie den Turm weg.",
+      "p4": "Die Farbe verrät Ihnen, wie heiß die Lava ist. Gelb bedeutet etwa 1.000 bis 1.200 °C, Orange 800 bis 1.000 °C und Rot nur noch 600 bis 800 °C. Deshalb ist die Fontäne in der Mitte am hellsten. Die Brocken, die an den Seiten herunterfallen, kühlen unterwegs ab, werden rot und sehen am Ende schwarz aus. Und es ist ungeheuer viel Lava. Auf dem Höhepunkt, gegen 15:00 Uhr, kamen jede Sekunde etwa 780 Kubikmeter heraus. Damit wäre ein olympisches Schwimmbecken in etwa 3 Sekunden voll. Wo bleibt das alles?"
+    },
+    "fallout": {
+      "title": "Was am Kīlauea vom Himmel fällt",
+      "p1": "Die meiste Lava kommt nicht weit. Mehr als 95 % davon fallen dicht bei den Öffnungen herunter, und vieles ist dabei noch so heiß, dass es über den Kraterboden weiterfließt. Ein Teil hat sich neben den Öffnungen zu einem Kegel aufgetürmt. Ein kleiner Rest aber ist so leicht, dass ihn das heiße Gas mit in die Wolke hinaufträgt. Fachleute nennen sie <strong>Eruptionswolke</strong>. Um 15:00 Uhr ist sie 10.600 m hoch, mehr als 25-mal so hoch wie die Fontänen. Und alles Feste, was in ihr steckt, muss irgendwo wieder herunterkommen.",
+      "p2": "Alles, was ein Vulkan in Stücken in die Luft schleudert, heißt <strong>Tephra</strong>, vom dicken Brocken bis zur feinsten Asche. Wie weit ein Stück kommt, hängt davon ab, wie lange es in der Luft bleibt. Ein schweres fällt schnell, da bleibt dem Wind kaum Zeit, es zu verschieben. Ein leichtes sinkt langsam und kann weit reisen. An diesem Tag weht der <strong>Passatwind</strong>, der beständige Wind aus Nordosten, der hier meistens herrscht. Ziehen Sie den Regler von den schweren Brocken bis zu den Fäden aus Glas und sehen Sie, wo jedes Stück landet.",
+      "p3": "Gerade haben Sie fünf Arten von Tephra kennengelernt. <strong>Schweißschlacken</strong> landen gleich neben der Öffnung und sind dann noch weich, deshalb kleben die Klumpen aneinander fest. <strong>Schlacke</strong> ist voller Blasen, und <strong>Bims</strong> hat so viele davon, dass er auf Wasser schwimmt. Das leichteste Gestein überhaupt ist <strong>Retikulit</strong>: Bis zu 98 % davon sind Blasen. Man sollte meinen, dass er am allerbesten schwimmt. Doch er geht unter, denn seine Blasen sind offen und laufen voll Wasser.",
+      "p4": "Am Ende des Reglers kommt <strong>Peles Haar</strong>. Es trägt den Namen der Gottheit, deren Zuhause dieser Krater ist. Wenn ein fliegender Lavaklumpen auseinandergerissen wird, ziehen sich zwischen den Stücken dünne Fäden und erstarren zu Glas. Sie sind weniger als 1 mm dick und oft länger als 1 m, und der Wind kann sie 15 km weit und noch weiter tragen. Einige Fäden dieser Fontäne landeten in Pāhala, etwa 30 km entfernt. Sie glänzen wie goldenes Haar, aber fassen Sie sie besser nicht an: Winzige Glassplitter können in Ihre Haut und Ihre Augen geraten.",
+      "p5": "Am 10. März 2026 war der Wind anders. Er wehte schwach aus Südwesten und trug die Tephra auf die andere Seite, dorthin, wo Besucher stehen und Menschen wohnen. Am Uēkahuna, dem höchsten Punkt des Vulkans, lag sie 10 bis 18 cm hoch, und ein Abschnitt einer Fernstraße musste gesperrt werden. Drücken Sie nacheinander auf die beiden Winde und vergleichen Sie, wo dasselbe Stück herunterkommt.",
+      "p6": "Nicht alles in der Eruptionswolke ist fest. Sie enthält auch Schwefeldioxid, ein Gas. Solange die Fontänen in die Höhe schießen, gibt der Vulkan mindestens zehnmal so viel davon ab wie an einem ruhigen Tag. In der Luft wird daraus ein Dunst, der <strong>Vog</strong> heißt, kurz für vulkanischen Smog. Wo der Wind ihn hinträgt, kann er das Atmen erschweren. Für die Menschen, die hier leben, ist es eine große Hilfe, wenn sie wissen, wann die nächste Fontäne kommt."
+    },
+    "forecast": {
+      "title": "Wie man die nächste Fontäne vorhersagt",
+      "p1": "Es ist spät am Abend des 15. Februar, und die Fontänen schießen schon seit mehr als acht Stunden in die Höhe. Seit sie begonnen haben, senkt sich der Boden über dem oberen Reservoir, denn das Magma, das ihn hochgehalten hat, fliegt jetzt als Lava durch die Luft. Bis die Fontänen aufhören, wird die Neigung um etwa 34 Mikroradiant gefallen sein. Das ist etwas mehr, als sie in den 22 Tagen davor zugenommen hatte. Was sich in drei Wochen aufgebaut hat, ist also in weniger als zehn Stunden weg.",
+      "p2": "Das Ende kommt ganz plötzlich. Um 23:33 Uhr ist die südliche Fontäne noch 180 m hoch, vier Minuten später ist sie verschwunden. Noch eine Minute, dann erlischt auch die nördliche, und in den Öffnungen brennen nur noch kleine Gasflammen. Genau in diesen Minuten beginnt der Boden, der sich fast zehn Stunden lang gesenkt hat, sich wieder zu heben. Was eine Fontäne beendet, weiß niemand mit Sicherheit. Falls Sie den Moment verpasst haben, drücken Sie auf „Das Ende der Fontäne ansehen“.",
+      "p3": "Wann kommt also die nächste? Die Fachleute am Hawaiian Volcano Observatory, dem Observatorium für die Vulkane Hawaiis, achten auf die Neigung. Denn oft beginnt die nächste Fontäne, wenn die Neigung ungefähr wieder auf dem Stand vom letzten Mal ist. Sie legen eine Linie durch die neuesten Messwerte, verlängern sie bis zu diesem Stand und lesen ab, an welchen Tagen es so weit sein müsste. Das können Sie hier auch. Der Regler bringt Sie zurück in die 22 ruhigen Tage vor dieser Fontäne, und für jeden Tag zeichnet das Diagramm die Linie.",
+      "p4": "Haben Sie gesehen, wie die Vorhersage wandert? An Tag 5 nennt sie den 5. bis 7. Februar, doch die echte Fontäne kam mehr als eine Woche später. Der Boden hebt sich nämlich in den ersten Tagen am schnellsten und danach langsamer. Eine früh gezogene Linie ist deshalb viel zu steil. Tag für Tag rückt die Vorhersage weiter nach hinten, und ab Tag 17 ist der richtige Tag dabei, der 15. Februar. Auch das Observatorium lag richtig: Am 12. Februar erwartete es die Fontäne zwischen dem 13. und dem 17. Februar.",
+      "p5": "Trotzdem ist dieser Stand nur ein Anhaltspunkt und kein Schalter. Manche Fontänen begannen etwas darunter, andere etwas darüber, und im Herbst 2026 bewegte sich der Boden so unregelmäßig, dass die Neigung wochenlang gar keine Vorhersage erlaubte. Nach dieser Fontäne dauerte es wieder etwa 22 Tage, und dann kam die Fontäne, die 538 m erreichte. Das klingt gewaltig, ist aber winzig im Vergleich zu dem, was manche anderen Vulkane tun."
+    },
+    "others": {
+      "title": "Warum manche Vulkane explodieren",
+      "p1": "So hat es hier nie ausgesehen. Wir haben nur zwei Ausbrüche nebeneinandergestellt, damit Sie ihre Größe vergleichen können. Die graue Säule ist die Aschewolke des Mount St. Helens, eines Vulkans im Nordwesten der Vereinigten Staaten, so hoch wie am 18. Mai 1980: mehr als 24 km. Bis dort hinauf brauchte sie nicht einmal 15 Minuten. Und nun schauen Sie auf ihren Fuß. Die kleinen hellen Punkte sind die beiden Fontänen des Kīlauea, dieselben, die höher waren als der Eiffelturm. Warum schießt aus dem einen Vulkan eine Fontäne, während der andere explodiert?",
+      "p2": "Beide treibt dasselbe an: Wasser, das im aufsteigenden Magma zu Blasen wird. Im Magma des Mount St. Helens steckte aber etwa zehnmal so viel davon, etwa 4 % seines Gewichts. Außerdem war es viel zähflüssiger, denn es enthielt mehr <strong>Siliziumdioxid</strong>. Das ist der Stoff, aus dem Glas zum größten Teil besteht. Beim Mount St. Helens waren es etwa 64 %, beim Kīlauea sind es etwa 52 %. In dünnflüssigem Magma können die Blasen wachsen und ihr Gas entweichen lassen, und so zerfällt der Schaum nur in weiche Tropfen. In zähflüssigem Magma sitzen die Blasen fest. Der Druck in ihnen bleibt hoch, bis sie platzen und das Magma zu feiner Asche zersprengen.",
+      "p3": "Explodiert zähflüssiges Magma also immer? Nein, und warum nicht, zeigte im Juni 1991 der Pinatubo auf den Philippinen. Anfangs quoll sein Magma langsam heraus und türmte sich zu einem harmlosen Lavadom auf, denn es hatte sein Gas unterwegs verloren, wie Cola, die zu lange offen stand. Dann kam das gleiche Magma nach, diesmal aber mit dem Gas darin. Am 15. Juni explodierte der Vulkan. Die Asche stieg 35 km hoch, und mehr als 5 Kubikkilometer Material kamen heraus, über 400-mal so viel, wie der Kīlauea am 15. Februar auswarf. Drücken Sie auf „Pinatubo, 1991“, um diese Säule zu sehen.",
+      "p4": "Harmlos ist der Kīlauea deswegen aber nicht. Im Jahr 1790 explodierte auch er, und heiße Wolken aus Gas und Asche töteten mehrere Hundert Menschen. Im Jahr 1924 gab es 17 Tage lang Explosionen, die viele Tonnen schwere Blöcke bis zu einen Kilometer weit schleuderten. Lange dachte man, Grundwasser sei eingedrungen und zu Dampf geworden. Heute sind sich die Fachleute da nicht mehr so sicher, und die Frage ist noch offen.",
+      "p5": "Drücken Sie jetzt auf „Kīlauea, 2026“ und danach auf „Abspielen“, und lassen Sie die Nacht vergehen, bis es drei Uhr morgens ist. Die Lava auf dem Kraterboden hat dann eine dunkle Kruste, in den Öffnungen brennen kleine Gasflammen, und es sieht aus, als wäre alles vorbei. Doch achten Sie auf die Kurve neben dem Modell: Sie steigt schon wieder. Tief unter dem Krater kommt neues Magma an, und darüber hebt sich bereits der Boden, der nächsten Fontäne entgegen."
+    }
+  }
+}
