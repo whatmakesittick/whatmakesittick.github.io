@@ -15,6 +15,21 @@
     "url": "https://themis.igpp.ucla.edu/nuggets/nuggets_2010/pu/pu_10.html"
   },
   {
+    "title": "THEMIS observations of two substorms on February 26, 2008",
+    "publisher": "Chu et al., Science China Technological Sciences",
+    "url": "https://doi.org/10.1007/s11431-009-0399-3"
+  },
+  {
+    "title": "The Substorms of 26 February 2008: A Data-Mining Perspective",
+    "publisher": "Sitnov et al., Geophysical Research Letters",
+    "url": "https://pureportal.spbu.ru/publications/572b13d7-5961-4e41-9d38-080fa3c29cc1/files/0d2d955a-f54f-5da3-ad1b-6924bb027b5c"
+  },
+  {
+    "title": "CARISMA (Canadian Array for Realtime Investigations of Magnetic Activity)",
+    "publisher": "University of Alberta",
+    "url": "https://www.carisma.ca/"
+  },
+  {
     "title": "OMNI 1-minute solar wind data, February 2008",
     "publisher": "NASA Space Physics Data Facility",
     "url": "https://cdaweb.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200802.asc"
@@ -28,6 +43,11 @@
     "title": "Tips on Viewing the Aurora",
     "publisher": "NOAA Space Weather Prediction Center",
     "url": "https://www.swpc.noaa.gov/content/tips-viewing-aurora"
+  },
+  {
+    "title": "The colours of the northern lights",
+    "publisher": "Canadian Space Agency",
+    "url": "https://www.asc-csa.gc.ca/eng/astronomy/northern-lights/colours-of-northern-lights.asp"
   },
   {
     "title": "The Magnetopause",
@@ -58,5 +78,10 @@
     "title": "Auroras",
     "publisher": "Met Office",
     "url": "https://weather.metoffice.gov.uk/learn-about/space-weather/auroras"
+  },
+  {
+    "title": "Brightness",
+    "publisher": "International Cloud Atlas, World Meteorological Organization",
+    "url": "https://cloudatlas.wmo.int/en/polar-aurora-brightness.html"
   }
 ]
