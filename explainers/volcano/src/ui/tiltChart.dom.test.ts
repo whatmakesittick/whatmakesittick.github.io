@@ -57,6 +57,13 @@ describe('the curve of the tilt', () => {
     expect(drawing.dots.at(-1)).toEqual({ color: THEME.text, spot: [x, y] });
   });
 
+  it('leaves the point out when the clock does not count', () => {
+    const drawing = recordDrawing();
+    paintTiltChart(drawing.context, CHART_SIZE, null);
+    expect(drawing.strokes).toHaveLength(PHASE_IDS.length + 1);
+    expect(drawing.dots).toEqual([]);
+  });
+
   it('lets the point glide: no step of the scrubber moves it by as much as a pixel', () => {
     let before = dotAt(0);
     for (let step = 1; step <= CYCLE / SCRUBBER.step; step += 1) {

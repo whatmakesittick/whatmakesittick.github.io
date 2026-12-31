@@ -55,6 +55,13 @@ export function liveForecast(state: Pick<MomentSource, 'phase'>): Forecast | nul
   return forecastOn(pauseDay(liveMinutes(state)));
 }
 
+export function followsClock({
+  launchMs,
+  volcano,
+}: Pick<VolcanoInputs, 'launchMs' | 'volcano'>): boolean {
+  return launchMs === null && volcano === 'kilauea';
+}
+
 export function recordOf(launchMs: number): RecordId | null {
   return RECORD_IDS.find((id) => speedOf(RECORDS[id]) === launchMs) ?? null;
 }

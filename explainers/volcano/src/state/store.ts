@@ -57,6 +57,7 @@ export type VolcanoStore = ExplainerStore<VolcanoStoreState>;
 export type Change = Partial<VolcanoStoreState>;
 
 const START_PRESET = 'reservoir' as const satisfies PresetId;
+const RECORD_OF_THE_DAY = 'episode42' as const satisfies RecordId;
 
 export const AT_KILAUEA = {
   launchMs: null,
@@ -98,6 +99,11 @@ function launchChange(metresPerSecond: number, state: VolcanoStoreState): Change
   return { ...CALM, launchMs: metresPerSecond, ...restAt(unitOf('southTop'), state) };
 }
 
+function recordChange(record: RecordId, state: VolcanoStoreState): Change {
+  const launch = launchChange(speedOf(RECORDS[record]), state);
+  return record === RECORD_OF_THE_DAY ? { ...launch, launchMs: null } : launch;
+}
+
 function volcanoChange(volcano: VolcanoId, state: VolcanoStoreState): Change {
   if (volcano === 'kilauea') return { ...CALM };
   return { ...CALM, volcano, ...restAt(unitOf('dusk'), state) };
@@ -128,7 +134,7 @@ export function createVolcanoStore(
           const { min, max } = LAUNCH_RANGE;
           set(launchChange(clamp(metresPerSecond, min, max), get()));
         },
-        showRecord: (record) => set(launchChange(speedOf(RECORDS[record]), get())),
+        showRecord: (record) => set(recordChange(record, get())),
         setTower: (tower) => set({ tower }),
         setWind: (wind) => set({ ...CALM, wind, ...restInTheFountain(get()) }),
         setPiece: (step) => {

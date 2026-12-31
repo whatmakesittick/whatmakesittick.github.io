@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { t } from '@core/i18n';
 import { isFilled } from '@core/ui/page.testkit';
 import { PHASE_IDS } from './ids';
-import { CYCLE, unitOf } from './model';
+import { CYCLE, OPENING, RECORDS, speedOf, unitOf } from './model';
 import { THEME } from './theme';
 import {
   BASE_TIMELINE,
@@ -12,12 +12,13 @@ import {
   formatPhase,
   formatPlaybackSpeed,
 } from './timeline';
-import type { Trial } from './timeline';
+import type { Picture } from './timeline';
 import { initTestLocale } from './ui/testing';
 
-const LIVE: Trial = { launchMs: null, volcano: 'kilauea' };
-const LAUNCHED: Trial = { launchMs: 60, volcano: 'kilauea' };
-const IMAGINED: Trial = { launchMs: null, volcano: 'helens' };
+const LIVE: Picture = OPENING;
+const LAUNCHED: Picture = { ...OPENING, launchMs: 60 };
+const ELSEWHERE: Picture = { ...OPENING, volcano: 'helens' };
+const OTHER_WIND: Picture = { ...OPENING, preset: 'fallout', wind: 'southwest' };
 
 describe('the timeline', () => {
   beforeAll(() => initTestLocale());
@@ -60,22 +61,41 @@ describe('the timeline', () => {
     expect(describePhase(60)).toContain(t('timeline.detail.fountain'));
   });
 
-  it('shows no date for something that never happened', () => {
-    expect(formatPhase(60, LAUNCHED)).toBe(t('timeline.trial'));
-    expect(formatPhase(60, IMAGINED)).toBe(t('timeline.imagined'));
-    expect(describePhase(60, IMAGINED)).toBe(t('timeline.imagined'));
+  it('names what the picture shows when it is not 15 February', () => {
+    const launched = (metres: number) => ({ ...OPENING, launchMs: speedOf(metres) });
+    const names: readonly (readonly [Picture, string])[] = [
+      [LAUNCHED, 'timeline.trial'],
+      [launched(RECORDS.episode43), 'timeline.record.episode43'],
+      [launched(RECORDS.iki1959), 'timeline.record.iki1959'],
+      [ELSEWHERE, 'controls.volcanoOptions.helens'],
+      [{ ...OPENING, volcano: 'pinatubo' }, 'controls.volcanoOptions.pinatubo'],
+    ];
+    names.forEach(([picture, key]) => {
+      expect(t(key)).not.toBe(key);
+      expect(formatPhase(60, picture)).toBe(t(key));
+      expect(describePhase(60, picture)).toBe(t(key));
+    });
   });
 
-  it('writes its texts again when a trial starts or ends, but not for each step of it', () => {
-    let trial = LIVE;
-    const timeline = createVolcanoTimeline(() => trial);
-    const inputs = [LIVE, LAUNCHED, { ...LAUNCHED, launchMs: 61 }, IMAGINED].map((next) => {
-      trial = next;
-      return timeline.formatInputs?.().join(' ');
+  it('still tells what happens under the other wind, which only one chapter has', () => {
+    const wind = t('timeline.otherWind');
+    expect(formatPhase(60, OTHER_WIND)).toBe(wind);
+    expect(describePhase(60, OTHER_WIND)).toBe(
+      t('timeline.describe', { time: wind, detail: t('timeline.detail.fountain') }),
+    );
+    expect(formatPhase(60, { ...OTHER_WIND, preset: 'height' })).toBe(formatPhase(60));
+  });
+
+  it('writes its texts again when the picture changes, but not for each step of a trial', () => {
+    let picture = LIVE;
+    const timeline = createVolcanoTimeline(() => picture);
+    const inputs = [LIVE, LAUNCHED, { ...LAUNCHED, launchMs: 61 }, ELSEWHERE].map((next) => {
+      picture = next;
+      return String(timeline.formatInputs?.());
     });
     expect(new Set(inputs).size).toBe(3);
     expect(inputs[1]).toBe(inputs[2]);
-    expect(timeline.formatPhase(60)).toBe(t('timeline.imagined'));
+    expect(timeline.formatPhase(60)).toBe(t('controls.volcanoOptions.helens'));
   });
 
   it('says the speed', () => {

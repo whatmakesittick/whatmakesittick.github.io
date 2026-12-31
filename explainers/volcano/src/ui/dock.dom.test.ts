@@ -81,8 +81,13 @@ describe('volcano dock', () => {
   it('says so when the reader throws the lava, and shows the date again on play', () => {
     store.getState().setLaunch(60);
     expect(line()).toBe(t('timeline.trial'));
+    store.getState().showRecord('episode43');
+    expect(line()).toBe(t('timeline.record.episode43'));
+    store.getState().showRecord('episode42');
+    expect(line()).toBe(formatPhase(unitOf('southTop')));
     store.getState().setVolcano('helens');
-    expect(line()).toBe(t('timeline.imagined'));
+    expect(line()).toBe(t('controls.volcanoOptions.helens'));
+    expect(scrubber().getAttribute('aria-valuetext')).toBe(line());
     press('[data-control="play"]');
     expect(store.getState()).toMatchObject({ playing: true, volcano: 'kilauea' });
     expect(line()).toBe(formatPhase(store.getState().phase));

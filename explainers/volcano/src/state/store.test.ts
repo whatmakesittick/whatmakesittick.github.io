@@ -15,7 +15,8 @@ import {
   unitOf,
   viewOf,
 } from '../model';
-import { createAssemblyState, dayNow, liveMinutes, southFountainM } from './derived';
+import { otherPictureKey } from '../timeline';
+import { createAssemblyState, dayNow, followsClock, liveMinutes, southFountainM } from './derived';
 import { PRESETS } from './presets';
 import { createVolcanoStore } from './store';
 import type { VolcanoStoreState } from './store';
@@ -47,7 +48,7 @@ function expectAgreement(store: Store): void {
   expect(shown.view).toBe(viewOf(state, phase));
   expect(shown.froth !== null).toBe(shown.view === 'pipe');
   expect(shown.column !== null).toBe(chosen !== 'kilauea');
-  expect(volcano.timeline.formatInputs?.()).toEqual([launchMs !== null, chosen !== 'kilauea']);
+  expect(volcano.timeline.formatInputs?.()).toEqual([otherPictureKey(state)]);
   if (playing) expect([launchMs, chosen]).toEqual([null, 'kilauea']);
   if (watch) expect(isWithin(WATCHES[watch].span, phase)).toBe(true);
   if (preset === 'fallout' && isFountaining(phase)) expect(shown.piece).not.toBeNull();
@@ -246,6 +247,7 @@ describe('the chips', () => {
     RECORD_IDS.forEach((id) => {
       store.getState().showRecord(id);
       expect(southFountainM(store.getState())).toBeCloseTo(RECORDS[id], 6);
+      expect(followsClock(store.getState())).toBe(id === 'episode42');
     });
   });
 

@@ -7,7 +7,7 @@ import { PART_INFO } from './scene/partInfo';
 import { PRESETS, createVolcanoStore } from './state';
 import type { VolcanoStore, VolcanoStoreState } from './state';
 import { createVolcanoTimeline } from './timeline';
-import type { Trial } from './timeline';
+import type { Picture } from './timeline';
 import {
   CHAPTER_ACTIONS,
   VIEW_TOGGLES,
@@ -23,11 +23,11 @@ interface BoundVolcano {
 }
 
 function bindTimelineToStore(): BoundVolcano {
-  let getTrial: () => Trial = () => OPENING;
-  const timeline = createVolcanoTimeline(() => getTrial());
+  let getPicture: () => Picture = () => OPENING;
+  const timeline = createVolcanoTimeline(() => getPicture());
   const createStore = () => {
     const store = createVolcanoStore({}, timeline);
-    getTrial = store.getState;
+    getPicture = store.getState;
     return store;
   };
   return { timeline, createStore };

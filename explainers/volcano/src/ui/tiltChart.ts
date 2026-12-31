@@ -5,7 +5,8 @@ import type { Disposer } from '@core/ui/disposers';
 import { watch } from '@core/ui/subscribe';
 import { PHASE_IDS } from '../ids';
 import { CYCLE, LEVEL_URAD, PHASE_SPANS, minutesAt, tiltAt } from '../model';
-import type { VolcanoStore } from '../state';
+import { followsClock } from '../state';
+import type { VolcanoStore, VolcanoStoreState } from '../state';
 import { THEME } from '../theme';
 import { fillDot, strokeLine } from './canvasPen';
 import type { Spot } from './canvasPen';
@@ -50,7 +51,7 @@ export function chartSpot(
 export function paintTiltChart(
   context: CanvasRenderingContext2D,
   frame: Pick<CanvasFrame, 'width' | 'height'>,
-  unit: number,
+  unit: number | null,
 ): void {
   const onChart = (spot: TiltSpot) => chartSpot(frame, spot);
   context.lineWidth = LEVEL.width;
@@ -62,16 +63,21 @@ export function paintTiltChart(
     context.strokeStyle = THEME.phase[PHASE_IDS[index]];
     strokeLine(context, curve.map(onChart));
   });
+  if (unit === null) return;
   const now = onChart(spotAt(unit));
   fillDot(context, now, DOT.radius + DOT.ring, THEME.surface);
   fillDot(context, now, DOT.radius, THEME.text);
+}
+
+function markedUnit(state: VolcanoStoreState): number | null {
+  return followsClock(state) ? state.phase : null;
 }
 
 export function mountTiltChart(canvas: HTMLCanvasElement, store: VolcanoStore): Disposer {
   Object.assign(canvas, CHART_SIZE);
   const surface = new CanvasSurface(canvas);
   let shownHeight = 0;
-  const draw = (unit: number): void =>
+  const draw = (unit: number | null): void =>
     surface.paint((context, frame) => {
       const height = shownHeight || frame.height;
       context.scale(1, frame.height / height);
@@ -79,10 +85,10 @@ export function mountTiltChart(canvas: HTMLCanvasElement, store: VolcanoStore): 
     });
   const sizing = new ResizeObserver((entries) => {
     shownHeight = entries.at(-1)?.contentRect.height ?? shownHeight;
-    draw(store.getState().phase);
+    draw(markedUnit(store.getState()));
   });
   sizing.observe(canvas);
-  const stopWatching = watch(store, ({ phase }) => phase, draw);
+  const stopWatching = watch(store, markedUnit, draw);
   return () => {
     stopWatching();
     sizing.disconnect();

@@ -75,6 +75,8 @@
 .gauge-tilt__name {
   color: var(--muted);
   font-size: 0.75rem;
+  font-weight: 400;
+  white-space: nowrap;
 }
 
 .gauge-tilt__value {
@@ -87,6 +89,21 @@
   display: block;
   width: 180px;
   height: 64px;
+  transition: opacity 0.2s ease;
+}
+
+.gauge[data-other-picture] .gauge-tilt__chart {
+  opacity: 0.4;
+}
+
+:root:has(.gauge[data-other-picture]) .dock-status [data-status='name'] {
+  width: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.dock-status > * {
+  white-space: nowrap;
 }
 
 @container (max-width: 620px) {

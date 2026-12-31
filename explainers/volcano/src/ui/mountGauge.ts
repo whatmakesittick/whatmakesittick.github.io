@@ -1,34 +1,50 @@
-import { onLanguageChanged } from '@core/i18n';
+import { onLanguageChanged, t } from '@core/i18n';
 import { disposeAll } from '@core/ui/disposers';
 import type { Disposer } from '@core/ui/disposers';
-import { html } from '@core/ui/dom';
+import { html, requireElement, setAttributes, setText } from '@core/ui/dom';
 import { steadyText } from '@core/ui/steadyText';
-import { watchLocalized } from '@core/ui/subscribe';
-import { VOLCANO_IDS } from '../ids';
-import { liveTilt } from '../state';
-import type { VolcanoStore, VolcanoStoreState } from '../state';
-import { tiltText } from './format';
-import { VOLCANO_READOUTS } from './readouts';
+import { watch, watchLocalized } from '@core/ui/subscribe';
+import { RECORD_IDS, VOLCANO_IDS } from '../ids';
+import { RECORDS, speedOf } from '../model';
+import { AT_KILAUEA, followsClock } from '../state';
+import type { Change, VolcanoStore, VolcanoStoreState } from '../state';
+import { LIVE_LABELS, VOLCANO_READOUTS, shownTilt } from './readouts';
 import { mountTiltChart } from './tiltChart';
+
+type LiveLabel = keyof typeof LIVE_LABELS;
 
 const DIGITS = /\d/g;
 const WIDE_DIGIT = '0';
+const LABEL_IDS = Object.keys(LIVE_LABELS) as LiveLabel[];
+const VALUES = [...VOLCANO_READOUTS.map(({ value }) => value), shownTilt];
+const OTHER_PICTURE = 'data-other-picture';
 
-function shownTilt(state: VolcanoStoreState): string {
-  return tiltText(liveTilt(state));
+const ON_THE_DAY: Change = { ...AT_KILAUEA, wind: 'trade' };
+const OTHER_PICTURES: readonly Change[] = [
+  { launchMs: 0 },
+  ...RECORD_IDS.map((id) => ({ launchMs: speedOf(RECORDS[id]) })),
+  ...VOLCANO_IDS.map((volcano) => ({ volcano })),
+  { preset: 'fallout', wind: 'southwest' },
+];
+
+function everyPicture(store: VolcanoStore): readonly VolcanoStoreState[] {
+  const live = { ...store.getState(), ...ON_THE_DAY };
+  return [
+    ...store.rehearse().map((moment) => ({ ...moment, ...ON_THE_DAY })),
+    ...OTHER_PICTURES.map((change) => ({ ...live, ...change })),
+  ];
 }
 
-function everyShape(store: VolcanoStore): readonly string[] {
-  const state = store.getState();
-  const states = [
-    ...store
-      .rehearse()
-      .map((moment) => ({ ...moment, launchMs: null, volcano: 'kilauea' as const })),
-    { ...state, launchMs: 0 },
-    ...VOLCANO_IDS.map((volcano) => ({ ...state, volcano })),
-  ];
-  const texts = VOLCANO_READOUTS.flatMap(({ value }) => states.map(value));
+function different(texts: readonly string[]): readonly string[] {
   return [...new Set(texts.map((text) => text.replace(DIGITS, WIDE_DIGIT)))];
+}
+
+function bindLabel(gauge: HTMLElement, store: VolcanoStore, id: LiveLabel): Disposer {
+  const label = requireElement(gauge, `[data-readout="${id}"] dt`);
+  return watchLocalized(store, LIVE_LABELS[id], (key) => {
+    label.dataset.i18n = key;
+    setText(label, t(key));
+  });
 }
 
 export function mountGauge(gauge: HTMLElement, store: VolcanoStore): Disposer {
@@ -44,23 +60,34 @@ export function mountGauge(gauge: HTMLElement, store: VolcanoStore): Disposer {
     value,
   ]);
   const figure = html('div', { class: 'gauge-tilt' }, [room, caption, canvas]);
-  const reserve = () =>
+  const reserve = () => {
+    const pictures = everyPicture(store);
+    const values = VALUES.flatMap((read) => pictures.map(read));
+    const labels = LABEL_IDS.flatMap((id) => pictures.map(LIVE_LABELS[id])).map((key) => t(key));
     room.replaceChildren(
-      ...everyShape(store).map((text) => html('span', { class: 'number' }, [text])),
+      ...different(values).map((text) => html('span', { class: 'number' }, [text])),
+      ...different(labels).map((text) => html('span', { class: 'gauge-tilt__name' }, [text])),
     );
+  };
   reserve();
   gauge.append(figure);
   const unmount = disposeAll([
     onLanguageChanged(reserve),
+    ...LABEL_IDS.map((id) => bindLabel(gauge, store, id)),
+    watch(store, followsClock, (onTheDay) => {
+      gauge.toggleAttribute(OTHER_PICTURE, !onTheDay);
+      setAttributes(canvas, { 'aria-hidden': onTheDay ? undefined : 'true' });
+    }),
     watchLocalized(
       store,
       shownTilt,
-      steadyText(value, () => store.rehearse().map(shownTilt)),
+      steadyText(value, () => everyPicture(store).map(shownTilt)),
     ),
     mountTiltChart(canvas, store),
   ]);
   return () => {
     unmount();
+    gauge.removeAttribute(OTHER_PICTURE);
     figure.remove();
   };
 }
