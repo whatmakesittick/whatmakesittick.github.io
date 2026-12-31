@@ -20,6 +20,11 @@ export class Easing {
     return smoothstep(clamp(this.along, 0, 1), from, to);
   }
 
+  after(seconds: number): number {
+    const gap = this.goal - this.along;
+    return this.along + Math.sign(gap) * Math.min(Math.abs(gap), this.rate * seconds);
+  }
+
   aim(goal: number): void {
     this.goal = goal;
     if (this.jumps || !this.aimed) this.along = goal;

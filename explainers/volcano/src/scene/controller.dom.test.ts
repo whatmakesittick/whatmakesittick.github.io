@@ -4,12 +4,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { toRadians } from '@core/math';
 import { CameraRig } from '@core/scene/camera';
 import type { ViewportSize } from '@core/scene/lens';
-import type { AssemblyState, CameraView } from '../ids';
+import type { AssemblyState, CameraView, PresetId } from '../ids';
 import { CAMERA } from '../model';
 import { createAssemblyState, createVolcanoStore } from '../state';
 import type { VolcanoStore, VolcanoStoreState } from '../state';
-import { SHOTS, viewPose } from './cameraViews';
-import { GLIDE_S, VolcanoController } from './controller';
+import { SHOTS, titlePose, viewPose } from './cameraViews';
+import { GLIDE_S, OPENING_S, VolcanoController } from './controller';
 import type { VolcanoControllerDependencies } from './controller';
 import { PipeAnchor, regionBox } from './pose';
 import { DESKTOP, PHONE_EXPANDED, PHONE_PAGE, slopesOf } from './stages.testkit';
@@ -39,6 +39,7 @@ vi.mock('./assembly', () => ({
       return {
         root: new Group(),
         groundAt: () => GROUND,
+        landAt: () => (fakes.states.at(-1)?.look === 'cut' ? -Infinity : GROUND),
         setState: (state: AssemblyState) => {
           fakes.states.push(state);
           if (state.froth) pipe.goTo(state.froth.depthM);
@@ -120,16 +121,31 @@ describe('the controller', () => {
     fake.rig.controls.dispatchEvent({ type: 'start' });
   }
 
-  async function open(size: ViewportSize = DESKTOP): Promise<void> {
+  async function begin(size: ViewportSize, preset?: PresetId): Promise<void> {
+    volcano?.dispose();
     vi.clearAllMocks();
     fakes.loadSummit.mockResolvedValue({ name: 'fine' });
     stage = size;
     store = createVolcanoStore();
+    if (preset) store.getState().applyPreset(preset);
     fake = fakeShell(size);
     volcano = new VolcanoController(fake.shell);
     await volcano.build(createAssemblyState(store.getState()));
     push();
+  }
+
+  async function arrive(size: ViewportSize = DESKTOP): Promise<void> {
+    await begin(size);
     volcano.views.frame('depths', false);
+  }
+
+  async function open(size: ViewportSize = DESKTOP): Promise<void> {
+    await arrive(size);
+    frames(OPENING_S.hold + OPENING_S.back + FRAME_S);
+  }
+
+  function distanceToTitle(): number {
+    return fake.rig.camera.position.distanceTo(titlePose(slopesOf(stage)).position);
   }
 
   beforeEach(() => open());
@@ -139,10 +155,60 @@ describe('the controller', () => {
     vi.useRealTimers();
   });
 
-  it('opens straight on the block', () => {
-    expect(offCourse()).toBeLessThan(CLOSE);
+  it('opens close to the fountains and draws back to the block', async () => {
+    await arrive();
+    expect(distanceToTitle()).toBeLessThan(CLOSE);
+    expect(volcano.shown).toBeNull();
     expect(fake.labels.attach).toHaveBeenCalledOnce();
+    frames(OPENING_S.hold);
+    expect(distanceToTitle()).toBeLessThan(3);
+    frames(OPENING_S.back / 2);
+    expect(offCourse()).toBeGreaterThan(5);
+    expect(volcano.shown).toBeNull();
+    frames(OPENING_S.back / 2 + FRAME_S);
+    expect(offCourse()).toBeLessThan(CLOSE);
     expect(volcano.shown).toEqual({ view: 'depths', small: false });
+    volcano.views.frame('depths', false);
+    expect(offCourse()).toBeLessThan(CLOSE);
+  });
+
+  it('keeps the opening while the clock runs on and the stage finds its size', async () => {
+    await arrive();
+    frames(1);
+    act((state) => state.setPhase(state.phase + 0.3));
+    fake.resize(DESKTOP);
+    frames(FRAME_S);
+    expect(volcano.shown).toBeNull();
+    expect(distanceToTitle()).toBeLessThan(3);
+  });
+
+  it.each([
+    ['a touch', grab],
+    ['a drag on the scrubber', () => act((state) => state.setPhase(20))],
+    ['a stop of the clock', () => act((state) => state.pause())],
+  ])('ends the opening at %s', async (_name, interrupt) => {
+    await arrive();
+    frames(1);
+    interrupt();
+    expect(volcano.shown).not.toBeNull();
+    frames(GLIDE_S.cutShort + FRAME_S);
+    expect(offCourse()).toBeLessThan(CLOSE);
+  });
+
+  it('leaves the opening for the next chapter', async () => {
+    await arrive();
+    frames(1);
+    act((state) => state.applyPreset('gas'));
+    expect(volcano.shown?.view).toBe('pipe');
+    frames(GLIDE_S.playing + 0.5);
+    expect(offCourse()).toBeLessThan(CLOSE);
+  });
+
+  it('shows a chapter further down at once', async () => {
+    await begin(DESKTOP, 'height');
+    volcano.views.frame('throat', false);
+    expect(offCourse()).toBeLessThan(CLOSE);
+    expect(volcano.shown).not.toBeNull();
   });
 
   it('glides to the next view, slower while the clock runs', () => {
@@ -153,8 +219,9 @@ describe('the controller', () => {
     expect(offCourse()).toBeGreaterThan(CLOSE);
     frames(GLIDE_S.playing - GLIDE_S.asked);
     expect(offCourse()).toBeLessThan(CLOSE);
-    act((state) => state.pause());
-    act((state) => state.setLook('cut'));
+    act((state) => state.applyPreset('fallout'));
+    frames(GLIDE_S.playing + FRAME_S);
+    act((state) => state.setWind('southwest'));
     expect(frames(GLIDE_S.asked / 2)).toBe(true);
     frames(GLIDE_S.asked / 2 + FRAME_S);
     expect(offCourse()).toBeLessThan(CLOSE);
@@ -231,7 +298,9 @@ describe('the controller', () => {
 
   it('jumps with less motion', async () => {
     vi.stubGlobal('matchMedia', () => ({ matches: true }));
-    await open();
+    await arrive();
+    expect(offCourse()).toBeLessThan(CLOSE);
+    expect(volcano.shown).not.toBeNull();
     frames(FRAME_S);
     act((state) => state.applyPreset('gas'));
     expect(offCourse()).toBeLessThan(CLOSE);
@@ -252,6 +321,7 @@ describe('the controller', () => {
   });
 
   it('lays the fine ground once the page has a quiet moment', async () => {
+    await arrive();
     expect(fakes.loadSummit).not.toHaveBeenCalled();
     frames(FRAME_S);
     await vi.waitFor(() => expect(fakes.layGround).toHaveBeenCalledWith({ name: 'fine' }));
@@ -261,6 +331,7 @@ describe('the controller', () => {
 
   it('goes on with the coarse ground when the fine one does not load', async () => {
     const warned = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await arrive();
     fakes.loadSummit.mockRejectedValue(new Error('offline'));
     frames(FRAME_S);
     await vi.waitFor(() => expect(warned).toHaveBeenCalledOnce());

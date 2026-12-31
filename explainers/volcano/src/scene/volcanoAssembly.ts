@@ -181,7 +181,7 @@ export function* composeVolcano(
     underground.visible = next.look === 'cut';
     fountains.forEach(({ vent, fountain, label }) => {
       const reading = next.vents[vent];
-      fountain.set(reading, next.column !== null);
+      fountain.set(reading, next.column !== null || next.view === 'depths');
       label.position.y = toUnits(reading.fountainM) * LABEL_SHARE;
     });
     third.set({ fountainM: next.vents.north.fountainM * THIRD.height, domeM: 0, flame: 0 });
@@ -192,6 +192,7 @@ export function* composeVolcano(
   return {
     root,
     groundAt: (x, z) => terrain.groundAt(x, z),
+    landAt: (x, z, inSeconds) => terrain.landAt(x, z, inSeconds),
     setState: takeState,
     update(deltaSeconds) {
       if (!stillness && plume.mesh.visible) pace.watch(deltaSeconds);

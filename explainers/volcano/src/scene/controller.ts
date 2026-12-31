@@ -1,5 +1,5 @@
 import { Object3D } from 'three';
-import { clamp, toRadians } from '@core/math';
+import { clamp, easeInOutCubic, toRadians } from '@core/math';
 import type { CameraPose } from '@core/scene/frameBox';
 import { NO_SAFE_AREA } from '@core/scene/lens';
 import type { ViewportSize } from '@core/scene/lens';
@@ -11,7 +11,7 @@ import { BLOCK, CAMERA, CUT_Z, followsPipe } from '../model';
 import { prefersReducedMotion } from '../reducedMotion';
 import type { Assembly } from './assembly';
 import { CameraGlide } from './cameraGlide';
-import { SHOTS, areaShape, viewPose } from './cameraViews';
+import { SHOTS, areaShape, titlePose, viewPose } from './cameraViews';
 import { loadSummit } from './geometry/summitGround';
 import { isSmall } from './presentLabels';
 import type { ShownPicture } from './presentLabels';
@@ -25,15 +25,33 @@ export interface ViewFramer {
   frame(view: CameraView, animate: boolean): void;
 }
 
-export const GLIDE_S = { playing: 1.4, asked: 0.8, far: 1.8 } as const;
+export const GLIDE_S = { playing: 1.4, asked: 0.8, far: 1.8, cutShort: 0.7 } as const;
+export const OPENING_S = { hold: 1.5, back: 4 } as const;
 
+const OPENING_TOTAL_S = OPENING_S.hold + OPENING_S.back;
+const CREEP = 0.035;
+const CLOCK_STEP = 0.5;
 const ABOVE_GROUND = 0.15;
+const LOWEST_OVER_LAND = Math.sin(toRadians(5));
 const ANY_DISTANCE = { min: 0, max: Infinity } as const;
 const FACE_ORBIT = toRadians(CAMERA.orbitDeg);
 const LOWEST_AT_THE_FACE = Math.cos(toRadians(100));
 
-function isFar(view: CameraView | undefined): boolean {
+function isFar(view: CameraView): boolean {
   return view === 'helens' || view === 'pinatubo';
+}
+
+type Shown = Pick<AssemblyState, 'view' | 'look'>;
+
+export function glideSeconds(from: Shown, to: Shown, playing: boolean): number {
+  if (isFar(from.view) !== isFar(to.view)) return GLIDE_S.far;
+  return playing || from.look !== to.look ? GLIDE_S.playing : GLIDE_S.asked;
+}
+
+function pullBack(share: number): number {
+  const seconds = share * OPENING_TOTAL_S;
+  const back = easeInOutCubic(clamp((seconds - OPENING_S.hold) / OPENING_S.back, 0, 1));
+  return CREEP * share + (1 - CREEP) * back;
 }
 
 function reportMissingGround(error: unknown): void {
@@ -50,6 +68,7 @@ export class VolcanoController {
   private state: AssemblyState | null = null;
   private goal: CameraPose | null = null;
   private glide: CameraGlide | null = null;
+  private opening = false;
   private playing = false;
   private shape: AreaShape;
   private size: ViewportSize = { width: 1, height: 1, safe: NO_SAFE_AREA };
@@ -99,12 +118,16 @@ export class VolcanoController {
   setState(state: AssemblyState, playing: boolean): void {
     const before = this.state;
     if (!this.assembly || !before) return;
+    const wasPlaying = this.playing;
     this.state = state;
     this.playing = playing;
     this.assembly.setState(state);
     if (!this.framed) return;
-    if (state.view === before.view && state.look === before.look) this.keepFramed();
-    else this.present(true, before.view);
+    if (state.view !== before.view || state.look !== before.look) this.present(true, before);
+    else {
+      if (this.opening && this.isScrubbed(before, state, wasPlaying)) this.cutShort();
+      this.keepFramed();
+    }
   }
 
   update(deltaSeconds: number): boolean {
@@ -121,7 +144,8 @@ export class VolcanoController {
   }
 
   get shown(): ShownPicture | null {
-    return this.state && { view: this.state.view, small: isSmall(this.size) };
+    if (!this.state || this.opening) return null;
+    return { view: this.state.view, small: isSmall(this.size) };
   }
 
   dispose(): void {
@@ -138,6 +162,7 @@ export class VolcanoController {
     this.state = null;
     this.goal = null;
     this.glide = null;
+    this.opening = false;
     this.framed = false;
     this.drawn = false;
   }
@@ -162,26 +187,44 @@ export class VolcanoController {
     return viewPose(state, assembly.region(state.view, shape), this.dependencies.rig.framing());
   }
 
-  private present(animate: boolean, before?: CameraView): void {
-    const { rig } = this.dependencies;
-    const from = { position: rig.camera.position, target: rig.controls.target };
+  private present(animate: boolean, before?: AssemblyState): void {
     const goal = this.aim();
     if (!goal || !this.state) return;
+    const opens = !this.framed && !this.still && this.state.view === 'depths';
     this.goal = goal;
     this.framed = true;
     this.movedByReader = false;
+    this.opening = opens;
     this.anchor.position.copy(goal.target);
-    const glides = animate && this.drawn && !this.still;
-    this.glide = glides
-      ? new CameraGlide(from, goal, this.secondsTo(this.state.view, before))
-      : null;
+    if (opens) this.glide = new CameraGlide(this.title(), OPENING_TOTAL_S, pullBack);
+    else if (animate && this.drawn && !this.still)
+      this.glideFrom(before ? glideSeconds(before, this.state, this.playing) : GLIDE_S.asked);
+    else this.glide = null;
     this.jumpTo(this.glide?.towards(goal, 0) ?? goal);
-    if (!glides) this.holdLimits();
+    if (!this.glide) this.holdLimits();
   }
 
-  private secondsTo(view: CameraView, before: CameraView | undefined): number {
-    if (isFar(view) !== isFar(before)) return GLIDE_S.far;
-    return this.playing ? GLIDE_S.playing : GLIDE_S.asked;
+  private title(): CameraPose {
+    return titlePose(this.dependencies.rig.framing());
+  }
+
+  private glideFrom(seconds: number): void {
+    const { goal, assembly } = this;
+    const { camera, controls } = this.dependencies.rig;
+    if (!goal || !assembly) return;
+    this.glide = new CameraGlide(
+      { position: camera.position, target: controls.target },
+      seconds,
+    ).riseOver(goal, assembly.landAt);
+  }
+
+  private isScrubbed(before: AssemblyState, now: AssemblyState, wasPlaying: boolean): boolean {
+    return Math.abs(now.unit - before.unit) > CLOCK_STEP || wasPlaying !== this.playing;
+  }
+
+  private cutShort(): void {
+    this.opening = false;
+    this.glideFrom(GLIDE_S.cutShort);
   }
 
   private keepFramed(): void {
@@ -206,6 +249,7 @@ export class VolcanoController {
     this.jumpTo(glide.towards(goal, deltaSeconds));
     if (!glide.arrived) return;
     this.glide = null;
+    this.opening = false;
     this.holdLimits();
   }
 
@@ -248,18 +292,17 @@ export class VolcanoController {
     const { assembly, state } = this;
     if (!assembly || !state) return;
     const { camera, controls } = this.dependencies.rig;
+    if (this.glide) return;
     const { x, z } = camera.position;
-    const inFrontOfTheFace = state.look === 'cut' && z > CUT_Z;
-    const lowest = assembly.groundAt(x, z) + ABOVE_GROUND;
-    const drop = inFrontOfTheFace
-      ? LOWEST_AT_THE_FACE
-      : (lowest - controls.target.y) / this.cameraDistance();
-    controls.maxPolarAngle = Math.acos(clamp(drop, -1, 1));
+    const lowest = assembly.landAt(x, z, 0) + ABOVE_GROUND;
+    const drop = (lowest - controls.target.y) / this.cameraDistance();
+    const least = z > CUT_Z && state.look === 'cut' ? LOWEST_AT_THE_FACE : LOWEST_OVER_LAND;
+    controls.maxPolarAngle = Math.acos(clamp(Math.max(drop, least), -1, 1));
   }
 
   private frameAgain(animate: boolean): void {
     if (this.glide) return;
-    this.present(animate, this.state?.view);
+    this.present(animate, this.state ?? undefined);
   }
 
   private fitAgain(size: ViewportSize): void {
@@ -268,12 +311,18 @@ export class VolcanoController {
     const reshaped = shape !== this.shape;
     this.shape = shape;
     if (!this.framed) return;
-    if (this.glide) this.goal = this.aim();
-    else if (reshaped || !this.movedByReader) this.present(!reshaped, this.state?.view);
+    if (this.glide) {
+      this.goal = this.aim();
+      if (this.opening) this.glide.leaveFrom(this.title());
+    } else if (reshaped || !this.movedByReader) this.present(!reshaped, this.state ?? undefined);
     else this.holdLimits();
   }
 
   private readonly leaveToReader = (): void => {
+    if (this.opening) {
+      this.cutShort();
+      return;
+    }
     this.movedByReader = true;
     if (!this.glide) return;
     this.glide = null;

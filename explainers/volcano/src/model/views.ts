@@ -17,7 +17,7 @@ export const CAMERA = { fov: 34, near: 0.2, far: 3000, orbitDeg: 65 } as const;
 export const PIPE_CLOSE_UP = { offset: [2.2, 0.2, 0.3], radius: 1.45 } as const;
 
 export const REGIONS: Readonly<Record<RegionId, RegionBox>> = {
-  depths: { x: [-9, 29], y: [-51, 6], z: [-20, 0] },
+  depths: { x: [-5, 23], y: [-46, 4.5], z: [-12, 0] },
   upper: { x: [-6, 20], y: [-21, 6], z: [-6, 0] },
   pipe: { x: [-1.75, 3.75], y: [-1.75, 1.95], z: [0, 0.3] },
   throat: { x: [-3.2, 4], y: [-5, 6], z: [-2, 0] },
@@ -31,10 +31,11 @@ export const REGIONS: Readonly<Record<RegionId, RegionBox>> = {
 };
 
 const FROM_SOUTH: Direction = [0.42, 0.53, 1];
+const AT_THE_FACE: Direction = [0.42, 0.32, 1];
 const FROM_ABOVE: Direction = [0.35, 0.95, 0.75];
 
 const DIRECTIONS: Readonly<Record<RegionId, Direction>> = {
-  depths: FROM_SOUTH,
+  depths: AT_THE_FACE,
   upper: FROM_SOUTH,
   pipe: [0.35, 0.12, 1],
   throat: [0.5, 0.2, 1],

@@ -19,6 +19,7 @@ export interface AssemblyResources {
 export interface Assembly {
   readonly root: Group;
   readonly groundAt: GroundAt;
+  landAt(x: number, z: number, inSeconds: number): number;
   setState(state: AssemblyState): void;
   update(deltaSeconds: number, cameraDistance: number): boolean;
   labelAnchors(): ReadonlyMap<PartId, Object3D>;

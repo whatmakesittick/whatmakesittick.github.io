@@ -148,6 +148,11 @@ export class Terrain {
 
   readonly groundAt: GroundAt = (x, z) => this.readHeight(x, z);
 
+  landAt(x: number, z: number, inSeconds: number): number {
+    const { air } = this;
+    return air.isOpen(x, z, inSeconds) ? -Infinity : this.groundAt(x, z) + air.liftAt(x, z);
+  }
+
   lay({ box, columns, rows, heights, colours, groundAt }: SummitGround): void {
     this.readHeight = groundAt;
     if (!box || !heights) return;

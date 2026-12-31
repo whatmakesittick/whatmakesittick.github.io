@@ -3,6 +3,7 @@ import type { Box3 } from 'three';
 import { frameBox } from '@core/scene/frameBox';
 import type { CameraPose } from '@core/scene/frameBox';
 import type { FramingSlopes } from '@core/scene/lens';
+import { regionFromSpec } from '@core/scene/regions';
 import type { AreaShape, AssemblyState, CameraView } from '../ids';
 import { shapeOf, viewDirection } from '../model';
 
@@ -34,8 +35,18 @@ export const SHOTS: Readonly<Record<CameraView, ViewShot>> = {
   pinatubo: FAR_SHOT,
 };
 
+const TITLE = {
+  box: { x: [-1.5, 1.8], y: [-1.9, 3.3], z: [-1.6, 0] },
+  direction: [0.62, 0.1, 1],
+} as const;
+
 export function areaShape({ horizontal, vertical }: FramingSlopes): AreaShape {
   return shapeOf(horizontal, vertical);
+}
+
+export function titlePose(slopes: FramingSlopes): CameraPose {
+  const direction = new Vector3(...TITLE.direction).normalize();
+  return frameBox(regionFromSpec(TITLE.box), direction, slopes, MARGIN);
 }
 
 export function viewPose(

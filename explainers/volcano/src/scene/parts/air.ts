@@ -1,5 +1,5 @@
 import { Color, Vector2, Vector3, Vector4 } from 'three';
-import { smoothstep, toRadians } from '@core/math';
+import { clamp, smoothstep, toRadians } from '@core/math';
 import type { AssemblyState } from '../../ids';
 import { VENT_IDS } from '../../ids';
 import { BLOCK, LIFT_SOURCE, VENTS, liftUnits, toMetres, windDirection, windMs } from '../../model';
@@ -16,10 +16,12 @@ const HIGH_SUN = { tone: '#ffb98a', power: 1.7 } as const;
 const ROOM_FROM = 0.35;
 const CLEAR_KM = 230;
 const NEARLY = 1e-3;
+const RAGGED = 1.4;
 
 export class Air implements SceneUnit {
   readonly uniforms: Uniforms;
   private readonly look: Easing;
+  private readonly plain: Easing;
   private readonly daylight = createDaylight();
   private readonly highSun = new Color(HIGH_SUN.tone).multiplyScalar(HIGH_SUN.power);
   private readonly lifts: Easing;
@@ -28,6 +30,7 @@ export class Air implements SceneUnit {
 
   constructor(stillness: boolean) {
     this.look = new Easing(FADE_S.look, stillness);
+    this.plain = new Easing(FADE_S.plain, stillness);
     this.lifts = new Easing(FADE_S.ground, stillness);
     const { top, low, band, middle, sun, sky, earth } = this.daylight;
     this.uniforms = {
@@ -68,9 +71,17 @@ export class Air implements SceneUnit {
     return liftUnits(x, z, this.tilt * this.lifts.value);
   }
 
+  isOpen(x: number, z: number, inSeconds: number): boolean {
+    const { west, east, north, south } = BLOCK;
+    const away = Math.hypot(x - clamp(x, west, east), z - clamp(z, north, south));
+    if (away > 0) return this.plainIn(inSeconds) * RAGGED < away;
+    return z > this.frontIn(inSeconds);
+  }
+
   setState({ look, sun, wind, vents, tilt, show, column }: AssemblyState): void {
     this.changes += 1;
     this.look.aim(look === 'cut' ? 1 : 0);
+    this.plain.aim(look === 'cut' ? 0 : 1);
     this.lifts.aim(show.ground ? 1 : 0);
     this.tilt = tilt;
     const { uniforms, daylight } = this;
@@ -92,7 +103,9 @@ export class Air implements SceneUnit {
   }
 
   update(deltaSeconds: number): boolean {
-    const moving = [this.look, this.lifts].map((easing) => easing.advance(deltaSeconds));
+    const moving = [this.look, this.plain, this.lifts].map((easing) =>
+      easing.advance(deltaSeconds),
+    );
     if (!moving.includes(true)) return false;
     this.changes += 1;
     this.place();
@@ -104,15 +117,22 @@ export class Air implements SceneUnit {
     uTime.value = (uTime.value + deltaSeconds) % LAP_S;
   }
 
+  private frontIn(seconds: number): number {
+    const front = BLOCK.south * (1 - smoothstep(this.look.after(seconds), ROOM_FROM, 1));
+    return front < NEARLY ? 0 : front;
+  }
+
+  private plainIn(seconds: number): number {
+    return OUTER * smoothstep(this.plain.after(seconds)) ** 4;
+  }
+
   private place(): void {
     const { look, uniforms } = this;
     const [x, , z] = LIFT_SOURCE;
     uniforms.uLift.value = this.liftAt(x, z);
-    const plain = 1 - look.part(0, 0.6);
-    uniforms.uPlain.value = OUTER * plain ** 4;
-    uniforms.uCut.value = BLOCK.south * (1 - look.part(ROOM_FROM, 1));
+    uniforms.uPlain.value = this.plainIn(0);
+    uniforms.uCut.value = this.frontIn(0);
     uniforms.uRoom.value = look.value;
-    if (uniforms.uCut.value < NEARLY) uniforms.uCut.value = 0;
   }
 
   private lightFires(vents: AssemblyState['vents']): void {
