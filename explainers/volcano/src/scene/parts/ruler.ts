@@ -1,12 +1,15 @@
 import { BufferAttribute, BufferGeometry, Mesh, Vector3 } from 'three';
+import type { Object3D } from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { formatNumber } from '@core/format';
 import { onLanguageChanged, t } from '@core/i18n';
+import type { Rect } from '@core/scene/labelLayout';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { COLUMNS, COLUMN_AT, COLUMN_MARK_M, UMBRELLA_SHARE, toUnits } from '../../model';
 import type { AssemblyState, ColumnId } from '../../ids';
 import { DRAWING } from '../../theme';
 import { LAYERS } from '../constants';
+import type { Cover } from '../labelRoom';
 import { RULER_FRAGMENT, RULER_VERTEX } from '../shaders/markShader';
 import { createLens, displayTone, shaded, unpicked } from './context';
 import type { PartContext, SceneUnit } from './context';
@@ -27,6 +30,12 @@ const NUMBER_STYLE = {
   whiteSpace: 'nowrap',
   textShadow: '0 0 4px rgb(0 0 0 / 0.75)',
 } as const;
+const FOOT = new Vector3(...COLUMN_AT);
+const NUMBER_PX: Readonly<Record<'left' | 'right', Rect>> = {
+  left: { left: -52, right: 0, top: -9, bottom: 9 },
+  right: { left: 0, right: 52, top: -9, bottom: 9 },
+};
+const LABEL_ASIDE_PX = 17;
 const CORNERS = [0, 1, 2, 2, 1, 3] as const;
 
 export function marksBelow(id: ColumnId): readonly number[] {
@@ -63,6 +72,7 @@ function rulerGeometry(id: ColumnId): BufferGeometry {
 
 interface Numbers {
   readonly objects: readonly CSS2DObject[];
+  readonly covers: readonly Cover[];
   place(beside: number, across: Vector3): void;
   dispose(): void;
 }
@@ -82,14 +92,18 @@ function numbersFor(id: ColumnId): Numbers {
     });
   write();
   const stopTranslating = onLanguageChanged(write);
+  const covers = objects.map(() => ({ at: new Vector3(), radius: 0, aroundPx: NUMBER_PX.right }));
   return {
     objects,
+    covers,
     place(beside, across) {
       const side = Math.sign(beside);
       objects.forEach((number, index) => {
         number.center.x = side > 0 ? 0 : 1;
         number.position.copy(across).multiplyScalar(beside + (side * TICK) / 2);
         number.position.y += marks[index];
+        covers[index].at.copy(number.position).add(FOOT);
+        covers[index].aroundPx = side > 0 ? NUMBER_PX.right : NUMBER_PX.left;
       });
     },
     dispose() {
@@ -101,9 +115,10 @@ function numbersFor(id: ColumnId): Numbers {
 
 export interface Ruler extends SceneUnit {
   readonly mesh: Mesh;
+  covers(): readonly Cover[];
 }
 
-export function buildRuler(context: PartContext): Ruler {
+export function buildRuler(context: PartContext, footLabel: Object3D): Ruler {
   const { tracker } = context;
   const lens = createLens();
   const uBeside = { value: 0 };
@@ -139,15 +154,18 @@ export function buildRuler(context: PartContext): Ruler {
     ),
   );
   mesh.name = 'ruler';
-  mesh.position.set(...COLUMN_AT);
+  mesh.position.copy(FOOT);
   mesh.renderOrder = LAYERS.marks;
   mesh.add(...numbers.helens.objects, ...numbers.pinatubo.objects);
   mesh.onBeforeRender = (renderer, _scene, camera) => {
     lens.measure(renderer, camera);
     shown.place(uBeside.value, across.setFromMatrixColumn(camera.matrixWorld, 0));
+    const perPx = (camera.position.distanceTo(FOOT) * renderer.getPixelRatio()) / lens.uPixel.value;
+    footLabel.position.copy(across).multiplyScalar(-LABEL_ASIDE_PX * perPx);
   };
   return {
     mesh,
+    covers: () => (mesh.visible ? shown.covers : []),
     setState({ column, look }: AssemblyState) {
       mesh.visible = column !== null;
       if (!column) return;

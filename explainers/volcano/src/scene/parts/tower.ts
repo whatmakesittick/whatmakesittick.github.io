@@ -10,6 +10,7 @@ import type { PartContext, SceneUnit } from './context';
 import { Easing } from './easing';
 
 const IN_FRONT = 2.8;
+const LABEL_UP = 0.14;
 
 export interface Tower extends SceneUnit {
   readonly mesh: Mesh;
@@ -32,7 +33,7 @@ export function buildTower(context: PartContext): Tower {
   const mesh = unpicked(new Mesh(tracker.track(towerGeometry()), material));
   mesh.name = 'tower';
   mesh.position.set(...TOWER.at);
-  named(context, 'eiffel', mesh, [0, TOWER.height, 0]);
+  named(context, 'eiffel', mesh, [0, TOWER.height * LABEL_UP, 0]);
   const fade = new Easing(FADE_S.tower, stillness);
   let wanted = false;
   const place = () => {

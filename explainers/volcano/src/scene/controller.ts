@@ -13,6 +13,7 @@ import type { Assembly } from './assembly';
 import { CameraGlide } from './cameraGlide';
 import { SHOTS, areaShape, titlePose, viewPose, watchesTheGround } from './cameraViews';
 import { loadSummit } from './geometry/summitGround';
+import type { Cover } from './labelRoom';
 import { isSmall } from './presentLabels';
 import type { ShownPicture } from './presentLabels';
 
@@ -154,6 +155,10 @@ export class VolcanoController {
   get shown(): ShownPicture | null {
     if (!this.state || this.opening) return null;
     return { view: this.state.view, small: isSmall(this.size) };
+  }
+
+  get covers(): readonly Cover[] {
+    return this.assembly?.covers() ?? [];
   }
 
   dispose(): void {

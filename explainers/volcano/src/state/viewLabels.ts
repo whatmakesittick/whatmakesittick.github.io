@@ -12,19 +12,19 @@ export const VIEW_LABELS: Readonly<Record<CameraView, LabelSet>> = {
   },
   upper: {
     wide: ['upperReservoir', 'conduit', 'lavaFill', 'uekahuna', 'groundLift', 'southFountain'],
-    small: ['upperReservoir', 'conduit', 'uekahuna'],
+    small: ['upperReservoir', 'conduit'],
   },
   pipe: {
     wide: ['conduit', 'firstBubbles', 'fragmentation', 'closeUp'],
-    small: ['firstBubbles', 'fragmentation'],
+    small: [],
   },
   throat: {
-    wide: ['southFountain', 'northFountain', 'conduit', 'fragmentation', 'eiffel'],
+    wide: ['southFountain', 'northFountain', 'conduit', 'fragmentation'],
     small: ['southFountain', 'fragmentation'],
   },
   fountain: {
     wide: ['southFountain', 'northFountain', 'eiffel', 'plume'],
-    small: ['southFountain', 'northFountain', 'eiffel'],
+    small: ['eiffel'],
   },
   vents: {
     wide: ['southVent', 'northVent'],

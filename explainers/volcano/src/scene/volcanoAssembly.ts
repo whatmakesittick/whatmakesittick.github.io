@@ -123,7 +123,7 @@ export function* composeVolcano(
     });
     riders.lift(fountain.root);
     summit.add(fountain.root);
-    named(context, ventPart, summit, VENTS[vent]);
+    riders.lift(named(context, ventPart, summit, VENTS[vent]));
     const label = named(context, fountainPart, fountain.root.children[0]);
     return { vent, fountain, label };
   });
@@ -139,16 +139,18 @@ export function* composeVolcano(
   const tower = buildTower(context);
   const fallout = buildFallout(context, riders);
   const swelling = buildSwelling(context, riders);
-  const ruler = buildRuler(context);
+  const ruler = buildRuler(context, fountains[0].label);
   yield;
-  named(context, 'crater', summit, [CRATER.x + 5, CRATER.floorY, CRATER.z - 3]);
-  named(context, 'uekahuna', summit, UEKAHUNA);
+  riders.lift(named(context, 'crater', summit, [CRATER.x + 5, CRATER.floorY, CRATER.z - 3]));
+  riders.lift(named(context, 'uekahuna', summit, UEKAHUNA));
   named(context, 'upperReservoir', underground, [UPPER.center[0], UPPER.center[1], 0]);
   named(context, 'mainReservoir', underground, [MAIN.center[0], MAIN.center[1], 0]);
   named(context, 'mantle', underground, [16.5, -52, 0]);
   named(context, 'lavaFill', underground, [CRATER.x - 5, CRATER.floorY - 1.4, 0]);
-  named(context, 'firstBubbles', underground, pipePoint(FIRST_BUBBLES_M));
-  named(context, 'fragmentation', underground, pipePoint(FRAGMENTATION_M));
+  const changes = [
+    named(context, 'firstBubbles', underground, pipePoint(FIRST_BUBBLES_M)),
+    named(context, 'fragmentation', underground, pipePoint(FRAGMENTATION_M)),
+  ];
   const conduit = named(context, 'conduit', underground);
   root.add(
     sky,
@@ -179,10 +181,11 @@ export function* composeVolcano(
     state = next;
     units.forEach((unit) => unit.setState(next));
     underground.visible = next.look === 'cut';
+    changes.forEach((change) => (change.visible = next.rising > 0));
     fountains.forEach(({ vent, fountain, label }) => {
       const reading = next.vents[vent];
       fountain.set(reading, next.column !== null || next.view === 'depths');
-      label.position.y = toUnits(reading.fountainM) * LABEL_SHARE;
+      label.position.set(0, toUnits(reading.fountainM) * LABEL_SHARE, 0);
     });
     third.set({ fountainM: next.vents.north.fountainM * THIRD.height, domeM: 0, flame: 0 });
     conduit.position.set(...pipePoint(conduitLabelM(next)));
@@ -207,6 +210,7 @@ export function* composeVolcano(
       return true;
     },
     labelAnchors: () => anchors,
+    covers: () => [...closeUp.covers(), ...ruler.covers()],
     region: (id) => regionBox(id, pipe.object.position),
     chaseTarget: () => pipe.object,
     layGround(fine) {

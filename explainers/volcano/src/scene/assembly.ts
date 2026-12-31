@@ -4,6 +4,7 @@ import type { Steps } from '@core/scene/pacing';
 import type { SceneTextures } from '@core/scene/textures';
 import type { AreaShape, AssemblyState, PartId, RegionId } from '../ids';
 import type { GroundAt, SummitGround } from './geometry/summitGround';
+import type { Cover } from './labelRoom';
 import { composeVolcano } from './volcanoAssembly';
 
 export type Compile = (object: Object3D) => void;
@@ -23,6 +24,7 @@ export interface Assembly {
   setState(state: AssemblyState): void;
   update(deltaSeconds: number, cameraDistance: number): boolean;
   labelAnchors(): ReadonlyMap<PartId, Object3D>;
+  covers(): readonly Cover[];
   region(id: RegionId, shape: AreaShape): Box3;
   chaseTarget(): Object3D;
   layGround(ground: SummitGround): void;
