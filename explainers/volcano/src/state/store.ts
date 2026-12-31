@@ -1,0 +1,142 @@
+import type { ExplainerStore, Playback, PlaybackState, Timeline } from '@core/explainer';
+import { clamp } from '@core/math';
+import { createExplainerStore } from '@core/store';
+import type {
+  LookId,
+  PresetId,
+  RecordId,
+  TimedWatchId,
+  TowerId,
+  ViewOptions,
+  VolcanoId,
+  WatchId,
+  WindId,
+} from '../ids';
+import {
+  LAUNCH_RANGE,
+  PIECE_RANGE,
+  RECORDS,
+  REST_UNITS,
+  WATCHES,
+  depthOf,
+  isFountaining,
+  speedOf,
+  unitAt,
+  unitOf,
+} from '../model';
+import { prefersReducedMotion } from '../reducedMotion';
+import { BASE_TIMELINE } from '../timeline';
+import { minutesOnDay } from './derived';
+import { followPlaybackRules } from './playbackRules';
+import { PRESETS } from './presets';
+import type { ChapterSetup, Preset } from './presets';
+
+export interface VolcanoFields extends ChapterSetup {
+  readonly view: ViewOptions;
+  readonly preset: PresetId;
+}
+
+export interface VolcanoOwnActions {
+  setLook(look: LookId): void;
+  setDay(day: number): void;
+  setDepth(slider: number): void;
+  showWatch(watch: WatchId): void;
+  setLaunch(metresPerSecond: number): void;
+  showRecord(record: RecordId): void;
+  setTower(tower: TowerId): void;
+  setWind(wind: WindId): void;
+  setPiece(step: number): void;
+  setVolcano(volcano: VolcanoId): void;
+}
+
+export type VolcanoState = PlaybackState & VolcanoFields;
+export type VolcanoStoreState = Playback & VolcanoFields & VolcanoOwnActions;
+export type VolcanoStore = ExplainerStore<VolcanoStoreState>;
+
+export type Change = Partial<VolcanoStoreState>;
+
+const START_PRESET = 'reservoir' as const satisfies PresetId;
+
+export const AT_KILAUEA = {
+  launchMs: null,
+  volcano: 'kilauea',
+} as const satisfies Partial<ChapterSetup>;
+
+const CALM = { ...AT_KILAUEA, watch: null } as const satisfies Partial<ChapterSetup>;
+
+function restAt(phase: number, { playing, pausedByPreset }: VolcanoStoreState): Change {
+  return { phase, playing: false, pausedByPreset: playing || pausedByPreset };
+}
+
+function restInTheFountain(state: VolcanoStoreState): Change {
+  return restAt(isFountaining(state.phase) ? state.phase : unitOf('peak'), state);
+}
+
+function timedWatch(watch: TimedWatchId, state: VolcanoStoreState): Change {
+  const { from, still } = WATCHES[watch];
+  const clock = prefersReducedMotion()
+    ? restAt(still, state)
+    : { phase: from, playing: true, pausedByPreset: false };
+  return { ...AT_KILAUEA, watch, ...clock };
+}
+
+function watchChange(watch: WatchId, state: VolcanoStoreState): Change {
+  switch (watch) {
+    case 'froth':
+      return { ...CALM, look: 'cut', ...restAt(unitOf('peak'), state) };
+    case 'overflow':
+      return { look: 'whole', ...timedWatch(watch, state) };
+    case 'stop':
+      return timedWatch(watch, state);
+  }
+}
+
+function launchChange(metresPerSecond: number, state: VolcanoStoreState): Change {
+  return { ...CALM, launchMs: metresPerSecond, ...restAt(unitOf('southTop'), state) };
+}
+
+function volcanoChange(volcano: VolcanoId, state: VolcanoStoreState): Change {
+  if (volcano === 'kilauea') return { ...CALM };
+  return { ...CALM, volcano, ...restAt(unitOf('dusk'), state) };
+}
+
+function openingState(): Change {
+  return { phase: REST_UNITS[START_PRESET], playing: !prefersReducedMotion() };
+}
+
+export function createVolcanoStore(
+  overrides: Change = {},
+  timeline: Timeline = BASE_TIMELINE,
+): VolcanoStore {
+  const { view, speed, setup } = PRESETS[START_PRESET];
+  const store = createExplainerStore<VolcanoFields & VolcanoOwnActions, Preset>(
+    {
+      timeline,
+      presets: PRESETS,
+      defaults: { preset: START_PRESET, speed, view: { ...view, labels: true } },
+      extend: (set, get) => ({
+        ...setup,
+        setLook: (look) => set({ look }),
+        setDay: (day) => set({ ...CALM, ...restAt(unitAt(minutesOnDay(day)), get()) }),
+        setDepth: (slider) =>
+          set({ look: 'cut', watch: null, depthM: depthOf(slider), ...restInTheFountain(get()) }),
+        showWatch: (watch) => set(watchChange(watch, get())),
+        setLaunch: (metresPerSecond) => {
+          const { min, max } = LAUNCH_RANGE;
+          set(launchChange(clamp(metresPerSecond, min, max), get()));
+        },
+        showRecord: (record) => set(launchChange(speedOf(RECORDS[record]), get())),
+        setTower: (tower) => set({ tower }),
+        setWind: (wind) => set({ ...CALM, wind, ...restInTheFountain(get()) }),
+        setPiece: (step) => {
+          const piece = clamp(step, PIECE_RANGE.min, PIECE_RANGE.max);
+          set({ ...CALM, piece, ...restInTheFountain(get()) });
+        },
+        setVolcano: (volcano) => set(volcanoChange(volcano, get())),
+      }),
+      presetState: ({ setup: chapterSetup }) => chapterSetup,
+    },
+    { ...openingState(), ...overrides },
+  );
+  return followPlaybackRules(store);
+}
