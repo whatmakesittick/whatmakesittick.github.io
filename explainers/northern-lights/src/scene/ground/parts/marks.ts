@@ -9,12 +9,12 @@ import { EYE, STARS_M } from '../constants';
 import type { FarPlace } from './lines';
 
 const CURTAIN_MARKS = [
-  { part: 'arc', alongKm: 24, heightKm: 102 },
-  { part: 'fieldLine', alongKm: -56, heightKm: 82 },
+  { part: 'arc', alongKm: -16, heightKm: 96 },
+  { part: 'fieldLine', alongKm: 0, heightKm: 96 },
 ] as const satisfies readonly { part: PartId; alongKm: number; heightKm: number }[];
 
-const RAYS_AT = { eastKm: 18, northKm: 48, heightKm: 112 } as const;
-const PATCH_AT = { eastKm: 56, asideKm: 56, heightKm: 108 } as const;
+const RAYS_AT = { eastKm: -37, northKm: 90, heightKm: 120 } as const;
+const PATCH_AT = { eastKm: 21, asideKm: 72, heightKm: 108 } as const;
 
 const STAR_MARKS = [
   { part: 'polaris', star: POLARIS },

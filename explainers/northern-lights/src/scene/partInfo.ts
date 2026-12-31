@@ -34,7 +34,6 @@ const COME_AND_GO: readonly PartId[] = [
   'corona',
   'rays',
   'patch',
-  'fieldLine',
 ];
 const COMING_AND_GOING: ReadonlySet<string> = new Set(COME_AND_GO);
 

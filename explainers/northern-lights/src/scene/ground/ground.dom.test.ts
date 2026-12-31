@@ -16,6 +16,7 @@ import { composeGround } from '.';
 
 const TRIANGLES = 120_000;
 const FRAME_S = 0.05;
+const STILL_PERCENT = 1;
 
 const renderer = {
   render: vi.fn(),
@@ -128,13 +129,13 @@ describe('the ground world', () => {
 
   it('keeps the labels of the curtain in the picture on both devices', () => {
     open();
-    [20, 47, 50, 50.5, 51, 52, 58, 66, 80].forEach((unit) => {
+    [20, 47, 50, 50.5, 51, 52, 58, 66, 80, 90, 100].forEach((unit) => {
       const state = stateAt(unit);
       world.setState(state);
       world.root.updateMatrixWorld(true);
       [DESKTOP, PHONE_PAGE].forEach((size) => {
         const camera = cameraFor(state, size);
-        (['arc', 'rays', 'fieldLine'] as const).forEach((part) => {
+        (['arc', 'rays', 'fieldLine', 'patch'] as const).forEach((part) => {
           const at = world.labelAnchors().get(part)?.getWorldPosition(new Vector3());
           const [across, down] = onStage(at ?? new Vector3(), camera, size);
           [across, down].forEach((place) => {
@@ -144,6 +145,27 @@ describe('the ground world', () => {
         });
       });
     });
+  });
+
+  it('holds the labels of the breakup in one place while the clock runs', () => {
+    open();
+    const placesAt = (unit: number) => {
+      const state = stateAt(unit);
+      world.setState(state);
+      world.root.updateMatrixWorld(true);
+      const camera = cameraFor(state, PHONE_PAGE);
+      return (['rays', 'fieldLine', 'patch'] as const).map((part) => {
+        const at = world.labelAnchors().get(part)?.getWorldPosition(new Vector3());
+        return onStage(at ?? new Vector3(), camera, PHONE_PAGE);
+      });
+    };
+    const first = placesAt(50);
+    [51, 52, 54, 58, 66, 74, 82, 90, 100].forEach((unit) =>
+      placesAt(unit).forEach(([across, down], part) => {
+        const [wasAcross, wasDown] = first[part];
+        expect(Math.hypot(across - wasAcross, down - wasDown)).toBeLessThan(STILL_PERCENT);
+      }),
+    );
   });
 
   it('draws the aurora and its mirror before the first part that shows them', () => {
