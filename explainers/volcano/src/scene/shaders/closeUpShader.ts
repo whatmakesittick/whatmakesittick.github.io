@@ -64,11 +64,11 @@ vec2 dropsAt(vec2 at, float melt, float pixel, float layer) {
     vec2 q = at - (c + .5 + (r.xy - .5) * .8);
     float shred = step(.66, r.w);
     float size = sqrt(melt * mix(.25, 1.75, r.z) / 3.3);
-    vec2 bend = texture(uNoise, vec3((at + r.zw * 9.) * .09, layer * .37 + .2)).ga - .5;
+    vec2 bend = textureLod(uNoise, vec3((at + r.zw * 9.) * .09, layer * .37 + .2), 0.).ga - .5;
     q += bend * vec2(.5, .2) * (.35 + shred);
     float tail = mix(1.9, 1.1, smoothstep(-size, 0., q.y));
     vec2 shape = mix(vec2(.86, 1.15 * tail), vec2(.42, 2.4), shred) * size;
-    float lumps = texture(uNoise, vec3((at + r.xy * 7.) * .16, layer * .37)).g - .5;
+    float lumps = textureLod(uNoise, vec3((at + r.xy * 7.) * .16, layer * .37), 0.).g - .5;
     float over = (1. - length(q / shape) + lumps * 1.7) * shape.x;
     if (over > inside) { inside = over; hot = r.z; }
   }
@@ -137,8 +137,8 @@ vec3 sprayTone(vec2 at, float pixel) {
     float size = mix(3.6, 2.2, near);
     vec2 q = (at - vec2(near * .7, uRise * mix(.7, 1.15, near))) * size;
     vec2 drop = dropsAt(q, melt, pixel * size, near);
-    float mist = texture(uNoise, vec3(q * .43 + 3., near * .3 + .6)).a;
-    tone = mix(tone, fireTone(.34 + .2 * near), smoothstep(.8, .86, mist) * .7);
+    float mist = texture(uNoise, vec3(q * vec2(.31, .1) + 3., near * .3 + .6)).a;
+    tone = mix(tone, fireTone(.34 + .2 * near), smoothstep(.7, .9, mist) * .5);
     float speck = texture(uNoise, vec3(q * .21, near * .3)).a - .5;
     tone = mix(tone, fireTone(mix(.18, .62, drop.y) + mix(.05, .3, near) + speck * .3), drop.x * mix(.8, 1., near));
   }

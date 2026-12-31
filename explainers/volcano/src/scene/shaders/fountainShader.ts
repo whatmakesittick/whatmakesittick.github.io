@@ -183,7 +183,7 @@ void main() {
   float deep = mix(.5, speckle(heart, finest, uSeed * .23 + .5), mix(.6, 1., finest));
   float crown = texture(uNoise, vec3(turn * 1.1 + uSeed, uTime * .05, .2)).g;
   float tufts = texture(uNoise, vec3(turn * 1.5 + uSeed, h * .35 - uTime * .22, .6)).a;
-  float ends = (.985 - .45 * smoothstep(.34, .72, crown) - .34 * (tufts - .5) - h) * mix(5., 3., uSheer);
+  float ends = (.985 - .3 * smoothstep(.34, .72, crown) - .34 * (tufts - .5) * smoothstep(.45, .8, h) - h) * mix(5., 3., uSheer);
   float low = smoothstep(60., 25., uHeight) * 2.;
   float rooted = smoothstep(-1., 9., vOver + (near - .5) * 14.);
   float solid = min(open * 1.7 + .12 - low, ends) + (near - .5) * mix(3.8, 2., clamp(ends, 0., 1.)) + fold * .25;
