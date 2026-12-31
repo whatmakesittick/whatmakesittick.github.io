@@ -1,4 +1,4 @@
-import { smoothstep } from '@core/math';
+import { clamp, smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
 import type { Steps } from '@core/scene/pacing';
 import { MOMENTS, floorAt, unitOf } from '../../model';
@@ -40,6 +40,7 @@ export interface FlowMap {
   readonly wayZ: Float32Array;
   readonly first: Float32Array;
   readonly turned: Float32Array;
+  readonly streams: Float32Array;
   readonly open: Uint8Array;
 }
 
@@ -51,6 +52,7 @@ const ROUGH = 2.4;
 const PULL = 7;
 const WIDTH = { from: 0.28, to: 1.5, over: 16 } as const;
 const LUMPS = 9;
+const STREAM = { fewest: 5, span: 6 } as const;
 const NEIGHBOURS = [
   [-1, 0],
   [1, 0],
@@ -231,6 +233,14 @@ function follow(
   });
 }
 
+function gathered({ order, parent }: Spread): Float32Array {
+  const flux = new Float32Array(CELLS).fill(1);
+  order.toReversed().forEach((cell) => {
+    if (parent[cell] >= 0) flux[parent[cell]] += flux[cell];
+  });
+  return flux.map((cells) => clamp((Math.log2(cells) - STREAM.fewest) / STREAM.span, 0, 1));
+}
+
 function softened(field: Float32Array): Float32Array {
   return field.map((value, cell) => {
     let sum = value;
@@ -272,6 +282,14 @@ export function* flowMap(groundAt: GroundAt): Steps<FlowMap> {
   vents.forEach((cell) => {
     along[cell] = 0;
   });
+  const isEarly = new Uint8Array(CELLS);
+  early.forEach((cell) => {
+    isEarly[cell] = 1;
+  });
+  const whole: Spread = {
+    order: [...early, ...after.order.filter((cell) => !isEarly[cell])],
+    parent: after.parent.map((cell, at) => (isEarly[at] ? before.parent[at] : cell)),
+  };
   follow(before, along, wayX, wayZ);
   follow(after, along, wayX, wayZ);
   yield;
@@ -282,6 +300,7 @@ export function* flowMap(groundAt: GroundAt): Steps<FlowMap> {
     wayZ: softened(wayZ),
     first,
     turned,
+    streams: gathered(whole),
     open: Uint8Array.from(heights, (height) => (height <= HIGHEST ? 1 : 0)),
   };
 }

@@ -37,7 +37,7 @@ const SHADES: Readonly<Record<Quality, { readonly side: number; readonly steps: 
   full: { side: 384, steps: 28 },
 };
 const SUN_MOVED = 0.006;
-const ANISOTROPY = 4;
+const ANISOTROPY = 2;
 
 function boxUniform({ westM, northM, eastM, southM }: SummitBox): Vector4 {
   return new Vector4(

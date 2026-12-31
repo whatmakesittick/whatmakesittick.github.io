@@ -1,7 +1,7 @@
 import { Color } from 'three';
 import { LIFT_SOURCE, METRES_PER_UNIT, toMetres } from '../../model';
 import { ROOM } from '../../theme';
-import { GRAVITY, METRE } from '../constants';
+import { GRAVITY, METRE, OUTER } from '../constants';
 
 const DIGITS = 6;
 
@@ -75,6 +75,7 @@ uniform vec4 uFires[2];
 uniform float uCut;
 uniform float uPlain;
 uniform float uRoom;
+vec4 noiseBy(vec3 at, float step_) { return textureLod(uNoise, at, clamp(floor(log2(step_ * 64.) + .5), 0., 6.)); }
 `;
 
 export const SKY_GLSL = /* glsl */ `
@@ -88,13 +89,14 @@ vec3 roomAt(vec3 d) {
   return mix(${shown(ROOM.dark)}, ${shown(ROOM.glow)}, wall);
 }
 vec3 openSky(vec3 d) {
-  float up = max(d.y, 0.);
+  float up = max(d.y + max(cameraPosition.y, 0.) * ${f(1 / OUTER)}, 0.);
   vec2 way = d.xz / max(length(d.xz), 1e-4);
   float side = .5 + .5 * dot(way, uSun.xz / max(length(uSun.xz), 1e-4));
   vec3 tone = mix(uLow, uTop, 1. - exp(-up * 3.4));
   float near = side * side;
-  tone = mix(tone, uMiddle, uGlow * exp(-pow((up - .12) * 6., 2.)) * (.15 + .75 * near));
-  return mix(tone, uBand, uGlow * exp(-up * 13.) * (.06 + .94 * near * near));
+  float wisps = texture(uNoise, vec3(way * 1.1, up * 3.1)).g - .5;
+  tone = mix(tone, uMiddle, uGlow * exp(-pow((up - .13) * 6.5, 2.)) * (.2 + .7 * near) * (1. + wisps * .7));
+  return mix(tone, uBand, uGlow * exp(-up * (17. + 16. * wisps)) * (.08 + .9 * near * near));
 }
 vec3 skyAt(vec3 d) {
   vec3 sky = openSky(d);
@@ -110,6 +112,11 @@ uniform sampler2D uRelief;
 uniform vec4 uBox;
 uniform float uLift;
 vec2 onMap(vec2 p) { return (p - uBox.xy) * uBox.zw; }
+vec2 mirrored(vec2 p) {
+  vec2 low = uBox.xy;
+  vec2 high = uBox.xy + 1. / uBox.zw;
+  return clamp(high - abs(high - (low + abs(p - low))), low, high);
+}
 vec2 inBox(vec2 p) { return clamp(p, uBox.xy, uBox.xy + 1. / uBox.zw); }
 float liftAt(vec2 p) {
   vec2 away = (p - ${vec(SOURCE_X, SOURCE_Z)}) / ${f(-SOURCE_Y)};

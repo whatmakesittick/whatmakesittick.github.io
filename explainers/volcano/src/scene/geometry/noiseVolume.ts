@@ -1,4 +1,4 @@
-import { Data3DTexture, LinearFilter, LinearMipmapLinearFilter, RepeatWrapping } from 'three';
+import { Data3DTexture, LinearFilter, LinearMipmapNearestFilter, RepeatWrapping } from 'three';
 import { seededRandom } from '@core/random';
 import type { Steps } from '@core/scene/pacing';
 
@@ -149,7 +149,7 @@ export function* noiseVolume(software: boolean): Steps<Data3DTexture> {
   texture.wrapT = RepeatWrapping;
   texture.wrapR = RepeatWrapping;
   texture.magFilter = LinearFilter;
-  texture.minFilter = LinearMipmapLinearFilter;
+  texture.minFilter = LinearMipmapNearestFilter;
   texture.generateMipmaps = true;
   texture.needsUpdate = true;
   return texture;

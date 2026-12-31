@@ -12,8 +12,9 @@ import type { BufferGeometry, Group } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
 import { namedGroup } from '@core/scene/parts';
+import { smoothstep } from '@core/math';
 import { VENT_IDS } from '../../ids';
-import type { AssemblyState } from '../../ids';
+import type { AssemblyState, PhaseId } from '../../ids';
 import { VENTS, toUnits } from '../../model';
 import { LAYERS } from '../constants';
 import { FLOW_BOX, FLOW_CELLS, flowMap } from '../geometry/flowMap';
@@ -31,20 +32,21 @@ import type { PartContext, Quality, SceneUnit } from './context';
 import type { Terrain } from './terrain';
 
 const GRIDS: Readonly<Record<Quality, GridPlan>> = {
-  software: { fine: 0.3, coarse: 0.9, rings: 10 },
-  small: { fine: 0.22, coarse: 0.8, rings: 12 },
-  full: { fine: 0.14, coarse: 0.42, rings: 16 },
+  software: { fine: 0.36, coarse: 1.2, rings: 9 },
+  small: { fine: 0.25, coarse: 0.9, rings: 11 },
+  full: { fine: 0.22, coarse: 0.8, rings: 12 },
 };
 const BYTE = 255;
 const CHANNELS = 4;
 const HOT_FOUNTAIN_M = 60;
+const DULL_HEAT = 0.55;
 
 function flowTextures(flow: FlowMap): readonly [flow: DataTexture, channels: DataTexture] {
   const { columns, rows } = FLOW_CELLS;
   const flowing = new Uint16Array(columns * rows * CHANNELS);
   const channels = new Uint8Array(columns * rows * CHANNELS);
   for (let cell = 0; cell < columns * rows; cell += 1) {
-    const { arrival, along, wayX, wayZ, first, turned, open } = flow;
+    const { arrival, along, wayX, wayZ, first, turned, streams, open } = flow;
     flowing.set(
       [arrival[cell], along[cell], wayX[cell], wayZ[cell]].map((value) =>
         DataUtils.toHalfFloat(value),
@@ -52,9 +54,7 @@ function flowTextures(flow: FlowMap): readonly [flow: DataTexture, channels: Dat
       cell * CHANNELS,
     );
     channels.set(
-      [first[cell], turned[cell], Math.max(first[cell], turned[cell]), open[cell]].map(
-        (value) => value * BYTE,
-      ),
+      [first[cell], turned[cell], streams[cell], open[cell]].map((value) => value * BYTE),
       cell * CHANNELS,
     );
   }
@@ -72,6 +72,10 @@ function flowTextures(flow: FlowMap): readonly [flow: DataTexture, channels: Dat
 
 export interface Ground extends SceneUnit {
   readonly root: Group;
+}
+
+function seenHeat(phase: PhaseId, heat: number): number {
+  return phase === 'fountain' ? heat : smoothstep(heat, DULL_HEAT, 1);
 }
 
 export function* buildGround(context: PartContext, terrain: Terrain): Steps<Ground> {
@@ -140,9 +144,9 @@ export function* buildGround(context: PartContext, terrain: Terrain): Steps<Grou
   };
   return {
     root,
-    setState({ floor, vents, view }: AssemblyState) {
+    setState({ floor, vents, view, phase }: AssemblyState) {
       const { covered, heat, age, channel } = floor;
-      uFloor.value.set(covered, heat, age, channel);
+      uFloor.value.set(covered, seenHeat(phase, heat), age, channel);
       VENT_IDS.forEach((vent, index) => {
         const { fountainM, domeM, spill, glow } = vents[vent];
         const at = uVents.value[index];

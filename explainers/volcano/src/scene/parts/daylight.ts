@@ -25,7 +25,7 @@ type Row = readonly [elevationDeg: number, hour: Hour];
 
 const NIGHT: Hour = {
   sun: { tone: SUNLIGHT.low, power: 0 },
-  sky: { tone: '#2b3a5c', power: 0.05 },
+  sky: { tone: '#32446e', power: 0.13 },
   earth: { tone: '#140d0a', power: 0.05 },
   top: SKY.nightTop,
   low: SKY.nightLow,
@@ -39,7 +39,7 @@ const NIGHT: Hour = {
 
 const DEEP_DUSK: Hour = {
   ...NIGHT,
-  sky: { tone: '#3b4a78', power: 0.1 },
+  sky: { tone: '#3b4a78', power: 0.18 },
   top: '#10172f',
   low: '#2b2c4a',
   band: '#8a4a3c',
@@ -50,7 +50,7 @@ const DEEP_DUSK: Hour = {
 
 const DUSK: Hour = {
   sun: { tone: SUNLIGHT.low, power: 0 },
-  sky: { tone: '#6a78b0', power: 0.2 },
+  sky: { tone: '#6a78b0', power: 0.24 },
   earth: { tone: '#2a1c1a', power: 0.08 },
   top: SKY.duskTop,
   low: '#6d5f7c',
@@ -64,8 +64,8 @@ const DUSK: Hour = {
 
 const SUNSET: Hour = {
   sun: { tone: '#ff8a4a', power: 0.7 },
-  sky: { tone: '#8fa0c8', power: 0.42 },
-  earth: { tone: '#4a3a33', power: 0.15 },
+  sky: { tone: '#93a2c6', power: 0.62 },
+  earth: { tone: '#4a3a33', power: 0.24 },
   top: '#33508c',
   low: '#b59a9a',
   band: '#ffb27a',
@@ -78,8 +78,8 @@ const SUNSET: Hour = {
 
 const LOW_SUN: Hour = {
   sun: { tone: SUNLIGHT.low, power: 1.9 },
-  sky: { tone: '#a9bcdd', power: 0.62 },
-  earth: { tone: '#5a4f48', power: 0.2 },
+  sky: { tone: '#adbedb', power: 1.25 },
+  earth: { tone: '#5a4f48', power: 0.5 },
   top: '#3a6aa6',
   low: '#c6cbcf',
   band: '#ffd9ad',
@@ -92,8 +92,8 @@ const LOW_SUN: Hour = {
 
 const DAY: Hour = {
   sun: { tone: SUNLIGHT.high, power: 2.7 },
-  sky: { tone: '#bccfe8', power: 0.8 },
-  earth: { tone: '#6b655f', power: 0.25 },
+  sky: { tone: '#bccfe8', power: 1 },
+  earth: { tone: '#6b655f', power: 0.4 },
   top: SKY.dayTop,
   low: SKY.dayLow,
   band: SKY.dayLow,
