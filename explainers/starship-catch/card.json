@@ -1,0 +1,10 @@
+{
+  "preset": "arms",
+  "view": {
+    "forces": false,
+    "path": false
+  },
+  "phase": [45, 51],
+  "zoom": 0.55,
+  "sway": 5
+}

@@ -1,0 +1,7 @@
+{
+  "preset": "overview",
+  "phase": [200, 1040],
+  "cycle": 840,
+  "zoom": 0.95,
+  "sway": 8
+}

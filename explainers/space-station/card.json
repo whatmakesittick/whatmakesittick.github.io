@@ -1,0 +1,5 @@
+{
+  "preset": "flask",
+  "phase": [0, 4.6],
+  "sway": 6
+}

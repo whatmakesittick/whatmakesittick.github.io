@@ -1,0 +1,9 @@
+{
+  "preset": "flip",
+  "view": {
+    "forces": false
+  },
+  "phase": [8.6, 11.7],
+  "zoom": 0.6,
+  "sway": 4
+}

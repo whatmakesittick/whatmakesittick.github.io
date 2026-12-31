@@ -1,0 +1,8 @@
+{
+  "preset": "mirrors",
+  "view": {
+    "inset": false
+  },
+  "phase": [540, 900],
+  "sway": 6
+}

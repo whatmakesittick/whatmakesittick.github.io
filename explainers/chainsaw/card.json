@@ -1,0 +1,7 @@
+{
+  "preset": "saw",
+  "phase": [0, 720],
+  "cycle": 360,
+  "zoom": 0.95,
+  "sway": 8
+}

@@ -1,0 +1,7 @@
+{
+  "preset": "hull",
+  "phase": [60, 66],
+  "zoom": 0.8,
+  "orbit": 150,
+  "sway": 8
+}

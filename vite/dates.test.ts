@@ -45,6 +45,18 @@ describe('readPageDates', () => {
     });
   });
 
+  it('leaves out the commits that only made a new card picture', () => {
+    execFileSync('git', ['init', '--quiet'], { cwd: root });
+    mkdirSync(join(root, 'glider', 'public'), { recursive: true });
+    commit('glider/a.txt', '2026-01-10T09:00:00+02:00');
+    commit('glider/card.json', '2026-02-10T09:00:00+02:00');
+    commit('glider/public/cover.webp', '2026-03-10T09:00:00+02:00');
+    commit('glider/public/card.mp4', '2026-04-10T09:00:00+02:00');
+    expect(readPageDates(join(root, 'glider'), BUILD_DATE).modified).toBe(
+      '2026-01-10T09:00:00+02:00',
+    );
+  });
+
   it('falls back to the build date without git history', () => {
     expect(readPageDates(root, BUILD_DATE)).toEqual({
       published: BUILD_DATE.toISOString(),

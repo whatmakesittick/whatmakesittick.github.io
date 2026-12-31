@@ -4,6 +4,7 @@ import { DEFAULT_LANGUAGE, LANGUAGES } from '../src/core/i18n/languages.ts';
 import type { LanguageCode } from '../src/core/i18n/languages.ts';
 import type { Dictionary } from '../src/core/i18n/resources.ts';
 import { ABOUT_PAGE } from '../src/core/pages.ts';
+import { CARD_CLIP_FILE } from '../src/core/manifest.ts';
 import type { ExplainerManifest, ExplainerMeta } from '../src/core/manifest.ts';
 import { readPageDates } from './dates.ts';
 import type { PageDates } from './dates.ts';
@@ -73,6 +74,7 @@ function requiredFiles(manifest: ExplainerManifest, directory: string): string[]
     join(directory, manifest.entry),
     join(directory, manifest.chapters),
     join(publicDirectory, manifest.cover),
+    join(publicDirectory, CARD_CLIP_FILE),
     join(publicDirectory, manifest.social.image),
     join(directory, SOURCES_FILE),
     ...manifest.locales.map((code) => localeFile(directory, code)),

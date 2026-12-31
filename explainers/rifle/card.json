@@ -1,0 +1,7 @@
+{
+  "preset": "firing",
+  "phase": [0, 100],
+  "cycle": 100,
+  "zoom": 0.5,
+  "sway": 8
+}

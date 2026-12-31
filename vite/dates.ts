@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { CARD_CLIP_FILE } from '../src/core/manifest.ts';
 
 export interface PageDates {
   published: string;
@@ -6,7 +7,14 @@ export interface PageDates {
 }
 
 const GIT = 'git';
-const COMMIT_DATES = ['log', '--format=%cI', '--', '.'];
+const CARD_FILES = ['card.json', 'public/cover.webp', `public/${CARD_CLIP_FILE}`];
+const COMMIT_DATES = [
+  'log',
+  '--format=%cI',
+  '--',
+  '.',
+  ...CARD_FILES.map((file) => `:(exclude)${file}`),
+];
 const SHALLOW_CHECK = ['rev-parse', '--is-shallow-repository'];
 const SHALLOW = 'true';
 

@@ -1,0 +1,10 @@
+{
+  "preset": "power",
+  "view": {
+    "links": false,
+    "track": false
+  },
+  "phase": [30, 36],
+  "zoom": 0.8,
+  "sway": 5
+}

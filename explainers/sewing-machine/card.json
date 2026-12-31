@@ -1,0 +1,8 @@
+{
+  "preset": "overview",
+  "phase": [0, 1440],
+  "cycle": 360,
+  "zoom": 0.86,
+  "rise": 0.01,
+  "sway": 12
+}
