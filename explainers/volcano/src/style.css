@@ -174,5 +174,9 @@
 }
 
 .tilt-graph__legend [data-series='window'] {
-  --series: var(--volcano-window);
+  --series: color-mix(in srgb, var(--volcano-window) 45%, transparent);
+}
+
+.tilt-graph__legend [data-series='window']::before {
+  height: 11px;
 }

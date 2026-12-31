@@ -75,6 +75,10 @@ describe('the chart of the tilt', () => {
     expect(spots[1][1]).toBeLessThan(spots[0][1]);
   });
 
+  it('names the unit of its scale', () => {
+    expect(paintAt(20).texts).toContain('µrad');
+  });
+
   it('marks the real start only once the fountain has started', () => {
     const name = t('chapters.forecast.real');
     expect(paintAt(40).texts).not.toContain(name);
