@@ -1,0 +1,6 @@
+{
+  "preset": "tilt",
+  "phase": [0, 24],
+  "cycle": 24,
+  "sway": 5
+}

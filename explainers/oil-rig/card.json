@@ -1,0 +1,7 @@
+{
+  "preset": "float",
+  "phase": [0, 1200],
+  "zoom": 0.85,
+  "rise": 0.06,
+  "sway": 6
+}

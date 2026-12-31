@@ -1,9 +1,8 @@
 import { queryAll } from '@core/ui/dom';
 import { pageKey } from '@core/ui/keys';
 import type { Shortcut } from '@core/ui/shortcuts';
-import { CARD_ITEM_SELECTOR } from './catalogueMarkup';
+import { CARD_ITEM_SELECTOR, CARD_SELECTOR } from './catalogueMarkup';
 
-const CARD_SELECTOR = '.card';
 const SHOWN_CARDS_SELECTOR = `${CARD_ITEM_SELECTOR}:not([hidden]) ${CARD_SELECTOR}`;
 
 export const CARD_SHORTCUTS: readonly Shortcut[] = [

@@ -10,6 +10,7 @@ import { mountShortcuts } from '@core/ui/shortcuts';
 import { followSystemTextSize } from '@core/ui/textSize';
 import { mountLanguage } from '@core/ui/language';
 import { IN_PLACE, mountThemeToggle } from '@core/ui/themeToggle';
+import { mountCardClips } from './cardClips';
 import { CARD_SHORTCUTS } from './cardKeys';
 import { mountCards, searchInput } from './cards';
 import { mountHeroLoop } from './heroLoop';
@@ -31,6 +32,7 @@ function answerSearchLink(): void {
 
 function mountCatalogue(): void {
   void mountCards(document, entries, metaLoader);
+  mountCardClips(document);
   mountThemeToggle(document, IN_PLACE);
   mountLanguage(document, CATALOGUE_LANGUAGES);
   mountSiteLinks(document);

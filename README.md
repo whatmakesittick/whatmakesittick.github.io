@@ -44,8 +44,9 @@ An explainer is a folder under `explainers/<slug>/`: an `explainer.json` with th
 slug, tags, cover, entry, chapters, locales and social card; a `chapters.html`
 with one `<section class="chapter" data-preset="…">` per chapter; a
 `locales/en.json` with every string; a `src/index.ts` that exports
-`defineExplainer({ … })`; and the cover and social card in `public/`. The build
-turns it into `/<slug>/` and adds a card to the catalogue.
+`defineExplainer({ … })`; a `card.json` with the scene of its catalogue card; and
+the cover, the card's clip and the social card in `public/`. The build turns it
+into `/<slug>/` and adds a card to the catalogue.
 
 Copy an existing explainer such as `explainers/microscope/` to start, and read
 [ARCHITECTURE.md](ARCHITECTURE.md) for the contract, the scene toolkit and the build.

@@ -1,0 +1,9 @@
+{
+  "preset": "walk",
+  "view": {
+    "forces": false
+  },
+  "phase": [1, 5],
+  "zoom": 0.85,
+  "sway": 8
+}

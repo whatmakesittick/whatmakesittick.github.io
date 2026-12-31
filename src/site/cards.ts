@@ -20,7 +20,7 @@ import { chipChoice, showSelection } from './tagChips';
 import { TAG_QUERY_KEY, filterByGroup, readTagQuery, toggleTag, usedGroups } from './tagFilter';
 import type { TagSelection } from './tagFilter';
 
-const CATALOGUE_SELECTOR = '[data-catalogue]';
+export const CATALOGUE_SELECTOR = '[data-catalogue]';
 const SEARCH_SELECTOR = '.catalogue-search';
 const STORE_DELAY = 300;
 const FOUND_KEY = 'catalogue.found';
