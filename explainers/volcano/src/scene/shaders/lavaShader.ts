@@ -9,6 +9,7 @@ uniform sampler2D uChannels;
 uniform vec4 uFlowBox;
 uniform vec4 uFloor;
 uniform vec4 uVents[2];
+uniform float uEmbers;
 
 struct Floor {
   vec3 tone;
@@ -49,13 +50,18 @@ Skin flowing(vec2 p, vec2 way, float speed, float close, float pixel) {
   return Skin(mix(a.rope, b.rope, share), mix(a.grain, b.grain, share), mix(a.bump, b.bump, share));
 }
 
-Floor floorAt(vec2 p, float high, float pixel) {
+float pooled(vec4 relief, float along) {
+  float brim = .08 - .1 * min(along, 8.);
+  return smoothstep(.62, .36, length(relief.yz)) * smoothstep(brim + .12, brim - .06, relief.r);
+}
+
+Floor floorAt(vec2 p, vec4 relief, float pixel) {
   Floor here = Floor(vec3(0.), 0., 0., 0., vec2(0.));
   vec2 at = (p - uFlowBox.xy) * uFlowBox.zw;
   if (min(at.x, at.y) < 0. || max(at.x, at.y) > 1.) return here;
   vec4 flow = texture(uFlow, at);
-  vec4 channels = texture(uChannels, at);
-  float basin = channels.a * smoothstep(-.72, -1., high);
+  vec4 channels = texture(uChannels, at) * pooled(relief, flow.g);
+  float basin = channels.a * smoothstep(-.72, -1., relief.r);
   vec4 lobes = noiseBy(vec3(p * .083, .1), pixel * .083);
   vec4 grit = noiseBy(vec3(p * .47, .6 + slant(p)), pixel * .47);
   float ragged = lobes.g - .5;
@@ -74,7 +80,7 @@ Floor floorAt(vec2 p, float high, float pixel) {
   float live = max(max(fresh, smoothstep(.06, .2, spill)), smoothstep(.06, .25, skirt));
   if (live < 1. && basin > 0.) {
     float old = smoothstep(.25, .75, noiseBy(vec3(p * .047, .9), pixel * .047).g) * .7 + .3 * smoothstep(0., .35, noiseBy(vec3(p * .41 + lobes.ga * .3, .9 + slant(p)), pixel * .41).b);
-    here.tone = ${rgb(ROCK.crustOld)} * (.45 + .4 * old + .5 * (grit.g - .5) + .3 * ragged);
+    here.tone = ${rgb(ROCK.crustOld)} * (.27 + .26 * old + .4 * (grit.g - .5) + .2 * ragged);
   }
   here.cover = max(basin * .82, live);
   here.bump = (grit.ga - .5) * .5;
@@ -108,6 +114,15 @@ Floor floorAt(vec2 p, float high, float pixel) {
   here.bump = mix(here.bump, skin.bump, live);
   here.glow = clamp(glow, 0., 1.) * live * smoothstep(0., .06, max(max(hot, spill), skirt));
   here.heat = heat;
+  if (uEmbers > 0.) {
+    vec2 bent = p + (lobes.ga - .5) * 1.4 + (grit.ga - .5) * .16;
+    float plate = noiseBy(vec3(bent * .38, .47), pixel * .38).b;
+    float small = noiseBy(vec3(bent * 1.3, .13), pixel * 1.3).b;
+    float open_ = smoothstep(.42, .8, lobes.a + .35 * far + (grit.a - .5) * .4) * live;
+    float crack = max(smoothstep(.13, .02, plate), .6 * smoothstep(.1, .02, small) * smoothstep(.2, .06, pixel)) * open_;
+    here.heat = mix(here.heat, .24 + .42 * uEmbers * crack, crack * (1. - here.glow));
+    here.glow = max(here.glow, crack * min(1., uEmbers * 2.2) * mix(.3, 1., uNight));
+  }
   return here;
 }
 `;
