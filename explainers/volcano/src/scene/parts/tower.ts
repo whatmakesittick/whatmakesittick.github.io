@@ -4,7 +4,7 @@ import type { AssemblyState } from '../../ids';
 import { TOWER } from '../../model';
 import { FADE_S } from '../constants';
 import { towerGeometry } from '../geometry/tower';
-import { TOWER_FRAGMENT, TOWER_VERTEX } from '../shaders/markShader';
+import { TOWER_FRAGMENT, TOWER_VERTEX } from '../shaders/towerShader';
 import { named, shaded, unpicked } from './context';
 import type { PartContext, SceneUnit } from './context';
 import { Easing } from './easing';
