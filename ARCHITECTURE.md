@@ -93,7 +93,7 @@ The slug must match the folder and must not clash with a root folder
 `public/` (`hero`, `icons`, `social`). `tags` lists at least one tag, none twice, each
 from `TAGS` in `src/core/manifest.ts`: mechanics, engines, vehicles, aircraft, flight, physics,
 weather, home, tools, weapons, optics, energy, earth, biology, chemistry, space, computing and sound. The catalogue filters by `TAG_GROUPS` in the
-same file, and at least one tag must belong to a group (see "Catalogue"). Every group has a label under
+same file, and at least one tag must belong to a group. Every group has a label under
 `catalogue.tags.<id>` in all eight core locales, which a test enforces, so a new
 group goes into `TAG_GROUPS` and every core locale together. `topic` is one short English noun phrase for
 the thing, as people say it ("car engine", "MQ-9 Reaper drone"); the MCP tool description lists it, and
@@ -840,56 +840,33 @@ so they run it.
 
 ## Catalogue
 
-The catalogue is prerendered into `[data-catalogue]`: a toolbar with the tag chips, centred,
-and one flat grid of cards, newest first by `compareNewestFirst` from
+The catalogue is prerendered into `[data-catalogue]`: a row of tag chips and one
+flat grid of cards, newest first by `compareNewestFirst` from
 `src/core/manifest.ts`, the same order the build uses for the `ItemList`.
 `renderCatalogueGrid` in `src/site/catalogueMarkup.ts` writes it as a string
 without touching the DOM, so the build and the runtime share one renderer:
 `vite/page.ts` fills the grid of every catalogue page in its language, and at
-runtime `src/site` hydrates it, binding the toolbar to the cards already there. The
+runtime `src/site` hydrates it, binding the chips to the cards already there. The
 grid carries its language in `data-language`; the runtime renders it again only
 when that is not the page's language, as after an old `?lang=` link.
 
-Each card is an `a.card` with the cover, the title and the summary cut to two lines, and its
-tags as plain text buttons below. The tags sit beside the link in the card's `li`, never
-inside it, so each one is a button of its own. A phone hides the summary and the tags, so the
-title must say what the explainer is about. The eyebrow is not shown; the card carries it in
-`data-eyebrow` for the search. Every cover is 932 × 699 and says so in its `width` and `height`; the
-first four load at once with `fetchpriority="high"`, the rest lazily.
-
-The page uses the full width up to 120rem: two columns on a phone, four on a laptop, five at
-1920 px.
-
-The filter does not offer the tags of the manifests one by one. `TAG_GROUPS` in
-`src/core/manifest.ts` joins the close ones (aircraft with flight, weather with earth, tools
-with home) and leaves out physics, which most explainers carry, and optics, so every
-explainer needs a tag of some group; a test checks it. The filter row offers "All" and every
-group at least one explainer belongs to, in the order of `TAG_GROUPS`. It selects one at a
-time: a chip, in the row or on a card, selects its group, and pressing the selected chip again
-clears the filter, as does "All". Every chip keeps `aria-pressed` in sync, and other cards are
-hidden rather than rebuilt, so focus stays on the chip. Each chip of the row shows how many
-cards it holds in `data-count`, which the style sheet prints, so the label stays plain text;
-the numbers follow the search, and a chip that would show nothing is dimmed. The chips wrap
-on a wide window and scroll sideways in one row on a phone, with the pressed one in view. The
-pure part lives in `src/site/tagFilter.ts`.
-
-The search (`src/site/search.ts`) runs as the reader types, over the text already on the page
-in its language, the eyebrow and the English `topic` of the manifest, which each card carries
-in `data-eyebrow` and `data-topic`. It ignores case and accents and needs every word. Cards
-that match in the title, the eyebrow or the topic come before those that match only in the summary. It works together with the
-filter, a line under the chips says how many cards are left (`catalogue.found`), and an empty
-result offers to show everything. A slash focuses the box; Escape or the cross in the box clears it.
-The box is a form in the masthead row of `index.html`, between the eyebrow and the header
-controls: from 800 px it sits beside the controls and widens while it has the focus or holds
-text, below that it has a line of its own. While a search
-is typed the page carries `data-searching`, and a phone hides the hero then, so the results
-show under the box.
-
-Both are kept in the URL as `?tag=<id>` and `?q=<words>` with `replaceState`, so a view can be
-shared; they are read on load on the English and every language page. An old link to a joined
-tag, such as `?tag=aircraft`, opens its group, and a tag the catalogue does not offer is
-dropped. The language dropdown keeps the query, since `languageUrl` drops only `lang`, and so
-does the language redirect.
+- Card: an `a.card` with the cover, the title and a two-line summary. Its tags are buttons
+  beside the link in the `li`, never inside it. A phone shows only the cover and the title.
+- Covers are 932 × 699 and say so in `width` and `height`. The first four load with
+  `fetchpriority="high"`, the rest lazily.
+- Filter: by `TAG_GROUPS`, not by single tags. Physics and optics are in no group.
+- One group at a time. The selected chip pressed again, or "All", clears it. Cards are hidden,
+  not rebuilt, and every chip keeps `aria-pressed`.
+- A filter chip prints its number of cards from `data-count`. The numbers follow the search,
+  and a chip with none is disabled.
+- Search: `src/site/search.ts`, over the card's text, `data-eyebrow` and `data-topic`. Every
+  word must match, case and accents are ignored, and matches in the title, eyebrow or topic
+  come first.
+- The search form is static markup in the masthead row of `index.html`. While a query is set
+  the root carries `data-searching`, and a phone hides the hero.
+- URL: `?tag=<group>` and `?q=<words>`, written with `replaceState` and read on load on every
+  language page. A tag of a group opens that group, an unknown one is dropped. The language
+  dropdown and the language redirect keep the query.
 
 Every page links back to the catalogue: the explainer masthead shows the site name
 as a link above the eyebrow, and the shared footer has an "All explainers" link
