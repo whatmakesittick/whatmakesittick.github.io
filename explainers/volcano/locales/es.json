@@ -3,7 +3,7 @@
     "title": "Por qué entra en erupción un volcán",
     "eyebrow": "Kīlauea, Hawái",
     "tagline": "El 15 de febrero de 2026, el Kīlauea lanzó lava a 395 metros, más alto que la torre Eiffel. Abre el volcán, sube con el magma y mira cómo el gas lo convierte en una fuente.",
-    "description": "Abre el Kīlauea en 3D y sigue una fuente de lava más alta que la torre Eiffel, desde el magma de las profundidades hasta el minuto en que se apaga.",
+    "description": "Abre el Kīlauea en 3D y sigue una fuente de lava más alta que la torre Eiffel, desde el magma de las profundidades hasta el minuto en que se detiene.",
     "summary": "La lava sube hasta 395 metros durante horas y luego todo acaba en cuestión de minutos. Sigue una fuente del Kīlauea desde el magma hasta la nube.",
     "socialAlt": "Dos fuentes de lava incandescente al anochecer en la cima del Kīlauea, con el terreno abierto para mostrar el magma en lo profundo de la roca, y al lado el título «Por qué entra en erupción un volcán»"
   },
@@ -13,7 +13,8 @@
   },
   "gauge": {
     "tilt": "Inclinación del terreno",
-    "chart": "Curva de la inclinación del terreno. Sube durante los días de calma, baja mientras hay fuentes de lava y vuelve a subir cuando se apagan. El punto marca el momento que estás viendo."
+    "chart": "Curva de la inclinación del terreno. Sube durante los días de calma, baja mientras hay fuentes de lava y vuelve a subir cuando estas se detienen. El punto marca el momento que estás viendo.",
+    "short": "Inclinación"
   },
   "timeline": {
     "label": "Tiempo de la erupción",
@@ -33,14 +34,19 @@
       "refill": "Ir a los días de calma",
       "overflow": "Ir al primer desbordamiento pequeño",
       "fountain": "Ir al momento en que empiezan las fuentes de lava",
-      "stop": "Ir a los minutos en que se apagan las fuentes"
+      "stop": "Ir a los minutos en que se detienen las fuentes"
     },
     "detail": {
       "refill": "llega magma nuevo desde abajo y el terreno sube poco a poco",
       "overflow": "la lava asoma por las bocas, se desborda y vuelve a bajar",
       "fountain": "dos fuentes de lava brotan del cráter y el terreno va bajando",
-      "stop": "las fuentes se apagan y el terreno empieza a subir otra vez"
-    }
+      "stop": "las fuentes se detienen y el terreno empieza a subir otra vez"
+    },
+    "record": {
+      "episode43": "10 de marzo de 2026",
+      "iki1959": "Kīlauea Iki, 1959"
+    },
+    "otherWind": "Con el viento del 10 de marzo"
   },
   "controls": {
     "label": "Controles del modelo",
@@ -52,7 +58,7 @@
     "watchOptions": {
       "froth": "La espuma del conducto",
       "overflow": "Un pequeño desbordamiento",
-      "stop": "Ver cómo se apagan las fuentes"
+      "stop": "Ver cómo se detienen las fuentes"
     },
     "launchOptions": {
       "episode42": "15 de febrero de 2026, 395 m",
@@ -101,7 +107,9 @@
   "readouts": {
     "clock": "Hora en Hawái",
     "height": "Altura de la fuente",
-    "output": "Lava por segundo"
+    "output": "Lava por segundo",
+    "shown": "En pantalla",
+    "column": "Altura de la columna"
   },
   "units": {
     "dateTime": "{{date}}, {{time}}",
@@ -171,7 +179,8 @@
         "helens": "alrededor de 1 km³",
         "pinatubo": "más de 5 km³"
       }
-    }
+    },
+    "kilometres": "{{value}} km"
   },
   "chapters": {
     "reservoir": {
@@ -217,7 +226,7 @@
       "tilt": "Inclinación recuperada",
       "window": "Nuestra previsión",
       "real": "Comienzo real",
-      "chart": "Gráfico de la inclinación del terreno desde finales de enero hasta mediados de febrero, con una línea discontinua que prolonga la subida de los últimos días hasta el nivel que tenía al comenzar el episodio anterior",
+      "chart": "Gráfico de la inclinación del terreno desde finales de enero hasta el 20 de febrero, con una línea discontinua que prolonga la subida de los últimos días hasta el nivel que tenía al comenzar el episodio anterior",
       "legendMeasured": "medido",
       "legendLine": "nuestra línea",
       "legendWindow": "nuestra previsión",
@@ -232,8 +241,8 @@
     }
   },
   "parts": {
-    "upperReservoir": "reservorio superior de magma",
-    "mainReservoir": "reservorio principal de magma",
+    "upperReservoir": "reservorio superior",
+    "mainReservoir": "reservorio principal",
     "conduit": "conducto",
     "mantle": "magma nuevo que llega del manto",
     "southVent": "boca sur",
@@ -263,13 +272,13 @@
       "p2": "Las dos manchas que brillan en lo profundo de la roca son los <strong>reservorios de magma</strong>. Quizá los conozcas como cámaras magmáticas y te imagines dos cuevas llenas de líquido. En realidad son roca caliente que ha absorbido magma como una esponja absorbe agua, y solo un pequeño núcleo, en el centro, es completamente líquido. El reservorio superior está más o menos entre 1 y 2 km por debajo del cráter, y el principal, entre 3 y 5 km. Del superior sale un tubo estrecho, el <strong>conducto</strong>, que llega hasta las fuentes. Pero el magma no se forma aquí, sino mucho más abajo, a muchas decenas de kilómetros de profundidad, en el manto de la Tierra, la gruesa capa de roca caliente que hay debajo de la corteza. Eso queda muy por debajo de lo que abarca esta imagen.",
       "p3": "En los dos años que siguieron a diciembre de 2024, el Kīlauea lanzó fuentes de lava como estas en más de 50 episodios. La mayoría duraron menos de medio día, y después el volcán solía quedarse tranquilo durante días o semanas. Pero la calma era solo en la superficie. Aquí abajo sigue llegando magma nuevo, primero al reservorio principal y luego al superior, que se va hinchando y levanta el terreno que tiene encima, como si el volcán tomara aire. Recorre con el control deslizante los 22 días de calma que hubo antes de este episodio y fíjate en el terreno.",
       "p4": "¿Lo habrías notado si hubieras estado allí? El borde del cráter subió solo entre unos 3 y 5 cm, el ancho de dos o tres dedos, y si aquí lo ves es porque hemos dibujado el movimiento 1000 veces más grande. Para detectar algo tan pequeño en un volcán entero, los científicos usan un <strong>inclinómetro</strong>, un instrumento que nota hasta la más mínima inclinación del terreno. Mide en <strong>microrradianes</strong>, o µrad para abreviar. Si levantas 1 mm uno de los extremos de una viga de 1 km de largo, la viga se inclina un microrradián. Mientras se llenaba el reservorio superior, el terreno que hay al lado se fue inclinando poco a poco hacia fuera, unos 31 microrradianes.",
-      "p5": "La curva que hay junto al modelo sigue esa <strong>inclinación</strong> todo el tiempo. Sube durante semanas y, en cuanto brotan las fuentes, baja en cuestión de horas. Así que el terreno delata cuándo se está acumulando magma ahí abajo. Pero ¿qué es lo que lanza la lava a cientos de metros de altura? Para averiguarlo, tienes que mirar dentro del conducto."
+      "p5": "La pequeña curva de la imagen sigue esa <strong>inclinación</strong> todo el tiempo. Sube durante semanas y, en cuanto brotan las fuentes, baja en cuestión de horas. Así que el terreno delata cuándo se está acumulando magma ahí abajo. Pero ¿qué es lo que lanza la lava a cientos de metros de altura? Para averiguarlo, tienes que mirar dentro del conducto."
     },
     "gas": {
       "title": "Cómo el gas lanza la lava al aire",
       "p1": "La mayor parte del trabajo la hace el gas, y es el propio magma el que lo trae consigo. Alrededor del 0,4 % de su peso es agua. Quizá te extrañe que haya agua en una roca fundida a más de 1000 °C, pero en las profundidades la presión es tan alta que no puede convertirse en vapor. Se queda disuelta en el magma, como el gas en una botella de refresco cerrada. Ese gas tampoco lo ves hasta que alguien abre la botella. Entonces baja la presión y, de repente, hay burbujas por todas partes.",
       "p2": "Al magma le pasa lo mismo cuando sube. Estás mirando dentro del conducto, el tubo que va del reservorio superior a la <strong>boca</strong>, la abertura que hay en el suelo. La imagen redonda de al lado te enseña qué aspecto tiene el magma a la profundidad en la que estás. Lleva primero el control hasta el principio, al reservorio, y luego sube despacio con el magma. Cuanto más arriba está, menos magma tiene encima, así que la presión no deja de bajar.",
-      "p3": "¿Has visto lo mucho que tardan en salir las burbujas? Durante más de un kilómetro no se aprecia ningún cambio. Hay otro gas, el dióxido de carbono, que en su mayor parte se ha escapado del magma mucho más abajo, pero el agua sigue disuelta hasta los últimos cientos de metros. En nuestro modelo, sus primeras burbujas aparecen unos 350 m por debajo de la boca, y a partir de ahí todo se acelera. Con las burbujas, el magma se vuelve más ligero y sube más rápido, así que la presión también baja más deprisa y las burbujas crecen todavía más. Solo unos 50 m más arriba, el magma ya es una espuma, y tres cuartas partes de ella son gas.",
+      "p3": "¿Has visto lo mucho que tardan en salir las burbujas? Durante más de un kilómetro, el magma se ve exactamente igual. Hay otro gas, el dióxido de carbono, que en su mayor parte se ha escapado del magma mucho más abajo, pero el agua sigue disuelta hasta los últimos cientos de metros. En nuestro modelo, sus primeras burbujas aparecen unos 350 m por debajo de la boca, y a partir de ahí todo se acelera. Con las burbujas, el magma se vuelve más ligero y sube más rápido, así que la presión también baja más deprisa y las burbujas crecen todavía más. Solo unos 50 m más arriba, el magma ya es una espuma, y tres cuartas partes de ella son gas.",
       "p4": "Eso es más de lo que la espuma puede aguantar. Las finas paredes que separan las burbujas se rompen, y la espuma se desgarra en gotas incandescentes que vuelan arrastradas por el gas caliente. Es lo que se llama <strong>fragmentación</strong>. Quizá pienses que ocurre ya en el aire, pero sucede dentro del conducto, en nuestro modelo casi 300 m por debajo de la boca. Por eso, lo que sale disparado del suelo ya son gotas, un poco como las de un espray.",
       "p5": "Sin embargo, la primera lava que sale no vuela. Lleva en el conducto desde el episodio anterior y ha perdido la mayor parte de su gas, así que tapa el magma fresco como un corcho tapa una botella. Antes de que el magma la expulse del todo, esa lava vieja asoma por la boca, se desborda y vuelve a bajar. En las 24 horas previas a este episodio, eso ocurrió cerca de una docena de veces. Pulsa «Un pequeño desbordamiento» para ver uno y «La espuma del conducto» para volver aquí. Por qué la lava sube y baja de esta manera, y qué es exactamente lo que al final desencadena las fuentes, todavía se está estudiando."
     },
@@ -284,26 +293,26 @@
       "title": "Qué cae del cielo en el Kīlauea",
       "p1": "La mayor parte de la lava no llega lejos. Más del 95 % cae cerca de las bocas, y buena parte llega tan caliente que sigue fluyendo por el suelo del cráter. Lo que se amontona junto a las bocas ha ido formando un cono. Pero hay una pequeña cantidad tan ligera que el gas caliente se la lleva hacia arriba, hasta la nube que los vulcanólogos llaman <strong>penacho</strong>. A las 15:00, el penacho llega a 10 600 m de altura, más de 25 veces la de las fuentes, y todo lo sólido que lleva dentro tiene que volver a caer.",
       "p2": "A todos los trozos que un volcán lanza al aire, desde los más grandes hasta la ceniza más fina, se les llama <strong>tefra</strong>. Lo lejos que llega cada uno depende del tiempo que pasa en el aire. Los pesados caen enseguida, así que el viento apenas tiene tiempo de moverlos, pero los ligeros bajan despacio y pueden acabar muy lejos. Ese día soplan los <strong>alisios</strong>, los vientos constantes del nordeste que son los habituales aquí. Arrastra el control desde los trozos pesados hasta los hilos de vidrio y mira dónde cae cada cosa.",
-      "p3": "Acabas de recorrer cinco tipos de tefra. Las <strong>salpicaduras</strong> caen junto a la boca cuando todavía están blandas, y por eso los trozos se quedan pegados unos a otros. La <strong>escoria</strong> está llena de burbujas, y la <strong>piedra pómez</strong> tiene tantas que flota en el agua. La roca más ligera de todas es la <strong>reticulita</strong>, que puede tener hasta un 98 % de burbujas. Esperarías que fuera la que mejor flota, pero se hunde, porque sus burbujas están abiertas y se llenan de agua.",
-      "p4": "Al final del control están los <strong>cabellos de Pele</strong>, que llevan el nombre de la deidad que tiene su hogar en este cráter. Cuando un goterón de lava se desgarra en pleno vuelo, entre los pedazos se estiran unos hilos finos que, al enfriarse, se convierten en vidrio. Tienen menos de 1 mm de grosor, muchas veces miden más de 1 m de largo, y el viento puede llevarlos a 15 km o más. Algunos de los hilos de este episodio cayeron en Pāhala, a unos 30 km. Brillan como cabellos dorados, pero es mejor no tocarlos, porque se te pueden clavar en la piel o meter en los ojos esquirlas diminutas de vidrio.",
+      "p3": "Con el control recorres cinco tipos de tefra. Las <strong>salpicaduras</strong> caen junto a la boca cuando todavía están blandas, y por eso los trozos se quedan pegados unos a otros. La <strong>escoria</strong> está llena de burbujas, y la <strong>piedra pómez</strong> tiene tantas que flota en el agua. La roca más ligera de todas es la <strong>reticulita</strong>, que puede tener hasta un 98 % de burbujas. Esperarías que fuera la que mejor flota, pero se hunde, porque sus burbujas están abiertas y se llenan de agua.",
+      "p4": "Al final del control están los <strong>cabellos de Pele</strong>, que llevan el nombre de la deidad que tiene su hogar en este cráter. Cuando la lava, todavía fundida, se desgarra en el aire, se estira en hilos finos que, al enfriarse, se convierten en vidrio. A menudo no llegan a 1 mm de grosor, pero pueden medir más de 1 m de largo, y el viento los puede llevar a 15 km o más. Algunos de los hilos de este episodio cayeron en Pāhala, a unos 30 km. Brillan como cabellos dorados, pero es mejor no tocarlos, porque se te pueden clavar en la piel o meter en los ojos esquirlas diminutas de vidrio.",
       "p5": "El 10 de marzo de 2026 el viento era otro. Soplaba flojo, del suroeste, y llevó la tefra hacia el lado contrario, donde suelen estar los visitantes y donde vive la gente. En Uēkahuna, el punto más alto del volcán, se acumularon entre 10 y 18 cm, y hubo que cortar un tramo de carretera. Prueba los dos vientos y compara dónde cae el mismo trozo.",
       "p6": "No todo lo que hay en el penacho son trozos sólidos. También lleva un gas, el dióxido de azufre, y mientras duran las fuentes el volcán emite al menos diez veces la cantidad de un día tranquilo. En el aire se convierte en una neblina llamada <strong>vog</strong>, abreviatura inglesa de «smog volcánico», que puede hacer más difícil respirar en los lugares hacia los que sopla el viento. A la gente que vive aquí le ayuda mucho saber cuándo llega el próximo episodio."
     },
     "forecast": {
       "title": "Cómo prever cuándo vuelve la lava",
-      "p1": "Es 15 de febrero, ya entrada la noche, y las fuentes llevan más de ocho horas brotando. Desde que empezaron, el terreno que hay encima del reservorio superior ha ido bajando, porque el magma que lo sostenía sale ahora disparado por las bocas, convertido en lava. Cuando se apaguen las fuentes, la inclinación habrá bajado unos 34 microrradianes, un poco más de lo que había subido en los 22 días anteriores. Así que lo que tardó tres semanas en acumularse desaparece en menos de diez horas.",
-      "p2": "El final llega de golpe. A las 23:33, la fuente sur todavía alcanza 180 m, y cuatro minutos después ya no está. Al cabo de otro minuto se apaga también la norte, y en las bocas solo quedan unas pequeñas llamas de gas. En esos mismos minutos, el terreno, que llevaba casi diez horas bajando, empieza a subir otra vez. Nadie sabe con seguridad qué pone fin a un episodio. Si te has perdido el momento, pulsa «Ver cómo se apagan las fuentes».",
+      "p1": "Es 15 de febrero, ya entrada la noche, y las fuentes llevan más de ocho horas brotando. Desde que empezaron, el terreno que hay encima del reservorio superior ha ido bajando, porque el magma que lo sostenía sale ahora disparado por las bocas, convertido en lava. Cuando las fuentes se detengan, la inclinación habrá bajado unos 34 microrradianes, un poco más de lo que había subido en los 22 días anteriores. Así que lo que tardó tres semanas en acumularse desaparece en menos de diez horas.",
+      "p2": "El final llega de golpe. A las 23:33, la fuente sur todavía alcanza 180 m, y cuatro minutos después ya no está. Al cabo de otro minuto se detiene también la norte, y en las bocas solo quedan unas pequeñas llamas de gas. En esos mismos minutos, el terreno, que llevaba casi diez horas bajando, empieza a subir otra vez. Nadie sabe con seguridad qué pone fin a un episodio. Si te has perdido el momento, pulsa «Ver cómo se detienen las fuentes».",
       "p3": "¿Y cuándo llega el siguiente? Los científicos del Observatorio de Volcanes de Hawái se fijan en la inclinación, porque el siguiente episodio empieza a menudo cuando el terreno ha vuelto más o menos al nivel que tenía al comenzar el anterior. Trazan una línea por las últimas mediciones, la prolongan hasta que llega a ese nivel y leen en qué días debería ocurrir. Aquí puedes hacer lo mismo. El control te lleva otra vez a los 22 días de calma que hubo antes de este episodio, y el gráfico traza la línea de cada día.",
-      "p4": "¿Has visto cómo se mueve la previsión? El día 5 sitúa el episodio entre el 5 y el 7 de febrero, pero las fuentes de verdad llegaron más de una semana después. El terreno sube más rápido los primeros días y luego va frenando, así que una línea trazada tan pronto sale demasiado empinada. Día tras día, la previsión se va desplazando a fechas posteriores, y desde el día 17 ya incluye la fecha real, el 15 de febrero. El observatorio también acertó: el 12 de febrero esperaba el episodio entre el 13 y el 17.",
+      "p4": "¿Has visto cómo se mueve la previsión? El día 5 sitúa el episodio entre el 5 y el 7 de febrero, pero las fuentes de verdad llegaron más de una semana después. El terreno sube más rápido los primeros días y luego va frenando, así que una línea trazada tan pronto sale demasiado empinada. Poco a poco, la previsión se va desplazando a fechas posteriores, y desde el día 17 ya incluye la fecha real, el 15 de febrero. El observatorio también acertó: el 12 de febrero esperaba el episodio entre el 13 y el 17.",
       "p5": "Aun así, ese nivel es solo una orientación y no pone nada en marcha por sí mismo. Algunos episodios empezaron un poco por debajo y otros un poco por encima, y en septiembre y octubre de 2026 el terreno se movió de forma tan irregular que, durante semanas, la inclinación no permitió hacer ninguna previsión. Después de este episodio pasaron otra vez unos 22 días, y entonces llegó el que alcanzó los 538 m. Parece muchísimo, pero es muy poca cosa comparado con lo que hacen otros volcanes."
     },
     "others": {
       "title": "Por qué algunos volcanes explotan",
-      "p1": "Esto no ha pasado nunca aquí. Solo hemos puesto dos erupciones una junto a otra para que puedas comparar su tamaño. La columna gris es la nube de ceniza del monte Santa Helena, un volcán del noroeste de Estados Unidos, con la altura que tuvo el 18 de mayo de 1980: más de 24 km. Tardó menos de 15 minutos en llegar tan arriba. Ahora mira al pie de la columna. Esos dos puntitos brillantes son las fuentes del Kīlauea, las mismas que superaban a la torre Eiffel. ¿Por qué un volcán lanza una fuente de lava y otro explota?",
+      "p1": "Esto no ha pasado nunca aquí. Solo hemos puesto dos erupciones una junto a otra para que puedas comparar su tamaño. La columna gris es la nube de ceniza del monte Santa Helena, un volcán del noroeste de Estados Unidos, con la altura que tuvo el 18 de mayo de 1980: más de 24 km. Tardó menos de 15 minutos en llegar tan arriba. Ahora mira al pie de la columna. Ese pequeño resplandor son las dos fuentes del Kīlauea, las mismas que superaban a la torre Eiffel. ¿Por qué un volcán lanza una fuente de lava y otro explota?",
       "p2": "A los dos los impulsa lo mismo: agua que se convierte en burbujas mientras el magma sube. Pero el magma del Santa Helena llevaba unas diez veces más agua, alrededor del 4 % de su peso. Además era mucho más pegajoso, porque contenía más <strong>sílice</strong>, la sustancia de la que está hecho en su mayor parte el vidrio: alrededor del 64 %, mientras que en el Kīlauea ronda el 52 %. En un magma fluido, las burbujas pueden crecer y soltar su gas, así que la espuma solo se rompe en gotas blandas. En uno pegajoso quedan atrapadas, y por eso la presión sigue siendo alta dentro de ellas hasta que revientan y hacen pedazos el magma, que se convierte en ceniza fina.",
       "p3": "Entonces, ¿el magma pegajoso explota siempre? No, y en junio de 1991 el Pinatubo, en Filipinas, mostró por qué. Al principio, su magma salió despacio y se fue amontonando en un domo de lava inofensivo, porque había perdido el gas por el camino, como un refresco que se ha quedado sin burbujas. Después subió el mismo magma, pero con el gas todavía dentro. El 15 de junio el volcán explotó, la ceniza llegó a 35 km de altura y salieron más de 5 kilómetros cúbicos de material, más de 400 veces lo que expulsó el Kīlauea el 15 de febrero. Pulsa «Pinatubo, 1991» para ver esa columna.",
       "p4": "Pero no creas que el Kīlauea es inofensivo. En 1790 también explotó, y unas nubes muy calientes de gas y ceniza mataron a varios cientos de personas. En 1924 tuvo explosiones durante 17 días, que lanzaron bloques de muchas toneladas a distancias de hasta un kilómetro. Durante mucho tiempo se pensó que había entrado agua subterránea y se había convertido en vapor, pero hoy los científicos no lo tienen tan claro, y la pregunta sigue abierta.",
-      "p5": "Pulsa ahora «Kīlauea, 2026» y después «Reproducir», y deja que pase la noche hasta las tres de la madrugada. Para entonces, la lava del suelo del cráter tiene una costra oscura, en las bocas arden pequeñas llamas de gas y parece que todo ha terminado. Pero fíjate en la curva que hay junto al modelo, porque está subiendo otra vez. Muy por debajo del cráter está llegando magma nuevo y, encima, el terreno ya va subiendo hacia el próximo episodio."
+      "p5": "Pulsa ahora «Kīlauea, 2026» y arrastra la línea de tiempo que hay debajo del modelo hasta el final, hasta las tres de la madrugada. A esa hora, la lava del suelo del cráter tiene una costra oscura, en las bocas arden pequeñas llamas de gas y parece que todo ha terminado. Pero el terreno ya ha empezado a subir otra vez. Muy por debajo del cráter está llegando magma nuevo y, con él, se acerca el próximo episodio."
     }
   }
 }

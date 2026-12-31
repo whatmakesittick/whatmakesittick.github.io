@@ -13,7 +13,8 @@
   },
   "gauge": {
     "tilt": "Inclinaison du sol",
-    "chart": "Courbe de l’inclinaison du sol. Elle monte pendant les jours calmes, baisse tant que les fontaines jaillissent et remonte quand elles s’arrêtent. Le point marque l’instant affiché."
+    "chart": "Courbe de l’inclinaison du sol. Elle monte pendant les jours calmes, baisse tant que les fontaines jaillissent et remonte quand elles s’arrêtent. Le point marque l’instant affiché.",
+    "short": "Inclinaison"
   },
   "timeline": {
     "label": "Déroulement de l’éruption",
@@ -39,8 +40,13 @@
       "refill": "du nouveau magma arrive d’en bas, et le sol se soulève lentement",
       "overflow": "la lave monte dans les évents, déborde et redescend",
       "fountain": "deux fontaines de lave jaillissent du cratère, et le sol s’abaisse",
-      "stop": "les fontaines s’éteignent, et le sol recommence à se soulever"
-    }
+      "stop": "les fontaines s’arrêtent, et le sol recommence à se soulever"
+    },
+    "record": {
+      "episode43": "10 mars 2026",
+      "iki1959": "Kīlauea Iki, 1959"
+    },
+    "otherWind": "Avec le vent du 10 mars"
   },
   "controls": {
     "label": "Commandes du modèle",
@@ -101,7 +107,9 @@
   "readouts": {
     "clock": "Heure à Hawaï",
     "height": "Hauteur de la fontaine",
-    "output": "Lave par seconde"
+    "output": "Lave par seconde",
+    "shown": "À l’image",
+    "column": "Hauteur de la colonne"
   },
   "units": {
     "dateTime": "{{date}}, {{time}}",
@@ -171,7 +179,8 @@
         "helens": "environ 1 km³",
         "pinatubo": "plus de 5 km³"
       }
-    }
+    },
+    "kilometres": "{{value}} km"
   },
   "chapters": {
     "reservoir": {
@@ -217,7 +226,7 @@
       "tilt": "Inclinaison regagnée",
       "window": "Notre prévision",
       "real": "Le vrai début",
-      "chart": "Graphique de l’inclinaison du sol, de la fin janvier à la mi-février, avec une ligne en pointillés qui prolonge la hausse récente jusqu’au niveau de la fois précédente",
+      "chart": "Graphique de l’inclinaison du sol, de la fin janvier au 20 février, avec une ligne en pointillés qui prolonge la hausse récente jusqu’au niveau de la fois précédente",
       "legendMeasured": "mesures",
       "legendLine": "notre ligne",
       "legendWindow": "notre prévision",
@@ -232,8 +241,8 @@
     }
   },
   "parts": {
-    "upperReservoir": "réservoir magmatique supérieur",
-    "mainReservoir": "réservoir magmatique principal",
+    "upperReservoir": "réservoir supérieur",
+    "mainReservoir": "réservoir principal",
     "conduit": "conduit",
     "mantle": "nouveau magma venu du manteau",
     "southVent": "évent sud",
@@ -263,13 +272,13 @@
       "p2": "Les deux zones lumineuses que vous voyez dans les profondeurs sont les <strong>réservoirs magmatiques</strong>. On imagine volontiers deux grottes remplies de liquide, mais il s’agit de roche brûlante, gorgée de magma comme une éponge pleine d’eau. Seul un petit cœur, au milieu, est entièrement liquide. Le réservoir supérieur se trouve à environ 1 à 2 km sous le cratère, et le réservoir principal à environ 3 à 5 km de profondeur. Un passage étroit, le <strong>conduit</strong>, mène du réservoir supérieur aux fontaines. Le magma lui-même se forme bien plus bas, à des dizaines et des dizaines de kilomètres de profondeur, dans le manteau terrestre, l’épaisse couche de roche chaude qui se trouve sous la croûte. C’est beaucoup trop loin pour tenir dans cette image.",
       "p3": "En deux ans, à partir de décembre 2024, des fontaines comme celles-ci ont jailli plus de 50 fois au Kīlauea. À chaque fois, on parle d’un « épisode ». La plupart de ces épisodes ont duré moins d’une demi-journée, puis le volcan est généralement resté calme pendant des jours ou des semaines. Mais ce calme n’existe qu’en surface. Ici, en profondeur, du nouveau magma continue d’arriver, d’abord dans le réservoir principal, puis dans le réservoir supérieur. Celui-ci gonfle donc, et au-dessus de lui, le sol se soulève comme si le volcan prenait une inspiration. Parcourez avec le curseur les 22 jours calmes qui ont précédé ces fontaines, et regardez le sol.",
       "p4": "Sur place, l’auriez-vous remarqué ? Le bord du cratère ne s’est soulevé que d’environ 3 à 5 cm, la largeur de deux ou trois doigts. Si vous le voyez ici, c’est uniquement parce que nous avons agrandi le mouvement 1 000 fois. Pour repérer un changement aussi infime sur un volcan entier, les scientifiques utilisent un <strong>inclinomètre</strong>, un instrument sensible à la moindre inclinaison du sol. Il la mesure en <strong>microradians</strong>, ou µrad en abrégé. Imaginez une poutre de 1 km de long : si vous la soulevez de 1 mm à l’un de ses bouts, elle s’incline d’un microradian. Pendant que le réservoir supérieur se remplissait, le sol, à proximité, s’est lentement incliné vers l’extérieur, d’environ 31 microradians.",
-      "p5": "À côté du modèle, une courbe suit en permanence cette <strong>inclinaison</strong>. Elle monte pendant des semaines, puis, dès que la lave jaillit, elle redescend en quelques heures. Le sol nous indique donc quand du magma s’accumule en profondeur. Mais quelle force projette ensuite la lave à des centaines de mètres de haut ? Pour le savoir, il faut regarder dans le conduit."
+      "p5": "Dans l’image, une petite courbe suit en permanence cette <strong>inclinaison</strong>. Elle monte pendant des semaines, puis, dès que la lave jaillit, elle redescend en quelques heures. Le sol nous indique donc quand du magma s’accumule en profondeur. Mais quelle force projette ensuite la lave à des centaines de mètres de haut ? Pour le savoir, il faut regarder dans le conduit."
     },
     "gas": {
       "title": "Comment le gaz propulse la lave",
       "p1": "C’est surtout le gaz qui fait le travail, et le magma l’apporte avec lui. Environ 0,4 % du poids du magma, c’est de l’eau. De l’eau dans une roche fondue à plus de 1 000 °C, cela peut surprendre. Mais en profondeur, la pression est si forte que cette eau ne peut pas se transformer en vapeur. Elle reste dissoute dans le magma, comme le gaz dans une bouteille de soda fermée. Là non plus, on ne voit pas le gaz, jusqu’au moment où quelqu’un ouvre la bouteille. La pression chute alors, et soudain, il y a des bulles partout.",
       "p2": "La même chose arrive au magma qui monte. Vous voici à l’intérieur du conduit, le passage qui mène du réservoir supérieur à l’<strong>évent</strong>, l’ouverture par laquelle la lave sort du sol. À côté, l’image ronde montre à quoi ressemble le magma à cette profondeur. Ramenez d’abord le curseur jusqu’au réservoir, puis remontez lentement avec le magma. Plus il monte, moins il a de magma au-dessus de lui, et plus la pression baisse.",
-      "p3": "Avez-vous remarqué comme les bulles arrivent tard ? Pendant plus d’un kilomètre, rien ne change. Un autre gaz, le dioxyde de carbone, s’est déjà échappé en grande partie, beaucoup plus bas, mais l’eau reste dissoute jusqu’aux dernières centaines de mètres. Dans notre modèle, ses premières bulles apparaissent à environ 350 m sous l’évent, et à partir de là, tout s’emballe. Les bulles rendent le magma plus léger, il monte donc plus vite, la pression baisse plus vite elle aussi, et les bulles grossissent encore davantage. Une cinquantaine de mètres plus haut seulement, le magma s’est changé en une mousse faite aux trois quarts de gaz.",
+      "p3": "Avez-vous remarqué comme les bulles arrivent tard ? Pendant plus d’un kilomètre, le magma garde exactement le même aspect. Un autre gaz, le dioxyde de carbone, s’est déjà échappé en grande partie, beaucoup plus bas, mais l’eau reste dissoute jusqu’aux dernières centaines de mètres. Dans notre modèle, ses premières bulles apparaissent à environ 350 m sous l’évent, et à partir de là, tout s’emballe. Les bulles rendent le magma plus léger, il monte donc plus vite, la pression baisse plus vite elle aussi, et les bulles grossissent encore davantage. Une cinquantaine de mètres plus haut seulement, le magma s’est changé en une mousse faite aux trois quarts de gaz.",
       "p4": "C’en est trop pour cette mousse. Les minces parois entre les bulles cèdent, et elle se déchire en gouttes incandescentes que le gaz brûlant emporte avec lui. C’est ce qu’on appelle la <strong>fragmentation</strong>. On pourrait croire qu’elle se produit dans les airs, mais elle a lieu à l’intérieur du conduit, à presque 300 m sous l’évent dans notre modèle. Ce qui jaillit du sol est donc déjà un jet de gouttelettes, un peu comme celui d’un aérosol.",
       "p5": "Pourtant, la première lave qui sort ne jaillit pas du tout. Elle est restée dans le conduit depuis l’épisode précédent et a perdu la plus grande partie de son gaz. Elle retient donc le nouveau magma, comme le bouchon d’une bouteille. Avant que le magma ne la chasse pour de bon, cette vieille lave est montée dans l’évent, a débordé, puis est redescendue, une douzaine de fois environ dans les 24 heures qui ont précédé ces fontaines. Appuyez sur « Un petit débordement » pour en voir un, et sur « La mousse dans le conduit » pour revenir ici. Pourquoi la lave monte-t-elle et descend-elle ainsi, et qu’est-ce qui finit par déclencher les fontaines ? Les scientifiques cherchent encore la réponse."
     },
@@ -284,26 +293,26 @@
       "title": "Ce qui retombe autour du volcan",
       "p1": "L’essentiel de la lave ne va pas loin. Plus de 95 % retombe tout près des évents, et une bonne partie est encore si chaude qu’elle continue de couler sur le fond du cratère. Une autre partie s’est entassée à côté des évents et y a formé un cône. Mais une petite part est si légère que le gaz brûlant l’emporte jusque dans le nuage qui s’élève au-dessus, et que les volcanologues appellent le <strong>panache</strong>. À 15 heures, ce panache atteint 10 600 m de haut, plus de 25 fois la hauteur des fontaines, et tout ce qu’il contient de solide doit bien finir par retomber.",
       "p2": "Tous les morceaux qu’un volcan projette dans les airs, des plus gros jusqu’à la cendre la plus fine, s’appellent des <strong>téphras</strong>. La distance qu’ils parcourent dépend du temps qu’ils passent dans les airs. Un morceau lourd tombe vite, et le vent n’a presque pas le temps de le déplacer. Un morceau léger, lui, descend lentement et peut aller très loin. Ce jour-là, ce sont les <strong>alizés</strong> qui soufflent, les vents réguliers de nord-est, habituels dans la région. Déplacez le curseur des morceaux lourds jusqu’aux fils de verre, et regardez où chacun retombe.",
-      "p3": "Vous venez de passer en revue cinq sortes de téphras. Les <strong>lambeaux de lave</strong> retombent juste à côté de l’évent, encore mous, si bien qu’ils se collent les uns aux autres. Les <strong>scories</strong> sont pleines de bulles, et la <strong>pierre ponce</strong> en contient tellement qu’elle flotte sur l’eau. La roche la plus légère de toutes est la <strong>réticulite</strong>, où les bulles occupent jusqu’à 98 % du volume. On s’attendrait à ce qu’elle flotte mieux que toutes les autres, mais elle coule, car ses bulles sont ouvertes et se remplissent d’eau.",
-      "p4": "Au bout du curseur, vous trouvez les <strong>cheveux de Pélé</strong>, qui portent le nom de la divinité dont ce cratère est la demeure. Quand un paquet de lave se déchire en plein vol, de minces fils s’étirent entre les morceaux et se figent en verre. Ils font moins de 1 mm d’épaisseur, mais souvent plus de 1 m de long, et le vent peut les emporter à 15 km et plus. Certains fils de ces fontaines sont retombés à Pāhala, à environ 30 km. Ils brillent comme des cheveux d’or, mais mieux vaut ne pas y toucher, car de minuscules éclats de ce verre peuvent pénétrer dans la peau et dans les yeux.",
+      "p3": "Le curseur vous présente cinq sortes de téphras. Les <strong>lambeaux de lave</strong> retombent juste à côté de l’évent, encore mous, si bien qu’ils se collent les uns aux autres. Les <strong>scories</strong> sont pleines de bulles, et la <strong>pierre ponce</strong> en contient tellement qu’elle flotte sur l’eau. La roche la plus légère de toutes est la <strong>réticulite</strong>, où les bulles occupent jusqu’à 98 % du volume. On s’attendrait à ce qu’elle flotte mieux que toutes les autres, mais elle coule, car ses bulles sont ouvertes et se remplissent d’eau.",
+      "p4": "Au bout du curseur, vous trouvez les <strong>cheveux de Pélé</strong>, qui portent le nom de la divinité dont ce cratère est la demeure. Quand de la lave en fusion se déchire en plein vol, elle s’étire en minces fils qui se figent en verre. Ils font souvent moins de 1 mm d’épaisseur, mais leur longueur peut dépasser 1 m, et le vent peut les emporter à 15 km et plus. Certains fils de ces fontaines sont retombés à Pāhala, à environ 30 km. Ils brillent comme des cheveux d’or, mais mieux vaut ne pas y toucher, car de minuscules éclats de ce verre peuvent pénétrer dans la peau et dans les yeux.",
       "p5": "Le 10 mars 2026, le vent était différent. Il soufflait doucement du sud-ouest et a emporté les téphras de l’autre côté, là où se trouvent les visiteurs et les habitants. À Uēkahuna, le point le plus haut du volcan, il en est tombé une couche de 10 à 18 cm, et il a fallu fermer un tronçon d’une grande route. Passez d’un vent à l’autre pour comparer les endroits où retombe un même morceau.",
       "p6": "Dans le panache, tout n’est pas solide. Il transporte aussi un gaz, le dioxyde de soufre, et pendant que les fontaines jaillissent, le volcan en rejette au moins dix fois plus que les jours calmes. Dans l’air, ce gaz se transforme en une brume appelée <strong>vog</strong>, de l’anglais « volcanic smog », le smog volcanique. Là où le vent la pousse, on peut avoir plus de mal à respirer. Pour les habitants, il est donc très utile de savoir quand viendront les prochaines fontaines."
     },
     "forecast": {
       "title": "Prévoir les prochaines fontaines",
       "p1": "La soirée du 15 février est déjà bien avancée, et les fontaines jaillissent depuis plus de huit heures. Depuis le début, le sol s’abaisse au-dessus du réservoir supérieur, car le magma qui le soutenait jaillit maintenant à l’air libre sous forme de lave. Quand les fontaines s’arrêteront, l’inclinaison aura baissé d’environ 34 microradians, un peu plus que ce qu’elle avait gagné pendant les 22 jours précédents. Ce qui a mis trois semaines à s’accumuler disparaît donc en moins de dix heures.",
-      "p2": "La fin arrive d’un coup. À 23 h 33, la fontaine sud monte encore à 180 m, et quatre minutes plus tard, elle a disparu. Une minute après, celle du nord s’éteint aussi, et il ne reste dans les évents que de petites flammes de gaz. Et pendant ces mêmes minutes, le sol, qui s’abaissait depuis presque dix heures, recommence à se soulever. Personne ne sait avec certitude ce qui met fin aux fontaines. Si vous avez manqué ce moment, appuyez sur « Voir les fontaines s’arrêter ».",
+      "p2": "La fin arrive d’un coup. À 23 h 33, la fontaine sud monte encore à 180 m, et quatre minutes plus tard, elle a disparu. Une minute après, celle du nord s’arrête à son tour, et il ne reste dans les évents que de petites flammes de gaz. Et pendant ces mêmes minutes, le sol, qui s’abaissait depuis presque dix heures, recommence à se soulever. Personne ne sait avec certitude ce qui met fin aux fontaines. Si vous avez manqué ce moment, appuyez sur « Voir les fontaines s’arrêter ».",
       "p3": "Alors, à quand le prochain épisode ? Les scientifiques de l’Observatoire volcanologique d’Hawaï surveillent l’inclinaison, car les fontaines reprennent souvent quand elle est revenue à peu près au niveau de la fois précédente. Ils font passer une ligne par les dernières mesures, la prolongent jusqu’à ce niveau et lisent à quelles dates il devrait être atteint. Vous pouvez faire la même chose ici. Le curseur vous ramène dans les 22 jours calmes qui ont précédé ces fontaines, et pour chaque jour, le graphique trace la ligne.",
-      "p4": "Avez-vous vu comment la prévision se déplace ? Au jour 5, elle annonce les fontaines entre le 5 et le 7 février, alors qu’elles sont arrivées plus d’une semaine plus tard. C’est dans les premiers jours que le sol se soulève le plus vite. Ensuite, le mouvement ralentit, et une ligne tracée au début est donc beaucoup trop raide. Jour après jour, la prévision glisse vers des dates plus tardives, et à partir du jour 17, elle contient la bonne, le 15 février. L’observatoire aussi avait vu juste : le 12 février, il attendait les fontaines entre le 13 et le 17.",
-      "p5": "Mais ce niveau n’est qu’un repère, pas un déclencheur. Certains épisodes ont commencé un peu en dessous, d’autres un peu au-dessus, et à l’automne 2026, le sol a bougé de façon si irrégulière que, pendant des semaines, l’inclinaison n’a permis aucune prévision. Après l’épisode du 15 février, il a de nouveau fallu attendre environ 22 jours, puis est venu celui où la lave est montée à 538 m. Cela paraît énorme, mais c’est minuscule à côté de ce que font certains autres volcans."
+      "p4": "Avez-vous vu comment la prévision se déplace ? Au jour 5, elle annonce les fontaines entre le 5 et le 7 février, alors qu’elles sont arrivées plus d’une semaine plus tard. C’est dans les premiers jours que le sol se soulève le plus vite. Ensuite, le mouvement ralentit, et une ligne tracée au début est donc beaucoup trop raide. Peu à peu, la prévision glisse vers des dates plus tardives, et à partir du jour 17, elle contient la bonne, le 15 février. L’observatoire aussi avait vu juste : le 12 février, il attendait les fontaines entre le 13 et le 17.",
+      "p5": "Mais ce niveau n’est qu’un repère, pas un déclencheur. Certains épisodes ont commencé un peu en dessous, d’autres un peu au-dessus. En septembre et en octobre 2026, le sol a même bougé de façon si irrégulière que, pendant des semaines, l’inclinaison n’a permis aucune prévision. Après l’épisode du 15 février, il a de nouveau fallu attendre environ 22 jours, puis est venu celui où la lave est montée à 538 m. Cela paraît énorme, mais c’est minuscule à côté de ce que font certains autres volcans."
     },
     "others": {
       "title": "Pourquoi certains volcans explosent",
-      "p1": "Cette scène n’a jamais eu lieu. Nous avons simplement mis deux éruptions côte à côte pour que vous puissiez comparer leur taille. La colonne grise, c’est le nuage de cendres du mont Saint Helens, un volcan du nord-ouest des États-Unis, à la hauteur qu’il avait le 18 mai 1980 : plus de 24 km. Il l’a atteinte en moins de 15 minutes. Regardez maintenant à son pied. Les petits points brillants sont les deux fontaines du Kīlauea, celles-là mêmes qui dépassaient la tour Eiffel. Pourquoi un volcan fait-il jaillir une fontaine, alors qu’un autre explose ?",
+      "p1": "Cette scène n’a jamais eu lieu. Nous avons simplement mis deux éruptions côte à côte pour que vous puissiez comparer leur taille. La colonne grise, c’est le nuage de cendres du mont Saint Helens, un volcan du nord-ouest des États-Unis, à la hauteur qu’il avait le 18 mai 1980 : plus de 24 km. Il l’a atteinte en moins de 15 minutes. Regardez maintenant à son pied. Cette petite lueur, ce sont les deux fontaines du Kīlauea, celles-là mêmes qui dépassaient la tour Eiffel. Pourquoi un volcan fait-il jaillir une fontaine, alors qu’un autre explose ?",
       "p2": "Le moteur est le même pour les deux : de l’eau qui se transforme en bulles pendant que le magma monte. Mais le magma du mont Saint Helens contenait environ dix fois plus d’eau, soit environ 4 % de son poids. Il était aussi beaucoup plus pâteux, car il renfermait plus de <strong>silice</strong>, le principal composant du verre : environ 64 %, contre environ 52 % au Kīlauea. Dans un magma fluide, les bulles peuvent grossir et laisser échapper leur gaz, et la mousse se déchire simplement en gouttes molles. Dans un magma pâteux, les bulles restent prisonnières. La pression à l’intérieur reste donc élevée, jusqu’au moment où elles éclatent et pulvérisent le magma en cendres fines.",
       "p3": "Un magma pâteux explose-t-il donc toujours ? Non, et en juin 1991, le Pinatubo, aux Philippines, a montré pourquoi. Au début, son magma est sorti lentement et s’est entassé en un dôme inoffensif, car il avait perdu son gaz en chemin, comme un soda éventé. Puis le même magma est monté, mais cette fois encore chargé de son gaz. Le 15 juin, le volcan a explosé, les cendres sont montées à 35 km de haut, et il est sorti plus de 5 km³ de matière, soit plus de 400 fois ce que le Kīlauea a projeté le 15 février. Appuyez sur « Pinatubo, 1991 » pour voir cette colonne.",
       "p4": "N’allez pourtant pas croire que le Kīlauea est inoffensif. En 1790, il a explosé lui aussi, et des nuées brûlantes de gaz et de cendres ont tué plusieurs centaines de personnes. En 1924, des explosions s’y sont succédé pendant 17 jours et ont projeté d’énormes blocs de plusieurs tonnes jusqu’à un kilomètre de là. On a longtemps pensé que de l’eau souterraine s’était infiltrée et transformée en vapeur, mais aujourd’hui, les scientifiques n’en sont plus si sûrs, et la question reste ouverte.",
-      "p5": "Appuyez maintenant sur « Kīlauea, 2026 », puis sur le bouton « Lancer », et laissez passer la nuit jusqu’à trois heures du matin. À ce moment-là, la lave qui couvre le fond du cratère a une croûte sombre, de petites flammes de gaz brûlent dans les évents, et on croirait que tout est fini. Mais regardez la courbe à côté du modèle : elle remonte déjà. Loin sous le cratère, du nouveau magma arrive, et au-dessus, le sol se soulève peu à peu, jusqu’aux prochaines fontaines."
+      "p5": "Appuyez maintenant sur « Kīlauea, 2026 » et faites glisser la barre de lecture, sous le modèle, jusqu’au bout, à trois heures du matin. À ce moment-là, la lave qui couvre le fond du cratère a une croûte sombre, de petites flammes de gaz brûlent dans les évents, et on croirait que tout est fini. Pourtant, le sol a déjà recommencé à se soulever. Loin sous le cratère, du nouveau magma arrive, et avec lui se préparent les prochaines fontaines."
     }
   }
 }
