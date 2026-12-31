@@ -50,15 +50,16 @@ describe('the dock', () => {
     scrubber().value = String(unit);
     scrubber().dispatchEvent(new Event('input'));
   };
-  const expectAgreement = (detail?: string) => {
+  const expectAgreement = () => {
     vi.advanceTimersByTime(TEXT_REFRESH_INTERVAL_MS + 1);
-    const { phase: unit } = store.getState();
-    const phase = phaseAt(unit);
+    const { phase: unit, imf } = store.getState();
+    const calm = imf === 'north';
+    const phase = calm ? 'quiet' : phaseAt(unit);
     expect(lit()).toEqual([phase]);
     expect(textOf('[data-status="phase"]')).toBe(steadyClockText(unit));
     expect(textOf('[data-status="name"]')).toBe(t(`timeline.phase.${phase}`));
     expect(scrubber().getAttribute('aria-valuetext')).toContain(
-      t(`timeline.detail.${detail ?? phase}`),
+      t(`timeline.detail.${calm ? 'calm' : phase}`),
     );
     expect(Number(scrubber().value)).toBeCloseTo(unit, 1);
   };
@@ -75,9 +76,12 @@ describe('the dock', () => {
   });
 
   it('tells of a calm night while the wind points north, until a chip asks for the snap', () => {
-    scrub(60);
     store.getState().setImf('north');
-    expectAgreement('calm');
+    [10, 30, 45, 60, 95].forEach((unit) => {
+      scrub(unit);
+      expectAgreement();
+      expect(buttons().map(({ dataset }) => dataset.phase)).toEqual([...PHASE_IDS]);
+    });
     document.querySelector<HTMLElement>('[data-phase="snap"]')?.click();
     expect(store.getState().imf).toBe('south');
     expectAgreement();

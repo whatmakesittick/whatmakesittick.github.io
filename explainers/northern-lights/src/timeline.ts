@@ -1,7 +1,7 @@
-import type { Timeline } from '@core/explainer';
+import type { Phase, Timeline } from '@core/explainer';
 import { formatNumber } from '@core/format';
 import { t } from '@core/i18n';
-import { createPhases } from '@core/ui/phases';
+import { createPhases, phaseKey } from '@core/ui/phases';
 import { PHASE_IDS } from './ids';
 import type { ImfId, PhaseId } from './ids';
 import { CYCLE, OPENING, PHASES, SPEED_RANGE, phaseAt } from './model';
@@ -17,6 +17,20 @@ const SPANS = Object.fromEntries(PHASES.map((span) => [span.id, span])) as Recor
   PhaseId,
   PhaseSpan
 >;
+
+const CALM_NIGHT: Phase = {
+  id: 'quiet',
+  start: 0,
+  end: CYCLE,
+  labelKey: phaseKey('quiet'),
+  jumpLabelKey: '',
+  tone: THEME.phase.quiet,
+};
+
+const PHASES_OF_NIGHT: Readonly<Record<ImfId, readonly Phase[]>> = {
+  south: createPhases(PHASE_IDS, SPANS, THEME.phase),
+  north: [CALM_NIGHT],
+};
 
 export function describePhase(unit: number, imf: ImfId): string {
   const detail = imf === 'north' ? 'calm' : phaseAt(unit);
@@ -46,7 +60,9 @@ export function createAuroraTimeline(getImf: () => ImfId): Timeline {
     describePhase: (unit) => describePhase(unit, getImf()),
     formatInputs: () => [getImf()],
     rate: (speed) => speed,
-    phases: createPhases(PHASE_IDS, SPANS, THEME.phase),
+    get phases() {
+      return PHASES_OF_NIGHT[getImf()];
+    },
     speed: {
       min: SPEED_RANGE.min,
       max: SPEED_RANGE.max,

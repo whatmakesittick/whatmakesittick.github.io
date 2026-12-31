@@ -57,6 +57,25 @@ describe('the timeline', () => {
     described.flat().forEach((text) => expect(isFilled(text ?? '')).toBe(true));
   });
 
+  it('names the arc quiet all night while the wind points north, with nothing to jump to', () => {
+    let imf: ImfId = 'north';
+    const timeline = createAuroraTimeline(() => imf);
+    const calm = timeline.phases;
+    expect(calm).toEqual([
+      {
+        id: 'quiet',
+        start: 0,
+        end: CYCLE,
+        labelKey: 'timeline.phase.quiet',
+        jumpLabelKey: '',
+        tone: THEME.phase.quiet,
+      },
+    ]);
+    expect(timeline.phases).toBe(calm);
+    imf = 'south';
+    expect(timeline.phases).toHaveLength(BASE_TIMELINE.phases.length);
+  });
+
   it('says the speed', () => {
     expect(formatPlaybackSpeed(0.5)).toBe(t('timeline.speedValue', { factor: '0.5' }));
     expect(describePlaybackSpeed(2)).toBe(t('timeline.speedDescribe', { factor: '2' }));
