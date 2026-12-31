@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest';
+import { FEET, NIGHT_KMS, noseReOf, secondsAt, tailAt } from '../../model';
+import type { FieldShape } from '../../model';
+import { FIELD_ROWS, ROWS_A_FOOT, traceField } from './tracing';
+import type { TracedLine } from './tracing';
+
+function shapeAt(unit: number, south = true): FieldShape {
+  return { ...tailAt(unit, secondsAt(unit), south), noseRe: noseReOf(NIGHT_KMS) };
+}
+
+const twinsAt = (unit: number, south = true): TracedLine[] =>
+  traceField(shapeAt(unit, south)).filter(
+    (line, row): line is TracedLine => line !== null && row % ROWS_A_FOOT === 2,
+  );
+
+describe('the drawn field lines', () => {
+  it('keep one place in the sheet for each foot', () => {
+    expect(FIELD_ROWS).toBe(FEET.length * ROWS_A_FOOT);
+    [0, 22, 30, 60].forEach((unit) => expect(traceField(shapeAt(unit))).toHaveLength(FIELD_ROWS));
+  });
+
+  it('are cut in two only after the snap and only when the field points south', () => {
+    expect(twinsAt(21.9)).toHaveLength(0);
+    expect(twinsAt(40, false)).toHaveLength(0);
+    expect(twinsAt(24).length).toBeGreaterThan(0);
+    expect(twinsAt(40).length).toBeGreaterThan(twinsAt(24).length);
+  });
+
+  it('leave both halves of a fresh cut close to the place of the snap', () => {
+    const units = Array.from({ length: 40 }, (_, step) => 22 + step * 0.1);
+    const lines = traceField(shapeAt(units.find((unit) => twinsAt(unit).length > 0) ?? 0));
+    const row = lines.findIndex((line, at) => line !== null && at % ROWS_A_FOOT === 2);
+    const [home, away] = [lines[row - 2], lines[row]];
+    const reach = Math.max(...(home?.points ?? []).map(([x]) => -x));
+    const nearest = Math.min(...(away?.points ?? []).map(([x]) => -x));
+    expect(nearest - reach).toBeLessThan(6);
+    expect(nearest).toBeGreaterThan(reach);
+    expect(home?.hot).toBeGreaterThan(0.1);
+  });
+
+  it('close the lines of the bubble on themselves', () => {
+    const loops = twinsAt(38).filter(({ kind }) => kind === 'loop');
+    expect(loops.length).toBeGreaterThan(1);
+    loops.forEach(({ points }) => expect(points[0]).toEqual(points[points.length - 1]));
+  });
+});
