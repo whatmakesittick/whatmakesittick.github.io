@@ -35,7 +35,7 @@ const PICTURES: readonly Change[] = [
   { preset: 'watch', capture: 'eye' },
   CURTAIN,
   { ...CURTAIN, energyStep: 0 },
-  { ...CURTAIN, energyStep: 20 },
+  { ...CURTAIN, energyStep: 19 },
   { ...CURTAIN, filter: 'red' },
   RING,
   ...CITY_IDS.map((city) => ({ ...RING, city, turned: true }) as const),
@@ -79,8 +79,8 @@ describe('the names in a picture', () => {
 
   it('name the colours that can be seen', () => {
     expect(names({ ...CURTAIN, energyStep: 0 })).toEqual(expect.arrayContaining(['green', 'red']));
-    expect(names({ ...CURTAIN, energyStep: 20 })).toContain('pinkHem');
-    expect(names({ ...CURTAIN, energyStep: 20 })).not.toContain('red');
+    expect(names({ ...CURTAIN, energyStep: 19 })).toContain('pinkHem');
+    expect(names({ ...CURTAIN, energyStep: 19 })).not.toContain('red');
     expect(names({ ...CURTAIN, filter: 'violet' })).toContain('violet');
     expect(names({ ...CURTAIN, filter: 'violet' })).not.toContain('green');
   });

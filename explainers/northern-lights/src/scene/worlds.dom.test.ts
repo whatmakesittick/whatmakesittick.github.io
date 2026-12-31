@@ -1,6 +1,6 @@
 import { Scene, Vector2, Vector3 } from 'three';
 import type { Object3D } from 'three';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MaterialLibrary } from '@core/scene/materials';
 import { runNow } from '@core/scene/pacing';
 import { DESKTOP, PHONE_PAGE } from '@core/scene/stages.testkit';
@@ -58,7 +58,7 @@ const LOOKS: Readonly<Record<SightId, readonly Inputs[]>> = {
     'orbit',
     {},
     { preset: 'colours', energyStep: 0 },
-    { preset: 'colours', energyStep: 20, filter: 'violet' },
+    { preset: 'colours', energyStep: 19, filter: 'violet' },
     { preset: 'ring', kp: 9, city: 'tokyo', turned: true, view: LINES },
   ),
   field: looks(
@@ -98,7 +98,12 @@ function placesOf(world: World): Map<string, Vector3> {
   );
 }
 
+beforeEach(() => {
+  vi.stubGlobal('createImageBitmap', async () => ({ width: 4, height: 2, close: () => {} }));
+});
+
 afterEach(() => {
+  vi.unstubAllGlobals();
   opened.forEach((world) => world.dispose());
   opened = [];
 });

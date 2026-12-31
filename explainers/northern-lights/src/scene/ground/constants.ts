@@ -14,7 +14,6 @@ export const FIELD_LINES = {
   apartKm: 28,
   lowKm: 76,
   highKm: 900,
-  tone: '#fff0cf',
   hush: 0.35,
 } as const;
 

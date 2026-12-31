@@ -1,5 +1,6 @@
 import { BufferAttribute, InstancedBufferAttribute, InstancedBufferGeometry, Vector3 } from 'three';
 import type { Mesh } from 'three';
+import { SKY } from '../../../theme';
 import { FIELD_LINES, LAYERS } from '../constants';
 import { LINE_FRAGMENT, LINE_VERTEX, lineDefines } from '../shaders/lines';
 import { drawn, shaded } from './context';
@@ -16,7 +17,7 @@ export interface FieldLines {
 }
 
 export function buildLines(context: GroundContext): FieldLines {
-  const { count, apartKm, lowKm, highKm, tone } = FIELD_LINES;
+  const { count, apartKm, lowKm, highKm } = FIELD_LINES;
   const geometry = new InstancedBufferGeometry();
   geometry.setAttribute('position', new BufferAttribute(CORNERS, 3));
   geometry.setIndex(FACES);
@@ -32,7 +33,7 @@ export function buildLines(context: GroundContext): FieldLines {
   const material = shaded(context, 'fieldLine', {
     vertexShader: LINE_VERTEX,
     fragmentShader: LINE_FRAGMENT,
-    defines: lineDefines(tone),
+    defines: lineDefines(SKY.fieldLine),
     transparent: true,
     depthWrite: false,
   });

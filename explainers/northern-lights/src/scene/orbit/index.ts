@@ -12,7 +12,7 @@ import type { NightEarthImages } from '../geometry/nightEarthData';
 import { siteOn } from '../stage';
 import type { World, WorldResources } from '../worlds';
 import { buildAnchors } from './anchors';
-import { EASE_S, FILM, HEM } from './constants';
+import { EASE_S, FILM, HEM_FOLD } from './constants';
 import type { OrbitContext, Shared } from './context';
 import { Glide, nearestTurn } from './easing';
 import { fieldLines } from './parts/fieldLines';
@@ -41,8 +41,8 @@ function follow({ shared, renderer }: OrbitContext, camera: Camera): void {
 
 function folded(state: AssemblyState, share: number): AssemblyState {
   if (share === 0) return state;
-  const arcs = state.arcs.map((arc) => ({ ...arc, fold: arc.fold + HEM.fold * share }));
-  return { ...state, arcs, unit: state.unit + HEM.nudge * share };
+  const arcs = state.arcs.map((arc) => ({ ...arc, fold: arc.fold + HEM_FOLD * share }));
+  return { ...state, arcs };
 }
 
 export function* composeOrbit(

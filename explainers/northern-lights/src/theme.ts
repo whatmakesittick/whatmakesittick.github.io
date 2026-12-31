@@ -17,7 +17,7 @@ export const SKY = {
   horizon: '#101a2b',
   room: '#04070e',
   star: '#dfe8ff',
-  fieldLine: '#cfe3ff',
+  fieldLine: '#fff0cf',
 } as const;
 
 export const SNOW = {

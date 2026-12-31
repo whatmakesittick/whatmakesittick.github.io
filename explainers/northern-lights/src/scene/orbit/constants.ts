@@ -15,7 +15,7 @@ export const FILM = {
   curtain: [0.9, 0.03, 0.38, 0.16],
 } as const;
 
-export const HEM = { fold: 0.2, nudge: 1e-5 } as const;
+export const HEM_FOLD = 0.2;
 
 export const PIN_PX = 26;
 export const FRAME_PX = 600;

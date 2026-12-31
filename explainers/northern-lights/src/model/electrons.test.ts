@@ -34,5 +34,6 @@ describe('the electrons', () => {
   it('stop where the air is still millions of times thinner', () => {
     expect(thinnerAt(stopKm(1)) / 1e6).toBeGreaterThan(700);
     expect(thinnerAt(stopKm(10)) / 1e6).toBeCloseTo(5.2, 0);
+    ENERGY_STEPS.forEach((keV) => expect(thinnerAt(stopKm(keV))).toBeGreaterThan(1e6));
   });
 });

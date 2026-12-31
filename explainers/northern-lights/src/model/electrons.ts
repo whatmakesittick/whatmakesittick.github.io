@@ -4,7 +4,7 @@ const REST_KEV = 511;
 const LIGHT_KMS = 299_792;
 
 export const ENERGY_STEPS = [
-  0.3, 0.4, 0.5, 0.6, 0.8, 1, 1.3, 1.6, 2, 2.5, 3, 4, 5, 6, 8, 10, 13, 16, 20, 25, 30,
+  0.3, 0.4, 0.5, 0.6, 0.8, 1, 1.3, 1.6, 2, 2.5, 3, 4, 5, 6, 8, 10, 13, 16, 20, 25,
 ] as const;
 export const NIGHT_ENERGY_STEP = 12;
 export const ENERGY_RANGE = {

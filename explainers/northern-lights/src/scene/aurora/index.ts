@@ -54,6 +54,7 @@ const pathKey = (state: AssemblyState): string =>
   [
     state.unit,
     state.burst.kilorayleigh,
+    state.arcs[0].fold,
     state.capture.smear,
     state.sight === 'orbit' && [state.ring.night, ringKey(state)],
   ].join();
