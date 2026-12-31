@@ -1,0 +1,213 @@
+import {
+  BufferAttribute,
+  BufferGeometry,
+  Color,
+  ConeGeometry,
+  CylinderGeometry,
+  Group,
+  IcosahedronGeometry,
+  Mesh,
+  Points,
+  QuadraticBezierCurve3,
+  RingGeometry,
+  Vector3,
+} from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { UNDIMMED_GROUP } from '@core/scene/materials';
+import { namedGroup } from '@core/scene/parts';
+import { VENTS, NEAR_ZONE_RADIUS, blockEdgeM, downwindPoint, toMetres } from '../../model';
+import type { AssemblyState } from '../../ids';
+import { DRAWING, PIECE } from '../../theme';
+import { LAYERS } from '../constants';
+import {
+  DOT_FRAGMENT,
+  DOT_VERTEX,
+  DRAPED_VERTEX,
+  FLAT_FRAGMENT,
+  FLAT_VERTEX,
+  RING_FRAGMENT,
+} from '../shaders/markShader';
+import { named, shaded, unpicked } from './context';
+import type { PartContext, SceneUnit } from './context';
+import { moveTo } from './riders';
+import type { Riders } from './riders';
+
+const MARK = { radius: 1.1, thick: 0.13, reach: 1.6 } as const;
+const PIECE_AT = 3.2;
+const ARC = { dots: 44, high: 9 } as const;
+
+export function displayTone(tone: string): Color {
+  return new Color(tone).convertLinearToSRGB();
+}
+
+function arrowGeometry(): BufferGeometry {
+  const shaft = new CylinderGeometry(0.09, 0.09, 1.1, 12).translate(0, 0.55, 0);
+  const head = new ConeGeometry(0.3, 0.62, 16).translate(0, 1.5, 0);
+  const merged = mergeGeometries([shaft, head]);
+  shaft.dispose();
+  head.dispose();
+  return merged;
+}
+
+export interface Marks extends SceneUnit {
+  readonly root: Group;
+}
+
+export function buildFallout(context: PartContext, riders: Riders): Marks {
+  const { tracker } = context;
+  const root = namedGroup('falloutMarks');
+  const see = { transparent: true, depthWrite: false } as const;
+  const ringOf = (radius: number, thick: number, reach: number, tone: string, dashes: number) => {
+    const mesh = unpicked(
+      new Mesh(
+        tracker.track(
+          new RingGeometry(radius - reach, radius + reach, 160, 2).rotateX(-Math.PI / 2),
+        ),
+        shaded(
+          context,
+          UNDIMMED_GROUP,
+          {
+            uTone: { value: displayTone(tone) },
+            uShare: { value: 0.85 },
+            uRadius: { value: radius },
+            uThick: { value: thick },
+            uDashes: { value: dashes },
+            uOver: { value: 0.08 },
+          },
+          { ...see, vertexShader: DRAPED_VERTEX, fragmentShader: RING_FRAGMENT },
+        ),
+      ),
+    );
+    mesh.renderOrder = LAYERS.marks;
+    root.add(mesh);
+    return mesh;
+  };
+  const flat = (geometry: BufferGeometry, tone: string): Mesh => {
+    const mesh = unpicked(
+      new Mesh(
+        tracker.track(geometry),
+        shaded(
+          context,
+          UNDIMMED_GROUP,
+          { uTone: { value: displayTone(tone) }, uShare: { value: 1 } },
+          { vertexShader: FLAT_VERTEX, fragmentShader: FLAT_FRAGMENT },
+        ),
+      ),
+    );
+    root.add(mesh);
+    return mesh;
+  };
+  ringOf(NEAR_ZONE_RADIUS, 0.07, 0.6, DRAWING.line, 120);
+  const landing = new Group();
+  const mark = ringOf(MARK.radius, MARK.thick, MARK.radius * 0.9, DRAWING.mark, 0);
+  landing.add(mark);
+  root.add(landing);
+  const piece = flat(new IcosahedronGeometry(1, 3), PIECE.cinder);
+  const arrow = flat(arrowGeometry().rotateZ(-Math.PI / 2), DRAWING.mark);
+  const arcPlaces = new BufferAttribute(new Float32Array(ARC.dots * 3), 3);
+  const arc = unpicked(
+    new Points(
+      tracker.track(new BufferGeometry().setAttribute('position', arcPlaces)),
+      shaded(
+        context,
+        UNDIMMED_GROUP,
+        {
+          uTone: { value: displayTone(DRAWING.line) },
+          uShare: { value: 0.8 },
+          uSize: { value: 5 },
+        },
+        { ...see, vertexShader: DOT_VERTEX, fragmentShader: DOT_FRAGMENT },
+      ),
+    ),
+  );
+  arc.renderOrder = LAYERS.marks;
+  root.add(arc);
+  const near = riders.stand(named(context, 'nearZone', root));
+  const fall = riders.stand(named(context, 'fallout', root), 3);
+  const lands = riders.stand(new Group());
+  root.add(lands);
+  named(context, 'landing', lands, [0, 0.3, 0]);
+  const edge = riders.stand(new Group(), 1);
+  root.add(edge);
+  const outward = { trade: 'pahala', southwest: 'hilo' } as const;
+  const signs = {
+    trade: named(context, outward.trade, edge),
+    southwest: named(context, outward.southwest, edge),
+  };
+  edge.add(arrow);
+  lands.add(piece);
+  piece.position.y = PIECE_AT;
+  const drawArc = (to: Vector3) => {
+    const from = new Vector3(VENTS.south[0], ARC.high, VENTS.south[2]);
+    const over = new Vector3()
+      .addVectors(from, to)
+      .multiplyScalar(0.5)
+      .setY(ARC.high * 1.5);
+    new QuadraticBezierCurve3(from, over, to)
+      .getPoints(ARC.dots - 1)
+      .forEach(({ x, y, z }, index) => arcPlaces.setXYZ(index, x, y, z));
+    arcPlaces.needsUpdate = true;
+  };
+  return {
+    root,
+    setState({ piece: falling, wind }: AssemblyState) {
+      root.visible = falling !== null;
+      if (!falling) return;
+      const { onBlock, landsM, kind } = falling;
+      lands.visible = onBlock;
+      landing.visible = onBlock;
+      edge.visible = !onBlock;
+      signs.trade.visible = wind === 'trade';
+      signs.southwest.visible = wind === 'southwest';
+      const at = downwindPoint(wind, onBlock ? landsM : blockEdgeM(wind));
+      moveTo(landing, at);
+      moveTo(lands, at);
+      moveTo(edge, at);
+      moveTo(near, downwindPoint(wind, toMetres(NEAR_ZONE_RADIUS)));
+      moveTo(fall, downwindPoint(wind, toMetres(NEAR_ZONE_RADIUS) / 2));
+      edge.rotation.y = -Math.atan2(at[2], at[0]);
+      const { uTone } = (piece.material as ReturnType<typeof shaded>).uniforms;
+      uTone.value = displayTone(PIECE[kind]);
+      drawArc(new Vector3(at[0], onBlock ? PIECE_AT : 2, at[2]));
+    },
+  };
+}
+
+const ARROWS_AT = [
+  [2, 7.2],
+  [15, -13.6],
+  [28.2, -1],
+] as const;
+
+export function buildSwelling(context: PartContext, riders: Riders): Marks {
+  const { tracker } = context;
+  const root = namedGroup('swelling');
+  const geometry = tracker.track(arrowGeometry());
+  const material = shaded(
+    context,
+    UNDIMMED_GROUP,
+    { uTone: { value: displayTone(DRAWING.arrow) }, uShare: { value: 1 } },
+    { vertexShader: FLAT_VERTEX, fragmentShader: FLAT_FRAGMENT },
+  );
+  const arrows = ARROWS_AT.map(([x, z]) => {
+    const post = riders.stand(new Group(), 0.5);
+    moveTo(post, [x, 0, z]);
+    const arrow = unpicked(new Mesh(geometry, material));
+    post.add(arrow);
+    root.add(post);
+    return arrow;
+  });
+  named(context, 'groundLift', arrows[1], [0, 2.1, 0]);
+  return {
+    root,
+    setState({ show, phase, minutes, look }: AssemblyState) {
+      root.visible = show.ground;
+      const sinks = phase === 'fountain' || (phase === 'stop' && minutes < 588);
+      arrows.forEach((arrow, index) => {
+        arrow.rotation.x = sinks ? Math.PI : 0;
+        arrow.position.y = sinks ? 1.9 : 0;
+        arrow.visible = look === 'whole' || index !== 0;
+      });
+    },
+  };
+}
