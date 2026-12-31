@@ -4,7 +4,14 @@ export const TALLEST_M = 395;
 
 export const LAYERS = { prelude: -10, sky: 5, glass: 1, halo: 2, cloud: 3, marks: 4 } as const;
 
-export const FADE_S = { look: 1.1, ground: 0.5, laid: 0.6, tower: 0.4, column: 1.5 } as const;
+export const FADE_S = {
+  look: 1.1,
+  ground: 0.5,
+  laid: 0.6,
+  tower: 0.4,
+  column: 1.5,
+  torn: 0.5,
+} as const;
 
 export const OUTER = 1500;
 
