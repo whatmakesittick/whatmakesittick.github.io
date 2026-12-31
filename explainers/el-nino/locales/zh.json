@@ -92,22 +92,22 @@
       "wind": {
         "name": "风",
         "short": "风",
-        "hint": "显示海上的风（W）"
+        "hint": "显示海上的风"
       },
       "clouds": {
         "name": "雷雨云",
         "short": "云",
-        "hint": "显示雷雨云（C）"
+        "hint": "显示雷雨云"
       },
       "temperature": {
         "name": "水温",
         "short": "水温",
-        "hint": "按温度给海水上色（T）"
+        "hint": "按温度给海水上色"
       },
       "trueShape": {
         "name": "真实比例",
         "short": "真实比例",
-        "hint": "显示没有拉高的大洋（S）"
+        "hint": "显示没有拉高的大洋"
       },
       "labels": {
         "name": "标签",

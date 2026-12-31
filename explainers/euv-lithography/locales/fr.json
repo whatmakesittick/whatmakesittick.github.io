@@ -74,7 +74,7 @@
       "beam": {
         "name": "Faisceau lumineux",
         "short": "Faisceau",
-        "hint": "Faisceau lumineux (B)"
+        "hint": "Faisceau lumineux"
       },
       "labels": {
         "name": "Étiquettes",
@@ -84,17 +84,17 @@
       "cutaway": {
         "name": "Vue en coupe",
         "short": "Coupe",
-        "hint": "Vue en coupe (C)"
+        "hint": "Vue en coupe"
       },
       "inset": {
         "name": "Vue agrandie",
         "short": "Zoom",
-        "hint": "Vue agrandie (I)"
+        "hint": "Vue agrandie"
       },
       "follow": {
         "name": "Suivre l’éclair",
         "short": "Suivre",
-        "hint": "Suivre l’éclair (O)"
+        "hint": "Suivre l’éclair"
       }
     }
   },

@@ -9,7 +9,7 @@ const SHEET_ICON =
 export const BLACK_HOLE_CHOICES: readonly Choice<BlackHoleStoreState>[] = [];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('disc', 'D', DISC_ICON),
-  viewToggle('sheet', 'S', SHEET_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('disc', DISC_ICON),
+  viewToggle('sheet', SHEET_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

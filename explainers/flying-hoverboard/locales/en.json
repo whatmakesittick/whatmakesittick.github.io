@@ -75,17 +75,17 @@
       "airflow": {
         "name": "Airflow",
         "short": "Air",
-        "hint": "Air through the propellers (A)"
+        "hint": "Air through the propellers"
       },
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Weight, thrust and drag (W)"
+        "hint": "Weight, thrust and drag"
       },
       "centreOfMass": {
         "name": "Centre of mass",
         "short": "Balance",
-        "hint": "Balance point of board and rider (C)"
+        "hint": "Balance point of board and rider"
       },
       "labels": {
         "name": "Labels",

@@ -17,7 +17,6 @@ export const OIL_RIG_CHOICES: readonly Choice<OilRigStoreState>[] = [
   {
     id: 'bit',
     labelKey: 'controls.bit',
-    shortcut: 'B',
     options: BIT_IDS.map((id) => ({ value: id, labelKey: BIT_KEYS[id] })),
     select: (state) => state.bit,
     apply: (state, value) => state.setBit(parseOption(value, BIT_IDS)),
@@ -25,8 +24,8 @@ export const OIL_RIG_CHOICES: readonly Choice<OilRigStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('mud', 'M', MUD_ICON),
-  viewToggle('flow', 'W', FLOW_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('cutaway', CUTAWAY_ICON),
+  viewToggle('mud', MUD_ICON),
+  viewToggle('flow', FLOW_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

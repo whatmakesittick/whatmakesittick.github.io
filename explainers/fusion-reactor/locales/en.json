@@ -87,22 +87,22 @@
       "magnets": {
         "name": "Magnets",
         "short": "Magnets",
-        "hint": "Show the magnets and the solid machine (M)"
+        "hint": "Show the magnets and the solid machine"
       },
       "plasma": {
         "name": "Plasma",
         "short": "Plasma",
-        "hint": "Show the glow of the plasma (P)"
+        "hint": "Show the glow of the plasma"
       },
       "fieldLines": {
         "name": "Field lines",
         "short": "Lines",
-        "hint": "Show the magnetic field lines (I)"
+        "hint": "Show the magnetic field lines"
       },
       "particles": {
         "name": "Particles",
         "short": "Particles",
-        "hint": "Show single particles, drawn far too large (C)"
+        "hint": "Show single particles, drawn far too large"
       },
       "labels": {
         "name": "Labels",

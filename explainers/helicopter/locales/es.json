@@ -28,7 +28,7 @@
       "flow": {
         "name": "Flujo de aire",
         "short": "Aire",
-        "hint": "Flujo de aire (W)"
+        "hint": "Flujo de aire"
       }
     }
   },

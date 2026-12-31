@@ -53,12 +53,12 @@
       "pulses": {
         "name": "Klickringe",
         "short": "Ringe",
-        "hint": "Klicks und Echos als Ringe zeichnen (P)"
+        "hint": "Klicks und Echos als Ringe zeichnen"
       },
       "sound": {
         "name": "Ton",
         "short": "Ton",
-        "hint": "Aufgenommene Klicks, einen Buzz und eine Coda hören, dazu ein am Computer erzeugtes Blasen und Wasser (S)"
+        "hint": "Aufgenommene Klicks, einen Buzz und eine Coda hören, dazu ein am Computer erzeugtes Blasen und Wasser"
       }
     }
   },

@@ -5,7 +5,7 @@ import { mountReverse } from './mountReverse';
 import { mountTurbines } from './mountTurbines';
 
 export { CHAPTER_ACTIONS } from './actions';
-export { ENGINE_CHOICES, ENGINE_SHORTCUTS, VIEW_TOGGLES } from './dock';
+export { ENGINE_CHOICES, VIEW_TOGGLES } from './dock';
 export { mountThrustLever } from './mountThrustLever';
 export { ENGINE_READOUTS } from './readouts';
 

@@ -64,7 +64,7 @@
       "water": {
         "name": "Eau",
         "short": "Eau",
-        "hint": "Eau (W)"
+        "hint": "Eau"
       },
       "labels": {
         "name": "Étiquettes",
@@ -240,7 +240,7 @@
       "p2": "Le <strong>bisulfite</strong>, HSO<sub>3</sub><sup>−</sup>, est un atome de soufre avec trois atomes d’oxygène et un atome d’hydrogène. Dans l’eau, l’hydrogène se place surtout sur l’un des oxygènes, et le modèle le dessine là. L’iodate et le bisulfite réagissent lors de l’<strong>étape lente</strong>, présentée dans la liste ci-dessous. Lisez la flèche comme « devient ». Un iodate et trois bisulfites deviennent un ion <strong>iodure</strong>, I<sup>−</sup>, trois ions <strong>sulfate</strong>, SO<sub>4</sub><sup>2−</sup>, et trois <strong>ions hydrogène</strong>, H<sup>+</sup>.",
       "p3": "Comptez maintenant les oxygènes. L’iodate perd ses trois atomes d’oxygène. Chaque bisulfite en gagne un et devient du sulfate. Au total, trois atomes d’oxygène passent donc de l’iode au soufre. Le modèle ne montre que ce bilan, un saut d’oxygène à la fois. Personne ne sait encore ce qui se passe vraiment lors d’une seule collision. Ne prenez donc pas ces sauts pour le vrai chemin.",
       "p4": "Chaque bisulfite libère aussi son hydrogène, sous forme d’ion H<sup>+</sup>. Ce sont les ions hydrogène qui rendent un liquide acide. Le bécher fabrique donc son propre acide au fil de la réaction : un H<sup>+</sup> pour chaque bisulfite consommé. Personne n’a ajouté d’acide. Regardez les mesures ci-dessous. Le bisulfite diminue, tandis que l’iodure et l’acide augmentent. Vous aurez besoin des deux au chapitre suivant.",
-      "p5": "Le vrai bécher contient environ 3 × 10<sup>21</sup> ions bisulfite, soit trois mille milliards de milliards. Chacun nage parmi environ 4 400 molécules d’eau. Le modèle entasse quelques dizaines d’ions dans une boîte de 4,8 nm de large seulement. Un nanomètre, noté nm, c’est un millionième de millimètre. Chaque modèle à billes représente une quantité fixe de son espèce. L’eau n’est qu’une brume légère, que vous pouvez masquer avec Eau (W). Les ions potassium et sodium ne participent pas à la réaction, alors le modèle les laisse de côté."
+      "p5": "Le vrai bécher contient environ 3 × 10<sup>21</sup> ions bisulfite, soit trois mille milliards de milliards. Chacun nage parmi environ 4 400 molécules d’eau. Le modèle entasse quelques dizaines d’ions dans une boîte de 4,8 nm de large seulement. Un nanomètre, noté nm, c’est un millionième de millimètre. Chaque modèle à billes représente une quantité fixe de son espèce. L’eau n’est qu’une brume légère, que vous pouvez masquer avec le bouton Eau. Les ions potassium et sodium ne participent pas à la réaction, alors le modèle les laisse de côté."
     },
     "invisibleIodine": {
       "title": "Le diiode que personne ne voit",

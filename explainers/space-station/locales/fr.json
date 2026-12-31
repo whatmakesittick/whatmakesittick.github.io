@@ -87,12 +87,12 @@
       "walls": {
         "name": "Parois",
         "short": "Parois",
-        "hint": "Afficher les parois des modules et le capot de la pompe (W)"
+        "hint": "Afficher les parois des modules et le capot de la pompe"
       },
       "coolant": {
         "name": "Liquides",
         "short": "Liquides",
-        "hint": "Afficher l’eau et l’ammoniac dans les tuyaux (C)"
+        "hint": "Afficher l’eau et l’ammoniac dans les tuyaux"
       },
       "labels": {
         "name": "Étiquettes",

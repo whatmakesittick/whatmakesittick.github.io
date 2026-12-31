@@ -17,12 +17,12 @@
       "disc": {
         "name": "Gas disc",
         "short": "Disc",
-        "hint": "Gas disc (D)"
+        "hint": "Gas disc"
       },
       "sheet": {
         "name": "Rubber sheet",
         "short": "Sheet",
-        "hint": "Rubber sheet (S)"
+        "hint": "Rubber sheet"
       },
       "labels": {
         "name": "Labels",

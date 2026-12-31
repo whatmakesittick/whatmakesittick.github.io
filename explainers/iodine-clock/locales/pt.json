@@ -64,7 +64,7 @@
       "water": {
         "name": "Água",
         "short": "Água",
-        "hint": "Água (W)"
+        "hint": "Água"
       },
       "labels": {
         "name": "Rótulos",
@@ -240,7 +240,7 @@
       "p2": "O <strong>bissulfito</strong>, HSO<sub>3</sub><sup>−</sup>, é um átomo de enxofre com três átomos de oxigênio e um de hidrogênio. Na água, o hidrogênio fica quase sempre num dos oxigênios, e o modelo o desenha ali. O iodato e o bissulfito reagem na <strong>etapa lenta</strong>, que aparece na lista abaixo. Leia a seta como “vira”. Um iodato e três bissulfitos viram um íon <strong>iodeto</strong>, I<sup>−</sup>, três íons <strong>sulfato</strong>, SO<sub>4</sub><sup>2−</sup>, e três <strong>íons hidrogênio</strong>, H<sup>+</sup>.",
       "p3": "Agora conte os oxigênios. O iodato perde os seus três átomos de oxigênio. Cada bissulfito ganha um e vira sulfato. No total, três átomos de oxigênio passam do iodo para o enxofre. O modelo mostra só essa contabilidade, um salto de oxigênio por vez. Ninguém descobriu ainda como uma única colisão faz isso de verdade. Por isso, não leia os saltos como o caminho real.",
       "p4": "Cada bissulfito também solta o seu hidrogênio como H<sup>+</sup>. São os íons hidrogênio que deixam um líquido ácido. Então o béquer produz o próprio ácido enquanto a reação avança: um H<sup>+</sup> para cada bissulfito gasto. Ninguém colocou ácido nenhum. Observe os valores abaixo. O bissulfito cai, enquanto o iodeto e o ácido sobem. Você vai precisar dos dois no próximo capítulo.",
-      "p5": "O béquer de verdade tem cerca de 3 × 10<sup>21</sup> íons bissulfito, três mil bilhões de bilhões. Cada um nada no meio de cerca de 4.400 moléculas de água. O modelo espreme algumas dezenas de íons numa caixa de só 4,8 nm de lado. Um nanômetro, nm, é a milionésima parte de um milímetro. Cada bolinha do modelo representa uma quantidade fixa da sua espécie. A água é só uma névoa leve, que você pode esconder com Água (W). Os íons de potássio e de sódio não participam, então ficam de fora."
+      "p5": "O béquer de verdade tem cerca de 3 × 10<sup>21</sup> íons bissulfito, três mil bilhões de bilhões. Cada um nada no meio de cerca de 4.400 moléculas de água. O modelo espreme algumas dezenas de íons numa caixa de só 4,8 nm de lado. Um nanômetro, nm, é a milionésima parte de um milímetro. Cada bolinha do modelo representa uma quantidade fixa da sua espécie. A água é só uma névoa leve, que você pode esconder com o botão Água. Os íons de potássio e de sódio não participam, então ficam de fora."
     },
     "invisibleIodine": {
       "title": "O iodo que ninguém vê",

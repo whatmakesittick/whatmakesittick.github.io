@@ -47,6 +47,7 @@
     },
     "playPause": "播放或暂停",
     "speed": "加速或减速",
+    "labels": "打开或关闭标注",
     "resetCamera": "重置视角",
     "zoom": "放大或缩小",
     "stepTime": "后退或前进一点，按住 Shift 幅度更大",

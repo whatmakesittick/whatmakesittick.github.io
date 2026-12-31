@@ -106,17 +106,17 @@
       "beams": {
         "name": "Radio beams",
         "short": "Radio",
-        "hint": "Show the radio beams (B)"
+        "hint": "Show the radio beams"
       },
       "lasers": {
         "name": "Laser light",
         "short": "Lasers",
-        "hint": "Show the laser light between satellites (S)"
+        "hint": "Show the laser light between satellites"
       },
       "net": {
         "name": "All satellites",
         "short": "Satellites",
-        "hint": "Show all the other satellites (N)"
+        "hint": "Show all the other satellites"
       },
       "labels": {
         "name": "Labels",

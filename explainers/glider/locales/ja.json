@@ -23,12 +23,12 @@
       "forces": {
         "name": "力",
         "short": "力",
-        "hint": "力（W）"
+        "hint": "力"
       },
       "air": {
         "name": "空気の動き",
         "short": "空気",
-        "hint": "空気の動き（A）"
+        "hint": "空気の動き"
       },
       "labels": {
         "name": "ラベル",

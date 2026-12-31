@@ -106,17 +106,17 @@
       "beams": {
         "name": "Haces de radio",
         "short": "Radio",
-        "hint": "Mostrar los haces de radio (B)"
+        "hint": "Mostrar los haces de radio"
       },
       "lasers": {
         "name": "Luz láser",
         "short": "Láseres",
-        "hint": "Mostrar la luz láser entre los satélites (S)"
+        "hint": "Mostrar la luz láser entre los satélites"
       },
       "net": {
         "name": "Todos los satélites",
         "short": "Satélites",
-        "hint": "Mostrar todos los demás satélites (N)"
+        "hint": "Mostrar todos los demás satélites"
       },
       "labels": {
         "name": "Etiquetas",

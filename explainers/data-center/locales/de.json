@@ -85,17 +85,17 @@
       "power": {
         "name": "Weg des Stroms",
         "short": "Strom",
-        "hint": "Weg des Stroms (P)"
+        "hint": "Weg des Stroms"
       },
       "heat": {
         "name": "Weg der Wärme",
         "short": "Wärme",
-        "hint": "Weg der Wärme (H)"
+        "hint": "Weg der Wärme"
       },
       "packets": {
         "name": "Netzwerkverkehr",
         "short": "Daten",
-        "hint": "Netzwerkverkehr (N)"
+        "hint": "Netzwerkverkehr"
       },
       "labels": {
         "name": "Beschriftungen",
@@ -105,12 +105,12 @@
       "cutaway": {
         "name": "Schnittansicht",
         "short": "Schnitt",
-        "hint": "Schnittansicht (C)"
+        "hint": "Schnittansicht"
       },
       "follow": {
         "name": "Der Energie folgen",
         "short": "Folgen",
-        "hint": "Der Energie folgen (O)"
+        "hint": "Der Energie folgen"
       }
     }
   },

@@ -85,17 +85,17 @@
       "power": {
         "name": "供电路径",
         "short": "供电",
-        "hint": "供电路径（P）"
+        "hint": "供电路径"
       },
       "heat": {
         "name": "散热路径",
         "short": "散热",
-        "hint": "散热路径（H）"
+        "hint": "散热路径"
       },
       "packets": {
         "name": "网络流量",
         "short": "数据",
-        "hint": "网络流量（N）"
+        "hint": "网络流量"
       },
       "labels": {
         "name": "标签",
@@ -105,12 +105,12 @@
       "cutaway": {
         "name": "剖视图",
         "short": "剖视",
-        "hint": "剖视图（C）"
+        "hint": "剖视图"
       },
       "follow": {
         "name": "跟随能量",
         "short": "跟随",
-        "hint": "跟随能量（O）"
+        "hint": "跟随能量"
       }
     }
   },

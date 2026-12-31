@@ -90,27 +90,27 @@
       "sound": {
         "name": "Son",
         "short": "Son",
-        "hint": "Son (S)"
+        "hint": "Son"
       },
       "wave": {
         "name": "Vibration des cordes",
         "short": "Vibration",
-        "hint": "Vibration des cordes (W)"
+        "hint": "Vibration des cordes"
       },
       "inset": {
         "name": "Gros plan sur l’échappement",
         "short": "Gros plan",
-        "hint": "Gros plan sur l’échappement (I)"
+        "hint": "Gros plan sur l’échappement"
       },
       "ghost": {
         "name": "Piano droit fantôme",
         "short": "Piano droit",
-        "hint": "Piano droit fantôme (G)"
+        "hint": "Piano droit fantôme"
       },
       "follow": {
         "name": "Suivre le marteau",
         "short": "Suivre",
-        "hint": "Suivre le marteau (O)"
+        "hint": "Suivre le marteau"
       },
       "labels": {
         "name": "Étiquettes",

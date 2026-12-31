@@ -82,7 +82,11 @@ export async function mountExplainer<S extends Playback>(
   const chapters = mountSections(document, store, Object.keys(explainer.presets), stage);
   const unmountKeys = [
     mountShellKeys(document, stageShortcuts(stage)),
-    mountShortcuts(document, explainerShortcuts(document, chapters), modelShortcuts(explainer)),
+    mountShortcuts(
+      document,
+      explainerShortcuts(document, chapters),
+      modelShortcuts(explainer.timeline),
+    ),
     mountKeyboard(document, store, explainer),
   ];
   mountSafeArea(document, explainer.scene?.gaugeSide);

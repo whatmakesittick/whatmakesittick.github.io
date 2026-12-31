@@ -29,7 +29,6 @@ export const DATA_CENTER_CHOICES: readonly Choice<DataCenterStoreState>[] = [
   {
     id: 'cooling',
     labelKey: 'controls.cooling',
-    shortcut: 'W',
     options: COOLING_IDS.map((id) => ({ value: id, labelKey: `controls.coolingOptions.${id}` })),
     select: (state) => state.cooling,
     apply: applyCoolingChoice,
@@ -37,7 +36,6 @@ export const DATA_CENTER_CHOICES: readonly Choice<DataCenterStoreState>[] = [
   {
     id: 'load',
     labelKey: 'controls.load',
-    shortcut: 'D',
     options: LOAD_IDS.map((id) => ({ value: id, labelKey: `controls.loadOptions.${id}` })),
     select: (state) => state.load,
     apply: applyLoadChoice,
@@ -45,10 +43,10 @@ export const DATA_CENTER_CHOICES: readonly Choice<DataCenterStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle<DockViewId>[] = [
-  viewToggle('power', 'P', POWER_ICON),
-  viewToggle('heat', 'H', HEAT_ICON),
-  viewToggle('packets', 'N', PACKETS_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
-  viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('follow', 'O', FOLLOW_ICON),
+  viewToggle('power', POWER_ICON),
+  viewToggle('heat', HEAT_ICON),
+  viewToggle('packets', PACKETS_ICON),
+  viewToggle('labels', LABELS_ICON),
+  viewToggle('cutaway', CUTAWAY_ICON),
+  viewToggle('follow', FOLLOW_ICON),
 ];

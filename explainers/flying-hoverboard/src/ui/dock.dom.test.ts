@@ -7,11 +7,8 @@ import { HOVERBOARD_CHOICES, VIEW_TOGGLES } from './dock';
 const [rider, motors] = HOVERBOARD_CHOICES;
 
 describe('dock', () => {
-  it('offers the rider on M and the motors on O', () => {
-    expect(HOVERBOARD_CHOICES.map(({ id, shortcut }) => [id, shortcut])).toEqual([
-      ['rider', 'M'],
-      ['motors', 'O'],
-    ]);
+  it('offers the rider and the motors', () => {
+    expect(HOVERBOARD_CHOICES.map(({ id }) => id)).toEqual(['rider', 'motors']);
     expect(rider.options.map((option) => option.labelKey)).toEqual(
       ['60', '75', '100'].map((kg) => `controls.riderOptions.${kg}`),
     );
@@ -33,13 +30,7 @@ describe('dock', () => {
     expect(() => rider.apply(store.getState(), '80')).toThrow();
   });
 
-  it('has one toggle per view with its own shortcut and icon', () => {
-    expect(VIEW_TOGGLES.map(({ view, shortcut }) => [view, shortcut])).toEqual([
-      ['airflow', 'A'],
-      ['forces', 'W'],
-      ['centreOfMass', 'C'],
-      ['labels', 'L'],
-    ]);
+  it('has one toggle per view with its own icon', () => {
     expect(VIEW_TOGGLES.map((toggle) => toggle.view)).toEqual([...VIEW_IDS]);
     VIEW_TOGGLES.forEach((toggle) => expect(toggle.icon).toContain('<path'));
   });

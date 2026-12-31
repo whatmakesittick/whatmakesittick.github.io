@@ -37,17 +37,17 @@
       "dial": {
         "name": "Boîte et cadran",
         "short": "Cadran",
-        "hint": "Boîte et cadran (D)"
+        "hint": "Boîte et cadran"
       },
       "bridges": {
         "name": "Ponts",
         "short": "Ponts",
-        "hint": "Ponts (B)"
+        "hint": "Ponts"
       },
       "energy": {
         "name": "Chemin de l’énergie",
         "short": "Énergie",
-        "hint": "Chemin de l’énergie (E)"
+        "hint": "Chemin de l’énergie"
       },
       "labels": {
         "name": "Étiquettes",

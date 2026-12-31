@@ -64,7 +64,7 @@
       "water": {
         "name": "Water",
         "short": "Water",
-        "hint": "Water (W)"
+        "hint": "Water"
       },
       "labels": {
         "name": "Labels",
@@ -240,7 +240,7 @@
       "p2": "<strong>Bisulfite</strong>, HSO<sub>3</sub><sup>−</sup>, is one sulfur atom with three oxygen atoms and one hydrogen atom. In water, the hydrogen mostly sits on one of the oxygens, and the model draws it there. Iodate and bisulfite react in the <strong>slow step</strong>, shown in the list below. Read the arrow as “becomes”. One iodate and three bisulfites become one <strong>iodide</strong> ion, I<sup>−</sup>, three <strong>sulfate</strong> ions, SO<sub>4</sub><sup>2−</sup>, and three <strong>hydrogen ions</strong>, H<sup>+</sup>.",
       "p3": "Now count the oxygen. Iodate loses all three of its oxygen atoms. Each bisulfite gains one and becomes sulfate. So in total, three oxygen atoms move from iodine to sulfur. The model shows only this bookkeeping, one oxygen hop at a time. Nobody has worked out how a single collision really does it. So do not take the hops as the true path.",
       "p4": "Each bisulfite also lets go of its hydrogen as an H<sup>+</sup>. Hydrogen ions are what make a liquid acidic. So the beaker makes its own acid as it goes: one H<sup>+</sup> for every bisulfite used. Nobody added any acid. Watch the readouts below. Bisulfite falls, while iodide and acid climb. You will need both in the next chapter.",
-      "p5": "The real beaker holds about 3 × 10<sup>21</sup> bisulfite ions, three thousand billion billion. Each one swims among about 4,400 water molecules. The model crowds a few dozen ions into a box just 4.8 nm across. A nanometre, nm, is a millionth of a millimetre. Each ball model stands for a fixed amount of its kind. Water is only a faint haze, which you can hide with Water (W). The potassium and sodium ions take no part in the reaction, so they are left out."
+      "p5": "The real beaker holds about 3 × 10<sup>21</sup> bisulfite ions, three thousand billion billion. Each one swims among about 4,400 water molecules. The model crowds a few dozen ions into a box just 4.8 nm across. A nanometre, nm, is a millionth of a millimetre. Each ball model stands for a fixed amount of its kind. Water is only a faint haze, which you can hide with the Water button. The potassium and sodium ions take no part in the reaction, so they are left out."
     },
     "invisibleIodine": {
       "title": "Iodine that nobody sees",

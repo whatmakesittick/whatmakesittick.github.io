@@ -32,7 +32,6 @@ export const THRUSTER_CAR_CHOICES: readonly Choice<ThrusterCarStoreState>[] = [
   {
     id: 'gas',
     labelKey: 'controls.gas',
-    shortcut: 'A',
     options: GAS_IDS.map((id) => ({ value: id, labelKey: `controls.gasOptions.${id}` })),
     select: (state) => state.gas,
     apply: applyGasChoice,
@@ -40,7 +39,6 @@ export const THRUSTER_CAR_CHOICES: readonly Choice<ThrusterCarStoreState>[] = [
   {
     id: 'tank',
     labelKey: 'controls.tank',
-    shortcut: 'V',
     options: TANK_CHOICE_IDS.map((id) => ({ value: id, labelKey: `controls.tankOptions.${id}` })),
     select: tankChoiceOf,
     apply: applyTankChoice,
@@ -48,9 +46,9 @@ export const THRUSTER_CAR_CHOICES: readonly Choice<ThrusterCarStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
-  viewToggle('nozzles', 'N', NOZZLES_ICON),
-  viewToggle('forces', 'W', FORCES_ICON),
-  viewToggle('tank', 'T', TANK_ICON),
-  viewToggle('ghost', 'G', GHOST_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('nozzles', NOZZLES_ICON),
+  viewToggle('forces', FORCES_ICON),
+  viewToggle('tank', TANK_ICON),
+  viewToggle('ghost', GHOST_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

@@ -12,7 +12,6 @@ export const HELICOPTER_CHOICES: readonly Choice<HelicopterStoreState>[] = [
   {
     id: 'flight-mode',
     labelKey: 'controls.flightMode',
-    shortcut: 'M',
     options: FLIGHT_MODES.map((mode) => ({ value: mode, labelKey: FLIGHT_MODE_KEYS[mode] })),
     select: (state) => state.flightMode,
     apply: (state, value) => state.setFlightMode(parseOption(value, FLIGHT_MODES)),
@@ -20,6 +19,6 @@ export const HELICOPTER_CHOICES: readonly Choice<HelicopterStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('labels', 'L', LABELS_ICON),
-  viewToggle('flow', 'W', FLOW_ICON),
+  viewToggle('labels', LABELS_ICON),
+  viewToggle('flow', FLOW_ICON),
 ];

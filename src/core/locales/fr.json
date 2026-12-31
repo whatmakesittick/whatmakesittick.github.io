@@ -47,6 +47,7 @@
     },
     "playPause": "Lancer ou mettre en pause",
     "speed": "Accélérer ou ralentir",
+    "labels": "Activer ou désactiver les étiquettes",
     "resetCamera": "Réinitialiser la vue",
     "zoom": "Zoomer et dézoomer",
     "stepTime": "Reculer ou avancer un peu, davantage avec Maj",

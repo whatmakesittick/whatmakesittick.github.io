@@ -105,12 +105,12 @@
       "cut": {
         "name": "Bombe en coupe",
         "short": "Coupe",
-        "hint": "Afficher la bombe en coupe (O)"
+        "hint": "Afficher la bombe en coupe"
       },
       "tint": {
         "name": "Étoiles colorées",
         "short": "Couleurs",
-        "hint": "Colorer les étoiles de la bombe comme dans le ciel (C)"
+        "hint": "Colorer les étoiles de la bombe comme dans le ciel"
       },
       "labels": {
         "name": "Étiquettes",

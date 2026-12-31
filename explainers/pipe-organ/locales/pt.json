@@ -74,17 +74,17 @@
       "sound": {
         "name": "Som",
         "short": "Som",
-        "hint": "Ouvir os tubos com a tecla apertada (S)"
+        "hint": "Ouvir os tubos com a tecla apertada"
       },
       "wind": {
         "name": "Vento",
         "short": "Vento",
-        "hint": "Mostrar o ar em movimento (W)"
+        "hint": "Mostrar o ar em movimento"
       },
       "cutaway": {
         "name": "Corte",
         "short": "Corte",
-        "hint": "Abrir o órgão ao meio (C)"
+        "hint": "Abrir o órgão ao meio"
       },
       "labels": {
         "name": "Nomes das peças",

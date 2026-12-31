@@ -17,17 +17,17 @@
       "links": {
         "name": "Funkverbindungen",
         "short": "Funk",
-        "hint": "Funkverbindungen (N)"
+        "hint": "Funkverbindungen"
       },
       "track": {
         "name": "Flugspur",
         "short": "Spur",
-        "hint": "Flugspur (T)"
+        "hint": "Flugspur"
       },
       "arrows": {
         "name": "Drehrichtung",
         "short": "Pfeile",
-        "hint": "Drehrichtung (A)"
+        "hint": "Drehrichtung"
       },
       "labels": {
         "name": "Beschriftungen",

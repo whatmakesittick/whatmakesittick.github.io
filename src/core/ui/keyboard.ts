@@ -1,29 +1,11 @@
-import type { Explainer, ExplainerStore, Playback } from '../explainer';
-import { nextOption } from './choices';
+import type { Explainer, ExplainerStore, Playback, Timeline } from '../explainer';
 import { pageKey } from './keys';
 import { jumpablePhases, phaseShortcut } from './phases';
 
 type KeyHandler<S extends Playback> = (state: S, event: KeyboardEvent) => void;
 type KeyBindings<S extends Playback> = Record<string, KeyHandler<S>>;
 
-function explainerBindings<S extends Playback>(explainer: Explainer<S>): KeyBindings<S> {
-  const { dock, shortcuts = [] } = explainer;
-  const bindings: KeyBindings<S> = {};
-  const bind = (key: string | undefined, handler: KeyHandler<S>) => {
-    if (key) bindings[key.toLowerCase()] = handler;
-  };
-  dock.toggles.forEach((toggle) => bind(toggle.shortcut, (state) => state.toggleView(toggle.view)));
-  dock.choices.forEach((choice) =>
-    bind(choice.shortcut, (state) => choice.apply(state, nextOption(choice, state))),
-  );
-  shortcuts
-    .flatMap(({ keys }) => Object.entries(keys))
-    .forEach(([key, handler]) => bind(key, handler));
-  return bindings;
-}
-
-function keyBindings<S extends Playback>(explainer: Explainer<S>): KeyBindings<S> {
-  const { nudge, speed } = explainer.timeline;
+function keyBindings<S extends Playback>({ nudge, speed }: Timeline): KeyBindings<S> {
   const stepSize = (event: KeyboardEvent) => (event.shiftKey ? nudge.coarse : nudge.fine);
   return {
     ' ': (state) => state.togglePlaying(),
@@ -32,7 +14,7 @@ function keyBindings<S extends Playback>(explainer: Explainer<S>): KeyBindings<S
     arrowup: (state) => state.setSpeed(state.speed + speed.step),
     arrowdown: (state) => state.setSpeed(state.speed - speed.step),
     r: (state) => state.resetCamera(),
-    ...explainerBindings(explainer),
+    l: (state) => state.toggleView('labels'),
   };
 }
 
@@ -42,7 +24,7 @@ export function createKeyHandler<S extends Playback>(
   store: ExplainerStore<S>,
   explainer: Explainer<S>,
 ): KeyboardHandler {
-  const bindings = keyBindings(explainer);
+  const bindings = keyBindings<S>(explainer.timeline);
   const phases = jumpablePhases(explainer.timeline);
   const phaseJump = (key: string): KeyHandler<S> | undefined => {
     const phase = phases().find((_, index) => phaseShortcut(index) === key);

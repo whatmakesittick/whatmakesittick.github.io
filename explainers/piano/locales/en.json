@@ -90,27 +90,27 @@
       "sound": {
         "name": "Sound",
         "short": "Sound",
-        "hint": "Sound (S)"
+        "hint": "Sound"
       },
       "wave": {
         "name": "String vibration",
         "short": "Vibration",
-        "hint": "String vibration (W)"
+        "hint": "String vibration"
       },
       "inset": {
         "name": "Let-off close-up",
         "short": "Close-up",
-        "hint": "Let-off close-up (I)"
+        "hint": "Let-off close-up"
       },
       "ghost": {
         "name": "Ghost upright action",
         "short": "Upright",
-        "hint": "Ghost upright action (G)"
+        "hint": "Ghost upright action"
       },
       "follow": {
         "name": "Follow the hammer",
         "short": "Follow",
-        "hint": "Follow the hammer (O)"
+        "hint": "Follow the hammer"
       },
       "labels": {
         "name": "Labels",

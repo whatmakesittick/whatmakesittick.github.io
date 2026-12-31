@@ -69,7 +69,7 @@
       "cutaway": {
         "name": "断面",
         "short": "断面",
-        "hint": "マシンを切り開く (C)"
+        "hint": "マシンを切り開く"
       },
       "labels": {
         "name": "ラベル",

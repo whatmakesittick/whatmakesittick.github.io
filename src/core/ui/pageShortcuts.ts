@@ -1,4 +1,4 @@
-import type { Explainer, Playback } from '../explainer';
+import type { Timeline } from '../explainer';
 import { requireElement } from './dom';
 import { jumpablePhases, phaseShortcut } from './phases';
 import type { ChapterSteps } from './sections';
@@ -49,8 +49,7 @@ export function explainerShortcuts(root: Document, chapters: ChapterSteps): Shor
   ];
 }
 
-export function modelShortcuts<S extends Playback>(explainer: Explainer<S>): () => Shortcut[] {
-  const { timeline, dock, shortcuts = [] } = explainer;
+export function modelShortcuts(timeline: Timeline): () => Shortcut[] {
   const phases = jumpablePhases(timeline);
   return () => [
     { labelKey: 'keyboard.playPause', keys: ['Space'] },
@@ -60,11 +59,7 @@ export function modelShortcuts<S extends Playback>(explainer: Explainer<S>): () 
       labelKey: timeline.phasesLabelKey,
       keys: phases().flatMap((_, index) => phaseShortcut(index) ?? []),
     },
-    ...dock.choices.flatMap(({ labelKey, shortcut }) =>
-      shortcut ? [{ labelKey, keys: [shortcut] }] : [],
-    ),
-    ...dock.toggles.map(({ nameKey, shortcut }) => ({ labelKey: nameKey, keys: [shortcut] })),
-    ...shortcuts.map(({ labelKey, keys }) => ({ labelKey, keys: Object.keys(keys) })),
+    { labelKey: 'keyboard.labels', keys: ['L'] },
     { labelKey: 'keyboard.resetCamera', keys: ['R'] },
     { labelKey: 'stage.expand', keys: ['F'] },
   ];

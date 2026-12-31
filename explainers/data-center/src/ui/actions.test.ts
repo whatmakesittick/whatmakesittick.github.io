@@ -99,10 +99,10 @@ describe('chapter actions and dock', () => {
     expect(CHAPTER_ACTIONS.moment.current?.(store.getState())).toBe('');
   });
 
-  it('offers the cooling and load choices and the six view toggles with their keys', () => {
-    expect(DATA_CENTER_CHOICES.map((entry) => [entry.id, entry.shortcut, entry.labelKey])).toEqual([
-      ['cooling', 'W', 'controls.cooling'],
-      ['load', 'D', 'controls.load'],
+  it('offers the cooling and load choices and the six view toggles', () => {
+    expect(DATA_CENTER_CHOICES.map((entry) => [entry.id, entry.labelKey])).toEqual([
+      ['cooling', 'controls.cooling'],
+      ['load', 'controls.load'],
     ]);
     expect(choice('cooling').options).toEqual([
       { value: 'liquid', labelKey: 'controls.coolingOptions.liquid' },
@@ -111,14 +111,6 @@ describe('chapter actions and dock', () => {
     expect(choice('load').options).toEqual([
       { value: 'full', labelKey: 'controls.loadOptions.full' },
       { value: 'idle', labelKey: 'controls.loadOptions.idle' },
-    ]);
-    expect(VIEW_TOGGLES.map((toggle) => [toggle.view, toggle.shortcut])).toEqual([
-      ['power', 'P'],
-      ['heat', 'H'],
-      ['packets', 'N'],
-      ['labels', 'L'],
-      ['cutaway', 'C'],
-      ['follow', 'O'],
     ]);
     expect(VIEW_TOGGLES.map((toggle) => toggle.view)).toEqual([...DOCK_VIEW_IDS]);
     VIEW_TOGGLES.forEach((toggle) => {

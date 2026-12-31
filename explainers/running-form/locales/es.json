@@ -68,22 +68,22 @@
       "forces": {
         "name": "Fuerzas",
         "short": "Fuerzas",
-        "hint": "Fuerza del suelo sobre el pie (W)"
+        "hint": "Fuerza del suelo sobre el pie"
       },
       "formLines": {
         "name": "Líneas de técnica",
         "short": "Técnica",
-        "hint": "Línea del cuerpo, línea de la espinilla y ángulos de las articulaciones (G)"
+        "hint": "Línea del cuerpo, línea de la espinilla y ángulos de las articulaciones"
       },
       "footPath": {
         "name": "Trayectoria del pie",
         "short": "Pie",
-        "hint": "Trayectoria del pie derecho respecto a la cadera (H)"
+        "hint": "Trayectoria del pie derecho respecto a la cadera"
       },
       "follow": {
         "name": "Cámara que sigue",
         "short": "Seguir",
-        "hint": "La cámara acompaña al corredor (O)"
+        "hint": "La cámara acompaña al corredor"
       }
     },
     "stepRate": {
@@ -158,7 +158,7 @@
     },
     "touchdown": {
       "title": "El aterrizaje",
-      "p1": "La imagen se detiene en el <strong>contacto inicial</strong>, el primer instante en que el pie toca el suelo. El pie aterriza por delante de las caderas, con la rodilla algo flexionada, de 11 a 13 grados, y con el pie casi plano o con el talón primero. Aquí están activadas las fuerzas y las líneas de técnica: la flecha muestra lo que el suelo hace sobre ti, y la línea sigue la espinilla. Con W y G las apagas.",
+      "p1": "La imagen se detiene en el <strong>contacto inicial</strong>, el primer instante en que el pie toca el suelo. El pie aterriza por delante de las caderas, con la rodilla algo flexionada, de 11 a 13 grados, y con el pie casi plano o con el talón primero. Aquí están activadas las fuerzas y las líneas de técnica: la flecha muestra lo que el suelo hace sobre ti, y la línea sigue la espinilla. Las apagas con los botones Fuerzas y Líneas de técnica.",
       "p2": "Durante un instante, el suelo te empuja hacia atrás. Es el <strong>frenado</strong>, y es pequeño. Un <strong>peso corporal</strong> es la fuerza que tu propio peso ejerce sobre el suelo. El frenado llega como máximo a entre 0,2 y 0,4 veces el peso corporal. El empuje hacia arriba es mucho mayor, como verás en el capítulo siguiente.",
       "p3": "Se puede aterrizar con el talón, con el mediopié o con la parte delantera del pie, el antepié. Aterrizan de talón unos 9 de cada 10 corredores populares de calle, y entre el 55 y el 70 por ciento de los maratonianos de élite de un campeonato del mundo. El corredor del modelo aterriza del lado del talón, como el corredor medio de los datos.",
       "p4": "No se ha demostrado que ninguna forma de aterrizar sea mejor. Corredores con estilos distintos gastaban casi la misma energía, y los que aterrizaban de talón y se vieron obligados a cambiar gastaron más durante un tiempo. Aterrizar de talón da un primer golpe más brusco, pero con zapatillas de correr la fuerza sube casi tan despacio como al aterrizar de antepié. Si alguna de las dos cosas influye en las lesiones, no se sabe.",
@@ -167,7 +167,7 @@
     },
     "spring": {
       "title": "El muelle",
-      "p1": "Tras el contacto, la pierna no se queda rígida. La rodilla se flexiona, el cuerpo baja y la pierna empuja de vuelta, como un muelle con tu peso encima. En estos datos, la rodilla se flexiona como mucho de 43 a 45 grados. Aquí están activadas las fuerzas (W las apaga). Arrastra la línea de tiempo por la fase de apoyo y mira cómo crece y se apaga la flecha.",
+      "p1": "Tras el contacto, la pierna no se queda rígida. La rodilla se flexiona, el cuerpo baja y la pierna empuja de vuelta, como un muelle con tu peso encima. En estos datos, la rodilla se flexiona como mucho de 43 a 45 grados. Aquí están activadas las fuerzas. Arrastra la línea de tiempo por la fase de apoyo y mira cómo crece y se apaga la flecha.",
       "p2": "En el punto máximo, el suelo te empuja hacia arriba con entre 2,3 y 2,6 veces el peso corporal, algo más a ritmos más rápidos. El máximo llega un poco antes de la mitad del apoyo. El contacto dura aproximadamente un cuarto de segundo: de 0,23 a 0,30 s según las cuentas del modelo. La fila de la fuerza en el panel sigue la curva de los propios datos.",
       "p3": "En una simulación por ordenador de diez corredores de fondo, los músculos del muslo asumieron la mayor parte del frenado en el aterrizaje, y los de la pantorrilla, la mayor parte del empuje. A 5 m/s, el sóleo, un músculo de la pantorrilla, empujaba hacia arriba él solo con unas 2 veces el peso corporal.",
       "p4": "Los tendones también ayudan. El tendón de Aquiles y el arco plantar se estiran al principio del paso, almacenan energía y la devuelven después, como una pelota que rebota. Así los músculos trabajan menos. No se encontró una cifra fiable de cuánto, así que esta página no da ninguna.",
@@ -176,8 +176,8 @@
     "liftoff": {
       "title": "Despegue y vuelo",
       "p1": "En la segunda mitad del apoyo, la pierna te empuja hacia arriba y hacia delante, y la pantorrilla hace gran parte del trabajo. La cadera se abre muy poco. La fila del ángulo de la cadera muestra el ángulo de esa articulación, el del muslo respecto a la pelvis. Cero es la cadera de alguien que está de pie y erguido, y un valor negativo indica que se ha abierto más. La pelvis se inclina hacia delante al correr, así que con cero el muslo ya apunta hacia atrás. A ritmo rápido la fila llega a unos 10 grados en negativo, justo después de que el pie deja el suelo.",
-      "p2": "Ahora los dos pies están en el aire, y el cuerpo vuela como una pelota lanzada. Según las cuentas del modelo, cada vuelo dura de 0,07 a 0,11 s. La cámara está detrás de ti y la trayectoria del pie está activada: el recorrido del pie derecho visto desde la cadera, un bucle, no el recorrido sobre el suelo. H la apaga.",
-      "p3": "Tu cuerpo también rebota. El modelo estima la subida en unos 8 cm por paso al ritmo medio, calculada a partir de la fuerza medida. Los estudios de laboratorio midieron de 8 a 9 cm. En este capítulo la cámara se queda con el suelo, así que ves el rebote respecto a él. En su lugar, O mantiene el cuerpo fijo en pantalla.",
+      "p2": "Ahora los dos pies están en el aire, y el cuerpo vuela como una pelota lanzada. Según las cuentas del modelo, cada vuelo dura de 0,07 a 0,11 s. La cámara está detrás de ti y la trayectoria del pie está activada: el recorrido del pie derecho visto desde la cadera, un bucle, no el recorrido sobre el suelo. El botón Trayectoria del pie la apaga.",
+      "p3": "Tu cuerpo también rebota. El modelo estima la subida en unos 8 cm por paso al ritmo medio, calculada a partir de la fuerza medida. Los estudios de laboratorio midieron de 8 a 9 cm. En este capítulo la cámara se queda con el suelo, así que ves el rebote respecto a él. Con el botón Cámara que sigue, lo que queda fijo en pantalla es el cuerpo.",
       "p4": "Volvamos al control deslizante. Con un 10 por ciento más de pasos a la misma velocidad, en un estudio de laboratorio el rebote fue un 16 por ciento menor y la rodilla absorbió un tercio menos de energía al aterrizar. Con menos pasos y más largos, el rebote creció. La estimación del modelo da casi el mismo cambio. El estudio usó 45 corredores populares, pruebas cortas y no midió lesiones.",
       "p5": "<strong>Pruébalo:</strong> da pasos algo más rápidos y cortos en lugar de pasos largos y con mucho rebote, y empuja hacia atrás lo suficiente, no lo máximo. Subir la cadencia un 5 o un 10 por ciento durante unas salidas redujo la carga sobre la rodilla en pruebas cortas de laboratorio. Una revisión relaciona una menor extensión de la pierna al despegar con una mejor economía de carrera, es decir, menos energía gastada a la misma velocidad. Más corto no siempre es mejor: en una prueba antigua, cada corredor ya elegía un paso cercano al que menos gasta."
     },

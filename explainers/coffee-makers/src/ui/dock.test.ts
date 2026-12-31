@@ -18,10 +18,7 @@ describe('dock', () => {
     expect(MACHINE_CHOICES[0].select(store.getState())).toBe('espresso');
   });
 
-  it('toggles the cutaway on C and the labels on L', () => {
-    expect(VIEW_TOGGLES.map(({ view, shortcut }) => [view, shortcut])).toEqual([
-      ['cutaway', 'C'],
-      ['labels', 'L'],
-    ]);
+  it('toggles the cutaway and the labels', () => {
+    expect(VIEW_TOGGLES.map(({ view }) => view)).toEqual(['cutaway', 'labels']);
   });
 });

@@ -17,17 +17,17 @@
       "membrane": {
         "name": "Membran",
         "short": "Membran",
-        "hint": "Membran (M)"
+        "hint": "Membran"
       },
       "cutaway": {
         "name": "Durchsichtiger Kopf",
         "short": "Innen",
-        "hint": "Durchsichtiger Kopf (C)"
+        "hint": "Durchsichtiger Kopf"
       },
       "flow": {
         "name": "Protonen und Moleküle",
         "short": "Fluss",
-        "hint": "Protonen und Moleküle (W)"
+        "hint": "Protonen und Moleküle"
       },
       "labels": {
         "name": "Beschriftungen",

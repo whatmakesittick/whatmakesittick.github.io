@@ -88,17 +88,17 @@
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Show weight and lift as arrows (W)"
+        "hint": "Show weight and lift as arrows"
       },
       "airflow": {
         "name": "Airflow",
         "short": "Air",
-        "hint": "Show the air through the propellers and over the wing (A)"
+        "hint": "Show the air through the propellers and over the wing"
       },
       "cutaway": {
         "name": "Cutaway",
         "short": "Inside",
-        "hint": "See the motors, batteries and linkage inside (C)"
+        "hint": "See the motors, batteries and linkage inside"
       },
       "labels": {
         "name": "Labels",

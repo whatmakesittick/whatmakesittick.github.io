@@ -87,17 +87,17 @@
       "ground": {
         "name": "Boden",
         "short": "Boden",
-        "hint": "Boden und Fluss zeigen (G)"
+        "hint": "Boden und Fluss zeigen"
       },
       "flow": {
         "name": "Strömung von Suspension und Mörtel",
         "short": "Strömung",
-        "hint": "Fließende Suspension und Mörtel zeigen (S)"
+        "hint": "Fließende Suspension und Mörtel zeigen"
       },
       "forces": {
         "name": "Kräfte",
         "short": "Kräfte",
-        "hint": "Kräfte zeigen (W)"
+        "hint": "Kräfte zeigen"
       },
       "labels": {
         "name": "Beschriftungen",

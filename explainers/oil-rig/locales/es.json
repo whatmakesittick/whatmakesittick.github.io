@@ -36,17 +36,17 @@
       "cutaway": {
         "name": "Vista en corte",
         "short": "Corte",
-        "hint": "Vista en corte (C)"
+        "hint": "Vista en corte"
       },
       "mud": {
         "name": "Flujo de lodo",
         "short": "Lodo",
-        "hint": "Flujo de lodo (M)"
+        "hint": "Flujo de lodo"
       },
       "flow": {
         "name": "Pozo terminado",
         "short": "Terminado",
-        "hint": "Pozo terminado (W)"
+        "hint": "Pozo terminado"
       },
       "labels": {
         "name": "Etiquetas",

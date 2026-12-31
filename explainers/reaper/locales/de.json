@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "Schnittansicht",
         "short": "Schnitt",
-        "hint": "Schnittansicht (C)"
+        "hint": "Schnittansicht"
       },
       "links": {
         "name": "Funkverbindungen",
         "short": "Funk",
-        "hint": "Funkverbindungen (N)"
+        "hint": "Funkverbindungen"
       },
       "track": {
         "name": "Flugspur",
         "short": "Spur",
-        "hint": "Flugspur (T)"
+        "hint": "Flugspur"
       },
       "labels": {
         "name": "Beschriftungen",

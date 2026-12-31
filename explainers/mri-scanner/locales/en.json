@@ -82,12 +82,12 @@
       "cutaway": {
         "name": "Cutaway",
         "short": "Cutaway",
-        "hint": "Cutaway (C)"
+        "hint": "Cutaway"
       },
       "fieldLines": {
         "name": "Field lines",
         "short": "Field",
-        "hint": "Field lines (I)"
+        "hint": "Field lines"
       },
       "labels": {
         "name": "Labels",
@@ -208,7 +208,7 @@
       "title": "A tunnel that listens to your body",
       "p1": "This is an <strong>MRI scanner</strong>. MRI is short for magnetic resonance imaging. Its magnet has a strength of 1.5 tesla. The <strong>tesla</strong> is the unit for how strong a magnetic field is. You lie on the <strong>table</strong>, and it slides you into the <strong>bore</strong>, a tunnel about 70 cm wide. The machine around it is about 1.6 to 1.9 m long and weighs 3 to 6 tonnes.",
       "p2": "For a brain scan, a <strong>head coil</strong> sits around your head like a cage. It is an antenna with 20 to 64 small receivers. They listen for a faint radio echo from your body. The room is lined with copper sheet, so outside radio waves cannot drown out that echo. There are no X-rays here. The scanner's radio waves carry about 50 million times too little energy to knock an electron out of an atom.",
-      "p3": "Under the white <strong>cover</strong>, the parts sit one inside the other like rings. From the outside in, you find the magnet in its cold jacket, three <strong>gradient coils</strong> and the <strong>body coil</strong>, a radio antenna. Switch on the cutaway (C) to open a wedge of the magnet and see them. The next chapters take them one at a time.",
+      "p3": "Under the white <strong>cover</strong>, the parts sit one inside the other like rings. From the outside in, you find the magnet in its cold jacket, three <strong>gradient coils</strong> and the <strong>body coil</strong>, a radio antenna. Switch on the cutaway to open a wedge of the magnet and see them. The next chapters take them one at a time.",
       "p4": "The model plays one <strong>repetition</strong>. That is the short cycle a scan runs again and again to build one picture. Here one repetition lasts 0.5 to 2.5 s of real time, but the radio pulses inside it take only milliseconds. So the timeline is not to scale. The few milliseconds of pulses and echo fill about two thirds of it, and the long rest is squeezed into the last third. The timeline shows which step is playing, and the live readings show the real time. A whole head exam, with many pictures, takes about 30 to 45 minutes."
     },
     "magnet": {

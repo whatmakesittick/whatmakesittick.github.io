@@ -82,12 +82,12 @@
       "cutaway": {
         "name": "Vista en corte",
         "short": "Corte",
-        "hint": "Vista en corte (C)"
+        "hint": "Vista en corte"
       },
       "fieldLines": {
         "name": "Líneas de campo",
         "short": "Campo",
-        "hint": "Líneas de campo (I)"
+        "hint": "Líneas de campo"
       },
       "labels": {
         "name": "Etiquetas",
@@ -208,7 +208,7 @@
       "title": "Un túnel que escucha tu cuerpo",
       "p1": "Este es un <strong>escáner de resonancia magnética</strong>. Su imán crea un campo de 1,5 teslas. El <strong>tesla</strong> es la unidad que mide la intensidad de un campo magnético. Te tumbas en la <strong>camilla</strong>, que se desliza y te mete en el <strong>túnel</strong>, de unos 70 cm de ancho. La máquina que lo rodea mide entre 1,6 y 1,9 m de largo y pesa entre 3 y 6 toneladas.",
       "p2": "Para explorar el cerebro, una <strong>bobina de cabeza</strong> te rodea el cráneo como una jaula. Es una antena que lleva entre 20 y 64 receptores pequeños. Escuchan un eco de radio muy débil que sale de tu cuerpo. La sala está forrada de chapa de cobre para que las ondas de radio de fuera no tapen ese eco. Aquí no hay rayos X. Las ondas de radio del escáner llevan unos 50 millones de veces menos energía de la necesaria para arrancarle un electrón a un átomo.",
-      "p3": "Bajo la <strong>carcasa</strong> blanca, las piezas van una dentro de otra, como anillos. De fuera hacia dentro están el imán en su funda fría, tres <strong>bobinas de gradiente</strong> y la <strong>bobina corporal</strong>, una antena de radio. Activa la vista en corte (C) para quitar una cuña del imán y verlas. Los capítulos siguientes las explican una a una.",
+      "p3": "Bajo la <strong>carcasa</strong> blanca, las piezas van una dentro de otra, como anillos. De fuera hacia dentro están el imán en su funda fría, tres <strong>bobinas de gradiente</strong> y la <strong>bobina corporal</strong>, una antena de radio. Activa la vista en corte para quitar una cuña del imán y verlas. Los capítulos siguientes las explican una a una.",
       "p4": "El modelo muestra una <strong>repetición</strong>. Es el ciclo corto que el escáner repite una y otra vez para formar una imagen. Aquí, una repetición dura de 0,5 a 2,5 s de tiempo real, pero los pulsos de radio que contiene duran solo milisegundos. Por eso la línea de tiempo no está a escala. Los pocos milisegundos de pulsos y eco ocupan unos dos tercios de ella, y el largo reposo se comprime en el último tercio. La línea de tiempo indica qué paso está en marcha, y los datos en directo muestran el tiempo real. Un examen completo de la cabeza, con muchas imágenes, dura unos 30 a 45 minutos."
     },
     "magnet": {

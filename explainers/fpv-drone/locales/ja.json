@@ -17,17 +17,17 @@
       "links": {
         "name": "無線リンク",
         "short": "無線",
-        "hint": "無線リンク（N）"
+        "hint": "無線リンク"
       },
       "track": {
         "name": "飛行経路",
         "short": "経路",
-        "hint": "飛行経路（T）"
+        "hint": "飛行経路"
       },
       "arrows": {
         "name": "回転方向",
         "short": "矢印",
-        "hint": "回転方向（A）"
+        "hint": "回転方向"
       },
       "labels": {
         "name": "ラベル",

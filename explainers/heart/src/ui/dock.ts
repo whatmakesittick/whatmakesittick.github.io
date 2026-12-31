@@ -11,8 +11,8 @@ const CONDUCTION_ICON = '<path d="M2.5 12.5h4l2-5 3.5 10 2.5-7 1.5 2h5.5" />';
 export const HEART_CHOICES: readonly Choice<HeartStoreState>[] = [];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('flow', 'W', FLOW_ICON),
-  viewToggle('conduction', 'E', CONDUCTION_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('cutaway', CUTAWAY_ICON),
+  viewToggle('flow', FLOW_ICON),
+  viewToggle('conduction', CONDUCTION_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

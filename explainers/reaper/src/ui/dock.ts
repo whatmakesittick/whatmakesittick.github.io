@@ -14,7 +14,6 @@ export const REAPER_CHOICES: readonly Choice<ReaperStoreState>[] = [
   {
     id: 'load',
     labelKey: 'controls.load.label',
-    shortcut: 'W',
     options: LOAD_IDS.map((load) => ({ value: load, labelKey: `controls.loadOptions.${load}` })),
     select: (state) => state.load,
     apply: (state, value) => state.setLoad(parseOption(value, LOAD_IDS)),
@@ -22,8 +21,8 @@ export const REAPER_CHOICES: readonly Choice<ReaperStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('links', 'N', LINKS_ICON),
-  viewToggle('track', 'T', TRACK_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('cutaway', CUTAWAY_ICON),
+  viewToggle('links', LINKS_ICON),
+  viewToggle('track', TRACK_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

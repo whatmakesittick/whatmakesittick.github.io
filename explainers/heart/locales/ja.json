@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "断面表示",
         "short": "断面",
-        "hint": "断面表示（C）"
+        "hint": "断面表示"
       },
       "flow": {
         "name": "血液の流れ",
         "short": "流れ",
-        "hint": "血液の流れ（W）"
+        "hint": "血液の流れ"
       },
       "conduction": {
         "name": "電気信号の通り道",
         "short": "信号",
-        "hint": "電気信号の通り道（E）"
+        "hint": "電気信号の通り道"
       },
       "labels": {
         "name": "ラベル",

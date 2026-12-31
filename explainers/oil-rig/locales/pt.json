@@ -36,17 +36,17 @@
       "cutaway": {
         "name": "Vista em corte",
         "short": "Corte",
-        "hint": "Vista em corte (C)"
+        "hint": "Vista em corte"
       },
       "mud": {
         "name": "Circulação do fluido",
         "short": "Fluido",
-        "hint": "Circulação do fluido (M)"
+        "hint": "Circulação do fluido"
       },
       "flow": {
         "name": "Poço pronto",
         "short": "Pronto",
-        "hint": "Poço pronto (W)"
+        "hint": "Poço pronto"
       },
       "labels": {
         "name": "Rótulos",

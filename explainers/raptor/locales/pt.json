@@ -17,22 +17,22 @@
       "cutaway": {
         "name": "Motor aberto",
         "short": "Corte",
-        "hint": "Motor aberto (C)"
+        "hint": "Motor aberto"
       },
       "flow": {
         "name": "Fluxo de propelentes",
         "short": "Fluxo",
-        "hint": "Fluxo de propelentes (W)"
+        "hint": "Fluxo de propelentes"
       },
       "flame": {
         "name": "Chama",
         "short": "Chama",
-        "hint": "Chama (P)"
+        "hint": "Chama"
       },
       "cluster": {
         "name": "Propulsor",
         "short": "Propulsor",
-        "hint": "Propulsor (B)"
+        "hint": "Propulsor"
       },
       "labels": {
         "name": "Rótulos",

@@ -17,17 +17,17 @@
       "membrane": {
         "name": "Membrana",
         "short": "Membrana",
-        "hint": "Membrana (M)"
+        "hint": "Membrana"
       },
       "cutaway": {
         "name": "Cabeça transparente",
         "short": "Por dentro",
-        "hint": "Cabeça transparente (C)"
+        "hint": "Cabeça transparente"
       },
       "flow": {
         "name": "Prótons e moléculas",
         "short": "Fluxo",
-        "hint": "Prótons e moléculas (W)"
+        "hint": "Prótons e moléculas"
       },
       "labels": {
         "name": "Rótulos",

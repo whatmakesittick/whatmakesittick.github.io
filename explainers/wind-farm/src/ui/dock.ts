@@ -15,7 +15,6 @@ export const WIND_FARM_CHOICES: readonly Choice<WindFarmStoreState>[] = [
   {
     id: 'siteWind',
     labelKey: 'controls.siteWind',
-    shortcut: 'W',
     options: SITE_WIND_IDS.map((site) => ({
       value: site,
       labelKey: `controls.siteWindOptions.${site}`,
@@ -26,8 +25,8 @@ export const WIND_FARM_CHOICES: readonly Choice<WindFarmStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('streamlines', 'A', STREAMLINES_ICON),
-  viewToggle('wakes', 'T', WAKES_ICON),
-  viewToggle('cables', 'C', CABLES_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('streamlines', STREAMLINES_ICON),
+  viewToggle('wakes', WAKES_ICON),
+  viewToggle('cables', CABLES_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

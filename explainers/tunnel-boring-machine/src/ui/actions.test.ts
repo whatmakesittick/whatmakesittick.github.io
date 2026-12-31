@@ -28,17 +28,12 @@ function current(store: TunnelStore, id: keyof typeof CHAPTER_ACTIONS): string |
 }
 
 describe('tunnel boring machine actions and dock', () => {
-  it('offers the soil in the dock and the four view toggles with their keys', () => {
-    expect(soilChoice).toMatchObject({ id: 'soil', labelKey: 'controls.soil', shortcut: 'O' });
+  it('offers the soil in the dock and the four view toggles', () => {
+    expect(soilChoice).toMatchObject({ id: 'soil', labelKey: 'controls.soil' });
     expect(soilChoice.options.map((option) => option.labelKey)).toEqual(
       SOIL_IDS.map((id) => `controls.soilOptions.${id}`),
     );
-    expect(VIEW_TOGGLES.map(({ view, shortcut }) => [view, shortcut])).toEqual([
-      ['ground', 'G'],
-      ['flow', 'S'],
-      ['forces', 'W'],
-      ['labels', 'L'],
-    ]);
+    expect(VIEW_TOGGLES.map(({ view }) => view)).toEqual(['ground', 'flow', 'forces', 'labels']);
   });
 
   it('keeps the soil from the dock or the chips across chapters', () => {

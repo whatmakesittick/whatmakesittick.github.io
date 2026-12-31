@@ -47,6 +47,7 @@
     },
     "playPause": "Reproduzir ou pausar",
     "speed": "Acelerar ou desacelerar",
+    "labels": "Ligar ou desligar os rótulos",
     "resetCamera": "Redefinir a câmera",
     "zoom": "Aproximar e afastar",
     "stepTime": "Voltar ou avançar um pouco, mais com Shift",

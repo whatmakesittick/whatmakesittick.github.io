@@ -78,17 +78,17 @@
       "wave": {
         "name": "Travelling wave",
         "short": "Wave",
-        "hint": "Travelling wave (W)"
+        "hint": "Travelling wave"
       },
       "gap": {
         "name": "Gap close-up",
         "short": "Gap",
-        "hint": "Gap close-up (G)"
+        "hint": "Gap close-up"
       },
       "ghost": {
         "name": "Ghost high-speed train",
         "short": "Ghost",
-        "hint": "Ghost high-speed train (H)"
+        "hint": "Ghost high-speed train"
       },
       "labels": {
         "name": "Labels",

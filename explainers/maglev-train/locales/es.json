@@ -78,17 +78,17 @@
       "wave": {
         "name": "Onda viajera",
         "short": "Onda",
-        "hint": "Onda viajera (W)"
+        "hint": "Onda viajera"
       },
       "gap": {
         "name": "Lupa sobre la separación",
         "short": "Lupa",
-        "hint": "Lupa sobre la separación (G)"
+        "hint": "Lupa sobre la separación"
       },
       "ghost": {
         "name": "Tren fantasma de alta velocidad",
         "short": "Fantasma",
-        "hint": "Tren fantasma de alta velocidad (H)"
+        "hint": "Tren fantasma de alta velocidad"
       },
       "labels": {
         "name": "Etiquetas",

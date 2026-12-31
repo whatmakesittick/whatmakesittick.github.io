@@ -17,17 +17,17 @@
       "links": {
         "name": "无线电链路",
         "short": "链路",
-        "hint": "无线电链路（N）"
+        "hint": "无线电链路"
       },
       "track": {
         "name": "飞行航迹",
         "short": "航迹",
-        "hint": "飞行航迹（T）"
+        "hint": "飞行航迹"
       },
       "arrows": {
         "name": "旋转方向",
         "short": "箭头",
-        "hint": "旋转方向（A）"
+        "hint": "旋转方向"
       },
       "labels": {
         "name": "标注",

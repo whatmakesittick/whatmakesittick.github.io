@@ -39,12 +39,12 @@
       "cutaway": {
         "name": "剖视",
         "short": "剖视",
-        "hint": "剖视（C）"
+        "hint": "剖视"
       },
       "gas": {
         "name": "气体着色",
         "short": "气体",
-        "hint": "气体着色（G）"
+        "hint": "气体着色"
       },
       "labels": {
         "name": "标注",
@@ -54,7 +54,7 @@
       "flow": {
         "name": "气流",
         "short": "气流",
-        "hint": "气流（W）"
+        "hint": "气流"
       }
     }
   },
@@ -225,12 +225,6 @@
   "keyboard": {
     "jumpToStroke": "跳到进气、压缩、做功或排气冲程",
     "step": "曲轴步进2°，按住 <kbd>Shift</kbd> 时步进15°",
-    "cutaway": "打开或关闭剖视",
-    "gas": "打开或关闭气体着色",
-    "labels": "打开或关闭标注",
-    "flow": "打开或关闭气流箭头",
-    "engineType": "在汽油机和柴油机之间切换",
-    "layout": "在单缸和直列四缸之间切换",
     "orbit": "绕发动机旋转视角"
   },
   "diagrams": {

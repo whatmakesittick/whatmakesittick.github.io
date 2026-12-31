@@ -87,17 +87,17 @@
       "ground": {
         "name": "Terrain",
         "short": "Terrain",
-        "hint": "Afficher le terrain et le fleuve (G)"
+        "hint": "Afficher le terrain et le fleuve"
       },
       "flow": {
         "name": "Circulation de la boue",
         "short": "Boue",
-        "hint": "Afficher la circulation de la boue et du mortier (S)"
+        "hint": "Afficher la circulation de la boue et du mortier"
       },
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Afficher les forces (W)"
+        "hint": "Afficher les forces"
       },
       "labels": {
         "name": "Étiquettes",

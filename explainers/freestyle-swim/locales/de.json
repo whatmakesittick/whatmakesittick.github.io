@@ -68,17 +68,17 @@
       "forces": {
         "name": "Kräfte",
         "short": "Kräfte",
-        "hint": "Kräfte an Händen und Körper (W)"
+        "hint": "Kräfte an Händen und Körper"
       },
       "underwater": {
         "name": "Unterwasseransicht",
         "short": "Unterwasser",
-        "hint": "Durchs Wasser sehen (U)"
+        "hint": "Durchs Wasser sehen"
       },
       "handPath": {
         "name": "Handweg",
         "short": "Handweg",
-        "hint": "Handweg (H)"
+        "hint": "Handweg"
       }
     }
   },

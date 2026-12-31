@@ -78,17 +78,17 @@
       "wave": {
         "name": "Onde progressive",
         "short": "Onde",
-        "hint": "Onde progressive (W)"
+        "hint": "Onde progressive"
       },
       "gap": {
         "name": "Gros plan sur l’entrefer",
         "short": "Entrefer",
-        "hint": "Gros plan sur l’entrefer (G)"
+        "hint": "Gros plan sur l’entrefer"
       },
       "ghost": {
         "name": "Train fantôme",
         "short": "Fantôme",
-        "hint": "Train fantôme (H)"
+        "hint": "Train fantôme"
       },
       "labels": {
         "name": "Étiquettes",

@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "断面表示",
         "short": "断面",
-        "hint": "断面表示（C）"
+        "hint": "断面表示"
       },
       "links": {
         "name": "無線通信",
         "short": "通信",
-        "hint": "無線通信（N）"
+        "hint": "無線通信"
       },
       "track": {
         "name": "飛行経路",
         "short": "経路",
-        "hint": "飛行経路（T）"
+        "hint": "飛行経路"
       },
       "labels": {
         "name": "ラベル",

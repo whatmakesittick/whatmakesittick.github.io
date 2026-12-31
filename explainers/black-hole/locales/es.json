@@ -17,12 +17,12 @@
       "disc": {
         "name": "Disco de acreción",
         "short": "Disco",
-        "hint": "Disco de acreción (D)"
+        "hint": "Disco de acreción"
       },
       "sheet": {
         "name": "Tela elástica",
         "short": "Tela",
-        "hint": "Tela elástica (S)"
+        "hint": "Tela elástica"
       },
       "labels": {
         "name": "Etiquetas",

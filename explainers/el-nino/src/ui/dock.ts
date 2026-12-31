@@ -14,7 +14,6 @@ export const EL_NINO_CHOICES: readonly Choice<ElNinoStoreState>[] = [
   {
     id: 'year',
     labelKey: 'controls.year',
-    shortcut: 'Y',
     options: YEAR_IDS.map((id) => ({ value: id, labelKey: `controls.yearOptions.${id}` })),
     select: (state) => shownYear(state) ?? NO_YEAR,
     apply: (state, value) => state.setYear(parseOption(value, YEAR_IDS)),
@@ -22,9 +21,9 @@ export const EL_NINO_CHOICES: readonly Choice<ElNinoStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
-  viewToggle('wind', 'W', WIND_ICON),
-  viewToggle('clouds', 'C', CLOUDS_ICON),
-  viewToggle('temperature', 'T', TEMPERATURE_ICON),
-  viewToggle('trueShape', 'S', TRUE_SHAPE_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('wind', WIND_ICON),
+  viewToggle('clouds', CLOUDS_ICON),
+  viewToggle('temperature', TEMPERATURE_ICON),
+  viewToggle('trueShape', TRUE_SHAPE_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

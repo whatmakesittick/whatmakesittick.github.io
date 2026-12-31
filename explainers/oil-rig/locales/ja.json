@@ -36,17 +36,17 @@
       "cutaway": {
         "name": "断面表示",
         "short": "断面",
-        "hint": "断面表示（C）"
+        "hint": "断面表示"
       },
       "mud": {
         "name": "泥水の流れ",
         "short": "泥水",
-        "hint": "泥水の流れ（M）"
+        "hint": "泥水の流れ"
       },
       "flow": {
         "name": "完成した坑井",
         "short": "完成",
-        "hint": "完成した坑井（W）"
+        "hint": "完成した坑井"
       },
       "labels": {
         "name": "ラベル",

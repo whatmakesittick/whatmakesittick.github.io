@@ -92,17 +92,17 @@
       "shell": {
         "name": "Carcaça",
         "short": "Carcaça",
-        "hint": "Mostrar a carcaça branca sobre os atuadores (S)"
+        "hint": "Mostrar a carcaça branca sobre os atuadores"
       },
       "forces": {
         "name": "Forças",
         "short": "Forças",
-        "hint": "Mostrar a reação do solo e os pontos de equilíbrio (W)"
+        "hint": "Mostrar a reação do solo e os pontos de equilíbrio"
       },
       "cables": {
         "name": "Cabos",
         "short": "Cabos",
-        "hint": "Mostrar os cabos que puxam os dedos (C)"
+        "hint": "Mostrar os cabos que puxam os dedos"
       },
       "labels": {
         "name": "Rótulos",

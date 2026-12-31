@@ -118,12 +118,12 @@
       "track": {
         "name": "Path of the dark spot",
         "short": "Path",
-        "hint": "Show the path of the dark spot (T)"
+        "hint": "Show the path of the dark spot"
       },
       "glasses": {
         "name": "Eclipse glasses",
         "short": "Glasses",
-        "hint": "Look through eclipse glasses (G)"
+        "hint": "Look through eclipse glasses"
       },
       "labels": {
         "name": "Labels",

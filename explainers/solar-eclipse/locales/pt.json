@@ -118,12 +118,12 @@
       "track": {
         "name": "Caminho da mancha escura",
         "short": "Caminho",
-        "hint": "Mostrar o caminho da mancha escura (T)"
+        "hint": "Mostrar o caminho da mancha escura"
       },
       "glasses": {
         "name": "Óculos de eclipse",
         "short": "Óculos",
-        "hint": "Olhar pelos óculos de eclipse (G)"
+        "hint": "Olhar pelos óculos de eclipse"
       },
       "labels": {
         "name": "Rótulos",

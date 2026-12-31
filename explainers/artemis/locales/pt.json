@@ -84,12 +84,12 @@
       "path": {
         "name": "Trajetória",
         "short": "Trajetória",
-        "hint": "Mostrar a trajetória (P)"
+        "hint": "Mostrar a trajetória"
       },
       "gone": {
         "name": "O que já se foi",
         "short": "O que já se foi",
-        "hint": "Mostrar as partes que já se foram (G)"
+        "hint": "Mostrar as partes que já se foram"
       },
       "labels": {
         "name": "Rótulos",

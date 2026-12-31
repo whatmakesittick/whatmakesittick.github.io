@@ -102,17 +102,17 @@
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Show the forces (W)"
+        "hint": "Show the forces"
       },
       "path": {
         "name": "Flight path",
         "short": "Path",
-        "hint": "Show the flight path (P)"
+        "hint": "Show the flight path"
       },
       "arms": {
         "name": "Catch arms",
         "short": "Arms",
-        "hint": "Fade the tower to show the arms (A)"
+        "hint": "Fade the tower to show the arms"
       },
       "labels": {
         "name": "Labels",

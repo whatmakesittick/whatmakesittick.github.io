@@ -88,17 +88,17 @@
       "forces": {
         "name": "Kräfte",
         "short": "Kräfte",
-        "hint": "Gewicht und Auftrieb als Pfeile zeigen (W)"
+        "hint": "Gewicht und Auftrieb als Pfeile zeigen"
       },
       "airflow": {
         "name": "Luftströmung",
         "short": "Luft",
-        "hint": "Luft durch die Propeller und über den Flügel zeigen (A)"
+        "hint": "Luft durch die Propeller und über den Flügel zeigen"
       },
       "cutaway": {
         "name": "Blick ins Innere",
         "short": "Innen",
-        "hint": "Motoren, Batterien und Gestänge im Inneren zeigen (C)"
+        "hint": "Motoren, Batterien und Gestänge im Inneren zeigen"
       },
       "labels": {
         "name": "Beschriftungen",

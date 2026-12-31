@@ -106,17 +106,17 @@
       "beams": {
         "name": "Funkstrahlen",
         "short": "Funk",
-        "hint": "Funkstrahlen zeigen (B)"
+        "hint": "Funkstrahlen zeigen"
       },
       "lasers": {
         "name": "Laserlicht",
         "short": "Laser",
-        "hint": "Laserlicht zwischen den Satelliten zeigen (S)"
+        "hint": "Laserlicht zwischen den Satelliten zeigen"
       },
       "net": {
         "name": "Alle Satelliten",
         "short": "Satelliten",
-        "hint": "Alle anderen Satelliten zeigen (N)"
+        "hint": "Alle anderen Satelliten zeigen"
       },
       "labels": {
         "name": "Beschriftungen",

@@ -17,17 +17,17 @@
       "sun": {
         "name": "Sonnenbahn",
         "short": "Sonne",
-        "hint": "Sonnenbahn (S)"
+        "hint": "Sonnenbahn"
       },
       "slice": {
         "name": "Vergrößerte Zelle",
         "short": "Zelle",
-        "hint": "Vergrößerte Zelle (M)"
+        "hint": "Vergrößerte Zelle"
       },
       "flow": {
         "name": "Stromfluss",
         "short": "Fluss",
-        "hint": "Stromfluss (W)"
+        "hint": "Stromfluss"
       },
       "labels": {
         "name": "Beschriftungen",

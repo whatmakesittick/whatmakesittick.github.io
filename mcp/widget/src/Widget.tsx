@@ -154,7 +154,7 @@ export function Widget({ host, loader, assetBase, packs, webgl }: WidgetProps) {
     },
   };
 
-  useKeyboard(actions, info, disc, sceneReady, canFullscreen || fullscreen ? stage : undefined);
+  useKeyboard(actions, disc, sceneReady, canFullscreen || fullscreen ? stage : undefined);
 
   const { style, touch } = frameOf(
     ctx,

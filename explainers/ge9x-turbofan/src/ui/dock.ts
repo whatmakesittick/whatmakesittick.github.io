@@ -1,9 +1,8 @@
-import type { Choice, ExtraShortcut, ViewToggle } from '@core/explainer';
+import type { Choice, ViewToggle } from '@core/explainer';
 import { LABELS_ICON } from '@core/ui/icons';
 import { parseOption } from '@core/ui/parse';
 import { viewToggle } from '@core/ui/viewToggles';
 import { CUTAWAY_IDS, STREAM_IDS } from '../ids';
-import { LEVER_NUDGE } from '../state';
 import type { EngineStoreState } from '../state';
 
 const PERSON_ICON =
@@ -23,7 +22,6 @@ export const ENGINE_CHOICES: readonly Choice<EngineStoreState>[] = [
   {
     id: 'cutaway',
     labelKey: 'controls.cutaway',
-    shortcut: 'C',
     options: CUTAWAY_IDS.map((id) => ({ value: id, labelKey: `controls.cutawayOptions.${id}` })),
     select: (state) => state.cutaway,
     apply: applyCutaway,
@@ -31,7 +29,6 @@ export const ENGINE_CHOICES: readonly Choice<EngineStoreState>[] = [
   {
     id: 'streams',
     labelKey: 'controls.streams',
-    shortcut: 'S',
     options: STREAM_IDS.map((id) => ({ value: id, labelKey: `controls.streamOptions.${id}` })),
     select: (state) => state.streams,
     apply: applyStreams,
@@ -39,17 +36,7 @@ export const ENGINE_CHOICES: readonly Choice<EngineStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('labels', 'L', LABELS_ICON),
-  viewToggle('person', 'P', PERSON_ICON),
-  viewToggle('reverser', 'D', REVERSER_ICON),
-];
-
-export const ENGINE_SHORTCUTS: readonly ExtraShortcut<EngineStoreState>[] = [
-  {
-    labelKey: 'gauge.lever',
-    keys: {
-      '[': (state) => state.setThrust(state.thrust - LEVER_NUDGE),
-      ']': (state) => state.setThrust(state.thrust + LEVER_NUDGE),
-    },
-  },
+  viewToggle('labels', LABELS_ICON),
+  viewToggle('person', PERSON_ICON),
+  viewToggle('reverser', REVERSER_ICON),
 ];

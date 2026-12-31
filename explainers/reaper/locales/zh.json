@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "剖面",
         "short": "剖面",
-        "hint": "剖面（C）"
+        "hint": "剖面"
       },
       "links": {
         "name": "无线电链路",
         "short": "链路",
-        "hint": "无线电链路（N）"
+        "hint": "无线电链路"
       },
       "track": {
         "name": "飞行航迹",
         "short": "航迹",
-        "hint": "飞行航迹（T）"
+        "hint": "飞行航迹"
       },
       "labels": {
         "name": "标注",

@@ -28,7 +28,6 @@ export const PIANO_CHOICES: readonly Choice<PianoStoreState>[] = [
   {
     id: 'touch',
     labelKey: 'controls.touch',
-    shortcut: 'T',
     options: TOUCH_IDS.map((id) => ({ value: id, labelKey: `controls.touchOptions.${id}` })),
     select: (state) => state.touch,
     apply: applyTouchChoice,
@@ -36,7 +35,6 @@ export const PIANO_CHOICES: readonly Choice<PianoStoreState>[] = [
   {
     id: 'pedal',
     labelKey: 'controls.pedal',
-    shortcut: 'P',
     options: PEDAL_IDS.map((id) => ({ value: id, labelKey: `controls.pedalOptions.${id}` })),
     select: (state) => state.pedal,
     apply: applyPedalChoice,
@@ -44,10 +42,10 @@ export const PIANO_CHOICES: readonly Choice<PianoStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle<DockViewId>[] = [
-  viewToggle('sound', 'S', SOUND_ICON),
-  viewToggle('wave', 'W', WAVE_ICON),
-  viewToggle('inset', 'I', INSET_ICON),
-  viewToggle('ghost', 'G', GHOST_ICON),
-  viewToggle('follow', 'O', FOLLOW_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('sound', SOUND_ICON),
+  viewToggle('wave', WAVE_ICON),
+  viewToggle('inset', INSET_ICON),
+  viewToggle('ghost', GHOST_ICON),
+  viewToggle('follow', FOLLOW_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

@@ -28,7 +28,7 @@
       "flow": {
         "name": "Luftströmung",
         "short": "Strömung",
-        "hint": "Luftströmung (W)"
+        "hint": "Luftströmung"
       }
     }
   },

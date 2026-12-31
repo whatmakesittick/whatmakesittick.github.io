@@ -30,12 +30,12 @@
       "rays": {
         "name": "Raios de luz",
         "short": "Raios",
-        "hint": "Raios de luz (Y)"
+        "hint": "Raios de luz"
       },
       "cutaway": {
         "name": "Vista em corte",
         "short": "Corte",
-        "hint": "Vista em corte (C)"
+        "hint": "Vista em corte"
       },
       "labels": {
         "name": "Rótulos",

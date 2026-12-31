@@ -104,22 +104,22 @@
       "nozzles": {
         "name": "Orientation des tuyères",
         "short": "Tuyères",
-        "hint": "Orientation des tuyères (N)"
+        "hint": "Orientation des tuyères"
       },
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Forces (W)"
+        "hint": "Forces"
       },
       "tank": {
         "name": "Coupe du réservoir",
         "short": "Réservoir",
-        "hint": "Coupe du réservoir (T)"
+        "hint": "Coupe du réservoir"
       },
       "ghost": {
         "name": "Trajectoire prévue",
         "short": "Trajectoire",
-        "hint": "Trajectoire prévue (G)"
+        "hint": "Trajectoire prévue"
       },
       "labels": {
         "name": "Étiquettes",

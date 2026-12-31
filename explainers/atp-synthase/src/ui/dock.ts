@@ -14,8 +14,8 @@ const FLOW_ICON =
 export const ATP_SYNTHASE_CHOICES: readonly Choice<AtpSynthaseStoreState>[] = [];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('membrane', 'M', MEMBRANE_ICON),
-  viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('flow', 'W', FLOW_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('membrane', MEMBRANE_ICON),
+  viewToggle('cutaway', CUTAWAY_ICON),
+  viewToggle('flow', FLOW_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

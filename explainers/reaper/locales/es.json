@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "Vista en corte",
         "short": "Corte",
-        "hint": "Vista en corte (C)"
+        "hint": "Vista en corte"
       },
       "links": {
         "name": "Enlaces de radio",
         "short": "Enlaces",
-        "hint": "Enlaces de radio (N)"
+        "hint": "Enlaces de radio"
       },
       "track": {
         "name": "Ruta de vuelo",
         "short": "Ruta",
-        "hint": "Ruta de vuelo (T)"
+        "hint": "Ruta de vuelo"
       },
       "labels": {
         "name": "Etiquetas",

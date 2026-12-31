@@ -53,12 +53,12 @@
       "pulses": {
         "name": "Click rings",
         "short": "Rings",
-        "hint": "Draw clicks and echoes as rings (P)"
+        "hint": "Draw clicks and echoes as rings"
       },
       "sound": {
         "name": "Sound",
         "short": "Sound",
-        "hint": "Hear recorded clicks, a buzz and a coda, with a computer-made blow and water (S)"
+        "hint": "Hear recorded clicks, a buzz and a coda, with a computer-made blow and water"
       }
     }
   },

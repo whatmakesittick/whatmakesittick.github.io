@@ -66,17 +66,17 @@
       "cutaway": {
         "name": "Vista en corte",
         "short": "Corte",
-        "hint": "Vista en corte (C)"
+        "hint": "Vista en corte"
       },
       "flow": {
         "name": "Flujo de gases y aceite",
         "short": "Flujo",
-        "hint": "Flujo de gases y aceite (W)"
+        "hint": "Flujo de gases y aceite"
       },
       "zone": {
         "name": "Zona de rebote",
         "short": "Zona",
-        "hint": "Zona de rebote (Z)"
+        "hint": "Zona de rebote"
       },
       "labels": {
         "name": "Etiquetas",
@@ -278,7 +278,7 @@
       "p2": "El <strong>pistón</strong> hace dos trabajos a la vez. Su parte de arriba trabaja en el <strong>cilindro</strong>, donde se quema el combustible. Su parte de abajo hace de bomba en el <strong>cárter</strong>, la caja cerrada que rodea el cigüeñal, más abajo. Cuando el pistón sube, el cárter se agranda y aspira mezcla fresca, es decir, combustible y aire mezclados. Cuando el pistón baja, el cárter se encoge y comprime esa mezcla.",
       "p3": "Sigue la vuelta en la barra de colores que hay bajo el modelo. Con el pistón casi arriba del todo, la chispa enciende la mezcla comprimida. El gas que arde empuja el pistón hacia abajo. La <strong>biela</strong> convierte ese empujón en giro. Es la expansión, el tiempo que da la fuerza. Al bajar, el pistón destapa unas aberturas en la pared del cilindro, llamadas lumbreras. Primero se abre la <strong>lumbrera de escape</strong>, y el gas quemado sale de golpe hacia el <strong>silenciador</strong>.",
       "p4": "Un instante después se abren también las <strong>lumbreras de transferencia</strong>. Son conductos que suben desde el cárter. La mezcla fresca comprimida sube por ellos. Al entrar, empuja los últimos restos de gas quemado hacia la lumbrera de escape. Esto se llama <strong>barrido</strong>. Cuando el pistón vuelve a subir, las lumbreras se cierran y el pistón comprime la mezcla nueva. Al mismo tiempo, por debajo, el cárter aspira la siguiente mezcla por la <strong>admisión</strong>.",
-      "p5": "A 9900 rpm, la chispa salta 165 veces por segundo. Cruza un hueco de 0,5 mm entre los dos electrodos de la bujía. Los fabricantes no publican exactamente cuándo se abren las lumbreras ni cuándo salta la chispa. Así que el modelo fija esos momentos a su manera, y la barra muestra cuánto has avanzado en la vuelta, no un ángulo exacto. Vista en corte (C) abre el motor. Flujo de gases y aceite (W) muestra por dónde van los gases."
+      "p5": "A 9900 rpm, la chispa salta 165 veces por segundo. Cruza un hueco de 0,5 mm entre los dos electrodos de la bujía. Los fabricantes no publican exactamente cuándo se abren las lumbreras ni cuándo salta la chispa. Así que el modelo fija esos momentos a su manera, y la barra muestra cuánto has avanzado en la vuelta, no un ángulo exacto. La opción Vista en corte abre el motor. La opción Flujo de gases y aceite muestra por dónde van los gases."
     },
     "fuel": {
       "title": "Combustible en cualquier posición",
@@ -293,7 +293,7 @@
       "p2": "Un motor frío necesita ayuda. La <strong>palanca del estrangulador</strong> cierra el estrangulador y deja el acelerador así, un poco abierto. Las motosierras más grandes tienen además una <strong>válvula de descompresión</strong>. Al apretarla, deja salir un poco del aire comprimido en el cilindro, y así cuesta menos tirar de la cuerda. Se cierra sola en cuanto el motor prende. Después pulsas la <strong>bomba de cebado</strong> unas 6 veces, o al menos 10 en algunas motosierras. No echa combustible en el cilindro. Saca el aire del conducto de combustible y hace subir el combustible hasta el carburador.",
       "p3": "Ahora agarra el <strong>tirador de arranque</strong>. Su <strong>cuerda de arranque</strong> va enrollada en una <strong>polea de arranque</strong>. Unos pequeños ganchos, los <strong>trinquetes</strong>, unen la polea al <strong>volante</strong>, una rueda que va en el extremo del cigüeñal. Tira despacio hasta que notes que enganchan, y entonces tira rápido. Cada tirón le da unas cuantas vueltas al cigüeñal. Nunca te enrolles la cuerda en la mano ni la saques hasta el final. Tampoco la sueltes de golpe: acompáñala mientras un resorte la recoge. Y nunca arranques la motosierra en el aire, empujándola lejos de ti mientras tiras.",
       "p4": "El volante no solo gira. Sus aletas son el ventilador que enfría el motor. Lleva unos imanes que pasan junto a la <strong>bobina de encendido</strong>, a solo 0,25 mm, y crean la chispa. Por eso la motosierra no necesita batería. Elige Arrancar en frío para ver un arranque completo. El primer tirón acaba en un petardeo: el motor prende una vez y se para. Ese petardeo te dice que es hora de abrir el estrangulador, porque una motosierra nunca funciona con el estrangulador cerrado del todo. Si sigues tirando con el estrangulador cerrado después del petardeo, ahogas el motor.",
-      "p5": "Con el segundo tirón, el motor arranca en ralentí acelerado, un poco más rápido que el ralentí normal, y todavía con el freno puesto. Dale un toque al gatillo del acelerador y el motor baja al ralentí. Solo entonces quitas el freno. Si la cadena sigue girando al ralentí, hay que ajustar la motosierra. El modelo enseña los pasos, no su ritmo real. El tirón va a una velocidad que puedes seguir, y la cámara lenta empieza cuando el motor ya funciona. Los fabricantes no publican a qué velocidad gira el motor con cada tirón, ni en ralentí acelerado, así que ahí el indicador muestra palabras. Vista en corte (C) quita la tapa del arrancador, y la distancia entre imán y bobina se dibuja más grande que en la realidad para que puedas verla."
+      "p5": "Con el segundo tirón, el motor arranca en ralentí acelerado, un poco más rápido que el ralentí normal, y todavía con el freno puesto. Dale un toque al gatillo del acelerador y el motor baja al ralentí. Solo entonces quitas el freno. Si la cadena sigue girando al ralentí, hay que ajustar la motosierra. El modelo enseña los pasos, no su ritmo real. El tirón va a una velocidad que puedes seguir, y la cámara lenta empieza cuando el motor ya funciona. Los fabricantes no publican a qué velocidad gira el motor con cada tirón, ni en ralentí acelerado, así que ahí el indicador muestra palabras. La opción Vista en corte quita la tapa del arrancador, y la distancia entre imán y bobina se dibuja más grande que en la realidad para que puedas verla."
     },
     "clutch": {
       "title": "Por qué la cadena se para al ralentí",
@@ -312,7 +312,7 @@
     },
     "kickback": {
       "title": "El cuarto superior de la punta",
-      "p1": "La parte más peligrosa de una motosierra es el cuarto superior de la punta de la espada, la <strong>zona de rebote</strong>. Zona de rebote (Z) la pinta de rojo. Si la cadena en marcha toca madera ahí, los dientes pueden engancharse. Entonces la espada sale lanzada hacia arriba y hacia atrás, hacia ti, en un instante. Esto es el <strong>rebote</strong>. Según las mediciones, una motosierra de gasolina puede girar a más de 1000° por segundo.",
+      "p1": "La parte más peligrosa de una motosierra es el cuarto superior de la punta de la espada, la <strong>zona de rebote</strong>. La opción Zona de rebote la pinta de rojo. Si la cadena en marcha toca madera ahí, los dientes pueden engancharse. Entonces la espada sale lanzada hacia arriba y hacia atrás, hacia ti, en un instante. Esto es el <strong>rebote</strong>. Según las mediciones, una motosierra de gasolina puede girar a más de 1000° por segundo.",
       "p2": "Una persona necesita unos 0,1 a 0,2 s para reaccionar. Para entonces, la espada ya puede haber girado lo bastante como para alcanzarte. Así que los reflejos no bastan para salvarte. Además, el rebote tiene dos parientes cercanos. Si se engancha la cadena de la parte de abajo de la espada, el <strong>tirón</strong> arrastra la motosierra hacia delante. Si se engancha la de arriba, el <strong>retroceso</strong> empuja la motosierra hacia atrás en línea recta.",
       "p3": "La respuesta es el <strong>freno de cadena</strong>. Una <strong>cinta de freno</strong> de acero rodea la campana del embrague. Cuando tu mano izquierda empuja hacia delante el <strong>protector de mano delantero</strong>, un resorte tensa la cinta de golpe. La cinta aprieta la campana, y la cadena se para en una fracción de segundo. En un rebote fuerte, el protector puede saltar solo. La motosierra se levanta de golpe, pero el protector sigue moviéndose por inercia, igual que todo lo que se mueve tiende a seguir moviéndose. Por eso se va hacia delante. Es el freno por inercia.",
       "p4": "Elige Mostrar un rebote para ver uno fuerte, a cámara lenta y más pequeño que en la realidad. Mira cómo el protector salta hacia delante y la cinta aprieta la campana. En el modelo, la cadena se para al momento. Pero no todos los rebotes activan el freno por sí solos. Uno más suave puede necesitar tu mano. El freno reduce el riesgo, pero no puede impedir el rebote en sí. El <strong>captor de cadena</strong>, un gancho bajo la espada, atrapa la cadena si se rompe o se sale. Y la cadena de bajo rebote, que en Norteamérica se vende con una etiqueta verde, también reduce el riesgo.",

@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Explainer } from '../explainer';
+import type { Timeline } from '../explainer';
 import { initI18n } from '../i18n';
 import { characterKeysOn, setCharacterKeys } from './characterKeys';
 import { requireElement } from './dom';
@@ -7,14 +7,10 @@ import { explainerShortcuts, modelShortcuts, openSearch } from './pageShortcuts'
 import { mountShortcuts } from './shortcuts';
 
 const chapters = { next: vi.fn(() => true), previous: vi.fn(() => true) };
-const explainer = {
-  timeline: { phases: [{ jumpLabelKey: 'a' }, { jumpLabelKey: 'b' }], phasesLabelKey: 'jump' },
-  dock: {
-    choices: [{ labelKey: 'fuel', shortcut: 'E' }, { labelKey: 'silent' }],
-    toggles: [{ nameKey: 'labels', shortcut: 'L' }],
-  },
-  shortcuts: [{ labelKey: 'lever', keys: { '[': vi.fn(), ']': vi.fn() } }],
-} as unknown as Explainer;
+const timeline = {
+  phases: [{ jumpLabelKey: 'a' }, { jumpLabelKey: 'b' }],
+  phasesLabelKey: 'jump',
+} as unknown as Timeline;
 
 function press(key: string, init: KeyboardEventInit = {}, target: EventTarget = document.body) {
   target.dispatchEvent(
@@ -49,7 +45,7 @@ describe('keyboard shortcuts', () => {
     unmount = mountShortcuts(
       document,
       explainerShortcuts(document, chapters),
-      modelShortcuts(explainer),
+      modelShortcuts(timeline),
     );
   });
 
@@ -86,9 +82,7 @@ describe('keyboard shortcuts', () => {
       '← →',
       '↑ ↓',
       '1 2',
-      'E',
       'L',
-      '[ ]',
       'R',
       'F',
       'J K',

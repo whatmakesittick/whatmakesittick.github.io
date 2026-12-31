@@ -37,17 +37,17 @@
       "dial": {
         "name": "Caja y esfera",
         "short": "Esfera",
-        "hint": "Caja y esfera (D)"
+        "hint": "Caja y esfera"
       },
       "bridges": {
         "name": "Puentes",
         "short": "Puentes",
-        "hint": "Puentes (B)"
+        "hint": "Puentes"
       },
       "energy": {
         "name": "Camino de la energía",
         "short": "Energía",
-        "hint": "Camino de la energía (E)"
+        "hint": "Camino de la energía"
       },
       "labels": {
         "name": "Etiquetas",

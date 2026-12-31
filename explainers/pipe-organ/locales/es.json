@@ -74,17 +74,17 @@
       "sound": {
         "name": "Sonido",
         "short": "Sonido",
-        "hint": "Oír los tubos con la tecla pulsada (S)"
+        "hint": "Oír los tubos con la tecla pulsada"
       },
       "wind": {
         "name": "Viento",
         "short": "Viento",
-        "hint": "Mostrar el aire en movimiento (W)"
+        "hint": "Mostrar el aire en movimiento"
       },
       "cutaway": {
         "name": "Corte",
         "short": "Corte",
-        "hint": "Ver el órgano por dentro (C)"
+        "hint": "Ver el órgano por dentro"
       },
       "labels": {
         "name": "Etiquetas",

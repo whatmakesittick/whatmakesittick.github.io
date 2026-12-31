@@ -39,12 +39,12 @@
       "cutaway": {
         "name": "Schnittansicht",
         "short": "Schnitt",
-        "hint": "Schnittansicht (C)"
+        "hint": "Schnittansicht"
       },
       "gas": {
         "name": "Gasfarben",
         "short": "Gas",
-        "hint": "Gasfarben (G)"
+        "hint": "Gasfarben"
       },
       "labels": {
         "name": "Beschriftungen",
@@ -54,7 +54,7 @@
       "flow": {
         "name": "Gasströmung",
         "short": "Strömung",
-        "hint": "Gasströmung (W)"
+        "hint": "Gasströmung"
       }
     }
   },
@@ -225,12 +225,6 @@
   "keyboard": {
     "jumpToStroke": "Zu Ansaugen, Verdichten, Arbeiten oder Ausstoßen springen",
     "step": "Kurbelwelle um 2° drehen, mit <kbd>Umschalt</kbd> um 15°",
-    "cutaway": "Schnittansicht ein oder aus",
-    "gas": "Gasfarben ein oder aus",
-    "labels": "Beschriftungen ein oder aus",
-    "flow": "Strömungspfeile ein oder aus",
-    "engineType": "Zwischen Benzin und Diesel wechseln",
-    "layout": "Zwischen einem Zylinder und dem Reihenvierer wechseln",
     "orbit": "Um den Motor kreisen"
   },
   "diagrams": {

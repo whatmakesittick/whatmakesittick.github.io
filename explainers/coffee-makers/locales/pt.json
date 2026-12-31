@@ -69,7 +69,7 @@
       "cutaway": {
         "name": "Corte",
         "short": "Corte",
-        "hint": "Abrir as máquinas ao meio (C)"
+        "hint": "Abrir as máquinas ao meio"
       },
       "labels": {
         "name": "Nomes das peças",

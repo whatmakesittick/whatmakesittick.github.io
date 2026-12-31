@@ -87,17 +87,17 @@
       "ground": {
         "name": "Ground",
         "short": "Ground",
-        "hint": "Show the ground and the river (G)"
+        "hint": "Show the ground and the river"
       },
       "flow": {
         "name": "Slurry flow",
         "short": "Flow",
-        "hint": "Show the slurry and grout flowing (S)"
+        "hint": "Show the slurry and grout flowing"
       },
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Show the forces (W)"
+        "hint": "Show the forces"
       },
       "labels": {
         "name": "Labels",

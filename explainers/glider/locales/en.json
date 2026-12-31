@@ -23,12 +23,12 @@
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Forces (W)"
+        "hint": "Forces"
       },
       "air": {
         "name": "Moving air",
         "short": "Air",
-        "hint": "Moving air (A)"
+        "hint": "Moving air"
       },
       "labels": {
         "name": "Labels",

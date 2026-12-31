@@ -47,6 +47,7 @@
     },
     "playPause": "Play or pause",
     "speed": "Speed up or slow down",
+    "labels": "Labels on or off",
     "resetCamera": "Reset the camera",
     "zoom": "Zoom in and out",
     "stepTime": "Step back or forward, further with Shift",

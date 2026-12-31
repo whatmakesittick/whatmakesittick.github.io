@@ -4,8 +4,6 @@ import { DOCK_VIEW_IDS, MACHINE_IDS } from '../ids';
 import { createEuvStore } from '../state';
 import { EUV_CHOICES, VIEW_TOGGLES } from './dock';
 
-const SHORTCUTS = ['B', 'L', 'C', 'I', 'O'];
-
 describe('euv dock', () => {
   it('offers one machine choice with three options', () => {
     expect(EUV_CHOICES.map((choice) => choice.id)).toEqual(['machine']);
@@ -21,9 +19,8 @@ describe('euv dock', () => {
     expect(machine.select(store.getState())).toBe('exe5000');
   });
 
-  it('toggles beam, labels, cutaway, insets and follow with their keys', () => {
+  it('toggles beam, labels, cutaway, insets and follow', () => {
     expect(VIEW_TOGGLES.map((toggle) => toggle.view)).toEqual([...DOCK_VIEW_IDS]);
-    expect(VIEW_TOGGLES.map((toggle) => toggle.shortcut)).toEqual(SHORTCUTS);
   });
 
   it('has an English name, short label and hint for every toggle', () => {

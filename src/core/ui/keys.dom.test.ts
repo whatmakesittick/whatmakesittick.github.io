@@ -15,7 +15,6 @@ describe('pressedKey', () => {
     ['Ukrainian', press('д', 'KeyL'), 'l'],
     ['Ukrainian slash', press('.', 'Slash'), '/'],
     ['Ukrainian question mark', press('?', 'Digit7', shifted), '?'],
-    ['Ukrainian bracket', press('х', 'BracketLeft'), '['],
     ['Ukrainian with Shift', press('Т', 'KeyN', shifted), 'shift+n'],
     ['French letter moved to another place', press('a', 'KeyQ'), 'a'],
     ['French digit without Shift', press('"', 'Digit3'), '3'],

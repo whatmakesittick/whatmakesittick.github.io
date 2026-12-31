@@ -47,6 +47,7 @@
     },
     "playPause": "Reproducir o pausar",
     "speed": "Subir o bajar la velocidad",
+    "labels": "Activar o desactivar las etiquetas",
     "resetCamera": "Restablecer la cámara",
     "zoom": "Acercar y alejar",
     "stepTime": "Retroceder o avanzar un poco, más con Mayús",

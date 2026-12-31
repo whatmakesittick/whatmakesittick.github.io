@@ -25,7 +25,6 @@ export const ORGAN_CHOICES: readonly Choice<PipeOrganStoreState>[] = [
   {
     id: 'note',
     labelKey: 'controls.note',
-    shortcut: 'N',
     options: NOTE_OPTIONS.map((value) => ({ value, labelKey: noteOptionKey(value) })),
     select: (state) => String(state.note),
     apply: (state, value) => state.setNote(Number(parseOption(value, NOTE_OPTIONS))),
@@ -33,7 +32,6 @@ export const ORGAN_CHOICES: readonly Choice<PipeOrganStoreState>[] = [
   {
     id: 'stops',
     labelKey: 'controls.stops',
-    shortcut: 'P',
     options: REGISTRATION_IDS.map((id) => ({ value: id, labelKey: `controls.stopOptions.${id}` })),
     select: (state) => registrationOf(state.stops) ?? '',
     apply: (state, value) => state.setStops(REGISTRATIONS[parseOption(value, REGISTRATION_IDS)]),
@@ -41,8 +39,8 @@ export const ORGAN_CHOICES: readonly Choice<PipeOrganStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
-  viewToggle('sound', 'S', SOUND_ICON),
-  viewToggle('wind', 'W', WIND_ICON),
-  viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('sound', SOUND_ICON),
+  viewToggle('wind', WIND_ICON),
+  viewToggle('cutaway', CUTAWAY_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

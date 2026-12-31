@@ -14,7 +14,6 @@ export const MICROSCOPE_CHOICES: readonly Choice<MicroscopeStoreState>[] = [
   {
     id: 'objective',
     labelKey: 'controls.objective',
-    shortcut: 'O',
     options: OBJECTIVE_IDS.map((id) => ({ value: id, labelKey: OBJECTIVE_KEYS[id] })),
     select: (state) => state.objective,
     apply: (state, value) => state.setObjective(parseOption(value, OBJECTIVE_IDS)),
@@ -22,7 +21,6 @@ export const MICROSCOPE_CHOICES: readonly Choice<MicroscopeStoreState>[] = [
   {
     id: 'eyepiece',
     labelKey: 'controls.eyepiece',
-    shortcut: 'E',
     options: EYEPIECE_IDS.map((id) => ({ value: id, labelKey: EYEPIECE_KEYS[id] })),
     select: (state) => state.eyepiece,
     apply: (state, value) => state.setEyepiece(parseOption(value, EYEPIECE_IDS)),
@@ -30,7 +28,7 @@ export const MICROSCOPE_CHOICES: readonly Choice<MicroscopeStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('rays', 'Y', RAYS_ICON),
-  viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('rays', RAYS_ICON),
+  viewToggle('cutaway', CUTAWAY_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

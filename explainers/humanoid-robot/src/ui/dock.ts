@@ -19,7 +19,6 @@ export const ROBOT_CHOICES: readonly Choice<HumanoidRobotStoreState>[] = [
   {
     id: 'fit',
     labelKey: 'controls.fit',
-    shortcut: 'P',
     options: FIT_IDS.map((id) => ({
       value: id,
       labelKey: `controls.fitOptions.${id}`,
@@ -30,8 +29,8 @@ export const ROBOT_CHOICES: readonly Choice<HumanoidRobotStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
-  viewToggle('shell', 'S', SHELL_ICON),
-  viewToggle('forces', 'W', FORCES_ICON),
-  viewToggle('cables', 'C', CABLES_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('shell', SHELL_ICON),
+  viewToggle('forces', FORCES_ICON),
+  viewToggle('cables', CABLES_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

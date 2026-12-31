@@ -30,12 +30,12 @@
       "rays": {
         "name": "Lichtstrahlen",
         "short": "Strahlen",
-        "hint": "Lichtstrahlen (Y)"
+        "hint": "Lichtstrahlen"
       },
       "cutaway": {
         "name": "Schnittansicht",
         "short": "Schnitt",
-        "hint": "Schnittansicht (C)"
+        "hint": "Schnittansicht"
       },
       "labels": {
         "name": "Beschriftungen",

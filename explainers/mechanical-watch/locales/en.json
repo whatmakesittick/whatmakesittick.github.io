@@ -37,17 +37,17 @@
       "dial": {
         "name": "Case and dial",
         "short": "Dial",
-        "hint": "Case and dial (D)"
+        "hint": "Case and dial"
       },
       "bridges": {
         "name": "Bridges",
         "short": "Bridges",
-        "hint": "Bridges (B)"
+        "hint": "Bridges"
       },
       "energy": {
         "name": "Energy path",
         "short": "Energy",
-        "hint": "Energy path (E)"
+        "hint": "Energy path"
       },
       "labels": {
         "name": "Labels",

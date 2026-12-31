@@ -68,17 +68,17 @@
       "forces": {
         "name": "受力",
         "short": "受力",
-        "hint": "手和身体受的力（W）"
+        "hint": "手和身体受的力"
       },
       "underwater": {
         "name": "透明水",
         "short": "透明",
-        "hint": "透过水面看水下（U）"
+        "hint": "透过水面看水下"
       },
       "handPath": {
         "name": "手的轨迹",
         "short": "轨迹",
-        "hint": "手的轨迹（H）"
+        "hint": "手的轨迹"
       }
     }
   },

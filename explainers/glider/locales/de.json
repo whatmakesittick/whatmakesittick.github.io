@@ -23,12 +23,12 @@
       "forces": {
         "name": "Kräfte",
         "short": "Kräfte",
-        "hint": "Kräfte (W)"
+        "hint": "Kräfte"
       },
       "air": {
         "name": "Luftbewegung",
         "short": "Luft",
-        "hint": "Luftbewegung (A)"
+        "hint": "Luftbewegung"
       },
       "labels": {
         "name": "Beschriftungen",

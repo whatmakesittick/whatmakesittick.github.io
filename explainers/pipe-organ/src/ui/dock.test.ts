@@ -6,11 +6,8 @@ import { ORGAN_CHOICES, VIEW_TOGGLES } from './dock';
 const [note, stops] = ORGAN_CHOICES;
 
 describe('dock', () => {
-  it('offers five Cs on N and four registrations on P', () => {
-    expect(ORGAN_CHOICES.map(({ id, shortcut }) => [id, shortcut])).toEqual([
-      ['note', 'N'],
-      ['stops', 'P'],
-    ]);
+  it('offers five Cs and four registrations', () => {
+    expect(ORGAN_CHOICES.map(({ id }) => id)).toEqual(['note', 'stops']);
     expect(note.options.map((option) => option.labelKey)).toEqual(
       ['c2', 'c3', 'c4', 'c5', 'c6'].map((id) => `controls.noteOptions.${id}`),
     );
@@ -34,11 +31,6 @@ describe('dock', () => {
   });
 
   it('toggles sound, wind, cutaway and labels', () => {
-    expect(VIEW_TOGGLES.map(({ view, shortcut }) => [view, shortcut])).toEqual([
-      ['sound', 'S'],
-      ['wind', 'W'],
-      ['cutaway', 'C'],
-      ['labels', 'L'],
-    ]);
+    expect(VIEW_TOGGLES.map(({ view }) => view)).toEqual(['sound', 'wind', 'cutaway', 'labels']);
   });
 });

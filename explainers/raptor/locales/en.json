@@ -17,22 +17,22 @@
       "cutaway": {
         "name": "Cut open",
         "short": "Cut",
-        "hint": "Cut open (C)"
+        "hint": "Cut open"
       },
       "flow": {
         "name": "Propellant flow",
         "short": "Flow",
-        "hint": "Propellant flow (W)"
+        "hint": "Propellant flow"
       },
       "flame": {
         "name": "Flame",
         "short": "Flame",
-        "hint": "Flame (P)"
+        "hint": "Flame"
       },
       "cluster": {
         "name": "Booster",
         "short": "Booster",
-        "hint": "Booster (B)"
+        "hint": "Booster"
       },
       "labels": {
         "name": "Labels",

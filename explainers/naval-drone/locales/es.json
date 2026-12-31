@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "Vista en corte",
         "short": "Corte",
-        "hint": "Vista en corte (C)"
+        "hint": "Vista en corte"
       },
       "flow": {
         "name": "Flujo de agua",
         "short": "Flujo",
-        "hint": "Flujo de agua (W)"
+        "hint": "Flujo de agua"
       },
       "links": {
         "name": "Enlaces de radio",
         "short": "Enlaces",
-        "hint": "Enlaces de radio (N)"
+        "hint": "Enlaces de radio"
       },
       "labels": {
         "name": "Etiquetas",
@@ -235,7 +235,7 @@
     "overview": {
       "title": "Una lancha rápida sin nadie a bordo",
       "p1": "Esto es un <strong>Magura V5</strong>, un dron naval ucraniano: una lancha rápida sin nadie a bordo. Lo fabrica la empresa estatal SpetsTechnoExport para el GUR, la inteligencia militar de Ucrania, y se presentó en julio de 2023. Mide 5,5 m de largo, asoma solo 0,5 m sobre el agua y pesa menos de una tonelada. Un piloto lo guía por satélite desde muy lejos.",
-      "p2": "Por fuera ves un <strong>casco</strong> bajo y gris de material compuesto, tejido de fibra en resina. Sobre el carenado elevado de popa van dos <strong>antenas Starlink</strong> y una <strong>antena de satélite de reserva</strong>; hacia la proa, una <strong>cúpula</strong> baja con una cámara térmica y una <strong>cámara de proa</strong> fija. La mueve el <strong>propulsor de chorro</strong> de la popa. Dentro hay un compartimento de carga para hasta 320 kg, los depósitos de combustible y el motor en una cubeta sobre espuma, con la electrónica encima. Activa la vista en corte (C) para verlos, o espera al capítulo del propulsor.",
+      "p2": "Por fuera ves un <strong>casco</strong> bajo y gris de material compuesto, tejido de fibra en resina. Sobre el carenado elevado de popa van dos <strong>antenas Starlink</strong> y una <strong>antena de satélite de reserva</strong>; hacia la proa, una <strong>cúpula</strong> baja con una cámara térmica y una <strong>cámara de proa</strong> fija. La mueve el <strong>propulsor de chorro</strong> de la popa. Dentro hay un compartimento de carga para hasta 320 kg, los depósitos de combustible y el motor en una cubeta sobre espuma, con la electrónica encima. Activa la vista en corte para verlos, o espera al capítulo del propulsor.",
       "p3": "El modelo sigue un <strong>recorrido</strong>. La lancha sale de una rampa, se pone a planear y navega a 22 nudos, unos 41 km/h; un nudo es una milla náutica por hora. Luego acelera a 42 nudos, unos 78 km/h, con otras dos lanchas, hasta que su proa llega a un buque gris fondeado.",
       "p4": "A velocidad normal, la lancha va tan rápido como una real, pero el viaje se recorta a dos minutos: un crucero de unas 20 horas por toda su autonomía de 450 millas náuticas, unos 800 km, aquí dura 42 segundos, y el esprint también se acorta. El buque está a 1,5 km, no a cientos de kilómetros. El reloj cuenta el tiempo del modelo; arrastra la línea de tiempo para saltar.",
       "mode": "Casco",

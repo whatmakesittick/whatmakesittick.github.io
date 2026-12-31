@@ -74,17 +74,17 @@
       "sound": {
         "name": "Sound",
         "short": "Sound",
-        "hint": "Hear the pipes while the key is down (S)"
+        "hint": "Hear the pipes while the key is down"
       },
       "wind": {
         "name": "Wind",
         "short": "Wind",
-        "hint": "Show the moving air (W)"
+        "hint": "Show the moving air"
       },
       "cutaway": {
         "name": "Cutaway",
         "short": "Cut",
-        "hint": "Cut the organ open (C)"
+        "hint": "Cut the organ open"
       },
       "labels": {
         "name": "Labels",

@@ -19,7 +19,6 @@ export const ENGINE_CHOICES: readonly Choice<EngineStoreState>[] = [
   {
     id: 'engine-type',
     labelKey: 'controls.fuel',
-    shortcut: 'E',
     options: ENGINE_TYPES.map((type) => ({ value: type, labelKey: ENGINE_TYPE_KEYS[type] })),
     select: (state) => state.engineType,
     apply: (state, value) => state.setEngineType(parseOption(value, ENGINE_TYPES)),
@@ -27,7 +26,6 @@ export const ENGINE_CHOICES: readonly Choice<EngineStoreState>[] = [
   {
     id: 'layout',
     labelKey: 'controls.cylinders',
-    shortcut: 'M',
     options: ENGINE_LAYOUTS.map((layout) => ({ value: layout, labelKey: LAYOUT_KEYS[layout] })),
     select: (state) => state.layout,
     apply: (state, value) => state.setLayout(parseOption(value, ENGINE_LAYOUTS)),
@@ -35,12 +33,11 @@ export const ENGINE_CHOICES: readonly Choice<EngineStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('cutaway', 'C', CUTAWAY_ICON),
+  viewToggle('cutaway', CUTAWAY_ICON),
   viewToggle(
     'gas',
-    'G',
     '<circle cx="8" cy="15" r="4" /><circle cx="15.5" cy="9" r="4.5" /><circle cx="17" cy="18" r="2" />',
   ),
-  viewToggle('labels', 'L', LABELS_ICON),
-  viewToggle('flow', 'W', '<path d="M4 8h13M14 5l3 3-3 3M20 16H7M10 13l-3 3 3 3" />'),
+  viewToggle('labels', LABELS_ICON),
+  viewToggle('flow', '<path d="M4 8h13M14 5l3 3-3 3M20 16H7M10 13l-3 3 3 3" />'),
 ];

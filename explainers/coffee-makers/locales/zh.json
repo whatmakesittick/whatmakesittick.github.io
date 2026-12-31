@@ -69,7 +69,7 @@
       "cutaway": {
         "name": "剖开",
         "short": "剖开",
-        "hint": "把咖啡机剖开（C）"
+        "hint": "把咖啡机剖开"
       },
       "labels": {
         "name": "标签",

@@ -47,6 +47,7 @@
     },
     "playPause": "再生／一時停止",
     "speed": "動きを速く／遅くする",
+    "labels": "ラベルのオン／オフ",
     "resetCamera": "視点をリセット",
     "zoom": "拡大・縮小",
     "stepTime": "少し戻す／進める（Shiftを押すと大きく）",

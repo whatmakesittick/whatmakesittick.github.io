@@ -36,17 +36,17 @@
       "cutaway": {
         "name": "Vue en coupe",
         "short": "Coupe",
-        "hint": "Vue en coupe (C)"
+        "hint": "Vue en coupe"
       },
       "mud": {
         "name": "Circulation de la boue",
         "short": "Boue",
-        "hint": "Circulation de la boue (M)"
+        "hint": "Circulation de la boue"
       },
       "flow": {
         "name": "Puits terminé",
         "short": "Terminé",
-        "hint": "Puits terminé (W)"
+        "hint": "Puits terminé"
       },
       "labels": {
         "name": "Étiquettes",

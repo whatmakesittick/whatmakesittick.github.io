@@ -30,12 +30,12 @@
       "rays": {
         "name": "Rayons lumineux",
         "short": "Rayons",
-        "hint": "Rayons lumineux (Y)"
+        "hint": "Rayons lumineux"
       },
       "cutaway": {
         "name": "Vue en coupe",
         "short": "Coupe",
-        "hint": "Vue en coupe (C)"
+        "hint": "Vue en coupe"
       },
       "labels": {
         "name": "Étiquettes",

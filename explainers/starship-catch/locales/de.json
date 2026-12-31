@@ -102,17 +102,17 @@
       "forces": {
         "name": "Kräfte",
         "short": "Kräfte",
-        "hint": "Kräfte anzeigen (W)"
+        "hint": "Kräfte anzeigen"
       },
       "path": {
         "name": "Flugbahn",
         "short": "Bahn",
-        "hint": "Flugbahn anzeigen (P)"
+        "hint": "Flugbahn anzeigen"
       },
       "arms": {
         "name": "Mechanische Arme",
         "short": "Arme",
-        "hint": "Turm transparent machen, um die Arme zu sehen (A)"
+        "hint": "Turm transparent machen, um die Arme zu sehen"
       },
       "labels": {
         "name": "Beschriftungen",

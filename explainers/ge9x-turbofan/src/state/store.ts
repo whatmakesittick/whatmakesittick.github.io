@@ -27,7 +27,6 @@ export type EngineStoreState = Playback & EngineFields & EngineOwnActions;
 export type EngineStore = ExplainerStore<EngineStoreState>;
 
 export const LEVER_RANGE = { min: 0, max: 1, step: 0.01, default: 0.65 } as const;
-export const LEVER_NUDGE = 0.1;
 export const DEFAULT_VIEW: ViewState = { labels: true, person: true, reverser: false };
 
 const START_PRESET: PresetId = 'fan';

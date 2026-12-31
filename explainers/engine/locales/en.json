@@ -39,12 +39,12 @@
       "cutaway": {
         "name": "Cutaway",
         "short": "Cutaway",
-        "hint": "Cutaway (C)"
+        "hint": "Cutaway"
       },
       "gas": {
         "name": "Gas colours",
         "short": "Gas",
-        "hint": "Gas colours (G)"
+        "hint": "Gas colours"
       },
       "labels": {
         "name": "Labels",
@@ -54,7 +54,7 @@
       "flow": {
         "name": "Gas flow",
         "short": "Flow",
-        "hint": "Gas flow (W)"
+        "hint": "Gas flow"
       }
     }
   },
@@ -225,12 +225,6 @@
   "keyboard": {
     "jumpToStroke": "Jump to intake, compression, power or exhaust",
     "step": "Step the crank 2°, or 15° with <kbd>Shift</kbd>",
-    "cutaway": "Cutaway on or off",
-    "gas": "Gas colours on or off",
-    "labels": "Labels on or off",
-    "flow": "Gas flow arrows on or off",
-    "engineType": "Switch between petrol and diesel",
-    "layout": "Switch between one cylinder and the inline four",
     "orbit": "Orbit around the engine"
   },
   "diagrams": {

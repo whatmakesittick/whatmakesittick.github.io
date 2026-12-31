@@ -17,22 +17,22 @@
       "cutaway": {
         "name": "Vue en coupe",
         "short": "Coupe",
-        "hint": "Vue en coupe (C)"
+        "hint": "Vue en coupe"
       },
       "flow": {
         "name": "Circulation des ergols",
         "short": "Ergols",
-        "hint": "Circulation des ergols (W)"
+        "hint": "Circulation des ergols"
       },
       "flame": {
         "name": "Flamme",
         "short": "Flamme",
-        "hint": "Flamme (P)"
+        "hint": "Flamme"
       },
       "cluster": {
         "name": "Propulseur",
         "short": "Propulseur",
-        "hint": "Propulseur (B)"
+        "hint": "Propulseur"
       },
       "labels": {
         "name": "Étiquettes",

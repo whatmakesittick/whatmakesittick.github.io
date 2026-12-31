@@ -4,7 +4,6 @@ import { createKeyHandler, mountKeyboard } from './keyboard';
 
 const explainer = {
   timeline: { phases: [], nudge: { fine: 1, coarse: 10 }, speed: { step: 1 } },
-  dock: { toggles: [], choices: [] },
 } as unknown as Explainer;
 
 describe('key handler', () => {
@@ -48,24 +47,14 @@ describe('key handler', () => {
     expect(jumpToPhase.mock.calls).toEqual([['in'], ['launch']]);
   });
 
-  it('runs the same button in every keyboard layout', () => {
+  it('toggles the labels in every keyboard layout', () => {
     const toggleView = vi.fn();
     const labelsStore = { getState: () => ({ toggleView }) } as unknown as ExplainerStore;
-    const toggles = [{ view: 'labels', shortcut: 'L' }];
-    const labelled = { ...explainer, dock: { toggles, choices: [] } } as unknown as Explainer;
-    const handle = createKeyHandler(labelsStore, labelled);
+    const handle = createKeyHandler(labelsStore, explainer);
     expect(handle(key('l', { code: 'KeyL' }))).toBe(true);
     expect(handle(key('д', { code: 'KeyL' }))).toBe(true);
     expect(handle(key('L', { code: 'KeyL', shiftKey: true }))).toBe(false);
     expect(toggleView.mock.calls).toEqual([['labels'], ['labels']]);
-  });
-
-  it('runs the extra keys of an explainer', () => {
-    const push = vi.fn();
-    const shortcuts = [{ labelKey: 'lever', keys: { ']': push } }];
-    const handle = createKeyHandler(playbackStore, { ...explainer, shortcuts });
-    expect(handle(key(']'))).toBe(true);
-    expect(push).toHaveBeenCalledOnce();
   });
 
   it('stops listening once unmounted', () => {

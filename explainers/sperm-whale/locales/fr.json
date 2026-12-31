@@ -53,12 +53,12 @@
       "pulses": {
         "name": "Anneaux de clics",
         "short": "Anneaux",
-        "hint": "Dessiner les clics et leurs échos en anneaux (P)"
+        "hint": "Dessiner les clics et leurs échos en anneaux"
       },
       "sound": {
         "name": "Son",
         "short": "Son",
-        "hint": "Écouter des clics, une rafale et une coda enregistrés, ainsi qu’un souffle et de l’eau créés par ordinateur (S)"
+        "hint": "Écouter des clics, une rafale et une coda enregistrés, ainsi qu’un souffle et de l’eau créés par ordinateur"
       }
     }
   },

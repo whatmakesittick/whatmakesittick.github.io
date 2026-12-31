@@ -78,17 +78,17 @@
       "wave": {
         "name": "Onda viajante",
         "short": "Onda",
-        "hint": "Onda viajante (W)"
+        "hint": "Onda viajante"
       },
       "gap": {
         "name": "Zoom na folga",
         "short": "Folga",
-        "hint": "Zoom na folga (G)"
+        "hint": "Zoom na folga"
       },
       "ghost": {
         "name": "Trem-bala fantasma",
         "short": "Fantasma",
-        "hint": "Trem-bala fantasma (H)"
+        "hint": "Trem-bala fantasma"
       },
       "labels": {
         "name": "Nomes das peças",

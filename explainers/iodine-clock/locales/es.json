@@ -64,7 +64,7 @@
       "water": {
         "name": "Agua",
         "short": "Agua",
-        "hint": "Agua (W)"
+        "hint": "Agua"
       },
       "labels": {
         "name": "Etiquetas",
@@ -240,7 +240,7 @@
       "p2": "El <strong>bisulfito</strong>, o hidrogenosulfito, HSO<sub>3</sub><sup>−</sup>, es un átomo de azufre con tres átomos de oxígeno y uno de hidrógeno. En agua, el hidrógeno suele ir unido a uno de los oxígenos, y el modelo lo dibuja ahí. El yodato y el bisulfito reaccionan en el <strong>paso lento</strong>, que aparece en la lista de abajo. Lee la flecha como «se convierte en». Un yodato y tres bisulfitos se convierten en un ion <strong>yoduro</strong>, I<sup>−</sup>, tres iones <strong>sulfato</strong>, SO<sub>4</sub><sup>2−</sup>, y tres <strong>iones hidrógeno</strong>, H<sup>+</sup>.",
       "p3": "Ahora cuenta los oxígenos. El yodato pierde sus tres átomos de oxígeno. Cada bisulfito gana uno y se convierte en sulfato. En total, tres átomos de oxígeno pasan del yodo al azufre. El modelo solo muestra este recuento, con un oxígeno que salta cada vez. Nadie sabe todavía cómo ocurre de verdad en un solo choque. Así que no tomes esos saltos por el camino real.",
       "p4": "Además, cada bisulfito suelta su hidrógeno como H<sup>+</sup>. Los iones hidrógeno son lo que hace ácido a un líquido. Así que el vaso fabrica su propio ácido sobre la marcha: un H<sup>+</sup> por cada bisulfito gastado. Nadie ha añadido ácido. Mira los valores de abajo: el bisulfito baja, mientras suben el yoduro y el ácido. Te harán falta los dos en el siguiente capítulo.",
-      "p5": "El vaso real tiene unos 3 × 10<sup>21</sup> iones bisulfito, tres mil trillones. Cada uno nada entre unas 4400 moléculas de agua. El modelo apiña unas pocas docenas de iones en una caja de solo 4,8 nm de lado. Un nanómetro, nm, es una millonésima de milímetro. Cada bola del modelo representa una cantidad fija de su sustancia. El agua es solo una neblina tenue, que puedes ocultar con Agua (W). Los iones de potasio y de sodio no participan, así que no aparecen."
+      "p5": "El vaso real tiene unos 3 × 10<sup>21</sup> iones bisulfito, tres mil trillones. Cada uno nada entre unas 4400 moléculas de agua. El modelo apiña unas pocas docenas de iones en una caja de solo 4,8 nm de lado. Un nanómetro, nm, es una millonésima de milímetro. Cada bola del modelo representa una cantidad fija de su sustancia. El agua es solo una neblina tenue, que puedes ocultar con el botón Agua. Los iones de potasio y de sodio no participan, así que no aparecen."
     },
     "invisibleIodine": {
       "title": "El yodo que nadie ve",

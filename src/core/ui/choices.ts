@@ -4,18 +4,11 @@ import { html, queryAll, setPressed } from './dom';
 import { parseOption } from './parse';
 import { watch } from './subscribe';
 
-export function nextOption<S extends Playback>(choice: Choice<S>, state: S): string {
-  const values = choice.options.map((option) => option.value);
-  const index = values.indexOf(choice.select(state));
-  return values[(index + 1) % values.length];
-}
-
 export function createChoice<S extends Playback>(choice: Choice<S>): HTMLElement {
   const buttons = choice.options.map((option) =>
     html('button', {
       type: 'button',
       'data-value': option.value,
-      'aria-keyshortcuts': choice.shortcut,
       'data-i18n': option.labelKey,
     }),
   );

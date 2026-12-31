@@ -84,12 +84,12 @@
       "path": {
         "name": "Flight path",
         "short": "Path",
-        "hint": "Show the flight path (P)"
+        "hint": "Show the flight path"
       },
       "gone": {
         "name": "What is gone",
         "short": "What is gone",
-        "hint": "Show the parts that are gone (G)"
+        "hint": "Show the parts that are gone"
       },
       "labels": {
         "name": "Labels",

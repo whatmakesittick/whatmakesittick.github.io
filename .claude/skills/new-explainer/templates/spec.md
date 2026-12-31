@@ -40,7 +40,7 @@ One line per module: frozen or builder, the function names, the formulas, the na
 
 ## 7. Dock
 
-Choices with shortcut and option keys; toggles with shortcuts (letters other than F, J, K and R); gauge readouts with their format keys; anything else the gauge shows, mounted through `mountGauge` so the chat widget shows it too; the gauge side.
+Choices with their option keys; toggles, `labels` among them; gauge readouts with their format keys; anything else the gauge shows, mounted through `mountGauge` so the chat widget shows it too; the gauge side.
 
 ## 8. Parts and labels
 

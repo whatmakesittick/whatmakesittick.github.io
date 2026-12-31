@@ -28,7 +28,7 @@
       "flow": {
         "name": "Fluxo de ar",
         "short": "Fluxo",
-        "hint": "Fluxo de ar (W)"
+        "hint": "Fluxo de ar"
       }
     }
   },

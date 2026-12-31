@@ -8,15 +8,10 @@ type KeyPress = Pick<KeyboardEvent, 'key' | 'code' | 'shiftKey'>;
 const SPACE = ' ';
 const SHIFT_PREFIX = 'shift+';
 const LETTER = /^[a-z]$/;
-const SITE_CHARACTER = /^[a-z\d/?[\]]$/;
+const SITE_CHARACTER = /^[a-z\d/?]$/;
 const LETTER_CODE = /^Key([A-Z])$/;
 const DIGIT_CODE = /^Digit(\d)$/;
-const SYMBOL_CODES: Readonly<Record<string, string>> = {
-  Slash: '/',
-  BracketLeft: '[',
-  BracketRight: ']',
-};
-const SHIFTED_SYMBOL_CODES: Readonly<Record<string, string>> = { Slash: '?' };
+const SLASH_CODE = 'Slash';
 
 const TYPING_SELECTOR =
   'input:not([type="range"], [type="checkbox"]), textarea, select, [contenteditable]:not([contenteditable="false"])';
@@ -37,8 +32,8 @@ const SLIDER_KEYS = new Set([
 function characterAt({ code, shiftKey }: KeyPress): string | undefined {
   const letter = LETTER_CODE.exec(code)?.[1].toLowerCase();
   if (letter) return letter;
-  if (shiftKey) return SHIFTED_SYMBOL_CODES[code];
-  return DIGIT_CODE.exec(code)?.[1] ?? SYMBOL_CODES[code];
+  if (code === SLASH_CODE) return shiftKey ? '?' : '/';
+  return shiftKey ? undefined : DIGIT_CODE.exec(code)?.[1];
 }
 
 export function pressedKey(press: KeyPress): string {

@@ -17,17 +17,17 @@
       "membrane": {
         "name": "膜",
         "short": "膜",
-        "hint": "膜（M）"
+        "hint": "膜"
       },
       "cutaway": {
         "name": "透视头部",
         "short": "透视",
-        "hint": "透视头部（C）"
+        "hint": "透视头部"
       },
       "flow": {
         "name": "质子与分子",
         "short": "流动",
-        "hint": "质子与分子（W）"
+        "hint": "质子与分子"
       },
       "labels": {
         "name": "标注",

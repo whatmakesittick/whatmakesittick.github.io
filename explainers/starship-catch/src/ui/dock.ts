@@ -25,7 +25,6 @@ export const STARSHIP_CATCH_CHOICES: readonly Choice<StarshipCatchStoreState>[] 
   {
     id: 'vehicle',
     labelKey: 'controls.vehicle',
-    shortcut: 'V',
     options: VEHICLE_IDS.map((id) => ({ value: id, labelKey: `controls.vehicleOptions.${id}` })),
     select: vehicleOf,
     apply: applyVehicleChoice,
@@ -33,8 +32,8 @@ export const STARSHIP_CATCH_CHOICES: readonly Choice<StarshipCatchStoreState>[] 
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
-  viewToggle('forces', 'W', FORCES_ICON),
-  viewToggle('path', 'P', PATH_ICON),
-  viewToggle('arms', 'A', ARMS_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('forces', FORCES_ICON),
+  viewToggle('path', PATH_ICON),
+  viewToggle('arms', ARMS_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

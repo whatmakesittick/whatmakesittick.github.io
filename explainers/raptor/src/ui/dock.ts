@@ -12,9 +12,9 @@ const CLUSTER_ICON =
 export const RAPTOR_CHOICES: readonly Choice<RaptorStoreState>[] = [];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('flow', 'W', FLOW_ICON),
-  viewToggle('flame', 'P', FLAME_ICON),
-  viewToggle('cluster', 'B', CLUSTER_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('cutaway', CUTAWAY_ICON),
+  viewToggle('flow', FLOW_ICON),
+  viewToggle('flame', FLAME_ICON),
+  viewToggle('cluster', CLUSTER_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];

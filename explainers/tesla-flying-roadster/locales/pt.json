@@ -104,22 +104,22 @@
       "nozzles": {
         "name": "Direção dos bocais",
         "short": "Bocais",
-        "hint": "Direção dos bocais (N)"
+        "hint": "Direção dos bocais"
       },
       "forces": {
         "name": "Forças",
         "short": "Forças",
-        "hint": "Forças (W)"
+        "hint": "Forças"
       },
       "tank": {
         "name": "Tanque em corte",
         "short": "Tanque",
-        "hint": "Tanque em corte (T)"
+        "hint": "Tanque em corte"
       },
       "ghost": {
         "name": "Trajetória prevista",
         "short": "Trajetória",
-        "hint": "Trajetória prevista (G)"
+        "hint": "Trajetória prevista"
       },
       "labels": {
         "name": "Nomes das peças",

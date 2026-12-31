@@ -88,17 +88,17 @@
       "forces": {
         "name": "Forças",
         "short": "Forças",
-        "hint": "Mostrar o peso e a sustentação como setas (W)"
+        "hint": "Mostrar o peso e a sustentação como setas"
       },
       "airflow": {
         "name": "Fluxo de ar",
         "short": "Ar",
-        "hint": "Mostrar o ar que passa pelas hélices e sobre a asa (A)"
+        "hint": "Mostrar o ar que passa pelas hélices e sobre a asa"
       },
       "cutaway": {
         "name": "Vista em corte",
         "short": "Por dentro",
-        "hint": "Ver por dentro os motores, as baterias e os braços articulados (C)"
+        "hint": "Ver por dentro os motores, as baterias e os braços articulados"
       },
       "labels": {
         "name": "Rótulos",

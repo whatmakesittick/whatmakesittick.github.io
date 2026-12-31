@@ -87,12 +87,12 @@
       "walls": {
         "name": "Wände",
         "short": "Wände",
-        "hint": "Wände der Module und Abdeckung der Pumpe zeigen (W)"
+        "hint": "Wände der Module und Abdeckung der Pumpe zeigen"
       },
       "coolant": {
         "name": "Kühlmittel",
         "short": "Kühlmittel",
-        "hint": "Wasser und Ammoniak in den Rohren zeigen (C)"
+        "hint": "Wasser und Ammoniak in den Rohren zeigen"
       },
       "labels": {
         "name": "Beschriftungen",

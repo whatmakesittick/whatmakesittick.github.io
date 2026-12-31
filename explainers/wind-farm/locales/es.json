@@ -69,17 +69,17 @@
       "streamlines": {
         "name": "Flujo de aire",
         "short": "Aire",
-        "hint": "Flujo de aire (A)"
+        "hint": "Flujo de aire"
       },
       "wakes": {
         "name": "Estelas",
         "short": "Estelas",
-        "hint": "Estelas (T)"
+        "hint": "Estelas"
       },
       "cables": {
         "name": "Cables",
         "short": "Cables",
-        "hint": "Cables (C)"
+        "hint": "Cables"
       },
       "labels": {
         "name": "Etiquetas",
@@ -254,14 +254,14 @@
     },
     "wakes": {
       "title": "Por qué los aerogeneradores están tan separados",
-      "p1": "Un aerogenerador le quita energía al viento, así que el aire que deja detrás va más lento. Esa cola de aire lento y revuelto se llama <strong>estela</strong>, como la que deja un barco al pasar. La opción Estelas (T) dibuja un penacho detrás de cada rotor que gira. Desactívala para comparar. Las estelas son más fuertes con vientos medios, que es cuando el rotor frena más aire. Con viento más fuerte, las palas dejan pasar más aire y las estelas se desvanecen.",
+      "p1": "Un aerogenerador le quita energía al viento, así que el aire que deja detrás va más lento. Esa cola de aire lento y revuelto se llama <strong>estela</strong>, como la que deja un barco al pasar. La opción Estelas dibuja un penacho detrás de cada rotor que gira. Desactívala para comparar. Las estelas son más fuertes con vientos medios, que es cuando el rotor frena más aire. Con viento más fuerte, las palas dejan pasar más aire y las estelas se desvanecen.",
       "p2": "Aquí las estelas siguen el <strong>modelo de Jensen</strong>, una receta sencilla que los ingenieros usan mucho. Trata cada estela como un cono que se va ensanchando y que poco a poco se vuelve a llenar de aire más rápido. Un solo número marca lo deprisa que se ensancha el cono: aquí 0,075, el valor habitual en tierra. A 8 m/s, un aerogenerador que está 7 D por detrás, en la dirección del viento, sigue recibiendo aire alrededor de un 13 % más lento. Como la potencia depende del cubo de la velocidad, eso le cuesta cerca de un tercio de su potencia.",
       "p3": "A lo largo de un año, las estelas le cuestan a un parque entre un 5 y un 15 % de su energía. En un parque de ejemplo de Vestas con 24 de estos aerogeneradores, la pérdida ronda el 6 %. Si el viento sopla desde una dirección desafortunada, con los aerogeneradores en fila uno detrás de otro, la pérdida puede pasar del 30 %. Por eso las filas suelen separarse de 5 a 9 D en la dirección del viento, y los aerogeneradores, de 3 a 5 D a lo ancho. Prueba con 5, 7 y 9 D: cuanto más separados, menos se pierde por las estelas, pero más terreno hace falta. En este modelo, además, el viento oscila unos grados a cada lado del oeste a lo largo del día, así que las góndolas giran un poco.",
-      "p4": "El viento también es más fuerte cuanto más alto, porque el suelo frena el aire que tiene cerca. La opción Flujo de aire (A) lo muestra: la parte alta del rotor recibe un viento más rápido que la baja. Los penachos y las flechas son solo dibujos. El modelo de estelas también simplifica las cosas. Trata el suelo como si fuera llano, no pone estela detrás de un rotor parado y suma solo a grandes rasgos las estelas que se solapan."
+      "p4": "El viento también es más fuerte cuanto más alto, porque el suelo frena el aire que tiene cerca. La opción Flujo de aire lo muestra: la parte alta del rotor recibe un viento más rápido que la baja. Los penachos y las flechas son solo dibujos. El modelo de estelas también simplifica las cosas. Trata el suelo como si fuera llano, no pone estela detrás de un rotor parado y suma solo a grandes rasgos las estelas que se solapan."
     },
     "grid": {
       "title": "El camino hasta la red",
-      "p1": "Cada generador produce electricidad a 800 voltios (V). El voltaje es el empuje que mueve la electricidad por un cable. Después del convertidor, el propio <strong>transformador</strong> del aerogenerador sube el voltaje. Con un empuje más fuerte, la misma potencia necesita menos corriente, que es el flujo de electricidad. Con menos corriente, los cables pierden menos energía en forma de calor. La opción Cables (C) muestra el camino de la electricidad desde los aerogeneradores hasta la red.",
+      "p1": "Cada generador produce electricidad a 800 voltios (V). El voltaje es el empuje que mueve la electricidad por un cable. Después del convertidor, el propio <strong>transformador</strong> del aerogenerador sube el voltaje. Con un empuje más fuerte, la misma potencia necesita menos corriente, que es el flujo de electricidad. Con menos corriente, los cables pierden menos energía en forma de calor. La opción Cables muestra el camino de la electricidad desde los aerogeneradores hasta la red.",
       "p2": "Los <strong>cables colectores</strong>, a 36 000 voltios, o 36 kilovoltios (kV), unen los aerogeneradores con la <strong>subestación</strong>. Allí, otro transformador vuelve a subir el voltaje, hasta 110 kV, para la <strong>línea de la red</strong>. Estos voltajes son los de un parque de ejemplo de Vestas en Alemania.",
       "p3": "Un megavatio hora (MWh) es la energía que da un megavatio durante una hora. A plena potencia, un aerogenerador produce 4,2 MWh cada hora. Pero el viento no siempre sopla fuerte. A lo largo del año, un aerogenerador da de media cerca del 40 % de su plena potencia. Esa proporción es su <strong>factor de capacidad</strong>. En un año, un aerogenerador produce unos 14 700 MWh, suficiente para unos 1400 hogares de Estados Unidos. En las zonas normal y ventosa, el día inventado del modelo tiene más viento que un día medio de verdad, así que el factor de capacidad que muestra sale más alto.",
       "p4": "Fabricar un aerogenerador también gasta energía y emite carbono. Contando toda su vida, son unos 7 g de CO2e por cada kilovatio hora (kWh) que produce. El CO2e cuenta todos los gases de efecto invernadero como si fueran dióxido de carbono. Un aerogenerador recupera en unos 8 meses la energía que costó construirlo. Está diseñado para durar 20 años, y a menudo funciona más tiempo. Eso sí, sus palas todavía son difíciles de reciclar. Prueba una zona tranquila, normal o ventosa para ver cuánto importa el viento de todos los días. Solo cambia ese viento. La tormenta del anochecer es la misma en todas las zonas."

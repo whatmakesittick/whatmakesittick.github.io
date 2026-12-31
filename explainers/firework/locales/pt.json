@@ -105,12 +105,12 @@
       "cut": {
         "name": "Bomba em corte",
         "short": "Corte",
-        "hint": "Mostrar a bomba em corte (O)"
+        "hint": "Mostrar a bomba em corte"
       },
       "tint": {
         "name": "Estrelas coloridas",
         "short": "Cores",
-        "hint": "Pintar as estrelas da bomba com as cores que terão no céu (C)"
+        "hint": "Pintar as estrelas da bomba com as cores que terão no céu"
       },
       "labels": {
         "name": "Rótulos",

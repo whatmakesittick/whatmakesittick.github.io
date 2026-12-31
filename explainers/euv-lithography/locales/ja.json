@@ -74,7 +74,7 @@
       "beam": {
         "name": "光のビーム",
         "short": "ビーム",
-        "hint": "光のビーム（B）"
+        "hint": "光のビーム"
       },
       "labels": {
         "name": "ラベル",
@@ -84,17 +84,17 @@
       "cutaway": {
         "name": "断面表示",
         "short": "断面",
-        "hint": "断面表示（C）"
+        "hint": "断面表示"
       },
       "inset": {
         "name": "拡大図",
         "short": "拡大",
-        "hint": "拡大図（I）"
+        "hint": "拡大図"
       },
       "follow": {
         "name": "光を追いかける",
         "short": "追尾",
-        "hint": "光を追いかける（O）"
+        "hint": "光を追いかける"
       }
     }
   },

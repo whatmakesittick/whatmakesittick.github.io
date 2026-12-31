@@ -37,17 +37,17 @@
       "dial": {
         "name": "Gehäuse und Zifferblatt",
         "short": "Zifferblatt",
-        "hint": "Gehäuse und Zifferblatt (D)"
+        "hint": "Gehäuse und Zifferblatt"
       },
       "bridges": {
         "name": "Brücken",
         "short": "Brücken",
-        "hint": "Brücken (B)"
+        "hint": "Brücken"
       },
       "energy": {
         "name": "Energiefluss",
         "short": "Energie",
-        "hint": "Energiefluss (E)"
+        "hint": "Energiefluss"
       },
       "labels": {
         "name": "Beschriftungen",

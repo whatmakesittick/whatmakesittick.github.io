@@ -74,7 +74,7 @@
       "beam": {
         "name": "光束",
         "short": "光束",
-        "hint": "光束（B）"
+        "hint": "光束"
       },
       "labels": {
         "name": "标签",
@@ -84,17 +84,17 @@
       "cutaway": {
         "name": "剖视图",
         "short": "剖视",
-        "hint": "剖视图（C）"
+        "hint": "剖视图"
       },
       "inset": {
         "name": "放大视图",
         "short": "放大",
-        "hint": "放大视图（I）"
+        "hint": "放大视图"
       },
       "follow": {
         "name": "跟随闪光",
         "short": "跟随",
-        "hint": "跟随闪光（O）"
+        "hint": "跟随闪光"
       }
     }
   },

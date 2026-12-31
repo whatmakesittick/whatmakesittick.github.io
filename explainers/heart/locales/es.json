@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "Vista en corte",
         "short": "Corte",
-        "hint": "Vista en corte (C)"
+        "hint": "Vista en corte"
       },
       "flow": {
         "name": "Flujo de sangre",
         "short": "Flujo",
-        "hint": "Flujo de sangre (W)"
+        "hint": "Flujo de sangre"
       },
       "conduction": {
         "name": "Sistema eléctrico",
         "short": "Señal",
-        "hint": "Sistema eléctrico (E)"
+        "hint": "Sistema eléctrico"
       },
       "labels": {
         "name": "Etiquetas",

@@ -47,6 +47,7 @@
     },
     "playPause": "Abspielen oder pausieren",
     "speed": "Schneller oder langsamer",
+    "labels": "Beschriftungen ein oder aus",
     "resetCamera": "Kamera zurücksetzen",
     "zoom": "Hinein- und herauszoomen",
     "stepTime": "Ein Stück zurück oder vor, mit Umschalt weiter",

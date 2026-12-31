@@ -37,14 +37,13 @@ describe('chapter actions and dock', () => {
     expect(CHAPTER_ACTIONS.kickback.current?.(store.getState())).toBe('strong');
   });
 
-  it('offers the four view toggles with their keys', () => {
-    expect(VIEW_TOGGLES.map((toggle) => [toggle.view, toggle.shortcut])).toEqual([
-      ['cutaway', 'C'],
-      ['flow', 'W'],
-      ['zone', 'Z'],
-      ['labels', 'L'],
+  it('offers the four view toggles', () => {
+    expect(VIEW_TOGGLES.map((toggle) => toggle.view)).toEqual([
+      'cutaway',
+      'flow',
+      'zone',
+      'labels',
     ]);
-    expect(CHAINSAW_CHOICES[0].shortcut).toBe('T');
   });
 
   it('starts a cold saw and marks the chip while it runs', () => {

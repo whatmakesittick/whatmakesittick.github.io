@@ -105,12 +105,12 @@
       "cut": {
         "name": "Cut-open shell",
         "short": "Cut",
-        "hint": "Show the shell cut open (O)"
+        "hint": "Show the shell cut open"
       },
       "tint": {
         "name": "Tinted stars",
         "short": "Tint",
-        "hint": "Tint the stars in the shell to match the sky (C)"
+        "hint": "Tint the stars in the shell to match the sky"
       },
       "labels": {
         "name": "Labels",

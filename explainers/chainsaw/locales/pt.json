@@ -66,17 +66,17 @@
       "cutaway": {
         "name": "Vista em corte",
         "short": "Corte",
-        "hint": "Vista em corte (C)"
+        "hint": "Vista em corte"
       },
       "flow": {
         "name": "Fluxo de gás e óleo",
         "short": "Fluxo",
-        "hint": "Fluxo de gás e óleo (W)"
+        "hint": "Fluxo de gás e óleo"
       },
       "zone": {
         "name": "Zona de rebote",
         "short": "Zona",
-        "hint": "Zona de rebote (Z)"
+        "hint": "Zona de rebote"
       },
       "labels": {
         "name": "Rótulos",
@@ -278,7 +278,7 @@
       "p2": "O <strong>pistão</strong> faz dois trabalhos ao mesmo tempo. A parte de cima trabalha no <strong>cilindro</strong>, onde o combustível queima. A parte de baixo bombeia o <strong>cárter</strong>, a caixa fechada em volta do virabrequim, logo abaixo. Quando o pistão sobe, o cárter fica maior e puxa mistura nova para dentro. Essa mistura é combustível e ar juntos. Quando o pistão desce, o cárter fica menor e comprime a mistura.",
       "p3": "Acompanhe a volta na barra colorida embaixo do modelo. Perto do topo, a faísca acende a mistura comprimida. O gás em combustão empurra o pistão para baixo. A <strong>biela</strong> transforma esse empurrão em giro. Este é o tempo de expansão, que dá força ao motor. Na descida, o pistão descobre aberturas na parede do cilindro, chamadas janelas. A <strong>janela de escape</strong> abre primeiro, e o gás queimado sai depressa para o <strong>silenciador</strong>.",
       "p4": "Um instante depois, as <strong>janelas de transferência</strong> também se abrem. São canais que sobem do cárter. A mistura nova, já comprimida, sobe por eles. Ela varre o resto do gás queimado para fora pela janela de escape. Isso se chama <strong>lavagem</strong>. Na subida, as janelas se fecham e o pistão comprime a mistura nova. Ao mesmo tempo, lá embaixo, o cárter puxa a próxima mistura pela <strong>admissão</strong>.",
-      "p5": "A 9.900 rpm, a faísca salta 165 vezes por segundo. Ela atravessa uma folga de 0,5 mm entre as duas pontas da vela. Os fabricantes não publicam exatamente quando as janelas abrem nem quando a faísca salta. Então o modelo usa uma sincronia própria. A barra mostra em que ponto da volta você está, e não um ângulo exato. A Vista em corte (C) abre o motor. O Fluxo de gás e óleo (W) mostra para onde vão os gases."
+      "p5": "A 9.900 rpm, a faísca salta 165 vezes por segundo. Ela atravessa uma folga de 0,5 mm entre as duas pontas da vela. Os fabricantes não publicam exatamente quando as janelas abrem nem quando a faísca salta. Então o modelo usa uma sincronia própria. A barra mostra em que ponto da volta você está, e não um ângulo exato. A Vista em corte abre o motor. O Fluxo de gás e óleo mostra para onde vão os gases."
     },
     "fuel": {
       "title": "Combustível em qualquer ângulo",
@@ -293,7 +293,7 @@
       "p2": "Um motor frio precisa de ajuda. A <strong>alavanca do afogador</strong> fecha o afogador e deixa o acelerador um pouco aberto. Motosserras maiores também têm uma <strong>válvula de descompressão</strong>. Quando você aperta essa válvula, ela deixa escapar um pouco do ar comprimido no cilindro, e a corda fica mais leve de puxar. Ela se fecha sozinha assim que o motor pega. Depois você aperta a <strong>bomba de escorva</strong> cerca de 6 vezes, ou pelo menos 10 em algumas motosserras. Ela não esguicha combustível no cilindro. Ela tira o ar da mangueira de combustível e puxa o combustível até o carburador.",
       "p3": "Agora pegue a <strong>manopla de partida</strong>. A <strong>corda de partida</strong> fica enrolada na <strong>polia da corda</strong>. Pequenos ganchos, as <strong>linguetas</strong>, prendem a polia ao <strong>volante</strong>, uma roda na ponta do virabrequim. Puxe devagar até sentir que elas engatam. Aí puxe rápido. Cada puxão gira o virabrequim algumas vezes. Nunca enrole a corda na mão, e nunca puxe até o fim. Também não deixe a corda voltar de uma vez: acompanhe com a mão enquanto uma mola a recolhe. E nunca dê a partida empurrando a motosserra para longe de você enquanto puxa a corda.",
       "p4": "O volante faz mais do que girar. As aletas dele formam a ventoinha que resfria o motor. Os ímãs presos nele passam rente à <strong>bobina de ignição</strong>, a apenas 0,25 mm dela, e geram a faísca. Por isso a motosserra não precisa de bateria. Para ver uma partida completa, escolha Ligar a motosserra fria. O primeiro puxão termina num estouro: o motor pega uma vez e morre. Esse estouro avisa que é hora de abrir o afogador, porque uma motosserra nunca funciona com o afogador todo fechado. Se você continuar puxando com o afogador fechado depois do estouro, você afoga o motor com combustível.",
-      "p5": "O segundo puxão liga o motor em marcha lenta acelerada, ou seja, um pouco mais rápido que a marcha lenta normal. O freio continua acionado. Dê um toque rápido no gatilho do acelerador, e o motor volta para a marcha lenta. Só então você solta o freio. Se a corrente continuar girando em marcha lenta, a motosserra precisa de regulagem. O modelo mostra as etapas, não o tempo real de cada uma. O puxão aparece num ritmo que dá para acompanhar, e a câmera lenta só começa quando o motor já está funcionando. Os fabricantes não publicam a velocidade com que um puxão gira o motor, nem a rotação da marcha lenta acelerada. Por isso, nesses momentos, o mostrador exibe palavras. A Vista em corte (C) tira a tampa da partida, e a folga da bobina aparece mais larga que na realidade para você conseguir ver."
+      "p5": "O segundo puxão liga o motor em marcha lenta acelerada, ou seja, um pouco mais rápido que a marcha lenta normal. O freio continua acionado. Dê um toque rápido no gatilho do acelerador, e o motor volta para a marcha lenta. Só então você solta o freio. Se a corrente continuar girando em marcha lenta, a motosserra precisa de regulagem. O modelo mostra as etapas, não o tempo real de cada uma. O puxão aparece num ritmo que dá para acompanhar, e a câmera lenta só começa quando o motor já está funcionando. Os fabricantes não publicam a velocidade com que um puxão gira o motor, nem a rotação da marcha lenta acelerada. Por isso, nesses momentos, o mostrador exibe palavras. A Vista em corte tira a tampa da partida, e a folga da bobina aparece mais larga que na realidade para você conseguir ver."
     },
     "clutch": {
       "title": "Por que a corrente para na marcha lenta",
@@ -312,7 +312,7 @@
     },
     "kickback": {
       "title": "O quadrante superior da ponta",
-      "p1": "A parte mais perigosa de uma motosserra é o quadrante superior da ponta do sabre, a <strong>zona de rebote</strong>. A vista Zona de rebote (Z) pinta essa parte de vermelho. Se a corrente em movimento tocar a madeira ali, os dentes podem enganchar. Então o sabre é jogado para cima e para trás, na sua direção, num piscar de olhos. Isso é o <strong>rebote</strong>. Medições mostram que uma motosserra a gasolina pode girar a mais de 1.000° por segundo.",
+      "p1": "A parte mais perigosa de uma motosserra é o quadrante superior da ponta do sabre, a <strong>zona de rebote</strong>. A vista Zona de rebote pinta essa parte de vermelho. Se a corrente em movimento tocar a madeira ali, os dentes podem enganchar. Então o sabre é jogado para cima e para trás, na sua direção, num piscar de olhos. Isso é o <strong>rebote</strong>. Medições mostram que uma motosserra a gasolina pode girar a mais de 1.000° por segundo.",
       "p2": "Uma pessoa precisa de cerca de 0,1 a 0,2 s para reagir. Nesse tempo, o sabre já pode ter girado o bastante para atingir você. Por isso, os reflexos sozinhos não bastam para salvar você. O rebote também tem dois parentes próximos. Se a corrente embaixo do sabre enganchar, o <strong>puxão</strong> arrasta a motosserra para a frente. Se a corrente em cima enganchar, o <strong>empurrão</strong> joga a motosserra direto para trás.",
       "p3": "A resposta é o <strong>freio da corrente</strong>. Uma cinta de aço, a <strong>cinta do freio</strong>, envolve o tambor da embreagem. Quando você empurra o <strong>protetor de mão dianteiro</strong> para a frente com a mão esquerda, uma mola aperta a cinta de repente. A cinta agarra o tambor, e a corrente para em uma fração de segundo. Num rebote forte, o protetor pode disparar sozinho. A motosserra vira para cima, mas o protetor continua em movimento por inércia, a tendência de tudo que se move de continuar se movendo. Por isso ele vai para a frente. Este é o freio por inércia.",
       "p4": "Escolha Mostrar um rebote e veja um caso forte, em câmera lenta e menor que na vida real. Repare como o protetor salta para a frente e a cinta prende o tambor. No modelo, a corrente para na hora. Mas nem todo rebote aciona o freio sozinho. Num rebote mais fraco, pode ser preciso usar a mão. O freio diminui o risco, mas não consegue impedir o rebote em si. O <strong>pino pega-corrente</strong>, um gancho embaixo do sabre, segura a corrente se ela quebrar ou escapar. A corrente de baixo rebote, vendida com etiqueta verde na América do Norte, também diminui o risco.",

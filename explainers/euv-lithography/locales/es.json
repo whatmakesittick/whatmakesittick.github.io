@@ -74,7 +74,7 @@
       "beam": {
         "name": "Haz de luz",
         "short": "Haz",
-        "hint": "Haz de luz (B)"
+        "hint": "Haz de luz"
       },
       "labels": {
         "name": "Etiquetas",
@@ -84,17 +84,17 @@
       "cutaway": {
         "name": "Corte",
         "short": "Corte",
-        "hint": "Corte (C)"
+        "hint": "Corte"
       },
       "inset": {
         "name": "Vista ampliada",
         "short": "Zoom",
-        "hint": "Vista ampliada (I)"
+        "hint": "Vista ampliada"
       },
       "follow": {
         "name": "Seguir el destello",
         "short": "Seguir",
-        "hint": "Seguir el destello (O)"
+        "hint": "Seguir el destello"
       }
     }
   },

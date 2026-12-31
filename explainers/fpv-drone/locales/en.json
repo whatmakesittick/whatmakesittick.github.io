@@ -17,17 +17,17 @@
       "links": {
         "name": "Radio links",
         "short": "Links",
-        "hint": "Radio links (N)"
+        "hint": "Radio links"
       },
       "track": {
         "name": "Flight track",
         "short": "Track",
-        "hint": "Flight track (T)"
+        "hint": "Flight track"
       },
       "arrows": {
         "name": "Spin arrows",
         "short": "Arrows",
-        "hint": "Spin arrows (A)"
+        "hint": "Spin arrows"
       },
       "labels": {
         "name": "Labels",

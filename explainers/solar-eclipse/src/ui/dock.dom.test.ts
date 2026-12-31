@@ -96,14 +96,9 @@ describe('the dock', () => {
     expectAgreement();
   });
 
-  it('goes through the sights and the views with a key each', () => {
-    expect(SIGHT.shortcut).toBe('V');
+  it('goes through the sights and the views', () => {
     expect(SIGHT.options.map(({ value }) => value)).toEqual(SIGHT_IDS);
-    expect(VIEW_TOGGLES.map(({ view, shortcut }) => [view, shortcut])).toEqual([
-      ['track', 'T'],
-      ['glasses', 'G'],
-      ['labels', 'L'],
-    ]);
+    expect(VIEW_TOGGLES.map(({ view }) => view)).toEqual(['track', 'glasses', 'labels']);
     expect(new Set(VIEW_TOGGLES.map(({ view }) => view))).toEqual(new Set(VIEW_IDS));
     [...SIGHT.options.map(({ labelKey }) => labelKey), SIGHT.labelKey].forEach((key) =>
       expect(t(key)).not.toBe(key),

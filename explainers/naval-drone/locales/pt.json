@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "Vista em corte",
         "short": "Corte",
-        "hint": "Vista em corte (C)"
+        "hint": "Vista em corte"
       },
       "flow": {
         "name": "Fluxo de água",
         "short": "Fluxo",
-        "hint": "Fluxo de água (W)"
+        "hint": "Fluxo de água"
       },
       "links": {
         "name": "Conexões de rádio",
         "short": "Conexões",
-        "hint": "Conexões de rádio (N)"
+        "hint": "Conexões de rádio"
       },
       "labels": {
         "name": "Rótulos",
@@ -235,7 +235,7 @@
     "overview": {
       "title": "Uma lancha sem ninguém a bordo",
       "p1": "Este é um <strong>Magura V5</strong>, um drone naval ucraniano: um barco rápido sem ninguém a bordo. A estatal SpetsTechnoExport o fabrica para o GUR, a inteligência militar da Ucrânia; ele foi apresentado em julho de 2023. Tem 5,5 m de comprimento, fica só 0,5 m acima da água e pesa menos de uma tonelada. Um piloto distante o conduz por satélite.",
-      "p2": "Por fora, você vê um <strong>casco</strong> baixo e cinza de compósito, tecido de fibra preso em resina. Na carenagem elevada de trás ficam duas <strong>antenas Starlink</strong> e uma <strong>antena de satélite reserva</strong>; perto da proa, uma <strong>cúpula</strong> baixa com câmera térmica e uma <strong>câmera de proa</strong> fixa. O <strong>propulsor a jato d'água</strong> na popa move o barco. Dentro ficam um compartimento de carga para até 320 kg, os tanques de combustível e o motor numa cuba sobre espuma, com a eletrônica por cima. Ligue a vista em corte (C) para vê-los ou espere o capítulo do jato.",
+      "p2": "Por fora, você vê um <strong>casco</strong> baixo e cinza de compósito, tecido de fibra preso em resina. Na carenagem elevada de trás ficam duas <strong>antenas Starlink</strong> e uma <strong>antena de satélite reserva</strong>; perto da proa, uma <strong>cúpula</strong> baixa com câmera térmica e uma <strong>câmera de proa</strong> fixa. O <strong>propulsor a jato d'água</strong> na popa move o barco. Dentro ficam um compartimento de carga para até 320 kg, os tanques de combustível e o motor numa cuba sobre espuma, com a eletrônica por cima. Ligue a vista em corte para vê-los ou espere o capítulo do jato.",
       "p3": "O modelo acompanha um <strong>percurso</strong>. O barco sai de uma rampa, entra em planeio e segue a 22 nós, cerca de 41 km/h; um nó é uma milha náutica por hora. Depois, arranca a 42 nós, cerca de 78 km/h, com mais dois barcos, até a proa chegar a um navio cinza ancorado.",
       "p4": "Na velocidade normal, o barco anda tão rápido quanto um de verdade, mas a viagem cabe em dois minutos: um cruzeiro de cerca de 20 horas por todo o seu alcance de 450 milhas náuticas, cerca de 800 km, dura aqui 42 segundos, e a arrancada também é mais curta. O navio está a 1,5 km, e não a centenas de quilômetros. O relógio conta o tempo do modelo; arraste a linha do tempo para mudar de momento.",
       "mode": "Casco",

@@ -30,12 +30,12 @@
       "rays": {
         "name": "光线",
         "short": "光线",
-        "hint": "光线（Y）"
+        "hint": "光线"
       },
       "cutaway": {
         "name": "剖视",
         "short": "剖视",
-        "hint": "剖视（C）"
+        "hint": "剖视"
       },
       "labels": {
         "name": "标注",

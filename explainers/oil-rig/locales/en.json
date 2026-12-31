@@ -36,17 +36,17 @@
       "cutaway": {
         "name": "Cutaway",
         "short": "Cutaway",
-        "hint": "Cutaway (C)"
+        "hint": "Cutaway"
       },
       "mud": {
         "name": "Mud flow",
         "short": "Mud",
-        "hint": "Mud flow (M)"
+        "hint": "Mud flow"
       },
       "flow": {
         "name": "Finished well",
         "short": "Finished",
-        "hint": "Finished well (W)"
+        "hint": "Finished well"
       },
       "labels": {
         "name": "Labels",

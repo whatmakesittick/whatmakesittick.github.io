@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "Cutaway",
         "short": "Cutaway",
-        "hint": "Cutaway (C)"
+        "hint": "Cutaway"
       },
       "gas": {
         "name": "Hot gas",
         "short": "Gas",
-        "hint": "Hot gas (G)"
+        "hint": "Hot gas"
       },
       "trail": {
         "name": "Bullet trail",
         "short": "Trail",
-        "hint": "Bullet trail (T)"
+        "hint": "Bullet trail"
       },
       "labels": {
         "name": "Labels",

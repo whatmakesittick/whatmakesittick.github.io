@@ -69,17 +69,17 @@
       "streamlines": {
         "name": "Luftströmung",
         "short": "Luft",
-        "hint": "Luftströmung (A)"
+        "hint": "Luftströmung"
       },
       "wakes": {
         "name": "Nachlauf",
         "short": "Nachlauf",
-        "hint": "Nachlauf (T)"
+        "hint": "Nachlauf"
       },
       "cables": {
         "name": "Kabel",
         "short": "Kabel",
-        "hint": "Kabel (C)"
+        "hint": "Kabel"
       },
       "labels": {
         "name": "Beschriftungen",
@@ -254,14 +254,14 @@
     },
     "wakes": {
       "title": "Warum Windräder so viel Abstand halten",
-      "p1": "Ein Windrad nimmt dem Wind Energie. Deshalb strömt die Luft dahinter langsamer. Diese Spur aus langsamer, verwirbelter Luft heißt <strong>Nachlauf</strong>, ähnlich wie das Kielwasser hinter einem Boot. Die Ansicht „Nachlauf (T)“ zeichnet hinter jeden drehenden Rotor einen Schweif. Schalten Sie sie zum Vergleich aus. Am stärksten ist der Nachlauf bei mittlerem Wind. Dann bremst der Rotor die Luft am meisten. Bei stärkerem Wind lassen die Blätter mehr Luft vorbei, und der Nachlauf wird schwächer.",
+      "p1": "Ein Windrad nimmt dem Wind Energie. Deshalb strömt die Luft dahinter langsamer. Diese Spur aus langsamer, verwirbelter Luft heißt <strong>Nachlauf</strong>, ähnlich wie das Kielwasser hinter einem Boot. Die Ansicht „Nachlauf“ zeichnet hinter jeden drehenden Rotor einen Schweif. Schalten Sie sie zum Vergleich aus. Am stärksten ist der Nachlauf bei mittlerem Wind. Dann bremst der Rotor die Luft am meisten. Bei stärkerem Wind lassen die Blätter mehr Luft vorbei, und der Nachlauf wird schwächer.",
       "p2": "Die Nachläufe hier folgen dem <strong>Jensen-Modell</strong>, einer einfachen Rechenmethode, die Fachleute oft verwenden. Darin ist jeder Nachlauf ein Kegel. Er wird nach hinten breiter und füllt sich langsam wieder mit schnellerer Luft. Wie schnell der Kegel breiter wird, legt eine einzige Zahl fest: hier 0,075, der übliche Wert an Land. Bei 8 m/s trifft ein Windrad 7 D weiter hinten noch auf Luft, die etwa 13 % langsamer ist. Weil die Leistung der dritten Potenz der Geschwindigkeit folgt, verliert das Windrad dadurch etwa ein Drittel seiner Leistung.",
       "p3": "Übers Jahr kostet der Nachlauf einen Windpark etwa 5 bis 15 % seiner Energie. In einem Beispielpark von Vestas mit 24 dieser Windräder sind es etwa 6 %. Bei einer besonders ungünstigen Windrichtung stehen die Windräder genau hintereinander im Wind. Dann kann der Verlust über 30 % steigen. Deshalb liegen zwischen den Reihen in Windrichtung meist 5 bis 9 D, zwischen den Windrädern quer dazu 3 bis 5 D. Probieren Sie 5, 7 und 9 D aus: Mit größeren Abständen geht weniger an den Nachlauf verloren, aber der Park braucht mehr Fläche. In diesem Modell pendelt der Wind außerdem im Lauf des Tages ein paar Grad um die Westrichtung. Darum drehen sich die Gondeln ein wenig mit.",
-      "p4": "Außerdem wird der Wind mit der Höhe stärker, weil der Boden die Luft in seiner Nähe bremst. Das zeigt die Ansicht „Luftströmung (A)“: Oben trifft der Rotor auf schnelleren Wind als unten. Die Schweife und Pfeile sind nur gezeichnet. Auch das Nachlaufmodell vereinfacht einiges. Es nimmt den Boden als flach an. Ein stehender Rotor hinterlässt darin keinen Nachlauf. Und wo sich Nachläufe überlagern, rechnet es sie nur grob zusammen."
+      "p4": "Außerdem wird der Wind mit der Höhe stärker, weil der Boden die Luft in seiner Nähe bremst. Das zeigt die Ansicht „Luftströmung“: Oben trifft der Rotor auf schnelleren Wind als unten. Die Schweife und Pfeile sind nur gezeichnet. Auch das Nachlaufmodell vereinfacht einiges. Es nimmt den Boden als flach an. Ein stehender Rotor hinterlässt darin keinen Nachlauf. Und wo sich Nachläufe überlagern, rechnet es sie nur grob zusammen."
     },
     "grid": {
       "title": "Der Weg ins Netz",
-      "p1": "Jeder Generator erzeugt Strom mit 800 Volt (V). Die Spannung ist der Druck, der den Strom durch eine Leitung schiebt. Hinter dem Umrichter erhöht der eigene <strong>Transformator</strong> des Windrads die Spannung. Bei mehr Druck muss für dieselbe Leistung weniger Strom fließen. Und je weniger Strom fließt, desto weniger Energie geht in den Kabeln als Wärme verloren. Die Ansicht „Kabel (C)“ zeigt, welchen Weg der Strom von den Windrädern ins Netz nimmt.",
+      "p1": "Jeder Generator erzeugt Strom mit 800 Volt (V). Die Spannung ist der Druck, der den Strom durch eine Leitung schiebt. Hinter dem Umrichter erhöht der eigene <strong>Transformator</strong> des Windrads die Spannung. Bei mehr Druck muss für dieselbe Leistung weniger Strom fließen. Und je weniger Strom fließt, desto weniger Energie geht in den Kabeln als Wärme verloren. Die Ansicht „Kabel“ zeigt, welchen Weg der Strom von den Windrädern ins Netz nimmt.",
       "p2": "<strong>Sammelkabel</strong> mit 36.000 Volt, also 36 Kilovolt (kV), verbinden die Windräder mit dem <strong>Umspannwerk</strong>. Dort erhöht ein weiterer Transformator die Spannung noch einmal, auf 110 kV für die <strong>Netzleitung</strong>. Diese Spannungen stammen aus einem Beispielpark von Vestas in Deutschland.",
       "p3": "Eine Megawattstunde (MWh) ist die Energie, die ein Megawatt Leistung in einer Stunde liefert. Unter Volllast erzeugt ein Windrad jede Stunde 4,2 MWh. Doch der Wind weht nicht immer kräftig. Übers Jahr kommt ein Windrad im Schnitt auf etwa 40 % seiner vollen Leistung. Diesen Anteil nennt man <strong>Kapazitätsfaktor</strong>. In einem Jahr erzeugt ein Windrad so etwa 14.700 MWh. Das reicht für etwa 1.400 Haushalte in den USA. Am typischen und am windreichen Standort ist der erfundene Tag des Modells windiger als ein echter Durchschnittstag. Darum fällt der Kapazitätsfaktor im Modell höher aus.",
       "p4": "Auch der Bau eines Windrads verbraucht Energie und setzt CO2 frei. Über seine ganze Lebensdauer verursacht es etwa 7 g CO2e für jede Kilowattstunde (kWh), die es liefert. CO2e rechnet alle Treibhausgase so, als wären sie Kohlendioxid. Die Energie für seinen Bau hat ein Windrad nach etwa 8 Monaten wieder erzeugt. Fachleute nennen das energetische Amortisation. Gebaut ist es für 20 Jahre, oft läuft es aber länger. Seine Blätter lassen sich allerdings noch schwer recyceln. Wählen Sie einen windarmen, typischen oder windreichen Standort und sehen Sie, wie viel der alltägliche Wind ausmacht. Dabei ändert sich nur der alltägliche Wind. Der Sturm am Abend ist an allen Standorten gleich."

@@ -17,17 +17,17 @@
       "cutaway": {
         "name": "剖面",
         "short": "剖面",
-        "hint": "剖面（C）"
+        "hint": "剖面"
       },
       "gas": {
         "name": "高温燃气",
         "short": "燃气",
-        "hint": "高温燃气（G）"
+        "hint": "高温燃气"
       },
       "trail": {
         "name": "弹头轨迹",
         "short": "轨迹",
-        "hint": "弹头轨迹（T）"
+        "hint": "弹头轨迹"
       },
       "labels": {
         "name": "标注",

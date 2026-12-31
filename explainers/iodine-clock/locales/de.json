@@ -64,7 +64,7 @@
       "water": {
         "name": "Wasser",
         "short": "Wasser",
-        "hint": "Wasser (W)"
+        "hint": "Wasser"
       },
       "labels": {
         "name": "Beschriftungen",
@@ -240,7 +240,7 @@
       "p2": "<strong>Hydrogensulfit</strong>, HSO<sub>3</sub><sup>−</sup>, ist ein Schwefelatom mit drei Sauerstoffatomen und einem Wasserstoffatom. In Wasser sitzt der Wasserstoff meist an einem der Sauerstoffatome, und dort zeichnet ihn auch das Modell. Iodat und Hydrogensulfit reagieren im <strong>langsamen Schritt</strong>, den Sie in der Liste unten finden. Lesen Sie den Pfeil als „wird zu“. Ein Iodat und drei Hydrogensulfite werden zu einem <strong>Iodid-Ion</strong>, I<sup>−</sup>, drei <strong>Sulfat-Ionen</strong>, SO<sub>4</sub><sup>2−</sup>, und drei <strong>Wasserstoffionen</strong>, H<sup>+</sup>.",
       "p3": "Zählen Sie jetzt den Sauerstoff. Das Iodat verliert alle drei Sauerstoffatome. Jedes Hydrogensulfit bekommt eines dazu und wird zu Sulfat. Insgesamt wandern also drei Sauerstoffatome vom Iod zum Schwefel. Das Modell zeigt nur diese Bilanz, einen Sauerstoffsprung nach dem anderen. Wie ein einzelner Zusammenstoß das wirklich schafft, hat noch niemand genau geklärt. Halten Sie die Sprünge also nicht für den wahren Weg.",
       "p4": "Jedes Hydrogensulfit gibt außerdem seinen Wasserstoff als H<sup>+</sup> ab. Wasserstoffionen machen eine Flüssigkeit sauer. Das Becherglas stellt also nebenbei seine eigene Säure her: ein H<sup>+</sup> für jedes verbrauchte Hydrogensulfit. Niemand hat Säure dazugegeben. Achten Sie auf die Anzeigen unten. Das Hydrogensulfit nimmt ab, Iodid und Säure nehmen zu. Beides brauchen Sie im nächsten Kapitel.",
-      "p5": "Das echte Becherglas enthält etwa 3 × 10<sup>21</sup> Hydrogensulfit-Ionen, eine Drei mit 21 Nullen. Jedes davon schwimmt zwischen etwa 4.400 Wassermolekülen. Das Modell drängt ein paar Dutzend Ionen in eine Box von nur 4,8 nm Breite. Ein Nanometer, nm, ist ein Millionstel Millimeter. Jedes Kugelmodell steht für eine feste Menge seiner Sorte. Das Wasser ist nur ein blasser Schleier. Mit „Wasser (W)“ können Sie ihn ausblenden. Die Kalium- und Natriumionen machen nicht mit, deshalb fehlen sie."
+      "p5": "Das echte Becherglas enthält etwa 3 × 10<sup>21</sup> Hydrogensulfit-Ionen, eine Drei mit 21 Nullen. Jedes davon schwimmt zwischen etwa 4.400 Wassermolekülen. Das Modell drängt ein paar Dutzend Ionen in eine Box von nur 4,8 nm Breite. Ein Nanometer, nm, ist ein Millionstel Millimeter. Jedes Kugelmodell steht für eine feste Menge seiner Sorte. Das Wasser ist nur ein blasser Schleier. Mit „Wasser“ können Sie ihn ausblenden. Die Kalium- und Natriumionen machen nicht mit, deshalb fehlen sie."
     },
     "invisibleIodine": {
       "title": "Iod, das niemand sieht",

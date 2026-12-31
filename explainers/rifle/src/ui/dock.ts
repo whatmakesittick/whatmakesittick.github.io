@@ -11,8 +11,8 @@ const TRAIL_ICON =
 export const RIFLE_CHOICES: readonly Choice<RifleStoreState>[] = [];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('gas', 'G', GAS_ICON),
-  viewToggle('trail', 'T', TRAIL_ICON),
-  viewToggle('labels', 'L', LABELS_ICON),
+  viewToggle('cutaway', CUTAWAY_ICON),
+  viewToggle('gas', GAS_ICON),
+  viewToggle('trail', TRAIL_ICON),
+  viewToggle('labels', LABELS_ICON),
 ];
