@@ -4,7 +4,7 @@ import type { Steps } from '@core/scene/pacing';
 import type { SceneTextures } from '@core/scene/textures';
 import type { AreaShape, AssemblyState, PartId, RegionId } from '../ids';
 import type { GroundAt, SummitGround } from './geometry/summitGround';
-import { composePlaceholder } from './placeholderAssembly';
+import { composeVolcano } from './volcanoAssembly';
 
 export type Compile = (object: Object3D) => void;
 
@@ -33,5 +33,5 @@ export function createAssembly(
   resources: AssemblyResources,
   state: AssemblyState,
 ): Steps<Assembly> {
-  return composePlaceholder(resources, state);
+  return composeVolcano(resources, state);
 }
