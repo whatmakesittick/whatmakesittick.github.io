@@ -3,7 +3,7 @@
     "title": "O que causa a aurora boreal",
     "eyebrow": "Canadá, fevereiro de 2008",
     "tagline": "Numa noite comum de 2008, uma cortina de luz verde se agitou de repente no céu do Canadá. Siga o rastro dela até a causa: a cauda magnética da Terra, a cerca de 127.000 km daqui.",
-    "description": "Siga em 3D uma aurora boreal real, de um lago congelado no Canadá até a cauda magnética da Terra, e descubra por que o céu brilha em verde e vermelho.",
+    "description": "Siga em 3D uma aurora boreal de verdade, de um lago congelado no Canadá até a cauda magnética da Terra, e veja por que o céu brilha em verde e vermelho.",
     "summary": "Uma luz verde se agita de repente no céu do Canadá. Siga o rastro até a causa, a cerca de 127.000 km daqui, onde a cauda magnética da Terra se rompe.",
     "socialAlt": "Cortinas verdes de aurora boreal sobre um lago congelado e uma pequena cabana, ao lado do título “O que causa a aurora boreal”"
   },
@@ -22,7 +22,7 @@
       "quiet": "Arco calmo",
       "snap": "A ruptura",
       "firstLight": "O arco clareia",
-      "breakup": "A luz explode",
+      "breakup": "Explosão de luz",
       "fading": "Luz mais fraca"
     },
     "jump": {
@@ -34,7 +34,7 @@
     },
     "detail": {
       "quiet": "a cauda magnética se estica, e há um arco fraco no céu",
-      "snap": "a cauda magnética se rompeu, mas no céu ainda não mudou nada",
+      "snap": "a cauda magnética se rompeu, mas no céu nada mudou ainda",
       "firstLight": "o arco sobre o Canadá fica mais claro",
       "breakup": "as cortinas de luz se dobram, brilham forte e se espalham rumo ao polo",
       "fading": "só restam arcos fracos e manchas de luz",
@@ -50,13 +50,13 @@
       "field": "Campo magnético"
     },
     "imfOptions": {
-      "south": "Campo aponta para o sul",
-      "north": "Campo aponta para o norte"
+      "south": "O campo aponta para o sul",
+      "north": "O campo aponta para o norte"
     },
     "momentOptions": {
       "snap": "A cauda se rompe",
       "firstLight": "O arco clareia",
-      "breakup": "A luz explode"
+      "breakup": "Explosão de luz"
     },
     "stormOptions": {
       "night": "25 de fevereiro de 2008, Kp 2",
@@ -112,7 +112,7 @@
   "readouts": {
     "clock": "Hora em Churchill",
     "since": "Ruptura da cauda",
-    "drop": "Campo em Rankin Inlet"
+    "drop": "Campo magnético, Rankin Inlet"
   },
   "units": {
     "clock": "{{time}} em Churchill",
@@ -130,23 +130,23 @@
     "kp": "Kp {{value}}",
     "kiloelectronvolts": "{{value}} keV",
     "thinner": "{{value}} de vezes mais rarefeito",
-    "overhead": "bem em cima",
+    "overhead": "bem acima da sua cabeça",
     "belowHorizon": "abaixo do horizonte",
     "underRing": "você está embaixo dele",
     "event": {
       "stretch": "a cauda se estica",
       "snap": "as linhas de campo se rompem",
-      "felt": "P1 e P2 sentem a ruptura",
+      "felt": "P1 e P2 detectam a ruptura",
       "firstLight": "o arco clareia",
       "flow": "o plasma passa por P3",
       "nearSnap": "o campo perto da Terra encolhe de volta",
-      "breakup": "a luz explode e se agita",
+      "breakup": "a luz ganha força e se agita",
       "fading": "a luz se desfaz em manchas",
       "calm": "a cauda continua calma"
     },
     "verdict": {
       "overhead": "bem em cima de você",
-      "north": "alta no céu, ao norte",
+      "north": "bem acima do horizonte, ao norte",
       "low": "baixa no céu, ao norte",
       "red": "no máximo um brilho vermelho",
       "none": "fora do alcance da vista"
@@ -179,7 +179,7 @@
       "stand": "Sua distância ao sul da luz",
       "under": "Bem embaixo dela",
       "far": "Bem longe",
-      "angle": "Altura acima do horizonte",
+      "angle": "Altura da luz no céu",
       "look": "Você vê",
       "scale": "Esta vista é uma reconstituição, porque a rede de pesquisa não tinha nenhuma câmera em Churchill. O lugar e a altura da luz, e também o modo como ela se espalhou, vêm de imagens feitas em Gillam, ao sul de Churchill, e em Rankin Inlet, ao norte. Já as dobras exatas, o brilho e a paisagem são só a nossa ideia daquela noite. O relógio anda mais depressa do que na noite real, então a luz também se mexe mais rápido. Quando você arrasta o controle, só a luz muda de lugar. As estrelas e o lago ficam como estão."
     },
@@ -188,7 +188,7 @@
       "slow": "Mais lentos",
       "fast": "Mais rápidos",
       "speed": "Velocidade",
-      "height": "Brilho máximo a",
+      "height": "Altura do brilho máximo",
       "air": "O ar ali é",
       "scale": "Aqui todos os elétrons têm a mesma energia. No céu de verdade há muitas energias misturadas, então as cores se confundem mais umas com as outras. As alturas são cálculos nossos, feitos com o ar como estava sobre Churchill naquela noite, e comparamos a densidade dele com a do ar ao nível do chão. O vermelho e o violeta são muito mais fracos que o verde. Por isso, em “Só o vermelho” e “Só o violeta”, a imagem tem uma exposição mais longa. O avião e a estação espacial voam na altura certa, mas foram desenhados muito maiores do que são."
     },
@@ -199,7 +199,7 @@
       "travel": "Do Sol até nós",
       "shield": "Borda do escudo, lado do dia",
       "warning": "Antecedência do aviso da SOLAR-1",
-      "scale": "O campo magnético e o vento solar são invisíveis, então tivemos que desenhá-los, e as partículas são grandes demais e poucas demais. As linhas de campo são um corte plano de um modelo simplificado. Todas as distâncias estão em escala e são contadas a partir do centro da Terra, mas o movimento das linhas é uma estimativa nossa. O controle muda só a velocidade do vento. A quantidade de partículas continua a mesma daquela noite, e calculamos o tempo de viagem como se o vento mantivesse a mesma velocidade o caminho todo."
+      "scale": "O campo magnético e o vento solar são invisíveis, então tivemos que desenhá-los. As partículas aparecem muito maiores do que são e em número muito menor. As linhas de campo mostram um corte plano de um modelo simplificado. Todas as distâncias estão em escala e são contadas a partir do centro da Terra, mas o movimento das linhas é uma estimativa nossa. O controle muda só a velocidade do vento. A quantidade de partículas continua a mesma daquela noite, e calculamos o tempo de viagem como se o vento mantivesse a mesma velocidade o caminho todo."
     },
     "tail": {
       "since": "Ruptura da cauda",
@@ -213,7 +213,7 @@
       "edge": "O anel desce até",
       "verdict": "A luz vista daqui",
       "distance": "Distância até o anel",
-      "angle": "Altura acima do horizonte",
+      "angle": "Altura da luz no céu",
       "scale": "O tamanho do anel segue uma regra da NOAA, a agência meteorológica dos Estados Unidos. Ela dá valores médios, então uma noite real pode ser diferente. A borda do lado do polo, o brilho e a forma no lado do dia são estimativas nossas. As respostas para as cidades valem para a meia-noite, com céu limpo e escuro, e o Sol fica sempre na posição em que estava em fevereiro. O polo da imagem é o geomagnético. A bússola aponta para outro polo, no lado siberiano do Ártico. A linha fina de luz acima da borda da Terra é a luminescência atmosférica, um brilho fraco do próprio ar que não tem nada a ver com a aurora boreal."
     },
     "watch": {
@@ -274,48 +274,48 @@
   "sections": {
     "curtains": {
       "title": "Por que a luz forma cortinas",
-      "p1": "Você está num lago congelado perto de Churchill, uma cidadezinha do Canadá à beira da Baía de Hudson. É a noite de 25 de fevereiro de 2008, pouco antes das onze. Até alguns minutos atrás, só havia no céu um arco de luz fraco e calmo. Então, a cerca de 80 km de você e a 100 km de altura, a luz de repente ganhou força e começou a se agitar. É esse momento que chamamos aqui de <strong>explosão de luz</strong>. O que brilha lá em cima é o próprio ar. Partículas minúsculas com carga elétrica, os <strong>elétrons</strong>, descem em disparada e fazem o ar brilhar onde batem nele, e esta página conta de onde elas vêm. A explosão foi pequena, numa noite comum, mas cinco sondas no espaço e cerca de 20 câmeras em terra estavam a postos. Por isso podemos seguir o rastro da luz até o ponto em que tudo começou.",
+      "p1": "Você está sobre um lago congelado perto de Churchill, uma cidadezinha do Canadá à beira da Baía de Hudson. É a noite de 25 de fevereiro de 2008, pouco antes das onze. Até alguns minutos atrás, só havia no céu um arco de luz fraco e calmo. Então, a cerca de 80 km de você e a 100 km de altura, a luz de repente ganhou força e começou a se agitar. É esse momento que chamamos aqui de <strong>explosão de luz</strong>. O que brilha lá em cima é o próprio ar. Partículas minúsculas com carga elétrica, os <strong>elétrons</strong>, descem em disparada e fazem o ar brilhar onde batem nele, e esta página conta de onde elas vêm. A explosão foi pequena, numa noite comum, mas cinco sondas no espaço e cerca de 20 câmeras em terra estavam a postos. Por isso podemos seguir o rastro da luz até o ponto em que tudo começou.",
       "p2": "Vamos começar pela forma. A Terra é um ímã enorme, e o campo magnético dela se estende até bem longe no espaço. Para desenhar um campo assim, usamos <strong>linhas de campo</strong>, que mostram a direção dele em cada ponto. Os elétrons não conseguem simplesmente atravessar essas linhas. Eles avançam girando em volta delas, em espirais bem apertadas, e por isso só chegam aonde as linhas os levam. Muitas vezes, esse lugar é uma faixa comprida e muito estreita. Ela pode ter centenas de quilômetros de comprimento, enquanto os fios de luz mais brilhantes costumam ter menos de um quilômetro de espessura. É por isso que a luz parece uma cortina. As listras finas que aparecem nela se chamam <strong>raios</strong>. Aperte “Mostrar as linhas de campo” e compare as linhas com os raios.",
-      "p3": "Os raios acompanham as linhas de campo. Perto de Churchill essas linhas ficam bem íngremes, a menos de 9° da vertical, e por isso os raios também estão quase em pé. A cortina não para de se mexer porque os elétrons vão caindo sempre em lugares novos. Dobras correm por ela a até 5 km/s, e pequenos redemoinhos são ainda mais rápidos. Para quem está no chão, parece que a luz está dançando. O que você vê também depende de onde você está. Arraste o controle para ficar bem embaixo da luz ou para se afastar dela rumo ao sul.",
-      "p4": "Bem embaixo da luz, todos os raios parecem se juntar num ponto lá no alto, acima da sua cabeça. Na realidade eles estão lado a lado, como os trilhos de uma ferrovia em linha reta, que também parecem se encontrar ao longe. Esses raios que se juntam no alto formam a <strong>coroa</strong>, que só tem em comum com a coroa do Sol o nome. A 300 km de distância, a mesma cortina é só uma faixa, 17° acima do horizonte. A 800 km, você vê apenas um brilho, porque a Terra é redonda e a luz vai baixando rumo ao horizonte conforme você se afasta.",
+      "p3": "Os raios acompanham as linhas de campo. Perto de Churchill essas linhas descem bem íngremes, a menos de 9° da vertical, e por isso os raios também estão quase em pé. A cortina não para de se mexer porque os elétrons vão caindo sempre em lugares novos. Dobras correm por ela a até 5 km/s, e pequenos redemoinhos são ainda mais rápidos. Para quem está no chão, parece que a luz está dançando. O que você vê também depende de onde você está. Arraste o controle para ficar bem embaixo da luz ou para se afastar dela rumo ao sul.",
+      "p4": "Bem embaixo da luz, todos os raios parecem se juntar num ponto lá no alto, acima da sua cabeça. Na realidade eles estão lado a lado, como os trilhos de uma ferrovia em linha reta, que também parecem se encontrar ao longe. Vistos de baixo, os raios formam a chamada <strong>coroa</strong>, que só tem o nome em comum com a coroa do Sol. A 300 km de distância, a mesma cortina é só uma faixa, 17° acima do horizonte. A 800 km, você vê apenas um brilho, porque a Terra é redonda e a luz vai baixando rumo ao horizonte conforme você se afasta.",
       "p5": "A cortina nos mostra, então, por onde os elétrons passam. As cores dela podem contar ainda mais. A maior parte da luz é verde, mas, quando ela fica muito forte, a borda de baixo ganha um tom rosa, e às vezes aparece um brilho vermelho bem acima do verde. Para descobrir por quê, ajuda olhar a cortina de lado. Vamos subir até a órbita."
     },
     "colours": {
       "title": "De onde vêm as cores",
       "p1": "Daqui você vê a cortina de lado, e a escala mostra a que altura ela está. Um avião de passageiros voa a cerca de 11 km, e a estação espacial, a cerca de 400 km. A maior parte da luz fica entre os dois, mais ou menos de 100 a 300 km acima do chão. Lá em cima o ar é extremamente rarefeito, mas ainda é suficiente para deter um elétron. Quando um elétron veloz bate num átomo ou numa molécula, entrega uma parte da energia que carrega, e essa energia pode sair de novo em forma de luz.",
       "p2": "Até onde um elétron consegue descer depende da velocidade dele. Quanto mais rápido ele vem, mais energia carrega e mais baixo chega antes de gastá-la toda. O controle mostra essa energia em <strong>quiloelétron-volts</strong> (keV). Na aurora boreal, ela costuma ficar entre 1 e 10 keV. Arraste o controle e veja como a luz sobe e desce.",
-      "p3": "Com 1 keV, a luz é mais forte a uns 150 km de altura, e com 10 keV, a uns 105 km. Mesmo ali o ar ainda é milhões de vezes mais rarefeito do que ao nível do chão. Só que, mais abaixo, ele logo vai ficando mais denso, e aí até os elétrons rápidos acabam parando. É por isso que a cortina tem a borda de baixo bem marcada e o topo comprido e suave, e é por isso também que ela termina muito acima de qualquer avião de passageiros. As cores também têm, cada uma, a sua altura. Use os botões para ver uma de cada vez.",
+      "p3": "Com 1 keV, a luz é mais forte a uns 150 km de altura, e com 10 keV, a uns 105 km. Mesmo ali o ar ainda é milhões de vezes mais rarefeito do que ao nível do chão. Só que, mais abaixo, ele logo vai ficando mais denso, e aí até os elétrons rápidos acabam parando. É por isso que a borda de baixo da cortina é bem marcada, enquanto em cima ela se alonga e some aos poucos. E é também por isso que nem a parte mais baixa dela chega perto de um avião de passageiros. Cada cor também tem a sua altura. Use os botões para ver uma de cada vez.",
       "p4": "Tanto o verde quanto o vermelho vêm de átomos de oxigênio. Um átomo que recebeu energia pode devolvê-la como luz verde, o que leva cerca de 0,7 segundo, ou como luz vermelha, o que leva quase dois minutos. Para um átomo, isso é uma eternidade. Mais embaixo, onde o ar é mais denso, ele esbarra num vizinho muito antes de os dois minutos passarem e perde a energia sem brilhar. Só acima de uns 200 km ele tem espaço suficiente para esperar, e por isso o vermelho aparece bem acima do verde.",
-      "p5": "O violeta e o azul vêm do nitrogênio, que brilha na mesma hora. Quando os elétrons são muito rápidos, é também o nitrogênio que dá à cortina a borda rosa, a uns 100 km de altura. Ou seja, a cor nos diz a que altura está a luz, e a altura nos diz a que velocidade vinham os elétrons. Com 5 keV, por exemplo, eles andam a cerca de 42.000 km/s, e nesse ritmo dariam uma volta na Terra em mais ou menos um segundo. Alguma coisa deve ter dado a eles essa velocidade enorme. O primeiro suspeito é o Sol, e é para lá que vamos olhar agora."
+      "p5": "O violeta e o azul vêm do nitrogênio, que brilha na mesma hora. Quando os elétrons são muito rápidos, é também o nitrogênio que dá à cortina a borda rosa, a uns 100 km de altura. Ou seja, a cor nos diz a que altura está a luz, e a altura nos diz a que velocidade vinham os elétrons. Com 5 keV, por exemplo, eles viajam a cerca de 42.000 km/s, e nesse ritmo dariam uma volta na Terra em mais ou menos um segundo. Alguma coisa deve ter dado a eles essa velocidade enorme. O primeiro suspeito é o Sol, e é para lá que vamos olhar agora."
     },
     "wind": {
       "title": "Como o vento solar estica o nosso campo magnético",
-      "p1": "Do Sol sai, em todas as direções, um vento rarefeito de partículas com carga elétrica. É o <strong>vento solar</strong>. Naquela noite ele soprava a cerca de 390 km/s, o que é pouco para o vento solar, e por isso já fazia mais de quatro dias que estava a caminho daqui. Também era bem ralo: um pedaço dele do tamanho de um cubinho de açúcar tinha só umas 5 partículas. Na imagem, ele vem da esquerda, onde está o Sol, e o pequeno globo é a Terra.",
+      "p1": "Do Sol sai, em todas as direções, um vento rarefeito de partículas com carga elétrica. É o <strong>vento solar</strong>. Naquela noite ele soprava a cerca de 390 km/s, o que é pouco para o vento solar, e por isso já fazia mais de quatro dias que estava a caminho daqui. Também era bem ralo: num espaço do tamanho de um cubinho de açúcar havia só umas 5 partículas. Na imagem, ele vem da esquerda, onde está o Sol, e o pequeno globo é a Terra.",
       "p2": "Talvez você já tenha ouvido dizer que essas partículas caem nos polos e fazem o céu brilhar. Não é isso que acontece, porque o campo magnético da Terra desvia o vento, como a proa de um navio faz com a água. E, assim como um navio, o campo tem uma onda à sua frente, o <strong>arco de choque</strong>. Atrás dele fica a borda do nosso escudo magnético, a <strong>magnetopausa</strong>. Naquela noite, no lado voltado para o Sol, ela estava a cerca de 68.000 km de distância. Do outro lado, o vento estica o campo e forma uma cauda comprida, a <strong>cauda magnética</strong>, que vai muito além da Lua. O vento também traz um campo magnético próprio, e a direção desse campo faz muita diferença. Aperte os dois botões para inverter a direção e observe as linhas entre o Sol e a Terra.",
-      "p3": "Quando o campo do vento aponta para o sul, ele fica contrário ao campo da Terra no lado do dia, e as linhas dos dois podem se ligar. O vento arrasta as linhas ligadas por cima dos polos até a cauda, e ali a energia vai se acumulando. Quando ele aponta para o norte, quase nenhuma linha se liga, e a cauda continua calma. Na nossa noite, o campo já apontava para o sul havia quase duas horas. Era só de leve, mas foi o bastante. Se você escolher “Campo aponta para o norte” e depois for para “Do chão”, pode esperar o quanto quiser, que essa explosão de luz não vem. A velocidade do vento também conta, então experimente o controle.",
-      "p4": "Um vento rápido chega mais cedo e empurra com mais força, e a borda do escudo recua para mais perto da Terra. Depois de erupções fortes no Sol, algumas vezes por ano, ela vai parar até dentro da órbita dos satélites geoestacionários, e muitos deles transmitem televisão para nós. Um vento rápido também deixa menos tempo para um aviso. Hoje quem vigia o vento é a sonda SOLAR-1, que fica 1,5 milhão de km à frente da Terra, e o último número abaixo do controle mostra quanto tempo ela nos daria. Na nossa noite o vento era lento e, mesmo assim, arrastava cada vez mais linhas de campo para a cauda. Isso não podia continuar para sempre."
+      "p3": "Quando o campo do vento aponta para o sul, ele tem o sentido contrário ao do campo da Terra no lado do dia, e assim as linhas dos dois podem se ligar. O vento arrasta as linhas ligadas por cima dos polos até a cauda, e ali a energia vai se acumulando. Quando o campo do vento aponta para o norte, quase nenhuma linha se liga, e a cauda continua calma. Naquela noite, ele já apontava para o sul havia quase duas horas. Era só de leve, mas foi o bastante. Se você escolher “O campo aponta para o norte” e depois for para “Do chão”, pode esperar o quanto quiser, que essa explosão de luz não vem. A velocidade do vento também conta, então experimente o controle.",
+      "p4": "Um vento rápido chega mais cedo e empurra com mais força, e a borda do escudo recua para mais perto da Terra. Depois de erupções fortes no Sol, algumas vezes por ano, ela recua tanto que fica dentro da órbita dos satélites geoestacionários, muitos dos quais transmitem TV para nós. Um vento rápido também deixa menos tempo para um aviso. Hoje quem vigia o vento é a sonda SOLAR-1, que fica a 1,5 milhão de km da Terra, na direção do Sol. O último número abaixo do controle mostra com quanta antecedência ela nos avisaria. Naquela noite, o vento era lento e, mesmo assim, arrastava cada vez mais linhas de campo para a cauda. Isso não podia continuar para sempre."
     },
     "tail": {
       "title": "Como a cauda magnética se rompe",
       "p1": "O relógio voltou para alguns minutos antes da explosão de luz sobre o lago. O vento está esticando a cauda magnética e, como um elástico, ela vai guardando energia enquanto estica. Em geral, isso dura cerca de uma hora até a próxima explosão de luz. Mais cedo, naquela mesma noite, já tinha acontecido uma menor, e agora a cauda se esticava outra vez. Cinco sondas da missão THEMIS, da NASA, estavam alinhadas dentro dela para flagrar o momento em que ela cedesse. Na imagem, elas aparecem com os nomes P1 a P5.",
-      "p2": "Por volta das 22:50, aconteceu. Linhas de campo vindas do norte e do sul chegaram tão perto umas das outras que se romperam e se ligaram de um jeito novo. Isso se chama <strong>reconexão magnética</strong>, e foi a cerca de 127.000 km de nós, um terço do caminho até a Lua. Nenhuma das sondas estava exatamente ali. Mas P1 e P2, uma de cada lado do lugar, sentiram a mudança 25 e 35 segundos depois, e a partir desses tempos os pesquisadores calcularam quando tudo deve ter começado. Aperte os três botões para ir de um momento a outro, ou deixe o relógio correr e observe as linhas entre P1 e P2.",
-      "p3": "Depois da ruptura, a parte da cauda mais próxima da Terra encolhe de volta em direção a ela, como um elástico que se solta, e junto vem um jato de <strong>plasma</strong>, um gás de partículas com carga elétrica. A parte mais distante se separa e vai embora como uma bolha fechada, o <strong>plasmoide</strong>. Sobre o Canadá, no começo, nada mudou. Só depois de cerca de um minuto e meio o arco calmo ficou mais claro, e a essa altura o jato de plasma ainda nem tinha chegado a P3. Alguma coisa mais rápida deve ter trazido o recado, provavelmente ondas que correram pelas linhas de campo. A explosão de luz, o momento que você viu no início, só veio depois de quase quatro minutos. Aperte “A cauda se rompe” de novo e veja esse momento dos três lugares. Lá no espaço a cauda está se rompendo, enquanto sobre o lago ainda há só o arco calmo.",
-      "p4": "Fazia trinta anos que os pesquisadores discordavam sobre onde começa uma explosão de luz como essa: bem longe, na cauda, ou mais perto da Terra. Aquela noite pesou a favor da cauda e ajudou a responder à pergunta, embora ainda se discuta o que dá início a tudo. Foi uma noite comum, com vento lento e uma explosão pequena, mas até no chão foi possível medir o efeito dela. O pequeno gráfico no canto mostra o campo magnético em Rankin Inlet, ao norte de Churchill. De um total de 60.000 nanoteslas (nT), ele caiu cerca de 180, e o ponto mais baixo veio uns dez minutos depois que o arco clareou. Tudo isso começou bem longe no espaço, atrás de todo o lado noturno da Terra. Então por que o céu se iluminou justamente sobre o Canadá?"
+      "p2": "Por volta das 22:50, aconteceu. Linhas de campo vindas do norte e do sul chegaram tão perto umas das outras que se romperam e se ligaram de um jeito novo. Isso se chama <strong>reconexão magnética</strong>, e foi a cerca de 127.000 km de nós, um terço do caminho até a Lua. Nenhuma das sondas estava exatamente ali. Mas P1 e P2, uma de cada lado daquele ponto, detectaram a mudança 25 e 35 segundos depois, e a partir desses tempos os pesquisadores calcularam quando tudo deve ter começado. Aperte os três botões para ir de um momento a outro, ou deixe o relógio correr e observe as linhas entre P1 e P2.",
+      "p3": "Depois da ruptura, a parte da cauda mais próxima da Terra encolhe de volta em direção a ela, como um elástico que se solta, e junto vem um jato de <strong>plasma</strong>, um gás de partículas com carga elétrica. A parte mais distante se separa e vai embora como uma bolha fechada, o <strong>plasmoide</strong>. Sobre o Canadá, no começo, nada mudou. Só depois de cerca de um minuto e meio o arco calmo ficou mais claro, e a essa altura o jato de plasma ainda nem tinha chegado a P3. Alguma coisa mais rápida deve ter trazido o recado, provavelmente ondas que correram pelas linhas de campo. A explosão de luz, o momento que você viu no início, só veio depois de quase quatro minutos. Aperte “A cauda se rompe” de novo e veja o mesmo instante a partir de cada um dos três lugares. Lá no espaço a cauda está se rompendo, enquanto sobre o lago ainda há só o arco calmo.",
+      "p4": "Fazia trinta anos que os pesquisadores discordavam sobre onde começa uma explosão de luz como essa: bem longe, na cauda, ou mais perto da Terra. Aquela noite pesou a favor da cauda e ajudou a responder à pergunta, embora ainda se discuta o que dá início a tudo. Foi uma noite comum, com vento lento e uma explosão pequena, mas até no chão foi possível medir o efeito dela. O pequeno gráfico no canto mostra o campo magnético em Rankin Inlet, ao norte de Churchill. De um total de 60.000 nanoteslas (nT), ele caiu cerca de 180, e o ponto mais baixo veio uns dez minutos depois que o arco clareou. Tudo isso começou bem longe no espaço, na cauda, que fica atrás de todo o lado noturno da Terra. Então por que o céu se iluminou justamente sobre o Canadá?"
     },
     "ring": {
       "title": "Por que a luz forma anéis em volta dos polos",
-      "p1": "Quem decide isso também são as linhas de campo. Os elétrons que fazem a luz saem da cauda magnética e só podem seguir as linhas até a Terra. No último trecho do caminho, mais ou menos entre 19.000 e 1.000 km acima do chão, campos elétricos e ondas dão neles mais um empurrão forte. É daí que vem aquela velocidade enorme. As linhas da cauda descem num anel em volta do <strong>polo geomagnético</strong>, que fica no extremo norte do Canadá, e por isso a luz também forma um anel. Ele se chama <strong>oval auroral</strong>. Churchill fica bem embaixo dele e, naquela hora, estava no lado da noite, onde fica a cauda. No meio do anel quase sempre fica escuro, porque as linhas dali levam para fora, para o vento solar.",
-      "p2": "Ao mesmo tempo, um segundo anel brilha em volta do outro polo, no sul. Os dois são gêmeos, mas podem ter pequenas diferenças. Até onde eles chegam depende de quanto o campo magnético da Terra está perturbado, e isso se mede com o <strong>índice Kp</strong>, um número de 0 a 9. A cada ponto a mais, o anel avança uns dois graus em direção ao equador. São graus de <strong>latitude magnética</strong>, que funciona como a latitude dos mapas, só que com o polo geomagnético no lugar do Polo Norte. Na nossa noite, o Kp era só de cerca de 2. Arraste o controle para ver o que uma tempestade geomagnética faz com o anel, ou compare a nossa noite com 10 de maio de 2024.",
-      "p3": "Em maio de 2024, o Kp chegou a 9, numa das tempestades mais fortes em mais de 20 anos. Pessoas de mais de 30 países contaram que viram as luzes, e o verde pôde ser visto a olho nu até cerca de 38° de latitude magnética. Berlim e Nova York ficam a cerca de 49°, bem mais perto do polo. E em outros lugares, o que você teria visto? Escolha uma cidade, e a Terra gira até ser meia-noite lá. Depois mexa de novo no controle e descubra que força a tempestade precisa ter para levar a luz até essa cidade.",
-      "p4": "Nova York precisa mais ou menos da mesma tempestade que Berlim, embora no mapa fique muito mais ao sul. É que o polo geomagnético fica no lado americano do Ártico. Você também não precisa estar embaixo do anel. A luz está tão alta que dá para vê-la a uns 1.000 km de distância, baixa sobre o horizonte, e a luz vermelha, quando chega bem alto, até a uns 2.200 km. É por isso que quem está longe do anel muitas vezes vê só um brilho vermelho. O que nenhum número consegue dizer é como você vai enxergar a aurora, e as fotos costumam mostrar mais cor do que os seus próprios olhos vão encontrar."
+      "p1": "Quem decide isso também são as linhas de campo. Os elétrons que produzem a luz saem da cauda magnética e só podem seguir as linhas até a Terra. No último trecho do caminho, mais ou menos entre 19.000 e 1.000 km acima do chão, campos elétricos e ondas dão neles mais um empurrão forte. É daí que vem aquela velocidade enorme. As linhas da cauda descem num anel em volta do <strong>polo geomagnético</strong>, que fica no extremo norte do Canadá, e por isso a luz também forma um anel. Ele se chama <strong>oval auroral</strong>. Churchill fica bem embaixo dele e, naquela hora, estava no lado da noite, onde fica a cauda. No meio do anel quase sempre fica escuro, porque as linhas dali levam para fora, para o vento solar.",
+      "p2": "Ao mesmo tempo, um segundo anel brilha em volta do outro polo, no sul. Os dois são gêmeos, mas podem ter pequenas diferenças. Até onde eles chegam depende de quanto o campo magnético da Terra está perturbado, e isso se mede com o <strong>índice Kp</strong>, um número de 0 a 9. A cada ponto a mais, o anel avança uns dois graus em direção ao equador. São graus de <strong>latitude magnética</strong>, que funciona como a latitude dos mapas, só que com o polo geomagnético no lugar do Polo Norte. Naquela noite de 2008, o Kp era de apenas 2, mais ou menos. Arraste o controle para ver o que uma tempestade geomagnética faz com o anel, ou compare aquela noite com a de 10 de maio de 2024.",
+      "p3": "Em maio de 2024, o Kp chegou a 9, numa das tempestades mais fortes em mais de 20 anos. Pessoas de mais de 30 países contaram que viram a aurora, e o verde pôde ser visto a olho nu até cerca de 38° de latitude magnética. Berlim e Nova York ficam a cerca de 49°, bem mais perto do polo. E em outros lugares, o que você teria visto? Escolha uma cidade, e a Terra gira até ser meia-noite lá. Depois mexa de novo no controle e descubra que força a tempestade precisa ter para levar a luz até essa cidade.",
+      "p4": "Nova York precisa mais ou menos da mesma tempestade que Berlim, embora no mapa fique muito mais ao sul. É que o polo geomagnético fica no lado americano do Ártico. Você também não precisa estar embaixo do anel. A luz está tão alta que dá para vê-la a uns 1.000 km de distância, baixa sobre o horizonte, e a luz vermelha, quando chega bem alto, pode ser vista a até uns 2.200 km. É por isso que quem está longe do anel muitas vezes vê só um brilho vermelho. O que nenhum número diz é como a aurora vai parecer aos seus olhos. As fotos costumam mostrar mais cor do que eles conseguem ver."
     },
     "watch": {
       "title": "O que você pode ver ao vivo",
       "p1": "Estamos de volta ao lago perto de Churchill. São mais ou menos onze da noite, e a luz vai enfraquecendo aos poucos. A imagem mostra a aurora como uma câmera a registraria. Os seus olhos veriam outra coisa, porque no escuro eles quase não distinguem as cores. É por isso que uma aurora fraca parece cinza, como uma nuvem fina, e só uma mais forte parece verde. Escolha “O seu olho” e veja como a cor vai sumindo junto com a luz. Depois volte para “Uma câmera”.",
-      "p2": "A câmera faz uma coisa que o seu olho não consegue: ela junta luz por muitos segundos e põe tudo numa foto só. Quanto mais tempo ela junta luz, mais clara fica a foto. Só que, enquanto isso, a luz continua se mexendo, e as dobras saem borradas. Arraste o controle e procure um tempo que dê uma boa foto.",
-      "p3": "Com uma aurora calma, uma exposição de 8 a 15 segundos rende cores vivas. Quando a luz se mexe depressa, é melhor ficar entre 1 e 3 segundos, senão os raios se misturam num véu liso. E às vezes você nem precisa de câmera, porque numa explosão de luz forte os seus olhos também veem o verde. Para experimentar, escolha “O seu olho” e vá para “A luz explode” na linha do tempo.",
-      "p4": "Quer ver a aurora boreal lá fora, no céu de verdade? Procure um lugar escuro, com vista livre para o norte, e espere uma noite sem nuvens. As melhores horas são em torno da meia-noite, mais ou menos das 22:00 às 02:00, e a melhor época do ano costuma ser por volta de março e de setembro. Depois consulte o índice Kp numa previsão. Quanto mais perto do anel você estiver, mais baixo ele pode ser, como você viu com as cidades. O Sol teve seu pico de atividade em outubro de 2024 e vem se acalmando desde então, mas ainda acontecem tempestades fortes. A mais forte de 2025 e 2026 veio em janeiro de 2026, mais de um ano depois desse pico.",
-      "p5": "O último aviso vem da SOLAR-1. Essa sonda fica a 1,5 milhão de km daqui, na direção do Sol, cerca de quatro vezes a distância até a Lua, e sente o vento solar de 15 minutos a uma hora antes de ele chegar à Terra. Se nessa hora o campo do vento apontar para o sul, vista um casaco bem quente e vá lá para fora. O que você talvez veja é o fim de uma longa viagem. O vento solar estica a cauda magnética até ela se romper, elétrons da cauda seguem as linhas de campo até a Terra e, bem acima da sua cabeça, o ar começa a brilhar. Em 25 de fevereiro de 2008, um vento lento e uma noite comum bastaram para isso."
+      "p2": "A câmera faz uma coisa que o seu olho não consegue: ela junta luz por muitos segundos e põe tudo numa foto só. Quanto mais tempo ela junta luz, mais clara fica a foto. Só que, enquanto isso, a luz continua se mexendo, e as dobras saem borradas. Arraste o controle e procure um tempo de exposição que dê uma boa foto.",
+      "p3": "Com uma aurora calma, uma exposição de 8 a 15 segundos rende cores vivas. Quando a luz se mexe depressa, é melhor ficar entre 1 e 3 segundos, senão os raios se misturam num véu liso. E às vezes você nem precisa de câmera, porque numa explosão de luz forte os seus olhos também veem o verde. Para experimentar, escolha “O seu olho” e vá para “Explosão de luz” na linha do tempo.",
+      "p4": "Quer ver a aurora boreal lá fora, no céu de verdade? Procure um lugar escuro, com vista livre para o norte, e espere uma noite sem nuvens. As melhores horas são em torno da meia-noite, mais ou menos das 22:00 às 02:00, e a melhor época do ano costuma ser por volta de março e de setembro. Depois consulte a previsão do índice Kp. Quanto mais perto do anel você estiver, mais baixo ele pode ser, como você viu com as cidades. O Sol teve seu pico de atividade em outubro de 2024 e vem se acalmando desde então, mas ainda acontecem tempestades fortes. A mais forte de 2025 e 2026 veio em janeiro de 2026, mais de um ano depois desse pico.",
+      "p5": "O último aviso vem da SOLAR-1. Essa sonda fica a 1,5 milhão de km daqui, na direção do Sol, cerca de quatro vezes a distância até a Lua, e mede o vento solar entre 15 minutos e uma hora antes de ele chegar à Terra. Se nessa hora o campo do vento apontar para o sul, vista um casaco bem quente e vá lá para fora. Com sorte, o que você vai ver é o fim de uma longa viagem: o vento solar estica a cauda magnética até ela se romper, elétrons da cauda seguem as linhas de campo até a Terra e, bem acima da sua cabeça, o ar começa a brilhar. Em 25 de fevereiro de 2008, um vento lento e uma noite comum bastaram para isso."
     }
   }
 }
