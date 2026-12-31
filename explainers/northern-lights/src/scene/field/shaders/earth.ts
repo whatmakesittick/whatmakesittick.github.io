@@ -73,14 +73,14 @@ void main() {
 `;
 
 export const STARS_VERTEX = /* glsl */ `
-attribute vec2 aBright;
+attribute vec2 aLook;
 uniform vec2 uView;
 varying vec3 vTone;
 void main() {
-  float bright = aBright.x;
-  gl_PointSize = max((1.5 + 2.2 * bright) * uView.y / 700., 1.6);
-  vec3 tint = mix(vec3(.6, .75, 1.), vec3(1., .8, .58), aBright.y);
-  vTone = tint * (.05 + .8 * bright);
+  float bright = pow(10., -.26 * aLook.x);
+  gl_PointSize = (2.4 + 1.8 * bright) * max(uView.y / 600., 1.);
+  vec3 tint = mix(vec3(.62, .77, 1.), vec3(1., .95, .88), smoothstep(-.2, .5, aLook.y));
+  vTone = mix(tint, vec3(1., .66, .4), smoothstep(.6, 1.7, aLook.y)) * (.3 + 2.6 * bright);
   gl_Position = (projectionMatrix * vec4(mat3(viewMatrix) * position, 1.)).xyww;
 }
 `;

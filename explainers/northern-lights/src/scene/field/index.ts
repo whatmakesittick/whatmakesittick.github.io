@@ -11,7 +11,7 @@ import { buildAnchors } from './anchors';
 import { EASE_S } from './constants';
 import { level } from './context';
 import type { FieldContext } from './context';
-import { Fade } from './easing';
+import { Fade, quickToAnswer } from './easing';
 import { buildFlow } from './flow';
 import { buildShells, buildWind } from './parts/air';
 import { buildEarth, buildStars } from './parts/earth';
@@ -60,7 +60,7 @@ export function* composeField(resources: WorldResources, first: AssemblyState): 
   const { scene, screen, warmUp } = buildPicture(context, plasma.uniforms);
   root.add(screen);
   yield;
-  buildStars(context, scene);
+  buildStars(context, scene, first.sun);
   const turnEarth = buildEarth(context, scene);
   yield;
   const blow = buildWind(context, scene);
@@ -72,12 +72,14 @@ export function* composeField(resources: WorldResources, first: AssemblyState): 
   const snap = buildSnap(context, scene, plasma.uniforms.uKnot);
   yield;
 
-  const weather = new Fade(EASE_S.weather, resources.stillness);
+  const weather = new Fade(EASE_S.weather, resources.stillness, 1, quickToAnswer);
+  const turned = new Fade(EASE_S.weather, resources.stillness, first.wind.south ? 1 : 0);
   const shown = new Fade(EASE_S.lines, resources.stillness, first.lines ? 1 : 0);
   let state = first;
   let from: Weather = first;
   let current: Weather = first;
   let traced: FieldShape | null = null;
+  let driftKm = 0;
 
   const trace = ({ tail, wind }: Weather) => {
     const shape: FieldShape = { ...tail, noseRe: wind.noseRe };
@@ -104,13 +106,12 @@ export function* composeField(resources: WorldResources, first: AssemblyState): 
     const tail = share === 1 ? state.tail : mixed(tailBefore, state.tail, share);
     const wind = share === 1 ? state.wind : mixed(windBefore, state.wind, share);
     current = { tail, wind };
-    const travelRe = wind.travelKm / EARTH_KM;
+    const travelRe = (state.wind.travelKm + driftKm) / EARTH_KM;
     context.shared.uNose.value = wind.noseRe;
     reach(wind);
     blow(travelRe);
     turnEarth(state.sun);
-    const { south } = share < 0.5 ? windBefore : state.wind;
-    drawLines(Math.abs(share * 2 - 1), south, travelRe);
+    drawLines(Math.abs(turned.value * 2 - 1), turned.value > 0.5, travelRe);
     lines.uPulse.value = state.seconds / FIRST_LIGHT_S;
     lines.uFlash.value = pulseAt(state.seconds, tail);
     snap.setTime(state.seconds, wind.noseRe / NOSE_RE);
@@ -119,12 +120,13 @@ export function* composeField(resources: WorldResources, first: AssemblyState): 
   };
 
   const setState = (next: AssemblyState) => {
-    const turns = next.wind.south !== state.wind.south || next.wind.kms !== state.wind.kms;
-    if (turns) {
+    const { south, kms, travelKm } = state.wind;
+    if (next.wind.south !== south || next.wind.kms !== kms) {
       from = current;
       weather.restart();
-      if (resources.stillness) weather.finish();
+      if (!resources.stillness) driftKm += travelKm - next.wind.kms * state.seconds;
     }
+    turned.aim(next.wind.south ? 1 : 0);
     state = next;
     shown.aim(next.lines ? 1 : 0);
     draw();
@@ -137,7 +139,8 @@ export function* composeField(resources: WorldResources, first: AssemblyState): 
     root,
     setState,
     update(deltaSeconds) {
-      const moves = [weather, shown].filter((fade) => fade.advance(deltaSeconds)).length > 0;
+      const moves =
+        [weather, turned, shown].filter((fade) => fade.advance(deltaSeconds)).length > 0;
       if (moves) draw();
       return moves;
     },
