@@ -220,12 +220,16 @@ describe('the chips', () => {
     expectAgreement(store);
   });
 
-  it('come back to the froth from an overflow', () => {
+  it('come back to the froth from an overflow, wherever the magma was', () => {
     const store = storeOn('gas');
+    store.getState().setDepth(0);
     store.getState().showWatch('overflow');
     store.getState().showWatch('froth');
     expect(store.getState()).toMatchObject({ watch: null, look: 'cut', playing: false });
-    expect(createAssemblyState(store.getState()).view).toBe('pipe');
+    const { view, froth } = createAssemblyState(store.getState());
+    expect(view).toBe('pipe');
+    expect(froth).toMatchObject({ torn: false });
+    expect(froth?.share).toBeGreaterThan(0.5);
   });
 
   it('play the end of the fountain, again and again', () => {
