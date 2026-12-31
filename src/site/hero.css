@@ -105,11 +105,11 @@
   }
 
   .hero-loop {
-    --max-width: 36rem;
+    --max-width: clamp(36rem, 40vw, 44rem);
     --reach-above: 6px;
     --reach-below: 38px;
 
-    justify-self: end;
+    justify-self: center;
     margin-block: calc(-1 * var(--reach-above)) calc(-1 * var(--reach-below));
   }
 }

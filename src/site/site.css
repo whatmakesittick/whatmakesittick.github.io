@@ -142,17 +142,32 @@
 
 @media (min-width: 800px) {
   .catalogue-page .masthead-row {
-    display: grid;
-    grid-template-columns: minmax(max-content, 1fr) minmax(10rem, 26rem) minmax(max-content, 1fr);
+    flex-wrap: nowrap;
+  }
+
+  .catalogue-page .masthead-row .eyebrow {
+    flex: none;
+    white-space: nowrap;
   }
 
   .catalogue-page .masthead-actions {
     flex-wrap: nowrap;
-    justify-self: end;
   }
 
   .catalogue-search {
     order: 0;
+    flex: 0 1 auto;
+    width: 15rem;
+    min-width: 0;
+    margin: 0 -8px 0 auto;
+    transition:
+      width 220ms ease,
+      border-color 160ms ease;
+  }
+
+  .catalogue-search:focus-within,
+  .catalogue-search:has(input:not(:placeholder-shown)) {
+    width: 26rem;
   }
 
   .catalogue-search input {

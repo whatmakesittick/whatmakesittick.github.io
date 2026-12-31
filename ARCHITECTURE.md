@@ -880,7 +880,8 @@ that match in the title, the eyebrow or the topic come before those that match o
 filter, a line under the chips says how many cards are left (`catalogue.found`), and an empty
 result offers to show everything. A slash focuses the box; Escape or the cross in the box clears it.
 The box is a form in the masthead row of `index.html`, between the eyebrow and the header
-controls: in the middle of the row from 800 px, on a line of its own below that. While a search
+controls: from 800 px it sits beside the controls and widens while it has the focus or holds
+text, below that it has a line of its own. While a search
 is typed the page carries `data-searching`, and a phone hides the hero then, so the results
 show under the box.
 
