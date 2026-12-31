@@ -6,6 +6,7 @@ import { languagePath } from '../../src/core/i18n/paths.ts';
 import type { CDPSession, Page } from '@playwright/test';
 import { captionAt, chapterList, phrasesOf, subtitles } from './video/captions.ts';
 import { contactSheet } from './video/contactSheet.ts';
+import { BROWSER_FLAGS, holdClock, openDirectedPage, showFrame } from './video/directedPage.ts';
 import { startEncoder } from './video/encoder.ts';
 import { narrate } from './video/narration.ts';
 import { addSoundtrack } from './video/soundtrack.ts';
@@ -20,14 +21,6 @@ import {
 } from './video/storyboard.ts';
 import type { Layout, Storyboard } from './video/storyboard.ts';
 
-const DEV_PORT = process.env.QA_PORT ?? '5180';
-const GRAPHICS_FLAGS =
-  process.platform === 'darwin'
-    ? ['--use-angle=metal', '--enable-gpu']
-    : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
-const BROWSER_FLAGS = [...GRAPHICS_FLAGS, '--ignore-gpu-blocklist', '--disable-frame-rate-limit'];
-const WARM_UP_MS = 3000;
-const DRAIN_MS = 1000;
 const FINAL = { fps: 60, shrink: 1, quality: 16, preset: 'slow', image: 'png' } as const;
 const DRAFT = { fps: 30, shrink: 0.5, quality: 24, preset: 'veryfast', image: 'jpeg' } as const;
 const SCHEME = 'dark';
@@ -74,17 +67,11 @@ async function openStage(page: Page, storyboard: Storyboard): Promise<void> {
   await page.addInitScript(() => {
     Object.defineProperty(Document.prototype, 'fullscreenEnabled', { get: () => false });
   });
-  await page.clock.install();
-  await page.goto(`http://localhost:${DEV_PORT}/${languagePath(language, slug)}`, {
-    waitUntil: 'networkidle',
-  });
-  await page.waitForFunction(() => window.wmitDirector !== undefined);
-  await page.evaluate(() => document.fonts.ready);
+  await openDirectedPage(page, languagePath(language, slug));
   await requireOnPage(page, [...layout.hidden, SCENE_SELECTOR, EXPAND_SELECTOR]);
   await page.locator(EXPAND_SELECTOR).click();
   await page.addStyleTag({ content: stageCss(layout) });
-  await page.waitForTimeout(WARM_UP_MS);
-  await page.clock.pauseAt(Date.now() + DRAIN_MS);
+  await holdClock(page);
   await page.evaluate(installStage, { captions: layout.captions, readout: storyboard.readout });
 }
 
@@ -128,9 +115,7 @@ async function record(page: Page, pageErrors: readonly Error[]): Promise<void> {
           ...cameraState(shot, index, fps),
           caption: captionAt(phrases, shot.start + index / fps),
         };
-        await page.evaluate((state) => window.wmitVideo.apply(state), frame);
-        await page.clock.runFor(frameMilliseconds);
-        await page.evaluate((step) => window.wmitVideo.flush(step), frameMilliseconds);
+        await showFrame(page, frame, frameMilliseconds);
         const [failure] = pageErrors;
         if (failure) throw new Error(`the page failed in shot ${shot.id}: ${failure.message}`);
         await encoder.write(await capture(cdp, storyboard.layout));
