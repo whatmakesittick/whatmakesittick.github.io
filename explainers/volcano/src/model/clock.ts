@@ -26,6 +26,8 @@ export const SCRUBBER = { step: 0.1, fine: 0.5, coarse: 5 } as const;
 export const PAUSE_DAYS = 22;
 export const PAUSE_START = -31_341;
 
+const THREE_IN_THE_MORNING = 790;
+
 const CLOCK_KNOTS: Knots = [
   [0, PAUSE_START],
   [32, -1485],
@@ -49,7 +51,8 @@ const CLOCK_KNOTS: Knots = [
   [88, 583],
   [94, 589],
   [96, 609],
-  [CYCLE, 790],
+  [99.5, THREE_IN_THE_MORNING],
+  [CYCLE, THREE_IN_THE_MORNING + 0.5],
 ];
 
 const UNIT_KNOTS = inverse(CLOCK_KNOTS);

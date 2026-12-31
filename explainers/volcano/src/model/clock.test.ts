@@ -7,6 +7,7 @@ import {
   PAUSE_START,
   PHASE_SPANS,
   REST_UNITS,
+  SCRUBBER,
   START_UTC_MS,
   WATCHES,
   isFountaining,
@@ -42,6 +43,12 @@ describe('clock', () => {
     const minutes = UNITS.map(minutesAt);
     minutes.slice(1).forEach((minute, index) => expect(minute).toBeGreaterThan(minutes[index]));
     UNITS.forEach((unit) => expect(unitAt(minutesAt(unit))).toBeCloseTo(unit, 6));
+  });
+
+  it('stands at three in the morning where the time bar ends', () => {
+    [99.5, CYCLE - SCRUBBER.step, CYCLE].forEach((unit) =>
+      expect(hawaii(minutesAt(unit))).toBe('02-16T03:00'),
+    );
   });
 
   it('puts the moments in order, at the units of the spec', () => {

@@ -270,7 +270,8 @@ describe('the chips', () => {
     store.getState().setVolcano('kilauea');
     expect(store.getState()).toMatchObject({ phase: unitOf('dusk'), playing: false });
     store.getState().play();
-    run(store, 2 * (CYCLE - unitOf('dusk')) - 2);
+    expect(store.getState().speed).toBe(1);
+    run(store, CYCLE - unitOf('dusk') - 1);
     expect(store.getState().phase).toBeGreaterThan(98);
     expect(createAssemblyState(store.getState())).toMatchObject({ view: 'crater', phase: 'stop' });
   });

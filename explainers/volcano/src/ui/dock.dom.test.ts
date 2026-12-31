@@ -78,6 +78,18 @@ describe('volcano dock', () => {
     expectAgreement('stop');
   });
 
+  it('ends the bar at three in the morning and not at the start of the loop', () => {
+    store.getState().applyPreset('others');
+    store.getState().setVolcano('kilauea');
+    const { max } = scrubber();
+    [max, String(CYCLE)].forEach((end) => {
+      scrub(Number(end));
+      expect(store.getState().phase).toBeCloseTo(Number(max));
+      expect(line()).toBe(t('units.dateTime', { date: '16 February', time: '03:00' }));
+      expectAgreement('stop');
+    });
+  });
+
   it('says so when the reader throws the lava, and shows the date again on play', () => {
     store.getState().setLaunch(60);
     expect(line()).toBe(t('timeline.trial'));

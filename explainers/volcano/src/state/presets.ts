@@ -73,7 +73,7 @@ export const PRESETS: Readonly<Record<PresetId, Preset>> = {
   },
   others: {
     ...seenFrom('helens'),
-    speed: HALF_SPEED,
+    speed: FULL_SPEED,
     pauseAt: unitOf('dusk'),
     setup: { ...CLOSED, volcano: 'helens' },
     view: TRUE_GROUND,

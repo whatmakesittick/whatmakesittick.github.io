@@ -8,11 +8,13 @@ import { requireElement } from '@core/ui/dom';
 import { watchLocalized } from '@core/ui/subscribe';
 import { shortDayText } from '../dates';
 import {
+  CYCLE,
   LEVEL_URAD,
   MINUTES_PER_DAY,
   PAUSE_DAYS,
   PAUSE_START,
   START_BAND,
+  minutesAt,
   minutesOfDay,
   tiltAt,
 } from '../model';
@@ -44,7 +46,6 @@ const LATER_READINGS: Knots = [
 ];
 const PAUSE_STEP = 60;
 const EPISODE_STEP = 5;
-const CLOCK_END = 790;
 
 const PAD = { right: 8, top: 24, bottom: 24 } as const;
 const FONT_PX = 12;
@@ -90,7 +91,7 @@ function sampled(from: number, to: number, step: number): number[] {
 
 const SAMPLES: Knots = [
   ...sampled(PAUSE_START, 0, PAUSE_STEP),
-  ...sampled(0, CLOCK_END, EPISODE_STEP),
+  ...sampled(0, minutesAt(CYCLE), EPISODE_STEP),
 ].map((minutes) => [minutes, tiltAt(minutes)]);
 
 export function measuredUntil(minutes: number): Knots {
