@@ -1,35 +1,13 @@
-import { AIR_GLSL, FIRELIGHT_GLSL, FIRE_GLSL, HAZE_GLSL, SCALE_GLSL, SEEN_GLSL } from './glsl';
+import { CRATER } from '../../model';
+import { ROCK } from '../../theme';
+import { f, rgb } from './glsl';
 
-export const LAVA_VERTEX = /* glsl */ `
-attribute vec4 flow;
-varying vec4 vFlow;
-varying vec3 vAt;
-varying vec3 vTurn;
-void main() {
-  vFlow = flow;
-  vec4 world = modelMatrix * vec4(position, 1.);
-  vAt = world.xyz;
-  vTurn = normalize(mat3(modelMatrix) * normal);
-  gl_Position = projectionMatrix * viewMatrix * world;
-}
-`;
-
-export const LAVA_FRAGMENT = /* glsl */ `
-${SCALE_GLSL}
-${AIR_GLSL}
-${SEEN_GLSL}
-${FIRE_GLSL}
-${FIRELIGHT_GLSL}
-${HAZE_GLSL}
-uniform highp sampler3D uNoise;
-uniform float uCooling;
-uniform float uReach;
-uniform float uFade;
-uniform float uSpeed;
-varying vec4 vFlow;
-varying vec3 vAt;
-varying vec3 vTurn;
-const float LAP = 14.;
+export const FLOOR_GLSL = /* glsl */ `
+uniform sampler2D uFlow;
+uniform sampler2D uChannels;
+uniform vec4 uFlowBox;
+uniform vec4 uFloor;
+uniform vec4 uVents[2];
 
 struct Skin {
   float glow;
@@ -38,12 +16,19 @@ struct Skin {
   float plate;
 };
 
+struct Floor {
+  vec3 tone;
+  float cover;
+  float glow;
+  float heat;
+};
+
 Skin skinAt(vec2 at, float warm) {
   float bare = clamp(warm, 0., 1.);
-  vec4 wide = texture(uNoise, vec3(at.x * .0032, at.y * .0052, .21));
+  vec4 wide = texture(uNoise, vec3(at * .0036, .21));
   vec2 bent = at + (wide.ga - .5) * 26.;
-  vec4 plates = texture(uNoise, vec3(bent.x * .0058, bent.y * .0098, .47));
-  vec4 net = texture(uNoise, vec3(bent.x * .019, bent.y * .031, .83) + plates.g * .06);
+  vec4 plates = texture(uNoise, vec3(bent * .0068, .47));
+  vec4 net = texture(uNoise, vec3(bent * .023, .83) + plates.g * .06);
   float rough = net.a * .55 + plates.a * .45;
   float width = mix(.13, .29, bare);
   float lit = smoothstep(.3, .62, rough + .25 * bare);
@@ -59,37 +44,51 @@ Skin skinAt(vec2 at, float warm) {
   return skin;
 }
 
-void main() {
-  float s = vFlow.x;
-  float across = vFlow.z;
-  float speed = uSpeed * vFlow.w * (1. - .85 * across * across) * (1. - uCooling);
-  float phase = fract(uTime / LAP);
+Skin flowing(vec2 at, vec2 way, float speed, float warm) {
+  float phase = fract(uTime / 14.);
   float other = fract(phase + .5);
   float share = smoothstep(.1, .9, abs(phase * 2. - 1.));
-  float far = distance(cameraPosition, vAt) / METRE;
-  float rim = texture(uNoise, vec3(vAt.xz / METRE * .0075, .1)).g - .5;
-  float grit = texture(uNoise, vec3(vAt.xz / METRE * .045, .6)).a - .5;
-  float edge = min(1. - abs(across), min((uReach - s) / 60., s / 30.)) + rim * .75 + grit * .16;
-  float cover = clamp((edge - .12) / max(fwidth(edge), .001) + .5, 0., 1.);
-  if (cover < .1) discard;
-  float warm = exp(-s / uFade) * (1. - .35 * across * across) - uCooling * 1.15 + rim * .3;
-  float bare = clamp(warm, 0., 1.);
-  Skin a = skinAt(vec2(s - speed * (phase - .5) * LAP, vFlow.y), warm);
-  Skin b = skinAt(vec2(s - speed * (other - .5) * LAP + 137., vFlow.y + 61.), warm);
-  Skin look = Skin(mix(a.glow, b.glow, share), mix(a.heat, b.heat, share), mix(a.rough, b.rough, share), mix(a.plate, b.plate, share));
-  float shore = smoothstep(.3, .12, edge) * smoothstep(.45, .8, look.rough + .2 * bare) * smoothstep(-.9, -.2, warm);
-  float glow = max(max(look.glow, shore * .8), bare * .5);
-  float heat = max(look.heat, shore * .6);
-  vec3 n = normalize(vTurn + vec3(look.rough - .5, 0., look.plate - .5) * .7 + vec3(grit, 0., -grit) * .5);
-  vec3 way = normalize(cameraPosition - vAt);
-  float sheen = pow(1. - max(dot(n, way), 0.), 3.);
-  vec3 crust = mix(vec3(.022, .021, .024), vec3(.05, .043, .045), look.rough) * (.6 + .8 * smoothstep(.0, .4, look.plate));
-  vec3 light = crust * (uSunTone * max(dot(n, uSun), 0.) + mix(uEarthTone, uSkyTone, .5 + .5 * n.y));
-  light += uSkyTone * (sheen * .09 + .03) * (.4 + 1.6 * bare);
-  light += crust * fireOn(vAt / METRE, n, .25) * 5.;
-  vec3 tone = seen(hazed(light, far));
-  vec3 fire = fireTone(heat * mix(.86, 1.1, uNight));
-  fire = mix(seen(uHazeTone), fire, exp(-far / uHazeM));
-  gl_FragColor = vec4(mix(tone, fire, clamp(glow, 0., 1.)), cover);
+  Skin a = skinAt(at - way * speed * (phase - .5) * 14., warm);
+  Skin b = skinAt(at - way * speed * (other - .5) * 14. + vec2(137., 61.), warm);
+  return Skin(mix(a.glow, b.glow, share), mix(a.heat, b.heat, share), mix(a.rough, b.rough, share), mix(a.plate, b.plate, share));
+}
+
+Floor floorAt(vec2 p, float high, float pixel) {
+  Floor here = Floor(vec3(0.), 0., 0., 0.);
+  vec2 at = (p - uFlowBox.xy) * uFlowBox.zw;
+  if (min(at.x, at.y) < 0. || max(at.x, at.y) > 1.) return here;
+  vec4 flow = texture(uFlow, at);
+  vec4 channels = texture(uChannels, at);
+  vec2 aside = p - ${`vec2(${f(CRATER.x)}, ${f(CRATER.z)})`};
+  float basin = channels.a * smoothstep(-.72, -1., high);
+  float ragged = texture(uNoise, vec3(p * .11, .1)).g - .5;
+  float grit = texture(uNoise, vec3(p * .9, .6)).a - .5;
+  float covered = uFloor.x;
+  float edge = (covered - flow.r) + (ragged * .05 + grit * .02) * smoothstep(0., .04, covered);
+  float fresh = smoothstep(-.004, .004, edge) * step(.001, covered) * channels.a;
+  float channel = mix(channels.r, channels.g, uFloor.w) * step(.02, uFloor.y);
+  float spill = 0.;
+  float skirt = 0.;
+  for (int vent = 0; vent < 2; vent++) {
+    float away = distance(p, uVents[vent].xy);
+    spill = max(spill, uVents[vent].w * smoothstep(5.5, 1., flow.g) * max(channels.r, channels.b * .6));
+    skirt = max(skirt, uVents[vent].z * smoothstep(1., .25, away + ragged * .5));
+  }
+  float heat = uFloor.y;
+  float toe = smoothstep(.05, 0., edge) * heat;
+  float warm = channel * exp(-flow.g / 30.) * 1.3 * heat + toe * .5 - .62 - (1. - heat) * .75 + ragged * .5;
+  warm = max(warm, spill * 1.2 - .1);
+  warm = max(warm, skirt * 1.25 - .15);
+  float live = max(max(fresh, smoothstep(.1, .3, spill)), smoothstep(.08, .3, skirt));
+  vec2 way = flow.ba;
+  Skin skin = flowing(p * 100., way, 9. * max(channel, spill) * step(.5, heat) + 1., warm);
+  vec4 patch_ = texture(uNoise, vec3(p * .047, .9));
+  float old = smoothstep(.25, .75, patch_.g) * .7 + .3 * smoothstep(0., .35, texture(uNoise, vec3(p * .41 + patch_.ga * .3, .9)).b);
+  vec3 aged = mix(${rgb(ROCK.crust)}, ${rgb(ROCK.crustOld)}, uFloor.z * .8 + .2 * skin.rough);
+  here.tone = mix(${rgb(ROCK.crustOld)} * (.45 + .4 * old + .5 * ragged), aged * (.6 + .8 * smoothstep(0., .4, skin.plate)), live);
+  here.cover = max(basin * .82, live);
+  here.glow = clamp(max(skin.glow, clamp(warm, 0., 1.) * .5), 0., 1.) * live * smoothstep(0., .05, max(max(heat, spill), skirt));
+  here.heat = skin.heat;
+  return here;
 }
 `;
