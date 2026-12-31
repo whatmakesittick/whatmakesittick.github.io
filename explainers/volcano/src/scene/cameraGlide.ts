@@ -32,8 +32,15 @@ export type LandAt = (x: number, z: number, inSeconds: number) => number;
 const CHECKS = 160;
 const CLEAR = 0.6;
 
-function swell(share: number): number {
-  return 1 - (2 * share - 1) ** 4;
+const LEANS = [0.5, 0.7, 1, 1.4, 2] as const;
+
+interface Climb {
+  readonly height: number;
+  readonly lean: number;
+}
+
+function swell(share: number, lean: number): number {
+  return 1 - (2 * share ** lean - 1) ** 4;
 }
 
 export class CameraGlide {
@@ -41,7 +48,7 @@ export class CameraGlide {
   private readonly seconds: number;
   private readonly pace: Pace;
   private elapsed = 0;
-  private rise = 0;
+  private climb: Climb = { height: 0, lean: 1 };
 
   constructor(from: CameraPose, seconds: number, pace: Pace = easeInOutCubic) {
     this.seconds = seconds;
@@ -59,13 +66,16 @@ export class CameraGlide {
   }
 
   riseOver(to: CameraPose, landAt: LandAt): this {
-    this.rise = 0;
-    for (let check = 1; check < CHECKS; check += 1) {
-      const share = check / CHECKS;
+    const lacks = Array.from({ length: CHECKS - 1 }, (_, check) => {
+      const share = (check + 1) / CHECKS;
       const { x, y, z } = this.at(to, share).position;
-      const above = y - landAt(x, z, share * this.seconds);
-      this.rise = Math.max(this.rise, CLEAR - above / swell(share));
-    }
+      return { share, lack: landAt(x, z, share * this.seconds) - y };
+    });
+    const climbs = LEANS.map((lean) => ({
+      lean,
+      height: Math.max(0, ...lacks.map(({ share, lack }) => CLEAR + lack / swell(share, lean))),
+    }));
+    this.climb = climbs.reduce((least, next) => (next.height < least.height ? next : least));
     return this;
   }
 
@@ -74,7 +84,9 @@ export class CameraGlide {
     if (this.arrived) return to;
     const share = this.elapsed / this.seconds;
     const pose = this.at(to, share);
-    pose.position.y += this.rise * swell(share);
+    const climbed = this.climb.height * swell(share, this.climb.lean);
+    pose.position.y += climbed;
+    pose.target.y += climbed * (1 - share);
     return pose;
   }
 

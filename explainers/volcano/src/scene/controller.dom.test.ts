@@ -298,6 +298,7 @@ describe('the controller', () => {
     const distance = camera.position.distanceTo(controls.target);
     const lowest = controls.target.y + distance * Math.cos(controls.maxPolarAngle);
     expect(lowest).toBeGreaterThan(GROUND);
+    expect(controls.maxPolarAngle).toBeLessThan(toRadians(85) + CLOSE);
   });
 
   it('jumps with less motion', async () => {
