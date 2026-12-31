@@ -89,6 +89,7 @@ function columnShape(id: ColumnId, grown: number): CloudShape {
         ? {
             atM: topM * (1 - UMBRELLA_SHARE * CAP.below),
             thickM: topM * UMBRELLA_SHARE * CAP.thick * lerp(0.6, 1, spread),
+            settled: spread,
             spreadM: toMetres(umbrellaRadius) * CAP.puff * lerp(0.25, 1, spread),
           }
         : null,

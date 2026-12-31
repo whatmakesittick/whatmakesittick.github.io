@@ -26,7 +26,7 @@ describe('cloud room', () => {
   });
 
   it('holds an umbrella on every side', () => {
-    const cap = { atM: 24_000, thickM: 3000, spreadM: 20_000 };
+    const cap = { atM: 24_000, thickM: 3000, spreadM: 20_000, settled: 1 };
     const shape = { ...SHAPE, topM: cap.atM, bend: 0, cap };
     const { low, high } = cloudRoom(shape, { ash: ASH, dust: DUST }, SOUTHWEST);
     expect(Math.max(low[0], low[2])).toBeLessThan(-cap.spreadM);

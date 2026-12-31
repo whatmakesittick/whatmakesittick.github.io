@@ -5,6 +5,7 @@ export interface CloudCap {
   readonly atM: number;
   readonly thickM: number;
   readonly spreadM: number;
+  readonly settled: number;
 }
 
 export interface CloudShape {
