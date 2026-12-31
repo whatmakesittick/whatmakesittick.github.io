@@ -1,4 +1,5 @@
 import { Color, Vector3 } from 'three';
+import { clamp } from '@core/math';
 import { EARTH_KM } from '../../model';
 import type { ChannelValues } from '../../model';
 import { FOOT_KM } from './constants';
@@ -54,17 +55,11 @@ export class SkyLight {
       const away = Math.max(way.length(), LEAST_KM);
       way.divideScalar(away);
       const height = way.dot(up);
-      const seen = Math.min(
-        Math.max((height - HORIZON.start) / (HORIZON.end - HORIZON.start), 0),
-        1,
-      );
+      const seen = clamp((height - HORIZON.start) / (HORIZON.end - HORIZON.start), 0, 1);
       const facing = Math.max(way.dot(normal), 0) * seen;
       if (facing === 0) continue;
       const power = (this.places[place + 3] * facing) / (away * away * Math.PI);
-      const { r, g, b } = table.toneOf(this.columns[index], weights, tone);
-      light.r += r * power;
-      light.g += g * power;
-      light.b += b * power;
+      light.add(table.toneOf(this.columns[index], weights, tone).multiplyScalar(power));
     }
     return light;
   }

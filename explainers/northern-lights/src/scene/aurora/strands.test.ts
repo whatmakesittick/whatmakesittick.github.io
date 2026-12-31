@@ -2,17 +2,9 @@ import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { ARC_COUNT, EARTH_KM } from '../../model';
 import { auroraPlace } from '../stage';
+import { FOOT_KM, TOP_KM } from './constants';
 import { emptyPath } from './path';
-import {
-  ARC_LEAN,
-  ORIGIN_KM,
-  STRANDS,
-  STRIDE,
-  emptyTrack,
-  placeKm,
-  trackOf,
-  writeTrack,
-} from './strands';
+import { ARC_LEAN, ORIGIN_KM, STRANDS, STRIDE, emptyTrack, trackOf, writeTrack } from './strands';
 
 function straightPath(points: number) {
   const path = emptyPath(points);
@@ -21,6 +13,22 @@ function straightPath(points: number) {
     path.north[index] = 30;
   });
   return path;
+}
+
+function placeOf(track: ReturnType<typeof emptyTrack>, index: number, km: number): Vector3 {
+  const points = new Float32Array(track.north.length * STRIDE);
+  writeTrack(
+    track,
+    0,
+    () => ARC_LEAN,
+    () => 1,
+    points,
+    0,
+  );
+  const [foot, rise] = [index * STRIDE, index * STRIDE + 4].map((at) =>
+    new Vector3().fromArray(points, at),
+  );
+  return foot.addScaledVector(rise, km - FOOT_KM);
 }
 
 describe('the strands', () => {
@@ -32,8 +40,8 @@ describe('the strands', () => {
     const path = straightPath(12);
     const track = emptyTrack(12);
     trackOf(path, 0, track);
-    [80, 102, 300].forEach((km) => {
-      const place = placeKm(track.north[5], track.turn[5], ARC_LEAN, km, new Vector3());
+    [FOOT_KM, TOP_KM].forEach((km) => {
+      const place = placeOf(track, 5, km);
       const wanted = auroraPlace(50, 30, km).multiplyScalar(EARTH_KM).sub(ORIGIN_KM);
       expect(place.distanceTo(wanted)).toBeLessThan(0.01);
     });
@@ -44,9 +52,7 @@ describe('the strands', () => {
     const [middle, aside] = [emptyTrack(12), emptyTrack(12)];
     trackOf(path, 0, middle);
     trackOf(path, 20, aside);
-    const at = ({ north, turn }: typeof middle) =>
-      placeKm(north[5], turn[5], ARC_LEAN, 100, new Vector3());
-    expect(at(middle).distanceTo(at(aside))).toBeCloseTo(20, 0);
+    expect(placeOf(middle, 5, 100).distanceTo(placeOf(aside, 5, 100))).toBeCloseTo(20, 0);
   });
 
   it('write a foot, a rise and a light for each point', () => {

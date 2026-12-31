@@ -1,5 +1,5 @@
 import { clamp, lerp, smoothstep } from '@core/math';
-import type { AssemblyState, FilterId } from '../../ids';
+import type { AssemblyState } from '../../ids';
 import { FILTER_WEIGHTS, TABLE, columnOfKeV } from '../../model';
 import type { ChannelValues } from '../../model';
 import { EASE_S } from './constants';
@@ -40,7 +40,8 @@ const mixOf = (from: Look, to: Look, light: number, capture: number): Look => ({
   capture: lerp(from.capture, to.capture, capture),
 });
 
-type LightKey = readonly [energyKeV: number | null, filter: FilterId];
+const lightKeyOf = ({ light }: AssemblyState) => `${light.energyKeV} ${light.filter}`;
+const captureKeyOf = ({ capture }: AssemblyState) => `${capture.mode} ${capture.seconds}`;
 
 export class EasedLook {
   private readonly jumps: boolean;
@@ -48,23 +49,15 @@ export class EasedLook {
   private from: Look;
   private light = 1;
   private capture = 1;
-  private lightKey: LightKey;
+  private lightKey: string;
   private captureKey: string;
 
   constructor(state: AssemblyState, jumps: boolean) {
     this.jumps = jumps;
     this.wanted = wantedOf(state);
     this.from = this.wanted;
-    this.lightKey = EasedLook.keyOf(state);
-    this.captureKey = EasedLook.captureKeyOf(state);
-  }
-
-  private static keyOf({ light }: AssemblyState): LightKey {
-    return [light.energyKeV, light.filter];
-  }
-
-  private static captureKeyOf({ capture }: AssemblyState): string {
-    return `${capture.mode} ${capture.seconds}`;
+    this.lightKey = lightKeyOf(state);
+    this.captureKey = captureKeyOf(state);
   }
 
   get now(): Look {
@@ -72,8 +65,8 @@ export class EasedLook {
   }
 
   aim(state: AssemblyState): void {
-    const [lightKey, captureKey] = [EasedLook.keyOf(state), EasedLook.captureKeyOf(state)];
-    const relit = lightKey.some((part, index) => part !== this.lightKey[index]);
+    const [lightKey, captureKey] = [lightKeyOf(state), captureKeyOf(state)];
+    const relit = lightKey !== this.lightKey;
     const taken = captureKey !== this.captureKey;
     if (!this.jumps && (relit || taken)) {
       this.from = this.now;

@@ -1,4 +1,3 @@
-import { Vector3 } from 'three';
 import { toRadians } from '@core/math';
 import {
   EARTH_KM,
@@ -104,26 +103,9 @@ export function trackOf({ east, north }: Path, aside: number, into: Track): void
   }
 }
 
-export function placeKm(
-  north: number,
-  turn: number,
-  lean: number,
-  heightKm: number,
-  into: Vector3,
-): Vector3 {
-  const latitude = north - lean * (heightKm - FLARE_KM) * NORTH_PER_KM;
-  const across = Math.cos(latitude);
-  return into
-    .copy(START)
-    .multiplyScalar(across * Math.cos(turn))
-    .addScaledVector(QUARTER, across * Math.sin(turn))
-    .addScaledVector(POLE, Math.sin(latitude))
-    .multiplyScalar(EARTH_KM + heightKm)
-    .sub(ORIGIN_KM);
-}
-
-const foot = new Vector3();
-const rise = new Vector3();
+const FRAME = [START, QUARTER, POLE, ORIGIN_KM].map((axis) => axis.toArray());
+const PER_KM = 1 / (TOP_KM - FOOT_KM);
+const [FOOT_AWAY, TOP_AWAY] = [EARTH_KM + FOOT_KM, EARTH_KM + TOP_KM];
 
 export function writeTrack(
   { north, turn }: Track,
@@ -133,15 +115,32 @@ export function writeTrack(
   into: Float32Array,
   start: number,
 ): number {
+  const [ahead, aside, pole, origin] = FRAME;
   const last = north.length - 1;
+  let held = NaN;
+  let [lowUp, lowBack, highUp, highBack] = [0, 0, 0, 0];
+  const lean = (by: number) => {
+    const [low, high] = [by * (FOOT_KM - FLARE_KM), by * (TOP_KM - FLARE_KM)];
+    [lowUp, lowBack] = [Math.cos(low) * FOOT_AWAY, Math.sin(low) * FOOT_AWAY];
+    [highUp, highBack] = [Math.cos(high) * TOP_AWAY, Math.sin(high) * TOP_AWAY];
+    held = by;
+  };
   for (let index = 0; index <= last; index += 1) {
     const at = (start + index) * STRIDE;
-    const lean = leanAt(index);
-    placeKm(north[index], turn[index], lean, FOOT_KM, foot).toArray(into, at);
-    placeKm(north[index], turn[index], lean, TOP_KM, rise)
-      .sub(foot)
-      .multiplyScalar(1 / (TOP_KM - FOOT_KM))
-      .toArray(into, at + 4);
+    const by = leanAt(index) * NORTH_PER_KM;
+    if (by !== held) lean(by);
+    const out = Math.cos(north[index]);
+    const up = Math.sin(north[index]);
+    const east = Math.cos(turn[index]);
+    const west = Math.sin(turn[index]);
+    for (let axis = 0; axis < 3; axis += 1) {
+      const flat = ahead[axis] * east + aside[axis] * west;
+      const straight = flat * out + pole[axis] * up;
+      const poleward = pole[axis] * out - flat * up;
+      const foot = straight * lowUp - poleward * lowBack;
+      into[at + axis] = foot - origin[axis];
+      into[at + 4 + axis] = (straight * highUp - poleward * highBack - foot) * PER_KM;
+    }
     into[at + 3] = strand + (index / last) * LAST_SHARE;
     into[at + 7] = lightAt(index);
   }

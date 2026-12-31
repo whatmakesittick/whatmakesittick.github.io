@@ -10,7 +10,6 @@ uniform mat4 uClip;
 uniform vec3 uEye;
 uniform vec2 uSize;
 uniform float uFocal;
-uniform float uTexels;
 uniform float uShimmer;
 uniform vec4 uStrands[STRANDS];
 uniform vec4 uReach[STRANDS];
@@ -89,7 +88,7 @@ void main() {
   grow += along * (upper ? .5 : -.5) * max(SHORTEST - tall, 0.);
   clip.xy += grow * 2. / uSize * clip.w;
   float u = fract(aFoot.w), next = fract(aNextFoot.w);
-  float texels = abs(next - u) * uTexels;
+  float texels = abs(next - u) * TEXELS;
   float across = max(abs(dot(vFirst, vec3(middle, 1.))), thick);
   vAlong = vec4(u, next, log2(max(texels / max(across, .5), 1.)), (which + .5) / float(STRANDS));
   float shimmer = 1. + SHIMMER * look.z * sin(u * 190. + uShimmer * 5.) * sin(u * 71. - uShimmer * 3.1);
@@ -155,32 +154,37 @@ const SHIMMER = 0.12;
 const COARSE_KM = 9;
 const TOP = { from: 150, to: 300, dim: 0.35, red: 1.8, violet: 11 } as const;
 const HEM = { from: 4, to: 17, calm: 0.62, bright: 0.35, pink: 0.6, violet: 1.6 } as const;
-const decimal = (value: number) => value.toFixed(3);
 
-export function strandDefines(strands: number, least: number): Record<string, string | number> {
-  return {
-    STRANDS: strands,
-    LEAST: decimal(least),
-    FOOT: decimal(FOOT_KM),
-    BEND: decimal(BEND_KM),
-    LOW: decimal(TABLE.lowestKm),
-    HIGH: decimal(TABLE.highestKm),
-    ROWS: decimal(TABLE.rows),
-    COLUMNS: decimal(TABLE.columns),
-    COARSE: decimal(COARSE_KM),
-    SHIMMER: decimal(SHIMMER),
-    TOP_FROM: decimal(TOP.from),
-    TOP_TO: decimal(TOP.to),
-    TOP_DIM: decimal(TOP.dim),
-    TOP_RED: decimal(TOP.red),
-    TOP_VIOLET: decimal(TOP.violet),
-    HEM_FROM: decimal(HEM.from),
-    HEM_TO: decimal(HEM.to),
-    HEM_CALM: decimal(HEM.calm),
-    HEM_BRIGHT: decimal(HEM.bright),
-    HEM_VIOLET: decimal(HEM.violet),
-    HEM_PINK: decimal(HEM.pink),
-    RAY_LIGHT: decimal(RAY_RANGE.light),
-    RAY_TALL: decimal(RAY_RANGE.tall),
+export function strandDefines(
+  strands: number,
+  texels: number,
+  least: number,
+): Record<string, string | number> {
+  const decimals = {
+    TEXELS: texels,
+    LEAST: least,
+    FOOT: FOOT_KM,
+    BEND: BEND_KM,
+    LOW: TABLE.lowestKm,
+    HIGH: TABLE.highestKm,
+    ROWS: TABLE.rows,
+    COLUMNS: TABLE.columns,
+    COARSE: COARSE_KM,
+    SHIMMER,
+    TOP_FROM: TOP.from,
+    TOP_TO: TOP.to,
+    TOP_DIM: TOP.dim,
+    TOP_RED: TOP.red,
+    TOP_VIOLET: TOP.violet,
+    HEM_FROM: HEM.from,
+    HEM_TO: HEM.to,
+    HEM_CALM: HEM.calm,
+    HEM_BRIGHT: HEM.bright,
+    HEM_VIOLET: HEM.violet,
+    HEM_PINK: HEM.pink,
+    RAY_LIGHT: RAY_RANGE.light,
+    RAY_TALL: RAY_RANGE.tall,
   };
+  const written = Object.entries(decimals).map(([name, value]) => [name, value.toFixed(3)]);
+  return { STRANDS: strands, ...Object.fromEntries(written) };
 }

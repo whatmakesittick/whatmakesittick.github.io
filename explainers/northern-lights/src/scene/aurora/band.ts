@@ -1,23 +1,14 @@
-import {
-  AddEquation,
-  BufferAttribute,
-  BufferGeometry,
-  Color,
-  CustomBlending,
-  DoubleSide,
-  Mesh,
-  OneFactor,
-  ShaderMaterial,
-  Vector3,
-} from 'three';
+import { BufferAttribute, BufferGeometry, Color, Mesh, ShaderMaterial } from 'three';
 import type { IUniform } from 'three';
-import { FULL_TURN, toRadians } from '@core/math';
+import { FULL_TURN } from '@core/math';
 import type { ResourceTracker } from '@core/scene/resources';
 import type { AssemblyState } from '../../ids';
-import { dipoleOf, placeAt, ringPlace } from '../../model';
+import { EARTH_KM, dipoleOf, placeAt, ringPlace } from '../../model';
+import { dipoleOn, radiiAt } from '../stage';
+import { ADDED } from './pass';
 import { nightShare, waveAt } from './ring';
 import { BAND_FRAGMENT, BAND_VERTEX } from './shaders/band';
-import { placeKm } from './strands';
+import { ORIGIN_KM } from './strands';
 
 const HOURS = 181;
 const PROFILE = [
@@ -29,7 +20,7 @@ const PROFILE = [
   [0.9, 0.3],
   [1.15, 0],
 ] as const;
-const BAND_KM = 116;
+const BAND_RADII = radiiAt(116);
 const UNEVEN = 0.3;
 
 export interface Band {
@@ -61,17 +52,10 @@ export function buildBand(
     vertexShader: BAND_VERTEX,
     fragmentShader: BAND_FRAGMENT,
     uniforms: { ...shared, uTone: { value: tone } },
-    depthTest: false,
-    depthWrite: false,
-    side: DoubleSide,
-    blending: CustomBlending,
-    blendEquation: AddEquation,
-    blendSrc: OneFactor,
-    blendDst: OneFactor,
+    ...ADDED,
   });
   const mesh = new Mesh(geometry, tracker.track(material));
   mesh.frustumCulled = false;
-  const place = new Vector3();
   return {
     mesh,
     tone,
@@ -80,9 +64,9 @@ export function buildBand(
         const hour = (step / (HOURS - 1) - 0.5) * FULL_TURN;
         const uneven = 1 + UNEVEN * waveAt(hour, 2);
         PROFILE.forEach(([share, light], row) => {
-          const { latitude, turnDeg } = dipoleOf(placeAt(ringPlace(ring, share, hour)));
+          const place = dipoleOn(dipoleOf(placeAt(ringPlace(ring, share, hour))), BAND_RADII);
+          place.multiplyScalar(EARTH_KM).sub(ORIGIN_KM);
           const index = step * across + row;
-          placeKm(toRadians(latitude), toRadians(turnDeg), 0, BAND_KM, place);
           places.setXYZ(index, place.x, place.y, place.z);
           lights.setX(index, light * uneven * nightShare(hour));
         });

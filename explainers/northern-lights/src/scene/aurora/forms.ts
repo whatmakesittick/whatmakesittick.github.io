@@ -73,11 +73,11 @@ export const FORMS: readonly Form[] = [
   },
   {
     folds: [
-      { km: 290, turn: 0.5, speed: 0.132, start: 3.6 },
+      { km: 290, turn: 0.5, speed: 0.13, start: 3.6 },
       { km: 128, turn: 0.38, speed: -0.22, start: 0.4 },
     ],
     curls: [
-      { km: 52, turn: 0.38, speed: 0.484, start: 2.1, gate: { km: 230, speed: 0.06, start: 0.9 } },
+      { km: 52, turn: 0.38, speed: 0.48, start: 2.1, gate: { km: 230, speed: 0.06, start: 0.9 } },
     ],
     sweep: { turns: [{ by: 0.32, at: -170, over: 180 }], extraKm: 0 },
     glow: { at: 190, speed: -4, km: 150, rest: 0.25 },
@@ -85,7 +85,7 @@ export const FORMS: readonly Form[] = [
   {
     folds: [
       { km: 360, turn: 0.55, speed: -0.11, start: 1.2 },
-      { km: 150, turn: 0.4, speed: 0.176, start: 4.4 },
+      { km: 150, turn: 0.4, speed: 0.18, start: 4.4 },
     ],
     curls: [
       { km: 58, turn: 0.36, speed: -0.44, start: 0.8, gate: { km: 250, speed: 0.05, start: 2.7 } },
@@ -95,11 +95,11 @@ export const FORMS: readonly Form[] = [
   },
   {
     folds: [
-      { km: 310, turn: 0.4, speed: 0.099, start: 5.1 },
-      { km: 132, turn: 0.26, speed: -0.198, start: 2.6 },
+      { km: 310, turn: 0.4, speed: 0.1, start: 5.1 },
+      { km: 132, turn: 0.26, speed: -0.2, start: 2.6 },
     ],
     curls: [
-      { km: 54, turn: 0.26, speed: 0.418, start: 1.7, gate: { km: 200, speed: -0.06, start: 0.3 } },
+      { km: 54, turn: 0.26, speed: 0.42, start: 1.7, gate: { km: 200, speed: -0.06, start: 0.3 } },
     ],
     sweep: { turns: [{ by: 0.1, at: 180, over: 200 }], extraKm: 0 },
     glow: { at: 40, speed: 5, km: 230, rest: 0.25 },

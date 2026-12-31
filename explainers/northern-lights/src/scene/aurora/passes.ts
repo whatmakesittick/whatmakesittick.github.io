@@ -18,7 +18,7 @@ import type { MapRenderer } from '../worlds';
 
 const CORNERS = new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]);
 
-export function picture(samples = 0): WebGLRenderTarget {
+export function picture(): WebGLRenderTarget {
   return new WebGLRenderTarget(4, 4, {
     type: HalfFloatType,
     format: RGBAFormat,
@@ -26,7 +26,6 @@ export function picture(samples = 0): WebGLRenderTarget {
     magFilter: LinearFilter,
     depthBuffer: false,
     generateMipmaps: false,
-    samples,
   });
 }
 
@@ -38,41 +37,25 @@ void main() {
 }
 `;
 
-const BLUR_FRAGMENT = /* glsl */ `
-uniform sampler2D uFrom;
-uniform vec2 uStep;
-varying vec2 vAt;
-void main() {
-  vec3 sum = texture2D(uFrom, vAt).rgb * .1963;
-  for (int side = -1; side <= 1; side += 2) {
-    vec2 step = uStep * float(side);
-    sum += texture2D(uFrom, vAt + step * 1.411).rgb * .2969;
-    sum += texture2D(uFrom, vAt + step * 3.294).rgb * .0945;
-    sum += texture2D(uFrom, vAt + step * 5.176).rgb * .0104;
-  }
-  gl_FragColor = vec4(sum, 1.);
-}
-`;
-
-const SOFTEN_FRAGMENT = /* glsl */ `
+const blurring = (kept: string) => /* glsl */ `
 uniform sampler2D uFrom;
 uniform vec2 uStep;
 varying vec2 vAt;
 vec3 kept(vec2 at) {
   vec3 light = texture2D(uFrom, at).rgb;
-  return light * 1.7 / (1. + .7 * max(light.r, max(light.g, light.b)));
+  return ${kept};
 }
 void main() {
   vec3 sum = kept(vAt) * .1963;
   for (int side = -1; side <= 1; side += 2) {
     vec2 step = uStep * float(side);
-    sum += kept(vAt + step * 1.411) * .2969;
-    sum += kept(vAt + step * 3.294) * .0945;
-    sum += kept(vAt + step * 5.176) * .0104;
+    sum += kept(vAt + step * 1.411) * .2969 + kept(vAt + step * 3.294) * .0945 + kept(vAt + step * 5.176) * .0104;
   }
   gl_FragColor = vec4(sum, 1.);
 }
 `;
+const BLUR_FRAGMENT = blurring('light');
+const SOFTEN_FRAGMENT = blurring('light * 1.7 / (1. + .7 * max(light.r, max(light.g, light.b)))');
 
 const JOIN_FRAGMENT = /* glsl */ `
 uniform sampler2D uNear, uWide;
@@ -158,7 +141,7 @@ export function buildGlow(tracker: ResourceTracker, from: Texture): Glow {
     },
     resize(width, height) {
       passes.forEach(({ into, share, resize }) => {
-        into.setSize(Math.max(1, Math.ceil(width / share)), Math.max(1, Math.ceil(height / share)));
+        into.setSize(Math.ceil(width / share), Math.ceil(height / share));
         resize();
       });
     },

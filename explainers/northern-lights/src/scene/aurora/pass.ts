@@ -31,6 +31,16 @@ const CORNERS = new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0]);
 const FACES = [0, 1, 2, 2, 1, 3];
 const DEPTH_ROW = [2, 6, 10, 14] as const;
 
+export const ADDED = {
+  depthTest: false,
+  depthWrite: false,
+  side: DoubleSide,
+  blending: CustomBlending,
+  blendEquation: AddEquation,
+  blendSrc: OneFactor,
+  blendDst: OneFactor,
+} as const;
+
 export interface StrandPass {
   readonly points: Float32Array;
   readonly rays: Uint8Array;
@@ -41,7 +51,7 @@ export interface StrandPass {
   aim(camera: PerspectiveCamera, toEarth: Matrix4, height: number): void;
 }
 
-function uniformsOf(strands: number, columns: number, table: Texture, rays: Texture) {
+function uniformsOf(strands: number, table: Texture, rays: Texture) {
   return {
     uTable: { value: table },
     uRays: { value: rays },
@@ -49,7 +59,6 @@ function uniformsOf(strands: number, columns: number, table: Texture, rays: Text
     uEye: { value: new Vector3() },
     uSize: { value: new Vector2(1, 1) },
     uFocal: { value: 1 },
-    uTexels: { value: columns },
     uTints: { value: new Matrix4() },
     uGlobe: { value: new Vector4() },
     uShimmer: { value: 0 },
@@ -88,19 +97,13 @@ export function buildPass(
   const strip = tracker.track(new DataTexture(rays, columns, strands, RGBAFormat));
   strip.minFilter = LinearFilter;
   strip.magFilter = LinearFilter;
-  const uniforms = uniformsOf(strands, columns, table, strip);
+  const uniforms = uniformsOf(strands, table, strip);
   const material = new ShaderMaterial({
     vertexShader: STRAND_VERTEX,
     fragmentShader: STRAND_FRAGMENT,
-    defines: strandDefines(strands, leastPx),
+    defines: strandDefines(strands, columns, leastPx),
     uniforms,
-    depthTest: false,
-    depthWrite: false,
-    side: DoubleSide,
-    blending: CustomBlending,
-    blendEquation: AddEquation,
-    blendSrc: OneFactor,
-    blendDst: OneFactor,
+    ...ADDED,
   });
   const mesh = new Mesh(geometry, tracker.track(material));
   mesh.frustumCulled = false;

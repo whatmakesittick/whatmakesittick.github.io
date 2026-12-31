@@ -40,27 +40,26 @@ const KEEN_COLUMNS = 1.6;
 const TALLEST = 1.7;
 const SHIMMER_WRAP_S = 600;
 const PRIMARIES = 3;
-const BAND_SHARE = 0.3;
-const HEART_KM = 30;
+const BAND_SHARE = 0.01;
 const PINK_KR = { from: 8, full: 90 } as const;
 
-const pathKey = ({ unit, sight, burst, ring, capture }: AssemblyState): string =>
-  [
-    sight === 'orbit',
-    unit,
-    burst.kilorayleigh,
-    capture.smear,
-    ...(sight === 'orbit' ? [ring.night, ring.kp, ring.midnightDeg] : []),
-  ].join();
-
 const ringKey = ({ ring }: AssemblyState): string => [ring.kp, ring.midnightDeg].join();
+
+const pathKey = (state: AssemblyState): string =>
+  [
+    state.unit,
+    state.burst.kilorayleigh,
+    state.capture.smear,
+    state.sight === 'orbit' && [state.ring.night, ringKey(state)],
+  ].join();
 
 export function* createAurora(
   { software, stillness }: AuroraResources,
   first: AssemblyState,
 ): Steps<Aurora> {
   const tracker = new ResourceTracker();
-  const count = software ? COUNT.software : COUNT.full;
+  const profile = software ? 'software' : 'full';
+  const count = COUNT[profile];
   const table = buildTable();
   tracker.track(table.texture);
   yield;
@@ -77,7 +76,7 @@ export function* createAurora(
     points: most,
     strands: strandCount,
     columns: count.rays,
-    leastPx: software ? LEAST_WIDE_PX.software : LEAST_WIDE_PX.full,
+    leastPx: LEAST_WIDE_PX[profile],
   });
   const { uniforms } = pass;
   const band = buildBand(tracker, uniforms);
@@ -116,6 +115,7 @@ export function* createAurora(
 
   const layArcs = (moments: readonly number[]): number => {
     const { arcs, burst, unit } = state;
+    const held = { core: '', veil: '' };
     let start = 0;
     STRANDS.forEach((strand, index) => {
       const arc = arcs[strand.arc];
@@ -133,7 +133,9 @@ export function* createAurora(
         (arc.weight * strand.light * glowAt(form, arc, path.along[place] / reach.gain, unit)) /
         times.length;
       times.forEach((time) => {
-        layPath(form, arc, burst, time, path);
+        const key = `${strand.arc} ${time}`;
+        if (held[kind] !== key) layPath(form, arc, burst, time, path);
+        held[kind] = key;
         trackOf(path, strand.aside, track);
         const end = writeTrack(track, index, () => ARC_LEAN, lightAt, pass.points, start);
         light.gather(pass.points, start, end, columnAt(arc.energyKeV * strand.energy));
@@ -195,7 +197,7 @@ export function* createAurora(
     );
     const level = ringLight(ring) / exposed;
     const ringColumn = lerp(columnAt(RING_KEV), now.column, now.purity);
-    table.toneOf(ringColumn, weights, band.tone).multiplyScalar((level * BAND_SHARE) / HEART_KM);
+    table.toneOf(ringColumn, weights, band.tone).multiplyScalar(level * BAND_SHARE);
     band.mesh.visible = state.sight === 'orbit' && state.view !== 'curtain';
     RING_STRANDS.forEach(({ thickKm }, index) =>
       set(STRANDS.length + index, RING_KEV, { thickKm, rays: 0, hem: 1, level }),
@@ -220,7 +222,7 @@ export function* createAurora(
   };
 
   const resize = (width: number, height: number): void => {
-    const share = software ? PICTURE_SHARE.software : PICTURE_SHARE.full;
+    const share = PICTURE_SHARE[profile];
     const next = { width: Math.ceil(width / share), height: Math.ceil(height / share) };
     if (next.width === size.width && next.height === size.height) return;
     size = next;

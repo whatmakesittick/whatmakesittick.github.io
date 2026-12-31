@@ -6,7 +6,7 @@ export const BEYOND_KM = 330;
 export const BREAKUP_UNIT = 52;
 
 export const COUNT = {
-  full: { core: 720, veil: 220, ring: 720, rays: 2048, moments: 4 },
+  full: { core: 560, veil: 160, ring: 720, rays: 2048, moments: 4 },
   software: { core: 260, veil: 96, ring: 360, rays: 1024, moments: 2 },
 } as const;
 
