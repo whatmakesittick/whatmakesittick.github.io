@@ -1,0 +1,137 @@
+import { FULL_TURN, clamp, lerp, smoothstep } from '@core/math';
+import type { BurstReading } from '../../ids';
+import { alongAt, shareAt } from './path';
+import type { Reach } from './path';
+
+export const RAY_RANGE = { light: 5, tall: 2 } as const;
+const BYTE = 255;
+export const RAY_CHANNELS = 4;
+
+interface RaySize {
+  readonly cell: number;
+  readonly width: readonly [least: number, most: number];
+  readonly light: number;
+  readonly period: number;
+  readonly drift: number;
+}
+
+const SIZES: readonly RaySize[] = [
+  { cell: 26, width: [9, 24], light: 0.7, period: 16, drift: 2.2 },
+  { cell: 7, width: [2.2, 7], light: 0.6, period: 9, drift: -1.6 },
+  { cell: 2.4, width: [0.8, 2.4], light: 0.3, period: 5, drift: 2.8 },
+];
+const GROUP = { km: 74, speed: 0.06 } as const;
+const FAINT = 0.42;
+const BEAD_KM = 50;
+
+const fraction = (value: number) => value - Math.floor(value);
+
+function chance(cell: number, salt: number): number {
+  let mixed = Math.imul(cell ^ (salt * 0x9e3779b1), 0x85ebca6b);
+  mixed = Math.imul(mixed ^ (mixed >>> 13), 0xc2b2ae35);
+  return ((mixed ^ (mixed >>> 16)) >>> 0) / 2 ** 32;
+}
+
+function groupAt(along: number, unit: number, seed: number): number {
+  const at = (along / GROUP.km) * FULL_TURN;
+  const slow =
+    Math.sin(at + seed + GROUP.speed * unit) +
+    0.7 * Math.sin(at * 0.43 - seed * 1.7 - 0.7 * GROUP.speed * unit) +
+    0.5 * Math.sin(at * 1.9 + seed * 2.3 + 1.6 * GROUP.speed * unit);
+  return smoothstep(slow, -1.5, 1.6);
+}
+
+export interface RayStrip {
+  readonly light: Float32Array;
+  readonly soft: Float32Array;
+  readonly keen: Float32Array;
+  readonly tall: Float32Array;
+}
+
+export function emptyStrip(columns: number): RayStrip {
+  const row = () => new Float32Array(columns);
+  return { light: row(), soft: row(), keen: row(), tall: row() };
+}
+
+const rowsOf = ({ light, soft, keen, tall }: RayStrip) => [light, soft, keen, tall];
+
+export function addStrip(to: RayStrip, from: RayStrip): void {
+  const added = rowsOf(from);
+  rowsOf(to).forEach((row, index) => {
+    for (let column = 0; column < row.length; column += 1) row[column] += added[index][column];
+  });
+}
+
+export function scaleStrip(strip: RayStrip, by: number): void {
+  if (by === 1) return;
+  rowsOf(strip).forEach((row) => {
+    for (let column = 0; column < row.length; column += 1) row[column] *= by;
+  });
+}
+
+type Mood = Pick<BurstReading, 'ray' | 'beads'>;
+
+function strike(strip: RayStrip, reach: Reach, size: RaySize, unit: number, seed: number): void {
+  const last = strip.light.length - 1;
+  const [from, to] = [alongAt(reach, 0), alongAt(reach, 1)];
+  const moved = size.drift * unit;
+  const first = Math.floor((from - moved) / size.cell);
+  const final = Math.ceil((to - moved) / size.cell);
+  for (let cell = first; cell <= final; cell += 1) {
+    const salt = seed + size.cell;
+    const place = (cell + chance(cell, salt)) * size.cell + moved;
+    const width = lerp(...size.width, chance(cell, salt + 1) ** 2);
+    const left = shareAt(reach, place - width) * last;
+    const right = shareAt(reach, place + width) * last;
+    if (right < 0 || left > last || right - left < 1.2) continue;
+    const beat = fraction(unit / size.period + chance(cell, salt + 2));
+    const force = chance(cell, salt + 3) ** 1.6 * Math.sin(beat * Math.PI) ** 2 * size.light;
+    const tall = chance(cell, salt + 4) - 0.4;
+    const [middle, half] = [(left + right) / 2, (right - left) / 2];
+    for (let column = Math.max(0, Math.ceil(left)); column <= Math.min(last, right); column += 1) {
+      const shape = (1 - ((column - middle) / half) ** 2) ** 2;
+      strip.light[column] += force * shape * 2.2;
+      strip.keen[column] += force * shape;
+      strip.tall[column] += tall * shape * 0.5;
+    }
+  }
+}
+
+export function layRays(
+  strip: RayStrip,
+  reach: Reach,
+  { ray, beads }: Mood,
+  unit: number,
+  seed: number,
+): void {
+  const { light, soft, keen, tall } = strip;
+  const last = light.length - 1;
+  light.fill(FAINT);
+  keen.fill(0);
+  tall.fill(1);
+  SIZES.forEach((size) => strike(strip, reach, size, unit, seed));
+  for (let column = 0; column <= last; column += 1) {
+    const along = alongAt(reach, column / last);
+    const group = groupAt(along, unit, seed);
+    const knot = Math.max(0, Math.sin((along / BEAD_KM) * FULL_TURN)) ** 2;
+    const bead = 1 + beads * (1.6 * knot - 0.5);
+    const much = lerp(0.7, 0.14 + 1.7 * group * group, clamp(ray, 0, 1)) * bead;
+    soft[column] = much;
+    light[column] = much * lerp(1, light[column], clamp(ray, 0, 1));
+    keen[column] =
+      clamp(ray, 0, 1) * (keen[column] * 0.8 + (group - 0.5) * 0.5) + beads * 0.4 * (knot - 0.4);
+    tall[column] = lerp(1, clamp(tall[column], 0.55, 1.7), clamp(ray, 0, 1));
+  }
+}
+
+export function packRays({ light, soft, keen, tall }: RayStrip, into: Uint8Array, row: number) {
+  const columns = light.length;
+  let at = row * columns * RAY_CHANNELS;
+  for (let column = 0; column < columns; column += 1) {
+    into[at] = clamp((light[column] / RAY_RANGE.light) * BYTE, 0, BYTE);
+    into[at + 1] = clamp((keen[column] * 0.5 + 0.5) * BYTE, 0, BYTE);
+    into[at + 2] = clamp((tall[column] / RAY_RANGE.tall) * BYTE, 0, BYTE);
+    into[at + 3] = clamp((soft[column] / RAY_RANGE.light) * BYTE, 0, BYTE);
+    at += RAY_CHANNELS;
+  }
+}
