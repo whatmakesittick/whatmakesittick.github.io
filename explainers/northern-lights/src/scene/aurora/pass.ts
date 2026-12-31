@@ -23,7 +23,6 @@ import {
 import type { PerspectiveCamera, Texture } from 'three';
 import type { ResourceTracker } from '@core/scene/resources';
 import { EARTH_KM } from '../../model';
-import { LEAST_WIDE_PX } from './constants';
 import { RAY_CHANNELS } from './rays';
 import { STRAND_FRAGMENT, STRAND_VERTEX, strandDefines } from './shaders/strand';
 import { ORIGIN_KM, STRIDE } from './strands';
@@ -54,6 +53,7 @@ function uniformsOf(strands: number, columns: number, table: Texture, rays: Text
     uTints: { value: new Matrix4() },
     uGlobe: { value: new Vector4() },
     uShimmer: { value: 0 },
+    uLift: { value: 1 },
     uStrands: { value: Array.from({ length: strands }, () => new Vector4()) },
     uReach: { value: Array.from({ length: strands }, () => new Vector4()) },
   };
@@ -74,7 +74,12 @@ function strips(points: Float32Array): [InstancedBufferGeometry, InstancedInterl
 export function buildPass(
   tracker: ResourceTracker,
   table: Texture,
-  { points: most, strands, columns }: Record<'points' | 'strands' | 'columns', number>,
+  {
+    points: most,
+    strands,
+    columns,
+    leastPx,
+  }: Record<'points' | 'strands' | 'columns' | 'leastPx', number>,
 ): StrandPass {
   const points = new Float32Array(most * STRIDE);
   const rays = new Uint8Array(strands * columns * RAY_CHANNELS);
@@ -87,7 +92,7 @@ export function buildPass(
   const material = new ShaderMaterial({
     vertexShader: STRAND_VERTEX,
     fragmentShader: STRAND_FRAGMENT,
-    defines: strandDefines(strands, LEAST_WIDE_PX),
+    defines: strandDefines(strands, leastPx),
     uniforms,
     depthTest: false,
     depthWrite: false,

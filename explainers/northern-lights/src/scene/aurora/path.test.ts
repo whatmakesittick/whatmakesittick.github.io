@@ -60,6 +60,18 @@ describe('the path of an arc', () => {
     expect(lengthOf(56)).toBeGreaterThan(1.25);
   });
 
+  it('folds over itself once in the breakup, west of the flare', () => {
+    const turnsBack = (unit: number) => {
+      const { along, east } = pathAt(0, unit);
+      const back = Array.from(east.slice(1), (x, index) => x < east[index]);
+      return back.flatMap((now, index) => (now && !back[index - 1] ? [along[index]] : []));
+    };
+    expect(turnsBack(20)).toHaveLength(0);
+    const folds = turnsBack(54);
+    expect(folds).toHaveLength(1);
+    expect(folds[0]).toBeLessThan(0);
+  });
+
   it('turns shares into places along the arc and back', () => {
     const burst = burstAt(56, true);
     const reach = reachOf(FORMS[0], arcsAt(burst)[0], burst);
@@ -70,9 +82,10 @@ describe('the path of an arc', () => {
 
   it('fades out softly at both ends', () => {
     const [arc] = arcsAt(burstAt(52, true));
-    const light = (east: number) => glowAt(FORMS[0], arc, east, 52);
-    expect(light(-arc.westKm - 330)).toBeCloseTo(0);
+    const { extraKm } = FORMS[0].sweep;
+    const light = (along: number) => glowAt(FORMS[0], arc, along, 52);
+    expect(light(-arc.westKm - extraKm - 330)).toBeCloseTo(0);
     expect(light(arc.eastKm + 330)).toBeCloseTo(0);
-    expect(light(-60)).toBeGreaterThan(0.9);
+    expect(light(FORMS[0].glow.at)).toBeGreaterThan(0.9);
   });
 });

@@ -1,7 +1,7 @@
 import { FULL_TURN, clamp, smoothstep } from '@core/math';
 import type { ArcReading, BurstReading } from '../../ids';
 import { BEYOND_KM, BREAKUP_UNIT, NEAR_KM } from './constants';
-import type { Bend, Form, Lean } from './forms';
+import type { Bend, Form, Sweep } from './forms';
 
 const FINEST_STEPS = { start: 3, end: 7 } as const;
 const CALMEST = 0.32;
@@ -43,31 +43,39 @@ function gainOf({ folds, curls }: Form, fold: number, curl: number): number {
   return Math.exp(spread / 4);
 }
 
+const SWEPT = { from: 0.3, full: 1 } as const;
+
+const sweptAt = (fold: number) => smoothstep(fold, SWEPT.from, SWEPT.full);
+
 export interface Reach {
   readonly start: number;
   readonly span: number;
+  readonly gain: number;
 }
 
 export function reachOf(form: Form, { fold, eastKm, westKm }: Shape, { curl }: Mood): Reach {
   const gain = gainOf(form, fold, curl);
-  const start = -Math.asinh((gain * (westKm + BEYOND_KM)) / NEAR_KM);
-  return { start, span: Math.asinh((gain * (eastKm + BEYOND_KM)) / NEAR_KM) - start };
+  const west = westKm + BEYOND_KM + form.sweep.extraKm * sweptAt(fold);
+  const start = -Math.asinh((gain * west) / NEAR_KM);
+  return { start, span: Math.asinh((gain * (eastKm + BEYOND_KM)) / NEAR_KM) - start, gain };
 }
 
-export function alongAt({ start, span }: Reach, share: number): number {
+type Spread = Pick<Reach, 'start' | 'span'>;
+
+export function alongAt({ start, span }: Spread, share: number): number {
   return NEAR_KM * Math.sinh(start + span * share);
 }
 
-export function shareAt({ start, span }: Reach, along: number): number {
+export function shareAt({ start, span }: Spread, along: number): number {
   return (Math.asinh(along / NEAR_KM) - start) / span;
 }
 
-interface Turn {
+interface Part {
   readonly bend: Bend;
   readonly much: number;
 }
 
-function turnsOf({ folds, curls }: Form, { fold }: Shape, { curl }: Mood): Turn[] {
+function partsOf({ folds, curls }: Form, { fold }: Shape, { curl }: Mood): Part[] {
   return [
     ...folds.map((bend) => ({ bend, much: fold })),
     ...curls.map((bend) => ({ bend, much: curl })),
@@ -75,44 +83,44 @@ function turnsOf({ folds, curls }: Form, { fold }: Shape, { curl }: Mood): Turn[
 }
 
 function headingAt(
-  turns: readonly Turn[],
+  parts: readonly Part[],
   beads: number,
   along: number,
   step: number,
   unit: number,
 ) {
   let heading = beads * BEAD.turn * Math.sin((along / BEAD.km) * FULL_TURN);
-  for (const { bend, much } of turns) {
+  for (const { bend, much } of parts) {
     const fine = smoothstep(bend.km / step, FINEST_STEPS.start, FINEST_STEPS.end);
     if (fine * much > 0) heading += fine * much * bendAt(bend, along, unit);
   }
   return heading;
 }
 
-const LEAN_EDGE_KM = 90;
+const TRAVEL_UNITS = 22;
 
-function leanAt({ turn, from, to }: Lean, along: number, fold: number): number {
-  const reach = Math.abs(to - from);
-  const inside = to < from ? from - along : along - from;
-  return (
-    turn *
-    Math.min(fold, 1) *
-    smoothstep(inside, 0, LEAN_EDGE_KM) *
-    smoothstep(inside, reach + LEAN_EDGE_KM, reach)
-  );
+function sweepAt({ turns }: Sweep, along: number, unit: number): number {
+  const since = Math.max(unit - BREAKUP_UNIT, 0);
+  const travelled = TRAVEL_UNITS * (1 - Math.exp(-since / TRAVEL_UNITS));
+  return turns.reduce((heading, { by, at, over, speed = 0 }) => {
+    const middle = at + speed * travelled;
+    const done = smoothstep(along, middle - over / 2, middle + over / 2);
+    return heading + by * (at < 0 ? done - 1 : done);
+  }, 0);
 }
 
 const QUIET_LIGHT = 0.3;
 
 export function glowAt(
-  { glow }: Form,
+  { glow, sweep }: Form,
   { fold, eastKm, westKm }: Shape,
-  east: number,
+  along: number,
   unit: number,
 ): number {
-  const away = (east - glow.at - glow.speed * (unit - BREAKUP_UNIT)) / glow.km;
+  const away = (along - glow.at - glow.speed * (unit - BREAKUP_UNIT)) / glow.km;
   const heart = 1 - Math.min(fold, 1) * (1 - glow.rest) * (1 - Math.exp(-away * away));
-  const beyond = Math.max(east - eastKm, -westKm - east) / BEYOND_KM;
+  const beyond =
+    Math.max(along - eastKm, -westKm - sweep.extraKm * sweptAt(fold) - along) / BEYOND_KM;
   const kept = 1 - (1 - QUIET_LIGHT) * smoothstep(beyond, -0.3, 0.35);
   return heart * kept * smoothstep(beyond, 1, 0.4);
 }
@@ -123,18 +131,19 @@ export function layPath(form: Form, shape: Shape, mood: Mood, unit: number, into
   const reach = reachOf(form, shape, mood);
   for (let index = 0; index <= last; index += 1) along[index] = alongAt(reach, index / last);
   const middle = clamp(Math.round(shareAt(reach, 0) * last), 1, last - 1);
-  const turns = turnsOf(form, shape, mood);
+  const parts = partsOf(form, shape, mood);
+  const swept = sweptAt(shape.fold);
   east[middle] = along[middle];
   north[middle] = 0;
   const leant = [0, 0];
   const walk = (from: number, to: number) => {
     const step = along[to] - along[from];
     const at = (along[from] + along[to]) / 2;
-    const lean = leanAt(form.lean, at, shape.fold);
-    const heading = lean + headingAt(turns, mood.beads, at, Math.abs(step), unit);
+    const sweep = swept * sweepAt(form.sweep, at, unit);
+    const heading = sweep + headingAt(parts, mood.beads, at, Math.abs(step), unit);
     east[to] = east[from] + step * Math.cos(heading);
     north[to] = north[from] + step * Math.sin(heading);
-    leant[to < middle ? 0 : 1] += step * Math.sin(lean);
+    leant[to < middle ? 0 : 1] += step * Math.sin(sweep);
   };
   for (let index = middle; index < last; index += 1) walk(index, index + 1);
   for (let index = middle; index > 0; index -= 1) walk(index, index - 1);

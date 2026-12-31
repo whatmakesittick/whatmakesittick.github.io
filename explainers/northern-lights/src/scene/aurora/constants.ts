@@ -13,7 +13,7 @@ export const COUNT = {
 export const SMEAR_UNITS = 2.4;
 
 export const PICTURE_SHARE = { full: 2, software: 3 } as const;
-export const LEAST_WIDE_PX = 1.1;
+export const LEAST_WIDE_PX = { full: 1.3, software: 1 } as const;
 
 export const EASE_S = { light: 0.3, capture: 0.6 } as const;
 export const FAINTEST = 0.004;

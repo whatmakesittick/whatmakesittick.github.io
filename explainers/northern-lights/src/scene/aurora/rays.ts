@@ -3,7 +3,7 @@ import type { BurstReading } from '../../ids';
 import { alongAt, shareAt } from './path';
 import type { Reach } from './path';
 
-export const RAY_RANGE = { light: 5, tall: 2 } as const;
+export const RAY_RANGE = { light: 5, tall: 3 } as const;
 const BYTE = 255;
 export const RAY_CHANNELS = 4;
 
@@ -13,15 +13,18 @@ interface RaySize {
   readonly light: number;
   readonly period: number;
   readonly drift: number;
+  readonly fill: number;
 }
 
 const SIZES: readonly RaySize[] = [
-  { cell: 26, width: [9, 24], light: 0.7, period: 16, drift: 2.2 },
-  { cell: 7, width: [2.2, 7], light: 0.6, period: 9, drift: -1.6 },
-  { cell: 2.4, width: [0.8, 2.4], light: 0.3, period: 5, drift: 2.8 },
+  { cell: 38, width: [9, 26], light: 0.55, period: 16, drift: 2.2, fill: 0.8 },
+  { cell: 9, width: [1.6, 9], light: 0.95, period: 10, drift: -1.6, fill: 0.5 },
+  { cell: 3.4, width: [0.8, 2.6], light: 0.5, period: 6, drift: 2.8, fill: 0.4 },
 ];
 const GROUP = { km: 74, speed: 0.06 } as const;
-const FAINT = 0.42;
+const CLUSTER = { from: 0.3, full: 0.75 } as const;
+const TALL = { least: 0.45, most: 2.7, spread: 1.5 } as const;
+const FAINT = 0.62;
 const BEAD_KM = 50;
 
 const fraction = (value: number) => value - Math.floor(value);
@@ -80,19 +83,23 @@ function strike(strip: RayStrip, reach: Reach, size: RaySize, unit: number, seed
   for (let cell = first; cell <= final; cell += 1) {
     const salt = seed + size.cell;
     const place = (cell + chance(cell, salt)) * size.cell + moved;
-    const width = lerp(...size.width, chance(cell, salt + 1) ** 2);
+    const width = lerp(...size.width, chance(cell, salt + 1) ** 3);
     const left = shareAt(reach, place - width) * last;
     const right = shareAt(reach, place + width) * last;
     if (right < 0 || left > last || right - left < 1.2) continue;
+    if (chance(cell, salt + 5) > size.fill) continue;
+    const cluster = smoothstep(groupAt(place, unit, seed), CLUSTER.from, CLUSTER.full);
+    if (cluster === 0) continue;
     const beat = fraction(unit / size.period + chance(cell, salt + 2));
-    const force = chance(cell, salt + 3) ** 1.6 * Math.sin(beat * Math.PI) ** 2 * size.light;
-    const tall = chance(cell, salt + 4) - 0.4;
+    const force =
+      cluster * chance(cell, salt + 3) ** 1.4 * Math.sin(beat * Math.PI) ** 2 * size.light;
+    const tall = chance(cell, salt + 4) ** 2 - 0.2;
     const [middle, half] = [(left + right) / 2, (right - left) / 2];
     for (let column = Math.max(0, Math.ceil(left)); column <= Math.min(last, right); column += 1) {
       const shape = (1 - ((column - middle) / half) ** 2) ** 2;
       strip.light[column] += force * shape * 2.2;
       strip.keen[column] += force * shape;
-      strip.tall[column] += tall * shape * 0.5;
+      strip.tall[column] += tall * shape * TALL.spread;
     }
   }
 }
@@ -120,7 +127,7 @@ export function layRays(
     light[column] = much * lerp(1, light[column], clamp(ray, 0, 1));
     keen[column] =
       clamp(ray, 0, 1) * (keen[column] * 0.8 + (group - 0.5) * 0.5) + beads * 0.4 * (knot - 0.4);
-    tall[column] = lerp(1, clamp(tall[column], 0.55, 1.7), clamp(ray, 0, 1));
+    tall[column] = lerp(1, clamp(tall[column], TALL.least, TALL.most), clamp(ray, 0, 1));
   }
 }
 

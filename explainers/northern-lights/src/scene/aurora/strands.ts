@@ -34,7 +34,7 @@ const core = (arc: number, change: Change = {}): Strand => ({
   rays: 1,
   fine: true,
   energy: 1,
-  hem: 1.7,
+  hem: 2.4,
   ...change,
 });
 
@@ -56,9 +56,9 @@ export const STRANDS: readonly Strand[] = [
   core(0),
   core(0, { aside: 5.5, light: 0.42, energy: 0.8 }),
   veil(0, { aside: 3, light: 0.16 }),
-  core(1, { light: 0.8 }),
+  core(1, { light: 0.6 }),
   veil(1),
-  ...[2, 3, 4].flatMap((arc) => [core(arc), veil(arc)]),
+  ...[2, 3, 4].flatMap((arc) => [core(arc, { rays: 0.75 }), veil(arc)]),
   ...PATCH_ASIDE_KM.map((aside) =>
     veil(PATCH_ARC, { aside, light: 0.4, thickKm: 16, rays: 0.6, energy: 0.55, hem: 0 }),
   ),

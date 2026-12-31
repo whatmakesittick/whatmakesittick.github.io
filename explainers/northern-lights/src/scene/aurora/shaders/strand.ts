@@ -19,7 +19,7 @@ flat varying vec3 vSecond;
 flat varying vec4 vAlong;
 flat varying vec4 vStrand;
 flat varying vec3 vRise;
-flat varying float vHem;
+flat varying vec2 vHem;
 varying vec3 vWay;
 varying float vKm;
 varying float vThick;
@@ -94,7 +94,7 @@ void main() {
   vAlong = vec4(u, next, log2(max(texels / max(across, .5), 1.)), (which + .5) / float(STRANDS));
   float shimmer = 1. + SHIMMER * look.z * sin(u * 190. + uShimmer * 5.) * sin(u * 71. - uShimmer * 3.1);
   vStrand = vec4(look.y, look.z, look.w, (aRise.w + aNextRise.w) * .5 * span.z * shimmer * squeezed);
-  vHem = span.w;
+  vHem = vec2(span.x, span.w);
   gl_Position = vec4(clip.xy, 0., clip.w);
 }
 `;
@@ -103,12 +103,13 @@ export const STRAND_FRAGMENT = /* glsl */ `
 uniform sampler2D uTable, uRays;
 uniform mat4 uTints;
 uniform vec4 uGlobe;
+uniform float uLift;
 flat varying vec3 vFirst;
 flat varying vec3 vSecond;
 flat varying vec4 vAlong;
 flat varying vec4 vStrand;
 flat varying vec3 vRise;
-flat varying float vHem;
+flat varying vec2 vHem;
 varying vec3 vWay;
 varying float vKm;
 varying float vThick;
@@ -125,7 +126,8 @@ void main() {
   float near = min(first, second), far = max(first, second);
   float wide = max(far - near, 1e-3);
   float share = clamp(-first / (second - first + (second >= first ? 1e-4 : -1e-4)), 0., 1.);
-  float covered = max(min(.5 * vThick, near + wide) - max(-.5 * vThick, near), 0.);
+  float soft = .5 * vThick + .5;
+  float covered = vThick * (smoothstep(-soft, soft, near + wide) - smoothstep(-soft, soft, near));
   if (covered <= 0.) discard;
   float away = length(vWay);
   vec3 way = vWay / away;
@@ -134,20 +136,25 @@ void main() {
   if (closest > 0. && inside > 0. && closest - sqrt(inside) < away) discard;
   float lean = max(length(cross(way, normalize(vRise))), .12);
   vec4 ray = textureLod(uRays, vec2(mix(vAlong.x, vAlong.y, share), vAlong.w), vAlong.z);
-  float light = mix(ray.a, ray.r, vStrand.y) * RAY_LIGHT;
+  float hem = 1. - smoothstep(HEM_FROM, HEM_TO, vKm - vHem.x);
+  float light = mix(ray.a, ray.r, vStrand.y * (1. - HEM_CALM * hem)) * RAY_LIGHT;
+  float edge = hem * hem * vStrand.y;
   float tall = mix(1., ray.b * RAY_TALL, vStrand.y);
   float energy = vStrand.x + (ray.g * 2. - 1.) * vStrand.z;
   float coarse = min(fwidth(vKm), 240.);
   vec4 glow = vec4(0.);
   if (coarse < COARSE) glow = glowOf(vKm, energy, tall);
   else for (float tap = -.5; tap < .6; tap += .2) glow += glowOf(vKm + tap * coarse, energy, tall) / 6.;
-  glow.ga *= vec2(mix(2.6, .05, vStrand.y), vHem);
+  float top = smoothstep(TOP_FROM, TOP_TO, vKm) * uLift;
+  glow *= vec4(1. - TOP_DIM * top, mix(1., mix(1.7, .22, vStrand.y), uLift) * (1. + TOP_RED * top), 1. + TOP_VIOLET * top, vHem.y) * (1. + edge * vec4(HEM_BRIGHT, 0., HEM_VIOLET, HEM_PINK));
   gl_FragColor = vec4((uTints * glow).rgb * (vStrand.w * light * covered / wide * vPacked / lean), 1.);
 }
 `;
 
 const SHIMMER = 0.12;
 const COARSE_KM = 9;
+const TOP = { from: 150, to: 300, dim: 0.35, red: 1.8, violet: 11 } as const;
+const HEM = { from: 5, to: 20, calm: 0.75, bright: 0.3, pink: 0.9, violet: 1.6 } as const;
 const decimal = (value: number) => value.toFixed(3);
 
 export function strandDefines(strands: number, least: number): Record<string, string | number> {
@@ -162,6 +169,17 @@ export function strandDefines(strands: number, least: number): Record<string, st
     COLUMNS: decimal(TABLE.columns),
     COARSE: decimal(COARSE_KM),
     SHIMMER: decimal(SHIMMER),
+    TOP_FROM: decimal(TOP.from),
+    TOP_TO: decimal(TOP.to),
+    TOP_DIM: decimal(TOP.dim),
+    TOP_RED: decimal(TOP.red),
+    TOP_VIOLET: decimal(TOP.violet),
+    HEM_FROM: decimal(HEM.from),
+    HEM_TO: decimal(HEM.to),
+    HEM_CALM: decimal(HEM.calm),
+    HEM_BRIGHT: decimal(HEM.bright),
+    HEM_VIOLET: decimal(HEM.violet),
+    HEM_PINK: decimal(HEM.pink),
     RAY_LIGHT: decimal(RAY_RANGE.light),
     RAY_TALL: decimal(RAY_RANGE.tall),
   };

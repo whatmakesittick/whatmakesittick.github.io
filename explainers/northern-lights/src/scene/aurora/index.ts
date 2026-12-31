@@ -8,7 +8,7 @@ import { ARC_COUNT, CHANNELS, COLOURS, PATCH_ARC } from '../../model';
 import type { ChannelValues } from '../../model';
 import type { Compile, MapRenderer, WorldResources } from '../worlds';
 import { buildBand } from './band';
-import { COUNT, FAINTEST, FOOT_KM, PICTURE_SHARE, SMEAR_UNITS } from './constants';
+import { COUNT, FAINTEST, FOOT_KM, LEAST_WIDE_PX, PICTURE_SHARE, SMEAR_UNITS } from './constants';
 import { FORMS } from './forms';
 import { SkyLight } from './light';
 import { EasedLook, columnAt, scaled } from './look';
@@ -36,8 +36,8 @@ export interface Aurora {
 
 export type AuroraResources = Pick<WorldResources, 'software' | 'stillness'>;
 
-const KEEN_COLUMNS = 6;
-const TALLEST = 1.35;
+const KEEN_COLUMNS = 1.6;
+const TALLEST = 1.7;
 const SHIMMER_WRAP_S = 600;
 const PRIMARIES = 3;
 const BAND_SHARE = 0.3;
@@ -69,7 +69,7 @@ export function* createAurora(
   const pointsFor = ({ fine }: { readonly fine: boolean }) => (fine ? count.core : count.veil);
   const most =
     STRANDS.reduce(
-      (sum, strand) => sum + (strand.fine ? count.moments : 1) * pointsFor(strand),
+      (sum, strand) => sum + (strand.fine && !software ? count.moments : 1) * pointsFor(strand),
       0,
     ) +
     RING_STRANDS.length * count.ring;
@@ -77,6 +77,7 @@ export function* createAurora(
     points: most,
     strands: strandCount,
     columns: count.rays,
+    leastPx: software ? LEAST_WIDE_PX.software : LEAST_WIDE_PX.full,
   });
   const { uniforms } = pass;
   const band = buildBand(tracker, uniforms);
@@ -120,15 +121,17 @@ export function* createAurora(
       const arc = arcs[strand.arc];
       const form = FORMS[strand.arc];
       if (arc.weight * strand.light < FAINTEST) return;
+      const reach = reachOf(form, arc, burst);
       if (strand.arc === PATCH_ARC) {
-        layPatches(spare, reachOf(form, arc, burst), burst.patch, unit, arc.seed + index);
+        layPatches(spare, reach, burst.patch, unit, arc.seed + index);
         packRays(spare, pass.rays, index);
       } else packRays(strips[strand.arc], pass.rays, index);
       const kind = strand.fine ? 'core' : 'veil';
       const [path, track] = [paths[kind], tracks[kind]];
-      const times = strand.fine ? moments : [unit];
+      const times = strand.fine && !software ? moments : [unit];
       const lightAt = (place: number) =>
-        (arc.weight * strand.light * glowAt(form, arc, path.east[place], unit)) / times.length;
+        (arc.weight * strand.light * glowAt(form, arc, path.along[place] / reach.gain, unit)) /
+        times.length;
       times.forEach((time) => {
         layPath(form, arc, burst, time, path);
         trackOf(path, strand.aside, track);
@@ -163,6 +166,7 @@ export function* createAurora(
     const exposed = burst.kilorayleigh * Math.exp(now.capture);
     weights = scaled(now.weights, exposed);
     table.setPurity(now.purity);
+    uniforms.uLift.value = (1 - now.purity) * (Math.min(...now.weights) / Math.max(...now.weights));
     const { elements } = uniforms.uTints.value;
     CHANNELS.forEach((channel, index) => {
       for (let part = 0; part < PRIMARIES; part += 1) {
