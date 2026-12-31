@@ -12,7 +12,13 @@ function meta(title: string): CardMeta {
 
 function entry(slug: string, tags: Tag[], published: string): CatalogueCard {
   return {
-    manifest: { slug, tags, cover: 'cover.webp', locales: ['en', 'uk', 'de'] },
+    manifest: {
+      slug,
+      tags,
+      topic: `${slug} topic`,
+      cover: 'cover.webp',
+      locales: ['en', 'uk', 'de'],
+    },
     published,
   };
 }
@@ -30,7 +36,8 @@ const load = vi.fn<CardMetaLoader>(async (code) => metas[code] ?? {});
 
 async function mount(path: string, prerendered = ''): Promise<void> {
   window.history.replaceState(null, '', path);
-  document.body.innerHTML = `<main data-catalogue>${prerendered}</main>`;
+  const form = '<form class="catalogue-search"><input type="search" name="q" /></form>';
+  document.body.innerHTML = `${form}<main data-catalogue>${prerendered}</main>`;
   await mountCards(document, cards, load);
 }
 
@@ -83,15 +90,12 @@ describe('catalogue cards', () => {
     const tags = [...document.querySelectorAll('.card-item')].map((card) =>
       [...card.querySelectorAll('.card-tags button')].map((button) => button.textContent),
     );
-    expect(tags).toEqual([
-      ['Авіація', 'Політ'],
-      ['Двигуни', 'Механіка'],
-    ]);
+    expect(tags).toEqual([['Політ'], ['Двигуни', 'Механіка']]);
   });
 
   it('offers every used tag in the filter with everything shown', () => {
     const labels = [...document.querySelectorAll('.tag-filter button')].map((b) => b.textContent);
-    expect(labels).toEqual(['Усі', 'Механіка', 'Двигуни', 'Авіація', 'Політ']);
+    expect(labels).toEqual(['Усі', 'Політ', 'Двигуни', 'Механіка']);
     expect(pressedChips()).toEqual(['Усі']);
   });
 });
@@ -122,9 +126,122 @@ describe('tag filter', () => {
     chip('.tag-filter', 'Політ').click();
     expect(visibleTitles()).toHaveLength(2);
     expect(window.location.search).toBe('');
-    chip('.tag-filter', 'Авіація').click();
+    chip('.tag-filter', 'Двигуни').click();
     chip('.tag-filter', 'Усі').click();
     expect(pressedChips()).toEqual(['Усі']);
+    expect(window.location.search).toBe('');
+  });
+});
+
+function searchBox(): HTMLInputElement {
+  const input = document.querySelector<HTMLInputElement>('.catalogue-search input');
+  if (!input) throw new Error('No search box');
+  return input;
+}
+
+function type(query: string): void {
+  searchBox().value = query;
+  searchBox().dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+function count(): string {
+  return document.querySelector('.catalogue-count')?.textContent ?? '';
+}
+
+function emptyMessage(): HTMLElement | null {
+  return document.querySelector<HTMLElement>('.catalogue-empty:not([hidden])');
+}
+
+describe('search', () => {
+  it('shows the matching cards as the reader types and counts them', async () => {
+    await mount('/uk/');
+    expect(count()).toBe('');
+    type('двигун');
+    expect(visibleTitles()).toEqual(['Як працює двигун']);
+    expect(count()).toBe('Знайдено: 1');
+    type('нічого такого');
+    expect(visibleTitles()).toEqual([]);
+    expect(count()).toBe('');
+    type('');
+    expect(visibleTitles()).toEqual(['Як літає планер', 'Як працює двигун']);
+    expect(count()).toBe('');
+  });
+
+  it('counts on every chip how many cards the search leaves', async () => {
+    await mount('/uk/');
+    const counts = () =>
+      [...document.querySelectorAll<HTMLElement>('.tag-filter button')].map(
+        (button) => button.dataset.count,
+      );
+    expect(counts()).toEqual(['2', '1', '1', '1']);
+    type('двигун');
+    expect(counts()).toEqual(['1', '0', '1', '1']);
+    const disabled = [...document.querySelectorAll<HTMLButtonElement>('.tag-filter button')].map(
+      (button) => button.disabled,
+    );
+    expect(disabled).toEqual([false, true, false, false]);
+  });
+
+  it('focuses the box on a slash and clears it on Escape', async () => {
+    await mount('/uk/');
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '/', bubbles: true }));
+    expect(document.activeElement).toBe(searchBox());
+    type('двигун');
+    searchBox().dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    searchBox().blur();
+    document.body.dispatchEvent(
+      new KeyboardEvent('keydown', { key: '.', code: 'Slash', bubbles: true }),
+    );
+    expect(document.activeElement).toBe(searchBox());
+    expect(searchBox().value).toBe('');
+    expect(visibleTitles()).toHaveLength(2);
+  });
+
+  it('clears the search with the button in the box', async () => {
+    await mount('/uk/');
+    type('двигун');
+    const form = document.querySelector<HTMLFormElement>('.catalogue-search');
+    form?.dispatchEvent(new Event('reset', { bubbles: true, cancelable: true }));
+    expect(searchBox().value).toBe('');
+    expect(visibleTitles()).toHaveLength(2);
+    expect(document.activeElement).toBe(searchBox());
+  });
+
+  it('finds a card by its English topic', async () => {
+    await mount('/uk/');
+    type('glider topic');
+    expect(visibleTitles()).toEqual(['Як літає планер']);
+  });
+
+  it('reads the query in the URL and keeps it after a language switch', async () => {
+    await mount('/uk/?q=engine', prerender('uk'));
+    expect(searchBox().value).toBe('engine');
+    expect(visibleTitles()).toEqual(['Як працює двигун']);
+    await setLanguage('de');
+    await vi.waitFor(() => expect(visibleTitles()).toEqual(['How an engine works']));
+    expect(searchBox().value).toBe('engine');
+    await setLanguage('uk');
+  });
+
+  it('writes the query to the URL once the reader pauses', async () => {
+    await mount('/uk/?tag=flight');
+    vi.useFakeTimers();
+    type('планер');
+    expect(window.location.search).toBe('?tag=flight');
+    vi.runAllTimers();
+    vi.useRealTimers();
+    expect(new URLSearchParams(window.location.search).get('q')).toBe('планер');
+    expect(new URLSearchParams(window.location.search).get('tag')).toBe('flight');
+  });
+
+  it('offers to show everything when nothing matches', async () => {
+    await mount('/uk/?tag=flight');
+    type('двигун');
+    expect(visibleTitles()).toEqual([]);
+    emptyMessage()?.querySelector('button')?.click();
+    expect(visibleTitles()).toHaveLength(2);
+    expect(emptyMessage()).toBeNull();
+    expect(searchBox().value).toBe('');
     expect(window.location.search).toBe('');
   });
 });

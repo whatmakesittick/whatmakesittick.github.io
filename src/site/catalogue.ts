@@ -8,7 +8,7 @@ export type CardMetas = Partial<Record<LanguageCode, CardMetaMap>>;
 export type CardMetaLoader = (code: LanguageCode) => Promise<CardMetaMap>;
 
 export interface CatalogueCard {
-  manifest: Pick<ExplainerManifest, 'slug' | 'tags' | 'cover' | 'locales'>;
+  manifest: Pick<ExplainerManifest, 'slug' | 'tags' | 'topic' | 'cover' | 'locales'>;
   published: string;
 }
 

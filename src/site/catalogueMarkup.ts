@@ -1,13 +1,13 @@
 import { DEFAULT_LANGUAGE } from '../core/i18n/languages.ts';
 import type { LanguageCode } from '../core/i18n/languages.ts';
 import { languagePath } from '../core/i18n/paths.ts';
-import type { Tag } from '../core/manifest.ts';
+import type { TagGroup } from '../core/manifest.ts';
 import { localizedMeta, pageLanguage } from './catalogue.ts';
 import type { CardMeta, CardMetas, CatalogueCard } from './catalogue.ts';
 import { element } from './html.ts';
 import type { Markup } from './html.ts';
+import { cardGroups, filterByGroup, usedGroups } from './tagFilter.ts';
 import type { TagSelection } from './tagFilter.ts';
-import { usedTags } from './tagFilter.ts';
 
 export interface MarkupContext {
   code: LanguageCode;
@@ -20,6 +20,9 @@ export type CoverLoading = 'eager' | 'lazy';
 export const COVER_SIZE = { width: 932, height: 699 } as const;
 export const ALL_TAGS_VALUE = '';
 
+const TOOLBAR_CLASS = 'catalogue-toolbar';
+const COUNT_CLASS = 'catalogue-count';
+const EMPTY_CLASS = 'catalogue-empty';
 const CHIP_CLASS = 'tag-chip';
 const FILTER_CLASS = 'tag-filter';
 const CARD_TAGS_CLASS = 'card-tags';
@@ -28,14 +31,19 @@ const GRID_CLASS = 'cards';
 
 export const CHIP_SELECTOR = `.${CHIP_CLASS}`;
 export const FILTER_SELECTOR = `.${FILTER_CLASS}`;
-export const CARD_TAGS_SELECTOR = `.${CARD_TAGS_CLASS}`;
+export const COUNT_SELECTOR = `.${COUNT_CLASS}`;
+export const EMPTY_SELECTOR = `.${EMPTY_CLASS}`;
 export const CARD_ITEM_SELECTOR = `.${CARD_ITEM_CLASS}`;
+export const CARD_TITLE_SELECTOR = '.card-title';
+export const PLACEHOLDER_SELECTOR = '.card-placeholder';
 export const GRID_SELECTOR = `.${GRID_CLASS}`;
 
-const EAGER_COVERS = 3;
+const EAGER_COVERS = 4;
 const ALL_TAGS_KEY = 'catalogue.allTags';
 const FILTER_LABEL_KEY = 'catalogue.filterLabel';
 const MORE_SOON_KEY = 'catalogue.moreSoon';
+const NO_MATCHES_KEY = 'catalogue.noMatches';
+const SHOW_ALL_KEY = 'catalogue.showAll';
 const COVER_LOADING: Record<CoverLoading, Record<string, string>> = {
   eager: { fetchpriority: 'high' },
   lazy: { loading: 'lazy' },
@@ -67,22 +75,40 @@ export function coverImage(
   });
 }
 
-function tagChip(choice: TagSelection, pressed: boolean, { translate }: MarkupContext): Markup {
+interface ChipState {
+  pressed: boolean;
+  count?: number;
+}
+
+function tagChip(
+  choice: TagSelection,
+  { pressed, count }: ChipState,
+  { translate }: MarkupContext,
+): Markup {
   const label =
     choice === undefined ? translate(ALL_TAGS_KEY) : translate(`catalogue.tags.${choice}`);
   const attributes = {
     type: 'button',
     class: CHIP_CLASS,
+    'data-count': count,
     'data-tag': choice ?? ALL_TAGS_VALUE,
     'aria-pressed': String(pressed),
   };
   return element('button', attributes, [label]);
 }
 
-function tagFilter(tags: readonly Tag[], context: MarkupContext): Markup {
-  const chips = [undefined, ...tags].map((choice) =>
-    tagChip(choice, choice === undefined, context),
-  );
+function noMatches({ translate }: MarkupContext): Markup {
+  return element('div', { class: EMPTY_CLASS, hidden: true }, [
+    element('p', {}, [translate(NO_MATCHES_KEY)]),
+    element('button', { type: 'button' }, [translate(SHOW_ALL_KEY)]),
+  ]);
+}
+
+function tagFilter(cards: readonly CatalogueCard[], context: MarkupContext): Markup {
+  const chips = [undefined, ...usedGroups(cards)].map((choice) => {
+    const count = filterByGroup(cards, choice).length;
+    return tagChip(choice, { pressed: choice === undefined, count }, context);
+  });
   const attributes = {
     class: FILTER_CLASS,
     role: 'group',
@@ -91,8 +117,10 @@ function tagFilter(tags: readonly Tag[], context: MarkupContext): Markup {
   return element('div', attributes, chips);
 }
 
-function cardTags(tags: readonly Tag[], context: MarkupContext): Markup {
-  const items = tags.map((tag) => element('li', {}, [tagChip(tag, false, context)]));
+function cardTags(groups: readonly TagGroup[], context: MarkupContext): Markup {
+  const items = groups.map((group) =>
+    element('li', {}, [tagChip(group, { pressed: false }, context)]),
+  );
   const attributes = { class: CARD_TAGS_CLASS, 'aria-label': context.translate(FILTER_LABEL_KEY) };
   return element('ul', attributes, items);
 }
@@ -105,19 +133,22 @@ function cardLink(
   const href = explainerHref(card, context.code, context.base);
   return element('a', { class: 'card', href }, [
     element('span', { class: 'card-cover' }, [coverImage(card, meta.title, context.base, loading)]),
-    element('span', { class: 'card-body' }, [
-      element('span', { class: 'card-eyebrow' }, [meta.eyebrow]),
-      element('h2', { class: 'card-title' }, [meta.title]),
-      element('span', { class: 'card-summary' }, [meta.summary]),
-    ]),
+    element('h2', { class: 'card-title' }, [meta.title]),
+    element('span', { class: 'card-summary' }, [meta.summary]),
   ]);
 }
 
 function cardItem(listed: ListedCard, index: number, context: MarkupContext): Markup {
-  const { manifest } = listed.card;
+  const { slug, topic } = listed.card.manifest;
   const link = cardLink(listed, index < EAGER_COVERS ? 'eager' : 'lazy', context);
-  const footer = element('div', { class: 'card-footer' }, [cardTags(manifest.tags, context)]);
-  return element('li', { class: CARD_ITEM_CLASS, 'data-slug': manifest.slug }, [link, footer]);
+  const tags = cardTags(cardGroups(listed.card), context);
+  const attributes = {
+    class: CARD_ITEM_CLASS,
+    'data-slug': slug,
+    'data-topic': topic,
+    'data-eyebrow': listed.meta.eyebrow,
+  };
+  return element('li', attributes, [link, tags]);
 }
 
 function listedCards(
@@ -146,5 +177,9 @@ export function renderCatalogueGrid(
     ...items,
     placeholder,
   ]);
-  return `${tagFilter(usedTags(cards), context).html}\n${grid.html}`;
+  const toolbar = element('div', { class: TOOLBAR_CLASS }, [
+    tagFilter(cards, context),
+    element('output', { class: COUNT_CLASS }),
+  ]);
+  return [toolbar, grid, noMatches(context)].map(({ html }) => html).join('\n');
 }

@@ -2,6 +2,7 @@
 
 - Node: `source ~/.nvm/nvm.sh && nvm use` before any npm command; the version comes from `.nvmrc`.
 - Read `ARCHITECTURE.md` before touching `src/core` or adding an explainer; it is the contract. For an explainer, its table "What to read" names the sections.
+- Keep `ARCHITECTURE.md` short. Add only what a later change must know and can't read from the code, as bullets, not prose, and say nothing twice.
 - Before every commit: `npx prettier --write <paths>`, `npx eslint <paths>`, `npx tsc --noEmit -p tsconfig.json`, `npx vitest run <paths>`. Before a PR: `npm run lint`, `npm test`, `npm run build`.
 - The build runs the site check in `vite/siteCheck.ts`: description limits per language, the JavaScript budget, the head tags and the crawl files. When it fails, fix the page, not the rule.
 - Explainers are folders under `explainers/<slug>/`; the newest one is the reference for conventions. Copy an existing explainer, do not invent new patterns when the core has a helper.

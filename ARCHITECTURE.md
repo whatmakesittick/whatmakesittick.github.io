@@ -23,7 +23,7 @@ Work on an explainer needs only a few sections of this file. Read these in full 
 
 | Path                      | Owns                                                                            |
 | ------------------------- | ------------------------------------------------------------------------------- |
-| `index.html`, `src/site/` | Catalogue page: cards newest first, a tag filter, language dropdown             |
+| `index.html`, `src/site/` | Catalogue page: cards newest first, tag filter, search, language dropdown       |
 | `src/site/about/`         | About page: template, entry, styles and its own locales, built into `/about/`   |
 | `404.html`                | The page GitHub Pages serves for a missing path, filled by the build            |
 | `src/core/`               | Everything an explainer builds on (see below)                                   |
@@ -92,9 +92,10 @@ The slug must match the folder and must not clash with a root folder
 (`assets`, `src`, `public` and the like) or with a name published from the root
 `public/` (`hero`, `icons`, `social`). `tags` lists at least one tag, none twice, each
 from `TAGS` in `src/core/manifest.ts`: mechanics, engines, vehicles, aircraft, flight, physics,
-weather, home, tools, weapons, optics, energy, earth, biology, chemistry, space, computing and sound. Every tag has a label under
+weather, home, tools, weapons, optics, energy, earth, biology, chemistry, space, computing and sound. The catalogue filters by `TAG_GROUPS` in the
+same file, and at least one tag must belong to a group. Every group has a label under
 `catalogue.tags.<id>` in all eight core locales, which a test enforces, so a new
-tag goes into `TAGS` and every core locale together. `topic` is one short English noun phrase for
+group goes into `TAG_GROUPS` and every core locale together. `topic` is one short English noun phrase for
 the thing, as people say it ("car engine", "MQ-9 Reaper drone"); the MCP tool description lists it, and
 `/embed/v1/manifest.json` carries it. `cover` and `social.image` are paths inside `public/`;
 the social image is 1200 × 630. The page head describes it with `meta.socialAlt` from the
@@ -847,24 +848,26 @@ without touching the DOM, so the build and the runtime share one renderer:
 `vite/page.ts` fills the grid of every catalogue page in its language, and at
 runtime `src/site` hydrates it, binding the chips to the cards already there. The
 grid carries its language in `data-language`; the runtime renders it again only
-when that is not the page's language, as after an old `?lang=` link. Each card is
-an `a.card` with the cover, eyebrow, title and summary, and its tags as small
-chips below. The chips sit beside the link in the card's `li`, never inside it, so
-each one is a button of its own. Every cover is 932 × 699 and says so in its
-`width` and `height`; the first three load at once with `fetchpriority="high"`,
-the rest lazily.
+when that is not the page's language, as after an old `?lang=` link.
 
-The filter row offers "All" and every tag at least one explainer uses, in
-vocabulary order. It selects one tag at a time: a tag chip, in the row or on a
-card, selects its tag, and pressing the selected chip again clears the filter, as
-does "All". Every chip keeps `aria-pressed` in sync, and cards without the tag are
-hidden rather than rebuilt, so focus stays on the chip. The pure part lives in
-`src/site/tagFilter.ts`: `usedTags`, `filterByTag`, `toggleTag` and the query
-helpers. The selection is kept in the URL as `?tag=<id>` with `replaceState`, so a
-filtered view can be shared; it is read on load on the English and every language
-page, and a tag the catalogue does not offer is dropped from the URL. The language
-dropdown keeps the query, since `languageUrl` drops only `lang`, and so does the
-language redirect.
+- Card: an `a.card` with the cover, the title and a two-line summary. Its tags are buttons
+  beside the link in the `li`, never inside it. A phone shows only the cover and the title.
+- Covers are 932 × 699 and say so in `width` and `height`. The first four load with
+  `fetchpriority="high"`, the rest lazily.
+- Filter: by `TAG_GROUPS`, not by single tags. Physics and optics are in no group.
+- One group at a time. The selected chip pressed again, or "All", clears it. Cards are hidden,
+  not rebuilt, and every chip keeps `aria-pressed`.
+- A filter chip prints its number of cards from `data-count`. The numbers follow the search,
+  and a chip with none is disabled.
+- Search: `src/site/search.ts`, over the card's text, `data-eyebrow` and `data-topic`. Every
+  word must match, case and accents are ignored, and matches in the title, eyebrow or topic
+  come first.
+- The search form is static markup in the masthead row of `index.html`. Below 800 px it is a
+  button that opens into the field and hides the header controls. While a query is set the
+  root carries `data-searching`, and a phone hides the hero.
+- URL: `?tag=<group>` and `?q=<words>`, written with `replaceState` and read on load on every
+  language page. A tag of a group opens that group, an unknown one is dropped. The language
+  dropdown and the language redirect keep the query.
 
 Every page links back to the catalogue: the explainer masthead shows the site name
 as a link above the eyebrow, and the shared footer has an "All explainers" link

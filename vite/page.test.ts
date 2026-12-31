@@ -603,7 +603,13 @@ describe('catalogueCards', () => {
   it('keeps the manifest fields and the publish date, no card text', () => {
     expect(catalogueCards([explainer])).toEqual([
       {
-        manifest: { slug: 'thing', tags: ['tools'], cover: 'cover.webp', locales: ['en', 'uk'] },
+        manifest: {
+          slug: 'thing',
+          tags: ['tools'],
+          topic: 'thing',
+          cover: 'cover.webp',
+          locales: ['en', 'uk'],
+        },
         published: explainer.dates.published,
       },
     ]);

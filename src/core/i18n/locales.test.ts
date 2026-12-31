@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ExplainerManifest } from '../manifest';
-import { META_KEYS, TAGS, descriptionLimit } from '../manifest';
+import { META_KEYS, TAG_GROUP_IDS, descriptionLimit } from '../manifest';
 import { DEFAULT_LANGUAGE, LANGUAGES } from './languages';
 import type { Dictionary } from './resources';
 
@@ -73,9 +73,11 @@ describe('core locales', () => {
 
   const english = coreLocales?.get(DEFAULT_LANGUAGE) ?? {};
 
-  it('labels every tag of the vocabulary and nothing else', () => {
+  it('labels every tag group and nothing else', () => {
     const labels = [...flatten(english).keys()].filter((key) => key.startsWith(TAG_LABELS_PREFIX));
-    expect(labels.sort()).toEqual(TAGS.map((tag) => `${TAG_LABELS_PREFIX}${tag}`).sort());
+    expect(labels.sort()).toEqual(
+      TAG_GROUP_IDS.map((group) => `${TAG_LABELS_PREFIX}${group}`).sort(),
+    );
   });
 
   it.each(LANGUAGES.map((language) => language.code))('%s matches the English keys', (code) => {

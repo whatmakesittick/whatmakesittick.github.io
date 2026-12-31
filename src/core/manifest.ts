@@ -23,6 +23,26 @@ export const TAGS = [
 
 export type Tag = (typeof TAGS)[number];
 
+export const TAG_GROUPS = {
+  space: ['space'],
+  flight: ['flight', 'aircraft'],
+  vehicles: ['vehicles'],
+  engines: ['engines'],
+  mechanics: ['mechanics'],
+  energy: ['energy'],
+  earth: ['earth', 'weather'],
+  biology: ['biology'],
+  chemistry: ['chemistry'],
+  home: ['home', 'tools'],
+  computing: ['computing'],
+  sound: ['sound'],
+  weapons: ['weapons'],
+} as const satisfies Record<string, readonly Tag[]>;
+
+export type TagGroup = keyof typeof TAG_GROUPS;
+
+export const TAG_GROUP_IDS = Object.keys(TAG_GROUPS) as TagGroup[];
+
 export interface SocialImage {
   image: string;
   alt: string;
