@@ -14,23 +14,23 @@ export type RegionBox = Readonly<Record<'x' | 'y' | 'z', Extent>>;
 
 export const CAMERA = { fov: 34, near: 0.2, far: 3000, orbitDeg: 65 } as const;
 
-export const PIPE_CLOSE_UP = { offset: [2.6, 0.2, 0.3], radius: 1.6 } as const;
+export const PIPE_CLOSE_UP = { offset: [2.2, 0.2, 0.3], radius: 1.45 } as const;
 
 export const REGIONS: Readonly<Record<RegionId, RegionBox>> = {
-  depths: { x: [-6, 28], y: [-54, 6], z: [-10, 0] },
+  depths: { x: [-9, 29], y: [-51, 6], z: [-20, 0] },
   upper: { x: [-6, 20], y: [-21, 6], z: [-6, 0] },
-  pipe: { x: [-0.9, 4.4], y: [-1.9, 1.9], z: [0, 0.3] },
+  pipe: { x: [-1.75, 3.75], y: [-1.75, 1.95], z: [0, 0.3] },
   throat: { x: [-3.2, 4], y: [-5, 6], z: [-2, 0] },
-  fountain: { x: [-3.6, 1], y: [-1.4, 6.4], z: [-3.2, 0.8] },
+  fountain: { x: [-3, 0.8], y: [-0.75, 5.85], z: [-3, 0.7] },
   vents: { x: [-1, 1.5], y: [-0.5, 1.3], z: [-2.2, 0.7] },
   crater: { x: [-6, 24], y: [-2, 7], z: [-14, 8] },
   downwindSw: { x: [-36, 8], y: [-1, 6], z: [-8, 36] },
   downwindNe: { x: [-8, 30], y: [-1, 6], z: [-42, 8] },
-  helens: { x: [-60, 60], y: [-8, 250], z: [-90, 90] },
-  pinatubo: { x: [-90, 90], y: [-8, 362], z: [-140, 140] },
+  helens: { x: [-90, 74], y: [-34, 254], z: [-94, 92] },
+  pinatubo: { x: [-130, 114], y: [-34, 368], z: [-134, 132] },
 };
 
-const FROM_SOUTH: Direction = [0.5, 0.3, 1];
+const FROM_SOUTH: Direction = [0.42, 0.53, 1];
 const FROM_ABOVE: Direction = [0.35, 0.95, 0.75];
 
 const DIRECTIONS: Readonly<Record<RegionId, Direction>> = {
