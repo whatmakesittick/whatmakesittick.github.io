@@ -8,6 +8,8 @@ import { REGIONS } from '../model/views';
 const GLIDE_RATE = 9;
 const ARRIVED = 0.05;
 const LABEL_BELOW_M = 130;
+const LABEL_ABOVE_M = 170;
+const NEAR_THE_CORE_M = 1200;
 
 const CONDUIT_LABEL_M = { deep: 750, throat: 150 } as const;
 
@@ -58,6 +60,9 @@ export function regionBox(id: RegionId, pipeAt: Vector3): Box3 {
 }
 
 export function conduitLabelM({ view, froth }: Pick<AssemblyState, 'view' | 'froth'>): number {
-  if (view === 'pipe' && froth) return froth.depthM + LABEL_BELOW_M;
+  if (view === 'pipe' && froth) {
+    const { depthM } = froth;
+    return depthM + (depthM < NEAR_THE_CORE_M ? LABEL_BELOW_M : -LABEL_ABOVE_M);
+  }
   return view === 'throat' ? CONDUIT_LABEL_M.throat : CONDUIT_LABEL_M.deep;
 }

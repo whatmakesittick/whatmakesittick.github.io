@@ -28,14 +28,18 @@ import {
 } from './glsl';
 
 const SUNK = 1.7;
+const INTO_THE_MUSH = 2.6;
 const PIT_LAST = PIT_PROFILE.elevationsM.length - 1;
 
 function bodyOf({ center, soaked, core }: Body): string {
   return `${vec(...center)}, ${vec(...soaked)}, ${vec(...core)}`;
 }
 
-function endsOf({ from, to }: Stretch): string {
-  return `${vec(from[0], from[1])}, ${vec(to[0], to[1])}`;
+function endsOf({ from, to }: Stretch, reach: number): string {
+  const [way, up] = [to[0] - from[0], to[1] - from[1]];
+  const share = reach / Math.hypot(way, up);
+  const [across, over] = [way * share, up * share];
+  return `${vec(from[0] - across, from[1] - over)}, ${vec(to[0] + across, to[1] + over)}`;
 }
 
 export const BLOCK_VERTEX = /* glsl */ `
@@ -209,12 +213,13 @@ Melt vesselAt(vec2 p, vec2 from, vec2 to, float radius, float pixel, float speed
   float wide = max(radius * (.8 + .5 * texture(uNoise, vec3(s * .11, .7, .1)).g), pixel * 1.2);
   float ends = smoothstep(-.4, .6, s) * smoothstep(-.4, .6, long_ - s);
   float beat = fract((s - aside * 1.3 - uTime * speed) / 4.6);
-  float pulse = smoothstep(.45, .85, beat) * smoothstep(1., .93, beat);
+  float pulse = smoothstep(.3, .85, beat) * smoothstep(1., .9, beat);
   float body = (1. - smoothstep(wide - pixel, wide + pixel, aside)) * ends;
-  float halo = exp(-max(aside - wide, 0.) * 1.6) * ends * .35;
+  float halo = exp(-max(aside - wide, 0.) * 1.6) * ends * .42;
+  float drift = texture(uNoise, vec3(aside * .23, s * .31 - uTime * speed * .31, .6)).g - .5;
   Melt melt;
-  melt.heat = mix(.38, .5 + .5 * pulse, body);
-  melt.glow = max(body * (.75 + .25 * pulse), halo * (.7 + .5 * pulse));
+  melt.heat = mix(.36, .6 + .38 * pulse + .5 * drift, body);
+  melt.glow = max(body * (.86 + .14 * pulse), halo * (.8 + .4 * pulse));
   return melt;
 }
 
@@ -222,9 +227,12 @@ Melt conduitAt(vec2 p, float pixel, out float wall) {
   float depth = -p.y;
   float lean = pipeLean(depth);
   float aside = abs(p.x - pipeX(depth)) / sqrt(1. + lean * lean);
-  float wide = max(pipeWide(depth), pixel * 1.15);
+  float opens = smoothstep(12.7, 14.4, depth);
+  float wide = max(pipeWide(depth), pixel * 1.15) * (1. + 1.6 * opens * opens);
   float across = aside / wide;
-  float in_ = (1. - smoothstep(wide - pixel * .7, wide + pixel * .7, aside)) * step(depth, 14.2);
+  float soft = pixel * .7 + .5 * wide * opens;
+  float joins = smoothstep(14.4, 13.3, depth);
+  float in_ = (1. - smoothstep(wide - soft, wide + soft, aside)) * joins;
   float round_ = sqrt(max(1. - across * across, 0.));
   float way = ${f(1.45)} * (1. - exp(-depth / 2.5)) - depth - uRun;
   float side = (p.x - pipeX(depth)) / wide;
@@ -237,7 +245,7 @@ Melt conduitAt(vec2 p, float pixel, out float wall) {
   heat += foamy * .18 * smoothstep(.45, .7, fleck.r);
   heat = mix(heat, .35 + 1.25 * smoothstep(.42, .72, fleck.a * .6 + stream.g * .4), torn * .75);
   float halo = exp(-max(aside - wide, 0.) * 2.6) * (.12 + .4 * awake) * smoothstep(14.6, 12., depth) * step(0., depth);
-  wall = (1. - smoothstep(wide * 1.05, wide * 1.35 + pixel, aside)) * (1. - in_) * step(depth, 14.);
+  wall = (1. - smoothstep(wide * 1.05, wide * 1.35 + pixel, aside)) * (1. - in_) * joins * (1. - opens);
   Melt melt;
   melt.heat = mix(.2 + .25 * awake, heat, in_);
   melt.glow = max(in_, halo);
@@ -312,13 +320,20 @@ void main() {
     float inner = mix(.5 + .34 * smoothstep(-.4, .0, pool + ragged * .8) + .16 * (swirl.a - .5) - .3 * shade, heat, liquid);
     pour(melt, inner, open_);
     melt.heat = mix(melt.heat, inner, open_);
+    float closer = smoothstep(.05, .015, pixel);
+    if (closer > 0.) {
+      vec4 clots = texture(uNoise, p * .83 + (drift.gar - .5) * .3);
+      vec4 grains = texture(uNoise, TURN * p * 2.3 + (clots.gar - .5) * .2);
+      melt.heat += closer * ((clots.g - .5) * .34 + (grains.a - .5) * .26);
+      melt.heat -= closer * .3 * smoothstep(.13, .05, grains.b) * smoothstep(.45, .6, clots.r);
+    }
   }
   float wall = 0.;
   float onFace = front * smoothstep(1., .2, uCut);
   if (onFace > 0.) {
     Melt pipe = conduitAt(p.xy, pixel, wall);
     pour(melt, pipe.heat, pipe.glow * onFace);
-    Melt feeder = vesselAt(p.xy, ${endsOf(FEEDER)}, .3, pixel, 1.1);
+    Melt feeder = vesselAt(p.xy, ${endsOf(FEEDER, INTO_THE_MUSH)}, .3, pixel, 1.1);
     pour(melt, feeder.heat, feeder.glow * onFace);
     Melt mantle = vesselAt(p.xy, ${vec(MANTLE_ARROW.from[0], MANTLE_ARROW.from[1] - 2)}, ${vec(MANTLE_ARROW.to[0], -43.5)}, .34, pixel, 1.1);
     pour(melt, mantle.heat, mantle.glow * onFace);
