@@ -265,7 +265,7 @@ export function buildSwelling(context: PartContext, riders: Riders): Marks {
         arrow.rotation.x = sinks ? Math.PI : 0;
         arrow.scale.y = sinks ? 1 : lerp(GROWS.from, GROWS.to, clamp(tilt / LEVEL_URAD, 0, 1));
         arrow.position.y = sinks ? 1.9 : 0;
-        arrow.visible = !rests;
+        arrow.visible = !rests && (look === 'whole' || view === 'upper' || arrow !== nearest);
       });
     },
   };

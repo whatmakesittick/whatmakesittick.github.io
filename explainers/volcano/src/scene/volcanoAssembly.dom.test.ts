@@ -99,6 +99,8 @@ describe('the scene of the volcano', () => {
     expect(isShown(label())).toBe(false);
     show({ look: 'whole' }, 72);
     expect([isShown(label()), pointsUp()]).toEqual([true, false]);
+    show({}, 72);
+    expect(isShown(label())).toBe(false);
   });
 
   it('stands still for a reader who asked for less motion', () => {
