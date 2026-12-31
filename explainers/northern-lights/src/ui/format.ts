@@ -23,16 +23,17 @@ function rounded(value: number, step = 1): number {
   return Math.round(value / step) * step;
 }
 
-function minutesAndSeconds(seconds: number): string {
-  const rest = String(seconds % MINUTE_S).padStart(TWO_DIGITS, '0');
-  return `${formatNumber(Math.floor(seconds / MINUTE_S))}:${rest}`;
+function minutesAndSeconds(seconds: number): Record<'minutes' | 'seconds', string> {
+  return {
+    minutes: formatNumber(Math.floor(seconds / MINUTE_S)),
+    seconds: String(seconds % MINUTE_S).padStart(TWO_DIGITS, '0'),
+  };
 }
 
 export function sinceText(state: MomentSource): string {
   if (!isSouth(state)) return t('units.noSnap');
   const seconds = Math.round(secondsAt(state.phase));
-  const time = minutesAndSeconds(Math.abs(seconds));
-  return t(seconds < 0 ? 'units.before' : 'units.after', { time });
+  return t(seconds < 0 ? 'units.before' : 'units.after', minutesAndSeconds(Math.abs(seconds)));
 }
 
 export function nanoteslaText(nanotesla: number): string {
@@ -48,8 +49,8 @@ export function shieldText(kilometres: number): string {
   return kilometresText(kilometres, SHIELD_STEP_KM);
 }
 
-export function degreesText(degrees: number): string {
-  return t('units.degrees', { value: formatNumber(rounded(degrees)) });
+export function degreesText(degrees: number, key = 'units.degrees'): string {
+  return t(key, { value: formatNumber(rounded(degrees)) });
 }
 
 export function windSpeedText(kms: number): string {
@@ -85,7 +86,7 @@ export function kpText(kp: number): string {
 }
 
 export function magneticText(degrees: number): string {
-  return t('units.magneticLatitude', { value: formatNumber(rounded(degrees)) });
+  return degreesText(degrees, 'units.magneticLatitude');
 }
 
 export function ringDistanceText({ distanceKm }: Outlook): string {
@@ -95,5 +96,6 @@ export function ringDistanceText({ distanceKm }: Outlook): string {
 
 export function ringAngleText({ verdict, angleDeg }: Outlook): string {
   if (verdict === 'overhead') return t('units.overhead');
-  return verdict === 'none' ? t('units.belowHorizon') : degreesText(angleDeg);
+  if (verdict === 'none') return t('units.belowHorizon');
+  return verdict === 'red' ? degreesText(angleDeg, 'units.redUpTo') : degreesText(angleDeg);
 }

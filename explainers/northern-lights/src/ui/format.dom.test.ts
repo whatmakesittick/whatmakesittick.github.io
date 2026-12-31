@@ -23,13 +23,11 @@ describe('the texts of the numbers', () => {
   beforeAll(() => initTestLocale());
 
   it('count to the snap and from it, or say that there is none', () => {
-    expect(sinceText({ imf: 'south', phase: 22 })).toBe(t('units.after', { time: '0:00' }));
-    expect(sinceText({ imf: 'south', phase: 0 })).toMatch(
-      new RegExp(t('units.before', { time: '\\d+:\\d\\d' })),
-    );
-    expect(sinceText({ imf: 'south', phase: CYCLE })).toMatch(
-      new RegExp(t('units.after', { time: '\\d+:\\d\\d' })),
-    );
+    const since = (phase: number) => sinceText({ imf: 'south', phase });
+    expect(since(22)).toBe(t('units.after', { minutes: '0', seconds: '00' }));
+    expect(since(0)).toBe(t('units.before', { minutes: '10', seconds: '03' }));
+    expect(since(38)).toBe(t('units.after', { minutes: '1', seconds: '36' }));
+    expect(since(CYCLE)).toBe(t('units.after', { minutes: '49', seconds: '57' }));
     expect(sinceText({ imf: 'north', phase: 50 })).toBe(t('units.noSnap'));
   });
 
@@ -53,6 +51,9 @@ describe('the texts of the numbers', () => {
       expect(ringAngleText(outlook) === t('units.overhead')).toBe(verdict === 'overhead');
       expect(ringAngleText(outlook) === t('units.belowHorizon')).toBe(verdict === 'none');
     });
+    const lowest = { ...outlooks[0], angleDeg: 7.6 };
+    expect(ringAngleText({ ...lowest, verdict: 'low' })).toBe(t('units.degrees', { value: '8' }));
+    expect(ringAngleText({ ...lowest, verdict: 'red' })).toBe(t('units.redUpTo', { value: '8' }));
     const at = (distanceKm: number) => ringDistanceText({ ...outlooks[0], distanceKm });
     expect([447, 2_449].map(at)).toEqual(['450', '2,400'].map(km));
   });
