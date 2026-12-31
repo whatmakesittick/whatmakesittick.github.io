@@ -159,6 +159,9 @@ describe('search', () => {
     type('двигун');
     expect(visibleTitles()).toEqual(['Як працює двигун']);
     expect(count()).toBe('Знайдено: 1');
+    type('нічого такого');
+    expect(visibleTitles()).toEqual([]);
+    expect(count()).toBe('');
     type('');
     expect(visibleTitles()).toEqual(['Як літає планер', 'Як працює двигун']);
     expect(count()).toBe('');
@@ -173,6 +176,10 @@ describe('search', () => {
     expect(counts()).toEqual(['2', '1', '1', '1']);
     type('двигун');
     expect(counts()).toEqual(['1', '0', '1', '1']);
+    const disabled = [...document.querySelectorAll<HTMLButtonElement>('.tag-filter button')].map(
+      (button) => button.disabled,
+    );
+    expect(disabled).toEqual([false, true, false, false]);
   });
 
   it('focuses the box on a slash and clears it on Escape', async () => {
@@ -181,6 +188,11 @@ describe('search', () => {
     expect(document.activeElement).toBe(searchBox());
     type('двигун');
     searchBox().dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    searchBox().blur();
+    document.body.dispatchEvent(
+      new KeyboardEvent('keydown', { key: '.', code: 'Slash', bubbles: true }),
+    );
+    expect(document.activeElement).toBe(searchBox());
     expect(searchBox().value).toBe('');
     expect(visibleTitles()).toHaveLength(2);
   });

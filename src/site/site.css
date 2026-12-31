@@ -171,7 +171,7 @@
   }
 
   .catalogue-search input {
-    min-height: 34px;
+    min-height: 32px;
   }
 }
 
@@ -215,7 +215,7 @@
 
 .tag-filter .tag-chip::after {
   content: attr(data-count);
-  color: var(--muted);
+  color: color-mix(in srgb, currentColor 85%, transparent);
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
 }
@@ -229,14 +229,18 @@
   background: color-mix(in srgb, var(--accent) 24%, transparent);
 }
 
-.tag-filter .tag-chip[data-count='0']:not([aria-pressed='true']) {
+.tag-filter .tag-chip:disabled {
   opacity: 0.45;
+  pointer-events: none;
 }
 
-.tag-filter .tag-chip[aria-pressed='true'],
-.tag-filter .tag-chip[aria-pressed='true']::after {
+.tag-filter .tag-chip[aria-pressed='true'] {
   background: var(--accent);
   color: var(--page);
+}
+
+.tag-filter .tag-chip[aria-pressed='true']::after {
+  color: inherit;
 }
 
 .catalogue-count {
@@ -304,7 +308,6 @@
 }
 
 .card-cover {
-  position: relative;
   display: block;
   aspect-ratio: 4 / 3;
   overflow: hidden;

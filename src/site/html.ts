@@ -5,7 +5,7 @@ export interface Markup {
 type AttributeValue = string | number | boolean | undefined;
 type Child = Markup | string;
 
-const VOID_ELEMENTS: ReadonlySet<string> = new Set(['img', 'input']);
+const VOID_ELEMENTS: ReadonlySet<string> = new Set(['img']);
 const HTML_ESCAPES: Readonly<Record<string, string>> = {
   '&': '&amp;',
   '<': '&lt;',

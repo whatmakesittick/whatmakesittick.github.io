@@ -21,7 +21,6 @@ export const COVER_SIZE = { width: 932, height: 699 } as const;
 export const ALL_TAGS_VALUE = '';
 
 const TOOLBAR_CLASS = 'catalogue-toolbar';
-const SEARCH_CLASS = 'catalogue-search';
 const COUNT_CLASS = 'catalogue-count';
 const EMPTY_CLASS = 'catalogue-empty';
 const CHIP_CLASS = 'tag-chip';
@@ -32,15 +31,12 @@ const GRID_CLASS = 'cards';
 
 export const CHIP_SELECTOR = `.${CHIP_CLASS}`;
 export const FILTER_SELECTOR = `.${FILTER_CLASS}`;
-export const SEARCH_SELECTOR = `.${SEARCH_CLASS}`;
 export const COUNT_SELECTOR = `.${COUNT_CLASS}`;
 export const EMPTY_SELECTOR = `.${EMPTY_CLASS}`;
 export const CARD_ITEM_SELECTOR = `.${CARD_ITEM_CLASS}`;
 export const CARD_TITLE_SELECTOR = '.card-title';
 export const PLACEHOLDER_SELECTOR = '.card-placeholder';
 export const GRID_SELECTOR = `.${GRID_CLASS}`;
-
-export const FOCUS_SEARCH_KEY = '/';
 
 const EAGER_COVERS = 4;
 const ALL_TAGS_KEY = 'catalogue.allTags';

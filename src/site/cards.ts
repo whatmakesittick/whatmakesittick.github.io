@@ -1,6 +1,5 @@
 import { DEFAULT_LANGUAGE, currentLanguage, onLanguageChanged, t } from '@core/i18n';
 import type { LanguageCode } from '@core/i18n';
-import { TAG_GROUP_IDS } from '@core/manifest';
 import { queryAll, requireElement, setText } from '@core/ui/dom';
 import type { CardMetaLoader, CardMetas, CatalogueCard } from './catalogue';
 import {
@@ -10,10 +9,8 @@ import {
   COUNT_SELECTOR,
   EMPTY_SELECTOR,
   FILTER_SELECTOR,
-  FOCUS_SEARCH_KEY,
   GRID_SELECTOR,
   PLACEHOLDER_SELECTOR,
-  SEARCH_SELECTOR,
   renderCatalogueGrid,
 } from './catalogueMarkup';
 import { SEARCH_QUERY_KEY, readSearchQuery, searchItems } from './search';
@@ -23,9 +20,12 @@ import { TAG_QUERY_KEY, filterByGroup, readTagQuery, toggleTag, usedGroups } fro
 import type { TagSelection } from './tagFilter';
 
 const CATALOGUE_SELECTOR = '[data-catalogue]';
+const SEARCH_SELECTOR = '.catalogue-search';
 const STORE_DELAY = 300;
 const FOUND_KEY = 'catalogue.found';
 const SEARCHING_ATTRIBUTE = 'data-searching';
+const FOCUS_SEARCH_KEY = '/';
+const FOCUS_SEARCH_CODE = 'Slash';
 const CLEAR_SEARCH_KEY = 'Escape';
 const TYPING_SELECTOR = 'input, textarea, select, [contenteditable]';
 
@@ -53,50 +53,48 @@ async function loadMetas(load: CardMetaLoader, code: LanguageCode): Promise<Card
   return { [DEFAULT_LANGUAGE]: fallback, [code]: localized };
 }
 
-function cardText(item: HTMLElement): SearchText {
-  const title = item.querySelector(CARD_TITLE_SELECTOR)?.textContent ?? '';
-  const { topic = '', eyebrow = '' } = item.dataset;
-  return { name: `${title} ${topic} ${eyebrow}`, details: item.textContent ?? '' };
+function cardText(item: HTMLElement | undefined): SearchText {
+  const title = item?.querySelector(CARD_TITLE_SELECTOR)?.textContent ?? '';
+  const { topic = '', eyebrow = '' } = item?.dataset ?? {};
+  return { name: `${title} ${topic} ${eyebrow}`, details: item?.textContent ?? '' };
 }
 
 function searchInput(root: ParentNode): HTMLInputElement {
   return requireElement<HTMLInputElement>(root, `${SEARCH_SELECTOR} input`);
 }
 
-function showCounts(
-  container: HTMLElement,
-  cards: readonly CatalogueCard[],
-  matched: readonly HTMLElement[],
-): void {
-  const slugs = new Set(matched.map((item) => item.dataset.slug));
-  const left = cards.filter(({ manifest }) => slugs.has(manifest.slug));
-  queryAll(container, `${FILTER_SELECTOR} ${CHIP_SELECTOR}`).forEach((chip) => {
-    chip.dataset.count = String(filterByGroup(left, chipChoice(chip, TAG_GROUP_IDS)).length);
-  });
+function showCounts(container: HTMLElement, matched: readonly CatalogueCard[]): void {
+  const chips = queryAll<HTMLButtonElement>(container, `${FILTER_SELECTOR} ${CHIP_SELECTOR}`);
+  for (const chip of chips) {
+    const count = filterByGroup(matched, chipChoice(chip)).length;
+    chip.dataset.count = String(count);
+    chip.disabled = count === 0 && chip.getAttribute('aria-pressed') !== 'true';
+  }
 }
 
 function showCards(container: HTMLElement, cards: readonly CatalogueCard[], view: View): void {
-  const order = new Map(cards.map(({ manifest }, index) => [manifest.slug, index]));
-  const position = (item: HTMLElement) => order.get(item.dataset.slug ?? '') ?? order.size;
-  const tagged = new Set(filterByGroup(cards, view.tag).map(({ manifest }) => manifest.slug));
-  const items = queryAll(container, CARD_ITEM_SELECTOR).toSorted(
-    (a, b) => position(a) - position(b),
+  const items = new Map(
+    queryAll(container, CARD_ITEM_SELECTOR).map((item) => [item.dataset.slug, item]),
   );
-  const matched = searchItems(items, view.query, cardText);
-  const found = matched.filter((item) => tagged.has(item.dataset.slug ?? ''));
-  const shown = new Set(found);
-  const rest = items.filter((item) => !shown.has(item));
+  const listed = cards.filter(({ manifest }) => items.has(manifest.slug));
+  const matched = searchItems(listed, view.query, ({ manifest }) =>
+    cardText(items.get(manifest.slug)),
+  );
+  const found = new Set(filterByGroup(matched, view.tag));
   const placeholder = requireElement(container, PLACEHOLDER_SELECTOR);
-  const everything = rest.length === 0;
+  const everything = found.size === listed.length;
 
-  items.forEach((item) => (item.hidden = !shown.has(item)));
+  for (const card of [...found, ...listed.filter((other) => !found.has(other))]) {
+    const item = items.get(card.manifest.slug);
+    if (!item) continue;
+    item.hidden = !found.has(card);
+    placeholder.before(item);
+  }
   placeholder.hidden = !everything;
-  if (view.query) placeholder.before(...found, ...rest);
-  else placeholder.before(...items);
-  requireElement(container, EMPTY_SELECTOR).hidden = found.length > 0;
-  const count = everything ? '' : t(FOUND_KEY, { number: found.length });
+  requireElement(container, EMPTY_SELECTOR).hidden = found.size > 0;
+  const count = everything || found.size === 0 ? '' : t(FOUND_KEY, { number: found.size });
   setText(requireElement(container, COUNT_SELECTOR), count);
-  showCounts(container, cards, matched);
+  showCounts(container, matched);
 }
 
 function revealPressedChip(container: HTMLElement): void {
@@ -116,9 +114,8 @@ function storeView({ tag, query }: View): void {
   if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
 }
 
-function revealStart(container: HTMLElement): void {
-  const filter = container.querySelector(FILTER_SELECTOR) ?? container;
-  if (filter.getBoundingClientRect().top >= 0) return;
+function revealToolbar(container: HTMLElement): void {
+  if (container.getBoundingClientRect().top >= 0) return;
   container.scrollIntoView({ block: 'start' });
   revealPressedChip(container);
 }
@@ -140,9 +137,8 @@ export async function mountCards(
   load: CardMetaLoader,
 ): Promise<void> {
   const container = requireElement(root, CATALOGUE_SELECTOR);
-  const groups = usedGroups(cards);
   const { search } = window.location;
-  let view: View = { tag: readTagQuery(search, groups), query: readSearchQuery(search) };
+  let view: View = { tag: readTagQuery(search, usedGroups(cards)), query: readSearchQuery(search) };
 
   const show = () => {
     showSelection(container, view.tag);
@@ -156,15 +152,13 @@ export async function mountCards(
     const metas = await loadMetas(load, code);
     if (request !== latestRequest) return;
     render(container, cards, metas, code);
-    fillSearch();
     show();
     revealPressedChip(container);
   };
   let pendingStore = 0;
-  const change = (next: View, reveal = true) => {
+  const change = (next: View) => {
     view = next;
     show();
-    if (reveal) revealStart(container);
     window.clearTimeout(pendingStore);
   };
 
@@ -180,13 +174,13 @@ export async function mountCards(
     if (!chip && !reset) return;
     change(
       chip
-        ? { ...view, tag: toggleTag(view.tag, chipChoice(chip, groups)) }
+        ? { ...view, tag: toggleTag(view.tag, chipChoice(chip)) }
         : { tag: undefined, query: '' },
-      !chip?.closest(FILTER_SELECTOR),
     );
     fillSearch();
     storeView(view);
     if (reset) searchInput(root).focus();
+    else if (!chip?.closest(FILTER_SELECTOR)) revealToolbar(container);
   });
   const form = requireElement(root, SEARCH_SELECTOR);
   form.addEventListener('input', () => {
@@ -195,7 +189,8 @@ export async function mountCards(
   });
   root.addEventListener('keydown', (event) => {
     const input = searchInput(root);
-    if (event.key === FOCUS_SEARCH_KEY && !isTyping(event)) {
+    const asksForSearch = event.key === FOCUS_SEARCH_KEY || event.code === FOCUS_SEARCH_CODE;
+    if (asksForSearch && !isTyping(event)) {
       event.preventDefault();
       input.focus();
     }

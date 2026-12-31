@@ -1,10 +1,10 @@
-import type { TagGroup } from '@core/manifest';
+import { TAG_GROUP_IDS } from '@core/manifest';
 import { queryAll, setPressed } from '@core/ui/dom';
 import { ALL_TAGS_VALUE, CHIP_SELECTOR } from './catalogueMarkup';
 import type { TagSelection } from './tagFilter';
 
-export function chipChoice(chip: HTMLElement, groups: readonly TagGroup[]): TagSelection {
-  return groups.find((group) => group === chip.dataset.tag);
+export function chipChoice(chip: HTMLElement): TagSelection {
+  return TAG_GROUP_IDS.find((group) => group === chip.dataset.tag);
 }
 
 export function showSelection(root: ParentNode, selection: TagSelection): void {
