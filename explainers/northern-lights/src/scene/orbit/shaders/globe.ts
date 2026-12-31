@@ -26,7 +26,10 @@ vec2 mapAt(vec3 g) { return vec2(atan(-g.z, g.x) * ${f(1 / (2 * Math.PI))} + .5,
 vec2 wrapped(vec2 step_) { return vec2(step_.x - floor(step_.x + .5), step_.y); }
 vec2 frayed(vec2 at) {
   vec2 p = at * vec2(2., 1.) * 900.;
-  vec2 q = sin(p.yx * 1.3 + 1.7 * sin(p * .7)) + .6 * sin(p.yx * 3.1 + 2.3 * sin(p * 1.9 + 1.)) + .4 * sin(p.yx * 7.3 + 2. * sin(p * 5.1));
+  vec2 q = sin(p.yx * 1.3 + 1.7 * sin(p * .7));
+#ifndef PLAIN
+  q += .6 * sin(p.yx * 3.1 + 2.3 * sin(p * 1.9 + 1.)) + .4 * sin(p.yx * 7.3 + 2. * sin(p * 5.1));
+#endif
   return q * vec2(.5, 1.) * .00016;
 }
 Spot spotOf(vec3 g) {

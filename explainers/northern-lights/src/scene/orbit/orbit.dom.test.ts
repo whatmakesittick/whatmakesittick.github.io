@@ -20,7 +20,7 @@ const FRAME_S = 0.05;
 const MOST_TRIANGLES = 60_000;
 const MOST_DRAWS = 25;
 const HOP_PERCENT = 3;
-const ROOM_PERCENT = 12;
+const ROOM_PERCENT = 15;
 
 const image = (width: number, height: number) => ({ width, height }) as ImageBitmap;
 const IMAGES: NightEarthImages = {

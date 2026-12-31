@@ -2,7 +2,16 @@ import { Object3D } from 'three';
 import type { Group, Vector3 } from 'three';
 import { CITY_PINS, WORLD_PARTS } from '../../ids';
 import type { AssemblyState, PartId } from '../../ids';
-import { HEIGHT_MARKS_KM, POLE, placeAt, ringAt, ringPlace, stopKm } from '../../model';
+import {
+  HEIGHT_MARKS_KM,
+  POLE,
+  dipoleOf,
+  hourAngleOf,
+  placeAt,
+  ringAt,
+  ringPlace,
+  stopKm,
+} from '../../model';
 import type { MagneticPlace } from '../../model';
 import { auroraPlace, radiiAt, siteOn } from '../stage';
 import { AIRGLOW_KM, LIFT_KM, PIN_HEAD_RADII } from './constants';
@@ -12,10 +21,10 @@ import { PIN_SITES } from './parts/pins';
 const RED_KM = 235;
 const PINK_BELOW_KM = 105;
 const FITTED_KEV = 5;
-const OVAL_NEAR_HOUR = -0.05;
-const OVAL_HOURS = [-0.95, 0.95, -0.6, 0.6] as const;
+const OVAL_OVER_THE_BAY = dipoleOf({ latitude: 63, longitude: -103 });
+const OVAL_HOURS = [-1, 1, -1.6, 1.6] as const;
 const TRUSTED_KP = 5;
-const UNNAMED = 2.5;
+const UNNAMED = 14;
 const NEAR_AIRGLOW = { latitude: 76, longitude: -110 } as const;
 const FAR_AIRGLOW_LATITUDE = 47;
 
@@ -55,7 +64,12 @@ export function buildAnchors(root: Group) {
       const isFar = view === 'ring';
       const head = 1 + PIN_HEAD_RADII[view === 'ring' ? 'ring' : 'bay'];
       PIN_SITES.forEach(([part, site]) => put(part, siteOn(site, head)));
-      put('oval', onTheRing(ringPlace(ring, 0.5, isFar ? freeHour(state) : OVAL_NEAR_HOUR)));
+      put(
+        'oval',
+        onTheRing(
+          ringPlace(ring, 0.5, isFar ? freeHour(state) : hourAngleOf(ring, OVAL_OVER_THE_BAY)),
+        ),
+      );
       const glowing = isFar
         ? { latitude: FAR_AIRGLOW_LATITUDE, longitude: ring.midnightDeg + 180 }
         : NEAR_AIRGLOW;
