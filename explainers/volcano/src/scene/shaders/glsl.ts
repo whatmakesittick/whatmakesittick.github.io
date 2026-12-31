@@ -4,6 +4,7 @@ import { ROOM } from '../../theme';
 import { GRAVITY, METRE, OUTER } from '../constants';
 
 const DIGITS = 6;
+const BACKDROP = { around: [5, -6], radius: 75, light: 0.6, sunward: 0.85, sinks: 3.2 } as const;
 
 export function f(value: number): string {
   const text = String(Number(value.toPrecision(DIGITS)));
@@ -88,10 +89,14 @@ vec3 roomAt(vec3 d) {
   float wall = exp(-pow(d.y * 1.9 + .22, 2.) * 3.);
   return mix(${shown(ROOM.dark)}, ${shown(ROOM.glow)}, wall);
 }
+float overHorizon(vec3 d) {
+  float near = 1. / (distance(cameraPosition.xz, ${vec(...BACKDROP.around)}) + ${f(BACKDROP.radius)});
+  return d.y + max(cameraPosition.y, 0.) * mix(${f(1 / OUTER)}, near, uRoom);
+}
 vec3 openSky(vec3 d) {
-  float up = max(d.y + max(cameraPosition.y, 0.) * ${f(1 / OUTER)}, 0.);
+  float up = max(overHorizon(d), 0.);
   vec2 way = d.xz / max(length(d.xz), 1e-4);
-  float side = .5 + .5 * dot(way, uSun.xz / max(length(uSun.xz), 1e-4));
+  float side = mix(.5 + .5 * dot(way, uSun.xz / max(length(uSun.xz), 1e-4)), ${f(BACKDROP.sunward)}, uRoom);
   vec3 tone = mix(uLow, uTop, 1. - exp(-up * 3.4));
   float near = side * side;
   float wisps = texture(uNoise, vec3(way * 1.1, up * 3.1)).g - .5;
@@ -100,7 +105,8 @@ vec3 openSky(vec3 d) {
 }
 vec3 skyAt(vec3 d) {
   vec3 sky = openSky(d);
-  return mix(sky, mix(roomAt(d), sky, .1), uRoom);
+  float share = ${f(BACKDROP.light)} * exp(min(overHorizon(d), 0.) * ${f(BACKDROP.sinks)});
+  return mix(sky, mix(roomAt(d), sky, share), uRoom);
 }
 vec3 hazed(vec3 tone, vec3 d, float farM) { return mix(skyAt(d), tone, exp(-farM / uHazeM)); }
 `;
