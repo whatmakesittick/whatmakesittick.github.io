@@ -1,0 +1,156 @@
+:root,
+[data-theme='dark'] {
+  --aurora-green: #5cf0a0;
+  --aurora-red: #ff9a8f;
+  --aurora-violet: #c3a9f5;
+  --aurora-snap: #ffb454;
+  --aurora-pin: #7fd4e8;
+  --aurora-trace: #8ff0b8;
+}
+
+[data-theme='light'] {
+  --aurora-green: #00704a;
+  --aurora-red: #a8322a;
+  --aurora-violet: #6547a8;
+  --aurora-snap: #8a5200;
+  --aurora-pin: #0b6a80;
+  --aurora-trace: #0a6b48;
+}
+
+.scene-label--open .scene-label__dot {
+  left: -8px;
+  top: -8px;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--surface);
+  background: none;
+  box-shadow: 0 0 0 1.5px var(--scene-label-accent);
+}
+
+.scene-label--open .scene-label__leader {
+  background: linear-gradient(90deg, transparent 9px, var(--scene-label-accent) 9px);
+}
+
+@media (max-width: 899px) {
+  .scene-label__text {
+    width: max-content;
+    max-width: 10.9em;
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
+.chapter .readouts :is(dt, dd) {
+  hyphenate-limit-chars: 14;
+  text-wrap: balance;
+}
+
+.chapter :is(.chip-row, .readouts) + p {
+  margin-top: 18px;
+}
+
+.chapter .aside {
+  margin: 0 0 16px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.chip[data-action='moment'] {
+  --tone: var(--aurora-snap);
+}
+
+.chip:is([data-action='storm'], [data-action='city']) {
+  --tone: var(--aurora-pin);
+}
+
+.chip[data-action='filter'][data-value='green'] {
+  --tone: var(--aurora-green);
+}
+
+.chip[data-action='filter'][data-value='red'] {
+  --tone: var(--aurora-red);
+}
+
+.chip[data-action='filter'][data-value='violet'] {
+  --tone: var(--aurora-violet);
+}
+
+.magnet-trace svg {
+  display: block;
+  width: 100%;
+  min-width: 160px;
+  height: 72px;
+}
+
+.magnet-trace path {
+  fill: none;
+  stroke: var(--aurora-trace);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.magnet-trace .magnet-trace__night {
+  opacity: 0.4;
+}
+
+.magnet-trace .magnet-trace__past {
+  stroke-width: 2.25;
+}
+
+.magnet-trace .magnet-trace__now {
+  stroke-width: 9;
+}
+
+.magnet-trace .magnet-trace__snap {
+  stroke: var(--aurora-snap);
+}
+
+.magnet-trace .magnet-trace__breakup {
+  stroke: var(--aurora-green);
+}
+
+.magnet-trace :is(.magnet-trace__snap, .magnet-trace__breakup) {
+  stroke-width: 1;
+  stroke-linecap: butt;
+}
+
+@container (max-width: 620px) {
+  .gauge {
+    --gauge-min-width: 72px;
+  }
+
+  .magnet-trace svg {
+    width: 72px;
+    min-width: 0;
+  }
+
+  .magnet-trace g {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .page .gauge {
+    --gauge-min-width: 0;
+
+    display: block;
+    padding: 3px;
+  }
+
+  .gauge .readouts {
+    display: none;
+  }
+
+  .gauge > .magnet-trace {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+.speed-field .field-value-note {
+  display: none;
+}
