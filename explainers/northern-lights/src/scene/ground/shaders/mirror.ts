@@ -14,6 +14,7 @@ varying vec2 vAt;
 uniform sampler2D uPicture, uGlow;
 uniform mat4 uLens;
 uniform vec3 uRight, uAhead;
+uniform float uHush;
 void main() {
   vec2 ahead = normalize(uAhead.xz);
   vec2 way = normalize(ahead + uRight.xz * (vAt.x * 2. - 1.) * ${f(MIRROR.wide)});
@@ -31,7 +32,7 @@ void main() {
     sum += (texture2D(uPicture, at).rgb * .75 + texture2D(uGlow, at).rgb * .25) * inside * weight;
     all += weight;
   }
-  gl_FragColor = vec4(sum / all, 1.);
+  gl_FragColor = vec4(sum * uHush / all, 1.);
 }
 `;
 

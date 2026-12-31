@@ -9,6 +9,15 @@ export const SHARP = { full: 8, software: 1 } as const;
 export const UPRIGHT = { most: 0.88, from: 0.62, none: 0.93 } as const;
 export const DOTS = { high: 560, most: 2.4 } as const;
 
+export const FIELD_LINES = {
+  count: 45,
+  apartKm: 28,
+  lowKm: 76,
+  highKm: 900,
+  tone: '#fff0cf',
+  hush: 0.35,
+} as const;
+
 export const LAYERS = {
   solids: 1,
   trees: 2,

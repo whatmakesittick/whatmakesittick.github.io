@@ -10,7 +10,7 @@ import { createAurora } from '../aurora';
 import type { Aurora } from '../aurora';
 import { auroraPlace, earthToGround, skyToGround } from '../stage';
 import type { GroundWorld, MapRenderer, WorldResources } from '../worlds';
-import { CLOCK_WRAP_S, DOTS, EYE, SHARP, SHRINK, UPRIGHT } from './constants';
+import { CLOCK_WRAP_S, DOTS, EYE, FIELD_LINES, SHARP, SHRINK, UPRIGHT } from './constants';
 import { eased, sameShown, wantedOf } from './easing';
 import { noiseTile } from './geometry/noise';
 import { reliefOf } from './geometry/relief';
@@ -26,6 +26,7 @@ import type { Mirror } from './parts/mirror';
 import { buildSmoke } from './parts/smoke';
 import { buildStars } from './parts/stars';
 import { buildDome, buildLand, buildThings, buildTrees } from './parts/surfaces';
+import { onCurtain } from './skyLight';
 
 function* prepareContext(
   { materials, software, small }: WorldResources,
@@ -94,7 +95,7 @@ export function* composeGround(
   const lines = buildLines(context);
   const smoke = buildSmoke(context, new Vector3(...PIPE_TOP).applyMatrix4(cabin));
   const root = namedGroup('ground');
-  root.add(land, things, trees, dome, stars.root, lines.object, smoke);
+  root.add(land, things, trees, dome, stars.root, lines.mesh, smoke);
   const mirror = buildMirror(context);
   const marks = buildMarks(root);
   yield;
@@ -103,8 +104,13 @@ export function* composeGround(
   let shown = wantedOf(first);
   let seconds = 0;
   const [toEarth, onGround] = [new Matrix4(), new Matrix4()];
-  const far: FarPlace = (eastKm, northKm, heightKm) =>
-    auroraPlace(eastKm, northKm, heightKm).applyMatrix4(onGround).multiplyScalar(SHRINK);
+  const seen = (place: Vector3) => place.applyMatrix4(onGround).multiplyScalar(SHRINK);
+  const far: FarPlace = (alongKm, heightKm, into) =>
+    seen(onCurtain(aurora, alongKm, heightKm, into));
+  const places = {
+    onCurtain: far,
+    inTheSky: (...at: Parameters<typeof auroraPlace>) => seen(auroraPlace(...at)),
+  };
 
   const arrange = (): void => {
     onGround.copy(earthToGround(siteAt(shown.standKm)));
@@ -113,9 +119,11 @@ export function* composeGround(
     exposeLand(uniforms, state, shown.eye);
     const skyTurn = skyToGround(state.place.siderealDeg);
     stars.root.quaternion.setFromRotationMatrix(skyTurn);
-    lines.lay(state.arcs[0].northKm, far);
-    lines.show(shown.lines);
-    marks.place(state.arcs, far, skyTurn);
+    lines.mesh.visible = shown.lines > 0;
+    if (lines.mesh.visible) lines.lay(far);
+    uniforms.uLines.value = shown.lines;
+    uniforms.uHush.value = 1 - FIELD_LINES.hush * shown.lines;
+    marks.place(state.arcs, places, skyTurn);
   };
   const setState = (next: AssemblyState): void => {
     state = next;

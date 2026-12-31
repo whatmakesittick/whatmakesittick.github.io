@@ -1,55 +1,52 @@
-import { BufferAttribute, BufferGeometry, LineBasicMaterial, LineSegments } from 'three';
-import type { Vector3 } from 'three';
-import { registered } from '@core/scene/meshes';
-import { SKY } from '../../../theme';
-import { LAYERS } from '../constants';
+import { BufferAttribute, InstancedBufferAttribute, InstancedBufferGeometry, Vector3 } from 'three';
+import type { Mesh } from 'three';
+import { FIELD_LINES, LAYERS } from '../constants';
+import { LINE_FRAGMENT, LINE_VERTEX, lineDefines } from '../shaders/lines';
+import { drawn, shaded } from './context';
 import type { GroundContext } from './context';
 
-const RAYS = { count: 25, apartKm: 22, lowKm: 100, highKm: 420 } as const;
-const STRENGTH = 0.5;
-const ENDS = [RAYS.lowKm, RAYS.highKm] as const;
+const CORNERS = new Float32Array([-1, 0, 0, 1, 0, 0, -1, 1, 0, 1, 1, 0]);
+const FACES = [0, 1, 2, 2, 1, 3];
 
-export type FarPlace = (eastKm: number, northKm: number, heightKm: number) => Vector3;
+export type FarPlace = (alongKm: number, heightKm: number, into: Vector3) => Vector3;
 
 export interface FieldLines {
-  readonly object: LineSegments;
-  lay(northKm: number, far: FarPlace): void;
-  show(share: number): void;
+  readonly mesh: Mesh;
+  lay(place: FarPlace): void;
 }
 
-export function buildLines(context: Pick<GroundContext, 'materials' | 'tracker'>): FieldLines {
-  const geometry = context.tracker.track(new BufferGeometry());
-  const places = new BufferAttribute(new Float32Array(RAYS.count * ENDS.length * 3), 3);
-  geometry.setAttribute('position', places);
-  const material = registered(
-    context,
-    'fieldLine',
-    new LineBasicMaterial({
-      color: SKY.fieldLine,
-      transparent: true,
-      opacity: 0,
-      depthWrite: false,
-    }),
-  );
-  const object = new LineSegments(geometry, material);
-  object.name = 'lines';
-  object.frustumCulled = false;
-  object.renderOrder = LAYERS.lines;
+export function buildLines(context: GroundContext): FieldLines {
+  const { count, apartKm, lowKm, highKm, tone } = FIELD_LINES;
+  const geometry = new InstancedBufferGeometry();
+  geometry.setAttribute('position', new BufferAttribute(CORNERS, 3));
+  geometry.setIndex(FACES);
+  const ends = [
+    { name: 'aFoot', heightKm: lowKm },
+    { name: 'aTop', heightKm: highKm },
+  ].map(({ name, heightKm }) => {
+    const places = new InstancedBufferAttribute(new Float32Array(count * 3), 3);
+    geometry.setAttribute(name, places);
+    return { places, heightKm };
+  });
+  geometry.instanceCount = count;
+  const material = shaded(context, 'fieldLine', {
+    vertexShader: LINE_VERTEX,
+    fragmentShader: LINE_FRAGMENT,
+    defines: lineDefines(tone),
+    transparent: true,
+    depthWrite: false,
+  });
+  const at = new Vector3();
   return {
-    object,
-    lay(northKm, far) {
-      for (let ray = 0; ray < RAYS.count; ray += 1) {
-        const eastKm = (ray - (RAYS.count - 1) / 2) * RAYS.apartKm;
-        ENDS.forEach((heightKm, end) => {
-          const { x, y, z } = far(eastKm, northKm, heightKm);
-          places.setXYZ(ray * ENDS.length + end, x, y, z);
-        });
-      }
-      places.needsUpdate = true;
-    },
-    show(share) {
-      material.opacity = STRENGTH * share;
-      object.visible = share > 0;
+    mesh: drawn(context, 'lines', geometry, material, LAYERS.lines),
+    lay(place) {
+      ends.forEach(({ places, heightKm }) => {
+        for (let line = 0; line < count; line += 1) {
+          const { x, y, z } = place((line - (count - 1) / 2) * apartKm, heightKm, at);
+          places.setXYZ(line, x, y, z);
+        }
+        places.needsUpdate = true;
+      });
     },
   };
 }

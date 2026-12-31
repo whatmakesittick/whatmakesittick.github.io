@@ -33,14 +33,14 @@ export function buildMirror({ tracker, uniforms, software }: GroundContext): Mir
       depthBuffer: false,
     }),
   );
-  const { uPicture, uGlow, uLens, uRight, uAhead } = uniforms;
+  const { uPicture, uGlow, uLens, uRight, uAhead, uHush } = uniforms;
   const geometry = tracker.track(new BufferGeometry());
   geometry.setAttribute('position', new BufferAttribute(COVER, 3));
   const material = tracker.track(
     new ShaderMaterial({
       vertexShader: MIRROR_VERTEX,
       fragmentShader: MIRROR_FRAGMENT,
-      uniforms: { uPicture, uGlow, uLens, uRight, uAhead },
+      uniforms: { uPicture, uGlow, uLens, uRight, uAhead, uHush },
       defines: { TAPS: taps },
       depthTest: false,
       depthWrite: false,

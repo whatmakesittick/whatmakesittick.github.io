@@ -128,13 +128,13 @@ describe('the ground world', () => {
 
   it('keeps the labels of the curtain in the picture on both devices', () => {
     open();
-    [20, 47, 52, 58, 66, 80].forEach((unit) => {
+    [20, 47, 50, 50.5, 51, 52, 58, 66, 80].forEach((unit) => {
       const state = stateAt(unit);
       world.setState(state);
       world.root.updateMatrixWorld(true);
       [DESKTOP, PHONE_PAGE].forEach((size) => {
         const camera = cameraFor(state, size);
-        (['arc', 'rays'] as const).forEach((part) => {
+        (['arc', 'rays', 'fieldLine'] as const).forEach((part) => {
           const at = world.labelAnchors().get(part)?.getWorldPosition(new Vector3());
           const [across, down] = onStage(at ?? new Vector3(), camera, size);
           [across, down].forEach((place) => {

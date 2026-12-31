@@ -20,7 +20,7 @@ varying vec2 vAt;
 flat varying vec3 vGlow;
 uniform sampler2D uPicture, uGlow, uNoise;
 uniform vec2 uPictureSize;
-uniform float uTime;
+uniform float uTime, uHush;
 ${LIGHT_GLSL}
 vec3 smoothly(sampler2D from, vec2 at) {
 #ifdef SMOOTH
@@ -67,7 +67,7 @@ void main() {
   vec3 light = smoothly(uPicture, vAt) + texture2D(uGlow, vAt).rgb * .38;
   light *= exp(-.075 / (up + .035));
   float full = max(max(light.r, light.g), light.b);
-  vec3 aurora = eyed(auroraFilm(light), full);
+  vec3 aurora = eyed(auroraFilm(light), full) * uHush;
   float clear = (1. - up) * (1. - up);
   float cloud = cloudAt(way);
   vec3 tone = skyTone(way.y) + vGlow * clear * clear * clear * clear;
