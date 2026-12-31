@@ -1,5 +1,5 @@
-import { html } from '@core/ui/dom';
-import type { Attributes } from '@core/ui/dom';
+import { html } from './dom';
+import type { Attributes } from './dom';
 
 export const PLAYING_CLASS = 'is-playing';
 

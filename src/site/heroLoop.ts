@@ -1,12 +1,12 @@
+import { readerConnection, savesData } from '@core/connection';
 import type { Scheme } from '@core/scheme';
 import { activeScheme } from '@core/theme';
 import { queryAll, requireElement } from '@core/ui/dom';
 import { REDUCED_MOTION_QUERY } from '@core/ui/motion';
-import { readerConnection, savesData } from './connection';
+import { PLAYING_CLASS, createSilentLoop } from '@core/ui/silentLoop';
 import { whenIdle } from './idle';
 import { createScrubber, scrubTime } from './scrub';
 import type { Scrubber } from './scrub';
-import { PLAYING_CLASS, createSilentLoop } from './silentLoop';
 
 const LOOP_SELECTOR = '[data-hero-loop]';
 const MOTION_SOURCE_SELECTOR = 'source[media]';
