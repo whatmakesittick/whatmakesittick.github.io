@@ -80,7 +80,7 @@
       "forces": {
         "name": "力",
         "short": "力",
-        "hint": "重さ、推力、空気抵抗（F）"
+        "hint": "重さ、推力、空気抵抗（W）"
       },
       "centreOfMass": {
         "name": "重心",

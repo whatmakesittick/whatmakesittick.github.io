@@ -97,7 +97,7 @@
       "forces": {
         "name": "Fuerzas",
         "short": "Fuerzas",
-        "hint": "Mostrar el empuje del suelo y los puntos de equilibrio (F)"
+        "hint": "Mostrar el empuje del suelo y los puntos de equilibrio (W)"
       },
       "cables": {
         "name": "Cables",

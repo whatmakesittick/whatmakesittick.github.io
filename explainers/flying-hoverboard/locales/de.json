@@ -80,7 +80,7 @@
       "forces": {
         "name": "Kräfte",
         "short": "Kräfte",
-        "hint": "Gewicht, Schub und Luftwiderstand (F)"
+        "hint": "Gewicht, Schub und Luftwiderstand (W)"
       },
       "centreOfMass": {
         "name": "Schwerpunkt",

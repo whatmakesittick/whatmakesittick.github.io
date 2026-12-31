@@ -33,7 +33,7 @@ export const STARSHIP_CATCH_CHOICES: readonly Choice<StarshipCatchStoreState>[] 
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
-  viewToggle('forces', 'F', FORCES_ICON),
+  viewToggle('forces', 'W', FORCES_ICON),
   viewToggle('path', 'P', PATH_ICON),
   viewToggle('arms', 'A', ARMS_ICON),
   viewToggle('labels', 'L', LABELS_ICON),

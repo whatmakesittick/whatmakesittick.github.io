@@ -88,7 +88,7 @@
       "forces": {
         "name": "Fuerzas",
         "short": "Fuerzas",
-        "hint": "Mostrar el peso y la sustentación con flechas (F)"
+        "hint": "Mostrar el peso y la sustentación con flechas (W)"
       },
       "airflow": {
         "name": "Flujo de aire",

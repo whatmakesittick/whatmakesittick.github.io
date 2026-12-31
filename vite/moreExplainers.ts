@@ -9,6 +9,12 @@ import type { Markup } from '../src/site/html.ts';
 
 type PageContext = Pick<MarkupContext, 'code' | 'base'>;
 
+export interface NearbyExplainers {
+  more: readonly CatalogueCard[];
+  next: CatalogueCard;
+  previous: CatalogueCard;
+}
+
 const MORE_EXPLAINERS_COUNT = 3;
 const DECORATIVE_ALT = '';
 
@@ -22,6 +28,18 @@ export function pickMoreExplainers(
     .filter(({ manifest }) => manifest.slug !== slug)
     .toSorted((a, b) => sharedTags(b) - sharedTags(a))
     .slice(0, MORE_EXPLAINERS_COUNT);
+}
+
+export function nearbyExplainers(
+  cards: readonly CatalogueCard[],
+  manifest: Pick<ExplainerManifest, 'slug' | 'tags'>,
+): NearbyExplainers {
+  const index = cards.findIndex((card) => card.manifest.slug === manifest.slug);
+  return {
+    more: pickMoreExplainers(cards, manifest),
+    next: cards[(index + 1) % cards.length],
+    previous: cards[(index + cards.length - 1) % cards.length],
+  };
 }
 
 function moreExplainer(

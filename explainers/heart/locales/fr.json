@@ -22,7 +22,7 @@
       "flow": {
         "name": "Circulation du sang",
         "short": "Sang",
-        "hint": "Circulation du sang (F)"
+        "hint": "Circulation du sang (W)"
       },
       "conduction": {
         "name": "Système électrique",

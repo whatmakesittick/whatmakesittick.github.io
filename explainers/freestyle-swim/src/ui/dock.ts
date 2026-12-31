@@ -28,7 +28,7 @@ export const PACE_CHOICES: readonly Choice<SwimStoreState>[] = [
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
   viewToggle('labels', 'L', LABELS_ICON),
-  viewToggle('forces', 'F', FORCES_ICON),
+  viewToggle('forces', 'W', FORCES_ICON),
   viewToggle('underwater', 'U', UNDERWATER_ICON),
   viewToggle('handPath', 'H', HAND_PATH_ICON),
 ];

@@ -102,7 +102,7 @@
       "forces": {
         "name": "Kräfte",
         "short": "Kräfte",
-        "hint": "Kräfte anzeigen (F)"
+        "hint": "Kräfte anzeigen (W)"
       },
       "path": {
         "name": "Flugbahn",

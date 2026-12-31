@@ -22,7 +22,7 @@
       "flow": {
         "name": "Fluxo sanguíneo",
         "short": "Fluxo",
-        "hint": "Fluxo sanguíneo (F)"
+        "hint": "Fluxo sanguíneo (W)"
       },
       "conduction": {
         "name": "Sistema elétrico",

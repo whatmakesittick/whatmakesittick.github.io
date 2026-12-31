@@ -68,7 +68,7 @@
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Ground force on the foot (F)"
+        "hint": "Ground force on the foot (W)"
       },
       "formLines": {
         "name": "Form lines",
@@ -158,7 +158,7 @@
     },
     "touchdown": {
       "title": "The landing",
-      "p1": "The picture pauses at <strong>touchdown</strong>, the first moment the foot meets the road. The foot lands ahead of the hips, with the knee bent a little, about 11 to 13 degrees, and the foot nearly flat or heel first. The forces and form lines are on here: the arrow shows what the road does to you, and the line follows the shin. F and G switch them off.",
+      "p1": "The picture pauses at <strong>touchdown</strong>, the first moment the foot meets the road. The foot lands ahead of the hips, with the knee bent a little, about 11 to 13 degrees, and the foot nearly flat or heel first. The forces and form lines are on here: the arrow shows what the road does to you, and the line follows the shin. W and G switch them off.",
       "p2": "For a moment the road pushes you back. This is <strong>braking</strong>, and it is small. One <strong>body weight</strong> is your own weight pressing on the ground. Braking peaks at about 0.2 to 0.4 body weights. The push up is much bigger, as the next chapter shows.",
       "p3": "Runners land on the heel, the middle of the foot or the ball. About 9 in 10 recreational road racers land on the heel, and so do about 55 to 70 percent of elite marathon men at one world championship. The model runner lands on the heel side, like the average runner in the data.",
       "p4": "No landing style has been shown to be better. Runners with different styles used about the same energy, and heel strikers who were made to switch used more for a while. A heel strike gives a sharper first jolt, but in running shoes it builds up about as slowly as a forefoot strike. Whether either matters for injuries is not known.",
@@ -167,7 +167,7 @@
     },
     "spring": {
       "title": "The spring",
-      "p1": "After touchdown the leg does not stay stiff. The knee bends, the body sinks and the leg pushes back, like a spring with you on top. In this data the knee bends about 43 to 45 degrees at most. The forces are on here, and F switches them off. Scrub through the stance and watch the arrow grow and fade.",
+      "p1": "After touchdown the leg does not stay stiff. The knee bends, the body sinks and the leg pushes back, like a spring with you on top. In this data the knee bends about 43 to 45 degrees at most. The forces are on here, and W switches them off. Scrub through the stance and watch the arrow grow and fade.",
       "p2": "The road pushes up on you with about 2.3 to 2.6 body weights at the peak, a little more at faster paces. The peak comes a little before the middle of the stance. Contact lasts about a quarter of a second, 0.23 to 0.30 s by the model's arithmetic. The force row in the gauge follows the data's own curve.",
       "p3": "In a computer simulation of ten distance runners, the thigh muscles gave the biggest share of the braking in the landing, and the calf muscles the biggest share of the push. At 5 m/s the soleus, a calf muscle, pushed up with about 2 body weights alone.",
       "p4": "Tendons help too. The Achilles tendon and the arch of the foot stretch early in the step, store energy and give it back later, like a bouncing ball. That saves your muscles work. No reliable share was found, so this page shows no number.",

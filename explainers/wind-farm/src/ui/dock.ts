@@ -26,8 +26,8 @@ export const WIND_FARM_CHOICES: readonly Choice<WindFarmStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('streamlines', 'F', STREAMLINES_ICON),
-  viewToggle('wakes', 'K', WAKES_ICON),
+  viewToggle('streamlines', 'A', STREAMLINES_ICON),
+  viewToggle('wakes', 'T', WAKES_ICON),
   viewToggle('cables', 'C', CABLES_ICON),
   viewToggle('labels', 'L', LABELS_ICON),
 ];

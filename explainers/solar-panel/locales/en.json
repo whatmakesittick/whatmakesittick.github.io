@@ -27,7 +27,7 @@
       "flow": {
         "name": "Current flow",
         "short": "Flow",
-        "hint": "Current flow (F)"
+        "hint": "Current flow (W)"
       },
       "labels": {
         "name": "Labels",

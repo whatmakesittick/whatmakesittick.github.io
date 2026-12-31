@@ -69,12 +69,12 @@
       "streamlines": {
         "name": "Flujo de aire",
         "short": "Aire",
-        "hint": "Flujo de aire (F)"
+        "hint": "Flujo de aire (A)"
       },
       "wakes": {
         "name": "Estelas",
         "short": "Estelas",
-        "hint": "Estelas (K)"
+        "hint": "Estelas (T)"
       },
       "cables": {
         "name": "Cables",
@@ -254,10 +254,10 @@
     },
     "wakes": {
       "title": "Por qué los aerogeneradores están tan separados",
-      "p1": "Un aerogenerador le quita energía al viento, así que el aire que deja detrás va más lento. Esa cola de aire lento y revuelto se llama <strong>estela</strong>, como la que deja un barco al pasar. La opción Estelas (K) dibuja un penacho detrás de cada rotor que gira. Desactívala para comparar. Las estelas son más fuertes con vientos medios, que es cuando el rotor frena más aire. Con viento más fuerte, las palas dejan pasar más aire y las estelas se desvanecen.",
+      "p1": "Un aerogenerador le quita energía al viento, así que el aire que deja detrás va más lento. Esa cola de aire lento y revuelto se llama <strong>estela</strong>, como la que deja un barco al pasar. La opción Estelas (T) dibuja un penacho detrás de cada rotor que gira. Desactívala para comparar. Las estelas son más fuertes con vientos medios, que es cuando el rotor frena más aire. Con viento más fuerte, las palas dejan pasar más aire y las estelas se desvanecen.",
       "p2": "Aquí las estelas siguen el <strong>modelo de Jensen</strong>, una receta sencilla que los ingenieros usan mucho. Trata cada estela como un cono que se va ensanchando y que poco a poco se vuelve a llenar de aire más rápido. Un solo número marca lo deprisa que se ensancha el cono: aquí 0,075, el valor habitual en tierra. A 8 m/s, un aerogenerador que está 7 D por detrás, en la dirección del viento, sigue recibiendo aire alrededor de un 13 % más lento. Como la potencia depende del cubo de la velocidad, eso le cuesta cerca de un tercio de su potencia.",
       "p3": "A lo largo de un año, las estelas le cuestan a un parque entre un 5 y un 15 % de su energía. En un parque de ejemplo de Vestas con 24 de estos aerogeneradores, la pérdida ronda el 6 %. Si el viento sopla desde una dirección desafortunada, con los aerogeneradores en fila uno detrás de otro, la pérdida puede pasar del 30 %. Por eso las filas suelen separarse de 5 a 9 D en la dirección del viento, y los aerogeneradores, de 3 a 5 D a lo ancho. Prueba con 5, 7 y 9 D: cuanto más separados, menos se pierde por las estelas, pero más terreno hace falta. En este modelo, además, el viento oscila unos grados a cada lado del oeste a lo largo del día, así que las góndolas giran un poco.",
-      "p4": "El viento también es más fuerte cuanto más alto, porque el suelo frena el aire que tiene cerca. La opción Flujo de aire (F) lo muestra: la parte alta del rotor recibe un viento más rápido que la baja. Los penachos y las flechas son solo dibujos. El modelo de estelas también simplifica las cosas. Trata el suelo como si fuera llano, no pone estela detrás de un rotor parado y suma solo a grandes rasgos las estelas que se solapan."
+      "p4": "El viento también es más fuerte cuanto más alto, porque el suelo frena el aire que tiene cerca. La opción Flujo de aire (A) lo muestra: la parte alta del rotor recibe un viento más rápido que la baja. Los penachos y las flechas son solo dibujos. El modelo de estelas también simplifica las cosas. Trata el suelo como si fuera llano, no pone estela detrás de un rotor parado y suma solo a grandes rasgos las estelas que se solapan."
     },
     "grid": {
       "title": "El camino hasta la red",

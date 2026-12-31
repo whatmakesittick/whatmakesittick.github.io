@@ -69,12 +69,12 @@
       "streamlines": {
         "name": "Airflow",
         "short": "Air",
-        "hint": "Airflow (F)"
+        "hint": "Airflow (A)"
       },
       "wakes": {
         "name": "Wakes",
         "short": "Wakes",
-        "hint": "Wakes (K)"
+        "hint": "Wakes (T)"
       },
       "cables": {
         "name": "Cables",
@@ -254,10 +254,10 @@
     },
     "wakes": {
       "title": "Why turbines stand so far apart",
-      "p1": "A turbine takes energy out of the wind, so the air behind it moves slower. This trail of slow, stirred-up air is called a <strong>wake</strong>, like the trail behind a boat. Wakes (K) draws a plume behind every turning rotor. Switch it off to compare. Wakes are strongest in medium winds, when the rotor holds back the most air. In stronger wind, the blades let more air slip past, and the wakes fade.",
+      "p1": "A turbine takes energy out of the wind, so the air behind it moves slower. This trail of slow, stirred-up air is called a <strong>wake</strong>, like the trail behind a boat. Wakes (T) draws a plume behind every turning rotor. Switch it off to compare. Wakes are strongest in medium winds, when the rotor holds back the most air. In stronger wind, the blades let more air slip past, and the wakes fade.",
       "p2": "The wakes here follow the <strong>Jensen model</strong>, a simple recipe engineers use a lot. It treats each wake as a cone that widens and slowly fills back up with faster air. One number sets how fast the cone widens: 0.075 here, the usual value on land. At 8 m/s, a turbine 7 D downwind still meets air about 13 % slower. Since power follows the speed cubed, that costs it about a third of its power.",
       "p3": "Over a year, wakes cost a farm about 5 to 15 % of its energy. In a Vestas example farm of 24 of these turbines, the loss is about 6 %. From one unlucky direction, where turbines line up one behind another, the loss can pass 30 %. That is why rows usually stand 5 to 9 D apart along the wind, and turbines 3 to 5 D apart across it. Try 5, 7 and 9 D: wider gaps lose less to wakes but need more land. In this model, the wind also swings a few degrees either side of west through the day, so the nacelles turn a little.",
-      "p4": "Wind also gets stronger with height, because the ground slows down the air near it. Airflow (F) shows this: the top of the rotor meets faster wind than the bottom. The plumes and arrows are only drawings. The wake model also cuts corners. It treats the ground as flat, leaves no wake behind a stopped rotor and only roughly adds up wakes that overlap."
+      "p4": "Wind also gets stronger with height, because the ground slows down the air near it. Airflow (A) shows this: the top of the rotor meets faster wind than the bottom. The plumes and arrows are only drawings. The wake model also cuts corners. It treats the ground as flat, leaves no wake behind a stopped rotor and only roughly adds up wakes that overlap."
     },
     "grid": {
       "title": "The road to the grid",

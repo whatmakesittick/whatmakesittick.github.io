@@ -26,7 +26,7 @@ export const FPV_CHOICES: readonly Choice<FpvStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('links', 'K', LINKS_ICON),
+  viewToggle('links', 'N', LINKS_ICON),
   viewToggle('track', 'T', TRACK_ICON),
   viewToggle('arrows', 'A', ARROWS_ICON),
   viewToggle('labels', 'L', LABELS_ICON),

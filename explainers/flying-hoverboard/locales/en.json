@@ -80,7 +80,7 @@
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Weight, thrust and drag (F)"
+        "hint": "Weight, thrust and drag (W)"
       },
       "centreOfMass": {
         "name": "Centre of mass",

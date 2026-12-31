@@ -22,7 +22,7 @@
       "flow": {
         "name": "Blutfluss",
         "short": "Fluss",
-        "hint": "Blutfluss (F)"
+        "hint": "Blutfluss (W)"
       },
       "conduction": {
         "name": "Reizleitung",

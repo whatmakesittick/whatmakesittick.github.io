@@ -97,7 +97,7 @@
       "fieldLines": {
         "name": "磁力线",
         "short": "磁力线",
-        "hint": "显示磁力线（F）"
+        "hint": "显示磁力线（I）"
       },
       "particles": {
         "name": "粒子",

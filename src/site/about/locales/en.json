@@ -51,7 +51,7 @@
     "reading": {
       "title": "How to read an explainer",
       "p1": "Scroll, and the model follows the text. Press play to set it going, drag the timeline to step through one cycle, or slow it right down to catch what happens in a blink. The gauge in the corner shows live readings that change as the model runs.",
-      "p2": "Drag to turn the model, scroll or pinch to zoom, and press R to bring the camera back. The space bar plays and pauses, the arrow keys nudge the timeline, and the number keys jump to a phase. X shows the model full screen. Without JavaScript you still get a still image of the model and the whole text."
+      "p2": "Drag to turn the model, scroll or pinch to zoom, and press R to bring the camera back. The space bar plays and pauses, the arrow keys nudge the timeline, and the number keys jump to a phase. F shows the model full screen, and ? lists every key. Without JavaScript you still get a still image of the model and the whole text."
     },
     "open": {
       "title": "Open source",

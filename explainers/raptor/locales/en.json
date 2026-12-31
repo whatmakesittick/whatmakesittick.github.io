@@ -22,7 +22,7 @@
       "flow": {
         "name": "Propellant flow",
         "short": "Flow",
-        "hint": "Propellant flow (F)"
+        "hint": "Propellant flow (W)"
       },
       "flame": {
         "name": "Flame",

@@ -94,7 +94,7 @@
       "follow": {
         "name": "Seguir el destello",
         "short": "Seguir",
-        "hint": "Seguir el destello (F)"
+        "hint": "Seguir el destello (O)"
       }
     }
   },

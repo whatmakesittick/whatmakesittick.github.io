@@ -12,7 +12,7 @@ export const HEART_CHOICES: readonly Choice<HeartStoreState>[] = [];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
   viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('flow', 'F', FLOW_ICON),
+  viewToggle('flow', 'W', FLOW_ICON),
   viewToggle('conduction', 'E', CONDUCTION_ICON),
   viewToggle('labels', 'L', LABELS_ICON),
 ];

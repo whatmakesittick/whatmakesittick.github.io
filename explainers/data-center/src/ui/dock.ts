@@ -50,5 +50,5 @@ export const VIEW_TOGGLES: readonly ViewToggle<DockViewId>[] = [
   viewToggle('packets', 'N', PACKETS_ICON),
   viewToggle('labels', 'L', LABELS_ICON),
   viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('follow', 'F', FOLLOW_ICON),
+  viewToggle('follow', 'O', FOLLOW_ICON),
 ];

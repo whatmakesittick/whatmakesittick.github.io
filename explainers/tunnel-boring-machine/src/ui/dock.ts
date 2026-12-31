@@ -34,6 +34,6 @@ export const TUNNEL_CHOICES: readonly Choice<TunnelStoreState>[] = [
 export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
   viewToggle('ground', 'G', GROUND_ICON),
   viewToggle('flow', 'S', FLOW_ICON),
-  viewToggle('forces', 'F', FORCES_ICON),
+  viewToggle('forces', 'W', FORCES_ICON),
   viewToggle('labels', 'L', LABELS_ICON),
 ];

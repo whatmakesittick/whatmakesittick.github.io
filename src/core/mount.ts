@@ -13,11 +13,14 @@ import { mountDock } from './ui/dock';
 import { requireElement } from './ui/dom';
 import { mountFooter } from './ui/footer';
 import { mountKeyboard } from './ui/keyboard';
+import { mountShellKeys } from './ui/keys';
 import { mountLanguage } from './ui/language';
 import { respectReducedMotion } from './ui/motion';
+import { explainerShortcuts, modelShortcuts } from './ui/pageShortcuts';
 import { mountReadouts } from './ui/readouts';
 import { mountSafeArea } from './ui/safeArea';
 import { mountSections } from './ui/sections';
+import { mountShortcuts } from './ui/shortcuts';
 import { mountStageExpansion } from './ui/stageExpansion';
 import { stageShortcuts } from './ui/stageShortcuts';
 import { mountThemeToggle } from './ui/themeToggle';
@@ -76,14 +79,18 @@ export async function mountExplainer<S extends Playback>(
   mountActions(document, store, explainer.actions);
   await yieldToMain();
   const stage = mountStageExpansion(document);
-  const unmountKeyboard = mountKeyboard(document, store, explainer, stageShortcuts(stage));
-  mountSections(document, store, Object.keys(explainer.presets), stage);
+  const chapters = mountSections(document, store, Object.keys(explainer.presets), stage);
+  const unmountKeys = [
+    mountShellKeys(document, stageShortcuts(stage)),
+    mountShortcuts(document, explainerShortcuts(document, chapters), modelShortcuts(explainer)),
+    mountKeyboard(document, store, explainer),
+  ];
   mountSafeArea(document, explainer.scene?.gaugeSide);
   await yieldToMain();
   const unmountScene = await mountScene(document, store, explainer);
   return () => {
     unmountScene();
-    unmountKeyboard();
+    unmountKeys.forEach((unmount) => unmount());
     stage.dispose();
     unmountGauge?.();
   };

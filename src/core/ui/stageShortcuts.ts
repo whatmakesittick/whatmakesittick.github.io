@@ -6,7 +6,7 @@ export interface ExpandableStage {
 
 export type StageKeys = Readonly<Record<string, () => boolean>>;
 
-const TOGGLE_SHORTCUT = 'x';
+const TOGGLE_SHORTCUT = 'f';
 const CLOSE_SHORTCUT = 'escape';
 
 export function stageShortcuts(stage: ExpandableStage): StageKeys {

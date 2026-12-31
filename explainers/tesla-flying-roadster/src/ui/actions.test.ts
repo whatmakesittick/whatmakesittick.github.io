@@ -80,7 +80,7 @@ describe('chapter actions and dock', () => {
     ]);
     expect(VIEW_TOGGLES.map((toggle) => [toggle.view, toggle.shortcut])).toEqual([
       ['nozzles', 'N'],
-      ['forces', 'F'],
+      ['forces', 'W'],
       ['tank', 'T'],
       ['ghost', 'G'],
       ['labels', 'L'],

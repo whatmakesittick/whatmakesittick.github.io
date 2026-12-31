@@ -20,7 +20,7 @@ export const GLIDER_CHOICES: readonly Choice<GliderStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
-  viewToggle('forces', 'F', FORCES_ICON),
+  viewToggle('forces', 'W', FORCES_ICON),
   viewToggle('air', 'A', AIR_ICON),
   viewToggle('labels', 'L', LABELS_ICON),
 ];

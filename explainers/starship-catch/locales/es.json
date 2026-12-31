@@ -102,7 +102,7 @@
       "forces": {
         "name": "Fuerzas",
         "short": "Fuerzas",
-        "hint": "Mostrar las fuerzas (F)"
+        "hint": "Mostrar las fuerzas (W)"
       },
       "path": {
         "name": "Trayectoria",

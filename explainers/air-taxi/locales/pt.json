@@ -88,7 +88,7 @@
       "forces": {
         "name": "Forças",
         "short": "Forças",
-        "hint": "Mostrar o peso e a sustentação como setas (F)"
+        "hint": "Mostrar o peso e a sustentação como setas (W)"
       },
       "airflow": {
         "name": "Fluxo de ar",

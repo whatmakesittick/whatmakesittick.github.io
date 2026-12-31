@@ -5,11 +5,12 @@ import { PAGE_LANGUAGES_SEPARATOR } from '../src/core/i18n/redirect.ts';
 import { compareNewestFirst } from '../src/core/manifest.ts';
 import type { CatalogueEntry, ExplainerMeta } from '../src/core/manifest.ts';
 import type { CardMeta, CardMetaMap, CardMetas, CatalogueCard } from '../src/site/catalogue.ts';
-import { renderCatalogueGrid } from '../src/site/catalogueMarkup.ts';
+import { explainerHref, renderCatalogueGrid } from '../src/site/catalogueMarkup.ts';
 import { alternateLinks, analyticsTag, imageType, jsonLd, localeTags, schemeTags } from './head.ts';
 import type { PageLanguage } from './i18n.ts';
 import type { LoadedExplainer } from './manifest.ts';
 import { renderMoreExplainers } from './moreExplainers.ts';
+import type { NearbyExplainers } from './moreExplainers.ts';
 import { renderSources } from './sources.ts';
 import type { LoadedAbout } from './about.ts';
 import { ABOUT_ENTRY } from './about.ts';
@@ -184,7 +185,7 @@ export function renderPage(
   partials: TemplateValues,
   explainer: LoadedExplainer,
   language: PageLanguage,
-  moreExplainers: readonly CatalogueCard[],
+  { more, next, previous }: NearbyExplainers,
   metas: CardMetas,
 ): string {
   const { code, translate } = language;
@@ -208,7 +209,9 @@ export function renderPage(
     structuredData: jsonLd(explainerData(meta, facts, explainer.dates)),
     chapters: explainer.chapters,
     entry: `/${manifest.slug}/${PAGE_ENTRY}`,
-    moreExplainers: renderMoreExplainers(moreExplainers, metas, { code, base: ROOT_PATH }),
+    moreExplainers: renderMoreExplainers(more, metas, { code, base: ROOT_PATH }),
+    nextUrl: explainerHref(next, code, ROOT_PATH),
+    previousUrl: explainerHref(previous, code, ROOT_PATH),
     sources: renderSources(explainer.sources),
   });
   return translateHtml(html, translate);

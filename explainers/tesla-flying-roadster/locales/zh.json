@@ -109,7 +109,7 @@
       "forces": {
         "name": "受力",
         "short": "受力",
-        "hint": "受力（F）"
+        "hint": "受力（W）"
       },
       "tank": {
         "name": "气罐剖面",

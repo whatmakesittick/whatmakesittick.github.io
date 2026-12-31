@@ -109,7 +109,7 @@
       "forces": {
         "name": "Fuerzas",
         "short": "Fuerzas",
-        "hint": "Fuerzas (F)"
+        "hint": "Fuerzas (W)"
       },
       "tank": {
         "name": "Tanque por dentro",

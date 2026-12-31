@@ -22,7 +22,7 @@
       "flow": {
         "name": "Treibstofffluss",
         "short": "Fluss",
-        "hint": "Treibstofffluss (F)"
+        "hint": "Treibstofffluss (W)"
       },
       "flame": {
         "name": "Flamme",

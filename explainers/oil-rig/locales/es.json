@@ -46,7 +46,7 @@
       "flow": {
         "name": "Pozo terminado",
         "short": "Terminado",
-        "hint": "Pozo terminado (F)"
+        "hint": "Pozo terminado (W)"
       },
       "labels": {
         "name": "Etiquetas",

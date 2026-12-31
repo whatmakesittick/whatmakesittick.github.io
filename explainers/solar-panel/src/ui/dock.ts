@@ -13,6 +13,6 @@ export const SOLAR_PANEL_CHOICES: readonly Choice<SolarPanelStoreState>[] = [];
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
   viewToggle('sun', 'S', SUN_ICON),
   viewToggle('slice', 'M', SLICE_ICON),
-  viewToggle('flow', 'F', FLOW_ICON),
+  viewToggle('flow', 'W', FLOW_ICON),
   viewToggle('labels', 'L', LABELS_ICON),
 ];

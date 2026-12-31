@@ -68,7 +68,7 @@
       "forces": {
         "name": "力の矢印",
         "short": "力",
-        "hint": "手と体にかかる力 (F)"
+        "hint": "手と体にかかる力 (W)"
       },
       "underwater": {
         "name": "水を透明に",

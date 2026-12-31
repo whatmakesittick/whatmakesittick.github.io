@@ -30,7 +30,7 @@ export const AIR_TAXI_CHOICES: readonly Choice<AirTaxiStoreState>[] = [
 ];
 
 export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
-  viewToggle('forces', 'F', FORCES_ICON),
+  viewToggle('forces', 'W', FORCES_ICON),
   viewToggle('airflow', 'A', AIRFLOW_ICON),
   viewToggle('cutaway', 'C', CUTAWAY_ICON),
   viewToggle('labels', 'L', LABELS_ICON),

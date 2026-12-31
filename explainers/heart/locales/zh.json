@@ -22,7 +22,7 @@
       "flow": {
         "name": "血流",
         "short": "血流",
-        "hint": "血流（F）"
+        "hint": "血流（W）"
       },
       "conduction": {
         "name": "传导系统",

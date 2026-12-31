@@ -135,10 +135,10 @@ describe('stage expansion', () => {
     expect(button().getAttribute('aria-label')).toBe('Повернутися до статті');
   });
 
-  it('closes on Escape and toggles on X', () => {
+  it('closes on Escape and toggles on F', () => {
     const keys = stageShortcuts(stage);
     expect(keys.escape()).toBe(false);
-    expect(keys.x()).toBe(true);
+    expect(keys.f()).toBe(true);
     expect(stage.expanded).toBe(true);
     expect(keys.escape()).toBe(true);
     expect(stage.expanded).toBe(false);

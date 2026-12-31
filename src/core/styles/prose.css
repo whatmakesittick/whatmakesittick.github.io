@@ -44,6 +44,10 @@
   transition: background 0.35s ease;
 }
 
+.chapter:focus-visible {
+  outline: none;
+}
+
 .chapter.is-active::before {
   background: var(--accent);
 }

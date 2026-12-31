@@ -40,7 +40,7 @@ export const CHAINSAW_CHOICES: readonly Choice<ChainsawStoreState>[] = [
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
   viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('flow', 'F', FLOW_ICON),
-  viewToggle('zone', 'K', ZONE_ICON),
+  viewToggle('flow', 'W', FLOW_ICON),
+  viewToggle('zone', 'Z', ZONE_ICON),
   viewToggle('labels', 'L', LABELS_ICON),
 ];

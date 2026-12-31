@@ -36,7 +36,7 @@ describe('tunnel boring machine actions and dock', () => {
     expect(VIEW_TOGGLES.map(({ view, shortcut }) => [view, shortcut])).toEqual([
       ['ground', 'G'],
       ['flow', 'S'],
-      ['forces', 'F'],
+      ['forces', 'W'],
       ['labels', 'L'],
     ]);
   });

@@ -110,7 +110,7 @@
       "follow": {
         "name": "Follow the hammer",
         "short": "Follow",
-        "hint": "Follow the hammer (F)"
+        "hint": "Follow the hammer (O)"
       },
       "labels": {
         "name": "Labels",

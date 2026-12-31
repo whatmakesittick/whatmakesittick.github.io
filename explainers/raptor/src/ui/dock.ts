@@ -13,7 +13,7 @@ export const RAPTOR_CHOICES: readonly Choice<RaptorStoreState>[] = [];
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
   viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('flow', 'F', FLOW_ICON),
+  viewToggle('flow', 'W', FLOW_ICON),
   viewToggle('flame', 'P', FLAME_ICON),
   viewToggle('cluster', 'B', CLUSTER_ICON),
   viewToggle('labels', 'L', LABELS_ICON),

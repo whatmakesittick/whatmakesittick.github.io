@@ -51,7 +51,7 @@
     "reading": {
       "title": "So lesen Sie eine Erklärung",
       "p1": "Scrollen Sie, und das Modell folgt dem Text. Ein Klick auf Abspielen setzt es in Gang. Ziehen Sie an der Zeitleiste, um einen Durchlauf Schritt für Schritt anzusehen. Oder drehen Sie das Tempo ganz herunter. Dann sehen Sie, was sonst in einem Wimpernschlag vorbei ist. In der Ecke laufen Live-Messwerte mit, die sich ändern, während das Modell arbeitet.",
-      "p2": "Zum Drehen ziehen Sie am Modell. Zum Zoomen scrollen Sie oder nehmen zwei Finger. Mit R kehrt die Kamera an ihren Platz zurück. Die Leertaste startet und stoppt das Modell. Mit den Pfeiltasten schieben Sie die Zeitleiste ein Stück vor oder zurück, mit den Zifferntasten springen Sie direkt zu einer Phase. X zeigt das Modell im Vollbild. Auch ohne JavaScript sehen Sie ein Standbild des Modells und den ganzen Text."
+      "p2": "Zum Drehen ziehen Sie am Modell. Zum Zoomen scrollen Sie oder nehmen zwei Finger. Mit R kehrt die Kamera an ihren Platz zurück. Die Leertaste startet und stoppt das Modell. Mit den Pfeiltasten schieben Sie die Zeitleiste ein Stück vor oder zurück, mit den Zifferntasten springen Sie direkt zu einer Phase. F zeigt das Modell im Vollbild, und mit ? sehen Sie alle Tasten. Auch ohne JavaScript sehen Sie ein Standbild des Modells und den ganzen Text."
     },
     "open": {
       "title": "Open Source",

@@ -31,7 +31,7 @@ export const ROBOT_CHOICES: readonly Choice<HumanoidRobotStoreState>[] = [
 
 export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
   viewToggle('shell', 'S', SHELL_ICON),
-  viewToggle('forces', 'F', FORCES_ICON),
+  viewToggle('forces', 'W', FORCES_ICON),
   viewToggle('cables', 'C', CABLES_ICON),
   viewToggle('labels', 'L', LABELS_ICON),
 ];

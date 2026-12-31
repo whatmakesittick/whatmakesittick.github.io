@@ -11,4 +11,5 @@
 @import './styles/controls.css';
 @import './styles/controls-compact.css' (max-width: 899px);
 @import './styles/prose.css';
+@import './styles/shortcut-panel.css';
 @import './styles/controls-touch.css' (pointer: coarse);

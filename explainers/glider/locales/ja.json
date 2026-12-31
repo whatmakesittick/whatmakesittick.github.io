@@ -23,7 +23,7 @@
       "forces": {
         "name": "力",
         "short": "力",
-        "hint": "力（F）"
+        "hint": "力（W）"
       },
       "air": {
         "name": "空気の動き",

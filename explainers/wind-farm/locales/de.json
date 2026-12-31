@@ -69,12 +69,12 @@
       "streamlines": {
         "name": "Luftströmung",
         "short": "Luft",
-        "hint": "Luftströmung (F)"
+        "hint": "Luftströmung (A)"
       },
       "wakes": {
         "name": "Nachlauf",
         "short": "Nachlauf",
-        "hint": "Nachlauf (K)"
+        "hint": "Nachlauf (T)"
       },
       "cables": {
         "name": "Kabel",
@@ -254,10 +254,10 @@
     },
     "wakes": {
       "title": "Warum Windräder so viel Abstand halten",
-      "p1": "Ein Windrad nimmt dem Wind Energie. Deshalb strömt die Luft dahinter langsamer. Diese Spur aus langsamer, verwirbelter Luft heißt <strong>Nachlauf</strong>, ähnlich wie das Kielwasser hinter einem Boot. Die Ansicht „Nachlauf (K)“ zeichnet hinter jeden drehenden Rotor einen Schweif. Schalten Sie sie zum Vergleich aus. Am stärksten ist der Nachlauf bei mittlerem Wind. Dann bremst der Rotor die Luft am meisten. Bei stärkerem Wind lassen die Blätter mehr Luft vorbei, und der Nachlauf wird schwächer.",
+      "p1": "Ein Windrad nimmt dem Wind Energie. Deshalb strömt die Luft dahinter langsamer. Diese Spur aus langsamer, verwirbelter Luft heißt <strong>Nachlauf</strong>, ähnlich wie das Kielwasser hinter einem Boot. Die Ansicht „Nachlauf (T)“ zeichnet hinter jeden drehenden Rotor einen Schweif. Schalten Sie sie zum Vergleich aus. Am stärksten ist der Nachlauf bei mittlerem Wind. Dann bremst der Rotor die Luft am meisten. Bei stärkerem Wind lassen die Blätter mehr Luft vorbei, und der Nachlauf wird schwächer.",
       "p2": "Die Nachläufe hier folgen dem <strong>Jensen-Modell</strong>, einer einfachen Rechenmethode, die Fachleute oft verwenden. Darin ist jeder Nachlauf ein Kegel. Er wird nach hinten breiter und füllt sich langsam wieder mit schnellerer Luft. Wie schnell der Kegel breiter wird, legt eine einzige Zahl fest: hier 0,075, der übliche Wert an Land. Bei 8 m/s trifft ein Windrad 7 D weiter hinten noch auf Luft, die etwa 13 % langsamer ist. Weil die Leistung der dritten Potenz der Geschwindigkeit folgt, verliert das Windrad dadurch etwa ein Drittel seiner Leistung.",
       "p3": "Übers Jahr kostet der Nachlauf einen Windpark etwa 5 bis 15 % seiner Energie. In einem Beispielpark von Vestas mit 24 dieser Windräder sind es etwa 6 %. Bei einer besonders ungünstigen Windrichtung stehen die Windräder genau hintereinander im Wind. Dann kann der Verlust über 30 % steigen. Deshalb liegen zwischen den Reihen in Windrichtung meist 5 bis 9 D, zwischen den Windrädern quer dazu 3 bis 5 D. Probieren Sie 5, 7 und 9 D aus: Mit größeren Abständen geht weniger an den Nachlauf verloren, aber der Park braucht mehr Fläche. In diesem Modell pendelt der Wind außerdem im Lauf des Tages ein paar Grad um die Westrichtung. Darum drehen sich die Gondeln ein wenig mit.",
-      "p4": "Außerdem wird der Wind mit der Höhe stärker, weil der Boden die Luft in seiner Nähe bremst. Das zeigt die Ansicht „Luftströmung (F)“: Oben trifft der Rotor auf schnelleren Wind als unten. Die Schweife und Pfeile sind nur gezeichnet. Auch das Nachlaufmodell vereinfacht einiges. Es nimmt den Boden als flach an. Ein stehender Rotor hinterlässt darin keinen Nachlauf. Und wo sich Nachläufe überlagern, rechnet es sie nur grob zusammen."
+      "p4": "Außerdem wird der Wind mit der Höhe stärker, weil der Boden die Luft in seiner Nähe bremst. Das zeigt die Ansicht „Luftströmung (A)“: Oben trifft der Rotor auf schnelleren Wind als unten. Die Schweife und Pfeile sind nur gezeichnet. Auch das Nachlaufmodell vereinfacht einiges. Es nimmt den Boden als flach an. Ein stehender Rotor hinterlässt darin keinen Nachlauf. Und wo sich Nachläufe überlagern, rechnet es sie nur grob zusammen."
     },
     "grid": {
       "title": "Der Weg ins Netz",

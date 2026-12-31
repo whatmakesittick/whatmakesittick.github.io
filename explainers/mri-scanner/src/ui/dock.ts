@@ -36,6 +36,6 @@ export const MRI_SCANNER_CHOICES: readonly Choice<MriScannerStoreState>[] = [
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
   viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('fieldLines', 'F', FIELD_LINES_ICON),
+  viewToggle('fieldLines', 'I', FIELD_LINES_ICON),
   viewToggle('labels', 'L', LABELS_ICON),
 ];

@@ -94,7 +94,7 @@
       "follow": {
         "name": "Follow the flash",
         "short": "Follow",
-        "hint": "Follow the flash (F)"
+        "hint": "Follow the flash (O)"
       }
     }
   },

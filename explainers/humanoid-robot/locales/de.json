@@ -97,7 +97,7 @@
       "forces": {
         "name": "Kräfte",
         "short": "Kräfte",
-        "hint": "Gegendruck des Bodens und Gleichgewichtspunkte zeigen (F)"
+        "hint": "Gegendruck des Bodens und Gleichgewichtspunkte zeigen (W)"
       },
       "cables": {
         "name": "Seilzüge",

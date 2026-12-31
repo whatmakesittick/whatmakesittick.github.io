@@ -110,7 +110,7 @@
       "follow": {
         "name": "Seguir el macillo",
         "short": "Seguir",
-        "hint": "Seguir el macillo (F)"
+        "hint": "Seguir el macillo (O)"
       },
       "labels": {
         "name": "Etiquetas",

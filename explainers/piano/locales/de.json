@@ -110,7 +110,7 @@
       "follow": {
         "name": "Dem Hammer folgen",
         "short": "Folgen",
-        "hint": "Dem Hammer folgen (F)"
+        "hint": "Dem Hammer folgen (O)"
       },
       "labels": {
         "name": "Teilenamen",

@@ -208,7 +208,7 @@ interface Explainer<S extends Playback = Playback> {
   };
   readouts: Readout<S>[]; // gauge rows: { id, labelKey, numeric, value, tone?, meter? }
   actions?: Record<string, { run(state: S, value: string): void; current?(state: S): string }>;
-  shortcuts?: Record<string, (state: S) => void>; // extra keys
+  shortcuts?: ExtraShortcut<S>[]; // extra keys: { labelKey, keys: Record<string, (state) => void> }
   scene?: SceneOptions; // sky, fog, stage and camera limits
   mountScene(shell: SceneShell, store: ExplainerStore<S>): SceneUnmount | Promise<SceneUnmount>;
   mountGauge?(gauge: HTMLElement, store: ExplainerStore<S>): () => void; // extra gauge content
@@ -255,8 +255,7 @@ the page with, stays when the reader moves on to the next chapter.
 Core mounts the shell (`src/core/mount.ts`): the dock (play, scrubber with phase
 bands, status, speed slider, choices, toggles, reset camera, more), the gauge
 readouts and `mountGauge`, the theme toggle, language, footer, `mountUi`, chapter actions, the full screen toggle,
-the keyboard (space, arrows, digits for phases, R, X and Escape for full screen,
-choice and toggle shortcuts, explainer shortcuts), reading-line sections and the
+the keyboard (see Keyboard below), reading-line sections and the
 safe area: the dock reserves the bottom of the stage and the gauge the right, or
 the top strip when the scene options set `gaugeSide: 'top'` for a wide subject.
 Then it builds the scene host from the
@@ -319,18 +318,35 @@ its own; where it is missing or refused, as on the iPhone, the pinned layout alo
 is the full screen view, so both look the same. The viewport's resize observer
 refits the renderer, the lens and the labels, and the reading-line sections ignore
 chapters while the stage is expanded and measure the reading line again after it
-collapses, so expanding never changes the chapter. X toggles it and Escape closes
-it; the keyboard runs these shell keys before the explainer's bindings, and Escape
-passes through when nothing is expanded; these keys are `stageShortcuts` in
+collapses, so expanding never changes the chapter. F toggles it and Escape closes
+it, and Escape passes through when nothing is expanded; these keys are `stageShortcuts` in
 `stageShortcuts.ts`, which the chat widget binds to the host's display mode. The rest of the keyboard is
 `createKeyHandler` in `keyboard.ts`, which the embed controller also offers as `handleKey`, so the
 widget's fullscreen answers the same keys as the expanded stage. The gauge sits under the button, and the
 button is 44px on a touch screen.
 
-A choice's `shortcut` cycles through its options. Chapter buttons use
+Chapter buttons use
 `data-action="<name>" data-value="<value>"`; actions with `current` keep
 `aria-pressed` in sync. A chapter with the `keyboard-only` class is hidden on
 touch screens.
+
+### Keyboard
+
+| Key                      | Where      | Action                                              |
+| ------------------------ | ---------- | --------------------------------------------------- |
+| Space, arrows, digits, R | Explainers | Play, step and speed, jump to a phase, camera       |
+| F, Escape                | Explainers | Full screen                                         |
+| J, K                     | Explainers | Next and previous chapter                           |
+| Shift+N, Shift+P         | Explainers | Next and previous explainer, in the home page order |
+| `/`, `?`                 | Every page | Search, list of the shortcuts                       |
+| Down, then arrows        | Home page  | From the search into the cards, over the cards      |
+
+- `ShortcutLetter` in `explainer.ts` leaves F, J, K and R to the shell. A choice's letter cycles through its options.
+- A toggle's hint ends with its letter in brackets, in every language; `shortcutHints.dom.test.ts` checks it.
+- Read a key with `pageKey` in `src/core/ui/keys.ts`, never from `event.key`. It maps other keyboard layouts to the
+  Latin letter in the same place and skips typing fields.
+- The `?` panel (`src/core/ui/shortcuts.ts`) lists what the page and the explainer's dock declare. Its switch turns
+  off every letter, digit and symbol key, as WCAG 2.1.4 asks.
 
 ## Scene toolkit
 
@@ -1048,7 +1064,7 @@ whose `phaseLabel` is in the new language. Each language is the core and the exp
 merged, and a key a language lacks falls back to English (`fallbackLng`). The English dictionaries
 are in the module; the others are the same dynamic chunks the pages load, fetched only when a
 language is asked for. `handleKey(event)` runs the page's keyboard on the store (space,
-arrows, digits for phases, R, choice, toggle and explainer shortcuts, never X or Escape) and
+arrows, digits for phases, R, choice, toggle and explainer shortcuts, never F or Escape) and
 returns whether it used the key.
 
 The `theme` option takes `'light'` or `'dark'`; without it, or with any other value, the embed

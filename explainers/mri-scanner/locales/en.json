@@ -87,7 +87,7 @@
       "fieldLines": {
         "name": "Field lines",
         "short": "Field",
-        "hint": "Field lines (F)"
+        "hint": "Field lines (I)"
       },
       "labels": {
         "name": "Labels",

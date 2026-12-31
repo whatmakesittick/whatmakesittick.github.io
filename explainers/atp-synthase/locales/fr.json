@@ -27,7 +27,7 @@
       "flow": {
         "name": "Protons et molécules",
         "short": "Flux",
-        "hint": "Protons et molécules (F)"
+        "hint": "Protons et molécules (W)"
       },
       "labels": {
         "name": "Étiquettes",

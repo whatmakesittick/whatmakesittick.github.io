@@ -27,7 +27,7 @@
       "flow": {
         "name": "Fluxo de corrente",
         "short": "Fluxo",
-        "hint": "Fluxo de corrente (F)"
+        "hint": "Fluxo de corrente (W)"
       },
       "labels": {
         "name": "Rótulos",

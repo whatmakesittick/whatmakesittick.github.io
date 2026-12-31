@@ -1,4 +1,4 @@
-import type { ExplainerStore, ViewToggle } from '../explainer';
+import type { ExplainerStore, ShortcutLetter, ViewToggle } from '../explainer';
 import { disposeAll } from './disposers';
 import type { Disposer } from './disposers';
 import { html, queryAll, setPressed, svg } from './dom';
@@ -9,7 +9,7 @@ const ICON_VIEW_BOX = '0 0 24 24';
 
 export function viewToggle<View extends string>(
   view: View,
-  shortcut: string,
+  shortcut: ShortcutLetter,
   icon: string,
 ): ViewToggle<View> {
   return {

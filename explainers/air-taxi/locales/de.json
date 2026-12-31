@@ -88,7 +88,7 @@
       "forces": {
         "name": "Kräfte",
         "short": "Kräfte",
-        "hint": "Gewicht und Auftrieb als Pfeile zeigen (F)"
+        "hint": "Gewicht und Auftrieb als Pfeile zeigen (W)"
       },
       "airflow": {
         "name": "Luftströmung",

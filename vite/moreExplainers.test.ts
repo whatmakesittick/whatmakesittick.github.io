@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Tag } from '../src/core/manifest.ts';
 import type { CardMetas, CatalogueCard } from '../src/site/catalogue.ts';
-import { pickMoreExplainers, renderMoreExplainers } from './moreExplainers.ts';
+import { nearbyExplainers, pickMoreExplainers, renderMoreExplainers } from './moreExplainers.ts';
 
 function card(slug: string, tags: Tag[], locales: CatalogueCard['manifest']['locales'] = ['en']) {
   return {
@@ -56,6 +56,19 @@ describe('pickMoreExplainers', () => {
   it('never lists the page itself', () => {
     const more = pickMoreExplainers(newestFirst.slice(0, 2), newestFirst[0].manifest);
     expect(slugs(more)).toEqual(['solar']);
+  });
+});
+
+describe('nearbyExplainers', () => {
+  const around = (index: number) => {
+    const { next, previous } = nearbyExplainers(newestFirst, newestFirst[index].manifest);
+    return slugs([previous, next]);
+  };
+
+  it('follows the order of the home page and goes round at its ends', () => {
+    expect(around(2)).toEqual(['solar', 'rig']);
+    expect(around(0)).toEqual(['engine', 'solar']);
+    expect(around(5)).toEqual(['glider', 'atp']);
   });
 });
 

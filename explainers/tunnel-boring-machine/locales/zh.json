@@ -97,7 +97,7 @@
       "forces": {
         "name": "受力",
         "short": "受力",
-        "hint": "显示受力（F）"
+        "hint": "显示受力（W）"
       },
       "labels": {
         "name": "标签",

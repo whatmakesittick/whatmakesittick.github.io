@@ -21,5 +21,5 @@ export const HELICOPTER_CHOICES: readonly Choice<HelicopterStoreState>[] = [
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
   viewToggle('labels', 'L', LABELS_ICON),
-  viewToggle('flow', 'F', FLOW_ICON),
+  viewToggle('flow', 'W', FLOW_ICON),
 ];

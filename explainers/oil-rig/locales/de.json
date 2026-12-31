@@ -46,7 +46,7 @@
       "flow": {
         "name": "Fertige Bohrung",
         "short": "Fertig",
-        "hint": "Fertige Bohrung (F)"
+        "hint": "Fertige Bohrung (W)"
       },
       "labels": {
         "name": "Beschriftungen",

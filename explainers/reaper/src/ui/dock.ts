@@ -23,7 +23,7 @@ export const REAPER_CHOICES: readonly Choice<ReaperStoreState>[] = [
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
   viewToggle('cutaway', 'C', CUTAWAY_ICON),
-  viewToggle('links', 'K', LINKS_ICON),
+  viewToggle('links', 'N', LINKS_ICON),
   viewToggle('track', 'T', TRACK_ICON),
   viewToggle('labels', 'L', LABELS_ICON),
 ];

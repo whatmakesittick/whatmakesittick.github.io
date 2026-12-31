@@ -49,7 +49,7 @@ const TOGGLES: EmbedToggleInfo[] = [
     short: 'Field',
     hint: 'Show the field lines',
     icon: ICONS.field,
-    shortcut: 'F',
+    shortcut: 'W',
   },
   {
     id: 'labels',

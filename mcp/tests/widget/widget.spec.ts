@@ -273,12 +273,12 @@ for (const [width, height, compact] of [
   });
 }
 
-test('fullscreen keys: X toggles the display mode and Escape leaves it, as on the site', async ({
+test('fullscreen keys: F toggles the display mode and Escape leaves it, as on the site', async ({
   page,
 }) => {
   const { errors, logs } = await open(page, 'slug=engine');
   await expect(page.locator('.wmit.is-inline.st-ready')).toBeVisible();
-  await page.keyboard.press('x');
+  await page.keyboard.press('f');
   await expect(page.locator('.wmit.is-fs')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('.wmit.is-inline')).toBeVisible();
@@ -300,7 +300,7 @@ test('arrow keys: fullscreen hands them to the embed, inline binds none', async 
   await expect(title).toHaveText('A magnet that never switches off');
   expect(logs.filter((l) => l.startsWith('[HOST] ui/update-model-context'))).toEqual([]);
 
-  await page.keyboard.press('x');
+  await page.keyboard.press('f');
   await expect(page.locator('.wmit.is-fs')).toBeVisible();
   await page.keyboard.press(' ');
   const scrubber = page.locator('.dock-slot [data-control="scrubber"]');

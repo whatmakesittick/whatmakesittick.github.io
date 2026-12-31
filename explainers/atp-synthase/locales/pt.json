@@ -27,7 +27,7 @@
       "flow": {
         "name": "Prótons e moléculas",
         "short": "Fluxo",
-        "hint": "Prótons e moléculas (F)"
+        "hint": "Prótons e moléculas (W)"
       },
       "labels": {
         "name": "Rótulos",

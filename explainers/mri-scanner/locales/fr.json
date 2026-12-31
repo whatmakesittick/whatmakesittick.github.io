@@ -87,7 +87,7 @@
       "fieldLines": {
         "name": "Lignes de champ",
         "short": "Champ",
-        "hint": "Lignes de champ (F)"
+        "hint": "Lignes de champ (I)"
       },
       "labels": {
         "name": "Étiquettes",

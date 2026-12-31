@@ -54,7 +54,7 @@
       "flow": {
         "name": "Gas flow",
         "short": "Flow",
-        "hint": "Gas flow (F)"
+        "hint": "Gas flow (W)"
       }
     }
   },

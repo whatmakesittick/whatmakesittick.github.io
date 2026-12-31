@@ -46,7 +46,7 @@
       "flow": {
         "name": "Poço pronto",
         "short": "Pronto",
-        "hint": "Poço pronto (F)"
+        "hint": "Poço pronto (W)"
       },
       "labels": {
         "name": "Rótulos",

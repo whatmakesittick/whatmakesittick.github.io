@@ -80,7 +80,7 @@
       "forces": {
         "name": "受力",
         "short": "受力",
-        "hint": "重力、推力和阻力（F）"
+        "hint": "重力、推力和阻力（W）"
       },
       "centreOfMass": {
         "name": "重心",

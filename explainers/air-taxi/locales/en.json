@@ -88,7 +88,7 @@
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Show weight and lift as arrows (F)"
+        "hint": "Show weight and lift as arrows (W)"
       },
       "airflow": {
         "name": "Airflow",

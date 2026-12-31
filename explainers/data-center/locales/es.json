@@ -110,7 +110,7 @@
       "follow": {
         "name": "Seguir la energía",
         "short": "Seguir",
-        "hint": "Seguir la energía (F)"
+        "hint": "Seguir la energía (O)"
       }
     }
   },

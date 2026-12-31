@@ -86,10 +86,45 @@ export interface ChoiceOption {
   labelKey: string;
 }
 
+export type ShortcutLetter = Exclude<
+  | 'A'
+  | 'B'
+  | 'C'
+  | 'D'
+  | 'E'
+  | 'F'
+  | 'G'
+  | 'H'
+  | 'I'
+  | 'J'
+  | 'K'
+  | 'L'
+  | 'M'
+  | 'N'
+  | 'O'
+  | 'P'
+  | 'Q'
+  | 'R'
+  | 'S'
+  | 'T'
+  | 'U'
+  | 'V'
+  | 'W'
+  | 'X'
+  | 'Y'
+  | 'Z',
+  'F' | 'J' | 'K' | 'R'
+>;
+
+export interface ExtraShortcut<S extends Playback = Playback> {
+  labelKey: string;
+  keys: Readonly<Record<string, (state: S) => void>>;
+}
+
 export interface Choice<S extends Playback = Playback> {
   id: string;
   labelKey: string;
-  shortcut?: string;
+  shortcut?: ShortcutLetter;
   options: readonly ChoiceOption[];
   select(state: S): string;
   apply(state: S, value: string): void;
@@ -97,7 +132,7 @@ export interface Choice<S extends Playback = Playback> {
 
 export interface ViewToggle<View extends string = string> {
   view: View;
-  shortcut: string;
+  shortcut: ShortcutLetter;
   nameKey: string;
   shortKey: string;
   hintKey: string;
@@ -141,7 +176,7 @@ export interface Explainer<S extends Playback = Playback> {
   };
   readouts: readonly Readout<S>[];
   actions?: Readonly<Record<string, ChapterAction<S>>>;
-  shortcuts?: Readonly<Record<string, (state: S) => void>>;
+  shortcuts?: readonly ExtraShortcut<S>[];
   scene?: SceneOptions;
   mountScene(shell: SceneShell, store: ExplainerStore<S>): SceneUnmount | Promise<SceneUnmount>;
   mountGauge?(gauge: HTMLElement, store: ExplainerStore<S>): () => void;

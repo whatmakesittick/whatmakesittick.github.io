@@ -31,15 +31,33 @@
     "resetCameraHint": "Redefinir câmera (R)"
   },
   "keyboard": {
+    "title": "Atalhos de teclado",
+    "close": "Fechar",
+    "groups": {
+      "model": "Modelo",
+      "page": "Página"
+    },
     "keys": {
       "space": "Espaço",
       "drag": "Arrastar",
-      "scroll": "Rolar ou pinçar"
+      "scroll": "Rolar ou pinçar",
+      "shift": "Shift",
+      "enter": "Enter",
+      "escape": "Esc"
     },
     "playPause": "Reproduzir ou pausar",
     "speed": "Acelerar ou desacelerar",
     "resetCamera": "Redefinir a câmera",
-    "zoom": "Aproximar e afastar"
+    "zoom": "Aproximar e afastar",
+    "stepTime": "Voltar ou avançar um pouco, mais com Shift",
+    "chapters": "Próximo capítulo ou o anterior",
+    "explainers": "Próxima explicação ou a anterior",
+    "enterCards": "Ir da busca para as explicações",
+    "moveCards": "Passar de uma explicação para outra",
+    "openCard": "Abrir a explicação",
+    "list": "Mostrar esta lista",
+    "characterKeys": "Teclas de letras, números e símbolos",
+    "characterKeysHint": "Desative se o controle por voz apertar essas teclas sem querer."
   },
   "footer": {
     "catalogue": "Todas as explicações",

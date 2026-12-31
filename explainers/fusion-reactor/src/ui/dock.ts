@@ -62,7 +62,7 @@ export const FUSION_CHOICES: readonly Choice<FusionStoreState>[] = [
 export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
   viewToggle('magnets', 'M', MAGNETS_ICON),
   viewToggle('plasma', 'P', PLASMA_ICON),
-  viewToggle('fieldLines', 'F', FIELD_LINES_ICON),
+  viewToggle('fieldLines', 'I', FIELD_LINES_ICON),
   viewToggle('particles', 'C', PARTICLES_ICON),
   viewToggle('labels', 'L', LABELS_ICON),
 ];

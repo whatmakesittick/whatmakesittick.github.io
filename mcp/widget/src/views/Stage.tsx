@@ -171,7 +171,7 @@ export function Stage({
           class={`stage-expand${vm.fullscreen ? '' : ' round-btn'}`}
           hidden={!showExpand}
           aria-pressed={vm.fullscreen}
-          aria-keyshortcuts="X"
+          aria-keyshortcuts="F"
           aria-label={expandLabel}
           title={expandLabel}
           onClick={vm.actions.toggleFullscreen}

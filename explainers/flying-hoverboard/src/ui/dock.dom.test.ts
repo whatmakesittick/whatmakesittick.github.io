@@ -36,7 +36,7 @@ describe('dock', () => {
   it('has one toggle per view with its own shortcut and icon', () => {
     expect(VIEW_TOGGLES.map(({ view, shortcut }) => [view, shortcut])).toEqual([
       ['airflow', 'A'],
-      ['forces', 'F'],
+      ['forces', 'W'],
       ['centreOfMass', 'C'],
       ['labels', 'L'],
     ]);

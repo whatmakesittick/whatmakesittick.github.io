@@ -31,15 +31,33 @@
     "resetCameraHint": "Restablecer cámara (R)"
   },
   "keyboard": {
+    "title": "Atajos de teclado",
+    "close": "Cerrar",
+    "groups": {
+      "model": "Modelo",
+      "page": "Página"
+    },
     "keys": {
       "space": "Espacio",
       "drag": "Arrastrar",
-      "scroll": "Desplazar o pellizcar"
+      "scroll": "Desplazar o pellizcar",
+      "shift": "Mayús",
+      "enter": "Intro",
+      "escape": "Esc"
     },
     "playPause": "Reproducir o pausar",
     "speed": "Subir o bajar la velocidad",
     "resetCamera": "Restablecer la cámara",
-    "zoom": "Acercar y alejar"
+    "zoom": "Acercar y alejar",
+    "stepTime": "Retroceder o avanzar un poco, más con Mayús",
+    "chapters": "Capítulo siguiente o anterior",
+    "explainers": "Explicación siguiente o anterior",
+    "enterCards": "Pasar de la búsqueda a las explicaciones",
+    "moveCards": "Moverse entre las explicaciones",
+    "openCard": "Abrir la explicación",
+    "list": "Mostrar esta lista",
+    "characterKeys": "Teclas de letras, números y símbolos",
+    "characterKeysHint": "Desactívalas si el control por voz las pulsa sin querer."
   },
   "footer": {
     "catalogue": "Todas las explicaciones",

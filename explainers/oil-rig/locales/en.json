@@ -46,7 +46,7 @@
       "flow": {
         "name": "Finished well",
         "short": "Finished",
-        "hint": "Finished well (F)"
+        "hint": "Finished well (W)"
       },
       "labels": {
         "name": "Labels",

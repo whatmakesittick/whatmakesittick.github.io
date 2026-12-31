@@ -22,7 +22,7 @@
       "flow": {
         "name": "血液の流れ",
         "short": "流れ",
-        "hint": "血液の流れ（F）"
+        "hint": "血液の流れ（W）"
       },
       "conduction": {
         "name": "電気信号の通り道",

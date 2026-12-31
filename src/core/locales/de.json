@@ -31,15 +31,33 @@
     "resetCameraHint": "Kamera zurücksetzen (R)"
   },
   "keyboard": {
+    "title": "Tastenkürzel",
+    "close": "Schließen",
+    "groups": {
+      "model": "Modell",
+      "page": "Seite"
+    },
     "keys": {
       "space": "Leertaste",
       "drag": "Ziehen",
-      "scroll": "Scrollen oder Pinch-Geste"
+      "scroll": "Scrollen oder Pinch-Geste",
+      "shift": "Umschalt",
+      "enter": "Eingabe",
+      "escape": "Esc"
     },
     "playPause": "Abspielen oder pausieren",
     "speed": "Schneller oder langsamer",
     "resetCamera": "Kamera zurücksetzen",
-    "zoom": "Hinein- und herauszoomen"
+    "zoom": "Hinein- und herauszoomen",
+    "stepTime": "Ein Stück zurück oder vor, mit Umschalt weiter",
+    "chapters": "Nächstes oder voriges Kapitel",
+    "explainers": "Nächste oder vorige Erklärung",
+    "enterCards": "Von der Suche zu den Erklärungen",
+    "moveCards": "Zwischen den Erklärungen wechseln",
+    "openCard": "Erklärung öffnen",
+    "list": "Diese Liste anzeigen",
+    "characterKeys": "Tasten mit Buchstaben, Ziffern und Zeichen",
+    "characterKeysHint": "Schalten Sie sie aus, wenn die Sprachsteuerung sie versehentlich drückt."
   },
   "footer": {
     "catalogue": "Alle Erklärungen",

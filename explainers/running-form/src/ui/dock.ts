@@ -29,7 +29,7 @@ export const PACE_CHOICES: readonly Choice<RunStoreState>[] = [
 
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
   viewToggle('labels', 'L', LABELS_ICON),
-  viewToggle('forces', 'F', FORCES_ICON),
+  viewToggle('forces', 'W', FORCES_ICON),
   viewToggle('formLines', 'G', FORM_LINES_ICON),
   viewToggle('footPath', 'H', FOOT_PATH_ICON),
   viewToggle('follow', 'O', FOLLOW_ICON),

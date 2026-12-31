@@ -23,7 +23,7 @@
       "forces": {
         "name": "Kräfte",
         "short": "Kräfte",
-        "hint": "Kräfte (F)"
+        "hint": "Kräfte (W)"
       },
       "air": {
         "name": "Luftbewegung",

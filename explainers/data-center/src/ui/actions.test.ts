@@ -118,7 +118,7 @@ describe('chapter actions and dock', () => {
       ['packets', 'N'],
       ['labels', 'L'],
       ['cutaway', 'C'],
-      ['follow', 'F'],
+      ['follow', 'O'],
     ]);
     expect(VIEW_TOGGLES.map((toggle) => toggle.view)).toEqual([...DOCK_VIEW_IDS]);
     VIEW_TOGGLES.forEach((toggle) => {

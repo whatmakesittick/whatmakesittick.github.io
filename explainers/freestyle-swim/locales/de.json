@@ -68,7 +68,7 @@
       "forces": {
         "name": "Kräfte",
         "short": "Kräfte",
-        "hint": "Kräfte an Händen und Körper (F)"
+        "hint": "Kräfte an Händen und Körper (W)"
       },
       "underwater": {
         "name": "Unterwasseransicht",

@@ -27,6 +27,6 @@ export const OIL_RIG_CHOICES: readonly Choice<OilRigStoreState>[] = [
 export const VIEW_TOGGLES: readonly ViewToggle[] = [
   viewToggle('cutaway', 'C', CUTAWAY_ICON),
   viewToggle('mud', 'M', MUD_ICON),
-  viewToggle('flow', 'F', FLOW_ICON),
+  viewToggle('flow', 'W', FLOW_ICON),
   viewToggle('labels', 'L', LABELS_ICON),
 ];

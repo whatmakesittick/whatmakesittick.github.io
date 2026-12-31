@@ -40,8 +40,8 @@ describe('chapter actions and dock', () => {
   it('offers the four view toggles with their keys', () => {
     expect(VIEW_TOGGLES.map((toggle) => [toggle.view, toggle.shortcut])).toEqual([
       ['cutaway', 'C'],
-      ['flow', 'F'],
-      ['zone', 'K'],
+      ['flow', 'W'],
+      ['zone', 'Z'],
       ['labels', 'L'],
     ]);
     expect(CHAINSAW_CHOICES[0].shortcut).toBe('T');

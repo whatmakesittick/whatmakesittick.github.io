@@ -22,7 +22,7 @@
       "flow": {
         "name": "Fluxo de propelentes",
         "short": "Fluxo",
-        "hint": "Fluxo de propelentes (F)"
+        "hint": "Fluxo de propelentes (W)"
       },
       "flame": {
         "name": "Chama",

@@ -27,7 +27,7 @@
       "flow": {
         "name": "电流流动",
         "short": "流动",
-        "hint": "电流流动（F）"
+        "hint": "电流流动（W）"
       },
       "labels": {
         "name": "标注",

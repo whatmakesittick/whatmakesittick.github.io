@@ -97,7 +97,7 @@
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Show the push of the floor and the balance points (F)"
+        "hint": "Show the push of the floor and the balance points (W)"
       },
       "cables": {
         "name": "Cables",

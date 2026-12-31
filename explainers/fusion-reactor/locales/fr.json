@@ -97,7 +97,7 @@
       "fieldLines": {
         "name": "Lignes de champ",
         "short": "Lignes",
-        "hint": "Afficher les lignes de champ magnétique (F)"
+        "hint": "Afficher les lignes de champ magnétique (I)"
       },
       "particles": {
         "name": "Particules",

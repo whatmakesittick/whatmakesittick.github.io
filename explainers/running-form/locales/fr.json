@@ -68,7 +68,7 @@
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Force du sol sur le pied (F)"
+        "hint": "Force du sol sur le pied (W)"
       },
       "formLines": {
         "name": "Axes et angles",
@@ -158,7 +158,7 @@
     },
     "touchdown": {
       "title": "La pose du pied",
-      "p1": "L’image s’arrête sur la <strong>prise de contact</strong>, le premier instant où le pied touche le sol. Le pied se pose devant les hanches, le genou un peu plié, d’environ 11 à 13 degrés, le pied presque à plat ou sur le talon. Les forces et les axes sont affichés : la flèche montre ce que la route exerce sur vous, et la ligne suit le tibia. F et G les désactivent.",
+      "p1": "L’image s’arrête sur la <strong>prise de contact</strong>, le premier instant où le pied touche le sol. Le pied se pose devant les hanches, le genou un peu plié, d’environ 11 à 13 degrés, le pied presque à plat ou sur le talon. Les forces et les axes sont affichés : la flèche montre ce que la route exerce sur vous, et la ligne suit le tibia. W et G les désactivent.",
       "p2": "Un court instant, la route vous repousse vers l’arrière. C’est le <strong>freinage</strong>, et il reste faible. Un <strong>poids du corps</strong>, c’est votre propre poids qui appuie sur le sol. Le freinage atteint au plus 0,2 à 0,4 fois le poids du corps. La poussée vers le haut est bien plus grande, comme le montre le chapitre suivant.",
       "p3": "On peut se poser sur le talon, sur le milieu du pied ou sur l’avant-pied. Environ 9 coureurs amateurs sur 10 se posent sur le talon, sur route, comme 55 à 70 % des marathoniens d’élite à un championnat du monde. Le coureur du modèle se pose du côté du talon, comme le coureur moyen de ces données.",
       "p4": "Rien ne montre qu’un style de pose soit meilleur. Des coureurs aux styles différents dépensaient à peu près la même énergie, et ceux qui se posaient sur le talon et devaient changer en dépensaient plus pendant un temps. Une pose sur le talon donne un premier choc plus net, mais avec des chaussures de course il monte à peu près aussi lentement qu’une pose sur l’avant-pied. On ne sait pas si l’une ou l’autre joue sur les blessures.",
@@ -167,7 +167,7 @@
     },
     "spring": {
       "title": "Le ressort",
-      "p1": "Après la prise de contact, la jambe ne reste pas raide. Le genou plie, le corps s’abaisse et la jambe repousse, comme un ressort avec vous dessus. Dans ces données, le genou plie d’environ 43 à 45 degrés au maximum. Les forces sont affichées ; F les désactive. Faites défiler l’appui avec le curseur et regardez la flèche grandir puis s’effacer.",
+      "p1": "Après la prise de contact, la jambe ne reste pas raide. Le genou plie, le corps s’abaisse et la jambe repousse, comme un ressort avec vous dessus. Dans ces données, le genou plie d’environ 43 à 45 degrés au maximum. Les forces sont affichées ; W les désactive. Faites défiler l’appui avec le curseur et regardez la flèche grandir puis s’effacer.",
       "p2": "La route vous pousse vers le haut avec environ 2,3 à 2,6 fois le poids du corps au maximum, un peu plus aux allures rapides. Le pic arrive un peu avant le milieu de l’appui. Le contact dure environ un quart de seconde : de 0,23 à 0,30 s d’après le calcul du modèle. La ligne de force de la jauge suit la courbe des données elles-mêmes.",
       "p3": "Dans une simulation informatique sur dix coureurs de fond, les muscles de la cuisse assuraient la plus grande part du freinage à l’amortissement, et les muscles du mollet la plus grande part de la poussée. À 5 m/s, le soléaire, un muscle du mollet, poussait vers le haut avec environ 2 fois le poids du corps à lui seul.",
       "p4": "Les tendons aident aussi. Le tendon d’Achille et la voûte plantaire s’étirent tôt dans le pas, stockent de l’énergie et la rendent plus tard, comme une balle qui rebondit. Les muscles travaillent donc moins. On n’a pas trouvé de part fiable, donc cette page ne donne aucun chiffre.",

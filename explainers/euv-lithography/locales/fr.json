@@ -94,7 +94,7 @@
       "follow": {
         "name": "Suivre l’éclair",
         "short": "Suivre",
-        "hint": "Suivre l’éclair (F)"
+        "hint": "Suivre l’éclair (O)"
       }
     }
   },

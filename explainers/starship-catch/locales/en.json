@@ -102,7 +102,7 @@
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Show the forces (F)"
+        "hint": "Show the forces (W)"
       },
       "path": {
         "name": "Flight path",

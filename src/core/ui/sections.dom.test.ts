@@ -84,6 +84,64 @@ describe('reading-line sections beside an expanded stage', () => {
   });
 });
 
+describe('steps between chapters', () => {
+  const expansion = { expanded: false, onChange: () => () => {} };
+  const scrolled = vi.fn();
+
+  beforeEach(() => {
+    vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver);
+    scrolled.mockClear();
+    expansion.expanded = false;
+    vi.stubGlobal('scrollY', 1);
+    document.body.innerHTML = `
+      <section data-stage></section>
+      ${['intro', 'detail', 'end'].map((preset) => `<section class="chapter" data-preset="${preset}"></section>`).join('')}
+    `;
+    for (const element of document.querySelectorAll<HTMLElement>('.chapter')) {
+      element.scrollIntoView = () => scrolled(element.dataset.preset);
+    }
+  });
+
+  afterAll(() => vi.unstubAllGlobals());
+
+  const mount = () => mountSections(document, store, ['intro', 'detail', 'end'], expansion);
+
+  it('counts quick presses from the chapter it is scrolling to', () => {
+    const steps = mount();
+    expect([steps.next(), steps.next(), steps.next()]).toEqual([true, true, false]);
+    expect(steps.previous()).toBe(true);
+    expect(scrolled.mock.calls).toEqual([['detail'], ['end'], ['detail']]);
+    expect(document.activeElement).toBe(chapter('detail'));
+  });
+
+  it('counts from the chapter on the reading line once the page is still', () => {
+    vi.useFakeTimers();
+    const steps = mount();
+    steps.next();
+    latestObserver().cross(chapter('end'));
+    window.dispatchEvent(new Event('scroll'));
+    vi.runAllTimers();
+    vi.useRealTimers();
+    expect(steps.next()).toBe(false);
+    expect(steps.previous()).toBe(true);
+    expect(scrolled.mock.calls).toEqual([['detail'], ['detail']]);
+  });
+
+  it('starts with the first chapter from the top of the page', () => {
+    vi.stubGlobal('scrollY', 0);
+    const steps = mount();
+    expect(steps.previous()).toBe(false);
+    expect(steps.next()).toBe(true);
+    expect(scrolled.mock.calls).toEqual([['intro']]);
+  });
+
+  it('stays where it is while the stage is expanded', () => {
+    expansion.expanded = true;
+    expect(mount().next()).toBe(false);
+    expect(scrolled).not.toHaveBeenCalled();
+  });
+});
+
 describe('chapter lookup', () => {
   it('finds a chapter by its preset', () => {
     document.body.innerHTML = '<section class="chapter" data-preset="detail"></section>';

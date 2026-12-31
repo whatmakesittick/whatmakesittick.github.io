@@ -110,7 +110,7 @@
       "follow": {
         "name": "Seguir o martelo",
         "short": "Seguir",
-        "hint": "Seguir o martelo (F)"
+        "hint": "Seguir o martelo (O)"
       },
       "labels": {
         "name": "Nomes das peças",

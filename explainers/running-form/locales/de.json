@@ -68,7 +68,7 @@
       "forces": {
         "name": "Kräfte",
         "short": "Kräfte",
-        "hint": "Kraft vom Boden am Fuß (F)"
+        "hint": "Kraft vom Boden am Fuß (W)"
       },
       "formLines": {
         "name": "Formlinien",
@@ -158,7 +158,7 @@
     },
     "touchdown": {
       "title": "Das Aufsetzen",
-      "p1": "Das Bild hält beim <strong>Aufsetzen</strong> an, dem ersten Moment, in dem der Fuß die Straße berührt. Der Fuß setzt vor der Hüfte auf, das Knie ist leicht gebeugt, etwa 11 bis 13 Grad, und der Fuß ist fast flach oder landet zuerst mit der Ferse. Kräfte und Formlinien sind eingeschaltet: Der Pfeil zeigt, was die Straße mit dir macht, und die Linie folgt dem Schienbein. Mit F und G schaltest du sie aus.",
+      "p1": "Das Bild hält beim <strong>Aufsetzen</strong> an, dem ersten Moment, in dem der Fuß die Straße berührt. Der Fuß setzt vor der Hüfte auf, das Knie ist leicht gebeugt, etwa 11 bis 13 Grad, und der Fuß ist fast flach oder landet zuerst mit der Ferse. Kräfte und Formlinien sind eingeschaltet: Der Pfeil zeigt, was die Straße mit dir macht, und die Linie folgt dem Schienbein. Mit W und G schaltest du sie aus.",
       "p2": "Für einen Moment schiebt die Straße dich nach hinten. Das ist das <strong>Bremsen</strong>, und es ist klein. Ein <strong>Körpergewicht</strong> ist dein eigenes Gewicht, das auf den Boden drückt. Das Bremsen erreicht höchstens etwa das 0,2- bis 0,4-Fache deines Körpergewichts. Der Druck nach oben ist viel größer, wie das nächste Kapitel zeigt.",
       "p3": "Läufer setzen auf der Ferse, der Fußmitte oder dem Ballen auf. Etwa 9 von 10 Freizeitläufern auf der Straße landen auf der Ferse, bei einer Weltmeisterschaft auch etwa 55 bis 70 Prozent der Spitzenläufer im Marathon. Das Modell landet wie der durchschnittliche Läufer in den Daten auf der Fersenseite.",
       "p4": "Kein Stil beim Aufsetzen ist nachweislich besser. Läufer mit verschiedenen Stilen verbrauchten etwa gleich viel Energie, und Fersenläufer, die zum Wechsel gezwungen wurden, brauchten eine Weile mehr Energie. Beim Fersenlauf ist der erste Stoß schärfer, steigt mit Laufschuhen aber etwa so langsam an wie beim Vorfußlauf. Ob das für Verletzungen eine Rolle spielt, weiß man nicht.",
@@ -167,7 +167,7 @@
     },
     "spring": {
       "title": "Die Feder",
-      "p1": "Nach dem Aufsetzen bleibt das Bein nicht steif. Das Knie beugt sich, der Körper sinkt ein und das Bein drückt zurück, wie eine Feder mit dir obendrauf. In diesen Daten beugt sich das Knie höchstens um etwa 43 bis 45 Grad. Die Kräfte sind eingeschaltet, mit F schaltest du sie aus. Fahr mit dem Zeitregler durch die Stützphase und sieh, wie der Pfeil wächst und schwindet.",
+      "p1": "Nach dem Aufsetzen bleibt das Bein nicht steif. Das Knie beugt sich, der Körper sinkt ein und das Bein drückt zurück, wie eine Feder mit dir obendrauf. In diesen Daten beugt sich das Knie höchstens um etwa 43 bis 45 Grad. Die Kräfte sind eingeschaltet, mit W schaltest du sie aus. Fahr mit dem Zeitregler durch die Stützphase und sieh, wie der Pfeil wächst und schwindet.",
       "p2": "Auf dem Höhepunkt drückt die Straße mit etwa dem 2,3- bis 2,6-Fachen deines Körpergewichts nach oben, bei höherem Tempo etwas mehr. Dieser Höhepunkt kommt etwas vor der Mitte der Stützphase. Der Bodenkontakt dauert etwa eine Viertelsekunde, nach der Rechnung des Modells 0,23 bis 0,30 s. Die Kraftzeile in der Leiste folgt der Kurve aus den Daten selbst.",
       "p3": "In einer Computersimulation mit zehn Langstreckenläufern bremsten beim Aufsetzen vor allem die Oberschenkelmuskeln, und den größten Teil des Abdrucks leisteten die Wadenmuskeln. Bei 5 m/s drückte der Soleus, ein Wadenmuskel, allein mit etwa dem Doppelten des Körpergewichts nach oben.",
       "p4": "Auch die Sehnen helfen. Achillessehne und Fußgewölbe dehnen sich früh im Schritt, speichern Energie und geben sie später zurück, wie ein springender Ball. Das erspart deinen Muskeln Arbeit. Einen verlässlichen Anteil hat man nicht gefunden, darum zeigt diese Seite keine Zahl.",

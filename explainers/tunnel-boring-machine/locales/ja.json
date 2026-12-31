@@ -97,7 +97,7 @@
       "forces": {
         "name": "力の矢印",
         "short": "力",
-        "hint": "力の矢印を表示（F）"
+        "hint": "力の矢印を表示（W）"
       },
       "labels": {
         "name": "ラベル",

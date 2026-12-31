@@ -68,7 +68,7 @@
       "forces": {
         "name": "受力",
         "short": "受力",
-        "hint": "手和身体受的力（F）"
+        "hint": "手和身体受的力（W）"
       },
       "underwater": {
         "name": "透明水",

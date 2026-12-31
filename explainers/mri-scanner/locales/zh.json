@@ -87,7 +87,7 @@
       "fieldLines": {
         "name": "磁力线",
         "short": "磁场",
-        "hint": "磁力线（F）"
+        "hint": "磁力线（I）"
       },
       "labels": {
         "name": "标注",

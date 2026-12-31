@@ -46,7 +46,7 @@
       "flow": {
         "name": "完井投产",
         "short": "投产",
-        "hint": "完井投产（F）"
+        "hint": "完井投产（W）"
       },
       "labels": {
         "name": "标注",

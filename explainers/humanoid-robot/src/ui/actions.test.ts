@@ -45,7 +45,7 @@ describe('humanoid robot dock', () => {
   it('toggles shell, forces, cables and labels with their own keys and icons', () => {
     expect(VIEW_TOGGLES.map(({ view, shortcut }) => `${view}:${shortcut}`)).toEqual([
       'shell:S',
-      'forces:F',
+      'forces:W',
       'cables:C',
       'labels:L',
     ]);

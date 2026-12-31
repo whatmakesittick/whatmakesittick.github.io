@@ -4,7 +4,7 @@ import { DOCK_VIEW_IDS, MACHINE_IDS } from '../ids';
 import { createEuvStore } from '../state';
 import { EUV_CHOICES, VIEW_TOGGLES } from './dock';
 
-const SHORTCUTS = ['B', 'L', 'C', 'I', 'F'];
+const SHORTCUTS = ['B', 'L', 'C', 'I', 'O'];
 
 describe('euv dock', () => {
   it('offers one machine choice with three options', () => {

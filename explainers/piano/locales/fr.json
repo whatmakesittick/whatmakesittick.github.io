@@ -110,7 +110,7 @@
       "follow": {
         "name": "Suivre le marteau",
         "short": "Suivre",
-        "hint": "Suivre le marteau (F)"
+        "hint": "Suivre le marteau (O)"
       },
       "labels": {
         "name": "Étiquettes",

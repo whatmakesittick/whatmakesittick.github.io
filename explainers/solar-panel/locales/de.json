@@ -27,7 +27,7 @@
       "flow": {
         "name": "Stromfluss",
         "short": "Fluss",
-        "hint": "Stromfluss (F)"
+        "hint": "Stromfluss (W)"
       },
       "labels": {
         "name": "Beschriftungen",

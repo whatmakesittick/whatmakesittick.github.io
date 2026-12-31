@@ -80,7 +80,7 @@
       "forces": {
         "name": "Fuerzas",
         "short": "Fuerzas",
-        "hint": "Peso, empuje y resistencia del aire (F)"
+        "hint": "Peso, empuje y resistencia del aire (W)"
       },
       "centreOfMass": {
         "name": "Centro de masas",

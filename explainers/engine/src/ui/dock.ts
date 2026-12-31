@@ -42,5 +42,5 @@ export const VIEW_TOGGLES: readonly ViewToggle[] = [
     '<circle cx="8" cy="15" r="4" /><circle cx="15.5" cy="9" r="4.5" /><circle cx="17" cy="18" r="2" />',
   ),
   viewToggle('labels', 'L', LABELS_ICON),
-  viewToggle('flow', 'F', '<path d="M4 8h13M14 5l3 3-3 3M20 16H7M10 13l-3 3 3 3" />'),
+  viewToggle('flow', 'W', '<path d="M4 8h13M14 5l3 3-3 3M20 16H7M10 13l-3 3 3 3" />'),
 ];

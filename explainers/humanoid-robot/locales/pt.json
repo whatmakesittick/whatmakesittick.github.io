@@ -97,7 +97,7 @@
       "forces": {
         "name": "Forças",
         "short": "Forças",
-        "hint": "Mostrar a reação do solo e os pontos de equilíbrio (F)"
+        "hint": "Mostrar a reação do solo e os pontos de equilíbrio (W)"
       },
       "cables": {
         "name": "Cabos",

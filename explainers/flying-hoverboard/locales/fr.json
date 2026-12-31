@@ -80,7 +80,7 @@
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Poids, poussée et traînée (F)"
+        "hint": "Poids, poussée et traînée (W)"
       },
       "centreOfMass": {
         "name": "Centre de gravité",

@@ -48,6 +48,6 @@ export const VIEW_TOGGLES: readonly ViewToggle<DockViewId>[] = [
   viewToggle('wave', 'W', WAVE_ICON),
   viewToggle('inset', 'I', INSET_ICON),
   viewToggle('ghost', 'G', GHOST_ICON),
-  viewToggle('follow', 'F', FOLLOW_ICON),
+  viewToggle('follow', 'O', FOLLOW_ICON),
   viewToggle('labels', 'L', LABELS_ICON),
 ];

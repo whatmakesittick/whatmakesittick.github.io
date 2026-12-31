@@ -97,7 +97,7 @@
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Afficher la poussée du sol et les points d’équilibre (F)"
+        "hint": "Afficher la poussée du sol et les points d’équilibre (W)"
       },
       "cables": {
         "name": "Câbles",

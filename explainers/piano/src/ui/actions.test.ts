@@ -126,7 +126,7 @@ describe('chapter actions and dock', () => {
       ['wave', 'W'],
       ['inset', 'I'],
       ['ghost', 'G'],
-      ['follow', 'F'],
+      ['follow', 'O'],
       ['labels', 'L'],
     ]);
     expect(VIEW_TOGGLES.map((toggle) => toggle.view)).toEqual([...DOCK_VIEW_IDS]);

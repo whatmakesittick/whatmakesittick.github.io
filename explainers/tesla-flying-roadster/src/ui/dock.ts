@@ -49,7 +49,7 @@ export const THRUSTER_CAR_CHOICES: readonly Choice<ThrusterCarStoreState>[] = [
 
 export const VIEW_TOGGLES: readonly ViewToggle<ViewId>[] = [
   viewToggle('nozzles', 'N', NOZZLES_ICON),
-  viewToggle('forces', 'F', FORCES_ICON),
+  viewToggle('forces', 'W', FORCES_ICON),
   viewToggle('tank', 'T', TANK_ICON),
   viewToggle('ghost', 'G', GHOST_ICON),
   viewToggle('labels', 'L', LABELS_ICON),

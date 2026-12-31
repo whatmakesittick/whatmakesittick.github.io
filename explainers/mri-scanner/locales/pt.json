@@ -87,7 +87,7 @@
       "fieldLines": {
         "name": "Linhas de campo",
         "short": "Campo",
-        "hint": "Linhas de campo (F)"
+        "hint": "Linhas de campo (I)"
       },
       "labels": {
         "name": "Rótulos",

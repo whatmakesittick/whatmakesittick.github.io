@@ -88,7 +88,7 @@
       "forces": {
         "name": "Forces",
         "short": "Forces",
-        "hint": "Afficher le poids et la portance sous forme de flèches (F)"
+        "hint": "Afficher le poids et la portance sous forme de flèches (W)"
       },
       "airflow": {
         "name": "Flux d’air",

@@ -54,7 +54,7 @@
       "flow": {
         "name": "Flux des gaz",
         "short": "Flux",
-        "hint": "Flux des gaz (F)"
+        "hint": "Flux des gaz (W)"
       }
     }
   },

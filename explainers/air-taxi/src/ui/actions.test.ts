@@ -42,7 +42,7 @@ describe('air taxi dock', () => {
 
   it('toggles forces, airflow, cutaway and labels with their own keys and icons', () => {
     expect(VIEW_TOGGLES.map(({ view, shortcut }) => `${view}:${shortcut}`)).toEqual([
-      'forces:F',
+      'forces:W',
       'airflow:A',
       'cutaway:C',
       'labels:L',

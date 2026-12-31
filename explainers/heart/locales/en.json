@@ -22,7 +22,7 @@
       "flow": {
         "name": "Blood flow",
         "short": "Flow",
-        "hint": "Blood flow (F)"
+        "hint": "Blood flow (W)"
       },
       "conduction": {
         "name": "Electrical system",

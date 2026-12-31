@@ -1,4 +1,4 @@
-import type { Choice, ViewToggle } from '@core/explainer';
+import type { Choice, ExtraShortcut, ViewToggle } from '@core/explainer';
 import { LABELS_ICON } from '@core/ui/icons';
 import { parseOption } from '@core/ui/parse';
 import { viewToggle } from '@core/ui/viewToggles';
@@ -44,7 +44,12 @@ export const VIEW_TOGGLES: readonly ViewToggle[] = [
   viewToggle('reverser', 'D', REVERSER_ICON),
 ];
 
-export const ENGINE_SHORTCUTS: Readonly<Record<string, (state: EngineStoreState) => void>> = {
-  '[': (state) => state.setThrust(state.thrust - LEVER_NUDGE),
-  ']': (state) => state.setThrust(state.thrust + LEVER_NUDGE),
-};
+export const ENGINE_SHORTCUTS: readonly ExtraShortcut<EngineStoreState>[] = [
+  {
+    labelKey: 'gauge.lever',
+    keys: {
+      '[': (state) => state.setThrust(state.thrust - LEVER_NUDGE),
+      ']': (state) => state.setThrust(state.thrust + LEVER_NUDGE),
+    },
+  },
+];
