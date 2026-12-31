@@ -62,7 +62,6 @@ function uniformsOf(strands: number, table: Texture, rays: Texture) {
     uTints: { value: new Matrix4() },
     uGlobe: { value: new Vector4() },
     uShimmer: { value: 0 },
-    uLift: { value: 1 },
     uStrands: { value: Array.from({ length: strands }, () => new Vector4()) },
     uReach: { value: Array.from({ length: strands }, () => new Vector4()) },
   };

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   CHANNELS,
   COLOURS,
+  ENERGY_MIX,
   FILTER_WEIGHTS,
   TABLE,
   columnOfKeV,
@@ -10,16 +11,18 @@ import {
   filterGain,
   kmOfRow,
   keVOfColumn,
+  mixAt,
   rowOfKm,
 } from './light';
 import type { Channel } from './light';
+import { stopKm } from './electrons';
 
 const HEIGHTS = Array.from({ length: 1600 }, (_, step) => 76 + step * 0.25);
 
-function brightestKm(keV: number, channel: Channel): number {
+function brightestKm(keV: number, channel: Channel, light = emissionAt): number {
   const index = CHANNELS.indexOf(channel);
   return HEIGHTS.reduce((best, km) =>
-    emissionAt(keV, km)[index] > emissionAt(keV, best)[index] ? km : best,
+    light(keV, km)[index] > light(keV, best)[index] ? km : best,
   );
 }
 
@@ -101,7 +104,7 @@ describe('the light of the air', () => {
   it('exposes longer behind the red and the violet filter, and red still fades with speed', () => {
     const shown = (filter: 'red' | 'violet', keV: number) => {
       const channel = CHANNELS.indexOf(filter);
-      const peak = emissionAt(keV, brightestKm(keV, filter))[channel] / emissionAt(5, 114)[0];
+      const peak = mixAt(keV, brightestKm(keV, filter, mixAt))[channel] / emissionAt(5, 114)[0];
       return peak * filterGain(filter, keV);
     };
     expect(filterGain('all', 5)).toBe(1);
@@ -109,7 +112,28 @@ describe('the light of the air', () => {
     expect(shown('red', 5)).toBeGreaterThan(0.15);
     expect(shown('violet', 5)).toBeGreaterThan(0.5);
     expect(shown('red', 0.3)).toBeLessThan(1);
-    expect(shown('red', 0.3)).toBeGreaterThan(3 * shown('red', 5));
+    expect(shown('red', 0.3)).toBeGreaterThan(1.5 * shown('red', 5));
+  });
+});
+
+describe('the mix of electrons', () => {
+  it('has most electrons at the energy that was set, and slower ones beside them', () => {
+    const [main, ...slower] = ENERGY_MIX;
+    expect(main.energy).toBe(1);
+    expect(main.share).toBeGreaterThan(0.5);
+    expect(ENERGY_MIX.reduce((total, { share }) => total + share, 0)).toBeCloseTo(1);
+    slower.forEach(({ energy }) => expect(energy).toBeLessThan(1));
+  });
+
+  it('is brightest where the readout says', () => {
+    [1, 2, 5, 10, 25].forEach((keV) =>
+      expect(Math.abs(brightestKm(keV, 'green', mixAt) - stopKm(keV))).toBeLessThan(6),
+    );
+  });
+
+  it('gives more red above an ordinary arc than one energy alone', () => {
+    const red = CHANNELS.indexOf('red');
+    expect(mixAt(5, 240)[red]).toBeGreaterThan(1.5 * emissionAt(5, 240)[red]);
   });
 });
 

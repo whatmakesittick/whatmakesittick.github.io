@@ -31,7 +31,6 @@ export const BAND_FRAGMENT = /* glsl */ `
 uniform vec3 uTone;
 uniform vec4 uGlobe;
 uniform mat4 uTints;
-uniform float uLift;
 uniform float uShimmer;
 uniform float uRed;
 varying vec3 vWay;
@@ -61,7 +60,7 @@ void main() {
     float under = smoothstep(-.02, .34, share) * smoothstep(1.3, .8, share);
     float much = wide * wide * (1. - .8 * under) * (.15 + 1.2 * noise(at * vec2(1.3, 3.) + 9.));
     float exposed = max(uTints[0].g, max(uTints[1].r, 1e-4));
-    gl_FragColor = vec4(uTints[1].rgb / exposed * (uLift * uRed * night * much / across), 1.);
+    gl_FragColor = vec4(uTints[1].rgb / exposed * (uRed * night * much / across), 1.);
     return;
   }
   float ragged = .72 + .5 * noise(vec2(at.x * 1.9, 3.)) + .3 * (noise(vec2(at.x * 7., slow)) - .5);

@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { runNow } from '@core/scene/pacing';
 import { PHONE_PAGE } from '@core/scene/stages.testkit';
 import type { Inputs } from '../../ids';
-import { CHURCHILL, OPENING, assemblyStateOf } from '../../model';
+import { CHURCHILL, NIGHT_ENERGY_STEP, OPENING, assemblyStateOf } from '../../model';
 import { cameraFor } from '../framing.testkit';
 import { lightOnGround } from '../ground/skyLight';
 import { earthToGround, siteOn } from '../stage';
@@ -118,6 +118,13 @@ describe('the aurora', () => {
     expect(drawAt(47)).toBe(0);
     aurora.advance(0.1, true);
     expect(drawAt(47)).toBeGreaterThan(0);
+  });
+
+  it('shows the same sky when the reader picks the energy that is there already', () => {
+    open(47);
+    const before = lightAt(47).toArray();
+    expect(lightAt(47, { energyStep: NIGHT_ENERGY_STEP }).toArray()).toEqual(before);
+    expect(lightAt(47, { energyStep: 0 }).toArray()).not.toEqual(before);
   });
 
   it('smears the folds when the camera stays open for long', () => {

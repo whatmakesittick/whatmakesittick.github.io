@@ -17,7 +17,7 @@ export const FIELD_LINES = {
   hush: 0.35,
 } as const;
 
-export const RED_TOPS = { near: 0.62, far: 1.1, fromKm: 120, fullKm: 280 } as const;
+export const RED_TOPS = { near: 1, far: 1.6, fromKm: 120, fullKm: 280 } as const;
 
 export const LAYERS = {
   solids: 1,

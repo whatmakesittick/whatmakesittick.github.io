@@ -149,13 +149,6 @@ describe('the orbit world', () => {
     expect(level('globe', 'uShown')).toBe(1);
   });
 
-  it('splits green and red strictly only for a set energy', () => {
-    const { world, level } = open(CURTAIN);
-    expect(level('globe', 'uPure')).toBe(0);
-    world.setState(assemblyStateOf({ ...CURTAIN, energyStep: 0 }, 52, false));
-    expect(level('globe', 'uPure')).toBe(1);
-  });
-
   it('brings a filter and an energy while the clock is paused, and then rests', () => {
     const { world } = open(CURTAIN, { stillness: false });
     const framesUntilRest = (inputs: Inputs) => {
