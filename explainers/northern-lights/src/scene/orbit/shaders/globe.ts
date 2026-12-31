@@ -185,7 +185,7 @@ vec3 filmed(vec3 light) {
   if (uPure * warm <= 0.) return many;
   float red = smoothstep(.5, -.45, lead) * warm;
   vec3 split = mix(vec3(.1, 1., .42), vec3(.95, .06, .13), red) * max(light.r, light.g) * (1. - 1.3 * red * (1. - red));
-  return mix(many, auroraFilm(split), uPure * warm * smoothstep(.02, .3, red));
+  return mix(many, auroraFilm(split), uPure * warm * smoothstep(.95, .7, lead));
 }
 void main() {
   vec3 way = normalize(vWay);
