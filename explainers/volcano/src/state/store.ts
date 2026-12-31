@@ -14,6 +14,7 @@ import type {
 } from '../ids';
 import {
   LAUNCH_RANGE,
+  OPENING,
   PIECE_RANGE,
   RECORDS,
   REST_UNITS,
@@ -62,6 +63,8 @@ export const AT_KILAUEA = {
   volcano: 'kilauea',
 } as const satisfies Partial<ChapterSetup>;
 
+const FROTH = { look: 'cut', depthM: OPENING.depthM } as const satisfies Partial<ChapterSetup>;
+
 const CALM = { ...AT_KILAUEA, watch: null } as const satisfies Partial<ChapterSetup>;
 
 function restAt(phase: number, { playing, pausedByPreset }: VolcanoStoreState): Change {
@@ -83,7 +86,7 @@ function timedWatch(watch: TimedWatchId, state: VolcanoStoreState): Change {
 function watchChange(watch: WatchId, state: VolcanoStoreState): Change {
   switch (watch) {
     case 'froth':
-      return { ...CALM, look: 'cut', ...restAt(unitOf('peak'), state) };
+      return { ...CALM, ...FROTH, ...restAt(unitOf('peak'), state) };
     case 'overflow':
       return { look: 'whole', ...timedWatch(watch, state) };
     case 'stop':

@@ -16,7 +16,7 @@ export const VIEW_LABELS: Readonly<Record<CameraView, LabelSet>> = {
   },
   pipe: {
     wide: ['conduit', 'firstBubbles', 'fragmentation', 'closeUp'],
-    small: ['firstBubbles', 'fragmentation', 'closeUp'],
+    small: ['firstBubbles', 'fragmentation'],
   },
   throat: {
     wide: ['southFountain', 'northFountain', 'conduit', 'fragmentation', 'eiffel'],

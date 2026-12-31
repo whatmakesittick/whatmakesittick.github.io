@@ -20,6 +20,7 @@ const MM_PER_M = 1000;
 const SECONDS_PER_MINUTE = 60;
 const TWO_DIGITS = 2;
 const TENTHS = 1;
+const A_TENTH = 0.1;
 const HUNDREDTHS = 2;
 
 const OUTPUT_STEP = 10;
@@ -53,8 +54,9 @@ export function tiltOfText(microradians: number): string {
 }
 
 export function rimText(centimetres: number): string {
-  const tenths = Math.round(centimetres * 10) / 10 + 0;
-  return t('units.centimetres', { value: withMinus(formatFixed(tenths, TENTHS)) });
+  const shown = rounded(centimetres, A_TENTH);
+  const digits = shown === 0 ? 0 : TENTHS;
+  return t('units.centimetres', { value: withMinus(formatFixed(shown, digits)) });
 }
 
 export function dayOutput(minutes: number): string {

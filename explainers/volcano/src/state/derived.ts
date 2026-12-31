@@ -62,7 +62,9 @@ export function southFountainM(state: MomentSource): number {
 }
 
 export function tallestShownM(state: MomentSource): number {
-  return Math.max(southFountainM(state), shownFountainM(state, 'north', liveMinutes(state)));
+  const south = southFountainM(state);
+  if (state.launchMs !== null) return south;
+  return Math.max(south, shownFountainM(state, 'north', liveMinutes(state)));
 }
 
 export function isFountain(heightM: number): boolean {

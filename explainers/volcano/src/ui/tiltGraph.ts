@@ -125,6 +125,10 @@ function plotOf(context: CanvasRenderingContext2D, { width, height }: CanvasFram
   };
 }
 
+function unitName(): string {
+  return t('units.tilt', { value: '' }).trim();
+}
+
 function paintTilts(context: CanvasRenderingContext2D, plot: Plot): void {
   context.lineWidth = WIDTH.thin;
   context.fillStyle = THEME.muted;
@@ -139,6 +143,9 @@ function paintTilts(context: CanvasRenderingContext2D, plot: Plot): void {
     ]);
     context.fillText(formatNumber(tilt), plot.left - TEXT_GAP, y);
   });
+  context.textAlign = 'left';
+  context.textBaseline = 'bottom';
+  context.fillText(unitName(), 0, plot.top - TEXT_GAP / 2);
 }
 
 function paintDays(context: CanvasRenderingContext2D, plot: Plot): void {
