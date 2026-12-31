@@ -54,6 +54,26 @@ void main() {
 }
 `;
 
+const SOFTEN_FRAGMENT = /* glsl */ `
+uniform sampler2D uFrom;
+uniform vec2 uStep;
+varying vec2 vAt;
+vec3 kept(vec2 at) {
+  vec3 light = texture2D(uFrom, at).rgb;
+  return light / (1. + .22 * max(light.r, max(light.g, light.b)));
+}
+void main() {
+  vec3 sum = kept(vAt) * .1963;
+  for (int side = -1; side <= 1; side += 2) {
+    vec2 step = uStep * float(side);
+    sum += kept(vAt + step * 1.411) * .2969;
+    sum += kept(vAt + step * 3.294) * .0945;
+    sum += kept(vAt + step * 5.176) * .0104;
+  }
+  gl_FragColor = vec4(sum, 1.);
+}
+`;
+
 const JOIN_FRAGMENT = /* glsl */ `
 uniform sampler2D uNear, uWide;
 varying vec2 vAt;
@@ -104,11 +124,11 @@ export function buildGlow(tracker: ResourceTracker, from: Texture): Glow {
     mesh.frustumCulled = false;
     return { into: tracker.track(picture()), share, scene: new Scene().add(mesh), mesh, resize };
   };
-  const blur = (source: Texture, share: number): Pass[] => {
+  const blur = (source: Texture, share: number, first = BLUR_FRAGMENT): Pass[] => {
     const steps = [new Vector2(), new Vector2()];
     const across = cover(
       share,
-      BLUR_FRAGMENT,
+      first,
       { uFrom: { value: source }, uStep: { value: steps[0] } },
       () => steps[0].set(1 / across.into.width, 0),
     );
@@ -120,7 +140,7 @@ export function buildGlow(tracker: ResourceTracker, from: Texture): Glow {
     );
     return [across, down];
   };
-  const near = blur(from, NEAR_SHARE);
+  const near = blur(from, NEAR_SHARE, SOFTEN_FRAGMENT);
   const wide = blur(near[1].into.texture, WIDE_SHARE);
   const join = cover(NEAR_SHARE, JOIN_FRAGMENT, {
     uNear: { value: near[1].into.texture },

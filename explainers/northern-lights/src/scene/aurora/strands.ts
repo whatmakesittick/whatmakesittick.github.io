@@ -60,7 +60,7 @@ export const STRANDS: readonly Strand[] = [
   veil(1),
   ...[2, 3, 4].flatMap((arc) => [core(arc), veil(arc)]),
   ...PATCH_ASIDE_KM.map((aside) =>
-    veil(PATCH_ARC, { aside, light: 0.4, thickKm: 16, rays: 0.6, energy: 1, hem: 0.2 }),
+    veil(PATCH_ARC, { aside, light: 0.4, thickKm: 16, rays: 0.6, energy: 0.55, hem: 0 }),
   ),
 ];
 
