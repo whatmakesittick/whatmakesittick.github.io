@@ -1,7 +1,7 @@
 import { withAlpha } from '@core/color';
 import { formatNumber } from '@core/format';
 import { t } from '@core/i18n';
-import { CanvasSurface, canvasFont, widestText } from '@core/ui/canvasSurface';
+import { canvasFont, widestText } from '@core/ui/canvasSurface';
 import type { CanvasFrame } from '@core/ui/canvasSurface';
 import type { Disposer } from '@core/ui/disposers';
 import { requireElement } from '@core/ui/dom';
@@ -24,6 +24,7 @@ import type { VolcanoStore } from '../state';
 import { THEME } from '../theme';
 import { fillDot, strokeLine } from './canvasPen';
 import type { Spot } from './canvasPen';
+import { fitToShownHeight } from './fittedSurface';
 
 const GRAPH_CANVAS = '[data-graph="tilt"] canvas';
 
@@ -244,7 +245,7 @@ export function paintTiltGraph(
 }
 
 export function mountTiltGraph(root: ParentNode, store: VolcanoStore): Disposer {
-  const surface = new CanvasSurface(requireElement<HTMLCanvasElement>(root, GRAPH_CANVAS));
+  const surface = fitToShownHeight(requireElement<HTMLCanvasElement>(root, GRAPH_CANVAS));
   const stopWatching = watchLocalized(
     store,
     ({ phase }) => phase,

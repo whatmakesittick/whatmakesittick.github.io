@@ -109,8 +109,8 @@
     </div>
     <dl class="range-widget__readouts">
       <div>
-        <dt data-i18n="chapters.gas.pressure">Pressure</dt>
-        <dd class="number" data-readout="depthPressure">about 8.8 times normal air pressure</dd>
+        <dt data-i18n="chapters.gas.state">What it looks like</dt>
+        <dd class="number" data-readout="depthState">a froth of growing bubbles</dd>
       </div>
       <div>
         <dt data-i18n="chapters.gas.bubbles">Share of bubbles</dt>
@@ -121,8 +121,8 @@
         <dd class="number" data-readout="depthDensity">about 1,000 kg</dd>
       </div>
       <div>
-        <dt data-i18n="chapters.gas.state">What it looks like</dt>
-        <dd class="number" data-readout="depthState">a froth of growing bubbles</dd>
+        <dt data-i18n="chapters.gas.pressure">Pressure</dt>
+        <dd class="number" data-readout="depthPressure">about 8.8 times normal air pressure</dd>
       </div>
     </dl>
   </div>
@@ -438,6 +438,20 @@
     and read off the days when this should happen. You can do the same here. The slider takes you
     back into the 22 quiet days before this fountain, and for each day the chart draws the line.
   </p>
+  <figure class="tilt-graph" data-graph="tilt">
+    <canvas
+      class="tilt-graph__canvas"
+      width="320"
+      height="220"
+      role="img"
+      data-i18n-attr="aria-label:chapters.forecast.chart"
+    ></canvas>
+    <figcaption class="tilt-graph__legend">
+      <span data-series="measured" data-i18n="chapters.forecast.legendMeasured">measured</span
+      ><span data-series="line" data-i18n="chapters.forecast.legendLine">our line</span
+      ><span data-series="window" data-i18n="chapters.forecast.legendWindow">our forecast</span>
+    </figcaption>
+  </figure>
   <div class="range-widget">
     <div class="range-widget__header">
       <label for="forecast-day" data-i18n="chapters.forecast.day"
@@ -472,20 +486,6 @@
       </div>
     </dl>
   </div>
-  <figure class="tilt-graph" data-graph="tilt">
-    <canvas
-      class="tilt-graph__canvas"
-      width="320"
-      height="220"
-      role="img"
-      data-i18n-attr="aria-label:chapters.forecast.chart"
-    ></canvas>
-    <figcaption class="tilt-graph__legend">
-      <span data-series="measured" data-i18n="chapters.forecast.legendMeasured">measured</span
-      ><span data-series="line" data-i18n="chapters.forecast.legendLine">our line</span
-      ><span data-series="window" data-i18n="chapters.forecast.legendWindow">our forecast</span>
-    </figcaption>
-  </figure>
   <p data-i18n-html="sections.forecast.p4">
     Did you see how the forecast moves? On day 5 it says 5 to 7 February, but the real fountain came
     more than a week later. The ground rises fastest in the first days and then slows down, so an

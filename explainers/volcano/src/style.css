@@ -26,7 +26,7 @@
   text-wrap: balance;
 }
 
-.chapter :is(.chip-row, .readouts, .tilt-graph) + p {
+.chapter :is(.chip-row, .readouts) + p {
   margin-top: 18px;
 }
 
@@ -44,7 +44,12 @@
   --tone: var(--volcano-window);
 }
 
-.range-widget__readouts > :has([data-readout='depthState'], [data-readout='forecastWindow']) {
+.range-widget__readouts
+  > :has(
+    [data-readout='depthState'],
+    [data-readout='depthPressure'],
+    [data-readout='forecastWindow']
+  ) {
   grid-column: 1 / -1;
 }
 
@@ -220,4 +225,45 @@
 
 .tilt-graph__legend [data-series='window']::before {
   height: 11px;
+}
+
+@media (max-width: 899px) {
+  .tilt-graph {
+    margin: 16px 0 12px;
+  }
+
+  .tilt-graph + .range-widget {
+    margin-top: 12px;
+  }
+
+  .tilt-graph__canvas {
+    height: 150px;
+    aspect-ratio: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .range-widget {
+    gap: 8px;
+    padding-top: 12px;
+  }
+
+  .range-widget__header {
+    gap: 2px 12px;
+    line-height: 1.35;
+  }
+
+  .range-widget__header output {
+    font-size: 0.9375rem;
+  }
+
+  .range-widget__readouts dd {
+    margin-top: 0;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .range-widget:has([data-control='depth']) .range-widget__readouts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

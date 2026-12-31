@@ -1,5 +1,4 @@
 import { withAlpha } from '@core/color';
-import { CanvasSurface } from '@core/ui/canvasSurface';
 import type { CanvasFrame } from '@core/ui/canvasSurface';
 import type { Disposer } from '@core/ui/disposers';
 import { watch } from '@core/ui/subscribe';
@@ -10,6 +9,7 @@ import type { VolcanoStore, VolcanoStoreState } from '../state';
 import { THEME } from '../theme';
 import { fillDot, strokeLine } from './canvasPen';
 import type { Spot } from './canvasPen';
+import { fitToShownHeight } from './fittedSurface';
 
 export const CHART_SIZE = { width: 180, height: 64 } as const;
 export const CHART_RANGE = { lowest: -6, highest: 34 } as const;
@@ -75,23 +75,12 @@ function markedUnit(state: VolcanoStoreState): number | null {
 
 export function mountTiltChart(canvas: HTMLCanvasElement, store: VolcanoStore): Disposer {
   Object.assign(canvas, CHART_SIZE);
-  const surface = new CanvasSurface(canvas);
-  let shownHeight = 0;
-  const draw = (unit: number | null): void =>
-    surface.paint((context, frame) => {
-      const height = shownHeight || frame.height;
-      context.scale(1, frame.height / height);
-      paintTiltChart(context, { width: frame.width, height }, unit);
-    });
-  const sizing = new ResizeObserver((entries) => {
-    shownHeight = entries.at(-1)?.contentRect.height ?? shownHeight;
-    draw(markedUnit(store.getState()));
-  });
-  sizing.observe(canvas);
-  const stopWatching = watch(store, markedUnit, draw);
+  const surface = fitToShownHeight(canvas);
+  const stopWatching = watch(store, markedUnit, (unit) =>
+    surface.paint((context, frame) => paintTiltChart(context, frame, unit)),
+  );
   return () => {
     stopWatching();
-    sizing.disconnect();
     surface.dispose();
   };
 }
