@@ -10,7 +10,7 @@ import type { PartContext, SceneUnit } from './context';
 import { Easing } from './easing';
 
 const IN_FRONT = 2.8;
-const LABEL_UP = 0.14;
+const LABEL_UP = 0.02;
 
 export interface Tower extends SceneUnit {
   readonly mesh: Mesh;
