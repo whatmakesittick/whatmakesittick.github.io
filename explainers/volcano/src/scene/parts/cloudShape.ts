@@ -1,5 +1,5 @@
 import type { ColorRepresentation } from 'three';
-import type { Point } from '../../ids';
+import type { Direction, Point } from '../../ids';
 
 export interface CloudCap {
   readonly atM: number;
@@ -16,6 +16,7 @@ export interface CloudShape {
   readonly topM: number;
   readonly growth: number;
   readonly bend: number;
+  readonly seed: number;
   readonly cap: CloudCap | null;
 }
 
@@ -39,6 +40,9 @@ export interface CloudLook {
   readonly density: number;
   readonly thinStart: number;
   readonly thinEnd: number;
+  readonly fade: number;
+  readonly yields: boolean;
+  readonly key: Direction;
   readonly pace: number;
   readonly grain: number;
   readonly curl: number;
@@ -56,6 +60,7 @@ export interface CloudRoom {
   readonly high: Point;
 }
 
+export const CAP_DRIFT = 0.24;
 const PUFF_ROOM = 1.45;
 const BEND_ROOM = 1.3;
 const TOP_ROOM = 1.05;
@@ -70,7 +75,8 @@ export function cloudRoom(
 ): CloudRoom {
   const ashReach = ash.amount > 0 ? ash.reachM * ASH.reach : 0;
   const dustReach = dust.amount > 0 ? dust.fromM + dust.reachM : 0;
-  const reach = Math.max(bend * topM * BEND_ROOM, ashReach, dustReach);
+  const lean = bend * topM * BEND_ROOM + (cap ? cap.spreadM * CAP_DRIFT : 0);
+  const reach = Math.max(lean, ashReach, dustReach);
   const side =
     Math.hypot(...span) +
     Math.max(

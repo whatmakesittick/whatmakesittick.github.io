@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cloudRoom } from './cloudShape';
+import { CAP_DRIFT, cloudRoom } from './cloudShape';
 import type { CloudShape } from './cloudShape';
 
 const SHAPE: CloudShape = {
@@ -10,6 +10,7 @@ const SHAPE: CloudShape = {
   topM: 3200,
   growth: 0.24,
   bend: 0.5,
+  seed: 0,
   cap: null,
 };
 const ASH = { amount: 0.01, fromM: 170, reachM: 430, wideM: 50 };
@@ -32,6 +33,18 @@ describe('cloud room', () => {
     expect(Math.max(low[0], low[2])).toBeLessThan(-cap.spreadM);
     expect(Math.min(high[0], high[2])).toBeGreaterThan(cap.spreadM);
     expect(high[1]).toBeGreaterThan(cap.atM + cap.thickM);
+  });
+
+  it('makes room for an umbrella that drifts with the wind', () => {
+    const cap = { atM: 24_000, thickM: 3000, spreadM: 20_000, settled: 1 };
+    const { low, high } = cloudRoom(
+      { ...SHAPE, from: [0, 0, 0], topM: cap.atM, bend: 0, cap },
+      { ash: ASH, dust: DUST },
+      SOUTHWEST,
+    );
+    const drift = cap.spreadM * CAP_DRIFT * Math.SQRT1_2;
+    expect(-low[0] - high[0]).toBeCloseTo(drift);
+    expect(high[2] + low[2]).toBeCloseTo(drift);
   });
 
   it('leaves no room for ash and dust that are switched off', () => {

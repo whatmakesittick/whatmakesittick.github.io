@@ -212,7 +212,10 @@ export function* composeVolcano(
       terrain.lay(fine);
       riders.place();
     },
-    warmUp: (compile) => compileHidden(root, compile),
+    warmUp(compile) {
+      compileHidden(root, compile);
+      plume.cloud.warmUp();
+    },
     dispose() {
       root.removeFromParent();
       tracker.dispose();

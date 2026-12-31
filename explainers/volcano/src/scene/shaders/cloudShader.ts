@@ -1,3 +1,4 @@
+import { COLUMN_GLSL, FAR_GLSL } from './columnShader';
 import {
   AIR_GLSL,
   FIRELIGHT_GLSL,
@@ -6,10 +7,7 @@ import {
   SCALE_GLSL,
   SEEN_GLSL,
   SKY_GLSL,
-  f,
 } from './glsl';
-
-const FAR_M = 400000;
 
 export const FLAT_VERTEX = /* glsl */ `
 varying vec2 vAt;
@@ -21,11 +19,11 @@ void main() {
 
 const SHAPE_GLSL = /* glsl */ `
 const float SLANT = .42;
+const mat3 ASKEW = mat3(.74, .48, -.47, -.35, .87, .34, .57, -.09, .81);
 uniform vec3 uStem;
 uniform vec2 uFoot;
 uniform vec2 uSpan;
 uniform vec4 uBody;
-uniform vec4 uCap;
 uniform vec4 uVeil;
 uniform vec4 uDust;
 uniform float uDustFrom;
@@ -36,6 +34,7 @@ uniform float uThick;
 uniform float uGrain;
 uniform float uCurl;
 uniform float uWisp;
+uniform float uFade;
 
 float groundAt(vec2 at) { return landAt(inBox(at * METRE)) / METRE; }
 float lumpsAt(vec3 spot, bool fine) {
@@ -50,36 +49,36 @@ struct Gas {
   vec2 from;
   vec2 off;
   float wide;
-  float up;
+  float along;
   float coat;
 };
 
 Gas gasPlace(vec3 p) {
   Gas gas;
-  gas.up = p.y - uStem.y;
-  gas.wide = uBody.x + uBody.z * max(gas.up, 0.);
-  gas.from = p.xz - middleAt(gas.up);
+  float up = p.y - uStem.y;
+  float reach = uBody.w * uBody.y;
+  gas.from = p.xz - middleAt(up);
+  float lee = dot(p.xz - uStem.xz, uWay);
+  float ahead = dot(gas.from, uWay);
+  float over = up - uBody.y * pow(clamp(lee / reach, 0., 1.4), .6667);
+  float straight = abs(over) / max(length(vec2(over, ahead)), 1.);
+  gas.from -= uWay * ahead * (1. - straight) * smoothstep(-uBody.x, uBody.x, lee);
+  float path = length(vec2(max(up, 0.), max(lee, 0.)));
+  gas.along = path / length(vec2(uBody.y, reach));
+  gas.wide = uBody.x + uBody.z * path;
   gas.off = gas.from;
-  vec2 span = uSpan * smoothstep(.5, 0., gas.up / uBody.y);
+  vec2 span = uSpan * smoothstep(.5, 0., gas.along);
   gas.off -= span * clamp(dot(gas.off, span) / max(dot(span, span), 1.), -.5, .5);
-  float head = max(gas.up / uBody.y - mix(.62, .88, uCap.w), 0.) / mix(.38, .13, uCap.w);
-  float below = max(-gas.up, 0.) / (uBody.x * 1.5);
-  float far = sqrt(dot(gas.off, gas.off) / (gas.wide * gas.wide) + head * head + below * below);
-  if (uCap.w > 0.) {
-    float aside = length(p.xz - middleAt(uCap.x - uStem.y)) / uCap.z;
-    float over = (p.y - uCap.x) / uCap.y;
-    over /= over > 0. ? mix(2.3, .75, smoothstep(0., .34, aside)) : mix(1.5, .75, smoothstep(.1, .55, aside));
-    float rim = aside * aside * aside;
-    far = min(far, sqrt(rim * rim + over * over));
-  }
-  gas.coat = 1. - far;
+  float head = max(gas.along - .62, 0.) / .38;
+  float below = max(-up, 0.) / (uBody.x * 1.5);
+  gas.coat = 1. - sqrt(dot(gas.off, gas.off) / (gas.wide * gas.wide) + head * head + below * below);
   return gas;
 }
 
 float gasDense(Gas gas, bool fine) {
-  float grown = uBody.z > .001 ? log(gas.wide / uBody.x) / uBody.z : gas.up / uBody.x;
-  vec3 spot = vec3(gas.from.x / gas.wide, grown - uTime * uPace, gas.from.y / gas.wide) * uGrain;
-  float thin = mix(uThin, uThick, smoothstep(.0, .22, gas.up / uBody.y));
+  float grown = uBody.z > .001 ? log(gas.wide / uBody.x) / uBody.z : gas.along * uBody.y / uBody.x;
+  vec3 spot = vec3(gas.from.x / gas.wide, grown - uTime * uPace, gas.from.y / gas.wide) * uGrain * ASKEW;
+  float thin = mix(uThin, uThick, smoothstep(.0, .22, gas.along)) * (1. - uFade * smoothstep(.3, .95, gas.along));
   float lumps = lumpsAt(spot, fine);
   float dense = gas.coat * 1.2 + (lumps - .5) * mix(uWisp, uCurl, thin);
   return clamp(dense * mix(1.2, 3., thin), 0., 1.) * thin;
@@ -111,7 +110,7 @@ float veilDense(vec3 p, vec2 lee, float place) {
 
 float dustPlace(vec2 lee, float above) {
   float down = max(lee.x - uDustFrom, 0.);
-  float high = uDust.z * (.2 + .8 * (1. - exp(-down / 240.)));
+  float high = uDust.z * (.16 + .84 * (1. - exp(-down / 300.)));
   float broad = uDust.w * (.75 + 1.2 * down / uDust.y);
   float ends = max(uDustFrom - lee.x, 0.) / 40. + max(down - uDust.y * .5, 0.) / (uDust.y * .5);
   return length(vec3(lee.y / broad, max(above, 0.) / high, ends));
@@ -134,6 +133,7 @@ ${FIRELIGHT_GLSL}
 ${SKY_GLSL}
 ${LAND_GLSL}
 ${SHAPE_GLSL}
+${FAR_GLSL}
 uniform vec3 uEye;
 uniform mat4 uRays;
 uniform vec3 uFrom;
@@ -158,7 +158,7 @@ void main() {
   float at = max(max(max(near.x, near.y), near.z), 0.);
   float last = min(min(past.x, past.y), past.z);
   outLight = vec4(0.);
-  outFar = vec4(1.);
+  outFar = vec4(1., 1., 0., 1.);
   if (last <= at) return;
   vec2 cell = floor(gl_FragCoord.xy);
   float jitter = pairOf(floor(cell * .5)) * .25 + pairOf(cell) + .03;
@@ -169,6 +169,8 @@ void main() {
   float clear = 1.;
   float farSum = 0.;
   bool fresh = true;
+  float closest = 1e9;
+  float closestAt = at;
   float longer = max(1., 46. / float(uSteps));
   for (int i = 0; i < uSteps && at < last; i++) {
     vec3 p = uEye + d * at;
@@ -179,15 +181,19 @@ void main() {
     float gasGap = (-.42 - gas.coat) * gas.wide;
     float veil = uVeil.x > 0. ? veilPlace(p, lee) : 9.;
     float dust = uDust.x > 0. ? dustPlace(lee, above) : 9.;
-    float gap = min(gasGap, min(uDust.x > 0. ? (dust - 1.42) * uDust.z * .6 : 1e6, uVeil.x > 0. ? (veil - 1.) * 50. : 1e6));
+    float gap = min(gasGap, min(uDust.x > 0. ? (dust - 1.42) * uDust.z * .6 : 1e6, uVeil.x > 0. ? (veil - 1.) * (min(uVeil.z, uBody.x) * .8 + .25 * max(lee.x, 0.)) : 1e6));
     if (gap > 0.) {
+      if (gap < closest) {
+        closest = gap;
+        closestAt = at;
+      }
       at += max(gap * .85, 10. * longer);
       fresh = true;
       continue;
     }
     float stride = gasGap <= 0. ? gas.wide * .15 : 1e6;
     if (dust <= 1.42) stride = min(stride, uDust.z * .13);
-    if (veil <= 1.) stride = min(stride, 38.);
+    if (veil <= 1.) stride = min(stride, max(38., uVeil.z * .6));
     stride *= longer;
     if (fresh) {
       fresh = false;
@@ -198,7 +204,10 @@ void main() {
     float dustIs = dust <= 1.42 ? dustDense(lee, above, dust, true) * uDust.x : 0.;
     float veilLoss = veil <= 1. ? veilDense(p, lee, veil) : 0.;
     float gasLoss = gasIs * uDense / gas.wide;
-    float dustLoss = dustIs * 7. / uDust.z * smoothstep(-40., 130., lee.x - uDustFrom);
+    float dustLoss = dustIs * 7. / uDust.z * mix(.5, 1., smoothstep(0., 260., lee.x - uDustFrom));
+    float clearing = smoothstep(60., 700., at);
+    dustLoss *= clearing;
+    veilLoss *= clearing;
     float loss = gasLoss + dustLoss + veilLoss;
     if (loss * stride > .004) {
       vec3 toSun = uNight > .3 ? aloft : uSun;
@@ -217,7 +226,7 @@ void main() {
         airy = .45 + .55 * clamp(above / uDust.z, 0., 1.);
       }
       float high = smoothstep(uShadowM - 3200., uShadowM + 3800., p.y);
-      vec3 tone = (mix(uFootTone, uGasTone, smoothstep(0., .34, gas.up / uBody.y)) * gasLoss + uDustTone * dustLoss + uAshTone * mix(.6, 1.2, smoothstep(60., 1000., lee.x)) * veilLoss) / loss;
+      vec3 tone = (mix(uFootTone, uGasTone, smoothstep(0., .34, gas.along)) * gasLoss + uDustTone * dustLoss + uAshTone * mix(.6, 1.2, smoothstep(60., 1000., lee.x)) * veilLoss) / loss;
       float sunny = exp(-shade) * .85 + exp(-shade * .2) * .17;
       vec3 lit = mix(uSunTone, uHighSunTone, high) * sunny * glint * .62 + mix(uEarthTone, uSkyTone, airy) * airy * .62;
       vec3 n = normalize(vec3(gas.off.x, gas.wide * .3, gas.off.y));
@@ -240,10 +249,11 @@ void main() {
     at += gasIs > .05 ? min(stride, gas.wide * .085 * longer) : stride;
   }
   float cover = 1. - clear;
+  outFar = farOf(closestAt, .004);
   if (cover < .003) return;
-  float far = min(sqrt(farSum / cover / ${f(FAR_M)}), .999);
-  outLight = vec4(hazed(seen(light / cover), d, farSum / cover) * cover, cover);
-  outFar = vec4(floor(far * 255.) / 255., fract(far * 255.), cover, 1.);
+  float far = farSum / cover;
+  outLight = vec4(hazed(seen(light / cover), d, far) * cover, cover);
+  outFar = farOf(far, max(cover, .004));
 }
 `;
 
@@ -257,7 +267,11 @@ void main() {
 
 export const LAID_FRAGMENT = /* glsl */ `
 ${SCALE_GLSL}
+${AIR_GLSL}
 ${GRAIN_GLSL}
+${LAND_GLSL}
+${COLUMN_GLSL}
+${FAR_GLSL}
 uniform sampler2D uLight;
 uniform sampler2D uFar;
 uniform mat4 uRays;
@@ -268,26 +282,39 @@ uniform vec3 uAhead;
 uniform vec2 uTexel;
 uniform float uAmount;
 uniform float uMoved;
+uniform float uCrisp;
+uniform float uYield;
+uniform vec3 uKey;
 varying vec2 vAt;
 vec2 drawnAt(vec3 p) {
   vec4 clip = uDrawn * vec4(p, 1.);
   return clip.xy / max(clip.w, 1e-3) * .5 + .5;
 }
-float farAt(vec2 at) {
-  vec2 texel = texture(uFar, at).rg;
-  float far = texel.r + texel.g / 255.;
-  return far * far * ${f(FAR_M)};
+const float EVEN_HEAD = .62;
+const float DETAIL = 6.;
+const float BESIDE = .06;
+const float RAGGED = .8;
+const float CREASED = .75;
+const float RELIEF = .7;
+vec4 crisped(vec4 light, vec4 sharp, vec3 p, float pixel) {
+  float slant = max(length(dFdx(p)), length(dFdy(p))) / pixel;
+  float unit;
+  vec3 spot;
+  bodyAt(p, unit, spot);
+  float scale = uGrain * SMALLER * DETAIL;
+  float texel = pixel / unit * scale * .5;
+  vec3 grain = spot.zxy * scale;
+  float knob = headsAt(noiseBy(grain, texel), .5);
+  float beside = headsAt(noiseBy(grain + uKey.zxy * BESIDE, texel), .5);
+  float face = clamp(1.5 - slant * .25, 0., 1.);
+  float lump = (knob - EVEN_HEAD) * face;
+  float edge = light.a + lump * RAGGED;
+  float soft = max(fwidth(light.a) * .8, .04);
+  float cover = smoothstep(.5 - soft, .5 + soft, edge) * smoothstep(.02, .2, light.a);
+  vec3 tone = max(mix(light.rgb / max(light.a, .01), sharp.rgb / max(sharp.a, .01), .5 * smoothstep(.4, .9, sharp.a)), 0.);
+  return vec4(tone * clamp(1. + lump * CREASED + (knob - beside) * face * RELIEF, .5, 1.4), 1.) * cover;
 }
-void main() {
-  vec2 at = vAt * .5 + .5;
-  vec4 end = uRays * vec4(vAt, 1., 1.);
-  vec3 d = normalize(end.xyz / end.w);
-  if (uMoved > 0.) {
-    at = drawnAt(uEye + d * 1e6);
-    at = drawnAt(uEye + d * farAt(at));
-  }
-  vec2 cell = at / uTexel - .5;
-  vec2 part = fract(cell);
+vec4 smoothed(vec2 cell, vec2 part) {
   vec2 corner = floor(cell) - .5;
   vec3 row = vec3(1. / (2. - part.x), 2.5, 4.) + corner.x;
   vec3 column = vec3(1. / (2. - part.y), 2.5, 4.) + corner.y;
@@ -296,9 +323,31 @@ void main() {
   vec4 light = vec4(0.);
   for (int tap = 0; tap < 9; tap++)
     light += texture(uLight, vec2(row[tap % 3], column[tap / 3]) * uTexel) * across[tap % 3] * up[tap / 3];
+  return light;
+}
+const float OVER_LAND = 28.;
+const float SUMMIT = 1000.;
+float landAlong(vec3 d) {
+  float drop = max(-d.y, .1);
+  float far = (uEye.y - SUMMIT) / drop;
+  for (int i = 0; i < 4; i++)
+    far = (uEye.y - OVER_LAND - landAt(inBox((uEye.xz + d.xz * far) * METRE)) / METRE) / drop;
+  return far;
+}
+void main() {
+  vec2 at = vAt * .5 + .5;
+  vec4 end = uRays * vec4(vAt, 1., 1.);
+  vec3 d = normalize(end.xyz / end.w);
+  if (uMoved > 0.) {
+    at = drawnAt(uEye + d * 1e6);
+    at = drawnAt(uEye + d * metresOf(texture(uFar, at).rg));
+  }
+  vec2 cell = at / uTexel - .5;
+  vec2 part = fract(cell);
+  vec4 light = smoothed(cell, part);
   if (light.a < .004) discard;
   float far = 0.;
-  float whole = 1e-5;
+  float whole = 1e-6;
   for (int side = 0; side < 4; side++) {
     ivec2 nook = ivec2(side % 2, side / 2);
     vec3 texel = texelFetch(uFar, ivec2(cell) + nook, 0).rgb;
@@ -307,8 +356,15 @@ void main() {
     far += (texel.r + texel.g / 255.) * weight;
     whole += weight;
   }
-  far = whole > .001 ? far * far / whole / whole * ${f(FAR_M)} * METRE : 1e4;
-  float deep = (far * .995 - 3. * METRE) * dot(d, uAhead);
+  far = whole > 1e-5 ? metresOf(vec2(far / whole, 0.)) : 1e6;
+  if (uCrisp > 0.) {
+    light = crisped(light, texture(uLight, at), uEye + d * far, far * length(dFdx(d)));
+  }
+  if (light.a < .004) discard;
+  far = far * .995 - 3.;
+  float yields = uYield * smoothstep(.2, .4, -d.y);
+  if (yields > 0.) far = mix(far, max(far, landAlong(d)), yields);
+  float deep = far * METRE * dot(d, uAhead);
   vec4 clip = uLens * vec4(0., 0., -deep, 1.);
   gl_FragDepth = clamp(clip.z / clip.w * .5 + .5, 0., 1.);
   gl_FragColor = vec4(light.rgb + grainAt(gl_FragCoord.xy) * light.a, light.a) * uAmount;

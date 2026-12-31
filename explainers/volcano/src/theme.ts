@@ -64,10 +64,12 @@ export const LAVA = {
 } as const;
 
 export const CLOUD = {
-  white: '#ece7e0',
-  shade: '#8d8790',
-  dust: '#9a7a5c',
-  ash: '#5f5a58',
+  gas: '#ece7e0',
+  gasFoot: '#d9cbb9',
+  ash: '#75604b',
+  dust: '#9c8b74',
+  column: '#96918e',
+  columnFoot: '#54504f',
 } as const;
 
 export const PIECE = {

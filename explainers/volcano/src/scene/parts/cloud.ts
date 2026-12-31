@@ -19,6 +19,7 @@ import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { LAYERS, METRE } from '../constants';
 import { coveringTriangle } from '../geometry/fullscreen';
 import { FLAT_VERTEX, LAID_FRAGMENT, LAID_VERTEX, MARCH_FRAGMENT } from '../shaders/cloudShader';
+import { COLUMN_FRAGMENT } from '../shaders/columnShader';
 import { cloudRoom } from './cloudShape';
 import type { CloudLook, CloudShape } from './cloudShape';
 import { shaded, unpicked } from './context';
@@ -28,7 +29,14 @@ export interface Cloud {
   readonly mesh: Mesh;
   isUnfinished(): boolean;
   simplify(): boolean;
+  enrich(): boolean;
+  warmUp(): void;
   show(shape: CloudShape, look: CloudLook): void;
+}
+
+interface Pass {
+  readonly scene: Scene;
+  readiness: 'cold' | 'warming' | 'ready';
 }
 
 interface Effort {
@@ -66,11 +74,16 @@ function shapeUniforms() {
     uDustFrom: { value: 0 },
     uDense: { value: 1 },
     uPace: { value: 0 },
+    uSeed: { value: 0 },
     uGrain: { value: 1 },
     uCurl: { value: 1 },
     uWisp: { value: 1 },
     uThin: { value: 1 },
     uThick: { value: 1 },
+    uFade: { value: 0 },
+    uYield: { value: 0 },
+    uKey: { value: new Vector3(0, 1, 0) },
+    uCrisp: { value: 0 },
     uGasTone: { value: new Color() },
     uFootTone: { value: new Color() },
     uAshTone: { value: new Color() },
@@ -81,13 +94,14 @@ function shapeUniforms() {
 type ShapeUniforms = ReturnType<typeof shapeUniforms>;
 
 function takeShape(form: ShapeUniforms, shape: CloudShape): void {
-  const { from, foot, span, startM, topM, growth, bend, cap } = shape;
+  const { from, foot, span, startM, topM, growth, bend, seed, cap } = shape;
   form.uStem.value.set(...from);
   form.uFoot.value.set(...foot);
   form.uSpan.value.set(...span);
   form.uBody.value.set(startM, topM, growth, bend);
+  form.uSeed.value = seed;
+  form.uCrisp.value = cap ? 1 : 0;
   if (cap) form.uCap.value.set(cap.atM, cap.thickM, cap.spreadM, cap.settled);
-  else form.uCap.value.w = 0;
 }
 
 function takeLook(form: ShapeUniforms, look: CloudLook): void {
@@ -95,6 +109,9 @@ function takeLook(form: ShapeUniforms, look: CloudLook): void {
   form.uDense.value = look.density;
   form.uThin.value = look.thinStart;
   form.uThick.value = look.thinEnd;
+  form.uFade.value = look.fade;
+  form.uYield.value = look.yields ? 1 : 0;
+  form.uKey.value.set(...look.key);
   form.uPace.value = look.pace;
   form.uGrain.value = look.grain;
   form.uCurl.value = look.curl;
@@ -157,26 +174,33 @@ export function buildCloud(context: PartContext): Cloud {
   const uTexel = { value: new Vector2(1, 1) };
   const uDrawn = { value: new Matrix4() };
   const uMoved = { value: 0 };
-  const march = shaded(
-    context,
-    UNDIMMED_GROUP,
-    { ...form, uTime, uSteps, uRays: { value: now.rays }, uEye: { value: now.eye } },
-    {
-      vertexShader: FLAT_VERTEX,
-      fragmentShader: MARCH_FRAGMENT,
-      glslVersion: GLSL3,
-      depthTest: false,
-      depthWrite: false,
-    },
-  );
   const geometry = tracker.track(coveringTriangle());
-  const pass = new Scene();
-  pass.add(unpicked(new Mesh(geometry, march)));
+  const passOf = (fragmentShader: string): Pass => {
+    const march = shaded(
+      context,
+      UNDIMMED_GROUP,
+      { ...form, uTime, uSteps, uRays: { value: now.rays }, uEye: { value: now.eye } },
+      {
+        vertexShader: FLAT_VERTEX,
+        fragmentShader,
+        glslVersion: GLSL3,
+        depthTest: false,
+        depthWrite: false,
+      },
+    );
+    const scene = new Scene();
+    scene.add(unpicked(new Mesh(geometry, march)));
+    return { scene, readiness: 'cold' };
+  };
+  const passes = { gas: passOf(MARCH_FRAGMENT), ash: passOf(COLUMN_FRAGMENT) };
+  let pass = passes.gas;
   const flat = new Camera();
   const laid = shaded(
     context,
     UNDIMMED_GROUP,
     {
+      ...form,
+      uTime,
       uLight: { value: lightMap },
       uFar: { value: farMap },
       uRays: { value: now.rays },
@@ -229,11 +253,13 @@ export function buildCloud(context: PartContext): Cloud {
   let frames = 0;
   let lastTime = Number.NaN;
   let waiting = false;
-  let readiness: 'cold' | 'warming' | 'ready' = 'cold';
-  const warm = (renderer: WebGLRenderer): void => {
-    readiness = 'warming';
-    void into(renderer, () => renderer.compileAsync(pass, flat)).then(() => {
-      readiness = 'ready';
+  let amount = 1;
+  let warmsAll = false;
+  let memory: WebGLRenderer['properties'] | null = null;
+  const warm = (renderer: WebGLRenderer, cold: Pass): void => {
+    cold.readiness = 'warming';
+    void into(renderer, () => renderer.compileAsync(cold.scene, flat)).then(() => {
+      cold.readiness = 'ready';
     });
   };
   const isDue = (moving: boolean, tick: number, version: number, isPaused: boolean): boolean => {
@@ -245,12 +271,18 @@ export function buildCloud(context: PartContext): Cloud {
     return rested && tick !== drawnTick;
   };
   mesh.onBeforeRender = (renderer, _scene, camera) => {
-    if (readiness !== 'ready') {
+    if (pass.readiness !== 'ready') {
       waiting = true;
-      if (readiness === 'cold') warm(renderer);
+      uAmount.value = 0;
+      if (pass.readiness === 'cold') warm(renderer, pass);
       return;
     }
-    if (fit(renderer)) drawnVersion = -1;
+    uAmount.value = amount;
+    const next = warmsAll && Object.values(passes).find(({ readiness }) => readiness === 'cold');
+    if (next) warm(renderer, next);
+    const isLost = memory !== renderer.properties;
+    memory = renderer.properties;
+    if (fit(renderer) || isLost) drawnVersion = -1;
     const time: number = air.uniforms.uTime.value;
     const isPaused = time === lastTime;
     lastTime = time;
@@ -266,27 +298,36 @@ export function buildCloud(context: PartContext): Cloud {
       uTime.value = tick / picturesPerSecond;
       drawn.takes(camera);
       drawn.clipOfMetres(camera, uDrawn.value);
-      into(renderer, () => renderer.render(pass, flat));
+      into(renderer, () => renderer.render(pass.scene, flat));
     }
     waiting = !now.isLike(drawn) || (isPaused && version !== drawnVersion);
     uMoved.value = now.isLike(drawn) ? 0 : 1;
   };
 
+  const goTo = (wanted: number): boolean => {
+    if (!efforts[wanted]) return false;
+    level = wanted;
+    uSteps.value = efforts[level].steps;
+    drawnVersion = -1;
+    return true;
+  };
+
   return {
     mesh,
     isUnfinished: () => mesh.visible && waiting,
-    simplify() {
-      if (level + 1 >= efforts.length) return false;
-      level += 1;
-      uSteps.value = efforts[level].steps;
-      drawnVersion = -1;
-      return true;
+    warmUp() {
+      warmsAll = true;
     },
+    simplify: () => goTo(level + 1),
+    enrich: () => goTo(level - 1),
     show(shape, look) {
       changes += 1;
       mesh.visible = look.amount > 0;
-      uAmount.value = look.amount;
+      amount = look.amount;
       if (!mesh.visible) return;
+      const wanted = shape.cap ? passes.ash : passes.gas;
+      if (wanted !== pass) drawnVersion = -1;
+      pass = wanted;
       takeShape(form, shape);
       takeLook(form, look);
       const { x, y } = air.uniforms.uWay.value;
