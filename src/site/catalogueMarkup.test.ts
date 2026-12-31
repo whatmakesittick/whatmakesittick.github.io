@@ -77,9 +77,7 @@ describe('renderCatalogueGrid', () => {
     expect(counts).toEqual([':5', 'flight:1', 'engines:1', 'mechanics:2', 'home:2', 'computing:1']);
   });
 
-  it('has a labelled search box and carries the topic of each card for it', () => {
-    expect(html).toContain('<form class="catalogue-search" role="search">');
-    expect(html).toMatch(/<input type="search" name="q" [^>]*aria-label="\[catalogue.search\]"/);
+  it('carries the topic and the eyebrow of each card for the search', () => {
     expect(html).toContain('data-slug="watch" data-topic="watch topic" data-eyebrow="Opened up"');
   });
 

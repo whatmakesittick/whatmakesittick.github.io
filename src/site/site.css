@@ -57,37 +57,40 @@
 
 .catalogue-search {
   display: flex;
+  order: 3;
+  flex: 1 0 100%;
   align-items: center;
-  gap: 4px;
-  width: min(100%, 30rem);
-  padding-inline: 4px;
-  border-bottom: 1px solid var(--line-strong);
-  transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease;
+  gap: 2px;
+  padding-inline: 10px 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  transition: border-color 160ms ease;
+}
+
+.catalogue-search:hover {
+  border-color: var(--line-strong);
 }
 
 .catalogue-search:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 1px 0 var(--accent);
 }
 
 .catalogue-search .icon {
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   color: var(--muted);
 }
 
 .catalogue-search input {
   flex: 1;
   min-width: 0;
-  min-height: 46px;
-  padding: 6px 8px;
+  min-height: 42px;
+  padding: 4px 6px;
   border: 0;
   outline: none;
   background: transparent;
-  font-size: 1.125rem;
+  font-size: 1rem;
 }
 
 .catalogue-search input::placeholder {
@@ -103,8 +106,8 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -122,6 +125,7 @@
 .catalogue-search kbd {
   flex: none;
   min-width: 22px;
+  margin-right: 4px;
   padding: 1px 6px;
   border: 1px solid var(--line-strong);
   border-radius: 5px;
@@ -134,6 +138,32 @@
 .catalogue-search:focus-within kbd,
 .catalogue-search input:not(:placeholder-shown) ~ kbd {
   display: none;
+}
+
+@media (min-width: 800px) {
+  .catalogue-page .masthead-row {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) minmax(10rem, 26rem) minmax(max-content, 1fr);
+  }
+
+  .catalogue-page .masthead-actions {
+    flex-wrap: nowrap;
+    justify-self: end;
+  }
+
+  .catalogue-search {
+    order: 0;
+  }
+
+  .catalogue-search input {
+    min-height: 34px;
+  }
+}
+
+@media (max-width: 639px) {
+  [data-searching] .catalogue-page .hero {
+    display: none;
+  }
 }
 
 .tag-filter {

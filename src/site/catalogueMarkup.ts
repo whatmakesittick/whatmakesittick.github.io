@@ -6,7 +6,6 @@ import { localizedMeta, pageLanguage } from './catalogue.ts';
 import type { CardMeta, CardMetas, CatalogueCard } from './catalogue.ts';
 import { element } from './html.ts';
 import type { Markup } from './html.ts';
-import { SEARCH_QUERY_KEY } from './search.ts';
 import { cardGroups, filterByGroup, usedGroups } from './tagFilter.ts';
 import type { TagSelection } from './tagFilter.ts';
 
@@ -43,13 +42,10 @@ export const GRID_SELECTOR = `.${GRID_CLASS}`;
 
 export const FOCUS_SEARCH_KEY = '/';
 
-const CLEAR_SEARCH_KEY = 'catalogue.clearSearch';
-
 const EAGER_COVERS = 4;
 const ALL_TAGS_KEY = 'catalogue.allTags';
 const FILTER_LABEL_KEY = 'catalogue.filterLabel';
 const MORE_SOON_KEY = 'catalogue.moreSoon';
-const SEARCH_KEY = 'catalogue.search';
 const NO_MATCHES_KEY = 'catalogue.noMatches';
 const SHOW_ALL_KEY = 'catalogue.showAll';
 const COVER_LOADING: Record<CoverLoading, Record<string, string>> = {
@@ -103,30 +99,6 @@ function tagChip(
     'aria-pressed': String(pressed),
   };
   return element('button', attributes, [label]);
-}
-
-function searchBox({ translate }: MarkupContext): Markup {
-  const label = translate(SEARCH_KEY);
-  const icon = element('svg', { class: 'icon', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, [
-    element('circle', { cx: 11, cy: 11, r: 6.5 }),
-    element('path', { d: 'm16 16 4.5 4.5' }),
-  ]);
-  const input = element('input', {
-    type: 'search',
-    name: SEARCH_QUERY_KEY,
-    placeholder: label,
-    'aria-label': label,
-    autocomplete: 'off',
-    enterkeyhint: 'search',
-  });
-  const cross = element('svg', { class: 'icon', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, [
-    element('path', { d: 'm7 7 10 10M17 7 7 17' }),
-  ]);
-  const clear = element('button', { type: 'reset', 'aria-label': translate(CLEAR_SEARCH_KEY) }, [
-    cross,
-  ]);
-  const shortcut = element('kbd', { 'aria-hidden': 'true' }, [FOCUS_SEARCH_KEY]);
-  return element('form', { class: SEARCH_CLASS, role: 'search' }, [icon, input, clear, shortcut]);
 }
 
 function noMatches({ translate }: MarkupContext): Markup {
@@ -210,7 +182,6 @@ export function renderCatalogueGrid(
     placeholder,
   ]);
   const toolbar = element('div', { class: TOOLBAR_CLASS }, [
-    searchBox(context),
     tagFilter(cards, context),
     element('output', { class: COUNT_CLASS }),
   ]);

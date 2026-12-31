@@ -36,7 +36,8 @@ const load = vi.fn<CardMetaLoader>(async (code) => metas[code] ?? {});
 
 async function mount(path: string, prerendered = ''): Promise<void> {
   window.history.replaceState(null, '', path);
-  document.body.innerHTML = `<main data-catalogue>${prerendered}</main>`;
+  const form = '<form class="catalogue-search"><input type="search" name="q" /></form>';
+  document.body.innerHTML = `${form}<main data-catalogue>${prerendered}</main>`;
   await mountCards(document, cards, load);
 }
 

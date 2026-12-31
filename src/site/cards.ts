@@ -25,6 +25,7 @@ import type { TagSelection } from './tagFilter';
 const CATALOGUE_SELECTOR = '[data-catalogue]';
 const STORE_DELAY = 300;
 const FOUND_KEY = 'catalogue.found';
+const SEARCHING_ATTRIBUTE = 'data-searching';
 const CLEAR_SEARCH_KEY = 'Escape';
 const TYPING_SELECTOR = 'input, textarea, select, [contenteditable]';
 
@@ -58,8 +59,8 @@ function cardText(item: HTMLElement): SearchText {
   return { name: `${title} ${topic} ${eyebrow}`, details: item.textContent ?? '' };
 }
 
-function searchInput(container: HTMLElement): HTMLInputElement {
-  return requireElement<HTMLInputElement>(container, `${SEARCH_SELECTOR} input`);
+function searchInput(root: ParentNode): HTMLInputElement {
+  return requireElement<HTMLInputElement>(root, `${SEARCH_SELECTOR} input`);
 }
 
 function showCounts(
@@ -117,7 +118,7 @@ function storeView({ tag, query }: View): void {
 
 function revealStart(container: HTMLElement): void {
   const filter = container.querySelector(FILTER_SELECTOR) ?? container;
-  if (filter.getBoundingClientRect().bottom >= 0) return;
+  if (filter.getBoundingClientRect().top >= 0) return;
   container.scrollIntoView({ block: 'start' });
   revealPressedChip(container);
 }
@@ -146,8 +147,9 @@ export async function mountCards(
   const show = () => {
     showSelection(container, view.tag);
     showCards(container, cards, view);
+    root.documentElement.toggleAttribute(SEARCHING_ATTRIBUTE, view.query !== '');
   };
-  const fillSearch = () => (searchInput(container).value = view.query);
+  const fillSearch = () => (searchInput(root).value = view.query);
   let latestRequest = 0;
   const renderIn = async (code: LanguageCode) => {
     const request = ++latestRequest;
@@ -159,10 +161,10 @@ export async function mountCards(
     revealPressedChip(container);
   };
   let pendingStore = 0;
-  const change = (next: View) => {
+  const change = (next: View, reveal = true) => {
     view = next;
     show();
-    revealStart(container);
+    if (reveal) revealStart(container);
     window.clearTimeout(pendingStore);
   };
 
@@ -180,31 +182,33 @@ export async function mountCards(
       chip
         ? { ...view, tag: toggleTag(view.tag, chipChoice(chip, groups)) }
         : { tag: undefined, query: '' },
+      !chip?.closest(FILTER_SELECTOR),
     );
     fillSearch();
     storeView(view);
-    if (reset) searchInput(container).focus();
+    if (reset) searchInput(root).focus();
   });
-  container.addEventListener('input', () => {
-    change({ ...view, query: searchInput(container).value.trim() });
+  const form = requireElement(root, SEARCH_SELECTOR);
+  form.addEventListener('input', () => {
+    change({ ...view, query: searchInput(root).value.trim() });
     pendingStore = window.setTimeout(() => storeView(view), STORE_DELAY);
   });
   root.addEventListener('keydown', (event) => {
-    const input = searchInput(container);
+    const input = searchInput(root);
     if (event.key === FOCUS_SEARCH_KEY && !isTyping(event)) {
       event.preventDefault();
       input.focus();
     }
     if (event.key === CLEAR_SEARCH_KEY && event.target === input && view.query) clearSearch();
   });
-  container.addEventListener('reset', (event) => {
+  form.addEventListener('reset', (event) => {
     event.preventDefault();
     clearSearch();
-    searchInput(container).focus();
+    searchInput(root).focus();
   });
-  container.addEventListener('submit', (event) => {
+  form.addEventListener('submit', (event) => {
     event.preventDefault();
-    searchInput(container).blur();
+    searchInput(root).blur();
   });
 
   onLanguageChanged((code) => void renderIn(code));

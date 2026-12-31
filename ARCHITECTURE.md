@@ -840,8 +840,8 @@ so they run it.
 
 ## Catalogue
 
-The catalogue is prerendered into `[data-catalogue]`: a toolbar with a search box over the
-tag chips, both centred, and one flat grid of cards, newest first by `compareNewestFirst` from
+The catalogue is prerendered into `[data-catalogue]`: a toolbar with the tag chips, centred,
+and one flat grid of cards, newest first by `compareNewestFirst` from
 `src/core/manifest.ts`, the same order the build uses for the `ItemList`.
 `renderCatalogueGrid` in `src/site/catalogueMarkup.ts` writes it as a string
 without touching the DOM, so the build and the runtime share one renderer:
@@ -879,6 +879,10 @@ in `data-eyebrow` and `data-topic`. It ignores case and accents and needs every 
 that match in the title, the eyebrow or the topic come before those that match only in the summary. It works together with the
 filter, a line under the chips says how many cards are left (`catalogue.found`), and an empty
 result offers to show everything. A slash focuses the box; Escape or the cross in the box clears it.
+The box is a form in the masthead row of `index.html`, between the eyebrow and the header
+controls: in the middle of the row from 800 px, on a line of its own below that. While a search
+is typed the page carries `data-searching`, and a phone hides the hero then, so the results
+show under the box.
 
 Both are kept in the URL as `?tag=<id>` and `?q=<words>` with `replaceState`, so a view can be
 shared; they are read on load on the English and every language page. An old link to a joined
