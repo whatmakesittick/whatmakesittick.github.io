@@ -1,3 +1,4 @@
+export { NOISE } from '../../aurora/shaders/band';
 export { GRAIN, STRETCHED, f, tone } from '../../field/shaders/glsl';
 
 export const HIDDEN = /* glsl */ `

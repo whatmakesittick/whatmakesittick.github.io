@@ -30,7 +30,8 @@ export interface Globe {
   readonly mesh: Mesh;
   readonly uSun: { readonly value: Vector3 };
   readonly uShown: { value: number };
-  readonly uFilm: { readonly value: Vector3 };
+  readonly uPure: { value: number };
+  readonly uFilm: { readonly value: Vector4 };
   readonly uPictureSize: { readonly value: Vector2 };
 }
 
@@ -44,13 +45,15 @@ export function buildGlobe(
   const [west, , east] = nearBox;
   const uSun = { value: new Vector3(1, 0, 0) };
   const uShown = level(1);
-  const uFilm = { value: new Vector3() };
+  const uPure = level(0);
+  const uFilm = { value: new Vector4() };
   const uPictureSize = { value: new Vector2(1, 1) };
   const material = shaded(
     context,
     {
       uSun,
       uShown,
+      uPure,
       uPictureSize,
       uFilm,
       uGlow: { value: aurora.glow },
@@ -81,6 +84,7 @@ export function buildGlobe(
     mesh: drawn(context, cover, material, 'globe', LAYERS.globe),
     uSun,
     uShown,
+    uPure,
     uFilm,
     uPictureSize,
   };
