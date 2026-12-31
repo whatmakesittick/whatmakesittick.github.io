@@ -1,0 +1,321 @@
+{
+  "meta": {
+    "title": "Comment se forment les aurores boréales",
+    "eyebrow": "Canada, 25 février 2008",
+    "tagline": "Une nuit ordinaire de 2008, un rideau de lumière verte s’est embrasé au-dessus du Canada. Remontez à sa cause, dans la queue magnétique de la Terre, à environ 127 000 km de nous.",
+    "description": "Suivez en 3D une vraie aurore boréale, d’un lac gelé du Canada à la queue magnétique de la Terre, et voyez ce qui fait briller le ciel en vert et en rouge.",
+    "summary": "Une aurore verte s’embrase au-dessus du Canada. Remontez à sa cause : la queue magnétique de la Terre, qui se rompt à environ 127 000 km de nous.",
+    "socialAlt": "Des rideaux verts d’aurore boréale au-dessus d’un lac gelé et d’une petite cabane, à côté du titre « Comment se forment les aurores boréales »"
+  },
+  "stage": {
+    "label": "Modèle interactif de l’aurore boréale du 25 février 2008, vue depuis le sol, depuis l’orbite et dans le champ magnétique de la Terre",
+    "gauge": "La nuit du 25 février 2008"
+  },
+  "timeline": {
+    "label": "Déroulement de la nuit",
+    "phases": "Aller à une étape de la nuit",
+    "speed": "Vitesse de lecture",
+    "describe": "{{time}} : {{detail}}",
+    "speedValue": "×{{factor}}",
+    "speedDescribe": "{{factor}} fois la vitesse normale",
+    "phase": {
+      "quiet": "Arc calme",
+      "snap": "La rupture",
+      "firstLight": "Arc plus intense",
+      "breakup": "L’embrasement",
+      "fading": "Le déclin"
+    },
+    "jump": {
+      "quiet": "Aller à l’arc calme, avant la rupture",
+      "snap": "Aller au moment où la queue magnétique se rompt",
+      "firstLight": "Aller au moment où l’arc s’intensifie",
+      "breakup": "Aller à l’embrasement, quand la lumière se met soudain à danser",
+      "fading": "Aller au moment où la lumière faiblit"
+    },
+    "detail": {
+      "quiet": "la queue magnétique s’étire, et un arc pâle est suspendu dans le ciel",
+      "snap": "la queue magnétique s’est rompue, mais rien n’a encore changé dans le ciel",
+      "firstLight": "l’arc s’intensifie au-dessus du Canada",
+      "breakup": "les rideaux de lumière se plissent, s’embrasent et s’étendent vers le pôle",
+      "fading": "il ne reste que des arcs pâles et des taches de lumière",
+      "calm": "la queue magnétique reste calme, et un arc pâle est suspendu dans le ciel"
+    }
+  },
+  "controls": {
+    "label": "Commandes du modèle",
+    "sight": "Votre point de vue",
+    "sightOptions": {
+      "ground": "Au sol",
+      "orbit": "En orbite",
+      "field": "Champ magnétique"
+    },
+    "imfOptions": {
+      "south": "Champ vers le sud",
+      "north": "Champ vers le nord"
+    },
+    "momentOptions": {
+      "snap": "La queue se rompt",
+      "firstLight": "L’arc s’intensifie",
+      "breakup": "L’embrasement"
+    },
+    "stormOptions": {
+      "night": "25 février 2008, Kp 2",
+      "may2024": "10 mai 2024, Kp 9"
+    },
+    "cityOptions": {
+      "churchill": "Churchill",
+      "tromso": "Tromsø",
+      "reykjavik": "Reykjavik",
+      "edinburgh": "Édimbourg",
+      "berlin": "Berlin",
+      "kyiv": "Kyiv",
+      "newYork": "New York",
+      "tokyo": "Tokyo"
+    },
+    "filterOptions": {
+      "all": "Toute la lumière",
+      "green": "Vert seul",
+      "red": "Rouge seul",
+      "violet": "Violet seul"
+    },
+    "linesOptions": {
+      "on": "Afficher les lignes de champ",
+      "off": "Masquer les lignes de champ"
+    },
+    "captureOptions": {
+      "eye": "Votre œil",
+      "camera": "Un appareil photo"
+    },
+    "groups": {
+      "imf": "Direction du champ magnétique dans le vent solaire",
+      "moment": "Aller à un moment précis",
+      "sight": "Voir le même instant depuis un autre endroit",
+      "storm": "Comparer cette nuit-là à une grande tempête",
+      "city": "Choisir une ville",
+      "filter": "Choisir la lumière à afficher",
+      "lines": "Afficher ou masquer les lignes de champ magnétique",
+      "capture": "Comparer votre œil à un appareil photo"
+    },
+    "views": {
+      "lines": {
+        "name": "Lignes de champ magnétique",
+        "short": "Lignes de champ",
+        "hint": "Afficher les lignes de champ magnétique"
+      },
+      "labels": {
+        "name": "Étiquettes",
+        "short": "Étiquettes",
+        "hint": "Afficher le nom des éléments (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Heure à Churchill",
+    "since": "Rupture de la queue",
+    "drop": "Champ magnétique, Rankin Inlet"
+  },
+  "units": {
+    "clock": "{{time}} à Churchill",
+    "before": "dans {{time}} min",
+    "after": "il y a {{time}} min",
+    "noSnap": "n’a pas lieu",
+    "nanotesla": "{{value}} nT",
+    "kilometres": "{{value}} km",
+    "kilometresPerSecond": "{{value}} km/s",
+    "days": "{{value}} j",
+    "minutes": "{{value}} min",
+    "seconds": "{{value}} s",
+    "degrees": "{{value}}°",
+    "magneticLatitude": "{{value}}° de latitude magnétique",
+    "kp": "Kp {{value}}",
+    "kiloelectronvolts": "{{value}} keV",
+    "thinner": "densité divisée par {{value}}",
+    "overhead": "à la verticale",
+    "belowHorizon": "sous l’horizon",
+    "underRing": "vous êtes dessous",
+    "event": {
+      "stretch": "la queue s’étire",
+      "snap": "les lignes de champ se rompent",
+      "felt": "P1 et P2 détectent le changement",
+      "firstLight": "l’arc s’intensifie",
+      "flow": "le plasma atteint P3",
+      "nearSnap": "près de la Terre, le champ se détend d’un coup",
+      "breakup": "l’arc s’embrase et se met à danser",
+      "fading": "la lumière faiblit et se défait en taches",
+      "calm": "la queue reste calme"
+    },
+    "verdict": {
+      "overhead": "juste au-dessus de vous",
+      "north": "haute dans le ciel, au nord",
+      "low": "basse sur l’horizon, au nord",
+      "red": "au mieux une lueur rouge",
+      "none": "hors de vue"
+    },
+    "look": {
+      "crown": "une couronne de rayons au-dessus de vous",
+      "high": "un rideau, haut dans le ciel",
+      "band": "une bande, au nord",
+      "low": "un arc bas sur l’horizon, au nord",
+      "glow": "une lueur à l’horizon"
+    },
+    "eye": {
+      "grey": "une brume grise",
+      "hint": "une pointe de vert",
+      "green": "un vert bien net"
+    },
+    "picture": {
+      "faint": "presque rien",
+      "rich": "des couleurs intenses",
+      "tooBright": "des couleurs délavées, trop de lumière"
+    },
+    "motion": {
+      "sharp": "des rayons nets",
+      "soft": "des plis adoucis",
+      "smeared": "un voile uniforme"
+    }
+  },
+  "chapters": {
+    "curtains": {
+      "stand": "Votre distance au sud de la lumière",
+      "under": "Juste dessous",
+      "far": "Loin",
+      "angle": "Hauteur au-dessus de l’horizon",
+      "look": "Vous voyez",
+      "scale": "Nous avons reconstitué cette vue, car aucune caméra du réseau de recherche ne se trouvait à Churchill. L’endroit où la lumière apparaît, son altitude et la façon dont elle s’étend sont tirés d’images prises à Gillam, au sud de Churchill, et à Rankin Inlet, au nord. Les plis exacts, la luminosité et le paysage, eux, ne montrent que l’idée que nous nous faisons de cette nuit-là. L’horloge avance plus vite que pendant la vraie nuit, et la lumière bouge donc plus vite, elle aussi. Quand vous déplacez le curseur, seule la lumière change de place. Les étoiles et le lac restent où ils sont."
+    },
+    "colours": {
+      "energy": "Énergie des électrons",
+      "slow": "Plus lents",
+      "fast": "Plus rapides",
+      "speed": "Vitesse",
+      "height": "Éclat maximal à",
+      "air": "L’air, par rapport au sol",
+      "scale": "Ici, tous les électrons reçoivent la même énergie. Dans le vrai ciel, des énergies très diverses se mélangent, et les couleurs se fondent donc davantage les unes dans les autres. Nous avons calculé les altitudes nous-mêmes, avec l’air tel qu’il était au-dessus de Churchill cette nuit-là, et nous avons comparé sa densité à celle de l’air au sol. Le rouge et le violet sont ici beaucoup plus faibles que le vert : pour « Rouge seul » et « Violet seul », nous avons donc allongé le temps de pose. L’avion de ligne et la station spatiale volent à leur vraie altitude, mais ils sont dessinés beaucoup trop grands."
+    },
+    "wind": {
+      "speed": "Vitesse du vent solaire",
+      "slow": "Lent",
+      "fast": "Rapide",
+      "travel": "Trajet du Soleil à la Terre",
+      "shield": "Bord du bouclier, côté jour",
+      "warning": "Préavis donné par SOLAR-1",
+      "scale": "Le champ magnétique et le vent solaire sont invisibles. Il a donc fallu les dessiner, avec des particules beaucoup trop grosses et beaucoup trop peu nombreuses. Les lignes de champ sont une coupe plane d’un modèle simplifié. Toutes les distances sont à l’échelle et partent du centre de la Terre, mais la façon dont les lignes se déplacent est notre propre estimation. Le curseur ne change que la vitesse du vent. Le nombre de particules reste celui de cette nuit-là, et nous avons calculé la durée du trajet comme si le vent gardait la même vitesse du début à la fin."
+    },
+    "tail": {
+      "since": "La rupture",
+      "event": "Ce qui se passe",
+      "scale": "Comme une heure de cette nuit-là doit tenir sur une seule barre, l’horloge avance plus lentement autour de la rupture, et plus vite avant et après. La façon dont les lignes se déplacent et dont les ondes les parcourent jusqu’à la Terre est notre propre estimation. Les sondes sont à leur vraie place, mais dessinées beaucoup trop grandes. D’après une étude de 2025, il se peut que tout ait commencé encore plus loin qu’à 127 000 km. La courbe du petit graphique est tracée à partir de quelques valeurs mesurées."
+    },
+    "ring": {
+      "kp": "Force de la tempête",
+      "quiet": "Calme",
+      "storm": "Tempête extrême",
+      "edge": "L’anneau descend jusqu’à",
+      "verdict": "Depuis cette ville, la lumière est",
+      "distance": "Distance jusqu’à l’anneau",
+      "angle": "Hauteur au-dessus de l’horizon",
+      "scale": "La taille de l’anneau suit une règle de la NOAA, l’agence météorologique américaine. Cette règle donne des moyennes, et une vraie nuit peut donc être différente. Le bord tourné vers le pôle, la luminosité et la forme du côté jour, nous avons dû les estimer nous-mêmes. Pour les villes, les réponses valent pour minuit et un ciel sombre et dégagé, et le Soleil est toujours placé comme en février. Le pôle que vous voyez sur l’image est le pôle géomagnétique. Une boussole, elle, indique un autre pôle, du côté sibérien de l’Arctique. Le mince trait de lumière au-dessus du bord de la Terre est la lueur atmosphérique : l’air y brille faiblement, et cela n’a rien à voir avec les aurores boréales."
+    },
+    "watch": {
+      "exposure": "Temps de pose de l’appareil photo",
+      "short": "Court",
+      "long": "Long",
+      "eye": "Votre œil voit",
+      "picture": "La photo montre",
+      "motion": "La lumière en mouvement donne",
+      "scale": "Personne n’a mesuré la luminosité de cet embrasement : celle que vous voyez est donc notre estimation. Ce que montrent ici l’œil et l’appareil photo suit les quatre classes de luminosité que l’Organisation météorologique mondiale utilise pour les aurores, mais c’est nous qui avons fixé les limites entre elles. L’aspect d’une vraie photo dépend aussi de l’objectif et de la sensibilité de l’appareil."
+    }
+  },
+  "parts": {
+    "reconnection": "reconnexion magnétique",
+    "jet": "retour du plasma",
+    "plasmoid": "plasmoïde",
+    "solarWind": "vent solaire",
+    "magnetotail": "queue magnétique",
+    "magnetopause": "magnétopause",
+    "bowShock": "onde de choc",
+    "imf": "champ du vent solaire",
+    "earth": "Terre",
+    "p1": "THEMIS P1",
+    "p2": "THEMIS P2",
+    "p3": "THEMIS P3",
+    "p4": "THEMIS P4",
+    "p5": "THEMIS P5",
+    "oval": "ovale auroral",
+    "pole": "pôle géomagnétique",
+    "pinChurchill": "Churchill",
+    "pinTromso": "Tromsø",
+    "pinReykjavik": "Reykjavik",
+    "pinEdinburgh": "Édimbourg",
+    "pinBerlin": "Berlin",
+    "pinKyiv": "Kyiv",
+    "green": "vert, oxygène",
+    "red": "rouge, oxygène",
+    "violet": "violet, azote",
+    "pinkHem": "rose, azote",
+    "station": "station spatiale, 400 km",
+    "airliner": "avion de ligne, 11 km",
+    "height100": "100 km",
+    "height200": "200 km",
+    "height300": "300 km",
+    "arc": "arc auroral",
+    "corona": "couronne",
+    "rays": "rayons",
+    "patch": "tache aurorale",
+    "fieldLine": "ligne de champ",
+    "polaris": "étoile Polaire",
+    "vega": "Véga",
+    "airglow": "lueur atmosphérique",
+    "pinGillam": "Gillam",
+    "pinRankin": "Rankin Inlet",
+    "pinNewYork": "New York",
+    "pinTokyo": "Tokyo"
+  },
+  "sections": {
+    "curtains": {
+      "title": "Pourquoi l’aurore forme des rideaux",
+      "p1": "Vous êtes sur un lac gelé, près de Churchill, une petite ville canadienne au bord de la baie d’Hudson. Nous sommes le soir du 25 février 2008, un peu avant 23 heures. Il y a quelques minutes, il n’y avait dans le ciel qu’un arc de lumière pâle et calme. Puis il s’est embrasé et s’est mis à danser, à environ 80 km de vous et à 100 km au-dessus du sol. Ce moment, c’est l’<strong>embrasement</strong>. Ce qui brille là-haut, c’est l’air lui-même : de minuscules particules chargées, les <strong>électrons</strong>, plongent vers la Terre et le font luire là où elles le percutent. D’où viennent-elles ? C’est toute la question de cette page. L’embrasement de ce soir-là était modeste, et la nuit, ordinaire. Mais cinq sondes dans l’espace et une vingtaine de caméras au sol étaient en service, et nous pouvons donc remonter la piste de la lumière jusqu’à l’endroit où tout a commencé.",
+      "p2": "Commençons par la forme. La Terre est un immense aimant, et son champ magnétique s’étend très loin dans l’espace. Pour représenter un tel champ, on trace des <strong>lignes de champ</strong>, qui indiquent sa direction en chaque point. Les électrons ne peuvent pas traverser ces lignes comme ils veulent. Ils s’enroulent autour d’elles en spirales serrées et ne descendent donc que là où elles les mènent : souvent, c’est une bande longue et très étroite. Elle peut s’étirer sur des centaines de kilomètres, alors que ses filaments les plus brillants font souvent moins d’un kilomètre d’épaisseur. Voilà pourquoi la lumière ressemble à un rideau. Les fines rayures qu’on y distingue s’appellent des <strong>rayons</strong>. Appuyez sur « Afficher les lignes de champ » et comparez ces lignes aux rayons.",
+      "p3": "Les rayons suivent les lignes de champ. Autour de Churchill, ces lignes descendent presque à pic, à moins de 9° de la verticale, et les rayons se dressent donc presque tout droit, eux aussi. Si le rideau bouge sans cesse, c’est que les électrons arrivent toujours à de nouveaux endroits. Des plis le parcourent, à une vitesse qui peut atteindre 5 km/s, et de petites boucles vont encore plus vite. Vue du sol, la lumière a l’air de danser. Ce que vous voyez dépend aussi de l’endroit où vous êtes. Déplacez le curseur pour aller juste sous la lumière, ou pour vous en éloigner vers le sud.",
+      "p4": "Quand vous êtes juste sous la lumière, tous les rayons semblent filer vers un même point, très haut au-dessus de votre tête. En réalité, ils sont parallèles, comme les rails d’une voie ferrée toute droite, qui semblent eux aussi se rejoindre au loin. Cette gerbe de rayons s’appelle une <strong>couronne</strong>, et elle n’a que le nom en commun avec la couronne du Soleil. À 300 km de distance, le même rideau n’est plus qu’une bande, à 17° au-dessus de l’horizon. À 800 km, vous ne voyez plus qu’une lueur, car la Terre est ronde : plus vous vous éloignez, plus la lumière descend vers l’horizon.",
+      "p5": "Le rideau nous montre donc le chemin des électrons. Ses couleurs peuvent nous en apprendre davantage. Il est surtout vert, mais quand il brille très fort, son bord inférieur vire au rose, et parfois, une lueur rouge apparaît bien au-dessus du vert. Pour comprendre pourquoi, mieux vaut regarder le rideau de côté. Montons donc en orbite."
+    },
+    "colours": {
+      "title": "D’où viennent les couleurs",
+      "p1": "D’ici, vous voyez le rideau de côté, et l’échelle vous indique son altitude. Un avion de ligne vole à environ 11 km d’altitude, et la station spatiale à environ 400 km. L’essentiel de la lumière se trouve entre les deux, à une altitude de 100 à 300 km environ. Là-haut, l’air est extrêmement ténu, mais il en reste assez pour arrêter un électron. Quand un électron rapide percute un atome ou une molécule, il lui cède une partie de son énergie, et cette énergie peut ressortir sous forme de lumière.",
+      "p2": "Jusqu’où descend un électron ? Tout dépend de sa vitesse. Plus il va vite, plus il transporte d’énergie, et plus il s’enfonce dans l’air avant de l’avoir épuisée. Le curseur donne cette énergie en <strong>kiloélectronvolts</strong> (keV). Dans les aurores boréales, elle se situe d’habitude entre 1 et 10 keV. Déplacez le curseur, et regardez la lumière monter et descendre.",
+      "p3": "À 1 keV, la lumière est la plus vive vers 150 km d’altitude, et à 10 keV, vers 105 km. Même là, l’air est encore des millions de fois plus ténu qu’au sol. Mais plus bas, il devient vite plus dense, et même les électrons rapides finissent par s’y arrêter. C’est pourquoi le rideau a un bord inférieur bien net, alors que le haut s’étire et s’estompe. C’est aussi pourquoi il s’arrête bien au-dessus des avions de ligne. Les couleurs ont, elles aussi, chacune leur altitude. Affichez-les une par une avec les boutons.",
+      "p4": "Le vert et le rouge viennent tous les deux des atomes d’oxygène. Un atome qui a reçu de l’énergie peut la rendre sous forme de lumière verte, au bout d’environ 0,7 seconde, ou sous forme de lumière rouge, au bout de presque deux minutes. Pour un atome, c’est une éternité. Dans le bas du rideau, là où l’air est plus dense, il heurte un voisin bien avant la fin de ces deux minutes et perd son énergie sans émettre la moindre lueur. Ce n’est qu’au-dessus de 200 km environ qu’il a assez de place pour attendre. Voilà pourquoi le rouge se trouve bien au-dessus du vert.",
+      "p5": "Le violet et le bleu viennent de l’azote, qui, lui, brille aussitôt. Quand les électrons sont très rapides, c’est aussi l’azote qui donne au rideau son bord inférieur rose, vers 100 km d’altitude. La couleur nous dit donc à quelle hauteur se trouve la lumière, et la hauteur nous dit à quelle vitesse arrivaient les électrons. À 5 keV, par exemple, ils filent à environ 42 000 km/s : à cette allure, ils feraient le tour de la Terre en une seconde environ. Quelque chose a dû leur donner cette vitesse folle. Le premier suspect est le Soleil, et c’est donc de ce côté que nous allons chercher."
+    },
+    "wind": {
+      "title": "Le vent solaire étire notre champ magnétique",
+      "p1": "Le Soleil envoie dans toutes les directions un vent ténu de particules électriquement chargées : c’est le <strong>vent solaire</strong>. Cette nuit-là, il soufflait à environ 390 km/s. Pour du vent solaire, c’est lent, et il avait donc mis plus de quatre jours à venir jusqu’à nous. Il était aussi très peu dense : dans un volume de la taille d’un morceau de sucre, on ne trouvait qu’environ 5 particules. Sur l’image, il arrive de la gauche, où se trouve le Soleil, et le petit globe, c’est la Terre.",
+      "p2": "Vous avez peut-être entendu dire que ces particules tombent sur les pôles et font briller le ciel. Ce n’est pas ce qui se passe, car le champ magnétique de la Terre dévie le vent, comme l’étrave d’un navire écarte l’eau. Et comme un navire, il pousse une vague devant lui : l’<strong>onde de choc</strong>. Derrière elle se trouve le bord de notre bouclier magnétique, la <strong>magnétopause</strong>. Cette nuit-là, elle était à environ 68 000 km du côté tourné vers le Soleil. De l’autre côté, le vent étire le champ en une longue queue, la <strong>queue magnétique</strong>, qui s’étend bien au-delà de la Lune. Le vent transporte aussi son propre champ magnétique, et la direction de ce champ compte beaucoup. Appuyez sur les deux boutons pour l’inverser, et observez les lignes entre le Soleil et la Terre.",
+      "p3": "Quand le champ du vent pointe vers le sud, il est opposé à celui de la Terre du côté jour, et les lignes des deux champs peuvent alors se raccorder. Le vent entraîne les lignes raccordées par-dessus les pôles jusque dans la queue, où l’énergie s’accumule. Quand le champ du vent pointe vers le nord, presque aucune ligne ne se raccorde, et la queue reste calme. Cette nuit-là, le champ pointait vers le sud depuis presque deux heures. Faiblement, certes, mais cela suffisait. Si vous choisissez « Champ vers le nord » puis « Au sol », vous aurez beau attendre, cet embrasement ne viendra pas. La vitesse du vent joue aussi un rôle : essayez avec le curseur.",
+      "p4": "Un vent rapide arrive plus tôt et appuie plus fort, si bien que le bord du bouclier se rapproche de la Terre. Après de fortes éruptions solaires, quelques fois par an, il se retrouve même à l’intérieur de l’orbite des satellites géostationnaires, dont beaucoup diffusent nos chaînes de télévision. Un vent rapide laisse aussi moins de temps pour donner l’alerte. Aujourd’hui, c’est la sonde SOLAR-1 qui surveille le vent, à 1,5 million de km devant la Terre, et le dernier chiffre sous le curseur indique combien de temps à l’avance elle nous préviendrait. Cette nuit-là, le vent était lent, et pourtant, il entraînait de plus en plus de lignes de champ dans la queue. Cela ne pouvait pas durer éternellement."
+    },
+    "tail": {
+      "title": "La queue magnétique se rompt",
+      "p1": "L’horloge est revenue quelques minutes avant l’embrasement au-dessus du lac. Le vent étire la queue magnétique qui, comme un élastique, emmagasine de l’énergie à mesure qu’elle se tend. D’habitude, cela dure environ une heure avant l’embrasement suivant. Ce soir-là, il y en avait déjà eu un premier, plus petit, et la queue était de nouveau en train de s’étirer. Les cinq sondes de la mission THEMIS de la NASA y étaient alignées pour saisir l’instant où elle céderait. Sur l’image, elles s’appellent P1 à P5.",
+      "p2": "Vers 22 h 50, c’est arrivé. Des lignes de champ venues du nord et du sud se sont tellement rapprochées qu’elles se sont rompues, puis raccordées autrement. C’est ce qu’on appelle la <strong>reconnexion magnétique</strong>, et elle a eu lieu à environ 127 000 km de nous, à un tiers du chemin vers la Lune. Aucune sonde ne se trouvait exactement à cet endroit. Mais P1 et P2 étaient de part et d’autre et ont détecté le changement 25 et 35 secondes plus tard, ce qui a permis aux chercheurs de calculer à quel moment tout avait dû commencer. Appuyez sur les trois boutons pour passer d’un moment à l’autre, ou laissez avancer l’horloge et observez les lignes entre P1 et P2.",
+      "p3": "Après la rupture, la partie intérieure de la queue se détend d’un coup vers la Terre, et avec elle arrive un flot de <strong>plasma</strong>, un gaz de particules chargées. La partie extérieure, elle, se détache et s’en va sous la forme d’une bulle fermée, un <strong>plasmoïde</strong>. Au-dessus du Canada, rien n’a changé tout de suite. L’arc calme ne s’est intensifié qu’au bout d’une minute et demie environ, et à ce moment-là, le flot de plasma n’avait même pas atteint P3. Quelque chose de plus rapide a donc dû porter le message : probablement des ondes qui couraient le long des lignes de champ. Quant à l’embrasement, le moment que vous avez vu au début, il n’est venu qu’après presque quatre minutes. Appuyez de nouveau sur « La queue se rompt », et regardez cet instant depuis les trois endroits. Dans l’espace, la queue est en train de se rompre, alors qu’au-dessus du lac, il n’y a encore que l’arc calme.",
+      "p4": "Où naît un tel embrasement ? Loin dans la queue, ou plus près de la Terre ? Depuis trente ans, les chercheurs n’étaient pas d’accord. Cette nuit-là a plaidé en faveur de la queue et a aidé à répondre à la question, même s’ils débattent encore de ce qui déclenche le tout. C’était une nuit ordinaire, avec un vent lent et un petit embrasement, mais on a pu le mesurer jusqu’au sol. Le petit graphique dans le coin montre le champ magnétique à Rankin Inlet, au nord de Churchill. Il a baissé d’environ 180 nanoteslas (nT) sur 60 000, et il était au plus bas une dizaine de minutes après que l’arc s’est intensifié. Tout cela a commencé loin dans l’espace, derrière toute la face nocturne de la Terre. Alors, pourquoi le ciel s’est-il illuminé justement au-dessus du Canada ?"
+    },
+    "ring": {
+      "title": "Un anneau autour de chaque pôle",
+      "p1": "Là encore, ce sont les lignes de champ qui décident. Les électrons qui produisent la lumière sortent de la queue magnétique, et ils ne peuvent que suivre ces lignes jusqu’à la Terre. Dans la dernière partie du trajet, entre 19 000 et 1 000 km environ au-dessus du sol, des champs électriques et des ondes leur donnent encore une forte poussée. C’est de là que vient leur vitesse folle. Or les lignes venues de la queue descendent en anneau autour du <strong>pôle géomagnétique</strong>, situé dans le Grand Nord canadien. La lumière forme donc un anneau, elle aussi : c’est l’<strong>ovale auroral</strong>. Churchill se trouve juste en dessous et, à cette heure-là, la ville était du côté nuit, celui de la queue. Au milieu de l’anneau, le ciel reste le plus souvent sombre, car là, les lignes débouchent dans le vent solaire.",
+      "p2": "Au même moment, un deuxième anneau brille autour de l’autre pôle, au sud. Les deux sont jumeaux, mais pas toujours tout à fait pareils. Plus le champ magnétique de la Terre est perturbé, plus ils s’étendent. Cette perturbation se mesure avec l’<strong>indice Kp</strong>, un nombre de 0 à 9, et chaque fois qu’il augmente de 1, l’anneau se rapproche de l’équateur d’environ deux degrés. Ce sont des degrés de <strong>latitude magnétique</strong>. Celle-ci fonctionne comme la latitude sur une carte, mais avec le pôle géomagnétique à la place du pôle Nord. Cette nuit-là, Kp n’était que de 2 environ. Déplacez le curseur pour voir ce qu’une tempête géomagnétique fait à l’anneau, ou comparez cette nuit-là au 10 mai 2024.",
+      "p3": "En mai 2024, Kp a atteint 9, lors de l’une des tempêtes les plus fortes depuis plus de 20 ans. Des aurores ont été signalées dans plus de 30 pays, et on a pu voir du vert à l’œil nu jusqu’à environ 38° de latitude magnétique. Berlin et New York sont à environ 49°, beaucoup plus près du pôle. Et ailleurs, qu’auriez-vous vu ? Choisissez une ville, et la Terre tourne jusqu’à ce qu’il y soit minuit. Reprenez ensuite le curseur pour découvrir quelle tempête il faut pour que la lumière arrive jusque-là.",
+      "p4": "Il faut à peu près la même tempête pour New York que pour Berlin, alors que, sur la carte, New York est bien plus au sud. C’est que le pôle géomagnétique se trouve du côté américain de l’Arctique. D’ailleurs, vous n’avez pas besoin d’être sous l’anneau. La lumière est si haute qu’on la voit encore à environ 1 000 km de distance, basse sur l’horizon. Les lueurs rouges, qui montent très haut, se voient même jusqu’à 2 200 km de distance environ. C’est pourquoi, loin de l’anneau, on ne voit souvent qu’une lueur rouge. Mais aucun chiffre ne peut vous dire ce que vous verrez vraiment, et les photos montrent souvent plus de couleurs que vos yeux n’en trouveront."
+    },
+    "watch": {
+      "title": "Ce que vous pouvez voir vous-même",
+      "p1": "Nous revoici sur le lac, près de Churchill. Il est environ 23 heures, et la lumière faiblit peu à peu. L’image la montre comme la verrait un appareil photo. Vos yeux, eux, verraient autre chose, car dans l’obscurité, ils ne distinguent presque plus les couleurs. C’est pourquoi une aurore faible paraît grise, comme un nuage léger, et pourquoi seules les plus fortes paraissent vertes. Choisissez « Votre œil », et regardez la couleur s’éteindre en même temps que la lumière. Revenez ensuite à « Un appareil photo ».",
+      "p2": "Un appareil photo sait faire une chose dont votre œil est incapable : recueillir la lumière pendant de longues secondes et la réunir en une seule image. Plus ce temps de pose est long, plus l’image est claire. Mais pendant ce temps, la lumière continue de bouger, et ses plis deviennent flous. Déplacez le curseur et cherchez la durée qui donne une bonne photo.",
+      "p3": "Quand l’aurore est calme, 8 à 15 secondes donnent des couleurs intenses. Quand elle bouge vite, mieux vaut 1 à 3 secondes, sinon les rayons se fondent en un voile uniforme. Et parfois, vous n’avez pas besoin d’appareil du tout, car lors d’un fort embrasement, vos yeux voient le vert, eux aussi. Pour vous en rendre compte, choisissez « Votre œil » et allez à « L’embrasement » sur la barre de temps.",
+      "p4": "Vous aimeriez voir une aurore boréale dehors, dans le vrai ciel ? Trouvez un endroit sombre, avec une vue dégagée vers le nord, et attendez une nuit sans nuages. Le meilleur moment se situe autour de minuit, de 22 heures à 2 heures environ, et les meilleurs mois sont en général ceux qui entourent mars et septembre. Regardez ensuite l’indice Kp dans les prévisions. Plus vous êtes près de l’anneau, plus il peut être bas, comme vous l’avez vu avec les villes. Le Soleil était au plus fort de son activité en octobre 2024 et se calme depuis, mais de fortes tempêtes arrivent encore. La plus forte de 2025 et 2026 a eu lieu en janvier 2026, plus d’un an après ce pic.",
+      "p5": "La dernière alerte vient de SOLAR-1. Cette sonde se trouve à 1,5 million de km dans la direction du Soleil, environ quatre fois plus loin que la Lune, et le vent solaire l’atteint entre 15 minutes et une heure avant d’arriver ici. Si le champ du vent pointe alors vers le sud, enfilez un manteau bien chaud et sortez. Ce que vous verrez peut-être, c’est la fin d’un long voyage. Le vent solaire étire la queue magnétique jusqu’à ce qu’elle se rompe, des électrons de la queue suivent les lignes de champ jusqu’à la Terre, et très haut au-dessus de votre tête, l’air se met à briller. Le 25 février 2008, un vent lent et une nuit ordinaire ont suffi pour cela."
+    }
+  }
+}
