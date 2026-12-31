@@ -4,7 +4,7 @@ import { parseOption } from '@core/ui/parse';
 import { PRESET_IDS, VIEW_IDS } from '../ids';
 import type { ViewId } from '../ids';
 import { REST_UNITS } from '../model';
-import { prefersReducedMotion } from '../reducedMotion';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import { PRESETS } from './presets';
 import { LOOSE, changed, hasEnded } from './rules';
 import type { Wish } from './rules';

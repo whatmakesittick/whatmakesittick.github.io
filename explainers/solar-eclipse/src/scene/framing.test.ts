@@ -14,11 +14,11 @@ import {
   drawnDistance,
   pathHeight,
 } from '../model';
-import { CameraGlide } from './cameraGlide';
+import { CameraGlide } from '@core/scene/cameraGlide';
 import { FIELD_DEG, areaOf, isSmall, poseOf } from './framing';
 import type { ViewPose } from './framing';
 import { azel, moonOnStage, vectorOf } from './stage';
-import { DESKTOP, EVERY_STAGE, LAPTOP, PHONE_PAGE } from './stages.testkit';
+import { DESKTOP, EVERY_STAGE, LAPTOP, PHONE_PAGE } from '@core/scene/stages.testkit';
 
 type Change = Partial<Inputs>;
 

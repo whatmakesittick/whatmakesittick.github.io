@@ -1,14 +1,12 @@
-import type { SightId } from '../ids';
-
 export const CURTAIN_S = { close: 0.25, open: 0.35 } as const;
 
-export class WorldSwitch {
+export class WorldSwitch<Sight extends string> {
   private readonly still: boolean;
-  private shown: SightId;
-  private wanted: SightId;
+  private shown: Sight;
+  private wanted: Sight;
   private shut = 0;
 
-  constructor(sight: SightId, still: boolean) {
+  constructor(sight: Sight, still: boolean) {
     this.shown = sight;
     this.wanted = sight;
     this.still = still;
@@ -26,7 +24,7 @@ export class WorldSwitch {
     return this.leaving || this.shut > 0;
   }
 
-  want(sight: SightId): void {
+  want(sight: Sight): void {
     this.wanted = sight;
   }
 

@@ -1,8 +1,8 @@
 import { ACESFilmicToneMapping, NoToneMapping, Object3D, Scene } from 'three';
 import type { WebGLRenderer } from 'three';
 import { describe, expect, it } from 'vitest';
-import { LIGHT_NAMES } from '@core/scene/lighting';
-import type { LightName, Lighting } from '@core/scene/lighting';
+import { LIGHT_NAMES } from './lighting';
+import type { LightName, Lighting } from './lighting';
 import { leaveLightToTheWorlds } from './coreLook';
 
 describe('the light of core', () => {

@@ -1,7 +1,7 @@
 import { NoToneMapping } from 'three';
 import type { Scene, WebGLRenderer } from 'three';
-import { LIGHT_NAMES } from '@core/scene/lighting';
-import type { LightName, Lighting } from '@core/scene/lighting';
+import { LIGHT_NAMES } from './lighting';
+import type { LightName, Lighting } from './lighting';
 
 type Renderer = Pick<WebGLRenderer, 'shadowMap' | 'toneMapping'>;
 

@@ -1,6 +1,6 @@
 import { Spherical, Vector3 } from 'three';
-import { easeInOutCubic, wrapAngle } from '@core/math';
-import type { CameraPose } from '@core/scene/frameBox';
+import { easeInOutCubic, wrapAngle } from '../math';
+import type { CameraPose } from './frameBox';
 
 export type Pivot = 'target' | 'position';
 

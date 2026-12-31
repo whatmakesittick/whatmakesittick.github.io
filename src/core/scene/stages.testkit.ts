@@ -1,4 +1,4 @@
-import type { ViewportSize } from '@core/scene/lens';
+import type { ViewportSize } from './lens';
 
 const PHONE_SAFE = { top: 10, right: 0, bottom: 95, left: 0 } as const;
 const WIDE_SAFE = { top: 16, right: 222, bottom: 145, left: 16 } as const;
