@@ -154,7 +154,7 @@ void main() {
 const SHIMMER = 0.12;
 const COARSE_KM = 9;
 const TOP = { from: 150, to: 300, dim: 0.35, red: 1.8, violet: 11 } as const;
-const HEM = { from: 5, to: 20, calm: 0.75, bright: 0.3, pink: 0.9, violet: 1.6 } as const;
+const HEM = { from: 4, to: 17, calm: 0.62, bright: 0.35, pink: 0.6, violet: 1.6 } as const;
 const decimal = (value: number) => value.toFixed(3);
 
 export function strandDefines(strands: number, least: number): Record<string, string | number> {

@@ -7,7 +7,7 @@ export const BREAKUP_UNIT = 52;
 
 export const COUNT = {
   full: { core: 720, veil: 220, ring: 720, rays: 2048, moments: 4 },
-  software: { core: 320, veil: 140, ring: 360, rays: 1024, moments: 2 },
+  software: { core: 260, veil: 96, ring: 360, rays: 1024, moments: 2 },
 } as const;
 
 export const SMEAR_UNITS = 2.4;
