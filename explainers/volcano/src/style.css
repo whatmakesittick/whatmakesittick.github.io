@@ -72,11 +72,17 @@
   margin-bottom: 6px;
 }
 
-.gauge-tilt__name {
+.gauge-tilt__name,
+.gauge-tilt__short-name {
   color: var(--muted);
   font-size: 0.75rem;
   font-weight: 400;
   white-space: nowrap;
+}
+
+.gauge-tilt__short-name {
+  display: none;
+  line-height: 1.2;
 }
 
 .gauge-tilt__value {
@@ -114,8 +120,17 @@
   }
 
   .gauge-tilt__room,
-  .gauge-tilt__caption {
+  .gauge-tilt__name,
+  .gauge-tilt__value {
     display: none;
+  }
+
+  .gauge-tilt__caption {
+    margin-bottom: 2px;
+  }
+
+  .gauge-tilt__short-name {
+    display: block;
   }
 
   .gauge-tilt__chart {
@@ -134,7 +149,8 @@
 
   .gauge .readouts,
   .gauge-tilt__room,
-  .gauge-tilt__caption {
+  .gauge-tilt__name,
+  .gauge-tilt__value {
     display: none;
   }
 
@@ -142,6 +158,14 @@
     margin-top: 0;
     padding-top: 0;
     border-top: 0;
+  }
+
+  .gauge-tilt__caption {
+    margin-bottom: 2px;
+  }
+
+  .gauge-tilt__short-name {
+    display: block;
   }
 
   .gauge-tilt__chart {

@@ -57,6 +57,7 @@ export function mountGauge(gauge: HTMLElement, store: VolcanoStore): Disposer {
   });
   const caption = html('div', { class: 'gauge-tilt__caption' }, [
     html('span', { class: 'gauge-tilt__name', 'data-i18n': 'gauge.tilt' }),
+    html('span', { class: 'gauge-tilt__short-name', 'data-i18n': 'gauge.short' }),
     value,
   ]);
   const figure = html('div', { class: 'gauge-tilt' }, [room, caption, canvas]);
