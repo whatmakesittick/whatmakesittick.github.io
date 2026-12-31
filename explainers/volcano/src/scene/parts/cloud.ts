@@ -39,15 +39,15 @@ interface Effort {
 }
 
 const EFFORTS: Readonly<Record<Quality, readonly Effort[]>> = {
-  software: [{ pixels: 36_000, steps: 26, picturesPerSecond: 5, framesPerPicture: 1 }],
+  software: [{ pixels: 30_000, steps: 24, picturesPerSecond: 5, framesPerPicture: 1 }],
   small: [
-    { pixels: 90_000, steps: 38, picturesPerSecond: 12, framesPerPicture: 3 },
-    { pixels: 55_000, steps: 30, picturesPerSecond: 8, framesPerPicture: 4 },
+    { pixels: 72_000, steps: 34, picturesPerSecond: 12, framesPerPicture: 3 },
+    { pixels: 48_000, steps: 28, picturesPerSecond: 8, framesPerPicture: 4 },
     { pixels: 32_000, steps: 24, picturesPerSecond: 5, framesPerPicture: 5 },
   ],
   full: [
-    { pixels: 200_000, steps: 58, picturesPerSecond: 20, framesPerPicture: 2 },
-    { pixels: 110_000, steps: 44, picturesPerSecond: 14, framesPerPicture: 3 },
+    { pixels: 150_000, steps: 50, picturesPerSecond: 18, framesPerPicture: 2 },
+    { pixels: 90_000, steps: 40, picturesPerSecond: 14, framesPerPicture: 3 },
     { pixels: 55_000, steps: 32, picturesPerSecond: 8, framesPerPicture: 4 },
   ],
 };
@@ -66,9 +66,13 @@ function shapeUniforms() {
     uDustFrom: { value: 0 },
     uDense: { value: 1 },
     uPace: { value: 0 },
+    uGrain: { value: 1 },
+    uCurl: { value: 1 },
+    uWisp: { value: 1 },
     uThin: { value: 1 },
     uThick: { value: 1 },
     uGasTone: { value: new Color() },
+    uFootTone: { value: new Color() },
     uAshTone: { value: new Color() },
     uDustTone: { value: new Color() },
   };
@@ -92,7 +96,11 @@ function takeLook(form: ShapeUniforms, look: CloudLook): void {
   form.uThin.value = look.thinStart;
   form.uThick.value = look.thinEnd;
   form.uPace.value = look.pace;
+  form.uGrain.value = look.grain;
+  form.uCurl.value = look.curl;
+  form.uWisp.value = look.wisp;
   form.uGasTone.value.set(look.tone);
+  form.uFootTone.value.set(look.footTone);
   form.uAshTone.value.set(look.ashTone);
   form.uDustTone.value.set(look.dustTone);
   form.uVeil.value.set(ash.amount, ash.reachM, ash.wideM, ash.fromM);

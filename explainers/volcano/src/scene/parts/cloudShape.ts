@@ -39,7 +39,11 @@ export interface CloudLook {
   readonly thinStart: number;
   readonly thinEnd: number;
   readonly pace: number;
+  readonly grain: number;
+  readonly curl: number;
+  readonly wisp: number;
   readonly tone: ColorRepresentation;
+  readonly footTone: ColorRepresentation;
   readonly ashTone: ColorRepresentation;
   readonly dustTone: ColorRepresentation;
   readonly ash: AshVeil;

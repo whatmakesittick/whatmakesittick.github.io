@@ -26,6 +26,8 @@ export interface Plume extends SceneUnit {
 
 const SPAN = [toMetres(VENTS.north[0]) * 0.8, toMetres(VENTS.north[2]) * 0.8] as const;
 const FOOT = [toMetres(VENTS.north[0]) / 2, toMetres(VENTS.north[2]) / 2] as const;
+const COLUMN_LEAN = 0.07;
+const CAP = { below: 0.45, thick: 0.34, puff: 1.04, stem: 0.16 } as const;
 const BEND = { trade: 0.34, southwest: 0.17 } as const;
 const HAZE = 0.13;
 const ABOVE = { topM: 2600, amount: 0.42 } as const;
@@ -40,10 +42,10 @@ function plumeShape({ plume, vents, wind, view }: AssemblyState): CloudShape {
     from: [FOOT[0] - 40 * strength, Math.max(15, tall * 0.92), FOOT[1]],
     foot: FOOT,
     span: SPAN,
-    startM: lerp(16, 62, strength),
+    startM: lerp(13, 62, strength),
     topM: Math.max(200, (isAbove ? Math.min(ABOVE.topM, topM) : topM) - tall),
-    growth: 0.23,
-    bend: BEND[wind],
+    growth: lerp(0.4, 0.23, clamp(strength * 2, 0, 1)),
+    bend: BEND[wind] * lerp(2.4, 1, clamp(strength * 2, 0, 1)),
     cap: null,
   };
 }
@@ -58,7 +60,11 @@ function plumeLook({ plume, view }: AssemblyState): CloudLook {
     thinStart: lerp(0.3, 0.02, full),
     thinEnd: lerp(0.24, 1, full),
     pace: 0.05,
+    grain: 0.36,
+    curl: 2.1,
+    wisp: lerp(5.4, 2.6, full),
     tone: CLOUD.white,
+    footTone: '#d9cbb9',
     ashTone: '#75604b',
     dustTone: '#b3a088',
     ash: { amount: 0.0036 * full, fromM: 150, reachM: 620, wideM: 60 },
@@ -75,15 +81,15 @@ function columnShape(id: ColumnId, grown: number): CloudShape {
     foot: [0, 0],
     span: [0, 0],
     startM: toMetres(COLUMN_FOOT_RADIUS),
-    topM: top * lerp(1 - UMBRELLA_SHARE * 0.4, 1, spread),
+    topM: top * lerp(1 - UMBRELLA_SHARE * CAP.below, 1 - UMBRELLA_SHARE * CAP.stem, spread),
     growth: COLUMN_WIDENING,
-    bend: 0,
+    bend: COLUMN_LEAN,
     cap:
       spread > 0
         ? {
-            atM: topM * (1 - UMBRELLA_SHARE * 0.42),
-            thickM: topM * UMBRELLA_SHARE * 0.4 * lerp(0.6, 1, spread),
-            spreadM: toMetres(umbrellaRadius) * 1.1 * lerp(0.25, 1, spread),
+            atM: topM * (1 - UMBRELLA_SHARE * CAP.below),
+            thickM: topM * UMBRELLA_SHARE * CAP.thick * lerp(0.6, 1, spread),
+            spreadM: toMetres(umbrellaRadius) * CAP.puff * lerp(0.25, 1, spread),
           }
         : null,
   };
@@ -95,7 +101,11 @@ const COLUMN_LOOK: CloudLook = {
   thinStart: 1,
   thinEnd: 1,
   pace: 0.035,
-  tone: '#b9b2ad',
+  grain: 0.3,
+  curl: 2.7,
+  wisp: 2.7,
+  tone: '#b4aca6',
+  footTone: '#4c4643',
   ashTone: CLOUD.ash,
   dustTone: CLOUD.dust,
   ash: NO_ASH,

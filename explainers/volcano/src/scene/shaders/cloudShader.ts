@@ -33,6 +33,9 @@ uniform float uDense;
 uniform float uPace;
 uniform float uThin;
 uniform float uThick;
+uniform float uGrain;
+uniform float uCurl;
+uniform float uWisp;
 
 float groundAt(vec2 at) { return landAt(inBox(at * METRE)) / METRE; }
 float lumpsAt(vec3 spot, bool fine) {
@@ -65,8 +68,8 @@ Gas gasPlace(vec3 p) {
   if (uCap.w > 0.) {
     float aside = length(p.xz - middleAt(uCap.x - uStem.y)) / uCap.z;
     float over = (p.y - uCap.x) / uCap.y;
-    over /= over > 0. ? mix(1.35, .9, smoothstep(0., .42, aside)) : .85;
-    float rim = aside * aside;
+    over /= over > 0. ? mix(2.3, .75, smoothstep(0., .34, aside)) : mix(1.5, .75, smoothstep(.1, .55, aside));
+    float rim = aside * aside * aside;
     far = min(far, sqrt(rim * rim + over * over));
   }
   gas.coat = 1. - far;
@@ -75,10 +78,10 @@ Gas gasPlace(vec3 p) {
 
 float gasDense(Gas gas, bool fine) {
   float grown = uBody.z > .001 ? log(gas.wide / uBody.x) / uBody.z : gas.up / uBody.x;
-  vec3 spot = vec3(gas.from.x / gas.wide, grown - uTime * uPace, gas.from.y / gas.wide) * .36;
+  vec3 spot = vec3(gas.from.x / gas.wide, grown - uTime * uPace, gas.from.y / gas.wide) * uGrain;
   float thin = mix(uThin, uThick, smoothstep(.0, .22, gas.up / uBody.y));
   float lumps = lumpsAt(spot, fine);
-  float dense = gas.coat * 1.2 + (lumps - .5) * mix(2.6, 1.9, thin);
+  float dense = gas.coat * 1.2 + (lumps - .5) * mix(uWisp, uCurl, thin);
   return clamp(dense * mix(1.2, 3., thin), 0., 1.) * thin;
 }
 
@@ -136,6 +139,7 @@ uniform mat4 uRays;
 uniform vec3 uFrom;
 uniform vec3 uUpTo;
 uniform vec3 uGasTone;
+uniform vec3 uFootTone;
 uniform vec3 uAshTone;
 uniform vec3 uDustTone;
 uniform int uSteps;
@@ -159,6 +163,7 @@ void main() {
   vec2 cell = floor(gl_FragCoord.xy);
   float jitter = pairOf(floor(cell * .5)) * .25 + pairOf(cell) + .03;
   float glint = forward(dot(d, uSun), .4) * .5 + .5;
+  vec3 aloft = normalize(vec3(uSun.x, max(uSun.y, .16), uSun.z));
   float low = uStem.y + uDust.z * 2.;
   vec3 light = vec3(0.);
   float clear = 1.;
@@ -194,11 +199,12 @@ void main() {
     float dustLoss = dustIs * 7. / uDust.z * smoothstep(-40., 130., lee.x - uDustFrom);
     float loss = gasLoss + dustLoss + veilLoss;
     if (loss * stride > .004) {
+      vec3 toSun = uNight > .3 ? aloft : uSun;
       float shade = veilLoss > 0. ? .25 + 1.5 * smoothstep(.9, .1, veil) : 0.;
       float airy = .75;
       if (gasLoss > 0.) {
-        shade += gasDense(gasPlace(p + uSun * gas.wide * .14), true) * uDense * .15;
-        shade += gasDense(gasPlace(p + uSun * gas.wide * .62), false) * uDense * .28;
+        shade += gasDense(gasPlace(p + toSun * gas.wide * .13), true) * uDense * .17;
+        shade += gasDense(gasPlace(p + toSun * gas.wide * .55), false) * uDense * .34;
         airy = .5 + .5 * smoothstep(1.05, -.2, gas.coat + gasIs * .35);
       }
       if (dustLoss > 0.) {
@@ -208,9 +214,9 @@ void main() {
         shade += dustDense(lee1, above1, dustPlace(lee1, above1), false) * 1.8;
         airy = .45 + .55 * clamp(above / uDust.z, 0., 1.);
       }
-      vec3 tone = (uGasTone * gasLoss + uDustTone * dustLoss + uAshTone * mix(.6, 1.2, smoothstep(60., 1000., lee.x)) * veilLoss) / loss;
-      float sunny = exp(-shade) * .85 + exp(-shade * .2) * .17;
       float high = smoothstep(uShadowM - 3200., uShadowM + 3800., p.y);
+      vec3 tone = (mix(uFootTone, uGasTone, smoothstep(0., .34, gas.up / uBody.y)) * gasLoss + uDustTone * dustLoss + uAshTone * mix(.6, 1.2, smoothstep(60., 1000., lee.x)) * veilLoss) / loss;
+      float sunny = exp(-shade) * .85 + exp(-shade * .2) * .17;
       vec3 lit = mix(uSunTone, uHighSunTone, high) * sunny * glint * .62 + mix(uEarthTone, uSkyTone, airy) * airy * .62;
       vec3 n = normalize(vec3(gas.off.x, gas.wide * .3, gas.off.y));
       lit += uHighSunTone * high * uNight * airy * airy * .2;
@@ -224,7 +230,7 @@ void main() {
       light += clear * take * tone * lit;
       farSum += clear * take * at;
       clear *= 1. - take;
-      if (clear < .03) {
+      if (clear < .05) {
         clear = 0.;
         break;
       }
