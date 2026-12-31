@@ -1,6 +1,6 @@
 import type { ChapterAction } from '@core/explainer';
 import { parseOption } from '@core/ui/parse';
-import { RECORD_IDS, TOWER_IDS, VOLCANO_IDS, WATCH_IDS, WIND_IDS } from '../ids';
+import { RECORD_IDS, VOLCANO_IDS, WATCH_IDS, WIND_IDS } from '../ids';
 import type { ChapterActionId } from '../ids';
 import { RECORDS, viewOf, watchedNow } from '../model';
 import { southFountainM } from '../state';
@@ -30,10 +30,6 @@ export const CHAPTER_ACTIONS: Record<ChapterActionId, Action> = {
   launch: {
     run: (state, value) => state.showRecord(parseOption(value, RECORD_IDS)),
     current: shownRecord,
-  },
-  tower: {
-    run: (state, value) => state.setTower(parseOption(value, TOWER_IDS)),
-    current: ({ tower }) => tower,
   },
   wind: {
     run: (state, value) => state.setWind(parseOption(value, WIND_IDS)),

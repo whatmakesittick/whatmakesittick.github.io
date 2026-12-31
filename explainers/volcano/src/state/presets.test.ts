@@ -34,8 +34,8 @@ describe('the presets', () => {
   it('put every choice of the reader back', () => {
     PRESET_IDS.forEach((id) => {
       const { setup } = PRESETS[id];
-      const { depthM, tower, wind, piece } = OPENING;
-      expect(setup).toMatchObject({ watch: null, depthM, launchMs: null, tower, wind, piece });
+      const { depthM, wind, piece } = OPENING;
+      expect(setup).toMatchObject({ watch: null, depthM, launchMs: null, wind, piece });
     });
   });
 

@@ -23,11 +23,11 @@ export const OPENING: VolcanoInputs = {
   watch: null,
   depthM: 320,
   launchMs: null,
-  tower: 'show',
   wind: 'trade',
   piece: 30,
   volcano: 'kilauea',
   view: { ground: true, cloud: true, labels: true },
+  rides: 0,
 };
 
 export function shownFountainM(
@@ -76,7 +76,7 @@ export function assemblyStateOf(inputs: VolcanoInputs, unit: number): AssemblySt
     froth: view === 'pipe' ? frothOf(inputs) : null,
     wind: inputs.wind,
     piece: pieceOf(inputs, unit),
-    tower: inputs.preset === 'height' && inputs.tower === 'show',
+    rides: inputs.rides,
     column,
   };
 }

@@ -2,9 +2,9 @@
   "meta": {
     "title": "Pourquoi un volcan entre en éruption",
     "eyebrow": "Kīlauea, Hawaï",
-    "tagline": "Le 15 février 2026, la lave du Kīlauea a jailli à 395 mètres, plus haut que la tour Eiffel. Ouvrez le volcan, remontez avec le magma et voyez comment le gaz en fait une fontaine.",
-    "description": "Ouvrez le Kīlauea en 3D et suivez une fontaine de lave plus haute que la tour Eiffel, du magma des profondeurs à la minute où elle s’arrête.",
-    "summary": "La lave jaillit à 395 mètres pendant des heures, puis s’arrête en quelques minutes. Suivez une fontaine du Kīlauea, des profondeurs jusqu’au nuage.",
+    "tagline": "En février 2026, la lave du Kīlauea a jailli à plus de 300 km/h. Remontez avec le magma, surgissez du cratère et voyez comment le gaz propulse une fontaine de 395 mètres de haut.",
+    "description": "Remontez avec le magma à travers le Kīlauea en 3D, surgissez du cratère avec la lave et voyez comment le gaz la propulse à 395 mètres.",
+    "summary": "La lave sort du sol à plus de 300 km/h. Remontez avec le magma du Kīlauea, de 1,5 km de profondeur au sommet d’une fontaine de 395 mètres.",
     "socialAlt": "Deux fontaines de lave éclatantes au crépuscule, au sommet du Kīlauea ouvert en coupe pour montrer le magma au cœur de la roche, à côté du titre « Pourquoi un volcan entre en éruption »"
   },
   "stage": {
@@ -58,16 +58,13 @@
     "watchOptions": {
       "froth": "La mousse dans le conduit",
       "overflow": "Un petit débordement",
-      "stop": "Voir les fontaines s’arrêter"
+      "stop": "Voir les fontaines s’arrêter",
+      "ride": "Remonter avec le magma"
     },
     "launchOptions": {
       "episode42": "15 février 2026, 395 m",
       "episode43": "10 mars 2026, 538 m",
       "iki1959": "1959, environ 580 m"
-    },
-    "towerOptions": {
-      "show": "Avec la tour Eiffel",
-      "hide": "Sans la tour"
     },
     "windOptions": {
       "trade": "Alizés, 15 février",
@@ -81,7 +78,6 @@
     "groups": {
       "watch": "Choisir ce que vous voulez voir",
       "launch": "Choisir une fontaine",
-      "tower": "La tour Eiffel à côté de la fontaine",
       "wind": "Choisir un vent",
       "stop": "Voir la fin des fontaines",
       "volcano": "Choisir un volcan"
@@ -126,6 +122,7 @@
     "day": "Jour {{day}}, {{date}}",
     "dayOver": "les jours calmes sont finis",
     "depth": "{{value}} m sous l’évent",
+    "above": "{{value}} m au-dessus de l’évent",
     "atVent": "à l’évent",
     "pressure": "environ {{value}} fois la pression atmosphérique",
     "airPressure": "pression atmosphérique normale",
@@ -136,7 +133,6 @@
       "torn": "des gouttes emportées par le gaz brûlant"
     },
     "launch": "{{speed}} m/s, {{kmh}} km/h",
-    "towers": "{{value}} fois la tour Eiffel",
     "seconds": "environ {{value}} s",
     "minutes": "environ {{value}} min",
     "underMinute": "moins d’une minute",
@@ -199,16 +195,15 @@
       "bubbles": "Part des bulles",
       "density": "Poids d’un mètre cube",
       "state": "Aspect du magma",
-      "scale": "L’image ronde ne montre que quelques centimètres du conduit, agrandis. Nous avons calculé la pression à partir du poids du magma situé au-dessus, comme s’il ne bougeait pas. Le vrai magma frotte aussi contre la roche en montant. Les profondeurs indiquées ici sont donc une bonne estimation, pas une mesure."
+      "scale": "L’image ronde ne montre que quelques centimètres du conduit, agrandis. Nous avons calculé la pression à partir du poids du magma situé au-dessus, comme s’il ne bougeait pas. Le vrai magma frotte aussi contre la roche en montant. Les profondeurs indiquées ici sont donc une bonne estimation, pas une mesure. La remontée dans le conduit est bien plus rapide que celle du vrai magma, et ce que vous voyez en chemin est de notre invention."
     },
     "height": {
       "launch": "Vitesse à l’évent",
       "slow": "Lente",
       "fast": "Rapide",
       "height": "Hauteur atteinte",
-      "towers": "En comparaison",
       "air": "Montée et descente",
-      "scale": "La tour et les fontaines sont à la même échelle. Nous n’avons pas tenu compte du frottement de l’air : la vraie lave doit donc partir encore plus vite que ne l’indique le curseur. Les hauteurs du 15 février ont été mesurées, mais les oscillations des fontaines sont de notre invention. La fontaine de 1959 ne se trouvait pas ici, mais au Kīlauea Iki, un cratère tout proche. Pour la piscine, nous avons compté 2 500 m³ d’eau."
+      "scale": "Nous n’avons pas tenu compte du frottement de l’air : la vraie lave doit donc partir encore plus vite que ne l’indique le curseur. Les hauteurs du 15 février ont été mesurées, mais les oscillations des fontaines sont de notre invention. La fontaine de 1959 ne se trouvait pas ici, mais au Kīlauea Iki, un cratère tout proche. Pour la piscine, nous avons compté 2 500 m³ d’eau."
     },
     "fallout": {
       "piece": "Ce qui tombe",
@@ -257,7 +252,6 @@
     "firstBubbles": "premières bulles de vapeur d’eau",
     "fragmentation": "fragmentation",
     "closeUp": "vue agrandie",
-    "eiffel": "tour Eiffel, 330 m",
     "nearZone": "zone où tombent la plupart des téphras",
     "landing": "tombe ici",
     "pahala": "vers Pāhala, environ 30 km",
@@ -283,10 +277,10 @@
       "p5": "Pourtant, la première lave qui sort ne jaillit pas du tout. Elle est restée dans le conduit depuis l’épisode précédent et a perdu la plus grande partie de son gaz. Elle retient donc le nouveau magma, comme le bouchon d’une bouteille. Avant que le magma ne la chasse pour de bon, cette vieille lave est montée dans l’évent, a débordé, puis est redescendue, une douzaine de fois environ dans les 24 heures qui ont précédé ces fontaines. Appuyez sur « Un petit débordement » pour en voir un, et sur « La mousse dans le conduit » pour revenir ici. Pourquoi la lave monte-t-elle et descend-elle ainsi, et qu’est-ce qui finit par déclencher les fontaines ? Les scientifiques cherchent encore la réponse."
     },
     "height": {
-      "title": "De la lave plus haut que la tour Eiffel",
-      "p1": "Il est 15 h 51, la lave jaillit depuis deux heures, et la fontaine de l’<strong>évent sud</strong> est au plus haut. Elle atteint 395 m, alors que la tour Eiffel, que nous avons placée à côté, ne mesure que 330 m. Même la fontaine de l’<strong>évent nord</strong>, plus petite, dépassait un peu la tour il y a une heure, avec 335 m. Et encore, on ne mesure là que la partie continue du jet : des paquets de lave isolés montent plus haut.",
+      "title": "La lave sort du sol à plus de 300 km/h",
+      "p1": "Il est 15 h 51, la lave jaillit depuis deux heures, et la fontaine de l’<strong>évent sud</strong> est au plus haut : elle atteint 395 m. Et encore, on ne mesure là que la partie continue du jet, car des paquets de lave isolés montent plus haut. Même la fontaine de l’<strong>évent nord</strong>, plus petite, atteignait 335 m il y a une heure.",
       "p2": "À quelle vitesse la lave doit-elle partir pour monter jusque-là ? Elle doit quitter l’évent à environ 88 mètres par seconde, soit plus de 300 km/h, à peu près la vitesse des trains les plus rapides du Japon. Ensuite, presque plus rien ne la pousse. Elle va donc de moins en moins vite, s’arrête un instant tout en haut, puis retombe. L’aller-retour dure environ 18 secondes. Déplacez le curseur pour choisir vous-même la vitesse.",
-      "p3": "Essayez avec une vitesse deux fois plus faible. À 44 mètres par seconde, on s’attendrait à une hauteur deux fois moindre, mais la lave ne monte qu’à environ 100 m, soit un quart seulement. Cela marche aussi dans l’autre sens : avec un peu de vitesse en plus, la lave monte beaucoup plus haut. Le 10 mars 2026, l’évent sud a projeté sa lave à 538 m de haut, le record des deux premières années de cette éruption. Pour cela, il a suffi qu’elle parte environ 15 mètres par seconde plus vite que le 15 février. La plus haute fontaine jamais mesurée au Kīlauea a atteint environ 580 m, en 1959. Appuyez sur une date pour voir la fontaine de ce jour-là, ou retirez la tour.",
+      "p3": "Essayez avec une vitesse deux fois plus faible. À 44 mètres par seconde, on s’attendrait à une hauteur deux fois moindre, mais la lave ne monte qu’à environ 100 m, soit un quart seulement. Cela marche aussi dans l’autre sens : avec un peu de vitesse en plus, la lave monte beaucoup plus haut. Le 10 mars 2026, l’évent sud a projeté sa lave à 538 m de haut, le record des deux premières années de cette éruption. Pour cela, il a suffi qu’elle parte environ 15 mètres par seconde plus vite que le 15 février. La plus haute fontaine jamais mesurée au Kīlauea a atteint environ 580 m, en 1959. Appuyez sur une date pour voir la fontaine de ce jour-là, ou sur « Remonter avec le magma » pour voyager avec la lave.",
       "p4": "La couleur de la lave vous indique sa température : de 1 000 à 1 200 °C environ pour le jaune, de 800 à 1 000 °C pour l’orange, et de 600 à 800 °C à peine pour le rouge. Voilà pourquoi la fontaine brille le plus en son milieu, tandis que les paquets de lave qui retombent sur les côtés refroidissent en chemin, rougissent et finissent par paraître noirs. La quantité de lave est impressionnante, elle aussi. Au plus fort des fontaines, vers 15 heures, il sortait environ 780 mètres cubes de lave par seconde, de quoi remplir une piscine olympique en 3 secondes environ. Où va toute cette lave ?"
     },
     "fallout": {
@@ -308,7 +302,7 @@
     },
     "others": {
       "title": "Pourquoi certains volcans explosent",
-      "p1": "Cette scène n’a jamais eu lieu. Nous avons simplement mis deux éruptions côte à côte pour que vous puissiez comparer leur taille. La colonne grise, c’est le nuage de cendres du mont Saint Helens, un volcan du nord-ouest des États-Unis, à la hauteur qu’il avait le 18 mai 1980 : plus de 24 km. Il l’a atteinte en moins de 15 minutes. Regardez maintenant à son pied. Cette petite lueur, ce sont les deux fontaines du Kīlauea, celles-là mêmes qui dépassaient la tour Eiffel. Pourquoi un volcan fait-il jaillir une fontaine, alors qu’un autre explose ?",
+      "p1": "Cette scène n’a jamais eu lieu. Nous avons simplement mis deux éruptions côte à côte pour que vous puissiez comparer leur taille. La colonne grise, c’est le nuage de cendres du mont Saint Helens, un volcan du nord-ouest des États-Unis, à la hauteur qu’il avait le 18 mai 1980 : plus de 24 km. Il l’a atteinte en moins de 15 minutes. Regardez maintenant à son pied. Cette petite lueur, ce sont les deux fontaines du Kīlauea, qui projettent pourtant leur lave à des centaines de mètres de haut. Pourquoi un volcan fait-il jaillir une fontaine, alors qu’un autre explose ?",
       "p2": "Le moteur est le même pour les deux : de l’eau qui se transforme en bulles pendant que le magma monte. Mais le magma du mont Saint Helens contenait environ dix fois plus d’eau, soit environ 4 % de son poids. Il était aussi beaucoup plus pâteux, car il renfermait plus de <strong>silice</strong>, le principal composant du verre : environ 64 %, contre environ 52 % au Kīlauea. Dans un magma fluide, les bulles peuvent grossir et laisser échapper leur gaz, et la mousse se déchire simplement en gouttes molles. Dans un magma pâteux, les bulles restent prisonnières. La pression à l’intérieur reste donc élevée, jusqu’au moment où elles éclatent et pulvérisent le magma en cendres fines.",
       "p3": "Un magma pâteux explose-t-il donc toujours ? Non, et en juin 1991, le Pinatubo, aux Philippines, a montré pourquoi. Au début, son magma est sorti lentement et s’est entassé en un dôme inoffensif, car il avait perdu son gaz en chemin, comme un soda éventé. Puis le même magma est monté, mais cette fois encore chargé de son gaz. Le 15 juin, le volcan a explosé, les cendres sont montées à 35 km de haut, et il est sorti plus de 5 km³ de matière, soit plus de 400 fois ce que le Kīlauea a projeté le 15 février. Appuyez sur « Pinatubo, 1991 » pour voir cette colonne.",
       "p4": "N’allez pourtant pas croire que le Kīlauea est inoffensif. En 1790, il a explosé lui aussi, et des nuées brûlantes de gaz et de cendres ont tué plusieurs centaines de personnes. En 1924, des explosions s’y sont succédé pendant 17 jours et ont projeté d’énormes blocs de plusieurs tonnes jusqu’à un kilomètre de là. On a longtemps pensé que de l’eau souterraine s’était infiltrée et transformée en vapeur, mais aujourd’hui, les scientifiques n’en sont plus si sûrs, et la question reste ouverte.",

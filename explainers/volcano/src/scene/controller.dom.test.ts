@@ -5,11 +5,11 @@ import { toRadians } from '@core/math';
 import { CameraRig } from '@core/scene/camera';
 import type { ViewportSize } from '@core/scene/lens';
 import type { AssemblyState, CameraView, PresetId } from '../ids';
-import { CAMERA } from '../model';
+import { CAMERA, RIDE_FROM, RIDE_S, RIDE_TOTAL_S } from '../model';
 import { createAssemblyState, createVolcanoStore } from '../state';
 import type { VolcanoStore, VolcanoStoreState } from '../state';
-import { SHOTS, titlePose, viewPose } from './cameraViews';
-import { GLIDE_S, OPENING_S, VolcanoController } from './controller';
+import { SHOTS, viewPose } from './cameraViews';
+import { GLIDE_S, VolcanoController } from './controller';
 import type { VolcanoControllerDependencies } from './controller';
 import { PipeAnchor, regionBox } from './pose';
 import { DESKTOP, PHONE_EXPANDED, PHONE_PAGE, slopesOf } from './stages.testkit';
@@ -24,6 +24,7 @@ const fakes = vi.hoisted(() => ({
   warmUp: vi.fn(),
   layGround: vi.fn(),
   redraw: vi.fn(),
+  rush: vi.fn(),
   dispose: vi.fn(),
   loadSummit: vi.fn(),
 }));
@@ -51,6 +52,7 @@ vi.mock('./assembly', () => ({
         chaseTarget: () => pipe.object,
         layGround: fakes.layGround,
         redraw: fakes.redraw,
+        rush: fakes.rush,
         covers: () => [],
         warmUp: fakes.warmUp,
         dispose: fakes.dispose,
@@ -145,11 +147,12 @@ describe('the controller', () => {
 
   async function open(size: ViewportSize = DESKTOP): Promise<void> {
     await arrive(size);
-    frames(OPENING_S.hold + OPENING_S.back + FRAME_S);
+    frames(RIDE_TOTAL_S + GLIDE_S.landing + 2 * FRAME_S);
   }
 
-  function distanceToTitle(): number {
-    return fake.rig.camera.position.distanceTo(titlePose(slopesOf(stage)).position);
+  function heightOverTarget(): number {
+    const { camera, controls } = fake.rig;
+    return camera.position.y - controls.target.y;
   }
 
   beforeEach(() => open());
@@ -159,57 +162,82 @@ describe('the controller', () => {
     vi.useRealTimers();
   });
 
-  it('opens close to the fountains and draws back to the block', async () => {
+  it('rides up with the magma, looks back down and lands before the open block', async () => {
     await arrive();
-    expect(distanceToTitle()).toBeLessThan(CLOSE);
+    expect(heightOverTarget()).toBeLessThan(0);
     expect(volcano.shown).toBeNull();
+    expect(volcano.riding?.depthM).toBeGreaterThan(1000);
+    expect(fakes.rush).toHaveBeenLastCalledWith(expect.objectContaining({ torn: 0 }));
     expect(fake.labels.attach).toHaveBeenCalledOnce();
-    frames(OPENING_S.hold);
-    expect(distanceToTitle()).toBeLessThan(3);
-    frames(OPENING_S.back / 2);
-    expect(offCourse()).toBeGreaterThan(5);
+    expect(fakes.states.at(-1)).toMatchObject({ look: 'whole', show: { ground: false } });
+    frames(RIDE_S.pipe + RIDE_S.climb);
+    expect(heightOverTarget()).toBeGreaterThan(1);
+    expect(volcano.riding?.heightM).toBeGreaterThan(250);
+    expect(fakes.rush).toHaveBeenLastCalledWith(null);
+    frames(RIDE_S.hang + FRAME_S);
+    expect(volcano.riding).toBeNull();
     expect(volcano.shown).toBeNull();
-    frames(OPENING_S.back / 2 + FRAME_S);
+    expect(fakes.states.at(-1)).toMatchObject({ look: 'cut', show: { ground: true } });
+    frames(GLIDE_S.landing + FRAME_S);
     expect(offCourse()).toBeLessThan(CLOSE);
     expect(volcano.shown).toEqual({ view: 'depths', small: false });
     volcano.views.frame('depths', false);
     expect(offCourse()).toBeLessThan(CLOSE);
   });
 
-  it('keeps the opening while the clock runs on and the stage finds its size', async () => {
+  it('keeps the ride while the clock runs on and the stage finds its size', async () => {
     await arrive();
     frames(1);
     act((state) => state.setPhase(state.phase + 0.3));
     fake.resize(DESKTOP);
     frames(FRAME_S);
-    expect(volcano.shown).toBeNull();
-    expect(distanceToTitle()).toBeLessThan(3);
+    expect(volcano.riding).not.toBeNull();
   });
 
   it.each([
     ['a touch', grab],
     ['a drag on the scrubber', () => act((state) => state.setPhase(40))],
     ['a stop of the clock', () => act((state) => state.pause())],
-  ])('ends the opening at %s', async (_name, interrupt) => {
+  ])('ends the ride at %s', async (_name, interrupt) => {
     await arrive();
     frames(1);
     interrupt();
-    expect(volcano.shown).not.toBeNull();
+    expect(volcano.riding).toBeNull();
+    expect(fakes.rush).toHaveBeenLastCalledWith(null);
     frames(GLIDE_S.cutShort + FRAME_S);
+    expect(volcano.shown).not.toBeNull();
     expect(offCourse()).toBeLessThan(CLOSE);
   });
 
-  it('leaves the opening for the next chapter', async () => {
+  it('leaves the ride for the next chapter', async () => {
     await arrive();
     frames(1);
     act((state) => state.applyPreset('gas'));
-    expect(volcano.shown?.view).toBe('pipe');
+    expect(volcano.riding).toBeNull();
     frames(GLIDE_S.playing + 0.5);
+    expect(volcano.shown?.view).toBe('pipe');
+    expect(offCourse()).toBeLessThan(CLOSE);
+  });
+
+  it.each(['gas', 'height'] as const)('rides again from chapter %s, as often as asked', (id) => {
+    frames(FRAME_S);
+    act((state) => state.applyPreset(id));
+    frames(GLIDE_S.playing + FRAME_S);
+    [1, 2].forEach(() => {
+      act((state) => state.showWatch('ride'));
+      expect(store.getState().phase).toBe(RIDE_FROM);
+      expect(volcano.riding?.depthM).toBeGreaterThan(1000);
+      frames(2);
+      expect(volcano.riding?.depthM).toBeLessThan(900);
+    });
+    frames(RIDE_TOTAL_S + GLIDE_S.landing);
+    expect(volcano.shown?.view).toBe(id === 'gas' ? 'pipe' : 'fountain');
     expect(offCourse()).toBeLessThan(CLOSE);
   });
 
   it('shows a chapter further down at once', async () => {
     await begin(DESKTOP, 'height');
+    expect(volcano.riding).toBeNull();
     volcano.views.frame('throat', false);
     expect(offCourse()).toBeLessThan(CLOSE);
     expect(volcano.shown).not.toBeNull();
@@ -312,6 +340,9 @@ describe('the controller', () => {
     act((state) => state.setDepth(10));
     frames(FRAME_S);
     expect(offCourse()).toBeLessThan(CLOSE);
+    act((state) => state.showWatch('ride'));
+    expect(volcano.riding).toBeNull();
+    frames(FRAME_S);
     expect(frames(FRAME_S)).toBe(false);
   });
 

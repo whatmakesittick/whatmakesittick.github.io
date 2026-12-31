@@ -1,7 +1,6 @@
 import type { RecordId } from '../ids';
 import { GRAVITY, KMH_PER_MS } from './scale';
 
-export const TOWER_M = 330;
 export const LAUNCH_RANGE = { min: 20, max: 107, step: 1 } as const;
 
 export const RECORDS: Readonly<Record<RecordId, number>> = {
@@ -20,10 +19,6 @@ export function speedOf(heightM: number): number {
 
 export function airSeconds(speedMs: number): number {
   return (2 * speedMs) / GRAVITY;
-}
-
-export function towersOf(heightM: number): number {
-  return heightM / TOWER_M;
 }
 
 export function kmhOf(speedMs: number): number {

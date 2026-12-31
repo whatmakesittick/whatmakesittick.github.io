@@ -2,9 +2,9 @@
   "meta": {
     "title": "Por qué entra en erupción un volcán",
     "eyebrow": "Kīlauea, Hawái",
-    "tagline": "El 15 de febrero de 2026, el Kīlauea lanzó lava a 395 metros, más alto que la torre Eiffel. Abre el volcán, sube con el magma y mira cómo el gas lo convierte en una fuente.",
-    "description": "Abre el Kīlauea en 3D y sigue una fuente de lava más alta que la torre Eiffel, desde el magma de las profundidades hasta el minuto en que se detiene.",
-    "summary": "La lava sube hasta 395 metros durante horas y luego todo acaba en cuestión de minutos. Sigue una fuente del Kīlauea desde el magma hasta la nube.",
+    "tagline": "En febrero de 2026, la lava salía del Kīlauea a más de 300 km/h. Sube con el magma, sal del cráter a toda velocidad y mira cómo el gas impulsa una fuente de 395 metros de altura.",
+    "description": "Sube con el magma por dentro del Kīlauea en 3D, sal del cráter con la lava y mira cómo el gas la lanza a 395 metros de altura.",
+    "summary": "La lava sale del suelo a más de 300 km/h. Sube con el magma del Kīlauea desde 1,5 km de profundidad hasta lo alto de una fuente de 395 metros.",
     "socialAlt": "Dos fuentes de lava incandescente al anochecer en la cima del Kīlauea, con el terreno abierto para mostrar el magma en lo profundo de la roca, y al lado el título «Por qué entra en erupción un volcán»"
   },
   "stage": {
@@ -58,16 +58,13 @@
     "watchOptions": {
       "froth": "La espuma del conducto",
       "overflow": "Un pequeño desbordamiento",
-      "stop": "Ver cómo se detienen las fuentes"
+      "stop": "Ver cómo se detienen las fuentes",
+      "ride": "Subir con el magma"
     },
     "launchOptions": {
       "episode42": "15 de febrero de 2026, 395 m",
       "episode43": "10 de marzo de 2026, 538 m",
       "iki1959": "1959, unos 580 m"
-    },
-    "towerOptions": {
-      "show": "Con la torre Eiffel",
-      "hide": "Sin la torre"
     },
     "windOptions": {
       "trade": "Alisios, 15 de febrero",
@@ -81,7 +78,6 @@
     "groups": {
       "watch": "Elige qué quieres ver",
       "launch": "Elige una fuente de lava",
-      "tower": "La torre Eiffel junto a la fuente",
       "wind": "Elige un viento",
       "stop": "Ver el final de las fuentes",
       "volcano": "Elige un volcán"
@@ -126,6 +122,7 @@
     "day": "Día {{day}}, {{date}}",
     "dayOver": "los días de calma han terminado",
     "depth": "{{value}} m por debajo de la boca",
+    "above": "{{value}} m por encima de la boca",
     "atVent": "en la boca",
     "pressure": "unas {{value}} veces la presión normal del aire",
     "airPressure": "la presión normal del aire",
@@ -136,7 +133,6 @@
       "torn": "gotas arrastradas por gas caliente"
     },
     "launch": "{{speed}} m/s, {{kmh}} km/h",
-    "towers": "{{value}} veces la torre Eiffel",
     "seconds": "unos {{value}} s",
     "minutes": "alrededor de {{value}} min",
     "underMinute": "menos de un minuto",
@@ -199,16 +195,15 @@
       "bubbles": "Proporción de burbujas",
       "density": "Peso de un metro cúbico",
       "state": "Qué aspecto tiene",
-      "scale": "La imagen redonda es una ampliación de solo unos centímetros del conducto. Hemos calculado la presión a partir del peso del magma que hay encima, como si estuviera quieto. El magma de verdad también roza con la roca al subir, así que las profundidades que ves aquí son una buena estimación, pero no una medición."
+      "scale": "La imagen redonda es una ampliación de solo unos centímetros del conducto. Hemos calculado la presión a partir del peso del magma que hay encima, como si estuviera quieto. El magma de verdad también roza con la roca al subir, así que las profundidades que ves aquí son una buena estimación, pero no una medición. La subida por el conducto va mucho más rápido que el magma de verdad, y lo que ves por el camino lo hemos imaginado nosotros."
     },
     "height": {
       "launch": "Velocidad al salir de la boca",
       "slow": "Lenta",
       "fast": "Rápida",
       "height": "Altura que alcanza",
-      "towers": "En comparación",
       "air": "Tiempo de subida y bajada",
-      "scale": "La torre y las fuentes están a la misma escala. No hemos tenido en cuenta que el aire frena la lava, así que la de verdad tiene que salir todavía más rápido de lo que marca el control. Las alturas del 15 de febrero están medidas, pero el vaivén continuo de las fuentes lo hemos imaginado nosotros. La fuente de 1959 no estaba aquí, sino en Kīlauea Iki, un cráter cercano. Para la piscina hemos calculado 2500 m³ de agua."
+      "scale": "No hemos tenido en cuenta que el aire frena la lava, así que la de verdad tiene que salir todavía más rápido de lo que marca el control. Las alturas del 15 de febrero están medidas, pero el vaivén continuo de las fuentes lo hemos imaginado nosotros. La fuente de 1959 no estaba aquí, sino en Kīlauea Iki, un cráter cercano. Para la piscina hemos calculado 2500 m³ de agua."
     },
     "fallout": {
       "piece": "Qué cae",
@@ -257,7 +252,6 @@
     "firstBubbles": "primeras burbujas de vapor de agua",
     "fragmentation": "fragmentación",
     "closeUp": "vista ampliada",
-    "eiffel": "torre Eiffel, 330 m",
     "nearZone": "la mayoría de la tefra cae aquí dentro",
     "landing": "cae aquí",
     "pahala": "hacia Pāhala, a unos 30 km",
@@ -283,10 +277,10 @@
       "p5": "Sin embargo, la primera lava que sale no vuela. Lleva en el conducto desde el episodio anterior y ha perdido la mayor parte de su gas, así que tapa el magma fresco como un corcho tapa una botella. Antes de que el magma la expulse del todo, esa lava vieja asoma por la boca, se desborda y vuelve a bajar. En las 24 horas previas a este episodio, eso ocurrió cerca de una docena de veces. Pulsa «Un pequeño desbordamiento» para ver uno y «La espuma del conducto» para volver aquí. Por qué la lava sube y baja de esta manera, y qué es exactamente lo que al final desencadena las fuentes, todavía se está estudiando."
     },
     "height": {
-      "title": "Lava más alta que la torre Eiffel",
-      "p1": "Son las 15:51. Las fuentes llevan dos horas brotando, y la de la <strong>boca sur</strong> está en su punto más alto. Llega a 395 m, mientras que la torre Eiffel, que hemos puesto a su lado, mide solo 330 m. Hasta la fuente de la <strong>boca norte</strong>, que es más pequeña, superaba un poco a la torre hace una hora, con 335 m. Y eso que la altura se mide solo hasta donde el chorro es continuo, porque hay trozos de lava sueltos que vuelan todavía más arriba.",
+      "title": "La lava sale del suelo a más de 300 km/h",
+      "p1": "Son las 15:51. Las fuentes llevan dos horas brotando, y la de la <strong>boca sur</strong> está en su punto más alto: llega a 395 m. Y eso que la altura se mide solo hasta donde el chorro es continuo, porque hay trozos de lava sueltos que vuelan todavía más arriba. Hasta la fuente de la <strong>boca norte</strong>, que es más pequeña, llegaba a 335 m hace una hora.",
       "p2": "¿A qué velocidad tiene que ir la lava para llegar hasta ahí? Tiene que salir de la boca a unos 88 metros por segundo, que son más de 300 km/h, más o menos lo que alcanzan los trenes más rápidos de Japón. A partir de ahí ya casi nada la empuja, así que va cada vez más despacio, se para un instante en lo más alto y vuelve a caer. El viaje entero dura unos 18 segundos. Arrastra el control y elige tú la velocidad.",
-      "p3": "Prueba con la mitad. A 44 metros por segundo esperarías la mitad de altura, pero la lava sube solo unos 100 m, es decir, la cuarta parte. También funciona al revés: con un poco más de velocidad se gana mucha altura. El 10 de marzo de 2026, la boca sur lanzó la lava a 538 m, el récord de los dos primeros años de esta erupción, y para eso la lava solo tuvo que salir unos 15 metros por segundo más rápido que el 15 de febrero. La fuente más alta que se ha medido en el Kīlauea llegó a unos 580 m, en 1959. Pulsa cada fecha para ver su fuente, o quita la torre.",
+      "p3": "Prueba con la mitad. A 44 metros por segundo esperarías la mitad de altura, pero la lava sube solo unos 100 m, es decir, la cuarta parte. También funciona al revés: con un poco más de velocidad se gana mucha altura. El 10 de marzo de 2026, la boca sur lanzó la lava a 538 m, el récord de los dos primeros años de esta erupción, y para eso la lava solo tuvo que salir unos 15 metros por segundo más rápido que el 15 de febrero. La fuente más alta que se ha medido en el Kīlauea llegó a unos 580 m, en 1959. Pulsa cada fecha para ver su fuente, o «Subir con el magma» para viajar con la lava.",
       "p4": "El color te dice lo caliente que está la lava. El amarillo indica entre unos 1000 y 1200 °C; el naranja, entre 800 y 1000 °C, y el rojo, solo entre 600 y 800 °C. Por eso la fuente brilla más en el centro, mientras que los trozos que caen por los lados se enfrían por el camino, se ponen rojos y al final parecen negros. Además, la cantidad de lava es enorme. En el momento de más fuerza, hacia las 15:00, salían unos 780 metros cúbicos por segundo, suficientes para llenar una piscina olímpica en unos 3 segundos. ¿Adónde va a parar todo eso?"
     },
     "fallout": {
@@ -308,7 +302,7 @@
     },
     "others": {
       "title": "Por qué algunos volcanes explotan",
-      "p1": "Esto no ha pasado nunca aquí. Solo hemos puesto dos erupciones una junto a otra para que puedas comparar su tamaño. La columna gris es la nube de ceniza del monte Santa Helena, un volcán del noroeste de Estados Unidos, con la altura que tuvo el 18 de mayo de 1980: más de 24 km. Tardó menos de 15 minutos en llegar tan arriba. Ahora mira al pie de la columna. Ese pequeño resplandor son las dos fuentes del Kīlauea, las mismas que superaban a la torre Eiffel. ¿Por qué un volcán lanza una fuente de lava y otro explota?",
+      "p1": "Esto no ha pasado nunca aquí. Solo hemos puesto dos erupciones una junto a otra para que puedas comparar su tamaño. La columna gris es la nube de ceniza del monte Santa Helena, un volcán del noroeste de Estados Unidos, con la altura que tuvo el 18 de mayo de 1980: más de 24 km. Tardó menos de 15 minutos en llegar tan arriba. Ahora mira al pie de la columna. Ese pequeño resplandor son las dos fuentes del Kīlauea, que lanzan la lava a cientos de metros de altura. ¿Por qué un volcán lanza una fuente de lava y otro explota?",
       "p2": "A los dos los impulsa lo mismo: agua que se convierte en burbujas mientras el magma sube. Pero el magma del Santa Helena llevaba unas diez veces más agua, alrededor del 4 % de su peso. Además era mucho más pegajoso, porque contenía más <strong>sílice</strong>, la sustancia de la que está hecho en su mayor parte el vidrio: alrededor del 64 %, mientras que en el Kīlauea ronda el 52 %. En un magma fluido, las burbujas pueden crecer y soltar su gas, así que la espuma solo se rompe en gotas blandas. En uno pegajoso quedan atrapadas, y por eso la presión sigue siendo alta dentro de ellas hasta que revientan y hacen pedazos el magma, que se convierte en ceniza fina.",
       "p3": "Entonces, ¿el magma pegajoso explota siempre? No, y en junio de 1991 el Pinatubo, en Filipinas, mostró por qué. Al principio, su magma salió despacio y se fue amontonando en un domo de lava inofensivo, porque había perdido el gas por el camino, como un refresco que se ha quedado sin burbujas. Después subió el mismo magma, pero con el gas todavía dentro. El 15 de junio el volcán explotó, la ceniza llegó a 35 km de altura y salieron más de 5 kilómetros cúbicos de material, más de 400 veces lo que expulsó el Kīlauea el 15 de febrero. Pulsa «Pinatubo, 1991» para ver esa columna.",
       "p4": "Pero no creas que el Kīlauea es inofensivo. En 1790 también explotó, y unas nubes muy calientes de gas y ceniza mataron a varios cientos de personas. En 1924 tuvo explosiones durante 17 días, que lanzaron bloques de muchas toneladas a distancias de hasta un kilómetro. Durante mucho tiempo se pensó que había entrado agua subterránea y se había convertido en vapor, pero hoy los científicos no lo tienen tan claro, y la pregunta sigue abierta.",

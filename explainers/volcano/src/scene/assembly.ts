@@ -5,6 +5,7 @@ import type { SceneTextures } from '@core/scene/textures';
 import type { AreaShape, AssemblyState, PartId, RegionId } from '../ids';
 import type { GroundAt, SummitGround } from './geometry/summitGround';
 import type { Cover } from './labelRoom';
+import type { RushMoment } from './parts/rush';
 import { composeVolcano } from './volcanoAssembly';
 
 export type Compile = (object: Object3D) => void;
@@ -29,6 +30,7 @@ export interface Assembly {
   chaseTarget(): Object3D;
   layGround(ground: SummitGround): void;
   redraw(): void;
+  rush(moment: RushMoment | null): void;
   warmUp(compile: Compile): void;
   dispose(): void;
 }

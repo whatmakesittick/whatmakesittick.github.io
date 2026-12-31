@@ -2,9 +2,9 @@
   "meta": {
     "title": "What makes a volcano erupt",
     "eyebrow": "Kīlauea, Hawaiʻi",
-    "tagline": "On 15 February 2026 Kīlauea threw lava 395 metres into the air, higher than the Eiffel Tower. Cut the volcano open, rise with the magma and see how gas turns it into a fountain.",
-    "description": "Cut Kīlauea open in 3D and follow a lava fountain higher than the Eiffel Tower, from the magma deep below to the minute it stops.",
-    "summary": "Lava shoots 395 metres into the air for hours, then stops within minutes. Follow one fountain of Kīlauea from the magma deep below to the cloud above.",
+    "tagline": "In February 2026 lava shot out of Kīlauea at over 300 km/h. Ride up with the magma, burst out of the crater and see how gas drives a fountain 395 metres high.",
+    "description": "Ride with the magma up through Kīlauea in 3D, burst out of the crater with the lava and see how gas drives a fountain 395 metres high.",
+    "summary": "Lava shoots out of the ground at over 300 km/h. Ride up with the magma of Kīlauea, from 1.5 km down to the top of a fountain 395 metres high.",
     "socialAlt": "Two glowing lava fountains at dusk on the summit of Kīlauea, which is cut open to show the magma deep in the rock, next to the title What makes a volcano erupt"
   },
   "stage": {
@@ -58,16 +58,13 @@
     "watchOptions": {
       "froth": "The froth in the conduit",
       "overflow": "A small overflow",
-      "stop": "Watch the fountain stop"
+      "stop": "Watch the fountain stop",
+      "ride": "Ride up with the magma"
     },
     "launchOptions": {
       "episode42": "15 February 2026, 395 m",
       "episode43": "10 March 2026, 538 m",
       "iki1959": "1959, about 580 m"
-    },
-    "towerOptions": {
-      "show": "With the Eiffel Tower",
-      "hide": "Without the tower"
     },
     "windOptions": {
       "trade": "Trade wind, 15 February",
@@ -81,7 +78,6 @@
     "groups": {
       "watch": "Choose what to watch",
       "launch": "Choose a fountain",
-      "tower": "Eiffel Tower next to the fountain",
       "wind": "Choose a wind",
       "stop": "Watch the end of the fountain",
       "volcano": "Choose a volcano"
@@ -126,6 +122,7 @@
     "day": "Day {{day}}, {{date}}",
     "dayOver": "the quiet days are over",
     "depth": "{{value}} m below the vent",
+    "above": "{{value}} m above the vent",
     "atVent": "at the vent",
     "pressure": "about {{value}} times normal air pressure",
     "airPressure": "normal air pressure",
@@ -136,7 +133,6 @@
       "torn": "drops flying in hot gas"
     },
     "launch": "{{speed}} m/s, {{kmh}} km/h",
-    "towers": "{{value}} times the Eiffel Tower",
     "seconds": "about {{value}} s",
     "minutes": "about {{value}} min",
     "underMinute": "less than a minute",
@@ -199,16 +195,15 @@
       "bubbles": "Share of bubbles",
       "density": "Weight of a cubic metre",
       "state": "What it looks like",
-      "scale": "The round picture shows only a few centimetres of the conduit, enlarged. We worked out the pressure from the weight of the magma above, as if it stood still. Real magma also rubs against the rock on its way up, so the depths here are a good estimate and not a measurement."
+      "scale": "The round picture shows only a few centimetres of the conduit, enlarged. We worked out the pressure from the weight of the magma above, as if it stood still. Real magma also rubs against the rock on its way up, so the depths here are a good estimate and not a measurement. The ride up the conduit is much faster than real magma, and what you see on the way is our own drawing."
     },
     "height": {
       "launch": "Speed at the vent",
       "slow": "Slow",
       "fast": "Fast",
       "height": "Height it reaches",
-      "towers": "Compared",
       "air": "Time up and down",
-      "scale": "The tower and the fountains share one scale. We left out the drag of the air, so real lava has to start even faster than the slider says. The heights of 15 February are measured, but the way the fountains flutter is our own. The fountain of 1959 did not stand here but at Kīlauea Iki, a crater close by. For the pool we counted 2,500 m³ of water."
+      "scale": "We left out the drag of the air, so real lava has to start even faster than the slider says. The heights of 15 February are measured, but the way the fountains flutter is our own. The fountain of 1959 did not stand here but at Kīlauea Iki, a crater close by. For the pool we counted 2,500 m³ of water."
     },
     "fallout": {
       "piece": "What falls",
@@ -257,7 +252,6 @@
     "firstBubbles": "first bubbles of water vapour",
     "fragmentation": "fragmentation",
     "closeUp": "enlarged",
-    "eiffel": "Eiffel Tower, 330 m",
     "nearZone": "most tephra falls inside this line",
     "landing": "lands here",
     "pahala": "to Pāhala, about 30 km",
@@ -283,10 +277,10 @@
       "p5": "The first lava that comes out does not fly at all, though. It has stood in the conduit since the previous fountain and has lost most of its gas, so it sits on the fresh magma like a cork in a bottle. Before the magma pushes it out for good, this old lava wells up in the vent, spills over and sinks back, about a dozen times in the 24 hours before this fountain. Press “A small overflow” to watch one, and “The froth in the conduit” to come back here. Why the lava goes up and down like this, and what exactly sets off the fountain in the end, is still being studied."
     },
     "height": {
-      "title": "A lava fountain higher than the Eiffel Tower",
-      "p1": "It is 15:51, the lava has been flying for two hours, and the fountain of the <strong>south vent</strong> is at its highest. It reaches 395 m, while the Eiffel Tower, which we have put next to it, is only 330 m tall. Even the smaller fountain of the <strong>north vent</strong> was a little higher than the tower an hour ago, at 335 m. These heights count only as far up as a fountain hangs together, and single lumps of lava fly higher still.",
+      "title": "Lava leaves the ground at over 300 km/h",
+      "p1": "It is 15:51, the lava has been flying for two hours, and the fountain of the <strong>south vent</strong> is at its highest: it reaches 395 m. That counts only as far up as the fountain hangs together, and single lumps of lava fly higher still. Even the smaller fountain of the <strong>north vent</strong> was at 335 m an hour ago.",
       "p2": "How fast does lava have to be to get up there? It has to leave the vent at about 88 metres a second, which is over 300 km/h, about as fast as the fastest trains in Japan. After that hardly anything pushes it any more, so it gets slower and slower, stops for a moment at the top and falls back down. The whole trip takes about 18 seconds. Drag the slider to choose the speed yourself.",
-      "p3": "Try it with half the speed. At 44 metres a second you might expect half the height, but the lava gets only about 100 m high, and that is a quarter. It works the other way round too, so a little more speed makes a big difference. On 10 March 2026 the south vent threw its lava 538 m high, the record for the first two years of this eruption, and for that the lava had to be only about 15 metres a second faster than on 15 February. The highest fountain ever measured at Kīlauea reached about 580 m in 1959. Press a date to see each of them, or take the tower away.",
+      "p3": "Try it with half the speed. At 44 metres a second you might expect half the height, but the lava gets only about 100 m high, and that is a quarter. It works the other way round too, so a little more speed makes a big difference. On 10 March 2026 the south vent threw its lava 538 m high, the record for the first two years of this eruption, and for that the lava had to be only about 15 metres a second faster than on 15 February. The highest fountain ever measured at Kīlauea reached about 580 m in 1959. Press a date to see each of them, or “Ride up with the magma” to fly along with the lava.",
       "p4": "The colour tells you how hot the lava is. Yellow means about 1,000 to 1,200 °C, orange 800 to 1,000 °C and red only 600 to 800 °C. That is why the fountain is brightest in the middle, while the lumps that fall down its sides cool on the way, turn red and in the end look black. There is also an enormous amount of it. At the peak, around 15:00, about 780 cubic metres of lava came out every second, enough to fill an Olympic pool in about 3 seconds. Where does it all go?"
     },
     "fallout": {
@@ -308,7 +302,7 @@
     },
     "others": {
       "title": "Why some volcanoes explode",
-      "p1": "This never happened here. We only put two eruptions side by side, so that you can compare their size. The grey column is the ash cloud of Mount St. Helens, a volcano in the north-west of the United States, as high as it was on 18 May 1980: more than 24 km. It rose that high in less than 15 minutes. Now look at its foot. That small glow is the two fountains of Kīlauea, the ones that were higher than the Eiffel Tower. Why does one volcano make a fountain, while another one explodes?",
+      "p1": "This never happened here. We only put two eruptions side by side, so that you can compare their size. The grey column is the ash cloud of Mount St. Helens, a volcano in the north-west of the United States, as high as it was on 18 May 1980: more than 24 km. It rose that high in less than 15 minutes. Now look at its foot. That small glow is the two fountains of Kīlauea, which throw their lava hundreds of metres into the air. Why does one volcano make a fountain, while another one explodes?",
       "p2": "Both are driven by the same thing, water that turns into bubbles in the rising magma. But the magma of Mount St. Helens held about ten times as much water, about 4% of its weight. It was also much stickier, because it contained more <strong>silica</strong>, the substance that glass is mostly made of: about 64%, compared with about 52% at Kīlauea. In runny magma the bubbles can grow and let their gas out, so the froth only breaks up into soft drops. In sticky magma they are held fast, so the pressure inside them stays high until they burst and blow the magma apart into fine ash.",
       "p3": "Does sticky magma always explode, then? No, and in June 1991 Pinatubo in the Philippines showed why. At first its magma came out slowly and piled up into a harmless dome, because it had lost its gas on the way, like cola that has gone flat. Then the same magma came up with its gas still inside. On 15 June the volcano exploded, the ash rose 35 km high, and more than 5 km³ of material came out, over 400 times as much as Kīlauea threw out on 15 February. Press “Pinatubo, 1991” to see that column.",
       "p4": "But do not think that Kīlauea is harmless. In 1790 it exploded as well, and hot clouds of gas and ash killed several hundred people. In 1924 it had explosions for 17 days, which threw blocks weighing many tonnes up to a kilometre away. For a long time people thought that groundwater had got in and turned into steam, but today scientists are not so sure, and the question is still open.",

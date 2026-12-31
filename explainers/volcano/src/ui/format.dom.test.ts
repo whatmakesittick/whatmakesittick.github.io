@@ -22,7 +22,6 @@ import {
   sizeText,
   tiltOfText,
   tiltText,
-  towersText,
 } from './format';
 import { initTestLocale } from './testing';
 
@@ -88,10 +87,9 @@ describe('the texts of the magma', () => {
 describe('the texts of the fountain', () => {
   beforeAll(() => initTestLocale());
 
-  it('compare it with the tower', () => {
+  it('tell its height, its speed and its time in the air', () => {
     expect(heightText(395.2)).toBe(about('metres', '395'));
     expect(launchText(88.03, 395)).toBe(t('units.launch', { speed: '88', kmh: '317' }));
-    expect(towersText(395)).toBe(about('towers', '1.2'));
     expect(airText(88.03, 395)).toBe(about('seconds', '18'));
   });
 
@@ -100,7 +98,7 @@ describe('the texts of the fountain', () => {
       t('units.noFountain'),
       t('units.noFountain'),
     ]);
-    expect([towersText(3), airText(5, 3)]).toEqual([t('units.none'), t('units.none')]);
+    expect(airText(5, 3)).toBe(t('units.none'));
   });
 
   it('round the lava per second to tens', () => {

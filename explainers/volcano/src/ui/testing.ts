@@ -1,7 +1,7 @@
 import { initI18n } from '@core/i18n';
 import { chapter, chips, readouts } from '@core/ui/page.testkit';
 import en from '../../locales/en.json';
-import { RECORD_IDS, TOWER_IDS, VOLCANO_IDS, WIND_IDS } from '../ids';
+import { RECORD_IDS, VOLCANO_IDS, WIND_IDS } from '../ids';
 import type { ControlId } from '../ids';
 
 export function initTestLocale(): Promise<void> {
@@ -23,12 +23,12 @@ export const CHAPTER_MARKUP = [
   chapter('reservoir', [rangeWidget('day', ['dayTilt', 'dayRim'])]),
   chapter('gas', [
     rangeWidget('depth', ['depthPressure', 'depthBubbles', 'depthDensity', 'depthState']),
-    chips('watch', ['froth', 'overflow']),
+    chips('watch', ['froth', 'overflow', 'ride']),
   ]),
   chapter('height', [
-    rangeWidget('launch', ['launchHeight', 'launchTowers', 'launchAir']),
+    rangeWidget('launch', ['launchHeight', 'launchAir']),
     chips('launch', RECORD_IDS),
-    chips('tower', TOWER_IDS),
+    chips('watch', ['ride']),
   ]),
   chapter('fallout', [
     rangeWidget('piece', ['pieceSize', 'pieceLands', 'pieceFalls']),

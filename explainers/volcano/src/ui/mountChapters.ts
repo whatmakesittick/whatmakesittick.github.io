@@ -50,7 +50,6 @@ import {
   sizeText,
   tiltOfText,
   tiltText,
-  towersText,
 } from './format';
 import { WHOLE_STEPS, letThumbGlide } from './glidingRange';
 import { mountTiltGraph } from './tiltGraph';
@@ -136,7 +135,6 @@ function mountHeight(root: Document, store: VolcanoStore): Disposer {
       set: (state, speed) => state.setLaunch(speed),
       readouts: {
         launchHeight: ([, , height]) => heightText(height),
-        launchTowers: ([, , height]) => towersText(height),
         launchAir: ([, speed, height]) => airText(speed, height),
       },
     }),

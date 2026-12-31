@@ -7,17 +7,26 @@ import { runNow } from '@core/scene/pacing';
 import { createSceneTextures } from '@core/scene/textures';
 import { CAMERA_VIEW_IDS, LOOK_IDS } from '../ids';
 import type { AssemblyState, CameraView, LookId } from '../ids';
-import { DEPTH_RANGE, OPENING, assemblyStateOf, depthOf, followsPipe } from '../model';
+import {
+  DEPTH_RANGE,
+  OPENING,
+  RIDE_TOTAL_S,
+  assemblyStateOf,
+  depthOf,
+  followsPipe,
+} from '../model';
 import type { Assembly } from './assembly';
 import { CameraGlide } from './cameraGlide';
-import { titlePose, viewPose } from './cameraViews';
+import { viewPose } from './cameraViews';
 import { glideSeconds } from './controller';
+import { Ride } from './ride';
 import { DESKTOP, PHONE_EXPANDED, PHONE_PAGE, slopesOf } from './stages.testkit';
 import { composeVolcano } from './volcanoAssembly';
 
 type Stand = readonly [view: CameraView, look: LookId];
 
 const FRAME_S = 1 / 30;
+const FOUNTAIN_M = 390;
 const DEEPEST_M = depthOf(DEPTH_RANGE.min);
 const SETTLING_S = 3;
 const LENS_CLEAR = 0.14;
@@ -90,14 +99,27 @@ describe('the paths of the camera', () => {
     expect(buried).toEqual([]);
   });
 
-  it.each(STAGES)('open before the cut face on %s', (_name, size) => {
-    show(['depths', 'cut']);
-    assembly.update(SETTLING_S, 1);
-    const [title, goal] = [titlePose(slopesOf(size)), poseOf(['depths', 'cut'], size)];
-    const glide = new CameraGlide(title, 1);
-    while (!glide.arrived) {
-      const { position } = glide.towards(goal, FRAME_S);
-      expect(position.z).toBeGreaterThan(1);
-    }
+  it.each(STAGES)('land from every moment of the ride on %s', (_name, size) => {
+    const landings: readonly Stand[] = [
+      ['depths', 'cut'],
+      ['pipe', 'cut'],
+      ['fountain', 'whole'],
+    ];
+    const buried = landings.flatMap((to) => {
+      show(to);
+      assembly.update(SETTLING_S, 1);
+      const goal = poseOf(to, size);
+      return [0, 0.5, 0.7, 1].flatMap((share) => {
+        const ride = new Ride();
+        ride.advance(share * RIDE_TOTAL_S);
+        const glide = new CameraGlide(ride.pose(FOUNTAIN_M), 1);
+        glide.riseOver(goal, assembly.landAt);
+        let lowest = above(glide.towards(goal, FRAME_S).position);
+        while (!glide.arrived)
+          lowest = Math.min(lowest, above(glide.towards(goal, FRAME_S).position));
+        return lowest < 0 ? [`${to.join(' ')} from ${share}: ${lowest}`] : [];
+      });
+    });
+    expect(buried).toEqual([]);
   });
 });

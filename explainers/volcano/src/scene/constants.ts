@@ -9,7 +9,6 @@ export const FADE_S = {
   plain: 0.6,
   ground: 0.5,
   laid: 0.6,
-  tower: 0.4,
   column: 1.5,
   torn: 0.5,
 } as const;

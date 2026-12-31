@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CAMERA_VIEW_IDS, LOOK_IDS, PRESET_IDS } from '../ids';
 import type { CameraView, VolcanoInputs } from '../ids';
 import { OPENING } from './assemblyState';
-import { COLUMN_AT, TOWER, VENTS } from './layout';
+import { COLUMN_AT, VENTS } from './layout';
 import { REGIONS, followsPipe, shapeOf, viewDirection, viewOf } from './views';
 
 type Change = Partial<VolcanoInputs>;
@@ -62,12 +62,9 @@ describe('views', () => {
     expect(CAMERA_VIEW_IDS.filter(followsPipe)).toEqual(['pipe']);
   });
 
-  it('stands the two fountains, the tower and the ash column side by side', () => {
-    const [south, north, tower] = [VENTS.south, VENTS.north, TOWER.at].map((at) =>
-      rightward('fountain', at),
-    );
+  it('stands the two fountains and the ash column side by side', () => {
+    const [south, north] = [VENTS.south, VENTS.north].map((at) => rightward('fountain', at));
     expect(north - south).toBeGreaterThan(1);
-    expect(tower - north).toBeGreaterThan(1);
     expect(rightward('helens', COLUMN_AT)).toBeGreaterThan(4);
   });
 

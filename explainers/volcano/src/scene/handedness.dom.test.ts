@@ -126,14 +126,12 @@ describe('handedness', () => {
     expect(middleOf(turned)).toBeLessThan(middleOf(first));
   });
 
-  it('shows the south fountain left, the north one next to it and the tower right', () => {
+  it('shows the south fountain left and the north one right', () => {
     assembly.setState(stateOf({ preset: 'height', look: 'whole' }, EARLY_UNIT));
     const camera = cameraOf('fountain', 'whole');
     const south = acrossScreen(camera, placeOfPart('southVent'));
     const north = acrossScreen(camera, placeOfPart('northVent'));
-    const tower = acrossScreen(camera, placeOfPart('eiffel'));
     expect(south).toBeLessThan(north);
-    expect(north).toBeLessThan(tower);
     const ahead = camera.getWorldDirection(new Vector3());
     const { direction } = sunAt(minutesAt(SUNSET_UNIT));
     expect(ahead.dot(new Vector3(...direction))).toBeGreaterThan(0.6);

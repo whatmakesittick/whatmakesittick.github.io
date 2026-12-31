@@ -14,24 +14,13 @@ describe('assemblyStateOf', () => {
     expect(state.sun.elevationDeg).toBeLessThan(0);
     expect(state.vents.south.fountainM).toBeGreaterThan(200);
     expect(state.vents.north.fountainM).toBeGreaterThan(150);
-    expect([state.froth, state.piece, state.column, state.tower]).toEqual([
-      null,
-      null,
-      null,
-      false,
-    ]);
+    expect([state.froth, state.piece, state.column]).toEqual([null, null, null]);
   });
 
   it('sends the south fountain to the height of the chosen speed', () => {
     const { vents } = stateAt({ preset: 'height', launchMs: speedOf(538) }, 59);
     expect(vents.south.fountainM).toBeCloseTo(538, 6);
     expect(vents.north.fountainM).toBeLessThan(335);
-  });
-
-  it('shows the tower only in its own chapter', () => {
-    expect(stateAt({ preset: 'height' }, 59).tower).toBe(true);
-    expect(stateAt({ preset: 'height', tower: 'hide' }, 59).tower).toBe(false);
-    expect(stateAt({ preset: 'others' }, 59).tower).toBe(false);
   });
 
   it('opens the close-up only on the ride up the pipe', () => {

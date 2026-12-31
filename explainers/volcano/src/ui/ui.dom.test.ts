@@ -8,7 +8,6 @@ import {
   CHAPTER_ACTION_IDS,
   PRESET_IDS,
   RECORD_IDS,
-  TOWER_IDS,
   VOLCANO_IDS,
   WATCH_IDS,
   WIND_IDS,
@@ -39,7 +38,6 @@ const LIVE_ROWS = [
   'depthDensity',
   'depthState',
   'launchHeight',
-  'launchTowers',
   'launchAir',
   'pieceSize',
   'pieceLands',
@@ -130,9 +128,8 @@ describe('volcano controls', () => {
       about('percent', '61'),
     ]);
     store.getState().applyPreset('height');
-    expect([shown('launchHeight'), shown('launchTowers'), shown('launchAir')]).toEqual([
+    expect([shown('launchHeight'), shown('launchAir')]).toEqual([
       about('metres', '395'),
-      about('towers', '1.2'),
       about('seconds', '18'),
     ]);
     store.getState().applyPreset('fallout');
@@ -299,11 +296,8 @@ describe('volcano controls', () => {
     expect(gauge('output')).toBe(t('units.little'));
   });
 
-  it('switches the tower, the wind and the volcano', () => {
-    mount('height');
-    click('tower', 'hide');
-    expect(lit('tower', TOWER_IDS)).toEqual(['hide']);
-    store.getState().applyPreset('fallout');
+  it('switches the wind and the volcano', () => {
+    mount('fallout');
     const lands = shown('pieceLands');
     click('wind', 'southwest');
     expect(lit('wind', WIND_IDS)).toEqual(['southwest']);

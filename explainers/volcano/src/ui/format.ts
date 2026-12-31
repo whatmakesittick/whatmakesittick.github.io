@@ -9,7 +9,6 @@ import {
   kmhOf,
   minutesOfDay,
   pauseDay,
-  towersOf,
 } from '../model';
 import { dayText } from '../dates';
 import { isFountain } from '../state';
@@ -83,6 +82,10 @@ export function depthText(metres: number): string {
   return shown === 0 ? t('units.atVent') : t('units.depth', { value: formatNumber(shown) });
 }
 
+export function altitudeText(metres: number): string {
+  return t('units.above', { value: whole(metres, DEPTH_STEP.shallow) });
+}
+
 export function pressureText({ pressureMpa }: FrothReading): string {
   const times = pressureMpa / AIR_MPA;
   if (times < AS_THE_AIR) return t('units.airPressure');
@@ -108,11 +111,6 @@ export function launchText(metresPerSecond: number, metres: number): string {
     speed: whole(metresPerSecond),
     kmh: whole(kmhOf(metresPerSecond)),
   });
-}
-
-export function towersText(metres: number): string {
-  if (!isFountain(metres)) return t('units.none');
-  return t('units.towers', { value: formatFixed(towersOf(metres), TENTHS) });
 }
 
 export function airText(metresPerSecond: number, metres: number): string {

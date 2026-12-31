@@ -12,7 +12,6 @@ import {
   DEPTH_RANGE,
   PIPE_CLOSE_UP,
   RECORDS,
-  TOWER,
   VENTS,
   blockEdgeM,
   depthOf,
@@ -78,12 +77,10 @@ describe('the views', () => {
     );
   });
 
-  it.each(EVERY_STAGE)('hold the highest fountain beside the tower on %s', (_name, size) => {
+  it.each(EVERY_STAGE)('hold the highest fountain on %s', (_name, size) => {
     const camera = poseOf('fountain', 'whole', size);
-    const [south, north, tower] = [VENTS.south, VENTS.north, TOWER.at].map(
-      (at) => new Vector3(...at),
-    );
-    [south, north, tower].forEach((foot) => expectClear(foot, camera, size));
+    const [south, north] = [VENTS.south, VENTS.north].map((at) => new Vector3(...at));
+    [south, north].forEach((foot) => expectClear(foot, camera, size));
     const top = south.clone();
     top.y += toUnits(RECORDS.iki1959);
     expectClear(top, camera, size);

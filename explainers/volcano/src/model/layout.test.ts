@@ -10,7 +10,6 @@ import {
   MAIN,
   MANTLE_ARROW,
   PIT,
-  TOWER,
   UEKAHUNA,
   UPPER,
   VENTS,
@@ -64,7 +63,7 @@ describe('layout', () => {
   });
 
   it('keeps everything on the part of the block that stays when it is cut', () => {
-    [VENTS.north, UEKAHUNA, TOWER.at, COLUMN_AT, LIFT_SOURCE].forEach(([x, , z]) => {
+    [VENTS.north, UEKAHUNA, COLUMN_AT, LIFT_SOURCE].forEach(([x, , z]) => {
       expect(z).toBeLessThan(CUT_Z);
       expect(z).toBeGreaterThan(BLOCK.north);
       expect(x).toBeGreaterThan(BLOCK.west);

@@ -8,6 +8,7 @@ import {
   PIECE_RANGE,
   RECORDS,
   REST_UNITS,
+  RIDE_FROM,
   WATCHES,
   depthOf,
   isFountaining,
@@ -67,9 +68,9 @@ const CONTROLS: readonly Act[] = [
   ['the froth', (state) => state.showWatch('froth')],
   ['an overflow', (state) => state.showWatch('overflow')],
   ['the stop', (state) => state.showWatch('stop')],
+  ['a ride', (state) => state.showWatch('ride')],
   ['a launch speed', (state) => state.setLaunch(60)],
   ['a record', (state) => state.showRecord('iki1959')],
-  ['no tower', (state) => state.setTower('hide')],
   ['the other wind', (state) => state.setWind('southwest')],
   ['a piece', (state) => state.setPiece(95)],
   ['another volcano', (state) => state.setVolcano('pinatubo')],
@@ -89,11 +90,11 @@ const CLOCK: readonly Act[] = [
 describe('the store', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it('opens at dusk before the open block and plays', () => {
+  it('opens with a ride that lands at dusk before the open block', () => {
     expect(createVolcanoStore().getState()).toMatchObject({
       ...PRESETS.reservoir.setup,
       preset: 'reservoir',
-      phase: unitOf('dusk'),
+      phase: RIDE_FROM,
       playing: true,
       pausedByPreset: false,
       speed: 1,
@@ -114,7 +115,6 @@ describe('the store', () => {
       const store = volcano.createStore();
       const state = store.getState();
       state.toggleView('labels');
-      state.setTower('hide');
       state.setWind('southwest');
       state.setPiece(95);
       state.setVolcano('pinatubo');
@@ -172,6 +172,9 @@ describe('the store', () => {
     expect(viewOf(store.getState(), store.getState().phase)).toBe('vents');
     store.getState().showWatch('stop');
     expect(store.getState()).toMatchObject({ phase: WATCHES.stop.still, playing: false });
+    store.getState().showWatch('ride');
+    expect(store.getState()).toMatchObject({ rides: 0, playing: false });
+    expect(isFountaining(store.getState().phase)).toBe(true);
   });
 });
 
@@ -239,6 +242,21 @@ describe('the chips', () => {
     expect(store.getState().watch).toBeNull();
     expect(createAssemblyState(store.getState()).view).not.toBe('vents');
     expectAgreement(store);
+  });
+
+  it('set off on a ride from any chapter and land in its own look', () => {
+    (['gas', 'height'] as const).forEach((id) => {
+      const store = storeOn(id);
+      store.getState().setLaunch(50);
+      store.getState().setLook(id === 'gas' ? 'whole' : 'cut');
+      [1, 2].forEach((rides) => {
+        store.getState().showWatch('ride');
+        expect(store.getState()).toMatchObject({
+          ...{ rides, launchMs: null, look: PRESETS[id].setup.look },
+          ...{ phase: RIDE_FROM, playing: true },
+        });
+      });
+    });
   });
 
   it('come back to the froth from an overflow, wherever the magma was', () => {

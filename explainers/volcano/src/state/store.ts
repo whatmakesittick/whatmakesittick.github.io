@@ -6,7 +6,6 @@ import type {
   PresetId,
   RecordId,
   TimedWatchId,
-  TowerId,
   ViewOptions,
   VolcanoId,
   WatchId,
@@ -18,6 +17,7 @@ import {
   PIECE_RANGE,
   RECORDS,
   REST_UNITS,
+  RIDE_FROM,
   WATCHES,
   depthOf,
   isFountaining,
@@ -35,6 +35,7 @@ import type { ChapterSetup, Preset } from './presets';
 export interface VolcanoFields extends ChapterSetup {
   readonly view: ViewOptions;
   readonly preset: PresetId;
+  readonly rides: number;
 }
 
 export interface VolcanoOwnActions {
@@ -44,7 +45,6 @@ export interface VolcanoOwnActions {
   showWatch(watch: WatchId): void;
   setLaunch(metresPerSecond: number): void;
   showRecord(record: RecordId): void;
-  setTower(tower: TowerId): void;
   setWind(wind: WindId): void;
   setPiece(step: number): void;
   setVolcano(volcano: VolcanoId): void;
@@ -84,6 +84,18 @@ function timedWatch(watch: TimedWatchId, state: VolcanoStoreState): Change {
   return { ...AT_KILAUEA, watch, ...clock };
 }
 
+function rideChange(state: VolcanoStoreState): Change {
+  if (prefersReducedMotion()) return { ...CALM, ...restAt(REST_UNITS[START_PRESET], state) };
+  return {
+    ...CALM,
+    look: PRESETS[state.preset].setup.look,
+    rides: state.rides + 1,
+    phase: RIDE_FROM,
+    playing: true,
+    pausedByPreset: false,
+  };
+}
+
 function watchChange(watch: WatchId, state: VolcanoStoreState): Change {
   switch (watch) {
     case 'froth':
@@ -92,6 +104,8 @@ function watchChange(watch: WatchId, state: VolcanoStoreState): Change {
       return { look: 'whole', ...timedWatch(watch, state) };
     case 'stop':
       return timedWatch(watch, state);
+    case 'ride':
+      return rideChange(state);
   }
 }
 
@@ -110,7 +124,8 @@ function volcanoChange(volcano: VolcanoId, state: VolcanoStoreState): Change {
 }
 
 function openingState(): Change {
-  return { phase: REST_UNITS[START_PRESET], playing: !prefersReducedMotion() };
+  if (prefersReducedMotion()) return { phase: REST_UNITS[START_PRESET], playing: false };
+  return { phase: RIDE_FROM, playing: true };
 }
 
 export function createVolcanoStore(
@@ -125,6 +140,7 @@ export function createVolcanoStore(
       defaults: { preset: START_PRESET, speed, view: { ...view, labels: true } },
       extend: (set, get) => ({
         ...setup,
+        rides: 0,
         setLook: (look) => set({ look }),
         setDay: (day) => set({ ...CALM, ...restAt(unitAt(minutesOnDay(day)), get()) }),
         setDepth: (slider) =>
@@ -135,7 +151,6 @@ export function createVolcanoStore(
           set(launchChange(clamp(metresPerSecond, min, max), get()));
         },
         showRecord: (record) => set(recordChange(record, get())),
-        setTower: (tower) => set({ tower }),
         setWind: (wind) => set({ ...CALM, wind, ...restInTheFountain(get()) }),
         setPiece: (step) => {
           const piece = clamp(step, PIECE_RANGE.min, PIECE_RANGE.max);

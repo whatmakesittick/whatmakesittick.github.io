@@ -33,9 +33,9 @@ import { buildPlume } from './parts/plume';
 import { Riders } from './parts/riders';
 import { buildRock } from './parts/rock';
 import { buildRuler } from './parts/ruler';
+import { buildRush } from './parts/rush';
 import { buildSky } from './parts/sky';
 import { Terrain } from './parts/terrain';
-import { buildTower } from './parts/tower';
 import { PipeAnchor, conduitLabelM, regionBox } from './pose';
 
 const STILL_TIME = 100;
@@ -123,10 +123,10 @@ export function* composeVolcano(
   yield;
   const pipe = new PipeAnchor(first.froth?.depthM ?? 0, stillness);
   const closeUp = buildCloseUp(context, pipe);
-  const tower = buildTower(context);
   const fallout = buildFallout(context, riders);
   const swelling = buildSwelling(context, riders);
   const ruler = buildRuler(context, fountains[0].label);
+  const rush = buildRush(context);
   yield;
   riders.lift(named(context, 'crater', summit, [CRATER.x + 5, CRATER.floorY, CRATER.z - 3]));
   riders.lift(named(context, 'uekahuna', summit, UEKAHUNA));
@@ -145,22 +145,12 @@ export function* composeVolcano(
     ground.root,
     plume.mesh,
     pipe.object,
-    tower.mesh,
     fallout.root,
     swelling.root,
     ruler.mesh,
+    rush.mesh,
   );
-  const units: readonly SceneUnit[] = [
-    air,
-    ground,
-    rock,
-    plume,
-    closeUp,
-    tower,
-    fallout,
-    swelling,
-    ruler,
-  ];
+  const units: readonly SceneUnit[] = [air, ground, rock, plume, closeUp, fallout, swelling, ruler];
   air.uniforms.uTime.value = STILL_TIME;
   const pace = new Pace(plume.cloud);
   let state = first;
@@ -205,6 +195,7 @@ export function* composeVolcano(
       riders.place();
     },
     redraw: () => terrain.forget(),
+    rush: rush.show,
     warmUp(compile) {
       compileHidden(root, compile);
       plume.cloud.warmUp();

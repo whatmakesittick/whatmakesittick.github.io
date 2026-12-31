@@ -4,7 +4,7 @@ import { OPENING, unitOf } from '../model';
 import { VIEW_LABELS } from './viewLabels';
 
 export type ChapterView = Omit<ViewOptions, 'labels'>;
-export type ChapterSetup = Omit<VolcanoInputs, 'preset' | 'view'>;
+export type ChapterSetup = Omit<VolcanoInputs, 'preset' | 'view' | 'rides'>;
 
 export interface Preset extends ScenePreset<PartId, CameraView> {
   readonly view: ChapterView;
@@ -24,7 +24,6 @@ const CUT_OPEN: ChapterSetup = {
   watch: OPENING.watch,
   depthM: OPENING.depthM,
   launchMs: OPENING.launchMs,
-  tower: OPENING.tower,
   wind: OPENING.wind,
   piece: OPENING.piece,
   volcano: OPENING.volcano,

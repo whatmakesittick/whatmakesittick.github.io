@@ -48,6 +48,16 @@ describe('assembly', () => {
     );
   });
 
+  it('puts the inside of the pipe before the camera only on the ride', () => {
+    build();
+    const rush = assembly.root.getObjectByName('rush');
+    expect(rush?.visible).toBe(false);
+    assembly.rush({ travel: 4, ahead: 90, share: 0, torn: 0 });
+    expect(rush?.visible).toBe(true);
+    assembly.rush(null);
+    expect(rush?.visible).toBe(false);
+  });
+
   it('takes every chapter at every time', () => {
     build();
     PRESET_IDS.forEach((preset) => {
@@ -63,8 +73,6 @@ describe('assembly', () => {
     expect(isShown(anchorOf('southFountain'))).toBe(false);
     expect(isShown(anchorOf('plume'))).toBe(false);
     expect(isShown(anchorOf('groundLift'))).toBe(false);
-    show({ preset: 'height', tower: 'hide' }, 59);
-    expect(isShown(anchorOf('eiffel'))).toBe(false);
     show({ preset: 'fallout', piece: 30 }, 55);
     expect(isShown(anchorOf('landing'))).toBe(true);
     expect(isShown(anchorOf('pahala'))).toBe(false);

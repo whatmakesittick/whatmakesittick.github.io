@@ -107,6 +107,8 @@ export function unitOf(moment: MomentId): number {
   return unitAt(MOMENTS[moment]);
 }
 
+export const RIDE_FROM = 67;
+
 export const REST_UNITS: Readonly<Record<PresetId, number>> = {
   reservoir: unitOf('dusk'),
   gas: unitOf('peak'),

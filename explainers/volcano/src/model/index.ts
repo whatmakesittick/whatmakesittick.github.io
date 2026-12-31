@@ -10,6 +10,7 @@ export * from './launch';
 export * from './layout';
 export * from './overflow';
 export * from './pipe';
+export * from './ride';
 export * from './scale';
 export * from './sun';
 export * from './tables';

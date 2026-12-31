@@ -1,5 +1,5 @@
 import { Object3D } from 'three';
-import { clamp, easeInOutCubic, toRadians } from '@core/math';
+import { clamp, toRadians } from '@core/math';
 import type { CameraPose } from '@core/scene/frameBox';
 import { NO_SAFE_AREA } from '@core/scene/lens';
 import type { ViewportSize } from '@core/scene/lens';
@@ -11,11 +11,13 @@ import { BLOCK, CAMERA, CUT_Z, followsPipe } from '../model';
 import { prefersReducedMotion } from '../reducedMotion';
 import type { Assembly } from './assembly';
 import { CameraGlide } from './cameraGlide';
-import { SHOTS, areaShape, titlePose, viewPose, watchesTheGround } from './cameraViews';
+import { SHOTS, areaShape, viewPose, watchesTheGround } from './cameraViews';
 import { loadSummit } from './geometry/summitGround';
 import type { Cover } from './labelRoom';
 import { isSmall } from './presentLabels';
 import type { ShownPicture } from './presentLabels';
+import { Ride, SEEN_FROM_THE_RIDE } from './ride';
+import type { RideReading } from './ride';
 
 export type VolcanoControllerDependencies = Pick<
   SceneShell,
@@ -26,11 +28,8 @@ export interface ViewFramer {
   frame(view: CameraView, animate: boolean): void;
 }
 
-export const GLIDE_S = { playing: 1.4, asked: 0.8, far: 1.8, cutShort: 0.7 } as const;
-export const OPENING_S = { hold: 1.5, back: 4 } as const;
+export const GLIDE_S = { playing: 1.4, asked: 0.8, far: 1.8, landing: 3.4, cutShort: 0.7 } as const;
 
-const OPENING_TOTAL_S = OPENING_S.hold + OPENING_S.back;
-const CREEP = 0.035;
 const CLOCK_STEP = 0.5;
 const RESTORED = 'webglcontextrestored';
 const ABOVE_GROUND = 0.15;
@@ -58,12 +57,6 @@ export function glideSeconds(from: Shown, to: Shown, playing: boolean): number {
   return playing || from.look !== to.look ? GLIDE_S.playing : GLIDE_S.asked;
 }
 
-function pullBack(share: number): number {
-  const seconds = share * OPENING_TOTAL_S;
-  const back = easeInOutCubic(clamp((seconds - OPENING_S.hold) / OPENING_S.back, 0, 1));
-  return CREEP * share + (1 - CREEP) * back;
-}
-
 function reportMissingGround(error: unknown): void {
   console.warn('The fine ground of the summit could not be loaded', error);
 }
@@ -78,7 +71,8 @@ export class VolcanoController {
   private state: AssemblyState | null = null;
   private goal: CameraPose | null = null;
   private glide: CameraGlide | null = null;
-  private opening = false;
+  private ride: Ride | null = null;
+  private landing = false;
   private playing = false;
   private shape: AreaShape;
   private size: ViewportSize = { width: 1, height: 1, safe: NO_SAFE_AREA };
@@ -115,7 +109,8 @@ export class VolcanoController {
       small: isSmall(this.size),
       stillness: this.still,
     };
-    const assembly = await runPaced(createAssembly(resources, state));
+    this.ride = this.opensWith(state) ? new Ride() : null;
+    const assembly = await runPaced(createAssembly(resources, this.pictured(state)));
     if (generation !== this.generation) {
       assembly.dispose();
       return;
@@ -134,13 +129,14 @@ export class VolcanoController {
     const wasPlaying = this.playing;
     this.state = state;
     this.playing = playing;
-    this.assembly.setState(state);
+    const setsOff = state.rides !== before.rides && !this.still;
+    if (setsOff) this.ride = new Ride();
+    this.assembly.setState(this.pictured(state));
     if (!this.framed) return;
-    if (isReframed(before, state)) this.present(true, before);
-    else {
-      if (this.opening && this.isScrubbed(before, state, wasPlaying)) this.cutShort();
-      this.keepFramed();
-    }
+    if (setsOff) this.present(false);
+    else if (this.ride) this.rideOn(before, state, wasPlaying);
+    else if (isReframed(before, state)) this.present(true, before);
+    else this.keepFramed();
   }
 
   update(deltaSeconds: number): boolean {
@@ -150,15 +146,20 @@ export class VolcanoController {
     this.drawn = true;
     const easing = assembly.update(deltaSeconds, this.cameraDistance(), this.playing);
     if (this.state && followsPipe(this.state.view)) this.keepFramed();
-    const gliding = this.glide !== null;
+    const gliding = this.glide !== null || this.ride !== null;
+    this.advanceRide(deltaSeconds);
     this.advanceGlide(deltaSeconds);
     this.stayOutside();
     return easing || gliding;
   }
 
   get shown(): ShownPicture | null {
-    if (!this.state || this.opening) return null;
+    if (!this.state || this.ride || this.landing) return null;
     return { view: this.state.view, small: isSmall(this.size) };
+  }
+
+  get riding(): RideReading | null {
+    return this.ride?.reading ?? null;
   }
 
   get covers(): readonly Cover[] {
@@ -179,7 +180,8 @@ export class VolcanoController {
     this.state = null;
     this.goal = null;
     this.glide = null;
-    this.opening = false;
+    this.ride = null;
+    this.landing = false;
     this.framed = false;
     this.drawn = false;
   }
@@ -210,22 +212,58 @@ export class VolcanoController {
   private present(animate: boolean, before?: AssemblyState): void {
     const goal = this.aim();
     if (!goal || !this.state) return;
-    const opens = !this.framed && !this.still && this.state.view === 'depths';
     this.goal = goal;
     this.framed = true;
     this.movedByReader = false;
-    this.opening = opens;
     this.anchor.position.copy(goal.target);
-    if (opens) this.glide = new CameraGlide(this.title(), OPENING_TOTAL_S, pullBack);
-    else if (animate && this.drawn && !this.still)
+    if (this.ride) {
+      this.showRide(this.ride);
+      return;
+    }
+    if (animate && this.drawn && !this.still)
       this.glideFrom(before ? glideSeconds(before, this.state, this.playing) : GLIDE_S.asked);
     else this.glide = null;
     this.jumpTo(this.glide?.towards(goal, 0) ?? goal);
     if (!this.glide) this.holdLimits();
   }
 
-  private title(): CameraPose {
-    return titlePose(this.dependencies.rig.framing());
+  private rideOn(before: AssemblyState, now: AssemblyState, wasPlaying: boolean): void {
+    if (isReframed(before, now) || this.isScrubbed(before, now, wasPlaying))
+      this.land(GLIDE_S.cutShort);
+  }
+
+  private opensWith({ view }: AssemblyState): boolean {
+    return !this.still && view === 'depths';
+  }
+
+  private pictured(state: AssemblyState): AssemblyState {
+    return this.ride ? { ...state, ...SEEN_FROM_THE_RIDE } : state;
+  }
+
+  private showRide(ride: Ride): void {
+    if (!this.assembly || !this.state) return;
+    this.assembly.rush(ride.rush());
+    this.jumpTo(ride.pose(this.state.vents.south.fountainM));
+  }
+
+  private advanceRide(deltaSeconds: number): void {
+    const { ride } = this;
+    if (!ride) return;
+    ride.advance(deltaSeconds);
+    this.showRide(ride);
+    if (ride.arrived) this.land(GLIDE_S.landing);
+  }
+
+  private land(seconds: number): void {
+    const { assembly, state } = this;
+    if (!assembly || !state) return;
+    this.ride = null;
+    this.landing = true;
+    assembly.rush(null);
+    assembly.setState(state);
+    this.goal = this.aim();
+    if (this.goal) this.anchor.position.copy(this.goal.target);
+    this.glideFrom(seconds);
   }
 
   private glideFrom(seconds: number): void {
@@ -242,17 +280,12 @@ export class VolcanoController {
     return Math.abs(now.unit - before.unit) > CLOCK_STEP || wasPlaying !== this.playing;
   }
 
-  private cutShort(): void {
-    this.opening = false;
-    this.glideFrom(GLIDE_S.cutShort);
-  }
-
   private keepFramed(): void {
     const goal = this.aim();
     if (!goal || this.isThere(goal)) return;
     this.goal = goal;
     this.anchor.position.copy(goal.target);
-    if (this.glide) return;
+    if (this.glide || this.ride) return;
     if (!this.movedByReader) this.jumpTo(goal);
     this.holdLimits();
   }
@@ -269,7 +302,7 @@ export class VolcanoController {
     this.jumpTo(glide.towards(goal, deltaSeconds));
     if (!glide.arrived) return;
     this.glide = null;
-    this.opening = false;
+    this.landing = false;
     this.holdLimits();
   }
 
@@ -312,7 +345,7 @@ export class VolcanoController {
     const { assembly, state } = this;
     if (!assembly || !state) return;
     const { camera, controls } = this.dependencies.rig;
-    if (this.glide) return;
+    if (this.glide || this.ride) return;
     const { x, z } = camera.position;
     const lowest = assembly.landAt(x, z, 0) + ABOVE_GROUND;
     const drop = (lowest - controls.target.y) / this.cameraDistance();
@@ -321,7 +354,7 @@ export class VolcanoController {
   }
 
   private frameAgain(animate: boolean): void {
-    if (this.glide) return;
+    if (this.framed && (this.glide || this.ride)) return;
     this.present(animate, this.state ?? undefined);
   }
 
@@ -331,10 +364,8 @@ export class VolcanoController {
     const reshaped = shape !== this.shape;
     this.shape = shape;
     if (!this.framed) return;
-    if (this.glide) {
-      this.goal = this.aim();
-      if (this.opening) this.glide.leaveFrom(this.title());
-    } else if (reshaped || !this.movedByReader) this.present(!reshaped, this.state ?? undefined);
+    if (this.glide || this.ride) this.goal = this.aim();
+    else if (reshaped || !this.movedByReader) this.present(!reshaped, this.state ?? undefined);
     else this.holdLimits();
   }
 
@@ -344,13 +375,14 @@ export class VolcanoController {
   };
 
   private readonly leaveToReader = (): void => {
-    if (this.opening) {
-      this.cutShort();
+    if (this.ride) {
+      this.land(GLIDE_S.cutShort);
       return;
     }
     this.movedByReader = true;
     if (!this.glide) return;
     this.glide = null;
+    this.landing = false;
     this.holdLimits();
   };
 

@@ -23,8 +23,8 @@ export const VIEW_LABELS: Readonly<Record<CameraView, LabelSet>> = {
     small: ['southFountain', 'fragmentation'],
   },
   fountain: {
-    wide: ['southFountain', 'northFountain', 'eiffel', 'plume'],
-    small: ['eiffel'],
+    wide: ['southFountain', 'northFountain', 'plume'],
+    small: ['southFountain'],
   },
   vents: {
     wide: ['southVent', 'northVent'],

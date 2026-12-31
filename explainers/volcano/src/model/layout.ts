@@ -47,8 +47,6 @@ export const MANTLE_ARROW: Stretch = {
 
 export const LIFT_SOURCE: Point = [10, -15, -4];
 
-export const TOWER = { at: [-3, 0, -2.5] as Point, height: 3.3, foot: 1.25 } as const;
-
 export const COLUMN_AT: Point = [-8, 0, -2];
 
 export const NEAR_ZONE_RADIUS = 30;
