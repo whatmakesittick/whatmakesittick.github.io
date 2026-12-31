@@ -1,4 +1,11 @@
-import { BufferAttribute, BufferGeometry } from 'three';
+import {
+  BufferAttribute,
+  BufferGeometry,
+  CustomBlending,
+  OneFactor,
+  OneMinusSrcAlphaFactor,
+  ZeroFactor,
+} from 'three';
 import type { Mesh } from 'three';
 import { STRUCTURE_GROUP, UNDIMMED_GROUP } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
@@ -17,6 +24,14 @@ import { forest, treeCards } from './trees';
 import { addTripod } from './tripod';
 
 export const COVER = new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]);
+
+const SOLID_EDGES = {
+  blending: CustomBlending,
+  blendSrc: OneFactor,
+  blendDst: ZeroFactor,
+  blendSrcAlpha: OneFactor,
+  blendDstAlpha: OneMinusSrcAlphaFactor,
+} as const;
 
 const plainOnly = ({ software }: GroundContext): Record<string, number> =>
   software ? { PLAIN: 1 } : {};
@@ -53,6 +68,7 @@ export function buildTrees(context: GroundContext): Mesh {
     vertexShader: TREE_VERTEX,
     fragmentShader: TREE_FRAGMENT,
     alphaToCoverage: !software,
+    ...SOLID_EDGES,
     defines: plainOnly(context),
   });
   return drawn(context, 'trees', treeCards(forest(relief), relief), material, LAYERS.trees);

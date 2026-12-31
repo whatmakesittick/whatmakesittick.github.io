@@ -17,9 +17,9 @@ void main() {
   at.x += ${f(SMOKE.blownM)} * age * sqrt(age) + .22 * sin(spin + age * 5.) * age;
   at.y += ${f(SMOKE.risesM)} * pow(age, .62) + .16 * sin(spin * 1.7 + age * 7.) * age;
   at.z += .8 * age + .3 * sin(spin * 2.3) * age;
-  float size = .16 + 1.5 * pow(age, .8);
-  vThin = smoothstep(0., .05, age) * pow(1. - age, 1.5) * .46;
-  vWarm = exp(-age * 9.);
+  float size = .34 + 1.7 * pow(age, .8);
+  vThin = smoothstep(0., .02, age) * (.45 * pow(1. - age, 1.5) + .45 * exp(-age * 6.));
+  vWarm = exp(-age * 7.);
   vec4 place = viewMatrix * vec4(upright(at), 1.);
   gl_Position = projectionMatrix * place;
   gl_PointSize = size * uFocal / max(-place.z, 1.);
@@ -33,7 +33,7 @@ ${LIGHT_GLSL}
 void main() {
   float r = length(gl_PointCoord - .5) * 2.;
   float cover = smoothstep(1., 0., r) * vThin;
-  vec3 light = litBy(vec3(0., .8, .6)) * .75 + vec3(.05, .02, .006) * vWarm;
+  vec3 light = litBy(vec3(0., .8, .6)) * (.8 + .5 * vWarm) + vec3(.11, .046, .013) * vWarm;
   gl_FragColor = vec4(landFilm(light), cover);
   #include <colorspace_fragment>
 }

@@ -24,10 +24,14 @@ float chance(vec2 cell) {
   p += dot(p, p.yzx + 33.33);
   return fract((p.x + p.y) * p.z);
 }
+float lump(float at, float seed) {
+  float cell = floor(at), part = at - cell;
+  return mix(chance(vec2(cell, seed)), chance(vec2(cell + 1., seed)), part * part * (3. - 2. * part));
+}
 vec2 boughs(vec2 at, float levels, float seed, float soft) {
   float side = at.x < 0. ? 0. : 1.;
   float out_ = abs(at.x);
-  float slant = mix(.42, .8, chance(vec2(seed, 3.))) * (1. + .3 * sin(at.y * 37. + seed + side * 2.));
+  float slant = mix(.42, .8, chance(vec2(seed, 3.))) * (1. + .14 * sin(at.y * 15. + seed + side * 2.));
   float curl = 1.6 * out_ * out_;
   float level = (at.y + slant * out_ - curl) * levels;
   float row = floor(level), part = level - row;
@@ -39,13 +43,13 @@ vec2 boughs(vec2 at, float levels, float seed, float soft) {
   reach *= smoothstep(-.02, .12, high);
   float along = out_ / max(reach, 1e-3);
   float taper = sqrt(max(1. - along, 0.));
-  float place = out_ * 96. + lucky * 7. - part * .5;
-  float long_ = chance(vec2(floor(place), row * 3. + seed));
-  float hang = (.1 + (.15 + .55 * long_ * long_) * sqrt(1. - abs(fract(place) * 2. - 1.))) * taper;
-  float over = .05 + .11 * taper;
-  float aside = part - .62;
-  float cover = smoothstep(-soft, soft, min(over - aside, aside + hang)) * step(along, 1.);
-  return vec2(cover, smoothstep(-.06, .06, aside) * step(.12, along));
+  float ragged = lump(out_ * 150. + lucky * 9., row + seed);
+  float clump = lump(out_ * 44. + lucky * 17., row * 3. + seed);
+  float hang = (.12 + .6 * clump + .14 * ragged) * taper * (1.2 - .6 * along);
+  float over = .05 + (.06 + .2 * clump) * taper;
+  float aside = part - .6;
+  float cover = smoothstep(-soft, soft, min(over - aside, aside + hang)) * smoothstep(1.02, .94, along);
+  return vec2(cover, smoothstep(-.09, .05, aside - .1 * ragged + .04) * step(.1, along));
 }
 void main() {
   float seed = vCard.z;
@@ -69,7 +73,7 @@ void main() {
   if (cover < .04) discard;
 #endif
   float white = max(max(first.x * first.y, second.x * second.y), third.x * third.y) * vCard.w * mix(.35, 1., step(at.x, .02));
-  white *= smoothstep(.35, .6, chance(vec2(floor(at.y * levels * .5), seed + 5.)) + .25);
+  white *= mix(.5, 1., chance(vec2(floor(at.y * levels * .5), seed + 5.)));
   vec3 light = mix(${toneOf(SNOW.spruce)} * 1.3, ${SNOW_TONE} * .8, white * .85) * litBy(normalize(vec3(-.2, .7, .7)));
   gl_FragColor = vec4(hazed(landFilm(light), vFar), cover);
   #include <colorspace_fragment>
