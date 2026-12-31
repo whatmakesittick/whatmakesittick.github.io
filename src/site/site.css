@@ -58,7 +58,7 @@
 .catalogue-search {
   display: flex;
   order: 3;
-  flex: 1 0 100%;
+  flex: 1 1 auto;
   align-items: center;
   gap: 2px;
   padding-inline: 10px 4px;
@@ -85,7 +85,7 @@
 .catalogue-search input {
   flex: 1;
   min-width: 0;
-  min-height: 42px;
+  min-height: 32px;
   padding: 4px 6px;
   border: 0;
   outline: none;
@@ -169,9 +169,37 @@
   .catalogue-search:has(input:not(:placeholder-shown)) {
     width: 26rem;
   }
+}
 
-  .catalogue-search input {
-    min-height: 32px;
+@media (max-width: 799px) {
+  .masthead-row:has(.catalogue-search:focus-within, .catalogue-search input:not(:placeholder-shown))
+    .masthead-actions {
+    display: none;
+  }
+
+  .catalogue-search:not(:focus-within):has(input:placeholder-shown) {
+    position: relative;
+    flex: 0 0 34px;
+    justify-content: center;
+    height: 34px;
+    margin: 0 auto 0 -8px;
+    padding: 0;
+  }
+
+  .catalogue-search:not(:focus-within):has(input:placeholder-shown) .icon {
+    color: inherit;
+  }
+
+  .catalogue-search:not(:focus-within) input:placeholder-shown {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .catalogue-search:not(:focus-within) input:placeholder-shown ~ kbd {
+    display: none;
   }
 }
 

@@ -862,8 +862,9 @@ when that is not the page's language, as after an old `?lang=` link.
 - Search: `src/site/search.ts`, over the card's text, `data-eyebrow` and `data-topic`. Every
   word must match, case and accents are ignored, and matches in the title, eyebrow or topic
   come first.
-- The search form is static markup in the masthead row of `index.html`. While a query is set
-  the root carries `data-searching`, and a phone hides the hero.
+- The search form is static markup in the masthead row of `index.html`. Below 800 px it is a
+  button that opens into the field and hides the header controls. While a query is set the
+  root carries `data-searching`, and a phone hides the hero.
 - URL: `?tag=<group>` and `?q=<words>`, written with `replaceState` and read on load on every
   language page. A tag of a group opens that group, an unknown one is dropped. The language
   dropdown and the language redirect keep the query.
