@@ -20,7 +20,7 @@ varying vec2 vAt;
 flat varying vec3 vGlow;
 uniform sampler2D uPicture, uGlow, uNoise;
 uniform vec2 uPictureSize;
-uniform float uTime, uHush;
+uniform float uTime, uHush, uTops;
 ${LIGHT_GLSL}
 vec3 smoothly(sampler2D from, vec2 at) {
 #ifdef SMOOTH
@@ -61,13 +61,23 @@ float cloudAt(vec3 way) {
   float thin = texture2D(uNoise, vec2(turn * .35 + uTime * .0002, way.y * 2.6)).b + .4 * texture2D(uNoise, vec2(turn * 1.3, way.y * 9.)).b;
   return west * low * smoothstep(.68, .98, thin);
 }
+vec3 crowned(vec3 light, vec3 glow) {
+  vec3 soft = mix(light, glow, .6);
+  float hem = smoothstep(.6, .85, soft.b / max(soft.r, 1e-5));
+  float top = smoothstep(.2, .86, soft.r / max(soft.r + soft.g, 1e-5)) * (1. - hem);
+  vec3 green = vec3(min(light.r, .25 * light.g), light.gb);
+  vec3 tone = mix(mix(green, unmixed(light), hem), soft.r * uTops * vec3(1., .1, .32), top);
+  tone.b += 3.4 * top * (1. - top) * max(min(tone.r, tone.g) - tone.b, 0.);
+  return tone;
+}
 void main() {
   vec3 way = normalize(vWay);
   float up = max(way.y, 0.);
-  vec3 light = smoothly(uPicture, vAt) + texture2D(uGlow, vAt).rgb * .38;
+  vec3 glow = texture2D(uGlow, vAt).rgb;
+  vec3 light = crowned(smoothly(uPicture, vAt) + glow * .38, glow);
   light *= exp(-.075 / (up + .035));
   float full = max(max(light.r, light.g), light.b);
-  vec3 aurora = eyed(auroraFilm(light), full) * uHush;
+  vec3 aurora = eyed(exposed(light), full) * uHush;
   float clear = (1. - up) * (1. - up);
   float cloud = cloudAt(way);
   vec3 tone = skyTone(way.y) + vGlow * clear * clear * clear * clear;

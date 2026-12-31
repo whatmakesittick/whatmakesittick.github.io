@@ -50,6 +50,7 @@ export function groundUniforms() {
     uStarGain: value(1),
     uLines: value(0),
     uHush: value(1),
+    uTops: value(1),
   };
 }
 

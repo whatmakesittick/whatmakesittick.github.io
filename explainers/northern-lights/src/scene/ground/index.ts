@@ -1,6 +1,6 @@
 import { Matrix4, Vector2, Vector3 } from 'three';
 import type { Camera, Object3D, PerspectiveCamera } from 'three';
-import { clamp, smoothstep, wrapInto } from '@core/math';
+import { clamp, lerp, smoothstep, wrapInto } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
 import { namedGroup } from '@core/scene/parts';
 import { ResourceTracker } from '@core/scene/resources';
@@ -10,7 +10,16 @@ import { createAurora } from '../aurora';
 import type { Aurora } from '../aurora';
 import { auroraPlace, earthToGround, skyToGround } from '../stage';
 import type { GroundWorld, MapRenderer, WorldResources } from '../worlds';
-import { CLOCK_WRAP_S, DOTS, EYE, FIELD_LINES, SHARP, SHRINK, UPRIGHT } from './constants';
+import {
+  CLOCK_WRAP_S,
+  DOTS,
+  EYE,
+  FIELD_LINES,
+  RED_TOPS,
+  SHARP,
+  SHRINK,
+  UPRIGHT,
+} from './constants';
 import { eased, sameShown, wantedOf } from './easing';
 import { noiseTile } from './geometry/noise';
 import { reliefOf } from './geometry/relief';
@@ -41,6 +50,9 @@ function* prepareContext(
   uniforms.uNoise.value = noise.texture;
   return { materials, tracker, uniforms, noise, relief: reliefOf(noise), software, small };
 }
+
+const redTopsAt = (standKm: number): number =>
+  lerp(RED_TOPS.near, RED_TOPS.far, smoothstep(standKm, RED_TOPS.fromKm, RED_TOPS.fullKm));
 
 function follow(
   uniforms: GroundUniforms,
@@ -123,6 +135,7 @@ export function* composeGround(
     if (lines.mesh.visible) lines.lay(far);
     uniforms.uLines.value = shown.lines;
     uniforms.uHush.value = 1 - FIELD_LINES.hush * shown.lines;
+    uniforms.uTops.value = redTopsAt(shown.standKm);
     marks.place(state.arcs, places, skyTurn);
   };
   const setState = (next: AssemblyState): void => {
