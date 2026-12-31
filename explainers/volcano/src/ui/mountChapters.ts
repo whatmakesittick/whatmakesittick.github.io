@@ -51,7 +51,7 @@ import {
   tiltText,
   towersText,
 } from './format';
-import { letThumbGlide } from './glidingRange';
+import { WHOLE_STEPS, letThumbGlide } from './glidingRange';
 import { mountTiltGraph } from './tiltGraph';
 
 type Trials = readonly Change[];
@@ -95,13 +95,13 @@ function mountReservoir(root: Document, store: VolcanoStore): Disposer {
       select: (state) => [liveMinutes(state)] as const,
       value: ([minutes]) => dayNow(minutes),
       format: ([minutes]) => dayOutput(minutes),
-      set: (state, day) => state.setDay(day),
+      set: (state, day) => state.setDay(Math.round(day)),
       readouts: {
         dayTilt: ([minutes]) => tiltText(tiltAt(minutes)),
         dayRim: ([minutes]) => rimText(rimLiftCm(tiltAt(minutes))),
       },
     }),
-    letThumbGlide(chapter, 'day'),
+    letThumbGlide(chapter, 'day', WHOLE_STEPS),
   ]);
 }
 
@@ -174,7 +174,7 @@ function mountForecast(root: Document, store: VolcanoStore): Disposer {
       select: (state) => [liveMinutes(state)] as const,
       value: ([minutes]) => sliderDay(minutes),
       format: ([minutes]) => dayOutput(minutes),
-      set: (state, day) => state.setDay(day),
+      set: (state, day) => state.setDay(Math.round(day)),
       readouts: {
         forecastTilt: ([minutes]) => tiltOfText(tiltAt(Math.min(minutes, 0))),
         forecastWindow: (_, state) => windowText(liveForecast(state)),
@@ -182,7 +182,7 @@ function mountForecast(root: Document, store: VolcanoStore): Disposer {
           liveForecast(state)?.started ? dateTimeText(0) : t('units.realLater'),
       },
     }),
-    letThumbGlide(chapter, 'forecast'),
+    letThumbGlide(chapter, 'forecast', WHOLE_STEPS),
     mountTiltGraph(chapter, store),
   ]);
 }

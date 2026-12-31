@@ -2,7 +2,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { t } from '@core/i18n';
 import { CanvasSurface } from '@core/ui/canvasSurface';
 import type { CanvasFrame } from '@core/ui/canvasSurface';
-import { CYCLE, PAUSE_DAYS, forecastOn, minutesAt, minutesOfDay, tiltAt } from '../model';
+import { CYCLE, PAUSE_DAYS, forecastOn, minutesAt, minutesOfDay, tiltAt, unitAt } from '../model';
 import { createVolcanoStore, liveForecast } from '../state';
 import { THEME } from '../theme';
 import { recordDrawing } from './drawing.testkit';
@@ -79,10 +79,11 @@ describe('the chart of the tilt', () => {
     expect(paintAt(20).texts).toContain('µrad');
   });
 
-  it('marks the real start only once the fountain has started', () => {
+  it('marks the real start from the day of the fountain on', () => {
     const name = t('chapters.forecast.real');
-    expect(paintAt(40).texts).not.toContain(name);
-    expect(paintAt(48).texts).toContain(name);
+    const at = (day: number) => paintAt(unitAt(minutesOfDay(day))).texts;
+    expect(at(PAUSE_DAYS - 1)).not.toContain(name);
+    expect(at(PAUSE_DAYS)).toContain(name);
     expect(paintAt(95).texts).toContain(name);
   });
 

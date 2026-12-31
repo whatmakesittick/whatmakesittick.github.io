@@ -6,6 +6,7 @@ import {
   LAUNCH_RANGE,
   MOMENTS,
   PAUSE_START,
+  forecastOn,
   minutesAt,
   minutesOfDay,
   pauseDay,
@@ -13,7 +14,6 @@ import {
 } from '../model';
 import {
   dayNow,
-  forecastDay,
   launchNow,
   launchSlider,
   liveForecast,
@@ -55,11 +55,12 @@ describe('the day of the quiet time', () => {
 });
 
 describe('the forecast on the page', () => {
-  it('uses only the readings that have been taken', () => {
-    expect(forecastDay(minutesOfDay(9))).toBe(9);
-    expect(forecastDay(minutesOfDay(9) - 1)).toBe(8);
+  it('is the one of the day that the clock shows', () => {
+    for (let phase = 0; phase < CYCLE; phase += STEP) {
+      const day = pauseDay(minutesAt(phase));
+      expect(liveForecast({ phase })).toEqual(forecastOn(day));
+    }
     expect(liveForecast({ phase: 0 })).toBeNull();
-    expect(liveForecast({ phase: 47.9 })?.started).toBe(false);
     expect(liveForecast({ phase: 48 })?.started).toBe(true);
   });
 });

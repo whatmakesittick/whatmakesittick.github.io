@@ -3,6 +3,7 @@ import { t } from '@core/i18n';
 import { mountActions } from '@core/ui/actions';
 import { click, isFilled, pressed, readout, slide } from '@core/ui/page.testkit';
 import volcano from '..';
+import { dayText } from '../dates';
 import {
   CHAPTER_ACTION_IDS,
   PRESET_IDS,
@@ -13,7 +14,17 @@ import {
   WIND_IDS,
 } from '../ids';
 import type { ChapterActionId, ControlId, PresetId } from '../ids';
-import { DEPTH_RANGE, FORECAST_RANGE, LAUNCH_RANGE, PIECE_RANGE, unitOf } from '../model';
+import {
+  DEPTH_RANGE,
+  FORECAST_RANGE,
+  LAUNCH_RANGE,
+  PIECE_RANGE,
+  forecastOn,
+  minutesAt,
+  minutesOfDay,
+  pauseDay,
+  unitOf,
+} from '../model';
 import type { VolcanoStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
 import { mountVolcanoUi } from './mountChapters';
@@ -171,6 +182,47 @@ describe('volcano controls', () => {
       about('tilt', '−2'),
       about('centimetres', '−0.3'),
     ]);
+  });
+
+  it('means the same day everywhere, while the reader drags and while the clock runs', () => {
+    mount('forecast');
+    const [first, start] = [FORECAST_RANGE.min, FORECAST_RANGE.max];
+    const agrees = (): number => {
+      const { phase } = store.getState();
+      const day = pauseDay(minutesAt(phase));
+      const date = dayText(minutesAt(phase));
+      expect(said('forecast')).toBe(t('units.day', { day: String(day), date }));
+      expect(said('day')).toBe(said('forecast'));
+      expect(gauge('clock').startsWith(date)).toBe(true);
+      const forecast = forecastOn(day);
+      const window =
+        forecast && [forecast.from, forecast.to].map((at) => dayText(minutesOfDay(at)));
+      expect(shown('forecastWindow')).toBe(
+        window ? days(window[0], window[1]) : t('units.tooEarly'),
+      );
+      expect(shown('forecastReal') === t('units.realLater')).toBe(day < start);
+      return day;
+    };
+    for (let day = first; day <= start; day += 0.2) {
+      slide('forecast', day);
+      expect(agrees()).toBe(Math.round(day));
+    }
+    for (let unit = 0; unit <= unitOf('start'); unit += 0.05) {
+      store.getState().setPhase(unit);
+      agrees();
+    }
+  });
+
+  it('includes the real start from day 17 on and names it on day 22', () => {
+    mount('forecast');
+    [16.6, 17, 17.4].forEach((day) => {
+      slide('forecast', day);
+      expect(said('forecast')).toBe(t('units.day', { day: '17', date: '10 February' }));
+      expect(shown('forecastWindow')).toBe(days('10 February', '15 February'));
+    });
+    slide('forecast', 21.6);
+    expect(said('forecast')).toBe(t('units.day', { day: '22', date: '15 February' }));
+    expect(shown('forecastReal')).toBe(t('units.dateTime', { date: '15 February', time: '13:50' }));
   });
 
   it('moves both day sliders together, without steps', () => {

@@ -11,6 +11,7 @@ import {
   forecastOn,
   minutesAt,
   minutesOfDay,
+  pauseDay,
   shownFountainM,
   speedOf,
   tiltAt,
@@ -20,7 +21,6 @@ import type { Forecast } from '../model';
 export type MomentSource = VolcanoInputs & { readonly phase: number };
 
 const FIRST_AFTERNOON = 1;
-const READING_TAKEN = 1e-6;
 const LEAST_FOUNTAIN_M = 5;
 
 export function liveMinutes({ phase }: Pick<MomentSource, 'phase'>): number {
@@ -45,16 +45,12 @@ export function dayNow(minutes: number): number {
   return clamp(day, DAY_RANGE.min, DAY_RANGE.max);
 }
 
-export function forecastDay(minutes: number): number {
-  return Math.floor(dayNow(minutes) + READING_TAKEN);
-}
-
 export function sliderDay(minutes: number): number {
   return Math.max(FORECAST_RANGE.min, dayNow(minutes));
 }
 
 export function liveForecast(state: Pick<MomentSource, 'phase'>): Forecast | null {
-  return forecastOn(forecastDay(liveMinutes(state)));
+  return forecastOn(pauseDay(liveMinutes(state)));
 }
 
 export function southFountainM(state: MomentSource): number {

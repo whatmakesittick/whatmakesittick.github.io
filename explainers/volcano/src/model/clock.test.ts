@@ -71,6 +71,17 @@ describe('clock', () => {
       expect(pauseDay(minutesAt(unitAt(minutesOfDay(day))))).toBe(day);
     }
     expect(pauseDay(700)).toBe(22);
+  });
+
+  it('starts each day at midnight in Hawaii', () => {
+    UNITS.map(minutesAt)
+      .filter((minutes) => minutes <= 0)
+      .forEach((minutes) => {
+        const day = pauseDay(minutes);
+        expect(hawaii(minutes).slice(0, 5)).toBe(hawaii(minutesOfDay(day)).slice(0, 5));
+      });
+    const midnight = minutesOfDay(17) - 13 * 60 - 50;
+    expect([midnight - 1, midnight].map(pauseDay)).toEqual([16, 17]);
     expect([minutesOfDay(22), 1].map(isPauseOver)).toEqual([false, true]);
   });
 

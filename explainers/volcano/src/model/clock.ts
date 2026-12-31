@@ -8,6 +8,9 @@ export const MINUTES_PER_DAY = 1440;
 export const START_UTC_MS = Date.UTC(2026, 1, 15, 23, 50);
 export const HAWAII_OFFSET_MINUTES = -600;
 
+const MINUTE_MS = 60_000;
+const START_AFTER_MIDNIGHT = (START_UTC_MS / MINUTE_MS + HAWAII_OFFSET_MINUTES) % MINUTES_PER_DAY;
+
 export type Span = readonly [from: number, to: number];
 
 export const PHASE_SPANS: Readonly<Record<PhaseId, Span>> = {
@@ -133,7 +136,8 @@ export function minutesOfDay(day: number): number {
 }
 
 export function pauseDay(minutes: number): number {
-  return clamp(Math.round(minutes / MINUTES_PER_DAY) + PAUSE_DAYS, 0, PAUSE_DAYS);
+  const midnights = Math.floor((minutes + START_AFTER_MIDNIGHT) / MINUTES_PER_DAY);
+  return clamp(midnights + PAUSE_DAYS, 0, PAUSE_DAYS);
 }
 
 export function isPauseOver(minutes: number): boolean {
