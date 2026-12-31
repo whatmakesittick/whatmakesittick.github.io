@@ -18,7 +18,9 @@ const ROWS = FIELD_ROWS + WIND_ROWS + RING_ROWS;
 
 const WIDE_RE = { main: 0.044, side: 0.042, ring: 0.03 } as const;
 const SIDE_POWER = { near: 0.26, far: 0.13 } as const;
-const ARROW_RE = 0.25;
+const ARROW_RE = 0.3;
+const FAR_PLANE_RE = 10;
+const CLOSED_FROM_DEG = 13;
 const FIELD_ARROWS = [
   [1, 0.5],
   [3, 0.3],
@@ -44,6 +46,22 @@ function arrowsOnTheField(): number[] {
       1,
     ]),
   );
+}
+
+function sideRows(): number[] {
+  return SIDE_PLANES_RE.flatMap((plane, at) => {
+    const isFar = Math.abs(plane) > FAR_PLANE_RE;
+    const [power, rows] = isFar
+      ? [SIDE_POWER.far, ROWS_A_FOOT - 1]
+      : [SIDE_POWER.near, ROWS_A_FOOT];
+    const feet = FEET.map((_, foot) => foot).filter((foot) => {
+      const isClosed = FEET[foot].fromPoleDeg > CLOSED_FROM_DEG;
+      return isClosed ? (foot + at) % 2 === 0 : !isFar && foot % 3 === at % 2;
+    });
+    return feet.flatMap((foot) =>
+      Array.from({ length: rows }, (_, row) => [foot * ROWS_A_FOOT + row, plane, power, 1]).flat(),
+    );
+  });
 }
 
 export interface Lines {
@@ -80,19 +98,7 @@ export function buildLines(context: FieldContext, scene: Scene): Lines {
   const ring = instancedOf(ribbon(POINTS), { aLine: [4, rows(FIRST_ROW.ring, RING_ROWS)] });
   scene.add(drawn(context, ring, material(WIDE_RE.ring, POINTS, level(1)), 'ring', LAYERS.arrows));
 
-  const planes = SIDE_PLANES_RE.flatMap((plane, at) =>
-    FEET.flatMap((_, foot) =>
-      (foot + at) % 2 === 0
-        ? Array.from({ length: Math.abs(plane) > 10 ? 2 : ROWS_A_FOOT }, (_row, row) => [
-            foot * ROWS_A_FOOT + row,
-            plane,
-            Math.abs(plane) > 10 ? SIDE_POWER.far : SIDE_POWER.near,
-            1,
-          ])
-        : [],
-    ).flat(),
-  );
-  const side = instancedOf(ribbon(SIDE_POINTS), { aLine: [4, planes] });
+  const side = instancedOf(ribbon(SIDE_POINTS), { aLine: [4, sideRows()] });
   scene.add(drawn(context, side, material(WIDE_RE.side, SIDE_POINTS), 'sides', LAYERS.sides));
 
   const arrows = instancedOf(quad(), {

@@ -38,8 +38,9 @@ void main() {
   int point = int(position.x * uStride + .5);
   int hop = int(uStride + .5);
   vec4 paint = paintOf(row, point);
-  paint.a = (aLine.w > 0. ? min(paint.a, .24) : paint.a) * aLine.z;
-  if (paint.a <= .001) { gl_Position = vec4(2., 2., 2., 1.); return; }
+  float strong = max(paint.r, max(paint.g, paint.b));
+  paint.rgb *= (aLine.w > 0. ? min(1., .2 / max(strong, 1e-4)) : 1.) * aLine.z;
+  if (paint.a <= 0. || strong <= .001) { gl_Position = vec4(2., 2., 2., 1.); return; }
   mat4 toClip = projectionMatrix * modelViewMatrix;
   vec4 at = placeOf(row, point);
   vec3 place = fannedOut(at.xyz, aLine.y);
@@ -47,11 +48,12 @@ void main() {
   vec4 before = toClip * vec4(fannedOut(placeOf(row, point - hop).xyz, aLine.y), 1.);
   vec4 after = toClip * vec4(fannedOut(placeOf(row, point + hop).xyz, aLine.y), 1.);
   float least = max(.62, uView.y / 1300.);
-  float wide = uWide * pixelsAt(here.w);
+  float wide = uWide * paint.a * pixelsAt(here.w);
   float core = max(wide, least);
   float reach = core * 3.2 + 1.5;
   vPlace = place;
-  vPaint = vec4(paint.rgb, paint.a * min(wide / least, 1.));
+  float edge = abs(here.y / here.w);
+  vPaint = vec4(paint.rgb, min(wide / least, 1.) * (paint.a < 1. ? 1. - .75 * smoothstep(.35, 1., edge) : 1.));
   vSide = position.y * reach;
   vShare = at.w;
   vCore = core;
@@ -97,7 +99,7 @@ void main() {
   int row = int(aArrow.x);
   int point = int(aArrow.y);
   vec4 paint = paintOf(row, point);
-  if (paint.a <= .001) { gl_Position = vec4(2., 2., 2., 1.); return; }
+  if (paint.a <= 0.) { gl_Position = vec4(2., 2., 2., 1.); return; }
   mat4 toClip = projectionMatrix * modelViewMatrix;
   vec3 place = mix(placeOf(row, point).xyz, placeOf(row, point + 1).xyz, fract(aArrow.y));
   vec4 here = toClip * vec4(place, 1.);
@@ -106,10 +108,11 @@ void main() {
   vec2 run = (after.xy / after.w - before.xy / before.w) * uView * aArrow.z * (aArrow.w > .5 ? 1. : uSouth);
   vec2 way = normalize(run + vec2(1e-6, 0.));
   float size = max(uSize * pixelsAt(here.w), uView.y / 88.) * (aArrow.w > .5 ? 1. : 1.35);
-  vec2 corner = way * position.x + vec2(-way.y, way.x) * position.y * .72;
+  vec2 corner = way * position.x + vec2(-way.y, way.x) * position.y;
   here.xy += corner * size / uView * 2. * here.w;
   vAt = position.xy;
-  vPaint = paint;
+  float strong = max(paint.r, max(paint.g, paint.b));
+  vPaint = vec4(paint.rgb, clamp(strong * 3.2, 0., 1.2));
   vPlace = place;
   gl_Position = here;
 }
@@ -122,11 +125,13 @@ varying vec4 vPaint;
 varying vec3 vPlace;
 ${BESIDE_THE_EARTH}
 void main() {
-  float across = abs(vAt.y);
-  float tip = .75 - across * 1.5 - vAt.x;
-  float tail = vAt.x + .62 - across * .55;
-  float edge = fwidth(vAt.x) * 1.2;
-  float cover = smoothstep(0., edge, tip) * smoothstep(0., edge, tail);
-  gl_FragColor = vec4(vPaint.rgb * vPaint.a * uLines * 2.4 * cover * clearOfTheEarth(vPlace), 1.);
+  vec2 from = vec2(vAt.x - .7, abs(vAt.y));
+  vec2 wing = normalize(vec2(-1.35, .62));
+  float down = clamp(dot(from, wing), 0., 1.35);
+  float away = length(from - wing * down) / max(fwidth(vAt.x), 1e-4);
+  float thick = mix(1.05, .55, down / 1.35);
+  float stroke = smoothstep(thick + .8, thick - .3, away);
+  vec3 light = vPaint.rgb / max(max(vPaint.r, max(vPaint.g, vPaint.b)), 1e-3);
+  gl_FragColor = vec4(light * uLines * vPaint.a * stroke * clearOfTheEarth(vPlace), 1.);
 }
 `;

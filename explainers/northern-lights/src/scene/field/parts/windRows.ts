@@ -30,7 +30,8 @@ const LAST_ANGLE = 2.9;
 const TALL_FADE_RE = 20;
 const SPREADS = 1.6;
 const HOT_POINTS = 9;
-const POWER = { wind: 0.62, open: 0.36 } as const;
+const WIDE = { wind: 1, open: 0.7 } as const;
+const POWER = { wind: 0.62, open: 0.24 } as const;
 const FLASH = { over: 0.35, gain: 3 } as const;
 
 const YELLOW = toneOf(FIELD.windLine);
@@ -58,23 +59,35 @@ function hermite(from: Vec3, out: Vec3, to: Vec3, into: Vec3, share: number): Ve
   ) as [number, number, number];
 }
 
+type Way = 1 | -1;
+
 const EDGE_FLARES = 0.6;
 const JOINT = 5;
 const HOLDS = 5;
 const OVER_THE_SHIELD = 0.22;
-const SOFTENS = 6;
+const ROUNDED = 0.1;
 const bent: Vec3[] = Array.from({ length: POINTS }, () => [0, 0, 0]);
 
-function soften(joint: number): void {
-  for (let round = 0; round < SOFTENS; round += 1) {
-    for (let point = joint - JOINT; point <= joint + JOINT; point += 1) {
-      const [before, here, after] = [bent[point - 1], bent[point], bent[point + 1]];
-      bent[point] = [0, 1, 2].map((axis) => (before[axis] + after[axis]) / 4 + here[axis] / 2) as [
-        number,
-        number,
-        number,
-      ];
-    }
+function firstBeyond(joint: number, step: Way, reach: number): number {
+  const [x, y, z] = bent[joint];
+  let point = joint + step;
+  while (point > 0 && point < POINTS - 1) {
+    const [atX, atY, atZ] = bent[point];
+    if (Math.hypot(atX - x, atY - y, atZ - z) > reach) break;
+    point += step;
+  }
+  return point;
+}
+
+function roundOff(joint: number, reach: number): void {
+  const [first, last] = [firstBeyond(joint, -1, reach), firstBeyond(joint, 1, reach)];
+  const [from, corner, to] = [bent[first], bent[joint], bent[last]];
+  for (let point = first + 1; point < last; point += 1) {
+    const share = (point - first) / (last - first);
+    const [start, middle, end] = [(1 - share) ** 2, 2 * share * (1 - share), share ** 2];
+    bent[point] = [0, 1, 2].map(
+      (axis) => from[axis] * start + corner[axis] * middle + to[axis] * end,
+    ) as [number, number, number];
   }
 }
 
@@ -99,8 +112,6 @@ function entryAt(x: number, aside: number, north: number, noseRe: number): Entry
     angle,
   };
 }
-
-type Way = 1 | -1;
 
 function innerPath({ at, along, angle }: Entry, way: Way, noseRe: number) {
   const foot = toRadians(FOOT_DEG);
@@ -180,7 +191,7 @@ function bendHalf(traveller: Traveller, way: Way, flow: Flow, noseRe: number): v
   }
   const path = innerPath(entry, way, noseRe);
   for (let point = 0; point < inner; point += 1) bent[point] = path(point / inner);
-  soften(inner);
+  roundOff(inner, noseRe * ROUNDED);
 }
 
 function overTheShield([x, north]: Vec3, noseRe: number): number {
@@ -203,6 +214,7 @@ function drawHalf(sheet: LineSheet, row: number, traveller: Traveller, noseRe: n
       point,
       blend(blend(YELLOW, VIOLET, inside), HOT, hot),
       traveller.strength * tall * seen * power,
+      lerp(WIDE.wind, WIDE.open, inside),
     );
   }
 }

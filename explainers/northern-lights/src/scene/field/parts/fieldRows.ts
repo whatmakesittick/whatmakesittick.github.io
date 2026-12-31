@@ -4,6 +4,7 @@ import { NOSE_RE } from '../../../model';
 import type { FieldShape } from '../../../model';
 import { FIELD } from '../../../theme';
 import { POINTS } from '../constants';
+import { curved } from '../curve';
 import { toneOf } from '../lineSheet';
 import type { LineSheet, Tone } from '../lineSheet';
 import { onTheStage, traceField } from '../tracing';
@@ -23,6 +24,8 @@ const POWER: Readonly<Record<LineKind, number>> = {
   wind: 0.3,
 };
 const HOT_GAIN = 4;
+const WIDE: Readonly<Record<LineKind, number>> = { closed: 1, open: 0.62, loop: 1, wind: 0.8 };
+const LOBE_FADES = { from: 2, to: 11, power: 0.3 } as const;
 const HOT_ALL = 0.25;
 const HOT_REACH_RE = 4.5;
 const BEATS = 100;
@@ -53,12 +56,6 @@ function measured(points: readonly Vec2[]): number {
     [wasX, wasY] = [x / size, y / size];
   }
   return measure[points.length - 1];
-}
-
-function curved(a: number, b: number, c: number, d: number, share: number): number {
-  return (
-    b + 0.5 * share * (c - a + share * (2 * a - 5 * b + 4 * c - d + share * (3 * (b - c) + d - a)))
-  );
 }
 
 function resample(points: readonly Vec2[], noseRe: number): void {
@@ -120,6 +117,7 @@ function drawRow(
   const isClosed = line.kind === 'closed';
   const isPulsed = line.night && (isClosed || line.kind === 'open') && line.beat > 0.01;
   const beat = Math.round(line.beat * BEATS);
+  const isLobe = line.kind === 'open';
   const tone = TONES[line.kind];
   for (let point = 0; point < POINTS; point += 1) {
     const [x, y] = [xs[point], ys[point]];
@@ -131,12 +129,15 @@ function drawRow(
     const hot = line.hot * (HOT_ALL + (1 - HOT_ALL) * close);
     const near = lerp(NEAR_EARTH.power, 1, smoothstep(reach, NEAR_EARTH.from, NEAR_EARTH.to));
     const far = 1 - smoothstep(x, FAR_FADE.start, FAR_FADE.end);
+    const aside = isLobe ? Math.abs(y - onTheStage([-Math.max(x, 0), 0], noseRe)[1]) : 0;
+    const lobe = lerp(1, LOBE_FADES.power, smoothstep(aside, LOBE_FADES.from, LOBE_FADES.to));
     sheet.place(row, point, x, y, 0, isPulsed && isFootSide ? beat + Math.min(share, 0.999) : -1);
     sheet.paint(
       row,
       point,
       mixed(tone, hot * 0.8),
-      POWER[line.kind] * (1 + HOT_GAIN * hot) * near * far,
+      POWER[line.kind] * (1 + HOT_GAIN * hot) * near * far * lobe,
+      lerp(WIDE[line.kind], 1, hot),
     );
   }
 }

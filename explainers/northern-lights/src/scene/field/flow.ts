@@ -1,11 +1,13 @@
 import { DataTexture, DataUtils, HalfFloatType, LinearFilter, RGFormat } from 'three';
-import { clamp, lerp } from '@core/math';
+import { clamp, lerp, smoothstep } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
 import { NOSE_RE, SHOCK_RE, edgeRe } from '../../model';
+import { curved } from './curve';
 
 export const FLOW = { from: -4, to: 10, columns: 256, rows: 48, widest: 3.4 } as const;
 
 const SHOCK_AT = SHOCK_RE / NOSE_RE;
+const SHOCK_DEPTH = 0.05;
 const SUBSTEPS = 3;
 const ROWS_A_TURN = 6;
 const HUGS = 0.6;
@@ -15,9 +17,9 @@ type Pair = [along: number, wide: number];
 
 function windSpeed(along: number, wide: number): Pair {
   const reach = Math.hypot(along, wide);
-  const isBeforeTheShock = reach > edgeRe(SHOCK_AT, Math.atan2(wide, -along));
-  if (isBeforeTheShock) return [1, 0];
-  const push = 1 / Math.max(reach, 1e-3) ** 3;
+  const shock = edgeRe(SHOCK_AT, Math.atan2(wide, -along));
+  if (reach > shock) return [1, 0];
+  const push = smoothstep(reach, shock, shock * (1 - SHOCK_DEPTH)) / Math.max(reach, 1e-3) ** 3;
   return [Math.max(1 + along * push, 0), wide * push];
 }
 
@@ -46,11 +48,9 @@ function edgeWidth(along: number): number {
 }
 
 function streamWidth(along: number): number {
-  let wide = 1;
-  for (let round = 0; round < 12; round += 1) {
-    wide = Math.sqrt(Math.max(2 * (1 + along / Math.hypot(along, wide)), 0));
-  }
-  return along < -1 ? 0 : wide;
+  if (along < -1) return 0;
+  const halfSine = (Math.sqrt(along * along + 8) - along) / 4;
+  return 2 * Math.sqrt(Math.max(1 - halfSine * halfSine, 0));
 }
 
 export interface Flow {
@@ -66,8 +66,11 @@ export function* buildFlow(): Steps<Flow> {
     const along = from + (column / 2) * step;
     return along < -1 ? 0 : edgeWidth(along) - streamWidth(along);
   });
-  const correctionAt = (along: number): number =>
-    correction[clamp(Math.round(((along - from) / step) * 2), 0, columns * 2 - 1)];
+  const correctionAt = (along: number): number => {
+    const at = clamp(((along - from) / step) * 2, 0, columns * 2 - 1.001);
+    const before = Math.floor(at);
+    return lerp(correction[before], correction[before + 1], at - before);
+  };
   yield;
   for (let row = 0; row < rows; row += 1) {
     const impact = widest * (row / (rows - 1)) ** 2;
@@ -95,16 +98,23 @@ export function* buildFlow(): Steps<Flow> {
 
   const read = (column: number, row: number, channel: number): number =>
     values[(row * columns + column) * 2 + channel];
+  const between = (across: number, row: number, channel: number): number => {
+    const column = Math.floor(across);
+    const at = clamp(row, 0, rows - 1);
+    return lerp(read(column, at, channel), read(column + 1, at, channel), across - column);
+  };
   return {
     texture,
     place(free, impact) {
       const across = clamp((free - from) / step, 0, columns - 1.001);
       const down = clamp(Math.sqrt(Math.abs(impact) / widest) * (rows - 1), 0, rows - 1.001);
-      const [column, row] = [Math.floor(across), Math.floor(down)];
+      const row = Math.floor(down);
       const [lag, push] = [0, 1].map((channel) =>
-        lerp(
-          lerp(read(column, row, channel), read(column + 1, row, channel), across - column),
-          lerp(read(column, row + 1, channel), read(column + 1, row + 1, channel), across - column),
+        curved(
+          between(across, row - 1, channel),
+          between(across, row, channel),
+          between(across, row + 1, channel),
+          between(across, row + 2, channel),
           down - row,
         ),
       );

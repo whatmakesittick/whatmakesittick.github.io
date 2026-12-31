@@ -34,4 +34,13 @@ describe('the flow of the wind round the shield', () => {
       expect(slowest / step).toBeLessThan(0.75);
     });
   });
+
+  it('drapes a line of wind over the shield without steps', () => {
+    const across = Array.from({ length: 200 }, (_, index) => flow.place(1.4, 0.02 + index * 0.01));
+    const turns = across.slice(2).map(([along], index) => {
+      const [before, middle] = [across[index][0], across[index + 1][0]];
+      return Math.abs(along - 2 * middle + before);
+    });
+    expect(Math.max(...turns)).toBeLessThan(0.02);
+  });
 });

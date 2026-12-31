@@ -32,27 +32,17 @@ export class LineSheet {
     this.values[at + 3] = share;
   }
 
-  paint(row: number, point: number, [red, green, blue]: Tone, power: number): void {
+  paint(row: number, point: number, [red, green, blue]: Tone, power: number, wide = 1): void {
     const at = ((row * BANDS + 1) * POINTS + point) * RGBA;
-    this.values[at] = red;
-    this.values[at + 1] = green;
-    this.values[at + 2] = blue;
-    this.values[at + 3] = power;
+    this.values[at] = red * power;
+    this.values[at + 1] = green * power;
+    this.values[at + 2] = blue * power;
+    this.values[at + 3] = power > 0 ? wide : 0;
   }
 
   hide(row: number): void {
     const size = BANDS * POINTS * RGBA;
     this.values.fill(0, row * size, (row + 1) * size);
-  }
-
-  read(row: number, point: number): readonly [x: number, y: number, z: number, share: number] {
-    const at = (row * BANDS * POINTS + point) * RGBA;
-    const { values } = this;
-    return [values[at], values[at + 1], values[at + 2], values[at + 3]];
-  }
-
-  power(row: number, point: number): number {
-    return this.values[((row * BANDS + 1) * POINTS + point) * RGBA + 3];
   }
 
   commit(): void {
