@@ -57,7 +57,7 @@ void main() {
   float along = vAt.x - uPhase;
   float wisps = texture(uNoise, vec3(along / 2600., vAt.y / 310., .3)).g;
   float fine = texture(uNoise, vec3(along / 900., vAt.y / 90., .7)).g;
-  float streak = smoothstep(.44, .72, wisps * .6 + fine * .4);
+  float streak = mix(smoothstep(.44, .72, wisps * .6 + fine * .4), .3, smoothstep(.82, .98, vBack));
   float high = vAt.y / uRing.y;
   float line_ = max(fwidth(vAt.y), .01);
   float rim = smoothstep(line_ * 2.4, line_ * .8, min(vAt.y, uRing.y - vAt.y));

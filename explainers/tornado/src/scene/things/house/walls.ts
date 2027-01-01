@@ -38,6 +38,8 @@ interface Sheet {
 
 const ROW_M = 0.152;
 const TORN_M = 0.62;
+const UNDER_EAVES_M = 0.07;
+const OVERLAP_M = 0.02;
 const STUB = { share: 0.3, least: 0.25, more: 1.5 } as const;
 const LAP = 0.075;
 const STUD = { gap: 0.406, wide: 0.045, deep: 0.1 } as const;
@@ -66,6 +68,10 @@ export function gaps([from, to]: Span, holes: readonly Span[]): Span[] {
   });
   if (at < to) left.push([at, to]);
   return left.filter(([start, end]) => end - start > 0.02);
+}
+
+function topOf({ axis, kind }: WallLine): number {
+  return kind === 'outerWall' && axis === 'x' ? PLATE_M - UNDER_EAVES_M : PLATE_M;
 }
 
 function pointOn({ axis, at, out }: WallLine, along: number, up: number, deep: number): Point {
@@ -154,7 +160,7 @@ export class WallBuilder {
           tone: TONES.siding,
           piece: this.staying(line, (from + to) / 2, middle, piece),
           at: pointOn(line, (from + to) / 2, middle, 0.072),
-          size: sizeOn(line, to - from, ROW_M + 0.012, 0.012),
+          size: sizeOn(line, to - from + OVERLAP_M, ROW_M + 0.012, 0.012),
           tilt: line.axis === 'x' ? [-line.out * LAP, 0, 0] : [0, 0, line.out * LAP],
         }),
       );
@@ -163,8 +169,9 @@ export class WallBuilder {
 
   private sheet(line: WallLine, panel: Span, piece: number, sheet: Sheet): void {
     const holes = line.holes.filter(({ along }) => along[1] > panel[0] && along[0] < panel[1]);
-    const edges = [FLOOR_M, ...holes.flatMap(({ up }) => up), (FLOOR_M + PLATE_M) / 2, PLATE_M]
-      .filter((up) => up >= FLOOR_M && up <= PLATE_M)
+    const top = topOf(line);
+    const edges = [FLOOR_M, ...holes.flatMap(({ up }) => up), (FLOOR_M + PLATE_M) / 2, top]
+      .filter((up) => up >= FLOOR_M && up <= top)
       .sort((a, b) => a - b);
     edges.slice(1).forEach((high, n) => {
       const low = edges[n];
@@ -202,19 +209,20 @@ export class WallBuilder {
           : sizeOn(line, wide, STUD.wide, STUD.deep),
         inside: true,
       });
+    const top = topOf(line);
     const count = Math.round((panel[1] - panel[0]) / STUD.gap);
     for (let n = 0; n <= count; n += 1) {
       const along = panel[0] + 0.03 + ((panel[1] - panel[0] - 0.06) * n) / count;
       const hole = line.holes.find(
         ({ along: [from, to] }) => along > from - 0.03 && along < to + 0.03,
       );
-      if (!hole) put(along, FLOOR_M, PLATE_M, 0, true);
+      if (!hole) put(along, FLOOR_M, top, 0, true);
       else if (hole.up[0] > FLOOR_M) put(along, FLOOR_M, hole.up[0], 0, true);
       if (!hole && line.kind === 'outerWall') this.stub(line, along);
     }
     const middle = (panel[0] + panel[1]) / 2;
     const wide = panel[1] - panel[0];
-    put(middle, PLATE_M - STUD.wide, PLATE_M, wide, false);
+    put(middle, top - STUD.wide, top, wide, false);
     if (
       !line.holes.some(
         ({ up, along }) => up[0] <= FLOOR_M && along[0] < middle && along[1] > middle,
@@ -362,7 +370,7 @@ export class WallBuilder {
     [-1, 1].forEach((east) =>
       [-1, 1].forEach((south) => {
         const piece = this.pieces.nearest('outerWall', [east * (HALF_X - 1), 1.5, south * HALF_Z]);
-        const tall = PLATE_M - FLOOR_M + 0.1;
+        const tall = PLATE_M - FLOOR_M - 0.06;
         const put = (at: Point, size: Point) =>
           this.planks.push({ stuff: 'paint', tone: TONES.trim, piece, at, size });
         const up = FLOOR_M + tall / 2 - 0.06;
@@ -425,8 +433,8 @@ function lines(): {
     outer: [
       front(1, [GARAGE, ...WINDOWS, DOOR]),
       front(-1, [BACK_DOOR, ...WINDOWS], { along: [4.9, HALF_X], highM: 1.5 }),
-      side(1, [SIDE], { along: [-HALF_Z, -1.3], highM: 1.7 }),
-      side(-1, [], { along: [-HALF_Z, 0.4], highM: 0.9 }),
+      side(1, [SIDE], { along: [-HALF_Z, -HALF_Z / 3], highM: 1.7 }),
+      side(-1, [], { along: [-HALF_Z, HALF_Z / 3], highM: 0.9 }),
     ],
     inner: [
       {
