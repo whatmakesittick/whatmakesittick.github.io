@@ -32,6 +32,11 @@ export class LineSheet {
     this.values[at + 3] = beat;
   }
 
+  reachOf(row: number, point: number): number {
+    const at = (row * BANDS * POINTS + point) * RGBA;
+    return Math.hypot(this.values[at], this.values[at + 1]);
+  }
+
   paint(row: number, point: number, [red, green, blue]: Tone, power: number, wide = 1): void {
     const at = ((row * BANDS + 1) * POINTS + point) * RGBA;
     this.values[at] = red * power;

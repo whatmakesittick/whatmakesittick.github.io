@@ -100,7 +100,7 @@ void main() {
   int row = int(aArrow.x);
   int point = int(aArrow.y);
   vec4 paint = paintOf(row, point);
-  if (paint.a <= 0.) { gl_Position = vec4(2., 2., 2., 1.); return; }
+  if (aArrow.y < 0. || paint.a <= 0.) { gl_Position = vec4(2., 2., 2., 1.); return; }
   mat4 toClip = projectionMatrix * modelViewMatrix;
   vec3 place = mix(placeOf(row, point).xyz, placeOf(row, point + 1).xyz, fract(aArrow.y));
   vec4 here = toClip * vec4(place, 1.);

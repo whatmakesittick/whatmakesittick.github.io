@@ -91,6 +91,7 @@ export function* composeField(resources: WorldResources, first: AssemblyState): 
     const shape: FieldShape = { ...tail, noseRe: wind.noseRe };
     if (traced && SHAPE_KEYS.every((key) => traced?.[key] === shape[key])) return;
     drawField(lines.sheet, shape);
+    lines.placeArrows(shape.noseRe);
     traced = shape;
   };
 

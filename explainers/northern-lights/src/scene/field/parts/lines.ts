@@ -1,11 +1,12 @@
 import type { Scene } from 'three';
 import { FEET, NOSE_RE } from '../../../model';
 import { LAYERS, POINTS, SIDE_PLANES_RE, SIDE_POINTS } from '../constants';
-import { GLOWING, drawn, instancedOf, level, quad, ribbon, shaded } from '../context';
+import { GLOWING, drawn, instancedOf, level, ribbon, shaded } from '../context';
 import type { FieldContext } from '../context';
 import { LineSheet } from '../lineSheet';
-import { ARROW_FRAGMENT, ARROW_VERTEX, LINE_FRAGMENT, LINE_VERTEX } from '../shaders/lines';
+import { LINE_FRAGMENT, LINE_VERTEX } from '../shaders/lines';
 import { FIELD_ROWS, ROWS_A_FOOT } from '../tracing';
+import { buildArrows } from './arrows';
 import { RING_ROWS } from './ringRows';
 import { WIND_ROWS } from './windRows';
 
@@ -18,35 +19,8 @@ const ROWS = FIELD_ROWS + WIND_ROWS + RING_ROWS;
 
 const WIDE_RE = { main: 0.044, side: 0.042, ring: 0.03 } as const;
 const SIDE_POWER = { near: 0.26, far: 0.13 } as const;
-const ARROW_RE = 0.3;
 const FAR_PLANE_RE = 10;
 const CLOSED_FROM_DEG = 13;
-const FIELD_ARROWS = [
-  [1, 0.5],
-  [3, 0.3],
-  [5, 0.5],
-  [9, 0.42],
-  [11, 0.4],
-  [14, 0.3],
-] as const;
-
-function arrowsOnTheWind(): number[] {
-  return Array.from({ length: WIND_ROWS }, (_, row) => {
-    const way = row % 2 === 0 ? -1 : 1;
-    return [0.62, 0.82].flatMap((share) => [FIRST_ROW.wind + row, share * (POINTS - 1), way, 0]);
-  }).flat();
-}
-
-function arrowsOnTheField(): number[] {
-  return FIELD_ARROWS.flatMap(([foot, share]) =>
-    [0, 1].flatMap((half) => [
-      foot * ROWS_A_FOOT + half,
-      share * (POINTS - 1),
-      half === 0 ? -1 : 1,
-      1,
-    ]),
-  );
-}
 
 function sideRows(): number[] {
   return SIDE_PLANES_RE.flatMap((plane, at) => {
@@ -66,6 +40,7 @@ function sideRows(): number[] {
 
 export interface Lines {
   readonly sheet: LineSheet;
+  readonly placeArrows: (noseRe: number) => void;
   readonly uLines: { value: number };
   readonly uSouth: { value: number };
   readonly uFront: { value: number };
@@ -104,14 +79,7 @@ export function buildLines(context: FieldContext, scene: Scene): Lines {
   const side = instancedOf(ribbon(SIDE_POINTS), { aLine: [4, sideRows()] });
   scene.add(drawn(context, side, material(WIDE_RE.side, SIDE_POINTS), 'sides', LAYERS.sides));
 
-  const arrows = instancedOf(quad(), {
-    aArrow: [4, [...arrowsOnTheWind(), ...arrowsOnTheField()]],
-  });
-  const pointed = shaded(
-    context,
-    { uSheet, uLines, uSouth, uSize: level(ARROW_RE) },
-    { vertexShader: ARROW_VERTEX, fragmentShader: ARROW_FRAGMENT, ...GLOWING },
-  );
-  scene.add(drawn(context, arrows, pointed, 'arrows', LAYERS.arrows));
-  return { sheet, uLines, uSouth, uFront, uKnotRe, uFlash };
+  const uniforms = { uSheet, uLines, uSouth };
+  const placeArrows = buildArrows(context, scene, sheet, FIRST_ROW.wind, uniforms);
+  return { sheet, placeArrows, uLines, uSouth, uFront, uKnotRe, uFlash };
 }
