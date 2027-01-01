@@ -65,8 +65,8 @@ const LAWNS: Readonly<Record<Quality, readonly Lawn[]>> = {
     { room: 90, tufts: 5200, blades: 12, tall: 0.36, wide: 0.026, fade: 8, pieces: 1 },
   ],
   full: [
-    { room: 24, tufts: 5000, blades: 16, tall: 0.34, wide: 0.0065, fade: 0, pieces: 2 },
-    { room: 110, tufts: 11000, blades: 14, tall: 0.36, wide: 0.02, fade: 8, pieces: 1 },
+    { room: 24, tufts: 4200, blades: 14, tall: 0.34, wide: 0.0065, fade: 0, pieces: 2 },
+    { room: 110, tufts: 8600, blades: 12, tall: 0.36, wide: 0.02, fade: 8, pieces: 1 },
   ],
 };
 const SHARPNESS = 8;

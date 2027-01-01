@@ -176,9 +176,10 @@ vec2 skinned(vec3 p, vec2 off, float r, float radius, float grain) {
     vec3 at = vec3(q.x, (p.y - age * uWhirl.z * .35) * .24, q.y);
     vec4 big = noiseAt(at / size + seed, grain / size);
     vec4 small = noiseAt(at.zxy * 3.75 / size + big.gar * .3 + seed, grain * 3.75 / size);
-    float least = grain < 9. ? noiseAt(at.yzx * 14. / size + small.gar * .35 + seed, grain * 14. / size).g - .5 : 0.;
-    sum += share * ((big.g - .5) * 1.15 + (small.g - .5) * .5 + least * .3);
-    crease += share * (small.g * .34 + big.g * .36 + .15 + least * .24);
+    float lead = smoothstep(.35, .65, share);
+    float least = grain < 9. && lead > 0. ? noiseAt(at.yzx * 14. / size + small.gar * .35 + seed, grain * 14. / size).g - .5 : 0.;
+    sum += share * ((big.g - .5) * 1.15 + (small.g - .5) * .5) + lead * least * .3;
+    crease += share * (small.g * .34 + big.g * .36 + .15) + lead * least * .24;
     whole += share * share;
   }
   float even = 1. / sqrt(whole);
@@ -197,7 +198,6 @@ float ringed(vec2 off, float y, float radius) {
 const float SWEEP = 3.4;
 float dustRim(float h) { return uDust.y * (.5 + .55 * exp(-h * 3.2) + .22 * h); }
 float dustShell(vec3 p) {
-  p.y -= landNear(p.xz);
   float r = length(p.xz - axisAt(max(p.y, 0.)));
   float h = clamp(p.y / uDust.z, 0., 2.);
   float body = max(r - dustRim(h) * 1.3, p.y - uDust.z * 1.95);
@@ -205,7 +205,6 @@ float dustShell(vec3 p) {
 }
 float puff(vec4 n) { return n.r * (1.6 - .6 * n.r) - .55; }
 float dustAt(vec3 p, float grain, bool fine) {
-  p.y -= landNear(p.xz);
   if (uDust.x <= 0. || p.y > uDust.z * 2.4 || p.y < -4.) return 0.;
   vec2 off = p.xz - axisAt(max(p.y, 0.));
   float r = length(off);
@@ -214,6 +213,7 @@ float dustAt(vec3 p, float grain, bool fine) {
   float omega = uWhirl.z * 1.4 * uWhirl.y / (uWhirl.y * uWhirl.y + r * r);
   float h = max(p.y, 0.) / uDust.z;
   bool thickens = r < dustRim(h) * 2.15 && h < 1.9;
+  if (!thickens && h > .7) return 0.;
   float lumps = 0.;
   float sway = 0.;
   float drawn = 0.;
@@ -235,16 +235,17 @@ float dustAt(vec3 p, float grain, bool fine) {
     if (!thickens) continue;
     vec3 at = vec3(q.x, (p.y - age * 22.) * .55, q.y) / size;
     vec4 big = noiseAt(at + seed, grain / size);
-    float here = puff(big) * .8 + (big.g - .5) * 1.5;
-    if (fine) {
+    lumps += (puff(big) * .8 + (big.g - .5) * 1.5) * share;
+    float lead = smoothstep(.35, .65, share);
+    if (fine && lead > 0.) {
       vec4 small = noiseAt(at.zxy * 3.7 + big.gar * .3 + seed, grain * 3.7 / size);
-      here += puff(small) * .55 + (small.g - .5) * .8;
+      float here = puff(small) * .55 + (small.g - .5) * .8;
       if (grain < 5.) {
         vec4 least = noiseAt(at.yzx * 13. + small.gar * .3 + seed, grain * 13. / size);
         here += (least.g - .5) * .55 + puff(least) * .2;
       }
+      lumps += here * lead;
     }
-    lumps += here * share;
     sway += (big.g - .5) * share;
   }
   lumps /= sqrt(whole);

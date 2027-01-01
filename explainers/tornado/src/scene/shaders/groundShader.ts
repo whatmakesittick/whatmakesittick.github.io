@@ -195,7 +195,7 @@ void main() {
   tone = mix(tone, vec3(.3, .25, .13), seedy * .6);
   vec3 d = normalize(p - cameraPosition);
   tone *= mix(.66, 1.42, up) * (1. + .9 * pow(max(dot(d, TO_SUN), 0.), 2.) + .7 * (gust - .5));
-  vTone = throughAir(tone * light, cameraPosition, d, away);
+  vTone = tone * light;
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
 }
 `;

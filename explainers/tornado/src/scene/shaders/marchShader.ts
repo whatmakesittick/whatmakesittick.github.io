@@ -36,6 +36,7 @@ const float RAIN_STRIDE = 1500.;
 const float SOFT_SKIN = .032;
 const float RIM = 110.;
 const float LUMPY = 900.;
+const vec2 DUST_STRIDE = vec2(.16, .36);
 const int GROUND_TRIES = 16;
 const float FAR_GROUND = 30000.;
 float groundAhead(vec3 d) {
@@ -44,6 +45,7 @@ float groundAhead(vec3 d) {
   for (int i = 0; i < GROUND_TRIES; i++) {
     vec3 p = uEye + d * t;
     gap = p.y - landAt(p.xz);
+    if (gap < .05 + t * .0004) return t;
     t += max(gap / max(-d.y + .04, .02), 0.);
   }
   return gap > .1 + t * .0005 ? 1e6 : t;
@@ -85,7 +87,7 @@ void main() {
   bool low = d.y < .012 && uEye.y < 3000.;
   if (low) {
     float hit = groundAhead(d);
-    last = min(last, hit + 6.);
+    last = min(last, hit + 6. + (.05 + hit * .0004) / max(-d.y, .003));
     low = hit < FAR_GROUND;
   }
   float veil = uDamp.x > 0. ? 1. - clearAir(1e6) : 0.;
@@ -106,6 +108,8 @@ void main() {
   float wetFrom = t;
   float wetThere = 0.;
   bool within = false;
+  Field field = Field(1e4, 70., .5, 0., 0., 0., 0., 1e4, 1.);
+  float freeTo = -1.;
   for (int i = 0; i < uSteps; i++) {
     if (t >= last) break;
     used += 1.;
@@ -118,9 +122,11 @@ void main() {
       break;
     }
     float grain = t * uSpread;
-    Field field;
-    if (uInside > 0.) field = tubeAt(p, d, grain * .7);
-    else field = fieldAt(p, grain * .7, d.y);
+    if (t >= freeTo || search > 0 || uGlass > 0.) {
+      if (uInside > 0.) field = tubeAt(p, d, grain * .7);
+      else field = fieldAt(p, grain * .7, d.y);
+      freeTo = field.gap > 0. ? t + field.stride : t;
+    }
     float edge = max(field.edge, grain * 1.6);
     bool solid = field.gap <= 0.;
     if (search > 0) {
@@ -139,14 +145,18 @@ void main() {
     }
     within = solid;
     outer = t;
-    float dust = dustAt(p, grain * .7, true);
+    bool dusty = uDust.x > 0. && uInside < .5 && length(p.xz - uAxis.xy) < uDust.y * 8. + 1000.;
+    vec3 above = p;
+    if (dusty) above.y -= landNear(p.xz);
+    float dust = dusty ? dustAt(above, grain * .7, true) : 0.;
     float rain = field.rain > .004 ? rainAt(p, field.rain, max(grain, pace * .4)) : 0.;
     float deep = -field.gap / edge;
-    float stride = solid && uGlass < .5 ? max(edge * .28, grain * .8) * (1. + 1.5 * clamp(deep - 1., 0., 3.)) : field.stride + grain * .6 + max(edge * .25, min(t * .009, 80.));
-    if (uDust.x > 0.) {
-      float shell = dustShell(p);
-      float wider = smoothstep(uDust.y * 1.2, uDust.y * 2., length(p.xz - uAxis.xy));
-      stride = min(stride, shell > 0. ? shell * .9 + 3. + grain : uDust.z * mix(dust > .0006 ? mix(.17, .34, wider) : .5, dust > .0006 ? .07 : .1, min(abs(d.y) * 4., 1.)) + grain * .6);
+    float stride = solid && uGlass < .5 ? max(edge * .28, grain * .8) * (1. + 1.5 * clamp(deep - 1., 0., 3.)) * (1. + 1.4 * (1. - clear)) : freeTo - t + grain * .6 + max(edge * .25, min(t * .016, 140.));
+    if (dusty) {
+      float shell = dustShell(above);
+      float through = uDust.z * (dust > .0006 ? DUST_STRIDE.x : DUST_STRIDE.y);
+      if (above.y < uDust.z * .34) through = min(through, uDust.z * .1 / max(abs(d.y), .22));
+      stride = min(stride, shell > 0. ? shell * .9 + 3. + grain : through + grain * .6);
     }
     if (uGlass > 0.) {
       field.rim -= (noiseAt(ASKEW * p / 5200., .01).r - .46) * LUMPY * (1. - field.skin) * (1. - field.ice);
@@ -181,7 +191,7 @@ void main() {
         float dim = smoothstep(.8, 3., depth) * (1. - field.skin);
         vec3 way = normalize(mix(TO_SUN, LOW_LIGHT, dim));
         float reach = max(mix(edge * 1.6, 24., field.skin), grain * 2.);
-        int taps = clear < .15 || uInside > 0. ? 0 : 2;
+        int taps = clear < .2 || uInside > 0. ? 0 : clear < .6 ? 1 : 2;
         for (int tap = 0; tap < taps; tap++) {
           float far = tap == 0 ? reach : reach * 3.6;
           float gap = fieldAt(p + way * far, tap == 0 ? grain * 1.6 : grain * 3., 0.).gap;
@@ -191,8 +201,7 @@ void main() {
         depth *= mix(1., .35, field.skin);
         lit.b *= mix(1., mix(1.3, .5, clamp(shade * .5, 0., 1.)), dim);
       } else if (dust > rain) {
-        float reach = uDust.z * .16;
-        shade = (dustAt(p + TO_SUN * reach, grain * 2., false) + dustAt(p + TO_SUN * reach * 2.6, grain * 3., false) * 1.5) * 85.;
+        shade = length(p.xz - uAxis.xy) < uDust.y * 1.3 ? dustAt(above + TO_SUN * uDust.z * .28, grain * 3., false) * 200. : .3;
         depth *= .3;
       }
       float sun = pathLight(depth + shade) * mix(1., .78, (1. - field.skin) * smoothstep(900., 200., p.y - uUp.x));
