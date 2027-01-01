@@ -1,6 +1,7 @@
 import base64
 import subprocess
 import sys
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -180,6 +181,13 @@ def ground_colours():
     return np.clip(colours * lift, 0, 235).astype('uint8')
 
 
+def packed_steps(steps):
+    surprises = np.diff(np.diff(steps, axis=0, prepend=0), axis=1, prepend=0)
+    folded = np.where(surprises < 0, -2 * surprises - 1, 2 * surprises)
+    halves = np.stack([folded & 255, folded >> 8]).astype('uint8')
+    return base64.b64encode(zlib.compress(halves.tobytes(), 9)).decode()
+
+
 def write(name, text):
     (GEOMETRY / name).write_text(text)
 
@@ -192,9 +200,7 @@ def write_fine(ground, colours):
     heights = shrink(ground, FINE_SIDE)
     lowest, highest = np.floor(heights.min()), np.ceil(heights.max())
     steps = np.round((heights - lowest) / (highest - lowest) * (FINE_LEVELS - 1)).astype(int)
-    pixels = np.zeros((FINE_SIDE, FINE_SIDE, 3), 'uint8')
-    pixels[..., 0], pixels[..., 1] = steps >> 8, steps & 255
-    packed = webp('heights', pixels, '-lossless', '-z', '9', '-exact')
+    packed = packed_steps(steps)
     picture = webp('colours', colours, '-q', str(PICTURE_QUALITY), '-m', '6')
     write(
         'summit.data.ts',

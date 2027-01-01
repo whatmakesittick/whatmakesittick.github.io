@@ -18,6 +18,8 @@ What is changed: the lava floor is raised to 990 m, its level of February 2026 w
 Geological Survey. The lava apron, the cone and the vents are shaped by hand from its figures and photos. The gas over the
 ground is taken out of the picture with the two other dates.
 
+The heights are numbers packed with deflate, not a picture: some browsers change the pixels that a page reads back.
+
 ```sh
 pip install -r scripts/volcano-data/requirements.txt
 python3 scripts/volcano-data/build.py <kil_2019dem.tif> <summit.tif> <work folder>
