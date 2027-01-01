@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Pace } from './pace';
+import { Pace, inSteps } from './pace';
 import type { Dial } from './pace';
 
 const SLOW = 0.06;
@@ -85,5 +85,22 @@ describe('pace', () => {
     const picture = new Picture(1);
     watch(picture, 60, [SLOW]);
     expect(picture.seen).toEqual([0]);
+  });
+});
+
+describe('steps', () => {
+  it('simplifies one thing after the other and takes the last step back first', () => {
+    const [film, cloud] = [new Picture(3), new Picture(2)];
+    const steps = inSteps([film, cloud, cloud, film]);
+    const levels = () => [film.level, cloud.level];
+    expect([steps.simplify(), steps.simplify()]).toEqual([true, true]);
+    expect(levels()).toEqual([1, 1]);
+    expect(steps.simplify()).toBe(true);
+    expect(levels()).toEqual([2, 1]);
+    expect(steps.simplify()).toBe(false);
+    expect(steps.enrich()).toBe(true);
+    expect(levels()).toEqual([1, 1]);
+    expect([steps.enrich(), steps.enrich(), steps.enrich()]).toEqual([true, true, false]);
+    expect(levels()).toEqual([0, 0]);
   });
 });

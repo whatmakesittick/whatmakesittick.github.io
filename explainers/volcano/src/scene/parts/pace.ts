@@ -5,6 +5,34 @@ export interface Dial {
   enrich(): boolean;
 }
 
+interface Done {
+  readonly step: Dial;
+  readonly index: number;
+}
+
+export function inSteps(steps: readonly Dial[]): Dial {
+  const done: Done[] = [];
+  let next = 0;
+  return {
+    simplify() {
+      while (next < steps.length) {
+        const index = next;
+        next += 1;
+        if (!steps[index].simplify()) continue;
+        done.push({ step: steps[index], index });
+        return true;
+      }
+      return false;
+    },
+    enrich() {
+      const last = done.pop();
+      if (!last) return false;
+      next = last.index;
+      return last.step.enrich();
+    },
+  };
+}
+
 interface Trial {
   readonly before: number;
   frames: number;
