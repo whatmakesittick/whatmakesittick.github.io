@@ -1,0 +1,358 @@
+{
+  "meta": {
+    "title": "Como se forma um tornado",
+    "eyebrow": "Condado de Goshen, Wyoming, junho de 2009",
+    "tagline": "Em junho de 2009, pesquisadores cercaram uma tempestade no Wyoming e mediram um tornado do começo ao fim. Veja-o por fora e por dentro e descubra de onde vem o vento dele.",
+    "description": "Dê a volta em um tornado de verdade em 3D, olhe lá dentro e descubra por que o vento chegou ao chão 14 minutos antes do funil.",
+    "summary": "O vento deste tornado chegou ao chão 14 minutos antes do funil. Veja-o por fora e por dentro e descubra o que faz um tornado girar tão rápido.",
+    "socialAlt": "Um tornado branco sob uma nuvem escura de tempestade, no fim de uma rodovia que corta a pradaria verde, ao lado do título “Como se forma um tornado”"
+  },
+  "stage": {
+    "label": "Modelo interativo da tempestade e do tornado de 5 de junho de 2009 sobre a pradaria do Wyoming",
+    "gauge": "Leituras do modelo"
+  },
+  "gauge": {
+    "wind": "Vento",
+    "width": "Funil",
+    "chart": "Duas curvas, das 15:30 às 16:36. O vento perto do chão aumenta a partir das 15:52. O funil só fica no chão a partir das 16:06. Às 16:30, os dois já acabaram. Os pontos marcam o momento mostrado."
+  },
+  "timeline": {
+    "label": "Linha do tempo do tornado",
+    "phases": "Ir para uma parte da tarde",
+    "speed": "Velocidade de reprodução",
+    "describe": "{{time}}: {{detail}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}} vezes a velocidade normal",
+    "phase": {
+      "storm": "Tempestade",
+      "wind": "Só vento",
+      "funnel": "Funil",
+      "rope": "Corda",
+      "after": "O fim"
+    },
+    "jump": {
+      "storm": "Ir para a tempestade antes do tornado",
+      "wind": "Ir para o primeiro minuto do tornado, quando ele é só vento",
+      "funnel": "Ir para o momento em que o funil chega ao chão",
+      "rope": "Ir para os últimos dez minutos",
+      "after": "Ir para os minutos depois do tornado"
+    },
+    "detail": {
+      "storm": "a tempestade gira, mas ainda não há tornado",
+      "wind": "o tornado começou, mas quase não dá para ver, porque ele é só vento",
+      "funnel": "o funil está no chão",
+      "rope": "o tornado afina e se curva",
+      "after": "o tornado sumiu, e a tempestade segue em frente"
+    }
+  },
+  "shown": {
+    "otherStorm": "outra tempestade",
+    "ring": "um anel de ar",
+    "drierAir": "o mesmo vento em ar mais seco",
+    "damperAir": "o mesmo vento em ar mais úmido",
+    "ownVortex": "o seu próprio vórtice",
+    "elReno": "El Reno, 31 de maio de 2013",
+    "house": "uma casa no vento"
+  },
+  "controls": {
+    "label": "Controles do modelo",
+    "watchOptions": {
+      "ride": "Voar para dentro do tornado",
+      "end": "Ver os últimos dez minutos"
+    },
+    "momentOptions": {
+      "windOnly": "15:53, só vento",
+      "thinFunnel": "16:02, um funil fino",
+      "cone": "16:11, o funil completo"
+    },
+    "standOptions": {
+      "inside": "Vista de dentro",
+      "outside": "Vista da rodovia"
+    },
+    "recordOptions": {
+      "goshen": "Condado de Goshen, 2009",
+      "elReno": "El Reno, 2013"
+    },
+    "signalOptions": {
+      "rain": "Chuva",
+      "wind": "Vento"
+    },
+    "groups": {
+      "ride": "Ver de novo o voo do começo",
+      "moment": "Escolha um momento daquela tarde",
+      "stand": "Escolha de onde olhar",
+      "record": "Escolha um tornado",
+      "end": "Ver o fim do tornado",
+      "signal": "Escolha o que o radar mostra"
+    },
+    "views": {
+      "clouds": {
+        "name": "Nuvens",
+        "short": "Nuvens",
+        "hint": "Mostrar as nuvens ou só o contorno delas"
+      },
+      "air": {
+        "name": "Movimento do ar",
+        "short": "Ar",
+        "hint": "Mostrar o ar quente, o ar frio e o anel de vento mais forte"
+      },
+      "radar": {
+        "name": "Imagem de radar",
+        "short": "Radar",
+        "hint": "Mostrar no chão a imagem de radar deste minuto"
+      },
+      "labels": {
+        "name": "Rótulos",
+        "short": "Rótulos",
+        "hint": "Mostrar os nomes das partes (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Hora local",
+    "shown": "Na imagem",
+    "wind": "Vento mais forte perto do chão",
+    "width": "Largura do funil no chão"
+  },
+  "ride": {
+    "height": "{{value}} acima do chão",
+    "wind": "Vento: {{value}}"
+  },
+  "units": {
+    "aboutMetres": "cerca de {{value}} m",
+    "kilometres": "{{value}} km",
+    "aboutKilometres": "cerca de {{value}} km",
+    "kmh": "{{value}} km/h",
+    "aboutKmh": "cerca de {{value}} km/h",
+    "none": "nenhuma",
+    "unknown": "não calculado",
+    "shear": "{{speed}} m/s, {{kmh}} km/h",
+    "fromCentre": "a {{value}} m do centro",
+    "aboutSeconds": "cerca de {{value}} s",
+    "aboutMinutes": "cerca de {{value}} min",
+    "degrees": "{{value}} °C",
+    "sameWind": "cerca de {{value}} km/h, sem mudança",
+    "push": "cerca de {{value}} kg",
+    "storm": {
+      "ordinary": {
+        "name": "tempestade comum",
+        "rain": "de volta na corrente ascendente",
+        "life": "no máximo uma hora"
+      },
+      "between": {
+        "name": "pode ser uma ou outra",
+        "rain": "em parte na corrente ascendente",
+        "life": "difícil dizer"
+      },
+      "supercell": {
+        "name": "supercélula, que gira",
+        "rain": "ao lado da corrente ascendente",
+        "life": "mais de uma hora"
+      }
+    },
+    "funnel": {
+      "ground": "chega ao chão",
+      "hangs": "termina a {{value}} m do chão"
+    },
+    "swirl": {
+      "thin": {
+        "name": "um vórtice fino",
+        "middle": "sobe",
+        "width": "menor que naquele dia"
+      },
+      "hollow": {
+        "name": "um vórtice largo",
+        "middle": "desce",
+        "width": "mais ou menos como naquele dia"
+      },
+      "several": {
+        "name": "vários vórtices",
+        "middle": "desce até o chão",
+        "width": "maior que naquele dia"
+      }
+    },
+    "step": {
+      "none": "abaixo da escala",
+      "ef": "EF{{step}}"
+    },
+    "damage": {
+      "d0": "nada quebrado",
+      "d1": "os primeiros danos pequenos",
+      "d2": "calhas e algumas telhas arrancadas",
+      "d3": "janelas e portas de vidro quebradas",
+      "d4": "a chaminé cai, partes do telhado se soltam",
+      "d5": "a casa se desloca sobre a fundação",
+      "d6": "a maior parte do telhado se foi",
+      "d7": "as paredes externas caem",
+      "d8": "só os cômodos pequenos do meio estão de pé",
+      "d9": "todas as paredes caíram",
+      "d10": "só resta a laje do piso, varrida pelo vento"
+    },
+    "sight": {
+      "low": "o gancho e as duas cores do vento",
+      "middle": "a tempestade girando, borrada",
+      "high": "só a parte de cima da tempestade"
+    },
+    "record": {
+      "goshen": {
+        "width": "de 400 a 600 m",
+        "wind": "223 km/h",
+        "rating": "EF2"
+      },
+      "elReno": {
+        "width": "4,2 km",
+        "wind": "mais de 460 km/h",
+        "rating": "EF3"
+      }
+    }
+  },
+  "chapters": {
+    "storm": {
+      "shear": "Quanto o vento é mais rápido a 6 km de altura",
+      "weak": "Quase nada",
+      "strong": "Muito",
+      "kind": "O que se forma",
+      "rain": "A chuva cai",
+      "life": "Quanto dura",
+      "scale": "A tempestade, o terreno e o tornado estão na mesma escala. A tempestade de verdade avançava a cerca de 35 km/h para leste-sudeste, e a nossa imagem viaja junto com ela. Ela leva de 10 a 20 minutos para dar uma volta, por isso aqui gira 30 vezes mais rápido. A forma exata das nuvens foi desenhada por nós."
+    },
+    "spin": {
+      "ring": "Distância do anel de ar até o centro",
+      "far": "Longe",
+      "near": "Perto",
+      "speed": "Velocidade do anel",
+      "turn": "Tempo de uma volta",
+      "scale": "O anel segue uma regra simples: a distância vezes a velocidade dá sempre o mesmo valor. No ar de verdade, o atrito com o chão tira um pouco da velocidade. Das nuvens, deixamos só o contorno, para você conseguir ver o ar, que aqui se move 10 vezes mais rápido do que na tempestade real. As correntes coloridas foram desenhadas por nós."
+    },
+    "funnel": {
+      "spread": "Diferença entre a temperatura e o ponto de orvalho",
+      "damp": "Ar úmido",
+      "dry": "Ar seco",
+      "base": "Altura da base da nuvem",
+      "funnel": "O funil",
+      "wind": "Vento perto do chão",
+      "scale": "O funil deste controle vem de um modelo simples, feito por nós e ajustado para dar, com 8 °C, o funil que foi medido às 16:11. As larguras nos três momentos foram medidas ou lidas em fotos. O que acontece entre os minutos medidos foi desenhado por nós."
+    },
+    "inside": {
+      "swirl": "Com que força o ar gira",
+      "weak": "Pouca",
+      "strong": "Muita",
+      "middle": "No meio, o ar",
+      "width": "Largura",
+      "recordWidth": "Largura do vento forte",
+      "recordWind": "Vento mais forte medido",
+      "recordRating": "Classificação",
+      "scale": "Nenhuma câmera conseguiu ainda uma imagem nítida de dentro de um tornado. O que você vê se baseia no relato de Will Keller e nas medições de radar, e o resto foi desenhado por nós. O controle não tem números porque cada laboratório faz essa conta de um jeito. O tornado de El Reno aparece aqui sob a tempestade do condado de Goshen. Os 4,2 km são reais, mas o tamanho do funil foi escolha nossa."
+    },
+    "house": {
+      "gust": "Velocidade do vento",
+      "low": "Vendaval forte",
+      "high": "Tornados mais fortes",
+      "step": "Classificação dos danos",
+      "seen": "O que se vê",
+      "push": "Força em um metro quadrado de parede",
+      "scale": "Esta casa nunca esteve aqui. É a casa de madeira típica da tabela oficial de danos dos Estados Unidos, e em 5 de junho de 2009 nenhuma casa foi destruída. Uma casa mal construída quebra antes, e uma casa resistente, depois. Que parte sai voando primeiro e até onde ela vai foi decisão nossa."
+    },
+    "end": {
+      "width": "Largura do funil no chão",
+      "wind": "Vento mais forte perto do chão",
+      "scale": "Aqui o relógio anda mais rápido: dez minutos passam em menos de meio minuto. Já o tornado gira na velocidade real. O que você vê às 16:21 e às 16:29 foi medido, e o jeito como a corda se curva entre esses horários foi desenhado por nós."
+    },
+    "radar": {
+      "distance": "Distância do radar",
+      "close": "Perto",
+      "away": "Longe",
+      "height": "Altura do feixe",
+      "width": "Largura do feixe",
+      "sight": "O que ele vê",
+      "legend": {
+        "light": "chuva fraca",
+        "heavy": "chuva forte",
+        "hail": "granizo",
+        "towards": "na direção do radar",
+        "away": "para longe do radar"
+      },
+      "scale": "Nós mesmos desenhamos esta imagem de radar, com base na imagem real daquela tarde. A altura e a largura foram calculadas para o feixe mais baixo de um radar meteorológico dos Estados Unidos. A tempestade gira aqui 30 vezes mais rápido do que na realidade."
+    }
+  },
+  "parts": {
+    "updraft": "corrente ascendente",
+    "anvil": "bigorna",
+    "flankingLine": "linha de flanco",
+    "rain": "chuva e granizo",
+    "windLadder": "vento em cada altura",
+    "tornado": "tornado",
+    "inflow": "ar quente",
+    "coolAir": "ar resfriado pela chuva",
+    "airRing": "anel de ar",
+    "windRing": "vento mais forte",
+    "wallCloud": "nuvem-parede",
+    "cloudBase": "base da nuvem",
+    "funnel": "funil",
+    "rope": "corda",
+    "radarTruck": "caminhão com radar",
+    "highway": "rodovia US 85",
+    "sinkingCore": "ar que desce",
+    "subvortex": "vórtice menor",
+    "dust": "poeira",
+    "elReno": "El Reno, 2013: 4,2 km",
+    "goshen": "condado de Goshen, 2009",
+    "roof": "telhado",
+    "innerRoom": "cômodo pequeno no meio",
+    "beam": "feixe do radar",
+    "hook": "eco em gancho",
+    "couplet": "dois ventos opostos"
+  },
+  "sections": {
+    "storm": {
+      "title": "Primeiro gira a tempestade inteira",
+      "p1": "São 16:11 do dia 5 de junho de 2009, na pradaria do condado de Goshen, no Wyoming, oeste dos Estados Unidos. Na sua frente está uma tempestade inteira, com cerca de 13 km de altura. O fio fino que sai da base escura é o tornado. Daqui ele parece minúsculo, mas perto do chão o vento dele passa de 200 km/h. Naquele dia, ninguém se feriu. Pesquisadores tinham cercado a tempestade com caminhões com radar, carros com instrumentos e balões meteorológicos, e é por isso que hoje podemos acompanhar este tornado quase minuto a minuto.",
+      "p2": "Um tornado assim não começa com um funil. Ele começa com uma tempestade que gira inteira, e o motivo é o vento. Naquele dia, ele era fraco perto do chão, mas a 6 km de altura soprava cerca de 30 metros por segundo mais rápido, ou seja, uns 110 km/h a mais. Quando o ar anda mais rápido em cima do que embaixo, ele começa a rolar, como um tronco deitado. Dentro da tempestade, o ar quente sobe num fluxo forte, a <strong>corrente ascendente</strong>, que levanta esse ar que rola e o põe de pé. A partir daí, quem gira é a própria corrente ascendente, com 5 a 10 km de largura e uma volta a cada 10 a 20 minutos. As setas ao lado da tempestade mostram o vento em cada altura. Arraste o controle para mudar quanto o vento é mais rápido lá em cima.",
+      "p3": "Com uma diferença pequena, a tempestade fica reta. A chuva cai de volta na corrente ascendente e a sufoca, por isso uma tempestade assim costuma acabar em menos de uma hora. A partir de uns 15 a 20 metros por segundo, o vento forte lá do alto inclina a tempestade. Aí a chuva cai ao lado da corrente ascendente e não atrapalha mais, então ela consegue durar mais de uma hora, e ainda gira. Uma tempestade assim se chama <strong>supercélula</strong>.",
+      "p4": "Ou seja, esta tempestade já girava muito antes de existir um tornado. Só que girava devagar e a quilômetros de altura, enquanto um tornado gira rápido e rente ao chão. Como se passa de uma coisa à outra? Antes de continuar, você pode apertar “Voar para dentro do tornado” para rever o voo do começo."
+    },
+    "spin": {
+      "title": "Como o giro chega até o chão",
+      "p1": "Agora são 15:50, dois minutos antes do tornado. Das nuvens, deixamos só um contorno fino, para você ver como o ar se move embaixo delas. Seria de esperar que o giro da tempestade fosse simplesmente descendo até encostar no chão. Mas o ar da corrente ascendente só começou a girar quando já estava subindo, então não tinha como levar giro nenhum até o chão. O giro lá de baixo precisa vir de outro lugar.",
+      "p2": "Ele vem principalmente do lado frio da tempestade. A chuva e o granizo esfriam o ar por onde passam e, como o ar frio é mais pesado, ele desce e se espalha pelo chão. Onde esse ar encosta no ar quente, o ar começa a rolar mais uma vez, e o ar que desce carrega esse giro até lá embaixo. Então a corrente ascendente puxa tudo para o centro e para cima, e é isso que deixa o giro rápido. Você já viu isso na patinação artística: quem encolhe os braços gira mais depressa. Arraste o controle para puxar um anel de ar para o centro.",
+      "p3": "A mil metros do centro, o anel anda a cerca de 50 km/h, como um carro na cidade, e leva uns 7 minutos para dar uma volta. A 230 metros, mais ou menos onde soprava o vento mais forte deste tornado, ele vai a cerca de 220 km/h e completa a volta em uns 23 segundos. Ninguém deu um empurrão a mais. Ele só está mais rápido porque chegou mais perto do centro.",
+      "p4": "Na maioria das vezes, porém, isso não dá em nada. Se o ar embaixo da chuva esfria demais, fica tão pesado que a corrente ascendente não consegue levantá-lo. Nesta tempestade, o ar perto do centro estava no máximo 3 °C mais frio que o ar quente, e isso não atrapalhou. Mesmo assim, a maioria das supercélulas, talvez 80% ou mais, nunca forma um tornado, e ninguém sabe ao certo por que uma tempestade forma um e a vizinha não. Esta formou. Por volta das 15:52, o vento perto do chão já era forte o bastante para ser considerado um tornado, mas quem procurasse um funil não encontraria nenhum. Por quê?"
+    },
+    "funnel": {
+      "title": "O funil é só uma nuvem",
+      "p1": "São 16:11, e agora o tornado tem a cara que você esperava: um funil escuro que vai da nuvem até o chão. Ele está escuro porque você olha na direção do sol e, por isso, vê o lado que está na sombra. Mas o que é, exatamente, que você está vendo? O vento não pode ser, porque o ar é invisível, por mais rápido que passe. O funil é uma nuvem e, como qualquer nuvem, é feito de gotinhas de água.",
+      "p2": "Ele se forma porque, no meio de um tornado, a pressão do ar é mais baixa do que em volta. O ar que entra ali se expande e, ao se expandir, esfria. Aí o vapor de água vira gotinhas, do mesmo jeito que acontece mais acima, na base da nuvem. Então o <strong>funil de condensação</strong>, como ele é chamado, é na verdade a base da nuvem esticada para baixo. Até onde ele desce depende da umidade do ar. Quem mostra isso é o <strong>ponto de orvalho</strong>, a temperatura até a qual o ar precisa esfriar para formar gotinhas. Quanto mais o ponto de orvalho fica abaixo da temperatura, mais seco está o ar. Arraste o controle para deixar o ar mais seco.",
+      "p3": "A cada grau de diferença, a base da nuvem sobe cerca de 125 m, e o funil sobe junto, até não alcançar mais o chão. Mas repare no vento perto do chão: ele não muda nada. Por isso pode haver um tornado no chão mesmo que o funil termine bem lá no alto, ou mesmo sem funil nenhum. Às vezes, só a poeira rodopiando o denuncia. Este tornado também começou sem funil. Aperte os três horários, um depois do outro, para ver o que aconteceu depois.",
+      "p4": "Às 15:53, o tornado é só vento. Às 16:02, desce um funil fino, mas ele não chega ao chão e logo some. Só por volta das 16:06, 14 minutos depois do vento, o funil se firma no chão, e às 16:11 ele tem ali cerca de 155 m de largura. Mesmo assim, ele mostra só uma parte do tornado, porque o vento mais forte sopra num anel com uns 400 m de diâmetro, bem para fora do funil. Então quem está ao lado do funil ainda não está fora do tornado. E o que você veria se estivesse bem no meio?"
+    },
+    "inside": {
+      "title": "Como é um tornado por dentro",
+      "p1": "Você está no meio do tornado, olhando direto para cima. Pouquíssimas pessoas contaram ter visto isso. Uma delas foi Will Keller, um fazendeiro do Kansas. Em 22 de junho de 1928, da porta do porão, ele olhou para o alto quando um tornado passava bem em cima dele. Segundo ele, havia uma abertura redonda, de 15 a 30 m de largura, que subia por pelo menos 800 m. As paredes eram de nuvem girando, relâmpagos as iluminavam, e na borda se formavam pequenos redemoinhos. É a lembrança de um homem assustado, e não uma medição, por isso aqui nós a combinamos com o que os caminhões com radar mediram.",
+      "p2": "Por que existe uma abertura? Perto do chão, o ar corre para o centro e depois sobe em espiral, mas só na forma de um anel. Mais acima, no meio desse anel, o ar desce, e por isso o centro fica aberto. O vento mais rápido não está lá no alto, junto à nuvem, e sim a apenas algumas dezenas de metros do chão, bem onde ficam as casas e as árvores. A aparência de um tornado também depende da força com que o ar gira em comparação com a velocidade com que ele entra. Aperte “Vista da rodovia” para ver o tornado por fora e depois arraste o controle.",
+      "p3": "Quando o ar gira com pouca força, existe um único vórtice, fino, e o ar sobe por toda parte, até no meio. Quando ele gira com mais força, o ar desce no meio, e o vórtice fica mais largo. Foi assim naquele dia. Quando o giro é mais forte ainda, o ar desce até o chão, e o vórtice se divide em vários menores, que giram uns em volta dos outros. Por onde passa um dos pequenos, o vento dele se soma ao do grande. É por isso que, depois de um tornado, uma casa pode ter sumido enquanto a do lado continua de pé.",
+      "p4": "O tornado do condado de Goshen foi um único vórtice o tempo todo. Quatro anos depois, em 31 de maio de 2013, caminhões com radar mediram perto de El Reno, em Oklahoma, um tornado que tinha vários. Ele também foi o tornado mais largo já medido, porque o vento forte cobria 4,2 km. Aperte “El Reno, 2013” para comparar os dois na mesma escala.",
+      "p5": "Em El Reno, o vento era mais ou menos duas vezes mais rápido do que aqui, e mesmo assim a classificação é só um degrau mais alta: EF3 em vez de EF2. Parece um erro, mas não é. A classificação não diz a velocidade do vento, e sim o que ele destruiu, e perto de El Reno havia poucas construções no caminho."
+    },
+    "house": {
+      "title": "O que o vento faz com uma casa",
+      "p1": "Esta casa nunca esteve aqui. Em 5 de junho de 2009, o tornado passou por campo aberto, partiu alguns postes de luz e quebrou janelas em fazendas, mas não destruiu nenhuma casa. Colocamos uma no caminho dele para mostrar como um tornado é classificado. É uma típica casa de família americana, com paredes de madeira, telhado de madeira e telhas asfálticas por cima.",
+      "p2": "Depois de um tornado, especialistas percorrem o rastro dele e olham o que quebrou. Para cada tipo de construção, eles têm uma tabela que diz que vento causa que dano, e também avaliam se ela foi bem construída. Com isso, calculam a força que o vento provavelmente teve. O resultado é um grau da <strong>escala Fujita melhorada</strong>, de EF0 a EF5. Boa parte da Europa e o Japão usam escalas próprias, parecidas com ela. Ou seja, a classificação é uma estimativa feita depois, e não uma medição. Arraste o controle para ver o que a tabela diz sobre uma casa como esta.",
+      "p3": "Primeiro voam as calhas e as telhas, depois as janelas quebram. Com uns 195 km/h, a maior parte do telhado vai embora, e logo em seguida caem as paredes externas. No fim, só resta a laje do piso. É tudo tão rápido porque um vento duas vezes mais rápido empurra com quatro vezes mais força. A 180 km/h, são cerca de 155 kg em cada metro quadrado de parede. O vento também puxa as paredes do lado oposto e levanta o telhado e, assim que uma janela ou o portão da garagem quebra, empurra o telhado também por dentro.",
+      "p4": "Talvez você já tenha ouvido que é bom abrir as janelas antes de um tornado, para igualar a pressão. Não faça isso. Não adianta, toma tempo e é perigoso, porque o que destrói as casas é o vento e tudo o que ele carrega. Felizmente, nos Estados Unidos, quase nove em cada dez tornados são classificados só como EF0 ou EF1. E você viu que parte da casa resistiu mais tempo? Foi o cômodo pequeno do meio. Guarde esse cômodo na memória, porque vamos voltar a ele. Mas antes: o que faz um tornado acabar?"
+    },
+    "end": {
+      "title": "Por que um tornado acaba",
+      "p1": "O relógio marca 16:20, e o funil escuro ficou branco. Ainda é a mesma nuvem, mas agora você está do outro lado, e o sol, atrás de você, bate nela. Um minuto depois começa o fim. O ar que entra no tornado fica mais frio e, como o ar frio é mais pesado, a tempestade já não consegue levantá-lo com tanta facilidade.",
+      "p2": "Ao mesmo tempo, o pé do tornado se desloca para o sudoeste e sai de baixo da corrente ascendente, que o puxava o tempo todo. Com isso, ele perde o que o alimentava por baixo e o que o puxava por cima. O funil vai ficando cada vez mais fino, se inclina, se curva e por fim se rompe. Nesta última fase, o tornado fica parecido com uma <strong>corda</strong>, e é assim que ela é chamada. Os pesquisadores ainda discutem os detalhes, mas este tornado foi medido até o fim. Aperte “Ver os últimos dez minutos” para assistir.",
+      "p3": "Um tornado fino continua sendo um tornado e ainda pode causar danos. Este acabou por volta das 16:30, depois de uns 38 minutos, o que é muito: metade dos tornados dos Estados Unidos dura 3 minutos ou menos. Sobra pouquíssimo tempo para reagir, e ainda assim as pessoas daqui tinham sido avisadas 25 minutos antes de este tornado começar. Como é possível avisar sobre um tornado que ainda nem existe?"
+    },
+    "radar": {
+      "title": "Como o radar vê um tornado chegando",
+      "p1": "Agora você está bem acima da tempestade, e o relógio voltou para 15:48, quatro minutos antes do tornado. A imagem colorida é o que um radar meteorológico enxerga. Ele emite ondas de rádio, e a chuva e o granizo devolvem uma pequena parte delas. O alerta já tinha saído às 15:27, embora ainda não houvesse tornado. Isso é possível porque o radar mostra quando uma tempestade está girando.",
+      "p2": "Se ele enxerga bem ou mal, depende da distância. O feixe segue quase reto, enquanto a Terra se curva embaixo dele, e por isso ele passa cada vez mais alto acima do chão. A 60 km, está a cerca de 735 m de altura, a 100 km, a cerca de 1,5 km, e a 200 km, a cerca de 4,1 km. Ele também se alarga, e a imagem perde detalhes. Arraste o controle para afastar o radar da tempestade.",
+      "p3": "De perto, a chuva forma um gancho na borda da tempestade. É o <strong>eco em gancho</strong>, e ele aparece porque o ar que gira enrola a chuva em volta de si. Agora aperte “Vento”. O verde quer dizer que as gotas se aproximam do radar, e o vermelho, que elas se afastam. Onde as duas cores ficam lado a lado, o ar está girando. De muito longe não dá para ver nenhuma das duas coisas, só uma mancha. O radar meteorológico de Cheyenne ficava a 65 km. O feixe dele passou pelo tornado mais ou menos na altura da base da nuvem, então ele viu a tempestade girando, mas não o tornado no chão. Foi por isso que os pesquisadores chegaram tão perto com seus caminhões.",
+      "p4": "Um alerta, portanto, quer dizer que o radar mostra sinais de um tornado ou que alguém viu um. Não quer dizer que ele vai com certeza chegar até você. Nos Estados Unidos, as pessoas costumam ter de 8 a 10 minutos, e em cerca de 7 de cada 10 alertas nenhum tornado aparece. Mesmo assim, leve o próximo a sério, porque ninguém sabe de antemão qual deles vai se confirmar. Em outros países, os alertas podem ser diferentes, então descubra desde já como o serviço meteorológico do seu país avisa a população.",
+      "p5": "Quando houver um alerta, ou se você vir um tornado, entre imediatamente em um prédio resistente. O melhor lugar é um porão. Se não houver, vá para o andar mais baixo, para um cômodo pequeno no meio, sem janelas. Foi esse que resistiu mais tempo na nossa casa. Fique longe das janelas, agache-se e proteja a cabeça. Casas móveis, galpões, barracas e carros não são seguros. Se estiver de carro, dirija até o prédio resistente mais próximo. Se não conseguir chegar, fique no carro, abaixe-se para não ficar na altura dos vidros e proteja a cabeça, ou saia e deite-se em uma vala ou em outro ponto baixo do terreno. Nunca se abrigue debaixo de uma ponte ou de um viaduto. E não espere até ver um funil. O tornado é o vento, e o vento pode chegar primeiro."
+    }
+  }
+}
