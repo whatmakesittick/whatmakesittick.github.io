@@ -1,5 +1,6 @@
 import { LAND_GLSL, PATCHES } from '../geometry/land';
 import { ROAD } from '../geometry/road';
+import { ASPHALT_GLSL } from '../things/asphalt';
 import { BOX_GLSL } from './bakeShader';
 import { AIR_GLSL, LIT_GLSL, SKY_GLSL } from './fieldShader';
 import { f } from './text';
@@ -19,7 +20,7 @@ uniform vec4 uFunnel;
 vec3 landLight(vec3 p, vec3 n, float through) {
   vec4 lit = airLitAt(vec3(p.x, max(p.y, 40.), p.z));
   float sun = .92 * exp(-lit.r * 1.2) + .03;
-  float facing = max(mix(dot(n, TO_SUN), .75, through), 0.);
+  float facing = max(mix(dot(n, uSun), .75, through), 0.);
   return SUN_TONE * 3.1 * sun * facing + vec3(.34, .5, .82) * lit.g * .8 * (.5 + .5 * n.y) + vec3(.74, .76, .72) * lit.b * .95;
 }
 vec2 inflow(vec2 p) {
@@ -49,6 +50,8 @@ const TONE_GLSL = /* glsl */ `
 uniform sampler2D uNearTone;
 uniform sampler2D uAroundTone;
 uniform sampler2D uOutsideTone;
+uniform float uPainted;
+const vec3 PLAIN = vec3(.135, .131, .065);
 vec4 wavy(vec2 at) { return texture(uNoise, vec3(at, .37)); }
 vec3 even(vec3 tone) { return pow(tone, vec3(2.2)); }
 vec3 landTone(vec2 p) {
@@ -56,7 +59,8 @@ vec3 landTone(vec2 p) {
   vec3 around = even(texture(uAroundTone, inPatch(AROUND_BOX, p)).rgb);
   float closer = patchShare(NEAR_BOX, p);
   vec3 tone = mix(outside, around, patchShare(AROUND_BOX, p));
-  return closer > 0. ? mix(tone, even(texture(uNearTone, inPatch(NEAR_BOX, p)).rgb), closer) : tone;
+  if (closer > 0.) tone = mix(tone, even(texture(uNearTone, inPatch(NEAR_BOX, p)).rgb), closer);
+  return mix(PLAIN, tone, uPainted);
 }
 const float PALEST = .098;
 vec3 grown(vec3 tone, float patch_, float clump, float fresh) {
@@ -85,28 +89,7 @@ uniform sampler2D uTurf;
 ${TONE_GLSL}
 varying vec3 vP;
 varying vec2 vRoad;
-float lineAt(float off, float half_, float soft) { return smoothstep(half_ + soft, half_ - soft, abs(off)) * min(1., half_ / soft); }
-vec3 asphalt(vec2 p, vec2 road, float far, float near) {
-  vec4 chips = texture(uNoise, vec3(p * 1.9, .61));
-  vec4 broad = wavy(p / 21.);
-  vec4 stones = wavy(p / 1.7 + .3);
-  float off = road.x;
-  float worn = exp(-pow((abs(abs(off) - 1.85) - .8) / .42, 2.));
-  vec3 tone = mix(vec3(.066, .056, .054), vec3(.1, .083, .079), broad.g) * (1. + near * ((chips.b - .45) * .9 + (stones.a - .5) * .9 + (stones.b - .45) * .5));
-  tone *= 1. - .16 * worn;
-  float soft = max(fwidth(off), .012);
-  float long_ = max(fwidth(road.y), .01);
-  float crack = smoothstep(.02 + long_, .0, abs(fract(road.y / 19. + (broad.r - .5) * .12) - .5) * 19.) * min(1., .03 / long_) * step(.35, broad.b);
-  tone *= 1. - .6 * crack;
-  float scuffed = .72 + .28 * smoothstep(.3, .6, chips.r);
-  tone = mix(tone, vec3(.72, .71, .68), lineAt(abs(off) - ${f(ROAD.edge)}, .075, soft) * scuffed);
-  float dash = smoothstep(.0, .02, .25 - abs(fract(road.y / 12.2) - .5));
-  tone = mix(tone, vec3(.78, .47, .07), lineAt(off, .07, soft) * dash * scuffed);
-  float shoulder = abs(off) - 4.45;
-  float ribs = smoothstep(.35, .15, abs(shoulder)) * (.5 + .5 * sin(road.y * 20.9)) * smoothstep(60., 15., far);
-  return tone * (1. - .45 * ribs);
-}
-void main() {
+${ASPHALT_GLSL}void main() {
   vec3 to = vP - cameraPosition;
   float far = length(to);
   vec3 d = to / far;
@@ -116,8 +99,8 @@ void main() {
   vec3 tone = landTone(p);
   vec3 turf = even(texture2D(uTurf, p / 6.1).rgb);
   vec3 wide = even(texture2D(uTurf, p.yx / 47. + .3).rgb);
-  float fine = dot(turf, vec3(.35, .5, .15)) / .115;
-  float rough = dot(wide, vec3(.35, .5, .15)) / .115;
+  float fine = mix(1., dot(turf, vec3(.35, .5, .15)) / .115, uPainted);
+  float rough = mix(1., dot(wide, vec3(.35, .5, .15)) / .115, uPainted);
   float patch_ = wavy(p / 540. + .4).g;
   float clump = wavy(p / 38. + .2).g;
   float tuft = wavy(p / 5.3 + .6).b;
@@ -146,7 +129,7 @@ void main() {
     n = normalize(mix(n, vec3(0., 1., 0.), paved));
   }
   vec3 light = landLight(vP, n, .4 * (1. - paved));
-  float backlit = pow(max(dot(d, TO_SUN), 0.), 3.);
+  float backlit = pow(max(dot(d, uSun), 0.), 3.);
   tone *= 1. + .55 * backlit * (1. - paved);
   gl_FragColor = vec4(throughAir(tone * light, cameraPosition, d, far), 1.);
 }
@@ -171,7 +154,7 @@ void main() {
   float off = abs(road.x);
   float keep = smoothstep(${f(ROAD.half + 0.7)}, ${f(ROAD.half + 2.6)}, off + (wild.g - .5) * 1.2);
   float lush = smoothstep(7., 14., off) * smoothstep(60., 24., off);
-  float size = uTall * (.5 + .7 * aPlace.z) * (.35 + .9 * clump) * (1. + .5 * lush) * keep;
+  float size = uTall * (.5 + .7 * aPlace.z) * (.35 + .9 * clump) * (1. + .5 * lush) * keep * uPainted;
   size *= smoothstep(uRoom * .5, uRoom * .36, away) * smoothstep(uFade, uFade * 1.6 + .1, away);
   float turn = aPlace.w * 6.283;
   vec3 v = position;
@@ -194,7 +177,7 @@ void main() {
   vec3 tone = grown(landTone(at), wavy(at / 540. + .4).g, wild.g, 1.) * mix(.85, 1.2, aPlace.w);
   tone = mix(tone, vec3(.3, .25, .13), seedy * .6);
   vec3 d = normalize(p - cameraPosition);
-  tone *= mix(.68, 1.28, up) * (1. + .9 * pow(max(dot(d, TO_SUN), 0.), 2.) + .7 * (gust - .5));
+  tone *= mix(.68, 1.28, up) * (1. + .9 * pow(max(dot(d, uSun), 0.), 2.) + .7 * (gust - .5));
   vTone = tone * light;
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
 }
@@ -312,16 +295,19 @@ void main() {
   float core = uFunnel.x;
   float r = core * (.7 + 3.2 * aFlight.x * aFlight.x);
   float omega = uWhirl.z * 1.6 * uWhirl.y / (uWhirl.y * uWhirl.y + r * r);
-  float turn = aFlight.y * 6.2832 - omega * uTime;
-  float bob = .5 + .5 * sin(uTime * (.25 + .3 * aFlight.w) + aFlight.w * 40.);
-  float high = uDust.z * 1.5 * aFlight.z * aFlight.z * (.4 + .6 * bob) * exp(-aFlight.x);
+  float life = 9. + 8. * aFlight.w;
+  float clock = uTime / life + aFlight.w * 17.;
+  float part = fract(clock);
+  float turn = 6.2832 * fract(aFlight.y + floor(clock) * .618) - omega * (part - .5) * life;
+  float thrown = sqrt(4. * part * (1. - part));
+  float high = uDust.z * 1.5 * aFlight.z * aFlight.z * thrown * exp(-aFlight.x);
   vec3 spot = vec3(uAxis.x + cos(turn) * r, high + 5., uAxis.y + sin(turn) * r);
   spot.y += landAt(spot.xz);
   float a = uTime * (2. + 5. * aKind.w) + aKind.w * 30.;
   float b = uTime * (1.5 + 3. * aKind.z) + aKind.z * 20.;
   mat2 one = mat2(cos(a), sin(a), -sin(a), cos(a));
   mat2 two = mat2(cos(b), sin(b), -sin(b), cos(b));
-  vec3 v = position * vec3(aKind.x, .09, aKind.y);
+  vec3 v = position * vec3(aKind.x, .09, aKind.y) * smoothstep(0., .3, thrown);
   vec3 n = normal;
   v.xy = one * v.xy;
   n.xy = one * n.xy;

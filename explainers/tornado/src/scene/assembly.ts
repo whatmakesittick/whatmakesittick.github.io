@@ -4,12 +4,14 @@ import type { Dial } from '@core/scene/pace';
 import type { Steps } from '@core/scene/pacing';
 import type { SceneTextures } from '@core/scene/textures';
 import type { AreaShape, AssemblyState, LandAt, PartId, RegionId } from '../ids';
-import { composePlaceholder, placeholderSurroundings } from './placeholderAssembly';
+import type { HeightGrids } from './geometry/land';
+import { composeTornado, prairieSurroundings } from './tornadoAssembly';
 
 export type Compile = (object: Object3D) => void;
 
 export interface Surroundings {
   readonly landAt: LandAt;
+  readonly grids: HeightGrids;
 }
 
 export interface AssemblyResources {
@@ -37,7 +39,7 @@ export interface Assembly {
 }
 
 export function loadSurroundings(): Promise<Surroundings> {
-  return placeholderSurroundings();
+  return prairieSurroundings();
 }
 
 export function createAssembly(
@@ -45,5 +47,5 @@ export function createAssembly(
   surroundings: Surroundings,
   state: AssemblyState,
 ): Steps<Assembly> {
-  return composePlaceholder(resources, surroundings, state);
+  return composeTornado(resources, surroundings, state);
 }
