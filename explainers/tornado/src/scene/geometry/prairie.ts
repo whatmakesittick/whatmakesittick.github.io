@@ -2,24 +2,18 @@ import { DataTexture, DataUtils, HalfFloatType, LinearFilter, RedFormat } from '
 import type { IUniform } from 'three';
 import { webpOf } from '@core/moon/moonData';
 import { readPackedGrid, sideOfGrid } from '@core/scene/geometry/packedGrid';
-import { FLAT, PATCH_IDS, landOf } from './land';
-import type { HeightGrid, HeightGrids, LandAt, PatchId } from './land';
+import { FLAT, PATCH_IDS } from './land';
+import type { HeightGrid, HeightGrids, PatchId } from './land';
 
 export interface PackedPatch {
   readonly lowestM: number;
   readonly stepM: number;
   readonly heights: string;
-  readonly colours: string;
 }
 
 export type PrairieData = Readonly<Record<PatchId, PackedPatch>>;
+export type PrairieTones = Readonly<Record<PatchId, string>>;
 export type PatchColours = Readonly<Record<PatchId, ImageBitmap>>;
-
-export interface Prairie {
-  readonly grids: HeightGrids;
-  readonly landAt: LandAt;
-  readonly colours: PatchColours;
-}
 
 export type LandUniforms = Readonly<
   Record<'uLandNear' | 'uLandAround' | 'uLandOutside', IUniform<DataTexture>>
@@ -83,17 +77,10 @@ export async function loadGrids(
   return byPatch(await Promise.all(PATCH_IDS.map((id) => gridOf(data[id]))));
 }
 
-export async function loadPrairie(
-  load: () => Promise<PrairieData> = importPrairie,
-): Promise<Prairie> {
-  const data = await load();
-  const [grids, pictures] = await Promise.all([
-    loadGrids(() => Promise.resolve(data)),
-    Promise.all(
-      PATCH_IDS.map((id) =>
-        createImageBitmap(webpOf(data[id].colours), { colorSpaceConversion: 'none' }),
-      ),
-    ),
-  ]);
-  return { grids, landAt: landOf(grids), colours: byPatch(pictures) };
+export async function loadColours(): Promise<PatchColours> {
+  const { PRAIRIE_TONES } = await import('./prairieTones.data');
+  const pictures = PATCH_IDS.map((id) =>
+    createImageBitmap(webpOf(PRAIRIE_TONES[id]), { colorSpaceConversion: 'none' }),
+  );
+  return byPatch(await Promise.all(pictures));
 }

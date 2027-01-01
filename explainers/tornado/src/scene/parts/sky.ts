@@ -1,4 +1,5 @@
 import { Matrix4, Mesh, ShaderMaterial } from 'three';
+import type { IUniform } from 'three';
 import { LAYERS } from '../constants';
 import { coveringTriangle } from '@core/scene/geometry/fullscreen';
 import { SKY_FRAGMENT, SKY_VERTEX } from '../shaders/skyShader';
@@ -8,13 +9,13 @@ export interface Sky {
   dispose(): void;
 }
 
-export function buildSky(): Sky {
+export function buildSky(shared: Record<string, IUniform>): Sky {
   const uSkyRays = { value: new Matrix4() };
   const geometry = coveringTriangle();
   const material = new ShaderMaterial({
     vertexShader: SKY_VERTEX,
     fragmentShader: SKY_FRAGMENT,
-    uniforms: { uSkyRays },
+    uniforms: { ...shared, uSkyRays },
     depthWrite: false,
     toneMapped: false,
   });

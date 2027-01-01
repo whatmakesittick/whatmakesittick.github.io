@@ -12,6 +12,7 @@ export interface StormState {
   readonly slot: number;
   readonly glass: number;
   readonly flashes: number;
+  readonly clearing: number;
 }
 
 export interface FunnelState {
@@ -24,7 +25,8 @@ export interface FunnelState {
   readonly rope: number;
   readonly torn: number;
   readonly hollow: number;
-  readonly vortices: number;
+  readonly body: number;
+  readonly split: number;
   readonly windMs: number;
 }
 
@@ -38,6 +40,12 @@ export interface AirState {
   readonly warm: number;
   readonly cool: number;
   readonly ring: number;
+  readonly sinking: number;
+}
+
+export interface SunState {
+  readonly azimuthDeg: number;
+  readonly elevationDeg: number;
 }
 
 export interface SkyState {
@@ -45,6 +53,7 @@ export interface SkyState {
   readonly funnel: FunnelState;
   readonly dust: DustState;
   readonly air: AirState;
+  readonly sun: SunState;
 }
 
 export const MATURE: SkyState = {
@@ -59,6 +68,7 @@ export const MATURE: SkyState = {
     slot: 1,
     glass: 0,
     flashes: 0,
+    clearing: 0,
   },
   funnel: {
     reach: 1,
@@ -70,11 +80,13 @@ export const MATURE: SkyState = {
     rope: 0,
     torn: 0.6,
     hollow: 0.55,
-    vortices: 1,
+    body: 1,
+    split: 0,
     windMs: 62,
   },
   dust: { amount: 0.3, wideM: 420, highM: 90 },
-  air: { warm: 0, cool: 0, ring: 0 },
+  air: { warm: 0, cool: 0, ring: 0, sinking: 0 },
+  sun: { azimuthDeg: 256, elevationDeg: 47 },
 };
 
 export const HEAD: Pair = [0, 0];

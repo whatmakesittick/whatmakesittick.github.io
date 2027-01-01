@@ -19,9 +19,10 @@ import {
 } from 'three';
 import type { Camera, IUniform, WebGLRenderer } from 'three';
 import { clamp, lerp, smoothstep } from '@core/math';
-import { LAYERS, TO_SUN } from '../constants';
+import { LAYERS, towards } from '../constants';
 import type { LandUniforms } from '../geometry/prairie';
 import { coveringTriangle } from '@core/scene/geometry/fullscreen';
+import { RING_SHARE } from '../shaders/fieldShader';
 import { LIT_FRAGMENT, LOBES, SHAPE_FRAGMENT } from '../shaders/bakeShader';
 import { COVER_VERTEX, NOISE_FRAGMENT } from '../shaders/noiseShader';
 import {
@@ -103,13 +104,43 @@ const FLASH = {
   tower: { strength: 1.7, wideM: 1700, outM: 2300, fromM: 2200, highM: 5200 },
 } as const;
 
+const STEPS = { heightM: 25, baseM: 5, share: 0.02, wedgeM: 10, sunDeg: 0.5 } as const;
+const SPIN_SHARE = 0.55;
+const LEAST_SPIN_M = 60;
+
+function inSteps(value: number, step: number): number {
+  return Math.round(value / step) * step;
+}
+
+function evened({ storm, sun, ...rest }: SkyState): SkyState {
+  return {
+    ...rest,
+    storm: {
+      ...storm,
+      topM: inSteps(storm.topM, STEPS.heightM),
+      baseM: inSteps(storm.baseM, STEPS.baseM),
+      rain: inSteps(storm.rain, STEPS.share),
+      veil: inSteps(storm.veil, STEPS.share),
+    },
+    sun: {
+      azimuthDeg: inSteps(sun.azimuthDeg, STEPS.sunDeg),
+      elevationDeg: inSteps(sun.elevationDeg, STEPS.sunDeg),
+    },
+  };
+}
+
 function bakedShape(state: SkyState): string {
-  const storm = { ...state.storm, flashes: 0, glass: 0 };
+  const storm = { ...state.storm, flashes: 0, glass: 0, clearing: 0 };
   return [...Object.values(storm), wedgeM(state)].join();
 }
 
+function bakedLight({ storm, sun }: SkyState): string {
+  return [storm.glass, sun.azimuthDeg, sun.elevationDeg].join();
+}
+
 function wedgeM({ funnel }: SkyState): number {
-  return Math.max(0, funnel.topWideM * WEDGE.share - WEDGE.freeM);
+  const wedge = Math.max(0, funnel.topWideM * WEDGE.share - WEDGE.freeM);
+  return inSteps(wedge, STEPS.wedgeM);
 }
 
 function dampShareAt({ x, y, z }: Vector3): number {
@@ -183,7 +214,9 @@ export class Clouds {
   private frames = 0;
   private printed = 0;
   private seconds = 0;
+  private stormSeconds = 0;
   private drawnSeconds = 0;
+  private drawnStormSeconds = 0;
   private context: WebGLRenderer['properties'] | null = null;
 
   constructor(quality: Quality, state: SkyState, land: LandUniforms) {
@@ -208,7 +241,7 @@ export class Clouds {
       uThin: { value: 1 },
       uGlass: { value: 0 },
       uCore: { value: 0.5 },
-      uSun: { value: new Vector3(...TO_SUN) },
+      uSun: { value: new Vector3() },
       uFunnel: { value: new Vector4() },
       uAxis: { value: new Vector4() },
       uBend: { value: new Vector4() },
@@ -217,6 +250,9 @@ export class Clouds {
       uWall: { value: new Vector4() },
       uCeiling: { value: new Vector2(2600, 1.25) },
       uTime: { value: 0 },
+      uStormTime: { value: 0 },
+      uSpin: { value: 0 },
+      uBody: { value: 1 },
       uTurn: { value: 0 },
       uLowTurn: { value: 0 },
       uMeso: { value: LOW_TURN_PER_S },
@@ -235,6 +271,7 @@ export class Clouds {
       uSteps: { value: this.efforts[0].steps },
       uCount: { value: 0 },
       uPassed: { value: 0 },
+      uStormPassed: { value: 0 },
       uMoved: { value: 0 },
       uNew: { value: this.fresh.textures[0] },
       uNewFar: { value: this.fresh.textures[1] },
@@ -297,6 +334,7 @@ export class Clouds {
     this.scene.add(this.sheet);
     this.shared = {
       ...land,
+      uSun: u.uSun,
       uDamp: u.uDamp,
       uNoise: u.uNoise,
       uLit: u.uLit,
@@ -319,8 +357,9 @@ export class Clouds {
     this.take(state);
   }
 
-  take(state: SkyState): void {
-    const { storm, funnel, dust } = state;
+  take(wanted: SkyState): void {
+    const state = evened(wanted);
+    const { storm, funnel, dust, sun } = state;
     const { uniforms: u } = this;
     const turning = supercellShare(storm);
     const shaped = (form: 'rain' | 'rainSize' | 'deck' | 'deckSize') =>
@@ -347,7 +386,9 @@ export class Clouds {
     );
     u.uAxis.value.set(...funnel.foot, ...HEAD);
     u.uBend.value.set(...funnel.bend, funnel.rope, funnel.torn);
-    u.uWhirl.value.set(Math.round(funnel.vortices), funnel.ringWideM / 2, funnel.windMs, 0);
+    u.uWhirl.value.set(funnel.split, funnel.ringWideM / 2, funnel.windMs, 0);
+    u.uBody.value = funnel.body;
+    u.uSun.value.set(...towards(sun.azimuthDeg, sun.elevationDeg));
     u.uCore.value = funnel.hollow;
     u.uGlass.value = storm.glass;
     u.uThin.value = (1 - storm.glass) ** 3;
@@ -355,19 +396,31 @@ export class Clouds {
     u.uDust.value.set(dust.amount, dust.wideM / 2, dust.highM, 0);
     const isReshaped = !this.shown || bakedShape(this.shown) !== bakedShape(state);
     if (isReshaped) this.storm.renew();
-    if (isReshaped || this.shown?.storm.glass !== storm.glass) this.lit.renew();
+    const isRelit = !this.shown || bakedLight(this.shown) !== bakedLight(state);
+    if (isReshaped || isRelit) this.lit.renew();
     this.shown = state;
     this.changed = true;
   }
 
-  update(deltaSeconds: number): boolean {
-    this.seconds += deltaSeconds;
+  update(stormSeconds: number, seconds: number): void {
     const { uniforms: u } = this;
+    this.stormSeconds += stormSeconds;
+    this.seconds += seconds;
     u.uTime.value = this.seconds;
-    u.uTurn.value = stormTurn(this.seconds);
-    u.uLowTurn.value = this.seconds * LOW_TURN_PER_S;
-    u.uRise.value = stormRise(this.seconds);
-    return deltaSeconds > 0 || !this.isSettled;
+    u.uStormTime.value = this.stormSeconds;
+    u.uTurn.value = stormTurn(this.stormSeconds);
+    u.uLowTurn.value = this.stormSeconds * LOW_TURN_PER_S;
+    u.uRise.value = stormRise(this.stormSeconds);
+    const ringM = Math.max(u.uFunnel.value.x * RING_SHARE, LEAST_SPIN_M);
+    u.uSpin.value += (seconds * u.uWhirl.value.z * SPIN_SHARE) / ringM;
+  }
+
+  get picture(): WebGLRenderTarget {
+    return this.fresh;
+  }
+
+  get isUnfinished(): boolean {
+    return this.context !== null && !this.isSettled;
   }
 
   get isSettled(): boolean {
@@ -397,14 +450,19 @@ export class Clouds {
   }
 
   async compile(renderer: WebGLRenderer): Promise<void> {
+    const before = renderer.getRenderTarget();
     const volumes = [this.noise, this.storm, this.lit].map((volume) => volume.compile(renderer));
     const passes = [this.march, this.resolve].map((material) => {
       this.sheet.material = material;
       renderer.setRenderTarget(this.fresh);
       return renderer.compileAsync(this.scene, this.flat);
     });
-    renderer.setRenderTarget(null);
+    renderer.setRenderTarget(before);
     await Promise.all([...volumes, ...passes]);
+  }
+
+  forget(): void {
+    this.context = null;
   }
 
   dispose(): void {
@@ -496,8 +554,10 @@ export class Clouds {
     this.printed += 1;
     u.uMoved.value = moved ? 1 : 0;
     u.uPassed.value = this.seconds - this.drawnSeconds;
+    u.uStormPassed.value = this.stormSeconds - this.drawnStormSeconds;
     if (moved || u.uPassed.value > 0) this.count = Math.min(this.count, order.length);
     this.drawnSeconds = this.seconds;
+    this.drawnStormSeconds = this.stormSeconds;
     u.uCount.value = this.count;
     this.frames = 0;
     this.print(renderer, this.march, this.fresh);
