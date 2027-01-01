@@ -5,12 +5,18 @@ import type { SkyState } from './parts/skyState';
 
 const DUST = { least: 50, perWide: 0.16, most: 150, thickM: 700 } as const;
 const FLAT = { from: 800, full: 2200, share: 0.8 } as const;
+const CURTAIN = { from: 46, full: 52, lifts: 0.5 } as const;
 const SINKS_FROM = 0.5;
 const BAND = { from: 1200, gone: 1800 } as const;
 const FLASHING: ReadonlySet<string> = new Set(['inside', 'storm']);
 
 function dustHighM(wideM: number): number {
   return Math.min(DUST.most, DUST.least + wideM * DUST.perWide);
+}
+
+function curtainOf({ view, minutes, storm }: AssemblyState): number {
+  const come = view === 'rope' ? 1 : smoothstep(minutes, CURTAIN.from, CURTAIN.full);
+  return come * (1 - smoothstep(storm.clearing, CURTAIN.lifts, 1));
 }
 
 function isFlashing({ view, ride }: AssemblyState): boolean {
@@ -32,6 +38,7 @@ export function skyStateOf(state: AssemblyState, stillness: boolean): SkyState {
       glass,
       flashes: !stillness && isFlashing(state) ? 1 : 0,
       clearing: storm.clearing,
+      curtain: curtainOf(state),
     },
     funnel: {
       reach: tornado.reach,

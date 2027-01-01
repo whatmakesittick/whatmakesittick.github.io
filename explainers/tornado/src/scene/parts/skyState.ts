@@ -13,6 +13,7 @@ export interface StormState {
   readonly glass: number;
   readonly flashes: number;
   readonly clearing: number;
+  readonly curtain: number;
 }
 
 export interface FunnelState {
@@ -69,6 +70,7 @@ export const MATURE: SkyState = {
     glass: 0,
     flashes: 0,
     clearing: 0,
+    curtain: 0,
   },
   funnel: {
     reach: 1,

@@ -21,6 +21,7 @@ uniform vec4 uDeck;
 uniform vec4 uDeckSize;
 uniform vec4 uSlot;
 uniform vec4 uForm;
+uniform float uCurtain;
 varying vec2 vAt;
 float smin(float a, float b, float k) {
   float h = max(k - abs(a - b), 0.) / k;
@@ -28,6 +29,7 @@ float smin(float a, float b, float k) {
 }
 float smax(float a, float b, float k) { return -smin(-a, -b, k); }
 const float DISC = 9500.;
+const vec4 CURTAIN = vec4(7200., -3000., 3600., 6600.);
 void main() {
   vec3 p = BOX_FROM + BOX_SIZE * vec3(vAt, uSlice);
   float base = uUp.x;
@@ -81,6 +83,8 @@ void main() {
   float curl = abs(length(hook) - 2100.) / 620.;
   float far = smoothstep(.55, -.9, dot(normalize(hook + .01), normalize(vec2(.35, 1.))));
   rain += uForm.z * .6 * smoothstep(1., .1, curl) * far * smoothstep(base * 2., base, p.y);
+  vec2 hung = abs(p.xz - CURTAIN.xy) / CURTAIN.zw;
+  rain += uCurtain * uForm.x * 1.5 * smoothstep(1., .55, hung.x) * smoothstep(1., .45, hung.y) * smoothstep(4200., 1800., p.y);
   gl_FragColor = vec4(body * .001, ice, rain, 1.);
 }
 `;
