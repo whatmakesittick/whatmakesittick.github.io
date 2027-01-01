@@ -1,0 +1,415 @@
+import {
+  CustomBlending,
+  GLSL3,
+  HalfFloatType,
+  LinearFilter,
+  Matrix4,
+  Mesh,
+  NearestFilter,
+  OneFactor,
+  OneMinusSrcAlphaFactor,
+  OrthographicCamera,
+  RGBAFormat,
+  Scene,
+  ShaderMaterial,
+  Vector2,
+  Vector3,
+  Vector4,
+  WebGLRenderTarget,
+} from 'three';
+import type { Camera, IUniform, WebGLRenderer } from 'three';
+import { LAYERS, TO_SUN } from '../constants';
+import { coveringTriangle } from '../geometry/fullscreen';
+import { LIT_FRAGMENT, LOBES, SHAPE_FRAGMENT } from '../shaders/bakeShader';
+import { COVER_VERTEX, NOISE_FRAGMENT } from '../shaders/noiseShader';
+import {
+  LAID_FRAGMENT,
+  LAID_VERTEX,
+  MARCH_FRAGMENT,
+  RESOLVE_FRAGMENT,
+} from '../shaders/marchShader';
+import { HEAD, WALL, funnelTipM, funnelTopM, stormRise, stormTurn } from './skyState';
+import type { SkyState } from './skyState';
+import { TOWER, WIND, stormLobes } from './stormShape';
+import { Volume } from './volume';
+
+export type Quality = 'software' | 'small' | 'full';
+
+interface Effort {
+  readonly pixels: number;
+  readonly stride: number;
+  readonly steps: number;
+  readonly framesPerPicture: number;
+}
+
+export const EFFORTS: Readonly<Record<Quality, readonly Effort[]>> = {
+  software: [{ pixels: 120_000, stride: 2, steps: 72, framesPerPicture: 1 }],
+  small: [
+    { pixels: 560_000, stride: 4, steps: 84, framesPerPicture: 1 },
+    { pixels: 320_000, stride: 4, steps: 72, framesPerPicture: 1 },
+    { pixels: 160_000, stride: 4, steps: 60, framesPerPicture: 2 },
+  ],
+  full: [
+    { pixels: 1_300_000, stride: 4, steps: 110, framesPerPicture: 1 },
+    { pixels: 800_000, stride: 4, steps: 96, framesPerPicture: 1 },
+    { pixels: 400_000, stride: 4, steps: 80, framesPerPicture: 1 },
+    { pixels: 200_000, stride: 4, steps: 64, framesPerPicture: 2 },
+  ],
+};
+
+const SIZES = {
+  software: { noise: 64, storm: [80, 40, 56], lit: [56, 24, 40] },
+  small: { noise: 128, storm: [128, 64, 88], lit: [80, 40, 56] },
+  full: { noise: 128, storm: [160, 80, 112], lit: [104, 48, 72] },
+} as const;
+
+const SLICES_PER_FRAME = 16;
+const SETTLED_ROUNDS = 3;
+const CEILING_M = 60;
+const BIGGEST_DROP = 320;
+
+function spiralOrder(stride: number): readonly (readonly [number, number])[] {
+  const cells = Array.from({ length: stride * stride }, (_, index) => index);
+  const rank = (index: number) => {
+    let order = 0;
+    for (let bit = 1, x = index % stride, y = Math.floor(index / stride); bit < stride; bit *= 2) {
+      order = order * 4 + ((x & 1) ^ (y & 1) ? 2 : 0) + (y & 1);
+      x >>= 1;
+      y >>= 1;
+    }
+    return order;
+  };
+  return cells
+    .sort((a, b) => rank(a) - rank(b))
+    .map((index) => [index % stride, Math.floor(index / stride)] as const);
+}
+
+const plain = { depthTest: false, depthWrite: false, toneMapped: false } as const;
+
+function picture(): WebGLRenderTarget {
+  const target = new WebGLRenderTarget(1, 1, {
+    count: 2,
+    type: HalfFloatType,
+    format: RGBAFormat,
+    minFilter: LinearFilter,
+    magFilter: LinearFilter,
+    depthBuffer: false,
+  });
+  target.textures[1].minFilter = NearestFilter;
+  target.textures[1].magFilter = NearestFilter;
+  return target;
+}
+
+export interface CloudsReading {
+  readonly picture: number;
+  readonly settled: boolean;
+  readonly rays: number;
+}
+
+export class Clouds {
+  readonly mesh: Mesh;
+  readonly shared: Record<string, IUniform>;
+  private readonly geometry = coveringTriangle();
+  private readonly flat = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  private readonly noise: Volume;
+  private readonly storm: Volume;
+  private readonly lit: Volume;
+  private readonly fresh = picture();
+  private readonly memories = [picture(), picture()];
+  private readonly march: ShaderMaterial;
+  private readonly resolve: ShaderMaterial;
+  private readonly laid: ShaderMaterial;
+  private readonly sheet: Mesh;
+  private readonly scene = new Scene();
+  private readonly efforts: readonly Effort[];
+  private readonly order = new Map<number, readonly (readonly [number, number])[]>();
+  private readonly uniforms;
+  private readonly size = new Vector2();
+  private readonly world = new Matrix4();
+  private readonly lens = new Matrix4();
+  private level = 0;
+  private count = 0;
+  private frames = 0;
+  private seconds = 0;
+  private drawnSeconds = 0;
+  private context: WebGLRenderer['properties'] | null = null;
+
+  constructor(quality: Quality, state: SkyState) {
+    this.efforts = EFFORTS[quality];
+    const sizes = SIZES[quality];
+    const lobes = Array.from({ length: LOBES }, () => new Vector4());
+    const u = {
+      uNoise: { value: null as unknown },
+      uStorm: { value: null as unknown },
+      uLit: { value: null as unknown },
+      uLobes: { value: lobes },
+      uTower: { value: new Vector4(...TOWER.from, ...WIND) },
+      uUp: { value: new Vector4() },
+      uAnvil: { value: new Vector4() },
+      uRain: { value: new Vector4(8200, -6600, 11000, 1) },
+      uRainSize: { value: new Vector4(11400, 5800, 500, -900) },
+      uDeck: { value: new Vector4(5600, -5000, 0, 0) },
+      uDeckSize: { value: new Vector4(10200, 3800, 7000, 0) },
+      uSlot: { value: new Vector4(-1380, 960, 760, 4200) },
+      uSun: { value: new Vector3(...TO_SUN) },
+      uFunnel: { value: new Vector4() },
+      uAxis: { value: new Vector4() },
+      uBend: { value: new Vector4() },
+      uWhirl: { value: new Vector4() },
+      uDust: { value: new Vector4() },
+      uWall: { value: new Vector4(WALL.wideM, WALL.dropM, 0, 0) },
+      uCeiling: { value: new Vector2(2600, 1.25) },
+      uTime: { value: 0 },
+      uTurn: { value: 0 },
+      uRise: { value: 0 },
+      uWetness: { value: 1 },
+      uRays: { value: new Matrix4() },
+      uLens: { value: new Matrix4() },
+      uDrawn: { value: new Matrix4() },
+      uEye: { value: new Vector3() },
+      uAhead: { value: new Vector3() },
+      uWhole: { value: new Vector2(1, 1) },
+      uOffset: { value: new Vector2() },
+      uStride: { value: 4 },
+      uSpread: { value: 0.001 },
+      uFrame: { value: 0 },
+      uSteps: { value: this.efforts[0].steps },
+      uCount: { value: 0 },
+      uPassed: { value: 0 },
+      uMoved: { value: 0 },
+      uNew: { value: this.fresh.textures[0] },
+      uNewFar: { value: this.fresh.textures[1] },
+      uOld: { value: null as unknown },
+      uOldFar: { value: null as unknown },
+      uAmount: { value: 1 },
+      uProbe: { value: 0 },
+    };
+    this.uniforms = u;
+    this.noise = new Volume(this.geometry, {
+      size: [sizes.noise, sizes.noise, sizes.noise],
+      fragmentShader: NOISE_FRAGMENT,
+      uniforms: {},
+      tiled: true,
+    });
+    this.storm = new Volume(this.geometry, {
+      size: sizes.storm,
+      fragmentShader: SHAPE_FRAGMENT,
+      uniforms: u,
+    });
+    this.lit = new Volume(this.geometry, {
+      size: sizes.lit,
+      fragmentShader: LIT_FRAGMENT,
+      uniforms: u,
+    });
+    u.uNoise.value = this.noise.texture;
+    u.uStorm.value = this.storm.texture;
+    u.uLit.value = this.lit.texture;
+    this.march = new ShaderMaterial({
+      ...plain,
+      glslVersion: GLSL3,
+      vertexShader: COVER_VERTEX,
+      fragmentShader: MARCH_FRAGMENT,
+      uniforms: u,
+    });
+    this.resolve = new ShaderMaterial({
+      ...plain,
+      glslVersion: GLSL3,
+      vertexShader: COVER_VERTEX,
+      fragmentShader: RESOLVE_FRAGMENT,
+      uniforms: u,
+    });
+    this.laid = new ShaderMaterial({
+      vertexShader: LAID_VERTEX,
+      fragmentShader: LAID_FRAGMENT,
+      uniforms: u,
+      transparent: true,
+      depthWrite: false,
+      toneMapped: false,
+      blending: CustomBlending,
+      blendSrc: OneFactor,
+      blendDst: OneMinusSrcAlphaFactor,
+    });
+    this.sheet = new Mesh(this.geometry, this.march);
+    this.sheet.frustumCulled = false;
+    this.scene.add(this.sheet);
+    this.shared = {
+      uNoise: u.uNoise,
+      uLit: u.uLit,
+      uStorm: u.uStorm,
+      uTime: u.uTime,
+      uAxis: u.uAxis,
+      uWhirl: u.uWhirl,
+      uFunnel: u.uFunnel,
+      uDust: u.uDust,
+    };
+    this.mesh = new Mesh(this.geometry, this.laid);
+    this.mesh.name = 'clouds';
+    this.mesh.frustumCulled = false;
+    this.mesh.raycast = () => undefined;
+    this.mesh.renderOrder = LAYERS.cloud;
+    this.mesh.onBeforeRender = (renderer, _scene, camera) => this.draw(renderer, camera);
+    this.take(state);
+  }
+
+  take(state: SkyState): void {
+    const { storm, funnel, dust } = state;
+    const { uniforms: u } = this;
+    stormLobes(storm).forEach((lobe, index) => u.uLobes.value[index].set(...lobe));
+    u.uUp.value.set(storm.baseM, storm.topM, storm.lean, TOWER.radiusM);
+    u.uAnvil.value.set(storm.topM, storm.anvilM, 9400, 2500);
+    u.uRain.value.w = storm.rain;
+    u.uFunnel.value.set(funnel.footM, funnel.headM, funnelTipM(state), funnelTopM(state));
+    u.uAxis.value.set(...funnel.foot, ...HEAD);
+    u.uBend.value.set(...funnel.bend, funnel.rope, funnel.torn);
+    u.uWhirl.value.set(Math.round(funnel.vortices), funnel.ring, funnel.windMs, funnel.hollow);
+    u.uCeiling.value.x = storm.baseM + CEILING_M;
+    u.uDust.value.set(dust.amount, dust.wideM, dust.highM, 0);
+    this.storm.restart();
+    this.lit.restart();
+    this.count = 0;
+  }
+
+  update(deltaSeconds: number): boolean {
+    this.seconds += deltaSeconds;
+    const { uniforms: u } = this;
+    u.uTime.value = this.seconds;
+    u.uTurn.value = stormTurn(this.seconds);
+    u.uRise.value = stormRise(this.seconds);
+    return deltaSeconds > 0 || !this.isSettled;
+  }
+
+  get isSettled(): boolean {
+    const { stride } = this.efforts[this.level];
+    return this.lit.isDone && this.count >= SETTLED_ROUNDS * stride * stride;
+  }
+
+  get reading(): CloudsReading {
+    return {
+      picture: this.count,
+      settled: this.isSettled,
+      rays: this.fresh.width * this.fresh.height,
+    };
+  }
+
+  simplify(): boolean {
+    return this.goTo(this.level + 1);
+  }
+
+  enrich(): boolean {
+    return this.goTo(this.level - 1);
+  }
+
+  async compile(renderer: WebGLRenderer): Promise<void> {
+    const volumes = [this.noise, this.storm, this.lit].map((volume) => volume.compile(renderer));
+    const passes = [this.march, this.resolve].map((material) => {
+      this.sheet.material = material;
+      renderer.setRenderTarget(this.fresh);
+      return renderer.compileAsync(this.scene, this.flat);
+    });
+    renderer.setRenderTarget(null);
+    await Promise.all([...volumes, ...passes]);
+  }
+
+  dispose(): void {
+    [this.noise, this.storm, this.lit].forEach((volume) => volume.dispose());
+    [this.fresh, ...this.memories].forEach((target) => target.dispose());
+    [this.march, this.resolve, this.laid].forEach((material) => material.dispose());
+    this.geometry.dispose();
+  }
+
+  private goTo(level: number): boolean {
+    if (!this.efforts[level]) return false;
+    this.level = level;
+    this.uniforms.uSteps.value = this.efforts[level].steps;
+    this.count = 0;
+    return true;
+  }
+
+  private draw(renderer: WebGLRenderer, camera: Camera): void {
+    const shown = renderer.getRenderTarget();
+    const { autoClear } = renderer;
+    renderer.autoClear = false;
+    if (this.context !== renderer.properties) {
+      this.context = renderer.properties;
+      [this.noise, this.storm, this.lit].forEach((volume) => volume.restart());
+      this.count = 0;
+    }
+    this.fit(renderer, shown);
+    this.bake(renderer);
+    this.frames += 1;
+    if (this.isDue()) this.expose(renderer, camera);
+    renderer.autoClear = autoClear;
+    renderer.setRenderTarget(shown);
+  }
+
+  private bake(renderer: WebGLRenderer): void {
+    if (!this.noise.isDone) this.noise.draw(renderer, Infinity);
+    if (!this.storm.isDone) this.storm.draw(renderer, Infinity);
+    if (this.lit.isDone) return;
+    this.lit.draw(renderer, this.count ? SLICES_PER_FRAME : Infinity);
+  }
+
+  private isDue(): boolean {
+    return this.frames >= this.efforts[this.level].framesPerPicture;
+  }
+
+  private fit(renderer: WebGLRenderer, shown: WebGLRenderTarget | null): void {
+    const { size } = this;
+    if (shown) size.set(shown.width, shown.height);
+    else renderer.getDrawingBufferSize(size);
+    const { pixels, stride } = this.efforts[this.level];
+    const share = Math.min(1, Math.sqrt(pixels / (size.x * size.y)));
+    const cells = (length: number) => Math.max(1, Math.round((length * share) / stride));
+    const [x, y] = [cells(size.x), cells(size.y)];
+    if (this.fresh.width === x && this.fresh.height === y) return;
+    this.fresh.setSize(x, y);
+    this.memories.forEach((memory) => memory.setSize(x * stride, y * stride));
+    this.uniforms.uWhole.value.set(x * stride, y * stride);
+    this.count = 0;
+  }
+
+  private expose(renderer: WebGLRenderer, camera: Camera): void {
+    const { uniforms: u, memories } = this;
+    const { stride } = this.efforts[this.level];
+    const order = this.orderOf(stride);
+    const moved =
+      !this.world.equals(camera.matrixWorld) || !this.lens.equals(camera.projectionMatrix);
+    u.uDrawn.value.multiplyMatrices(this.lens, this.world.clone().invert());
+    this.world.copy(camera.matrixWorld);
+    this.lens.copy(camera.projectionMatrix);
+    const turn = new Matrix4().extractRotation(this.world);
+    u.uRays.value.multiplyMatrices(turn, camera.projectionMatrixInverse);
+    u.uLens.value.copy(camera.projectionMatrix);
+    u.uEye.value.setFromMatrixPosition(this.world);
+    u.uAhead.value.set(0, 0, -1).applyMatrix4(turn);
+    u.uSpread.value = 2 / (camera.projectionMatrix.elements[5] * u.uWhole.value.y);
+    u.uStride.value = stride;
+    u.uOffset.value.set(...order[this.count % order.length]);
+    u.uFrame.value = this.count % BIGGEST_DROP;
+    u.uMoved.value = moved ? 1 : 0;
+    u.uPassed.value = this.seconds - this.drawnSeconds;
+    if (moved || u.uPassed.value > 0) this.count = Math.min(this.count, order.length);
+    this.drawnSeconds = this.seconds;
+    u.uCount.value = this.count;
+    this.frames = 0;
+    this.print(renderer, this.march, this.fresh);
+    memories.reverse();
+    const [next, before] = memories;
+    [u.uOld.value, u.uOldFar.value] = before.textures;
+    this.print(renderer, this.resolve, next);
+    [u.uOld.value, u.uOldFar.value] = next.textures;
+    this.count += 1;
+  }
+
+  private print(renderer: WebGLRenderer, material: ShaderMaterial, to: WebGLRenderTarget): void {
+    this.sheet.material = material;
+    renderer.setRenderTarget(to);
+    renderer.render(this.scene, this.flat);
+  }
+
+  private orderOf(stride: number): readonly (readonly [number, number])[] {
+    const known = this.order.get(stride) ?? spiralOrder(stride);
+    this.order.set(stride, known);
+    return known;
+  }
+}

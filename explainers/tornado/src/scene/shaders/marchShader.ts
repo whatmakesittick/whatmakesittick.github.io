@@ -1,0 +1,299 @@
+import { AXIS_GLSL, FIELD_GLSL, LIT_GLSL, SKY_GLSL } from './fieldShader';
+
+export const MARCH_FRAGMENT = /* glsl */ `
+layout(location = 0) out vec4 outLight;
+layout(location = 1) out vec4 outFar;
+${FIELD_GLSL}
+${LIT_GLSL}
+${SKY_GLSL}
+uniform mat4 uRays;
+uniform vec3 uEye;
+uniform vec2 uWhole;
+uniform vec2 uOffset;
+uniform float uStride;
+uniform float uSpread;
+uniform float uFrame;
+uniform int uSteps;
+uniform float uProbe;
+float speck(vec2 at) { return fract(52.9829189 * fract(dot(at, vec2(.06711056, .00583715)))); }
+float forward(float c, float g) { return (1. - g * g) / pow(1. + g * g - 2. * g * c, 1.5); }
+const vec3 BOUNCE = vec3(.15, .17, .135);
+const vec3 LOWSKY = vec3(.4, .55, .74);
+const vec3 HIGHSKY = vec3(.3, .46, .8);
+const vec3 DUST_TONE = vec3(.44, .355, .265);
+const vec3 LOW_LIGHT = vec3(-.8, -.12, .58);
+const int SEARCH = 4;
+vec3 airLight(vec4 lit, float crease, float own) {
+  float nook = mix(mix(.55, .4, own), mix(1.2, 1.3, own), smoothstep(.2, .8, crease));
+  return (HIGHSKY * lit.g * .62 + LOWSKY * lit.b * .24 + BOUNCE * lit.a * mix(.22, .6, own)) * nook;
+}
+float pathLight(float depth) { return .74 * exp(-depth) + .2 * exp(-depth * .28) + .06 * exp(-depth * .07); }
+void main() {
+  vec2 at = (floor(gl_FragCoord.xy) * uStride + uOffset + .5) / uWhole * 2. - 1.;
+  vec4 end = uRays * vec4(at, 1., 1.);
+  vec3 d = normalize(end.xyz / end.w);
+  vec3 a = (BOX_FROM - uEye) / d;
+  vec3 b = (BOX_FROM + BOX_SIZE - uEye) / d;
+  a.y = d.y > 0. ? -1e9 : a.y;
+  b.y = d.y > 0. ? b.y : 1e9;
+  vec3 near = min(a, b);
+  vec3 past = max(a, b);
+  float t = max(max(max(near.x, near.y), near.z), 0.);
+  float last = min(min(past.x, past.y), past.z);
+  outLight = vec4(0.);
+  outFar = vec4(0., 0., 0., 1.);
+  if (d.y < -.004) last = min(last, uEye.y / -d.y * 1.04 + 30.);
+  if (last <= t) return;
+  float jitter = fract(speck(gl_FragCoord.xy + uOffset * 7.) + uFrame * .618034);
+  float facing = dot(d, TO_SUN);
+  float glint = .72 + .28 * (.6 * forward(facing, .55) + .4 * forward(facing, -.2));
+  vec3 light = vec3(0.);
+  float clear = 1.;
+  float sum = 0.;
+  float weight = 0.;
+  float used = 0.;
+  t += jitter * 20.;
+  float outer = t;
+  float inner = t;
+  int search = 0;
+  bool within = false;
+  for (int i = 0; i < uSteps; i++) {
+    if (t >= last) break;
+    used += 1.;
+    vec3 p = uEye + d * t;
+    if (p.y > uCeiling.x && uEye.y < uCeiling.x && length(p.xz - axisAt(p.y)) < max(radiusAt(p.y), 30.)) {
+      light += clear * uCeiling.y * vec3(1., .98, .94);
+      sum += clear * t;
+      weight += clear;
+      clear = 0.;
+      break;
+    }
+    float grain = t * uSpread;
+    Field field = fieldAt(p, grain * .7, d.y);
+    float edge = max(field.edge, grain * 1.6);
+    bool solid = field.gap <= 0.;
+    if (search > 0) {
+      if (solid) inner = t;
+      else outer = t;
+      search -= 1;
+      t = search > 0 ? mix(outer, inner, .5) : inner;
+      within = true;
+      continue;
+    }
+    if (solid && !within && t - outer > edge * .25) {
+      inner = t;
+      t = mix(outer, inner, .5);
+      search = SEARCH;
+      continue;
+    }
+    within = solid;
+    outer = t;
+    float dust = dustAt(p, grain * .7, true);
+    float rain = field.rain > .004 ? rainAt(p, field.rain, grain) : 0.;
+    float deep = -field.gap / edge;
+    float stride = solid ? max(edge * .28, grain * .8) * (1. + 1.5 * clamp(deep - 1., 0., 3.)) : field.stride + grain * .6 + max(edge * .25, min(t * .009, 80.));
+    if (uDust.x > 0.) {
+      float shell = dustShell(p);
+      stride = min(stride, shell > 0. ? shell * .9 + 3. + grain : uDust.z * mix(.17, .07, min(abs(d.y) * 4., 1.)) + grain * .6);
+    }
+    if (field.rain > .004) stride = min(stride, clamp(t * .03, 420., 1000.));
+    stride *= .85 + .3 * jitter;
+    float loss = clamp(deep, 0., 1.) * mix(.05, .0016, field.ice) * min(1., 90. / grain);
+    float whole = loss + dust + rain;
+    if (whole * stride > .0006) {
+      vec4 lit = litAt(p);
+      float depth = lit.r;
+      float shade = 0.;
+      if (loss > dust + rain) {
+        float dim = smoothstep(.8, 3., depth) * (1. - field.skin);
+        vec3 way = normalize(mix(TO_SUN, LOW_LIGHT, dim));
+        float reach = max(mix(edge * 1.6, 24., field.skin), grain * 2.);
+        for (int tap = 0; tap < 2; tap++) {
+          float far = tap == 0 ? reach : reach * 3.6;
+          float gap = fieldAt(p + way * far, tap == 0 ? grain * 1.6 : grain * 3., 0.).gap;
+          shade += tap == 0 ? clamp(-gap / (edge * 1.5), 0., 1.) * 1.1 : clamp(-gap / (edge * 3.), 0., 1.) * 1.7;
+        }
+        shade *= mix(1., .35, field.ice);
+        depth *= mix(1., .35, field.skin);
+        lit.b *= mix(1., mix(1.3, .5, clamp(shade * .5, 0., 1.)), dim);
+      } else if (dust > rain) {
+        float reach = uDust.z * .16;
+        shade = (dustAt(p + TO_SUN * reach, grain * 2., false) + dustAt(p + TO_SUN * reach * 2.6, grain * 3., false) * 1.5) * 85.;
+        depth *= .3;
+      }
+      float sun = pathLight(depth + shade) * mix(1., .78, (1. - field.skin) * smoothstep(900., 200., p.y - uUp.x));
+      vec3 air = airLight(lit, field.crease, field.skin);
+      vec3 white = SUN_TONE * sun * glint * 1.16 * mix(1., mix(.72, 1.12, smoothstep(.3, .7, field.crease)), field.skin) + air;
+      if (p.y < uCeiling.x && field.skin > .3) {
+        float tube = max(radiusAt(p.y), 30.);
+        float deepIn = smoothstep(.95, .7, length(p.xz - axisAt(p.y)) / tube);
+        float drop = (uCeiling.x - p.y) / (tube * 2.);
+        white = mix(white, vec3(1., .98, .94) * uCeiling.y * (.8 / (1. + drop * drop * .22) + .1) * mix(.45, 1.25, smoothstep(.25, .75, field.crease)), deepIn);
+      }
+      vec3 tone = (white * loss + white * DUST_TONE * dust + (SUN_TONE * sun * .8 * glint + air * .9) * rain) / whole;
+      float take = 1. - exp(-whole * stride);
+      light += clear * take * tone;
+      sum += clear * take * t;
+      weight += clear * take;
+      clear *= 1. - take;
+      if (clear < .02) {
+        clear = 0.;
+        break;
+      }
+    }
+    t += stride;
+  }
+  if (clear > .05 && t < last && used > float(uSteps) - 1.5) {
+    vec3 p = uEye + d * t;
+    vec4 lit = litAt(p);
+    light += clear * (SUN_TONE * pathLight(lit.r + 1.) * glint + airLight(lit, .5, 0.));
+    sum += clear * t;
+    weight += clear;
+    clear = 0.;
+  }
+  if (uProbe > 0.) {
+    outLight = vec4(vec3(used / 128.), 1.);
+    outFar = vec4(.001, 0., 0., 1.);
+    return;
+  }
+  float cover = 1. - clear;
+  if (cover < .002) return;
+  float far = sum / max(weight, 1e-4);
+  cover = min(cover * 1.02, 1.);
+  outLight = vec4(hazed(light / (1. - clear), d, far) * cover, cover);
+  outFar = vec4(far * .001, 0., 0., 1.);
+}
+`;
+
+export const RESOLVE_FRAGMENT = /* glsl */ `
+layout(location = 0) out vec4 outLight;
+layout(location = 1) out vec4 outFar;
+uniform sampler2D uNew;
+uniform sampler2D uNewFar;
+uniform sampler2D uOld;
+uniform sampler2D uOldFar;
+uniform mat4 uRays;
+uniform mat4 uDrawn;
+uniform vec3 uEye;
+uniform vec2 uWhole;
+uniform vec2 uOffset;
+${AXIS_GLSL}
+uniform float uStride;
+uniform float uSpread;
+uniform float uCount;
+uniform float uPassed;
+uniform float uMoved;
+vec2 drawnAt(vec3 p) {
+  vec4 clip = uDrawn * vec4(p, 1.);
+  return clip.xy / max(clip.w, 1e-3) * .5 + .5;
+}
+void main() {
+  ivec2 here = ivec2(gl_FragCoord.xy);
+  ivec2 stride = ivec2(int(uStride));
+  ivec2 cell = here / stride;
+  ivec2 sub = here - cell * stride;
+  ivec2 most = textureSize(uNew, 0) - 1;
+  cell = min(cell, most);
+  vec2 soft = ((vec2(here) - uOffset) / uStride + .5) / vec2(textureSize(uNew, 0));
+  vec4 rough = texture(uNew, soft);
+  float roughFar = texelFetch(uNewFar, clamp(ivec2(floor(soft * vec2(most + 1))), ivec2(0), most), 0).r;
+  bool mine = sub == ivec2(uOffset);
+  vec4 fresh = texelFetch(uNew, cell, 0);
+  float freshFar = texelFetch(uNewFar, cell, 0).r;
+  if (uCount < .5) {
+    outLight = rough;
+    outFar = vec4(roughFar, 0., 0., 1.);
+    return;
+  }
+  vec2 at = gl_FragCoord.xy / uWhole;
+  vec4 old = texelFetch(uOld, here, 0);
+  float oldFar = texelFetch(uOldFar, here, 0).r;
+  float lively = 0.;
+  if (uMoved > 0. || uPassed > 0.) {
+    vec4 end = uRays * vec4(at * 2. - 1., 1., 1.);
+    vec3 d = normalize(end.xyz / end.w);
+    float far = roughFar > 0. ? roughFar * 1000. : 1e6;
+    vec3 p = uEye + d * far;
+    float radius = max(radiusAt(p.y), 30.);
+    vec2 off = p.xz - axisAt(p.y);
+    float r = length(off);
+    float near = smoothstep(2.2, 1.2, r / max(radius, 120.)) * step(p.y, uFunnel.w + 200.);
+    float turn = uPassed * whirlAt(r, radius) * near;
+    vec2 was = vec2(off.x * cos(turn) - off.y * sin(turn), off.x * sin(turn) + off.y * cos(turn));
+    p.xz += was - off;
+    p.y -= uPassed * uWhirl.z * .35 * near;
+    lively = clamp(turn * r / (far * uSpread) * .05, 0., .45);
+    vec2 then = uMoved > 0. || turn != 0. ? drawnAt(p) : at;
+    if (any(lessThan(then, vec2(0.))) || any(greaterThan(then, vec2(1.)))) {
+      outLight = rough;
+      outFar = vec4(roughFar, 0., 0., 1.);
+      return;
+    }
+    old = texture(uOld, then);
+    oldFar = texture(uOldFar, then).r;
+    vec4 low = vec4(1e3);
+    vec4 high = vec4(-1e3);
+    for (int n = 0; n < 9; n++) {
+      vec4 tap = texelFetch(uNew, clamp(cell + ivec2(n % 3, n / 3) - 1, ivec2(0), most), 0);
+      low = min(low, tap);
+      high = max(high, tap);
+    }
+    vec4 room = (high - low) * .25 + .015;
+    old = mix(clamp(old, low - room, high + room), rough, lively);
+  }
+  float share = mine ? max(1. / (floor(uCount / (uStride * uStride)) + 1.), uPassed > 0. ? .55 : .05) : 0.;
+  outLight = mix(old, fresh, share);
+  outFar = vec4(mine && freshFar > 0. ? freshFar : oldFar > 0. ? oldFar : roughFar, 0., 0., 1.);
+}
+`;
+
+export const LAID_VERTEX = /* glsl */ `
+varying vec2 vAt;
+void main() {
+  vAt = position.xy;
+  gl_Position = vec4(position.xy, .999, 1.);
+}
+`;
+
+export const LAID_FRAGMENT = /* glsl */ `
+uniform sampler2D uOld;
+uniform sampler2D uOldFar;
+uniform mat4 uRays;
+uniform mat4 uLens;
+uniform vec3 uAhead;
+uniform vec2 uWhole;
+uniform float uAmount;
+varying vec2 vAt;
+vec4 sharp(vec2 at) {
+  vec2 cell = at * uWhole - .5;
+  vec2 f = fract(cell);
+  vec2 corner = floor(cell) + .5;
+  vec2 w0 = f * (-.5 + f * (1. - .5 * f));
+  vec2 w1 = 1. + f * f * (-2.5 + 1.5 * f);
+  vec2 w2 = f * (.5 + f * (2. - 1.5 * f));
+  vec2 w3 = f * f * (-.5 + .5 * f);
+  vec2 w12 = w1 + w2;
+  vec2 mid = (corner + w2 / w12) / uWhole;
+  vec2 low = (corner - 1.) / uWhole;
+  vec2 high = (corner + 2.) / uWhole;
+  vec4 sum = texture2D(uOld, mid) * w12.x * w12.y;
+  sum += texture2D(uOld, vec2(mid.x, low.y)) * w12.x * w0.y;
+  sum += texture2D(uOld, vec2(low.x, mid.y)) * w0.x * w12.y;
+  sum += texture2D(uOld, vec2(high.x, mid.y)) * w3.x * w12.y;
+  sum += texture2D(uOld, vec2(mid.x, high.y)) * w12.x * w3.y;
+  float whole = w12.x * w12.y + w12.x * w0.y + w0.x * w12.y + w3.x * w12.y + w12.x * w3.y;
+  return max(sum / whole, 0.);
+}
+void main() {
+  vec2 at = vAt * .5 + .5;
+  vec4 light = sharp(at);
+  light.a = min(light.a, 1.);
+  if (light.a < .003) discard;
+  vec4 end = uRays * vec4(vAt, 1., 1.);
+  vec3 d = normalize(end.xyz / end.w);
+  float far = max(texture2D(uOldFar, at).r * 1000. * .985 - 2., 1.);
+  vec4 clip = uLens * vec4(0., 0., -far * dot(d, uAhead), 1.);
+  gl_FragDepth = clamp(clip.z / clip.w * .5 + .5, 0., .99999);
+  gl_FragColor = light * uAmount;
+}
+`;

@@ -1,0 +1,83 @@
+import { f } from './text';
+
+const CURVE = { a: 2.51, b: 0.03, c: 2.43, d: 0.59, e: 0.14 } as const;
+const EXPOSURE = 0.8;
+
+export const FILM_VERTEX = /* glsl */ `
+varying vec2 vAt;
+void main() {
+  vAt = position.xy * .5 + .5;
+  gl_Position = vec4(position.xy, 0., 1.);
+}
+`;
+
+export const SHRINK_FRAGMENT = /* glsl */ `
+uniform sampler2D uImage;
+uniform vec2 uTexel;
+uniform float uFirst;
+varying vec2 vAt;
+vec3 at(float x, float y) { return min(texture2D(uImage, vAt + vec2(x, y) * uTexel).rgb, vec3(60.)); }
+float calm(vec3 tone) { return 1. / (1. + uFirst * max(tone.r, max(tone.g, tone.b))); }
+void main() {
+  vec3 corner = at(-2., 2.);
+  vec3 middle = at(0., 0.);
+  vec3 a = corner;
+  vec3 b = at(0., 2.);
+  vec3 c = at(2., 2.);
+  vec3 d = at(-2., 0.);
+  vec3 f = at(2., 0.);
+  vec3 g = at(-2., -2.);
+  vec3 h = at(0., -2.);
+  vec3 i = at(2., -2.);
+  vec3 inner = (at(-1., 1.) + at(1., 1.) + at(-1., -1.) + at(1., -1.)) * .25;
+  vec3 parts[5];
+  parts[0] = inner;
+  parts[1] = (a + b + d + middle) * .25;
+  parts[2] = (b + c + middle + f) * .25;
+  parts[3] = (d + middle + g + h) * .25;
+  parts[4] = (middle + f + h + i) * .25;
+  vec3 sum = vec3(0.);
+  float whole = 0.;
+  for (int part = 0; part < 5; part++) {
+    float weight = calm(parts[part]) * (part == 0 ? .5 : .125);
+    sum += parts[part] * weight;
+    whole += weight;
+  }
+  gl_FragColor = vec4(sum / whole, 1.);
+}
+`;
+
+export const SPREAD_FRAGMENT = /* glsl */ `
+uniform sampler2D uImage;
+uniform vec2 uTexel;
+uniform float uShare;
+varying vec2 vAt;
+vec3 at(float x, float y) { return texture2D(uImage, vAt + vec2(x, y) * uTexel).rgb; }
+void main() {
+  vec3 tone = at(0., 0.) * 4.;
+  tone += (at(-1., 0.) + at(1., 0.) + at(0., -1.) + at(0., 1.)) * 2.;
+  tone += at(-1., -1.) + at(1., -1.) + at(-1., 1.) + at(1., 1.);
+  gl_FragColor = vec4(tone / 16., uShare);
+}
+`;
+
+export const DEVELOP_FRAGMENT = /* glsl */ `
+uniform sampler2D uImage;
+uniform sampler2D uGlow;
+uniform float uHalo;
+uniform float uWhole;
+uniform float uFrame;
+uniform vec2 uView;
+varying vec2 vAt;
+float speck(vec2 at) { return fract(52.9829189 * fract(dot(at, vec2(.06711056, .00583715)))); }
+void main() {
+  vec3 light = mix(max(texture2D(uImage, vAt).rgb, 0.), texture2D(uGlow, vAt).rgb / uWhole, uHalo);
+  vec2 off = (vAt - .5) * vec2(min(uView.x / uView.y, 1.), min(uView.y / uView.x, 1.));
+  light *= (1. - .4 * dot(off, off)) * ${f(EXPOSURE)};
+  vec3 tone = light * (${f(CURVE.a)} * light + ${f(CURVE.b)}) / (light * (${f(CURVE.c)} * light + ${f(CURVE.d)}) + ${f(CURVE.e)});
+  tone = sRGBTransferOETF(vec4(clamp(tone, 0., 1.), 1.)).rgb;
+  float grain = speck(gl_FragCoord.xy + 5.588238 * uFrame) + speck(gl_FragCoord.yx + 2.3 + 5.588238 * uFrame) - 1.;
+  tone += grain * (1. / 255. + .012 * tone * (1. - tone));
+  gl_FragColor = vec4(tone, 1.);
+}
+`;
