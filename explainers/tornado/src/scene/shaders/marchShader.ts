@@ -27,6 +27,7 @@ float forward(float c, float g) { return (1. - g * g) / pow(1. + g * g - 2. * g 
 const vec3 BOUNCE = vec3(.15, .17, .135);
 const vec3 LOWSKY = vec3(.4, .55, .74);
 const vec3 HIGHSKY = vec3(.3, .46, .8);
+const vec3 DEEP_TONE = vec3(.74, .88, 1.08);
 const vec3 DUST_TONE = vec3(.44, .355, .265);
 const vec3 RIM_TONE = vec3(1.05, 1.12, 1.2);
 const vec3 LOW_LIGHT = vec3(-.8, -.12, .58);
@@ -35,6 +36,7 @@ const float THICK = .075;
 const float RAIN_STRIDE = 1500.;
 const float SOFT_SKIN = .032;
 const float RIM = 110.;
+const float SHADED = .34;
 const float LUMPY = 900.;
 const vec2 DUST_STRIDE = vec2(.16, .36);
 const int GROUND_TRIES = 16;
@@ -206,13 +208,19 @@ void main() {
       }
       float sun = pathLight(depth + shade) * mix(1., .78, (1. - field.skin) * smoothstep(900., 200., p.y - uUp.x));
       vec3 air = airLight(lit, field.crease, field.skin);
-      vec3 white = SUN_TONE * sun * glint * 1.16 * mix(1., mix(.72, 1.12, smoothstep(.3, .7, field.crease)), field.skin) + air;
+      if (field.skin > 0. && loss > 0.) {
+        float sunward = dot(normalize(p.xz - axisAt(p.y)), normalize(TO_SUN.xz));
+        air *= mix(1., SHADED + (1.1 - SHADED) * smoothstep(-1., .7, sunward), field.skin);
+        sun *= mix(1., SHADED + (1. - SHADED) * smoothstep(-.8, .3, sunward), field.skin);
+      }
+      vec3 warmth = mix(SUN_TONE, DEEP_TONE, smoothstep(.4, 3., depth + shade));
+      vec3 white = warmth * sun * glint * 1.16 * mix(1., mix(.72, 1.12, smoothstep(.3, .7, field.crease)), field.skin) + air;
       if (uInside > 0.) white = wallLight(p, field.crease);
       if (uFlash.w > 0.) {
         vec3 gap = p - uFlash.xyz;
         white += vec3(.72, .8, 1.) * mix(.35, 1.5, field.crease) * uFlash.w * exp(-dot(gap, gap) / (uFlashWide * uFlashWide));
       }
-      vec3 tone = (white * loss + white * DUST_TONE * dust + (SUN_TONE * sun * .8 * glint + air * .9) * rain + RIM_TONE * rim) / whole;
+      vec3 tone = (white * loss + white * DUST_TONE * dust + (warmth * sun * .8 * glint + air * .9) * rain + RIM_TONE * rim) / whole;
       float take = 1. - exp(-whole * stride);
       light += clear * take * tone;
       sum += clear * take * t;

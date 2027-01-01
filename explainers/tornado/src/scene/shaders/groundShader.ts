@@ -58,11 +58,11 @@ vec3 landTone(vec2 p) {
   vec3 tone = mix(outside, around, patchShare(AROUND_BOX, p));
   return closer > 0. ? mix(tone, even(texture(uNearTone, inPatch(NEAR_BOX, p)).rgb), closer) : tone;
 }
-const float PALEST = .13;
+const float PALEST = .098;
 vec3 grown(vec3 tone, float patch_, float clump, float fresh) {
   tone *= mix(1., min(1., PALEST / dot(tone, vec3(.3, .6, .1))), fresh);
   float dry = clamp(.5 + (patch_ - .5) * 1.5 + (clump - .5) * 1.1, 0., 1.);
-  return tone * mix(vec3(.84, .98, .8), vec3(1.3, 1.14, 1.06), mix(.45, dry, fresh));
+  return tone * mix(vec3(.74, 1., .62), vec3(1.18, 1.14, .86), mix(.45, dry, fresh));
 }
 `;
 
@@ -194,7 +194,7 @@ void main() {
   vec3 tone = grown(landTone(at), wavy(at / 540. + .4).g, wild.g, 1.) * mix(.85, 1.2, aPlace.w);
   tone = mix(tone, vec3(.3, .25, .13), seedy * .6);
   vec3 d = normalize(p - cameraPosition);
-  tone *= mix(.66, 1.42, up) * (1. + .9 * pow(max(dot(d, TO_SUN), 0.), 2.) + .7 * (gust - .5));
+  tone *= mix(.68, 1.28, up) * (1. + .9 * pow(max(dot(d, TO_SUN), 0.), 2.) + .7 * (gust - .5));
   vTone = tone * light;
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
 }

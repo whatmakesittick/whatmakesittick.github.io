@@ -39,7 +39,7 @@ vec4 airLitAt(vec3 p) {
   return mix(vec4(0., 1., 1., 1.), litAt(p), inside);
 }
 vec3 airTone(vec4 lit) {
-  return SUN_TONE * exp(-lit.r) * .62 + vec3(.5, .56, .61) * lit.b * .5 + vec3(.34, .44, .58) * lit.g * .2;
+  return SUN_TONE * exp(-lit.r) * .8 + vec3(.47, .54, .66) * lit.b * .5 + vec3(.34, .44, .58) * lit.g * .2;
 }
 float clearAir(float far) { return exp(-min(far, DAMP_REACH) * uDamp.x); }
 vec3 airAhead(vec3 eye, vec3 d, float far) {
@@ -75,7 +75,7 @@ vec2 axisAt(float y) {
 float radiusAt(float y) {
   float u = clamp(y / uFunnel.w, 0., 1.);
   float flare = smoothstep(.66, 1., u);
-  float r = uFunnel.x + (uFunnel.y - uFunnel.x) * (.36 * u + .64 * pow(u, 2.4)) + uFunnel.y * 1.15 * flare * flare * (1. - uBend.z);
+  float r = uFunnel.x + (uFunnel.y - uFunnel.x) * (.55 * u + .45 * pow(u, 2.4)) + uFunnel.y * 1.15 * flare * flare * (1. - uBend.z);
   float tip = uFunnel.z;
   return r * sqrt(smoothstep(tip - 5., tip + 170. + max(tip, 0.) * .5, y));
 }
