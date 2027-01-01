@@ -15,8 +15,10 @@ import {
   ShaderMaterial,
   Texture,
   Vector2,
+  Vector3,
 } from 'three';
-import type { IUniform } from 'three';
+import type { IUniform, PerspectiveCamera } from 'three';
+import { toRadians } from '@core/math';
 import { seededRandom } from '@core/random';
 import { ResourceTracker } from '@core/scene/resources';
 import { buildFarm, buildTrees } from '../geometry/farm';
@@ -40,6 +42,7 @@ import type { Quality } from './clouds';
 
 export interface Ground {
   readonly root: Group;
+  fit(camera: PerspectiveCamera, aboveM: number): void;
   dispose(): void;
 }
 
@@ -157,6 +160,15 @@ function hung(image: ImageBitmap, quality: Quality, tiled: boolean): Texture {
   return texture;
 }
 
+const GRASS_SEEN_M = 120;
+const LEVEL = 0.02;
+
+export function looksDown(camera: PerspectiveCamera): boolean {
+  const { y } = camera.getWorldDirection(new Vector3());
+  const below = Math.sqrt(1 - y * y) * Math.tan(toRadians(camera.fov) / 2);
+  return y - below < LEVEL;
+}
+
 export function buildGround(
   quality: Quality,
   shared: Record<string, IUniform>,
@@ -202,7 +214,7 @@ export function buildGround(
     { vertexShader: GROUND_VERTEX, fragmentShader: GROUND_FRAGMENT },
     { ...tones, uTurf: hang(turf, true) },
   );
-  LAWNS[quality].forEach((lawn, index) =>
+  const lawns = LAWNS[quality].map((lawn, index) =>
     add(
       `grass${index}`,
       lawnGeometry(lawn, 31 + index),
@@ -249,6 +261,12 @@ export function buildGround(
   });
   return {
     root,
+    fit(camera, aboveM) {
+      const isGrassSeen = aboveM < GRASS_SEEN_M && looksDown(camera);
+      lawns.forEach((lawn) => {
+        lawn.visible = isGrassSeen;
+      });
+    },
     dispose() {
       root.removeFromParent();
       tracker.dispose();
