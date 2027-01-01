@@ -1,0 +1,312 @@
+{
+  "meta": {
+    "title": "O que faz um vulcão entrar em erupção",
+    "eyebrow": "Kīlauea, Havaí",
+    "tagline": "Em fevereiro de 2026, a lava saía do Kīlauea a mais de 300 km/h. Acompanhe o magma das profundezas até a cratera e descubra como o gás lança a lava a 395 metros de altura.",
+    "description": "Acompanhe o magma em 3D por dentro do Kīlauea, das profundezas até a cratera, e descubra como o gás lança a lava a 395 metros de altura.",
+    "summary": "A lava sai do chão a mais de 300 km/h. Acompanhe o magma do Kīlauea de 1,5 km de profundidade até o topo de uma fonte de 395 metros.",
+    "socialAlt": "Duas fontes de lava brilham ao anoitecer no topo do Kīlauea, que aparece em corte e mostra o magma no fundo da rocha, ao lado do título “O que faz um vulcão entrar em erupção”"
+  },
+  "stage": {
+    "label": "Modelo interativo do topo do Kīlauea, com o solo aberto em corte até cerca de 6 km de profundidade",
+    "gauge": "Leituras do modelo"
+  },
+  "gauge": {
+    "tilt": "Inclinação do solo",
+    "chart": "Curva da inclinação do solo. Ela sobe ao longo dos dias calmos, cai enquanto a fonte jorra e volta a subir quando a fonte para. O ponto marca o momento mostrado.",
+    "short": "Inclinação"
+  },
+  "timeline": {
+    "label": "Linha do tempo da erupção",
+    "phases": "Ir para uma etapa da erupção",
+    "speed": "Velocidade de reprodução",
+    "describe": "{{time}}: {{detail}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}} vezes a velocidade normal",
+    "trial": "Sua velocidade de saída",
+    "phase": {
+      "refill": "Dias calmos",
+      "overflow": "Transbordamentos",
+      "fountain": "Fonte de lava",
+      "stop": "O fim"
+    },
+    "jump": {
+      "refill": "Ir para os dias calmos",
+      "overflow": "Ir para o primeiro pequeno transbordamento",
+      "fountain": "Ir para o começo da fonte de lava",
+      "stop": "Ir para os minutos em que a fonte para"
+    },
+    "detail": {
+      "refill": "chega magma novo de baixo, e o solo sobe devagar",
+      "overflow": "a lava sobe até as bocas, transborda e volta a descer",
+      "fountain": "duas fontes de lava jorram da cratera, e o solo desce",
+      "stop": "as fontes param, e o solo começa a subir de novo"
+    },
+    "record": {
+      "episode43": "10 de março de 2026",
+      "iki1959": "Kīlauea Iki, 1959"
+    },
+    "otherWind": "Vento de 10 de março"
+  },
+  "controls": {
+    "label": "Controles do modelo",
+    "look": "Vista",
+    "lookOptions": {
+      "whole": "Por fora",
+      "cut": "Em corte"
+    },
+    "watchOptions": {
+      "froth": "A espuma no conduto",
+      "overflow": "Um pequeno transbordamento",
+      "stop": "Ver a fonte parar",
+      "ride": "Seguir o magma"
+    },
+    "launchOptions": {
+      "episode42": "15 de fevereiro de 2026, 395 m",
+      "episode43": "10 de março de 2026, 538 m",
+      "iki1959": "1959, cerca de 580 m"
+    },
+    "windOptions": {
+      "trade": "Vento alísio, 15 de fevereiro",
+      "southwest": "Vento de sudoeste, 10 de março"
+    },
+    "volcanoOptions": {
+      "helens": "Monte Santa Helena, 1980",
+      "pinatubo": "Pinatubo, 1991",
+      "kilauea": "Kīlauea, 2026"
+    },
+    "groups": {
+      "watch": "Escolha o que ver",
+      "launch": "Escolha uma fonte de lava",
+      "wind": "Escolha um vento",
+      "stop": "Ver o fim da fonte",
+      "volcano": "Escolha um vulcão"
+    },
+    "views": {
+      "ground": {
+        "name": "Movimento do solo",
+        "short": "Solo",
+        "hint": "Mostrar como o solo sobe e desce, com o movimento 1.000 vezes maior"
+      },
+      "cloud": {
+        "name": "Nuvem de gás e cinzas",
+        "short": "Nuvem",
+        "hint": "Mostrar a nuvem de gás e cinzas"
+      },
+      "labels": {
+        "name": "Rótulos",
+        "short": "Rótulos",
+        "hint": "Mostrar os nomes das partes (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Hora no Havaí",
+    "height": "Altura da fonte",
+    "output": "Lava por segundo",
+    "shown": "Na imagem",
+    "column": "Altura da coluna"
+  },
+  "units": {
+    "dateTime": "{{date}}, {{time}}",
+    "metres": "{{value}} m",
+    "noFountain": "sem fonte",
+    "perSecond": "cerca de {{value}} m³",
+    "little": "pouca",
+    "none": "nenhuma",
+    "unknown": "não calculada",
+    "tilt": "{{value}} µrad",
+    "tiltOf": "{{value}} de {{level}} µrad",
+    "centimetres": "cerca de {{value}} cm",
+    "percent": "{{value}}%",
+    "day": "Dia {{day}}, {{date}}",
+    "dayOver": "os dias calmos acabaram",
+    "depth": "{{value}} m abaixo da boca",
+    "above": "{{value}} m acima da boca",
+    "atVent": "na boca do conduto",
+    "pressure": "cerca de {{value}} vezes a pressão normal do ar",
+    "airPressure": "pressão normal do ar",
+    "density": "cerca de {{value}} kg",
+    "froth": {
+      "melt": "líquido, ainda sem bolhas",
+      "bubbles": "espuma com bolhas que crescem",
+      "torn": "gotas levadas pelo gás quente"
+    },
+    "launch": "{{speed}} m/s, {{kmh}} km/h",
+    "seconds": "cerca de {{value}} s",
+    "minutes": "cerca de {{value}} min",
+    "underMinute": "menos de um minuto",
+    "piece": {
+      "spatter": "respingos de lava",
+      "cinder": "escória",
+      "pumice": "pedra-pomes",
+      "reticulite": "reticulito",
+      "hair": "cabelos de Pele"
+    },
+    "size": {
+      "centimetres": "cerca de {{value}} cm de largura",
+      "thin": "cerca de {{value}} mm de espessura"
+    },
+    "lands": {
+      "metres": "a cerca de {{value}} m da boca",
+      "kilometres": "a cerca de {{value}} km da boca"
+    },
+    "window": "de {{from}} a {{to}}",
+    "tooEarly": "ainda é cedo para saber",
+    "realLater": "leve o controle até o último dia",
+    "column": {
+      "height": {
+        "kilauea": "395 m de lava",
+        "helens": "mais de 24 km de cinzas",
+        "pinatubo": "35 km de cinzas"
+      },
+      "magma": {
+        "kilauea": "fluido",
+        "helens": "viscoso",
+        "pinatubo": "viscoso"
+      },
+      "water": {
+        "kilauea": "cerca de 0,4%",
+        "helens": "cerca de 4%",
+        "pinatubo": "cerca de 6%"
+      },
+      "amount": {
+        "kilauea": "cerca de 0,01 km³",
+        "helens": "cerca de 1 km³",
+        "pinatubo": "mais de 5 km³"
+      }
+    },
+    "kilometres": "{{value}} km"
+  },
+  "chapters": {
+    "reservoir": {
+      "day": "Tempo desde a fonte de lava anterior",
+      "first": "Fim da fonte anterior",
+      "last": "Começo da próxima",
+      "tilt": "Inclinação do solo desde então",
+      "rim": "Elevação da borda da cratera",
+      "scale": "A montanha, as fontes e a profundidade dos reservatórios estão na mesma escala. Só o movimento do solo aparece 1.000 vezes maior, e o conduto está bem mais largo do que deveria, porque o verdadeiro é tão estreito que você nem o enxergaria aqui. Ninguém nunca viu o vulcão por dentro, então as curvas do conduto, o lugar exato dos reservatórios e o tamanho do núcleo líquido de cada um são palpites nossos. O relógio também não anda sempre no mesmo ritmo. Como 22 dias e os últimos minutos precisam caber na mesma barra, os dias calmos passam voando, e deixamos as noites de fora."
+    },
+    "gas": {
+      "depth": "Onde o magma está",
+      "deep": "No reservatório",
+      "vent": "Na boca do conduto",
+      "pressure": "Pressão",
+      "bubbles": "Parte ocupada por bolhas",
+      "density": "Peso de um metro cúbico",
+      "state": "Aparência",
+      "scale": "A imagem redonda mostra só alguns centímetros do conduto, ampliados. Calculamos a pressão a partir do peso do magma que está por cima, como se ele estivesse parado. O magma de verdade também sofre o atrito da rocha enquanto sobe, por isso as profundidades mostradas aqui são uma boa estimativa, e não uma medição. A subida pelo conduto é muito mais rápida que a do magma de verdade, e o que você vê no caminho foi criado por nós."
+    },
+    "height": {
+      "launch": "Velocidade de saída",
+      "slow": "Devagar",
+      "fast": "Rápido",
+      "height": "Altura que a lava alcança",
+      "air": "Tempo de subida e descida",
+      "scale": "Não levamos em conta a resistência do ar, então a lava de verdade precisa sair ainda mais rápido do que o controle indica. As alturas de 15 de fevereiro foram medidas, mas o jeito como as fontes oscilam foi criado por nós. A fonte de 1959 não ficava aqui, e sim em Kīlauea Iki, uma cratera bem próxima. Na comparação com a piscina, usamos 2.500 m³ de água."
+    },
+    "fallout": {
+      "piece": "O que cai",
+      "heavy": "Pedaços pesados",
+      "light": "Fios de vidro",
+      "size": "Tamanho",
+      "lands": "Onde cai",
+      "falls": "Tempo no ar",
+      "scale": "As distâncias vêm de um modelo simples, feito por nós, com um único vento constante. Por isso, elas dão só uma ideia aproximada. Para 10 de março, tivemos que supor a força do vento, que era fraco. O pedaço que aparece acima do lugar da queda está desenhado muito maior do que é. Quando ele cai fora da imagem, uma seta mostra para que lado."
+    },
+    "forecast": {
+      "day": "Tempo desde a fonte de lava anterior",
+      "first": "5º dia de calma",
+      "last": "A fonte começa",
+      "tilt": "Inclinação recuperada",
+      "window": "Nossa previsão",
+      "real": "Início real",
+      "chart": "Gráfico da inclinação do solo do fim de janeiro a 20 de fevereiro, com uma linha tracejada que prolonga a subida recente até o nível da vez anterior",
+      "legendMeasured": "medições",
+      "legendLine": "nossa linha",
+      "legendWindow": "nossa previsão",
+      "scale": "Traçamos a linha do jeito que o observatório descreve, mas com uma única medição por dia. Nas previsões dele, entram mais medições. Da lava por segundo, só foram publicados o valor máximo e a média, então a curva entre os dois é nossa. Quando o relógio chega ao fim, o modelo volta aos dias calmos antes desta mesma fonte e começa de novo."
+    },
+    "others": {
+      "height": "Altura",
+      "magma": "Magma",
+      "water": "Água no magma",
+      "amount": "Material expelido",
+      "scale": "As duas colunas de cinzas têm aqui a altura real, mas o lugar e a largura delas foram escolha nossa. A porcentagem de água se refere ao peso. As quantidades servem só para uma comparação aproximada, porque a cinza solta ocupa mais espaço do que a lava."
+    }
+  },
+  "parts": {
+    "upperReservoir": "reservatório superior",
+    "mainReservoir": "reservatório principal",
+    "conduit": "conduto",
+    "mantle": "magma novo, vindo do manto",
+    "southVent": "boca sul",
+    "northVent": "boca norte",
+    "southFountain": "fonte sul",
+    "northFountain": "fonte norte",
+    "plume": "pluma vulcânica",
+    "crater": "cratera Halemaʻumaʻu",
+    "lavaFill": "lava acumulada desde 2020",
+    "uekahuna": "Uēkahuna",
+    "groundLift": "movimento do solo, 1.000 vezes maior",
+    "firstBubbles": "primeiras bolhas de vapor de água",
+    "fragmentation": "fragmentação",
+    "closeUp": "imagem ampliada",
+    "nearZone": "a maior parte da tefra cai aqui dentro",
+    "landing": "cai aqui",
+    "pahala": "para Pāhala, a cerca de 30 km",
+    "hilo": "para Hilo",
+    "helens": "Monte Santa Helena, 1980: mais de 24 km",
+    "pinatubo": "Pinatubo, 1991: 35 km"
+  },
+  "sections": {
+    "reservoir": {
+      "title": "Onde o Kīlauea guarda o magma",
+      "p1": "Você está vendo o topo do Kīlauea, um vulcão do Havaí, ao anoitecer de 15 de fevereiro de 2026. Desde o começo da tarde, duas fontes de lava jorram para o alto. Elas ficam na beira de uma cratera larga chamada Halemaʻumaʻu, que na tradição havaiana é a morada de Pele, a divindade dos vulcões. Recortamos do solo um bloco de 8 km de largura e 6 km de profundidade, para você ver de onde vem tanta lava. Enquanto a rocha derretida está debaixo da terra, ela se chama <strong>magma</strong>. Só quando sai é que passa a se chamar <strong>lava</strong>.",
+      "p2": "As duas manchas que brilham lá no fundo, dentro da rocha, são os <strong>reservatórios de magma</strong>. Talvez você imagine duas cavernas cheias de líquido, mas o que existe ali é rocha quente encharcada de magma, como uma esponja cheia de água. Só um pequeno núcleo, no meio, é todo líquido. O reservatório superior fica cerca de 1 a 2 km abaixo da cratera, e o principal, a uns 3 a 5 km de profundidade. Um tubo estreito, o <strong>conduto</strong>, liga o de cima às fontes. Já o magma se forma bem mais fundo, a muitas dezenas de quilômetros, no manto da Terra, a camada grossa de rocha quente que fica sob a crosta. Esta imagem nem chega até lá.",
+      "p3": "De dezembro de 2024 a dezembro de 2026, o Kīlauea lançou fontes como estas mais de 50 vezes. A maioria das fontes acabou em menos de 12 horas, e depois o vulcão costumava ficar quieto por dias ou semanas. Mas a calma era só na superfície. Aqui embaixo continua chegando magma novo, primeiro ao reservatório principal e depois ao superior. Com isso, o superior incha, e o solo acima dele sobe, como se o vulcão estivesse enchendo o peito de ar. Arraste o controle pelos 22 dias calmos antes desta fonte e fique de olho no solo.",
+      "p4": "Se você estivesse lá, teria percebido? A borda da cratera subiu só uns 3 a 5 cm, a largura de dois ou três dedos, e você só vê isso aqui porque desenhamos o movimento 1.000 vezes maior. Para captar algo tão pequeno num vulcão desse tamanho, os cientistas usam um <strong>inclinômetro</strong>, um aparelho que sente quando o solo se inclina, por menos que seja. Ele mede em <strong>microrradianos</strong>, abreviados como µrad. Imagine uma viga de 1 km de comprimento: se você levantar uma das pontas em 1 mm, ela se inclina um microrradiano. Enquanto o reservatório superior enchia, o solo ao lado dele foi se inclinando devagar para fora, até chegar a cerca de 31 microrradianos.",
+      "p5": "A pequena curva que aparece na imagem acompanha essa <strong>inclinação</strong> o tempo todo. Ela sobe durante semanas e, assim que a lava começa a jorrar, cai em questão de horas. Ou seja, o solo revela quando o magma está se acumulando lá embaixo. Mas o que é que lança a lava a centenas de metros de altura? Para descobrir, você precisa olhar dentro do conduto."
+    },
+    "gas": {
+      "title": "Como o gás lança a lava para o alto",
+      "p1": "Quem faz a maior parte do trabalho é o gás, que já vem dentro do próprio magma. Cerca de 0,4% do peso do magma é água. Pode parecer estranho numa rocha derretida a mais de 1.000 °C, mas lá no fundo a pressão é tão alta que a água não consegue virar vapor. Ela fica dissolvida no magma, como o gás numa garrafa fechada de refrigerante. Esse gás você também não vê, até alguém abrir a garrafa. Aí a pressão cai e, de repente, surgem bolhas por todo lado.",
+      "p2": "Com o magma que sobe acontece a mesma coisa. Você está olhando para dentro do conduto, o tubo que vai do reservatório superior até a <strong>boca</strong>, a abertura no solo por onde a lava sai. A imagem redonda ao lado mostra como é o magma nesta profundidade. Primeiro, arraste o controle de volta até o reservatório e depois suba devagar, junto com o magma. Quanto mais alto ele chega, menos magma há por cima fazendo peso, e por isso a pressão vai caindo.",
+      "p3": "Percebeu como as bolhas demoram a aparecer? Por mais de um quilômetro, o magma tem sempre a mesma aparência. Outro gás, o gás carbônico, já escapou quase todo bem mais embaixo, mas a água continua dissolvida até as últimas centenas de metros. No nosso modelo, as primeiras bolhas de vapor surgem cerca de 350 m abaixo da boca, e daí em diante tudo se acelera. As bolhas deixam o magma mais leve, então ele sobe mais rápido. Com isso, a pressão também cai mais rápido, e as bolhas crescem ainda mais. Apenas uns 50 m acima, o magma já virou espuma, e três quartos dela são gás.",
+      "p4": "É mais do que a espuma aguenta. As paredes finas entre as bolhas se rompem, e ela se despedaça em gotas incandescentes, que o gás quente leva consigo. Isso se chama <strong>fragmentação</strong>. Talvez você pense que ela acontece lá fora, no ar, mas é dentro do conduto, no nosso modelo quase 300 m abaixo da boca. Então a lava já sai do solo borrifada, um pouco como a tinta de uma lata de spray.",
+      "p5": "Só que a primeira lava a sair não é lançada para o alto. Ela ficou parada no conduto desde a fonte anterior e perdeu a maior parte do gás, por isso tampa o magma novo como uma rolha tampa uma garrafa. Antes que o magma a empurre para fora de vez, essa lava velha sobe até a boca, transborda e volta a descer. Nas 24 horas antes desta fonte, isso aconteceu umas doze vezes. Aperte “Um pequeno transbordamento” para ver como é e “A espuma no conduto” para voltar para cá. Por que a lava sobe e desce assim? E o que, exatamente, faz a fonte enfim começar? Os cientistas ainda estão estudando isso."
+    },
+    "height": {
+      "title": "A lava sai do chão a mais de 300 km/h",
+      "p1": "São 15:51, a lava jorra há duas horas, e a fonte da <strong>boca sul</strong> chegou ao ponto mais alto: 395 m. E essa medida só vai até onde a fonte ainda é um jato contínuo. Pedaços soltos de lava voam mais alto ainda. Até a fonte menor, a da <strong>boca norte</strong>, chegou a 335 m uma hora atrás.",
+      "p2": "A que velocidade a lava precisa sair para chegar lá em cima? A cerca de 88 metros por segundo. Isso dá mais de 300 km/h, mais ou menos a velocidade dos trens mais rápidos do Japão. Depois que ela sai da boca, quase nada mais a empurra, então ela vai perdendo velocidade, fica um instante parada no topo e cai de volta. A viagem inteira leva uns 18 segundos. Arraste o controle para escolher você mesmo a velocidade.",
+      "p3": "Experimente com metade da velocidade. A 44 metros por segundo, seria de esperar metade da altura, mas a lava só chega a cerca de 100 m, ou seja, um quarto. O contrário também vale: um pouco mais de velocidade faz uma grande diferença. Em 10 de março de 2026, a boca sul lançou lava a 538 m de altura, o recorde dos dois primeiros anos desta erupção. Para isso, a lava só precisou sair cerca de 15 metros por segundo mais rápido do que em 15 de fevereiro. A fonte mais alta já medida no Kīlauea chegou a cerca de 580 m, em 1959. Aperte as datas para ver cada uma dessas fontes, ou “Seguir o magma” para percorrer com ele o caminho até a superfície.",
+      "p4": "A cor revela a temperatura da lava. O amarelo indica cerca de 1.000 a 1.200 °C, o laranja, de 800 a 1.000 °C, e o vermelho, só de 600 a 800 °C. É por isso que a fonte brilha mais no meio, enquanto os pedaços que caem pelos lados esfriam no caminho, ficam vermelhos e, no fim, parecem pretos. E a quantidade de lava é enorme. No auge, por volta das 15:00, saíam cerca de 780 metros cúbicos por segundo, o bastante para encher uma piscina olímpica em uns 3 segundos. Para onde vai tudo isso?"
+    },
+    "fallout": {
+      "title": "O que cai do céu perto do Kīlauea",
+      "p1": "A maior parte da lava não vai longe. Mais de 95% dela cai perto das bocas, e boa parte ainda está tão quente que continua escorrendo pelo fundo da cratera. Um pouco dela foi se amontoando e formou um cone ao lado das bocas. Mas uma pequena parte é tão leve que o gás quente a carrega para o alto, até a nuvem, que os vulcanólogos chamam de <strong>pluma vulcânica</strong>. Às 15:00, a pluma tem 10.600 m de altura, mais de 25 vezes a altura das fontes, e tudo o que há de sólido nela, uma hora ou outra, tem que descer de novo.",
+      "p2": "Todos os pedaços que um vulcão lança no ar são chamados de <strong>tefra</strong>, dos maiores blocos até a cinza mais fina. A distância que um pedaço percorre depende de quanto tempo ele fica no ar. Um pedaço pesado cai depressa, e o vento mal tem tempo de levá-lo. Já um pedaço leve desce devagar e pode ir longe. Neste dia sopra o <strong>vento alísio</strong>, o vento constante do nordeste que é o mais comum por aqui. Arraste o controle dos pedaços pesados até os fios de vidro e veja onde cada um cai.",
+      "p3": "O controle passa por cinco tipos de tefra. Os <strong>respingos de lava</strong> caem ainda moles, bem ao lado da boca, e por isso grudam uns nos outros. A <strong>escória</strong> é cheia de bolhas, e a <strong>pedra-pomes</strong> tem tantas que boia na água. A rocha mais leve de todas é o <strong>reticulito</strong>, com até 98% de bolhas. Seria de esperar que ele boiasse melhor do que todas as outras, mas ele afunda, porque as bolhas são abertas e se enchem de água.",
+      "p4": "Na ponta do controle aparecem os <strong>cabelos de Pele</strong>, que levam o nome da divindade cuja morada é esta cratera. Quando a lava derretida se despedaça no ar, ela se estica em fios finos, que esfriam e viram vidro. Muitas vezes, eles têm menos de 1 mm de espessura, mas podem ter mais de 1 m de comprimento, e o vento consegue levá-los a 15 km ou mais. Alguns fios desta fonte caíram em Pāhala, a cerca de 30 km daqui. Eles brilham como cabelos dourados, mas é melhor não tocar neles, porque lascas minúsculas desse vidro podem entrar na pele e nos olhos.",
+      "p5": "Em 10 de março de 2026, o vento era outro. Soprava fraco, do sudoeste, e levou a tefra para o lado oposto, onde há visitantes e moradores. Em Uēkahuna, o ponto mais alto do vulcão, acumularam-se de 10 a 18 cm de tefra, e foi preciso fechar um trecho de uma rodovia. Aperte um vento e depois o outro para comparar onde cai o mesmo pedaço.",
+      "p6": "Nem tudo na pluma é sólido. Ela também carrega um gás, o dióxido de enxofre, e, enquanto as fontes jorram, o vulcão solta pelo menos dez vezes a quantidade de um dia calmo. No ar, esse gás se transforma numa névoa chamada <strong>vog</strong>, abreviação em inglês de smog vulcânico, que pode dificultar a respiração de quem está no caminho do vento. Para quem mora aqui, ajuda muito saber quando vem a próxima fonte de lava."
+    },
+    "forecast": {
+      "title": "Como prever a próxima fonte de lava",
+      "p1": "É tarde da noite, ainda em 15 de fevereiro, e as fontes jorram há mais de oito horas. Desde o começo, o solo acima do reservatório superior vem descendo, porque o magma que o sustentava agora é lançado ao ar em forma de lava. Quando as fontes pararem, a inclinação terá caído cerca de 34 microrradianos, um pouco mais do que tinha subido nos 22 dias anteriores. Ou seja, o que levou três semanas para se acumular some em menos de dez horas.",
+      "p2": "O fim chega de repente. Às 23:33, a fonte sul ainda tem 180 m de altura. Quatro minutos depois, não existe mais. Passa mais um minuto e a fonte norte também para, e nas bocas só restam pequenas chamas de gás queimando. Nesses mesmos minutos, o solo, que vinha descendo havia quase dez horas, volta a subir. Ninguém sabe ao certo o que faz uma fonte acabar. Se você perdeu o momento, aperte “Ver a fonte parar”.",
+      "p3": "Então, quando vem a próxima? Os cientistas do Observatório Vulcanológico do Havaí acompanham a inclinação, porque muitas vezes a fonte seguinte começa quando o solo volta mais ou menos ao nível da vez anterior. Eles traçam uma linha pelas últimas medições, prolongam essa linha até chegar a esse nível e veem em que dias isso deve acontecer. Aqui você pode fazer o mesmo. O controle leva você de volta aos 22 dias calmos antes desta fonte e, para cada dia, o gráfico traça a linha.",
+      "p4": "Viu como a previsão vai mudando? No quinto dia de calma, ela indica algum dia entre 5 e 7 de fevereiro, mas a fonte de verdade só veio mais de uma semana depois. O solo sobe mais rápido nos primeiros dias e depois perde o ritmo, por isso uma linha traçada cedo fica íngreme demais. Aos poucos, a previsão vai sendo empurrada para mais tarde e, a partir do 17º dia de calma, já inclui a data certa, 15 de fevereiro. O observatório também acertou: em 12 de fevereiro, esperava a fonte entre os dias 13 e 17.",
+      "p5": "Mesmo assim, esse nível é só uma referência, e a fonte não começa automaticamente quando o solo chega lá. Algumas fontes começaram um pouco abaixo dele, outras um pouco acima. E em setembro e outubro de 2026 o solo se mexeu de um jeito tão irregular que, por semanas, a inclinação não permitiu previsão nenhuma. Depois desta fonte, passaram-se de novo cerca de 22 dias, e então veio aquela que chegou a 538 m. Parece enorme, mas é minúsculo perto do que alguns outros vulcões fazem."
+    },
+    "others": {
+      "title": "Por que alguns vulcões explodem",
+      "p1": "Esta cena nunca aconteceu. Só colocamos duas erupções lado a lado para você comparar o tamanho delas. A coluna cinzenta é a nuvem de cinzas do monte Santa Helena, um vulcão no noroeste dos Estados Unidos, com a altura que tinha em 18 de maio de 1980: mais de 24 km. Ela subiu tudo isso em menos de 15 minutos. Agora olhe para o pé da coluna. Aquele pequeno brilho são as duas fontes do Kīlauea, que lançam lava a centenas de metros de altura. Por que um vulcão faz uma fonte, enquanto outro explode?",
+      "p2": "Os dois são movidos pela mesma coisa: a água que vira bolhas enquanto o magma sobe. Só que o magma do monte Santa Helena tinha cerca de dez vezes mais água, uns 4% do peso. Além disso, era muito mais viscoso, ou seja, escorria com mais dificuldade, porque continha mais <strong>sílica</strong>, o principal ingrediente do vidro: cerca de 64%, contra cerca de 52% no Kīlauea. No magma fluido, as bolhas conseguem crescer e soltar o gás, então a espuma só se desfaz em gotas moles. No magma viscoso, as bolhas ficam presas. A pressão dentro delas continua alta, até que elas estouram e reduzem o magma a uma cinza fina.",
+      "p3": "Então magma viscoso sempre explode? Não, e em junho de 1991 o Pinatubo, nas Filipinas, mostrou por quê. No começo, o magma saiu devagar e se amontoou num domo inofensivo, porque o gás tinha escapado no caminho, como num refrigerante esquecido aberto. Depois subiu mais desse mesmo magma, só que ainda com o gás dentro. Em 15 de junho, o vulcão explodiu. As cinzas subiram a 35 km de altura, e saíram mais de 5 quilômetros cúbicos de material, mais de 400 vezes o que o Kīlauea expeliu em 15 de fevereiro. Aperte “Pinatubo, 1991” para ver essa coluna.",
+      "p4": "Mas não pense que o Kīlauea é inofensivo. Em 1790 ele também explodiu, e nuvens quentes de gás e cinzas mataram várias centenas de pessoas. Em 1924, teve explosões durante 17 dias, que lançaram blocos de muitas toneladas a até um quilômetro de distância. Por muito tempo se pensou que a causa era a água subterrânea, que teria entrado no vulcão e virado vapor, mas hoje os cientistas já não têm tanta certeza, e a questão continua em aberto.",
+      "p5": "Agora aperte “Kīlauea, 2026” e arraste a linha do tempo embaixo do modelo até o fim, às três da manhã. A essa altura, a lava no fundo da cratera já tem uma crosta escura, há pequenas chamas de gás nas bocas, e parece que tudo acabou. Mas o solo já voltou a subir. Bem abaixo da cratera, está chegando magma novo, e com ele vem a caminho a próxima fonte de lava."
+    }
+  }
+}

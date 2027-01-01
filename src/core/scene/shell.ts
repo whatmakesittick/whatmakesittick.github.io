@@ -41,6 +41,7 @@ export interface SceneOptions {
   highlight?: MaterialLibraryOptions;
   gaugeSide?: GaugeSide;
   occlusionHitFilter?: OcclusionHitFilter;
+  filmed?: boolean;
 }
 
 export interface SceneShell {
@@ -89,7 +90,7 @@ export function* createSceneHost(
   scheme: Scheme,
   options: SceneOptions = {},
 ): Steps<SceneHost> {
-  const viewport = createViewport(container);
+  const viewport = createViewport(container, options.filmed);
   yield;
   const scene = createScene(options, scheme);
   const lighting = createLighting(scene, viewport.renderer, scheme);
@@ -173,14 +174,14 @@ export function* createSceneHost(
     invalidate();
     cancelWarmUp();
     cancelWarmUp = afterFirstFrameWhenIdle(() =>
-      materials.compileFadedVariants(() => viewport.renderer.compileAsync(scene, rig.camera)),
+      materials.compileFadedVariants(() => viewport.compile(scene, rig.camera)),
     );
   };
 
   return {
     shell,
     start: (playback) => {
-      void viewport.renderer.compileAsync(scene, rig.camera).then(() => run(playback));
+      void viewport.compile(scene, rig.camera).then(() => run(playback));
     },
     dispose: () => {
       disposed = true;

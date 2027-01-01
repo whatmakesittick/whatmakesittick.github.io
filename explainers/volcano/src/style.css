@@ -1,0 +1,301 @@
+:root {
+  --volcano-fountain: #ff8a4c;
+  --volcano-measured: #efe7d8;
+  --volcano-line: #7fe0d0;
+  --volcano-window: #7fc0d8;
+}
+
+:root[data-theme='light'] {
+  --volcano-fountain: #a43e0c;
+  --volcano-measured: #1a1b1e;
+  --volcano-line: #0f6457;
+  --volcano-window: #1f6078;
+}
+
+@media (max-width: 899px) {
+  .scene-label__text {
+    width: max-content;
+    max-width: 10.9em;
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
+.chapter .readouts :is(dt, dd) {
+  hyphenate-limit-chars: 14;
+  text-wrap: balance;
+}
+
+.chapter :is(.chip-row, .readouts) + p {
+  margin-top: 18px;
+}
+
+.chapter .aside {
+  margin: 0 0 16px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.chip:is([data-action='watch'], [data-action='launch'], [data-action='volcano']) {
+  --tone: var(--volcano-fountain);
+}
+
+.chip[data-action='wind'] {
+  --tone: var(--volcano-window);
+}
+
+.range-widget__readouts
+  > :has(
+    [data-readout='depthState'],
+    [data-readout='depthPressure'],
+    [data-readout='forecastWindow']
+  ) {
+  grid-column: 1 / -1;
+}
+
+.speed-field .field-value-note {
+  display: none;
+}
+
+.ride-caption {
+  position: absolute;
+  top: 20px;
+  right: 72px;
+  left: 20px;
+  z-index: 1;
+  display: grid;
+  gap: 2px;
+  color: #fff;
+  text-shadow:
+    0 1px 3px rgb(0 0 0 / 0.7),
+    0 0 22px rgb(0 0 0 / 0.6);
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.ride-caption[data-hidden] {
+  opacity: 0;
+}
+
+.ride-caption__place {
+  font-size: clamp(1rem, 0.78rem + 1.1vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.ride-caption__state {
+  max-width: calc(100% - 48px);
+  font-size: clamp(0.875rem, 0.8rem + 0.35vw, 1.0625rem);
+  font-weight: 600;
+}
+
+.gauge-tilt__room {
+  display: grid;
+  height: 0;
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.gauge-tilt__room > * {
+  grid-area: 1 / 1;
+}
+
+.gauge-tilt__caption {
+  display: grid;
+  gap: 1px;
+  margin-bottom: 6px;
+}
+
+.gauge-tilt__name,
+.gauge-tilt__short-name {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.gauge-tilt__short-name {
+  display: none;
+  line-height: 1.2;
+}
+
+.gauge-tilt__value {
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.gauge-tilt__chart {
+  display: block;
+  width: 180px;
+  height: 64px;
+  transition: opacity 0.2s ease;
+}
+
+.gauge[data-other-picture] .gauge-tilt__chart {
+  opacity: 0.4;
+}
+
+:root:has(.gauge[data-other-picture]) .dock-status [data-status='name'] {
+  width: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.dock-status > * {
+  white-space: nowrap;
+}
+
+@container (max-width: 620px) {
+  .gauge {
+    --gauge-min-width: 88px;
+
+    padding: 6px;
+  }
+
+  .gauge-tilt__room,
+  .gauge-tilt__name,
+  .gauge-tilt__value {
+    display: none;
+  }
+
+  .gauge-tilt__caption {
+    margin-bottom: 2px;
+  }
+
+  .gauge-tilt__short-name {
+    display: block;
+  }
+
+  .gauge-tilt__chart {
+    width: 88px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 899px) {
+  .page .gauge {
+    --gauge-min-width: 88px;
+
+    display: flex;
+    padding: 6px;
+  }
+
+  .gauge .readouts,
+  .gauge-tilt__room,
+  .gauge-tilt__name,
+  .gauge-tilt__value {
+    display: none;
+  }
+
+  .gauge > .gauge-tilt {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .gauge-tilt__caption {
+    margin-bottom: 2px;
+  }
+
+  .gauge-tilt__short-name {
+    display: block;
+  }
+
+  .gauge-tilt__chart {
+    width: 88px;
+    height: 40px;
+  }
+}
+
+.tilt-graph {
+  max-width: 480px;
+  margin: 20px 0 16px;
+}
+
+.tilt-graph__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 11;
+}
+
+.tilt-graph__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.tilt-graph__legend [data-series]::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 3px;
+  margin-right: 6px;
+  border-radius: 2px;
+  vertical-align: middle;
+  background: var(--series);
+}
+
+.tilt-graph__legend [data-series='measured'] {
+  --series: var(--volcano-measured);
+}
+
+.tilt-graph__legend [data-series='line'] {
+  --series: repeating-linear-gradient(90deg, var(--volcano-line) 0 6px, transparent 6px 10px);
+}
+
+.tilt-graph__legend [data-series='window'] {
+  --series: color-mix(in srgb, var(--volcano-window) 45%, transparent);
+}
+
+.tilt-graph__legend [data-series='window']::before {
+  height: 11px;
+}
+
+@media (max-width: 899px) {
+  .tilt-graph {
+    margin: 16px 0 12px;
+  }
+
+  .tilt-graph + .range-widget {
+    margin-top: 12px;
+  }
+
+  .tilt-graph__canvas {
+    height: 150px;
+    aspect-ratio: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .range-widget {
+    gap: 8px;
+    padding-top: 12px;
+  }
+
+  .range-widget__header {
+    gap: 2px 12px;
+    line-height: 1.35;
+  }
+
+  .range-widget__header output {
+    font-size: 0.9375rem;
+  }
+
+  .range-widget__readouts dd {
+    margin-top: 0;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .range-widget:has([data-control='depth']) .range-widget__readouts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

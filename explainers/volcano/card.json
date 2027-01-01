@@ -1,0 +1,6 @@
+{
+  "preset": "height",
+  "calls": [["setLook", "cut"]],
+  "phase": [68.9, 70.9],
+  "sway": 5
+}

@@ -1,5 +1,5 @@
 import { ACESFilmicToneMapping, SRGBColorSpace, WebGLRenderer } from 'three';
-import type { Camera, Scene } from 'three';
+import type { Camera, Object3D, Scene, WebGLRenderTarget } from 'three';
 import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import { TONE_MAPPING_EXPOSURE } from './constants';
 import type { SafeArea, ViewportSize } from './lens';
@@ -7,11 +7,18 @@ import { Listeners } from './listeners';
 import { detectRenderQuality } from './renderQuality';
 import type { RenderQuality } from './renderQuality';
 
+export interface Film {
+  readonly target: WebGLRenderTarget;
+  develop(renderer: WebGLRenderer): void;
+}
+
 export interface Viewport {
   renderer: WebGLRenderer;
   quality: RenderQuality;
   element: HTMLElement;
   onResize(listener: (size: ViewportSize) => void): () => void;
+  load(film: Film | null): void;
+  compile(object: Object3D, camera: Camera, scene?: Scene): Promise<unknown>;
   render(scene: Scene, camera: Camera): void;
   dispose(): void;
 }
@@ -50,17 +57,18 @@ function readSafeArea(container: HTMLElement, width: number, height: number): Sa
   return { top, right, bottom, left };
 }
 
-export function createViewport(container: HTMLElement): Viewport {
+export function createViewport(container: HTMLElement, filmed = false): Viewport {
   const element = document.createElement('div');
   element.className = ROOT_CLASS;
   const quality = detectRenderQuality();
-  const renderer = createRenderer(quality.antialias);
+  const renderer = createRenderer(quality.antialias && !filmed);
   const labels = new CSS2DRenderer();
   labels.domElement.className = LABEL_LAYER_CLASS;
   element.append(renderer.domElement, labels.domElement);
   container.append(element);
 
   const listeners = new Listeners<[size: ViewportSize]>();
+  let film: Film | null = null;
   let size: ViewportSize = { width: 1, height: 1, safe: readSafeArea(container, 1, 1) };
   const resize = () => {
     const width = Math.max(1, element.clientWidth);
@@ -85,8 +93,20 @@ export function createViewport(container: HTMLElement): Viewport {
       listener(size);
       return listeners.add(listener);
     },
+    load: (next) => {
+      film = next;
+    },
+    compile: (object, camera, scene) => {
+      renderer.setRenderTarget(film?.target ?? null);
+      const compiled = renderer.compileAsync(object, camera, scene);
+      renderer.setRenderTarget(null);
+      return compiled;
+    },
     render: (scene, camera) => {
+      renderer.setRenderTarget(film?.target ?? null);
       renderer.render(scene, camera);
+      renderer.setRenderTarget(null);
+      film?.develop(renderer);
       labels.render(scene, camera);
     },
     dispose: () => {

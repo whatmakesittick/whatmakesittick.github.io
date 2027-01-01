@@ -158,3 +158,26 @@ doi:10.1007/s11214-008-9457-6.
 No picture or data file of THEMIS or CARISMA is part of the site. The curve of the magnetic field at Rankin Inlet in
 `explainers/northern-lights/src/model/magnetometer.ts` is not the recorded curve: it is a smooth line through a few
 published and measured values, and its end, from half an hour after the snap, is an estimate.
+
+## Summit of Kīlauea
+
+Digital elevation model of Kīlauea Volcano, Hawaiʻi, based on July 2019 airborne lidar surveys, Mosbrucker AR, Zoeller MH,
+Ramsey DW (2020), U.S. Geological Survey data release, https://doi.org/10.5066/P9F1ZU8O, and the 3D Elevation Program of
+the U.S. Geological Survey. Both are in the public domain. The colours contain modified Copernicus Sentinel data
+2025 and 2026.
+
+`summit.data.ts`, `summitSmall.ts` and `pitProfile.ts` in `explainers/volcano/src/scene/geometry/` are generated from them by
+`scripts/volcano-data/build.py`. The heights were reduced and changed to the state of February 2026 and the pictures were
+cleaned of clouds, see `scripts/volcano-data/README.md`.
+
+## Skies, rock and lava of the volcano
+
+All released under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+
+- From Poly Haven (https://polyhaven.com): "Table Mountain 2 (Pure Sky)" by Greg Zaal and Jarod Guest, "Belfast Sunset
+  (Pure Sky)" by Dimitrios Savva, Greg Zaal and Jarod Guest, "Cliff Side" by James Ray Cock, Dario Barresi and Jenelle van
+  Heerden, and "Marble Cliff 06" by Amal Kumar.
+- From ambientCG (https://ambientcg.com): "Lava 001" and "Lava 004".
+
+`pictures.data.ts` in `explainers/volcano/src/scene/geometry/` is generated from them by
+`scripts/volcano-data/pictures.py`, which scales them down and turns rock and lava into shades of grey.
