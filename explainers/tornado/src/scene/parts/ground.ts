@@ -2,7 +2,7 @@ import {
   BoxGeometry,
   BufferAttribute,
   BufferGeometry,
-  DataTexture,
+  ClampToEdgeWrapping,
   DoubleSide,
   Group,
   InstancedBufferAttribute,
@@ -22,6 +22,7 @@ import { ResourceTracker } from '@core/scene/resources';
 import { buildFarm, buildTrees } from '../geometry/farm';
 import { landGeometry } from '../geometry/land';
 import type { Pictures } from '../geometry/pictures';
+import type { Prairie } from '../geometry/prairie';
 import {
   DEBRIS_VERTEX,
   GRASS_FRAGMENT,
@@ -39,7 +40,6 @@ import type { Quality } from './clouds';
 
 export interface Ground {
   readonly root: Group;
-  hang(pictures: Pictures): void;
   dispose(): void;
 }
 
@@ -53,19 +53,24 @@ interface Lawn {
   readonly pieces: number;
 }
 
-const LAND_CELLS = { full: 190, small: 130 } as const;
+const LAND_GRID = {
+  software: [120, 192],
+  small: [150, 256],
+  full: [230, 400],
+} as const satisfies Record<Quality, readonly [rings: number, sectors: number]>;
 const LAWNS: Readonly<Record<Quality, readonly Lawn[]>> = {
-  software: [{ room: 44, tufts: 1600, blades: 6, tall: 0.34, wide: 0.03, fade: 0, pieces: 1 }],
+  software: [{ room: 40, tufts: 2200, blades: 7, tall: 0.5, wide: 0.022, fade: 0, pieces: 1 }],
   small: [
-    { room: 32, tufts: 2800, blades: 9, tall: 0.26, wide: 0.015, fade: 0, pieces: 2 },
-    { room: 125, tufts: 4200, blades: 9, tall: 0.3, wide: 0.05, fade: 12, pieces: 1 },
+    { room: 24, tufts: 2600, blades: 11, tall: 0.42, wide: 0.009, fade: 0, pieces: 2 },
+    { room: 90, tufts: 4600, blades: 10, tall: 0.46, wide: 0.032, fade: 9, pieces: 1 },
   ],
   full: [
-    { room: 38, tufts: 5200, blades: 12, tall: 0.26, wide: 0.0125, fade: 0, pieces: 2 },
-    { room: 165, tufts: 9000, blades: 12, tall: 0.3, wide: 0.036, fade: 14, pieces: 1 },
+    { room: 26, tufts: 5600, blades: 14, tall: 0.42, wide: 0.0075, fade: 0, pieces: 2 },
+    { room: 110, tufts: 11000, blades: 13, tall: 0.46, wide: 0.024, fade: 9, pieces: 1 },
   ],
 };
 const SHARPNESS = 8;
+const TUFT_SCALE = 0.35;
 
 function tuft({ blades, wide, pieces }: Lawn, random: () => number): BufferGeometry {
   const places: number[] = [];
@@ -81,7 +86,7 @@ function tuft({ blades, wide, pieces }: Lawn, random: () => number): BufferGeome
     const first = places.length / 3;
     for (let piece = 0; piece < pieces; piece += 1) {
       const up = piece / pieces;
-      const half = (wide * (1 - up * 0.45)) / 0.3;
+      const half = (wide * (1 - up * 0.45)) / TUFT_SCALE;
       const drift = lean * up * up;
       [-1, 1].forEach((side) =>
         places.push(
@@ -138,20 +143,36 @@ function debrisGeometry(count: number): InstancedBufferGeometry {
   return geometry;
 }
 
-function blank(tone: readonly [number, number, number]): DataTexture {
-  const texture = new DataTexture(new Uint8Array([...tone, 255]), 1, 1);
+const TONES = { uNearTone: 'near', uAroundTone: 'around', uOutsideTone: 'outside' } as const;
+
+function hung(image: ImageBitmap, quality: Quality, tiled: boolean): Texture {
+  const texture = new Texture(image);
+  texture.flipY = false;
+  texture.wrapS = tiled ? RepeatWrapping : ClampToEdgeWrapping;
+  texture.wrapT = texture.wrapS;
+  texture.minFilter = LinearMipmapLinearFilter;
+  texture.magFilter = LinearFilter;
+  texture.anisotropy = quality === 'software' ? 1 : SHARPNESS;
   texture.needsUpdate = true;
   return texture;
 }
 
-export function buildGround(quality: Quality, shared: Record<string, IUniform>): Ground {
+export function buildGround(
+  quality: Quality,
+  shared: Record<string, IUniform>,
+  { landAt, colours }: Prairie,
+  { turf }: Pictures,
+): Ground {
   const tracker = new ResourceTracker();
   const root = new Group();
   root.name = 'ground';
-  const pictures = {
-    uTurf: { value: tracker.track(blank([110, 96, 62])) as Texture },
-    uDirt: { value: tracker.track(blank([179, 151, 114])) as Texture },
+  const hang = (image: ImageBitmap, tiled = false): IUniform<Texture> => {
+    tracker.track({ dispose: () => image.close() });
+    return { value: tracker.track(hung(image, quality, tiled)) };
   };
+  const tones = Object.fromEntries(
+    Object.entries(TONES).map(([name, id]) => [name, hang(colours[id])]),
+  );
   const uView = { value: new Vector2(1, 1) };
   const add = (
     name: string,
@@ -177,9 +198,9 @@ export function buildGround(quality: Quality, shared: Record<string, IUniform>):
   };
   add(
     'land',
-    landGeometry(quality === 'full' ? LAND_CELLS.full : LAND_CELLS.small),
+    landGeometry(LAND_GRID[quality]),
     { vertexShader: GROUND_VERTEX, fragmentShader: GROUND_FRAGMENT },
-    pictures,
+    { ...tones, uTurf: hang(turf, true) },
   );
   LAWNS[quality].forEach((lawn, index) =>
     add(
@@ -189,7 +210,7 @@ export function buildGround(quality: Quality, shared: Record<string, IUniform>):
       { uRoom: { value: lawn.room }, uTall: { value: lawn.tall }, uFade: { value: lawn.fade } },
     ),
   );
-  const { things, wires } = buildFarm();
+  const { things, wires } = buildFarm(landAt);
   add('farm', things, { vertexShader: THING_VERTEX, fragmentShader: THING_FRAGMENT });
   const wire = add(
     'wires',
@@ -208,7 +229,7 @@ export function buildGround(quality: Quality, shared: Record<string, IUniform>):
     if (target) uView.value.set(target.width, target.height);
     else renderer.getDrawingBufferSize(uView.value);
   };
-  const { leaves, hearts, count } = buildTrees();
+  const { leaves, hearts, count } = buildTrees(landAt);
   const card = new PlaneGeometry(2, 2);
   const trees = new InstancedBufferGeometry();
   trees.setAttribute('position', card.getAttribute('position'));
@@ -223,25 +244,6 @@ export function buildGround(quality: Quality, shared: Record<string, IUniform>):
   });
   return {
     root,
-    hang({ turf, dirt }) {
-      (
-        [
-          [pictures.uTurf, turf],
-          [pictures.uDirt, dirt],
-        ] as const
-      ).forEach(([uniform, image]) => {
-        const texture = new Texture(image);
-        texture.flipY = false;
-        texture.wrapS = RepeatWrapping;
-        texture.wrapT = RepeatWrapping;
-        texture.minFilter = LinearMipmapLinearFilter;
-        texture.magFilter = LinearFilter;
-        texture.anisotropy = quality === 'software' ? 1 : SHARPNESS;
-        texture.needsUpdate = true;
-        uniform.value = tracker.track(texture);
-        tracker.track({ dispose: () => image.close() });
-      });
-    },
     dispose() {
       root.removeFromParent();
       tracker.dispose();

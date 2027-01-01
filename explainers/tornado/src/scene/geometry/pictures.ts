@@ -1,6 +1,6 @@
 import { webpOf } from '@core/moon/moonData';
 
-export const PICTURE_IDS = ['turf', 'dirt'] as const;
+export const PICTURE_IDS = ['turf'] as const;
 
 export type PictureId = (typeof PICTURE_IDS)[number];
 export type PictureData = Readonly<Record<PictureId, string>>;

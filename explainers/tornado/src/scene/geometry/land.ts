@@ -1,66 +1,149 @@
-import { smoothstep } from '@core/math';
+import { clamp, lerp, smoothstep } from '@core/math';
 import { BufferAttribute, BufferGeometry } from 'three';
+import { ROAD, ROAD_GLSL, besideRoad, roadSlope, roadX } from './road';
 
-const { abs, cos, hypot, sign, sin } = Math;
+const { abs, hypot, max } = Math;
 
-const SWELLS = [
-  { high: 2.2, x: 410, z: 530, at: 1.3 },
-  { high: 1.3, x: -230, z: 310, at: 0.4 },
-  { high: 0.5, x: 90, z: -120, at: 2.1 },
-] as const;
-const BLUFFS = { from: 3200, full: 9000, high: 34 } as const;
-export const ROAD = { x: 168, sway: 26, length: 760, half: 3.1 } as const;
+export const PATCH_IDS = ['near', 'around', 'outside'] as const;
+export type PatchId = (typeof PATCH_IDS)[number];
 
-export function roadX(z: number): number {
-  return ROAD.x + ROAD.sway * sin(z / ROAD.length);
+interface PatchBox {
+  readonly east: number;
+  readonly south: number;
+  readonly half: number;
 }
 
-export function landAt(x: number, z: number): number {
-  const near = SWELLS.reduce(
-    (sum, { high, x: across, z: along, at }) => sum + high * sin(x / across + z / along + at),
-    0,
-  );
-  const far = smoothstep(hypot(x, z), BLUFFS.from, BLUFFS.full);
-  const bluffs = sin(x / 2100 + 0.7) * cos(z / 1700 + 1.1) + 0.5 * sin(x / 870 - z / 990);
-  return near + far * BLUFFS.high * (bluffs + 0.5);
+export const PATCHES: Readonly<Record<PatchId, PatchBox>> = {
+  near: { east: 0, south: 0, half: 4000 },
+  around: { east: 4000, south: 4000, half: 32_000 },
+  outside: { east: 0, south: 0, half: 100_000 },
+};
+
+export interface HeightGrid {
+  readonly side: number;
+  readonly heights: Float32Array;
 }
 
-const REACH_M = 160_000;
-const EVEN_SHARE = 0.03;
-const STEEP = 4.2;
+export type HeightGrids = Readonly<Record<PatchId, HeightGrid>>;
+export type LandAt = (x: number, z: number) => number;
 
-function spaced(share: number): number {
-  const away = abs(share);
-  return sign(share) * REACH_M * (EVEN_SHARE * away + (1 - EVEN_SHARE) * away ** STEEP);
+const SEAM = 0.84;
+const BED = { from: ROAD.bedM, to: 30 } as const;
+const DITCH = { at: 11.5, wide: 3.2, deep: 0.7 } as const;
+const BANK = { from: 13, to: 24, high: 1.9, back: 70 } as const;
+
+function insideShare({ east, south, half }: PatchBox, x: number, z: number): number {
+  const out = max(abs(x - east), abs(z - south)) / half;
+  return 1 - smoothstep(out, SEAM, 1);
 }
 
-export function landGeometry(cells: number): BufferGeometry {
-  const side = cells + 1;
-  const places = new Float32Array(side * side * 3);
-  for (let row = 0; row < side; row += 1) {
-    const z = spaced((row / cells) * 2 - 1);
-    for (let column = 0; column < side; column += 1)
-      places.set([spaced((column / cells) * 2 - 1), 0, z], (row * side + column) * 3);
+function sampled({ side, heights }: HeightGrid, box: PatchBox, x: number, z: number): number {
+  const across = clamp(((x - box.east) / (2 * box.half) + 0.5) * side - 0.5, 0, side - 1);
+  const down = clamp(((z - box.south) / (2 * box.half) + 0.5) * side - 0.5, 0, side - 1);
+  const [west, north] = [Math.floor(across), Math.floor(down)];
+  const [east, south] = [Math.min(west + 1, side - 1), Math.min(north + 1, side - 1)];
+  const row = (at: number) =>
+    lerp(heights[at * side + west], heights[at * side + east], across - west);
+  return lerp(row(north), row(south), down - north);
+}
+
+function besideBed(offM: number): number {
+  const away = abs(offM);
+  const ditch = -DITCH.deep * Math.exp(-(((away - DITCH.at) / DITCH.wide) ** 2));
+  const bank =
+    offM > 0
+      ? BANK.high *
+        smoothstep(away, BANK.from, BANK.to) *
+        (1 - smoothstep(away, BANK.to, BANK.back))
+      : 0;
+  return ditch + bank;
+}
+
+export function landOf(grids: HeightGrids): LandAt {
+  const wild: LandAt = (x, z) => {
+    const outside = sampled(grids.outside, PATCHES.outside, x, z);
+    const around = sampled(grids.around, PATCHES.around, x, z);
+    const near = sampled(grids.near, PATCHES.near, x, z);
+    const far = lerp(outside, around, insideShare(PATCHES.around, x, z));
+    return lerp(far, near, insideShare(PATCHES.near, x, z));
+  };
+  return (x, z) => {
+    const share = insideShare(PATCHES.near, x, z);
+    const slope = roadSlope(z);
+    const long = hypot(1, slope);
+    const off = (x - roadX(z)) / long;
+    if (abs(off) > BANK.back || share <= 0) return wild(x, z);
+    const [roadEast, roadSouth] = besideRoad(z + (off * slope) / long, 0);
+    const bed = (1 - smoothstep(abs(off), BED.from, BED.to)) * share;
+    return lerp(wild(x, z), wild(roadEast, roadSouth), bed) + besideBed(off) * share;
+  };
+}
+
+export const FLAT: HeightGrids = {
+  near: { side: 1, heights: new Float32Array(1) },
+  around: { side: 1, heights: new Float32Array(1) },
+  outside: { side: 1, heights: new Float32Array(1) },
+};
+
+const RINGS_M = { from: 0.8, to: 170_000 } as const;
+
+export type GridSize = readonly [rings: number, sectors: number];
+
+export function landGeometry([rings, sectors]: GridSize): BufferGeometry {
+  const places = new Float32Array((rings * sectors + 1) * 3);
+  for (let ring = 0; ring < rings; ring += 1) {
+    const out = RINGS_M.from * (RINGS_M.to / RINGS_M.from) ** (ring / (rings - 1));
+    for (let sector = 0; sector < sectors; sector += 1) {
+      const turn = (sector / sectors) * 2 * Math.PI;
+      const place = [Math.cos(turn) * out, 0, Math.sin(turn) * out];
+      places.set(place, (ring * sectors + sector + 1) * 3);
+    }
   }
-  const faces = new Uint32Array(cells * cells * 6);
-  for (let cell = 0; cell < cells * cells; cell += 1) {
-    const corner = Math.floor(cell / cells) * side + (cell % cells);
-    faces.set(
-      [corner, corner + side, corner + 1, corner + 1, corner + side, corner + side + 1],
-      cell * 6,
-    );
+  const at = (ring: number, sector: number) => ring * sectors + (sector % sectors) + 1;
+  const faces: number[] = [];
+  for (let sector = 0; sector < sectors; sector += 1) {
+    faces.push(0, at(0, sector + 1), at(0, sector));
+    for (let ring = 1; ring < rings; ring += 1) {
+      const [low, next] = [at(ring - 1, sector), at(ring - 1, sector + 1)];
+      const [high, last] = [at(ring, sector), at(ring, sector + 1)];
+      faces.push(low, next, high, high, next, last);
+    }
   }
   return new BufferGeometry()
     .setAttribute('position', new BufferAttribute(places, 3))
-    .setIndex(new BufferAttribute(faces, 1));
+    .setIndex(new BufferAttribute(Uint32Array.from(faces), 1));
 }
 
+const box = ({ east, south, half }: PatchBox) =>
+  `vec3(${[east, south, half].map((value) => value.toFixed(1)).join(', ')})`;
+
 export const LAND_GLSL = /* glsl */ `
-float landAt(vec2 p) {
-  float near = ${SWELLS.map(({ high, x, z, at }) => `${high.toFixed(3)} * sin(p.x / ${x.toFixed(1)} + p.y / ${z.toFixed(1)} + ${at.toFixed(2)})`).join(' + ')};
-  float far = smoothstep(${BLUFFS.from.toFixed(1)}, ${BLUFFS.full.toFixed(1)}, length(p));
-  float bluffs = sin(p.x / 2100. + .7) * cos(p.y / 1700. + 1.1) + .5 * sin(p.x / 870. - p.y / 990.);
-  return near + far * ${BLUFFS.high.toFixed(1)} * (bluffs + .5);
+uniform highp sampler2D uLandNear;
+uniform highp sampler2D uLandAround;
+uniform highp sampler2D uLandOutside;
+const vec3 NEAR_BOX = ${box(PATCHES.near)};
+const vec3 AROUND_BOX = ${box(PATCHES.around)};
+const vec3 OUTSIDE_BOX = ${box(PATCHES.outside)};
+${ROAD_GLSL}
+vec2 inPatch(vec3 box, vec2 p) { return (p - box.xy) / (2. * box.z) + .5; }
+float patchShare(vec3 box, vec2 p) {
+  vec2 off = abs(p - box.xy) / box.z;
+  return 1. - smoothstep(${SEAM.toFixed(2)}, 1., max(off.x, off.y));
 }
-float roadX(float z) { return ${ROAD.x.toFixed(1)} + ${ROAD.sway.toFixed(1)} * sin(z / ${ROAD.length.toFixed(1)}); }
+float landNear(vec2 p) { return textureLod(uLandNear, inPatch(NEAR_BOX, p), 0.).r; }
+float landAt(vec2 p) {
+  float near = patchShare(NEAR_BOX, p);
+  if (near >= 1.) return landNear(p);
+  float far = mix(textureLod(uLandOutside, inPatch(OUTSIDE_BOX, p), 0.).r, textureLod(uLandAround, inPatch(AROUND_BOX, p), 0.).r, patchShare(AROUND_BOX, p));
+  return mix(far, landNear(p), near);
+}
+float gradedLandAt(vec2 p, vec2 road) {
+  float away = abs(road.x);
+  float share = patchShare(NEAR_BOX, p);
+  if (away > ${BANK.back.toFixed(1)} || share <= 0.) return landAt(p);
+  float bed = (1. - smoothstep(${BED.from.toFixed(1)}, ${BED.to.toFixed(1)}, away)) * share;
+  float ditch = -${DITCH.deep.toFixed(2)} * exp(-pow((away - ${DITCH.at.toFixed(1)}) / ${DITCH.wide.toFixed(1)}, 2.));
+  float bank = road.x > 0. ? ${BANK.high.toFixed(2)} * smoothstep(${BANK.from.toFixed(1)}, ${BANK.to.toFixed(1)}, away) * (1. - smoothstep(${BANK.to.toFixed(1)}, ${BANK.back.toFixed(1)}, away)) : 0.;
+  return mix(landAt(p), landAt(vec2(roadX(road.y), road.y)), bed) + (ditch + bank) * share;
+}
 `;

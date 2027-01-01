@@ -18,8 +18,9 @@ import {
   WebGLRenderTarget,
 } from 'three';
 import type { Camera, IUniform, WebGLRenderer } from 'three';
-import { clamp, lerp } from '@core/math';
+import { clamp, lerp, smoothstep } from '@core/math';
 import { LAYERS, TO_SUN } from '../constants';
+import type { LandUniforms } from '../geometry/prairie';
 import { coveringTriangle } from '@core/scene/geometry/fullscreen';
 import { LIT_FRAGMENT, LOBES, SHAPE_FRAGMENT } from '../shaders/bakeShader';
 import { COVER_VERTEX, NOISE_FRAGMENT } from '../shaders/noiseShader';
@@ -32,14 +33,16 @@ import {
 import {
   HEAD,
   LOW_TURN_PER_S,
-  WALL,
   funnelTipM,
   funnelTopM,
   stormRise,
   stormTurn,
+  supercellShare,
+  wallDropM,
+  wallWideM,
 } from './skyState';
 import type { SkyState } from './skyState';
-import { TOWER, WIND, stormLobes } from './stormShape';
+import { TOWER, WIND, leanOf, stormLobes } from './stormShape';
 import { Volume } from './volume';
 
 export type Quality = 'software' | 'small' | 'full';
@@ -75,11 +78,38 @@ const SIZES = {
 const SLICES_PER_FRAME = { storm: 28, lit: 12 } as const;
 const SETTLED_ROUNDS = 3;
 const CEILING_M = 60;
+const DAMP_M = 11_000;
+const DAMP_FADE = { from: 5000, to: 11_000 } as const;
+const WEDGE = { share: 0.62, freeM: 700 } as const;
+const FORMS = {
+  cell: {
+    rain: [1700, -1900, 9000],
+    rainSize: [4200, 3900],
+    deck: [1600, -1800],
+    deckSize: [4700, 2600, 4500],
+  },
+  supercell: {
+    rain: [8200, -6600, 11_000],
+    rainSize: [11_400, 5800],
+    deck: [5600, -5000],
+    deckSize: [10_200, 3800, 7000],
+  },
+} as const;
 const BIGGEST_DROP = 320;
+const INSIDE_LEAST_M = 20;
 
-function isSameStorm(one: SkyState, other: SkyState): boolean {
-  const keys = Object.keys(one.storm) as (keyof SkyState['storm'])[];
-  return keys.every((key) => one.storm[key] === other.storm[key]);
+function bakedShape(state: SkyState): string {
+  const storm = { ...state.storm, flashes: 0, glass: 0 };
+  return [...Object.values(storm), wedgeM(state)].join();
+}
+
+function wedgeM({ funnel }: SkyState): number {
+  return Math.max(0, funnel.topWideM * WEDGE.share - WEDGE.freeM);
+}
+
+function dampShareAt({ x, y, z }: Vector3): number {
+  const away = Math.hypot(x - HEAD[0], z - HEAD[1]);
+  return (1 - smoothstep(away, DAMP_FADE.from, DAMP_FADE.to)) * (1 - smoothstep(y, 700, 2400));
 }
 
 function scatteredOrder(stride: number): readonly (readonly [number, number])[] {
@@ -150,11 +180,12 @@ export class Clouds {
   private drawnSeconds = 0;
   private context: WebGLRenderer['properties'] | null = null;
 
-  constructor(quality: Quality, state: SkyState) {
+  constructor(quality: Quality, state: SkyState, land: LandUniforms) {
     this.efforts = EFFORTS[quality];
     const sizes = SIZES[quality];
     const lobes = Array.from({ length: LOBES }, () => new Vector4());
     const u = {
+      ...land,
       uNoise: { value: null as unknown },
       uStorm: { value: null as unknown },
       uLit: { value: null as unknown },
@@ -162,18 +193,22 @@ export class Clouds {
       uTower: { value: new Vector4(...TOWER.from, ...WIND) },
       uUp: { value: new Vector4() },
       uAnvil: { value: new Vector4() },
-      uRain: { value: new Vector4(8200, -6600, 11000, 1) },
-      uRainSize: { value: new Vector4(11400, 5800, 500, -900) },
-      uDeck: { value: new Vector4(5600, -5000, 0, 0) },
-      uDeckSize: { value: new Vector4(10200, 3800, 7000, 0) },
+      uRain: { value: new Vector4() },
+      uRainSize: { value: new Vector4(0, 0, 500, -900) },
+      uDeck: { value: new Vector4() },
+      uDeckSize: { value: new Vector4() },
       uSlot: { value: new Vector4(-1380, 960, 760, 4200) },
+      uForm: { value: new Vector4(1, 0, 0, 1) },
+      uThin: { value: 1 },
+      uGlass: { value: 0 },
+      uCore: { value: 0.5 },
       uSun: { value: new Vector3(...TO_SUN) },
       uFunnel: { value: new Vector4() },
       uAxis: { value: new Vector4() },
       uBend: { value: new Vector4() },
       uWhirl: { value: new Vector4() },
       uDust: { value: new Vector4() },
-      uWall: { value: new Vector4(WALL.wideM, WALL.dropM, 0, 0) },
+      uWall: { value: new Vector4() },
       uCeiling: { value: new Vector2(2600, 1.25) },
       uTime: { value: 0 },
       uTurn: { value: 0 },
@@ -201,6 +236,9 @@ export class Clouds {
       uOldFar: { value: null as unknown },
       uAmount: { value: 1 },
       uProbe: { value: 0 },
+      uDamp: { value: new Vector2() },
+      uFlash: { value: new Vector4(0, 900, 0, 0) },
+      uFlashWide: { value: 300 },
       uInside: { value: 0 },
     };
     this.uniforms = u;
@@ -252,6 +290,8 @@ export class Clouds {
     this.sheet.frustumCulled = false;
     this.scene.add(this.sheet);
     this.shared = {
+      ...land,
+      uDamp: u.uDamp,
       uNoise: u.uNoise,
       uLit: u.uLit,
       uStorm: u.uStorm,
@@ -273,20 +313,40 @@ export class Clouds {
   take(state: SkyState): void {
     const { storm, funnel, dust } = state;
     const { uniforms: u } = this;
+    const turning = supercellShare(storm);
+    const shaped = (form: 'rain' | 'rainSize' | 'deck' | 'deckSize') =>
+      FORMS.cell[form].map((from, at) => lerp(from, FORMS.supercell[form][at], turning));
+    const wedge = wedgeM(state);
+    const [rainX, rainZ, rainTop] = shaped('rain');
+    const [rainWide, rainDeep] = shaped('rainSize');
+    const [deckX, deckZ] = shaped('deck');
+    const [deckWide, deckHigh, deckDeep] = shaped('deckSize');
     stormLobes(storm).forEach((lobe, index) => u.uLobes.value[index].set(...lobe));
-    u.uUp.value.set(storm.baseM, storm.topM, storm.lean, TOWER.radiusM);
+    u.uUp.value.set(storm.baseM, storm.topM, leanOf(storm), TOWER.radiusM * lerp(0.8, 1, turning));
     u.uAnvil.value.set(storm.topM, storm.anvilM, 9400, 2500);
-    u.uRain.value.w = storm.rain;
-    u.uFunnel.value.set(funnel.footM, funnel.headM, funnelTipM(state), funnelTopM(state));
+    u.uForm.value.set(turning, wedge, storm.veil * turning, storm.slot * turning);
+    u.uRain.value.set(rainX, rainZ, rainTop, storm.rain);
+    u.uRainSize.value.setX(rainWide).setY(rainDeep);
+    u.uDeck.value.set(deckX - wedge * 0.5, deckZ + wedge * 0.5, 0, 0);
+    u.uDeckSize.value.set(deckWide + wedge, deckHigh, deckDeep + wedge, 0);
+    u.uWall.value.set(wallWideM(state), wallDropM(state), 0, 0);
+    u.uFunnel.value.set(
+      funnel.footWideM / 2,
+      funnel.topWideM / 2,
+      funnelTipM(state),
+      funnelTopM(state),
+    );
     u.uAxis.value.set(...funnel.foot, ...HEAD);
     u.uBend.value.set(...funnel.bend, funnel.rope, funnel.torn);
-    u.uWhirl.value.set(Math.round(funnel.vortices), funnel.ring, funnel.windMs, funnel.hollow);
+    u.uWhirl.value.set(Math.round(funnel.vortices), funnel.ringWideM / 2, funnel.windMs, 0);
+    u.uCore.value = funnel.hollow;
+    u.uGlass.value = storm.glass;
+    u.uThin.value = (1 - storm.glass) ** 3;
     u.uCeiling.value.x = storm.baseM + CEILING_M;
-    u.uDust.value.set(dust.amount, dust.wideM, dust.highM, 0);
-    if (!this.shown || !isSameStorm(this.shown, state)) {
-      this.storm.renew();
-      this.lit.renew();
-    }
+    u.uDust.value.set(dust.amount, dust.wideM / 2, dust.highM, 0);
+    const isReshaped = !this.shown || bakedShape(this.shown) !== bakedShape(state);
+    if (isReshaped) this.storm.renew();
+    if (isReshaped || this.shown?.storm.glass !== storm.glass) this.lit.renew();
     this.shown = state;
     this.changed = true;
   }
@@ -417,6 +477,8 @@ export class Clouds {
     u.uEye.value.setFromMatrixPosition(this.world);
     u.uAhead.value.set(0, 0, -1).applyMatrix4(turn);
     u.uInside.value = this.isInside(u.uEye.value) ? 1 : 0;
+    const damp = dampShareAt(u.uEye.value);
+    u.uDamp.value.set(damp / DAMP_M, damp);
     u.uSpread.value = 2 / (camera.projectionMatrix.elements[5] * u.uWhole.value.y);
     u.uStride.value = stride;
     u.uOffset.value.set(...order[this.count % order.length]);
@@ -439,7 +501,7 @@ export class Clouds {
   private isInside({ x, y, z }: Vector3): boolean {
     const { uAxis, uFunnel, uCeiling } = this.uniforms;
     const share = clamp(y / uFunnel.value.w, 0, 1);
-    const radius = lerp(uFunnel.value.x, uFunnel.value.y, share);
+    const radius = Math.max(lerp(uFunnel.value.x, uFunnel.value.y, share), INSIDE_LEAST_M);
     const axis = [
       lerp(uAxis.value.x, uAxis.value.z, share * share),
       lerp(uAxis.value.y, uAxis.value.w, share * share),

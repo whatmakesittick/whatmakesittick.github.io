@@ -11,7 +11,8 @@ import {
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { seededRandom } from '@core/random';
-import { landAt, roadX } from './land';
+import type { LandAt } from './land';
+import { besideRoad } from './road';
 
 const TONES = {
   siding: '#e4e2da',
@@ -70,10 +71,16 @@ function gabled(
   return [toned(body, tone, place), ...roofs];
 }
 
-export const FARM = { x: -215, z: 1330, turn: 0.35 } as const;
+export const FARM = { x: 112, z: 792, turn: 0.2 } as const;
 const YARD = new Matrix4().makeRotationY(FARM.turn);
 
-function inYard(x: number, z: number, turn = 0): Matrix4 {
+type InYard = (x: number, z: number, turn?: number) => Matrix4;
+
+function yardOn(landAt: LandAt): InYard {
+  return (x, z, turn = 0) => inYard(landAt, x, z, turn);
+}
+
+function inYard(landAt: LandAt, x: number, z: number, turn: number): Matrix4 {
   const spot = new Vector3(x, 0, z).applyMatrix4(YARD);
   const [east, south] = [FARM.x + spot.x, FARM.z + spot.z];
   return at(east, landAt(east, south) - 0.1, south, FARM.turn + turn);
@@ -88,7 +95,7 @@ const PANES = [
 ] as const;
 const HALF_TURN = Math.PI / 2;
 
-function house(): BufferGeometry[] {
+function house(inYard: InYard): BufferGeometry[] {
   const place = inYard(0, 0);
   const panes = PANES.map(([x, y]) => {
     const pane = new BoxGeometry(1, 1.5, 0.12);
@@ -111,7 +118,7 @@ function house(): BufferGeometry[] {
   ];
 }
 
-function yard(): BufferGeometry[] {
+function yard(inYard: InYard): BufferGeometry[] {
   const bin = new CylinderGeometry(3, 3, 6, 18);
   bin.translate(0, 3, 0);
   const lid = new CylinderGeometry(0.3, 3.2, 1.6, 18);
@@ -131,20 +138,29 @@ export interface WireRun {
   readonly sag: number;
 }
 
-const FENCE = { off: 9.5, from: 2120, to: 900, gap: 4.6, high: 1.25 } as const;
+const FENCE = { offs: [23, -25], from: 2400, to: -300, gap: 5.2, high: 1.25 } as const;
 const WIRES_Y = [0.4, 0.7, 0.98, 1.2] as const;
-const POLES = { off: 13, from: 2210, to: -900, gap: 78, high: 10.5 } as const;
+const POLES = { off: -33, from: 2700, to: -1500, gap: 92, high: 10.5 } as const;
 const ARM = [-1.1, 0.25, 1.1] as const;
 
 function spots(from: number, to: number, gap: number): number[] {
   return Array.from({ length: Math.floor((from - to) / gap) }, (_, index) => from - index * gap);
 }
 
-function fence(random: () => number): { posts: BufferGeometry[]; wires: WireRun[] } {
-  const rows = spots(FENCE.from, FENCE.to, FENCE.gap).map((z) => {
-    const x = roadX(z) - FENCE.off;
+interface Line {
+  readonly posts: BufferGeometry[];
+  readonly wires: WireRun[];
+}
+
+function alongRoad(landAt: LandAt, off: number, zs: readonly number[]): Vector3[] {
+  return zs.map((along) => {
+    const [x, z] = besideRoad(along, off);
     return new Vector3(x, landAt(x, z), z);
   });
+}
+
+function fence(landAt: LandAt, off: number, random: () => number): Line {
+  const rows = alongRoad(landAt, off, spots(FENCE.from, FENCE.to, FENCE.gap));
   const posts = rows.map((spot, index) => {
     const stout = index % 8 === 0;
     const post = new CylinderGeometry(stout ? 0.075 : 0.04, stout ? 0.085 : 0.05, 1.5, 5, 1);
@@ -162,11 +178,8 @@ function fence(random: () => number): { posts: BufferGeometry[]; wires: WireRun[
   return { posts, wires };
 }
 
-function poles(random: () => number): { posts: BufferGeometry[]; wires: WireRun[] } {
-  const rows = spots(POLES.from, POLES.to, POLES.gap).map((z) => {
-    const x = roadX(z) + POLES.off;
-    return new Vector3(x, landAt(x, z), z);
-  });
+function poles(landAt: LandAt, random: () => number): Line {
+  const rows = alongRoad(landAt, POLES.off, spots(POLES.from, POLES.to, POLES.gap));
   const posts = rows.flatMap((spot) => {
     const pole = new CylinderGeometry(0.11, 0.17, POLES.high + 1, 7, 1);
     pole.rotateZ((random() - 0.5) * 0.035);
@@ -195,12 +208,16 @@ function poles(random: () => number): { posts: BufferGeometry[]; wires: WireRun[
 
 const SEED = 19;
 
-export function buildFarm(): { things: BufferGeometry; wires: BufferGeometry } {
+export function buildFarm(landAt: LandAt): { things: BufferGeometry; wires: BufferGeometry } {
   const random = seededRandom(SEED);
-  const fences = fence(random);
-  const lines = poles(random);
-  const things = mergeGeometries([...house(), ...yard(), ...fences.posts, ...lines.posts]);
-  return { things, wires: wireGeometry([...fences.wires, ...lines.wires]) };
+  const inYard = yardOn(landAt);
+  const lines = [...FENCE.offs.map((off) => fence(landAt, off, random)), poles(landAt, random)];
+  const things = mergeGeometries([
+    ...house(inYard),
+    ...yard(inYard),
+    ...lines.flatMap(({ posts }) => posts),
+  ]);
+  return { things, wires: wireGeometry(lines.flatMap(({ wires }) => wires)) };
 }
 
 function wireGeometry(runs: readonly WireRun[]): BufferGeometry {
@@ -246,18 +263,23 @@ const TREES = [
   [9, -23, 9],
 ] as const;
 const LONE_TREES = [
-  [690, 520, 9],
-  [742, 470, 11],
-  [-900, 300, 10],
-  [-960, 240, 12],
-  [-880, 210, 8],
-  [1500, -300, 11],
-  [1560, -330, 9],
+  [-790, -420, 9],
+  [-742, -470, 11],
+  [-700, -560, 10],
+  [-560, -830, 12],
+  [-520, -900, 8],
+  [1500, 690, 9],
+  [1560, 655, 8],
 ] as const;
 const PUFFS = 15;
 
-export function buildTrees(): { leaves: Float32Array; hearts: Float32Array; count: number } {
+export function buildTrees(landAt: LandAt): {
+  leaves: Float32Array;
+  hearts: Float32Array;
+  count: number;
+} {
   const random = seededRandom(SEED + 1);
+  const inYard = yardOn(landAt);
   const standing = [
     ...TREES.map(([x, z, high]) => {
       const { elements } = inYard(x, z);

@@ -21,6 +21,6 @@ export function towards(azimuthDeg: number, elevationDeg: number): Triple {
 export const TO_SUN = towards(SUN.azimuthDeg, SUN.elevationDeg);
 
 export const STORM_BOX = {
-  from: [-17_000, 0, -24_000],
-  size: [62_000, 16_000, 40_000],
+  from: [-17_000, -300, -24_000],
+  size: [62_000, 16_300, 40_000],
 } as const satisfies { from: Triple; size: Triple };

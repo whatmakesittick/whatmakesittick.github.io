@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { STORM_BOX } from '../constants';
 import { LOBES } from '../shaders/bakeShader';
 import { MATURE, funnelTipM, funnelTopM } from './skyState';
-import { stormLobes } from './stormShape';
+import { leanOf, stormLobes } from './stormShape';
 
 describe('stormLobes', () => {
   it('fills the same towers every time and never more than the shader holds', () => {
@@ -21,10 +21,12 @@ describe('stormLobes', () => {
     );
   });
 
-  it('grows its towers with age', () => {
-    const highest = (age: number) =>
-      Math.max(...stormLobes({ ...MATURE.storm, age }).map(([, y, , radius]) => y + radius));
-    expect(highest(1)).toBeGreaterThan(highest(0));
+  it('leans and grows its row of towers only when the wind rises with height', () => {
+    const weak = { ...MATURE.storm, shearMs: 8 };
+    expect(leanOf(weak)).toBeLessThan(leanOf(MATURE.storm) / 4);
+    const flank = (storm: typeof weak) => stormLobes(storm)[40][3];
+    expect(flank(weak)).toBe(0);
+    expect(flank(MATURE.storm)).toBeGreaterThan(400);
   });
 });
 

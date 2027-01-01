@@ -1,11 +1,14 @@
-import { AXIS_GLSL, FIELD_GLSL, LIT_GLSL, SKY_GLSL } from './fieldShader';
+import { LAND_GLSL } from '../geometry/land';
+import { AIR_GLSL, AXIS_GLSL, FIELD_GLSL, LIT_GLSL, SKY_GLSL } from './fieldShader';
 
 export const MARCH_FRAGMENT = /* glsl */ `
 layout(location = 0) out vec4 outLight;
 layout(location = 1) out vec4 outFar;
+${LAND_GLSL}
 ${FIELD_GLSL}
 ${LIT_GLSL}
 ${SKY_GLSL}
+${AIR_GLSL}
 uniform mat4 uRays;
 uniform vec3 uEye;
 uniform vec2 uWhole;
@@ -16,16 +19,31 @@ uniform float uFrame;
 uniform int uSteps;
 uniform float uProbe;
 uniform float uInside;
+uniform float uGlass;
+uniform vec4 uFlash;
+uniform float uFlashWide;
 float speck(vec2 at) { return fract(52.9829189 * fract(dot(at, vec2(.06711056, .00583715)))); }
 float forward(float c, float g) { return (1. - g * g) / pow(1. + g * g - 2. * g * c, 1.5); }
 const vec3 BOUNCE = vec3(.15, .17, .135);
 const vec3 LOWSKY = vec3(.4, .55, .74);
 const vec3 HIGHSKY = vec3(.3, .46, .8);
 const vec3 DUST_TONE = vec3(.44, .355, .265);
+const vec3 RIM_TONE = vec3(1.05, 1.12, 1.2);
 const vec3 LOW_LIGHT = vec3(-.8, -.12, .58);
 const int SEARCH = 3;
 const float THICK = .075;
 const float RAIN_STRIDE = 1500.;
+const float SOFT_SKIN = .032;
+const float RIM = 130.;
+const int GROUND_TRIES = 9;
+float groundAhead(vec3 d) {
+  float t = 2.;
+  for (int i = 0; i < GROUND_TRIES; i++) {
+    vec3 p = uEye + d * t;
+    t += max((p.y - landAt(p.xz)) / max(-d.y + .045, .02), 0.);
+  }
+  return t;
+}
 vec3 airLight(vec4 lit, float crease, float own) {
   float nook = mix(mix(.55, .4, own), mix(1.2, 1.3, own), smoothstep(.2, .8, crease));
   return (HIGHSKY * lit.g * .62 + LOWSKY * lit.b * .24 + BOUNCE * lit.a * mix(.22, .6, own)) * nook;
@@ -45,7 +63,9 @@ void main() {
   float last = min(min(past.x, past.y), past.z);
   outLight = vec4(0.);
   outFar = vec4(0., 0., 0., 1.);
-  if (d.y < -.004) last = min(last, uEye.y / -d.y * 1.04 + 30.);
+  bool low = d.y < .012 && uEye.y < 3000.;
+  if (low) last = min(last, groundAhead(d) + 6.);
+  float veil = uDamp.x > 0. ? 1. - clearAir(1e6) : 0.;
   if (last <= t) return;
   float jitter = fract(speck(floor(gl_FragCoord.xy) * uStride + uOffset) + floor(uFrame / (uStride * uStride)) * .618034);
   float facing = dot(d, TO_SUN);
@@ -97,11 +117,12 @@ void main() {
     float dust = dustAt(p, grain * .7, true);
     float rain = field.rain > .004 ? rainAt(p, field.rain, max(grain, pace * .4)) : 0.;
     float deep = -field.gap / edge;
-    float stride = solid ? max(edge * .28, grain * .8) * (1. + 1.5 * clamp(deep - 1., 0., 3.)) : field.stride + grain * .6 + max(edge * .25, min(t * .009, 80.));
+    float stride = solid && uGlass < .5 ? max(edge * .28, grain * .8) * (1. + 1.5 * clamp(deep - 1., 0., 3.)) : field.stride + grain * .6 + max(edge * .25, min(t * .009, 80.));
     if (uDust.x > 0.) {
       float shell = dustShell(p);
       stride = min(stride, shell > 0. ? shell * .9 + 3. + grain : uDust.z * mix(dust > .0006 ? .17 : .5, dust > .0006 ? .07 : .1, min(abs(d.y) * 4., 1.)) + grain * .6);
     }
+    if (uGlass > 0.) stride = mix(stride, max(abs(field.rim) * .6, RIM * .55) + grain, smoothstep(0., .5, uGlass));
     if (p.y < uUp.x) stride = min(stride, RAIN_STRIDE);
     if (rain > 0.) stride = min(stride, clamp(.3 / rain, 260., 900.));
     float late = max(used / float(uSteps) - .45, 0.) / .55;
@@ -112,9 +133,18 @@ void main() {
     rain = .5 * (wetHere + wetThere) * max(t - wetFrom, 0.) / stride;
     wetFrom = t;
     wetThere = wetHere;
-    float loss = clamp(deep, 0., 1.) * mix(THICK * clamp(34. / edge, 1., 3.), .0016, field.ice) * min(1., 90. / grain);
+    float loss = clamp(deep, 0., 1.) * mix(mix(THICK, SOFT_SKIN, max(field.skin, step(p.y, uUp.x + 200.) * .6)) * clamp(34. / edge, 1., 3.), .0016, field.ice) * min(1., 90. / grain);
+    float rim = 0.;
+    if (uGlass > 0.) {
+      loss *= exp(-9. * uGlass) * (1. - uGlass);
+      rain *= 1. - .7 * uGlass;
+      float wide = RIM * mix(1., .25, field.skin);
+      float shell = exp(-field.rim * field.rim / (wide * wide));
+      float slope = clamp(abs(stormAt(p + d * 260.).r * 1000. - stormAt(p - d * 260.).r * 1000.) / 520., 0., 1.);
+      rim = shell * .0011 * uGlass * mix(.06, 1., pow(1. - slope, 3.)) * (1. - .5 * field.ice);
+    }
     if (uInside > 0. && field.skin > 0.) loss *= smoothstep(uCeiling.x, uCeiling.x - 260., p.y);
-    float whole = loss + dust + rain;
+    float whole = loss + dust + rain + rim;
     if (whole * stride > .0006) {
       vec4 lit = litAt(p);
       float depth = lit.r;
@@ -146,7 +176,11 @@ void main() {
         float drop = (uCeiling.x - p.y) / (tube * 2.);
         white = mix(white, vec3(1., .98, .94) * uCeiling.y * (.8 / (1. + drop * drop * .22) + .1) * mix(.3, 1.35, smoothstep(.25, .75, field.crease)), deepIn * uInside);
       }
-      vec3 tone = (white * loss + white * DUST_TONE * dust + (SUN_TONE * sun * .8 * glint + air * .9) * rain) / whole;
+      if (uFlash.w > 0.) {
+        vec3 gap = p - uFlash.xyz;
+        white += vec3(.72, .8, 1.) * uFlash.w * exp(-dot(gap, gap) / (uFlashWide * uFlashWide));
+      }
+      vec3 tone = (white * loss + white * DUST_TONE * dust + (SUN_TONE * sun * .8 * glint + air * .9) * rain + RIM_TONE * rim) / whole;
       float take = 1. - exp(-whole * stride);
       light += clear * take * tone;
       sum += clear * take * t;
@@ -159,7 +193,7 @@ void main() {
     }
     t += stride;
   }
-  bool spent = clear > .05 && used > float(uSteps) - 1.5;
+  bool spent = uGlass < .1 && clear > .05 && used > float(uSteps) - 1.5;
   if (spent && uEye.y + d.y * t < uUp.x) t = d.y > 0. ? max(t, (uUp.x + 60. - uEye.y) / d.y) : last;
   if (spent && t < last && fieldAt(uEye + d * t, t * uSpread, d.y).gap < 400.) {
     vec3 p = uEye + d * t;
@@ -174,13 +208,18 @@ void main() {
     outFar = vec4(.001, 0., 0., 1.);
     return;
   }
-  float cover = 1. - clear;
-  if (cover < .002) return;
-  float far = sum / max(weight, 1e-4);
-  cover = min(cover * 1.02, 1.);
-  float under = smoothstep(9000., 4000., length(uEye.xz - uAxis.zw));
-  vec3 tone = light / (1. - clear);
-  outLight = vec4(hazed(mix(tone, damp(tone, uEye.y, far), under * (1. - uInside)), d, far) * cover, cover);
+  float cover = min((1. - clear) * 1.02, 1.);
+  float far = cover > .002 ? sum / max(weight, 1e-4) : DAMP_REACH;
+  vec3 tone = light / max(1. - clear, 1e-4);
+  if (uInside > 0. && cover > .5) {
+    outLight = vec4(tone * cover, cover);
+  } else {
+    vec3 seen = throughAir(tone, uEye, d, far) * cover;
+    float behind = low ? 0. : veil * (1. - cover);
+    if (behind > 0.) seen += airAhead(uEye, d, DAMP_REACH) * behind;
+    outLight = vec4(seen, cover + behind);
+  }
+  if (outLight.a < .002) return;
   outFar = vec4(far * .001, 0., 0., 1.);
 }
 `;

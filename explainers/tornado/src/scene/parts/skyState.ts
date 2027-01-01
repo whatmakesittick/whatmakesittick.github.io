@@ -1,26 +1,30 @@
-import { clamp, lerp } from '@core/math';
+import { clamp, lerp, smoothstep } from '@core/math';
 import type { Pair } from '../constants';
 
 export interface StormState {
-  readonly age: number;
-  readonly lean: number;
+  readonly shearMs: number;
   readonly baseM: number;
   readonly topM: number;
   readonly anvilM: number;
   readonly rain: number;
+  readonly veil: number;
+  readonly wall: number;
+  readonly slot: number;
+  readonly glass: number;
+  readonly flashes: number;
 }
 
 export interface FunnelState {
   readonly reach: number;
-  readonly footM: number;
-  readonly headM: number;
+  readonly footWideM: number;
+  readonly topWideM: number;
+  readonly ringWideM: number;
   readonly foot: Pair;
   readonly bend: Pair;
   readonly rope: number;
   readonly torn: number;
   readonly hollow: number;
   readonly vortices: number;
-  readonly ring: number;
   readonly windMs: number;
 }
 
@@ -30,40 +34,73 @@ export interface DustState {
   readonly highM: number;
 }
 
+export interface AirState {
+  readonly warm: number;
+  readonly cool: number;
+  readonly ring: number;
+}
+
 export interface SkyState {
   readonly storm: StormState;
   readonly funnel: FunnelState;
   readonly dust: DustState;
+  readonly air: AirState;
 }
 
 export const MATURE: SkyState = {
-  storm: { age: 1, lean: 0.24, baseM: 1150, topM: 12_300, anvilM: 27_000, rain: 1 },
+  storm: {
+    shearMs: 30,
+    baseM: 1050,
+    topM: 12_600,
+    anvilM: 27_000,
+    rain: 1,
+    veil: 0.35,
+    wall: 1,
+    slot: 1,
+    glass: 0,
+    flashes: 0,
+  },
   funnel: {
     reach: 1,
-    footM: 62,
-    headM: 330,
-    foot: [-150, 130],
-    bend: [40, -20],
+    footWideM: 155,
+    topWideM: 580,
+    ringWideM: 400,
+    foot: [-90, 110],
+    bend: [30, -20],
     rope: 0,
-    torn: 0.7,
+    torn: 0.6,
     hollow: 0.55,
     vortices: 1,
-    ring: 0.62,
-    windMs: 75,
+    windMs: 62,
   },
-  dust: { amount: 1, wideM: 200, highM: 130 },
+  dust: { amount: 0.3, wideM: 420, highM: 90 },
+  air: { warm: 0, cool: 0, ring: 0 },
 };
 
 export const HEAD: Pair = [0, 0];
-export const WALL = { wideM: 1050, dropM: 330 } as const;
+export const WALL = { wideM: 1150, dropM: 400 } as const;
 
+const TURNING_SHEAR_MS = { from: 11, full: 23 } as const;
+const WALL_OVER_TOP = 0.95;
 const BELOW_GROUND_M = -180;
 const TURN_PER_S = 0.006;
 export const LOW_TURN_PER_S = 0.0132;
 const RISE_MS = 9;
 
-export function funnelTopM({ storm }: SkyState): number {
-  return storm.baseM - WALL.dropM * 0.75;
+export function supercellShare({ shearMs }: StormState): number {
+  return smoothstep(shearMs, TURNING_SHEAR_MS.from, TURNING_SHEAR_MS.full);
+}
+
+export function wallDropM({ storm }: SkyState): number {
+  return Math.min(WALL.dropM * storm.wall * supercellShare(storm), storm.baseM * 0.5);
+}
+
+export function wallWideM({ funnel }: SkyState): number {
+  return Math.max(WALL.wideM, funnel.topWideM * WALL_OVER_TOP);
+}
+
+export function funnelTopM(state: SkyState): number {
+  return state.storm.baseM - wallDropM(state) * 0.6;
 }
 
 export function funnelTipM(state: SkyState): number {

@@ -1,7 +1,7 @@
-import { clamp } from '@core/math';
+import { lerp } from '@core/math';
 import { seededRandom } from '@core/random';
 import { LOBES } from '../shaders/bakeShader';
-import { HEAD } from './skyState';
+import { HEAD, supercellShare } from './skyState';
 import type { StormState } from './skyState';
 
 export type Lobe = readonly [x: number, y: number, z: number, radius: number];
@@ -12,10 +12,18 @@ const TURRETS = 34;
 const FLANK_TOWERS = 6;
 const PER_TOWER = 4;
 
+const LEAN = { upright: 0.02, perMs: 0.008 } as const;
+
 export const TOWER = { from: [HEAD[0] + 1550, HEAD[1] - 1750], radiusM: 3300 } as const;
 export const WIND = [0.955, -0.296] as const;
 
-function turrets({ baseM, topM, lean }: StormState, random: () => number): Lobe[] {
+export function leanOf(storm: StormState): number {
+  return lerp(LEAN.upright, LEAN.perMs * storm.shearMs, supercellShare(storm));
+}
+
+function turrets(storm: StormState, random: () => number): Lobe[] {
+  const { baseM, topM } = storm;
+  const lean = leanOf(storm);
   const high = topM - baseM;
   return Array.from({ length: TURRETS }, (_, index) => {
     const share = (index + 0.5) / TURRETS;
@@ -35,14 +43,15 @@ function turrets({ baseM, topM, lean }: StormState, random: () => number): Lobe[
   });
 }
 
-function flank({ baseM, age }: StormState, random: () => number): Lobe[] {
-  const grown = clamp(age, 0, 1);
+function flank(storm: StormState, random: () => number): Lobe[] {
+  const { baseM } = storm;
+  const grown = supercellShare(storm);
   return Array.from({ length: FLANK_TOWERS * PER_TOWER }, (_, index) => {
     const tower = Math.floor(index / PER_TOWER);
     const step = index % PER_TOWER;
     const away = tower / (FLANK_TOWERS - 1);
     const tall = (6400 * (1 - away) ** 1.25 + 900) * (0.55 + 0.45 * grown);
-    const radius = (1150 - 620 * away) * (1 - 0.14 * step) * (0.85 + 0.3 * random());
+    const radius = grown * (1150 - 620 * away) * (1 - 0.14 * step) * (0.85 + 0.3 * random());
     const at = 900 + 9800 * away;
     return [
       TOWER.from[0] - 2400 - 0.34 * at + (random() - 0.5) * 900,
@@ -53,10 +62,11 @@ function flank({ baseM, age }: StormState, random: () => number): Lobe[] {
   });
 }
 
-function dome({ baseM, topM, lean, age }: StormState): Lobe[] {
-  const drift = lean * (topM - baseM);
+function dome(storm: StormState): Lobe[] {
+  const { baseM, topM } = storm;
+  const drift = leanOf(storm) * (topM - baseM);
   const [x, z] = [TOWER.from[0] + WIND[0] * drift, TOWER.from[1] + WIND[1] * drift];
-  const grown = clamp(age, 0, 1);
+  const grown = lerp(0.6, 1, supercellShare(storm));
   return [
     [x - 300, topM - 900, z + 200, 2300 * grown],
     [x + 1500, topM - 1300, z - 900, 2000 * grown],

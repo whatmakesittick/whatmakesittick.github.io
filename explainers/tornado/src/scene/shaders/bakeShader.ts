@@ -20,12 +20,14 @@ uniform vec4 uRainSize;
 uniform vec4 uDeck;
 uniform vec4 uDeckSize;
 uniform vec4 uSlot;
+uniform vec4 uForm;
 varying vec2 vAt;
 float smin(float a, float b, float k) {
   float h = max(k - abs(a - b), 0.) / k;
   return min(a, b) - h * h * k * .25;
 }
 float smax(float a, float b, float k) { return -smin(-a, -b, k); }
+const float DISC = 9500.;
 void main() {
   vec3 p = BOX_FROM + BOX_SIZE * vec3(vAt, uSlice);
   float base = uUp.x;
@@ -40,7 +42,7 @@ void main() {
   float lobes = 1e5;
   for (int i = 0; i < ${LOBES}; i++) {
     vec4 lobe = uLobes[i];
-    if (lobe.w <= 0.) break;
+    if (lobe.w <= 0.) continue;
     lobes = smin(lobes, length(p - lobe.xyz) - lobe.w, 160.);
   }
   float body = smin(tower, lobes, 260.);
@@ -57,18 +59,19 @@ void main() {
   float reach = uAnvil.y;
   float half_ = uAnvil.z * sqrt(clamp(1. + down / 7400., 0., 1.)) + max(down, 0.) * .36;
   float tip = down - reach + side * side / (reach * 1.3);
-  float plan = max(tip, max(abs(side) - half_, -down - 6400.));
-  float thin = uAnvil.w * mix(1., .34, smoothstep(0., reach * .8, down));
+  float plume = max(tip, max(abs(side) - half_, -down - 6400.));
+  float plan = mix(length(from) - DISC, plume, uForm.x);
+  float thin = uAnvil.w * mix(1., .34, smoothstep(0., mix(DISC, reach * .8, uForm.x), mix(length(from), down, uForm.x)));
   float roof = uAnvil.x - .012 * max(down, 0.) + 260. * exp(-dot(from, from) / 1.6e7);
   float mid = roof - thin * .5;
   vec2 q = vec2(plan, abs(p.y - mid) - thin * .5) + 420.;
   float anvil = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - 420.;
-  float ice = max(soft, smoothstep(3500., 15000., down) * smoothstep(900., -300., anvil) * step(anvil, body + 700.));
+  float ice = max(soft, smoothstep(3500., mix(9000., 15000., uForm.x), mix(length(from), down, uForm.x)) * smoothstep(900., -300., anvil) * step(anvil, body + 700.));
   body = smin(body, anvil, 2200.);
   vec2 slot = p.xz - uSlot.xy;
   vec2 along = normalize(vec2(.82, .57));
   float run = clamp(dot(slot, along), -1900., 900.);
-  float cut = length(slot - along * run) - uSlot.z * (1. + .35 * smoothstep(0., 3500., p.y - base));
+  float cut = length(slot - along * run) - uSlot.z * uForm.w * (1. + .35 * smoothstep(0., 3500., p.y - base)) + 900. * (1. - uForm.w);
   cut = max(cut, p.y - base - uSlot.w);
   body = smax(body, -cut, 500.);
   body = smax(body, base - p.y, 180.);
@@ -77,7 +80,7 @@ void main() {
   vec2 hook = p.xz - uRainSize.zw;
   float curl = abs(length(hook) - 2100.) / 620.;
   float far = smoothstep(.55, -.9, dot(normalize(hook + .01), normalize(vec2(.35, 1.))));
-  rain += uRain.w * .22 * smoothstep(1., .1, curl) * far * smoothstep(base * 2., base, p.y);
+  rain += uForm.z * .6 * smoothstep(1., .1, curl) * far * smoothstep(base * 2., base, p.y);
   gl_FragColor = vec4(body * .001, ice, rain, 1.);
 }
 `;
@@ -90,14 +93,15 @@ uniform vec3 uSun;
 uniform vec4 uUp;
 uniform vec4 uWall;
 uniform vec4 uAxis;
+uniform float uThin;
 varying vec2 vAt;
 float lossAt(vec3 p) {
   vec3 at = (p - BOX_FROM) / BOX_SIZE;
   if (at.y > 1. || any(lessThan(at.xz, vec2(0.))) || any(greaterThan(at.xz, vec2(1.)))) return 0.;
   vec4 storm = textureLod(uStorm, at, 0.);
   float body = clamp(-storm.r * 2.6 + .2, 0., 1.) * mix(.006, .0015, storm.g);
-  float hung = smoothstep(1., .7, length(p.xz - uAxis.zw) / uWall.x) * smoothstep(uUp.x - uWall.y * .9, uUp.x - uWall.y * .4, p.y) * step(p.y, uUp.x + 300.);
-  return max(body, hung * .006) + storm.b * .0005;
+  float hung = smoothstep(1., .7, length(p.xz - uAxis.zw) / uWall.x) * smoothstep(uUp.x - uWall.y * .9, uUp.x - uWall.y * .4, p.y) * step(p.y, uUp.x + 300.) * step(1., uWall.y);
+  return (max(body, hung * .006) + storm.b * .0005) * uThin;
 }
 float depthAlong(vec3 p, vec3 way, float reach, int count) {
   float sum = 0.;
