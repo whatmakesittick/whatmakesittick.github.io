@@ -2,9 +2,9 @@
   "meta": {
     "title": "O que faz um vulcão entrar em erupção",
     "eyebrow": "Kīlauea, Havaí",
-    "tagline": "Em fevereiro de 2026, a lava saía do Kīlauea a mais de 300 km/h. Suba com o magma, saia voando da cratera e veja como o gás impulsiona uma fonte de 395 metros de altura.",
-    "description": "Suba com o magma por dentro do Kīlauea em 3D, saia voando da cratera com a lava e veja como o gás a lança a 395 metros de altura.",
-    "summary": "A lava sai do chão a mais de 300 km/h. Suba com o magma do Kīlauea, de 1,5 km de profundidade até o topo de uma fonte de 395 metros.",
+    "tagline": "Em fevereiro de 2026, a lava saía do Kīlauea a mais de 300 km/h. Acompanhe o magma das profundezas até a cratera e descubra como o gás lança a lava a 395 metros de altura.",
+    "description": "Acompanhe o magma em 3D por dentro do Kīlauea, das profundezas até a cratera, e descubra como o gás lança a lava a 395 metros de altura.",
+    "summary": "A lava sai do chão a mais de 300 km/h. Acompanhe o magma do Kīlauea de 1,5 km de profundidade até o topo de uma fonte de 395 metros.",
     "socialAlt": "Duas fontes de lava brilham ao anoitecer no topo do Kīlauea, que aparece em corte e mostra o magma no fundo da rocha, ao lado do título “O que faz um vulcão entrar em erupção”"
   },
   "stage": {
@@ -59,7 +59,7 @@
       "froth": "A espuma no conduto",
       "overflow": "Um pequeno transbordamento",
       "stop": "Ver a fonte parar",
-      "ride": "Subir com o magma"
+      "ride": "Seguir o magma"
     },
     "launchOptions": {
       "episode42": "15 de fevereiro de 2026, 395 m",
@@ -130,7 +130,7 @@
     "froth": {
       "melt": "líquido, ainda sem bolhas",
       "bubbles": "espuma com bolhas que crescem",
-      "torn": "gotas voando em gás quente"
+      "torn": "gotas levadas pelo gás quente"
     },
     "launch": "{{speed}} m/s, {{kmh}} km/h",
     "seconds": "cerca de {{value}} s",
@@ -162,8 +162,8 @@
       },
       "magma": {
         "kilauea": "fluido",
-        "helens": "pegajoso",
-        "pinatubo": "pegajoso"
+        "helens": "viscoso",
+        "pinatubo": "viscoso"
       },
       "water": {
         "kilauea": "cerca de 0,4%",
@@ -266,21 +266,21 @@
       "p2": "As duas manchas que brilham lá no fundo, dentro da rocha, são os <strong>reservatórios de magma</strong>. Talvez você imagine duas cavernas cheias de líquido, mas o que existe ali é rocha quente encharcada de magma, como uma esponja cheia de água. Só um pequeno núcleo, no meio, é todo líquido. O reservatório superior fica cerca de 1 a 2 km abaixo da cratera, e o principal, a uns 3 a 5 km de profundidade. Um tubo estreito, o <strong>conduto</strong>, liga o de cima às fontes. Já o magma se forma bem mais fundo, a muitas dezenas de quilômetros, no manto da Terra, a camada grossa de rocha quente que fica sob a crosta. Esta imagem nem chega até lá.",
       "p3": "De dezembro de 2024 a dezembro de 2026, o Kīlauea lançou fontes como estas mais de 50 vezes. A maioria das fontes acabou em menos de 12 horas, e depois o vulcão costumava ficar quieto por dias ou semanas. Mas a calma era só na superfície. Aqui embaixo continua chegando magma novo, primeiro ao reservatório principal e depois ao superior. Com isso, o superior incha, e o solo acima dele sobe, como se o vulcão estivesse enchendo o peito de ar. Arraste o controle pelos 22 dias calmos antes desta fonte e fique de olho no solo.",
       "p4": "Se você estivesse lá, teria percebido? A borda da cratera subiu só uns 3 a 5 cm, a largura de dois ou três dedos, e você só vê isso aqui porque desenhamos o movimento 1.000 vezes maior. Para captar algo tão pequeno num vulcão desse tamanho, os cientistas usam um <strong>inclinômetro</strong>, um aparelho que sente quando o solo se inclina, por menos que seja. Ele mede em <strong>microrradianos</strong>, abreviados como µrad. Imagine uma viga de 1 km de comprimento: se você levantar uma das pontas em 1 mm, ela se inclina um microrradiano. Enquanto o reservatório superior enchia, o solo ao lado dele foi se inclinando devagar para fora, até chegar a cerca de 31 microrradianos.",
-      "p5": "A pequena curva que aparece na imagem acompanha essa <strong>inclinação</strong> o tempo todo. Ela sobe durante semanas e, depois que a lava começa a voar, cai em questão de horas. Ou seja, o solo revela quando o magma está se acumulando lá embaixo. Mas o que é que lança a lava a centenas de metros de altura? Para descobrir, você precisa olhar dentro do conduto."
+      "p5": "A pequena curva que aparece na imagem acompanha essa <strong>inclinação</strong> o tempo todo. Ela sobe durante semanas e, assim que a lava começa a jorrar, cai em questão de horas. Ou seja, o solo revela quando o magma está se acumulando lá embaixo. Mas o que é que lança a lava a centenas de metros de altura? Para descobrir, você precisa olhar dentro do conduto."
     },
     "gas": {
-      "title": "Como o gás faz a lava voar",
+      "title": "Como o gás lança a lava para o alto",
       "p1": "Quem faz a maior parte do trabalho é o gás, que já vem dentro do próprio magma. Cerca de 0,4% do peso do magma é água. Pode parecer estranho numa rocha derretida a mais de 1.000 °C, mas lá no fundo a pressão é tão alta que a água não consegue virar vapor. Ela fica dissolvida no magma, como o gás numa garrafa fechada de refrigerante. Esse gás você também não vê, até alguém abrir a garrafa. Aí a pressão cai e, de repente, surgem bolhas por todo lado.",
       "p2": "Com o magma que sobe acontece a mesma coisa. Você está olhando para dentro do conduto, o tubo que vai do reservatório superior até a <strong>boca</strong>, a abertura no solo por onde a lava sai. A imagem redonda ao lado mostra como é o magma nesta profundidade. Primeiro, arraste o controle de volta até o reservatório e depois suba devagar, junto com o magma. Quanto mais alto ele chega, menos magma há por cima fazendo peso, e por isso a pressão vai caindo.",
       "p3": "Percebeu como as bolhas demoram a aparecer? Por mais de um quilômetro, o magma tem sempre a mesma aparência. Outro gás, o gás carbônico, já escapou quase todo bem mais embaixo, mas a água continua dissolvida até as últimas centenas de metros. No nosso modelo, as primeiras bolhas de vapor surgem cerca de 350 m abaixo da boca, e daí em diante tudo se acelera. As bolhas deixam o magma mais leve, então ele sobe mais rápido. Com isso, a pressão também cai mais rápido, e as bolhas crescem ainda mais. Apenas uns 50 m acima, o magma já virou espuma, e três quartos dela são gás.",
-      "p4": "É mais do que a espuma aguenta. As paredes finas entre as bolhas se rompem, e ela se despedaça em gotas incandescentes, que voam junto com o gás quente. Isso se chama <strong>fragmentação</strong>. Talvez você pense que ela acontece lá fora, no ar, mas é dentro do conduto, no nosso modelo quase 300 m abaixo da boca. Então a lava já sai do solo borrifada, um pouco como a tinta de uma lata de spray.",
-      "p5": "Só que a primeira lava a sair nem chega a voar. Ela ficou parada no conduto desde a fonte anterior e perdeu a maior parte do gás, por isso tampa o magma novo como uma rolha tampa uma garrafa. Antes que o magma a empurre para fora de vez, essa lava velha sobe até a boca, transborda e volta a descer. Nas 24 horas antes desta fonte, isso aconteceu umas doze vezes. Aperte “Um pequeno transbordamento” para ver como é e “A espuma no conduto” para voltar para cá. Por que a lava sobe e desce assim? E o que, exatamente, faz a fonte enfim começar? Os cientistas ainda estão estudando isso."
+      "p4": "É mais do que a espuma aguenta. As paredes finas entre as bolhas se rompem, e ela se despedaça em gotas incandescentes, que o gás quente leva consigo. Isso se chama <strong>fragmentação</strong>. Talvez você pense que ela acontece lá fora, no ar, mas é dentro do conduto, no nosso modelo quase 300 m abaixo da boca. Então a lava já sai do solo borrifada, um pouco como a tinta de uma lata de spray.",
+      "p5": "Só que a primeira lava a sair não é lançada para o alto. Ela ficou parada no conduto desde a fonte anterior e perdeu a maior parte do gás, por isso tampa o magma novo como uma rolha tampa uma garrafa. Antes que o magma a empurre para fora de vez, essa lava velha sobe até a boca, transborda e volta a descer. Nas 24 horas antes desta fonte, isso aconteceu umas doze vezes. Aperte “Um pequeno transbordamento” para ver como é e “A espuma no conduto” para voltar para cá. Por que a lava sobe e desce assim? E o que, exatamente, faz a fonte enfim começar? Os cientistas ainda estão estudando isso."
     },
     "height": {
       "title": "A lava sai do chão a mais de 300 km/h",
-      "p1": "São 15:51, a lava está voando há duas horas, e a fonte da <strong>boca sul</strong> chegou ao ponto mais alto: 395 m. E essa medida só vai até onde a fonte ainda é um jato contínuo. Pedaços soltos de lava voam mais alto ainda. Até a fonte menor, a da <strong>boca norte</strong>, chegou a 335 m uma hora atrás.",
+      "p1": "São 15:51, a lava jorra há duas horas, e a fonte da <strong>boca sul</strong> chegou ao ponto mais alto: 395 m. E essa medida só vai até onde a fonte ainda é um jato contínuo. Pedaços soltos de lava voam mais alto ainda. Até a fonte menor, a da <strong>boca norte</strong>, chegou a 335 m uma hora atrás.",
       "p2": "A que velocidade a lava precisa sair para chegar lá em cima? A cerca de 88 metros por segundo. Isso dá mais de 300 km/h, mais ou menos a velocidade dos trens mais rápidos do Japão. Depois que ela sai da boca, quase nada mais a empurra, então ela vai perdendo velocidade, fica um instante parada no topo e cai de volta. A viagem inteira leva uns 18 segundos. Arraste o controle para escolher você mesmo a velocidade.",
-      "p3": "Experimente com metade da velocidade. A 44 metros por segundo, seria de esperar metade da altura, mas a lava só chega a cerca de 100 m, ou seja, um quarto. O contrário também vale: um pouco mais de velocidade faz uma grande diferença. Em 10 de março de 2026, a boca sul lançou lava a 538 m de altura, o recorde dos dois primeiros anos desta erupção. Para isso, a lava só precisou sair cerca de 15 metros por segundo mais rápido do que em 15 de fevereiro. A fonte mais alta já medida no Kīlauea chegou a cerca de 580 m, em 1959. Aperte as datas para ver cada uma dessas fontes, ou “Subir com o magma” para viajar junto com a lava.",
+      "p3": "Experimente com metade da velocidade. A 44 metros por segundo, seria de esperar metade da altura, mas a lava só chega a cerca de 100 m, ou seja, um quarto. O contrário também vale: um pouco mais de velocidade faz uma grande diferença. Em 10 de março de 2026, a boca sul lançou lava a 538 m de altura, o recorde dos dois primeiros anos desta erupção. Para isso, a lava só precisou sair cerca de 15 metros por segundo mais rápido do que em 15 de fevereiro. A fonte mais alta já medida no Kīlauea chegou a cerca de 580 m, em 1959. Aperte as datas para ver cada uma dessas fontes, ou “Seguir o magma” para percorrer com ele o caminho até a superfície.",
       "p4": "A cor revela a temperatura da lava. O amarelo indica cerca de 1.000 a 1.200 °C, o laranja, de 800 a 1.000 °C, e o vermelho, só de 600 a 800 °C. É por isso que a fonte brilha mais no meio, enquanto os pedaços que caem pelos lados esfriam no caminho, ficam vermelhos e, no fim, parecem pretos. E a quantidade de lava é enorme. No auge, por volta das 15:00, saíam cerca de 780 metros cúbicos por segundo, o bastante para encher uma piscina olímpica em uns 3 segundos. Para onde vai tudo isso?"
     },
     "fallout": {
@@ -294,7 +294,7 @@
     },
     "forecast": {
       "title": "Como prever a próxima fonte de lava",
-      "p1": "É tarde da noite, ainda em 15 de fevereiro, e as fontes jorram há mais de oito horas. Desde o começo, o solo acima do reservatório superior vem descendo, porque o magma que o sustentava está voando pelo ar em forma de lava. Quando as fontes pararem, a inclinação terá caído cerca de 34 microrradianos, um pouco mais do que tinha subido nos 22 dias anteriores. Ou seja, o que levou três semanas para se acumular some em menos de dez horas.",
+      "p1": "É tarde da noite, ainda em 15 de fevereiro, e as fontes jorram há mais de oito horas. Desde o começo, o solo acima do reservatório superior vem descendo, porque o magma que o sustentava agora é lançado ao ar em forma de lava. Quando as fontes pararem, a inclinação terá caído cerca de 34 microrradianos, um pouco mais do que tinha subido nos 22 dias anteriores. Ou seja, o que levou três semanas para se acumular some em menos de dez horas.",
       "p2": "O fim chega de repente. Às 23:33, a fonte sul ainda tem 180 m de altura. Quatro minutos depois, não existe mais. Passa mais um minuto e a fonte norte também para, e nas bocas só restam pequenas chamas de gás queimando. Nesses mesmos minutos, o solo, que vinha descendo havia quase dez horas, volta a subir. Ninguém sabe ao certo o que faz uma fonte acabar. Se você perdeu o momento, aperte “Ver a fonte parar”.",
       "p3": "Então, quando vem a próxima? Os cientistas do Observatório Vulcanológico do Havaí acompanham a inclinação, porque muitas vezes a fonte seguinte começa quando o solo volta mais ou menos ao nível da vez anterior. Eles traçam uma linha pelas últimas medições, prolongam essa linha até chegar a esse nível e veem em que dias isso deve acontecer. Aqui você pode fazer o mesmo. O controle leva você de volta aos 22 dias calmos antes desta fonte e, para cada dia, o gráfico traça a linha.",
       "p4": "Viu como a previsão vai mudando? No quinto dia de calma, ela indica algum dia entre 5 e 7 de fevereiro, mas a fonte de verdade só veio mais de uma semana depois. O solo sobe mais rápido nos primeiros dias e depois perde o ritmo, por isso uma linha traçada cedo fica íngreme demais. Aos poucos, a previsão vai sendo empurrada para mais tarde e, a partir do 17º dia de calma, já inclui a data certa, 15 de fevereiro. O observatório também acertou: em 12 de fevereiro, esperava a fonte entre os dias 13 e 17.",
@@ -303,8 +303,8 @@
     "others": {
       "title": "Por que alguns vulcões explodem",
       "p1": "Esta cena nunca aconteceu. Só colocamos duas erupções lado a lado para você comparar o tamanho delas. A coluna cinzenta é a nuvem de cinzas do monte Santa Helena, um vulcão no noroeste dos Estados Unidos, com a altura que tinha em 18 de maio de 1980: mais de 24 km. Ela subiu tudo isso em menos de 15 minutos. Agora olhe para o pé da coluna. Aquele pequeno brilho são as duas fontes do Kīlauea, que lançam lava a centenas de metros de altura. Por que um vulcão faz uma fonte, enquanto outro explode?",
-      "p2": "O que move os dois é a mesma coisa: água que vira bolhas no magma que sobe. Só que o magma do monte Santa Helena tinha cerca de dez vezes mais água, uns 4% do peso. Além disso, era muito mais pegajoso, porque continha mais <strong>sílica</strong>, o principal ingrediente do vidro: cerca de 64%, contra cerca de 52% no Kīlauea. No magma fluido, as bolhas conseguem crescer e soltar o gás, então a espuma só se desfaz em gotas moles. No magma pegajoso, as bolhas ficam presas. A pressão dentro delas continua alta, até que elas estouram e reduzem o magma a uma cinza fina.",
-      "p3": "Então magma pegajoso sempre explode? Não, e em junho de 1991 o Pinatubo, nas Filipinas, mostrou por quê. No começo, o magma saiu devagar e se amontoou num domo inofensivo, porque o gás tinha escapado no caminho, como num refrigerante esquecido aberto. Depois subiu mais desse mesmo magma, só que ainda com o gás dentro. Em 15 de junho, o vulcão explodiu. As cinzas subiram a 35 km de altura, e saíram mais de 5 quilômetros cúbicos de material, mais de 400 vezes o que o Kīlauea expeliu em 15 de fevereiro. Aperte “Pinatubo, 1991” para ver essa coluna.",
+      "p2": "Os dois são movidos pela mesma coisa: a água que vira bolhas enquanto o magma sobe. Só que o magma do monte Santa Helena tinha cerca de dez vezes mais água, uns 4% do peso. Além disso, era muito mais viscoso, ou seja, escorria com mais dificuldade, porque continha mais <strong>sílica</strong>, o principal ingrediente do vidro: cerca de 64%, contra cerca de 52% no Kīlauea. No magma fluido, as bolhas conseguem crescer e soltar o gás, então a espuma só se desfaz em gotas moles. No magma viscoso, as bolhas ficam presas. A pressão dentro delas continua alta, até que elas estouram e reduzem o magma a uma cinza fina.",
+      "p3": "Então magma viscoso sempre explode? Não, e em junho de 1991 o Pinatubo, nas Filipinas, mostrou por quê. No começo, o magma saiu devagar e se amontoou num domo inofensivo, porque o gás tinha escapado no caminho, como num refrigerante esquecido aberto. Depois subiu mais desse mesmo magma, só que ainda com o gás dentro. Em 15 de junho, o vulcão explodiu. As cinzas subiram a 35 km de altura, e saíram mais de 5 quilômetros cúbicos de material, mais de 400 vezes o que o Kīlauea expeliu em 15 de fevereiro. Aperte “Pinatubo, 1991” para ver essa coluna.",
       "p4": "Mas não pense que o Kīlauea é inofensivo. Em 1790 ele também explodiu, e nuvens quentes de gás e cinzas mataram várias centenas de pessoas. Em 1924, teve explosões durante 17 dias, que lançaram blocos de muitas toneladas a até um quilômetro de distância. Por muito tempo se pensou que a causa era a água subterrânea, que teria entrado no vulcão e virado vapor, mas hoje os cientistas já não têm tanta certeza, e a questão continua em aberto.",
       "p5": "Agora aperte “Kīlauea, 2026” e arraste a linha do tempo embaixo do modelo até o fim, às três da manhã. A essa altura, a lava no fundo da cratera já tem uma crosta escura, há pequenas chamas de gás nas bocas, e parece que tudo acabou. Mas o solo já voltou a subir. Bem abaixo da cratera, está chegando magma novo, e com ele vem a caminho a próxima fonte de lava."
     }

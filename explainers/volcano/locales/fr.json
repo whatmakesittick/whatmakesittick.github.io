@@ -2,10 +2,10 @@
   "meta": {
     "title": "Pourquoi un volcan entre en éruption",
     "eyebrow": "Kīlauea, Hawaï",
-    "tagline": "En février 2026, la lave du Kīlauea a jailli à plus de 300 km/h. Remontez avec le magma, surgissez du cratère et voyez comment le gaz propulse une fontaine de 395 mètres de haut.",
-    "description": "Remontez avec le magma à travers le Kīlauea en 3D, surgissez du cratère avec la lave et voyez comment le gaz la propulse à 395 mètres.",
-    "summary": "La lave sort du sol à plus de 300 km/h. Remontez avec le magma du Kīlauea, de 1,5 km de profondeur au sommet d’une fontaine de 395 mètres.",
-    "socialAlt": "Deux fontaines de lave éclatantes au crépuscule, au sommet du Kīlauea ouvert en coupe pour montrer le magma au cœur de la roche, à côté du titre « Pourquoi un volcan entre en éruption »"
+    "tagline": "En février 2026, la lave du Kīlauea a jailli à plus de 300 km/h. Suivez le magma des profondeurs jusqu’au cratère et découvrez comment le gaz projette la lave à 395 mètres de haut.",
+    "description": "Suivez le magma en 3D à travers le Kīlauea, des profondeurs jusqu’au cratère, et découvrez comment le gaz projette la lave à 395 mètres de haut.",
+    "summary": "La lave sort du sol à plus de 300 km/h. Suivez le magma du Kīlauea, de 1,5 km de profondeur jusqu’au sommet d’une fontaine de 395 mètres.",
+    "socialAlt": "Deux fontaines de lave incandescentes au crépuscule, au sommet du Kīlauea ouvert en coupe pour montrer le magma au cœur de la roche, à côté du titre « Pourquoi un volcan entre en éruption »"
   },
   "stage": {
     "label": "Modèle interactif du sommet du Kīlauea, avec le sous-sol ouvert en coupe jusqu’à environ 6 km de profondeur",
@@ -59,7 +59,7 @@
       "froth": "La mousse dans le conduit",
       "overflow": "Un petit débordement",
       "stop": "Voir les fontaines s’arrêter",
-      "ride": "Remonter avec le magma"
+      "ride": "Suivre le magma"
     },
     "launchOptions": {
       "episode42": "15 février 2026, 395 m",
@@ -218,7 +218,7 @@
       "day": "Temps depuis l’épisode précédent",
       "first": "Jour 5",
       "last": "Début des fontaines",
-      "tilt": "Inclinaison regagnée",
+      "tilt": "Inclinaison retrouvée",
       "window": "Notre prévision",
       "real": "Le vrai début",
       "chart": "Graphique de l’inclinaison du sol, de la fin janvier au 20 février, avec une ligne en pointillés qui prolonge la hausse récente jusqu’au niveau de la fois précédente",
@@ -280,7 +280,7 @@
       "title": "La lave sort du sol à plus de 300 km/h",
       "p1": "Il est 15 h 51, la lave jaillit depuis deux heures, et la fontaine de l’<strong>évent sud</strong> est au plus haut : elle atteint 395 m. Et encore, on ne mesure là que la partie continue du jet, car des paquets de lave isolés montent plus haut. Même la fontaine de l’<strong>évent nord</strong>, plus petite, atteignait 335 m il y a une heure.",
       "p2": "À quelle vitesse la lave doit-elle partir pour monter jusque-là ? Elle doit quitter l’évent à environ 88 mètres par seconde, soit plus de 300 km/h, à peu près la vitesse des trains les plus rapides du Japon. Ensuite, presque plus rien ne la pousse. Elle va donc de moins en moins vite, s’arrête un instant tout en haut, puis retombe. L’aller-retour dure environ 18 secondes. Déplacez le curseur pour choisir vous-même la vitesse.",
-      "p3": "Essayez avec une vitesse deux fois plus faible. À 44 mètres par seconde, on s’attendrait à une hauteur deux fois moindre, mais la lave ne monte qu’à environ 100 m, soit un quart seulement. Cela marche aussi dans l’autre sens : avec un peu de vitesse en plus, la lave monte beaucoup plus haut. Le 10 mars 2026, l’évent sud a projeté sa lave à 538 m de haut, le record des deux premières années de cette éruption. Pour cela, il a suffi qu’elle parte environ 15 mètres par seconde plus vite que le 15 février. La plus haute fontaine jamais mesurée au Kīlauea a atteint environ 580 m, en 1959. Appuyez sur une date pour voir la fontaine de ce jour-là, ou sur « Remonter avec le magma » pour voyager avec la lave.",
+      "p3": "Essayez avec une vitesse deux fois plus faible. À 44 mètres par seconde, on s’attendrait à une hauteur deux fois moindre, mais la lave ne monte qu’à environ 100 m, soit un quart seulement. Cela marche aussi dans l’autre sens : avec un peu de vitesse en plus, la lave monte beaucoup plus haut. Le 10 mars 2026, l’évent sud a projeté sa lave à 538 m de haut, le record des deux premières années de cette éruption. Pour cela, il a suffi qu’elle parte environ 15 mètres par seconde plus vite que le 15 février. La plus haute fontaine jamais mesurée au Kīlauea a atteint environ 580 m, en 1959. Appuyez sur une date pour voir la fontaine de ce jour-là, ou sur « Suivre le magma » pour faire avec lui le trajet jusqu’à la surface.",
       "p4": "La couleur de la lave vous indique sa température : de 1 000 à 1 200 °C environ pour le jaune, de 800 à 1 000 °C pour l’orange, et de 600 à 800 °C à peine pour le rouge. Voilà pourquoi la fontaine brille le plus en son milieu, tandis que les paquets de lave qui retombent sur les côtés refroidissent en chemin, rougissent et finissent par paraître noirs. La quantité de lave est impressionnante, elle aussi. Au plus fort des fontaines, vers 15 heures, il sortait environ 780 mètres cubes de lave par seconde, de quoi remplir une piscine olympique en 3 secondes environ. Où va toute cette lave ?"
     },
     "fallout": {
