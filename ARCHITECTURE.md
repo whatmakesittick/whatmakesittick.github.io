@@ -196,6 +196,7 @@ interface SceneOptions {
     distance?: { min?: number; max?: number }; // zoom limits in world units
   };
   highlight?: { dim?: Partial<DimStyle>; undimmed?: string[] }; // how dimmed parts look, groups that never dim
+  filmed?: boolean; // the scene draws through a film of its own, see `viewport.load`
 }
 
 interface Explainer<S extends Playback = Playback> {
@@ -263,7 +264,7 @@ explainer's `scene` options and the page's scheme, `activeScheme()` from `src/co
 and calls `mountScene` with a `SceneShell`: viewport,
 scene, camera rig, label layer, highlighter, materials, textures, stage, lighting,
 `onFrame(update)` and `invalidate()`. Before the first frame the host compiles
-every material in the scene with `renderer.compileAsync`, so the shaders build in
+every material in the scene with `viewport.compile`, so the shaders build in
 parallel while the page stays responsive; three's shader error checks run in dev
 only, since their queries stall the first frame. A dim style with `opacity` below 1
 makes a dimmed material transparent, and that flip needs a second shader program.
@@ -306,6 +307,13 @@ count as a caveat, so tests, covers and review screenshots keep the full quality
 A scene with its own costly full-screen pass reads `viewport.quality.software` and
 draws that pass smaller: the black hole's lens traces a path for every pixel, so it
 gets 90,000 pixels there instead of a million.
+
+A scene that develops its own picture (bloom, a film curve) uses a `Film`:
+
+- `viewport.load(film)` draws every frame into `film.target`, then calls `film.develop`, which puts it on the canvas.
+- Set `filmed: true`, so the canvas drops its own antialiasing, and give `film.target` its samples.
+- Compile with `viewport.compile`, never `renderer.compileAsync`: a program belongs to the target it was built for.
+- `explainers/volcano/src/scene/film.ts` is the reference.
 
 The round button in the stage's top-right corner shows the model full screen
 (`src/core/ui/stageExpansion.ts`). Expanding sets `data-stage-expanded` on the root,
