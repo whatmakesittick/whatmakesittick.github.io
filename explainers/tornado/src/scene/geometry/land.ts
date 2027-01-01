@@ -1,7 +1,8 @@
 import { clamp, lerp, smoothstep } from '@core/math';
 import { BufferAttribute, BufferGeometry } from 'three';
+import { HOUSE_AT } from '../../model';
 import { ROAD, ROAD_GLSL, besideRoad, roadSlope, roadX } from './road';
-import { YARD_GLSL, withYard } from './yard';
+import { YARD_GLSL } from './yard';
 
 const { abs, hypot, max } = Math;
 
@@ -32,6 +33,8 @@ const SEAM = 0.84;
 const BED = { from: ROAD.bedM, to: 30 } as const;
 const DITCH = { at: 11.5, wide: 3.2, deep: 0.7 } as const;
 const BANK = { from: 13, to: 24, high: 1.9, back: 70 } as const;
+
+const YARD = { level: 14, until: 40 } as const;
 
 function insideShare({ east, south, half }: PatchBox, x: number, z: number): number {
   const out = max(abs(x - east), abs(z - south)) / half;
@@ -68,7 +71,7 @@ export function landOf(grids: HeightGrids): LandAt {
     const far = lerp(outside, around, insideShare(PATCHES.around, x, z));
     return lerp(far, near, insideShare(PATCHES.near, x, z));
   };
-  return withYard((x, z) => {
+  const graded: LandAt = (x, z) => {
     const share = insideShare(PATCHES.near, x, z);
     const slope = roadSlope(z);
     const long = hypot(1, slope);
@@ -77,7 +80,12 @@ export function landOf(grids: HeightGrids): LandAt {
     const [roadEast, roadSouth] = besideRoad(z + (off * slope) / long, 0);
     const bed = (1 - smoothstep(abs(off), BED.from, BED.to)) * share;
     return lerp(wild(x, z), wild(roadEast, roadSouth), bed) + besideBed(off) * share;
-  });
+  };
+  return (x, z) => {
+    const [houseX, houseZ] = HOUSE_AT;
+    const yard = 1 - smoothstep(hypot(x - houseX, z - houseZ), YARD.level, YARD.until);
+    return yard > 0 ? lerp(graded(x, z), wild(houseX, houseZ), yard) : graded(x, z);
+  };
 }
 
 export const FLAT: HeightGrids = {
@@ -125,6 +133,7 @@ uniform highp sampler2D uLandOutside;
 const vec3 NEAR_BOX = ${box(PATCHES.near)};
 const vec3 AROUND_BOX = ${box(PATCHES.around)};
 const vec3 OUTSIDE_BOX = ${box(PATCHES.outside)};
+const vec2 HOUSE = vec2(${HOUSE_AT.map((place) => place.toFixed(1)).join(', ')});
 ${ROAD_GLSL}
 ${YARD_GLSL}
 vec2 inPatch(vec3 box, vec2 p) { return (p - box.xy) / (2. * box.z) + .5; }
@@ -140,12 +149,11 @@ float landAt(vec2 p) {
   return mix(far, landNear(p), near);
 }
 float gradedLandAt(vec2 p, vec2 road) {
+  float yard = smoothstep(${YARD.until.toFixed(1)}, ${YARD.level.toFixed(1)}, length(p - HOUSE));
+  if (yard > 0.) return mix(landAt(p), landAt(HOUSE), yard);
   float away = abs(road.x);
   float share = patchShare(NEAR_BOX, p);
-  if (away > ${BANK.back.toFixed(1)} || share <= 0.) {
-    float level = yardShare(p);
-    return level > 0. ? mix(landAt(p), landNear(HOUSE_AT), level) : landAt(p);
-  }
+  if (away > ${BANK.back.toFixed(1)} || share <= 0.) return landAt(p);
   float bed = (1. - smoothstep(${BED.from.toFixed(1)}, ${BED.to.toFixed(1)}, away)) * share;
   float ditch = -${DITCH.deep.toFixed(2)} * exp(-pow((away - ${DITCH.at.toFixed(1)}) / ${DITCH.wide.toFixed(1)}, 2.));
   float bank = road.x > 0. ? ${BANK.high.toFixed(2)} * smoothstep(${BANK.from.toFixed(1)}, ${BANK.to.toFixed(1)}, away) * (1. - smoothstep(${BANK.to.toFixed(1)}, ${BANK.back.toFixed(1)}, away)) : 0.;

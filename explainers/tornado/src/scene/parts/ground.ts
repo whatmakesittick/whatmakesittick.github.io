@@ -4,45 +4,46 @@ import {
   BufferGeometry,
   ClampToEdgeWrapping,
   DoubleSide,
+  DataTexture,
   Group,
   InstancedBufferAttribute,
   InstancedBufferGeometry,
   LinearFilter,
   LinearMipmapLinearFilter,
-  Mesh,
-  PlaneGeometry,
   RepeatWrapping,
-  ShaderMaterial,
   Texture,
-  Vector2,
   Vector3,
 } from 'three';
-import type { IUniform, PerspectiveCamera } from 'three';
+import type { Camera, IUniform, PerspectiveCamera, WebGLRenderer, Mesh } from 'three';
 import { toRadians } from '@core/math';
 import { seededRandom } from '@core/random';
+import { yieldToMain } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
-import { buildFarm, buildTrees } from '../geometry/farm';
 import { landGeometry } from '../geometry/land';
 import type { Pictures } from '../geometry/pictures';
-import type { Prairie } from '../geometry/prairie';
+import type { PatchColours } from '../geometry/prairie';
 import {
   DEBRIS_VERTEX,
   GRASS_FRAGMENT,
   GRASS_VERTEX,
   GROUND_FRAGMENT,
   GROUND_VERTEX,
-  THING_FRAGMENT,
-  THING_VERTEX,
-  TREE_FRAGMENT,
-  TREE_VERTEX,
-  WIRE_FRAGMENT,
-  WIRE_VERTEX,
 } from '../shaders/groundShader';
+import type { LandAt } from '../../ids';
+import { shaded } from '../things/thing';
+import type { Shading } from '../things/thing';
 import type { Quality } from './clouds';
+
+export interface Paint {
+  readonly colours: PatchColours;
+  readonly pictures: Pictures;
+}
 
 export interface Ground {
   readonly root: Group;
-  fit(camera: PerspectiveCamera, aboveM: number): void;
+  readonly land: BufferGeometry;
+  paint(paint: Paint, renderer: WebGLRenderer): Promise<void>;
+  update(deltaSeconds: number): boolean;
   dispose(): void;
 }
 
@@ -74,6 +75,7 @@ const LAWNS: Readonly<Record<Quality, readonly Lawn[]>> = {
 };
 const SHARPNESS = 8;
 const TUFT_SCALE = 0.35;
+const LAWN_SEED = 31;
 
 function tuft({ blades, wide, pieces }: Lawn, random: () => number): BufferGeometry {
   const places: number[] = [];
@@ -147,6 +149,13 @@ function debrisGeometry(count: number): InstancedBufferGeometry {
 }
 
 const TONES = { uNearTone: 'near', uAroundTone: 'around', uOutsideTone: 'outside' } as const;
+type ToneUniforms = Readonly<Record<keyof typeof TONES | 'uTurf', IUniform<Texture>>>;
+
+function blank(): Texture {
+  const texture = new DataTexture(new Uint8Array(4), 1, 1);
+  texture.needsUpdate = true;
+  return texture;
+}
 
 function hung(image: ImageBitmap, quality: Quality, tiled: boolean): Texture {
   const texture = new Texture(image);
@@ -162,110 +171,106 @@ function hung(image: ImageBitmap, quality: Quality, tiled: boolean): Texture {
 
 const GRASS_SEEN_M = 120;
 const LEVEL = 0.02;
+const PAINT_S = 0.9;
 
 export function looksDown(camera: PerspectiveCamera): boolean {
   const { y } = camera.getWorldDirection(new Vector3());
-  const below = Math.sqrt(1 - y * y) * Math.tan(toRadians(camera.fov) / 2);
+  const below = (Math.sqrt(1 - y * y) * Math.tan(toRadians(camera.fov) / 2)) / camera.zoom;
   return y - below < LEVEL;
 }
 
 export function buildGround(
   quality: Quality,
   shared: Record<string, IUniform>,
-  { landAt, colours }: Prairie,
-  { turf }: Pictures,
+  landAt: LandAt,
+  stillness: boolean,
 ): Ground {
   const tracker = new ResourceTracker();
   const root = new Group();
   root.name = 'ground';
-  const hang = (image: ImageBitmap, tiled = false): IUniform<Texture> => {
-    tracker.track({ dispose: () => image.close() });
-    return { value: tracker.track(hung(image, quality, tiled)) };
+  const uPainted = { value: 0 };
+  const plain = tracker.track(blank());
+  const tones: ToneUniforms = {
+    uNearTone: { value: plain },
+    uAroundTone: { value: plain },
+    uOutsideTone: { value: plain },
+    uTurf: { value: plain },
   };
-  const tones = Object.fromEntries(
-    Object.entries(TONES).map(([name, id]) => [name, hang(colours[id])]),
-  );
-  const uView = { value: new Vector2(1, 1) };
+  let isPainted = false;
   const add = (
     name: string,
     geometry: BufferGeometry,
-    shading: {
-      vertexShader: string;
-      fragmentShader: string;
-      side?: typeof DoubleSide;
-      transparent?: boolean;
-    },
+    shading: Shading,
     uniforms: Record<string, IUniform> = {},
   ): Mesh => {
-    const material = new ShaderMaterial({
-      ...shading,
-      toneMapped: false,
-      uniforms: { ...shared, ...uniforms },
+    const mesh = shaded(tracker, name, geometry, shading, {
+      ...shared,
+      ...tones,
+      uPainted,
+      ...uniforms,
     });
-    const mesh = new Mesh(tracker.track(geometry), tracker.track(material));
-    mesh.name = name;
-    mesh.frustumCulled = false;
     root.add(mesh);
     return mesh;
   };
-  add(
-    'land',
-    landGeometry(LAND_GRID[quality]),
-    { vertexShader: GROUND_VERTEX, fragmentShader: GROUND_FRAGMENT },
-    { ...tones, uTurf: hang(turf, true) },
-  );
-  const lawns = LAWNS[quality].map((lawn, index) =>
-    add(
+  const isGrassSeen = (camera: Camera) => {
+    const { x, y, z } = camera.position;
+    return y - landAt(x, z) < GRASS_SEEN_M && looksDown(camera as PerspectiveCamera);
+  };
+  const land = add('land', landGeometry(LAND_GRID[quality]), {
+    vertexShader: GROUND_VERTEX,
+    fragmentShader: GROUND_FRAGMENT,
+  });
+  const lawns = LAWNS[quality].map((lawn, index) => {
+    const geometry = lawnGeometry(lawn, LAWN_SEED + index);
+    const mesh = add(
       `grass${index}`,
-      lawnGeometry(lawn, 31 + index),
+      geometry,
       { vertexShader: GRASS_VERTEX, fragmentShader: GRASS_FRAGMENT, side: DoubleSide },
       {
-        ...tones,
         uRoom: { value: lawn.room },
         uTall: { value: lawn.tall },
         uFade: { value: lawn.fade },
       },
-    ),
-  );
-  const { things, wires } = buildFarm(landAt);
-  add('farm', things, { vertexShader: THING_VERTEX, fragmentShader: THING_FRAGMENT });
-  const wire = add(
-    'wires',
-    wires,
-    {
-      vertexShader: WIRE_VERTEX,
-      fragmentShader: WIRE_FRAGMENT,
-      side: DoubleSide,
-      transparent: true,
-    },
-    { uView },
-  );
-  wire.renderOrder = 5;
-  wire.onBeforeRender = (renderer) => {
-    const target = renderer.getRenderTarget();
-    if (target) uView.value.set(target.width, target.height);
-    else renderer.getDrawingBufferSize(uView.value);
-  };
-  const { leaves, hearts, count } = buildTrees(landAt);
-  const card = new PlaneGeometry(2, 2);
-  const trees = new InstancedBufferGeometry();
-  trees.setAttribute('position', card.getAttribute('position'));
-  trees.setIndex(card.getIndex());
-  trees.setAttribute('aLeaf', new InstancedBufferAttribute(leaves, 4));
-  trees.setAttribute('aHeart', new InstancedBufferAttribute(hearts, 3));
-  trees.instanceCount = count;
-  add('trees', trees, { vertexShader: TREE_VERTEX, fragmentShader: TREE_FRAGMENT });
+    );
+    mesh.visible = false;
+    mesh.onBeforeRender = (_renderer, _scene, camera) => {
+      geometry.instanceCount = isGrassSeen(camera) ? lawn.tufts : 0;
+    };
+    return mesh;
+  });
   add('debris', debrisGeometry(DEBRIS[quality]), {
     vertexShader: DEBRIS_VERTEX,
     fragmentShader: GRASS_FRAGMENT,
   });
+  const hang = async (
+    uniform: IUniform<Texture>,
+    image: ImageBitmap,
+    renderer: WebGLRenderer,
+    tiled = false,
+  ) => {
+    tracker.track({ dispose: () => image.close() });
+    const texture = tracker.track(hung(image, quality, tiled));
+    renderer.initTexture(texture);
+    uniform.value = texture;
+    await yieldToMain();
+  };
   return {
     root,
-    fit(camera, aboveM) {
-      const isGrassSeen = aboveM < GRASS_SEEN_M && looksDown(camera);
+    land: land.geometry,
+    async paint({ colours, pictures }, renderer) {
+      await hang(tones.uNearTone, colours[TONES.uNearTone], renderer);
+      await hang(tones.uAroundTone, colours[TONES.uAroundTone], renderer);
+      await hang(tones.uOutsideTone, colours[TONES.uOutsideTone], renderer);
+      await hang(tones.uTurf, pictures.turf, renderer, true);
+      isPainted = true;
       lawns.forEach((lawn) => {
-        lawn.visible = isGrassSeen;
+        lawn.visible = true;
       });
+    },
+    update(deltaSeconds) {
+      if (!isPainted || uPainted.value >= 1) return false;
+      uPainted.value = stillness ? 1 : Math.min(1, uPainted.value + deltaSeconds / PAINT_S);
+      return true;
     },
     dispose() {
       root.removeFromParent();

@@ -45,10 +45,6 @@ const DRAWN_OVER = {
   polygonOffsetUnits: -4,
 } as const;
 
-export interface RadarContext extends ThingContext {
-  readonly land: BufferGeometry;
-}
-
 export class Radar implements Thing {
   readonly root = new Group();
   private readonly screen = new RadarScreen();
@@ -61,7 +57,7 @@ export class Radar implements Thing {
   private readonly landAt: ThingContext['landAt'];
   private beamKm = 0;
 
-  constructor({ shared, land, landAt }: RadarContext) {
+  constructor({ shared, land, landAt }: ThingContext) {
     this.landAt = landAt;
     this.root.name = 'radar';
     const uniforms = { ...this.screen.uniforms, uSpread: this.spread };

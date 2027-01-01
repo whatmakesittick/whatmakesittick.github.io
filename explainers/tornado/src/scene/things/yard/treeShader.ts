@@ -127,7 +127,7 @@ void main() {
   float open_ = mix(.3, 1., vDeep * vDeep);
   vec3 d = normalize(vP - cameraPosition);
   vec3 light = thingLight(vP, normalize(vN), open_);
-  float through = pow(max(dot(d, TO_SUN), 0.), 2.) * .35;
+  float through = pow(max(dot(d, uSun), 0.), 2.) * .35;
   gl_FragColor = vec4(seen(tone * (light * (1. + through) + .04), vP), 1.);
 }
 `;

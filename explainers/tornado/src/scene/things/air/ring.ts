@@ -13,6 +13,7 @@ import { wrapInto } from '@core/math';
 import type { AssemblyState } from '../../../ids';
 import { RING_RANGE, ringAt } from '../../../model';
 import { LAYERS } from '../../constants';
+import { Follower } from '../follower';
 import type { Thing, ThingContext } from '../thing';
 import {
   BAND_FRAGMENT,
@@ -25,6 +26,7 @@ import {
 import { GLOWING, fitPixel, strip } from './strips';
 
 const GAP_M = 175;
+const FOLLOWS_S = 0.14;
 const ROWS = 9;
 const BAND = { around: 160, up: 1 } as const;
 const PARCEL_PIECES = 8;
@@ -68,11 +70,14 @@ export class AirRing implements Thing {
   private readonly near = { value: 0 };
   private readonly landAt: ThingContext['landAt'];
   private readonly meshes: readonly Mesh<BufferGeometry, ShaderMaterial>[];
+  private readonly radius: Follower;
   private speedMs = 0;
 
-  constructor({ shared, landAt }: ThingContext) {
+  constructor({ shared, landAt, stillness }: ThingContext) {
     this.landAt = landAt;
+    this.radius = new Follower(RING_RANGE.max, stillness ? 0 : FOLLOWS_S);
     this.root.name = 'airRing';
+    this.root.visible = false;
     const widest = ringAt(RING_RANGE.max);
     const uniforms = {
       uNoise: shared.uNoise,
@@ -105,18 +110,32 @@ export class AirRing implements Thing {
   }
 
   take({ ring, tornado }: AssemblyState): void {
+    const arrives = !this.root.visible;
     this.root.visible = ring !== null;
     if (!ring) return;
     const [x, z] = tornado.foot;
-    this.ring.set(ring.radiusM, ring.highM, x, z);
+    this.ring.z = x;
+    this.ring.w = z;
     this.ground.value = this.landAt(x, z);
-    this.speedMs = ring.speedMs;
+    if (arrives) this.radius.jump(ring.radiusM);
+    else this.radius.aim(ring.radiusM);
+    this.draw();
   }
 
-  update(stormSeconds: number): boolean {
-    if (!this.root.visible || stormSeconds <= 0) return false;
-    this.phase.value = wrapInto(this.phase.value + this.speedMs * stormSeconds, GAP_M);
-    return true;
+  update(stormSeconds: number, _tornadoSeconds: number, seconds: number): boolean {
+    if (!this.root.visible) return false;
+    const isDrawn = this.radius.update(seconds);
+    if (isDrawn) this.draw();
+    if (stormSeconds > 0)
+      this.phase.value = wrapInto(this.phase.value + this.speedMs * stormSeconds, GAP_M);
+    return isDrawn || stormSeconds > 0;
+  }
+
+  private draw(): void {
+    const { radiusM, highM, speedMs } = ringAt(this.radius.value);
+    this.ring.x = radiusM;
+    this.ring.y = highM;
+    this.speedMs = speedMs;
   }
 
   dispose(): void {

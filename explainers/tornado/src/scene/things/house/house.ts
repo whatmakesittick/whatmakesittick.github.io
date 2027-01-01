@@ -10,12 +10,11 @@ import {
 } from 'three';
 import { clamp, smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
-import type { AssemblyState } from '../../../ids';
-import { HOUSE_AT, QUIET_GUST_KMH, placeOf } from '../../../model';
+import { HOUSE_AT, placeOf } from '../../../model';
 import type { HousePiece } from '../../../model';
 import { planksGeometry } from '../planks';
 import type { Plank } from '../planks';
-import type { Thing, ThingContext } from '../thing';
+import type { ThingContext } from '../thing';
 import { buildFittings } from './fittings';
 import { PLANK_FRAGMENT, PLANK_VERTEX } from './houseShader';
 import { buildLitter } from './litter';
@@ -36,7 +35,7 @@ function restsOf(pieces: readonly HousePiece[]): readonly Quaternion[] {
   );
 }
 
-export class House implements Thing {
+export class House {
   readonly root: Mesh;
   readonly planks: number;
   private readonly pieces = new Pieces();
@@ -46,7 +45,6 @@ export class House implements Thing {
   private readonly material: ShaderMaterial;
   private readonly turn = new Quaternion();
   private readonly angles = new Euler(0, 0, 0, 'YXZ');
-  private gustKmh = -1;
 
   constructor({ shared, landAt, quality }: ThingContext) {
     const random = seededRandom(SEED);
@@ -76,16 +74,6 @@ export class House implements Thing {
     this.root = new Mesh(planksGeometry(planks, restOf, random), this.material);
     this.root.name = 'house';
     this.root.frustumCulled = false;
-    this.blow(QUIET_GUST_KMH);
-  }
-
-  take({ house }: AssemblyState): void {
-    this.root.visible = house !== null;
-    if (house && house.gustKmh !== this.gustKmh) this.blow(house.gustKmh);
-  }
-
-  update(_stormSeconds: number, tornadoSeconds: number): boolean {
-    return this.root.visible && tornadoSeconds > 0;
   }
 
   dispose(): void {
@@ -94,8 +82,7 @@ export class House implements Thing {
     this.places.dispose();
   }
 
-  private blow(gustKmh: number): void {
-    this.gustKmh = gustKmh;
+  blow(gustKmh: number): void {
     const { list } = this.pieces;
     const wide = list.length * 4;
     const { values, turn, angles } = this;

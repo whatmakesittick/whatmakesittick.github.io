@@ -17,10 +17,10 @@ import {
 import { smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
 import type { Random } from '@core/random';
-import type { AssemblyState, Plan } from '../../../ids';
-import { HOUSE_WIND_DEG, QUIET_GUST_KMH, towardsBearing } from '../../../model';
+import type { Plan } from '../../../ids';
+import { HOUSE_WIND_DEG, towardsBearing } from '../../../model';
 import { placeInYard } from './places';
-import type { Thing, ThingContext } from '../thing';
+import type { ThingContext } from '../thing';
 import { BREAKS, bendOf, leavesLeft } from './gust';
 import { LEAF_FRAGMENT, LEAF_VERTEX, WOOD_FRAGMENT, WOOD_VERTEX } from './treeShader';
 
@@ -124,13 +124,12 @@ function grow(wood: Wood, tree: number, limb: Limb, random: Random): void {
   }
 }
 
-export class Trees implements Thing {
+export class Trees {
   readonly root = new Group();
   private readonly stands: DataTexture;
   private readonly values = new Float32Array(TREES.length * 2 * 4);
   private readonly uniforms;
   private readonly meshes: readonly Mesh<BufferGeometry, ShaderMaterial>[];
-  private gustKmh = -1;
 
   constructor({ shared, quality, landAt }: ThingContext) {
     const random = seededRandom(SEED);
@@ -197,16 +196,6 @@ export class Trees implements Thing {
     this.meshes.forEach((part) => (part.frustumCulled = false));
     this.root.name = 'yardTrees';
     this.root.add(...this.meshes);
-    this.blow(QUIET_GUST_KMH);
-  }
-
-  take({ house }: AssemblyState): void {
-    this.root.visible = house !== null;
-    if (house && house.gustKmh !== this.gustKmh) this.blow(house.gustKmh);
-  }
-
-  update(_stormSeconds: number, tornadoSeconds: number): boolean {
-    return this.root.visible && tornadoSeconds > 0;
   }
 
   dispose(): void {
@@ -217,8 +206,7 @@ export class Trees implements Thing {
     });
   }
 
-  private blow(gustKmh: number): void {
-    this.gustKmh = gustKmh;
+  blow(gustKmh: number): void {
     TREES.forEach(({ fate }, tree) => {
       const { from, to } = BREAKS[fate];
       const share = smoothstep(gustKmh, from, to);

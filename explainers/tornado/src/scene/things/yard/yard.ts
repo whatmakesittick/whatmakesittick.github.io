@@ -11,11 +11,10 @@ import {
 } from 'three';
 import type { BufferGeometry } from 'three';
 import { lerp, smoothstep, toRadians } from '@core/math';
-import type { AssemblyState } from '../../../ids';
-import { HOUSE, QUIET_GUST_KMH, WIND_IN_HOUSE } from '../../../model';
+import { HOUSE, WIND_IN_HOUSE } from '../../../model';
 import { pickup } from '../roadside/pickup';
 import { solidMesh } from '../solid';
-import type { Thing, ThingContext } from '../thing';
+import type { ThingContext } from '../thing';
 import { placeInYard } from './places';
 import { YARD_FRAGMENT, YARD_VERTEX } from './yardShader';
 
@@ -29,7 +28,7 @@ const STANDS = { from: 200, to: 215 } as const;
 const PORCH = { from: 150, to: 158 } as const;
 const MESS = { from: 120, to: 250 } as const;
 
-export class Yard implements Thing {
+export class Yard {
   readonly root = new Group();
   private readonly patch: Mesh<BufferGeometry, ShaderMaterial>;
   private readonly car: Mesh<BufferGeometry, ShaderMaterial>;
@@ -41,7 +40,6 @@ export class Yard implements Thing {
     uBlows: { value: new Vector2(...WIND_IN_HOUSE) },
   };
   private readonly landAt: ThingContext['landAt'];
-  private gustKmh = -1;
 
   constructor({ shared, landAt }: ThingContext) {
     this.landAt = landAt;
@@ -72,16 +70,6 @@ export class Yard implements Thing {
     this.car.position.y = -HALF_HIGH_M;
     this.tumble.add(this.car);
     this.root.add(this.patch, this.tumble);
-    this.blow(QUIET_GUST_KMH);
-  }
-
-  take({ house }: AssemblyState): void {
-    this.root.visible = house !== null;
-    if (house && house.gustKmh !== this.gustKmh) this.blow(house.gustKmh);
-  }
-
-  update(): boolean {
-    return false;
   }
 
   dispose(): void {
@@ -91,8 +79,7 @@ export class Yard implements Thing {
     });
   }
 
-  private blow(gustKmh: number): void {
-    this.gustKmh = gustKmh;
+  blow(gustKmh: number): void {
     const slid = smoothstep(gustKmh, SLIDES.from, SLIDES.to);
     const rolled = smoothstep(gustKmh, ROLLS.from, ROLLS.to);
     const flown = smoothstep(gustKmh, FLIES.from, FLIES.to);

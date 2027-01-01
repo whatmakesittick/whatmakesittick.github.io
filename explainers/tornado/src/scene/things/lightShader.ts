@@ -6,7 +6,7 @@ const vec3 OPEN_SKY = vec3(.49, .3, .82);
 vec3 thingLight(vec3 p, vec3 n, float open_) {
   vec4 lit = airLitAt(vec3(p.x, max(p.y, 40.), p.z));
   float sun = .92 * exp(-lit.r * 1.2) + .03;
-  vec3 direct = SUN_TONE * 3.1 * sun * max(dot(n, TO_SUN), 0.);
+  vec3 direct = SUN_TONE * 3.1 * sun * max(dot(n, uSun), 0.);
   vec3 above = vec3(.34, .5, .82) * lit.g * .8 * (.5 + .5 * n.y);
   vec3 low = vec3(.74, .76, .72) * lit.b * (.48 + .62 * max(dot(n, OPEN_SKY), 0.) + .22 * n.y);
   vec3 under = vec3(.045, .06, .025) * (.5 - .5 * n.y);

@@ -95,7 +95,7 @@ void main() {
   float veil = uDamp.x > 0. ? 1. - clearAir(1e6) : 0.;
   if (last <= t) return;
   float jitter = speck(floor(gl_FragCoord.xy) + uFrame * 5.588238);
-  float facing = dot(d, TO_SUN);
+  float facing = dot(d, uSun);
   float glint = .72 + .28 * (.6 * forward(facing, .55) + .4 * forward(facing, -.2));
   vec3 light = vec3(0.);
   float clear = 1.;
@@ -174,7 +174,7 @@ void main() {
     rain = .5 * (wetHere + wetThere) * max(t - wetFrom, 0.) / stride;
     wetFrom = t;
     wetThere = wetHere;
-    float loss = clamp(deep, 0., 1.) * mix(mix(THICK, SOFT_SKIN, max(field.skin, step(p.y, uUp.x + 200.) * .6)) * clamp(34. / edge, 1., 3.), .0016, field.ice) * min(1., 90. / grain);
+    float loss = clamp(deep, 0., 1.) * mix(1., uBody, field.skin) * mix(mix(THICK, SOFT_SKIN, max(field.skin, step(p.y, uUp.x + 200.) * .6)) * clamp(34. / edge, 1., 3.), .0016, field.ice) * min(1., 90. / grain);
     float rim = 0.;
     if (uGlass > 0.) {
       loss *= exp(-9. * uGlass) * (1. - uGlass);
@@ -191,7 +191,7 @@ void main() {
       float shade = 0.;
       if (loss > dust + rain) {
         float dim = smoothstep(.8, 3., depth) * (1. - field.skin);
-        vec3 way = normalize(mix(TO_SUN, LOW_LIGHT, dim));
+        vec3 way = normalize(mix(uSun, LOW_LIGHT, dim));
         float reach = max(mix(edge * 1.6, 24., field.skin), grain * 2.);
         int taps = clear < .2 || uInside > 0. ? 0 : clear < .6 ? 1 : 2;
         for (int tap = 0; tap < taps; tap++) {
@@ -203,13 +203,13 @@ void main() {
         depth *= mix(1., .35, field.skin);
         lit.b *= mix(1., mix(1.3, .5, clamp(shade * .5, 0., 1.)), dim);
       } else if (dust > rain) {
-        shade = length(p.xz - uAxis.xy) < uDust.y * 1.3 ? dustAt(above + TO_SUN * uDust.z * .28, grain * 3., false) * 200. : .3;
+        shade = length(p.xz - uAxis.xy) < uDust.y * 1.3 ? dustAt(above + uSun * uDust.z * .28, grain * 3., false) * 200. : .3;
         depth *= .3;
       }
       float sun = pathLight(depth + shade) * mix(1., .78, (1. - field.skin) * smoothstep(900., 200., p.y - uUp.x));
       vec3 air = airLight(lit, field.crease, field.skin);
       if (field.skin > 0. && loss > 0.) {
-        float sunward = dot(normalize(p.xz - axisAt(p.y)), normalize(TO_SUN.xz));
+        float sunward = dot(normalize(p.xz - axisAt(p.y)), normalize(uSun.xz));
         air *= mix(1., SHADED + (1.1 - SHADED) * smoothstep(-1., .7, sunward), field.skin);
         sun *= mix(1., SHADED + (1. - SHADED) * smoothstep(-.8, .3, sunward), field.skin);
       }
@@ -291,6 +291,7 @@ uniform float uMeso;
 uniform float uStride;
 uniform float uCount;
 uniform float uPassed;
+uniform float uStormPassed;
 uniform float uMoved;
 const float EVEN_SHARE = .045;
 const float NEW_SHARE = .42;
@@ -334,7 +335,7 @@ void main() {
     vec2 off = p.xz - axisAt(p.y);
     float r = length(off);
     float near = smoothstep(2.2, 1.2, r / max(radius, 120.)) * step(p.y, uFunnel.w + 200.);
-    float turn = uPassed * mix(uMeso * smoothstep(5000., 2500., r) * step(p.y, uUp.x + 400.), whirlAt(r, radius), near);
+    float turn = mix(uStormPassed * uMeso * smoothstep(5000., 2500., r) * step(p.y, uUp.x + 400.), uPassed * whirlAt(r, radius), near);
     vec2 was = vec2(off.x * cos(turn) - off.y * sin(turn), off.x * sin(turn) + off.y * cos(turn));
     p.xz += was - off;
     p.y -= uPassed * uWhirl.z * .35 * near;
