@@ -1,12 +1,15 @@
+import { lerp, smoothstep } from '@core/math';
 import type {
   AirReading,
   AssemblyState,
   CameraView,
   HouseReading,
+  PaceReading,
   RadarReading,
   ShownId,
   StormReading,
   TornadoInputs,
+  ViewOptions,
 } from '../ids';
 import { minutesAt, phaseAt } from './clock';
 import { QUIET_GUST_KMH, degreeOf } from './damage';
@@ -14,6 +17,7 @@ import { DAY_SPREAD_C, baseOf } from './funnel';
 import { flowAt } from './minutes';
 import { CHEYENNE_KM, beamAt } from './radar';
 import { SCAN_MINUTES } from './radarPicture';
+import { RIDE_TOTAL_S } from './ride';
 import { DAY_BASE_M, stormAt } from './storm';
 import { sunAt } from './sun';
 import { EL_RENO, tornadoOf } from './tornado';
@@ -36,6 +40,14 @@ export const OPENING: TornadoInputs = {
   signal: 'rain',
   rides: 0,
 };
+
+const SEEN_FROM_THE_RIDE: ViewOptions = {
+  clouds: true,
+  air: false,
+  radar: false,
+  labels: false,
+};
+const QUICKENS = { from: 9, to: RIDE_TOTAL_S } as const;
 
 function shownInside({ stand, record, swirl }: TornadoInputs): ShownId {
   if (stand === 'compare') return record === 'elReno' ? 'elReno' : 'clock';
@@ -98,11 +110,18 @@ function houseOf({ gustKmh }: TornadoInputs, view: CameraView): HouseReading | n
   return view === 'house' ? { gustKmh, degree: degreeOf(gustKmh) } : null;
 }
 
+function paceOn(ride: number | null, view: CameraView): PaceReading {
+  const pace = paceOf(view);
+  if (ride === null) return pace;
+  return { ...pace, storm: lerp(1, pace.storm, smoothstep(ride, QUICKENS.from, QUICKENS.to)) };
+}
+
 export function assemblyStateOf(
-  inputs: TornadoInputs,
+  chosen: TornadoInputs,
   unit: number,
   ride: number | null = null,
 ): AssemblyState {
+  const inputs = ride === null ? chosen : { ...chosen, view: SEEN_FROM_THE_RIDE };
   const minutes = minutesAt(unit);
   const view = viewOf(inputs, unit);
   const shown = shownOf(inputs);
@@ -121,7 +140,7 @@ export function assemblyStateOf(
     radar: radarOf(inputs, minutes),
     house: houseOf(inputs, view),
     sun: sunAt(minutes),
-    pace: paceOf(view),
+    pace: paceOn(ride, view),
     rides: inputs.rides,
     ride,
   };

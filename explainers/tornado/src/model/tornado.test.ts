@@ -81,6 +81,13 @@ describe('the tornado of a thought experiment', () => {
     expect(shown({ preset: 'inside' })).toEqual(AT_THE_CONE);
   });
 
+  it('does not hang under an ordinary storm', () => {
+    const [ordinary, between, strong] = [10, 19, 35].map((shearMs) => shown({ shearMs }));
+    expect(ordinary).toMatchObject({ reach: 0, body: 0, dust: 0, windMs: CALM_MS });
+    expect(between.body).toBeLessThan(1);
+    expect(strong).toEqual(shown({}));
+  });
+
   it('draws back in dry air and grows fat in damp air', () => {
     const [dry, damp] = [16, 4].map((spreadC) => shown({ preset: 'funnel', spreadC }));
     expect(groundWidthM(dry)).toBe(0);

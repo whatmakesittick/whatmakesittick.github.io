@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { AssemblyState, TornadoInputs } from '../ids';
 import { OPENING, assemblyStateOf, shownOf } from './assemblyState';
 import { REST_UNITS, unitOf } from './clock';
+import { RIDE_TOTAL_S } from './ride';
 import { CHEYENNE_KM } from './radar';
 
 function stateOf(change: Partial<TornadoInputs>, unit?: number): AssemblyState {
@@ -48,6 +49,32 @@ describe('assemblyStateOf', () => {
       expect([off.glass, off.air.shown, off.radar.ground]).toEqual([0, 0, false]);
       expect(off.radar.slab).toBe(preset === 'radar');
     });
+  });
+});
+
+describe('the state on the opening ride', () => {
+  const ride = (seconds: number | null) =>
+    assemblyStateOf(
+      { ...OPENING, view: { clouds: false, air: true, radar: true, labels: true } },
+      unitOf('cone'),
+      seconds,
+    );
+
+  it('shows the storm as a camera would see it', () => {
+    const state = ride(4);
+    expect([state.ride, state.glass, state.air.shown, state.radar.ground]).toEqual([
+      4,
+      0,
+      0,
+      false,
+    ]);
+    expect([ride(null).glass, ride(null).air.shown]).toEqual([1, 1]);
+  });
+
+  it('turns the storm at its real speed near the tornado and quickens it on the way out', () => {
+    expect(ride(4).pace).toEqual({ storm: 1, tornado: 1 });
+    expect(ride(11).pace.storm).toBeGreaterThan(5);
+    expect(ride(RIDE_TOTAL_S).pace).toEqual(ride(null).pace);
   });
 });
 
