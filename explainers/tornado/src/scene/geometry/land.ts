@@ -29,7 +29,6 @@ const CELLS = 190;
 const REACH_M = 160_000;
 const EVEN_SHARE = 0.03;
 const STEEP = 4.2;
-const SLOPE_STEP = 8;
 
 function spaced(share: number): number {
   const away = abs(share);
@@ -39,18 +38,10 @@ function spaced(share: number): number {
 export function landGeometry(): BufferGeometry {
   const side = CELLS + 1;
   const places = new Float32Array(side * side * 3);
-  const normals = new Float32Array(side * side * 3);
   for (let row = 0; row < side; row += 1) {
     const z = spaced((row / CELLS) * 2 - 1);
-    for (let column = 0; column < side; column += 1) {
-      const x = spaced((column / CELLS) * 2 - 1);
-      const at = (row * side + column) * 3;
-      const slopeX = (landAt(x + SLOPE_STEP, z) - landAt(x - SLOPE_STEP, z)) / (2 * SLOPE_STEP);
-      const slopeZ = (landAt(x, z + SLOPE_STEP) - landAt(x, z - SLOPE_STEP)) / (2 * SLOPE_STEP);
-      const long = hypot(slopeX, 1, slopeZ);
-      places.set([x, landAt(x, z), z], at);
-      normals.set([-slopeX / long, 1 / long, -slopeZ / long], at);
-    }
+    for (let column = 0; column < side; column += 1)
+      places.set([spaced((column / CELLS) * 2 - 1), 0, z], (row * side + column) * 3);
   }
   const faces = new Uint32Array(CELLS * CELLS * 6);
   for (let cell = 0; cell < CELLS * CELLS; cell += 1) {
@@ -62,7 +53,6 @@ export function landGeometry(): BufferGeometry {
   }
   return new BufferGeometry()
     .setAttribute('position', new BufferAttribute(places, 3))
-    .setAttribute('normal', new BufferAttribute(normals, 3))
     .setIndex(new BufferAttribute(faces, 1));
 }
 

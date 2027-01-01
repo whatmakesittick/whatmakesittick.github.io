@@ -95,7 +95,7 @@ float lossAt(vec3 p) {
   vec3 at = (p - BOX_FROM) / BOX_SIZE;
   if (at.y > 1. || any(lessThan(at.xz, vec2(0.))) || any(greaterThan(at.xz, vec2(1.)))) return 0.;
   vec4 storm = textureLod(uStorm, at, 0.);
-  float body = clamp(-storm.r * 2.6 + .2, 0., 1.) * mix(.006, .0009, storm.g);
+  float body = clamp(-storm.r * 2.6 + .2, 0., 1.) * mix(.006, .0015, storm.g);
   float hung = smoothstep(1., .7, length(p.xz - uAxis.zw) / uWall.x) * smoothstep(uUp.x - uWall.y * .9, uUp.x - uWall.y * .4, p.y) * step(p.y, uUp.x + 300.);
   return max(body, hung * .006) + storm.b * .0005;
 }

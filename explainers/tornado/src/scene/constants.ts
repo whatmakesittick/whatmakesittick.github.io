@@ -4,7 +4,7 @@ export const METRE = 1;
 export const EAST = [1, 0, 0] as const;
 export const NORTH = [0, 0, -1] as const;
 export const SUN = { azimuthDeg: 256, elevationDeg: 47 } as const;
-export const HAZE_M = 95_000;
+export const HAZE_M = 165_000;
 
 export const LAYERS = { sky: -5, cloud: 3, marks: 4 } as const;
 

@@ -59,6 +59,7 @@ export const WALL = { wideM: 1050, dropM: 330 } as const;
 
 const BELOW_GROUND_M = -180;
 const TURN_PER_S = 0.006;
+export const LOW_TURN_PER_S = 0.0132;
 const RISE_MS = 9;
 
 export function funnelTopM({ storm }: SkyState): number {

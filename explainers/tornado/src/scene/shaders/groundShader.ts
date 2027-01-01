@@ -19,7 +19,7 @@ vec3 landLight(vec3 p, vec3 n, float through) {
   vec4 lit = mix(vec4(0., 1., 1., 1.), litAt(at), inside);
   float sun = .9 * exp(-lit.r * 1.3) + .03;
   float facing = max(mix(dot(n, TO_SUN), .75, through), 0.);
-  return SUN_TONE * 3.1 * sun * facing + vec3(.34, .5, .82) * lit.g * .8 + vec3(.52, .6, .68) * lit.b * .52;
+  return SUN_TONE * 3.1 * sun * facing + vec3(.34, .5, .82) * lit.g * .8 + vec3(.52, .6, .66) * lit.b * .72;
 }
 vec2 inflow(vec2 p) {
   vec2 to = uAxis.xy - p;
@@ -31,11 +31,15 @@ vec2 inflow(vec2 p) {
 `;
 
 export const GROUND_VERTEX = /* glsl */ `
+${LAND_GLSL}
+const float SNAP = 8.;
 varying vec3 vP;
 varying vec3 vN;
 void main() {
-  vP = (modelMatrix * vec4(position, 1.)).xyz;
-  vN = normal;
+  vec2 at = position.xz + floor(cameraPosition.xz / SNAP) * SNAP;
+  float high = landAt(at);
+  vP = vec3(at.x, high, at.y);
+  vN = normalize(vec3(high - landAt(at + vec2(SNAP, 0.)), SNAP, high - landAt(at + vec2(0., SNAP))));
   gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.);
 }
 `;
@@ -64,11 +68,11 @@ void main() {
   float fine = dot(turf, vec3(.35, .5, .15)) / .115;
   float rough = dot(wide, vec3(.35, .5, .15)) / .115;
   float near = smoothstep(260., 20., far);
-  vec3 tone = mix(vec3(.07, .088, .034), vec3(.15, .128, .07), dry);
+  vec3 tone = mix(vec3(.072, .096, .038), vec3(.145, .132, .07), dry);
   tone *= mix(1., fine, .35 + .5 * near) * mix(1., rough, .5);
   float road = abs(p.x - roadX(p.y)) - ${f(ROAD.half)};
   float ragged = (clump - .5) * 1.1 + (fine - 1.) * .25 * near;
-  float bare = smoothstep(.55, -.35, road + ragged);
+  float bare = smoothstep(.3, -.25, road + ragged * 1.3);
   float track = abs(abs(p.x - roadX(p.y)) - 1.05);
   float crown = smoothstep(.45, .95, track) * smoothstep(.2, -.9, road);
   vec3 dirt = pow(texture2D(uDirt, p / 2.6).rgb, vec3(2.2)) * vec3(.78, .74, .72);
@@ -114,7 +118,7 @@ void main() {
   float away = length(at - eye);
   vec4 wild = texture(uNoise, vec3(at / 46. + .2, .37));
   float off = abs(at.x - roadX(at.y));
-  float keep = step(off, 400.) * smoothstep(${f(ROAD.half + 0.1)}, ${f(ROAD.half + 1.2)}, off + (wild.g - .5) * 2.);
+  float keep = max(smoothstep(${f(ROAD.half - 0.5)}, ${f(ROAD.half + 0.5)}, off + (wild.g - .5) * 1.6), .4 * step(off, .42) * step(.48, wild.g));
   float size = uTall * (.55 + .9 * aPlace.z) * (.55 + wild.g) * keep;
   size *= smoothstep(uRoom * .5, uRoom * .38, away) * smoothstep(uFade, uFade * 1.6 + .1, away);
   float turn = aPlace.w * 6.283;
@@ -133,9 +137,9 @@ void main() {
   vec3 n = normalize(vec3(-wind.x / speed * .3, 1., -wind.y / speed * .3));
   vec3 light = landLight(p, n, .45);
   float dry = clamp(aPlace.z * .55 + .18 + (wild.g - .5) * 1.1, 0., 1.);
-  vec3 tone = mix(vec3(.085, .125, .03), vec3(.25, .215, .1), dry * dry);
+  vec3 tone = mix(vec3(.08, .112, .036), vec3(.2, .178, .088), dry * dry);
   vec3 d = normalize(p - cameraPosition);
-  tone *= mix(.3, 1.25, up) * (1. + .9 * pow(max(dot(d, TO_SUN), 0.), 2.) + .35 * smoothstep(.45, .75, gust));
+  tone *= mix(.62, 1.08, up) * (1. + .9 * pow(max(dot(d, TO_SUN), 0.), 2.) + .35 * smoothstep(.45, .75, gust));
   vTone = hazed(tone * light, d, away);
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
 }

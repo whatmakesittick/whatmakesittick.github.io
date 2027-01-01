@@ -28,6 +28,7 @@ export class Volume {
   private readonly material: ShaderMaterial;
   private readonly uSlice = { value: 0 };
   private next = 0;
+  private stale = false;
 
   constructor(geometry: BufferGeometry, options: VolumeOptions) {
     const { size, fragmentShader, uniforms, tiled = false } = options;
@@ -68,6 +69,12 @@ export class Volume {
 
   restart(): void {
     this.next = 0;
+    this.stale = false;
+  }
+
+  renew(): void {
+    if (this.isDone) this.restart();
+    else this.stale = true;
   }
 
   compile(renderer: WebGLRenderer): Promise<unknown> {
@@ -84,6 +91,7 @@ export class Volume {
       renderer.setRenderTarget(this.target, this.next);
       renderer.render(this.scene, this.lens);
     }
+    if (this.isDone && this.stale) this.restart();
   }
 
   dispose(): void {
