@@ -12,7 +12,7 @@ import { MONTH_IDS, PART_IDS } from '../../ids';
 import type { Inputs, PartId, SpaceReading, SpaceView } from '../../ids';
 import { MOON_RADIUS, OPENING, SHRINK_S, assemblyStateOf } from '../../model';
 import { FIELD_DEG, areaOf, poseOf } from '../framing';
-import { DESKTOP, EVERY_STAGE, LAPTOP, PHONE_PAGE } from '../stages.testkit';
+import { DESKTOP, EVERY_STAGE, LAPTOP, PHONE_PAGE } from '@core/scene/stages.testkit';
 import type { SpaceMaps, SpaceWorld, WorldResources } from '../worlds';
 import { composeSpace } from '.';
 import { earthsBetween } from './parts/row';

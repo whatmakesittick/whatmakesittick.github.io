@@ -29,7 +29,7 @@ import {
   runOf,
   unitAt,
 } from '../model';
-import { prefersReducedMotion } from '../reducedMotion';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import { BASE_TIMELINE } from '../timeline';
 import { DATE_PLACES, trackDayOf } from './derived';
 import { followPlaybackRules } from './playbackRules';

@@ -5,7 +5,7 @@ import type { Inputs } from '../ids';
 import { OPENING, assemblyStateOf } from '../model';
 import { FIELD_DEG, areaOf, poseOf } from './framing';
 import { LabelRoom } from './labelRoom';
-import { DESKTOP } from './stages.testkit';
+import { DESKTOP } from '@core/scene/stages.testkit';
 
 function marker(x: number, y = 0, z = 0): Object3D {
   const anchor = new Object3D();

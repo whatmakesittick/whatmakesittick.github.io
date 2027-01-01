@@ -5,7 +5,7 @@ import { PART_IDS } from '../ids';
 import type { EclipseStore } from '../state';
 import { bindStore } from './bindings';
 import { EclipseController } from './controller';
-import { leaveLightToTheWorlds } from './coreLook';
+import { leaveLightToTheWorlds } from '@core/scene/coreLook';
 import { LabelRoom } from './labelRoom';
 import { PresentLabels } from './presentLabels';
 

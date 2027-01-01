@@ -1,7 +1,7 @@
 {
   "slug": "artemis",
   "tags": ["space", "engines", "physics"],
-  "topic": "Artemis moon rocket",
+  "topic": "moon rocket",
   "cover": "cover.webp",
   "entry": "src/index.ts",
   "chapters": "chapters.html",

@@ -10,9 +10,9 @@ import type { EclipseControllerDependencies } from './controller';
 import { fakeWorlds } from './fakeWorlds.testkit';
 import { REACH, areaOf, poseOf } from './framing';
 import { SCENE_OPTIONS } from './sceneOptions';
-import { DESKTOP, PHONE_EXPANDED, PHONE_PAGE } from './stages.testkit';
+import { DESKTOP, PHONE_EXPANDED, PHONE_PAGE } from '@core/scene/stages.testkit';
 import { RETRY_MS } from './worldShelf';
-import { CURTAIN_S } from './worldSwitch';
+import { CURTAIN_S } from '@core/scene/worldSwitch';
 
 const FRAME_S = 0.02;
 const CLOSE = 1e-3;
