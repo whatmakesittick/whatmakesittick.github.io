@@ -11,7 +11,7 @@ export const LAYERS = {
   craft: 10,
 } as const;
 
-export const EASE_S = { lines: 0.3, weather: 0.6 } as const;
+export const EASE_S = { lines: 0.3, weather: 0.6, craft: 0.9 } as const;
 
 export const POINTS = 96;
 export const SIDE_POINTS = 64;

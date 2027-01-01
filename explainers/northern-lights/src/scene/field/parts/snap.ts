@@ -52,7 +52,7 @@ function jetPath(): JetPath {
 }
 
 export interface Snap {
-  readonly uClose: { value: number };
+  showCraft(share: number): void;
   setTime(seconds: number, squeeze: number): void;
 }
 
@@ -80,27 +80,27 @@ export function buildSnap(context: FieldContext, scene: Scene, uKnot: Uniforms[s
     const [sunward, dusk, north] = PROBES[id];
     return fieldToStage([sunward, north], dusk);
   });
-  const uClose = level(1);
+  const uShown = level();
   const marks = instancedOf(quad(), {
     aCraft: [4, places.flatMap((place) => [...place, 0])],
     aFelt: [1, PROBE_IDS.map((id) => (id in FELT_S ? FELT_S[id as keyof typeof FELT_S] : -1))],
   });
   const marked = shaded(
     context,
-    { ...uniforms, uClose },
+    { ...uniforms, uShown },
     { vertexShader: MARK_VERTEX, fragmentShader: MARK_FRAGMENT, ...GLOWING },
   );
-  scene.add(drawn(context, marks, marked, 'marks', LAYERS.craft));
+  const rings = drawn(context, marks, marked, 'marks', LAYERS.craft);
   const booms = instancedOf(quad(), {
     aAt: [3, places.flatMap(boomsAt)],
     aWay: [3, places.flatMap(() => BOOMS.flat())],
   });
   const thin = shaded(
     context,
-    { uSize: level(DRUM_RE) },
+    { uSize: level(DRUM_RE), uShown },
     { vertexShader: BOOM_VERTEX, fragmentShader: BOOM_FRAGMENT, ...GLOWING },
   );
-  scene.add(drawn(context, booms, thin, 'booms', LAYERS.craft));
+  const rods = drawn(context, booms, thin, 'booms', LAYERS.craft);
   const drum = new CylinderGeometry(DRUM.radius, DRUM.radius, DRUM.high, DRUM.sides);
   const bodies = instancedOf(drum.toNonIndexed(), {
     aAt: [3, places.flatMap((place) => [...place])],
@@ -108,13 +108,19 @@ export function buildSnap(context: FieldContext, scene: Scene, uKnot: Uniforms[s
   drum.dispose();
   const body = shaded(
     context,
-    { uSize: level(DRUM_RE) },
+    { uSize: level(DRUM_RE), uShown },
     { vertexShader: BODY_VERTEX, fragmentShader: BODY_FRAGMENT, side: FrontSide, depthTest: false },
   );
   body.transparent = true;
-  scene.add(drawn(context, bodies, body, 'craft', LAYERS.craft + 1));
+  const craft = [rings, rods, drawn(context, bodies, body, 'craft', LAYERS.craft + 1)];
+  scene.add(...craft);
   return {
-    uClose,
+    showCraft(share) {
+      uShown.value = share;
+      craft.forEach((mesh) => {
+        mesh.visible = share > 0;
+      });
+    },
     setTime(seconds, squeeze) {
       uniforms.uSeconds.value = seconds;
       uniforms.uSquare.value = squeeze;

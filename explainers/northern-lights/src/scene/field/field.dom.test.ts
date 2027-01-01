@@ -10,6 +10,7 @@ import type { Inputs } from '../../ids';
 import { CYCLE, OPENING, assemblyStateOf } from '../../model';
 import { cameraFor, onStage } from '../framing.testkit';
 import type { World, WorldResources } from '../worlds';
+import { EASE_S } from './constants';
 import { composeField } from '.';
 
 const WIND: Inputs = {
@@ -132,6 +133,28 @@ describe('the field world', () => {
     expect(flash()).toBeGreaterThan(1);
     world.setState(assemblyStateOf({ ...TAIL, imf: 'north' }, 22, true));
     expect(flash()).toBe(0);
+  });
+
+  it('shows the spacecraft in the tail only, and lets them come and go softly', () => {
+    const { world, scenes, look } = open({ stillness: false });
+    look();
+    const shown = () =>
+      ['marks', 'booms', 'craft'].map((name) => {
+        expect(scenes[0].getObjectByName(name)?.visible).toBe(
+          readingOf<number>(scenes, name, 'uShown') > 0,
+        );
+        return readingOf<number>(scenes, name, 'uShown');
+      });
+    expect(shown()).toEqual([0, 0, 0]);
+    world.setState(assemblyStateOf(TAIL, 4, true));
+    expect(shown()).toEqual([0, 0, 0]);
+    world.update(EASE_S.craft / 2, 5);
+    shown().forEach((share) => expect(share).toBeCloseTo(0.5));
+    world.update(EASE_S.craft, 5);
+    expect(shown()).toEqual([1, 1, 1]);
+    world.setState(assemblyStateOf(WIND, 4, true));
+    world.update(EASE_S.craft, 5);
+    expect(shown()).toEqual([0, 0, 0]);
   });
 
   it('eases a new wind and rests afterwards', () => {
