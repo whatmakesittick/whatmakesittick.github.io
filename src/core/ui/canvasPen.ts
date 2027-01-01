@@ -1,4 +1,4 @@
-import { FULL_TURN } from '@core/math';
+import { FULL_TURN } from '../math';
 
 export type Spot = readonly [x: number, y: number];
 

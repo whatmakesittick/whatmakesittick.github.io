@@ -7,9 +7,9 @@ import { CYCLE, LEVEL_URAD, PHASE_SPANS, minutesAt, tiltAt } from '../model';
 import { followsClock } from '../state';
 import type { VolcanoStore, VolcanoStoreState } from '../state';
 import { THEME } from '../theme';
-import { fillDot, strokeLine } from './canvasPen';
-import type { Spot } from './canvasPen';
-import { fitToShownHeight } from './fittedSurface';
+import { fillDot, strokeLine } from '@core/ui/canvasPen';
+import type { Spot } from '@core/ui/canvasPen';
+import { fitToShownHeight } from '@core/ui/fittedSurface';
 
 export const CHART_SIZE = { width: 180, height: 64 } as const;
 export const CHART_RANGE = { lowest: -6, highest: 34 } as const;

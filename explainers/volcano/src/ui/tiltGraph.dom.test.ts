@@ -5,8 +5,8 @@ import type { CanvasFrame } from '@core/ui/canvasSurface';
 import { CYCLE, PAUSE_DAYS, forecastOn, minutesAt, minutesOfDay, tiltAt, unitAt } from '../model';
 import { createVolcanoStore, liveForecast } from '../state';
 import { THEME } from '../theme';
-import { recordDrawing } from './drawing.testkit';
-import type { Drawing } from './drawing.testkit';
+import { recordDrawing } from '@core/ui/drawing.testkit';
+import type { Drawing } from '@core/ui/drawing.testkit';
 import { TILT_GRAPH, initTestLocale } from './testing';
 import {
   GRAPH_DAYS,

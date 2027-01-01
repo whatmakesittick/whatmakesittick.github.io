@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { CanvasSurface } from '@core/ui/canvasSurface';
+import { CanvasSurface } from './canvasSurface';
 import { fitToShownHeight } from './fittedSurface';
 
 const FRAME = { width: 320, height: 220, ratio: 1, fontFamily: 'serif' } as const;

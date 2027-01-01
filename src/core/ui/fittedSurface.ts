@@ -1,5 +1,5 @@
-import { CanvasSurface } from '@core/ui/canvasSurface';
-import type { Painter } from '@core/ui/canvasSurface';
+import { CanvasSurface } from './canvasSurface';
+import type { Painter } from './canvasSurface';
 
 export type FittedSurface = Pick<CanvasSurface, 'paint' | 'dispose'>;
 

@@ -640,6 +640,8 @@ Helpers that more than one explainer's widgets share:
 - `CanvasSurface` in `src/core/ui/canvasSurface.ts` sizes a chart canvas to its CSS width and
   the pixel ratio, paints it only while it is near the screen and reads its font once per size
   and language; `canvasFont` and `widestText` lay out its labels.
+- `fitToShownHeight` in `src/core/ui/fittedSurface.ts` is a `CanvasSurface` for a canvas whose height the stylesheet sets;
+  `strokeLine` and `fillDot` in `canvasPen.ts` draw on it, and `recordDrawing` in `drawing.testkit.ts` records what was drawn.
 - `disposeAll` in `src/core/ui/disposers.ts` folds a list of `Disposer` functions into one, so a
   mount can hand back a single unmount.
 - `mountLiveReadouts(root, store, readouts)` in `src/core/ui/liveReadouts.ts` keeps each
