@@ -204,7 +204,7 @@ function gables(planks: Plank[], pieces: Pieces): void {
     const piece = pieces.nearest('gable', [east * HALF_X, PLATE_M + 1, 0]);
     for (let row = 0; row < rows; row += 1) {
       const up = (row + 0.5) / rows;
-      const half = HALF_Z * (1 - up) + 0.08;
+      const half = HALF_Z * (1 - up) + 0.24;
       const y = PLATE_M + up * high;
       planks.push({
         stuff: 'siding',
@@ -213,6 +213,7 @@ function gables(planks: Plank[], pieces: Pieces): void {
         at: [east * (HALF_X + 0.072), y, 0],
         size: [0.012, high / rows + 0.012, 2 * half],
         tilt: [0, 0, east * 0.075],
+        gable: true,
       });
       if (row % 3 === 1)
         planks.push({
@@ -220,8 +221,9 @@ function gables(planks: Plank[], pieces: Pieces): void {
           tone: TONES.board,
           piece,
           at: [east * (HALF_X + 0.04), y, 0],
-          size: [0.012, (3 * high) / rows, 2 * half - 0.3],
+          size: [0.012, (3 * high) / rows, 2 * half + 0.5],
           loose: 0.6,
+          gable: true,
         });
     }
     for (let slat = 0; slat < 7; slat += 1)

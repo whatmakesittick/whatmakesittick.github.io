@@ -3,10 +3,9 @@ import {
   Float32BufferAttribute,
   InstancedBufferGeometry,
   OneFactor,
-  OneMinusSrcAlphaFactor
+  OneMinusSrcAlphaFactor,
 } from 'three';
-import type { WebGLRenderer ,
-  Vector2} from 'three';
+import type { WebGLRenderer, Vector2 } from 'three';
 
 export const GLOWING = {
   transparent: true,

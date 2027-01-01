@@ -108,7 +108,7 @@ void main() {
   if (length(vAt) > 1.) discard;
   float kept = 0.;
   float tint = 0.;
-  vec2 q = vAt * 3.4 + vSeed * 31.;
+  vec2 q = vAt * 5.2 + vSeed * 31.;
   vec2 base = floor(q);
   for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
     vec2 cell = base + vec2(float(i), float(j));
@@ -117,7 +117,7 @@ void main() {
     float turn = toss.x * 6.283;
     off = mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * off;
     float leaf = length(off * vec2(1.35, 2.7) + vec2(0., off.x * off.x));
-    if (leaf < .82 && length((cell + toss - vSeed * 31.) / 3.4) < .86 && kept < toss.y + .01) {
+    if (leaf < .82 && length((cell + toss - vSeed * 31.) / 5.2) < .7 + .25 * toss.x && kept < toss.y + .01) {
       kept = toss.y + .01;
       tint = toss.y + .25 * (1. - leaf);
     }

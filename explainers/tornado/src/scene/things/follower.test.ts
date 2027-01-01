@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Follower } from './follower';
+import { Follower, Passage } from './follower';
 
 describe('a follower', () => {
   it('runs after its goal without passing it, then rests on it', () => {
@@ -23,5 +23,20 @@ describe('a follower', () => {
     expect(follower.update(0)).toBe(true);
     expect(follower.value).toBe(5);
     expect(follower.update(0)).toBe(false);
+  });
+});
+
+describe('a passage', () => {
+  it('takes its time there and back, and none when it jumps', () => {
+    const passage = new Passage(0.5);
+    passage.go(true, false);
+    expect(passage.update(0.25)).toBe(true);
+    expect(passage.share).toBeCloseTo(0.5);
+    passage.go(false, false);
+    while (passage.update(0.1)) expect(passage.share).toBeLessThan(0.5);
+    expect(passage.share).toBe(0);
+    passage.go(true, true);
+    expect(passage.share).toBe(1);
+    expect(passage.update(0.1)).toBe(false);
   });
 });

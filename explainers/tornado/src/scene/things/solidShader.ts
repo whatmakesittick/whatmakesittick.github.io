@@ -42,7 +42,7 @@ void main() {
   float gloss = vCoat.a * (1. - dusty * .7);
   if (gloss > 0.) {
     float facing = max(dot(-d, n), 0.);
-    float shine = gloss * (.05 + .95 * pow(1. - facing, 5.)) + max(gloss - .8, 0.) * .5;
+    float shine = gloss * (.045 + .6 * pow(1. - facing, 5.)) + max(gloss - .8, 0.) * .5;
     shown += mirrored(vP, reflect(d, n), .15 * (1. - gloss)) * shine * open_;
   }
   gl_FragColor = vec4(seen(shown, vP), 1.);

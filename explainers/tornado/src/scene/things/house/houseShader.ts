@@ -20,6 +20,7 @@ varying vec3 vHouse;
 varying vec3 vTone;
 varying vec3 vSize;
 varying vec4 vKind;
+varying vec3 vRest;
 vec4 joined(vec4 a, vec4 b) {
   return vec4(a.w * b.xyz + b.w * a.xyz + cross(a.xyz, b.xyz), a.w * b.w - dot(a.xyz, b.xyz));
 }
@@ -42,6 +43,7 @@ void main() {
   vec3 size = aSize.xyz;
   if (litter) size *= smoothstep(aSeed.x * .7, aSeed.x * .7 + .3, place.w) * (1. - uSwept * smoothstep(16., 9., length(aPlace.xyz)));
   vec4 own = joined(turn, aTurn);
+  if (!litter && share > 0. && share < 1.) own = joined(about(normalize(aSeed.zxy - .5 + vec3(.01, .02, .03)), (aSeed.y - .3) * 9. * share * (1. - share) * aSeed.w), own);
   vec3 at = (litter ? vec3(0.) : place.xyz) + spun(turn, aPlace.xyz);
   float thin = min(size.x, min(size.y, size.z));
   float apart = smoothstep(.12, 1., share) * min(aSeed.w, 1.);
@@ -70,6 +72,7 @@ void main() {
   vHouse = q;
   vSize = size;
   vTone = aTone.rgb;
+  vRest = aPlace.xyz + spun(aTurn, v) + texelFetch(uPlaces, ivec2(piece, 2), 0).yzw;
   vKind = vec4(aSize.w, aTone.w, max(apart, litter ? 1. : 0.), aSeed.x);
   gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.);
 }
@@ -86,6 +89,7 @@ varying vec3 vHouse;
 varying vec3 vTone;
 varying vec3 vSize;
 varying vec4 vKind;
+varying vec3 vRest;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 vec3 alongGrain() {
   vec3 at = vAt;
@@ -95,7 +99,8 @@ vec3 alongGrain() {
 float soft(float edge, float value) { float w = max(fwidth(value), 1e-4); return smoothstep(edge - w, edge + w, value); }
 void main() {
   int stuff = int(vKind.x + .5);
-  bool inside = vKind.y > .5;
+  bool inside = vKind.y > .5 && vKind.y < 1.5;
+  if (vKind.y > 1.5 && 5.3 - vRest.y < abs(vRest.z) * .5833 + .02) discard;
   float apart = vKind.z;
   float seed = vKind.w;
   vec3 n = normalize(vN);
@@ -134,7 +139,7 @@ void main() {
     tone *= 1. - .22 * smoothstep(.5, .75, texture(uNoise, vHouse * vec3(.5, .1, .1)).g);
     open_ *= mix(.72, 1., smoothstep(.28, .5, down));
   } else if (stuff == 4) {
-    vec3 ripple = (texture(uNoise, vHouse * .7 + seed * 2.).gbr - .5) * .035;
+    vec3 ripple = (texture(uNoise, vHouse * .16 + seed * .2).gbr - .5) * .02;
     vec3 back = reflect(d, normalize(n + ripple * (1. - apart)));
     float facing = max(dot(-d, n), 0.);
     float shine = .1 + .9 * pow(1. - facing, 4.);
@@ -177,7 +182,7 @@ void main() {
   float covered = uOpen.x * (1. - apart);
   if (inside) {
     open_ *= mix(1., .05, covered);
-    open_ *= mix(1., .45 + .55 * smoothstep(.1, 2.6, vHouse.y), 1. - apart);
+    open_ *= mix(1., .4 + .6 * smoothstep(.1, 2.6, vHouse.y), uOpen.y * (1. - apart));
   } else {
     float eaves = smoothstep(1.5, 2.85, vHouse.y) * step(vHouse.y, 2.9) * step(abs(vHouse.z), 4.5);
     open_ *= 1. - .5 * eaves * covered * step(abs(vHouse.x), 6.3);

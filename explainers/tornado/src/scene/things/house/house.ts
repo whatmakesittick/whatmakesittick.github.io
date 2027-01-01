@@ -10,8 +10,10 @@ import {
 } from 'three';
 import { clamp, smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
-import { HOUSE_AT, placeOf } from '../../../model';
+import { HOUSE_AT, QUIET_GUST_KMH, placeOf } from '../../../model';
 import type { HousePiece } from '../../../model';
+import type { PieceKind } from '../../../ids';
+import { Passage } from '../follower';
 import { planksGeometry } from '../planks';
 import type { Plank } from '../planks';
 import type { ThingContext } from '../thing';
@@ -25,6 +27,8 @@ import { WallBuilder } from './walls';
 const SEED = 83;
 const LITTER = { software: 300, small: 700, full: 1400 } as const;
 const ROWS = 3;
+const FLIGHT_KMH = 14;
+const FLIGHT_S = { least: 0.45, perMetre: 0.012, more: 0.35 } as const;
 const STRAINS_KMH = 26;
 const SWEEPS = { from: 300, to: 322 } as const;
 const STIRS = { from: 90, to: 150 } as const;
@@ -40,6 +44,8 @@ export class House {
   readonly planks: number;
   private readonly pieces = new Pieces();
   private readonly rests: readonly Quaternion[];
+  private readonly flights: readonly Passage[];
+  private gustKmh = QUIET_GUST_KMH;
   private readonly places: DataTexture;
   private readonly values: Float32Array<ArrayBuffer>;
   private readonly material: ShaderMaterial;
@@ -56,6 +62,10 @@ export class House {
     this.planks = planks.length;
     const { list, restOf } = this.pieces;
     this.rests = restsOf(list);
+    this.flights = list.map(
+      ({ landsM }) =>
+        new Passage(FLIGHT_S.least + landsM * FLIGHT_S.perMetre + FLIGHT_S.more * random()),
+    );
     this.values = new Float32Array(list.length * ROWS * 4);
     this.places = new DataTexture(this.values, list.length, ROWS, RGBAFormat, FloatType);
     this.material = new ShaderMaterial({
@@ -82,11 +92,25 @@ export class House {
     this.places.dispose();
   }
 
-  blow(gustKmh: number): void {
+  blow(gustKmh: number, jumps: boolean): void {
+    this.gustKmh = gustKmh;
+    this.flights.forEach((flight, index) =>
+      flight.go(gustKmh >= this.pieces.list[index].failsKmh + FLIGHT_KMH / 2, jumps),
+    );
+    this.place();
+  }
+
+  update(seconds: number): boolean {
+    const flying = this.flights.filter((flight) => flight.update(seconds));
+    if (flying.length > 0) this.place();
+    return flying.length > 0;
+  }
+
+  private place(): void {
+    const { gustKmh, flights, values, turn, angles } = this;
     const { list } = this.pieces;
     const wide = list.length * 4;
-    const { values, turn, angles } = this;
-    let [decks, gone] = [0, 0];
+    const standing = { deck: 0, outerWall: 0 };
     list.forEach((piece, index) => {
       const first = index * 4;
       if (index === STILL) {
@@ -94,21 +118,24 @@ export class House {
         values.set([0, 0, 0, 1], first + wide);
         return;
       }
-      const { at, tilt, share } = placeOf(piece, gustKmh);
+      const failsKmh = gustKmh - FLIGHT_KMH * flights[index].share;
+      const { at, tilt, share } = placeOf({ ...piece, failsKmh }, gustKmh);
       values.set([...at, share], first);
       turn.setFromEuler(angles.set(tilt[0], tilt[1], tilt[2])).multiply(this.rests[index]);
       values.set([turn.x, turn.y, turn.z, turn.w], first + wide);
       const strain = clamp((gustKmh - piece.failsKmh) / STRAINS_KMH + 1, 0, 1) * (1 - share);
-      values.set([strain, 0, 0, 0], first + 2 * wide);
-      if (piece.kind === 'deck' && piece.failsKmh < 1000) {
-        decks += 1;
-        gone += share;
-      }
+      values.set([strain, ...piece.at], first + 2 * wide);
+      if (piece.kind === 'deck' || piece.kind === 'outerWall') standing[piece.kind] += 1 - share;
     });
     this.places.needsUpdate = true;
     const { uOpen, uSwept, uStirs } = this.material.uniforms;
-    uOpen.value.x = 1 - smoothstep(gone / decks, 0, 0.8);
+    uOpen.value.x = smoothstep(standing.deck / this.count('deck'), 0.2, 1);
+    uOpen.value.y = standing.outerWall / this.count('outerWall');
     uSwept.value = smoothstep(gustKmh, SWEEPS.from, SWEEPS.to);
     uStirs.value = smoothstep(gustKmh, STIRS.from, STIRS.to);
+  }
+
+  private count(kind: PieceKind): number {
+    return this.pieces.list.filter((piece) => piece.kind === kind).length;
   }
 }

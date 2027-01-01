@@ -37,6 +37,7 @@ export interface Plank {
   readonly tilt?: Point;
   readonly loose?: number;
   readonly inside?: boolean;
+  readonly gable?: boolean;
 }
 
 export const LITTER = 2;
@@ -62,16 +63,18 @@ export function planksGeometry(
   const turn = new Quaternion();
   const angles = new Euler(0, 0, 0, 'YXZ');
   const color = new Color();
-  planks.forEach(({ stuff, tone, piece, at, size, tilt, loose = 1, inside = false }, index) => {
-    const rest = restOf(piece);
-    const first = index * 4;
-    places.set([at[0] - rest[0], at[1] - rest[1], at[2] - rest[2], piece], first);
-    turn.setFromEuler(angles.set(...((tilt ?? [0, 0, 0]) as [number, number, number])));
-    turns.set([turn.x, turn.y, turn.z, turn.w], first);
-    sizes.set([...size, STUFFS.indexOf(stuff)], first);
-    seeds.set([random(), random(), random(), loose], first);
-    tones.set([...color.set(tone).toArray(), inside ? 1 : 0], first);
-  });
+  planks.forEach(
+    ({ stuff, tone, piece, at, size, tilt, loose = 1, inside = false, gable = false }, index) => {
+      const rest = restOf(piece);
+      const first = index * 4;
+      places.set([at[0] - rest[0], at[1] - rest[1], at[2] - rest[2], piece], first);
+      turn.setFromEuler(angles.set(...((tilt ?? [0, 0, 0]) as [number, number, number])));
+      turns.set([turn.x, turn.y, turn.z, turn.w], first);
+      sizes.set([...size, STUFFS.indexOf(stuff)], first);
+      seeds.set([random(), random(), random(), loose], first);
+      tones.set([...color.set(tone).toArray(), gable ? 2 : Number(inside)], first);
+    },
+  );
   const attach = (name: string, values: Float32Array) =>
     geometry.setAttribute(name, new InstancedBufferAttribute(values, 4));
   attach('aPlace', places);
