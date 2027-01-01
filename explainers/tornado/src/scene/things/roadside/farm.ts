@@ -20,6 +20,8 @@ const TONES = {
   glass: '#2b3038',
   barn: '#7d3327',
   post: '#8a7a66',
+  rail: '#9a9c9a',
+  reflector: '#e9e5d4',
   pole: '#6e5b47',
   tank: '#b9bcbd',
 } as const;
@@ -142,6 +144,8 @@ const FENCE = { offs: [23, -25], from: 2400, to: -300, gap: 5.2, high: 1.25 } as
 const WIRES_Y = [0.4, 0.7, 0.98, 1.2] as const;
 const POLES = { off: -33, from: 2700, to: -1500, gap: 92, high: 10.5 } as const;
 const ARM = [-1.1, 0.25, 1.1] as const;
+const LOW_ARM = { y: 2.1, wide: 1.8, xs: [-0.78, 0.78] } as const;
+const MARKERS = { off: 7.1, from: 2380, to: -700, gap: 120, high: 1.25 } as const;
 
 function spots(from: number, to: number, gap: number): number[] {
   return Array.from({ length: Math.floor((from - to) / gap) }, (_, index) => from - index * gap);
@@ -184,26 +188,56 @@ function poles(landAt: LandAt, random: () => number): Line {
     const pole = new CylinderGeometry(0.11, 0.17, POLES.high + 1, 7, 1);
     pole.rotateZ((random() - 0.5) * 0.035);
     const arm = new BoxGeometry(2.5, 0.12, 0.1);
-    const pins = ARM.map((x) => {
-      const pin = new CylinderGeometry(0.05, 0.05, 0.25, 5, 1);
+    const pinAt = (x: number, y: number) => {
+      const pin = new CylinderGeometry(0.045, 0.06, 0.25, 5, 1);
       pin.translate(x, 0.18, 0);
-      return toned(pin, 'tank', at(spot.x, spot.y + POLES.high - 0.35, spot.z));
+      return toned(pin, 'tank', at(spot.x, spot.y + y, spot.z));
+    };
+    const braces = [-1, 1].map((side) => {
+      const brace = new BoxGeometry(0.95, 0.04, 0.04);
+      brace.rotateZ(side * 0.72).translate(side * 0.42, -0.34, 0.07);
+      return toned(brace, 'pole', at(spot.x, spot.y + POLES.high - 0.4, spot.z));
     });
+    const low = new BoxGeometry(LOW_ARM.wide, 0.11, 0.09);
+    const pins = [
+      ...ARM.map((x) => pinAt(x, POLES.high - 0.35)),
+      ...LOW_ARM.xs.map((x) => pinAt(x, POLES.high - LOW_ARM.y)),
+      ...braces,
+      toned(low, 'pole', at(spot.x, spot.y + POLES.high - LOW_ARM.y, spot.z)),
+    ];
     return [
       toned(pole, 'pole', at(spot.x, spot.y + POLES.high / 2 - 0.5, spot.z)),
       toned(arm, 'pole', at(spot.x, spot.y + POLES.high - 0.4, spot.z)),
       ...pins,
     ];
   });
+  const hung = [
+    ...ARM.map((x) => [x, POLES.high - 0.1, 0.9] as const),
+    ...LOW_ARM.xs.map((x) => [x, POLES.high - LOW_ARM.y + 0.25, 1.15] as const),
+  ];
   const wires = rows.slice(1).flatMap((spot, index) =>
-    ARM.map((x) => ({
-      from: new Vector3(rows[index].x + x, rows[index].y + POLES.high - 0.1, rows[index].z),
-      to: new Vector3(spot.x + x, spot.y + POLES.high - 0.1, spot.z),
+    hung.map(([x, y, sag]) => ({
+      from: new Vector3(rows[index].x + x, rows[index].y + y, rows[index].z),
+      to: new Vector3(spot.x + x, spot.y + y, spot.z),
       thick: 0.014,
-      sag: 0.9,
+      sag,
     })),
   );
   return { posts, wires };
+}
+
+function markers(landAt: LandAt): BufferGeometry[] {
+  const { off, from, to, gap, high } = MARKERS;
+  return [-off, off].flatMap((side) =>
+    alongRoad(landAt, side, spots(from, to, gap)).flatMap((spot) => {
+      const rail = new BoxGeometry(0.07, high + 0.3, 0.03);
+      const glint = new BoxGeometry(0.085, 0.11, 0.05);
+      return [
+        toned(rail, 'rail', at(spot.x, spot.y + high / 2 - 0.15, spot.z)),
+        toned(glint, 'reflector', at(spot.x, spot.y + high - 0.12, spot.z)),
+      ];
+    }),
+  );
 }
 
 const SEED = 19;
@@ -215,6 +249,7 @@ export function buildFarm(landAt: LandAt): { things: BufferGeometry; wires: Buff
   const things = mergeGeometries([
     ...house(inYard),
     ...yard(inYard),
+    ...markers(landAt),
     ...lines.flatMap(({ posts }) => posts),
   ]);
   return { things, wires: wireGeometry(lines.flatMap(({ wires }) => wires)) };
