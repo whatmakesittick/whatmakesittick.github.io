@@ -26,6 +26,13 @@ describe('the outline of the funnel', () => {
     expect(outlineOf(stateIn('house'))).toEqual([]);
   });
 
+  it('is that of the ring of air where the ring is the subject', () => {
+    const state = assemblyStateOf({ ...OPENING, preset: 'spin', ringM: 600 }, unitOf('cone'));
+    const rings = outlineOf(state);
+    expect(rings.map(({ radiusM }) => radiusM)).toEqual([600, 600]);
+    expect(rings.map(({ at }) => at[1])).toEqual([0, state.ring?.highM]);
+  });
+
   it('moves only the names of the funnel to the edge', () => {
     const state = stateIn('funnel');
     expect(edgeAt('funnel', state, 300)).toBeGreaterThan(state.tornado.footM / 2);

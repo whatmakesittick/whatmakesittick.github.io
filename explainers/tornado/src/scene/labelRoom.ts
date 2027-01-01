@@ -10,9 +10,12 @@ type Size = Readonly<Record<'width' | 'height', number>>;
 export interface Subject {
   readonly box: Box3 | null;
   readonly outline: readonly Ring[];
+  readonly dots: readonly Vector3[];
 }
 
 const SAME_PX = 1;
+const DOT_PX = 7;
+const ROUND_POINTS = 12;
 const SIDES = ['left', 'right', 'top', 'bottom'] as const;
 
 function isSame(a: readonly Rect[], b: readonly Rect[]): boolean {
@@ -47,12 +50,26 @@ function cornersOf({ min, max }: Box3): readonly Vector3[] {
   );
 }
 
-function edgesOf({ at, radiusM }: Ring, across: Vector3): readonly Vector3[] {
-  return [-radiusM, radiusM].map((away) => new Vector3(...at).addScaledVector(across, away));
+function pointsOf({ at: [x, y, z], radiusM, seenFrom }: Ring, across: Vector3): readonly Vector3[] {
+  if (seenFrom === 'side')
+    return [-radiusM, radiusM].map((away) => new Vector3(x, y, z).addScaledVector(across, away));
+  return Array.from({ length: ROUND_POINTS }, (_, point) => {
+    const turn = (point / ROUND_POINTS) * 2 * Math.PI;
+    return new Vector3(x + Math.cos(turn) * radiusM, y, z + Math.sin(turn) * radiusM);
+  });
+}
+
+function roundDot(rect: Rect): Rect {
+  return {
+    left: rect.left - DOT_PX,
+    right: rect.right + DOT_PX,
+    top: rect.top - DOT_PX,
+    bottom: rect.bottom + DOT_PX,
+  };
 }
 
 export function rectsOf(
-  { box, outline }: Subject,
+  { box, outline, dots }: Subject,
   camera: PerspectiveCamera,
   size: Size,
 ): readonly Rect[] {
@@ -60,9 +77,13 @@ export function rectsOf(
   const bands = outline
     .slice(1)
     .flatMap((ring, below) =>
-      rectRound([...edgesOf(outline[below], across), ...edgesOf(ring, across)], camera, size),
+      rectRound([...pointsOf(outline[below], across), ...pointsOf(ring, across)], camera, size),
     );
-  return [...bands, ...(box ? rectRound(cornersOf(box), camera, size) : [])];
+  return [
+    ...bands,
+    ...(box ? rectRound(cornersOf(box), camera, size) : []),
+    ...dots.flatMap((dot) => rectRound([dot.clone()], camera, size)).map(roundDot),
+  ];
 }
 
 export class LabelRoom {

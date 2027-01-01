@@ -11,6 +11,7 @@ import { whenIdle } from '@core/scene/warmUp';
 import type { AssemblyState, CameraView, Pose, TornadoInputs } from '../ids';
 import { glideAt, planGlide } from '../model/glide';
 import type { GlidePlan } from '../model/glide';
+import { labelsOf } from '../model/marks';
 import { minus } from '../model/pose';
 import { RIDE_TOTAL_S, ridePose, rideReading } from '../model/ride';
 import type { RideReading } from '../model/ride';
@@ -134,9 +135,12 @@ export class TornadoController {
   }
 
   get subject(): Subject {
-    const { assembly, state } = this;
+    const { assembly, state, shown, pins } = this;
     const outline = state ? outlineOf(state) : [];
-    return { box: outline.length > 0 ? null : (assembly?.cover() ?? null), outline };
+    const box = outline.length > 0 ? null : (assembly?.cover() ?? null);
+    const marked = shown ? labelsOf(shown.state, shown.small) : [];
+    const dots = marked.flatMap((part) => pins?.pins.get(part)?.position ?? []);
+    return { box, outline, dots };
   }
 
   async build(source: Source): Promise<void> {
