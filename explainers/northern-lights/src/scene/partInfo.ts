@@ -41,8 +41,8 @@ export function standsStill(id: string): boolean {
   return !COMING_AND_GOING.has(id);
 }
 
-const CLOSEST_TO_THE_EDGE: PartId = 'pole';
+const LEAST_ROOM: readonly PartId[] = ['pole', 'p5'];
 
 export const STILL_PARTS_FIRST: readonly PartId[] = [
-  ...new Set([CLOSEST_TO_THE_EDGE, ...PART_IDS.filter(standsStill), ...COME_AND_GO]),
+  ...new Set([...LEAST_ROOM, ...PART_IDS.filter(standsStill), ...COME_AND_GO]),
 ];
