@@ -34,6 +34,14 @@ describe('skyStateOf', () => {
     expect(skyOf({ preset: 'inside', stand: 'compare', record: 'elReno' }).funnel.split).toBe(1);
   });
 
+  it('hangs dark rain behind the rope and lifts it again at the end', () => {
+    const at = (units: number) =>
+      skyStateOf(assemblyStateOf({ ...OPENING, held: false }, units), false).storm.curtain;
+    expect(skyOf({}).storm.curtain).toBe(0);
+    expect(at(unitOf('rope'))).toBeGreaterThan(0.9);
+    expect(at(100)).toBeLessThan(at(unitOf('rope')));
+  });
+
   it('lets the light return once the tornado has gone', () => {
     const late = assemblyStateOf({ ...OPENING, held: false }, unitOf('rope') + 20);
     expect(skyStateOf(late, false).storm.clearing).toBeGreaterThan(0);

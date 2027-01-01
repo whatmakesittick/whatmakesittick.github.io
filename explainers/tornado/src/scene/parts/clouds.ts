@@ -82,6 +82,7 @@ const SLICES_PER_FRAME = { storm: 28, lit: 12 } as const;
 const SETTLED_ROUNDS = 3;
 const CEILING_M = 60;
 const DAMP_M = 11_000;
+const WASHED = 3;
 const DAMP_FADE = { from: 5000, to: 11_000 } as const;
 const WEDGE = { share: 0.62, freeM: 700 } as const;
 const FORMS = {
@@ -122,6 +123,7 @@ function evened({ storm, sun, ...rest }: SkyState): SkyState {
       baseM: inSteps(storm.baseM, STEPS.baseM),
       rain: inSteps(storm.rain, STEPS.share),
       veil: inSteps(storm.veil, STEPS.share),
+      curtain: inSteps(storm.curtain, STEPS.share),
     },
     sun: {
       azimuthDeg: inSteps(sun.azimuthDeg, STEPS.sunDeg),
@@ -241,6 +243,8 @@ export class Clouds {
       uSlot: { value: new Vector4(-1380, 960, 760, 4200) },
       uForm: { value: new Vector4(1, 0, 0, 1) },
       uThin: { value: 1 },
+      uCurtain: { value: 0 },
+      uClearing: { value: 0 },
       uGlass: { value: 0 },
       uCore: { value: 0.5 },
       uSun: { value: new Vector3() },
@@ -339,6 +343,7 @@ export class Clouds {
       ...land,
       uSun: u.uSun,
       uGlass: u.uGlass,
+      uClearing: u.uClearing,
       uStormTime: u.uStormTime,
       uDamp: u.uDamp,
       uNoise: u.uNoise,
@@ -396,6 +401,8 @@ export class Clouds {
     u.uSun.value.set(...towards(sun.azimuthDeg, sun.elevationDeg));
     u.uCore.value = funnel.hollow;
     u.uGlass.value = storm.glass;
+    u.uCurtain.value = storm.curtain;
+    u.uClearing.value = storm.clearing;
     u.uThin.value = (1 - storm.glass) ** 3;
     u.uDust.value.set(dust.amount, dust.wideM / 2, dust.highM, 0);
     const isReshaped = !this.shown || bakedShape(this.shown) !== bakedShape(state);
@@ -554,7 +561,8 @@ export class Clouds {
     this.lookInside(u.uEye.value);
     this.flash();
     const damp = dampShareAt(u.uEye.value);
-    u.uDamp.value.set(damp / DAMP_M, damp);
+    const washed = Math.max(u.uCurtain.value, u.uClearing.value);
+    u.uDamp.value.set(damp / (DAMP_M * (1 + WASHED * washed)), damp);
     u.uSpread.value = 2 / (camera.projectionMatrix.elements[5] * u.uWhole.value.y);
     u.uStride.value = stride;
     u.uOffset.value.set(...order[this.printed % order.length]);

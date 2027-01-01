@@ -21,6 +21,7 @@ uniform float uProbe;
 uniform float uInside;
 uniform vec4 uFlash;
 uniform float uFlashWide;
+uniform float uCurtain;
 float speck(vec2 at) { return fract(52.9829189 * fract(dot(at, vec2(.06711056, .00583715)))); }
 float forward(float c, float g) { return (1. - g * g) / pow(1. + g * g - 2. * g * c, 1.5); }
 const vec3 DIRTY_TONE = vec3(.66, .6, .54);
@@ -29,6 +30,8 @@ const vec3 BOUNCE = vec3(.15, .17, .135);
 const vec3 LOWSKY = vec3(.4, .55, .74);
 const vec3 HIGHSKY = vec3(.3, .46, .8);
 const vec3 DEEP_TONE = vec3(.74, .88, 1.08);
+const vec3 RAIN_TONE = vec3(.72, .84, 1.);
+const vec3 CURTAIN_TONE = vec3(.2, .33, .55);
 const vec3 DUST_TONE = vec3(.44, .355, .265);
 const vec3 RIM_TONE = vec3(.62, .92, 1.25);
 const vec3 LOW_LIGHT = vec3(-.8, -.12, .58);
@@ -43,6 +46,7 @@ const float SEEN_FUNNEL = .1;
 const vec2 DUST_STRIDE = vec2(.16, .36);
 const int GROUND_TRIES = 16;
 const float FAR_GROUND = 30000.;
+const float PAST_EDGE = 7.;
 float groundAhead(vec3 d) {
   float t = 2.;
   float gap = 0.;
@@ -52,7 +56,7 @@ float groundAhead(vec3 d) {
     if (gap < .05 + t * .0004) return t;
     t += max(gap / max(-d.y + .04, .02), 0.);
   }
-  return d.y > -.0008 && gap > .1 + t * .0005 ? 1e6 : t;
+  return gap > .1 + t * .0005 ? t + gap / max(-d.y, 1e-6) : t;
 }
 vec3 airLight(vec4 lit, float crease, float own) {
   float nook = mix(mix(.55, .4, own), mix(1.2, 1.3, own), smoothstep(.2, .8, crease));
@@ -71,7 +75,7 @@ vec3 wallLight(vec3 p, float crease) {
   float fall = 1. / (1. + .5 * drop + drop * drop * .32);
   vec3 tone = mix(vec3(.62, .68, .74), vec3(.95, .98, 1.), fall);
   float fold = smoothstep(.22, .8, crease);
-  vec3 own = tone * uCeiling.y * (fall * mix(.16, 1.5, fold) + .05 * mix(.5, 1.4, fold));
+  vec3 own = tone * uCeiling.y * (fall * mix(.1, 1.6, fold) + .05 * mix(.5, 1.4, fold));
   float top = smoothstep(.55 * tube, 0., uCeiling.x - p.y);
   return top > 0. ? mix(own, ceilingLight(p), top * .85) : own;
 }
@@ -90,7 +94,7 @@ void main() {
   outFar = vec4(0., 0., 0., 1.);
   bool low = d.y < .012 && uEye.y < 3000.;
   if (low) {
-    float hit = groundAhead(d);
+    float hit = groundAhead(normalize(d + vec3(0., PAST_EDGE * uSpread, 0.)));
     last = min(last, hit + 6. + (.05 + hit * .0004) / max(-d.y, .003));
     low = hit < FAR_GROUND;
   }
@@ -227,7 +231,7 @@ void main() {
         vec3 gap = p - uFlash.xyz;
         white += vec3(.72, .8, 1.) * mix(.35, 1.5, field.crease) * uFlash.w * exp(-dot(gap, gap) / (uFlashWide * uFlashWide));
       }
-      vec3 own = white * loss + white * DUST_TONE * dust + (warmth * sun * .8 * glint + air * .9) * rain;
+      vec3 own = white * loss + white * DUST_TONE * dust + (warmth * sun * .8 * glint + air * .9) * mix(RAIN_TONE, CURTAIN_TONE, uCurtain) * rain;
       vec3 tone = (own * mix(vec3(1.), DUSK_CLOUD, uGlass) + RIM_TONE * rim) / whole;
       float take = 1. - exp(-whole * stride);
       light += clear * take * tone;
@@ -394,6 +398,7 @@ uniform vec3 uAhead;
 uniform vec2 uWhole;
 uniform float uAmount;
 varying vec2 vAt;
+const float LEAST_FAR = 80.;
 vec4 sharp(vec2 at) {
   vec2 cell = at * uWhole - .5;
   vec2 f = fract(cell);
@@ -421,7 +426,7 @@ void main() {
   if (light.a < .003) discard;
   vec4 end = uRays * vec4(vAt, 1., 1.);
   vec3 d = normalize(end.xyz / end.w);
-  float far = max(texture2D(uOldFar, at).r * 1000. * .95 - 2., 1.);
+  float far = max(texture2D(uOldFar, at).r * 1000. * .95 - 2., LEAST_FAR);
   vec4 clip = uLens * vec4(0., 0., -far * dot(d, uAhead), 1.);
   gl_FragDepth = clamp(clip.z / clip.w * .5 + .5, 0., .99999);
   gl_FragColor = light * uAmount;

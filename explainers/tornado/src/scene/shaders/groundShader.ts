@@ -15,12 +15,13 @@ ${AIR_GLSL}
 uniform highp sampler3D uNoise;
 uniform float uTime;
 uniform float uStormTime;
+uniform float uClearing;
 uniform vec4 uAxis;
 uniform vec4 uWhirl;
 uniform vec4 uFunnel;
 vec3 landLight(vec3 p, vec3 n, float through) {
   vec4 lit = airLitAt(vec3(p.x, max(p.y, 40.), p.z));
-  float sun = .92 * exp(-lit.r * 1.2) + .03;
+  float sun = .92 * exp(-lit.r * 1.2 * (1. - .8 * uClearing)) + .03;
   float facing = max(mix(dot(n, uSun), .75, through), 0.);
   vec3 day = SUN_TONE * 3.1 * sun * facing + vec3(.34, .5, .82) * lit.g * .8 * (.5 + .5 * n.y) + vec3(.74, .76, .72) * lit.b * .95;
   return day * duskLight();
@@ -101,7 +102,7 @@ vec3 farmed(vec3 tone, vec2 p, float share) {
   vec2 cell = floor(p / FIELD);
   float own = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);
   vec3 crop = own < .28 ? vec3(.19, .15, .085) : own < .62 ? vec3(.055, .1, .032) : vec3(.105, .115, .05);
-  crop *= .8 + .4 * fract(own * 37.);
+  crop *= .7 + .34 * fract(own * 37.);
   vec2 edge = min(fract(p / FIELD), 1. - fract(p / FIELD)) * FIELD;
   crop *= 1. - .3 * max(marked(edge.x, 4., pixel.x), marked(edge.y, 4., pixel.y));
   vec2 road = abs(fract(p / SECTION + .5) - .5) * SECTION;
@@ -127,7 +128,7 @@ float fairWeather(vec2 p) {
   if (share <= 0.) return 1.;
   vec2 at = (p - vec2(14., -4.) * uStormTime) / 21000.;
   float cover = wavy(at + .13).g * .7 + wavy(at * 3.1 + .4).g * .3;
-  return 1. - share * .62 * smoothstep(.5, .6, cover);
+  return 1. - share * .62 * (1. - .7 * uGlass) * smoothstep(.5, .6, cover);
 }
 void main() {
   vec3 to = vP - cameraPosition;
