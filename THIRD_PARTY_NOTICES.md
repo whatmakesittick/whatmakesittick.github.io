@@ -143,6 +143,9 @@ The files in `explainers/northern-lights/src/scene/geometry/` are generated from
 `scripts/northern-lights-data/build.py`. The pictures were reduced, the ice was laid over the sea, only the lights were
 kept of the night picture, and faint stars were left out.
 
+The same script makes the small globe in `explainers/northern-lights/src/scene/field/geometry/globe.data.ts` from
+`src/core/earth/earth.data.ts` (coastlines and cities of Natural Earth, public domain).
+
 We acknowledge NASA contract NAS5-02099 and V. Angelopoulos for use of data from the THEMIS Mission. Specifically: S.
 Mende and E. Donovan for use of the ASI data, the CSA for logistical support in fielding and data retrieval from the GBO
 stations, and NSF for support of GIMNAST through grant AGS-1004736. https://themis.ssl.berkeley.edu/roadrules.shtml
