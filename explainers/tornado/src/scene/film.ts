@@ -11,8 +11,8 @@ import {
 } from 'three';
 import type { WebGLRenderer } from 'three';
 import type { Film, Viewport } from '@core/scene/viewport';
-import { coveringTriangle } from './geometry/fullscreen';
-import type { Dial } from './parts/pace';
+import { coveringTriangle } from '@core/scene/geometry/fullscreen';
+import type { Dial } from '@core/scene/pace';
 import {
   DEVELOP_FRAGMENT,
   FILM_VERTEX,

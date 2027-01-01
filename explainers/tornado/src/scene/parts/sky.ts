@@ -1,6 +1,6 @@
 import { Matrix4, Mesh, ShaderMaterial } from 'three';
 import { LAYERS } from '../constants';
-import { coveringTriangle } from '../geometry/fullscreen';
+import { coveringTriangle } from '@core/scene/geometry/fullscreen';
 import { SKY_FRAGMENT, SKY_VERTEX } from '../shaders/skyShader';
 
 export interface Sky {

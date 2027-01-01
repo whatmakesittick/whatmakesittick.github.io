@@ -21,7 +21,7 @@ import { UNDIMMED_GROUP } from '@core/scene/materials';
 import type { ResourceTracker } from '@core/scene/resources';
 import { toUnits } from '../../model';
 import { FADE_S } from '../constants';
-import { coveringTriangle } from '../geometry/fullscreen';
+import { coveringTriangle } from '@core/scene/geometry/fullscreen';
 import type { GroundAt, SummitBox, SummitGround } from '../geometry/summitGround';
 import { PASS_VERTEX, RELIEF_FRAGMENT, SHADE_FRAGMENT } from '../shaders/terrainShader';
 import type { Air } from './air';

@@ -18,8 +18,9 @@ import {
   WebGLRenderTarget,
 } from 'three';
 import type { Camera, IUniform, WebGLRenderer } from 'three';
+import { clamp, lerp } from '@core/math';
 import { LAYERS, TO_SUN } from '../constants';
-import { coveringTriangle } from '../geometry/fullscreen';
+import { coveringTriangle } from '@core/scene/geometry/fullscreen';
 import { LIT_FRAGMENT, LOBES, SHAPE_FRAGMENT } from '../shaders/bakeShader';
 import { COVER_VERTEX, NOISE_FRAGMENT } from '../shaders/noiseShader';
 import {
@@ -28,7 +29,15 @@ import {
   MARCH_FRAGMENT,
   RESOLVE_FRAGMENT,
 } from '../shaders/marchShader';
-import { HEAD, WALL, funnelTipM, funnelTopM, stormRise, stormTurn } from './skyState';
+import {
+  HEAD,
+  LOW_TURN_PER_S,
+  WALL,
+  funnelTipM,
+  funnelTopM,
+  stormRise,
+  stormTurn,
+} from './skyState';
 import type { SkyState } from './skyState';
 import { TOWER, WIND, stormLobes } from './stormShape';
 import { Volume } from './volume';
@@ -43,10 +52,10 @@ interface Effort {
 }
 
 export const EFFORTS: Readonly<Record<Quality, readonly Effort[]>> = {
-  software: [{ pixels: 120_000, stride: 2, steps: 72, framesPerPicture: 1 }],
+  software: [{ pixels: 64_000, stride: 2, steps: 60, framesPerPicture: 1 }],
   small: [
-    { pixels: 560_000, stride: 4, steps: 84, framesPerPicture: 1 },
-    { pixels: 320_000, stride: 4, steps: 72, framesPerPicture: 1 },
+    { pixels: 420_000, stride: 4, steps: 84, framesPerPicture: 1 },
+    { pixels: 260_000, stride: 4, steps: 72, framesPerPicture: 1 },
     { pixels: 160_000, stride: 4, steps: 60, framesPerPicture: 2 },
   ],
   full: [
@@ -63,12 +72,17 @@ const SIZES = {
   full: { noise: 128, storm: [160, 80, 112], lit: [104, 48, 72] },
 } as const;
 
-const SLICES_PER_FRAME = 16;
+const SLICES_PER_FRAME = { storm: 28, lit: 12 } as const;
 const SETTLED_ROUNDS = 3;
 const CEILING_M = 60;
 const BIGGEST_DROP = 320;
 
-function spiralOrder(stride: number): readonly (readonly [number, number])[] {
+function isSameStorm(one: SkyState, other: SkyState): boolean {
+  const keys = Object.keys(one.storm) as (keyof SkyState['storm'])[];
+  return keys.every((key) => one.storm[key] === other.storm[key]);
+}
+
+function scatteredOrder(stride: number): readonly (readonly [number, number])[] {
   const cells = Array.from({ length: stride * stride }, (_, index) => index);
   const rank = (index: number) => {
     let order = 0;
@@ -127,6 +141,8 @@ export class Clouds {
   private readonly size = new Vector2();
   private readonly world = new Matrix4();
   private readonly lens = new Matrix4();
+  private shown: SkyState | null = null;
+  private changed = false;
   private level = 0;
   private count = 0;
   private frames = 0;
@@ -161,6 +177,8 @@ export class Clouds {
       uCeiling: { value: new Vector2(2600, 1.25) },
       uTime: { value: 0 },
       uTurn: { value: 0 },
+      uLowTurn: { value: 0 },
+      uMeso: { value: LOW_TURN_PER_S },
       uRise: { value: 0 },
       uWetness: { value: 1 },
       uRays: { value: new Matrix4() },
@@ -183,6 +201,7 @@ export class Clouds {
       uOldFar: { value: null as unknown },
       uAmount: { value: 1 },
       uProbe: { value: 0 },
+      uInside: { value: 0 },
     };
     this.uniforms = u;
     this.noise = new Volume(this.geometry, {
@@ -264,9 +283,12 @@ export class Clouds {
     u.uWhirl.value.set(Math.round(funnel.vortices), funnel.ring, funnel.windMs, funnel.hollow);
     u.uCeiling.value.x = storm.baseM + CEILING_M;
     u.uDust.value.set(dust.amount, dust.wideM, dust.highM, 0);
-    this.storm.restart();
-    this.lit.restart();
-    this.count = 0;
+    if (!this.shown || !isSameStorm(this.shown, state)) {
+      this.storm.renew();
+      this.lit.renew();
+    }
+    this.shown = state;
+    this.changed = true;
   }
 
   update(deltaSeconds: number): boolean {
@@ -274,13 +296,19 @@ export class Clouds {
     const { uniforms: u } = this;
     u.uTime.value = this.seconds;
     u.uTurn.value = stormTurn(this.seconds);
+    u.uLowTurn.value = this.seconds * LOW_TURN_PER_S;
     u.uRise.value = stormRise(this.seconds);
     return deltaSeconds > 0 || !this.isSettled;
   }
 
   get isSettled(): boolean {
     const { stride } = this.efforts[this.level];
-    return this.lit.isDone && this.count >= SETTLED_ROUNDS * stride * stride;
+    return (
+      !this.changed &&
+      this.storm.isDone &&
+      this.lit.isDone &&
+      this.count >= SETTLED_ROUNDS * stride * stride
+    );
   }
 
   get reading(): CloudsReading {
@@ -344,9 +372,12 @@ export class Clouds {
 
   private bake(renderer: WebGLRenderer): void {
     if (!this.noise.isDone) this.noise.draw(renderer, Infinity);
-    if (!this.storm.isDone) this.storm.draw(renderer, Infinity);
-    if (this.lit.isDone) return;
-    this.lit.draw(renderer, this.count ? SLICES_PER_FRAME : Infinity);
+    const at = (slices: number) => (this.count ? slices : Infinity);
+    if (!this.storm.isDone) this.storm.draw(renderer, at(SLICES_PER_FRAME.storm));
+    else if (!this.lit.isDone) this.lit.draw(renderer, at(SLICES_PER_FRAME.lit));
+    else return;
+    this.changed = true;
+    if (!this.count && !this.lit.isDone) this.lit.draw(renderer, Infinity);
   }
 
   private isDue(): boolean {
@@ -373,7 +404,10 @@ export class Clouds {
     const { stride } = this.efforts[this.level];
     const order = this.orderOf(stride);
     const moved =
-      !this.world.equals(camera.matrixWorld) || !this.lens.equals(camera.projectionMatrix);
+      this.changed ||
+      !this.world.equals(camera.matrixWorld) ||
+      !this.lens.equals(camera.projectionMatrix);
+    this.changed = false;
     u.uDrawn.value.multiplyMatrices(this.lens, this.world.clone().invert());
     this.world.copy(camera.matrixWorld);
     this.lens.copy(camera.projectionMatrix);
@@ -382,6 +416,7 @@ export class Clouds {
     u.uLens.value.copy(camera.projectionMatrix);
     u.uEye.value.setFromMatrixPosition(this.world);
     u.uAhead.value.set(0, 0, -1).applyMatrix4(turn);
+    u.uInside.value = this.isInside(u.uEye.value) ? 1 : 0;
     u.uSpread.value = 2 / (camera.projectionMatrix.elements[5] * u.uWhole.value.y);
     u.uStride.value = stride;
     u.uOffset.value.set(...order[this.count % order.length]);
@@ -401,6 +436,17 @@ export class Clouds {
     this.count += 1;
   }
 
+  private isInside({ x, y, z }: Vector3): boolean {
+    const { uAxis, uFunnel, uCeiling } = this.uniforms;
+    const share = clamp(y / uFunnel.value.w, 0, 1);
+    const radius = lerp(uFunnel.value.x, uFunnel.value.y, share);
+    const axis = [
+      lerp(uAxis.value.x, uAxis.value.z, share * share),
+      lerp(uAxis.value.y, uAxis.value.w, share * share),
+    ];
+    return y < uCeiling.value.x && Math.hypot(x - axis[0], z - axis[1]) < radius;
+  }
+
   private print(renderer: WebGLRenderer, material: ShaderMaterial, to: WebGLRenderTarget): void {
     this.sheet.material = material;
     renderer.setRenderTarget(to);
@@ -408,7 +454,7 @@ export class Clouds {
   }
 
   private orderOf(stride: number): readonly (readonly [number, number])[] {
-    const known = this.order.get(stride) ?? spiralOrder(stride);
+    const known = this.order.get(stride) ?? scatteredOrder(stride);
     this.order.set(stride, known);
     return known;
   }

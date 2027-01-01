@@ -1,7 +1,7 @@
 import { Matrix4, Mesh } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { LAYERS } from '../constants';
-import { coveringTriangle } from '../geometry/fullscreen';
+import { coveringTriangle } from '@core/scene/geometry/fullscreen';
 import { SKY_FRAGMENT, SKY_VERTEX } from '../shaders/skyShader';
 import { shaded, unpicked } from './context';
 import type { PartContext } from './context';

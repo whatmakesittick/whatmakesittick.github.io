@@ -14,7 +14,7 @@ import {
 import type { WebGLRenderer } from 'three';
 import type { ResourceTracker } from '@core/scene/resources';
 import { FADE_S } from '../constants';
-import { coveringTriangle } from '../geometry/fullscreen';
+import { coveringTriangle } from '@core/scene/geometry/fullscreen';
 import type { PictureId, Pictures } from '../geometry/pictures';
 import { PRINT_FRAGMENT, PRINT_VERTEX } from '../shaders/printShader';
 import type { Uniforms } from './context';

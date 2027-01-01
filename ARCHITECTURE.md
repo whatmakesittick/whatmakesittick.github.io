@@ -409,6 +409,7 @@ was made or registered for.
   `cameraGlide.ts` swings the camera round its target or turns it on the spot, and `leaveLightToTheWorlds` in `coreLook.ts`
   turns off core's lights and tone mapping.
 - `prefersReducedMotion` lives in `src/core/reducedMotion.ts`; do not copy it into a package.
+- `Pace` in `pace.ts` turns a scene's costly passes down while frames are slow and back up when they are quick; `inSteps` sets the order of its dials.
 
 Every explainer gets label occlusion: the shell hides a label whose anchor sits
 behind solid geometry, so a label never floats over the casing that covers its

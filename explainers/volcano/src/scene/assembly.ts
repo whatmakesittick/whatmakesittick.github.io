@@ -6,7 +6,7 @@ import type { AreaShape, AssemblyState, PartId, RegionId } from '../ids';
 import type { GroundAt, SummitGround } from './geometry/summitGround';
 import type { Pictures } from './geometry/pictures';
 import type { Cover } from './labelRoom';
-import type { Dial } from './parts/pace';
+import type { Dial } from '@core/scene/pace';
 import type { RushMoment } from './parts/rush';
 import { composeVolcano } from './volcanoAssembly';
 
