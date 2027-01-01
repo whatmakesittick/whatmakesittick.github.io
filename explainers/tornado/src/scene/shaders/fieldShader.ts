@@ -23,7 +23,11 @@ vec3 hazed(vec3 tone, vec3 d, float far) {
 
 export const LIT_GLSL = /* glsl */ `
 uniform highp sampler3D uLit;
-vec4 litAt(vec3 p) { return textureLod(uLit, (p - BOX_FROM) / BOX_SIZE, 0.); }
+const float LEAST_LOW_LIGHT = .2;
+vec4 litAt(vec3 p) {
+  vec4 lit = textureLod(uLit, (p - BOX_FROM) / BOX_SIZE, 0.);
+  return vec4(lit.rg, max(lit.b, LEAST_LOW_LIGHT), lit.a);
+}
 `;
 
 export const AIR_GLSL = /* glsl */ `
@@ -159,14 +163,16 @@ vec2 skinned(vec3 p, vec2 off, float r, float radius, float grain) {
   float sum = 0.;
   float crease = 0.;
   float whole = 0.;
-  float size = clamp((uFunnel.x + uFunnel.y) * 1.7, 200., 3200.);
+  float girth = uFunnel.x + uFunnel.y;
+  float size = clamp(girth * 1.7, 200., 3200.);
+  float twist = 1.9 / max(girth, 240.);
   for (int phase = 0; phase < 2; phase++) {
     float clock = uTime / CYCLE + .5 * float(phase);
     float part = fract(clock);
     float share = 1. - abs(2. * part - 1.);
     float age = (part - .5) * CYCLE;
     float seed = floor(clock) * .37 + float(phase) * .5;
-    vec2 q = turned(off, omega * age + p.y * .0052);
+    vec2 q = turned(off, omega * age + p.y * twist);
     vec3 at = vec3(q.x, (p.y - age * uWhirl.z * .35) * .24, q.y);
     vec4 big = noiseAt(at / size + seed, grain / size);
     vec4 small = noiseAt(at.zxy * 3.75 / size + big.gar * .3 + seed, grain * 3.75 / size);
@@ -248,7 +254,7 @@ float dustAt(vec3 p, float grain, bool fine) {
   float bent = r * (1. + sway * .95);
   float hole = smoothstep(.2, .7, r / max(uFunnel.x, 20.));
   float body = thickens ? (1. - smoothstep(.4, 1.2, bent / dustRim(h))) * hole * smoothstep(1.8, .2, h) : 0.;
-  float low = exp(-max(p.y, 0.) / (uDust.z * mix(.07, .2, smoothstep(SWEEP, .8, r / wide)) * (1. + drawn * 2.)));
+  float low = exp(-max(p.y, 0.) / (uDust.z * mix(.07, .2, smoothstep(SWEEP, .8, r / wide)) * max(1. + drawn * 2., .3)));
   float streak = smoothstep(-.06, .22, drawn + lumps * .12) * smoothstep(SWEEP, 1., r / wide) * hole * low;
   float thick = clamp((body * 1.02 - .5 + lumps * 1.15) * 2.6, 0., 1.);
   return uDust.x * ((thick * thick * .034 + body * .0014) * smoothstep(0., .3, body) + streak * streak * .05);
