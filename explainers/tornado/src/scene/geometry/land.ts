@@ -1,6 +1,7 @@
 import { clamp, lerp, smoothstep } from '@core/math';
 import { BufferAttribute, BufferGeometry } from 'three';
 import { ROAD, ROAD_GLSL, besideRoad, roadSlope, roadX } from './road';
+import { YARD_GLSL, withYard } from './yard';
 
 const { abs, hypot, max } = Math;
 
@@ -67,7 +68,7 @@ export function landOf(grids: HeightGrids): LandAt {
     const far = lerp(outside, around, insideShare(PATCHES.around, x, z));
     return lerp(far, near, insideShare(PATCHES.near, x, z));
   };
-  return (x, z) => {
+  return withYard((x, z) => {
     const share = insideShare(PATCHES.near, x, z);
     const slope = roadSlope(z);
     const long = hypot(1, slope);
@@ -76,7 +77,7 @@ export function landOf(grids: HeightGrids): LandAt {
     const [roadEast, roadSouth] = besideRoad(z + (off * slope) / long, 0);
     const bed = (1 - smoothstep(abs(off), BED.from, BED.to)) * share;
     return lerp(wild(x, z), wild(roadEast, roadSouth), bed) + besideBed(off) * share;
-  };
+  });
 }
 
 export const FLAT: HeightGrids = {
@@ -125,6 +126,7 @@ const vec3 NEAR_BOX = ${box(PATCHES.near)};
 const vec3 AROUND_BOX = ${box(PATCHES.around)};
 const vec3 OUTSIDE_BOX = ${box(PATCHES.outside)};
 ${ROAD_GLSL}
+${YARD_GLSL}
 vec2 inPatch(vec3 box, vec2 p) { return (p - box.xy) / (2. * box.z) + .5; }
 float patchShare(vec3 box, vec2 p) {
   vec2 off = abs(p - box.xy) / box.z;
@@ -140,7 +142,10 @@ float landAt(vec2 p) {
 float gradedLandAt(vec2 p, vec2 road) {
   float away = abs(road.x);
   float share = patchShare(NEAR_BOX, p);
-  if (away > ${BANK.back.toFixed(1)} || share <= 0.) return landAt(p);
+  if (away > ${BANK.back.toFixed(1)} || share <= 0.) {
+    float level = yardShare(p);
+    return level > 0. ? mix(landAt(p), landNear(HOUSE_AT), level) : landAt(p);
+  }
   float bed = (1. - smoothstep(${BED.from.toFixed(1)}, ${BED.to.toFixed(1)}, away)) * share;
   float ditch = -${DITCH.deep.toFixed(2)} * exp(-pow((away - ${DITCH.at.toFixed(1)}) / ${DITCH.wide.toFixed(1)}, 2.));
   float bank = road.x > 0. ? ${BANK.high.toFixed(2)} * smoothstep(${BANK.from.toFixed(1)}, ${BANK.to.toFixed(1)}, away) * (1. - smoothstep(${BANK.to.toFixed(1)}, ${BANK.back.toFixed(1)}, away)) : 0.;

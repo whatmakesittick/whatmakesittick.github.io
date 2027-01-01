@@ -172,6 +172,7 @@ void main() {
   float keep = smoothstep(${f(ROAD.half + 0.7)}, ${f(ROAD.half + 2.6)}, off + (wild.g - .5) * 1.2);
   float lush = smoothstep(7., 14., off) * smoothstep(60., 24., off);
   float size = uTall * (.5 + .7 * aPlace.z) * (.35 + .9 * clump) * (1. + .5 * lush) * keep;
+  size *= lawnAt(at);
   size *= smoothstep(uRoom * .5, uRoom * .36, away) * smoothstep(uFade, uFade * 1.6 + .1, away);
   float turn = aPlace.w * 6.283;
   vec3 v = position;
