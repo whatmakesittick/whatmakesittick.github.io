@@ -19,28 +19,29 @@ import { mountTornadoUi } from './mountChapters';
 import { TORNADO_READOUTS } from './readouts';
 import { CHAPTER_MARKUP, initTestLocale } from './testing';
 
-const MARKUP_VALUES: Readonly<Record<string, string>> = {
-  shearKind: 'supercell, it turns',
-  shearRain: 'beside the rising air',
-  shearLife: 'more than an hour',
-  ringSpeed: 'about 50 km/h',
-  ringTurn: 'about 7 min',
-  spreadBase: 'about 1,000 m',
-  spreadFunnel: 'reaches the ground',
-  spreadWind: 'about 220 km/h, no change',
-  swirlMiddle: 'sinks',
-  swirlWidth: 'about as on that day',
-  recordWidth: '400 to 600 m',
-  recordWind: '223 km/h',
-  recordRating: 'EF2',
-  gustStep: 'below the scale',
-  gustSeen: 'nothing is broken',
-  gustPush: 'about 50 kg',
-  radarHeight: 'about 820 m',
-  radarWidth: 'about 1.0 km',
-  radarSight: 'the turning storm, blurred',
+const about = (unit: string, value: string) => t(`units.${unit}`, { value });
+const OPENING_VALUES: Readonly<Record<string, () => string>> = {
+  shearKind: () => t('units.storm.supercell.name'),
+  shearRain: () => t('units.storm.supercell.rain'),
+  shearLife: () => t('units.storm.supercell.life'),
+  ringSpeed: () => about('aboutKmh', '50'),
+  ringTurn: () => about('aboutMinutes', '7'),
+  spreadBase: () => about('aboutMetres', '1,000'),
+  spreadFunnel: () => t('units.funnel.ground'),
+  spreadWind: () => about('sameWind', '220'),
+  swirlMiddle: () => t('units.swirl.hollow.middle'),
+  swirlWidth: () => t('units.swirl.hollow.width'),
+  recordWidth: () => t('units.record.goshen.width'),
+  recordWind: () => t('units.record.goshen.wind'),
+  recordRating: () => t('units.record.goshen.rating'),
+  gustStep: () => t('units.step.none'),
+  gustSeen: () => t('units.damage.d0'),
+  gustPush: () => about('push', '50'),
+  radarHeight: () => about('aboutMetres', '820'),
+  radarWidth: () => about('aboutKilometres', '1.0'),
+  radarSight: () => t('units.sight.middle'),
 };
-const ROWS = [...Object.keys(MARKUP_VALUES), 'endWidth', 'endWind'];
+const ROWS = [...Object.keys(OPENING_VALUES), 'endWidth', 'endWind'];
 const TRIALS: readonly (readonly [PresetId, ControlId, number, string])[] = [
   ['storm', 'shear', 8, 'shown.otherStorm'],
   ['spin', 'ring', 300, 'shown.ring'],
@@ -96,9 +97,12 @@ describe('tornado controls', () => {
 
   it('shows the values that stand in the markup', () => {
     mount();
-    Object.entries(MARKUP_VALUES).forEach(([id, value]) => expect(shown(id), id).toBe(value));
+    Object.entries(OPENING_VALUES).forEach(([id, value]) => expect(shown(id), id).toBe(value()));
     store.getState().applyPreset('end');
-    expect([shown('endWidth'), shown('endWind')]).toEqual(['about 145 m', 'about 170 km/h']);
+    expect([shown('endWidth'), shown('endWind')]).toEqual([
+      about('aboutMetres', '145'),
+      about('aboutKmh', '170'),
+    ]);
   });
 
   it('fills every row in every chapter at every moment', () => {
@@ -145,8 +149,8 @@ describe('tornado controls', () => {
     expect(Number(slider('ring').value)).toBe(Number(slider('ring').min));
     slide('ring', Number(slider('ring').max));
     expect(shown('ringSpeed')).toBe(gauge('wind'));
-    expect(shown('ringSpeed')).toBe('about 220 km/h');
-    expect(shown('ringTurn')).toMatch(/^about \d+ s$/);
+    expect(shown('ringSpeed')).toBe(about('aboutKmh', '220'));
+    expect(shown('ringTurn')).toBe(about('aboutSeconds', shown('ringTurn').replace(/\D/g, '')));
   });
 
   it('lights the moment that is on the stage, and none for other air', () => {

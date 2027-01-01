@@ -39,6 +39,8 @@ interface Range {
   readonly step: number;
 }
 
+const of = (unit: string, value: string) => t(`units.${unit}`, { value });
+
 function along({ min, max, step }: Range, read: (value: number) => readonly string[]): string[] {
   const texts: string[] = [];
   for (let value = min; value <= max; value += step) texts.push(...read(value));
@@ -49,48 +51,52 @@ describe('the texts of the readouts', () => {
   beforeAll(() => initTestLocale());
 
   it('rounds to what is known', () => {
-    expect(windText(61.9)).toBe('about 220 km/h');
-    expect(widthText(157)).toBe('about 155 m');
+    expect(windText(61.9)).toBe(of('aboutKmh', '220'));
+    expect(widthText(157)).toBe(of('aboutMetres', '155'));
     expect(widthText(0)).toBe(t('units.none'));
-    expect(shearText(30)).toBe('30 m/s, 110 km/h');
-    expect(gustText(100)).toBe('100 km/h');
-    expect(ringText(1000)).toBe('1,000 m from the centre');
-    expect(spreadText(7.5)).toBe('7.5 °C');
-    expect(baseText(8)).toBe('about 1,000 m');
-    expect(distanceText(65)).toBe('65 km');
+    expect(shearText(30)).toBe(t('units.shear', { speed: '30', kmh: '110' }));
+    expect(gustText(100)).toBe(of('kmh', '100'));
+    expect(ringText(1000)).toBe(of('fromCentre', '1,000'));
+    expect(spreadText(7.5)).toBe(of('degrees', '7.5'));
+    expect(baseText(8)).toBe(of('aboutMetres', '1,000'));
+    expect(distanceText(65)).toBe(of('kilometres', '65'));
   });
 
   it('counts a turn in minutes, and in seconds when it gets short', () => {
-    expect(turnText(ringAt(1000))).toBe('about 7 min');
-    expect(turnText({ ...ringAt(1000), turnSeconds: 89 })).toBe('about 89 s');
+    expect(turnText(ringAt(1000))).toBe(of('aboutMinutes', '7'));
+    expect(turnText({ ...ringAt(1000), turnSeconds: 89 })).toBe(of('aboutSeconds', '89'));
   });
 
   it('changes to kilometres from a thousand metres on', () => {
     expect([beamHeightText(beamAt(65)), beamWidthText(beamAt(65))]).toEqual([
-      'about 820 m',
-      'about 1.0 km',
+      of('aboutMetres', '820'),
+      of('aboutKilometres', '1.0'),
     ]);
   });
 
   it('says where the funnel ends', () => {
     expect(tipText(8)).toBe(t('units.funnel.ground'));
-    expect(tipText(16)).toMatch(/^ends \d+ m above the ground$/);
+    const hangs = tipText(16);
+    expect(hangs).toBe(t('units.funnel.hangs', { value: hangs.replace(/\D/g, '') }));
   });
 
   it('names a step only from the first step of the scale on', () => {
     expect([stepText(100), damageText(100), pushText(100)]).toEqual([
       t('units.step.none'),
       t('units.damage.d0'),
-      'about 50 kg',
+      of('push', '50'),
     ]);
-    expect(stepText(GUST_RANGE.max)).toBe('EF5');
+    expect(stepText(GUST_RANGE.max)).toBe(t('units.step.ef', { step: '5' }));
   });
 
   it('counts the height of the ride in steps that the eye can follow', () => {
     expect([1.7, 43, 517, 2310].map(rideHeightText)).toEqual(
-      ['about 2 m', 'about 45 m', 'about 520 m', 'about 2.3 km'].map((value) =>
-        t('ride.height', { value }),
-      ),
+      [
+        of('aboutMetres', '2'),
+        of('aboutMetres', '45'),
+        of('aboutMetres', '520'),
+        of('aboutKilometres', '2.3'),
+      ].map((value) => t('ride.height', { value })),
     );
     expect(rideWindText(60)).toBe(t('ride.wind', { value: windText(60) }));
   });

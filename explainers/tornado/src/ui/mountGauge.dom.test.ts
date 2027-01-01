@@ -129,7 +129,7 @@ describe('the gauge', () => {
   it('shows the gust that the house stands in', () => {
     store.getState().applyPreset('house');
     store.getState().setGust(250);
-    expect(value('wind')).toBe('250 km/h');
+    expect(value('wind')).toBe(t('units.kmh', { value: '250' }));
   });
 
   it('takes itself down', () => {
