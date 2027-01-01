@@ -1,5 +1,5 @@
 import { SKY } from '../../theme';
-import { AIR_GLSL, GRAIN_GLSL, SKY_GLSL, shown } from './glsl';
+import { AIR_GLSL, SKY_GLSL, SKY_TURN, f, shown } from './glsl';
 
 export const SKY_VERTEX = /* glsl */ `
 uniform mat4 uUnproject;
@@ -15,7 +15,6 @@ void main() {
 export const SKY_FRAGMENT = /* glsl */ `
 ${AIR_GLSL}
 ${SKY_GLSL}
-${GRAIN_GLSL}
 uniform float uStars;
 varying vec3 vRay;
 float starsAt(vec3 d) {
@@ -26,14 +25,32 @@ float starsAt(vec3 d) {
   float size = .06 + .16 * dice.x * dice.x;
   return step(.987, dice.z) * smoothstep(size, 0., far) * (.35 + .65 * dice.y);
 }
+vec3 smoothly(sampler2D sky, vec2 spot) {
+  vec2 size = vec2(textureSize(sky, 0));
+  vec2 at = spot * size - .5;
+  vec2 part = fract(at);
+  vec2 cell = at - part + .5;
+  vec2 a = (1. - part) * (1. - part) * (1. - part) / 6.;
+  vec2 b = (4. - 6. * part * part + 3. * part * part * part) / 6.;
+  vec2 d = part * part * part / 6.;
+  vec2 c = 1. - a - b - d;
+  vec2 low = (cell - 1. + b / (a + b)) / size;
+  vec2 high = (cell + 1. + d / (c + d)) / size;
+  vec2 near = a + b;
+  return near.y * (near.x * textureLod(sky, low, 0.).rgb + (1. - near.x) * textureLod(sky, vec2(high.x, low.y), 0.).rgb) + (1. - near.y) * (near.x * textureLod(sky, vec2(low.x, high.y), 0.).rgb + (1. - near.x) * textureLod(sky, high, 0.).rgb);
+}
+vec3 clouded(vec3 d) {
+  vec2 drift = (texture(uNoise, vec3(d.xz * 1.9, d.y * 3.)).ga - .5) * .006 + (texture(uNoise, vec3(d.xz * 7., d.y * 9.)).ga - .5) * .0016;
+  vec3 tone = vec3(0.);
+  if (uSkies.x > 0.) tone += uSkies.x * skyLight(smoothly(uDaySky, skySpot(d, ${f(SKY_TURN.day)}) + drift * vec2(.5, 1.)));
+  if (uSkies.y > 0.) tone += uSkies.y * skyLight(smoothly(uDuskSky, skySpot(d, ${f(SKY_TURN.dusk)}) + drift * vec2(.5, 1.)));
+  return tone;
+}
 void main() {
   vec3 d = normalize(vRay);
-  vec3 tone = skyAt(d);
-  float veil = texture(uNoise, vec3(d.xz / (abs(d.y) + .22) * .05, .4)).g;
-  tone += (veil - .5) * .05 * smoothstep(.02, .3, d.y) * (1. - uRoom) * (1. - uNight * .8);
-  float disc = smoothstep(.99994, .99998, dot(d, uSun)) * step(0., d.y) * (1. - uRoom);
-  tone = mix(tone, vec3(1., .97, .88), disc);
-  tone += ${shown(SKY.star)} * starsAt(d) * uStars * smoothstep(0., .15, d.y) * (1. - uRoom);
-  gl_FragColor = vec4(tone + grainAt(gl_FragCoord.xy) * 1.5, 1.);
+  vec3 tone = openSky(d);
+  tone += ${shown(SKY.star)} * starsAt(d) * uStars * smoothstep(0., .15, d.y);
+  if (uHung > 0.) tone = mix(tone, clouded(d) + ${shown(SKY.star)} * starsAt(d) * uStars * .3 * smoothstep(0., .15, d.y), uHung);
+  gl_FragColor = vec4(inTheRoom(tone, d), 1.);
 }
 `;

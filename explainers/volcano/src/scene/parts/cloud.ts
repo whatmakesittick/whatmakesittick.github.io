@@ -3,6 +3,7 @@ import {
   Color,
   CustomBlending,
   GLSL3,
+  HalfFloatType,
   Matrix4,
   Mesh,
   NearestFilter,
@@ -54,7 +55,7 @@ const EFFORTS: Readonly<Record<Quality, readonly Effort[]>> = {
     { pixels: 32_000, steps: 34, picturesPerSecond: 5, framesPerPicture: 5 },
   ],
   full: [
-    { pixels: 150_000, steps: 50, picturesPerSecond: 18, framesPerPicture: 2 },
+    { pixels: 170_000, steps: 72, picturesPerSecond: 18, framesPerPicture: 2 },
     { pixels: 90_000, steps: 44, picturesPerSecond: 14, framesPerPicture: 3 },
     { pixels: 55_000, steps: 38, picturesPerSecond: 8, framesPerPicture: 4 },
   ],
@@ -163,6 +164,7 @@ export function buildCloud(context: PartContext): Cloud {
   let level = 0;
   const target = tracker.track(new WebGLRenderTarget(1, 1, { count: 2, depthBuffer: false }));
   const [lightMap, farMap] = target.textures;
+  lightMap.type = HalfFloatType;
   farMap.minFilter = NearestFilter;
   farMap.magFilter = NearestFilter;
   const form = shapeUniforms();

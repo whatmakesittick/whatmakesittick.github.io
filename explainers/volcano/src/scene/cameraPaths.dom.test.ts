@@ -20,7 +20,7 @@ import { CameraGlide } from './cameraGlide';
 import { viewPose } from './cameraViews';
 import { glideSeconds } from './controller';
 import { Ride } from './ride';
-import { DESKTOP, PHONE_EXPANDED, PHONE_PAGE, slopesOf } from './stages.testkit';
+import { DESKTOP, PHONE_EXPANDED, PHONE_PAGE, STEADY, slopesOf } from './stages.testkit';
 import { composeVolcano } from './volcanoAssembly';
 
 type Stand = readonly [view: CameraView, look: LookId];
@@ -82,6 +82,7 @@ beforeAll(() => {
     software: true,
     small: true,
     stillness: false,
+    film: STEADY,
   };
   assembly = runNow(composeVolcano(resources, DEEP));
 });

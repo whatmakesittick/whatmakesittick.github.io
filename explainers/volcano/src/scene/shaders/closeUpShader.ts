@@ -1,5 +1,5 @@
-import { DRAWING, MAGMA, ROCK } from '../../theme';
-import { AIR_GLSL, DICE_GLSL, FIRE_GLSL, shown } from './glsl';
+import { DRAWING, ROCK } from '../../theme';
+import { AIR_GLSL, DICE_GLSL, FIRE_GLSL, PHOTO_GLSL, shown } from './glsl';
 
 export const CLOSE_UP_VERTEX = /* glsl */ `
 uniform float uRadius;
@@ -97,10 +97,18 @@ ${FIRE_GLSL}
 ${FOAM_GLSL}
 ${SPRAY_GLSL}
 ${CRYSTAL_GLSL}
+${PHOTO_GLSL}
 uniform float uShare;
 uniform float uTorn;
 uniform float uRise;
 varying vec2 vAt;
+
+vec3 meltTone(vec2 at) {
+  vec4 swirl = texture(uNoise, vec3(at * .16 + vec2(0., uTime * .01), uTime * .012));
+  float flow = texture(uMelt, at * .17 + (swirl.ga - .5) * .2 + vec2(uTime * .004, 0.)).r;
+  float fine = texture(uMelt, turned(at, 1.2) * .46 + (swirl.ga - .5) * .3).r;
+  return fireTone(.72 + (flow - .55) * .7 + (fine - .55) * .35 + (swirl.g - .5) * .3 + .1 * uShare);
+}
 
 vec3 foamTone(vec2 at, float pixel) {
   vec2 q = at * 3.1;
@@ -110,27 +118,26 @@ vec3 foamTone(vec2 at, float pixel) {
   Foam foam = foamAt(q, grow, gap);
   float soft = pixel * 3.1;
   float inside = smoothstep(-soft, soft, foam.wall) * step(.004, uShare);
-  vec4 swirl = texture(uNoise, vec3(at * .16 + vec2(0., uTime * .01), uTime * .012));
-  float heat = .74 + (swirl.g - .5) * .75 + (swirl.a - .5) * .16;
-  vec3 melt = fireTone(heat + .16 * uShare);
+  vec3 melt = meltTone(at);
   vec3 crystal = crystalAt(at * 1.7 + 3.4, pixel * 1.7);
-  vec3 green = mix(${shown(MAGMA.crystal)} * .55, ${shown(MAGMA.crystal)} * crystal.y, crystal.z);
-  melt = mix(melt, mix(green, melt, .18), crystal.x);
+  vec3 green = mix(vec3(.05, .07, .012), vec3(.2, .24, .04) * crystal.y, crystal.z) + melt * vec3(.2, .3, .1);
+  melt = mix(melt, green, crystal.x * .92);
   float deep = clamp(foam.wall / max(foam.size * .8, .05), 0., 1.);
   vec2 way = foam.off / max(length(foam.off), .001);
   float side = dot(way, normalize(vec2(.5, -.8)));
-  float round_ = sqrt(clamp(1. - (1. - deep) * (1. - deep), 0., 1.));
-  vec3 hollow = fireTone(mix(.62, .26 + .1 * foam.lot, round_) + .3 * (1. - round_) * side);
-  hollow += vec3(1., .72, .36) * .5 * smoothstep(.3, .9, side) * smoothstep(.75, .15, deep);
-  vec2 glint = (foam.off + vec2(.3, -.34) * foam.size) / max(foam.size, .01);
-  hollow += vec3(1., .93, .8) * .75 * smoothstep(.2, .06, length(glint * vec2(1., 1.25)));
-  float rim = smoothstep(soft * 2.2 + .02, .0, abs(foam.wall)) * step(.004, uShare);
-  return mix(mix(melt, hollow, inside), ${shown(MAGMA.bubble)}, rim * .62);
+  float edge = 1. - deep;
+  vec3 hollow = meltTone(at - foam.off * .95) * mix(.5, .62, foam.lot);
+  hollow = mix(hollow, fireTone(.42), smoothstep(.45, .95, edge) * .9);
+  hollow += fireTone(1.08) * .85 * smoothstep(.25, 1., side) * smoothstep(.45, .72, edge) * smoothstep(.98, .8, edge);
+  vec2 glint = (foam.off + vec2(.34, -.38) * foam.size) / max(foam.size, .01);
+  hollow += vec3(1.5, 1.2, .9) * smoothstep(.13, .05, length(glint * vec2(1., 1.25)));
+  float rim = smoothstep(soft * 1.6 + .012, .0, abs(foam.wall)) * step(.004, uShare);
+  return mix(mix(melt, hollow, inside), fireTone(1.12), rim * .45);
 }
 
 vec3 sprayTone(vec2 at, float pixel) {
   vec4 gas = texture(uNoise, vec3(at.x * .12, at.y * .05 - uRise * .02, uTime * .02));
-  vec3 tone = ${shown(MAGMA.gas)} * (.75 + .9 * gas.g) + vec3(.2, .035, .01) * smoothstep(.45, .75, gas.r);
+  vec3 tone = fireTone(.2 + .42 * gas.g + .2 * smoothstep(.45, .75, gas.r));
   float melt = clamp(1. - uShare, .02, .3) * .5;
   for (int layer = 0; layer < 2; layer++) {
     float near = float(layer);

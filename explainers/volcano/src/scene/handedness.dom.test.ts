@@ -21,6 +21,7 @@ import { coarseGround } from './geometry/summitGround';
 import { SUMMIT_SMALL } from './geometry/summitSmall';
 import { flowMap, placeOfCell } from './geometry/flowMap';
 import { Air } from './parts/air';
+import { STEADY } from './stages.testkit';
 import { composeVolcano } from './volcanoAssembly';
 
 const SIZE = { width: 960, height: 600, safe: { left: 0, right: 0, top: 0, bottom: 0 } };
@@ -37,6 +38,7 @@ const assembly = runNow(
       software: true,
       small: false,
       stillness: true,
+      film: STEADY,
     },
     assemblyStateOf(OPENING, SUNSET_UNIT),
   ),

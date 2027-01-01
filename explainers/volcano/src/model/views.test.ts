@@ -54,10 +54,12 @@ describe('views', () => {
     });
   });
 
-  it('gives every view a box and a direction from above the horizon', () => {
+  it('gives every view a box, and looks up at the fountains only', () => {
     CAMERA_VIEW_IDS.forEach((view) => {
       Object.values(REGIONS[view]).forEach(([low, high]) => expect(low).toBeLessThan(high));
-      LOOK_IDS.forEach((look) => expect(viewDirection(view, look)[1]).toBeGreaterThan(0));
+      LOOK_IDS.forEach((look) =>
+        expect(viewDirection(view, look)[1] < 0).toBe(view === 'fountain'),
+      );
     });
     expect(CAMERA_VIEW_IDS.filter(followsPipe)).toEqual(['pipe']);
   });

@@ -1,9 +1,9 @@
 import {
   AdditiveBlending,
-  BackSide,
   BufferAttribute,
   BufferGeometry,
   CircleGeometry,
+  DoubleSide,
   Group,
   Mesh,
   PlaneGeometry,
@@ -31,6 +31,8 @@ import {
   FLAME_VERTEX,
   HALO_FRAGMENT,
   HALO_VERTEX,
+  MIDST_FRAGMENT,
+  MIDST_VERTEX,
   SPARK_VERTEX,
 } from '../shaders/fountainShader';
 import { createLens, shaded, unpicked } from './context';
@@ -49,21 +51,17 @@ export interface Fountain {
   set(state: Pick<VentState, 'fountainM' | 'domeM' | 'flame'>, isFar?: boolean): void;
 }
 
-const CLOTS: Readonly<Record<Quality, number>> = { software: 9000, small: 17_000, full: 37_000 };
-const SPARKS: Readonly<Record<Quality, number>> = { software: 1200, small: 2500, full: 5000 };
-const CINDERS: Readonly<Record<Quality, number>> = { software: 1200, small: 2400, full: 5000 };
-const SHELL: Readonly<Record<Quality, readonly [around: number, up: number]>> = {
-  software: [32, 14],
-  small: [40, 18],
-  full: [64, 28],
-};
+const CLOTS: Readonly<Record<Quality, number>> = { software: 14_000, small: 60_000, full: 160_000 };
+const SPARKS: Readonly<Record<Quality, number>> = { software: 2000, small: 4000, full: 9000 };
+const CINDERS: Readonly<Record<Quality, number>> = { software: 3000, small: 14_000, full: 34_000 };
 const VENT_M = { low: 24, high: 26 } as const;
-const FOOT_M = { low: 32, high: 86 } as const;
-const SWING = 0.15;
+const FOOT_M = { low: 32, high: 98 } as const;
+const SWING = 0.24;
 const FULL_CROWD_PX = 260;
 const FEWEST = 0.22;
 const DOME = { mostM: 20, fromM: 40, goneM: 200, wideM: 34, rings: 22, sides: 72 } as const;
 const HALO_SIDES = 24;
+const BODY_ROWS = 12;
 const LEAST_M = 1;
 const OVER_CLOUD = LAYERS.cloud + 0.5;
 const AWAY_FROM_COLUMN = new Vector2(0.97, 0.26);
@@ -135,17 +133,6 @@ export function buildFountain(
     };
     return points;
   };
-  const shell = tracker.track(new PlaneGeometry(1, 1, ...SHELL[quality]).translate(0.5, 0.5, 0));
-  const bodyOf = (sheer: number): Mesh =>
-    unpicked(
-      new Mesh(
-        shell,
-        material(
-          { vertexShader: BODY_VERTEX, fragmentShader: BODY_FRAGMENT, side: BackSide, ...torn },
-          { uSheer: { value: sheer } },
-        ),
-      ),
-    );
   const glowing = { transparent: true, depthWrite: false, blending: AdditiveBlending } as const;
   const dome = unpicked(
     new Mesh(
@@ -175,6 +162,31 @@ export function buildFountain(
     ),
   );
   ember.onBeforeRender = (renderer, _scene, camera) => lens.measure(renderer, camera);
+  const body = unpicked(
+    new Mesh(
+      tracker.track(new PlaneGeometry(1, 1, 1, BODY_ROWS).translate(0.5, 0.5, 0)),
+      material({
+        vertexShader: BODY_VERTEX,
+        fragmentShader: BODY_FRAGMENT,
+        transparent: true,
+        depthWrite: false,
+        side: DoubleSide,
+      }),
+    ),
+  );
+  const midst = unpicked(
+    new Mesh(
+      tracker.track(new PlaneGeometry(1, 1)),
+      material({
+        vertexShader: MIDST_VERTEX,
+        fragmentShader: MIDST_FRAGMENT,
+        transparent: true,
+        depthWrite: false,
+      }),
+    ),
+  );
+  midst.renderOrder = LAYERS.glass;
+  body.renderOrder = LAYERS.glass;
   halo.renderOrder = LAYERS.halo;
   ember.renderOrder = OVER_CLOUD;
   flame.renderOrder = LAYERS.halo;
@@ -183,8 +195,8 @@ export function buildFountain(
     pointsOf(clots(Math.round(CLOTS[quality] * share), seed), CLOT_VERTEX),
     pointsOf(sparks(Math.round(SPARKS[quality] * share), seed), SPARK_VERTEX),
     pointsOf(sparks(Math.round(CINDERS[quality] * share), seed), CINDER_VERTEX),
-    bodyOf(0),
-    bodyOf(1),
+    midst,
+    body,
     halo,
     ember,
   );

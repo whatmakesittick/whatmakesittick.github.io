@@ -12,10 +12,13 @@ import { prefersReducedMotion } from '../reducedMotion';
 import type { Assembly } from './assembly';
 import { CameraGlide } from './cameraGlide';
 import { SHOTS, areaShape, viewPose, watchesTheGround } from './cameraViews';
+import { loadPictures } from './geometry/pictures';
+import type { Pictures } from './geometry/pictures';
 import { loadSummit } from './geometry/summitGround';
 import type { Cover } from './labelRoom';
 import { isSmall } from './presentLabels';
 import type { ShownPicture } from './presentLabels';
+import type { Dial } from './parts/pace';
 import { Ride, SEEN_FROM_THE_RIDE } from './ride';
 import type { RideReading } from './ride';
 
@@ -33,7 +36,7 @@ export const GLIDE_S = { playing: 1.4, asked: 0.8, far: 1.8, landing: 3.4, cutSh
 const CLOCK_STEP = 0.5;
 const RESTORED = 'webglcontextrestored';
 const ABOVE_GROUND = 0.15;
-const LOWEST_OVER_LAND = Math.sin(toRadians(5));
+const LOWEST_OVER_LAND = Math.sin(toRadians(-12));
 const ANY_DISTANCE = { min: 0, max: Infinity } as const;
 const FACE_ORBIT = toRadians(CAMERA.orbitDeg);
 const LOWEST_AT_THE_FACE = Math.cos(toRadians(100));
@@ -61,9 +64,14 @@ function reportMissingGround(error: unknown): void {
   console.warn('The fine ground of the summit could not be loaded', error);
 }
 
+function reportMissingPictures(error: unknown): void {
+  console.warn('The pictures of rock, lava and sky could not be loaded', error);
+}
+
 export class VolcanoController {
   readonly views: ViewFramer = { frame: (_view, animate) => this.frameAgain(animate) };
   private readonly dependencies: VolcanoControllerDependencies;
+  private readonly film: Dial;
   private readonly still = prefersReducedMotion();
   private readonly anchor = new Object3D();
   private readonly removers: readonly (() => void)[];
@@ -82,10 +90,11 @@ export class VolcanoController {
   private cancelIdleWork: () => void = () => {};
   private generation = 0;
 
-  constructor(dependencies: VolcanoControllerDependencies) {
+  constructor(dependencies: VolcanoControllerDependencies, film: Dial) {
     const { rig, viewport } = dependencies;
     const canvas = viewport.renderer.domElement;
     this.dependencies = dependencies;
+    this.film = film;
     this.shape = areaShape(rig.framing());
     this.removers = [
       viewport.onResize((size) => this.fitAgain(size)),
@@ -100,6 +109,8 @@ export class VolcanoController {
     const { scene, materials, textures, labels, rig, viewport } = this.dependencies;
     this.clear();
     const { generation } = this;
+    const pictures = loadPictures();
+    pictures.catch(reportMissingPictures);
     const [{ createAssembly }] = await Promise.all([import('./assembly'), yieldToMain()]);
     if (generation !== this.generation) return;
     const resources = {
@@ -108,6 +119,7 @@ export class VolcanoController {
       software: viewport.quality.software,
       small: isSmall(this.size),
       stillness: this.still,
+      film: this.film,
     };
     this.ride = this.opensWith(state) ? new Ride() : null;
     const assembly = await runPaced(createAssembly(resources, this.pictured(state)));
@@ -121,6 +133,10 @@ export class VolcanoController {
     rig.setBounds(assembly.region('depths', 'wide'), BLOCK.bottom);
     rig.follow(this.anchor);
     labels.attach(assembly.labelAnchors());
+    pictures.then(
+      (ready) => this.hang(assembly, ready),
+      () => undefined,
+    );
   }
 
   setState(state: AssemblyState, playing: boolean): void {
@@ -200,6 +216,15 @@ export class VolcanoController {
       return;
     }
     assembly.layGround(ground);
+    this.dependencies.invalidate();
+  }
+
+  private hang(assembly: Assembly, pictures: Pictures): void {
+    if (this.assembly !== assembly) {
+      Object.values(pictures).forEach((picture) => picture.close());
+      return;
+    }
+    assembly.hang(pictures, this.dependencies.viewport.renderer);
     this.dependencies.invalidate();
   }
 
@@ -370,7 +395,7 @@ export class VolcanoController {
   }
 
   private readonly drawAnew = (): void => {
-    this.assembly?.redraw();
+    this.assembly?.redraw(this.dependencies.viewport.renderer);
     this.dependencies.invalidate();
   };
 
@@ -390,7 +415,7 @@ export class VolcanoController {
     const { viewport, rig, scene } = this.dependencies;
     const shown = object.visible;
     object.visible = true;
-    void viewport.renderer.compileAsync(object, rig.camera, scene);
+    void viewport.compile(object, rig.camera, scene);
     object.visible = shown;
   }
 }

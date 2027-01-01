@@ -1,6 +1,9 @@
 import { framingSlopes, lensSlope } from '@core/scene/lens';
 import type { FramingSlopes, ViewportSize } from '@core/scene/lens';
 import { CAMERA } from '../model';
+import type { Dial } from './parts/pace';
+
+export const STEADY: Dial = { simplify: () => false, enrich: () => false };
 
 const PHONE_SAFE = { top: 0, right: 112, bottom: 95, left: 0 } as const;
 const WIDE_SAFE = { top: 0, right: 231, bottom: 145, left: 0 } as const;

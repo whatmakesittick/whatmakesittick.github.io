@@ -84,7 +84,7 @@ void main() {
   float dash = smoothstep(.3 + soft, .3 - soft, abs(fract(vPlace.x / uDash) - .5));
   float up = vPlace.y * sign(vRise);
   float gap = clamp(up / pixel + .5, 0., 1.) * clamp((abs(vRise) - up) / pixel + .5, 0., 1.);
-  float share = max(line * dash * uShare, gap * uFill) * smoothstep(16., 32., vFar);
+  float share = max(line * dash * uShare, gap * uFill * .35) * smoothstep(16., 32., vFar);
   if (share < .02) discard;
   gl_FragColor = vec4(uTone, share);
 }

@@ -1,10 +1,12 @@
-import type { Box3, Group, Object3D } from 'three';
+import type { Box3, Group, Object3D, WebGLRenderer } from 'three';
 import type { MaterialLibrary } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
 import type { SceneTextures } from '@core/scene/textures';
 import type { AreaShape, AssemblyState, PartId, RegionId } from '../ids';
 import type { GroundAt, SummitGround } from './geometry/summitGround';
+import type { Pictures } from './geometry/pictures';
 import type { Cover } from './labelRoom';
+import type { Dial } from './parts/pace';
 import type { RushMoment } from './parts/rush';
 import { composeVolcano } from './volcanoAssembly';
 
@@ -16,6 +18,7 @@ export interface AssemblyResources {
   software: boolean;
   small: boolean;
   stillness: boolean;
+  film: Dial;
 }
 
 export interface Assembly {
@@ -29,7 +32,8 @@ export interface Assembly {
   region(id: RegionId, shape: AreaShape): Box3;
   chaseTarget(): Object3D;
   layGround(ground: SummitGround): void;
-  redraw(): void;
+  hang(pictures: Pictures, renderer: WebGLRenderer): void;
+  redraw(renderer: WebGLRenderer): void;
   rush(moment: RushMoment | null): void;
   warmUp(compile: Compile): void;
   dispose(): void;

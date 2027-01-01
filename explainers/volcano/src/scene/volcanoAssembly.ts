@@ -26,9 +26,10 @@ import { buildCloseUp } from './parts/closeUp';
 import { named } from './parts/context';
 import type { PartContext, Quality, SceneGroup, SceneUnit } from './parts/context';
 import { buildFountain } from './parts/fountain';
+import { Gallery } from './parts/gallery';
 import { buildGround } from './parts/ground';
 import { buildFallout, buildSwelling } from './parts/marks';
-import { Pace } from './parts/pace';
+import { Pace, inSteps } from './parts/pace';
 import { buildPlume } from './parts/plume';
 import { Riders } from './parts/riders';
 import { buildRock } from './parts/rock';
@@ -72,6 +73,7 @@ export function* composeVolcano(
   const air = new Air(stillness);
   const anchors = new Map<PartId, Object3D>();
   const noise = tracker.track(yield* noiseVolume(resources.software));
+  const gallery = new Gallery(tracker, stillness, resources.software);
   const context: PartContext = {
     materials: materials as MaterialLibrary<SceneGroup>,
     tracker,
@@ -79,7 +81,7 @@ export function* composeVolcano(
     stillness,
     air,
     anchors,
-    shared: { ...air.uniforms, uNoise: { value: noise } },
+    shared: { ...air.uniforms, ...gallery.uniforms, uNoise: { value: noise } },
   };
   yield;
   const terrain = new Terrain(context, coarseGround(SUMMIT_SMALL));
@@ -152,7 +154,9 @@ export function* composeVolcano(
   );
   const units: readonly SceneUnit[] = [air, ground, rock, plume, closeUp, fallout, swelling, ruler];
   air.uniforms.uTime.value = STILL_TIME;
-  const pace = new Pace(plume.cloud);
+  const { film } = resources;
+  const { cloud } = plume;
+  const pace = new Pace(inSteps([film, cloud, cloud, film]));
   let state = first;
   const takeState = (next: AssemblyState): void => {
     state = next;
@@ -175,12 +179,13 @@ export function* composeVolcano(
     landAt: (x, z, inSeconds) => terrain.landAt(x, z, inSeconds),
     setState: takeState,
     update(deltaSeconds, _cameraDistance, playing) {
-      if (!stillness && plume.mesh.visible) pace.watch(deltaSeconds);
+      if (!stillness) pace.watch(deltaSeconds);
       let moving = false;
       units.forEach((unit) => {
         if (unit.update?.(deltaSeconds)) moving = true;
       });
       if (terrain.update(deltaSeconds)) moving = true;
+      if (gallery.update(deltaSeconds)) moving = true;
       if (moving) riders.place();
       if (stillness || !(moves(state) || (playing && breathes(state)))) return moving;
       units.forEach((unit) => unit.run?.(deltaSeconds));
@@ -194,7 +199,11 @@ export function* composeVolcano(
       terrain.lay(fine);
       riders.place();
     },
-    redraw: () => terrain.forget(),
+    hang: (pictures, renderer) => gallery.hang(pictures, renderer),
+    redraw(renderer) {
+      terrain.forget();
+      gallery.print(renderer);
+    },
     rush: rush.show,
     warmUp(compile) {
       compileHidden(root, compile);

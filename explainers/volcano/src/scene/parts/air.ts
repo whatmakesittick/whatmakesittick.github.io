@@ -48,6 +48,7 @@ export class Air implements SceneUnit {
       uMiddle: { value: middle },
       uGlow: { value: 0 },
       uStars: { value: 0 },
+      uSkies: { value: new Vector2() },
       uHazeM: { value: 1 },
       uWind: { value: new Vector2() },
       uWay: { value: new Vector2(1, 0) },
@@ -90,6 +91,7 @@ export class Air implements SceneUnit {
     uniforms.uNight.value = daylight.night;
     uniforms.uGlow.value = daylight.glow;
     uniforms.uStars.value = daylight.stars;
+    uniforms.uSkies.value.set(daylight.daySky, daylight.duskSky);
     uniforms.uHazeM.value = (column ? CLEAR_KM : daylight.hazeKm) * M_PER_KM;
     const below = toRadians(Math.max(0, -sun.elevationDeg));
     uniforms.uShadowM.value = EARTH_RADIUS_M * (1 / Math.cos(below) - 1);

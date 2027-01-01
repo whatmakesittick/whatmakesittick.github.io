@@ -64,9 +64,9 @@ export const LAVA = {
 } as const;
 
 export const CLOUD = {
-  gas: '#ece7e0',
-  gasFoot: '#d9cbb9',
-  ash: '#75604b',
+  gas: '#e3e4e6',
+  gasFoot: '#b9ada0',
+  ash: '#6b5a49',
   dust: '#9c8b74',
   column: '#96918e',
   columnFoot: '#54504f',

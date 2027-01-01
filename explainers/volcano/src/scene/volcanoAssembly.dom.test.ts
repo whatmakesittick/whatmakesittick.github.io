@@ -18,6 +18,7 @@ import {
   viewDirection,
 } from '../model';
 import type { Assembly } from './assembly';
+import { STEADY } from './stages.testkit';
 import { composeVolcano } from './volcanoAssembly';
 
 const FRAME = 0.05;
@@ -36,6 +37,7 @@ function build(change: Partial<VolcanoInputs>, unit: number, stillness = false):
     software: true,
     small: false,
     stillness,
+    film: STEADY,
   };
   assembly = runNow(composeVolcano(resources, assemblyStateOf({ ...OPENING, ...change }, unit)));
 }

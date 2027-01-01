@@ -10,6 +10,7 @@ import { CYCLE, OPENING, assemblyStateOf, pipePoint } from '../model';
 import { createAssembly } from './assembly';
 import type { Assembly } from './assembly';
 import type { SummitGround } from './geometry/summitGround';
+import { STEADY } from './stages.testkit';
 
 const FRAME = 0.05;
 const DISTANCE = 100;
@@ -23,6 +24,7 @@ function build(change: Partial<VolcanoInputs> = {}, unit = 72, stillness = false
     software: false,
     small: false,
     stillness,
+    film: STEADY,
   };
   assembly = runNow(createAssembly(resources, assemblyStateOf({ ...OPENING, ...change }, unit)));
 }

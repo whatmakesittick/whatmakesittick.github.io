@@ -1,10 +1,10 @@
-import { yieldToMain } from '@core/scene/pacing';
 import { createLabelVisibility } from '@core/scene/presetBinder';
 import type { SceneShell } from '@core/scene/shell';
 import { LABEL_PRIORITY } from '../ids';
 import type { VolcanoStore } from '../state';
 import { bindStore } from './bindings';
 import { VolcanoController } from './controller';
+import { VolcanoFilm } from './film';
 import { LabelRoom } from './labelRoom';
 import { volcanoLight } from './lighting';
 import { PresentLabels } from './presentLabels';
@@ -17,7 +17,8 @@ export async function mountVolcanoScene(
   store: VolcanoStore,
 ): Promise<() => void> {
   const restoreLight = volcanoLight(shell.lighting, shell.scene, shell.viewport.renderer);
-  const volcano = new VolcanoController(shell);
+  const film = new VolcanoFilm(shell.viewport);
+  const volcano = new VolcanoController(shell, film);
   const labelVisibility = createLabelVisibility(shell, LABEL_PRIORITY);
   const presentLabels = new PresentLabels(labelVisibility);
   const labelRoom = new LabelRoom(shell);
@@ -35,12 +36,13 @@ export async function mountVolcanoScene(
     caption.dispose();
     labelVisibility.dispose();
     volcano.dispose();
+    film.dispose();
     restoreLight();
   };
   try {
     const unbind = await bindStore(store, { ...shell, volcano, labelVisibility: presentLabels });
     presentLabels.refresh(volcano.shown);
-    await yieldToMain();
+    await film.prepare();
     return () => {
       unbind();
       release();

@@ -1,6 +1,7 @@
 import { Color } from 'three';
 import { clamp, lerp } from '@core/math';
 import { SKY, SUNLIGHT } from '../../theme';
+import { undeveloped } from '../shaders/filmShader';
 
 interface Tone {
   readonly tone: string;
@@ -18,6 +19,8 @@ interface Hour {
   readonly glow: number;
   readonly night: number;
   readonly stars: number;
+  readonly daySky: number;
+  readonly duskSky: number;
   readonly hazeKm: number;
 }
 
@@ -34,6 +37,8 @@ const NIGHT: Hour = {
   glow: 0,
   night: 1,
   stars: 1,
+  daySky: 0,
+  duskSky: 0.003,
   hazeKm: 60,
 };
 
@@ -46,11 +51,13 @@ const DEEP_DUSK: Hour = {
   middle: '#3d3452',
   glow: 0.55,
   stars: 0.5,
+  daySky: 0,
+  duskSky: 0.03,
 };
 
 const DUSK: Hour = {
   sun: { tone: SUNLIGHT.low, power: 0 },
-  sky: { tone: '#6a78b0', power: 0.24 },
+  sky: { tone: '#7c86b4', power: 0.34 },
   earth: { tone: '#2a1c1a', power: 0.08 },
   top: SKY.duskTop,
   low: '#6d5f7c',
@@ -59,6 +66,8 @@ const DUSK: Hour = {
   glow: 1,
   night: 0.9,
   stars: 0,
+  daySky: 0,
+  duskSky: 0.16,
   hazeKm: 60,
 };
 
@@ -73,6 +82,8 @@ const SUNSET: Hour = {
   glow: 0.9,
   night: 0.55,
   stars: 0,
+  daySky: 0,
+  duskSky: 0.3,
   hazeKm: 45,
 };
 
@@ -87,7 +98,9 @@ const LOW_SUN: Hour = {
   glow: 0.5,
   night: 0.15,
   stars: 0,
-  hazeKm: 40,
+  daySky: 0.3,
+  duskSky: 0,
+  hazeKm: 34,
 };
 
 const DAY: Hour = {
@@ -101,7 +114,9 @@ const DAY: Hour = {
   glow: 0,
   night: 0,
   stars: 0,
-  hazeKm: 40,
+  daySky: 0.36,
+  duskSky: 0,
+  hazeKm: 34,
 };
 
 const HOURS: readonly Row[] = [
@@ -115,11 +130,11 @@ const HOURS: readonly Row[] = [
 
 type ColorKey = 'top' | 'low' | 'band' | 'middle';
 type ToneKey = 'sun' | 'sky' | 'earth';
-type NumberKey = 'glow' | 'night' | 'stars' | 'hazeKm';
+type NumberKey = 'glow' | 'night' | 'stars' | 'daySky' | 'duskSky' | 'hazeKm';
 
 const COLOR_KEYS: readonly ColorKey[] = ['top', 'low', 'band', 'middle'];
 const TONE_KEYS: readonly ToneKey[] = ['sun', 'sky', 'earth'];
-const NUMBER_KEYS: readonly NumberKey[] = ['glow', 'night', 'stars', 'hazeKm'];
+const NUMBER_KEYS: readonly NumberKey[] = ['glow', 'night', 'stars', 'daySky', 'duskSky', 'hazeKm'];
 
 export type Daylight = Record<ColorKey | ToneKey, Color> & Record<NumberKey, number>;
 
@@ -130,7 +145,7 @@ interface ReadHour extends Daylight {
 function read([from, hour]: Row): ReadHour {
   const light = { from } as Record<string, Color | number>;
   COLOR_KEYS.forEach((key) => {
-    light[key] = new Color(hour[key]).convertLinearToSRGB();
+    light[key] = undeveloped(hour[key]);
   });
   TONE_KEYS.forEach((key) => {
     light[key] = new Color(hour[key].tone).multiplyScalar(hour[key].power);

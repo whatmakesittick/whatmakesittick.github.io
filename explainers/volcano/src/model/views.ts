@@ -39,7 +39,7 @@ const DIRECTIONS: Readonly<Record<RegionId, Direction>> = {
   upper: FROM_SOUTH,
   pipe: [0.35, 0.12, 1],
   throat: [0.5, 0.2, 1],
-  fountain: [0.95, 0.14, -0.3],
+  fountain: [0.95, -0.08, -0.3],
   vents: [0.95, 0.35, -0.3],
   crater: [0.93, 0.22, -0.36],
   downwindSw: FROM_ABOVE,

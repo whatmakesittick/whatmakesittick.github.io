@@ -15,4 +15,5 @@ export const SCENE_OPTIONS: SceneOptions = {
     floorMargin: 0,
   },
   highlight: { undimmed: PART_IDS },
+  filmed: true,
 };

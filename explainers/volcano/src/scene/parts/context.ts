@@ -1,10 +1,18 @@
-import { Color, ShaderMaterial, Vector2 } from 'three';
-import type { Camera, IUniform, Object3D, ShaderMaterialParameters, WebGLRenderer } from 'three';
+import { ShaderMaterial, Vector2 } from 'three';
+import type {
+  Camera,
+  Color,
+  IUniform,
+  Object3D,
+  ShaderMaterialParameters,
+  WebGLRenderer,
+} from 'three';
 import type { PartGroup } from '@core/scene/materials';
 import { registered } from '@core/scene/meshes';
 import type { MeshContext } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { AssemblyState, PartId, Point } from '../../ids';
+import { undeveloped } from '../shaders/filmShader';
 import type { Air } from './air';
 
 export type Uniforms = Record<string, IUniform>;
@@ -50,7 +58,7 @@ export function shaded(
 }
 
 export function displayTone(tone: string): Color {
-  return new Color(tone).convertLinearToSRGB();
+  return undeveloped(tone);
 }
 
 export function unpicked<O extends Object3D>(object: O): O {

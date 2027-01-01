@@ -1,4 +1,4 @@
-import { AIR_GLSL, FIRE_GLSL, GRAIN_GLSL } from './glsl';
+import { AIR_GLSL, FIRE_GLSL } from './glsl';
 
 const TURNING_GLSL = /* glsl */ `
 const vec3 TUMBLE = normalize(vec3(.35, .9, .2));
@@ -32,7 +32,6 @@ void main() {
 export const LUMP_FRAGMENT = /* glsl */ `
 ${AIR_GLSL}
 ${FIRE_GLSL}
-${GRAIN_GLSL}
 uniform vec3 uTone;
 uniform float uGlowing;
 uniform float uPores;
@@ -56,7 +55,7 @@ void main() {
     float heat = mix(1., .34, skin) + (cells.g - .5) * .3 + .12 * key;
     tone = mix(tone, fireTone(heat), uGlowing);
   }
-  gl_FragColor = vec4(tone + grainAt(gl_FragCoord.xy), 1.);
+  gl_FragColor = vec4(tone, 1.);
 }
 `;
 

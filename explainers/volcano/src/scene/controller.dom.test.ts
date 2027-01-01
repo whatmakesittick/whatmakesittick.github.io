@@ -12,11 +12,11 @@ import { SHOTS, viewPose } from './cameraViews';
 import { GLIDE_S, VolcanoController } from './controller';
 import type { VolcanoControllerDependencies } from './controller';
 import { PipeAnchor, regionBox } from './pose';
-import { DESKTOP, PHONE_EXPANDED, PHONE_PAGE, slopesOf } from './stages.testkit';
+import { DESKTOP, PHONE_EXPANDED, PHONE_PAGE, STEADY, slopesOf } from './stages.testkit';
 
 const FRAME_S = 0.02;
 const CLOSE = 1e-3;
-const GROUND = 2;
+const GROUND = 1;
 
 const fakes = vi.hoisted(() => ({
   states: [] as AssemblyState[],
@@ -24,12 +24,15 @@ const fakes = vi.hoisted(() => ({
   warmUp: vi.fn(),
   layGround: vi.fn(),
   redraw: vi.fn(),
+  hang: vi.fn(),
+  loadPictures: vi.fn(),
   rush: vi.fn(),
   dispose: vi.fn(),
   loadSummit: vi.fn(),
 }));
 
 vi.mock('./geometry/summitGround', () => ({ loadSummit: fakes.loadSummit }));
+vi.mock('./geometry/pictures', () => ({ loadPictures: fakes.loadPictures }));
 
 vi.mock('./assembly', () => ({
   createAssembly: ({ stillness }: { stillness: boolean }, first: AssemblyState) =>
@@ -52,6 +55,7 @@ vi.mock('./assembly', () => ({
         chaseTarget: () => pipe.object,
         layGround: fakes.layGround,
         redraw: fakes.redraw,
+        hang: fakes.hang,
         rush: fakes.rush,
         covers: () => [],
         warmUp: fakes.warmUp,
@@ -76,7 +80,8 @@ function fakeShell(size: ViewportSize) {
   const invalidate = vi.fn();
   const viewport = {
     quality: { software: true },
-    renderer: { compileAsync: vi.fn(async () => {}), domElement: canvas },
+    renderer: { domElement: canvas },
+    compile: vi.fn(async () => {}),
     onResize: (listener: (size: ViewportSize) => void) => {
       listener(size);
       resizes.add(listener);
@@ -131,11 +136,12 @@ describe('the controller', () => {
     volcano?.dispose();
     vi.clearAllMocks();
     fakes.loadSummit.mockResolvedValue({ name: 'fine' });
+    fakes.loadPictures.mockResolvedValue({ day: { close: vi.fn() } });
     stage = size;
     store = createVolcanoStore();
     if (preset) store.getState().applyPreset(preset);
     fake = fakeShell(size);
-    volcano = new VolcanoController(fake.shell);
+    volcano = new VolcanoController(fake.shell, STEADY);
     await volcano.build(createAssemblyState(store.getState()));
     push();
   }
@@ -326,7 +332,7 @@ describe('the controller', () => {
     const distance = camera.position.distanceTo(controls.target);
     const lowest = controls.target.y + distance * Math.cos(controls.maxPolarAngle);
     expect(lowest).toBeGreaterThan(GROUND);
-    expect(controls.maxPolarAngle).toBeLessThan(toRadians(85) + CLOSE);
+    expect(controls.maxPolarAngle).toBeLessThan(toRadians(102) + CLOSE);
   });
 
   it('jumps with less motion', async () => {
@@ -386,6 +392,36 @@ describe('the controller', () => {
     land({ colours: { close } });
     await vi.waitFor(() => expect(close).toHaveBeenCalledOnce());
     expect(fakes.layGround).not.toHaveBeenCalled();
+  });
+
+  it('hangs the pictures as soon as they are read', async () => {
+    await begin(DESKTOP);
+    await vi.waitFor(() => expect(fakes.hang).toHaveBeenCalledOnce());
+    expect(fakes.hang.mock.calls[0][1]).toBe(fake.shell.viewport.renderer);
+  });
+
+  it('goes on without the pictures when they do not load', async () => {
+    const warned = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await begin(DESKTOP);
+    fakes.hang.mockClear();
+    fakes.loadPictures.mockRejectedValue(new Error('offline'));
+    await volcano.build(createAssemblyState(store.getState()));
+    await vi.waitFor(() => expect(warned).toHaveBeenCalledOnce());
+    expect(fakes.hang).not.toHaveBeenCalled();
+    warned.mockRestore();
+  });
+
+  it('closes the pictures that come too late', async () => {
+    await begin(DESKTOP);
+    fakes.hang.mockClear();
+    const close = vi.fn();
+    let settle = (_pictures: unknown): void => {};
+    fakes.loadPictures.mockReturnValue(new Promise((resolve) => (settle = resolve)));
+    await volcano.build(createAssemblyState(store.getState()));
+    volcano.dispose();
+    settle({ day: { close } });
+    await vi.waitFor(() => expect(close).toHaveBeenCalledOnce());
+    expect(fakes.hang).not.toHaveBeenCalled();
   });
 
   it('draws the ground again after the browser took the graphics away', () => {

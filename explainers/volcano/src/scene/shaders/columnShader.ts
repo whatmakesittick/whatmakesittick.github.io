@@ -1,4 +1,4 @@
-import { AIR_GLSL, FIRELIGHT_GLSL, SCALE_GLSL, SEEN_GLSL, SKY_GLSL, f } from './glsl';
+import { AIR_GLSL, FIRELIGHT_GLSL, SCALE_GLSL, SKY_GLSL, f } from './glsl';
 import { CAP_DRIFT } from '../parts/cloudShape';
 
 const FAR_M = 400000;
@@ -14,12 +14,15 @@ float metresOf(vec2 texel) {
 }
 `;
 
-export const COLUMN_GLSL = /* glsl */ `
+export const STEM_GLSL = /* glsl */ `
 uniform vec3 uStem;
 uniform vec4 uBody;
-uniform vec4 uCap;
 uniform float uPace;
 uniform float uGrain;
+`;
+
+export const COLUMN_GLSL = /* glsl */ `
+uniform vec4 uCap;
 uniform float uSeed;
 const vec2 SURGE = vec2(-.6, 0.);
 const float EVEN = .4;
@@ -73,11 +76,11 @@ float domed(float cone) { return cone * (2. - cone); }
 float headsAt(vec4 noise, float split) { return mix(domed(noise.r), domed(noise.b), split); }
 float lumpAt(vec3 spot, out vec4 big) {
   big = textureLod(uNoise, spot, 0.);
-  return (headsAt(big, .22) - .68) * ROUGH + (big.g - .5) * .8;
+  return (headsAt(big, .1) - .66) * ROUGH + (big.g - .5) * .8;
 }
 vec3 knobSpot(vec3 spot, vec4 big) { return spot.zxy * SMALLER + big.gar * .2; }
 float knobAt(vec3 spot, vec4 big, float texel) {
-  return (headsAt(noiseBy(knobSpot(spot, big), texel * uGrain * SMALLER), .4) - .67) * FINE;
+  return (headsAt(noiseBy(knobSpot(spot, big), texel * uGrain * SMALLER), .08) - .65) * FINE;
 }
 `;
 
@@ -86,9 +89,9 @@ layout(location = 0) out vec4 outLight;
 layout(location = 1) out vec4 outFar;
 ${SCALE_GLSL}
 ${AIR_GLSL}
-${SEEN_GLSL}
 ${FIRELIGHT_GLSL}
 ${SKY_GLSL}
+${STEM_GLSL}
 ${COLUMN_GLSL}
 ${FAR_GLSL}
 uniform vec3 uEye;
@@ -190,10 +193,10 @@ void main() {
   vec3 tone = mix(uFootTone, uGasTone, smoothstep(.02, .42, up)) * (.55 + .65 * crease);
   float key = max(dot(n, uKey) + .12, 0.) / 1.12 * exp(-dimmed);
   vec3 warm = mix(uHighSunTone, vec3(dot(uHighSunTone, vec3(.33))), .12);
-  vec3 lit = mix(uSunTone, warm, high) * key * mix(.8, 1.5, uNight);
-  lit += mix(uEarthTone, uSkyTone, .5 + .5 * n.y) * (.3 + .7 * crease) * mix(.8, 2.6, uNight);
+  vec3 lit = mix(uSunTone, warm, high) * key * mix(.8, 1.1, uNight);
+  lit += mix(uEarthTone, uSkyTone, .5 + .5 * n.y) * (.3 + .7 * crease) * mix(.8, 1.25, uNight);
   lit += MOON * uNight * (key * 2. + crease * .25);
   lit += fireOn(p, n, .35) * 2.;
-  outLight = vec4(hazed(seen(tone * lit), d, at * CLEARER) * cover, cover);
+  outLight = vec4(hazed(tone * lit, d, at * CLEARER) * cover, cover);
 }
 `;
