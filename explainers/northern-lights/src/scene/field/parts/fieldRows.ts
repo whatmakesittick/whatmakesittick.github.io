@@ -4,7 +4,7 @@ import { NOSE_RE } from '../../../model';
 import type { FieldShape } from '../../../model';
 import { FIELD } from '../../../theme';
 import { POINTS } from '../constants';
-import { curved } from '../curve';
+import { curvedUnevenly } from '../curve';
 import { toneOf } from '../lineSheet';
 import type { LineSheet, Tone } from '../lineSheet';
 import { onTheStage, traceField } from '../tracing';
@@ -37,6 +37,14 @@ const ys = new Float32Array(POINTS);
 
 let measure = new Float32Array(1024);
 
+function sizeOf(x: number, y: number): number {
+  return Math.sqrt(x * x + y * y);
+}
+
+function between(from: Vec2, to: Vec2): number {
+  return sizeOf(to[0] - from[0], to[1] - from[1]);
+}
+
 function measured(points: readonly Vec2[]): number {
   if (measure.length < points.length) measure = new Float32Array(points.length * 2);
   let [wasX, wasY] = [0, 0];
@@ -46,9 +54,9 @@ function measured(points: readonly Vec2[]): number {
       points[index][0] - points[index - 1][0],
       points[index][1] - points[index - 1][1],
     ];
-    const size = Math.max(Math.hypot(x, y), 1e-6);
+    const size = Math.max(sizeOf(x, y), 1e-6);
     const turn = index === 1 ? 0 : Math.abs(wasX * (y / size) - wasY * (x / size));
-    const reach = Math.hypot(points[index][0], points[index][1]);
+    const reach = sizeOf(points[index][0], points[index][1]);
     measure[index] =
       measure[index - 1] + size / (LOOSE.least + LOOSE.perRadius * reach) + turn * LOOSE.turn;
     [wasX, wasY] = [x / size, y / size];
@@ -71,10 +79,11 @@ function resample(points: readonly Vec2[], noseRe: number): void {
       points[index + 1],
       points[Math.min(index + 2, last)],
     ];
+    const gaps = [between(before, from), between(from, to), between(to, after)] as const;
     const [x, y] = onTheStage(
       [
-        curved(before[0], from[0], to[0], after[0], share),
-        curved(before[1], from[1], to[1], after[1], share),
+        curvedUnevenly([before[0], from[0], to[0], after[0]], gaps, share),
+        curvedUnevenly([before[1], from[1], to[1], after[1]], gaps, share),
       ],
       noseRe,
     );
@@ -84,11 +93,7 @@ function resample(points: readonly Vec2[], noseRe: number): void {
 }
 
 function mixed(tone: Tone, share: number): Tone {
-  return [0, 1, 2].map((index) => tone[index] + (HOT[index] - tone[index]) * share) as [
-    number,
-    number,
-    number,
-  ];
+  return [lerp(tone[0], HOT[0], share), lerp(tone[1], HOT[1], share), lerp(tone[2], HOT[2], share)];
 }
 
 function drawRow(
@@ -104,8 +109,8 @@ function drawRow(
   const tone = TONES[line.kind];
   for (let point = 0; point < POINTS; point += 1) {
     const [x, y] = [xs[point], ys[point]];
-    const reach = Math.hypot(x, y);
-    const close = Math.exp(-Math.hypot(x - knot[0], y - knot[1]) / HOT_REACH_RE);
+    const reach = sizeOf(x, y);
+    const close = Math.exp(-sizeOf(x - knot[0], y - knot[1]) / HOT_REACH_RE);
     const hot = line.hot * (HOT_ALL + (1 - HOT_ALL) * close);
     const near = lerp(NEAR_EARTH.power, 1, smoothstep(reach, NEAR_EARTH.from, NEAR_EARTH.to));
     const far = 1 - smoothstep(x, FAR_FADE.start, FAR_FADE.end);

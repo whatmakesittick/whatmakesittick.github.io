@@ -95,6 +95,20 @@ describe('the magnetic field', () => {
     expect(traceLevel([-6, 0], 1, shape).points.length).toBeGreaterThan(10);
   });
 
+  it('draws the sharp tips of the lines without corners', () => {
+    const turnAt = ([before, here, after]: readonly Vec2[]): number => {
+      const into = Math.atan2(here[1] - before[1], here[0] - before[0]);
+      const out = Math.atan2(after[1] - here[1], after[0] - here[0]);
+      return Math.abs(((out - into + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);
+    };
+    [5, 10.25, 15, 21].forEach((unit) =>
+      closedNightLines(shapeAt(unit)).forEach((points) => {
+        const turns = points.slice(1, -2).map((_, at) => turnAt(points.slice(at, at + 3)));
+        expect(Math.max(...turns)).toBeLessThan(0.8);
+      }),
+    );
+  });
+
   it('bends the tail past the spacecraft', () => {
     Object.values(PROBES).forEach(([x, , z]) => {
       const [, height] = bendTail([x, 0], NOSE_RE);

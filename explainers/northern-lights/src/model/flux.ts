@@ -140,7 +140,7 @@ function turned(sunward: number, north: number, sine: number): Vec2 {
 }
 
 export function bendTail([sunward, north]: Vec2, noseRe: number): Vec2 {
-  const reach = Math.max(Math.hypot(sunward, north), 1e-6);
+  const reach = Math.max(Math.sqrt(sunward * sunward + north * north), 1e-6);
   const sine = ((TILT_SINE * HINGE_RE) / reach) * Math.tanh(reach / HINGE_RE);
   if (reach <= noseRe * LEVEL_FROM.start) return turned(sunward, north, sine);
   const edge = Math.min(edgeRe(noseRe, Math.atan2(north, sunward)), FARTHEST_EDGE_RE);
@@ -152,7 +152,8 @@ export const FIELD_BOX = { sunward: 18, tailward: -62, north: 28 } as const;
 
 const STEP = { least: 0.06, most: 1, inTheSheet: 0.4, perRadius: 0.07 } as const;
 const SHEET_NORTH_RE = 2.5;
-const MOST_STEPS = 420;
+const SHARP_TURN = { leastAlike: 0.98, finestRe: 0.03 } as const;
+const MOST_STEPS = 520;
 const STEEP_ENOUGH = 1e-7;
 const LARGEST_FIX = 0.3;
 
@@ -166,6 +167,16 @@ function backToLevel(ahead: Vec2, level: number): Vec2 {
   return [ahead[0] - fix * bySunward, ahead[1] - fix * byNorth];
 }
 
+function stepped([x, z]: Vec2, share: number, byX: number, byZ: number): Vec2 {
+  return [x + share * byZ, z - share * byX];
+}
+
+function alikeHere(byX: number, byZ: number): number {
+  const { bySunward, byNorth } = at;
+  const sizes = Math.sqrt((byX * byX + byZ * byZ) * (bySunward ** 2 + byNorth ** 2));
+  return (byX * bySunward + byZ * byNorth) / Math.max(sizes, STEEP_ENOUGH ** 2);
+}
+
 export type LineEnd = 'earth' | 'edge' | 'loop';
 
 export interface FieldLine {
@@ -177,30 +188,38 @@ function leaves([x, z]: Vec2): boolean {
   return x > FIELD_BOX.sunward || x < FIELD_BOX.tailward || Math.abs(z) > FIELD_BOX.north;
 }
 
-const LOOP_CLOSES_RE = 0.6;
-const LEAST_LOOP_STEPS = 8;
+const LOOP_CLOSES = { withinRe: 0.3, alike: 0.5 } as const;
 
 export function traceLevel(start: Vec2, sense: 1 | -1, shape: FieldShape): FieldLine {
   const derived = derive(shape);
   look(start[0], start[1], derived);
-  const level = at.flux;
+  const { flux: level, bySunward: firstByX, byNorth: firstByZ } = at;
   const points: Vec2[] = [start];
   let point = start;
   let reach = Math.hypot(start[0], start[1]);
+  let hasTurned = false;
   for (let step = 1; step <= MOST_STEPS; step += 1) {
     const { bySunward: byX, byNorth: byZ } = at;
     const size = Math.max(Math.sqrt(byX * byX + byZ * byZ), STEEP_ENOUGH);
     const most = Math.abs(point[1]) < SHEET_NORTH_RE ? STEP.inTheSheet : STEP.most;
-    const length = Math.min(Math.max(reach * STEP.perRadius, STEP.least), most) * sense;
-    const ahead: Vec2 = [point[0] + (length * byZ) / size, point[1] - (length * byX) / size];
+    let length = Math.min(Math.max(reach * STEP.perRadius, STEP.least), most);
+    let ahead = stepped(point, (length * sense) / size, byX, byZ);
     look(ahead[0], ahead[1], derived);
+    while (length > SHARP_TURN.finestRe && alikeHere(byX, byZ) < SHARP_TURN.leastAlike) {
+      length /= 2;
+      ahead = stepped(point, (length * sense) / size, byX, byZ);
+      look(ahead[0], ahead[1], derived);
+    }
     point = backToLevel(ahead, level);
     points.push(point);
     reach = Math.sqrt(point[0] * point[0] + point[1] * point[1]);
     if (reach < SURFACE_RE) return { points, end: 'earth' };
     if (leaves(point)) return { points, end: 'edge' };
     const home = Math.hypot(point[0] - start[0], point[1] - start[1]);
-    if (step > LEAST_LOOP_STEPS && home < LOOP_CLOSES_RE) return { points, end: 'loop' };
+    const alike = alikeHere(firstByX, firstByZ);
+    const isHome = home < Math.max(length, LOOP_CLOSES.withinRe) && alike > LOOP_CLOSES.alike;
+    if (hasTurned && isHome) return { points, end: 'loop' };
+    hasTurned ||= alike < -LOOP_CLOSES.alike;
   }
   return { points, end: 'edge' };
 }
