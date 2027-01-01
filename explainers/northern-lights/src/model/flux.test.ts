@@ -65,11 +65,11 @@ describe('the magnetic field', () => {
     expect(longest(shapeAt(82))).toBeLessThan(longest(shapeAt(22)));
   });
 
-  it('crosses at the snap after it, and nowhere before', () => {
-    const [before, after] = [shapeAt(21.9), shapeAt(30)];
+  it('crosses at the snap from its first second, and nowhere before', () => {
+    const [before, after] = [shapeAt(20), shapeAt(30)];
     for (let at = 8; at < 40; at += 1) expect(axisSlope(at, before)).toBeGreaterThan(0);
     expect(axisSlope(17, after)).toBeGreaterThan(0);
-    expect(axisSlope(22, after)).toBeLessThan(0);
+    [shapeAt(22), after].forEach((shape) => expect(axisSlope(22, shape)).toBeLessThan(0));
   });
 
   it('wraps the bubble in closed lines until the cut has reached the last of them', () => {

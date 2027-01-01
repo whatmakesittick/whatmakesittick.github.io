@@ -30,8 +30,8 @@ const PATCHES_FROM = 0.4;
 const PINK_FROM_KEV = 8;
 const RED_TO_KEV = 6;
 const CUT_FROM = 0.01;
-const ISLAND_FROM = 0.005;
-const JET_S = 300;
+const ISLAND_FROM = 0.01;
+const JET_S = { from: 12, to: 300 } as const;
 const HORIZON_RADII = 1.02;
 
 function when(shown: boolean, ...parts: Parts): Parts {
@@ -86,7 +86,7 @@ function tailLabels({ tail, seconds }: AssemblyState, small: boolean): Parts {
   if (small) return [...knot, 'p1', 'p2'];
   return [
     ...knot,
-    ...when(cut && seconds <= JET_S, 'jet'),
+    ...when(cut && seconds >= JET_S.from && seconds <= JET_S.to, 'jet'),
     ...when(tail.island > ISLAND_FROM, 'plasmoid'),
     'p1',
     'p2',

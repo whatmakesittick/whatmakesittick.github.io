@@ -19,15 +19,15 @@ describe('the drawn field lines', () => {
     [0, 22, 30, 60].forEach((unit) => expect(traceField(shapeAt(unit))).toHaveLength(FIELD_ROWS));
   });
 
-  it('are cut in two only after the snap and only when the field points south', () => {
-    expect(twinsAt(21.9)).toHaveLength(0);
+  it('are cut in two only from the snap on and only when the field points south', () => {
+    expect(twinsAt(20)).toHaveLength(0);
     expect(twinsAt(40, false)).toHaveLength(0);
-    expect(twinsAt(24).length).toBeGreaterThan(0);
-    expect(twinsAt(40).length).toBeGreaterThan(twinsAt(24).length);
+    expect(twinsAt(22).length).toBeGreaterThan(0);
+    expect(twinsAt(40).length).toBeGreaterThan(twinsAt(22).length);
   });
 
   it('leave both halves of a fresh cut close to the place of the snap', () => {
-    const units = Array.from({ length: 40 }, (_, step) => 22 + step * 0.1);
+    const units = Array.from({ length: 40 }, (_, step) => 21 + step * 0.05);
     const lines = traceField(shapeAt(units.find((unit) => twinsAt(unit).length > 0) ?? 0));
     const row = lines.findIndex((line, at) => line !== null && at % ROWS_A_FOOT === 2);
     const [home, away] = [lines[row - 2], lines[row]];

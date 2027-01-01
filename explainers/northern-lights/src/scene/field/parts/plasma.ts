@@ -1,7 +1,7 @@
 import { Vector4 } from 'three';
 import { smoothstep } from '@core/math';
 import type { AssemblyState } from '../../../ids';
-import { NOSE_RE } from '../../../model';
+import { MOMENT_UNITS, NOSE_RE, tailAt } from '../../../model';
 import { level } from '../context';
 import { onTheStage } from '../tracing';
 import { flareOf, glowSpots } from './ringRows';
@@ -9,19 +9,18 @@ import { flareOf, glowSpots } from './ringRows';
 const BUBBLE = { full: 0.02, high: 1.7, long: 4.2, least: 0.4 } as const;
 const CUT_FULL = 0.03;
 const JET_FADES_S = { from: 330, to: 480 } as const;
+const CUT_AT_SNAP = tailAt(MOMENT_UNITS.snap, 0, true).cut;
 const FLASH = {
-  rises: 2.5,
-  first: { power: 1.7, seconds: 20 },
+  first: { power: 1.3, seconds: 20 },
   rest: { power: 0.42, seconds: 200 },
 } as const;
 
-export function flashAt(seconds: number, cut: number): number {
-  if (seconds <= 0 || cut <= 0) return 0;
-  const { rises, first, rest } = FLASH;
+function flashAt(seconds: number, cut: number): number {
+  const { first, rest } = FLASH;
+  const age = Math.max(seconds, 0);
   return (
-    (1 - Math.exp(-seconds / rises)) *
-    (first.power * Math.exp(-seconds / first.seconds) +
-      rest.power * Math.exp(-seconds / rest.seconds))
+    Math.min(cut / CUT_AT_SNAP, 1) *
+    (first.power * Math.exp(-age / first.seconds) + rest.power * Math.exp(-age / rest.seconds))
   );
 }
 

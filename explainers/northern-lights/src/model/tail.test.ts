@@ -14,9 +14,15 @@ describe('the magnetotail', () => {
     expect(at(82).stretch).toBeLessThan(0.3);
   });
 
-  it('is whole until the snap', () => {
-    expect(at(22)).toMatchObject({ cut: 0, island: 0, jet: 0, pulse: 0, jetRe: SNAP_RE });
-    expect(at(24).cut).toBeGreaterThan(0.01);
+  it('is whole until just before the snap', () => {
+    [0, 20, 21].forEach((unit) => expect(at(unit)).toMatchObject({ cut: 0, island: 0, jet: 0 }));
+    expect(at(24).cut).toBeGreaterThan(at(22).cut);
+  });
+
+  it('is torn when the clock of the snap starts, before anything flies away', () => {
+    expect(at(22).cut).toBeGreaterThan(0.01);
+    expect(at(22).island).toBeGreaterThan(0.004);
+    expect(at(22)).toMatchObject({ jet: 0, pulse: 0, jetRe: SNAP_RE, xLineRe: SNAP_RE });
   });
 
   it('sends the flow past the third spacecraft when it was measured there', () => {

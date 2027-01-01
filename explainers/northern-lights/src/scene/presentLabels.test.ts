@@ -96,10 +96,11 @@ describe('the names in a picture', () => {
   });
 
   it('name the reconnection and what it throws out only while the tail breaks', () => {
-    expect(names(TAIL, 10)).toEqual(['p1', 'p2', 'p3', 'p4', 'p5']);
+    expect(names(TAIL, 20)).toEqual(['p1', 'p2', 'p3', 'p4', 'p5']);
+    expect(names(TAIL, 22)).toEqual(['reconnection', 'p1', 'p2', 'p3', 'p4', 'p5']);
     expect(names(TAIL, 26)).toEqual(expect.arrayContaining(['reconnection', 'jet', 'plasmoid']));
     expect(names({ ...TAIL, imf: 'north' }, 26)).toEqual(['p1', 'p2', 'p3', 'p4', 'p5']);
-    expect(onPhone(TAIL, 26)).toEqual(['reconnection', 'p1', 'p2']);
+    [22, 26].forEach((unit) => expect(onPhone(TAIL, unit)).toEqual(['reconnection', 'p1', 'p2']));
   });
 });
 
