@@ -43,6 +43,7 @@ const HINGE_M = 2.3;
 const SIDES = 6;
 const FALL_S = 1.1;
 const DEPTH = 5;
+const ALWAYS = 2;
 
 interface Wood {
   readonly places: number[];
@@ -58,6 +59,7 @@ interface Limb {
   readonly long: number;
   readonly thick: number;
   readonly level: number;
+  readonly holds: number;
 }
 
 function grow(wood: Wood, tree: number, limb: Limb, random: Random): void {
@@ -68,7 +70,7 @@ function grow(wood: Wood, tree: number, limb: Limb, random: Random): void {
   const third = aside.clone().cross(way).normalize();
   const spot = from.clone();
   const heading = way.clone();
-  const seed = random();
+  const holds = level > 1 ? Math.min(limb.holds, 0.15 + 0.85 * random()) : limb.holds;
   const spots: Vector3[] = [];
   for (let ring = 0; ring <= rings; ring += 1) {
     const share = ring / rings;
@@ -83,7 +85,7 @@ function grow(wood: Wood, tree: number, limb: Limb, random: Random): void {
       const place = spot.clone().addScaledVector(out, radius);
       wood.places.push(place.x, place.y, place.z);
       wood.normals.push(out.x, out.y, out.z);
-      wood.stems.push(tree, (level + share) / (DEPTH + 1), level > 1 ? 0.15 + 0.85 * seed : 2);
+      wood.stems.push(tree, (level + share) / (DEPTH + 1), holds);
       if (ring < rings) {
         const at = first + ring * SIDES + side;
         const next = first + ring * SIDES + ((side + 1) % SIDES);
@@ -120,6 +122,7 @@ function grow(wood: Wood, tree: number, limb: Limb, random: Random): void {
         long: long * (level ? 0.62 : 0.52) * (0.8 + 0.4 * random()),
         thick: Math.max(thick * (level ? 0.52 : 0.42) * (1 - 0.3 * share), 0.012),
         level: level + 1,
+        holds,
       },
       random,
     );
@@ -144,7 +147,7 @@ export class Trees {
       const foot = new Vector3(x, landAt(x, z) - 0.1, z);
       wood.twigs.length = 0;
       const trunk = { from: foot, way: new Vector3(0.03, 1, 0.02).normalize(), long: highM * 0.74 };
-      grow(wood, tree, { ...trunk, thick: highM * 0.021, level: 0 }, random);
+      grow(wood, tree, { ...trunk, thick: highM * 0.021, level: 0, holds: ALWAYS }, random);
       this.values.set([foot.x, foot.y, foot.z, highM], tree * 4);
       for (let leaf = 0; leaf < LEAVES[quality]; leaf += 1) {
         const twig = wood.twigs[Math.floor(random() * wood.twigs.length)];

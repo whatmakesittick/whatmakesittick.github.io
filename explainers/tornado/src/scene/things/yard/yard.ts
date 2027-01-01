@@ -22,14 +22,15 @@ import { YARD_FRAGMENT, YARD_VERTEX } from './yardShader';
 const PATCH = { sizeM: 120, cells: 60, over: [18, 0] } as const;
 const PICKUP = { at: [-5.7, 9], turnDeg: 12, color: '#3b4a57' } as const;
 const SLIDES = { from: 205, to: 238, farM: 4.5, turnDeg: 62 } as const;
-const ROLLS = { at: 252, farM: 17, turns: 1.5, seconds: 1.3 } as const;
+const ROLLS = { at: 252, farM: 10, turns: 3, seconds: 1.5 } as const;
 const FLIES = { at: 300, farM: 70, seconds: 1.2 } as const;
 const HALF_HIGH_M = 0.95;
 const HALF_WIDE_M = 0.99;
+const CRUSHED = 0.68;
 const STANDS = { from: 200, to: 215 } as const;
 const PORCH = { from: 150, to: 158 } as const;
 const MESS = { from: 120, to: 250 } as const;
-const SCOUR = { from: 285, to: 325 } as const;
+const SCOUR = { from: 232, to: 325 } as const;
 
 export class Yard {
   readonly root = new Group();
@@ -126,5 +127,7 @@ export class Yard {
 }
 
 function restsM(roll: number): number {
-  return HALF_HIGH_M * Math.abs(Math.cos(roll)) + HALF_WIDE_M * Math.abs(Math.sin(roll));
+  const upright = Math.cos(roll);
+  const high = upright < 0 ? HALF_HIGH_M * CRUSHED : HALF_HIGH_M;
+  return high * Math.abs(upright) + HALF_WIDE_M * Math.abs(Math.sin(roll));
 }
