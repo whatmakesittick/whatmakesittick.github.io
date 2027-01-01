@@ -1,3 +1,4 @@
+import type { Random } from '@core/random';
 import type { PieceKind, Point } from '../../../ids';
 import type { Plank, Stuff } from '../planks';
 import { FLOOR_M, HALF_X, HALF_Z, PLATE_M, TONES } from './pieces';
@@ -18,6 +19,12 @@ interface WallLine {
   readonly panels: number;
   readonly kind: PieceKind;
   readonly holes: readonly Hole[];
+  readonly remnant?: Remnant;
+}
+
+interface Remnant {
+  readonly along: Span;
+  readonly highM: number;
 }
 
 interface Sheet {
@@ -30,6 +37,8 @@ interface Sheet {
 }
 
 const ROW_M = 0.152;
+const TORN_M = 0.62;
+const STUB = { share: 0.3, least: 0.25, more: 1.5 } as const;
 const LAP = 0.075;
 const STUD = { gap: 0.406, wide: 0.045, deep: 0.1 } as const;
 const WINDOW = { half: 0.65, low: 1.15, high: 2.35 } as const;
@@ -76,16 +85,18 @@ function panelsOf({ span, panels }: WallLine): readonly Span[] {
 export class WallBuilder {
   private readonly planks: Plank[];
   private readonly pieces: Pieces;
+  private readonly random: Random;
 
-  constructor(planks: Plank[], pieces: Pieces) {
+  constructor(planks: Plank[], pieces: Pieces, random: Random) {
     this.planks = planks;
     this.pieces = pieces;
+    this.random = random;
   }
 
   build(): void {
     const { outer, inner, room } = lines();
     outer.forEach((line) => this.outerWall(line));
-    inner.forEach(({ line, tones }) => this.innerWall(line, tones));
+    inner.forEach(({ line, tones, fronts }) => this.innerWall(line, tones, fronts));
     room.forEach(({ line, tones }) => this.innerWall(line, tones));
     this.corners();
   }
@@ -113,13 +124,13 @@ export class WallBuilder {
     line.holes.forEach((hole) => this.casing(line, hole));
   }
 
-  private innerWall(line: WallLine, tones: readonly [Tone, Tone]): void {
-    panelsOf(line).forEach((panel) => {
+  private innerWall(line: WallLine, tones: readonly [Tone, Tone], fronts?: readonly Tone[]): void {
+    panelsOf(line).forEach((panel, at) => {
       const piece = this.pieceOf(line, (panel[0] + panel[1]) / 2);
       [-1, 1].forEach((side, n) =>
         this.sheet(line, panel, piece, {
           stuff: 'plaster',
-          tone: tones[n],
+          tone: n === 1 ? (fronts?.[at] ?? tones[n]) : tones[n],
           deep: side * 0.058,
           thick: 0.014,
           inside: true,
@@ -137,11 +148,11 @@ export class WallBuilder {
       const open = line.holes
         .filter(({ up }) => middle > up[0] - 0.06 && middle < up[1] + 0.06)
         .map(({ along }) => along);
-      gaps(panel, open).forEach(([from, to]) =>
+      this.torn(line, gaps(panel, open)).forEach(([from, to]) =>
         this.planks.push({
           stuff: 'siding',
           tone: TONES.siding,
-          piece,
+          piece: this.staying(line, (from + to) / 2, middle, piece),
           at: pointOn(line, (from + to) / 2, middle, 0.072),
           size: sizeOn(line, to - from, ROW_M + 0.012, 0.012),
           tilt: line.axis === 'x' ? [-line.out * LAP, 0, 0] : [0, 0, line.out * LAP],
@@ -169,7 +180,7 @@ export class WallBuilder {
           this.planks.push({
             stuff: sheet.stuff,
             tone: TONES[sheet.tone],
-            piece,
+            piece: this.staying(line, gap[0] + (half + 0.5) * wide, high, piece),
             at: pointOn(line, gap[0] + (half + 0.5) * wide, middle, sheet.deep),
             size: sizeOn(line, wide - 0.004, high - low - 0.002, sheet.thick),
             inside: sheet.inside,
@@ -199,6 +210,7 @@ export class WallBuilder {
       );
       if (!hole) put(along, FLOOR_M, PLATE_M, 0, true);
       else if (hole.up[0] > FLOOR_M) put(along, FLOOR_M, hole.up[0], 0, true);
+      if (!hole && line.kind === 'outerWall') this.stub(line, along);
     }
     const middle = (panel[0] + panel[1]) / 2;
     const wide = panel[1] - panel[0];
@@ -209,6 +221,55 @@ export class WallBuilder {
       )
     )
       put(middle, FLOOR_M, FLOOR_M + STUD.wide, wide, false);
+  }
+
+  private stub(line: WallLine, along: number): void {
+    const torn = this.cutAt(line, along) + 0.25;
+    if (torn < 0.3 && this.random() > STUB.share) return;
+    const high = Math.max(torn, STUB.least + STUB.more * this.random() ** 2);
+    this.planks.push({
+      stuff: 'wood',
+      tone: TONES.paleWood,
+      piece: this.remnantPiece(line, along),
+      at: pointOn(line, along, FLOOR_M + high / 2, -0.01),
+      size: sizeOn(line, STUD.wide * 0.9, high, STUD.deep * 0.9),
+      inside: true,
+    });
+  }
+
+  private remnantPiece(line: WallLine, along: number): number {
+    return this.pieces.nearest('innerWall', pointOn(line, along, PLATE_M / 2, 0));
+  }
+
+  private cutAt({ remnant }: WallLine, along: number): number {
+    if (!remnant || along < remnant.along[0] || along > remnant.along[1]) return 0;
+    const wave = Math.sin(along * 5.3) * 0.5 + Math.sin(along * 11.7 + 1) * 0.5;
+    return remnant.highM * (1 + 0.35 * wave);
+  }
+
+  private staying(line: WallLine, along: number, up: number, piece: number): number {
+    return up - FLOOR_M < this.cutAt(line, along) ? this.remnantPiece(line, along) : piece;
+  }
+
+  private torn({ remnant }: WallLine, spans: readonly Span[]): readonly Span[] {
+    if (!remnant) return spans;
+    const [low, high] = remnant.along;
+    return spans.flatMap((span) => {
+      const from = Math.max(span[0], low);
+      const to = Math.min(span[1], high);
+      if (from >= to) return [span];
+      const parts = Math.ceil((to - from) / TORN_M);
+      const wide = (to - from) / parts;
+      const pieces = Array.from({ length: parts }, (_, n): Span => [
+        from + n * wide,
+        from + (n + 1) * wide,
+      ]);
+      const whole: Span[] = [
+        [span[0], from],
+        [to, span[1]],
+      ];
+      return [...pieces, ...whole.filter(([start, end]) => end - start > 0.02)];
+    });
   }
 
   private batts(line: WallLine, panel: Span, piece: number): void {
@@ -315,6 +376,7 @@ export class WallBuilder {
 interface InnerLine {
   readonly line: WallLine;
   readonly tones: readonly [Tone, Tone];
+  readonly fronts?: readonly Tone[];
 }
 
 const ROOM = { x: [0.2, 2.4], z: [-2.3, -0.1] } as const;
@@ -330,7 +392,8 @@ function lines(): {
 } {
   const long: Span = [-HALF_X, HALF_X];
   const deep: Span = [-HALF_Z, HALF_Z];
-  const side = (out: 1 | -1, holes: readonly Hole[]): WallLine => ({
+  const side = (out: 1 | -1, holes: readonly Hole[], remnant?: Remnant): WallLine => ({
+    remnant,
     axis: 'z',
     at: out * HALF_X,
     out,
@@ -339,7 +402,8 @@ function lines(): {
     kind: 'outerWall',
     holes,
   });
-  const front = (out: 1 | -1, holes: readonly Hole[]): WallLine => ({
+  const front = (out: 1 | -1, holes: readonly Hole[], remnant?: Remnant): WallLine => ({
+    remnant,
     axis: 'x',
     at: out * HALF_Z,
     out,
@@ -360,9 +424,9 @@ function lines(): {
   return {
     outer: [
       front(1, [GARAGE, ...WINDOWS, DOOR]),
-      front(-1, [BACK_DOOR, ...WINDOWS]),
-      side(1, [SIDE]),
-      side(-1, []),
+      front(-1, [BACK_DOOR, ...WINDOWS], { along: [4.9, HALF_X], highM: 1.5 }),
+      side(1, [SIDE], { along: [-HALF_Z, -1.3], highM: 1.7 }),
+      side(-1, [], { along: [-HALF_Z, 0.4], highM: 0.9 }),
     ],
     inner: [
       {
@@ -388,6 +452,7 @@ function lines(): {
           holes: [doorOn(-1.4), doorOn(4)],
         },
         tones: ['greenRoom', 'yellowRoom'],
+        fronts: ['plaster', 'yellowRoom', 'blueRoom'],
       },
     ],
     room: [

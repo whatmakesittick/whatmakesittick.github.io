@@ -1,8 +1,10 @@
 import { LAND_GLSL } from '../../geometry/land';
 import { THING_LIGHT_GLSL } from '../lightShader';
+import { MOUND_GLSL } from './rubble';
 
 export const PLANK_VERTEX = /* glsl */ `
 ${LAND_GLSL}
+${MOUND_GLSL}
 attribute vec4 aPlace;
 attribute vec4 aTurn;
 attribute vec4 aSize;
@@ -11,6 +13,7 @@ attribute vec4 aTone;
 uniform highp sampler2D uPlaces;
 uniform float uLevel;
 uniform float uSwept;
+uniform float uHeap;
 uniform float uTime;
 uniform float uStirs;
 varying vec3 vP;
@@ -21,6 +24,7 @@ varying vec3 vTone;
 varying vec3 vSize;
 varying vec4 vKind;
 varying vec3 vRest;
+varying float vDeep;
 vec4 joined(vec4 a, vec4 b) {
   return vec4(a.w * b.xyz + b.w * a.xyz + cross(a.xyz, b.xyz), a.w * b.w - dot(a.xyz, b.xyz));
 }
@@ -41,21 +45,24 @@ void main() {
   bool litter = aSeed.w > 1.5;
   float share = litter ? 0. : place.w;
   vec3 size = aSize.xyz;
-  if (litter) size *= smoothstep(aSeed.x * .7, aSeed.x * .7 + .3, place.w) * (1. - uSwept * smoothstep(16., 9., length(aPlace.xyz)));
+  if (litter) size *= smoothstep(aSeed.x * .7, aSeed.x * .7 + .3, place.w) * (1. - uSwept * smoothstep(26., 14., length(aPlace.xyz)) * step(.14, fract(aSeed.y * 7.)));
   vec4 own = joined(turn, aTurn);
   if (!litter && share > 0. && share < 1.) own = joined(about(normalize(aSeed.zxy - .5 + vec3(.01, .02, .03)), (aSeed.y - .3) * 9. * share * (1. - share) * aSeed.w), own);
   vec3 at = (litter ? vec3(0.) : place.xyz) + spun(turn, aPlace.xyz);
   float thin = min(size.x, min(size.y, size.z));
   float apart = smoothstep(.12, 1., share) * min(aSeed.w, 1.);
   if (apart > 0.) {
-    float heap = .55 * aSeed.y * aSeed.y * smoothstep(3., .5, length(aPlace.xyz)) * (1. - uSwept);
     vec2 thrown = (aSeed.xz - .5) * mix(1.6, 7., aSeed.y * aSeed.y);
-    vec3 rests = vec3(at.x + thrown.x, thin * .5 + .01 + heap, at.z + thrown.y);
+    vec3 rests = vec3(at.x + thrown.x, thin * .5 + .01, at.z + thrown.y);
     vec4 flat_ = lying(size, aSeed);
     if (dot(own, flat_) < 0.) flat_ = -flat_;
     own = normalize(mix(own, flat_, apart));
     at = mix(at, rests, vec3(apart, apart * apart, apart));
   }
+  float mound = moundAt(at.xz) * uHeap * (1. - uSwept);
+  float lifted = fract(aSeed.y * 3.7);
+  at.y += mound * lifted * (litter ? 1. : apart);
+  vDeep = (1. - lifted) * smoothstep(.05, .6, mound) * (litter ? 1. : apart);
   vec3 v = position * size;
   if (strain > 0. && int(aSize.w + .5) == 3) {
     float flap = strain * (.5 + .5 * sin(uTime * (17. + 9. * aSeed.x) + aSeed.y * 40.)) * uStirs;
@@ -81,7 +88,8 @@ void main() {
 export const PLANK_FRAGMENT = /* glsl */ `
 ${THING_LIGHT_GLSL}
 uniform vec4 uOpen;
-uniform float uGust;
+uniform float uTorn;
+uniform float uSwept;
 varying vec3 vP;
 varying vec3 vN;
 varying vec3 vAt;
@@ -90,6 +98,7 @@ varying vec3 vTone;
 varying vec3 vSize;
 varying vec4 vKind;
 varying vec3 vRest;
+varying float vDeep;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 vec3 alongGrain() {
   vec3 at = vAt;
@@ -103,6 +112,20 @@ void main() {
   if (vKind.y > 1.5 && 5.3 - vRest.y < abs(vRest.z) * .5833 + .02) discard;
   float apart = vKind.z;
   float seed = vKind.w;
+  float bare = 1. - uOpen.y;
+  if (stuff == 11 && apart < .05) {
+    float rag = texture(uNoise, vRest * vec3(.34, .5, .34)).g + .3 * (texture(uNoise, vRest * 1.7).b - .5);
+    if (rag < uTorn * .62) discard;
+  }
+  if (stuff == 5 && inside && bare > .1 && apart < .5) {
+    float hole = texture(uNoise, vRest * .075 + .2).g + .12 * (texture(uNoise, vRest * .6).g - .5) - .3 * smoothstep(1.4, 2.9, vRest.y);
+    if (hole < .3 * bare) discard;
+  }
+  if (stuff == 6) {
+    vec3 side = abs(vAt) / vSize;
+    float rim = max(min(side.x, side.y), min(max(side.x, side.y), side.z));
+    if (rim + (texture(uNoise, vAt * 2.3 + seed).b - .5) * .5 > .47) discard;
+  }
   vec3 n = normalize(vN);
   vec3 to = vP - cameraPosition;
   float far = length(to);
@@ -148,8 +171,9 @@ void main() {
     return;
   } else if (stuff == 5) {
     tone *= .9 + .16 * cloudy.g;
-    bool edge = abs(vAt.x) < vSize.x * .499 && abs(vAt.y) < vSize.y * .499 && abs(vAt.z) < vSize.z * .499;
     tone = mix(tone, tone * vec3(.74, .69, .6), smoothstep(.45, .7, fine.g) * (.25 + .6 * apart));
+    float splash = texture(uNoise, vHouse * .21).g + .3 * (texture(uNoise, vHouse * 1.3).g - .5) + .14 * smoothstep(1.4, 0., vHouse.y);
+    tone = mix(tone, vec3(.16, .125, .085), smoothstep(.46, .74, splash) * .62 * bare * (1. - apart * .5));
   } else if (stuff == 6) {
     tone *= .55 + .85 * texture(uNoise, vAt * 2.1 + seed).r;
     n = normalize(n + (texture(uNoise, vAt * 1.7 + seed).gbr - .5) * 1.6);
@@ -179,6 +203,10 @@ void main() {
   } else {
     tone *= .75 + .5 * fine.g;
   }
+  if (stuff > 11 && vHouse.y < .32 && apart < .05) {
+    float mud = texture(uNoise, vHouse * .19).g + .3 * (fine.g - .5);
+    tone = mix(tone * mix(1., .62, bare), vec3(.15, .115, .08), smoothstep(.36, .62, mud) * .85 * bare);
+  }
   float covered = uOpen.x * (1. - apart);
   if (inside) {
     open_ *= mix(1., .05, covered);
@@ -189,6 +217,7 @@ void main() {
     open_ *= mix(1., .6 + .4 * smoothstep(0., .7, vHouse.y), 1. - apart);
   }
   open_ *= mix(1., .5 + .5 * smoothstep(0., .35, vHouse.y), apart);
+  open_ *= 1. - .78 * vDeep;
   vec3 light = thingLight(vP, n, open_);
   vec3 shown = tone * light;
   if (gloss > 0.) {

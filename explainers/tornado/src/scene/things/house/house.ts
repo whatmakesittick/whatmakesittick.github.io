@@ -22,15 +22,19 @@ import { PLANK_FRAGMENT, PLANK_VERTEX } from './houseShader';
 import { buildLitter } from './litter';
 import { Pieces, STILL } from './pieces';
 import { buildRoof } from './roof';
+import { buildRubble } from './rubble';
 import { WallBuilder } from './walls';
 
 const SEED = 83;
 const LITTER = { software: 300, small: 700, full: 1400 } as const;
+const RUBBLE = { software: 260, small: 620, full: 1100 } as const;
+const HEAPS = { from: 196, to: 226 } as const;
 const ROWS = 3;
 const FLIGHT_KMH = 14;
 const FLIGHT_S = { least: 0.45, perMetre: 0.012, more: 0.35 } as const;
 const STRAINS_KMH = 26;
 const SWEEPS = { from: 300, to: 322 } as const;
+const TEARS = { from: 140, to: 215 } as const;
 const STIRS = { from: 90, to: 150 } as const;
 
 function restsOf(pieces: readonly HousePiece[]): readonly Quaternion[] {
@@ -55,10 +59,11 @@ export class House {
   constructor({ shared, landAt, quality }: ThingContext) {
     const random = seededRandom(SEED);
     const planks: Plank[] = [];
-    new WallBuilder(planks, this.pieces).build();
+    new WallBuilder(planks, this.pieces, random).build();
     buildRoof(planks, this.pieces, random);
     buildFittings(planks, this.pieces, random);
     buildLitter(planks, this.pieces, LITTER[quality], random);
+    buildRubble(planks, this.pieces, RUBBLE[quality], random);
     this.planks = planks.length;
     const { list, restOf } = this.pieces;
     this.rests = restsOf(list);
@@ -78,6 +83,8 @@ export class House {
         uLevel: { value: landAt(...HOUSE_AT) },
         uOpen: { value: new Vector4(1, 0, 0, 0) },
         uSwept: { value: 0 },
+        uHeap: { value: 0 },
+        uTorn: { value: 0 },
         uStirs: { value: 0 },
       },
     });
@@ -128,7 +135,9 @@ export class House {
       if (piece.kind === 'deck' || piece.kind === 'outerWall') standing[piece.kind] += 1 - share;
     });
     this.places.needsUpdate = true;
-    const { uOpen, uSwept, uStirs } = this.material.uniforms;
+    const { uOpen, uSwept, uStirs, uHeap, uTorn } = this.material.uniforms;
+    uHeap.value = smoothstep(gustKmh, HEAPS.from, HEAPS.to);
+    uTorn.value = smoothstep(gustKmh, TEARS.from, TEARS.to);
     uOpen.value.x = smoothstep(standing.deck / this.count('deck'), 0.2, 1);
     uOpen.value.y = standing.outerWall / this.count('outerWall');
     uSwept.value = smoothstep(gustKmh, SWEEPS.from, SWEEPS.to);

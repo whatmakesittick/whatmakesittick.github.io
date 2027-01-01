@@ -34,6 +34,12 @@ export class Pieces {
     return found;
   }
 
+  soonest(...pieces: readonly number[]): number {
+    return pieces.reduce((first, piece) =>
+      this.list[piece].failsKmh < this.list[first].failsKmh ? piece : first,
+    );
+  }
+
   add(loose: Loose): number {
     return this.list.push({ ...STANDS, landsM: 12, hopM: 1, turns: 1, ...loose }) - 1;
   }
@@ -51,16 +57,16 @@ export const SLOPE_M = (HALF_Z + HOUSE.eavesM) / Math.cos(PITCH);
 export const TONES = {
   siding: '#c9c4b6',
   trim: '#d9d7cf',
-  pine: '#a88a62',
-  paleWood: '#b59c78',
-  board: '#927653',
+  pine: '#a08561',
+  paleWood: '#ad9a7c',
+  board: '#8a765b',
   shingle: '#625a52',
   felt: '#2f2e2f',
   plaster: '#cfc8ba',
   blueRoom: '#b9c8cd',
-  yellowRoom: '#c8bd95',
+  yellowRoom: '#c9c0a6',
   greenRoom: '#b7c0a4',
-  wool: '#bd8d8c',
+  wool: '#b39190',
   yellowWool: '#b9a061',
   concrete: '#a19c93',
   brick: '#70473b',

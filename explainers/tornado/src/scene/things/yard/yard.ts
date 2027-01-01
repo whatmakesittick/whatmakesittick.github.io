@@ -20,7 +20,7 @@ import { placeInYard } from './places';
 import { YARD_FRAGMENT, YARD_VERTEX } from './yardShader';
 
 const PATCH = { sizeM: 120, cells: 60, over: [18, 0] } as const;
-const PICKUP = { at: [-5.7, 9], turnDeg: 12, color: '#33506a' } as const;
+const PICKUP = { at: [-5.7, 9], turnDeg: 12, color: '#3b4a57' } as const;
 const SLIDES = { from: 205, to: 238, farM: 4.5, turnDeg: 62 } as const;
 const ROLLS = { at: 252, farM: 17, turns: 1.5, seconds: 1.3 } as const;
 const FLIES = { at: 300, farM: 70, seconds: 1.2 } as const;
@@ -29,6 +29,7 @@ const HALF_WIDE_M = 0.99;
 const STANDS = { from: 200, to: 215 } as const;
 const PORCH = { from: 150, to: 158 } as const;
 const MESS = { from: 120, to: 250 } as const;
+const SCOUR = { from: 285, to: 325 } as const;
 
 export class Yard {
   readonly root = new Group();
@@ -39,6 +40,7 @@ export class Yard {
     uTruckAt: { value: new Vector4(0, 0, 0, 1) },
     uStands: { value: new Vector2(1, 1) },
     uMess: { value: 0 },
+    uScour: { value: 0 },
     uBlows: { value: new Vector2(...WIND_IN_HOUSE) },
   };
   private readonly rolls = new Passage(ROLLS.seconds);
@@ -88,12 +90,13 @@ export class Yard {
     this.gustKmh = gustKmh;
     this.rolls.go(gustKmh >= ROLLS.at, jumps);
     this.flies.go(gustKmh >= FLIES.at, jumps);
-    const { uStands, uMess } = this.uniforms;
+    const { uStands, uMess, uScour } = this.uniforms;
     uStands.value.set(
       1 - 0.75 * smoothstep(gustKmh, STANDS.from, STANDS.to),
       1 - smoothstep(gustKmh, PORCH.from, PORCH.to),
     );
     uMess.value = smoothstep(gustKmh, MESS.from, MESS.to);
+    uScour.value = smoothstep(gustKmh, SCOUR.from, SCOUR.to);
     this.park();
   }
 

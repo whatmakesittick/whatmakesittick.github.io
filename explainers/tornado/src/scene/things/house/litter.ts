@@ -73,7 +73,7 @@ export function buildLitter(planks: Plank[], pieces: Pieces, count: number, rand
   const [windX, windZ] = WIND_IN_HOUSE;
   KINDS.forEach(({ share, from, to, stuff, tones, size }) => {
     const waves = Array.from({ length: STEPS }, (_, step) =>
-      pieces.add({ at: [0, 0, 0], failsKmh: from + ((to - from) * step) / (STEPS - 1) }),
+      pieces.add({ at: [0, 0, 0], failsKmh: from + ((to - from) * step) / (STEPS - 1), turns: 0 }),
     );
     for (let n = 0; n < count * share; n += 1) {
       const wave = Math.floor(random() * STEPS);
