@@ -7,7 +7,7 @@ import type { Quality } from '../parts/clouds';
 export interface Thing {
   readonly root: Object3D;
   take(state: AssemblyState): void;
-  update(stormSeconds: number, tornadoSeconds: number): boolean;
+  update(stormSeconds: number, tornadoSeconds: number, seconds: number): boolean;
   dispose(): void;
 }
 
@@ -16,6 +16,7 @@ export interface ThingContext {
   readonly stillness: boolean;
   readonly landAt: LandAt;
   readonly shared: Readonly<Record<string, IUniform>>;
+  readonly land: BufferGeometry;
 }
 
 export interface Shading {

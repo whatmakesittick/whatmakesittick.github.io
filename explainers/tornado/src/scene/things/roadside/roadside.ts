@@ -7,7 +7,7 @@ import {
   Vector2,
 } from 'three';
 import { ResourceTracker } from '@core/scene/resources';
-import { LAYERS } from '../constants';
+import { LAYERS } from '../../constants';
 import {
   THING_FRAGMENT,
   THING_VERTEX,
@@ -15,10 +15,10 @@ import {
   TREE_VERTEX,
   WIRE_FRAGMENT,
   WIRE_VERTEX,
-} from '../shaders/groundShader';
+} from '../../shaders/groundShader';
 import { buildFarm, buildTrees } from './farm';
-import { shaded } from './thing';
-import type { Thing, ThingContext } from './thing';
+import { shaded } from '../thing';
+import type { Thing, ThingContext } from '../thing';
 
 export function buildRoadside({ landAt, shared }: ThingContext): Thing {
   const tracker = new ResourceTracker();
