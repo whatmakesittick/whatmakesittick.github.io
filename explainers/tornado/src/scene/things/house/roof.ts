@@ -10,6 +10,7 @@ const STRIP_M = 0.99;
 const LIFT = { deck: 0.0, felt: 0.014, strip: 0.032 } as const;
 const OVER_M = HOUSE.eavesM;
 const TRUSSES = 17;
+const RAFTER_DROP_M = 0.37;
 const WOOL_M = [2.7, 2.2] as const;
 const SIDES = [-1, 1] as const;
 
@@ -171,11 +172,15 @@ function trusses(planks: Plank[], pieces: Pieces, random: Random): void {
         inside: true,
         loose: 0.35,
       });
-    wood([x, eaves, -HALF_Z], [x, eaves, HALF_Z]);
+    wood([x, eaves, -HALF_Z + 0.25], [x, eaves, HALF_Z - 0.25]);
     SIDES.forEach((side) => {
-      const half: Point = [x, (ridge + PLATE_M - 0.27) / 2, (side * (HALF_Z + OVER_M - 0.04)) / 2];
+      const half: Point = [
+        x,
+        (ridge + PLATE_M - RAFTER_DROP_M) / 2,
+        (side * (HALF_Z + OVER_M - 0.04)) / 2,
+      ];
       wood([x, ridge, 0], half, chord, 0.28);
-      wood(half, [x, PLATE_M - 0.27, side * (HALF_Z + OVER_M - 0.04)], chord, 0.12);
+      wood(half, [x, PLATE_M - RAFTER_DROP_M, side * (HALF_Z + OVER_M - 0.04)], chord, 0.12);
       wood([x, eaves, side * 1.35], [x, ridge, 0], 0.07, 0.35);
       wood([x, eaves, side * 1.35], [x, ridge - 1.2, side * 2.05], 0.07, 0.3);
     });
