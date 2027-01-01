@@ -1,7 +1,7 @@
 import { deflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { VENTS } from '../../model/layout';
-import { coarseGround, fineGround, loadSummit, stepsOf } from './summitGround';
+import { coarseGround, fineGround, loadSummit } from './summitGround';
 import type { SummitBox, SummitData } from './summitGround';
 import { SUMMIT_SMALL } from './summitSmall';
 
@@ -19,18 +19,6 @@ function halvesOf(surprises: readonly number[]): number[] {
   const folded = surprises.map((step) => (step < 0 ? -2 * step - 1 : 2 * step));
   return [...folded.map((step) => step & 255), ...folded.map((step) => step >> 8)];
 }
-
-describe('stepsOf', () => {
-  it('adds up what each place differs from its neighbours to the north and west', () => {
-    expect([...stepsOf(Uint8Array.from(halvesOf(SURPRISES)))]).toEqual(STEPS);
-  });
-
-  it('reads falls and steps of more than a byte', () => {
-    expect([...stepsOf(Uint8Array.from(halvesOf([1900, -1200, -700, 3])))]).toEqual([
-      1900, 700, 1200, 3,
-    ]);
-  });
-});
 
 describe('fineGround', () => {
   const ground = fineGround(SCALE, Int32Array.from(STEPS), null);
