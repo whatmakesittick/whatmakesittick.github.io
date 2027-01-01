@@ -9,7 +9,6 @@ import { runPaced } from '@core/scene/pacing';
 import type { SceneShell } from '@core/scene/shell';
 import { whenIdle } from '@core/scene/warmUp';
 import type { AssemblyState, CameraView, Pose, TornadoInputs } from '../ids';
-import { assemblyStateOf } from '../model/assemblyState';
 import { glideAt, planGlide } from '../model/glide';
 import type { GlidePlan } from '../model/glide';
 import { minus } from '../model/pose';
@@ -26,6 +25,7 @@ import { LookAround, turnedOnTheSpot } from './lookAround';
 import type { Turn } from './lookAround';
 import { OpeningTrial } from './opening';
 import { outlineOf } from './outline';
+import { pictureOf } from './picture';
 import type { ShownPicture } from './presentLabels';
 
 export type TornadoControllerDependencies = Pick<
@@ -151,7 +151,7 @@ export class TornadoController {
       stillness: this.still,
       film: this.film,
     };
-    const state = assemblyStateOf(source, source.phase);
+    const state = pictureOf(source);
     const assembly = await runPaced(createAssembly(resources, surroundings, state));
     if (this.disposed) {
       assembly.dispose();
@@ -226,7 +226,7 @@ export class TornadoController {
   private show(): AssemblyState | null {
     const { assembly, source } = this;
     if (!assembly || !source) return null;
-    this.state = assemblyStateOf(source, source.phase, this.ride);
+    this.state = pictureOf(source, this.ride);
     assembly.setState(this.state);
     return this.state;
   }
