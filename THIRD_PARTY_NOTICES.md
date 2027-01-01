@@ -137,3 +137,15 @@ the U.S. Geological Survey. Both are in the public domain. The colours contain m
 `summit.data.ts`, `summitSmall.ts` and `pitProfile.ts` in `explainers/volcano/src/scene/geometry/` are generated from them by
 `scripts/volcano-data/build.py`. The heights were reduced and changed to the state of February 2026 and the pictures were
 cleaned of clouds, see `scripts/volcano-data/README.md`.
+
+## Skies, rock and lava of the volcano
+
+All released under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+
+- From Poly Haven (https://polyhaven.com): "Table Mountain 2 (Pure Sky)" by Greg Zaal and Jarod Guest, "Belfast Sunset
+  (Pure Sky)" by Dimitrios Savva, Greg Zaal and Jarod Guest, "Cliff Side" by James Ray Cock, Dario Barresi and Jenelle van
+  Heerden, and "Marble Cliff 06" by Amal Kumar.
+- From ambientCG (https://ambientcg.com): "Lava 001" and "Lava 004".
+
+`pictures.data.ts` in `explainers/volcano/src/scene/geometry/` is generated from them by
+`scripts/volcano-data/pictures.py`, which scales them down and turns rock and lava into shades of grey.
