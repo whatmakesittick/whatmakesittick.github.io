@@ -40,7 +40,7 @@ const SEED = 71;
 const LEAVES = { software: 300, small: 620, full: 1150 } as const;
 const LAID_RAD = 1.47;
 const HINGE_M = 2.3;
-const SIDES = 6;
+const SIDES = [7, 5, 4, 3] as const;
 const FALL_S = 1.1;
 const DEPTH = 5;
 const ALWAYS = 2;
@@ -65,6 +65,7 @@ interface Limb {
 function grow(wood: Wood, tree: number, limb: Limb, random: Random): void {
   const { from, way, long, thick, level } = limb;
   const rings = level ? 3 : 6;
+  const sides = SIDES[Math.min(level, SIDES.length - 1)];
   const first = wood.places.length / 3;
   const aside = new Vector3(way.y, -way.x, way.z * 0.3 + 0.1).cross(way).normalize();
   const third = aside.clone().cross(way).normalize();
@@ -76,8 +77,8 @@ function grow(wood: Wood, tree: number, limb: Limb, random: Random): void {
     const share = ring / rings;
     const flare = level ? 1 : 1 + 0.9 * Math.exp(-share * 14);
     const radius = thick * (1 - 0.42 * share) * flare;
-    for (let side = 0; side < SIDES; side += 1) {
-      const turn = (side / SIDES) * Math.PI * 2;
+    for (let side = 0; side < sides; side += 1) {
+      const turn = (side / sides) * Math.PI * 2;
       const out = aside
         .clone()
         .multiplyScalar(Math.cos(turn))
@@ -87,9 +88,9 @@ function grow(wood: Wood, tree: number, limb: Limb, random: Random): void {
       wood.normals.push(out.x, out.y, out.z);
       wood.stems.push(tree, (level + share) / (DEPTH + 1), holds);
       if (ring < rings) {
-        const at = first + ring * SIDES + side;
-        const next = first + ring * SIDES + ((side + 1) % SIDES);
-        wood.faces.push(at, at + SIDES, next, next, at + SIDES, next + SIDES);
+        const at = first + ring * sides + side;
+        const next = first + ring * sides + ((side + 1) % sides);
+        wood.faces.push(at, at + sides, next, next, at + sides, next + sides);
       }
     }
     spots.push(spot.clone());
