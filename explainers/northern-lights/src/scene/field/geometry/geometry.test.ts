@@ -8,6 +8,7 @@ describe('the bright stars', () => {
     const stars = readBrightStars();
     const greenwich = SIDEREAL_DEG - CHURCHILL.longitude;
     expect(stars.length).toBeGreaterThan(400);
+    stars.forEach(({ magnitude }) => expect(magnitude).toBeLessThan(4.1));
     expect(stars[0].over.latitude).toBeCloseTo(-16.7, 0);
     expect(stars[0].over.longitude + greenwich).toBeCloseTo(101.3, 0);
     const dubhe = stars.find(
