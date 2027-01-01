@@ -9,8 +9,8 @@ import {
   eventAt,
   phaseAt,
   secondsAt,
-  unitAt,
 } from './clock';
+import { unitAt } from './clock.testkit';
 
 function clockAt(unit: number): string {
   return new Date((SNAP_CLOCK_S + secondsAt(unit)) * 1000).toISOString().slice(11, 19);

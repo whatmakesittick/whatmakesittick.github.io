@@ -3,6 +3,7 @@ import type { TailReading } from '../ids';
 import { FIRST_LIGHT_S, FELT_S } from './clock';
 import { linearCurve } from './curve';
 import type { Curve, Key } from './curve';
+import { PROBES } from './scale';
 
 export const SNAP_RE = 20;
 
@@ -23,7 +24,7 @@ const PLASMOID_FADES = { start: 55, end: 75 } as const;
 
 const jetFront = linearCurve([
   [0, SNAP_RE],
-  [FELT_S.p3, 10.92],
+  [FELT_S.p3, -PROBES.p3[0]],
   [300, 7.5],
 ]);
 const jetStrength = linearCurve([

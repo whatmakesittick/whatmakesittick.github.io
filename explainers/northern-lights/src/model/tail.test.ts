@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { CYCLE, secondsAt, unitAt } from './clock';
+import { CYCLE, secondsAt } from './clock';
+import { unitAt } from './clock.testkit';
 import { EARTH_KM, PROBES } from './scale';
 import { SNAP_RE, tailAt } from './tail';
 
