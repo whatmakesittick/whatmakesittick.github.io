@@ -7,9 +7,9 @@ import { whenIdle } from '@core/scene/warmUp';
 import { SIGHT_IDS } from '../ids';
 import type { AssemblyState, CameraView, SightId } from '../ids';
 import { SHRINK_S, beadsAt, diamondOf } from '../model';
-import { prefersReducedMotion } from '../reducedMotion';
-import { CameraGlide } from './cameraGlide';
-import type { GlidePose } from './cameraGlide';
+import { prefersReducedMotion } from '@core/reducedMotion';
+import { CameraGlide } from '@core/scene/cameraGlide';
+import type { GlidePose } from '@core/scene/cameraGlide';
 import { REACH, areaOf, isSmall, poseOf } from './framing';
 import type { ViewPose } from './framing';
 import { openTheMarks } from './openMarks';
@@ -17,7 +17,7 @@ import type { LightAtTheRim, ShownPicture } from './presentLabels';
 import { ReaderHand } from './readerHand';
 import { RETRY_MS, WorldShelf, pause } from './worldShelf';
 import type { OpenWorld } from './worldShelf';
-import { WorldSwitch } from './worldSwitch';
+import { WorldSwitch } from '@core/scene/worldSwitch';
 
 export type EclipseControllerDependencies = Pick<
   SceneShell,
@@ -50,7 +50,7 @@ export class EclipseController {
   private readonly anchor = new Object3D();
   private readonly stopSizing: () => void;
   private readonly shelf: WorldShelf;
-  private switcher: WorldSwitch | null = null;
+  private switcher: WorldSwitch<SightId> | null = null;
   private world: OpenWorld | null = null;
   private latest: AssemblyState | null = null;
   private drawnState: AssemblyState | null = null;

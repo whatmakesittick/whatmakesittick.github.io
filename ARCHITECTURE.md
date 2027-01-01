@@ -397,6 +397,11 @@ swaps between materials, and a glow the material starts without, such as a
 spark, stays the part's to drive. `groupOf(material)` returns the group a material
 was made or registered for.
 
+- A stage with several worlds (`solar-eclipse`): `WorldSwitch` in `worldSwitch.ts` times the `Curtain`, `CameraGlide` in
+  `cameraGlide.ts` swings the camera round its target or turns it on the spot, and `leaveLightToTheWorlds` in `coreLook.ts`
+  turns off core's lights and tone mapping.
+- `prefersReducedMotion` lives in `src/core/reducedMotion.ts`; do not copy it into a package.
+
 Every explainer gets label occlusion: the shell hides a label whose anchor sits
 behind solid geometry, so a label never floats over the casing that covers its
 part. `LabelOcclusion` in `labelOcclusion.ts` casts a ray from the camera to the
@@ -978,7 +983,7 @@ Kept from the engine: TypeScript strict, ESLint and Prettier over the repository
 Vitest for pure modules, happy-dom for `*.dom.test.ts` files, no comments by
 default, no all-caps text, `data-i18n`, `data-i18n-html`, `data-i18n-attr` and
 `data-i18n-values` for copy, test helpers that several explainers use in `page.testkit.ts` (`src/core/ui`: `click`,
-`readout`, `slide`, `chips`) and `lighting.testkit.ts` (`src/core/scene`), tokens in `src/core/styles/tokens.css` mirrored by `src/core/theme.ts`. Modules shared with the Vite config
+`readout`, `slide`, `chips`) and `lighting.testkit.ts`, `stages.testkit.ts` (`src/core/scene`), tokens in `src/core/styles/tokens.css` mirrored by `src/core/theme.ts`. Modules shared with the Vite config
 (`vite/`, `src/core/manifest.ts`) import with explicit `.ts` extensions.
 
 Two TypeScript versions are installed. `tsc` is TypeScript 7 (`@typescript/native`). The name `typescript` points to

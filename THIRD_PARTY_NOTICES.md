@@ -126,3 +126,35 @@ European Union, EU-DEM layers. Global ETOPO1 terrain data by the U.S. National O
 
 `explainers/solar-eclipse/src/scene/geometry/strait.data.ts` is generated from them by
 `scripts/solar-eclipse-data/build.py`. The heights were gathered on rings round one point and reduced to 256 steps.
+
+## Night pictures of the Earth, stars and measurements for the northern lights
+
+Black Marble 2016 and Blue Marble Next Generation by NASA's Earth Observatory,
+https://science.nasa.gov/earth/earth-observatory/. NASA content is generally not subject to copyright in the United
+States (https://www.nasa.gov/nasa-brand-center/images-and-media/).
+
+Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. and Stafford, T. Sea Ice Index, Version 4. National
+Snow and Ice Data Center, https://nsidc.org/data/g02135. Day used: 25 February 2008.
+
+Hoffleit, D. and Warren, W. H. Jr. The Bright Star Catalogue, 5th revised edition, 1991, Yale University Observatory,
+http://tdc-www.harvard.edu/catalogs/bsc5.html.
+
+The files in `explainers/northern-lights/src/scene/geometry/` are generated from them by
+`scripts/northern-lights-data/build.py`. The pictures were reduced, the ice was laid over the sea, only the lights were
+kept of the night picture, and faint stars were left out.
+
+The same script makes the small globe in `explainers/northern-lights/src/scene/field/geometry/globe.data.ts` from
+`src/core/earth/earth.data.ts` (coastlines and cities of Natural Earth, public domain).
+
+We acknowledge NASA contract NAS5-02099 and V. Angelopoulos for use of data from the THEMIS Mission. Specifically: S.
+Mende and E. Donovan for use of the ASI data, the CSA for logistical support in fielding and data retrieval from the GBO
+stations, and NSF for support of GIMNAST through grant AGS-1004736. https://themis.ssl.berkeley.edu/roadrules.shtml
+
+The authors thank I.R. Mann, D.K. Milling and the rest of the CARISMA team for data. CARISMA is operated by the University
+of Alberta, funded by the Canadian Space Agency. https://www.carisma.ca/carisma-data/data-use-requirements. Mann, I. R., et
+al. (2008), The upgraded CARISMA magnetometer array in the THEMIS era, Space Sci. Rev., 141, 413-451,
+doi:10.1007/s11214-008-9457-6.
+
+No picture or data file of THEMIS or CARISMA is part of the site. The curve of the magnetic field at Rankin Inlet in
+`explainers/northern-lights/src/model/magnetometer.ts` is not the recorded curve: it is a smooth line through a few
+published and measured values, and its end, from half an hour after the snap, is an estimate.

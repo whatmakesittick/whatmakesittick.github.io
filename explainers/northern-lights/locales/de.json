@@ -1,0 +1,322 @@
+{
+  "meta": {
+    "title": "Wie Polarlichter entstehen",
+    "eyebrow": "Kanada, 25. Februar 2008",
+    "tagline": "In einer gewöhnlichen Nacht im Jahr 2008 begann über Kanada ein grüner Lichtvorhang plötzlich zu tanzen. Die Spur führt in den Magnetschweif der Erde, etwa 127.000 km weit ins All.",
+    "description": "Folgen Sie einem echten Polarlicht in 3D, vom zugefrorenen See in Kanada bis zum Magnetschweif der Erde. Und sehen Sie, was den Himmel grün und rot färbt.",
+    "summary": "Über Kanada beginnt grünes Licht zu tanzen. Folgen Sie der Spur bis zur Ursache: Etwa 127.000 km weit draußen im All reißt der Magnetschweif der Erde.",
+    "socialAlt": "Grüne Polarlichtvorhänge über einem zugefrorenen See und einer kleinen Hütte, daneben der Titel „Wie Polarlichter entstehen“"
+  },
+  "stage": {
+    "label": "Interaktives Modell des Polarlichts vom 25. Februar 2008, gesehen vom Boden, aus dem Orbit und im Magnetfeld der Erde",
+    "gauge": "Die Nacht des 25. Februar 2008"
+  },
+  "timeline": {
+    "label": "Verlauf der Nacht",
+    "phases": "Zu einem Abschnitt der Nacht springen",
+    "speed": "Wiedergabetempo",
+    "describe": "{{time}}: {{detail}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}}-faches Tempo",
+    "phase": {
+      "quiet": "Ruhiger Bogen",
+      "snap": "Der Riss",
+      "firstLight": "Hellerer Bogen",
+      "breakup": "Der Ausbruch",
+      "fading": "Verblassen"
+    },
+    "jump": {
+      "quiet": "Zum ruhigen Bogen vor dem Riss springen",
+      "snap": "Zu dem Moment springen, in dem der Magnetschweif reißt",
+      "firstLight": "Zu dem Moment springen, in dem der Bogen heller wird",
+      "breakup": "Zum Ausbruch springen, bei dem das Licht schlagartig in Bewegung gerät",
+      "fading": "Zum verblassenden Licht springen"
+    },
+    "detail": {
+      "quiet": "der Magnetschweif wird gedehnt, und am Himmel steht ein schwacher Bogen",
+      "snap": "der Magnetschweif ist gerissen, aber am Himmel hat sich noch nichts verändert",
+      "firstLight": "der Bogen über Kanada wird heller",
+      "breakup": "die Lichtvorhänge falten sich, flammen auf und breiten sich zum Pol hin aus",
+      "fading": "nur schwache Bögen und einzelne Lichtflecken sind noch übrig",
+      "calm": "der Magnetschweif bleibt ruhig, und am Himmel steht ein schwacher Bogen"
+    }
+  },
+  "controls": {
+    "label": "Steuerung des Modells",
+    "sight": "Ansicht wählen",
+    "sightOptions": {
+      "ground": "Am Boden",
+      "orbit": "Im Orbit",
+      "field": "Im Magnetfeld"
+    },
+    "imfOptions": {
+      "south": "Feld zeigt nach Süden",
+      "north": "Feld zeigt nach Norden"
+    },
+    "momentOptions": {
+      "snap": "Der Schweif reißt",
+      "firstLight": "Der Bogen wird heller",
+      "breakup": "Der Ausbruch"
+    },
+    "stormOptions": {
+      "night": "25. Februar 2008, Kp 2",
+      "may2024": "10. Mai 2024, Kp 9"
+    },
+    "cityOptions": {
+      "churchill": "Churchill",
+      "tromso": "Tromsø",
+      "reykjavik": "Reykjavík",
+      "edinburgh": "Edinburgh",
+      "berlin": "Berlin",
+      "kyiv": "Kyjiw",
+      "newYork": "New York",
+      "tokyo": "Tokio"
+    },
+    "filterOptions": {
+      "all": "Alle Farben",
+      "green": "Nur Grün",
+      "red": "Nur Rot",
+      "violet": "Nur Violett"
+    },
+    "linesOptions": {
+      "on": "Feldlinien zeigen",
+      "off": "Feldlinien ausblenden"
+    },
+    "captureOptions": {
+      "eye": "Ihr Auge",
+      "camera": "Eine Kamera"
+    },
+    "groups": {
+      "imf": "Richtung des Magnetfelds im Sonnenwind",
+      "moment": "Zu einem Moment springen",
+      "sight": "Denselben Moment von einem anderen Ort aus ansehen",
+      "storm": "Die Nacht von 2008 mit einem großen Sturm vergleichen",
+      "city": "Stadt wählen",
+      "filter": "Wählen, welches Licht zu sehen ist",
+      "lines": "Magnetfeldlinien zeigen oder ausblenden",
+      "capture": "Ihr Auge mit einer Kamera vergleichen"
+    },
+    "views": {
+      "lines": {
+        "name": "Magnetfeldlinien",
+        "short": "Feldlinien",
+        "hint": "Magnetfeldlinien zeigen"
+      },
+      "labels": {
+        "name": "Beschriftungen",
+        "short": "Namen",
+        "hint": "Namen der Teile zeigen (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Uhrzeit in Churchill",
+    "since": "Riss im Schweif",
+    "drop": "Feldänderung in Rankin Inlet"
+  },
+  "units": {
+    "clock": "{{time}} Uhr in Churchill",
+    "before": "in {{minutes}}:{{seconds}} min",
+    "after": "vor {{minutes}}:{{seconds}} min",
+    "noSnap": "bleibt aus",
+    "nanotesla": "{{value}} nT",
+    "kilometres": "{{value}} km",
+    "kilometresPerSecond": "{{value}} km/s",
+    "days": "{{value}} Tage",
+    "minutes": "{{value}} min",
+    "seconds": "{{value}} s",
+    "degrees": "{{value}}°",
+    "magneticLatitude": "{{value}}° magnetischer Breite",
+    "kp": "Kp {{value}}",
+    "kiloelectronvolts": "{{value}} keV",
+    "thinner": "{{value}} Mal dünner",
+    "overhead": "senkrecht über Ihnen",
+    "belowHorizon": "unter dem Horizont",
+    "redUpTo": "rotes Licht bis zu {{value}}°",
+    "underRing": "Sie stehen darunter",
+    "event": {
+      "stretch": "der Schweif wird gedehnt",
+      "snap": "die Feldlinien reißen",
+      "felt": "P1 und P2 messen die Folgen",
+      "firstLight": "der Bogen wird heller",
+      "flow": "das Plasma strömt an P3 vorbei",
+      "nearSnap": "das Feld nahe der Erde schnellt zurück",
+      "breakup": "das Licht gerät schlagartig in Bewegung",
+      "fading": "das Licht zerfällt in blasse Flecken",
+      "calm": "der Schweif bleibt ruhig"
+    },
+    "verdict": {
+      "overhead": "direkt über sich",
+      "north": "hoch am Nordhimmel",
+      "low": "tief am Nordhimmel",
+      "red": "höchstens als roten Schimmer",
+      "none": "bei dieser Stärke nicht"
+    },
+    "look": {
+      "crown": "eine Strahlenkrone über sich",
+      "high": "einen Vorhang hoch am Himmel",
+      "band": "ein Band am Nordhimmel",
+      "low": "einen Bogen tief am Nordhimmel",
+      "glow": "einen Schimmer am Horizont"
+    },
+    "eye": {
+      "grey": "einen grauen Dunst",
+      "hint": "einen Hauch von Grün",
+      "green": "deutliches Grün"
+    },
+    "picture": {
+      "faint": "fast nichts",
+      "rich": "satte Farben",
+      "tooBright": "blasse Farben, zu viel Licht"
+    },
+    "motion": {
+      "sharp": "scharfe Strahlen",
+      "soft": "weiche Falten",
+      "smeared": "glatter Schleier"
+    }
+  },
+  "chapters": {
+    "curtains": {
+      "stand": "So weit südlich vom Licht stehen Sie",
+      "under": "Direkt darunter",
+      "far": "Weit weg",
+      "angle": "Höhe über dem Horizont",
+      "look": "Sie sehen",
+      "scale": "Diese Ansicht haben wir nachgebaut, denn in Churchill stand keine Kamera des Forschungsnetzes. Wo das Licht war, wie hoch es hing und wie es sich ausbreitete, zeigen Aufnahmen aus Gillam, südlich von Churchill, und aus Rankin Inlet, nördlich davon. Wie die Falten genau lagen, wie hell das Licht war und wie die Landschaft aussah, haben wir uns dagegen nur vorgestellt. Die Uhr läuft schneller als in Wirklichkeit, deshalb bewegt sich auch das Licht schneller. Wenn Sie am Regler ziehen, wandert nur das Licht. Die Sterne und der See bleiben, wie sie sind."
+    },
+    "colours": {
+      "energy": "Energie der Elektronen",
+      "slow": "Langsamer",
+      "fast": "Schneller",
+      "speed": "Geschwindigkeit",
+      "height": "Am hellsten in einer Höhe von",
+      "air": "Luft dort, verglichen mit der am Boden",
+      "scale": "Der Regler bestimmt die Energie der meisten Elektronen. Wie am echten Himmel sind aber immer auch einige langsamere dabei, und die bringen die höheren Bereiche zum Leuchten. Die Höhen haben wir selbst berechnet, und zwar für die Luft, wie sie in jener Nacht über Churchill war. Wie dünn sie ist, geben wir im Vergleich zur Luft am Boden an. Rot und Violett sind hier viel schwächer als Grün, deshalb haben wir das Bild bei „Nur Rot“ und „Nur Violett“ länger belichtet. Das Verkehrsflugzeug und die Raumstation fliegen in ihrer echten Höhe, sind aber viel zu groß gezeichnet."
+    },
+    "wind": {
+      "speed": "Geschwindigkeit des Sonnenwinds",
+      "slow": "Langsam",
+      "fast": "Schnell",
+      "travel": "Von der Sonne bis zu uns",
+      "shield": "Rand des Schutzschilds, Tagseite",
+      "warning": "Vorwarnzeit durch SOLAR-1",
+      "scale": "Das Magnetfeld und der Sonnenwind sind unsichtbar, also mussten wir sie zeichnen. Die Teilchen sind dabei viel zu groß, und es sind viel zu wenige. Die Feldlinien zeigen einen flachen Schnitt durch ein vereinfachtes Modell. Alle Entfernungen sind maßstabsgetreu und vom Erdmittelpunkt aus gemessen. Wie sich die Linien bewegen, ist dagegen unsere eigene Schätzung. Der Regler ändert nur das Tempo des Windes. Die Zahl der Teilchen bleibt so wie in jener Nacht, und die Reisezeit haben wir berechnet, als wäre der Wind auf dem ganzen Weg gleich schnell."
+    },
+    "tail": {
+      "since": "Der Riss",
+      "event": "Was gerade passiert",
+      "scale": "Eine Stunde jener Nacht muss auf eine einzige Leiste passen. Deshalb läuft die Uhr rund um den Riss langsamer, davor und danach schneller. Wie sich die Linien bewegen und wie die Wellen an ihnen entlang zur Erde laufen, haben wir selbst geschätzt. Die Raumsonden sind an ihrem echten Platz, aber viel zu groß gezeichnet. Einer Studie von 2025 zufolge könnte alles sogar noch weiter draußen begonnen haben als in 127.000 km Entfernung. Die Kurve im kleinen Diagramm ist aus wenigen Messwerten gezeichnet."
+    },
+    "ring": {
+      "kp": "Stärke des Sturms",
+      "quiet": "Ruhig",
+      "storm": "Extremer Sturm",
+      "edge": "Der Ring reicht hinunter bis",
+      "verdict": "Von hier aus sehen Sie das Licht",
+      "distance": "Entfernung zum Ring",
+      "angle": "Höhe über dem Horizont",
+      "scale": "Die Größe des Rings folgt einer Regel der NOAA, der amerikanischen Wetterbehörde. Die Regel liefert Durchschnittswerte, eine echte Nacht kann also anders aussehen. Den Rand zum Pol hin, die Helligkeit und die Form auf der Tagseite mussten wir selbst schätzen. Die Angaben zu den Städten gelten für Mitternacht und einen klaren, dunklen Himmel, und die Sonne steht immer dort, wo sie im Februar stand. Der Pol im Bild ist der geomagnetische. Ein Kompass zeigt zu einem anderen Pol, der auf der sibirischen Seite der Arktis liegt. Die dünne leuchtende Linie über dem Rand der Erde ist Airglow, ein schwaches Leuchten der Luft, das mit Polarlichtern nichts zu tun hat."
+    },
+    "watch": {
+      "exposure": "So lange sammelt die Kamera Licht",
+      "short": "Kurz",
+      "long": "Lang",
+      "eye": "Ihr Auge sieht",
+      "picture": "Das Foto zeigt",
+      "motion": "Bewegtes Licht erscheint als",
+      "scale": "Wie hell dieser Ausbruch war, hat niemand gemessen. Die Helligkeit ist deshalb unsere Schätzung. Was Ihr Auge und die Kamera hier sehen, richtet sich nach den vier Helligkeitsstufen, mit denen die Weltorganisation für Meteorologie Polarlichter einteilt. Die Grenzen dazwischen haben wir aber selbst festgelegt. Wie ein echtes Foto ausfällt, hängt auch vom Objektiv ab und davon, wie lichtempfindlich die Kamera ist."
+    }
+  },
+  "parts": {
+    "reconnection": "magnetische Rekonnexion",
+    "jet": "zurückströmendes Plasma",
+    "plasmoid": "Plasmoid",
+    "solarWind": "Sonnenwind",
+    "magnetotail": "Magnetschweif",
+    "magnetopause": "Magnetopause",
+    "bowShock": "Bugstoßwelle",
+    "imf": "Feld des Sonnenwinds",
+    "earth": "Erde",
+    "p1": "THEMIS P1",
+    "p2": "THEMIS P2",
+    "p3": "THEMIS P3",
+    "p4": "THEMIS P4",
+    "p5": "THEMIS P5",
+    "oval": "Polarlichtoval",
+    "pole": "geomagnetischer Pol",
+    "pinChurchill": "Churchill",
+    "pinTromso": "Tromsø",
+    "pinReykjavik": "Reykjavík",
+    "pinEdinburgh": "Edinburgh",
+    "pinBerlin": "Berlin",
+    "pinKyiv": "Kyjiw",
+    "green": "Grün, Sauerstoff",
+    "red": "Rot, Sauerstoff",
+    "violet": "Violett, Stickstoff",
+    "pinkHem": "Rosa, Stickstoff",
+    "station": "Raumstation, 400 km",
+    "airliner": "Verkehrsflugzeug, 11 km",
+    "height100": "100 km",
+    "height200": "200 km",
+    "height300": "300 km",
+    "arc": "Polarlichtbogen",
+    "corona": "Korona",
+    "rays": "Strahlen",
+    "patch": "Polarlichtfleck",
+    "fieldLine": "Magnetfeldlinie",
+    "polaris": "Polarstern",
+    "vega": "Wega",
+    "airglow": "Airglow",
+    "pinGillam": "Gillam",
+    "pinRankin": "Rankin Inlet",
+    "pinNewYork": "New York",
+    "pinTokyo": "Tokio"
+  },
+  "sections": {
+    "curtains": {
+      "title": "Warum Polarlicht wie ein Vorhang aussieht",
+      "p1": "Sie stehen auf einem zugefrorenen See bei Churchill, einer kleinen Stadt an der Hudson Bay in Kanada. Es ist der 25. Februar 2008, kurz vor elf Uhr abends. Bis vor ein paar Minuten war am Himmel nur ein schwacher, ruhiger Lichtbogen zu sehen. Dann geriet er schlagartig in Bewegung, etwa 80 km von Ihnen entfernt und 100 km über dem Boden. Diesen Moment nennen wir den <strong>Ausbruch</strong>. Was da oben leuchtet, ist die Luft selbst. Winzige geladene Teilchen, die <strong>Elektronen</strong>, rasen von oben herab, treffen auf die Luft und bringen sie zum Leuchten. Woher diese Elektronen kommen, darum geht es auf dieser Seite. Es war nur ein kleiner Ausbruch in einer ganz gewöhnlichen Nacht. Aber fünf Raumsonden und etwa 20 Kameras am Boden waren im Einsatz, und deshalb können wir das Licht bis zu seinem Ursprung zurückverfolgen.",
+      "p2": "Fangen wir mit der Form an. Die Erde ist ein riesiger Magnet, und ihr Magnetfeld reicht weit ins All hinaus. Man zeichnet es mit <strong>Feldlinien</strong>, die an jeder Stelle die Richtung des Feldes angeben. Elektronen können diese Linien nicht einfach überqueren, sondern winden sich in engen Spiralen an ihnen entlang. Deshalb kommen sie nur dort herunter, wohin die Linien sie führen, und das ist oft ein langer, sehr schmaler Streifen. Er kann Hunderte Kilometer lang sein, und doch sind seine hellsten Fäden oft keinen Kilometer dick. Darum sieht das Licht aus wie ein Vorhang. Die feinen Streifen im Vorhang heißen <strong>Strahlen</strong>. Drücken Sie auf „Feldlinien zeigen“ und vergleichen Sie die Linien mit den Strahlen.",
+      "p3": "Die Strahlen folgen den Feldlinien. Bei Churchill kommen diese steil herunter und weichen weniger als 9° von der Senkrechten ab, also stehen auch die Strahlen fast aufrecht. Der Vorhang bleibt in Bewegung, weil die Elektronen immer wieder an neuen Stellen herunterkommen. Falten laufen mit bis zu 5 km/s an ihm entlang, kleine Wirbel sind sogar noch schneller, und vom Boden aus sieht es so aus, als würde das Licht tanzen. Was Sie sehen, hängt aber auch davon ab, wo Sie stehen. Mit dem Regler stellen Sie sich direkt unter das Licht oder entfernen sich von ihm nach Süden.",
+      "p4": "Direkt unter dem Licht scheinen alle Strahlen auf einen Punkt hoch über Ihrem Kopf zuzulaufen. In Wirklichkeit stehen sie nebeneinander, so wie die Schienen einer geraden Bahnstrecke, die sich in der Ferne ja auch zu treffen scheinen. Diese Krone aus Strahlen heißt <strong>Korona</strong>, hat mit der Korona der Sonne aber nur den Namen gemeinsam. Aus 300 km Entfernung ist derselbe Vorhang bloß noch ein Band, 17° über dem Horizont. Aus 800 km sehen Sie nur noch einen Schimmer, denn die Erde ist rund, und je weiter Sie sich entfernen, desto tiefer sinkt das Licht zum Horizont.",
+      "p5": "Der Vorhang zeigt uns also, welche Wege die Elektronen nehmen. Noch mehr verraten seine Farben. Er ist zum größten Teil grün, doch wenn er sehr hell ist, färbt sich sein unterer Rand rosa, und hoch über dem Grün ist manchmal ein roter Schimmer zu sehen. Um zu verstehen, warum das so ist, sieht man sich den Vorhang am besten von der Seite an. Deshalb geht es jetzt hinauf in den Orbit."
+    },
+    "colours": {
+      "title": "Woher die Farben kommen",
+      "p1": "Von hier aus sehen Sie den Vorhang von der Seite, und die Skala zeigt, wie hoch er hängt. Ein Verkehrsflugzeug fliegt in etwa 11 km Höhe, die Raumstation in etwa 400 km. Das meiste Licht liegt dazwischen, etwa 100 bis 300 km über dem Boden. Die Luft ist dort oben extrem dünn, aber sie reicht noch aus, um ein Elektron zu stoppen. Trifft ein schnelles Elektron auf ein Atom oder ein Molekül, überträgt es darauf einen Teil seiner Energie, und diese Energie kann als Licht wieder herauskommen.",
+      "p2": "Wie tief ein Elektron kommt, hängt von seinem Tempo ab. Je schneller es fliegt, desto mehr Energie bringt es mit und desto weiter kommt es nach unten, bevor diese Energie aufgebraucht ist. Der Regler gibt sie in <strong>Kiloelektronvolt</strong> (keV) an, und bei Polarlichtern sind es meist 1 bis 10 keV. Ziehen Sie am Regler und sehen Sie zu, wie das Licht nach oben und nach unten wandert.",
+      "p3": "Bei 1 keV ist das Licht in etwa 150 km Höhe am hellsten, bei 10 keV in etwa 105 km. Auch in 105 km Höhe ist die Luft noch millionenfach dünner als am Boden. Darunter wird sie aber rasch dichter und stoppt selbst die schnellen Elektronen. Deshalb endet der Vorhang unten mit einer scharfen Kante, hoch über jedem Verkehrsflugzeug, während er nach oben hin lang und weich ausläuft. Außerdem hat jede Farbe ihre eigene Höhe. Mit den Knöpfen können Sie sich die Farben einzeln ansehen.",
+      "p4": "Grün und Rot kommen beide von Sauerstoffatomen. Hat ein solches Atom Energie aufgenommen, kann es sie als grünes oder als rotes Licht wieder abgeben. Beim grünen dauert das etwa 0,7 Sekunden, beim roten fast zwei Minuten. Für ein Atom ist das eine Ewigkeit. Weiter unten, wo die Luft dichter ist, stößt es lange vor Ablauf der zwei Minuten mit einem Nachbarn zusammen und verliert seine Energie, ohne zu leuchten. Oberhalb von etwa 200 km haben immer mehr Atome genug Platz, um so lange zu warten, und deshalb leuchtet das Rot hoch über dem Grün.",
+      "p5": "Violett und Blau kommen vom Stickstoff, und der leuchtet sofort. Sind die Elektronen sehr schnell, färbt er in etwa 100 km Höhe auch den unteren Rand des Vorhangs rosa. Die Farbe verrät uns also, in welcher Höhe das Licht entsteht, und die Höhe verrät, wie schnell die Elektronen waren. Bei 5 keV zum Beispiel sind sie mit etwa 42.000 km/s unterwegs und kämen in ungefähr einer Sekunde einmal um die Erde. Irgendetwas muss ihnen dieses enorme Tempo gegeben haben. Der erste Verdacht fällt auf die Sonne, also sehen wir dort als Nächstes nach."
+    },
+    "wind": {
+      "title": "Wie der Sonnenwind unser Magnetfeld dehnt",
+      "p1": "Von der Sonne strömen elektrisch geladene Teilchen in alle Richtungen. Das ist der <strong>Sonnenwind</strong>. In jener Nacht wehte er mit etwa 390 km/s. Das ist für seine Verhältnisse langsam, und so war er schon seit mehr als vier Tagen zu uns unterwegs. Außerdem war er sehr dünn: Auf den Raum eines Zuckerwürfels kamen nur etwa 5 Teilchen. Im Bild kommt er von links, wo die Sonne ist, und die kleine Kugel ist die Erde.",
+      "p2": "Vielleicht haben Sie schon gehört, dass diese Teilchen an den Polen hereinströmen und den Himmel zum Leuchten bringen. So ist es aber nicht, denn das Magnetfeld der Erde lenkt den Wind zur Seite, wie der Bug eines Schiffes das Wasser. Und wie vor einem Schiff steht auch vor dem Feld eine Welle, die <strong>Bugstoßwelle</strong>. Dahinter liegt der Rand unseres magnetischen Schutzschilds, die <strong>Magnetopause</strong>. Auf der Seite, die zur Sonne zeigt, war sie in jener Nacht etwa 68.000 km entfernt. Auf der anderen Seite zieht der Wind das Feld zu einem langen Schweif aus, dem <strong>Magnetschweif</strong>, der weit über die Mondbahn hinausreicht. Der Wind bringt auch ein eigenes Magnetfeld mit, und auf dessen Richtung kommt es an. Drehen Sie es mit den beiden Knöpfen um und achten Sie auf die Linien zwischen der Sonne und der Erde.",
+      "p3": "Zeigt das Feld des Windes nach Süden, ist es auf der Tagseite dem Feld der Erde entgegengerichtet, und die Linien der beiden können sich verbinden. Der Wind zieht die verbundenen Linien über die Pole hinweg in den Schweif, und dort sammelt sich Energie an. Zeigt das Feld nach Norden, verbinden sich kaum Linien, und der Schweif bleibt ruhig. In unserer Nacht hatte es fast zwei Stunden lang nach Süden gezeigt, zwar nur schwach, aber das genügte. Wenn Sie „Feld zeigt nach Norden“ wählen und dann auf „Am Boden“ drücken, können Sie warten, solange Sie möchten: Dieser Ausbruch kommt nicht. Auch das Tempo des Windes spielt eine Rolle. Probieren Sie es mit dem Regler aus.",
+      "p4": "Ein schneller Wind ist früher da und drückt stärker, deshalb rückt der Rand des Schutzschilds näher an die Erde heran. Ein paar Mal im Jahr, nach starken Eruptionen auf der Sonne, liegt er sogar innerhalb der Umlaufbahn der geostationären Satelliten, von denen viele uns das Fernsehen bringen. Bei schnellem Wind bleibt auch weniger Zeit für eine Warnung. Heute misst die Raumsonde SOLAR-1 den Wind schon 1,5 Millionen km vor der Erde, und die letzte Zahl unter dem Regler zeigt, wie viel Vorwarnzeit sie uns geben würde. In unserer Nacht war der Wind langsam, und trotzdem zog er immer mehr Feldlinien in den Schweif. Ewig konnte das nicht so weitergehen."
+    },
+    "tail": {
+      "title": "Wie der Magnetschweif reißt",
+      "p1": "Die Uhr ist zurückgestellt, und bis zum Ausbruch über dem See sind es noch ein paar Minuten. Der Wind zieht den Magnetschweif in die Länge, und wie ein Gummiband, das man spannt, speichert der Schweif dabei Energie. Meistens dauert es etwa eine Stunde, bis der nächste Ausbruch kommt. An jenem Abend war ein kleinerer schon vorüber, und nun wurde der Schweif noch einmal gespannt. Fünf Raumsonden der NASA-Mission THEMIS waren darin aufgereiht, um den Moment zu erwischen, in dem er nachgibt. Im Bild heißen sie P1 bis P5.",
+      "p2": "Gegen 22:50 Uhr war es so weit. Feldlinien aus dem Norden und aus dem Süden kamen sich so nah, dass sie aufrissen und sich neu verbanden. Das nennt man <strong>magnetische Rekonnexion</strong>. Sie geschah etwa 127.000 km von uns entfernt, also auf einem Drittel des Weges zum Mond. Genau dort war zwar keine der Sonden, aber P1 und P2 befanden sich zu beiden Seiten der Stelle und registrierten die Veränderung 25 und 35 Sekunden später. Aus diesen Zeiten haben Fachleute berechnet, wann alles begonnen haben muss. Springen Sie mit den drei Knöpfen von Moment zu Moment, oder lassen Sie die Uhr laufen und achten Sie auf die Linien zwischen P1 und P2.",
+      "p3": "Nach dem Riss schnellt der innere Teil des Schweifs zur Erde zurück, und mit ihm kommt ein Strom aus <strong>Plasma</strong>, einem Gas aus geladenen Teilchen. Der äußere Teil wird abgetrennt und zieht als geschlossene Blase davon, als sogenanntes <strong>Plasmoid</strong>. Über Kanada änderte sich zunächst nichts. Erst nach etwa anderthalb Minuten wurde der ruhige Bogen heller, und da hatte der Plasmastrom noch nicht einmal P3 erreicht. Etwas Schnelleres muss die Nachricht überbracht haben, wahrscheinlich Wellen, die an den Feldlinien entlangliefen. Der Ausbruch, den Sie am Anfang gesehen haben, kam erst nach fast vier Minuten. Drücken Sie noch einmal auf „Der Schweif reißt“ und sehen Sie sich diesen Moment von allen drei Orten aus an. Während draußen im All gerade der Schweif reißt, steht über dem See noch immer nur der ruhige Bogen.",
+      "p4": "Dreißig Jahre lang war umstritten, wo so ein Ausbruch seinen Anfang nimmt: weit draußen im Schweif oder näher an der Erde. Diese Nacht sprach dafür, dass er weit draußen im Schweif beginnt, und half, die Frage zu beantworten. Was das Ganze letztlich auslöst, darüber wird aber bis heute diskutiert. Es war eine gewöhnliche Nacht mit langsamem Wind und nur einem kleinen Ausbruch, und doch ließ er sich sogar am Boden messen. Das kleine Diagramm in der Ecke zeigt, wie sich das Magnetfeld in Rankin Inlet, nördlich von Churchill, verändert hat. Es nahm um etwa 180 von 60.000 Nanotesla (nT) ab, und am schwächsten war es etwa zehn Minuten, nachdem der Bogen heller geworden war. Begonnen hat all das weit draußen im All, hinter der Nachtseite der Erde. Warum leuchtete der Himmel dann ausgerechnet über Kanada auf?"
+    },
+    "ring": {
+      "title": "Warum um jeden Pol ein Lichtring liegt",
+      "p1": "Auch das bestimmen die Feldlinien. Die Elektronen, die das Licht erzeugen, kommen aus dem Magnetschweif, und auf ihrem Weg zur Erde können sie nur den Linien folgen. Auf dem letzten Stück, zwischen etwa 19.000 und 1.000 km über dem Boden, geben ihnen elektrische Felder und Wellen einen kräftigen Schub. Daher kommt ihr enormes Tempo. Die Linien aus dem Schweif kommen in einem Ring rund um den <strong>geomagnetischen Pol</strong> herunter, der im hohen Norden Kanadas liegt, und deshalb bildet auch das Licht einen Ring. Er heißt <strong>Polarlichtoval</strong>. Churchill liegt genau darunter, und zu jener Stunde befand es sich auf der Nachtseite, wo auch der Schweif ist. In der Mitte des Rings bleibt es meistens dunkel, denn die Linien dort führen hinaus in den Sonnenwind.",
+      "p2": "Gleichzeitig leuchtet ein zweiter Ring um den Pol im Süden. Die beiden sind Zwillinge, können sich aber ein wenig unterscheiden. Wie weit sie reichen, hängt davon ab, wie stark das Magnetfeld der Erde gerade gestört ist, und das gibt der <strong>Kp-Index</strong> an, eine Zahl von 0 bis 9. Mit jeder Stufe rückt der Ring etwa zwei Grad näher an den Äquator heran. Gemessen wird dabei in <strong>magnetischer Breite</strong>. Sie funktioniert wie die geografische Breite auf der Landkarte, nur mit dem geomagnetischen Pol anstelle des Nordpols. In unserer Nacht lag der Kp-Index nur bei etwa 2. Probieren Sie mit dem Regler aus, was ein magnetischer Sturm mit dem Ring macht, oder vergleichen Sie unsere Nacht mit dem 10. Mai 2024.",
+      "p3": "Im Mai 2024 stieg der Kp-Index auf 9, bei einem der stärksten Stürme seit mehr als 20 Jahren. Menschen in über 30 Ländern meldeten Polarlichter, und bis hinunter zu etwa 38° magnetischer Breite war grünes Licht mit bloßem Auge zu sehen. Berlin und New York liegen bei etwa 49°, also viel näher am Pol. Und wie sieht es an anderen Orten aus? Wählen Sie eine Stadt, und die Erde dreht sich, bis es dort Mitternacht ist. Bewegen Sie dann wieder den Regler und finden Sie heraus, wie stark ein Sturm sein muss, damit das Licht auch von dort aus zu sehen ist.",
+      "p4": "Für New York muss ein Sturm etwa so stark sein wie für Berlin, obwohl New York auf der Landkarte viel weiter südlich liegt. Das kommt daher, dass sich der geomagnetische Pol auf der amerikanischen Seite der Arktis befindet. Um das Licht zu sehen, müssen Sie auch gar nicht unter dem Ring stehen. Es ist so hoch oben, dass man es noch aus etwa 1.000 km Entfernung tief über dem Horizont sieht. Hoch aufragendes rotes Licht ist sogar bis in etwa 2.200 km Entfernung zu sehen. Deshalb sehen Menschen, die weit vom Ring entfernt sind, oft nur einen roten Schimmer. Wie das Licht auf Sie wirken wird, kann Ihnen allerdings keine Zahl sagen, und Fotos zeigen oft mehr Farbe, als Sie mit eigenen Augen sehen werden."
+    },
+    "watch": {
+      "title": "Was Sie selbst sehen können",
+      "p1": "Wir sind wieder auf dem See bei Churchill. Es ist etwa elf Uhr abends, und das Licht wird langsam schwächer. Das Bild zeigt es so, wie eine Kamera es aufnehmen würde. Ihre eigenen Augen würden etwas anderes sehen, denn im Dunkeln können sie Farben kaum unterscheiden. Schwaches Polarlicht wirkt deshalb grau wie eine dünne Wolke, und erst bei stärkerem sehen Sie das Grün. Wählen Sie „Ihr Auge“ und sehen Sie zu, wie mit dem Licht auch die Farbe verblasst. Wechseln Sie dann zurück zu „Eine Kamera“.",
+      "p2": "Eine Kamera hat Ihrem Auge etwas voraus: Sie sammelt viele Sekunden lang Licht und macht daraus ein einziges Bild. Je länger sie sammelt, desto heller wird das Bild. In dieser Zeit bewegt sich das Licht aber weiter, und so verwischen seine Falten. Suchen Sie mit dem Regler eine Belichtungszeit, mit der das Bild gelingt.",
+      "p3": "Bei ruhigem Polarlicht ergeben 8 bis 15 Sekunden satte Farben. Bewegt es sich schnell, sind 1 bis 3 Sekunden besser, denn sonst verschwimmen die Strahlen zu einem glatten Schleier. Und manchmal brauchen Sie gar keine Kamera, weil bei einem starken Ausbruch auch Ihre Augen das Grün sehen. Probieren Sie es aus: Wählen Sie „Ihr Auge“ und gehen Sie auf der Zeitleiste zurück zum Anfang von „Der Ausbruch“.",
+      "p4": "Möchten Sie Polarlichter einmal draußen am echten Himmel sehen? Dann suchen Sie sich einen dunklen Ort mit freiem Blick nach Norden und warten Sie auf eine Nacht ohne Wolken. Am besten sind die Stunden um Mitternacht, etwa von 22 bis 2 Uhr, und meistens die Monate um März und September. Schauen Sie dann in einer Vorhersage nach dem Kp-Index. Je näher Sie am Ring sind, desto niedriger darf er sein, wie Sie bei den Städten gesehen haben. Am aktivsten war die Sonne im Oktober 2024, und seitdem wird sie ruhiger, aber starke Stürme gibt es noch immer. Der stärkste der Jahre 2025 und 2026 kam im Januar 2026, mehr als ein Jahr nach diesem Höhepunkt.",
+      "p5": "Der letzte Hinweis vor dem Polarlicht kommt von SOLAR-1. Diese Raumsonde hält in 1,5 Millionen km Entfernung Wache, in Richtung Sonne und etwa viermal so weit weg wie der Mond. Sie misst den Sonnenwind 15 Minuten bis eine Stunde, bevor er bei uns ankommt. Zeigt das Feld des Windes dann nach Süden, ziehen Sie sich warm an und gehen Sie hinaus. Was Sie dort vielleicht sehen, ist das Ende einer langen Reise. Der Sonnenwind dehnt den Magnetschweif, bis er reißt, Elektronen aus dem Schweif folgen den Feldlinien hinunter zur Erde, und hoch über Ihrem Kopf beginnt die Luft zu leuchten. Am 25. Februar 2008 genügten dafür ein langsamer Wind und eine ganz gewöhnliche Nacht."
+    }
+  }
+}
