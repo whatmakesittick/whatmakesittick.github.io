@@ -12,9 +12,10 @@ import {
   RGBAFormat,
   ShaderMaterial,
   Vector2,
-  Vector3,
+  Vector4,
 } from 'three';
-import type { IUniform, WebGLRenderer } from 'three';
+import type { Camera, IUniform, WebGLRenderer } from 'three';
+import { clamp } from '@core/math';
 import { seededRandom } from '@core/random';
 import { LAYERS } from '../constants';
 import { airPaths } from '../geometry/airPaths';
@@ -22,13 +23,19 @@ import type { AirPaths } from '../geometry/airPaths';
 import { STREAM_FRAGMENT, STREAM_VERTEX } from '../shaders/streamShader';
 import type { Quality } from './clouds';
 import type { SkyState, StormState } from './skyState';
+import { TOWER, WIND } from './stormShape';
 
 const RIBBONS = {
-  software: { flow: 700, ring: 60, pieces: 8 },
-  small: { flow: 1500, ring: 110, pieces: 12 },
-  full: { flow: 3400, ring: 180, pieces: 18 },
-} as const satisfies Record<Quality, { flow: number; ring: number; pieces: number }>;
-const KINDS = { warm: 0, cool: 1, ring: 2 } as const;
+  software: { flow: 900, ring: 60, sinking: 24, pieces: 8, leastPixels: 1.1 },
+  small: { flow: 2600, ring: 110, sinking: 50, pieces: 12, leastPixels: 1.1 },
+  full: { flow: 6400, ring: 180, sinking: 90, pieces: 18, leastPixels: 1.05 },
+} as const;
+type Ribbons = (typeof RIBBONS)[Quality];
+const FAMILY_IDS = ['inflow', 'tornado', 'rear', 'rain'] as const;
+const SHARES = { inflow: 0.4, tornado: 0.09, rear: 0.29, rain: 0.22 } as const;
+const CLOSE = { atM: 30_000, least: 0.3 } as const;
+const ENDS = 0.96;
+const KINDS = { warm: 0, cool: 1, ring: 2, sinking: 3 } as const;
 const LENGTHS = { warm: 1, cool: 0.8 } as const;
 const SEED = 41;
 const SHEAR_STEP_MS = 1;
@@ -54,12 +61,16 @@ function wayOf({ shearMs, baseM, topM }: StormState): string {
     .join();
 }
 
-function picked({ kinds, rows }: AirPaths, flow: number, ring: number): readonly number[] {
-  const flows = Array.from({ length: flow }, (_, index) => {
-    const row = index % rows;
-    return [KINDS[kinds[row]], row, LENGTHS[kinds[row]]];
+function picked({ kinds, families }: AirPaths, { flow, ring, sinking }: Ribbons): number[] {
+  const flows = FAMILY_IDS.flatMap((id) => {
+    const rows = families.flatMap((own, row) => (own === id ? [row] : []));
+    return Array.from({ length: Math.round(flow * SHARES[id]) }, (_, index) => {
+      const row = rows[index % rows.length];
+      return [KINDS[kinds[row]], row, LENGTHS[kinds[row]]];
+    });
   });
-  return [...flows, ...Array.from({ length: ring }, () => [KINDS.ring, 0, 1])].flat();
+  const loose = (count: number, kind: number) => Array.from({ length: count }, () => [kind, 0, 1]);
+  return [...flows, ...loose(ring, KINDS.ring), ...loose(sinking, KINDS.sinking)].flat();
 }
 
 export class Streams {
@@ -67,22 +78,23 @@ export class Streams {
   private readonly geometry: InstancedBufferGeometry;
   private readonly material: ShaderMaterial;
   private readonly paths: DataTexture;
-  private readonly shown = new Vector3();
+  private readonly shown = new Vector4();
   private readonly pixel = new Vector2(1, 1);
   private way: string;
 
   constructor(quality: Quality, { storm }: SkyState, shared: Record<string, IUniform>) {
-    const { flow, ring, pieces } = RIBBONS[quality];
+    const ribbons = RIBBONS[quality];
     const random = seededRandom(SEED);
     const paths = airPaths(storm);
     this.way = wayOf(storm);
     this.paths = new DataTexture(paths.places, paths.points, paths.rows, RGBAFormat, FloatType);
     this.paths.needsUpdate = true;
-    this.geometry = ribbon(pieces);
-    this.geometry.instanceCount = flow + ring;
-    const seeds = Float32Array.from({ length: (flow + ring) * 4 }, random);
+    const kinds = new Float32Array(picked(paths, ribbons));
+    const count = kinds.length / 3;
+    this.geometry = ribbon(ribbons.pieces);
+    this.geometry.instanceCount = count;
+    const seeds = Float32Array.from({ length: count * 4 }, random);
     this.geometry.setAttribute('aSeed', new InstancedBufferAttribute(seeds, 4));
-    const kinds = new Float32Array(picked(paths, flow, ring));
     this.geometry.setAttribute('aKind', new InstancedBufferAttribute(kinds, 3));
     this.material = new ShaderMaterial({
       vertexShader: STREAM_VERTEX,
@@ -93,6 +105,10 @@ export class Streams {
         uShown: { value: this.shown },
         uPixel: { value: this.pixel },
         uBase: { value: storm.baseM },
+        uLeast: { value: ribbons.leastPixels },
+        uNear: { value: 1 },
+        uEnd: { value: storm.anvilM * ENDS },
+        uTower: { value: new Vector4(...TOWER.from, ...WIND) },
       },
       transparent: true,
       depthWrite: false,
@@ -107,13 +123,14 @@ export class Streams {
     this.mesh.frustumCulled = false;
     this.mesh.raycast = () => undefined;
     this.mesh.renderOrder = LAYERS.streams;
-    this.mesh.onBeforeRender = (renderer) => this.fit(renderer);
+    this.mesh.onBeforeRender = (renderer, _scene, camera) => this.fit(renderer, camera);
   }
 
   take({ storm, air }: SkyState): void {
-    this.shown.set(air.warm, air.cool, air.ring);
-    this.mesh.visible = Math.max(air.warm, air.cool, air.ring) > 0;
+    this.shown.set(air.warm, air.cool, air.ring, air.sinking);
+    this.mesh.visible = Math.max(...this.shown.toArray()) > 0;
     this.material.uniforms.uBase.value = storm.baseM;
+    this.material.uniforms.uEnd.value = storm.anvilM * ENDS;
     if (!this.mesh.visible || wayOf(storm) === this.way) return;
     this.way = wayOf(storm);
     this.paths.image.data?.set(airPaths(storm).places);
@@ -126,7 +143,9 @@ export class Streams {
     this.paths.dispose();
   }
 
-  private fit(renderer: WebGLRenderer): void {
+  private fit(renderer: WebGLRenderer, camera: Camera): void {
+    const { uNear } = this.material.uniforms;
+    uNear.value = clamp(camera.position.length() / CLOSE.atM, CLOSE.least, 1);
     const target = renderer.getRenderTarget();
     if (target) this.pixel.set(target.width, target.height);
     else renderer.getDrawingBufferSize(this.pixel);

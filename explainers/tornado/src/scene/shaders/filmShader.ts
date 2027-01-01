@@ -17,7 +17,7 @@ uniform sampler2D uImage;
 uniform vec2 uTexel;
 uniform float uFirst;
 varying vec2 vAt;
-vec3 at(float x, float y) { return min(texture2D(uImage, vAt + vec2(x, y) * uTexel).rgb, vec3(60.)); }
+vec3 at(float x, float y) { return min(texture2D(uImage, vAt + vec2(x, y) * uTexel).rgb, vec3(12.)); }
 float calm(vec3 tone) { return 1. / (1. + uFirst * max(tone.r, max(tone.g, tone.b))); }
 void main() {
   vec3 corner = at(-2., 2.);

@@ -15,6 +15,7 @@ import { loadPictures } from './geometry/pictures';
 import { landUniforms, loadColours, loadGrids, raiseLand } from './geometry/prairie';
 import { Clouds } from './parts/clouds';
 import type { Quality } from './parts/clouds';
+import { buildDroplets } from './parts/droplets';
 import { buildGround } from './parts/ground';
 import { buildSky } from './parts/sky';
 import { Streams } from './parts/streams';
@@ -60,6 +61,7 @@ export function* composeTornado(
   const ground = buildGround(quality, clouds.shared, landAt, stillness);
   yield;
   const backdrop = buildSky(clouds.shared);
+  const droplets = buildDroplets(clouds.shared);
   const things = yield* buildThings({
     quality,
     stillness,
@@ -78,6 +80,7 @@ export function* composeTornado(
     streams.mesh,
     ...things.map((thing) => thing.root),
     marks,
+    droplets.mesh,
   );
   const pace = new Pace(inSteps([clouds, film, clouds, clouds, film]));
   let state = first;
@@ -89,6 +92,8 @@ export function* composeTornado(
   const takeState = (next: AssemblyState) => {
     state = next;
     sky.aim(skyStateOf(next, stillness));
+    clouds.ride(next.ride);
+    droplets.take(next.ride);
     things.forEach((thing) => thing.take(next));
     anchors.forEach((anchor, part) => anchor.position.set(...markPlace(part, next, landAt)));
   };
@@ -142,7 +147,7 @@ export function* composeTornado(
     dispose() {
       root.removeFromParent();
       things.forEach((thing) => thing.dispose());
-      [clouds, streams, ground, backdrop].forEach((part) => part.dispose());
+      [clouds, streams, ground, backdrop, droplets].forEach((part) => part.dispose());
       Object.values(land).forEach(({ value }) => value.dispose());
     },
   };

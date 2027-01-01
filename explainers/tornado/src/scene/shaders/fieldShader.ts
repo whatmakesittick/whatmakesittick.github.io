@@ -3,7 +3,7 @@ import { BOX_GLSL } from './bakeShader';
 import { f } from './text';
 
 export const VORTICES = 4;
-export const RING_SHARE = 0.62;
+export const RING_SHARE = 1.02;
 
 export const SKY_GLSL = /* glsl */ `
 uniform vec3 uSun;
@@ -11,16 +11,31 @@ const float HAZE = ${f(HAZE_M)};
 const vec3 SUN_TONE = vec3(1., .925, .8);
 const vec3 ZENITH = vec3(.085, .2, .5);
 const vec3 HORIZON = vec3(.62, .73, .84);
+const vec3 DUSK_ZENITH = vec3(.011, .03, .085);
+const vec3 DUSK_HORIZON = vec3(.1, .2, .36);
+const vec3 DUSK_LIGHT = vec3(.08, .12, .42);
+const float THIN_AIR = 2600.;
+const float HIGH_AIR = .1;
+uniform float uGlass;
+vec3 duskLight() { return mix(vec3(1.), DUSK_LIGHT, uGlass); }
 vec3 skyAt(vec3 d) {
   float up = max(d.y, 0.);
   float glint = max(dot(d, uSun), 0.);
   vec3 tone = mix(HORIZON, ZENITH, 1. - exp(-up * 3.3));
   tone = mix(tone, vec3(1.02, 1.01, .97), exp(-up * 12.) * .6);
-  return tone + SUN_TONE * (.16 * pow(glint, 6.) + .5 * pow(glint, 90.));
+  tone += SUN_TONE * (.16 * pow(glint, 6.) + .5 * pow(glint, 90.));
+  return uGlass > 0. ? mix(tone, mix(DUSK_HORIZON, DUSK_ZENITH, 1. - exp(-up * 4.2)), uGlass) : tone;
 }
-vec3 hazed(vec3 tone, vec3 d, float far) {
+float hazeReach(float low, float high, float far) {
+  float from = max(low, 0.);
+  float rise = max(high, 0.) - from;
+  float thick = exp(-from / THIN_AIR);
+  float mean = abs(rise) < 8. ? thick : THIN_AIR * (thick - exp(-(from + rise) / THIN_AIR)) / rise;
+  return far * mix(HIGH_AIR, 1., mean);
+}
+vec3 hazed(vec3 tone, vec3 eye, vec3 d, float far) {
   vec3 air = skyAt(normalize(vec3(d.x, max(d.y, .015), d.z)));
-  return mix(air * .86, tone, exp(-far / HAZE));
+  return mix(air * .86, tone, exp(-hazeReach(eye.y, eye.y + d.y * far, far) / HAZE));
 }
 `;
 
@@ -36,6 +51,7 @@ vec4 litAt(vec3 p) {
 export const AIR_GLSL = /* glsl */ `
 uniform vec2 uDamp;
 const float DAMP_REACH = 13000.;
+const float DAMP_TOP = 2400.;
 vec4 airLitAt(vec3 p) {
   vec3 off = (p - BOX_FROM) / BOX_SIZE;
   float inside = smoothstep(0., .05, min(min(off.x, off.z), min(1. - off.x, 1. - off.z)));
@@ -44,6 +60,7 @@ vec4 airLitAt(vec3 p) {
 vec3 airTone(vec4 lit) {
   return SUN_TONE * exp(-lit.r) * .8 + vec3(.47, .54, .66) * lit.b * .5 + vec3(.34, .44, .58) * lit.g * .2;
 }
+float dampAhead(vec3 eye, vec3 d) { return d.y > 0. ? min(DAMP_REACH, max(DAMP_TOP - eye.y, 0.) / d.y) : DAMP_REACH; }
 float clearAir(float far) { return exp(-min(far, DAMP_REACH) * uDamp.x); }
 vec3 airAhead(vec3 eye, vec3 d, float far) {
   float reach = min(far, DAMP_REACH);
@@ -56,11 +73,11 @@ vec3 airAhead(vec3 eye, vec3 d, float far) {
     sum += airTone(airLitAt(vec3(p.x, clamp(p.y, 60., 2500.), p.z))) * weight;
     whole += weight;
   }
-  return sum / whole;
+  return sum / whole * duskLight();
 }
 vec3 throughAir(vec3 tone, vec3 eye, vec3 d, float far) {
   vec3 near = uDamp.x > 0. ? mix(airAhead(eye, d, far), tone, clearAir(far)) : tone;
-  return hazed(near, d, max(far - DAMP_REACH * uDamp.y, 0.));
+  return hazed(near, eye, d, max(far - DAMP_REACH * uDamp.y, 0.));
 }
 `;
 
@@ -95,6 +112,7 @@ uniform vec4 uUp;
 uniform vec4 uDust;
 uniform vec4 uWall;
 uniform vec2 uCeiling;
+uniform vec2 uShaft;
 uniform float uCore;
 uniform float uTime;
 uniform float uStormTime;
@@ -110,6 +128,7 @@ const float BULGE = 640.;
 const vec2 MEAN = vec2(0., .5);
 const float CYCLE = 5.;
 const float HANG = 300.;
+const vec2 GIANT = vec2(260., 520.);
 const float SECTOR = 6.28319 / ${f(VORTICES)};
 const vec2 TAIL = vec2(.77, -.64);
 const float TAIL_LONG = 3000.;
@@ -195,8 +214,11 @@ vec2 skinned(vec3 p, vec2 off, float r, float radius, float grain) {
 float ringed(vec2 off, float y, float radius) {
   float turn = atan(off.y, off.x) + uSpin + y * .0022;
   float near = (fract(turn / SECTOR + .5) - .5) * SECTOR;
-  vec2 to = length(off) * vec2(cos(near), sin(near)) - vec2(radius * ${f(RING_SHARE)} * uWhirl.x, 0.);
-  return length(to) - radius * mix(1., mix(.22, .34, smoothstep(0., uFunnel.w, y)), uWhirl.x);
+  float giant = smoothstep(GIANT.x, GIANT.y, uFunnel.x);
+  float out_ = ${f(RING_SHARE)} * uWhirl.x;
+  vec2 to = length(off) * vec2(cos(near), sin(near)) - vec2(radius * out_, 0.);
+  float girth = mix(.22, .36, smoothstep(0., uFunnel.w, y)) * mix(1., .7, giant);
+  return length(to) - radius * mix(1., girth, smoothstep(0., .7, uWhirl.x));
 }
 const float SWEEP = 3.4;
 float dustRim(float h) { return uDust.y * (.5 + .55 * exp(-h * 3.2) + .22 * h); }
@@ -292,8 +314,8 @@ Field fieldAt(vec3 p, float grain, float rise) {
   float r = length(off);
   float funnel = p.y > uFunnel.z - 20. && p.y < uFunnel.w + 300. ? (r - radius) * .92 : 1e4;
   if (uWhirl.x > 0.) {
-    float low = smoothstep(uFunnel.w * .75, uFunnel.w * .3, p.y);
-    funnel = smin(mix(funnel, max(funnel, 30.) + 60., low * uWhirl.x), ringed(off, p.y, max(radius, uFunnel.x)), 40.);
+    float low = smoothstep(uFunnel.w * .62, uFunnel.w * .2, p.y);
+    funnel = smin(mix(funnel, max(funnel, 30.) + 60., low * uWhirl.x * smoothstep(GIANT.y, GIANT.x, uFunnel.x)), ringed(off, p.y, max(radius, uFunnel.x)), 40.);
   }
   funnel = min(funnel, 1e4);
   float torn = mix(.07, .46, uBend.w * smoothstep(.45, .02, p.y / uFunnel.w));
@@ -351,17 +373,24 @@ Field fieldAt(vec3 p, float grain, float rise) {
     stride = min(stride, tube * .8);
     gap = smin(gap, tube, 420. * smoothstep(.35, 1., p.y / uFunnel.w) + 8.);
   } else gap = min(gap, funnelGap + rough);
-  if (p.y < uCeiling.x) gap = max(gap, hollow);
+  if (p.y < uCeiling.x) gap = max(gap, mix(hollow, -1e4, smoothstep(.0, .25, uWhirl.x)));
   field.gap = gap;
   field.stride = max(stride, gap * .45);
   return field;
 }
+const float SHAFT = 560.;
+vec2 shaftAxis(float y) {
+  vec2 tower = uTower.xy + uTower.zw * uUp.z * max(y - uUp.x, 0.);
+  vec2 high = mix(uAxis.zw, tower, smoothstep(800., 5000., y)) + uShaft;
+  return mix(axisAt(y), high, smoothstep(uFunnel.w * .6, uFunnel.w * 1.6, y));
+}
+float shaftRadius(float y) { return max(mix(radiusAt(y), SHAFT, smoothstep(uFunnel.w * .95, uFunnel.w * 2.2, y)), 30.); }
 Field tubeAt(vec3 p, vec3 d, float grain) {
-  float radius = max(radiusAt(p.y), 20.);
-  vec2 axis = axisAt(p.y);
+  float radius = shaftRadius(p.y);
+  vec2 axis = shaftAxis(p.y);
   vec2 off = p.xz - axis;
   float r = length(off);
-  vec2 lean = (axisAt(p.y + 40.) - axis) / 40.;
+  vec2 lean = (shaftAxis(p.y + 40.) - axis) / 40.;
   float core = radius * uCore;
   float fold = core * .34;
   Field field = Field(core - fold - r, 9., .5, 0., 0., 0., 1., 1e4, 0.);

@@ -8,6 +8,7 @@ import { TOWER, WIND, leanOf } from '../parts/stormShape';
 const { cos, hypot, min, sin } = Math;
 
 export type Streams = 'warm' | 'cool';
+export type FamilyId = keyof typeof MIX;
 type Spot = readonly [x: number, y: number, z: number];
 
 export interface AirPaths {
@@ -15,11 +16,14 @@ export interface AirPaths {
   readonly points: number;
   readonly places: Float32Array;
   readonly kinds: readonly Streams[];
+  readonly families: readonly FamilyId[];
 }
 
-const POINTS = 96;
-const SECONDS_PER_POINT = { warm: 21, cool: 9 } as const;
+const POINTS = 128;
+const SECONDS_PER_POINT = { warm: 15, cool: 7 } as const;
+const SMOOTHINGS = 5;
 const TRIES_PER_POINT = 6;
+const PER_POINT = 4;
 const LOWEST_M = 70;
 const SEED = 23;
 const MIX = { inflow: 74, tornado: 14, rear: 30, rain: 34 } as const;
@@ -28,8 +32,8 @@ const ROOM = { perM: 0.11, leastM: 45, mostM: 620, upPerM: 0.05, rainM: 520 } as
 
 const TAU = Math.PI * 2;
 const INFLOW = { ms: 15, fromM: 5200, swirl: 0.5 } as const;
-const UPDRAFT = { ms: 38, wideM: 2100, edgeM: 4600, turnMs: 30 } as const;
-const ALOFT = { ms: 42, spreadMs: 23 } as const;
+const UPDRAFT = { ms: 36, wideM: 1700, edgeM: 5000, turnMs: 58 } as const;
+const ALOFT = { ms: 42, spreadMs: 36 } as const;
 
 function updraftAt(storm: StormState, y: number): readonly [number, number] {
   const drift = leanOf(storm) * (y - storm.baseM);
@@ -111,6 +115,7 @@ function rainWind(_storm: StormState, [x, y, z]: Spot): Spot {
 type Wind = (storm: StormState, spot: Spot) => Spot;
 
 interface Family {
+  readonly id: FamilyId;
   readonly kind: Streams;
   readonly count: number;
   readonly wind: Wind;
@@ -129,6 +134,7 @@ function onArc(fromDeg: number, toDeg: number, awayM: number, highM: number, sha
 
 const FAMILIES: readonly Family[] = [
   {
+    id: 'inflow',
     kind: 'warm',
     count: MIX.inflow,
     wind: warmWind,
@@ -137,6 +143,7 @@ const FAMILIES: readonly Family[] = [
       onArc(96, 178, 13_500 + 5500 * random(), 120 + 950 * random() ** 1.5, share),
   },
   {
+    id: 'tornado',
     kind: 'warm',
     count: MIX.tornado,
     wind: tornadoWind,
@@ -144,6 +151,7 @@ const FAMILIES: readonly Family[] = [
     start: (random, share) => onArc(70, 190, 3600 + 2200 * random(), 80 + 120 * random(), share),
   },
   {
+    id: 'rear',
     kind: 'cool',
     count: MIX.rear,
     wind: rearWind,
@@ -152,6 +160,7 @@ const FAMILIES: readonly Family[] = [
       onArc(238, 292, 8200 + 2600 * random(), 2300 + 2700 * random(), share),
   },
   {
+    id: 'rain',
     kind: 'cool',
     count: MIX.rain,
     wind: rainWind,
@@ -164,12 +173,21 @@ const FAMILIES: readonly Family[] = [
   },
 ];
 
-function trace(storm: StormState, { kind, wind, roomM }: Family, start: Spot): number[] {
-  const places: number[] = [];
+function smoothed(places: readonly number[]): readonly number[] {
+  const last = places.length - PER_POINT;
+  return places.map((place, at) =>
+    at < PER_POINT || at >= last
+      ? place
+      : (places[at - PER_POINT] + 2 * place + places[at + PER_POINT]) / 4,
+  );
+}
+
+function trace(storm: StormState, { kind, wind, roomM }: Family, start: Spot): readonly number[] {
   let spot = start;
   const step = SECONDS_PER_POINT[kind] / TRIES_PER_POINT;
+  const traced: number[] = [];
   for (let point = 0; point < POINTS; point += 1) {
-    places.push(...spot, roomM(spot));
+    traced.push(...spot, roomM(spot));
     for (let part = 0; part < TRIES_PER_POINT; part += 1) {
       const speed = wind(storm, spot);
       const [x, y, z] = spot;
@@ -180,18 +198,22 @@ function trace(storm: StormState, { kind, wind, roomM }: Family, start: Spot): n
       ];
     }
   }
+  let places: readonly number[] = traced;
+  for (let pass = 0; pass < SMOOTHINGS; pass += 1) places = smoothed(places);
   return places;
 }
 
 export function airPaths(storm: StormState): AirPaths {
   const random = seededRandom(SEED);
   const kinds: Streams[] = [];
+  const families: FamilyId[] = [];
   const places = FAMILIES.flatMap((family) =>
     Array.from({ length: family.count }, (_, index) => {
       kinds.push(family.kind);
+      families.push(family.id);
       const share = (index + random()) / family.count;
       return trace(storm, family, family.start(random, share));
     }),
   ).flat();
-  return { rows: kinds.length, points: POINTS, places: new Float32Array(places), kinds };
+  return { rows: kinds.length, points: POINTS, places: new Float32Array(places), kinds, families };
 }

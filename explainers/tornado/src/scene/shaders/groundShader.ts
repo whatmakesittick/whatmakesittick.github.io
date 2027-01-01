@@ -14,6 +14,7 @@ ${LIT_GLSL}
 ${AIR_GLSL}
 uniform highp sampler3D uNoise;
 uniform float uTime;
+uniform float uStormTime;
 uniform vec4 uAxis;
 uniform vec4 uWhirl;
 uniform vec4 uFunnel;
@@ -21,7 +22,8 @@ vec3 landLight(vec3 p, vec3 n, float through) {
   vec4 lit = airLitAt(vec3(p.x, max(p.y, 40.), p.z));
   float sun = .92 * exp(-lit.r * 1.2) + .03;
   float facing = max(mix(dot(n, uSun), .75, through), 0.);
-  return SUN_TONE * 3.1 * sun * facing + vec3(.34, .5, .82) * lit.g * .8 * (.5 + .5 * n.y) + vec3(.74, .76, .72) * lit.b * .95;
+  vec3 day = SUN_TONE * 3.1 * sun * facing + vec3(.34, .5, .82) * lit.g * .8 * (.5 + .5 * n.y) + vec3(.74, .76, .72) * lit.b * .95;
+  return day * duskLight();
 }
 vec2 inflow(vec2 p) {
   vec2 to = uAxis.xy - p;
@@ -89,14 +91,53 @@ uniform sampler2D uTurf;
 ${TONE_GLSL}
 varying vec3 vP;
 varying vec2 vRoad;
-${ASPHALT_GLSL}void main() {
+${ASPHALT_GLSL}const vec2 FIELD = vec2(804.7, 402.3);
+const float SECTION = 1609.3;
+float marked(float off, float half_, float pixel) { return smoothstep(half_ + pixel, half_ - pixel * .5, off) * min(1., half_ * 1.5 / pixel); }
+vec3 farmed(vec3 tone, vec2 p, float share) {
+  vec2 pixel = max(fwidth(p), vec2(.5));
+  float seen = share * smoothstep(700., 120., max(pixel.x, pixel.y));
+  if (seen <= 0.) return tone;
+  vec2 cell = floor(p / FIELD);
+  float own = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);
+  vec3 crop = own < .28 ? vec3(.19, .15, .085) : own < .62 ? vec3(.055, .1, .032) : vec3(.105, .115, .05);
+  crop *= .8 + .4 * fract(own * 37.);
+  vec2 edge = min(fract(p / FIELD), 1. - fract(p / FIELD)) * FIELD;
+  crop *= 1. - .3 * max(marked(edge.x, 4., pixel.x), marked(edge.y, 4., pixel.y));
+  vec2 road = abs(fract(p / SECTION + .5) - .5) * SECTION;
+  vec3 worked = mix(crop, vec3(.3, .25, .18), .8 * max(marked(road.x, 5., pixel.x), marked(road.y, 5., pixel.y)));
+  return mix(tone, worked, .7 * seen);
+}
+const float BUSH_ROOM = 8.;
+const vec3 BUSH = vec3(.03, .038, .02);
+vec3 bushy(vec3 tone, vec2 p, float aboveM) {
+  float pixel = max(max(fwidth(p.x), fwidth(p.y)), .01);
+  if (!(pixel < 5.) || aboveM < 4.) return tone;
+  float seen = smoothstep(4., 16., aboveM) * smoothstep(5., 1.5, pixel);
+  vec2 cell = floor(p / BUSH_ROOM);
+  vec3 own = fract(sin(vec3(dot(cell, vec2(12.9898, 78.233)), dot(cell, vec2(39.346, 11.135)), dot(cell, vec2(73.156, 52.235)))) * 43758.5453);
+  float wide = .25 + .75 * own.z * own.z;
+  float off = length(p - (cell + .2 + .6 * own.xy) * BUSH_ROOM);
+  float there = step(wavy(p / 310. + .7).g, .3 + .5 * fract(own.z * 31.));
+  return mix(tone, BUSH, .8 * seen * there * marked(off, wide, pixel));
+}
+const vec2 SHADOWS = vec2(9000., 17000.);
+float fairWeather(vec2 p) {
+  float share = smoothstep(SHADOWS.x, SHADOWS.y, length(p)) * smoothstep(90000., 60000., length(p));
+  if (share <= 0.) return 1.;
+  vec2 at = (p - vec2(14., -4.) * uStormTime) / 21000.;
+  float cover = wavy(at + .13).g * .7 + wavy(at * 3.1 + .4).g * .3;
+  return 1. - share * .62 * smoothstep(.5, .6, cover);
+}
+void main() {
   vec3 to = vP - cameraPosition;
   float far = length(to);
   vec3 d = to / far;
   vec2 p = vP.xz;
   float near = smoothstep(160., 12., far);
+  float here = landAt(p);
   float closer = patchShare(NEAR_BOX, p);
-  vec3 tone = landTone(p);
+  vec3 tone = farmed(landTone(p), p, 1. - patchShare(AROUND_BOX, p));
   vec3 turf = even(texture2D(uTurf, p / 6.1).rgb);
   vec3 wide = even(texture2D(uTurf, p.yx / 47. + .3).rgb);
   float fine = mix(1., dot(turf, vec3(.35, .5, .15)) / .115, uPainted);
@@ -106,7 +147,8 @@ ${ASPHALT_GLSL}void main() {
   float tuft = wavy(p / 5.3 + .6).b;
   float fresh = smoothstep(2600., 200., far);
   tone = grown(tone, patch_, clump, fresh);
-  tone *= mix(1., mix(.68, 1.24, tuft), fresh * .6) * mix(1., fine, .2 + .2 * near) * mix(1., rough, .35);
+  tone *= mix(1., mix(.84, 1.13, tuft), fresh * .6) * mix(1., fine, .2 + .2 * near) * mix(1., rough, .35);
+  tone = bushy(tone, p, cameraPosition.y - here);
   vec2 wind = inflow(p);
   float gust = gustAt(p, wind);
   float strength = clamp(length(wind) / 30., .12, 1.) * smoothstep(2600., 60., far);
@@ -114,7 +156,6 @@ ${ASPHALT_GLSL}void main() {
   tone *= 1. - .28 * smoothstep(48., 14., far);
   vec3 n = vec3(0., 1., 0.);
   float step_ = mix(${f(PATCHES.near.half / 160)}, 260., 1. - closer);
-  float here = landAt(p);
   n = normalize(vec3(here - landAt(p + vec2(step_, 0.)), step_, here - landAt(p + vec2(0., step_))));
   n = normalize(n + vec3((clump - .5) * .3, 0., (patch_ - .5) * .25) * fresh);
   float paved = 0.;
@@ -128,7 +169,7 @@ ${ASPHALT_GLSL}void main() {
     tone = mix(tone, asphalt(p, vRoad, far, near), paved);
     n = normalize(mix(n, vec3(0., 1., 0.), paved));
   }
-  vec3 light = landLight(vP, n, .4 * (1. - paved));
+  vec3 light = landLight(vP, n, .4 * (1. - paved)) * fairWeather(p);
   float backlit = pow(max(dot(d, uSun), 0.), 3.);
   tone *= 1. + .55 * backlit * (1. - paved);
   gl_FragColor = vec4(throughAir(tone * light, cameraPosition, d, far), 1.);
@@ -175,7 +216,7 @@ void main() {
   vec3 light = landLight(p, n, .45);
   float seedy = smoothstep(.62, 1., up) * step(.55, aPlace.z);
   vec3 tone = grown(landTone(at), wavy(at / 540. + .4).g, wild.g, 1.) * mix(.85, 1.2, aPlace.w);
-  tone = mix(tone, vec3(.3, .25, .13), seedy * .6);
+  tone = mix(tone, vec3(.24, .21, .11), seedy * .5 * smoothstep(40., 8., away));
   vec3 d = normalize(p - cameraPosition);
   tone *= mix(.68, 1.28, up) * (1. + .9 * pow(max(dot(d, uSun), 0.), 2.) + .7 * (gust - .5));
   vTone = tone * light;

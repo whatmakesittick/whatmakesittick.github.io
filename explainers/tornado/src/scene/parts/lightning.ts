@@ -28,6 +28,19 @@ export function flashAt(seconds: number): Flash {
   return strength > 0 ? { strength, turn: random() * Math.PI * 2, up: random() } : DARK;
 }
 
+const RIDE_FLASHES = [
+  { at: 7.75, strength: 0.8, turn: 0.9, up: 0.5 },
+  { at: 8.4, strength: 1, turn: 3.6, up: 0.3 },
+  { at: 9, strength: 0.7, turn: 5.4, up: 0.6 },
+] as const;
+
+export function rideFlashAt(seconds: number): Flash {
+  return RIDE_FLASHES.map(({ at, strength, ...place }) => ({
+    ...place,
+    strength: strength * swell(seconds - at),
+  })).reduce((brightest, flash) => (flash.strength > brightest.strength ? flash : brightest));
+}
+
 export function flashPlace({ turn, up }: Flash, from: Triple, outM: number, highM: number): Triple {
   return [from[0] + Math.cos(turn) * outM, from[1] + up * highM, from[2] + Math.sin(turn) * outM];
 }
