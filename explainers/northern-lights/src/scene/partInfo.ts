@@ -10,8 +10,8 @@ export const LEFT_LABEL_PARTS: readonly PartId[] = [
   'earth',
   'reconnection',
   'p2',
-  'p5',
   'p3',
+  'pole',
   'pinGillam',
   'pinReykjavik',
   'pinEdinburgh',
@@ -28,8 +28,8 @@ export const PART_INFO = partInfo(PART_IDS, LEFT_LABEL_PARTS);
 
 const COME_AND_GO: readonly PartId[] = [
   'reconnection',
-  'jet',
   'plasmoid',
+  'jet',
   'arc',
   'corona',
   'rays',
@@ -41,7 +41,8 @@ export function standsStill(id: string): boolean {
   return !COMING_AND_GOING.has(id);
 }
 
+const CLOSEST_TO_THE_EDGE: PartId = 'pole';
+
 export const STILL_PARTS_FIRST: readonly PartId[] = [
-  ...PART_IDS.filter(standsStill),
-  ...COME_AND_GO,
+  ...new Set([CLOSEST_TO_THE_EDGE, ...PART_IDS.filter(standsStill), ...COME_AND_GO]),
 ];
