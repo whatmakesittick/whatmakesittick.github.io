@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import type { Vec2 } from '../ids';
 import { secondsAt } from './clock';
-import { EDGE_LEVEL, FEET, bendTail, fluxAt, footLines, plasmoidLoops, traceLevel } from './flux';
+import { FEET, bendTail, fluxAt, footLines, traceLevel } from './flux';
 import type { FieldShape } from './flux';
 import { PROBES } from './scale';
 import { tailAt } from './tail';
 import { NIGHT_KMS, NOSE_RE, noseReOf } from './wind';
+
+const EDGE_LEVEL = 0.2236;
 
 function shapeAt(unit: number, kms = NIGHT_KMS, south = true): FieldShape {
   return { ...tailAt(unit, secondsAt(unit), south), noseRe: noseReOf(kms) };
@@ -63,11 +65,11 @@ describe('the magnetic field', () => {
     expect(longest(shapeAt(82))).toBeLessThan(longest(shapeAt(22)));
   });
 
-  it('crosses at the snap after it, and nowhere before', () => {
-    const [before, after] = [shapeAt(21.9), shapeAt(30)];
+  it('crosses at the snap from its first second, and nowhere before', () => {
+    const [before, after] = [shapeAt(20), shapeAt(30)];
     for (let at = 8; at < 40; at += 1) expect(axisSlope(at, before)).toBeGreaterThan(0);
     expect(axisSlope(17, after)).toBeGreaterThan(0);
-    expect(axisSlope(22, after)).toBeLessThan(0);
+    [shapeAt(22), after].forEach((shape) => expect(axisSlope(22, shape)).toBeLessThan(0));
   });
 
   it('wraps the bubble in closed lines until the cut has reached the last of them', () => {
@@ -78,21 +80,9 @@ describe('the magnetic field', () => {
     });
   });
 
-  it('lets a bubble with closed lines of its own go away', () => {
-    expect(plasmoidLoops(shapeAt(21))).toHaveLength(0);
-    const middles = [30, 38, 46].map((unit) => {
-      const loops = plasmoidLoops(shapeAt(unit));
-      expect(loops.length).toBeGreaterThan(0);
-      const xs = loops.flatMap(({ points }) => points.map(([x]) => x));
-      return (Math.min(...xs) + Math.max(...xs)) / 2;
-    });
-    expect(middles[1]).toBeLessThan(middles[0]);
-    expect(middles[2]).toBeLessThan(middles[1]);
-  });
-
   it('keeps the tail calm when the field of the wind points north', () => {
     const shape = shapeAt(40, NIGHT_KMS, false);
-    expect(plasmoidLoops(shape)).toHaveLength(0);
+    for (let at = 8; at < 40; at += 1) expect(axisSlope(at, shape)).toBeGreaterThan(0);
     expect(longest(shape)).toBeCloseTo(longest(shapeAt(0)), 0);
   });
 

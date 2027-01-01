@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { BurstReading } from '../ids';
-import { ARC_COUNT, ONSET_ARC, PATCH_ARC, arcsAt, burstAt } from './burst';
-import { CYCLE, unitAt } from './clock';
+import { ARC_COUNT, PATCH_ARC, arcsAt, burstAt } from './burst';
+import { CYCLE } from './clock';
+import { unitAt } from './clock.testkit';
 import { FLARE, KM_PER_DEGREE } from './scale';
 
 const at = (unit: number) => burstAt(unit, true);
@@ -59,8 +60,9 @@ describe('the arcs', () => {
   it('start as one arc with a faint companion', () => {
     const arcs = arcsAt(at(0));
     expect(arcs).toHaveLength(ARC_COUNT);
-    expect(arcs[ONSET_ARC]).toMatchObject({ northKm: 0, weight: 1 });
-    arcs.slice(1).forEach(({ weight }) => expect(weight).toBeLessThan(0.4));
+    const [onset, ...others] = arcs;
+    expect(onset).toMatchObject({ northKm: 0, weight: 1 });
+    others.forEach(({ weight }) => expect(weight).toBeLessThan(0.4));
   });
 
   it('fill the sky up to the poleward edge and end as patches in the south', () => {

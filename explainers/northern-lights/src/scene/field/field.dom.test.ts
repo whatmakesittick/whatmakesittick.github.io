@@ -1,5 +1,5 @@
 import { PerspectiveCamera, Scene } from 'three';
-import type { Mesh, Vector2 } from 'three';
+import type { Mesh, Vector2, Vector4 } from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MaterialLibrary } from '@core/scene/materials';
 import { runNow } from '@core/scene/pacing';
@@ -10,6 +10,7 @@ import type { Inputs } from '../../ids';
 import { CYCLE, OPENING, assemblyStateOf } from '../../model';
 import { cameraFor, onStage } from '../framing.testkit';
 import type { World, WorldResources } from '../worlds';
+import { EASE_S } from './constants';
 import { composeField } from '.';
 
 const WIND: Inputs = {
@@ -65,14 +66,14 @@ function open(own: Partial<WorldResources> = {}, inputs = WIND, unit = 4) {
   return { world, renderer, scenes, look };
 }
 
+function readingOf<Value>(scenes: readonly Scene[], name: string, uniform: string): Value {
+  const { material } = scenes[0].getObjectByName(name) as Mesh;
+  const { uniforms } = material as unknown as { uniforms: Record<string, { value: Value }> };
+  return uniforms[uniform].value;
+}
+
 function sheetOf(scenes: readonly Scene[]): number[] {
-  const lines = scenes[0].getObjectByName('lines') as Mesh;
-  const { uSheet } = (
-    lines.material as unknown as {
-      uniforms: Record<string, { value: { image: { data: Float32Array } } }>;
-    }
-  ).uniforms;
-  return [...uSheet.value.image.data];
+  return [...readingOf<{ image: { data: Float32Array } }>(scenes, 'lines', 'uSheet').image.data];
 }
 
 afterEach(() => {
@@ -121,6 +122,39 @@ describe('the field world', () => {
         expect(sheetOf(scenes).every(Number.isFinite), `${inputs.imf} ${unit}`).toBe(true);
       }),
     );
+  });
+
+  it('flashes at the snap, when the clock of the snap starts, and not before', () => {
+    const { world, scenes, look } = open({}, TAIL, 20);
+    look();
+    const flash = () => readingOf<Vector4>(scenes, 'spark', 'uKnot').z;
+    expect(flash()).toBe(0);
+    world.setState(assemblyStateOf(TAIL, 22, true));
+    expect(flash()).toBeGreaterThan(1);
+    world.setState(assemblyStateOf({ ...TAIL, imf: 'north' }, 22, true));
+    expect(flash()).toBe(0);
+  });
+
+  it('shows the spacecraft in the tail only, and lets them come and go softly', () => {
+    const { world, scenes, look } = open({ stillness: false });
+    look();
+    const shown = () =>
+      ['marks', 'booms', 'craft'].map((name) => {
+        expect(scenes[0].getObjectByName(name)?.visible).toBe(
+          readingOf<number>(scenes, name, 'uShown') > 0,
+        );
+        return readingOf<number>(scenes, name, 'uShown');
+      });
+    expect(shown()).toEqual([0, 0, 0]);
+    world.setState(assemblyStateOf(TAIL, 4, true));
+    expect(shown()).toEqual([0, 0, 0]);
+    world.update(EASE_S.craft / 2, 5);
+    shown().forEach((share) => expect(share).toBeCloseTo(0.5));
+    world.update(EASE_S.craft, 5);
+    expect(shown()).toEqual([1, 1, 1]);
+    world.setState(assemblyStateOf(WIND, 4, true));
+    world.update(EASE_S.craft, 5);
+    expect(shown()).toEqual([0, 0, 0]);
   });
 
   it('eases a new wind and rests afterwards', () => {

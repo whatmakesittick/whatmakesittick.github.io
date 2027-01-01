@@ -5,9 +5,9 @@ import { LabelRoom } from './labelRoom';
 
 const SIZE = { width: 400, height: 400, safe: { top: 0, right: 0, bottom: 0, left: 0 } } as const;
 
-function marker(x: number): Object3D {
+function marker(x: number, y = 0): Object3D {
   const anchor = new Object3D();
-  anchor.position.set(x, 0, -10);
+  anchor.position.set(x, y, -10);
   anchor.updateMatrixWorld();
   return anchor;
 }
@@ -63,6 +63,19 @@ describe('the room round the dots', () => {
       ]),
     );
     expect(areas().map(width)).toEqual([20]);
+  });
+
+  it('has a roof over a dot close to the top, so that its name slides down into the picture', () => {
+    const top = 10 * Math.tan(Math.PI / 6);
+    const { areas } = build(
+      new Map([
+        ['pole', marker(0, top * 0.9)],
+        ['oval', marker(2, top * 1.1)],
+      ]),
+    );
+    const roofs = areas().filter(({ bottom }) => bottom === 0);
+    expect(roofs).toHaveLength(1);
+    expect((roofs[0].left + roofs[0].right) / 2).toBeCloseTo(SIZE.width / 2);
   });
 
   it('is passed on only when a dot has moved', () => {

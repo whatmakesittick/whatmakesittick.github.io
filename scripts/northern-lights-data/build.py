@@ -2,6 +2,7 @@ import argparse
 import base64
 import io
 import json
+import re
 import struct
 import subprocess
 import warnings
@@ -10,7 +11,10 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-OUTPUT = Path('explainers/northern-lights/src/scene/geometry')
+SCENE = Path('explainers/northern-lights/src/scene')
+OUTPUT = SCENE / 'geometry'
+SMALL_GLOBE = SCENE / 'field/geometry/globe.data.ts'
+CORE_EARTH = Path('src/core/earth/earth.data.ts')
 Image.MAX_IMAGE_PIXELS = None
 
 LAND = dict(size=(2048, 1024), quality=50)
@@ -30,6 +34,10 @@ COAST_ROUNDS = 4
 
 FAINTEST, FAINTEST_FAR_SOUTH, FAR_SOUTH = 6.0, 4.6, -33
 UNKNOWN_COLOUR = 0.5
+
+CORE_STEP_DEG = dict(coast=0.04, cities=0.1)
+SMALL = dict(columns=144, rows=72, samples=4, cities=420)
+WIDEST_GAP = 254
 
 
 def webp(picture, quality):
@@ -168,12 +176,87 @@ def catalogue(path):
     return {'count': len(shown), 'stars': base64.b64encode(packed).decode()}
 
 
-def write(name, kind, reader, data):
-    path = OUTPUT / f'{name}.data.ts'
-    path.write_text(
-        f"import type {{ {kind} }} from './{reader}';\n\nexport const {name}Data: {kind} = {json.dumps(data)};\n"
-    )
+def core_earth():
+    text = CORE_EARTH.read_text()
+    return [
+        base64.b64decode(re.search(rf"{name}:\s*'([^']+)'", text).group(1))
+        for name in ('coast', 'cities')
+    ]
+
+
+class Packed:
+    def __init__(self, content):
+        self.content, self.at = content, 0
+
+    def more(self):
+        return self.at < len(self.content)
+
+    def byte(self):
+        self.at += 1
+        return self.content[self.at - 1]
+
+    def signed(self):
+        value, shift, byte = 0, 0, 0x80
+        while byte & 0x80:
+            byte = self.byte()
+            value |= (byte & 0x7F) << shift
+            shift += 7
+        return (value >> 1) ^ -(value & 1)
+
+    def points(self, count):
+        return np.cumsum([(self.signed(), self.signed()) for _ in range(count)], axis=0)
+
+
+def small_land(coast):
+    columns, rows, samples = SMALL['columns'], SMALL['rows'], SMALL['samples']
+    lon = -180 + (np.arange(columns * samples) + 0.5) * 360 / (columns * samples)
+    lat = -90 + (np.arange(rows * samples) + 0.5) * 180 / (rows * samples)
+    land = np.zeros((len(lat), len(lon)), bool)
+    packed = Packed(coast)
+    while packed.more():
+        ring = packed.points(packed.signed()) * CORE_STEP_DEG['coast']
+        for (x, y), (last_x, last_y) in zip(ring, np.roll(ring, 1, axis=0)):
+            for row in np.flatnonzero((y > lat) != (last_y > lat)):
+                land[row] ^= lon < (last_x - x) * (lat[row] - y) / (last_y - y) + x
+    share = land.reshape(rows, samples, columns, samples).mean(axis=(1, 3))
+    return np.packbits(share >= 0.5, bitorder='little').tobytes()
+
+
+def small_cities(cities):
+    packed, x, y, light = Packed(cities), 0, 0, {}
+    while packed.more():
+        x, y = x + packed.signed(), y + packed.signed()
+        column = min(SMALL['columns'] - 1, int(x * CORE_STEP_DEG['cities'] / 360 * SMALL['columns']))
+        row = int(y * CORE_STEP_DEG['cities'] / 180 * SMALL['rows'])
+        cell = row * SMALL['columns'] + column
+        light[cell] = light.get(cell, 0) + packed.byte() ** 2
+    brightest = sorted(light, key=light.get, reverse=True)[: SMALL['cities']]
+    most, last, pairs = light[brightest[0]], 0, []
+    for cell in sorted(brightest):
+        gap, last = cell - last, cell
+        while gap > WIDEST_GAP:
+            pairs += [255, 0]
+            gap -= 255
+        pairs += [gap, max(1, round(255 * (light[cell] / most) ** 0.5))]
+    return bytes(pairs)
+
+
+def small_globe():
+    coast, cities = core_earth()
+    parts = {'land': small_land(coast), 'cities': small_cities(cities)}
+    return {name: base64.b64encode(content).decode() for name, content in parts.items()}
+
+
+def tidy(path, text):
+    path.write_text(text)
     subprocess.run(['npx', 'prettier', '--write', '--log-level', 'warn', str(path)], check=True)
+
+
+def write(name, kind, reader, data):
+    tidy(
+        OUTPUT / f'{name}.data.ts',
+        f"import type {{ {kind} }} from './{reader}';\n\nexport const {name}Data: {kind} = {json.dumps(data)};\n",
+    )
     print(name, {key: len(value) for key, value in data.items() if isinstance(value, str)})
 
 
@@ -181,12 +264,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--earth', nargs=3, metavar=('MARBLE', 'NIGHT', 'ICE'))
     parser.add_argument('--stars', metavar='CATALOGUE')
+    parser.add_argument('--globe', action='store_true')
     given = parser.parse_args()
     OUTPUT.mkdir(parents=True, exist_ok=True)
     if given.earth:
         write('nightEarth', 'NightEarthPictures', 'nightEarthData', night_earth(*given.earth))
     if given.stars:
         write('stars', 'StarData', 'starData', catalogue(given.stars))
+    if given.globe:
+        tidy(SMALL_GLOBE, f'export const GLOBE = {json.dumps(small_globe())} as const;\n')
 
 
 if __name__ == '__main__':

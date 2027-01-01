@@ -10,6 +10,7 @@ import { standsStill } from './partInfo';
 const DOT_HALF_PX = 5;
 const OPEN_MARK_HALF_PX = 10;
 const MOVE_TOLERANCE_PX = 1;
+const ROOF = { within: 40, reach: 60, high: 100 } as const;
 
 export type RoomLabels = Pick<LabelLayer, 'anchors' | 'wanted' | 'isOccluded' | 'setObstacles'>;
 
@@ -22,6 +23,11 @@ function sameRects(a: readonly Rect[], b: readonly Rect[]): boolean {
         Math.abs(top - b[index].top) <= MOVE_TOLERANCE_PX,
     )
   );
+}
+
+function roofOver(across: number, down: number): Rect[] {
+  if (down < 0 || down > ROOF.within) return [];
+  return [{ left: across - ROOF.reach, right: across + ROOF.reach, top: -ROOF.high, bottom: 0 }];
 }
 
 export class LabelRoom {
@@ -62,6 +68,9 @@ export class LabelRoom {
     const half = isOpenMark(id) ? OPEN_MARK_HALF_PX : DOT_HALF_PX;
     const across = ((x + 1) / 2) * this.size.width;
     const down = ((1 - y) / 2) * this.size.height;
-    return [{ left: across - half, right: across + half, top: down - half, bottom: down + half }];
+    return [
+      { left: across - half, right: across + half, top: down - half, bottom: down + half },
+      ...roofOver(across, down),
+    ];
   }
 }

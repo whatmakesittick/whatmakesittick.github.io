@@ -8,7 +8,6 @@ export type FieldShape = Pick<
 > &
   Pick<WindReading, 'noseRe'>;
 
-export const EDGE_LEVEL = 0.2236;
 export const SURFACE_RE = 1;
 
 const DIPOLE_POWER = 1.5;
@@ -246,25 +245,4 @@ export function footLines(foot: Foot, shape: FieldShape): readonly FootLine[] {
   };
   const north = from(1);
   return north.end === 'earth' ? [north] : [north, from(-1)];
-}
-
-const LOOP_SHARES = [0.2, 0.45, 0.75] as const;
-const HALVINGS = 24;
-const LEAST_ISLAND = 1e-3;
-
-export function plasmoidLoops(shape: FieldShape): readonly FieldLine[] {
-  const middle = -shape.plasmoidRe * (shape.noseRe / NOSE_RE);
-  if (shape.island < LEAST_ISLAND || middle < FIELD_BOX.tailward) return [];
-  const inside = fluxAt(middle, 0, shape);
-  const rim = fluxAt(-shape.xLineRe * (shape.noseRe / NOSE_RE), 0, shape);
-  return LOOP_SHARES.map((share) => {
-    const level = inside + (rim - inside) * share;
-    let [low, high] = [0, FIELD_BOX.north / 2];
-    for (let count = 0; count < HALVINGS; count += 1) {
-      const half = (low + high) / 2;
-      if (fluxAt(middle, half, shape) < level) low = half;
-      else high = half;
-    }
-    return traceLevel([middle, low], 1, shape);
-  }).filter(({ end }) => end === 'loop');
 }

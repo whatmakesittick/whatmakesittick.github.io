@@ -87,7 +87,6 @@ export function burstAt(unit: number, south: boolean): BurstReading {
 }
 
 export const ARC_COUNT = 6;
-export const ONSET_ARC = 0;
 export const PATCH_ARC = 5;
 
 interface ArcShape {

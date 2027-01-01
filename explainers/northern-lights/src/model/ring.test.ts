@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CITY_IDS } from '../ids';
 import type { CityId, VerdictId } from '../ids';
 import { magneticOf } from './magnetic';
-import { edgeOf, hourAngleOf, outlookOf, polewardOf, ringAt, ringPlace, sunAt } from './ring';
+import { edgeOf, outlookOf, polewardOf, ringAt, ringPlace, sunAt } from './ring';
 import { CITIES, FLARE, MIDNIGHT_DEG } from './scale';
 
 const NIGHT = { kp: null, city: 'churchill', turned: false } as const;
@@ -39,7 +39,8 @@ describe('the auroral oval', () => {
     expect(ringPlace(ring, 0, 0).latitude).toBeCloseTo(58);
     expect(ringPlace(ring, 0, Math.PI).latitude).toBeCloseTo(66);
     expect(ringPlace(ring, 1, Math.PI).latitude).toBeGreaterThan(74);
-    expect(hourAngleOf(ring, ringPlace(ring, 0.5, 1.2))).toBeCloseTo(1.2);
+    const before = ringPlace(ring, 0.5, -Math.PI / 2);
+    expect(ring.midnightTurnDeg - before.turnDeg).toBeCloseTo(90);
   });
 });
 

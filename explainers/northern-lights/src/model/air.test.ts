@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { AIR_KM, airAt, thinnerAt } from './air';
+import { airAt, thinnerAt } from './air';
+
+const LOWEST_KM = 75;
+const HIGHEST_KM = 500;
 
 describe('the air above Churchill', () => {
   it.each([
@@ -13,7 +16,7 @@ describe('the air above Churchill', () => {
   });
 
   it('gets thinner all the way up', () => {
-    for (let km = AIR_KM.lowest; km < AIR_KM.highest; km += 1) {
+    for (let km = LOWEST_KM; km < HIGHEST_KM; km += 1) {
       expect(thinnerAt(km + 1)).toBeGreaterThan(thinnerAt(km));
     }
     expect(thinnerAt(100) / 2.2e6).toBeCloseTo(1, 1);

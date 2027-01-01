@@ -44,6 +44,10 @@ function pulseAt(seconds: number, { cut }: TailReading): number {
   return seconds > 0 && cut > 0 ? 1 - smoothstep(seconds, PULSE_FADES_S.from, PULSE_FADES_S.to) : 0;
 }
 
+function craftIn({ view }: AssemblyState): number {
+  return view === 'tail' ? 1 : 0;
+}
+
 export function* composeField(resources: WorldResources, first: AssemblyState): Steps<World> {
   const tracker = new ResourceTracker();
   const flow = yield* buildFlow();
@@ -75,6 +79,7 @@ export function* composeField(resources: WorldResources, first: AssemblyState): 
   const weather = new Fade(EASE_S.weather, resources.stillness, 1, quickToAnswer);
   const turned = new Fade(EASE_S.weather, resources.stillness, first.wind.south ? 1 : 0);
   const shown = new Fade(EASE_S.lines, resources.stillness, first.lines ? 1 : 0);
+  const craft = new Fade(EASE_S.craft, resources.stillness, craftIn(first));
   let state = first;
   let from: Weather = first;
   let current: Weather = first;
@@ -114,6 +119,7 @@ export function* composeField(resources: WorldResources, first: AssemblyState): 
     drawLines(Math.abs(turned.value * 2 - 1), turned.value > 0.5, travelRe);
     lines.uPulse.value = state.seconds / FIRST_LIGHT_S;
     lines.uFlash.value = pulseAt(state.seconds, tail);
+    snap.showCraft(craft.value);
     snap.setTime(state.seconds, wind.noseRe / NOSE_RE);
     plasma.show(state, current, travelRe);
     anchors.place({ ...state, tail, wind });
@@ -129,6 +135,7 @@ export function* composeField(resources: WorldResources, first: AssemblyState): 
     turned.aim(next.wind.south ? 1 : 0);
     state = next;
     shown.aim(next.lines ? 1 : 0);
+    craft.aim(craftIn(next));
     draw();
   };
   setState(first);
@@ -140,7 +147,7 @@ export function* composeField(resources: WorldResources, first: AssemblyState): 
     setState,
     update(deltaSeconds) {
       const moves =
-        [weather, turned, shown].filter((fade) => fade.advance(deltaSeconds)).length > 0;
+        [weather, turned, shown, craft].filter((fade) => fade.advance(deltaSeconds)).length > 0;
       if (moves) draw();
       return moves;
     },

@@ -9,6 +9,7 @@ const SHELL_SPOTS = { shock: 0.8, shield: -1.1 } as const;
 const WIND_SPOT = new Vector3(-16.5, 8, 0);
 const WIND_FIELD_SPOT = { x: -15, y: 9 } as const;
 const TAIL_SPOT: Vec2 = [-26, 7];
+const LOWER_RIM_RE = { jet: -1.5, plasmoid: -1.2 } as const;
 
 function shellPoint(reach: number, angle: number): Vector3 {
   const away = edgeRe(reach, angle);
@@ -35,10 +36,11 @@ export function buildAnchors(root: Group) {
     place({ tail, wind }: AssemblyState): void {
       const { noseRe, shockRe, south } = wind;
       const squeeze = noseRe / NOSE_RE;
-      const inTheSheet = (reach: number) => fieldToStage(bendTail([-reach * squeeze, 0], noseRe));
+      const inTheSheet = (reach: number, north = 0) =>
+        fieldToStage(bendTail([-reach * squeeze, north], noseRe));
       put('reconnection', inTheSheet(tail.xLineRe));
-      put('jet', inTheSheet(tail.jetRe));
-      put('plasmoid', inTheSheet(tail.plasmoidRe));
+      put('jet', inTheSheet(tail.jetRe, LOWER_RIM_RE.jet));
+      put('plasmoid', inTheSheet(tail.plasmoidRe, LOWER_RIM_RE.plasmoid));
       put('imf', new Vector3(WIND_FIELD_SPOT.x, WIND_FIELD_SPOT.y * (south ? -1 : 1), 0));
       put('bowShock', shellPoint(shockRe, SHELL_SPOTS.shock));
       put('magnetopause', shellPoint(noseRe, SHELL_SPOTS.shield));

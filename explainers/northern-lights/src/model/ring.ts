@@ -1,4 +1,4 @@
-import { toDegrees, toRadians } from '@core/math';
+import { toDegrees } from '@core/math';
 import type { CityId, Inputs, RingReading, Site, VerdictId } from '../ids';
 import { magneticOf } from './magnetic';
 import type { MagneticPlace } from './magnetic';
@@ -50,10 +50,6 @@ export function ringPlace(ring: RingBounds, share: number, afterMidnight: number
     latitude: edge + (poleward - edge) * share,
     turnDeg: ring.midnightTurnDeg + toDegrees(afterMidnight),
   };
-}
-
-export function hourAngleOf(ring: RingBounds, { turnDeg }: MagneticPlace): number {
-  return toRadians(turnDeg - ring.midnightTurnDeg);
 }
 
 export interface Outlook {

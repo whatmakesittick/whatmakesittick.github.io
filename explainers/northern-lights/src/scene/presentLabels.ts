@@ -1,7 +1,7 @@
 import type { LabelPolicy } from '@core/scene/presetBinder';
 import { CITY_PINS } from '../ids';
 import type { AssemblyState, PartId } from '../ids';
-import { CITIES, standFacts } from '../model';
+import { CITIES, phaseAt, standFacts } from '../model';
 import { siteOn } from './stage';
 
 export interface ShownPicture {
@@ -24,14 +24,13 @@ const UNCOUNTED: ReadonlySet<PartId> = new Set([
   'p4',
   'p5',
 ]);
-const BREAKUP_UNITS = { from: 50, to: 82 } as const;
 const RAYS_FROM = 0.5;
 const PATCHES_FROM = 0.4;
 const PINK_FROM_KEV = 8;
 const RED_TO_KEV = 12;
 const CUT_FROM = 0.01;
-const ISLAND_FROM = 0.005;
-const JET_S = 300;
+const ISLAND_FROM = 0.01;
+const JET_S = { from: 12, to: 300 } as const;
 const HORIZON_RADII = 1.02;
 
 function when(shown: boolean, ...parts: Parts): Parts {
@@ -39,8 +38,9 @@ function when(shown: boolean, ...parts: Parts): Parts {
 }
 
 function lightInTheSky({ unit, burst, wind, place }: AssemblyState): Parts {
-  if (!wind.south || unit < BREAKUP_UNITS.from) return ['arc'];
-  if (unit >= BREAKUP_UNITS.to) return when(burst.patch > PATCHES_FROM, 'patch');
+  const phase = wind.south ? phaseAt(unit) : 'quiet';
+  if (phase === 'fading') return when(burst.patch > PATCHES_FROM, 'patch');
+  if (phase !== 'breakup') return ['arc'];
   return [
     ...when(burst.ray > RAYS_FROM, 'rays'),
     ...when(standFacts(place.standKm).look === 'crown', 'corona'),
@@ -62,7 +62,6 @@ function curtainLabels({ light, burst }: AssemblyState, small: boolean): Parts {
           'green',
           ...when(energyKeV < RED_TO_KEV, 'red'),
           ...when(energyKeV > PINK_FROM_KEV, 'pinkHem'),
-          ...when(!small, 'violet'),
         ]
       : [filter];
   return small
@@ -86,7 +85,7 @@ function tailLabels({ tail, seconds }: AssemblyState, small: boolean): Parts {
   if (small) return [...knot, 'p1', 'p2'];
   return [
     ...knot,
-    ...when(cut && seconds <= JET_S, 'jet'),
+    ...when(cut && seconds >= JET_S.from && seconds <= JET_S.to, 'jet'),
     ...when(tail.island > ISLAND_FROM, 'plasmoid'),
     'p1',
     'p2',
@@ -130,7 +129,7 @@ export const HOLD_UNITS = 0.3;
 const ROUNDING = 1e-6;
 const NO_LABELS: ReadonlySet<string> = new Set();
 
-function situationOf({ state, small, closed }: ShownPicture): string {
+function situationOf({ state, small, closed, eye }: ShownPicture): string {
   const { view, lines, wind, place, light, ring } = state;
   return [
     view,
@@ -143,6 +142,7 @@ function situationOf({ state, small, closed }: ShownPicture): string {
     light.filter,
     ring.city,
     ring.midnightDeg,
+    view === 'ring' && facesTheEye(state, eye),
   ].join(' ');
 }
 

@@ -81,6 +81,7 @@ describe('the names in a picture', () => {
     expect(names({ ...CURTAIN, energyStep: 0 })).toEqual(expect.arrayContaining(['green', 'red']));
     expect(names({ ...CURTAIN, energyStep: 19 })).toContain('pinkHem');
     expect(names({ ...CURTAIN, energyStep: 19 })).not.toContain('red');
+    expect(names(CURTAIN)).not.toContain('violet');
     expect(names({ ...CURTAIN, filter: 'violet' })).toContain('violet');
     expect(names({ ...CURTAIN, filter: 'violet' })).not.toContain('green');
   });
@@ -96,10 +97,11 @@ describe('the names in a picture', () => {
   });
 
   it('name the reconnection and what it throws out only while the tail breaks', () => {
-    expect(names(TAIL, 10)).toEqual(['p1', 'p2', 'p3', 'p4', 'p5']);
+    expect(names(TAIL, 20)).toEqual(['p1', 'p2', 'p3', 'p4', 'p5']);
+    expect(names(TAIL, 22)).toEqual(['reconnection', 'p1', 'p2', 'p3', 'p4', 'p5']);
     expect(names(TAIL, 26)).toEqual(expect.arrayContaining(['reconnection', 'jet', 'plasmoid']));
     expect(names({ ...TAIL, imf: 'north' }, 26)).toEqual(['p1', 'p2', 'p3', 'p4', 'p5']);
-    expect(onPhone(TAIL, 26)).toEqual(['reconnection', 'p1', 'p2']);
+    [22, 26].forEach((unit) => expect(onPhone(TAIL, unit)).toEqual(['reconnection', 'p1', 'p2']));
   });
 });
 
@@ -149,6 +151,17 @@ describe('the names on the stage', () => {
           .forEach((at, index) => expect(at - changes[index]).toBeGreaterThan(HOLD_UNITS - 0.01));
       }),
     );
+  });
+
+  it('add the city as soon as the turn has brought it to the eye', () => {
+    const { labels, last } = presented();
+    const shown = picture({ ...RING, city: 'newYork', turned: true }, 52);
+    const [x, y, z] = shown.eye;
+    labels.refresh(picture({ ...RING, city: 'tokyo', turned: true }, 52));
+    labels.refresh({ ...shown, eye: [-x, -y, -z] });
+    expect(last()).not.toContain('pinNewYork');
+    labels.refresh(shown);
+    expect(last()).toContain('pinNewYork');
   });
 
   it('change at once when the reader changes the picture', () => {

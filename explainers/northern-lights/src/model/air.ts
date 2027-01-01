@@ -1,3 +1,5 @@
+import { EARTH_KM } from './scale';
+
 export interface Air {
   readonly nitrogen: number;
   readonly oxygenPairs: number;
@@ -37,10 +39,7 @@ const MASS = { nitrogen: 28, oxygenPairs: 32, oxygen: 16 } as const;
 const ATOMIC_MASS_G = 1.6605e-24;
 const BOLTZMANN = 1.380649e-16;
 const GRAVITY_CM = 980.665;
-const EARTH_KM = 6371;
 const GROUND_G_PER_CM3 = 1.225e-3;
-
-export const AIR_KM = { lowest: ROWS[0][0], highest: ROWS[ROWS.length - 1][0] } as const;
 
 export function airAt(km: number): Air {
   const found = ROWS.findIndex(([height]) => height >= km);
