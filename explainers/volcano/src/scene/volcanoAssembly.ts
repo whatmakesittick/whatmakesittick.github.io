@@ -197,6 +197,7 @@ export function* composeVolcano(
       if (moving) riders.place();
       if (stillness || !(moves(state) || (playing && breathes(state)))) return moving;
       units.forEach((unit) => unit.run?.(deltaSeconds));
+      film.breathe(air.uniforms.uTime.value);
       return true;
     },
     labelAnchors: () => anchors,

@@ -1,6 +1,6 @@
-import type { WebGLRenderTarget, WebGLRenderer } from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import { Color } from 'three';
+import type { Mesh, ShaderMaterial, WebGLRenderTarget, WebGLRenderer } from 'three';
 import type { Viewport } from '@core/scene/viewport';
 import { VolcanoFilm } from './film';
 import { undeveloped } from './shaders/filmShader';
@@ -70,6 +70,14 @@ describe('the film', () => {
       null,
     ]);
     expect(renderer.autoClear).toBe(true);
+  });
+
+  it('moves the hot air with the clock of the scene', () => {
+    const { film, renderer } = setUp();
+    film.breathe(12.5);
+    film.develop(renderer);
+    const sheet = vi.mocked(renderer.render).mock.calls.at(-1)![0].children[0] as Mesh;
+    expect((sheet.material as ShaderMaterial).uniforms.uClock.value).toBe(12.5);
   });
 
   it('compiles its steps ahead and leaves the viewport at the end', async () => {

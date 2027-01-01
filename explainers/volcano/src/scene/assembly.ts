@@ -12,13 +12,17 @@ import { composeVolcano } from './volcanoAssembly';
 
 export type Compile = (object: Object3D) => void;
 
+export interface LiveFilm extends Dial {
+  breathe(seconds: number): void;
+}
+
 export interface AssemblyResources {
   materials: MaterialLibrary;
   textures: SceneTextures;
   software: boolean;
   small: boolean;
   stillness: boolean;
-  film: Dial;
+  film: LiveFilm;
 }
 
 export interface Assembly {

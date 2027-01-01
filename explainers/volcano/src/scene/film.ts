@@ -12,9 +12,10 @@ import {
 import type { WebGLRenderer } from 'three';
 import type { Film, Viewport } from '@core/scene/viewport';
 import { coveringTriangle } from './geometry/fullscreen';
-import type { Dial } from './parts/pace';
+import type { LiveFilm } from './assembly';
 import {
   DEVELOP_FRAGMENT,
+  DEVELOP_VERTEX,
   FILM_VERTEX,
   SHRINK_FRAGMENT,
   SPREAD_FRAGMENT,
@@ -39,7 +40,7 @@ function lightTarget(samples = 0, depthBuffer = false): WebGLRenderTarget {
   });
 }
 
-export class VolcanoFilm implements Film, Dial {
+export class VolcanoFilm implements Film, LiveFilm {
   readonly target: WebGLRenderTarget;
   private readonly halves = Array.from({ length: LEVELS }, () => lightTarget());
   private readonly geometry = coveringTriangle();
@@ -68,11 +69,13 @@ export class VolcanoFilm implements Film, Dial {
   });
   private readonly last = new ShaderMaterial({
     ...flat,
-    vertexShader: FILM_VERTEX,
+    vertexShader: DEVELOP_VERTEX,
     fragmentShader: DEVELOP_FRAGMENT,
     uniforms: {
       uImage: { value: null },
       uGlow: { value: null },
+      uWide: { value: null },
+      uClock: { value: 0 },
       uHalo: { value: HALO },
       uWhole: { value: WHOLE },
       uFrame: { value: 0 },
@@ -121,6 +124,10 @@ export class VolcanoFilm implements Film, Dial {
     return this.goTo(this.level - 1);
   }
 
+  breathe(seconds: number): void {
+    this.last.uniforms.uClock.value = seconds;
+  }
+
   develop(renderer: WebGLRenderer): void {
     const { autoClear } = renderer;
     renderer.autoClear = false;
@@ -133,6 +140,7 @@ export class VolcanoFilm implements Film, Dial {
     for (let level = LEVELS - 1; level > 0; level -= 1)
       this.print(renderer, spread, halves[level], halves[level - 1]);
     last.uniforms.uGlow.value = halves[0].texture;
+    last.uniforms.uWide.value = halves[LEVELS - 1].texture;
     last.uniforms.uFrame.value = (last.uniforms.uFrame.value + 1) % GRAIN_FRAMES;
     last.uniforms.uView.value.copy(this.size);
     this.print(renderer, last, this.target, null);

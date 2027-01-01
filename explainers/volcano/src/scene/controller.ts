@@ -9,7 +9,7 @@ import { whenIdle } from '@core/scene/warmUp';
 import type { AreaShape, AssemblyState, CameraView } from '../ids';
 import { BLOCK, CAMERA, CUT_Z, followsPipe } from '../model';
 import { prefersReducedMotion } from '../reducedMotion';
-import type { Assembly } from './assembly';
+import type { Assembly, LiveFilm } from './assembly';
 import { CameraGlide } from './cameraGlide';
 import { SHOTS, areaShape, viewPose, watchesTheGround } from './cameraViews';
 import { loadPictures } from './geometry/pictures';
@@ -18,7 +18,6 @@ import { loadSummit } from './geometry/summitGround';
 import type { Cover } from './labelRoom';
 import { isSmall } from './presentLabels';
 import type { ShownPicture } from './presentLabels';
-import type { Dial } from './parts/pace';
 import { Ride, SEEN_FROM_THE_RIDE } from './ride';
 import type { RideReading } from './ride';
 
@@ -71,7 +70,7 @@ function reportMissingPictures(error: unknown): void {
 export class VolcanoController {
   readonly views: ViewFramer = { frame: (_view, animate) => this.frameAgain(animate) };
   private readonly dependencies: VolcanoControllerDependencies;
-  private readonly film: Dial;
+  private readonly film: LiveFilm;
   private readonly still = prefersReducedMotion();
   private readonly anchor = new Object3D();
   private readonly removers: readonly (() => void)[];
@@ -90,7 +89,7 @@ export class VolcanoController {
   private cancelIdleWork: () => void = () => {};
   private generation = 0;
 
-  constructor(dependencies: VolcanoControllerDependencies, film: Dial) {
+  constructor(dependencies: VolcanoControllerDependencies, film: LiveFilm) {
     const { rig, viewport } = dependencies;
     const canvas = viewport.renderer.domElement;
     this.dependencies = dependencies;
