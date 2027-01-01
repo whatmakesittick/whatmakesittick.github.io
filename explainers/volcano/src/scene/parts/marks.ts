@@ -28,6 +28,7 @@ import {
 } from '../../model';
 import type { AssemblyState, CameraView, Point } from '../../ids';
 import { DRAWING } from '../../theme';
+import { watchesTheGround } from '../cameraViews';
 import { LAYERS } from '../constants';
 import {
   DOT_FRAGMENT,
@@ -249,14 +250,15 @@ export function buildSwelling(context: PartContext, riders: Riders): Marks {
     root.add(post);
     return arrow;
   });
-  named(context, 'groundLift', arrows[0], [0, 1, 0]);
-  const [nearest] = arrows;
+  const [nearest, across] = arrows;
+  const label = named(context, 'groundLift', across, [0, 1, 0]);
   const level = buildLevel(context);
   root.add(level);
   return {
     root,
     setState({ show, phase, minutes, tilt, look, view }: AssemblyState) {
       root.visible = show.ground;
+      (watchesTheGround({ view, phase }) ? nearest : across).add(label);
       level.visible = look === 'cut' && LEVEL_VIEWS.includes(view);
       const rests = phase === 'overflow';
       const sinks = phase === 'fountain' || (phase === 'stop' && minutes < MOMENTS.out);
@@ -267,6 +269,7 @@ export function buildSwelling(context: PartContext, riders: Riders): Marks {
         arrow.position.y = sinks ? 1.9 : 0;
         arrow.visible = !rests && (look === 'whole' || view === 'upper' || arrow !== nearest);
       });
+      label.visible = nearest.visible;
     },
   };
 }

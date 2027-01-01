@@ -103,6 +103,17 @@ describe('the scene of the volcano', () => {
     expect(isShown(label())).toBe(false);
   });
 
+  it('names the arrow at the cut in the quiet days and the one across the crater later', () => {
+    const arrowX = (unit: number): number => {
+      show({ preset: 'forecast' }, unit);
+      const label = assembly.labelAnchors().get('groundLift') as Object3D;
+      expect(isShown(label)).toBe(true);
+      return label.parent?.parent?.position.x ?? 0;
+    };
+    build({ preset: 'forecast' }, QUIET_UNIT);
+    expect(arrowX(QUIET_UNIT)).toBeLessThan(arrowX(90));
+  });
+
   it('stands still for a reader who asked for less motion', () => {
     build({ look: 'whole', view: { ...OPENING.view, cloud: false } }, 72, true);
     assembly.update(FRAME, DISTANCE);
