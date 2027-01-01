@@ -4,18 +4,25 @@ export const STREAM_VERTEX = /* glsl */ `
 ${AXIS_GLSL}
 uniform highp sampler2D uPaths;
 uniform float uTime;
-uniform vec3 uShown;
+uniform vec4 uShown;
+uniform float uGlass;
 uniform float uBase;
 uniform vec2 uPixel;
+uniform float uLeast;
+uniform float uNear;
+uniform float uEnd;
+uniform vec4 uTower;
 attribute vec4 aSeed;
 attribute vec3 aKind;
 varying float vSide;
 varying float vShown;
 varying vec3 vTone;
 const vec3 WARM = vec3(.98, .36, .06);
-const vec3 WARM_HIGH = vec3(.95, .55, .26);
-const vec3 COOL = vec3(.1, .4, 1.05);
+const vec3 WARM_HIGH = vec3(1., .47, .15);
+const vec3 COOL = vec3(.2, .56, 1.25);
 const vec3 RING = vec3(1.25, .8, .3);
+const vec3 SINKING = vec3(.45, .75, 1.3);
+const float SINK_TAIL = .22;
 const float TAIL = .065;
 const float RING_TAIL = .3;
 vec4 tap(float point, float last) { return texelFetch(uPaths, ivec2(int(clamp(point, 0., last)), int(aKind.y)), 0); }
@@ -41,30 +48,40 @@ vec3 ringAt(float along) {
   float turn = aSeed.z * 6.2832 - along * 6.2832 * .8;
   return vec3(axisAt(y) + r * vec2(cos(turn), sin(turn)), y + along * uBase * .12).xzy;
 }
+vec3 sinkAt(float along) {
+  float y = mix(uFunnel.w * .92, 60. + 120. * aSeed.y, along);
+  float r = radiusAt(y) * (.08 + .3 * sqrt(aSeed.x));
+  float turn = aSeed.z * 6.2832 - along * 4.5;
+  return vec3(axisAt(y) + r * vec2(cos(turn), sin(turn)), y).xzy;
+}
+vec3 placeAt(float along) { return aKind.x > 2.5 ? sinkAt(along) : aKind.x > 1.5 ? ringAt(along) : flowAt(along); }
 void main() {
-  bool ring = aKind.x > 1.5;
-  float tail = ring ? RING_TAIL : TAIL * aKind.z;
-  float pace = ring ? uWhirl.z / (max(uWhirl.y, 60.) * 6.2832 * .8) * .55 : 1. / aKind.z * .022;
+  bool sinks = aKind.x > 2.5;
+  bool ring = aKind.x > 1.5 && !sinks;
+  bool flows = aKind.x < 1.5;
+  float tail = ring ? RING_TAIL : sinks ? SINK_TAIL : TAIL * aKind.z * uNear;
+  float pace = sinks ? .16 : ring ? uWhirl.z / (max(uWhirl.y, 60.) * 6.2832 * .8) * .55 : 1. / aKind.z * .022;
   float head = fract(aSeed.w + uTime * pace) * (1. + tail);
   float along = head - tail * (1. - position.x);
   float inside = clamp(along, 0., 1.);
-  vec3 here = ring ? ringAt(inside) : flowAt(inside);
-  vec3 ahead = ring ? ringAt(inside + .004) : flowAt(min(inside + .006, 1.));
-  vec3 before = ring ? here : flowAt(max(inside - .006, 0.));
+  vec3 here = placeAt(inside);
+  vec3 ahead = placeAt(flows ? min(inside + .006, 1.) : inside + .004);
+  vec3 before = flows ? flowAt(max(inside - .006, 0.)) : here;
   vec4 clip = projectionMatrix * viewMatrix * vec4(here, 1.);
   vec4 next = projectionMatrix * viewMatrix * vec4(ahead, 1.);
   vec4 last = projectionMatrix * viewMatrix * vec4(before, 1.);
   vec2 way = (next.xy / max(next.w, .1) - last.xy / max(last.w, .1)) / uPixel;
   way = normalize(way + vec2(1e-5, 0.));
   float body = smoothstep(0., .55, position.x) * smoothstep(1., .9, position.x);
-  float wide = clamp((ring ? 9. : 46.) * projectionMatrix[1][1] / max(clip.w, 1.) / uPixel.y, 1.2, ring ? 2.4 : 3.2) * mix(.35, 1., body);
+  float wide = clamp((flows ? 30. : 7.) * projectionMatrix[1][1] / max(clip.w, 1.) / uPixel.y, uLeast, uLeast * 2.) * mix(.35, 1., body);
   clip.xy += vec2(-way.y, way.x) * position.y * wide * uPixel * clip.w;
   gl_Position = clip.w < 1. ? vec4(0., 0., 2., 1.) : clip;
   vSide = position.y;
   float span = ring ? smoothstep(4., 16., uWhirl.y * projectionMatrix[1][1] / max(clip.w, 1.) / uPixel.y) : 1.;
-  float ends = span * smoothstep(0., .05, along) * smoothstep(1., .9, along);
-  vShown = body * ends * (.45 + .55 * fract(aSeed.w * 7.3)) * (ring ? uShown.z : aKind.x > .5 ? uShown.y : uShown.x);
-  vTone = ring ? RING : aKind.x > .5 ? COOL : mix(WARM, WARM_HIGH, smoothstep(5000., 11000., here.y));
+  float down = dot(here.xz - uTower.xy, uTower.zw);
+  float ends = span * smoothstep(uEnd, uEnd * .6, down) * smoothstep(0., .05, along) * smoothstep(1., .9, along);
+  vShown = body * ends * (.45 + .55 * fract(aSeed.w * 7.3)) * (sinks ? uShown.w : ring ? uShown.z : aKind.x > .5 ? uShown.y : uShown.x);
+  vTone = sinks ? SINKING : ring ? RING : aKind.x > .5 ? COOL : mix(WARM, WARM_HIGH, smoothstep(5000., 11000., here.y));
 }
 `;
 
@@ -72,6 +89,7 @@ export const STREAM_FRAGMENT = /* glsl */ `
 uniform sampler2D uOld;
 uniform sampler2D uOldFar;
 uniform vec2 uPixel;
+uniform float uGlass;
 varying float vSide;
 varying float vShown;
 varying vec3 vTone;
@@ -83,6 +101,6 @@ void main() {
   float soft = 1. - vSide * vSide;
   float share = vShown * soft * (1. - clamp(hidden, 0., 1.));
   if (share < .004) discard;
-  gl_FragColor = vec4(vTone * share, share * .94);
+  gl_FragColor = vec4(vTone * share * mix(1., .95, uGlass), share * mix(.94, .62, uGlass));
 }
 `;

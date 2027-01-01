@@ -1,9 +1,10 @@
 import { smoothstep } from '@core/math';
 import type { AssemblyState } from '../ids';
-import { rideStageAt } from '../model';
+import { rideStageAt, touchesGround } from '../model';
 import type { SkyState } from './parts/skyState';
 
-const DUST = { least: 50, perWide: 0.16, most: 320 } as const;
+const DUST = { least: 50, perWide: 0.16, most: 150, thickM: 700 } as const;
+const FLAT = { from: 800, full: 2200, share: 0.8 } as const;
 const SINKS_FROM = 0.5;
 const BAND = { from: 1200, gone: 1800 } as const;
 const FLASHING: ReadonlySet<string> = new Set(['inside', 'storm']);
@@ -26,7 +27,7 @@ export function skyStateOf(state: AssemblyState, stillness: boolean): SkyState {
       anvilM: storm.anvilM,
       rain: storm.rain,
       veil: tornado.rainWrap,
-      wall: 1,
+      wall: 1 - FLAT.share * smoothstep(tornado.headM, FLAT.from, FLAT.full),
       slot: 1,
       glass,
       flashes: !stillness && isFlashing(state) ? 1 : 0,
@@ -46,12 +47,16 @@ export function skyStateOf(state: AssemblyState, stillness: boolean): SkyState {
       split: tornado.vortices > 1 ? tornado.split : 0,
       windMs: tornado.windMs,
     },
-    dust: { amount: tornado.dust, wideM: tornado.dustM, highM: dustHighM(tornado.dustM) },
+    dust: {
+      amount: tornado.dust * Math.min(1, DUST.thickM / Math.max(tornado.dustM, 1)),
+      wideM: tornado.dustM,
+      highM: dustHighM(tornado.dustM),
+    },
     air: {
       warm: air.shown * air.warm,
       cool: air.shown * air.cool,
       ring: view === 'ring' ? 0 : air.shown * (1 - smoothstep(tornado.ringM, BAND.from, BAND.gone)),
-      sinking: air.shown * (tornado.sinking > SINKS_FROM ? 1 : 0),
+      sinking: tornado.sinking > SINKS_FROM && touchesGround(tornado) ? air.shown : 0,
     },
     sun: { azimuthDeg: sun.azimuthDeg, elevationDeg: sun.elevationDeg },
   };

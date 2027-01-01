@@ -1,6 +1,7 @@
 import {
   BoxGeometry,
   BufferAttribute,
+  BufferGeometry,
   Color,
   CylinderGeometry,
   Euler,
@@ -12,8 +13,8 @@ import {
   Shape,
   Vector3,
 } from 'three';
-import type { BufferGeometry, IUniform } from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import type { IUniform } from 'three';
+import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Point } from '../../ids';
 import { SOLID_FRAGMENT, SOLID_VERTEX } from './solidShader';
 
@@ -26,6 +27,12 @@ export interface Coat {
 export type Turn = readonly [x: number, y: number, z: number];
 
 const STRAIGHT: Turn = [0, 0, 0];
+const CREASE_RAD = 0.62;
+
+interface Skin {
+  readonly around: Point;
+  readonly closed?: boolean;
+}
 
 export class Solid {
   private readonly parts: BufferGeometry[] = [];
@@ -78,6 +85,34 @@ export class Solid {
       places.setX(at, places.getX(at) * taper(places.getY(at)));
     geometry.computeVertexNormals();
     return this.add(geometry, coat);
+  }
+
+  skin(rings: readonly (readonly Point[])[], coat: Coat, { around, closed }: Skin): this {
+    const places: number[] = [];
+    const face = (a: Point, b: Point, c: Point) => {
+      const [low, side, other] = [a, b, c].map((corner) => new Vector3(...corner));
+      const normal = side.clone().sub(low).cross(other.clone().sub(low));
+      const isOut = normal.dot(low.clone().sub(new Vector3(...around))) > 0;
+      (isOut ? [a, b, c] : [a, c, b]).forEach((corner) => places.push(...corner));
+    };
+    const count = rings[0].length;
+    rings.slice(1).forEach((ring, at) => {
+      const last = rings[at];
+      for (let n = 0; n < (closed ? count : count - 1); n += 1) {
+        const next = (n + 1) % count;
+        face(last[n], ring[n], last[next]);
+        face(last[next], ring[n], ring[next]);
+      }
+    });
+    if (closed)
+      [rings[0], rings[rings.length - 1]].forEach((ring) => {
+        for (let n = 1; n < count - 1; n += 1) face(ring[0], ring[n], ring[n + 1]);
+      });
+    const geometry = new BufferGeometry().setAttribute(
+      'position',
+      new BufferAttribute(new Float32Array(places), 3),
+    );
+    return this.add(toCreasedNormals(geometry, CREASE_RAD), coat);
   }
 
   build(): BufferGeometry {

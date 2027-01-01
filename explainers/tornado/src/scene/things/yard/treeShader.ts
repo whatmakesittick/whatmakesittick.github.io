@@ -87,7 +87,8 @@ void main() {
   vP = middle + (right * at.x * stretch.x + up * at.y * stretch.y) * aLeaf.w;
   vec3 heart = stand.xyz + vec3(0., stand.w * .62, 0.);
   vec3 out_ = aLeaf.xyz - heart;
-  vN = normalize(out_ / stand.w + vec3(0., .35, 0.) + (right * at.x + up * at.y) * .25);
+  vec3 puff = vec3(sin(dot(aLeaf.xyz, vec3(1.1, .7, .9))), cos(dot(aLeaf.xyz, vec3(.8, 1.3, .6))), sin(dot(aLeaf.xyz, vec3(.6, .9, 1.4)) + 2.));
+  vN = normalize(out_ / stand.w * 1.4 + vec3(0., .3, 0.) + puff * .28 + (right * at.x + up * at.y) * .3);
   vDeep = clamp(length(out_ * vec3(1., .8, 1.)) / (stand.w * .36), 0., 1.);
   vAt = position.xy;
   vSeed = aTwig.y;
@@ -108,7 +109,7 @@ void main() {
   if (length(vAt) > 1.) discard;
   float kept = 0.;
   float tint = 0.;
-  vec2 q = vAt * 3.4 + vSeed * 31.;
+  vec2 q = vAt * 5.2 + vSeed * 31.;
   vec2 base = floor(q);
   for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
     vec2 cell = base + vec2(float(i), float(j));
@@ -117,14 +118,16 @@ void main() {
     float turn = toss.x * 6.283;
     off = mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * off;
     float leaf = length(off * vec2(1.35, 2.7) + vec2(0., off.x * off.x));
-    if (leaf < .82 && length((cell + toss - vSeed * 31.) / 3.4) < .86 && kept < toss.y + .01) {
+    if (leaf < .82 && length((cell + toss - vSeed * 31.) / 5.2) < .7 + .25 * toss.x && kept < toss.y + .01) {
       kept = toss.y + .01;
       tint = toss.y + .25 * (1. - leaf);
     }
   }
   if (kept <= 0.) discard;
-  vec3 tone = mix(vec3(.028, .05, .012), vec3(.085, .125, .032), tint);
-  float open_ = mix(.3, 1., vDeep * vDeep);
+  float clump = texture(uNoise, vP * .16).g + .4 * (texture(uNoise, vP * .5).g - .5);
+  vec3 tone = mix(vec3(.03, .042, .014), vec3(.098, .118, .04), tint);
+  tone *= mix(vec3(.86, .95, 1.), vec3(1.18, 1.04, .8), smoothstep(.35, .65, clump));
+  float open_ = mix(.16, 1., vDeep * vDeep) * mix(.5, 1.25, smoothstep(.34, .66, clump));
   vec3 d = normalize(vP - cameraPosition);
   vec3 light = thingLight(vP, normalize(vN), open_);
   float through = pow(max(dot(d, uSun), 0.), 2.) * .35;

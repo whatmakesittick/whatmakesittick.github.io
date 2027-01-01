@@ -5,7 +5,7 @@ export const EAST = [1, 0, 0] as const;
 export const NORTH = [0, 0, -1] as const;
 export const HAZE_M = 165_000;
 
-export const LAYERS = { sky: -5, cloud: 3, streams: 4, marks: 5 } as const;
+export const LAYERS = { sky: -5, cloud: 3, streams: 4, marks: 5, lens: 9 } as const;
 
 export type Triple = readonly [number, number, number];
 export type Pair = readonly [number, number];

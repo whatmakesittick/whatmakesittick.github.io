@@ -35,7 +35,7 @@ const PREMULTIPLIED = {
   blendSrc: OneFactor,
   blendDst: OneMinusSrcAlphaFactor,
 } as const;
-const BEAM = { steps: 40, halfM: 17_000, endsShortM: 15_000 } as const;
+const BEAM = { steps: 30, across: 14, halfM: 15_000, leastKm: 20 } as const;
 const SHEETS = 2;
 const METRES_PER_KM = 1000;
 const LAID_ORDER = 1;
@@ -53,6 +53,7 @@ export class Radar implements Thing {
   private readonly beam: Mesh<BufferGeometry, ShaderMaterial>;
   private readonly heights = new Vector2(0, 1);
   private readonly spread = { value: 0.001 };
+  private readonly reachKm = { value: 1 };
   private readonly size = new Vector2();
   private readonly landAt: ThingContext['landAt'];
   private beamKm = 0;
@@ -88,7 +89,7 @@ export class Radar implements Thing {
         ...PREMULTIPLIED,
         vertexShader: BEAM_VERTEX,
         fragmentShader: BEAM_FRAGMENT,
-        uniforms: { uSpread: this.spread },
+        uniforms: { uReachKm: this.reachKm },
         side: DoubleSide,
       }),
     );
@@ -131,27 +132,26 @@ export class Radar implements Thing {
 
   private aim({ distanceKm }: BeamReading): void {
     this.beamKm = distanceKm;
+    this.reachKm.value = distanceKm;
     const [east, south] = towardsBearing(RADAR_BEARING_DEG);
     const far = distanceKm * METRES_PER_KM;
-    const from = [HEAD[0] - east * far, HEAD[1] - south * far] as const;
-    const ground = this.landAt(...from);
-    const places = this.beam.geometry.getAttribute('position') as BufferAttribute;
-    const end = Math.max(far - BEAM.endsShortM, far * 0.3);
-    for (let step = 0; step <= BEAM.steps; step += 1) {
-      const away = (end * step) / BEAM.steps;
-      const { bottomM, topM } = heightsOn(away);
-      const half = (BEAM.halfM * away) / far;
-      const [x, z] = [from[0] + east * away, from[1] + south * away];
-      const lift = ground * (1 - away / far);
-      [bottomM, topM].forEach((heightM, sheet) =>
-        [-1, 1].forEach((side, n) =>
-          places.setXYZ(
-            (step * SHEETS + sheet) * 2 + n,
-            x - south * half * side,
-            heightM + lift,
-            z + east * half * side,
-          ),
-        ),
+    const [x, z] = [HEAD[0] - east * far, HEAD[1] - south * far];
+    const ground = this.landAt(x, z);
+    const open = Math.atan2(BEAM.halfM, far);
+    const { geometry } = this.beam;
+    const places = geometry.getAttribute('position') as BufferAttribute;
+    const spots = geometry.getAttribute('aAt');
+    for (let at = 0; at < places.count; at += 1) {
+      const share = spots.getX(at);
+      const { bottomM, topM } = heightsOn(share * distanceKm);
+      const turn = open * spots.getY(at);
+      const [cos, sin] = [Math.cos(turn) * share * far, Math.sin(turn) * share * far];
+      const isTop = at >= places.count / SHEETS;
+      places.setXYZ(
+        at,
+        x + east * cos - south * sin,
+        (isTop ? topM : bottomM) + ground * (1 - share),
+        z + south * cos + east * sin,
       );
     }
     places.needsUpdate = true;
@@ -165,27 +165,27 @@ export class Radar implements Thing {
   }
 }
 
-function heightsOn(awayM: number): Pick<BeamReading, 'bottomM' | 'topM'> {
-  const km = awayM / METRES_PER_KM;
-  const least = 20;
-  const beam = beamAt(Math.max(km, least));
-  const share = Math.min(1, km / least);
+function heightsOn(km: number): Pick<BeamReading, 'bottomM' | 'topM'> {
+  const beam = beamAt(Math.max(km, BEAM.leastKm));
+  const share = Math.min(1, km / BEAM.leastKm);
   return { bottomM: beam.bottomM * share, topM: beam.topM * share };
 }
 
 function beamGeometry(): BufferGeometry {
-  const points = (BEAM.steps + 1) * SHEETS * 2;
-  const spots = new Float32Array(points * 2);
+  const { steps, across } = BEAM;
+  const spots: number[] = [];
   const faces: number[] = [];
-  for (let step = 0; step <= BEAM.steps; step += 1)
-    for (let sheet = 0; sheet < SHEETS; sheet += 1) {
-      const first = (step * SHEETS + sheet) * 2;
-      spots.set([step / BEAM.steps, -1, step / BEAM.steps, 1], first * 2);
-      const next = first + SHEETS * 2;
-      if (step < BEAM.steps) faces.push(first, first + 1, next, next, first + 1, next + 1);
-    }
+  for (let sheet = 0; sheet < SHEETS; sheet += 1)
+    for (let step = 0; step <= steps; step += 1)
+      for (let side = 0; side <= across; side += 1) {
+        const at = spots.length / 2;
+        spots.push(step / steps, (2 * side) / across - 1);
+        const next = at + across + 1;
+        if (step < steps && side < across) faces.push(at, at + 1, next, next, at + 1, next + 1);
+      }
+  const count = spots.length / 2;
   return new BufferGeometry()
-    .setAttribute('position', new BufferAttribute(new Float32Array(points * 3), 3))
-    .setAttribute('aAt', new BufferAttribute(spots, 2))
+    .setAttribute('position', new BufferAttribute(new Float32Array(count * 3), 3))
+    .setAttribute('aAt', new BufferAttribute(new Float32Array(spots), 2))
     .setIndex(faces);
 }

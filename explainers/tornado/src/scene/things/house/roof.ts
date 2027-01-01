@@ -9,7 +9,8 @@ const ROW_M = 0.147;
 const STRIP_M = 0.99;
 const LIFT = { deck: 0.0, felt: 0.014, strip: 0.032 } as const;
 const OVER_M = HOUSE.eavesM;
-const TRUSSES = 9;
+const TRUSSES = 17;
+const WOOL_M = [2.7, 2.2] as const;
 const SIDES = [-1, 1] as const;
 
 function onSlope(side: number, x: number, down: number, above: number): Point {
@@ -57,14 +58,14 @@ export function buildRoof(planks: Plank[], pieces: Pieces, random: Random): void
         planks.push({
           stuff: 'shingle',
           tone: TONES.shingle,
-          piece: pieces.nearest('shingles', near),
+          piece: pieces.soonest(pieces.nearest('shingles', near), pieces.nearest('deck', at)),
           at,
           size: [to - from - 0.006, 0.009, ROW_M * 1.55],
           tilt: [side * (PITCH - 0.045), 0, 0],
         });
       }
     }
-    sheathing(planks, pieces, random, side);
+    sheathing(planks, pieces, side);
     edges(planks, pieces, side);
   });
   for (let cap = 0; cap * 0.3 < long; cap += 1)
@@ -72,7 +73,10 @@ export function buildRoof(planks: Plank[], pieces: Pieces, random: Random): void
       planks.push({
         stuff: 'shingle',
         tone: TONES.shingle,
-        piece: pieces.nearest('shingles', onSlope(side, edge + cap * 0.3, 0.7, 0.1)),
+        piece: pieces.soonest(
+          pieces.nearest('shingles', onSlope(side, edge + cap * 0.3, 0.7, 0.1)),
+          pieces.nearest('deck', onSlope(side, edge + cap * 0.3, 0.7, 0)),
+        ),
         at: onSlope(side, edge + (cap + 0.5) * 0.3, 0.07, LIFT.strip + 0.02),
         size: [0.31, 0.012, 0.17],
         tilt: [side * PITCH, 0, 0],
@@ -83,7 +87,7 @@ export function buildRoof(planks: Plank[], pieces: Pieces, random: Random): void
   pipes(planks, pieces);
 }
 
-function sheathing(planks: Plank[], pieces: Pieces, random: Random, side: number): void {
+function sheathing(planks: Plank[], pieces: Pieces, side: number): void {
   const long = 2 * (HALF_X + OVER_M);
   const [columns, rows] = [10, 4];
   const [wide, deep] = [long / columns, SLOPE_M / rows];
@@ -104,7 +108,7 @@ function sheathing(planks: Plank[], pieces: Pieces, random: Random, side: number
     planks.push({
       stuff: 'felt',
       tone: TONES.felt,
-      piece: random() < 0.55 ? pieces.nearest('shingles', onSlope(side, x, down, 0.1)) : piece,
+      piece,
       at: onSlope(side, x, down, LIFT.felt),
       size: [wide + 0.02, 0.003, deep + 0.02],
       tilt: [side * PITCH, 0, 0],
@@ -158,20 +162,22 @@ function trusses(planks: Plank[], pieces: Pieces, random: Random): void {
   for (let n = 0; n < TRUSSES; n += 1) {
     const x = -HALF_X + 0.6 + ((2 * HALF_X - 1.2) * n) / (TRUSSES - 1);
     const piece = pieces.nearest('truss', [x, PLATE_M + 1.2, 0]);
-    const wood = (from: Point, to: Point, deep = chord) =>
+    const wood = (from: Point, to: Point, deep = chord, leaves = 0) =>
       planks.push({
         stuff: 'wood',
-        tone: TONES.pine,
-        piece,
+        tone: random() < 0.3 ? TONES.paleWood : TONES.pine,
+        piece: random() < leaves ? pieces.nearest('deck', to) : piece,
         ...beam(from, to, 0.045, deep),
         inside: true,
         loose: 0.35,
       });
     wood([x, eaves, -HALF_Z], [x, eaves, HALF_Z]);
     SIDES.forEach((side) => {
-      wood([x, ridge, 0], [x, PLATE_M - 0.27, side * (HALF_Z + OVER_M - 0.04)]);
-      wood([x, eaves, side * 1.35], [x, ridge, 0], 0.07);
-      wood([x, eaves, side * 1.35], [x, ridge - 1.2, side * 2.05], 0.07);
+      const half: Point = [x, (ridge + PLATE_M - 0.27) / 2, (side * (HALF_Z + OVER_M - 0.04)) / 2];
+      wood([x, ridge, 0], half, chord, 0.28);
+      wood(half, [x, PLATE_M - 0.27, side * (HALF_Z + OVER_M - 0.04)], chord, 0.12);
+      wood([x, eaves, side * 1.35], [x, ridge, 0], 0.07, 0.35);
+      wood([x, eaves, side * 1.35], [x, ridge - 1.2, side * 2.05], 0.07, 0.3);
     });
     const gap = (2 * HALF_X - 1.2) / (TRUSSES - 1);
     [-1, 0, 1].forEach((part) => {
@@ -184,12 +190,14 @@ function trusses(planks: Plank[], pieces: Pieces, random: Random): void {
         size: [gap, 0.014, 2.74],
         inside: true,
       });
+      if (n === TRUSSES - 1) return;
+      const long = WOOL_M[Math.abs(part)];
       planks.push({
         stuff: 'wool',
         tone: TONES.wool,
         piece: random() < 0.5 ? piece : pieces.nearest('deck', [x, 4, z]),
-        at: [x + gap / 2, eaves + 0.07, z],
-        size: [gap - 0.07, 0.17, 2.7],
+        at: [x + gap / 2, eaves + 0.07, part * (WOOL_M[0] + long) * 0.5],
+        size: [gap - 0.05, 0.17, long],
         inside: true,
         loose: 1,
       });
@@ -204,7 +212,7 @@ function gables(planks: Plank[], pieces: Pieces): void {
     const piece = pieces.nearest('gable', [east * HALF_X, PLATE_M + 1, 0]);
     for (let row = 0; row < rows; row += 1) {
       const up = (row + 0.5) / rows;
-      const half = HALF_Z * (1 - up) + 0.08;
+      const half = HALF_Z * (1 - up) + 0.24;
       const y = PLATE_M + up * high;
       planks.push({
         stuff: 'siding',
@@ -213,6 +221,7 @@ function gables(planks: Plank[], pieces: Pieces): void {
         at: [east * (HALF_X + 0.072), y, 0],
         size: [0.012, high / rows + 0.012, 2 * half],
         tilt: [0, 0, east * 0.075],
+        gable: true,
       });
       if (row % 3 === 1)
         planks.push({
@@ -220,8 +229,9 @@ function gables(planks: Plank[], pieces: Pieces): void {
           tone: TONES.board,
           piece,
           at: [east * (HALF_X + 0.04), y, 0],
-          size: [0.012, (3 * high) / rows, 2 * half - 0.3],
+          size: [0.012, (3 * high) / rows, 2 * half + 0.5],
           loose: 0.6,
+          gable: true,
         });
     }
     for (let slat = 0; slat < 7; slat += 1)

@@ -9,7 +9,7 @@ import {
   Vector4,
 } from 'three';
 import type { BufferGeometry, IUniform } from 'three';
-import { wrapInto } from '@core/math';
+import { FULL_TURN, wrapInto } from '@core/math';
 import type { AssemblyState } from '../../../ids';
 import { RING_RANGE, ringAt } from '../../../model';
 import { LAYERS } from '../../constants';
@@ -27,6 +27,7 @@ import { GLOWING, fitPixel, strip } from './strips';
 
 const GAP_M = 175;
 const FOLLOWS_S = 0.14;
+const LEVEL = { spots: 32, liftM: 3 } as const;
 const ROWS = 9;
 const BAND = { around: 160, up: 1 } as const;
 const PARCEL_PIECES = 8;
@@ -72,6 +73,7 @@ export class AirRing implements Thing {
   private readonly meshes: readonly Mesh<BufferGeometry, ShaderMaterial>[];
   private readonly radius: Follower;
   private speedMs = 0;
+  private level: { readonly x: number; readonly z: number; readonly up: number } | null = null;
 
   constructor({ shared, landAt, stillness }: ThingContext) {
     this.landAt = landAt;
@@ -116,7 +118,7 @@ export class AirRing implements Thing {
     const [x, z] = tornado.foot;
     this.ring.z = x;
     this.ring.w = z;
-    this.ground.value = this.landAt(x, z);
+    this.ground.value = this.levelAt(x, z);
     if (arrives) this.radius.jump(ring.radiusM);
     else this.radius.aim(ring.radiusM);
     this.draw();
@@ -129,6 +131,17 @@ export class AirRing implements Thing {
     if (stormSeconds > 0)
       this.phase.value = wrapInto(this.phase.value + this.speedMs * stormSeconds, GAP_M);
     return isDrawn || stormSeconds > 0;
+  }
+
+  private levelAt(x: number, z: number): number {
+    if (this.level && this.level.x === x && this.level.z === z) return this.level.up;
+    const spots = Array.from({ length: LEVEL.spots }, (_, n) => {
+      const turn = (n / LEVEL.spots) * FULL_TURN;
+      const out = RING_RANGE.max;
+      return this.landAt(x + Math.cos(turn) * out, z + Math.sin(turn) * out);
+    });
+    this.level = { x, z, up: Math.max(this.landAt(x, z), ...spots) + LEVEL.liftM };
+    return this.level.up;
   }
 
   private draw(): void {

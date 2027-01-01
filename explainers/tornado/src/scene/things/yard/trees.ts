@@ -19,6 +19,7 @@ import { seededRandom } from '@core/random';
 import type { Random } from '@core/random';
 import type { Plan } from '../../../ids';
 import { HOUSE_WIND_DEG, towardsBearing } from '../../../model';
+import { Passage } from '../follower';
 import { placeInYard } from './places';
 import type { ThingContext } from '../thing';
 import { BREAKS, bendOf, leavesLeft } from './gust';
@@ -36,10 +37,11 @@ const TREES: readonly Tree[] = [
   { at: [-15.5, 5], highM: 7.6, fate: 'uproot' },
 ];
 const SEED = 71;
-const LEAVES = { software: 260, small: 520, full: 900 } as const;
+const LEAVES = { software: 300, small: 620, full: 1150 } as const;
 const LAID_RAD = 1.47;
 const HINGE_M = 2.3;
 const SIDES = 6;
+const FALL_S = 1.1;
 const DEPTH = 5;
 
 interface Wood {
@@ -128,6 +130,7 @@ export class Trees {
   readonly root = new Group();
   private readonly stands: DataTexture;
   private readonly values = new Float32Array(TREES.length * 2 * 4);
+  private readonly falls = TREES.map(() => new Passage(FALL_S));
   private readonly uniforms;
   private readonly meshes: readonly Mesh<BufferGeometry, ShaderMaterial>[];
 
@@ -206,20 +209,30 @@ export class Trees {
     });
   }
 
-  blow(gustKmh: number): void {
-    TREES.forEach(({ fate }, tree) => {
-      const { from, to } = BREAKS[fate];
-      const share = smoothstep(gustKmh, from, to);
-      const falls = fate === 'strip' ? 0 : share;
-      const hinge = fate === 'snap' ? HINGE_M : 0;
-      const first = (TREES.length + tree) * 4;
-      this.values.set([hinge, falls * LAID_RAD, falls, 0], first);
-    });
-    this.stands.needsUpdate = true;
+  blow(gustKmh: number, jumps: boolean): void {
+    TREES.forEach(({ fate }, tree) =>
+      this.falls[tree].go(fate !== 'strip' && gustKmh >= BREAKS[fate].at, jumps),
+    );
     const { uBend, uStirs, uStrip, uLeaves } = this.uniforms;
     uBend.value = bendOf(gustKmh);
     uStirs.value = bendOf(gustKmh);
     uStrip.value = smoothstep(gustKmh, BREAKS.strip.from, BREAKS.strip.to);
     uLeaves.value = leavesLeft(gustKmh);
+    this.stand();
+  }
+
+  update(seconds: number): boolean {
+    const falling = this.falls.filter((fall) => fall.update(seconds));
+    if (falling.length > 0) this.stand();
+    return falling.length > 0;
+  }
+
+  private stand(): void {
+    TREES.forEach(({ fate }, tree) => {
+      const share = this.falls[tree].share ** 2;
+      const hinge = fate === 'snap' ? HINGE_M : 0;
+      this.values.set([hinge, share * LAID_RAD, share, 0], (TREES.length + tree) * 4);
+    });
+    this.stands.needsUpdate = true;
   }
 }

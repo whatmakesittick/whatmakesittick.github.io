@@ -2,10 +2,11 @@ import { CylinderGeometry, Group, LatheGeometry, TorusGeometry, Vector2 } from '
 import type { BufferGeometry, IUniform, Mesh, ShaderMaterial } from 'three';
 import { FULL_TURN, toRadians } from '@core/math';
 import { TRUCK_AT } from '../../../model';
-import { roadSlope } from '../../geometry/road';
+import { besideRoad, roadSlope } from '../../geometry/road';
 import { Solid, solidMesh } from '../solid';
 import type { Coat } from '../solid';
 import type { Thing, ThingContext } from '../thing';
+import { shadowUnder } from './shadow';
 import { wheel } from './wheels';
 
 const WHITE: Coat = { color: '#e6e6e2', gloss: 0.35 };
@@ -20,6 +21,8 @@ const LAMP: Coat = { color: '#ff8a14', glow: 1 };
 
 const DISH = { radius: 1.22, deep: 0.36, rim: 0.17, at: [0, 3.72, -2.75] as const } as const;
 const SCAN = { turnPerS: 0.42, upDeg: 4 } as const;
+const PARKED_M = 5.5;
+const SHADOW = { size: [2.3, 9.2], ahead: 0.3 } as const;
 const BEACON = { everyS: 1.6, least: 0.5, most: 7 } as const;
 const SIDES = [-1, 1] as const;
 
@@ -50,10 +53,11 @@ function truck(): BufferGeometry {
     solid.box([0.55, 0.22, 1.25], [side * 1.02, 1.02, 3.95], DARK);
     wheel(solid, [side * 1.02, 3.95], 0.52, 0.3);
     wheel(solid, [side * 0.98, -2.5], 0.52, 0.56);
-    solid.box([0.14, 1.05, 0.14], [side * 1.24, 0.6, -4.35], STEEL);
-    solid.box([0.14, 1.05, 0.14], [side * 1.24, 0.6, 0.95], STEEL);
-    solid.box([0.36, 0.06, 0.36], [side * 1.24, 0.04, -4.35], STEEL);
-    solid.box([0.36, 0.06, 0.36], [side * 1.24, 0.04, 0.95], STEEL);
+    [-4.35, 0.95].forEach((z) => {
+      const foot = side < 0 ? 0.02 : -0.16;
+      solid.box([0.14, 1.1 - foot, 0.14], [side * 1.24, (1.1 + foot) / 2, z], STEEL);
+      solid.box([0.4, 0.07, 0.4], [side * 1.24, foot, z], STEEL);
+    });
     for (let part = 0; part < 14; part += 1)
       solid.box([0.03, 0.11, 0.38], [side * 1.235, 1.14, 0.9 - part * 0.4], part % 2 ? WHITE : RED);
     solid.box([0.7, 0.45, 1.3], [side * 0.85, 0.82, -0.6], DARK);
@@ -141,7 +145,7 @@ export class RadarTruck implements Thing {
   constructor({ shared, landAt, stillness }: ThingContext) {
     this.stillness = stillness;
     this.root.name = 'radarTruck';
-    const [x, z] = TRUCK_AT;
+    const [x, z] = besideRoad(TRUCK_AT[1], PARKED_M);
     this.root.position.set(x, landAt(x, z), z);
     this.root.rotation.y = Math.PI + Math.atan(roadSlope(z));
     const body = solidMesh(truck(), shared);
@@ -161,8 +165,9 @@ export class RadarTruck implements Thing {
       shared,
     );
     this.mount.add(bowl, yoke);
-    this.meshes = [body, bowl, yoke, lamp];
-    this.root.add(body, lamp, this.mount);
+    const shadow = shadowUnder(this.root, SHADOW.size, SHADOW.ahead, landAt);
+    this.meshes = [body, bowl, yoke, lamp, shadow];
+    this.root.add(shadow, body, lamp, this.mount);
     this.turn();
   }
 

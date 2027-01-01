@@ -29,3 +29,32 @@ export class Follower {
     return true;
   }
 }
+
+export class Passage {
+  private at = 0;
+  private goal = 0;
+  private readonly seconds: number;
+
+  constructor(seconds: number) {
+    this.seconds = seconds;
+  }
+
+  get share(): number {
+    return this.at;
+  }
+
+  go(isOver: boolean, jumps: boolean): void {
+    this.goal = isOver ? 1 : 0;
+    if (jumps) this.at = this.goal;
+  }
+
+  update(seconds: number): boolean {
+    if (this.at === this.goal) return false;
+    const step = seconds / this.seconds;
+    this.at =
+      this.goal > this.at
+        ? Math.min(this.goal, this.at + step)
+        : Math.max(this.goal, this.at - step);
+    return true;
+  }
+}

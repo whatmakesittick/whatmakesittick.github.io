@@ -134,25 +134,26 @@ void main() {
 export const BEAM_VERTEX = /* glsl */ `
 attribute vec2 aAt;
 varying vec2 vAt;
-varying float vFar;
 void main() {
   vAt = aAt;
-  vec4 eye = viewMatrix * vec4(position, 1.);
-  vFar = -eye.z;
-  gl_Position = projectionMatrix * eye;
+  gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.);
 }
 `;
 
 export const BEAM_FRAGMENT = /* glsl */ `
-uniform float uSpread;
+uniform float uReachKm;
 varying vec2 vAt;
-varying float vFar;
 void main() {
   float side = 1. - abs(vAt.y);
   float wide = max(fwidth(side), 1e-5);
-  float rim = smoothstep(wide * 2.2, wide * .8, side);
-  float ends = smoothstep(0., .04, vAt.x);
-  float share = (rim * .5 + .055) * ends * mix(1., .55, vAt.x);
-  gl_FragColor = vec4(vec3(.62, .92, 1.15) * share, share * .35);
+  float rim = smoothstep(wide * 2.4, wide, side);
+  float km = vAt.x * uReachKm / 10.;
+  float every = max(fwidth(km), 1e-5);
+  float ring = smoothstep(every * 1.6, every * .6, abs(fract(km + .5) - .5)) * smoothstep(.5, .1, every);
+  float ends = smoothstep(0., .03, vAt.x) * smoothstep(1., .84, vAt.x);
+  float veil = (.2 + .1 * side) * ends;
+  float line_ = max(rim, ring * .26) * ends * .75;
+  float cover = veil + line_ * (1. - veil);
+  gl_FragColor = vec4(mix(vec3(.05, .2, .42) * veil, vec3(.75, 1.05, 1.25), line_), cover);
 }
 `;

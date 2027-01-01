@@ -1,8 +1,8 @@
 import { clamp, smoothstep } from '@core/math';
 
 export const BREAKS = {
-  uproot: { from: 150, to: 176 },
-  snap: { from: 182, to: 200 },
+  uproot: { at: 162 },
+  snap: { at: 192 },
   strip: { from: 215, to: 265 },
 } as const;
 
