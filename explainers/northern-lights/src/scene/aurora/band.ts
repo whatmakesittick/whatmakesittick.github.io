@@ -24,7 +24,7 @@ export interface Band {
 
 export function buildBand(
   tracker: ResourceTracker,
-  shared: Record<'uClip' | 'uEye' | 'uGlobe' | 'uTints' | 'uLift' | 'uShimmer', IUniform>,
+  shared: Record<'uClip' | 'uEye' | 'uGlobe' | 'uTints' | 'uShimmer', IUniform>,
 ): Band {
   const across = SHARES.length;
   const sheet = HOURS * across;

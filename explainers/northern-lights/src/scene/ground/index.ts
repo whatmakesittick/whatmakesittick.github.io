@@ -157,7 +157,7 @@ export function* composeGround(
       const before = shown;
       shown = eased(shown, wantedOf(state), deltaSeconds);
       const lively = !stillness && state.playing;
-      const relit = aurora.advance(lively ? deltaSeconds : 0);
+      const relit = aurora.advance(deltaSeconds, lively);
       const moved = relit || !sameShown(before, shown);
       if (moved) arrange();
       if (lively) seconds = wrapInto(seconds + deltaSeconds, CLOCK_WRAP_S);

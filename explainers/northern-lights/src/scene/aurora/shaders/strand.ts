@@ -103,7 +103,6 @@ export const STRAND_FRAGMENT = /* glsl */ `
 uniform sampler2D uTable, uRays;
 uniform mat4 uTints;
 uniform vec4 uGlobe;
-uniform float uLift;
 flat varying vec3 vFirst;
 flat varying vec3 vSecond;
 flat varying vec4 vAlong;
@@ -151,8 +150,8 @@ void main() {
   vec4 glow = vec4(0.);
   if (coarse < COARSE) glow = glowOf(vKm, energy, tall);
   else for (float tap = -.5; tap < .6; tap += .2) glow += glowOf(vKm + tap * coarse, energy, tall) / 6.;
-  float top = smoothstep(TOP_FROM, TOP_TO, vKm) * uLift;
-  glow *= vec4(1. - TOP_DIM * top, mix(1., mix(1.7, .42, vStrand.y), uLift) * (1. + TOP_RED * top), 1. + TOP_VIOLET * top, mix(1., vHem.y, .5 + .5 * knot)) * (1. - edge * HEM_DIM * (1. - knot));
+  glow.a *= mix(1., vHem.y, .5 + .5 * knot);
+  glow *= 1. - edge * HEM_DIM * (1. - knot);
   glow *= 1. + under * vec4(-UNDER_DIM, 0., 0., UNDER_PINK);
   gl_FragColor = vec4((uTints * glow).rgb * (vStrand.w * light * covered / wide * vPacked * vLean), 1.);
 }
@@ -160,7 +159,6 @@ void main() {
 
 const SHIMMER = 0.12;
 const COARSE_KM = 9;
-const TOP = { from: 150, to: 300, dim: 0.35, red: 1.8, violet: 11 } as const;
 const HEM = { from: 2, to: 12, calm: 0.62, dim: 0.15 } as const;
 const KNOT = { from: 0.5, to: 2 } as const;
 const UNDER = { km: 5, dim: 0.15, pink: 0.5 } as const;
@@ -177,11 +175,6 @@ export function strandDefines(strands: number, least: number): Record<string, st
     COLUMNS: TABLE.columns,
     COARSE: COARSE_KM,
     SHIMMER,
-    TOP_FROM: TOP.from,
-    TOP_TO: TOP.to,
-    TOP_DIM: TOP.dim,
-    TOP_RED: TOP.red,
-    TOP_VIOLET: TOP.violet,
     HEM_FROM: HEM.from,
     HEM_TO: HEM.to,
     HEM_CALM: HEM.calm,

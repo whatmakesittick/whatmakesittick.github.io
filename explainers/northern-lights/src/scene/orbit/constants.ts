@@ -1,6 +1,6 @@
 export const LAYERS = { globe: 0, stars: 1, strokes: 2, pins: 3, craft: 4 } as const;
 
-export const EASE_S = { ring: 0.5, turn: 1, lines: 0.3, film: 0.6, light: 0.3 } as const;
+export const EASE_S = { ring: 0.5, turn: 1, lines: 0.3, film: 0.6 } as const;
 
 export const AIRGLOW_KM = 95;
 export const LIFT_KM = 115;

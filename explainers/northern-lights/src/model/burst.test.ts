@@ -13,12 +13,17 @@ function edgeLatitude(seconds: number): number {
 describe('the burst', () => {
   it('is quiet before the first light and brightest in the breakup', () => {
     expect(at(37).kilorayleigh).toBeLessThan(7);
-    expect(at(44).kilorayleigh).toBeCloseTo(25);
+    expect(at(44).kilorayleigh).toBeCloseTo(28);
     const units = Array.from({ length: 101 }, (_, unit) => unit);
     const brightest = units.reduce((best, unit) =>
       at(unit).kilorayleigh > at(best).kilorayleigh ? unit : best,
     );
     expect(brightest).toBe(52);
+  });
+
+  it('clearly brightens the arc at the first light, and not before', () => {
+    expect(at(36).kilorayleigh).toBeLessThan(1.1 * at(22).kilorayleigh);
+    expect(at(38).kilorayleigh).toBeGreaterThan(2 * at(36).kilorayleigh);
   });
 
   it('spreads towards the pole as the cameras saw it', () => {

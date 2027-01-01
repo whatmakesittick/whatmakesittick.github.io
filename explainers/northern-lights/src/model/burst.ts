@@ -9,8 +9,24 @@ function over(values: readonly number[]): Curve {
   return smoothCurve(UNITS.map((unit, index): Key => [unit, values[index]]));
 }
 
-const logBrightness = over(
-  [2, 5, 6, 25, 40, 300, 220, 120, 80, 45, 15, 6].map((value) => Math.log(value)),
+const KILORAYLEIGH: readonly Key[] = [
+  [0, 2],
+  [22, 5],
+  [36, 5.2],
+  [37, 5.6],
+  [38, 15],
+  [44, 28],
+  [50, 40],
+  [52, 300],
+  [56, 220],
+  [66, 120],
+  [74, 80],
+  [82, 45],
+  [90, 15],
+  [100, 6],
+];
+const logBrightness = smoothCurve(
+  KILORAYLEIGH.map(([unit, value]): Key => [unit, Math.log(value)]),
 );
 const fold = over([0.15, 0.25, 0.3, 0.45, 0.6, 1, 1.1, 1.2, 1.3, 1.2, 1, 0.8]);
 const curl = over([0, 0, 0.05, 0.2, 0.4, 1, 1.2, 1.3, 1.5, 1.2, 0.7, 0.4]);

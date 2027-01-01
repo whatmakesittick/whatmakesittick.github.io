@@ -5,8 +5,7 @@ import type { ChannelValues } from '../../model';
 import { EASE_S } from './constants';
 
 export interface Look {
-  readonly purity: number;
-  readonly column: number;
+  readonly shift: number;
   readonly weights: ChannelValues;
   readonly capture: number;
 }
@@ -24,16 +23,14 @@ export const scaled = (weights: ChannelValues, by: number): ChannelValues =>
 
 function wantedOf({ light, burst, capture }: AssemblyState): Look {
   return {
-    purity: light.energyKeV === null ? 0 : 1,
-    column: columnAt(light.energyKeV ?? burst.energyKeV),
+    shift: columnAt(light.energyKeV ?? burst.energyKeV) - columnAt(burst.energyKeV),
     weights: scaled(FILTER_WEIGHTS[light.filter], light.gain),
     capture: Math.log(capture.gain),
   };
 }
 
 const mixOf = (from: Look, to: Look, light: number, capture: number): Look => ({
-  purity: lerp(from.purity, to.purity, light),
-  column: lerp(from.column, to.column, light),
+  shift: lerp(from.shift, to.shift, light),
   weights: mapped(to.weights, (weight, index) => lerp(from.weights[index], weight, light)),
   capture: lerp(from.capture, to.capture, capture),
 });

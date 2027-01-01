@@ -157,7 +157,6 @@ uniform float uShown;
 uniform sampler2D uPicture;
 uniform sampler2D uGlow;
 uniform vec4 uFilm;
-uniform float uPure;
 varying vec3 vWay;
 varying vec2 vAt;
 ${GRAIN}
@@ -180,12 +179,10 @@ vec3 smoothly(vec2 at) {
 }
 vec3 filmed(vec3 light) {
   float lead = (light.g - light.r) / max(light.g + light.r, 1e-4);
-  float warm = smoothstep(.85, .5, light.b / max(light.r, 1e-4));
-  vec3 many = auroraFilm(light) * mix(vec3(1.), vec3(.95, .45, .6), smoothstep(-.1, -.7, lead) * warm);
-  if (uPure * warm <= 0.) return many;
-  float red = smoothstep(.5, -.45, lead) * warm;
-  vec3 split = mix(vec3(.1, 1., .42), vec3(.95, .06, .13), red) * max(light.r, light.g) * (1. - 1.3 * red * (1. - red));
-  return mix(many, auroraFilm(split), uPure * warm * smoothstep(.95, .7, lead));
+  float warm = smoothstep(.95, .5, light.b / max(light.r, 1e-4));
+  float red = smoothstep(.62, -.38, lead) * warm;
+  vec3 split = mix(vec3(.1, 1., .42), vec3(.82, .05, .13), red) * max(light.r, light.g) * (1. - 1.4 * red * (1. - red));
+  return mix(auroraFilm(light), auroraFilm(split), warm * smoothstep(.95, .7, lead));
 }
 void main() {
   vec3 way = normalize(vWay);

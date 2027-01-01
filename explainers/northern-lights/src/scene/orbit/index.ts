@@ -84,8 +84,7 @@ export function* composeOrbit(
     FILM[view === 'ring' || view === 'curtain' ? view : 'bay'];
   const film = filmOf(first).map((value) => new Glide(value, EASE_S.film, stillness));
   const hem = new Glide(first.view === 'curtain' ? 1 : 0, EASE_S.film, stillness);
-  const pure = new Glide(first.light.energyKeV === null ? 0 : 1, EASE_S.light, stillness);
-  const glides = [kp, midnight, storm, lined, hem, pure, ...film];
+  const glides = [kp, midnight, storm, lined, hem, ...film];
   let state = first;
 
   const shownRing = (): RingReading => {
@@ -105,7 +104,6 @@ export function* composeOrbit(
     const shown = folded({ ...state, ring }, hem.value);
     aurora.setState(shown);
     globe.uShown.value = Math.abs(storm.value * 2 - 1);
-    globe.uPure.value = pure.value;
     globe.uFilm.value.fromArray(film.map(({ value }) => value));
     globe.uSun.value.copy(siteOn(sunAt(ring)));
     const passed = state.place.siderealDeg - SIDEREAL_DEG;
@@ -126,7 +124,6 @@ export function* composeOrbit(
     midnight.aim(nearestTurn(next.ring.midnightDeg, midnight.value));
     storm.aim(next.ring.night ? 0 : 1);
     lined.aim(next.lines ? 1 : 0);
-    pure.aim(next.light.energyKeV === null ? 0 : 1);
     hem.aim(next.view === 'curtain' ? 1 : 0);
     filmOf(next).forEach((value, index) => film[index].aim(value));
     draw();
@@ -146,7 +143,7 @@ export function* composeOrbit(
       const moves = glides.filter((glide) => glide.advance(deltaSeconds)).length > 0;
       if (moves) draw();
       const isLively = !stillness && state.playing;
-      const relit = aurora.advance(isLively ? deltaSeconds : 0);
+      const relit = aurora.advance(deltaSeconds, isLively);
       return moves || relit || isLively;
     },
     labelAnchors: () => anchors.map,

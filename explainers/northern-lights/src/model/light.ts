@@ -44,6 +44,22 @@ export function emissionAt(keV: number, km: number): ChannelValues {
   return [green * pairs, red * pairs, violet * pairs, pink * pairs];
 }
 
+export const ENERGY_MIX = [
+  { share: 0.7, energy: 1 },
+  { share: 0.18, energy: 0.4 },
+  { share: 0.12, energy: 0.06 },
+] as const;
+
+export function mixAt(keV: number, km: number): ChannelValues {
+  const parts = ENERGY_MIX.map(({ share, energy }) => {
+    const pairs = ionisationOf(Math.max(keV * energy, TABLE.leastKeV))(km);
+    return share * pairs;
+  });
+  const pairs = parts.reduce((sum, part) => sum + part, 0);
+  const [green, red, violet, pink] = sharesAt(km);
+  return [green * pairs, red * pairs, violet * pairs, pink * pairs];
+}
+
 export const COLOURS: Readonly<Record<Channel, readonly [number, number, number]>> = {
   green: [0.12, 1, 0.3],
   red: [1, 0.07, 0.06],
@@ -65,7 +81,7 @@ const SAMPLE_KM = 5;
 function brightest(channel: number, keV: number): number {
   let most = 0;
   for (let km = TABLE.lowestKm; km <= TABLE.highestKm; km += SAMPLE_KM) {
-    most = Math.max(most, emissionAt(keV, km)[channel]);
+    most = Math.max(most, mixAt(keV, km)[channel]);
   }
   return most / emissionAt(FULL_GREEN.keV, FULL_GREEN.km)[0];
 }

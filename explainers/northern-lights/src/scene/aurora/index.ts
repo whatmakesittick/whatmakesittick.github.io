@@ -28,7 +28,7 @@ export interface Aurora {
   readonly picture: Texture;
   readonly glow: Texture;
   setState(state: AssemblyState): boolean;
-  advance(deltaSeconds: number): boolean;
+  advance(deltaSeconds: number, shimmers: boolean): boolean;
   draw(renderer: MapRenderer, camera: PerspectiveCamera, toEarth: Matrix4): void;
   readonly hearts: Pick<Hearts, 'places' | 'count'>;
   toneOfHeart(heart: number, into: Color): Color;
@@ -104,6 +104,7 @@ export function* createAurora(
   let spoiled = true;
   let size = { width: 0, height: 0 };
   let weights: ChannelValues = [0, 0, 0, 0];
+  let shift = 0;
 
   const layStrips = (moments: readonly number[]): void => {
     const { arcs, burst } = state;
@@ -173,8 +174,7 @@ export function* createAurora(
     const { arcs, burst, ring } = state;
     const exposed = burst.kilorayleigh * Math.exp(now.capture);
     weights = scaled(now.weights, exposed);
-    table.setPurity(now.purity);
-    uniforms.uLift.value = (1 - now.purity) * (Math.min(...now.weights) / Math.max(...now.weights));
+    shift = now.shift;
     const { elements } = uniforms.uTints.value;
     CHANNELS.forEach((channel, index) => {
       for (let part = 0; part < PRIMARIES; part += 1) {
@@ -186,12 +186,12 @@ export function* createAurora(
       keV: number,
       { thickKm, rays, hem, level }: Record<'thickKm' | 'rays' | 'hem' | 'level', number>,
     ) => {
-      const column = lerp(columnAt(keV), now.column, now.purity);
-      const keen = KEEN_COLUMNS * burst.ray * rays * (1 - now.purity);
+      const column = columnAt(keV) + shift;
+      const keen = KEEN_COLUMNS * burst.ray * rays;
       const { low, high } = table.spanOf(column - keen, column + keen);
       uniforms.uStrands.value[index].set(thickKm, column, rays, keen);
       const top = FOOT_KM + (high - FOOT_KM) * lerp(1, TALLEST, rays);
-      uniforms.uReach.value[index].set(low, top, level, lerp(hem, 1, now.purity));
+      uniforms.uReach.value[index].set(low, top, level, hem);
     };
     const pink = smoothstep(burst.kilorayleigh, PINK_KR.from, PINK_KR.full);
     STRANDS.forEach((strand, index) =>
@@ -202,8 +202,7 @@ export function* createAurora(
       }),
     );
     const level = ringLight(ring) / exposed;
-    const ringColumn = lerp(columnAt(RING_KEV), now.column, now.purity);
-    table.toneOf(ringColumn, weights, band.tone).multiplyScalar(level * BAND_SHARE);
+    table.toneOf(columnAt(RING_KEV), weights, band.tone).multiplyScalar(level * BAND_SHARE);
     band.mesh.visible = state.sight === 'orbit' && state.view !== 'curtain';
     RING_STRANDS.forEach(({ thickKm }, index) =>
       set(STRANDS.length + index, RING_KEV, { thickKm, rays: 0, hem: 1, level }),
@@ -262,12 +261,12 @@ export function* createAurora(
     picture: target.texture,
     glow: glow.texture,
     setState,
-    advance(deltaSeconds) {
-      const { value } = uniforms.uShimmer;
-      uniforms.uShimmer.value = wrapInto(value + deltaSeconds, SHIMMER_WRAP_S);
+    advance(deltaSeconds, shimmers) {
+      const { uShimmer } = uniforms;
+      if (shimmers) uShimmer.value = wrapInto(uShimmer.value + deltaSeconds, SHIMMER_WRAP_S);
       const easing = look.advance(deltaSeconds);
       if (easing) apply();
-      spoiled = true;
+      spoiled ||= shimmers;
       return easing;
     },
     draw(renderer, camera, toEarth) {
@@ -287,7 +286,7 @@ export function* createAurora(
     },
     hearts,
     toneOfHeart: (heart, into) =>
-      table.toneOf(hearts.places[heart * HEART_FIELDS + 4], weights, into),
+      table.toneOf(hearts.places[heart * HEART_FIELDS + 4] + shift, weights, into),
     points: pass.points,
     pointAt(alongKm) {
       const reach = reachOf(FORMS[0], state.arcs[0], state.burst);

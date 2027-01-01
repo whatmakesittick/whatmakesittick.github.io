@@ -64,8 +64,8 @@ float cloudAt(vec3 way) {
 vec3 crowned(vec3 light, vec3 glow) {
   vec3 soft = mix(light, glow, .6);
   float hem = smoothstep(.6, .85, soft.b / max(soft.r, 1e-5));
-  float top = smoothstep(.2, .86, soft.r / max(soft.r + soft.g, 1e-5)) * (1. - hem);
-  vec3 green = vec3(min(light.r, .25 * light.g), light.gb);
+  float top = smoothstep(.2, .7, soft.r / max(soft.r + soft.g, 1e-5)) * (1. - hem);
+  vec3 green = vec3(min(light.r, .16 * light.g), light.gb);
   vec3 tone = mix(mix(green, unmixed(light), hem), soft.r * uTops * vec3(1., .1, .32), top);
   tone.b += 3.4 * top * (1. - top) * max(min(tone.r, tone.g) - tone.b, 0.);
   return tone;

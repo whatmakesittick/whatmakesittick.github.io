@@ -1,14 +1,8 @@
 import { DataTexture, DataUtils, HalfFloatType, LinearFilter, RGBAFormat } from 'three';
 import type { Color } from 'three';
 import { clamp, lerp } from '@core/math';
-import { CHANNELS, COLOURS, TABLE, emissionTable, kmOfRow } from '../../model';
+import { CHANNELS, COLOURS, ENERGY_MIX, TABLE, emissionTable, kmOfRow } from '../../model';
 import type { ChannelValues } from '../../model';
-
-const SPECTRUM = [
-  { share: 0.62, energy: 1 },
-  { share: 0.26, energy: 0.45 },
-  { share: 0.12, energy: 0.14 },
-] as const;
 
 const COLUMNS_PER_E = (TABLE.columns - 1) / Math.log(TABLE.mostKeV / TABLE.leastKeV);
 
@@ -16,7 +10,7 @@ function mixed(single: Float32Array): Float32Array {
   const { rows, columns } = TABLE;
   const channels = CHANNELS.length;
   const values = new Float32Array(single.length);
-  for (const { share, energy } of SPECTRUM) {
+  for (const { share, energy } of ENERGY_MIX) {
     const shift = Math.log(energy) * COLUMNS_PER_E;
     for (let column = 0; column < columns; column += 1) {
       const from = clamp(column + shift, 0, columns - 1);
@@ -40,7 +34,6 @@ export interface HeightSpan {
 
 export interface LightTable {
   readonly texture: DataTexture;
-  setPurity(share: number): void;
   spanOf(softest: number, hardest: number): HeightSpan;
   toneOf(column: number, weights: ChannelValues, into: Color): Color;
 }
@@ -80,26 +73,17 @@ function sumsOf(values: Float32Array): Float32Array {
 }
 
 export function buildTable(): LightTable {
-  const single = emissionTable();
-  const many = mixed(single);
-  const now = new Uint16Array(single.length);
-  const texture = new DataTexture(now, TABLE.columns, TABLE.rows, RGBAFormat, HalfFloatType);
+  const values = mixed(emissionTable());
+  const halves = Uint16Array.from(values, (value) => DataUtils.toHalfFloat(value));
+  const texture = new DataTexture(halves, TABLE.columns, TABLE.rows, RGBAFormat, HalfFloatType);
   texture.minFilter = LinearFilter;
   texture.magFilter = LinearFilter;
-  const spans = spansOf(many);
-  const sums = sumsOf(many);
+  texture.needsUpdate = true;
+  const spans = spansOf(values);
+  const sums = sumsOf(values);
   const place = (column: number) => Math.round(clamp(column, 0, TABLE.columns - 1));
-  let purity = -1;
   return {
     texture,
-    setPurity(share) {
-      if (share === purity) return;
-      purity = share;
-      for (let index = 0; index < now.length; index += 1) {
-        now[index] = DataUtils.toHalfFloat(lerp(many[index], single[index], share));
-      }
-      texture.needsUpdate = true;
-    },
     spanOf: (softest, hardest) => ({
       low: spans[place(hardest)].low,
       high: spans[place(softest)].high,
