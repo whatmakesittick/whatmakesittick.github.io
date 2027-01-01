@@ -1,7 +1,7 @@
 import { parseOption } from '@core/ui/parse';
 import { PRESET_IDS } from '../ids';
 import { REST_UNITS, watchedNow } from '../model';
-import { prefersReducedMotion } from '../reducedMotion';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import { AT_KILAUEA } from './store';
 import type { VolcanoStore, VolcanoStoreState } from './store';
 

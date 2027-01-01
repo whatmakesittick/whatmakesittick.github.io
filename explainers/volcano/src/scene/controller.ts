@@ -8,7 +8,7 @@ import type { SceneShell } from '@core/scene/shell';
 import { whenIdle } from '@core/scene/warmUp';
 import type { AreaShape, AssemblyState, CameraView } from '../ids';
 import { BLOCK, CAMERA, CUT_Z, followsPipe } from '../model';
-import { prefersReducedMotion } from '../reducedMotion';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import type { Assembly, LiveFilm } from './assembly';
 import { CameraGlide } from './cameraGlide';
 import { SHOTS, areaShape, viewPose, watchesTheGround } from './cameraViews';

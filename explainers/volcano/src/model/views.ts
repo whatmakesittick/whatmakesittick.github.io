@@ -19,7 +19,7 @@ export const PIPE_CLOSE_UP = { offset: [2.2, 0.2, 0.3], radius: 1.45 } as const;
 export const REGIONS: Readonly<Record<RegionId, RegionBox>> = {
   depths: { x: [-5, 23], y: [-46, 4.5], z: [-12, 0] },
   upper: { x: [-6, 20], y: [-21, 6], z: [-6, 0] },
-  pipe: { x: [-1.75, 3.75], y: [-1.75, 1.95], z: [0, 0.3] },
+  pipe: { x: [-1.75, 3.75], y: [-1.75, 2.5], z: [0, 0.3] },
   throat: { x: [-3.2, 4], y: [-5, 6], z: [-2, 0] },
   fountain: { x: [-1, 1.5], y: [-0.75, 5.85], z: [-3.2, 2.2] },
   vents: { x: [-1, 1.5], y: [-0.5, 1.3], z: [-2.2, 0.7] },

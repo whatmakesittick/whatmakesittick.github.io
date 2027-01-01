@@ -25,7 +25,7 @@ import {
   unitAt,
   unitOf,
 } from '../model';
-import { prefersReducedMotion } from '../reducedMotion';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import { BASE_TIMELINE } from '../timeline';
 import { minutesOnDay } from './derived';
 import { followPlaybackRules } from './playbackRules';
