@@ -117,10 +117,19 @@ float dustPlace(vec2 lee, float above) {
   return length(vec3(lee.y / broad, max(above, 0.) / high, ends));
 }
 
+float puffAt(vec4 noise) {
+  float cone = mix(noise.r, noise.b, .1);
+  return cone * (2. - cone) - .62;
+}
 float dustDense(vec2 lee, float above, float place, bool fine) {
   vec3 spot = dustSpot(lee, above);
-  float lumps = lumpsAt(spot, fine);
-  return clamp(((1. - place) * 1.1 + (lumps - .5) * 2.4) * 3., 0., 1.) * smoothstep(-2., 10., above);
+  vec4 big = texture(uNoise, spot);
+  float lumps = puffAt(big) * .9 + (big.g - .5) * .9;
+  if (fine) {
+    vec4 small = texture(uNoise, spot.zxy * 2.7 + big.gar * .22);
+    lumps += puffAt(small) * .42 + puffAt(texture(uNoise, spot.yzx * 7.3 + small.gar * .2)) * .2;
+  }
+  return clamp(((1. - place) * 1.1 + lumps * 1.5) * 6., 0., 1.) * smoothstep(-4., 22., above) * smoothstep(1.4, 1.05, place);
 }
 `;
 
@@ -172,6 +181,7 @@ void main() {
   float farSum = 0.;
   float ashSum = 0.;
   bool fresh = true;
+  bool hidden = false;
   float closest = 1e9;
   float closestAt = at;
   float longer = max(1., 64. / float(uSteps));
@@ -180,7 +190,11 @@ void main() {
     Gas gas = gasPlace(p);
     vec2 lee = leeOf(p);
     float above = p.y > low && uVeil.x <= 0. ? 1e4 : p.y - groundAt(p.xz);
-    if (above < -14.) break;
+    if (above < -14.) {
+      if (clear > .99) outFar.a = 0.;
+      hidden = clear > .99;
+      break;
+    }
     float gasGap = (-.42 - gas.coat) * gas.wide;
     float veil = uVeil.x > 0. ? veilPlace(p, lee) : 9.;
     float dust = uDust.x > 0. ? dustPlace(lee, above) : 9.;
@@ -195,7 +209,7 @@ void main() {
       continue;
     }
     float stride = gasGap <= 0. ? gas.wide * .11 : 1e6;
-    if (dust <= 1.42) stride = min(stride, uDust.z * .13);
+    if (dust <= 1.42) stride = min(stride, uDust.z * .075);
     if (veil <= 1.) stride = min(stride, max(38., uVeil.z * .6));
     stride *= longer;
     if (fresh) {
@@ -207,7 +221,7 @@ void main() {
     float dustIs = dust <= 1.42 ? dustDense(lee, above, dust, true) * uDust.x : 0.;
     float veilLoss = veil <= 1. ? veilDense(p, lee, veil) : 0.;
     float gasLoss = gasIs * uDense / gas.wide;
-    float dustLoss = dustIs * 7. / uDust.z * mix(.5, 1., smoothstep(0., 260., lee.x - uDustFrom));
+    float dustLoss = dustIs * 13. / uDust.z * mix(.5, 1., smoothstep(0., 260., lee.x - uDustFrom));
     float clearing = smoothstep(60., 700., at) * (1. - uRoom * smoothstep(-80., 60., p.z));
     dustLoss *= clearing;
     veilLoss *= clearing;
@@ -225,7 +239,11 @@ void main() {
         vec3 p1 = p + uSun * uDust.z * .24;
         vec2 lee1 = leeOf(p1);
         float above1 = above + uSun.y * uDust.z * .24;
-        shade += dustDense(lee1, above1, dustPlace(lee1, above1), false) * 1.8;
+        shade += dustDense(lee1, above1, dustPlace(lee1, above1), false) * 1.5;
+        vec3 p2 = p + uSun * uDust.z * .07;
+        vec2 lee2 = leeOf(p2);
+        float above2 = above + uSun.y * uDust.z * .07;
+        shade += dustDense(lee2, above2, dustPlace(lee2, above2), true) * .9;
         airy = .45 + .55 * clamp(above / uDust.z, 0., 1.);
       }
       float high = smoothstep(uShadowM - 3200., uShadowM + 3800., p.y);
@@ -254,6 +272,7 @@ void main() {
     at += gasIs > .05 ? min(stride, gas.wide * .05 * longer) : stride;
   }
   float cover = 1. - clear;
+  if (hidden) return;
   outFar = farOf(closestAt, .004);
   if (cover < .003) return;
   float far = farSum / cover;
@@ -328,7 +347,13 @@ vec4 frayed(vec4 light, vec3 d, float far, float pixel, float ash) {
   Gas gas = gasPlace(p);
   vec2 lee = leeOf(p);
   float rolls = smoothstep(-.3, -.75, gas.coat);
-  vec3 spot = rolls > .5 ? dustSpot(lee, p.y) : gasSpot(gas);
+  vec3 spot = gasSpot(gas);
+  if (rolls > .5) {
+    float away = max(length(uFoot + uWay * 400. - uEye.xz) / max(length(d.xz), .2), 200.);
+    vec3 q = uEye + d * away;
+    spot = dustSpot(leeOf(q), q.y);
+    pixel *= away / far;
+  }
   float step_ = pixel / (rolls > .5 ? uDust.z * ROLLS : gas.wide / uGrain);
   vec3 toSun = normalize(vec3(uSun.x, max(uSun.y, .3), uSun.z)) * (rolls > .5 ? mat3(1.) : ASKEW);
   vec4 bend = noiseBy(spot * 3. + .4, step_ * 3.);
@@ -337,7 +362,13 @@ vec4 frayed(vec4 light, vec3 d, float far, float pixel, float ash) {
   vec3 second = spot * 12.7 + big.gar * .4;
   vec4 small = noiseBy(second, step_ * 12.7);
   vec4 least = noiseBy(spot.zxy * 31. + small.gar * .45, step_ * 31.);
-  float lump = (big.g - .5) * .6 + (big.r - HEAD) * .3 + (small.g - .5) * .42 + (small.r - HEAD) * .16 + (least.g - .5) * .3;
+  if (rolls > .5 && ash < .6) {
+    float knob = headsAt(big, .1) - .62 + (headsAt(small, .1) - .62) * .6 + (headsAt(least, .1) - .62) * .3;
+    float lit = headsAt(big, .1) - headsAt(noiseBy(first + toSun.yzx * .07, step_ * 5.3), .1) + .5 * (headsAt(small, .1) - headsAt(noiseBy(second + toSun * .07, step_ * 12.7), .1));
+    float body = smoothstep(.1, .9, light.a + (knob + (big.g - .5) * .5) * .8 * (1. - light.a) * smoothstep(0., .2, light.a));
+    return vec4(light.rgb / max(light.a, .01) * clamp(1. + (knob * .35 + lit * .6) * (1. - ash), .5, 1.5), 1.) * mix(body, light.a, smoothstep(0., .6, ash));
+  }
+  float lump = (big.g - .5) * .6 + (big.r - HEAD) * .3 + (small.g - .5) * .42 + (small.r - HEAD) * .16 + (least.g - .5) * .16;
   float relief = (big.r - noiseBy(first + toSun.yzx * .06, step_ * 5.3).r) * .5 + (small.r - noiseBy(second + toSun * .05, step_ * 12.7).r) * .25;
   vec3 curtain = uEye + d * length(uFoot - uEye.xz) / max(length(d.xz), .2);
   vec2 drifted = leeOf(curtain);
@@ -381,26 +412,44 @@ void main() {
   vec2 cell = at / uTexel - .5;
   vec2 part = fract(cell);
   vec4 light = smoothed(cell, part);
-  if (light.a < .004) discard;
   float far = 0.;
   float ash = 0.;
   float whole = 1e-6;
-  for (int side = 0; side < 4; side++) {
-    ivec2 nook = ivec2(side % 2, side / 2);
-    vec4 texel = texelFetch(uFar, ivec2(cell) + nook, 0);
-    vec2 near = mix(1. - part, part, vec2(nook));
-    float weight = near.x * near.y * texel.b;
-    far += (texel.r + texel.g / 255.) * weight;
-    ash += texel.a * weight;
-    whole += weight;
+  float open_ = 0.;
+  vec2 sits = at / uTexel;
+  ivec2 home = ivec2(floor(sits));
+  vec2 off = fract(sits) - .5;
+  vec2 pulls[3] = vec2[3](.5 * (.5 - off) * (.5 - off), .75 - off * off, .5 * (.5 + off) * (.5 + off));
+  ivec2 most = textureSize(uFar, 0) - 1;
+  for (int tap = 0; tap < 9; tap++) {
+    ivec2 nook = ivec2(tap % 3, tap / 3);
+    vec4 texel = texelFetch(uFar, clamp(home + nook - 1, ivec2(0), most), 0);
+    float near = pulls[nook.x].x * pulls[nook.y].y;
+    far += (texel.r + texel.g / 255.) * near * texel.b;
+    ash += texel.a * near * texel.b;
+    whole += near * texel.b;
+    open_ += near * step(.002, texel.a + texel.b);
   }
+  if (open_ < .999 && open_ > .001) {
+    light = vec4(0.);
+    for (int tap = 0; tap < 9; tap++) {
+      ivec2 nook = ivec2(tap % 3, tap / 3);
+      ivec2 place = clamp(home + nook - 1, ivec2(0), most);
+      vec4 texel = texelFetch(uFar, place, 0);
+      light += texelFetch(uLight, place, 0) * pulls[nook.x].x * pulls[nook.y].y * step(.002, texel.a + texel.b);
+    }
+    light /= open_;
+  }
+  if (light.a < .004) discard;
   ash /= whole;
   far = whole > 1e-5 ? metresOf(vec2(far / whole, 0.)) : 1e6;
   float pixel = far * length(dFdx(d));
+  vec2 beyond = max(abs(at - .5) - .5, 0.);
+  light *= smoothstep(.16, .04, max(beyond.x, beyond.y));
   light = uCrisp > 0. ? crisped(light, texture(uLight, at), uEye + d * far, pixel) : frayed(light, d, far, pixel, ash);
   if (light.a < .004) discard;
   far = far * .995 - 3.;
-  if (uCrisp < .5) far += 90. * smoothstep(-.3, -.75, gasPlace(uEye + d * far).coat) * (1. - ash);
+  if (uCrisp < .5) far -= min(70., far * .08) * smoothstep(-.3, -.75, gasPlace(uEye + d * far).coat) * (1. - ash);
   float yields = uYield * smoothstep(.2, .4, -d.y);
   if (yields > 0.) far = mix(far, max(far, landAlong(d)), yields);
   float deep = far * METRE * dot(d, uAhead);

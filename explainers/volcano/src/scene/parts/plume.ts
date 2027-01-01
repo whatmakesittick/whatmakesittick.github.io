@@ -100,7 +100,7 @@ function plumeLook(state: AssemblyState): CloudLook {
     ashTone: CLOUD.ash,
     dustTone: CLOUD.dust,
     ash: above ? ABOVE.ash : { amount: 0.0036 * full, fromM: 150, reachM: 620, wideM: 60 },
-    dust: { amount: full, fromM: 115, reachM: 900, highM: 160, wideM: 180 },
+    dust: { amount: above ? 0 : full, fromM: 115, reachM: 900, highM: 180, wideM: 180 },
   };
 }
 
