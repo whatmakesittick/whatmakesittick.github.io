@@ -194,14 +194,20 @@ export class WallBuilder {
     const count = Math.round((panel[1] - panel[0]) / STUD.gap);
     for (let n = 0; n <= count; n += 1) {
       const along = panel[0] + 0.03 + ((panel[1] - panel[0] - 0.06) * n) / count;
-      const hole = line.holes.find(({ along: [from, to] }) => along > from - 0.03 && along < to + 0.03);
+      const hole = line.holes.find(
+        ({ along: [from, to] }) => along > from - 0.03 && along < to + 0.03,
+      );
       if (!hole) put(along, FLOOR_M, PLATE_M, 0, true);
       else if (hole.up[0] > FLOOR_M) put(along, FLOOR_M, hole.up[0], 0, true);
     }
     const middle = (panel[0] + panel[1]) / 2;
     const wide = panel[1] - panel[0];
     put(middle, PLATE_M - STUD.wide, PLATE_M, wide, false);
-    if (!line.holes.some(({ up, along }) => up[0] <= FLOOR_M && along[0] < middle && along[1] > middle))
+    if (
+      !line.holes.some(
+        ({ up, along }) => up[0] <= FLOOR_M && along[0] < middle && along[1] > middle,
+      )
+    )
       put(middle, FLOOR_M, FLOOR_M + STUD.wide, wide, false);
   }
 
@@ -246,7 +252,9 @@ export class WallBuilder {
         at: pointOn(line, at, high, deep),
         size: sizeOn(line, width, height, 0.03),
       });
-    [along[0] + 0.025, along[1] - 0.025].forEach((at) => sash(at, up[0] + tall / 2, 0.05, tall, 0.055));
+    [along[0] + 0.025, along[1] - 0.025].forEach((at) =>
+      sash(at, up[0] + tall / 2, 0.05, tall, 0.055),
+    );
     [up[0] + 0.025, up[1] - 0.025].forEach((high) => sash(middle, high, wide, 0.05, 0.055));
     sash(middle, up[0] + tall / 2, wide, 0.045, 0.06);
     this.glazing(line, { along, up });
@@ -310,7 +318,10 @@ interface InnerLine {
 }
 
 const ROOM = { x: [0.2, 2.4], z: [-2.3, -0.1] } as const;
-const doorOn = (middle: number): Hole => ({ along: [middle - 0.4, middle + 0.4], up: [FLOOR_M, 2.3] });
+const doorOn = (middle: number): Hole => ({
+  along: [middle - 0.4, middle + 0.4],
+  up: [FLOOR_M, 2.3],
+});
 
 function lines(): {
   outer: readonly WallLine[];
@@ -337,7 +348,12 @@ function lines(): {
     kind: 'outerWall',
     holes,
   });
-  const room = (axis: 'x' | 'z', at: number, span: Span, holes: readonly Hole[] = []): InnerLine => ({
+  const room = (
+    axis: 'x' | 'z',
+    at: number,
+    span: Span,
+    holes: readonly Hole[] = [],
+  ): InnerLine => ({
     line: { axis, at, out: 1, span, panels: 1, kind: 'roomWall', holes },
     tones: axis === 'x' ? ['blueRoom', 'plaster'] : ['plaster', 'blueRoom'],
   });

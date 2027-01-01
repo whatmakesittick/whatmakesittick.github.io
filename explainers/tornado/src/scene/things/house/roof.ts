@@ -20,7 +20,12 @@ function onSlope(side: number, x: number, down: number, above: number): Point {
   ];
 }
 
-function beam(from: Point, to: Point, wide: number, deep: number): Pick<Plank, 'at' | 'size' | 'tilt'> {
+function beam(
+  from: Point,
+  to: Point,
+  wide: number,
+  deep: number,
+): Pick<Plank, 'at' | 'size' | 'tilt'> {
   const [up, along] = [to[1] - from[1], to[2] - from[2]];
   return {
     at: [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2],

@@ -40,7 +40,13 @@ function floor(put: Put): void {
   put('cloth', 'greenRoom', STILL, [-1.2, top, -1.8], [2.6, 0.013, 4.5], INSIDE);
   for (let bolt = 0; bolt < 14; bolt += 1)
     SIDES.forEach((side) =>
-      put('metal', 'rust', STILL, [-5.7 + bolt * 0.87, FLOOR_M + 0.03, side * 4.16], [0.03, 0.09, 0.03]),
+      put(
+        'metal',
+        'rust',
+        STILL,
+        [-5.7 + bolt * 0.87, FLOOR_M + 0.03, side * 4.16],
+        [0.03, 0.09, 0.03],
+      ),
     );
   const stub = (x: number, z: number, high: number) =>
     put('metal', 'white', STILL, [x, FLOOR_M + high / 2, z], [0.09, high, 0.09], INSIDE);
@@ -76,14 +82,22 @@ function porch(put: Put, pieces: Pieces): void {
     put('paint', 'trim', piece, [x + side * 1.62, 1.1, middle], [0.05, 0.06, 2]);
     put('paint', 'trim', piece, [x + side * 1.62, 0.42, middle], [0.05, 0.05, 2]);
     for (let bar = 0; bar < 13; bar += 1)
-      put('paint', 'trim', piece, [x + side * 1.62, 0.76, near + 0.1 + bar * 0.15], [0.03, 0.66, 0.03]);
+      put(
+        'paint',
+        'trim',
+        piece,
+        [x + side * 1.62, 0.76, near + 0.1 + bar * 0.15],
+        [0.03, 0.66, 0.03],
+      );
   });
   put('paint', 'trim', piece, [x - 1.1, 1.1, far - 0.08], [1, 0.06, 0.05]);
   put('paint', 'trim', piece, [x - 1.1, 0.42, far - 0.08], [1, 0.05, 0.05]);
   for (let bar = 0; bar < 7; bar += 1)
     put('paint', 'trim', piece, [x - 1.54 + bar * 0.15, 0.76, far - 0.08], [0.03, 0.66, 0.03]);
   put('wood', 'oak', piece, [x + 1.15, 0.62, near + 0.6], [0.5, 0.05, 0.5]);
-  put('wood', 'oak', piece, [x + 1.15, 0.95, near + 0.34], [0.5, 0.66, 0.05], { tilt: [-0.2, 0, 0] });
+  put('wood', 'oak', piece, [x + 1.15, 0.95, near + 0.34], [0.5, 0.66, 0.05], {
+    tilt: [-0.2, 0, 0],
+  });
 }
 
 function garageDoor(put: Put, pieces: Pieces): void {
@@ -91,7 +105,9 @@ function garageDoor(put: Put, pieces: Pieces): void {
   const high = 0.55;
   for (let row = 0; row < 4; row += 1) {
     const up = FLOOR_M + (row + 0.5) * high;
-    put('paint', 'white', piece, [-4.2, up, HALF_Z + 0.02], [2.8, high - 0.012, 0.045], { loose: 0.45 });
+    put('paint', 'white', piece, [-4.2, up, HALF_Z + 0.02], [2.8, high - 0.012, 0.045], {
+      loose: 0.45,
+    });
     for (let column = 0; column < 4; column += 1) {
       const x = -4.2 + (column - 1.5) * 0.69;
       const glazed = row === 3;
@@ -129,8 +145,22 @@ function chimney(put: Put, pieces: Pieces, random: Random): void {
       const up = low + (course + 0.5) * tall;
       const wide = 2 * half;
       const loose = { loose: 0.55 + 0.45 * random() };
-      put('brick', 'brick', piece, [-2.4, up, -0.9 + side * (half - 0.05)], [wide, tall, 0.1], loose);
-      put('brick', 'brick', piece, [-2.4 + side * (half - 0.05), up, -0.9], [0.1, tall, wide - 0.2], loose);
+      put(
+        'brick',
+        'brick',
+        piece,
+        [-2.4, up, -0.9 + side * (half - 0.05)],
+        [wide, tall, 0.1],
+        loose,
+      );
+      put(
+        'brick',
+        'brick',
+        piece,
+        [-2.4 + side * (half - 0.05), up, -0.9],
+        [0.1, tall, wide - 0.2],
+        loose,
+      );
     });
   put('concrete', 'concrete', piece, [-2.4, high + 0.05, -0.9], [0.86, 0.1, 0.86]);
   put('metal', 'rust', piece, [-2.4, high + 0.2, -0.9], [0.24, 0.3, 0.24]);
@@ -141,12 +171,21 @@ function gutters(put: Put, pieces: Pieces): void {
     const z = side * (HALF_Z + HOUSE.eavesM + 0.05);
     const piece = pieces.nearest('gutter', [0, PLATE_M, z]);
     for (let part = 0; part < 4; part += 1)
-      put('metal', 'metal', piece, [-4.87 + part * 3.25, 2.56, z], [3.24, 0.12, 0.13], { loose: 0.5 });
+      put('metal', 'metal', piece, [-4.87 + part * 3.25, 2.56, z], [3.24, 0.12, 0.13], {
+        loose: 0.5,
+      });
     SIDES.forEach((east) => {
       put('metal', 'metal', piece, [east * 6.05, 1.32, side * (HALF_Z + 0.13)], [0.07, 2.2, 0.06]);
-      put('metal', 'metal', piece, [east * 6.05, 2.46, side * (HALF_Z + 0.33)], [0.07, 0.06, 0.48], {
-        tilt: [side * 0.35, 0, 0],
-      });
+      put(
+        'metal',
+        'metal',
+        piece,
+        [east * 6.05, 2.46, side * (HALF_Z + 0.33)],
+        [0.07, 0.06, 0.48],
+        {
+          tilt: [side * 0.35, 0, 0],
+        },
+      );
     });
   });
 }
@@ -215,7 +254,12 @@ function fence(put: Put, pieces: Pieces): void {
       const z = from[1] + (to[1] - from[1]) * share;
       const wide = long / count;
       const failsKmh = 138 + ((n * 37 + run * 11) % 50);
-      const piece = pieces.add({ at: [x, 0.6, z], failsKmh, landsM: 5 + ((n * 13) % 9), hopM: 0.5 });
+      const piece = pieces.add({
+        at: [x, 0.6, z],
+        failsKmh,
+        landsM: 5 + ((n * 13) % 9),
+        hopM: 0.5,
+      });
       [0.42, 0.78, 1.14].forEach((up) =>
         put('wood', 'grey', piece, [x, up, z], alongX ? [wide, 0.13, 0.03] : [0.03, 0.13, wide], {
           loose: 0.7,

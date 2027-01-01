@@ -1,4 +1,13 @@
-import { DataTexture, Euler, FloatType, Mesh, Quaternion, RGBAFormat, ShaderMaterial, Vector4 } from 'three';
+import {
+  DataTexture,
+  Euler,
+  FloatType,
+  Mesh,
+  Quaternion,
+  RGBAFormat,
+  ShaderMaterial,
+  Vector4,
+} from 'three';
 import { clamp, smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
 import type { AssemblyState } from '../../../ids';
@@ -116,4 +125,3 @@ export class House implements Thing {
     uStirs.value = smoothstep(gustKmh, STIRS.from, STIRS.to);
   }
 }
-
