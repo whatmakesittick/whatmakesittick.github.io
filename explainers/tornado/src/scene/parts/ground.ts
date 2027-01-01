@@ -50,23 +50,24 @@ interface Lawn {
   readonly tall: number;
   readonly wide: number;
   readonly fade: number;
+  readonly pieces: number;
 }
 
+const LAND_CELLS = { full: 190, small: 130 } as const;
 const LAWNS: Readonly<Record<Quality, readonly Lawn[]>> = {
-  software: [{ room: 44, tufts: 1800, blades: 6, tall: 0.34, wide: 0.03, fade: 0 }],
+  software: [{ room: 44, tufts: 1600, blades: 6, tall: 0.34, wide: 0.03, fade: 0, pieces: 1 }],
   small: [
-    { room: 34, tufts: 3800, blades: 10, tall: 0.26, wide: 0.014, fade: 0 },
-    { room: 130, tufts: 4200, blades: 10, tall: 0.3, wide: 0.045, fade: 13 },
+    { room: 32, tufts: 2800, blades: 9, tall: 0.26, wide: 0.015, fade: 0, pieces: 2 },
+    { room: 125, tufts: 4200, blades: 9, tall: 0.3, wide: 0.05, fade: 12, pieces: 1 },
   ],
   full: [
-    { room: 40, tufts: 7000, blades: 12, tall: 0.26, wide: 0.011, fade: 0 },
-    { room: 170, tufts: 9000, blades: 12, tall: 0.3, wide: 0.032, fade: 15 },
+    { room: 38, tufts: 5200, blades: 12, tall: 0.26, wide: 0.0125, fade: 0, pieces: 2 },
+    { room: 165, tufts: 9000, blades: 12, tall: 0.3, wide: 0.036, fade: 14, pieces: 1 },
   ],
 };
-const PIECES = 2;
 const SHARPNESS = 8;
 
-function tuft({ blades, wide }: Lawn, random: () => number): BufferGeometry {
+function tuft({ blades, wide, pieces }: Lawn, random: () => number): BufferGeometry {
   const places: number[] = [];
   const faces: number[] = [];
   for (let blade = 0; blade < blades; blade += 1) {
@@ -78,8 +79,8 @@ function tuft({ blades, wide }: Lawn, random: () => number): BufferGeometry {
     const high = 0.55 + 0.45 * random();
     const lean = (random() - 0.5) * 0.5;
     const first = places.length / 3;
-    for (let piece = 0; piece < PIECES; piece += 1) {
-      const up = piece / PIECES;
+    for (let piece = 0; piece < pieces; piece += 1) {
+      const up = piece / pieces;
       const half = (wide * (1 - up * 0.45)) / 0.3;
       const drift = lean * up * up;
       [-1, 1].forEach((side) =>
@@ -91,17 +92,12 @@ function tuft({ blades, wide }: Lawn, random: () => number): BufferGeometry {
       );
     }
     places.push(x - deep * lean, high, z + across * lean);
-    faces.push(
-      first,
-      first + 1,
-      first + 2,
-      first + 2,
-      first + 1,
-      first + 3,
-      first + 2,
-      first + 3,
-      first + 4,
-    );
+    for (let piece = 1; piece < pieces; piece += 1) {
+      const low = first + (piece - 1) * 2;
+      faces.push(low, low + 1, low + 2, low + 2, low + 1, low + 3);
+    }
+    const tip = first + pieces * 2;
+    faces.push(tip - 2, tip - 1, tip);
   }
   return new BufferGeometry()
     .setAttribute('position', new BufferAttribute(new Float32Array(places), 3))
@@ -181,7 +177,7 @@ export function buildGround(quality: Quality, shared: Record<string, IUniform>):
   };
   add(
     'land',
-    landGeometry(),
+    landGeometry(quality === 'full' ? LAND_CELLS.full : LAND_CELLS.small),
     { vertexShader: GROUND_VERTEX, fragmentShader: GROUND_FRAGMENT },
     pictures,
   );

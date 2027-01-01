@@ -8,7 +8,7 @@ describe('the land', () => {
   });
 
   it('lies flat until the shader lifts it', () => {
-    const heights = landGeometry().getAttribute('position');
-    for (let at = 0; at < heights.count; at += 997) expect(heights.getY(at)).toBe(0);
+    const heights = landGeometry(40).getAttribute('position');
+    for (let at = 0; at < heights.count; at += 97) expect(heights.getY(at)).toBe(0);
   });
 });

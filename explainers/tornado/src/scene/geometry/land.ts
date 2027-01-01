@@ -25,7 +25,6 @@ export function landAt(x: number, z: number): number {
   return near + far * BLUFFS.high * (bluffs + 0.5);
 }
 
-const CELLS = 190;
 const REACH_M = 160_000;
 const EVEN_SHARE = 0.03;
 const STEEP = 4.2;
@@ -35,17 +34,17 @@ function spaced(share: number): number {
   return sign(share) * REACH_M * (EVEN_SHARE * away + (1 - EVEN_SHARE) * away ** STEEP);
 }
 
-export function landGeometry(): BufferGeometry {
-  const side = CELLS + 1;
+export function landGeometry(cells: number): BufferGeometry {
+  const side = cells + 1;
   const places = new Float32Array(side * side * 3);
   for (let row = 0; row < side; row += 1) {
-    const z = spaced((row / CELLS) * 2 - 1);
+    const z = spaced((row / cells) * 2 - 1);
     for (let column = 0; column < side; column += 1)
-      places.set([spaced((column / CELLS) * 2 - 1), 0, z], (row * side + column) * 3);
+      places.set([spaced((column / cells) * 2 - 1), 0, z], (row * side + column) * 3);
   }
-  const faces = new Uint32Array(CELLS * CELLS * 6);
-  for (let cell = 0; cell < CELLS * CELLS; cell += 1) {
-    const corner = Math.floor(cell / CELLS) * side + (cell % CELLS);
+  const faces = new Uint32Array(cells * cells * 6);
+  for (let cell = 0; cell < cells * cells; cell += 1) {
+    const corner = Math.floor(cell / cells) * side + (cell % cells);
     faces.set(
       [corner, corner + side, corner + 1, corner + 1, corner + side, corner + side + 1],
       cell * 6,
