@@ -57,7 +57,7 @@ varying vec3 vN;
 varying float vBare;
 void main() {
   vec4 bark = texture(uNoise, vP * vec3(1.9, .35, 1.9));
-  vec3 tone = mix(vec3(.085, .068, .052), vec3(.36, .27, .17), vBare * smoothstep(.35, .6, bark.g + .1));
+  vec3 tone = mix(vec3(.085, .068, .052), vec3(.36, .27, .17), vBare * smoothstep(.2, .55, bark.g + .1));
   tone *= .55 + .9 * bark.b;
   gl_FragColor = vec4(seen(tone * thingLight(vP, normalize(vN), .8), vP), 1.);
 }
