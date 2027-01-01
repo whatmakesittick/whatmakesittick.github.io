@@ -159,7 +159,7 @@ float dustShell(vec3 p) {
   float r = length(p.xz - axisAt(max(p.y, 0.)));
   float h = clamp(p.y / uDust.z, 0., 2.);
   float body = max(r - dustRim(h) * 1.3, p.y - uDust.z * 1.95);
-  return min(body, max(r - uDust.y * 2.5, p.y - uDust.z * .4));
+  return min(body, max(r - uDust.y * 2.5, p.y - uDust.z * .24));
 }
 float puff(vec4 n) { return n.r * (1.6 - .6 * n.r) - .55; }
 float dustAt(vec3 p, float grain, bool fine) {

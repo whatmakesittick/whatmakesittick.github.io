@@ -25,6 +25,7 @@ const vec3 DUST_TONE = vec3(.44, .355, .265);
 const vec3 LOW_LIGHT = vec3(-.8, -.12, .58);
 const int SEARCH = 3;
 const float THICK = .075;
+const float RAIN_STRIDE = 1500.;
 vec3 airLight(vec4 lit, float crease, float own) {
   float nook = mix(mix(.55, .4, own), mix(1.2, 1.3, own), smoothstep(.2, .8, crease));
   return (HIGHSKY * lit.g * .62 + LOWSKY * lit.b * .24 + BOUNCE * lit.a * mix(.22, .6, own)) * nook;
@@ -59,6 +60,8 @@ void main() {
   float outer = t;
   float inner = t;
   int search = 0;
+  float wetFrom = t;
+  float wetThere = 0.;
   bool within = false;
   for (int i = 0; i < uSteps; i++) {
     if (t >= last) break;
@@ -97,12 +100,19 @@ void main() {
     float stride = solid ? max(edge * .28, grain * .8) * (1. + 1.5 * clamp(deep - 1., 0., 3.)) : field.stride + grain * .6 + max(edge * .25, min(t * .009, 80.));
     if (uDust.x > 0.) {
       float shell = dustShell(p);
-      stride = min(stride, shell > 0. ? shell * .9 + 3. + grain : uDust.z * mix(.17, .07, min(abs(d.y) * 4., 1.)) + grain * .6);
+      stride = min(stride, shell > 0. ? shell * .9 + 3. + grain : uDust.z * mix(dust > .0006 ? .17 : .5, dust > .0006 ? .07 : .1, min(abs(d.y) * 4., 1.)) + grain * .6);
     }
+    if (p.y < uUp.x) stride = min(stride, RAIN_STRIDE);
     if (rain > 0.) stride = min(stride, clamp(.3 / rain, 260., 900.));
+    float late = max(used / float(uSteps) - .45, 0.) / .55;
+    if (!solid) stride = max(stride * (1. + 9. * late * late), (last - t) * late * late * late * late * .35);
     stride = min(stride * (.85 + .3 * jitter), last - t + .5);
     pace = stride;
-    float loss = clamp(deep, 0., 1.) * mix(THICK, .0016, field.ice) * min(1., 90. / grain);
+    float wetHere = rain;
+    rain = .5 * (wetHere + wetThere) * max(t - wetFrom, 0.) / stride;
+    wetFrom = t;
+    wetThere = wetHere;
+    float loss = clamp(deep, 0., 1.) * mix(THICK * clamp(34. / edge, 1., 3.), .0016, field.ice) * min(1., 90. / grain);
     if (uInside > 0. && field.skin > 0.) loss *= smoothstep(uCeiling.x, uCeiling.x - 260., p.y);
     float whole = loss + dust + rain;
     if (whole * stride > .0006) {
@@ -113,7 +123,8 @@ void main() {
         float dim = smoothstep(.8, 3., depth) * (1. - field.skin);
         vec3 way = normalize(mix(TO_SUN, LOW_LIGHT, dim));
         float reach = max(mix(edge * 1.6, 24., field.skin), grain * 2.);
-        for (int tap = 0; tap < 2; tap++) {
+        int taps = clear < .15 || uInside * field.skin > .5 ? 0 : 2;
+        for (int tap = 0; tap < taps; tap++) {
           float far = tap == 0 ? reach : reach * 3.6;
           float gap = fieldAt(p + way * far, tap == 0 ? grain * 1.6 : grain * 3., 0.).gap;
           shade += tap == 0 ? clamp(-gap / (edge * 1.5), 0., 1.) * 1.1 : clamp(-gap / (edge * 3.), 0., 1.) * 1.7;
@@ -148,7 +159,9 @@ void main() {
     }
     t += stride;
   }
-  if (clear > .05 && t < last && used > float(uSteps) - 1.5) {
+  bool spent = clear > .05 && used > float(uSteps) - 1.5;
+  if (spent && uEye.y + d.y * t < uUp.x) t = d.y > 0. ? max(t, (uUp.x + 60. - uEye.y) / d.y) : last;
+  if (spent && t < last && fieldAt(uEye + d * t, t * uSpread, d.y).gap < 400.) {
     vec3 p = uEye + d * t;
     vec4 lit = litAt(p);
     light += clear * (SUN_TONE * pathLight(lit.r + 1.) * glint + airLight(lit, .5, 0.));
