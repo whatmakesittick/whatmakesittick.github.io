@@ -116,8 +116,8 @@
   },
   "units": {
     "clock": "{{time}} em Churchill",
-    "before": "daqui a {{time}} min",
-    "after": "há {{time}} min",
+    "before": "daqui a {{minutes}}:{{seconds}} min",
+    "after": "há {{minutes}}:{{seconds}} min",
     "noSnap": "não acontece",
     "nanotesla": "{{value}} nT",
     "kilometres": "{{value}} km",
@@ -132,6 +132,7 @@
     "thinner": "{{value}} de vezes mais rarefeito",
     "overhead": "bem acima da sua cabeça",
     "belowHorizon": "abaixo do horizonte",
+    "redUpTo": "{{value}}°",
     "underRing": "você está embaixo dele",
     "event": {
       "stretch": "a cauda se estica",

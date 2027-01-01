@@ -116,8 +116,8 @@
   },
   "units": {
     "clock": "{{time}} en Churchill",
-    "before": "faltan {{time}} min",
-    "after": "hace {{time}} min",
+    "before": "faltan {{minutes}}:{{seconds}} min",
+    "after": "hace {{minutes}}:{{seconds}} min",
     "noSnap": "no se produce",
     "nanotesla": "{{value}} nT",
     "kilometres": "{{value}} km",
@@ -132,6 +132,7 @@
     "thinner": "{{value}} de veces menos denso",
     "overhead": "en lo más alto del cielo",
     "belowHorizon": "bajo el horizonte",
+    "redUpTo": "{{value}}°",
     "underRing": "estás debajo",
     "event": {
       "stretch": "la cola se estira",

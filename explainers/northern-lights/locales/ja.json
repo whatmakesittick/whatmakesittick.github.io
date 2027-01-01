@@ -116,8 +116,8 @@
   },
   "units": {
     "clock": "チャーチル時間{{time}}",
-    "before": "あと{{time}}（分:秒）",
-    "after": "{{time}}経過（分:秒）",
+    "before": "あと{{minutes}}:{{seconds}}（分:秒）",
+    "after": "{{minutes}}:{{seconds}}経過（分:秒）",
     "noSnap": "来ない",
     "nanotesla": "{{value}}nT",
     "kilometres": "{{value}}km",
@@ -132,6 +132,7 @@
     "thinner": "地上の{{value}}分の1",
     "overhead": "真上",
     "belowHorizon": "地平線の下",
+    "redUpTo": "{{value}}°",
     "underRing": "輪の真下",
     "event": {
       "stretch": "尾が引き伸ばされている",

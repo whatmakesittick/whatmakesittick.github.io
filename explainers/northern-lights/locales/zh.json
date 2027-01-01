@@ -116,8 +116,8 @@
   },
   "units": {
     "clock": "丘吉尔时间{{time}}",
-    "before": "还有{{time}}分钟",
-    "after": "已过去{{time}}分钟",
+    "before": "还有{{minutes}}:{{seconds}}分钟",
+    "after": "已过去{{minutes}}:{{seconds}}分钟",
     "noSnap": "不会发生",
     "nanotesla": "{{value}} nT",
     "kilometres": "{{value}}公里",
@@ -132,6 +132,7 @@
     "thinner": "地面的{{value}}分之一",
     "overhead": "就在头顶",
     "belowHorizon": "在地平线以下",
+    "redUpTo": "{{value}}°",
     "underRing": "你就在它下面",
     "event": {
       "stretch": "磁尾越拉越长",

@@ -116,8 +116,8 @@
   },
   "units": {
     "clock": "{{time}} у Черчиллі",
-    "before": "через {{time}} хв",
-    "after": "{{time}} хв тому",
+    "before": "через {{minutes}}:{{seconds}} хв",
+    "after": "{{minutes}}:{{seconds}} хв тому",
     "noSnap": "не станеться",
     "nanotesla": "{{value}} нТл",
     "kilometres": "{{value}} км",
@@ -132,6 +132,7 @@
     "thinner": "у {{value}} разів розрідженіше",
     "overhead": "просто над головою",
     "belowHorizon": "за обрієм",
+    "redUpTo": "{{value}}°",
     "underRing": "ви просто під ним",
     "event": {
       "stretch": "хвіст розтягується",
