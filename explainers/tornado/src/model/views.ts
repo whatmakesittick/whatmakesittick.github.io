@@ -90,7 +90,7 @@ const VIEWS: Readonly<Record<Exclude<CameraView, 'inside'>, View>> = {
   },
   radar: {
     wide: { x: [-12_500, 22_000], y: [-1200, 9500], z: [-25_000, 8500] },
-    tall: { x: [-12_000, 14_500], y: [-2000, 9500], z: [-24_000, 8500] },
+    tall: { x: [-12_000, 21_000], y: [-2000, 9500], z: [-26_000, 8500] },
     from: { deg: 188, rise: 0.62 },
     eyeM: 200,
     reach: FAR_REACH,
