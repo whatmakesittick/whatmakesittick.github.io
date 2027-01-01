@@ -10,7 +10,7 @@ export const PIPE = {
   straightM: 300,
   lean: 9.5,
   radius: 0.2,
-  mouthRadius: 0.35,
+  mouthRadius: 0.23,
   mouthM: 40,
   forkM: 220,
 } as const;

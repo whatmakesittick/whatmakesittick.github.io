@@ -19,7 +19,7 @@ import { DOME_M, VENTS, toUnits } from '../../model';
 import { LAYERS } from '../constants';
 import { FLOW_BOX, FLOW_CELLS, flowMap } from '../geometry/flowMap';
 import type { FlowMap } from '../geometry/flowMap';
-import { landGrid } from '../geometry/landGrid';
+import { collarGrid, landGrid } from '../geometry/landGrid';
 import type { GridPlan } from '../geometry/landGrid';
 import {
   GLASS_FRAGMENT,
@@ -36,6 +36,7 @@ const GRIDS: Readonly<Record<Quality, GridPlan>> = {
   small: { fine: 0.25, coarse: 0.9, rings: 11 },
   full: { fine: 0.22, coarse: 0.8, rings: 12 },
 };
+const COLLAR_STEP: Readonly<Record<Quality, number>> = { software: 0.08, small: 0.05, full: 0.036 };
 const BYTE = 255;
 const CHANNELS = 4;
 const HOT_FOUNTAIN_M = 60;
@@ -131,7 +132,9 @@ export function* buildGround(context: PartContext, terrain: Terrain): Steps<Grou
   );
   glass.name = 'glass';
   glass.renderOrder = LAYERS.glass;
-  root.add(land, glass);
+  const collar = unpicked(new Mesh(tracker.track(collarGrid(COLLAR_STEP[quality])), material));
+  collar.name = 'collar';
+  root.add(land, collar, glass);
   let needsGlass = false;
   const place = () => {
     const { uCut, uPlain } = air.uniforms;

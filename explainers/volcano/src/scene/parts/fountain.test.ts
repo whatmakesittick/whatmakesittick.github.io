@@ -11,7 +11,7 @@ const renderer = createFakeRenderer();
 afterAll(() => context.tracker.dispose());
 
 describe('fountain', () => {
-  const fountain = buildFountain(context, 'southFountain', { at: [0, 0, 0], seed: 3 });
+  const fountain = buildFountain(context, 'southFountain', { at: [0, 0, 0], seed: 3, spout: 0 });
   const [jet, dome] = fountain.root.children;
   const [clots] = jet.children as Points[];
 
@@ -34,6 +34,12 @@ describe('fountain', () => {
     fountain.set({ ...REST, domeM: 6 });
     expect(jet.visible).toBe(false);
     expect(dome.visible).toBe(true);
+  });
+
+  it('leaves the dome to the vents that have a crater', () => {
+    const side = buildFountain(context, 'northFountain', { at: [0, 0, 0], seed: 5 });
+    side.set({ ...REST, fountainM: 30 });
+    expect(side.root.children.map(({ visible }) => visible)).toEqual([true, false, false]);
   });
 
   it('glows from afar only beside an ash column', () => {

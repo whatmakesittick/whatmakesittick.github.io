@@ -20,6 +20,15 @@ export const VENTS: Readonly<Record<VentId, Point>> = {
   north: [0.5, 0, -1.5],
 };
 
+export const RIM = {
+  bowl: 0.36,
+  floor: 0.16,
+  crest: 0.64,
+  high: 0.2,
+  reach: 1.75,
+  spouts: { south: 0.35, north: -0.9 },
+} as const;
+
 export const CRATER = { x: 13.5, z: -3.7, halfX: 13.6, halfZ: 9, floorY: -1.1 } as const;
 
 export const PIT = { x: 11, z: -3.4, halfX: 9, halfZ: 6.5, bottomY: -5.83 } as const;

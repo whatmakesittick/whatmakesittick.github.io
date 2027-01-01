@@ -42,13 +42,12 @@ export function buildRock(context: PartContext): Rock {
   const uFill = { value: 0 };
   const uRising = { value: 0 };
   const uRun = { value: 0 };
+  Object.assign(context.shared, { uRising, uRun });
   const material = shaded(
     context,
     UNDIMMED_GROUP,
     {
       uFill,
-      uRising,
-      uRun,
       uPit: { value: tracker.track(pitLine()) },
       uBlock: { value: new Vector4(west, east, north, 0) },
       uUp: { value: new Vector2(bottom, TOP) },

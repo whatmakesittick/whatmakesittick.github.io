@@ -3,9 +3,11 @@ import { DRAWING, ROCK } from '../../theme';
 import { OUTER } from '../constants';
 import {
   AIR_GLSL,
+  COLLAR_LAP,
   FIRELIGHT_GLSL,
   FIRE_GLSL,
   LAND_GLSL,
+  RIM_GLSL,
   SCALE_GLSL,
   SKY_GLSL,
   UNIT_M,
@@ -31,15 +33,20 @@ float plainAt(vec2 p, float away) {
 `;
 
 export const GROUND_VERTEX = /* glsl */ `
+uniform highp sampler3D uNoise;
 ${LAND_GLSL}
+${RIM_GLSL}
 ${PLAIN_GLSL}
 varying vec3 vAt;
+varying float vCollar;
 void main() {
   vec2 p = position.xz;
   vec2 near = inBox(p);
   float away = distance(p, near);
   float y = texture(uRelief, onMap(mirrored(p))).r;
   y = mix(y, plainAt(p, away), smoothstep(1., 20., away)) + liftAt(p);
+  vCollar = position.y;
+  if (vCollar > 0.) y += rimAt(p);
   vAt = vec3(p.x, y, p.y);
   gl_Position = projectionMatrix * viewMatrix * vec4(vAt, 1.);
 }
@@ -50,6 +57,7 @@ ${SCALE_GLSL}
 ${AIR_GLSL}
 ${SKY_GLSL}
 ${LAND_GLSL}
+${RIM_GLSL}
 ${FIRE_GLSL}
 ${FIRELIGHT_GLSL}
 ${FLOOR_GLSL}
@@ -58,8 +66,10 @@ uniform sampler2D uShade;
 uniform sampler2D uColours;
 uniform float uLaid;
 varying vec3 vAt;
+varying float vCollar;
 void main() {
   vec2 p = vAt.xz;
+  if (vCollar <= 0. && inCollar(p, ${f(COLLAR_LAP)})) discard;
   vec2 near = inBox(p);
   float away = distance(p, near);
   float pixel = max(sqrt(length(dFdx(p)) * length(dFdy(p))) * 1.3, 1e-4);
@@ -79,13 +89,20 @@ void main() {
   vec4 grit = pixel < .3 ? noiseBy(vec3(p * 1.9, dot(p, vec2(.43, -.61))), pixel * 1.9) : vec4(.5);
   grit = mix(vec4(.5), grit, smoothstep(.09, .03, pixel));
   vec4 relief = vec4(-1., 0., 0., 0.);
+  vec4 bed_ = relief;
   vec4 shade = vec4(1.);
   vec3 photo = vec3(0.);
   if (inside > 0.) {
     vec2 same = onMap(mirrored(p));
     relief = textureLod(uRelief, same, 0.);
+    bed_ = relief;
     relief.yz *= inside * mix(vec2(1.), vec2(-1.), step(.001, abs(p - near)));
     shade = textureLod(uShade, onMap(near), 0.);
+    if (vCollar > 0.) {
+      vec2 e = vec2(.02, 0.);
+      vec2 tilt = vec2(rimAt(p + e.xy) - rimAt(p - e.xy), rimAt(p + e.yx) - rimAt(p - e.yx)) * 25.;
+      relief.yz += tilt;
+    }
     vec2 texels = vec2(textureSize(uColours, 0)) * uBox.zw;
     float spread = sqrt(length(dFdx(p) * texels) * length(dFdy(p) * texels)) * (1. + .2 * away);
     photo = textureLod(uColours, same, log2(max(spread, 1.)) - .25).rgb;
@@ -135,7 +152,7 @@ void main() {
   rock = mix(rock * mottled * .75, photo * (.35 + .8 * mottled), uLaid);
   rock *= clamp(1. + relief.a * 1.2 * inside, .55, 1.35);
   rock *= worn * (1. + 1.5 * aloft);
-  Floor floor_ = floorAt(p, relief, pixel);
+  Floor floor_ = floorAt(p, bed_, pixel);
   rock = mix(rock, floor_.tone, floor_.cover);
   n = normalize(n + vec3(floor_.bump.x, 0., floor_.bump.y) * floor_.cover * smoothstep(.14, .02, pixel));
   vec3 light = uSunTone * max(dot(n, uSun), 0.) * mix(1., shade.r, smoothstep(6., 0., away));

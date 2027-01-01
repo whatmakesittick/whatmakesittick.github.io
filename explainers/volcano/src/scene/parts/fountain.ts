@@ -13,9 +13,11 @@ import {
   Vector3,
 } from 'three';
 import type { ShaderMaterial } from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { FULL_TURN, clamp, lerp, smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
 import type { Point, VentState } from '../../ids';
+import { RIM } from '../../model';
 import { LAYERS, METRE, TALLEST_M } from '../constants';
 import {
   BODY_FRAGMENT,
@@ -31,6 +33,8 @@ import {
   FLAME_VERTEX,
   HALO_FRAGMENT,
   HALO_VERTEX,
+  JET_FRAGMENT,
+  JET_VERTEX,
   MIDST_FRAGMENT,
   MIDST_VERTEX,
   SPARK_VERTEX,
@@ -44,6 +48,7 @@ export interface FountainSite {
   readonly width?: number;
   readonly share?: number;
   readonly lean?: readonly [east: number, south: number];
+  readonly spout?: number;
 }
 
 export interface Fountain {
@@ -51,7 +56,7 @@ export interface Fountain {
   set(state: Pick<VentState, 'fountainM' | 'domeM' | 'flame'>, isFar?: boolean): void;
 }
 
-const CLOTS: Readonly<Record<Quality, number>> = { software: 14_000, small: 60_000, full: 160_000 };
+const CLOTS: Readonly<Record<Quality, number>> = { software: 14_000, small: 60_000, full: 200_000 };
 const SPARKS: Readonly<Record<Quality, number>> = { software: 2000, small: 4000, full: 9000 };
 const CINDERS: Readonly<Record<Quality, number>> = { software: 3000, small: 14_000, full: 34_000 };
 const VENT_M = { low: 24, high: 26 } as const;
@@ -59,11 +64,15 @@ const FOOT_M = { low: 32, high: 98 } as const;
 const SWING = 0.24;
 const FULL_CROWD_PX = 260;
 const FEWEST = 0.22;
-const DOME = { mostM: 20, fromM: 40, goneM: 200, wideM: 34, rings: 22, sides: 72 } as const;
+const DOME = { mostM: 20, fromM: 40, goneM: 200, wideM: 62, rings: 22, sides: 72 } as const;
 const HALO_SIDES = 24;
 const BODY_ROWS = 12;
+const SLICES = [-0.6, 0, 0.6] as const;
+const JET_ROWS = 10;
 const LEAST_M = 1;
+const FLAME_FOOT = -0.28;
 const OVER_CLOUD = LAYERS.cloud + 0.5;
+const NO_OFFSET = new Vector2();
 const AWAY_FROM_COLUMN = new Vector2(0.97, 0.26);
 
 function clots(count: number, seed: number): BufferGeometry {
@@ -81,12 +90,22 @@ function sparks(count: number, seed: number): BufferGeometry {
   return new BufferGeometry().setAttribute('position', new BufferAttribute(places, 3));
 }
 
+function slices(): BufferGeometry {
+  const sheets = SLICES.map((away) =>
+    new PlaneGeometry(1, 1, 1, BODY_ROWS).translate(0.5, 0.5, away),
+  );
+  const whole = mergeGeometries(sheets);
+  sheets.forEach((sheet) => sheet.dispose());
+  return whole;
+}
+
 export function buildFountain(
   context: PartContext,
   group: SceneGroup,
-  { at, seed, width = 1, share = 1, lean = [0, 0] }: FountainSite,
+  { at, seed, width = 1, share = 1, lean = [0, 0], spout }: FountainSite,
 ): Fountain {
   const { quality, tracker } = context;
+  const lip = new Vector2(RIM.crest, 0).rotateAround(NO_OFFSET, spout ?? 0);
   const root = new Group();
   root.position.set(...at);
   const lens = createLens();
@@ -105,6 +124,7 @@ export function buildFountain(
     uDome,
     uPower,
     uFlame,
+    uLip: { value: lip },
     uDomeWide: { value: DOME.wideM * width },
     uSwing: { value: SWING },
     uSeed: { value: seed },
@@ -164,7 +184,7 @@ export function buildFountain(
   ember.onBeforeRender = (renderer, _scene, camera) => lens.measure(renderer, camera);
   const body = unpicked(
     new Mesh(
-      tracker.track(new PlaneGeometry(1, 1, 1, BODY_ROWS).translate(0.5, 0.5, 0)),
+      tracker.track(slices()),
       material({
         vertexShader: BODY_VERTEX,
         fragmentShader: BODY_FRAGMENT,
@@ -185,6 +205,19 @@ export function buildFountain(
       }),
     ),
   );
+  const torrent = unpicked(
+    new Mesh(
+      tracker.track(new PlaneGeometry(1, 1, 1, JET_ROWS)),
+      material({
+        vertexShader: JET_VERTEX,
+        fragmentShader: JET_FRAGMENT,
+        transparent: true,
+        depthWrite: false,
+        side: DoubleSide,
+      }),
+    ),
+  );
+  torrent.renderOrder = LAYERS.glass;
   midst.renderOrder = LAYERS.glass;
   body.renderOrder = LAYERS.glass;
   halo.renderOrder = LAYERS.halo;
@@ -197,9 +230,11 @@ export function buildFountain(
     pointsOf(sparks(Math.round(CINDERS[quality] * share), seed), CINDER_VERTEX),
     midst,
     body,
+    torrent,
     halo,
     ember,
   );
+  flame.position.y = FLAME_FOOT;
   root.add(jet, dome, flame);
   return {
     root,
@@ -213,7 +248,7 @@ export function buildFountain(
       const welling =
         Math.min(fountainM, DOME.mostM) * (1 - smoothstep(fountainM, DOME.fromM, DOME.goneM));
       uDome.value = Math.max(domeM, welling);
-      dome.visible = uDome.value > 0;
+      dome.visible = spout !== undefined && uDome.value > 0;
       uPower.value = smoothstep(fountainM, 0, TALLEST_M / 2);
       uFlame.value = burning;
       flame.visible = burning > 0;

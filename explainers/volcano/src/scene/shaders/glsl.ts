@@ -1,6 +1,6 @@
 import { Color } from 'three';
 import { toRadians } from '@core/math';
-import { LIFT_SOURCE, METRES_PER_UNIT, toMetres } from '../../model';
+import { LIFT_SOURCE, METRES_PER_UNIT, RIM, VENTS, toMetres } from '../../model';
 import { ROOM } from '../../theme';
 import { GRAVITY, METRE, OUTER, SLOPE } from '../constants';
 import { undeveloped } from './filmShader';
@@ -148,6 +148,34 @@ float liftAt(vec2 p) {
   return uLift / (spread * sqrt(spread));
 }
 float landAt(vec2 p) { return texture(uRelief, onMap(p)).r + liftAt(p); }
+`;
+
+export const COLLAR = { west: -2.1, north: -3.6, east: 2.6, south: 2.1 } as const;
+export const COLLAR_LAP = 0.3;
+
+export const RIM_GLSL = /* glsl */ `
+float rimOf(vec2 away, float seed, float spout) {
+  float r = length(away);
+  if (r > ${f(RIM.reach)}) return 0.;
+  float turn = atan(away.y, away.x);
+  float ragged = sin(turn * 2. + seed) * .5 + sin(turn * 5. + seed * 2.3) * .3 + sin(turn * 11. + seed * 4.1) * .2;
+  float at = r * (1. + .07 * ragged);
+  float off = (1. - cos(turn - spout)) * 9.;
+  float high = ${f(RIM.high)} * (1. + .4 * ragged) * (1. - .85 * exp(-off));
+  float flank = high * pow(max(1. - max(at - ${f(RIM.crest)}, 0.) / ${f(RIM.reach * 0.92 - RIM.crest)}, 0.), 1.5);
+  return at < ${f(RIM.crest)} ? mix(${f(-RIM.bowl)}, high, smoothstep(${f(RIM.floor)}, ${f(RIM.crest)}, at)) : flank;
+}
+float rimAt(vec2 p) {
+  float rim = rimOf(p - ${vec(VENTS.south[0], VENTS.south[2])}, 1., ${f(RIM.spouts.south)}) + rimOf(p - ${vec(VENTS.north[0], VENTS.north[2])}, 4., ${f(RIM.spouts.north)});
+  float lumps = textureLod(uNoise, vec3(p * .9, .2), 0.).g + .5 * textureLod(uNoise, vec3(p * 2.7, .6), 0.).g - .75;
+  return rim + lumps * .2 * smoothstep(0., .06, abs(rim));
+}
+bool inCollar(vec2 p, float lap) {
+  vec2 low = p - ${vec(COLLAR.west, COLLAR.north)} - lap;
+  vec2 high = ${vec(COLLAR.east, COLLAR.south)} - lap - p;
+  return min(min(low.x, low.y), min(high.x, high.y)) > 0.;
+}
+float soilAt(vec2 p) { return landAt(p) + rimAt(p); }
 `;
 
 export const FIRELIGHT_GLSL = /* glsl */ `

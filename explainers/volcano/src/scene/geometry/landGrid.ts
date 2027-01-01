@@ -2,6 +2,7 @@ import { BufferAttribute, BufferGeometry } from 'three';
 import { lerp } from '@core/math';
 import { BLOCK, CUT_Z } from '../../model';
 import { FOCUS, OUTER } from '../constants';
+import { COLLAR } from '../shaders/glsl';
 
 export interface GridPlan {
   readonly fine: number;
@@ -74,4 +75,21 @@ export function landGrid(plan: GridPlan): LandGrid {
     northOnly: northPart.length,
     block: northPart.length + southPart.length,
   };
+}
+
+export function collarGrid(step: number): BufferGeometry {
+  const { west, east, north, south } = COLLAR;
+  const xs = [...spaced(west, east, step), east];
+  const zs = [...spaced(north, CUT_Z, step), ...spaced(CUT_Z, south, step), south];
+  const places = Float32Array.from(zs.flatMap((z) => xs.flatMap((x) => [x, 1, z])));
+  const faces = zs.slice(1).flatMap((_, row) =>
+    xs.slice(1).flatMap((_, column) => {
+      const at = row * xs.length + column;
+      const below = at + xs.length;
+      return [at, below, at + 1, at + 1, below, below + 1];
+    }),
+  );
+  const geometry = new BufferGeometry().setAttribute('position', new BufferAttribute(places, 3));
+  geometry.setIndex(new BufferAttribute(Uint16Array.from(faces), 1));
+  return geometry;
 }

@@ -7,6 +7,7 @@ import { compileHidden } from '@core/scene/warmUp';
 import { VENT_IDS } from '../ids';
 import type { AssemblyState, PartId, VentId } from '../ids';
 import {
+  RIM,
   CRATER,
   FIRST_BUBBLES_M,
   FRAGMENTATION_M,
@@ -41,7 +42,13 @@ import { PipeAnchor, conduitLabelM, regionBox } from './pose';
 
 const STILL_TIME = 100;
 const LABEL_SHARE = 0.7;
-const THIRD = { at: [0.34, 0, -0.9], share: 0.12, width: 0.42, height: 0.12, seed: 5 } as const;
+const THIRD = {
+  at: [0.34, 0, -0.9],
+  share: 0.12,
+  width: 0.42,
+  height: 0.12,
+  seed: 5,
+} as const;
 const PARTS: Readonly<Record<VentId, readonly [vent: PartId, fountain: PartId]>> = {
   south: ['southVent', 'southFountain'],
   north: ['northVent', 'northFountain'],
@@ -103,6 +110,7 @@ export function* composeVolcano(
       at: VENTS[vent],
       seed: [3, 8][index],
       width: [1, 0.94][index],
+      spout: RIM.spouts[vent],
       lean: (
         [
           [-0.02, 0.02],

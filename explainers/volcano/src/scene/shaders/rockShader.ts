@@ -18,6 +18,7 @@ import {
   FIRE_GLSL,
   LAND_GLSL,
   PHOTO_GLSL,
+  RIM_GLSL,
   SCALE_GLSL,
   SKY_GLSL,
   UNIT_M,
@@ -246,7 +247,8 @@ Melt conduitAt(vec2 p, float pixel, out float wall) {
   wall = 0.;
   if (aside > 4. || depth > 14.6) return Melt(0., 0.);
   float opens = smoothstep(12.7, 14.4, depth);
-  float wide = max(pipeWide(depth), pixel * 1.15) * (1. + 1.6 * opens * opens);
+  float gnarl = texture(uNoise, vec3(sign(p.x - pipeX(depth)) * .3 + .4, depth * .19, .3)).g + .4 * texture(uNoise, vec3(sign(p.x - pipeX(depth)) * .2 + .7, depth * .71, .8)).g - .7;
+  float wide = max(pipeWide(depth) * (1. + .75 * gnarl * smoothstep(0., .5, depth)), pixel * 1.15) * (1. + 1.6 * opens * opens);
   float across = aside / wide;
   float soft = pixel * .7 + .5 * wide * opens;
   float joins = smoothstep(14.4, 13.3, depth);
@@ -279,6 +281,7 @@ ${SCALE_GLSL}
 ${AIR_GLSL}
 ${SKY_GLSL}
 ${LAND_GLSL}
+${RIM_GLSL}
 ${FIRE_GLSL}
 ${FIRELIGHT_GLSL}
 ${PHOTO_GLSL}
@@ -286,7 +289,7 @@ ${ROCK_GLSL}
 varying vec3 vAt;
 varying vec3 vFace;
 void main() {
-  float top = landAt(inBox(vAt.xz));
+  float top = soilAt(inBox(vAt.xz));
   float depth = top - vAt.y;
   float cover = clamp(depth / max(fwidth(depth), 1e-4) + .5, 0., 1.);
   if (cover < .1) discard;
@@ -330,7 +333,10 @@ void main() {
     melt.glow = max(mush.glow, under.glow * open_ * .8);
     stone.tone = mix(stone.tone, stone.tone * vec3(.62, .5, .46), mush.dark);
   }
+  float welded = front * smoothstep(1.5, .5, abs(p.x)) * smoothstep(.55, .1, depth);
+  stone.tone = mix(stone.tone, mix(vec3(.05, .028, .022), vec3(.16, .06, .035), smoothstep(.35, .65, texture(uNoise, vec3(p.x * .5, depth * 2.6, .2)).g)) * (.4 + 1.1 * stone.gloss * 2.4), welded * .8);
   float wall = 0.;
+  float open_ = 0.;
   float onFace = front * smoothstep(1., .2, uCut);
   if (onFace > 0.) {
     Melt pipe = conduitAt(p.xy, pixel, wall);
@@ -342,6 +348,10 @@ void main() {
     vec2 fork = p.xy - vec2(${f(NORTH_X)} * (1. - smoothstep(0., 2.2, -p.y)), p.y);
     float branch = exp(-abs(fork.x) * 5.) * smoothstep(2.4, 1.8, -p.y) * smoothstep(0., .5, -p.y);
     pour(melt, .34, branch * .3 * uRising * onFace);
+    float ragged = texture(uNoise, vec3(p.xy * 1.7, .4)).g - .5;
+    float lining = smoothstep(.16, .0, depth + ragged * .22) * smoothstep(.72, .4, abs(p.x)) * uRising;
+    pour(melt, .42 + .4 * lining, lining * onFace);
+    open_ = pipe.glow * step(-.6, p.y);
   }
   vec3 tone = stone.tone;
   tone = mix(tone, tone * vec3(1.5, .8, .6), smoothstep(.05, .5, baked) * .6);
@@ -358,8 +368,8 @@ void main() {
   light += vec3(1., .3, .06) * near * 2.6 * (.55 + .8 * max(n.y * sign(${f(MAIN.center[1])} - p.y) * -1., 0.) + .3 * stone.bump.x);
   vec3 color = tone * light;
   color = mix(color, color * .25 + fireTone(melt.heat), clamp(melt.glow, 0., 1.));
-  float line = 1. - smoothstep(.4, 1.3, depth / max(fwidth(depth), 1e-4));
-  float soil = smoothstep(.16, .02, depth);
+  float line = (1. - smoothstep(.4, 1.3, depth / max(fwidth(depth), 1e-4))) * (1. - max(open_, .75 * smoothstep(.7, .5, abs(vAt.x)) * onFace * uRising));
+  float soil = smoothstep(.16, .02, depth) * (1. - clamp(melt.glow, 0., 1.));
   color = mix(color, color * .55, soil * (1. - line));
   color = mix(color, ${rgb(ROCK.edge)} * .55, line * .8);
   color = mix(color, skyAt(d), smoothstep(-52., -60.5, vAt.y) * .55);
