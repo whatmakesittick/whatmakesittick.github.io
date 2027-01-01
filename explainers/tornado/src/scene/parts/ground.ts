@@ -56,17 +56,17 @@ interface Lawn {
 const LAND_GRID = {
   software: [120, 192],
   small: [150, 256],
-  full: [230, 400],
+  full: [190, 330],
 } as const satisfies Record<Quality, readonly [rings: number, sectors: number]>;
 const LAWNS: Readonly<Record<Quality, readonly Lawn[]>> = {
   software: [{ room: 40, tufts: 2200, blades: 7, tall: 0.5, wide: 0.022, fade: 0, pieces: 1 }],
   small: [
-    { room: 24, tufts: 2600, blades: 11, tall: 0.42, wide: 0.009, fade: 0, pieces: 2 },
-    { room: 90, tufts: 4600, blades: 10, tall: 0.46, wide: 0.032, fade: 9, pieces: 1 },
+    { room: 22, tufts: 3000, blades: 12, tall: 0.34, wide: 0.008, fade: 0, pieces: 2 },
+    { room: 90, tufts: 5200, blades: 12, tall: 0.36, wide: 0.026, fade: 8, pieces: 1 },
   ],
   full: [
-    { room: 26, tufts: 5600, blades: 14, tall: 0.42, wide: 0.0075, fade: 0, pieces: 2 },
-    { room: 110, tufts: 11000, blades: 13, tall: 0.46, wide: 0.024, fade: 9, pieces: 1 },
+    { room: 24, tufts: 5000, blades: 16, tall: 0.34, wide: 0.0065, fade: 0, pieces: 2 },
+    { room: 110, tufts: 11000, blades: 14, tall: 0.36, wide: 0.02, fade: 8, pieces: 1 },
   ],
 };
 const SHARPNESS = 8;
@@ -134,7 +134,7 @@ function debrisGeometry(count: number): InstancedBufferGeometry {
   const flights = Float32Array.from({ length: count * 4 }, () => random());
   const kinds = new Float32Array(count * 4);
   for (let piece = 0; piece < count; piece += 1) {
-    const size = 0.5 + 4 * random() ** 4;
+    const size = 0.35 + 2.3 * random() ** 4;
     kinds.set([size, size * (0.12 + 0.5 * random()), random(), random()], piece * 4);
   }
   geometry.setAttribute('aFlight', new InstancedBufferAttribute(flights, 4));
@@ -207,7 +207,12 @@ export function buildGround(
       `grass${index}`,
       lawnGeometry(lawn, 31 + index),
       { vertexShader: GRASS_VERTEX, fragmentShader: GRASS_FRAGMENT, side: DoubleSide },
-      { uRoom: { value: lawn.room }, uTall: { value: lawn.tall }, uFade: { value: lawn.fade } },
+      {
+        ...tones,
+        uRoom: { value: lawn.room },
+        uTall: { value: lawn.tall },
+        uFade: { value: lawn.fade },
+      },
     ),
   );
   const { things, wires } = buildFarm(landAt);

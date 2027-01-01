@@ -27,7 +27,7 @@ LAYERS = 5
 ELEVATIONS = (
     'https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/{0}/TIFF/current/{1}/USGS_{0}_{1}.tif'
 )
-GRASS = np.array([[0.052, 0.078, 0.02], [0.2, 0.215, 0.088]])
+GRASS = np.array([[0.05, 0.066, 0.024], [0.185, 0.185, 0.095]])
 WEIGHTS = np.array([0.3, 0.55, 0.15])
 
 PATCHES = {

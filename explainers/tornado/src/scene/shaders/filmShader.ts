@@ -2,6 +2,7 @@ import { f } from './text';
 
 const CURVE = { a: 2.51, b: 0.03, c: 2.43, d: 0.59, e: 0.14 } as const;
 const EXPOSURE = 0.8;
+const COLOUR = 0.86;
 
 export const FILM_VERTEX = /* glsl */ `
 varying vec2 vAt;
@@ -74,6 +75,8 @@ void main() {
   vec3 light = mix(max(texture2D(uImage, vAt).rgb, 0.), texture2D(uGlow, vAt).rgb / uWhole, uHalo);
   vec2 off = (vAt - .5) * vec2(min(uView.x / uView.y, 1.), min(uView.y / uView.x, 1.));
   light *= (1. - .4 * dot(off, off)) * ${f(EXPOSURE)};
+  float grey = dot(light, vec3(.25, .6, .15));
+  light = mix(vec3(grey), light, ${f(COLOUR)});
   vec3 tone = light * (${f(CURVE.a)} * light + ${f(CURVE.b)}) / (light * (${f(CURVE.c)} * light + ${f(CURVE.d)}) + ${f(CURVE.e)});
   tone = sRGBTransferOETF(vec4(clamp(tone, 0., 1.), 1.)).rgb;
   float grain = speck(gl_FragCoord.xy + 5.588238 * uFrame) + speck(gl_FragCoord.yx + 2.3 + 5.588238 * uFrame) - 1.;
