@@ -57,7 +57,7 @@ void main() {
   vec2 way = (next.xy / max(next.w, .1) - last.xy / max(last.w, .1)) / uPixel;
   way = normalize(way + vec2(1e-5, 0.));
   float body = smoothstep(0., .55, position.x) * smoothstep(1., .9, position.x);
-  float wide = clamp((ring ? 9. : 46.) * projectionMatrix[1][1] / max(clip.w, 1.) / uPixel.y, .9, ring ? 2.4 : 3.2) * mix(.35, 1., body);
+  float wide = clamp((ring ? 9. : 46.) * projectionMatrix[1][1] / max(clip.w, 1.) / uPixel.y, 1.2, ring ? 2.4 : 3.2) * mix(.35, 1., body);
   clip.xy += vec2(-way.y, way.x) * position.y * wide * uPixel * clip.w;
   gl_Position = clip.w < 1. ? vec4(0., 0., 2., 1.) : clip;
   vSide = position.y;
