@@ -60,7 +60,13 @@ export function* composeTornado(
   const ground = buildGround(quality, clouds.shared, landAt, stillness);
   yield;
   const backdrop = buildSky(clouds.shared);
-  const things = buildThings({ quality, stillness, landAt, shared: clouds.shared });
+  const things = yield* buildThings({
+    quality,
+    stillness,
+    landAt,
+    shared: clouds.shared,
+    land: ground.land,
+  });
   yield;
   const marks = namedGroup('marks');
   const anchors = new Map(PART_IDS.map((part) => [part, new Object3D()]));
@@ -111,7 +117,7 @@ export function* composeTornado(
       const tornadoSeconds = isRunning ? passed * state.pace.tornado : 0;
       clouds.update(stormSeconds, tornadoSeconds);
       const isPainting = ground.update(passed);
-      const moving = things.filter((thing) => thing.update(stormSeconds, tornadoSeconds));
+      const moving = things.filter((thing) => thing.update(stormSeconds, tornadoSeconds, passed));
       return isRunning || isEasing || isPainting || moving.length > 0 || clouds.isUnfinished;
     },
     labelAnchors: () => anchors,

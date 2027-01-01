@@ -11,8 +11,8 @@ import {
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { seededRandom } from '@core/random';
-import type { LandAt } from '../geometry/land';
-import { besideRoad } from '../geometry/road';
+import type { LandAt } from '../../geometry/land';
+import { besideRoad } from '../../geometry/road';
 
 const TONES = {
   siding: '#e4e2da',

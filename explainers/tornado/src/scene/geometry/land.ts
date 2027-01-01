@@ -2,6 +2,7 @@ import { clamp, lerp, smoothstep } from '@core/math';
 import { BufferAttribute, BufferGeometry } from 'three';
 import { HOUSE_AT } from '../../model';
 import { ROAD, ROAD_GLSL, besideRoad, roadSlope, roadX } from './road';
+import { YARD_GLSL } from './yard';
 
 const { abs, hypot, max } = Math;
 
@@ -134,6 +135,7 @@ const vec3 AROUND_BOX = ${box(PATCHES.around)};
 const vec3 OUTSIDE_BOX = ${box(PATCHES.outside)};
 const vec2 HOUSE = vec2(${HOUSE_AT.map((place) => place.toFixed(1)).join(', ')});
 ${ROAD_GLSL}
+${YARD_GLSL}
 vec2 inPatch(vec3 box, vec2 p) { return (p - box.xy) / (2. * box.z) + .5; }
 float patchShare(vec3 box, vec2 p) {
   vec2 off = abs(p - box.xy) / box.z;

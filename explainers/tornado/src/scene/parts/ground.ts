@@ -41,6 +41,7 @@ export interface Paint {
 
 export interface Ground {
   readonly root: Group;
+  readonly land: BufferGeometry;
   paint(paint: Paint, renderer: WebGLRenderer): Promise<void>;
   update(deltaSeconds: number): boolean;
   dispose(): void;
@@ -215,7 +216,7 @@ export function buildGround(
     const { x, y, z } = camera.position;
     return y - landAt(x, z) < GRASS_SEEN_M && looksDown(camera as PerspectiveCamera);
   };
-  add('land', landGeometry(LAND_GRID[quality]), {
+  const land = add('land', landGeometry(LAND_GRID[quality]), {
     vertexShader: GROUND_VERTEX,
     fragmentShader: GROUND_FRAGMENT,
   });
@@ -255,6 +256,7 @@ export function buildGround(
   };
   return {
     root,
+    land: land.geometry,
     async paint({ colours, pictures }, renderer) {
       await hang(tones.uNearTone, colours[TONES.uNearTone], renderer);
       await hang(tones.uAroundTone, colours[TONES.uAroundTone], renderer);

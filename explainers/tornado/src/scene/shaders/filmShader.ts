@@ -1,8 +1,8 @@
 import { f } from './text';
 
-const CURVE = { a: 2.51, b: 0.03, c: 2.43, d: 0.59, e: 0.14 } as const;
-const EXPOSURE = 0.8;
-const COLOUR = 0.86;
+export const CURVE = { a: 2.51, b: 0.03, c: 2.43, d: 0.59, e: 0.14 } as const;
+export const EXPOSURE = 0.8;
+export const COLOUR = 0.86;
 
 export const FILM_VERTEX = /* glsl */ `
 varying vec2 vAt;
