@@ -6,7 +6,7 @@ export const NORTH = [0, 0, -1] as const;
 export const SUN = { azimuthDeg: 256, elevationDeg: 47 } as const;
 export const HAZE_M = 165_000;
 
-export const LAYERS = { sky: -5, cloud: 3, marks: 4 } as const;
+export const LAYERS = { sky: -5, cloud: 3, streams: 4, marks: 5 } as const;
 
 export type Triple = readonly [number, number, number];
 export type Pair = readonly [number, number];
