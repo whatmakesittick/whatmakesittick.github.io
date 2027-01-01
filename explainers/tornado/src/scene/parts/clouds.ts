@@ -18,7 +18,7 @@ import {
   WebGLRenderTarget,
 } from 'three';
 import type { Camera, IUniform, WebGLRenderer } from 'three';
-import { clamp, lerp, smoothstep } from '@core/math';
+import { lerp, smoothstep } from '@core/math';
 import { LAYERS, towards } from '../constants';
 import type { LandUniforms } from '../geometry/prairie';
 import { coveringTriangle } from '@core/scene/geometry/fullscreen';
@@ -31,7 +31,8 @@ import {
   MARCH_FRAGMENT,
   RESOLVE_FRAGMENT,
 } from '../shaders/marchShader';
-import { flashAt, flashPlace } from './lightning';
+import { interiorAt } from './climb';
+import { flashAt, flashPlace, rideFlashAt } from './lightning';
 import {
   HEAD,
   LOW_TURN_PER_S,
@@ -98,9 +99,9 @@ const FORMS = {
   },
 } as const;
 const SPECK_FRAMES = 64;
-const INSIDE_LEAST_M = 20;
 const FLASH = {
   inside: { strength: 1.1, wideM: 110, outM: 75, fromM: 130, highM: 380 },
+  ride: { strength: 2.4, wideM: 1100, outM: 420, fromM: 700, highM: 2600 },
   tower: { strength: 1.7, wideM: 1700, outM: 2300, fromM: 2200, highM: 5200 },
 } as const;
 
@@ -217,6 +218,7 @@ export class Clouds {
   private stormSeconds = 0;
   private drawnSeconds = 0;
   private drawnStormSeconds = 0;
+  private rideSeconds: number | null = null;
   private context: WebGLRenderer['properties'] | null = null;
 
   constructor(quality: Quality, state: SkyState, land: LandUniforms) {
@@ -249,6 +251,7 @@ export class Clouds {
       uDust: { value: new Vector4() },
       uWall: { value: new Vector4() },
       uCeiling: { value: new Vector2(2600, 1.25) },
+      uShaft: { value: new Vector2() },
       uTime: { value: 0 },
       uStormTime: { value: 0 },
       uSpin: { value: 0 },
@@ -335,6 +338,8 @@ export class Clouds {
     this.shared = {
       ...land,
       uSun: u.uSun,
+      uGlass: u.uGlass,
+      uStormTime: u.uStormTime,
       uDamp: u.uDamp,
       uNoise: u.uNoise,
       uLit: u.uLit,
@@ -392,7 +397,6 @@ export class Clouds {
     u.uCore.value = funnel.hollow;
     u.uGlass.value = storm.glass;
     u.uThin.value = (1 - storm.glass) ** 3;
-    u.uCeiling.value.x = storm.baseM + CEILING_M;
     u.uDust.value.set(dust.amount, dust.wideM / 2, dust.highM, 0);
     const isReshaped = !this.shown || bakedShape(this.shown) !== bakedShape(state);
     if (isReshaped) this.storm.renew();
@@ -413,6 +417,10 @@ export class Clouds {
     u.uRise.value = stormRise(this.stormSeconds);
     const ringM = Math.max(u.uFunnel.value.x * RING_SHARE, LEAST_SPIN_M);
     u.uSpin.value += (seconds * u.uWhirl.value.z * SPIN_SHARE) / ringM;
+  }
+
+  ride(seconds: number | null): void {
+    this.rideSeconds = seconds;
   }
 
   get picture(): WebGLRenderTarget {
@@ -543,7 +551,7 @@ export class Clouds {
     u.uLens.value.copy(camera.projectionMatrix);
     u.uEye.value.setFromMatrixPosition(this.world);
     u.uAhead.value.set(0, 0, -1).applyMatrix4(turn);
-    u.uInside.value = this.isInside(u.uEye.value) ? 1 : 0;
+    this.lookInside(u.uEye.value);
     this.flash();
     const damp = dampShareAt(u.uEye.value);
     u.uDamp.value.set(damp / DAMP_M, damp);
@@ -571,24 +579,26 @@ export class Clouds {
 
   private flash(): void {
     const { uFlash, uFlashWide, uInside, uEye } = this.uniforms;
-    const flash = flashAt(this.seconds);
-    const form = uInside.value ? FLASH.inside : FLASH.tower;
-    const [x, z] = uInside.value ? [uEye.value.x, uEye.value.z] : TOWER.from;
-    const place = flashPlace(flash, [x, form.fromM, z], form.outM, form.highM);
+    const { x, y, z } = uEye.value;
+    const inRide = this.rideSeconds !== null;
+    const flash = this.rideSeconds === null ? flashAt(this.seconds) : rideFlashAt(this.rideSeconds);
+    const outside = uInside.value ? FLASH.inside : FLASH.tower;
+    const form = inRide ? FLASH.ride : outside;
+    const [fromX, fromZ] = uInside.value ? [x, z] : TOWER.from;
+    const from = [fromX, form.fromM + (inRide ? y : 0), fromZ] as const;
     const share = this.shown?.storm.flashes ?? 0;
+    const place = flashPlace(flash, from, form.outM, form.highM);
     uFlash.value.set(...place, flash.strength * form.strength * share);
     uFlashWide.value = form.wideM;
   }
 
-  private isInside({ x, y, z }: Vector3): boolean {
-    const { uAxis, uFunnel, uCeiling } = this.uniforms;
-    const share = clamp(y / uFunnel.value.w, 0, 1);
-    const radius = Math.max(lerp(uFunnel.value.x, uFunnel.value.y, share), INSIDE_LEAST_M);
-    const axis = [
-      lerp(uAxis.value.x, uAxis.value.z, share * share),
-      lerp(uAxis.value.y, uAxis.value.w, share * share),
-    ];
-    return y < uCeiling.value.x && Math.hypot(x - axis[0], z - axis[1]) < radius;
+  private lookInside({ x, y, z }: Vector3): void {
+    const { uInside, uCeiling, uShaft } = this.uniforms;
+    const room = this.shown && interiorAt([x, y, z], this.shown);
+    uInside.value = room ? 1 : 0;
+    const baseM = this.shown?.storm.baseM ?? 0;
+    uCeiling.value.set(room?.ceilingM ?? baseM + CEILING_M, room?.light ?? 1);
+    uShaft.value.set(...(room?.shift ?? [0, 0]));
   }
 
   private print(renderer: WebGLRenderer, material: ShaderMaterial, to: WebGLRenderTarget): void {
