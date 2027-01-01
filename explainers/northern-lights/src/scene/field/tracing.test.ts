@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { FEET, NIGHT_KMS, noseReOf, secondsAt, tailAt } from '../../model';
+import {
+  FEET,
+  FIRST_LIGHT_S,
+  NIGHT_KMS,
+  SURFACE_RE,
+  noseReOf,
+  secondsAt,
+  tailAt,
+} from '../../model';
 import type { FieldShape } from '../../model';
-import { FIELD_ROWS, ROWS_A_FOOT, traceField } from './tracing';
+import { FIELD_ROWS, ROWS_A_FOOT, traceField, waveFrontRe } from './tracing';
 import type { TracedLine } from './tracing';
 
 function shapeAt(unit: number, south = true): FieldShape {
@@ -42,5 +50,20 @@ describe('the drawn field lines', () => {
     const loops = twinsAt(38).filter(({ kind }) => kind === 'loop');
     expect(loops.length).toBeGreaterThan(1);
     loops.forEach(({ points }) => expect(points[0]).toEqual(points[points.length - 1]));
+  });
+
+  it('join the ends of a bubble line away from its sharp tip', () => {
+    const loops = twinsAt(38).filter(({ kind }) => kind === 'loop');
+    loops.forEach(({ points }) => {
+      const tip = Math.max(...points.map(([x]) => -x));
+      expect(tip + points[0][0]).toBeGreaterThan(1);
+    });
+  });
+});
+
+describe('the wave along the field lines', () => {
+  it('leaves the place of the snap and reaches the Earth when the arc brightens', () => {
+    expect(waveFrontRe(0, 20)).toBe(20);
+    expect(waveFrontRe(FIRST_LIGHT_S, 20)).toBe(SURFACE_RE);
   });
 });

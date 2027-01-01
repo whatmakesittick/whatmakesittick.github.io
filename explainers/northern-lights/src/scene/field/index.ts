@@ -4,7 +4,7 @@ import type { Steps } from '@core/scene/pacing';
 import { namedGroup } from '@core/scene/parts';
 import { ResourceTracker } from '@core/scene/resources';
 import type { AssemblyState, TailReading, WindReading } from '../../ids';
-import { EARTH_KM, FIRST_LIGHT_S, NOSE_RE } from '../../model';
+import { EARTH_KM, NOSE_RE } from '../../model';
 import type { FieldShape } from '../../model';
 import type { World, WorldResources } from '../worlds';
 import { buildAnchors } from './anchors';
@@ -22,6 +22,7 @@ import { plasmaReading } from './parts/plasma';
 import { drawRing } from './parts/ringRows';
 import { buildSnap } from './parts/snap';
 import { drawWindLines } from './parts/windRows';
+import { waveFrontRe } from './tracing';
 
 const SHAPE_KEYS = ['stretch', 'cut', 'island', 'xLineRe', 'plasmoidRe', 'noseRe'] as const;
 const PULSE_FADES_S = { from: 100, to: 170 } as const;
@@ -117,7 +118,9 @@ export function* composeField(resources: WorldResources, first: AssemblyState): 
     blow(travelRe);
     turnEarth(state.sun);
     drawLines(Math.abs(turned.value * 2 - 1), turned.value > 0.5, travelRe);
-    lines.uPulse.value = state.seconds / FIRST_LIGHT_S;
+    const knotRe = (tail.xLineRe * wind.noseRe) / NOSE_RE;
+    lines.uKnotRe.value = knotRe;
+    lines.uFront.value = waveFrontRe(state.seconds, knotRe);
     lines.uFlash.value = pulseAt(state.seconds, tail);
     snap.showCraft(craft.value);
     snap.setTime(state.seconds, wind.noseRe / NOSE_RE);

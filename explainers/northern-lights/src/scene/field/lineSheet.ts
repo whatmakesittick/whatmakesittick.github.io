@@ -24,12 +24,12 @@ export class LineSheet {
     this.texture.magFilter = NearestFilter;
   }
 
-  place(row: number, point: number, x: number, y: number, z: number, share: number): void {
+  place(row: number, point: number, x: number, y: number, z: number, beat: number): void {
     const at = (row * BANDS * POINTS + point) * RGBA;
     this.values[at] = x;
     this.values[at + 1] = y;
     this.values[at + 2] = z;
-    this.values[at + 3] = share;
+    this.values[at + 3] = beat;
   }
 
   paint(row: number, point: number, [red, green, blue]: Tone, power: number, wide = 1): void {

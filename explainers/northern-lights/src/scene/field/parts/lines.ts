@@ -1,5 +1,5 @@
 import type { Scene } from 'three';
-import { FEET } from '../../../model';
+import { FEET, NOSE_RE } from '../../../model';
 import { LAYERS, POINTS, SIDE_PLANES_RE, SIDE_POINTS } from '../constants';
 import { GLOWING, drawn, instancedOf, level, quad, ribbon, shaded } from '../context';
 import type { FieldContext } from '../context';
@@ -68,7 +68,8 @@ export interface Lines {
   readonly sheet: LineSheet;
   readonly uLines: { value: number };
   readonly uSouth: { value: number };
-  readonly uPulse: { value: number };
+  readonly uFront: { value: number };
+  readonly uKnotRe: { value: number };
   readonly uFlash: { value: number };
 }
 
@@ -76,14 +77,16 @@ export function buildLines(context: FieldContext, scene: Scene): Lines {
   const sheet = new LineSheet(ROWS);
   context.tracker.track(sheet.texture);
   const uSheet = { value: sheet.texture };
-  const [uLines, uSouth, uPulse, uFlash] = [level(1), level(1), level(), level()];
+  const [uLines, uSouth, uFlash] = [level(1), level(1), level()];
+  const [uFront, uKnotRe] = [level(NOSE_RE), level(NOSE_RE)];
   const material = (wide: number, points: number, shown = uLines) =>
     shaded(
       context,
       {
         uSheet,
         uLines: shown,
-        uPulse,
+        uFront,
+        uKnotRe,
         uFlash,
         uWide: level(wide),
         uStride: level((POINTS - 1) / (points - 1)),
@@ -110,5 +113,5 @@ export function buildLines(context: FieldContext, scene: Scene): Lines {
     { vertexShader: ARROW_VERTEX, fragmentShader: ARROW_FRAGMENT, ...GLOWING },
   );
   scene.add(drawn(context, arrows, pointed, 'arrows', LAYERS.arrows));
-  return { sheet, uLines, uSouth, uPulse, uFlash };
+  return { sheet, uLines, uSouth, uFront, uKnotRe, uFlash };
 }

@@ -28,7 +28,7 @@ uniform float uWide;
 varying vec3 vPlace;
 varying vec4 vPaint;
 varying float vSide;
-varying float vShare;
+varying float vBeat;
 varying float vCore;
 ${STRETCHED}
 ${SHEET_READ}
@@ -55,33 +55,34 @@ void main() {
   float edge = abs(here.y / here.w);
   vPaint = vec4(paint.rgb, min(wide / least, 1.) * (paint.a < 1. ? 1. - .75 * smoothstep(.35, 1., edge) : 1.));
   vSide = position.y * reach;
-  vShare = at.w;
+  vBeat = at.w;
   vCore = core;
   gl_Position = widened(here, before, after, position.y, reach);
 }
 `;
 
 export const LINE_FRAGMENT = /* glsl */ `
-uniform float uPulse;
+uniform float uFront;
+uniform float uKnotRe;
 uniform float uFlash;
 uniform float uLines;
 varying vec3 vPlace;
 varying vec4 vPaint;
 varying float vSide;
-varying float vShare;
+varying float vBeat;
 varying float vCore;
 ${BESIDE_THE_EARTH}
 void main() {
   float away = abs(vSide) / vCore;
   float core = exp(-away * away * 1.1);
   float halo = exp(-away * 1.6) * .22 * smoothstep(3.2, 1.6, away);
-  float pulse = 0.;
-  if (vShare >= 0. && uFlash > 0.) {
-    vec3 trail = vec3(uPulse, uPulse - .16, uPulse - .32) - fract(vShare);
-    vec3 beat = exp(-trail * trail * vec3(900., 500., 300.)) * floor(vShare) * .01;
-    pulse = dot(beat, vec3(1., .5, .25)) * uFlash;
-  }
-  vec3 light = vPaint.rgb * (1. + pulse * 4.) + vec3(1., .88, .66) * pulse * 2.;
+  float reach = length(vPlace);
+  float behind = reach - uFront;
+  float wave = behind < 0. ? exp(-behind * behind * 1.6) : exp(-behind * .42);
+  float earthward = smoothstep(uKnotRe, uKnotRe - 3., reach) * smoothstep(0., 2., vPlace.x);
+  float pulse = vBeat * uFlash * wave * earthward;
+  float strong = max(vPaint.r, max(vPaint.g, vPaint.b));
+  vec3 light = vPaint.rgb * (1. + pulse * 2.6) + vec3(1., .88, .66) * pulse * strong * 1.2;
   gl_FragColor = vec4(light * vPaint.a * uLines * (core + halo) * clearOfTheEarth(vPlace), 1.);
 }
 `;

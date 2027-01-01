@@ -1,4 +1,15 @@
-import { FEET, FIELD_BOX, NOSE_RE, bendTail, fluxAt, footLines, traceLevel } from '../../model';
+import { lerp } from '@core/math';
+import {
+  FEET,
+  FIELD_BOX,
+  FIRST_LIGHT_S,
+  NOSE_RE,
+  SURFACE_RE,
+  bendTail,
+  fluxAt,
+  footLines,
+  traceLevel,
+} from '../../model';
 import type { FieldLine, FieldShape, FootLine } from '../../model';
 import type { Vec2 } from '../../ids';
 
@@ -51,7 +62,8 @@ function crossesBeyond({ at, axis }: Crossing, level: number, shape: FieldShape)
 }
 
 function closedLoop({ points }: FieldLine): readonly Vec2[] {
-  return [...points, points[0]];
+  const seam = Math.floor(points.length / 4);
+  return [...points.slice(seam), ...points.slice(0, seam + 1)];
 }
 
 function twinOf(level: number, crossing: Crossing, shape: FieldShape): FieldLine | null {
@@ -97,6 +109,10 @@ export function traceField(shape: FieldShape): readonly (TracedLine | null)[] {
       twin ? asTraced(twin, twin.end === 'loop' ? 'loop' : 'wind') : null,
     ];
   });
+}
+
+export function waveFrontRe(seconds: number, knotRe: number): number {
+  return lerp(knotRe, SURFACE_RE, seconds / FIRST_LIGHT_S);
 }
 
 export function onTheStage(point: Vec2, noseRe: number): Vec2 {

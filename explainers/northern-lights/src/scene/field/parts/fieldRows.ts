@@ -28,14 +28,12 @@ const WIDE: Readonly<Record<LineKind, number>> = { closed: 1, open: 0.62, loop: 
 const LOBE_FADES = { from: 2, to: 11, power: 0.3 } as const;
 const HOT_ALL = 0.25;
 const HOT_REACH_RE = 4.5;
-const BEATS = 100;
 const NEAR_EARTH = { from: 1, to: 3.2, power: 0.3 } as const;
 const LOOSE = { least: 0.4, perRadius: 0.09, turn: 9 } as const;
 const FAR_FADE = { start: 16, end: 60 } as const;
 
 const xs = new Float32Array(POINTS);
 const ys = new Float32Array(POINTS);
-const along = new Float32Array(POINTS);
 
 let measure = new Float32Array(1024);
 
@@ -82,18 +80,7 @@ function resample(points: readonly Vec2[], noseRe: number): void {
     );
     xs[point] = x;
     ys[point] = y;
-    along[point] =
-      point === 0 ? 0 : along[point - 1] + Math.hypot(x - xs[point - 1], y - ys[point - 1]);
   }
-}
-
-function nearestTo([x, y]: Vec2): number {
-  let [nearest, least] = [0, Infinity];
-  for (let point = 0; point < POINTS; point += 1) {
-    const away = (xs[point] - x) ** 2 + (ys[point] - y) ** 2;
-    if (away < least) [nearest, least] = [point, away];
-  }
-  return nearest;
 }
 
 function mixed(tone: Tone, share: number): Tone {
@@ -112,18 +99,11 @@ function drawRow(
   noseRe: number,
 ): void {
   resample(line.points, noseRe);
-  const apex = nearestTo(knot);
-  const whole = along[POINTS - 1];
-  const isClosed = line.kind === 'closed';
-  const isPulsed = line.night && (isClosed || line.kind === 'open') && line.beat > 0.01;
-  const beat = Math.round(line.beat * BEATS);
+  const beat = line.night && (line.kind === 'closed' || line.kind === 'open') ? line.beat : 0;
   const isLobe = line.kind === 'open';
   const tone = TONES[line.kind];
   for (let point = 0; point < POINTS; point += 1) {
     const [x, y] = [xs[point], ys[point]];
-    const isFootSide = point <= apex || isClosed;
-    const side = point <= apex ? along[apex] : whole - along[apex];
-    const share = Math.abs(along[point] - along[apex]) / Math.max(side, 1e-3);
     const reach = Math.hypot(x, y);
     const close = Math.exp(-Math.hypot(x - knot[0], y - knot[1]) / HOT_REACH_RE);
     const hot = line.hot * (HOT_ALL + (1 - HOT_ALL) * close);
@@ -131,7 +111,7 @@ function drawRow(
     const far = 1 - smoothstep(x, FAR_FADE.start, FAR_FADE.end);
     const aside = isLobe ? Math.abs(y - onTheStage([-Math.max(x, 0), 0], noseRe)[1]) : 0;
     const lobe = lerp(1, LOBE_FADES.power, smoothstep(aside, LOBE_FADES.from, LOBE_FADES.to));
-    sheet.place(row, point, x, y, 0, isPulsed && isFootSide ? beat + Math.min(share, 0.999) : -1);
+    sheet.place(row, point, x, y, 0, beat);
     sheet.paint(
       row,
       point,

@@ -208,7 +208,7 @@ function drawHalf(sheet: LineSheet, row: number, traveller: Traveller, noseRe: n
     const tall = 1 - smoothstep(Math.abs(place[1]), TALL_FADE_RE, TALL_RE);
     const seen = traveller.touched ? 1 : overTheShield(place, noseRe);
     const power = lerp(POWER.wind, POWER.open, inside) * (1 + hot * FLASH.gain);
-    sheet.place(row, point, ...place, -1);
+    sheet.place(row, point, ...place, 0);
     sheet.paint(
       row,
       point,

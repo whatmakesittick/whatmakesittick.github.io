@@ -42,7 +42,7 @@ export function drawRing(sheet: LineSheet, first: number, state: AssemblyState):
         place.copy(siteOn(site, HEIGHT)).applyMatrix3(toField);
         const midnight = Math.exp(-((hour / FLARE.narrow) ** 2));
         const own = 1 - 0.45 * Math.abs(share - 0.45);
-        sheet.place(row, point, place.x, place.y, place.z, -1);
+        sheet.place(row, point, place.x, place.y, place.z, 0);
         sheet.paint(
           row,
           point,
