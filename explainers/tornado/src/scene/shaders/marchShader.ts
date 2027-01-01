@@ -90,7 +90,7 @@ void main() {
   }
   float veil = uDamp.x > 0. ? 1. - clearAir(1e6) : 0.;
   if (last <= t) return;
-  float jitter = fract(speck(floor(gl_FragCoord.xy) * uStride + uOffset) + floor(uFrame / (uStride * uStride)) * .618034);
+  float jitter = speck(floor(gl_FragCoord.xy) + uFrame * 5.588238);
   float facing = dot(d, TO_SUN);
   float glint = .72 + .28 * (.6 * forward(facing, .55) + .4 * forward(facing, -.2));
   vec3 light = vec3(0.);
@@ -275,6 +275,9 @@ uniform float uStride;
 uniform float uCount;
 uniform float uPassed;
 uniform float uMoved;
+const float EVEN_SHARE = .045;
+const float NEW_SHARE = .42;
+const float NEARNESS = .8;
 vec2 drawnAt(vec3 p) {
   vec4 clip = uDrawn * vec4(p, 1.);
   return clip.xy / max(clip.w, 1e-3) * .5 + .5;
@@ -295,7 +298,6 @@ void main() {
     if (tap > 0. && (roughFar <= 0. || tap < roughFar)) roughFar = tap;
   }
   bool mine = sub == ivec2(uOffset);
-  vec4 fresh = texelFetch(uNew, cell, 0);
   float freshFar = texelFetch(uNewFar, cell, 0).r;
   if (uCount < .5) {
     outLight = rough;
@@ -335,11 +337,15 @@ void main() {
       low = min(low, tap);
       high = max(high, tap);
     }
-    vec4 room = (high - low) * .08 + .01;
-    old = mix(clamp(old, low - room, high + room), rough, lively);
+    vec4 room = (high - low) * .6 + .012;
+    old = clamp(old, rough - room, rough + room);
   }
-  float share = mine ? max(1. / (floor(uCount / (uStride * uStride)) + 1.), uPassed > 0. ? .55 : .05) : 0.;
-  outLight = mix(old, fresh, share);
+  float share = mine ? max(1. / (floor(uCount / (uStride * uStride)) + 1.), .05) : 0.;
+  if (uPassed > 0. || uMoved > 0.) {
+    vec2 off = abs(mod(vec2(sub) - uOffset + uStride * .5, uStride) - uStride * .5);
+    share = max(mix(EVEN_SHARE, NEW_SHARE, exp(-dot(off, off) * NEARNESS)), lively);
+  }
+  outLight = mix(old, rough, share);
   outFar = vec4(mine && freshFar > 0. ? freshFar : oldFar > 0. ? oldFar : roughFar, 0., 0., 1.);
 }
 `;

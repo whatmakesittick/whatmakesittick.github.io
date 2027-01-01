@@ -96,7 +96,7 @@ const FORMS = {
     deckSize: [10_200, 3800, 7000],
   },
 } as const;
-const BIGGEST_DROP = 320;
+const SPECK_FRAMES = 64;
 const INSIDE_LEAST_M = 20;
 const FLASH = {
   inside: { strength: 1.1, wideM: 110, outM: 75, fromM: 130, highM: 380 },
@@ -181,6 +181,7 @@ export class Clouds {
   private level = 0;
   private count = 0;
   private frames = 0;
+  private printed = 0;
   private seconds = 0;
   private drawnSeconds = 0;
   private context: WebGLRenderer['properties'] | null = null;
@@ -490,8 +491,9 @@ export class Clouds {
     u.uDamp.value.set(damp / DAMP_M, damp);
     u.uSpread.value = 2 / (camera.projectionMatrix.elements[5] * u.uWhole.value.y);
     u.uStride.value = stride;
-    u.uOffset.value.set(...order[this.count % order.length]);
-    u.uFrame.value = this.count % BIGGEST_DROP;
+    u.uOffset.value.set(...order[this.printed % order.length]);
+    u.uFrame.value = this.printed % SPECK_FRAMES;
+    this.printed += 1;
     u.uMoved.value = moved ? 1 : 0;
     u.uPassed.value = this.seconds - this.drawnSeconds;
     if (moved || u.uPassed.value > 0) this.count = Math.min(this.count, order.length);

@@ -125,7 +125,7 @@ void main() {
   vec2 wind = inflow(p);
   float gust = gustAt(p, wind);
   float strength = clamp(length(wind) / 30., .12, 1.) * smoothstep(2600., 60., far);
-  tone *= 1. + (gust - .5) * 2.2 * strength;
+  tone *= 1. + (gust - .5) * 1.25 * strength;
   tone *= 1. - .28 * smoothstep(48., 14., far);
   vec3 n = vec3(0., 1., 0.);
   float step_ = mix(${f(PATCHES.near.half / 160)}, 260., 1. - closer);
@@ -313,7 +313,7 @@ void main() {
   float turn = aFlight.y * 6.2832 - omega * uTime;
   float bob = .5 + .5 * sin(uTime * (.25 + .3 * aFlight.w) + aFlight.w * 40.);
   float high = uDust.z * 1.5 * aFlight.z * aFlight.z * (.4 + .6 * bob) * exp(-aFlight.x);
-  vec3 spot = vec3(uAxis.x + cos(turn) * r, high + 1., uAxis.y + sin(turn) * r);
+  vec3 spot = vec3(uAxis.x + cos(turn) * r, high + 5., uAxis.y + sin(turn) * r);
   spot.y += landAt(spot.xz);
   float a = uTime * (2. + 5. * aKind.w) + aKind.w * 30.;
   float b = uTime * (1.5 + 3. * aKind.z) + aKind.z * 20.;
