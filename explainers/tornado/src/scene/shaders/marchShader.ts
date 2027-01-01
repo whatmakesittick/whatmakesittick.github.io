@@ -34,19 +34,40 @@ const int SEARCH = 3;
 const float THICK = .075;
 const float RAIN_STRIDE = 1500.;
 const float SOFT_SKIN = .032;
-const float RIM = 130.;
-const int GROUND_TRIES = 9;
+const float RIM = 110.;
+const float LUMPY = 900.;
+const int GROUND_TRIES = 16;
+const float FAR_GROUND = 30000.;
 float groundAhead(vec3 d) {
   float t = 2.;
+  float gap = 0.;
   for (int i = 0; i < GROUND_TRIES; i++) {
     vec3 p = uEye + d * t;
-    t += max((p.y - landAt(p.xz)) / max(-d.y + .045, .02), 0.);
+    gap = p.y - landAt(p.xz);
+    t += max(gap / max(-d.y + .04, .02), 0.);
   }
-  return t;
+  return gap > .1 + t * .0005 ? 1e6 : t;
 }
 vec3 airLight(vec4 lit, float crease, float own) {
   float nook = mix(mix(.55, .4, own), mix(1.2, 1.3, own), smoothstep(.2, .8, crease));
   return (HIGHSKY * lit.g * .62 + LOWSKY * lit.b * .24 + BOUNCE * lit.a * mix(.22, .6, own)) * nook;
+}
+vec3 ceilingLight(vec3 p) {
+  vec2 off = p.xz - axisAt(p.y);
+  float torn = noiseAt(vec3(p.xz / 900. + uTime * vec2(.03, .011), .2), 0.).g;
+  float racing = noiseAt(vec3(p.zx / 420. - uTime * vec2(.05, .02), .7), 0.).r;
+  float open_ = smoothstep(1.05, .5, length(off) / max(radiusAt(p.y), 30.) + (torn - .5) * .5);
+  return vec3(.9, .96, 1.02) * uCeiling.y * mix(.3, 1., open_) * (.5 + .9 * racing);
+}
+vec3 wallLight(vec3 p, float crease) {
+  float tube = max(radiusAt(p.y), 30.);
+  float drop = (uCeiling.x - p.y) / (tube * 3.2);
+  float fall = 1. / (1. + .5 * drop + drop * drop * .32);
+  vec3 tone = mix(vec3(.62, .68, .74), vec3(.95, .98, 1.), fall);
+  float fold = smoothstep(.22, .8, crease);
+  vec3 own = tone * uCeiling.y * (fall * mix(.16, 1.5, fold) + .05 * mix(.5, 1.4, fold));
+  float top = smoothstep(.55 * tube, 0., uCeiling.x - p.y);
+  return top > 0. ? mix(own, ceilingLight(p), top * .85) : own;
 }
 float pathLight(float depth) { return .74 * exp(-depth) + .2 * exp(-depth * .28) + .06 * exp(-depth * .07); }
 void main() {
@@ -55,8 +76,6 @@ void main() {
   vec3 d = normalize(end.xyz / end.w);
   vec3 a = (BOX_FROM - uEye) / d;
   vec3 b = (BOX_FROM + BOX_SIZE - uEye) / d;
-  a.y = d.y > 0. ? -1e9 : a.y;
-  b.y = d.y > 0. ? b.y : 1e9;
   vec3 near = min(a, b);
   vec3 past = max(a, b);
   float t = max(max(max(near.x, near.y), near.z), 0.);
@@ -64,7 +83,11 @@ void main() {
   outLight = vec4(0.);
   outFar = vec4(0., 0., 0., 1.);
   bool low = d.y < .012 && uEye.y < 3000.;
-  if (low) last = min(last, groundAhead(d) + 6.);
+  if (low) {
+    float hit = groundAhead(d);
+    last = min(last, hit + 6.);
+    low = hit < FAR_GROUND;
+  }
   float veil = uDamp.x > 0. ? 1. - clearAir(1e6) : 0.;
   if (last <= t) return;
   float jitter = fract(speck(floor(gl_FragCoord.xy) * uStride + uOffset) + floor(uFrame / (uStride * uStride)) * .618034);
@@ -87,15 +110,17 @@ void main() {
     if (t >= last) break;
     used += 1.;
     vec3 p = uEye + d * t;
-    if (uInside > 0. && p.y > uCeiling.x && length(p.xz - axisAt(p.y)) < max(radiusAt(p.y), 30.)) {
-      light += clear * uCeiling.y * vec3(1., .98, .94);
+    if (uInside > 0. && p.y > uCeiling.x) {
+      light += clear * ceilingLight(p);
       sum += clear * t;
       weight += clear;
       clear = 0.;
       break;
     }
     float grain = t * uSpread;
-    Field field = fieldAt(p, grain * .7, d.y);
+    Field field;
+    if (uInside > 0.) field = tubeAt(p, d, grain * .7);
+    else field = fieldAt(p, grain * .7, d.y);
     float edge = max(field.edge, grain * 1.6);
     bool solid = field.gap <= 0.;
     if (search > 0) {
@@ -120,9 +145,13 @@ void main() {
     float stride = solid && uGlass < .5 ? max(edge * .28, grain * .8) * (1. + 1.5 * clamp(deep - 1., 0., 3.)) : field.stride + grain * .6 + max(edge * .25, min(t * .009, 80.));
     if (uDust.x > 0.) {
       float shell = dustShell(p);
-      stride = min(stride, shell > 0. ? shell * .9 + 3. + grain : uDust.z * mix(dust > .0006 ? .17 : .5, dust > .0006 ? .07 : .1, min(abs(d.y) * 4., 1.)) + grain * .6);
+      float wider = smoothstep(uDust.y * 1.2, uDust.y * 2., length(p.xz - uAxis.xy));
+      stride = min(stride, shell > 0. ? shell * .9 + 3. + grain : uDust.z * mix(dust > .0006 ? mix(.17, .34, wider) : .5, dust > .0006 ? .07 : .1, min(abs(d.y) * 4., 1.)) + grain * .6);
     }
-    if (uGlass > 0.) stride = mix(stride, max(abs(field.rim) * .6, RIM * .55) + grain, smoothstep(0., .5, uGlass));
+    if (uGlass > 0.) {
+      field.rim -= (noiseAt(ASKEW * p / 5200., .01).r - .46) * LUMPY * (1. - field.skin) * (1. - field.ice);
+      stride = mix(stride, max(abs(field.rim) * .5, RIM * .5) + grain, smoothstep(0., .5, uGlass));
+    }
     if (p.y < uUp.x) stride = min(stride, RAIN_STRIDE);
     if (rain > 0.) stride = min(stride, clamp(.3 / rain, 260., 900.));
     float late = max(used / float(uSteps) - .45, 0.) / .55;
@@ -141,9 +170,8 @@ void main() {
       float wide = RIM * mix(1., .25, field.skin);
       float shell = exp(-field.rim * field.rim / (wide * wide));
       float slope = clamp(abs(stormAt(p + d * 260.).r * 1000. - stormAt(p - d * 260.).r * 1000.) / 520., 0., 1.);
-      rim = shell * .0011 * uGlass * mix(.06, 1., pow(1. - slope, 3.)) * (1. - .5 * field.ice);
+      rim = shell * .0015 * uGlass * mix(.06, 1., pow(1. - slope, 3.)) * (1. - .5 * field.ice);
     }
-    if (uInside > 0. && field.skin > 0.) loss *= smoothstep(uCeiling.x, uCeiling.x - 260., p.y);
     float whole = loss + dust + rain + rim;
     if (whole * stride > .0006) {
       vec4 lit = litAt(p);
@@ -153,7 +181,7 @@ void main() {
         float dim = smoothstep(.8, 3., depth) * (1. - field.skin);
         vec3 way = normalize(mix(TO_SUN, LOW_LIGHT, dim));
         float reach = max(mix(edge * 1.6, 24., field.skin), grain * 2.);
-        int taps = clear < .15 || uInside * field.skin > .5 ? 0 : 2;
+        int taps = clear < .15 || uInside > 0. ? 0 : 2;
         for (int tap = 0; tap < taps; tap++) {
           float far = tap == 0 ? reach : reach * 3.6;
           float gap = fieldAt(p + way * far, tap == 0 ? grain * 1.6 : grain * 3., 0.).gap;
@@ -170,15 +198,10 @@ void main() {
       float sun = pathLight(depth + shade) * mix(1., .78, (1. - field.skin) * smoothstep(900., 200., p.y - uUp.x));
       vec3 air = airLight(lit, field.crease, field.skin);
       vec3 white = SUN_TONE * sun * glint * 1.16 * mix(1., mix(.72, 1.12, smoothstep(.3, .7, field.crease)), field.skin) + air;
-      if (uInside > 0. && p.y < uCeiling.x && field.skin > .3) {
-        float tube = max(radiusAt(p.y), 30.);
-        float deepIn = smoothstep(.95, .7, length(p.xz - axisAt(p.y)) / tube);
-        float drop = (uCeiling.x - p.y) / (tube * 2.);
-        white = mix(white, vec3(1., .98, .94) * uCeiling.y * (.8 / (1. + drop * drop * .22) + .1) * mix(.3, 1.35, smoothstep(.25, .75, field.crease)), deepIn * uInside);
-      }
+      if (uInside > 0.) white = wallLight(p, field.crease);
       if (uFlash.w > 0.) {
         vec3 gap = p - uFlash.xyz;
-        white += vec3(.72, .8, 1.) * uFlash.w * exp(-dot(gap, gap) / (uFlashWide * uFlashWide));
+        white += vec3(.72, .8, 1.) * mix(.35, 1.5, field.crease) * uFlash.w * exp(-dot(gap, gap) / (uFlashWide * uFlashWide));
       }
       vec3 tone = (white * loss + white * DUST_TONE * dust + (SUN_TONE * sun * .8 * glint + air * .9) * rain + RIM_TONE * rim) / whole;
       float take = 1. - exp(-whole * stride);
@@ -195,10 +218,18 @@ void main() {
   }
   bool spent = uGlass < .1 && clear > .05 && used > float(uSteps) - 1.5;
   if (spent && uEye.y + d.y * t < uUp.x) t = d.y > 0. ? max(t, (uUp.x + 60. - uEye.y) / d.y) : last;
-  if (spent && t < last && fieldAt(uEye + d * t, t * uSpread, d.y).gap < 400.) {
-    vec3 p = uEye + d * t;
-    vec4 lit = litAt(p);
-    light += clear * (SUN_TONE * pathLight(lit.r + 1.) * glint + airLight(lit, .5, 0.));
+  if (spent && uInside > 0.) {
+    light += clear * wallLight(uEye + d * min(t, last), .62);
+    sum += clear * t;
+    weight += clear;
+    clear = 0.;
+    spent = false;
+  }
+  Field met = Field(1e4, 0., .5, 0., 0., 0., 0., 0., 0.);
+  if (spent && t < last) met = fieldAt(uEye + d * t, t * uSpread, d.y);
+  if (met.gap < 400.) {
+    vec4 lit = litAt(uEye + d * t);
+    light += clear * (SUN_TONE * pathLight(lit.r + 2.5) * glint * .8 + airLight(lit, met.crease - .05, 0.));
     sum += clear * t;
     weight += clear;
     clear = 0.;
@@ -211,16 +242,17 @@ void main() {
   float cover = min((1. - clear) * 1.02, 1.);
   float far = cover > .002 ? sum / max(weight, 1e-4) : DAMP_REACH;
   vec3 tone = light / max(1. - clear, 1e-4);
+  float behind = 0.;
   if (uInside > 0. && cover > .5) {
-    outLight = vec4(tone * cover, cover);
+    outLight = vec4(mix(vec3(.2, .215, .23), tone, exp(-far / 2600.)) * cover, cover);
   } else {
     vec3 seen = throughAir(tone, uEye, d, far) * cover;
-    float behind = low ? 0. : veil * (1. - cover);
+    behind = low ? 0. : veil * (1. - cover);
     if (behind > 0.) seen += airAhead(uEye, d, DAMP_REACH) * behind;
     outLight = vec4(seen, cover + behind);
   }
   if (outLight.a < .002) return;
-  outFar = vec4(far * .001, 0., 0., 1.);
+  outFar = vec4((behind > cover ? DAMP_REACH : far) * .001, 0., 0., 1.);
 }
 `;
 

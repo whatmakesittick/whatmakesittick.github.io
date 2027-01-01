@@ -30,6 +30,7 @@ import {
   MARCH_FRAGMENT,
   RESOLVE_FRAGMENT,
 } from '../shaders/marchShader';
+import { flashAt, flashPlace } from './lightning';
 import {
   HEAD,
   LOW_TURN_PER_S,
@@ -97,6 +98,10 @@ const FORMS = {
 } as const;
 const BIGGEST_DROP = 320;
 const INSIDE_LEAST_M = 20;
+const FLASH = {
+  inside: { strength: 1.1, wideM: 110, outM: 75, fromM: 130, highM: 380 },
+  tower: { strength: 1.7, wideM: 1700, outM: 2300, fromM: 2200, highM: 5200 },
+} as const;
 
 function bakedShape(state: SkyState): string {
   const storm = { ...state.storm, flashes: 0, glass: 0 };
@@ -300,6 +305,9 @@ export class Clouds {
       uWhirl: u.uWhirl,
       uFunnel: u.uFunnel,
       uDust: u.uDust,
+      uBend: u.uBend,
+      uOld: u.uOld,
+      uOldFar: u.uOldFar,
     };
     this.mesh = new Mesh(this.geometry, this.laid);
     this.mesh.name = 'clouds';
@@ -477,6 +485,7 @@ export class Clouds {
     u.uEye.value.setFromMatrixPosition(this.world);
     u.uAhead.value.set(0, 0, -1).applyMatrix4(turn);
     u.uInside.value = this.isInside(u.uEye.value) ? 1 : 0;
+    this.flash();
     const damp = dampShareAt(u.uEye.value);
     u.uDamp.value.set(damp / DAMP_M, damp);
     u.uSpread.value = 2 / (camera.projectionMatrix.elements[5] * u.uWhole.value.y);
@@ -496,6 +505,17 @@ export class Clouds {
     this.print(renderer, this.resolve, next);
     [u.uOld.value, u.uOldFar.value] = next.textures;
     this.count += 1;
+  }
+
+  private flash(): void {
+    const { uFlash, uFlashWide, uInside, uEye } = this.uniforms;
+    const flash = flashAt(this.seconds);
+    const form = uInside.value ? FLASH.inside : FLASH.tower;
+    const [x, z] = uInside.value ? [uEye.value.x, uEye.value.z] : TOWER.from;
+    const place = flashPlace(flash, [x, form.fromM, z], form.outM, form.highM);
+    const share = this.shown?.storm.flashes ?? 0;
+    uFlash.value.set(...place, flash.strength * form.strength * share);
+    uFlashWide.value = form.wideM;
   }
 
   private isInside({ x, y, z }: Vector3): boolean {
