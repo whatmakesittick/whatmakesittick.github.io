@@ -39,6 +39,7 @@ ${RIM_GLSL}
 ${PLAIN_GLSL}
 varying vec3 vAt;
 varying float vCollar;
+varying vec2 vTilt;
 void main() {
   vec2 p = position.xz;
   vec2 near = inBox(p);
@@ -46,7 +47,12 @@ void main() {
   float y = texture(uRelief, onMap(mirrored(p))).r;
   y = mix(y, plainAt(p, away), smoothstep(1., 20., away)) + liftAt(p);
   vCollar = position.y;
-  if (vCollar > 0.) y += rimAt(p);
+  vTilt = vec2(0.);
+  if (vCollar > 0.) {
+    y += rimAt(p);
+    vec2 e = vec2(.02, 0.);
+    vTilt = vec2(rimAt(p + e.xy) - rimAt(p - e.xy), rimAt(p + e.yx) - rimAt(p - e.yx)) * 25.;
+  }
   vAt = vec3(p.x, y, p.y);
   gl_Position = projectionMatrix * viewMatrix * vec4(vAt, 1.);
 }
@@ -67,6 +73,7 @@ uniform sampler2D uColours;
 uniform float uLaid;
 varying vec3 vAt;
 varying float vCollar;
+varying vec2 vTilt;
 void main() {
   vec2 p = vAt.xz;
   if (vCollar <= 0. && inCollar(p, ${f(COLLAR_LAP)})) discard;
@@ -98,11 +105,7 @@ void main() {
     bed_ = relief;
     relief.yz *= inside * mix(vec2(1.), vec2(-1.), step(.001, abs(p - near)));
     shade = textureLod(uShade, onMap(near), 0.);
-    if (vCollar > 0.) {
-      vec2 e = vec2(.02, 0.);
-      vec2 tilt = vec2(rimAt(p + e.xy) - rimAt(p - e.xy), rimAt(p + e.yx) - rimAt(p - e.yx)) * 25.;
-      relief.yz += tilt;
-    }
+    relief.yz += vTilt;
     vec2 texels = vec2(textureSize(uColours, 0)) * uBox.zw;
     float spread = sqrt(length(dFdx(p) * texels) * length(dFdy(p) * texels)) * (1. + .2 * away);
     photo = textureLod(uColours, same, log2(max(spread, 1.)) - .25).rgb;

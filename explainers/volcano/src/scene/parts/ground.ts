@@ -36,7 +36,7 @@ const GRIDS: Readonly<Record<Quality, GridPlan>> = {
   small: { fine: 0.25, coarse: 0.9, rings: 11 },
   full: { fine: 0.22, coarse: 0.8, rings: 12 },
 };
-const COLLAR_STEP: Readonly<Record<Quality, number>> = { software: 0.08, small: 0.05, full: 0.036 };
+const COLLAR_STEP: Readonly<Record<Quality, number>> = { software: 0.1, small: 0.075, full: 0.06 };
 const BYTE = 255;
 const CHANNELS = 4;
 const HOT_FOUNTAIN_M = 60;

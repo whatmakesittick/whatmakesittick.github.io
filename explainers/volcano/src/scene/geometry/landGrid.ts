@@ -2,7 +2,7 @@ import { BufferAttribute, BufferGeometry } from 'three';
 import { lerp } from '@core/math';
 import { BLOCK, CUT_Z } from '../../model';
 import { FOCUS, OUTER } from '../constants';
-import { COLLAR } from '../shaders/glsl';
+import { COLLAR, COLLAR_LAP } from '../shaders/glsl';
 
 export interface GridPlan {
   readonly fine: number;
@@ -46,6 +46,15 @@ function linesAlong(
   ]);
 }
 
+function isUnderCollar(west: number, east: number, north: number, south: number): boolean {
+  return (
+    west > COLLAR.west + COLLAR_LAP &&
+    east < COLLAR.east - COLLAR_LAP &&
+    north > COLLAR.north + COLLAR_LAP &&
+    south < COLLAR.south - COLLAR_LAP
+  );
+}
+
 export function landGrid(plan: GridPlan): LandGrid {
   const { west, east, north, south } = BLOCK;
   const xs = linesAlong([west, east], [FOCUS.west, FOCUS.east], plan, []);
@@ -57,6 +66,7 @@ export function landGrid(plan: GridPlan): LandGrid {
   const parts: [north: number[], south: number[], plain: number[]] = [[], [], []];
   for (let row = 0; row + 1 < zs.length; row += 1) {
     for (let column = 0; column + 1 < xs.length; column += 1) {
+      if (isUnderCollar(xs[column], xs[column + 1], zs[row], zs[row + 1])) continue;
       const inside =
         xs[column] >= west && xs[column + 1] <= east && zs[row] >= north && zs[row + 1] <= south;
       const at = row * xs.length + column;

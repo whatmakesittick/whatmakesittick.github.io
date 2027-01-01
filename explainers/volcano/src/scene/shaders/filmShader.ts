@@ -121,6 +121,7 @@ float hotAt(vec2 at) {
 }
 vec2 shimmer() {
   float hot = .5 * hotAt(vAt) + .5 * hotAt(vAt - vec2(0., .07));
+  if (hot <= 0.) return vec2(0.);
   vec2 at = vStill * vec2(uView.x / uView.y, 1.) * 62.;
   float rise = uClock * 6.;
   float bend = sin(at.x * .9 + uClock * 1.7) + sin(at.y * .37 - rise * .4);

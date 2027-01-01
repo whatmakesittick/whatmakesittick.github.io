@@ -235,6 +235,7 @@ vec2 spray(vec2 at, float cell, float seed) {
   return vec2(max(up.x * (.5 + .5 * up.y), max(down.x * (.5 + .5 * down.y), slow.x * (.4 + .6 * slow.y))), (up.y + down.y + slow.y) / 3.);
 }
 void main() {
+  if (vAway <= 0.) discard;
   float q = vAt.x * 1.7;
   float up = vAt.y * uHeight;
   float across = q * vWide + vSlice * 390.;
@@ -242,15 +243,16 @@ void main() {
   vec4 rising = texture(uNoise, vec3(across * .021 + uSeed, up * .0022 - uTime * .13, uTime * .01 + .3));
   vec4 falls = texture(uNoise, vec3(across * .033 + uSeed * .7, up * .0028 + uTime * .1, .7));
   float streak = .55 * rising.g + .45 * falls.g;
-  float level = log2(max(2.6 / (gl_FragCoord.w * uPixel * METRE), .5));
-  float whole = floor(level);
-  vec2 near = spray(vec2(across, up), exp2(whole), uSeed + vSlice * 5.);
-  vec2 far = spray(vec2(across, up), exp2(whole + 1.), uSeed + vSlice * 5.);
-  vec2 dots = mix(near, far, level - whole);
   float fingers = texture(uNoise, vec3(across * .0115 + uSeed, uTime * .03, .2)).g - .5 + .5 * (texture(uNoise, vec3(across * .035 + uSeed, uTime * .05, .6)).g - .5);
   float top = .9 - .55 * fingers - .07 * q * q;
   float dense = exp(-q * q * q * q * 1.1) * smoothstep(top + .1, top - .16, vAt.y) * smoothstep(-.03, .04, vAt.y);
   dense *= .5 + .9 * smoothstep(.25, .75, streak + .35 * (broad.g - .5));
+  if (dense < .004) discard;
+  float level = log2(max(2.6 / (gl_FragCoord.w * uPixel * METRE), .5));
+  float whole = floor(level);
+  float next = smoothstep(.65, 1., level - whole);
+  vec2 dots = spray(vec2(across, up), exp2(whole), uSeed + vSlice * 5.);
+  if (next > 0.) dots = mix(dots, spray(vec2(across, up), exp2(whole + 1.), uSeed + vSlice * 5.), next);
   float cover = 1. - exp(-dense * mix(4.2, 1.5, abs(vSlice) * 1.6));
   cover = clamp(smoothstep(.0, .75, cover + (dots.x - .45) * 1.1 * (1. - cover * cover)) * smoothstep(.02, .3, cover), 0., 1.);
   cover *= mix(1., smoothstep(20., 190., up), smoothstep(0., .05, vAhead));

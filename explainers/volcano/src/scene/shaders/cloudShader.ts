@@ -209,7 +209,7 @@ void main() {
       continue;
     }
     float stride = gasGap <= 0. ? gas.wide * .11 : 1e6;
-    if (dust <= 1.42) stride = min(stride, uDust.z * .075);
+    if (dust <= 1.42) stride = min(stride, uDust.z * .09);
     if (veil <= 1.) stride = min(stride, max(38., uVeil.z * .6));
     stride *= longer;
     if (fresh) {

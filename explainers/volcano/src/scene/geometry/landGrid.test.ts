@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { RIM, VENTS } from '../../model';
 import { COLLAR } from '../shaders/glsl';
-import { collarGrid } from './landGrid';
+import { collarGrid, landGrid } from './landGrid';
 
-const FINEST = 0.036;
+const FINEST = 0.06;
 const INDEX_LIMIT = 65_536;
 
 describe('the fine ground around the vents', () => {
@@ -14,6 +14,16 @@ describe('the fine ground around the vents', () => {
       expect(z - RIM.reach).toBeGreaterThan(COLLAR.north);
       expect(z + RIM.reach).toBeLessThan(COLLAR.south);
     });
+  });
+
+  it('takes the place of the coarse ground', () => {
+    const { geometry } = landGrid({ fine: 0.25, coarse: 0.9, rings: 4 });
+    const places = geometry.getAttribute('position');
+    const corners = Array.from(geometry.getIndex()!.array);
+    const nearVent = corners.filter(
+      (corner) => Math.hypot(places.getX(corner), places.getZ(corner)) < RIM.crest,
+    );
+    expect(nearVent).toEqual([]);
   });
 
   it('reaches from edge to edge and has a row on the cut', () => {
