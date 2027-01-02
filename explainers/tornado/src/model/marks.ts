@@ -4,6 +4,7 @@ import { degreeOf } from './damage';
 import { funnelAxisAt, funnelRadiusAt, headHeightM, touchesGround, wallDropM } from './funnel';
 import { HOUSE, ROOM, roofStands, roomStandsAlone } from './house';
 import {
+  HEAD,
   HIGHWAY_AT,
   HOUSE_AT,
   TOWER,
@@ -13,7 +14,7 @@ import {
   stormAxisAt,
 } from './layout';
 import { RADAR_BEARING_DEG } from './radar';
-import { towardsBearing } from './scale';
+import { METRES_PER_KM, towardsBearing } from './scale';
 import { LADDER_HEIGHTS_M } from './wind';
 
 export const LADDER_AT: Plan = [-5600, 3200];
@@ -23,8 +24,8 @@ const RAIN = {
   cell: { x: 1550, z: -1750, baseShare: 0.45 },
   supercell: { x: 9500, z: -4200, baseShare: 1.4 },
 } as const;
-const ON_RING: Plan = [-0.34, 0.94];
-const IN_BEAM = { backM: 7000, asideM: 4000 } as const;
+const ON_RING: Plan = [-0.7, 0.7];
+const BEAM_MARK_KM = 9;
 const ON_WALL_M = 210;
 const SUBVORTEX = { heightM: 90, out: 1.02, turnPerM: 0.0022 } as const;
 const NO_DAMAGE = 10;
@@ -123,7 +124,7 @@ const PLACES: Readonly<Record<PartId, Place>> = {
   airRing: ({ ring, tornado }) => {
     const [x, z] = tornado.foot;
     const { radiusM, highM } = ring ?? { radiusM: 0, highM: 0 };
-    return [x + radiusM * ON_RING[0], highM / 2, z + radiusM * ON_RING[1]];
+    return [x + radiusM * ON_RING[0], highM, z + radiusM * ON_RING[1]];
   },
   windRing: ({ tornado }) => [tornado.foot[0], 25, tornado.foot[1] + tornado.ringM / 2],
   wallCloud: ({ storm }) => [
@@ -154,10 +155,11 @@ const PLACES: Readonly<Record<PartId, Place>> = {
   },
   beam: ({ radar }) => {
     const [east, south] = towardsBearing(RADAR_BEARING_DEG);
-    const { backM, asideM } = IN_BEAM;
-    return [-east * backM - south * asideM, radar.centreM, -south * backM + east * asideM];
+    const away = METRES_PER_KM * BEAM_MARK_KM;
+    const heightM = radar.centreM * (1 - BEAM_MARK_KM / radar.distanceKm);
+    return [HEAD[0] - east * away, heightM, HEAD[1] - south * away];
   },
-  hook: ({ radar }) => [-2100, radar.centreM, 300],
+  hook: ({ radar }) => [-2700, radar.topM, 400],
   couplet: ({ radar }) => [0, radar.centreM, 0],
 };
 

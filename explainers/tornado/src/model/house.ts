@@ -19,7 +19,7 @@ export const HOUSE = {
 export const HOUSE_WIND_DEG = 40;
 
 const SEED = 29;
-const FLIGHT_KMH = 14;
+export const FLIGHT_KMH = 14;
 const SWEPT = { from: 300, to: 322, outM: 34 } as const;
 const SHIFT = { from: 186, to: 196, outM: 0.9 } as const;
 const THICK_M = 0.16;

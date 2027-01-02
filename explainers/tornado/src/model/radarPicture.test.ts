@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import type { Plan } from '../ids';
+import { runNow } from '@core/scene/pacing';
+import type { Plan, SignalId } from '../ids';
 import { MOMENTS } from './clock';
 import { CHEYENNE_KM, RADAR_BEARING_DEG } from './radar';
 import {
   RADAR_AREA,
   RAIN_CODE,
   WIND_CODE,
-  paintRadar,
+  paintRows,
   rainAt,
   weatherAt,
   windAlongBeam,
@@ -17,6 +18,10 @@ import { towardsBearing } from './scale';
 const HOOKED = weatherAt(MOMENTS.hook);
 const MATURE = weatherAt(MOMENTS.cone);
 const LOW = 300;
+
+function paintRadar(signal: SignalId, distanceKm: number, minute: number): RadarPicture {
+  return runNow(paintRows({ signal, distanceKm, minute }));
+}
 
 function codeAt(picture: RadarPicture, [x, z]: Plan): number {
   const column = Math.floor((x - RADAR_AREA.west) / picture.cellM);
@@ -46,6 +51,7 @@ describe('the radar picture', () => {
       expect(rainAt(x, z, 5000, HOOKED)).toBeLessThan(35);
     });
     expect(rainAt(0, 0, LOW, HOOKED)).toBeLessThan(30);
+    expect(rainAt(900, -1700, LOW, HOOKED)).toBeLessThan(20);
   });
 
   it('opens an eye without rain once the tornado is there', () => {
@@ -79,6 +85,6 @@ describe('the radar picture', () => {
   it('is the same picture every time', () => {
     const [one, other] = [1, 2].map(() => paintRadar('wind', CHEYENNE_KM, MOMENTS.hook));
     expect(one.codes).toEqual(other.codes);
-    expect(one.codes).toHaveLength(one.columns * one.rows);
+    expect(one.codes).toHaveLength(one.columns ** 2);
   });
 });
