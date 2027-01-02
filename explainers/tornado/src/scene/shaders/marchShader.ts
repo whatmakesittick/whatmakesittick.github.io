@@ -42,6 +42,7 @@ const float THICK = .075;
 const float RAIN_STRIDE = 1500.;
 const float SOFT_SKIN = .032;
 const float RIM = 110.;
+const vec2 RIMS = vec2(7000., 27000.);
 const float SHADED = .34;
 const float LUMPY = 900.;
 const float SEEN_FUNNEL = .1;
@@ -140,6 +141,13 @@ void main() {
       clear = 0.;
       break;
     }
+    if (uGlass > .99 && uInside < .5 && t < RIMS.x) {
+      float apart = length(p.xz - uAxis.zw) - uFunnel.y * 2.2 - uDust.y * 4. - 300.;
+      if (apart > 100.) {
+        t += min(apart, RIMS.x - t);
+        continue;
+      }
+    }
     float grain = t * uSpread;
     if (t >= freeTo || search > 0 || uGlass > 0.) {
       if (uInside > 0.) field = tubeAt(p, d, grain * .7);
@@ -182,7 +190,7 @@ void main() {
     }
     if (uGlass > 0.) {
       field.rim -= (noiseAt(ASKEW * p / 5200., .01).r - .46) * LUMPY * (1. - field.skin) * (1. - field.ice);
-      stride = mix(stride, max(abs(field.rim) * .5, RIM * .5) + grain, smoothstep(0., .5, uGlass));
+      stride = mix(stride, max(abs(field.rim) * .6, RIM * mix(2.4, .5, smoothstep(RIMS.x, RIMS.y * .7, t))) + grain, smoothstep(0., .5, uGlass));
     }
     if (p.y < uUp.x) stride = min(stride, RAIN_STRIDE);
     if (rain > 0.) stride = min(stride, clamp(.3 / rain, 260., 900.));
@@ -202,7 +210,7 @@ void main() {
       float wide = RIM * mix(1., .25, field.skin);
       float shell = exp(-field.rim * field.rim / (wide * wide));
       float slope = clamp(abs(stormAt(p + d * 260.).r * 1000. - stormAt(p - d * 260.).r * 1000.) / 520., 0., 1.);
-      rim = shell * .0015 * uGlass * smoothstep(7000., 27000., t) * mix(.06, 1., pow(1. - slope, 3.)) * (1. - .5 * field.ice);
+      rim = shell * .0015 * uGlass * smoothstep(RIMS.x, RIMS.y, t) * mix(.06, 1., pow(1. - slope, 3.)) * (1. - .5 * field.ice);
     }
     float whole = loss + dust + rain + rim;
     if (whole * stride > .0006) {
