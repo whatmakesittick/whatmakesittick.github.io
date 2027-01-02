@@ -50,7 +50,7 @@ describe('the funnel as a cloud', () => {
   });
 
   it('runs from the foot to the cloud along a bent line', () => {
-    const shape = { foot: [-150, 130], bend: [40, 0] } as const;
+    const shape = { foot: [-150, 130], bend: [40, 0], rope: 0 } as const;
     expect(funnelAxisAt(shape, 1000, 0)).toEqual([-150, 130]);
     const [x, z] = funnelAxisAt(shape, 1000, 900);
     expect(Math.hypot(x, z)).toBeLessThan(1e-6);

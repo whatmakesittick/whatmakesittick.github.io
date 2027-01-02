@@ -1,4 +1,5 @@
 import { clamp, smoothstep } from '@core/math';
+import type { Steps } from '@core/scene/pacing';
 import type { Plan, RadarReading, SignalId } from '../ids';
 import { HEAD } from './layout';
 import { dayTornado } from './tornado';
@@ -19,6 +20,7 @@ const MOST_CODE = 255;
 const SAMPLE_M = 600;
 const MOST_SAMPLES = 6;
 const FINEST_CELL_M = 400;
+export const MOST_COLUMNS = Math.ceil(RADAR_AREA.sizeM / FINEST_CELL_M);
 const LAYERS = [1 / 6, 1 / 2, 5 / 6] as const;
 
 interface Patch {
@@ -52,6 +54,7 @@ const HOOK = {
   whole: 1500,
 } as const;
 
+const NOTCH = { at: [900, -1700] as Plan, radiusM: 2000, dbz: 13 } as const;
 const EYE = { radiusM: 420, drop: 26, topM: 3000 } as const;
 const VAULT = { at: [1550, -1750] as Plan, radiusM: 1900, drop: 30, from: 2200, to: 4200 } as const;
 const THINNING = { from: 7000, to: 13_000, drop: 22 } as const;
@@ -80,10 +83,8 @@ export interface Weather {
 }
 
 export interface RadarPicture {
-  readonly signal: SignalId;
   readonly cellM: number;
   readonly columns: number;
-  readonly rows: number;
   readonly codes: Uint8Array;
 }
 
@@ -127,7 +128,10 @@ export function rainAt(x: number, z: number, heightM: number, weather: Weather):
   const drift = FAR_DRIFT * Math.max(0, heightM - 1500);
   const [east, south] = ragged(x, z);
   const steady = PATCHES.map((patch) => patchDbz(patch, east - drift, south + drift * 0.3));
-  const rain = Math.max(...steady, hookDbz(x, z, heightM, tight));
+  const shallow = 1 - smoothstep(heightM, HOOK.whole, HOOK.gone);
+  const notch = hole(Math.hypot(x - NOTCH.at[0], z - NOTCH.at[1]), NOTCH.radiusM) * tight * shallow;
+  const falling = Math.max(...steady, hookDbz(x, z, heightM, tight));
+  const rain = falling - Math.max(0, falling - NOTCH.dbz) * notch;
   const eye = hole(Math.hypot(x - foot[0], z - foot[1]), EYE.radiusM) * body;
   const low = 1 - smoothstep(heightM, EYE.topM / 2, EYE.topM);
   const high = smoothstep(heightM, VAULT.from, VAULT.to);
@@ -164,14 +168,18 @@ function codeOf(signal: SignalId, rain: number, wind: number): number {
   return clamp(Math.round(code), 1, MOST_CODE);
 }
 
-export function paintRadar(signal: SignalId, distanceKm: number, minutes: number): RadarPicture {
+export function* paintRows({
+  signal,
+  distanceKm,
+  minute,
+}: Pick<RadarReading, 'signal' | 'distanceKm' | 'minute'>): Steps<RadarPicture> {
   const { bottomM, topM, widthM } = beamAt(distanceKm);
   const cellM = Math.max(FINEST_CELL_M, widthM);
   const columns = Math.ceil(RADAR_AREA.sizeM / cellM);
   const samples = clamp(Math.round(cellM / SAMPLE_M), 1, MOST_SAMPLES);
   const heights = LAYERS.map((share) => bottomM + (topM - bottomM) * share);
   const count = samples ** 2 * heights.length;
-  const weather = weatherAt(minutes);
+  const weather = weatherAt(minute);
   const codes = new Uint8Array(columns ** 2);
   for (let cell = 0; cell < codes.length; cell += 1) {
     const west = RADAR_AREA.west + (cell % columns) * cellM;
@@ -180,14 +188,15 @@ export function paintRadar(signal: SignalId, distanceKm: number, minutes: number
     for (let sample = 0; sample < samples ** 2; sample += 1) {
       const x = west + (((sample % samples) + 0.5) / samples) * cellM;
       const z = north + ((Math.floor(sample / samples) + 0.5) / samples) * cellM;
-      heights.forEach((heightM) => {
+      for (const heightM of heights) {
         rain += rainAt(x, z, heightM, weather);
         if (signal === 'wind') wind += windAlongBeam(x, z, heightM, weather);
-      });
+      }
     }
     codes[cell] = codeOf(signal, rain / count, wind / count);
+    if (cell % columns === columns - 1) yield;
   }
-  return { signal, cellM, columns, rows: columns, codes };
+  return { cellM, columns, codes };
 }
 
 export function radarKey({ signal, distanceKm, minute }: RadarReading): string {

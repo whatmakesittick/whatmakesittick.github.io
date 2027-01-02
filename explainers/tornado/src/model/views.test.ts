@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { toRadians } from '@core/math';
 import { CAMERA_VIEW_IDS, PRESET_IDS } from '../ids';
 import type { CameraView, LandAt, Plan, Pose, TornadoInputs } from '../ids';
 import { OPENING } from './assemblyState';
@@ -7,11 +8,14 @@ import { glideAt, planGlide } from './glide';
 import { ROADSIDE_AT, landCeilingM } from './layout';
 import { isSeen, minus, overHills, seenAt } from './pose';
 import { DESKTOP, EVERY_STAGE, LANDS, PHONE_PAGE, seenIn, slopesOf } from './stages.testkit';
+import { towardsBearing } from './scale';
 import { coverBox, paceOf, reachOf, regionBox, shapeOf, viewOf, viewPose } from './views';
+import { RING_RANGE } from './vortex';
 
 const FLAT = () => 0;
 const STEPS = 240;
 const LEAST_CLEAR_M = 1;
+const FAR_M = 150_000;
 
 function viewAt(change: Partial<TornadoInputs>, unit?: number): CameraView {
   const inputs = { ...OPENING, ...change };
@@ -149,6 +153,23 @@ describe('the framing', () => {
       expect(isSeen(pose, [giant.tornado.foot[0] + side * half, 20, 0], slopes)).toBe(true),
     );
     expect(goshen.tornado.footM).toBeLessThan(giant.tornado.dustM / 20);
+  });
+
+  it('looks down on the whole ring of air, with the horizon and the cloud base above it', () => {
+    EVERY_STAGE.forEach(([name, size]) => {
+      const slopes = slopesOf(size);
+      const state = seenIn('ring', { ringM: RING_RANGE.max });
+      const pose = viewPose(state, slopes, FLAT);
+      const [east, south] = towardsBearing(150);
+      const rim = [0, 90, 180, 270].map(towardsBearing);
+      rim.forEach(([x, z]) =>
+        expect(isSeen(pose, [x * RING_RANGE.max, 0, z * RING_RANGE.max], slopes), name).toBe(true),
+      );
+      expect(isSeen(pose, [0, state.storm.baseM, 0], slopes), name).toBe(true);
+      expect(isSeen(pose, [-east * FAR_M, 0, -south * FAR_M], slopes), name).toBe(true);
+      const [x, y, z] = pose.position;
+      expect(y / Math.hypot(x, z), name).toBeGreaterThan(Math.tan(toRadians(27)));
+    });
   });
 
   it('puts the house in front and the tornado behind it', () => {

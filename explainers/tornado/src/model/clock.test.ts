@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { MOMENT_IDS, PHASE_IDS, PRESET_IDS, SHOWN_MOMENT_IDS } from '../ids';
 import {
   CYCLE,
-  HELD_PRESETS,
   LAST_MINUTE,
   LOCAL_OFFSET_MINUTES,
   MOMENTS,
@@ -66,8 +65,7 @@ describe('clock', () => {
     expect(shownMomentAt(unitOf('rope'))).toBeNull();
   });
 
-  it('gives every chapter a moment to rest at, and lets only the end run', () => {
+  it('gives every chapter a moment to rest at', () => {
     PRESET_IDS.forEach((id) => expect(REST_UNITS[id]).toBeLessThan(CYCLE));
-    expect(PRESET_IDS.filter((id) => !HELD_PRESETS.includes(id))).toEqual(['end']);
   });
 });

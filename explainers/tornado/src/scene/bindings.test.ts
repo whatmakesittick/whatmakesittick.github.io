@@ -24,10 +24,10 @@ describe('the bindings', () => {
     const { scene, tornado, pushed } = targets();
     const unbind = await bindStore(store, scene);
     expect(tornado.build).toHaveBeenCalledOnce();
-    expect(pushed.at(-1)).toMatchObject({ playing: true, preset: 'storm' });
+    expect(pushed.at(-1)).toMatchObject({ airClock: 'moving', preset: 'storm' });
     store.getState().setPhase(26);
     store.getState().step(1);
-    expect(pushed.at(-1)).toMatchObject({ playing: false, phase: 27, held: false });
+    expect(pushed.at(-1)).toMatchObject({ phase: 27, held: false });
     unbind();
     const { length } = pushed;
     store.getState().setPhase(2);

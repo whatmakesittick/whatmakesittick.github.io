@@ -66,7 +66,7 @@ export function unitOf(moment: MomentId): number {
   return unitAt(MOMENTS[moment]);
 }
 
-export const END_FROM = 69;
+const END_FROM = 69;
 
 export const REST_UNITS: Readonly<Record<PresetId, number>> = {
   storm: unitOf('cone'),
@@ -77,15 +77,6 @@ export const REST_UNITS: Readonly<Record<PresetId, number>> = {
   end: END_FROM,
   radar: unitOf('hook'),
 };
-
-export const HELD_PRESETS: readonly PresetId[] = [
-  'storm',
-  'spin',
-  'funnel',
-  'inside',
-  'house',
-  'radar',
-];
 
 const SAME_MINUTE = 0.25;
 

@@ -27,7 +27,7 @@ export interface Assembly {
   readonly root: Group;
   readonly landAt: LandAt;
   setState(state: AssemblyState): void;
-  update(deltaSeconds: number, cameraDistance: number, playing: boolean): boolean;
+  update(deltaSeconds: number, cameraDistance: number, airMoves: boolean): boolean;
   labelAnchors(): ReadonlyMap<PartId, Object3D>;
   region(id: RegionId, shape: AreaShape): Box3;
   cover(): Box3 | null;

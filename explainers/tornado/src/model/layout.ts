@@ -22,6 +22,8 @@ export const HIGHWAY_AT: Plan = [-1001.5, 1600];
 
 export const ROADSIDE_AT: Plan = [-1065.3, 1721.2];
 
+export const RING_FROM: Plan = [3050, 5283];
+
 export const TRUCK_AT: Plan = [-581.8, 853];
 
 export const HOUSE_AT: Plan = [210, 330];
