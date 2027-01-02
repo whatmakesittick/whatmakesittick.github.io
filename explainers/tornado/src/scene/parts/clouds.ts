@@ -37,6 +37,7 @@ import { flashAt, flashPlace, rideFlashAt } from './lightning';
 import {
   HEAD,
   LOW_TURN_PER_S,
+  TURN_PER_S,
   funnelTipM,
   funnelTopM,
   stormRise,
@@ -102,6 +103,31 @@ const FORMS = {
   },
 } as const;
 const SPECK_FRAMES = 64;
+const LEAST_OPENING = 0.5;
+const NEWS = { from: 0.15, to: 0.8, fades: 0.72, least: 0.02 } as const;
+const MUCH = { share: 0.25, topM: 1500, anvilM: 6000, wedgeM: 800 } as const;
+const RIMS = { usual: [7000, 27_000], gathered: [3200, 12_500] } as const;
+const BREAK = { shutM: -150, openM: 330, atShare: 0.4 } as const;
+const THREAD = { from: 12_000, to: 22_000, pixels: 2.5 } as const;
+const SHAPING = [
+  'uLobes',
+  'uTower',
+  'uUp',
+  'uAnvil',
+  'uRain',
+  'uRainSize',
+  'uDeck',
+  'uDeckSize',
+  'uSlot',
+  'uForm',
+  'uCurtain',
+  'uGathered',
+  'uSun',
+  'uWall',
+  'uAxis',
+  'uThin',
+] as const;
+type Baked = 'storm' | 'lit';
 const FLASH = {
   inside: { strength: 1.1, wideM: 110, outM: 75, fromM: 130, highM: 380 },
   ride: { strength: 2.4, wideM: 1100, outM: 420, fromM: 700, highM: 2600 },
@@ -111,6 +137,15 @@ const FLASH = {
 const STEPS = { heightM: 25, baseM: 5, share: 0.02, wedgeM: 10, sunDeg: 0.5 } as const;
 const SPIN_SHARE = 0.55;
 const LEAST_SPIN_M = 60;
+
+type Held = number | Vector2 | Vector3 | Vector4 | readonly Vector4[];
+
+function copied(value: Held): Held {
+  if (typeof value === 'number') return value;
+  return Array.isArray(value)
+    ? value.map((each: Vector4) => each.clone())
+    : (value as Vector4).clone();
+}
 
 function inSteps(value: number, step: number): number {
   return Math.round(value / step) * step;
@@ -126,6 +161,7 @@ function evened({ storm, sun, ...rest }: SkyState): SkyState {
       rain: inSteps(storm.rain, STEPS.share),
       veil: inSteps(storm.veil, STEPS.share),
       curtain: inSteps(storm.curtain, STEPS.share),
+      gathered: inSteps(storm.gathered, STEPS.share),
     },
     sun: {
       azimuthDeg: inSteps(sun.azimuthDeg, STEPS.sunDeg),
@@ -209,11 +245,15 @@ export class Clouds {
   private readonly efforts: readonly Effort[];
   private readonly order = new Map<number, readonly (readonly [number, number])[]>();
   private readonly uniforms;
+  private readonly held: Record<string, IUniform>;
   private readonly size = new Vector2();
   private readonly world = new Matrix4();
   private readonly lens = new Matrix4();
   private shown: SkyState | null = null;
   private changed = false;
+  private shape: readonly number[] = [];
+  private stale: Baked | null = 'storm';
+  private baking: Baked | null = null;
   private level = 0;
   private count = 0;
   private frames = 0;
@@ -246,6 +286,11 @@ export class Clouds {
       uForm: { value: new Vector4(1, 0, 0, 1) },
       uThin: { value: 1 },
       uCurtain: { value: 0 },
+      uGathered: { value: 0 },
+      uRims: { value: new Vector2(...RIMS.usual) },
+      uBreak: { value: new Vector2(0, BREAK.shutM) },
+      uLeastWide: { value: 0 },
+      uThread: { value: 0 },
       uClearing: { value: 0 },
       uGlass: { value: 0 },
       uCore: { value: 0.5 },
@@ -265,6 +310,7 @@ export class Clouds {
       uTurn: { value: 0 },
       uLowTurn: { value: 0 },
       uMeso: { value: LOW_TURN_PER_S },
+      uTowerTurn: { value: TURN_PER_S },
       uRise: { value: 0 },
       uWetness: { value: 1 },
       uRays: { value: new Matrix4() },
@@ -279,6 +325,7 @@ export class Clouds {
       uFrame: { value: 0 },
       uSteps: { value: this.efforts[0].steps },
       uCount: { value: 0 },
+      uNews: { value: 0 },
       uPassed: { value: 0 },
       uStormPassed: { value: 0 },
       uMoved: { value: 0 },
@@ -295,6 +342,8 @@ export class Clouds {
       uInside: { value: 0 },
     };
     this.uniforms = u;
+    this.held = Object.fromEntries(SHAPING.map((name) => [name, { value: copied(u[name].value) }]));
+    this.held.uStorm = { value: null };
     this.noise = new Volume(this.geometry, {
       size: [sizes.noise, sizes.noise, sizes.noise],
       fragmentShader: NOISE_FRAGMENT,
@@ -304,16 +353,16 @@ export class Clouds {
     this.storm = new Volume(this.geometry, {
       size: sizes.storm,
       fragmentShader: SHAPE_FRAGMENT,
-      uniforms: u,
+      uniforms: this.held,
+      paired: true,
     });
     this.lit = new Volume(this.geometry, {
       size: sizes.lit,
       fragmentShader: LIT_FRAGMENT,
-      uniforms: u,
+      uniforms: this.held,
+      paired: true,
     });
     u.uNoise.value = this.noise.texture;
-    u.uStorm.value = this.storm.texture;
-    u.uLit.value = this.lit.texture;
     this.march = new ShaderMaterial({
       ...plain,
       glslVersion: GLSL3,
@@ -358,6 +407,9 @@ export class Clouds {
       uFunnel: u.uFunnel,
       uDust: u.uDust,
       uBend: u.uBend,
+      uBreak: u.uBreak,
+      uLeastWide: u.uLeastWide,
+      uGathered: u.uGathered,
       uOld: u.uOld,
       uOldFar: u.uOldFar,
     };
@@ -402,16 +454,24 @@ export class Clouds {
     u.uWhirl.value.set(funnel.split, funnel.ringWideM / 2, funnel.windMs, 0);
     u.uBody.value = funnel.body;
     u.uSun.value.set(...towards(sun.azimuthDeg, sun.elevationDeg));
-    u.uCore.value = funnel.hollow;
     u.uGlass.value = storm.glass;
     u.uCurtain.value = storm.curtain;
+    u.uGathered.value = storm.gathered;
+    u.uRims.value.set(
+      lerp(RIMS.usual[0], RIMS.gathered[0], storm.gathered),
+      lerp(RIMS.usual[1], RIMS.gathered[1], storm.gathered),
+    );
+    u.uBreak.value.set(
+      funnelTopM(state) * BREAK.atShare,
+      lerp(BREAK.shutM, BREAK.openM, funnel.broken),
+    );
     u.uClearing.value = storm.clearing;
     u.uThin.value = (1 - storm.glass) ** 3;
     u.uDust.value.set(dust.amount, dust.wideM / 2, dust.highM, 0);
     const isReshaped = !this.shown || bakedShape(this.shown) !== bakedShape(state);
-    if (isReshaped) this.storm.renew();
     const isRelit = !this.shown || bakedLight(this.shown) !== bakedLight(state);
-    if (isReshaped || isRelit) this.lit.renew();
+    if (isReshaped) this.stale = 'storm';
+    else if (isRelit) this.stale ??= 'lit';
     this.shown = state;
     this.changed = true;
   }
@@ -437,6 +497,10 @@ export class Clouds {
     return this.fresh;
   }
 
+  get turned(): number {
+    return this.uniforms.uSpin.value;
+  }
+
   get isUnfinished(): boolean {
     return this.context !== null && !this.isSettled;
   }
@@ -444,10 +508,7 @@ export class Clouds {
   get isSettled(): boolean {
     const { stride } = this.efforts[this.level];
     return (
-      !this.changed &&
-      this.storm.isDone &&
-      this.lit.isDone &&
-      this.count >= SETTLED_ROUNDS * stride * stride
+      !this.changed && !this.stale && !this.baking && this.count >= SETTLED_ROUNDS * stride * stride
     );
   }
 
@@ -507,7 +568,9 @@ export class Clouds {
     renderer.autoClear = false;
     if (this.context !== renderer.properties) {
       this.context = renderer.properties;
-      [this.noise, this.storm, this.lit].forEach((volume) => volume.restart());
+      this.noise.restart();
+      this.stale = 'storm';
+      this.baking = null;
       this.count = 0;
     }
     this.fit(renderer, shown);
@@ -520,12 +583,52 @@ export class Clouds {
 
   private bake(renderer: WebGLRenderer): void {
     if (!this.noise.isDone) this.noise.draw(renderer, Infinity);
+    if (!this.baking && this.stale) this.startBaking(this.stale);
+    if (!this.baking) return;
     const at = (slices: number) => (this.count ? slices : Infinity);
     if (!this.storm.isDone) this.storm.draw(renderer, at(SLICES_PER_FRAME.storm));
-    else if (!this.lit.isDone) this.lit.draw(renderer, at(SLICES_PER_FRAME.lit));
-    else return;
+    else this.lit.draw(renderer, at(SLICES_PER_FRAME.lit));
+    if (!this.count) this.lit.draw(renderer, Infinity);
+    if (!this.lit.isDone) return;
+    const { uniforms: u } = this;
+    if (this.baking === 'storm') {
+      this.storm.show();
+      this.tellNews();
+    }
+    this.lit.show();
+    u.uStorm.value = this.storm.texture;
+    u.uLit.value = this.lit.texture;
+    this.baking = null;
     this.changed = true;
-    if (!this.count && !this.lit.isDone) this.lit.draw(renderer, Infinity);
+  }
+
+  private tellNews(): void {
+    const { uForm, uUp, uAnvil } = this.held;
+    const form = uForm.value as Vector4;
+    const shape = [
+      form.x / MUCH.share,
+      (uUp.value as Vector4).y / MUCH.topM,
+      (uAnvil.value as Vector4).y / MUCH.anvilM,
+      form.y / MUCH.wedgeM,
+    ];
+    const change = Math.max(...shape.map((now, at) => Math.abs(now - (this.shape[at] ?? now))));
+    this.uniforms.uNews.value = Math.max(
+      this.uniforms.uNews.value,
+      smoothstep(change, NEWS.from, NEWS.to),
+    );
+    this.shape = shape;
+  }
+
+  private startBaking(baked: Baked): void {
+    const { uniforms: u, held } = this;
+    SHAPING.forEach((name) => {
+      held[name].value = copied(u[name].value);
+    });
+    if (baked === 'storm') this.storm.restart();
+    this.lit.restart();
+    held.uStorm.value = baked === 'storm' ? this.storm.baked : this.storm.texture;
+    this.baking = baked;
+    this.stale = null;
   }
 
   private isDue(): boolean {
@@ -570,6 +673,9 @@ export class Clouds {
     const washed = Math.max(u.uCurtain.value, u.uClearing.value, u.uGlass.value, wide);
     u.uDamp.value.set(damp / (DAMP_M * (1 + WASHED * washed)), damp);
     u.uSpread.value = 2 / (camera.projectionMatrix.elements[5] * u.uWhole.value.y);
+    const away = Math.hypot(u.uEye.value.x - HEAD[0], u.uEye.value.z - HEAD[1]);
+    u.uThread.value = smoothstep(away, THREAD.from, THREAD.to);
+    u.uLeastWide.value = u.uThread.value * away * u.uSpread.value * THREAD.pixels;
     u.uStride.value = stride;
     u.uOffset.value.set(...order[this.printed % order.length]);
     u.uFrame.value = this.printed % SPECK_FRAMES;
@@ -590,6 +696,7 @@ export class Clouds {
     this.print(renderer, this.resolve, next);
     [u.uOld.value, u.uOldFar.value] = next.textures;
     this.count += 1;
+    u.uNews.value *= u.uNews.value > NEWS.least ? NEWS.fades : 0;
   }
 
   private flash(): void {
@@ -608,9 +715,11 @@ export class Clouds {
   }
 
   private lookInside({ x, y, z }: Vector3): void {
-    const { uInside, uCeiling, uShaft } = this.uniforms;
+    const { uInside, uCeiling, uShaft, uCore } = this.uniforms;
     const room = this.shown && interiorAt([x, y, z], this.shown);
     uInside.value = room ? 1 : 0;
+    const hollow = this.shown?.funnel.hollow ?? 0;
+    uCore.value = room ? Math.max(hollow, LEAST_OPENING) : hollow;
     const baseM = this.shown?.storm.baseM ?? 0;
     uCeiling.value.set(room?.ceilingM ?? baseM + CEILING_M, room?.light ?? 1);
     uShaft.value.set(...(room?.shift ?? [0, 0]));

@@ -1,4 +1,4 @@
-import { lerp } from '@core/math';
+import { lerp, smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
 import { LOBES } from '../shaders/bakeShader';
 import { HEAD, supercellShare } from './skyState';
@@ -11,6 +11,9 @@ const SEED = 7;
 const TURRETS = 34;
 const FLANK_TOWERS = 6;
 const PER_TOWER = 4;
+const SHELF = 1.6;
+
+const SMOOTH = { to: 0.45, from: 0.7 } as const;
 
 const LEAN = { upright: 0.02, perMs: 0.008 } as const;
 
@@ -25,13 +28,15 @@ function turrets(storm: StormState, random: () => number): Lobe[] {
   const { baseM, topM } = storm;
   const lean = leanOf(storm);
   const high = topM - baseM;
+  const grown = supercellShare(storm);
   return Array.from({ length: TURRETS }, (_, index) => {
     const share = (index + 0.5) / TURRETS;
     const up = 0.06 + 0.86 * share;
     const turn = index * GOLDEN + random() * 0.7;
     const radius = (900 + 900 * random()) * (0.85 + 0.4 * share);
+    const smooth = grown * (1 - smoothstep(up, SMOOTH.to, SMOOTH.from));
     const waist = TOWER.radiusM * (1 - 0.16 * Math.sin(up * Math.PI) + 0.1 * up);
-    const out = waist - radius * (0.25 + 0.3 * random());
+    const out = waist - radius * (0.25 + 0.3 * random() + 0.75 * smooth);
     const y = baseM + up * high;
     const drift = lean * (y - baseM);
     return [
@@ -51,11 +56,15 @@ function flank(storm: StormState, random: () => number): Lobe[] {
     const step = index % PER_TOWER;
     const away = tower / (FLANK_TOWERS - 1);
     const tall = (6400 * (1 - away) ** 1.25 + 900) * (0.55 + 0.45 * grown);
-    const radius = grown * (1150 - 620 * away) * (1 - 0.14 * step) * (0.85 + 0.3 * random());
+    const radius =
+      grown *
+      (1150 - 620 * away) *
+      (step === 0 ? SHELF : 1 - 0.14 * step) *
+      (0.85 + 0.3 * random());
     const at = 900 + 9800 * away;
     return [
       TOWER.from[0] - 2400 - 0.34 * at + (random() - 0.5) * 900,
-      baseM + radius * 0.5 + (tall * step) / PER_TOWER,
+      baseM + radius * (step === 0 ? 0.2 : 0.5) + (tall * step) / PER_TOWER,
       TOWER.from[1] + 2900 + 0.94 * at + (random() - 0.5) * 900,
       radius,
     ];

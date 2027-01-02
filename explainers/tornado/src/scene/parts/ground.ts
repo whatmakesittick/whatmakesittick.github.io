@@ -197,6 +197,7 @@ export function buildGround(
     uTurf: { value: plain },
   };
   let isPainted = false;
+  let isGone = false;
   const add = (
     name: string,
     geometry: BufferGeometry,
@@ -248,6 +249,10 @@ export function buildGround(
     renderer: WebGLRenderer,
     tiled = false,
   ) => {
+    if (isGone) {
+      image.close();
+      return;
+    }
     tracker.track({ dispose: () => image.close() });
     const texture = tracker.track(hung(image, quality, tiled));
     renderer.initTexture(texture);
@@ -262,6 +267,7 @@ export function buildGround(
       await hang(tones.uAroundTone, colours[TONES.uAroundTone], renderer);
       await hang(tones.uOutsideTone, colours[TONES.uOutsideTone], renderer);
       await hang(tones.uTurf, pictures.turf, renderer, true);
+      if (isGone) return;
       isPainted = true;
       lawns.forEach((lawn) => {
         lawn.visible = true;
@@ -273,6 +279,7 @@ export function buildGround(
       return true;
     },
     dispose() {
+      isGone = true;
       root.removeFromParent();
       tracker.dispose();
     },

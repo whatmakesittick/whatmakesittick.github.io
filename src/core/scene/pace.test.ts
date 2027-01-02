@@ -5,6 +5,8 @@ import type { Dial } from './pace';
 const SLOW = 0.06;
 const QUICK = 0.016;
 const LEVELS = 3;
+const FILMED = 1 / 24;
+const HALF_OF_THIRTY = 1 / 20;
 
 class Picture implements Dial {
   level = 0;
@@ -46,6 +48,18 @@ describe('pace', () => {
     const picture = new Picture();
     watch(picture, 30, [SLOW * 2, SLOW, QUICK * 1.6]);
     expect(picture.seen).toEqual([0, 1, 2]);
+  });
+
+  it('leaves a film of 24 pictures a second in its best quality', () => {
+    const picture = new Picture();
+    watch(picture, 60, [FILMED, FILMED, FILMED]);
+    expect(picture.seen).toEqual([0]);
+  });
+
+  it('calls 20 pictures a second slow', () => {
+    const picture = new Picture(2);
+    watch(picture, 10, [HALF_OF_THIRTY, QUICK]);
+    expect(picture.seen).toContain(1);
   });
 
   it('takes a step back when the cloud was not the cost', () => {

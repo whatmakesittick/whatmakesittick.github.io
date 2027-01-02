@@ -17,21 +17,22 @@ import {
 import type { Camera, IUniform, WebGLRenderer } from 'three';
 import { clamp } from '@core/math';
 import { seededRandom } from '@core/random';
+import type { Steps } from '@core/scene/pacing';
 import { LAYERS } from '../constants';
-import { airPaths } from '../geometry/airPaths';
-import type { AirPaths } from '../geometry/airPaths';
+import { airPathSteps } from '../geometry/airPaths';
+import type { AirPaths, Scheme } from '../geometry/airPaths';
 import { STREAM_FRAGMENT, STREAM_VERTEX } from '../shaders/streamShader';
 import type { Quality } from './clouds';
 import type { SkyState, StormState } from './skyState';
 import { TOWER, WIND } from './stormShape';
 
 const RIBBONS = {
-  software: { flow: 900, ring: 60, sinking: 24, pieces: 8, leastPixels: 1.1 },
-  small: { flow: 2600, ring: 110, sinking: 50, pieces: 12, leastPixels: 1.1 },
-  full: { flow: 6400, ring: 180, sinking: 90, pieces: 18, leastPixels: 1.05 },
+  software: { flow: 900, ring: 70, sinking: 10, pieces: 8, leastPixels: 1.1 },
+  small: { flow: 2600, ring: 130, sinking: 16, pieces: 12, leastPixels: 1.1 },
+  full: { flow: 6400, ring: 220, sinking: 24, pieces: 18, leastPixels: 1.05 },
 } as const;
 type Ribbons = (typeof RIBBONS)[Quality];
-const FAMILY_IDS = ['inflow', 'tornado', 'rear', 'rain'] as const;
+const FAMILY_IDS = ['rear', 'rain', 'inflow', 'tornado'] as const;
 const SHARES = { inflow: 0.31, tornado: 0.16, rear: 0.27, rain: 0.26 } as const;
 const CLOSE = { atM: 30_000, least: 0.3 } as const;
 const ENDS = 0.96;
@@ -40,6 +41,8 @@ const LENGTHS = { warm: 1, cool: 0.8 } as const;
 const SEED = 41;
 const SHEAR_STEP_MS = 1;
 const HEIGHT_STEP_M = 50;
+const ROWS_PER_FRAME = 10;
+const FADE_S = 0.25;
 
 function ribbon(pieces: number): InstancedBufferGeometry {
   const places = Array.from({ length: pieces + 1 }, (_, n) => [
@@ -55,10 +58,17 @@ function ribbon(pieces: number): InstancedBufferGeometry {
   return geometry;
 }
 
-function wayOf({ shearMs, baseM, topM }: StormState): string {
-  return [shearMs / SHEAR_STEP_MS, baseM / HEIGHT_STEP_M, topM / HEIGHT_STEP_M]
-    .map(Math.round)
-    .join();
+interface Way {
+  readonly name: string;
+  readonly scheme: Scheme;
+  readonly storm: StormState;
+}
+
+function wayOf(storm: StormState): Way {
+  const { shearMs, baseM, topM, gathered } = storm;
+  const scheme = gathered > 0.5 ? 'ring' : 'storm';
+  const steps = [shearMs / SHEAR_STEP_MS, baseM / HEIGHT_STEP_M, topM / HEIGHT_STEP_M];
+  return { name: [scheme, ...steps.map(Math.round)].join(), scheme, storm };
 }
 
 function picked({ kinds, families }: AirPaths, { flow, ring, sinking }: Ribbons): number[] {
@@ -73,6 +83,14 @@ function picked({ kinds, families }: AirPaths, { flow, ring, sinking }: Ribbons)
   return [...flows, ...loose(ring, KINDS.ring), ...loose(sinking, KINDS.sinking)].flat();
 }
 
+function pathsFor({ storm, scheme }: Way): [StormState, Scheme] {
+  return [storm, scheme];
+}
+
+export function firstAir({ storm }: SkyState): Steps<AirPaths> {
+  return airPathSteps(...pathsFor(wayOf(storm)));
+}
+
 export class Streams {
   readonly mesh: Mesh;
   private readonly geometry: InstancedBufferGeometry;
@@ -80,13 +98,26 @@ export class Streams {
   private readonly paths: DataTexture;
   private readonly shown = new Vector4();
   private readonly pixel = new Vector2(1, 1);
-  private way: string;
+  private readonly stillness: boolean;
+  private way: Way;
+  private wanted: Way;
+  private drawing: { readonly way: Way; readonly steps: Steps<AirPaths> } | null = null;
+  private drawn: { readonly way: Way; readonly places: Float32Array } | null = null;
+  private air = new Vector4();
+  private fade = 1;
 
-  constructor(quality: Quality, { storm }: SkyState, shared: Record<string, IUniform>) {
+  constructor(
+    quality: Quality,
+    { storm }: SkyState,
+    paths: AirPaths,
+    shared: Record<string, IUniform>,
+    stillness: boolean,
+  ) {
     const ribbons = RIBBONS[quality];
     const random = seededRandom(SEED);
-    const paths = airPaths(storm);
+    this.stillness = stillness;
     this.way = wayOf(storm);
+    this.wanted = this.way;
     this.paths = new DataTexture(paths.places, paths.points, paths.rows, RGBAFormat, FloatType);
     this.paths.needsUpdate = true;
     const kinds = new Float32Array(picked(paths, ribbons));
@@ -127,20 +158,64 @@ export class Streams {
   }
 
   take({ storm, air }: SkyState): void {
-    this.shown.set(air.warm, air.cool, air.ring, air.sinking);
-    this.mesh.visible = Math.max(...this.shown.toArray()) > 0;
+    this.air.set(air.warm, air.cool, air.ring, air.sinking);
+    this.wanted = wayOf(storm);
+    const isShown = Math.max(...this.air.toArray()) > 0;
+    if (isShown && !this.mesh.visible) this.fade = this.isCurrent ? 1 : 0;
+    this.mesh.visible = isShown;
     this.material.uniforms.uBase.value = storm.baseM;
     this.material.uniforms.uEnd.value = storm.anvilM * ENDS;
-    if (!this.mesh.visible || wayOf(storm) === this.way) return;
-    this.way = wayOf(storm);
-    this.paths.image.data?.set(airPaths(storm).places);
-    this.paths.needsUpdate = true;
+    this.shade();
+  }
+
+  update(deltaSeconds: number): boolean {
+    if (!this.mesh.visible) return false;
+    const isFaded = this.fade < 1;
+    if (this.isCurrent && !isFaded) return false;
+    this.redraw();
+    const leaves = this.way.scheme !== this.wanted.scheme;
+    const step = this.stillness ? 1 : deltaSeconds / FADE_S;
+    this.fade = clamp(this.fade + (leaves ? -step : step), 0, 1);
+    this.hang();
+    this.shade();
+    return true;
   }
 
   dispose(): void {
     this.geometry.dispose();
     this.material.dispose();
     this.paths.dispose();
+  }
+
+  private get isCurrent(): boolean {
+    return this.way.name === this.wanted.name;
+  }
+
+  private shade(): void {
+    this.shown.copy(this.air).multiplyScalar(this.fade);
+  }
+
+  private redraw(): void {
+    if (this.isCurrent && !this.drawing) return;
+    this.drawing ??= { way: this.wanted, steps: airPathSteps(...pathsFor(this.wanted)) };
+    const { way, steps } = this.drawing;
+    const rows = this.stillness ? Infinity : ROWS_PER_FRAME;
+    for (let row = 0; row < rows; row += 1) {
+      const step = steps.next();
+      if (!step.done) continue;
+      this.drawn = { way, places: step.value.places };
+      this.drawing = null;
+      return;
+    }
+  }
+
+  private hang(): void {
+    const { drawn } = this;
+    if (!drawn || (drawn.way.scheme !== this.way.scheme && this.fade > 0)) return;
+    this.paths.image.data?.set(drawn.places);
+    this.paths.needsUpdate = true;
+    this.way = drawn.way;
+    this.drawn = null;
   }
 
   private fit(renderer: WebGLRenderer, camera: Camera): void {

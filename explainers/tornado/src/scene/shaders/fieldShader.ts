@@ -86,6 +86,8 @@ uniform vec4 uFunnel;
 uniform vec4 uAxis;
 uniform vec4 uBend;
 uniform vec4 uWhirl;
+uniform vec2 uBreak;
+uniform float uLeastWide;
 vec2 axisAt(float y) {
   float u = clamp(y / uFunnel.w, 0., 1.);
   vec2 straight = mix(uAxis.xy, uAxis.zw, u * u * (1.6 - .6 * u));
@@ -97,7 +99,8 @@ float radiusAt(float y) {
   float flare = smoothstep(.66, 1., u);
   float r = uFunnel.x + (uFunnel.y - uFunnel.x) * (.55 * u + .45 * pow(u, 2.4)) + uFunnel.y * 1.15 * flare * flare * (1. - uBend.z);
   float tip = uFunnel.z;
-  return r * sqrt(smoothstep(tip - 5., tip + 170. + max(tip, 0.) * .5, y));
+  float whole = smoothstep(uBreak.y, uBreak.y + 140., abs(y - uBreak.x));
+  return max(r, uLeastWide) * sqrt(smoothstep(tip - 5., tip + 170. + max(tip, 0.) * .5, y) * whole);
 }
 float whirlAt(float r, float radius) { return uWhirl.z / max(r, max(max(radius * .8, uWhirl.y), 40.)); }
 `;
@@ -122,6 +125,8 @@ uniform float uTurn;
 uniform float uLowTurn;
 uniform float uRise;
 uniform float uWetness;
+uniform vec4 uForm;
+uniform float uGathered;
 const mat3 ASKEW = mat3(.74, .48, -.47, -.35, .87, .34, .57, -.09, .81);
 const mat3 ACROSS = mat3(.36, -.8, .48, .48, .6, .64, -.8, 0., .6);
 const float BULGE = 640.;
@@ -142,6 +147,7 @@ struct Field {
   float skin;
   float rim;
   float stride;
+  float pale;
 };
 vec4 noiseAt(vec3 at, float cells) { return textureLod(uNoise, at, max(log2(cells * 128.), 0.)); }
 vec2 turned(vec2 v, float a) {
@@ -165,6 +171,18 @@ vec2 domed(vec3 q, float grain, float calm) {
     crease = crease * .8 + least.r * .2;
   }
   return vec2(out_ * calm, crease);
+}
+const vec2 BANDED = vec2(1500., 9500.);
+const float BAND_HIGH = 1500.;
+const float BAND_TURNS = 3.;
+const float BAND_RISES = 1.5;
+vec2 banded(vec2 round_, float y, float grain) {
+  vec4 warp = noiseAt(vec3(round_ / 7000., y / 5200.).xzy, grain / 5200.);
+  float high = y / BAND_HIGH + atan(round_.y, round_.x) * BAND_TURNS / 6.28319 + (warp.g - .5) * .55;
+  float wave = sin(high * 6.28319);
+  float ridge = sin(high * 6.28319 + .8 * wave);
+  float own = 1.35 * smoothstep(.4, .53, warp.r);
+  return vec2(ridge, ridge) * own * .5;
 }
 vec2 fibres(vec3 p, float grain) {
   vec2 wind = uTower.zw;
@@ -211,13 +229,14 @@ vec2 skinned(vec3 p, vec2 off, float r, float radius, float grain) {
   float even = 1. / sqrt(whole);
   return vec2(sum * even, .5 + (crease - .5) * even);
 }
+const float BEFORE_GIANT = 1.16;
 float ringed(vec2 off, float y, float radius) {
-  float turn = atan(off.y, off.x) + uSpin + y * .0022;
-  float near = (fract(turn / SECTOR + .5) - .5) * SECTOR;
   float giant = smoothstep(GIANT.x, GIANT.y, uFunnel.x);
-  float out_ = ${f(RING_SHARE)} * uWhirl.x;
+  float turn = atan(off.y, off.x) + uSpin + y * .0022 * mix(1., .35, giant);
+  float near = (fract(turn / SECTOR + .5) - .5) * SECTOR;
+  float out_ = mix(${f(RING_SHARE)}, BEFORE_GIANT, giant) * uWhirl.x;
   vec2 to = length(off) * vec2(cos(near), sin(near)) - vec2(radius * out_, 0.);
-  float girth = mix(.22, .36, smoothstep(0., uFunnel.w, y)) * mix(1., .7, giant);
+  float girth = mix(.22, .36, smoothstep(0., uFunnel.w, y)) * mix(1., .42, giant);
   return length(to) - radius * mix(1., girth, smoothstep(0., .7, uWhirl.x));
 }
 const float SWEEP = 3.4;
@@ -289,11 +308,12 @@ float rainAt(vec3 p, float rain, float grain) {
   vec3 q = vec3(p.x - p.y * .2, p.y * .14 + uStormTime * 1.2, p.z + p.y * .06);
   float sheet = noiseAt(q / 5200., grain / 5200.).g;
   float streak = noiseAt(q.zyx * vec3(1., .3, 1.) / 1300. + .3, grain / 1300.).g;
-  return rain * clamp(1. + (sheet - .5) * 3. + (streak - .5) * 1.8, .1, 2.6) * .0007 * uWetness;
+  float drawn = 1. + .8 * uGathered;
+  return rain * clamp(1. + ((sheet - .5) * 3. + (streak - .5) * 1.8) * drawn, .1, 2.6) * .0007 * uWetness;
 }
 Field fieldAt(vec3 p, float grain, float rise) {
   vec4 storm = stormAt(p);
-  Field field = Field(0., 70., .5, storm.g, storm.b, 0., 0., 1e4, 0.);
+  Field field = Field(0., 70., .5, storm.g, storm.b, 0., 0., 1e4, 0., 0.);
   float macro = storm.r * 1000.;
   float base = uUp.x;
   vec2 rel = p.xz - uAxis.zw;
@@ -312,12 +332,15 @@ Field fieldAt(vec3 p, float grain, float rise) {
   float radius = radiusAt(p.y);
   vec2 off = p.xz - axisAt(p.y);
   float r = length(off);
-  float funnel = p.y > uFunnel.z - 20. && p.y < uFunnel.w + 300. ? (r - radius) * .92 : 1e4;
-  if (uWhirl.x > 0.) {
+  bool hangs = p.y > uFunnel.z - 20. && p.y < uFunnel.w + 300.;
+  float funnel = hangs ? (r - radius) * .92 : 1e4;
+  if (uWhirl.x > 0. && hangs) {
     float low = smoothstep(uFunnel.w * .62, uFunnel.w * .2, p.y);
-    funnel = smin(mix(funnel, max(funnel, 30.) + 60., low * uWhirl.x * smoothstep(GIANT.y, GIANT.x, uFunnel.x)), ringed(off, p.y, max(radius, uFunnel.x)), 40.);
+    float small = ringed(off, p.y, max(radius, uFunnel.x));
+    field.pale = smoothstep(40., -20., small) * smoothstep(GIANT.x, GIANT.y, uFunnel.x) * low;
+    funnel = smin(mix(funnel, max(funnel, 30.) + 60., low * uWhirl.x * smoothstep(GIANT.y, GIANT.x, uFunnel.x)), small, 40.);
   }
-  funnel = min(funnel, 1e4);
+  funnel = min(max(funnel, uBreak.y + 30. - abs(p.y - uBreak.x)), 1e4);
   float torn = mix(.07, .46, uBend.w * smoothstep(.45, .02, p.y / uFunnel.w));
   float rough = min(max(radius, 30.), 260.) * torn + 4.;
   float funnelGap = funnel - rough * 1.6;
@@ -337,7 +360,15 @@ Field fieldAt(vec3 p, float grain, float rise) {
     if (storm.g < .98 && under < .98) {
       float whirled = smoothstep(5200., 3900., length(tower));
       vec3 q = vec3(tower, p.y - uRise).xzy;
-      if (whirled > 0.) lumps += (domed(vec3(turned(tower, uTurn), q.y).xzy, grain, 1.) - MEAN) * whirled;
+      if (whirled > 0.) {
+        vec2 dome = domed(vec3(turned(tower, uTurn), q.y).xzy, grain, 1.) - MEAN;
+        float share = uForm.x * smoothstep(uUp.x - 200., BANDED.x, p.y) * smoothstep(BANDED.y, BANDED.y * .6, p.y);
+        if (share > 0.) {
+          vec2 band = banded(turned(tower - uTower.zw * uUp.z * (p.y - uUp.x), uTurn), p.y - uRise * BAND_RISES, grain);
+          dome = mix(dome, vec2(dome.x * .2 + band.x * 560., dome.y * .2 + band.y * 1.2), share);
+        }
+        lumps += dome * whirled;
+      }
       if (whirled < 1.) lumps += (domed(q, grain, 1.) - MEAN) * (1. - whirled);
       lumps = lumps / sqrt(whirled * whirled + (1. - whirled) * (1. - whirled)) + MEAN;
     }
@@ -367,6 +398,7 @@ Field fieldAt(vec3 p, float grain, float rise) {
     field.crease = mix(field.crease, skin.y, own);
     field.edge = mix(field.edge, mix(26., 44., uBend.w * smoothstep(.5, .05, p.y / uFunnel.w)), own);
     field.skin = own * smoothstep(.92, .3, p.y / uFunnel.w);
+    if (uLeastWide > 0.) field.skin = max(field.skin, smoothstep(40., -20., tube) * smoothstep(1.1, .95, p.y / uFunnel.w));
     hollow += skin.x * rough * 2.;
     field.edge = mix(field.edge, 12., own * smoothstep(.85, .65, r / max(radius, 30.)));
     field.edge = mix(field.edge, min(field.edge, radius * .4), own);
@@ -393,7 +425,7 @@ Field tubeAt(vec3 p, vec3 d, float grain) {
   vec2 lean = (shaftAxis(p.y + 40.) - axis) / 40.;
   float core = radius * uCore;
   float fold = core * .34;
-  Field field = Field(core - fold - r, 9., .5, 0., 0., 0., 1., 1e4, 0.);
+  Field field = Field(core - fold - r, 9., .5, 0., 0., 0., 1., 1e4, 0., 0.);
   float pace = max(length(d.xz - lean * d.y), .1);
   if (field.gap > 0.) {
     field.stride = field.gap * .85 / pace;
