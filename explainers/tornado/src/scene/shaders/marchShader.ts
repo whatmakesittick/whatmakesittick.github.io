@@ -482,9 +482,18 @@ vec4 sharp(vec2 at) {
   float whole = w12.x * w12.y + w12.x * w0.y + w0.x * w12.y + w3.x * w12.y + w12.x * w3.y;
   return max(sum / whole, 0.);
 }
+vec4 without(vec4 light, vec2 at, vec2 aside) {
+  vec4 a = texture2D(uOld, at - aside);
+  vec4 b = texture2D(uOld, at + aside);
+  return clamp(light, min(a, b), max(a, b));
+}
+vec4 withoutDots(vec4 light, vec2 at) {
+  vec2 texel = 1. / uWhole;
+  return without(without(light, at, vec2(texel.x, 0.)), at, vec2(0., texel.y));
+}
 void main() {
   vec2 at = vAt * .5 + .5;
-  vec4 light = sharp(at);
+  vec4 light = withoutDots(sharp(at), at);
   light.a = min(light.a, 1.);
   if (light.a < .003) discard;
   vec4 end = uRays * vec4(vAt, 1., 1.);

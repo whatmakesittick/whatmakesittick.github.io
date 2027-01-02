@@ -493,6 +493,10 @@ export class Clouds {
     return this.fresh;
   }
 
+  get turned(): number {
+    return this.uniforms.uSpin.value;
+  }
+
   get isUnfinished(): boolean {
     return this.context !== null && !this.isSettled;
   }

@@ -1,5 +1,4 @@
 import { Mesh, ShaderMaterial, Vector2 } from 'three';
-import type { IUniform } from 'three';
 import { smoothstep } from '@core/math';
 import { coveringTriangle } from '@core/scene/geometry/fullscreen';
 import { LAYERS } from '../constants';
@@ -36,15 +35,16 @@ export interface Droplets {
   dispose(): void;
 }
 
-export function buildDroplets(shared: Readonly<Record<string, IUniform>>): Droplets {
+export function buildDroplets(): Droplets {
   const geometry = coveringTriangle();
   const uWet = { value: 0 };
   const uWide = { value: 1 };
+  const uRide = { value: 0 };
   const uMist = { value: new Vector2() };
   const material = new ShaderMaterial({
     vertexShader: DROPLET_VERTEX,
     fragmentShader: DROPLET_FRAGMENT,
-    uniforms: { uOld: shared.uOld, uWet, uWide, uMist },
+    uniforms: { uWet, uWide, uRide, uMist },
     transparent: true,
     depthTest: false,
     depthWrite: false,
@@ -64,6 +64,7 @@ export function buildDroplets(shared: Readonly<Record<string, IUniform>>): Dropl
     mesh,
     take(ride) {
       uWet.value = wetnessAt(ride);
+      uRide.value = ride ?? 0;
       const { share, light } = mistAt(ride);
       uMist.value.set(share, light);
       mesh.visible = Math.max(uWet.value, share) > 0;

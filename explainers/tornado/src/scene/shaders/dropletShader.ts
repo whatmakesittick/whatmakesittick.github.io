@@ -7,38 +7,33 @@ void main() {
 `;
 
 export const DROPLET_FRAGMENT = /* glsl */ `
-uniform sampler2D uOld;
 uniform float uWet;
 uniform float uWide;
+uniform float uRide;
 uniform vec2 uMist;
 const vec3 MIST = vec3(.94, .98, 1.02);
+const float RUSH = 2.6;
+const float LONG = 1.7;
+const float STREAK = .2;
 varying vec2 vAt;
-vec3 hashed(vec2 cell) { return fract(sin(vec3(dot(cell, vec2(12.9898, 78.233)), dot(cell, vec2(39.346, 11.135)), dot(cell, vec2(73.156, 52.235)))) * 43758.5453); }
-vec4 dropAt(vec2 at, float cells, float seed) {
-  vec2 spread = (at - .5) * vec2(uWide, 1.);
-  vec2 slid = spread * (1. + .5 * (1. - uWet));
-  vec2 cell = floor(slid * cells);
-  vec3 own = hashed(cell + seed);
-  float grown = smoothstep(own.y * .55, own.y * .55 + .4, uWet);
-  float wide = (.07 + .2 * own.z * own.z) * grown;
-  vec2 off = (fract(slid * cells) - .32 - .36 * own.xy) / max(wide, 1e-3);
-  float out_ = dot(off, off);
-  if (own.x < .35 || wide < .01 || out_ > 1.) return vec4(0.);
-  vec2 bent = at - off * (1. - .55 * out_) * wide / cells * vec2(1. / uWide, 1.) * 5.;
-  vec3 seen = texture2D(uOld, clamp(bent, 0., 1.)).rgb;
-  float edge = smoothstep(.55, 1., out_);
-  vec2 shine = off - vec2(-.35, .45);
-  vec3 tone = seen * mix(1.12, .62, edge) + .5 * exp(-dot(shine, shine) * 22.) * (.4 + seen);
-  return vec4(tone, smoothstep(1., .8, out_));
+float hashed(vec2 cell) { return fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453); }
+float streaks(vec2 off, float spokes, float seed) {
+  float turn = (atan(off.y, off.x) / 6.28319 + .5) * spokes;
+  float spoke = floor(turn);
+  float own = hashed(vec2(spoke, seed));
+  float along = log(max(length(off), .02)) * LONG - uRide * RUSH * (.7 + .6 * own) + own * 9.;
+  float drop = hashed(vec2(spoke, floor(along) + seed));
+  float across = abs(fract(turn) - .5) * 2.;
+  float run = fract(along);
+  return step(1. - .4 * uWet, drop) * smoothstep(1., .1, across) * smoothstep(0., .25, run) * smoothstep(1., .45, run);
 }
 void main() {
-  vec4 near = dropAt(vAt, 5., 0.);
-  vec4 far = dropAt(vAt, 11., 17.);
-  vec4 drop = near.a > far.a ? near : far;
-  float wet = drop.a * .92;
+  vec2 off = (vAt - .5) * vec2(uWide, 1.);
+  float fine = streaks(off, 260., 3.) * .6 + streaks(off, 150., 11.) * .5;
+  float wet = STREAK * uWet * fine * smoothstep(.06, .4, length(off));
   float mist = uMist.x * (1. - wet);
   if (wet + mist < .004) discard;
-  vec3 pale = MIST * uMist.y * (1.06 - .24 * length(vAt - vec2(.5, .6)));
-  gl_FragColor = vec4((drop.rgb * wet + pale * mist) / (wet + mist), wet + mist);
+  vec3 pale = MIST * (1.06 - .24 * length(vAt - vec2(.5, .6)));
+  gl_FragColor = vec4(pale * (.62 * wet + uMist.y * mist) / (wet + mist), wet + mist);
 }
 `;
