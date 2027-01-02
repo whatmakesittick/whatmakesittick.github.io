@@ -19,6 +19,7 @@ import {
 } from 'three';
 import type { Camera, IUniform, WebGLRenderer } from 'three';
 import { lerp, smoothstep } from '@core/math';
+import type { Compiling } from '../linking';
 import { LAYERS, towards } from '../constants';
 import type { LandUniforms } from '../geometry/prairie';
 import { coveringTriangle } from '@core/scene/geometry/fullscreen';
@@ -464,16 +465,19 @@ export class Clouds {
     return this.goTo(this.level - 1);
   }
 
-  async compile(renderer: WebGLRenderer): Promise<void> {
-    const before = renderer.getRenderTarget();
-    const volumes = [this.noise, this.storm, this.lit].map((volume) => volume.compile(renderer));
-    const passes = [this.march, this.resolve].map((material) => {
+  compiling(renderer: WebGLRenderer): readonly Compiling[] {
+    const volumes = [this.noise, this.storm, this.lit].map(
+      (volume) => () => volume.compile(renderer),
+    );
+    const passes = [this.march, this.resolve].map((material) => () => {
+      const before = renderer.getRenderTarget();
       this.sheet.material = material;
       renderer.setRenderTarget(this.fresh);
-      return renderer.compileAsync(this.scene, this.flat);
+      const compiled = renderer.compileAsync(this.scene, this.flat);
+      renderer.setRenderTarget(before);
+      return compiled;
     });
-    renderer.setRenderTarget(before);
-    await Promise.all([...volumes, ...passes]);
+    return [...volumes, ...passes];
   }
 
   forget(): void {
