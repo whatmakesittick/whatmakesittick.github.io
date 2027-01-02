@@ -36,7 +36,7 @@ Work on an explainer needs only these sections. Look up the rest when a question
 | `mcp/`                    | The MCP app: server and chat widget built on the embeds, see `mcp/README.md`    |
 | `public/`                 | Site-wide static files: favicon, icons, web manifest, link preview, hero loop   |
 | `scripts/`                | `social-images.sh` renders the icons, `favicon.ico` and `scripts/cards/*.html`  |
-| `.github/workflows/`      | `ci.yml` on pull requests, `deploy.yml` on `main`, `smoke.yml` by hand          |
+| `.github/workflows/`      | `ci.yml` on pull requests, `deploy.yml` on `main`, `smoke.yml` each Monday      |
 
 Generated pages:
 
@@ -460,8 +460,10 @@ Prefetch:
 
 Smoke test:
 
-- `npm run test:e2e` runs the Playwright test in `e2e/` against `vite preview` of `dist/`. Build first and run `npx playwright install chromium` once. CI runs it only by hand, from the Smoke test workflow.
-- At desktop and iPhone 13 sizes it opens every explainer and the site pages, and fails on page or console errors, untranslated copy, overflow, empty readouts, labels over the dock or broken cards.
+- `npm run test:e2e` runs the Playwright test in `e2e/` against `vite preview` of `dist/`. Build first and run `npx playwright install chromium` once. No workflow runs it: its chapter walks take hours on a machine without a graphics card.
+- At desktop and iPhone 13 sizes it opens every explainer and the site pages, and fails on page, console or WebGL errors, untranslated copy, overflow, empty readouts, labels over the dock or broken cards.
+- `npm run test:e2e:quick` runs the tests tagged `@quick`: every explainer opens and draws its first picture, with no chapter walk. The Smoke test workflow runs it at both sizes each Monday on `main`, by hand, and on pull requests that change the browser tests.
+- The production build logs no shader errors, so the tests read the browser's `WebGL: INVALID_` warnings. A shader that fails to compile shows there once it is used.
 
 ## Video
 
