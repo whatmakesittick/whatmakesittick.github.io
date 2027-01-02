@@ -44,6 +44,7 @@ const SIDES = [7, 5, 4, 3] as const;
 const FALL_S = 1.1;
 const DEPTH = 5;
 const ALWAYS = 2;
+const COVER = { smooth: 0.06, hard: 0.5 } as const;
 
 interface Wood {
   readonly places: number[];
@@ -185,6 +186,7 @@ export class Trees {
     crown.setAttribute('aLeaf', new InstancedBufferAttribute(new Float32Array(leaves), 4));
     crown.setAttribute('aTwig', new InstancedBufferAttribute(new Float32Array(twigs), 4));
     crown.instanceCount = leaves.length / 4;
+    const isSmooth = quality !== 'software';
     const mesh = (geometry: BufferGeometry, vertexShader: string, fragmentShader: string) =>
       new Mesh(
         geometry,
@@ -193,6 +195,8 @@ export class Trees {
           fragmentShader,
           toneMapped: false,
           side: DoubleSide,
+          alphaToCoverage: isSmooth,
+          defines: { LEAST_COVER: isSmooth ? COVER.smooth : COVER.hard },
           uniforms: { ...shared, ...this.uniforms },
         }),
       );

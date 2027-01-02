@@ -1,6 +1,6 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { PerspectiveCamera } from 'three';
-import type { Mesh, Scene, WebGLRenderer , Vector2 } from 'three';
+import type { Mesh, Scene, WebGLRenderer, Vector2 } from 'three';
 import type { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { initI18n } from '@core/i18n';
 import { plainContext, stateOf } from '../things.testkit';

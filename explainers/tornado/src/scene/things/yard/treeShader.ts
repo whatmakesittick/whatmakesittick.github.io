@@ -108,8 +108,10 @@ vec2 tossed(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, v
 void main() {
   if (length(vAt) > 1.) discard;
   float kept = 0.;
+  float cover = 0.;
   float tint = 0.;
   vec2 q = vAt * 5.2 + vSeed * 31.;
+  float soft = clamp(length(fwidth(vAt)) * 5.2 * 1.1, .02, .5);
   vec2 base = floor(q);
   for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
     vec2 cell = base + vec2(float(i), float(j));
@@ -118,12 +120,14 @@ void main() {
     float turn = toss.x * 6.283;
     off = mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * off;
     float leaf = length(off * vec2(1.35, 2.7) + vec2(0., off.x * off.x));
-    if (leaf < .82 && length((cell + toss - vSeed * 31.) / 5.2) < .7 + .25 * toss.x && kept < toss.y + .01) {
-      kept = toss.y + .01;
-      tint = toss.y + .25 * (1. - leaf);
-    }
+    if (length((cell + toss - vSeed * 31.) / 5.2) > .7 + .25 * toss.x) continue;
+    float covers = smoothstep(.82 + soft, .82 - soft, leaf);
+    cover = max(cover, covers);
+    if (covers * (toss.y + .2) <= kept) continue;
+    kept = covers * (toss.y + .2);
+    tint = toss.y + .25 * max(1. - leaf, 0.);
   }
-  if (kept <= 0.) discard;
+  if (cover < LEAST_COVER) discard;
   float clump = texture(uNoise, vP * .16).g + .4 * (texture(uNoise, vP * .5).g - .5);
   vec3 tone = mix(vec3(.03, .042, .014), vec3(.098, .118, .04), tint);
   tone *= mix(vec3(.86, .95, 1.), vec3(1.18, 1.04, .8), smoothstep(.35, .65, clump));
@@ -131,6 +135,6 @@ void main() {
   vec3 d = normalize(vP - cameraPosition);
   vec3 light = thingLight(vP, normalize(vN), open_);
   float through = pow(max(dot(d, uSun), 0.), 2.) * .35;
-  gl_FragColor = vec4(seen(tone * (light * (1. + through) + .04), vP), 1.);
+  gl_FragColor = vec4(seen(tone * (light * (1. + through) + .04), vP), cover);
 }
 `;
