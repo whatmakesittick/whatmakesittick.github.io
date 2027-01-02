@@ -31,6 +31,12 @@ export function installStage(layout: StageLayout): void {
     polar: number;
     azimuth: number;
   }
+  interface FramedState {
+    cameraResetToken: number;
+  }
+  interface FramedStore {
+    setState(change: (state: FramedState) => FramedState): void;
+  }
   const SETTLE_SECONDS = 10;
   const STATUS_GAP = 11;
   const OUTLINE_EM = 0.085;
@@ -44,6 +50,9 @@ export function installStage(layout: StageLayout): void {
   if (!director) throw new Error('the page has no director, is this the dev server?');
   const { rig, highlighter } = director.shell;
   const state = () => director.store.getState();
+  const framed = director.store as typeof director.store & FramedStore;
+  const frameAgain = () =>
+    framed.setState(({ cameraResetToken }) => ({ cameraResetToken: cameraResetToken + 1 }));
   const pageView = { ...state().view };
 
   const pending = new Map<number, FrameRequestCallback>();
@@ -256,7 +265,7 @@ export function installStage(layout: StageLayout): void {
       }
       state().setView(setup.view);
       if (setup.phase) state().setPhase(setup.phase[0]);
-      state().resetCamera();
+      frameAgain();
       if (setup.highlight) highlighter.setHighlight(setup.highlight);
       rig.update(SETTLE_SECONDS);
       rig.setDistanceLimits(FREE_DISTANCE);

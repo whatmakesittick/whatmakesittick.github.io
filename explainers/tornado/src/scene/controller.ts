@@ -1,4 +1,3 @@
-import { assemblyStateOf } from '../model/assemblyState';
 import { Vector3 } from 'three';
 import type { Object3D } from 'three';
 import type { PlaybackState } from '@core/explainer';
@@ -10,6 +9,7 @@ import { runPaced } from '@core/scene/pacing';
 import type { SceneShell } from '@core/scene/shell';
 import { whenIdle } from '@core/scene/warmUp';
 import type { AssemblyState, CameraView, Pose, TornadoInputs } from '../ids';
+import { assemblyStateOf } from '../model/assemblyState';
 import { glideAt, planGlide } from '../model/glide';
 import type { GlidePlan } from '../model/glide';
 import { labelsOf } from '../model/marks';
@@ -17,6 +17,7 @@ import { minus } from '../model/pose';
 import { RIDE_TOTAL_S, ridePose, rideReading } from '../model/ride';
 import type { RideReading } from '../model/ride';
 import { reachOf, viewPose } from '../model/views';
+import type { TornadoFields } from '../state';
 import { createAssembly, loadSurroundings } from './assembly';
 import type { Assembly } from './assembly';
 import { GLIDE_S, closerTo, distanceOf, glideSeconds, isSmall, plus } from './framing';
@@ -34,7 +35,7 @@ export type TornadoControllerDependencies = Pick<
   'scene' | 'materials' | 'textures' | 'labels' | 'rig' | 'viewport' | 'invalidate'
 >;
 
-export type Source = TornadoInputs & Pick<PlaybackState, 'phase' | 'playing'>;
+export type Source = TornadoInputs & Pick<PlaybackState, 'phase'> & Pick<TornadoFields, 'airClock'>;
 
 export interface ViewFramer {
   frame(view: CameraView, animate: boolean): void;
@@ -55,7 +56,7 @@ const PICTURE_FIELDS = [
   'preset',
   'held',
   'phase',
-  'playing',
+  'airClock',
   'shearMs',
   'ringM',
   'spreadC',
@@ -96,6 +97,7 @@ export class TornadoController {
   private ride: number | null = null;
   private size: ViewportSize = { width: 1, height: 1, safe: NO_SAFE_AREA };
   private drawn = false;
+  private phaseMoved = false;
   private movedByReader = false;
   private cancelIdleWork: () => void = () => {};
   private disposed = false;
@@ -175,6 +177,7 @@ export class TornadoController {
     const { source: before, state, assembly } = this;
     if (!assembly || !before || !state) return;
     this.source = source;
+    if (source.phase !== before.phase) this.phaseMoved = true;
     const setsOff = source.rides !== before.rides && !this.still;
     const changed = isOtherPicture(before, source);
     if (setsOff || changed) this.wait(null);
@@ -196,7 +199,9 @@ export class TornadoController {
     this.drawn = true;
     const moving = this.moveCamera(deltaSeconds);
     if (this.state) this.pins?.follow(this.state, this.dependencies.rig.camera);
-    return assembly.update(deltaSeconds, distanceOf(this.here()), source.playing) || moving;
+    const airMoves = source.airClock === 'moving' || this.phaseMoved;
+    this.phaseMoved = false;
+    return assembly.update(deltaSeconds, distanceOf(this.here()), airMoves) || moving;
   }
 
   dispose(): void {
@@ -216,9 +221,10 @@ export class TornadoController {
     this.ride = null;
   }
 
-  private opensWithRide({ preset, rides, playing }: Source): boolean {
+  private opensWithRide({ preset, rides, airClock }: Source): boolean {
     const { software } = this.dependencies.viewport.quality;
-    return !this.still && !software && playing && preset === 'storm' && rides === 0;
+    const isFree = !this.still && !software && airClock === 'moving';
+    return isFree && preset === 'storm' && rides === 0;
   }
 
   private wait(opening: OpeningTrial | null): void {

@@ -12,7 +12,7 @@ import type {
   ViewOptions,
   WatchId,
 } from '../ids';
-import { END_FROM, REST_UNITS, unitOf } from '../model/clock';
+import { REST_UNITS, unitOf } from '../model/clock';
 import { GUST_RANGE } from '../model/damage';
 import { DAY_SPREAD_C, SPREAD_RANGE } from '../model/funnel';
 import { RADAR_RANGE } from '../model/radar';
@@ -23,10 +23,13 @@ import { followPlaybackRules } from './playbackRules';
 import { PRESETS } from './presets';
 import type { ChapterSetup, Preset } from './presets';
 
+export type AirClock = 'moving' | 'halted' | 'stopped';
+
 export interface TornadoFields extends ChapterSetup {
   readonly view: ViewOptions;
   readonly preset: PresetId;
   readonly rides: number;
+  readonly airClock: AirClock;
 }
 
 export interface TornadoOwnActions {
@@ -54,66 +57,65 @@ function within(value: number, { min, max }: NumericRange): number {
   return clamp(value, min, max);
 }
 
-function heldAt(phase: number, { playing, pausedByPreset }: TornadoStoreState): Change {
-  return { held: true, phase, playing: playing || pausedByPreset, pausedByPreset: false };
+function heldAt(phase: number): Change {
+  return { held: true, phase, playing: false };
 }
 
-function atRest(state: TornadoStoreState): Change {
-  return heldAt(REST_UNITS[state.preset], state);
+function swirlChange(value: number): Change {
+  return { swirl: within(value, SWIRL_RANGE), record: 'goshen', stand: 'outside' };
 }
 
-function swirlChange(value: number, state: TornadoStoreState): Change {
-  return {
-    ...atRest(state),
-    swirl: within(value, SWIRL_RANGE),
-    record: 'goshen',
-    stand: state.stand === 'compare' ? 'outside' : state.stand,
-  };
-}
-
-function rideChange(state: TornadoStoreState): Change {
-  const { setup, startAt } = PRESETS[START_PRESET];
-  const picture: Change = { ...setup, view: { ...state.view, clouds: true }, phase: startAt };
-  if (prefersReducedMotion()) return picture;
-  return { ...picture, rides: state.rides + 1, playing: true, pausedByPreset: false };
-}
-
-function endChange(): Change {
-  const released = { held: false, pausedByPreset: false };
-  if (prefersReducedMotion()) return { ...released, phase: unitOf('rope'), playing: false };
-  return { ...released, phase: END_FROM, playing: true };
+function rideChange({ view, rides }: TornadoStoreState): Change {
+  const picture: Change = { ...PRESETS.storm.setup, view: { ...view, clouds: true } };
+  return prefersReducedMotion() ? picture : { ...picture, rides: rides + 1, airClock: 'moving' };
 }
 
 export function createTornadoStore(
   overrides: Change = {},
   timeline: Timeline = BASE_TIMELINE,
 ): TornadoStore {
-  const { view, speed, setup, startAt } = PRESETS[START_PRESET];
+  const { view, speed, setup, pauseAt } = PRESETS[START_PRESET];
   const store = createExplainerStore<TornadoFields & TornadoOwnActions, Preset>(
     {
       timeline,
       presets: PRESETS,
       defaults: { preset: START_PRESET, speed, view: { ...view, labels: true } },
-      extend: (set, get) => ({
-        ...setup,
-        rides: 0,
-        setShear: (ms) => set({ ...atRest(get()), shearMs: within(ms, SHEAR_RANGE) }),
-        setRing: (slider) =>
-          set({ ...atRest(get()), ringM: ringOfSlider(within(slider, RING_RANGE)) }),
-        setSpread: (degrees) => set({ ...atRest(get()), spreadC: within(degrees, SPREAD_RANGE) }),
-        setSwirl: (value) => set(swirlChange(value, get())),
-        setStand: (stand) => set({ ...atRest(get()), stand, record: 'goshen' }),
-        setRecord: (record) =>
-          set({ ...atRest(get()), record, stand: 'compare', swirl: DAY_SWIRL }),
-        setGust: (kmh) => set({ ...atRest(get()), gustKmh: within(kmh, GUST_RANGE) }),
-        setRadarKm: (km) => set({ ...atRest(get()), radarKm: within(km, RADAR_RANGE) }),
-        setSignal: (signal) => set({ ...atRest(get()), signal }),
-        showMoment: (moment) => set({ ...heldAt(unitOf(moment), get()), spreadC: DAY_SPREAD_C }),
-        showWatch: (watch) => set(watch === 'ride' ? rideChange(get()) : endChange()),
-      }),
+      extend: (set, get) => {
+        const enter = (id: PresetId) => {
+          if (get().preset !== id) get().applyPreset(id);
+        };
+        const show = (id: PresetId, change: Change) => {
+          enter(id);
+          set({ ...heldAt(REST_UNITS[id]), ...change });
+        };
+        const watchTheEnd = () => {
+          show('end', prefersReducedMotion() ? { phase: unitOf('rope') } : {});
+          if (!prefersReducedMotion()) get().play();
+        };
+        return {
+          ...setup,
+          rides: 0,
+          airClock: 'moving',
+          setShear: (ms) => show('storm', { shearMs: within(ms, SHEAR_RANGE) }),
+          setRing: (slider) => show('spin', { ringM: ringOfSlider(within(slider, RING_RANGE)) }),
+          setSpread: (degrees) => show('funnel', { spreadC: within(degrees, SPREAD_RANGE) }),
+          setSwirl: (value) => show('inside', swirlChange(value)),
+          setStand: (stand) => show('inside', { stand, record: 'goshen' }),
+          setRecord: (record) => show('inside', { record, stand: 'compare', swirl: DAY_SWIRL }),
+          setGust: (kmh) => show('house', { gustKmh: within(kmh, GUST_RANGE) }),
+          setRadarKm: (km) => show('radar', { radarKm: within(km, RADAR_RANGE) }),
+          setSignal: (signal) => show('radar', { signal }),
+          showMoment: (moment) => show('funnel', { phase: unitOf(moment), spreadC: DAY_SPREAD_C }),
+          showWatch: (watch) => {
+            if (watch === 'end') return watchTheEnd();
+            enter('storm');
+            show('storm', rideChange(get()));
+          },
+        };
+      },
       presetState: ({ setup: chapterSetup }) => chapterSetup,
     },
-    { phase: startAt, playing: !prefersReducedMotion(), ...overrides },
+    { phase: pauseAt, playing: false, ...overrides },
   );
   return followPlaybackRules(store);
 }
