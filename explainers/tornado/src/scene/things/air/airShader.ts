@@ -11,156 +11,10 @@ vec2 wayOf(vec4 from, vec4 to) {
 }
 `;
 
-const RING_GLSL = /* glsl */ `
-uniform vec4 uRing;
-uniform float uGround;
-uniform float uNear;
-vec3 onRing(float angle, float r, float up) {
-  return vec3(uRing.z + r * cos(angle), uGround + up, uRing.w - r * sin(angle));
-}
-`;
-
 const TONES_GLSL = /* glsl */ `
-const vec3 RING_TONE = ${vec(...lightFor(AIR.ring))};
 const vec3 ARROW_TONE = ${vec(...lightFor(AIR.arrow))};
+const vec3 LINE_TONE = ${vec(...lightFor('#e6edf2'))};
 const vec3 ARROW_SHADE = ${vec(...lightFor('#9c917f'))};
-`;
-
-export const BAND_VERTEX = /* glsl */ `
-${RING_GLSL}
-varying vec2 vAt;
-varying vec3 vP;
-varying vec3 vN;
-varying float vBack;
-void main() {
-  float angle = uNear + (position.x - .5) * 6.28319;
-  vP = onRing(angle, uRing.x, position.y * uRing.y);
-  vN = vec3(cos(angle), 0., -sin(angle));
-  vAt = vec2((position.x - .5) * 6.28319 * uRing.x, position.y * uRing.y);
-  vBack = abs(position.x - .5) * 2.;
-  gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.);
-}
-`;
-
-export const BAND_FRAGMENT = /* glsl */ `
-${TONES_GLSL}
-uniform highp sampler3D uNoise;
-uniform vec4 uRing;
-uniform float uPhase;
-varying vec2 vAt;
-varying vec3 vP;
-varying vec3 vN;
-varying float vBack;
-void main() {
-  vec3 d = normalize(vP - cameraPosition);
-  float facing = abs(dot(d, normalize(vN)));
-  float along = vAt.x - uPhase;
-  float wisps = texture(uNoise, vec3(along / 2600., vAt.y / 310., .3)).g;
-  float fine = texture(uNoise, vec3(along / 900., vAt.y / 90., .7)).g;
-  float streak = mix(smoothstep(.44, .72, wisps * .6 + fine * .4), .3, smoothstep(.82, .98, vBack));
-  float high = vAt.y / uRing.y;
-  float line_ = max(fwidth(vAt.y), .01);
-  float rim = smoothstep(line_ * 2.4, line_ * .8, min(vAt.y, uRing.y - vAt.y));
-  float glow = exp(-(uRing.y - vAt.y) / (uRing.y * .16)) * .5 + exp(-vAt.y / (uRing.y * .1)) * .25;
-  float veil = .05 + .2 * streak + .22 * glow;
-  veil /= max(facing, .28);
-  veil *= mix(1., .62, step(0., dot(d, vN))) * mix(1., .82, high);
-  float share = clamp(veil + rim * .8, 0., 1.);
-  gl_FragColor = vec4(RING_TONE * share, share * .6);
-}
-`;
-
-export const PARCEL_VERTEX = /* glsl */ `
-${RING_GLSL}
-${PIXEL_GLSL}
-uniform float uPhase;
-uniform float uGap;
-attribute vec2 aMark;
-varying float vSide;
-varying float vShown;
-varying float vAlong;
-void main() {
-  float r = uRing.x;
-  float head = (aMark.x + fract(aMark.y * .382)) * uGap + uPhase;
-  float tail = uGap * .56;
-  float s = head - tail * (1. - position.x);
-  float up = 27. + aMark.y * 118.;
-  float fits = smoothstep(up - 20., up + 30., uRing.y);
-  up = min(up, uRing.y * .5 + aMark.y * 118.);
-  float half_ = 3.14159 * r;
-  float shown = smoothstep(half_ - 20., half_ - uGap * .9, abs(head - tail * .5)) * fits;
-  vec4 here = projectionMatrix * viewMatrix * vec4(onRing(uNear + s / r, r * 1.004, up), 1.);
-  vec4 next = projectionMatrix * viewMatrix * vec4(onRing(uNear + (s + 3.) / r, r * 1.004, up), 1.);
-  vec2 way = wayOf(here, next);
-  float x = position.x;
-  float shape = x < .7 ? .22 + .16 * x : (1. - x) / .3;
-  float wide = max(pixelsOf(13., here.w), 3.4) * shape;
-  here.xy += vec2(-way.y, way.x) * position.y * wide * uPixel * here.w;
-  gl_Position = shown <= 0. || here.w < 1. ? vec4(0., 0., 2., 1.) : here;
-  vSide = position.y;
-  vAlong = x;
-  vec3 out_ = onRing(uNear + s / r, 1., 0.) - onRing(0., 0., 0.);
-  vShown = shown * mix(.4, 1., step(dot(out_, onRing(uNear + s / r, r, up) - cameraPosition), 0.));
-}
-`;
-
-export const PARCEL_FRAGMENT = /* glsl */ `
-${TONES_GLSL}
-varying float vSide;
-varying float vShown;
-varying float vAlong;
-void main() {
-  float share = vShown * smoothstep(0., .6, vAlong);
-  gl_FragColor = vec4(mix(RING_TONE, vec3(1.9, 1.8, 1.5), .65 * vAlong) * share, share);
-}
-`;
-
-export const TRACK_VERTEX = /* glsl */ `
-${RING_GLSL}
-${PIXEL_GLSL}
-uniform vec2 uReach;
-attribute float aKind;
-varying float vShown;
-varying float vSide;
-float radiusOn(float u) { return mix(uReach.x, uRing.x, u); }
-float angleOn(float r) { return uNear + 1.1 + 5.2 * log(uReach.x / r); }
-vec3 trackAt(float u) {
-  float r = radiusOn(u);
-  float up = .5 * uReach.y * (uReach.x / r) * (uReach.x / r);
-  return onRing(angleOn(r), r, up);
-}
-void main() {
-  float u = position.x;
-  vec3 p;
-  vec3 q;
-  if (aKind < .5) {
-    p = trackAt(u);
-    q = trackAt(min(u + .004, 1.004));
-    vShown = smoothstep(0., .12, u) * .75 * smoothstep(0., 60., uReach.x - uRing.x);
-  } else {
-    float r = uReach.x * aKind;
-    p = onRing(u * 6.28319, r, 5.);
-    q = onRing(u * 6.28319 + .02, r, 5.);
-    vShown = .3 * smoothstep(0., 40., r - uRing.x);
-  }
-  vec4 here = projectionMatrix * viewMatrix * vec4(p, 1.);
-  vec4 next = projectionMatrix * viewMatrix * vec4(q, 1.);
-  vec2 way = wayOf(here, next);
-  float wide = max(pixelsOf(aKind < .5 ? 5. : 3., here.w), 1.1);
-  here.xy += vec2(-way.y, way.x) * position.y * wide * uPixel * here.w;
-  gl_Position = here.w < 1. || vShown <= 0. ? vec4(0., 0., 2., 1.) : here;
-  vSide = position.y;
-}
-`;
-
-export const TRACK_FRAGMENT = /* glsl */ `
-${TONES_GLSL}
-varying float vShown;
-varying float vSide;
-void main() {
-  float share = vShown * (1. - vSide * vSide);
-  gl_FragColor = vec4(RING_TONE * share, share * .8);
-}
 `;
 
 export const ARROW_VERTEX = /* glsl */ `
@@ -230,5 +84,44 @@ void main() {
   vec3 tone = vKind > .5 ? ARROW_SHADE : mix(ARROW_SHADE, ARROW_TONE, lit);
   float share = max(inside, around * .42) * (vKind > .5 ? .75 : 1.);
   gl_FragColor = vec4(mix(vec3(.02, .03, .05), tone, inside) * share, share);
+}
+`;
+
+export const LINE_VERTEX = /* glsl */ `
+${PIXEL_GLSL}
+attribute vec3 aFrom;
+attribute vec3 aTo;
+attribute vec3 aLook;
+varying vec3 vLook;
+varying vec2 vAt;
+void main() {
+  vec4 from = projectionMatrix * viewMatrix * vec4(aFrom, 1.);
+  vec4 to = projectionMatrix * viewMatrix * vec4(aTo, 1.);
+  float least = 20.;
+  float cut = clamp((least - from.w) / (to.w - from.w + 1e-4), 0., 1.);
+  if (from.w < least) from = mix(from, to, cut);
+  else if (to.w < least) to = mix(from, to, cut);
+  vec2 way = wayOf(from, to);
+  vec4 here = mix(from, to, position.x);
+  float wide = aLook.x * .5 + 1.8;
+  here.xy += vec2(-way.y, way.x) * position.y * wide * uPixel * here.w;
+  gl_Position = max(from.w, to.w) < least ? vec4(0., 0., 2., 1.) : here;
+  vLook = aLook;
+  vAt = vec2(position.x, position.y * wide);
+}
+`;
+
+export const LINE_FRAGMENT = /* glsl */ `
+${TONES_GLSL}
+varying vec3 vLook;
+varying vec2 vAt;
+void main() {
+  float half_ = vLook.x * .5;
+  float away = abs(vAt.y) - half_;
+  float core = smoothstep(.5, -.5, away);
+  float share = vLook.y * max(core, .4 * smoothstep(1.8, 0., away));
+  if (vLook.z > 0.) share *= step(fract(vAt.x * vLook.z), .55);
+  if (share <= .01) discard;
+  gl_FragColor = vec4(mix(vec3(.01, .02, .04), LINE_TONE, core) * share, share);
 }
 `;
