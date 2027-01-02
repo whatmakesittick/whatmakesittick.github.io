@@ -13,7 +13,7 @@ import type { BufferGeometry, Camera, IUniform } from 'three';
 import { FULL_TURN, smoothstep, wrapInto } from '@core/math';
 import type { AssemblyState } from '../../../ids';
 import { RING_RANGE, ringAt } from '../../../model';
-import { ringText, windText } from '../../../ui/format';
+import { metresText, windText } from '../../../ui/format';
 import { LAYERS } from '../../constants';
 import { Follower } from '../follower';
 import type { Thing, ThingContext } from '../thing';
@@ -93,7 +93,7 @@ export class AirRing implements Thing {
   private readonly meshes: readonly Mesh<BufferGeometry, ShaderMaterial>[];
   private readonly dust: Mesh<BufferGeometry, ShaderMaterial>;
   private readonly radius: Follower;
-  private readonly startText = new Written(() => ringText(SLOWEST.radiusM), 'right');
+  private readonly startText = new Written(() => metresText(SLOWEST.radiusM), 'right');
   private readonly speedText: Written;
   private shownMs = SLOWEST.speedMs;
   private speedMs = SLOWEST.speedMs;

@@ -10,15 +10,23 @@ vec3 onRing(float angle, float r, float up) {
   return vec3(uRing.z + r * cos(angle), uGround + up, uRing.w - r * sin(angle));
 }
 vec3 outward(float angle) { return vec3(cos(angle), 0., -sin(angle)); }
+float standing() { return smoothstep(70., 320., uRing.y); }
+`;
+
+const TALL_GLSL = /* glsl */ `
+float tallM() {
+  vec4 middle = projectionMatrix * viewMatrix * vec4(uRing.z, uGround, uRing.w, 1.);
+  return max(uRing.y, middle.w * uPixel.y / projectionMatrix[1][1] * 15.);
+}
 `;
 
 const TONES_GLSL = /* glsl */ `
-const vec3 COOLED = ${vec(...lightFor('#d3e2f2'))};
-const vec3 PALE = ${vec(...lightFor('#ece9df'))};
-const vec3 FASTEST = ${vec(...lightFor('#f3dd94'))};
-const vec3 COOLED_VEIL = vec3(.72, 1.15, 1.75);
-const vec3 PALE_VEIL = vec3(1.3, 1.3, 1.2);
-const vec3 FASTEST_VEIL = vec3(1.75, 1.22, .3);
+const vec3 COOLED = ${vec(...lightFor('#eaf1f8'))};
+const vec3 PALE = ${vec(...lightFor('#f1eee4'))};
+const vec3 FASTEST = ${vec(...lightFor('#f7e7a8'))};
+const vec3 COOLED_VEIL = vec3(.27, .62, 1.3);
+const vec3 PALE_VEIL = vec3(.75, .74, .68);
+const vec3 FASTEST_VEIL = vec3(1.05, .68, .12);
 vec3 blend(vec3 first, vec3 middle, vec3 last, float share) {
   return mix(mix(first, middle, min(share * 2., 1.)), last, max(share * 2. - 1., 0.));
 }
@@ -28,13 +36,15 @@ vec3 veilOf(float fast) { return blend(COOLED_VEIL, PALE_VEIL, FASTEST_VEIL, fas
 
 export const BAND_VERTEX = /* glsl */ `
 ${RING_GLSL}
+${PIXEL_GLSL}
+${TALL_GLSL}
 varying vec2 vAt;
 varying vec3 vP;
 varying vec3 vN;
 void main() {
   float angle = position.x * 6.28319;
   float drawn = smoothstep(.72, 1.3, position.y) * uFast;
-  float up = position.y * uRing.y;
+  float up = position.y * tallM();
   vP = onRing(angle, uRing.x * (1. - .34 * drawn), up);
   vN = outward(angle);
   vAt = vec2(position.x, position.y);
@@ -60,16 +70,18 @@ void main() {
   float streak = smoothstep(.44, .7, wisps * .6 + fine * .4);
   float low = exp(-vAt.y * 5.);
   float top = 1. - smoothstep(mix(.86, .7, uFast), mix(1., 1.28, uFast), vAt.y);
-  float veil = (.07 + .26 * streak + .12 * low) / max(facing, .3);
+  float solid = mix(.42, .24, standing());
+  float veil = (solid + .28 * streak + .1 * low) / max(facing, .45);
   veil *= mix(1., .55, step(0., dot(d, vN))) * top;
   float share = clamp(veil, 0., 1.);
-  gl_FragColor = vec4(veilOf(uFast) * share, share * .8);
+  gl_FragColor = vec4(veilOf(uFast) * share, share * .95);
 }
 `;
 
 export const FLOW_VERTEX = /* glsl */ `
 ${RING_GLSL}
 ${PIXEL_GLSL}
+${TALL_GLSL}
 uniform float uTurned;
 uniform float uLong;
 attribute vec2 aMark;
@@ -79,16 +91,15 @@ varying vec3 vSizes;
 varying float vFront;
 void main() {
   float r = uRing.x;
-  float spread = smoothstep(70., 320., uRing.y);
-  float up = uRing.y * mix(.5, .08 + .84 * aMark.y, spread);
+  float up = tallM() * mix(.5, .08 + .84 * aMark.y, standing());
   float from = (aMark.x + uTurned) * 6.28319;
   vec3 middle = onRing(from + uLong * .5 / r, r, up);
   float deep = (projectionMatrix * viewMatrix * vec4(middle, 1.)).w;
   float pixel = deep * uPixel.y / projectionMatrix[1][1];
-  float head = max(46., pixel * 7.4);
-  float shaft = max(16., pixel * 2.5);
-  float tip = min(head * 2.1, uLong * .6);
-  float pad = pixel * 2.2;
+  float head = max(50., pixel * 10.);
+  float shaft = max(17., pixel * 3.2);
+  float tip = min(head * 1.9, uLong * .6);
+  float pad = pixel * 3.2;
   float s = position.x * (uLong + 2. * pad) - pad;
   float climb = .16 * uFast;
   vec3 p = onRing(from + s / r, r, up + s * climb);
@@ -124,13 +135,13 @@ void main() {
   float cone = max((across - left_ * slope) / sqrt(1. + slope * slope), neck - vAt.x);
   float gap = min(shaft, cone) / vSizes.z;
   float inside = smoothstep(.5, -.5, gap);
-  float around = smoothstep(2., .5, gap);
+  float around = smoothstep(3., .6, gap);
   if (around <= 0.) discard;
   float v = clamp(vAt.y / max(onHead ? left_ * slope : half_, 1.), -1., 1.);
   float lit = smoothstep(-.9, .7, v + .4);
   float begins = smoothstep(0., vShape.x * .4, vAt.x);
   vec3 tone = toneOf(uFast) * mix(.4, 1., lit) * mix(.5, 1., vFront);
-  float share = max(inside, around * .45) * mix(.3, 1., begins) * mix(.45, 1., vFront);
+  float share = max(inside, around * .7) * mix(.3, 1., begins) * mix(.45, 1., vFront);
   gl_FragColor = vec4(mix(vec3(.01, .02, .04), tone, inside) * share, share);
 }
 `;

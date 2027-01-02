@@ -7,8 +7,8 @@ import { RING_RANGE, ringAt } from '../../../model';
 import { plainContext, stateOf } from '../things.testkit';
 import { AirRing, arrowLengthM } from './ring';
 
-const saying = (aboutKmh: string, fromCentre: string) => () =>
-  Promise.resolve({ units: { aboutKmh, fromCentre } });
+const saying = (aboutKmh: string) => () =>
+  Promise.resolve({ units: { aboutKmh, metres: '{{value}} m' } });
 const isText = (object: Object3D): object is CSS2DObject => 'isCSS2DObject' in object;
 
 describe('the ring of air', () => {
@@ -19,8 +19,8 @@ describe('the ring of air', () => {
 
   beforeAll(() =>
     initI18n({
-      en: saying('about {{value}} km/h', '{{value}} m from the centre'),
-      de: saying('etwa {{value}} km/h', '{{value}} m vom Zentrum'),
+      en: saying('about {{value}} km/h'),
+      de: saying('etwa {{value}} km/h'),
     }),
   );
   afterEach(() => ring.dispose());
@@ -36,11 +36,11 @@ describe('the ring of air', () => {
   it('says how fast it is, in the language of the page', async () => {
     ring = new AirRing(plainContext());
     at(RING_RANGE.max);
-    expect(said()).toEqual(['1,000 m from the centre', 'about 50 km/h']);
+    expect(said()).toEqual(['1,000 m', 'about 50 km/h']);
     at(RING_RANGE.min);
-    expect(said()).toEqual(['1,000 m from the centre', 'about 220 km/h']);
+    expect(said()).toEqual(['1,000 m', 'about 220 km/h']);
     await setLanguage('de');
-    expect(said()).toEqual(['1.000 m vom Zentrum', 'etwa 220 km/h']);
+    expect(said()).toEqual(['1.000 m', 'etwa 220 km/h']);
     await setLanguage('en');
   });
 
