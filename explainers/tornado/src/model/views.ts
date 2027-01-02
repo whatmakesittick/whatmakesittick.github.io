@@ -1,3 +1,4 @@
+import { lerp, smoothstep } from '@core/math';
 import type { FramingSlopes } from '@core/scene/lens';
 import type {
   AreaShape,
@@ -17,7 +18,7 @@ import { HOUSE_AT, RING_FROM, ROADSIDE_AT } from './layout';
 import { framePose, overHills, standingPose } from './pose';
 import { dayTornado } from './tornado';
 
-type Seen = Pick<AssemblyState, 'view' | 'storm' | 'tornado'>;
+type Seen = Pick<AssemblyState, 'view' | 'storm' | 'tornado' | 'house'>;
 
 interface From {
   readonly deg: number;
@@ -29,22 +30,25 @@ interface View {
   readonly tall: RegionBox;
   readonly from: From | Plan;
   readonly eyeM: number;
+  readonly ground?: Readonly<Record<AreaShape, number>>;
   readonly reach: Readonly<Record<'least' | 'most', number>>;
 }
 
 const MARGIN = 1.03;
 const USUAL_REACH = { least: 0.45, most: 2.2 } as const;
 const FAR_REACH = { least: 0.2, most: 1.5 } as const;
+const DOWN_TO_THE_TORNADO = { least: 0.08, most: 1.5 } as const;
 const HOUSE_REACH = { least: 0.6, most: 4 } as const;
 
 const [HOUSE_X, HOUSE_Z] = HOUSE_AT;
 const VIEWS: Readonly<Record<Exclude<CameraView, 'inside'>, View>> = {
   whole: {
-    wide: { x: [-9000, 21_000], y: [-1900, 14_200], z: [-9000, 5000] },
-    tall: { x: [-7000, 12_500], y: [-3400, 15_000], z: [-6500, 3500] },
+    wide: { x: [-9000, 21_000], y: [0, 14_200], z: [-9000, 5000] },
+    tall: { x: [-7000, 12_500], y: [0, 15_000], z: [-6500, 3500] },
     from: { deg: 140, rise: 0 },
     eyeM: 140,
-    reach: FAR_REACH,
+    ground: { wide: 0.1, tall: 0.18 },
+    reach: DOWN_TO_THE_TORNADO,
   },
   ring: {
     wide: { x: [-1000, 1000], y: [60, 2760], z: [-1000, 1000] },
@@ -68,17 +72,19 @@ const VIEWS: Readonly<Record<Exclude<CameraView, 'inside'>, View>> = {
     reach: USUAL_REACH,
   },
   giant: {
-    wide: { x: [-2500, 2300], y: [-450, 1500], z: [-500, 500] },
-    tall: { x: [-2400, 2200], y: [-900, 1900], z: [-500, 500] },
+    wide: { x: [-2500, 2300], y: [0, 1400], z: [-500, 500] },
+    tall: { x: [-2400, 2200], y: [0, 1400], z: [-500, 500] },
     from: { deg: 165, rise: 0 },
     eyeM: 24,
+    ground: { wide: 0.14, tall: 0.18 },
     reach: USUAL_REACH,
   },
   house: {
-    wide: { x: [HOUSE_X - 7, HOUSE_X + 8.5], y: [-2.2, 8], z: [HOUSE_Z - 6, HOUSE_Z + 6] },
-    tall: { x: [HOUSE_X - 7, HOUSE_X + 8], y: [-4, 11], z: [HOUSE_Z - 6, HOUSE_Z + 6] },
+    wide: { x: [HOUSE_X - 7, HOUSE_X + 8.5], y: [0, 6], z: [HOUSE_Z - 6, HOUSE_Z + 6] },
+    tall: { x: [HOUSE_X - 7, HOUSE_X + 8], y: [0, 6], z: [HOUSE_Z - 6, HOUSE_Z + 6] },
     from: { deg: 124, rise: 0 },
     eyeM: 2.3,
+    ground: { wide: 0.16, tall: 0.2 },
     reach: HOUSE_REACH,
   },
   rope: {
@@ -106,6 +112,7 @@ const INSIDE = {
   reach: { least: 0.85, most: 1.05 },
 } as const;
 
+const OVER_THE_SLAB = { eyeM: 6, from: 195, to: 220 } as const;
 const BASE_ROOM_M = 150;
 const LEAST_ACROSS = 0.55;
 const SEES_THE_TORNADO: ReadonlySet<CameraView> = new Set([
@@ -198,6 +205,12 @@ function insidePose({ storm, tornado }: Seen, shape: AreaShape, landAt: LandAt):
   };
 }
 
+function eyeOver(eyeM: number, house: Seen['house']): number {
+  if (!house) return eyeM;
+  const { from, to } = OVER_THE_SLAB;
+  return lerp(eyeM, OVER_THE_SLAB.eyeM, smoothstep(house.gustKmh, from, to));
+}
+
 function isPlace(from: From | Plan): from is Plan {
   return Array.isArray(from);
 }
@@ -205,7 +218,8 @@ function isPlace(from: From | Plan): from is Plan {
 export function viewPose(seen: Seen, slopes: FramingSlopes, landAt: LandAt): Pose {
   const shape = shapeOf(slopes);
   if (seen.view === 'inside') return insidePose(seen, shape, landAt);
-  const { from, eyeM } = VIEWS[seen.view];
+  const { from, ground, eyeM: usualM } = VIEWS[seen.view];
+  const eyeM = eyeOver(usualM, seen.house);
   const box = regionBox(seen, shape, landAt);
   const room = {
     horizontal: Math.max(slopes.horizontal, slopes.vertical * LEAST_ACROSS),
@@ -213,7 +227,18 @@ export function viewPose(seen: Seen, slopes: FramingSlopes, landAt: LandAt): Pos
   };
   const pose = isPlace(from)
     ? standingPose({ box, at: from, eyeM, margin: MARGIN }, room, landAt)
-    : framePose({ box, fromDeg: from.deg, rise: from.rise, eyeM, margin: MARGIN }, room, landAt);
+    : framePose(
+        {
+          box,
+          fromDeg: from.deg,
+          rise: from.rise,
+          eyeM,
+          margin: MARGIN,
+          ground: ground?.[shape],
+        },
+        room,
+        landAt,
+      );
   return SEES_THE_TORNADO.has(seen.view) ? overHills(pose, seen.tornado.foot, landAt) : pose;
 }
 

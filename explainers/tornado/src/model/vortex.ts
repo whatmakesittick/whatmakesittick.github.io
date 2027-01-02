@@ -12,7 +12,7 @@ export const RING_RANGE = { min: MEASURED.radiusM, max: 1000, step: 10 } as cons
 export const SWIRL_RANGE = { min: 0, max: 100, step: 1 } as const;
 export const DAY_SWIRL = 45;
 
-const SWIRL_KINDS = { hollow: 30, several: 68 } as const;
+const SWIRL_KINDS = { hollow: 30, several: 62 } as const;
 const SEVERAL = 4;
 
 export function ringOfSlider(slider: number): number {
@@ -83,8 +83,10 @@ const SINKING = smoothCurve([
 ]);
 
 const SPLIT = smoothCurve([
-  [62, 0],
-  [82, 0.75],
+  [56, 0],
+  [62, 0.25],
+  [70, 0.6],
+  [82, 0.85],
   [100, 1],
 ]);
 

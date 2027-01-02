@@ -93,6 +93,7 @@ const LEAVES = { from: 8.9, to: RIDE_TOTAL_S } as const;
 const SINKS = { from: 10.2, to: RIDE_TOTAL_S } as const;
 const SETTLES = { from: 9.4, to: RIDE_TOTAL_S } as const;
 const ZOOMS = { from: 9, to: RIDE_TOTAL_S } as const;
+const LOOKS_BACK_AT = 0.45;
 const LEAST_OVER_LAND_M = 2.4;
 const HUGS = { to: 60, from: 400 } as const;
 const STEEPEST_DEG = 84;
@@ -162,14 +163,15 @@ export function ridePose(seconds: number, scene: RideScene, end: Pose, landAt: L
   const last = nearest(bearingOf(endAhead), first);
   const ahead = towardsBearing(lerp(first, last, beat(seconds, TURNS_ROUND)));
   const toEnd = planDistance([x, z], [end.target[0], end.target[2]]);
-  const aimed = toDegrees(Math.atan2(end.target[1] - y, toEnd));
+  const settles = beat(seconds, SETTLES);
+  const aimY = lerp(scene.storm.topM * LOOKS_BACK_AT, end.target[1], settles);
+  const aimed = toDegrees(Math.atan2(aimY - y, toEnd));
   const pitch = clamp(
     lerp(PITCH_DEG(seconds), aimed, beat(seconds, TILTS)),
     -STEEPEST_DEG,
     STEEPEST_DEG,
   );
-  const settles = beat(seconds, SETTLES);
-  const looks = lerp(LOOKS_M(seconds), Math.hypot(toEnd, end.target[1] - y), settles);
+  const looks = lerp(LOOKS_M(seconds), Math.hypot(toEnd, aimY - y), settles);
   const flat = Math.cos(toRadians(pitch)) * looks;
   const along: Point = [
     x + ahead[0] * flat,

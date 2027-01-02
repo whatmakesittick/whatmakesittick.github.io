@@ -75,8 +75,10 @@ describe('the texts of the readouts', () => {
   });
 
   it('says where the funnel ends', () => {
-    expect(tipText(8)).toBe(t('units.funnel.ground'));
-    const hangs = tipText(16);
+    const body = 1;
+    expect(tipText({ tipM: -180, body })).toBe(t('units.funnel.ground'));
+    expect(tipText({ tipM: 700, body: 0.1 })).toBe(t('units.none'));
+    const hangs = tipText({ tipM: 640, body });
     expect(hangs).toBe(t('units.funnel.hangs', { value: hangs.replace(/\D/g, '') }));
   });
 
@@ -109,7 +111,7 @@ describe('the texts of the readouts', () => {
         stormText('rain', at),
         stormText('life', at),
       ]),
-      ...along(SPREAD_RANGE, (at) => [spreadText(at), baseText(at), tipText(at)]),
+      ...along(SPREAD_RANGE, (at) => [spreadText(at), baseText(at)]),
       ...along(SWIRL_RANGE, (at) => [
         swirlText('name', at),
         swirlText('middle', at),

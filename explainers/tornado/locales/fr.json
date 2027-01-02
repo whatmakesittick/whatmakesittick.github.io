@@ -120,6 +120,7 @@
   },
   "units": {
     "aboutMetres": "environ {{value}} m",
+    "metres": "{{value}} m",
     "kilometres": "{{value}} km",
     "aboutKilometres": "environ {{value}} km",
     "kmh": "{{value}} km/h",

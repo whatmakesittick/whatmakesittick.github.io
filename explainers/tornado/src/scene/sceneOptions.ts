@@ -1,6 +1,6 @@
 import type { SceneOptions } from '@core/scene/shell';
 import { PART_IDS } from '../ids';
-import { CAMERA } from '../model';
+import { CAMERA } from '../model/pose';
 import { ROOM } from '../theme';
 
 export const SCENE_OPTIONS: SceneOptions = {

@@ -8,6 +8,8 @@ import { distanceOf, plus } from './framing';
 const HEIGHT_DEG = { min: 12, max: 87 } as const;
 const LEAST_COSINE = 0.3;
 const PRIMARY_BUTTON = 0;
+const ZOOM_PER_PX = 0.001;
+const LINE_PX = 16;
 
 interface Grip {
   readonly pointer: number;
@@ -39,17 +41,26 @@ export class LookAround {
   private readonly rig: CameraRig;
   private readonly surface: HTMLElement;
   private readonly onTurn: (turn: Turn) => void;
+  private readonly onZoom: (factor: number) => void;
   private grip: Grip | null = null;
   private on = false;
 
-  constructor(rig: CameraRig, surface: HTMLElement, onTurn: (turn: Turn) => void) {
+  constructor(
+    rig: CameraRig,
+    surface: HTMLElement,
+    onTurn: (turn: Turn) => void,
+    onZoom: (factor: number) => void,
+  ) {
     this.rig = rig;
     this.surface = surface;
     this.onTurn = onTurn;
+    this.onZoom = onZoom;
     surface.addEventListener('pointerdown', this.grab);
     surface.addEventListener('pointermove', this.drag);
     surface.addEventListener('pointerup', this.letGo);
     surface.addEventListener('pointercancel', this.letGo);
+    surface.addEventListener('lostpointercapture', this.letGo);
+    surface.addEventListener('wheel', this.roll, { passive: false });
   }
 
   use(on: boolean): void {
@@ -66,6 +77,8 @@ export class LookAround {
     surface.removeEventListener('pointermove', this.drag);
     surface.removeEventListener('pointerup', this.letGo);
     surface.removeEventListener('pointercancel', this.letGo);
+    surface.removeEventListener('lostpointercapture', this.letGo);
+    surface.removeEventListener('wheel', this.roll);
   }
 
   private readonly grab = (event: PointerEvent): void => {
@@ -85,6 +98,13 @@ export class LookAround {
     });
     grip.x = event.clientX;
     grip.y = event.clientY;
+  };
+
+  private readonly roll = (event: WheelEvent): void => {
+    if (!this.on) return;
+    event.preventDefault();
+    const inLines = event.deltaMode === WheelEvent.DOM_DELTA_LINE;
+    this.onZoom(Math.exp(-event.deltaY * (inLines ? LINE_PX : 1) * ZOOM_PER_PX));
   };
 
   private readonly letGo = (event: PointerEvent): void => {
