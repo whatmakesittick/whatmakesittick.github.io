@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:e2e:quick": "playwright test --grep @quick",
     "smoke:embed": "playwright test -c mcp/tests/embed/playwright.config.ts",
     "smoke:stdio": "node mcp/scripts/smoke-stdio.ts",
     "test:widget": "playwright test -c mcp/tests/widget/playwright.config.ts",

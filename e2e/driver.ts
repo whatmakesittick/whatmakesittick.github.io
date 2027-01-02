@@ -7,7 +7,12 @@ import { ABOUT_PAGE } from '../src/core/pages.ts';
 import { CAMERA_TWEEN_SECONDS, MAX_FRAME_SECONDS } from '../src/core/scene/constants.ts';
 import { labelsAgree } from './geometry.ts';
 import type { SceneLabel } from './geometry.ts';
-import { visibleSceneLabels, waitForSceneTime } from './probes.ts';
+import {
+  countScreenFrames,
+  visibleSceneLabels,
+  waitForSceneTime,
+  waitForScreenFrames,
+} from './probes.ts';
 import type { SceneTimeWait } from './probes.ts';
 
 const CHAPTER = 'section.chapter[data-preset]';
@@ -37,6 +42,8 @@ const LABEL_SAMPLE_GAP: SceneTimeWait = {
   limitMilliseconds: LABEL_SAMPLE_LIMIT_MS,
 };
 const LABEL_TOLERANCE_PX = 2;
+const FIRST_FRAMES = 1;
+const FIRST_FRAME_LIMIT_MS = 120_000;
 const WARNING = 'warning';
 
 export type LanguageLink = 'page' | 'query';
@@ -69,6 +76,13 @@ export async function openExplainer(
 ): Promise<void> {
   await visit(page, slug, language, link);
   await expect(page.locator(SCENE_CANVAS)).toBeAttached();
+}
+
+export async function openDrawnExplainer(page: Page, slug: string): Promise<void> {
+  await countScreenFrames(page);
+  await openExplainer(page, slug);
+  await waitForScreenFrames(page, FIRST_FRAMES, FIRST_FRAME_LIMIT_MS);
+  await waitForSceneTime(page, LABEL_SAMPLE_GAP);
 }
 
 export async function openCatalogue(
