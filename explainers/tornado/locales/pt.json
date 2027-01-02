@@ -58,6 +58,7 @@
     "label": "Controles do modelo",
     "watchOptions": {
       "ride": "Voar para dentro do tornado",
+      "house": "Ver o vento destruir a casa",
       "end": "Ver os últimos dez minutos"
     },
     "momentOptions": {
@@ -82,6 +83,7 @@
       "moment": "Escolha um momento daquela tarde",
       "stand": "Escolha de onde olhar",
       "record": "Escolha um tornado",
+      "house": "Ver a destruição da casa",
       "end": "Ver o fim do tornado",
       "signal": "Escolha o que o radar mostra"
     },
@@ -337,7 +339,7 @@
     "house": {
       "title": "O que o vento faz com uma casa",
       "p1": "Esta casa nunca existiu aqui. Em 5 de junho de 2009, o tornado partiu alguns postes de luz e quebrou janelas em fazendas, mas não destruiu nenhuma casa. Colocamos uma no caminho dele para mostrar como um tornado é classificado. É uma típica casa de família americana, com paredes e telhado de madeira, coberta com placas finas chamadas de telhas shingle. Ela recebe quase toda a força do vento, porque é a apenas algumas dezenas de metros do chão que um tornado sopra mais forte, e não lá em cima, junto à nuvem.",
-      "p2": "Depois de um tornado, especialistas percorrem o caminho dele e observam o que quebrou. Para cada tipo de construção, uma tabela diz que velocidade o vento precisa ter para, por exemplo, quebrar as janelas ou arrancar o telhado. Eles também avaliam se a construção era bem feita e, com tudo isso, calculam a velocidade que o vento provavelmente teve. O resultado é um grau da <strong>escala Fujita melhorada</strong>, EF na sigla em inglês. Ou seja, a classificação é uma estimativa feita depois, e não uma medição. O Japão e boa parte da Europa usam escalas próprias, parecidas com esta. Arraste o controle para ver o que a tabela diz sobre uma casa como esta.",
+      "p2": "Depois de um tornado, especialistas percorrem o caminho dele e observam o que quebrou. Para cada tipo de construção, uma tabela diz que velocidade o vento precisa ter para, por exemplo, quebrar as janelas ou arrancar o telhado. Eles também avaliam se a construção era bem feita e, com tudo isso, calculam a velocidade que o vento provavelmente teve. O resultado é um grau da <strong>escala Fujita melhorada</strong>, EF na sigla em inglês. Ou seja, a classificação é uma estimativa feita depois, e não uma medição. O Japão e boa parte da Europa usam escalas próprias, parecidas com esta. Arraste o controle para ver o que a tabela diz sobre uma casa como esta. Ou aperte “Ver o vento destruir a casa”, e a velocidade aumentará sozinha.",
       "p3": "Primeiro vão embora algumas telhas e as calhas, depois as janelas quebram. Com cerca de 200 km/h, a maior parte do telhado é arrancada, e logo em seguida caem as paredes externas. No fim, só resta o piso de concreto. Do primeiro dano ao último, o vento fica só umas três vezes mais rápido, mas basta ele dobrar de velocidade para empurrar com quatro vezes mais força. A 180 km/h, é como se um peso de cerca de 155 kg apertasse cada metro quadrado de parede. O vento também puxa as paredes do lado oposto e levanta o telhado. E, assim que uma janela ou o portão da garagem quebra, ele empurra o telhado para cima também por dentro. O ponto fraco costuma ser a união entre o telhado e as paredes.",
       "p4": "Felizmente, danos tão graves são raros: nos Estados Unidos, quase nove em cada dez tornados são classificados só como EF0 ou EF1. Talvez você já tenha ouvido que é bom abrir as janelas antes de um tornado, para igualar a pressão. Não faça isso. O que destrói uma casa é o vento e tudo o que ele carrega, e não a pressão, então abrir as janelas não ajuda. Só faz você perder tempo, e é perigoso. E você viu qual parte da casa ficou de pé por mais tempo? Lembre-se do cômodo pequeno do meio, porque vamos voltar a ele. Mas antes: o que faz um tornado acabar?"
     },

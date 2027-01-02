@@ -164,6 +164,7 @@ export class RadarBeam {
   private readonly mesh: Mesh<BufferGeometry, ShaderMaterial>;
   private readonly lines = new PixelLines('beamLines', MOST_LINES);
   private readonly reachKm = { value: 1 };
+  private readonly shown = { value: 1 };
   private readonly landAt: LandAt;
   private reading: BeamReading = beamAt(SHAPE.leastKm);
   private readonly height = new Written(() => beamHeightText(this.reading), 'below', HEIGHT_STYLE);
@@ -177,7 +178,7 @@ export class RadarBeam {
         ...GLOWING,
         vertexShader: BEAM_VERTEX,
         fragmentShader: BEAM_FRAGMENT,
-        uniforms: { uReachKm: this.reachKm },
+        uniforms: { uReachKm: this.reachKm, uShown: this.shown },
         side: DoubleSide,
         depthTest: false,
       }),
@@ -188,6 +189,12 @@ export class RadarBeam {
     this.lines.mesh.renderOrder = LAYERS.streams;
     this.root.name = 'radarBeam';
     this.root.add(this.mesh, this.lines.mesh, this.height.object);
+  }
+
+  set share(share: number) {
+    this.shown.value = share;
+    this.lines.share = share;
+    this.height.object.element.style.opacity = String(share);
   }
 
   aim(reading: BeamReading): void {

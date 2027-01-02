@@ -58,6 +58,7 @@
     "label": "Steuerung des Modells",
     "watchOptions": {
       "ride": "In den Tornado fliegen",
+      "house": "Die Zerstörung des Hauses ansehen",
       "end": "Die letzten zehn Minuten ansehen"
     },
     "momentOptions": {
@@ -82,6 +83,7 @@
       "moment": "Zeitpunkt auswählen",
       "stand": "Standort auswählen",
       "record": "Tornado auswählen",
+      "house": "Zusehen, wie der Wind das Haus zerstört",
       "end": "Das Ende des Tornados ansehen",
       "signal": "Auswählen, was das Radar zeigt"
     },
@@ -337,7 +339,7 @@
     "house": {
       "title": "Was der Wind mit einem Haus macht",
       "p1": "Dieses Haus stand nie hier. Am 5. Juni 2009 knickte der Tornado ein paar Strommasten um und zerbrach Fenster auf Farmen, aber er zerstörte kein einziges Haus. Wir haben ihm eines in den Weg gestellt, um zu zeigen, wie ein Tornado eingestuft wird. Es ist ein typisches amerikanisches Einfamilienhaus mit Holzwänden und einem Holzdach, das mit dünnen Schindeln gedeckt ist. Der Wind trifft es fast mit voller Kraft, denn am stärksten weht er in einem Tornado nicht oben an der Wolke, sondern nur einige Dutzend Meter über dem Boden.",
-      "p2": "Nach einem Tornado gehen Fachleute seine Spur ab und sehen sich an, was kaputt ist. Für jede Art von Gebäude haben sie eine Tabelle, in der steht, wie schnell der Wind sein muss, um zum Beispiel die Fenster zu zerbrechen oder das Dach abzureißen. Sie beurteilen auch, wie solide gebaut wurde, und schließen aus all dem, wie schnell der Wind wahrscheinlich war. Das Ergebnis ist eine Stufe auf der <strong>Enhanced-Fujita-Skala</strong>, kurz EF-Skala. Eine Einstufung ist also eine nachträgliche Schätzung und keine Messung. In Japan und in weiten Teilen Europas gibt es eigene, ähnliche Skalen. Ziehen Sie am Regler, um zu sehen, was die Tabelle über ein Haus wie dieses sagt.",
+      "p2": "Nach einem Tornado gehen Fachleute seine Spur ab und sehen sich an, was kaputt ist. Für jede Art von Gebäude haben sie eine Tabelle, in der steht, wie schnell der Wind sein muss, um zum Beispiel die Fenster zu zerbrechen oder das Dach abzureißen. Sie beurteilen auch, wie solide gebaut wurde, und schließen aus all dem, wie schnell der Wind wahrscheinlich war. Das Ergebnis ist eine Stufe auf der <strong>Enhanced-Fujita-Skala</strong>, kurz EF-Skala. Eine Einstufung ist also eine nachträgliche Schätzung und keine Messung. In Japan und in weiten Teilen Europas gibt es eigene, ähnliche Skalen. Ziehen Sie am Regler, um zu sehen, was die Tabelle über ein Haus wie dieses sagt. Oder drücken Sie auf „Die Zerstörung des Hauses ansehen“, dann wird der Wind von selbst stärker.",
       "p3": "Zuerst fliegen einige Schindeln und die Dachrinnen weg, dann gehen die Fenster zu Bruch. Bei etwa 200 km/h reißt der Wind den größten Teil des Dachs ab, und bald danach stürzen die Außenwände um. Am Ende bleibt nur die nackte Bodenplatte übrig. Vom ersten Schaden bis zum letzten wird der Wind nur etwa dreimal so schnell, aber schon bei doppeltem Tempo drückt er viermal so stark. Bei 180 km/h lastet er auf jedem Quadratmeter Wand wie ein Gewicht von etwa 155 kg. Außerdem zerrt er an den Wänden auf der Rückseite und hebt das Dach an, und sobald ein Fenster oder das Garagentor bricht, drückt er auch noch von innen gegen das Dach. Die Schwachstelle ist oft die Verbindung zwischen Dach und Wänden.",
       "p4": "Zum Glück sind so schwere Schäden selten: In den USA werden fast neun von zehn Tornados nur mit EF0 oder EF1 eingestuft. Vielleicht haben Sie gehört, dass man vor einem Tornado die Fenster öffnen soll, damit sich der Druck ausgleicht. Tun Sie das bitte nicht. Ein Haus geht durch den Wind kaputt und durch das, was er mitreißt, nicht durch den Luftdruck. Offene Fenster helfen also nicht, und sie zu öffnen kostet Zeit und ist gefährlich. Haben Sie gesehen, was vom Haus am längsten stehen blieb? Merken Sie sich den kleinen Raum in der Mitte, denn wir kommen darauf zurück. Aber zuerst: Warum hört ein Tornado wieder auf?"
     },

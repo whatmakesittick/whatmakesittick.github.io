@@ -5,9 +5,9 @@ export const MARCH_FRAGMENT = /* glsl */ `
 layout(location = 0) out vec4 outLight;
 layout(location = 1) out vec4 outFar;
 ${LAND_GLSL}
+${SKY_GLSL}
 ${FIELD_GLSL}
 ${LIT_GLSL}
-${SKY_GLSL}
 ${AIR_GLSL}
 uniform mat4 uRays;
 uniform vec3 uEye;
@@ -42,6 +42,8 @@ const float THICK = .075;
 const float RAIN_STRIDE = 1500.;
 const float SOFT_SKIN = .032;
 const float RIM = 110.;
+const float CLEAR_GLASS = .85;
+const float LONG_STEPS = 14.;
 uniform vec2 uRims;
 uniform float uThread;
 const vec2 THREAD_TONE = vec2(.08, .16);
@@ -153,7 +155,7 @@ void main() {
       clear = 0.;
       break;
     }
-    if (uGlass > .99 && uInside < .5 && t < uRims.x) {
+    if (uGlass > CLEAR_GLASS && uInside < .5 && t < uRims.x) {
       float apart = length(p.xz - uAxis.zw) - uFunnel.y * 2.2 - uDust.y * 4. - 300.;
       if (apart > 100.) {
         t += min(apart, uRims.x - t);
@@ -178,7 +180,7 @@ void main() {
       within = true;
       continue;
     }
-    if (solid && !within && t - outer > edge * .25) {
+    if (solid && !within && t - outer > edge * .25 && (uGlass < PLAIN.y || field.skin > 0.)) {
       inner = t;
       t = mix(outer, inner, .5);
       search = SEARCH;
@@ -192,7 +194,7 @@ void main() {
     float dust = dusty ? dustAt(above, grain * .7, true) : 0.;
     float rain = field.rain > .004 ? rainAt(p, field.rain, max(grain, pace * .4)) : 0.;
     float deep = -field.gap / edge;
-    float stride = solid && uGlass < .5 ? max(edge * .28, grain * .8) * (1. + 1.5 * clamp(deep - 1., 0., 3.)) * (1. + 1.4 * (1. - clear)) : freeTo - t + grain * .6 + max(edge * .25, min(t * .016, 140.));
+    float stride = solid && uGlass < .5 ? max(edge * .28, grain * .8) * (1. + LONG_STEPS * uGlass * (1. - field.skin)) * (1. + 1.5 * clamp(deep - 1., 0., 3.)) * (1. + 1.4 * (1. - clear)) : freeTo - t + grain * .6 + max(edge * .25, min(t * .016, 140.));
     if (dusty) {
       float shell = dustShell(above);
       float through = uDust.z * (dust > .0006 ? DUST_STRIDE.x : DUST_STRIDE.y);
@@ -219,9 +221,10 @@ void main() {
     if (uGlass > 0.) {
       loss *= mix(exp(-9. * uGlass) * (1. - uGlass), mix(1., uInside > .5 ? SEEN_INSIDE : SEEN_FUNNEL, uGlass), field.skin);
       rain *= 1. - mix(.7, .15, uGathered) * uGlass;
+      if (t < uRims.x && uInside < .5) rain *= 1. - smoothstep(.4, CLEAR_GLASS, uGlass);
       float wide = RIM * mix(1., .25, field.skin);
       float shell = exp(-field.rim * field.rim / (wide * wide));
-      float slope = clamp(abs(stormAt(p + d * 260.).r * 1000. - stormAt(p - d * 260.).r * 1000.) / 520., 0., 1.);
+      float slope = shell > .004 ? clamp(abs(stormAt(p + d * 260.).r * 1000. - stormAt(p - d * 260.).r * 1000.) / 520., 0., 1.) : 1.;
       rim = shell * .0015 * uGlass * smoothstep(uRims.x, uRims.y, t) * mix(.06, 1., pow(1. - slope, 3.)) * (1. - .5 * field.ice) * mix(1., .42, uGathered);
       if (uGathered > 0.) rim += uGathered * uGlass * wallRim(p);
       if (uInside < .5 && p.y < uFunnel.w && p.y > uFunnel.z && field.gap < 200.) {
@@ -239,13 +242,13 @@ void main() {
         float dim = smoothstep(.8, 3., depth) * (1. - field.skin);
         vec3 way = normalize(mix(uSun, LOW_LIGHT, dim));
         float reach = max(mix(edge * 1.6, 24., field.skin), grain * 2.);
-        int taps = clear < .2 || uInside > 0. ? 0 : clear < .6 ? 1 : 2;
+        int taps = clear < .2 || uInside > 0. || (uGlass > PLAIN.y && field.skin <= 0.) ? 0 : clear < .6 ? 1 : 2;
         for (int tap = 0; tap < taps; tap++) {
           float far = tap == 0 ? reach : reach * 3.6;
           float gap = fieldAt(p + way * far, tap == 0 ? grain * 1.6 : grain * 3., 0.).gap;
           shade += tap == 0 ? clamp(-gap / (edge * 1.5), 0., 1.) * 1.1 : clamp(-gap / (edge * 3.), 0., 1.) * 1.7;
         }
-        shade *= mix(1., .35, field.ice);
+        shade *= mix(1., .35, field.ice) * mix(1. - smoothstep(PLAIN.x, PLAIN.y, uGlass), 1., field.skin);
         depth *= mix(1., .35, field.skin);
         lit.b *= mix(1., mix(1.3, .5, clamp(shade * .5, 0., 1.)), dim);
       } else if (dust > rain) {

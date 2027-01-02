@@ -4,6 +4,7 @@ import { PRESET_IDS } from '../ids';
 import type { PresetId } from '../ids';
 import { shownOf } from '../model/assemblyState';
 import { CYCLE, REST_UNITS, unitOf } from '../model/clock';
+import { GUST_RANGE, QUIET_GUST_KMH, WRECKED_GUST_KMH } from '../model/damage';
 import { PRESETS, createTornadoStore } from '.';
 import type { TornadoStore, TornadoStoreState } from '.';
 
@@ -194,6 +195,44 @@ describe('the store', () => {
       playing: false,
       airClock: 'moving',
     });
+  });
+
+  it('lets the wind rise by itself until only the slab is left', () => {
+    const store = storeIn('storm');
+    store.getState().showWatch('house');
+    expect(store.getState()).toMatchObject({ preset: 'house', held: true, gusting: true });
+    expect(store.getState().gustKmh).toBe(QUIET_GUST_KMH);
+    store.getState().tick(1);
+    const { gustKmh } = store.getState();
+    expect(gustKmh).toBeGreaterThan(QUIET_GUST_KMH);
+    for (let second = 0; second < 20; second += 1) store.getState().tick(1);
+    expect(store.getState()).toMatchObject({ gustKmh: GUST_RANGE.max, gusting: false });
+  });
+
+  it('leaves the wind to the reader, the clock or the next chapter', () => {
+    const stops: readonly Act[] = [
+      (state) => state.setGust(150),
+      (state) => state.pause(),
+      (state) => state.play(),
+      (state) => state.setPhase(50),
+      (state) => state.applyPreset('end'),
+    ];
+    stops.forEach((act) => {
+      const store = storeIn('house');
+      store.getState().showWatch('house');
+      store.getState().tick(1);
+      act(store.getState());
+      const { gustKmh, gusting } = store.getState();
+      store.getState().tick(1);
+      expect([gusting, store.getState().gustKmh]).toEqual([false, gustKmh]);
+    });
+  });
+
+  it('shows the broken house at once with reduced motion', () => {
+    setReducedMotion(true);
+    const store = storeIn('house');
+    store.getState().showWatch('house');
+    expect(store.getState()).toMatchObject({ gustKmh: WRECKED_GUST_KMH, gusting: false });
   });
 
   it('steps to the rope instead of running with reduced motion', () => {

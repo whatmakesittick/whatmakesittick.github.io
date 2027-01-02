@@ -89,7 +89,7 @@ export function* composeTornado(
   let state = first;
 
   const drawSky = () => {
-    clouds.take(sky.now);
+    clouds.take(sky.now, sky.ahead.storm.glass);
     streams.take(sky.now);
   };
   const takeState = (next: AssemblyState) => {
