@@ -11,6 +11,7 @@ import type { Camera, WebGLRenderer } from 'three';
 import { smoothstep } from '@core/math';
 import type { AssemblyState, Plan, Point } from '../../../ids';
 import {
+  ARROW_M_PER_MS,
   LADDER_AT,
   LADDER_HEIGHTS_M,
   METRES_PER_KM,
@@ -26,7 +27,6 @@ import { ARROW_FRAGMENT, ARROW_VERTEX } from './airShader';
 import { PixelLines } from './lines';
 import { GLOWING, fitPixel, strip } from './strips';
 
-const METRES_PER_MS = 145;
 const SHORTEST_M = 750;
 const POLE_OVER_M = 500;
 const PIECES = 1;
@@ -94,7 +94,7 @@ export class WindLadder implements Thing {
     if (!air.ladder || air.shearMs === this.shearMs) return;
     this.shearMs = air.shearMs;
     windLadder(air.shearMs).forEach(({ along, speedMs }, step) => {
-      const long = Math.max(speedMs * METRES_PER_MS, SHORTEST_M) / Math.max(speedMs, 1e-3);
+      const long = Math.max(speedMs * ARROW_M_PER_MS, SHORTEST_M) / Math.max(speedMs, 1e-3);
       this.along.setXYZW(step + 1, along[0] * long, 0, along[1] * long, 0);
     });
     this.along.needsUpdate = true;
@@ -143,6 +143,6 @@ export class WindLadder implements Thing {
 
   private arrowReachM(km: number, [acrossX, acrossZ]: Plan): number {
     const [east, south] = windAt(km * METRES_PER_KM, this.shearMs);
-    return Math.max(0, east * acrossX + south * acrossZ) * METRES_PER_MS;
+    return Math.max(0, east * acrossX + south * acrossZ) * ARROW_M_PER_MS;
   }
 }
