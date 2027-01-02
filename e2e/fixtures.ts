@@ -2,14 +2,16 @@ import { expect, test as base } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { ANALYTICS } from '../vite/site.ts';
 
+const GRAPHICS_FAULT = /^WebGL: INVALID_/;
 const EMPTY_SCRIPT = { status: 200, contentType: 'application/javascript', body: '' };
 
-function collectErrors(page: Page): string[] {
-  const errors: string[] = [];
-  page.on('pageerror', (error) => errors.push(`page error: ${error.message}`));
+function collectErrors(page: Page): Set<string> {
+  const errors = new Set<string>();
+  page.on('pageerror', (error) => errors.add(`page error: ${error.message}`));
   page.on('console', (message) => {
-    if (message.type() !== 'error') return;
-    errors.push(`console error: ${message.text()}`);
+    const text = message.text();
+    if (message.type() === 'error') errors.add(`console error: ${text}`);
+    else if (GRAPHICS_FAULT.test(text)) errors.add(`graphics error: ${text}`);
   });
   return errors;
 }
@@ -23,7 +25,7 @@ export const test = base.extend({
     const errors = collectErrors(page);
     await stubVisitCounter(page);
     await use(page);
-    expect(errors, 'page and console errors').toEqual([]);
+    expect([...errors], 'page, console and graphics errors').toEqual([]);
   },
 });
 
