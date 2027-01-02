@@ -39,7 +39,7 @@ interface Trial {
   seconds: number;
 }
 
-const SLOW_S = 1 / 26;
+const SLOW_S = 1 / 22;
 const QUICK_S = 1 / 45;
 const PATIENCE = 45;
 const RELIEF = 2;
