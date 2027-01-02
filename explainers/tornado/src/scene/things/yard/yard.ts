@@ -20,7 +20,7 @@ import { placeInYard } from './places';
 import { YARD_FRAGMENT, YARD_VERTEX } from './yardShader';
 
 const PATCH = { sizeM: 120, cells: 60, over: [18, 0] } as const;
-const PICKUP = { at: [-5.7, 9], turnDeg: 12, color: '#3b4a57' } as const;
+const PICKUP = { at: [-5.7, 9], turnDeg: 12, color: '#435a70' } as const;
 const SLIDES = { from: 205, to: 238, farM: 4.5, turnDeg: 62 } as const;
 const ROLLS = { at: 252, farM: 10, turns: 3, seconds: 1.5 } as const;
 const FLIES = { at: 300, farM: 70, seconds: 1.2 } as const;
