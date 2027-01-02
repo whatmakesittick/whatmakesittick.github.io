@@ -66,8 +66,8 @@ function swirlChange(value: number): Change {
 }
 
 function rideChange({ view, rides }: TornadoStoreState): Change {
-  const picture: Change = { ...PRESETS.storm.setup, view: { ...view, clouds: true } };
-  return prefersReducedMotion() ? picture : { ...picture, rides: rides + 1, airClock: 'moving' };
+  const { setup } = PRESETS.storm;
+  return { ...setup, view: { ...view, clouds: true }, rides: rides + 1, airClock: 'moving' };
 }
 
 export function createTornadoStore(

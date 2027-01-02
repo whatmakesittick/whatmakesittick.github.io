@@ -4,7 +4,7 @@ import { LabelRoom, rectsOf } from './labelRoom';
 import type { Ring } from './outline';
 
 const SIZE = { width: 400, height: 200 };
-const NOTHING = { box: null, outline: [], dots: [] };
+const NOTHING = { box: null, outline: [], dots: [], lines: [] };
 
 function lookAhead(): PerspectiveCamera {
   const camera = new PerspectiveCamera(90, SIZE.width / SIZE.height);
@@ -54,6 +54,13 @@ describe('the room for the labels', () => {
     const [rect] = rectsOf({ ...NOTHING, dots: [dot] }, lookAhead(), SIZE);
     expect([rect.left, rect.right].map(Math.round)).toEqual([193, 207]);
     expect(dot.toArray()).toEqual([0, 0, -10]);
+  });
+
+  it('keeps the arrows of the wind free', () => {
+    const arrow = [new Vector3(-4, 0, -10), new Vector3(4, 0, -10)] as const;
+    const [rect] = rectsOf({ ...NOTHING, lines: [arrow] }, lookAhead(), SIZE);
+    expect([rect.left, rect.right].map(Math.round)).toEqual([153, 247]);
+    expect(arrow[0].toArray()).toEqual([-4, 0, -10]);
   });
 
   it('leaves the labels alone when the subject stands behind the camera', () => {

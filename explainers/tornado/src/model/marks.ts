@@ -26,6 +26,7 @@ const RAIN = {
 } as const;
 const ON_RING: Plan = [-0.7, 0.7];
 const BEAM_MARK_KM = 9;
+const TOLD_APART_KM = 80;
 const ON_WALL_M = 210;
 const SUBVORTEX = { heightM: 90, out: 1.02, turnPerM: 0.0022 } as const;
 const NO_DAMAGE = 10;
@@ -196,8 +197,8 @@ const PRESENT: Partial<Readonly<Record<PartId, (state: Marked) => boolean>>> = {
   roof: ({ house }) => house !== null && roofStands(house.gustKmh),
   innerRoom: ({ house }) =>
     house !== null && roomStandsAlone(house.gustKmh) && degreeOf(house.gustKmh) < NO_DAMAGE,
-  hook: ({ radar }) => radar.signal === 'rain' && radar.sight !== 'high',
-  couplet: ({ radar }) => radar.signal === 'wind' && radar.sight !== 'high',
+  hook: ({ radar }) => radar.signal === 'rain' && radar.distanceKm <= TOLD_APART_KM,
+  couplet: ({ radar }) => radar.signal === 'wind' && radar.distanceKm <= TOLD_APART_KM,
 };
 
 export function markPlace(part: PartId, state: Marked, landAt: LandAt): Point {

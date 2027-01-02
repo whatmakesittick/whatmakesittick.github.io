@@ -1,6 +1,7 @@
 import { Vector3 } from 'three';
 import type { Object3D } from 'three';
 import type { PlaybackState } from '@core/explainer';
+import { clamp } from '@core/math';
 import { prefersReducedMotion } from '@core/reducedMotion';
 import { NO_SAFE_AREA } from '@core/scene/lens';
 import type { ViewportSize } from '@core/scene/lens';
@@ -29,6 +30,9 @@ import type { Turn } from './lookAround';
 import { OpeningTrial } from './opening';
 import { outlineOf } from './outline';
 import type { ShownPicture } from './presentLabels';
+import { drawnIn, steepestPolar, towardsTheTornado } from './readerRoom';
+import { stillAt } from './stills';
+import { arrowLines } from './ladderLines';
 
 export type TornadoControllerDependencies = Pick<
   SceneShell,
@@ -51,6 +55,8 @@ const RESTORED = 'webglcontextrestored';
 const WAITING = 'data-waiting';
 const LEAST_OVER_LAND_M = 1;
 const ANY_DISTANCE = { min: 0, max: Infinity } as const;
+const LENS_REACH = { least: 0.85, most: 2.4 } as const;
+const LEAST_DRAW = 1e-3;
 
 const PICTURE_FIELDS = [
   'preset',
@@ -99,6 +105,7 @@ export class TornadoController {
   private drawn = false;
   private phaseMoved = false;
   private movedByReader = false;
+  private drawnIn = 0;
   private cancelIdleWork: () => void = () => {};
   private disposed = false;
 
@@ -107,15 +114,20 @@ export class TornadoController {
     const canvas = viewport.renderer.domElement;
     this.dependencies = dependencies;
     this.film = film;
-    this.hand = new LookAround(rig, canvas, (turn) => this.lookAside(turn));
+    this.hand = new LookAround(
+      rig,
+      canvas,
+      (turn) => this.lookAside(turn),
+      (factor) => this.lookCloser(factor),
+    );
     rig.controls.addEventListener('start', this.leaveToReader);
-    rig.controls.addEventListener('change', this.keepOverLand);
+    rig.controls.addEventListener('change', this.keepInRoom);
     canvas.addEventListener(RESTORED, this.drawAnew);
     window.addEventListener('keydown', this.stopRiding);
     this.removers = [
       viewport.onResize((size) => this.fitAgain(size)),
       () => rig.controls.removeEventListener('start', this.leaveToReader),
-      () => rig.controls.removeEventListener('change', this.keepOverLand),
+      () => rig.controls.removeEventListener('change', this.keepInRoom),
       () => canvas.removeEventListener(RESTORED, this.drawAnew),
       () => window.removeEventListener('keydown', this.stopRiding),
       () => this.hand.dispose(),
@@ -133,7 +145,8 @@ export class TornadoController {
     if (ride === null || !state || !assembly) return null;
     const pose = this.here();
     const [x, y, z] = pose.position;
-    return { ...rideReading(ride, pose, state), heightM: y - assembly.landAt(x, z) };
+    const reading = rideReading(this.rideAt(ride) ?? ride, pose, state);
+    return { ...reading, heightM: y - assembly.landAt(x, z) };
   }
 
   get subject(): Subject {
@@ -142,7 +155,7 @@ export class TornadoController {
     const box = outline.length > 0 ? null : (assembly?.cover() ?? null);
     const marked = shown ? labelsOf(shown.state, shown.small) : [];
     const dots = marked.flatMap((part) => pins?.pins.get(part)?.position ?? []);
-    return { box, outline, dots };
+    return { box, outline, dots, lines: shown ? arrowLines(shown.state) : [] };
   }
 
   async build(source: Source): Promise<void> {
@@ -178,7 +191,7 @@ export class TornadoController {
     if (!assembly || !before || !state) return;
     this.source = source;
     if (source.phase !== before.phase) this.phaseMoved = true;
-    const setsOff = source.rides !== before.rides && !this.still;
+    const setsOff = source.rides !== before.rides;
     const changed = isOtherPicture(before, source);
     if (setsOff || changed) this.wait(null);
     const cutShort = this.ride !== null && changed;
@@ -236,7 +249,8 @@ export class TornadoController {
   private show(): AssemblyState | null {
     const { assembly, source } = this;
     if (!assembly || !source) return null;
-    this.state = assemblyStateOf(source, source.phase, this.ride);
+    const ride = this.ride === null ? null : this.rideAt(this.ride);
+    this.state = assemblyStateOf(source, source.phase, ride);
     assembly.setState(this.state);
     return this.state;
   }
@@ -263,6 +277,7 @@ export class TornadoController {
     if (!goal || !assembly) return;
     this.goal = goal;
     this.movedByReader = false;
+    this.drawnIn = 0;
     this.hand.use(false);
     this.glide = null;
     if (this.opening || this.ride !== null) this.placeOnRide(this.ride ?? 0);
@@ -310,16 +325,23 @@ export class TornadoController {
   }
 
   private advanceRide(seconds: number): void {
-    const arrived = seconds >= RIDE_TOTAL_S;
+    const arrived = this.rideAt(seconds) === null;
     this.ride = arrived ? null : seconds;
     this.show();
     if (arrived) this.settle();
     else this.placeOnRide(seconds);
   }
 
+  private rideAt(seconds: number): number | null {
+    if (this.still) return stillAt(seconds);
+    return seconds >= RIDE_TOTAL_S ? null : seconds;
+  }
+
   private placeOnRide(seconds: number): void {
     const { assembly, state, goal } = this;
-    if (assembly && state && goal) this.place(ridePose(seconds, state, goal, assembly.landAt));
+    const at = this.rideAt(seconds);
+    if (assembly && state && goal && at !== null)
+      this.place(ridePose(at, state, goal, assembly.landAt));
   }
 
   private advanceGlide(glide: Glide, deltaSeconds: number): void {
@@ -361,6 +383,7 @@ export class TornadoController {
       rig.camera.updateProjectionMatrix();
     }
     rig.setDistanceLimits(ANY_DISTANCE);
+    rig.controls.minPolarAngle = 0;
     rig.jumpTo({ position: new Vector3(...position), target: new Vector3(...target) });
   }
 
@@ -373,6 +396,12 @@ export class TornadoController {
       min: Math.min(least * wanted, now),
       max: Math.max(most * wanted, now),
     });
+    this.keepBelowTheCloud(state);
+  }
+
+  private keepBelowTheCloud(state: AssemblyState): void {
+    const { controls } = this.dependencies.rig;
+    controls.minPolarAngle = steepestPolar(state, this.here());
   }
 
   private frameAgain(animate: boolean): void {
@@ -396,6 +425,15 @@ export class TornadoController {
     this.place(turnedOnTheSpot(this.here(), turn));
   }
 
+  private lookCloser(factor: number): void {
+    const { goal } = this;
+    if (!goal) return;
+    this.movedByReader = true;
+    const here = this.here();
+    const { least, most } = LENS_REACH;
+    this.place({ ...here, zoom: clamp(here.zoom * factor, goal.zoom * least, goal.zoom * most) });
+  }
+
   private readonly stopRiding = (): void => {
     if (this.ride === null) return;
     this.ride = null;
@@ -414,16 +452,27 @@ export class TornadoController {
     this.holdDistance();
   };
 
-  private readonly keepOverLand = (): void => {
-    const { assembly, glide, ride } = this;
-    if (!assembly || glide || ride !== null || !this.movedByReader) return;
+  private readonly keepInRoom = (): void => {
+    const { assembly, state, goal, glide, ride } = this;
+    if (!assembly || !state || !goal || glide || ride !== null || !this.movedByReader) return;
     const { camera, controls } = this.dependencies.rig;
+    this.keepBelowTheCloud(state);
+    this.drawIn(state, goal);
     const { x, y, z } = camera.position;
     const lowest = assembly.landAt(x, z) + LEAST_OVER_LAND_M;
     if (y >= lowest) return;
     camera.position.y = lowest;
     camera.lookAt(controls.target);
   };
+
+  private drawIn(state: AssemblyState, goal: Pose): void {
+    const share = drawnIn(state, goal, this.here());
+    const step = share - this.drawnIn;
+    if (Math.abs(step) < LEAST_DRAW) return;
+    this.drawnIn = share;
+    const shift = new Vector3(...towardsTheTornado(state, goal)).multiplyScalar(step);
+    this.dependencies.rig.controls.target.add(shift);
+  }
 
   private readonly drawAnew = (): void => {
     this.assembly?.redraw(this.dependencies.viewport.renderer);

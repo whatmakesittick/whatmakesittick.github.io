@@ -24,6 +24,7 @@ const fakes = vi.hoisted(() => ({
   reduced: false,
   states: [] as unknown[],
   furnish: vi.fn(),
+  update: vi.fn((..._args: unknown[]) => false),
   redraw: vi.fn(),
   dispose: vi.fn(),
   warmUp: vi.fn(),
@@ -51,7 +52,7 @@ vi.mock('./assembly', () => ({
         root: new Group(),
         landAt: () => LAND_M,
         setState: (state: AssemblyState) => void fakes.states.push(state),
-        update: () => false,
+        update: fakes.update,
         labelAnchors: () => new Map([['funnel', new Object3D()]]),
         cover: () => null,
         prepare: async () => {},
@@ -221,12 +222,49 @@ describe('the controller', () => {
     expect(offCourse()).toBeLessThan(CLOSE);
   });
 
-  it('lets a reader with reduced motion jump to the picture instead of a ride', async () => {
+  it('shows the flight in still pictures to a reader with reduced motion', async () => {
     fakes.reduced = true;
     await arrive();
     act((state) => state.showWatch('ride'));
+    const seen = new Set<string>();
+    for (let passed = 0; passed < RIDE_TOTAL_S; passed += FRAME_S) {
+      frames(FRAME_S);
+      seen.add(fake.rig.camera.position.toArray().map(Math.round).join(' '));
+    }
+    expect(seen.size).toBe(5);
+    expect(tornado.riding).toBeNull();
+    expect(offCourse()).toBeLessThan(CLOSE);
+  });
+
+  it('ends the still pictures at a touch', async () => {
+    fakes.reduced = true;
+    await arrive();
+    act((state) => state.showWatch('ride'));
+    frames(3);
+    grab();
     frames(FRAME_S);
     expect(tornado.riding).toBeNull();
+    expect(offCourse()).toBeLessThan(CLOSE);
+  });
+
+  it('lets the air move until the reader stops it, and while the day is moved by hand', async () => {
+    await settled({ preset: 'funnel' });
+    const airMoves = () => fakes.update.mock.lastCall?.[2];
+    expect(airMoves()).toBe(true);
+    act((state) => state.togglePlaying());
+    act((state) => state.togglePlaying());
+    frames(2 * FRAME_S);
+    expect(airMoves()).toBe(false);
+    act((state) => state.setPhase(50));
+    frames(FRAME_S);
+    expect(airMoves()).toBe(true);
+    frames(FRAME_S);
+    expect(airMoves()).toBe(false);
+  });
+
+  it('jumps to the next chapter with reduced motion', async () => {
+    fakes.reduced = true;
+    await arrive();
     act((state) => state.applyPreset('radar'));
     frames(FRAME_S);
     expect(offCourse()).toBeLessThan(CLOSE);

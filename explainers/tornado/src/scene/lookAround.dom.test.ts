@@ -31,14 +31,16 @@ describe('the hand that looks around inside the tornado', () => {
   let rig: CameraRig;
   let hand: LookAround;
   const onTurn = vi.fn();
+  const onZoom = vi.fn();
 
   beforeEach(() => {
     onTurn.mockClear();
+    onZoom.mockClear();
     surface = document.createElement('canvas');
     Object.defineProperty(surface, 'clientHeight', { value: HEIGHT_PX });
     surface.setPointerCapture = vi.fn();
     rig = new CameraRig(document.createElement('canvas'), SCENE_OPTIONS.camera);
-    hand = new LookAround(rig, surface, onTurn);
+    hand = new LookAround(rig, surface, onTurn, onZoom);
   });
 
   const move = (type: string, clientX: number, clientY: number, pointerId = 1) =>
@@ -57,6 +59,27 @@ describe('the hand that looks around inside the tornado', () => {
     expect(across / down).toBeCloseTo(50 / 20);
     hand.use(false);
     expect(rig.controls.enabled).toBe(true);
+  });
+
+  it('lets go when the capture is lost', () => {
+    hand.use(true);
+    move('pointerdown', 0, 0);
+    move('lostpointercapture', 0, 0);
+    move('pointermove', 50, 0);
+    expect(onTurn).not.toHaveBeenCalled();
+  });
+
+  it('takes the wheel from the page only while it is in use', () => {
+    const roll = () => {
+      const event = new WheelEvent('wheel', { deltaY: -100, cancelable: true });
+      surface.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    expect(roll()).toBe(false);
+    hand.use(true);
+    expect(roll()).toBe(true);
+    expect(onZoom).toHaveBeenCalledOnce();
+    expect(onZoom.mock.lastCall?.[0]).toBeGreaterThan(1);
   });
 
   it('follows one finger only, and lets go', () => {
