@@ -1,3 +1,4 @@
+import { smoothstep } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
 import type { BufferGeometry } from 'three';
 import type { Field, Vec3 } from './field';
@@ -78,11 +79,6 @@ export function* trimAtPortals(
   return current;
 }
 
-function smoothstep(edge0: number, edge1: number, value: number): number {
-  const share = Math.min(Math.max((value - edge0) / (edge1 - edge0), 0), 1);
-  return share * share * (3 - 2 * share);
-}
-
 export function pinnedNear(
   field: OffsetField,
   portals: readonly Portal[],
@@ -94,7 +90,7 @@ export function pinnedNear(
     for (const portal of portals) {
       const [cx, cy, cz] = portal.centre;
       const gap = Math.hypot(x - cx, y - cy, z - cz) - portal.radius;
-      hold = Math.min(hold, smoothstep(0, fadeMm, gap));
+      hold = Math.min(hold, smoothstep(gap, 0, fadeMm));
     }
     out[0] *= hold;
     out[1] *= hold;

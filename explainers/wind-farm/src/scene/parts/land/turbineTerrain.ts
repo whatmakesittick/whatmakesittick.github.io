@@ -1,11 +1,10 @@
 import type { BufferGeometry } from 'three';
+import { FULL_TURN } from '@core/math';
 import { TURBINE_LAND } from '../../../model/layout';
 import { TURBINE_GROUND } from './constants';
 import type { Projection } from './projection';
 import { terrainAttributes } from './terrainAttributes';
 import { turbineGroundAlpha, turbineGroundTint, turbineLandHeight } from './turbineGround';
-
-const FULL_TURN = Math.PI * 2;
 
 export function ringRadii(): number[] {
   const { firstRingStep, segments } = TURBINE_GROUND;

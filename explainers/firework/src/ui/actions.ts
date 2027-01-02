@@ -11,7 +11,7 @@ import {
 import type { ChapterActionId, CutOptionId, TintOptionId } from '../ids';
 import { MOMENTS, MOMENT_STILLS } from '../model/phases';
 import { momentAt } from '../model/playback';
-import { prefersReducedMotion } from '../reducedMotion';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import type { FireworkStoreState } from '../state';
 
 type Action = ChapterAction<FireworkStoreState>;

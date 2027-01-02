@@ -22,7 +22,7 @@ import type { CloseUpCard } from './closeUpCard';
 import { FlashGate } from './flashGate';
 import { isSmall } from './presentLabels';
 import type { ShownPicture } from './presentLabels';
-import { prefersReducedMotion } from '../reducedMotion';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import { ViewSwitch } from './viewSwitch';
 
 export type FireworkControllerDependencies = Pick<

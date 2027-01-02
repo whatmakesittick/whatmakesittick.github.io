@@ -1,10 +1,11 @@
 import { Float32BufferAttribute, Matrix4 } from 'three';
 import type { BufferGeometry } from 'three';
+import { FULL_TURN } from '@core/math';
 import { RING } from '../../../model/constants';
 import { KEY_INDEX, KEY_TAPER_DEG, SEGMENTS } from '../../../model/layout';
 import type { SegmentPose } from '../../../ids';
 import { merged } from '../context';
-import { TAU, hash, sweep, v2 } from './geometry';
+import { hash, sweep, v2 } from './geometry';
 import type { Angle, Rgb, Window } from './geometry';
 import { PIECE_COUNT, STREAK_ROW } from './shading';
 import { PIECE_UV } from './textures';
@@ -59,7 +60,7 @@ function clipped(piece: Piece, window?: Window): Window | null {
   if (!window) return [piece.from, piece.to];
   const [w0, w1] = window;
   const probe = (R_IN + R_OUT) / 2;
-  const shift = Math.round(((w0(probe, 0) + w1(probe, 0)) / 2 - piece.mid) / TAU) * TAU;
+  const shift = Math.round(((w0(probe, 0) + w1(probe, 0)) / 2 - piece.mid) / FULL_TURN) * FULL_TURN;
   const from: Angle = (r, z) => Math.max(piece.from(r, z) + shift, w0(r, z));
   const to: Angle = (r, z) => Math.min(piece.to(r, z) + shift, w1(r, z));
   return to(probe, 0) - from(probe, 0) > 1e-3 ? [from, to] : null;

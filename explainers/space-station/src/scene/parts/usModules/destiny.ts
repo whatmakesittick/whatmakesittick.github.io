@@ -1,16 +1,9 @@
+import { FULL_TURN } from '@core/math';
 import { MODULES } from '../../../model/layout';
 import { LOOKS } from '../../finishes';
 import { onDrum } from '../../geometry/plates';
 import { between } from '../fittings';
-import {
-  FULL_TURN,
-  button,
-  inPlace,
-  neckCables,
-  placeLength,
-  railAlong,
-  sprinkle,
-} from '../moduleKit';
+import { button, inPlace, neckCables, placeLength, railAlong, sprinkle } from '../moduleKit';
 import type { Kit } from '../moduleKit';
 import { SHELL, TONES } from '../moduleLooks';
 import { hoop, shell, stringer } from './shell';

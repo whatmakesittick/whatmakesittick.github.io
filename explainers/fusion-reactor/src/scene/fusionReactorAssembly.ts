@@ -69,7 +69,7 @@ import type { PlasmaLight } from './parts/plasmaLight';
 import { buildReaction } from './parts/reaction';
 import type { Reaction } from './parts/reaction';
 import { vesselParts } from './parts/vessel';
-import { prefersReducedMotion } from './reducedMotion';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import { regionBox } from './regions';
 import { keepWallHeatOut } from './wallHeat';
 import { HALL_GROUP } from './sceneOptions';

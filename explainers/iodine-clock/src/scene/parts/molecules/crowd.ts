@@ -1,5 +1,5 @@
 import { Quaternion, Vector3 } from 'three';
-import { clamp, lerp, smoothstep } from '@core/math';
+import { FULL_TURN, clamp, lerp, smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
 import { SPECIES_IDS } from '../../../ids';
 import type { AssemblyState, SpeciesId } from '../../../ids';
@@ -26,7 +26,6 @@ interface Ion {
 
 const PLACEMENT_TRIES = 80;
 const MIN_GAP = 3.6;
-const FULL_TURN = Math.PI * 2;
 const LABEL_PRIORITY = 1;
 const ARRIVE = [0.1, 0.85] as const;
 const VANISH = [0.72, 0.94] as const;

@@ -1,4 +1,4 @@
-import { lerp, smoothstep } from '@core/math';
+import { FULL_TURN, lerp, smoothstep } from '@core/math';
 import type { MomentId, PhaseId } from '../ids';
 import { PHASE_IDS } from '../ids';
 import {
@@ -19,7 +19,6 @@ export const SECONDS_PER_DAY = 86400;
 const SECONDS_PER_MINUTE = 60;
 const MM_PER_M = 1000;
 const ANGLE_STEP_S = 0.02;
-const FULL_TURN = 2 * Math.PI;
 const SOLVE_STEPS = 40;
 
 export const PHASE_RANGES: Readonly<Record<PhaseId, readonly [number, number]>> = {

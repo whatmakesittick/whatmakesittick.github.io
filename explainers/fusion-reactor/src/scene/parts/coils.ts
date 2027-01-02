@@ -1,6 +1,7 @@
 import { BoxGeometry, Group } from 'three';
 import type { BufferGeometry } from 'three';
-import { HALF_SWEEP, RING_COILS, SOLENOID, TAU } from '../constants';
+import { FULL_TURN } from '@core/math';
+import { HALF_SWEEP, RING_COILS, SOLENOID } from '../constants';
 import type { RingCoil } from '../constants';
 import type { Point } from '../geometry/profile';
 import { cutFaces, revolve } from '../geometry/revolve';
@@ -43,7 +44,7 @@ function boxRing(r: readonly [number, number], z: readonly [number, number], swe
     [r[0], z[0]],
     [r[0], z[1]],
   ];
-  const segments = sweep === TAU ? SEGMENTS * 2 : SEGMENTS;
+  const segments = sweep === FULL_TURN ? SEGMENTS * 2 : SEGMENTS;
   return corners
     .slice(1)
     .map((corner, index) =>
@@ -152,7 +153,7 @@ function wound([low, high]: readonly [number, number]): Point[] {
 export function buildSolenoid(kit: Kit): Group {
   const group = new Group();
   const { spans, core, bore, inside, outside, top } = SOLENOID;
-  const ring = { from: 0, to: TAU, segments: SEGMENTS };
+  const ring = { from: 0, to: FULL_TURN, segments: SEGMENTS };
   const both = [...spans, ...spans.map(flip)];
   const coils = both.map((span) => revolve(wound(span), ring));
   const edges = [0, ...spans.flatMap(([low, high]) => [low, high])];
@@ -165,10 +166,10 @@ export function buildSolenoid(kit: Kit): Group {
   const ends = [[1.91, 2.02], flip([1.91, 2.02])] as const;
   const steel = [
     ...[...plates, ...ends].flatMap((span) =>
-      boxRing([inside, outside + 0.012], [span[0] + 0.008, span[1] - 0.008], TAU),
+      boxRing([inside, outside + 0.012], [span[0] + 0.008, span[1] - 0.008], FULL_TURN),
     ),
-    ...boxRing([bore, core], [-top, top], TAU),
-    ...boxRing([bore - 0.03, core + 0.12], [top - 0.09, top], TAU),
+    ...boxRing([bore, core], [-top, top], FULL_TURN),
+    ...boxRing([bore - 0.03, core + 0.12], [top - 0.09, top], FULL_TURN),
   ];
   const copper = litByPlasma(kit.finish('solenoid', 'copper'), kit.light, {
     level: 0.42,

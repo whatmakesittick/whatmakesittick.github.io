@@ -1,10 +1,10 @@
 import { Group } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { FULL_TURN } from '@core/math';
 import type { MaterialFinish } from '@core/scene/materials';
 import { finishMesh } from '@core/scene/meshes';
 import { ISOCENTRE } from '../../../model/layout';
 import type { Arc } from '../../geometry/sweep';
-import { FULL_TURN } from '../../geometry/sweep';
 import type { EmphasisGroup, PartContext } from '../context';
 
 const WEDGE_CENTRE = Math.PI / 4;

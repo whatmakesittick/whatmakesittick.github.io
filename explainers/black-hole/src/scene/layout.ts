@@ -1,9 +1,9 @@
 import { Vector3 } from 'three';
+import { FULL_TURN } from '@core/math';
 import type { RegionSpec } from '@core/scene/regions';
 import type { RegionId } from '../ids';
 import { RS_LIGHT_SECONDS, SHIP_RADIUS } from '../model';
 
-const FULL_TURN = Math.PI * 2;
 const DEGREES_TO_RADIANS = Math.PI / 180;
 
 export const FALL_ANGLE_DEG = 60;

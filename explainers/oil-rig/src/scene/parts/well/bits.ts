@@ -8,6 +8,7 @@ import {
   Vector3,
 } from 'three';
 import type { BufferGeometry, ColorRepresentation } from 'three';
+import { FULL_TURN } from '@core/math';
 import { barGeometry, rodGeometry } from '../../geometry/bars';
 import type { Point } from '../../geometry/bars';
 import { mergePainted } from '../../geometry/merge';
@@ -26,7 +27,6 @@ const TONES = {
 } as const;
 
 const LATHE_SEGMENTS = 18;
-const FULL_TURN = Math.PI * 2;
 const UP = new Vector3(0, 1, 0);
 
 const PDC = {

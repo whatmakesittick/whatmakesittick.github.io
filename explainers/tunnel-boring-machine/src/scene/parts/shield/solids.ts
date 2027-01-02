@@ -11,7 +11,6 @@ import {
 } from 'three';
 import type { BufferGeometry } from 'three';
 
-export const TAU = Math.PI * 2;
 export const Z_AXIS = new Vector3(0, 0, 1);
 const SHARP_STEP = 0.002;
 const RADIAL_SNAP = 0.9;

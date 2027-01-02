@@ -11,7 +11,7 @@ import {
   Sprite,
   SpriteMaterial,
 } from 'three';
-import { lerp, smoothstep } from '@core/math';
+import { FULL_TURN, lerp, smoothstep } from '@core/math';
 import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { StrikeReading } from '../../../ids';
@@ -23,7 +23,6 @@ import { hash2 } from '../../geometry/noise';
 import type { PartContext } from '../context';
 
 const QUARTER_TURN = Math.PI / 2;
-const FULL_TURN = Math.PI * 2;
 const VISIBLE = 0.002;
 const GROUND_LIFT = 0.15;
 const SEEDS = { angle: 1, reach: 2, height: 3, shade: 4 } as const;

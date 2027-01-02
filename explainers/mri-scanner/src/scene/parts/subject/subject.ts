@@ -10,6 +10,7 @@ import {
   TorusGeometry,
 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { smoothstep } from '@core/math';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { PartId } from '../../../ids';
@@ -65,11 +66,6 @@ function sample(profile: Profile, z: number): number {
   const [z1, v1] = profile[next];
   const t = (z - z0) / (z1 - z0);
   return v0 + (v1 - v0) * t * t * (3 - 2 * t);
-}
-
-function smoothstep(value: number): number {
-  const t = Math.min(1, Math.max(0, value));
-  return t * t * (3 - 2 * t);
 }
 
 export function blanketHeight(x: number, z: number): number {

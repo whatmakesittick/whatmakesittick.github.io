@@ -1,8 +1,8 @@
+import { FULL_TURN } from '@core/math';
 import { seededRandom } from '@core/random';
 import { CANOPY_TILE } from './fieldConstants';
 import { between } from './random';
 
-const FULL_TURN = Math.PI * 2;
 const WRAPS = [-1, 0, 1];
 
 function crown(context: CanvasRenderingContext2D, x: number, y: number, radius: number): void {

@@ -1,7 +1,8 @@
 import { CylinderGeometry, ExtrudeGeometry, Group } from 'three';
 import type { BufferGeometry } from 'three';
+import { FULL_TURN } from '@core/math';
 import { roundedRectShape } from '@core/scene/geometry/extrude';
-import { FLOOR_LEVEL, MAGNET, TAU } from '../constants';
+import { FLOOR_LEVEL, MAGNET } from '../constants';
 import type { Point } from '../geometry/profile';
 import { revolve } from '../geometry/revolve';
 import { add, merged, repeat, turned } from './kit';
@@ -59,7 +60,7 @@ export function buildCryostat(kit: Kit): Cryostat {
   const facets = (profile: readonly Point[]) => {
     const smooth = revolve(profile, {
       from: start,
-      to: start + TAU,
+      to: start + FULL_TURN,
       segments: MAGNET.count,
     });
     const flat = smooth.toNonIndexed();

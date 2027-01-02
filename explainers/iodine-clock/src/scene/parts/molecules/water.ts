@@ -1,6 +1,6 @@
 import { Color, NormalBlending } from 'three';
 import type { Object3D } from 'three';
-import { lerp } from '@core/math';
+import { FULL_TURN, lerp } from '@core/math';
 import { seededRandom } from '@core/random';
 import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
@@ -12,7 +12,6 @@ import type { PartContext, Section } from '../context';
 
 const SEED = 18;
 const XYZ = 3;
-const FULL_TURN = Math.PI * 2;
 const SPEED = [0.25, 0.7] as const;
 const ALPHA_SPREAD = [0.55, 1] as const;
 const LABEL_SPOT = [17, 14, 6] as const;

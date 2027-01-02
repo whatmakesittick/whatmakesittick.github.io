@@ -1,4 +1,5 @@
 import { smoothstep } from '@core/math';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import { runPaced, yieldToMain } from '@core/scene/pacing';
 import type { CameraPose } from '@core/scene/frameBox';
 import type { SceneShell } from '@core/scene/shell';
@@ -37,7 +38,6 @@ const NO_FLOOR = Number.NEGATIVE_INFINITY;
 const NO_PARTS: readonly PartId[] = [];
 const CREW_VIEW: CameraView = 'wall';
 const DESKTOP_QUERY = '(min-width: 900px)';
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
 function matches(query: string): boolean {
   return typeof matchMedia === 'function' && matchMedia(query).matches;
@@ -175,7 +175,7 @@ export class StationController {
 
   private canGlide(): boolean {
     const drawsTooFewFrames = this.dependencies.viewport.quality.software;
-    return !matches(REDUCED_MOTION_QUERY) && !drawsTooFewFrames;
+    return !prefersReducedMotion() && !drawsTooFewFrames;
   }
 
   private advanceGlide(deltaSeconds: number): boolean {

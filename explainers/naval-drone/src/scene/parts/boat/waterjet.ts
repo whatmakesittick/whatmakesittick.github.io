@@ -9,7 +9,7 @@ import {
   Vector3,
 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
-import { lerp } from '@core/math';
+import { FULL_TURN, lerp } from '@core/math';
 import { finishMesh, registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { PartId } from '../../../ids';
@@ -41,7 +41,6 @@ export interface Waterjet {
 }
 
 const QUARTER_TURN = Math.PI / 2;
-const FULL_TURN = Math.PI * 2;
 const AXIS = JET.axisY;
 const BOLT_SIDES = 6;
 

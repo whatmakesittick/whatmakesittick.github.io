@@ -1,5 +1,6 @@
 import { BufferAttribute, BufferGeometry, DoubleSide, Mesh, ShaderMaterial } from 'three';
 import type { Camera } from 'three';
+import { FULL_TURN } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { registered } from '@core/scene/meshes';
 import type { PartContext } from '../context';
@@ -10,7 +11,6 @@ const GRID = { rings: 48, segments: 72, radiusM: 3000, power: 2.6 } as const;
 const SURFACE_ORDER = 8;
 const HIDDEN_BELOW_M = 220;
 const AXES = 3;
-const FULL_TURN = Math.PI * 2;
 
 const PATCH_GLSL = /* glsl */ `
 float rippleHash(vec2 p) {

@@ -1,4 +1,4 @@
-import { clamp, lerp, smoothstep } from '@core/math';
+import { FULL_TURN, clamp, lerp, smoothstep } from '@core/math';
 import { EJECTOR_X, FREE_TRAVEL } from '../../model/layout';
 import type { Point } from '../../model/scale';
 import {
@@ -27,7 +27,6 @@ export interface CasePose {
 }
 
 const ROUND_RADIUS = 5.65;
-const FULL_TURN = Math.PI * 2;
 
 export function boltTravel(carrier: number): number {
   return Math.max(0, carrier - FREE_TRAVEL);

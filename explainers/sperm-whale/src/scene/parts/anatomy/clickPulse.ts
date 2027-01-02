@@ -1,3 +1,4 @@
+import { smoothstep } from '@core/math';
 import type { NoseStepId } from '../../../ids';
 
 export const CLICK_LOOP_S = 1.9;
@@ -37,21 +38,12 @@ export interface PulseFrame {
   ring: number;
 }
 
-function clamp01(value: number): number {
-  return Math.min(1, Math.max(0, value));
-}
-
-function smoothstep(edge0: number, edge1: number, value: number): number {
-  const t = clamp01((value - edge0) / (edge1 - edge0));
-  return t * t * (3 - 2 * t);
-}
-
 export function envelope(cycle: number): number {
-  return smoothstep(0, FADE_IN, cycle) * (1 - smoothstep(FADE_OUT_START, 1, cycle));
+  return smoothstep(cycle, 0, FADE_IN) * (1 - smoothstep(cycle, FADE_OUT_START, 1));
 }
 
 export function runShare(cycle: number): number {
-  return smoothstep(RUN_START, RUN_END, cycle);
+  return smoothstep(cycle, RUN_START, RUN_END);
 }
 
 function flash(cycle: number): number {

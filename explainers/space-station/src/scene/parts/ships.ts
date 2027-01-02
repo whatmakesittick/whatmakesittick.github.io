@@ -1,3 +1,4 @@
+import { FULL_TURN } from '@core/math';
 import type { ScenePoint } from '../../model/frame';
 import { SHIPS, SHIP_WING_SPAN } from '../../model/layout';
 import type { ShipId } from '../../model/layout';
@@ -8,7 +9,7 @@ import { onDrum, platedDrum } from '../geometry/plates';
 import type { Profile } from '../geometry/shapes';
 import { sheetRows } from '../geometry/sheetRows';
 import { between } from './fittings';
-import { FULL_TURN, button, inPlace, moved, placeLength, railAlong, ring } from './moduleKit';
+import { button, inPlace, moved, placeLength, railAlong, ring } from './moduleKit';
 import type { Kit, KitBuilder } from './moduleKit';
 import { SHELL, TONES } from './moduleLooks';
 

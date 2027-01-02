@@ -1,5 +1,6 @@
 import { Color } from 'three';
 import type { ColorRepresentation, PointsMaterial } from 'three';
+import { FULL_TURN } from '@core/math';
 import { createPointMaterial, PointCloud } from '@core/scene/pointCloud';
 import { seededRandom } from '../../geometry/random';
 import type { EmphasisGroup, PartContext } from '../context';
@@ -21,8 +22,6 @@ export interface StreamSpec {
   tones: readonly ColorRepresentation[];
   seed: number;
 }
-
-const FULL_TURN = Math.PI * 2;
 
 export class Stream {
   readonly cloud: PointCloud;

@@ -1,5 +1,6 @@
 import { CylinderGeometry, Shape, SphereGeometry } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { FULL_TURN } from '@core/math';
 import { EJECTION_PORT, MAGAZINE, RECEIVER, TRIGGER_GUARD, TRUNNION } from '../../model/layout';
 import type { Box, Extent } from '../../model/scale';
 import {
@@ -28,7 +29,6 @@ import type { PartContext } from './context';
 
 const ARC_STEPS = 10;
 const QUARTER_TURN = Math.PI / 2;
-const FULL_TURN = Math.PI * 2;
 const END_PLATE = 2;
 
 function leftWallShape(): Shape {

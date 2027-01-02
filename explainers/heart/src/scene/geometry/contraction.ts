@@ -1,3 +1,4 @@
+import { smoothstep } from '@core/math';
 import { CHAMBERS, SEPTUM, VALVES } from '../../model';
 import type { ChamberId } from '../../ids';
 import { APEX } from '../../model';
@@ -26,13 +27,8 @@ export type OffsetField = (x: number, y: number, z: number, out: Offset) => Offs
 
 const ATRIA: readonly ChamberId[] = ['rightAtrium', 'leftAtrium'];
 
-function smoothstep(edge0: number, edge1: number, value: number): number {
-  const share = Math.min(Math.max((value - edge0) / (edge1 - edge0), 0), 1);
-  return share * share * (3 - 2 * share);
-}
-
 export function ventricleWeight(frame: ContractionFrame, y: number): number {
-  return smoothstep(frame.baseY, frame.baseY - frame.ventricleRampMm, y);
+  return smoothstep(y, frame.baseY, frame.baseY - frame.ventricleRampMm);
 }
 
 export function leftAxisX(y: number): number {
@@ -45,7 +41,7 @@ export function squeezeOffset(frame: ContractionFrame, profile: ContractionProfi
   const rightAxis = SEPTUM.x - frame.rightAxisOffsetMm;
   return (x, y, z, out) => {
     const weight = ventricleWeight(frame, y);
-    const left = smoothstep(SEPTUM.x - frame.septumBlendMm, SEPTUM.x + frame.septumBlendMm, x);
+    const left = smoothstep(x, SEPTUM.x - frame.septumBlendMm, SEPTUM.x + frame.septumBlendMm);
     const leftPull = -(x - leftAxisX(y)) * profile.radial;
     const rightPull = -(x - rightAxis) * profile.rightRadial;
     const depthPull = -z * (profile.radial * left + profile.rightRadial * (1 - left));
@@ -65,12 +61,12 @@ function atriumWeight(frame: ContractionFrame, chamber: ChamberId, point: Vec3):
     (point[2] - centre[2]) / reach(2),
   );
   const fade = frame.atriumFadeMm / Math.min(reach(0), reach(1), reach(2));
-  return 1 - smoothstep(1, 1 + fade, scaled);
+  return 1 - smoothstep(scaled, 1, 1 + fade);
 }
 
 export function emptyingOffset(frame: ContractionFrame, profile: ContractionProfile): OffsetField {
   return (x, y, z, out) => {
-    const above = smoothstep(frame.baseY, frame.baseY + frame.atriumRampMm, y);
+    const above = smoothstep(y, frame.baseY, frame.baseY + frame.atriumRampMm);
     out[0] = 0;
     out[1] = 0;
     out[2] = 0;

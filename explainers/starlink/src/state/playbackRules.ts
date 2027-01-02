@@ -2,7 +2,7 @@ import { parseOption } from '@core/ui/parse';
 import { PHASE_IDS, STAGE_IDS, VIEW_IDS } from '../ids';
 import type { PresetId } from '../ids';
 import { STAGES, phaseAfter } from '../model/clock';
-import { prefersReducedMotion } from '../reducedMotion';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import { canShow, contextOf, viewOf } from './derived';
 import { TRIP_STILL } from './presets';
 import type { StarlinkStore, StarlinkStoreState } from './store';

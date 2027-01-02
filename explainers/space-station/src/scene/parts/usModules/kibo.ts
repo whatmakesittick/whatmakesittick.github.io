@@ -1,18 +1,10 @@
+import { FULL_TURN } from '@core/math';
 import type { ScenePoint } from '../../../model/frame';
 import { MODULES } from '../../../model/layout';
 import { LOOKS } from '../../finishes';
 import { onDrum, platedDrum } from '../../geometry/plates';
 import { between, pick } from '../fittings';
-import {
-  FULL_TURN,
-  inPlace,
-  lid,
-  placeLength,
-  railAlong,
-  railAround,
-  ring,
-  sprinkle,
-} from '../moduleKit';
+import { inPlace, lid, placeLength, railAlong, railAround, ring, sprinkle } from '../moduleKit';
 import type { Kit } from '../moduleKit';
 import { SHELL, TONES } from '../moduleLooks';
 import { kiboPlatform } from './kiboPlatform';

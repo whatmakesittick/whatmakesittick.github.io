@@ -1,9 +1,9 @@
 import { CylinderGeometry, Euler, IcosahedronGeometry, Matrix4, Quaternion, Vector3 } from 'three';
 import type { BufferGeometry, InstancedMesh } from 'three';
-import { smoothstep } from '@core/math';
+import { FULL_TURN, smoothstep } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
 import { ARMS, HEAD_Z, armAngle, armHalf, paint } from './head';
-import { TAU, Z_AXIS, beam, block, flat, hash, tint } from './solids';
+import { Z_AXIS, beam, block, flat, hash, tint } from './solids';
 
 const PLATE = { from: 1.95, to: 6.75, length: 1.15, gap: 0.06, inset: 0.06, depth: 0.035 } as const;
 const BOLT = { radius: 0.032, height: 0.04, step: 0.32, inset: 0.07 } as const;
@@ -73,7 +73,7 @@ function hardFacing(arm: number): BufferGeometry[] {
 
 function coneBolts(): BufferGeometry[] {
   return Array.from({ length: CONE_BOLTS.count }, (_, i) => {
-    const angle = (i / CONE_BOLTS.count) * TAU;
+    const angle = (i / CONE_BOLTS.count) * FULL_TURN;
     const bolt = new CylinderGeometry(0.05, 0.05, 0.06, 6).rotateX(Math.PI / 2);
     const [x, y] = [Math.cos(angle) * CONE_BOLTS.r, Math.sin(angle) * CONE_BOLTS.r];
     return tint(bolt.translate(x, y, CONE_BOLTS.z), flat(0.8, 0.85, 0.45));
@@ -108,7 +108,7 @@ export function lumps(): Lump[] {
         const radius = LUMP.size[0] + (LUMP.size[1] - LUMP.size[0]) * hash(seed);
         const t = side * (armHalf(arm) + radius * 0.6 + 0.05 * hash(seed + 1));
         const at = onArm(arm, r + 0.2 * hash(seed + 2), t, HEAD_Z.plate + radius * 0.2);
-        const turn = new Quaternion().setFromEuler(new Euler(0, 0, TAU * hash(seed + 3)));
+        const turn = new Quaternion().setFromEuler(new Euler(0, 0, FULL_TURN * hash(seed + 3)));
         const size = new Vector3(radius * 1.4, radius, radius * LUMP.squash);
         list.push({ at, turn, size });
       }

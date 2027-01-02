@@ -1,4 +1,5 @@
 import { Matrix4, Vector3 } from 'three';
+import { FULL_TURN } from '@core/math';
 import type { Random } from '@core/random';
 import { toScene } from '../../model/frame';
 import type { ScenePoint } from '../../model/frame';
@@ -9,8 +10,6 @@ import { onDrum } from '../geometry/plates';
 import type { Barrel } from '../geometry/plates';
 import { between, handrail } from './fittings';
 import { TONES } from './moduleLooks';
-
-export const FULL_TURN = Math.PI * 2;
 
 const BIN_NAMES = ['plate', 'metal', 'cloth', 'patch', 'cells', 'cellBacks', 'fine'] as const;
 export type BinName = (typeof BIN_NAMES)[number];

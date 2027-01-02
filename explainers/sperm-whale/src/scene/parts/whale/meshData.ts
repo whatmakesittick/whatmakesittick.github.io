@@ -1,5 +1,6 @@
 import { base64Bytes, varintReader } from '@core/figure/bytes';
 import { computeNormals } from '@core/figure/normals';
+import { FULL_TURN } from '@core/math';
 import { centrelineHeight } from './bodyShape';
 
 export type PackedKind = 'u8' | 'u16';
@@ -51,7 +52,6 @@ export interface WhaleMeshSet {
 const AXES = 3;
 const COORDS = 2;
 const REGION_CHANNELS = 2;
-const FULL_TURN = Math.PI * 2;
 
 class PackedArrays {
   private readonly data: WhaleMeshData;

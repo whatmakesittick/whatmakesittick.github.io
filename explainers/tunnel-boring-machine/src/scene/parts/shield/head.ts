@@ -1,10 +1,9 @@
 import { Matrix4, Vector2, Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
-import { smoothstep } from '@core/math';
+import { FULL_TURN, smoothstep } from '@core/math';
 import { HEAD } from '../../../model/layout';
 import type { Steps } from '@core/scene/pacing';
 import {
-  TAU,
   Z_AXIS,
   arc,
   beam,
@@ -20,7 +19,7 @@ import {
 import type { Rgb } from './solids';
 
 export const ARMS = HEAD.mainArms + HEAD.auxiliaryArms;
-export const ARM_STEP = TAU / ARMS;
+export const ARM_STEP = FULL_TURN / ARMS;
 export const HEAD_Z = {
   arm: -0.3,
   plate: -0.45,
@@ -82,7 +81,7 @@ function smallOpening(sector: number): Vector2[] {
 function facePlate(): BufferGeometry {
   const sectors = Array.from({ length: ARMS }, (_, i) => i);
   const holes = [...sectors.map(largeOpening), ...sectors.map(smallOpening)];
-  const outline = arc(RIM.plate, 0, TAU, STEPS.plate);
+  const outline = arc(RIM.plate, 0, FULL_TURN, STEPS.plate);
   return smoothRadial(prism(outline, HEAD_Z.back, HEAD_Z.plate, BEVEL.plate, holes));
 }
 

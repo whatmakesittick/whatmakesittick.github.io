@@ -1,3 +1,4 @@
+import { FULL_TURN } from '@core/math';
 import type { StormState } from '../parts/skyState';
 
 export const MIX = { inflow: 74, tornado: 14, rear: 30, rain: 34 } as const;
@@ -18,8 +19,6 @@ export interface Family {
   readonly roomM: (spot: Spot) => number;
 }
 
-const TAU = Math.PI * 2;
-
 export function onArc(
   fromDeg: number,
   toDeg: number,
@@ -27,6 +26,6 @@ export function onArc(
   highM: number,
   share: number,
 ): Spot {
-  const turn = ((fromDeg + (toDeg - fromDeg) * share) * TAU) / 360;
+  const turn = ((fromDeg + (toDeg - fromDeg) * share) * FULL_TURN) / 360;
   return [Math.sin(turn) * awayM, highM, -Math.cos(turn) * awayM];
 }

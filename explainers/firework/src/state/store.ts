@@ -13,7 +13,7 @@ import type {
 } from '../ids';
 import { FUSE } from '../model/flight';
 import { BURST_FROM, CYCLE_UNITS, MOMENTS, MOMENT_STILLS, STILLS, phaseAt } from '../model/phases';
-import { prefersReducedMotion } from '../reducedMotion';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import { BASE_TIMELINE } from '../timeline';
 import { viewOf } from './derived';
 import { finaleStart, finaleStop, runFinale } from './finale';

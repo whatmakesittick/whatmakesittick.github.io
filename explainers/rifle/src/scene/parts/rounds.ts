@@ -1,6 +1,7 @@
 import { AdditiveBlending, BoxGeometry, Group, Sprite, SpriteMaterial } from 'three';
 import type { BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { FULL_TURN } from '@core/math';
 import { finishMesh, registered } from '@core/scene/meshes';
 import type { AssemblyState, ShotReading } from '../../ids';
 import { BULLET_SEAT_X, CARTRIDGE } from '../../model/layout';
@@ -49,7 +50,6 @@ interface RoundGroups {
   bullet?: EmphasisGroup;
 }
 
-const FULL_TURN = Math.PI * 2;
 const ENGRAVING_LIFT = 0.05;
 const FOLLOWER = { gap: 1.5, thickness: 2.4, clearance: 0.2 } as const;
 

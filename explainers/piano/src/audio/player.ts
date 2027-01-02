@@ -1,4 +1,4 @@
-import { lerp } from '@core/math';
+import { FULL_TURN, lerp } from '@core/math';
 import { DAMPER_TIME_CONSTANT_S, THUMP, dbToGain, toMs } from '../model';
 import type { NoteSpec } from '../model';
 
@@ -21,7 +21,6 @@ export const PHASE_STEPS = 16;
 const VOICE_LEVEL = 1;
 const SILENT = 0;
 const DECIBELS_PER_DECADE = 20;
-const FULL_TURN = 2 * Math.PI;
 const MONO = 1;
 const ignore = () => undefined;
 

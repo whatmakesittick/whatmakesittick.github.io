@@ -1,4 +1,5 @@
 import { Vector3 } from 'three';
+import { FULL_TURN } from '@core/math';
 import type { Field } from './field';
 import { annulusPoint, ease, planDirection, sheetIndex } from './valveFrame';
 import type { AnnulusLift, RingFrame } from './valveFrame';
@@ -60,7 +61,6 @@ interface Seam {
 
 const XYZ = 3;
 const SOLID_WEIGHT = 1e-6;
-const FULL_TURN = Math.PI * 2;
 
 function junctionPoint(valve: FlapValve): Vector3 {
   const { frame, shape } = valve;

@@ -8,7 +8,8 @@ import {
   OneMinusSrcAlphaFactor,
   ShaderMaterial,
 } from 'three';
-import { PLASMA, TAU } from '../constants';
+import { FULL_TURN } from '@core/math';
+import { PLASMA } from '../constants';
 
 export interface FlashState {
   readonly share: number;
@@ -73,7 +74,7 @@ void main() {
   bool flies = luck.z < STREAKS && uStill < 0.5;
   if (luck.x >= uShare || (vStreak > 0.5 && !flies)) return;
   float enclosed = 1.0 - pow(1.0 - spot.x, 1.0 / CROWDING);
-  float phi = spot.y * ${TAU.toFixed(5)}, theta = spot.z * ${TAU.toFixed(5)};
+  float phi = spot.y * ${FULL_TURN.toFixed(5)}, theta = spot.z * ${FULL_TURN.toFixed(5)};
   float across = SPREAD * sqrt(enclosed) * (1.0 - 0.5 * uDrift);
   float r = ${PLASMA.major.toFixed(2)} + across * cos(theta);
   vec3 place = vec3(sin(phi) * r, across * STRETCH * sin(theta) + uDrift, cos(phi) * r);
@@ -91,7 +92,7 @@ void main() {
     gl_Position = projectionMatrix * view;
     return;
   }
-  float up = way.x * 2.0 - 1.0, side = way.y * ${TAU.toFixed(5)};
+  float up = way.x * 2.0 - 1.0, side = way.y * ${FULL_TURN.toFixed(5)};
   vec3 dir = vec3(sqrt(1.0 - up * up) * vec2(cos(side), sin(side)), up).xzy;
   float head = REACH * smoothstep(0.0, 1.0, age), tail = head * smoothstep(0.1, 1.0, age);
   vec4 from = viewMatrix * vec4(place + dir * tail, 1.0), to = viewMatrix * vec4(place + dir * head, 1.0);

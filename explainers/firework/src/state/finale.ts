@@ -1,7 +1,7 @@
 import type { PlaybackState } from '@core/explainer';
 import { FINALE } from '../model/finale';
 import { CYCLE_UNITS, STILLS } from '../model/phases';
-import { prefersReducedMotion } from '../reducedMotion';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import { PRESETS } from './presets';
 import type { FireworkStore, FireworkStoreState } from './store';
 

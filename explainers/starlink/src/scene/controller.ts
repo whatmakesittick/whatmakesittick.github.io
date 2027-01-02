@@ -8,7 +8,7 @@ import type { SceneShell } from '@core/scene/shell';
 import { whenIdle } from '@core/scene/warmUp';
 import type { AreaShape, AssemblyState, CameraView, RegionId } from '../ids';
 import { ORBIT_HEIGHT_KM } from '../model/scale';
-import { prefersReducedMotion } from '../reducedMotion';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import { createAssembly } from './assembly';
 import type { Assembly } from './assembly';
 import { SHOTS, areaShape, cameraViews, withLabelRoom } from './cameraViews';

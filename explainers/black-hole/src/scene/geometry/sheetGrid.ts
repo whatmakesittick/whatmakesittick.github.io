@@ -1,11 +1,11 @@
 import { Color } from 'three';
+import { FULL_TURN } from '@core/math';
 import { HORIZON_RADIUS } from '../../model';
 import { THEME } from '../../theme';
 import { SHEET_LOOK } from '../constants';
 import { SHEET, sheetDepth } from '../layout';
 
 const XYZ = 3;
-const FULL_TURN = Math.PI * 2;
 const POINTS_PER_SEGMENT = 2;
 
 export interface SheetGrid {

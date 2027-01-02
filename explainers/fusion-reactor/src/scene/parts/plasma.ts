@@ -9,8 +9,8 @@ import {
   ShaderMaterial,
 } from 'three';
 import type { BufferGeometry } from 'three';
-import { clamp, smoothstep } from '@core/math';
-import { PLASMA, TAU } from '../constants';
+import { FULL_TURN, clamp, smoothstep } from '@core/math';
+import { PLASMA } from '../constants';
 import {
   inboardEdge,
   innerSurface,
@@ -123,7 +123,7 @@ void main() {
   float outer = step(0.5, vLayer) * step(vLayer, 1.5);
   if (vLayer < 0.5) soft *= 1.0 - uParted;
   float drift = 0.8 + 0.4 * wave(sin(vAt.x) * 2.0 + vLevel * 1.7 - uTime * 0.5);
-  float inlet = exp(-pow((mod(vAt.x - 0.9, ${TAU.toFixed(5)}) - 3.1416) * 1.3, 2.0));
+  float inlet = exp(-pow((mod(vAt.x - 0.9, ${FULL_TURN.toFixed(5)}) - 3.1416) * 1.3, 2.0));
   vec3 light = vec3(0.86, 0.07, 0.47) * uStart * soft * drift * (0.105 + 0.12 * inlet) * (1.0 + 0.9 * uParted);
   float high = abs(vLevel + 0.05 * sin(vAt.x * 2.0 + uTime));
   float lane = exp(-pow((high - 0.70) * 7.0, 2.0)) + 0.55 * exp(-pow((high - 1.0) * 11.0, 2.0));
@@ -148,7 +148,7 @@ function tagged(geometry: BufferGeometry, tag: number): BufferGeometry {
 }
 
 const ring = (profile: readonly Point[], tag: number) =>
-  tagged(revolve(profile, { from: 0, to: TAU, segments: SEGMENTS }), tag);
+  tagged(revolve(profile, { from: 0, to: FULL_TURN, segments: SEGMENTS }), tag);
 
 const HALO = 0.085;
 
