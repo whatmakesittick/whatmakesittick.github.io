@@ -286,7 +286,7 @@
     "coolAir": "ar resfriado pela chuva",
     "airRing": "anel de ar",
     "windRing": "vento mais forte",
-    "wallCloud": "nuvem-parede",
+    "wallCloud": "nuvem parede",
     "funnel": "funil",
     "rope": "corda",
     "radarTruck": "caminhão com radar",
@@ -298,7 +298,7 @@
     "roof": "telhado",
     "innerRoom": "cômodo pequeno do meio",
     "beam": "feixe do radar",
-    "hook": "eco em gancho",
+    "hook": "eco de gancho",
     "couplet": "par de velocidades"
   },
   "sections": {
@@ -318,7 +318,7 @@
     },
     "funnel": {
       "title": "O funil é só uma nuvem",
-      "p1": "São 16:11, e agora o tornado tem a cara que você esperava. Um funil escuro sai da nuvem-parede, a parte mais baixa da base da tempestade, e vai até o chão. Ele parece escuro porque você está olhando na direção do sol. Mas o que é que você está vendo? O vento não pode ser, porque o ar é invisível. Por isso, desenhamos linhas para o ar: as amarelas mostram o vento mais forte, e as do meio, o ar que desce. Já o funil é uma nuvem, feita de gotinhas de água como qualquer outra.",
+      "p1": "São 16:11, e agora o tornado tem a cara que você esperava. Um funil escuro sai da nuvem parede, a parte mais baixa da base da tempestade, e vai até o chão. Ele parece escuro porque você está olhando na direção do sol. Mas o que é que você está vendo? O vento não pode ser, porque o ar é invisível. Por isso, desenhamos linhas para o ar: as amarelas mostram o vento mais forte, e as do meio, o ar que desce. Já o funil é uma nuvem, feita de gotinhas de água como qualquer outra.",
       "p2": "Ele se forma porque, no meio de um tornado, a pressão do ar é mais baixa do que em volta. O ar que entra ali se expande e vai esfriando, até que o vapor de água vira gotinhas. O mesmo acontece mais acima, na base da nuvem. Por isso, o <strong>funil de condensação</strong>, como ele é chamado, é na verdade a base da nuvem puxada para baixo. Até onde ele desce depende da umidade do ar. O ar úmido só precisa esfriar um pouco para formar gotinhas, e o ar seco precisa esfriar bastante. A temperatura em que elas se formam se chama <strong>ponto de orvalho</strong>. Quanto maior a diferença entre a temperatura do ar e o ponto de orvalho, mais seco está o ar. Arraste o controle para mudar essa diferença.",
       "p3": "A cada grau a mais nessa diferença, a base da nuvem sobe cerca de 125 m, e o funil sobe junto, até não chegar mais ao chão. Mas repare no vento perto do chão: ele continua exatamente igual. Por isso, pode haver um tornado no chão mesmo que o funil termine bem lá em cima, ou que não exista funil nenhum. Às vezes, só a poeira girando denuncia o tornado. Este também começou sem funil. Aperte os três botões para ver o que aconteceu depois.",
       "p4": "Às 15:53, o tornado é só vento. Às 16:02, desce um funil fino, mas ele logo some. Só por volta das 16:06, 14 minutos depois do vento, o funil chega ao chão, e ali fica até o fim. Às 16:11, a parte de baixo dele tem cerca de 155 m de largura. Mas o vento mais forte sopra num anel de uns 400 m de diâmetro, bem fora do funil. Ou seja, se você estivesse logo ao lado do funil, ainda estaria dentro do tornado. E o que você veria se estivesse bem no meio dele?"
@@ -348,7 +348,7 @@
       "title": "Como o radar vê um tornado chegando",
       "p1": "Agora você está bem acima da tempestade, e o relógio voltou para 15:48, quatro minutos antes do tornado. A imagem colorida é o que um radar meteorológico vê. Ele emite ondas de rádio, e a chuva e o granizo devolvem uma pequena parte delas, como um eco. Ainda não há tornado, mas o radar mostra que a tempestade está girando. Foi por isso que o primeiro alerta pôde sair tão cedo.",
       "p2": "Quanto o radar consegue ver depende da distância. O feixe segue quase reto, enquanto a Terra se curva embaixo dele. Por isso, quanto mais longe ele vai, mais alto passa. A 60 km, está a cerca de 735 m de altura, mas a 200 km já está a cerca de 4,1 km e não consegue mais ver o que acontece perto do chão. O feixe também se alarga, e a imagem fica mais borrada. Arraste o controle para a direita para afastar o radar.",
-      "p3": "Agora arraste o controle todo para a esquerda. Na borda da tempestade aparece um gancho de chuva, porque o ar que gira enrola a chuva em volta de si. É o <strong>eco em gancho</strong>. Depois aperte “Vento”. A chuva em verde está se aproximando do radar, e a chuva em vermelho está se afastando. Onde as duas cores ficam lado a lado, o ar está girando. Os meteorologistas chamam isso de par de velocidades. De muito longe, só dá para ver uma mancha. O radar meteorológico de Cheyenne, a 65 km, estava perto o bastante para ver a tempestade girar. Mas o feixe dele passou pelo tornado mais ou menos na altura da base da nuvem, então não podia ver o tornado no chão. Foi por isso que os pesquisadores chegaram tão perto com seus caminhões.",
+      "p3": "Agora arraste o controle todo para a esquerda. Na borda da tempestade aparece um gancho de chuva, porque o ar que gira enrola a chuva em volta de si. É o <strong>eco de gancho</strong>. Depois aperte “Vento”. A chuva em verde está se aproximando do radar, e a chuva em vermelho está se afastando. Onde as duas cores ficam lado a lado, o ar está girando. Os meteorologistas chamam isso de par de velocidades. De muito longe, só dá para ver uma mancha. O radar meteorológico de Cheyenne, a 65 km, estava perto o bastante para ver a tempestade girar. Mas o feixe dele passou pelo tornado mais ou menos na altura da base da nuvem, então não podia ver o tornado no chão. Foi por isso que os pesquisadores chegaram tão perto com seus caminhões.",
       "p4": "Um alerta, portanto, quer dizer que o radar mostra sinais de um tornado ou que alguém viu um. Não quer dizer que ele vai com certeza chegar até você. Nos Estados Unidos, as pessoas costumam ter de 8 a 10 minutos, e em cerca de 7 de cada 10 alertas nenhum tornado aparece. Até o primeiro alerta deste dia conta como alarme falso: ele valia só até as 16:00 e, no registro oficial, este tornado só começa às 16:02, mais ou menos quando surgiu o primeiro funil. Àquela altura, o vento já soprava no chão havia uns dez minutos. Então leve todos os alertas a sério e descubra desde já como o serviço meteorológico da sua região avisa a população.",
       "p5": "Quando houver um alerta, ou se você vir um tornado, entre imediatamente em uma construção resistente. O melhor lugar é um porão. Se não houver, vá para o andar mais baixo e fique em um cômodo pequeno, no meio da construção e sem janelas. Lembre-se da nossa casa: foi esse cômodo que ficou de pé por mais tempo. Fique longe das janelas, agache-se e proteja a cabeça. Trailers, galpões, barracas e carros não são seguros. Se estiver de carro, dirija até a construção resistente mais próxima. Se não conseguir chegar, fique no carro, encolha-se abaixo da altura das janelas e proteja a cabeça, ou saia e deite-se em uma vala ou em outro ponto baixo do terreno. Nunca se abrigue debaixo de uma ponte ou de um viaduto. E não espere até ver um funil. O tornado é o vento, e o vento pode estar lá antes do funil."
     }
