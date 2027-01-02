@@ -7,10 +7,12 @@ import { mountRangeWidget } from '@core/ui/rangeWidget';
 import { chapterElement } from '@core/ui/sections';
 import { watch } from '@core/ui/subscribe';
 import { RECORD_IDS } from '../ids';
+import type { PresetId } from '../ids';
+import { REST_UNITS } from '../model/clock';
 import { GUST_RANGE } from '../model/damage';
 import { SPREAD_RANGE } from '../model/funnel';
 import { RADAR_RANGE, beamAt } from '../model/radar';
-import { DAY_CONE } from '../model/tornado';
+import { tornadoOf } from '../model/tornado';
 import { RING_RANGE, SWIRL_RANGE, ringAt, ringOfSlider } from '../model/vortex';
 import { SHEAR_RANGE } from '../model/wind';
 import type { Change, TornadoStore, TornadoStoreState } from '../state';
@@ -35,7 +37,6 @@ import {
   turnText,
   windText,
 } from './format';
-import { everyPicture } from './pictures';
 import { shownWidth, shownWind } from './readouts';
 
 const LEGEND_ROWS = '.radar-legend [data-signal]';
@@ -51,8 +52,8 @@ function rehearsing(store: TornadoStore, trials: readonly Change[]): TornadoStor
   return { ...store, rehearse };
 }
 
-function rehearsingAll(store: TornadoStore): TornadoStore {
-  return { ...store, rehearse: () => [...everyPicture(store)] };
+function dayIn(preset: PresetId, store: TornadoStore): readonly Change[] {
+  return store.rehearse().map(({ phase }) => ({ preset, held: false, phase }));
 }
 
 function mountStorm(root: Document, store: TornadoStore): Disposer {
@@ -88,21 +89,42 @@ function mountSpin(root: Document, store: TornadoStore): Disposer {
   });
 }
 
+function inChapter(id: PresetId, state: TornadoStoreState): TornadoStoreState {
+  if (state.preset === id) return state;
+  return { ...state, preset: id, held: true, phase: REST_UNITS[id] };
+}
+
+function funnelTexts(now: TornadoStoreState): readonly [funnel: string, wind: string] {
+  const state = inChapter('funnel', now);
+  const tornado = tornadoOf(state, state.phase);
+  const isOfTheDay = !state.held || state.phase !== REST_UNITS.funnel;
+  const wind = isOfTheDay ? windText(tornado.windMs) : sameWindText(tornado.windMs);
+  return [tipText(tornado), wind];
+}
+
 function mountFunnel(root: Document, store: TornadoStore): Disposer {
-  const trials = everyStep(SPREAD_RANGE).map((spreadC) => ({ spreadC }));
-  return mountRangeWidget(chapterElement(root, 'funnel'), rehearsing(store, trials), {
-    control: 'spread',
-    range: SPREAD_RANGE,
-    select: ({ spreadC }) => [spreadC] as const,
-    value: ([spreadC]) => spreadC,
-    format: ([spreadC]) => spreadText(spreadC),
-    set: (state, spreadC) => state.setSpread(spreadC),
-    readouts: {
-      spreadBase: ([spreadC]) => baseText(spreadC),
-      spreadFunnel: ([spreadC]) => tipText(spreadC),
-      spreadWind: () => sameWindText(DAY_CONE.windMs),
+  const trials = everyStep(SPREAD_RANGE).map((spreadC): Change => ({ preset: 'funnel', spreadC }));
+  return mountRangeWidget(
+    chapterElement(root, 'funnel'),
+    rehearsing(store, [...trials, ...dayIn('funnel', store)]),
+    {
+      control: 'spread',
+      range: SPREAD_RANGE,
+      select: (state) => [state.spreadC, ...funnelTexts(state)] as const,
+      value: ([spreadC]) => spreadC,
+      format: ([spreadC]) => spreadText(spreadC),
+      set: (state, spreadC) => state.setSpread(spreadC),
+      readouts: {
+        spreadBase: ([spreadC]) => baseText(spreadC),
+        spreadFunnel: ([, funnel]) => funnel,
+        spreadWind: ([, , wind]) => wind,
+      },
     },
-  });
+  );
+}
+
+function shownSwirl({ stand, record, swirl }: TornadoStoreState): number {
+  return stand === 'compare' && record === 'elReno' ? SWIRL_RANGE.max : swirl;
 }
 
 function mountInside(root: Document, store: TornadoStore): Disposer {
@@ -113,7 +135,7 @@ function mountInside(root: Document, store: TornadoStore): Disposer {
     mountRangeWidget(chapter, rehearsing(store, swirls), {
       control: 'swirl',
       range: SWIRL_RANGE,
-      select: ({ swirl }) => [swirl] as const,
+      select: (state) => [shownSwirl(state)] as const,
       value: ([swirl]) => swirl,
       format: ([swirl]) => swirlText('name', swirl),
       set: (state, swirl) => state.setSwirl(swirl),
@@ -148,9 +170,9 @@ function mountHouse(root: Document, store: TornadoStore): Disposer {
 }
 
 function mountEnd(root: Document, store: TornadoStore): Disposer {
-  return mountLiveReadouts(chapterElement(root, 'end'), rehearsingAll(store), {
-    endWidth: shownWidth,
-    endWind: shownWind,
+  return mountLiveReadouts(chapterElement(root, 'end'), rehearsing(store, dayIn('end', store)), {
+    endWidth: (state) => shownWidth(inChapter('end', state)),
+    endWind: (state) => shownWind(inChapter('end', state)),
   });
 }
 

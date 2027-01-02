@@ -135,7 +135,7 @@ describe('tornado controls', () => {
     (preset, control, value, key) => {
       mount(preset);
       slide(control, value);
-      expect(gauge('clock')).toBe(t(key));
+      expect(gauge('clock')).toBe(key === 'shown.ring' ? `15:50 · ${t(key)}` : t(key));
       store.getState().play();
       expect(gauge('clock')).toMatch(/^\d\d:\d\d$/);
       expect(slider(control).getAttribute('aria-valuetext')).toBe(
@@ -162,6 +162,24 @@ describe('tornado controls', () => {
     });
     slide('spread', 14);
     expect(lit('moment', SHOWN_MOMENT_IDS)).toEqual([]);
+  });
+
+  it('says in the box of the funnel what the gauge says', () => {
+    mount('funnel');
+    click('moment', 'windOnly');
+    expect([shown('spreadFunnel'), shown('spreadWind')]).toEqual([t('units.none'), gauge('wind')]);
+    click('moment', 'cone');
+    expect(shown('spreadFunnel')).toBe(t('units.funnel.ground'));
+    store.getState().applyPreset('house');
+    expect(shown('spreadWind')).toBe(about('sameWind', '220'));
+  });
+
+  it('describes El Reno and not the day while El Reno is shown', () => {
+    mount('inside');
+    click('record', 'elReno');
+    expect(shown('swirlWidth')).toBe(t('units.swirl.several.width'));
+    click('record', 'goshen');
+    expect(shown('swirlWidth')).toBe(t('units.swirl.hollow.width'));
   });
 
   it('lights either a place or a record, never both', () => {

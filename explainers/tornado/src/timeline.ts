@@ -13,11 +13,15 @@ const RANGES = Object.fromEntries(
   PHASE_IDS.map((id) => [id, { start: PHASE_SPANS[id][0], end: PHASE_SPANS[id][1] }]),
 ) as Readonly<Record<PhaseId, Pick<Phase, 'start' | 'end'>>>;
 
+const BETWEEN = ' · ';
 const PHASES = createPhases(PHASE_IDS, RANGES, THEME.phase);
 
 export function formatPhase(unit: number, picture: TornadoInputs = OPENING): string {
   const shown = shownOf(picture);
-  return shown === 'clock' ? timeText(minutesAt(unit)) : t(`shown.${shown}`);
+  const time = timeText(minutesAt(unit));
+  if (shown === 'clock') return time;
+  const name = t(`shown.${shown}`);
+  return shown === 'ring' ? `${time}${BETWEEN}${name}` : name;
 }
 
 export function describePhase(unit: number, picture: TornadoInputs = OPENING): string {

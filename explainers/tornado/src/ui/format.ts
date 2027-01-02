@@ -1,8 +1,8 @@
 import { formatFixed, formatNumber } from '@core/format';
 import { t } from '@core/i18n';
-import type { BeamReading, RecordId, RingReading } from '../ids';
+import type { BeamReading, RecordId, RingReading, TornadoReading } from '../ids';
 import { degreeOf, efStepOf, pushKgPerM2 } from '../model/damage';
-import { baseOf, funnelInAir } from '../model/funnel';
+import { baseOf } from '../model/funnel';
 import { METRES_PER_KM, kmhOf } from '../model/scale';
 import { stormKindOf } from '../model/storm';
 import { swirlKindOf } from '../model/vortex';
@@ -10,6 +10,7 @@ import { swirlKindOf } from '../model/vortex';
 const SECONDS_PER_MINUTE = 60;
 const MINUTES_FROM_S = 90;
 const TENTHS = 1;
+const HARDLY_THERE = 0.5;
 
 const STEP = {
   windKmh: 10,
@@ -86,8 +87,8 @@ export function baseText(spreadC: number): string {
   return t('units.aboutMetres', { value: whole(baseOf(spreadC), STEP.baseM) });
 }
 
-export function tipText(spreadC: number): string {
-  const { tipM } = funnelInAir(spreadC);
+export function tipText({ tipM, body }: Pick<TornadoReading, 'tipM' | 'body'>): string {
+  if (body < HARDLY_THERE) return t('units.none');
   if (tipM <= 0) return t('units.funnel.ground');
   return t('units.funnel.hangs', { value: whole(Math.max(tipM, STEP.tipM), STEP.tipM) });
 }
