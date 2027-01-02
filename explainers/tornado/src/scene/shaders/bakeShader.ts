@@ -89,7 +89,7 @@ void main() {
   vec2 hung = abs(p.xz - CURTAIN.xy) / CURTAIN.zw;
   rain += uCurtain * uForm.x * 1.5 * smoothstep(1., .55, hung.x) * smoothstep(1., .45, hung.y) * smoothstep(4200., 1800., p.y);
   vec2 showered = abs(p.xz - SHOWER.xy) / (SHOWER.zw * 1.25);
-  rain = mix(rain, 2.4 * smoothstep(1., .5, showered.x) * smoothstep(1., .4, showered.y) * smoothstep(3000., 1900., p.y), uGathered);
+  rain = mix(rain, 1.7 * smoothstep(1., .5, showered.x) * smoothstep(1., .4, showered.y) * smoothstep(3000., 1900., p.y), uGathered);
   gl_FragColor = vec4(body * .001, ice, rain, 1.);
 }
 `;

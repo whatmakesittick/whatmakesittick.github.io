@@ -126,6 +126,7 @@ uniform float uLowTurn;
 uniform float uRise;
 uniform float uWetness;
 uniform vec4 uForm;
+uniform float uGathered;
 const mat3 ASKEW = mat3(.74, .48, -.47, -.35, .87, .34, .57, -.09, .81);
 const mat3 ACROSS = mat3(.36, -.8, .48, .48, .6, .64, -.8, 0., .6);
 const float BULGE = 640.;
@@ -305,7 +306,8 @@ float rainAt(vec3 p, float rain, float grain) {
   vec3 q = vec3(p.x - p.y * .2, p.y * .14 + uStormTime * 1.2, p.z + p.y * .06);
   float sheet = noiseAt(q / 5200., grain / 5200.).g;
   float streak = noiseAt(q.zyx * vec3(1., .3, 1.) / 1300. + .3, grain / 1300.).g;
-  return rain * clamp(1. + (sheet - .5) * 3. + (streak - .5) * 1.8, .1, 2.6) * .0007 * uWetness;
+  float drawn = 1. + .8 * uGathered;
+  return rain * clamp(1. + ((sheet - .5) * 3. + (streak - .5) * 1.8) * drawn, .1, 2.6) * .0007 * uWetness;
 }
 Field fieldAt(vec3 p, float grain, float rise) {
   vec4 storm = stormAt(p);

@@ -32,6 +32,7 @@ const vec3 HIGHSKY = vec3(.3, .46, .8);
 const vec3 DEEP_TONE = vec3(.74, .88, 1.08);
 const vec3 RAIN_TONE = vec3(.72, .84, 1.);
 const vec3 SHOWER_TONE = vec3(.36, .46, .6);
+const vec3 GREY_TONE = vec3(.95, .74, .58);
 const vec3 CURTAIN_TONE = vec3(.2, .33, .55);
 const vec3 DUST_TONE = vec3(.44, .355, .265);
 const vec3 RIM_TONE = vec3(.62, .92, 1.25);
@@ -42,7 +43,6 @@ const float RAIN_STRIDE = 1500.;
 const float SOFT_SKIN = .032;
 const float RIM = 110.;
 uniform vec2 uRims;
-uniform float uGathered;
 uniform float uThread;
 const vec2 THREAD_TONE = vec2(.08, .16);
 const float THREAD_LOSS = 5.;
@@ -92,6 +92,13 @@ vec3 wallLight(vec3 p, float crease) {
   return top > 0. ? mix(own, ceilingLight(p), top * .85) : own;
 }
 float pathLight(float depth) { return .74 * exp(-depth) + .2 * exp(-depth * .28) + .06 * exp(-depth * .07); }
+const float WALL_RIM = .0035;
+float wallRim(vec3 p) {
+  float away = length(p.xz - uAxis.zw) / uWall.x;
+  if (away > 1.15) return 0.;
+  float above = (p.y - uUp.x + uWall.y * smoothstep(1.12, .62, away)) / 55.;
+  return WALL_RIM * exp(-above * above) * mix(.16, 1., smoothstep(.62, .95, away)) * smoothstep(1.15, 1.05, away);
+}
 void main() {
   vec2 at = (floor(gl_FragCoord.xy) * uStride + uOffset + .5) / uWhole * 2. - 1.;
   vec4 end = uRays * vec4(at, 1., 1.);
@@ -215,7 +222,8 @@ void main() {
       float wide = RIM * mix(1., .25, field.skin);
       float shell = exp(-field.rim * field.rim / (wide * wide));
       float slope = clamp(abs(stormAt(p + d * 260.).r * 1000. - stormAt(p - d * 260.).r * 1000.) / 520., 0., 1.);
-      rim = shell * .0015 * uGlass * smoothstep(uRims.x, uRims.y, t) * mix(.06, 1., pow(1. - slope, 3.)) * (1. - .5 * field.ice);
+      rim = shell * .0015 * uGlass * smoothstep(uRims.x, uRims.y, t) * mix(.06, 1., pow(1. - slope, 3.)) * (1. - .5 * field.ice) * mix(1., .42, uGathered);
+      if (uGathered > 0.) rim += uGathered * uGlass * wallRim(p);
       if (uInside < .5 && p.y < uFunnel.w && p.y > uFunnel.z && field.gap < 200.) {
         float round_ = radiusAt(p.y);
         float skinned_ = (length(p.xz - axisAt(p.y)) - round_ * .92) / (round_ * .16 + 6.);
@@ -265,7 +273,7 @@ void main() {
         vec3 gap = p - uFlash.xyz;
         white += vec3(.72, .8, 1.) * mix(.35, 1.5, field.crease) * uFlash.w * exp(-dot(gap, gap) / (uFlashWide * uFlashWide));
       }
-      vec3 own = white * loss + white * DUST_TONE * dust + (warmth * sun * .8 * glint + air * .9) * mix(mix(SHOWER_TONE, RAIN_TONE, uForm.x), CURTAIN_TONE, uCurtain) * rain;
+      vec3 own = white * loss + white * DUST_TONE * dust + (warmth * sun * .8 * glint + air * .9) * mix(mix(mix(SHOWER_TONE, RAIN_TONE, uForm.x), CURTAIN_TONE, uCurtain), GREY_TONE, uGathered) * rain;
       vec3 tone = (own * mix(vec3(1.), DUSK_CLOUD, uGlass) + RIM_TONE * rim) / whole;
       float take = 1. - exp(-whole * stride);
       light += clear * take * tone;

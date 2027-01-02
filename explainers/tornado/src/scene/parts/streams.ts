@@ -32,7 +32,7 @@ const RIBBONS = {
   full: { flow: 6400, ring: 180, sinking: 90, pieces: 18, leastPixels: 1.05 },
 } as const;
 type Ribbons = (typeof RIBBONS)[Quality];
-const FAMILY_IDS = ['inflow', 'tornado', 'rear', 'rain'] as const;
+const FAMILY_IDS = ['rear', 'rain', 'inflow', 'tornado'] as const;
 const SHARES = { inflow: 0.31, tornado: 0.16, rear: 0.27, rain: 0.26 } as const;
 const CLOSE = { atM: 30_000, least: 0.3 } as const;
 const ENDS = 0.96;

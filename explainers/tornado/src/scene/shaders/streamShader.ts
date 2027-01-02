@@ -31,6 +31,7 @@ const float TAIL = .065;
 const float RING_TAIL = .085;
 const float LOOSE_TAIL = .8;
 const float SEEN_IN_FUNNEL = .35;
+const float FEW_WARM = .5;
 vec4 tap(float point, float last) { return texelFetch(uPaths, ivec2(int(clamp(point, 0., last)), int(aKind.y)), 0); }
 vec4 pathAt(float along) {
   float last = float(textureSize(uPaths, 0).x - 1);
@@ -79,7 +80,7 @@ void main() {
   vec2 way = (next.xy / max(next.w, .1) - last.xy / max(last.w, .1)) / uPixel;
   way = normalize(way + vec2(1e-5, 0.));
   float body = smoothstep(0., .55, position.x) * smoothstep(1., .9, position.x);
-  float wide = clamp((flows ? 30. : 7.) * projectionMatrix[1][1] / max(clip.w, 1.) / uPixel.y, uLeast, uLeast * 2.) * mix(.35, 1., body);
+  float wide = clamp((flows ? mix(30., 13., uGathered) : 7.) * projectionMatrix[1][1] / max(clip.w, 1.) / uPixel.y, uLeast, uLeast * 2.) * mix(.35, 1., body);
   clip.xy += vec2(-way.y, way.x) * position.y * wide * uPixel * clip.w;
   gl_Position = clip.w < 1. ? vec4(0., 0., 2., 1.) : clip;
   vSide = position.y;
@@ -94,6 +95,12 @@ void main() {
     float high = max(cameraPosition.y * .6, uBase * TALL);
     float open = smoothstep(AWAY.x, AWAY.y, apart) * smoothstep(high, high * .5, here.y);
     ends *= mix(open, 1., smoothstep(.45, 1., uNear));
+  }
+  if (flows && uGathered > 0.) {
+    float away = length(here.xz);
+    float few = step(fract(aSeed.w * 13.7), mix(1., FEW_WARM, smoothstep(500., 1300., away)));
+    float rises = mix(1., smoothstep(420., 120., here.y), smoothstep(900., 500., away));
+    ends *= mix(1., smoothstep(6000., 2400., away) * (aKind.x < .5 ? few : rises), uGathered);
   }
   vShown = body * ends * (.45 + .55 * fract(aSeed.w * 7.3)) * (sinks ? uShown.w : ring ? uShown.z : aKind.x > .5 ? uShown.y : uShown.x);
   vTone = sinks ? SINKING : ring ? RING : aKind.x > .5 ? COOL : mix(WARM, WARM_HIGH, smoothstep(5000., 11000., here.y));
