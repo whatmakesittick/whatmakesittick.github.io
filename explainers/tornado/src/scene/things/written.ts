@@ -26,11 +26,15 @@ export class Written {
 
   constructor(says: () => string, beside: Beside, style: Partial<CSSStyleDeclaration> = {}) {
     this.says = says;
-    const [x, y] = BESIDE[beside];
-    this.object.center.set(x, y);
+    this.stand(beside);
     Object.assign(this.object.element.style, STYLE, style);
     this.stopTranslating = onLanguageChanged(() => this.write());
     this.write();
+  }
+
+  stand(beside: Beside): void {
+    const [x, y] = BESIDE[beside];
+    this.object.center.set(x, y);
   }
 
   write(): void {

@@ -7,13 +7,13 @@ import {
   FloatType,
 } from 'three';
 import type { IUniform } from 'three';
+import type { Steps } from '@core/scene/pacing';
 import type { RadarReading, SignalId } from '../../../ids';
-import { RAIN_CODE, WIND_CODE, radarKey } from '../../../model';
+import { MOST_COLUMNS, RAIN_CODE, WIND_CODE, paintRows, radarKey } from '../../../model';
+import type { RadarPicture } from '../../../model';
 import { RAIN_SCALE, WIND_SCALE } from '../../../theme';
 import type { ScaleStop } from '../../../theme';
 import { lightFor } from '../developed';
-import { MOST_COLUMNS, paintRows } from './painter';
-import type { Painting } from './painter';
 
 const CODES = 256;
 const REST_MS = 120;
@@ -70,8 +70,7 @@ export class RadarScreen {
   };
   private wanted: RadarReading | null = null;
   private shownKey = '';
-  private work: { key: string; signal: SignalId; rows: Generator<void, Painting, void> } | null =
-    null;
+  private work: { key: string; signal: SignalId; rows: Steps<RadarPicture> } | null = null;
   private startedMs = -Infinity;
 
   constructor() {

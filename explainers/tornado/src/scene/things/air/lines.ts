@@ -17,6 +17,7 @@ const PER_LINE = 3;
 export class PixelLines {
   readonly mesh: Mesh;
   private readonly pixel = new Vector2(1, 1);
+  private readonly shown = { value: 1 };
   private readonly geometry = strip(1);
   private readonly material: ShaderMaterial;
   private readonly attributes: Readonly<
@@ -36,7 +37,7 @@ export class PixelLines {
       depthTest: false,
       vertexShader: LINE_VERTEX,
       fragmentShader: LINE_FRAGMENT,
-      uniforms: { uPixel: { value: this.pixel } },
+      uniforms: { uPixel: { value: this.pixel }, uShare: this.shown },
     });
     this.mesh = new Mesh(this.geometry, this.material);
     this.mesh.name = name;
@@ -44,6 +45,10 @@ export class PixelLines {
     this.mesh.raycast = () => undefined;
     this.mesh.renderOrder = LAYERS.marks;
     this.mesh.onBeforeRender = (renderer) => fitPixel(this.pixel, renderer);
+  }
+
+  set share(share: number) {
+    this.shown.value = share;
   }
 
   draw(lines: readonly Line[]): void {

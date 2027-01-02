@@ -3,7 +3,7 @@ import { LAND_GLSL } from '../../geometry/land';
 import { f } from '../../shaders/text';
 import { THING_LIGHT_GLSL } from '../lightShader';
 
-const NEAR_PAINT = { from: 3000, to: 26_000 } as const;
+const NEAR_PAINT = { from: 9000, to: 26_000 } as const;
 
 export const RADAR_GLSL = /* glsl */ `
 uniform sampler2D uCodes;

@@ -57,6 +57,7 @@ void main() {
 
 export const ARROW_FRAGMENT = /* glsl */ `
 ${TONES_GLSL}
+uniform float uShare;
 varying vec2 vAt;
 varying vec4 vShape;
 varying float vPixel;
@@ -82,7 +83,7 @@ void main() {
   vec3 n = normalize(vSideWay * v + vToEye * sqrt(max(1. - v * v, 0.)) + (onHead ? vWay * .4 : vec3(0.)));
   float lit = smoothstep(-.35, .75, dot(n, LAMP));
   vec3 tone = vKind > .5 ? ARROW_SHADE : mix(ARROW_SHADE, ARROW_TONE, lit);
-  float share = max(inside, around * .42) * (vKind > .5 ? .75 : 1.);
+  float share = max(inside, around * .42) * (vKind > .5 ? .75 : 1.) * uShare;
   gl_FragColor = vec4(mix(vec3(.02, .03, .05), tone, inside) * share, share);
 }
 `;
@@ -113,13 +114,14 @@ void main() {
 
 export const LINE_FRAGMENT = /* glsl */ `
 ${TONES_GLSL}
+uniform float uShare;
 varying vec3 vLook;
 varying vec2 vAt;
 void main() {
   float half_ = vLook.x * .5;
   float away = abs(vAt.y) - half_;
   float core = smoothstep(.5, -.5, away);
-  float share = vLook.y * max(core, .4 * smoothstep(1.8, 0., away));
+  float share = uShare * vLook.y * max(core, .4 * smoothstep(1.8, 0., away));
   if (vLook.z > 0.) share *= step(fract(vAt.x * vLook.z), .55);
   if (share <= .01) discard;
   gl_FragColor = vec4(mix(vec3(.01, .02, .04), LINE_TONE, core) * share, share);

@@ -10,7 +10,7 @@ import {
 } from 'three';
 import { clamp, smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
-import { HOUSE_AT, QUIET_GUST_KMH, placeOf } from '../../../model';
+import { FLIGHT_KMH, HOUSE_AT, QUIET_GUST_KMH, placeOf } from '../../../model';
 import type { HousePiece } from '../../../model';
 import type { PieceKind } from '../../../ids';
 import { Passage } from '../follower';
@@ -30,7 +30,6 @@ const LITTER = { software: 300, small: 700, full: 1400 } as const;
 const RUBBLE = { software: 260, small: 620, full: 1100 } as const;
 const HEAPS = { from: 196, to: 226 } as const;
 const ROWS = 3;
-const FLIGHT_KMH = 14;
 const FLIGHT_S = { least: 0.45, perMetre: 0.012, more: 0.35 } as const;
 const STRAINS_KMH = 26;
 const SWEEPS = { from: 300, to: 322 } as const;
