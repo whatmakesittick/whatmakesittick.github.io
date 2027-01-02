@@ -45,5 +45,3 @@ export const FINISHES = {
     metalness: 0,
   },
 } as const satisfies Record<string, MaterialFinish>;
-
-export type Finish = keyof typeof FINISHES;

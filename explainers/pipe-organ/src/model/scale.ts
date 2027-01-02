@@ -54,8 +54,6 @@ export const DIAMETER_SHARE: Readonly<Record<FamilyId, number>> = {
   reed: 1.2,
 };
 
-export const REED_THROAT_SHARE = 0.3;
-
 export interface PipeSize {
   diameterM: number;
   footM: number;

@@ -19,8 +19,6 @@ export const PART_INFO: Record<PartId, PartInfo> = {
   bobbinThread: { labelKey: 'parts.bobbinThread', side: 'right' },
 };
 
-export const PART_IDS = Object.keys(PART_INFO) as PartId[];
-
 export const LABEL_PRIORITY: readonly PartId[] = [
   'handwheel',
   'spool',

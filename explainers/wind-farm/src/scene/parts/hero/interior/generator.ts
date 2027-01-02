@@ -98,5 +98,3 @@ export function buildGenerator(context: PartContext, parent: Object3D): void {
     partMesh(context, fittings, 'generator', 'castIron'),
   );
 }
-
-export const TERMINAL_BOX_TOP = AXIS_Y + TERMINAL_BOX.y[1];

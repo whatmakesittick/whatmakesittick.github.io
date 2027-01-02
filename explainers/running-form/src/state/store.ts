@@ -1,4 +1,4 @@
-import type { ExplainerStore, Playback, PlaybackState, Timeline } from '@core/explainer';
+import type { ExplainerStore, Playback, Timeline } from '@core/explainer';
 import { clamp } from '@core/math';
 import { createExplainerStore } from '@core/store';
 import type { ArmsId, LookId, PaceId, PresetId, ViewOptions } from '../ids';
@@ -21,7 +21,6 @@ export interface RunOwnActions {
   setLookFrom(look: LookId): void;
 }
 
-export type RunState = PlaybackState & RunFields;
 export type RunStoreState = Playback & RunFields & RunOwnActions;
 export type RunStore = ExplainerStore<RunStoreState>;
 

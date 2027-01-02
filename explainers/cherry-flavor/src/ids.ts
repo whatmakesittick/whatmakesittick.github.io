@@ -41,12 +41,6 @@ export const PART_IDS = [...HEAD_PART_IDS, ...TONGUE_PART_IDS, ...MOLECULE_PART_
 
 export type PartId = (typeof PART_IDS)[number];
 
-export type HeadPartId = (typeof HEAD_PART_IDS)[number];
-
-export type TonguePartId = (typeof TONGUE_PART_IDS)[number];
-
-export type MoleculePartId = (typeof MOLECULE_PART_IDS)[number];
-
 function scaleOfParts<T extends PartId>(ids: readonly T[], scale: ScaleId): Record<T, ScaleId> {
   return Object.fromEntries(ids.map((id) => [id, scale])) as Record<T, ScaleId>;
 }
@@ -113,8 +107,6 @@ export const PERCEPT_IDS = [
 export type PerceptId = (typeof PERCEPT_IDS)[number];
 
 export const NOSE_CHOICE_IDS = ['open', 'pinched'] as const;
-
-export type NoseChoiceId = (typeof NOSE_CHOICE_IDS)[number];
 
 export const CHAPTER_ACTION_IDS = ['scale', 'nose', 'food', 'sniff', 'recipe'] as const;
 

@@ -62,8 +62,6 @@ export type PresetId = (typeof PRESET_IDS)[number];
 
 export const MIX_CHOICE_IDS = ['again'] as const;
 
-export type MixChoiceId = (typeof MIX_CHOICE_IDS)[number];
-
 export const CHAPTER_ACTION_IDS = ['scale', 'mix'] as const;
 
 export type ChapterActionId = (typeof CHAPTER_ACTION_IDS)[number];

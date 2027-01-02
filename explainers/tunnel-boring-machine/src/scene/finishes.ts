@@ -47,5 +47,3 @@ export const FINISH = {
   lamp: { ...GLOW, color: THEME.lampWarm, emissive: THEME.lampWarm },
   hullPaint: { ...PAINT, color: '#2f3a44' },
 } as const satisfies Record<string, MaterialFinish>;
-
-export type FinishId = keyof typeof FINISH;

@@ -25,5 +25,3 @@ export const FINISH = {
   safetyYellow: { ...PAINT, color: '#d9aa2a', roughness: 0.5 },
   concrete: { color: THEME.hallFloor, roughness: 0.3, metalness: 0, envMapIntensity: 0.6 },
 } as const satisfies Record<string, MaterialFinish>;
-
-export type FinishId = keyof typeof FINISH;

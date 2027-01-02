@@ -18,8 +18,6 @@ export const PART_INFO: Record<PartId, PartInfo> = {
   focusKnob: { labelKey: 'parts.focusKnob', side: 'right' },
 };
 
-export const PART_IDS = Object.keys(PART_INFO) as PartId[];
-
 export const LABEL_PRIORITY: readonly PartId[] = [
   'objective',
   'eyepiece',

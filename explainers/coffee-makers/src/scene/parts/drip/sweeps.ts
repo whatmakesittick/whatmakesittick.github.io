@@ -2,7 +2,6 @@ import { Vector2 } from 'three';
 import type { BufferGeometry, Curve, Vector3 } from 'three';
 import { FULL_TURN, toRadians } from '@core/math';
 import { MeshBuilder } from '../../geometry/meshBuilder';
-import { halfSolid } from '../../geometry/revolve';
 import type { Profile, ProfilePoint } from '../../geometry/revolve';
 
 export interface SectionFrame {
@@ -12,7 +11,6 @@ export interface SectionFrame {
 }
 
 const CREASE = Math.cos(toRadians(35));
-const CAP_STEPS = 6;
 
 export function tube(
   curve: Curve<Vector3>,
@@ -83,15 +81,4 @@ export function sweepSection(
     rows.slice(1).forEach(([a, b], row) => builder.quad(rows[row][0], rows[row][1], b, a));
   });
   return builder.build();
-}
-
-export function halfCapsule(radius: number, length: number): BufferGeometry {
-  const half = length / 2 - radius;
-  const cap = (sign: number) =>
-    Array.from({ length: CAP_STEPS + 1 }, (_, step) => {
-      const angle = (Math.PI / 2) * (step / CAP_STEPS);
-      return [radius * Math.sin(angle), sign * (half + radius * Math.cos(angle))] as const;
-    });
-  const profile: Profile = [...cap(-1), ...cap(1).reverse()];
-  return halfSolid(profile, { sides: 12 });
 }

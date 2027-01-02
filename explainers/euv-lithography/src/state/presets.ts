@@ -2,8 +2,6 @@ import type { ScenePreset } from '@core/scene/presetBinder';
 import type { CameraView, PartId, PresetId, ViewOptions } from '../ids';
 import { DEFAULT_SPEED, MOMENTS } from '../model';
 
-export type ChapterControls = Record<string, never>;
-
 export interface Preset extends ScenePreset<PartId, CameraView> {
   view: Partial<ViewOptions>;
 }

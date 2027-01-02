@@ -1,4 +1,4 @@
-import type { ExplainerStore, Playback, PlaybackState, Timeline } from '@core/explainer';
+import type { ExplainerStore, Playback, Timeline } from '@core/explainer';
 import { clamp } from '@core/math';
 import { createExplainerStore } from '@core/store';
 import type { BodyId, NoseStepId, OxygenSubjectId, PresetId, ViewOptions } from '../ids';
@@ -25,7 +25,6 @@ export interface WhaleOwnActions {
   setDepthMark(mark: DepthMarkId): void;
 }
 
-export type WhaleState = PlaybackState & WhaleFields;
 export type WhaleStoreState = Playback & WhaleFields & WhaleOwnActions;
 export type WhaleStore = ExplainerStore<WhaleStoreState>;
 

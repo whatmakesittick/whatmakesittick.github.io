@@ -104,13 +104,6 @@ export function mergeParts(parts: readonly BufferGeometry[]): BufferGeometry {
   return merged;
 }
 
-export function repeatAlongX(
-  make: (x: number) => BufferGeometry,
-  positions: readonly number[],
-): BufferGeometry {
-  return mergeParts(positions.map(make));
-}
-
 export function boxProjectUVs(geometry: BufferGeometry, metresPerRepeat: number): BufferGeometry {
   const position = geometry.getAttribute('position');
   const normal = geometry.getAttribute('normal');
@@ -140,8 +133,6 @@ export function extrudeAlongZ(shape: Shape, start: number, end: number): BufferG
   geometry.translate(0, 0, start);
   return geometry;
 }
-
-export const sideShape = profileShape;
 
 export function cylinderBetween(
   from: Vector3,

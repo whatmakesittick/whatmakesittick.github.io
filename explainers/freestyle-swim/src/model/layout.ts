@@ -1,12 +1,9 @@
 import type { RegionSpec } from '@core/scene/regions';
 import type { RegionId } from '../ids';
 
-export const POOL_LENGTH_M = 50;
 export const LANE_WIDTH_M = 2.5;
 export const WATER_DEPTH_M = 2.5;
-export const FLOAT_M = 0.15;
 export const SCROLL_PERIOD_M = 0.3;
-export const SLICE_HALF_LENGTH_M = 4;
 export const LANE_LINE_WIDTH_M = 0.2;
 export const ROPE_Z_M = LANE_WIDTH_M / 2;
 

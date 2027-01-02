@@ -15,7 +15,6 @@ export const WEDGE_ARC: Arc = {
   end: WEDGE_CENTRE + WEDGE_SPAN / 2,
 };
 export const REST_ARC: Arc = { start: WEDGE_ARC.end, end: WEDGE_ARC.start + FULL_TURN };
-export const FULL_ARC: Arc = { start: 0, end: FULL_TURN };
 
 export function isInWedge(angle: number): boolean {
   const offset = Math.atan2(Math.sin(angle - WEDGE_CENTRE), Math.cos(angle - WEDGE_CENTRE));

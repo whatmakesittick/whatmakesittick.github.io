@@ -1,4 +1,4 @@
-import { CASE, PLATE, SOUNDBOARD, STRINGS, TUNING_PINS } from '../../../model';
+import { PLATE, SOUNDBOARD, STRINGS, TUNING_PINS } from '../../../model';
 
 export const STRING_RADIUS = { steel: 0.0008, tenor: 0.0009, core: 0.0009, wound: 0.002 } as const;
 
@@ -67,5 +67,3 @@ export const BOARD = {
 } as const;
 
 export const BELLY_RAIL = { depth: 0.06, bottom: 0.72 } as const;
-
-export const RIM_INNER = CASE.rimThickness;

@@ -8,7 +8,7 @@ import type { SceneTextures } from '@core/scene/textures';
 import type { AnchorId, AssemblyState, PartId, Point } from '../../ids';
 import { boxCentre } from '../../model';
 import type { BoxSpec } from '../../model';
-import { FINISHES, PART_FINISHES } from '../finishes';
+import { FINISHES } from '../finishes';
 import type { Finish } from '../finishes';
 import type { OutageSample } from './outage';
 
@@ -53,17 +53,6 @@ export function sceneAnchor(
   return anchor;
 }
 
-export function partMesh(
-  context: PartContext,
-  geometry: BufferGeometry,
-  part: PartId,
-  finish: Finish = PART_FINISHES[part],
-): Mesh {
-  const mesh = finishMesh(context, geometry, part, FINISHES[finish]);
-  mesh.name = part;
-  return mesh;
-}
-
 export function groupMesh(
   context: PartContext,
   geometry: BufferGeometry,
@@ -92,17 +81,6 @@ export function instancesOf(
   mesh.count = matrices.length;
   matrices.forEach((matrix, index) => mesh.setMatrixAt(index, matrix));
   return boundInstances(mesh);
-}
-
-export function instancedMesh(
-  context: PartContext,
-  geometry: BufferGeometry,
-  group: EmphasisGroup,
-  finish: Finish,
-  matrices: readonly Matrix4[],
-): InstancedMesh {
-  const material = context.materials.get(group, FINISHES[finish]);
-  return instancesOf(context, geometry, material, matrices);
 }
 
 export function placement(position: Point, scale: Point = [1, 1, 1], yaw = 0): Matrix4 {

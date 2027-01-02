@@ -79,8 +79,6 @@ export const FUSELAGE_STATIONS: readonly FuselageStation[] = [
 
 export const FUSELAGE_SECTION_EXPONENT = 2.5;
 
-export const CANOPY = { front: 2.75, back: 0.8, sideFront: 1.6, sideBack: -0.4 } as const;
-
 export const WING = {
   rootLeadingEdge: 1.45,
   tipLeadingEdge: 1.05,
@@ -125,10 +123,6 @@ export const BATTERY_PACKS: readonly Segment[] = [-1, 1].flatMap((side) => [
   { from: [0.95, 0.7, side * 0.7], to: [0.95, 0.92, side * 1.25], radius: 0.06 },
   { from: [0.95, 0.94, side * 1.45], to: [0.95, 1.02, side * 2.0], radius: 0.06 },
 ]);
-
-export function sideOf(station: StationId): Side {
-  return STATIONS[station].side;
-}
 
 function mirror([x, y, z]: Point, side: Side): Point {
   return [x, y, z * side];
@@ -180,14 +174,6 @@ export function podSegment(station: StationId, tiltDeg: number): Segment {
     from: along(hingeOf(station), axis, -spec.tailBehind),
     to: along(hub, axis, spec.noseAhead),
     radius: spec.radius,
-  };
-}
-
-export function nacelleSegment(side: Side): Segment {
-  return {
-    from: [INBOARD_NACELLE.back, INBOARD_NACELLE.axisY, side * INBOARD_NACELLE.z],
-    to: [INBOARD_NACELLE.front, INBOARD_NACELLE.axisY, side * INBOARD_NACELLE.z],
-    radius: INBOARD_NACELLE.noseRadius,
   };
 }
 

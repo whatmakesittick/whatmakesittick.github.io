@@ -10,5 +10,3 @@ export const PART_INFO: Record<PartId, PartInfo> = {
   tailRotor: { labelKey: 'parts.tailRotor', side: 'left' },
   skids: { labelKey: 'parts.skids', side: 'left' },
 };
-
-export const PART_IDS = Object.keys(PART_INFO) as PartId[];

@@ -1,4 +1,4 @@
-import type { ExplainerStore, Playback, PlaybackActions, PlaybackState } from '@core/explainer';
+import type { ExplainerStore, Playback, PlaybackState } from '@core/explainer';
 import { createExplainerStore } from '@core/store';
 import { ENGINE_SPECS, withCompressionRatio } from '../model';
 import type { EngineLayout, EngineSpec, EngineType } from '../model';
@@ -21,7 +21,6 @@ export interface EngineOwnActions {
 }
 
 export type EngineState = PlaybackState & EngineFields;
-export type EngineActions = PlaybackActions & EngineOwnActions;
 export type EngineStoreState = Playback & EngineFields & EngineOwnActions;
 export type EngineStore = ExplainerStore<EngineStoreState>;
 

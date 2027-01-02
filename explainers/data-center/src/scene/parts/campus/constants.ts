@@ -1,5 +1,5 @@
 import type { Point } from '../../../ids';
-import { BUILDING, GENSET, GENSETS, ROOF_Y, WALL_THICKNESS } from '../../../model';
+import { BUILDING, GENSETS, ROOF_Y, WALL_THICKNESS } from '../../../model';
 
 export const GRASS_Y = -0.12;
 export const YARD_Y = -0.06;
@@ -35,4 +35,3 @@ export const GENSET_STACK_TIPS: readonly Point[] = GENSETS.map(({ base: [x, , z]
 ]);
 
 export const GENSET_SHAKE_M = 0.008;
-export const GENSET_LENGTH_M = GENSET.width;

@@ -16,7 +16,7 @@ import type { Finish } from '../../finishes';
 import { mesh } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 import { boltHead, facing, vector, washerAlongX } from '../kit';
-import { BEVEL_M, BOLT_M } from './dims';
+import { BOLT_M } from './dims';
 
 export type Axis = 'x' | 'y' | 'z';
 export type Cell = [number, number, number];
@@ -93,10 +93,6 @@ export function slab(min: Point, max: Point, radius = 0): BufferGeometry {
   const geometry =
     round > 0 ? new RoundedBoxGeometry(...size, BEVEL_SEGMENTS, round) : new BoxGeometry(...size);
   return geometry.translate(...centre);
-}
-
-export function bevelled(min: Point, max: Point): BufferGeometry {
-  return slab(min, max, BEVEL_M);
 }
 
 export function rod(

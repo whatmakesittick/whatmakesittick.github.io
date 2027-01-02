@@ -18,18 +18,15 @@ export const NECK_START = -0.62;
 export const NECK_R = 0.11;
 export const SKIN_GAP = 0.035;
 export const HEAD_STEPS = 8;
-export const WALL_STEPS = 2;
 
 export const WINDOW = { x0: -3.3, x1: -2.7, half: 0.32 } as const;
 export const STREAM_SLOT = 0.1;
 
 export const FOCUS_X = waypoint('focus')[0];
-export const PLASMA_X = waypoint('plasma')[0];
 export const [BOX_X, BOX_Y, BOX_Z] = BEAM_TRANSPORT[1];
 export const BOX_SIZE = 0.4;
 export const TUBE_R = 0.12;
 export const ROOF_Y = DRIVE_LASER_ROOM.centre[1] + DRIVE_LASER_ROOM.size[1] / 2;
-export const ROOM_CENTRE_X = DRIVE_LASER_ROOM.centre[0];
 
 export const COLLECTOR_RIM_R = COLLECTOR.rimRadius;
 export const COLLECTOR_APEX_X = COLLECTOR.apexX;

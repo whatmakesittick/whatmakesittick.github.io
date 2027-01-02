@@ -26,14 +26,6 @@ export function exhaustLift(angle: number, spec: EngineSpec): number {
   return valveLift(angle, exhaustOpen, exhaustClose, spec.maxValveLift);
 }
 
-export function isIntakeOpen(angle: number, spec: EngineSpec): boolean {
-  return intakeLift(angle, spec) > 0;
-}
-
-export function isExhaustOpen(angle: number, spec: EngineSpec): boolean {
-  return exhaustLift(angle, spec) > 0;
-}
-
 export function camAngle(crankAngle: number): number {
   return normalizeRevolution(normalizeAngle(crankAngle) * CAM_TO_CRANK_RATIO);
 }

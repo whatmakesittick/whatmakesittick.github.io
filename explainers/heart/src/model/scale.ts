@@ -18,10 +18,6 @@ export interface Box {
   z: Extent;
 }
 
-export const LEFT: Point = [1, 0, 0];
-export const UP: Point = [0, 1, 0];
-export const FRONT: Point = [0, 0, 1];
-
 export const CUT_PLANE_Z = 0;
 
 export function cutawayKeeps(z: number): boolean {

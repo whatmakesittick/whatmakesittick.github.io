@@ -4,9 +4,6 @@ import type { AnchorId, OdorantId, Point, RegionId } from '../ids';
 
 export const HEAD_BOX = { x: [-10, 10], y: [-11, 12], z: [-7, 0] } as const satisfies RegionSpec;
 
-export const LIPS: Point = [8.8, -1.5, 0];
-export const MOUTH_CENTRE: Point = [5, -1.2, 0];
-
 export const TONGUE = {
   tip: [8, -2, 0],
   hump: [4.5, -1.2, 0],

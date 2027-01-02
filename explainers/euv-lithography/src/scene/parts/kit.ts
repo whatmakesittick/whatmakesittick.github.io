@@ -13,7 +13,7 @@ import {
   Vector2,
   Vector3,
 } from 'three';
-import type { BufferGeometry, Material, Mesh, Object3D } from 'three';
+import type { BufferGeometry, Material, Mesh } from 'three';
 import { latheAlongX } from '@core/scene/geometry/lathe';
 import { registered } from '@core/scene/meshes';
 import type { Point } from '../../ids';
@@ -91,11 +91,6 @@ export function facing(normal: Vector3): Quaternion {
   return new Quaternion().setFromUnitVectors(UP, normal.clone().normalize());
 }
 
-export function orient(object: Object3D, normal: Vector3): Object3D {
-  object.quaternion.copy(facing(normal));
-  return object;
-}
-
 export function placement(
   position: Point,
   scale: Point = [1, 1, 1],
@@ -137,24 +132,6 @@ export function washerAlongX(inner: number, outer: number, thickness: number): B
 
 export function boltHead(size: number): BufferGeometry {
   return new CylinderGeometry(size, size, size * 0.8, BOLT_SIDES);
-}
-
-export function boltCircleAlongX(
-  centre: Point,
-  radius: number,
-  count: number,
-  offset = 0,
-): Matrix4[] {
-  const toX = new Quaternion().setFromUnitVectors(UP, new Vector3(1, 0, 0));
-  return Array.from({ length: count }, (_, index) => {
-    const angle = offset + (index / count) * Math.PI * 2;
-    const point: Point = [
-      centre[0],
-      centre[1] + Math.cos(angle) * radius,
-      centre[2] + Math.sin(angle) * radius,
-    ];
-    return placement(point, [1, 1, 1], toX);
-  });
 }
 
 export function bentPath(points: readonly Point[], bend: number): CurvePath<Vector3> {

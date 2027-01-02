@@ -1,6 +1,6 @@
 import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from 'three';
 import type { BufferGeometry } from 'three';
-import { closedLoop, line, revolve, smooth } from './revolve';
+import { closedLoop, line, revolve } from './revolve';
 import type { ProfilePoint, Strand } from './revolve';
 import { reversed, sampled } from './profiles';
 import type { RadiusAt } from './profiles';
@@ -72,21 +72,6 @@ export function discLoop(disc: DiscSpec): Strand[] {
     [x - half, rimBase],
   ];
   return closedLoop(corners);
-}
-
-export function smoothLoop(
-  outerPath: readonly ProfilePoint[],
-  innerPath: readonly ProfilePoint[],
-  samples: number,
-): Strand[] {
-  const top = smooth(outerPath, samples);
-  const bottom = reversed(smooth(innerPath, samples));
-  return [
-    top,
-    line(top[top.length - 1], bottom[0]),
-    bottom,
-    line(bottom[bottom.length - 1], top[0]),
-  ];
 }
 
 const STRIPE_WIDTH = 64;

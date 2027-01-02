@@ -132,10 +132,6 @@ export function distanceBetween(a: Point, b: Point): number {
   return Math.hypot(a.x - b.x, a.y - b.y);
 }
 
-export function wheelCentre(id: WheelId): Point {
-  return WHEEL_CENTRES[id];
-}
-
 export function wheelOuterReach(id: WheelId): number {
   const centre = WHEEL_CENTRES[id];
   return Math.hypot(centre.x, centre.y) + wheelSpec(id).radiusMm;

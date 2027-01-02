@@ -49,8 +49,6 @@ export const FINISHES = {
   inset: { ...finish(THEME.inset, 0.9), transparent: true, opacity: INSET_OPACITY, fog: false },
 } as const satisfies Record<string, MaterialFinish>;
 
-export type Finish = keyof typeof FINISHES;
-
 export const UNCUT_FINISHES: ReadonlySet<MaterialFinish> = new Set([
   FINISHES.section,
   FINISHES.glass,

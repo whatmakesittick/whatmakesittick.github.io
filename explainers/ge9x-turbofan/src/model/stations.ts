@@ -23,18 +23,6 @@ export const PHASE_AXIAL: Readonly<Record<PhaseId, { start: number; end: number 
   blow: { start: 0.88, end: 1 },
 };
 
-export const STATIONS = {
-  lip: 0,
-  fanFace: 0.05,
-  fanExit: 0.13,
-  boosterExit: 0.24,
-  compressorExit: 0.53,
-  combustorExit: 0.63,
-  hptExit: 0.69,
-  lptExit: 0.88,
-  nozzle: 1,
-} as const;
-
 export const MOMENTS: Readonly<Record<MomentId, number>> = {
   intake: 0,
   behindFan: 150,

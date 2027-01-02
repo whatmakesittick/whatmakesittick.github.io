@@ -1,6 +1,5 @@
 import { DoubleSide } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
-import type { PartId } from '../ids';
 import { THEME } from '../theme';
 
 const MATTE = 0.92;
@@ -76,34 +75,3 @@ export const FINISHES = {
 } as const satisfies Record<string, MaterialFinish>;
 
 export type Finish = keyof typeof FINISHES;
-
-export const PART_FINISHES: Readonly<Record<PartId, Finish>> = {
-  gridLine: 'conductor',
-  substation: 'gravel',
-  transformers: 'transformer',
-  generators: 'genset',
-  switchgear: 'cabinet',
-  ups: 'cabinet',
-  batteries: 'battery',
-  busway: 'busway',
-  hall: 'cladding',
-  racks: 'darkRack',
-  subjectRack: 'darkRack',
-  powerShelves: 'traySteel',
-  busbar: 'copper',
-  computeTrays: 'tray',
-  switchTrays: 'steelDark',
-  trayFans: 'fan',
-  chipInset: 'insetPanel',
-  manifold: 'pipeReturn',
-  cdu: 'steelLight',
-  facilityPipes: 'pipeInsulated',
-  chiller: 'steelLight',
-  dryCoolers: 'coil',
-  airHandlers: 'steelLight',
-  fibreEntry: 'fibre',
-  spineSwitches: 'darkRack',
-  leafSwitches: 'darkRack',
-  joule: 'current',
-  laptop: 'laptop',
-};

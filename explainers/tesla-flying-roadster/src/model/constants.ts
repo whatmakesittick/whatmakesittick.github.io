@@ -42,7 +42,6 @@ export const PRESSURE_EXPONENT = 3;
 export const EMPTY_BELOW_SHARE = 0.05;
 
 export const FILL_POWER_KW = 50;
-export const ROTOR_HOVER_KW = 155;
 export const SIXTY_MPH_MS = 26.82;
 export const BRAKE_DECEL = 4;
 export const ENTRY_SPEED_MS = 18;

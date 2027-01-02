@@ -12,5 +12,3 @@ export interface WidgetStartOptions {
   inbox?: LoaderInbox;
   loaderVersion?: number;
 }
-
-export type WidgetStart = (root: HTMLElement, options: WidgetStartOptions) => void;

@@ -1,5 +1,5 @@
 import { smoothstep } from '@core/math';
-import type { AssemblyState, ClockReading, PhaseId, SpeciesCounts } from '../ids';
+import type { AssemblyState, ClockReading, SpeciesCounts } from '../ids';
 import {
   PHASE_RANGES,
   STIR_DEG_PER_S,
@@ -97,10 +97,6 @@ export function clockReading(source: ReadingSource): Readonly<ClockReading> {
   };
   lastReading = readingAt(source);
   return lastReading;
-}
-
-export function phaseOf(source: Pick<ClockState, 'phase'>): PhaseId {
-  return phaseIdAt(source.phase);
 }
 
 export function writeAssemblyState(target: AssemblyState, source: AssemblySource): AssemblyState {

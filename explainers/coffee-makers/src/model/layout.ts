@@ -3,7 +3,6 @@ import type { MachineId, PartId, RegionId } from '../ids';
 
 export type Point3 = readonly [x: number, y: number, z: number];
 
-export const WORLD_SCALE = 1;
 export const CUT_PLANE_Z = 0;
 
 export const COUNTER = {
@@ -20,12 +19,6 @@ export const MACHINE_ORIGINS: Readonly<Record<MachineId, number>> = {
   drip: -0.4,
   moka: 0,
   espresso: 0.42,
-};
-
-export const FRONT_DIRECTION_X: Readonly<Record<MachineId, 1 | -1>> = {
-  moka: 1,
-  drip: 1,
-  espresso: -1,
 };
 
 export const FOOTPRINTS: Readonly<Record<MachineId, RegionSpec>> = {

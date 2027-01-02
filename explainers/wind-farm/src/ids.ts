@@ -76,8 +76,6 @@ export type SpacingD = (typeof SPACING_OPTIONS)[number];
 
 export const SPACING_CHOICE_IDS = ['5', '7', '9'] as const;
 
-export type SpacingChoiceId = (typeof SPACING_CHOICE_IDS)[number];
-
 export const OPERATING_STATE_IDS = [
   'idle',
   'partial',
@@ -103,10 +101,6 @@ export const FOLLOW_DAY = 'day';
 export const WIND_AT_IDS = [FOLLOW_DAY, ...WIND_PRESET_IDS] as const;
 
 export type WindAtId = (typeof WIND_AT_IDS)[number];
-
-export const CHOICE_IDS = ['siteWind'] as const;
-
-export type ChoiceId = (typeof CHOICE_IDS)[number];
 
 export const CHAPTER_ACTION_IDS = ['siteWind', 'spacing', 'nacelle', 'windAt'] as const;
 

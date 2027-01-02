@@ -155,20 +155,6 @@ export function halfBreadthAt(x: number, y: number): number {
   return section.sheer[0];
 }
 
-export function outerProfile(section: HullSection): Pair[] {
-  return [
-    [0, section.keel],
-    section.intake,
-    section.chine,
-    section.flat,
-    section.knuckle,
-    section.sheer,
-    section.split,
-    section.panelEdge,
-    [0, section.deck],
-  ];
-}
-
 export function hullStationXs(): number[] {
   const { aftSpacing, bowFrom, bowSpacing, tolerance } = HULL_LINES.stations;
   const aft = spread(TRANSOM_X, bowFrom, Math.round((bowFrom - TRANSOM_X) / aftSpacing));

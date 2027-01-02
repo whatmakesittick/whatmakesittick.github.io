@@ -17,5 +17,3 @@ export const PART_INFO: Record<PartId, PartInfo> = {
   sparkPlug: { labelKey: 'parts.sparkPlug', side: 'right' },
   injector: { labelKey: 'parts.injector', side: 'right' },
 };
-
-export const PART_IDS = Object.keys(PART_INFO) as PartId[];

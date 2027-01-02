@@ -12,7 +12,6 @@ export function extentOf(box: Box): Extent {
   return { min, max };
 }
 
-export const BEVEL_M = 0.012;
 export const SEAM_M = 0.012;
 export const BOLT_M = 0.011;
 export const SKIN_M = 0.03;

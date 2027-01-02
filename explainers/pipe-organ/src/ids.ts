@@ -95,8 +95,6 @@ export type ChapterActionId = (typeof CHAPTER_ACTION_IDS)[number];
 
 export const KEY_OPTION_IDS = ['hold', 'release'] as const;
 
-export type KeyOptionId = (typeof KEY_OPTION_IDS)[number];
-
 export const SWITCH_OPTION_IDS = ['on', 'off'] as const;
 
 export type SwitchOptionId = (typeof SWITCH_OPTION_IDS)[number];

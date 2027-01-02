@@ -33,12 +33,3 @@ export interface RobotModule {
 }
 
 export type BuildRobotModule = (context: PartContext) => Steps<RobotModule>;
-
-export function emptyInstance(): ModuleInstance {
-  return { labels: new Map(), setState: () => undefined };
-}
-
-export function* emptyModule(): Steps<RobotModule> {
-  yield;
-  return { mount: emptyInstance };
-}

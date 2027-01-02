@@ -1,6 +1,5 @@
 import type { ChamberId, PartId, ValveId } from '../ids';
 import {
-  APEX,
   BEAT_MS,
   CHAMBERS,
   PULMONARY_VEIN_MOUTHS,
@@ -591,8 +590,6 @@ export const CAVITY_CONTRACTION: ContractionProfile = {
 };
 
 export const PORTAL_FADE_MM = 12;
-
-export const APEX_POINT: Point = APEX;
 
 export const CAP = {
   bandMm: 1.6,
