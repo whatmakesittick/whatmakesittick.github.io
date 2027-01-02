@@ -6,6 +6,7 @@ import type { Point } from '../../../ids';
 import { Solid } from '../solid';
 import type { Coat } from '../solid';
 import { CAB, cabAlongZ, cabPoint } from './cab';
+import { chassis } from './chassis';
 import { HULL, alongX, alongZ, hullPoint, shoulderM } from './hull';
 import { wheel } from './wheels';
 
@@ -301,6 +302,7 @@ export function pickup(color: string): BufferGeometry {
   const solid = new Solid();
   solid.box([1.3, 0.62, 5], [0, 0.68, 0.05], BLACK);
   solid.box([1.62, 0.12, 2], [0, 0.42, 0], BLACK);
+  chassis(solid);
   shell(solid, paint);
   hood(solid, paint);
   cab(solid, paint);
