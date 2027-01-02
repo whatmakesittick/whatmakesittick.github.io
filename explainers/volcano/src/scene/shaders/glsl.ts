@@ -1,6 +1,6 @@
 import { Color } from 'three';
 import { toRadians } from '@core/math';
-import { LIFT_SOURCE, METRES_PER_UNIT, RIM, VENTS, toMetres } from '../../model';
+import { LIFT_SOURCE, METRES_PER_UNIT, RIM, VENTS } from '../../model';
 import { ROOM } from '../../theme';
 import { GRAVITY, METRE, OUTER, SLOPE } from '../constants';
 import { undeveloped } from './filmShader';
@@ -196,10 +196,6 @@ vec3 fireOn(vec3 at, vec3 n, float wrap) { return fireReach(at, n, wrap, 60000.)
 `;
 
 export const UNIT_M = f(METRES_PER_UNIT);
-
-export function metres(units: number): string {
-  return f(toMetres(units));
-}
 
 export const PHOTO_GLSL = /* glsl */ `
 uniform sampler2D uLayers;

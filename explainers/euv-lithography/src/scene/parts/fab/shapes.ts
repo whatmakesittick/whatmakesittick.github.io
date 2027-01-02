@@ -20,7 +20,6 @@ export type Side = 'front' | 'back';
 
 export const AXIS_X = new Vector3(1, 0, 0);
 export const AXIS_Y = new Vector3(0, 1, 0);
-export const AXIS_Z = new Vector3(0, 0, 1);
 
 const MIN_SIDES = 8;
 const MAX_SIDES = 24;

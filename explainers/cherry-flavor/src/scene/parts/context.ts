@@ -1,7 +1,6 @@
 import { InstancedMesh, Mesh } from 'three';
-import type { BufferGeometry, Material, MeshStandardMaterial, Object3D } from 'three';
+import type { BufferGeometry, MeshStandardMaterial, Object3D } from 'three';
 import type { MaterialFinish, PartGroup } from '@core/scene/materials';
-import { registered } from '@core/scene/meshes';
 import type { MeshContext } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { SceneTextures } from '@core/scene/textures';
@@ -51,19 +50,6 @@ export function addMesh(
   finish: Finish | MaterialFinish,
 ): Mesh {
   const mesh = new Mesh(context.tracker.track(geometry), material(context, group, finish));
-  mesh.name = group;
-  parent.add(mesh);
-  return mesh;
-}
-
-export function addShaded(
-  context: PartContext,
-  parent: Object3D,
-  geometry: BufferGeometry,
-  group: EmphasisGroup,
-  shader: Material,
-): Mesh {
-  const mesh = new Mesh(context.tracker.track(geometry), registered(context, group, shader));
   mesh.name = group;
   parent.add(mesh);
   return mesh;

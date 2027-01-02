@@ -32,8 +32,6 @@ export const THRUST_MOUNT: Cylinder = { top: 16, bottom: 0, radius: 34 };
 
 export const GIMBAL = { centre: [0, 0, 0] as Point, radius: 18 };
 
-export const POWERHEAD = { top: -8, bottom: -95 };
-
 export const INJECTOR: Disc = { y: -95, radius: 19 };
 
 export const CHAMBER: Cylinder = { top: -95, bottom: -128, radius: 19 };
@@ -43,10 +41,6 @@ export const THROAT: Disc = { y: -152, radius: 11 };
 export const NOZZLE_EXIT: Disc = { y: -310, radius: 64 };
 
 export const EXPANSION_RATIO = (NOZZLE_EXIT.radius / THROAT.radius) ** 2;
-
-export const WALL_THICKNESS = { chamber: 2.5, nozzle: 1.5 };
-
-export const COOLING_CHANNELS = { count: 96, depth: 1 };
 
 export const BELL_ANGLES = { throat: toRadians(32), exit: toRadians(8) };
 

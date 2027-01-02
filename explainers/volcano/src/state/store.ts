@@ -1,4 +1,4 @@
-import type { ExplainerStore, Playback, PlaybackState, Timeline } from '@core/explainer';
+import type { ExplainerStore, Playback, Timeline } from '@core/explainer';
 import { clamp } from '@core/math';
 import { createExplainerStore } from '@core/store';
 import type {
@@ -50,7 +50,6 @@ export interface VolcanoOwnActions {
   setVolcano(volcano: VolcanoId): void;
 }
 
-export type VolcanoState = PlaybackState & VolcanoFields;
 export type VolcanoStoreState = Playback & VolcanoFields & VolcanoOwnActions;
 export type VolcanoStore = ExplainerStore<VolcanoStoreState>;
 

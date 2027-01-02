@@ -22,7 +22,6 @@ export const SEGMENT_M: Readonly<Record<SegmentId, number>> = Object.fromEntries
   Object.entries(SEGMENT_SHARE).map(([id, share]) => [id, share * HEIGHT_M]),
 ) as Record<SegmentId, number>;
 
-export const HAND_WIDTH_M = 0.08;
 export const BODY_DEPTH_M = 0.075;
 export const HEAD_UP_PITCH_DEG = 8;
 export const HEAD_UP_LIFT_M = 0.03;

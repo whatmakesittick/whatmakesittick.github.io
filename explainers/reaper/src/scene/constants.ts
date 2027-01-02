@@ -502,14 +502,6 @@ export const GROUND = {
   },
 } as const;
 
-export const SHADOW = {
-  size: 26,
-  length: 16,
-  opacity: 0.5,
-  lift: 0.08,
-  fadeAltitude: 140,
-} as const;
-
 export const AIRFIELD = {
   surface: 0.04,
   markingLift: 0.012,

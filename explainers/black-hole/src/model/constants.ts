@@ -4,7 +4,6 @@ export const SOLAR_MASS_KG = 1.98847e30;
 export const STANDARD_GRAVITY = 9.80665;
 
 export const SGR_A_MASS_SOLAR = 4.297e6;
-export const SGR_A_DISTANCE_LIGHT_YEARS = 26_700;
 
 export function schwarzschildRadiusM(massKg: number): number {
   return (2 * GRAVITATIONAL_CONSTANT * massKg) / LIGHT_SPEED ** 2;

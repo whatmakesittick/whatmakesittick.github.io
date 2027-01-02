@@ -1,7 +1,6 @@
 import type { FlightReading, Point, StationId } from '../ids';
 import { STATION_IDS } from '../ids';
 import { axisAt, hingeOf, hubAt } from '../model/layout';
-import { ROUTE_HEADING_RAD } from '../model/scale';
 import type { DiscFrame } from './parts/types';
 
 export interface PodFrame {
@@ -12,10 +11,6 @@ export interface PodFrame {
 
 export function aircraftPosition(flight: FlightReading): Point {
   return [flight.worldX, flight.worldY, 0];
-}
-
-export function aircraftHeading(): number {
-  return ROUTE_HEADING_RAD;
 }
 
 export function podFrame(station: StationId, tiltDeg: number): PodFrame {

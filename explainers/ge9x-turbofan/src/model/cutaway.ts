@@ -2,7 +2,6 @@ import { clamp } from '@core/math';
 import type { CutawayId } from '../ids';
 
 export const CUTAWAY_SECONDS = 0.9;
-export const REVERSER_SECONDS = 1.4;
 
 export function cutawayTarget(choice: CutawayId): number {
   return choice === 'cutaway' ? 1 : 0;

@@ -1,4 +1,3 @@
-import type { Point } from '../../../ids';
 import { DRIVE_LASER_ROOM } from '../../../model/layout';
 import { boxSpan } from '../../../model/scale';
 
@@ -11,7 +10,6 @@ export const SUBFLOOR_THICKNESS = 0.2;
 export const TILE_M = 0.6;
 export const NOSING_WIDTH = 0.06;
 export const NOSING_RISE = 0.012;
-export const PANEL_THICKNESS = 0.03;
 export const PEDESTAL_PITCH = 0.6;
 export const PEDESTAL_ROWS: readonly number[] = [2.7, 2.1];
 export const PEDESTAL_RADIUS = 0.03;
@@ -41,5 +39,3 @@ export const BEAM_DEPTH = 0.25;
 export const UTILITY_Z = -2.62;
 export const RUN_MIN_X = -8.85;
 export const RUN_MAX_X = 7.85;
-
-export const ORIGIN: Point = [0, 0, 0];

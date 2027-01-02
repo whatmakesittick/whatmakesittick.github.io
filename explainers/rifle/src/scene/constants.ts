@@ -233,8 +233,6 @@ export function magazinePoint(radius: number, angle: number): readonly [x: numbe
 
 export const MAGAZINE_BOTTOM = magazinePoint(MAGAZINE_ARC.rear, MAGAZINE_ARC.sweep)[1] - 3;
 
-export const MAGAZINE_FRONT = magazinePoint(MAGAZINE_ARC.front, MAGAZINE_ARC.sweep)[0] + 3;
-
 export const TRIGGER_SHAPE = { halfWidth: 3, bevel: 0.6 } as const;
 
 export const SELECTOR_LEVER = {
@@ -362,8 +360,6 @@ export const HAMMER_SHAPE = {
   maxAngle: toRadians(110),
   step: toRadians(1),
 } as const;
-
-export const TRIGGER_BAR = { x: [0, 50] as const, y: [-2.3, 0.5] as const, hook: 4 } as const;
 
 export const CARRIER_SHAPE = {
   body: { x: [CARRIER.x[0], -38] as const, bottom: 8, halfWidth: 13, corner: 5, lower: 2 },

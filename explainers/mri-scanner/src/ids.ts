@@ -65,30 +65,11 @@ export const GRADIENT_AXIS_IDS = ['x', 'y', 'z'] as const;
 
 export type GradientAxisId = (typeof GRADIENT_AXIS_IDS)[number];
 
-export const CHOICE_IDS = ['field', 'weighting'] as const;
-
-export type ChoiceId = (typeof CHOICE_IDS)[number];
-
 export const FOLLOW_SEQUENCE = 'sequence';
 
 export const AXIS_CHOICE_IDS = [...GRADIENT_AXIS_IDS, FOLLOW_SEQUENCE] as const;
 
-export type AxisChoiceId = (typeof AXIS_CHOICE_IDS)[number];
-
 export const LINE_CHOICE_IDS = ['8', '16', '32', '64'] as const;
-
-export type LineChoiceId = (typeof LINE_CHOICE_IDS)[number];
-
-export const CHAPTER_ACTION_IDS = [
-  'field',
-  'weighting',
-  'tissue',
-  'gradientAxis',
-  'moment',
-  'lines',
-] as const;
-
-export type ChapterActionId = (typeof CHAPTER_ACTION_IDS)[number];
 
 export type CameraView = 'room' | 'cryostat' | 'voxel' | 'coil' | 'gradient' | 'console';
 

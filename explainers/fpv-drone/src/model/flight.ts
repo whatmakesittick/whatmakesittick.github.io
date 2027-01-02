@@ -150,10 +150,6 @@ export function speedAt(seconds: number): number {
   return SPEED.at(clampSeconds(seconds));
 }
 
-export function heightAt(seconds: number): number {
-  return HEIGHT.at(clampSeconds(seconds));
-}
-
 export function distanceFlownAt(seconds: number): number {
   const time = clampSeconds(seconds);
   const phase = phaseAt(time);

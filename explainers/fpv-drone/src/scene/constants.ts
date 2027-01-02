@@ -96,8 +96,6 @@ export const PROP = {
   lift: 0.0005,
 } as const;
 
-export const PROP_BLUR_FROM = PROP.blurFrom;
-
 export const BATTERY = {
   centre: DRONE_LAYOUT.battery,
   size: [DRONE.batteryLength, DRONE.batteryHeight, DRONE.batteryWidth] as Triple,
@@ -188,10 +186,6 @@ export const DOWNWASH = {
   level: { reference: DEMO_HOVER_SHARE * 1.25, gain: 8, max: 1.4, shown: 0.02 },
   flow: { base: 0.35, gain: 0.9, wrap: 4 },
   bend: { max: 1.3, fullAtKmh: 70, power: 1.6, rise: 0.4 },
-} as const;
-
-export const SCALED_LABELS = {
-  propellerTop: 0.012,
 } as const;
 
 export const SKY = {

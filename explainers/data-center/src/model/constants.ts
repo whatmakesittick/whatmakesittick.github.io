@@ -21,7 +21,6 @@ export const RACK_MASS_T = 1.4;
 export const NVLINK_GPU_TBS = 1.8;
 export const NVLINK_RACK_TBS = 130;
 export const PUE: Readonly<Record<BenchmarkId, number>> = { average: 1.54, best: 1.09 };
-export const CHAIN_LOSS_SHARE = 0.09;
 export const SUPPLY_C = 25;
 export const FULL_RISE_K = 20;
 export const WATER_CP_KJ = 4.18;

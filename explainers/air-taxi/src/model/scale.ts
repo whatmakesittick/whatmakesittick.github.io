@@ -17,5 +17,3 @@ export const DECK_VDX_M = 20;
 export const DECK_VMR_M = 6;
 export const VDX_WORLD_X = 0;
 export const VMR_WORLD_X = ROUTE_WORLD_M;
-
-export const ROUTE_HEADING_RAD = 0;

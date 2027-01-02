@@ -1,13 +1,5 @@
 import { clamp } from '@core/math';
-import type {
-  AssemblyState,
-  CameraView,
-  MassReading,
-  PhaseId,
-  PlaceReading,
-  Run,
-  RunInputs,
-} from '../ids';
+import type { AssemblyState, CameraView, MassReading, PlaceReading, Run, RunInputs } from '../ids';
 import {
   BURN_RANGE,
   DESCENT_RANGE,
@@ -20,7 +12,6 @@ import {
   mapAt,
   massAt,
   padAt,
-  phaseAt,
   piecesAt,
   placeAt,
   poseAt,
@@ -50,10 +41,6 @@ export function liveRun({ staging, pass }: RunInputs): Run {
 
 export function liveSeconds(state: MomentSource): number {
   return secondsAt(state.phase, liveRun(state));
-}
-
-export function livePhase(state: MomentSource): PhaseId {
-  return phaseAt(state.phase, liveRun(state));
 }
 
 function live<Value>(read: (seconds: number, run: Run) => Value): (state: MomentSource) => Value {

@@ -13,7 +13,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Extent } from '@core/scene/regions';
 import type { Point } from '../../../ids';
 import { spanning } from '../../../model';
-import type { BoxSpec, Facing, RowSpec } from '../../../model';
+import type { Facing } from '../../../model';
 import { boxMatrix, placement } from '../context';
 
 const UP = new Vector3(0, 1, 0);
@@ -114,18 +114,6 @@ export function yawOf(facing: Facing): number {
 
 export function facingPlacement(base: Point, facing: Facing): Matrix4 {
   return placement(base, [1, 1, 1], yawOf(facing));
-}
-
-export function localPlacement(base: Point, facing: Facing, offset: Point): Matrix4 {
-  return facingPlacement(base, facing).multiply(new Matrix4().makeTranslation(...offset));
-}
-
-export function rowX(row: RowSpec, length: number): Extent {
-  return [row.startX, row.startX + length];
-}
-
-export function boxMatrices(boxes: readonly BoxSpec[]): Matrix4[] {
-  return boxes.map((box) => boxMatrix(box));
 }
 
 export function hashed(index: number, salt = 0): number {

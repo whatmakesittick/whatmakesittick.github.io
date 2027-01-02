@@ -64,26 +64,6 @@ export function partMesh(
   return mesh;
 }
 
-export function groupMesh(
-  context: PartContext,
-  geometry: BufferGeometry,
-  group: EmphasisGroup,
-  finish: Finish,
-): Mesh {
-  return finishMesh(context, geometry, group, FINISHES[finish]);
-}
-
-export function instancedMesh(
-  context: PartContext,
-  geometry: BufferGeometry,
-  group: EmphasisGroup,
-  finish: Finish,
-  count: number,
-): InstancedMesh {
-  const material = context.materials.get(group, FINISHES[finish]);
-  return context.tracker.track(new InstancedMesh(context.tracker.track(geometry), material, count));
-}
-
 export function instancesOf(
   context: PartContext,
   geometry: BufferGeometry,

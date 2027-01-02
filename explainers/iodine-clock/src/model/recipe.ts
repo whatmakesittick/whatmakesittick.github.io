@@ -2,7 +2,6 @@ export const MILLIMOLAR_PER_MOLAR = 1000;
 
 export const BISULFITE_START_M = 0.0125;
 export const IODATE_REF_M = 0.025;
-export const STARCH_PERCENT = 0.125;
 export const VOLUME_ML = 400;
 
 export const IODATE_RANGE_MM = { min: 10, max: 50, step: 2.5, default: 25 } as const;

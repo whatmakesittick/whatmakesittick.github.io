@@ -18,8 +18,6 @@ export const PART_INFO: Record<PartId, PartInfo> = {
   lenticular: { labelKey: 'parts.lenticular', side: 'left' },
 };
 
-export const PART_IDS = Object.keys(PART_INFO) as PartId[];
-
 export const LABEL_PRIORITY: readonly PartId[] = [
   'lift',
   'weight',

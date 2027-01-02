@@ -15,13 +15,8 @@ const HALF = 0.5;
 export const DROPLET_MAGNIFICATION = 10_000;
 export const PATTERN_MAGNIFICATION = 5_000_000;
 export const PATTERN_LINES = 14;
-export const VIRUS_NM = 100;
 
 export const LINE_NM: Readonly<Record<OpticsId, number>> = { na033: 13, na055: 8 };
-
-export function metres(value: number): number {
-  return value;
-}
 
 export function mm(value: number): number {
   return value / MM_PER_METRE;

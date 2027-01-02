@@ -103,14 +103,6 @@ export const COMBUSTOR_LIGHT = {
   x: 0.62,
 } as const;
 
-export const PLUME_LIGHT = {
-  colour: '#ffb070',
-  intensity: 6,
-  distance: 4,
-  decay: 2,
-  x: 3.2,
-} as const;
-
 export const EASE = {
   blurRate: 6,
   settle: 0.002,

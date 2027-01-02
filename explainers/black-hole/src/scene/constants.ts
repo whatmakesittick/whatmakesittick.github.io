@@ -1,4 +1,4 @@
-import { DISC_OUTER_RADIUS, PHOTON_SPHERE_RADIUS, RELEASE_RADIUS, SHIP_RADIUS } from '../model';
+import { PHOTON_SPHERE_RADIUS, RELEASE_RADIUS, SHIP_RADIUS } from '../model';
 import { FALL_ANGLE, PROBE_SIZE, SHIP_SIZE } from './layout';
 
 export const SKY = {
@@ -7,10 +7,6 @@ export const SKY = {
   heightSegments: 12,
   renderOrder: -10,
 } as const;
-
-export const HERO_CAMERA = { position: [0, 3.6, 34], target: [0, 0, 0] } as const;
-export const SCENE_EXTENT = DISC_OUTER_RADIUS * 2;
-export const NO_FLOOR = -1e6;
 
 export const LENS = {
   exposure: 0.6,

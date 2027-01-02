@@ -67,8 +67,6 @@ export type StreamId = (typeof STREAM_IDS)[number];
 
 export const REVERSER_IDS = ['stowed', 'deployed'] as const;
 
-export type ReverserId = (typeof REVERSER_IDS)[number];
-
 export const LOOK_IDS = ['starter', 'reverser'] as const;
 
 export type LookId = (typeof LOOK_IDS)[number];

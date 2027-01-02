@@ -208,8 +208,6 @@ export const WATER_SECTION = {
   depth: 1.2,
 } as const;
 
-export const SHORELINE_X = 0;
-
 export const SLIPWAY = {
   x: [-22, 3] as Extent,
   z: [-2, 2] as Extent,

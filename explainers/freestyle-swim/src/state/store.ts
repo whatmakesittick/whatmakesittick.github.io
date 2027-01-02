@@ -1,4 +1,4 @@
-import type { ExplainerStore, Playback, PlaybackState, Timeline } from '@core/explainer';
+import type { ExplainerStore, Playback, Timeline } from '@core/explainer';
 import { clamp } from '@core/math';
 import { createExplainerStore } from '@core/store';
 import type { BreathId, KickId, PaceId, PresetId, ViewOptions } from '../ids';
@@ -24,7 +24,6 @@ export interface SwimOwnActions {
   setWhatIfSpeed(speed: number): void;
 }
 
-export type SwimState = PlaybackState & SwimFields;
 export type SwimStoreState = Playback & SwimFields & SwimOwnActions;
 export type SwimStore = ExplainerStore<SwimStoreState>;
 

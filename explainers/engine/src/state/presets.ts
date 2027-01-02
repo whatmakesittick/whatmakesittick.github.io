@@ -143,5 +143,3 @@ export const PRESETS: Record<PresetId, Preset> = {
     highlight: [],
   },
 };
-
-export const PRESET_IDS = Object.keys(PRESETS) as PresetId[];

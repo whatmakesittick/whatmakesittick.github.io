@@ -93,20 +93,10 @@ export function rotX(angle: number): Mat {
   return Float64Array.of(1, 0, 0, 0, c, -s, 0, s, c);
 }
 
-export function rotY(angle: number): Mat {
-  const c = Math.cos(angle);
-  const s = Math.sin(angle);
-  return Float64Array.of(c, 0, s, 0, 1, 0, -s, 0, c);
-}
-
 export function rotZ(angle: number): Mat {
   const c = Math.cos(angle);
   const s = Math.sin(angle);
   return Float64Array.of(c, -s, 0, s, c, 0, 0, 0, 1);
-}
-
-export function fromEuler(x: number, y: number, z: number): Mat {
-  return mul(rotZ(z), mul(rotY(y), rotX(x)));
 }
 
 export function toEuler(m: Mat): Vec {
@@ -183,15 +173,4 @@ export function share(m: Mat, fraction: number): Mat {
   const vector = rotationVector(m);
   const angle = length(vector);
   return angle < EPSILON ? identity() : fromAxisAngle(scale(vector, 1 / angle), angle * fraction);
-}
-
-export function aimYZ(c: Vec, a: Vec): readonly [number, number] {
-  const radius = Math.hypot(c[0], c[2]) || EPSILON;
-  const phase = Math.atan2(c[0], c[2]);
-  const spread = Math.acos(Math.max(-1, Math.min(1, a[2] / radius)));
-  const first = wrap(-phase + spread);
-  const second = wrap(-phase - spread);
-  const y = Math.abs(first) <= Math.abs(second) ? first : second;
-  const turned = apply(rotY(y), c);
-  return [y, wrap(Math.atan2(a[1], a[0]) - Math.atan2(turned[1], turned[0]))];
 }

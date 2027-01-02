@@ -3,7 +3,6 @@ import type { Plan } from '../ids';
 
 export const METRES_PER_KM = 1000;
 export const KMH_PER_MS = 3.6;
-export const HALF_TURN_DEG = 180;
 
 export const PLACE = { latitude: 41.61, longitude: -104.25 } as const;
 

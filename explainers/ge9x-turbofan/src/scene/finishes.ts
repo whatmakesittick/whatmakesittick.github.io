@@ -117,5 +117,3 @@ export const FINISHES = {
   stand: { color: '#ffffff', vertexColors: true, roughness: 0.48, metalness: 0.35 },
   lod: { color: '#ffffff', roughness: 0.5, metalness: 0.6 },
 } as const satisfies Record<string, MaterialFinish>;
-
-export type Finish = keyof typeof FINISHES;

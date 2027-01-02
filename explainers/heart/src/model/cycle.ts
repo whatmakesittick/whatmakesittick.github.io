@@ -245,10 +245,6 @@ export function leftVentricleVolume(time: number): number {
   return LEFT_VENTRICLE_VOLUME(time);
 }
 
-export function rightVentricleVolume(time: number): number {
-  return leftVentricleVolume(time);
-}
-
 export function ventricularSqueeze(time: number): number {
   return (END_DIASTOLIC_ML - leftVentricleVolume(time)) / STROKE_ML;
 }

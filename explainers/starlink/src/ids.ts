@@ -91,8 +91,6 @@ export const CAMERA_VIEW_IDS = [
 
 export type CameraView = (typeof CAMERA_VIEW_IDS)[number];
 
-export const REGION_IDS = CAMERA_VIEW_IDS;
-
 export type RegionId = CameraView;
 
 export const AREA_SHAPE_IDS = ['wide', 'tall'] as const;

@@ -100,7 +100,6 @@ export const DISTANCE_IDS = ['km100', 'km1000'] as const;
 export type DistanceId = (typeof DISTANCE_IDS)[number];
 
 export const OUTAGE_IDS = ['cut'] as const;
-export type OutageId = (typeof OUTAGE_IDS)[number];
 
 export const SOURCE_IDS = ['grid', 'battery', 'generator'] as const;
 export type SourceId = (typeof SOURCE_IDS)[number];

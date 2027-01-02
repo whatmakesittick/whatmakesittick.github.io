@@ -3,7 +3,6 @@ export const ROTOR_RADIUS_M = ROTOR_DIAMETER_M / 2;
 export const HUB_HEIGHT_M = 105;
 export const TIP_HEIGHT_M = HUB_HEIGHT_M + ROTOR_RADIUS_M;
 export const BLADE_LENGTH_M = 73.7;
-export const MAX_CHORD_M = 4.2;
 export const SWEPT_AREA_M2 = 17_671;
 export const AIR_DENSITY = 1.225;
 
@@ -39,7 +38,6 @@ export const HOURS_PER_YEAR = 8760;
 export const ANNUAL_MWH_PER_TURBINE = 14_692;
 export const CARBON_G_PER_KWH = 7.3;
 export const PAYBACK_MONTHS = 7.6;
-export const DESIGN_LIFE_YEARS = 20;
 export const BUILT_HA_PER_MW = 0.3;
 export const PROJECT_HA_PER_MW = 34;
 export const FOOTBALL_PITCH_M2 = 7140;

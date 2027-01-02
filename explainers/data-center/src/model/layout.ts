@@ -226,7 +226,6 @@ export const CHIP_ANCHOR: Point = [SUBJECT_RACK[0], 1.62, 1.0];
 export const INSET = { width: 2.0, height: 1.2, depth: 0.05, shownWidth: 0.2 } as const;
 export const INSET_SCALE = 10;
 export const INSET_CENTRE: Point = [-13.6, 3.3, 1.1];
-export const INSET_NORMAL: Point = [-1, 0, 0];
 
 export const BUSWAY = { mainY: 4.2, mainZ: 0, endX: -12.3, rowY: 3.0 } as const;
 export const TAP_BOX: Point = [SUBJECT_RACK[0], BUSWAY.rowY, SUBJECT_RACK[2]];

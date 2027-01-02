@@ -86,10 +86,6 @@ function shownHollow({ fire }: AssemblyState): number {
   return hollowRadius + (fire.hollowRadius - hollowRadius) * BURNED_SHARE;
 }
 
-export interface BoosterFill {
-  setState(state: AssemblyState): void;
-}
-
 export function boosterInsides(context: PartContext, hull: Profile) {
   const uHollow = level(hollowRadius);
   const uStar = level(1);

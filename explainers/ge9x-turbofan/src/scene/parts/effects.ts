@@ -1,14 +1,4 @@
-import {
-  AdditiveBlending,
-  Color,
-  CustomBlending,
-  DoubleSide,
-  NormalBlending,
-  OneFactor,
-  OneMinusSrcAlphaFactor,
-  ShaderMaterial,
-  Vector2,
-} from 'three';
+import { AdditiveBlending, Color, DoubleSide, NormalBlending, ShaderMaterial } from 'three';
 import type { IUniform, Intersection } from 'three';
 import { isMesh } from '@core/scene/occlusion';
 import { AXIS_HEIGHT_M } from '../../model/scale';
@@ -338,76 +328,6 @@ export function blurMaterial(
         vec4 color = vec4(mix(uShade, uSheen, lobes * share), clamp(alpha, 0.0, 1.0));
         ${finishColor('color')}
         ${OUTPUT}
-      }
-    `,
-  });
-}
-
-export interface StreakUniforms {
-  readonly uViewport: IUniform<Vector2>;
-  readonly uMinPixels: IUniform<number>;
-  readonly uGain: IUniform<number>;
-  readonly uWidthScale: IUniform<number>;
-}
-
-export function createStreakUniforms(): StreakUniforms {
-  return {
-    uViewport: { value: new Vector2(1, 1) },
-    uMinPixels: { value: EFFECT_LOOK.streakMinPixels },
-    uGain: { value: LOOK.streakGain },
-    uWidthScale: { value: 1 },
-  };
-}
-
-export function streakMaterial(uniforms: StreakUniforms): ShaderMaterial {
-  return new ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    blending: CustomBlending,
-    blendSrc: OneFactor,
-    blendDst: OneMinusSrcAlphaFactor,
-    uniforms: { ...uniforms },
-    vertexShader: /* glsl */ `
-      attribute vec2 corner;
-      attribute vec3 head;
-      attribute vec3 tail;
-      attribute vec4 tint;
-      attribute float width;
-      uniform vec2 uViewport;
-      uniform float uMinPixels;
-      uniform float uWidthScale;
-      varying vec4 vTint;
-      varying vec2 vCorner;
-      void main() {
-        vec4 clipHead = projectionMatrix * modelViewMatrix * vec4(head, 1.0);
-        vec4 clipTail = projectionMatrix * modelViewMatrix * vec4(tail, 1.0);
-        vec2 screenHead = clipHead.xy / clipHead.w * uViewport;
-        vec2 screenTail = clipTail.xy / clipTail.w * uViewport;
-        vec2 along = screenHead - screenTail;
-        float span = length(along);
-        vec2 direction = span > 0.001 ? along / span : vec2(1.0, 0.0);
-        vec2 side = vec2(-direction.y, direction.x);
-        vec4 clip = mix(clipTail, clipHead, corner.x);
-        float pixelsPerUnit = projectionMatrix[1][1] * uViewport.y / max(clip.w, 0.001);
-        float pixels = max(uMinPixels, width * uWidthScale * pixelsPerUnit);
-        clip.xy += side * corner.y * pixels / uViewport * clip.w;
-        clip.xy += direction * (corner.x * 2.0 - 1.0) * pixels * 0.5 / uViewport * clip.w;
-        vTint = tint;
-        vCorner = corner;
-        gl_Position = clip;
-      }
-    `,
-    fragmentShader: /* glsl */ `
-      uniform float uGain;
-      varying vec4 vTint;
-      varying vec2 vCorner;
-      void main() {
-        float across = 1.0 - abs(vCorner.y);
-        float alpha = vTint.a * uGain * smoothstep(0.0, 0.7, across) * smoothstep(0.0, 0.85, vCorner.x);
-        float cover = clamp(alpha, 0.0, 1.0);
-        gl_FragColor = vec4(vTint.rgb, 1.0);
-        ${OUTPUT}
-        gl_FragColor = vec4(gl_FragColor.rgb * cover, cover * ${glslFloat(LOOK.streakCover)});
       }
     `,
   });

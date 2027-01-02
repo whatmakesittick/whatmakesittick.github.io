@@ -1,4 +1,4 @@
-import { AdditiveBlending, DoubleSide } from 'three';
+import { DoubleSide } from 'three';
 import type { Texture } from 'three';
 import type { MaterialFinish } from '@core/scene/materials';
 import { THEME } from '../theme';
@@ -130,13 +130,6 @@ export const WORLD_FINISHES = {
   conifer: { ...matte('#ffffff', 0.95), vertexColors: true },
   poplar: matte(PAINT.poplar, 0.9),
 } as const satisfies Record<string, MaterialFinish>;
-
-export const GLOW_SPRITE = {
-  transparent: true,
-  blending: AdditiveBlending,
-  depthWrite: false,
-  toneMapped: false,
-} as const;
 
 export const ARROW_PLANE = {
   transparent: true,
