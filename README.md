@@ -1,20 +1,40 @@
-<a href="https://whatmakesittick.github.io/ge9x-turbofan/">
+<p align="center">
+  <a href="https://whatmakesittick.github.io/ge9x-turbofan/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.webp">
+      <source media="(prefers-color-scheme: light)" srcset=".github/readme/hero-light.webp">
+      <img src=".github/readme/hero-light.webp" alt="A see-through turbofan engine comes apart and goes back together, and each stage turns solid brass in turn">
+    </picture>
+  </a>
+</p>
+
+<h1 align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.webp">
-    <source media="(prefers-color-scheme: light)" srcset=".github/readme/hero-light.webp">
-    <img src=".github/readme/hero-light.webp" alt="A see-through turbofan engine comes apart and goes back together, and each stage turns solid brass in turn">
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/title-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset=".github/readme/title-light.svg">
+    <img src=".github/readme/title-light.svg" width="400" alt="What makes it tick">
   </picture>
-</a>
+</h1>
 
-# What makes it tick
+<p align="center">
+  Interactive 3D explainers of how things work, in eight languages.<br>
+  Take a machine or a natural phenomenon apart, slow it down and turn it around as you read.
+</p>
 
-Interactive 3D explainers of how things work, all in one site. Each explainer
-takes a machine or a natural phenomenon apart, slows it down and lets you turn it
-around while the text walks through how it works. Eight languages.
+<p align="center">
+  <a href="https://whatmakesittick.github.io/"><b>Open the site</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://www.youtube.com/channel/UCw0mqT2_sOmD1HWM4qbrapA"><b>Watch the videos</b></a>
+</p>
 
-Live at https://whatmakesittick.github.io/
-
-Videos at https://www.youtube.com/channel/UCw0mqT2_sOmD1HWM4qbrapA
+<p align="center">
+  <a href="https://whatmakesittick.github.io/mechanical-watch/"><img src="explainers/mechanical-watch/public/cover.webp" width="32%" alt="Mechanical watch"></a>
+  <a href="https://whatmakesittick.github.io/heart/"><img src="explainers/heart/public/cover.webp" width="32%" alt="Heart"></a>
+  <a href="https://whatmakesittick.github.io/volcano/"><img src="explainers/volcano/public/cover.webp" width="32%" alt="Volcano"></a>
+  <a href="https://whatmakesittick.github.io/space-station/"><img src="explainers/space-station/public/cover.webp" width="32%" alt="Space station"></a>
+  <a href="https://whatmakesittick.github.io/fusion-reactor/"><img src="explainers/fusion-reactor/public/cover.webp" width="32%" alt="Fusion reactor"></a>
+  <a href="https://whatmakesittick.github.io/northern-lights/"><img src="explainers/northern-lights/public/cover.webp" width="32%" alt="Northern lights"></a>
+</p>
 
 ## Develop
 
@@ -24,29 +44,8 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:5173/ for the catalogue and http://localhost:5173/engine/ for
-the engine.
+Then open http://localhost:5173/.
 
-- `npm test` runs the unit tests: store, models, label layout, locales, the page plugin.
-- `npm run lint` checks types, style and formatting.
-- `npm run build` writes the whole site to `dist/`; `npm run preview` serves it.
-- `npm run test:e2e` runs the browser smoke test against the build in `dist/`; run
-  `npx playwright install chromium` once before the first run.
-- `docker compose up --build` builds the site and serves it on http://localhost:8080.
+Before a pull request, run `npm run lint`, `npm test` and `npm run build`.
 
-`scripts/social-images.sh` renders the icons and the link preview cards from
-`scripts/cards/*.html`. It needs `rsvg-convert`, `pngquant`, `oxipng` and
-Playwright Chromium. Pass a card name, such as `engine`, to render only that one.
-
-## Add an explainer
-
-An explainer is a folder under `explainers/<slug>/`: an `explainer.json` with the
-slug, tags, cover, entry, chapters, locales and social card; a `chapters.html`
-with one `<section class="chapter" data-preset="…">` per chapter; a
-`locales/en.json` with every string; a `src/index.ts` that exports
-`defineExplainer({ … })`; a `card.json` with the scene of its catalogue card; and
-the cover, the card's clip and the social card in `public/`. The build turns it
-into `/<slug>/` and adds a card to the catalogue.
-
-Copy an existing explainer such as `explainers/microscope/` to start, and read
-[ARCHITECTURE.md](ARCHITECTURE.md) for the contract, the scene toolkit and the build.
+[ARCHITECTURE.md](ARCHITECTURE.md) explains how the site and the explainers are built.
