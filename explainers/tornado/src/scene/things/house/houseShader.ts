@@ -45,7 +45,7 @@ void main() {
   bool litter = aSeed.w > 1.5;
   float share = litter ? 0. : place.w;
   vec3 size = aSize.xyz;
-  if (litter) size *= smoothstep(aSeed.x * .7, aSeed.x * .7 + .3, place.w) * (1. - uSwept * smoothstep(26., 14., length(aPlace.xyz)) * step(.14, fract(aSeed.y * 7.)));
+  if (litter) size *= smoothstep(aSeed.x * .7, aSeed.x * .7 + .3, place.w) * (1. - uSwept * smoothstep(26., 14., length(aPlace.xyz)) * step(.14 * smoothstep(8., 12., length(aPlace.xyz)), fract(aSeed.y * 7.)));
   vec4 own = joined(turn, aTurn);
   if (!litter && share > 0. && share < 1.) own = joined(about(normalize(aSeed.zxy - .5 + vec3(.01, .02, .03)), (aSeed.y - .3) * 9. * share * (1. - share) * aSeed.w), own);
   vec3 at = (litter ? vec3(0.) : place.xyz) + spun(turn, aPlace.xyz);
@@ -178,8 +178,8 @@ void main() {
     tone *= .55 + .85 * texture(uNoise, vAt * 2.1 + seed).r;
     n = normalize(n + (texture(uNoise, vAt * 1.7 + seed).gbr - .5) * 1.6);
   } else if (stuff == 7) {
-    tone *= .8 + .3 * fine.g + .25 * (cloudy.g - .5);
-    tone *= 1. - .25 * smoothstep(.5, .62, cloudy.b);
+    tone *= .88 + .2 * fine.g + .3 * (cloudy.g - .5);
+    tone *= 1. - .12 * smoothstep(.4, .75, texture(uNoise, vHouse * .05 + .6).g);
   } else if (stuff == 8) {
     vec2 q = abs(vN.y) > .7 ? vAt.xz : vec2(vAt.x + vAt.z, vAt.y);
     float row = floor(q.y / .075);
@@ -194,6 +194,7 @@ void main() {
   } else if (stuff == 10) {
     gloss = .06;
     tone *= .92 + .14 * cloudy.g;
+    if (inside) tone *= 1. - .34 * bare * smoothstep(.5, .72, texture(uNoise, vHouse * .33).g + .12 * smoothstep(1.2, 0., vHouse.y));
   } else if (stuff == 11) {
     tone *= .7 + .6 * cloudy.g;
   } else if (stuff == 12) {
@@ -204,6 +205,8 @@ void main() {
     tone *= .75 + .5 * fine.g;
   }
   if (stuff > 11 && vHouse.y < .32 && apart < .05) {
+    float left_ = texture(uNoise, vHouse * .31 + .4).g + .35 * (fine.g - .5);
+    if (left_ < uSwept * 1.2) discard;
     float mud = texture(uNoise, vHouse * .19).g + .3 * (fine.g - .5);
     tone = mix(tone * mix(1., .62, bare), vec3(.15, .115, .08), smoothstep(.36, .62, mud) * .85 * bare);
   }

@@ -103,7 +103,7 @@ export class WallBuilder {
     const { outer, inner, room } = lines();
     outer.forEach((line) => this.outerWall(line));
     inner.forEach(({ line, tones, fronts }) => this.innerWall(line, tones, fronts));
-    room.forEach(({ line, tones }) => this.innerWall(line, tones));
+    room.forEach((line) => this.innerWall(line, ['warmRoom', 'warmRoom']));
     this.corners();
   }
 
@@ -131,11 +131,12 @@ export class WallBuilder {
   }
 
   private innerWall(line: WallLine, tones: readonly [Tone, Tone], fronts?: readonly Tone[]): void {
+    const stuff = line.kind === 'roomWall' ? 'paint' : 'plaster';
     panelsOf(line).forEach((panel, at) => {
       const piece = this.pieceOf(line, (panel[0] + panel[1]) / 2);
       [-1, 1].forEach((side, n) =>
         this.sheet(line, panel, piece, {
-          stuff: 'plaster',
+          stuff,
           tone: n === 1 ? (fronts?.[at] ?? tones[n]) : tones[n],
           deep: side * 0.058,
           thick: 0.014,
@@ -396,7 +397,7 @@ const doorOn = (middle: number): Hole => ({
 function lines(): {
   outer: readonly WallLine[];
   inner: readonly InnerLine[];
-  room: readonly InnerLine[];
+  room: readonly WallLine[];
 } {
   const long: Span = [-HALF_X, HALF_X];
   const deep: Span = [-HALF_Z, HALF_Z];
@@ -425,10 +426,7 @@ function lines(): {
     at: number,
     span: Span,
     holes: readonly Hole[] = [],
-  ): InnerLine => ({
-    line: { axis, at, out: 1, span, panels: 1, kind: 'roomWall', holes },
-    tones: axis === 'x' ? ['blueRoom', 'plaster'] : ['plaster', 'blueRoom'],
-  });
+  ): WallLine => ({ axis, at, out: 1, span, panels: 1, kind: 'roomWall', holes });
   return {
     outer: [
       front(1, [GARAGE, ...WINDOWS, DOOR]),

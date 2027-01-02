@@ -216,6 +216,8 @@ function rooms(put: Put, pieces: Pieces): void {
   const room = (x: number, z: number) => pieces.nearest('roomWall', [x, 1.5, z]);
   box('paint', 'white', [1.3, 0.27, -1.95], [1.6, 0.5, 0.68], room(1.3, -2.3));
   box('paint', 'white', [2.1, 0.4, -0.8], [0.5, 0.8, 0.55], room(2.4, -1));
+  box('paint', 'white', [1.3, 1.02, -0.09], [0.76, 2, 0.05], room(1.3, -0.1));
+  box('metal', 'metal', [1.58, 1, -0.04], [0.05, 0.05, 0.09], room(1.3, -0.1));
 }
 
 function outside(put: Put, pieces: Pieces): void {
