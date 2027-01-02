@@ -432,6 +432,7 @@ Chunks (`vite/chunks.ts`):
 
 - TypeScript strict, ESLint and Prettier over the repository, Vitest for pure modules, happy-dom for `*.dom.test.ts` files.
 - No comments by default, no all-caps text.
+- `npm run lint` also runs knip (`knip.json`): it fails on a file, an export or a dependency that nothing uses. Remove it, and add a new kind of entry file to `knip.json`.
 - Copy goes through `data-i18n`, `data-i18n-html`, `data-i18n-attr` and `data-i18n-values`.
 - Test helpers that several explainers use: `page.testkit.ts` in `src/core/ui` (`click`, `readout`, `slide`, `chips`), `lighting.testkit.ts` and `stages.testkit.ts` in `src/core/scene`.
 - The tokens in `src/core/styles/tokens.css` are mirrored by `src/core/theme.ts`.
