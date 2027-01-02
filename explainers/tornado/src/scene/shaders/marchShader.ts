@@ -353,6 +353,7 @@ uniform float uTowerTurn;
 uniform float uMeso;
 uniform float uStride;
 uniform float uCount;
+uniform float uNews;
 uniform float uPassed;
 uniform float uStormPassed;
 uniform float uMoved;
@@ -361,6 +362,7 @@ uniform float uFrame;
 const float EVEN_SHARE = .035;
 const float NEW_SHARE = .2;
 const float NEARNESS = .8;
+const float NEWS_SHARE = .6;
 vec2 drawnAt(vec3 p) {
   vec4 clip = uDrawn * vec4(p, 1.);
   return clip.xy / max(clip.w, 1e-3) * .5 + .5;
@@ -436,7 +438,7 @@ void main() {
     vec2 off = abs(mod(vec2(sub) - uOffset + uStride * .5, uStride) - uStride * .5);
     share = max(mix(EVEN_SHARE, NEW_SHARE, exp(-dot(off, off) * NEARNESS)), lively);
   }
-  outLight = mix(old, rough, share);
+  outLight = mix(old, rough, max(share, uNews * NEWS_SHARE));
   float keptFar = mine && freshFar > 0. ? freshFar : oldFar > 0. ? oldFar : roughFar;
   outFar = vec4(uShifted > 0. && roughFar > 0. ? roughFar : keptFar, 0., 0., 1.);
 }

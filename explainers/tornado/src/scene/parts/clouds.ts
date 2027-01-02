@@ -104,6 +104,8 @@ const FORMS = {
 } as const;
 const SPECK_FRAMES = 64;
 const LEAST_OPENING = 0.5;
+const NEWS = { from: 0.15, to: 0.8, fades: 0.72, least: 0.02 } as const;
+const MUCH = { share: 0.25, topM: 1500, anvilM: 6000, wedgeM: 800 } as const;
 const RIMS = { usual: [7000, 27_000], gathered: [3200, 12_500] } as const;
 const BREAK = { shutM: -150, openM: 330, atShare: 0.4 } as const;
 const THREAD = { from: 12_000, to: 22_000, pixels: 2.5 } as const;
@@ -249,6 +251,7 @@ export class Clouds {
   private readonly lens = new Matrix4();
   private shown: SkyState | null = null;
   private changed = false;
+  private shape: readonly number[] = [];
   private stale: Baked | null = 'storm';
   private baking: Baked | null = null;
   private level = 0;
@@ -322,6 +325,7 @@ export class Clouds {
       uFrame: { value: 0 },
       uSteps: { value: this.efforts[0].steps },
       uCount: { value: 0 },
+      uNews: { value: 0 },
       uPassed: { value: 0 },
       uStormPassed: { value: 0 },
       uMoved: { value: 0 },
@@ -587,12 +591,32 @@ export class Clouds {
     if (!this.count) this.lit.draw(renderer, Infinity);
     if (!this.lit.isDone) return;
     const { uniforms: u } = this;
-    if (this.baking === 'storm') this.storm.show();
+    if (this.baking === 'storm') {
+      this.storm.show();
+      this.tellNews();
+    }
     this.lit.show();
     u.uStorm.value = this.storm.texture;
     u.uLit.value = this.lit.texture;
     this.baking = null;
     this.changed = true;
+  }
+
+  private tellNews(): void {
+    const { uForm, uUp, uAnvil } = this.held;
+    const form = uForm.value as Vector4;
+    const shape = [
+      form.x / MUCH.share,
+      (uUp.value as Vector4).y / MUCH.topM,
+      (uAnvil.value as Vector4).y / MUCH.anvilM,
+      form.y / MUCH.wedgeM,
+    ];
+    const change = Math.max(...shape.map((now, at) => Math.abs(now - (this.shape[at] ?? now))));
+    this.uniforms.uNews.value = Math.max(
+      this.uniforms.uNews.value,
+      smoothstep(change, NEWS.from, NEWS.to),
+    );
+    this.shape = shape;
   }
 
   private startBaking(baked: Baked): void {
@@ -672,6 +696,7 @@ export class Clouds {
     this.print(renderer, this.resolve, next);
     [u.uOld.value, u.uOldFar.value] = next.textures;
     this.count += 1;
+    u.uNews.value *= u.uNews.value > NEWS.least ? NEWS.fades : 0;
   }
 
   private flash(): void {
