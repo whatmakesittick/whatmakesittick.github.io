@@ -120,7 +120,7 @@ const PLACES: Readonly<Record<PartId, Place>> = {
     const [east, south] = towardsBearing(BESIDE_THREAD.deg);
     return [x + east * BESIDE_THREAD.m, heightM, z + south * BESIDE_THREAD.m];
   },
-  inflow: () => [1300, 130, 750],
+  inflow: () => [1300, 130, 500],
   coolAir: ({ view }) => (view === 'rope' ? [-640, 80, 600] : [-1400, 160, -500]),
   airRing: ({ ring, tornado }) => {
     const [x, z] = tornado.foot;

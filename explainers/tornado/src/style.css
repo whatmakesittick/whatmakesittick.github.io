@@ -23,7 +23,7 @@
 @media (max-width: 899px) {
   .scene-label__text {
     width: max-content;
-    max-width: 10.9em;
+    max-width: min(10.9em, 42vw);
     white-space: normal;
     text-wrap: balance;
   }

@@ -51,7 +51,7 @@ const VIEWS: Readonly<Record<Exclude<CameraView, 'inside'>, View>> = {
     reach: DOWN_TO_THE_TORNADO,
   },
   ring: {
-    wide: { x: [-1000, 1000], y: [60, 2760], z: [-1000, 1000] },
+    wide: { x: [-600, 1400], y: [60, 2760], z: [-770, 1230] },
     tall: { x: [-1000, 1000], y: [-360, 3340], z: [-1000, 1000] },
     from: RING_FROM,
     eyeM: 3240,
