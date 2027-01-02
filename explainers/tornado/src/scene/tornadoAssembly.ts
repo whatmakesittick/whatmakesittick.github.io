@@ -18,7 +18,7 @@ import type { Quality } from './parts/clouds';
 import { buildDroplets } from './parts/droplets';
 import { buildGround } from './parts/ground';
 import { buildSky } from './parts/sky';
-import { Streams } from './parts/streams';
+import { Streams, firstAir } from './parts/streams';
 import { compileGently, untilDrawn } from './linking';
 import { ladderless, skyStateOf } from './skyOf';
 import { buildThings } from './things';
@@ -58,7 +58,8 @@ export function* composeTornado(
   const clouds = new Clouds(quality, sky.now, land);
   clouds.update(STILL_TIME_S, STILL_TIME_S);
   yield;
-  const streams = new Streams(quality, sky.now, clouds.shared);
+  const paths = yield* firstAir(sky.now);
+  const streams = new Streams(quality, sky.now, paths, clouds.shared, stillness);
   yield;
   const ground = buildGround(quality, clouds.shared, landAt, stillness);
   yield;
@@ -137,8 +138,11 @@ export function* composeTornado(
       const tornadoSeconds = isRunning ? passed * state.pace.tornado : 0;
       clouds.update(stormSeconds, tornadoSeconds);
       const isPainting = ground.update(passed);
+      const isFlowing = streams.update(passed);
       const moving = things.filter((thing) => thing.update(stormSeconds, tornadoSeconds, passed));
-      return isRunning || isEasing || isPainting || moving.length > 0 || clouds.isUnfinished;
+      return (
+        isRunning || isEasing || isPainting || isFlowing || moving.length > 0 || clouds.isUnfinished
+      );
     },
     labelAnchors: () => anchors,
     region: (id, shape) => regionFromSpec(regionBox({ ...state, view: id }, shape, landAt)),
