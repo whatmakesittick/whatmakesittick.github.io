@@ -14,6 +14,7 @@ export interface StormState {
   readonly flashes: number;
   readonly clearing: number;
   readonly curtain: number;
+  readonly gathered: number;
 }
 
 export interface FunnelState {
@@ -28,6 +29,7 @@ export interface FunnelState {
   readonly hollow: number;
   readonly body: number;
   readonly split: number;
+  readonly broken: number;
   readonly windMs: number;
 }
 
@@ -71,6 +73,7 @@ export const MATURE: SkyState = {
     flashes: 0,
     clearing: 0,
     curtain: 0,
+    gathered: 0,
   },
   funnel: {
     reach: 1,
@@ -84,6 +87,7 @@ export const MATURE: SkyState = {
     hollow: 0.55,
     body: 1,
     split: 0,
+    broken: 0,
     windMs: 62,
   },
   dust: { amount: 0.3, wideM: 420, highM: 90 },
@@ -97,7 +101,7 @@ export const WALL = { wideM: 1150, dropM: 400 } as const;
 const TURNING_SHEAR_MS = { from: 11, full: 23 } as const;
 const WALL_OVER_TOP = 0.95;
 const BELOW_GROUND_M = -180;
-const TURN_PER_S = 0.006;
+export const TURN_PER_S = 0.0104;
 export const LOW_TURN_PER_S = 0.0132;
 const RISE_MS = 9;
 

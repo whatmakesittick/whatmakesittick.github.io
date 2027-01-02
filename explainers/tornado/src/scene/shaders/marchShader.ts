@@ -22,7 +22,6 @@ uniform float uInside;
 uniform vec4 uFlash;
 uniform float uFlashWide;
 uniform float uCurtain;
-uniform vec4 uForm;
 float speck(vec2 at) { return fract(52.9829189 * fract(dot(at, vec2(.06711056, .00583715)))); }
 float forward(float c, float g) { return (1. - g * g) / pow(1. + g * g - 2. * g * c, 1.5); }
 const vec3 DIRTY_TONE = vec3(.4, .38, .37);
@@ -42,7 +41,12 @@ const float THICK = .075;
 const float RAIN_STRIDE = 1500.;
 const float SOFT_SKIN = .032;
 const float RIM = 110.;
-const vec2 RIMS = vec2(7000., 27000.);
+uniform vec2 uRims;
+uniform float uGathered;
+uniform float uThread;
+const vec2 THREAD_TONE = vec2(.08, .16);
+const float THREAD_LOSS = 5.;
+const float THREAD_BASE = .68;
 const float SHADED = .34;
 const float LUMPY = 900.;
 const float SEEN_FUNNEL = .1;
@@ -118,6 +122,7 @@ void main() {
   float clear = 1.;
   float sum = 0.;
   float weight = 0.;
+  float dark = 0.;
   float used = 0.;
   float pace = 400.;
   t += jitter * 20.;
@@ -141,10 +146,10 @@ void main() {
       clear = 0.;
       break;
     }
-    if (uGlass > .99 && uInside < .5 && t < RIMS.x) {
+    if (uGlass > .99 && uInside < .5 && t < uRims.x) {
       float apart = length(p.xz - uAxis.zw) - uFunnel.y * 2.2 - uDust.y * 4. - 300.;
       if (apart > 100.) {
-        t += min(apart, RIMS.x - t);
+        t += min(apart, uRims.x - t);
         continue;
       }
     }
@@ -190,7 +195,7 @@ void main() {
     }
     if (uGlass > 0.) {
       field.rim -= (noiseAt(ASKEW * p / 5200., .01).r - .46) * LUMPY * (1. - field.skin) * (1. - field.ice);
-      if (t >= RIMS.x) stride = mix(stride, max(abs(field.rim) * .6, RIM * mix(2.4, .5, smoothstep(RIMS.x, RIMS.y * .7, t))) + grain, smoothstep(0., .5, uGlass));
+      if (t >= uRims.x) stride = mix(stride, max(abs(field.rim) * .6, RIM * mix(2.4, .5, smoothstep(uRims.x, uRims.y * .7, t))) + grain, smoothstep(0., .5, uGlass));
     }
     if (p.y < uUp.x) stride = min(stride, RAIN_STRIDE);
     if (rain > 0.) stride = min(stride, clamp(.3 / rain, 260., 900.));
@@ -202,15 +207,15 @@ void main() {
     rain = .5 * (wetHere + wetThere) * max(t - wetFrom, 0.) / stride;
     wetFrom = t;
     wetThere = wetHere;
-    float loss = clamp(deep, 0., 1.) * mix(1., uBody, field.skin) * mix(mix(THICK, SOFT_SKIN, max(field.skin, step(p.y, uUp.x + 200.) * .6)) * clamp(34. / edge, 1., 3.), .0016, field.ice) * min(1., 90. / grain);
+    float loss = clamp(deep, 0., 1.) * mix(1., uBody, field.skin) * mix(mix(THICK, SOFT_SKIN, max(field.skin, step(p.y, uUp.x + 200.) * .6)) * clamp(34. / edge, 1., 3.), .0016, field.ice) * min(1., 90. / grain) * (1. + THREAD_LOSS * uThread * field.skin);
     float rim = 0.;
     if (uGlass > 0.) {
       loss *= mix(exp(-9. * uGlass) * (1. - uGlass), mix(1., uInside > .5 ? SEEN_INSIDE : SEEN_FUNNEL, uGlass), field.skin);
-      rain *= 1. - .7 * uGlass;
+      rain *= 1. - mix(.7, .15, uGathered) * uGlass;
       float wide = RIM * mix(1., .25, field.skin);
       float shell = exp(-field.rim * field.rim / (wide * wide));
       float slope = clamp(abs(stormAt(p + d * 260.).r * 1000. - stormAt(p - d * 260.).r * 1000.) / 520., 0., 1.);
-      rim = shell * .0015 * uGlass * smoothstep(RIMS.x, RIMS.y, t) * mix(.06, 1., pow(1. - slope, 3.)) * (1. - .5 * field.ice);
+      rim = shell * .0015 * uGlass * smoothstep(uRims.x, uRims.y, t) * mix(.06, 1., pow(1. - slope, 3.)) * (1. - .5 * field.ice);
       if (uInside < .5 && p.y < uFunnel.w && p.y > uFunnel.z && field.gap < 200.) {
         float round_ = radiusAt(p.y);
         float skinned_ = (length(p.xz - axisAt(p.y)) - round_ * .92) / (round_ * .16 + 6.);
@@ -248,7 +253,10 @@ void main() {
         sun *= 1. - .8 * dirty;
         air *= mix(1., SHADED + (1.1 - SHADED) * smoothstep(-1., .7, sunward), field.skin);
         sun *= mix(1., SHADED + (1. - SHADED) * smoothstep(-.8, .3, sunward), field.skin);
+        sun *= mix(1., THREAD_TONE.x, uThread * field.skin);
+        air *= mix(1., THREAD_TONE.y, uThread * field.skin);
       }
+      air *= 1. - THREAD_BASE * uThread * smoothstep(uUp.x + 700., uUp.x - 60., p.y) * (1. - field.skin) * step(rain + dust, loss);
       vec3 warmth = mix(SUN_TONE, DEEP_TONE, smoothstep(.4, 3., depth + shade));
       vec3 white = warmth * sun * glint * 1.16 * mix(1., mix(.72, 1.12, smoothstep(.3, .7, field.crease)), field.skin) + air;
       white *= 1. - .32 * smoothstep(5000., 13000., uEye.y);
@@ -263,6 +271,7 @@ void main() {
       light += clear * take * tone;
       sum += clear * take * t;
       weight += clear * take;
+      dark += clear * take * field.skin * uThread;
       clear *= 1. - take;
       if (first <= 0. && clear < STARTS) first = t;
       if (clear < .02) {
@@ -303,7 +312,7 @@ void main() {
   if (uInside > 0. && cover > .5) {
     outLight = vec4(mix(vec3(.16, .172, .184) * uCeiling.y * mix(1., 4.6, smoothstep(1200., 4500., far)), tone, exp(-far / 2600.)) * cover, cover);
   } else {
-    vec3 seen = throughAir(tone, uEye, d, far) * cover;
+    vec3 seen = throughAir(tone, uEye, d, far * (1. - .75 * dark / max(weight, 1e-4))) * cover;
     behind = low ? 0. : veil * (1. - cover);
     if (behind > 0.) seen += airAhead(uEye, d, damp) * behind;
     outLight = vec4(seen, cover + behind);
@@ -331,6 +340,8 @@ uniform vec2 uWhole;
 uniform vec2 uOffset;
 ${AXIS_GLSL}
 uniform vec4 uUp;
+uniform vec4 uTower;
+uniform float uTowerTurn;
 uniform float uMeso;
 uniform float uStride;
 uniform float uCount;
@@ -338,6 +349,7 @@ uniform float uPassed;
 uniform float uStormPassed;
 uniform float uMoved;
 uniform float uShifted;
+uniform float uFrame;
 const float EVEN_SHARE = .035;
 const float NEW_SHARE = .2;
 const float NEARNESS = .8;
@@ -383,6 +395,12 @@ void main() {
     float turn = mix(uStormPassed * uMeso * smoothstep(5000., 2500., r) * step(p.y, uUp.x + 400.), uPassed * whirlAt(r, radius), near);
     vec2 was = vec2(off.x * cos(turn) - off.y * sin(turn), off.x * sin(turn) + off.y * cos(turn));
     p.xz += was - off;
+    vec2 tower = uTower.xy + uTower.zw * uUp.z * max(p.y - uUp.x, 0.);
+    vec2 round_ = p.xz - tower;
+    float circling = uStormPassed * uTowerTurn * smoothstep(5200., 3900., length(round_)) * smoothstep(uUp.x, uUp.x + 500., p.y);
+    vec2 came = vec2(round_.x * cos(circling) - round_.y * sin(circling), round_.x * sin(circling) + round_.y * cos(circling));
+    p.xz = tower + came;
+    turn += circling;
     p.y -= uPassed * uWhirl.z * .35 * near;
     vec2 then = uMoved > 0. || turn != 0. ? drawnAt(p) : at;
     if (any(lessThan(then, vec2(0.))) || any(greaterThan(then, vec2(1.)))) {
@@ -393,10 +411,12 @@ void main() {
     lively = clamp(length((then - at) * uWhole) * .1, 0., .5);
     old = texture(uOld, then);
     oldFar = texture(uOldFar, then).r;
+    vec2 loose = fract(vec2(52.9829189, 41.7320141) * fract(dot(vec2(here) + uFrame * 5.588238, vec2(.06711056, .00583715))));
+    ivec2 middle = ivec2(floor(soft * vec2(most + 1) - .5 + loose));
     vec4 low = vec4(1e3);
     vec4 high = vec4(-1e3);
     for (int n = 0; n < 9; n++) {
-      vec4 tap = texelFetch(uNew, clamp(cell + ivec2(n % 3, n / 3) - 1, ivec2(0), most), 0);
+      vec4 tap = texelFetch(uNew, clamp(middle + ivec2(n % 3, n / 3) - 1, ivec2(0), most), 0);
       low = min(low, tap);
       high = max(high, tap);
     }

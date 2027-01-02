@@ -19,33 +19,37 @@ export interface VolumeOptions {
   readonly fragmentShader: string;
   readonly uniforms: Record<string, IUniform>;
   readonly tiled?: boolean;
+  readonly paired?: boolean;
+}
+
+function sliced({ size, tiled = false }: VolumeOptions): WebGL3DRenderTarget {
+  const target = new WebGL3DRenderTarget(...size, {
+    format: RGBAFormat,
+    type: tiled ? UnsignedByteType : HalfFloatType,
+    minFilter: tiled ? LinearMipmapNearestFilter : LinearFilter,
+    magFilter: LinearFilter,
+    depthBuffer: false,
+  });
+  if (!tiled) return target;
+  const { texture } = target;
+  texture.wrapS = RepeatWrapping;
+  texture.wrapT = RepeatWrapping;
+  texture.wrapR = RepeatWrapping;
+  texture.generateMipmaps = true;
+  return target;
 }
 
 export class Volume {
-  readonly target: WebGL3DRenderTarget;
+  private readonly targets: WebGL3DRenderTarget[];
   private readonly scene = new Scene();
   private readonly lens = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
   private readonly material: ShaderMaterial;
   private readonly uSlice = { value: 0 };
   private next = 0;
-  private stale = false;
 
   constructor(geometry: BufferGeometry, options: VolumeOptions) {
-    const { size, fragmentShader, uniforms, tiled = false } = options;
-    this.target = new WebGL3DRenderTarget(...size, {
-      format: RGBAFormat,
-      type: tiled ? UnsignedByteType : HalfFloatType,
-      minFilter: tiled ? LinearMipmapNearestFilter : LinearFilter,
-      magFilter: LinearFilter,
-      depthBuffer: false,
-    });
-    const { texture } = this.target;
-    if (tiled) {
-      texture.wrapS = RepeatWrapping;
-      texture.wrapT = RepeatWrapping;
-      texture.wrapR = RepeatWrapping;
-      texture.generateMipmaps = true;
-    }
+    const { fragmentShader, uniforms, paired = false } = options;
+    this.targets = Array.from({ length: paired ? 2 : 1 }, () => sliced(options));
     this.material = new ShaderMaterial({
       vertexShader: COVER_VERTEX,
       fragmentShader,
@@ -60,45 +64,51 @@ export class Volume {
   }
 
   get texture() {
-    return this.target.texture;
+    return this.targets[0].texture;
+  }
+
+  get baked() {
+    return this.canvas.texture;
   }
 
   get isDone(): boolean {
-    return this.next >= this.target.depth;
+    return this.next >= this.canvas.depth;
   }
 
   restart(): void {
     this.next = 0;
-    this.stale = false;
   }
 
-  renew(): void {
-    if (this.isDone) this.restart();
-    else this.stale = true;
+  show(): void {
+    this.targets.reverse();
+  }
+
+  private get canvas(): WebGL3DRenderTarget {
+    return this.targets[this.targets.length - 1];
   }
 
   compile(renderer: WebGLRenderer): Promise<unknown> {
     const before = renderer.getRenderTarget();
-    renderer.setRenderTarget(this.target, 0);
+    renderer.setRenderTarget(this.canvas, 0);
     const compiled = renderer.compileAsync(this.scene, this.lens);
     renderer.setRenderTarget(before);
     return compiled;
   }
 
   draw(renderer: WebGLRenderer, slices: number): void {
-    const { depth } = this.target;
+    const { canvas } = this;
+    const { depth, texture } = canvas;
     const end = Math.min(this.next + slices, depth);
     for (; this.next < end; this.next += 1) {
-      this.texture.mipmapsAutoUpdate = this.next === depth - 1;
+      texture.mipmapsAutoUpdate = this.next === depth - 1;
       this.uSlice.value = (this.next + 0.5) / depth;
-      renderer.setRenderTarget(this.target, this.next);
+      renderer.setRenderTarget(canvas, this.next);
       renderer.render(this.scene, this.lens);
     }
-    if (this.isDone && this.stale) this.restart();
   }
 
   dispose(): void {
-    this.target.dispose();
+    this.targets.forEach((target) => target.dispose());
     this.material.dispose();
   }
 }

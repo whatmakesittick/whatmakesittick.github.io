@@ -86,6 +86,8 @@ uniform vec4 uFunnel;
 uniform vec4 uAxis;
 uniform vec4 uBend;
 uniform vec4 uWhirl;
+uniform vec2 uBreak;
+uniform float uLeastWide;
 vec2 axisAt(float y) {
   float u = clamp(y / uFunnel.w, 0., 1.);
   vec2 straight = mix(uAxis.xy, uAxis.zw, u * u * (1.6 - .6 * u));
@@ -97,7 +99,8 @@ float radiusAt(float y) {
   float flare = smoothstep(.66, 1., u);
   float r = uFunnel.x + (uFunnel.y - uFunnel.x) * (.55 * u + .45 * pow(u, 2.4)) + uFunnel.y * 1.15 * flare * flare * (1. - uBend.z);
   float tip = uFunnel.z;
-  return r * sqrt(smoothstep(tip - 5., tip + 170. + max(tip, 0.) * .5, y));
+  float whole = smoothstep(uBreak.y, uBreak.y + 140., abs(y - uBreak.x));
+  return max(r, uLeastWide) * sqrt(smoothstep(tip - 5., tip + 170. + max(tip, 0.) * .5, y) * whole);
 }
 float whirlAt(float r, float radius) { return uWhirl.z / max(r, max(max(radius * .8, uWhirl.y), 40.)); }
 `;
@@ -122,6 +125,7 @@ uniform float uTurn;
 uniform float uLowTurn;
 uniform float uRise;
 uniform float uWetness;
+uniform vec4 uForm;
 const mat3 ASKEW = mat3(.74, .48, -.47, -.35, .87, .34, .57, -.09, .81);
 const mat3 ACROSS = mat3(.36, -.8, .48, .48, .6, .64, -.8, 0., .6);
 const float BULGE = 640.;
@@ -165,6 +169,18 @@ vec2 domed(vec3 q, float grain, float calm) {
     crease = crease * .8 + least.r * .2;
   }
   return vec2(out_ * calm, crease);
+}
+const vec2 BANDED = vec2(1500., 9500.);
+const float BAND_HIGH = 1500.;
+const float BAND_TURNS = 3.;
+const float BAND_RISES = 1.5;
+vec2 banded(vec2 round_, float y, float grain) {
+  vec4 warp = noiseAt(vec3(round_ / 7000., y / 5200.).xzy, grain / 5200.);
+  float high = y / BAND_HIGH + atan(round_.y, round_.x) * BAND_TURNS / 6.28319 + (warp.g - .5) * .55;
+  float wave = sin(high * 6.28319);
+  float ridge = sin(high * 6.28319 + .8 * wave);
+  float own = 1.35 * smoothstep(.4, .53, warp.r);
+  return vec2(ridge, ridge) * own * .5;
 }
 vec2 fibres(vec3 p, float grain) {
   vec2 wind = uTower.zw;
@@ -317,7 +333,7 @@ Field fieldAt(vec3 p, float grain, float rise) {
     float low = smoothstep(uFunnel.w * .62, uFunnel.w * .2, p.y);
     funnel = smin(mix(funnel, max(funnel, 30.) + 60., low * uWhirl.x * smoothstep(GIANT.y, GIANT.x, uFunnel.x)), ringed(off, p.y, max(radius, uFunnel.x)), 40.);
   }
-  funnel = min(funnel, 1e4);
+  funnel = min(max(funnel, uBreak.y + 30. - abs(p.y - uBreak.x)), 1e4);
   float torn = mix(.07, .46, uBend.w * smoothstep(.45, .02, p.y / uFunnel.w));
   float rough = min(max(radius, 30.), 260.) * torn + 4.;
   float funnelGap = funnel - rough * 1.6;
@@ -337,7 +353,15 @@ Field fieldAt(vec3 p, float grain, float rise) {
     if (storm.g < .98 && under < .98) {
       float whirled = smoothstep(5200., 3900., length(tower));
       vec3 q = vec3(tower, p.y - uRise).xzy;
-      if (whirled > 0.) lumps += (domed(vec3(turned(tower, uTurn), q.y).xzy, grain, 1.) - MEAN) * whirled;
+      if (whirled > 0.) {
+        vec2 dome = domed(vec3(turned(tower, uTurn), q.y).xzy, grain, 1.) - MEAN;
+        float share = uForm.x * smoothstep(uUp.x - 200., BANDED.x, p.y) * smoothstep(BANDED.y, BANDED.y * .6, p.y);
+        if (share > 0.) {
+          vec2 band = banded(turned(tower - uTower.zw * uUp.z * (p.y - uUp.x), uTurn), p.y - uRise * BAND_RISES, grain);
+          dome = mix(dome, vec2(dome.x * .2 + band.x * 560., dome.y * .2 + band.y * 1.2), share);
+        }
+        lumps += dome * whirled;
+      }
       if (whirled < 1.) lumps += (domed(q, grain, 1.) - MEAN) * (1. - whirled);
       lumps = lumps / sqrt(whirled * whirled + (1. - whirled) * (1. - whirled)) + MEAN;
     }
@@ -367,6 +391,7 @@ Field fieldAt(vec3 p, float grain, float rise) {
     field.crease = mix(field.crease, skin.y, own);
     field.edge = mix(field.edge, mix(26., 44., uBend.w * smoothstep(.5, .05, p.y / uFunnel.w)), own);
     field.skin = own * smoothstep(.92, .3, p.y / uFunnel.w);
+    if (uLeastWide > 0.) field.skin = max(field.skin, smoothstep(40., -20., tube) * smoothstep(1.1, .95, p.y / uFunnel.w));
     hollow += skin.x * rough * 2.;
     field.edge = mix(field.edge, 12., own * smoothstep(.85, .65, r / max(radius, 30.)));
     field.edge = mix(field.edge, min(field.edge, radius * .4), own);
