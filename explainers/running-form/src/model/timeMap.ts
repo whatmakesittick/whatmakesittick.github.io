@@ -3,7 +3,7 @@ import { GAIT_DATA } from './gaitData';
 import { DEFAULT_PACE } from './paces';
 import { CYCLE_UNITS, wrapUnits } from './playback';
 
-export { CYCLE_UNITS, unitsDelta, wrapUnits } from './playback';
+export { CYCLE_UNITS, wrapUnits } from './playback';
 
 export const HALF_CYCLE_UNITS = CYCLE_UNITS / 2;
 

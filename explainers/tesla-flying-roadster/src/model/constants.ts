@@ -1,8 +1,6 @@
 import type { GasId, TankChoiceId } from '../ids';
 import { CAR } from './layout';
 
-export { GAS_IDS } from '../ids';
-
 export const G = 9.80665;
 export const CAR_MASS_KG = CAR.mass;
 export const TANK_PRESSURE_BAR = 700;

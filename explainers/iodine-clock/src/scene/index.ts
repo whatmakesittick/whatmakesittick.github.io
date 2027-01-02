@@ -6,10 +6,6 @@ import { ClockController } from './controller';
 import { iodineClockLight } from './lighting';
 import { LABEL_PRIORITY } from './partInfo';
 
-export { bindStore } from './bindings';
-export type { SceneTargets } from './bindings';
-export { ClockController } from './controller';
-export type { ClockControllerDependencies, ViewFramer } from './controller';
 export { SCENE_OPTIONS } from './sceneOptions';
 
 export function mountIodineClockScene(shell: SceneShell, store: ClockStore): () => void {

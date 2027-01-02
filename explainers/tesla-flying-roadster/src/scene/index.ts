@@ -6,11 +6,6 @@ import { thrusterCarLight } from './lighting';
 import { ThrusterCarController } from './controller';
 import { LABEL_PRIORITY } from './partInfo';
 
-export { bindStore } from './bindings';
-export type { SceneTargets } from './bindings';
-export { ThrusterCarController } from './controller';
-export type { ThrusterCarControllerDependencies } from './controller';
-export type { ViewFramer } from './viewHandover';
 export { SCENE_OPTIONS } from './sceneOptions';
 
 export async function mountThrusterCarScene(
