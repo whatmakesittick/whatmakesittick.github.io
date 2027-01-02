@@ -1,5 +1,6 @@
 import { Group, Object3D } from 'three';
 import type { Vector3, Mesh } from 'three';
+import { HALF_TURN } from '@core/math';
 import type { Steps } from '@core/scene/pacing';
 import type { AssemblyState } from '../../../ids';
 import { createWaterSurface, createWaterVolume } from '../../water';
@@ -12,7 +13,6 @@ import { createFloor } from './floor';
 import { createRopes } from './ropes';
 
 const FULL_CYCLE_UNITS = 1000;
-const HALF_TURN = Math.PI;
 
 export interface WaterCues {
   readonly rightHand: Vector3;

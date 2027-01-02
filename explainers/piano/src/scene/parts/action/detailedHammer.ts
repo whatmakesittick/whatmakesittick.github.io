@@ -1,10 +1,11 @@
 import { Shape } from 'three';
 import type { Object3D } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { HAMMER } from '../../../model';
 import { FINISHES } from '../../finishes';
 import { label, sceneAnchor } from '../context';
 import type { PartContext } from '../context';
-import { QUARTER_TURN, profileAlongX } from '../keyboard/geometry';
+import { profileAlongX } from '../keyboard/geometry';
 import { KNUCKLE, MOULDING_BOTTOM, SHANK_AXIS_Y, SHANK_SPAN } from './dimensions';
 import { ACTION_FINISHES } from './finishes';
 import { unitFelt, unitMoulding } from './headGeometry';

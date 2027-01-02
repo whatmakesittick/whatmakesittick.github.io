@@ -1,4 +1,4 @@
-import { smoothstep } from '@core/math';
+import { QUARTER_TURN, smoothstep } from '@core/math';
 import type { Random } from '@core/random';
 import { FIELD_KINDS } from './fieldConstants';
 import { wavelengthNoise } from './noise';
@@ -19,7 +19,6 @@ export interface Parcels {
   readonly boundaries: readonly Run[];
 }
 
-const QUARTER_TURN = Math.PI / 2;
 const WARMTH_RANGE = [0.3, 0.7] as const;
 
 function patchWeights(plan: FieldPlan, [x, z]: readonly [number, number]): number[] {

@@ -1,4 +1,5 @@
 import type { Matrix4 } from 'three';
+import { HALF_TURN } from '@core/math';
 import { block } from '../../geometry/repair/softBox';
 import { drum, pipe, spot, turned } from '../../geometry/repair/solids';
 import type { Point3, Ring } from '../../geometry/repair/solids';
@@ -10,7 +11,6 @@ import { TONE } from './tones';
 const RAIL = { width: 0.034, depth: 0.019, lift: 0.062, foot: 0.03, inset: 0.02 } as const;
 const BOLT = { washer: 1.45, seat: 0.25, head: 1, height: 0.72, sides: 6 } as const;
 const LABEL_LIFT = 0.0012;
-const HALF_TURN = Math.PI;
 
 export const at = (parent: Matrix4, position: Point3, rx = 0, ry = 0, rz = 0): Matrix4 =>
   parent.clone().multiply(spot(position, rx, ry, rz));

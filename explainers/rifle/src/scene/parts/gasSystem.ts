@@ -1,6 +1,6 @@
 import { CylinderGeometry, Quaternion, Shape, ShapeGeometry, Vector2, Vector3 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
-import { toRadians } from '@core/math';
+import { QUARTER_TURN, toRadians } from '@core/math';
 import { finishMesh } from '@core/scene/meshes';
 import { BARREL, CLEANING_ROD, GAS_BLOCK, GAS_CYLINDER, GAS_TUBE } from '../../model/layout';
 import {
@@ -25,7 +25,6 @@ import { addPiece } from './context';
 import type { PartContext } from './context';
 
 const ARC_STEPS = 16;
-const QUARTER_TURN = Math.PI / 2;
 const HOUSING_SWEEP_END = toRadians(205);
 const COLLAR_SWEEP = [toRadians(150), toRadians(250)] as const;
 const UP = new Vector3(0, 1, 0);

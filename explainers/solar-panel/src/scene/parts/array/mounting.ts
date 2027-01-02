@@ -1,5 +1,6 @@
 import { CylinderGeometry, Group } from 'three';
 import type { BufferGeometry } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
 import {
   HERO_PANEL_INDEX,
@@ -23,7 +24,6 @@ import { FinishBatch } from '../batch';
 import type { EmphasisGroup, PartContext } from '../context';
 
 const AXLE_INSET_CM = 4;
-const QUARTER_TURN = Math.PI / 2;
 
 export function mountingGroup(index: number): EmphasisGroup {
   return index === HERO_PANEL_INDEX ? 'frame' : STRUCTURE_GROUP;

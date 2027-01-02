@@ -1,5 +1,6 @@
 import { AdditiveBlending, Color, PlaneGeometry } from 'three';
 import type { BufferGeometry } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
@@ -16,7 +17,6 @@ interface Lamp {
   colour: string;
 }
 
-const QUARTER_TURN = Math.PI / 2;
 const SIDES = [1, -1] as const;
 const EPSILON = 1e-6;
 const ENDS = [

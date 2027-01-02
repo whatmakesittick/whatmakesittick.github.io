@@ -1,4 +1,4 @@
-import { FULL_TURN, toRadians } from '@core/math';
+import { FULL_TURN, QUARTER_TURN, toRadians } from '@core/math';
 import type { MotorPartId, Point, SpinDirection } from '../ids';
 
 export type Extent = readonly [min: number, max: number];
@@ -8,8 +8,6 @@ export interface Box {
   y: Extent;
   z: Extent;
 }
-
-const QUARTER_TURN = FULL_TURN / 4;
 
 export const STATION: Point = [0, 0, 0];
 export const PAD: Point = [6, 0, 0];

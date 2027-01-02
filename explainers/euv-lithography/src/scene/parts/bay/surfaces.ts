@@ -1,11 +1,11 @@
 import { BufferAttribute, Color, PlaneGeometry } from 'three';
 import type { BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { QUARTER_TURN } from '@core/math';
 import type { Point } from '../../../ids';
 import { span } from '../fab/shapes';
 import type { Footprint } from './dims';
 
-const QUARTER_TURN = Math.PI / 2;
 const RGB = 3;
 const FACING = 0.5;
 const FACE_LIGHT = { up: 1, down: 0.4, front: 0.78, back: 0.5, left: 0.64, right: 0.56 } as const;

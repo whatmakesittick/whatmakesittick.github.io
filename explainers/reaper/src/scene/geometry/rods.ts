@@ -1,9 +1,9 @@
 import { CylinderGeometry, LatheGeometry, Quaternion, Vector2, Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import type { Vec3 } from './airfoilSurface';
 
 const Y_AXIS = new Vector3(0, 1, 0);
-const QUARTER_TURN = Math.PI / 2;
 const HUB_WIDTH_SHARE = 0.9;
 
 export function rod(

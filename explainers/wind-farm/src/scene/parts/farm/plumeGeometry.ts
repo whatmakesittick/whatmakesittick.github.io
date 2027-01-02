@@ -1,10 +1,9 @@
 import { BufferAttribute, CylinderGeometry } from 'three';
 import type { BufferGeometry } from 'three';
-import { smoothstep } from '@core/math';
+import { QUARTER_TURN, smoothstep } from '@core/math';
 import { ROTOR_DIAMETER_M, ROTOR_RADIUS_M, WAKE_DECAY } from '../../../model';
 import { PLUME } from './constants';
 
-const QUARTER_TURN = Math.PI / 2;
 const RGBA = 4;
 const UV = 2;
 

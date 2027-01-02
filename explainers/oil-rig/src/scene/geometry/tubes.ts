@@ -1,5 +1,5 @@
 import type { BufferGeometry } from 'three';
-import { FULL_TURN } from '@core/math';
+import { FULL_TURN, HALF_TURN } from '@core/math';
 import { MeshBuilder } from './meshBuilder';
 import type { Vec3 } from './meshBuilder';
 
@@ -24,8 +24,6 @@ export interface TubeSpec {
   arc?: TubeArc;
   faces?: Partial<TubeFaces>;
 }
-
-const HALF_TURN = FULL_TURN / 2;
 
 export const FULL_ARC: TubeArc = { start: 0, length: FULL_TURN };
 export const BACK_HALF: TubeArc = { start: HALF_TURN, length: HALF_TURN };

@@ -1,5 +1,6 @@
 import { Group, PlaneGeometry } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
@@ -8,7 +9,6 @@ import { WORLD_FINISHES } from '../../finishes';
 import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
-const QUARTER_TURN = Math.PI / 2;
 const SIDES = [1, -1] as const;
 
 function plateGeometry(): BufferGeometry {

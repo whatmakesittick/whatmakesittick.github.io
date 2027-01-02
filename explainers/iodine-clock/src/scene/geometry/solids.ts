@@ -1,9 +1,9 @@
 import { CylinderGeometry, ExtrudeGeometry, SphereGeometry } from 'three';
 import type { BufferGeometry } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { roundedRectShape } from '@core/scene/geometry/extrude';
 import type { Point } from '../../ids';
 
-const QUARTER_TURN = Math.PI / 2;
 const BEVEL_SEGMENTS = 3;
 const CURVE_SEGMENTS = 8;
 

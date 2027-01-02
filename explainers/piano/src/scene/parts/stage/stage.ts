@@ -7,6 +7,7 @@ import {
   SRGBColorSpace,
 } from 'three';
 import type { BufferGeometry, Texture } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { namedGroup } from '@core/scene/parts';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -30,7 +31,6 @@ const EDGE_FADE = { start: 0.3, end: 0.82 } as const;
 const DITHER = 3;
 const RGBA = 4;
 const BYTE = 255;
-const QUARTER_TURN = Math.PI / 2;
 const SHADOW_LIFT = 0.002;
 const CASE_SHADOW = { x: 0, z: -1.3, width: 2.1, depth: 3.35, opacity: 0.85 } as const;
 const FOOT_SHADOW = { size: 0.34, opacity: 0.9 } as const;

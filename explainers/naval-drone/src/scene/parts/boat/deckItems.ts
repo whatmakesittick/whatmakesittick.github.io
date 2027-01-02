@@ -9,7 +9,7 @@ import {
   Vector3,
 } from 'three';
 import type { BufferGeometry, MeshStandardMaterial } from 'three';
-import { toRadians } from '@core/math';
+import { QUARTER_TURN, toRadians } from '@core/math';
 import { finishMesh } from '@core/scene/meshes';
 import { BOW_CAMERA, DOME, HATCHES, PANEL, STUB, VENT_BOX } from '../../../model/layout';
 import { DECK_ITEMS } from '../../constants';
@@ -30,7 +30,6 @@ export interface DeckItems {
   backupGlow: MeshStandardMaterial;
 }
 
-const QUARTER_TURN = Math.PI / 2;
 const BOX_TOP_FACE = [8, 12] as const;
 const Y_AXIS = new Vector3(0, 1, 0);
 const STUB_SEGMENTS = 12;

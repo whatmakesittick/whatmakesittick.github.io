@@ -9,13 +9,13 @@ import {
 } from 'three';
 import type { BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { QUARTER_TURN } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 
 export type ProfilePoint = readonly [z: number, y: number];
 
 export type Span = [from: number, to: number];
 
-const QUARTER_TURN = Math.PI / 2;
 const CURVE_SEGMENTS = 8;
 const UV = 2;
 const UP = new Vector3(0, 1, 0);

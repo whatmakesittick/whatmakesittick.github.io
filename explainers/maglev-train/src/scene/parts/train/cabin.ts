@@ -1,9 +1,9 @@
 import { Shape, ShapeGeometry, Vector2 } from 'three';
 import type { BufferGeometry } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { CABIN } from './constants';
 import { CONTOUR } from './profile';
 
-const QUARTER_TURN = Math.PI / 2;
 const CAP_CURVE_SEGMENTS = 4;
 
 export function aheadShape(points: readonly Vector2[]): Shape {

@@ -1,5 +1,5 @@
 import { Vector3 } from 'three';
-import { FULL_TURN } from '@core/math';
+import { FULL_TURN, HALF_TURN } from '@core/math';
 import { cutPipe } from '../../../geometry/repair/cutPipe';
 import { pipe, rod, spot, turned, vec } from '../../../geometry/repair/solids';
 import type { Point3 } from '../../../geometry/repair/solids';
@@ -10,7 +10,6 @@ import { at, bolt } from '../hardware';
 import type { Parts } from '../looks';
 import { TONE, WARMTH } from '../tones';
 
-const HALF_TURN = FULL_TURN / 2;
 const QUARTER = FULL_TURN / 4;
 const LEVEL = 0.46;
 const COLLAR = 0.011;

@@ -10,6 +10,7 @@ import {
   Vector3,
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { QUARTER_TURN } from '@core/math';
 import { seededRandom } from '@core/random';
 import type { LandAt } from '../../geometry/land';
 import { besideRoad } from '../../geometry/road';
@@ -95,7 +96,6 @@ const PANES = [
   [0, 4.4],
   [2.6, 4.4],
 ] as const;
-const HALF_TURN = Math.PI / 2;
 
 function house(inYard: InYard): BufferGeometry[] {
   const place = inYard(0, 0);
@@ -113,7 +113,7 @@ function house(inYard: InYard): BufferGeometry[] {
   chimney.translate(1.2, 8.2, -2);
   return [
     ...gabled(8, 10, 5.6, 8.2, 'siding', place),
-    ...gabled(5, 6, 2.7, 4, 'siding', inYard(6, -1, HALF_TURN)),
+    ...gabled(5, 6, 2.7, 4, 'siding', inYard(6, -1, QUARTER_TURN)),
     ...panes,
     ...sides,
     toned(chimney, 'barn', place),
@@ -126,7 +126,7 @@ function yard(inYard: InYard): BufferGeometry[] {
   const lid = new CylinderGeometry(0.3, 3.2, 1.6, 18);
   lid.translate(0, 6.8, 0);
   return [
-    ...gabled(11, 17, 5, 9, 'barn', inYard(-27, -14, HALF_TURN * 0.96)),
+    ...gabled(11, 17, 5, 9, 'barn', inYard(-27, -14, QUARTER_TURN * 0.96)),
     ...gabled(7, 12, 3, 4.6, 'siding', inYard(-13, -24)),
     toned(bin, 'tank', inYard(-40, 2)),
     toned(lid, 'tank', inYard(-40, 2)),

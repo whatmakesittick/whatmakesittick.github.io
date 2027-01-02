@@ -1,9 +1,9 @@
 import { Shape, ShapeGeometry, Vector2 } from 'three';
 import type { BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { HALF_TURN, QUARTER_TURN } from '@core/math';
 import { latheAlongX } from '@core/scene/geometry/lathe';
 import type { LatheArc } from '@core/scene/geometry/lathe';
-import { HALF_TURN, QUARTER_TURN } from '../../turns';
 
 export type SectionPoint = readonly [radius: number, height: number];
 export type Section = readonly SectionPoint[];

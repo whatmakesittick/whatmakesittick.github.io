@@ -1,7 +1,7 @@
 import { CylinderGeometry, Shape, Vector2 } from 'three';
 import type { BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { FULL_TURN } from '@core/math';
+import { FULL_TURN, QUARTER_TURN } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 import { latheAlongX } from '@core/scene/geometry/lathe';
 import type { ProfilePoint } from '@core/scene/geometry/lathe';
@@ -19,7 +19,6 @@ export interface BoltRing {
   phase?: number;
 }
 
-const QUARTER_TURN = FULL_TURN / 4;
 const KEPT_ATTRIBUTES = ['position', 'normal'];
 const TOOTH_CORNERS = [0, 0.18, 0.5, 0.68];
 

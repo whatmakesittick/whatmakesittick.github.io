@@ -1,5 +1,6 @@
 import { Group, Object3D, TorusGeometry } from 'three';
 import type { Mesh } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { finishMesh } from '@core/scene/meshes';
 import { SITE_PARTS, SITE_STATES } from '../../../ids';
 import type { SiteState } from '../../../ids';
@@ -9,8 +10,6 @@ import { SEAT_FINISHES } from '../../finishes';
 import { seatPoint } from '../../flow/molecules';
 import { copyPoint } from '../../flow/points';
 import type { PartContext } from '../context';
-
-const QUARTER_TURN = Math.PI / 2;
 
 function seatRing() {
   const { radius, tube, tubeSegments, ringSegments } = SEAT_FORM;

@@ -10,7 +10,7 @@ import {
   TorusGeometry,
 } from 'three';
 import type { Group, Object3D, Vector3 } from 'three';
-import { FULL_TURN, clamp, lerp, toRadians } from '@core/math';
+import { FULL_TURN, HALF_TURN, QUARTER_TURN, clamp, lerp, toRadians } from '@core/math';
 import { registered } from '@core/scene/meshes';
 import type { PartId } from '../../ids';
 import { CUT, LOOK, STREAMS } from '../constants';
@@ -18,9 +18,6 @@ import type { StreamTable } from '../geometry/streamPaths';
 import { radiusAtX } from '../geometry/streamPaths';
 import type { PartContext } from './context';
 import { polar } from './context';
-
-const HALF_TURN = Math.PI;
-const QUARTER_TURN = Math.PI / 2;
 
 export interface StreamLook {
   readonly part: Extract<PartId, 'coldStream' | 'hotStream'>;

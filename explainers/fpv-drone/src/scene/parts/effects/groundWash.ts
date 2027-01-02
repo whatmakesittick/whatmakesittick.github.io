@@ -1,5 +1,5 @@
 import { Color, Mesh, PlaneGeometry, ShaderMaterial, Vector2, Vector3 } from 'three';
-import { clamp, smoothstep } from '@core/math';
+import { QUARTER_TURN, clamp, smoothstep } from '@core/math';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
 import { registered } from '@core/scene/meshes';
 import type { FlightReading, MotorShares } from '../../../ids';
@@ -50,8 +50,6 @@ void main() {
   #include <colorspace_fragment>
 }
 `;
-
-const QUARTER_TURN = Math.PI / 2;
 
 export const GROUND_WASH_NAME = 'groundWash';
 

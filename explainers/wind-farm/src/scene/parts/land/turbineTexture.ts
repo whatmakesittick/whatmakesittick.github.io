@@ -1,4 +1,5 @@
 import { Color } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { TURBINE_LAND } from '../../../model/layout';
 import { GROUND_TEXTURE, MOWING, TRACK, TURBINE_GROUND } from './constants';
 import { GROUND_PAINT } from './fieldConstants';
@@ -12,7 +13,6 @@ import { discProjection } from './projection';
 import type { Projection } from './projection';
 
 const MEADOW = new Color(TURBINE_GROUND.meadow.colour);
-const QUARTER_TURN = Math.PI / 2;
 
 export function turbineProjection(): Projection {
   const { size, turbine } = GROUND_TEXTURE;

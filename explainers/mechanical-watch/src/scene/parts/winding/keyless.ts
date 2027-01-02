@@ -1,6 +1,6 @@
 import { Group, LatheGeometry, Vector2 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
-import { toRadians } from '@core/math';
+import { QUARTER_TURN, toRadians } from '@core/math';
 import { anchorAt } from '@core/scene/parts';
 import { CROWN_SIDE, WINDING_PINION_CENTRE } from '../../../model/layout';
 import {
@@ -26,7 +26,6 @@ import { block } from '../../geometry/solids';
 import { partMesh } from '../context';
 import type { PartContext } from '../context';
 
-const QUARTER_TURN = Math.PI / 2;
 const FLUTE_SHARPNESS = 3;
 const STEM_LABEL_X = 13;
 const NECK_STEP = { share: 0.92, length: 0.12 } as const;

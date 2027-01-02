@@ -85,16 +85,16 @@ Core helpers:
 - Import core through `@core/*`, which is `src/core/*`. A package has no tooling of its own.
 - A helper that a second explainer needs moves to core instead of being copied. The package keeps its own data: dimensions, finishes, segment counts, part geometry.
 
-| Module                    | Has                                                                                                             |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `@core/math`              | `clamp`, `lerp`, `smoothstep`, `easeInOutCubic`, `wrapInto`, `wrapAngle`, `FULL_TURN`, `toRadians`, `toDegrees` |
-| `@core/random`            | `seededRandom`                                                                                                  |
-| `@core/path`              | `Route`, `line`, `arc`, `poseAlong`, `rampedShare`, for a ground track                                          |
-| `@core/format`            | `formatNumber`, `formatFixed`, `formatSignificant`, `formatCompact`, `formatSigned`                             |
-| `@core/color`             | `withAlpha`: a `#rrggbb` theme colour as `rgb()` with an alpha, for canvas fills                                |
-| `@core/playback`          | `slowMotionFactor`: how many times slower than real life a speed stop plays                                     |
-| `@core/reducedMotion`     | `prefersReducedMotion`                                                                                          |
-| `@core/scene`, `@core/ui` | See "Scene toolkit" and "UI toolkit"                                                                            |
+| Module                    | Has                                                                                                                                          |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@core/math`              | `clamp`, `lerp`, `smoothstep`, `easeInOutCubic`, `wrapInto`, `wrapAngle`, `FULL_TURN`, `HALF_TURN`, `QUARTER_TURN`, `toRadians`, `toDegrees` |
+| `@core/random`            | `seededRandom`                                                                                                                               |
+| `@core/path`              | `Route`, `line`, `arc`, `poseAlong`, `rampedShare`, for a ground track                                                                       |
+| `@core/format`            | `formatNumber`, `formatFixed`, `formatSignificant`, `formatCompact`, `formatSigned`                                                          |
+| `@core/color`             | `withAlpha`: a `#rrggbb` theme colour as `rgb()` with an alpha, for canvas fills                                                             |
+| `@core/playback`          | `slowMotionFactor`: how many times slower than real life a speed stop plays                                                                  |
+| `@core/reducedMotion`     | `prefersReducedMotion`                                                                                                                       |
+| `@core/scene`, `@core/ui` | See "Scene toolkit" and "UI toolkit"                                                                                                         |
 
 ## Contract
 

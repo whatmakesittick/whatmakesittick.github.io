@@ -1,10 +1,9 @@
 import { Group } from 'three';
 import type { Object3D } from 'three';
-import { wrapAngle } from '@core/math';
+import { QUARTER_TURN, wrapAngle } from '@core/math';
 import { anchorAt } from '@core/scene/parts';
 import { OBJECTIVE_IDS, SHOULDER } from '../../model';
 import type { ObjectiveId } from '../../model';
-import { QUARTER_TURN } from '../../turns';
 import { NOSEPIECE, SEGMENTS } from '../constants';
 import { FINISHES } from '../finishes';
 import { cutSection } from '../geometry/lathe';

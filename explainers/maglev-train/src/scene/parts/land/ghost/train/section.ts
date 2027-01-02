@@ -1,4 +1,4 @@
-import { clamp, lerp, smoothstep } from '@core/math';
+import { QUARTER_TURN, clamp, lerp, smoothstep } from '@core/math';
 
 export type SectionPoint = readonly [z: number, y: number];
 
@@ -35,8 +35,6 @@ export interface EndShape {
   readonly skirtRise: number;
   readonly exponent: number;
 }
-
-const QUARTER_TURN = Math.PI / 2;
 
 function signedPower(value: number, exponent: number): number {
   return Math.sign(value) * Math.abs(value) ** exponent;

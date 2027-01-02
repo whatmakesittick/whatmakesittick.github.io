@@ -1,11 +1,11 @@
 import { BoxGeometry, CylinderGeometry } from 'three';
 import type { Object3D } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import type { MaterialFinish } from '@core/scene/materials';
 import { DAMPER, HAMMER, hasDamper, keyX } from '../../../model';
 import { FINISHES } from '../../finishes';
 import type { PartContext } from '../context';
 import {
-  QUARTER_TURN,
   boxMatrix,
   outlineShape,
   placedMatrix,

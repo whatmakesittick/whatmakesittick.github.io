@@ -1,10 +1,9 @@
 import { CylinderGeometry, Vector3 } from 'three';
 import type { BufferGeometry, DataTexture } from 'three';
-import { FULL_TURN, clamp, lerp } from '@core/math';
+import { FULL_TURN, QUARTER_TURN, clamp, lerp } from '@core/math';
 import { mergeParts } from '../../parts/context';
 import { pinnedUv, tinted } from './attributes';
 import { latheAround } from './lathe';
-import { QUARTER_TURN } from '../turns';
 import type { Profile } from './lathe';
 import { loftFaceted } from './loft';
 import type { Section, Station } from './loft';

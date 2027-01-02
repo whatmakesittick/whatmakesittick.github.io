@@ -1,6 +1,6 @@
 import { RingGeometry } from 'three';
 import type { BufferGeometry } from 'three';
-import { HALF_TURN, QUARTER_TURN } from '../../turns';
+import { HALF_TURN, QUARTER_TURN } from '@core/math';
 
 export function backHalfRing(
   inner: number,

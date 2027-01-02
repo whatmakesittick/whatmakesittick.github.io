@@ -1,4 +1,4 @@
-import { clamp, lerp } from '@core/math';
+import { QUARTER_TURN, clamp, lerp } from '@core/math';
 import {
   MUZZLE_PRESSURE_MPA,
   MUZZLE_SPEED,
@@ -10,7 +10,6 @@ import { BULLET_TRAVEL } from './layout';
 
 const SAMPLE_COUNT = 128;
 const FALL_EXPONENT = 1.6;
-const QUARTER_TURN = Math.PI / 2;
 const SAMPLE_STEP = BULLET_TRAVEL / SAMPLE_COUNT;
 
 function risingPressure(travel: number): number {

@@ -1,8 +1,8 @@
 import { CircleGeometry, DoubleSide, MeshBasicMaterial } from 'three';
 import type { Mesh, Texture } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { meshOf, registered } from '@core/scene/meshes';
 import type { PartId } from '../../state';
-import { QUARTER_TURN } from '../../turns';
 import { RENDER_ORDER, SEGMENTS } from '../constants';
 import type { PartContext } from './context';
 

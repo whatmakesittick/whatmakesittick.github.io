@@ -11,6 +11,7 @@ import {
 import type { BufferGeometry } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { HALF_TURN } from '@core/math';
 import { latheAlongX } from '@core/scene/geometry/lathe';
 import { bentPath } from '../kit';
 import type { LatheArc } from '@core/scene/geometry/lathe';
@@ -24,7 +25,6 @@ export const AXIS_Y = new Vector3(0, 1, 0);
 const MIN_SIDES = 8;
 const MAX_SIDES = 24;
 const SIDES_PER_METRE = 60;
-const HALF_TURN = Math.PI;
 const ROUND_SEGMENTS = 1;
 const SEGMENTS_PER_RADIAN_METRE = 6;
 const MIN_SEGMENTS = 6;

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Box3, Object3D, Vector3 } from 'three';
+import { HALF_TURN } from '@core/math';
 import { framingSlopes, NO_SAFE_AREA } from '@core/scene/lens';
 import type { FramingSlopes, ViewportSize } from '@core/scene/lens';
 import type { CustomView } from '@core/scene/cameraViews';
@@ -26,7 +27,6 @@ const LAPTOP: ViewportSize = {
 const PHONE_HEIGHT_SHARE = 0.65;
 const WHOLE_BODY_VIEWS: readonly CameraView[] = ['walkFollow', 'walkSide'];
 const EYE_REACH_M = 0.55;
-const HALF_TURN = Math.PI;
 
 function anchorAt(position: Vector3): Object3D {
   const anchor = new Object3D();

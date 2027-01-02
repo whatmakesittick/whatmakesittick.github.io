@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { FULL_TURN, toRadians } from '@core/math';
+import { FULL_TURN, QUARTER_TURN, toRadians } from '@core/math';
 import { FIELDS, NEUTRAL_LINES, fieldUniforms, fluxOnSource } from './field';
 
 const EQUATOR_BELT = toRadians(60);
-const QUARTER_TURN = Math.PI / 2;
 
 describe('the magnetic field of the corona', () => {
   it('has one highest and one lowest line where a streamer stands', () => {

@@ -12,7 +12,7 @@ import {
   Vector3,
 } from 'three';
 import type { Texture } from 'three';
-import { smoothstep } from '@core/math';
+import { QUARTER_TURN, smoothstep } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { registered } from '@core/scene/meshes';
 import { sunDirection, sunElevationDeg } from '../../../model';
@@ -26,7 +26,6 @@ import { createSunPath } from './sunPath';
 import { rayDashTexture, rayFadeTexture, sunDiscTexture } from './sunTextures';
 
 const UP = new Vector3(0, 1, 0);
-const QUARTER_TURN = Math.PI / 2;
 
 function rayGeometry() {
   const flat = new PlaneGeometry(RAYS.width, 1);

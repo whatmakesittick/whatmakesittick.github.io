@@ -1,6 +1,6 @@
 import { CircleGeometry, SphereGeometry } from 'three';
 import type { BufferGeometry, Mesh } from 'three';
-import { FULL_TURN, lerp } from '@core/math';
+import { FULL_TURN, QUARTER_TURN, lerp } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { CLOUDS } from '../../constants';
 import { merge, mergePainted } from '../../geometry/merge';
@@ -8,7 +8,6 @@ import { seededRandom } from '../../geometry/random';
 import { partMesh } from '../context';
 import type { PartContext } from '../context';
 
-const QUARTER_TURN = Math.PI / 2;
 const PUFF_SPREAD = 0.42;
 const PUFF_LIFT = 0.22;
 const PUFF_MIN = 0.35;

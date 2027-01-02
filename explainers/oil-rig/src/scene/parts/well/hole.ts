@@ -1,5 +1,6 @@
 import { CircleGeometry, Group } from 'three';
 import type { Mesh } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
 import { depthToY } from '../../../model/scale';
 import { SEGMENTS } from '../../constants';
@@ -12,7 +13,6 @@ import { partMesh } from '../context';
 import type { PartContext } from '../context';
 
 const LEDGE_THICKNESS = 0.01;
-const QUARTER_TURN = Math.PI / 2;
 
 function addLedges(builder: MeshBuilder): void {
   const intervals = holeIntervals();

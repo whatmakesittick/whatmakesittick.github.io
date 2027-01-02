@@ -1,7 +1,7 @@
 import { BufferAttribute, Color, Group, Matrix4, Quaternion, Vector3 } from 'three';
 import type { BufferGeometry, Mesh } from 'three';
 import type { Side } from '@core/figure/retarget';
-import { clamp, lerp, smoothstep } from '@core/math';
+import { QUARTER_TURN, clamp, lerp, smoothstep } from '@core/math';
 import { KIT } from '../finishes';
 import { ankleFollow } from '../garments/trousers';
 import type { FootShape } from '../stance/measure';
@@ -11,7 +11,6 @@ import { SEGMENTS, loftGeometry } from './loft';
 import type { Ring } from './loft';
 
 const AXES = 3;
-const QUARTER_TURN = Math.PI / 2;
 const UP = new Vector3(0, 1, 0);
 
 const BOOT = {

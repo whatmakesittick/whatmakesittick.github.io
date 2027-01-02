@@ -1,4 +1,4 @@
-import { FULL_TURN, clamp, lerp, smoothstep } from '@core/math';
+import { FULL_TURN, QUARTER_TURN, clamp, lerp, smoothstep } from '@core/math';
 import { Route, arc, line } from '@core/path';
 import type { Pose } from '@core/path';
 import type { FlightReading, Point } from '../ids';
@@ -25,8 +25,6 @@ import {
 } from './layout';
 import { MISSION_UNITS, PHASE_RANGES, SEGMENTS } from './mission';
 import { unitsToMetres } from './scale';
-
-const QUARTER_TURN = Math.PI / 2;
 
 const START: Pose = { x: THRESHOLD[0], z: THRESHOLD[2], heading: RUNWAY.heading };
 

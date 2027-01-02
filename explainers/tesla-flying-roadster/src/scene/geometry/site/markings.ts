@@ -1,10 +1,9 @@
-import { smoothstep } from '@core/math';
+import { QUARTER_TURN, smoothstep } from '@core/math';
 import { PlaneGeometry } from 'three';
 import type { BufferGeometry } from 'three';
 import type { Footprint } from '../../../model/layout';
 import { SITE } from '../../../model/layout';
 import { mergeParts } from '../../parts/context';
-import { QUARTER_TURN } from '../turns';
 import { hash2, tileNoise } from './noise';
 import { painted } from './textures';
 import type { Rgba } from './textures';

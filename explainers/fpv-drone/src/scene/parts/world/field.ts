@@ -1,6 +1,6 @@
 import { BufferAttribute, BufferGeometry, Color, Group, PlaneGeometry } from 'three';
 import type { BufferGeometry as Geometry } from 'three';
-import { smoothstep } from '@core/math';
+import { QUARTER_TURN, smoothstep } from '@core/math';
 import { STRUCTURE_GROUP, UNDIMMED_GROUP } from '@core/scene/materials';
 import { finishMesh } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
@@ -15,7 +15,6 @@ const XYZ = 3;
 const RGB = 3;
 const UV = 2;
 const NOISE_OCTAVES = 4;
-const QUARTER_TURN = Math.PI / 2;
 const GRASS = new Color(PAINT.grass);
 const STRAW = new Color(PAINT.straw);
 const EARTH = new Color(PAINT.earth);

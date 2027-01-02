@@ -1,9 +1,8 @@
-import { FULL_TURN, toRadians } from '@core/math';
+import { FULL_TURN, QUARTER_TURN, toRadians } from '@core/math';
 import { rockingAt } from '../../../model/motion';
 import { HEAD_BONE } from './spineChain';
 
 const PHASE_SAMPLES = 64;
-const QUARTER_TURN = Math.PI / 2;
 
 export interface StrokeShape {
   readonly tipPeakToPeakShare: number;

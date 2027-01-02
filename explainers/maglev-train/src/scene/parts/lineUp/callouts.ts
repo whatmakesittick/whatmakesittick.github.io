@@ -1,4 +1,5 @@
 import type { Object3D } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { namedGroup } from '@core/scene/parts';
 import { THEME } from '../../../theme';
 import { label } from '../context';
@@ -12,7 +13,6 @@ import { CALLOUTS } from './constants';
 
 export const CALLOUTS_NAME = 'gapCallouts';
 const PART = 'gapCallouts';
-const QUARTER_TURN = Math.PI / 2;
 const HALO_OPACITY = 0.82;
 const PLATE_FILL = `${THEME.inset}e6`;
 const LABEL_LIFT = 0.7;

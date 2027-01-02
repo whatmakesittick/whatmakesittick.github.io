@@ -1,6 +1,6 @@
 import { Color, Vector3, Vector4 } from 'three';
 import type { IUniform, Texture } from 'three';
-import { clamp, smoothstep, toRadians } from '@core/math';
+import { HALF_TURN, clamp, smoothstep, toRadians } from '@core/math';
 import type { GroundReading, GroundView, LocalLook } from '../../ids';
 import { createShadowUniforms, setShadow } from '../shadowGlsl';
 import { azel, vectorOf } from '../stage';
@@ -14,7 +14,6 @@ const DARK_BELOW = 0.0012;
 const SHARPEST = 0.16;
 const BITE = 2.2;
 const LOWEST_SUN = 0.1;
-const HALF_TURN = Math.PI;
 
 const value = <T>(first: T): IUniform<T> => ({ value: first });
 

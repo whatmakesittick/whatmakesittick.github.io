@@ -1,7 +1,5 @@
-import { clamp } from '@core/math';
+import { HALF_TURN, clamp } from '@core/math';
 import { ROLL_ARM_M } from './layout';
-
-const HALF_TURN = Math.PI;
 
 export function rollTorque(nozzleN: number): number {
   return 2 * nozzleN * ROLL_ARM_M;

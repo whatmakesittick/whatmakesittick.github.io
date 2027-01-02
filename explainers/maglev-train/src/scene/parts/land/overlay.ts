@@ -1,10 +1,10 @@
 import { MeshBasicMaterial, PlaneGeometry } from 'three';
 import type { MeshBasicMaterialParameters } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { registered } from '@core/scene/meshes';
 import { LINE_GROUP } from '../context';
 import type { PartContext } from '../context';
 
-const QUARTER_TURN = Math.PI / 2;
 const DECAL_OFFSET = -4;
 
 export const DECAL_LAYER = {

@@ -10,7 +10,7 @@ import {
 } from 'three';
 import type { BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { FULL_TURN } from '@core/math';
+import { QUARTER_TURN } from '@core/math';
 import type { BoxBounds } from '@core/scene/geometry/box';
 import { extrudePlan } from '@core/scene/geometry/extrude';
 import type { Point } from '../../../ids';
@@ -22,7 +22,6 @@ export interface Rect {
   b: readonly [number, number];
 }
 
-export const QUARTER_TURN = FULL_TURN / 4;
 const CURVE_SEGMENTS = 6;
 const ALONG_Z = new Vector3(0, 0, 1);
 const NO_TURN = new Quaternion();

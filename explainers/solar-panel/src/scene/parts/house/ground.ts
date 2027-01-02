@@ -1,5 +1,6 @@
 import { CircleGeometry, Group, MeshBasicMaterial, PlaneGeometry } from 'three';
 import type { CanvasTexture } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { finishMesh, meshOf, registered } from '@core/scene/meshes';
 import { HOUSE_WALL_BOTTOM_CM, TERRACE } from '../../../model';
@@ -9,7 +10,6 @@ import { canvasTexture } from '../canvas';
 import type { PartContext } from '../context';
 
 const FADE_TEXTURE_SIZE = 256;
-const QUARTER_TURN = Math.PI / 2;
 
 function fadeTexture(): CanvasTexture {
   return canvasTexture(FADE_TEXTURE_SIZE, FADE_TEXTURE_SIZE, (context, size) => {

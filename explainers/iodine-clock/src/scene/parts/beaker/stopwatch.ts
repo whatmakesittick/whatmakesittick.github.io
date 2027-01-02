@@ -9,7 +9,7 @@ import {
   Vector2,
 } from 'three';
 import type { Object3D } from 'three';
-import { FULL_TURN, toRadians } from '@core/math';
+import { FULL_TURN, QUARTER_TURN, toRadians } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
@@ -23,7 +23,6 @@ import { patchGlass } from '../patches';
 import { contactShadow } from './bench';
 import { RENDER_ORDER } from './glassware';
 
-const QUARTER_TURN = Math.PI / 2;
 const HALF = 0.5;
 const SECONDS_PER_TURN = 60;
 const SUBDIAL_MINUTES = 30;

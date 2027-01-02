@@ -1,6 +1,6 @@
 import { ShapeUtils, Vector2 } from 'three';
 import type { BufferGeometry } from 'three';
-import { FULL_TURN, toRadians } from '@core/math';
+import { FULL_TURN, HALF_TURN, toRadians } from '@core/math';
 import { MeshBuilder } from './meshBuilder';
 
 export type ProfilePoint = readonly [r: number, y: number];
@@ -28,7 +28,6 @@ interface Span {
   readonly centre: number;
 }
 
-const HALF_TURN = FULL_TURN / 2;
 const DEFAULT_CREASE_DEG = 35;
 const NAMED_ARCS = {
   full: [0, FULL_TURN],

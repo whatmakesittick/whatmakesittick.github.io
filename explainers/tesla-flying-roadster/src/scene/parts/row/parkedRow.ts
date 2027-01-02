@@ -1,5 +1,6 @@
 import { Group, Matrix4 } from 'three';
 import type { BufferGeometry, Mesh, Object3D } from 'three';
+import { HALF_TURN } from '@core/math';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { PartId } from '../../../ids';
@@ -7,7 +8,6 @@ import { PARKED_ROW } from '../../../model/layout';
 import type { ParkedKind, ParkedVehicle } from '../../../model/layout';
 import { duskEnvironment } from '../../environment';
 import { createPalette } from '../../geometry/body/palette';
-import { HALF_TURN } from '../../geometry/turns';
 import { CAR_MODEL } from '../../geometry/row/car';
 import { PICKUP_MODEL } from '../../geometry/row/pickup';
 import { TRUCK_MODEL } from '../../geometry/row/truck';

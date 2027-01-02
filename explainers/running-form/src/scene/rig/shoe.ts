@@ -1,5 +1,5 @@
 import { Vector3 } from 'three';
-import { clamp, toRadians } from '@core/math';
+import { QUARTER_TURN, clamp, toRadians } from '@core/math';
 import { REST_FOOT, REST_JOINTS, REST_SOLE_Y } from './body';
 
 export interface Point2 {
@@ -36,8 +36,6 @@ export const SHOE = {
   heelWidthM: 0.09,
   foreWidthM: 0.115,
 } as const;
-
-const HALF_TURN = Math.PI / 2;
 
 const ankle = new Vector3(...REST_JOINTS.ankle);
 const ballOffset = new Vector3(...REST_JOINTS.ball).sub(ankle);
@@ -112,10 +110,10 @@ function buildProfile(): { rear: Arc[]; fore: Arc[] } {
     y: mid.start.y - SHOE.heelRadiusM * (Math.cos(heelFrom) - Math.cos(-midHalf)),
   };
   const heel = arc(SHOE.heelRadiusM, heelFrom, -midHalf, heelStart);
-  const heelCorner = arc(0, -HALF_TURN, heelFrom, heelStart);
+  const heelCorner = arc(0, -QUARTER_TURN, heelFrom, heelStart);
   const toeTo = Math.asin((tipX - flexX) / SHOE.toeRadiusM + Math.sin(midHalf));
   const toe = arc(SHOE.toeRadiusM, midHalf, toeTo, arcEnd(mid));
-  const toeCorner = arc(0, toeTo, HALF_TURN, arcEnd(toe));
+  const toeCorner = arc(0, toeTo, QUARTER_TURN, arcEnd(toe));
   return { rear: [heelCorner, heel, mid], fore: [toe, toeCorner] };
 }
 

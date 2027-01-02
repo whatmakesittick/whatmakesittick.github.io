@@ -1,6 +1,6 @@
 import { CircleGeometry, InstancedMesh } from 'three';
 import type { DataTexture, Matrix4, MeshStandardMaterial } from 'three';
-import { clamp } from '@core/math';
+import { QUARTER_TURN, clamp } from '@core/math';
 import { MAX_RPM, ROTOR_RADIUS_M, TURBINE_COUNT } from '../../../model';
 import type { PartContext } from '../context';
 import { tiltTowardEye } from './rotors';
@@ -9,7 +9,6 @@ import { discTexture } from './textures';
 
 const PART = 'farmTurbines';
 const NAME = 'turbineDiscs';
-const QUARTER_TURN = Math.PI / 2;
 const CACHE_KEY = 'farmRotorDisc';
 const EDGE_FRAGMENT = `#include <normal_fragment_maps>
 diffuseColor.a /= max(abs(dot(normal, normalize(vViewPosition))), ${(1 / DISC.edgeBoost).toFixed(3)});`;

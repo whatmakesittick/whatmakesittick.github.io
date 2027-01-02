@@ -1,6 +1,6 @@
 import { ConeGeometry, CylinderGeometry, Group, PlaneGeometry, SphereGeometry } from 'three';
 import type { BufferGeometry, Material, Mesh, Object3D } from 'three';
-import { FULL_TURN } from '@core/math';
+import { FULL_TURN, QUARTER_TURN } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
@@ -12,7 +12,6 @@ import type { PartContext } from '../context';
 
 type Triple = readonly [number, number, number];
 
-const QUARTER_TURN = Math.PI / 2;
 const AXLE_ENDS = [-1, 1] as const;
 
 function boxAt(at: Triple, size: Triple): BufferGeometry {

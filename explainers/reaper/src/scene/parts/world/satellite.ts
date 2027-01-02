@@ -9,6 +9,7 @@ import {
   Vector3,
 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { finishMesh, registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { LOITER, SATELLITE_POSITION } from '../../../model/layout';
@@ -19,7 +20,6 @@ import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 const SIDES = [1, -1] as const;
-const QUARTER_TURN = Math.PI / 2;
 const X_AXIS = new Vector3(1, 0, 0);
 
 function dishGeometry(): BufferGeometry {

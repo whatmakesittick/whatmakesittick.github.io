@@ -1,5 +1,6 @@
 import { MeshBasicMaterial, PlaneGeometry } from 'three';
 import type { Mesh } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { STRUCTURE_GROUP, UNDIMMED_GROUP } from '@core/scene/materials';
 import { meshOf, registered } from '@core/scene/meshes';
 import { BAY_TONES } from '../../../theme';
@@ -8,8 +9,6 @@ import { CELL_M, CELL_OFFSET_Z, CEILING_Y, HALL, STRIP } from './dims';
 import { GLOW, glowColour } from './finishes';
 import { flat, merged, worldUv } from './surfaces';
 import { ceilingTexture } from './textures';
-
-const QUARTER_TURN = Math.PI / 2;
 
 export interface StripSpot {
   readonly x: number;

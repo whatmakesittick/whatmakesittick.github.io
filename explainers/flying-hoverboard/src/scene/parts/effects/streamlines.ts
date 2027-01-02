@@ -1,6 +1,6 @@
 import { Vector3 } from 'three';
 import type { Matrix4 } from 'three';
-import { clamp, lerp } from '@core/math';
+import { QUARTER_TURN, clamp, lerp } from '@core/math';
 import { PROP_RADIUS_M } from '../../../model/constants';
 import { MOTORS, PROP_Y } from '../../../model/layout';
 import { FLOW } from './constants';
@@ -21,7 +21,6 @@ export interface FlowLine {
 
 const { inflow, wake, turn, wall } = FLOW.samples;
 const XYZ = 3;
-const QUARTER_TURN = Math.PI / 2;
 const MIN_INDUCED = 0.5;
 const MIN_UP = 0.2;
 const TINY = 1e-6;

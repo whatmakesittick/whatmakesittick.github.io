@@ -13,7 +13,7 @@ import {
   Vector2,
 } from 'three';
 import type { Camera, Material, Texture } from 'three';
-import { FULL_TURN } from '@core/math';
+import { FULL_TURN, QUARTER_TURN } from '@core/math';
 import { seededRandom } from '@core/random';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
@@ -81,7 +81,6 @@ void main() {
 }
 `;
 
-const QUARTER_TURN = Math.PI / 2;
 const VISIBLE = 0.004;
 const MOTE_TONE = new Color('#c9c2b4');
 

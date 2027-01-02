@@ -10,7 +10,7 @@ import {
   Vector3,
 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
-import { smoothstep } from '@core/math';
+import { QUARTER_TURN, smoothstep } from '@core/math';
 import { anchorAt } from '@core/scene/parts';
 import { HULL, MOORING } from '../../constants';
 import { mooringPoint, mooringPoints, shareAtLength } from '../../geometry/catenary';
@@ -41,7 +41,6 @@ const WIRE_TONE = '#2f3438';
 const LABEL_SHARE = 0.03;
 const LABEL_LINE = 1;
 const X_AXIS = new Vector3(1, 0, 0);
-const QUARTER_TURN = Math.PI / 2;
 
 function lines(): MooringLine[] {
   const fairleads = fairleadPoints();

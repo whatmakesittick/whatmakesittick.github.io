@@ -1,6 +1,6 @@
 import { Color, Mesh, PlaneGeometry, ShaderMaterial, Vector2, Vector4 } from 'three';
 import type { IUniform, Vector3 } from 'three';
-import { clamp, smoothstep, toRadians } from '@core/math';
+import { QUARTER_TURN, clamp, smoothstep, toRadians } from '@core/math';
 import { registered } from '@core/scene/meshes';
 import type { FlightReading } from '../../../ids';
 import { TIP_POD } from '../../../model/layout';
@@ -26,7 +26,6 @@ const CORNERS = [
   [-1, 1],
   [-1, -1],
 ] as const;
-const RIGHT_ANGLE = Math.PI / 2;
 const SHADOW_COLOUR = '#05070b';
 
 export interface ShadowCast {
@@ -90,7 +89,7 @@ export class AircraftShadow {
         polygonOffsetUnits: -4,
       }),
     );
-    const geometry = context.tracker.track(new PlaneGeometry(1, 1).rotateX(-RIGHT_ANGLE));
+    const geometry = context.tracker.track(new PlaneGeometry(1, 1).rotateX(-QUARTER_TURN));
     this.mesh = new Mesh(geometry, material);
     this.mesh.renderOrder = RENDER_ORDER.shadow;
     this.mesh.frustumCulled = false;
