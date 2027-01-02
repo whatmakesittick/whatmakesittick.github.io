@@ -45,7 +45,7 @@ const float RIM = 110.;
 uniform vec2 uRims;
 uniform float uThread;
 const vec2 THREAD_TONE = vec2(.08, .16);
-const float THREAD_LOSS = 5.;
+const float THREAD_LOSS = 14.;
 const float THREAD_BASE = .68;
 const float SHADED = .34;
 const float LUMPY = 900.;

@@ -106,7 +106,7 @@ const SPECK_FRAMES = 64;
 const LEAST_OPENING = 0.5;
 const RIMS = { usual: [7000, 27_000], gathered: [3200, 12_500] } as const;
 const BREAK = { shutM: -150, openM: 330, atShare: 0.4 } as const;
-const THREAD = { from: 12_000, to: 22_000, pixels: 2.1 } as const;
+const THREAD = { from: 12_000, to: 22_000, pixels: 2.5 } as const;
 const SHAPING = [
   'uLobes',
   'uTower',
