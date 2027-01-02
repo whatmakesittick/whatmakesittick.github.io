@@ -25,7 +25,7 @@ uniform float uCurtain;
 uniform vec4 uForm;
 float speck(vec2 at) { return fract(52.9829189 * fract(dot(at, vec2(.06711056, .00583715)))); }
 float forward(float c, float g) { return (1. - g * g) / pow(1. + g * g - 2. * g * c, 1.5); }
-const vec3 DIRTY_TONE = vec3(.66, .6, .54);
+const vec3 DIRTY_TONE = vec3(.4, .38, .37);
 const vec3 DUSK_CLOUD = vec3(.26, .4, .6);
 const vec3 BOUNCE = vec3(.15, .17, .135);
 const vec3 LOWSKY = vec3(.4, .55, .74);
@@ -45,6 +45,7 @@ const float RIM = 110.;
 const float SHADED = .34;
 const float LUMPY = 900.;
 const float SEEN_FUNNEL = .1;
+const float WIDE_DUST = 500.;
 const vec2 DUST_STRIDE = vec2(.16, .36);
 const int GROUND_TRIES = 16;
 const float FAR_GROUND = 30000.;
@@ -176,6 +177,7 @@ void main() {
       float shell = dustShell(above);
       float through = uDust.z * (dust > .0006 ? DUST_STRIDE.x : DUST_STRIDE.y);
       if (above.y < uDust.z * .34) through = min(through, uDust.z * .1 / max(abs(d.y), .22));
+      through *= clamp(uDust.y / WIDE_DUST, 1., 5.);
       stride = min(stride, shell > 0. ? shell * .9 + 3. + grain : through + grain * .6);
     }
     if (uGlass > 0.) {
@@ -230,7 +232,7 @@ void main() {
         float sunward = dot(normalize(p.xz - axisAt(p.y)), normalize(uSun.xz));
         float dirty = smoothstep(260., 560., uFunnel.x) * field.skin;
         air *= mix(vec3(1.), DIRTY_TONE, dirty);
-        sun *= 1. - .62 * dirty;
+        sun *= 1. - .8 * dirty;
         air *= mix(1., SHADED + (1.1 - SHADED) * smoothstep(-1., .7, sunward), field.skin);
         sun *= mix(1., SHADED + (1. - SHADED) * smoothstep(-.8, .3, sunward), field.skin);
       }

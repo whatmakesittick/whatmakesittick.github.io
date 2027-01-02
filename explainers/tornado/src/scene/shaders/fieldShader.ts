@@ -350,7 +350,7 @@ Field fieldAt(vec3 p, float grain, float rise) {
     if (stormStride <= 0.) stride = min(stride, p.y < base ? max(body, 0.) / (max(rise, 0.) + mix(.55, 1.7, smoothstep(2.2, 1.5, away / uWall.x))) : body * .55);
     if (wallGap <= 0.) {
       gap = smin(body, hung, 220.);
-      stride = min(stride, max(hung, 0.) * .75);
+      stride = min(stride, max(hung, 0.) * mix(.75, 1.6, smoothstep(.2, .05, abs(rise)) * smoothstep(0., -200., p.y - base + uWall.y)));
     } else {
       gap = min(gap, wallGap + 150.);
       stride = min(stride, wallGap + 150.);

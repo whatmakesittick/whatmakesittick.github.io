@@ -84,6 +84,7 @@ const SETTLED_ROUNDS = 3;
 const CEILING_M = 60;
 const DAMP_M = 11_000;
 const WASHED = 3;
+const WIDE = { from: 260, to: 560, clears: 0.5 } as const;
 const DAMP_FADE = { from: 5000, to: 11_000 } as const;
 const WEDGE = { share: 0.62, freeM: 700 } as const;
 const FORMS = {
@@ -565,7 +566,8 @@ export class Clouds {
     this.lookInside(u.uEye.value);
     this.flash();
     const damp = dampShareAt(u.uEye.value);
-    const washed = Math.max(u.uCurtain.value, u.uClearing.value);
+    const wide = WIDE.clears * smoothstep(u.uFunnel.value.x, WIDE.from, WIDE.to);
+    const washed = Math.max(u.uCurtain.value, u.uClearing.value, wide);
     u.uDamp.value.set(damp / (DAMP_M * (1 + WASHED * washed)), damp);
     u.uSpread.value = 2 / (camera.projectionMatrix.elements[5] * u.uWhole.value.y);
     u.uStride.value = stride;
