@@ -18,7 +18,7 @@ import { HOUSE_AT, RING_FROM, ROADSIDE_AT } from './layout';
 import { framePose, overHills, standingPose } from './pose';
 import { dayTornado } from './tornado';
 
-type Seen = Pick<AssemblyState, 'view' | 'storm' | 'tornado' | 'house'>;
+type Seen = Pick<AssemblyState, 'view' | 'storm' | 'tornado' | 'house' | 'radar'>;
 
 interface From {
   readonly deg: number;
@@ -103,6 +103,14 @@ const VIEWS: Readonly<Record<Exclude<CameraView, 'inside'>, View>> = {
   },
 };
 
+const OVER_THE_RADAR: View = {
+  wide: { x: [-9000, 24_000], y: [-1500, 13_500], z: [-16_000, 9000] },
+  tall: { x: [-8000, 21_000], y: [-2500, 14_000], z: [-14_000, 8000] },
+  from: { deg: 150, rise: 0.36 },
+  eyeM: 140,
+  reach: FAR_REACH,
+};
+
 const INSIDE = {
   eyeM: 42,
   asideShare: 0.25,
@@ -174,8 +182,16 @@ function onLand(box: RegionBox, landM: number): RegionBox {
   return { ...box, y: [box.y[0] + landM, box.y[1] + landM] };
 }
 
+export function isOverTheRadar({ view, radar }: Pick<Seen, 'view' | 'radar'>): boolean {
+  return view === 'whole' && radar.ground;
+}
+
+function shotOf(view: Exclude<CameraView, 'inside'>, { radar }: Pick<Seen, 'radar'>): View {
+  return isOverTheRadar({ view, radar }) ? OVER_THE_RADAR : VIEWS[view];
+}
+
 export function regionBox(
-  { view, storm, tornado }: Seen,
+  { view, storm, tornado, radar }: Seen,
   shape: AreaShape,
   landAt: LandAt,
 ): RegionBox {
@@ -184,7 +200,7 @@ export function regionBox(
     const half = Math.max(tornado.footM, tornado.headM) / 2;
     return { x: [x - half, x + half], y: [0, storm.baseM], z: [z - half, z + half] };
   }
-  const box = VIEWS[view][shape];
+  const box = shotOf(view, { radar })[shape];
   if (view === 'house') return onLand(box, landAt(...HOUSE_AT));
   if (view !== 'funnel') return box;
   return { ...box, y: [box.y[0], Math.max(box.y[1], storm.baseM + BASE_ROOM_M)] };
@@ -218,7 +234,7 @@ function isPlace(from: From | Plan): from is Plan {
 export function viewPose(seen: Seen, slopes: FramingSlopes, landAt: LandAt): Pose {
   const shape = shapeOf(slopes);
   if (seen.view === 'inside') return insidePose(seen, shape, landAt);
-  const { from, ground, eyeM: usualM } = VIEWS[seen.view];
+  const { from, ground, eyeM: usualM } = shotOf(seen.view, seen);
   const eyeM = eyeOver(usualM, seen.house);
   const box = regionBox(seen, shape, landAt);
   const room = {

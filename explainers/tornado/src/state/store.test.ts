@@ -97,6 +97,14 @@ describe('the store', () => {
     expect(store.getState()).toMatchObject({ stand: 'outside', record: 'goshen' });
   });
 
+  it('takes the radar off the ground when the reader goes inside', () => {
+    const store = storeIn('inside');
+    store.getState().setStand('outside');
+    store.getState().toggleView('radar');
+    store.getState().setStand('inside');
+    expect(store.getState().view.radar).toBe(false);
+  });
+
   it('leaves a comparison for the place beside the tornado when the vortex is changed', () => {
     const store = storeIn('inside');
     store.getState().setRecord('elReno');

@@ -102,7 +102,7 @@ function radarOf({ preset, view, radarKm, signal }: TornadoInputs, minutes: numb
     signal: isRadar ? signal : 'rain',
     minute: Math.round(minutes / SCAN_MINUTES) * SCAN_MINUTES,
     slab: isRadar,
-    ground: view.radar,
+    ground: view.radar && !isRadar,
   };
 }
 

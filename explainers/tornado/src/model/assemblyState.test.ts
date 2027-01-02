@@ -42,13 +42,18 @@ describe('assemblyStateOf', () => {
   });
 
   it('carries the switches in every chapter', () => {
-    (['storm', 'house', 'radar'] as const).forEach((preset) => {
+    (['storm', 'house', 'end'] as const).forEach((preset) => {
       const on = stateOf({ preset, view: { clouds: false, air: true, radar: true, labels: true } });
       expect([on.glass, on.air.shown, on.radar.ground]).toEqual([1, 1, true]);
       const off = stateOf({ preset, view: { ...OPENING.view, clouds: true } });
       expect([off.glass, off.air.shown, off.radar.ground]).toEqual([0, 0, false]);
-      expect(off.radar.slab).toBe(preset === 'radar');
+      expect(off.radar.slab).toBe(false);
     });
+    const { slab, ground } = stateOf({
+      preset: 'radar',
+      view: { ...OPENING.view, radar: true },
+    }).radar;
+    expect([slab, ground]).toEqual([true, false]);
   });
 });
 

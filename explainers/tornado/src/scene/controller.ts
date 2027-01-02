@@ -17,7 +17,7 @@ import { labelsOf } from '../model/marks';
 import { minus } from '../model/pose';
 import { RIDE_TOTAL_S, ridePose, rideReading } from '../model/ride';
 import type { RideReading } from '../model/ride';
-import { reachOf, viewPose } from '../model/views';
+import { isOverTheRadar, reachOf, viewPose } from '../model/views';
 import type { TornadoFields } from '../state';
 import { createAssembly, loadSurroundings } from './assembly';
 import type { Assembly } from './assembly';
@@ -202,6 +202,7 @@ export class TornadoController {
     if (setsOff) this.present(false);
     else if (cutShort) this.present(true, glideSeconds(now.view, now.view));
     else if (now.view !== state.view) this.present(true, glideSeconds(state.view, now.view));
+    else if (isOverTheRadar(now) !== isOverTheRadar(state)) this.present(true, GLIDE_S.near);
     else this.aimAgain();
   }
 

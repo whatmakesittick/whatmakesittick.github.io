@@ -15,6 +15,11 @@
   --tornado-air: #1f5f9c;
 }
 
+.toggle[data-view='radar']:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
 @media (max-width: 899px) {
   .scene-label__text {
     width: max-content;

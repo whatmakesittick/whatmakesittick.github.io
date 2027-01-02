@@ -37,6 +37,7 @@ import {
   turnText,
   windText,
 } from './format';
+import { mountRadarSwitch } from './radarSwitch';
 import { shownWidth, shownWind } from './readouts';
 
 const LEGEND_ROWS = '.radar-legend [data-signal]';
@@ -212,9 +213,17 @@ function mountRadar(root: Document, store: TornadoStore): Disposer {
 }
 
 export function mountTornadoUi(root: Document, store: TornadoStore): Disposer {
-  return disposeAll(
-    [mountStorm, mountSpin, mountFunnel, mountInside, mountHouse, mountEnd, mountRadar].map(
-      (mount) => mount(root, store),
-    ),
-  );
+  const chapters = [
+    mountStorm,
+    mountSpin,
+    mountFunnel,
+    mountInside,
+    mountHouse,
+    mountEnd,
+    mountRadar,
+  ];
+  return disposeAll([
+    ...chapters.map((mount) => mount(root, store)),
+    mountRadarSwitch(root, store),
+  ]);
 }

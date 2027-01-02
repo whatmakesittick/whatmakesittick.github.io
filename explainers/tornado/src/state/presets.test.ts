@@ -17,11 +17,11 @@ describe('the chapters', () => {
     expect(highlight).toEqual([]);
   });
 
-  it('draw the air only where the text speaks of it, and the radar alone', () => {
+  it('draw the air only where the text speaks of it, and no clouds over the radar', () => {
     PRESET_IDS.forEach((id) => {
       const { air, radar, clouds } = PRESETS[id].view;
       expect(air, id).toBe(AIR_IN.includes(id));
-      expect(radar, id).toBe(id === 'radar');
+      expect(radar, id).toBe(false);
       expect(clouds, id).toBe(id !== 'radar' && id !== 'spin');
     });
   });
