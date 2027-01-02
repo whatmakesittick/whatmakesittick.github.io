@@ -6,6 +6,7 @@ import type { FunnelState, SkyState } from './parts/skyState';
 const DUST = { least: 50, perWide: 0.16, most: 150, thickM: 700 } as const;
 const FLAT = { from: 800, full: 2200, share: 0.8 } as const;
 const CURTAIN = { from: 46, full: 52, lifts: 0.5 } as const;
+const WIDEST_RAIN = 0.12;
 const SINKS_FROM = 0.5;
 const SINKS_LEAST_M = 40;
 const RING_WALL = { far: 0.7, near: 1.25 } as const;
@@ -59,15 +60,15 @@ function isFlashing({ view, ride }: AssemblyState): boolean {
 }
 
 export function skyStateOf(state: AssemblyState, stillness: boolean): SkyState {
-  const { view, storm, tornado, air, sun, glass } = state;
+  const { view, shown, storm, tornado, air, sun, glass } = state;
   return {
     storm: {
       shearMs: air.shearMs,
       baseM: storm.baseM,
       topM: storm.topM,
       anvilM: storm.anvilM,
-      rain: storm.rain,
-      veil: tornado.rainWrap,
+      rain: storm.rain * (shown === 'elReno' ? WIDEST_RAIN : 1),
+      veil: shown === 'elReno' ? 0 : tornado.rainWrap,
       wall: wallOf(state),
       slot: 1,
       glass,

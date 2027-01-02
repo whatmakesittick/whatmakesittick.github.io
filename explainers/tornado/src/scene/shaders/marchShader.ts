@@ -139,7 +139,7 @@ void main() {
   float wetFrom = t;
   float wetThere = 0.;
   bool within = false;
-  Field field = Field(1e4, 70., .5, 0., 0., 0., 0., 1e4, 1.);
+  Field field = Field(1e4, 70., .5, 0., 0., 0., 0., 1e4, 1., 0.);
   float freeTo = -1.;
   for (int i = 0; i < uSteps; i++) {
     if (t >= last) break;
@@ -256,7 +256,7 @@ void main() {
       vec3 air = airLight(lit, field.crease, field.skin);
       if (field.skin > 0. && loss > 0.) {
         float sunward = dot(normalize(p.xz - axisAt(p.y)), normalize(uSun.xz));
-        float dirty = smoothstep(260., 560., uFunnel.x) * field.skin;
+        float dirty = smoothstep(260., 560., uFunnel.x) * field.skin * (1. - .85 * field.pale);
         air *= mix(vec3(1.), DIRTY_TONE, dirty);
         sun *= 1. - .8 * dirty;
         air *= mix(1., SHADED + (1.1 - SHADED) * smoothstep(-1., .7, sunward), field.skin);
@@ -299,7 +299,7 @@ void main() {
     clear = 0.;
     spent = false;
   }
-  Field met = Field(1e4, 0., .5, 0., 0., 0., 0., 0., 0.);
+  Field met = Field(1e4, 0., .5, 0., 0., 0., 0., 0., 0., 0.);
   if (spent && t < last) met = fieldAt(uEye + d * t, t * uSpread, d.y);
   if (met.gap < 400.) {
     vec4 lit = litAt(uEye + d * t);

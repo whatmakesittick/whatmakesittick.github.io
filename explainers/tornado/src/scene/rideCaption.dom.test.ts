@@ -4,8 +4,8 @@ import { rideHeightText, rideWindText } from '../ui/format';
 import { initTestLocale } from '../ui/testing';
 import { RideCaption } from './rideCaption';
 
-const LOW = { heightM: 40, windMs: 60 } as RideReading;
-const HIGH = { heightM: 9000, windMs: 60 } as RideReading;
+const LOW: RideReading = { stage: 'round', heightM: 40, windMs: 60 };
+const OUTSIDE: RideReading = { stage: 'above', heightM: 1400, windMs: 60 };
 
 describe('the caption of the ride', () => {
   let caption: RideCaption;
@@ -27,10 +27,10 @@ describe('the caption of the ride', () => {
     expect(shown()).toBeNull();
   });
 
-  it('tells the height and the wind, and only the height above the storm', () => {
+  it('tells the wind only until the camera leaves the tornado', () => {
     caption.show(LOW);
     expect(shown()?.textContent).toBe(rideHeightText(40) + rideWindText(60));
-    caption.show(HIGH);
-    expect(shown()?.textContent).toBe(rideHeightText(9000));
+    caption.show(OUTSIDE);
+    expect(shown()?.textContent).toBe(rideHeightText(1400));
   });
 });

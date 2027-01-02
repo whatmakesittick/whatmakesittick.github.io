@@ -4,6 +4,7 @@ import { smoothCurve } from './tables';
 export const SHEAR_RANGE = { min: 5, max: 35, step: 1 } as const;
 export const DAY_SHEAR_MS = 30;
 export const SHEAR_TOP_M = 6000;
+export const ARROW_M_PER_MS = 145;
 export const LADDER_HEIGHTS_M = [200, 1000, 3000, 6000, 9000, 12_000] as const;
 
 const GROUND_WIND: Plan = [-1.5, 0];

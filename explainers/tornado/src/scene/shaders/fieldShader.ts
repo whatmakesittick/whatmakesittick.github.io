@@ -147,6 +147,7 @@ struct Field {
   float skin;
   float rim;
   float stride;
+  float pale;
 };
 vec4 noiseAt(vec3 at, float cells) { return textureLod(uNoise, at, max(log2(cells * 128.), 0.)); }
 vec2 turned(vec2 v, float a) {
@@ -228,13 +229,14 @@ vec2 skinned(vec3 p, vec2 off, float r, float radius, float grain) {
   float even = 1. / sqrt(whole);
   return vec2(sum * even, .5 + (crease - .5) * even);
 }
+const float BEFORE_GIANT = 1.16;
 float ringed(vec2 off, float y, float radius) {
   float turn = atan(off.y, off.x) + uSpin + y * .0022;
   float near = (fract(turn / SECTOR + .5) - .5) * SECTOR;
   float giant = smoothstep(GIANT.x, GIANT.y, uFunnel.x);
-  float out_ = ${f(RING_SHARE)} * uWhirl.x;
+  float out_ = mix(${f(RING_SHARE)}, BEFORE_GIANT, giant) * uWhirl.x;
   vec2 to = length(off) * vec2(cos(near), sin(near)) - vec2(radius * out_, 0.);
-  float girth = mix(.22, .36, smoothstep(0., uFunnel.w, y)) * mix(1., .7, giant);
+  float girth = mix(.22, .36, smoothstep(0., uFunnel.w, y)) * mix(1., .42, giant);
   return length(to) - radius * mix(1., girth, smoothstep(0., .7, uWhirl.x));
 }
 const float SWEEP = 3.4;
@@ -311,7 +313,7 @@ float rainAt(vec3 p, float rain, float grain) {
 }
 Field fieldAt(vec3 p, float grain, float rise) {
   vec4 storm = stormAt(p);
-  Field field = Field(0., 70., .5, storm.g, storm.b, 0., 0., 1e4, 0.);
+  Field field = Field(0., 70., .5, storm.g, storm.b, 0., 0., 1e4, 0., 0.);
   float macro = storm.r * 1000.;
   float base = uUp.x;
   vec2 rel = p.xz - uAxis.zw;
@@ -333,7 +335,9 @@ Field fieldAt(vec3 p, float grain, float rise) {
   float funnel = p.y > uFunnel.z - 20. && p.y < uFunnel.w + 300. ? (r - radius) * .92 : 1e4;
   if (uWhirl.x > 0.) {
     float low = smoothstep(uFunnel.w * .62, uFunnel.w * .2, p.y);
-    funnel = smin(mix(funnel, max(funnel, 30.) + 60., low * uWhirl.x * smoothstep(GIANT.y, GIANT.x, uFunnel.x)), ringed(off, p.y, max(radius, uFunnel.x)), 40.);
+    float small = ringed(off, p.y, max(radius, uFunnel.x));
+    field.pale = smoothstep(40., -20., small) * smoothstep(GIANT.x, GIANT.y, uFunnel.x) * low;
+    funnel = smin(mix(funnel, max(funnel, 30.) + 60., low * uWhirl.x * smoothstep(GIANT.y, GIANT.x, uFunnel.x)), small, 40.);
   }
   funnel = min(max(funnel, uBreak.y + 30. - abs(p.y - uBreak.x)), 1e4);
   float torn = mix(.07, .46, uBend.w * smoothstep(.45, .02, p.y / uFunnel.w));
@@ -420,7 +424,7 @@ Field tubeAt(vec3 p, vec3 d, float grain) {
   vec2 lean = (shaftAxis(p.y + 40.) - axis) / 40.;
   float core = radius * uCore;
   float fold = core * .34;
-  Field field = Field(core - fold - r, 9., .5, 0., 0., 0., 1., 1e4, 0.);
+  Field field = Field(core - fold - r, 9., .5, 0., 0., 0., 1., 1e4, 0., 0.);
   float pace = max(length(d.xz - lean * d.y), .1);
   if (field.gap > 0.) {
     field.stride = field.gap * .85 / pace;

@@ -37,6 +37,7 @@ interface View {
 const MARGIN = 1.03;
 const USUAL_REACH = { least: 0.45, most: 2.2 } as const;
 const FAR_REACH = { least: 0.2, most: 1.5 } as const;
+const DOWN_TO_THE_TORNADO = { least: 0.08, most: 1.5 } as const;
 const HOUSE_REACH = { least: 0.6, most: 4 } as const;
 
 const [HOUSE_X, HOUSE_Z] = HOUSE_AT;
@@ -47,7 +48,7 @@ const VIEWS: Readonly<Record<Exclude<CameraView, 'inside'>, View>> = {
     from: { deg: 140, rise: 0 },
     eyeM: 140,
     ground: { wide: 0.1, tall: 0.18 },
-    reach: FAR_REACH,
+    reach: DOWN_TO_THE_TORNADO,
   },
   ring: {
     wide: { x: [-1000, 1000], y: [60, 2760], z: [-1000, 1000] },

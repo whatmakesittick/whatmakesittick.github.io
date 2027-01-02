@@ -27,9 +27,9 @@ import type { SkyState, StormState } from './skyState';
 import { TOWER, WIND } from './stormShape';
 
 const RIBBONS = {
-  software: { flow: 900, ring: 60, sinking: 24, pieces: 8, leastPixels: 1.1 },
-  small: { flow: 2600, ring: 110, sinking: 50, pieces: 12, leastPixels: 1.1 },
-  full: { flow: 6400, ring: 180, sinking: 90, pieces: 18, leastPixels: 1.05 },
+  software: { flow: 900, ring: 70, sinking: 10, pieces: 8, leastPixels: 1.1 },
+  small: { flow: 2600, ring: 130, sinking: 16, pieces: 12, leastPixels: 1.1 },
+  full: { flow: 6400, ring: 220, sinking: 24, pieces: 18, leastPixels: 1.05 },
 } as const;
 type Ribbons = (typeof RIBBONS)[Quality];
 const FAMILY_IDS = ['rear', 'rain', 'inflow', 'tornado'] as const;

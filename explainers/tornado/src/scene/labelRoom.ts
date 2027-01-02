@@ -7,10 +7,13 @@ import type { Ring } from './outline';
 type LabelRoomShell = Pick<SceneShell, 'labels' | 'rig' | 'viewport'>;
 type Size = Readonly<Record<'width' | 'height', number>>;
 
+export type Line = readonly [from: Vector3, to: Vector3];
+
 export interface Subject {
   readonly box: Box3 | null;
   readonly outline: readonly Ring[];
   readonly dots: readonly Vector3[];
+  readonly lines: readonly Line[];
 }
 
 const SAME_PX = 1;
@@ -69,7 +72,7 @@ function roundDot(rect: Rect): Rect {
 }
 
 export function rectsOf(
-  { box, outline, dots }: Subject,
+  { box, outline, dots, lines }: Subject,
   camera: PerspectiveCamera,
   size: Size,
 ): readonly Rect[] {
@@ -83,6 +86,15 @@ export function rectsOf(
     ...bands,
     ...(box ? rectRound(cornersOf(box), camera, size) : []),
     ...dots.flatMap((dot) => rectRound([dot.clone()], camera, size)).map(roundDot),
+    ...lines
+      .flatMap((line) =>
+        rectRound(
+          line.map((end) => end.clone()),
+          camera,
+          size,
+        ),
+      )
+      .map(roundDot),
   ];
 }
 

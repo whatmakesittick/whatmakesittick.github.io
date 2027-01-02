@@ -10,7 +10,7 @@ const PATIENCE_MS = { furnishing: 1500, opening: 3000 } as const;
 export class OpeningTrial {
   private readonly frames: FrameCount;
   private readonly now: () => number;
-  private readonly openedAt: number;
+  private openedAt: number | null = null;
   private startedAt: number | null = null;
   private before = 0;
   private isFurnished = false;
@@ -18,7 +18,6 @@ export class OpeningTrial {
   constructor(frames: FrameCount, now: () => number = () => performance.now()) {
     this.frames = frames;
     this.now = now;
-    this.openedAt = now();
   }
 
   furnished(): void {
@@ -27,6 +26,7 @@ export class OpeningTrial {
 
   frame(): Verdict {
     const now = this.now();
+    this.openedAt ??= now;
     const waited = now - this.openedAt;
     const finished = this.frames.next();
     if (waited > PATIENCE_MS.opening) return 'slow';

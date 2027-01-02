@@ -103,6 +103,7 @@ const FORMS = {
   },
 } as const;
 const SPECK_FRAMES = 64;
+const LEAST_OPENING = 0.5;
 const RIMS = { usual: [7000, 27_000], gathered: [3200, 12_500] } as const;
 const BREAK = { shutM: -150, openM: 330, atShare: 0.4 } as const;
 const THREAD = { from: 12_000, to: 22_000, pixels: 2.1 } as const;
@@ -449,7 +450,6 @@ export class Clouds {
     u.uWhirl.value.set(funnel.split, funnel.ringWideM / 2, funnel.windMs, 0);
     u.uBody.value = funnel.body;
     u.uSun.value.set(...towards(sun.azimuthDeg, sun.elevationDeg));
-    u.uCore.value = funnel.hollow;
     u.uGlass.value = storm.glass;
     u.uCurtain.value = storm.curtain;
     u.uGathered.value = storm.gathered;
@@ -686,9 +686,11 @@ export class Clouds {
   }
 
   private lookInside({ x, y, z }: Vector3): void {
-    const { uInside, uCeiling, uShaft } = this.uniforms;
+    const { uInside, uCeiling, uShaft, uCore } = this.uniforms;
     const room = this.shown && interiorAt([x, y, z], this.shown);
     uInside.value = room ? 1 : 0;
+    const hollow = this.shown?.funnel.hollow ?? 0;
+    uCore.value = room ? Math.max(hollow, LEAST_OPENING) : hollow;
     const baseM = this.shown?.storm.baseM ?? 0;
     uCeiling.value.set(room?.ceilingM ?? baseM + CEILING_M, room?.light ?? 1);
     uShaft.value.set(...(room?.shift ?? [0, 0]));
