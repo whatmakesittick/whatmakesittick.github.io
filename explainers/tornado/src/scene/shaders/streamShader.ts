@@ -26,7 +26,8 @@ const vec3 RING = vec3(1.25, .8, .3);
 const vec3 SINKING = vec3(.92, .62, 1.3);
 const vec2 AWAY = vec2(.5, .85);
 const float TALL = 1.9;
-const float SINK_TAIL = .16;
+const float SINK_TAIL = .3;
+const float SINK_TURNS = 1.7;
 const float TAIL = .065;
 const float RING_TAIL = .085;
 const float LOOSE_TAIL = .8;
@@ -57,8 +58,8 @@ vec3 ringAt(float along) {
 }
 vec3 sinkAt(float along) {
   float y = mix(uFunnel.w * .92, 60. + 120. * aSeed.y, along);
-  float r = radiusAt(y) * (.08 + .3 * sqrt(aSeed.x));
-  float turn = aSeed.z * 6.2832 - along * 4.5;
+  float r = radiusAt(y) * (.06 + .24 * sqrt(aSeed.x));
+  float turn = aSeed.z * 6.2832 - along * SINK_TURNS;
   return vec3(axisAt(y) + r * vec2(cos(turn), sin(turn)), y).xzy;
 }
 vec3 placeAt(float along) { return aKind.x > 2.5 ? sinkAt(along) : aKind.x > 1.5 ? ringAt(along) : flowAt(along); }

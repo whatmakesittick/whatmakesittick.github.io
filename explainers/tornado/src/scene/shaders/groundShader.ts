@@ -20,10 +20,12 @@ uniform float uClearing;
 uniform vec4 uAxis;
 uniform vec4 uWhirl;
 uniform vec4 uFunnel;
+const float LEAST_UNDER_STORM = .42;
 vec3 landLight(vec3 p, vec3 n, float through) {
   vec4 lit = airLitAt(vec3(p.x, max(p.y, 40.), p.z));
   float sun = .92 * exp(-lit.r * 1.2 * (1. - .8 * uClearing)) + .03;
   float facing = max(mix(dot(n, uSun), .75, through), 0.);
+  lit.b = max(lit.b, LEAST_UNDER_STORM);
   vec3 day = SUN_TONE * 3.1 * sun * facing + vec3(.34, .5, .82) * lit.g * .8 * (.5 + .5 * n.y) + vec3(.74, .76, .72) * lit.b * .95;
   return day * duskLight();
 }
@@ -55,6 +57,7 @@ uniform sampler2D uNearTone;
 uniform sampler2D uAroundTone;
 uniform sampler2D uOutsideTone;
 uniform float uPainted;
+const vec3 JUNE = vec3(.86, 1.12, .46);
 const vec3 PLAIN = vec3(.135, .131, .065);
 vec4 wavy(vec2 at) { return texture(uNoise, vec3(at, .37)); }
 vec3 even(vec3 tone) { return pow(tone, vec3(2.2)); }
@@ -64,6 +67,7 @@ vec3 landTone(vec2 p) {
   float closer = patchShare(NEAR_BOX, p);
   vec3 tone = mix(outside, around, patchShare(AROUND_BOX, p));
   if (closer > 0.) tone = mix(tone, even(texture(uNearTone, inPatch(NEAR_BOX, p)).rgb), closer);
+  tone = mix(tone, dot(tone, vec3(.3, .6, .1)) * JUNE, .5 * patchShare(AROUND_BOX, p));
   return mix(PLAIN, tone, uPainted);
 }
 const float PALEST = .098;
@@ -165,6 +169,8 @@ void main() {
   float fresh = smoothstep(2600., 200., far);
   tone = grown(tone, patch_, clump, fresh);
   tone *= mix(1., mix(.84, 1.13, tuft), fresh * .6) * mix(1., fine, .2 + .2 * near) * mix(1., rough, .35);
+  float tussock = wavy(p / 13. + .8).b * .6 + wavy(p.yx / 71. + .1).g * .4;
+  tone *= mix(1., mix(.62, 1.34, smoothstep(.3, .7, tussock)), fresh * smoothstep(20., 90., far) * .7);
   tone = bushy(tone, p, cameraPosition.y - here);
   vec2 wind = inflow(p);
   float gust = gustAt(p, wind);
