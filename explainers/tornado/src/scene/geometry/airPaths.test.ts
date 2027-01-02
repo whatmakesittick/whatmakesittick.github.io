@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { MATURE } from '../parts/skyState';
 import { TOWER } from '../parts/stormShape';
 import { airPaths } from './airPaths';
-import type { AirPaths, Streams } from './airPaths';
+import type { Streams } from './airFamily';
+import type { AirPaths } from './airPaths';
+import { coolSideM } from './front';
 
 type Spot = readonly number[];
 
@@ -45,6 +47,32 @@ describe('airPaths', () => {
   it('lets the cool air sink', () => {
     pathsOf(paths, 'cool').forEach((path) =>
       expect(Math.min(...path.map(([, y]) => y))).toBeLessThan(path[0][1] - 900),
+    );
+  });
+});
+
+describe('the air round the ring', () => {
+  const paths = airPaths(MATURE.storm, 'ring');
+  const last = (path: Spot[]) => path[path.length - 1];
+
+  it('keeps the kinds of the rows, so that the ribbons can change over', () => {
+    expect(paths.kinds).toEqual(airPaths(MATURE.storm).kinds);
+  });
+
+  it('lifts the warm air straight above the middle of the ring', () => {
+    pathsOf(paths, 'warm').forEach((path) => {
+      path
+        .filter(([, y]) => y > 500 && y < 1300)
+        .forEach(([x, , z]) => expect(Math.hypot(x, z)).toBeLessThan(700));
+      expect(last(path)[1]).toBeGreaterThan(1000);
+    });
+  });
+
+  it('keeps the cool air off the warm side', () => {
+    pathsOf(paths, 'cool').forEach((path) =>
+      path
+        .filter(([x, , z]) => Math.hypot(x, z) > 900)
+        .forEach(([x, , z]) => expect(coolSideM(x, z)).toBeGreaterThan(-120)),
     );
   });
 });

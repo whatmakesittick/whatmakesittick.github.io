@@ -1,3 +1,4 @@
+import { FRONT_GLSL } from '../geometry/front';
 import { LAND_GLSL, PATCHES } from '../geometry/land';
 import { ROAD } from '../geometry/road';
 import { ASPHALT_GLSL } from '../things/asphalt';
@@ -92,7 +93,10 @@ uniform sampler2D uTurf;
 ${TONE_GLSL}
 varying vec3 vP;
 varying vec2 vRoad;
-${ASPHALT_GLSL}const vec2 FIELD = vec2(804.7, 402.3);
+${FRONT_GLSL}
+uniform float uGathered;
+${ASPHALT_GLSL}
+const vec2 FIELD = vec2(804.7, 402.3);
 const float SECTION = 1609.3;
 float marked(float off, float half_, float pixel) { return smoothstep(half_ + pixel, half_ - pixel * .5, off) * min(1., half_ * 1.5 / pixel); }
 vec3 farmed(vec3 tone, vec2 p, float share) {
@@ -122,6 +126,17 @@ vec3 bushy(vec3 tone, vec2 p, float aboveM) {
   float off = length(p - (cell + .2 + .6 * own.xy) * BUSH_ROOM);
   float there = step(wavy(p / 310. + .7).g, .3 + .5 * fract(own.z * 31.));
   return mix(tone, BUSH, .8 * seen * there * marked(off, wide, pixel));
+}
+const vec3 LIFTED = vec3(3., 1.9, .9);
+const vec3 HIGHWAY = vec3(.42, .4, .36);
+const vec3 BORDER = vec3(.11, .12, .13);
+const vec3 COOL_GROUND = vec3(.004, .024, .052);
+const vec3 WARM_GROUND = vec3(.05, .024, .006);
+vec3 borderAt(vec2 p) {
+  float cool = coolSideAt(p);
+  float line = exp(-cool * cool / 26000.);
+  float beside = cool > 0. ? exp(-cool / 2200.) : exp(cool / 1500.);
+  return (line * BORDER + beside * smoothstep(0., 260., abs(cool)) * (cool > 0. ? COOL_GROUND : WARM_GROUND)) * smoothstep(7000., 2500., length(p));
 }
 const vec2 SHADOWS = vec2(9000., 17000.);
 float fairWeather(vec2 p) {
@@ -171,10 +186,17 @@ void main() {
     tone = mix(tone, asphalt(p, vRoad, far, near), paved);
     n = normalize(mix(n, vec3(0., 1., 0.), paved));
   }
-  vec3 light = landLight(vP, n, .4 * (1. - paved)) * fairWeather(p);
+  if (uGathered > 0.) {
+    float pixel = fwidth(vRoad.x);
+    float half_ = max(${f(ROAD.half)}, pixel * .7);
+    tone = mix(tone, HIGHWAY, .75 * uGathered * closer * smoothstep(half_ + pixel, half_, off));
+  }
+  vec3 light = landLight(vP, n, .4 * (1. - paved)) * fairWeather(p) * mix(vec3(1.), LIFTED, uGathered * uGlass);
   float backlit = pow(max(dot(d, uSun), 0.), 3.);
   tone *= 1. + .55 * backlit * (1. - paved);
-  gl_FragColor = vec4(throughAir(tone * light, cameraPosition, d, far), 1.);
+  vec3 seen = tone * light;
+  if (uGathered > 0.) seen += borderAt(p) * uGathered * uGlass;
+  gl_FragColor = vec4(throughAir(seen, cameraPosition, d, far), 1.);
 }
 `;
 
