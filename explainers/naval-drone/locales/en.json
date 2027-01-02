@@ -43,11 +43,9 @@
       "missile": "Missile rails"
     },
     "momentOptions": {
-      "hullSpeed": "Hull speed",
       "humpPeak": "Hump peak",
       "onPlane": "On the plane",
       "cruiseSpeed": "Cruising",
-      "throttleUp": "Sprint starts",
       "topSpeed": "Top speed",
       "alongside": "At the ship"
     },

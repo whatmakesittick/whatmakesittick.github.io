@@ -175,7 +175,6 @@
     "kmPerSecond": "秒速{{value}}km",
     "kgPerSecond": "毎秒{{value}}kg",
     "kg": "{{value}}kg",
-    "kelvin": "{{value}}K",
     "kelvinAbout": "約{{value}}K",
     "kelvinCelsius": "{{kelvin}}K（{{celsius}}℃）",
     "percent": "{{value}}%",

@@ -6,12 +6,7 @@ import { EngineController } from './controller';
 import { ge9xLight } from './lighting';
 import { LABEL_PRIORITY } from './partInfo';
 
-export { bindStore } from './bindings';
-export type { SceneTargets } from './bindings';
-export { EngineController } from './controller';
-export type { EngineControllerDependencies, ViewFramer } from './controller';
-
-export { SCENE_OPTIONS, UNDIMMED_PARTS } from './sceneOptions';
+export { SCENE_OPTIONS } from './sceneOptions';
 
 export async function mountEngineScene(shell: SceneShell, store: EngineStore): Promise<() => void> {
   const restoreLight = ge9xLight(shell.lighting);

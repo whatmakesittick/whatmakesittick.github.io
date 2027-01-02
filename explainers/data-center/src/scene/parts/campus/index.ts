@@ -9,8 +9,6 @@ import { buildPowerYard } from './powerYard';
 import { buildRoofPlant } from './roofPlant';
 import { buildSite } from './site';
 
-export { GENSET_STACK_TIPS } from './constants';
-
 const PIECES: readonly PieceBuilder[] = [
   buildSite,
   buildPowerYard,

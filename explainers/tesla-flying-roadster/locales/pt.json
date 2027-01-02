@@ -65,7 +65,6 @@
       "rest": "o carro freia e roda até parar"
     },
     "moment": {
-      "sixty": "60 mph",
       "inverted": "De cabeça para baixo no topo",
       "held": "Pendurado sob o trecho reto",
       "leavesRamp": "Sai da rampa",
@@ -73,9 +72,7 @@
       "touchdown": "Primeiro pouso",
       "liftOff": "Impulsão",
       "apex": "Topo do salto",
-      "twistComplete": "Giro completo",
-      "landed": "Segundo pouso",
-      "stopped": "Parado"
+      "landed": "Segundo pouso"
     }
   },
   "controls": {

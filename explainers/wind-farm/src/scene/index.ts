@@ -6,11 +6,6 @@ import { WindFarmController } from './controller';
 import { windFarmLight } from './lighting';
 import { LABEL_PRIORITY } from './partInfo';
 
-export { bindStore } from './bindings';
-export type { SceneTargets } from './bindings';
-export { WindFarmController } from './controller';
-export type { ViewFramer, WindFarmControllerDependencies } from './controller';
-
 export { SCENE_OPTIONS } from './sceneOptions';
 
 export async function mountWindFarmScene(

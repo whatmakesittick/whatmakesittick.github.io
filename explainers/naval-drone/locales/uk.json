@@ -43,11 +43,9 @@
       "missile": "Ракетні напрямні"
     },
     "momentOptions": {
-      "hullSpeed": "Швидкість корпусу",
       "humpPeak": "Вершина горба",
       "onPlane": "Уже глісує",
       "cruiseSpeed": "Крейсерський хід",
-      "throttleUp": "Початок ривка",
       "topSpeed": "Максимальна швидкість",
       "alongside": "Біля корабля"
     },

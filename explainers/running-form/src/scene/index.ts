@@ -7,10 +7,6 @@ import { RunController } from './controller';
 import { runLight } from './lighting';
 import { LABEL_PRIORITY } from './partInfo';
 
-export { bindStore } from './bindings';
-export type { SceneTargets } from './bindings';
-export { RunController } from './controller';
-export type { RunControllerDependencies, ViewFramer } from './controller';
 export { SCENE_OPTIONS } from './sceneOptions';
 
 export async function mountRunScene(shell: SceneShell, store: RunStore): Promise<() => void> {

@@ -85,9 +85,6 @@
         "short": "Seguir",
         "hint": "La cámara acompaña al corredor"
       }
-    },
-    "stepRate": {
-      "label": "Cadencia a la misma velocidad"
     }
   },
   "readouts": {
@@ -143,8 +140,7 @@
     "pushing": "Empuje",
     "bodyWeight": "1 × peso corporal",
     "forceNow": "Fuerza: {{value}} × peso corporal",
-    "footPath": "Trayectoria del pie",
-    "bodyLine": "Línea del cuerpo"
+    "footPath": "Trayectoria del pie"
   },
   "sections": {
     "stride": {

@@ -11,10 +11,10 @@ import { LANGUAGE_STORAGE_KEY } from './redirect';
 import type { LocaleLoaders } from './resources';
 
 export { DEFAULT_LANGUAGE, LANGUAGES } from './languages';
-export type { Language, LanguageCode } from './languages';
+export type { LanguageCode } from './languages';
 export { shippedLanguages } from './loader';
 export { LANGUAGE_QUERY_KEY } from './paths';
-export type { Dictionary, LocaleLoader, LocaleLoaders } from './resources';
+export type { Dictionary, LocaleLoaders } from './resources';
 
 const STORED_SOURCE = 'localStorage';
 const BROWSER_SOURCE = 'navigator';

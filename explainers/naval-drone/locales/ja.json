@@ -43,11 +43,9 @@
       "missile": "ミサイルレール"
     },
     "momentOptions": {
-      "hullSpeed": "船体速度",
       "humpPeak": "抵抗の山の頂点",
       "onPlane": "滑走中",
       "cruiseSpeed": "巡航中",
-      "throttleUp": "全速力へ加速",
       "topSpeed": "最高速度",
       "alongside": "船に到着"
     },

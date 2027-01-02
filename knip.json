@@ -1,0 +1,25 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "explainers/*/src/index.ts",
+    "src/site/about/main.ts",
+    "src/core/mount.ts",
+    "src/core/embed/mount.ts",
+    "src/core/schemeScript.ts",
+    "src/core/i18n/redirectScript.ts",
+    "e2e/**/*.spec.ts",
+    "e2e/tools/*.ts",
+    "mcp/server/http.ts",
+    "mcp/scripts/*.ts",
+    "mcp/catalogue/build.ts",
+    "mcp/widget/src/**/*Main.{ts,tsx}",
+    "mcp/tests/**/*.ts",
+    "scripts/**/*.ts",
+    "**/*.test.ts"
+  ],
+  "project": ["**/*.{ts,tsx}"],
+  "paths": { "@core/*": ["src/core/*"] },
+  "ignoreExportsUsedInFile": true,
+  "ignoreBinaries": ["ffmpeg", "cwebp"],
+  "exclude": ["duplicates"]
+}

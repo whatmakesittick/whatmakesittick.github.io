@@ -5,7 +5,7 @@ import { along, axisBetween, azimuthOf, isRightSide, vertexFields } from '@core/
 import type { VertexFields } from '@core/figure/body/hems';
 import type { RestFrame } from '@core/figure/body/restFrame';
 
-export { RIGHT_X, azimuthOf } from '@core/figure/body/hems';
+export { RIGHT_X } from '@core/figure/body/hems';
 
 export const CHANNELS = 4;
 const SPINE_HEIGHT = new Vector3(0, 1, 0);

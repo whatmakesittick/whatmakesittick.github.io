@@ -65,7 +65,6 @@
       "rest": "车开始刹车，慢慢滑行停住"
     },
     "moment": {
-      "sixty": "达到60英里/小时",
       "inverted": "回环顶端",
       "held": "倒挂在直道下方",
       "leavesRamp": "离开坡道",
@@ -73,9 +72,7 @@
       "touchdown": "第一次着地",
       "liftOff": "起跳",
       "apex": "跳跃最高点",
-      "twistComplete": "转完一周",
-      "landed": "第二次着地",
-      "stopped": "停稳"
+      "landed": "第二次着地"
     }
   },
   "controls": {

@@ -8,9 +8,6 @@ import { WhaleController } from './controller';
 import { spermWhaleLight } from './lighting';
 import { LABEL_PRIORITY } from './partInfo';
 
-export { bindStore } from './bindings';
-export type { SceneTargets } from './bindings';
-export { WhaleController } from './controller';
 export { SCENE_OPTIONS } from './sceneOptions';
 
 export async function mountWhaleScene(shell: SceneShell, store: WhaleStore): Promise<() => void> {

@@ -61,8 +61,7 @@
     "momentOptions": {
       "pulse90": "Імпульс 90°",
       "pulse180": "Імпульс 180°",
-      "echoPeak": "Пік відлуння",
-      "repetitionEnd": "Кінець повторення"
+      "echoPeak": "Пік відлуння"
     },
     "linesOptions": {
       "8": "8 рядків",

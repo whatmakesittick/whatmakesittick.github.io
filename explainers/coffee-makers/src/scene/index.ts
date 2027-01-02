@@ -6,9 +6,6 @@ import { CoffeeController } from './controller';
 import { coffeeMakersLight } from './lighting';
 import { LABEL_PRIORITY } from './partInfo';
 
-export { bindStore, machineLabelPolicy } from './bindings';
-export type { SceneTargets } from './bindings';
-export { CoffeeController } from './controller';
 export { SCENE_OPTIONS } from './sceneOptions';
 
 export async function mountCoffeeScene(shell: SceneShell, store: CoffeeStore): Promise<() => void> {

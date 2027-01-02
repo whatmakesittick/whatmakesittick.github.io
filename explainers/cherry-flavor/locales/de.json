@@ -37,14 +37,6 @@
       "rising": "Zum aufsteigenden Aroma springen",
       "receptors": "Zu den feuernden Riechrezeptoren springen",
       "swallow": "Zum Schlucken springen"
-    },
-    "detail": {
-      "spoon": "der Löffel zieht unter deiner Nase vorbei",
-      "tongue": "der kalte Bissen landet auf deiner Zunge",
-      "melting": "der Bissen schmilzt und gibt sein Aroma frei",
-      "rising": "dein Atem trägt das Aroma hinter dem Gaumen nach oben",
-      "receptors": "Riechrezeptoren feuern in einem Muster",
-      "swallow": "du schluckst, und ein letzter Hauch Aroma erreicht deine Nase"
     }
   },
   "controls": {

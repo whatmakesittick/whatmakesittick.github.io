@@ -175,7 +175,6 @@
     "kmPerSecond": "每秒{{value}}千米",
     "kgPerSecond": "每秒{{value}}千克",
     "kg": "{{value}}千克",
-    "kelvin": "{{value}} K",
     "kelvinAbout": "约{{value}} K",
     "kelvinCelsius": "{{kelvin}} K（{{celsius}} °C）",
     "percent": "{{value}}%",

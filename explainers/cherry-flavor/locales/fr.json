@@ -37,14 +37,6 @@
       "rising": "Aller à l’arôme qui monte",
       "receptors": "Aller aux récepteurs de l’odorat qui s’activent",
       "swallow": "Aller au moment où tu avales"
-    },
-    "detail": {
-      "spoon": "la cuillère passe sous ton nez",
-      "tongue": "la bouchée froide se pose sur ta langue",
-      "melting": "la bouchée fond et libère son arôme",
-      "rising": "ton souffle emporte l’arôme derrière le palais",
-      "receptors": "les récepteurs de l’odorat s’activent selon un motif",
-      "swallow": "tu avales, et une dernière bouffée d’arôme atteint ton nez"
     }
   },
   "controls": {

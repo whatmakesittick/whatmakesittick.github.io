@@ -190,11 +190,8 @@
     "ml": "{{value}}毫升",
     "mlPerSecond": "每秒{{value}}毫升",
     "mv": "{{value}}毫伏",
-    "mm": "{{value}}毫米",
-    "mmRange": "{{from}}到{{to}}毫米",
     "perMinute": "每分钟{{value}}次",
     "litres": "{{value}}升",
-    "litresPerMinute": "每分钟{{value}}升",
     "seconds": "{{value}}秒",
     "percent": "{{value}}%",
     "resting": "静息"

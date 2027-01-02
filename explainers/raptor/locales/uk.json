@@ -175,7 +175,6 @@
     "kmPerSecond": "{{value}} км/с",
     "kgPerSecond": "{{value}} кг/с",
     "kg": "{{value}} кг",
-    "kelvin": "{{value}} K",
     "kelvinAbout": "близько {{value}} K",
     "kelvinCelsius": "{{kelvin}} K ({{celsius}} °C)",
     "percent": "{{value}} %",

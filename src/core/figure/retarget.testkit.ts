@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import type { Figure } from './figure';
 import { createRetargetTarget } from './retarget';
 import type { Point, RetargetTarget, Side } from './retarget';
-import { apply, applyTransposed, cross, mul, normalize, scale, sub, transpose } from './rotations';
+import { apply, cross, mul, normalize, scale, sub, transpose } from './rotations';
 import type { Mat, Vec } from './rotations';
 
 const PREFIX: Readonly<Record<Side, string>> = { right: 'r', left: 'l' };
@@ -133,5 +133,3 @@ function quaternion(m: Mat): { x: number; y: number; z: number; w: number } {
   const x = Math.sqrt(Math.max(0, 1 + m[0] - m[4] - m[8])) / 2;
   return { x, y: (m[1] + m[3]) / (4 * x), z: (m[2] + m[6]) / (4 * x), w: 0 };
 }
-
-export { applyTransposed };

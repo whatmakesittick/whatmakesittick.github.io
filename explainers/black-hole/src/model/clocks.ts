@@ -6,7 +6,7 @@ import {
   RS_LIGHT_SECONDS,
   SHIP_RADIUS,
 } from './constants';
-import { ENERGY, etaAtTau, radiusAtEta, radiusAtTau, tauAtEta } from './fall';
+import { ENERGY, etaAtTau, radiusAtEta, radiusAtTau } from './fall';
 
 const ORBIT_CLOCK_FACTOR_NUMERATOR = 1.5;
 const DIMMING_POWER = 4;
@@ -81,5 +81,3 @@ export function flashTone(tau: number): FlashTone {
   const match = FLASH_TONE_LIMITS.find(([, limit]) => ratio < limit);
   return match ? match[0] : 'gone';
 }
-
-export { tauAtEta };

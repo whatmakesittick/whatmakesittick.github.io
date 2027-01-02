@@ -65,7 +65,6 @@
       "rest": "車はブレーキをかけて、ゆっくり止まります"
     },
     "moment": {
-      "sixty": "60mph到達",
       "inverted": "頂上で逆さま",
       "held": "直線区間の下で宙づり",
       "leavesRamp": "コースを離れる",
@@ -73,9 +72,7 @@
       "touchdown": "1回目の着地",
       "liftOff": "踏み切り",
       "apex": "ジャンプの頂点",
-      "twistComplete": "ひねり1回転",
-      "landed": "2回目の着地",
-      "stopped": "停止"
+      "landed": "2回目の着地"
     }
   },
   "controls": {

@@ -1,7 +1,7 @@
 import { Vector3 } from 'three';
 import type { RegionSpec } from '@core/scene/regions';
 import type { RegionId } from '../ids';
-import { RELEASE_RADIUS, RS_LIGHT_SECONDS, SHIP_RADIUS } from '../model';
+import { RS_LIGHT_SECONDS, SHIP_RADIUS } from '../model';
 
 const FULL_TURN = Math.PI * 2;
 const DEGREES_TO_RADIANS = Math.PI / 180;
@@ -58,5 +58,3 @@ export const REGIONS: Readonly<Record<Exclude<RegionId, 'probeClose'>, RegionSpe
 };
 
 export const PROBE_CLOSE_HALF_SIZE = 1.5;
-
-export { RELEASE_RADIUS };

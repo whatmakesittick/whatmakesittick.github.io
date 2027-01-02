@@ -67,7 +67,6 @@
     },
     "groups": {
       "moment": "Jump to a moment",
-      "bounce": "Mirror bounces",
       "machine": "Machine to show"
     },
     "views": {

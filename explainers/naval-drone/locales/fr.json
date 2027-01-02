@@ -43,11 +43,9 @@
       "missile": "Rails lance-missiles"
     },
     "momentOptions": {
-      "hullSpeed": "Vitesse de carène",
       "humpPeak": "Pic de la bosse",
       "onPlane": "Le bateau plane",
       "cruiseSpeed": "En croisière",
-      "throttleUp": "Début du sprint",
       "topSpeed": "Vitesse maximale",
       "alongside": "Au navire"
     },

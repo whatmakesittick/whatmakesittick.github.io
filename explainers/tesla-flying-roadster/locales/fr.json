@@ -65,7 +65,6 @@
       "rest": "la voiture freine et s’arrête"
     },
     "moment": {
-      "sixty": "60 mph",
       "inverted": "À l’envers au sommet",
       "held": "Suspendue sous le tablier",
       "leavesRamp": "Sortie de la rampe",
@@ -73,9 +72,7 @@
       "touchdown": "Premier atterrissage",
       "liftOff": "Départ du saut",
       "apex": "Sommet du saut",
-      "twistComplete": "Vrille complète",
-      "landed": "Second atterrissage",
-      "stopped": "À l’arrêt"
+      "landed": "Second atterrissage"
     }
   },
   "controls": {

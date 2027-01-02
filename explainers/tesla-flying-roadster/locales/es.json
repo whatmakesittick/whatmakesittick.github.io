@@ -65,7 +65,6 @@
       "rest": "el coche frena hasta quedarse parado"
     },
     "moment": {
-      "sixty": "60 mph",
       "inverted": "Boca abajo en lo más alto",
       "held": "Colgado bajo el tramo recto",
       "leavesRamp": "Sale de la rampa",
@@ -73,9 +72,7 @@
       "touchdown": "Primer aterrizaje",
       "liftOff": "Despegue",
       "apex": "Lo más alto del salto",
-      "twistComplete": "Tirabuzón completo",
-      "landed": "Segundo aterrizaje",
-      "stopped": "Parado"
+      "landed": "Segundo aterrizaje"
     }
   },
   "controls": {

@@ -3,7 +3,7 @@ import { DEFAULT_PACE } from './paces';
 import { phaseBounds } from './phases';
 import { CYCLE_UNITS } from './playback';
 
-export { CYCLE_UNITS, wrapUnits } from './playback';
+export { CYCLE_UNITS } from './playback';
 
 const MIDDLE = phaseBounds(DEFAULT_PACE);
 

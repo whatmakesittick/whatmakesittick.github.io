@@ -6,10 +6,6 @@ import { ChainsawController } from './controller';
 import { chainsawLight } from './lighting';
 import { LABEL_PRIORITY } from './partInfo';
 
-export { bindStore } from './bindings';
-export type { SceneTargets } from './bindings';
-export { ChainsawController } from './controller';
-export type { ChainsawControllerDependencies, ViewFramer } from './controller';
 export { SCENE_OPTIONS } from './sceneOptions';
 
 export function mountChainsawScene(shell: SceneShell, store: ChainsawStore): () => void {

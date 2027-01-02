@@ -1,4 +1,4 @@
-export { CHAPTER_ACTIONS, createChapterActions } from './actions';
+export { CHAPTER_ACTIONS } from './actions';
 export { ROBOT_CHOICES, VIEW_TOGGLES } from './dock';
 export { mountRobotGauge } from './mountGauge';
 export { mountRobotUi } from './mountChapters';

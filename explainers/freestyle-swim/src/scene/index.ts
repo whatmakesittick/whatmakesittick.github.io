@@ -6,11 +6,6 @@ import { SwimController } from './controller';
 import { swimLight } from './lighting';
 import { LABEL_PRIORITY } from './partInfo';
 
-export { bindStore } from './bindings';
-export type { SceneTargets } from './bindings';
-export { SwimController } from './controller';
-export type { SwimControllerDependencies, ViewFramer } from './controller';
-
 export { SCENE_OPTIONS } from './sceneOptions';
 
 export async function mountSwimScene(shell: SceneShell, store: SwimStore): Promise<() => void> {

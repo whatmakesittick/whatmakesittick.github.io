@@ -6,10 +6,6 @@ import { MriScannerController } from './controller';
 import { mriScannerLight } from './lighting';
 import { LABEL_PRIORITY } from './partInfo';
 
-export { bindStore } from './bindings';
-export type { SceneTargets } from './bindings';
-export { MriScannerController } from './controller';
-export type { MriScannerControllerDependencies, ViewFramer } from './controller';
 export { SCENE_OPTIONS } from './sceneOptions';
 
 export async function mountMriScannerScene(

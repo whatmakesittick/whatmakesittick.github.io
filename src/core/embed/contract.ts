@@ -6,12 +6,7 @@ export type { LanguageCode } from '../i18n/languages.ts';
 export type { Scheme } from '../scheme.ts';
 
 export { EMBED_API_VERSION } from './manifest.ts';
-export type {
-  EmbedApiVersion,
-  EmbedChapterOutline,
-  EmbedManifest,
-  EmbedManifestEntry,
-} from './manifest.ts';
+export type { EmbedApiVersion, EmbedChapterOutline } from './manifest.ts';
 
 export const EMBED_DOM = {
   stageAttr: 'data-stage',

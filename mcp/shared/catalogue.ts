@@ -1,12 +1,7 @@
 export { localizeEntry, plainText } from '../../vite/catalogueModel.ts';
 export type {
-  Catalogue,
   CatalogueChapter,
   CatalogueEntry,
-  CatalogueInteractive,
-  CatalogueLocalized,
-  CatalogueLocalizedChapter,
-  CatalogueParagraph,
   LocalizedCatalogueEntry,
 } from '../../vite/catalogueModel.ts';
 export { SITE_URL, explainerUrl } from '../../vite/site.ts';

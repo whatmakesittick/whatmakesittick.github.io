@@ -61,8 +61,7 @@
     "momentOptions": {
       "pulse90": "90°パルス",
       "pulse180": "180°パルス",
-      "echoPeak": "エコーのピーク",
-      "repetitionEnd": "繰り返しの終わり"
+      "echoPeak": "エコーのピーク"
     },
     "linesOptions": {
       "8": "8ライン",

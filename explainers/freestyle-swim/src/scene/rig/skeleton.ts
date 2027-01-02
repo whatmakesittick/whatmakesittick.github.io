@@ -10,7 +10,6 @@ import { solveArm } from './armTrack';
 import { BODY, BREATH_HEAD, KICK, KICK_SHAPES } from './constants';
 import { periodicCurve } from '@core/rig/curve';
 
-export { SIDE, armClock } from './arm';
 export type { ArmPose } from './arm';
 export { solveArm } from './armTrack';
 

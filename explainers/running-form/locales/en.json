@@ -85,9 +85,6 @@
         "short": "Follow",
         "hint": "Camera rides with the runner"
       }
-    },
-    "stepRate": {
-      "label": "Step rate at the same speed"
     }
   },
   "readouts": {
@@ -143,8 +140,7 @@
     "pushing": "Pushing",
     "bodyWeight": "1 body weight",
     "forceNow": "Force {{value}} body weights",
-    "footPath": "Foot path",
-    "bodyLine": "Body line"
+    "footPath": "Foot path"
   },
   "sections": {
     "stride": {

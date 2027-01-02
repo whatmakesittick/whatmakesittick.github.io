@@ -61,8 +61,7 @@
     "momentOptions": {
       "pulse90": "90° pulse",
       "pulse180": "180° pulse",
-      "echoPeak": "Echo peak",
-      "repetitionEnd": "End of the repetition"
+      "echoPeak": "Echo peak"
     },
     "linesOptions": {
       "8": "8 lines",

@@ -67,7 +67,6 @@
     },
     "groups": {
       "moment": "跳转到某个时刻",
-      "bounce": "反射次数",
       "machine": "展示的机型"
     },
     "views": {

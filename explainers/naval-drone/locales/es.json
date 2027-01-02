@@ -43,11 +43,9 @@
       "missile": "Rieles para misiles"
     },
     "momentOptions": {
-      "hullSpeed": "Velocidad de casco",
       "humpPeak": "Cima de la joroba",
       "onPlane": "Planeando",
       "cruiseSpeed": "Crucero",
-      "throttleUp": "Empieza el esprint",
       "topSpeed": "Velocidad máxima",
       "alongside": "Junto al buque"
     },

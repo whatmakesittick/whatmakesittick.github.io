@@ -8,10 +8,6 @@ import { timingAt } from './paces';
 import { HALF_CYCLE_UNITS, phaseAt, wrapUnits } from './timeMap';
 import { upperAt } from './upper';
 
-export { comAt } from './com';
-export { landingReachM } from './footPath';
-export { upperAt } from './upper';
-
 export interface GaitOptions {
   pace: PaceId;
   stepRate: number;
