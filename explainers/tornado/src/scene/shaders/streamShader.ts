@@ -19,9 +19,11 @@ varying float vShown;
 varying vec3 vTone;
 const vec3 WARM = vec3(.98, .36, .06);
 const vec3 WARM_HIGH = vec3(1., .47, .15);
-const vec3 COOL = vec3(.2, .56, 1.25);
+const vec3 COOL = vec3(.3, .78, 1.5);
 const vec3 RING = vec3(1.25, .8, .3);
 const vec3 SINKING = vec3(.45, .75, 1.3);
+const vec2 AWAY = vec2(.5, .85);
+const float TALL = 1.9;
 const float SINK_TAIL = .22;
 const float TAIL = .065;
 const float RING_TAIL = .3;
@@ -80,6 +82,12 @@ void main() {
   float span = ring ? smoothstep(4., 16., uWhirl.y * projectionMatrix[1][1] / max(clip.w, 1.) / uPixel.y) : 1.;
   float down = dot(here.xz - uTower.xy, uTower.zw);
   float ends = span * smoothstep(uEnd, uEnd * .6, down) * smoothstep(0., .05, along) * smoothstep(1., .9, along);
+  if (flows && uNear < 1.) {
+    float apart = distance(here, cameraPosition) / length(cameraPosition);
+    float high = max(cameraPosition.y * .6, uBase * TALL);
+    float open = smoothstep(AWAY.x, AWAY.y, apart) * smoothstep(high, high * .5, here.y);
+    ends *= mix(open, 1., smoothstep(.45, 1., uNear));
+  }
   vShown = body * ends * (.45 + .55 * fract(aSeed.w * 7.3)) * (sinks ? uShown.w : ring ? uShown.z : aKind.x > .5 ? uShown.y : uShown.x);
   vTone = sinks ? SINKING : ring ? RING : aKind.x > .5 ? COOL : mix(WARM, WARM_HIGH, smoothstep(5000., 11000., here.y));
 }
@@ -93,11 +101,12 @@ uniform float uGlass;
 varying float vSide;
 varying float vShown;
 varying vec3 vTone;
+const float SEEN_THROUGH = .8;
 void main() {
   vec2 at = gl_FragCoord.xy * uPixel * .5;
   float away = 1. / gl_FragCoord.w;
   float far = texture2D(uOldFar, at).r * 1000.;
-  float hidden = far > 0. ? texture2D(uOld, at).a * smoothstep(far, far + 260., away) : 0.;
+  float hidden = far > 0. ? texture2D(uOld, at).a * smoothstep(far, far + 260., away) * (1. - SEEN_THROUGH * uGlass) : 0.;
   float soft = 1. - vSide * vSide;
   float share = vShown * soft * (1. - clamp(hidden, 0., 1.));
   if (share < .004) discard;
