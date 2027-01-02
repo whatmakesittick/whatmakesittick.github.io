@@ -17,7 +17,7 @@ import {
   WIRE_VERTEX,
 } from '../../shaders/groundShader';
 import { buildFarm, buildTrees } from './farm';
-import { shaded } from '../thing';
+import { isNearGround, shaded } from '../thing';
 import type { Thing, ThingContext } from '../thing';
 
 export function buildRoadside({ landAt, shared }: ThingContext): Thing {
@@ -54,7 +54,9 @@ export function buildRoadside({ landAt, shared }: ThingContext): Thing {
   root.add(shaded(tracker, 'trees', trees, leafy, { ...shared }));
   return {
     root,
-    take: () => undefined,
+    take(state) {
+      root.visible = isNearGround(state);
+    },
     update: () => false,
     dispose() {
       root.removeFromParent();

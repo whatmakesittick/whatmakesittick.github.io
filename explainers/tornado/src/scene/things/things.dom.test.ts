@@ -112,6 +112,11 @@ describe('the things of the scene', () => {
     ['house', 'airRing', false],
     ['storm', 'windLadder', true],
     ['house', 'windLadder', false],
+    ['funnel', 'roadside', true],
+    ['spin', 'roadside', false],
+    ['storm', 'radarTruck', false],
+    ['inside', 'whirl', true],
+    ['funnel', 'whirl', false],
   ])('in the view of %s %s is shown: %s', (preset, name, isShown) => {
     things = runNow(buildThings(plainContext()));
     expect(shownIn({ preset }).includes(name)).toBe(isShown);

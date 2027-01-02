@@ -1,7 +1,7 @@
 import { Mesh, ShaderMaterial } from 'three';
 import type { BufferGeometry, IUniform, Object3D, Side } from 'three';
 import type { ResourceTracker } from '@core/scene/resources';
-import type { AssemblyState, LandAt } from '../../ids';
+import type { AssemblyState, CameraView, LandAt } from '../../ids';
 import type { Quality } from '../parts/clouds';
 
 export interface Thing {
@@ -17,6 +17,12 @@ export interface ThingContext {
   readonly landAt: LandAt;
   readonly shared: Readonly<Record<string, IUniform>>;
   readonly land: BufferGeometry;
+}
+
+const FROM_AFAR: ReadonlySet<CameraView> = new Set(['whole', 'ring', 'radar']);
+
+export function isNearGround({ view, ride }: Pick<AssemblyState, 'view' | 'ride'>): boolean {
+  return ride !== null || !FROM_AFAR.has(view);
 }
 
 export interface Shading {

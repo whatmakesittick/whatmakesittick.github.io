@@ -3,8 +3,10 @@ import type { BufferGeometry, IUniform, Mesh, ShaderMaterial } from 'three';
 import { FULL_TURN, toRadians } from '@core/math';
 import { TRUCK_AT } from '../../../model';
 import { besideRoad, roadSlope } from '../../geometry/road';
+import type { AssemblyState } from '../../../ids';
 import { Solid, solidMesh } from '../solid';
 import type { Coat } from '../solid';
+import { isNearGround } from '../thing';
 import type { Thing, ThingContext } from '../thing';
 import { shadowUnder } from './shadow';
 import { wheel } from './wheels';
@@ -171,10 +173,12 @@ export class RadarTruck implements Thing {
     this.turn();
   }
 
-  take(): void {}
+  take(state: AssemblyState): void {
+    this.root.visible = isNearGround(state);
+  }
 
   update(_stormSeconds: number, tornadoSeconds: number): boolean {
-    if (tornadoSeconds <= 0) return false;
+    if (tornadoSeconds <= 0 || !this.root.visible) return false;
     this.seconds += tornadoSeconds;
     this.turn();
     return true;
