@@ -11,6 +11,7 @@ export interface Ring {
 }
 
 const BANDS = 8;
+const SPEED_IS_WRITTEN_M = 260;
 const ECHO = { at: [9500, -8500] as Plan, radiusM: 10_500 } as const;
 const ON_THE_EDGE: ReadonlySet<PartId> = new Set(['funnel', 'rope']);
 const SEEN_WHOLE: ReadonlySet<Seen['view']> = new Set(['funnel', 'beside', 'rope']);
@@ -40,7 +41,7 @@ function echoOf({ radar }: Seen): readonly Ring[] {
 function ringOfAir({ ring, tornado }: Seen): readonly Ring[] {
   if (!ring) return [];
   const [x, z] = tornado.foot;
-  return [0, ring.highM].map((heightM) => ({
+  return [-SPEED_IS_WRITTEN_M, 0, ring.highM].map((heightM) => ({
     at: [x, heightM, z],
     radiusM: ring.radiusM,
     seenFrom: 'above',

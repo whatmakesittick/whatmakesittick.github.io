@@ -54,7 +54,6 @@ export const LABEL_PRIORITY: readonly PartId[] = [
 
 export const LEFT_LABEL_PARTS: readonly PartId[] = [
   'airRing',
-  'coolAir',
   'windRing',
   'radarTruck',
   'highway',

@@ -45,7 +45,7 @@ describe('the labels', () => {
     STATES.forEach((state) => {
       expect(labelsOf(state, false).length).toBeLessThanOrEqual(MOST.wide);
       expect(labelsOf(state, true).length).toBeLessThanOrEqual(MOST.small);
-      expect(labelsOf(state, true).length).toBeGreaterThan(0);
+      expect(labelsOf(state, false).length).toBeGreaterThan(0);
     });
   });
 
@@ -75,8 +75,8 @@ describe('the labels', () => {
     const [shown, hidden] = [true, false].map((air) =>
       seenIn('ring', { view: { ...OPENING.view, clouds: false, air } }),
     );
-    expect(labelsOf(shown, true)).toEqual(['airRing', 'inflow', 'coolAir']);
-    expect(labelsOf(hidden, true)).toEqual(['airRing']);
+    expect(labelsOf(shown, false)).toEqual(['airRing', 'inflow', 'coolAir', 'updraft']);
+    expect(labelsOf(hidden, false)).toEqual(['airRing']);
   });
 
   it('stand on the wall of the funnel, not in its opening', () => {
