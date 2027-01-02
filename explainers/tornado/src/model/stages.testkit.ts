@@ -31,7 +31,7 @@ export function slopesOf(size: ViewportSize): FramingSlopes {
 
 const SETUPS: Readonly<Record<CameraView, Partial<TornadoInputs>>> = {
   whole: { preset: 'storm' },
-  ring: { preset: 'spin', ringM: 600 },
+  ring: { preset: 'spin', ringM: 600, view: { ...OPENING.view, clouds: false, air: true } },
   funnel: { preset: 'funnel', view: { ...OPENING.view, air: true } },
   inside: { preset: 'inside', stand: 'inside' },
   beside: { preset: 'inside', stand: 'outside', swirl: 85 },

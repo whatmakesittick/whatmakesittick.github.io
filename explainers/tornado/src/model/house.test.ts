@@ -9,6 +9,7 @@ import {
   HOUSE_WIND_DEG,
   WIND_IN_HOUSE,
   placeOf,
+  farWallStands,
   roofStands,
   roomStandsAlone,
 } from './house';
@@ -78,8 +79,9 @@ describe('the house', () => {
     expect(planDistance(HOUSE_AT, foot)).toBeGreaterThan(400);
   });
 
-  it('knows when there is a roof to label and when the small room stands alone', () => {
+  it('knows what still stands', () => {
     expect([roofStands(180), roofStands(200)]).toEqual([true, false]);
+    expect([farWallStands(195), farWallStands(200)]).toEqual([true, false]);
     expect([220, 245, 280].map(roomStandsAlone)).toEqual([false, true, false]);
   });
 });

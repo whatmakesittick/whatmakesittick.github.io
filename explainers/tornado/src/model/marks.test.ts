@@ -62,8 +62,27 @@ describe('the labels', () => {
     expect(isPresent('innerRoom', seenIn('house', { gustKmh: 245 }))).toBe(true);
     expect(isPresent('hook', seenIn('radar', { radarKm: 200 }))).toBe(false);
     expect(isPresent('subvortex', seenIn('beside', { swirl: 45 }))).toBe(false);
-    const onTheRoad = (swirl: number) => isPresent('highway', seenIn('beside', { swirl }));
-    expect([45, 85].map(onTheRoad)).toEqual([true, false]);
+  });
+
+  it('call the updraft a mesocyclone once it turns', () => {
+    const inTheTower = (shearMs: number) =>
+      labelsOf(seenIn('whole', { shearMs }), false).filter((part) =>
+        ['updraft', 'mesocyclone'].includes(part),
+      );
+    expect([5, 30].map(inTheTower)).toEqual([['updraft'], ['mesocyclone']]);
+  });
+
+  it('tell whether the air in the middle rises or sinks', () => {
+    const inTheMiddle = (swirl: number) => labelsOf(seenIn('beside', { swirl }), true)[0];
+    expect([5, 85].map(inTheMiddle)).toEqual(['risingAir', 'sinkingCore']);
+  });
+
+  it('show what the wind does to the house only while that part stands', () => {
+    const onTheHouse = (gustKmh: number) => labelsOf(seenIn('house', { gustKmh }), false);
+    expect(onTheHouse(100)).toEqual(['windLift', 'windPull', 'weakJoint']);
+    expect(onTheHouse(190)).toEqual(['windPull']);
+    expect(onTheHouse(245)).toEqual(['innerRoom']);
+    expect(onTheHouse(340)).toEqual([]);
   });
 
   it('wait with "funnel" until the funnel hangs well below the cloud', () => {
@@ -75,17 +94,17 @@ describe('the labels', () => {
     const [shown, hidden] = [true, false].map((air) =>
       seenIn('ring', { view: { ...OPENING.view, clouds: false, air } }),
     );
-    expect(labelsOf(shown, false)).toEqual(['airRing', 'inflow', 'coolAir', 'updraft']);
-    expect(labelsOf(hidden, false)).toEqual(['airRing']);
+    expect(labelsOf(shown, false)).toEqual(['inflow', 'downdraft', 'updraft']);
+    expect(labelsOf(hidden, false)).toEqual([]);
   });
 
   it('stand on the wall of the funnel, not in its opening', () => {
     const inside = seenIn('inside');
     const pose = viewPose(inside, slopesOf(DESKTOP), FLAT);
-    const [[coreX], [wallX]] = (['sinkingCore', 'funnel'] as const).map((part) =>
+    const [[coreX], [wallX]] = (['sinkingCore', 'risingAir'] as const).map((part) =>
       seenAt(pose, markPlace(part, inside, FLAT)),
     );
-    expect(wallX - coreX).toBeGreaterThan(0.1);
+    expect(coreX - wallX).toBeGreaterThan(0.1);
   });
 
   it('follow the smaller vortices round', () => {

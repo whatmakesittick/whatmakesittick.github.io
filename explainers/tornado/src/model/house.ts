@@ -248,6 +248,10 @@ export function roofStands(gustKmh: number): boolean {
   return gustKmh < FATES.truss.fails[0];
 }
 
+export function farWallStands(gustKmh: number): boolean {
+  return gustKmh < FATES.gable.fails[0];
+}
+
 export function roomStandsAlone(gustKmh: number): boolean {
   return gustKmh >= FATES.innerWall.fails[1] && gustKmh < FATES.roomWall.fails[0];
 }
