@@ -103,7 +103,22 @@ function aimOverGround(
   return eyeY + Math.tan(Math.min(wanted, allowed)) * away;
 }
 
+interface Framed {
+  readonly key: string;
+  readonly landAt: LandAt;
+  readonly pose: Pose;
+}
+
+let framed: Framed | null = null;
+
 export function framePose(shot: Shot, slopes: FramingSlopes, landAt: LandAt): Pose {
+  const key = JSON.stringify([shot, slopes]);
+  if (framed?.key !== key || framed.landAt !== landAt)
+    framed = { key, landAt, pose: searchPose(shot, slopes, landAt) };
+  return framed.pose;
+}
+
+function searchPose(shot: Shot, slopes: FramingSlopes, landAt: LandAt): Pose {
   const { box, fromDeg, eyeM, rise, margin } = shot;
   const middle = middleOf(box);
   const corners = cornersOf(box);

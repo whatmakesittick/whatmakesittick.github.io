@@ -11,6 +11,7 @@ const SEED = 7;
 const TURRETS = 34;
 const FLANK_TOWERS = 6;
 const PER_TOWER = 4;
+const SHELF = 1.6;
 
 const SMOOTH = { to: 0.45, from: 0.7 } as const;
 
@@ -55,11 +56,15 @@ function flank(storm: StormState, random: () => number): Lobe[] {
     const step = index % PER_TOWER;
     const away = tower / (FLANK_TOWERS - 1);
     const tall = (6400 * (1 - away) ** 1.25 + 900) * (0.55 + 0.45 * grown);
-    const radius = grown * (1150 - 620 * away) * (1 - 0.14 * step) * (0.85 + 0.3 * random());
+    const radius =
+      grown *
+      (1150 - 620 * away) *
+      (step === 0 ? SHELF : 1 - 0.14 * step) *
+      (0.85 + 0.3 * random());
     const at = 900 + 9800 * away;
     return [
       TOWER.from[0] - 2400 - 0.34 * at + (random() - 0.5) * 900,
-      baseM + radius * 0.5 + (tall * step) / PER_TOWER,
+      baseM + radius * (step === 0 ? 0.2 : 0.5) + (tall * step) / PER_TOWER,
       TOWER.from[1] + 2900 + 0.94 * at + (random() - 0.5) * 900,
       radius,
     ];

@@ -231,9 +231,9 @@ vec2 skinned(vec3 p, vec2 off, float r, float radius, float grain) {
 }
 const float BEFORE_GIANT = 1.16;
 float ringed(vec2 off, float y, float radius) {
-  float turn = atan(off.y, off.x) + uSpin + y * .0022;
-  float near = (fract(turn / SECTOR + .5) - .5) * SECTOR;
   float giant = smoothstep(GIANT.x, GIANT.y, uFunnel.x);
+  float turn = atan(off.y, off.x) + uSpin + y * .0022 * mix(1., .35, giant);
+  float near = (fract(turn / SECTOR + .5) - .5) * SECTOR;
   float out_ = mix(${f(RING_SHARE)}, BEFORE_GIANT, giant) * uWhirl.x;
   vec2 to = length(off) * vec2(cos(near), sin(near)) - vec2(radius * out_, 0.);
   float girth = mix(.22, .36, smoothstep(0., uFunnel.w, y)) * mix(1., .42, giant);
@@ -332,8 +332,9 @@ Field fieldAt(vec3 p, float grain, float rise) {
   float radius = radiusAt(p.y);
   vec2 off = p.xz - axisAt(p.y);
   float r = length(off);
-  float funnel = p.y > uFunnel.z - 20. && p.y < uFunnel.w + 300. ? (r - radius) * .92 : 1e4;
-  if (uWhirl.x > 0.) {
+  bool hangs = p.y > uFunnel.z - 20. && p.y < uFunnel.w + 300.;
+  float funnel = hangs ? (r - radius) * .92 : 1e4;
+  if (uWhirl.x > 0. && hangs) {
     float low = smoothstep(uFunnel.w * .62, uFunnel.w * .2, p.y);
     float small = ringed(off, p.y, max(radius, uFunnel.x));
     field.pale = smoothstep(40., -20., small) * smoothstep(GIANT.x, GIANT.y, uFunnel.x) * low;

@@ -100,7 +100,11 @@ export function createTornadoStore(
           setRing: (slider) => show('spin', { ringM: ringOfSlider(within(slider, RING_RANGE)) }),
           setSpread: (degrees) => show('funnel', { spreadC: within(degrees, SPREAD_RANGE) }),
           setSwirl: (value) => show('inside', swirlChange(value)),
-          setStand: (stand) => show('inside', { stand, record: 'goshen' }),
+          setStand: (stand) => {
+            enter('inside');
+            const radar = stand !== 'inside' && get().view.radar;
+            show('inside', { stand, record: 'goshen', view: { ...get().view, radar } });
+          },
           setRecord: (record) => show('inside', { record, stand: 'compare', swirl: DAY_SWIRL }),
           setGust: (kmh) => show('house', { gustKmh: within(kmh, GUST_RANGE) }),
           setRadarKm: (km) => show('radar', { radarKm: within(km, RADAR_RANGE) }),

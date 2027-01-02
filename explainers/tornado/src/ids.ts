@@ -53,7 +53,7 @@ export const LABEL_PRIORITY: readonly PartId[] = [
 ];
 
 export const LEFT_LABEL_PARTS: readonly PartId[] = [
-  'updraft',
+  'airRing',
   'coolAir',
   'windRing',
   'radarTruck',
@@ -61,7 +61,6 @@ export const LEFT_LABEL_PARTS: readonly PartId[] = [
   'innerRoom',
   'sinkingCore',
   'hook',
-  'tornado',
 ];
 
 export const PHASE_IDS = ['storm', 'wind', 'funnel', 'rope', 'after'] as const;

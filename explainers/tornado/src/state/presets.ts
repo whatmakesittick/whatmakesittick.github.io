@@ -17,7 +17,7 @@ export interface Preset extends ScenePreset<PartId, CameraView> {
 const ONLY_CLOUDS: ChapterView = { clouds: true, air: false, radar: false };
 const ONLY_AIR: ChapterView = { clouds: false, air: true, radar: false };
 const CLOUDS_AND_AIR: ChapterView = { clouds: true, air: true, radar: false };
-const ONLY_RADAR: ChapterView = { clouds: false, air: false, radar: true };
+const NOTHING_MORE: ChapterView = { clouds: false, air: false, radar: false };
 
 const { shearMs, ringM, spreadC, swirl, stand, record, gustKmh, radarKm, signal } = OPENING;
 const SETUP: ChapterSetup = {
@@ -44,5 +44,5 @@ export const PRESETS: Readonly<Record<PresetId, Preset>> = {
   inside: presetOf('inside', 'inside', ONLY_CLOUDS),
   house: presetOf('house', 'house', ONLY_CLOUDS),
   end: presetOf('end', 'rope', ONLY_CLOUDS),
-  radar: presetOf('radar', 'radar', ONLY_RADAR),
+  radar: presetOf('radar', 'radar', NOTHING_MORE),
 };

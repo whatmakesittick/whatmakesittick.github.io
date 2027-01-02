@@ -6,12 +6,13 @@ import { t } from '@core/i18n';
 import { mountDock } from '@core/ui/dock';
 import { TEXT_REFRESH_INTERVAL_MS } from '@core/ui/throttle';
 import tornado from '..';
-import { PHASE_IDS, VIEW_IDS } from '../ids';
+import { PHASE_IDS, PRESET_IDS, VIEW_IDS } from '../ids';
 import type { PhaseId } from '../ids';
 import { CYCLE, unitOf } from '../model/clock';
 import type { TornadoStore } from '../state';
 import { formatPhase } from '../timeline';
 import { VIEW_TOGGLES } from './dock';
+import { mountRadarSwitch } from './radarSwitch';
 import { initTestLocale } from './testing';
 
 const DOCK = readFileSync(
@@ -73,6 +74,19 @@ describe('tornado dock', () => {
     expect(store.getState()).toMatchObject({ playing: false, held: false });
     expect(line()).toBe('16:11');
     expect(scrubber().getAttribute('aria-valuetext')).toContain(t('timeline.detail.funnel'));
+  });
+
+  it('offers the radar only where it has land to be painted on', () => {
+    const release = mountRadarSwitch(document, store);
+    const isOff = () => document.querySelector<HTMLButtonElement>('[data-view="radar"]')?.disabled;
+    const offAt = PRESET_IDS.filter((id) => {
+      store.getState().applyPreset(id);
+      return isOff();
+    });
+    expect(offAt).toEqual(['inside', 'radar']);
+    store.getState().setStand('outside');
+    expect(isOff()).toBe(false);
+    release();
   });
 
   it('shows the end of the run at the end of the bar', () => {

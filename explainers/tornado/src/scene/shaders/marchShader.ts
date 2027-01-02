@@ -45,7 +45,7 @@ const float RIM = 110.;
 uniform vec2 uRims;
 uniform float uThread;
 const vec2 THREAD_TONE = vec2(.08, .16);
-const float THREAD_LOSS = 5.;
+const float THREAD_LOSS = 14.;
 const float THREAD_BASE = .68;
 const float SHADED = .34;
 const float LUMPY = 900.;
@@ -353,6 +353,7 @@ uniform float uTowerTurn;
 uniform float uMeso;
 uniform float uStride;
 uniform float uCount;
+uniform float uNews;
 uniform float uPassed;
 uniform float uStormPassed;
 uniform float uMoved;
@@ -361,6 +362,7 @@ uniform float uFrame;
 const float EVEN_SHARE = .035;
 const float NEW_SHARE = .2;
 const float NEARNESS = .8;
+const float NEWS_SHARE = .6;
 vec2 drawnAt(vec3 p) {
   vec4 clip = uDrawn * vec4(p, 1.);
   return clip.xy / max(clip.w, 1e-3) * .5 + .5;
@@ -436,7 +438,7 @@ void main() {
     vec2 off = abs(mod(vec2(sub) - uOffset + uStride * .5, uStride) - uStride * .5);
     share = max(mix(EVEN_SHARE, NEW_SHARE, exp(-dot(off, off) * NEARNESS)), lively);
   }
-  outLight = mix(old, rough, share);
+  outLight = mix(old, rough, max(share, uNews * NEWS_SHARE));
   float keptFar = mine && freshFar > 0. ? freshFar : oldFar > 0. ? oldFar : roughFar;
   outFar = vec4(uShifted > 0. && roughFar > 0. ? roughFar : keptFar, 0., 0., 1.);
 }
@@ -482,9 +484,18 @@ vec4 sharp(vec2 at) {
   float whole = w12.x * w12.y + w12.x * w0.y + w0.x * w12.y + w3.x * w12.y + w12.x * w3.y;
   return max(sum / whole, 0.);
 }
+vec4 without(vec4 light, vec2 at, vec2 aside) {
+  vec4 a = texture2D(uOld, at - aside);
+  vec4 b = texture2D(uOld, at + aside);
+  return clamp(light, min(a, b), max(a, b));
+}
+vec4 withoutDots(vec4 light, vec2 at) {
+  vec2 texel = 1. / uWhole;
+  return without(without(light, at, vec2(texel.x, 0.)), at, vec2(0., texel.y));
+}
 void main() {
   vec2 at = vAt * .5 + .5;
-  vec4 light = sharp(at);
+  vec4 light = withoutDots(sharp(at), at);
   light.a = min(light.a, 1.);
   if (light.a < .003) discard;
   vec4 end = uRays * vec4(vAt, 1., 1.);

@@ -7,7 +7,7 @@ import { regionFromSpec } from '@core/scene/regions';
 import { compileHidden } from '@core/scene/warmUp';
 import { PART_IDS } from '../ids';
 import type { AssemblyState } from '../ids';
-import { coverBox, markPlace, regionBox } from '../model';
+import { coverBox, markPlace, regionBox, subvortexAt } from '../model';
 import type { Assembly, AssemblyResources, Surroundings } from './assembly';
 import { Eased } from './easing';
 import { FLAT, landOf } from './geometry/land';
@@ -64,7 +64,7 @@ export function* composeTornado(
   const ground = buildGround(quality, clouds.shared, landAt, stillness);
   yield;
   const backdrop = buildSky(clouds.shared);
-  const droplets = buildDroplets(clouds.shared);
+  const droplets = buildDroplets();
   const things = yield* buildThings({
     quality,
     stillness,
@@ -128,15 +128,18 @@ export function* composeTornado(
     root,
     landAt,
     setState: takeState,
-    update(deltaSeconds, _cameraDistance, playing) {
+    update(deltaSeconds, _cameraDistance, airMoves) {
       const passed = Math.min(deltaSeconds, LONGEST_FRAME_S);
-      const isRunning = playing && !stillness;
+      const isRunning = airMoves && !stillness;
       if (!stillness) pace.watch(deltaSeconds);
       const isEasing = sky.update(passed);
       if (isEasing) drawSky();
       const stormSeconds = isRunning ? passed * state.pace.storm : 0;
       const tornadoSeconds = isRunning ? passed * state.pace.tornado : 0;
       clouds.update(stormSeconds, tornadoSeconds);
+      if (state.tornado.split > 0) {
+        anchors.get('subvortex')?.position.set(...subvortexAt(state, clouds.turned));
+      }
       const isPainting = ground.update(passed);
       const isFlowing = streams.update(passed);
       const moving = things.filter((thing) => thing.update(stormSeconds, tornadoSeconds, passed));

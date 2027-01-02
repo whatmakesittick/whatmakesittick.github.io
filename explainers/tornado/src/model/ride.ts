@@ -57,8 +57,8 @@ const HEIGHT_LOG = smoothCurve(
 
 const LEAD_DEG = smoothCurve([
   [1.4, 0],
-  [3.2, 26],
-  [5.2, 24],
+  [3.2, 15],
+  [5.2, 15],
   [6.4, 0],
 ]);
 

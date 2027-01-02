@@ -1,4 +1,4 @@
-import { lerp, toRadians } from '@core/math';
+import { lerp, smoothstep, toRadians } from '@core/math';
 import type { AssemblyState, CameraView, LandAt, PartId, Plan, Point } from '../ids';
 import { degreeOf } from './damage';
 import { funnelAxisAt, funnelRadiusAt, headHeightM, touchesGround, wallDropM } from './funnel';
@@ -28,7 +28,8 @@ const ON_RING: Plan = [-0.7, 0.7];
 const BEAM_MARK_KM = 9;
 const TOLD_APART_KM = 80;
 const ON_WALL_M = 210;
-const SUBVORTEX = { heightM: 90, out: 1.02, turnPerM: 0.0022 } as const;
+const SUBVORTEX = { heightM: 90, turnPerM: 0.0022 } as const;
+const SUBVORTEX_OUT = { slim: 1.02, giant: 1.16, fromM: 260, toM: 520 } as const;
 const NO_DAMAGE = 10;
 
 export interface LabelSet {
@@ -86,10 +87,12 @@ function onInnerWall({ storm, tornado }: Marked): Point {
 }
 
 export function subvortexAt({ storm, tornado }: Marked, turned: number): Point {
-  const { heightM, out, turnPerM } = SUBVORTEX;
+  const { heightM, turnPerM } = SUBVORTEX;
+  const { slim, giant, fromM, toM } = SUBVORTEX_OUT;
   const [x, z] = funnelAxisAt(tornado, storm.baseM, heightM);
   const wideM = Math.max(tornado.footM / 2, funnelRadiusAt(tornado, storm.baseM, heightM));
   const turn = -turned - heightM * turnPerM;
+  const out = lerp(slim, giant, smoothstep(tornado.footM / 2, fromM, toM));
   const awayM = wideM * out * tornado.split;
   return [x + Math.cos(turn) * awayM, heightM, z + Math.sin(turn) * awayM];
 }
@@ -120,8 +123,8 @@ const PLACES: Readonly<Record<PartId, Place>> = {
     const [east, south] = towardsBearing(BESIDE_THREAD.deg);
     return [x + east * BESIDE_THREAD.m, heightM, z + south * BESIDE_THREAD.m];
   },
-  inflow: () => [1300, 130, 750],
-  coolAir: ({ view }) => (view === 'rope' ? [-640, 80, 600] : [-1400, 160, -500]),
+  inflow: () => [1300, 130, 500],
+  coolAir: ({ view }) => (view === 'rope' ? [-640, 80, 600] : [-1250, 160, -900]),
   airRing: ({ ring, tornado }) => {
     const [x, z] = tornado.foot;
     const { radiusM, highM } = ring ?? { radiusM: 0, highM: 0 };
