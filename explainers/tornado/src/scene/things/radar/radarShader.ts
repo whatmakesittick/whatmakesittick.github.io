@@ -46,10 +46,12 @@ export const SLAB_FRAGMENT = /* glsl */ `
 ${RADAR_GLSL}
 uniform vec2 uHeights;
 uniform float uSpread;
+uniform float uShown;
 varying vec3 vP;
 const int MOST_CELLS = 72;
 const vec3 EDGE = vec3(1.15, 1.2, 1.25);
 void main() {
+  if (uShown <= 0.) discard;
   vec3 eye = cameraPosition;
   vec3 d = normalize(vP - eye);
   float enter = d.y < 0. ? (uHeights.y - eye.y) / d.y : (uHeights.x - eye.y) / d.y;
@@ -109,7 +111,7 @@ void main() {
     }
   }
   if (clear_ > .995) discard;
-  gl_FragColor = vec4(sum, 1. - clear_);
+  gl_FragColor = vec4(sum, 1. - clear_) * uShown;
 }
 `;
 
@@ -157,6 +159,7 @@ void main() {
 
 export const BEAM_FRAGMENT = /* glsl */ `
 uniform float uReachKm;
+uniform float uShown;
 varying vec2 vAt;
 void main() {
   float km = vAt.x * uReachKm / 10.;
@@ -166,6 +169,6 @@ void main() {
   float veil = mix(.13, .26, wall) * smoothstep(0., .03, vAt.x);
   float line_ = ring * .2 * (1. - wall);
   float cover = veil + line_ * (1. - veil);
-  gl_FragColor = vec4(mix(vec3(.16, .42, .7) * veil, vec3(.75, 1.05, 1.25), line_), cover);
+  gl_FragColor = vec4(mix(vec3(.16, .42, .7) * veil, vec3(.75, 1.05, 1.25), line_), cover) * uShown;
 }
 `;
