@@ -120,6 +120,7 @@
   },
   "units": {
     "aboutMetres": "约{{value}}米",
+    "metres": "{{value}}米",
     "kilometres": "{{value}}公里",
     "aboutKilometres": "约{{value}}公里",
     "kmh": "{{value}}公里/小时",

@@ -41,6 +41,10 @@ function metresOrKilometres(metres: number, stepM: number): string {
   return t('units.aboutKilometres', { value: formatFixed(metres / METRES_PER_KM, TENTHS) });
 }
 
+export function metresText(metres: number): string {
+  return t('units.metres', { value: whole(metres) });
+}
+
 export function windText(metresPerSecond: number): string {
   return t('units.aboutKmh', { value: whole(kmhOf(metresPerSecond), STEP.windKmh) });
 }
