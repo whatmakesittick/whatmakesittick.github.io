@@ -15,7 +15,7 @@ import type {
 import { CYCLE_MONTHS, MOMENTS } from '../model/calendar';
 import { ONE_WAVE_SPAN } from '../model/waves';
 import { TRADE_RANGE } from '../model/wind';
-import { prefersReducedMotion } from '../reducedMotion';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import { BASE_TIMELINE } from '../timeline';
 import { followPlaybackRules } from './playbackRules';
 import { OPENING_MONTH, PRESETS } from './presets';

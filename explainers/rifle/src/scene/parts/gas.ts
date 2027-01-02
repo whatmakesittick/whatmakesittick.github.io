@@ -12,7 +12,7 @@ import {
   Vector2,
 } from 'three';
 import type { BufferGeometry, PointsMaterial } from 'three';
-import { clamp } from '@core/math';
+import { FULL_TURN, clamp } from '@core/math';
 import { seededRandom } from '@core/random';
 import type { Random } from '@core/random';
 import { latheAlongX, sampleProfile } from '@core/scene/geometry/lathe';
@@ -46,7 +46,6 @@ import type { PartContext } from './context';
 const WHITE_HOT = new Color(THEME.flame);
 const HOT = new Color(THEME.gas);
 const EMBER = new Color(THEME.pressure);
-const FULL_TURN = Math.PI * 2;
 const VISIBLE = 0.004;
 const FLICKER = { rate: 30, depth: 0.15 } as const;
 const FLASH_LIGHT = { intensity: 90000, decay: 2, reach: 18 } as const;

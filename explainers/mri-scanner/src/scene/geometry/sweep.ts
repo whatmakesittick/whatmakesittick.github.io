@@ -1,5 +1,6 @@
 import { ShapeUtils, Vector2, Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
+import { FULL_TURN } from '@core/math';
 import { MeshBuilder } from './builder';
 import type { Vertex } from './builder';
 import { oriented } from './profile';
@@ -26,7 +27,6 @@ export interface SweepOptions extends CapOptions {
   capped?: boolean;
 }
 
-export const FULL_TURN = 2 * Math.PI;
 const FULL_ARC_EPSILON = 1e-6;
 const DEFAULT_SMOOTH_ANGLE = Math.PI / 4;
 const UNSQUASHED: Squash = () => 1;

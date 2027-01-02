@@ -1,3 +1,4 @@
+import { FULL_TURN } from '@core/math';
 import type { Point } from '../../../ids';
 import { FIELD_DIRECTION, MAGNET } from '../../../model/layout';
 import { FIELD_LINES } from './looks';
@@ -15,8 +16,6 @@ export interface RingWave {
   travel: number;
   strength: number;
 }
-
-const FULL_TURN = 2 * Math.PI;
 
 export function fieldLoopSpecs(): LoopSpec[] {
   return FIELD_LINES.innerRadii.map((inner, index) => ({

@@ -1,5 +1,6 @@
 import { Group, MeshBasicMaterial, Object3D, Vector4 } from 'three';
 import type { MeshStandardMaterial } from 'three';
+import { FULL_TURN } from '@core/math';
 import { registered, meshOf } from '@core/scene/meshes';
 import { chainShaderPatch } from '@core/scene/shaderPatch';
 import { CUT_RADIUS_M } from '../../../model/constants';
@@ -8,7 +9,7 @@ import { THEME } from '../../../theme';
 import { FINISH } from '../../finishes';
 import { materialOf, merged } from '../context';
 import type { PartContext } from '../context';
-import { KEPT, REMOVED, TAU, rgb, sweep, v2 } from './geometry';
+import { KEPT, REMOVED, rgb, sweep, v2 } from './geometry';
 import type { Rgb, Window } from './geometry';
 import { R_OUT } from './segments';
 import { lit } from './shading';
@@ -143,7 +144,7 @@ function groutPiece(outline: readonly Rz[], window: Window, steps: number) {
   return sweep(v2(outline), window, {
     steps,
     shade: (_r, z) => mix(GROUT_SET, GROUT_FRESH, freshness(z)),
-    uv: (phi, r, z, nr) => [nr === 0 ? CAP_U + r - R_OUT : phi / TAU, z / GROUT_PERIOD],
+    uv: (phi, r, z, nr) => [nr === 0 ? CAP_U + r - R_OUT : phi / FULL_TURN, z / GROUT_PERIOD],
   });
 }
 

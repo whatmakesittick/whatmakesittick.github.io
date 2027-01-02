@@ -4,7 +4,7 @@ import { parseOption } from '@core/ui/parse';
 import { PHASE_IDS, PRESET_IDS } from '../ids';
 import type { PhaseId, RunInputs } from '../ids';
 import { REAL_PASS, REST_UNITS, phasesOf } from '../model';
-import { prefersReducedMotion } from '../reducedMotion';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import { liveRun } from './derived';
 import { REAL_FLIGHT, placed } from './store';
 import type { ArtemisStore, ArtemisStoreState } from './store';

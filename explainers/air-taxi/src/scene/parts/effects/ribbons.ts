@@ -1,9 +1,9 @@
 import { BufferAttribute, BufferGeometry } from 'three';
+import { FULL_TURN } from '@core/math';
 import { wingSectionAt } from '../../../model/layout';
 import { AIR, WING_AIR } from './constants';
 
 const DISCS = 6;
-const FULL_TURN = Math.PI * 2;
 const PHASE_STEP = 0.382;
 const SIDES = [-1, 1] as const;
 const NO_WING: LineValues = [0, 0, 0, 0];

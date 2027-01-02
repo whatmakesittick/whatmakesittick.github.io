@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { Vector2, Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
+import { FULL_TURN } from '@core/math';
 import { hollowRect, oriented, rectLoop, roundCorners, signedArea, thickenPath } from './profile';
-import { arcAngles, FULL_TURN, isFullArc, sectionCap, sweepCaps, sweepProfile } from './sweep';
+import { arcAngles, isFullArc, sectionCap, sweepCaps, sweepProfile } from './sweep';
 
 const TOLERANCE = 1e-6;
 const QUARTER: { start: number; end: number } = { start: 0, end: FULL_TURN / 4 };

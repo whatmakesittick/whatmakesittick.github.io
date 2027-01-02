@@ -1,5 +1,5 @@
 import type { Material, WebGLProgramParametersWithUniforms } from 'three';
-import { FULL_TURN } from '@core/math';
+import { FULL_TURN, wrapAngle } from '@core/math';
 import { addPatch, glslFloat, inject } from './shaderChunks';
 
 export interface PerforationLayout {
@@ -66,10 +66,6 @@ const LATCH_LENGTH = 0.045;
 const LATCH_WIDTH = 0.012;
 const LATCH_INSET = 0.035;
 const LATCH_SHADE = 0.4;
-
-export function wrapAngle(angle: number): number {
-  return angle - FULL_TURN * Math.floor((angle + Math.PI) / FULL_TURN);
-}
 
 export function doorFrame(door: AccessDoor): DoorFrame {
   const [x0, x1] = door.x;

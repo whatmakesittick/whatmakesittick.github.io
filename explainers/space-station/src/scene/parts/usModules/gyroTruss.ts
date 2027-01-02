@@ -1,8 +1,9 @@
+import { FULL_TURN } from '@core/math';
 import type { ScenePoint } from '../../../model/frame';
 import { MODULES } from '../../../model/layout';
 import { LOOKS } from '../../finishes';
 import { between, lattice, sidesOfSquare } from '../fittings';
-import { FULL_TURN, inPlace, placeLength, radial, ring } from '../moduleKit';
+import { inPlace, placeLength, radial, ring } from '../moduleKit';
 import type { Kit } from '../moduleKit';
 import { TONES } from '../moduleLooks';
 import { NECK_RADIUS } from './shell';

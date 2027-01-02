@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { FULL_TURN } from '@core/math';
 import { ATTRIBUTION, GAIT_CURVE_KEYS, GAIT_DATA, SOURCE_SHA256 } from './gaitData';
 import type { FourierFit, GaitCurveKey } from './gaitData';
 
 const HARMONICS = 6;
 const SAMPLES = 100;
-const FULL_TURN = 2 * Math.PI;
 const TARGET_SPEED_MPS = 0.57;
 const SPEED_TOLERANCE_MPS = 0.05;
 const STANCE_SHARE_RANGE = [0.55, 0.7] as const;

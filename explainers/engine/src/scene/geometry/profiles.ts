@@ -1,5 +1,5 @@
 import { Path, Shape, Vector2 } from 'three';
-import { clamp } from '@core/math';
+import { FULL_TURN, clamp } from '@core/math';
 import { CURVE_SEGMENTS } from '../constants';
 
 export interface Opening {
@@ -11,8 +11,6 @@ export interface SectionProfile {
   boundary: Vector2[];
   openings: readonly Opening[];
 }
-
-const FULL_TURN = Math.PI * 2;
 
 export function arcPoints(
   center: Vector2,

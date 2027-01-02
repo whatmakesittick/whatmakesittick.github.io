@@ -1,5 +1,6 @@
 import type { Object3D } from 'three';
 import { BufferGeometry, Float32BufferAttribute } from 'three';
+import { FULL_TURN } from '@core/math';
 import { finishMesh } from '@core/scene/meshes';
 import { BARREL, BORE, GAS_BLOCK, RIFLING } from '../../model/layout';
 import {
@@ -19,7 +20,6 @@ import { addPiece } from './context';
 import type { PartContext } from './context';
 
 const CHAMBER_END = CHAMBER_BORE.leadeEnd;
-const FULL_TURN = Math.PI * 2;
 const MUZZLE = BARREL.x[1];
 
 function chamberPiece(): CutPiece {

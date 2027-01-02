@@ -12,7 +12,7 @@ import {
 } from 'three';
 import type { BufferGeometry, InstancedMesh } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { lerp } from '@core/math';
+import { FULL_TURN, lerp } from '@core/math';
 import { registered } from '@core/scene/meshes';
 import type { AssemblyState, CutId } from '../../../ids';
 import { CHAMBERS, CUT, SHIELD } from '../../../model/layout';
@@ -23,7 +23,7 @@ import type { PartContext } from '../context';
 import { SHIELD_FINISH } from './finishes';
 import { churned } from './mud';
 import type { MudUniforms } from './mud';
-import { TAU, arc, beam, clip, flat, prism, tint } from './solids';
+import { arc, beam, clip, flat, prism, tint } from './solids';
 
 export const SKIN_IN = SHIELD.outerDiameter / 2 - SHIELD.thickness;
 const STEPS = 72;
@@ -46,8 +46,8 @@ const EXCAVATION_Z = [CHAMBERS.submergedWallZ + WALL / 2, SLURRY_FRONT] as const
 const WORKING_Z = [CHAMBERS.bulkheadZ, CHAMBERS.submergedWallZ - WALL / 2] as const;
 
 function section(cut: boolean): Vector2[] {
-  if (!cut) return arc(SKIN_IN, 0, TAU, STEPS);
-  const end = TAU + Math.asin(CUT.floorY / SKIN_IN);
+  if (!cut) return arc(SKIN_IN, 0, FULL_TURN, STEPS);
+  const end = FULL_TURN + Math.asin(CUT.floorY / SKIN_IN);
   return [...arc(SKIN_IN, Math.PI / 2, end, STEPS), new Vector2(0, CUT.floorY)];
 }
 
@@ -79,7 +79,7 @@ function halves(
 }
 
 export function chamberWalls(into: Pieces): void {
-  const disc = arc(SKIN_IN, 0, TAU, STEPS);
+  const disc = arc(SKIN_IN, 0, FULL_TURN, STEPS);
   const z = CHAMBERS.submergedWallZ;
   halves(
     clip(disc, CHAMBERS.wallOpeningBelowY, false),
@@ -90,7 +90,7 @@ export function chamberWalls(into: Pieces): void {
   );
   halves(disc, [CHAMBERS.bulkheadZ - 0.16, CHAMBERS.bulkheadZ], into, 0.8);
   for (let k = 0; k < 12; k += 1) {
-    const angle = (k + 0.5) * (TAU / 12);
+    const angle = (k + 0.5) * (FULL_TURN / 12);
     const dir = new Vector3(Math.cos(angle), Math.sin(angle), 0);
     const rib = beam(
       dir.clone().multiplyScalar(3.4).setZ(-4.86),

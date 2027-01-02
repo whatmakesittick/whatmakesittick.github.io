@@ -13,10 +13,10 @@ import {
   Vector2,
   Vector3,
 } from 'three';
+import { FULL_TURN } from '@core/math';
 import { CUT } from '../../../model/layout';
 import { FINISH } from '../../finishes';
 
-export const TAU = Math.PI * 2;
 export type Rgb = readonly [number, number, number];
 export type Xyz = readonly [number, number, number];
 export type Angle = (r: number, z: number) => number;
@@ -41,9 +41,9 @@ export const at = (x: number, y: number, z: number) => new Vector3(x, y, z);
 
 const cutEnd = (r: number) => Math.asin(Math.max(-1, CUT.floorY / r));
 
-export const KEPT: Window = [() => Math.PI / 2, (r) => TAU + cutEnd(r)];
+export const KEPT: Window = [() => Math.PI / 2, (r) => FULL_TURN + cutEnd(r)];
 export const REMOVED: Window = [cutEnd, () => Math.PI / 2];
-export const WHOLE: Window = [() => 0, () => TAU];
+export const WHOLE: Window = [() => 0, () => FULL_TURN];
 
 export function v2(points: readonly (readonly [number, number])[]): Vector2[] {
   return points.map(([x, y]) => new Vector2(x, y));

@@ -7,7 +7,8 @@ import {
   SphereGeometry,
 } from 'three';
 import type { BufferGeometry, MeshStandardMaterial } from 'three';
-import { FLOOR_LEVEL, TAU } from '../constants';
+import { FULL_TURN } from '@core/math';
+import { FLOOR_LEVEL } from '../constants';
 import { merged } from './kit';
 import { litByPlasma } from './plasmaLight';
 import type { PlasmaLight } from './plasmaLight';
@@ -64,7 +65,7 @@ function personGeometry(): BufferGeometry {
       ...pair((s) => new SphereGeometry(0.045, 10, 8).translate(s * 0.243, 0.81, 0.09)),
     ],
     helmet: [
-      new SphereGeometry(0.115, 18, 8, 0, TAU, 0, Math.PI / 2).translate(0, 1.64, 0),
+      new SphereGeometry(0.115, 18, 8, 0, FULL_TURN, 0, Math.PI / 2).translate(0, 1.64, 0),
       new CylinderGeometry(0.135, 0.135, 0.012, 20).translate(0, 1.64, 0.022),
     ],
   };

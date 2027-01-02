@@ -1,9 +1,10 @@
+import { prefersReducedMotion } from '@core/reducedMotion';
+
 const DEGREES_PER_SECOND_PER_RPM = 0.3;
 const FULL_TURN_DEG = 360;
 const MILLISECONDS_PER_SECOND = 1000;
 const LONGEST_STEP_S = 0.1;
 const ANGLE_PRECISION = 10;
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
 export interface RingSpin {
   setRates(rpm: readonly number[]): void;
@@ -13,10 +14,6 @@ export interface RingSpin {
 
 export function spinDegreesPerSecond(rpm: number): number {
   return rpm * DEGREES_PER_SECOND_PER_RPM;
-}
-
-export function prefersReducedMotion(): boolean {
-  return typeof window.matchMedia === 'function' && window.matchMedia(REDUCED_MOTION_QUERY).matches;
 }
 
 function rotation(degrees: number): string {

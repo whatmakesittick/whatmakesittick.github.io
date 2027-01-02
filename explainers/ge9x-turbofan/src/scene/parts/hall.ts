@@ -13,6 +13,7 @@ import {
   SphereGeometry,
 } from 'three';
 import type { Blending, Group, IUniform } from 'three';
+import { FULL_TURN } from '@core/math';
 import { registered } from '@core/scene/meshes';
 import { activeScheme } from '@core/theme';
 import { AXIS_HEIGHT_M, PERSON_POSITION } from '../../model/scale';
@@ -42,7 +43,6 @@ const OUTPUT = /* glsl */ `
 `;
 
 const look = HALL_LOOK;
-const TAU = Math.PI * 2;
 
 interface HallDress {
   readonly edge: number;
@@ -337,7 +337,7 @@ function coneGeometry(): BufferGeometry {
     for (const rowZ of CONE.rows) {
       const centreX = cell * HALL.stripPitch + CONE.offsetX;
       for (let i = 0; i < ring; i++) {
-        const angle = (i / CONE.segments) * TAU;
+        const angle = (i / CONE.segments) * FULL_TURN;
         const c = Math.cos(angle);
         const s = Math.sin(angle);
         for (let end = 0; end < 2; end++) {

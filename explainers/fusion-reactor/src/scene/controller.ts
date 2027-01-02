@@ -14,7 +14,7 @@ import { createAssembly } from './assembly';
 import type { Assembly } from './assembly';
 import { cameraViews, lensZoom, polarLimit, viewPose } from './cameraViews';
 import type { Screen, ShotSource } from './cameraViews';
-import { prefersReducedMotion } from './reducedMotion';
+import { prefersReducedMotion } from '@core/reducedMotion';
 
 export type FusionControllerDependencies = Pick<
   SceneShell,

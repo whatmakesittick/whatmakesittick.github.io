@@ -1,3 +1,4 @@
+import { FULL_TURN } from '@core/math';
 import { toScene } from '../../../model/frame';
 import type { ScenePoint } from '../../../model/frame';
 import { MODULES } from '../../../model/layout';
@@ -5,7 +6,6 @@ import { LOOKS } from '../../finishes';
 import { pose } from '../../geometry/bin';
 import { onDrum, platedDrum, shapedDrum } from '../../geometry/plates';
 import {
-  FULL_TURN,
   button,
   hatch,
   inPlace,

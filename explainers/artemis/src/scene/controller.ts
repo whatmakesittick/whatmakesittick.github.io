@@ -9,7 +9,7 @@ import { runPaced, yieldToMain } from '@core/scene/pacing';
 import type { SceneShell } from '@core/scene/shell';
 import { whenIdle } from '@core/scene/warmUp';
 import type { AreaShape, AssemblyState, CameraView } from '../ids';
-import { prefersReducedMotion } from '../reducedMotion';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import type { Assembly } from './assembly';
 import { CameraGlide } from './cameraGlide';
 import { SHOTS, areaShape, viewPose } from './cameraViews';

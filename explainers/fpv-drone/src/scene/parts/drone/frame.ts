@@ -1,5 +1,6 @@
 import { CylinderGeometry, Group, Path } from 'three';
 import type { BufferGeometry } from 'three';
+import { FULL_TURN } from '@core/math';
 import { extrudePlan, planShape, roundedRectShape } from '@core/scene/geometry/extrude';
 import { finishMesh } from '@core/scene/meshes';
 import { MOTOR_PART_IDS } from '../../../ids';
@@ -10,7 +11,6 @@ import { FINISHES } from '../../finishes';
 import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
-const FULL_TURN = Math.PI * 2;
 const LABEL_X_SHARE = 0.3;
 
 export interface ArmLine {

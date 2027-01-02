@@ -19,7 +19,7 @@ import {
   Vector3,
 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
-import { smoothstep } from '@core/math';
+import { FULL_TURN, smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { registered } from '@core/scene/meshes';
@@ -59,7 +59,6 @@ void main() {
 }
 `;
 
-const FULL_TURN = Math.PI * 2;
 const SKY_SEGMENTS = [32, 16] as const;
 const GROUND_SEGMENTS = 48;
 const LEAF_SPOTS = 900;

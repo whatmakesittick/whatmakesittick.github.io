@@ -13,7 +13,7 @@ import {
   Vector3,
 } from 'three';
 import type { MeshStandardMaterial, Object3D, BufferGeometry } from 'three';
-import { clamp } from '@core/math';
+import { FULL_TURN, clamp } from '@core/math';
 import type { MaterialFinish } from '@core/scene/materials';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
@@ -59,7 +59,6 @@ interface TissueFinish {
 
 const UP = new Vector3(0, 1, 0);
 const AXIS = new Vector3(...FIELD_DIRECTION);
-const FULL_TURN = 2 * Math.PI;
 const PRECESSION_RATE = DISPLAY_TURNS_PER_S * FULL_TURN;
 const MIN_LENGTH = 1e-4;
 const SHAFT_MIDDLE = 0.5;

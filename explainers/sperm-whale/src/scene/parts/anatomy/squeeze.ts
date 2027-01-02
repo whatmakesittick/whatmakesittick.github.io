@@ -1,4 +1,5 @@
 import { Matrix3, Vector3 } from 'three';
+import { smoothstep } from '@core/math';
 
 const AXES = 3;
 const REGION_CHANNELS = 2;
@@ -16,11 +17,6 @@ const STERNAL_BACK_FOLD = 0.35;
 
 function clamp01(value: number): number {
   return Math.min(1, Math.max(0, value));
-}
-
-function smoothstep(edge0: number, edge1: number, value: number): number {
-  const t = clamp01((value - edge0) / (edge1 - edge0));
-  return t * t * (3 - 2 * t);
 }
 
 export function lungScale(lungShare: number): number {
@@ -97,7 +93,7 @@ export function pairFold(pair: number, pairCount: number): { inward: number; bac
 }
 
 export function alongProfile(along: number): number {
-  return RIGID_SHARE + (1 - RIGID_SHARE) * smoothstep(FLEX_START, 1, along);
+  return RIGID_SHARE + (1 - RIGID_SHARE) * smoothstep(along, FLEX_START, 1);
 }
 
 export function sternalProfile(along: number): number {

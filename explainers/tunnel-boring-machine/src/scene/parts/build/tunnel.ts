@@ -1,6 +1,6 @@
 import { Color, Group, Object3D } from 'three';
 import type { BufferGeometry, Mesh, Texture } from 'three';
-import { wrapInto } from '@core/math';
+import { FULL_TURN, wrapInto } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { meshOf } from '@core/scene/meshes';
 import type { CutId, RunReading } from '../../../ids';
@@ -10,7 +10,7 @@ import { axisYAt } from '../../../model/route';
 import { FINISH } from '../../finishes';
 import { instancedOf, materialOf, merged } from '../context';
 import type { PartContext } from '../context';
-import { KEPT, PAINT, REMOVED, TAU, at, bar, hash, lampBox, rgb, rod, sweep, v2 } from './geometry';
+import { KEPT, PAINT, REMOVED, at, bar, hash, lampBox, rgb, rod, sweep, v2 } from './geometry';
 import type { Rgb, Window } from './geometry';
 import { R_IN, R_OUT, ringGeometry } from './segments';
 import { lit } from './shading';
@@ -119,7 +119,7 @@ function farTube(window: Window, steps: number): BufferGeometry {
   return sweep(v2(profile), window, {
     steps,
     shade: () => [0.92, 0.92, 0.92],
-    uv: (phi, _r, z) => [phi / TAU, z / RING.width],
+    uv: (phi, _r, z) => [phi / FULL_TURN, z / RING.width],
   });
 }
 

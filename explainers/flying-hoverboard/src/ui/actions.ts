@@ -1,4 +1,5 @@
 import type { ChapterAction } from '@core/explainer';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import { parseOption } from '@core/ui/parse';
 import { MOMENT_IDS, MOTORS_CHOICES } from '../ids';
 import type { ChapterActionId, MomentId } from '../ids';
@@ -6,7 +7,6 @@ import { MOMENTS, MOTOR_STOP_S, SPIN_DOWN_S } from '../model';
 import type { HoverboardStoreState } from '../state';
 
 const NOTHING_CURRENT = '';
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const MOTOR_STOP_LEAD_S = 0.5;
 export const MOMENT_TOLERANCE_S = 0.05;
 export const MOTORS_REPLAY_S = 9.5;
@@ -14,10 +14,6 @@ export const MOTOR_STOP_WINDOW = {
   start: MOTOR_STOP_S - MOTOR_STOP_LEAD_S,
   end: MOTOR_STOP_S + SPIN_DOWN_S,
 } as const;
-
-function prefersReducedMotion(): boolean {
-  return globalThis.matchMedia?.(REDUCED_MOTION_QUERY).matches ?? false;
-}
 
 function pauseAt(state: HoverboardStoreState, phase: number): void {
   state.pause();

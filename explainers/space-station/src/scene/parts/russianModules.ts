@@ -1,3 +1,4 @@
+import { FULL_TURN } from '@core/math';
 import type { ScenePoint } from '../../model/frame';
 import { toScene } from '../../model/frame';
 import { MODULES, RUSSIAN_WINGS } from '../../model/layout';
@@ -10,7 +11,6 @@ import { sheetRows } from '../geometry/sheetRows';
 import { between, lattice, offset, pick } from './fittings';
 import {
   button,
-  FULL_TURN,
   inPlace,
   lid,
   moved,

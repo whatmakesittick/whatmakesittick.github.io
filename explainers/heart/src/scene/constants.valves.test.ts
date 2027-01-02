@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { FULL_TURN } from '@core/math';
 import { VALVES } from '../model';
 import { VALVE_DESIGN } from './constants';
 import type { FlapValveDesign } from './constants';
 import { planAngle, ringFrame } from './geometry/valveFrame';
 
-const FULL_TURN = Math.PI * 2;
 const MITRAL = VALVE_DESIGN.mitral as FlapValveDesign;
 const TRICUSPID = VALVE_DESIGN.tricuspid as FlapValveDesign;
 

@@ -1,11 +1,11 @@
 import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from 'three';
+import { FULL_TURN } from '@core/math';
 import type { PartContext } from '../context';
 import { CEILING_Y, WALL_WINDOWS } from './dims';
 
 type Painter = (paint: CanvasRenderingContext2D, width: number, height: number) => void;
 
 const ANISOTROPY = 8;
-const FULL_TURN = Math.PI * 2;
 
 const TILE = {
   size: 256,

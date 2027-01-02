@@ -1,7 +1,7 @@
 import type { CanvasTexture } from 'three';
-import { wrapInto } from '@core/math';
+import { FULL_TURN, wrapInto } from '@core/math';
 import { SEGMENTS } from '../../../model/layout';
-import { TAU, canvasTexture, hash, rect, speckle } from './geometry';
+import { canvasTexture, hash, rect, speckle } from './geometry';
 
 export const PIECE_UV = { inner: [0.5, 0.5], outer: [0.1, 0.35] } as const;
 const INK = 'rgba(70,67,62,.85)';
@@ -20,7 +20,7 @@ function concrete(w: number, h: number, draw: (g: G) => void): CanvasTexture {
 function disc(g: G, style: string, x: number, y: number, r: number) {
   g.fillStyle = style;
   g.beginPath();
-  g.arc(x, y, r, 0, TAU);
+  g.arc(x, y, r, 0, FULL_TURN);
   g.fill();
 }
 

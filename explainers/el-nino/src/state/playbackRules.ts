@@ -1,7 +1,7 @@
 import type { Timeline } from '@core/explainer';
 import { runOf } from '../model/ocean';
 import { ONE_WAVE_SPAN } from '../model/waves';
-import { prefersReducedMotion } from '../reducedMotion';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import { PRESETS } from './presets';
 import { THE_EVENT, WAVE_STILLS, playFrom } from './store';
 import type { Change, ElNinoStore, ElNinoStoreState } from './store';

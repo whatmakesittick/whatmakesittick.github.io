@@ -1,4 +1,4 @@
-import { lerp, wrapInto } from '@core/math';
+import { FULL_TURN, lerp, wrapInto } from '@core/math';
 import type { Random } from '@core/random';
 import { between } from './random';
 
@@ -65,7 +65,6 @@ const RGBA = 4;
 const BYTE = 255;
 const HALF = 0.5;
 const PIXEL_CENTRE = 0.5;
-const TWO_PI = Math.PI * 2;
 const TAIL_TINT: Tint = [TONE.tail, TONE.tail, TONE.tail];
 
 export function grey(tone: number): Tint {
@@ -116,7 +115,7 @@ export function paintTail(field: Field, tail: Tail): void {
   const reach = Math.ceil(tail.halfWidth + tail.wave);
   for (let row = Math.max(0, Math.floor(bottom)); row < Math.min(field.height, top); row += 1) {
     const travelled = Math.abs(row + PIXEL_CENTRE - tail.from);
-    const centre = tail.x + tail.wave * Math.sin((TWO_PI * travelled) / tail.waveLength);
+    const centre = tail.x + tail.wave * Math.sin((FULL_TURN * travelled) / tail.waveLength);
     const first = Math.floor(centre) - reach;
     for (let column = first; column <= first + reach * 2; column += 1) {
       const share = Math.abs(column + PIXEL_CENTRE - centre) / tail.halfWidth;

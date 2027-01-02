@@ -1,4 +1,5 @@
 import { BufferAttribute, BufferGeometry, Vector3 } from 'three';
+import { FULL_TURN } from '@core/math';
 import type { Vec3 } from './field';
 
 export interface RingFrame {
@@ -18,7 +19,6 @@ export interface RingTubeSpec {
 }
 
 const XYZ = 3;
-const FULL_TURN = Math.PI * 2;
 
 export const FLAT: AnnulusLift = () => 0;
 

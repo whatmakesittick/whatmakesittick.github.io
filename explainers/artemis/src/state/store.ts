@@ -12,7 +12,7 @@ import {
   fillUnit,
   momentUnit,
 } from '../model';
-import { prefersReducedMotion } from '../reducedMotion';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import { BASE_TIMELINE } from '../timeline';
 import { followPlaybackRules } from './playbackRules';
 import { PRESETS } from './presets';

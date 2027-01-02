@@ -1,5 +1,6 @@
 import { Color } from 'three';
 import type { Vector3 } from 'three';
+import { smoothstep } from '@core/math';
 import type { Field } from './field';
 
 export interface EpicardiumStyle {
@@ -28,11 +29,6 @@ export type SurfacePainter = (
   ny: number,
   nz: number,
 ) => Colour3;
-
-function smoothstep(edge0: number, edge1: number, value: number): number {
-  const share = Math.min(Math.max((value - edge0) / (edge1 - edge0), 0), 1);
-  return share * share * (3 - 2 * share);
-}
 
 export function occlusion(
   field: Field,
@@ -66,7 +62,7 @@ export function fatShare(
       if (gap < nearest) nearest = gap;
     }
   }
-  return style.fatShare * (1 - smoothstep(style.fatNearMm, style.fatFarMm, nearest));
+  return style.fatShare * (1 - smoothstep(nearest, style.fatNearMm, style.fatFarMm));
 }
 
 export function epicardiumPainter(

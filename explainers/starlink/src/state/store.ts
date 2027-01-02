@@ -8,7 +8,7 @@ import { LATITUDE_RANGE } from '../model/constellation';
 import { HEIGHT_RANGE } from '../model/coverage';
 import { raceTimes } from '../model/race';
 import { SKY_RANGE } from '../model/schedule';
-import { prefersReducedMotion } from '../reducedMotion';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import { BASE_TIMELINE } from '../timeline';
 import { followPlaybackRules } from './playbackRules';
 import { PRESETS, TRIP_START, TRIP_STILL } from './presets';

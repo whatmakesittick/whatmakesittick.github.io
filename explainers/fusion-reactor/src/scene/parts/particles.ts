@@ -16,7 +16,8 @@ import {
   SphereGeometry,
 } from 'three';
 import type { Object3D } from 'three';
-import { KINK_CONTACT_PHI, PLASMA, TAU } from '../constants';
+import { FULL_TURN } from '@core/math';
+import { KINK_CONTACT_PHI, PLASMA } from '../constants';
 import type { ChargeId, PairPath } from '../../ids';
 import { axisDistance, cylinderPoint, toroidalAngle } from '../../model/geometry';
 import { GYRO_RADIUS_M, GYRO_TURNS_PER_LAP, chargePoint, guidingCentre } from '../../model/pair';
@@ -106,7 +107,7 @@ const TRAIL_VERTEX = `uniform sampler2D uPath; uniform vec4 uCoil; uniform vec2 
 vec3 centre(float lap) {
   float place = lap * ${STEPS_PER_LAP.toFixed(1)}; int low = int(place);
   vec2 at = mix(texelFetch(uPath, ivec2(low, 0), 0).xy, texelFetch(uPath, ivec2(low + 1, 0), 0).xy, fract(place));
-  float turn = lap * ${(TAU * GYRO_TURNS_PER_LAP).toFixed(4)}, phi = uCoil.y + lap * ${TAU.toFixed(5)} * uCoil.w;
+  float turn = lap * ${(FULL_TURN * GYRO_TURNS_PER_LAP).toFixed(4)}, phi = uCoil.y + lap * ${FULL_TURN.toFixed(5)} * uCoil.w;
   float r = at.x + uCoil.x * cos(turn);
   return vec3(sin(phi) * r, at.y + uCoil.w * uCoil.x * sin(turn), cos(phi) * r);
 }
@@ -171,7 +172,7 @@ function trailGeometry(): BufferGeometry {
   const indices: number[] = [];
   for (let row = 0; row <= TRAIL_STEPS; row += 1) {
     for (let side = 0; side < TRAIL_SIDES; side += 1) {
-      const turn = (side / TRAIL_SIDES) * TAU;
+      const turn = (side / TRAIL_SIDES) * FULL_TURN;
       rows.push(row / TRAIL_STEPS, Math.cos(turn), Math.sin(turn));
       if (row === TRAIL_STEPS) continue;
       const a = row * TRAIL_SIDES + side;
@@ -188,7 +189,7 @@ function ropeGeometry(): BufferGeometry {
   const indices: number[] = [];
   for (let step = 0; step <= steps; step += 1) {
     for (let side = 0; side <= sides; side += 1) {
-      rows.push((step / steps) * TAU, (side / sides) * TAU, 0);
+      rows.push((step / steps) * FULL_TURN, (side / sides) * FULL_TURN, 0);
       if (step === steps || side === sides) continue;
       const a = step * (sides + 1) + side;
       const b = a + sides + 1;
@@ -291,9 +292,16 @@ function fieldLines(): BufferGeometry {
   const seeds: number[] = [];
   const angles: number[] = [];
   for (let line = 0; line < LINES; line += 1) {
-    const theta = (line / LINES) * TAU;
+    const theta = (line / LINES) * FULL_TURN;
     for (let step = 0; step < LINE_STEPS; step += 1) {
-      angles.push((step / LINE_STEPS) * TAU, 0, 0, ((step + 1) / LINE_STEPS) * TAU, 0, 0);
+      angles.push(
+        (step / LINE_STEPS) * FULL_TURN,
+        0,
+        0,
+        ((step + 1) / LINE_STEPS) * FULL_TURN,
+        0,
+        0,
+      );
       seeds.push(theta, 0.47, 0, theta, 0.47, 0);
     }
   }
@@ -304,9 +312,9 @@ function fieldLines(): BufferGeometry {
 
 function specks(): BufferGeometry {
   const list = Array.from({ length: SPECKS }, (_, index) => index);
-  const angles = list.flatMap((index) => [((index * 0.618) % 1) * TAU, 0, 0]);
+  const angles = list.flatMap((index) => [((index * 0.618) % 1) * FULL_TURN, 0, 0]);
   const seeds = list.flatMap((index) => [
-    ((index * 0.381) % 1) * TAU,
+    ((index * 0.381) % 1) * FULL_TURN,
     0.1 + 0.34 * ((index * 0.755) % 1),
     index % 2 ? 1 : -1,
   ]);
@@ -322,7 +330,7 @@ function glassGeometry(): BufferGeometry {
     const share = 1 - 2 * t;
     return [r + (2.47 - r) * Math.sqrt(1 - share * share), share * top];
   });
-  return revolve([...chamber, ...belly.slice(1)], { from: 0, to: TAU, segments: 96 });
+  return revolve([...chamber, ...belly.slice(1)], { from: 0, to: FULL_TURN, segments: 96 });
 }
 
 export function buildParticles(): ParticleView {

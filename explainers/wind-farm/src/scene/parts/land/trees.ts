@@ -1,5 +1,6 @@
 import { Color, Euler, Matrix4, Quaternion, Vector3 } from 'three';
 import type { BufferGeometry, InstancedMesh } from 'three';
+import { FULL_TURN } from '@core/math';
 import { seededRandom } from '@core/random';
 import type { Random } from '@core/random';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
@@ -9,7 +10,6 @@ import { TREE_TINT } from './constants';
 import { between } from './random';
 import type { TreeSpot } from './treePlacement';
 
-const FULL_TURN = Math.PI * 2;
 const SEED_SCALE = 2 ** 31;
 const AUTUMN = new Color(...TREE_TINT.autumn);
 const BARK = new Color(...TREE_TINT.trunk);

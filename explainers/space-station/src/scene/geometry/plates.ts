@@ -1,11 +1,11 @@
 import { BufferGeometry, Float32BufferAttribute, Vector3 } from 'three';
+import { FULL_TURN } from '@core/math';
 import type { Random } from '@core/random';
 import type { ScenePoint } from '../../model/frame';
 import type { Bin, Look } from './bin';
 import { lathe } from './shapes';
 import type { Profile } from './shapes';
 
-const FULL_TURN = Math.PI * 2;
 const ATLAS = 4;
 const ATLAS_INSET = 0.0015;
 

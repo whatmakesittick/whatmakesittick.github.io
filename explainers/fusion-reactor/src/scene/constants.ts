@@ -1,3 +1,4 @@
+import { FULL_TURN } from '@core/math';
 import {
   DIVERTOR_COILS,
   FLOOR_Y,
@@ -12,13 +13,12 @@ import {
 } from '../model/geometry';
 import type { RingCoil as ModelCoil, Span } from '../model/geometry';
 
-export const TAU = Math.PI * 2;
 export const HALF_SWEEP = Math.PI;
 
 export const MAGNET = {
   count: MAGNET_COUNT,
   perHalf: MAGNETS_PER_HALF,
-  spacing: TAU / MAGNET_COUNT,
+  spacing: FULL_TURN / MAGNET_COUNT,
   innerLeg: {
     inside: MODEL_MAGNET.innerLeg[0],
     outside: MODEL_MAGNET.innerLeg[1],

@@ -4,7 +4,7 @@ import type { SceneShell } from '@core/scene/shell';
 import { LABEL_PRIORITY } from '../ids';
 import type { CameraView } from '../ids';
 import type { FireworkStore } from '../state';
-import { prefersReducedMotion } from '../reducedMotion';
+import { prefersReducedMotion } from '@core/reducedMotion';
 import { bindStore } from './bindings';
 import { CloseUp } from './closeUp';
 import { CloseUpCard } from './closeUpCard';

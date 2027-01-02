@@ -9,7 +9,7 @@ import {
 } from 'three';
 import type { BufferGeometry } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
-import { smoothstep } from '@core/math';
+import { FULL_TURN, smoothstep } from '@core/math';
 import { meshOf } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import { CUT, DRIVE, SHIELD } from '../../../model/layout';
@@ -19,7 +19,7 @@ import type { PartContext } from '../context';
 import { SKIN_IN, chamberPlant, chamberWalls } from './chambers';
 import type { Pieces } from './chambers';
 import { SHIELD_FINISH } from './finishes';
-import { TAU, arc, hash, lathe, prism, radialFrame, smoothRadial, tint } from './solids';
+import { arc, hash, lathe, prism, radialFrame, smoothRadial, tint } from './solids';
 
 const SKIN_OUT = SHIELD.outerDiameter / 2;
 const SHIELD_LABEL = [0.02, SKIN_OUT - SHIELD.thickness / 2, -14.05] as const;
@@ -45,7 +45,7 @@ function ring(
   colour: Colour,
 ): void {
   const parts = [
-    { list: into.kept, span: (r: number) => [Math.PI / 2, TAU + cutEnd(r)] },
+    { list: into.kept, span: (r: number) => [Math.PI / 2, FULL_TURN + cutEnd(r)] },
     { list: into.removed, span: (r: number) => [cutEnd(r), Math.PI / 2] },
   ];
   parts.forEach(({ list, span }) => {
@@ -138,7 +138,7 @@ function drive(): { kept: DriveParts; cut: DriveParts } {
   const kept: DriveParts = { light: [housing, cover, hub], dark: [] };
   const cut: DriveParts = { light: [], dark: [] };
   for (let i = 0; i < DRIVE.motors; i += 1) {
-    const angle = ((i + 0.5) / DRIVE.motors) * TAU;
+    const angle = ((i + 0.5) / DRIVE.motors) * FULL_TURN;
     const inCut = Math.cos(angle) > 0 && Math.sin(angle) * MOTOR.r > CUT.floorY;
     const { light, dark } = inCut ? cut : kept;
     const at = (r: number, depth: number) =>
@@ -160,7 +160,7 @@ function drive(): { kept: DriveParts; cut: DriveParts } {
     dark.push(new TubeGeometry(cable, 12, 0.06, 5));
   }
   for (let i = 0; i < 48; i += 1) {
-    const angle = (i / 48) * TAU;
+    const angle = (i / 48) * FULL_TURN;
     const bolt = new CylinderGeometry(0.05, 0.05, 0.08, 6).rotateX(Math.PI / 2);
     kept.light.push(bolt.translate(Math.cos(angle) * 3.4, Math.sin(angle) * 3.4, z + 0.79));
   }
@@ -212,7 +212,7 @@ export function* buildShell(
     LAMP.angles.forEach((degrees, i) =>
       lamps.setMatrixAt(
         row * LAMP.angles.length + i,
-        radialFrame((degrees * TAU) / 360, SKIN_IN - 0.1, z),
+        radialFrame((degrees * FULL_TURN) / 360, SKIN_IN - 0.1, z),
       ),
     ),
   );

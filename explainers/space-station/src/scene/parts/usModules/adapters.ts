@@ -1,11 +1,11 @@
-import { smoothstep } from '@core/math';
+import { FULL_TURN, smoothstep } from '@core/math';
 import type { ScenePoint } from '../../../model/frame';
 import { MODULES } from '../../../model/layout';
 import { LOOKS } from '../../finishes';
 import type { Look } from '../../geometry/bin';
 import { onDrum } from '../../geometry/plates';
 import { between, pick } from '../fittings';
-import { FULL_TURN, button, inPlace, placeLength, railAlong, ring } from '../moduleKit';
+import { button, inPlace, placeLength, railAlong, ring } from '../moduleKit';
 import type { Kit } from '../moduleKit';
 import { TONES } from '../moduleLooks';
 
