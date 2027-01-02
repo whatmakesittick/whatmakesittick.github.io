@@ -1,9 +1,10 @@
 # Data of the tornado explainer
 
-`build.py` writes `prairie.data.ts` in `explainers/tornado/src/scene/geometry/`: heights and colours of the real land around
-41.616 N, 104.248 W in Goshen County, Wyoming, where the tornado of 5 June 2009 crossed US Highway 85. Three squares lie
-inside each other: 8 km (`near`), 64 km (`around`) and 200 km (`outside`). Their middles and sizes are also in
-`PATCHES` in `land.ts`. The height 0 is the land under the tornado, 1,474.6 m above sea level.
+`build.py` writes `prairie.data.ts` (heights) and `prairieTones.data.ts` (colours) in
+`explainers/tornado/src/scene/geometry/`: the real land around 41.616 N, 104.248 W in Goshen County, Wyoming, where the
+tornado of 5 June 2009 crossed US Highway 85. Three squares lie inside each other: 8 km (`near`), 64 km (`around`) and 200
+km (`outside`). Their middles and sizes are also in `PATCHES` in `land.ts`. The height 0 is the land under the tornado,
+1,474.6 m above sea level.
 
 Sources:
 
