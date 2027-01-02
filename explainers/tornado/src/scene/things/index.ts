@@ -1,6 +1,7 @@
 import type { Steps } from '@core/scene/pacing';
 import { WindLadder } from './air/ladder';
 import { AirRing } from './air/ring';
+import { Whirl } from './air/whirl';
 import { Homestead } from './homestead';
 import { Radar } from './radar/radar';
 import { buildRoadside } from './roadside/roadside';
@@ -14,6 +15,7 @@ const MAKERS: readonly ((context: ThingContext) => Thing)[] = [
   (context) => new RadarTruck(context),
   (context) => new WindLadder(context),
   (context) => new AirRing(context),
+  (context) => new Whirl(context),
   (context) => new Radar(context),
   (context) => new Homestead(context),
 ];
