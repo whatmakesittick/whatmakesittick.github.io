@@ -92,12 +92,11 @@ export class RadarScreen {
     if (!wanted) return false;
     const key = radarKey(wanted);
     if (key === this.shownKey && !this.work) return false;
-    const isFirst = this.shownKey === '';
-    if (!this.work && (isFirst || nowMs - this.startedMs >= REST_MS)) {
+    if (!this.work && nowMs - this.startedMs >= REST_MS) {
       this.startedMs = nowMs;
       this.work = { key, signal: wanted.signal, rows: paintRows(wanted) };
     }
-    this.paint(isFirst ? Infinity : SLICE_MS);
+    this.paint();
     return true;
   }
 
@@ -105,10 +104,10 @@ export class RadarScreen {
     [this.picture, this.palettes.rain, this.palettes.wind].forEach((texture) => texture.dispose());
   }
 
-  private paint(budgetMs: number): void {
+  private paint(): void {
     const { work } = this;
     if (!work) return;
-    const until = performance.now() + budgetMs;
+    const until = performance.now() + SLICE_MS;
     let step = work.rows.next();
     while (!step.done && performance.now() < until) step = work.rows.next();
     if (!step.done) return;

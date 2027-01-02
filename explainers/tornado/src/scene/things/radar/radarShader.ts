@@ -3,11 +3,14 @@ import { LAND_GLSL } from '../../geometry/land';
 import { f } from '../../shaders/text';
 import { THING_LIGHT_GLSL } from '../lightShader';
 
+const NEAR_PAINT = { from: 3000, to: 26_000 } as const;
+
 export const RADAR_GLSL = /* glsl */ `
 uniform sampler2D uCodes;
 uniform sampler2D uPalette;
 uniform float uCell;
 uniform float uColumns;
+const int STEP_CODES = 8;
 const vec2 AREA_FROM = vec2(${f(RADAR_AREA.west)}, ${f(RADAR_AREA.north)});
 int codeAt(ivec2 cell) {
   if (any(lessThan(cell, ivec2(0))) || any(greaterThanEqual(cell, ivec2(int(uColumns))))) return 0;
@@ -19,6 +22,14 @@ float rimAt(ivec2 cell, vec2 inside, vec2 wide) {
   ivec2 to = ivec2(inside.x < .5 ? -1 : 1, inside.y < .5 ? -1 : 1);
   float x = codeAt(cell + ivec2(to.x, 0)) == 0 ? near.x : 0.;
   float y = codeAt(cell + ivec2(0, to.y)) == 0 ? near.y : 0.;
+  return max(x, y);
+}
+float stepAt(ivec2 cell, vec2 inside, vec2 wide) {
+  vec2 near = smoothstep(wide * 2., wide, min(inside, 1. - inside));
+  ivec2 to = ivec2(inside.x < .5 ? -1 : 1, inside.y < .5 ? -1 : 1);
+  int own = codeAt(cell);
+  float x = abs(codeAt(cell + ivec2(to.x, 0)) - own) > STEP_CODES ? near.x : 0.;
+  float y = abs(codeAt(cell + ivec2(0, to.y)) - own) > STEP_CODES ? near.y : 0.;
   return max(x, y);
 }
 `;
@@ -126,8 +137,12 @@ void main() {
   if (code == 0) discard;
   vec2 wide = max(fwidth(at), vec2(1e-5));
   float line_ = rimAt(cell, fract(at), min(wide * 1.1, vec2(.2)));
+  float far = smoothstep(${f(NEAR_PAINT.from)}, ${f(NEAR_PAINT.to)}, distance(vP, cameraPosition));
+  float step_ = stepAt(cell, fract(at), min(wide * 1.3, vec2(.2)));
   vec3 tone = mix(toneOf(code) * .8, vec3(1.1), line_ * .6);
-  gl_FragColor = vec4(seen(tone, vP), 1.) * .74;
+  float share = mix(.1, .74, far);
+  share = max(share, max(step_, line_) * mix(.55, .74, far));
+  gl_FragColor = vec4(seen(tone, vP), 1.) * share;
 }
 `;
 
@@ -144,16 +159,13 @@ export const BEAM_FRAGMENT = /* glsl */ `
 uniform float uReachKm;
 varying vec2 vAt;
 void main() {
-  float side = 1. - abs(vAt.y);
-  float wide = max(fwidth(side), 1e-5);
-  float rim = smoothstep(wide * 2.4, wide, side);
   float km = vAt.x * uReachKm / 10.;
   float every = max(fwidth(km), 1e-5);
   float ring = smoothstep(every * 1.6, every * .6, abs(fract(km + .5) - .5)) * smoothstep(.5, .1, every);
-  float ends = smoothstep(0., .03, vAt.x) * smoothstep(1., .84, vAt.x);
-  float veil = (.2 + .1 * side) * ends;
-  float line_ = max(rim, ring * .26) * ends * .75;
+  float wall = step(1.5, abs(vAt.y));
+  float veil = mix(.13, .26, wall) * smoothstep(0., .03, vAt.x);
+  float line_ = ring * .2 * (1. - wall);
   float cover = veil + line_ * (1. - veil);
-  gl_FragColor = vec4(mix(vec3(.05, .2, .42) * veil, vec3(.75, 1.05, 1.25), line_), cover);
+  gl_FragColor = vec4(mix(vec3(.16, .42, .7) * veil, vec3(.75, 1.05, 1.25), line_), cover);
 }
 `;
