@@ -20,6 +20,7 @@ const CLIP_SIZE = '640:480';
 const CLIP_QUALITY = 27;
 const PEAK_RATE = '640k';
 const COVER_QUALITY = 85;
+const PATIENCE_MS = 600_000;
 const FRAME_MS = MILLISECONDS_PER_SECOND / CLIP.fps;
 const BARE_SCENE =
   '[data-gauge], [data-dock], .scene-label, .stage-expand { display: none !important }';
@@ -107,6 +108,7 @@ try {
     const card = parseCard(JSON.parse(readFileSync(join(EXPLAINERS, slug, CARD_FILE), 'utf8')));
     const frames = mkdtempSync(join(tmpdir(), `card-${slug}-`));
     const page = await browser.newPage({ viewport: VIEWPORT, colorScheme: 'dark' });
+    page.setDefaultTimeout(PATIENCE_MS);
     page.on('pageerror', (error) => console.error(slug, error.message));
     await render(page, slug, card, frames);
     await page.close();

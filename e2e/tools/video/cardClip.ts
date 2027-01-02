@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { CameraState, ScriptShot } from './storyboard.ts';
 
-export const CLIP = { fps: 24, frames: 96, dissolveFrames: 12, warmUpFrames: 24 } as const;
+export const CLIP = { fps: 24, frames: 96, dissolveFrames: 12, warmUpFrames: 48 } as const;
 
 const cardSchema = z.strictObject({
   preset: z.string().min(1),
