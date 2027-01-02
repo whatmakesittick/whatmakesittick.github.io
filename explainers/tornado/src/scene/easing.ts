@@ -36,6 +36,10 @@ export class Eased<State extends object> {
     return this.shown;
   }
 
+  get ahead(): State {
+    return this.goal;
+  }
+
   aim(goal: State): void {
     const same = isNear(this.shown as unknown as Numbers, goal as unknown as Numbers);
     this.goal = same ? this.shown : goal;
