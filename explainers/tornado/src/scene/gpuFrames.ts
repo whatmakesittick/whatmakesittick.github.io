@@ -13,8 +13,11 @@ type Context = Pick<
 
 export interface FrameCount {
   next(): number;
+  isCrowded(): boolean;
   dispose(): void;
 }
+
+const MOST_QUEUED = 6;
 
 export class GpuFrames implements FrameCount {
   private readonly gl: Context;
@@ -27,19 +30,29 @@ export class GpuFrames implements FrameCount {
 
   next(): number {
     const { gl, fences } = this;
-    while (fences.length > 0 && this.isDone(fences[0])) {
-      const fence = fences.shift();
-      if (fence) gl.deleteSync(fence);
-      this.finished += 1;
-    }
+    this.countFinished();
     const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
     if (fence) fences.push(fence);
     gl.flush();
     return this.finished;
   }
 
+  isCrowded(): boolean {
+    this.countFinished();
+    return this.fences.length >= MOST_QUEUED;
+  }
+
   dispose(): void {
     this.fences.splice(0).forEach((fence) => this.gl.deleteSync(fence));
+  }
+
+  private countFinished(): void {
+    const { gl, fences } = this;
+    while (fences.length > 0 && this.isDone(fences[0])) {
+      const fence = fences.shift();
+      if (fence) gl.deleteSync(fence);
+      this.finished += 1;
+    }
   }
 
   private isDone(fence: WebGLSync): boolean {

@@ -53,6 +53,7 @@ interface Glide {
 
 const RESTORED = 'webglcontextrestored';
 const WAITING = 'data-waiting';
+const LOOK_EVERY_MS = 12;
 const LEAST_OVER_LAND_M = 1;
 const ANY_DISTANCE = { min: 0, max: Infinity } as const;
 const LENS_REACH = { least: 0.85, most: 2.4 } as const;
@@ -107,6 +108,7 @@ export class TornadoController {
   private movedByReader = false;
   private drawnIn = 0;
   private cancelIdleWork: () => void = () => {};
+  private nextLook = 0;
   private disposed = false;
 
   constructor(dependencies: TornadoControllerDependencies, film: Dial) {
@@ -211,6 +213,10 @@ export class TornadoController {
     if (!assembly || !source) return false;
     if (!this.drawn) this.finishWhenIdle(assembly);
     this.drawn = true;
+    if (this.opening?.isCrowded()) {
+      this.drawWhenFree(this.opening);
+      return false;
+    }
     const moving = this.moveCamera(deltaSeconds);
     if (this.state) this.pins?.follow(this.state, this.dependencies.rig.camera);
     const airMoves = source.airClock === 'moving' || this.phaseMoved;
@@ -221,6 +227,7 @@ export class TornadoController {
   dispose(): void {
     this.disposed = true;
     this.cancelIdleWork();
+    window.clearTimeout(this.nextLook);
     this.removers.forEach((remove) => remove());
     this.wait(null);
     this.assembly?.root.removeFromParent();
@@ -314,6 +321,15 @@ export class TornadoController {
     else if (this.glide) this.advanceGlide(this.glide, deltaSeconds);
     else return this.follow(deltaSeconds);
     return true;
+  }
+
+  private drawWhenFree(opening: OpeningTrial): void {
+    window.clearTimeout(this.nextLook);
+    this.nextLook = window.setTimeout(() => {
+      if (this.opening !== opening) return;
+      if (opening.isCrowded()) this.drawWhenFree(opening);
+      else this.dependencies.invalidate();
+    }, LOOK_EVERY_MS);
   }
 
   private tryOpening(opening: OpeningTrial): void {

@@ -29,6 +29,17 @@ describe('the frames that the graphics card has finished', () => {
     expect(frames.next()).toBe(2);
   });
 
+  it('is crowded while too many frames wait to be drawn', () => {
+    const { done, renderer } = fakeContext();
+    const frames = new GpuFrames(renderer);
+    for (let asked = 0; asked < 5; asked += 1) frames.next();
+    expect(frames.isCrowded()).toBe(false);
+    frames.next();
+    expect(frames.isCrowded()).toBe(true);
+    done.add(1);
+    expect(frames.isCrowded()).toBe(false);
+  });
+
   it('gives its fences back', () => {
     const { gl, renderer } = fakeContext();
     const frames = new GpuFrames(renderer);

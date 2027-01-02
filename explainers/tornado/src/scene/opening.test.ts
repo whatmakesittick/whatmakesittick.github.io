@@ -10,7 +10,10 @@ interface Machine {
 function open({ frameMs, furnishedAfterMs }: Machine): readonly [Verdict, number] {
   let now = 0;
   let finished = 0;
-  const trial = new OpeningTrial({ next: () => finished, dispose: () => {} }, () => now);
+  const trial = new OpeningTrial(
+    { next: () => finished, isCrowded: () => false, dispose: () => {} },
+    () => now,
+  );
   for (;;) {
     now += frameMs;
     finished += 1;
@@ -38,16 +41,30 @@ describe('the trial before the first ride', () => {
       expect.closeTo(1750, -2),
     ]);
     let now = 0;
-    const stuck = new OpeningTrial({ next: () => 0, dispose: () => {} }, () => now);
+    const stuck = new OpeningTrial(
+      { next: () => 0, isCrowded: () => false, dispose: () => {} },
+      () => now,
+    );
     stuck.furnished();
     expect(stuck.frame()).toBe('waiting');
     now = 3100;
     expect(stuck.frame()).toBe('slow');
   });
 
+  it('holds the next picture back while the card is behind, but not for ever', () => {
+    let now = 0;
+    const frames = { next: () => 0, isCrowded: () => true, dispose: () => {} };
+    const trial = new OpeningTrial(frames, () => now);
+    expect(trial.isCrowded()).toBe(false);
+    trial.frame();
+    expect(trial.isCrowded()).toBe(true);
+    now = 3100;
+    expect(trial.isCrowded()).toBe(false);
+  });
+
   it('gives its counter back', () => {
     const dispose = vi.fn();
-    new OpeningTrial({ next: () => 0, dispose }).dispose();
+    new OpeningTrial({ next: () => 0, isCrowded: () => false, dispose }).dispose();
     expect(dispose).toHaveBeenCalledOnce();
   });
 });

@@ -24,6 +24,11 @@ export class OpeningTrial {
     this.isFurnished = true;
   }
 
+  isCrowded(): boolean {
+    const isPatient = this.openedAt !== null && this.now() - this.openedAt <= PATIENCE_MS.opening;
+    return isPatient && this.frames.isCrowded();
+  }
+
   frame(): Verdict {
     const now = this.now();
     this.openedAt ??= now;

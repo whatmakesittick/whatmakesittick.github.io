@@ -21,6 +21,7 @@ const STEADY = { simplify: () => false, enrich: () => false };
 
 const fakes = vi.hoisted(() => ({
   verdict: 'smooth' as 'waiting' | 'smooth' | 'slow',
+  crowded: false,
   reduced: false,
   states: [] as unknown[],
   furnish: vi.fn(),
@@ -38,6 +39,7 @@ vi.mock('./opening', () => ({
   OpeningTrial: class {
     furnished = () => {};
     frame = () => fakes.verdict;
+    isCrowded = () => fakes.crowded;
     dispose = () => {};
   },
 }));
@@ -164,6 +166,7 @@ describe('the controller', () => {
 
   beforeEach(() => {
     fakes.verdict = 'smooth';
+    fakes.crowded = false;
     fakes.reduced = false;
   });
   afterEach(() => tornado.dispose());
@@ -183,6 +186,24 @@ describe('the controller', () => {
     expect(tornado.riding).toBeNull();
     expect(tornado.shown?.state.view).toBe('whole');
     expect(offCourse()).toBeLessThan(CLOSE);
+  });
+
+  it('asks for no new picture while the graphics card is behind', async () => {
+    vi.useFakeTimers();
+    fakes.verdict = 'waiting';
+    await arrive();
+    expect(tornado.update(FRAME_S)).toBe(true);
+    fakes.crowded = true;
+    fakes.update.mockClear();
+    expect(tornado.update(FRAME_S)).toBe(false);
+    expect(fakes.update).not.toHaveBeenCalled();
+    fake.invalidate.mockClear();
+    vi.advanceTimersByTime(100);
+    expect(fake.invalidate).not.toHaveBeenCalled();
+    fakes.crowded = false;
+    vi.advanceTimersByTime(100);
+    expect(fake.invalidate).toHaveBeenCalledOnce();
+    vi.useRealTimers();
   });
 
   it('tells the storm where the ride is, in every frame', async () => {
