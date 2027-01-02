@@ -13,7 +13,7 @@ import type {
   WatchId,
 } from '../ids';
 import { REST_UNITS, unitOf } from '../model/clock';
-import { GUST_RANGE } from '../model/damage';
+import { GUST_RANGE, QUIET_GUST_KMH, WRECKED_GUST_KMH } from '../model/damage';
 import { DAY_SPREAD_C, SPREAD_RANGE } from '../model/funnel';
 import { RADAR_RANGE } from '../model/radar';
 import { DAY_SWIRL, RING_RANGE, SWIRL_RANGE, ringOfSlider } from '../model/vortex';
@@ -58,7 +58,7 @@ function within(value: number, { min, max }: NumericRange): number {
 }
 
 function heldAt(phase: number): Change {
-  return { held: true, phase, playing: false };
+  return { held: true, phase, playing: false, gusting: false };
 }
 
 function swirlChange(value: number): Change {
@@ -68,6 +68,12 @@ function swirlChange(value: number): Change {
 function rideChange({ view, rides }: TornadoStoreState): Change {
   const { setup } = PRESETS.storm;
   return { ...setup, view: { ...view, clouds: true }, rides: rides + 1, airClock: 'moving' };
+}
+
+function gustChange(): Change {
+  return prefersReducedMotion()
+    ? { gustKmh: WRECKED_GUST_KMH }
+    : { gustKmh: QUIET_GUST_KMH, gusting: true, airClock: 'moving' };
 }
 
 export function createTornadoStore(
@@ -112,6 +118,7 @@ export function createTornadoStore(
           showMoment: (moment) => show('funnel', { phase: unitOf(moment), spreadC: DAY_SPREAD_C }),
           showWatch: (watch) => {
             if (watch === 'end') return watchTheEnd();
+            if (watch === 'house') return show('house', gustChange());
             enter('storm');
             show('storm', rideChange(get()));
           },

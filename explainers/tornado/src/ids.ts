@@ -100,7 +100,7 @@ export const PRESET_IDS = ['storm', 'spin', 'funnel', 'inside', 'house', 'end', 
 
 export type PresetId = (typeof PRESET_IDS)[number];
 
-export const WATCH_IDS = ['ride', 'end'] as const;
+export const WATCH_IDS = ['ride', 'house', 'end'] as const;
 
 export type WatchId = (typeof WATCH_IDS)[number];
 

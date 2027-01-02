@@ -1,9 +1,10 @@
+import { GUST_RANGE, risenGust } from '../model/damage';
 import { PRESETS } from './presets';
 import type { AirClock, Change, TornadoStore, TornadoStoreState } from './store';
 
 type Clock = Pick<
   TornadoStoreState,
-  'play' | 'pause' | 'togglePlaying' | 'setPhase' | 'step' | 'jumpToPhase' | 'resetCamera'
+  'tick' | 'play' | 'pause' | 'togglePlaying' | 'setPhase' | 'step' | 'jumpToPhase' | 'resetCamera'
 >;
 
 const AFTER_A_PAUSE: Readonly<Record<AirClock, AirClock>> = {
@@ -22,6 +23,7 @@ function letTheDayRun({ preset, stand, record }: TornadoStoreState): Change {
   const compares = stand === 'compare';
   return {
     held: false,
+    gusting: false,
     ...{ shearMs, ringM, spreadC, swirl, gustKmh },
     stand: compares ? 'outside' : stand,
     record: compares ? 'goshen' : record,
@@ -42,10 +44,19 @@ function clockRules(store: TornadoStore): Clock {
     store.setState({ airClock: 'moving' });
     onTheDay(core.play)();
   };
+  const letTheWindRise = (seconds: number) => {
+    const gustKmh = risenGust(store.getState().gustKmh, seconds);
+    store.setState({ gustKmh, gusting: gustKmh < GUST_RANGE.max });
+  };
   return {
+    tick: (seconds) => {
+      core.tick(seconds);
+      if (store.getState().gusting) letTheWindRise(seconds);
+    },
     play,
     pause: () => {
       setAir(AFTER_A_PAUSE);
+      store.setState({ gusting: false });
       core.pause();
     },
     togglePlaying: () => {
