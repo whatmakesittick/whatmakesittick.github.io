@@ -1,0 +1,358 @@
+{
+  "meta": {
+    "title": "How a tornado forms",
+    "eyebrow": "Goshen County, Wyoming, 5 June 2009",
+    "tagline": "In June 2009 researchers surrounded a storm in Wyoming and measured a tornado from its first minute to its last. Fly round it, look up inside it and see where its wind comes from.",
+    "description": "Fly round a real tornado in 3D, look up inside it and see why its wind was on the ground 14 minutes before its funnel was.",
+    "summary": "The wind of this tornado was on the ground 14 minutes before its funnel was. Fly round it, look up inside it and see what makes it spin.",
+    "socialAlt": "A white tornado under a dark storm cloud at the end of a highway across green prairie, next to the title How a tornado forms"
+  },
+  "stage": {
+    "label": "Interactive model of the storm and the tornado of 5 June 2009 over the prairie of Wyoming",
+    "gauge": "Readings of the model"
+  },
+  "gauge": {
+    "wind": "Wind",
+    "width": "Funnel",
+    "chart": "Two curves from 15:30 to 16:36. The wind near the ground rises from 15:52. The funnel stands on the ground only from 16:06. Both are gone at 16:30. The points mark the time shown."
+  },
+  "timeline": {
+    "label": "Time of the tornado",
+    "phases": "Jump to a part of the afternoon",
+    "speed": "Playback speed",
+    "describe": "{{time}}: {{detail}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}} times the normal playback speed",
+    "phase": {
+      "storm": "Storm",
+      "wind": "Only wind",
+      "funnel": "Funnel",
+      "rope": "Rope",
+      "after": "Over"
+    },
+    "jump": {
+      "storm": "Jump to the storm before the tornado",
+      "wind": "Jump to the first minute of the tornado, when it is only wind",
+      "funnel": "Jump to the moment the funnel reaches the ground",
+      "rope": "Jump to the last ten minutes",
+      "after": "Jump to the minutes after the tornado"
+    },
+    "detail": {
+      "storm": "the storm turns, but there is no tornado yet",
+      "wind": "the tornado has begun, but you can hardly see it, because it is only wind",
+      "funnel": "the funnel stands on the ground",
+      "rope": "the tornado gets thinner and bends",
+      "after": "the tornado is gone, and the storm moves on"
+    }
+  },
+  "shown": {
+    "otherStorm": "another storm",
+    "ring": "a ring of air",
+    "drierAir": "the same wind in drier air",
+    "damperAir": "the same wind in damper air",
+    "ownVortex": "your own vortex",
+    "elReno": "El Reno, 31 May 2013",
+    "house": "a house in the wind"
+  },
+  "controls": {
+    "label": "Model controls",
+    "watchOptions": {
+      "ride": "Fly into the tornado",
+      "end": "Watch the last ten minutes"
+    },
+    "momentOptions": {
+      "windOnly": "15:53, only wind",
+      "thinFunnel": "16:02, a thin funnel",
+      "cone": "16:11, the full funnel"
+    },
+    "standOptions": {
+      "inside": "Look up from inside",
+      "outside": "Look from the highway"
+    },
+    "recordOptions": {
+      "goshen": "Goshen County, 2009",
+      "elReno": "El Reno, 2013"
+    },
+    "signalOptions": {
+      "rain": "Rain",
+      "wind": "Wind"
+    },
+    "groups": {
+      "ride": "Play the opening flight again",
+      "moment": "Choose a moment of that afternoon",
+      "stand": "Choose where you stand",
+      "record": "Choose a tornado",
+      "end": "Watch the end of the tornado",
+      "signal": "Choose what the radar shows"
+    },
+    "views": {
+      "clouds": {
+        "name": "Clouds",
+        "short": "Clouds",
+        "hint": "Show the clouds, or only their outline"
+      },
+      "air": {
+        "name": "Moving air",
+        "short": "Air",
+        "hint": "Show the warm air, the cool air and the ring of strongest wind"
+      },
+      "radar": {
+        "name": "Radar picture",
+        "short": "Radar",
+        "hint": "Show the radar picture of this minute on the ground"
+      },
+      "labels": {
+        "name": "Labels",
+        "short": "Labels",
+        "hint": "Show part labels (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Local time",
+    "shown": "Shown here",
+    "wind": "Strongest wind near the ground",
+    "width": "Funnel width at the ground"
+  },
+  "ride": {
+    "height": "{{value}} above the ground",
+    "wind": "Wind: {{value}}"
+  },
+  "units": {
+    "aboutMetres": "about {{value}} m",
+    "kilometres": "{{value}} km",
+    "aboutKilometres": "about {{value}} km",
+    "kmh": "{{value}} km/h",
+    "aboutKmh": "about {{value}} km/h",
+    "none": "none",
+    "unknown": "not calculated",
+    "shear": "{{speed}} m/s, {{kmh}} km/h",
+    "fromCentre": "{{value}} m from the centre",
+    "aboutSeconds": "about {{value}} s",
+    "aboutMinutes": "about {{value}} min",
+    "degrees": "{{value}} °C",
+    "sameWind": "about {{value}} km/h, no change",
+    "push": "about {{value}} kg",
+    "storm": {
+      "ordinary": {
+        "name": "ordinary storm",
+        "rain": "back into the rising air",
+        "life": "an hour at most"
+      },
+      "between": {
+        "name": "could go either way",
+        "rain": "partly into the rising air",
+        "life": "hard to say"
+      },
+      "supercell": {
+        "name": "supercell, it turns",
+        "rain": "beside the rising air",
+        "life": "more than an hour"
+      }
+    },
+    "funnel": {
+      "ground": "reaches the ground",
+      "hangs": "ends {{value}} m above the ground"
+    },
+    "swirl": {
+      "thin": {
+        "name": "one thin vortex",
+        "middle": "rises",
+        "width": "thinner than on that day"
+      },
+      "hollow": {
+        "name": "one wide vortex",
+        "middle": "sinks",
+        "width": "about as on that day"
+      },
+      "several": {
+        "name": "several vortices",
+        "middle": "sinks to the ground",
+        "width": "wider than on that day"
+      }
+    },
+    "step": {
+      "none": "below the scale",
+      "ef": "EF{{step}}"
+    },
+    "damage": {
+      "d0": "nothing is broken",
+      "d1": "the first small damage",
+      "d2": "some shingles and the gutters are gone",
+      "d3": "windows and glass doors are broken",
+      "d4": "the chimney falls, parts of the roof lift off",
+      "d5": "the house shifts on its foundation",
+      "d6": "most of the roof is gone",
+      "d7": "the outer walls fall",
+      "d8": "only the small inner rooms stand",
+      "d9": "all walls are down",
+      "d10": "the floor slab is swept clean"
+    },
+    "sight": {
+      "low": "the hook and both wind colours",
+      "middle": "the turning storm, blurred",
+      "high": "only the upper part of the storm"
+    },
+    "record": {
+      "goshen": {
+        "width": "400 to 600 m",
+        "wind": "223 km/h",
+        "rating": "EF2"
+      },
+      "elReno": {
+        "width": "4.2 km",
+        "wind": "over 460 km/h",
+        "rating": "EF3"
+      }
+    }
+  },
+  "chapters": {
+    "storm": {
+      "shear": "How much faster the wind is 6 km up",
+      "weak": "Hardly faster",
+      "strong": "Much faster",
+      "kind": "What grows",
+      "rain": "The rain falls",
+      "life": "How long it lasts",
+      "scale": "The storm, the land and the tornado share one scale. The real storm moved about 35 km/h to the east-south-east, and our picture travels with it. One turn of the storm takes 10 to 20 minutes, so we let it turn 30 times faster. The exact shape of the clouds is our own drawing."
+    },
+    "spin": {
+      "ring": "How far the ring of air is from the centre",
+      "far": "Far out",
+      "near": "Drawn in",
+      "speed": "Speed of the ring",
+      "turn": "Time for one turn",
+      "scale": "The ring follows a simple rule: distance times speed stays the same. In real air, friction at the ground takes some of the speed away. We made the outline of the clouds thin so that you can see the air, and we let the air move 10 times faster than in the real storm. The coloured streams are our own drawing."
+    },
+    "funnel": {
+      "spread": "Gap between temperature and dew point",
+      "damp": "Damp air",
+      "dry": "Dry air",
+      "base": "Height of the cloud base",
+      "funnel": "The funnel",
+      "wind": "Wind near the ground",
+      "scale": "The funnel on this slider comes from a simple model of our own, set so that 8 °C gives the funnel that was measured at 16:11. The widths at the three moments are measured or read from photos. What lies between the measured minutes is our own drawing."
+    },
+    "inside": {
+      "swirl": "How strongly the air turns",
+      "weak": "Weakly",
+      "strong": "Strongly",
+      "middle": "In the middle the air",
+      "width": "Width",
+      "recordWidth": "Width of the strong wind",
+      "recordWind": "Strongest wind measured",
+      "recordRating": "Rating",
+      "scale": "No camera has given us a clear picture from inside a tornado. What you see follows the report of Will Keller and the radar measurements, and the rest is our own drawing. The slider has no numbers, because every laboratory counts them differently. El Reno stands here under the storm of Goshen County. Its 4.2 km are real, and the size of its funnel is our own drawing."
+    },
+    "house": {
+      "gust": "Wind speed",
+      "low": "Strong storm",
+      "high": "Strongest tornadoes",
+      "step": "Rating of the damage",
+      "seen": "What you see",
+      "push": "Push on a square metre of wall",
+      "scale": "This house never stood here. It is the typical wooden house of the official American damage table, and no house was destroyed on 5 June 2009. A weak house breaks earlier and a strong one later. Which piece goes first and how far it flies is our own drawing."
+    },
+    "end": {
+      "width": "Funnel width at the ground",
+      "wind": "Strongest wind near the ground",
+      "scale": "The clock runs faster here: ten minutes pass in under half a minute. The tornado still turns at its real speed. The times 16:21 and 16:29 are measured, and the way the rope bends between them is our own drawing."
+    },
+    "radar": {
+      "distance": "Distance of the radar",
+      "close": "Close",
+      "away": "Far away",
+      "height": "Height of the beam",
+      "width": "Width of the beam",
+      "sight": "What it sees",
+      "legend": {
+        "light": "light rain",
+        "heavy": "heavy rain",
+        "hail": "hail",
+        "towards": "towards the radar",
+        "away": "away from the radar"
+      },
+      "scale": "We drew this radar picture ourselves, after the real one of that afternoon. Height and width of the beam are calculated for the lowest beam of an American weather radar. The storm turns 30 times faster than in real life."
+    }
+  },
+  "parts": {
+    "updraft": "updraft",
+    "anvil": "anvil",
+    "flankingLine": "flanking line",
+    "rain": "rain and hail",
+    "windLadder": "wind at each height",
+    "tornado": "tornado",
+    "inflow": "warm air",
+    "coolAir": "rain-cooled air",
+    "airRing": "ring of air",
+    "windRing": "strongest wind",
+    "wallCloud": "wall cloud",
+    "cloudBase": "cloud base",
+    "funnel": "funnel",
+    "rope": "rope",
+    "radarTruck": "radar truck",
+    "highway": "US Highway 85",
+    "sinkingCore": "sinking air",
+    "subvortex": "smaller vortex",
+    "dust": "dust",
+    "elReno": "El Reno 2013: 4.2 km",
+    "goshen": "Goshen County 2009",
+    "roof": "roof",
+    "innerRoom": "small inner room",
+    "beam": "radar beam",
+    "hook": "hook echo",
+    "couplet": "two winds side by side"
+  },
+  "sections": {
+    "storm": {
+      "title": "The whole storm turns first",
+      "p1": "It is 16:11 on 5 June 2009, over the prairie of Goshen County in Wyoming, in the west of the United States. In front of you stands a whole thunderstorm, about 13 km tall. The thin thread under its dark base is the tornado. From here it looks tiny, but down at the ground its wind is blowing at more than 200 km/h. Nobody was hurt that day. Researchers had surrounded the storm with radar trucks, instrument cars and balloons, and that is why we can follow this tornado almost minute by minute.",
+      "p2": "A tornado like this one does not begin with a funnel. It begins with a storm that turns as a whole, and the reason is the wind. That day it was weak near the ground, but 6 km up it was about 30 metres a second faster, or about 110 km/h. Air that moves faster at the top than at the bottom starts to roll, like a log lying on its side. In the storm, warm air rises in a strong stream, the <strong>updraft</strong>, and it lifts the rolling air until it stands upright. So now the updraft itself turns, 5 to 10 km wide, once round in 10 to 20 minutes. The arrows beside the storm show the wind at each height. Drag the slider to change how much faster it is high up.",
+      "p3": "With a small difference the storm stands straight up. Its rain falls back into the rising air and chokes it, so a storm like that is usually over within an hour. From about 15 to 20 metres a second on, the strong wind up there makes the storm lean. Now the rain falls beside the updraft and no longer gets in its way, so the updraft can go on for more than an hour, and it turns. A storm like this is called a <strong>supercell</strong>.",
+      "p4": "So this storm was turning long before there was a tornado. But it was turning slowly, and it was turning kilometres above the ground. A tornado turns fast, and it turns right at the ground. How does one lead to the other? Before you go on, you can press “Fly into the tornado” to see the opening flight again."
+    },
+    "spin": {
+      "title": "How the spin gets down to the ground",
+      "p1": "Now it is 15:50, two minutes before the tornado. We have reduced the clouds to a thin outline so that you can see how the air moves underneath them. You might expect the turning to simply grow down from the storm until it touches the ground. But the air in the updraft only began to turn while it was already rising, so it could not bring any spin to the ground. That has to come from somewhere else.",
+      "p2": "It comes mostly from the cool side of the storm. Rain and hail cool the air they fall through, and because cool air is heavier, it sinks and spreads out over the ground. Where it lies next to the warm air, the air starts to roll once more, and the sinking air carries this spin all the way down. Then the updraft pulls it in and upwards, and that is what makes it fast. You know this from figure skaters, who spin faster when they pull in their arms. Drag the slider to pull a ring of air towards the centre.",
+      "p3": "A thousand metres out, the ring moves at about 50 km/h, like a car in town, and needs about 7 minutes to go round once. At 230 metres, about where the strongest wind of this tornado was blowing, it goes at about 220 km/h and is round in about 23 seconds. It did not need an extra push for that. It is faster only because it is closer to the centre.",
+      "p4": "More often than not, though, nothing comes of it. If the air under the rain gets too cold, it is so heavy that the updraft cannot lift it. In this storm the air close to the centre was at most 3 °C colder than the warm air, and that was mild enough. Even so, most supercells, perhaps 80% or more, never make a tornado, and nobody can say for sure why one storm does and the next one does not. This one did. At about 15:52 the wind at the ground was strong enough to count as a tornado, but anyone looking for a funnel would not have found one. Why not?"
+    },
+    "funnel": {
+      "title": "The funnel is only a cloud",
+      "p1": "It is 16:11, and now the tornado looks the way you would expect, with a dark funnel that reaches from the cloud down to the ground. It is dark because you are looking towards the sun, so you see its shaded side. But what exactly is it that you see? It cannot be the wind, because wind is only air, and air is invisible. The funnel is a cloud, made of tiny drops of water like any other cloud.",
+      "p2": "It forms because the air pressure in the middle of a tornado is lower than around it. When air flows in there, it expands, and air that expands gets cooler. Its water vapour then turns into droplets, just as it does higher up at the base of the cloud. So the <strong>condensation funnel</strong>, as it is called, is really the base of the cloud pulled down. How far down it reaches depends on how damp the air is. You can tell that from the <strong>dew point</strong>, the temperature to which air has to cool before droplets form. The further the dew point lies below the temperature, the drier the air. Drag the slider to make the air drier.",
+      "p3": "With every degree between the two, the base of the cloud moves up by about 125 m, and the funnel moves up with it until it no longer reaches the ground. But look at the wind near the ground: it stays exactly the same. So there can be a tornado on the ground although its funnel ends high above it, or although there is no funnel at all. Sometimes only whirling dust gives it away. This tornado, too, began without a funnel. Press the three times to see how it went on.",
+      "p4": "At 15:53 the tornado is nothing but wind. At 16:02 a thin funnel comes down, but it does not reach the ground and soon disappears again. Only at about 16:06, 14 minutes after the wind, does the funnel stand on the ground for good, and at 16:11 it is about 155 m wide down there. Even then it shows you only part of the tornado, because the strongest wind is blowing in a ring about 400 m across, far outside the funnel. So anyone who is just outside the funnel is not outside the tornado. And what would you see from the middle of it?"
+    },
+    "inside": {
+      "title": "What it looks like inside a tornado",
+      "p1": "You are standing in the middle of the tornado and looking straight up. One of the few people who said they had seen this was Will Keller, a farmer in Kansas. On 22 June 1928 a tornado was right above him when he looked up from the door of his cellar. He said he saw a round opening, 15 to 30 m across, that went up for at least 800 m. Its walls were made of turning cloud, lightning lit them up, and small twisters formed at the rim. That is what a frightened man remembered and not a measurement, so we have combined it here with what radar trucks have measured.",
+      "p2": "Why is there an opening at all? Near the ground the air rushes in towards the centre and then spirals upwards, but it does so in a ring. Higher up, in the middle of this ring, air is sinking, and so the middle stays open. The wind is fastest not up at the cloud but only tens of metres above the ground, where houses and trees stand. What a tornado looks like also depends on how strongly the air turns compared with how fast it flows in. Press “Look from the highway” to see it from outside, and then drag the slider.",
+      "p3": "When the air turns only weakly, there is one thin vortex, and the air rises everywhere in it, even in the middle. When it turns more strongly, air sinks in the middle and the vortex gets wider, and that is how it was on this day. When it turns more strongly still, the sinking air gets all the way down to the ground, and the one vortex breaks up into several smaller ones that circle each other. Where a small one passes, its wind is added to the wind of the big one. That is why one house can be gone after a tornado while the house next door is still standing.",
+      "p4": "The tornado in Goshen County was one single vortex the whole time. Four years later, on 31 May 2013, radar trucks measured a tornado near El Reno in Oklahoma that had several. It was also the widest tornado ever measured, because its strong wind reached across 4.2 km. Press “El Reno, 2013” to compare the two at the same scale.",
+      "p5": "The wind near El Reno was about twice as fast as here, and yet its rating is only one step higher, EF3 instead of EF2. That sounds like a mistake, but it is not. The rating does not tell you how fast the wind was, but what it has broken, and near El Reno only a few buildings stood in its way."
+    },
+    "house": {
+      "title": "What the wind does to a house",
+      "p1": "This house never stood here. On 5 June 2009 the tornado crossed open grassland, where it snapped a few power poles and broke windows on farms, but it did not destroy a single house. We have put one in its way to show you how a tornado is rated. It is a typical American family home with wooden walls, a wooden roof and shingles on top.",
+      "p2": "After a tornado, experts follow its track and look at what is broken. They have a table for each kind of building that says how strong the wind has to be for which damage, and they also judge how well the building was made. From that they work out how strong the wind probably was. The result is a step on the <strong>Enhanced Fujita scale</strong>, from EF0 to EF5. Much of Europe and Japan use similar scales of their own. So a rating is an estimate made afterwards and not a measurement. Drag the slider to see what the table says about a house like this one.",
+      "p3": "First the shingles and gutters go, then the windows break. At about 195 km/h most of the roof comes off, and soon after that the outer walls fall. In the end only the bare floor slab is left. It goes so fast because wind that is twice as strong pushes four times as hard. At 180 km/h it pushes with about 155 kg on every square metre of wall. It also pulls at the walls on the far side and lifts the roof, and as soon as a window or the garage door breaks, it presses on the roof from inside as well.",
+      "p4": "Perhaps you have heard that you should open the windows before a tornado so that the pressure can even out. Please do not. It does not help, it costs you time, and it is dangerous, because houses are broken by the wind and by the things it carries. Luckily almost nine in ten tornadoes in the United States are rated only EF0 or EF1. And did you see which part of the house stood the longest? It was the small room in the middle. Remember it, because we will come back to it. But first, what makes a tornado stop?"
+    },
+    "end": {
+      "title": "Why a tornado ends",
+      "p1": "The clock says 16:20, and the dark funnel has turned white. It is still the same cloud, but now you are standing on the other side, and the sun behind you is shining on it. A minute later the end begins. The air that flows into the tornado gets colder, and because cold air is heavier, the storm can no longer lift it so easily.",
+      "p2": "At the same time the foot of the tornado drifts away to the south-west, out from under the updraft that has been pulling on it all the time. So it loses its supply from below and its pull from above. The funnel gets thinner and thinner, it leans and bends, and in the end it breaks. This last stage is called the <strong>rope</strong>, because that is what it looks like. Researchers still discuss the details, but this tornado was measured right to the end. Press “Watch the last ten minutes” to see it.",
+      "p3": "A thin tornado is still a tornado, and it can still do damage. This one was over at about 16:30, after about 38 minutes, which is a long life. Half of all tornadoes in the United States last 3 minutes or less. That leaves very little time to react, and yet the people here had been warned 25 minutes before this tornado began. How can anyone warn of a tornado that is not there yet?"
+    },
+    "radar": {
+      "title": "How radar sees a tornado coming",
+      "p1": "Now you are high above the storm, and the clock is back at 15:48, four minutes before the tornado. The coloured picture is what a weather radar sees. It sends out radio waves, and rain and hail send a small part of them back. The warning had already gone out at 15:27, although there was no tornado yet. That is possible because a radar shows when a storm is turning.",
+      "p2": "How well a radar sees that depends on how far away it is. Its beam goes almost straight while the Earth curves away underneath, so the beam gets higher and higher above the ground. After 60 km it is at about 735 m, after 100 km at about 1.5 km, and after 200 km at about 4.1 km. It also gets wider, so the picture gets coarser. Drag the slider to move the radar away from the storm.",
+      "p3": "From nearby, the rain forms a hook at the edge of the storm. This is the <strong>hook echo</strong>, and it is there because the turning air wraps the rain around itself. Now press “Wind”. Green means that the drops are moving towards the radar, and red means that they are moving away. Where the two colours lie side by side, the air is turning. From far away you can see neither of them, only a blot. The weather radar in Cheyenne was 65 km away. Its beam passed the tornado at about the height of the cloud base, so it saw the turning storm but not the tornado at the ground. That is why the researchers came so close with their trucks.",
+      "p4": "So a warning means that the radar shows signs of a tornado or that somebody has seen one. It does not mean that it is sure to reach you. In the United States people usually get 8 to 10 minutes, and in about 7 of 10 warnings no tornado comes. Take the next one seriously all the same, because nobody can tell beforehand which one will be right. In other countries warnings may look different, so find out now how your own weather service sends them.",
+      "p5": "When there is a warning, or when you see a tornado, go into a solid building at once. The best place is a cellar. If there is none, go to the lowest floor, into a small room in the middle without windows. That is the room that stood the longest in our house. Stay away from windows, crouch down and cover your head. Mobile homes, sheds, tents and cars are not safe. If you are in a car, drive to the nearest solid building. If you cannot reach one, stay in the car, get down below the windows and cover your head, or leave it and lie down in a ditch or another low place. Never shelter under a bridge. And do not wait until you can see a funnel. The tornado is the wind, and the wind can be there first."
+    }
+  }
+}

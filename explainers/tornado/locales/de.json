@@ -1,0 +1,358 @@
+{
+  "meta": {
+    "title": "Wie ein Tornado entsteht",
+    "eyebrow": "Goshen County, Wyoming, 5. Juni 2009",
+    "tagline": "Im Juni 2009 umstellten Forscher in Wyoming ein Gewitter und vermaßen einen Tornado von Anfang bis Ende. Sehen Sie ihn von außen und von innen, und erfahren Sie, woher sein Wind kommt.",
+    "description": "Sehen Sie sich einen echten Tornado in 3D an, auch von innen, und erfahren Sie, warum sein Wind 14 Minuten vor dem Rüssel am Boden war.",
+    "summary": "Der Wind dieses Tornados war 14 Minuten vor dem Rüssel am Boden. Sehen Sie ihn von außen und von innen, und erfahren Sie, was ihn so schnell dreht.",
+    "socialAlt": "Ein weißer Tornado unter einer dunklen Gewitterwolke am Ende einer Landstraße durch grüne Prärie, daneben der Titel „Wie ein Tornado entsteht“"
+  },
+  "stage": {
+    "label": "Interaktives Modell des Gewitters und des Tornados vom 5. Juni 2009 über der Prärie von Wyoming",
+    "gauge": "Werte des Modells"
+  },
+  "gauge": {
+    "wind": "Wind",
+    "width": "Rüssel",
+    "chart": "Zwei Kurven von 15:30 bis 16:36 Uhr. Der Wind am Boden nimmt ab 15:52 Uhr zu. Der Rüssel steht erst ab 16:06 Uhr auf dem Boden. Um 16:30 Uhr ist beides vorbei. Die Punkte zeigen den gewählten Zeitpunkt."
+  },
+  "timeline": {
+    "label": "Verlauf des Tornados",
+    "phases": "Zu einem Abschnitt des Nachmittags springen",
+    "speed": "Wiedergabetempo",
+    "describe": "{{time}}: {{detail}}",
+    "speedValue": "{{factor}}×",
+    "speedDescribe": "{{factor}}-faches Tempo",
+    "phase": {
+      "storm": "Gewitter",
+      "wind": "Nur Wind",
+      "funnel": "Rüssel",
+      "rope": "Seil",
+      "after": "Vorbei"
+    },
+    "jump": {
+      "storm": "Zum Gewitter vor dem Tornado springen",
+      "wind": "Zur ersten Minute des Tornados springen, als er nur aus Wind bestand",
+      "funnel": "Zu dem Moment springen, in dem der Rüssel den Boden erreicht",
+      "rope": "Zu den letzten zehn Minuten springen",
+      "after": "Zu den Minuten nach dem Tornado springen"
+    },
+    "detail": {
+      "storm": "das Gewitter dreht sich, aber einen Tornado gibt es noch nicht",
+      "wind": "der Tornado hat begonnen, ist aber kaum zu sehen, weil er nur aus Wind besteht",
+      "funnel": "der Rüssel steht auf dem Boden",
+      "rope": "der Tornado wird dünner und biegt sich",
+      "after": "der Tornado ist weg, und das Gewitter zieht weiter"
+    }
+  },
+  "shown": {
+    "otherStorm": "ein anderes Gewitter",
+    "ring": "ein Ring aus Luft",
+    "drierAir": "derselbe Wind in trockenerer Luft",
+    "damperAir": "derselbe Wind in feuchterer Luft",
+    "ownVortex": "Ihr eigener Wirbel",
+    "elReno": "El Reno, 31. Mai 2013",
+    "house": "ein Haus im Wind"
+  },
+  "controls": {
+    "label": "Steuerung des Modells",
+    "watchOptions": {
+      "ride": "In den Tornado fliegen",
+      "end": "Die letzten zehn Minuten ansehen"
+    },
+    "momentOptions": {
+      "windOnly": "15:53 Uhr, nur Wind",
+      "thinFunnel": "16:02 Uhr, ein dünner Rüssel",
+      "cone": "16:11 Uhr, der volle Rüssel"
+    },
+    "standOptions": {
+      "inside": "Blick von innen",
+      "outside": "Blick von der Landstraße"
+    },
+    "recordOptions": {
+      "goshen": "Goshen County, 2009",
+      "elReno": "El Reno, 2013"
+    },
+    "signalOptions": {
+      "rain": "Regen",
+      "wind": "Wind"
+    },
+    "groups": {
+      "ride": "Den Flug vom Anfang noch einmal ansehen",
+      "moment": "Zeitpunkt auswählen",
+      "stand": "Standort auswählen",
+      "record": "Tornado auswählen",
+      "end": "Das Ende des Tornados ansehen",
+      "signal": "Auswählen, was das Radar zeigt"
+    },
+    "views": {
+      "clouds": {
+        "name": "Wolken",
+        "short": "Wolken",
+        "hint": "Die Wolken zeigen oder nur ihren Umriss"
+      },
+      "air": {
+        "name": "Luftströme",
+        "short": "Luft",
+        "hint": "Die warme Luft, die kühle Luft und den Ring mit dem stärksten Wind zeigen"
+      },
+      "radar": {
+        "name": "Radarbild",
+        "short": "Radar",
+        "hint": "Das Radarbild dieser Minute auf dem Boden zeigen"
+      },
+      "labels": {
+        "name": "Beschriftungen",
+        "short": "Namen",
+        "hint": "Namen der Teile zeigen (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Ortszeit",
+    "shown": "Hier zu sehen",
+    "wind": "Stärkster Wind am Boden",
+    "width": "Breite des Rüssels am Boden"
+  },
+  "ride": {
+    "height": "{{value}} über dem Boden",
+    "wind": "Wind: {{value}}"
+  },
+  "units": {
+    "aboutMetres": "etwa {{value}} m",
+    "kilometres": "{{value}} km",
+    "aboutKilometres": "etwa {{value}} km",
+    "kmh": "{{value}} km/h",
+    "aboutKmh": "etwa {{value}} km/h",
+    "none": "keine",
+    "unknown": "nicht berechnet",
+    "shear": "{{speed}} m/s, {{kmh}} km/h",
+    "fromCentre": "{{value}} m von der Mitte",
+    "aboutSeconds": "etwa {{value}} s",
+    "aboutMinutes": "etwa {{value}} min",
+    "degrees": "{{value}} °C",
+    "sameWind": "etwa {{value}} km/h, unverändert",
+    "push": "etwa {{value}} kg",
+    "storm": {
+      "ordinary": {
+        "name": "gewöhnliches Gewitter",
+        "rain": "zurück in den Aufwind",
+        "life": "höchstens eine Stunde"
+      },
+      "between": {
+        "name": "beides ist möglich",
+        "rain": "zum Teil in den Aufwind",
+        "life": "schwer zu sagen"
+      },
+      "supercell": {
+        "name": "Superzelle, sie dreht sich",
+        "rain": "neben den Aufwind",
+        "life": "mehr als eine Stunde"
+      }
+    },
+    "funnel": {
+      "ground": "reicht bis zum Boden",
+      "hangs": "endet {{value}} m über dem Boden"
+    },
+    "swirl": {
+      "thin": {
+        "name": "ein dünner Wirbel",
+        "middle": "steigt auf",
+        "width": "schmaler als an jenem Tag"
+      },
+      "hollow": {
+        "name": "ein breiter Wirbel",
+        "middle": "sinkt ab",
+        "width": "etwa wie an jenem Tag"
+      },
+      "several": {
+        "name": "mehrere Wirbel",
+        "middle": "sinkt bis zum Boden ab",
+        "width": "breiter als an jenem Tag"
+      }
+    },
+    "step": {
+      "none": "unterhalb der Skala",
+      "ef": "EF{{step}}"
+    },
+    "damage": {
+      "d0": "nichts ist kaputt",
+      "d1": "die ersten kleinen Schäden",
+      "d2": "Dachrinnen und einige Schindeln fehlen",
+      "d3": "Fenster und Glastüren sind zerbrochen",
+      "d4": "der Schornstein fällt, Teile des Dachs heben ab",
+      "d5": "das Haus verrutscht auf dem Fundament",
+      "d6": "der größte Teil des Dachs ist weg",
+      "d7": "die Außenwände stürzen um",
+      "d8": "nur die kleinen Räume in der Mitte stehen noch",
+      "d9": "alle Wände liegen am Boden",
+      "d10": "die Bodenplatte ist leer gefegt"
+    },
+    "sight": {
+      "low": "den Haken und beide Farben des Windes",
+      "middle": "verschwommen das Gewitter, das sich dreht",
+      "high": "nur den oberen Teil des Gewitters"
+    },
+    "record": {
+      "goshen": {
+        "width": "400 bis 600 m",
+        "wind": "223 km/h",
+        "rating": "EF2"
+      },
+      "elReno": {
+        "width": "4,2 km",
+        "wind": "über 460 km/h",
+        "rating": "EF3"
+      }
+    }
+  },
+  "chapters": {
+    "storm": {
+      "shear": "So viel schneller weht der Wind in 6 km Höhe",
+      "weak": "Kaum schneller",
+      "strong": "Viel schneller",
+      "kind": "Was entsteht",
+      "rain": "Der Regen fällt",
+      "life": "Wie lange es dauert",
+      "scale": "Gewitter, Landschaft und Tornado sind im selben Maßstab gezeichnet. Das echte Gewitter zog mit etwa 35 km/h nach Ostsüdosten, und unser Bild zieht mit ihm mit. Für eine Umdrehung braucht es 10 bis 20 Minuten, deshalb lassen wir es sich 30-mal so schnell drehen. Die genaue Form der Wolken haben wir selbst gezeichnet."
+    },
+    "spin": {
+      "ring": "Abstand des Luftrings von der Mitte",
+      "far": "Weit draußen",
+      "near": "Nah an der Mitte",
+      "speed": "Tempo des Rings",
+      "turn": "Zeit für eine Runde",
+      "scale": "Der Ring folgt einer einfachen Regel: Abstand mal Tempo bleibt immer gleich. In Wirklichkeit bremst die Reibung am Boden die Luft ein wenig. Von den Wolken sehen Sie nur den Umriss, damit die Luft darunter sichtbar wird, und diese Luft bewegt sich hier 10-mal so schnell wie im echten Gewitter. Die farbigen Ströme haben wir selbst gezeichnet."
+    },
+    "funnel": {
+      "spread": "Abstand zwischen Temperatur und Taupunkt",
+      "damp": "Feuchte Luft",
+      "dry": "Trockene Luft",
+      "base": "Höhe der Wolkenuntergrenze",
+      "funnel": "Der Rüssel",
+      "wind": "Wind am Boden",
+      "scale": "Den Rüssel zu diesem Regler berechnet ein einfaches Modell von uns. Es ist so eingestellt, dass bei 8 °C der Rüssel herauskommt, der um 16:11 Uhr gemessen wurde. Die Breiten zu den drei Uhrzeiten sind gemessen oder aus Fotos abgelesen. Was zwischen den gemessenen Minuten liegt, haben wir selbst gezeichnet."
+    },
+    "inside": {
+      "swirl": "Wie stark sich die Luft dreht",
+      "weak": "Schwach",
+      "strong": "Stark",
+      "middle": "Die Luft in der Mitte",
+      "width": "Breite",
+      "recordWidth": "Breite des starken Windes",
+      "recordWind": "Stärkster gemessener Wind",
+      "recordRating": "Einstufung",
+      "scale": "Ein klares Bild aus dem Inneren eines Tornados hat noch keine Kamera geliefert. Was Sie sehen, beruht auf dem Bericht von Will Keller und auf Radarmessungen, den Rest haben wir selbst gezeichnet. Am Regler stehen keine Zahlen, weil jedes Labor sie anders berechnet. El Reno steht hier unter dem Gewitter von Goshen County. Die 4,2 km sind echt, die Größe des Rüssels haben wir selbst gewählt."
+    },
+    "house": {
+      "gust": "Windgeschwindigkeit",
+      "low": "Schwerer Sturm",
+      "high": "Stärkste Tornados",
+      "step": "Einstufung des Schadens",
+      "seen": "Was zu sehen ist",
+      "push": "Druck auf einen Quadratmeter Wand",
+      "scale": "Dieses Haus stand nie hier. Es ist das typische Holzhaus aus der amtlichen amerikanischen Schadenstabelle, und am 5. Juni 2009 wurde kein einziges Haus zerstört. Ein schlecht gebautes Haus geht früher kaputt, ein gut gebautes später. Welches Teil zuerst wegfliegt und wie weit, haben wir selbst festgelegt."
+    },
+    "end": {
+      "width": "Breite des Rüssels am Boden",
+      "wind": "Stärkster Wind am Boden",
+      "scale": "Hier läuft die Uhr schneller: Zehn Minuten vergehen in weniger als einer halben Minute. Der Tornado selbst dreht sich in seinem echten Tempo. Für 16:21 und 16:29 Uhr gibt es Messungen. Wie sich das Seil dazwischen biegt, haben wir selbst gezeichnet."
+    },
+    "radar": {
+      "distance": "Entfernung des Radars",
+      "close": "Nah",
+      "away": "Weit weg",
+      "height": "Höhe des Strahls",
+      "width": "Breite des Strahls",
+      "sight": "Das Radar sieht",
+      "legend": {
+        "light": "leichter Regen",
+        "heavy": "starker Regen",
+        "hail": "Hagel",
+        "towards": "zum Radar hin",
+        "away": "vom Radar weg"
+      },
+      "scale": "Dieses Radarbild haben wir selbst gezeichnet, nach dem Vorbild des echten von jenem Nachmittag. Höhe und Breite des Strahls sind für den niedrigsten Strahl eines amerikanischen Wetterradars berechnet. Das Gewitter dreht sich hier 30-mal so schnell wie in Wirklichkeit."
+    }
+  },
+  "parts": {
+    "updraft": "Aufwind",
+    "anvil": "Amboss",
+    "flankingLine": "Flankenlinie",
+    "rain": "Regen und Hagel",
+    "windLadder": "Wind in jeder Höhe",
+    "tornado": "Tornado",
+    "inflow": "warme Luft",
+    "coolAir": "vom Regen gekühlte Luft",
+    "airRing": "Ring aus Luft",
+    "windRing": "stärkster Wind",
+    "wallCloud": "Wallcloud",
+    "cloudBase": "Wolkenuntergrenze",
+    "funnel": "Rüssel",
+    "rope": "Seil",
+    "radarTruck": "Radarwagen",
+    "highway": "Landstraße US 85",
+    "sinkingCore": "absinkende Luft",
+    "subvortex": "kleinerer Wirbel",
+    "dust": "Staub",
+    "elReno": "El Reno, 2013: 4,2 km",
+    "goshen": "Goshen County, 2009",
+    "roof": "Dach",
+    "innerRoom": "kleiner Raum in der Mitte",
+    "beam": "Radarstrahl",
+    "hook": "Hakenecho",
+    "couplet": "gegenläufige Winde"
+  },
+  "sections": {
+    "storm": {
+      "title": "Zuerst dreht sich das ganze Gewitter",
+      "p1": "Es ist der 5. Juni 2009, 16:11 Uhr, über der Prärie von Goshen County in Wyoming, im Westen der USA. Vor Ihnen steht ein ganzes Gewitter, etwa 13 km hoch. Der dünne Faden unter der dunklen Unterseite ist der Tornado. Von hier aus wirkt er winzig, aber unten am Boden weht sein Wind mit mehr als 200 km/h. Verletzt wurde an diesem Tag niemand. Forscher hatten das Gewitter mit Radarwagen, Messfahrzeugen und Wetterballons umstellt, und darum können wir diesen Tornado heute fast Minute für Minute verfolgen.",
+      "p2": "Ein solcher Tornado beginnt nicht mit einem Rüssel, sondern mit einem Gewitter, das sich als Ganzes dreht. Der Grund dafür ist der Wind. Am Boden war er an diesem Tag schwach, aber in 6 km Höhe wehte er etwa 30 Meter pro Sekunde schneller, also rund 110 km/h. Wenn sich die Luft oben schneller bewegt als unten, gerät sie ins Rollen wie ein liegender Baumstamm. Im Gewitter steigt nun warme Luft in einem kräftigen Strom auf, dem <strong>Aufwind</strong>, und der richtet die rollende Luft auf. Dadurch dreht sich jetzt der Aufwind selbst, 5 bis 10 km breit und in 10 bis 20 Minuten einmal herum. Die Pfeile neben dem Gewitter zeigen den Wind in jeder Höhe. Ziehen Sie am Regler, um zu ändern, wie viel schneller er oben weht.",
+      "p3": "Ist der Unterschied klein, steht das Gewitter aufrecht. Der Regen fällt dann in den Aufwind zurück und würgt ihn ab, deshalb ist ein solches Gewitter meist innerhalb einer Stunde vorbei. Ab etwa 15 bis 20 Metern pro Sekunde neigt der starke Höhenwind das Gewitter zur Seite. Nun fällt der Regen neben den Aufwind und stört ihn nicht mehr. Der Aufwind hält deshalb länger als eine Stunde durch, und er dreht sich. So ein Gewitter heißt <strong>Superzelle</strong>.",
+      "p4": "Dieses Gewitter drehte sich also schon lange, bevor es einen Tornado gab. Allerdings drehte es sich langsam, und zwar kilometerhoch über dem Boden. Ein Tornado dagegen dreht sich schnell und direkt am Boden. Wie wird aus dem einen das andere? Bevor Sie weiterlesen, können Sie auf „In den Tornado fliegen“ drücken und den Flug vom Anfang noch einmal ansehen."
+    },
+    "spin": {
+      "title": "Wie die Drehung an den Boden kommt",
+      "p1": "Jetzt ist es 15:50 Uhr, zwei Minuten vor dem Tornado. Von den Wolken haben wir nur einen dünnen Umriss gelassen, damit Sie sehen, wie sich die Luft darunter bewegt. Man könnte meinen, dass die Drehung des Gewitters einfach nach unten wächst, bis sie den Boden berührt. Aber die Luft im Aufwind hat erst angefangen, sich zu drehen, als sie schon aufstieg, und konnte deshalb keine Drehung an den Boden bringen. Dort unten muss sie also anderswo herkommen.",
+      "p2": "Sie kommt vor allem von der kühlen Seite des Gewitters. Regen und Hagel kühlen die Luft, durch die sie fallen, und weil kühle Luft schwerer ist, sinkt sie ab und breitet sich über dem Boden aus. Wo sie neben der warmen liegt, gerät die Luft noch einmal ins Rollen, und die absinkende Luft trägt diese Drehung bis ganz nach unten. Dort saugt der Aufwind sie an und zieht sie in die Höhe, und dadurch wird sie schnell. Das kennen Sie vom Eiskunstlauf: Wer bei der Pirouette die Arme anzieht, dreht sich schneller. Ziehen Sie am Regler, um einen Ring aus Luft zur Mitte zu holen.",
+      "p3": "Tausend Meter von der Mitte entfernt bewegt sich der Ring mit etwa 50 km/h, wie ein Auto in der Stadt, und braucht rund 7 Minuten für eine Runde. Bei 230 Metern, ungefähr dort, wo in diesem Tornado der stärkste Wind wehte, sind es etwa 220 km/h, und eine Runde dauert nur noch etwa 23 Sekunden. Einen zusätzlichen Schubs hat er dafür nicht gebraucht. Er ist nur deshalb schneller, weil er näher an der Mitte ist.",
+      "p4": "Meistens wird allerdings nichts daraus. Wird die Luft unter dem Regen zu kalt, ist sie so schwer, dass der Aufwind sie nicht heben kann. In diesem Gewitter war die Luft nahe der Mitte höchstens 3 °C kälter als die warme, und das war mild genug. Trotzdem bringen die meisten Superzellen, vielleicht 80 % oder mehr, nie einen Tornado hervor. Warum sich bei dem einen Gewitter ein Tornado bildet und beim nächsten nicht, kann niemand sicher sagen. Bei diesem geschah es. Gegen 15:52 Uhr war der Wind am Boden so stark, dass er als Tornado zählt. Nur hätte man einen Rüssel vergeblich gesucht. Warum?"
+    },
+    "funnel": {
+      "title": "Der Rüssel ist nur eine Wolke",
+      "p1": "Es ist 16:11 Uhr, und jetzt sieht der Tornado so aus, wie man ihn sich vorstellt: Ein dunkler Rüssel reicht von der Wolke bis zum Boden. Dunkel ist er, weil Sie in Richtung Sonne schauen und deshalb seine Schattenseite sehen. Aber was genau sehen Sie da? Der Wind kann es nicht sein, denn Luft ist unsichtbar, auch wenn sie noch so schnell ist. Der Rüssel ist eine Wolke, und wie jede Wolke besteht er aus winzigen Wassertropfen.",
+      "p2": "Er entsteht, weil der Luftdruck in der Mitte eines Tornados niedriger ist als ringsum. Luft, die dort hineinströmt, dehnt sich aus, und dabei kühlt sie ab. Ihr Wasserdampf wird dann zu Tröpfchen, genau wie weiter oben an der Unterseite der Wolke. Der <strong>Kondensationstrichter</strong>, wie der Rüssel auch heißt, ist also eigentlich die nach unten gezogene Wolkenunterseite. Wie weit er herunterreicht, hängt davon ab, wie feucht die Luft ist. Das verrät der <strong>Taupunkt</strong>, die Temperatur, auf die sich Luft abkühlen muss, damit sich Tröpfchen bilden. Je weiter der Taupunkt unter der Temperatur liegt, desto trockener ist die Luft. Ziehen Sie am Regler, um die Luft trockener zu machen.",
+      "p3": "Mit jedem Grad Abstand steigt die Wolkenuntergrenze um etwa 125 m, und der Rüssel steigt mit, bis er nicht mehr zum Boden reicht. Achten Sie aber auf den Wind am Boden: Der bleibt genau gleich. Ein Tornado kann also am Boden sein, obwohl sein Rüssel hoch darüber endet oder gar keiner zu sehen ist. Manchmal verrät ihn nur der aufgewirbelte Staub. Auch dieser Tornado begann ohne Rüssel. Drücken Sie nacheinander auf die drei Uhrzeiten, um zu sehen, wie es weiterging.",
+      "p4": "Um 15:53 Uhr besteht der Tornado nur aus Wind. Um 16:02 Uhr senkt sich ein dünner Rüssel herab, erreicht aber den Boden nicht und verschwindet bald wieder. Erst gegen 16:06 Uhr, 14 Minuten nach dem Wind, steht der Rüssel dauerhaft auf dem Boden, und um 16:11 Uhr ist er dort unten etwa 155 m breit. Selbst dann zeigt er nur einen Teil des Tornados, denn der stärkste Wind weht in einem Ring von etwa 400 m Durchmesser, weit außerhalb des Rüssels. Wer neben dem Rüssel steht, steht also noch mitten im Tornado. Und was würden Sie sehen, wenn Sie genau in der Mitte stünden?"
+    },
+    "inside": {
+      "title": "Wie ein Tornado von innen aussieht",
+      "p1": "Sie stehen mitten im Tornado und schauen senkrecht nach oben. Nur wenige Menschen haben berichtet, dass sie das erlebt haben. Einer von ihnen war Will Keller, ein Farmer aus Kansas. Am 22. Juni 1928 blickte er von der Tür seines Kellers aus nach oben, als ein Tornado direkt über ihm war. Er sagte, er habe eine runde Öffnung gesehen, 15 bis 30 m breit, die mindestens 800 m in die Höhe reichte. Ihre Wände bestanden aus kreisender Wolke, Blitze erhellten sie, und am Rand bildeten sich kleine Wirbel. Das ist die Erinnerung eines Mannes, der Angst hatte, und keine Messung. Deshalb haben wir sie hier mit dem verbunden, was Radarwagen gemessen haben.",
+      "p2": "Warum gibt es da überhaupt eine Öffnung? Am Boden strömt die Luft zur Mitte hin und steigt dann in Spiralen auf, aber nur in einem Ring. Weiter oben, in der Mitte dieses Rings, sinkt Luft ab, und deshalb bleibt es dort offen. Am schnellsten ist der Wind nicht oben an der Wolke, sondern nur einige Dutzend Meter über dem Boden, also dort, wo Häuser und Bäume stehen. Wie ein Tornado aussieht, hängt auch davon ab, wie stark sich die Luft dreht, verglichen damit, wie schnell sie einströmt. Drücken Sie auf „Blick von der Landstraße“, um ihn von außen zu sehen, und ziehen Sie dann am Regler.",
+      "p3": "Dreht sich die Luft nur schwach, entsteht ein einziger dünner Wirbel, in dem sie überall aufsteigt, auch in der Mitte. Dreht sie sich stärker, sinkt sie in der Mitte ab, und der Wirbel wird breiter. So war es an diesem Tag. Dreht sie sich noch stärker, sinkt die Luft bis ganz zum Boden ab, und der eine Wirbel zerfällt in mehrere kleinere, die umeinander kreisen. Wo so ein kleiner Wirbel vorbeikommt, addiert sich sein Wind zu dem des großen. Darum kann nach einem Tornado ein Haus verschwunden sein, während das Nachbarhaus noch steht.",
+      "p4": "Der Tornado in Goshen County war die ganze Zeit ein einziger Wirbel. Vier Jahre später, am 31. Mai 2013, vermaßen Radarwagen bei El Reno in Oklahoma einen Tornado, der mehrere hatte. Er war außerdem der breiteste Tornado, der je gemessen wurde, denn sein starker Wind reichte über 4,2 km. Drücken Sie auf „El Reno, 2013“, um beide im selben Maßstab zu vergleichen.",
+      "p5": "Bei El Reno war der Wind etwa doppelt so schnell wie hier, und trotzdem ist der Tornado nur eine Stufe höher eingestuft, EF3 statt EF2. Das klingt nach einem Fehler, ist aber keiner. Die Einstufung sagt nämlich nicht, wie schnell der Wind war, sondern was er zerstört hat, und bei El Reno standen ihm nur wenige Gebäude im Weg."
+    },
+    "house": {
+      "title": "Was der Wind mit einem Haus macht",
+      "p1": "Dieses Haus stand nie hier. Am 5. Juni 2009 zog der Tornado über offenes Grasland, knickte ein paar Strommasten um und zerbrach Fenster auf Farmen, aber er zerstörte kein einziges Haus. Wir haben ihm eines in den Weg gestellt, um zu zeigen, wie ein Tornado eingestuft wird. Es ist ein typisches amerikanisches Einfamilienhaus mit Holzwänden, einem Dach aus Holz und Bitumenschindeln darauf.",
+      "p2": "Nach einem Tornado gehen Fachleute seine Spur ab und sehen sich an, was kaputt ist. Für jede Art von Gebäude haben sie eine Tabelle, in der steht, bei welchem Wind welcher Schaden entsteht, und sie beurteilen auch, wie solide gebaut wurde. Daraus schließen sie, wie stark der Wind wahrscheinlich war. Das Ergebnis ist eine Stufe auf der <strong>Enhanced-Fujita-Skala</strong>, von EF0 bis EF5. In weiten Teilen Europas und in Japan gibt es eigene, ähnliche Skalen. Eine Einstufung ist also eine nachträgliche Schätzung und keine Messung. Ziehen Sie am Regler, um zu sehen, was die Tabelle über ein Haus wie dieses sagt.",
+      "p3": "Zuerst fliegen Dachrinnen und Schindeln weg, dann gehen die Fenster zu Bruch. Bei etwa 195 km/h reißt der Wind den größten Teil des Dachs ab, und bald danach stürzen die Außenwände um. Am Ende bleibt nur die nackte Bodenplatte übrig. Das geht so schnell, weil doppelt so starker Wind viermal so stark drückt. Bei 180 km/h lasten etwa 155 kg auf jedem Quadratmeter Wand. Außerdem zerrt der Wind an den Wänden auf der Rückseite und hebt das Dach an, und sobald ein Fenster oder das Garagentor bricht, drückt er auch noch von innen gegen das Dach.",
+      "p4": "Vielleicht haben Sie gehört, dass man vor einem Tornado die Fenster öffnen soll, damit sich der Druck ausgleicht. Tun Sie das bitte nicht. Es hilft nicht, es kostet Zeit, und es ist gefährlich, denn Häuser gehen durch den Wind kaputt und durch das, was er mitreißt. Zum Glück werden in den USA fast neun von zehn Tornados nur mit EF0 oder EF1 eingestuft. Haben Sie gesehen, was vom Haus am längsten stehen blieb? Es war der kleine Raum in der Mitte. Merken Sie ihn sich, wir kommen darauf zurück. Aber zuerst: Warum hört ein Tornado wieder auf?"
+    },
+    "end": {
+      "title": "Warum ein Tornado endet",
+      "p1": "Die Uhr zeigt 16:20, und der dunkle Rüssel ist weiß geworden. Es ist immer noch dieselbe Wolke, nur stehen Sie jetzt auf der anderen Seite, und die Sonne in Ihrem Rücken scheint sie an. Eine Minute später beginnt das Ende. Die Luft, die in den Tornado strömt, wird kälter, und weil kalte Luft schwerer ist, kann das Gewitter sie nicht mehr so leicht anheben.",
+      "p2": "Gleichzeitig wandert der Fuß des Tornados nach Südwesten und gerät so unter dem Aufwind heraus, der die ganze Zeit an ihm gezogen hat. Von unten fehlt dem Tornado nun der Nachschub und von oben der Zug. Der Rüssel wird immer dünner, er neigt sich, biegt sich und reißt schließlich ab. In dieser letzten Phase sieht er aus wie ein <strong>Seil</strong>, und auf Englisch heißt sie auch so: „rope“. Über die Einzelheiten diskutieren Forscher noch, aber dieser Tornado wurde bis zum Schluss vermessen. Drücken Sie auf „Die letzten zehn Minuten ansehen“.",
+      "p3": "Auch ein dünner Tornado ist ein Tornado und kann noch Schaden anrichten. Dieser war gegen 16:30 Uhr vorbei, nach etwa 38 Minuten, und das ist ein langes Leben: Die Hälfte aller Tornados in den USA dauert höchstens 3 Minuten. Zum Reagieren bleibt da kaum Zeit, und doch waren die Menschen hier schon 25 Minuten vor dem Beginn dieses Tornados gewarnt. Wie kann man vor einem Tornado warnen, den es noch gar nicht gibt?"
+    },
+    "radar": {
+      "title": "Wie das Radar einen Tornado kommen sieht",
+      "p1": "Jetzt sind Sie hoch über dem Gewitter, und die Uhr steht wieder auf 15:48, vier Minuten vor dem Tornado. Das bunte Bild zeigt, was ein Wetterradar sieht. Es sendet Funkwellen aus, und Regen und Hagel werfen einen kleinen Teil davon zurück. Die Warnung war schon um 15:27 Uhr herausgegangen, obwohl es noch keinen Tornado gab. Das geht, weil das Radar zeigt, wenn sich ein Gewitter dreht.",
+      "p2": "Wie gut es das erkennt, hängt von der Entfernung ab. Der Strahl geht fast geradeaus, während sich die Erde unter ihm wegkrümmt, und deshalb verläuft er immer höher über dem Boden. Nach 60 km ist er etwa 735 m hoch, nach 100 km etwa 1,5 km und nach 200 km etwa 4,1 km. Er wird auch breiter, und dadurch wird das Bild gröber. Ziehen Sie am Regler, um das Radar vom Gewitter zu entfernen.",
+      "p3": "Aus der Nähe bildet der Regen am Rand des Gewitters einen Haken. Das ist das <strong>Hakenecho</strong>, und es entsteht, weil die kreisende Luft den Regen um sich herumwickelt. Drücken Sie nun auf „Wind“. Grün heißt, dass sich die Tropfen auf das Radar zubewegen, und Rot, dass sie sich von ihm entfernen. Wo beide Farben direkt nebeneinanderliegen, dreht sich die Luft. Aus großer Entfernung ist beides nicht zu erkennen, nur noch ein Fleck. Das Wetterradar in Cheyenne war 65 km entfernt. Sein Strahl ging etwa auf Höhe der Wolkenuntergrenze am Tornado vorbei. Es sah also das Gewitter, das sich drehte, aber nicht den Tornado am Boden. Deshalb kamen die Forscher mit ihren Wagen so nah heran.",
+      "p4": "Eine Warnung bedeutet also, dass das Radar Anzeichen für einen Tornado zeigt oder dass jemand einen gesehen hat. Sie bedeutet nicht, dass er Sie auf jeden Fall trifft. In den USA bleiben den Menschen meist 8 bis 10 Minuten, und bei etwa 7 von 10 Warnungen kommt kein Tornado. Nehmen Sie die nächste trotzdem ernst, denn niemand weiß im Voraus, welche zutrifft. In anderen Ländern können Warnungen anders aussehen. Informieren Sie sich also schon jetzt, wie Ihr Wetterdienst warnt.",
+      "p5": "Wenn gewarnt wird oder Sie einen Tornado sehen, gehen Sie sofort in ein festes Gebäude, am besten in den Keller. Gibt es keinen, gehen Sie ins unterste Stockwerk, in einen kleinen Raum in der Mitte, der keine Fenster hat. Genau so ein Raum blieb in unserem Haus am längsten stehen. Halten Sie sich von Fenstern fern, kauern Sie sich hin und schützen Sie Ihren Kopf. Wohnwagen, Schuppen, Zelte und Autos sind nicht sicher. Wenn Sie im Auto sind, fahren Sie zum nächsten festen Gebäude. Schaffen Sie es nicht dorthin, bleiben Sie im Auto, ducken Sie sich unter die Fensterhöhe und schützen Sie Ihren Kopf, oder steigen Sie aus und legen Sie sich in einen Graben oder eine andere Senke. Suchen Sie niemals Schutz unter einer Brücke. Und warten Sie nicht, bis Sie einen Rüssel sehen. Der Tornado ist der Wind, und der kann zuerst da sein."
+    }
+  }
+}
