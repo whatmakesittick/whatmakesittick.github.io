@@ -13,7 +13,7 @@ import type {
 } from '../ids';
 import { minutesAt } from './clock';
 import { funnelAxisAt, headHeightM, touchesGround, wallDropM } from './funnel';
-import { HOUSE_AT, ROADSIDE_AT } from './layout';
+import { HOUSE_AT, RING_FROM, ROADSIDE_AT } from './layout';
 import { framePose, overHills, standingPose } from './pose';
 import { dayTornado } from './tornado';
 
@@ -47,10 +47,10 @@ const VIEWS: Readonly<Record<Exclude<CameraView, 'inside'>, View>> = {
     reach: FAR_REACH,
   },
   ring: {
-    wide: { x: [-1200, 1200], y: [-250, 1500], z: [-1000, 1000] },
-    tall: { x: [-1050, 1050], y: [-400, 1900], z: [-850, 850] },
-    from: { deg: 150, rise: 0.34 },
-    eyeM: 40,
+    wide: { x: [-1000, 1000], y: [60, 2760], z: [-1000, 1000] },
+    tall: { x: [-1000, 1000], y: [-360, 3340], z: [-1000, 1000] },
+    from: RING_FROM,
+    eyeM: 3240,
     reach: USUAL_REACH,
   },
   funnel: {
