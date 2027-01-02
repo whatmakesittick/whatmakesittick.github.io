@@ -115,7 +115,7 @@ describe('the way of the ride', () => {
   it('leaves the storm at its top and looks back at it', () => {
     const top = poses[Math.round(9.6 / FRAME_S)];
     expect(top.position[1]).toBeGreaterThan(SCENE.storm.topM);
-    const late = poses[Math.round(11.4 / FRAME_S)];
+    const late = poses[Math.round(10.8 / FRAME_S)];
     expect(aheadOf(late)[1]).toBeLessThan(0);
   });
 

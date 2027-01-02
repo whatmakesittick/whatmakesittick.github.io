@@ -10,11 +10,13 @@ export interface Shot {
   readonly eyeM: number;
   readonly rise: number;
   readonly margin: number;
+  readonly ground?: number;
 }
 
 const FARTHEST_M = 200_000;
 const HALVINGS = 46;
 const UP: Point = [0, 1, 0];
+const LEAST_AWAY_M = 0.5;
 const SIGHT = { checks: 120, until: 0.9, overSubjectM: 15, clearM: 1 } as const;
 
 export function minus(a: Point, b: Point): Point {
@@ -87,22 +89,38 @@ export function overHills(pose: Pose, subject: Plan, landAt: LandAt): Pose {
   return { ...pose, position: [x, Math.max(y, ...needed), z] };
 }
 
+function aimOverGround(
+  { box, ground }: Shot,
+  eyeY: number,
+  away: number,
+  steepest: number,
+): number | null {
+  if (ground === undefined) return null;
+  const nearest = away - Math.hypot(box.x[1] - box.x[0], box.z[1] - box.z[0]) / 2;
+  if (nearest < LEAST_AWAY_M) return null;
+  const wanted = Math.atan(steepest * (1 - 2 * ground));
+  const allowed = Math.atan(steepest) - Math.atan((eyeY - box.y[0]) / nearest);
+  return eyeY + Math.tan(Math.min(wanted, allowed)) * away;
+}
+
 export function framePose(shot: Shot, slopes: FramingSlopes, landAt: LandAt): Pose {
   const { box, fromDeg, eyeM, rise, margin } = shot;
-  const target = middleOf(box);
+  const middle = middleOf(box);
   const corners = cornersOf(box);
   const [east, south]: Plan = towardsBearing(fromDeg);
   const inside = { horizontal: slopes.horizontal / margin, vertical: slopes.vertical / margin };
   const poseFrom = (away: number): Pose => {
-    const [x, z] = [target[0] + east * away, target[2] + south * away];
-    return { position: [x, landAt(x, z) + eyeM + rise * away, z], target, zoom: 1 };
+    const [x, z] = [middle[0] + east * away, middle[2] + south * away];
+    const eyeY = landAt(x, z) + eyeM + rise * away;
+    const aimY = aimOverGround(shot, eyeY, away, inside.vertical) ?? middle[1];
+    return { position: [x, eyeY, z], target: [middle[0], aimY, middle[2]], zoom: 1 };
   };
   const fits = (away: number) => corners.every((corner) => isSeen(poseFrom(away), corner, inside));
   let [low, high] = [0, FARTHEST_M];
   for (let step = 0; step < HALVINGS; step += 1) {
-    const middle = (low + high) / 2;
-    if (fits(middle)) high = middle;
-    else low = middle;
+    const away = (low + high) / 2;
+    if (fits(away)) high = away;
+    else low = away;
   }
   return poseFrom(high);
 }
