@@ -239,10 +239,13 @@ export function buildGround(
     };
     return mesh;
   });
-  add('debris', debrisGeometry(DEBRIS[quality]), {
+  const debris = debrisGeometry(DEBRIS[quality]);
+  add('debris', debris, {
     vertexShader: DEBRIS_VERTEX,
     fragmentShader: GRASS_FRAGMENT,
-  });
+  }).onBeforeRender = (_renderer, _scene, camera) => {
+    debris.instanceCount = looksDown(camera as PerspectiveCamera) ? DEBRIS[quality] : 0;
+  };
   const hang = async (
     uniform: IUniform<Texture>,
     image: ImageBitmap,

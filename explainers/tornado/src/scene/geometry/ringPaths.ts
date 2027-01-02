@@ -1,7 +1,7 @@
 import { clamp, smoothstep } from '@core/math';
+import { TOWER } from '../../model/layout';
 import { HEAD } from '../parts/skyState';
 import type { StormState } from '../parts/skyState';
-import { TOWER } from '../parts/stormShape';
 import { MIX, onArc } from './airFamily';
 import type { Family, Spot } from './airFamily';
 import { coolSideM } from './front';
@@ -55,11 +55,11 @@ function warmWind(_storm: StormState, spot: Spot): Spot {
   const outside = smoothstep(r, COLUMN.edgeM * 2, COLUMN.edgeM * 4);
   const [alongEast, alongSouth] = alongFront(spot, wind, -1);
   const leans = smoothstep(spot[1], LEANS.from, LEANS.to) * LEANS.ms;
-  const far = hypot(...TOWER.from);
+  const far = hypot(...TOWER.at);
   return [
-    wind[0] + (alongEast - wind[0]) * outside + (TOWER.from[0] / far) * leans,
+    wind[0] + (alongEast - wind[0]) * outside + (TOWER.at[0] / far) * leans,
     liftAt(spot) * COLUMN.riseMs * (0.35 + 0.65 * smoothstep(spot[1], 60, 700)),
-    wind[1] + (alongSouth - wind[1]) * outside + (TOWER.from[1] / far) * leans,
+    wind[1] + (alongSouth - wind[1]) * outside + (TOWER.at[1] / far) * leans,
   ];
 }
 

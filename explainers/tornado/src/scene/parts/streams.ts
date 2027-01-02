@@ -18,13 +18,13 @@ import type { Camera, IUniform, WebGLRenderer } from 'three';
 import { clamp } from '@core/math';
 import { seededRandom } from '@core/random';
 import type { Steps } from '@core/scene/pacing';
+import { TOWER, WIND_ALOFT } from '../../model/layout';
 import { LAYERS } from '../constants';
 import { airPathSteps } from '../geometry/airPaths';
 import type { AirPaths, Scheme } from '../geometry/airPaths';
 import { STREAM_FRAGMENT, STREAM_VERTEX } from '../shaders/streamShader';
 import type { Quality } from './clouds';
 import type { SkyState, StormState } from './skyState';
-import { TOWER, WIND } from './stormShape';
 
 const RIBBONS = {
   software: { flow: 900, ring: 70, sinking: 10, pieces: 8, leastPixels: 1.1 },
@@ -139,7 +139,7 @@ export class Streams {
         uLeast: { value: ribbons.leastPixels },
         uNear: { value: 1 },
         uEnd: { value: storm.anvilM * ENDS },
-        uTower: { value: new Vector4(...TOWER.from, ...WIND) },
+        uTower: { value: new Vector4(...TOWER.at, ...WIND_ALOFT) },
       },
       transparent: true,
       depthWrite: false,

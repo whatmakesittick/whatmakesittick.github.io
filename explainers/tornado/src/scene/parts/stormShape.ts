@@ -1,7 +1,8 @@
 import { lerp, smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
+import { TOWER, WIND_ALOFT } from '../../model/layout';
 import { LOBES } from '../shaders/bakeShader';
-import { HEAD, supercellShare } from './skyState';
+import { supercellShare } from './skyState';
 import type { StormState } from './skyState';
 
 export type Lobe = readonly [x: number, y: number, z: number, radius: number];
@@ -16,9 +17,6 @@ const SHELF = 1.6;
 const SMOOTH = { to: 0.45, from: 0.7 } as const;
 
 const LEAN = { upright: 0.02, perMs: 0.008 } as const;
-
-export const TOWER = { from: [HEAD[0] + 1550, HEAD[1] - 1750], radiusM: 3300 } as const;
-export const WIND = [0.955, -0.296] as const;
 
 export function leanOf(storm: StormState): number {
   return lerp(LEAN.upright, LEAN.perMs * storm.shearMs, supercellShare(storm));
@@ -40,9 +38,9 @@ function turrets(storm: StormState, random: () => number): Lobe[] {
     const y = baseM + up * high;
     const drift = lean * (y - baseM);
     return [
-      TOWER.from[0] + WIND[0] * drift + Math.cos(turn) * out,
+      TOWER.at[0] + WIND_ALOFT[0] * drift + Math.cos(turn) * out,
       y,
-      TOWER.from[1] + WIND[1] * drift + Math.sin(turn) * out,
+      TOWER.at[1] + WIND_ALOFT[1] * drift + Math.sin(turn) * out,
       radius,
     ];
   });
@@ -63,9 +61,9 @@ function flank(storm: StormState, random: () => number): Lobe[] {
       (0.85 + 0.3 * random());
     const at = 900 + 9800 * away;
     return [
-      TOWER.from[0] - 2400 - 0.34 * at + (random() - 0.5) * 900,
+      TOWER.at[0] - 2400 - 0.34 * at + (random() - 0.5) * 900,
       baseM + radius * (step === 0 ? 0.2 : 0.5) + (tall * step) / PER_TOWER,
-      TOWER.from[1] + 2900 + 0.94 * at + (random() - 0.5) * 900,
+      TOWER.at[1] + 2900 + 0.94 * at + (random() - 0.5) * 900,
       radius,
     ];
   });
@@ -74,7 +72,7 @@ function flank(storm: StormState, random: () => number): Lobe[] {
 function dome(storm: StormState): Lobe[] {
   const { baseM, topM } = storm;
   const drift = leanOf(storm) * (topM - baseM);
-  const [x, z] = [TOWER.from[0] + WIND[0] * drift, TOWER.from[1] + WIND[1] * drift];
+  const [x, z] = [TOWER.at[0] + WIND_ALOFT[0] * drift, TOWER.at[1] + WIND_ALOFT[1] * drift];
   const grown = lerp(0.6, 1, supercellShare(storm));
   return [
     [x - 300, topM - 900, z + 200, 2300 * grown],

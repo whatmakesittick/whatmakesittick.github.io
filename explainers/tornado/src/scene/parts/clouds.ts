@@ -19,6 +19,7 @@ import {
 } from 'three';
 import type { Camera, IUniform, WebGLRenderer } from 'three';
 import { lerp, smoothstep } from '@core/math';
+import { TOWER, WIND_ALOFT } from '../../model/layout';
 import type { Compiling } from '../linking';
 import { LAYERS, towards } from '../constants';
 import type { LandUniforms } from '../geometry/prairie';
@@ -47,7 +48,7 @@ import {
   wallWideM,
 } from './skyState';
 import type { SkyState } from './skyState';
-import { TOWER, WIND, leanOf, stormLobes } from './stormShape';
+import { leanOf, stormLobes } from './stormShape';
 import { Volume } from './volume';
 
 export type Quality = 'software' | 'small' | 'full';
@@ -275,7 +276,7 @@ export class Clouds {
       uStorm: { value: null as unknown },
       uLit: { value: null as unknown },
       uLobes: { value: lobes },
-      uTower: { value: new Vector4(...TOWER.from, ...WIND) },
+      uTower: { value: new Vector4(...TOWER.at, ...WIND_ALOFT) },
       uUp: { value: new Vector4() },
       uAnvil: { value: new Vector4() },
       uRain: { value: new Vector4() },
@@ -706,7 +707,7 @@ export class Clouds {
     const flash = this.rideSeconds === null ? flashAt(this.seconds) : rideFlashAt(this.rideSeconds);
     const outside = uInside.value ? FLASH.inside : FLASH.tower;
     const form = inRide ? FLASH.ride : outside;
-    const [fromX, fromZ] = uInside.value ? [x, z] : TOWER.from;
+    const [fromX, fromZ] = uInside.value ? [x, z] : TOWER.at;
     const from = [fromX, form.fromM + (inRide ? y : 0), fromZ] as const;
     const share = this.shown?.storm.flashes ?? 0;
     const place = flashPlace(flash, from, form.outM, form.highM);

@@ -2,10 +2,11 @@ import { clamp, smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
 import { runNow } from '@core/scene/pacing';
 import type { Steps } from '@core/scene/pacing';
+import { TOWER, WIND_ALOFT } from '../../model/layout';
 import { HEAD } from '../parts/skyState';
 import type { StormState } from '../parts/skyState';
 import { supercellShare } from '../parts/skyState';
-import { TOWER, WIND, leanOf } from '../parts/stormShape';
+import { leanOf } from '../parts/stormShape';
 import { MIX, onArc } from './airFamily';
 import type { Family, FamilyId, Spot, Streams } from './airFamily';
 import { RING_FAMILIES } from './ringPaths';
@@ -37,7 +38,7 @@ const ALOFT = { ms: 42, spreadMs: 36 } as const;
 
 function updraftAt(storm: StormState, y: number): readonly [number, number] {
   const drift = leanOf(storm) * (y - storm.baseM);
-  return [TOWER.from[0] + WIND[0] * drift, TOWER.from[1] + WIND[1] * drift];
+  return [TOWER.at[0] + WIND_ALOFT[0] * drift, TOWER.at[1] + WIND_ALOFT[1] * drift];
 }
 
 function warmWind(storm: StormState, [x, y, z]: Spot): Spot {
@@ -59,9 +60,9 @@ function warmWind(storm: StormState, [x, y, z]: Spot): Spot {
   const radial = pull + hold + out;
   const along = high * ALOFT.ms * turning;
   return [
-    (east / r) * radial + (south / r) * spin + WIND[0] * along,
+    (east / r) * radial + (south / r) * spin + WIND_ALOFT[0] * along,
     lift,
-    (south / r) * radial - (east / r) * spin + WIND[1] * along,
+    (south / r) * radial - (east / r) * spin + WIND_ALOFT[1] * along,
   ];
 }
 
@@ -106,9 +107,9 @@ function rainWind(_storm: StormState, [x, y, z]: Spot): Spot {
   const low = 1 - smoothstep(y, 250, 1700);
   const spread = 7 * low;
   return [
-    (east / r) * spread + RAIN.drift[0] * low + 6 * (1 - low) * WIND[0],
+    (east / r) * spread + RAIN.drift[0] * low + 6 * (1 - low) * WIND_ALOFT[0],
     y > 190 ? -(5 + 8 * smoothstep(y, 200, 1500)) : 0,
-    (south / r) * spread + RAIN.drift[1] * low + 6 * (1 - low) * WIND[1],
+    (south / r) * spread + RAIN.drift[1] * low + 6 * (1 - low) * WIND_ALOFT[1],
   ];
 }
 

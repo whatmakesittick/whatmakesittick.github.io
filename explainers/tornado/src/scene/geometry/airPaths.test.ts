@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { TOWER } from '../../model/layout';
 import { MATURE } from '../parts/skyState';
-import { TOWER } from '../parts/stormShape';
 import { airPaths } from './airPaths';
 import type { Streams } from './airFamily';
 import type { AirPaths } from './airPaths';
@@ -28,7 +28,7 @@ describe('airPaths', () => {
     expect(arrived.length).toBeGreaterThan(rising.length * 0.8);
     arrived.forEach((path) => {
       expect(path[0][1]).toBeLessThan(1200);
-      expect(path[path.length - 1][0]).toBeGreaterThan(TOWER.from[0]);
+      expect(path[path.length - 1][0]).toBeGreaterThan(TOWER.at[0]);
     });
   });
 
@@ -36,7 +36,7 @@ describe('airPaths', () => {
     const turns = pathsOf(paths, 'warm').map((path) =>
       path.slice(1).reduce((sum, [x, y, z], index) => {
         const [fromX, , fromZ] = path[index];
-        const [east, south] = [fromX - TOWER.from[0], fromZ - TOWER.from[1]];
+        const [east, south] = [fromX - TOWER.at[0], fromZ - TOWER.at[1]];
         const inside = y > 1500 && y < 7000 ? 1 : 0;
         return sum + inside * (south * (x - fromX) - east * (z - fromZ));
       }, 0),

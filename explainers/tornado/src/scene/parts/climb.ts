@@ -1,8 +1,9 @@
 import { clamp, lerp, smoothstep } from '@core/math';
+import { stormAxisAt } from '../../model/layout';
 import type { Pair, Triple } from '../constants';
 import { HEAD, funnelTopM } from './skyState';
 import type { SkyState } from './skyState';
-import { TOWER, WIND, leanOf } from './stormShape';
+import { leanOf } from './stormShape';
 
 export interface Interior {
   readonly ceilingM: number;
@@ -18,7 +19,6 @@ const BRIGHTENS = 0.5;
 const DEEP_IN = 0.55;
 const LEAST_RADIUS_M = 20;
 const SHAFT = { from: 0.9, reachM: 2500, roomM: 120, overTopM: 1400 } as const;
-const INTO_TOWER = { from: 800, to: 5000 } as const;
 
 function lightUnder(ceilingM: number, { storm }: SkyState): number {
   const { fromM, toM } = DARKENS;
@@ -40,15 +40,6 @@ function funnelAt({ funnel }: SkyState, share: number): { radiusM: number; axis:
   };
 }
 
-function towerAxisAt({ storm }: SkyState, heightM: number): Pair {
-  const into = smoothstep(heightM, INTO_TOWER.from, INTO_TOWER.to);
-  const drift = leanOf(storm) * max(0, heightM - storm.baseM);
-  return [
-    lerp(HEAD[0], TOWER.from[0] + WIND[0] * drift, into),
-    lerp(HEAD[1], TOWER.from[1] + WIND[1] * drift, into),
-  ];
-}
-
 export function interiorAt([x, y, z]: Triple, state: SkyState): Interior | null {
   const { baseM, topM } = state.storm;
   const share = clamp(y / funnelTopM(state), 0, 1);
@@ -62,7 +53,7 @@ export function interiorAt([x, y, z]: Triple, state: SkyState): Interior | null 
     const entered = smoothstep(deep, 0, DEEP_IN);
     return { ceilingM, light: light * lerp(LIGHT.atWall, 1, entered), shift: [0, 0] };
   }
-  const axis = towerAxisAt(state, y);
+  const axis = stormAxisAt(leanOf(state.storm), baseM, y);
   const off: Pair = [x - axis[0], z - axis[1]];
   const away = hypot(...off);
   if (y > topM + SHAFT.overTopM || away > SHAFT.reachM) return null;
