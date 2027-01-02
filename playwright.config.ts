@@ -21,6 +21,7 @@ const SOFTWARE_WEBGL_FLAGS = [
 
 export default defineConfig({
   testDir: 'e2e',
+  testIgnore: 'tools/**',
   timeout: TEST_TIMEOUT_MS,
   fullyParallel: true,
   forbidOnly: IS_CI,
