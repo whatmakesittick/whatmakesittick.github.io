@@ -376,7 +376,10 @@ into a solid with `sampleProfile` and `latheAlongX`; `geometry/extrude.ts` raise
 a plan outline in x and z between two heights with `extrudePlan`, runs a side
 profile in z and y along the x axis with `extrudeProfileAlongX`, and draws the
 outlines with `roundedRectShape`, `roundedRectHole`, `planShape` and `planHole`;
-`geometry/box.ts` makes an axis-aligned `box` from its bounds; `whenIdle` in
+`geometry/box.ts` makes an axis-aligned `box` from its bounds;
+`geometry/fullscreen.ts` has the one `coveringTriangle` for full-screen passes;
+`geometry/packedGrid.ts` unpacks a square grid of whole numbers, such as land
+heights, from base64 with `readPackedGrid`; `whenIdle` in
 `warmUp.ts` runs a task in idle time, such as an assembly's warm-up, and returns
 its cancel, and `compileHidden` next to it compiles each material of the hidden
 parts once. `applyLights` in `lighting.ts` sets the `key`, `fill` and `rim` lights
