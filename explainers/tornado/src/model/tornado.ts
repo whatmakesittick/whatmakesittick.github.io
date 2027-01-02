@@ -2,7 +2,7 @@ import { lerp, smoothstep } from '@core/math';
 import type { TornadoInputs, TornadoReading } from '../ids';
 import { MOMENTS, minutesAt } from './clock';
 import { GUST_RANGE } from './damage';
-import { DAY_SPREAD_C, funnelInAir, headOf, tipOfReach, touchesGround } from './funnel';
+import { DAY_SPREAD_C, funnelInAir, headOf, tipOfReach } from './funnel';
 import { CALM_MS, measuredAt, motionAt } from './minutes';
 import { DAY_BASE_M, formOf } from './storm';
 import { DAY_HOLLOW, DAY_SWIRL, swirlShape } from './vortex';
@@ -10,6 +10,7 @@ import { DAY_SHEAR_MS } from './wind';
 
 const DUST_OVER_RING = 0.75;
 const NEEDS_FORM = { from: 0.5, full: 0.95 } as const;
+const LAST_TRACE = 0.1;
 const HOUSE_DUST = { calm: 0.45, wild: 1, wideM: 700 } as const;
 
 export const EL_RENO = { widthM: 4200, windMs: 130, baseM: 900 } as const;
@@ -110,8 +111,8 @@ export function tornadoOf(inputs: TornadoInputs, unit: number): TornadoReading {
   }
 }
 
-export function groundWidthM(tornado: TornadoReading): number {
-  return touchesGround(tornado) ? tornado.footM : 0;
+export function groundWidthM({ tipM, body, footM }: TornadoReading): number {
+  return tipM <= 0 && body > LAST_TRACE ? footM : 0;
 }
 
 export const DAY_CONE = dayTornado(MOMENTS.cone);

@@ -71,8 +71,9 @@ describe('the timeline', () => {
     OTHERS.forEach((picture, index) => {
       const key = `shown.${shown[index]}`;
       expect(t(key)).not.toBe(key);
-      expect(formatPhase(60, picture)).toBe(t(key));
-      expect(describePhase(60, picture)).toBe(t(key));
+      const text = shown[index] === 'ring' ? `16:16 · ${t(key)}` : t(key);
+      expect(formatPhase(60, picture)).toBe(text);
+      expect(describePhase(60, picture)).toBe(text);
     });
   });
 

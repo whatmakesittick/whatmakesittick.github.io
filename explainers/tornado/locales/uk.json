@@ -120,6 +120,7 @@
   },
   "units": {
     "aboutMetres": "близько {{value}} м",
+    "metres": "{{value}} м",
     "kilometres": "{{value}} км",
     "aboutKilometres": "близько {{value}} км",
     "kmh": "{{value}} км/год",
