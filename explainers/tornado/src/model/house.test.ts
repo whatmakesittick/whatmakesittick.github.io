@@ -3,6 +3,7 @@ import { PIECE_KIND_IDS } from '../ids';
 import type { PieceKind } from '../ids';
 import { GUST_RANGE, QUIET_GUST_KMH } from './damage';
 import {
+  FLIGHT_KMH,
   HOUSE,
   HOUSE_PIECES,
   HOUSE_WIND_DEG,
@@ -43,6 +44,7 @@ describe('the house', () => {
     expect([lost('truss', 180), lost('truss', 196)]).toEqual([0, 1]);
     expect([lost('outerWall', 196), lost('outerWall', 212)]).toEqual([0, 1]);
     expect([lost('innerWall', 245), lost('roomWall', 245)]).toEqual([1, 0]);
+    expect(lost('innerWall', 245 - FLIGHT_KMH)).toBe(1);
     expect(lost('roomWall', 274)).toBe(1);
   });
 
@@ -78,6 +80,6 @@ describe('the house', () => {
 
   it('knows when there is a roof to label and when the small room stands alone', () => {
     expect([roofStands(180), roofStands(200)]).toEqual([true, false]);
-    expect([200, 245, 280].map(roomStandsAlone)).toEqual([false, true, false]);
+    expect([220, 245, 280].map(roomStandsAlone)).toEqual([false, true, false]);
   });
 });

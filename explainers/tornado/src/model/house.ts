@@ -43,7 +43,7 @@ const FATES: Readonly<Record<PieceKind, Fate>> = {
   truss: { fails: [184, 195], lands: [16, 30], hopM: 3.2, turns: 1 },
   gable: { fails: [198, 209], lands: [8, 15], hopM: 1, turns: 0.5 },
   outerWall: { fails: [200, 211], lands: [5, 13], hopM: 0.4, turns: 0.5 },
-  innerWall: { fails: [230, 244], lands: [7, 15], hopM: 0.4, turns: 0.5 },
+  innerWall: { fails: [220, 231], lands: [7, 15], hopM: 0.4, turns: 0.5 },
   roomWall: { fails: [260, 273], lands: [8, 16], hopM: 0.5, turns: 0.5 },
 };
 
@@ -249,5 +249,5 @@ export function roofStands(gustKmh: number): boolean {
 }
 
 export function roomStandsAlone(gustKmh: number): boolean {
-  return gustKmh >= FATES.outerWall.fails[1] && gustKmh < FATES.roomWall.fails[0];
+  return gustKmh >= FATES.innerWall.fails[1] && gustKmh < FATES.roomWall.fails[0];
 }
