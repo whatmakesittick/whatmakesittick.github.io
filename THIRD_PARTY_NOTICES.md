@@ -181,3 +181,16 @@ All released under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
 
 `pictures.data.ts` in `explainers/volcano/src/scene/geometry/` is generated from them by
 `scripts/volcano-data/pictures.py`, which scales them down and turns rock and lava into shades of grey.
+
+## Land and grass of the tornado
+
+Heights of the land in Goshen County, Wyoming: the 3D Elevation Program of the U.S. Geological Survey, in the public domain.
+The colours contain modified Copernicus Sentinel data 2019.
+
+`prairie.data.ts` and `prairieTones.data.ts` in `explainers/tornado/src/scene/geometry/` are generated from them by
+`scripts/tornado-data/build.py`. The heights were reduced, and the pictures were cleaned of clouds and made greener, see
+`scripts/tornado-data/README.md`.
+
+The picture of the grass in `pictures.data.ts` in the same folder is "Grass Ground" by Charlotte Baglioni from Poly Haven
+(https://polyhaven.com/a/grass_ground), released under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), scaled
+down.

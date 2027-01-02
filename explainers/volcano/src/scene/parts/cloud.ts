@@ -18,7 +18,7 @@ import {
 import type { WebGLRenderer } from 'three';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { LAYERS, METRE } from '../constants';
-import { coveringTriangle } from '../geometry/fullscreen';
+import { coveringTriangle } from '@core/scene/geometry/fullscreen';
 import { FLAT_VERTEX, LAID_FRAGMENT, LAID_VERTEX, MARCH_FRAGMENT } from '../shaders/cloudShader';
 import { COLUMN_FRAGMENT } from '../shaders/columnShader';
 import { cloudRoom } from './cloudShape';

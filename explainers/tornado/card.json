@@ -1,0 +1,5 @@
+{
+  "preset": "inside",
+  "calls": [["setStand", "outside"]],
+  "phase": [50, 51.5]
+}

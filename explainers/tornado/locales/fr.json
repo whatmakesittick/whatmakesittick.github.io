@@ -1,0 +1,359 @@
+{
+  "meta": {
+    "title": "Comment se forme une tornade",
+    "eyebrow": "Comté de Goshen, Wyoming, 5 juin 2009",
+    "tagline": "En juin 2009, des chercheurs ont encerclé un orage au Wyoming et mesuré une tornade du début à la fin. Faites-en le tour, regardez à l’intérieur et découvrez d’où vient son vent.",
+    "description": "Faites le tour d’une vraie tornade en 3D, regardez à l’intérieur et découvrez pourquoi son vent soufflait déjà au sol 14 minutes avant l’entonnoir.",
+    "summary": "Le vent de cette tornade soufflait déjà au sol 14 minutes avant l’entonnoir. Faites-en le tour, regardez dedans et découvrez ce qui la fait tourner.",
+    "socialAlt": "Une tornade blanche sous un nuage d’orage sombre, au bout d’une route qui traverse la prairie verte, à côté du titre « Comment se forme une tornade »"
+  },
+  "stage": {
+    "label": "Modèle interactif de l’orage et de la tornade du 5 juin 2009 au-dessus de la prairie du Wyoming",
+    "gauge": "Valeurs du modèle"
+  },
+  "gauge": {
+    "wind": "Vent",
+    "width": "Entonnoir",
+    "chart": "Deux courbes, de 15 h 30 à 16 h 36. À partir de 15 h 52, le vent près du sol est assez fort pour qu’on parle de tornade. L’entonnoir ne touche le sol qu’à partir de 16 h 06. À 16 h 30, la tornade est terminée. Les points marquent l’instant affiché."
+  },
+  "timeline": {
+    "label": "Déroulement de la tornade",
+    "phases": "Aller à une étape de l’après-midi",
+    "speed": "Vitesse de lecture",
+    "describe": "{{time}} : {{detail}}",
+    "speedValue": "×{{factor}}",
+    "speedDescribe": "{{factor}} fois la vitesse normale",
+    "phase": {
+      "storm": "Orage",
+      "wind": "Vent seul",
+      "funnel": "Entonnoir",
+      "rope": "Corde",
+      "after": "Après"
+    },
+    "jump": {
+      "storm": "Aller à l’orage, avant la tornade",
+      "wind": "Aller à la première minute de la tornade, quand elle n’est encore que du vent",
+      "funnel": "Aller au moment où l’entonnoir atteint le sol",
+      "rope": "Aller aux dix dernières minutes",
+      "after": "Aller aux minutes qui suivent la tornade"
+    },
+    "detail": {
+      "storm": "l’orage tourne, mais il n’y a pas encore de tornade",
+      "wind": "la tornade a commencé, mais on la voit à peine, car elle n’est encore que du vent",
+      "funnel": "l’entonnoir touche le sol",
+      "rope": "la tornade s’amincit et se courbe",
+      "after": "la tornade a disparu et l’orage poursuit sa route"
+    }
+  },
+  "shown": {
+    "otherStorm": "un autre orage",
+    "ring": "un anneau d’air",
+    "drierAir": "le même vent dans un air plus sec",
+    "damperAir": "le même vent dans un air plus humide",
+    "ownVortex": "votre tourbillon",
+    "elReno": "El Reno, 31 mai 2013",
+    "house": "une maison dans le vent"
+  },
+  "controls": {
+    "label": "Commandes du modèle",
+    "watchOptions": {
+      "ride": "Entrer dans la tornade",
+      "end": "Voir les dix dernières minutes"
+    },
+    "momentOptions": {
+      "windOnly": "15 h 53, vent seul",
+      "thinFunnel": "16 h 02, entonnoir mince",
+      "cone": "16 h 11, entonnoir complet"
+    },
+    "standOptions": {
+      "inside": "Vue de l’intérieur",
+      "outside": "Vue depuis la route"
+    },
+    "recordOptions": {
+      "goshen": "Comté de Goshen, 2009",
+      "elReno": "El Reno, 2013"
+    },
+    "signalOptions": {
+      "rain": "Pluie",
+      "wind": "Vent"
+    },
+    "groups": {
+      "ride": "Revoir le vol du début",
+      "moment": "Choisir un moment de l’après-midi",
+      "stand": "Choisir d’où regarder",
+      "record": "Choisir une tornade",
+      "end": "Voir la fin de la tornade",
+      "signal": "Choisir ce que montre le radar"
+    },
+    "views": {
+      "clouds": {
+        "name": "Nuages",
+        "short": "Nuages",
+        "hint": "Afficher les nuages, ou seulement leur contour"
+      },
+      "air": {
+        "name": "Mouvements de l’air",
+        "short": "Air",
+        "hint": "Afficher l’air chaud, l’air frais et l’anneau où le vent est le plus fort"
+      },
+      "radar": {
+        "name": "Image radar",
+        "short": "Radar",
+        "hint": "Afficher sur le sol l’image radar du moment"
+      },
+      "labels": {
+        "name": "Étiquettes",
+        "short": "Étiquettes",
+        "hint": "Afficher le nom des éléments (L)"
+      }
+    }
+  },
+  "readouts": {
+    "clock": "Heure locale",
+    "shown": "À l’image",
+    "wind": "Vent le plus fort près du sol",
+    "width": "Largeur de l’entonnoir au sol"
+  },
+  "ride": {
+    "height": "{{value}} au-dessus du sol",
+    "wind": "Vent : {{value}}"
+  },
+  "units": {
+    "aboutMetres": "environ {{value}} m",
+    "metres": "{{value}} m",
+    "kilometres": "{{value}} km",
+    "aboutKilometres": "environ {{value}} km",
+    "kmh": "{{value}} km/h",
+    "aboutKmh": "environ {{value}} km/h",
+    "none": "nulle",
+    "unknown": "pas de valeur",
+    "shear": "{{speed}} m/s, {{kmh}} km/h",
+    "fromCentre": "à {{value}} m du centre",
+    "aboutSeconds": "environ {{value}} s",
+    "aboutMinutes": "environ {{value}} min",
+    "degrees": "{{value}} °C",
+    "sameWind": "environ {{value}} km/h, inchangé",
+    "push": "environ {{value}} kg",
+    "storm": {
+      "ordinary": {
+        "name": "orage ordinaire",
+        "rain": "dans le courant ascendant",
+        "life": "une heure au plus"
+      },
+      "between": {
+        "name": "les deux sont possibles",
+        "rain": "en partie dans le courant ascendant",
+        "life": "difficile à dire"
+      },
+      "supercell": {
+        "name": "orage qui tourne",
+        "rain": "à côté du courant ascendant",
+        "life": "plus d’une heure"
+      }
+    },
+    "funnel": {
+      "ground": "touche le sol",
+      "hangs": "s’arrête à {{value}} m du sol"
+    },
+    "swirl": {
+      "thin": {
+        "name": "un tourbillon étroit",
+        "middle": "monte",
+        "width": "plus étroite que ce jour-là"
+      },
+      "hollow": {
+        "name": "un tourbillon large",
+        "middle": "descend",
+        "width": "à peu près comme ce jour-là"
+      },
+      "several": {
+        "name": "plusieurs tourbillons",
+        "middle": "descend jusqu’au sol",
+        "width": "plus grande que ce jour-là"
+      }
+    },
+    "step": {
+      "none": "en dessous d’EF0",
+      "ef": "EF{{step}}"
+    },
+    "damage": {
+      "d0": "rien n’est cassé",
+      "d1": "premiers petits dégâts",
+      "d2": "des bardeaux et les gouttières sont arrachés",
+      "d3": "les fenêtres et les portes vitrées sont brisées",
+      "d4": "la cheminée tombe, des morceaux du toit se soulèvent",
+      "d5": "la maison glisse sur ses fondations",
+      "d6": "la plus grande partie du toit est arrachée",
+      "d7": "les murs extérieurs s’effondrent",
+      "d8": "seules les petites pièces centrales tiennent debout",
+      "d9": "tous les murs sont tombés",
+      "d10": "il ne reste que la dalle, balayée par le vent"
+    },
+    "sight": {
+      "low": "le crochet et les deux couleurs du vent",
+      "middle": "l’orage qui tourne, pas la tornade",
+      "high": "seulement le haut de l’orage"
+    },
+    "record": {
+      "goshen": {
+        "width": "de 400 à 600 m",
+        "wind": "223 km/h",
+        "rating": "EF2"
+      },
+      "elReno": {
+        "width": "4,2 km",
+        "wind": "plus de 460 km/h",
+        "rating": "EF3"
+      }
+    }
+  },
+  "chapters": {
+    "storm": {
+      "shear": "Écart de vitesse du vent entre le sol et 6 km",
+      "weak": "Presque nul",
+      "strong": "Très grand",
+      "kind": "Type d’orage",
+      "rain": "La pluie tombe",
+      "life": "Durée",
+      "scale": "L’orage, le paysage et la tornade sont à la même échelle. Le véritable orage avançait à environ 35 km/h vers l’est-sud-est, et notre image se déplace avec lui. Comme il lui faut 10 à 20 minutes pour faire un tour, nous le faisons tourner 30 fois plus vite. C’est nous qui avons dessiné la forme exacte des nuages."
+    },
+    "spin": {
+      "ring": "Distance de l’anneau d’air au centre",
+      "far": "Loin",
+      "near": "Près",
+      "speed": "Vitesse de l’anneau",
+      "turn": "Durée d’un tour",
+      "scale": "L’anneau suit une règle simple : la distance multipliée par la vitesse donne toujours le même résultat. Dans la réalité, le frottement au sol freine un peu l’air. Nous n’avons gardé qu’un mince contour des nuages pour que vous puissiez voir l’air, et il se déplace ici 10 fois plus vite que dans le véritable orage. Nous avons dessiné nous-mêmes les courants colorés."
+    },
+    "funnel": {
+      "spread": "Écart entre la température et le point de rosée",
+      "damp": "Air humide",
+      "dry": "Air sec",
+      "base": "Hauteur de la base du nuage",
+      "funnel": "L’entonnoir",
+      "wind": "Vent près du sol",
+      "scale": "L’entonnoir que vous réglez ici vient d’un modèle simple, fait par nous. À 8 °C d’écart, il donne l’entonnoir de 16 h 11. Seule la largeur de 155 m à 16 h 11 a été mesurée. Tout le reste, nous l’avons dessiné nous-mêmes."
+    },
+    "inside": {
+      "swirl": "Rotation de l’air",
+      "weak": "Faible",
+      "strong": "Forte",
+      "middle": "Au centre, l’air",
+      "width": "Largeur",
+      "recordWidth": "Étendue des vents forts",
+      "recordWind": "Vent maximal mesuré",
+      "recordRating": "Classement",
+      "scale": "Aucune caméra n’a encore donné d’image nette de l’intérieur d’une tornade. Ce que vous voyez s’appuie sur le récit de Will Keller et sur des mesures radar, et nous avons dessiné le reste nous-mêmes. Le curseur ne porte pas de chiffres, car chaque laboratoire les définit à sa façon. Nous avons placé la tornade d’El Reno sous l’orage du comté de Goshen. Sa largeur de 4,2 km est réelle, mais c’est nous qui avons choisi la taille de son entonnoir."
+    },
+    "house": {
+      "gust": "Vitesse du vent",
+      "low": "Forte tempête",
+      "high": "Les plus fortes tornades",
+      "step": "Classement des dégâts",
+      "seen": "Ce que vous voyez",
+      "push": "Poussée sur un mètre carré de mur",
+      "scale": "C’est la maison en bois type du tableau officiel des dégâts aux États-Unis. Une maison moins solide cède plus tôt, une maison plus solide, plus tard. C’est nous qui avons choisi quel morceau part en premier et jusqu’où il s’envole."
+    },
+    "end": {
+      "width": "Largeur de l’entonnoir au sol",
+      "wind": "Vent le plus fort près du sol",
+      "scale": "Ici, dix minutes passent en moins d’une demi-minute, mais la tornade tourne toujours à sa vitesse réelle. Sur toute la page, les largeurs et les vitesses du vent entre deux minutes mesurées sont nos propres estimations. Les courbes de la corde sont aussi de nous."
+    },
+    "radar": {
+      "distance": "Distance du radar",
+      "close": "Près",
+      "away": "Loin",
+      "height": "Hauteur du faisceau",
+      "width": "Largeur du faisceau",
+      "sight": "Ce que voit le radar",
+      "legend": {
+        "light": "pluie faible",
+        "heavy": "pluie forte",
+        "hail": "grêle",
+        "towards": "s’approche du radar",
+        "away": "s’éloigne du radar"
+      },
+      "scale": "Nous avons dessiné cette image radar nous-mêmes, d’après la vraie image de cet après-midi-là. La hauteur et la largeur du faisceau sont calculées pour l’inclinaison la plus basse d’un radar météo américain. L’orage tourne ici 30 fois plus vite que dans la réalité."
+    }
+  },
+  "parts": {
+    "updraft": "courant ascendant",
+    "mesocyclone": "mésocyclone",
+    "anvil": "enclume",
+    "windLadder": "cisaillement du vent",
+    "tornado": "tornade",
+    "inflow": "arrivée d’air chaud",
+    "downdraft": "courant descendant",
+    "coolAir": "air refroidi par la pluie",
+    "windRing": "vent le plus fort",
+    "wallCloud": "mur de nuages",
+    "funnel": "entonnoir de condensation",
+    "rope": "corde",
+    "debris": "poussière et débris",
+    "radarTruck": "camion radar",
+    "sinkingCore": "air qui descend",
+    "risingAir": "air qui monte",
+    "subvortex": "petit tourbillon",
+    "elReno": "El Reno, 2013 : 4,2 km",
+    "goshen": "comté de Goshen, 2009",
+    "windLift": "le vent soulève le toit",
+    "windPull": "le vent tire le mur vers l’extérieur",
+    "weakJoint": "point faible : la fixation du toit",
+    "innerRoom": "petite pièce centrale",
+    "beam": "faisceau du radar",
+    "hook": "écho en crochet",
+    "couplet": "doublet de vitesses"
+  },
+  "sections": {
+    "storm": {
+      "title": "D’abord, c’est tout l’orage qui tourne",
+      "p1": "Il est 16 h 11, le 5 juin 2009, dans la prairie du comté de Goshen, au Wyoming, dans l’ouest des États-Unis. Vous avez devant vous un orage entier, haut d’environ 13 km. Son large sommet plat s’appelle l’enclume, et le mince fil qui pend sous sa base sombre est une tornade. D’ici, elle paraît minuscule, mais au ras du sol, son vent souffle à plus de 200 km/h. Elle traverse de grandes étendues d’herbe, et personne ne sera blessé. Des chercheurs ont encerclé l’orage avec des camions radar, des voitures équipées d’instruments et des ballons-sondes, si bien que nous pouvons suivre cette tornade presque minute par minute. Mais d’où vient tout ce vent ?",
+      "p2": "Tout commence par l’orage lui-même, car le vent qui l’entoure le fait tourner tout entier. Ce jour-là, ce vent était faible près du sol, mais à 6 km d’altitude, il soufflait environ 30 mètres par seconde plus vite, soit environ 110 km/h de plus. Or, quand l’air avance plus vite en haut qu’en bas, il se met à rouler, comme un tronc d’arbre sur le sol. Dans l’orage, de l’air chaud monte en un flux puissant, le <strong>courant ascendant</strong>. Il soulève ce rouleau d’air et le redresse à la verticale, et dès lors, c’est le courant ascendant lui-même qui tourne. On l’appelle alors <strong>mésocyclone</strong>. Cette rotation se voit aux bandes de nuages courbes qui l’entourent. Ce courant fait de 5 à 10 km de large et met de 10 à 20 minutes à faire un tour. Les flèches, à côté de l’orage, montrent le vent à chaque altitude, et l’écart entre elles s’appelle le <strong>cisaillement du vent</strong>. Déplacez le curseur pour changer l’écart entre le vent à 6 km et le vent au sol.",
+      "p3": "Si l’écart est faible, l’orage monte tout droit. Sa pluie retombe alors dans le courant ascendant et l’étouffe, si bien que l’orage est généralement fini en moins d’une heure. À partir d’environ 15 à 20 mètres par seconde, le vent plus fort d’en haut fait pencher l’orage. La pluie tombe désormais à côté du courant ascendant et ne le gêne plus. Il peut donc durer plus d’une heure et continuer à tourner. Un orage qui possède un tel courant ascendant s’appelle une <strong>supercellule</strong>.",
+      "p4": "Cet orage était une supercellule, et il tournait bien avant qu’il y ait une tornade. Mais il tournait lentement, à des kilomètres au-dessus du sol. Une tornade, elle, tourne vite, et au ras du sol. Appuyez sur « Entrer dans la tornade » pour voir les deux. Comment passe-t-on donc d’un tel orage à une tornade ?"
+    },
+    "spin": {
+      "title": "Comment la rotation arrive au sol",
+      "p1": "Nous sommes revenus à 15 h 50, deux minutes avant la tornade. Des nuages, il ne reste qu’un mince contour, pour que vous puissiez voir comment l’air se déplace en dessous. On pourrait croire que la rotation de l’orage s’étend simplement vers le bas, jusqu’au sol. Mais l’air du courant ascendant ne commence à tourner que lorsqu’il est déjà en train de monter. Il emporte donc sa rotation vers le haut, et non vers le bas. Celle que l’on trouve au sol vient forcément d’ailleurs.",
+      "p2": "Elle vient surtout du côté frais de l’orage. La pluie et la grêle refroidissent l’air qu’elles traversent, et comme l’air frais est plus lourd, il descend. C’est le <strong>courant descendant</strong>, en bleu, qui tombe avec la pluie. L’air chaud, en orange, ne descend pas. À la limite entre les deux, l’air se met donc à rouler, là aussi, et l’air qui descend entraîne ce rouleau jusqu’au sol. Le courant ascendant l’aspire alors vers le centre et vers le haut, et c’est l’anneau que vous voyez. Plus l’anneau se rapproche du centre, plus il tourne vite, comme une patineuse qui ramène les bras contre son corps. Déplacez le curseur pour le resserrer.",
+      "p3": "À mille mètres du centre, l’anneau avance à environ 50 km/h, comme une voiture en ville, et il lui faut environ 7 minutes pour faire un tour. À 230 mètres, à peu près là où soufflait le vent le plus fort de cette tornade, il atteint environ 220 km/h, et un tour ne prend plus que 23 secondes environ. Rien ne l’a poussé davantage. S’il va plus vite, c’est seulement parce qu’il est plus près du centre.",
+      "p4": "Pourtant, la plupart des supercellules, peut-être 80 % ou plus, ne donnent jamais de tornade. L’une des raisons tient à l’air qui se trouve sous la pluie : s’il devient trop froid, il est si lourd que le courant ascendant ne peut pas le soulever. Dans cet orage, l’air proche du centre avait au plus 3 °C de moins que l’air chaud, et le courant ascendant pouvait donc encore le soulever. Malgré tout, personne ne peut dire avec certitude pourquoi un orage produit une tornade et le suivant, non. Celui-ci l’a fait. Vers 15 h 52, le vent au sol était assez fort pour qu’on parle de tornade, mais si vous aviez cherché un entonnoir, vous n’en auriez pas trouvé. Pourquoi ?"
+    },
+    "funnel": {
+      "title": "L’entonnoir n’est qu’un nuage",
+      "p1": "Il est 16 h 11, et la tornade ressemble enfin à ce que l’on imagine. Un entonnoir sombre pend du mur de nuages, la partie la plus basse du nuage d’orage, et descend jusqu’au sol. Il est sombre parce que vous regardez vers le soleil. Mais que voyez-vous au juste ? Cela ne peut pas être le vent, car l’air est invisible. Nous avons donc tracé des lignes pour le montrer : les jaunes indiquent le vent le plus fort, et celles du centre, l’air qui descend. L’entonnoir, lui, est un nuage, fait de minuscules gouttes d’eau comme tous les autres.",
+      "p2": "Il se forme parce qu’au centre d’une tornade, la pression de l’air est plus basse qu’autour. L’air qui y entre se dilate et se refroidit, jusqu’à ce que sa vapeur d’eau se change en gouttelettes. C’est aussi ce qui se passe plus haut, à la base du nuage. L’<strong>entonnoir de condensation</strong>, comme on l’appelle, est donc en réalité la base du nuage étirée vers le bas. Il descend plus ou moins loin selon l’humidité de l’air. Il suffit qu’un air humide se refroidisse un peu pour que des gouttelettes se forment, alors qu’un air sec doit se refroidir beaucoup. La température à laquelle elles apparaissent s’appelle le <strong>point de rosée</strong>. Plus l’écart est grand entre la température de l’air et son point de rosée, plus l’air est sec. Déplacez le curseur pour changer cet écart.",
+      "p3": "À chaque degré d’écart en plus, la base du nuage monte d’environ 125 m, et l’entonnoir remonte avec elle jusqu’à ne plus toucher le sol. Mais regardez le vent près du sol : il ne change pas du tout. Il peut donc y avoir une tornade au sol alors que son entonnoir s’arrête très haut, ou même sans aucun entonnoir. Parfois, seule la poussière qui tourbillonne la trahit. Cette tornade-ci a commencé sans entonnoir, elle aussi. Appuyez sur les trois boutons pour voir la suite.",
+      "p4": "À 15 h 53, la tornade n’est que du vent. À 16 h 02, un entonnoir mince descend, mais il disparaît bientôt. C’est seulement vers 16 h 06, 14 minutes après le vent, que l’entonnoir arrive au sol, et cette fois, il y reste jusqu’à la fin. À 16 h 11, il y mesure environ 155 m de large. Mais le vent le plus fort souffle dans un anneau d’environ 400 m de diamètre, bien à l’extérieur de l’entonnoir. Juste à côté de l’entonnoir, vous seriez donc encore dans la tornade. Et que verriez-vous si vous étiez en plein milieu ?"
+    },
+    "inside": {
+      "title": "À quoi ressemble l’intérieur d’une tornade",
+      "p1": "Vous êtes au milieu de la tornade et vous regardez droit vers le haut. Très peu de gens ont raconté avoir vu cela. L’un d’eux était Will Keller, un fermier du Kansas. Le 22 juin 1928, il a levé les yeux depuis la porte de sa cave alors qu’une tornade se trouvait juste au-dessus de lui. Il a dit avoir vu une ouverture ronde, de 15 à 30 m de large, qui montait sur au moins 800 m. Ses parois étaient faites de nuages en rotation, des éclairs les illuminaient, et de petits tourbillons se formaient au bord. C’est le souvenir d’un homme effrayé, pas une mesure. Notre image montre donc l’ouverture et les parois qui tournent, mais pas les petits tourbillons.",
+      "p2": "Pourquoi y a-t-il une ouverture ? Près du sol, l’air se précipite vers le centre, puis il monte en spirale en formant un anneau. En montant, il se refroidit, et c’est ainsi que naît la paroi de nuage. Mais au milieu de l’anneau, plus haut, l’air descend, et le centre reste donc dégagé. Une colonne d’air qui tourne ainsi s’appelle un tourbillon. Son aspect dépend de la force avec laquelle l’air tourne, par rapport à la vitesse à laquelle il afflue. Appuyez sur « Vue depuis la route » pour voir la tornade de l’extérieur, puis déplacez le curseur.",
+      "p3": "Si la rotation est faible, il n’y a qu’un tourbillon étroit, où l’air monte partout, même au centre. Si elle est plus forte, l’air descend au centre et le tourbillon s’élargit : c’était le cas ce jour-là. Si elle est encore plus forte, cet air descend jusqu’au sol, et le tourbillon se divise en plusieurs autres, plus petits, qui tournent les uns autour des autres. Là où passe un petit tourbillon, son vent s’ajoute à celui du grand. Voilà pourquoi, après une tornade, une maison peut avoir disparu alors que sa voisine est encore debout.",
+      "p4": "La tornade du comté de Goshen n’a formé qu’un seul tourbillon du début à la fin. Mais le 31 mai 2013, près d’El Reno, en Oklahoma, des camions radar ont mesuré une tornade qui en comptait plusieurs. C’est aussi la tornade la plus large jamais mesurée : ses vents forts s’étendaient sur 4,2 km. Appuyez sur « El Reno, 2013 » pour comparer les deux à la même échelle.",
+      "p5": "Regardez maintenant le classement, qui va d’EF0 à EF5. Près d’El Reno, le vent était environ deux fois plus rapide qu’ici, et pourtant, la tornade n’est classée qu’un cran plus haut. On dirait une erreur, mais ce n’en est pas une. Le classement n’indique pas la vitesse du vent, mais ce qu’il a détruit, et près d’El Reno, il n’y avait que peu de bâtiments sur son chemin. Que fait donc un tel vent quand il frappe une maison ?"
+    },
+    "house": {
+      "title": "Ce que le vent fait à une maison",
+      "p1": "En réalité, cette maison n’a jamais été là. Le 5 juin 2009, la tornade a cassé quelques poteaux électriques et brisé des fenêtres dans des fermes, mais elle n’a détruit aucune maison. Nous en avons placé une sur son chemin pour vous montrer comment on classe une tornade. C’est une maison familiale américaine typique, avec des murs en bois et un toit en bois couvert de bardeaux, des sortes de tuiles minces. Elle subit presque toute la force du vent, car ce n’est pas là-haut, près du nuage, qu’une tornade souffle le plus fort, mais à quelques dizaines de mètres seulement au-dessus du sol.",
+      "p2": "Après une tornade, des spécialistes suivent sa trace et regardent ce qui est cassé. Pour chaque type de bâtiment, un tableau leur indique quel vent il faut, par exemple, pour briser les fenêtres ou arracher le toit. Ils tiennent compte aussi de la qualité de la construction, et de tout cela, ils déduisent la vitesse probable du vent. Le résultat est un degré de l’<strong>échelle de Fujita améliorée</strong>, abrégée en EF d’après son nom anglais. Un classement est donc une estimation faite après coup, et non une mesure. Le Japon et une grande partie de l’Europe ont leurs propres échelles, qui lui ressemblent. Déplacez le curseur pour voir ce que dit le tableau d’une maison comme celle-ci.",
+      "p3": "Quelques bardeaux et les gouttières partent d’abord, puis les fenêtres se brisent. Vers 200 km/h, la plus grande partie du toit est arrachée, et peu après, les murs extérieurs s’effondrent. À la fin, il ne reste que la dalle nue. Des premiers dégâts aux derniers, la vitesse du vent ne fait que tripler environ, mais un vent deux fois plus rapide pousse déjà quatre fois plus fort. À 180 km/h, il appuie sur chaque mètre carré de mur comme un poids d’environ 155 kg. Il tire aussi sur les murs du côté opposé et soulève le toit, et dès qu’une fenêtre ou la porte du garage cède, il pousse également sur le toit de l’intérieur. Le point faible est souvent la fixation du toit sur les murs.",
+      "p4": "Heureusement, de tels dégâts sont rares : aux États-Unis, près de neuf tornades sur dix ne sont classées qu’EF0 ou EF1. Vous avez peut-être entendu dire qu’il faut ouvrir les fenêtres avant une tornade pour équilibrer la pression. Ne le faites surtout pas. Ce n’est pas la pression qui détruit une maison, mais le vent et tout ce qu’il transporte. Ouvrir les fenêtres ne sert donc à rien, vous fait perdre du temps et vous met en danger. Et avez-vous vu quelle partie de la maison a tenu le plus longtemps ? Retenez bien la petite pièce centrale, nous allons y revenir. Mais d’abord, qu’est-ce qui met fin à une tornade ?"
+    },
+    "end": {
+      "title": "Pourquoi une tornade s’arrête",
+      "p1": "L’horloge indique 16 h 20, et l’entonnoir sombre est devenu blanc. C’est toujours le même nuage, mais vous êtes maintenant de l’autre côté, le soleil dans le dos. Une minute plus tard, la fin commence. L’air qui alimente la tornade devient plus froid, et comme l’air froid est plus lourd, l’orage a plus de mal à le soulever.",
+      "p2": "Dans le même temps, le pied de la tornade dérive vers le sud-ouest et ne se trouve plus sous le courant ascendant, qui aspirait son air vers le haut. La tornade perd donc à la fois l’air chaud qui lui arrivait d’en bas et l’aspiration d’en haut. L’entonnoir s’amincit de plus en plus, il penche, se courbe et finit par se rompre. À ce dernier stade, la tornade prend la forme d’une <strong>corde</strong>, et c’est aussi le nom qu’on lui donne. Les chercheurs débattent encore des détails, et il est donc précieux que cette tornade ait été mesurée jusqu’au bout. Pour suivre cette fin, appuyez sur « Voir les dix dernières minutes ».",
+      "p3": "Une tornade mince reste une tornade et peut encore faire des dégâts. Celle-ci a pris fin vers 16 h 30, au bout d’environ 38 minutes, et c’est beaucoup. Aux États-Unis, la moitié des tornades durent 3 minutes ou moins, ce qui laisse très peu de temps pour réagir. Pourtant, la première alerte pour cet orage avait été lancée à 15 h 27, soit 25 minutes avant le début de la tornade. Comment peut-on annoncer une tornade qui n’existe pas encore ?"
+    },
+    "radar": {
+      "title": "Comment le radar voit venir une tornade",
+      "p1": "Vous voici très haut au-dessus de l’orage, et l’horloge est revenue à 15 h 48, quatre minutes avant la tornade. L’image colorée montre ce que voit un radar météo. Il envoie des ondes radio, et la pluie et la grêle lui en renvoient une petite partie, comme un écho. Il n’y a pas encore de tornade, mais le radar montre que l’orage tourne. C’est pour cela que la première alerte a pu être lancée si tôt.",
+      "p2": "Un radar voit plus ou moins bien cette rotation selon la distance. Son faisceau va presque tout droit tandis que la Terre se courbe en dessous : plus il va loin, plus il passe haut au-dessus du sol. À 60 km, il est à environ 735 m de hauteur, mais à 200 km, il est à environ 4,1 km et ne voit plus ce qui se passe près du sol. Il s’élargit aussi, et l’image devient plus floue. Déplacez le curseur vers la droite pour éloigner le radar.",
+      "p3": "Amenez maintenant le curseur tout à gauche. Au bord de l’orage, la pluie dessine un crochet, parce que l’air qui tourne l’enroule autour de lui. C’est l’<strong>écho en crochet</strong>. Appuyez ensuite sur « Vent ». En vert, la pluie se rapproche du radar, en rouge, elle s’en éloigne. Là où les deux couleurs se touchent, l’air tourne, et cette paire s’appelle un doublet de vitesses. De très loin, on ne distingue plus qu’une tache. Le radar météo de Cheyenne, à 65 km, était assez près pour voir l’orage tourner. Mais à l’endroit de la tornade, son faisceau passait à peu près à la hauteur de la base du nuage. Il ne pouvait donc pas voir la tornade au sol, et c’est pour cela que les chercheurs se sont autant approchés avec leurs camions.",
+      "p4": "Une alerte signifie donc que le radar montre les signes d’une tornade, ou que quelqu’un en a vu une. Elle ne signifie pas qu’une tornade arrivera forcément jusqu’à vous. Aux États-Unis, les gens disposent le plus souvent de 8 à 10 minutes, et pour environ 7 alertes sur 10, aucune tornade ne vient. Même la première alerte de ce jour-là est comptée comme une fausse alerte : elle a expiré à 16 h 00, et selon les données officielles, cette tornade n’a commencé qu’à 16 h 02, à peu près quand son premier entonnoir est apparu. Son vent soufflait alors au sol depuis une dizaine de minutes. Prenez donc chaque alerte au sérieux, et renseignez-vous dès maintenant sur la façon dont votre service météo les diffuse.",
+      "p5": "En cas d’alerte, ou si vous voyez une tornade, mettez-vous tout de suite à l’abri dans un bâtiment solide. Le meilleur endroit est une cave ou un sous-sol. S’il n’y en a pas, allez au niveau le plus bas, dans une petite pièce centrale sans fenêtre. Souvenez-vous de la maison : c’est cette pièce qui a tenu le plus longtemps. Tenez-vous loin des fenêtres, accroupissez-vous et protégez-vous la tête. Les mobil-homes, les cabanes de jardin, les tentes et les voitures ne sont pas des abris sûrs. Si vous êtes en voiture, roulez jusqu’au bâtiment solide le plus proche. Si vous ne pouvez pas l’atteindre, restez dans la voiture, baissez-vous sous le niveau des vitres et protégez-vous la tête, ou bien sortez et allongez-vous dans un fossé ou un autre creux du terrain. Ne vous abritez jamais sous un pont. Et n’attendez pas de voir un entonnoir. La tornade, c’est le vent, et le vent peut arriver le premier."
+    }
+  }
+}

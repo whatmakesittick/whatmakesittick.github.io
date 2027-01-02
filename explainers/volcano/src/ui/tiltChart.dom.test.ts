@@ -4,7 +4,7 @@ import { PHASE_IDS } from '../ids';
 import { CYCLE, SCRUBBER, minutesAt, tiltAt } from '../model';
 import { createVolcanoStore } from '../state';
 import { THEME } from '../theme';
-import { recordDrawing } from './drawing.testkit';
+import { recordDrawing } from '@core/ui/drawing.testkit';
 import {
   CHART_RANGE,
   CHART_SIZE,

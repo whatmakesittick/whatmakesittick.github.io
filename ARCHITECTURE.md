@@ -376,7 +376,10 @@ into a solid with `sampleProfile` and `latheAlongX`; `geometry/extrude.ts` raise
 a plan outline in x and z between two heights with `extrudePlan`, runs a side
 profile in z and y along the x axis with `extrudeProfileAlongX`, and draws the
 outlines with `roundedRectShape`, `roundedRectHole`, `planShape` and `planHole`;
-`geometry/box.ts` makes an axis-aligned `box` from its bounds; `whenIdle` in
+`geometry/box.ts` makes an axis-aligned `box` from its bounds;
+`geometry/fullscreen.ts` has the one `coveringTriangle` for full-screen passes;
+`geometry/packedGrid.ts` unpacks a square grid of whole numbers, such as land
+heights, from base64 with `readPackedGrid`; `whenIdle` in
 `warmUp.ts` runs a task in idle time, such as an assembly's warm-up, and returns
 its cancel, and `compileHidden` next to it compiles each material of the hidden
 parts once. `applyLights` in `lighting.ts` sets the `key`, `fill` and `rim` lights
@@ -409,6 +412,7 @@ was made or registered for.
   `cameraGlide.ts` swings the camera round its target or turns it on the spot, and `leaveLightToTheWorlds` in `coreLook.ts`
   turns off core's lights and tone mapping.
 - `prefersReducedMotion` lives in `src/core/reducedMotion.ts`; do not copy it into a package.
+- `Pace` in `pace.ts` turns a scene's costly passes down while frames are slow and back up when they are quick; `inSteps` sets the order of its dials.
 
 Every explainer gets label occlusion: the shell hides a label whose anchor sits
 behind solid geometry, so a label never floats over the casing that covers its
@@ -639,6 +643,8 @@ Helpers that more than one explainer's widgets share:
 - `CanvasSurface` in `src/core/ui/canvasSurface.ts` sizes a chart canvas to its CSS width and
   the pixel ratio, paints it only while it is near the screen and reads its font once per size
   and language; `canvasFont` and `widestText` lay out its labels.
+- `fitToShownHeight` in `src/core/ui/fittedSurface.ts` is a `CanvasSurface` for a canvas whose height the stylesheet sets;
+  `strokeLine` and `fillDot` in `canvasPen.ts` draw on it, and `recordDrawing` in `drawing.testkit.ts` records what was drawn.
 - `disposeAll` in `src/core/ui/disposers.ts` folds a list of `Disposer` functions into one, so a
   mount can hand back a single unmount.
 - `mountLiveReadouts(root, store, readouts)` in `src/core/ui/liveReadouts.ts` keeps each

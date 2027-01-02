@@ -11,7 +11,7 @@ import {
 } from 'three';
 import type { WebGLRenderer } from 'three';
 import type { Film, Viewport } from '@core/scene/viewport';
-import { coveringTriangle } from './geometry/fullscreen';
+import { coveringTriangle } from '@core/scene/geometry/fullscreen';
 import type { LiveFilm } from './assembly';
 import {
   DEVELOP_FRAGMENT,

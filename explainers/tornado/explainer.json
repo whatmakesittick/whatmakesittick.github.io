@@ -1,0 +1,13 @@
+{
+  "slug": "tornado",
+  "tags": ["weather", "physics"],
+  "topic": "tornado",
+  "cover": "cover.webp",
+  "entry": "src/index.ts",
+  "chapters": "chapters.html",
+  "locales": ["en", "zh", "es", "uk", "pt", "fr", "de", "ja"],
+  "social": {
+    "image": "social/og-image.png",
+    "alt": "A white tornado under a dark storm cloud at the end of a highway across green prairie, next to the title How a tornado forms"
+  }
+}

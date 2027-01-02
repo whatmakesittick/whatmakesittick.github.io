@@ -22,9 +22,9 @@ import type { Forecast, Knots } from '../model';
 import { liveForecast, liveMinutes } from '../state';
 import type { VolcanoStore } from '../state';
 import { THEME } from '../theme';
-import { fillDot, strokeLine } from './canvasPen';
-import type { Spot } from './canvasPen';
-import { fitToShownHeight } from './fittedSurface';
+import { fillDot, strokeLine } from '@core/ui/canvasPen';
+import type { Spot } from '@core/ui/canvasPen';
+import { fitToShownHeight } from '@core/ui/fittedSurface';
 
 const GRAPH_CANVAS = '[data-graph="tilt"] canvas';
 

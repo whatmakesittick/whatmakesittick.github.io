@@ -1,5 +1,6 @@
 import { clamp, lerp, smoothstep } from '@core/math';
 import { webpOf } from '@core/moon/moonData';
+import { bytesOf, readPackedGrid, sideOfGrid } from '@core/scene/geometry/packedGrid';
 import { VENTS } from '../../model/layout';
 import { heightOfElevation, toMetres } from '../../model/scale';
 
@@ -64,45 +65,12 @@ function settledAtVents(groundAt: GroundAt): GroundAt {
     );
 }
 
-function bytesOf(base64: string): Uint8Array<ArrayBuffer> {
-  return Uint8Array.from(atob(base64), (letter) => letter.charCodeAt(0));
-}
-
-function sideOf(count: number): number {
-  const side = Math.round(Math.sqrt(count));
-  if (side * side !== count) throw new Error('The summit grid is not square');
-  return side;
-}
-
-async function inflated(bytes: Uint8Array<ArrayBuffer>): Promise<Uint8Array> {
-  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
-  return new Uint8Array(await new Response(stream).arrayBuffer());
-}
-
-function unfolded(step: number): number {
-  return step % 2 === 0 ? step / 2 : -(step + 1) / 2;
-}
-
-export function stepsOf(halves: Uint8Array): Int32Array {
-  const count = halves.length / 2;
-  const side = sideOf(count);
-  const steps = new Int32Array(count);
-  for (let row = 0; row < side; row += 1) {
-    let sum = 0;
-    for (let index = row * side; index < (row + 1) * side; index += 1) {
-      sum += unfolded(halves[index] + (halves[count + index] << 8));
-      steps[index] = sum + (row > 0 ? steps[index - side] : 0);
-    }
-  }
-  return steps;
-}
-
 export function fineGround(
   { box, lowestM, highestM, levels }: Omit<SummitData, 'heights' | 'colours'>,
   steps: Int32Array,
   colours: ImageBitmap | null,
 ): SummitGround {
-  const side = sideOf(steps.length);
+  const side = sideOfGrid(steps.length);
   const heights = Float32Array.from(steps, (step) =>
     heightOfElevation(lerp(lowestM, highestM, step / (levels - 1))),
   );
@@ -117,7 +85,7 @@ export function coarseGround({
   heights: base64,
 }: SummitSmall): SummitGround {
   const bytes = bytesOf(base64);
-  const side = sideOf(bytes.length);
+  const side = sideOfGrid(bytes.length);
   const heights = Float32Array.from(bytes, (byte) =>
     heightOfElevation(lerp(lowestM, highestM, byte / HIGHEST_BYTE)),
   );
@@ -135,6 +103,6 @@ export async function loadSummit(
   read: PictureReader = (webp) => createImageBitmap(webp),
 ): Promise<SummitGround> {
   const { heights, colours, ...scale } = await load();
-  const [halves, picture] = await Promise.all([inflated(bytesOf(heights)), read(webpOf(colours))]);
-  return fineGround(scale, stepsOf(halves), picture);
+  const [steps, picture] = await Promise.all([readPackedGrid(heights), read(webpOf(colours))]);
+  return fineGround(scale, steps, picture);
 }

@@ -30,7 +30,7 @@ import { buildFountain } from './parts/fountain';
 import { Gallery } from './parts/gallery';
 import { buildGround } from './parts/ground';
 import { buildFallout, buildSwelling } from './parts/marks';
-import { Pace, inSteps } from './parts/pace';
+import { Pace, inSteps } from '@core/scene/pace';
 import { buildPlume } from './parts/plume';
 import { Riders } from './parts/riders';
 import { buildRock } from './parts/rock';
