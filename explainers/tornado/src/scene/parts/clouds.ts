@@ -282,6 +282,7 @@ export class Clouds {
       uPassed: { value: 0 },
       uStormPassed: { value: 0 },
       uMoved: { value: 0 },
+      uShifted: { value: 0 },
       uNew: { value: this.fresh.textures[0] },
       uNewFar: { value: this.fresh.textures[1] },
       uOld: { value: null as unknown },
@@ -550,10 +551,9 @@ export class Clouds {
     const { uniforms: u, memories } = this;
     const { stride } = this.efforts[this.level];
     const order = this.orderOf(stride);
-    const moved =
-      this.changed ||
-      !this.world.equals(camera.matrixWorld) ||
-      !this.lens.equals(camera.projectionMatrix);
+    const shifted =
+      !this.world.equals(camera.matrixWorld) || !this.lens.equals(camera.projectionMatrix);
+    const moved = this.changed || shifted;
     this.changed = false;
     u.uDrawn.value.multiplyMatrices(this.lens, this.world.clone().invert());
     this.world.copy(camera.matrixWorld);
@@ -575,6 +575,7 @@ export class Clouds {
     u.uFrame.value = this.printed % SPECK_FRAMES;
     this.printed += 1;
     u.uMoved.value = moved ? 1 : 0;
+    u.uShifted.value = shifted ? 1 : 0;
     u.uPassed.value = this.seconds - this.drawnSeconds;
     u.uStormPassed.value = this.stormSeconds - this.drawnStormSeconds;
     if (moved || u.uPassed.value > 0) this.count = Math.min(this.count, order.length);

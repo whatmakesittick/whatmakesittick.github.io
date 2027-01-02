@@ -52,7 +52,8 @@ const vec2 DUST_STRIDE = vec2(.16, .36);
 const int GROUND_TRIES = 16;
 const float FAR_GROUND = 30000.;
 const float PAST_EDGE = 7.;
-const float LEVEL_EDGE = 60.;
+const float STARTS = .86;
+const float WELL_BEFORE = .7;
 float groundAhead(vec3 d) {
   float t = 2.;
   float gap = 0.;
@@ -99,15 +100,13 @@ void main() {
   float last = min(min(past.x, past.y), past.z);
   outLight = vec4(0.);
   outFar = vec4(0., 0., 0., 1.);
-  float land = 1e6;
-  float sumFront = 0.;
-  float front = 0.;
+  float first = 0.;
   bool low = d.y < .012 && uEye.y < 3000.;
   if (low) {
     float hit = groundAhead(normalize(d + vec3(0., PAST_EDGE * uSpread, 0.)));
-    land = d.y > -LEVEL_EDGE * uSpread ? groundAhead(d) : hit;
     last = min(last, hit + 6. + (.05 + hit * .0004) / max(-d.y, .003));
     low = hit < FAR_GROUND;
+    if (low) outFar.r = DAMP_REACH * .001;
   }
   float damp = dampAhead(uEye, d);
   float veil = uDamp.x > 0. ? 1. - clearAir(damp) : 0.;
@@ -264,11 +263,8 @@ void main() {
       light += clear * take * tone;
       sum += clear * take * t;
       weight += clear * take;
-      if (t < land) {
-        sumFront += clear * take * t;
-        front += clear * take;
-      }
       clear *= 1. - take;
+      if (first <= 0. && clear < STARTS) first = t;
       if (clear < .02) {
         clear = 0.;
         break;
@@ -301,7 +297,6 @@ void main() {
     return;
   }
   float cover = min((1. - clear) * 1.02, 1.);
-  if (front > .25 * weight) sum = sumFront * weight / front;
   float far = cover > .002 ? sum / max(weight, 1e-4) : DAMP_REACH;
   vec3 tone = light / max(1. - clear, 1e-4);
   float behind = 0.;
@@ -314,7 +309,11 @@ void main() {
     outLight = vec4(seen, cover + behind);
   }
   if (outLight.a < .002) return;
-  outFar = vec4((behind > cover ? DAMP_REACH : far) * .001, 0., 0., 1.);
+  if (first <= 0. && low && cover > .002) {
+    float land = groundAhead(normalize(d - vec3(0., PAST_EDGE * uSpread, 0.)));
+    first = far < land * WELL_BEFORE ? far : DAMP_REACH;
+  }
+  outFar = vec4((behind > cover ? DAMP_REACH : first > 0. ? first : far) * .001, 0., 0., 1.);
 }
 `;
 
@@ -338,6 +337,7 @@ uniform float uCount;
 uniform float uPassed;
 uniform float uStormPassed;
 uniform float uMoved;
+uniform float uShifted;
 const float EVEN_SHARE = .035;
 const float NEW_SHARE = .2;
 const float NEARNESS = .8;
@@ -410,7 +410,7 @@ void main() {
   }
   outLight = mix(old, rough, share);
   float keptFar = mine && freshFar > 0. ? freshFar : oldFar > 0. ? oldFar : roughFar;
-  outFar = vec4(uMoved > 0. && roughFar > 0. ? roughFar : keptFar, 0., 0., 1.);
+  outFar = vec4(uShifted > 0. && roughFar > 0. ? roughFar : keptFar, 0., 0., 1.);
 }
 `;
 
@@ -433,7 +433,7 @@ uniform float uAmount;
 varying vec2 vAt;
 const float LEAST_FAR = 80.;
 const float LAID_NEAR = .95;
-const float LAID_FAR = .8;
+const float LAID_FAR = .9;
 vec4 sharp(vec2 at) {
   vec2 cell = at * uWhole - .5;
   vec2 f = fract(cell);
