@@ -46,6 +46,7 @@ const vec2 RIMS = vec2(7000., 27000.);
 const float SHADED = .34;
 const float LUMPY = 900.;
 const float SEEN_FUNNEL = .1;
+const float SEEN_INSIDE = .4;
 const float WIDE_DUST = 500.;
 const vec2 DUST_STRIDE = vec2(.16, .36);
 const int GROUND_TRIES = 16;
@@ -190,7 +191,7 @@ void main() {
     }
     if (uGlass > 0.) {
       field.rim -= (noiseAt(ASKEW * p / 5200., .01).r - .46) * LUMPY * (1. - field.skin) * (1. - field.ice);
-      stride = mix(stride, max(abs(field.rim) * .6, RIM * mix(2.4, .5, smoothstep(RIMS.x, RIMS.y * .7, t))) + grain, smoothstep(0., .5, uGlass));
+      if (t >= RIMS.x) stride = mix(stride, max(abs(field.rim) * .6, RIM * mix(2.4, .5, smoothstep(RIMS.x, RIMS.y * .7, t))) + grain, smoothstep(0., .5, uGlass));
     }
     if (p.y < uUp.x) stride = min(stride, RAIN_STRIDE);
     if (rain > 0.) stride = min(stride, clamp(.3 / rain, 260., 900.));
@@ -205,12 +206,17 @@ void main() {
     float loss = clamp(deep, 0., 1.) * mix(1., uBody, field.skin) * mix(mix(THICK, SOFT_SKIN, max(field.skin, step(p.y, uUp.x + 200.) * .6)) * clamp(34. / edge, 1., 3.), .0016, field.ice) * min(1., 90. / grain);
     float rim = 0.;
     if (uGlass > 0.) {
-      loss *= mix(exp(-9. * uGlass) * (1. - uGlass), mix(1., SEEN_FUNNEL, uGlass), field.skin);
+      loss *= mix(exp(-9. * uGlass) * (1. - uGlass), mix(1., uInside > .5 ? SEEN_INSIDE : SEEN_FUNNEL, uGlass), field.skin);
       rain *= 1. - .7 * uGlass;
       float wide = RIM * mix(1., .25, field.skin);
       float shell = exp(-field.rim * field.rim / (wide * wide));
       float slope = clamp(abs(stormAt(p + d * 260.).r * 1000. - stormAt(p - d * 260.).r * 1000.) / 520., 0., 1.);
       rim = shell * .0015 * uGlass * smoothstep(RIMS.x, RIMS.y, t) * mix(.06, 1., pow(1. - slope, 3.)) * (1. - .5 * field.ice);
+      if (uInside < .5 && p.y < uFunnel.w && p.y > uFunnel.z && field.gap < 200.) {
+        float round_ = radiusAt(p.y);
+        float skinned_ = (length(p.xz - axisAt(p.y)) - round_ * .92) / (round_ * .16 + 6.);
+        rim += uGlass * uBody * smoothstep(1., .7, p.y / uFunnel.w) * exp(-skinned_ * skinned_) * .5 / (round_ + 25.);
+      }
     }
     float whole = loss + dust + rain + rim;
     if (whole * stride > .0006) {

@@ -567,7 +567,7 @@ export class Clouds {
     this.flash();
     const damp = dampShareAt(u.uEye.value);
     const wide = WIDE.clears * smoothstep(u.uFunnel.value.x, WIDE.from, WIDE.to);
-    const washed = Math.max(u.uCurtain.value, u.uClearing.value, wide);
+    const washed = Math.max(u.uCurtain.value, u.uClearing.value, u.uGlass.value, wide);
     u.uDamp.value.set(damp / (DAMP_M * (1 + WASHED * washed)), damp);
     u.uSpread.value = 2 / (camera.projectionMatrix.elements[5] * u.uWhole.value.y);
     u.uStride.value = stride;

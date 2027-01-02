@@ -13,7 +13,7 @@ const vec3 ZENITH = vec3(.085, .2, .5);
 const vec3 HORIZON = vec3(.62, .73, .84);
 const vec3 DUSK_ZENITH = vec3(.011, .03, .085);
 const vec3 DUSK_HORIZON = vec3(.1, .2, .36);
-const vec3 DUSK_LIGHT = vec3(.08, .12, .42);
+const vec3 DUSK_LIGHT = vec3(.08, .145, .31);
 const float THIN_AIR = 2600.;
 const float HIGH_AIR = .1;
 uniform float uGlass;
