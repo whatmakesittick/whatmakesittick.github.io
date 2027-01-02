@@ -35,7 +35,7 @@ const MARKS_KM = [2, 4, 6] as const;
 const TICK = { lengthM: 420, px: 1.8, share: 0.95 } as const;
 const ARRIVED_M = { from: 14_000, to: 26_000 } as const;
 const READABLE = 0.6;
-const ROOM_PX = 60;
+const ROOM_PX = 42;
 
 function beside(km: number, [acrossX, acrossZ]: Plan, asideM: number): Point {
   const [x, z] = LADDER_AT;

@@ -7,7 +7,7 @@ import { plainContext, stateOf } from '../things.testkit';
 import { WindLadder } from './ladder';
 
 const WIDE_PX = 1200;
-const NARROW_PX = 300;
+const NARROW_PX = 80;
 
 describe('the arrows beside the storm', () => {
   let ladder: WindLadder;
@@ -52,6 +52,6 @@ describe('the arrows beside the storm', () => {
   it('write to the other side of the pole where the edge of the picture is near', () => {
     expect(seenFrom(50_000, WIDE_PX)[0].center.x).toBe(1);
     ladder.dispose();
-    expect(seenFrom(50_000, NARROW_PX / 2)[0].center.x).toBe(0);
+    expect(seenFrom(50_000, NARROW_PX)[0].center.x).toBe(0);
   });
 });

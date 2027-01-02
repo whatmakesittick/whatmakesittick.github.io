@@ -18,6 +18,7 @@ const POSTS = { everyKm: 10, leastM: 120 } as const;
 const MOST_LINES = 170;
 const METRES_PER_KM = 1000;
 const TICK_M = 420;
+const HEIGHT_STYLE = { paddingTop: '9px' } as const;
 const LOOKS = {
   edge: { px: 1.5, share: 0.8 },
   end: { px: 1.3, share: 0.6 },
@@ -165,7 +166,7 @@ export class RadarBeam {
   private readonly reachKm = { value: 1 };
   private readonly landAt: LandAt;
   private reading: BeamReading = beamAt(SHAPE.leastKm);
-  private readonly height = new Written(() => beamHeightText(this.reading), 'right');
+  private readonly height = new Written(() => beamHeightText(this.reading), 'below', HEIGHT_STYLE);
   private shownKm = 0;
 
   constructor(landAt: LandAt) {
@@ -201,7 +202,7 @@ export class RadarBeam {
     CORNERS.forEach((corner, index) => places.setXYZ(index, ...aimed.point(...corner)));
     places.needsUpdate = true;
     const [foot, top] = [aimed.landed(1, NEAR_SIDE), aimed.point(1, NEAR_SIDE, 'centreM')];
-    this.height.object.position.set(top[0], (foot[1] + top[1]) / 2, top[2]);
+    this.height.object.position.set(...foot);
     this.lines.draw([
       ...postLines(aimed, distanceKm),
       ...edgeLines(aimed),
