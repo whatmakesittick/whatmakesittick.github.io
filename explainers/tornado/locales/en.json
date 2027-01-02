@@ -58,6 +58,7 @@
     "label": "Model controls",
     "watchOptions": {
       "ride": "Fly into the tornado",
+      "house": "Watch the house fall apart",
       "end": "Watch the last ten minutes"
     },
     "momentOptions": {
@@ -82,6 +83,7 @@
       "moment": "Choose a moment of that afternoon",
       "stand": "Choose where you stand",
       "record": "Choose a tornado",
+      "house": "Watch the wind destroy the house",
       "end": "Watch the end of the tornado",
       "signal": "Choose what the radar shows"
     },
@@ -337,7 +339,7 @@
     "house": {
       "title": "What the wind does to a house",
       "p1": "This house never stood here. On 5 June 2009 the tornado snapped a few power poles and broke windows on farms, but it did not destroy a single house. We have put one in its way to show you how a tornado is rated. It is a typical American family home with wooden walls and a wooden roof, covered with thin tiles called shingles. It gets almost the full force of the wind, because a tornado blows hardest not up at the cloud but only tens of metres above the ground.",
-      "p2": "After a tornado, experts follow its track and look at what is broken. For each kind of building a table tells them how fast the wind has to be to break the windows, for example, or to tear off the roof. They also judge how well the building was made, and from all this they work out how fast the wind probably was. The result is a step on the <strong>Enhanced Fujita scale</strong>, EF for short. So a rating is an estimate made afterwards and not a measurement. Japan and much of Europe use similar scales of their own. Drag the slider to see what the table says about a house like this one.",
+      "p2": "After a tornado, experts follow its track and look at what is broken. For each kind of building a table tells them how fast the wind has to be to break the windows, for example, or to tear off the roof. They also judge how well the building was made, and from all this they work out how fast the wind probably was. The result is a step on the <strong>Enhanced Fujita scale</strong>, EF for short. So a rating is an estimate made afterwards and not a measurement. Japan and much of Europe use similar scales of their own. Drag the slider to see what the table says about a house like this one. Or press “Watch the house fall apart”, and the wind will rise on its own.",
       "p3": "First some shingles and the gutters go, then the windows break. At about 200 km/h most of the roof comes off, and soon after that the outer walls fall. In the end only the bare floor slab is left. From the first damage to the last the wind gets only about three times as fast, but at twice the speed it already pushes four times as hard. At 180 km/h it presses on every square metre of wall like a weight of about 155 kg. It also pulls at the walls on the far side and lifts the roof, and as soon as a window or the garage door breaks, it pushes the roof up from inside as well. The weak spot is often the joint that holds the roof on the walls.",
       "p4": "Luckily, damage this bad is rare: almost nine in ten tornadoes in the United States are rated only EF0 or EF1. Perhaps you have heard that you should open the windows before a tornado so that the pressure can even out. Please do not. A house is broken by the wind and the things it carries, not by the pressure, so this does not help. It costs you time, and it is dangerous. And did you see which part of the house stood the longest? Remember the small room in the middle, because we will come back to it. But first, what makes a tornado stop?"
     },

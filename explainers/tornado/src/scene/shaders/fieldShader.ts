@@ -137,6 +137,7 @@ const vec2 GIANT = vec2(260., 520.);
 const float SECTOR = 6.28319 / ${f(VORTICES)};
 const vec2 TAIL = vec2(.77, -.64);
 const float TAIL_LONG = 3000.;
+const vec2 PLAIN = vec2(.12, .45);
 struct Field {
   float gap;
   float edge;
@@ -355,9 +356,10 @@ Field fieldAt(vec3 p, float grain, float rise) {
   float stride = min(stormStride > 0. ? stormStride : 1e5, funnelGap > 0. ? funnelGap : 1e5);
   float under = smoothstep(620., 40., p.y - base);
   if (stormGap <= 0. || wallGap <= 0.) {
+    float detail = 1. - smoothstep(PLAIN.x, PLAIN.y, uGlass);
     vec2 tower = p.xz - uTower.xy;
     vec2 lumps = vec2(0.);
-    if (storm.g < .98 && under < .98) {
+    if (detail > 0. && storm.g < .98 && under < .98) {
       float whirled = smoothstep(5200., 3900., length(tower));
       vec3 q = vec3(tower, p.y - uRise).xzy;
       if (whirled > 0.) {
@@ -372,9 +374,11 @@ Field fieldAt(vec3 p, float grain, float rise) {
       if (whirled < 1.) lumps += (domed(q, grain, 1.) - MEAN) * (1. - whirled);
       lumps = lumps / sqrt(whirled * whirled + (1. - whirled) * (1. - whirled)) + MEAN;
     }
-    vec2 low = under > .02 ? spiralled(p, grain) : vec2(0.);
+    vec2 low = detail > 0. && under > .02 ? spiralled(p, grain) : vec2(0.);
     vec2 shape = mix(lumps, low, under);
-    if (storm.g > .02 && under < .98) shape = mix(shape, fibres(p, grain), storm.g * (1. - under));
+    if (detail > 0. && storm.g > .02 && under < .98) shape = mix(shape, fibres(p, grain), storm.g * (1. - under));
+    shape = mix(MEAN, shape, detail);
+    low *= detail;
     float body = macro - shape.x;
     float hung = wall - low.x * .75;
     gap = body;

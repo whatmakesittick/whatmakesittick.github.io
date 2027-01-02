@@ -6,6 +6,7 @@ import { LAYERS } from '../../constants';
 import { GLOWING } from '../air/strips';
 import type { Thing, ThingContext } from '../thing';
 import { RadarBeam } from './beam';
+import { Reveal } from './reveal';
 import { RadarScreen } from './screen';
 import { LAID_RADAR_FRAGMENT, LAID_RADAR_VERTEX, SLAB_FRAGMENT, SLAB_VERTEX } from './radarShader';
 
@@ -25,8 +26,11 @@ export class Radar implements Thing {
   private readonly heights = new Vector2(0, 1);
   private readonly spread = { value: 0.001 };
   private readonly size = new Vector2();
+  private readonly reveal: Reveal;
+  private readonly shown = { value: 0 };
 
-  constructor({ shared, land, landAt }: ThingContext) {
+  constructor({ shared, land, landAt, stillness }: ThingContext) {
+    this.reveal = new Reveal(stillness);
     this.root.name = 'radar';
     const uniforms = { ...this.screen.uniforms, uSpread: this.spread };
     this.slab = new Mesh(
@@ -35,7 +39,7 @@ export class Radar implements Thing {
         ...GLOWING,
         vertexShader: SLAB_VERTEX,
         fragmentShader: SLAB_FRAGMENT,
-        uniforms: { ...uniforms, uHeights: { value: this.heights } },
+        uniforms: { ...uniforms, uHeights: { value: this.heights }, uShown: this.shown },
         side: BackSide,
         depthTest: false,
       }),
@@ -65,9 +69,9 @@ export class Radar implements Thing {
   take({ radar }: AssemblyState): void {
     const isShown = radar.slab || radar.ground;
     this.screen.take(isShown ? radar : null);
-    this.slab.visible = radar.slab;
-    this.beam.root.visible = radar.slab;
     this.laid.visible = radar.ground;
+    this.reveal.aim(radar.slab);
+    this.fade();
     if (!radar.slab) return;
     this.heights.set(radar.bottomM, radar.topM);
     const middle = RADAR_AREA.sizeM / 2;
@@ -76,8 +80,10 @@ export class Radar implements Thing {
     this.beam.aim(radar);
   }
 
-  update(): boolean {
-    return this.screen.update();
+  update(_stormSeconds: number, _tornadoSeconds: number, seconds: number): boolean {
+    const isFading = this.reveal.update(seconds);
+    if (isFading) this.fade();
+    return this.screen.update() || isFading;
   }
 
   dispose(): void {
@@ -87,7 +93,16 @@ export class Radar implements Thing {
     [this.slab, this.laid].forEach(({ material }) => material.dispose());
   }
 
+  private fade(): void {
+    const { share, isWanted } = this.reveal;
+    this.shown.value = share;
+    this.beam.share = share;
+    this.slab.visible = share > 0 || isWanted;
+    this.beam.root.visible = share > 0;
+  }
+
   private fit(renderer: WebGLRenderer, camera: PerspectiveCamera): void {
+    this.reveal.lookFrom(camera.position.y, this.heights.y);
     const target = renderer.getRenderTarget();
     if (target) this.size.set(target.width, target.height);
     else renderer.getDrawingBufferSize(this.size);

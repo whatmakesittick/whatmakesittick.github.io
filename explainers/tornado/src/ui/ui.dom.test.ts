@@ -13,6 +13,7 @@ import {
 } from '../ids';
 import type { ChapterActionId, ControlId, PresetId } from '../ids';
 import { CYCLE, unitOf } from '../model/clock';
+import { GUST_RANGE, QUIET_GUST_KMH } from '../model/damage';
 import type { TornadoStore } from '../state';
 import { CHAPTER_ACTIONS } from './actions';
 import { mountTornadoUi } from './mountChapters';
@@ -209,6 +210,17 @@ describe('tornado controls', () => {
     click('signal', 'wind');
     expect([lit('signal', SIGNAL_IDS), off()]).toEqual([['wind'], ['rain']]);
     expect(document.querySelectorAll('.radar-legend [aria-hidden]').length).toBe(1);
+  });
+
+  it('moves the wind slider while the house falls apart', () => {
+    mount('house');
+    const slider = document.querySelector<HTMLInputElement>('[data-control="gust"]');
+    click('watch', 'house');
+    expect(slider?.value).toBe(String(QUIET_GUST_KMH));
+    store.getState().tick(5);
+    expect(Number(slider?.value)).toBeGreaterThan(QUIET_GUST_KMH);
+    store.getState().tick(60);
+    expect(slider?.value).toBe(String(GUST_RANGE.max));
   });
 
   it('follows the end of the tornado in its own rows', () => {

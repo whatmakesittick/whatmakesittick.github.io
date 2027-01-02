@@ -2,6 +2,8 @@ import { msOf } from './scale';
 
 export const GUST_RANGE = { min: 90, max: 340, step: 5 } as const;
 export const QUIET_GUST_KMH = 100;
+export const WRECKED_GUST_KMH = 250;
+const RISE_KMH_PER_S = 24;
 
 export interface Degree {
   readonly degree: number;
@@ -27,6 +29,10 @@ const STEP_FROM_KMH = [105, 138, 179, 219, 267, 323] as const;
 
 const AIR_KG_M3 = 1.225;
 const KG_PER_M2_PER_PA = 1 / 9.81;
+
+export function risenGust(gustKmh: number, seconds: number): number {
+  return Math.min(GUST_RANGE.max, gustKmh + RISE_KMH_PER_S * seconds);
+}
 
 export function degreeOf(gustKmh: number): number {
   return DEGREES.filter(({ kmh }) => gustKmh >= kmh).length;

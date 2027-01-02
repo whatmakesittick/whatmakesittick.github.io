@@ -81,7 +81,7 @@ const SIZES = {
   full: { noise: 128, storm: [160, 80, 112], lit: [104, 48, 72] },
 } as const;
 
-const SLICES_PER_FRAME = { storm: 28, lit: 12 } as const;
+const SLICES_PER_FRAME = { storm: 28, lit: 9 } as const;
 const SETTLED_ROUNDS = 3;
 const CEILING_M = 60;
 const DAMP_M = 11_000;
@@ -135,7 +135,7 @@ const FLASH = {
   tower: { strength: 1.7, wideM: 1700, outM: 2300, fromM: 2200, highM: 5200 },
 } as const;
 
-const STEPS = { heightM: 25, baseM: 5, share: 0.02, wedgeM: 10, sunDeg: 0.5 } as const;
+const STEPS = { heightM: 25, baseM: 5, share: 0.02, glass: 0.01, wedgeM: 10, sunDeg: 0.5 } as const;
 const SPIN_SHARE = 0.55;
 const LEAST_SPIN_M = 60;
 
@@ -163,6 +163,7 @@ function evened({ storm, sun, ...rest }: SkyState): SkyState {
       veil: inSteps(storm.veil, STEPS.share),
       curtain: inSteps(storm.curtain, STEPS.share),
       gathered: inSteps(storm.gathered, STEPS.share),
+      glass: inSteps(storm.glass, STEPS.glass),
     },
     sun: {
       azimuthDeg: inSteps(sun.azimuthDeg, STEPS.sunDeg),
@@ -176,8 +177,8 @@ function bakedShape(state: SkyState): string {
   return [...Object.values(storm), wedgeM(state)].join();
 }
 
-function bakedLight({ storm, sun }: SkyState): string {
-  return [storm.glass, sun.azimuthDeg, sun.elevationDeg].join();
+function bakedLight({ sun }: SkyState, glassAhead: number): string {
+  return [glassAhead, sun.azimuthDeg, sun.elevationDeg].join();
 }
 
 function wedgeM({ funnel }: SkyState): number {
@@ -251,10 +252,12 @@ export class Clouds {
   private readonly world = new Matrix4();
   private readonly lens = new Matrix4();
   private shown: SkyState | null = null;
+  private light = '';
   private changed = false;
   private shape: readonly number[] = [];
   private stale: Baked | null = 'storm';
   private baking: Baked | null = null;
+  private hasBaked = false;
   private level = 0;
   private count = 0;
   private frames = 0;
@@ -423,7 +426,7 @@ export class Clouds {
     this.take(state);
   }
 
-  take(wanted: SkyState): void {
+  take(wanted: SkyState, glassAhead = wanted.storm.glass): void {
     const state = evened(wanted);
     const { storm, funnel, dust, sun } = state;
     const { uniforms: u } = this;
@@ -467,13 +470,15 @@ export class Clouds {
       lerp(BREAK.shutM, BREAK.openM, funnel.broken),
     );
     u.uClearing.value = storm.clearing;
-    u.uThin.value = (1 - storm.glass) ** 3;
+    u.uThin.value = (1 - glassAhead) ** 3;
     u.uDust.value.set(dust.amount, dust.wideM / 2, dust.highM, 0);
     const isReshaped = !this.shown || bakedShape(this.shown) !== bakedShape(state);
-    const isRelit = !this.shown || bakedLight(this.shown) !== bakedLight(state);
+    const light = bakedLight(state, glassAhead);
+    const isRelit = light !== this.light;
     if (isReshaped) this.stale = 'storm';
     else if (isRelit) this.stale ??= 'lit';
     this.shown = state;
+    this.light = light;
     this.changed = true;
   }
 
@@ -572,6 +577,7 @@ export class Clouds {
       this.noise.restart();
       this.stale = 'storm';
       this.baking = null;
+      this.hasBaked = false;
       this.count = 0;
     }
     this.fit(renderer, shown);
@@ -586,10 +592,10 @@ export class Clouds {
     if (!this.noise.isDone) this.noise.draw(renderer, Infinity);
     if (!this.baking && this.stale) this.startBaking(this.stale);
     if (!this.baking) return;
-    const at = (slices: number) => (this.count ? slices : Infinity);
+    const at = (slices: number) => (this.hasBaked ? slices : Infinity);
     if (!this.storm.isDone) this.storm.draw(renderer, at(SLICES_PER_FRAME.storm));
     else this.lit.draw(renderer, at(SLICES_PER_FRAME.lit));
-    if (!this.count) this.lit.draw(renderer, Infinity);
+    if (!this.hasBaked) this.lit.draw(renderer, Infinity);
     if (!this.lit.isDone) return;
     const { uniforms: u } = this;
     if (this.baking === 'storm') {
@@ -600,6 +606,7 @@ export class Clouds {
     u.uStorm.value = this.storm.texture;
     u.uLit.value = this.lit.texture;
     this.baking = null;
+    this.hasBaked = true;
     this.changed = true;
   }
 

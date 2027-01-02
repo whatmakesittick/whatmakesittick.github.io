@@ -5,7 +5,9 @@ import { REST_UNITS, SPEED_RANGE } from '../model/clock';
 import { VIEW_LABELS } from '../model/marks';
 
 export type ChapterView = Omit<ViewOptions, 'labels'>;
-export type ChapterSetup = Omit<TornadoInputs, 'preset' | 'view' | 'rides'>;
+export interface ChapterSetup extends Omit<TornadoInputs, 'preset' | 'view' | 'rides'> {
+  readonly gusting: boolean;
+}
 
 export interface Preset extends ScenePreset<PartId, CameraView> {
   readonly view: ChapterView;
@@ -22,6 +24,7 @@ const NOTHING_MORE: ChapterView = { clouds: false, air: false, radar: false };
 const { shearMs, ringM, spreadC, swirl, stand, record, gustKmh, radarKm, signal } = OPENING;
 const SETUP: ChapterSetup = {
   held: true,
+  gusting: false,
   ...{ shearMs, ringM, spreadC, swirl, stand, record, gustKmh, radarKm, signal },
 };
 

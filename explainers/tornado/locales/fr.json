@@ -58,6 +58,7 @@
     "label": "Commandes du modèle",
     "watchOptions": {
       "ride": "Entrer dans la tornade",
+      "house": "Voir le vent détruire la maison",
       "end": "Voir les dix dernières minutes"
     },
     "momentOptions": {
@@ -82,6 +83,7 @@
       "moment": "Choisir un moment de l’après-midi",
       "stand": "Choisir d’où regarder",
       "record": "Choisir une tornade",
+      "house": "Voir la destruction de la maison",
       "end": "Voir la fin de la tornade",
       "signal": "Choisir ce que montre le radar"
     },
@@ -337,7 +339,7 @@
     "house": {
       "title": "Ce que le vent fait à une maison",
       "p1": "En réalité, cette maison n’a jamais été là. Le 5 juin 2009, la tornade a cassé quelques poteaux électriques et brisé des fenêtres dans des fermes, mais elle n’a détruit aucune maison. Nous en avons placé une sur son chemin pour vous montrer comment on classe une tornade. C’est une maison familiale américaine typique, avec des murs en bois et un toit en bois couvert de bardeaux, des sortes de tuiles minces. Elle subit presque toute la force du vent, car ce n’est pas là-haut, près du nuage, qu’une tornade souffle le plus fort, mais à quelques dizaines de mètres seulement au-dessus du sol.",
-      "p2": "Après une tornade, des spécialistes suivent sa trace et regardent ce qui est cassé. Pour chaque type de bâtiment, un tableau leur indique quel vent il faut, par exemple, pour briser les fenêtres ou arracher le toit. Ils tiennent compte aussi de la qualité de la construction, et de tout cela, ils déduisent la vitesse probable du vent. Le résultat est un degré de l’<strong>échelle de Fujita améliorée</strong>, abrégée en EF d’après son nom anglais. Un classement est donc une estimation faite après coup, et non une mesure. Le Japon et une grande partie de l’Europe ont leurs propres échelles, qui lui ressemblent. Déplacez le curseur pour voir ce que dit le tableau d’une maison comme celle-ci.",
+      "p2": "Après une tornade, des spécialistes suivent sa trace et regardent ce qui est cassé. Pour chaque type de bâtiment, un tableau leur indique quel vent il faut, par exemple, pour briser les fenêtres ou arracher le toit. Ils tiennent compte aussi de la qualité de la construction, et de tout cela, ils déduisent la vitesse probable du vent. Le résultat est un degré de l’<strong>échelle de Fujita améliorée</strong>, abrégée en EF d’après son nom anglais. Un classement est donc une estimation faite après coup, et non une mesure. Le Japon et une grande partie de l’Europe ont leurs propres échelles, qui lui ressemblent. Déplacez le curseur pour voir ce que dit le tableau d’une maison comme celle-ci. Vous pouvez aussi appuyer sur « Voir le vent détruire la maison » : la vitesse augmentera toute seule.",
       "p3": "Quelques bardeaux et les gouttières partent d’abord, puis les fenêtres se brisent. Vers 200 km/h, la plus grande partie du toit est arrachée, et peu après, les murs extérieurs s’effondrent. À la fin, il ne reste que la dalle nue. Des premiers dégâts aux derniers, la vitesse du vent ne fait que tripler environ, mais un vent deux fois plus rapide pousse déjà quatre fois plus fort. À 180 km/h, il appuie sur chaque mètre carré de mur comme un poids d’environ 155 kg. Il tire aussi sur les murs du côté opposé et soulève le toit, et dès qu’une fenêtre ou la porte du garage cède, il pousse également sur le toit de l’intérieur. Le point faible est souvent la fixation du toit sur les murs.",
       "p4": "Heureusement, de tels dégâts sont rares : aux États-Unis, près de neuf tornades sur dix ne sont classées qu’EF0 ou EF1. Vous avez peut-être entendu dire qu’il faut ouvrir les fenêtres avant une tornade pour équilibrer la pression. Ne le faites surtout pas. Ce n’est pas la pression qui détruit une maison, mais le vent et tout ce qu’il transporte. Ouvrir les fenêtres ne sert donc à rien, vous fait perdre du temps et vous met en danger. Et avez-vous vu quelle partie de la maison a tenu le plus longtemps ? Retenez bien la petite pièce centrale, nous allons y revenir. Mais d’abord, qu’est-ce qui met fin à une tornade ?"
     },

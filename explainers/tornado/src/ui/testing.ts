@@ -36,7 +36,10 @@ export const CHAPTER_MARKUP = [
     chips('record', RECORD_IDS),
     readouts(['recordWidth', 'recordWind', 'recordRating']),
   ]),
-  chapter('house', [rangeWidget('gust', ['gustStep', 'gustSeen', 'gustPush'])]),
+  chapter('house', [
+    rangeWidget('gust', ['gustStep', 'gustSeen', 'gustPush']),
+    chips('watch', ['house']),
+  ]),
   chapter('end', [chips('watch', ['end']), readouts(['endWidth', 'endWind'])]),
   chapter('radar', [
     rangeWidget('distance', ['radarHeight', 'radarWidth', 'radarSight']),
