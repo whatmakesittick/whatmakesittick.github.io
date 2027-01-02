@@ -3,12 +3,13 @@ import { CAMERA_VIEW_IDS, PART_IDS } from '../ids';
 import type { AssemblyState } from '../ids';
 import { OPENING, assemblyStateOf } from './assemblyState';
 import { unitOf } from './clock';
-import { VIEW_LABELS, isPresent, labelsOf, markPlace } from './marks';
-import { isSeen } from './pose';
+import { VIEW_LABELS, isPresent, labelsOf, markPlace, subvortexAt } from './marks';
+import { isSeen, seenAt } from './pose';
 import { DESKTOP, LAPTOP, PHONE_PAGE, TALL_PHONE_PAGE, seenIn, slopesOf } from './stages.testkit';
 import { viewPose } from './views';
 
 const FLAT = () => 0;
+const ONLY_AIR = { ...OPENING.view, clouds: false, air: true };
 const MOST = { wide: 5, small: 3 } as const;
 const STATES: readonly AssemblyState[] = [
   ...CAMERA_VIEW_IDS.map((view) => seenIn(view)),
@@ -16,8 +17,11 @@ const STATES: readonly AssemblyState[] = [
   seenIn('giant', { record: 'goshen' }),
   seenIn('radar', { signal: 'wind' }),
   seenIn('funnel', { spreadC: 16 }),
-  seenIn('ring', { ringM: 230 }),
-  seenIn('ring', { ringM: 1000 }),
+  seenIn('ring', { ringM: 230, view: ONLY_AIR }),
+  seenIn('ring', { ringM: 1000, view: ONLY_AIR }),
+  seenIn('beside', { swirl: 100 }),
+  seenIn('whole', { shearMs: 5 }),
+  seenIn('radar', { radarKm: 20 }),
 ];
 
 describe('the labels', () => {
@@ -47,8 +51,7 @@ describe('the labels', () => {
 
   it('use every part in some view', () => {
     const used = new Set(CAMERA_VIEW_IDS.flatMap((view) => VIEW_LABELS[view].wide));
-    const spare = PART_IDS.filter((part) => !used.has(part));
-    expect(spare).toEqual(['flankingLine', 'cloudBase', 'dust']);
+    expect(PART_IDS.filter((part) => !used.has(part))).toEqual([]);
   });
 
   it('name only what is there', () => {
@@ -59,5 +62,38 @@ describe('the labels', () => {
     expect(isPresent('innerRoom', seenIn('house', { gustKmh: 245 }))).toBe(true);
     expect(isPresent('hook', seenIn('radar', { radarKm: 200 }))).toBe(false);
     expect(isPresent('subvortex', seenIn('beside', { swirl: 45 }))).toBe(false);
+    const onTheRoad = (swirl: number) => isPresent('highway', seenIn('beside', { swirl }));
+    expect([45, 85].map(onTheRoad)).toEqual([true, false]);
+  });
+
+  it('wait with "funnel" until the funnel hangs well below the cloud', () => {
+    const at = (unit: number) => assemblyStateOf({ ...OPENING, held: false }, unit);
+    expect([18, 36, 38].map((unit) => isPresent('funnel', at(unit)))).toEqual([false, false, true]);
+  });
+
+  it('name warm and cool air only while the air is shown', () => {
+    const [shown, hidden] = [true, false].map((air) =>
+      seenIn('ring', { view: { ...OPENING.view, clouds: false, air } }),
+    );
+    expect(labelsOf(shown, true)).toEqual(['airRing', 'inflow', 'coolAir']);
+    expect(labelsOf(hidden, true)).toEqual(['airRing']);
+  });
+
+  it('stand on the wall of the funnel, not in its opening', () => {
+    const inside = seenIn('inside');
+    const pose = viewPose(inside, slopesOf(DESKTOP), FLAT);
+    const [[coreX], [wallX]] = (['sinkingCore', 'funnel'] as const).map((part) =>
+      seenAt(pose, markPlace(part, inside, FLAT)),
+    );
+    expect(wallX - coreX).toBeGreaterThan(0.1);
+  });
+
+  it('follow the smaller vortices round', () => {
+    const state = seenIn('beside', { swirl: 100 });
+    const near = subvortexAt(state, 0);
+    const across = subvortexAt(state, Math.PI);
+    expect(Math.hypot(near[0] - across[0], near[2] - across[2])).toBeGreaterThan(
+      state.tornado.footM / 2,
+    );
   });
 });

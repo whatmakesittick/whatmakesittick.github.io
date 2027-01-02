@@ -1,6 +1,6 @@
-import { clamp, lerp, smoothstep } from '@core/math';
+import { lerp } from '@core/math';
 import type { AssemblyState, PartId, Point } from '../ids';
-import { funnelAxisAt, headHeightM } from '../model/funnel';
+import { funnelAxisAt, funnelRadiusAt, headHeightM } from '../model/funnel';
 
 type Seen = Pick<AssemblyState, 'storm' | 'tornado' | 'view' | 'ring'>;
 
@@ -11,20 +11,14 @@ export interface Ring {
 }
 
 const BANDS = 8;
-const FLARE = { from: 0.66, wide: 1.15 } as const;
-const GROWTH = { even: 0.55, late: 0.45, power: 2.4 } as const;
 const ON_THE_EDGE: ReadonlySet<PartId> = new Set(['funnel', 'rope']);
 const SEEN_WHOLE: ReadonlySet<Seen['view']> = new Set(['funnel', 'beside', 'rope']);
 
 function ringOf({ storm, tornado }: Seen, heightM: number): Ring {
-  const up = clamp(heightM / headHeightM(storm.baseM), 0, 1);
-  const [foot, head] = [tornado.footM / 2, tornado.headM / 2];
-  const growth = GROWTH.even * up + GROWTH.late * up ** GROWTH.power;
-  const flare = smoothstep(up, FLARE.from, 1) ** 2 * (1 - tornado.rope);
   const [x, z] = funnelAxisAt(tornado, storm.baseM, heightM);
   return {
     at: [x, heightM, z],
-    radiusM: lerp(foot, head, growth) + head * FLARE.wide * flare,
+    radiusM: funnelRadiusAt(tornado, storm.baseM, heightM),
     seenFrom: 'side',
   };
 }
