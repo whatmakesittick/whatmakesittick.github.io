@@ -190,11 +190,8 @@
     "ml": "{{value}} мл",
     "mlPerSecond": "{{value}} мл/с",
     "mv": "{{value}} мВ",
-    "mm": "{{value}} мм",
-    "mmRange": "від {{from}} до {{to}} мм",
     "perMinute": "{{value}} за хвилину",
     "litres": "{{value}} л",
-    "litresPerMinute": "{{value}} л/хв",
     "seconds": "{{value}} с",
     "percent": "{{value}} %",
     "resting": "У спокої"

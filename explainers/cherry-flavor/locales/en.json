@@ -37,14 +37,6 @@
       "rising": "Jump to the aroma rising",
       "receptors": "Jump to the smell receptors firing",
       "swallow": "Jump to the swallow"
-    },
-    "detail": {
-      "spoon": "the spoon passes under your nose",
-      "tongue": "the cold bite lands on your tongue",
-      "melting": "the bite melts and lets its aroma go",
-      "rising": "your breath carries the aroma up behind the palate",
-      "receptors": "smell receptors fire in a pattern",
-      "swallow": "you swallow, and a last puff of aroma reaches your nose"
     }
   },
   "controls": {

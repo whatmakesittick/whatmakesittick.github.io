@@ -37,14 +37,6 @@
       "rising": "Saltar al aroma que sube",
       "receptors": "Saltar a los receptores del olfato en acción",
       "swallow": "Saltar al momento de tragar"
-    },
-    "detail": {
-      "spoon": "la cuchara pasa bajo tu nariz",
-      "tongue": "el bocado frío cae sobre tu lengua",
-      "melting": "el bocado se derrite y suelta su aroma",
-      "rising": "tu aliento lleva el aroma hacia arriba, por detrás del paladar",
-      "receptors": "los receptores del olfato se activan formando un patrón",
-      "swallow": "tragas, y un último soplo de aroma llega a tu nariz"
     }
   },
   "controls": {

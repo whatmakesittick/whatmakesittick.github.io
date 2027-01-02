@@ -85,9 +85,6 @@
         "short": "跟随",
         "hint": "镜头跟着跑者走"
       }
-    },
-    "stepRate": {
-      "label": "同一速度下的步频"
     }
   },
   "readouts": {
@@ -143,8 +140,7 @@
     "pushing": "推进",
     "bodyWeight": "1倍体重",
     "forceNow": "反作用力 {{value}}倍体重",
-    "footPath": "脚的轨迹",
-    "bodyLine": "身体线"
+    "footPath": "脚的轨迹"
   },
   "sections": {
     "stride": {

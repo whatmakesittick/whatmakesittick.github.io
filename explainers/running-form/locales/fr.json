@@ -85,9 +85,6 @@
         "short": "Suivi",
         "hint": "La caméra accompagne le coureur"
       }
-    },
-    "stepRate": {
-      "label": "Cadence à vitesse égale"
     }
   },
   "readouts": {
@@ -143,8 +140,7 @@
     "pushing": "Propulsion",
     "bodyWeight": "1 × poids du corps",
     "forceNow": "Force : {{value}} × poids du corps",
-    "footPath": "Trajet du pied",
-    "bodyLine": "Axe du corps"
+    "footPath": "Trajet du pied"
   },
   "sections": {
     "stride": {

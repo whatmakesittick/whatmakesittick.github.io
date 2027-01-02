@@ -61,8 +61,7 @@
     "momentOptions": {
       "pulse90": "90°脉冲",
       "pulse180": "180°脉冲",
-      "echoPeak": "回波峰值",
-      "repetitionEnd": "重复周期结束"
+      "echoPeak": "回波峰值"
     },
     "linesOptions": {
       "8": "8行",

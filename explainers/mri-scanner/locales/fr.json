@@ -61,8 +61,7 @@
     "momentOptions": {
       "pulse90": "Impulsion de 90°",
       "pulse180": "Impulsion de 180°",
-      "echoPeak": "Pic de l’écho",
-      "repetitionEnd": "Fin de la répétition"
+      "echoPeak": "Pic de l’écho"
     },
     "linesOptions": {
       "8": "8 lignes",

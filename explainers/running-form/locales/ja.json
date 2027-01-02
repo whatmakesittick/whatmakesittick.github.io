@@ -85,9 +85,6 @@
         "short": "追走",
         "hint": "カメラがランナーについていく"
       }
-    },
-    "stepRate": {
-      "label": "同じ速さでのピッチ"
     }
   },
   "readouts": {
@@ -143,8 +140,7 @@
     "pushing": "推進",
     "bodyWeight": "体重1倍",
     "forceNow": "力 体重の{{value}}倍",
-    "footPath": "腰から見た足の軌跡",
-    "bodyLine": "体の線"
+    "footPath": "腰から見た足の軌跡"
   },
   "sections": {
     "stride": {

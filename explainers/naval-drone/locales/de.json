@@ -43,11 +43,9 @@
       "missile": "Raketenschienen"
     },
     "momentOptions": {
-      "hullSpeed": "Rumpfgeschwindigkeit",
       "humpPeak": "Buckelspitze",
       "onPlane": "In Gleitfahrt",
       "cruiseSpeed": "Reisefahrt",
-      "throttleUp": "Sprint beginnt",
       "topSpeed": "Höchstgeschwindigkeit",
       "alongside": "Am Schiff"
     },

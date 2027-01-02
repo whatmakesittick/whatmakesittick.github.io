@@ -37,14 +37,6 @@
       "rising": "Ir para o aroma subindo",
       "receptors": "Ir para os receptores do olfato disparando",
       "swallow": "Ir para o momento de engolir"
-    },
-    "detail": {
-      "spoon": "a colher passa sob o seu nariz",
-      "tongue": "a colherada gelada chega à língua",
-      "melting": "a colherada derrete e solta o aroma",
-      "rising": "a sua respiração leva o aroma para cima, por trás do palato",
-      "receptors": "os receptores do olfato disparam formando um padrão",
-      "swallow": "você engole, e um último sopro de aroma chega ao nariz"
     }
   },
   "controls": {

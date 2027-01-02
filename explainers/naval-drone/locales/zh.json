@@ -43,11 +43,9 @@
       "missile": "导弹导轨"
     },
     "momentOptions": {
-      "hullSpeed": "船体速度",
       "humpPeak": "阻力峰顶",
       "onPlane": "进入滑行",
       "cruiseSpeed": "巡航",
-      "throttleUp": "开始冲刺",
       "topSpeed": "最高速度",
       "alongside": "抵达大船旁"
     },

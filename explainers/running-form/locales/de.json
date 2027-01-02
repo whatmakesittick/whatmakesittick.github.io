@@ -85,9 +85,6 @@
         "short": "Folgen",
         "hint": "Die Kamera begleitet den Läufer"
       }
-    },
-    "stepRate": {
-      "label": "Schrittfrequenz bei gleichem Tempo"
     }
   },
   "readouts": {
@@ -143,8 +140,7 @@
     "pushing": "Vortrieb",
     "bodyWeight": "1 × Körpergewicht",
     "forceNow": "Kraft: {{value}} × Körpergewicht",
-    "footPath": "Fußbahn",
-    "bodyLine": "Körperlinie"
+    "footPath": "Fußbahn"
   },
   "sections": {
     "stride": {

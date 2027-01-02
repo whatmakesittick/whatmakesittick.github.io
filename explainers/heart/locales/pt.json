@@ -190,11 +190,8 @@
     "ml": "{{value}} mL",
     "mlPerSecond": "{{value}} mL/s",
     "mv": "{{value}} mV",
-    "mm": "{{value}} mm",
-    "mmRange": "{{from}} a {{to}} mm",
     "perMinute": "{{value}} por minuto",
     "litres": "{{value}} L",
-    "litresPerMinute": "{{value}} L/min",
     "seconds": "{{value}} s",
     "percent": "{{value}}%",
     "resting": "Em repouso"

@@ -61,8 +61,7 @@
     "momentOptions": {
       "pulse90": "Pulso de 90°",
       "pulse180": "Pulso de 180°",
-      "echoPeak": "Pico del eco",
-      "repetitionEnd": "Fin de la repetición"
+      "echoPeak": "Pico del eco"
     },
     "linesOptions": {
       "8": "8 líneas",

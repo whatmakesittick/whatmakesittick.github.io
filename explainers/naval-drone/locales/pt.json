@@ -43,11 +43,9 @@
       "missile": "Trilhos de mísseis"
     },
     "momentOptions": {
-      "hullSpeed": "Velocidade de casco",
       "humpPeak": "Pico da corcova",
       "onPlane": "Em planeio",
       "cruiseSpeed": "Em cruzeiro",
-      "throttleUp": "Início da arrancada",
       "topSpeed": "Velocidade máxima",
       "alongside": "Junto ao navio"
     },
