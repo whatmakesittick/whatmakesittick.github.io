@@ -9,7 +9,7 @@ import {
   Vector2,
   Vector4,
 } from 'three';
-import type { BufferGeometry, Camera, IUniform, WebGLRenderer } from 'three';
+import type { BufferGeometry, Camera, IUniform } from 'three';
 import { FULL_TURN, smoothstep, wrapInto } from '@core/math';
 import type { AssemblyState } from '../../../ids';
 import { RING_RANGE, ringAt } from '../../../model';
@@ -34,10 +34,9 @@ const FOLLOWS_S = 0.14;
 const LEVEL = { spots: 32, liftM: 3 } as const;
 const BAND = { around: 128, up: 10, reach: 1.3 } as const;
 const ARROWS = { count: 12, pieces: 24, longM: 330, grows: 0.5, scatter: 0.618 } as const;
-const OUTLINE = { pieces: 180, kinds: [0, 1], besideNear: 1.75 } as const;
+const OUTLINE = { pieces: 180, kinds: [0, 1], besideNear: 2.2 } as const;
 const DUST = { around: 96, up: 8, shells: 3 } as const;
 const FAST_M = { from: 460, to: 250 } as const;
-const SPEED_ASIDE = { uptoPx: 480, turn: 0.75 } as const;
 const TURNS_KEPT = 50;
 const SPEED_STYLE = { fontSize: '15px', fontWeight: '700', color: '#ffffff' } as const;
 
@@ -84,7 +83,6 @@ export function arrowLengthM(speedMs: number): number {
 export class AirRing implements Thing {
   readonly root = new Group();
   private readonly pixel = new Vector2(1, 1);
-  private readonly size = new Vector2();
   private readonly ring = new Vector4(SLOWEST.radiusM, SLOWEST.highM, 0, 0);
   private readonly start = new Vector2(SLOWEST.radiusM, 0);
   private readonly turned = { value: 0 };
@@ -131,7 +129,7 @@ export class AirRing implements Thing {
     });
     this.meshes[0].onBeforeRender = (renderer, _scene, camera) => {
       fitPixel(this.pixel, renderer);
-      this.write(renderer, camera);
+      this.write(camera);
     };
     this.root.add(...this.meshes, this.startText.object, this.speedText.object);
   }
@@ -192,17 +190,13 @@ export class AirRing implements Thing {
     this.dust.visible = this.fast.value > 0;
   }
 
-  private write(renderer: WebGLRenderer, camera: Camera): void {
+  private write(camera: Camera): void {
     const { x: radiusM, z, w } = this.ring;
-    const { x: width, y: height } = renderer.getSize(this.size);
-    const isSmall = Math.min(width, height) <= SPEED_ASIDE.uptoPx;
     const { elements } = camera.matrixWorld;
     const near = Math.atan2(w - elements[14], elements[12] - z);
     this.start.y = near + OUTLINE.besideNear;
     this.place(this.startText, this.start.y, SLOWEST.radiusM);
-    if (isSmall) this.place(this.speedText, near + SPEED_ASIDE.turn, SLOWEST.radiusM);
-    else this.place(this.speedText, near, radiusM);
-    this.speedText.stand(isSmall ? 'right' : 'below');
+    this.place(this.speedText, near, radiusM);
   }
 
   private place({ object }: Written, angle: number, outM: number): void {
