@@ -29,6 +29,15 @@ const DOCK_PARTS =
   '[data-dock] :is(button, input, select, label:not(.visually-hidden), .field-value-number, .segmented)';
 const MASTHEAD_ROW = '.masthead-row';
 const DOCK_MORE = '[data-dock] [data-control="more"]';
+const DRAW_CALLS = [
+  'drawArrays',
+  'drawElements',
+  'drawArraysInstanced',
+  'drawElementsInstanced',
+  'drawRangeElements',
+] as const;
+const READ_FRAMEBUFFER = 0x8ca8;
+const SCREEN_FRAMES_ATTRIBUTE = 'data-screen-frames';
 
 function isUntranslated(value: string | undefined, key: string): boolean {
   const shown = value?.trim() ?? '';
@@ -121,6 +130,52 @@ export function visibleSceneLabels(page: Page): Promise<SceneLabel[]> {
           },
         };
       }),
+  );
+}
+
+export async function countScreenFrames(page: Page): Promise<void> {
+  await page.addInitScript(
+    ({ calls, readTarget, attribute }) => {
+      type Call = (this: WebGL2RenderingContext, ...values: unknown[]) => unknown;
+      const context = WebGL2RenderingContext.prototype as unknown as Record<string, Call>;
+      const bind = context.bindFramebuffer;
+      let onScreen = true;
+      let drew = false;
+      let frames = 0;
+      context.bindFramebuffer = function (...values) {
+        if (values[0] !== readTarget) onScreen = values[1] === null;
+        return bind.apply(this, values);
+      };
+      for (const call of calls) {
+        const draw = context[call];
+        context[call] = function (...values) {
+          if (onScreen) drew = true;
+          return draw.apply(this, values);
+        };
+      }
+      const count = () => {
+        if (drew) {
+          frames += 1;
+          drew = false;
+          document.documentElement.setAttribute(attribute, String(frames));
+        }
+        requestAnimationFrame(count);
+      };
+      requestAnimationFrame(count);
+    },
+    { calls: DRAW_CALLS, readTarget: READ_FRAMEBUFFER, attribute: SCREEN_FRAMES_ATTRIBUTE },
+  );
+}
+
+export async function waitForScreenFrames(
+  page: Page,
+  frames: number,
+  limitMilliseconds: number,
+): Promise<void> {
+  await page.waitForFunction(
+    ({ attribute, wanted }) => Number(document.documentElement.getAttribute(attribute)) >= wanted,
+    { attribute: SCREEN_FRAMES_ATTRIBUTE, wanted: frames },
+    { timeout: limitMilliseconds },
   );
 }
 

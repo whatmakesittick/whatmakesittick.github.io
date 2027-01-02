@@ -2,6 +2,7 @@ import type { Locator, Page } from '@playwright/test';
 import {
   openAbout,
   openCatalogue,
+  openDrawnExplainer,
   openExplainer,
   scrubTo,
   showChapter,
@@ -18,6 +19,7 @@ const EXPLAINER_SLUGS = EXPLAINERS.map(({ slug }) => slug).toSorted();
 const SCRUBBER_STOP = 0.5;
 const PERCENT = 100;
 const NON_BLANK = /\S/;
+const QUICK = '@quick';
 const TOUCH_MEDIA_QUERIES = ['(pointer: coarse)', '(hover: none)'];
 
 async function expectNamedPage(page: Page): Promise<void> {
@@ -87,6 +89,12 @@ test('the phone project emulates a touch screen', async ({ page, hasTouch }) => 
 });
 
 for (const { slug, secondLanguage } of EXPLAINERS) {
+  test(`${slug} opens and draws`, { tag: QUICK }, async ({ page }) => {
+    await openDrawnExplainer(page, slug);
+    await expectNamedPage(page);
+    await expectExplainerIntact(page);
+  });
+
   test(slug, async ({ page }) => {
     await openExplainer(page, slug);
     await expectNamedPage(page);
@@ -133,7 +141,7 @@ async function expectAboutPage(page: Page): Promise<void> {
   await expect(page.locator('main p').first()).toHaveText(NON_BLANK);
 }
 
-test('about', async ({ page }) => {
+test('about', { tag: QUICK }, async ({ page }) => {
   await openAbout(page);
   await expectAboutPage(page);
 });
@@ -146,7 +154,7 @@ if (CATALOGUE_SECOND_LANGUAGE) {
   });
 }
 
-test('catalogue', async ({ page }) => {
+test('catalogue', { tag: QUICK }, async ({ page }) => {
   await expectCataloguePage(page, await openCatalogue(page));
 });
 

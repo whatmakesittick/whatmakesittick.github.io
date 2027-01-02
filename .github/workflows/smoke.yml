@@ -1,7 +1,14 @@
 name: Smoke test
 
 on:
+  schedule:
+    - cron: '0 6 * * 1'
   workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/smoke.yml
+      - playwright.config.ts
+      - e2e/*.ts
 
 permissions:
   contents: read
@@ -13,6 +20,10 @@ concurrency:
 jobs:
   smoke:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        screen: [desktop, iphone]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -24,10 +35,10 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /
-      - run: npm run test:e2e
+      - run: npm run test:e2e:quick -- --project ${{ matrix.screen }}
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.screen }}
           path: playwright-report/
           retention-days: 14
