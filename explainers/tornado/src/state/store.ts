@@ -1,4 +1,4 @@
-import type { ExplainerStore, Playback, PlaybackState, Timeline } from '@core/explainer';
+import type { ExplainerStore, Playback, Timeline } from '@core/explainer';
 import { clamp } from '@core/math';
 import { prefersReducedMotion } from '@core/reducedMotion';
 import { createExplainerStore } from '@core/store';
@@ -46,7 +46,6 @@ export interface TornadoOwnActions {
   showWatch(watch: WatchId): void;
 }
 
-export type TornadoState = PlaybackState & TornadoFields;
 export type TornadoStoreState = Playback & TornadoFields & TornadoOwnActions;
 export type TornadoStore = ExplainerStore<TornadoStoreState>;
 export type Change = Partial<TornadoStoreState>;
