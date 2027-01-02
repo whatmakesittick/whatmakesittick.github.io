@@ -133,7 +133,7 @@ function single(kind: PieceKind, at: Point, size: Point): Shape {
 }
 
 const WINDOWS = [-1.2, 1.4, 4.2] as const;
-const ROOM = { x: 1.3, z: -1.2, half: 1.1 } as const;
+export const ROOM = { x: 1.3, z: -1.2, half: 1.1 } as const;
 const GABLE_Y = HOUSE.slabM + HOUSE.wallM + 1.1;
 
 function shapes(): readonly Shape[] {

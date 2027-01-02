@@ -1,7 +1,8 @@
+import { toRadians } from '@core/math';
 import type { AssemblyState, CameraView, LandAt, PartId, Plan, Point } from '../ids';
 import { degreeOf } from './damage';
 import { funnelAxisAt, headHeightM, touchesGround, wallDropM } from './funnel';
-import { HOUSE, roofStands, roomStandsAlone } from './house';
+import { HOUSE, ROOM, roofStands, roomStandsAlone } from './house';
 import {
   HIGHWAY_AT,
   HOUSE_AT,
@@ -112,7 +113,15 @@ const PLACES: Readonly<Record<PartId, Place>> = {
   elReno: ({ tornado, storm }) => [tornado.foot[0] + tornado.footM * 0.4, storm.baseM * 0.45, 0],
   goshen: (state) => onFunnel(state, 0.35),
   roof: () => aboveHouse(HOUSE.ridgeM - 0.4),
-  innerRoom: () => aboveHouse(HOUSE.slabM + HOUSE.wallM),
+  innerRoom: () => {
+    const turn = toRadians(HOUSE.turnDeg);
+    const [x, heightM, z] = aboveHouse(HOUSE.slabM + HOUSE.wallM);
+    return [
+      x + ROOM.x * Math.cos(turn) + ROOM.z * Math.sin(turn),
+      heightM,
+      z - ROOM.x * Math.sin(turn) + ROOM.z * Math.cos(turn),
+    ];
+  },
   beam: ({ radar }) => [9000, radar.centreM, 6500],
   hook: ({ radar }) => [-2100, radar.centreM, 300],
   couplet: ({ radar }) => [0, radar.centreM, 0],

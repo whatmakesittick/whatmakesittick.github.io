@@ -1,3 +1,4 @@
+import { assemblyStateOf } from '../model/assemblyState';
 import { Vector3 } from 'three';
 import type { Object3D } from 'three';
 import type { PlaybackState } from '@core/explainer';
@@ -26,7 +27,6 @@ import { LookAround, turnedOnTheSpot } from './lookAround';
 import type { Turn } from './lookAround';
 import { OpeningTrial } from './opening';
 import { outlineOf } from './outline';
-import { pictureOf } from './picture';
 import type { ShownPicture } from './presentLabels';
 
 export type TornadoControllerDependencies = Pick<
@@ -155,7 +155,7 @@ export class TornadoController {
       stillness: this.still,
       film: this.film,
     };
-    const state = pictureOf(source);
+    const state = assemblyStateOf(source, source.phase);
     const assembly = await runPaced(createAssembly(resources, surroundings, state));
     if (this.disposed) {
       assembly.dispose();
@@ -230,7 +230,7 @@ export class TornadoController {
   private show(): AssemblyState | null {
     const { assembly, source } = this;
     if (!assembly || !source) return null;
-    this.state = pictureOf(source, this.ride);
+    this.state = assemblyStateOf(source, source.phase, this.ride);
     assembly.setState(this.state);
     return this.state;
   }

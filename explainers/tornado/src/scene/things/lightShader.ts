@@ -10,7 +10,7 @@ vec3 thingLight(vec3 p, vec3 n, float open_) {
   vec3 above = vec3(.34, .5, .82) * lit.g * .8 * (.5 + .5 * n.y);
   vec3 low = vec3(.74, .76, .72) * lit.b * (.34 + .5 * max(dot(n, OPEN_SKY), 0.) + .26 * n.y);
   vec3 under = vec3(.045, .06, .025) * (.5 - .5 * n.y);
-  return direct * smoothstep(.3, .9, open_) + (above + low + under) * open_;
+  return (direct * smoothstep(.3, .9, open_) + (above + low + under) * open_) * duskLight();
 }
 vec3 mirrored(vec3 p, vec3 d, float rough) {
   vec4 lit = airLitAt(vec3(p.x, max(p.y, 40.), p.z));
