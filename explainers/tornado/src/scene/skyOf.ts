@@ -68,3 +68,9 @@ export function skyStateOf(state: AssemblyState, stillness: boolean): SkyState {
     sun: { azimuthDeg: sun.azimuthDeg, elevationDeg: sun.elevationDeg },
   };
 }
+
+export function ladderless(state: AssemblyState): AssemblyState {
+  const { air, ride } = state;
+  if (!air.ladder || ride === null || rideStageAt(ride) === 'above') return state;
+  return { ...state, air: { ...air, ladder: false } };
+}

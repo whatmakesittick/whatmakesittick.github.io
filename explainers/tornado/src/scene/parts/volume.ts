@@ -78,8 +78,11 @@ export class Volume {
   }
 
   compile(renderer: WebGLRenderer): Promise<unknown> {
+    const before = renderer.getRenderTarget();
     renderer.setRenderTarget(this.target, 0);
-    return renderer.compileAsync(this.scene, this.lens);
+    const compiled = renderer.compileAsync(this.scene, this.lens);
+    renderer.setRenderTarget(before);
+    return compiled;
   }
 
   draw(renderer: WebGLRenderer, slices: number): void {

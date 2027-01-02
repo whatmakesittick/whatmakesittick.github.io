@@ -19,6 +19,7 @@ import {
 } from 'three';
 import type { Camera, IUniform, WebGLRenderer } from 'three';
 import { lerp, smoothstep } from '@core/math';
+import type { Compiling } from '../linking';
 import { LAYERS, towards } from '../constants';
 import type { LandUniforms } from '../geometry/prairie';
 import { coveringTriangle } from '@core/scene/geometry/fullscreen';
@@ -83,6 +84,7 @@ const SETTLED_ROUNDS = 3;
 const CEILING_M = 60;
 const DAMP_M = 11_000;
 const WASHED = 3;
+const WIDE = { from: 260, to: 560, clears: 0.5 } as const;
 const DAMP_FADE = { from: 5000, to: 11_000 } as const;
 const WEDGE = { share: 0.62, freeM: 700 } as const;
 const FORMS = {
@@ -280,6 +282,7 @@ export class Clouds {
       uPassed: { value: 0 },
       uStormPassed: { value: 0 },
       uMoved: { value: 0 },
+      uShifted: { value: 0 },
       uNew: { value: this.fresh.textures[0] },
       uNewFar: { value: this.fresh.textures[1] },
       uOld: { value: null as unknown },
@@ -464,16 +467,19 @@ export class Clouds {
     return this.goTo(this.level - 1);
   }
 
-  async compile(renderer: WebGLRenderer): Promise<void> {
-    const before = renderer.getRenderTarget();
-    const volumes = [this.noise, this.storm, this.lit].map((volume) => volume.compile(renderer));
-    const passes = [this.march, this.resolve].map((material) => {
+  compiling(renderer: WebGLRenderer): readonly Compiling[] {
+    const volumes = [this.noise, this.storm, this.lit].map(
+      (volume) => () => volume.compile(renderer),
+    );
+    const passes = [this.march, this.resolve].map((material) => () => {
+      const before = renderer.getRenderTarget();
       this.sheet.material = material;
       renderer.setRenderTarget(this.fresh);
-      return renderer.compileAsync(this.scene, this.flat);
+      const compiled = renderer.compileAsync(this.scene, this.flat);
+      renderer.setRenderTarget(before);
+      return compiled;
     });
-    renderer.setRenderTarget(before);
-    await Promise.all([...volumes, ...passes]);
+    return [...volumes, ...passes];
   }
 
   forget(): void {
@@ -545,10 +551,9 @@ export class Clouds {
     const { uniforms: u, memories } = this;
     const { stride } = this.efforts[this.level];
     const order = this.orderOf(stride);
-    const moved =
-      this.changed ||
-      !this.world.equals(camera.matrixWorld) ||
-      !this.lens.equals(camera.projectionMatrix);
+    const shifted =
+      !this.world.equals(camera.matrixWorld) || !this.lens.equals(camera.projectionMatrix);
+    const moved = this.changed || shifted;
     this.changed = false;
     u.uDrawn.value.multiplyMatrices(this.lens, this.world.clone().invert());
     this.world.copy(camera.matrixWorld);
@@ -561,7 +566,8 @@ export class Clouds {
     this.lookInside(u.uEye.value);
     this.flash();
     const damp = dampShareAt(u.uEye.value);
-    const washed = Math.max(u.uCurtain.value, u.uClearing.value);
+    const wide = WIDE.clears * smoothstep(u.uFunnel.value.x, WIDE.from, WIDE.to);
+    const washed = Math.max(u.uCurtain.value, u.uClearing.value, u.uGlass.value, wide);
     u.uDamp.value.set(damp / (DAMP_M * (1 + WASHED * washed)), damp);
     u.uSpread.value = 2 / (camera.projectionMatrix.elements[5] * u.uWhole.value.y);
     u.uStride.value = stride;
@@ -569,6 +575,7 @@ export class Clouds {
     u.uFrame.value = this.printed % SPECK_FRAMES;
     this.printed += 1;
     u.uMoved.value = moved ? 1 : 0;
+    u.uShifted.value = shifted ? 1 : 0;
     u.uPassed.value = this.seconds - this.drawnSeconds;
     u.uStormPassed.value = this.stormSeconds - this.drawnStormSeconds;
     if (moved || u.uPassed.value > 0) this.count = Math.min(this.count, order.length);

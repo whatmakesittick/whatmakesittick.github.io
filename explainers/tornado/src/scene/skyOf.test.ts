@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { TornadoInputs } from '../ids';
 import { OPENING, REST_UNITS, assemblyStateOf, unitOf } from '../model';
-import { skyStateOf } from './skyOf';
+import { ladderless, skyStateOf } from './skyOf';
 
 const WITH_AIR = { ...OPENING.view, air: true };
 
@@ -46,5 +46,16 @@ describe('skyStateOf', () => {
     const late = assemblyStateOf({ ...OPENING, held: false }, unitOf('rope') + 20);
     expect(skyStateOf(late, false).storm.clearing).toBeGreaterThan(0);
     expect(skyOf({}).storm.clearing).toBe(0);
+  });
+});
+
+describe('ladderless', () => {
+  const onRide = (ride: number | null) =>
+    ladderless(assemblyStateOf(OPENING, REST_UNITS.storm, ride)).air.ladder;
+
+  it('keeps the arrows of the wind out of the ride until the storm is seen from above', () => {
+    expect(onRide(null)).toBe(true);
+    expect(onRide(4)).toBe(false);
+    expect(onRide(11)).toBe(true);
   });
 });

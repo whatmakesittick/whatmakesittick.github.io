@@ -163,29 +163,36 @@ def packed(name, steps):
     return base64.b64encode(squeezed).decode()
 
 
+def write(file, name, kind, entries):
+    (GEOMETRY / file).write_text(
+        f"import type {{ {kind} }} from './prairie';\n\n"
+        + f'export const {name}: {kind} = {{\n'
+        + ''.join(entries)
+        + '};\n'
+    )
+
+
 def main():
     WORK.mkdir(parents=True, exist_ok=True)
     near = heights_of(PATCHES['near'])
     side = near.shape[0]
     level = float(ndimage.gaussian_filter(near, 4)[side // 2, side // 2])
     print('level', level)
-    entries = []
+    heights_of_patches = []
+    tones = []
     for name, patch in PATCHES.items():
         heights = (near if name == 'near' else heights_of(patch)) - level
         steps = np.round(heights / patch['step']).astype(int)
         lowest = int(steps.min())
         picture = webp(name, graded(colours_of(name, patch), patch['grass']), patch['quality'])
-        entries.append(
+        heights_of_patches.append(
             f"  {name}: {{ lowestM: {lowest * patch['step']}, stepM: {patch['step']}, "
-            + f"heights: '{packed(name, steps - lowest)}', colours: '{picture}' }},\n"
+            + f"heights: '{packed(name, steps - lowest)}' }},\n"
         )
+        tones.append(f"  {name}: '{picture}',\n")
         np.save(WORK / f'{name}-heights.npy', heights)
-    (GEOMETRY / 'prairie.data.ts').write_text(
-        "import type { PrairieData } from './prairie';\n\n"
-        + 'export const PRAIRIE: PrairieData = {\n'
-        + ''.join(entries)
-        + '};\n'
-    )
+    write('prairie.data.ts', 'PRAIRIE', 'PrairieData', heights_of_patches)
+    write('prairieTones.data.ts', 'PRAIRIE_TONES', 'PrairieTones', tones)
 
 
 main()

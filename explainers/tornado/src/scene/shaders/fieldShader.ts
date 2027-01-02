@@ -13,7 +13,7 @@ const vec3 ZENITH = vec3(.085, .2, .5);
 const vec3 HORIZON = vec3(.62, .73, .84);
 const vec3 DUSK_ZENITH = vec3(.011, .03, .085);
 const vec3 DUSK_HORIZON = vec3(.1, .2, .36);
-const vec3 DUSK_LIGHT = vec3(.08, .12, .42);
+const vec3 DUSK_LIGHT = vec3(.075, .13, .35);
 const float THIN_AIR = 2600.;
 const float HIGH_AIR = .1;
 uniform float uGlass;
@@ -350,7 +350,7 @@ Field fieldAt(vec3 p, float grain, float rise) {
     if (stormStride <= 0.) stride = min(stride, p.y < base ? max(body, 0.) / (max(rise, 0.) + mix(.55, 1.7, smoothstep(2.2, 1.5, away / uWall.x))) : body * .55);
     if (wallGap <= 0.) {
       gap = smin(body, hung, 220.);
-      stride = min(stride, max(hung, 0.) * .75);
+      stride = min(stride, max(hung, 0.) * mix(.75, 1.6, smoothstep(.2, .05, abs(rise)) * smoothstep(0., -200., p.y - base + uWall.y)));
     } else {
       gap = min(gap, wallGap + 150.);
       stride = min(stride, wallGap + 150.);

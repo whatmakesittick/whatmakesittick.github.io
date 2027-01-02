@@ -1,4 +1,4 @@
-import { Object3D, PerspectiveCamera } from 'three';
+import { HalfFloatType, Object3D, PerspectiveCamera, WebGLRenderTarget } from 'three';
 import type { WebGLRenderer } from 'three';
 import { Pace, inSteps } from '@core/scene/pace';
 import type { Steps } from '@core/scene/pacing';
@@ -19,12 +19,14 @@ import { buildDroplets } from './parts/droplets';
 import { buildGround } from './parts/ground';
 import { buildSky } from './parts/sky';
 import { Streams } from './parts/streams';
-import { skyStateOf } from './skyOf';
+import { compileGently, untilDrawn } from './linking';
+import { ladderless, skyStateOf } from './skyOf';
 import { buildThings } from './things';
 
 const EASING_S = 0.4;
 const STILL_TIME_S = 100;
 const LONGEST_FRAME_S = 0.1;
+const REHEARSAL = { from: [0, 400, 6000], pixels: [32, 20] } as const;
 
 function qualityOf({ software, small }: AssemblyResources): Quality {
   if (software) return 'software';
@@ -94,7 +96,8 @@ export function* composeTornado(
     sky.aim(skyStateOf(next, stillness));
     clouds.ride(next.ride);
     droplets.take(next.ride);
-    things.forEach((thing) => thing.take(next));
+    const shown = ladderless(next);
+    things.forEach((thing) => thing.take(shown));
     anchors.forEach((anchor, part) => anchor.position.set(...markPlace(part, next, landAt)));
   };
   const compile = async (renderer: WebGLRenderer, object: Object3D) => {
@@ -104,6 +107,18 @@ export function* composeTornado(
     const compiled = renderer.compileAsync(object, camera);
     renderer.setRenderTarget(before);
     await compiled;
+  };
+  const rehearse = async (renderer: WebGLRenderer) => {
+    const camera = new PerspectiveCamera();
+    camera.position.set(...REHEARSAL.from);
+    camera.updateMatrixWorld();
+    const small = new WebGLRenderTarget(...REHEARSAL.pixels, { type: HalfFloatType });
+    const before = renderer.getRenderTarget();
+    renderer.setRenderTarget(small);
+    renderer.render(root, camera);
+    renderer.setRenderTarget(before);
+    await untilDrawn(renderer);
+    small.dispose();
   };
   takeState(first);
   drawSky();
@@ -133,10 +148,11 @@ export function* composeTornado(
     },
     async prepare(renderer) {
       const seen = [backdrop.mesh, ground.root, clouds.mesh, ...things.map(({ root: own }) => own)];
-      await Promise.all([
-        clouds.compile(renderer),
-        ...seen.map((object) => compile(renderer, object)),
+      await compileGently(renderer, [
+        ...clouds.compiling(renderer),
+        ...seen.map((object) => () => compile(renderer, object)),
       ]);
+      await rehearse(renderer);
     },
     async furnish(renderer) {
       const [colours, pictures] = await Promise.all([loadColours(), loadPictures()]);

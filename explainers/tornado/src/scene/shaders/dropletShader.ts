@@ -10,6 +10,8 @@ export const DROPLET_FRAGMENT = /* glsl */ `
 uniform sampler2D uOld;
 uniform float uWet;
 uniform float uWide;
+uniform vec2 uMist;
+const vec3 MIST = vec3(.94, .98, 1.02);
 varying vec2 vAt;
 vec3 hashed(vec2 cell) { return fract(sin(vec3(dot(cell, vec2(12.9898, 78.233)), dot(cell, vec2(39.346, 11.135)), dot(cell, vec2(73.156, 52.235)))) * 43758.5453); }
 vec4 dropAt(vec2 at, float cells, float seed) {
@@ -33,7 +35,10 @@ void main() {
   vec4 near = dropAt(vAt, 5., 0.);
   vec4 far = dropAt(vAt, 11., 17.);
   vec4 drop = near.a > far.a ? near : far;
-  if (drop.a < .01) discard;
-  gl_FragColor = vec4(drop.rgb, drop.a * .92);
+  float wet = drop.a * .92;
+  float mist = uMist.x * (1. - wet);
+  if (wet + mist < .004) discard;
+  vec3 pale = MIST * uMist.y * (1.06 - .24 * length(vAt - vec2(.5, .6)));
+  gl_FragColor = vec4((drop.rgb * wet + pale * mist) / (wet + mist), wet + mist);
 }
 `;

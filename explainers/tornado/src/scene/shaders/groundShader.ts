@@ -111,10 +111,11 @@ vec3 farmed(vec3 tone, vec2 p, float share) {
 }
 const float BUSH_ROOM = 8.;
 const vec3 BUSH = vec3(.03, .038, .02);
+const vec2 BUSH_FROM = vec2(120., 260.);
 vec3 bushy(vec3 tone, vec2 p, float aboveM) {
   float pixel = max(max(fwidth(p.x), fwidth(p.y)), .01);
-  if (!(pixel < 5.) || aboveM < 4.) return tone;
-  float seen = smoothstep(4., 16., aboveM) * smoothstep(5., 1.5, pixel);
+  if (!(pixel < 5.) || aboveM < BUSH_FROM.x) return tone;
+  float seen = smoothstep(BUSH_FROM.x, BUSH_FROM.y, aboveM) * smoothstep(5., 1.5, pixel);
   vec2 cell = floor(p / BUSH_ROOM);
   vec3 own = fract(sin(vec3(dot(cell, vec2(12.9898, 78.233)), dot(cell, vec2(39.346, 11.135)), dot(cell, vec2(73.156, 52.235)))) * 43758.5453);
   float wide = .25 + .75 * own.z * own.z;

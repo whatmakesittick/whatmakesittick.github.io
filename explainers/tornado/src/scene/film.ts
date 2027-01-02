@@ -13,6 +13,7 @@ import type { WebGLRenderer } from 'three';
 import type { Film, Viewport } from '@core/scene/viewport';
 import { coveringTriangle } from '@core/scene/geometry/fullscreen';
 import type { Dial } from '@core/scene/pace';
+import { compileGently } from './linking';
 import {
   DEVELOP_FRAGMENT,
   FILM_VERTEX,
@@ -97,20 +98,20 @@ export class TornadoFilm implements Film, Dial {
     viewport.load(this);
   }
 
-  async prepare(): Promise<void> {
+  prepare(): Promise<void> {
     const { renderer } = this.viewport;
-    const compile = (material: ShaderMaterial, target: WebGLRenderTarget | null) => {
+    const compiling = (material: ShaderMaterial, target: WebGLRenderTarget | null) => () => {
       this.sheet.material = material;
       renderer.setRenderTarget(target);
-      return renderer.compileAsync(this.scene, this.lens);
+      const compiled = renderer.compileAsync(this.scene, this.lens);
+      renderer.setRenderTarget(null);
+      return compiled;
     };
-    const compiled = [
-      compile(this.shrink, this.halves[0]),
-      compile(this.spread, this.halves[0]),
-      compile(this.last, null),
-    ];
-    renderer.setRenderTarget(null);
-    await Promise.all(compiled);
+    return compileGently(renderer, [
+      compiling(this.shrink, this.halves[0]),
+      compiling(this.spread, this.halves[0]),
+      compiling(this.last, null),
+    ]);
   }
 
   simplify(): boolean {
