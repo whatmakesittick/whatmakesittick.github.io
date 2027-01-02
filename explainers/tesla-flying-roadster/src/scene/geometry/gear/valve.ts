@@ -9,14 +9,13 @@ import {
   Vector3,
 } from 'three';
 import type { BufferGeometry, DataTexture } from 'three';
-import { FULL_TURN, lerp, wrapInto } from '@core/math';
+import { FULL_TURN, QUARTER_TURN, lerp, wrapInto } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 import { extrudeProfileAlongX, roundedRectShape } from '@core/scene/geometry/extrude';
 import type { Point } from '../../../ids';
 import { mergeParts } from '../../parts/context';
 import { tinted } from './attributes';
 import { latheAround } from './lathe';
-import { QUARTER_TURN } from '../turns';
 import type { Profile } from './lathe';
 import { grey, paintTexture, seamDistance } from './maps';
 import type { Rgba } from './maps';

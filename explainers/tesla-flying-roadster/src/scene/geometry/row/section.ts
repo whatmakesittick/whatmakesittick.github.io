@@ -1,5 +1,4 @@
-import { clamp } from '@core/math';
-import { QUARTER_TURN } from '../turns';
+import { QUARTER_TURN, clamp } from '@core/math';
 import type { SectionPoint } from './loft';
 
 export interface RoundSection {

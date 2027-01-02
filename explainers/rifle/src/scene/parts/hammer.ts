@@ -1,10 +1,10 @@
 import { CylinderGeometry, Group, Shape } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { HAMMER_SHAPE, SEGMENTS } from '../constants';
 import { solid, solidSide } from '../geometry/pieces';
 import { addPiece, markDynamic } from './context';
 import type { PartContext } from './context';
 
-const QUARTER_TURN = Math.PI / 2;
 const BEVEL = 0.6;
 const HUB_GAP = 0.22;
 

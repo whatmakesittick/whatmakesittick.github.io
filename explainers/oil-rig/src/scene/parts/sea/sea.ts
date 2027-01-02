@@ -7,7 +7,7 @@ import {
   RingGeometry,
 } from 'three';
 import type { BufferGeometry, Material, Mesh } from 'three';
-import { smoothstep } from '@core/math';
+import { QUARTER_TURN, smoothstep } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { finishMesh, meshOf, registered } from '@core/scene/meshes';
 import { SEABED_Y } from '../../../model/scale';
@@ -20,7 +20,6 @@ import { CORNERS } from '../rig/hull';
 const RGB = 3;
 const RGBA = 4;
 const XYZ = 3;
-const QUARTER_TURN = Math.PI / 2;
 const WHITE = new Color('#ffffff');
 
 interface Wave {

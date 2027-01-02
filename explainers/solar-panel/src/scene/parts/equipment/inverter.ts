@@ -1,6 +1,7 @@
 import { CylinderGeometry, Group, MeshBasicMaterial, PlaneGeometry } from 'three';
 import type { CanvasTexture, Mesh, Object3D } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { QUARTER_TURN } from '@core/math';
 import { finishMesh, meshOf, registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { INVERTER } from '../../../model';
@@ -13,7 +14,6 @@ import type { PartContext } from '../context';
 import { powerDisplayTexture, showPower } from './display';
 
 const ROUNDED_SEGMENTS = 3;
-const QUARTER_TURN = Math.PI / 2;
 const RUNNING_WATTS = 0.5;
 const GLAND_SEGMENTS = 10;
 

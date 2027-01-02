@@ -1,8 +1,7 @@
-import { FULL_TURN, clamp, lerp } from '@core/math';
+import { FULL_TURN, HALF_TURN, clamp, lerp } from '@core/math';
 import { cellsInWindow } from './model';
 import type { Rgb, SpecimenCell } from './model';
 import { THEME } from './theme';
-import { HALF_TURN } from './turns';
 import { cssColor } from './ui/colors';
 
 export interface SpecimenPaint {

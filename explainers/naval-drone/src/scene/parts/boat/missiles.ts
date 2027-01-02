@@ -1,5 +1,6 @@
 import { BoxGeometry, Group } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { finishMesh } from '@core/scene/meshes';
 import { MISSILE_FIT } from '../../../model/layout';
 import { MISSILE_SHAPE } from '../../constants';
@@ -14,7 +15,6 @@ export interface MissileFit {
   anchor: Object3D;
 }
 
-const QUARTER_TURN = Math.PI / 2;
 const FIN_COUNT = 4;
 
 function finSet(fins: typeof MISSILE_SHAPE.fins, radius: number): BufferGeometry[] {

@@ -10,6 +10,7 @@ import {
   Matrix4,
 } from 'three';
 import type { Object3D } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
@@ -74,7 +75,6 @@ const LABEL_X: Readonly<Record<SlicePartId, number>> = {
   finger: 0,
 };
 
-const QUARTER_TURN = Math.PI / 2;
 const EIGHTH_TURN = Math.PI / 4;
 const PYRAMID_SIDES = 4;
 const XYZ = 3;

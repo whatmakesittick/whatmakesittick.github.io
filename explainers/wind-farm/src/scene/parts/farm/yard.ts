@@ -1,12 +1,12 @@
 import { CylinderGeometry } from 'three';
 import type { BufferGeometry } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import type { Point } from '../../../ids';
 import { BUSBAR } from './gridConstants';
 import { strut, slab } from './geometry';
 import { radialAroundX, withLateral } from './widening';
 
 const ROUND_SEGMENTS = 10;
-const QUARTER_TURN = Math.PI / 2;
 const KNEE_M = 4.2;
 
 export const TRANSFORMER = {

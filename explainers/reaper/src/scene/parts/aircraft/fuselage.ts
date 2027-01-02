@@ -1,5 +1,6 @@
 import { CylinderGeometry, Group, Quaternion, Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { roundedRectShape, extrudeProfileAlongX } from '@core/scene/geometry/extrude';
 import { finishMesh } from '@core/scene/meshes';
 import {
@@ -21,7 +22,6 @@ import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import type { CutawaySwitch } from './cutaway';
 
-const QUARTER_TURN = Math.PI / 2;
 const Y_AXIS = new Vector3(0, 1, 0);
 const BACKWARD: Vec3 = [-1, 0, 0];
 const RIGHT: Vec3 = [0, 0, 1];

@@ -1,5 +1,6 @@
 import { LatheGeometry, Vector2 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { anchorAt } from '@core/scene/parts';
 import {
   CASE_HEIGHT_MM,
@@ -18,7 +19,6 @@ import { toCrownSide } from '../winding/keyless';
 
 const ROUND_SAMPLES = 8;
 const FLANK_BULGE = 0.1;
-const QUARTER_TURN = Math.PI / 2;
 const SHOULDER_RISE = 0.8;
 const LIP_CHAMFER = 0.25;
 

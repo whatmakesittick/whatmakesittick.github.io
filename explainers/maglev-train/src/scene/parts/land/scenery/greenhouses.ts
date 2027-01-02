@@ -1,5 +1,6 @@
 import { Color, CylinderGeometry } from 'three';
 import type { InstancedMesh } from 'three';
+import { HALF_TURN, QUARTER_TURN } from '@core/math';
 import type { MaterialFinish } from '@core/scene/materials';
 import type { PartContext } from '../../context';
 import type { Field } from '../ground/fields';
@@ -8,8 +9,6 @@ import { periodicCopies } from './copies';
 import { instanced } from './instances';
 
 export const TUNNEL = { height: 2.8, sides: 10 } as const;
-const HALF_TURN = Math.PI;
-const QUARTER_TURN = Math.PI / 2;
 const PLASTIC = new Color('#ffffff');
 const TONE_SPREAD = 0.08;
 

@@ -13,12 +13,11 @@ import {
 import { boxPiece, sectionPiece } from '../geometry/pieces';
 import { arcPoints } from '../geometry/section';
 import type { Section } from '../geometry/section';
-import { toRadians } from '@core/math';
+import { QUARTER_TURN, toRadians } from '@core/math';
 import { addPiece } from './context';
 import type { PartContext } from './context';
 
 const ARC_STEPS = 12;
-const QUARTER_TURN = Math.PI / 2;
 const FRONT_COLLAR_SWEEP = [toRadians(120), toRadians(245)] as const;
 const FRONT_NECK = { width: 6, y: 15 } as const;
 const FRONT_SHOULDER = 20;

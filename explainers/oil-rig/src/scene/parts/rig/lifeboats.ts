@@ -1,5 +1,6 @@
 import { CapsuleGeometry, Group } from 'three';
 import type { BufferGeometry, ColorRepresentation } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
 import { HULL, LIFEBOAT, LIFEBOATS, SEGMENTS } from '../../constants';
 import type { LifeboatSpec } from '../../constants';
@@ -11,7 +12,6 @@ import type { PartContext } from '../context';
 
 type Painted = readonly [BufferGeometry, ColorRepresentation];
 
-const QUARTER_TURN = Math.PI / 2;
 const CAP_SEGMENTS = 4;
 const RADIAL_SEGMENTS = 12;
 const HATCH = { radius: 0.55, height: 0.5 } as const;

@@ -1,7 +1,7 @@
 import { CatmullRomCurve3, ExtrudeGeometry, Group, Shape } from 'three';
 import type { BufferGeometry } from 'three';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
-import { smoothstep, toRadians } from '@core/math';
+import { QUARTER_TURN, smoothstep, toRadians } from '@core/math';
 import { finishMesh } from '@core/scene/meshes';
 import { PICKUP_AZIMUTH_DEG, RELEASE_AZIMUTH_DEG } from '../../../model/rotor';
 import { GATE, OSCP, PERIPHERAL_STALK, spanLength } from '../../../model/scale';
@@ -17,7 +17,6 @@ import { Variants } from '../variants';
 import { FINISHES } from '../../finishes';
 
 const TWO = 2;
-const QUARTER_TURN = Math.PI / 2;
 
 function sectorShape(inner: number, outer: number, halfDeg: number): Shape {
   const start = toRadians(GATE.azimuthDeg - halfDeg);

@@ -1,13 +1,12 @@
 import { Group, Path } from 'three';
 import type { BufferGeometry, Mesh, Object3D, Texture } from 'three';
-import { FULL_TURN } from '@core/math';
+import { FULL_TURN, HALF_TURN, QUARTER_TURN } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 import type { BoxBounds } from '@core/scene/geometry/box';
 import { extrudePlan, planShape } from '@core/scene/geometry/extrude';
 import type { PlanPoint } from '@core/scene/geometry/extrude';
 import { anchorAt } from '@core/scene/parts';
 import { STATIONS } from '../../model';
-import { HALF_TURN, QUARTER_TURN } from '../../turns';
 import {
   COVERSLIP,
   IMAGE_DISC_LIFT,

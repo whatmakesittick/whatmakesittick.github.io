@@ -1,11 +1,11 @@
 import { BoxGeometry, CylinderGeometry, LatheGeometry, Vector2 } from 'three';
 import type { BufferGeometry } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import type { Vec3 } from './surface';
 
 export type Axis = 'x' | 'y' | 'z';
 type Span = readonly [number, number];
 
-const QUARTER_TURN = Math.PI / 2;
 const ROD_SEGMENTS = 12;
 
 const middle = ([from, to]: Span) => (from + to) / 2;

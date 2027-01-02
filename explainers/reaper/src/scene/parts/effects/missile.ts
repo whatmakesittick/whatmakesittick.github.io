@@ -11,7 +11,7 @@ import {
   SpriteMaterial,
   Vector3,
 } from 'three';
-import { clamp, smoothstep } from '@core/math';
+import { QUARTER_TURN, clamp, smoothstep } from '@core/math';
 import { registered } from '@core/scene/meshes';
 import { PointCloud, createPointMaterial } from '@core/scene/pointCloud';
 import type { StrikeReading } from '../../../ids';
@@ -28,7 +28,6 @@ import { hellfireMeshes } from '../aircraft/weapons';
 import type { PartContext } from '../context';
 
 const X_AXIS = new Vector3(1, 0, 0);
-const QUARTER_TURN = Math.PI / 2;
 const TAIL_GAP = 0.15;
 const DRIFT_SEEDS = { x: 1, y: 2, z: 3 } as const;
 const FLICKER_PERIOD = 600;

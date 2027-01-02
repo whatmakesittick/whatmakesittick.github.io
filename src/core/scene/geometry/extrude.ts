@@ -1,6 +1,6 @@
 import { ExtrudeGeometry, Path, Shape, Vector2 } from 'three';
 import type { BufferGeometry } from 'three';
-import { FULL_TURN } from '../../math';
+import { HALF_TURN, QUARTER_TURN } from '../../math';
 
 export interface Rect {
   minA: number;
@@ -15,8 +15,6 @@ export interface PlanPoint {
 }
 
 const CURVE_SEGMENTS = 6;
-const QUARTER_TURN = FULL_TURN / 4;
-const HALF_TURN = FULL_TURN / 2;
 
 function extrude(shape: Shape, depth: number): ExtrudeGeometry {
   return new ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: CURVE_SEGMENTS });

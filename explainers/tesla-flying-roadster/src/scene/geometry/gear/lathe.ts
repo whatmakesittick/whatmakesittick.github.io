@@ -1,7 +1,6 @@
 import { LatheGeometry, Vector2 } from 'three';
 import type { BufferGeometry } from 'three';
-import { FULL_TURN } from '@core/math';
-import { QUARTER_TURN } from '../turns';
+import { FULL_TURN, QUARTER_TURN } from '@core/math';
 
 export type Axis = 'x' | 'y' | 'z';
 

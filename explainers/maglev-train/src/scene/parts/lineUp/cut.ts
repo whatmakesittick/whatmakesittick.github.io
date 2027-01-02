@@ -1,5 +1,6 @@
 import { ExtrudeGeometry, InstancedMesh, Mesh, ShapeGeometry } from 'three';
 import type { BufferGeometry, Matrix4 } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import type { MaterialFinish } from '@core/scene/materials';
 import { finishMesh } from '@core/scene/meshes';
 import type { EmphasisGroup, PartContext } from '../context';
@@ -8,7 +9,6 @@ import type { Point2 } from '../inset/strokes';
 import { SLICE } from './constants';
 import { lifted, shapeOf } from './profile';
 
-const QUARTER_TURN = Math.PI / 2;
 const CURVE_SEGMENTS = 4;
 
 export function sliceGeometry(

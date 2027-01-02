@@ -4,7 +4,7 @@ import { partWeights, partsOf } from '@core/figure/body/figureBody';
 import type { PartRule } from '@core/figure/body/figureBody';
 import { along, axisBetween, azimuthOf } from '@core/figure/body/hems';
 import type { RestFrame } from '@core/figure/body/restFrame';
-import { clamp, smoothstep } from '@core/math';
+import { QUARTER_TURN, clamp, smoothstep } from '@core/math';
 import type { SideId } from '../../../../ids';
 import { CAP, HAIR, SHORTS, SINGLET, SOCKS, WAIST } from './cut';
 import { skinFlush } from './flush';
@@ -12,7 +12,6 @@ import { skinFlush } from './flush';
 export const CHANNELS = 4;
 const AXES = 3;
 const OUTSIDE = -1;
-const HALF_TURN = Math.PI / 2;
 
 export interface RunnerFields {
   readonly distances: Float32Array;
@@ -104,7 +103,7 @@ function sidePanel(point: Vector3): number {
   const { panel } = SINGLET;
   const dz = point.z - panel.centreZ;
   const azimuth = Math.atan2(Math.abs(point.x), dz);
-  return Math.hypot(point.x, dz) * (panel.halfAngleRad - Math.abs(azimuth - HALF_TURN));
+  return Math.hypot(point.x, dz) * (panel.halfAngleRad - Math.abs(azimuth - QUARTER_TURN));
 }
 
 function legHem(point: Vector3, thigh: Limb, scratch: Vector3): number {

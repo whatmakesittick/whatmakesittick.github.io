@@ -1,8 +1,8 @@
 import { CanvasTexture, SRGBColorSpace } from 'three';
+import { HALF_TURN } from '@core/math';
 import { MICROMETRES_PER_MM, fieldOfView, spectralColor } from '../model';
 import type { ObjectiveId } from '../model';
 import { paintSpecimen } from '../specimenPainter';
-import { HALF_TURN } from '../turns';
 
 const TEXTURE_SIZE = 512;
 

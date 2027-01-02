@@ -1,5 +1,5 @@
 import type { BufferGeometry } from 'three';
-import { FULL_TURN } from '@core/math';
+import { FULL_TURN, QUARTER_TURN } from '@core/math';
 import { stitchRings } from './rings';
 import type { Ring, RingPoint } from './rings';
 
@@ -22,7 +22,6 @@ export interface LoftOptions {
 type Field = Exclude<keyof LoftSection, 'x'>;
 
 const FIELDS: readonly Field[] = ['bottom', 'waist', 'top', 'halfWidth'];
-const QUARTER_TURN = FULL_TURN / 4;
 const MONOTONE_LIMIT = 3;
 
 function slopes(xs: readonly number[], ys: readonly number[]): number[] {

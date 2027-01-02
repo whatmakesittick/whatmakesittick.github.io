@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { QUARTER_TURN } from '@core/math';
 import { JOINT_IDS, SEGMENT_IDS, SIDE_IDS } from '../ids';
 import type { JointId, Point, Pose, SegmentId, Side, SkeletonTransforms } from '../ids';
 import {
@@ -22,7 +23,6 @@ const SHOULDER_HALF_SPAN_M = 0.225;
 const MIDDLE_TIP_HEIGHT_M = 0.68;
 const NEAR_M = 0.01;
 const TURN = 0.4;
-const RIGHT_ANGLE = Math.PI / 2;
 const MIRROR_ANGLES = [0.3, -0.2, 0.5, 0.7, 0.25, -0.15, 0.1, 0.12, 0.08, 0.6, 0.9, -0.2, 0.1];
 const SIDE_X: Readonly<Record<Side, number>> = { right: -1, left: 1 };
 const FORWARD: Point = [0, 0, 1];
@@ -137,7 +137,7 @@ describe('skeleton', () => {
       expect(roll[`${side}Hand`].position[0] * out).toBeGreaterThan(
         REST[`${side}Hand`].position[0] * out,
       );
-      const bent = { [`${side}ElbowPitch`]: RIGHT_ANGLE };
+      const bent = { [`${side}ElbowPitch`]: QUARTER_TURN };
       const yawed = forwardKinematics(poseWith({ ...bent, [`${side}ShoulderYaw`]: TURN }));
       const straight = forwardKinematics(poseWith(bent));
       expect(yawed[`${side}Hand`].position[0] * inward).toBeGreaterThan(

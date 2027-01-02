@@ -15,6 +15,7 @@ import type { PartContext } from '../context';
 import type { WaterLight } from '../sea/waterLight';
 import type { BodyGeometry, WhaleMeshSet } from '../whale/meshData';
 import type { LocalFollow } from '../whale/motion/localRig';
+import { QUARTER_TURN } from '@core/math';
 import { registered } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
 import { runNow, runPaced, yieldToMain } from '@core/scene/pacing';
@@ -49,7 +50,6 @@ const RING_TUBE = 0.035;
 const RING_SEGMENTS = 48;
 const RING_SIDES = 6;
 const PLANE_SIDE = 2;
-const QUARTER_TURN = Math.PI / 2;
 const SPINE_LABEL_SHARES = [0.5, 0.6] as const;
 
 export interface AttachableWhale extends WhaleBody {

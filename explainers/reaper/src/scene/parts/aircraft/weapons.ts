@@ -1,5 +1,6 @@
 import { CylinderGeometry, Group } from 'three';
 import type { BufferGeometry, Object3D, Mesh } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { extrudeProfileAlongX, roundedRectShape } from '@core/scene/geometry/extrude';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
@@ -13,7 +14,6 @@ import { chordLineY, wingSurfaceY } from '../../geometry/wing';
 import { mergeParts } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 
-const QUARTER_TURN = Math.PI / 2;
 const SIDES = [1, -1] as const;
 const LAUNCHER_ROUNDING = 0.04;
 const RAIL_THICKNESS = 0.025;

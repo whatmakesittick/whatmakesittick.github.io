@@ -1,6 +1,6 @@
 import { Group, LatheGeometry, Shape, ShapeGeometry, Vector2 } from 'three';
 import type { BufferGeometry } from 'three';
-import { clamp, smoothstep } from '@core/math';
+import { HALF_TURN, QUARTER_TURN, clamp, smoothstep } from '@core/math';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
 import { SEABED_Y } from '../../../model/scale';
 import { MOUND } from '../../constants';
@@ -8,8 +8,6 @@ import { merge } from '../../geometry/merge';
 import { partMesh } from '../context';
 import type { PartContext } from '../context';
 
-const HALF_TURN = Math.PI;
-const QUARTER_TURN = Math.PI / 2;
 const SINK = 0.05;
 const SEAM = 1e-3;
 const HASH = { x: 12.9898, z: 78.233, scale: 43758.5453 } as const;

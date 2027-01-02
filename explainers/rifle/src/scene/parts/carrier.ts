@@ -1,4 +1,5 @@
 import { CapsuleGeometry, Group } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { CARRIER, CHARGING_HANDLE, GAS_CYLINDER, PISTON } from '../../model/layout';
 import { BEVELS, CARRIER_SHAPE, CHARGING_KNOB, PISTON_SHAPE, SEGMENTS } from '../constants';
 import { FINISHES } from '../finishes';
@@ -11,7 +12,6 @@ import { addPiece, markDynamic } from './context';
 import type { PartContext } from './context';
 
 const ARC_STEPS = 8;
-const QUARTER_TURN = Math.PI / 2;
 const CAP_SEGMENTS = 6;
 
 const TOP = CARRIER.y[1];

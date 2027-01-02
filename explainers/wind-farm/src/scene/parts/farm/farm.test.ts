@@ -1,6 +1,7 @@
 import { InstancedMesh, LineSegments, Matrix4, Mesh, Vector3 } from 'three';
 import type { BufferGeometry, Material, Object3D } from 'three';
 import { describe, expect, it } from 'vitest';
+import { QUARTER_TURN } from '@core/math';
 import { MaterialLibrary } from '@core/scene/materials';
 import { runNow } from '@core/scene/pacing';
 import { ResourceTracker } from '@core/scene/resources';
@@ -28,7 +29,6 @@ import { SHADOW_HEADING } from './shadows';
 import { shadowLevel } from './textures';
 
 const SPACING: SpacingD = 7;
-const QUARTER_TURN = Math.PI / 2;
 const TRIANGLE_BUDGET = 150_000;
 const DRAW_CALL_BUDGET = 25;
 const FLEET_PIECES = ['tower', 'nacelle', 'hub', 'rotor'] as const;

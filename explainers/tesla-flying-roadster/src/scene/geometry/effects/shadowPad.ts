@@ -1,7 +1,6 @@
 import { DataTexture, LinearFilter, MeshBasicMaterial, PlaneGeometry, RGBAFormat } from 'three';
 import type { Texture } from 'three';
-import { smoothstep } from '@core/math';
-import { QUARTER_TURN } from '../turns';
+import { QUARTER_TURN, smoothstep } from '@core/math';
 
 type Pair = readonly [number, number];
 

@@ -1,5 +1,6 @@
 import { CatmullRomCurve3, TubeGeometry, Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { UPPER, UPPER_BACK_M, UPPER_TIP_M, archAt, archPoint } from './design';
 import type { Arch } from './design';
 import { clusteredStations, gridGeometry, pushQuad } from './grid';
@@ -9,7 +10,6 @@ export const UPPER_FIELDS = 'shoeFields';
 
 const STATIONS = 68;
 const SIDE_STEPS = 14;
-const HALF_TURN = Math.PI / 2;
 const COLLAR = { radiusM: 0.0042, inwardM: 0.0016, liftM: 0.0012, tubular: 120, radial: 8 };
 
 interface RingVertex {
@@ -20,7 +20,7 @@ interface RingVertex {
 
 function sideVertices(x: number, arch: Arch, side: 1 | -1): RingVertex[] {
   return Array.from({ length: SIDE_STEPS + 1 }, (_, k) => {
-    const angle = arch.collarAngle + ((HALF_TURN - arch.collarAngle) * k) / SIDE_STEPS;
+    const angle = arch.collarAngle + ((QUARTER_TURN - arch.collarAngle) * k) / SIDE_STEPS;
     const at = archPoint(arch, angle, side);
     return {
       point: new Vector3(x, at.y, at.z),

@@ -1,5 +1,6 @@
 import { CylinderGeometry, Group, Shape } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 import { extrudeProfileAlongX } from '@core/scene/geometry/extrude';
 import { finishMesh } from '@core/scene/meshes';
@@ -12,7 +13,6 @@ import type { PartContext } from '../context';
 type Triple = readonly [number, number, number];
 type Extent = readonly [number, number];
 
-const QUARTER_TURN = Math.PI / 2;
 const ENDS = [-1, 1] as const;
 const ROOF_SEAT = 0.05;
 

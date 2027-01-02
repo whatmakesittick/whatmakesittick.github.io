@@ -8,7 +8,7 @@ import {
   ShaderMaterial,
 } from 'three';
 import type { Object3D } from 'three';
-import { toRadians } from '@core/math';
+import { HALF_TURN, QUARTER_TURN, toRadians } from '@core/math';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
 import type { AssemblyState } from '../../../ids';
 import { STIR_BAR, STIR_BAR_Y, STIRRER, STIR_RPM } from '../../../model';
@@ -47,8 +47,6 @@ void main() {
 `;
 
 const HALF = 0.5;
-const QUARTER_TURN = Math.PI / 2;
-const HALF_TURN = Math.PI;
 const FOOT_RADIUS = 0.55;
 const FOOT_INSET = 1.6;
 const KNOB_MARK = [0.12, 0.55, 0.06] as const;

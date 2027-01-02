@@ -1,5 +1,6 @@
 import { CylinderGeometry, LatheGeometry, Matrix4, Vector2 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { HALF_TURN, QUARTER_TURN } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 import { finishMesh } from '@core/scene/meshes';
 import { SIDE_SIGNS } from '../../../model';
@@ -12,8 +13,6 @@ import { instances } from './cut';
 import { LINE_UP_FINISHES } from './finishes';
 
 const PART = 'wheelRail';
-const QUARTER_TURN = Math.PI / 2;
-const HALF_TURN = Math.PI;
 const ROUND_SEGMENTS = 20;
 const AXLE_REACH = 1.1;
 

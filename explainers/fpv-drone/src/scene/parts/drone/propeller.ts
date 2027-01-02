@@ -7,7 +7,7 @@ import {
   MeshBasicMaterial,
 } from 'three';
 import type { BufferGeometry } from 'three';
-import { FULL_TURN, smoothstep } from '@core/math';
+import { FULL_TURN, QUARTER_TURN, smoothstep } from '@core/math';
 import { finishMesh, registered } from '@core/scene/meshes';
 import { MOTOR_PART_IDS } from '../../../ids';
 import type { MotorPartId, SpinDirection } from '../../../ids';
@@ -21,7 +21,6 @@ import type { PartContext } from '../context';
 import { motorLevels } from './motor';
 
 const DISC_TINT = '#9aa1aa';
-const QUARTER_TURN = Math.PI / 2;
 const DISC_LIFT = 0.003;
 
 export function propName(id: MotorPartId): string {

@@ -1,5 +1,6 @@
 import { Group, Matrix4 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { anchorAt } from '@core/scene/parts';
 import { HULL, SEGMENTS, THRUSTER } from '../../constants';
 import { barGeometry, rodGeometry } from '../../geometry/bars';
@@ -16,7 +17,6 @@ export interface ThrustersPart {
 const POD_DARK = '#8a392f';
 const NOZZLE = '#5b636a';
 const BRONZE = '#b89056';
-const QUARTER_TURN = Math.PI / 2;
 const NOZZLE_SEGMENTS = 16;
 
 function podCentreY(): number {

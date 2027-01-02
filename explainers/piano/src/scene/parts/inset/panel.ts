@@ -1,5 +1,6 @@
 import { DoubleSide, Mesh, MeshBasicMaterial, RingGeometry } from 'three';
 import type { BufferGeometry, Material, Object3D } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import {
   extrudeProfileAlongX,
   roundedRectHole,
@@ -12,7 +13,7 @@ import { THEME } from '../../../theme';
 import { FINISHES } from '../../finishes';
 import { partMesh, registeredMaterial } from '../context';
 import type { PartContext } from '../context';
-import { QUARTER_TURN, mergeParts } from '../keyboard/geometry';
+import { mergeParts } from '../keyboard/geometry';
 import { rod } from '../ghosts/shapes';
 import { PANEL } from './window';
 import type { Leader } from './window';

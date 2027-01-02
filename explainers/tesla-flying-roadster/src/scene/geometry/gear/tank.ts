@@ -1,13 +1,12 @@
 import { CylinderGeometry, PlaneGeometry, RingGeometry, Shape } from 'three';
 import type { BufferGeometry, DataTexture } from 'three';
-import { FULL_TURN } from '@core/math';
+import { FULL_TURN, HALF_TURN, QUARTER_TURN } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 import { extrudeProfileAlongX } from '@core/scene/geometry/extrude';
 import { TANK } from '../../../model/layout';
 import { mergeParts } from '../../parts/context';
 import { tinted } from './attributes';
 import { latheAround } from './lathe';
-import { HALF_TURN, QUARTER_TURN } from '../turns';
 import { waveDip } from '../wave';
 import type { Profile, Sweep } from './lathe';
 import { grey, hash, paintTexture, ridge, seamDistance } from './maps';

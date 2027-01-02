@@ -1,4 +1,4 @@
-import { FULL_TURN, lerp } from '@core/math';
+import { FULL_TURN, QUARTER_TURN, lerp } from '@core/math';
 import { seededRandom } from '@core/random';
 import type { Random } from '@core/random';
 import type { PackingId, PaletteId, Point, Star, StarLayer } from '../ids';
@@ -9,7 +9,6 @@ export const BURN_SPREAD = 0.15;
 export const CHANGE_SPREAD = 0.07;
 
 const SEED = 1733;
-const QUARTER_TURN = Math.PI / 2;
 const POLE_GAP_ROWS = 0.35;
 const ROW_SQUEEZE = 0.99;
 const FIRST_STAGGER = 0.25;

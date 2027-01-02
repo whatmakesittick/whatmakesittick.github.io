@@ -1,5 +1,5 @@
 import type { BufferGeometry } from 'three';
-import { lerp } from '@core/math';
+import { QUARTER_TURN, lerp } from '@core/math';
 import { latheAlongX, sampleProfile } from '@core/scene/geometry/lathe';
 import type { ProfilePoint } from '@core/scene/geometry/lathe';
 import { airfoilSurface } from './airfoilSurface';
@@ -19,7 +19,6 @@ export interface StoreShape {
   finThickness: number;
 }
 
-const QUARTER_TURN = Math.PI / 2;
 const FIN_COUNT = 4;
 const FIN_ROLL = Math.PI / 4;
 const FIN_ROOT_SINK = 0.9;

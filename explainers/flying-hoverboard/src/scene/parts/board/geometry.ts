@@ -12,6 +12,7 @@ import {
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { QUARTER_TURN } from '@core/math';
 
 export type Vec3 = readonly [x: number, y: number, z: number];
 export type Plan = readonly [x: number, z: number];
@@ -31,7 +32,6 @@ export interface Bevel {
 const KEPT_ATTRIBUTES = ['position', 'normal', 'uv'];
 const UV_SIZE = 2;
 const UP = new Vector3(0, 1, 0);
-const QUARTER_TURN = Math.PI / 2;
 
 function prepare(geometry: BufferGeometry): BufferGeometry {
   const count = geometry.getAttribute('position').count;

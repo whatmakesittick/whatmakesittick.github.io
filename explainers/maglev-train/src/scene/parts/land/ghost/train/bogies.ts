@@ -1,12 +1,12 @@
 import { CylinderGeometry } from 'three';
 import type { BufferGeometry } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 import { SIDE_SIGNS } from '../../../../../model';
 import { RAIL } from '../constants';
 import { rod } from '../geometry/rod';
 import { BOGIE } from './constants';
 
-const QUARTER_TURN = Math.PI / 2;
 const AXLE_SIGNS = [-1, 1] as const;
 
 function wheel(x: number, side: number): BufferGeometry {

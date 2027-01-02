@@ -1,6 +1,6 @@
 import { ExtrudeGeometry, Shape } from 'three';
 import type { BufferGeometry } from 'three';
-import { QUARTER_TURN } from '../turns';
+import { QUARTER_TURN } from '@core/math';
 import type { Footprint } from '../../../model/layout';
 
 const SLAB = {

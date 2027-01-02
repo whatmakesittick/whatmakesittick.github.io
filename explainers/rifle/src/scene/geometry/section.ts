@@ -1,4 +1,5 @@
 import { Path, Shape, Vector2 } from 'three';
+import { QUARTER_TURN } from '@core/math';
 
 export type SectionPoint = readonly [z: number, y: number];
 
@@ -14,7 +15,6 @@ export interface Section {
 
 const BORE_STEPS = 32;
 const SAME_POINT = 1e-6;
-const QUARTER_TURN = Math.PI / 2;
 
 export function arcPoints(
   [centreZ, centreY]: SectionPoint,

@@ -1,5 +1,6 @@
 import { CircleGeometry, Group, MeshStandardMaterial } from 'three';
 import type { BufferGeometry, ColorRepresentation, Object3D } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 import { extrudePlan, planShape } from '@core/scene/geometry/extrude';
 import type { PlanPoint } from '@core/scene/geometry/extrude';
@@ -30,7 +31,6 @@ export interface AccommodationPart {
   helideckAnchor: Object3D;
 }
 
-const QUARTER_TURN = Math.PI / 2;
 const DECK_LIFT = 0.02;
 const LEG_RING_SHARE = 0.5;
 const NET_THICKNESS = 0.08;

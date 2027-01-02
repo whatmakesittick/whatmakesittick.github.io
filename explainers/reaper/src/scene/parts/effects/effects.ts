@@ -9,6 +9,7 @@ import {
   Vector3,
 } from 'three';
 import type { Object3D } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { AssemblyState, PartId } from '../../../ids';
@@ -30,7 +31,6 @@ export interface EffectTargets {
 
 type EffectLabel = Extract<PartId, 'losLink' | 'satLink' | 'laserBeam' | 'sensorCone' | 'missile'>;
 
-const QUARTER_TURN = Math.PI / 2;
 const FOOTPRINT_LIFT = 0.3;
 const SPOT_LIFT = 0.6;
 const PULSE_DEPTH = 0.25;

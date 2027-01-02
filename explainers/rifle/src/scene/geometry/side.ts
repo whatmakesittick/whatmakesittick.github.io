@@ -1,10 +1,10 @@
 import { ExtrudeGeometry } from 'three';
 import type { BufferGeometry, Shape } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import type { Extent } from '../../model/scale';
 
 const CURVE_SEGMENTS = 12;
 const BEVEL_SEGMENTS = 3;
-const QUARTER_TURN = Math.PI / 2;
 
 function extrude(shape: Shape, length: number, bevel: number): ExtrudeGeometry {
   return new ExtrudeGeometry(shape, {

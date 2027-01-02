@@ -1,5 +1,6 @@
 import { CylinderGeometry, Group } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
@@ -15,7 +16,6 @@ import type { PartContext } from '../context';
 
 type Triple = readonly [number, number, number];
 
-const QUARTER_TURN = Math.PI / 2;
 const THIRDS = [0, 1, 2] as const;
 const SIDES = [1, -1] as const;
 

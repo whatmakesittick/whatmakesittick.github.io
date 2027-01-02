@@ -1,5 +1,6 @@
 import { CylinderGeometry, LatheGeometry, Vector2 } from 'three';
 import type { BufferGeometry, Mesh } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 import { CASE, LEG_SPOTS } from '../../../model';
 import { FINISHES } from '../../finishes';
@@ -33,7 +34,6 @@ const FERRULE: Profile = [
   [0, 0.104],
 ];
 const WHEEL = { radius: 0.026, width: 0.026, z: 0.012 } as const;
-const QUARTER_TURN = Math.PI / 2;
 
 function lathe(profile: Profile): BufferGeometry {
   return new LatheGeometry(

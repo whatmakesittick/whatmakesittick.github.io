@@ -1,5 +1,5 @@
 import { Group, InstancedMesh, Matrix4, Quaternion, TorusGeometry, Vector3 } from 'three';
-import { FULL_TURN } from '@core/math';
+import { FULL_TURN, QUARTER_TURN } from '@core/math';
 import { RETURN_SPRING } from '../../model/layout';
 import { CARRIER_SHAPE, SEGMENTS, SPRING_SHAPE } from '../constants';
 import { solid } from '../geometry/pieces';
@@ -7,7 +7,6 @@ import { turnStrands } from '../geometry/turned';
 import { addPiece, markDynamic } from './context';
 import type { PartContext } from './context';
 
-const QUARTER_TURN = Math.PI / 2;
 const Z_AXIS = new Vector3(0, 0, 1);
 const UNIT = new Vector3(1, 1, 1);
 

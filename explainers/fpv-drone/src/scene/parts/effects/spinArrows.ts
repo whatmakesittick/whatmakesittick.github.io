@@ -1,6 +1,6 @@
 import { Group, Mesh, MeshBasicMaterial, PlaneGeometry } from 'three';
 import type { Object3D } from 'three';
-import { clamp } from '@core/math';
+import { QUARTER_TURN, clamp } from '@core/math';
 import { registered } from '@core/scene/meshes';
 import { MOTOR_PART_IDS } from '../../../ids';
 import type { MotorPartId, MotorShares } from '../../../ids';
@@ -10,8 +10,6 @@ import { SPIN_ARROWS } from '../../constants';
 import { ARROW_PLANE } from '../../finishes';
 import { spinArrowTexture } from '../../geometry/arrowTexture';
 import type { PartContext } from '../context';
-
-const QUARTER_TURN = Math.PI / 2;
 
 export function arrowBrightness(shares: MotorShares): number[] {
   const { base, gain, min } = SPIN_ARROWS.brightness;

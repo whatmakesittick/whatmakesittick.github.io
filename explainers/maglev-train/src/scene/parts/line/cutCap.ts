@@ -1,5 +1,6 @@
 import { BackSide, ShapeGeometry } from 'three';
 import type { BufferGeometry, Group, Shape } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import type { MaterialFinish } from '@core/scene/materials';
 import { finishMesh } from '@core/scene/meshes';
 import { namedGroup } from '@core/scene/parts';
@@ -18,7 +19,6 @@ import {
   voidLiningProfile,
 } from './profiles';
 
-const QUARTER_TURN = Math.PI / 2;
 const CAP_X = CUT_X - 0.003;
 const CURVE_SEGMENTS = 12;
 const CUT_CONCRETE: MaterialFinish = { color: '#c9c6be', roughness: 0.95 };

@@ -1,4 +1,5 @@
 import type { BufferGeometry } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import {
   SOLE,
   SOLE_BACK_M,
@@ -21,7 +22,6 @@ const BOTTOM_RADIUS_M = 0.0055;
 const TOP_RADIUS_M = 0.003;
 const RADIUS_SHARE = 0.42;
 const RUBBER_SEGMENTS = 1 + CORNER_STEPS;
-const HALF_TURN = Math.PI / 2;
 
 type RingPoint = readonly [z: number, y: number];
 
@@ -53,14 +53,14 @@ function sideRing(x: number, sign: 1 | -1): RingPoint[] {
   const turn = sign > 0 ? 1 : -1;
   const bottomCentreZ = bottomEdge - turn * rb;
   const topCentreZ = topEdge - turn * rt;
-  const corner = arc(bottomCentreZ, bottom + rb, rb, -HALF_TURN, 0, CORNER_STEPS).map(
+  const corner = arc(bottomCentreZ, bottom + rb, rb, -QUARTER_TURN, 0, CORNER_STEPS).map(
     ([z, y]) => [bottomCentreZ + turn * (z - bottomCentreZ), y] as const,
   );
   const wall = Array.from({ length: WALL_STEPS }, (_, at) => {
     const t = (at + 1) / (WALL_STEPS + 1);
     return [bottomEdge + (topEdge - bottomEdge) * t, bottom + rb + (height - rb - rt) * t] as const;
   });
-  const topCorner = arc(topCentreZ, top - rt, rt, 0, HALF_TURN, TOP_CORNER_STEPS).map(
+  const topCorner = arc(topCentreZ, top - rt, rt, 0, QUARTER_TURN, TOP_CORNER_STEPS).map(
     ([z, y]) => [topCentreZ + turn * (z - topCentreZ), y] as const,
   );
   return [[bottomCentreZ, bottom], ...corner, ...wall, [topEdge, top - rt], ...topCorner];

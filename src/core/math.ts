@@ -1,6 +1,8 @@
 const DEGREES_PER_HALF_TURN = 180;
 
 export const FULL_TURN = Math.PI * 2;
+export const HALF_TURN = FULL_TURN / 2;
+export const QUARTER_TURN = FULL_TURN / 4;
 
 export function toRadians(degrees: number): number {
   return (degrees * Math.PI) / DEGREES_PER_HALF_TURN;

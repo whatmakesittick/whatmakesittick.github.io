@@ -1,5 +1,6 @@
 import { Shape, TorusGeometry } from 'three';
 import type { Object3D } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { roundedRectShape } from '@core/scene/geometry/extrude';
 import { BARREL, CLEANING_ROD, GAS_TUBE, RECEIVER, STOCK } from '../../model/layout';
 import {
@@ -23,7 +24,6 @@ import { addPiece } from './context';
 import type { PartContext } from './context';
 
 const ARC_STEPS = 16;
-const QUARTER_TURN = Math.PI / 2;
 const BUTT_PLATE_BEVEL = 1.5;
 const BUTT_PLATE_CORNER = 2;
 const WRIST_BLEND = 25;

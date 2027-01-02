@@ -1,8 +1,9 @@
 import { CylinderGeometry } from 'three';
 import type { BufferGeometry } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import type { Point } from '../../../ids';
 import { keyX } from '../../../model';
-import { QUARTER_TURN, profileAlongX, rectShape, segmentMatrix } from '../keyboard/geometry';
+import { profileAlongX, rectShape, segmentMatrix } from '../keyboard/geometry';
 
 export type Span = readonly [number, number];
 export type Planar = readonly [y: number, z: number];

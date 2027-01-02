@@ -1,12 +1,11 @@
 import { CylinderGeometry, Group, Shape, Vector2 } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { SELECTOR, TRIGGER } from '../../model/layout';
 import { SEGMENTS, SELECTOR_LEVER, TRIGGER_SHAPE } from '../constants';
 import { FINISHES } from '../finishes';
 import { boxPiece, piece, sidePiece, solidSide } from '../geometry/pieces';
 import { addPiece, markDynamic } from './context';
 import type { PartContext } from './context';
-
-const QUARTER_TURN = Math.PI / 2;
 
 type Outline = readonly (readonly [number, number])[];
 

@@ -1,4 +1,4 @@
-import { clamp, lerp, smoothstep, toRadians } from '@core/math';
+import { HALF_TURN, QUARTER_TURN, clamp, lerp, smoothstep, toRadians } from '@core/math';
 import type { Point } from '../../../ids';
 import {
   POUR_BEAKER,
@@ -30,8 +30,6 @@ export interface PourPose {
 
 const SLICES = 48;
 const SEARCH_STEPS = 32;
-const HALF_TURN = Math.PI;
-const QUARTER_TURN = Math.PI / 2;
 const LEVEL_TILT = 1e-5;
 const FLOW_RAMP = 0.06;
 const FLOW_TAIL = 0.86;

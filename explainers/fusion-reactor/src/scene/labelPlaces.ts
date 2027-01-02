@@ -1,3 +1,4 @@
+import { QUARTER_TURN } from '@core/math';
 import type { AssemblyState, Point } from '../ids';
 import {
   CRYOSTAT,
@@ -13,7 +14,6 @@ import { KINK_CONTACT_PHI } from './constants';
 
 const FIELD_LINE_REACH_M = 0.47;
 const FIELD_LINE_HEIGHT = 1.7;
-const QUARTER_TURN = Math.PI / 2;
 const PORT_END_M = 4.16;
 
 export const HALF_PARTS = ['magnets', 'ringCoils', 'vessel', 'wall', 'ports'] as const;

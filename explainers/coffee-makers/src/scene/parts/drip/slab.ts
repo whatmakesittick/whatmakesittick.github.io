@@ -1,6 +1,6 @@
 import { ShapeUtils, Vector2 } from 'three';
 import type { BufferGeometry } from 'three';
-import { wrapAngle } from '@core/math';
+import { QUARTER_TURN, wrapAngle } from '@core/math';
 import { MeshBuilder } from '../../geometry/meshBuilder';
 
 export type Corner = readonly [x: number, y: number, radius: number];
@@ -34,7 +34,6 @@ interface Row {
 const ARC_STEPS = 5;
 const BEVEL_STEPS = 4;
 const MIN_RADIUS = 0.0004;
-const QUARTER_TURN = Math.PI / 2;
 
 function edgeNormal(from: Corner, to: Corner): Vector2 {
   return new Vector2(to[1] - from[1], from[0] - to[0]).normalize();

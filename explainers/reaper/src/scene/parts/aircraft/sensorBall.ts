@@ -1,12 +1,12 @@
 import { CylinderGeometry, Group, LatheGeometry, SphereGeometry, Vector2 } from 'three';
 import type { BufferGeometry, Vector3 } from 'three';
+import { QUARTER_TURN } from '@core/math';
 import { finishMesh } from '@core/scene/meshes';
 import { SAT_DISH, SENSOR } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
-const QUARTER_TURN = Math.PI / 2;
 const WINDOW_SEGMENTS = 20;
 const DISH_SAMPLES = 8;
 const FEED_SEGMENTS = 10;
