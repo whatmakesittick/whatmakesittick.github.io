@@ -1,12 +1,12 @@
 import { CylinderGeometry, Path, Shape } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { toRadians } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
 import { CRANK_Y, ENGINE_GEOMETRY, crankPin, crownY } from '../../../model';
 import { CRANK, CRANKCASE, PISTON, ROD } from '../../constants';
 import { extrudeAlongZ, rectShape } from '../../geometry/profile';
-import { mergeParts } from '../../geometry/merge';
 import { sector } from '../../geometry/sector';
 import { addPart, label } from '../context';
 import type { PartContext } from '../context';

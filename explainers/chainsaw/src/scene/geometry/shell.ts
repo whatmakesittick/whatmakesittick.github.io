@@ -1,5 +1,5 @@
 import type { BufferGeometry } from 'three';
-import { mergeParts } from './merge';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { extrudeAlongZ, roundedOutline } from './profile';
 import type { Outline, Span } from './profile';
 

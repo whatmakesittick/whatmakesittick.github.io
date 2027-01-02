@@ -1,6 +1,7 @@
 import { BufferAttribute, BufferGeometry, Color, Group, PlaneGeometry } from 'three';
 import type { BufferGeometry as Geometry } from 'three';
 import { QUARTER_TURN, smoothstep } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { STRUCTURE_GROUP, UNDIMMED_GROUP } from '@core/scene/materials';
 import { finishMesh } from '@core/scene/meshes';
 import type { Steps } from '@core/scene/pacing';
@@ -8,7 +9,6 @@ import { FIELD, ROADS } from '../../constants';
 import { PAINT, WORLD_FINISHES, fieldFinish, roadFinish } from '../../finishes';
 import { fractalNoise } from '../../geometry/noise';
 import { fieldTexture, roadTexture } from '../../geometry/surfaceMaps';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 const XYZ = 3;

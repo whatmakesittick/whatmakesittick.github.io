@@ -1,12 +1,12 @@
 import { Group, Matrix4 } from 'three';
 import type { BufferGeometry, InstancedMesh, Object3D } from 'three';
 import { toRadians } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { anchorAt } from '@core/scene/parts';
 import { ALPHA_AZIMUTH_DEG, HUMAN_BLADE_COUNT } from '../../../model/rotor';
 import { HEAD, rowOffsetZ, spanMiddle } from '../../../model/scale';
 import { DETAIL, ROW_FORM } from '../../constants';
 import { FINISHES, rowPaint } from '../../finishes';
-import { mergeParts } from '../../geometry/merge';
 import { painted } from '../../geometry/paint';
 import { ringLayout } from '../../geometry/ringLayout';
 import { polar } from '../../geometry/solids';

@@ -14,6 +14,7 @@ import {
 } from 'three';
 import type { MeshStandardMaterial, Object3D, BufferGeometry } from 'three';
 import { FULL_TURN, clamp } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import type { MaterialFinish } from '@core/scene/materials';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
@@ -28,7 +29,6 @@ import {
   VOXEL_LEADER,
 } from '../../../model/layout';
 import { TISSUE_TONES } from '../../../theme';
-import { mergeParts } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 import { FIELD_ARROW, NET_ARROW, VOXEL_LOOK } from './looks';
 

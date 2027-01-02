@@ -8,6 +8,7 @@ import {
 } from 'three';
 import type { BufferGeometry } from 'three';
 import { FULL_TURN, QUARTER_TURN, smoothstep } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh, registered } from '@core/scene/meshes';
 import { MOTOR_PART_IDS } from '../../../ids';
 import type { MotorPartId, SpinDirection } from '../../../ids';
@@ -16,7 +17,6 @@ import { PROP } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { bladeGeometry, spinSign } from '../../geometry/blade';
 import { discTexture } from '../../geometry/surfaceMaps';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import { motorLevels } from './motor';
 

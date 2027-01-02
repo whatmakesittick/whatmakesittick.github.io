@@ -1,4 +1,5 @@
 import type { BufferGeometry, Group } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import type { MaterialFinish } from '@core/scene/materials';
 import { finishMesh } from '@core/scene/meshes';
 import { namedGroup } from '@core/scene/parts';
@@ -8,7 +9,6 @@ import { FINISHES } from '../../../finishes';
 import { lineX } from '../../../pose';
 import { label } from '../../context';
 import type { PartContext } from '../../context';
-import { mergeParts } from '../geometry';
 import { overlaps } from '../slots';
 import { stationBuildings } from './buildings';
 import { canopyColumns, canopyEdges, canopyFrame, glazing, lightStrips } from './canopy';

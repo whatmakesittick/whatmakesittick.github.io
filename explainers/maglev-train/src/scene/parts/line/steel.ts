@@ -1,7 +1,8 @@
 import type { BufferGeometry } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { BEAM_M, SIDE_SIGNS } from '../../../model';
 import { CANTILEVER, DECK, PACKS, RAIL } from './constants';
-import { around, boxOver, evenlySpaced, extrudeSide, mergeParts, sideSpan } from './geometry';
+import { around, boxOver, evenlySpaced, extrudeSide, sideSpan } from './geometry';
 import type { ProfilePoint } from './geometry';
 import { CANTILEVER_PROFILE, GUSSET_PROFILE, RAIL_PROFILE, STRIP_PROFILE } from './profiles';
 

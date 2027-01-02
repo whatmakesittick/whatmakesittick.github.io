@@ -2,13 +2,13 @@ import { CylinderGeometry, Group, Path } from 'three';
 import type { BufferGeometry } from 'three';
 import { FULL_TURN } from '@core/math';
 import { extrudePlan, planShape, roundedRectShape } from '@core/scene/geometry/extrude';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh } from '@core/scene/meshes';
 import { MOTOR_PART_IDS } from '../../../ids';
 import type { MotorPartId } from '../../../ids';
 import { MOTOR_POSITIONS } from '../../../model/layout';
 import { ARMS, PLATE, STANDOFFS } from '../../constants';
 import { FINISHES } from '../../finishes';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 const LABEL_X_SHARE = 0.3;

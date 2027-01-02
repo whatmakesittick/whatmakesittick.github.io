@@ -9,13 +9,13 @@ import {
 } from 'three';
 import type { Object3D } from 'three';
 import { clamp } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
 import { box } from '@core/scene/geometry/box';
 import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, Point } from '../../../ids';
 import { THERMOMETER } from '../../../model';
 import { DETAIL, THERMOMETER_LOOK } from '../../constants';
-import { mergeParts } from '../../geometry/merge';
 import { cylinderAt } from '../../geometry/solids';
 import { canvasTexture, font } from '../canvas';
 import { addMesh, label } from '../context';

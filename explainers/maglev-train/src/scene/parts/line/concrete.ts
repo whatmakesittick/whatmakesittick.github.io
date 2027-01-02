@@ -2,18 +2,11 @@ import { Shape } from 'three';
 import type { BufferGeometry } from 'three';
 import { BEAM_M } from '../../../model';
 import { BEARING, DECK, PIER_SHAPE } from './constants';
-import {
-  around,
-  boxOver,
-  boxProjectUVs,
-  extrudeAlongX,
-  mergeParts,
-  mirrored,
-  profileShape,
-} from './geometry';
+import { around, boxOver, boxProjectUVs, extrudeAlongX, mirrored, profileShape } from './geometry';
 import type { Span } from './geometry';
 import { GIRDER_HALF, girderShape } from './profiles';
 import { extrudePlan, planShape } from '@core/scene/geometry/extrude';
+import { mergeParts } from '@core/scene/geometry/merge';
 
 const CONCRETE_REPEAT_M = 6;
 const HALF_BEAM = BEAM_M / 2;

@@ -1,5 +1,6 @@
 import { Group } from 'three';
 import type { BufferGeometry } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh } from '@core/scene/meshes';
 import { AIRFRAME_SHADE, WING } from '../../constants';
 import { FINISHES } from '../../finishes';
@@ -7,7 +8,6 @@ import type { LoopPoint } from '../../geometry/airfoilSurface';
 import { shadeUnderside } from '../../geometry/shading';
 import { finSurface, ventralSurface, wingPanel } from '../../geometry/wing';
 import type { Side } from '../../geometry/wing';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import type { CutawaySwitch } from './cutaway';
 

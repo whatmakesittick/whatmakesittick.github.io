@@ -1,6 +1,6 @@
 import { DoubleSide, Path, Shape, ShapeGeometry, Vector2 } from 'three';
 import type { BufferGeometry } from 'three';
-import { mergeParts } from '../../geometry/merge';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { rimProfile, scaleAt, stationsBetween, sweepProfile } from '../../geometry/sweep';
 import type { SweepStation } from '../../geometry/sweep';
 import { FINISHES } from '../../finishes';

@@ -1,15 +1,8 @@
 import { Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { SIDE_SIGNS } from '../../../../model';
-import {
-  around,
-  boxOver,
-  cylinderBetween,
-  evenlySpaced,
-  extrudeSide,
-  mergeParts,
-  sideSpan,
-} from '../geometry';
+import { around, boxOver, cylinderBetween, evenlySpaced, extrudeSide, sideSpan } from '../geometry';
 import type { ProfilePoint, Span } from '../geometry';
 import { arcHeight } from './canopy';
 import {

@@ -1,5 +1,6 @@
 import { Group } from 'three';
 import type { BufferGeometry, Mesh, Object3D } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { SEAT } from '../../../model/layout';
@@ -7,7 +8,6 @@ import type { CarSwatch } from '../../finishes';
 import { buildCockpit } from '../../geometry/body/cabinCockpit';
 import { buildSeat } from '../../geometry/body/cabinSeat';
 import { buildTub } from '../../geometry/body/cabinTub';
-import { mergeParts } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 import type { CarLook } from './look';
 

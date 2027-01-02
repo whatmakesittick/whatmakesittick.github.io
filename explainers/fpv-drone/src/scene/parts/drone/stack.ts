@@ -2,11 +2,11 @@ import { CylinderGeometry, Group } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { QUARTER_TURN } from '@core/math';
 import { box } from '@core/scene/geometry/box';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { STACK } from '../../constants';
 import { FINISHES } from '../../finishes';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 type Triple = readonly [number, number, number];

@@ -1,4 +1,5 @@
 import type { BufferGeometry } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { namedGroup } from '@core/scene/parts';
 import type { Extent } from '@core/scene/regions';
 import type { AssemblyState } from '../../../../../ids';
@@ -7,7 +8,6 @@ import { lineX } from '../../../../pose';
 import { label, partMesh } from '../../../context';
 import type { PartContext, Section } from '../../../context';
 import { RAIL, TRACK_Z } from '../constants';
-import { mergeParts } from '../../../line/geometry';
 import { overlaps } from '../../../line/slots';
 import { trainBody } from './body';
 import { bogie } from './bogies';

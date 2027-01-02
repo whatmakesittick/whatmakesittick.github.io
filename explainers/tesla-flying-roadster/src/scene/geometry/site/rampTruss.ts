@@ -1,8 +1,8 @@
 import { BoxGeometry, Matrix4, Quaternion, Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
 import { box } from '@core/scene/geometry/box';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { RAMP, RAMP_LENGTH } from '../../../model/layout';
-import { mergeParts } from '../../parts/context';
 import { framePoint, rampFrame } from './rampFrame';
 import type { RampFrame } from './rampFrame';
 import { DECK, INNER_CHORD, OUTER_CHORD, TRUSS } from './rampSpec';

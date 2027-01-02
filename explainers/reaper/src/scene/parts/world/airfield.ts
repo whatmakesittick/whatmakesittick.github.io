@@ -11,13 +11,13 @@ import {
 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { box } from '@core/scene/geometry/box';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
 import { finishMesh, registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { GROUND_STATION, LOS_MAST, RUNWAY } from '../../../model/layout';
 import { AIRFIELD } from '../../constants';
 import { GLOW_SPRITE, PAINT, WORLD_FINISHES } from '../../finishes';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import {
   airfieldLights,

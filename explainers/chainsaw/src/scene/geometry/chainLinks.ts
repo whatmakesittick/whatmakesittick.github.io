@@ -1,7 +1,7 @@
 import { BoxGeometry, CylinderGeometry } from 'three';
 import type { BufferGeometry } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { CHAIN_LINKS, MM } from '../constants';
-import { mergeParts } from './merge';
 import { extrudeAlongZ, roundedOutline } from './profile';
 import type { Outline } from './profile';
 

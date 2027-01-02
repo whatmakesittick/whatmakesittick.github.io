@@ -1,6 +1,7 @@
 import { Group, Matrix4 } from 'three';
 import type { BufferGeometry, Mesh, Object3D } from 'three';
 import { HALF_TURN } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { PartId } from '../../../ids';
@@ -13,7 +14,6 @@ import { PICKUP_MODEL } from '../../geometry/row/pickup';
 import { TRUCK_MODEL } from '../../geometry/row/truck';
 import type { BodyPaint } from '../../geometry/row/swatch';
 import type { VehicleModel } from '../../geometry/row/vehicle';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import { ROW_SWATCHES, rowFinish } from './finishes';
 import { contactShadows } from './shadows';

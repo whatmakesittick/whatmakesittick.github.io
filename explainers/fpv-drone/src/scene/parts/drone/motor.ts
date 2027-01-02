@@ -1,12 +1,12 @@
 import { CylinderGeometry, Group, LatheGeometry, Vector2 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { MotorPartId } from '../../../ids';
 import { MOTOR_POSITIONS } from '../../../model/layout';
 import { MOTOR } from '../../constants';
 import { FINISHES } from '../../finishes';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 const DOME_INSET = 0.85;

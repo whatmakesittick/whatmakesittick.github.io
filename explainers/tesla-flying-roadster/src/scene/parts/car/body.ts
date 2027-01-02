@@ -1,5 +1,6 @@
 import { Group } from 'three';
 import type { BufferGeometry, Material, Mesh, Object3D } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import type { MaterialFinish } from '@core/scene/materials';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
@@ -11,7 +12,6 @@ import type { BodyRegion } from '../../geometry/body/regions';
 import { buildShell } from '../../geometry/body/shell';
 import { bodyStations } from '../../geometry/body/stations';
 import { BodySurface } from '../../geometry/body/surface';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import type { CarLook } from './look';
 

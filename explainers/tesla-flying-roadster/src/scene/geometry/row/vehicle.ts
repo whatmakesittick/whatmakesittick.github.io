@@ -1,7 +1,7 @@
 import { Matrix4 } from 'three';
 import type { BufferGeometry } from 'three';
 import { HALF_TURN } from '@core/math';
-import { mergeParts } from '../../parts/context';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { wheelGeometry } from './wheel';
 import type { WheelSpec } from './wheel';
 import type { BodyPaint, SwatchUv } from './swatch';

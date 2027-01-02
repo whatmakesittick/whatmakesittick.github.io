@@ -1,8 +1,8 @@
 import { CatmullRomCurve3, TubeGeometry } from 'three';
 import type { BufferGeometry, Curve, Vector3 } from 'three';
 import { FULL_TURN } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import type { Detail } from '../constants';
-import { mergeParts } from './merge';
 import { sphereAt } from './solids';
 
 export interface CoilForm {

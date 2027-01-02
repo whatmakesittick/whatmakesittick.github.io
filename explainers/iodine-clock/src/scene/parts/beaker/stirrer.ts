@@ -9,13 +9,13 @@ import {
 } from 'three';
 import type { Object3D } from 'three';
 import { HALF_TURN, QUARTER_TURN, toRadians } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { STRUCTURE_GROUP } from '@core/scene/materials';
 import type { AssemblyState } from '../../../ids';
 import { STIR_BAR, STIR_BAR_Y, STIRRER, STIR_RPM } from '../../../model';
 import { ACCENT, DETAIL, STIRRER_LOOK } from '../../constants';
 import { box } from '@core/scene/geometry/box';
 import { namedGroup } from '@core/scene/parts';
-import { mergeParts } from '../../geometry/merge';
 import { cylinderAlongZ, cylinderAt, roundedSlab, sphereAt } from '../../geometry/solids';
 import { font, canvasTexture } from '../canvas';
 import { addMesh, addShaded, label } from '../context';

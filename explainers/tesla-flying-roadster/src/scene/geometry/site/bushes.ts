@@ -2,9 +2,9 @@ import { Color, Float32BufferAttribute, IcosahedronGeometry, Vector3 } from 'thr
 import type { BufferGeometry } from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { FULL_TURN, lerp, smoothstep } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { SITE } from '../../../model/layout';
 import { LIGHT_RIG } from '../../constants';
-import { mergeParts } from '../../parts/context';
 import { GROUND } from './groundGrid';
 import { fractalNoise, hash2 } from './noise';
 import { onTrack } from './tracks';

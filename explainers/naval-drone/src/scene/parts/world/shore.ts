@@ -9,6 +9,7 @@ import {
 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { clamp, lerp, smoothstep } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { STRUCTURE_GROUP, UNDIMMED_GROUP } from '@core/scene/materials';
 import type { MaterialFinish } from '@core/scene/materials';
 import { finishMesh } from '@core/scene/meshes';
@@ -17,7 +18,6 @@ import { GROUND_STATION, SLIPWAY } from '../../../model/layout';
 import { THEME } from '../../../theme';
 import { gridSurface } from '../../geometry/surface';
 import type { Vec3 } from '../../geometry/surface';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import { canvasTexture } from '../surfaces';
 

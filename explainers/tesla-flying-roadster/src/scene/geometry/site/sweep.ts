@@ -1,7 +1,7 @@
 import { Vector3 } from 'three';
 import { FULL_TURN } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import type { BufferGeometry } from 'three';
-import { mergeParts } from '../../parts/context';
 import { RAMP_LENGTH } from '../../../model/layout';
 import { framePoint, rampFrames } from './rampFrame';
 import type { RampFrame } from './rampFrame';

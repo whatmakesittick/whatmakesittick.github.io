@@ -1,5 +1,6 @@
 import { BoxGeometry, Matrix4, Quaternion, Vector3 } from 'three';
 import type { BufferGeometry, Group } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import type { MaterialFinish } from '@core/scene/materials';
 import type { PartId } from '../../../ids';
 import { LAYERS, MAIN_COILS, SHIELD_COILS, SHIMS } from '../../../model/layout';
@@ -7,7 +8,7 @@ import type { CoilRings, Shell } from '../../../model/layout';
 import { hollowRect, rectLoop, roundCorners } from '../../geometry/profile';
 import type { Profile } from '../../geometry/profile';
 import { sweepProfile } from '../../geometry/sweep';
-import { instanced, mergeParts } from '../context';
+import { instanced } from '../context';
 import type { PartContext } from '../context';
 import { addMeshes, boreGroup, isInWedge, REST_ARC } from './cutaway';
 import {

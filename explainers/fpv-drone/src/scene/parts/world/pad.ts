@@ -2,11 +2,11 @@ import { Group, PlaneGeometry } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { QUARTER_TURN } from '@core/math';
 import { box } from '@core/scene/geometry/box';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { LAUNCH_PAD } from '../../constants';
 import { WORLD_FINISHES } from '../../finishes';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 const SIDES = [1, -1] as const;

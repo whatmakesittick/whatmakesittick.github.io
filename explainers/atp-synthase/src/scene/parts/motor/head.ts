@@ -1,5 +1,6 @@
 import { Group } from 'three';
 import type { BufferGeometry, Mesh } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import type { MaterialFinish } from '@core/scene/materials';
 import { toRadians } from '@core/math';
 import { finishMesh } from '@core/scene/meshes';
@@ -10,7 +11,6 @@ import { HEAD, spanLength, spanMiddle } from '../../../model/scale';
 import { DETAIL, LOBE } from '../../constants';
 import type { Detail } from '../../constants';
 import { bendEndsInward } from '../../geometry/bend';
-import { mergeParts } from '../../geometry/merge';
 import { latheY } from '../../geometry/solids';
 import type { PartContext } from '../context';
 import { FINISHES } from '../../finishes';

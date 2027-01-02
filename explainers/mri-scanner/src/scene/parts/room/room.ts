@@ -10,6 +10,7 @@ import {
 } from 'three';
 import type { DataTexture } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import type { MaterialFinish } from '@core/scene/materials';
 import { finishMesh } from '@core/scene/meshes';
@@ -26,7 +27,6 @@ import {
 } from '../../finishes';
 import type { Steps } from '@core/scene/pacing';
 import type { PartContext, SceneModule } from '../context';
-import { mergeParts } from '../context';
 import { farSideMaterial, farSideMesh } from './farSide';
 import type { WallSide } from './farSide';
 import { monitorGeometry, pictureTexture, screenSideEdge, writePicture } from './monitor';

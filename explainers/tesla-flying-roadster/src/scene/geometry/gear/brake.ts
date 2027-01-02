@@ -1,7 +1,7 @@
 import { CylinderGeometry, ExtrudeGeometry, RingGeometry, Shape } from 'three';
 import type { BufferGeometry, DataTexture } from 'three';
 import { FULL_TURN, HALF_TURN, QUARTER_TURN, lerp } from '@core/math';
-import { mergeParts } from '../../parts/context';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { pinnedUv } from './attributes';
 import { latheAround } from './lathe';
 import { waveDip } from '../wave';

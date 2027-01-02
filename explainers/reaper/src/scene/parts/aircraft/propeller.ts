@@ -2,13 +2,13 @@ import { CircleGeometry, DoubleSide, Group, Mesh, MeshBasicMaterial } from 'thre
 import type { BufferGeometry } from 'three';
 import { FULL_TURN, smoothstep } from '@core/math';
 import { latheAlongX, sampleProfile } from '@core/scene/geometry/lathe';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh, registered } from '@core/scene/meshes';
 import { PROPELLER } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { airfoilSurface } from '../../geometry/airfoilSurface';
 import type { LoopPoint, Station } from '../../geometry/airfoilSurface';
 import { discTexture } from '../../geometry/surfaceMaps';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 const BLADE_CAMBER = 0.04;

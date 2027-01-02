@@ -2,6 +2,7 @@ import { CylinderGeometry, Group } from 'three';
 import type { BufferGeometry, Object3D, Mesh } from 'three';
 import { QUARTER_TURN } from '@core/math';
 import { extrudeProfileAlongX, roundedRectShape } from '@core/scene/geometry/extrude';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { LoadId } from '../../../ids';
@@ -11,7 +12,6 @@ import { airfoilSurface } from '../../geometry/airfoilSurface';
 import type { LoopPoint, Station } from '../../geometry/airfoilSurface';
 import { finRing, turnedSlice } from '../../geometry/turned';
 import { chordLineY, wingSurfaceY } from '../../geometry/wing';
-import { mergeParts } from '../context';
 import type { EmphasisGroup, PartContext } from '../context';
 
 const SIDES = [1, -1] as const;

@@ -1,16 +1,9 @@
 import { Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { BEAM_M, SIDE_SIGNS } from '../../../model';
 import { CABLES, PACKS, TRAY } from './constants';
-import {
-  around,
-  boxOver,
-  cylinderBetween,
-  evenlySpaced,
-  extrudeSide,
-  mergeParts,
-  sideSpan,
-} from './geometry';
+import { around, boxOver, cylinderBetween, evenlySpaced, extrudeSide, sideSpan } from './geometry';
 import type { Span } from './geometry';
 import { TRAY_PROFILE } from './profiles';
 import { HALF_RUN, packCentres } from './steel';

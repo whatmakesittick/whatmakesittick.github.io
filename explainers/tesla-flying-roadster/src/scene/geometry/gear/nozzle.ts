@@ -1,10 +1,10 @@
 import { ConeGeometry, CylinderGeometry } from 'three';
 import type { BufferGeometry } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { NOZZLE_PARTS } from '../../../ids';
 import type { NozzleId } from '../../../ids';
 import { NOZZLES } from '../../../model/layout';
 import { BODY } from '../../parts/car/dimensions';
-import { mergeParts } from '../../parts/context';
 import { tinted } from './attributes';
 import { latheAround } from './lathe';
 import type { Profile } from './lathe';

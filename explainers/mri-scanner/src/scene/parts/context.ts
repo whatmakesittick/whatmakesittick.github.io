@@ -1,6 +1,5 @@
 import { InstancedMesh } from 'three';
 import type { BufferGeometry, Matrix4, Object3D } from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { MaterialFinish, PartGroup } from '@core/scene/materials';
 import type { MeshContext } from '@core/scene/meshes';
 import type { SceneTextures } from '@core/scene/textures';
@@ -36,21 +35,4 @@ export function instanced(
   mesh.instanceMatrix.needsUpdate = true;
   mesh.computeBoundingSphere();
   return mesh;
-}
-
-export function mergeParts(parts: readonly BufferGeometry[]): BufferGeometry {
-  if (parts.length === 1) return parts[0];
-  const prepared = parts.map((part) => (part.index ? part.toNonIndexed() : part));
-  const names = Object.keys(prepared[0].attributes).filter((name) =>
-    prepared.every((part) => part.getAttribute(name) !== undefined),
-  );
-  prepared.forEach((part) =>
-    Object.keys(part.attributes)
-      .filter((name) => !names.includes(name))
-      .forEach((name) => part.deleteAttribute(name)),
-  );
-  const merged = mergeGeometries(prepared);
-  new Set([...parts, ...prepared]).forEach((part) => part.dispose());
-  if (!merged) throw new Error('Could not merge the part geometries');
-  return merged;
 }

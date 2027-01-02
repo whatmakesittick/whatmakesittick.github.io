@@ -1,13 +1,13 @@
 import { CatmullRomCurve3, Group } from 'three';
 import type { BufferGeometry } from 'three';
 import { toRadians } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh } from '@core/scene/meshes';
 import { axleBulgeAzimuth, bladeAzimuth } from '../../../model/rotor';
 import { AXLE, C_RING, spanLength } from '../../../model/scale';
 import { AXLE_FORM, BLADE, DETAIL } from '../../constants';
 import type { Detail } from '../../constants';
 import { coiledPair } from '../../geometry/coil';
-import { mergeParts } from '../../geometry/merge';
 import { ringLayout } from '../../geometry/ringLayout';
 import type { RingLayout } from '../../geometry/ringLayout';
 import { capsuleBetween, latheY, polar, sphereAt } from '../../geometry/solids';

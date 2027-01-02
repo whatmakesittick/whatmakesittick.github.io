@@ -1,5 +1,6 @@
 import { Group, Mesh } from 'three';
 import type { BufferGeometry, Material } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import type { MaterialFinish } from '@core/scene/materials';
 import { BOW_CAMERA, DOME, FAIRING, JET, PANEL, STUB, VENT_BOX } from '../../../model/layout';
 import { COMPANION } from '../../constants';
@@ -7,7 +8,6 @@ import { FINISHES } from '../../finishes';
 import { deckYAt } from '../../geometry/hullLines';
 import { turned } from '../../geometry/sheet';
 import { boxAt, lathe, rod } from '../../geometry/solids';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import { PANEL_XS, buildFairing } from './fairing';
 import { buildHullShell } from './hullShell';

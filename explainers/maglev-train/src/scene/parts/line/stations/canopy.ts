@@ -1,5 +1,6 @@
 import { Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { SIDE_SIGNS } from '../../../../model';
 import {
   around,
@@ -7,7 +8,6 @@ import {
   cylinderBetween,
   evenlySpaced,
   extrudeAlongX,
-  mergeParts,
   profileShape,
   sideSpan,
 } from '../geometry';

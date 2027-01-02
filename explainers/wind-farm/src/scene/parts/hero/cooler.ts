@@ -1,7 +1,7 @@
 import { CylinderGeometry } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { box } from '@core/scene/geometry/box';
-import { mergeParts } from '../../geometry/merge';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { groupMesh, label, partMesh } from '../context';
 import type { PartContext } from '../context';
 import { COOLER, NACELLE } from './constants';

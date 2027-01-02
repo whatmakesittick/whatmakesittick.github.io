@@ -1,6 +1,7 @@
 import { BufferAttribute, Color, ConeGeometry, CylinderGeometry, Group } from 'three';
 import type { BufferGeometry } from 'three';
 import { lerp } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { finishMesh } from '@core/scene/meshes';
 import { TREES } from '../../constants';
@@ -8,7 +9,6 @@ import { WORLD_FINISHES } from '../../finishes';
 import { hash2 } from '../../geometry/noise';
 import { along, rod } from '../../geometry/rods';
 import type { Vec3 } from '../../geometry/rods';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 export interface TreeSpot {

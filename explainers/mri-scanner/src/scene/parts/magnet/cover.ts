@@ -1,12 +1,12 @@
 import { MathUtils, Vector2 } from 'three';
 import type { BufferGeometry, Group } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { BORE, ISOCENTRE, MAGNET } from '../../../model/layout';
 import type { Profile } from '../../geometry/profile';
 import { quadratic, rectLoop, roundCorners, thickenPath } from '../../geometry/profile';
 import { sweepProfile } from '../../geometry/sweep';
 import type { Arc, Squash, SweepOptions } from '../../geometry/sweep';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import { addMeshes, boreGroup, REST_ARC, WEDGE_ARC } from './cutaway';
 import { ACCENT_FINISH, COVER_FINISH, STEEL_FINISH, TRIM_FINISH } from './looks';

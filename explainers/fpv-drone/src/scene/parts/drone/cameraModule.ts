@@ -2,13 +2,13 @@ import { CircleGeometry, CylinderGeometry, Group, RingGeometry } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { QUARTER_TURN } from '@core/math';
 import { box } from '@core/scene/geometry/box';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { anchorAt } from '@core/scene/parts';
 import type { VideoId } from '../../../ids';
 import { CAMERA_MODULE } from '../../constants';
 import { FINISHES } from '../../finishes';
 import type { MaterialFinish } from '@core/scene/materials';
 import { finishMesh } from '@core/scene/meshes';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 const SIDES = [1, -1] as const;

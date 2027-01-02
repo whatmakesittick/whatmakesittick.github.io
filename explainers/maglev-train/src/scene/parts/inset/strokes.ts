@@ -1,5 +1,5 @@
 import { BufferGeometry, CircleGeometry, Float32BufferAttribute, RingGeometry } from 'three';
-import { mergeParts as merged } from '../line/geometry';
+import { mergeParts as merged } from '@core/scene/geometry/merge';
 
 export { merged };
 

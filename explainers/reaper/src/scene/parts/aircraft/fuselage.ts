@@ -2,6 +2,7 @@ import { CylinderGeometry, Group, Quaternion, Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
 import { QUARTER_TURN } from '@core/math';
 import { roundedRectShape, extrudeProfileAlongX } from '@core/scene/geometry/extrude';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh } from '@core/scene/meshes';
 import {
   AIRFRAME_SHADE,
@@ -18,7 +19,6 @@ import { airfoilSurface } from '../../geometry/airfoilSurface';
 import type { LoopPoint, Station, Vec3 } from '../../geometry/airfoilSurface';
 import { loftGeometry, sectionCurve } from '../../geometry/loft';
 import { shadeUnderside } from '../../geometry/shading';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import type { CutawaySwitch } from './cutaway';
 

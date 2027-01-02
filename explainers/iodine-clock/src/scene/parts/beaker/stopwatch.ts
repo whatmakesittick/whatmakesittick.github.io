@@ -11,11 +11,11 @@ import {
 import type { Object3D } from 'three';
 import { FULL_TURN, QUARTER_TURN, toRadians } from '@core/math';
 import { box } from '@core/scene/geometry/box';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
 import { STOPWATCH } from '../../../model';
 import { ACCENT, DETAIL, STOPWATCH_LOOK } from '../../constants';
-import { mergeParts } from '../../geometry/merge';
 import { canvasTexture, font } from '../canvas';
 import { addMesh, label } from '../context';
 import type { PartContext, Section } from '../context';
