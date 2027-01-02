@@ -70,7 +70,8 @@ vec3 ceilingLight(vec3 p) {
   float torn = noiseAt(vec3(p.xz / 900. + uTime * vec2(.03, .011), .2), 0.).g;
   float racing = noiseAt(vec3(p.zx / 420. - uTime * vec2(.05, .02), .7), 0.).r;
   float open_ = smoothstep(1.05, .5, length(off) / shaftRadius(p.y) + (torn - .5) * .5);
-  return vec3(.9, .96, 1.02) * uCeiling.y * mix(.3, 1., open_) * (.5 + .9 * racing);
+  float deepIn = 1. + 1.3 * smoothstep(1300., 2200., uCeiling.x);
+  return vec3(.9, .96, 1.02) * uCeiling.y * deepIn * mix(.3, 1., open_) * (.5 + .9 * racing);
 }
 vec3 wallLight(vec3 p, float crease) {
   float tube = shaftRadius(p.y);
@@ -131,7 +132,8 @@ void main() {
     used += 1.;
     vec3 p = uEye + d * t;
     if (uInside > 0. && p.y > uCeiling.x) {
-      light += clear * ceilingLight(p);
+      t = min(t, max((uCeiling.x - uEye.y) / max(d.y, .05), 0.));
+      light += clear * ceilingLight(uEye + d * t);
       sum += clear * t;
       weight += clear;
       clear = 0.;
@@ -261,7 +263,8 @@ void main() {
   bool spent = uGlass < .1 && clear > .05 && used > float(uSteps) - 1.5;
   if (spent && uEye.y + d.y * t < uUp.x) t = d.y > 0. ? max(t, (uUp.x + 60. - uEye.y) / d.y) : last;
   if (spent && uInside > 0.) {
-    light += clear * ceilingLight(uEye + d * min(t, last)) * .7;
+    t = max(t, min((uCeiling.x - uEye.y) / max(d.y, .05), last));
+    light += clear * ceilingLight(uEye + d * t);
     sum += clear * t;
     weight += clear;
     clear = 0.;

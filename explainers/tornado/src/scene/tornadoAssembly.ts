@@ -19,7 +19,7 @@ import { buildDroplets } from './parts/droplets';
 import { buildGround } from './parts/ground';
 import { buildSky } from './parts/sky';
 import { Streams } from './parts/streams';
-import { skyStateOf } from './skyOf';
+import { ladderless, skyStateOf } from './skyOf';
 import { buildThings } from './things';
 
 const EASING_S = 0.4;
@@ -94,7 +94,8 @@ export function* composeTornado(
     sky.aim(skyStateOf(next, stillness));
     clouds.ride(next.ride);
     droplets.take(next.ride);
-    things.forEach((thing) => thing.take(next));
+    const shown = ladderless(next);
+    things.forEach((thing) => thing.take(shown));
     anchors.forEach((anchor, part) => anchor.position.set(...markPlace(part, next, landAt)));
   };
   const compile = async (renderer: WebGLRenderer, object: Object3D) => {
