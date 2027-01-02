@@ -1,20 +1,21 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as reducedMotion from '@core/reducedMotion';
 import { PRESET_IDS } from '../ids';
+import type { PresetId } from '../ids';
 import { shownOf } from '../model/assemblyState';
-import { CYCLE, END_FROM, REST_UNITS, unitOf } from '../model/clock';
+import { CYCLE, REST_UNITS, unitOf } from '../model/clock';
 import { PRESETS, createTornadoStore } from '.';
 import type { TornadoStore, TornadoStoreState } from '.';
 
 type Act = (state: TornadoStoreState) => void;
 
-const TRIALS: readonly (readonly [string, Act])[] = [
-  ['shear', (state) => state.setShear(8)],
-  ['ring', (state) => state.setRing(300)],
-  ['spread', (state) => state.setSpread(14)],
-  ['swirl', (state) => state.setSwirl(90)],
-  ['gust', (state) => state.setGust(250)],
-  ['record', (state) => state.setRecord('elReno')],
+const TRIALS: readonly (readonly [string, PresetId, Act])[] = [
+  ['shear', 'storm', (state) => state.setShear(8)],
+  ['ring', 'spin', (state) => state.setRing(300)],
+  ['spread', 'funnel', (state) => state.setSpread(14)],
+  ['swirl', 'inside', (state) => state.setSwirl(90)],
+  ['gust', 'house', (state) => state.setGust(250)],
+  ['record', 'inside', (state) => state.setRecord('elReno')],
 ];
 const CLOCK: readonly (readonly [string, Act])[] = [
   ['play', (state) => state.play()],
@@ -23,7 +24,7 @@ const CLOCK: readonly (readonly [string, Act])[] = [
   ['jumpToPhase', (state) => state.jumpToPhase('rope')],
 ];
 
-function storeIn(preset: (typeof PRESET_IDS)[number]): TornadoStore {
+function storeIn(preset: PresetId): TornadoStore {
   const store = createTornadoStore();
   store.getState().applyPreset(preset);
   return store;
@@ -36,14 +37,15 @@ function setReducedMotion(on: boolean): void {
 describe('the store', () => {
   afterEach(() => vi.restoreAllMocks());
 
-  it('opens on chapter one, held and alive', () => {
-    const { preset, held, playing, phase, rides, view } = createTornadoStore().getState();
-    expect({ preset, held, playing, phase, rides }).toEqual({
+  it('opens on chapter one, held, with the air alive', () => {
+    const { preset, held, playing, phase, rides, airClock, view } = createTornadoStore().getState();
+    expect({ preset, held, playing, phase, rides, airClock }).toEqual({
       preset: 'storm',
       held: true,
-      playing: true,
+      playing: false,
       phase: REST_UNITS.storm,
       rides: 0,
+      airClock: 'moving',
     });
     expect(view).toEqual({ clouds: true, air: false, radar: false, labels: true });
   });
@@ -55,7 +57,7 @@ describe('the store', () => {
   });
 
   it('applies every chapter whole, whatever was tried before', () => {
-    TRIALS.forEach(([, act]) => {
+    TRIALS.forEach(([, , act]) => {
       PRESET_IDS.forEach((id) => {
         const store = storeIn('house');
         act(store.getState());
@@ -65,18 +67,19 @@ describe('the store', () => {
     });
   });
 
-  it.each(TRIALS)('%s holds the day and shows its own picture', (_, act) => {
-    PRESET_IDS.filter((id) => id !== 'end').forEach((id) => {
+  it.each(TRIALS)('%s holds the day and brings back its own chapter', (_, home, act) => {
+    PRESET_IDS.forEach((id) => {
       const store = storeIn(id);
       store.getState().setPhase(50);
       act(store.getState());
-      expect(store.getState().held, id).toBe(true);
-      expect(store.getState().phase, id).toBe(REST_UNITS[id]);
+      const { view, pauseAt } = PRESETS[home];
+      expect(store.getState(), id).toMatchObject({ preset: home, held: true, phase: pauseAt });
+      if (id !== home) expect(store.getState().view, id).toMatchObject(view);
     });
   });
 
   it.each(CLOCK)('%s lets the day run again and forgets the trial', (_, act) => {
-    TRIALS.forEach(([name, tryOut]) => {
+    TRIALS.forEach(([name, , tryOut]) => {
       const store = storeIn('inside');
       tryOut(store.getState());
       act(store.getState());
@@ -111,51 +114,84 @@ describe('the store', () => {
     );
     const store = storeIn('storm');
     store.getState().setShear(99);
+    expect(store.getState().shearMs).toBe(35);
     store.getState().setGust(0);
+    expect(store.getState().gustKmh).toBe(90);
     store.getState().setRadarKm(999);
-    expect(store.getState()).toMatchObject({ shearMs: 35, gustKmh: 90, radarKm: 230 });
+    expect(store.getState().radarKm).toBe(230);
   });
 
-  it('runs to the end once and stays there', () => {
-    const store = storeIn('end');
+  it('runs the end once and stays there', () => {
+    const store = storeIn('storm');
     store.getState().showWatch('end');
-    expect(store.getState()).toMatchObject({ phase: END_FROM, playing: true, held: false });
+    expect(store.getState()).toMatchObject({ preset: 'end', playing: true, held: false });
+    expect(store.getState().phase).toBe(REST_UNITS.end);
     for (let second = 0; second < CYCLE; second += 1) store.getState().tick(1);
     expect(store.getState()).toMatchObject({ phase: CYCLE, playing: false });
   });
 
-  it('is alive again in the next chapter after the run has ended', () => {
-    const store = storeIn('end');
-    store.getState().setPhase(CYCLE - 1);
-    store.getState().play();
-    store.getState().tick(5);
-    store.getState().applyPreset('storm');
-    expect(store.getState().playing).toBe(true);
+  it('runs the day with one press in every chapter, and rests again in the next one', () => {
+    PRESET_IDS.forEach((id) => {
+      const store = storeIn(id);
+      expect(store.getState().playing).toBe(false);
+      store.getState().togglePlaying();
+      expect(store.getState()).toMatchObject({ playing: true, held: false });
+      store.getState().applyPreset('radar');
+      expect(store.getState()).toMatchObject({ playing: false, held: true, airClock: 'moving' });
+    });
   });
 
-  it('stays paused in the next chapter when the reader paused it', () => {
-    const store = storeIn('end');
+  it('stops the air with the pause button until the reader plays again', () => {
+    const store = storeIn('storm');
+    store.getState().togglePlaying();
+    store.getState().togglePlaying();
+    expect(store.getState()).toMatchObject({ playing: false, airClock: 'stopped' });
+    store.getState().applyPreset('spin');
     store.getState().pause();
-    store.getState().applyPreset('storm');
-    expect(store.getState().playing).toBe(false);
+    store.getState().setPhase(20);
+    expect(store.getState().airClock).toBe('stopped');
+    store.getState().togglePlaying();
+    expect(store.getState()).toMatchObject({ playing: true, airClock: 'moving' });
+  });
+
+  it('lets the air go on once a scrub has moved the day', () => {
+    const store = storeIn('funnel');
+    store.getState().pause();
+    expect(store.getState().airClock).toBe('halted');
+    store.getState().pause();
+    store.getState().setPhase(50);
+    expect(store.getState()).toMatchObject({ playing: false, airClock: 'moving' });
+  });
+
+  it('brings back the picture of the chapter with a reset', () => {
+    const store = storeIn('funnel');
+    store.getState().setSpread(14);
+    store.getState().toggleView('air');
+    store.getState().play();
+    const { cameraResetToken } = store.getState();
+    store.getState().resetCamera();
+    const { setup, view, pauseAt } = PRESETS.funnel;
+    expect(store.getState()).toMatchObject({ ...setup, view, phase: pauseAt, playing: false });
+    expect(store.getState().cameraResetToken).toBe(cameraResetToken + 1);
   });
 
   it('starts the ride with the picture of chapter one', () => {
-    const store = storeIn('storm');
-    store.getState().setShear(8);
+    const store = storeIn('radar');
     store.getState().pause();
     store.getState().showWatch('ride');
-    expect(store.getState()).toMatchObject({ ...PRESETS.storm.setup, rides: 1, playing: true });
+    expect(store.getState()).toMatchObject({
+      ...PRESETS.storm.setup,
+      preset: 'storm',
+      rides: 1,
+      playing: false,
+      airClock: 'moving',
+    });
   });
 
-  it('opens paused and never rides with reduced motion', () => {
+  it('steps to the rope instead of running with reduced motion', () => {
     setReducedMotion(true);
-    const store = createTornadoStore();
-    expect(store.getState().playing).toBe(false);
-    store.getState().showWatch('ride');
-    expect(store.getState()).toMatchObject({ rides: 0, playing: false });
-    store.getState().applyPreset('end');
-    expect(store.getState()).toMatchObject({ phase: unitOf('rope'), playing: false });
+    const store = storeIn('end');
+    expect(store.getState().phase).toBe(REST_UNITS.end);
     store.getState().showWatch('end');
     expect(store.getState()).toMatchObject({ phase: unitOf('rope'), playing: false });
   });

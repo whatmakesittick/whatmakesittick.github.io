@@ -1,4 +1,4 @@
-import { clamp, lerp } from '@core/math';
+import { clamp, lerp, smoothstep } from '@core/math';
 import type { Plan, TornadoReading } from '../ids';
 import { BELOW_GROUND_M, HEAD, WALL_CLOUD } from './layout';
 
@@ -10,6 +10,9 @@ const CORE_RADIUS_M = 200;
 const DAY_FOOT_M = 155;
 const PULL_M = (DAY_SPREAD_C * METRES_PER_DEGREE) / (1 - (DAY_FOOT_M / 2 / CORE_RADIUS_M) ** 2 / 2);
 const HEAD_OVER_FOOT = 1.35;
+const WAVE = { m: 70, x: 0.0071, from: 1.3, z: 0.0093 } as const;
+const GROWTH = { even: 0.55, late: 0.45, power: 2.4 } as const;
+const FLARE = { from: 0.66, wide: 1.15 } as const;
 
 export interface FunnelInAir {
   readonly baseM: number;
@@ -61,15 +64,27 @@ export function touchesGround({ tipM, body }: Pick<TornadoReading, 'tipM' | 'bod
 }
 
 export function funnelAxisAt(
-  { foot, bend }: Pick<TornadoReading, 'foot' | 'bend'>,
+  { foot, bend, rope }: Pick<TornadoReading, 'foot' | 'bend' | 'rope'>,
   baseM: number,
   heightM: number,
 ): Plan {
   const up = clamp(heightM / headHeightM(baseM), 0, 1);
   const along = up * up * (1.6 - 0.6 * up);
   const out = Math.sin(up * Math.PI);
+  const wave = rope * WAVE.m * out;
   return [
-    lerp(foot[0], HEAD[0], along) + bend[0] * out,
-    lerp(foot[1], HEAD[1], along) + bend[1] * out,
+    lerp(foot[0], HEAD[0], along) + bend[0] * out + Math.sin(heightM * WAVE.x + WAVE.from) * wave,
+    lerp(foot[1], HEAD[1], along) + bend[1] * out + Math.cos(heightM * WAVE.z) * wave,
   ];
+}
+
+export function funnelRadiusAt(
+  { footM, headM, rope }: Pick<TornadoReading, 'footM' | 'headM' | 'rope'>,
+  baseM: number,
+  heightM: number,
+): number {
+  const up = clamp(heightM / headHeightM(baseM), 0, 1);
+  const growth = GROWTH.even * up + GROWTH.late * up ** GROWTH.power;
+  const flare = smoothstep(up, FLARE.from, 1) ** 2 * (1 - rope);
+  return lerp(footM / 2, headM / 2, growth) + (headM / 2) * FLARE.wide * flare;
 }

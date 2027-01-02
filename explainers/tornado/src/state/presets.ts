@@ -1,7 +1,7 @@
 import type { ScenePreset } from '@core/scene/presetBinder';
 import type { CameraView, PartId, PresetId, TornadoInputs, ViewOptions } from '../ids';
 import { OPENING } from '../model/assemblyState';
-import { HELD_PRESETS, REST_UNITS, SPEED_RANGE } from '../model/clock';
+import { REST_UNITS, SPEED_RANGE } from '../model/clock';
 import { VIEW_LABELS } from '../model/marks';
 
 export type ChapterView = Omit<ViewOptions, 'labels'>;
@@ -10,7 +10,7 @@ export type ChapterSetup = Omit<TornadoInputs, 'preset' | 'view' | 'rides'>;
 export interface Preset extends ScenePreset<PartId, CameraView> {
   readonly view: ChapterView;
   readonly speed: number;
-  readonly startAt: number;
+  readonly pauseAt: number;
   readonly setup: ChapterSetup;
 }
 
@@ -19,13 +19,11 @@ const ONLY_AIR: ChapterView = { clouds: false, air: true, radar: false };
 const CLOUDS_AND_AIR: ChapterView = { clouds: true, air: true, radar: false };
 const ONLY_RADAR: ChapterView = { clouds: false, air: false, radar: true };
 
-function setupOf(id: PresetId): ChapterSetup {
-  const { shearMs, ringM, spreadC, swirl, stand, record, gustKmh, radarKm, signal } = OPENING;
-  return {
-    held: HELD_PRESETS.includes(id),
-    ...{ shearMs, ringM, spreadC, swirl, stand, record, gustKmh, radarKm, signal },
-  };
-}
+const { shearMs, ringM, spreadC, swirl, stand, record, gustKmh, radarKm, signal } = OPENING;
+const SETUP: ChapterSetup = {
+  held: true,
+  ...{ shearMs, ringM, spreadC, swirl, stand, record, gustKmh, radarKm, signal },
+};
 
 function presetOf(id: PresetId, camera: CameraView, view: ChapterView): Preset {
   return {
@@ -34,8 +32,8 @@ function presetOf(id: PresetId, camera: CameraView, view: ChapterView): Preset {
     highlight: [],
     labels: VIEW_LABELS[camera].wide,
     speed: SPEED_RANGE.default,
-    startAt: REST_UNITS[id],
-    setup: setupOf(id),
+    pauseAt: REST_UNITS[id],
+    setup: SETUP,
   };
 }
 
@@ -45,6 +43,6 @@ export const PRESETS: Readonly<Record<PresetId, Preset>> = {
   funnel: presetOf('funnel', 'funnel', CLOUDS_AND_AIR),
   inside: presetOf('inside', 'inside', ONLY_CLOUDS),
   house: presetOf('house', 'house', ONLY_CLOUDS),
-  end: presetOf('end', 'rope', CLOUDS_AND_AIR),
+  end: presetOf('end', 'rope', ONLY_CLOUDS),
   radar: presetOf('radar', 'radar', ONLY_RADAR),
 };
