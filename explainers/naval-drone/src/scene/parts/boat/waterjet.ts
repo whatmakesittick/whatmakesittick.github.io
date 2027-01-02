@@ -10,6 +10,7 @@ import {
 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { FULL_TURN, QUARTER_TURN, lerp } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh, registered } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { PartId } from '../../../ids';
@@ -25,7 +26,7 @@ import type { Arc, ProfilePoint } from '../../geometry/sheet';
 import { boxAt, rod } from '../../geometry/solids';
 import { gridSurface, orientFrom } from '../../geometry/surface';
 import type { Vec3 } from '../../geometry/surface';
-import { instanced, mergeParts } from '../context';
+import { instanced } from '../context';
 import type { PartContext } from '../context';
 import type { CutawaySwitch } from './cutaway';
 

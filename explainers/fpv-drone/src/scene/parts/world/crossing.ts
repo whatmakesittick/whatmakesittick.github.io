@@ -3,11 +3,11 @@ import type { BufferGeometry, Object3D } from 'three';
 import { QUARTER_TURN } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 import { extrudeProfileAlongX } from '@core/scene/geometry/extrude';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { CROSSING } from '../../constants';
 import { WORLD_FINISHES } from '../../finishes';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 type Triple = readonly [number, number, number];

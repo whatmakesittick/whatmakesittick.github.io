@@ -12,12 +12,12 @@ import {
 import type { BufferGeometry, Object3D, Mesh } from 'three';
 import { toRadians } from '@core/math';
 import { box } from '@core/scene/geometry/box';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { registered } from '@core/scene/meshes';
 import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState, Point } from '../../ids';
 import { CRANK_Y, SAW_GEOMETRY, SPARK_DEG, STARTER_GEOMETRY } from '../../model';
 import { THEME } from '../../theme';
-import { mergeParts } from '../geometry/merge';
 import { sectorAroundZ } from '../geometry/sector';
 import { tubeThrough } from '../geometry/profile';
 import { Ease } from './ease';

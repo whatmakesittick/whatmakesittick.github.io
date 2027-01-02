@@ -9,13 +9,13 @@ import {
   SpriteMaterial,
 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { registered } from '@core/scene/meshes';
 import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../ids';
 import { ENGINE_GEOMETRY, crownY } from '../../../model';
 import { THEME } from '../../../theme';
 import { CYLINDER, PLUG, SPARK, SPARK_LIGHT } from '../../constants';
-import { mergeParts } from '../../geometry/merge';
 import { addPart, label } from '../context';
 import type { PartContext } from '../context';
 

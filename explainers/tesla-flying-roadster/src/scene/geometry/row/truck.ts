@@ -7,7 +7,7 @@ import {
   planShape,
   roundedRectShape,
 } from '@core/scene/geometry/extrude';
-import { mergeParts } from '../../parts/context';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { smoothCurve } from '../body/curve';
 import { loft } from './loft';
 import { mirroredBoxes, painted, paintedBox } from './paint';

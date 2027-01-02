@@ -1,7 +1,7 @@
 import { LatheGeometry, Vector2 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { bandGeometry, crispProfile } from '../../geometry/band';
-import { mergeParts } from '../../geometry/merge';
 import { groupMesh, label, partMesh, sceneAnchor } from '../context';
 import type { PartContext } from '../context';
 import { PLINTH, TOWER, towerRadiusAt } from './constants';

@@ -1,5 +1,5 @@
 import type { BufferGeometry } from 'three';
-import { mergeParts } from '../../parts/context';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { latheAround } from '../gear/lathe';
 import type { Profile } from '../gear/lathe';
 import { paintTriangles } from './paint';

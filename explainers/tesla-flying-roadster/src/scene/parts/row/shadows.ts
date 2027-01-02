@@ -1,5 +1,6 @@
 import { Matrix4, Mesh } from 'three';
 import type { BufferGeometry } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { registered } from '@core/scene/meshes';
 import type { PartId } from '../../../ids';
 import type { ParkedVehicle } from '../../../model/layout';
@@ -11,7 +12,6 @@ import {
 import type { ShadowPadLayout } from '../../geometry/effects/shadowPad';
 import { wheelPrints } from '../../geometry/row/vehicle';
 import type { VehicleModel } from '../../geometry/row/vehicle';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 export interface ShadowedVehicle {

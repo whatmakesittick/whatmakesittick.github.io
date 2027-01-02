@@ -1,11 +1,11 @@
 import { BoxGeometry, Group } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import type { MaterialFinish } from '@core/scene/materials';
 import { toRadians } from '@core/math';
 import { finishMesh } from '@core/scene/meshes';
 import type { PartId } from '../../../ids';
 import type { Vec3 } from '../../geometry/surface';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 export interface SatellitePart {

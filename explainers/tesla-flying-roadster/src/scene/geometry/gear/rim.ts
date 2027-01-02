@@ -1,7 +1,7 @@
 import { CylinderGeometry, Vector3 } from 'three';
 import type { BufferGeometry, DataTexture } from 'three';
 import { FULL_TURN, QUARTER_TURN, clamp, lerp } from '@core/math';
-import { mergeParts } from '../../parts/context';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { pinnedUv, tinted } from './attributes';
 import { latheAround } from './lathe';
 import type { Profile } from './lathe';

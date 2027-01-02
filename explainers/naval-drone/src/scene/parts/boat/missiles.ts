@@ -1,13 +1,13 @@
 import { BoxGeometry, Group } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { QUARTER_TURN } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh } from '@core/scene/meshes';
 import { MISSILE_FIT } from '../../../model/layout';
 import { MISSILE_SHAPE } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { deckYAt } from '../../geometry/hullLines';
 import { lathe } from '../../geometry/solids';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 export interface MissileFit {

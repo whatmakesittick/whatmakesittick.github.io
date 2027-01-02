@@ -1,4 +1,5 @@
 import { Group, Mesh } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import type { MaterialFinish } from '@core/scene/materials';
 import type { Steps } from '@core/scene/pacing';
 import type { AssemblyState } from '../../../ids';
@@ -6,7 +7,6 @@ import { applyBoatPose } from '../../pose';
 import { ANIMATION, JET_SHAPE } from '../../constants';
 import { MAX_RPM } from '../../../model/jet';
 import { FINISHES } from '../../finishes';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import { wetSurface } from '../water/wetSurface';
 import { CutawaySwitch } from './cutaway';

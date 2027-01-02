@@ -1,6 +1,7 @@
 import { CylinderGeometry, Group, SphereGeometry } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { box } from '@core/scene/geometry/box';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { VideoId } from '../../../ids';
@@ -8,7 +9,6 @@ import { GPS, PLATE, RECEIVER_ANTENNAS, VIDEO_ANTENNA } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { along, rod } from '../../geometry/rods';
 import type { Vec3 } from '../../geometry/rods';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 type Triple = readonly [number, number, number];

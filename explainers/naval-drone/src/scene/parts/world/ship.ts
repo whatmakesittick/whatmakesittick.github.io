@@ -1,6 +1,7 @@
 import { CylinderGeometry, Group, Matrix4, Mesh, RepeatWrapping } from 'three';
 import { extrudePlan, roundedRectShape } from '@core/scene/geometry/extrude';
 import type { BufferGeometry, Object3D } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import type { MaterialFinish } from '@core/scene/materials';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
@@ -13,7 +14,7 @@ import type { Pair } from '../../geometry/hullLines';
 import { boxAt, rod } from '../../geometry/solids';
 import { gridSurface, mirrorZ, orientFrom } from '../../geometry/surface';
 import type { Vec3 } from '../../geometry/surface';
-import { instanced, mergeParts } from '../context';
+import { instanced } from '../context';
 import type { PartContext } from '../context';
 import { canvasTexture } from '../surfaces';
 import { wetSurface } from '../water/wetSurface';

@@ -1,10 +1,11 @@
 import { BoxGeometry, CylinderGeometry, Matrix4, Quaternion, Vector3 } from 'three';
 import type { BufferGeometry, Group } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { BODY_COIL, BORE } from '../../../model/layout';
 import { rectLoop } from '../../geometry/profile';
 import { sweepProfile } from '../../geometry/sweep';
 import type { Arc } from '../../geometry/sweep';
-import { instanced, mergeParts } from '../context';
+import { instanced } from '../context';
 import type { PartContext } from '../context';
 import { BORE_JOINTS } from './cover';
 import { addMeshes, boreGroup, isInWedge, REST_ARC, WEDGE_ARC } from './cutaway';

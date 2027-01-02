@@ -1,6 +1,6 @@
 import { CatmullRomCurve3, TubeGeometry, Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
-import { mergeParts } from '../parts/context';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { spread } from './curves';
 import { flatPolygon } from './flat';
 import { bottomYAt } from './hullLines';

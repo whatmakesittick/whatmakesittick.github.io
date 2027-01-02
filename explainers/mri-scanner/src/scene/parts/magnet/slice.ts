@@ -1,8 +1,8 @@
 import type { BufferGeometry } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import type { Profile } from '../../geometry/profile';
 import { sectionCap } from '../../geometry/sweep';
 import type { CapSide, Squash } from '../../geometry/sweep';
-import { mergeParts } from '../context';
 import { REST_ARC } from './cutaway';
 
 const LIFT_STEP = 0.001;

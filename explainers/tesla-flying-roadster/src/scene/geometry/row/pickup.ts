@@ -1,6 +1,6 @@
 import type { BufferGeometry } from 'three';
 import { HALF_TURN, QUARTER_TURN } from '@core/math';
-import { mergeParts } from '../../parts/context';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { smoothCurve } from '../body/curve';
 import { loft } from './loft';
 import type { SectionPoint } from './loft';

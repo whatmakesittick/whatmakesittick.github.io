@@ -1,5 +1,5 @@
 import type { BufferGeometry } from 'three';
-import { mergeParts } from '../../../line/geometry';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { MAST } from './constants';
 import { farMast, nearMast } from './masts';
 import { farSleepers, nearSleepers } from './sleepers';

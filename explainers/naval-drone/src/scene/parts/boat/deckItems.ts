@@ -10,6 +10,7 @@ import {
 } from 'three';
 import type { BufferGeometry, MeshStandardMaterial } from 'three';
 import { QUARTER_TURN, toRadians } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh } from '@core/scene/meshes';
 import { BOW_CAMERA, DOME, HATCHES, PANEL, STUB, VENT_BOX } from '../../../model/layout';
 import { DECK_ITEMS } from '../../constants';
@@ -19,7 +20,7 @@ import { deckYAt } from '../../geometry/hullLines';
 import { boxAt, lathe, rod } from '../../geometry/solids';
 import { gridSurface, orientFrom, polygonFan } from '../../geometry/surface';
 import type { Vec3 } from '../../geometry/surface';
-import { instanced, mergeParts } from '../context';
+import { instanced } from '../context';
 import type { PartContext } from '../context';
 import { PANEL_XS } from './fairing';
 

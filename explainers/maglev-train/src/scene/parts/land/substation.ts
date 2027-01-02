@@ -1,11 +1,11 @@
 import { BoxGeometry, Group, Mesh } from 'three';
 import type { BufferGeometry } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { SIDE_SIGNS } from '../../../model';
 import { LINE_DRAW } from '../../constants';
 import { lineX } from '../../pose';
 import { LINE_GROUP } from '../context';
 import type { PartContext } from '../context';
-import { mergeParts } from '../line/geometry';
 import { overlaps } from '../line/slots';
 import { FEATHER_SHADE, featherGeometry, featherShadowMaterial } from './feather';
 import { painted } from './scenery/faceBuilder';

@@ -10,9 +10,9 @@ import {
   Vector3,
 } from 'three';
 import type { BufferGeometry } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { ROOM, SCREEN } from '../../../model/layout';
 import { ROOM_DETAIL } from '../../constants';
-import { mergeParts } from '../context';
 
 const QUARTER = Math.PI / 2;
 const CHANNELS = 4;

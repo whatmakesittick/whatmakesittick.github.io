@@ -1,5 +1,6 @@
 import type { BufferGeometry } from 'three';
 import { lerp } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { BACKUP_PANEL_X, FAIRING, PANEL, STARLINK_PANEL_XS } from '../../../model/layout';
 import { FAIRING_SHAPE, SHELL } from '../../constants';
 import { spread } from '../../geometry/curves';
@@ -8,7 +9,6 @@ import { deckYAt, hullSectionAt } from '../../geometry/hullLines';
 import type { Pair } from '../../geometry/hullLines';
 import { gridSurface, mirrorZ, orientFrom } from '../../geometry/surface';
 import type { Uv, Vec3 } from '../../geometry/surface';
-import { mergeParts } from '../context';
 import { acrossDeck, alongHull, fairingCutBand } from './hullShell';
 
 export interface FairingGeometry {

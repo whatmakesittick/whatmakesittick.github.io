@@ -3,6 +3,7 @@ import type { BufferGeometry, Object3D } from 'three';
 import { QUARTER_TURN } from '@core/math';
 import { box } from '@core/scene/geometry/box';
 import { latheAlongX, sampleProfile } from '@core/scene/geometry/lathe';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { ENGINE, FUEL_TANK, WING } from '../../constants';
@@ -11,7 +12,6 @@ import { airfoilSurface } from '../../geometry/airfoilSurface';
 import type { LoopPoint, Station } from '../../geometry/airfoilSurface';
 import { rod } from '../../geometry/rods';
 import { chordAt, chordLineY, leadingEdgeX } from '../../geometry/wing';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 const DUCT_SEGMENTS = 14;

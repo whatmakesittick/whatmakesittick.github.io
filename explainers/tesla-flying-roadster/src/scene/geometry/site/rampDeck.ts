@@ -1,7 +1,7 @@
 import { Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
 import { FULL_TURN } from '@core/math';
-import { mergeParts } from '../../parts/context';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { arrayGeometry } from './arrays';
 import type { RampFrame } from './rampFrame';
 import { APRON, DECK, RAIL, RIB, ribBack } from './rampSpec';

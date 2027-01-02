@@ -1,5 +1,6 @@
 import { Matrix4 } from 'three';
 import type { BufferGeometry, InstancedMesh, Mesh } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh } from '@core/scene/meshes';
 import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../../../../ids';
@@ -9,7 +10,6 @@ import { LINE_GROUP } from '../../../context';
 import type { PartContext, Section } from '../../../context';
 import { BED, RAIL, TRACK_Z } from '../constants';
 import { TRACK_FINISHES } from '../finishes';
-import { mergeParts } from '../../../line/geometry';
 import { slotIndices } from '../../../line/slots';
 import { instances } from '../../../lineUp/cut';
 import { mirrored, profileStrip, shifted } from '../geometry/strip';

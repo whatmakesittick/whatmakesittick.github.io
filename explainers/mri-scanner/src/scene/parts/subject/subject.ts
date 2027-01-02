@@ -11,6 +11,7 @@ import {
 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { smoothstep } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import type { PartId } from '../../../ids';
@@ -19,7 +20,6 @@ import { SUBJECT_DETAIL } from '../../constants';
 import { FINISHES } from '../../finishes';
 import type { Steps } from '@core/scene/pacing';
 import type { PartContext, SceneModule } from '../context';
-import { mergeParts } from '../context';
 
 const QUARTER = Math.PI / 2;
 const CRADLE_BASE = TABLE.top - TABLE.cradleThickness;

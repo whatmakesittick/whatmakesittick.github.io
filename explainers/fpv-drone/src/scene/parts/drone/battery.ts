@@ -2,13 +2,13 @@ import { Group } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import { box } from '@core/scene/geometry/box';
 import { extrudePlan, roundedRectShape } from '@core/scene/geometry/extrude';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh } from '@core/scene/meshes';
 import { anchorAt } from '@core/scene/parts';
 import { BATTERY, PLATE } from '../../constants';
 import { FINISHES } from '../../finishes';
 import { rod } from '../../geometry/rods';
 import type { Vec3 } from '../../geometry/rods';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 type Triple = readonly [number, number, number];

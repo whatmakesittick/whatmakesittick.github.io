@@ -1,9 +1,9 @@
 import { CylinderGeometry } from 'three';
 import type { BufferGeometry } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { buildShell } from '../../geometry/body/shell';
 import type { SegmentCells } from '../../geometry/body/shell';
 import { bodyStations, COARSE_STATIONS } from '../../geometry/body/stations';
-import { mergeParts } from '../context';
 import { WHEEL, WHEEL_CENTRES } from './dimensions';
 
 const WHEEL_SEGMENTS = 12;

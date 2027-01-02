@@ -8,12 +8,12 @@ import {
   ShaderMaterial,
 } from 'three';
 import type { Matrix4 } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { registered } from '@core/scene/meshes';
 import { BOAT, TRANSOM_X, WATER_SECTION } from '../../../model/layout';
 import { THEME } from '../../../theme';
 import { SECTION_LOOK } from '../../constants';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import { HULL_MASK_GLSL } from './hullPlan';
 import { SECTION_GLSL } from './sectionMask';

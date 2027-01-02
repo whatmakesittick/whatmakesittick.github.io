@@ -1,6 +1,6 @@
 import type { BufferGeometry } from 'three';
 import { box } from '@core/scene/geometry/box';
-import { mergeParts } from '../../geometry/merge';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { NACELLE } from './constants';
 
 const TOP = NACELLE.maxY;

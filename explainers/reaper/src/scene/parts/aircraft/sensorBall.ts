@@ -1,10 +1,10 @@
 import { CylinderGeometry, Group, LatheGeometry, SphereGeometry, Vector2 } from 'three';
 import type { BufferGeometry, Vector3 } from 'three';
 import { QUARTER_TURN } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { finishMesh } from '@core/scene/meshes';
 import { SAT_DISH, SENSOR } from '../../constants';
 import { FINISHES } from '../../finishes';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 const WINDOW_SEGMENTS = 20;

@@ -1,6 +1,6 @@
 import { LatheGeometry, Vector2, Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
-import { mergeParts } from '../parts/context';
+import { mergeParts } from '@core/scene/geometry/merge';
 import type { Pair } from './hullLines';
 import { flatPolygon } from './flat';
 import { flipWinding, gridSurface } from './surface';

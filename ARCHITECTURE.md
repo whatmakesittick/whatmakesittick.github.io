@@ -189,6 +189,7 @@ Full screen stage (`src/core/ui/stageExpansion.ts`):
 | A side profile run along the x axis           | `extrudeProfileAlongX`                                                             | `geometry/extrude.ts`                             |
 | Outlines for both                             | `roundedRectShape`, `roundedRectHole`, `planShape`, `planHole`                     | `geometry/extrude.ts`                             |
 | An axis-aligned box from its bounds           | `box`                                                                              | `geometry/box.ts`                                 |
+| Several geometries as one                     | `mergeParts`: keeps the index if every part has one, drops unshared attributes     | `geometry/merge.ts`                               |
 | The triangle of a full-screen pass            | `coveringTriangle`                                                                 | `geometry/fullscreen.ts`                          |
 | A grid of whole numbers, packed as base64     | `readPackedGrid`                                                                   | `geometry/packedGrid.ts`                          |
 | Particles                                     | `PointCloud` with `createPointMaterial`                                            | `pointCloud.ts`                                   |

@@ -1,6 +1,7 @@
 import { DynamicDrawUsage, Group, Matrix4 } from 'three';
 import type { BufferGeometry, InstancedMesh, Material, Object3D } from 'three';
 import { HALF_TURN } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { anchorAt } from '@core/scene/parts';
 import type { AssemblyState, CarReading, Point } from '../../../ids';
 import { CALIPER, caliperGeometry, discGeometry, discTexture } from '../../geometry/gear/brake';
@@ -12,7 +13,7 @@ import {
   spokesGeometry,
 } from '../../geometry/gear/rim';
 import { treadTexture, tyreGeometry } from '../../geometry/gear/tyre';
-import { instancedPart, mergeParts } from '../context';
+import { instancedPart } from '../context';
 import type { PartContext } from '../context';
 import { WHEEL, WHEEL_CENTRES } from './dimensions';
 import { duskEnvironment } from '../../environment';

@@ -9,6 +9,7 @@ import {
   Vector3,
 } from 'three';
 import type { BufferGeometry, InstancedMesh, Object3D } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import type { MaterialFinish } from '@core/scene/materials';
 import { toRadians } from '@core/math';
 import { anchorAt } from '@core/scene/parts';
@@ -30,7 +31,6 @@ import {
 } from '../../flow/molecules';
 import type { GlyphPose, SeatMolecules } from '../../flow/molecules';
 import { copyPoint } from '../../flow/points';
-import { mergeParts } from '../../geometry/merge';
 import { sphereAt } from '../../geometry/solids';
 import { instancedMesh } from '../context';
 import type { PartContext } from '../context';

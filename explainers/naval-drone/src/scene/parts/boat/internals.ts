@@ -1,5 +1,6 @@
 import { Group } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { anchorAt } from '@core/scene/parts';
 import { lerp } from '@core/math';
 import type { PartId } from '../../../ids';
@@ -24,7 +25,6 @@ import type { Pair } from '../../geometry/hullLines';
 import { boxBetween, rod } from '../../geometry/solids';
 import { gridSurface, orientFrom } from '../../geometry/surface';
 import type { Vec3 } from '../../geometry/surface';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 import { innerProfile } from './hullShell';
 

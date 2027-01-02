@@ -1,8 +1,8 @@
 import { LatheGeometry, Vector2 } from 'three';
 import type { BufferGeometry } from 'three';
 import { extrudePlan, roundedRectShape } from '@core/scene/geometry/extrude';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { THEME } from '../../../theme';
-import { mergeParts } from '../../parts/context';
 import { tinted } from '../gear/attributes';
 
 export const CONE = {

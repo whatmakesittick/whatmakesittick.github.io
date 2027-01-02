@@ -1,9 +1,9 @@
 import type { BufferGeometry, Object3D } from 'three';
 import { box } from '@core/scene/geometry/box';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { degrees, groupMesh } from '../context';
 import type { PartContext } from '../context';
 import { PLINTH, towerRadiusAt } from './constants';
-import { mergeParts } from '../../geometry/merge';
 
 const DOOR = {
   facingDeg: 25,

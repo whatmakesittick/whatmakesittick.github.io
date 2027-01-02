@@ -21,13 +21,13 @@ import {
 import type { BufferGeometry, Object3D } from 'three';
 import { FULL_TURN, smoothstep } from '@core/math';
 import { seededRandom } from '@core/random';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { registered } from '@core/scene/meshes';
 import { namedGroup } from '@core/scene/parts';
 import type { AssemblyState } from '../../ids';
 import { REGION_BOUNDS, SETTING_LAYOUT } from '../../model';
 import { FOREST } from '../constants';
-import { mergeParts } from '../geometry/merge';
 import type { PartContext } from './context';
 
 const SKY_VERTEX = /* glsl */ `

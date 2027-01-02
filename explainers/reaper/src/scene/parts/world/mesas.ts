@@ -1,13 +1,13 @@
 import { BufferAttribute, Color } from 'three';
 import type { BufferGeometry, Mesh } from 'three';
 import { smoothstep } from '@core/math';
+import { mergeParts } from '@core/scene/geometry/merge';
 import { UNDIMMED_GROUP } from '@core/scene/materials';
 import { finishMesh } from '@core/scene/meshes';
 import { MESAS } from '../../constants';
 import { WORLD_FINISHES } from '../../finishes';
 import { mesaRings } from '../../geometry/mesa';
 import { stitchRings } from '../../geometry/rings';
-import { mergeParts } from '../context';
 import type { PartContext } from '../context';
 
 const RGB = 3;
